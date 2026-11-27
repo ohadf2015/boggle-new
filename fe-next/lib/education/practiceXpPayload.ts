@@ -22,7 +22,7 @@
 import type { VocabFocus } from './vocabFocus';
 
 export interface FinishedPracticeRound {
-  type: 'flashcard' | 'solo_board' | 'lesson_completion' | 'matching' | 'spelling' | 'blitz' | 'vocab_focus';
+  type: 'flashcard' | 'solo_board' | 'lesson_completion' | 'matching' | 'spelling' | 'blitz' | 'vocab_focus' | 'daily_quest';
   focus?: VocabFocus;
   cardsReviewed?: number;
   cardsCorrect?: number;
@@ -54,6 +54,7 @@ export function practiceXpPayload(round: FinishedPracticeRound): PracticeXpPaylo
     // A four-choice vocabulary quiz has the shape and the formula of a
     // flashcard round, and the server has no type of its own for it.
     case 'vocab_focus':
+    case 'daily_quest':
     case 'flashcard':
       return {
         type: 'flashcard',

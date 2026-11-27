@@ -36,6 +36,7 @@ export type PracticeType =
   | 'spelling'
   | 'blitz'
   | 'vocab_focus'
+  | 'daily_quest'
   | 'wordcraft'
   | 'lesson_completion';
 

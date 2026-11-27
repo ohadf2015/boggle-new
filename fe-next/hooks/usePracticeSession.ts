@@ -46,13 +46,15 @@ export function usePracticeWords<W extends Pick<VocabularyWord, 'level'>>(
 
 // Types
 export type PracticeType = 'flashcard' | 'solo_board' | 'warmup' | 'word_list' | 'matching' | 'spelling' | 'blitz' | 'vocab_focus';
+/** Session types a round can start: the picker modes plus the Daily Quest. */
+export type SessionPracticeType = PracticeType | 'daily_quest';
 export type MasteryLevel = 'not_started' | 'started' | 'practicing' | 'mastered';
 
 export interface PracticeSession {
   id: string;
   student_id: string;
   lesson_id: string;
-  practice_type: PracticeType;
+  practice_type: SessionPracticeType;
   cards_reviewed: number;
   cards_correct: number;
   words_found: string[];
@@ -83,7 +85,7 @@ export interface PracticeProgress {
 
 export interface StartSessionData {
   lessonId: string;
-  practiceType: PracticeType;
+  practiceType: SessionPracticeType;
   /** vocab_focus only: which skill this session drills (stored in session results). */
   focus?: VocabFocus;
   /** solo_board only: Word Craft round (recorded in `practice_sessions.mode`). */
@@ -156,7 +158,7 @@ interface UsePracticeProgressState {
 interface UsePracticeProgressActions {
   refresh: () => Promise<void>;
   startSession: (
-    practiceType: PracticeType,
+    practiceType: SessionPracticeType,
     options?: { focus?: VocabFocus; variant?: 'wordcraft' }
   ) => Promise<{ success: boolean; sessionId?: string; error?: string }>;
 }
@@ -273,7 +275,7 @@ export function usePracticeProgress(
 
   // Start new practice session
   const startSession = useCallback(async (
-    practiceType: PracticeType,
+    practiceType: SessionPracticeType,
     options?: { focus?: VocabFocus; variant?: 'wordcraft' }
   ): Promise<{ success: boolean; sessionId?: string; error?: string }> => {
     if (!lessonId) {
@@ -283,6 +285,8 @@ export function usePracticeProgress(
     // No account: the round is real, it just has no server row. Reporting
     // failure here would leave the practice screen refusing to open.
     if (isGuest) {
+      // A quest only exists to feed the server word memory; a guest has none.
+      if (practiceType === 'daily_quest') return { success: false, error: 'Sign in to save a quest' };
       const record = recordGuestPracticeStart(lessonId, practiceType);
       if (isMounted.current) {
         setState(prev => ({
