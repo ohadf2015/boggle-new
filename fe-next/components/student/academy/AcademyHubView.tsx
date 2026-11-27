@@ -26,6 +26,7 @@ import StudentLocker from '@/components/education/economy/StudentLocker';
 import GameFeedback from '@/components/feedback/GameFeedback';
 import { ClassSheet } from './ClassSheet';
 import { HubTopCards } from './HubTopCards';
+import { HomeTreeButton } from '@/components/education/wordTree/HomeTreeButton';
 import { studentWarmup } from './todayItems';
 import { canOpenChest } from './dailyChestStore';
 import { buildFirstDayGoals } from './firstDayGoals';
@@ -362,16 +363,24 @@ export function AcademyHubView(props: AcademyHubViewProps) {
         <div
           ref={bottomRef}
           style={zoom}
-          className={
+          className={cn(
+            'relative',
             wide && hub.sideCard
               ? 'grid w-full grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(max-content,1fr)] items-end gap-5'
               : wide
                 ? 'mx-auto flex w-full max-w-[64rem] items-end justify-center gap-5'
                 : rail
                   ? 'mx-auto flex w-full max-w-3xl items-end gap-2'
-                  : 'mx-auto flex w-full max-w-xl flex-col gap-2.5'
-          }
+                  : 'mx-auto flex w-full max-w-xl flex-col gap-2.5',
+          )}
         >
+          {ready && data.quest && userId && !isGuest && (
+            <HomeTreeButton
+              userId={userId}
+              questHref={`/${language}/student/quest${data.quest.lessonId ? `?lesson=${encodeURIComponent(data.quest.lessonId)}` : ''}`}
+              className="absolute bottom-full end-1 mb-2"
+            />
+          )}
           {wide && hub.sideCard && (
             <div className="justify-self-start">
               {ready && pageTitle ? (

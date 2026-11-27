@@ -103,6 +103,7 @@ describe('/student/quest', () => {
     expect(outcome?.xp).toBe(25);
     expect(outcome?.streak).toBe(4);
     expect(outcome?.after?.burrow).toBe('sprout');
+    expect(outcome?.tree).toMatchObject({ userId: 'stu-1', before: { points: 0 }, after: { points: 1, stage: 'seed' } });
   });
 
   it('reports an unsaved quest when the session cannot start', async () => {
@@ -116,6 +117,18 @@ describe('/student/quest', () => {
     });
     expect(outcome).toEqual({ xp: null, streak: null, after: null });
     expect(h.record).not.toHaveBeenCalled();
+  });
+
+  it('shows no tree growth when the memory was unreadable at the start (no false growth from zero)', async () => {
+    h.memory.isError = true;
+    h.memory.refetch.mockResolvedValueOnce({ data: { words: [memWord('L2', 'burrow', '2999-01-01', 'gold')] } });
+    render(<WordQuestPageClient />);
+    await waitFor(() => expect(h.questProps.length).toBeGreaterThan(0));
+    let outcome: QuestOutcome | undefined;
+    await act(async () => {
+      outcome = await last().onFinish([{ word: 'burrow', correct: true, kind: 'spell' }]);
+    });
+    expect(outcome?.tree).toBeNull();
   });
 
   it('shows a friendly empty state when no lesson has words', async () => {

@@ -26,6 +26,7 @@ import { transformAchievementRow } from './achievementTransform';
 import { summarizeAwards } from '../achievements/awardsSummary';
 import { useAwardsRecord } from '../achievements/useAwardsRecord';
 import { ProfileXpBar } from './ProfileXpBar';
+import { WordTreeCard } from '@/components/education/wordTree/WordTreeCard';
 import Avatar from '@/components/Avatar';
 import { StreakFlame } from '@/components/streak/StreakFlame';
 
@@ -152,6 +153,8 @@ export default function StudentProfilePageClient() {
               <ProfileXpBar xp={xpProgress} level={currentLevel} />
             </div>
           </div>
+
+          {userId && <WordTreeCard userId={userId} locale={language} className={CARD} style={toneStyle('teal', { shadow: 3, trim: 2 })} />}
 
           {isLoadingProgress ? (
             <div className="grid grid-cols-3 gap-2">

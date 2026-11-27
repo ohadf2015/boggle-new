@@ -1,5 +1,38 @@
 // Sv translations
 const sv = {
+  "wordTree": {
+    "title": "Ditt ordträd",
+    "growing": "{count} ord växer",
+    "sinceLast": "+{count} sedan sist",
+    "toNext": "{count} ord kvar till {stage}",
+    "nextStage": "Nästa: {stage}",
+    "fullyGrown": "Fullvuxet!",
+    "needsWater": "Behöver vatten",
+    "needsWaterCount": "{count} behöver vatten",
+    "questGrew": "Ditt träd växte",
+    "questPoints": "+{count} tillväxt",
+    "homeAria": "Ditt ordträd: {stage}. Öppna ordträdgården",
+    "stage": {
+      "seed": "Frö",
+      "sapling": "Telning",
+      "young": "Ungt träd",
+      "leafy": "Lummigt träd",
+      "blossom": "Blommande träd",
+      "golden": "Gyllene träd"
+    },
+    "garden": {
+      "title": "Ordträdgården",
+      "empty": "Spela ett uppdrag eller ett klasspel så gror dina första ord här.",
+      "start": "Starta uppdraget",
+      "open": "Öppna trädgården",
+      "close": "Stäng"
+    },
+    "stageUp": {
+      "title": "Ditt träd växte!",
+      "body": "Nu är det ett {stage}.",
+      "continue": "Fortsätt växa"
+    }
+  },
   "wordQuest": {
     "title": "Dagens uppdrag",
     "exit": "Lämna uppdraget",

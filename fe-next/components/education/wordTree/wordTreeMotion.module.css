@@ -1,0 +1,96 @@
+/* Word Tree motion: transform and opacity only. Components drop these under reduced motion. */
+.sway {
+  transform-origin: 50% 92%;
+  animation: sway 6.5s ease-in-out infinite alternate;
+}
+
+.popIn {
+  animation: pop-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.fadeIn {
+  animation: fade-in 260ms ease-out backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.fadeOut {
+  animation: fade-out 420ms ease-out forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.grow {
+  transform-origin: 50% 92%;
+  animation: grow 520ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.flyIn {
+  animation: fly-in 900ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.pulseOnce {
+  animation: pulse 700ms cubic-bezier(0.23, 1, 0.32, 1) 600ms 1 backwards;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* The "+N" chip rises into the tree and dissolves there. */
+@keyframes fly-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.6);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+}

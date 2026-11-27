@@ -1,5 +1,38 @@
 // EN translations
 const en = {
+  "wordTree": {
+    "title": "Your word tree",
+    "growing": "{count} words growing",
+    "sinceLast": "+{count} since last time",
+    "toNext": "{count} words to {stage}",
+    "nextStage": "Next: {stage}",
+    "fullyGrown": "Fully grown!",
+    "needsWater": "Needs water",
+    "needsWaterCount": "{count} need water",
+    "questGrew": "Your tree grew",
+    "questPoints": "+{count} growth",
+    "homeAria": "Your word tree: {stage}. Open the Word Garden",
+    "stage": {
+      "seed": "Seed",
+      "sapling": "Sapling",
+      "young": "Young tree",
+      "leafy": "Leafy tree",
+      "blossom": "Blossom tree",
+      "golden": "Golden tree"
+    },
+    "garden": {
+      "title": "Word Garden",
+      "empty": "Play a quest or a class game and your first words will sprout here.",
+      "start": "Start the quest",
+      "open": "Open your garden",
+      "close": "Close"
+    },
+    "stageUp": {
+      "title": "Your tree grew!",
+      "body": "It is now a {stage}.",
+      "continue": "Keep growing"
+    }
+  },
   "wordQuest": {
     "title": "Daily quest",
     "exit": "Leave the quest",

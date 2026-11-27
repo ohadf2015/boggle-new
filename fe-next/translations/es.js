@@ -1,5 +1,38 @@
 // Es translations
 const es = {
+  "wordTree": {
+    "title": "Tu árbol de palabras",
+    "growing": "{count} palabras creciendo",
+    "sinceLast": "+{count} desde la última vez",
+    "toNext": "{count} palabras para {stage}",
+    "nextStage": "Siguiente: {stage}",
+    "fullyGrown": "¡Árbol completo!",
+    "needsWater": "Necesita agua",
+    "needsWaterCount": "{count} necesitan agua",
+    "questGrew": "Tu árbol creció",
+    "questPoints": "+{count} de crecimiento",
+    "homeAria": "Tu árbol de palabras: {stage}. Abrir el Jardín de palabras",
+    "stage": {
+      "seed": "Semilla",
+      "sapling": "Brote",
+      "young": "Árbol joven",
+      "leafy": "Árbol frondoso",
+      "blossom": "Árbol en flor",
+      "golden": "Árbol dorado"
+    },
+    "garden": {
+      "title": "Jardín de palabras",
+      "empty": "Juega una misión o un juego de clase y tus primeras palabras brotarán aquí.",
+      "start": "Empezar la misión",
+      "open": "Abrir tu jardín",
+      "close": "Cerrar"
+    },
+    "stageUp": {
+      "title": "¡Tu árbol creció!",
+      "body": "Ahora es un {stage}.",
+      "continue": "Seguir creciendo"
+    }
+  },
   "wordQuest": {
     "title": "Misión diaria",
     "exit": "Salir de la misión",

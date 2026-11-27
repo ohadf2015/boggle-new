@@ -23,6 +23,7 @@ import { toVocabularyWords } from '@/lib/education/practiceWordShape';
 import { utcDay } from '@/lib/education/practiceStreak';
 import { pickQuestLesson, planQuest, questAfterStrengths, type QuestPlan } from '@/lib/education/wordQuest/questPlan';
 import type { WordMemoryResponse } from '@/lib/education/wordMemoryRead';
+import { wordTree, type WordTree } from '@/lib/education/wordTree/wordTree';
 import type { WordResult } from '@/lib/education/wordMemory';
 import type { Language } from '@/shared/types/game';
 
@@ -30,10 +31,15 @@ const NOT_SAVED: QuestOutcome = { xp: null, streak: null, after: null };
 
 function QuestSession({
   plan,
+  userId,
+  before,
   onExit,
   refetchMemory,
 }: {
   plan: QuestPlan;
+  userId: string;
+  /** The whole tree when the quest was dealt; null when the memory could not be read then. */
+  before: WordTree | null;
   onExit: () => void;
   refetchMemory: () => Promise<{ data?: WordMemoryResponse }>;
 }) {
@@ -57,7 +63,12 @@ function QuestSession({
     });
     if (xp === null) return NOT_SAVED;
     const fresh = await refetchMemory().then((r) => r.data ?? null, () => null);
-    return { xp, streak: streakRef.current, after: fresh ? questAfterStrengths(plan, fresh.words) : null };
+    return {
+      xp,
+      streak: streakRef.current,
+      after: fresh ? questAfterStrengths(plan, fresh.words) : null,
+      tree: fresh && before ? { userId, before, after: wordTree(fresh.words) } : null,
+    };
   };
 
   return <WordQuest plan={plan} onExit={onExit} onFinish={onFinish} />;
@@ -75,11 +86,13 @@ export default function WordQuestPageClient() {
   const memoryFailed = memory.isError;
 
   const [plan, setPlan] = useState<QuestPlan | null>(null);
+  const [before, setBefore] = useState<WordTree | null>(null);
   const buildPlan = useCallback(() => {
     // Plan only once the memory answered (or failed): a late read must not reorder a dealt quest.
     const memoryWords = memoryData?.words ?? (memoryFailed ? [] : null);
     if (!userId || lessons === null || memoryWords === null) return;
     const today = utcDay(Date.now());
+    setBefore(memoryData ? wordTree(memoryData.words) : null);
     const shaped = lessons.map((l) => ({ id: l.id, language: (l.language || 'en') as Language, words: toVocabularyWords(l.words) }));
     const lessonId = pickQuestLesson(shaped.map((l) => ({ id: l.id, wordCount: l.words.length })), memoryWords, today, lessonParam);
     const lesson = shaped.find((l) => l.id === lessonId);
@@ -131,7 +144,7 @@ export default function WordQuestPageClient() {
 
   return (
     <PracticeSessionProvider studentId={user.id} lessonId={plan.lessonId}>
-      <QuestSession plan={plan} onExit={onExit} refetchMemory={memory.refetch} />
+      <QuestSession plan={plan} userId={user.id} before={before} onExit={onExit} refetchMemory={memory.refetch} />
     </PracticeSessionProvider>
   );
 }

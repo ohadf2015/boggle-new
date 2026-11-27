@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * DEV-ONLY: `/student/quest/preview?view=quest|intro|meaning|detective|fill|end&lesson=en|he|ru&word=<word>`
+ * DEV-ONLY: `/student/quest/preview?view=quest|intro|meaning|detective|fill|end|tree-stages|garden&lesson=en|he|ru&word=<word>`
  * drives the real quest screens from fixture lessons (long definitions, a
  * multi-word and a hyphenated word, a Hebrew and a Russian lesson).
  */
@@ -13,7 +13,10 @@ import { QuestChoiceTask } from '@/components/education/wordQuest/QuestChoiceTas
 import { QuestFillTask } from '@/components/education/wordQuest/QuestFillTask';
 import { QuestEnd } from '@/components/education/wordQuest/QuestEnd';
 import { planQuest, type QuestLessonWord, type QuestMemoryWord, type QuestTaskType } from '@/lib/education/wordQuest/questPlan';
-import type { Strength } from '@/lib/education/wordMemory';
+import type { Strength, StoredStrength } from '@/lib/education/wordMemory';
+import { TREE_STAGES, TREE_THRESHOLDS, wordTree } from '@/lib/education/wordTree/wordTree';
+import { WordTreeArt } from '@/components/education/wordTree/WordTreeArt';
+import { WordGardenSheet } from '@/components/education/wordTree/WordGardenSheet';
 import type { Language } from '@/shared/types/game';
 
 const TODAY = '2026-11-28';
@@ -60,6 +63,21 @@ const FIXTURES: Record<string, { language: Language; words: QuestLessonWord[]; m
   },
 };
 
+const treeWord = (word: string, strength: Strength, due = false) => ({
+  lessonId: 'preview', word, strength, storedStrength: (strength === 'seed' ? 'sprout' : strength) as StoredStrength, due,
+  nextReviewDate: TODAY, lastReviewDate: TODAY,
+});
+/** A tree with every kind of sprite: leaves, flowers, fruit and two words that need water. */
+const GARDEN_WORDS = [
+  ...['burrow', 'nocturnal', 'habitat'].map((w) => treeWord(w, 'flower')),
+  ...['migrate', 'predator'].map((w) => treeWord(w, 'plant')),
+  treeWord('camouflage', 'gold'),
+  treeWord('ice cream', 'sprout', true),
+  treeWord('well-known', 'plant', true),
+  ...Array.from({ length: 6 }, (_, i) => treeWord(`word ${i + 1}`, 'flower')),
+];
+const flowersTree = (n: number) => wordTree(Array.from({ length: n }, (_, i) => treeWord(`f${i}`, 'flower')));
+
 export default function QuestPreviewClient() {
   const params = useSearchParams();
   const view = params?.get('view') ?? 'quest';
@@ -74,13 +92,40 @@ export default function QuestPreviewClient() {
     return Object.fromEntries(plan.words.map((w, i) => [w.word, i % 3 === 2 ? w.before : grow[w.before]]));
   }, [plan]);
 
+  // ?tree=up crosses into Young tree (stage-up moment); otherwise it grows inside the stage.
+  const treeOutcome = { userId: 'preview', before: flowersTree(params?.get('tree') === 'up' ? 9 : 11), after: flowersTree(12) };
   if (view === 'quest' || view === 'intro') {
-    return <WordQuest plan={plan} onExit={noop} onFinish={async () => ({ xp: 18, streak: 3, after })} />;
+    return <WordQuest plan={plan} onExit={noop} onFinish={async () => ({ xp: 18, streak: 3, after, tree: treeOutcome })} />;
   }
   if (view === 'end') {
     return (
       <QuestFrame testId="quest-screen">
-        <QuestEnd words={plan.words} correct={11} total={13} outcome={{ xp: 18, streak: 3, after }} onDone={noop} />
+        <QuestEnd words={plan.words} correct={11} total={13} outcome={{ xp: 18, streak: 3, after, tree: treeOutcome }} onDone={noop} />
+      </QuestFrame>
+    );
+  }
+  if (view === 'tree-stages') {
+    return (
+      <QuestFrame testId="quest-screen">
+        <div className="grid grid-cols-3 gap-3 py-4 lg:grid-cols-6">
+          {TREE_STAGES.map((stage, i) => {
+            const n = Math.ceil(TREE_THRESHOLDS[i] / 3);
+            const tree = { ...flowersTree(n), leaves: i, flowers: Math.max(0, i - 2), fruits: Math.max(0, i - 4), dry: i === 3 ? 1 : 0 };
+            return (
+              <figure key={stage} className="flex flex-col items-center gap-1">
+                <WordTreeArt tree={tree} label={stage} className="w-full" />
+                <figcaption className="font-neo-display text-sm font-black">{stage}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </QuestFrame>
+    );
+  }
+  if (view === 'garden') {
+    return (
+      <QuestFrame testId="quest-screen">
+        <WordGardenSheet open onOpenChange={noop} words={GARDEN_WORDS} tree={wordTree(GARDEN_WORDS)} questHref="#" />
       </QuestFrame>
     );
   }

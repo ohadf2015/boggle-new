@@ -1,5 +1,38 @@
 // Ja translations
 const ja = {
+  "wordTree": {
+    "title": "ことばの木",
+    "growing": "{count}個の言葉が育っているよ",
+    "sinceLast": "前回から+{count}",
+    "toNext": "{stage}まであと{count}語",
+    "nextStage": "次は{stage}",
+    "fullyGrown": "大きく育ったよ！",
+    "needsWater": "水やりが必要",
+    "needsWaterCount": "{count}個が水やり待ち",
+    "questGrew": "木が育ったよ",
+    "questPoints": "+{count} 成長",
+    "homeAria": "ことばの木：{stage}。ことばの庭をひらく",
+    "stage": {
+      "seed": "たね",
+      "sapling": "なえぎ",
+      "young": "わかい木",
+      "leafy": "しげった木",
+      "blossom": "花さく木",
+      "golden": "金色の木"
+    },
+    "garden": {
+      "title": "ことばの庭",
+      "empty": "クエストやクラスのゲームをすると、最初の言葉がここで芽を出すよ。",
+      "start": "クエストを始める",
+      "open": "庭をひらく",
+      "close": "閉じる"
+    },
+    "stageUp": {
+      "title": "木が育ったよ！",
+      "body": "いまは「{stage}」だよ。",
+      "continue": "もっと育てよう"
+    }
+  },
   "wordQuest": {
     "title": "デイリークエスト",
     "exit": "クエストをやめる",

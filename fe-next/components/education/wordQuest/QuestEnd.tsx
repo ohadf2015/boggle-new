@@ -6,6 +6,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { DirectionalIcon } from '@/components/ui/DirectionalIcon';
 import { STRENGTHS, type Strength } from '@/lib/education/wordMemory';
 import type { QuestWord } from '@/lib/education/wordQuest/questPlan';
+import type { WordTree } from '@/lib/education/wordTree/wordTree';
+import { QuestTreeGrowth } from '@/components/education/wordTree/QuestTreeGrowth';
 import { cn } from '@/lib/utils';
 import { CelebrationBurst } from '@/components/education/motion/CelebrationBurst';
 import { QUEST_MASCOT, QUEST_PRIMARY, StageBadge } from './QuestChrome';
@@ -17,6 +19,8 @@ export interface QuestOutcome {
   streak: number | null;
   /** Each word's stage after the quest, from the server word memory (null when it could not be read). */
   after: Record<string, Strength> | null;
+  /** The student's whole word tree before and after this quest (null when the memory could not be read back). */
+  tree?: { userId: string; before: WordTree; after: WordTree } | null;
 }
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
@@ -93,6 +97,8 @@ export function QuestEnd({
         ) : null}
         <Stat order={2} testId="quest-correct" icon={<Target aria-hidden className="size-4" />}>{t('wordQuest.end.correct', '{correct}/{total} right', { correct, total })}</Stat>
       </div>
+
+      {outcome?.tree && <QuestTreeGrowth userId={outcome.tree.userId} before={outcome.tree.before} after={outcome.tree.after} />}
 
       <section aria-labelledby="quest-words-title" className="edu-card flex min-h-0 flex-col px-3 py-2">
         <h2 id="quest-words-title" className="font-neo-display text-lg font-black">{t('wordQuest.end.wordsTitle', 'Your words')}</h2>

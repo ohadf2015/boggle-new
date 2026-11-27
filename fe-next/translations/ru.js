@@ -1,5 +1,38 @@
 // RU translations
 const ru = {
+  "wordTree": {
+    "title": "Твоё дерево слов",
+    "growing": "Растёт слов: {count}",
+    "sinceLast": "+{count} с прошлого раза",
+    "toNext": "До стадии «{stage}»: {count} сл.",
+    "nextStage": "Дальше: {stage}",
+    "fullyGrown": "Дерево выросло!",
+    "needsWater": "Нужно полить",
+    "needsWaterCount": "Нужно полить: {count}",
+    "questGrew": "Твоё дерево выросло",
+    "questPoints": "+{count} роста",
+    "homeAria": "Твоё дерево слов: {stage}. Открыть Сад слов",
+    "stage": {
+      "seed": "Семечко",
+      "sapling": "Росток",
+      "young": "Молодое дерево",
+      "leafy": "Пышное дерево",
+      "blossom": "Цветущее дерево",
+      "golden": "Золотое дерево"
+    },
+    "garden": {
+      "title": "Сад слов",
+      "empty": "Сыграй квест или игру с классом, и здесь прорастут первые слова.",
+      "start": "Начать квест",
+      "open": "Открыть сад",
+      "close": "Закрыть"
+    },
+    "stageUp": {
+      "title": "Твоё дерево выросло!",
+      "body": "Теперь это {stage}.",
+      "continue": "Расти дальше"
+    }
+  },
   "wordQuest": {
     "title": "Ежедневный квест",
     "exit": "Выйти из квеста",

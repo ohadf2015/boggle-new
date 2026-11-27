@@ -1,5 +1,38 @@
 // HE translations
 const he = {
+  "wordTree": {
+    "title": "עץ המילים שלך",
+    "growing": "{count} מילים צומחות",
+    "sinceLast": "+{count} מאז הפעם הקודמת",
+    "toNext": "עוד {count} מילים ל{stage}",
+    "nextStage": "השלב הבא: {stage}",
+    "fullyGrown": "העץ גדל עד הסוף!",
+    "needsWater": "צריכה השקיה",
+    "needsWaterCount": "{count} צריכות השקיה",
+    "questGrew": "העץ שלך גדל",
+    "questPoints": "+{count} צמיחה",
+    "homeAria": "עץ המילים שלך: {stage}. פתיחת גן המילים",
+    "stage": {
+      "seed": "זרע",
+      "sapling": "נטיעה",
+      "young": "עץ צעיר",
+      "leafy": "עץ עלים",
+      "blossom": "עץ פורח",
+      "golden": "עץ זהב"
+    },
+    "garden": {
+      "title": "גן המילים",
+      "empty": "שחקו משימה או משחק כיתה, והמילים הראשונות ינבטו כאן.",
+      "start": "יוצאים למשימה",
+      "open": "לגן המילים",
+      "close": "סגירה"
+    },
+    "stageUp": {
+      "title": "העץ שלך גדל!",
+      "body": "עכשיו הוא {stage}.",
+      "continue": "ממשיכים לגדול"
+    }
+  },
   "wordQuest": {
     "title": "משימה יומית",
     "exit": "יציאה מהמשימה",
