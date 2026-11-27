@@ -39,7 +39,8 @@ export type ServerXpType =
   | 'lesson_completion'
   | 'matching'
   | 'spelling'
-  | 'blitz';
+  | 'blitz'
+  | 'daily_quest';
 
 export interface PracticeXpPayload {
   type: ServerXpType;
@@ -53,8 +54,10 @@ export function practiceXpPayload(round: FinishedPracticeRound): PracticeXpPaylo
   switch (round.type) {
     // A four-choice vocabulary quiz has the shape and the formula of a
     // flashcard round, and the server has no type of its own for it.
-    case 'vocab_focus':
     case 'daily_quest':
+      return { type: 'daily_quest', sessionData: { cardsReviewed: reviewed, cardsCorrect: correct } };
+
+    case 'vocab_focus':
     case 'flashcard':
       return {
         type: 'flashcard',

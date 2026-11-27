@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { PracticeSessionXp } from "@/backend/modules/educationXpManager";
+import { EDUCATION_XP_CONFIG, type PracticeSessionXp } from "@/backend/modules/educationXpManager";
 import logger from "@/utils/logger";
 import { REVIEW_RUN_SIZE } from "./missedWordsReview";
 import { PRODUCE_DEFAULT_QUESTION_COUNT } from "./produceQuestions";
@@ -22,6 +22,8 @@ export interface PracticeXpLimits {
   /** Null when the lesson has no readable word list. */
   deckSize: number | null;
   xpLast24h: number;
+  /** Daily quests that already earned XP in the last 24 hours. */
+  questsLast24h: number;
 }
 
 type SessionData = PracticeSessionXp["sessionData"];
@@ -44,8 +46,14 @@ export function capPracticeXpInput(sessionData: SessionData, deckSize: number | 
   return capped;
 }
 
-export function allowedPracticeXp(sessionXp: number, xpLast24h: number): number {
-  return xpLast24h + sessionXp > PRACTICE_DAILY_XP_CAP ? 0 : sessionXp;
+/** A daily quest pays in full once per 24 hours; a repeat earns only the daily practice base. */
+export function allowedPracticeXp(
+  sessionXp: number,
+  xpLast24h: number,
+  quest?: { type: string | null | undefined; questsLast24h: number },
+): number {
+  const xp = quest?.type === "daily_quest" && quest.questsLast24h > 0 ? Math.min(sessionXp, EDUCATION_XP_CONFIG.DAILY_PRACTICE_BASE) : sessionXp;
+  return xpLast24h + xp > PRACTICE_DAILY_XP_CAP ? 0 : xp;
 }
 
 /** Null when the daily total cannot be read in time; the caller then saves the session without XP. */
@@ -72,7 +80,7 @@ export async function readPracticeXpLimits(
       Promise.race([
         admin
           .from("practice_sessions")
-          .select("xp_awarded")
+          .select("xp_awarded, practice_type")
           .eq("student_id", studentId)
           .gte("completed_at", new Date(nowMs - DAY_MS).toISOString())
           .gt("xp_awarded", 0)
@@ -87,9 +95,11 @@ export async function readPracticeXpLimits(
     const lessonFailure = lesson.status === "rejected" ? lesson.reason : lesson.value.error;
     if (lessonFailure) logger.error("Practice XP deck size unavailable, using the fixed ceiling:", lessonFailure);
     const words = lesson.status === "fulfilled" ? (lesson.value.data as { words?: unknown } | null)?.words : null;
+    const rows = (sessions.value.data ?? []) as Array<{ xp_awarded: number | null; practice_type?: string | null }>;
     return {
       deckSize: Array.isArray(words) && words.length > 0 ? words.length : null,
-      xpLast24h: (sessions.value.data ?? []).reduce((sum, row) => sum + ((row as { xp_awarded: number }).xp_awarded ?? 0), 0),
+      xpLast24h: rows.reduce((sum, row) => sum + (row.xp_awarded ?? 0), 0),
+      questsLast24h: rows.filter((row) => row.practice_type === "daily_quest").length,
     };
   } catch (err) {
     logger.error("Practice XP daily total unavailable, saving session without XP:", err);

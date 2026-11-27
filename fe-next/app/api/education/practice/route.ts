@@ -354,6 +354,7 @@ export async function PATCH(request: NextRequest) {
         : practiceType === 'spelling' ? 'spelling'
         : practiceType === 'blitz' ? 'blitz'
         : practiceType === 'vocab_focus' ? 'flashcard' // 4-choice quiz → cards reviewed/correct
+        : practiceType === 'daily_quest' ? 'daily_quest'
         : 'flashcard';
 
       const xpSession: PracticeSessionXp = {
@@ -400,6 +401,7 @@ export async function PATCH(request: NextRequest) {
               streakDays,
             }).totalXp,
             xpLimits.xpLast24h,
+            { type: practiceType, questsLast24h: xpLimits.questsLast24h },
           )
         : 0;
 
