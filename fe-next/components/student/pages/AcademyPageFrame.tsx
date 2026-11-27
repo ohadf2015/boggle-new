@@ -74,7 +74,7 @@ export function AcademyPageFrame({ title, art, badge, toolbar, regionLabel, pend
   const rail = layout.chrome === 'rail';
   const wide = layout.chrome === 'wide';
 
-  const dock = <AcademyDock locale={language} reviewCount={0} big={wide} iconOnly={rail} />;
+  const dock = <AcademyDock locale={language} big={wide} iconOnly={rail} />;
 
   return (
     <div

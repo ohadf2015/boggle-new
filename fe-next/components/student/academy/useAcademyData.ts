@@ -14,9 +14,10 @@ import { useWinStreak } from '@/hooks/useWinStreak';
 import { mergeStudentLessons } from '@/lib/education/mergeLessons';
 import type { VocabularyLevel } from '@/lib/supabase/education/types';
 import { totalStars } from './academyNodes';
+import type { QuestEntry } from './QuestEntryBridge';
 
 /** `reviewPending`: the due count is not read yet, so nothing it decides may render. */
-export type AcademyData = ReturnType<typeof useAcademyData> & { reviewCount: number; reviewPending?: boolean };
+export type AcademyData = ReturnType<typeof useAcademyData> & { reviewCount: number; reviewPending?: boolean; quest?: QuestEntry | null };
 
 export function useAcademyData(level: VocabularyLevel | null | undefined) {
   const { lessons, isLoading } = useStudentProgress();

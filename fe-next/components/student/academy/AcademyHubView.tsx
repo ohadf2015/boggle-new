@@ -418,7 +418,7 @@ export function AcademyHubView(props: AcademyHubViewProps) {
           <div className={cn(wide && 'shrink-0 justify-self-end', rail && 'shrink-0')}>
             <AcademyDock
               locale={language}
-              reviewCount={data.reviewCount}
+              quest={data.quest ?? null}
               onOpenClass={classroomId ? () => setClassOpen(true) : undefined}
               onSolo={!ready || action.kind !== 'solo' ? goSolo : undefined}
               big={wide}

@@ -7,13 +7,15 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { BookOpen, Sparkles, Trophy, User, Users } from 'lucide-react';
+import { BookOpen, Compass, Sparkles, Trophy, User, Users } from 'lucide-react';
+import posthog from '@/lib/analytics/lazyPosthog';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { InkPanel, Medallion, type Tone } from './chrome';
 
 interface Props {
   locale: string;
-  reviewCount: number;
+  /** Daily Quest: its lesson and that lesson's due words (due null while unknown). Omitted: plain quest link; null: no quest item. */
+  quest?: { lessonId: string | null; due: number | null } | null;
   onOpenClass?: () => void;
   /** Secondary solo practice — only when the hero is not already solo. */
   onSolo?: () => void;
@@ -57,7 +59,7 @@ function Item({ tone, icon, label, badge, big, iconOnly }: { tone: Tone; icon: R
   );
 }
 
-export function AcademyDock({ locale, reviewCount, onOpenClass, onSolo, big = false, iconOnly = false }: Props) {
+export function AcademyDock({ locale, quest = { lessonId: null, due: null }, onOpenClass, onSolo, big = false, iconOnly = false }: Props) {
   const { t } = useLanguage();
   const ITEM = itemClass(big, iconOnly);
   // Inline: some global mobile rules pad every <button> (the padding utilities lose to them).
@@ -72,17 +74,34 @@ export function AcademyDock({ locale, reviewCount, onOpenClass, onSolo, big = fa
           tone="teal"
           icon={<BookOpen className={`${icon} fill-neo-cream`} strokeWidth={2.5} />}
           label={t('academy.student.dockLessons', 'Lessons')}
-          badge={
-            reviewCount > 0 ? (
-              <span className="absolute -top-2 end-1" aria-label={t('academy.student.reviewDueAria', '{count} words to review', { count: reviewCount })}>
-                <Medallion tone="pink" size={20} shadow={1}>
-                  <span className="font-neo-display text-xs font-black leading-none text-neo-black">{reviewCount}</span>
-                </Medallion>
-              </span>
-            ) : undefined
-          }
         />
       </Link>
+      {quest && (
+        <Link
+          href={`/${locale}/student/quest${quest.lessonId ? `?lesson=${encodeURIComponent(quest.lessonId)}` : ''}`}
+          data-testid="academy-dock-quest"
+          onClick={() => posthog.capture('student_quest_cta_clicked', { due: quest.due })}
+          className={ITEM}
+          style={ITEM_PAD}
+        >
+          <Item
+            big={big}
+            iconOnly={iconOnly}
+            tone="ember"
+            icon={<Compass className={`${icon} fill-neo-cream`} strokeWidth={2.5} />}
+            label={t('student.today.questShort', 'Quest')}
+            badge={
+              quest.due ? (
+                <span data-testid="academy-dock-quest-due" className="absolute -top-2 end-1" aria-label={t('academy.student.reviewDueAria', '{count} words to review', { count: quest.due })}>
+                  <Medallion tone="pink" size={20} shadow={1}>
+                    <span className="font-neo-display text-xs font-black leading-none text-neo-black">{quest.due}</span>
+                  </Medallion>
+                </span>
+              ) : undefined
+            }
+          />
+        </Link>
+      )}
       {onOpenClass && (
         <button type="button" onClick={onOpenClass} data-testid="academy-dock-class" className={ITEM} style={ITEM_PAD}>
           <Item big={big} iconOnly={iconOnly} tone="lime" icon={<Users className={`${icon} fill-neo-cream`} strokeWidth={2.5} />} label={t('academy.student.dockClass', 'Class')} />

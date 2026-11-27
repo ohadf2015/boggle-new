@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, act } from '@testing-library/react';
 
 const { viewProps, joinMock, liveRef, academyData } = vi.hoisted(() => ({
-  academyData: { reviewLessonId: null, reviewWords: [] },
+  academyData: { reviewLessonId: null, reviewWords: [], lessons: [] },
   viewProps: { current: null as null | Record<string, unknown> },
   joinMock: vi.fn(),
   liveRef: { game: null as null | Record<string, unknown>, socket: {} },
@@ -17,6 +17,7 @@ vi.mock('@/components/student/useClassroomGameJoin', () => ({ useClassroomGameJo
 vi.mock('@/hooks/useClassroomRewardListener', () => ({ useClassroomRewardListener: () => ({ reward: null, clearReward: vi.fn() }) }));
 vi.mock('../useAcademyData', () => ({ useAcademyData: () => academyData }));
 vi.mock('../ReviewCountBridge', () => ({ ReviewCountBridge: () => null }));
+vi.mock('../QuestEntryBridge', () => ({ QuestEntryBridge: () => null }));
 
 import { AcademyHub } from '../AcademyHub';
 import { AUTO_JOIN_DELAY_MS } from '@/components/student/useClassroomAutoJoin';

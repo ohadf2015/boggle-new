@@ -35,7 +35,7 @@ export function StudentAcademyTop({ nav, title, topDock }: { nav: ResolvedEducat
         <AcademyPlaque title={title ?? (tab ? t(tab.labelKey) : '')} compact={topDock} />
         {topDock && (
           <div className="shrink-0">
-            <AcademyDock locale={nav.locale} reviewCount={0} iconOnly />
+            <AcademyDock locale={nav.locale} iconOnly />
           </div>
         )}
       </div>
@@ -48,7 +48,7 @@ export function StudentAcademyDock({ nav }: { nav: ResolvedEducationNav }) {
   return (
     <div className="shrink-0 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] pt-2 sm:px-6 sm:pb-4">
       <div className="mx-auto w-full max-w-xl">
-        <AcademyDock locale={nav.locale} reviewCount={0} />
+        <AcademyDock locale={nav.locale} />
       </div>
     </div>
   );
