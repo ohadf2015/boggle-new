@@ -168,6 +168,9 @@ export function AcademyHubView(props: AcademyHubViewProps) {
     [data.lessons, language, classroomId],
   );
   const warmup = useMemo(() => studentWarmup(data.lessons, language, classroomId), [data.lessons, language, classroomId]);
+  const questHref = `/${language}/student/quest${data.quest?.lessonId ? `?lesson=${encodeURIComponent(data.quest.lessonId)}` : ''}`;
+  const treeButton = (size: string) =>
+    ready && data.quest && userId && !isGuest ? <HomeTreeButton userId={userId} questHref={questHref} className={cn('shrink-0', size)} /> : null;
   // Due-soon card: the next open assignment lands within 24h. Overdue nudge:
   // only when its once-per-day throttle allows it; marking happens in the
   // effect below, after the card has actually mounted.
@@ -364,7 +367,6 @@ export function AcademyHubView(props: AcademyHubViewProps) {
           ref={bottomRef}
           style={zoom}
           className={cn(
-            'relative',
             wide && hub.sideCard
               ? 'grid w-full grid-cols-[minmax(0,1fr)_minmax(0,40rem)_minmax(max-content,1fr)] items-end gap-5'
               : wide
@@ -374,13 +376,6 @@ export function AcademyHubView(props: AcademyHubViewProps) {
                   : 'mx-auto flex w-full max-w-xl flex-col gap-2.5',
           )}
         >
-          {ready && data.quest && userId && !isGuest && (
-            <HomeTreeButton
-              userId={userId}
-              questHref={`/${language}/student/quest${data.quest.lessonId ? `?lesson=${encodeURIComponent(data.quest.lessonId)}` : ''}`}
-              className="absolute bottom-full end-1 mb-2"
-            />
-          )}
           {wide && hub.sideCard && (
             <div className="justify-self-start">
               {ready && pageTitle ? (
@@ -396,11 +391,22 @@ export function AcademyHubView(props: AcademyHubViewProps) {
               ? <AcademyMascot mood={mascotMood} reducedMotion={reducedMotion} />
               : <div aria-hidden="true" data-testid="academy-mascot-slot" className="h-16" />)}
             {ready && isLive && props.autoJoinPending && props.onStayHere && <ClassroomAutoJoinNotice onStay={props.onStayHere} />}
-            {ready && classroomId && !isLive && action.kind !== 'waiting' && (
-              <p role="status" data-testid="academy-waiting-for-teacher" className="edu-card pointer-events-auto px-3 py-1.5 text-center font-neo-display text-sm font-black uppercase leading-tight shadow-edu-lip-sm [overflow-wrap:anywhere]">
-                {t('academy.student.waitingForTeacher', 'Waiting for your teacher')}
-              </p>
-            )}
+            {/* Phone: the tree shares the row above the hero action, in flow, so the map sizes around it. */}
+            {(() => {
+              const pill = ready && classroomId && !isLive && action.kind !== 'waiting' && (
+                <p role="status" data-testid="academy-waiting-for-teacher" className="edu-card pointer-events-auto min-w-0 flex-1 px-3 py-1.5 text-center font-neo-display text-sm font-black uppercase leading-tight shadow-edu-lip-sm [overflow-wrap:anywhere]">
+                  {t('academy.student.waitingForTeacher', 'Waiting for your teacher')}
+                </p>
+              );
+              const tree = wide || rail ? null : treeButton('w-12');
+              if (!tree) return pill || null;
+              return (
+                <div className="flex items-end gap-2">
+                  {pill || <span className="flex-1" />}
+                  {tree}
+                </div>
+              );
+            })()}
             {noClass ? null : ready ? (
               <AcademyCta
                 kind={action.kind}
@@ -424,15 +430,19 @@ export function AcademyHubView(props: AcademyHubViewProps) {
               />
             )}
           </div>
-          <div className={cn(wide && 'shrink-0 justify-self-end', rail && 'shrink-0')}>
-            <AcademyDock
-              locale={language}
-              quest={data.quest ?? null}
-              onOpenClass={classroomId ? () => setClassOpen(true) : undefined}
-              onSolo={!ready || action.kind !== 'solo' ? goSolo : undefined}
-              big={wide}
-              iconOnly={rail}
-            />
+          {/* Wide and phone-on-its-side: the tree sits beside the dock, in flow, never over the map. */}
+          <div className={cn('flex items-end gap-1', wide && 'shrink-0 justify-self-end gap-2', rail && 'shrink-0')}>
+            {(wide || rail) && treeButton(wide ? 'w-20' : 'w-11')}
+            <div className="min-w-0 flex-1">
+              <AcademyDock
+                locale={language}
+                quest={data.quest ?? null}
+                onOpenClass={classroomId ? () => setClassOpen(true) : undefined}
+                onSolo={!ready || action.kind !== 'solo' ? goSolo : undefined}
+                big={wide}
+                iconOnly={rail}
+              />
+            </div>
           </div>
         </div>
       </div>

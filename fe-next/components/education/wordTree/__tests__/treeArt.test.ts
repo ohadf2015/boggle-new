@@ -15,6 +15,12 @@ describe('treeSprites', () => {
     for (const d of s) expect(d.y).toBeGreaterThan(70);
   });
 
+  it('a small canopy shows only as many sprites as it has room for, a bit of each kind', () => {
+    const s = treeSprites({ stage: 'sapling', leaves: 3, flowers: 3, fruits: 0, dry: 0 });
+    expect(s.length).toBeLessThanOrEqual(4);
+    expect(new Set(s.map((x) => x.kind))).toEqual(new Set(['leaf', 'flower']));
+  });
+
   it('keeps every sprite inside the art box and is stable between renders', () => {
     const a = treeSprites({ stage: 'golden', leaves: 6, flowers: 5, fruits: 4, dry: 3 });
     expect(a).toEqual(treeSprites({ stage: 'golden', leaves: 6, flowers: 5, fruits: 4, dry: 3 }));

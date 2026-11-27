@@ -30,12 +30,9 @@ export function HomeTreeButton({ userId, questHref, className }: { userId: strin
         data-testid="academy-tree"
         onClick={() => setGarden(true)}
         aria-label={t('wordTree.homeAria', 'Your word tree: {stage}. Open the Word Garden', { stage })}
-        className={cn('pointer-events-auto relative flex w-20 flex-col items-center rounded-neo', EDU_FOCUS, growth.gained > 0 && !reduced && s.pulseOnce, className)}
+        className={cn('pointer-events-auto relative flex aspect-square items-center justify-center rounded-full border-[3px] border-neo-black bg-edu-surface p-0.5 shadow-edu-lip-sm', EDU_FOCUS, growth.gained > 0 && !reduced && s.pulseOnce, className)}
       >
-        <WordTreeArt tree={tree} fromPoints={fromPoints} label={stage} className="w-full drop-shadow-[0_3px_0_rgb(16_17_20/0.35)]" />
-        <span className="-mt-2 whitespace-nowrap rounded-full border-2 border-neo-black bg-edu-surface px-1.5 font-neo-display text-[11px] font-black leading-4 text-edu-ink">
-          {stage}
-        </span>
+        <WordTreeArt tree={tree} fromPoints={fromPoints} label={stage} className="w-full" />
         {growth.gained > 0 && (
           <span
             aria-hidden
