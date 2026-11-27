@@ -1,5 +1,71 @@
 // Es translations
 const es = {
+  "wordQuest": {
+    "title": "Misión diaria",
+    "exit": "Salir de la misión",
+    "progress": "Progreso de la misión",
+    "combo": "{count} seguidas",
+    "stars": "{count} estrellas",
+    "loading": "Preparando tu misión…",
+    "intro": {
+      "summary": "{count} tareas rápidas · unos 5 minutos",
+      "new": "Nueva",
+      "start": "Empezar la misión"
+    },
+    "detective": {
+      "tag": "Pista",
+      "question": "¿Qué crees que significa {word}?"
+    },
+    "meaning": {
+      "tag": "Significado",
+      "question": "¿Qué significa {word}?"
+    },
+    "right": "¡Sí!",
+    "notQuite": "Casi.",
+    "meansReveal": "{word} significa: {definition}",
+    "next": "Siguiente",
+    "fill": {
+      "tag": "Completa la frase",
+      "blank": "espacio en blanco",
+      "buildMeaning": "Forma la palabra que significa: {definition}",
+      "unscramble": "Ordena las letras de la palabra",
+      "means": "significa: {definition}",
+      "slotFilled": "Letra {n}: {letter}",
+      "slotEmpty": "Letra {n}: vacía",
+      "yourWord": "Tu palabra: {letters}",
+      "answerWas": "La palabra era {word}",
+      "tile": "Letra {letter}",
+      "hintAria": "Pista: muestra la siguiente letra (cuesta 1 estrella)",
+      "hint": "Pista",
+      "check": "Comprobar",
+      "gotIt": "Entendido"
+    },
+    "stage": {
+      "seed": "Semilla",
+      "sprout": "Brote",
+      "plant": "Planta",
+      "flower": "Flor",
+      "gold": "Oro"
+    },
+    "end": {
+      "title": "¡Misión cumplida!",
+      "grew": "{count} palabras crecieron hoy",
+      "practised": "Practicaste {count} palabras",
+      "saving": "Guardando…",
+      "notSaved": "No se pudo guardar esta vez",
+      "xp": "+{xp} XP",
+      "streak": "Racha de {count} días",
+      "correct": "{correct}/{total} correctas",
+      "wordsTitle": "Tus palabras"
+    },
+    "signedOutTitle": "Únete a tu clase para empezar misiones",
+    "signedOutBody": "Tu misión se arma con las palabras de tu clase. Inicia sesión o únete a una clase primero.",
+    "loadErrorTitle": "No se pudieron cargar tus palabras",
+    "loadErrorBody": "Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "emptyTitle": "Aún no hay palabras",
+    "emptyBody": "Cuando tu docente añada una lección, tu misión diaria estará aquí."
+  },
   "wordVerdict": {
     "tooShort": "Muy corta: {min}+ letras",
     "tooLong": "Muy larga: máx. {max} letras",
@@ -14732,6 +14798,7 @@ const es = {
       "streak": "Mantén tu racha de {count} días",
       "streakDone": "Racha encendida hoy",
       "warmupCta": "Calienta para el juego",
+      "questShort": "Misión",
       "play": "Jugar"
     }
   },

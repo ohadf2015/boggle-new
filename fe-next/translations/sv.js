@@ -1,5 +1,71 @@
 // Sv translations
 const sv = {
+  "wordQuest": {
+    "title": "Dagens uppdrag",
+    "exit": "Lämna uppdraget",
+    "progress": "Framsteg i uppdraget",
+    "combo": "{count} i rad",
+    "stars": "{count} stjärnor",
+    "loading": "Packar ditt uppdrag…",
+    "intro": {
+      "summary": "{count} snabba uppgifter · cirka 5 minuter",
+      "new": "Ny",
+      "start": "Starta uppdraget"
+    },
+    "detective": {
+      "tag": "Ledtråd",
+      "question": "Vad tror du att {word} betyder?"
+    },
+    "meaning": {
+      "tag": "Betydelse",
+      "question": "Vad betyder {word}?"
+    },
+    "right": "Ja!",
+    "notQuite": "Inte riktigt.",
+    "meansReveal": "{word} betyder: {definition}",
+    "next": "Nästa",
+    "fill": {
+      "tag": "Fyll i meningen",
+      "blank": "tom plats",
+      "buildMeaning": "Bygg ordet som betyder: {definition}",
+      "unscramble": "Kasta om bokstäverna till rätt ord",
+      "means": "betyder: {definition}",
+      "slotFilled": "Bokstav {n}: {letter}",
+      "slotEmpty": "Bokstav {n}: tom",
+      "yourWord": "Ditt ord: {letters}",
+      "answerWas": "Ordet var {word}",
+      "tile": "Bokstaven {letter}",
+      "hintAria": "Ledtråd: visa nästa bokstav (kostar 1 stjärna)",
+      "hint": "Tips",
+      "check": "Kolla",
+      "gotIt": "Uppfattat"
+    },
+    "stage": {
+      "seed": "Frö",
+      "sprout": "Grodd",
+      "plant": "Planta",
+      "flower": "Blomma",
+      "gold": "Guld"
+    },
+    "end": {
+      "title": "Uppdraget klart!",
+      "grew": "{count} ord växte i dag",
+      "practised": "Du övade på {count} ord",
+      "saving": "Sparar…",
+      "notSaved": "Kunde inte spara den här gången",
+      "xp": "+{xp} XP",
+      "streak": "{count} dagar i rad",
+      "correct": "{correct}/{total} rätt",
+      "wordsTitle": "Dina ord"
+    },
+    "signedOutTitle": "Gå med i din klass för att starta uppdrag",
+    "signedOutBody": "Uppdraget byggs av klassens ord. Logga in eller gå med i en klass först.",
+    "loadErrorTitle": "Kunde inte ladda dina ord",
+    "loadErrorBody": "Kolla anslutningen och försök igen.",
+    "retry": "Försök igen",
+    "emptyTitle": "Inga ord än",
+    "emptyBody": "När din lärare lägger till en lektion väntar dagens uppdrag här."
+  },
   "wordVerdict": {
     "tooShort": "För kort: minst {min} bokstäver",
     "tooLong": "För långt: max {max} bokstäver",
@@ -15096,6 +15162,7 @@ const sv = {
       "streak": "Håll din {count}-dagarslåga vid liv",
       "streakDone": "Lågan tänd idag",
       "warmupCta": "Värm upp inför spelet",
+      "questShort": "Uppdrag",
       "play": "Spela"
     }
   },

@@ -1,5 +1,71 @@
 // Ja translations
 const ja = {
+  "wordQuest": {
+    "title": "デイリークエスト",
+    "exit": "クエストをやめる",
+    "progress": "クエストの進み具合",
+    "combo": "{count}連続",
+    "stars": "スター{count}個",
+    "loading": "クエストを準備中…",
+    "intro": {
+      "summary": "かんたんな問題{count}問・約5分",
+      "new": "新しい",
+      "start": "クエストを始める"
+    },
+    "detective": {
+      "tag": "ヒント",
+      "question": "{word}はどんな意味だと思う？"
+    },
+    "meaning": {
+      "tag": "意味",
+      "question": "{word}の意味は？"
+    },
+    "right": "正解！",
+    "notQuite": "おしい！",
+    "meansReveal": "{word}の意味：{definition}",
+    "next": "次へ",
+    "fill": {
+      "tag": "文をうめよう",
+      "blank": "空らん",
+      "buildMeaning": "「{definition}」という意味の言葉を作ろう",
+      "unscramble": "文字を並べかえて言葉を作ろう",
+      "means": "意味：{definition}",
+      "slotFilled": "{n}文字目：{letter}",
+      "slotEmpty": "{n}文字目：空き",
+      "yourWord": "あなたの答え：{letters}",
+      "answerWas": "正解は{word}",
+      "tile": "文字 {letter}",
+      "hintAria": "ヒント：次の文字を見る（スター1個）",
+      "hint": "ヒント",
+      "check": "答え合わせ",
+      "gotIt": "わかった"
+    },
+    "stage": {
+      "seed": "種",
+      "sprout": "芽",
+      "plant": "苗",
+      "flower": "花",
+      "gold": "金"
+    },
+    "end": {
+      "title": "クエストクリア！",
+      "grew": "今日{count}個の言葉が育ったよ",
+      "practised": "{count}個の言葉を練習したよ",
+      "saving": "保存中…",
+      "notSaved": "今回は保存できませんでした",
+      "xp": "+{xp} XP",
+      "streak": "{count}日連続",
+      "correct": "{correct}/{total}問正解",
+      "wordsTitle": "あなたの言葉"
+    },
+    "signedOutTitle": "クラスに参加してクエストを始めよう",
+    "signedOutBody": "クエストはクラスの言葉から作られます。先にログインするか、クラスに参加してください。",
+    "loadErrorTitle": "言葉を読み込めませんでした",
+    "loadErrorBody": "接続を確認して、もう一度お試しください。",
+    "retry": "もう一度",
+    "emptyTitle": "まだ言葉がありません",
+    "emptyBody": "先生がレッスンを追加すると、ここにデイリークエストが届きます。"
+  },
   "wordVerdict": {
     "tooShort": "短すぎ：{min}文字以上",
     "tooLong": "長すぎ：{max}文字まで",
@@ -14785,6 +14851,7 @@ const ja = {
       "streak": "{count}日の炎をキープ",
       "streakDone": "今日の炎はついた",
       "warmupCta": "ゲーム前にウォームアップ",
+      "questShort": "クエスト",
       "play": "プレイ"
     }
   },

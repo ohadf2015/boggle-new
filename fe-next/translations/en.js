@@ -1,5 +1,71 @@
 // EN translations
 const en = {
+  "wordQuest": {
+    "title": "Daily quest",
+    "exit": "Leave the quest",
+    "progress": "Quest progress",
+    "combo": "{count} in a row",
+    "stars": "{count} stars",
+    "loading": "Packing your quest…",
+    "intro": {
+      "summary": "{count} quick tasks · about 5 minutes",
+      "new": "New",
+      "start": "Start the quest"
+    },
+    "detective": {
+      "tag": "Clue",
+      "question": "What do you think {word} means?"
+    },
+    "meaning": {
+      "tag": "Meaning",
+      "question": "What does {word} mean?"
+    },
+    "right": "Yes!",
+    "notQuite": "Not quite.",
+    "meansReveal": "{word} means: {definition}",
+    "next": "Next",
+    "fill": {
+      "tag": "Fill the sentence",
+      "blank": "blank",
+      "buildMeaning": "Build the word that means: {definition}",
+      "unscramble": "Unscramble the word",
+      "means": "means: {definition}",
+      "slotFilled": "Letter {n}: {letter}",
+      "slotEmpty": "Letter {n}: empty",
+      "yourWord": "Your word: {letters}",
+      "answerWas": "The word was {word}",
+      "tile": "Letter {letter}",
+      "hintAria": "Hint: show the next letter (costs 1 star)",
+      "hint": "Hint",
+      "check": "Check",
+      "gotIt": "Got it"
+    },
+    "stage": {
+      "seed": "Seed",
+      "sprout": "Sprout",
+      "plant": "Plant",
+      "flower": "Flower",
+      "gold": "Gold"
+    },
+    "end": {
+      "title": "Quest complete!",
+      "grew": "{count} words grew today",
+      "practised": "You practised {count} words",
+      "saving": "Saving…",
+      "notSaved": "Couldn't save this time",
+      "xp": "+{xp} XP",
+      "streak": "{count}-day streak",
+      "correct": "{correct}/{total} right",
+      "wordsTitle": "Your words"
+    },
+    "signedOutTitle": "Join your class to start quests",
+    "signedOutBody": "Your quest is built from your class words. Sign in or join a class first.",
+    "loadErrorTitle": "Couldn't load your words",
+    "loadErrorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "emptyTitle": "No words yet",
+    "emptyBody": "When your teacher adds a lesson, your daily quest will be ready here."
+  },
   "wordVerdict": {
     "tooShort": "Too short: {min}+ letters",
     "tooLong": "Too long: {max} letters max",
@@ -13070,6 +13136,7 @@ const en = {
       "streak": "Keep your {count}-day flame",
       "streakDone": "Flame lit today",
       "warmupCta": "Warm up for the game",
+      "questShort": "Quest",
       "play": "Play"
     }
   },

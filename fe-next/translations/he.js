@@ -1,5 +1,71 @@
 // HE translations
 const he = {
+  "wordQuest": {
+    "title": "משימה יומית",
+    "exit": "יציאה מהמשימה",
+    "progress": "התקדמות במשימה",
+    "combo": "{count} ברצף",
+    "stars": "{count} כוכבים",
+    "loading": "אורזים לך משימה…",
+    "intro": {
+      "summary": "{count} משימות קצרות · בערך 5 דקות",
+      "new": "חדשה",
+      "start": "יוצאים לדרך"
+    },
+    "detective": {
+      "tag": "רמז",
+      "question": "מה לדעתך פירוש המילה {word}?"
+    },
+    "meaning": {
+      "tag": "פירוש",
+      "question": "מה פירוש המילה {word}?"
+    },
+    "right": "נכון!",
+    "notQuite": "לא בדיוק.",
+    "meansReveal": "{word} פירושה: {definition}",
+    "next": "הבא",
+    "fill": {
+      "tag": "השלמת משפט",
+      "blank": "מקום ריק",
+      "buildMeaning": "בנו את המילה שפירושה: {definition}",
+      "unscramble": "סדרו את האותיות למילה",
+      "means": "פירוש: {definition}",
+      "slotFilled": "אות {n}: {letter}",
+      "slotEmpty": "אות {n}: ריקה",
+      "yourWord": "המילה שלך: {letters}",
+      "answerWas": "המילה הייתה {word}",
+      "tile": "האות {letter}",
+      "hintAria": "רמז: חשיפת האות הבאה (עולה כוכב אחד)",
+      "hint": "רמז",
+      "check": "בדיקה",
+      "gotIt": "הבנתי"
+    },
+    "stage": {
+      "seed": "זרע",
+      "sprout": "נבט",
+      "plant": "שתיל",
+      "flower": "פרח",
+      "gold": "זהב"
+    },
+    "end": {
+      "title": "המשימה הושלמה!",
+      "grew": "{count} מילים צמחו היום",
+      "practised": "תרגלת {count} מילים",
+      "saving": "שומרים…",
+      "notSaved": "לא הצלחנו לשמור הפעם",
+      "xp": "+{xp} XP",
+      "streak": "רצף של {count} ימים",
+      "correct": "{correct}/{total} נכונות",
+      "wordsTitle": "המילים שלך"
+    },
+    "signedOutTitle": "הצטרפו לכיתה כדי להתחיל משימות",
+    "signedOutBody": "המשימה נבנית מהמילים של הכיתה. צריך להתחבר או להצטרף לכיתה קודם.",
+    "loadErrorTitle": "לא הצלחנו לטעון את המילים",
+    "loadErrorBody": "כדאי לבדוק את החיבור ולנסות שוב.",
+    "retry": "לנסות שוב",
+    "emptyTitle": "עדיין אין מילים",
+    "emptyBody": "כשיתווסף שיעור, המשימה היומית תחכה כאן."
+  },
   "wordVerdict": {
     "tooShort": "קצר מדי: לפחות {min} אותיות",
     "tooLong": "ארוך מדי: עד {max} אותיות",
@@ -14670,6 +14736,7 @@ const he = {
       "streak": "לשמור על להבה של {count} ימים",
       "streakDone": "הלהבה דולקת היום",
       "warmupCta": "להתחמם לקראת המשחק",
+      "questShort": "משימה",
       "play": "לשחק"
     }
   },

@@ -1,5 +1,71 @@
 // RU translations
 const ru = {
+  "wordQuest": {
+    "title": "Ежедневный квест",
+    "exit": "Выйти из квеста",
+    "progress": "Прогресс квеста",
+    "combo": "{count} подряд",
+    "stars": "Звёзд: {count}",
+    "loading": "Собираем квест…",
+    "intro": {
+      "summary": "Заданий: {count} · около 5 минут",
+      "new": "Новое",
+      "start": "Начать квест"
+    },
+    "detective": {
+      "tag": "Улика",
+      "question": "Как думаешь, что значит {word}?"
+    },
+    "meaning": {
+      "tag": "Значение",
+      "question": "Что значит {word}?"
+    },
+    "right": "Да!",
+    "notQuite": "Не совсем.",
+    "meansReveal": "{word} значит: {definition}",
+    "next": "Дальше",
+    "fill": {
+      "tag": "Дополни предложение",
+      "blank": "пропуск",
+      "buildMeaning": "Собери слово, которое значит: {definition}",
+      "unscramble": "Собери слово из букв",
+      "means": "значит: {definition}",
+      "slotFilled": "Буква {n}: {letter}",
+      "slotEmpty": "Буква {n}: пусто",
+      "yourWord": "Твоё слово: {letters}",
+      "answerWas": "Это было слово {word}",
+      "tile": "Буква {letter}",
+      "hintAria": "Подсказка: открыть следующую букву (стоит 1 звезду)",
+      "hint": "Подсказка",
+      "check": "Проверить",
+      "gotIt": "Понятно"
+    },
+    "stage": {
+      "seed": "Семя",
+      "sprout": "Росток",
+      "plant": "Растение",
+      "flower": "Цветок",
+      "gold": "Золото"
+    },
+    "end": {
+      "title": "Квест пройден!",
+      "grew": "Слов выросло сегодня: {count}",
+      "practised": "Слов потренировано: {count}",
+      "saving": "Сохраняем…",
+      "notSaved": "На этот раз не удалось сохранить",
+      "xp": "+{xp} XP",
+      "streak": "Серия: {count} дн.",
+      "correct": "Верно: {correct}/{total}",
+      "wordsTitle": "Твои слова"
+    },
+    "signedOutTitle": "Вступи в класс, чтобы начать квесты",
+    "signedOutBody": "Квест собирается из слов твоего класса. Сначала войди или вступи в класс.",
+    "loadErrorTitle": "Не удалось загрузить слова",
+    "loadErrorBody": "Проверь подключение и попробуй ещё раз.",
+    "retry": "Попробовать снова",
+    "emptyTitle": "Слов пока нет",
+    "emptyBody": "Когда учитель добавит урок, ежедневный квест появится здесь."
+  },
   "wordVerdict": {
     "tooShort": "Коротко: от {min} букв",
     "tooLong": "Длинно: до {max} букв",
@@ -3390,6 +3456,7 @@ const ru = {
       "streak": "Сохрани огонёк: {count} дн.",
       "streakDone": "Огонёк зажжён",
       "warmupCta": "Разомнись перед игрой",
+      "questShort": "Квест",
       "play": "Играть"
     }
   },
