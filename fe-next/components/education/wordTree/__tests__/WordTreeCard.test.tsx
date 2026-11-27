@@ -49,13 +49,13 @@ describe('WordTreeCard', () => {
     render(<WordTreeCard userId="u1" locale="en" />);
     expect(screen.getByRole('heading').textContent).toBe('wordTree.title: wordTree.stage.sapling');
     expect(screen.getByText('wordTree.growing(9)')).toBeTruthy();
-    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.pointsToNext(3,wordTree.stage.young)');
+    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.wordsToNext(3,wordTree.stage.young)');
   });
 
-  it('names the next stage, and counts the points left once fewer than 10 remain', () => {
+  it('names the next stage, and counts the words left to grow once fewer than 10 remain', () => {
     h.data = memory([word('a', 'sprout')]);
     render(<WordTreeCard userId="u1" locale="en" />);
-    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.pointsToNext(7,wordTree.stage.sapling)');
+    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.wordsToNext(7,wordTree.stage.sapling)');
     h.data = memory(Array.from({ length: 12 }, (_, i) => word(`w${i}`, 'flower')));
     localStorage.clear();
     render(<WordTreeCard userId="u2" locale="en" />);

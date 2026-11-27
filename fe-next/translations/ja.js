@@ -10,7 +10,7 @@ const ja = {
     "needsWaterCount": "{count}個が水やり待ち",
     "growingOne": "{count}個の言葉が育っているよ",
     "needsWaterOne": "{count}個が水やり待ち",
-    "pointsToNext": "{stage}まであと{count}ポイント",
+    "wordsToNext": "あと{count}語育てると{stage}",
     "loadError": "ことばの木を読み込めませんでした。",
     "retry": "もう一度",
     "loadErrorRetry": "ことばの木を読み込めませんでした。もう一度",

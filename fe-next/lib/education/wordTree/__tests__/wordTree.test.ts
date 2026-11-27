@@ -73,6 +73,17 @@ describe('wordTree', () => {
   });
 });
 
+describe('words to the next stage', () => {
+  it('is a real word count: growing that many words one stage each reaches the next stage exactly', () => {
+    const t = wordTree(many(9, 'plant')); // 18 points: Sapling, 12 to Young tree
+    const r = t.next!.remaining;
+    expect(r).toBe(12);
+    const grown = wordTree([...many(9, 'flower'), ...many(r - 9, 'sprout')]); // 9 grew a stage, 3 new words met
+    expect(grown.points).toBe(TREE_THRESHOLDS[2]);
+    expect(grown.stage).toBe('young');
+  });
+});
+
 describe('treeGrowth', () => {
   const now = wordTree(many(12, 'flower'));
 

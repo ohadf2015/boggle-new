@@ -15,7 +15,7 @@ import { useWordTree } from './useWordTree';
 import { growingLabel, thirstyLabel } from './treeLabels';
 import s from './wordTreeMotion.module.css';
 
-/** Close to the next stage, the bar counts the points left. */
+/** Close to the next stage, the bar says how many words must grow one stage (one point each). */
 export const NEAR_NEXT = 10;
 
 const ratioAt = (tree: WordTree, points: number) => {
@@ -54,7 +54,7 @@ export function TreeProgress({ tree, fromPoints }: { tree: WordTree; fromPoints:
         {!next
           ? t('wordTree.fullyGrown', 'Fully grown!')
           : next.remaining < NEAR_NEXT
-            ? t('wordTree.pointsToNext', '{count} points to {stage}', { count: next.remaining, stage: nextName })
+            ? t('wordTree.wordsToNext', 'Grow {count} words to reach {stage}', { count: next.remaining, stage: nextName })
             : t('wordTree.nextStage', 'Next: {stage}', { stage: nextName })}
       </p>
     </div>

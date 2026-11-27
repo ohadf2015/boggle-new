@@ -10,7 +10,7 @@ const es = {
     "needsWaterCount": "{count} necesitan agua",
     "growingOne": "{count} palabra creciendo",
     "needsWaterOne": "{count} necesita agua",
-    "pointsToNext": "{count} puntos para {stage}",
+    "wordsToNext": "Haz crecer {count} palabras para llegar a {stage}",
     "loadError": "No se pudo cargar tu árbol de palabras.",
     "retry": "Reintentar",
     "loadErrorRetry": "No se pudo cargar tu árbol de palabras. Reintentar",

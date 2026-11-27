@@ -10,7 +10,7 @@ const en = {
     "needsWaterCount": "{count} need water",
     "growingOne": "{count} word growing",
     "needsWaterOne": "{count} needs water",
-    "pointsToNext": "{count} points to {stage}",
+    "wordsToNext": "Grow {count} words to reach {stage}",
     "loadError": "Couldn't load your word tree.",
     "retry": "Try again",
     "loadErrorRetry": "Couldn't load your word tree. Try again",

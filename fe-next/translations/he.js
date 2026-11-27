@@ -10,7 +10,7 @@ const he = {
     "needsWaterCount": "{count} צריכות השקיה",
     "growingOne": "מילה אחת צומחת",
     "needsWaterOne": "מילה אחת צריכה השקיה",
-    "pointsToNext": "עוד {count} נקודות ל{stage}",
+    "wordsToNext": "עוד {count} מילים לגדל עד {stage}",
     "loadError": "לא הצלחנו לטעון את עץ המילים.",
     "retry": "לנסות שוב",
     "loadErrorRetry": "לא הצלחנו לטעון את עץ המילים. לנסות שוב",

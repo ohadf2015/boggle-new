@@ -26,6 +26,7 @@ export interface WordTree {
   stageIndex: number;
   /** 0..1 through the current stage (1 at Golden). */
   progress: number;
+  /** remaining = points to the next stage = how many words must each grow one stage (every stage step is worth one point). */
   next: { stage: TreeStage; remaining: number } | null;
   growing: number;
   leaves: number;

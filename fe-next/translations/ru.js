@@ -10,7 +10,7 @@ const ru = {
     "needsWaterCount": "Нужно полить: {count}",
     "growingOne": "Растёт {count} слово",
     "needsWaterOne": "Нужно полить {count} слово",
-    "pointsToNext": "До стадии «{stage}»: {count} очк.",
+    "wordsToNext": "Вырасти ещё {count} сл. до стадии «{stage}»",
     "loadError": "Не удалось загрузить дерево слов.",
     "retry": "Попробовать снова",
     "loadErrorRetry": "Не удалось загрузить дерево слов. Попробовать снова",
