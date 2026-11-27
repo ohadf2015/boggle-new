@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import React from 'react';
 
-const h = vi.hoisted(() => ({ data: undefined as unknown }));
-vi.mock('@/hooks/useWordMemory', () => ({ useWordMemory: () => ({ data: h.data }) }));
+const h = vi.hoisted(() => ({ data: undefined as unknown, isError: false, refetch: vi.fn() }));
+vi.mock('@/hooks/useWordMemory', () => ({ useWordMemory: () => ({ data: h.data, isError: h.isError, refetch: h.refetch }) }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({
     t: (key: string, fallback?: unknown, params?: Record<string, unknown>) => {
@@ -31,11 +31,17 @@ describe('WordTreeCard', () => {
   beforeEach(() => {
     localStorage.clear();
     h.data = undefined;
+    h.isError = false;
+    h.refetch.mockReset();
   });
 
-  it('waits for the word memory instead of showing a bare seed', () => {
+  it('a failed read says so and retries, instead of loading forever', () => {
+    h.isError = true;
     render(<WordTreeCard userId="u1" locale="en" />);
-    expect(screen.getByTestId('word-tree-card-pending')).toBeTruthy();
+    expect(screen.queryByTestId('word-tree-card-pending')).toBeNull();
+    fireEvent.click(screen.getByTestId('word-tree-retry'));
+    expect(h.refetch).toHaveBeenCalled();
+    expect(screen.getByTestId('word-tree-error').textContent).toContain('wordTree.loadError');
   });
 
   it('shows the stage, how many words grow, and how many words to the next stage when close', () => {
@@ -43,13 +49,13 @@ describe('WordTreeCard', () => {
     render(<WordTreeCard userId="u1" locale="en" />);
     expect(screen.getByRole('heading').textContent).toBe('wordTree.title: wordTree.stage.sapling');
     expect(screen.getByText('wordTree.growing(9)')).toBeTruthy();
-    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.toNext(3,wordTree.stage.young)');
+    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.pointsToNext(3,wordTree.stage.young)');
   });
 
-  it('far from the next stage it only names it', () => {
+  it('names the next stage, and counts the points left once fewer than 10 remain', () => {
     h.data = memory([word('a', 'sprout')]);
     render(<WordTreeCard userId="u1" locale="en" />);
-    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.toNext(7,wordTree.stage.sapling)');
+    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.pointsToNext(7,wordTree.stage.sapling)');
     h.data = memory(Array.from({ length: 12 }, (_, i) => word(`w${i}`, 'flower')));
     localStorage.clear();
     render(<WordTreeCard userId="u2" locale="en" />);
@@ -71,12 +77,19 @@ describe('WordTreeCard', () => {
     expect(screen.queryByTestId('word-tree-gained')).toBeNull();
   });
 
+  it('one word and one thirsty word read in the singular', () => {
+    h.data = memory([word('a', 'plant', true)]);
+    render(<WordTreeCard userId="u1" locale="en" />);
+    expect(screen.getByText('wordTree.growingOne(1)')).toBeTruthy();
+    expect(screen.getByText('wordTree.needsWaterOne(1)')).toBeTruthy();
+  });
+
   it('a wilting word is a gentle "needs water", never a loss', () => {
     localStorage.setItem(KEY, JSON.stringify({ points: 9, stageIndex: 1 }));
     h.data = memory([word('a', 'plant', true), word('b', 'flower'), word('c', 'flower')]);
     render(<WordTreeCard userId="u1" locale="en" />);
     expect(screen.queryByTestId('word-tree-gained')).toBeNull();
-    expect(screen.getByText('wordTree.needsWaterCount(1)')).toBeTruthy();
+    expect(screen.getByText('wordTree.needsWaterOne(1)')).toBeTruthy();
     expect(screen.getAllByTestId('word-tree-dry')).toHaveLength(1);
   });
 });
@@ -104,9 +117,36 @@ describe('Word Garden from the home tree', () => {
     expect(rows[0].querySelector('[data-testid="quest-stage-flower"]')).toBeTruthy();
   });
 
+  it('a failed read on home shows a retry, not nothing', () => {
+    h.data = undefined;
+    h.isError = true;
+    render(<HomeTreeButton userId="u1" questHref="/en/student/quest" />);
+    fireEvent.click(screen.getByTestId('academy-tree-retry'));
+    expect(h.refetch).toHaveBeenCalled();
+    h.isError = false;
+  });
+
   it('shows nothing until the memory answers', () => {
     h.data = undefined;
     render(<HomeTreeButton userId="u1" questHref="/en/student/quest" />);
     expect(screen.queryByTestId('academy-tree')).toBeNull();
+  });
+});
+
+describe('the stage-up celebrates once across surfaces', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('quest end crosses a stage, then the home tree on the same device does not celebrate it again', async () => {
+    const { QuestTreeGrowth } = await import('../QuestTreeGrowth');
+    const { wordTree } = await import('@/lib/education/wordTree/wordTree');
+    const flowers = (n: number) => Array.from({ length: n }, (_, i) => word(`w${i}`, 'flower'));
+    const quest = render(<QuestTreeGrowth userId="u1" before={wordTree(flowers(9) as never)} after={wordTree(flowers(12) as never)} />);
+    expect(screen.getByTestId('tree-stage-up')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('tree-stage-up-close'));
+    quest.unmount();
+    h.data = memory(flowers(12));
+    render(<HomeTreeButton userId="u1" questHref="/en/student/quest" />);
+    expect(screen.getByTestId('academy-tree')).toBeTruthy();
+    expect(screen.queryByTestId('tree-stage-up')).toBeNull();
   });
 });

@@ -8,26 +8,14 @@ import { EDU_FOCUS } from '@/components/education/eduNeoStyles';
 import { StageBadge } from '@/components/education/wordQuest/QuestChrome';
 import { STRENGTHS } from '@/lib/education/wordMemory';
 import type { WordMemoryWord } from '@/lib/education/wordMemoryRead';
-import type { WordTree } from '@/lib/education/wordTree/wordTree';
+import { mergeWordCopies, type WordTree } from '@/lib/education/wordTree/wordTree';
 import { cn } from '@/lib/utils';
 import { WordTreeArt } from './WordTreeArt';
+import { growingLabel, thirstyLabel } from './treeLabels';
 
-/**
- * One plant per word (a word taught in two lessons is one plant: it needs water if
- * either copy is due, and shows its stronger stage). Due words first, then the strongest.
- */
+/** One plant per word (see mergeWordCopies); due words first, then the strongest. */
 export function gardenOrder(words: readonly WordMemoryWord[]): WordMemoryWord[] {
-  const byWord = new Map<string, WordMemoryWord>();
-  for (const w of words) {
-    const k = w.word.trim().toLocaleLowerCase();
-    const prev = byWord.get(k);
-    if (!prev) byWord.set(k, w);
-    else {
-      const stronger = STRENGTHS.indexOf(w.strength) > STRENGTHS.indexOf(prev.strength) ? w : prev;
-      byWord.set(k, { ...stronger, due: prev.due || w.due });
-    }
-  }
-  return [...byWord.values()].sort((a, b) => Number(b.due) - Number(a.due) || STRENGTHS.indexOf(b.strength) - STRENGTHS.indexOf(a.strength) || a.word.localeCompare(b.word));
+  return mergeWordCopies(words).sort((a, b) => Number(b.due) - Number(a.due) || STRENGTHS.indexOf(b.strength) - STRENGTHS.indexOf(a.strength) || a.word.localeCompare(b.word));
 }
 
 export function WordGardenSheet({
@@ -55,8 +43,8 @@ export function WordGardenSheet({
           <div className="min-w-0 pe-8">
             <DialogTitle className="font-neo-display text-2xl font-black leading-tight">{t('wordTree.garden.title', 'Word Garden')}</DialogTitle>
             <DialogDescription className="font-neo-body text-sm font-bold text-edu-ink">
-              {t('wordTree.growing', '{count} words growing', { count: tree.growing })}
-              {tree.dry > 0 && <> · {t('wordTree.needsWaterCount', '{count} need water', { count: tree.dry })}</>}
+              {growingLabel(t, tree.growing)}
+              {tree.dry > 0 && <> · {thirstyLabel(t, tree.dry)}</>}
             </DialogDescription>
           </div>
         </div>

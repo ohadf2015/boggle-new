@@ -2,7 +2,7 @@
  * Word Tree: one tree per student, grown by every word in the word memory
  * (all lessons). Pure; computed from the GET /api/education/word-memory words.
  */
-import type { Strength, StoredStrength } from '@/lib/education/wordMemory';
+import { STRENGTHS, type Strength, type StoredStrength } from '@/lib/education/wordMemory';
 
 export const TREE_STAGES = ['seed', 'sapling', 'young', 'leafy', 'blossom', 'golden'] as const;
 export type TreeStage = (typeof TREE_STAGES)[number];
@@ -13,7 +13,6 @@ export const TREE_THRESHOLDS = [0, 8, 30, 80, 180, 450] as const;
 const POINTS: Record<Strength, number> = { seed: 0, sprout: 1, plant: 2, flower: 3, gold: 4 };
 
 export interface TreeWord {
-  /** Same word in two lessons = one plant for the counts (each lesson's memory still scores). */
   word?: string;
   /** Wilted one stage when past due: a wilting word counts at the stage it wilted to. */
   strength: Strength;
@@ -28,7 +27,6 @@ export interface WordTree {
   /** 0..1 through the current stage (1 at Golden). */
   progress: number;
   next: { stage: TreeStage; remaining: number } | null;
-  /** Words the student has met. */
   growing: number;
   leaves: number;
   flowers: number;
@@ -43,23 +41,38 @@ export function stageForPoints(points: number): number {
   return i;
 }
 
+const wordKey = (word: string) => word.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
+const rank = (s: Strength) => STRENGTHS.indexOf(s);
+
+/** A word taught in several lessons is one word: its strongest copy, needing water if any copy is due. */
+export function mergeWordCopies<T extends TreeWord>(words: readonly T[]): T[] {
+  const byWord = new Map<string, T>();
+  words.forEach((w, i) => {
+    const k = w.word === undefined ? `#${i}` : wordKey(w.word);
+    const prev = byWord.get(k);
+    if (!prev) {
+      byWord.set(k, w);
+      return;
+    }
+    const stronger = rank(w.strength) > rank(prev.strength) ? w : prev;
+    byWord.set(k, { ...stronger, due: prev.due || w.due });
+  });
+  return [...byWord.values()];
+}
+
 export function wordTree(words: readonly TreeWord[]): WordTree {
+  const merged = mergeWordCopies(words);
   let points = 0;
   let leaves = 0;
   let flowers = 0;
   let fruits = 0;
-  const met = new Set<string>();
-  const thirsty = new Set<string>();
-  words.forEach((w, i) => {
-    const k = w.word?.trim().toLocaleLowerCase() ?? `#${i}`;
-    met.add(k);
-    if (w.due) thirsty.add(k);
-  });
-  for (const w of words) {
+  let dry = 0;
+  for (const w of merged) {
     points += POINTS[w.strength] ?? 0;
     if (w.strength === 'plant') leaves += 1;
     else if (w.strength === 'flower') flowers += 1;
     else if (w.strength === 'gold') fruits += 1;
+    if (w.due) dry += 1;
   }
   const stageIndex = stageForPoints(points);
   const start = TREE_THRESHOLDS[stageIndex];
@@ -70,11 +83,11 @@ export function wordTree(words: readonly TreeWord[]): WordTree {
     stageIndex,
     progress: end === undefined ? 1 : (points - start) / (end - start),
     next: end === undefined ? null : { stage: TREE_STAGES[stageIndex + 1], remaining: end - points },
-    growing: met.size,
+    growing: merged.length,
     leaves,
     flowers,
     fruits,
-    dry: thirsty.size,
+    dry,
   };
 }
 

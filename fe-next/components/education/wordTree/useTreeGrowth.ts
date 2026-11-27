@@ -11,7 +11,13 @@ interface Growth {
   stageUp: boolean;
 }
 
-const storage = () => (typeof window === 'undefined' ? null : window.localStorage);
+const storage = () => {
+  try {
+    return typeof window === 'undefined' ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+};
 
 /**
  * Growth to animate on this surface: since the last time any surface showed the tree,
@@ -40,7 +46,8 @@ export function useTreeGrowth(userId: string | null | undefined, tree: WordTree 
     const next = { ready: true, gained, fromPoints: points - gained, stageUp: fromSeen.stageUp };
     measured.current = { key, growth: next };
     setGrowth(next);
-    writeTreeSeen(storage(), userId, { points, stageIndex });
+    // The highest stage ever reached: a tree that wilts and regrows celebrates each stage once.
+    writeTreeSeen(storage(), userId, { points, stageIndex: Math.max(stageIndex, seen?.stageIndex ?? 0) });
   }, [userId, points, stageIndex, beforePoints, beforeStage]);
 
   const dismissStageUp = useCallback(() => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { EDU_FOCUS } from '@/components/education/eduNeoStyles';
 import { useEduReducedMotion } from '@/lib/education/motion/useEduReducedMotion';
@@ -10,15 +11,29 @@ import { WordGardenSheet } from './WordGardenSheet';
 import { TreeStageUp } from './TreeStageUp';
 import { useTreeGrowth } from './useTreeGrowth';
 import { useWordTree } from './useWordTree';
+import { thirstyLabel } from './treeLabels';
 import s from './wordTreeMotion.module.css';
 
 /** Academy home: a small tree by the dock; tapping it opens the Word Garden. */
 export function HomeTreeButton({ userId, questHref, className }: { userId: string; questHref: string; className?: string }) {
   const { t } = useLanguage();
   const reduced = useEduReducedMotion();
-  const { tree, words } = useWordTree(!!userId);
+  const { tree, words, failed, retry } = useWordTree(!!userId);
   const growth = useTreeGrowth(userId, tree);
   const [garden, setGarden] = useState(false);
+  if (failed) {
+    return (
+      <button
+        type="button"
+        data-testid="academy-tree-retry"
+        onClick={retry}
+        aria-label={t('wordTree.loadErrorRetry', "Couldn't load your word tree. Try again")}
+        className={cn('pointer-events-auto grid aspect-square place-items-center rounded-full border-[3px] border-neo-black bg-edu-surface text-edu-ink shadow-edu-lip-sm', EDU_FOCUS, className)}
+      >
+        <RotateCcw aria-hidden className="size-5" strokeWidth={3} />
+      </button>
+    );
+  }
   if (!tree) return null;
   const stage = t(`wordTree.stage.${tree.stage}`, tree.stage);
   const fromPoints = growth.ready ? growth.fromPoints : undefined;
@@ -43,7 +58,7 @@ export function HomeTreeButton({ userId, questHref, className }: { userId: strin
             +{growth.gained}
           </span>
         )}
-        {tree.dry > 0 && <span className="sr-only">{t('wordTree.needsWaterCount', '{count} need water', { count: tree.dry })}</span>}
+        {tree.dry > 0 && <span className="sr-only">{thirstyLabel(t, tree.dry)}</span>}
       </button>
       <WordGardenSheet open={garden} onOpenChange={setGarden} words={words} tree={tree} questHref={questHref} />
       {growth.stageUp && <TreeStageUp tree={tree} fromPoints={growth.fromPoints} onClose={growth.dismissStageUp} />}

@@ -69,7 +69,6 @@
   }
 }
 
-/* The "+N" chip rises into the tree and dissolves there. */
 @keyframes fly-in {
   0% {
     opacity: 0;

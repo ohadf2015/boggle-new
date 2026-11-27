@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TREE_STAGES, TREE_THRESHOLDS, treeGrowth, wordTree } from '../wordTree';
+import { TREE_STAGES, TREE_THRESHOLDS, mergeWordCopies, treeGrowth, wordTree } from '../wordTree';
 import type { Strength, StoredStrength } from '@/lib/education/wordMemory';
 
 const w = (strength: Strength, storedStrength: StoredStrength = strength === 'seed' ? 'sprout' : (strength as StoredStrength), due = false) => ({
@@ -31,9 +31,18 @@ describe('wordTree', () => {
     expect(t.flowers).toBe(0);
   });
 
-  it('counts a word taught in two lessons once as growing and once as needing water, but scores both memories', () => {
-    const t = wordTree([{ word: 'owl', ...w('flower') }, { word: 'Owl', ...w('sprout', 'plant', true) }]);
-    expect(t).toMatchObject({ growing: 1, dry: 1, points: 4 });
+  it('a word taught in two lessons is one word: its strongest copy scores, once, and it needs water if any copy is due', () => {
+    const t = wordTree([{ word: 'owl', ...w('flower') }, { word: ' OWL ', ...w('sprout', 'plant', true) }]);
+    expect(t).toMatchObject({ growing: 1, dry: 1, points: 3, flowers: 1, leaves: 0 });
+  });
+
+  it('matches copies across case and extra spaces', () => {
+    const merged = mergeWordCopies([
+      { word: 'ice  cream', ...w('plant') },
+      { word: 'Ice Cream', ...w('gold') },
+    ]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].strength).toBe('gold');
   });
 
   it('a first 12-word lesson mastered (all Flower) is a Young tree, all Plant is not', () => {

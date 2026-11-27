@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { wordTree } from '@/lib/education/wordTree/wordTree';
 import { useTreeGrowth } from '../useTreeGrowth';
@@ -36,6 +36,24 @@ describe('useTreeGrowth', () => {
   it('a first-ever quest that crosses a stage still celebrates it (no marker yet: the quest start is the baseline)', () => {
     const { result } = renderHook(() => useTreeGrowth('u1', flowers(12), flowers(9)));
     expect(result.current).toMatchObject({ gained: 9, fromPoints: 27, stageUp: true });
+  });
+
+  it('remembers the highest stage ever reached: a tree that wilts and regrows does not celebrate that stage again', () => {
+    localStorage.setItem(KEY, JSON.stringify({ points: 36, stageIndex: 2 }));
+    const wilted = renderHook(() => useTreeGrowth('u1', flowers(8)));
+    expect(wilted.result.current.stageUp).toBe(false);
+    expect(JSON.parse(localStorage.getItem(KEY)!)).toEqual({ points: 24, stageIndex: 2 });
+    const regrown = renderHook(() => useTreeGrowth('u1', flowers(12)));
+    expect(regrown.result.current).toMatchObject({ gained: 12, stageUp: false });
+  });
+
+  it('works without storage (blocked or throwing localStorage)', () => {
+    const spy = vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    const { result } = renderHook(() => useTreeGrowth('u1', flowers(12)));
+    expect(result.current).toMatchObject({ ready: true, gained: 0, stageUp: false });
+    spy.mockRestore();
   });
 
   it('waits for the tree (null while the memory loads) and for a signed-in student', () => {

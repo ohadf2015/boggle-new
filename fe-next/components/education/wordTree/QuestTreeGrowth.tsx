@@ -24,7 +24,7 @@ export function QuestTreeGrowth({ userId, before, after }: { userId: string; bef
       <div className="relative w-16 shrink-0">
         <WordTreeArt tree={after} fromPoints={before.points} label={stage} className="w-full" />
         {gained > 0 && !reduced && (
-          <span aria-hidden className={cn('absolute bottom-1 start-1/2 -translate-x-1/2 rounded-full border-2 border-neo-black bg-neo-yellow px-1.5 font-neo-display text-xs font-black text-neo-black', s.flyIn)} style={{ '--d': '700ms' } as CSSProperties}>
+          <span aria-hidden className={cn('absolute inset-x-0 bottom-1 mx-auto w-fit rounded-full border-2 border-neo-black bg-neo-yellow px-1.5 font-neo-display text-xs font-black text-neo-black', s.flyIn)} style={{ '--d': '700ms' } as CSSProperties}>
             +{gained}
           </span>
         )}

@@ -10,12 +10,6 @@ import s from './wordTreeMotion.module.css';
 const SPRITE_START_MS = 700;
 const SPRITE_STEP_MS = 140;
 
-/**
- * The student's tree: the stage art, their own leaves / flowers / golden fruit on
- * the crown and dry leaves for words that need water. With `fromPoints` it grows
- * from that tree: an older stage fades into the new one and the newest sprites pop
- * on one by one. It sways gently; under reduced motion nothing moves, it only fades.
- */
 export function WordTreeArt({ tree, fromPoints, label, className }: { tree: WordTree; fromPoints?: number; label: string; className?: string }) {
   const reduced = useEduReducedMotion();
   const fromStage = fromPoints === undefined ? tree.stageIndex : stageForPoints(fromPoints);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { EDU_FOCUS } from '@/components/education/eduNeoStyles';
 import { CelebrationBurst } from '@/components/education/motion/CelebrationBurst';
@@ -26,7 +27,8 @@ export function TreeStageUp({ tree, fromPoints, onClose }: { tree: WordTree; fro
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  return (
+  // On body: inside the dock or a zoomed hub row, a fixed overlay is caught by that layer's stacking and zoom.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -51,6 +53,7 @@ export function TreeStageUp({ tree, fromPoints, onClose }: { tree: WordTree; fro
       >
         {t('wordTree.stageUp.continue', 'Keep growing')}
       </button>
-    </div>
+    </div>,
+    document.body,
   );
 }
