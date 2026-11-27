@@ -109,6 +109,107 @@ const en = {
   "holiday": {
     // @holiday-arcade:start
     "arcade": {
+      "wordSection": "Word games",
+      "lobby": {
+        "home": "Home",
+        "night": "Night {n} of {total}",
+        "day": "Gift {n} of {total}",
+        "moreTitle": "More holiday fun",
+        "moreLine": "The rest of LexiClash dressed up for the holidays too.",
+        "daily": {
+          "title": "Holiday Daily",
+          "line": "Today's festive board, the same one for everybody"
+        },
+        "friends": {
+          "title": "Play with friends",
+          "line": "Pull up a chair and open a room for the whole family"
+        },
+        "track": {
+          "title": "Your holiday track",
+          "line": "See tonight's reward and how far the community got"
+        }
+      },
+      "family": {
+        "badge": "Pass & Play",
+        "section": "Family party games",
+        "players": "How many players?",
+        "playerN": "Player {n}",
+        "nameLabel": "Name for player {n}",
+        "start": "Play",
+        "startTogether": "Start the party",
+        "passTo": "Pass the phone to",
+        "ready": "I'm ready!",
+        "podium": "And the winner is…",
+        "champion": "{name} takes the crown!",
+        "finish": "See the scores",
+        "combo": "{count}x combo",
+        "timeLeft_one": "{count} second left",
+        "timeLeft_other": "{count} seconds left",
+        "yourScore": "Coins come from Player 1's score"
+      },
+      "latke": {
+        "title": "Latke Flip",
+        "blurb": "Flip the latkes when they turn golden. Don't let them burn!",
+        "how": "Tap a latke when its ring reaches the gold band. Flip both sides to serve it.",
+        "win": "Golden! What a fry-up",
+        "over": "The pan has gone cold",
+        "turnWin": "Latke legend!",
+        "turnOver": "Time's up!",
+        "perfect": "Perfect flip!",
+        "cheer": "Look at that golden crunch!",
+        "early": "Not yet!",
+        "cough": "*cough cough* A bit too crispy!",
+        "burnt": "Burnt!"
+      },
+      "spin": {
+        "title": "Dreidel Spin-Off",
+        "blurb": "Flick your dreidel into the ring. The last one spinning wins.",
+        "how": "Swipe to launch your blue dreidel. Knock the others over and keep spinning!",
+        "win": "Spin champion!",
+        "over": "The dreidels have spoken",
+        "turnWin": "Spin champion!",
+        "turnOver": "All spun out!",
+        "round": "Round {n} of {total}",
+        "roundOf": "Round {n} of {total}",
+        "youWin": "Yours is still spinning!",
+        "knocked": "Knocked flat! Get the next round",
+        "side": {
+          "nun": "Nun: nothing this time",
+          "gimel": "Gimel! +{gelt} gelt",
+          "hei": "Hey! +{gelt} gelt",
+          "shin": "Shin: +{gelt} gelt",
+          "pe": "Pe: +{gelt} gelt"
+        }
+      },
+      "presents": {
+        "miss": "Whoops! Mind the sleigh",
+        "lives_one": "{count} gift left",
+        "lives_other": "{count} gifts left",
+        "title": "Present Stack",
+        "blurb": "Drop swinging gifts onto Santa's sleigh. How high can you go?",
+        "how": "Tap to drop the gift. Land it right on top for a perfect stack.",
+        "win": "Sleigh fully loaded!",
+        "over": "Timber! The presents went flying",
+        "turnWin": "What a tower!",
+        "turnOver": "Timber!",
+        "perfect": "Perfect stack!",
+        "cheer": "Santa's going to need a bigger sleigh!",
+        "topple": "TIMBER!",
+        "facepalm": "Oh no… the reindeer can't watch"
+      },
+      "splat": {
+        "title": "Snowball Splat",
+        "blurb": "Splat the elves and the sneaky gremlin. Don't hit the mascot!",
+        "how": "Tap or flick to throw a snowball. Gremlins are worth the most. Leave the mascot alone!",
+        "win": "Snowball champion!",
+        "over": "The snow fort held out",
+        "turnWin": "Splat-tastic!",
+        "turnOver": "Time's up!",
+        "gotcha": "Gotcha, gremlin!",
+        "cheer": "What an arm!",
+        "oops": "Oops!",
+        "mascotLine": "Hey! Not me!"
+      },
       "back": "Back to the arcade",
       "scoreLabel": "Score",
       "pause": "Pause",
@@ -124,13 +225,15 @@ const en = {
       "play": "Play",
       "coinNote": "Every game counts for today's holiday track. Coins are capped per day.",
       "tileTitle": "Holiday Arcade",
-      "tileSubtitle": "Three quick word games, only this season",
+      "tileSubtitle": "Family party games and word games, only this season",
+      "tileLocked": "Opens {date}",
       "shareText": "I scored {score} in {game} on LexiClash! Can you beat it?",
-      "wordsFound": "{count} words",
+      "wordsFound_one": "{count} word",
+      "wordsFound_other": "{count} words",
       "saving": "Saving your score…",
       "saveError": "We couldn't save this round. Your score still counts for today.",
-      "guestCoins": "Sign in to earn coins from the arcade",
-      "coins": "+{count} coins",
+      "coins_one": "+{count} coin",
+      "coins_other": "+{count} coins",
       "capReached": "You've hit today's arcade coin limit. Play on for fun!",
       "again": "Play again",
       "share": "Share",
@@ -160,7 +263,8 @@ const en = {
         "nightLit": "Night {night} is lit",
         "miracle": "Miracle! The last drop holds",
         "nightOf": "Night {night} of {total}",
-        "candlesLit": "{count} candles lit",
+        "candlesLit_one": "{count} candle lit",
+        "candlesLit_other": "{count} candles lit",
         "oilLevel": "Oil left",
         "hint": "Longer words pour in more oil"
       },
@@ -169,7 +273,8 @@ const en = {
         "blurb": "Spell a word at every chimney to drop a gift down it.",
         "win": "Every gift delivered!",
         "over": "Santa's run is over",
-        "bells": "{count} bells left",
+        "bells_one": "{count} bell left",
+        "bells_other": "{count} bells left",
         "hint": "Spell a word before the chimney slips past",
         "missed": "Missed that chimney!"
       },
@@ -191,7 +296,8 @@ const en = {
         "over": "The belt won the day",
         "hint": "Use every letter to wrap the gift",
         "missed": "That gift slipped away!",
-        "misses": "{count} misses left",
+        "misses_one": "{count} miss left",
+        "misses_other": "{count} misses left",
         "mystery": "Mystery gift unwrapped!",
         "mysteryHint": "Mystery gift! A holiday word is hiding in here"
       },
@@ -257,11 +363,15 @@ const en = {
     "event": {
       "hanukkah": {
         "title": "Festival of Lights",
-        "subtitle": "Light a candle every night you play"
+        "subtitle": "Light a candle every night you play",
+        "startsIn_other": "First candle in {count} days",
+        "startsTomorrow": "First candle tomorrow evening"
       },
       "christmas": {
         "title": "Snow Clash",
-        "subtitle": "A gift for every day you play"
+        "subtitle": "A gift for every day you play",
+        "startsIn_other": "The 12 Gifts start in {count} days",
+        "startsTomorrow": "The 12 Gifts start tomorrow"
       },
       "progress": "{lit} of {total}",
       "dayLit": "Day {day}: collected",
@@ -494,6 +604,7 @@ const en = {
       "giftN": "Gift {n}",
       "nightlyIntro": "{n} gold gelt tiles shine on tonight’s board. Trace words through them for coins, then spin the dreidel.",
       "adventIntro": "One holiday word is wrapped on today’s board. Find it to unwrap today’s gift.",
+      "adventSoon": "The Advent Board opens on {date}. From then until Christmas, one holiday word is wrapped on the board every day.",
       "guestLine": "Sign in to light tonight’s candle and keep your holiday streak.",
       "litByBoard": "Night {n} lit by the Nightly Board. {words} gelt words, +{coins} coins.",
       "giftUnwrapped": "Gift {n} unwrapped! +{coins} coins.",

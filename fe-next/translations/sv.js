@@ -109,6 +109,107 @@ const sv = {
   "holiday": {
     // @holiday-arcade:start
     "arcade": {
+      "wordSection": "Ordspel",
+      "lobby": {
+        "home": "Hem",
+        "night": "Kväll {n} av {total}",
+        "day": "Paket {n} av {total}",
+        "moreTitle": "Mer högtidskul",
+        "moreLine": "Resten av LexiClash har också klätt upp sig för högtiden.",
+        "daily": {
+          "title": "Dagens högtidsutmaning",
+          "line": "Dagens festbräde, samma för alla"
+        },
+        "friends": {
+          "title": "Spela med vänner",
+          "line": "Dra fram en stol och öppna ett rum för hela familjen"
+        },
+        "track": {
+          "title": "Ditt högtidsspår",
+          "line": "Se kvällens belöning och hur långt alla har kommit"
+        }
+      },
+      "family": {
+        "badge": "Hela familjen",
+        "section": "Festspel för hela familjen",
+        "players": "Hur många spelar?",
+        "playerN": "Spelare {n}",
+        "nameLabel": "Namn för spelare {n}",
+        "start": "Spela",
+        "startTogether": "Kör igång festen",
+        "passTo": "Skicka mobilen till",
+        "ready": "Jag är redo!",
+        "podium": "Och vinnaren är…",
+        "champion": "{name} tar kronan!",
+        "finish": "Se poängen",
+        "combo": "{count}x kombo",
+        "timeLeft_one": "{count} sekund kvar",
+        "timeLeft_other": "{count} sekunder kvar",
+        "yourScore": "Mynten räknas på spelare 1:s poäng"
+      },
+      "latke": {
+        "title": "Latkevändning",
+        "blurb": "Vänd latkesen när de blir gyllene. Låt dem inte bränna vid!",
+        "how": "Tryck på en latke när ringen når det gyllene fältet. Vänd båda sidorna för att servera den.",
+        "win": "Gyllene! Vilken stekning",
+        "over": "Stekpannan har kallnat",
+        "turnWin": "Latkelegend!",
+        "turnOver": "Tiden är ute!",
+        "perfect": "Perfekt vändning!",
+        "cheer": "Kolla så gyllene och krispig!",
+        "early": "Inte än!",
+        "cough": "*hostar* Lite för krispig…",
+        "burnt": "Vidbränd!"
+      },
+      "spin": {
+        "title": "Snurrstriden",
+        "blurb": "Knäpp in din dreidel i ringen. Den som snurrar sist vinner.",
+        "how": "Svep för att skjuta iväg din blå dreidel. Knuffa omkull de andra och fortsätt snurra!",
+        "win": "Snurrmästare!",
+        "over": "Dreidlarna har talat",
+        "turnWin": "Snurrmästare!",
+        "turnOver": "Alla har snurrat klart!",
+        "round": "Runda {n} av {total}",
+        "roundOf": "Runda {n} av {total}",
+        "youWin": "Din snurrar fortfarande!",
+        "knocked": "Omkullknuffad! Ta nästa runda",
+        "side": {
+          "nun": "Nun: ingenting den här gången",
+          "gimel": "Gimel! +{gelt} chokladmynt",
+          "hei": "Hej! +{gelt} chokladmynt",
+          "shin": "Shin: +{gelt} chokladmynt",
+          "pe": "Pe: +{gelt} chokladmynt"
+        }
+      },
+      "presents": {
+        "miss": "Hoppsan! Sikta på släden",
+        "lives_one": "{count} paket kvar",
+        "lives_other": "{count} paket kvar",
+        "title": "Paketstapeln",
+        "blurb": "Släpp de gungande paketen på tomtens släde. Hur högt kommer du?",
+        "how": "Tryck för att släppa paketet. Landa det mitt på toppen för en perfekt stapel.",
+        "win": "Släden är fullastad!",
+        "over": "Pang! Paketen flög åt alla håll",
+        "turnWin": "Vilket torn!",
+        "turnOver": "Pang!",
+        "perfect": "Perfekt stapel!",
+        "cheer": "Tomten kommer att behöva en större släde!",
+        "topple": "PANG!",
+        "facepalm": "Åh nej… renarna orkar inte titta"
+      },
+      "splat": {
+        "title": "Snöbollssplash",
+        "blurb": "Prick tomtenissarna och den lömska gremlinen. Träffa inte maskoten!",
+        "how": "Tryck eller svep för att kasta en snöboll. Gremlinen ger mest poäng. Låt maskoten vara!",
+        "win": "Snöbollsmästare!",
+        "over": "Snöfästningen höll",
+        "turnWin": "Splash-tastiskt!",
+        "turnOver": "Tiden är ute!",
+        "gotcha": "Där fick du, gremlin!",
+        "cheer": "Vilken arm!",
+        "oops": "Hoppsan!",
+        "mascotLine": "Hallå! Inte mig!"
+      },
       "back": "Tillbaka till arkaden",
       "scoreLabel": "Poäng",
       "pause": "Paus",
@@ -124,13 +225,15 @@ const sv = {
       "play": "Spela",
       "coinNote": "Varje spel räknas för dagens högtidsspår. Mynten har ett tak per dag.",
       "tileTitle": "Högtidsarkad",
-      "tileSubtitle": "Tre snabba ordspel, bara den här säsongen",
+      "tileSubtitle": "Festspel för hela familjen och ordspel, bara den här säsongen",
+      "tileLocked": "Öppnar den {date}",
       "shareText": "Jag fick {score} poäng i {game} på LexiClash! Klår du mig?",
-      "wordsFound": "{count} ord",
+      "wordsFound_one": "{count} ord",
+      "wordsFound_other": "{count} ord",
       "saving": "Sparar dina poäng…",
       "saveError": "Vi kunde inte spara rundan. Den räknas ändå för i dag.",
-      "guestCoins": "Logga in för att tjäna mynt i arkaden",
-      "coins": "+{count} mynt",
+      "coins_one": "+{count} mynt",
+      "coins_other": "+{count} mynt",
       "capReached": "Du har nått dagens mynttak i arkaden. Spela vidare för skojs skull!",
       "again": "Spela igen",
       "share": "Dela",
@@ -160,7 +263,8 @@ const sv = {
         "nightLit": "Natt {night} är tänd",
         "miracle": "Ett under! Sista droppen räcker",
         "nightOf": "Natt {night} av {total}",
-        "candlesLit": "{count} ljus tända",
+        "candlesLit_one": "{count} ljus tänt",
+        "candlesLit_other": "{count} ljus tända",
         "oilLevel": "Olja kvar",
         "hint": "Längre ord fyller på mer olja"
       },
@@ -169,7 +273,8 @@ const sv = {
         "blurb": "Stava ett ord vid varje skorsten för att släppa ner en julklapp.",
         "win": "Alla julklappar levererade!",
         "over": "Tomtens runda är slut",
-        "bells": "{count} bjällror kvar",
+        "bells_one": "{count} bjällra kvar",
+        "bells_other": "{count} bjällror kvar",
         "hint": "Stava ett ord innan skorstenen glider förbi",
         "missed": "Den skorstenen missade du!"
       },
@@ -191,7 +296,8 @@ const sv = {
         "over": "Bandet vann den här gången",
         "hint": "Använd alla bokstäver för att slå in paketet",
         "missed": "Det paketet slank iväg!",
-        "misses": "{count} missar kvar",
+        "misses_one": "{count} miss kvar",
+        "misses_other": "{count} missar kvar",
         "mystery": "Hemligt paket öppnat!",
         "mysteryHint": "Hemligt paket! Här gömmer sig ett julord"
       },
@@ -257,11 +363,15 @@ const sv = {
     "event": {
       "hanukkah": {
         "title": "Ljusens högtid",
-        "subtitle": "Tänd ett ljus varje kväll du spelar"
+        "subtitle": "Tänd ett ljus varje kväll du spelar",
+        "startsIn_other": "Första ljuset om {count} dagar",
+        "startsTomorrow": "Första ljuset i morgon kväll"
       },
       "christmas": {
         "title": "Snöbatalj",
-        "subtitle": "En present för varje dag du spelar"
+        "subtitle": "En present för varje dag du spelar",
+        "startsIn_other": "De 12 paketen börjar om {count} dagar",
+        "startsTomorrow": "De 12 paketen börjar i morgon"
       },
       "progress": "{lit} av {total}",
       "dayLit": "Dag {day}: klar",
@@ -494,6 +604,7 @@ const sv = {
       "giftN": "Paket {n}",
       "nightlyIntro": "{n} gyllene gelt-rutor glittrar på kvällens bräde. Dra ord genom dem för att få mynt och snurra sedan snurran.",
       "adventIntro": "Ett julord ligger inslaget på dagens bräde. Hitta det så får du öppna dagens paket.",
+      "adventSoon": "Adventsbrädet öppnar den {date}. Sedan ligger ett julord inslaget på brädet varje dag fram till jul.",
       "guestLine": "Logga in för att tända kvällens ljus och hålla liv i din högtidssvit.",
       "litByBoard": "Kväll {n} tänd med Kvällens bräde. {words} gelt-ord, +{coins} mynt.",
       "giftUnwrapped": "Paket {n} öppnat! +{coins} mynt.",

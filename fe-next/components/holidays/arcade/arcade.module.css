@@ -90,3 +90,44 @@
   .floatUp { opacity: 1; transform: translate(-50%, -24px); }
   .tile, .frost { transition: none; }
 }
+
+.floatProp {
+  animation: floatProp 3.2s ease-in-out infinite;
+}
+
+@keyframes floatProp {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatProp {
+    animation: none;
+  }
+}
+
+.lights {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+}
+
+.bulb {
+  width: 10px;
+  height: 14px;
+  border: 2px solid rgb(var(--neo-black));
+  border-radius: 50% 50% 45% 45%;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+.bulb:nth-child(3n + 1) { animation-delay: 0.6s; }
+.bulb:nth-child(3n + 2) { animation-delay: 1.2s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.45; filter: brightness(0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+}

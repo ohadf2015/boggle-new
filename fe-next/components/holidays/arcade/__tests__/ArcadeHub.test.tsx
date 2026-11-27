@@ -36,7 +36,7 @@ describe('ArcadeHub', () => {
     expect(replace).toHaveBeenCalledWith('/he');
   });
 
-  it('Given Hanukkah, then only its three games are offered and picking one opens it', () => {
+  it('Given Hanukkah, then only its games are offered and picking one opens it', () => {
     holiday.mockReturnValue({ holiday: 'hanukkah', resolved: true });
     render(<ArcadeHub />);
     expect(screen.getByTestId('arcade-pick-oil')).toBeInTheDocument();
@@ -55,6 +55,22 @@ describe('ArcadeHub', () => {
     search = 'g=oil';
     render(<ArcadeHub />);
     expect(screen.getByTestId('host')).toHaveTextContent('oil');
+  });
+
+  it('Given Christmas, then the family party games come first with a Pass & Play badge, then the word games', () => {
+    holiday.mockReturnValue({ holiday: 'christmas', resolved: true });
+    render(<ArcadeHub />);
+    const picks = screen.getAllByTestId(/^arcade-pick-/).map((el) => el.dataset.testid);
+    expect(picks).toEqual(['arcade-pick-presents', 'arcade-pick-splat', 'arcade-pick-sleigh', 'arcade-pick-snowball', 'arcade-pick-wrap']);
+    expect(screen.getAllByText('holiday.arcade.family.badge')).toHaveLength(2);
+  });
+
+  it('Given the preview before the event, then the tile is locked with its opening date and links nowhere', () => {
+    render(<ArcadeTile holiday="christmas" opensOn="2026-12-13" />);
+    const tile = screen.getByTestId('holiday-arcade-tile');
+    expect(tile).not.toHaveAttribute('href');
+    expect(tile).toHaveAttribute('aria-disabled', 'true');
+    expect(tile.textContent).toContain('holiday.arcade.tileLocked');
   });
 
   it('Given the event card tile, then it links to the arcade in the player language', () => {

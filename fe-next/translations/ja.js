@@ -109,6 +109,107 @@ const ja = {
   "holiday": {
     // @holiday-arcade:start
     "arcade": {
+      "wordSection": "言葉ゲーム",
+      "lobby": {
+        "home": "ホーム",
+        "night": "{total}夜のうち{n}夜目",
+        "day": "{total}個のうち{n}個目のギフト",
+        "moreTitle": "ほかにもホリデーの楽しみ",
+        "moreLine": "LexiClashのほかのゲームもホリデー仕様になっています。",
+        "daily": {
+          "title": "ホリデーデイリー",
+          "line": "今日だけのお祝いボード。みんな同じ盤面です"
+        },
+        "friends": {
+          "title": "友だちと遊ぶ",
+          "line": "部屋を作って家族みんなで集まろう"
+        },
+        "track": {
+          "title": "あなたのホリデートラック",
+          "line": "今夜のごほうびと、みんなの進み具合をチェック"
+        }
+      },
+      "family": {
+        "badge": "みんなで",
+        "section": "家族のパーティーゲーム",
+        "players": "何人で遊ぶ？",
+        "playerN": "プレイヤー{n}",
+        "nameLabel": "プレイヤー{n}の名前",
+        "start": "プレイ",
+        "startTogether": "パーティー開始！",
+        "passTo": "次はこの人にスマホを渡そう",
+        "ready": "準備OK！",
+        "podium": "優勝は…",
+        "champion": "{name}が王冠をゲット！",
+        "finish": "スコアを見る",
+        "combo": "{count}コンボ",
+        "timeLeft_one": "残り{count}秒",
+        "timeLeft_other": "残り{count}秒",
+        "yourScore": "コインはプレイヤー1のスコアで計算されます"
+      },
+      "latke": {
+        "title": "ラトケ返し",
+        "blurb": "きつね色になったラトケをひっくり返そう。焦がさないで！",
+        "how": "リングが金色のゾーンに来たらラトケをタップ。両面を焼いたら完成！",
+        "win": "黄金色！最高の揚げ上がり",
+        "over": "フライパンが冷めちゃった",
+        "turnWin": "ラトケ名人！",
+        "turnOver": "タイムアップ！",
+        "perfect": "パーフェクト返し！",
+        "cheer": "見て、このカリッと黄金色！",
+        "early": "まだ早い！",
+        "cough": "ゴホゴホ…ちょっと焦げた",
+        "burnt": "焦げた！"
+      },
+      "spin": {
+        "title": "ドレイドル・バトル",
+        "blurb": "ドレイドルをリングにはじき出そう。最後まで回っていた人の勝ち。",
+        "how": "スワイプで青いドレイドルを発射。ほかのドレイドルを倒して回り続けよう！",
+        "win": "回転チャンピオン！",
+        "over": "ドレイドルの勝負あり",
+        "turnWin": "回転チャンピオン！",
+        "turnOver": "全部止まった！",
+        "round": "ラウンド {n}/{total}",
+        "roundOf": "ラウンド {n}/{total}",
+        "youWin": "あなたのはまだ回ってる！",
+        "knocked": "倒された！次のラウンドで挽回だ",
+        "side": {
+          "nun": "ヌン：今回はなし",
+          "gimel": "ギメル！ +{gelt}ゲルト",
+          "hei": "ヘイ！ +{gelt}ゲルト",
+          "shin": "シン：+{gelt}ゲルト",
+          "pe": "ペー：+{gelt}ゲルト"
+        }
+      },
+      "presents": {
+        "miss": "おっと！そりをねらって",
+        "lives_one": "残りのプレゼント：{count}",
+        "lives_other": "残りのプレゼント：{count}",
+        "title": "プレゼント積み",
+        "blurb": "ゆれるプレゼントをサンタのそりに落とそう。どこまで高く積める？",
+        "how": "タップでプレゼントを落とす。真上にのせればパーフェクト！",
+        "win": "そりが満杯！",
+        "over": "ガッシャーン！プレゼントが飛んでった",
+        "turnWin": "すごいタワー！",
+        "turnOver": "ガッシャーン！",
+        "perfect": "パーフェクト！",
+        "cheer": "サンタはもっと大きなそりが必要だね！",
+        "topple": "ガッシャーン！",
+        "facepalm": "あぁ…トナカイも見ていられない"
+      },
+      "splat": {
+        "title": "雪玉スプラッシュ",
+        "blurb": "エルフとずるいグレムリンに雪玉を当てよう。マスコットには当てないで！",
+        "how": "タップかフリックで雪玉を投げよう。グレムリンが一番高得点。マスコットはそっとしておいて！",
+        "win": "雪合戦チャンピオン！",
+        "over": "雪のとりでは守られた",
+        "turnWin": "スプラッシュ最高！",
+        "turnOver": "タイムアップ！",
+        "gotcha": "つかまえた、グレムリン！",
+        "cheer": "ナイスピッチ！",
+        "oops": "おっと！",
+        "mascotLine": "ちょっと！ぼくじゃないよ！"
+      },
       "back": "アーケードに戻る",
       "scoreLabel": "スコア",
       "pause": "一時停止",
@@ -124,13 +225,15 @@ const ja = {
       "play": "遊ぶ",
       "coinNote": "どのゲームも今日のホリデー記録にカウントされます。コインは1日の上限があります。",
       "tileTitle": "ホリデーアーケード",
-      "tileSubtitle": "今の季節だけの、さくっと遊べる言葉ゲーム3つ",
+      "tileSubtitle": "家族で盛り上がるパーティーゲームと言葉ゲーム。今の季節だけ",
+      "tileLocked": "{date}にオープン",
       "shareText": "LexiClashの{game}で{score}点とったよ！勝てるかな？",
-      "wordsFound": "{count}語",
+      "wordsFound_one": "{count}語",
+      "wordsFound_other": "{count}語",
       "saving": "スコアを保存中…",
       "saveError": "このラウンドを保存できませんでした。今日のプレイにはカウントされています。",
-      "guestCoins": "ログインするとアーケードでコインがもらえます",
-      "coins": "+{count}コイン",
+      "coins_one": "+{count}コイン",
+      "coins_other": "+{count}コイン",
       "capReached": "今日のアーケードのコイン上限に達しました。このまま楽しんでね！",
       "again": "もう一回",
       "share": "シェア",
@@ -160,7 +263,8 @@ const ja = {
         "nightLit": "{night}夜目が灯った",
         "miracle": "奇跡！最後の一滴が持ちこたえる",
         "nightOf": "{total}夜のうち{night}夜目",
-        "candlesLit": "{count}本灯った",
+        "candlesLit_one": "{count}本灯った",
+        "candlesLit_other": "{count}本灯った",
         "oilLevel": "残りの油",
         "hint": "長い言葉ほど油がたくさん入る"
       },
@@ -169,7 +273,8 @@ const ja = {
         "blurb": "煙突ごとに言葉を作って、プレゼントを落とそう。",
         "win": "プレゼントを全部届けた！",
         "over": "サンタの配達はここまで",
-        "bells": "残りの鈴：{count}",
+        "bells_one": "残りの鈴：{count}",
+        "bells_other": "残りの鈴：{count}",
         "hint": "煙突が通り過ぎる前に言葉を作ろう",
         "missed": "煙突を逃した！"
       },
@@ -191,7 +296,8 @@ const ja = {
         "over": "今回はベルトの勝ち",
         "hint": "文字を全部使ってラッピングしよう",
         "missed": "プレゼントが行っちゃった！",
-        "misses": "あと{count}回ミスできる",
+        "misses_one": "あと{count}回ミスできる",
+        "misses_other": "あと{count}回ミスできる",
         "mystery": "ひみつのプレゼントが開いた！",
         "mysteryHint": "ひみつのプレゼント！ホリデーの言葉が隠れているよ"
       },
@@ -257,11 +363,15 @@ const ja = {
     "event": {
       "hanukkah": {
         "title": "光の祭り",
-        "subtitle": "プレイした夜ごとに、ろうそくを1本灯そう"
+        "subtitle": "プレイした夜ごとに、ろうそくを1本灯そう",
+        "startsIn_other": "最初のキャンドルまであと{count}日",
+        "startsTomorrow": "最初のキャンドルは明日の夜"
       },
       "christmas": {
         "title": "スノークラッシュ",
-        "subtitle": "プレイした日は毎日プレゼント"
+        "subtitle": "プレイした日は毎日プレゼント",
+        "startsIn_other": "12のプレゼントまであと{count}日",
+        "startsTomorrow": "12のプレゼントは明日スタート"
       },
       "progress": "{lit} / {total}",
       "dayLit": "{day}日目：獲得済み",
@@ -494,6 +604,7 @@ const ja = {
       "giftN": "プレゼント{n}",
       "nightlyIntro": "今夜のボードには金のゲルトマスが{n}個。そこを通る言葉でコインを集めたら、ドレイドルを回そう。",
       "adventIntro": "今日のボードには、ホリデーの言葉がひとつ包まれているよ。見つけて今日のプレゼントを開けよう。",
+      "adventSoon": "アドベントボードは{date}にスタート。その日からクリスマスまで、毎日ボードにホリデーの言葉がひとつ包まれているよ。",
       "guestLine": "ログインして今夜のろうそくを灯そう。ホリデーの連続記録もキープできるよ。",
       "litByBoard": "今夜のボードで{n}夜目が灯ったよ。ゲルトの言葉{words}個、+{coins}コイン。",
       "giftUnwrapped": "プレゼント{n}を開けた！+{coins}コイン。",

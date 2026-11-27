@@ -1,16 +1,27 @@
 'use client';
 
 import { useCallback, useEffect } from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft, Sparkles, Users } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useHoliday } from '@/hooks/useHoliday';
+import { useArcadeGate } from './useArcadeGate';
 import { ARCADE_GAMES, gamesFor, isArcadeGame, type ArcadeGameId } from '@/lib/holidays/arcade/games';
+import { cn } from '@/lib/utils';
 import ArcadeGameHost from './ArcadeGameHost';
+import ArcadeCard from './ArcadeCard';
+import ArcadeMoreFun from './ArcadeMoreFun';
+import { localDateIn, trackIndex, windowFor } from '@/lib/holidays/calendar';
+import styles from './arcade.module.css';
+
+const LOOK = {
+  hanukkah: { hero: '/holidays/hero-hanukkah.webp', stripe: 'bg-neo-holiday-blue', bulbs: ['bg-neo-holiday-gold', 'bg-neo-holiday-blue', 'bg-neo-holiday-snow'] },
+  christmas: { hero: '/holidays/hero-christmas.webp', stripe: 'bg-neo-holiday-red', bulbs: ['bg-neo-holiday-red', 'bg-neo-holiday-pine', 'bg-neo-holiday-gold'] },
+} as const;
 
 export default function ArcadeHub() {
   const { t, language } = useLanguage();
-  const { holiday, resolved } = useHoliday();
+  const { holiday, resolved } = useArcadeGate();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -38,36 +49,80 @@ export default function ArcadeHub() {
 
   if (selected) return <ArcadeGameHost key={selected} holiday={holiday} game={selected} onExit={() => go(null)} />;
 
+  const all = gamesFor(holiday);
+  const family = all.filter((g) => ARCADE_GAMES[g].family);
+  const words = all.filter((g) => !ARCADE_GAMES[g].family);
+  const today = localDateIn(new Date());
+  const win = windowFor(holiday, today, language);
+  const night = win ? trackIndex(win, today) : null;
+  const look = LOOK[holiday];
+
   return (
-    <section aria-labelledby="arcade-title" className="mx-auto flex w-full max-w-lg flex-col gap-3 px-3 pb-8 pt-4 text-neo-white">
-      <header>
-        <h1 id="arcade-title" className="font-neo-display text-3xl font-black leading-tight">{t(`holiday.arcade.${holiday}.title`)}</h1>
-        <p className="mt-1 text-sm text-neo-white/75">{t(`holiday.arcade.${holiday}.subtitle`)}</p>
+    <section aria-labelledby="arcade-title" className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-10 pt-3 text-neo-white">
+      <nav className="flex items-center justify-between gap-2">
+        <Link
+          href={`/${language}`}
+          data-testid="arcade-home"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-[3px] border-black bg-neo-cream px-3 font-neo-display text-sm font-black text-neo-navy shadow-hard-sm active:translate-x-px active:translate-y-px active:shadow-hard-pressed"
+        >
+          <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+          {t('holiday.arcade.lobby.home')}
+        </Link>
+        {night !== null && win && (
+          <span data-testid="arcade-night" className="rounded-full border-[3px] border-black bg-neo-holiday-gold px-3 py-1 font-neo-display text-sm font-black text-neo-navy shadow-hard-sm tabular-nums">
+            {t(`holiday.arcade.lobby.${holiday === 'hanukkah' ? 'night' : 'day'}`, { n: night + 1, total: win.trackDays.length })}
+          </span>
+        )}
+      </nav>
+
+      <header className="relative overflow-hidden rounded-3xl border-[3px] border-black bg-neo-navy-light shadow-hard-lg">
+        <div className={cn('h-2', look.stripe)} aria-hidden="true" />
+        <div className={cn(styles.lights, 'absolute inset-x-3 top-3 z-[1]')} aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} className={cn(styles.bulb, look.bulbs[i % look.bulbs.length])} />
+          ))}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={look.hero} alt="" className="aspect-[21/9] w-full border-b-[3px] border-black object-cover sm:aspect-[3/1]" />
+        <div className="p-4 sm:p-5">
+          <h1 id="arcade-title" className="font-neo-display text-3xl font-black leading-none sm:text-5xl">{t(`holiday.arcade.${holiday}.title`)}</h1>
+          <p className="mt-2 text-sm text-neo-white/80 sm:text-base">{t(`holiday.arcade.${holiday}.subtitle`)}</p>
+        </div>
       </header>
-      <ul className="grid gap-3">
-        {gamesFor(holiday).map((g, i) => (
-          <li key={g}>
-            <button
-              type="button"
-              data-testid={`arcade-pick-${g}`}
-              onClick={() => go(g)}
-              className="group grid w-full grid-cols-[6.5rem_1fr] items-center gap-3 overflow-hidden rounded-2xl border-[3px] border-black bg-neo-navy-light p-2 text-start shadow-hard-lg transition-transform active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard"
-            >
-              <span className="relative block aspect-square overflow-hidden rounded-xl border-2 border-black bg-neo-navy">
-                <Image src={ARCADE_GAMES[g].cover} alt="" fill sizes="104px" priority={i === 0} className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none" />
-              </span>
-              <span className="min-w-0">
-                <span className="block font-neo-display text-xl font-black leading-tight">{t(`holiday.arcade.${g}.title`)}</span>
-                <span className="mt-1 block text-sm leading-snug text-neo-white/75">{t(`holiday.arcade.${g}.blurb`)}</span>
-                <span className="mt-2 inline-block rounded-lg border-2 border-black bg-neo-holiday-gold px-2 py-0.5 font-neo-display text-xs font-black text-neo-navy">
-                  {t('holiday.arcade.play')}
-                </span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p className="text-center text-xs text-neo-white/60">{t('holiday.arcade.coinNote')}</p>
+
+      {family.length > 0 && (
+        <div className="flex flex-col gap-3">
+          <h2 className="flex items-center gap-2 font-neo-display text-2xl font-black text-neo-holiday-gold">
+            <Users className="size-6" aria-hidden="true" />
+            {t('holiday.arcade.family.section')}
+          </h2>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+            {family.map((g) => (
+              <li key={g}>
+                <ArcadeCard game={g} onPick={() => go(g)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {words.length > 0 && (
+        <div className="flex flex-col gap-3">
+          <h2 className="flex items-center gap-2 font-neo-display text-2xl font-black text-neo-holiday-gold">
+            <Sparkles className="size-6" aria-hidden="true" />
+            {t('holiday.arcade.wordSection')}
+          </h2>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+            {words.map((g) => (
+              <li key={g}>
+                <ArcadeCard game={g} onPick={() => go(g)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <p className="-mt-2 text-center text-xs text-neo-white/60">{t('holiday.arcade.coinNote')}</p>
+
+      <ArcadeMoreFun holiday={holiday} lang={language} t={t} />
     </section>
   );
 }
