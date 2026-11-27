@@ -12,7 +12,7 @@ import { WordGardenSheet } from './WordGardenSheet';
 import { TreeStageUp } from './TreeStageUp';
 import { useTreeGrowth } from './useTreeGrowth';
 import { useWordTree } from './useWordTree';
-import { growingLabel, thirstyLabel } from './treeLabels';
+import { growingLabel, thirstyLabel, wordsToNextLabel } from './treeLabels';
 import s from './wordTreeMotion.module.css';
 
 /** Close to the next stage, the bar says how many words must grow one stage (one point each). */
@@ -25,7 +25,7 @@ const ratioAt = (tree: WordTree, points: number) => {
 };
 
 export function TreeProgress({ tree, fromPoints }: { tree: WordTree; fromPoints: number }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const reduced = useEduReducedMotion();
   const [ratio, setRatio] = useState(() => (reduced ? tree.progress : ratioAt(tree, fromPoints)));
   useEffect(() => {
@@ -54,7 +54,7 @@ export function TreeProgress({ tree, fromPoints }: { tree: WordTree; fromPoints:
         {!next
           ? t('wordTree.fullyGrown', 'Fully grown!')
           : next.remaining < NEAR_NEXT
-            ? t('wordTree.wordsToNext', 'Grow {count} words to reach {stage}', { count: next.remaining, stage: nextName })
+            ? wordsToNextLabel(t, language, next.remaining, nextName)
             : t('wordTree.nextStage', 'Next: {stage}', { stage: nextName })}
       </p>
     </div>

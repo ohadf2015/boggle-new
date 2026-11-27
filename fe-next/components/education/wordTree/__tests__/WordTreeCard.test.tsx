@@ -77,6 +77,16 @@ describe('WordTreeCard', () => {
     expect(screen.queryByTestId('word-tree-gained')).toBeNull();
   });
 
+  it('one word left to grow reads in the singular', () => {
+    h.data = memory([...Array.from({ length: 7 }, (_, i) => word(`w${i}`, 'flower')), word('x', 'sprout'), word('y', 'sprout'), word('z', 'sprout'), word('q', 'plant'), word('r', 'plant')]); // 28 points: 2 to go
+    render(<WordTreeCard userId="u1" locale="en" />);
+    expect(screen.getByTestId('word-tree-next').textContent).toBe('wordTree.wordsToNext(2,wordTree.stage.young)');
+    h.data = memory([...Array.from({ length: 9 }, (_, i) => word(`v${i}`, 'flower')), word('s', 'plant')]); // 29: 1 to go
+    localStorage.clear();
+    render(<WordTreeCard userId="u2" locale="en" />);
+    expect(screen.getAllByTestId('word-tree-next')[1].textContent).toBe('wordTree.wordsToNextOne(1,wordTree.stage.young)');
+  });
+
   it('one word and one thirsty word read in the singular', () => {
     h.data = memory([word('a', 'plant', true)]);
     render(<WordTreeCard userId="u1" locale="en" />);
