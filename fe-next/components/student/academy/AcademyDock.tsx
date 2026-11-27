@@ -11,6 +11,7 @@ import { BookOpen, Compass, Sparkles, Trophy, User, Users } from 'lucide-react';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { InkPanel, Medallion, type Tone } from './chrome';
+import { useQuestMotion } from '@/components/education/wordQuest/useQuestMotion';
 
 interface Props {
   locale: string;
@@ -61,6 +62,7 @@ function Item({ tone, icon, label, badge, big, iconOnly }: { tone: Tone; icon: R
 
 export function AcademyDock({ locale, quest = { lessonId: null, due: null }, onOpenClass, onSolo, big = false, iconOnly = false }: Props) {
   const { t } = useLanguage();
+  const { anim } = useQuestMotion();
   const ITEM = itemClass(big, iconOnly);
   // Inline: some global mobile rules pad every <button> (the padding utilities lose to them).
   const ITEM_PAD = { padding: iconOnly ? 0 : big ? '4px 8px 0' : '4px 2px 0' };
@@ -92,7 +94,7 @@ export function AcademyDock({ locale, quest = { lessonId: null, due: null }, onO
             label={t('student.today.questShort', 'Quest')}
             badge={
               quest.due ? (
-                <span data-testid="academy-dock-quest-due" className="absolute -top-2 end-1" aria-label={t('academy.student.reviewDueAria', '{count} words to review', { count: quest.due })}>
+                <span data-testid="academy-dock-quest-due" className={`absolute -top-2 end-1 ${anim('pulseOnce')}`} aria-label={t('academy.student.reviewDueAria', '{count} words to review', { count: quest.due })}>
                   <Medallion tone="pink" size={20} shadow={1}>
                     <span className="font-neo-display text-xs font-black leading-none text-neo-black">{quest.due}</span>
                   </Medallion>

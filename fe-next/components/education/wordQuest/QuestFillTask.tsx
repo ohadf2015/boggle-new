@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Lightbulb, Sparkles, Star } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { EDU_FOCUS } from '@/components/education/eduNeoStyles';
@@ -8,10 +8,12 @@ import { BLANK } from '@/lib/education/vocabFocus';
 import { fnv1aHash, mulberry32 } from '@/lib/rng/seededRandom';
 import { buildTileBank, matchTypedTile, sameLetter, slotsOf, textDir } from '@/lib/education/wordQuest/questLetters';
 import { fillAnswer, type QuestTask } from '@/lib/education/wordQuest/questPlan';
+import { QUEST_EASE, QUEST_FLIGHT_MS, flightKeyframes } from '@/lib/education/wordQuest/questMotion';
 import type { ReviewKind } from '@/lib/education/wordMemory';
 import type { Language } from '@/shared/types/game';
 import { cn } from '@/lib/utils';
 import { QUEST_MASCOT, QUEST_PRIMARY, QUEST_SECONDARY, QuestTag } from './QuestChrome';
+import { useQuestMotion } from './useQuestMotion';
 
 const GIVEN = 'given';
 const TILE = 'edu-tile font-neo-display font-black uppercase leading-none';
@@ -45,6 +47,7 @@ export function QuestFillTask({
   onNext: () => void;
 }) {
   const { t } = useLanguage();
+  const { reduced, anim } = useQuestMotion();
   const slots = useMemo(() => slotsOf(task.word), [task.word]);
   const letters = useMemo(() => slots.filter((s) => !s.fixed).map((s) => s.char), [slots]);
   const letterAt = useMemo(() => {
@@ -57,8 +60,11 @@ export function QuestFillTask({
   const [placed, setPlaced] = useState<(string | null)[]>(() => letters.map((_, i) => (i === 0 ? GIVEN : null)));
   const [locked, setLocked] = useState<ReadonlySet<number>>(() => new Set([0]));
   const [hints, setHints] = useState(0);
+  const [flashSlot, setFlashSlot] = useState(-1);
   const [result, setResult] = useState<boolean | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const flight = useRef<{ from: DOMRect; target: string } | null>(null);
 
   const used = new Set(placed);
   const free = bank.filter((b) => !used.has(b.id));
@@ -70,6 +76,19 @@ export function QuestFillTask({
   useEffect(() => {
     if (result !== null) nextRef.current?.focus();
   }, [result]);
+
+  // FLIP: the letter is already in its new place; play it in from where the finger tapped.
+  useLayoutEffect(() => {
+    const f = flight.current;
+    flight.current = null;
+    const el = f && rootRef.current?.querySelector<HTMLElement>(f.target);
+    if (!f || !el?.animate) return;
+    el.animate(flightKeyframes(f.from, el.getBoundingClientRect(), reduced), { duration: QUEST_FLIGHT_MS, easing: QUEST_EASE });
+  }, [placed, reduced]);
+
+  const fly = (from: HTMLElement, target: string) => {
+    flight.current = { from: from.getBoundingClientRect(), target };
+  };
 
   const place = useCallback((id: string) => {
     setPlaced((prev) => {
@@ -102,6 +121,7 @@ export function QuestFillTask({
     if (!tile) return;
     setPlaced((prev) => prev.map((p, j) => (j === hintSlot ? tile.id : p === tile.id ? null : p)));
     setLocked((prev) => new Set([...prev, hintSlot]));
+    setFlashSlot(hintSlot);
     setHints((h) => h + 1);
     onSpendStar();
   };
@@ -139,7 +159,7 @@ export function QuestFillTask({
   const spoken = letters.map((l, i) => (result === null ? charOf(placed[i], i) || '_' : l)).join(' ');
 
   return (
-    <div data-testid="quest-fill" className="flex min-h-0 flex-1 flex-col gap-2.5 pt-1 lg:flex-none">
+    <div ref={rootRef} data-testid="quest-fill" className="flex min-h-0 flex-1 flex-col gap-2.5 pt-1 lg:flex-none">
       <div className="relative flex justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element -- static mascot art */}
         <img src={QUEST_MASCOT.fill} alt="" className="pointer-events-none absolute -bottom-3 start-0 size-14 object-contain sm:size-16" />
@@ -165,7 +185,13 @@ export function QuestFillTask({
         </p>
       )}
 
-      <div dir={dir} data-testid="quest-slots" className="flex items-center justify-center gap-1" translate="no">
+      <div
+        dir={dir}
+        data-testid="quest-slots"
+        data-anim={result === false && anim('shake') ? 'shake' : undefined}
+        className={cn('flex items-center justify-center gap-1', result === false && anim('shake'))}
+        translate="no"
+      >
         {slots.map((s, si) => {
           if (s.fixed) {
             return s.char.trim() ? (
@@ -182,20 +208,29 @@ export function QuestFillTask({
               key={si}
               type="button"
               data-testid={`quest-slot-${i}`}
+              data-slot={i}
               disabled={result !== null || locked.has(i) || !placed[i]}
-              onClick={() => unplace(i)}
+              onClick={(e) => {
+                if (placed[i] && !locked.has(i)) fly(e.currentTarget, `[data-tile-id="${placed[i]}"]`);
+                unplace(i);
+              }}
               aria-label={shown ? t('wordQuest.fill.slotFilled', 'Letter {n}: {letter}', { n: i + 1, letter: shown }) : t('wordQuest.fill.slotEmpty', 'Letter {n}: empty', { n: i + 1 })}
               className={cn(
                 TILE,
-                'h-11 min-w-0 max-w-12 flex-1 basis-0 text-[clamp(1rem,5vw,1.5rem)] disabled:cursor-default',
+                'relative h-11 min-w-0 max-w-12 flex-1 basis-0 text-[clamp(1rem,5vw,1.5rem)] disabled:cursor-default',
                 EDU_FOCUS,
+                result === true && anim('pop'),
                 !shown && 'bg-edu-surface',
                 locked.has(i) && result === null && 'bg-neo-yellow',
                 result === true && 'bg-neo-lime',
                 wrong && 'bg-neo-pink',
               )}
+              style={result === true ? ({ '--d': `${i * 35}ms` } as CSSProperties) : undefined}
             >
               {shown}
+              {flashSlot === i && anim('flash') && (
+                <span key={hints} aria-hidden data-testid="quest-hint-flash" className={cn('pointer-events-none absolute -inset-1.5 rounded-neo border-4 border-neo-yellow', anim('flash'))} />
+              )}
             </button>
           );
         })}
@@ -217,10 +252,14 @@ export function QuestFillTask({
               key={b.id}
               type="button"
               data-testid="quest-tile"
+              data-tile-id={b.id}
               disabled={result !== null || full}
-              onClick={() => place(b.id)}
+              onClick={(e) => {
+                fly(e.currentTarget, `[data-slot="${placed.indexOf(null)}"]`);
+                place(b.id);
+              }}
               aria-label={t('wordQuest.fill.tile', 'Letter {letter}', { letter: b.char })}
-              className={cn(TILE, 'size-[3.75rem] text-3xl transition-transform active:translate-y-0.5 motion-reduce:transition-none disabled:opacity-60', EDU_FOCUS)}
+              className={cn(TILE, 'size-[3.75rem] text-3xl disabled:opacity-60', anim('press'), EDU_FOCUS)}
             >
               {b.char}
             </button>
@@ -250,7 +289,7 @@ export function QuestFillTask({
             </button>
           </>
         ) : (
-          <button ref={nextRef} type="button" data-testid="quest-next" onClick={onNext} className={QUEST_PRIMARY}>
+          <button ref={nextRef} type="button" data-testid="quest-next" onClick={onNext} className={cn(QUEST_PRIMARY, anim('rise'))}>
             {result ? t('wordQuest.next', 'Next') : t('wordQuest.fill.gotIt', 'Got it')}
           </button>
         )}

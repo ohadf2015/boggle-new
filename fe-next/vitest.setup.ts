@@ -444,6 +444,7 @@ vi.mock('framer-motion', () => {
       scrollYProgress: createMotionValue(),
     }),
     useReducedMotion: () => false,
+    useIsPresent: () => true,
     useAnimation: () => ({ start: vi.fn(), set: vi.fn() }),
     useAnimationControls: () => ({ start: vi.fn(), set: vi.fn() }),
     useSpring: () => createMotionValue(),

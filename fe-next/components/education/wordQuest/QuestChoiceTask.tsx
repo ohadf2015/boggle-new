@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BookOpen, Check, Circle, Search, Square, Triangle, X, type LucideIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { EDU_FOCUS } from '@/components/education/eduNeoStyles';
@@ -10,6 +10,7 @@ import type { QuestTask } from '@/lib/education/wordQuest/questPlan';
 import type { Language } from '@/shared/types/game';
 import { cn } from '@/lib/utils';
 import { QUEST_MASCOT, QUEST_PRIMARY, QuestTag } from './QuestChrome';
+import { useQuestMotion } from './useQuestMotion';
 
 const MARKS: Array<{ icon: LucideIcon; tone: string }> = [
   { icon: Triangle, tone: 'bg-neo-lime' },
@@ -18,12 +19,15 @@ const MARKS: Array<{ icon: LucideIcon; tone: string }> = [
 ];
 
 /** The example with the blank filled by the word itself, highlighted. */
-function ContextSentence({ sentence, word }: { sentence: string; word: string }) {
+function ContextSentence({ sentence, word, sweep }: { sentence: string; word: string; sweep: string }) {
   const [before, ...rest] = sentence.split(BLANK);
   return (
     <>
       {before}
-      <mark className="rounded-neo bg-neo-yellow px-1 font-black uppercase text-neo-black">{word}</mark>
+      <mark className="relative isolate rounded-neo bg-transparent px-1 font-black uppercase text-neo-black">
+        <span aria-hidden data-testid="quest-marker" className={cn('absolute inset-0 -z-10 rounded-neo bg-neo-yellow', sweep)} />
+        {word}
+      </mark>
       {rest.join(BLANK)}
     </>
   );
@@ -42,6 +46,7 @@ export function QuestChoiceTask({
   onNext: () => void;
 }) {
   const { t } = useLanguage();
+  const { anim } = useQuestMotion();
   const [picked, setPicked] = useState<number | null>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const detective = task.type === 'detective' && !!task.sentence;
@@ -70,7 +75,7 @@ export function QuestChoiceTask({
       <div className="edu-card relative px-4 py-4 pe-16 sm:pe-24">
         {detective ? (
           <p dir={dir} data-testid="quest-sentence" className="font-neo-display text-xl font-bold leading-snug sm:text-2xl">
-            <ContextSentence sentence={task.sentence!} word={task.word} />
+            <ContextSentence sentence={task.sentence!} word={task.word} sweep={anim('sweep')} />
           </p>
         ) : (
           <p dir={dir} translate="no" className="break-words font-neo-display text-4xl font-black uppercase leading-tight [overflow-wrap:anywhere]">
@@ -93,7 +98,7 @@ export function QuestChoiceTask({
             t('wordQuest.meaning.question', 'What does {word} mean?', { word: task.word })
           )
         ) : (
-          <span data-testid="quest-reveal" className={correct ? 'text-edu-lime-ink' : 'text-edu-pink-ink'}>
+          <span data-testid="quest-reveal" className={cn('inline-block', anim('rise'), correct ? 'text-edu-lime-ink' : 'text-edu-pink-ink')}>
             {correct ? t('wordQuest.right', 'Yes!') : t('wordQuest.notQuite', 'Not quite.')}{' '}
             <span className="font-neo-body text-lg font-bold text-edu-ink">
               {t('wordQuest.meansReveal', '{word} means: {definition}', { word: task.word, definition: task.definition ?? '' })}
@@ -107,25 +112,38 @@ export function QuestChoiceTask({
           const { icon: Icon, tone } = MARKS[i % MARKS.length];
           const isAnswer = i === task.answerIndex;
           const state = !answered ? 'idle' : isAnswer ? 'right' : i === picked ? 'wrong' : 'dim';
+          const afterMiss = state === 'right' && !correct;
+          const shake = state === 'wrong' ? anim('shake') : '';
           return (
             <li key={option}>
               <button
                 type="button"
                 data-testid={`quest-option-${i}`}
                 data-state={state}
+                data-anim={shake ? 'shake' : undefined}
                 aria-disabled={answered}
                 onClick={() => pick(i)}
                 className={cn(
-                  'edu-card flex min-h-14 w-full items-center gap-3 px-3 py-2 text-start font-neo-display text-lg font-bold leading-tight transition-transform active:translate-y-0.5 motion-reduce:transition-none',
+                  'edu-card relative isolate flex min-h-14 w-full items-center gap-3 px-3 py-2 text-start font-neo-display text-lg font-bold leading-tight',
                   EDU_FOCUS,
-                  state === 'right' && '!bg-neo-lime text-neo-black',
+                  answered ? shake : anim('press'),
+                  state === 'right' && 'text-neo-black',
                   state === 'wrong' && '!bg-neo-pink text-neo-black',
                   state === 'dim' && '[&>*]:opacity-55',
                 )}
               >
+                {state === 'right' && (
+                  <span aria-hidden className={cn('absolute inset-0 -z-10 rounded-[0.8rem] bg-neo-lime', afterMiss && anim('revealLate'))} />
+                )}
                 <span className={cn('grid size-9 shrink-0 place-items-center rounded-neo border-[3px] border-neo-black text-neo-black', tone)}>
                   {state === 'right' ? (
-                    <Check aria-hidden className="size-5" strokeWidth={3.5} />
+                    <Check
+                      aria-hidden
+                      data-testid="quest-check-pop"
+                      className={cn('size-5', anim('pop'))}
+                      style={{ '--d': afterMiss ? '220ms' : '0ms' } as CSSProperties}
+                      strokeWidth={3.5}
+                    />
                   ) : state === 'wrong' ? (
                     <X aria-hidden className="size-5" strokeWidth={3.5} />
                   ) : (
@@ -141,7 +159,7 @@ export function QuestChoiceTask({
 
       <div className="mt-auto min-h-14 pt-1 lg:pt-4">
         {answered && (
-          <button ref={nextRef} type="button" data-testid="quest-next" onClick={onNext} className={QUEST_PRIMARY}>
+          <button ref={nextRef} type="button" data-testid="quest-next" onClick={onNext} className={cn(QUEST_PRIMARY, anim('rise'))}>
             {t('wordQuest.next', 'Next')}
           </button>
         )}

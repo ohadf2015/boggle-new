@@ -7,7 +7,8 @@
  * the words' stages afterwards.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { AnimatePresence, m, useIsPresent } from 'framer-motion';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
@@ -18,10 +19,31 @@ import { QUEST_MASCOT, QUEST_PRIMARY, QuestFrame, QuestHeader, QuestHud } from '
 import { QuestChoiceTask } from './QuestChoiceTask';
 import { QuestFillTask } from './QuestFillTask';
 import { QuestEnd, type QuestOutcome } from './QuestEnd';
+import { useQuestMotion } from './useQuestMotion';
 
 export type { QuestOutcome } from './QuestEnd';
 
 const START_STARS = 3;
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const TASK_CLASS = 'flex min-h-0 flex-1 flex-col lg:flex-none';
+
+/** Incoming task rises in; the outgoing one leaves fast and never takes a tap while it fades. */
+function TaskSlide({ children }: { children: ReactNode }) {
+  const present = useIsPresent();
+  return (
+    <m.div
+      className={TASK_CLASS}
+      data-testid="quest-task-slide"
+      inert={!present}
+      style={{ pointerEvents: present ? undefined : 'none' }}
+      initial={{ opacity: 0, transform: 'translateY(8px)' }}
+      animate={{ opacity: 1, transform: 'translateY(0px)', transition: { duration: 0.22, ease: EASE_OUT } }}
+      exit={{ opacity: 0, transform: 'translateY(-6px)', transition: { duration: 0.15, ease: EASE_OUT } }}
+    >
+      {children}
+    </m.div>
+  );
+}
 
 export function WordQuest({
   plan,
@@ -33,6 +55,7 @@ export function WordQuest({
   onFinish: (results: WordResult[]) => Promise<QuestOutcome>;
 }) {
   const { t } = useLanguage();
+  const { reduced, anim } = useQuestMotion();
   const sfx = useSoundEffects();
   const [phase, setPhase] = useState<'intro' | 'play' | 'done'>('intro');
   const [tasks, setTasks] = useState(plan.tasks);
@@ -120,8 +143,13 @@ export function WordQuest({
             {t('wordQuest.intro.summary', '{count} quick tasks · about 5 minutes', { count: plan.tasks.length })}
           </p>
           <ul className="flex max-h-40 flex-wrap justify-center gap-1.5 overflow-hidden" translate="no">
-            {plan.words.map((w) => (
-              <li key={w.word} dir="auto" className="edu-tile inline-flex items-center gap-1 px-2.5 py-1 font-neo-display text-base font-black">
+            {plan.words.map((w, i) => (
+              <li
+                key={w.word}
+                dir="auto"
+                style={{ '--i': i } as CSSProperties}
+                className={cn('edu-tile inline-flex items-center gap-1 px-2.5 py-1 font-neo-display text-base font-black', anim('rise'))}
+              >
                 {w.word}
                 {newWords.has(w.word) && (
                   <span className="rounded-neo bg-neo-cyan px-1 text-xs font-black uppercase text-neo-black">{t('wordQuest.intro.new', 'New')}</span>
@@ -146,20 +174,29 @@ export function WordQuest({
   }
 
   const task = tasks[index];
+  const body =
+    task.type === 'fill' ? (
+      <QuestFillTask
+        task={task}
+        language={plan.language}
+        stars={stars}
+        onSpendStar={() => setStars((s) => Math.max(0, s - 1))}
+        onAnswer={(r) => record(r.correct, r.kind, r.hintsUsed)}
+        onNext={advance}
+      />
+    ) : (
+      <QuestChoiceTask task={task} language={plan.language} onAnswer={(ok) => record(ok, QUEST_TASK_KIND[task.type])} onNext={advance} />
+    );
   return (
     <QuestFrame testId="quest-screen" header={<QuestHud done={index} total={tasks.length} combo={combo} stars={stars} onExit={onExit} />}>
-      {task.type === 'fill' ? (
-        <QuestFillTask
-          key={task.id}
-          task={task}
-          language={plan.language}
-          stars={stars}
-          onSpendStar={() => setStars((s) => Math.max(0, s - 1))}
-          onAnswer={(r) => record(r.correct, r.kind, r.hintsUsed)}
-          onNext={advance}
-        />
+      {reduced ? (
+        <div key={task.id} data-testid="quest-task-slide" className={cn(TASK_CLASS, anim('rise'))}>
+          {body}
+        </div>
       ) : (
-        <QuestChoiceTask key={task.id} task={task} language={plan.language} onAnswer={(ok) => record(ok, QUEST_TASK_KIND[task.type])} onNext={advance} />
+        <AnimatePresence mode="popLayout">
+          <TaskSlide key={task.id}>{body}</TaskSlide>
+        </AnimatePresence>
       )}
     </QuestFrame>
   );

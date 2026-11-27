@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { EDU_FOCUS } from '@/components/education/eduNeoStyles';
 import type { Strength } from '@/lib/education/wordMemory';
 import { cn } from '@/lib/utils';
+import { useQuestMotion } from './useQuestMotion';
 
 export const QUEST_MASCOT = {
   detective: '/mascot/explorer-nobg.webp',
@@ -61,6 +62,7 @@ export function QuestHeader({ onExit, children }: { onExit: () => void; children
 
 export function QuestHud({ done, total, combo, stars, onExit }: { done: number; total: number; combo: number; stars: number; onExit: () => void }) {
   const { t } = useLanguage();
+  const { anim } = useQuestMotion();
   const ratio = total > 0 ? Math.min(1, done / total) : 0;
   return (
     <QuestHeader onExit={onExit}>
@@ -73,7 +75,7 @@ export function QuestHud({ done, total, combo, stars, onExit }: { done: number; 
         className="h-5 min-w-0 flex-1 overflow-hidden rounded-full border-[3px] border-edu-line bg-edu-surface"
       >
         <div
-          className="h-full origin-left bg-neo-pink transition-transform duration-300 motion-reduce:transition-none rtl:origin-right"
+          className="h-full origin-left bg-neo-pink transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none rtl:origin-right"
           style={{ transform: `scaleX(${ratio})` }}
         />
       </div>
@@ -83,12 +85,12 @@ export function QuestHud({ done, total, combo, stars, onExit }: { done: number; 
       {combo >= 2 && (
         <Chip testId="quest-combo" label={t('wordQuest.combo', '{count} in a row', { count: combo })}>
           <Flame aria-hidden className="size-4 fill-neo-orange text-edu-orange-ink" strokeWidth={2.5} />
-          <span dir="ltr" className="text-edu-orange-ink">×{combo}</span>
+          <span key={combo} dir="ltr" data-testid="quest-combo-count" className={cn('inline-block text-edu-orange-ink', anim('pop'))}>×{combo}</span>
         </Chip>
       )}
       <Chip testId="quest-stars" label={t('wordQuest.stars', '{count} stars', { count: stars })}>
         <Star aria-hidden className="size-4 fill-neo-lime text-neo-black" strokeWidth={2.5} />
-        {stars}
+        <span key={stars} className={cn('inline-block', anim('pop'))}>{stars}</span>
       </Chip>
     </QuestHeader>
   );
