@@ -116,6 +116,8 @@ function initPostHog() {
       // Cookieless (explicit opt-out) or opted-in: captures stick from here.
       // Do this inside loaded(), not before — a flush any earlier hits the drop.
       flushPendingActivation();
+      // PostHogPageView mounts before this idle-deferred init, so the landing page is captured here.
+      ph.capture('$pageview', { $current_url: window.location.pathname + window.location.search });
     },
   });
 }

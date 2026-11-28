@@ -113,6 +113,7 @@ describe('PostHogProvider', () => {
     const instance = {
       opt_in_capturing: vi.fn(),
       opt_out_capturing: vi.fn(),
+      capture: vi.fn(),
       get_explicit_consent_status: vi.fn().mockReturnValue(consentStatus),
     };
     config.loaded(instance);
@@ -138,6 +139,14 @@ describe('PostHogProvider', () => {
 
     expect(instance.opt_in_capturing).toHaveBeenCalled();
     expect(instance.opt_out_capturing).not.toHaveBeenCalled();
+  });
+
+  it.each(['pending', 'denied', 'granted'] as const)('captures the landing pageview once loaded (%s consent)', (status) => {
+    mockHasConsentValue = status === 'granted';
+    const instance = runLoaded(status);
+
+    expect(instance.capture).toHaveBeenCalledTimes(1);
+    expect(instance.capture).toHaveBeenCalledWith('$pageview', { $current_url: window.location.pathname + window.location.search });
   });
 
   it('subscribes to consent changes', () => {
