@@ -19305,6 +19305,11 @@ const ja = {
     "badge": "{count}日連続",
     "freezeReady": "ストリークフリーズ準備OK。1日休んでもストリークは続きます",
     "freezeUsed": "ストリークフリーズがストリークを守りました！",
+    "dayMoment": {
+      "started": "ストリーク開始！",
+      "extended": "{days}日連続！",
+      "tomorrow": "明日もプレイして{days}日に"
+    },
     "streak_freeze_toast_message": "ストリークフリーズを使用：{day}を守りました · 残り{remaining}回",
     "flame": {
       "dayStreak": "日連続",

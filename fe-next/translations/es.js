@@ -19248,6 +19248,11 @@ const es = {
     "badge": "Racha de {count} días",
     "freezeReady": "Congelación de racha lista: un día perdido no romperá tu racha",
     "freezeUsed": "¡La congelación salvó tu racha!",
+    "dayMoment": {
+      "started": "¡Empezaste una racha!",
+      "extended": "¡Racha de {days} días!",
+      "tomorrow": "Juega mañana para llegar a {days}"
+    },
     "streak_freeze_toast_message": "Congelación de racha usada: {day} a salvo · quedan {remaining}",
     "flame": {
       "dayStreak": "días de racha",

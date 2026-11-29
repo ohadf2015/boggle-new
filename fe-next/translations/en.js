@@ -17585,6 +17585,11 @@ const en = {
     "badge": "{count}-day streak",
     "freezeReady": "Streak freeze ready. One missed day won't break your streak",
     "freezeUsed": "Streak freeze saved your streak!",
+    "dayMoment": {
+      "started": "Streak started!",
+      "extended": "Day {days} streak!",
+      "tomorrow": "Play tomorrow to make it {days}"
+    },
     "streak_freeze_toast_message": "Streak Freeze used: {day} saved · {remaining} left",
     "flame": {
       "dayStreak": "day streak",

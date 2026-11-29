@@ -19372,6 +19372,11 @@ const ru = {
     "badge": "Серия: {count} дн.",
     "freezeReady": "Заморозка серии готова: один пропуск не сломает серию",
     "freezeUsed": "Заморозка спасла твою серию!",
+    "dayMoment": {
+      "started": "Серия началась!",
+      "extended": "Серия: {days} дн.!",
+      "tomorrow": "Сыграй завтра, будет {days}"
+    },
     "streak_freeze_toast_message": "Заморозка серии использована — {day} сохранена · осталось {remaining}",
     "flame": {
       "dayStreak": "дн. подряд",

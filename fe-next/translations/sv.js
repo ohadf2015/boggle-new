@@ -19616,6 +19616,11 @@ const sv = {
     "badge": "{count} dagars svit",
     "freezeReady": "Svitskydd redo: en missad dag bryter inte sviten",
     "freezeUsed": "Svitskyddet räddade din svit!",
+    "dayMoment": {
+      "started": "Sviten har börjat!",
+      "extended": "{days} dagar i rad!",
+      "tomorrow": "Spela i morgon så blir det {days}"
+    },
     "streak_freeze_toast_message": "Svitskydd använt: {day} räddad · {remaining} kvar",
     "flame": {
       "dayStreak": "dagars svit",
