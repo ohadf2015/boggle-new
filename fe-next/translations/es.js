@@ -855,6 +855,7 @@ const es = {
       "mixedWarning": "Estas listas están en idiomas distintos. El tablero usará letras de {language}.",
       "classMismatch": "Esta clase está en {classLanguage}. El tablero usará letras de {language}.",
       "switched": "Cambiado a {language}. Cada juego usa un solo idioma, así que se quitaron las otras listas.",
+      "pager": "Páginas de listas de palabras",
       "searchLabel": "Buscar listas de palabras",
       "searchPlaceholder": "Busca en tus listas",
       "noMatch": "Ninguna lista coincide con \"{query}\"",

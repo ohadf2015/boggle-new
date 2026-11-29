@@ -19,6 +19,8 @@ interface LessonPickerOptionProps {
   /** "single" renders a native radio inside a label; "multi" a checkbox-role button. */
   mode: 'single' | 'multi';
   radioName?: string;
+  /** One dense line (name, count, language); no description. */
+  compact?: boolean;
 }
 
 const CARD =
@@ -27,12 +29,14 @@ const CARD =
   'motion-reduce:transition-none motion-reduce:active:scale-100';
 const RING = 'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-edu-surface';
 
-export function LessonPickerOption({ lesson, label, selected, onToggle, mode, radioName }: LessonPickerOptionProps) {
+export function LessonPickerOption({ lesson, label, selected, onToggle, mode, radioName, compact = false }: LessonPickerOptionProps) {
   const { t } = useLanguage();
   const count = lessonWordCount(lesson);
   const look = selected
     ? 'bg-neo-cyan border-neo-black text-neo-black shadow-hard'
     : 'bg-edu-surface/50 border-edu-line text-edu-ink hover:border-edu-line hover:bg-edu-surface shadow-hard-sm';
+
+  const card = compact ? `${CARD} !gap-1 !p-2.5` : CARD;
 
   const body = (
     <>
@@ -41,9 +45,9 @@ export function LessonPickerOption({ lesson, label, selected, onToggle, mode, ra
           <Check className="size-4" />
         </span>
       )}
-      <span className="flex items-start gap-2 pe-7">
+      <span className={cn('flex items-start gap-2', compact ? 'pe-6' : 'pe-7')}>
         <BookOpen className={cn('mt-0.5 size-5 shrink-0', selected ? 'text-neo-black' : 'text-edu-pink-ink')} aria-hidden="true" />
-        <span dir="auto" className="font-neo-display font-bold leading-snug">{label}</span>
+        <span dir="auto" className={cn('font-neo-display font-bold leading-snug', compact && 'line-clamp-2 text-sm')}>{label}</span>
       </span>
       <span className="flex flex-wrap items-center gap-2">
         <span className={cn('text-sm font-semibold', selected ? 'text-neo-black/75' : 'text-edu-ink/85')}>
@@ -62,7 +66,7 @@ export function LessonPickerOption({ lesson, label, selected, onToggle, mode, ra
           </span>
         )}
       </span>
-      {lesson.description && (
+      {!compact && lesson.description && (
         <span dir="auto" className={cn('text-xs', selected ? 'text-neo-black/65' : 'text-edu-ink/75')}>
           {lesson.description}
         </span>
@@ -72,7 +76,7 @@ export function LessonPickerOption({ lesson, label, selected, onToggle, mode, ra
 
   if (mode === 'single') {
     return (
-      <label className={cn(CARD, look, 'cursor-pointer has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-neo-cyan has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-edu-surface')}>
+      <label className={cn(card, look, 'cursor-pointer has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-neo-cyan has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-edu-surface')}>
         <input type="radio" name={radioName} value={lesson.id} checked={selected} onChange={onToggle} className="sr-only" />
         {body}
       </label>
@@ -80,7 +84,7 @@ export function LessonPickerOption({ lesson, label, selected, onToggle, mode, ra
   }
 
   return (
-    <button type="button" role="checkbox" aria-checked={selected} onClick={onToggle} className={cn(CARD, look, RING)}>
+    <button type="button" role="checkbox" aria-checked={selected} onClick={onToggle} className={cn(card, look, RING)}>
       {body}
     </button>
   );

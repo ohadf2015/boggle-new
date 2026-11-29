@@ -51,6 +51,19 @@ describe('board language in the lobby', () => {
     expect(screen.getByTestId('lobby-lesson-step')).not.toHaveAttribute('data-lobby-expanded');
   });
 
+  it('Given many lists, Then the dialog pages them instead of scrolling', () => {
+    const lessons = Array.from({ length: 10 }, (_, i) => lesson(`en${i}`, 'en'));
+    render(<LobbyLessonStep {...stepProps} lessons={lessons} selectedLessonIds={['en0']} onChange={vi.fn()} boardLanguage="en" />);
+    fireEvent.click(screen.getByTestId('lobby-lesson-toggle'));
+    expect(screen.getAllByRole('checkbox')).toHaveLength(6);
+    expect(screen.getByTestId('lesson-picker-pager')).toBeInTheDocument();
+  });
+
+  it('Given the row, Then its Change affordance is not a down chevron (it opens a dialog)', () => {
+    const { container } = render(<LobbyLessonStep {...stepProps} selectedLessonIds={['en1']} onChange={vi.fn()} boardLanguage="en" />);
+    expect(container.querySelector('.lucide-chevron-down')).toBeNull();
+  });
+
   it('When Done is pressed, Then the dialog closes and the row keeps the selection', () => {
     render(<LobbyLessonStep {...stepProps} selectedLessonIds={['en1']} onChange={vi.fn()} boardLanguage="en" />);
     fireEvent.click(screen.getByTestId('lobby-lesson-toggle'));

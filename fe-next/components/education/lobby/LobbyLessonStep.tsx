@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { BookOpen, ChevronDown, TriangleAlert } from 'lucide-react';
+import { BookOpen, Pencil, TriangleAlert } from 'lucide-react';
 import { Dialog, DialogClose } from '@/components/ui/dialog';
 import { NbDialogBody, NbDialogContent, NbDialogFooter, NbDialogHeader } from '@/components/teacher/nb/NbDialog';
 import { NB_PRIMARY } from '@/components/teacher/nb/nbStyles';
@@ -78,7 +78,7 @@ export function LobbyLessonStep({ lessons, selectedLessonIds, onChange, classLan
         )}
         <span className={cn('ms-auto inline-flex shrink-0 items-center gap-1 rounded-neo border-2 px-2.5 py-1 font-neo-body text-xs font-bold text-edu-ink', missing ? 'border-neo-pink' : 'border-edu-line')}>
           {t(missing ? 'eduShell.host.changeList' : classPicker ? 'eduShell.host.gameOptionsChange' : 'eduShell.host.changeList')}
-          <ChevronDown className="size-3.5" strokeWidth={3} aria-hidden="true" />
+          <Pencil className="size-3.5" strokeWidth={3} aria-hidden="true" />
         </span>
       </button>
 
@@ -90,10 +90,11 @@ export function LobbyLessonStep({ lessons, selectedLessonIds, onChange, classLan
             description={classroomName}
             closeLabel={t('common.close')}
           />
-          <NbDialogBody data-testid="lobby-lesson-body" className="flex flex-col gap-4 py-5">
+          <NbDialogBody data-testid="lobby-lesson-body" className="flex flex-col gap-3 py-3 sm:py-4">
             {classPicker}
             <LessonPicker
               mode="multi"
+              compact
               lessons={lessons}
               selectedIds={selectedLessonIds}
               onChange={onChange}

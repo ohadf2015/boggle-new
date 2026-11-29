@@ -855,6 +855,7 @@ const sv = {
       "mixedWarning": "De här listorna är på olika språk. Brädet får bokstäver på {language}.",
       "classMismatch": "Klassen är inställd på {classLanguage}. Brädet får bokstäver på {language}.",
       "switched": "Bytte till {language}. Ett spel använder ett språk, så de andra listorna togs bort.",
+      "pager": "Sidor med ordlistor",
       "searchLabel": "Sök bland ordlistor",
       "searchPlaceholder": "Sök i dina listor",
       "noMatch": "Inga listor matchar \"{query}\"",
