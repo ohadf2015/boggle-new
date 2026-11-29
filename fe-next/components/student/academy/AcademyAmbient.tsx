@@ -3,7 +3,8 @@
 /**
  * Ambient life over the daytime map art, inside the art box so it tracks the
  * islands: a few clouds drift at three depths, and light falls down every
- * painted waterfall (CSS, compositor-only). Index-based layout (the hub is
+ * painted waterfall, slowly (a few seconds a pass, so it reads as water, not a
+ * strobe) (CSS, compositor-only). Index-based layout (the hub is
  * SSR'd); every loop is skipped under reduced motion.
  */
 
@@ -107,7 +108,7 @@ export function AcademyAmbient({ layout, reducedMotion }: { layout: MapLayout; r
               height: `${fall.h}%`,
               WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, rgb(var(--neo-black)) 18%, rgb(var(--neo-black)) 78%, transparent 100%)',
               maskImage: 'linear-gradient(180deg, transparent 0%, rgb(var(--neo-black)) 18%, rgb(var(--neo-black)) 78%, transparent 100%)',
-              animation: `academy-fall-glint ${2.4 + (i % 3) * 0.7}s ease-in-out ${(i * 0.37) % 2}s infinite`,
+              animation: `academy-fall-glint ${4.4 + (i % 3) * 1.1}s ease-in-out ${(i * 0.37) % 2}s infinite`,
             }}
           >
             <span
@@ -115,7 +116,7 @@ export function AcademyAmbient({ layout, reducedMotion }: { layout: MapLayout; r
               style={{
                 backgroundImage:
                   'repeating-linear-gradient(180deg, rgba(255,255,255,0) 0px, rgba(255,255,255,0) 14px, rgba(225,250,255,0.95) 18px, rgba(255,255,255,0) 26px)',
-                animation: `academy-fall ${0.9 + (i % 4) * 0.15}s linear infinite`,
+                animation: `academy-fall ${3 + (i % 4) * 0.4}s linear infinite`,
                 willChange: 'transform',
               }}
             />

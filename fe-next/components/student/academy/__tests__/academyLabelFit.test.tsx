@@ -144,3 +144,13 @@ describe('user-facing labels in student/practice turf never truncate', () => {
     expect(readFileSync(path.join(process.cwd(), file), 'utf8')).not.toContain('truncate');
   });
 });
+
+describe('hero CTA keeps a lesson date quieter than its name', () => {
+  it('renders the trailing date in a smaller span and keeps the full text readable', () => {
+    render(<AcademyCta {...ctaBase} kind="next" target={lesson} targetLabel="WORDS TO RE-LEARN (10/24/2026)" size="normal" />);
+    const date = screen.getByTestId('academy-cta-date');
+    expect(date).toHaveTextContent('(10/24/2026)');
+    expect(date.className).toMatch(/text-(xs|sm)\b/);
+    expect(screen.getByTestId('academy-cta-title')).toHaveTextContent('WORDS TO RE-LEARN (10/24/2026)');
+  });
+});
