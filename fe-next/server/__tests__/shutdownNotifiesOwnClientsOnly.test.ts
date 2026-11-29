@@ -31,6 +31,10 @@ vi.mock('../../backend/modules/gameStateManager', () => ({
 }));
 vi.mock('../../backend/services/cronScheduler', () => ({ startAllCronJobs: vi.fn(), stopAllCronJobs: vi.fn() }));
 vi.mock('../../backend/queues/cronQueue', () => ({ initCronQueue: vi.fn(), registerAllCronJobs: vi.fn(), shutdownCronQueue: vi.fn() }));
+vi.mock('../../backend/handlers/arcadePartyHandler', () => ({
+  drainArcadePartyRooms: vi.fn(async () => 0),
+  restorePartyRooms: vi.fn(async () => 0),
+}));
 vi.mock('../clientDisconnect', () => ({ isClientDisconnectError: vi.fn(() => false) }));
 
 import { createShutdownHandler } from '../lifecycle';

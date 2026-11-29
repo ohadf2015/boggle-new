@@ -1,4 +1,4 @@
-import { mulberry32 } from '@/utils/dailyChallenge/prng';
+import { freshRng, type RngBox } from './rngBox';
 import { FLIGHT_S, PARTY_S, popHeight, SPLAT_POINTS, type Pop, type PopKind } from '../splat';
 import { FIELD, PARTY_HOLES as HOLES } from './field';
 
@@ -50,13 +50,14 @@ export interface SplatParty {
   over: boolean;
   events: SplatPartyEvent[];
   rng: () => number;
+  rngBox: RngBox;
 }
 
 export function newSplatParty(seed: number, seconds: number, players: string[]): SplatParty {
-  const rng = mulberry32(seed);
+  const { rng, rngBox } = freshRng(seed);
   return {
     seconds, time: 0, players: players.map((id) => ({ id, score: 0, combo: 0, hits: 0 })), pops: [], balls: [],
-    party: 0, nextSpawn: 0.3, pace: newPace(rng), nextId: 1, over: false, events: [], rng,
+    party: 0, nextSpawn: 0.3, pace: newPace(rng), nextId: 1, over: false, events: [], rng, rngBox,
   };
 }
 
