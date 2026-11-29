@@ -26,6 +26,7 @@ import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
 import { reportProOfferClick, reportProOfferImpression } from '@/lib/education/reportProCtaClick';
 import { hasProAccess } from '@/lib/education/teacherPlanGate';
 import { useUpsellImpression } from '@/lib/education/useUpsellImpression';
+import { useFreeTierUsage } from '@/hooks/useFreeTierUsage';
 
 function dismissedThisSession(): boolean {
   try {
@@ -52,10 +53,12 @@ function dismissThisSession(): void {
 export function PostGameTeacherProOffer({
   language,
   missedWords = [],
-  usage,
+  classroomId,
+  usage: usageProp,
 }: {
   language: string;
   missedWords?: readonly string[];
+  classroomId?: string | null;
   usage?: FreeTierUsage;
 }) {
   const { t } = useLanguage();
@@ -66,6 +69,12 @@ export function PostGameTeacherProOffer({
   const [dismissed, setDismissed] = useState(false);
   const [dismissReady, setDismissReady] = useState(false);
   const [pending, setPending] = useState(false);
+  const entitled =
+    !loading && known === true && status !== 'past_due' && !hasProAccess({ hasPro, accessTrialExpires }, nowMs);
+  // An explicit usage prop (tests, or a parent that already has the counts) skips a fetch.
+  const loaded = useFreeTierUsage(classroomId, entitled && usageProp === undefined);
+  const usage = usageProp ?? loaded.usage;
+  const usageSettled = usageProp !== undefined || loaded.settled;
   const nearLimit = approachingFreeTierLimit(usage);
   const copy = postGameOfferCopy(language, missedWords);
   useEffect(() => {
@@ -133,12 +142,15 @@ export function PostGameTeacherProOffer({
 
   if (!free) return null;
 
-  const dismiss = nearLimit
-    ? undefined
-    : () => {
-        dismissThisSession();
-        setDismissed(true);
-      };
+  // Withhold the close button until usage has settled, so a near-cap teacher
+  // does not dismiss a card that will immediately come back.
+  const dismiss =
+    usageSettled && !nearLimit
+      ? () => {
+          dismissThisSession();
+          setDismissed(true);
+        }
+      : undefined;
 
   return (
     <div ref={cardRef}>

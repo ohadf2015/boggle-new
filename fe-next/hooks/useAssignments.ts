@@ -16,6 +16,7 @@ import { trackAssignmentCreated } from '@/lib/education/assignmentEvents';
 import { teacherFunnelPlan } from '@/lib/education/teacherOnboardingFunnel';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
+import { rememberAssignments } from '@/lib/education/pro/freeTierUsageCache';
 
 interface UseAssignmentsState {
   assignments: TeacherAssignment[];
@@ -76,6 +77,7 @@ export function useAssignments(classroomId: string | null): UseAssignmentsReturn
         return;
       }
 
+      rememberAssignments(classroomId, data.length);
       setState({ assignments: data, isLoading: false, error: null });
     } catch (err) {
       const error = err instanceof Error ? err.message : 'Failed to fetch assignments';
