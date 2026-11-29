@@ -12,6 +12,8 @@ const PRO_SURFACES = [
   'components/teacher/TeacherProTrialChargeSoonBanner.tsx',
   'components/teacher/TeacherWinbackBanner.tsx',
   'components/teacher/classroom/ClassroomProOfferBanner.tsx',
+  'components/teacher/TeacherProEarlyOfferCard.tsx',
+  'components/teacher/home/DashboardProOfferCard.tsx',
   'components/teacher/TeacherProManageLink.tsx',
   'components/teacher/PendingCheckoutBanner.tsx',
   'components/teacher/CheckoutReturnCapture.tsx',

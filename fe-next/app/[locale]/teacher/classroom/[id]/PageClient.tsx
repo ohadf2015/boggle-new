@@ -67,16 +67,17 @@ function ClassPage({ classroomId }: { classroomId: string }) {
       </div>
     );
   }
-  return <ClassPageLoaded classroom={{ ...classroom, join_code: classroom.join_code }} t={t} language={language} />;
+  return <ClassPageLoaded classroom={{ ...classroom, join_code: classroom.join_code }} t={t} language={language} classroomCount={classrooms.length} />;
 }
 
 interface LoadedProps {
   classroom: { id: string; name: string; join_code: string; language?: string | null; member_count?: number | null; created_at?: string };
   t: T;
   language: string;
+  classroomCount: number;
 }
 
-function ClassPageLoaded({ classroom, t, language }: LoadedProps) {
+function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps) {
   const router = useRouter();
   const [nowMs] = useState(() => Date.now());
   const roster = useHomeRoster(classroom.id, nowMs);
@@ -130,7 +131,15 @@ function ClassPageLoaded({ classroom, t, language }: LoadedProps) {
         joinGoal={belowStudentGoal(classroom.member_count ?? undefined) ? <HomeJoinGoal classroom={classroom} track={false} /> : undefined}
         onShare={() => setShareOpen(true)}
         onRequestDelete={() => setConfirmOpen(true)}
-        proOffer={<ClassroomProOffer />}
+        proOffer={
+          <ClassroomProOffer
+            usage={{
+              classroomCount,
+              studentCount: classroom.member_count ?? 0,
+              assignmentCount: assignments.length,
+            }}
+          />
+        }
         t={t}
       />
       {error ? <p className="mt-2 text-center text-sm font-bold text-neo-red" role="alert">{error}</p> : null}

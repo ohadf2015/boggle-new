@@ -5,6 +5,14 @@ import '@testing-library/jest-dom';
 import { ClassroomProOfferBanner, CLASSROOM_PAGE_PLACEMENT } from '../ClassroomProOfferBanner';
 import { claimProOfferSlot, resetProOfferSession } from '@/lib/education/pro/proOfferSession';
 import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
+import { EARLY_OFFER_DISMISS_KEY, LEGACY_CLASSROOM_OFFER_DISMISS_KEY } from '@/lib/education/pro/earlyOfferDismiss';
+
+vi.mock('next/image', () => ({
+  default: ({ alt, src }: { alt?: string; src: string }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img alt={alt ?? ''} src={typeof src === 'string' ? src : ''} />
+  ),
+}));
 
 const pro = vi.hoisted(() => ({
   hasPro: false,
@@ -43,7 +51,8 @@ const TITLE = 'See which words this class missed';
 
 beforeEach(() => {
   resetProOfferSession();
-  sessionStorage.removeItem('lexi:classroomProOffer:dismissed');
+  sessionStorage.removeItem(EARLY_OFFER_DISMISS_KEY);
+  sessionStorage.removeItem(LEGACY_CLASSROOM_OFFER_DISMISS_KEY);
   language.current = 'en';
   Object.assign(pro, {
     hasPro: false,
@@ -170,10 +179,18 @@ describe('ClassroomProOfferBanner', () => {
     expect(screen.getByTestId('classroom-pro-offer')).toHaveAttribute('dir', 'rtl');
   });
 
-  it('collapses to the one-line offer once this session already showed a full card', () => {
+  it('still shows the full light offer when another placement already used the session slot', () => {
     claimProOfferSlot('teacher-1', 'dashboard-mount');
     render(<ClassroomProOfferBanner live={false} />);
-    expect(screen.queryByTestId('classroom-pro-offer-card')).not.toBeInTheDocument();
-    expect(screen.getByTestId('teacher-pro-offer-compact')).toHaveAttribute('data-placement', CLASSROOM_PAGE_PLACEMENT);
+    expect(screen.getByTestId('classroom-pro-offer-card')).toBeInTheDocument();
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/images/education/teacher-pro-upsell-hero.webp');
+    expect(screen.queryByTestId('teacher-pro-offer-compact')).not.toBeInTheDocument();
+  });
+
+  it('stays visible near a student cap even after a session dismiss', () => {
+    sessionStorage.setItem(EARLY_OFFER_DISMISS_KEY, '1');
+    render(<ClassroomProOfferBanner live={false} usage={{ studentCount: 40 }} />);
+    expect(screen.getByTestId('classroom-pro-offer')).toBeInTheDocument();
+    expect(screen.queryByTestId('classroom-pro-offer-dismiss')).not.toBeInTheDocument();
   });
 });

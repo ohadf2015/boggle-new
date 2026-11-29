@@ -208,7 +208,17 @@ export default function TeacherDashboard({ banner, alert }: TeacherDashboardProp
           weekGames: week.summary.weekGamesByClass?.[selectedClassroom.id],
         }
       : undefined;
-  const proCard = askSettled && railAsk === 'pro' ? <DashboardProOfferCard language={language} t={t} insight={insight} /> : null;
+  const proCard = askSettled && railAsk === 'pro' ? (
+    <DashboardProOfferCard
+      language={language}
+      t={t}
+      insight={insight}
+      usage={{
+        classroomCount: classrooms.length,
+        studentCount: Math.max(0, ...classrooms.map((c) => c.member_count ?? 0)),
+      }}
+    />
+  ) : null;
   // Desk checkout CTA for the realized-value moment: a free approved teacher
   // with at least one student joined. Defers to every other ask on Home (the
   // pickHomeAsk order above: account surfaces, the rail Pro offer) and never
