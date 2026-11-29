@@ -34,10 +34,9 @@ const CLASSROOM_KEYS = {
   lobby: { title: 'eduLive.exit.lobbyTitle', body: 'eduLive.exit.lobbyBody', stay: 'eduLive.exit.lobbyStay', confirm: 'eduLive.exit.lobbyConfirm' },
 } as const;
 
-// The shared dialog swaps to a cream surface under the classroom sky skin (`edu-sky:bg-edu-surface`),
-// which would leave this dark dialog's cream copy and QUIET button invisible, so pin the dark surface there too.
-const CLASSROOM_CONTENT =
-  'bg-neo-navy text-neo-cream border-[3px] border-neo-cream shadow-hard-lg edu-sky:bg-neo-navy edu-sky:text-neo-cream edu-sky:border-neo-cream';
+// Surface, ink and border come from the classroom skin tokens (app/edu-sky.css): cream with dark ink under
+// the sky skin, navy with cream ink on the dark app. Fixed dark colours here were cream-on-cream under sky.
+const CLASSROOM_CONTENT = 'bg-edu-surface text-edu-ink border-[3px] border-edu-line shadow-edu-lip';
 
 export const ExitConfirmDialog: React.FC<ExitConfirmDialogProps> = memo(function ExitConfirmDialog({
   open,
@@ -93,10 +92,10 @@ export const ExitConfirmDialog: React.FC<ExitConfirmDialogProps> = memo(function
         className={CLASSROOM_CONTENT}
       >
         <AlertDialogHeader>
-          <AlertDialogTitle className="font-neo-display font-black uppercase text-neo-cream">
+          <AlertDialogTitle className="font-neo-display font-black uppercase text-edu-ink">
             {t(empty ? 'eduLive.exit.emptyTitle' : keys.title)}
           </AlertDialogTitle>
-          <AlertDialogDescription className="font-bold text-neo-cream/90">
+          <AlertDialogDescription className="font-bold text-edu-ink/90">
             {t(empty ? 'eduLive.exit.emptyBody' : keys.body, empty ? { code: gameCode } : undefined)}
           </AlertDialogDescription>
         </AlertDialogHeader>

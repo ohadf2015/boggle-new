@@ -13,11 +13,11 @@ type Translate = (path: string) => string;
 
 export const CLASSROOM_FOOTER = 'flex-col gap-3 sm:flex-row sm:justify-start sm:space-x-0';
 export const DESTRUCTIVE = 'bg-neo-red text-neo-cream font-bold border-3 border-neo-black shadow-hard hover:shadow-hard-lg active:shadow-hard-pressed';
-export const QUIET = 'border-2 border-neo-cream/60 bg-transparent font-bold text-neo-cream shadow-none! hover:translate-x-0 hover:translate-y-0 hover:bg-neo-navy-light hover:text-neo-cream hover:shadow-none! active:shadow-none!';
+export const QUIET = 'border-2 border-edu-line/60 bg-transparent font-bold text-edu-ink shadow-none! hover:translate-x-0 hover:translate-y-0 hover:bg-edu-tile hover:text-edu-ink hover:shadow-none! active:shadow-none!';
 const BUTTON = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-neo px-4 font-neo-display text-base font-black disabled:opacity-70';
 const PRIMARY = 'bg-neo-lime text-neo-black border-3 border-neo-black shadow-hard hover:shadow-hard-lg active:shadow-hard-pressed';
-const TITLE = 'font-neo-display font-black uppercase text-neo-cream';
-const BODY = 'font-bold text-neo-cream/90';
+const TITLE = 'font-neo-display font-black uppercase text-edu-ink';
+const BODY = 'font-bold text-edu-ink/90';
 
 const PROBLEM: Partial<Record<EndRoundStatus, string>> = {
   rejected: 'eduLive.exit.endRejected',
@@ -59,10 +59,10 @@ export function RoundExitConfirm({ t, endRound, onCloseRoom }: { t: Translate; e
         <AlertDialogDescription className={BODY}>{t('eduLive.exit.roundBody')}</AlertDialogDescription>
       </AlertDialogHeader>
       {problem && (
-        <p role="alert" className="flex flex-wrap items-center gap-2 font-neo-body font-bold text-neo-yellow">
+        <p role="alert" className="flex flex-wrap items-center gap-2 font-neo-body font-bold text-edu-yellow-ink">
           {t(problem)}
           {status === 'offline' && (
-            <button type="button" onClick={endRound.reconnect} className="min-h-11 rounded-neo border-2 border-neo-cream/60 px-3 font-neo-display text-sm font-black text-neo-cream">
+            <button type="button" onClick={endRound.reconnect} className="min-h-11 rounded-neo border-2 border-edu-line/60 px-3 font-neo-display text-sm font-black text-edu-ink">
               {t('eduLive.exit.reconnect')}
             </button>
           )}
@@ -85,7 +85,7 @@ export function RoundExitConfirm({ t, endRound, onCloseRoom }: { t: Translate; e
           type="button"
           data-testid="classroom-exit-close-room"
           onClick={() => setConfirmClose(true)}
-          className={`${BUTTON} border-2 border-neo-red/70 bg-transparent text-neo-cream sm:ms-auto`}
+          className={`${BUTTON} border-2 border-neo-red/70 bg-transparent text-edu-ink sm:ms-auto`}
         >
           {t('eduLive.exit.closeRoom')}
         </button>
