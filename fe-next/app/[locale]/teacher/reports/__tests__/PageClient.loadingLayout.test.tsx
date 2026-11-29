@@ -49,6 +49,18 @@ describe('Reports while the class list is loading', () => {
     expect(picker).toBeGreaterThan(reteach);
   });
 
+  it('keeps a gap between the week card and the reteach card so they do not touch', () => {
+    // Given the reports landing
+    search.params = new URLSearchParams();
+    render(<ReportsPageClient />);
+
+    // When the week card is found
+    const week = screen.getByTestId('classroom-week-section');
+
+    // Then a bottom margin separates it from the reteach card (same scale as the reteach card's own mb-6)
+    expect(week.parentElement).toHaveClass('mb-6');
+  });
+
   it('gives a deep-linked class report its week placeholder before the class list arrives', () => {
     // Given a class report URL while classes load
     search.params = new URLSearchParams('classroomId=11111111-1111-4111-8111-111111111111');
