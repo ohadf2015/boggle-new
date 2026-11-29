@@ -108,25 +108,38 @@ export function LibrarySkeleton() {
   );
 }
 
+/** The class picker's loading cards: the picker's own grid (gap-4, two columns) with cards as tall as its `min-h-32` cards. */
+export function ReportsPickerSkeleton({ testId = 'reports-skeleton-picker' }: { testId?: string }) {
+  return (
+    <div data-testid={testId} aria-hidden="true" className="grid gap-4 sm:grid-cols-2">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="h-32 rounded-neo-xl bg-edu-ink/10 motion-safe:animate-pulse" />
+      ))}
+    </div>
+  );
+}
+
 /**
- * Reports landing while the class list loads, the same blocks the page holds in that state: the title with its
- * mascot, the week panel, the reteach panel, the picker heading and the picker's cards.
+ * Reports landing while it waits (route fallback, access check, class list), the same blocks the page holds once
+ * it has loaded: the title with its mascot, the week panel in its `mb-6` slot, the reteach panel, the picker
+ * heading and the picker's cards. Every wait on this route renders this one block, so nothing is replaced by a
+ * differently shaped placeholder on the way to the page.
  */
 export function ReportsSkeleton() {
   const { t } = useLanguage();
   return (
-    <div data-testid="reports-skeleton" className="mx-auto w-full max-w-5xl">
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <span data-testid="reports-skeleton-title" aria-hidden="true" className={cn(SKELETON, 'h-9 w-48 sm:h-[3.75rem] sm:w-80')} />
-        <HeadingMascot moment="success" testId="reports-skeleton-mascot" />
-      </div>
-      <ClassroomWeekSection classroomName="" digest={null} status="loading" showNudge={false} hostHref="" onRetry={noop} t={t} />
-      <ReportsReteachLoading />
-      <span aria-hidden="true" className={cn(SKELETON, 'mb-3 block h-6 w-40')} />
-      <div data-testid="reports-skeleton-picker" aria-hidden="true" className="grid gap-3 sm:grid-cols-2">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="h-20 rounded-neo bg-edu-ink/10 motion-safe:animate-pulse" />
-        ))}
+    <div data-testid="reports-skeleton" className="mx-auto w-full max-w-5xl scroll-mt-4">
+      <div className="-mx-2 overflow-x-clip px-2 pb-1">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <span data-testid="reports-skeleton-title" aria-hidden="true" className={cn(SKELETON, 'h-9 w-48 sm:h-[3.75rem] sm:w-80')} />
+          <HeadingMascot moment="success" testId="reports-skeleton-mascot" />
+        </div>
+        <div className="mb-6">
+          <ClassroomWeekSection classroomName="" digest={null} status="loading" showNudge={false} hostHref="" onRetry={noop} t={t} />
+        </div>
+        <ReportsReteachLoading />
+        <span aria-hidden="true" className={cn(SKELETON, 'mb-3 block h-6 w-40')} />
+        <ReportsPickerSkeleton />
       </div>
     </div>
   );

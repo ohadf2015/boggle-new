@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
 
 const pathname = vi.hoisted(() => ({ current: '/en/teacher' }));
 const lang = vi.hoisted(() => ({ current: 'en' }));
@@ -78,6 +79,15 @@ describe('TeacherRouteLoading', () => {
     for (const id of ['reports-skeleton-title', 'classroom-week-loading', 'reports-reteach-panel', 'reports-skeleton-picker']) {
       expect(screen.getByTestId(id)).toBeTruthy();
     }
+  });
+
+  it('sizes Reports placeholders like the page: week panel in its mb-6 slot, picker cards as tall as the real ones', () => {
+    pathname.current = '/en/teacher/reports';
+    render(<TeacherRouteLoading />);
+    expect(screen.getByTestId('classroom-week-section').parentElement).toHaveClass('mb-6');
+    const cards = screen.getByTestId('reports-skeleton-picker');
+    expect(cards).toHaveClass('gap-4');
+    expect(cards.firstElementChild).toHaveClass('h-32');
   });
 
   it('puts the Library title and its action on one row, with no Discover grid before the lists load', () => {

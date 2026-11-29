@@ -20,7 +20,7 @@ import { getClassroomStudents } from '@/lib/supabase/education/classrooms';
 import { resolveDisplayName } from '@/lib/displayName';
 import { ClassroomWeekPanel } from '@/components/teacher/digest/ClassroomWeekPanel';
 import { TeacherGate } from '@/components/education/TeacherGate';
-import { ReportsSkeleton } from '@/components/teacher/routeLoading/TeacherSkeletons';
+import { ReportsPickerSkeleton, ReportsSkeleton } from '@/components/teacher/routeLoading/TeacherSkeletons';
 import { trackEduReportsViewed } from '@/lib/education/telemetry';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { ClassroomPicker } from '@/components/teacher/reports/ClassroomPicker';
@@ -224,13 +224,11 @@ function TeacherReportsInner({ gradePassbackEnabled }: { gradePassbackEnabled: b
         <h2 className="mb-3 text-base font-bold text-edu-ink">{t('teacher.reports.selectClassroom')}</h2>
 
         {classroomsLoading ? (
-          <div data-testid="reports-picker-loading" aria-busy="true" className="grid gap-3 sm:grid-cols-2">
+          <div data-testid="reports-picker-loading" aria-busy="true">
             <span className="sr-only" role="status">
               {t('teacher.reports.loadingClassrooms')}
             </span>
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} aria-hidden="true" className="h-20 rounded-neo bg-edu-ink/10 motion-safe:animate-pulse" />
-            ))}
+            <ReportsPickerSkeleton />
           </div>
         ) : classrooms && classrooms.length > 0 ? (
           <div data-tm><ClassroomPicker classrooms={classrooms} onSelect={handleClassroomSelect} shownId={shownClassId} /></div>

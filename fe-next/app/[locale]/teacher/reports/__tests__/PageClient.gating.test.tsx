@@ -349,6 +349,12 @@ describe('ReportsPageClient', () => {
       expect(screen.getByTestId('education-shell-scroll')).toBeInTheDocument();
       expect(container).not.toBeEmptyDOMElement();
       expect(screen.getByTestId('reports-checking')).toHaveAttribute('aria-busy', 'true');
+      // And the wait is the same layout the page loads into (title, week, reteach, picker), not a bare grid
+      // that every later block would push down.
+      const checking = screen.getByTestId('reports-checking');
+      for (const id of ['reports-skeleton-title', 'classroom-week-loading', 'reports-reteach-panel', 'reports-skeleton-picker']) {
+        expect(checking.querySelector(`[data-testid="${id}"]`)).not.toBeNull();
+      }
       expect(screen.queryByTestId('pro-gate-preview')).not.toBeInTheDocument();
       expectNoReportData();
     });
