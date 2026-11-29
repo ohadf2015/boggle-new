@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Plus, Search, TriangleAlert } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, Plus, Search, TriangleAlert } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import {
@@ -16,6 +16,8 @@ import { nativeLanguageName } from './nativeLanguageName';
 import { LanguagePicker } from './LanguagePicker';
 
 const SEARCH_THRESHOLD = 6;
+/** Compact cards per page: 2 columns x 3 rows is the most that fits a dialog on a phone with no inner scroll. */
+const COMPACT_PAGE_SIZE = 6;
 
 export interface LessonPickerProps {
   lessons: PickerLesson[];
@@ -30,6 +32,8 @@ export interface LessonPickerProps {
   createHref?: string;
   /** Single mode: id of the visible heading that names the radio group. */
   labelledBy?: string;
+  /** For dialogs that must not scroll: dense one-line cards and a pager instead of a long list. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -42,6 +46,7 @@ export function LessonPicker({
   labels,
   createHref,
   labelledBy,
+  compact = false,
   className,
 }: LessonPickerProps) {
   const { t } = useLanguage();
@@ -50,6 +55,7 @@ export function LessonPicker({
   const [query, setQuery] = useState('');
   const [switchedTo, setSwitchedTo] = useState<string | null>(null);
   const [languageFilter, setLanguageFilter] = useState<string>('all');
+  const [page, setPage] = useState(0);
   const labelOf = (l: PickerLesson) => labels?.get(l.id) ?? l.name;
 
   const sorted = useMemo(() => sortLessonsForClass(lessons, classLanguage), [lessons, classLanguage]);
@@ -62,6 +68,10 @@ export function LessonPicker({
   const visible = sorted.filter(
     (l) => (!filterLanguage || l.language === filterLanguage) && (!needle || labelOf(l).toLowerCase().includes(needle))
   );
+
+  const pageCount = compact ? Math.max(1, Math.ceil(visible.length / COMPACT_PAGE_SIZE)) : 1;
+  const safePage = Math.min(page, pageCount - 1);
+  const shown = compact ? visible.slice(safePage * COMPACT_PAGE_SIZE, (safePage + 1) * COMPACT_PAGE_SIZE) : visible;
 
   const selected = lessons.filter((l) => selectedIds.includes(l.id));
   const board = boardLanguageOf(selected);
@@ -103,7 +113,7 @@ export function LessonPicker({
     : null;
 
   return (
-    <div className={cn('@container space-y-3', className)}>
+    <div className={cn('@container', compact ? 'space-y-2' : 'space-y-3', className)}>
       {mode === 'multi' && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 id={headingId} className="font-neo-display text-lg text-edu-ink">{t('education.classroomGame.selectLessons')}</h3>
@@ -139,7 +149,7 @@ export function LessonPicker({
           allLabel={t('eduPickers.lesson.allLanguages', 'All')}
           options={presentLanguages}
           value={filterLanguage ?? 'all'}
-          onChange={setLanguageFilter}
+          onChange={(code) => { setLanguageFilter(code); setPage(0); }}
         />
       )}
 
@@ -150,9 +160,9 @@ export function LessonPicker({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setPage(0); }}
             placeholder={t('eduPickers.lesson.searchPlaceholder', 'Search your lists')}
-            className="h-11 w-full rounded-neo border-[3px] border-neo-black bg-neo-cream ps-9 pe-3 font-neo-body text-base text-neo-black shadow-hard-sm placeholder:text-neo-black/50 focus:outline-hidden focus:ring-3 focus:ring-neo-cyan"
+            className={cn('w-full rounded-neo border-[3px] border-neo-black bg-neo-cream ps-9 pe-3 font-neo-body text-base text-neo-black shadow-hard-sm placeholder:text-neo-black/50 focus:outline-hidden focus:ring-3 focus:ring-neo-cyan', compact ? 'h-10' : 'h-11')}
           />
         </label>
       )}
@@ -182,9 +192,9 @@ export function LessonPicker({
         <div
           role={mode === 'single' ? 'radiogroup' : 'group'}
           aria-labelledby={mode === 'multi' ? headingId : labelledBy}
-          className="grid w-full grid-cols-1 gap-3 @md:grid-cols-2"
+          className={cn('grid w-full gap-3', compact ? 'grid-cols-2 gap-2' : 'grid-cols-1 @md:grid-cols-2')}
         >
-          {visible.map((lesson) => (
+          {shown.map((lesson) => (
             <LessonPickerOption
               key={lesson.id}
               lesson={lesson}
@@ -193,9 +203,36 @@ export function LessonPicker({
               onToggle={() => toggle(lesson.id)}
               mode={mode}
               radioName={radioName}
+              compact={compact}
             />
           ))}
         </div>
+      )}
+
+      {compact && pageCount > 1 && (
+        <nav data-testid="lesson-picker-pager" aria-label={t('eduPickers.lesson.pager', 'Pages of word lists')} className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            data-testid="lesson-picker-prev"
+            disabled={safePage === 0}
+            onClick={() => setPage(safePage - 1)}
+            aria-label={t('common.previous', 'Previous')}
+            className="grid size-11 place-items-center rounded-neo border-2 border-edu-line text-edu-ink rtl:rotate-180 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+          >
+            <ChevronLeft className="size-5" strokeWidth={3} aria-hidden="true" />
+          </button>
+          <span className="min-w-12 text-center font-neo-body text-sm font-bold text-edu-ink" aria-live="polite">{safePage + 1} / {pageCount}</span>
+          <button
+            type="button"
+            data-testid="lesson-picker-next"
+            disabled={safePage === pageCount - 1}
+            onClick={() => setPage(safePage + 1)}
+            aria-label={t('common.next', 'Next')}
+            className="grid size-11 place-items-center rounded-neo border-2 border-edu-line text-edu-ink rtl:rotate-180 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+          >
+            <ChevronRight className="size-5" strokeWidth={3} aria-hidden="true" />
+          </button>
+        </nav>
       )}
 
       {mode === 'multi' && selectedIds.length > 1 && !board.mixed && (
