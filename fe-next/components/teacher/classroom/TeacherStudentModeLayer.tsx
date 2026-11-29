@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { NB_BLOCK, NB_SMALL } from '@/components/teacher/nb/nbStyles';
 import { prepareRehearsal } from '@/components/teacher/home/RehearseWithBotsButton';
 
-const BAR_H = 'h-[calc(3.25rem+env(safe-area-inset-top,0px))]';
+const BAR_H = 'h-[calc(4rem+env(safe-area-inset-top,0px))]';
 
 // Paint containment makes the frame the box every page's `fixed` chrome positions against, so no page needs its own offset.
 export function TeacherStudentModeLayer({ children }: { children: ReactNode }) {
@@ -31,7 +31,7 @@ export function TeacherStudentModeLayer({ children }: { children: ReactNode }) {
   return (
     <>
       {active ? (
-        <div data-testid="teacher-student-mode-bar" className={cn(BAR_H, 'fixed inset-x-0 top-0 z-[70] flex items-center gap-2 border-b-[3px] border-neo-black bg-neo-yellow px-3 pt-[env(safe-area-inset-top,0px)] text-neo-black')}>
+        <div data-testid="teacher-student-mode-bar" className={cn(BAR_H, 'fixed inset-x-0 top-0 z-[70] flex items-center gap-2 border-b-[3px] border-neo-black bg-neo-yellow px-3 pb-1 pt-[env(safe-area-inset-top,0px)] text-neo-black')}>
           <Eye className="size-5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
           <p className="min-w-0 flex-1 truncate font-neo-display text-sm font-black sm:text-base">
             <span className="sm:hidden">{t('teacher.studentView.bannerShort')}</span>
@@ -67,7 +67,7 @@ export function TeacherStudentModeLayer({ children }: { children: ReactNode }) {
       ) : null}
       <div
         data-teacher-student-mode={active ? 'on' : undefined}
-        className={active ? 'fixed inset-x-0 bottom-0 flex flex-col top-[calc(3.25rem+env(safe-area-inset-top,0px))] overflow-y-auto [contain:paint] [&>*]:max-h-full' : 'contents'}
+        className={active ? 'fixed inset-x-0 bottom-0 flex flex-col top-[calc(4rem+env(safe-area-inset-top,0px))] overflow-y-auto [contain:paint] [&>*]:max-h-full' : 'contents'}
       >
         {children}
       </div>
