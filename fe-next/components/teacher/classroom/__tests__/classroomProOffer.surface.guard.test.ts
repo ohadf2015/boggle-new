@@ -19,7 +19,7 @@ describe('classroom Pro offer stays on the class page, not the live projector', 
   it('mounts under the class header and does not gate the page', () => {
     const page = readFileSync(resolve(ROOT, 'app/[locale]/teacher/classroom/[id]/PageClient.tsx'), 'utf8');
     expect(page).toContain('ClassroomProOffer');
-    expect(page).toContain('proOffer={<ClassroomProOffer />}');
+    expect(page).toMatch(/proOffer=\{\s*<ClassroomProOffer\b/);
     expect(page).not.toContain('ProGate');
     const view = readFileSync(resolve(ROOT, 'components/teacher/classroom/page/ClassPageView.tsx'), 'utf8');
     const headerEnd = view.indexOf('</section>');
