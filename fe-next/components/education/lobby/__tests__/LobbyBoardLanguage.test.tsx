@@ -34,11 +34,29 @@ describe('board language in the lobby', () => {
     expect(chip).toHaveTextContent('🇮🇱');
   });
 
-  it('Given no list yet, Then the picker is open, the row says what is missing, and no board chip is shown', () => {
+  it('Given no list yet, Then the row says what is missing and opens the picker on tap, with no board chip', () => {
     render(<LobbyLessonStep {...stepProps} selectedLessonIds={[]} wordCount={0} onChange={vi.fn()} boardLanguage={null} />);
     expect(screen.getByTestId('mode-picker-blocked')).toHaveTextContent('education.modePicker.needsLesson');
+    expect(screen.getByTestId('lobby-lesson-toggle')).toBeEnabled();
+    expect(screen.queryByTestId('lobby-lesson-body')).toBeNull();
+    fireEvent.click(screen.getByTestId('lobby-lesson-toggle'));
     expect(screen.getByTestId('lobby-lesson-body')).toBeInTheDocument();
     expect(screen.queryByTestId('board-language-chip')).toBeNull();
+  });
+
+  it('Given the opened picker, Then it is a dialog that does not flag the lobby as expanded (no nested scroller)', () => {
+    render(<LobbyLessonStep {...stepProps} selectedLessonIds={['en1']} onChange={vi.fn()} boardLanguage="en" />);
+    fireEvent.click(screen.getByTestId('lobby-lesson-toggle'));
+    expect(screen.getByRole('dialog')).toContainElement(screen.getByTestId('lobby-lesson-body'));
+    expect(screen.getByTestId('lobby-lesson-step')).not.toHaveAttribute('data-lobby-expanded');
+  });
+
+  it('When Done is pressed, Then the dialog closes and the row keeps the selection', () => {
+    render(<LobbyLessonStep {...stepProps} selectedLessonIds={['en1']} onChange={vi.fn()} boardLanguage="en" />);
+    fireEvent.click(screen.getByTestId('lobby-lesson-toggle'));
+    fireEvent.click(screen.getByTestId('lobby-lesson-done'));
+    expect(screen.queryByTestId('lobby-lesson-body')).toBeNull();
+    expect(screen.getByTestId('lobby-lesson-toggle')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('Given the open picker, Then the class language lists come first', () => {
