@@ -20,6 +20,7 @@ import {
   beaconTeacherProUpgradeClicked,
 } from '@/lib/education/teacherProUpgradeBeacon';
 import { teacherProUpgradeCtaLabel } from '@/components/education/TeacherProCheckoutCta';
+import { TEACHER_PRO_UPSELL_HERO } from '@/lib/education/pro/teacherProUpsellHero';
 import Image from 'next/image';
 import { Dialog } from '@/components/ui/dialog';
 import { BarChart3, School, Zap } from 'lucide-react';
@@ -27,12 +28,7 @@ import { cn } from '@/lib/utils';
 import { NbDialogBody, NbDialogContent, NbDialogFooter, NbDialogHeader } from '@/components/teacher/nb/NbDialog';
 import { NB_BLOCK, NB_LINK, NB_PANEL, NB_PRIMARY, NB_SECONDARY, NB_STICKER } from '@/components/teacher/nb/nbStyles';
 
-/** Light Education classroom hero, generated with Higgsfield. No baked-in text. */
-export const TEACHER_PRO_UPSELL_HERO = {
-  src: '/images/education/teacher-pro-upsell-hero.webp',
-  width: 960,
-  height: 537,
-} as const;
+export { TEACHER_PRO_UPSELL_HERO };
 
 export type PlanGateLimitType = 'classrooms' | 'students';
 
