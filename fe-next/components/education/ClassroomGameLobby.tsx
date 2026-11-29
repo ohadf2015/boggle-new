@@ -306,6 +306,7 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
   return (
     <ClassroomLobbyShell
       pinned={null}
+      mascot={!sessionPack}
       aside={
         <div className="flex min-h-0 flex-1 flex-col [&>*:last-child]:min-h-0 [&>*:last-child]:flex-1">
           {sessionPack ? null : <LobbyWarmupStatus warmup={warmup} className="mb-2 shrink-0 justify-center" />}

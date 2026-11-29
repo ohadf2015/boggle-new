@@ -25,10 +25,15 @@ export interface ClassroomLobbyShellProps {
   footer?: ReactNode;
   /** The ready panel under the scroller. Never scrolls, never hides. */
   aside?: ReactNode;
+  /**
+   * The waving mascot hangs over the first row below the header. Turn it off when that row is a full-width
+   * strip (the ready-made lesson's run sheet), which it would otherwise sit on top of.
+   */
+  mascot?: boolean;
   className?: string;
 }
 
-export function ClassroomLobbyShell({ pinned, children, footer, aside, className }: ClassroomLobbyShellProps) {
+export function ClassroomLobbyShell({ pinned, children, footer, aside, mascot = true, className }: ClassroomLobbyShellProps) {
   const { t, dir } = useLanguage();
   return (
     <div
@@ -49,9 +54,11 @@ export function ClassroomLobbyShell({ pinned, children, footer, aside, className
             {tr(t, 'academy.launch.subtitle', 'Pick a game. Your class joins with one code.')}
           </p>
           {/* Hangs into the empty end of the class row below, so it adds no height. */}
-          <span data-testid="lobby-mascot" aria-hidden="true" className="pointer-events-none absolute -bottom-[4.5rem] end-10 hidden size-28 @4xl/lobby:block">
-            <EduMascot moment="gameStart" size={112} className="size-full" />
-          </span>
+          {mascot ? (
+            <span data-testid="lobby-mascot" aria-hidden="true" className="pointer-events-none absolute -bottom-[4.5rem] end-10 hidden size-28 @4xl/lobby:block">
+              <EduMascot moment="gameStart" size={112} className="size-full" />
+            </span>
+          ) : null}
         </header>
 
         <div data-testid="lobby-columns" className="flex min-h-0 flex-1 flex-col gap-3">
