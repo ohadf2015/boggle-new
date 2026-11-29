@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { TeacherGate } from '@/components/education/TeacherGate';
 import { EducationShell } from '@/components/education/shell/EducationShell';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
-import { PageLoader } from '@/components/ui/PageLoader';
+import { ClassPageSkeleton } from '@/components/teacher/routeLoading/TeacherSkeletons';
 import { NeoButton } from '@/components/ui/button';
 import { fetchWithAuth } from '@/utils/authFetch';
 import { cn } from '@/lib/utils';
@@ -34,7 +34,7 @@ export default function ClassPageClient({ classroomId }: { classroomId: string }
   const { t } = useLanguage();
   return (
     <EducationShell scrollRegionLabel={t('teacher.nav.classes')} contentClassName="p-4 sm:p-6 lg:px-8 lg:py-5">
-      <TeacherGate>
+      <TeacherGate loadingFallback={<ClassPageSkeleton />}>
         <ClassPage classroomId={classroomId} />
       </TeacherGate>
     </EducationShell>
@@ -46,7 +46,7 @@ function ClassPage({ classroomId }: { classroomId: string }) {
   const t = rawT as T;
   const { classrooms, isLoading, error, refresh } = useClassrooms();
   const classroom = classrooms.find((c) => c.id === classroomId);
-  if (!classroom && isLoading) return <PageLoader nested />;
+  if (!classroom && isLoading) return <ClassPageSkeleton />;
   if (!classroom && error) {
     return (
       <div role="alert" className={cn(NB_PANEL, 'mx-auto my-6 flex max-w-md flex-col items-center gap-3 p-6 text-center')}>
