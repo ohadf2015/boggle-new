@@ -17,16 +17,16 @@ if (!supabaseUrl || !supabaseAnonKey) {
   logger.warn('Supabase credentials not configured. Auth features will be disabled.');
 }
 
-// auth-js turns a stolen lock into its timeout error only for waits that have a timeout. The
-// refresh tick asks with 0, so its raw AbortError escaped the tick as an unhandled rejection.
+// A stolen lock leaves the work running, so its caller gets that result instead of a
+// rejection (auth-js rethrows a raw AbortError when even its steal-back lock is stolen).
 export async function stealSafeLock<R>(name: string, acquireTimeout: number, fn: () => Promise<R>): Promise<R> {
   if (typeof navigator === 'undefined' || !navigator.locks?.request) return await fn();
+  const started: { work?: Promise<R> } = {};
   try {
-    return await navigatorLock(name, acquireTimeout, fn);
+    return await navigatorLock(name, acquireTimeout, () => (started.work = fn()));
   } catch (e) {
-    if (acquireTimeout === 0 && (e as Error | null)?.name === 'AbortError') {
-      throw new NavigatorLockAcquireTimeoutError(`Lock "${name}" was stolen by another request`);
-    }
+    const stolen = (e as Error | null)?.name === 'AbortError' || e instanceof NavigatorLockAcquireTimeoutError;
+    if (stolen && started.work) return await started.work;
     throw e;
   }
 }

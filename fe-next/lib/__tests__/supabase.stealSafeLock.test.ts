@@ -1,5 +1,4 @@
 // @vitest-environment happy-dom
-import { NavigatorLockAcquireTimeoutError } from '@supabase/supabase-js';
 import { stealSafeLock } from '../supabase';
 
 function stealDuringFn() {
@@ -11,16 +10,17 @@ function stealDuringFn() {
 }
 
 describe('stealSafeLock', () => {
-  it('reports a stolen refresh-tick lock as the timeout error auth-js already skips', async () => {
+  it.each([0, -1])('hands back the work it started when the lock is stolen mid-run (timeout %i)', async (timeout) => {
     stealDuringFn();
-    const err = await stealSafeLock('lock:sb', 0, async () => 'x').catch((e) => e);
-    expect(err).toBeInstanceOf(NavigatorLockAcquireTimeoutError);
-    expect(err.isAcquireTimeout).toBe(true);
+    await expect(stealSafeLock('lock:sb', timeout, async () => 'x')).resolves.toBe('x');
   });
 
-  it('still throws a stolen lock unchanged for a caller that waited with a timeout', async () => {
-    stealDuringFn();
-    const err = await stealSafeLock('lock:sb', -1, async () => 'x').catch((e) => e);
+  it('still throws an abort that came before the work started', async () => {
+    Object.defineProperty(navigator, 'locks', {
+      value: { request: async () => { throw new DOMException('Lock was stolen by another request', 'AbortError'); } },
+      configurable: true,
+    });
+    const err = await stealSafeLock('lock:sb', 0, async () => 'x').catch((e) => e);
     expect(err.name).toBe('AbortError');
   });
 
