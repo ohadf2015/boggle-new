@@ -20,6 +20,7 @@ vi.mock('@/lib/analytics/lazyPosthog', () => ({
     reset: vi.fn(),
     opt_in_capturing: vi.fn(),
     opt_out_capturing: vi.fn(),
+    set_config: vi.fn(),
     has_opted_out_capturing: vi.fn().mockReturnValue(true),
     onFeatureFlags: vi.fn(),
   },
@@ -95,6 +96,7 @@ describe('PostHogProvider', () => {
       capture_pageleave: true,
       surveys: false,
       disable_surveys: true,
+      enable_heatmaps: false,
     }));
   });
 
@@ -163,6 +165,7 @@ describe('PostHogProvider', () => {
     });
 
     expect(ph.opt_in_capturing).toHaveBeenCalled();
+    expect(ph.set_config).toHaveBeenCalledWith({ enable_heatmaps: true });
   });
 
   it('opts out when consent is revoked', () => {
@@ -173,6 +176,7 @@ describe('PostHogProvider', () => {
     });
 
     expect(ph.opt_out_capturing).toHaveBeenCalled();
+    expect(ph.set_config).toHaveBeenCalledWith({ enable_heatmaps: false });
   });
 
   it('does not initialize when NEXT_PUBLIC_POSTHOG_KEY is missing', () => {

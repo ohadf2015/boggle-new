@@ -215,6 +215,7 @@ const lazyPosthog = {
   register_once: ff(['register_once']),
   opt_in_capturing: ff(['opt_in_capturing']),
   opt_out_capturing: ff(['opt_out_capturing']),
+  set_config: ff(['set_config']),
 
   /** True once posthog-js has loaded and inited. Replaces __loaded checks. */
   isLoaded: (): boolean => real !== null,
