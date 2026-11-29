@@ -30,7 +30,7 @@ const TEACHER = 'teacher-1';
 const CLASSROOM = '11111111-1111-4111-8111-111111111111';
 const STUDENT = '22222222-2222-4222-8222-222222222222';
 
-function makeUserClient(opts: { user: { id: string } | null; ownsClassroom: boolean }) {
+function makeUserClient(opts: { user: { id: string } | null; ownsClassroom: boolean; oldestClassId?: string }) {
   return {
     auth: { getUser: vi.fn(async () => ({ data: { user: opts.user }, error: null })) },
     from: vi.fn((table: string) => {
@@ -38,6 +38,9 @@ function makeUserClient(opts: { user: { id: string } | null; ownsClassroom: bool
         return {
           select: () => ({
             eq: () => ({
+              order: () => ({
+                limit: async () => ({ data: [{ id: opts.oldestClassId ?? 'some-other-class' }], error: null }),
+              }),
               eq: () => ({
                 maybeSingle: async () => ({
                   data: opts.ownsClassroom ? { id: CLASSROOM } : null,
@@ -146,6 +149,19 @@ describe('POST /api/education/classroom/[id]/members/[studentId]/parent-report',
     const res = await POST(req(), ctx());
 
     expect(res.status).toBe(402);
+  });
+
+  it('serves a free teacher for their oldest class, but 402s for any other class', async () => {
+    (createAdminClient as any).mockReturnValue(makeAdminClient({ isMember: true }).client);
+    (checkTeacherSubscription as any).mockResolvedValue(proStatus(false));
+
+    (createClient as any).mockResolvedValue(makeUserClient({ user: { id: TEACHER }, ownsClassroom: true, oldestClassId: CLASSROOM }));
+    const free = await POST(req(), ctx());
+    expect(free.status).toBe(200);
+    expect((await free.json()).path).toMatch(/^\/report\//);
+
+    (createClient as any).mockResolvedValue(makeUserClient({ user: { id: TEACHER }, ownsClassroom: true, oldestClassId: 'older-class' }));
+    expect((await POST(req(), ctx())).status).toBe(402);
   });
 
   it('is not refused for a teacher on a live access trial', async () => {

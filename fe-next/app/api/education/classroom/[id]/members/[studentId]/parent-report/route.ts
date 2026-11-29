@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/utils/supabase/server';
 import { createAdminClient } from '@/utils/supabase/admin';
-import { requireTeacherPro } from '@/lib/education/pro/requireTeacherPro';
+import { requireParentReportAccess } from '@/lib/education/pro/requireParentReportAccess';
 import { signParentReportToken } from '@/lib/education/parentReportToken';
 import { revokeParentReportLinks } from '@/lib/education/parentReportRevocation';
 import logger from '@/utils/logger';
@@ -23,7 +23,7 @@ const paramsSchema = z.object({
  * - 400 bad ids
  * - 403 caller does not own the classroom
  * - 403 student is not on this classroom's roster
- * - 402 caller does not have Teacher Pro
+ * - 402 class is not the caller's oldest (free) class and caller lacks Teacher Pro
  * - 500 service role missing, membership check errors, or the signing
  *   secret (`PARENT_REPORT_SECRET`) is not configured — fail closed, never
  *   hand out an unsigned/unscoped link.
@@ -80,7 +80,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string; st
     return NextResponse.json({ ok: false, error: 'Student is not a member of this classroom' }, { status: 403 });
   }
 
-  const notPro = await requireTeacherPro(user.id);
+  const notPro = await requireParentReportAccess(sb, user.id, classroomId);
   if (notPro) return notPro;
 
   let token: string;
