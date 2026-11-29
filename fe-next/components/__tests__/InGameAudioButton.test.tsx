@@ -136,6 +136,17 @@ describe('InGameAudioButton', () => {
   });
 });
 
+describe('InGameAudioButton scrollbar clearance', () => {
+  beforeEach(resetState);
+  afterEach(cleanup);
+
+  it('keeps a wider desktop inset so the disc never sits on the page scrollbar', () => {
+    navState.isInGame = true;
+    render(<InGameAudioButton />);
+    expect(muteButton().className).toContain('md:right-[max(1.5rem,env(safe-area-inset-right))]');
+  });
+});
+
 describe('InGameAudioButton obstruction guard', () => {
   beforeEach(resetState);
   afterEach(() => {
