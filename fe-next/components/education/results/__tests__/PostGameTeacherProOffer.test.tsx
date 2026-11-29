@@ -6,6 +6,7 @@ import { PostGameTeacherProOffer } from '../PostGameTeacherProOffer';
 import { POST_GAME_OFFER_DISMISS_KEY, POST_GAME_REPORT_PLACEMENT } from '@/lib/education/pro/postGameOfferCopy';
 import { resetProOfferSession } from '@/lib/education/pro/proOfferSession';
 import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
+import { resetFreeTierUsageCache } from '@/lib/education/pro/freeTierUsageCache';
 
 vi.mock('next/image', () => ({
   default: ({ alt, src }: { alt?: string; src: string }) => (
@@ -41,6 +42,14 @@ vi.mock('@/lib/education/postTeacherProCheckout', async (importOriginal) => ({
 
 vi.mock('react-hot-toast', () => ({ default: { error: vi.fn(), success: vi.fn() } }));
 
+const getClassrooms = vi.hoisted(() => vi.fn());
+const getClassroomAssignments = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/supabase/education', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  getClassrooms: (...a: unknown[]) => getClassrooms(...a),
+  getClassroomAssignments: (...a: unknown[]) => getClassroomAssignments(...a),
+}));
+
 const posts = (path: string) =>
   (globalThis.fetch as unknown as ReturnType<typeof vi.fn>).mock.calls
     .filter(([u]) => u === path)
@@ -50,7 +59,12 @@ const TRIAL_LABEL = resultsTrialCopy('en').trialCta;
 
 beforeEach(() => {
   resetProOfferSession();
+  resetFreeTierUsageCache();
   sessionStorage.removeItem(POST_GAME_OFFER_DISMISS_KEY);
+  getClassrooms.mockReset();
+  getClassroomAssignments.mockReset();
+  getClassrooms.mockResolvedValue({ data: [{ id: 'c1', member_count: 8 }], error: null });
+  getClassroomAssignments.mockResolvedValue({ data: [], error: null });
   language.current = 'en';
   Object.assign(pro, {
     hasPro: false,
@@ -152,9 +166,10 @@ describe('PostGameTeacherProOffer', () => {
     );
   });
 
-  it('hides after dismiss for the rest of the session, then returns near a class cap', () => {
+  it('hides after dismiss for the rest of the session, then returns near a class cap', async () => {
     const first = render(<PostGameTeacherProOffer language="en" missedWords={['dog']} />);
-    fireEvent.click(screen.getByTestId('post-game-pro-offer-dismiss'));
+    const dismiss = await screen.findByTestId('post-game-pro-offer-dismiss');
+    fireEvent.click(dismiss);
     expect(screen.queryByTestId('post-game-pro-offer')).not.toBeInTheDocument();
     first.unmount();
     const second = render(<PostGameTeacherProOffer language="en" missedWords={['dog']} />);
@@ -163,6 +178,35 @@ describe('PostGameTeacherProOffer', () => {
     render(<PostGameTeacherProOffer language="en" missedWords={['dog']} usage={{ classroomCount: 2 }} />);
     expect(screen.getByTestId('post-game-pro-offer')).toBeInTheDocument();
     expect(screen.queryByTestId('post-game-pro-offer-dismiss')).not.toBeInTheDocument();
+  });
+
+  it('loads this class usage in the background and brings the offer back near a cap after a dismiss', async () => {
+    getClassrooms.mockResolvedValue({
+      data: [
+        { id: 'c1', member_count: 40 },
+        { id: 'c2', member_count: 3 },
+      ],
+      error: null,
+    });
+    getClassroomAssignments.mockResolvedValue({ data: [{ id: 'a1' }, { id: 'a2' }], error: null });
+    sessionStorage.setItem(POST_GAME_OFFER_DISMISS_KEY, '1');
+    render(<PostGameTeacherProOffer language="en" classroomId="c1" missedWords={['dog']} />);
+    expect(screen.queryByTestId('post-game-pro-offer')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('post-game-pro-offer')).toBeInTheDocument();
+    expect(screen.queryByTestId('post-game-pro-offer-dismiss')).not.toBeInTheDocument();
+    expect(getClassrooms).toHaveBeenCalledTimes(1);
+    expect(getClassroomAssignments).toHaveBeenCalledWith('c1');
+  });
+
+  it('does not start a usage fetch when usage is already provided, or when the teacher is on Pro', () => {
+    render(<PostGameTeacherProOffer language="en" classroomId="c1" missedWords={['dog']} usage={{ classroomCount: 1 }} />);
+    expect(screen.getByTestId('post-game-pro-offer-dismiss')).toBeInTheDocument();
+    expect(getClassrooms).not.toHaveBeenCalled();
+    expect(getClassroomAssignments).not.toHaveBeenCalled();
+
+    pro.hasPro = true;
+    render(<PostGameTeacherProOffer language="en" classroomId="c1" missedWords={['cat']} />);
+    expect(getClassrooms).not.toHaveBeenCalled();
   });
 
   it('reads right to left for a Hebrew teacher', () => {

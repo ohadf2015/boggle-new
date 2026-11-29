@@ -387,6 +387,7 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
               {proCard && (
                 <PostGameTeacherProOffer
                   language={language}
+                  classroomId={summary.classroomId}
                   missedWords={missed.filter((w) => !w.notOnBoard).map((w) => w.word)}
                 />
               )}

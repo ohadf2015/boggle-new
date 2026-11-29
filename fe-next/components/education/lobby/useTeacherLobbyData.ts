@@ -21,6 +21,7 @@ import {
 } from '@/lib/supabase/education';
 import { convertPackWordsToLessonWords } from '@/lib/education/createLessonFromPack';
 import type { Language } from '@/lib/supabase/education/types';
+import { rememberClassrooms } from '@/lib/education/pro/freeTierUsageCache';
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
@@ -121,6 +122,7 @@ export function useTeacherLobbyData(
         setLessons(lessonsResult.data);
       }
       if (classroomsResult.data) {
+        rememberClassrooms(userId, classroomsResult.data);
         setClassrooms(classroomsResult.data);
         const prev = classroomIdRef.current;
         if (classroomsResult.data.length > 0 && !(prev && classroomsResult.data.some((c) => c.id === prev))) {
