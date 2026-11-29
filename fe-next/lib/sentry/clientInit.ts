@@ -382,6 +382,8 @@ Sentry.init({
     // PostHog's own client-side capture rate limiter reporting that it dropped an
     // event. Analytics policy, not an app fault (JAVASCRIPT-NEXTJS-1X3).
     /\[PostHog\.js\].*rate limiting/i,
+    // PostHog skipping a bot's events, as it should; the bot is the only one affected.
+    /\[PostHog\.js\] Events are being dropped because the user agent looks like a bot/i,
     // "cently" shopping browser extension failing to monkey-patch window.location
     // in our page. Third-party, and denyUrls can't see it because it runs inline
     // in the page context (JAVASCRIPT-NEXTJS-1YR).
