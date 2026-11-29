@@ -158,18 +158,22 @@ export function useMpResultsController(props: MpResultsProps) {
   // non-host clients — PostHog 7d: 58% of mp_session_game players had 0
   // game_completed (t_d96d8d58). Results is the chokepoint every participant hits.
   const mpGameRecordedRef = useRef(false);
+  const mpGameEndTrackedRef = useRef(false);
   const { recordMpGame } = nudge;
   useEffect(() => {
-    if (mpGameRecordedRef.current || !gameCode || !resolvedGameMode) return;
-    mpGameRecordedRef.current = true;
-    recordMpGame(resolvedGameMode);
+    if (!gameCode || !resolvedGameMode) return;
+    if (!mpGameRecordedRef.current) {
+      mpGameRecordedRef.current = true;
+      recordMpGame(resolvedGameMode);
+    }
+    if (mpGameEndTrackedRef.current) return;
     if (isHost && classroomSummary && isPracticeRound(finalScores ?? undefined)) return;
+    // Results can open before the final scores land; recording then logged 0 words and 0 points.
+    if (!currentPlayerData) return;
+    mpGameEndTrackedRef.current = true;
 
-    const score = currentPlayerData?.score ?? 0;
-    const wordCount =
-      currentPlayerData?.wordsFoundCount ??
-      currentPlayerValidWords?.length ??
-      0;
+    const score = currentPlayerData.score ?? 0;
+    const wordCount = currentPlayerData.wordsFoundCount ?? currentPlayerValidWords?.length ?? 0;
     const roundId = gameSessionId
       ? `mp:${gameSessionId}`
       : `mp:${gameCode}:${seriesRoundNumber ?? 0}`;
