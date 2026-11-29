@@ -26,7 +26,7 @@ export function LobbyPresetCards({ active, onApply }: LobbyPresetCardsProps) {
       <h2 id="lobby-presets-title" className="px-0.5 font-neo-display text-sm font-bold text-edu-ink/85 @2xl/presets:text-base">
         {t('teacher.classroom.presets.title')}
       </h2>
-      <div role="radiogroup" aria-labelledby="lobby-presets-title" className="grid grid-cols-3 gap-2 @2xl/presets:gap-4">
+      <div role="radiogroup" aria-labelledby="lobby-presets-title" className="grid grid-cols-3 gap-2 p-1.5 @2xl/presets:gap-4">
         {PRESETS.map(({ id, key, fill }) => {
           const on = active === id;
           const values = getPresetValues(id);
