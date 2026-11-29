@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Loader2, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { TEACHER_PRO_UPSELL_HERO } from '@/lib/education/pro/teacherProUpsellHero';
-import { NB_DARK_EDGE, NB_PRIMARY } from '@/components/teacher/nb/nbStyles';
+import { NB_BLOCK, NB_DARK_EDGE, NB_SMALL } from '@/components/teacher/nb/nbStyles';
 
 export interface TeacherProEarlyOfferCardProps {
   /** Wrapper test id (dashboard-pro-offer / classroom-pro-offer). */
@@ -98,7 +98,7 @@ export function TeacherProEarlyOfferCard({
           disabled={pending}
           aria-busy={pending || undefined}
           onClick={onActivate}
-          className={cn(NB_PRIMARY, 'cursor-pointer w-full')}
+          className={cn(NB_SMALL, NB_BLOCK.yellow, 'cursor-pointer w-full min-h-12')}
         >
           {pending ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : null}
           <span>{ctaLabel}</span>
