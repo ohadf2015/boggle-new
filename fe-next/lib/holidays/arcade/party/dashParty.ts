@@ -1,4 +1,4 @@
-import { mulberry32 } from '@/utils/dailyChallenge/prng';
+import { freshRng, type RngBox } from './rngBox';
 import { DASH as SIZES, TURBO_S, type DashGift, type DashKind, type DashObstacle } from '../dash';
 import { DASH_FIELD, FIELD } from './field';
 
@@ -50,18 +50,19 @@ export interface DashParty {
   over: boolean;
   events: DashPartyEvent[];
   rng: () => number;
+  rngBox: RngBox;
 }
 
 const baseSpeed = (level: number) => 320 + level * 62;
 
 export function newDashParty(seed: number, seconds: number, players: string[]): DashParty {
-  const rng = mulberry32(seed);
+  const { rng, rngBox } = freshRng(seed);
   const sleighs = players.map((id, i) => ({
     id, x: DASH_FIELD.startX + i * DASH_FIELD.gapX, y: 320 + ((i * 97) % 400), vy: 0, holding: false, hurt: 0, turbo: 0, score: 0, combo: 0, collected: 0,
   }));
   return {
     seconds, time: 0, speed: baseSpeed(0), dist: 0, nextObstacle: 900, nextGifts: 100, sleighs, obstacles: [], gifts: [],
-    star: null, pace: newPace(rng), nextId: 1, over: false, events: [], rng,
+    star: null, pace: newPace(rng), nextId: 1, over: false, events: [], rng, rngBox,
   };
 }
 

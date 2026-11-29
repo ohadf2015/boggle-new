@@ -1,4 +1,4 @@
-import { mulberry32 } from '@/utils/dailyChallenge/prng';
+import { freshRng, type RngBox } from './rngBox';
 import { catchPoints, FRENZY_S, type CatchItem, type CatchKind } from '../catch';
 import { CATCH_FIELD as CATCH } from './field';
 import { comboMult, newPace, stepPace, type Pace } from '../kit/pace';
@@ -36,16 +36,17 @@ export interface CatchParty {
   over: boolean;
   events: CatchPartyEvent[];
   rng: () => number;
+  rngBox: RngBox;
 }
 
 export function newCatchParty(seed: number, seconds: number, players: string[]): CatchParty {
-  const rng = mulberry32(seed);
+  const { rng, rngBox } = freshRng(seed);
   const span = CATCH.maxX - CATCH.minX;
   const plates = players.map((id, i) => {
     const x = CATCH.minX + (span * (i + 0.5)) / players.length;
     return { id, x, target: x, stun: 0, score: 0, combo: 0 };
   });
-  return { seconds, time: 0, plates, items: [], frenzy: 0, nextSpawn: 0.3, pace: newPace(rng), nextId: 1, over: false, events: [], rng };
+  return { seconds, time: 0, plates, items: [], frenzy: 0, nextSpawn: 0.3, pace: newPace(rng), nextId: 1, over: false, events: [], rng, rngBox };
 }
 
 export function steerCatch(g: CatchParty, id: string, nx: number) {

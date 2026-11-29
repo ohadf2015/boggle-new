@@ -24,6 +24,7 @@ import { initCronQueue, registerAllCronJobs, shutdownCronQueue } from '../backen
 import type { ScheduledTask } from 'node-cron';
 import { isClientDisconnectError } from './clientDisconnect';
 import { cronsDisabledReason } from './cronGate';
+import { drainArcadePartyRooms, restorePartyRooms } from '../backend/handlers/arcadePartyHandler';
 
 /**
  * Shutdown handler function type
@@ -85,6 +86,15 @@ export async function initializeServer(io: Server): Promise<void> {
     }
   } catch (error) {
     lifecycleLogger.error({ err: error }, 'Failed to restore games from Redis');
+  }
+
+  try {
+    const partyRooms = await restorePartyRooms(io);
+    if (partyRooms > 0) {
+      lifecycleLogger.info({ count: partyRooms }, 'Restored party rooms from Redis — TVs and phones can rejoin');
+    }
+  } catch (error) {
+    lifecycleLogger.error({ err: error }, 'Failed to restore party rooms from Redis');
   }
 
   // Start cross-replica cache invalidation (only active when REDIS_PRIMARY=true)
@@ -259,6 +269,14 @@ export function createShutdownHandler(httpServer: HttpServer, io: Server): Shutd
 
     // Stop in-memory singleton intervals (rate limiters + spam detector)
     shutdownInMemorySingletons();
+
+    // Last party snapshot after sockets stop, before the shared Redis client closes.
+    try {
+      const partyRooms = await drainArcadePartyRooms();
+      if (partyRooms > 0) lifecycleLogger.info({ count: partyRooms }, 'Drained party rooms to Redis');
+    } catch (error) {
+      lifecycleLogger.error({ err: error }, 'Failed to drain party rooms');
+    }
 
     // Clean up Redis adapter clients
     await cleanupRedisAdapter(extendedIo);
