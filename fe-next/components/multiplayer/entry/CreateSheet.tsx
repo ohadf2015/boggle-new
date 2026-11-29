@@ -31,6 +31,8 @@ export interface CreateSheetProps {
   isAuthenticated: boolean;
   displayName: string | null;
   profileAvatar?: CustomAvatarConfig | null;
+  /** Opens sign-in for a guest who wants a friends-only room. */
+  onSignIn?: () => void;
 }
 
 const MAX_ROOM_LENGTH = 30;
@@ -51,6 +53,7 @@ export default function CreateSheet({
   isAuthenticated,
   displayName,
   profileAvatar,
+  onSignIn,
 }: CreateSheetProps) {
   const { t } = useLanguage();
   const id = useSheetIdentity({ isOpen, isAuthenticated, displayName, profileAvatar, nameLanguage: defaultLanguage });
@@ -110,6 +113,7 @@ export default function CreateSheet({
       <RoomVisibilityPicker
         value={visibility}
         friendsLocked={!isAuthenticated}
+        onSignIn={onSignIn}
         onChange={(v) => {
           setSavedVisibility(v);
           storeVisibility(v);

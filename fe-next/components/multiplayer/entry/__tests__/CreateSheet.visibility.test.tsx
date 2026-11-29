@@ -70,6 +70,24 @@ describe('CreateSheet room visibility', () => {
     expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ visibility: 'public' }));
   });
 
+  it('Given a guest, When they tap Friends, Then a sign-in button appears and opens sign-in', () => {
+    const onSignIn = vi.fn();
+    render(<CreateSheet {...base} isAuthenticated={false} displayName={null} onCreate={vi.fn()} onSignIn={onSignIn} />);
+    expect(screen.queryByTestId('create-visibility-sign-in')).not.toBeInTheDocument();
+    fireEvent.click(option('visibilityFriends'));
+    const signIn = screen.getByTestId('create-visibility-sign-in');
+    expect(signIn).toHaveTextContent(en('auth.signIn'));
+    fireEvent.click(signIn);
+    expect(onSignIn).toHaveBeenCalledTimes(1);
+  });
+
+  it('Given a guest saw the sign-in button, When they pick Public, Then the button goes away', () => {
+    render(<CreateSheet {...base} isAuthenticated={false} displayName={null} onCreate={vi.fn()} onSignIn={vi.fn()} />);
+    fireEvent.click(option('visibilityFriends'));
+    fireEvent.click(option('visibilityPublic'));
+    expect(screen.queryByTestId('create-visibility-sign-in')).not.toBeInTheDocument();
+  });
+
   it('Given a signed-in host saved Friends but auth has not resolved yet, When rendered as a guest, Then the room falls back to Private and the saved choice is kept', () => {
     localStorage.setItem(KEY, 'friends');
     const onCreate = vi.fn();
