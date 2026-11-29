@@ -6,25 +6,24 @@ import { ExitConfirmDialog } from '../HostDialogs';
 
 const t = (key: string) => key;
 
-// The classroom exit dialog follows the classroom skin through the edu tokens (cream surface and dark ink
-// under sky, navy surface and cream ink on the dark app). A fixed dark surface with cream copy is
-// cream-on-cream wherever the shared dialog turns cream, and a fixed cream one would break the dark skin.
+// The classroom exit dialog is dark on the dark app and cream with dark ink under the sky skin. These files
+// are imported by dark pages, so master's classes stay and the sky look is added as `edu-sky:` twins.
 describe('ExitConfirmDialog — classroom follows the skin', () => {
   afterEach(cleanup);
 
   it.each(['game', 'lobby'] as const)('Given the %s phase, Then surface, ink and border come from the edu tokens', (phase) => {
     render(<ExitConfirmDialog open onOpenChange={() => {}} onConfirm={() => {}} t={t} classroom phase={phase} />);
     const cls = screen.getByTestId('classroom-exit-confirm').className;
-    expect(cls).toContain('bg-edu-surface');
-    expect(cls).toContain('text-edu-ink');
-    expect(cls).toContain('border-edu-line');
-    expect(cls).not.toMatch(/(^|\s)(edu-sky:)?bg-neo-navy/);
-    expect(cls).not.toContain('text-neo-cream');
+    // Master's dark classes stay for the dark app; the sky skin gets edu twins.
+    expect(cls).toMatch(/(^|\s)bg-neo-navy(\s|$)/);
+    expect(cls).toContain('edu-sky:bg-edu-surface');
+    expect(cls).toContain('edu-sky:text-edu-ink');
+    expect(cls).toContain('edu-sky:border-edu-line');
+    expect(cls).not.toContain('edu-sky:bg-neo-navy');
   });
 
-  it('Given the game phase, Then the keep-playing button text uses the ink token, not fixed cream', () => {
+  it('Given the game phase, Then the keep-playing button text has a sky ink twin', () => {
     render(<ExitConfirmDialog open onOpenChange={() => {}} onConfirm={() => {}} t={t} classroom />);
-    expect(screen.getByText('eduLive.exit.stay').className).toContain('text-edu-ink');
-    expect(screen.getByText('eduLive.exit.stay').className).not.toContain('text-neo-cream');
+    expect(screen.getByText('eduLive.exit.stay').className).toContain('edu-sky:text-edu-ink');
   });
 });
