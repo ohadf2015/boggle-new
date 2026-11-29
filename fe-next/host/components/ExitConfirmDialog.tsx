@@ -34,7 +34,10 @@ const CLASSROOM_KEYS = {
   lobby: { title: 'eduLive.exit.lobbyTitle', body: 'eduLive.exit.lobbyBody', stay: 'eduLive.exit.lobbyStay', confirm: 'eduLive.exit.lobbyConfirm' },
 } as const;
 
-const CLASSROOM_CONTENT = 'bg-neo-navy text-neo-cream border-[3px] border-neo-cream shadow-hard-lg';
+// The shared dialog swaps to a cream surface under the classroom sky skin (`edu-sky:bg-edu-surface`),
+// which would leave this dark dialog's cream copy and QUIET button invisible, so pin the dark surface there too.
+const CLASSROOM_CONTENT =
+  'bg-neo-navy text-neo-cream border-[3px] border-neo-cream shadow-hard-lg edu-sky:bg-neo-navy edu-sky:text-neo-cream edu-sky:border-neo-cream';
 
 export const ExitConfirmDialog: React.FC<ExitConfirmDialogProps> = memo(function ExitConfirmDialog({
   open,
