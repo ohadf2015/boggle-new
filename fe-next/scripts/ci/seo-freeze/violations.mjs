@@ -9,9 +9,39 @@
 export const GRADING_WINDOW_DAYS = 28;
 
 // A changed line touches the snippet when it assigns a title or description:
-// `title:`, `description:`, `SV_TITLE =`, `metaDescription:` and so on. A JSX prop
-// (`title={t('x')}`, `title="x"`) is page body, not the snippet.
-const SNIPPET_LINE = /(title|description)\w*['"]?\s*(:|=(?![{"'=]))/i;
+// `title:`, `description:`, `SV_TITLE =`, `metaDescription:` and so on. `subtitle:`,
+// `howToTitle:` and a JSX prop (`title={t('x')}`) are page body, not the snippet.
+const NAME = '(?:(?:meta|seo|og|page|twitter)?(?:title|description)s?|(?:meta|seo|og|page|twitter)descs?|\\w*_(?:title|description)s?)';
+const SNIPPET_NAME = new RegExp(`^${NAME}$`, 'i');
+const SNIPPET_LINE = new RegExp(`(?:^|[^\\w$])${NAME}['"]?\\s*(:|=(?![{"'=]))`, 'i');
+
+const LOCALES = new Set(['en', 'he', 'sv', 'ja', 'es', 'ru']);
+const KEY_LINE = /^(\s*)['"]?([\w$-]+)['"]?\s*:/;
+
+/** Locale block and field a line belongs to, by indentation; key '' = nested body copy (tips, cards). */
+export function localeKeyAt(lines, n) {
+  const own = /^(\s*)/.exec(lines[n - 1] ?? '')[1].length;
+  let limit = KEY_LINE.test(lines[n - 1] ?? '') ? own + 1 : own;
+  const path = [];
+  for (let i = n - 1; i >= 0 && limit > 0; i--) {
+    const m = KEY_LINE.exec(lines[i]);
+    if (m && m[1].length < limit) {
+      path.unshift(m[2]);
+      limit = m[1].length;
+    }
+  }
+  const at = path.findIndex((k) => LOCALES.has(k));
+  if (at === -1) return null;
+  const rest = path.slice(at + 1);
+  if (rest.length === 2 && /^(meta|metadata|seo)$/i.test(rest[0])) rest.shift();
+  return { locale: path[at], key: rest.length === 0 ? undefined : rest.length === 1 ? rest[0] : '' };
+}
+
+/** null = every locale. */
+export function localesOverlap(a, b) {
+  if (a.includes(null) || b.includes(null)) return true;
+  return a.some((l) => b.includes(l));
+}
 
 /** Frozen entries still in force on `today` (YYYY-MM-DD). `until` is exclusive. */
 export function activeFreezes(freeze, today) {
@@ -78,7 +108,7 @@ export function parseDiff(diffText, readFile) {
   let cur = null;
   let oldName = null;
   let inSnippetHunk = false;
-  let baseScope, headScope, baseLine, headLine;
+  let baseScope, headScope, baseLine, headLine, baseLines, headLines;
   for (const line of diffText.split('\n')) {
     if (line.startsWith('diff --git ')) {
       cur = null;
@@ -90,10 +120,14 @@ export function parseDiff(diffText, readFile) {
     }
     if (line.startsWith('+++ ')) {
       const name = line.slice(4).replace(/^b\//, '');
-      cur = { file: name, lines: [], snippetLines: [] };
+      cur = { file: name, lines: [], snippetLines: [], locales: [] };
       files.push(cur);
-      baseScope = readFile ? metadataScope(oldName, readFile('base', oldName)) : () => 'line';
-      headScope = readFile ? metadataScope(name, readFile('head', name)) : () => 'line';
+      const baseText = readFile ? readFile('base', oldName) : null;
+      const headText = readFile ? readFile('head', name) : null;
+      baseScope = readFile ? metadataScope(oldName, baseText) : () => 'line';
+      headScope = readFile ? metadataScope(name, headText) : () => 'line';
+      baseLines = baseText?.split('\n');
+      headLines = headText?.split('\n');
       continue;
     }
     if (line.startsWith('@@')) {
@@ -105,8 +139,16 @@ export function parseDiff(diffText, readFile) {
     }
     if (cur && (line.startsWith('+') || line.startsWith('-'))) {
       cur.lines.push(line);
-      const scope = line[0] === '-' ? baseScope(baseLine++) : headScope(headLine++);
-      if (scope === true || (scope && (inSnippetHunk || SNIPPET_LINE.test(line.slice(1))))) cur.snippetLines.push(line);
+      const n = line[0] === '-' ? baseLine++ : headLine++;
+      const scope = line[0] === '-' ? baseScope(n) : headScope(n);
+      const src = line[0] === '-' ? baseLines : headLines;
+      const at = src ? localeKeyAt(src, n) : null;
+      let snippet = scope === true || (scope && (inSnippetHunk || SNIPPET_LINE.test(line.slice(1))));
+      if (scope && at && at.key !== undefined) snippet = SNIPPET_NAME.test(at.key);
+      if (snippet) {
+        cur.snippetLines.push(line);
+        cur.locales.push(at?.locale ?? null);
+      }
     }
   }
   return files;
@@ -119,11 +161,16 @@ export function findFreezeViolations({ freeze, diffText, today, readFile }) {
     .map((e) => ({ ...e, dir: routeDirFor(e.path) }))
     .filter((e) => e.dir);
   const violations = [];
-  for (const { file, snippetLines } of parseDiff(diffText, readFile)) {
+  for (const { file, snippetLines, locales } of parseDiff(diffText, readFile)) {
     if (isTestFile(file)) continue;
-    const entry = active.find((e) => file.startsWith(e.dir));
-    if (!entry) continue;
-    if (snippetLines.length) violations.push({ path: entry.path, until: entry.until, file, lines: snippetLines });
+    for (const entry of active.filter((e) => file.startsWith(e.dir))) {
+      const locale = entry.path.split('/')[1];
+      const lines = snippetLines.filter((_, i) => locales[i] === null || locales[i] === locale);
+      if (lines.length) {
+        violations.push({ path: entry.path, until: entry.until, file, lines });
+        break;
+      }
+    }
   }
   return violations;
 }
@@ -132,7 +179,7 @@ export function findFreezeViolations({ freeze, diffText, today, readFile }) {
 export function snippetChanges(diffText, readFile) {
   return parseDiff(diffText, readFile)
     .filter(({ file }) => file.startsWith('fe-next/app/') && !isTestFile(file))
-    .map(({ file, snippetLines }) => ({ file, lines: snippetLines }))
+    .map(({ file, snippetLines, locales }) => ({ file, lines: snippetLines, locales }))
     .filter((c) => c.lines.length);
 }
 

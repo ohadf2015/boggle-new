@@ -3,6 +3,7 @@ import {
   activeFreezes,
   findFreezeViolations,
   findRecentChangeViolations,
+  localesOverlap,
   routeDirFor,
   snippetChanges,
 } from '../seo-freeze/violations.mjs';
@@ -212,6 +213,51 @@ describe('seo freeze', () => {
     it('flags a title edit in a content module the metadata imports', () => {
       const content = ['export const content = {', '  en: {', "    pageTitle: 'How to play',", '  },', '};'];
       expect(changed('fe-next/app/[locale]/how-to-play/content.ts', 3, "    pageTitle: 'How to play LexiClash',", content)).toHaveLength(1);
+    });
+
+    it('locks only the locale whose title or description changed, never its body fields', () => {
+      const SOLVER = 'fe-next/app/[locale]/tools/word-solver/content.ts';
+      const content = [
+        'const content = {',
+        '  en: {',
+        "    title: 'Word Solver',",
+        '    metaDescription:',
+        "      'Find every word',",
+        "    subtitle: 'Unscramble letters',",
+        "    tips: [{ title: 'Start with vowels' }],",
+        '    tools: {',
+        "      title: 'Tools',",
+        '    },',
+        '  },',
+        '  ja: {',
+        "    howToTitle: 'How to',",
+        '    meta: {',
+        "      title: 'Japanese title',",
+        '    },',
+        '  },',
+        '};',
+      ];
+      expect(changed(SOLVER, 5, "      'Find every word fast',", content)).toEqual([
+        { file: SOLVER, lines: ["-      'Find every word',", "+      'Find every word fast',"], locales: ['en', 'en'] },
+      ]);
+      expect(changed(SOLVER, 6, "    subtitle: 'Unscramble any letters',", content)).toEqual([]);
+      expect(changed(SOLVER, 9, "      title: 'All tools',", content)).toEqual([]);
+      expect(changed(SOLVER, 13, "    howToTitle: 'How it works',", content)).toEqual([]);
+      expect(changed(SOLVER, 15, "      title: 'New Japanese title',", content)[0].locales).toEqual(['ja', 'ja']);
+
+      const [en] = changed(SOLVER, 3, "    title: 'Anagram Solver',", content);
+      expect(localesOverlap(en.locales, ['ja'])).toBe(false);
+      expect(localesOverlap(en.locales, ['en'])).toBe(true);
+      const frozenJa = { frozen: [{ path: '/ja/tools/word-solver', until: '2027-01-01' }] };
+      const d = hunk(SOLVER, 3, content, edit(content, 3, "    title: 'Anagram Solver',"));
+      const files: Record<string, string> = {
+        [`base:${SOLVER}`]: content.join('\n'),
+        [`head:${SOLVER}`]: edit(content, 3, "    title: 'Anagram Solver',").join('\n'),
+      };
+      const readFile = (side: string, f: string) => files[`${side}:${f}`] ?? null;
+      expect(findFreezeViolations({ freeze: frozenJa, diffText: d, today: '2026-12-01', readFile })).toEqual([]);
+      const frozenEn = { frozen: [{ path: '/en/tools/word-solver', until: '2027-01-01' }] };
+      expect(findFreezeViolations({ freeze: frozenEn, diffText: d, today: '2026-12-01', readFile })).toHaveLength(1);
     });
   });
 });

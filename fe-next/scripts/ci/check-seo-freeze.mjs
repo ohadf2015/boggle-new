@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Fail a PR that rewrites the <title> or meta description of a page frozen in
- * seo-freeze.json.
+ * seo-freeze.json. Only that page's locale is locked: a shared content.ts
+ * keeps its other locales and its body fields (subtitle, headings) editable.
  *
  * Why: the daily SEO routine kept rewriting the same pages (the Spanish scrabble
  * page 5 times in 7 days, #1373 → #1435), including after #1409 froze it, so no
@@ -25,6 +26,7 @@ import {
   GRADING_WINDOW_DAYS,
   findFreezeViolations,
   findRecentChangeViolations,
+  localesOverlap,
   snippetChanges,
 } from './seo-freeze/violations.mjs';
 
@@ -58,12 +60,13 @@ const violations = findFreezeViolations({ freeze, diffText, today, readFile: con
 const since = new Date(Date.now() - (GRADING_WINDOW_DAYS + 1) * 86400000).toISOString().slice(0, 10);
 const changes = snippetChanges(diffText, contentsAt(base, head));
 const lastChanged = {};
-for (const { file } of changes) {
+for (const { file, locales } of changes) {
   try {
     const commits = git('log', '--format=%h%x09%cs', `--since=${since}`, base, '--', file).trim();
     for (const row of commits ? commits.split('\n') : []) {
       const [sha, date] = row.split('\t');
-      if (snippetChanges(git('show', '-U0', '--no-color', '--format=', sha, '--', file), contentsAt(`${sha}^`, sha)).length) {
+      const past = snippetChanges(git('show', '-U0', '--no-color', '--format=', sha, '--', file), contentsAt(`${sha}^`, sha));
+      if (past.some((c) => localesOverlap(c.locales, locales))) {
         lastChanged[file] = { sha, date };
         break;
       }
