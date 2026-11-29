@@ -24,7 +24,7 @@ describe('<AcademyMascot>', () => {
         reducedMotion
       />,
     );
-    expect(screen.getByTestId('academy-mascot-art')).toHaveAttribute('data-variant', 'scared');
+    expect(screen.getByTestId('academy-mascot-art')).toHaveAttribute('src', '/mascot/scared-clear.webp');
     expect(screen.getByTestId('academy-mascot-line')).toHaveTextContent('academy.student.mascotStreakRisk');
   });
 

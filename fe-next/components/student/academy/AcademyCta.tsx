@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import type { ActiveGame } from '@/hooks/useActiveClassroomGame';
 import type { AcademyIsland, NextActionKind } from './academyIslands';
 import { Medallion, toneStyle, type Tone } from './chrome';
+import { splitTrailingDate } from './splitTrailingDate';
 
 export type CtaKind = NextActionKind;
 
@@ -99,6 +100,8 @@ export function AcademyCta({ kind, activeGame, target, targetLabel, isJoining, j
               : kind === 'waiting'
                 ? t('academy.student.waitingForTeacher', 'Waiting for your teacher')
               : targetLabel;
+
+  const titleParts = splitTrailingDate(title);
 
   const sub =
     kind === 'live'
@@ -191,7 +194,15 @@ export function AcademyCta({ kind, activeGame, target, targetLabel, isJoining, j
             {overline}
           </span>
           <span dir="auto" data-testid="academy-cta-title" className={cn('block line-clamp-2 font-neo-display font-black uppercase leading-[1.02] tracking-tight', big ? 'text-3xl' : compact ? 'text-lg' : 'text-xl sm:text-2xl')}>
-            {title}
+            {titleParts.title}
+            {titleParts.date && ' '}
+            {titleParts.date && (
+              // Same line of text for screen readers, quieter for the eye: the date
+              // is context, the lesson name is the call to action.
+              <span dir="ltr" data-testid="academy-cta-date" className="whitespace-nowrap text-xs font-bold tracking-normal opacity-70">
+                {titleParts.date}
+              </span>
+            )}
           </span>
           {sub && !compact && (
             <span dir="auto" data-testid="academy-cta-sub" className="mt-0.5 block line-clamp-2 font-neo-body text-xs font-bold text-neo-black/75">
