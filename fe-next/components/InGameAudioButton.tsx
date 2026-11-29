@@ -148,8 +148,10 @@ const InGameAudioButton: React.FC = memo(() => {
       className={[
         'fixed z-[70] top-[max(0.5rem,env(safe-area-inset-top))]',
         isRTL
-          ? 'left-[max(0.5rem,env(safe-area-inset-left))]'
-          : 'right-[max(0.5rem,env(safe-area-inset-right))]',
+          ? 'left-[max(0.5rem,env(safe-area-inset-left))] md:left-[max(1.5rem,env(safe-area-inset-left))]'
+          // md+: a classic desktop scrollbar (and its overlay hit area) is ~15-17px
+          // wide, so the 0.5rem phone inset parks the disc on the scroller.
+          : 'right-[max(0.5rem,env(safe-area-inset-right))] md:right-[max(1.5rem,env(safe-area-inset-right))]',
         'flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px]',
         // Tap target reaches 44px without growing the 40px disc.
         'before:absolute before:left-1/2 before:top-1/2 before:size-11 before:-translate-1/2 before:rounded-full',
