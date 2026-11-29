@@ -86,6 +86,10 @@ describe('shareQuickResult', () => {
       'challenge_created',
       expect.objectContaining({ seed: 'seed-x', signed_in: false, has_row: false })
     );
+    expect(vi.mocked(posthog.capture)).toHaveBeenCalledWith(
+      'quick_play_challenge_shared',
+      expect.objectContaining({ seed: 'seed-x', has_row: false, outcome: 'shared' })
+    );
     expect(trackShareCompleted).toHaveBeenCalledWith('web_share_api', { surface: 'quick_results', mode: 'word-hunt' });
   });
 

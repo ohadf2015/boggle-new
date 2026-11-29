@@ -18,6 +18,7 @@ import type { GameModeOption } from '@/components/GameModeSelector';
 import { cn } from '@/lib/utils';
 import { buildMpStandings, podiumTier } from './mpStandings';
 import { guestAskPlan, nextModeForViewer, pickBestWord, pickVisibleRows, readyTally, seriesLadder, seriesPlacing, showInlineSignup } from './mpResultsView';
+import { challengeTapDestination } from './challengeTap';
 import { MpPodium } from './MpPodium';
 import { MpDetailsExtras } from './MpDetailsExtras';
 import { ResultsSocialSlot } from '@/components/results/ResultsSocialSlot';
@@ -254,8 +255,13 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
     const isFriend = !!rivalFriend;
     trackGrowthEvent('results_challenge_cta_tapped', { hasRival: !!rival, isFriend });
     trackGrowthEvent('mp_results_challenge_cta', { surface: 'mp_results' });
-    if (!c.isAuthenticated || c.isGuest || !rivalFriend) {
-      setShowShareModal(true);
+    if (challengeTapDestination({
+      authenticated: c.isAuthenticated,
+      isGuest: c.isGuest,
+      hasRivalFriend: !!rivalFriend,
+    }) === 'one_tap_share') {
+      // Room-code modal was the dead end: taps, then dismiss, zero shares.
+      void brag.share('mp_results_challenge');
       return;
     }
     setChallengeFriend({
@@ -263,7 +269,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
       username: rivalFriend.username,
       displayName: rivalFriend.displayName,
     });
-  }, [auto, rivalFriend, rival, c.isAuthenticated, c.isGuest, setShowShareModal, setChallengeFriend]);
+  }, [auto, rivalFriend, rival, c.isAuthenticated, c.isGuest, setChallengeFriend, brag]);
   const champions = series?.champions ?? NO_CHAMPIONS;
 
   const signupShown = showInlineSignup({ isGuest: c.isGuest, isClassroom: c.isClassroom, footerShown, branch });
