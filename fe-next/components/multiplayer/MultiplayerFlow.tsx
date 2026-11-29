@@ -112,7 +112,7 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
   const { t } = useLanguage();
   const { isAuthenticated: authReady, canPlayRanked, gamesUntilRanked, profile } = useAuth();
   const { variant: rankedFlag } = useExperiment('ranked-public-v1');
-  const [showRankedAuth, setShowRankedAuth] = useState(false);
+  const [showSignIn, setShowSignIn] = useState(false);
   const s = useMultiplayerFlowState(props);
   useRoomEndedOffer({ offer: props.roomEndedOffer ?? null, onShown: props.onRoomEndedOfferShown, onPlayNow: s.handleQuickPlay, t, typedCodeRef: s.typedCodeRef });
   const {
@@ -196,7 +196,7 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
       data-ranked-action={rankedAction}
       onClick={() => {
         if (rankedAction === 'auth') {
-          setShowRankedAuth(true);
+          setShowSignIn(true);
           return;
         }
         if (rankedAction === 'locked') return;
@@ -283,8 +283,8 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
       />
 
       <AuthModal
-        isOpen={showRankedAuth}
-        onClose={() => setShowRankedAuth(false)}
+        isOpen={showSignIn}
+        onClose={() => setShowSignIn(false)}
         initialMode="signin"
       />
 
@@ -308,6 +308,7 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
         isAuthenticated={isAuthenticated}
         displayName={displayName || null}
         profileAvatar={profileAvatar}
+        onSignIn={() => { s.handleModalClose(); setShowSignIn(true); }}
       />
     </>
   );
