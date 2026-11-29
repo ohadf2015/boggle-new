@@ -41,11 +41,51 @@ describe('TeacherRouteLoading', () => {
     expect(screen.queryByTestId('page-loader')).toBeNull();
   });
 
-  it('keeps the chrome with a generic skeleton on a teacher detail screen', () => {
-    pathname.current = '/en/teacher/classroom/abc';
+  it('keeps the chrome with a generic skeleton on a screen with no skeleton of its own', () => {
+    pathname.current = '/en/teacher/upgrade';
     render(<TeacherRouteLoading />);
     expect(screen.getByTestId('education-sidebar')).toBeTruthy();
     expect(screen.getByTestId('teacher-generic-skeleton')).toBeTruthy();
+  });
+
+  it('shows the class page layout (back link, desk, roster, last game and lists) on one class', () => {
+    // Given a teacher opening a single class
+    pathname.current = '/en/teacher/classroom/abc';
+    // When its route fallback renders
+    render(<TeacherRouteLoading />);
+    // Then the placeholder has the page's blocks, not two generic panels
+    expect(screen.getByTestId('class-page-skeleton')).toBeTruthy();
+    for (const id of ['class-skeleton-back', 'class-skeleton-hero', 'class-skeleton-roster', 'class-skeleton-lists']) {
+      expect(screen.getByTestId(id)).toBeTruthy();
+    }
+    expect(screen.queryByTestId('teacher-generic-skeleton')).toBeNull();
+  });
+
+  it('shapes the Home skeleton like the desk: greeting, hero card, results strip, roster and week challenge', () => {
+    // Given the Home route fallback
+    render(<TeacherRouteLoading />);
+    // Then each block of the loaded page has a placeholder
+    for (const id of ['home-skeleton-greeting', 'home-skeleton-hero', 'home-skeleton-results', 'home-skeleton-roster', 'home-skeleton-week']) {
+      expect(screen.getByTestId(id)).toBeTruthy();
+    }
+    // And the hero is its own height, not a panel stretched to fill the screen
+    expect(screen.getByTestId('home-skeleton-hero').className).not.toContain('flex-1');
+  });
+
+  it('shapes the Reports skeleton like the loading page: title, week panel, reteach panel and class picker', () => {
+    pathname.current = '/en/teacher/reports';
+    render(<TeacherRouteLoading />);
+    for (const id of ['reports-skeleton-title', 'classroom-week-loading', 'reports-reteach-panel', 'reports-skeleton-picker']) {
+      expect(screen.getByTestId(id)).toBeTruthy();
+    }
+  });
+
+  it('puts the Library title and its action on one row, with no Discover grid before the lists load', () => {
+    pathname.current = '/en/teacher/curriculum';
+    render(<TeacherRouteLoading />);
+    const row = screen.getByTestId('my-lists-skeleton-toprow');
+    expect(row.querySelectorAll('span').length).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByTestId('library-discover-skeleton')).toBeNull();
   });
 
   it('mirrors the Hebrew layout direction of the page it stands in for', () => {

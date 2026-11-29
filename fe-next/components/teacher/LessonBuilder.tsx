@@ -169,7 +169,7 @@ export default function LessonBuilder({ initialReviewWords, onBrowseDiscover, hi
   }, [isLoading, lessons.length, onListCount]);
 
   if (isLoading) {
-    return <ListGridSkeleton />;
+    return <ListGridSkeleton heading={heading} />;
   }
 
   return (
