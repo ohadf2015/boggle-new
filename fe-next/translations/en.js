@@ -855,6 +855,7 @@ const en = {
       "mixedWarning": "These lists use different languages. The board will use {language} letters.",
       "classMismatch": "This class is set to {classLanguage}. The board will use {language} letters.",
       "switched": "Switched to {language}. A game uses one language, so the other lists were cleared.",
+      "pager": "Pages of word lists",
       "searchLabel": "Search word lists",
       "searchPlaceholder": "Search your lists",
       "noMatch": "No lists match \"{query}\"",

@@ -855,6 +855,7 @@ const he = {
       "mixedWarning": "הרשימות האלה בשפות שונות. אותיות הלוח: {language}.",
       "classMismatch": "שפת הכיתה: {classLanguage}. אותיות הלוח: {language}.",
       "switched": "השפה עכשיו: {language}. כל משחק הוא בשפה אחת, אז הרשימות האחרות בוטלו.",
+      "pager": "עמודי רשימות המילים",
       "searchLabel": "חיפוש ברשימות מילים",
       "searchPlaceholder": "חפשו ברשימות שלכם",
       "noMatch": "אין רשימות שמתאימות ל\"{query}\"",

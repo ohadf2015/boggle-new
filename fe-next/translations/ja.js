@@ -855,6 +855,7 @@ const ja = {
       "mixedWarning": "選んだリストの言語がそろっていません。盤面は{language}の文字になります。",
       "classMismatch": "このクラスは{classLanguage}に設定されていますが、盤面は{language}の文字になります。",
       "switched": "{language}に切り替えました。1つのゲームは1つの言語なので、ほかのリストは外しました。",
+      "pager": "単語リストのページ",
       "searchLabel": "単語リストを検索",
       "searchPlaceholder": "リストを検索",
       "noMatch": "「{query}」に一致するリストはありません",
