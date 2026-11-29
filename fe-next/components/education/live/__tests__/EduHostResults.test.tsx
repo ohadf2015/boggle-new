@@ -14,7 +14,7 @@ vi.mock('@/components/Avatar', () => ({ default: () => <span data-testid="avatar
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
 vi.mock('@/utils/confettiUtils', () => ({ fireRankConfetti: vi.fn(), fireVictoryConfetti: vi.fn(), cleanupConfetti: vi.fn() }));
 vi.mock('@/lib/education/roundEndSound', () => ({ playRoundEndCue: vi.fn(() => null), ROUND_WIN_SOUND: '', CLASS_SWEEP_SOUND: '' }));
-const pro = vi.hoisted(() => ({ hasPro: false, loading: false }));
+const pro = vi.hoisted(() => ({ hasPro: false, loading: false, known: true, status: 'active' as const, trialUsed: false, accessTrialExpires: null as string | null, accessTrialEnded: false }));
 vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => pro }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
 const proOffer = vi.hoisted(() => ({ reportProOfferImpression: vi.fn(), reportProOfferClick: vi.fn(), reportProCtaClick: vi.fn() }));
@@ -45,8 +45,7 @@ describe('EduHostResults', () => {
   beforeEach(() => {
     useClassroomBossStore.getState().reset();
     window.sessionStorage.clear();
-    pro.hasPro = false;
-    pro.loading = false;
+    Object.assign(pro, { hasPro: false, loading: false, known: true, status: 'active', trialUsed: false, accessTrialExpires: null, accessTrialEnded: false });
     proOffer.reportProOfferImpression.mockClear();
     vi.useFakeTimers();
   });
@@ -97,11 +96,12 @@ describe('EduHostResults', () => {
     render(<EduHostResults summary={lessonSummary} players={players} t={t} onRematch={vi.fn()} />);
     finishReveal();
     // Teacher Pro upsell card is visible on the results screen
-    const card = screen.getByTestId('results-teacher-pro-trial-card');
+    const card = screen.getByTestId('post-game-pro-offer');
     expect(card).toBeInTheDocument();
-    const cta = screen.getByTestId('results-teacher-pro-trial-cta');
-    expect(cta).toHaveAttribute('href', '/he/teacher/upgrade?source=classroom_results');
-    expect(screen.getByTestId('results-school-quote-link')).toHaveAttribute('href', '/he/education/for-schools?source=classroom_results');
+    expect(card).toHaveAttribute('data-placement', 'post_game_report');
+    const cta = screen.getByTestId('post-game-pro-offer-cta');
+    expect(cta.tagName).toBe('BUTTON');
+    expect(cta).not.toHaveAttribute('href');
 
     // More dropdown has the free insight without duplicating the modal depth
     fireEvent.click(screen.getByTestId('edu-results-more-toggle'));
@@ -114,14 +114,14 @@ describe('EduHostResults', () => {
     // Rehearsal round with practice query param or rehearsal state
     render(<EduHostResults summary={lessonSummary} players={[{ username: 'Bot1', score: 10, isBot: true }]} t={t} onRematch={vi.fn()} />);
     finishReveal();
-    expect(screen.queryByTestId('results-teacher-pro-trial-card')).toBeNull();
+    expect(screen.queryByTestId('post-game-pro-offer')).toBeNull();
   });
 
   it('given a Pro teacher, then no Teacher Pro upsell card renders, and real Pro tools stay', () => {
     pro.hasPro = true;
     render(<EduHostResults summary={lessonSummary} players={players} t={t} onRematch={vi.fn()} />);
     finishReveal();
-    expect(screen.queryByTestId('results-teacher-pro-trial-card')).toBeNull();
+    expect(screen.queryByTestId('post-game-pro-offer')).toBeNull();
     fireEvent.click(screen.getByTestId('edu-results-more-toggle'));
     expect(screen.getByTestId('report-pdf-export')).toHaveAttribute('data-locked', 'false');
     expect(screen.getByTestId('edu-results-parent-share')).toBeInTheDocument();
@@ -154,7 +154,7 @@ describe('EduHostResults', () => {
     render(<EduHostResults summary={lessonSummary} players={players} t={t} onRematch={vi.fn()} />);
     expect(screen.getByTestId('edu-results-report')).toHaveAttribute('href', '/he/teacher/reports');
     expect(screen.queryByTestId('unlock-report-upgrade-cta')).toBeNull();
-    expect(screen.queryByTestId('results-teacher-pro-trial-card')).toBeNull();
+    expect(screen.queryByTestId('post-game-pro-offer')).toBeNull();
   });
 
   it('given a free teacher on the live projector, when results show, then the hardest words are the free insight on the wall before any Pro ask', () => {
@@ -221,7 +221,7 @@ describe('EduHostResults', () => {
   it('Given a free teacher and a celebrated round with three or more students, When results show, Then no invite row competes', () => {
     const class3 = [...players, { username: 'Lia', score: 5, wordsFoundCount: 1 }];
     render(<EduHostResults summary={summary} players={class3} t={t} />);
-    expect(screen.queryByTestId('results-teacher-pro-trial-card')).toBeNull();
+    expect(screen.queryByTestId('post-game-pro-offer')).toBeNull();
     expect(screen.queryByTestId('teacher-invite')).toBeNull();
   });
 

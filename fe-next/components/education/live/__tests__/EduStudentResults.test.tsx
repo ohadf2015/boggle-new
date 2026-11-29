@@ -154,7 +154,7 @@ describe('EduStudentResults', () => {
 
   it('given a student phone, when results show, then none of the teacher-only results pieces mount', () => {
     render(<EduStudentResults {...(props as object)} />);
-    for (const id of ['results-teacher-pro-trial-card', 'unlock-report-upgrade-cta', 'struggle-preview', 'teacher-invite', 'edu-results-actions', 'edu-missed-words']) {
+    for (const id of ['results-teacher-pro-trial-card', 'post-game-pro-offer', 'unlock-report-upgrade-cta', 'struggle-preview', 'teacher-invite', 'edu-results-actions', 'edu-missed-words']) {
       expect(screen.queryByTestId(id)).toBeNull();
     }
   });
