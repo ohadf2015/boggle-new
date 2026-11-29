@@ -213,7 +213,7 @@ function TeacherReportsInner({ gradePassbackEnabled }: { gradePassbackEnabled: b
           <HeadingMascot moment="success" testId="reports-heading-mascot" />
         </div>
 
-        {weekPanel}
+        {weekPanel ? <div className="mb-6">{weekPanel}</div> : null}
 
         {classroomsLoading ? (
           <ReportsReteachLoading />
