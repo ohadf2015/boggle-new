@@ -3,6 +3,7 @@
 import React, { useMemo, useEffect, useRef, useCallback, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAchievementQueue } from '@/components/achievements';
+import { usePauseWhileHidden } from '@/hooks/usePauseWhileHidden';
 import { useStuckCoach } from '@/hooks/useStuckCoach';
 import { StuckCoachOverlay } from '@/components/game/ftue/StuckCoachOverlay';
 import { trackDeadTime, trackGrowthEvent } from '@/utils/growthTracking';
@@ -72,6 +73,13 @@ function SinglePlayerGame({
     onQuit,
     quitStaysOnPage,
     clockHold: lessonHold,
+  });
+  usePauseWhileHidden({
+    active: Boolean(core.grid) && !core.awaitingStart && !core.isGameOver,
+    isPaused: core.isPaused,
+    setPaused: (paused) => {
+      if (paused !== core.isPaused) core.handlePauseToggle();
+    },
   });
 
   // No game_started here: useSinglePlayerEffects (inside useSinglePlayerCore above)
