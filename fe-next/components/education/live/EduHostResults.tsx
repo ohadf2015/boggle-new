@@ -41,7 +41,7 @@ import { ClassReportButton } from '@/components/education/results/ClassReportBut
 import { ReportPdfExportButton } from '@/components/education/results/ReportPdfExportButton';
 import { ResultsMoreTools } from '@/components/education/results/ResultsMoreTools';
 import { ZeroRoundNote } from '@/components/education/results/ZeroRoundNote';
-import { ResultsTeacherProTrialCard } from '@/components/education/results/ResultsTeacherProTrialCard';
+import { PostGameTeacherProOffer } from '@/components/education/results/PostGameTeacherProOffer';
 import { TeacherInviteNudge, showTeacherInvite } from '@/components/education/results/TeacherInviteNudge';
 import { EmptyRoundCard } from '@/components/education/results/EmptyRoundCard';
 import { useRoundEndReveal } from '@/components/education/results/useRoundEndReveal';
@@ -385,7 +385,10 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
                 <KeepOpenHomework classroomId={summary.classroomId} lessonId={summary.lessonIds[0]} />
               ) : null}
               {proCard && (
-                <ResultsTeacherProTrialCard language={language} className="w-full" />
+                <PostGameTeacherProOffer
+                  language={language}
+                  missedWords={missed.filter((w) => !w.notOnBoard).map((w) => w.word)}
+                />
               )}
             </div>
             {!proLoading && hasPro && summary.totalWords > 0 && (

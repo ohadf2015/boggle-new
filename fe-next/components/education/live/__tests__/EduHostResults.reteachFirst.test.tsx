@@ -143,8 +143,8 @@ describe('EduHostResults: the words to reteach lead the wall', () => {
 
   it('given a free teacher, then the Teacher Pro upsell card renders in the column, while the free report insight carries no duplicate Pro depth mid-class', () => {
     renderWall();
-    expect(screen.getByTestId('results-teacher-pro-trial-card')).toBeInTheDocument();
-    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveAttribute('href', '/en/teacher/upgrade?source=classroom_results');
+    expect(screen.getByTestId('post-game-pro-offer')).toBeInTheDocument();
+    expect(screen.getByTestId('post-game-pro-offer-cta').tagName).toBe('BUTTON');
     openMore();
     const preview = screen.getByTestId('class-report-teaser');
     // The ask is suppressed on the live wall: no Pro pill, no locked-depth block, no offer CTA.
