@@ -11,21 +11,21 @@
 
 import type { Socket } from 'socket.io';
 import type { Avatar, GameMode, Language } from '@/shared/types/game';
-import { getSupabase } from './supabase/client.js';
+import { getSupabase } from './supabase/client';
 import {
   createGame,
   getGame,
   addUserToGame,
   type GameState,
-} from './gameStateManager.js';
+} from './gameStateManager';
 import {
   createClassroomGame,
   getClassroomGame,
   updateClassroomGameStatus,
   type ClassroomGameSettings,
-} from './classroomGameManager.js';
-import { getGameRoom, joinRoom } from '../utils/socketHelpers.js';
-import logger from '../utils/logger.js';
+} from './classroomGameManager';
+import { getGameRoom, joinRoom } from '../utils/socketHelpers';
+import logger from '../utils/logger';
 
 const LANGUAGES: readonly Language[] = ['he', 'en', 'sv', 'ja', 'es', 'ru', 'fr', 'de'];
 const BOARD_MODES: readonly GameMode[] = ['classic', 'blast', 'word-hunt', 'wheel-rush', 'word-tower', 'crossword', 'wordcraft'];
