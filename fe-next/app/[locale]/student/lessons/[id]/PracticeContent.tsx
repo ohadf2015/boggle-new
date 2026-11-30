@@ -33,6 +33,7 @@ import {
 // which a student practising a lesson never renders.
 import { usePracticeSession } from '@/components/education/PracticeSessionProvider';
 import XpProgressBar from '@/components/education/XpProgressBar';
+import PracticeLevelStrip from '@/components/education/practicePicker/PracticeLevelStrip';
 import StreakBonusIndicator from '@/components/education/StreakBonusIndicator';
 import { cn } from '@/lib/utils';
 import { useClaimedLevelUp } from '@/components/education/live/useClaimedLevelUp';
@@ -359,7 +360,7 @@ export default function PracticeContent({
         instead — taking the title, the XP bar and the readiness line off the
         top of the phone on the first flick.
       */}
-      <div className="flex h-full min-h-0 w-full max-w-4xl flex-col mx-auto">
+      <div className="flex h-full min-h-0 w-full max-w-5xl flex-col mx-auto">
         {startError && (
           <div
             role="alert"
@@ -368,15 +369,11 @@ export default function PracticeContent({
             {startError}
           </div>
         )}
-        {/* XP progress: one slim line. The "next level" preview is a second
-            row of chrome on a screen whose job is showing games. */}
-        <div className="mb-2 flex shrink-0 items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <XpProgressBar totalXp={totalXp} size="sm" showNextLevel={false} />
-          </div>
-          {streak.currentStreak > 0 && (
-            <StreakBonusIndicator currentStreak={streak.currentStreak} size="sm" />
-          )}
+        {/* Level + XP as one card. The bare bar it replaces had "XP 0 / 264" at the
+            far end of the row, which RTL reordered into "264 / 0" over an empty
+            bar — it read as broken. */}
+        <div className="mb-3 shrink-0">
+          <PracticeLevelStrip totalXp={totalXp} streak={streak.currentStreak} />
         </div>
 
         {/*

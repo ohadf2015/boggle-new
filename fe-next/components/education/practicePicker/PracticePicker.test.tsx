@@ -296,3 +296,24 @@ describe('PracticePicker chrome', () => {
     expect(screen.queryByRole('button', { name: 'common.back' })).toBeNull();
   });
 });
+
+/*
+ * Desktop density. On a 1440px window the old column was one hero and a row of
+ * three small tiles floating in a sky of blurred map. From lg the hero takes
+ * the left column and the shortlist stacks in the right one, so the first
+ * screen shows every recommended game at once.
+ */
+describe('PracticePicker desktop band', () => {
+  it('puts the hero and the shortlist in one two-column band', () => {
+    renderIt();
+    const band = screen.getByTestId('practice-picker-top');
+    expect(band.className).toContain('lg:grid-cols-');
+    expect(band).toContainElement(screen.getByTestId('practice-picker-hero'));
+    expect(band).toContainElement(screen.getByTestId('practice-picker-shortlist'));
+  });
+
+  it('stacks the shortlist in a single column from lg', () => {
+    renderIt();
+    expect(screen.getByTestId('practice-picker-shortlist').className).toContain('lg:grid-cols-1');
+  });
+});

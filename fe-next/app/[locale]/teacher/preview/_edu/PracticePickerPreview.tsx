@@ -1,6 +1,7 @@
 'use client';
 
 import PracticePicker from '@/components/education/practicePicker/PracticePicker';
+import PracticeLevelStrip from '@/components/education/practicePicker/PracticeLevelStrip';
 import type { VocabularyWord } from '@/lib/supabase/education/types';
 
 const w = (word: string, definition: string, synonym: string, antonym: string, extra: Partial<VocabularyWord> = {}): VocabularyWord => ({
@@ -29,7 +30,8 @@ const noop = () => {};
 /** Every practice tile unlocked, so the whole art set renders at once. */
 export function PracticePickerPreview() {
   return (
-    <main className="min-h-dvh bg-edu-page p-4">
+    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-3 bg-edu-page p-4">
+      <PracticeLevelStrip totalXp={0} streak={2} />
       <PracticePicker lessonName="Unit 3 vocabulary" words={WORDS} language="en" onSelectMode={noop} onBack={noop} />
     </main>
   );
