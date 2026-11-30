@@ -16342,6 +16342,9 @@ const sv = {
         "hint": "Varje elev får en rival på ungefär samma nivå under rundan."
       },
       "studentCap": "{{count}} / {{limit}} elever",
+      "studentCapHeadsUpFull": "Listan är full. Nya elever kan fortfarande gå med medan ett spel pågår. Ta bort elever som slutat för att frigöra platser.",
+      "studentCapHeadsUpOver": "{{over}} gick med över gratisgränsen under live-spel. Nya elever kan bara gå med medan ett spel pågår. Ta bort elever som slutat för att frigöra platser.",
+      "studentCapHeadsUpCeiling": "Nya elever kan inte gå med förrän du tar bort elever som slutat, eller skaffar Pro.",
       "studentCountPro": "{{count}} elever",
       "cardSeeAllStudents": "Visa alla {{count}} elever",
       "cardRosterTitle": "Elever i {{name}}",

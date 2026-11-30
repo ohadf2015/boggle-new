@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
 import { lookupLiveClassroomGame } from '@/lib/education/classroomGameLookup';
+import { lookupLiveGameForClassroom } from '@/lib/education/liveGameForClassroom';
+import { seatVerdict } from '@/lib/education/liveLessonSeats';
 import logger from '@/utils/logger';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { canAddStudent } from '@/lib/subscriptions';
@@ -79,6 +81,9 @@ export async function POST(request: Request) {
 
   try {
     let classroomId: string | null = null;
+    // A live game for this class means a full roster still admits the student
+    // (lib/education/liveLessonSeats.ts) — the join route decides the same way.
+    let liveLesson = false;
     const { data: classroomRow, error: classroomError } = await admin
       .from('classrooms')
       .select('id')
@@ -96,6 +101,7 @@ export async function POST(request: Request) {
         }
         if (liveGame?.classroomId) {
           classroomId = liveGame.classroomId;
+          liveLesson = true;
         }
       } catch (err) {
         logger.warn('guest-name: lookupLiveClassroomGame failed', err);
@@ -108,7 +114,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ available: true, name });
     }
 
-    if (await classIsFull(classroomId)) {
+    if (await classIsFull(classroomId, liveLesson)) {
       return NextResponse.json({ code: 'STUDENT_LIMIT_REACHED' }, { status: 403 });
     }
 
@@ -175,10 +181,13 @@ export async function POST(request: Request) {
   }
 }
 
-async function classIsFull(classroomId: string): Promise<boolean> {
+async function classIsFull(classroomId: string, typedLiveCode: boolean): Promise<boolean> {
   try {
     const seat = await canAddStudent(classroomId);
-    return !seat.allowed && seat.limit !== null && seat.currentCount >= seat.limit;
+    if (seat.allowed || seat.limit === null || seat.currentCount < seat.limit) return false;
+    // Roster code typed while the class plays: the class is live all the same.
+    const liveLesson = typedLiveCode || Boolean(await lookupLiveGameForClassroom(classroomId));
+    return seatVerdict(seat.currentCount, seat.limit, liveLesson) === 'full';
   } catch (err) {
     logger.warn('guest-name: seat check failed', err);
     return false;

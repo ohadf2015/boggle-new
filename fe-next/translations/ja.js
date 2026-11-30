@@ -16031,6 +16031,9 @@ const ja = {
         "hint": "生徒一人ひとりに、そのラウンドの間、実力の近いライバルが一人つきます。"
       },
       "studentCap": "生徒 {{count}} / {{limit}} 人",
+      "studentCapHeadsUpFull": "名簿がいっぱいです。ライブゲーム中は新しい生徒も参加できます。退出した生徒を削除すると枠が空きます。",
+      "studentCapHeadsUpOver": "ライブゲーム中に無料枠を超えて{{over}}人が参加しました。新しい生徒はライブゲーム中のみ参加できます。退出した生徒を削除すると枠が空きます。",
+      "studentCapHeadsUpCeiling": "退出した生徒を削除するかProにするまで、新しい生徒は参加できません。",
       "studentCountPro": "生徒 {{count}} 人",
       "cardSeeAllStudents": "生徒 {{count}} 人をすべて見る",
       "cardRosterTitle": "{{name}} の生徒",

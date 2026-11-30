@@ -14036,6 +14036,9 @@ const en = {
         "hint": "Each student gets one rival close to their level for the round."
       },
       "studentCap": "{{count}} / {{limit}} students",
+      "studentCapHeadsUpFull": "Roster full. New students can still join while a game is live. Remove students who left to free seats.",
+      "studentCapHeadsUpOver": "{{over}} joined past the free limit during live games. New students can join only while a game is live. Remove students who left to free seats.",
+      "studentCapHeadsUpCeiling": "New students can't join until you remove students who left, or get Pro.",
       "studentCountPro": "{{count}} students",
       "cardSeeAllStudents": "See all {{count}} students",
       "cardRosterTitle": "Students in {{name}}",
