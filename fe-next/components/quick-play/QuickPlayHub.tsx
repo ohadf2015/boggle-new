@@ -295,6 +295,9 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
         throw new Error(`round fetch ${res.status}`);
       }
       const round = (await res.json()) as QuickRoundConfig;
+      if (!Array.isArray(round?.grid) || !round.language || !(round.durationSec > 0)) {
+        throw new Error('round response missing grid, language or duration');
+      }
       if (variant === 'coach') round.coach = true;
       const elapsed = Date.now() - started;
       if (elapsed < hold) await sleep(hold - elapsed);
