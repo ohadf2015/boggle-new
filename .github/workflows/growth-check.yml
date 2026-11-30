@@ -1,0 +1,65 @@
+name: growth-check
+
+# Growth Radar's PR check (growth-radar pr-check): flags goal, funnel and A/B test events this diff
+# stops sending, running A/B tests whose page it changes, and pages whose last change is still being
+# graded. Comment-only: it never fails the build. Once its comments have proved right for a couple of
+# weeks, add --block to the pr-check line so an event going dark or a touched test fails the check.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: growth-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Fork PRs get no secrets, so there is nothing to ask Growth Radar with.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Growth Radar check
+        continue-on-error: true
+        env:
+          GROWTH_RADAR_TOKEN: ${{ secrets.GROWTH_RADAR_TOKEN }}
+          GROWTH_RADAR_AUTO_UPDATE: "0"
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          # Only the merge-base commit is fetched, not the whole history.
+          mb=$(gh api "repos/$REPO/compare/$BASE_SHA...$HEAD_SHA" --jq .merge_base_commit.sha)
+          git fetch --no-tags --depth=1 origin "$mb"
+          curl -fsSL https://growthradar.app/cli/growth-radar.mjs -o "$RUNNER_TEMP/growth-radar.mjs"
+          node "$RUNNER_TEMP/growth-radar.mjs" pr-check --app lexiclash --base "$mb" --head HEAD --pr "$PR_URL" --out "$RUNNER_TEMP/gr-comment.md"
+      - name: Post or update the comment
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          f="$RUNNER_TEMP/gr-comment.md"
+          [ -s "$f" ] || { echo "The check wrote no comment."; exit 0; }
+          cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq '[.[] | select(.body | startswith("<!-- growth-radar-pr-check -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@"$f" > /dev/null
+          elif grep -qE "^(No tracked journey|The check could not run)" "$f"; then
+            echo "Nothing to flag and no earlier comment; staying quiet."
+          else
+            gh api "repos/$REPO/issues/$PR/comments" -F body=@"$f" > /dev/null
+          fi
