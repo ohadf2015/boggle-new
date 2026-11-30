@@ -3,6 +3,8 @@ import HomeClient from './HomeClient';
 import { fetchLandingData } from '@/lib/landing/fetchLandingData';
 import { HomepageContentSection } from '@/components/seo/HomepageContentSection';
 import { FaqPageJsonLd } from '@/components/seo/FaqPageJsonLd';
+import { HomeMarkdownAlternate } from '@/components/seo/AgentDiscoveryLinks';
+import HomeWebMcpTools from '@/components/agent/HomeWebMcpTools';
 import { SUPPORTED_LOCALES } from '@/lib/localeResolution';
 import { seoContent } from './seoContent';
 
@@ -107,7 +109,11 @@ export default async function HomePage({ params }: PageProps) {
           visible prose — Google requires the structured data to match copy that is
           actually on the page. */}
       <FaqPageJsonLd faqs={content.faq.map(({ question, answer }) => ({ q: question, a: answer }))} />
+      {/* English homepage as markdown (server/markdownHome.ts), for agents. Hoisted into <head>. */}
+      {locale === 'en' && <HomeMarkdownAlternate />}
       <HomeClient initialData={initialData} />
+      {/* WebMCP (AR-ACT-07): play, daily and join-by-code as tools for in-browser agents. Renders nothing. */}
+      <HomeWebMcpTools locale={locale} />
       {/* No cross-link banner boxes here (homepage gauntlet, SPEC §12): the
           /en /es /sv "play free online" landing links are carried inline by the
           How to Play line (LandingSEOSection, in the server HTML), so the three
