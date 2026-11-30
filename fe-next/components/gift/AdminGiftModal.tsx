@@ -171,39 +171,35 @@ export function AdminGiftModal({
   const senderName = gift.sender && (gift.sender.display_name || gift.sender.username);
   const rewardChip = 'gift-chip flex min-w-28 flex-col items-center rounded-neo border-3 px-4 py-2 shadow-hard-sm';
 
-  // X is a sibling of the card, anchored to this viewport dialog — not inside
-  // .gift-card. The card is transform-animated and overflow-clips; a long
-  // personal message made it taller than the phone, so the X (and the claim
-  // button) sat off-screen. Header is z-60, so this dialog is portaled above
-  // the bottom tabs (z-80); otherwise the only exit is switching tabs.
+  // X lives in the card's sticky lime header, so a long message cannot
+  // scroll it away. Pinning it to the viewport corner put it on the site
+  // menu and under the Android status bar (411×780), so the popup itself
+  // showed no way out. gift-dialog insets below that bar and above the
+  // cookie bar / bottom tabs.
   const dialog = (
-      <div role="dialog" aria-modal="true" className="fixed inset-0 z-[90] flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" className="gift-dialog fixed inset-x-0 z-[90] flex items-center justify-center p-4">
         <div className="absolute inset-0 bg-black/70 animate-in fade-in-0 duration-300" onClick={phase === 'ready' ? requestDismiss : undefined} />
 
-        <button
-          type="button"
-          onClick={requestDismiss}
-          className={cn(
-            'absolute z-20',
-            'top-[max(0.75rem,var(--cap-safe-area-top,env(safe-area-inset-top,0px)))]',
-            'ltr:right-3 rtl:left-3',
-            'w-12 h-12 min-w-[48px] min-h-[48px] rounded-full',
-            'bg-neo-black/80 hover:bg-neo-black active:bg-neo-black',
-            'transition-colors duration-200 flex items-center justify-center',
-            'border-2 border-neo-cream/50 hover:border-neo-cream'
-          )}
-          aria-label={t('common.close')}
-        >
-          <X className="h-6 w-6 text-white" />
-        </button>
-
-        <div ref={boxRef} className={cn('gift-card relative w-full max-w-sm max-h-[calc(100dvh-6.5rem)] overflow-x-hidden overflow-y-auto rounded-neo-lg border-4 border-neo-cream/40 bg-neo-navy shadow-hard-xl', className)}>
-          {/* Header strip */}
-          <div className="relative flex min-h-[72px] items-center justify-center bg-neo-lime px-16 py-2 text-center font-neo-display text-sm font-black uppercase leading-tight tracking-wide text-neo-black">
+        <div ref={boxRef} className={cn('gift-card relative w-full max-w-sm max-h-full overflow-x-hidden overflow-y-auto rounded-neo-lg border-4 border-neo-cream/40 bg-neo-navy shadow-hard-xl', className)}>
+          <div data-gift-header className="sticky top-0 z-20 flex min-h-[72px] items-center justify-center bg-neo-lime px-16 py-2 text-center font-neo-display text-sm font-black uppercase leading-tight tracking-wide text-neo-black">
+            <button
+              type="button"
+              onClick={requestDismiss}
+              className={cn(
+                'absolute top-2 end-2 z-20',
+                'w-12 h-12 min-w-[48px] min-h-[48px] rounded-full',
+                'bg-neo-black/80 hover:bg-neo-black active:bg-neo-black',
+                'transition-colors duration-200 flex items-center justify-center',
+                'border-2 border-neo-cream/50 hover:border-neo-cream'
+              )}
+              aria-label={t('common.close')}
+            >
+              <X className="h-6 w-6 text-white" />
+            </button>
             {headerLine}
           </div>
 
-          <div className="relative px-6 pb-6 pt-8 text-center">
+          <div data-gift-scroll className="relative px-6 pb-6 pt-8 text-center">
             {enableGlowEffects && <div aria-hidden className="gift-rays pointer-events-none absolute left-1/2 top-2 h-72 w-72 -translate-x-1/2" />}
 
             <GiftBox open={opened} />

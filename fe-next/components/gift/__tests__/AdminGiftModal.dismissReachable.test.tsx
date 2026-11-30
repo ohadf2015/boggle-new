@@ -1,9 +1,10 @@
 /**
- * A long personal gift used to pin the only close control inside the
- * overflow-hidden card. On a phone that card is taller than the viewport, so
- * the X scrolls off-screen and the bottom tabs (z-80, outside the header) are
- * the only way out. The close control must stay on the viewport, above those
- * tabs, and the card itself must scroll.
+ * On a 411×780 Android phone the only close control was pinned to the
+ * viewport's top-right corner. That corner is the site header's menu button
+ * and, in the edge-to-edge WebView, the status bar — so the popup itself
+ * showed no X. The cookie bar (z-200) and the bottom tabs then covered the
+ * claim button. The X has to live on the card's non-scrolling header, and
+ * the dialog has to sit below the status bar and above that bottom chrome.
  */
 import React from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
@@ -30,7 +31,7 @@ const longGift = {
 };
 
 describe('AdminGiftModal dismiss stays reachable on a long personal gift', () => {
-  it('pins close above the tab bar and outside the clipping card', () => {
+  it('keeps close on the card, clear of the status bar and the bottom chrome', () => {
     const onDismiss = vi.fn();
     render(
       <AdminGiftModal gift={longGift} show onClaim={vi.fn()} onDismiss={onDismiss} />,
@@ -39,19 +40,25 @@ describe('AdminGiftModal dismiss stays reachable on a long personal gift', () =>
     const close = screen.getByRole('button', { name: /close/i });
     const dialog = screen.getByRole('dialog');
     const card = document.querySelector('.gift-card');
+    const header = card?.querySelector('[data-gift-header]');
+    const scroller = card?.querySelector('[data-gift-scroll]');
 
     expect(card).toBeTruthy();
-    // X must not live in the transformed, overflow-clipped card — that is what
-    // pushed it above the phone viewport.
-    expect(card!.contains(close)).toBe(false);
+    // The X the player looks for is on the popup, not floating over the menu.
+    expect(header).toBeTruthy();
+    expect(header!.contains(close)).toBe(true);
+    // Sticky inside the scrolling card: a long message cannot carry the X off.
+    expect(header!.className).toMatch(/sticky/);
+    expect(card!.className).toMatch(/overflow-y-auto/);
+    expect(card!.className).toMatch(/max-h-full/);
+    expect(scroller).toBeTruthy();
+    expect(scroller!.contains(close)).toBe(false);
     // Portal so header z-60 cannot trap the dialog under GlobalBottomNav z-80.
     expect(dialog.parentElement).toBe(document.body);
     expect(dialog.className).toContain('z-[90]');
-    // Safe-area offset: Android WebView draws edge-to-edge; top-3 sits under the status bar.
-    expect(close.className).toMatch(/safe-area-inset-top/);
-    // Long message scrolls inside the card; the claim action stays reachable.
-    expect(card!.className).toMatch(/overflow-y-auto/);
-    expect(card!.className).toMatch(/max-h-/);
+    // Inset below the status bar and above the cookie bar / bottom tabs.
+    expect(dialog.className).toContain('gift-dialog');
+    expect(close.className).not.toMatch(/safe-area-inset-top/);
 
     fireEvent.click(close);
     expect(onDismiss).toHaveBeenCalledTimes(1);
