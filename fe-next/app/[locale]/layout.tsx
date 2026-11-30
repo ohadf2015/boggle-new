@@ -21,6 +21,7 @@ import { ANDROID_PACKAGE } from '@/utils/androidApp';
 import type { Language } from '@/shared/types/game';
 import SrSiteNav from './SrSiteNav';
 import LocaleBodyChrome from './LocaleBodyChrome';
+import { AgentDiscoveryLinks } from '@/components/seo/AgentDiscoveryLinks';
 import { defaultOgImageUrl } from '@/lib/seo/defaultOgImage';
 
 import { fredokaLatin, fredokaHebrew, rubikLatin, rubikHebrew, heeboHebrew, fredokaCyrillic, rubikCyrillic, unboundedLatin, unboundedCyrillic, unboundedLatinForCyrillic } from '../fonts';
@@ -587,6 +588,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                         <Script id="lexi-i18n-messages" src={messagesSrc} strategy="beforeInteractive" />
                     </>
                 )}
+                {/* AI agents: AI catalog, llms.txt and the MCP server card (AgentReady). */}
+                <AgentDiscoveryLinks />
                 {/* Preconnect hints for faster resource loading on slow connections */}
                 {/* Note: Google Fonts preconnects removed - now using next/font for zero CLS */}
                 <link rel="preconnect" href="https://www.lexiclash.live" />
