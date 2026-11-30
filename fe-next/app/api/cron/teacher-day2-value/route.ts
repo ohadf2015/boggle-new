@@ -8,6 +8,7 @@ import {
   DAY2_KIND,
   DAY2_MAX_HOURS,
   DAY2_PERIOD,
+  eventMarksPolarTrial,
   isTrialConvertedEvent,
   planDay2ValueEmails,
   type Day2Classroom,
@@ -42,6 +43,7 @@ interface AccessRow {
   email: string;
   full_name: string | null;
   locale: string | null;
+  trial_expires_at: string | null;
 }
 
 export async function POST(request: NextRequest) {
@@ -73,7 +75,7 @@ export async function POST(request: NextRequest) {
           supabase, 'classrooms', 'id, teacher_id, created_at', 'teacher_id', candidateIds,
         ),
         fetchInChunks<AccessRow>(
-          supabase, 'teacher_access_requests', 'id, user_id, email, full_name, locale', 'user_id', candidateIds,
+          supabase, 'teacher_access_requests', 'id, user_id, email, full_name, locale, trial_expires_at', 'user_id', candidateIds,
           [{ op: 'eq', column: 'status', value: 'approved' }],
         ),
         fetchInChunks<{ id: string; is_test_account: boolean | null; user_role: string | null }>(
@@ -82,8 +84,8 @@ export async function POST(request: NextRequest) {
         fetchInChunks<SubscriptionRowLike & { user_id: string }>(
           supabase, 'subscriptions', 'id, user_id, tier, status, source, current_period_end', 'user_id', candidateIds,
         ),
-        fetchInChunks<{ user_id: string; event_type: string }>(
-          supabase, 'subscription_events', 'id, user_id, event_type', 'user_id', candidateIds,
+        fetchInChunks<{ user_id: string; event_type: string; payload: unknown }>(
+          supabase, 'subscription_events', 'id, user_id, event_type, payload', 'user_id', candidateIds,
         ),
       ]);
       if (rooms.error) throw new Error(`classrooms select failed: ${rooms.error.message}`);
@@ -140,6 +142,16 @@ export async function POST(request: NextRequest) {
         convertedUserIds: new Set(events.data.filter((row) => isTrialConvertedEvent(row.event_type)).map((row) => row.user_id)),
         alreadySentUserIds: new Set(ledger.filter((row) => row.kind === DAY2_KIND && row.period_key === DAY2_PERIOD).map((row) => row.user_id)),
         testUserIds: new Set(profiles.data.filter((row) => row.is_test_account).map((row) => row.id)),
+        pastDueUserIds: new Set(subs.data.filter((row) => row.status === 'past_due').map((row) => row.user_id)),
+        trialUsedUserIds: new Set([
+          ...events.data.filter((row) => eventMarksPolarTrial(row.payload)).map((row) => row.user_id),
+          ...subs.data.filter((row) => row.status === 'trialing' && row.tier === 'pro').map((row) => row.user_id),
+        ]),
+        liveAccessTrialUserIds: new Set(
+          (access.data ?? [])
+            .filter((row) => row.user_id && row.trial_expires_at && Date.parse(row.trial_expires_at) > nowMs)
+            .map((row) => row.user_id as string),
+        ),
         nowMs,
       });
 
@@ -188,6 +200,7 @@ export async function POST(request: NextRequest) {
           locale: row.locale,
           studentsJoined: row.studentsJoined,
           gamesPlayed: row.gamesPlayed,
+          offer: row.offer,
         });
         const result = await sendLifecycleEmail({
           to: row.email,

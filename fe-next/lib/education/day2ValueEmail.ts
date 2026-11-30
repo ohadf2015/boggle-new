@@ -30,9 +30,25 @@ export function day2ReportUrl(locale: string): string {
   return teacherEmailUrl(loc, '/teacher/reports', 'day2_value');
 }
 
+/** `?source=` that opens Polar checkout on the signed-in upgrade page. */
+export const DAY2_CHECKOUT_SOURCE = 'day2_value_email';
+
 export function day2UpgradeUrl(locale: string): string {
   const loc = LOCALES.includes(locale as TeacherLocale) ? locale : 'en';
-  return teacherEmailUrl(loc, '/teacher/upgrade', 'day2_value');
+  return teacherEmailUrl(loc, '/teacher/upgrade', 'day2_value', { source: DAY2_CHECKOUT_SOURCE });
+}
+
+export type Day2CheckoutOffer = 'trial' | 'upgrade' | 'none';
+
+/** Which checkout button, if any, the day-2 email should show. Never grants Pro. */
+export function day2CheckoutOffer(args: {
+  isPro?: boolean;
+  isPastDue?: boolean;
+  isLiveAccessTrial?: boolean;
+  trialUsed?: boolean;
+}): Day2CheckoutOffer {
+  if (args.isPro || args.isPastDue || args.isLiveAccessTrial) return 'none';
+  return args.trialUsed ? 'upgrade' : 'trial';
 }
 
 export interface Day2Classroom {
@@ -66,6 +82,7 @@ export interface Day2Due {
   firstClassroomAt: string;
   studentsJoined: number;
   gamesPlayed: number;
+  offer: Day2CheckoutOffer;
 }
 
 export interface Day2Plan {
@@ -104,6 +121,9 @@ export function planDay2ValueEmails(args: {
   convertedUserIds: ReadonlySet<string>;
   alreadySentUserIds: ReadonlySet<string>;
   testUserIds: ReadonlySet<string>;
+  pastDueUserIds?: ReadonlySet<string>;
+  trialUsedUserIds?: ReadonlySet<string>;
+  liveAccessTrialUserIds?: ReadonlySet<string>;
   nowMs: number;
 }): Day2Plan {
   const skipped = emptySkipped();
@@ -177,6 +197,11 @@ export function planDay2ValueEmails(args: {
       firstClassroomAt: first.createdAt,
       studentsJoined: students.size,
       gamesPlayed,
+      offer: day2CheckoutOffer({
+        isPastDue: args.pastDueUserIds?.has(teacher.userId) === true,
+        isLiveAccessTrial: args.liveAccessTrialUserIds?.has(teacher.userId) === true,
+        trialUsed: args.trialUsedUserIds?.has(teacher.userId) === true,
+      }),
     });
   }
   return { due, skipped };
@@ -187,4 +212,9 @@ export function isTrialConvertedEvent(eventType: string): boolean {
   return eventType === 'checkout.completed'
     || eventType === 'subscription.active'
     || eventType.startsWith('order.');
+}
+
+/** True when a stored Polar webhook marks that this teacher already started a Polar trial. */
+export function eventMarksPolarTrial(payload: unknown): boolean {
+  return !!payload && typeof payload === 'object' && (payload as { trial?: unknown }).trial === true;
 }
