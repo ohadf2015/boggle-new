@@ -157,7 +157,8 @@ describe('/api/cron/teacher-day2-value', () => {
     expect(sent.to).toBe('ada@school.edu');
     expect(sent.html).toContain('1 students joined, 2 games played');
     expect(sent.html).toContain('/en/teacher/reports');
-    expect(sent.html).toContain('/en/teacher/upgrade');
+    expect(sent.html).toContain('/en/teacher/upgrade?source=day2_value_email');
+    expect(sent.html).toContain('Start your 14-day Teacher Pro trial');
     expect(sent.headers['List-Unsubscribe']).toContain('/api/email/unsubscribe');
     expect(h.claimed.has('u1|day2_value|once')).toBe(true);
     expect(h.heartbeats).toEqual(['teacher-day2-value']);
@@ -213,6 +214,60 @@ describe('/api/cron/teacher-day2-value', () => {
     expect(body.sent).toBe(0);
     expect(body.alreadySent).toBe(1);
     expect(h.sendEmailSpy).not.toHaveBeenCalled();
+  });
+
+  it('uses the $9/month upgrade button after a used Polar trial', async () => {
+    h.tables.subscription_events = {
+      data: [{ id: 'e1', user_id: 'u1', event_type: 'subscription.created', payload: { trial: true } }],
+      error: null,
+    };
+    const body = await (await POST(makeRequest())).json();
+    expect(body.sent).toBe(1);
+    const html = h.sendEmailSpy.mock.calls[0][0].html;
+    expect(html).toContain('Upgrade to Teacher Pro');
+    expect(html).toContain('$9');
+    expect(html).toContain('/en/teacher/upgrade?source=day2_value_email');
+  });
+
+  it('still sends the report, with no checkout CTA, during a live access trial or past-due billing', async () => {
+    h.tables.teacher_access_requests = {
+      data: [{
+        id: 'a1',
+        user_id: 'u1',
+        email: 'ada@school.edu',
+        full_name: 'Ada',
+        locale: 'en',
+        status: 'approved',
+        trial_expires_at: new Date(Date.now() + 7 * 24 * HOUR).toISOString(),
+      }],
+      error: null,
+    };
+    const live = await (await POST(makeRequest())).json();
+    expect(live.sent).toBe(1);
+    let html = h.sendEmailSpy.mock.calls[0][0].html;
+    expect(html).toContain('/en/teacher/reports');
+    expect(html).not.toContain('/en/teacher/upgrade');
+    expect(html).not.toContain('Start your 14-day Teacher Pro trial');
+
+    h.sendEmailSpy.mockClear();
+    h.claimed = new Set();
+    h.tables = dueFixtures();
+    h.tables.subscriptions = {
+      data: [{
+        id: 'sub1',
+        user_id: 'u1',
+        tier: 'pro',
+        status: 'past_due',
+        source: 'polar',
+        current_period_end: new Date(Date.now() - 8 * 24 * HOUR).toISOString(),
+      }],
+      error: null,
+    };
+    const due = await (await POST(makeRequest())).json();
+    expect(due.sent).toBe(1);
+    html = h.sendEmailSpy.mock.calls[0][0].html;
+    expect(html).toContain('/en/teacher/reports');
+    expect(html).not.toContain('/en/teacher/upgrade');
   });
 
   it('releases the claim when the provider rejects the send', async () => {

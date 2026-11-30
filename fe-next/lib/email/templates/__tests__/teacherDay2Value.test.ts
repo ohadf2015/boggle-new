@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { teacherDay2Value } from '../teacherDay2Value';
-import { day2ReportUrl, day2UpgradeUrl } from '@/lib/education/day2ValueEmail';
+import { DAY2_CHECKOUT_SOURCE, day2ReportUrl, day2UpgradeUrl } from '@/lib/education/day2ValueEmail';
+import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
+import { isProOfferEntry } from '@/lib/education/pro/upgradeEntry';
 
 const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
 
@@ -31,6 +33,7 @@ describe('teacherDay2Value', () => {
     expect(html).toContain('4 students joined, 7 games played');
     expect(html).toContain(esc(day2ReportUrl('en')));
     expect(html).toContain(esc(day2UpgradeUrl('en')));
+    expect(html).toContain(resultsTrialCopy('en').trialCta);
     expect(html).toContain('$9');
     expect(html).toContain('Ada');
     expect(replyTo).toBe('lexiclash.game@gmail.com');
@@ -64,27 +67,51 @@ describe('teacherDay2Value', () => {
     }
   });
 
-  it.each(LOCALES)('%s: report is the button, Pro is a quiet link, and the free-plan reassurance precedes every price', (locale) => {
-    const { html } = teacherDay2Value({ fullName: 'Ada', locale, studentsJoined: 4, gamesPlayed: 7 });
+  it.each(LOCALES)('%s: the trial is the button, the report is the secondary link, and the free-plan reassurance precedes the price', (locale) => {
+    const { html } = teacherDay2Value({ fullName: 'Ada', locale, studentsJoined: 4, gamesPlayed: 7, offer: 'trial' });
     const report = html.indexOf(esc(day2ReportUrl(locale)));
     const reassurance = html.indexOf(REASSURANCE[locale]);
     const firstPrice = html.search(/\$9|9\$/);
     const pro = html.indexOf(esc(day2UpgradeUrl(locale)));
+    const trialLabel = resultsTrialCopy(locale).trialCta;
 
     expect(report).toBeGreaterThan(-1);
     expect(reassurance).toBeGreaterThan(-1);
     expect(firstPrice).toBeGreaterThan(reassurance);
+    expect(html).toContain(trialLabel);
     expect(html.toLowerCase()).not.toContain(FORBIDDEN_HARD_CLAIM);
     expect(html).not.toContain('/י');
+    expect(day2UpgradeUrl(locale)).toContain(`source=${DAY2_CHECKOUT_SOURCE}`);
+    expect(isProOfferEntry(DAY2_CHECKOUT_SOURCE)).toBe(true);
 
     const reportAnchor = html.slice(html.lastIndexOf('<a', report), html.indexOf('</a>', report));
     const proAnchor = html.slice(html.lastIndexOf('<a', pro), html.indexOf('</a>', pro));
-    const buttonCell = html.slice(html.lastIndexOf('<td', report), report);
+    const buttonCell = html.slice(html.lastIndexOf('<td', pro), pro);
     expect(buttonCell).toMatch(/border-(right|left)-width:6px/);
-    expect(proAnchor).toContain('text-decoration:underline');
-    expect(proAnchor).not.toMatch(/\$9|9\$/);
-    expect(pro).toBeGreaterThan(report);
-    expect(reportAnchor).not.toContain('text-decoration:underline');
+    expect(proAnchor).not.toContain('text-decoration:underline');
+    expect(proAnchor).toContain(trialLabel);
+    expect(reportAnchor).toContain('text-decoration:underline');
+    expect(report).toBeGreaterThan(pro);
+  });
+
+  it('uses the $9/month upgrade button once the trial is used, and no checkout CTA for Pro, a live trial, or past-due billing', () => {
+    const paid = teacherDay2Value({ fullName: 'Ada', locale: 'en', studentsJoined: 4, gamesPlayed: 7, offer: 'upgrade' });
+    expect(paid.html).toContain(resultsTrialCopy('en').upgradeCta);
+    expect(paid.html).toContain(esc(day2UpgradeUrl('en')));
+    const upgrade = paid.html.indexOf(esc(day2UpgradeUrl('en')));
+    const upgradeCell = paid.html.slice(paid.html.lastIndexOf('<td', upgrade), upgrade);
+    expect(upgradeCell).toMatch(/border-(right|left)-width:6px/);
+    expect(paid.html).toContain(esc(day2ReportUrl('en')));
+
+    const hidden = teacherDay2Value({ fullName: 'Ada', locale: 'en', studentsJoined: 4, gamesPlayed: 7, offer: 'none' });
+    expect(hidden.html).not.toContain(esc(day2UpgradeUrl('en')));
+    expect(hidden.html).not.toContain(resultsTrialCopy('en').trialCta);
+    expect(hidden.html).not.toContain(resultsTrialCopy('en').upgradeCta);
+    const report = hidden.html.indexOf(esc(day2ReportUrl('en')));
+    const reportCell = hidden.html.slice(hidden.html.lastIndexOf('<td', report), report);
+    expect(reportCell).toMatch(/border-(right|left)-width:6px/);
+    expect(hidden.html).toContain(REASSURANCE.en);
+    expect(hidden.html).not.toMatch(/Teacher Pro is \$9/);
   });
 
   it.each(LOCALES)('%s: uses the neo layout with mascot art and the class numbers as stats', (locale) => {
