@@ -61,7 +61,7 @@ export default function PracticePickerHero({ tile, onSelect }: PracticePickerHer
       // depend on a stylesheet being in step with the markup.
       style={{ minHeight: 248 }}
       className={cn('focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-black',
-        'group relative flex w-full flex-col overflow-hidden rounded-neo border-[3px] border-neo-black text-start shadow-hard-lg transition',
+        'group relative flex w-full flex-col overflow-hidden rounded-neo border-[3px] border-neo-black text-start shadow-hard-lg transition lg:h-full',
         accent,
         'text-neo-black hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-hard'
       )}

@@ -80,7 +80,7 @@ export default function PracticePickerTile({ tile, onSelect }: PracticePickerTil
         // while the tile itself takes its full aspect height — so every row
         // overlapped the one below it. A min-height contributes to track sizing
         // directly and renders identically.
-        'group relative flex w-full flex-col overflow-hidden rounded-neo border-[3px] text-start transition',
+        'group relative flex w-full flex-col overflow-hidden rounded-neo border-[3px] text-start transition lg:flex-row',
         tile.ready
           ? // ONE card style for every tile on this surface. The hero owns the
             // screen's accent fill; a tile carries a cream edge (16.8:1 on navy,
@@ -95,7 +95,16 @@ export default function PracticePickerTile({ tile, onSelect }: PracticePickerTil
             'cursor-not-allowed border-edu-line bg-edu-surface text-edu-ink'
       )}
     >
-      <span data-art-frame="" className={cn('relative block min-h-0 flex-1', !tile.ready && 'grayscale')}>
+      <span
+        data-art-frame=""
+        className={cn('relative block min-h-0 flex-1 lg:w-32 lg:flex-none', !tile.ready && 'grayscale')}
+      >
+        {/* A wash of the mode colour, so the plate is a coloured poster and not
+            a cream box with a small sticker lost in it. Locked tiles skip it:
+            the drained look is how they say "not yet". */}
+        {tile.ready && (
+          <span data-art-tint="" aria-hidden="true" className={cn('absolute inset-0 opacity-30', accent)} />
+        )}
         <Image
           data-testid={`practice-tile-art-${tile.id}`}
           src={art}
@@ -103,13 +112,13 @@ export default function PracticePickerTile({ tile, onSelect }: PracticePickerTil
           fill
           sizes="(max-width: 640px) 45vw, 180px"
           unoptimized
-          className="object-contain p-1.5"
+          className="object-contain p-1"
         />
       </span>
 
       {/* Name + one meta line, on a hard band so they read over any art. */}
-      <span className="relative mt-auto w-full border-t-[3px] border-edu-line bg-edu-surface px-2 py-1.5">
-        <span className="block font-neo-display text-[12px] font-black uppercase leading-[1.1] text-edu-ink text-balance">
+      <span className="relative mt-auto w-full border-t-[3px] border-edu-line bg-edu-surface px-2 py-1.5 lg:mt-0 lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:justify-center lg:border-s-[3px] lg:border-t-0 lg:px-3">
+        <span className="block font-neo-display text-[12px] font-black uppercase leading-[1.1] text-edu-ink text-balance lg:text-base">
           {t(tile.titleKey)}
         </span>
         <span
