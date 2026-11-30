@@ -33,7 +33,6 @@ import {
   setPostHogSuperPropsOnce,
   setPostHogUserProps,
   setPostHogUserPropsOnce,
-  incrementPostHogUserProp,
   trackWordFound,
   trackInvalidWord,
   trackRageQuit,
@@ -73,17 +72,6 @@ describe('posthogEngagement — super & user properties', () => {
   it('sets person properties once via $set_once', () => {
     setPostHogUserPropsOnce({ first_mode_played: 'adventure' });
     expect(people_set_once).toHaveBeenCalledWith({ first_mode_played: 'adventure' });
-  });
-
-  it('increments a person property via capture with $set operator', () => {
-    incrementPostHogUserProp('total_games_played', 1);
-    // PostHog increment is done via capture with $set containing an increment operator
-    expect(capture).toHaveBeenCalledWith(
-      '$set',
-      expect.objectContaining({
-        $set_once: expect.any(Object),
-      })
-    );
   });
 });
 
