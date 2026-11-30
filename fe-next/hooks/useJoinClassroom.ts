@@ -100,8 +100,11 @@ export function useJoinClassroom() {
         }),
       });
 
-      if (response.status === 403) {
-        const data = await response.json();
+      // Only OUR full-class answer is "full". Any other 403 (an edge/WAF block in front
+      // of the app) used to read as a full class too; it now falls through as an error.
+      const errorBody = response.ok ? null : await response.json().catch(() => ({}));
+      if (response.status === 403 && (errorBody?.error === 'STUDENT_LIMIT_REACHED' || errorBody?.code === 'STUDENT_LIMIT_REACHED')) {
+        const data = errorBody;
         // The class is full. The student can do nothing about it and must not be shown
         // the server's reason — it names our free-tier limit. Hand back the code; the
         // caller renders a localized, student-appropriate line.
@@ -113,7 +116,7 @@ export function useJoinClassroom() {
       }
 
       if (!response.ok) {
-        const data = await response.json();
+        const data = errorBody;
         if (data?.code === 'TEACHER_OWN_CLASS') {
           return {
             success: false,

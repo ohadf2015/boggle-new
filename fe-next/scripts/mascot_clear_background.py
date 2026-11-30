@@ -18,11 +18,13 @@ def clear_frame(rgba, bg, tol_in=34, tol_out=60):
     out = a.copy(); out[..., 3] = alpha
     return Image.fromarray(out.astype(np.uint8), 'RGBA')
 
+# Output goes to public/mascot/<name>-calm.webp. The /mascot/* path is cached `immutable` for a year, so a
+# re-encode must get a NEW file name (bump the suffix) or every returning device keeps the old pace.
 def run(src, dst, bg):
     im = Image.open(src)
     frames, durs = [], []
     for fr in ImageSequence.Iterator(im):
-        durs.append(fr.info.get('duration', 40))
+        durs.append(fr.info.get('duration') or 100)  # keep the source pace; 40ms made Lexi flicker
         frames.append(clear_frame(fr, np.array(bg, np.float32)))
     frames[0].save(dst, save_all=True, append_images=frames[1:], duration=durs, loop=0, lossless=False, quality=88, method=6, exact=True)
 

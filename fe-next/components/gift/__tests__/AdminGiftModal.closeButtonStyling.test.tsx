@@ -144,12 +144,9 @@ describe('AdminGiftModal - Close Button Styling', () => {
 
     // Check positioning classes
     expect(closeButton.className).toMatch(/absolute/);
-    expect(closeButton.className).toMatch(/top-/); // Has top spacing
-
-    // Should have either left or right positioning (RTL aware)
-    const hasLtrRight = closeButton.className.includes('ltr:right-') || closeButton.className.includes('right-');
-    const hasRtlLeft = closeButton.className.includes('rtl:left-') || closeButton.className.includes('left-');
-    expect(hasLtrRight || hasRtlLeft).toBe(true);
+    expect(closeButton.className).toMatch(/top-/);
+    // Logical end- inset so the X stays in the header corner in LTR and RTL.
+    expect(closeButton.className).toMatch(/end-|ltr:right-|rtl:left-|right-|left-/);
   });
 
   it('should have adequate z-index to appear above modal content', () => {

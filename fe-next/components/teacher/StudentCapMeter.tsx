@@ -26,6 +26,18 @@ import {
 } from '@/lib/education/teacherProUpgradeBeacon';
 import { cn } from '@/lib/utils';
 import ClassLimitUpsellModal from '@/components/teacher/ClassLimitUpsellModal';
+import { LIVE_LESSON_ROSTER_CEILING } from '@/lib/education/liveLessonSeats';
+
+/**
+ * What a full free roster means for the next lesson, in one line, or null under the cap.
+ * A live game still admits new students past the cap (up to the ceiling), so a teacher
+ * whose roster filled with one-off guest accounts is not surprised mid-lesson.
+ */
+export function rosterHeadsUp(count: number, limit: number): 'full' | 'over' | 'ceiling' | null {
+  if (count < limit) return null;
+  if (count >= LIVE_LESSON_ROSTER_CEILING) return 'ceiling';
+  return count > limit ? 'over' : 'full';
+}
 
 export function shouldShowStudentCapUpgradeCta(studentCount: number, hasPro: boolean): boolean {
   if (hasPro) return false;
@@ -56,6 +68,7 @@ export function StudentCapMeter({
   const atCap = isFreePlanUsageBlocked(hasPro, count, limit);
   const showCta = !pro.loading && shouldShowStudentCapUpgradeCta(count, hasPro);
   const [gateOpen, setGateOpen] = useState(false);
+  const headsUp = rosterHeadsUp(count, limit);
 
   useEffect(() => {
     if (!showCta) return;
@@ -146,6 +159,20 @@ export function StudentCapMeter({
             </Link>
           )
         ) : null}
+      {headsUp ? (
+        <p
+          data-testid="student-cap-heads-up"
+          data-heads-up={headsUp}
+          role="status"
+          className="w-full border-s-4 border-edu-ink bg-edu-paper/60 ps-2 font-neo-body text-sm font-bold text-edu-ink"
+        >
+          {headsUp === 'ceiling'
+            ? t('teacher.classroom.studentCapHeadsUpCeiling', 'New students can\'t join until you remove students who left, or get Pro.')
+            : headsUp === 'over'
+              ? t('teacher.classroom.studentCapHeadsUpOver', '{{over}} joined past the free limit during live games. New students can join only while a game is live. Remove students who left to free seats.', { over: String(count - limit) })
+              : t('teacher.classroom.studentCapHeadsUpFull', 'Roster full. New students can still join while a game is live. Remove students who left to free seats.')}
+        </p>
+      ) : null}
       <ClassLimitUpsellModal
         isOpen={gateOpen}
         onClose={() => setGateOpen(false)}

@@ -74,6 +74,7 @@ const SignupPromptHost = dynamic(() => import(/* webpackChunkName: "app-root-mou
 const PlayerStyleOnboardingWrapper = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ './components/PlayerStyleOnboardingWrapper'), { ssr: false });
 const AgeGatePromptWrapper = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ './components/AgeGatePromptWrapper'), { ssr: false });
 const UnlockNotifierMount = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/cosmetics/UnlockNotifierMount').then(m => m.UnlockNotifierMount), { ssr: false });
+const StreakDayWatcher = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/streak/StreakDayWatcher'), { ssr: false });
 const LevelUpWatcher = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/progression/LevelUpWatcher'), { ssr: false });
 const IncomingPingToast = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/rivals/IncomingPingToast'), { ssr: false });
 import { initUtmCapture } from '@/utils/utmCapture';
@@ -337,6 +338,7 @@ export function EssentialProviders({ children, lang, initialTranslations }: Esse
                                                 {gameSurface && <UnlockNotifierMount />}
                                                 {gameSurface && <IncomingPingToast />}
                                                 <LevelUpWatcher />
+                                                {gameSurface && <StreakDayWatcher />}
                                                 {/* Native AdMob banner — single global mount, route-aware.
                                                     BannerCoordinatorMount hosts the single banner coordinator
                                                     (ops + load/fail/foreground signals) the two banner owners

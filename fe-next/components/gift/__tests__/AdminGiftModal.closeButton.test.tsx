@@ -135,9 +135,10 @@ describe('AdminGiftModal - Close Button Styling', () => {
 
     const closeButton = screen.getByLabelText(/close/i);
 
-    // Anchored below the status bar / notch, not a raw 12px that sits under it
-    // on the Android WebView (edge-to-edge).
-    expect(closeButton.className).toMatch(/safe-area-inset-top/);
-    expect(closeButton.className).toMatch(/ltr:right-3|rtl:left-3/);
+    // On the card header, clear of the site menu. The dialog (gift-dialog)
+    // is what clears the status bar — a corner offset on the button sat under it.
+    expect(closeButton.closest('[data-gift-header]')).toBeTruthy();
+    expect(closeButton.className).toMatch(/end-2|ltr:right-3|rtl:left-3/);
+    expect(screen.getByRole('dialog').className).toContain('gift-dialog');
   });
 });

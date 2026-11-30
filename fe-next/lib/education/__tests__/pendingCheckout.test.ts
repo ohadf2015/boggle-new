@@ -159,3 +159,36 @@ describe('hasPendingCheckout', () => {
     ).toBe(false);
   });
 });
+
+describe('resumeCheckoutRequestsTrial', () => {
+  it('asks for a trial only when the pending checkout was a trial and the teacher is still eligible', async () => {
+    const { resumeCheckoutRequestsTrial } = await import('../pendingCheckout');
+    expect(resumeCheckoutRequestsTrial({ mode: 'trial', trialUsed: false, accessTrialEnded: false })).toBe(true);
+    expect(resumeCheckoutRequestsTrial({ mode: 'trial', trialUsed: true, accessTrialEnded: false })).toBe(false);
+    expect(resumeCheckoutRequestsTrial({ mode: 'trial', trialUsed: false, accessTrialEnded: true })).toBe(false);
+    expect(resumeCheckoutRequestsTrial({ mode: 'paid', trialUsed: false, accessTrialEnded: false })).toBe(false);
+    expect(resumeCheckoutRequestsTrial({ mode: null, trialUsed: false, accessTrialEnded: false })).toBe(false);
+  });
+});
+
+describe('isUnpaidCheckoutReturn', () => {
+  it('is true only inside 30 minutes with no success param and no completion', async () => {
+    const { isUnpaidCheckoutReturn, UNPAID_RETURN_WINDOW_MS } = await import('../pendingCheckout');
+    const recent = new Date(NOW - 10_000).toISOString();
+    expect(isUnpaidCheckoutReturn({ startedAt: recent, nowMs: NOW, checkoutSuccess: false, completed: false })).toBe(true);
+    expect(isUnpaidCheckoutReturn({ startedAt: recent, nowMs: NOW, checkoutSuccess: true, completed: false })).toBe(false);
+    expect(isUnpaidCheckoutReturn({ startedAt: recent, nowMs: NOW, checkoutSuccess: false, completed: true })).toBe(false);
+    const stale = new Date(NOW - UNPAID_RETURN_WINDOW_MS - 1000).toISOString();
+    expect(isUnpaidCheckoutReturn({ startedAt: stale, nowMs: NOW, checkoutSuccess: false, completed: false })).toBe(false);
+    expect(isUnpaidCheckoutReturn({ startedAt: null, nowMs: NOW, checkoutSuccess: false, completed: false })).toBe(false);
+  });
+});
+
+describe('largestRosterCount', () => {
+  it('uses the largest class and treats a missing list as zero', async () => {
+    const { largestRosterCount } = await import('../pendingCheckout');
+    expect(largestRosterCount([{ member_count: 4 }, { member_count: 26 }])).toBe(26);
+    expect(largestRosterCount(undefined)).toBe(0);
+    expect(largestRosterCount([])).toBe(0);
+  });
+});

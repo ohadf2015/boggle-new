@@ -22,6 +22,7 @@ import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { captureTeacherOnboardingViewedOnce, teacherFunnelPlan } from '@/lib/education/teacherOnboardingFunnel';
 import { captureTeacherActivationOnboardingOnce } from '@/lib/education/teacherActivationFunnel';
+import { largestRosterCount } from '@/lib/education/pendingCheckout';
 
 const IMPRESSION_SOURCE: Partial<Record<TeacherBillingBanner, string>> = {
   paymentFailed: 'dashboard_payment_failed',
@@ -41,7 +42,7 @@ const IMPRESSION_SOURCE: Partial<Record<TeacherBillingBanner, string>> = {
 function TeacherDashboardInner() {
   const { language } = useLanguage();
   const { user } = useAuth();
-  const { hasPro, loading: proLoading, status } = useTeacherPro();
+  const { hasPro, loading: proLoading, status, pendingCheckoutMode, trialUsed, accessTrialEnded, pendingCheckoutStartedAt, checkoutAbandonReason } = useTeacherPro();
   const b = useTeacherBanner();
   const classroomsState = useClassrooms();
   const banner = b.selection.kind === 'show' ? b.selection.banner : null;
@@ -61,18 +62,36 @@ function TeacherDashboardInner() {
   return (
     <TeacherDashboard
       alert={banner === 'paymentFailed' ? <PaymentFailedBanner portalUrl={b.portalUrl} stillPro={b.hasPro} /> : banner === 'winback' ? <TeacherWinbackBanner approved={b.approved} hasClass={classroomsState.isLoading === true || (classroomsState.classrooms?.length ?? 0) > 0} onDismiss={b.dismissWinback} /> : undefined}
-      banner={banner ? accountBanner(banner, b) : undefined}
+      banner={banner ? accountBanner(banner, b, {
+        studentCount: largestRosterCount(classroomsState.classrooms),
+        mode: pendingCheckoutMode,
+        trialUsed,
+        accessTrialEnded,
+        startedAt: pendingCheckoutStartedAt,
+        abandonReason: checkoutAbandonReason,
+      }) : undefined}
     />
   );
 }
 
-function accountBanner(banner: TeacherBillingBanner, b: ReturnType<typeof useTeacherBanner>): ReactNode {
+function accountBanner(
+  banner: TeacherBillingBanner,
+  b: ReturnType<typeof useTeacherBanner>,
+  pending: {
+    studentCount?: number;
+    mode?: 'trial' | 'paid' | null;
+    trialUsed?: boolean;
+    accessTrialEnded?: boolean;
+    startedAt?: string | null;
+    abandonReason?: string | null;
+  } = {},
+): ReactNode {
   switch (banner) {
     case 'paymentFailed':
     case 'winback':
       return undefined;
     case 'pendingCheckout':
-      return <PendingCheckoutBanner />;
+      return <PendingCheckoutBanner {...pending} />;
     case 'trialEnding':
     case 'trialExpired':
     case 'trialReminder':

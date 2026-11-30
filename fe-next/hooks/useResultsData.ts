@@ -178,7 +178,8 @@ export function useResultsData({
     // Enrich each player with wordsFoundCount if missing
     const enriched = finalScores.map(p => {
       if (p.wordsFoundCount != null) return p;
-      const validWords = p.allWords?.filter(w => w.validated && !w.isDuplicate) ?? [];
+      // Shared-board modes flag words two players found as duplicates yet still score them.
+      const validWords = p.allWords?.filter(w => w.validated && (w.score > 0 || !w.isDuplicate)) ?? [];
       return { ...p, wordsFoundCount: validWords.length };
     });
     const sorted = [...enriched].sort((a, b) => b.score - a.score);

@@ -356,6 +356,11 @@ export type GrowthEvent =
   // Fires on ?checkout=success regardless of entitlement, unlike
   // edu_pro_checkout_success_seen which waits for hasPro.
   | 'edu_pro_checkout_return_landed'
+  // Pending-checkout resume + Polar back-button bounce. Server twins are
+  // subscription_events rows of the same name. NOT in CANONICAL_DUAL_EMIT:
+  // /api/subscription/checkout-signal captures the bare name.
+  | 'pending_checkout_clicked'
+  | 'checkout_returned_unpaid'
   // School pricing unify (2026-10-06): explicit GTM event names for Teacher Pro
   // CTAs + school quote. education_upsell_impression stays the impression twin.
   | 'teacher_pro_upgrade_click'
@@ -433,6 +438,7 @@ export type GrowthEvent =
   | 'streak_freeze_sheet_opened'
   | 'streak_freeze_bought'
   | 'streak_freeze_saved'
+  | 'streak_day_moment_shown'
   // Avatar part out of a reward chest (components/avatar/chest).
   | 'avatar_chest_part_shown'
   | 'chest_cosmetic_shown'

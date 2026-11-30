@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DAY2_CHECKOUT_SOURCE,
   DAY2_MAX_HOURS,
   DAY2_MIN_HOURS,
+  day2CheckoutOffer,
   day2ReportUrl,
   day2UpgradeUrl,
+  eventMarksPolarTrial,
   isTrialConvertedEvent,
   planDay2ValueEmails,
   type Day2Classroom,
@@ -58,8 +61,10 @@ describe('planDay2ValueEmails', () => {
     })]);
     expect(skipped.tooSoon).toBe(0);
     expect(day2ReportUrl('en')).toContain('/en/teacher/reports');
+    expect(due[0].offer).toBe('trial');
     expect(day2UpgradeUrl('en')).toContain('/en/teacher/upgrade');
     expect(day2UpgradeUrl('en')).toContain('utm_campaign=day2_value');
+    expect(day2UpgradeUrl('en')).toContain(`source=${DAY2_CHECKOUT_SOURCE}`);
   });
 
   it('uses the first classroom, not a later one, for the clock', () => {
@@ -101,6 +106,33 @@ describe('planDay2ValueEmails', () => {
       classrooms: [room(), room({ id: 'c2', teacherId: 'u2', createdAt: hoursAgo(60) })],
     });
     expect(due).toHaveLength(1);
+  });
+
+  it('offers the paid upgrade after a used Polar trial, and no checkout CTA for a live access trial or past-due billing', () => {
+    expect(plan({ trialUsedUserIds: new Set(['u1']) }).due[0].offer).toBe('upgrade');
+    expect(plan({ liveAccessTrialUserIds: new Set(['u1']) }).due[0].offer).toBe('none');
+    expect(plan({ pastDueUserIds: new Set(['u1']) }).due[0].offer).toBe('none');
+    expect(plan({ liveAccessTrialUserIds: new Set(['u1']), trialUsedUserIds: new Set(['u1']) }).due[0].offer).toBe('none');
+    expect(plan().due[0].offer).toBe('trial');
+  });
+});
+
+describe('day2CheckoutOffer', () => {
+  it('never offers a CTA to Pro, a live trial, or past-due billing', () => {
+    expect(day2CheckoutOffer({})).toBe('trial');
+    expect(day2CheckoutOffer({ trialUsed: true })).toBe('upgrade');
+    expect(day2CheckoutOffer({ isPro: true })).toBe('none');
+    expect(day2CheckoutOffer({ isLiveAccessTrial: true, trialUsed: false })).toBe('none');
+    expect(day2CheckoutOffer({ isPastDue: true, trialUsed: true })).toBe('none');
+  });
+});
+
+describe('eventMarksPolarTrial', () => {
+  it('reads the stored Polar trial marker and does not invent one', () => {
+    expect(eventMarksPolarTrial({ trial: true })).toBe(true);
+    expect(eventMarksPolarTrial({ trial: false })).toBe(false);
+    expect(eventMarksPolarTrial({})).toBe(false);
+    expect(eventMarksPolarTrial(null)).toBe(false);
   });
 });
 

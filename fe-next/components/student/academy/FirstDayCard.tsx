@@ -56,7 +56,7 @@ export function FirstDayCard({ goals, hasClass, chestArt = true }: Props) {
           ))}
         </ul>
       </div>
-      <p className="font-neo-body text-xs font-bold uppercase tracking-wide text-edu-yellow-ink [@media(max-height:900px)]:sr-only">
+      <p className="font-neo-body text-xs font-bold uppercase tracking-wide text-edu-yellow-ink max-sm:sr-only [@media(max-height:900px)]:sr-only">
         {hasClass
           ? t('student.firstDay.classStreakHint', "Today's class game starts your class streak")
           : t('student.firstDay.chestHint', 'Win chests in class games')}

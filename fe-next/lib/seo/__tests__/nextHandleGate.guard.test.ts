@@ -197,3 +197,21 @@ describe('first-party analytics proxy', () => {
     }
   });
 });
+
+describe('agent surfaces (AgentReady)', () => {
+  it('passes /mcp and its server card so the next.config rewrite to /api/mcp runs', () => {
+    for (const p of ['/mcp', '/mcp/', '/mcp/server-card']) {
+      expect(decideNextHandle(p)).toEqual({ action: 'pass' });
+    }
+  });
+
+  it('passes the .well-known discovery files', () => {
+    for (const p of ['/.well-known/ai-catalog.json', '/.well-known/mcp/server-card.json', '/.well-known/mcp.json']) {
+      expect(decideNextHandle(p)).toEqual({ action: 'pass' });
+    }
+  });
+
+  it('still drops look-alike root segments', () => {
+    expect(decideNextHandle('/mcpx').action).toBe('drop');
+  });
+});

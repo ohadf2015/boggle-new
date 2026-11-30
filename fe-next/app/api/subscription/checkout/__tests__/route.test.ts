@@ -435,7 +435,7 @@ describe('POST /api/subscription/checkout', () => {
       headers: { 'Content-Type': 'application/json' },
     }))
     expect(res.status).toBe(200)
-    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
 
     createCheckout.mockClear()
     await POST(new Request('http://localhost/api/subscription/checkout', {

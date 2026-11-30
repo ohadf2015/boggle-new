@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { pickHubLayout, pickMapArt, showMascot } from '../hubLayout';
+import { pickHubLayout, pickMapArt, showMascot, showWaitingChip } from '../hubLayout';
 
 /**
  * The hub's layout is picked from aspect AND height, never width alone:
@@ -86,5 +86,24 @@ describe('showMascot', () => {
 
   it('never shows her on a phone on its side: one short row has no room for a bubble', () => {
     expect(showMascot('rail', 390)).toBe(false);
+  });
+});
+
+describe('showWaitingChip', () => {
+  const base = { ready: true, hasClass: true, live: false, kind: 'lesson' as const, mascotShown: false };
+
+  it('tells a class student their teacher has not started when Lexi is not on screen', () => {
+    expect(showWaitingChip(base)).toBe(true);
+  });
+
+  it('stays out of the way when Lexi and her bubble already fill that row', () => {
+    expect(showWaitingChip({ ...base, mascotShown: true })).toBe(false);
+  });
+
+  it('stays out when the hero button itself says waiting, or a game is live, or there is no class', () => {
+    expect(showWaitingChip({ ...base, kind: 'waiting' })).toBe(false);
+    expect(showWaitingChip({ ...base, live: true })).toBe(false);
+    expect(showWaitingChip({ ...base, hasClass: false })).toBe(false);
+    expect(showWaitingChip({ ...base, ready: false })).toBe(false);
   });
 });

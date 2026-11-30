@@ -4661,7 +4661,7 @@ const es = {
     "delete": "Eliminar",
     "gold": "Oro",
     "aria": {
-      "levelProgress": "Progreso del nivel: {percent}%",
+      "levelProgress": "Progreso del nivel",
       "overallProgress": "Progreso total: {percent}%",
       "navigation": "Navegación"
     },
@@ -15822,6 +15822,17 @@ const es = {
       "pendingCheckoutTitle": "Completa tu configuración de Teacher Pro",
       "pendingCheckoutBody": "Iniciaste un pago de Teacher Pro que no se completó. Continúa donde lo dejaste para desbloquear aulas ilimitadas e informes imprimibles.",
       "pendingCheckoutCta": "Reanudar pago",
+      "pendingCheckoutTrialTitle": "Termina de empezar tu prueba gratis de 14 días",
+      "pendingCheckoutTrialBody": "$0 hoy, hace falta una tarjeta, cancela cuando quieras y te escribimos el día antes del cargo.",
+      "pendingCheckoutTrialCta": "Seguir con la prueba gratis",
+      "pendingCheckoutClassLine": "Tu clase tiene {count} estudiantes. Gratis cubre {limit}.",
+      "checkoutAbandonPrompt": "¿Qué te detuvo?",
+      "checkoutAbandonCard": "Necesitaba una tarjeta",
+      "checkoutAbandonPrice": "El precio",
+      "checkoutAbandonSchool": "Lo paga mi escuela",
+      "checkoutAbandonPro": "Quería ver qué añade Pro",
+      "checkoutAbandonLooking": "Solo estaba mirando",
+      "checkoutAbandonThanks": "Gracias — eso ayuda.",
       "paymentFailedTitle": "No se pudo cobrar tu Teacher Pro",
       "paymentFailedBody": "Tu tarjeta fue rechazada y la última renovación de Teacher Pro está pendiente. Pro sigue activo unos días más. Actualiza tu tarjeta para conservar clases e informes ilimitados.",
       "paymentFailedBodyPaused": "Tu tarjeta fue rechazada, así que Teacher Pro está en pausa. Actualiza tu tarjeta y las clases e informes ilimitados vuelven al instante.",
@@ -15947,6 +15958,9 @@ const es = {
         "hint": "Cada estudiante tiene un rival de nivel parecido durante la ronda."
       },
       "studentCap": "{{count}} / {{limit}} alumnos",
+      "studentCapHeadsUpFull": "Lista completa. Los alumnos nuevos aún pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
+      "studentCapHeadsUpOver": "{{over}} se unieron por encima del límite gratuito durante partidas en vivo. Los alumnos nuevos solo pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
+      "studentCapHeadsUpCeiling": "Los alumnos nuevos no podrán unirse hasta que quites a los que ya no están o te pases a Pro.",
       "studentCountPro": "{{count}} alumnos",
       "cardSeeAllStudents": "Ver los {{count}} alumnos",
       "cardRosterTitle": "Alumnos de {{name}}",
@@ -19248,6 +19262,11 @@ const es = {
     "badge": "Racha de {count} días",
     "freezeReady": "Congelación de racha lista: un día perdido no romperá tu racha",
     "freezeUsed": "¡La congelación salvó tu racha!",
+    "dayMoment": {
+      "started": "¡Empezaste una racha!",
+      "extended": "¡Racha de {days} días!",
+      "tomorrow": "Juega mañana para llegar a {days}"
+    },
     "streak_freeze_toast_message": "Congelación de racha usada: {day} a salvo · quedan {remaining}",
     "flame": {
       "dayStreak": "días de racha",
