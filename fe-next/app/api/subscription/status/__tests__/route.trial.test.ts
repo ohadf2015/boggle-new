@@ -114,6 +114,28 @@ describe('GET /api/subscription/status Polar trial', () => {
     });
     const body = await (await GET(req())).json();
     expect(body.pending_checkout).toBe(true);
+    expect(body.pending_checkout_mode).toBe('paid');
+    expect(typeof body.pending_checkout_started_at).toBe('string');
+    expect(body.checkout_abandon_reason).toBeNull();
+  });
+
+  it('exposes pending_checkout_mode=trial for an abandoned trial checkout', async () => {
+    const startedAt = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    eventRows = [
+      {
+        event_type: 'checkout_started',
+        created_at: startedAt,
+        payload: { mode: 'trial', locale: 'en' },
+      },
+    ];
+    checkTeacherSubscription.mockResolvedValue({
+      has_pro: false, tier: 'free', status: 'active', source: 'polar', grant_expired: false,
+      current_period_end: null, cancel_at_period_end: false,
+    });
+    const body = await (await GET(req())).json();
+    expect(body.pending_checkout).toBe(true);
+    expect(body.pending_checkout_mode).toBe('trial');
+    expect(body.pending_checkout_started_at).toBe(startedAt);
   });
 
   it('excludes test accounts and defaults pending_checkout=false on lookup failure or when has_pro=true', async () => {

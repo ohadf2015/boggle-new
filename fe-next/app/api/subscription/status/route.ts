@@ -6,7 +6,8 @@ import { getPolarClient } from '@/lib/polar';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { accessTrialExpiryAny, teacherRanClassGame } from '@/lib/education/accessTrialServer';
 import { isWaitingForFirstClassGame } from '@/lib/education/classGameHistory';
-import { hasPendingCheckout, type PendingCheckoutEventRow } from '@/lib/education/pendingCheckout';
+import { latestPendingCheckout, type PendingCheckoutEventRow } from '@/lib/education/pendingCheckout';
+import { latestAbandonReason } from '@/lib/education/checkoutBounce';
 import { withTimeout } from '@/lib/server/routeTimeout';
 import logger from '@/utils/logger';
 import { isNativeAppUserAgent } from '@/lib/native/nativeHandoff';
@@ -50,11 +51,18 @@ async function profileIsTestAccount(userId: string): Promise<boolean> {
   }
 }
 
-async function resolvePendingCheckout(userId: string): Promise<boolean> {
+const NO_PENDING = {
+  pending: false,
+  mode: null as 'trial' | 'paid' | null,
+  startedAt: null as string | null,
+  abandonReason: null as string | null,
+};
+
+async function resolvePendingCheckout(userId: string): Promise<typeof NO_PENDING> {
   try {
     const admin = createAdminClient();
-    if (!admin) return false;
-    if (await profileIsTestAccount(userId)) return false;
+    if (!admin) return NO_PENDING;
+    if (await profileIsTestAccount(userId)) return NO_PENDING;
     const { data, error } = await withTimeout(
       Promise.resolve(
         admin
@@ -64,14 +72,19 @@ async function resolvePendingCheckout(userId: string): Promise<boolean> {
       ),
       PENDING_CHECKOUT_LOOKUP_TIMEOUT_MS,
     );
-    if (error || !Array.isArray(data)) return false;
-    return hasPendingCheckout({
-      events: data as PendingCheckoutEventRow[],
-      hasPro: false,
-    });
+    if (error || !Array.isArray(data)) return NO_PENDING;
+    const events = data as PendingCheckoutEventRow[];
+    const latest = latestPendingCheckout({ events, hasPro: false });
+    if (!latest) return NO_PENDING;
+    return {
+      pending: true,
+      mode: latest.mode,
+      startedAt: latest.startedAt,
+      abandonReason: latestAbandonReason(events, latest.startedMs),
+    };
   } catch (err) {
     logger.warn('Pending checkout lookup failed:', err);
-    return false;
+    return NO_PENDING;
   }
 }
 
@@ -106,6 +119,8 @@ async function hasPolarTrialEvent(userId: string): Promise<boolean> {
  * - 200: { has_pro, tier, status, source, grant_expired, portal_url, current_period_end,
  *          cancel_at_period_end, trial_expires, trial_used, access_trial_expires, access_trial_ended,
  *          access_trial_waiting (never ran a class game: the 14 days start at the first one),
+ *          pending_checkout, pending_checkout_mode ('trial'|'paid'|null),
+ *          pending_checkout_started_at, checkout_abandon_reason,
  *          grant: { id, expires_at, days, note, welcomed } | null }
  *   trial_expires is the ISO trial end while status is trialing, else null.
  *   trial_used is true once a Polar trial has started (no second free trial).
@@ -177,7 +192,7 @@ export async function GET(request: NextRequest) {
       accessTrialEnd !== null && !onPolarTrial
         ? isWaitingForFirstClassGame({ hasAccessWindow: true, ranClassGame: await teacherRanClassGame(user.id), onCardTrial: onPolarTrial })
         : false;
-    const pendingCheckout = subscription.has_pro ? false : await resolvePendingCheckout(user.id);
+    const pending = subscription.has_pro ? NO_PENDING : await resolvePendingCheckout(user.id);
 
     return NextResponse.json({
       has_pro: subscription.has_pro,
@@ -194,7 +209,10 @@ export async function GET(request: NextRequest) {
       access_trial_expires: accessTrialExpires,
       access_trial_ended: accessTrialEnded,
       access_trial_waiting: accessTrialWaiting,
-      pending_checkout: pendingCheckout,
+      pending_checkout: pending.pending,
+      pending_checkout_mode: pending.mode,
+      pending_checkout_started_at: pending.startedAt,
+      checkout_abandon_reason: pending.abandonReason,
       grant,
     });
   } catch (err) {
