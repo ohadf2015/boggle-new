@@ -281,6 +281,12 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
     setPhase('loading');
     const hold = strikeHoldMs(prefersReducedMotion());
     const started = Date.now();
+    /* Bail-point instrumentation: ~half of mode_selected never reach
+       round_completed, with nothing in between. These events split that gap
+       into fetch start / success / failure / round actually on screen, so the
+       drop-off gets a named step instead of a shrug. */
+    posthog.capture('quick_play_board_fetch_started', { mode, roundIndex });
+    let fetchFailure: { reason: 'http' | 'invalid_payload'; status?: number } | null = null;
     try {
       const res = await fetch('/api/quick-play/round', {
         method: 'POST',
@@ -292,20 +298,39 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
       });
       if (!res.ok) {
         setRateLimited(res.status === 429);
+        fetchFailure = { reason: 'http', status: res.status };
         throw new Error(`round fetch ${res.status}`);
       }
       const round = (await res.json()) as QuickRoundConfig;
       if (!Array.isArray(round?.grid) || !round.language || !(round.durationSec > 0)) {
+        fetchFailure = { reason: 'invalid_payload' };
         throw new Error('round response missing grid, language or duration');
       }
+      posthog.capture('quick_play_board_fetch_succeeded', {
+        mode,
+        roundIndex,
+        durationMs: Date.now() - started,
+      });
       if (variant === 'coach') round.coach = true;
       const elapsed = Date.now() - started;
       if (elapsed < hold) await sleep(hold - elapsed);
       setConfig(round);
       setPhase('playing');
+      posthog.capture('quick_play_round_started', {
+        mode: round.mode ?? mode,
+        roundIndex,
+        durationSec: round.durationSec,
+        ...(variant ? { variant } : {}),
+      });
     } catch {
       // Silent no-op on error is forbidden — surface it (a dead-looking wheel
       // tap is indistinguishable from a bug).
+      posthog.capture('quick_play_board_fetch_failed', {
+        mode,
+        roundIndex,
+        reason: fetchFailure?.reason ?? 'network',
+        ...(fetchFailure?.status !== undefined ? { status: fetchFailure.status } : {}),
+      });
       setPhase('error');
     } finally {
       loadingRef.current = false;

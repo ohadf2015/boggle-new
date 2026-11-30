@@ -160,6 +160,44 @@ describe('QuickPlayHub', () => {
     await waitFor(() => expect(screen.getByTestId('quick-load-error')).toHaveTextContent('quickPlay.solo.loadRateLimited'));
   });
 
+  it('instruments the bail points between mode tap and round end', async () => {
+    render(<QuickPlayHub />);
+    await waitFor(() => screen.getByTestId('mock-finish'));
+    const capture = vi.mocked(posthog.capture);
+    const names = capture.mock.calls.map((c) => c[0]);
+    expect(names).toContain('quick_play_board_fetch_started');
+    expect(names).toContain('quick_play_board_fetch_succeeded');
+    expect(names).toContain('quick_play_round_started');
+    expect(names).not.toContain('quick_play_board_fetch_failed');
+    // Started must precede succeeded, succeeded must precede round start.
+    expect(names.indexOf('quick_play_board_fetch_started'))
+      .toBeLessThan(names.indexOf('quick_play_board_fetch_succeeded'));
+    expect(names.indexOf('quick_play_board_fetch_succeeded'))
+      .toBeLessThan(names.indexOf('quick_play_round_started'));
+    expect(capture).toHaveBeenCalledWith(
+      'quick_play_round_started',
+      expect.objectContaining({ mode: 'blast', roundIndex: 1 })
+    );
+  });
+
+  it('a failed round fetch reports quick_play_board_fetch_failed with the reason', async () => {
+    fetchMock.mockImplementation((url: string) =>
+      String(url).includes('/round')
+        ? Promise.resolve({ ok: false, status: 500, json: async () => ({}) })
+        : Promise.resolve({ ok: true, json: async () => ({}) })
+    );
+    render(<QuickPlayHub startMode="blast" />);
+    await waitFor(() => expect(screen.getByTestId('quick-load-error')).toBeTruthy());
+    const capture = vi.mocked(posthog.capture);
+    expect(capture).toHaveBeenCalledWith(
+      'quick_play_board_fetch_failed',
+      expect.objectContaining({ mode: 'blast', reason: 'http', status: 500 })
+    );
+    const names = capture.mock.calls.map((c) => c[0]);
+    expect(names).not.toContain('quick_play_board_fetch_succeeded');
+    expect(names).not.toContain('quick_play_round_started');
+  });
+
   it('round completion shows results, and Next round starts another round instead of a picker', async () => {
     render(<QuickPlayHub />);
     await waitFor(() => screen.getByTestId('mock-finish'));
