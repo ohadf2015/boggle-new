@@ -23,13 +23,13 @@ describe('Lexi on the map has no background box', () => {
     const mood = academyMascotMood({ kind, streakAtRisk: false, streak: 0, reviewCount: 3 });
     render(<AcademyMascot mood={mood} reducedMotion />);
     const art = screen.getByTestId('academy-mascot-art');
-    expect(art.getAttribute('src')).toMatch(/-clear\.webp$/);
+    expect(art.getAttribute('src')).toMatch(/-calm\.webp$/);
     expect(art.closest('[data-mascot-bg]')).toBeNull();
   });
 
   it('the streak-risk mood is cut out too', () => {
     const mood = academyMascotMood({ kind: 'next', streakAtRisk: true, streak: 4, reviewCount: 0 });
     render(<AcademyMascot mood={mood} reducedMotion />);
-    expect(screen.getByTestId('academy-mascot-art').getAttribute('src')).toMatch(/-clear\.webp$/);
+    expect(screen.getByTestId('academy-mascot-art').getAttribute('src')).toMatch(/-calm\.webp$/);
   });
 });

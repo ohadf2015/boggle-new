@@ -51,6 +51,7 @@ describe('academyMascotMood', () => {
   });
 
   it('waves while an empty class waits for the teacher, and does not pitch solo', () => {
-    expect(mood('waiting')).toMatchObject({ variant: 'waving', lineKey: 'academy.student.arenaWaiting' });
+    // The hero button already says this; a second bubble repeating it is clutter.
+    expect(mood('waiting')).toMatchObject({ variant: 'waving', lineKey: null });
   });
 });

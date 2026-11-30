@@ -14,7 +14,7 @@ import { buildAcademyIslands, pickNextAction, type AcademyIsland } from './acade
 import type { AcademyData } from './useAcademyData';
 import { AcademyHud } from './AcademyHud';
 import { AcademyMap, useRegionSize } from './AcademyMap';
-import { pickMapArt, showMascot, useHubLayout } from './hubLayout';
+import { pickMapArt, showMascot, showWaitingChip, useHubLayout } from './hubLayout';
 import { useChromeInsets } from './useChromeInsets';
 import { AcademyCta, ctaTone, useCtaOverline } from './AcademyCta';
 import { academyMascotMood } from './academyMascotMood';
@@ -116,6 +116,7 @@ export function AcademyHubView(props: AcademyHubViewProps) {
   const insets = useChromeInsets(hubRef, topRef, bottomRef, [hub.chrome, hub.scale, hub.sideCard, ready]);
   const hubSize = useRegionSize(hubRef);
   const layout = pickMapArt(hub.art, hubSize, insets);
+  const mascotShown = showMascot(hub.chrome, hubSize.height);
 
   // After the class read answers: a loading hub has no id yet even for a student with a class.
   useEffect(() => {
@@ -383,11 +384,11 @@ export function AcademyHubView(props: AcademyHubViewProps) {
           )}
           {wide && !hub.sideCard && <div className="shrink-0 pb-3">{chest}</div>}
           <div className={cn('pointer-events-none flex flex-col gap-1 [&>:last-child]:pointer-events-auto', wide && 'w-full', wide && !hub.sideCard && 'min-w-0 max-w-[40rem] flex-1', rail && 'min-w-0 flex-1')}>
-            {!noClass && showMascot(hub.chrome, hubSize.height) && (ready
+            {!noClass && mascotShown && (ready
               ? <AcademyMascot mood={mascotMood} reducedMotion={reducedMotion} />
               : <div aria-hidden="true" data-testid="academy-mascot-slot" className="h-16" />)}
             {ready && isLive && props.autoJoinPending && props.onStayHere && <ClassroomAutoJoinNotice onStay={props.onStayHere} />}
-            {ready && classroomId && !isLive && action.kind !== 'waiting' && (
+            {showWaitingChip({ ready, hasClass: !!classroomId, live: isLive, kind: action.kind, mascotShown: mascotShown && !noClass }) && (
               <p role="status" data-testid="academy-waiting-for-teacher" className="edu-card pointer-events-auto px-3 py-1.5 text-center font-neo-display text-sm font-black uppercase leading-tight shadow-edu-lip-sm [overflow-wrap:anywhere]">
                 {t('academy.student.waitingForTeacher', 'Waiting for your teacher')}
               </p>

@@ -10,7 +10,8 @@ export interface AcademyMascotInput {
 
 export interface AcademyMascotMood {
   variant: MascotVariant;
-  lineKey: string;
+  /** Null: the hero button already says it, so Lexi shows up without a bubble. */
+  lineKey: string | null;
   params?: Record<string, number>;
 }
 
@@ -35,7 +36,7 @@ export function academyMascotMood({ kind, streakAtRisk, streak, reviewCount }: A
     case 'solo':
       return { variant: 'gaming', lineKey: 'academy.student.mascotSolo' };
     case 'waiting':
-      return { variant: 'waving', lineKey: 'academy.student.arenaWaiting' };
+      return { variant: 'waving', lineKey: null };
     default:
       return { variant: 'happy', lineKey: 'academy.student.mascotNext' };
   }

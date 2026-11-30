@@ -13,6 +13,8 @@ interface UseCountUpOptions {
    * re-render storm (many gauges + stats animate at once on mount).
    */
   immediate?: boolean;
+  /** Where the first count starts. Default 0; pass the target to render the real value on mount and animate only later changes. */
+  initial?: number;
 }
 
 // Ease-out cubic for satisfying deceleration (fast start, slow finish)
@@ -24,8 +26,9 @@ export function useCountUp({
   startDelay = 0,
   easing = easeOutCubic,
   immediate = false,
+  initial = 0,
 }: UseCountUpOptions): number {
-  const [value, setValue] = useState(immediate ? target : 0);
+  const [value, setValue] = useState(immediate ? target : initial);
   const frameRef = useRef<number>(undefined);
   const shownRef = useRef(value);
 

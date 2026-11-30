@@ -21,13 +21,13 @@ import type { AcademyMascotMood } from './academyMascotMood';
  * uses these instead. Regenerate with scripts/mascot_clear_background.py.
  */
 const CLEAR_ART: Partial<Record<MascotVariant, string>> = {
-  happy: '/mascot/winner-clear.webp',
-  celebration: '/mascot/celebration-clear.webp',
-  scared: '/mascot/scared-clear.webp',
-  knight: '/mascot/knight-clear.webp',
-  encouraging: '/mascot/encouraging-clear.webp',
-  waving: '/mascot/waving-clear.webp',
-  gaming: '/mascot/play-clear.webp',
+  happy: '/mascot/winner-calm.webp',
+  celebration: '/mascot/celebration-calm.webp',
+  scared: '/mascot/scared-calm.webp',
+  knight: '/mascot/knight-calm.webp',
+  encouraging: '/mascot/encouraging-calm.webp',
+  waving: '/mascot/waving-calm.webp',
+  gaming: '/mascot/play-calm.webp',
 };
 
 interface Props {
@@ -39,7 +39,7 @@ export function AcademyMascot({ mood, reducedMotion }: Props) {
   const { t } = useLanguage();
   const osReduced = useEduReducedMotion();
   const still = reducedMotion || !!osReduced;
-  const line = t(mood.lineKey, mood.lineKey, mood.params);
+  const line = mood.lineKey ? t(mood.lineKey, mood.lineKey, mood.params) : null;
 
   return (
     <m.div
@@ -67,6 +67,7 @@ export function AcademyMascot({ mood, reducedMotion }: Props) {
           <Mascot variant={mood.variant} size="xs" animated={!still} clipBorder="none" />
         )}
       </span>
+      {line && (
       <span className="relative mb-3 ms-1 max-w-[16rem] rounded-neo border-2 border-neo-black bg-neo-cream px-2.5 py-1 font-neo-display text-xs font-bold leading-snug text-neo-black shadow-edu-lip-sm sm:text-sm">
         <span
           aria-hidden="true"
@@ -76,6 +77,7 @@ export function AcademyMascot({ mood, reducedMotion }: Props) {
           {line}
         </span>
       </span>
+      )}
     </m.div>
   );
 }
