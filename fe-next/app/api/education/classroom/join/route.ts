@@ -198,6 +198,10 @@ export async function POST(request: NextRequest) {
     }
 
     const fullClass = () => NextResponse.json({ error: 'STUDENT_LIMIT_REACHED' }, { status: 403 });
+    // A class that is playing right now never turns a student in the room away over the
+    // free roster cap; see lib/education/liveLessonSeats.ts. A locked lobby still counts:
+    // the student is enrolled and then told the room is locked.
+    const liveLesson = Boolean(ownLiveGameCode);
 
     if (!userId) {
       // The browser already minted this guest and sent that session. Minting
@@ -207,8 +211,8 @@ export async function POST(request: NextRequest) {
         logger.error('classroom join: presented session did not verify; not minting a second identity');
         return NextResponse.json({ error: 'Not authenticated', code: 'SESSION_MISMATCH' }, { status: 401 });
       }
-      const seat = await canAddStudent(classroom.id);
-      if (!seat.allowed) return fullClass();
+      const seat = await canAddStudent(classroom.id, { liveLesson });
+      if (seatRefused(seat)) return fullClass();
       const { data: authData, error: authError } = await supabase.auth.signInAnonymously({
         options: { data: guestSignInData(guestName) },
       });
@@ -255,8 +259,8 @@ export async function POST(request: NextRequest) {
         .maybeSingle();
       if (existing) return alreadyMember();
 
-      const studentCapCheck = await canAddStudent(classroom.id);
-      if (!studentCapCheck.allowed) return fullClass();
+      const studentCapCheck = await canAddStudent(classroom.id, { liveLesson });
+      if (seatRefused(studentCapCheck)) return fullClass();
     }
 
     // Membership writes are service-role only; the database re-checks the seat cap atomically.
@@ -275,13 +279,12 @@ export async function POST(request: NextRequest) {
       if (renameError || metaError) logger.error('classroom join: name moderation rename failed:', renameError ?? metaError);
     }
     const isRehearsal = await rehearsalSeat(admin, classroom.id, rehearsal === true);
-    const { error: membershipError } = await admin
-      .from('classroom_memberships')
-      .insert({
-        classroom_id: classroom.id,
-        student_id: userId,
-        ...(isRehearsal ? { is_rehearsal: true } : {}),
-      });
+    const { error: membershipError } = await insertMembership(admin, {
+      classroomId: classroom.id,
+      studentId: userId!,
+      isRehearsal,
+      liveLesson,
+    });
 
     if (membershipError) {
       if (membershipError.code === '23505') return alreadyMember();
@@ -324,6 +327,46 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+/**
+ * Only a count at or past the limit is "full". A seat check that could not run
+ * (lookup error, no service key) used to answer allowed:false and read to the
+ * student as a full class; it now falls through to the insert, where the
+ * database trigger enforces the cap atomically either way.
+ */
+function seatRefused(seat: { allowed: boolean; currentCount: number; limit: number | null }): boolean {
+  return !seat.allowed && seat.limit !== null && seat.currentCount >= seat.limit;
+}
+
+type AdminClient = NonNullable<ReturnType<typeof createAdminClient>>;
+
+/**
+ * The plain insert first: under the cap nothing changes. When the cap trigger refuses
+ * it during a live lesson, the row goes through `join_classroom_live_overflow`, the one
+ * write the trigger lets past the free limit (up to its ceiling). If that function is
+ * not deployed yet (the migration lands with this code), the refusal stands.
+ */
+async function insertMembership(
+  admin: AdminClient,
+  args: { classroomId: string; studentId: string; isRehearsal: boolean; liveLesson: boolean },
+): Promise<{ error: { code?: string; message?: string } | null }> {
+  const { error } = await admin.from('classroom_memberships').insert({
+    classroom_id: args.classroomId,
+    student_id: args.studentId,
+    ...(args.isRehearsal ? { is_rehearsal: true } : {}),
+  });
+  if (!error || !args.liveLesson || !error.message?.includes('STUDENT_LIMIT_REACHED')) return { error };
+  const overflow = await admin.rpc('join_classroom_live_overflow', {
+    p_classroom_id: args.classroomId,
+    p_student_id: args.studentId,
+    p_is_rehearsal: args.isRehearsal,
+  });
+  if (overflow.error) {
+    logger.error('classroom join: live lesson overflow insert failed:', overflow.error);
+    return { error };
+  }
+  return { error: null };
 }
 
 /** Runs after the response is sent; outside a request scope (tests, scripts) it runs detached. Never throws. */

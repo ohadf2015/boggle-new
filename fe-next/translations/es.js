@@ -15958,6 +15958,9 @@ const es = {
         "hint": "Cada estudiante tiene un rival de nivel parecido durante la ronda."
       },
       "studentCap": "{{count}} / {{limit}} alumnos",
+      "studentCapHeadsUpFull": "Lista completa. Los alumnos nuevos aún pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
+      "studentCapHeadsUpOver": "{{over}} se unieron por encima del límite gratuito durante partidas en vivo. Los alumnos nuevos solo pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
+      "studentCapHeadsUpCeiling": "Los alumnos nuevos no podrán unirse hasta que quites a los que ya no están o te pases a Pro.",
       "studentCountPro": "{{count}} alumnos",
       "cardSeeAllStudents": "Ver los {{count}} alumnos",
       "cardRosterTitle": "Alumnos de {{name}}",

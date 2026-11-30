@@ -60,7 +60,11 @@ export async function checkGuestNameAvailable(
       // relax the check, it disables it entirely and silently.
       body: JSON.stringify({ name, joinCode }),
     });
-    if (res.status === 403) return { code: 'STUDENT_LIMIT_REACHED' };
+    if (res.status === 403) {
+      // Only the route's own full-class answer counts; any other 403 fails open like an outage.
+      const data = await res.json().catch(() => null);
+      return data?.code === 'STUDENT_LIMIT_REACHED' ? { code: 'STUDENT_LIMIT_REACHED' } : null;
+    }
     if (res.status === 423) return { code: ROOM_LOCKED };
     if (res.status !== 409 && res.status !== 422) return null;
     const data = await res.json();

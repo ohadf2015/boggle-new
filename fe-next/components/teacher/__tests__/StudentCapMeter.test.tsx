@@ -1,7 +1,8 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { StudentCapMeter, shouldShowStudentCapUpgradeCta } from '../StudentCapMeter';
+import { StudentCapMeter, shouldShowStudentCapUpgradeCta, rosterHeadsUp } from '../StudentCapMeter';
+import { LIVE_LESSON_ROSTER_CEILING } from '@/lib/education/liveLessonSeats';
 import { FREE_TIER_LIMITS } from '@/lib/education/freeTierLimits';
 import { TEACHER_PRO_MILESTONE_MIN_STUDENTS } from '@/lib/education/teacherProMilestone';
 import { trackGrowthEvent } from '@/utils/growthTracking';
@@ -122,6 +123,28 @@ describe('StudentCapMeter', () => {
     });
     render(<StudentCapMeter studentCount={FREE_TIER_LIMITS.studentsPerClass} />);
     expect(screen.queryByTestId('student-cap-upgrade-cta')).toBeNull();
+  });
+
+  it('has no roster heads-up under the cap', () => {
+    render(<StudentCapMeter studentCount={FREE_TIER_LIMITS.studentsPerClass - 1} />);
+    expect(screen.queryByTestId('student-cap-heads-up')).toBeNull();
+  });
+
+  // 2026-11-30: a full roster refused 29 students mid-lesson and the teacher had no warning.
+  it('tells the teacher a full roster still admits new students during a live game', () => {
+    render(<StudentCapMeter studentCount={FREE_TIER_LIMITS.studentsPerClass} />);
+    expect(screen.getByTestId('student-cap-heads-up')).toHaveAttribute('data-heads-up', 'full');
+  });
+
+  it('says how many joined past the free limit', () => {
+    render(<StudentCapMeter studentCount={FREE_TIER_LIMITS.studentsPerClass + 12} />);
+    const note = screen.getByTestId('student-cap-heads-up');
+    expect(note).toHaveAttribute('data-heads-up', 'over');
+    expect(note.textContent).toContain('12');
+  });
+
+  it('says new students are blocked at the live-lesson ceiling', () => {
+    expect(rosterHeadsUp(LIVE_LESSON_ROSTER_CEILING, FREE_TIER_LIMITS.studentsPerClass)).toBe('ceiling');
   });
 
   it('renders nothing for a Pro teacher: no plan talk and no second student count', () => {
