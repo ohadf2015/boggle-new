@@ -26,7 +26,7 @@ import {
   getJsonFromLocalStorage,
   saveJsonToLocalStorage,
 } from '@/utils/storageHelpers';
-import { incrementGamesCompletedCount } from '@/utils/gamesCompletedCount';
+import { incrementGamesCompletedCount, readGamesCompletedCount } from '@/utils/gamesCompletedCount';
 import { incrementGamesPlayed } from '@/utils/pushNotifications';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { grDistinctId, mirrorGrowthEvent } from '@/utils/growthRadarMirror';
@@ -35,7 +35,6 @@ import {
   setPostHogUserProps,
   setPostHogUserPropsOnce,
   setPostHogSuperProps,
-  incrementPostHogUserProp,
   trackRageQuit,
   trackSessionDepth,
 } from '@/utils/posthogEngagement';
@@ -1920,9 +1919,8 @@ export const trackGameEnd = (
   if (completed) {
     incrementGamesCompletedCount();
     incrementGamesPlayed();
-    incrementPostHogUserProp('total_games_played', 1);
-    if (wordCount > 0) incrementPostHogUserProp('total_words_found', wordCount);
     setPostHogUserProps({
+      total_games_played: readGamesCompletedCount(),
       last_played_at: new Date().toISOString(),
       last_mode: mode,
       last_score: score,
