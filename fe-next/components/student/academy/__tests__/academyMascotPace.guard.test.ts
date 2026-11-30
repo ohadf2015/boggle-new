@@ -20,8 +20,8 @@ function frameDurations(file: string): number[] {
 const CLEAR = ['winner', 'celebration', 'scared', 'knight', 'encouraging', 'waving', 'play'];
 
 describe('Lexi on the Academy map idles calmly', () => {
-  it.each(CLEAR)('%s-clear.webp matches the pace of its source art', (name) => {
-    const clear = frameDurations(`${name}-clear.webp`);
+  it.each(CLEAR)('%s-calm.webp matches the pace of its source art', (name) => {
+    const clear = frameDurations(`${name}-calm.webp`);
     const src = frameDurations(`${name}.webp`);
     const total = (d: number[]) => d.reduce((a, b) => a + b, 0);
     expect(clear.length).toBeGreaterThan(1);

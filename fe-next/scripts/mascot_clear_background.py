@@ -18,6 +18,8 @@ def clear_frame(rgba, bg, tol_in=34, tol_out=60):
     out = a.copy(); out[..., 3] = alpha
     return Image.fromarray(out.astype(np.uint8), 'RGBA')
 
+# Output goes to public/mascot/<name>-calm.webp. The /mascot/* path is cached `immutable` for a year, so a
+# re-encode must get a NEW file name (bump the suffix) or every returning device keeps the old pace.
 def run(src, dst, bg):
     im = Image.open(src)
     frames, durs = [], []

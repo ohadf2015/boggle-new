@@ -57,3 +57,10 @@ describe('<FirstDayCard> on a phone', () => {
     expect(container.querySelector('img')).toBeNull();
   });
 });
+
+describe('<FirstDayCard> hint line', () => {
+  it('is spoken but not drawn on a phone, where the goals row already says it', () => {
+    render(<FirstDayCard goals={buildFirstDayGoals({ hasClass: true, stars: 0, streak: 0 })} hasClass />);
+    expect(screen.getByText('student.firstDay.classStreakHint').className).toMatch(/max-sm:sr-only/);
+  });
+});

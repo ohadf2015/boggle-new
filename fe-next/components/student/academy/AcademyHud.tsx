@@ -12,6 +12,7 @@ import { useCompositorLoop } from '@/lib/education/motion/compositorLoop';
 import { UserX } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useEffect } from 'react';
 import { useCountUp } from '@/hooks/useCountUp';
 import { getXpProgress } from '@/backend/modules/xpManager';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
@@ -36,6 +37,18 @@ interface Props {
   size?: 'compact' | 'normal' | 'wide';
 }
 
+/**
+ * What each student's HUD last showed, for the life of the tab. Coming back to the map (from a lesson, a
+ * game, the class page) must open on the real numbers; only a change seen from there counts up.
+ */
+const lastShown = new Map<string, number>();
+
+function useHudCount(key: string, target: number, duration: number, startDelay: number, immediate: boolean): number {
+  const shown = useCountUp({ target, duration, startDelay, immediate, initial: lastShown.get(key) ?? target });
+  useEffect(() => { lastShown.set(key, shown); }, [key, shown]);
+  return shown;
+}
+
 export function AcademyHud({ userId, name, avatarConfig, totalXp, streak, streakAtRisk = false, stars, isGuest, onSignOut, reducedMotion, title, size = 'normal' }: Props) {
   const wide = size === 'wide';
   const compact = size === 'compact';
@@ -43,8 +56,8 @@ export function AcademyHud({ userId, name, avatarConfig, totalXp, streak, streak
   const osReduced = useEduReducedMotion();
   const still = reducedMotion || !!osReduced;
   const xp = getXpProgress(totalXp);
-  const shownXp = useCountUp({ target: xp.xpInCurrentLevel, duration: 1100, startDelay: 250, immediate: still });
-  const shownStars = useCountUp({ target: stars, duration: 900, startDelay: 400, immediate: still });
+  const shownXp = useHudCount(`${userId}:xp`, xp.xpInCurrentLevel, 1100, 250, still);
+  const shownStars = useHudCount(`${userId}:stars`, stars, 900, 400, still);
   const shine = useCompositorLoop<HTMLSpanElement>(still ? null : { keyframes: [{ transform: 'translateX(-100%)' }, { transform: 'translateX(400%)' }], duration: 1300, repeatDelay: 2600, delay: 1400 });
   const pct = xp.xpNeededForNextLevel > 0 ? Math.min(100, (shownXp / xp.xpNeededForNextLevel) * 100) : xp.progressPercent;
 
