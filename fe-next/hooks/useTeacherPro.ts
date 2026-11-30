@@ -48,12 +48,18 @@ export interface TeacherProState {
   portalUrl: string | null;
   /** Started Polar checkout in the last 14 days without completing it. */
   pendingCheckout: boolean;
+  /** Mode of that pending checkout. Null when there is none. */
+  pendingCheckoutMode: 'trial' | 'paid' | null;
+  /** ISO time of the latest pending checkout_started, else null. */
+  pendingCheckoutStartedAt: string | null;
+  /** One-tap reason already stored for that pending checkout, else null. */
+  checkoutAbandonReason: string | null;
   /** Re-read the entitlement (after a grant lands, after checkout returns). */
   refresh: () => Promise<void>;
 }
 
 const FREE: Omit<TeacherProState, 'loading' | 'refresh'> = {
-  hasPro: false, source: 'polar', status: 'active', periodEnd: null, trialExpires: null, cancelAtPeriodEnd: false, cancelReason: null, accessTrialExpires: null, accessTrialEnded: false, accessTrialWaiting: false, trialUsed: false, known: false, grant: null, grantExpired: false, portalUrl: null, pendingCheckout: false,
+  hasPro: false, source: 'polar', status: 'active', periodEnd: null, trialExpires: null, cancelAtPeriodEnd: false, cancelReason: null, accessTrialExpires: null, accessTrialEnded: false, accessTrialWaiting: false, trialUsed: false, known: false, grant: null, grantExpired: false, portalUrl: null, pendingCheckout: false, pendingCheckoutMode: null, pendingCheckoutStartedAt: null, checkoutAbandonReason: null,
 };
 
 // The dashboard mounts several consumers at once (plan badge, ProGate, the
@@ -103,6 +109,22 @@ function stateFrom(data: StatusBody): Omit<TeacherProState, 'loading' | 'refresh
     grantExpired: data?.grant_expired === true,
     portalUrl: typeof data?.portal_url === 'string' ? data.portal_url : null,
     pendingCheckout: data?.has_pro === true ? false : data?.pending_checkout === true,
+    pendingCheckoutMode:
+      data?.has_pro === true || data?.pending_checkout !== true
+        ? null
+        : data?.pending_checkout_mode === 'trial' || data?.pending_checkout_mode === 'paid'
+          ? data.pending_checkout_mode
+          : null,
+    pendingCheckoutStartedAt:
+      data?.has_pro === true || data?.pending_checkout !== true
+        ? null
+        : typeof data?.pending_checkout_started_at === 'string'
+          ? data.pending_checkout_started_at
+          : null,
+    checkoutAbandonReason:
+      data?.has_pro === true || typeof data?.checkout_abandon_reason !== 'string'
+        ? null
+        : data.checkout_abandon_reason,
   };
 }
 

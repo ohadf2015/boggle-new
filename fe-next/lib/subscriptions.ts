@@ -535,7 +535,7 @@ export async function logSubscriptionEvent({
   eventType: string
   subscriptionId?: string | null
   payload: Record<string, unknown>
-}): Promise<void> {
+}): Promise<boolean> {
   // Service-role for the same reason as upsertSubscription. This insert used to
   // succeed on the anon client only because the table's policy was mistakenly
   // granted to PUBLIC — the hole that also let anyone forge billing events.
@@ -550,5 +550,7 @@ export async function logSubscriptionEvent({
 
   if (error) {
     console.error('[Subscription] Failed to log event:', error)
+    return false
   }
+  return true
 }
