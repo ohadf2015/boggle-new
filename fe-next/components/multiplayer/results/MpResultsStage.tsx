@@ -255,11 +255,14 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
     const isFriend = !!rivalFriend;
     trackGrowthEvent('results_challenge_cta_tapped', { hasRival: !!rival, isFriend });
     trackGrowthEvent('mp_results_challenge_cta', { surface: 'mp_results' });
+    // `|| !rivalFriend` is the type narrowing the destination helper cannot
+    // express: in_app_friend only happens when the rival is already a friend.
+    // A missing friend still one-tap shares — never a dead tap.
     if (challengeTapDestination({
       authenticated: c.isAuthenticated,
       isGuest: c.isGuest,
       hasRivalFriend: !!rivalFriend,
-    }) === 'one_tap_share') {
+    }) === 'one_tap_share' || !rivalFriend) {
       // Room-code modal was the dead end: taps, then dismiss, zero shares.
       void brag.share('mp_results_challenge');
       return;
