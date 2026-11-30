@@ -9,6 +9,17 @@ LexiClash is a free online multiplayer word game and an alternative to Words Wit
 - [Website](https://www.lexiclash.live)
 - [Sitemap](https://www.lexiclash.live/sitemap.xml)
 
+## MCP Server / Agent API
+
+LexiClash exposes a free, read-only, rate-limited MCP server (stateless JSON-RPC 2.0 over HTTP POST, no auth):
+
+- Endpoint: https://www.lexiclash.live/api/mcp
+- Tools:
+  - `solve_board` — all dictionary words buildable from a set of letters (`letters`, optional `language`, `pattern`)
+  - `check_word` — is a word in the dictionary (`word`, optional `language`)
+  - `get_daily_puzzle` — today's shared Daily Challenge grid plus a play link (answer not revealed)
+- Languages: en, es, he, sv, ja, ru
+
 ## Game Modes
 
 ### Multiplayer
