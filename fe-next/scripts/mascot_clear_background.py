@@ -22,7 +22,7 @@ def run(src, dst, bg):
     im = Image.open(src)
     frames, durs = [], []
     for fr in ImageSequence.Iterator(im):
-        durs.append(fr.info.get('duration', 40))
+        durs.append(fr.info.get('duration') or 100)  # keep the source pace; 40ms made Lexi flicker
         frames.append(clear_frame(fr, np.array(bg, np.float32)))
     frames[0].save(dst, save_all=True, append_images=frames[1:], duration=durs, loop=0, lossless=False, quality=88, method=6, exact=True)
 
