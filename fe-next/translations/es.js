@@ -4661,7 +4661,7 @@ const es = {
     "delete": "Eliminar",
     "gold": "Oro",
     "aria": {
-      "levelProgress": "Progreso del nivel: {percent}%",
+      "levelProgress": "Progreso del nivel",
       "overallProgress": "Progreso total: {percent}%",
       "navigation": "Navegación"
     },
