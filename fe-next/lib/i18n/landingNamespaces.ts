@@ -111,6 +111,7 @@ export const LANDING_EXTRA_KEYS = [
   // Home streak flame, week strip, at-risk pill and freeze shop (components/streak).
   'dailyStreak.badge',
   'dailyStreak.flame',
+  'dailyStreak.dayMoment',
   // New-modes spotlight loot peek (components/landing/LootPeek.tsx) names real loot.
   'adventurePlay.relic',
   'wordTowerV2.chest.tier',

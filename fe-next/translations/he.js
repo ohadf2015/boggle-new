@@ -19198,6 +19198,11 @@ const he = {
     "badge": "רצף של {count} ימים",
     "freezeReady": "הקפאת רצף מוכנה: יום אחד שפוספס לא ישבור את הרצף",
     "freezeUsed": "הקפאת הרצף הצילה את הרצף!",
+    "dayMoment": {
+      "started": "הרצף התחיל!",
+      "extended": "רצף של {days} ימים!",
+      "tomorrow": "שחקו מחר כדי להגיע ל־{days}"
+    },
     "streak_freeze_toast_message": "הקפאת רצף הופעלה, {day} נשמר · נותרו {remaining}",
     "flame": {
       "dayStreak": "ימי רצף",
