@@ -81,7 +81,8 @@ describe('trackGameEnd — games_completed_count', () => {
 
   it('sends the device count as the total_games_played person property', () => {
     window.localStorage.setItem(KEY, '4');
-    trackGameEnd('adventure', 50, 6, true);
+    trackGameStart('word-tower', {});
+    trackGameEnd('word-tower', 50, 6, true);
     expect(setPostHogUserProps).toHaveBeenLastCalledWith(expect.objectContaining({ total_games_played: 5 }));
   });
 
