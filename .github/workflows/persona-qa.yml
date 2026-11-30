@@ -1,0 +1,58 @@
+name: Persona exploratory QA
+
+# Scripted smoke gates only catch regressions we already imagined. Once a week one
+# Claude Code agent plays a persona (fe-next/e2e/persona-qa/personas.md) on the live
+# site in a phone viewport and reports unscripted UX breakage with numbered screenshots.
+# Read-only on prod: the persona plays as a guest and never signs up.
+# Budget: about $0.15-$0.55 per persona per run. Confirmed findings become scripted checks.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: persona-qa
+  cancel-in-progress: false
+
+jobs:
+  explore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        persona: [first-timer, teacher, rtl-reader]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fe-next/e2e/persona-qa
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright browser
+        run: |
+          mkdir -p /tmp/pwqa && cd /tmp/pwqa && npm init -y >/dev/null
+          npm i @playwright/test --no-audit --no-fund >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Explore as persona
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PERSONA: ${{ matrix.persona }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::ANTHROPIC_API_KEY secret is missing, persona QA did not run"
+            exit 1
+          fi
+          mkdir -p /tmp/persona-out
+          npx --yes @anthropic-ai/claude-code -p \
+            "Follow fe-next/e2e/persona-qa/personas.md. Your persona is $PERSONA. Playwright is installed in /tmp/pwqa. Write the report to /tmp/persona-out/report.md and screenshots to /tmp/persona-out/." \
+            --max-turns 40 --allowedTools "Read,Write,Bash" > /tmp/persona-out/run.log 2>&1
+          RC=$?
+          echo "RC=$RC"
+          test -s /tmp/persona-out/report.md || { echo "::error::no report written"; tail -30 /tmp/persona-out/run.log; exit 1; }
+          exit $RC
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: persona-qa-${{ matrix.persona }}
+          path: /tmp/persona-out
