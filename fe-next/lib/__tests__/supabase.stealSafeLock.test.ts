@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { NavigatorLockAcquireTimeoutError } from '@supabase/supabase-js';
 import { stealSafeLock } from '../supabase';
 
 function stealDuringFn() {
@@ -15,12 +16,23 @@ describe('stealSafeLock', () => {
     await expect(stealSafeLock('lock:sb', timeout, async () => 'x')).resolves.toBe('x');
   });
 
-  it('still throws an abort that came before the work started', async () => {
+  function stealBeforeStart() {
     Object.defineProperty(navigator, 'locks', {
       value: { request: async () => { throw new DOMException('Lock was stolen by another request', 'AbortError'); } },
       configurable: true,
     });
+  }
+
+  it('reports a refresh-tick probe stolen before it started as the lock timeout the tick skips', async () => {
+    stealBeforeStart();
     const err = await stealSafeLock('lock:sb', 0, async () => 'x').catch((e) => e);
+    expect(err).toBeInstanceOf(NavigatorLockAcquireTimeoutError);
+    expect(err.isAcquireTimeout).toBe(true);
+  });
+
+  it('still throws an abort that came before the work started for a caller that waited', async () => {
+    stealBeforeStart();
+    const err = await stealSafeLock('lock:sb', -1, async () => 'x').catch((e) => e);
     expect(err.name).toBe('AbortError');
   });
 
