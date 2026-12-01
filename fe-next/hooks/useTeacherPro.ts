@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import type { SubscriptionSource } from '@/lib/education/proGrant';
+import { fetchStatus, type StatusBody } from '@/lib/education/teacherProStatusRead';
 
 export interface TeacherProGrant {
   id: string;
@@ -61,31 +62,6 @@ export interface TeacherProState {
 const FREE: Omit<TeacherProState, 'loading' | 'refresh'> = {
   hasPro: false, source: 'polar', status: 'active', periodEnd: null, trialExpires: null, cancelAtPeriodEnd: false, cancelReason: null, accessTrialExpires: null, accessTrialEnded: false, accessTrialWaiting: false, trialUsed: false, known: false, grant: null, grantExpired: false, portalUrl: null, pendingCheckout: false, pendingCheckoutMode: null, pendingCheckoutStartedAt: null, checkoutAbandonReason: null,
 };
-
-// The dashboard mounts several consumers at once (plan badge, ProGate, the
-// celebration, the banner). One in-flight request serves all of them; `refresh`
-// drops it so the next read is fresh.
-// Share the PARSED body, never the Response: a body reads once, so every consumer after the
-// first threw "body already used", fell back to FREE, and showed a paying teacher a paywall.
-type StatusBody = Record<string, unknown> & { pending_checkout?: boolean };
-type StatusRead = { kind: 'ok'; body: StatusBody } | { kind: 'signedOut' } | { kind: 'failed' };
-let inflight: Promise<StatusRead> | null = null;
-function fetchStatus(force: boolean): Promise<StatusRead> {
-  if (force || !inflight) {
-    inflight = fetch('/api/subscription/status')
-      .then(async (r): Promise<StatusRead> => {
-        if (r.ok) return { kind: 'ok', body: (await r.json()) as StatusBody };
-        return r.status === 401 || r.status === 403 ? { kind: 'signedOut' } : { kind: 'failed' };
-      })
-      .catch((): StatusRead => ({ kind: 'failed' }))
-      .finally(() => {
-      // Keep the settled promise only for the current tick so concurrent mounts
-      // share it, but a later mount re-reads.
-      setTimeout(() => { inflight = null; }, 0);
-    });
-  }
-  return inflight;
-}
 
 const RETRY_MS = 1500;
 let lastKnown: { userId: string; state: Omit<TeacherProState, 'loading' | 'refresh'> } | null = null;
