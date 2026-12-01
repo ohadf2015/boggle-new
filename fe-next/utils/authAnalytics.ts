@@ -49,7 +49,8 @@ export function identifyUserForAnalytics(args: IdentifyArgs): void {
   // Students on classroom pages are minors under school consent: id only, no name or email.
   const named = isTeacher || typeof window === 'undefined' || surfaceOf(window.location.pathname) === 'game';
 
-  safe(() =>
+  // Without consent posthog-js sends cookieless, and PostHog drops a cookieless $identify.
+  if (!posthog.has_opted_out_capturing()) safe(() =>
     (posthog.identify as PHFn)(userId, {
       ...(named ? { display_name: displayName } : {}),
       is_admin: isAdmin,
