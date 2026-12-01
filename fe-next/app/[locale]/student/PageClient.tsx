@@ -20,7 +20,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useStudentClassroom } from '@/hooks/useStudentClassroom';
 import { EducationShell } from '@/components/education/shell/EducationShell';
-import { PageLoader } from '@/components/ui/PageLoader';
+import { StudentRouteLoader } from '@/components/student/StudentRouteLoader';
 import { AcademyHub } from '@/components/student/academy/AcademyHub';
 import { resolveStudentDisplayName } from '@/lib/education/studentDisplayName';
 import { isTeacherProfile } from '@/lib/education/teacherRole';
@@ -96,9 +96,7 @@ export default function StudentPageClient() {
     return () => clearTimeout(timer);
   }, [loading, user, profile]);
 
-  // Every branch goes through the shell — the stalled and loading states are
-  // the ones a student is most likely to see first, and a page that scrolls
-  // for a second and then stops is a jolt on a phone.
+  // The stalled card goes through the shell so the page never scrolls for a second and then stops.
   if (profileStalled && isChecking) {
     return (
       <EducationShell contentClassName="flex items-center justify-center px-4">
@@ -121,13 +119,9 @@ export default function StudentPageClient() {
     );
   }
 
-  if (isChecking || loading) {
-    return (
-      <EducationShell contentClassName="flex items-center justify-center">
-        <PageLoader size="lg" text={t('common.loading')} />
-      </EducationShell>
-    );
-  }
+  // Same bare frame as the route boundary and the teacher hub's data wait: the hub that follows has no
+  // shell, so a shell header, tab bar and blurred map here were a third screen between two identical ones.
+  if (isChecking || loading) return <StudentRouteLoader />;
 
   if (!user) return null;
 

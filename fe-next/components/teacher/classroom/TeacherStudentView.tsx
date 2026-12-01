@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { TeacherGate } from '@/components/education/TeacherGate';
 import { PageLoader } from '@/components/ui/PageLoader';
+import { StudentRouteLoader } from '@/components/student/StudentRouteLoader';
 import { AcademyHubView } from '@/components/student/academy/AcademyHubView';
 import { useClassrooms } from '@/hooks/useClassroom';
 import { useAssignments } from '@/hooks/useAssignments';
@@ -61,7 +62,7 @@ export function StudentView({ classroomId, onMissing }: { classroomId: string; o
     if (missing) onMissing();
   }, [missing, onMissing]);
 
-  if ((!classroom && !classesError) || (isLoading && assignments.length === 0)) return <PageLoader nested />;
+  if ((!classroom && !classesError) || (isLoading && assignments.length === 0)) return <StudentRouteLoader />;
 
   return (
     <>

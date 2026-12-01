@@ -287,6 +287,7 @@ export function AcademyHubView(props: AcademyHubViewProps) {
           insets={insets}
           big={wide}
           scale={hub.scale}
+          pending={!ready}
         />
       </main>
 

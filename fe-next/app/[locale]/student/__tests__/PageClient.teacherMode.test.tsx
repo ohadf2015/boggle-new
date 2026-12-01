@@ -68,4 +68,12 @@ describe('StudentPageClient — teacher student mode', () => {
     await waitFor(() => expect(screen.getByTestId('hub')).toBeInTheDocument());
     expect(screen.queryByTestId('teacher-student-hub')).toBeNull();
   });
+
+  it('Given the session is still loading, Then only a bare loader shows, not the shell chrome the hub never has', () => {
+    mockUseAuth.mockReturnValue({ user: null, profile: null, loading: true });
+    const { container } = render(<StudentPageClient />);
+    expect(screen.getByTestId('loader')).toBeInTheDocument();
+    expect(container.querySelector('[data-testid="education-shell"]')).toBeNull();
+    expect(container.querySelector('[data-testid="student-academy-top"]')).toBeNull();
+  });
 });

@@ -15,7 +15,7 @@ const BAR_H = 'h-[calc(4rem+env(safe-area-inset-top,0px))]';
 
 // Paint containment makes the frame the box every page's `fixed` chrome positions against, so no page needs its own offset.
 export function TeacherStudentModeLayer({ children }: { children: ReactNode }) {
-  const { profile, user } = useAuth();
+  const { profile, user, loading } = useAuth();
   const { t, language } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
@@ -26,7 +26,10 @@ export function TeacherStudentModeLayer({ children }: { children: ReactNode }) {
     setClassroomId(readTeacherStudentMode()?.classroomId ?? null);
   }, [pathname]);
 
-  const active = !!classroomId && isTeacherProfile(profile);
+  // Only a teacher sets the flag, so until the profile says otherwise the bar and frame are already
+  // there: drawing them only once the profile lands moved the whole page down by the bar's height.
+  const profilePending = !profile && (loading || !!user);
+  const active = !!classroomId && (isTeacherProfile(profile) || profilePending);
 
   return (
     <>

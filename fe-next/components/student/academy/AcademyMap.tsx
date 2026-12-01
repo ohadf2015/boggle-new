@@ -47,6 +47,8 @@ interface Props {
   big: boolean;
   /** UI scale (TV / tablet). */
   scale: number;
+  /** A source is still answering: islands and chrome are not final, so the art waits instead of guessing a rect. */
+  pending?: boolean;
 }
 
 function readWindow() {
@@ -107,7 +109,7 @@ function Spotlight({ at, still, tone }: { at: IslandPoint; still: boolean; tone:
   );
 }
 
-export function AcademyMap({ layout, islands, boss, recommendedKey, spotlightTag, spotlightTone = 'gold', onOpen, reducedMotion, insets, big, scale }: Props) {
+export function AcademyMap({ layout, islands, boss, recommendedKey, spotlightTag, spotlightTone = 'gold', onOpen, reducedMotion, insets, big, scale, pending = false }: Props) {
   const { t } = useLanguage();
   const regionRef = useRef<HTMLDivElement>(null);
   const region = useRegionSize(regionRef);
@@ -180,6 +182,10 @@ export function AcademyMap({ layout, islands, boss, recommendedKey, spotlightTag
       className="absolute inset-0 overflow-hidden"
       style={{ position: 'absolute', inset: 0, maxWidth: 'none' }}
     >
+      {/* While a source is still answering the art is not drawn: its rect is solved against islands and
+          chrome that are not final yet, and drawing it anyway zoomed the whole picture the moment they arrived. */}
+      {!pending && (
+      <>
       {/* Backdrop: only where the art does not reach — the same sky, out of focus. */}
       {!fit.covers && (
         <Image
@@ -261,6 +267,8 @@ export function AcademyMap({ layout, islands, boss, recommendedKey, spotlightTag
           />
         ))}
       </div>
+      </>
+      )}
     </div>
   );
 }
