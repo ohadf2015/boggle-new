@@ -48,13 +48,12 @@ describe('fetchClassStudentPreview', () => {
     await expect(fetchClassStudentPreview(client as never, ['a'])).rejects.toThrow();
   });
 
-  it('Given the read hangs past the cap, Then it gives up instead of holding the list', async () => {
+  it('Given the read takes longer than a few seconds, Then its students still arrive', async () => {
     vi.useFakeTimers();
-    const { client } = clientFor([], null, 60_000);
+    const { client } = clientFor(rows('a', 2), null, 8_000);
     const pending = fetchClassStudentPreview(client as never, ['a']);
-    const assertion = expect(pending).rejects.toThrow(/timed out/);
-    await vi.advanceTimersByTimeAsync(3_001);
-    await assertion;
+    await vi.advanceTimersByTimeAsync(8_001);
+    await expect(pending).resolves.toEqual({ a: ['a0', 'a1'] });
     vi.useRealTimers();
   });
 });
