@@ -6,7 +6,8 @@
  * next must reuse that read instead of issuing its own.
  */
 import { renderHook, waitFor } from '@testing-library/react';
-import { useTeacherPro, prefetchTeacherProStatus } from '../useTeacherPro';
+import { useTeacherPro } from '../useTeacherPro';
+import { prefetchTeacherProStatus } from '@/lib/education/teacherProStatusRead';
 
 describe('useTeacherPro — prefetch', () => {
   const originalFetch = global.fetch;

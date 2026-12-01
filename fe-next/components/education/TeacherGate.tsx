@@ -7,7 +7,7 @@ import { PageLoader } from '@/components/ui/PageLoader';
 import { useTeacherAccess } from '@/lib/education/useTeacherAccess';
 import { isCheckoutSuccessSearch } from '@/lib/education/checkoutReturn';
 import { useExperiment } from '@/hooks/useExperiment';
-import { prefetchTeacherProStatus } from '@/hooks/useTeacherPro';
+import { prefetchTeacherProStatus } from '@/lib/education/teacherProStatusRead';
 
 /**
  * Teachers whose access has ALREADY resolved as granted, by user id.

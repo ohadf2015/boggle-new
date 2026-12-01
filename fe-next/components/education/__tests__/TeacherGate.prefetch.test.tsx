@@ -9,7 +9,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }), use
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k, language: 'en' }) }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 const prefetch = vi.fn();
-vi.mock('@/hooks/useTeacherPro', () => ({ prefetchTeacherProStatus: () => prefetch() }));
+vi.mock('@/lib/education/teacherProStatusRead', () => ({ prefetchTeacherProStatus: () => prefetch() }));
 
 import { TeacherGate } from '../TeacherGate';
 
