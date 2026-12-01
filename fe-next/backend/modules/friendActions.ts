@@ -4,6 +4,7 @@ import { getSupabase } from './supabaseServer';
 import { notifyFriendRequest, notifyFriendAccepted } from './pushNotificationTriggers';
 import { getUserProfile } from '../utils/socialHelpers';
 import { resolveUserSocialCapabilities } from '../utils/socialPolicyServer';
+import { actorAcceptedChallengeFrom } from './challengeInvite';
 import logger from '../utils/logger';
 
 export type FriendAction = 'request' | 'accept' | 'unfriend' | 'block' | 'unblock';
@@ -12,9 +13,30 @@ export const FRIEND_ACTIONS: readonly FriendAction[] = ['request', 'accept', 'un
 export interface FriendActionResult {
   success: boolean;
   code?: string;
-  /** True when the request instantly became a friendship (mutual add). The
-   * client tracks friend_added — not friend_request_sent — for that outcome. */
+  /** True when the request instantly became a friendship (mutual add, or the
+   * actor already played the target's challenge). The client tracks
+   * friend_added — not friend_request_sent — for that outcome. */
   autoAccepted?: boolean;
+}
+
+/** Friendship created. Server capture so the viral metric is observed even
+ * when the client SDK is consent-gated or bot-filtered. `$host` is required:
+ * posthog-node does not set it. */
+function captureFriendAdded(distinctId: string, via: 'auto_accept' | 'challenge_invite' | 'accept'): void {
+  void import('../../lib/posthog')
+    .then(({ getPostHogServer }) => {
+      getPostHogServer()?.capture({
+        distinctId,
+        event: 'growth:friend_added',
+        properties: {
+          via,
+          surface: 'friends_api',
+          source: 'server',
+          $host: 'www.lexiclash.live',
+        },
+      });
+    })
+    .catch(() => {});
 }
 
 // Next routes and the socket server share one process but not one module graph; server/socketSetup publishes io here.
@@ -57,16 +79,33 @@ export async function runFriendAction(
         emitToUser(target, 'friends:requestAccepted', ids);
         emitToUser(actorId, 'friends:requestAccepted', ids);
         notifyFriendAccepted(target, actorName, actorId).catch(() => {});
-      } else {
-        emitToUser(target, 'friends:requestReceived', { ...ids, fromName: actorName });
-        emitToUser(actorId, 'friends:requestSent', ids);
-        notifyFriendRequest(target, actorName, actorId).catch(() => {});
+        captureFriendAdded(actorId, 'auto_accept');
+        return { success: true, autoAccepted: true };
       }
-      // Only flag the mutual-add case so the success shape stays exactly
-      // { success: true } for a plain request (callers/tests rely on it).
-      return result.autoAccepted === true
-        ? { success: true, autoAccepted: true }
-        : { success: true };
+      // The share was the invite. One tap at the value peak closes the
+      // friendship — but only if the challenger is allowed to have friends
+      // (Families Policy: never auto-friend a child or unknown-age account).
+      const invited = result.request?.requestId
+        ? await actorAcceptedChallengeFrom(actorId, target)
+        : false;
+      const targetOk = invited
+        ? (await resolveUserSocialCapabilities(target)).friendManagement
+        : false;
+      if (invited && targetOk && result.request?.requestId) {
+        const accepted = await friendsManager.acceptFriendRequest(result.request.requestId, target);
+        if (accepted.success) {
+          emitToUser(target, 'friends:requestAccepted', ids);
+          emitToUser(actorId, 'friends:requestAccepted', ids);
+          notifyFriendAccepted(target, actorName, actorId).catch(() => {});
+          captureFriendAdded(actorId, 'challenge_invite');
+          return { success: true, autoAccepted: true };
+        }
+      }
+      emitToUser(target, 'friends:requestReceived', { ...ids, fromName: actorName });
+      emitToUser(actorId, 'friends:requestSent', ids);
+      notifyFriendRequest(target, actorName, actorId).catch(() => {});
+      // Plain request keeps the exact { success: true } shape (callers/tests rely on it).
+      return { success: true };
     }
 
     case 'accept': {
@@ -83,6 +122,7 @@ export async function runFriendAction(
         emitToUser(actorId, 'friends:requestAccepted', ids);
         notifyFriendAccepted(row.user_id, await nameOf(actorId), actorId).catch(() => {});
       }
+      captureFriendAdded(actorId, 'accept');
       return { success: true };
     }
 

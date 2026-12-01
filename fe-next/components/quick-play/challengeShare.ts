@@ -92,14 +92,15 @@ export async function shareQuickResult({
   const hadShareSheet = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const outcome = await shareWithFallback({ title: t('quickPlay.solo.shareTitle'), text, url });
 
-  if (challengeId) {
-    posthog.capture('quick_play_challenge_shared', {
-      mode: result.mode,
-      seed: result.seed,
-      scorePct: result.scorePct,
-      outcome,
-    });
-  }
+  // Guests have no row, but the share still happened — the funnel was blind
+  // there (quick_play_challenge_shared only fired when a row existed).
+  posthog.capture('quick_play_challenge_shared', {
+    mode: result.mode,
+    seed: result.seed,
+    scorePct: result.scorePct,
+    outcome,
+    has_row: Boolean(challengeId),
+  });
 
   const method: ShareMethod | null =
     outcome === 'shared' ? 'web_share_api' : outcome === 'copied' ? (hadShareSheet ? 'fallback_clipboard' : 'clipboard') : null;
