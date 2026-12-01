@@ -68,9 +68,9 @@ describe('GET /api/subscription/status — independent reads overlap', () => {
     expect(Date.now() - started).toBeLessThan(DELAY_MS * 5);
   });
 
-  it('is a read: it verifies the session locally instead of paying a remote auth round-trip', async () => {
+  it('keeps the remote session check because it mints a billing-portal session', async () => {
     await GET(req());
     const opts = getAuthedUser.mock.calls[0]?.[1] as { writes?: boolean } | undefined;
-    expect(opts?.writes).not.toBe(true);
+    expect(opts?.writes).toBe(true);
   });
 });

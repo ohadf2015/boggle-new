@@ -134,10 +134,8 @@ async function hasPolarTrialEvent(userId: string): Promise<boolean> {
  */
 export async function GET(request: NextRequest) {
   try {
-    // A status read: verify the session locally (sub-ms) rather than paying a remote
-    // auth round trip. The only write below is an idempotent funnel marker keyed on the
-    // user id, which a stale session cannot abuse.
-    const user = await getAuthedUser(request);
+    // Mints a Polar billing-portal session and writes funnel rows, so a revoked session must not pass.
+    const user = await getAuthedUser(request, { writes: true });
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
