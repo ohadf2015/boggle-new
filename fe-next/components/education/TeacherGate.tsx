@@ -7,6 +7,7 @@ import { PageLoader } from '@/components/ui/PageLoader';
 import { useTeacherAccess } from '@/lib/education/useTeacherAccess';
 import { isCheckoutSuccessSearch } from '@/lib/education/checkoutReturn';
 import { useExperiment } from '@/hooks/useExperiment';
+import { prefetchTeacherProStatus } from '@/hooks/useTeacherPro';
 
 /**
  * Teachers whose access has ALREADY resolved as granted, by user id.
@@ -76,6 +77,12 @@ export function TeacherGate({
   const { variant: redirectVariant, trackExposure: trackRedirectExposure } = useExperiment(
     'exp-teacher-gate-redirect-clarity-v1',
   );
+
+  // Every teacher surface reads the Pro status right after this gate opens. Start that read
+  // now, while the access request is still in flight, so the two waits overlap.
+  useEffect(() => {
+    if (userId) prefetchTeacherProStatus();
+  }, [userId]);
 
   useEffect(() => {
     if (!isLoading && !hasAccess && pathname) {

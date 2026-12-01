@@ -70,7 +70,28 @@ const FREE: Omit<TeacherProState, 'loading' | 'refresh'> = {
 type StatusBody = Record<string, unknown> & { pending_checkout?: boolean };
 type StatusRead = { kind: 'ok'; body: StatusBody } | { kind: 'signedOut' } | { kind: 'failed' };
 let inflight: Promise<StatusRead> | null = null;
+// A read started ahead of the consumers (see `prefetchTeacherProStatus`). The first
+// non-forced read takes it and clears it, and it expires on its own, so it can never
+// hand a later mount a stale entitlement.
+const PREFETCH_TTL_MS = 10_000;
+let prefetched: { read: Promise<StatusRead>; at: number } | null = null;
+
+/**
+ * Start the status read before anything below the access gate has mounted. The gate waits
+ * on a different request first, and the ~1s status read used to begin only once the gate
+ * opened; starting it here overlaps the two.
+ */
+export function prefetchTeacherProStatus(): void {
+  if (prefetched && Date.now() - prefetched.at < PREFETCH_TTL_MS) return;
+  prefetched = { read: fetchStatus(true), at: Date.now() };
+}
+
 function fetchStatus(force: boolean): Promise<StatusRead> {
+  if (!force && prefetched) {
+    const { read, at } = prefetched;
+    prefetched = null;
+    if (Date.now() - at < PREFETCH_TTL_MS) return read;
+  }
   if (force || !inflight) {
     inflight = fetch('/api/subscription/status')
       .then(async (r): Promise<StatusRead> => {
