@@ -264,7 +264,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
             className={cn(
               classroom
                 ? 'flex items-center justify-center rounded-full border-2 border-edu-line/30 bg-edu-surface font-neo-display font-bold text-edu-ink/70'
-                : 'flex items-center justify-center rounded-full border-2 border-neo-cream/15 bg-neo-cream/5 font-neo-display font-bold text-neo-cream/55',
+                : 'flex items-center justify-center rounded-full border-2 border-neo-cream/15 bg-neo-cream/5 font-neo-display font-bold text-neo-cream/55 edu-sky:border-edu-line/30 edu-sky:bg-edu-surface edu-sky:text-edu-ink/70',
               compact ? 'h-8 px-3 text-xs' : 'h-10 px-5 text-sm'
             )}
           >
