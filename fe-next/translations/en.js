@@ -10326,8 +10326,8 @@ const en = {
   "dailyWordWheelLanding": {
     "hero": {
       "title": "Daily Word Wheel",
-      "subtitle": "Free Daily Word Puzzle",
-      "description": "The Word Wheel daily record is the top score on today's LexiClash puzzle — the same wheel for every player, reset at midnight UTC. See it on the global leaderboard (View world record). How it's computed: each valid word that uses the center letter scores by length — 3 letters 12 points, 4=30, 5=60, 6=96, 7=144, 8=210, 9+=300. Example: BLEND is 60 points; CAT + CARE + CRATE is 12+30+60=102. Play free in the browser.",
+      "subtitle": "Today's free word wheel",
+      "description": "The Word Wheel daily record is the top score on today's LexiClash puzzle — the same wheel for every player, reset at midnight UTC. See it on the global leaderboard (View world record). How it's computed: each valid word that uses the center letter scores by length — 3 letters 12 points, 4=30, 5=60, 6=96, 7=144, 8=210, 9+=300. Example: BLEND is 60 points; CAT + CARE + CRATE is 12+30+60=102. Play free in the browser. This wheel is our own and is separate from the Daily Express newspaper puzzle.",
       "cta": "Play today's Word Wheel",
       "leaderboard": "View world record"
     },
@@ -10376,6 +10376,14 @@ const en = {
         {
           "q": "Can I see the world record?",
           "a": "Yes! After completing the puzzle, you can see the global leaderboard showing top scores for that day. The world record updates in real-time."
+        },
+        {
+          "q": "Can I play the word wheel with friends?",
+          "a": "Yes. Everyone gets the same wheel each day, so you can compare scores. Sign in and add friends, then open the Friends tab on today's leaderboard to see only their scores."
+        },
+        {
+          "q": "Where are today's word wheel answers?",
+          "a": "We don't post a full list of answers. After you play, tap a player on today's leaderboard to see the words they found that you missed."
         },
         {
           "q": "Do all words need the center letter?",
