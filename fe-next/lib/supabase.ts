@@ -19,6 +19,7 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 // A stolen lock leaves the work running, so its caller gets that result instead of a
 // rejection (auth-js rethrows a raw AbortError when even its steal-back lock is stolen).
+// An ifAvailable probe (timeout 0, the refresh tick) stolen before it started just wasn't available.
 export async function stealSafeLock<R>(name: string, acquireTimeout: number, fn: () => Promise<R>): Promise<R> {
   if (typeof navigator === 'undefined' || !navigator.locks?.request) return await fn();
   const started: { work?: Promise<R> } = {};
@@ -27,6 +28,7 @@ export async function stealSafeLock<R>(name: string, acquireTimeout: number, fn:
   } catch (e) {
     const stolen = (e as Error | null)?.name === 'AbortError' || e instanceof NavigatorLockAcquireTimeoutError;
     if (stolen && started.work) return await started.work;
+    if (stolen && acquireTimeout === 0) throw new NavigatorLockAcquireTimeoutError(`Lock "${name}" was taken before the work started`);
     throw e;
   }
 }
