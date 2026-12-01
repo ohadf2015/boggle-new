@@ -24,6 +24,7 @@ const { capture, identify, people_set_once, reset, posthogMock } = vi.hoisted(()
     reset: r,
     register: vi.fn(),
     register_once: vi.fn(),
+    has_opted_out_capturing: vi.fn(() => false),
     people: { set: vi.fn(), set_once: pso },
   };
   return { capture: c, identify: i, people_set_once: pso, reset: r, posthogMock: mock };
@@ -66,6 +67,13 @@ describe('identifyUserForAnalytics', () => {
       is_admin: false,
       is_teacher: false,
     });
+  });
+
+  it('skips posthog.identify for a visitor without analytics consent, still captures user_identified', () => {
+    (posthogMock.has_opted_out_capturing as ReturnType<typeof vi.fn>).mockReturnValueOnce(true);
+    identifyUserForAnalytics({ userId: 'user-1', displayName: 'Alice', isAdmin: false, isTeacher: false, locale: 'en' });
+    expect(identify).not.toHaveBeenCalled();
+    expect(capture).toHaveBeenCalledWith('user_identified', expect.objectContaining({ user_id: 'user-1' }));
   });
 
   describe('on a classroom page', () => {
