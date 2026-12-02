@@ -91,6 +91,8 @@ const IGNORED_ERROR_PATTERNS = [
   /requestInProgress/i,
   // shadowroot/route-announcer — browser extension noise (JAVASCRIPT-NEXTJS-116)
   /shadowroot.*NEXT-ROUTE-ANNOUNCER/i,
+  // Headless and Lighthouse runs trip PostHog's bot filter on every page; reporting it loads the SDK on boot
+  /\[PostHog\.js\] Events are being dropped because the user agent looks like a bot/i,
 ] as const;
 
 // Store original console methods
