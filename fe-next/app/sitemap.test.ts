@@ -192,16 +192,19 @@ describe('sitemap', () => {
     expect(String(index?.lastModified) >= '2026-11-04').toBe(true);
   });
 
+  it('keeps the contact form pages (70-100 words of body) out of the sitemap', () => {
+    expect(routes.filter((r) => /\/contact$/.test(r.url))).toEqual([]);
+  });
+
   it('lists the June articles that were missing from the blog index', () => {
     for (const slug of ['ai-vs-word-games-language-learning', 'spelling-bee-science-vocabulary']) {
       expect(routes.find((r) => r.url === `${BASE_URL}/en/blog/${slug}`), slug).toBeDefined();
     }
   });
 
-  it('lists EN and SV anagram hubs (zero-click rec 6487) and not other locales', () => {
+  it('lists the EN anagram hub only: the SV page body is mostly English, so it stays out', () => {
     expect(routes.find((r) => r.url === `${BASE_URL}/en/anagram`)).toBeDefined();
-    expect(routes.find((r) => r.url === `${BASE_URL}/sv/anagram`)).toBeDefined();
-    for (const locale of ['he', 'ja', 'es', 'ru']) {
+    for (const locale of ['sv', 'he', 'ja', 'es', 'ru']) {
       expect(
         routes.find((r) => r.url === `${BASE_URL}/${locale}/anagram`),
         `${locale}/anagram must stay out (noindex)`,
