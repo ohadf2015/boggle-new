@@ -81,6 +81,16 @@ describe('CreateSheet room visibility', () => {
     expect(onSignIn).toHaveBeenCalledTimes(1);
   });
 
+  it('Given a guest already saw why Friends is locked, When they tap Friends again, Then sign-in opens', () => {
+    const onSignIn = vi.fn();
+    render(<CreateSheet {...base} isAuthenticated={false} displayName={null} onCreate={vi.fn()} onSignIn={onSignIn} />);
+    fireEvent.click(option('visibilityFriends'));
+    expect(onSignIn).not.toHaveBeenCalled();
+    fireEvent.click(option('visibilityFriends'));
+    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(option('visibilityFriends')).toHaveAttribute('aria-checked', 'false');
+  });
+
   it('Given a guest saw the sign-in button, When they pick Public, Then the button goes away', () => {
     render(<CreateSheet {...base} isAuthenticated={false} displayName={null} onCreate={vi.fn()} onSignIn={vi.fn()} />);
     fireEvent.click(option('visibilityFriends'));
