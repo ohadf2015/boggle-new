@@ -45,6 +45,14 @@ describe('ProjectorRoster — who is in the room', () => {
     expect(name.className).toMatch(/text-\[0\.7em\]/);
   });
 
+  it('Given a name stacking 40 combining marks, Then the wall shows at most 3 and clips the chip', () => {
+    const zalgo = 'Zed' + '\u0300'.repeat(40);
+    render(<ProjectorRoster students={[{ username: zalgo }]} t={t} />);
+    const name = screen.getByTestId('projector-student').querySelector('[title]') as HTMLElement;
+    expect(name.textContent).toBe('Zed' + '\u0300'.repeat(3));
+    expect(name.className).toMatch(/overflow-hidden/);
+  });
+
   it('Given a student whose phone dropped, Then the chip stays greyed as reconnecting and the headline still counts them joined', () => {
     render(<ProjectorRoster students={[{ username: 'Ana' }, { username: 'Ben', reconnecting: true }]} readyUsernames={['Ana']} t={t} />);
     expect(screen.getByTestId('projector-count')).toHaveTextContent('eduLiveRoom.lobby.joined:{"count":2}');
