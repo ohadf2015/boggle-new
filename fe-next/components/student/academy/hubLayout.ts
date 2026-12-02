@@ -72,6 +72,15 @@ export function showMascot(chrome: HubChrome, hubHeight: number): boolean {
   return chrome !== 'stack' || hubHeight >= MASCOT_MIN_STACK_HEIGHT;
 }
 
+/**
+ * "Waiting for your teacher" is the one status a class student needs when no game is live and the hero
+ * button points at a lesson. Lexi's row already speaks for the screen when she is shown, and the hero
+ * button says it itself in the waiting state: a third copy is clutter.
+ */
+export function showWaitingChip({ ready, hasClass, live, kind, mascotShown }: { ready: boolean; hasClass: boolean; live: boolean; kind: string; mascotShown: boolean }): boolean {
+  return ready && hasClass && !live && kind !== 'waiting' && !mascotShown;
+}
+
 function readView() {
   if (typeof window === 'undefined') return { width: 390, height: 844 };
   return { width: window.innerWidth, height: window.innerHeight };

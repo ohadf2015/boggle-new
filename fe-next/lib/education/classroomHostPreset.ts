@@ -8,6 +8,7 @@
  */
 
 import type { DifficultyLevel } from '@/shared/constants/gameConstants';
+import { EDU_MAX_ROUND_SEC } from '@/shared/constants/lessonScoring';
 
 export interface ClassroomTemplateSettings {
   timerSeconds: number;
@@ -28,7 +29,7 @@ const BOARD_SIZE_TO_DIFFICULTY: Record<string, DifficultyLevel> = {
   large: 'HARD',
 };
 
-const DEFAULT_TIMER_MINUTES = 3;
+const DEFAULT_TIMER_MINUTES = 2;
 const DEFAULT_MIN_WORD_LENGTH = 3;
 
 export function classroomHostPreset(
@@ -39,7 +40,7 @@ export function classroomHostPreset(
   // Round UP: a sub-minute leftover must never become a zero-minute game.
   const minutes =
     settings.timerSeconds > 0
-      ? Math.ceil(settings.timerSeconds / 60)
+      ? Math.ceil(Math.min(settings.timerSeconds, EDU_MAX_ROUND_SEC) / 60)
       : DEFAULT_TIMER_MINUTES;
 
   return {

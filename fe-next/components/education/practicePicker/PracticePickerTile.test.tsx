@@ -63,21 +63,31 @@ describe('PracticePickerTile contrast', () => {
     expect(rail?.className).toContain('bg-neo-lime');
   });
 
-  it('lets a bespoke poster fill the card', () => {
-    render(<PracticePickerTile tile={tile({ id: 'blitz', mode: 'blitz' })} onSelect={vi.fn()} />);
-    expect(
-      screen.getByTestId('practice-tile-art-blitz').closest('[data-poster-frame]')
-    ).not.toBeNull();
-  });
-
-  it('shows the whole poster above the name band, on its own field colour', () => {
+  it('shows the whole sticker above the name band, sized by the card, not a fixed chip', () => {
     render(<PracticePickerTile tile={tile({ id: 'blitz', mode: 'blitz' })} onSelect={vi.fn()} />);
     const art = screen.getByTestId('practice-tile-art-blitz');
-    const frame = art.closest('[data-poster-frame]')!;
+    expect(art).toHaveAttribute('src', '/mascot/teacher/practice/blitz.webp');
     expect(art.className).toContain('object-contain');
-    expect(frame).toHaveStyle({ backgroundColor: '#ff1493' });
+    const frame = art.closest('[data-art-frame]')!;
     expect(frame.className).toContain('flex-1');
     expect(frame.className).not.toContain('absolute');
+  });
+
+  it('washes the art plate in the mode colour so the poster is not an empty cream box', () => {
+    render(<PracticePickerTile tile={tile()} onSelect={vi.fn()} />);
+    const tint = screen.getByTestId('practice-tile-matching').querySelector('[data-art-tint]');
+    expect(tint?.className).toContain('bg-neo-lime');
+  });
+
+  it('lays out as a row from lg up so the desktop side column is dense, not a stack of tall cards', () => {
+    render(<PracticePickerTile tile={tile()} onSelect={vi.fn()} />);
+    expect(screen.getByTestId('practice-tile-matching').className).toContain('lg:flex-row');
+  });
+
+  it('gives a locked tile no colour wash', () => {
+    vi.mocked(useExperiment).mockReturnValue({ variant: 'control', trackExposure: vi.fn() });
+    render(<PracticePickerTile tile={tile({ ready: false })} onSelect={vi.fn()} />);
+    expect(screen.getByTestId('practice-tile-matching').querySelector('[data-art-tint]')).toBeNull();
   });
 
   it('keeps a locked tile bordered so it still reads as a control', () => {

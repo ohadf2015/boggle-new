@@ -11,7 +11,7 @@ import type { StuckCoach } from '@/hooks/useStuckCoach';
 function coach(over: Partial<StuckCoach> = {}): StuckCoach {
   const noop = () => {};
   return {
-    mode: 'blast', stage: 'idle-nudge', visible: true, exampleWord: null,
+    mode: 'blast', stage: 'idle-nudge', visible: true, tapNudge: false, exampleWord: null,
     markActivity: noop, markTap: noop, markDragStart: noop, markSubmit: noop, dismiss: noop,
     ...over,
   };
@@ -33,6 +33,20 @@ describe('StuckCoachOverlay', () => {
   it('renders nothing while the coach is hidden', () => {
     const { container } = render(<StuckCoachOverlay coach={coach({ visible: false, stage: 'none' })} />);
     expect(container.firstChild).toBeNull();
+  });
+
+  it('shows a wordless swipe demo while the tap nudge is on and no card is up', () => {
+    render(<StuckCoachOverlay coach={coach({ visible: false, stage: 'none', tapNudge: true })} />);
+    const nudge = screen.getByTestId('tap-swipe-nudge');
+    expect(nudge.className).toContain('pointer-events-none');
+    expect(screen.getByTestId('drag-hint-diagram')).toBeTruthy();
+    expect(screen.queryByTestId('mp-stuck-coach-card')).toBeNull();
+  });
+
+  it('keeps the card, not the demo, when both would show', () => {
+    render(<StuckCoachOverlay coach={coach({ tapNudge: true })} />);
+    expect(screen.queryByTestId('tap-swipe-nudge')).toBeNull();
+    expect(screen.getByTestId('mp-stuck-coach-card')).toBeTruthy();
   });
 
   it('given an anchor, sits right under it so the board and controls stay uncovered', () => {

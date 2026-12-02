@@ -33,7 +33,6 @@ vi.mock('@/utils/posthogEngagement', () => ({
   setPostHogUserPropsOnce: (...a: unknown[]) => setUserPropsOnceMock(...a),
   setPostHogSuperProps: (...a: unknown[]) => setSuperPropsMock(...a),
   setPostHogSuperPropsOnce: vi.fn(),
-  incrementPostHogUserProp: vi.fn(),
   trackRageQuit: vi.fn(),
   trackSessionDepth: vi.fn(),
 }));

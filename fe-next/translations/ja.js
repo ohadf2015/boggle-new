@@ -107,9 +107,13 @@ const ja = {
   },
   // @holiday:start
   "holiday": {
+    "home": {
+      "line": "ホリデーゲーム、毎日のプレゼント、家族で遊べるパーティーゲーム。この季節だけ！",
+      "cta": "ホリデー広場へ",
+      "opens": "{date}オープン"
+    },
     // @holiday-arcade:start
     "arcade": {
-      "wordSection": "言葉ゲーム",
       "lobby": {
         "home": "ホーム",
         "night": "{total}夜のうち{n}夜目",
@@ -145,12 +149,17 @@ const ja = {
         "combo": "{count}コンボ",
         "timeLeft_one": "残り{count}秒",
         "timeLeft_other": "残り{count}秒",
-        "yourScore": "コインはプレイヤー1のスコアで計算されます"
+        "yourScore": "コインはプレイヤー1のスコアで計算されます",
+        "yourTurn": "{name}さんの番！",
+        "toBeat": "目標スコア：{score}",
+        "scoreboard": "スコア",
+        "mult": "x{n}！",
+        "onFire": "絶好調！"
       },
       "latke": {
         "title": "ラトケ返し",
         "blurb": "きつね色になったラトケをひっくり返そう。焦がさないで！",
-        "how": "リングが金色のゾーンに来たらラトケをタップ。両面を焼いたら完成！",
+        "how": "リングが金色のところに来たらラトケをタップ",
         "win": "黄金色！最高の揚げ上がり",
         "over": "フライパンが冷めちゃった",
         "turnWin": "ラトケ名人！",
@@ -159,17 +168,24 @@ const ja = {
         "cheer": "見て、このカリッと黄金色！",
         "early": "まだ早い！",
         "cough": "ゴホゴホ…ちょっと焦げた",
-        "burnt": "焦げた！"
+        "burnt": "焦げた！",
+        "star": "スターラトケ！パーフェクトで3倍",
+        "level1": "ラトケが4枚に！",
+        "level2": "油がどんどん熱くなる！",
+        "level3": "5枚同時！",
+        "level4": "コンロは大忙し！",
+        "finale": "火を止めて！出したラトケ：{n}",
+        "finaleWin": "見事な焼きっぷり！出したラトケ：{n}"
       },
       "spin": {
         "title": "ドレイドル・バトル",
         "blurb": "ドレイドルをリングにはじき出そう。最後まで回っていた人の勝ち。",
-        "how": "スワイプで青いドレイドルを発射。ほかのドレイドルを倒して回り続けよう！",
+        "how": "強くスワイプして発射、ライバルをタップして体当たり！",
+        "swipe": "上にスワイプして発射！",
         "win": "回転チャンピオン！",
         "over": "ドレイドルの勝負あり",
         "turnWin": "回転チャンピオン！",
         "turnOver": "全部止まった！",
-        "round": "ラウンド {n}/{total}",
         "roundOf": "ラウンド {n}/{total}",
         "youWin": "あなたのはまだ回ってる！",
         "knocked": "倒された！次のラウンドで挽回だ",
@@ -179,28 +195,64 @@ const ja = {
           "hei": "ヘイ！ +{gelt}ゲルト",
           "shin": "シン：+{gelt}ゲルト",
           "pe": "ペー：+{gelt}ゲルト"
-        }
+        },
+        "pushes": "プッシュ：{count}",
+        "rain": "コインの雨！コインの上を回ろう",
+        "ko": "ノックアウト！",
+        "koCheer": "コマぶつけチャンピオン！",
+        "level1": "ラウンド2：4つ目のコマが参戦！",
+        "level2": "ラウンド3：巨大コマに注意！",
+        "level3": "ここからは本気！",
+        "level4": "最終ラウンド！",
+        "finale": "勝負あり！勝ったラウンド：{n}",
+        "finaleWin": "コマ回し王者！勝ったラウンド：{n}"
+      },
+      "catch": {
+        "title": "スフガニヤ・キャッチ",
+        "blurb": "落ちてくるドーナツをキャッチ。焦げたラトケはよけよう。",
+        "how": "お皿を動かしてドーナツをキャッチ",
+        "win": "ドーナツ名人！",
+        "over": "パン屋さんは閉店です",
+        "turnWin": "お皿が山盛り！",
+        "turnOver": "時間切れ！",
+        "frenzy": "ドーナツの嵐！",
+        "frenzyCheer": "スフガニヤが降ってくる！",
+        "burnt": "焦げた！",
+        "cough": "*ゴホッ* 焦げたラトケを投げたのは誰？",
+        "splat": "ベチャッ！",
+        "oops": "あぁ、ジャムが！",
+        "goldenComing": "金のドーナツが来るよ！",
+        "level1": "焦げたラトケに注意！",
+        "level2": "ゆらゆらドーナツ！",
+        "level3": "2個ずつ落ちてくる！",
+        "level4": "どんどん速く！",
+        "finale": "まもなく閉店！",
+        "finaleWin": "ナイスキャッチ！"
       },
       "presents": {
-        "miss": "おっと！そりをねらって",
-        "lives_one": "残りのプレゼント：{count}",
-        "lives_other": "残りのプレゼント：{count}",
         "title": "プレゼント積み",
         "blurb": "ゆれるプレゼントをサンタのそりに落とそう。どこまで高く積める？",
-        "how": "タップでプレゼントを落とす。真上にのせればパーフェクト！",
+        "how": "タップでプレゼントを積み上げよう",
         "win": "そりが満杯！",
-        "over": "ガッシャーン！プレゼントが飛んでった",
+        "over": "今夜のソリは準備完了",
         "turnWin": "すごいタワー！",
-        "turnOver": "ガッシャーン！",
+        "turnOver": "時間切れ！",
         "perfect": "パーフェクト！",
         "cheer": "サンタはもっと大きなそりが必要だね！",
         "topple": "ガッシャーン！",
-        "facepalm": "あぁ…トナカイも見ていられない"
+        "facepalm": "あぁ…トナカイも見ていられない",
+        "golden": "金のプレゼント！+300",
+        "level1": "クレーンが速くなる！",
+        "level2": "風が出てきた！",
+        "level3": "揺れがもっと速く！",
+        "level4": "吹雪だ！",
+        "finale": "最高の高さ：{n}",
+        "finaleWin": "空まで届きそう！最高の高さ：{n}"
       },
       "splat": {
         "title": "雪玉スプラッシュ",
         "blurb": "エルフとずるいグレムリンに雪玉を当てよう。マスコットには当てないで！",
-        "how": "タップかフリックで雪玉を投げよう。グレムリンが一番高得点。マスコットはそっとしておいて！",
+        "how": "タップかスワイプで投げよう。マスコットには当てないで！",
         "win": "雪合戦チャンピオン！",
         "over": "雪のとりでは守られた",
         "turnWin": "スプラッシュ最高！",
@@ -208,28 +260,47 @@ const ja = {
         "gotcha": "つかまえた、グレムリン！",
         "cheer": "ナイスピッチ！",
         "oops": "おっと！",
-        "mascotLine": "ちょっと！ぼくじゃないよ！"
+        "mascotLine": "ちょっと！ぼくじゃないよ！",
+        "party": "グレムリン・パーティー！",
+        "partyCheer": "グレムリンだらけ！全部当てちゃえ！",
+        "level1": "グレムリンが増えてきた！",
+        "level2": "どんどん速くなる！",
+        "level3": "マスコットがよく顔を出すよ、気をつけて！",
+        "level4": "最後は大雪！",
+        "finale": "当たった雪玉：{n}",
+        "finaleWin": "雪合戦のレジェンド！当たった雪玉：{n}"
+      },
+      "dash": {
+        "title": "ソリ・ダッシュ",
+        "blurb": "屋根の上を飛んで、プレゼントを集めて、フクロウをよけよう。",
+        "how": "長押しで上昇、離すと下降",
+        "win": "プレゼントがいっぱい！",
+        "over": "ソリは今夜はおやすみ",
+        "turnWin": "エースパイロット！",
+        "turnOver": "時間切れ！",
+        "near": "ギリギリ！+{n}",
+        "owlHit": "ホー！フクロウさん、ごめん！",
+        "smokeHit": "*ゴホッ* 煙突の煙！",
+        "starComing": "星を取って！",
+        "turbo": "トナカイ・ターボ！",
+        "turboCheer": "ビューン！もう誰にも止められない！",
+        "level1": "フクロウが出てきた！",
+        "level2": "スピードアップ！",
+        "level3": "フクロウの編隊！",
+        "level4": "真夜中まで全速力！",
+        "finale": "着陸の時間！",
+        "finaleWin": "サンタのトップパイロット！"
       },
       "back": "アーケードに戻る",
       "scoreLabel": "スコア",
       "pause": "一時停止",
       "resume": "つづける",
-      "rackHint": "文字をタップして言葉を作ろう",
-      "erase": "消す",
-      "submit": "決定",
-      "shuffle": "シャッフル",
-      "great": "いいね！",
       "loading": "アーケードを読み込み中…",
-      "loadError": "ゲームを始められませんでした。",
-      "retry": "もう一度試す",
-      "play": "遊ぶ",
       "coinNote": "どのゲームも今日のホリデー記録にカウントされます。コインは1日の上限があります。",
       "tileTitle": "ホリデーアーケード",
-      "tileSubtitle": "家族で盛り上がるパーティーゲームと言葉ゲーム。今の季節だけ",
+      "tileSubtitle": "家族みんなで遊べるパーティーゲーム。この季節だけ",
       "tileLocked": "{date}にオープン",
       "shareText": "LexiClashの{game}で{score}点とったよ！勝てるかな？",
-      "wordsFound_one": "{count}語",
-      "wordsFound_other": "{count}語",
       "saving": "スコアを保存中…",
       "saveError": "このラウンドを保存できませんでした。今日のプレイにはカウントされています。",
       "coins_one": "+{count}コイン",
@@ -239,14 +310,6 @@ const ja = {
       "share": "シェア",
       "hub": "ゲーム一覧",
       "signIn": "ログインしてコインをゲット",
-      "reject": {
-        "short": "短すぎます",
-        "letters": "その文字はそろっていません",
-        "dup": "その言葉はもう使いました",
-        "unknown": "辞書にない言葉です",
-        "offline": "通信が不安定です。もう一度どうぞ",
-        "all": "箱の文字を全部使おう"
-      },
       "hanukkah": {
         "title": "ハヌカ・アーケード",
         "subtitle": "光の祭りのミニゲーム"
@@ -255,108 +318,45 @@ const ja = {
         "title": "クリスマス・アーケード",
         "subtitle": "雪の日に遊べるミニゲーム"
       },
-      "oil": {
-        "title": "8夜のオイル",
-        "blurb": "言葉を作るとメノラーに油が注がれます。8日目の夜まで灯し続けよう。",
-        "win": "8本のろうそくが全部灯った！",
-        "over": "油が尽きてしまった",
-        "nightLit": "{night}夜目が灯った",
-        "miracle": "奇跡！最後の一滴が持ちこたえる",
-        "nightOf": "{total}夜のうち{night}夜目",
-        "candlesLit_one": "{count}本灯った",
-        "candlesLit_other": "{count}本灯った",
-        "oilLevel": "残りの油",
-        "hint": "長い言葉ほど油がたくさん入る"
-      },
-      "sleigh": {
-        "title": "そりでスペル",
-        "blurb": "煙突ごとに言葉を作って、プレゼントを落とそう。",
-        "win": "プレゼントを全部届けた！",
-        "over": "サンタの配達はここまで",
-        "bells_one": "残りの鈴：{count}",
-        "bells_other": "残りの鈴：{count}",
-        "hint": "煙突が通り過ぎる前に言葉を作ろう",
-        "missed": "煙突を逃した！"
-      },
-      "snowball": {
-        "title": "雪合戦",
-        "blurb": "本物の言葉はキャッチ、ニセモノは投げ返そう。",
-        "win": "最高の雪合戦！",
-        "over": "雪合戦おしまい",
-        "catch": "キャッチ",
-        "toss": "投げる",
-        "combo": "{count}連続！",
-        "hint": "上にスワイプで本物をキャッチ、横にスワイプでニセモノを投げ返す",
-        "oops": "ブルッ、ニセモノだった！"
-      },
-      "wrap": {
-        "title": "ラッピング大作戦",
-        "blurb": "ベルトから落ちる前に、プレゼントの文字を並べ替えよう。",
-        "win": "全部ラッピングできた！",
-        "over": "今回はベルトの勝ち",
-        "hint": "文字を全部使ってラッピングしよう",
-        "missed": "プレゼントが行っちゃった！",
-        "misses_one": "あと{count}回ミスできる",
-        "misses_other": "あと{count}回ミスできる",
-        "mystery": "ひみつのプレゼントが開いた！",
-        "mysteryHint": "ひみつのプレゼント！ホリデーの言葉が隠れているよ"
-      },
-      "dreidel": {
-        "title": "ドレイドル対決",
-        "blurb": "回して、言葉を見つけて、金貨をゲット。先に10枚集めた方の勝ち。",
-        "win": "金貨を全部ゲット！",
-        "over": "ドレイドルは相手に味方した",
-        "you": "あなた",
-        "bot": "ボット",
-        "yourSpin": "あなたが回す番…",
-        "botSpin": "ボットが回す…",
-        "botThinking": "ボットが考え中…",
-        "botFound": "ボットは「{word}」を見つけた",
-        "giveUp": "この番をパス",
-        "goal": "先に金貨{count}枚で勝ち",
-        "needLetter": "「{letter}」を含む言葉が必要です",
-        "needLong": "ギメルは{count}文字以上の言葉が必要",
-        "pot": "ポット：{count}",
-        "rule": {
-          "nun": "ヌン：この番は何も起きない",
-          "gimel": "ギメル！{count}文字以上の言葉でポットを全部もらえる",
-          "hei": "ヘイ！どんな言葉でもポットの半分",
-          "shin": "シン：「{letter}」を含む言葉を見つけるか、金貨を1枚入れる"
-        },
-        "result": {
-          "nun": {
-            "win": "ヌン、何も起きない",
-            "miss": "ヌン、何も起きない"
-          },
-          "gimel": {
-            "win": "ギメル！ポットは全部あなたのもの",
-            "miss": "長い言葉なし。ポットはそのまま"
-          },
-          "hei": {
-            "win": "ヘイ！ポットの半分をゲット",
-            "miss": "言葉なし。今回は金貨なし"
-          },
-          "shin": {
-            "win": "セーフ！払わなくていい",
-            "miss": "金貨1枚がポットへ"
-          }
-        },
-        "side": {
-          "nun": "ヌン",
-          "gimel": "ギメル",
-          "hei": "ヘイ",
-          "shin": "シン"
+      "newBest": "自己ベスト更新！",
+      "tieBest": "自己ベストとタイ！",
+      "soClose": "おしい！ベストまであと{gap}点",
+      "bestScore": "自己ベスト：{score}",
+      "party": {
+        "tie": "引き分け！",
+        "scanToJoin": "スキャンして参加",
+        "needPlayer": "最初のプレイヤーを待っています…",
+        "haveCode": "大画面パーティーに参加？コードを入力",
+        "badge": "TV",
+        "bigScreen": "大画面＋スマホ",
+        "waiting": "プレイヤーを待っています…",
+        "start": "スタート！",
+        "again": "もう一回",
+        "players": "プレイヤー：{n}",
+        "winner": "{name}さんの勝ち！",
+        "fullscreen": "全画面",
+        "joinTitle": "パーティーに参加",
+        "namePlaceholder": "なまえ",
+        "join": "参加する",
+        "youreIn": "参加しました！大画面を見てね",
+        "missing": "このパーティーは終わりました。大画面の新しいコードを使ってね",
+        "full": "パーティーは満員です（8人）",
+        "reconnecting": "再接続中…",
+        "holdToFly": "長押しで飛ぶ",
+        "slide": "スライドしてお皿を動かそう",
+        "tapToThrow": "投げたい場所をタップ",
+        "cough": "*ゴホッ* {name}さんが焦げたラトケをキャッチ！",
+        "frenzy": "{name}さんが金のドーナツを見つけた！",
+        "oops": "{name}さんがマスコットに当てちゃった！",
+        "turbo": "{name}さんがターボをゲット！",
+        "codeLabel": "コード",
+        "grabPhones": "スマホを持ってパーティーに参加しよう！",
+        "fort": "砦 {n}",
+        "howTo": {
+          "catch": "スマホでお皿を動かしてドーナツをキャッチ。焦げたラトケはよけよう！",
+          "splat": "スマホで砦をタップして、顔を出した相手に雪玉を投げよう。マスコットはダメ！",
+          "dash": "画面を長押しで上昇、離すと滑空。プレゼントを集めよう！"
         }
-      },
-      "sufganiyah": {
-        "title": "スフガニヤ積み",
-        "blurb": "となり合うドーナツをつなげて言葉に。トレイがいっぱいになる前に！",
-        "win": "トレイを守りきった！",
-        "over": "トレイがあふれた",
-        "hint": "となり合うドーナツをなぞって言葉を作ろう",
-        "pick": "となり合うドーナツを選ぼう",
-        "splash": "ジャムが弾けた！",
-        "tray": "ドーナツのトレイ"
       }
     },
     // @holiday-arcade:end
@@ -411,11 +411,11 @@ const ja = {
       "eventOnly": "ホリデーイベント",
       "eventOnlyHint": "ホリデーイベント期間だけの限定アイテム。毎日1回プレイしてゲットしよう。"
     },
-    "toggle": {
-      "label": "ホリデーテーマ",
+    "badge": {
       "hanukkah": "ハヌカ",
       "christmas": "クリスマス",
-      "off": "テーマなし"
+      "swap": "{holiday}に切り替える",
+      "swapError": "ホリデーを切り替えられませんでした。もう一度お試しください。"
     },
     "gift": {
       "hanukkah": {
@@ -960,6 +960,7 @@ const ja = {
       "mixedWarning": "選んだリストの言語がそろっていません。盤面は{language}の文字になります。",
       "classMismatch": "このクラスは{classLanguage}に設定されていますが、盤面は{language}の文字になります。",
       "switched": "{language}に切り替えました。1つのゲームは1つの言語なので、ほかのリストは外しました。",
+      "pager": "単語リストのページ",
       "searchLabel": "単語リストを検索",
       "searchPlaceholder": "リストを検索",
       "noMatch": "「{query}」に一致するリストはありません",
@@ -1104,7 +1105,7 @@ const ja = {
       "heading": "教育モードを探索",
       "subhead": "クラスに最適なフォーマットを選択 — クイック1対1デュエルまたはクラス全体のライブマルチプレイヤー。",
       "duelsTitle": "語彙デュエル (1対1)",
-      "duelsDesc": "生徒をペアリングして2〜3分の単語バトルを実施。",
+      "duelsDesc": "生徒をペアリングして2分の単語バトルを実施。",
       "classroomTitle": "ライブクラスルームゲーム",
       "classroomDesc": "クラス全体のマルチプレイヤー。生徒はクラスコードで参加でき、メールアドレスは不要です。"
     },
@@ -2296,7 +2297,7 @@ const ja = {
     "bubbleBack": "おかえり！もう1回やる？",
     "bubbleBackName": "おかえり、{name}！",
     "bubbleStreak": "{n}日連続！この調子！",
-    "chipFriends": "友達と",
+    "chipMultiplayer": "マルチ対戦",
     "orFriends": "または友達とあそぶ",
     "tag": {
       "classic": "定番",
@@ -15480,12 +15481,22 @@ const ja = {
       "chestDone": "宝箱オープン済み",
       "streak": "{count}日の炎をキープ",
       "streakDone": "今日の炎はついた",
+      "streakStart": "炎をともそう",
       "warmupCta": "ゲーム前にウォームアップ",
       "questShort": "クエスト",
       "play": "プレイ"
     }
   },
   "teacher": {
+    "studentView": {
+      "banner": "生徒に見える画面を表示中",
+      "bannerShort": "生徒ビュー",
+      "exit": "終了",
+      "liveRound": "ボットとライブ対戦",
+      "error": "このクラスのレッスンを読み込めませんでした。",
+      "retry": "もう一度",
+      "studentName": "あなた"
+    },
     "classPage": {
       "noLists": "このクラスにはまだ単語リストがありません。",
       "coverage": "リストの単語を{pct}%発見"
@@ -15749,7 +15760,10 @@ const ja = {
       "failureTitle": "Pro はまだ確認できていません",
       "failureBody": "請求済みの場合、アクセスは通常1分以内に届きます。もう一度確認するか、まだ無いときはご連絡ください。",
       "retry": "もう一度確認",
-      "close": "閉じる"
+      "close": "閉じる",
+      "signInTitle": "ログインして Teacher Pro の有効化を完了してください",
+      "signInBody": "お支払いが完了しています。同じ教師アカウントでログインすると Pro が有効になります。",
+      "signInCta": "ログイン"
     },
     "plan": {
       "pro": "Pro",
@@ -15836,7 +15850,6 @@ const ja = {
       "weeklyPracticeCta": "Teacher Proにアップグレード — {{price}}/月",
       "weeklyPracticeHint": "今週生徒が練習しました！無制限のクラスと詳細な分析で学習を継続しましょう。",
       "classroomWeekTitle": "今週のクラス",
-      "classroomWeekSubtitle": "過去7日に練習した生徒の累計です。",
       "classroomWeekRegion": "{{classroom}}の今週",
       "classroomWeekStudents": "練習した生徒",
       "classroomWeekSessions": "練習回数",
@@ -15875,7 +15888,7 @@ const ja = {
       "scheduleReteachConfirm": "{{date}}（約{{days}}日後）に再指導Liveを予定しました。カレンダー招待を開きました。",
       "scheduleReteachHint": "苦手な語を組み直して、約2週間後にもう一度。間隔を空けると定着します。",
       "unpluggedReteachLiveCta": "端末なしの再指導Liveを開始",
-      "reteachLiveCta": "3分の再指導Liveを開始",
+      "reteachLiveCta": "2分の再指導Liveを開始",
       "unpluggedReteachLiveFoil": "今日は生徒の端末が使えませんか？ ミスした語を映して、紙で答えてもらいましょう。",
       "moodGreat_one": "{{count}}人の生徒が、最後のラウンドは最高だったと答えました。",
       "moodGreat_other": "{{count}}人の生徒が、最後のラウンドは最高だったと答えました。",
@@ -15893,6 +15906,7 @@ const ja = {
       "giftedNoCard": "カード登録も自動更新もありません。期限が来たら無料プランに戻るだけです。",
       "giftedUntil": "無償 Pro の期限",
       "giftedBadge": "ギフト",
+      "upsellHeroAlt": "レキシクラッシュのマスコットと一緒にワードゲームをしている明るい教室のイラスト",
       "classLimitTitle": "クラスの上限に達しました",
       "classLimitReached": "クラス数の上限に達しました。無制限にするには Teacher Pro にアップグレードしてください。",
       "classLimitMessage": "無料クラスを{{limit}}個中{{current}}個作成しました。Proにアップグレードすると、クラスを無制限に作れます。",
@@ -15966,6 +15980,17 @@ const ja = {
       "pendingCheckoutTitle": "Teacher Proの登録を完了しましょう",
       "pendingCheckoutBody": "Teacher Proのお手続きが途中で中断されています。続きから完了して、無制限のクラスと印刷用レポートを利用しましょう。",
       "pendingCheckoutCta": "手続きを再開する",
+      "pendingCheckoutTrialTitle": "14日間の無料トライアルの開始を完了しましょう",
+      "pendingCheckoutTrialBody": "今日は$0。カードが必要です。いつでも解約でき、課金の前日にメールします。",
+      "pendingCheckoutTrialCta": "無料トライアルを再開",
+      "pendingCheckoutClassLine": "クラスには{count}人の生徒がいます。無料は{limit}人までです。",
+      "checkoutAbandonPrompt": "何が止まりましたか？",
+      "checkoutAbandonCard": "カードが必要だった",
+      "checkoutAbandonPrice": "料金",
+      "checkoutAbandonSchool": "学校が払う",
+      "checkoutAbandonPro": "Proで何が増えるか見たかった",
+      "checkoutAbandonLooking": "見ていただけ",
+      "checkoutAbandonThanks": "ありがとうございます。参考になります。",
       "paymentFailedTitle": "Teacher Proのお支払いが完了しませんでした",
       "paymentFailedBody": "カードが承認されなかったため、Teacher Proの前回の更新が未払いです。Proはあと数日使えます。クラス数無制限とレポートを続けるには、カード情報を更新してください。",
       "paymentFailedBodyPaused": "カードが承認されなかったため、Teacher Proは一時停止中です。カード情報を更新すると、クラス数無制限とレポートがすぐに戻ります。",
@@ -16112,23 +16137,28 @@ const ja = {
         "hint": "生徒一人ひとりに、そのラウンドの間、実力の近いライバルが一人つきます。"
       },
       "studentCap": "生徒 {{count}} / {{limit}} 人",
+      "studentCapHeadsUpFull": "名簿がいっぱいです。ライブゲーム中は新しい生徒も参加できます。退出した生徒を削除すると枠が空きます。",
+      "studentCapHeadsUpOver": "ライブゲーム中に無料枠を超えて{{over}}人が参加しました。新しい生徒はライブゲーム中のみ参加できます。退出した生徒を削除すると枠が空きます。",
+      "studentCapHeadsUpCeiling": "退出した生徒を削除するかProにするまで、新しい生徒は参加できません。",
       "studentCountPro": "生徒 {{count}} 人",
       "cardSeeAllStudents": "生徒 {{count}} 人をすべて見る",
       "cardRosterTitle": "{{name}} の生徒",
       "cardClassReport": "クラスのレポート",
+      "assignTitle": "宿題",
+      "assignCta": "宿題を出す",
       "presets": {
-        "title": "クイック設定",
+        "title": "クラスでどう遊ぶ？",
         "fridayBattle": {
           "name": "金曜単語バトル",
-          "desc": "チーム戦 · 前回のリスト · 速くてにぎやか"
+          "desc": "2チームで授業の単語を探して競争"
         },
         "sped": {
           "name": "サポート (SPED)",
-          "desc": "少ない単語 · 長めの時間 · 大きな文字"
+          "desc": "単語が少なめで、文字が大きい"
         },
         "standard": {
           "name": "標準",
-          "desc": "全員が個人戦・3分"
+          "desc": "全員が個人戦"
         }
       },
       "playStyle": {
@@ -16331,7 +16361,6 @@ const ja = {
     },
     "lesson": {
       "sectionTitle": "あなたのレッスン",
-      "sectionHint": "レッスンは単語リストです。クラス全員でライブで遊ぶことも、生徒が自分で練習できるように共有することもできます。",
       "pasteWords": "単語リストを貼り付け",
       "pasteWordsPlaceholder": "1行に1単語、またはカンマ区切り",
       "pasteWordsParsed": "{count}語を読み込みました",
@@ -16442,6 +16471,10 @@ const ja = {
       "typeLabel": "課題タイプ",
       "practiceMode": "練習モード",
       "duelChallenge": "デュエルチャレンジ",
+      "practiceHint": "単語カード、クイズ、スペル練習",
+      "duelHint": "クラスメートと単語で対戦",
+      "alreadyAssignedNote": "このクラスにはもうこのリストがあります。もう一度出すと、期限とアクティビティだけが更新されます。",
+      "assignTo": "{{name}}に出す",
       "lessonLabel": "レッスンを選択",
       "selectLesson": "レッスンを選択",
       "words": "単語",
@@ -16624,7 +16657,6 @@ const ja = {
     },
     "reports": {
       "freeOtherClasses": "無料プランで見られるのは最初のクラスです。Proならこちらも見られます：",
-      "valueLine": "毎回のゲームのあとに、各クラスが見逃した単語、手助けが必要な生徒、次に練習することがわかります。",
       "homeworkShortcut": "宿題の結果",
       "lockedValue": "クラスが見逃した単語は、毎回のゲーム結果画面で無料で見られます。レポートでは、すべてのゲームを通して、手助けが必要な生徒を一人ずつ確認できます。",
       "emptyClass": {
@@ -16845,6 +16877,11 @@ const ja = {
         "averageScoreEmpty": "—",
         "upgrade": "Teacher Pro {{price}} で各生徒の詳細を見る",
         "never": "なし",
+        "testRun": {
+          "name": "あなた",
+          "badge": "テストプレイ",
+          "note": "ハイライトされた行は、生徒として遊んだあなたの記録です。表示されるのはあなただけで、クラスの集計には含まれません。"
+        },
         "parentShare": {
           "title": "保護者と共有",
           "generated": "{{date}} 時点の進捗",
@@ -17017,17 +17054,14 @@ const ja = {
       "homeCta": "今週を見る"
     },
     "proPowered": {"hint": "Teacher Pro プランの機能です"},
-    "trialUsage": {"lead": "お試し期間中の利用:", "games_one": "クラスゲーム{count}回", "games_other": "クラスゲーム{count}回", "students_one": "生徒{count}人を記録", "students_other": "生徒{count}人を記録", "practice_one": "練習{count}回", "practice_other": "練習{count}回"},
-    "schoolBulkCta": {
-      "text": "学校全体で使っていますか？",
-      "link": "学校向け価格を見る"
-    }
+    "trialUsage": {"lead": "お試し期間中の利用:", "games_one": "クラスゲーム{count}回", "games_other": "クラスゲーム{count}回", "students_one": "生徒{count}人を記録", "students_other": "生徒{count}人を記録", "practice_one": "練習{count}回", "practice_other": "練習{count}回"}
   },
   "education": {
     "race": {
       "claimedCount": "{claimed}/{total} ゲット済み",
       "takenBy": "{word}は{name}が先にゲット",
       "youClaimed": "{word}ゲット！+{bonus}",
+      "listCleared": "クラスで授業の単語を{count}個ぜんぶ見つけた！🎉",
       "claimedBy": "{name}が{word}をゲット！",
       "projectorTitle": "ワードレース"
     },
@@ -17594,10 +17628,10 @@ const ja = {
       "shareGapPracticeHome": "家庭で練習する単語",
       "shareGapEmpty": "まだ共有するクラスギャップはありません。クラスゲームをプレイしてから、このカードを保護者と共有してください。",
       "shareGapEmptyText": "{{lesson}}：まだ共有するクラスギャップはありません",
-      "startReteachLive": "3分再指導ライブを開始",
-      "postReteachGoogleClassroom": "3分再指導を Google Classroom に投稿",
-      "postReteachGoogleClassroomTitle": "3分間の復習ライブ：{{lesson}}",
-      "postReteachGoogleClassroomBody": "リンクを開いて、取りこぼした単語で3分間のライブを始めましょう：{{missed}}。生徒はクラスのストリームから参加します。",
+      "startReteachLive": "2分再指導ライブを開始",
+      "postReteachGoogleClassroom": "2分再指導を Google Classroom に投稿",
+      "postReteachGoogleClassroomTitle": "2分間の復習ライブ：{{lesson}}",
+      "postReteachGoogleClassroomBody": "リンクを開いて、取りこぼした単語で2分間のライブを始めましょう：{{missed}}。生徒はクラスのストリームから参加します。",
       "assignPracticeGoogleClassroom": "練習課題を Google Classroom に割り当て",
       "assignPracticeGoogleClassroomTitle": "見逃した単語の練習：{{lesson}}",
       "assignPracticeGoogleClassroomBody": "リンクを開き、見逃した単語を家庭で練習: {{missed}}。終わったら提出してください。",
@@ -17649,9 +17683,9 @@ const ja = {
       "assignUnpluggedGoogleClassroom": "デバイスなしの復習をGoogle Classroomで出す",
       "assignUnpluggedGoogleClassroomTitle": "デバイスなしの復習宿題：{{lesson}}",
       "assignUnpluggedGoogleClassroomBody": "デバイスなしの宿題：リンクを開き、取りこぼした単語の練習シートを印刷して練習しましょう：{{missed}}。生徒のデバイスは不要です。終わったら提出してください。",
-      "assignMissGapLiveGoogleClassroom": "取りこぼした単語の3分ライブをGoogle Classroomで出す",
-      "assignMissGapLiveGoogleClassroomTitle": "取りこぼした単語の3分ライブ：{{lesson}}",
-      "assignMissGapLiveGoogleClassroomBody": "リンクを開いて、取りこぼした単語で3分間のライブを始めましょう：{{missed}}。生徒はGoogle Classroomから参加します。無料のGoogle Workspace for Educationで使え、Education Plusは不要です。",
+      "assignMissGapLiveGoogleClassroom": "取りこぼした単語の2分ライブをGoogle Classroomで出す",
+      "assignMissGapLiveGoogleClassroomTitle": "取りこぼした単語の2分ライブ：{{lesson}}",
+      "assignMissGapLiveGoogleClassroomBody": "リンクを開いて、取りこぼした単語で2分間のライブを始めましょう：{{missed}}。生徒はGoogle Classroomから参加します。無料のGoogle Workspace for Educationで使え、Education Plusは不要です。",
       "launchMissGapQuestionPackLive": "取りこぼした単語の問題でライブを始める",
       "missGapQuestionPackTitle": "取りこぼした単語の問題集：{{lesson}}",
       "unpluggedReteachHint": "生徒は印刷した練習シートで答えます。端末は不要です",
@@ -17771,7 +17805,7 @@ const ja = {
     "classroomAddon": {
       "eyebrow": "Google Classroom Marketplace",
       "title": "miss-gap Liveを割り当て",
-      "subtitle": "取りこぼした語の3分LiveをClassworkにワンクリックで割り当て。無料のGoogle Workspace for Educationで使えます。QuizletのClassroomアドオンはEducation Plus必須。クラス語のみで、生徒名は含みません。",
+      "subtitle": "取りこぼした語の2分LiveをClassworkにワンクリックで割り当て。無料のGoogle Workspace for Educationで使えます。QuizletのClassroomアドオンはEducation Plus必須。クラス語のみで、生徒名は含みません。",
       "assignLive": "miss-gap LiveをClassroomに割り当て",
       "freeWorkspaceFoil": "無料のGoogle Workspace for Educationで動作。QuizletのClassroomアドオンはEducation Plus必須ですが、LexiClashはGoogle共有ダイアログを使うのでPlus不要です。",
       "lessonLabel": "レッスン名",
@@ -17792,7 +17826,7 @@ const ja = {
         "modeClassic": "Classic Unplugged：クラス/チームがプロジェクターで相談",
         "modeTeam": "Team Tiles Unplugged：共有タイルボード、教師が採点",
         "modeReteach": "Unplugged reteach Live：プリント + プロジェクター",
-        "modeLive3min": "3分 reteach Live：プロジェクター + 成績連携",
+        "modeLive3min": "2分 reteach Live：プロジェクター + 成績連携",
         "timerNote": "{{seconds}}秒タイマー",
         "cefrNote": "CEFR {{level}} ギャップ",
         "openLive": "計画した Live を開く",
@@ -18678,7 +18712,7 @@ const ja = {
         "blooketTitle": "Blooket：手動の「Gaps Set」",
         "blooketBody": "Questionsレポートを Incorrect% で並べ替え、Opportunities for Growth（Plus）を確認し、上位のmissをメモしてから Edit / Question Bank で「Gaps Set」を作り、宿題や集中復習として出します。診断は速いですが、reteachセットは手作業です。",
         "lexiTitle": "LexiClash：miss-gapからの自動ディープリンク（#1124）",
-        "lexiBody": "前回レッスンのmissチップと教師の進捗には、すでに Unplugged / 3分 reteach Live のディープリンクがあります。ワンクリックでmiss単語をLiveに渡せます。「Gaps Set」も Question Bank も不要です。",
+        "lexiBody": "前回レッスンのmissチップと教師の進捗には、すでに Unplugged / 2分 reteach Live のディープリンクがあります。ワンクリックでmiss単語をLiveに渡せます。「Gaps Set」も Question Bank も不要です。",
         "citePrefix": "Blooket教師ガイド:",
         "citeLabel": "Identify knowledge gaps in Blooket reports",
         "citeSuffix": " — Workflow 2: Build a Targeted Follow-Up Set (「Gaps Set」).",
@@ -18900,6 +18934,7 @@ const ja = {
         "joinClassLine": "先生のゲームはちょうど終わりました。今クラスに参加すれば、次のゲームに入れます。",
         "nextGameToast": "そのゲームはちょうど終わりました。クラスには参加済みなので、次のゲームに入れます。",
         "title": "このゲームは終了しました",
+        "restart": "ゲームを再開",
         "retry": "もう一度試す",
         "toClass": "自分のクラスへ",
         "newCode": "新しいコードを入力",
@@ -19006,18 +19041,18 @@ const ja = {
       },
       "session": {
         "warmUp": {
-          "name": "5分ウォームアップ",
+          "name": "2分ウォームアップ",
           "when": "授業のはじめに。季節のことばで1ボード遊べば、みんなの頭が動き出します。",
           "whenShort": "授業のはじめに"
         },
         "exitTicket": {
           "name": "振り返りクイズ",
-          "when": "最後の3分で。短いクイズで、今日のことばが身についたかがわかります。",
+          "when": "最後の2分で。短いクイズで、今日のことばが身についたかがわかります。",
           "whenShort": "授業の終わりに"
         },
         "brainBreak": {
           "name": "気分転換タイム",
-          "when": "集中が切れてきたら。Blastを3分、準備するリストはありません。",
+          "when": "集中が切れてきたら。Blastを2分、準備するリストはありません。",
           "whenShort": "集中が切れたときに"
         },
         "icebreaker": {
@@ -19390,6 +19425,11 @@ const ja = {
     "badge": "{count}日連続",
     "freezeReady": "ストリークフリーズ準備OK。1日休んでもストリークは続きます",
     "freezeUsed": "ストリークフリーズがストリークを守りました！",
+    "dayMoment": {
+      "started": "ストリーク開始！",
+      "extended": "{days}日連続！",
+      "tomorrow": "明日もプレイして{days}日に"
+    },
     "streak_freeze_toast_message": "ストリークフリーズを使用：{day}を守りました · 残り{remaining}回",
     "flame": {
       "dayStreak": "日連続",
@@ -22561,6 +22601,10 @@ const ja = {
     }
   },
   "eduStudent": {
+    "countdown": {
+      "goal": "授業の単語を{count}個さがそう！",
+      "goalBonus": "1語につき+{bonus}点"
+    },
     "mode": {
       "vocabQuiz": {
         "rule": "ヒントを読んで、合う単語をタップ。速く正確に答えるほど高得点。"
@@ -22588,19 +22632,34 @@ const ja = {
       "studyLearned_other": "{count}語おぼえた"
     },
     "recall": {
-      "intro": "まず目を通して、そのあと短いクイズで覚えたかチェックしよう。",
+      "intro": "単語をタップすると意味が見られるよ。",
       "start": "クイズをはじめる",
       "question": "この意味の単語はどれ？",
       "spellQuestion": "この意味の単語を組み立てよう",
       "progress": "{total}語中{mastered}語おぼえた",
       "streak": "{count}連続！",
       "correct": "正解！",
-      "wrongLead": "おしい！正解はこれ：",
+      "wrongLead": "だいじょうぶ、正解はこれ：",
       "next": "次へ",
       "practiceAgain": "もう一度練習する",
       "readyLocked": "{count}語ぜんぶおぼえたら「準備OK」を押せるよ",
       "quickRecall": "クイック復習",
-      "finished": "全部思い出せた。すごい！"
+      "finished": "全部思い出せた。すごい！",
+      "wrongComeback": "この単語はもうすぐまた出てくるから、もう一回チャレンジできるよ。",
+      "peeked": "{total}語中{count}語チェック",
+      "multiplier": "×{count}",
+      "scoreLabel": "{score}ポイント",
+      "finishTitle_one": "この単語、おぼえたね！",
+      "finishTitle": "{count}語ぜんぶおぼえたね！",
+      "finishTitle_other": "{count}語ぜんぶおぼえたね！",
+      "finishScore": "{score}ポイント",
+      "bestCombo": "最高コンボ ×{count}",
+      "newBest": "自己ベスト！",
+      "stars": "星{count}つ（3つ中）",
+      "beatScore": "もう一回やって{score}をこえよう",
+      "buildIntro": "今日の単語を見てみよう。このあと、バラバラの文字から1つずつ組み立てるよ。",
+      "buildStart": "組み立てスタート",
+      "buildQuestion": "この単語を組み立てよう"
     },
     "exit": {
       "title": "ゲームをぬける？",
@@ -23514,7 +23573,7 @@ const ja = {
       "challenge": {
         "title": "今週のクラスチャレンジ",
         "lastTitle": "先週のチャレンジ：結果が出ています",
-        "emptyHint": "単語リストを1週間開いておきましょう。生徒はライブゲームなしで、クラスページからいつでも遊べます。",
+        "emptyHint": "生徒はライブゲームなしで、今週いつでも遊べます。",
         "start": "「{list}」を7日間開く",
         "pick": "単語リストを選ぶ",
         "untitled": "単語リスト",
@@ -23632,14 +23691,14 @@ const ja = {
         "language": "ゲームの言語"
       },
       "cue": {
-        "first": "はじめてのゲームなら、5分のウォームアップが気軽です。",
-        "closeOut": "今日はもう遊びました。3分の振り返りクイズでクラスをしめくくりませんか？",
+        "first": "はじめてのゲームなら、2分のウォームアップが気軽です。",
+        "closeOut": "今日はもう遊びました。2分の振り返りクイズでクラスをしめくくりませんか？",
         "season": {
-          "school": "新学期のことばを用意しました。5分のウォームアップはいかが？",
-          "autumn": "秋のことばを用意しました。5分のウォームアップはいかが？",
-          "winter": "冬のことばを用意しました。5分のウォームアップはいかが？",
-          "spring": "春のことばを用意しました。5分のウォームアップはいかが？",
-          "summer": "夏のことばを用意しました。5分のウォームアップはいかが？"
+          "school": "新学期のことばを用意しました。2分のウォームアップはいかが？",
+          "autumn": "秋のことばを用意しました。2分のウォームアップはいかが？",
+          "winter": "冬のことばを用意しました。2分のウォームアップはいかが？",
+          "spring": "春のことばを用意しました。2分のウォームアップはいかが？",
+          "summer": "夏のことばを用意しました。2分のウォームアップはいかが？"
         }
       }
     },
@@ -23661,7 +23720,7 @@ const ja = {
       "streak": "日連続で授業をしました。この調子！",
       "busiest": "はクラスが一番よく遊ぶ曜日です",
       "topClass": "{{name}}の今週のゲーム数。一番アクティブなクラスです",
-      "quiet": "日間ゲームなし。3分のラウンドで盛り上がります。",
+      "quiet": "日間ゲームなし。2分のラウンドで盛り上がります。",
       "reach": "人の生徒がコード1つで参加できます",
       "month": "直近30日のゲーム数"
     },

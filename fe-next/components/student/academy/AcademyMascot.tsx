@@ -10,9 +10,25 @@
 
 import { m } from 'framer-motion';
 import { useEduReducedMotion } from '@/lib/education/motion/useEduReducedMotion';
-import { Mascot } from '@/components/ui/Mascot';
+import Image from 'next/image';
+import { Mascot, type MascotVariant } from '@/components/ui/Mascot';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { AcademyMascotMood } from './academyMascotMood';
+
+/**
+ * Cut-out (transparent) twins of the moods Lexi shows on the map. The shared
+ * dark/white-background art is a square on top of the daytime sky, so the map
+ * uses these instead. Regenerate with scripts/mascot_clear_background.py.
+ */
+const CLEAR_ART: Partial<Record<MascotVariant, string>> = {
+  happy: '/mascot/winner-calm.webp',
+  celebration: '/mascot/celebration-calm.webp',
+  scared: '/mascot/scared-calm.webp',
+  knight: '/mascot/knight-calm.webp',
+  encouraging: '/mascot/encouraging-calm.webp',
+  waving: '/mascot/waving-calm.webp',
+  gaming: '/mascot/play-calm.webp',
+};
 
 interface Props {
   mood: AcademyMascotMood;
@@ -23,7 +39,7 @@ export function AcademyMascot({ mood, reducedMotion }: Props) {
   const { t } = useLanguage();
   const osReduced = useEduReducedMotion();
   const still = reducedMotion || !!osReduced;
-  const line = t(mood.lineKey, mood.lineKey, mood.params);
+  const line = mood.lineKey ? t(mood.lineKey, mood.lineKey, mood.params) : null;
 
   return (
     <m.div
@@ -37,8 +53,21 @@ export function AcademyMascot({ mood, reducedMotion }: Props) {
       {/* xs art is 100px; the negative margin pulls its footprint to ~64px so
           the bubble row stays shorter than the hero button. */}
       <span aria-hidden="true" className="-m-[18px] shrink-0">
-        <Mascot variant={mood.variant} size="xs" animated={!still} clipBorder="none" />
+        {CLEAR_ART[mood.variant] ? (
+          <Image
+            data-testid="academy-mascot-art"
+            src={CLEAR_ART[mood.variant]!}
+            alt=""
+            width={100}
+            height={100}
+            unoptimized
+            className="h-[100px] w-[100px] object-contain drop-shadow-lg"
+          />
+        ) : (
+          <Mascot variant={mood.variant} size="xs" animated={!still} clipBorder="none" />
+        )}
       </span>
+      {line && (
       <span className="relative mb-3 ms-1 max-w-[16rem] rounded-neo border-2 border-neo-black bg-neo-cream px-2.5 py-1 font-neo-display text-xs font-bold leading-snug text-neo-black shadow-edu-lip-sm sm:text-sm">
         <span
           aria-hidden="true"
@@ -48,6 +77,7 @@ export function AcademyMascot({ mood, reducedMotion }: Props) {
           {line}
         </span>
       </span>
+      )}
     </m.div>
   );
 }

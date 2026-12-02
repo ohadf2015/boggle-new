@@ -107,9 +107,13 @@ const es = {
   },
   // @holiday:start
   "holiday": {
+    "home": {
+      "line": "Juegos festivos, regalos diarios y juegos de fiesta para toda la familia, solo esta temporada.",
+      "cta": "Abrir el rincón festivo",
+      "opens": "Abre el {date}"
+    },
     // @holiday-arcade:start
     "arcade": {
-      "wordSection": "Juegos de palabras",
       "lobby": {
         "home": "Inicio",
         "night": "Noche {n} de {total}",
@@ -145,12 +149,17 @@ const es = {
         "combo": "Combo x{count}",
         "timeLeft_one": "Queda {count} segundo",
         "timeLeft_other": "Quedan {count} segundos",
-        "yourScore": "Las monedas salen de la puntuación del jugador 1"
+        "yourScore": "Las monedas salen de la puntuación del jugador 1",
+        "yourTurn": "¡{name}, te toca!",
+        "toBeat": "Puntos a superar: {score}",
+        "scoreboard": "Marcador",
+        "mult": "¡x{n}!",
+        "onFire": "¡Estás que te sales!"
       },
       "latke": {
         "title": "Latkes al vuelo",
         "blurb": "Dales la vuelta a los latkes cuando estén dorados. ¡Que no se quemen!",
-        "how": "Toca un latke cuando el anillo llegue a la franja dorada. Dale la vuelta por los dos lados para servirlo.",
+        "how": "Toca un latke cuando su anillo llegue a la franja dorada",
         "win": "¡Doraditos! Menuda fritura",
         "over": "La sartén se ha enfriado",
         "turnWin": "¡Leyenda de los latkes!",
@@ -159,17 +168,24 @@ const es = {
         "cheer": "¡Mira qué crujientes y dorados!",
         "early": "¡Todavía no!",
         "cough": "*cof, cof* Un pelín quemado…",
-        "burnt": "¡Quemado!"
+        "burnt": "¡Quemado!",
+        "star": "¡Latke estrella! Un giro perfecto vale el triple",
+        "level1": "¡Un cuarto latke a la sartén!",
+        "level2": "¡El aceite está cada vez más caliente!",
+        "level3": "¡Cinco latkes a la vez!",
+        "level4": "¡Hora punta en los fogones!",
+        "finale": "¡Se acabó la fritura! Latkes servidos: {n}",
+        "finaleWin": "¡Qué fritura! Latkes servidos: {n}"
       },
       "spin": {
         "title": "Batalla de perinolas",
         "blurb": "Lanza tu perinola al ruedo. Gana la última que siga girando.",
-        "how": "Desliza para lanzar tu perinola azul. ¡Derriba a las demás y no dejes de girar!",
+        "how": "Desliza con fuerza para lanzar y toca a un rival para embestirlo",
+        "swipe": "¡Desliza hacia arriba para lanzar!",
         "win": "¡Campeón de la perinola!",
         "over": "Las perinolas han hablado",
         "turnWin": "¡Campeón de la perinola!",
         "turnOver": "¡Todas al suelo!",
-        "round": "Ronda {n} de {total}",
         "roundOf": "Ronda {n} de {total}",
         "youWin": "¡La tuya sigue girando!",
         "knocked": "¡Al suelo! A por la siguiente ronda",
@@ -179,28 +195,64 @@ const es = {
           "hei": "¡Hei! +{gelt} monedas de chocolate",
           "shin": "Shin: +{gelt} monedas de chocolate",
           "pe": "Pe: +{gelt} monedas de chocolate"
-        }
+        },
+        "pushes": "Empujones: {count}",
+        "rain": "¡Lluvia de monedas! Pasa por encima",
+        "ko": "¡KO!",
+        "koCheer": "¡Campeón de los choques!",
+        "level1": "Ronda 2: ¡entra una cuarta perinola!",
+        "level2": "Ronda 3: ¡cuidado con la megaperinola!",
+        "level3": "¡Se acabaron las buenas maneras!",
+        "level4": "¡Última ronda!",
+        "finale": "¡Las perinolas han hablado! Rondas ganadas: {n}",
+        "finaleWin": "¡Campeón del giro! Rondas ganadas: {n}"
+      },
+      "catch": {
+        "title": "Atrapa sufganiyot",
+        "blurb": "Atrapa los dónuts que caen y esquiva los latkes quemados.",
+        "how": "Mueve el plato para atrapar los dónuts",
+        "win": "¡Maestro del dónut!",
+        "over": "La pastelería ha cerrado",
+        "turnWin": "¡Plato hasta arriba!",
+        "turnOver": "¡Se acabó el tiempo!",
+        "frenzy": "¡TORMENTA DE DÓNUTS!",
+        "frenzyCheer": "¡Llueven sufganiyot!",
+        "burnt": "¡Quemado!",
+        "cough": "*cof cof* ¿Quién ha tirado un latke quemado?",
+        "splat": "¡Chof!",
+        "oops": "¡Nooo, la mermelada!",
+        "goldenComing": "¡Ahí viene un dónut dorado!",
+        "level1": "¡Ojo, latkes quemados!",
+        "level2": "¡Dónuts que zigzaguean!",
+        "level3": "¡Caen de dos en dos!",
+        "level4": "¡Cada vez más rápido!",
+        "finale": "¡La pastelería cierra!",
+        "finaleWin": "¡Menudas manos!"
       },
       "presents": {
-        "miss": "¡Uy! Apunta al trineo",
-        "lives_one": "Queda {count} regalo",
-        "lives_other": "Quedan {count} regalos",
         "title": "Torre de regalos",
         "blurb": "Suelta los regalos que se balancean sobre el trineo de Papá Noel. ¿Hasta dónde llegarás?",
-        "how": "Toca para soltar el regalo. Si cae justo encima, la torre queda perfecta.",
+        "how": "Toca para soltar el regalo sobre la torre",
         "win": "¡Trineo hasta arriba!",
-        "over": "¡Cataplum! Los regalos salieron volando",
+        "over": "El trineo ya está cargado por hoy",
         "turnWin": "¡Menuda torre!",
-        "turnOver": "¡Cataplum!",
+        "turnOver": "¡Se acabó el tiempo!",
         "perfect": "¡Encaje perfecto!",
         "cheer": "¡Papá Noel va a necesitar un trineo más grande!",
         "topple": "¡CATAPLUM!",
-        "facepalm": "Ay, no… los renos no pueden ni mirar"
+        "facepalm": "Ay, no… los renos no pueden ni mirar",
+        "golden": "¡Regalo dorado! +300",
+        "level1": "¡La grúa acelera!",
+        "level2": "¡Se levanta viento!",
+        "level3": "¡Balanceos más rápidos!",
+        "level4": "¡Ventisca!",
+        "finale": "Torre más alta: {n}",
+        "finaleWin": "¡Hasta el cielo! Torre más alta: {n}"
       },
       "splat": {
         "title": "Bolazos de nieve",
         "blurb": "Acierta a los elfos y al gremlin travieso. ¡A la mascota no!",
-        "how": "Toca o desliza para lanzar una bola de nieve. El gremlin da más puntos. ¡Deja en paz a la mascota!",
+        "how": "Toca o desliza para lanzar. ¡A la mascota no!",
         "win": "¡Campeón de las bolas de nieve!",
         "over": "El fuerte de nieve aguantó",
         "turnWin": "¡Bolazo total!",
@@ -208,28 +260,47 @@ const es = {
         "gotcha": "¡Te pillé, gremlin!",
         "cheer": "¡Qué brazo!",
         "oops": "¡Uy!",
-        "mascotLine": "¡Eh! ¡A mí no!"
+        "mascotLine": "¡Eh! ¡A mí no!",
+        "party": "¡FIESTA DE DUENDES!",
+        "partyCheer": "¡Duendes por todas partes! ¡A por ellos!",
+        "level1": "¡Salen más duendes!",
+        "level2": "¡Cada vez son más rápidos!",
+        "level3": "¡Cuidado, la mascota no para de asomarse!",
+        "level4": "¡Gran final con nevada!",
+        "finale": "Bolas que dieron en el blanco: {n}",
+        "finaleWin": "¡Leyenda de la nieve! Bolas en el blanco: {n}"
+      },
+      "dash": {
+        "title": "Trineo a toda pastilla",
+        "blurb": "Vuela sobre los tejados, coge los regalos y esquiva a los búhos.",
+        "how": "Mantén pulsado para subir y suelta para bajar",
+        "win": "¡Menudo botín de regalos!",
+        "over": "El trineo se queda aparcado esta noche",
+        "turnWin": "¡Piloto de primera!",
+        "turnOver": "¡Se acabó el tiempo!",
+        "near": "¡Por los pelos! +{n}",
+        "owlHit": "¡Uuh! ¡Perdón, búho!",
+        "smokeHit": "*cof cof* ¡Humo de chimenea!",
+        "starComing": "¡Coge la estrella!",
+        "turbo": "¡TURBO DE RENOS!",
+        "turboCheer": "¡Fiuuu! ¡Nadie nos para!",
+        "level1": "¡Salen los búhos!",
+        "level2": "¡Más velocidad!",
+        "level3": "¡Escuadrón de búhos!",
+        "level4": "¡A toda máquina hasta medianoche!",
+        "finale": "¡Hora de aterrizar!",
+        "finaleWin": "¡El mejor piloto de Papá Noel!"
       },
       "back": "Volver al arcade",
       "scoreLabel": "Puntos",
       "pause": "Pausa",
       "resume": "Seguir jugando",
-      "rackHint": "Toca letras para formar una palabra",
-      "erase": "Borrar",
-      "submit": "Listo",
-      "shuffle": "Mezclar",
-      "great": "¡Muy bien!",
       "loading": "Cargando el arcade…",
-      "loadError": "No pudimos empezar este juego.",
-      "retry": "Reintentar",
-      "play": "Jugar",
       "coinNote": "Cada partida cuenta para el reto festivo de hoy. Las monedas tienen un límite diario.",
       "tileTitle": "Arcade festivo",
-      "tileSubtitle": "Juegos de fiesta en familia y juegos de palabras, solo esta temporada",
+      "tileSubtitle": "Juegos de fiesta para toda la familia, solo esta temporada",
       "tileLocked": "Abre el {date}",
       "shareText": "¡Hice {score} puntos en {game} en LexiClash! ¿Me superas?",
-      "wordsFound_one": "{count} palabra",
-      "wordsFound_other": "{count} palabras",
       "saving": "Guardando tu puntuación…",
       "saveError": "No pudimos guardar esta ronda. Igual cuenta para hoy.",
       "coins_one": "+{count} moneda",
@@ -239,14 +310,6 @@ const es = {
       "share": "Compartir",
       "hub": "Todos los juegos",
       "signIn": "Inicia sesión para ganar monedas",
-      "reject": {
-        "short": "Muy corta",
-        "letters": "No están todas esas letras",
-        "dup": "Esa ya la usaste",
-        "unknown": "No está en nuestro diccionario",
-        "offline": "Fallo de conexión, prueba otra vez",
-        "all": "Usa todas las letras de la caja"
-      },
       "hanukkah": {
         "title": "Arcade de Janucá",
         "subtitle": "Juegos rápidos para la Fiesta de las Luces"
@@ -255,108 +318,45 @@ const es = {
         "title": "Arcade de Navidad",
         "subtitle": "Juegos rápidos mientras cae la nieve"
       },
-      "oil": {
-        "title": "Aceite para 8 noches",
-        "blurb": "Cada palabra mantiene encendida la menorá. Llega a la octava noche.",
-        "win": "¡Las ocho velas encendidas!",
-        "over": "Se acabó el aceite",
-        "nightLit": "La noche {night} ya brilla",
-        "miracle": "¡Milagro! La última gota aguanta",
-        "nightOf": "Noche {night} de {total}",
-        "candlesLit_one": "{count} vela encendida",
-        "candlesLit_other": "{count} velas encendidas",
-        "oilLevel": "Aceite restante",
-        "hint": "Las palabras largas echan más aceite"
-      },
-      "sleigh": {
-        "title": "Trineo de letras",
-        "blurb": "Forma una palabra en cada chimenea para dejar caer un regalo.",
-        "win": "¡Todos los regalos entregados!",
-        "over": "Se acabó el reparto",
-        "bells_one": "Queda {count} cascabel",
-        "bells_other": "Quedan {count} cascabeles",
-        "hint": "Forma una palabra antes de que pase la chimenea",
-        "missed": "¡Se escapó esa chimenea!"
-      },
-      "snowball": {
-        "title": "Guerra de bolas de nieve",
-        "blurb": "Atrapa las palabras reales y devuelve las falsas.",
-        "win": "¡Menuda guerra de nieve!",
-        "over": "Fin de la guerra de nieve",
-        "catch": "Atrapar",
-        "toss": "Lanzar",
-        "combo": "¡{count} seguidas!",
-        "hint": "Desliza hacia arriba para atrapar una palabra real y de lado para lanzar una falsa",
-        "oops": "¡Brrr, esa era falsa!"
-      },
-      "wrap": {
-        "title": "Envuélvelo",
-        "blurb": "Ordena las letras de cada regalo antes de que se caiga de la cinta.",
-        "win": "¡Todos los regalos envueltos!",
-        "over": "La cinta ganó esta vez",
-        "hint": "Usa todas las letras para envolver el regalo",
-        "missed": "¡Ese regalo se escapó!",
-        "misses_one": "Te queda {count} fallo",
-        "misses_other": "Te quedan {count} fallos",
-        "mystery": "¡Regalo sorpresa abierto!",
-        "mysteryHint": "¡Regalo sorpresa! Aquí se esconde una palabra navideña"
-      },
-      "dreidel": {
-        "title": "Duelo de perinola",
-        "blurb": "Gira, encuentra palabras y gana las monedas. Gana quien llegue a 10.",
-        "win": "¡Te llevaste todas las monedas!",
-        "over": "La perinola eligió al otro lado",
-        "you": "Tú",
-        "bot": "Bot",
-        "yourSpin": "Te toca girar…",
-        "botSpin": "Gira el bot…",
-        "botThinking": "El bot está pensando…",
-        "botFound": "El bot encontró {word}",
-        "giveUp": "Pasar el turno",
-        "goal": "Gana quien llegue a {count} monedas",
-        "needLetter": "Tu palabra necesita la letra {letter}",
-        "needLong": "Con Guímel necesitas una palabra de {count} letras o más",
-        "pot": "Bote: {count}",
-        "rule": {
-          "nun": "Nun: no pasa nada en este turno",
-          "gimel": "¡Guímel! Una palabra de {count}+ letras se lleva todo el bote",
-          "hei": "¡He! Cualquier palabra se lleva la mitad",
-          "shin": "Shin: busca una palabra con {letter} o pon una moneda"
-        },
-        "result": {
-          "nun": {
-            "win": "Nun, no pasa nada",
-            "miss": "Nun, no pasa nada"
-          },
-          "gimel": {
-            "win": "¡Guímel! Todo el bote es tuyo",
-            "miss": "Sin palabra larga, el bote se queda"
-          },
-          "hei": {
-            "win": "¡He! La mitad del bote es tuya",
-            "miss": "Sin palabra, sin monedas esta vez"
-          },
-          "shin": {
-            "win": "¡Te salvaste! No pagas",
-            "miss": "Una moneda va al bote"
-          }
-        },
-        "side": {
-          "nun": "Nun",
-          "gimel": "Guímel",
-          "hei": "He",
-          "shin": "Shin"
+      "newBest": "¡Nuevo récord!",
+      "tieBest": "¡Igualaste tu récord!",
+      "soClose": "¡Por poco! Te faltaron {gap} para tu récord",
+      "bestScore": "Tu récord: {score}",
+      "party": {
+        "tie": "¡Empate!",
+        "scanToJoin": "Escanea para unirte",
+        "needPlayer": "Esperando al primer jugador…",
+        "haveCode": "¿Te unes a una partida en pantalla grande? Escribe el código",
+        "badge": "TV",
+        "bigScreen": "Pantalla grande + móviles",
+        "waiting": "Esperando jugadores…",
+        "start": "¡Empezamos!",
+        "again": "Otra ronda",
+        "players": "Jugadores: {n}",
+        "winner": "¡Gana {name}!",
+        "fullscreen": "Pantalla completa",
+        "joinTitle": "Únete a la fiesta",
+        "namePlaceholder": "Tu nombre",
+        "join": "Entrar",
+        "youreIn": "¡Ya estás dentro! Mira la pantalla grande",
+        "missing": "Esa partida ya terminó. Pide el código nuevo en la pantalla grande",
+        "full": "La fiesta está llena (8 jugadores)",
+        "reconnecting": "Reconectando…",
+        "holdToFly": "MANTÉN PARA VOLAR",
+        "slide": "Desliza para mover tu plato",
+        "tapToThrow": "Toca donde quieras lanzar",
+        "cough": "*cof cof* ¡{name} ha pillado un latke quemado!",
+        "frenzy": "¡{name} ha encontrado el dónut dorado!",
+        "oops": "¡{name} le ha dado a la mascota!",
+        "turbo": "¡{name} ha cogido el turbo!",
+        "codeLabel": "Código",
+        "grabPhones": "¡Coged los móviles y uníos a la fiesta!",
+        "fort": "Fuerte {n}",
+        "howTo": {
+          "catch": "Mueve tu plato en el móvil para atrapar dónuts. ¡Esquiva los latkes quemados!",
+          "splat": "Toca un fuerte en el móvil para lanzar al que asome. ¡A la mascota no!",
+          "dash": "Mantén pulsada la pantalla para subir y suelta para planear. ¡Coge los regalos!"
         }
-      },
-      "sufganiyah": {
-        "title": "Torre de sufganiyot",
-        "blurb": "Une buñuelos que se tocan para formar palabras antes de que se llene la bandeja.",
-        "win": "¡La bandeja aguantó!",
-        "over": "La bandeja se desbordó",
-        "hint": "Arrastra por buñuelos que se tocan para formar una palabra",
-        "pick": "Elige buñuelos que se toquen",
-        "splash": "¡Explosión de mermelada!",
-        "tray": "Bandeja de buñuelos"
       }
     },
     // @holiday-arcade:end
@@ -411,11 +411,11 @@ const es = {
       "eventOnly": "Evento festivo",
       "eventOnlyHint": "Solo durante el evento festivo. Juega una partida cada día para conseguirlo."
     },
-    "toggle": {
-      "label": "Tema festivo",
+    "badge": {
       "hanukkah": "Janucá",
       "christmas": "Navidad",
-      "off": "Sin tema"
+      "swap": "Cambiar a {holiday}",
+      "swapError": "No pudimos cambiar tu fiesta. Inténtalo de nuevo."
     },
     "gift": {
       "hanukkah": {
@@ -960,6 +960,7 @@ const es = {
       "mixedWarning": "Estas listas están en idiomas distintos. El tablero usará letras de {language}.",
       "classMismatch": "Esta clase está en {classLanguage}. El tablero usará letras de {language}.",
       "switched": "Cambiado a {language}. Cada juego usa un solo idioma, así que se quitaron las otras listas.",
+      "pager": "Páginas de listas de palabras",
       "searchLabel": "Buscar listas de palabras",
       "searchPlaceholder": "Busca en tus listas",
       "noMatch": "Ninguna lista coincide con \"{query}\"",
@@ -1104,7 +1105,7 @@ const es = {
       "heading": "Explora los modos educativos",
       "subhead": "Elige el formato adecuado para tu aula — duelos 1v1 rápidos o multijugador en vivo para toda la clase.",
       "duelsTitle": "Duelos de vocabulario (1v1)",
-      "duelsDesc": "Empareja estudiantes para batallas de palabras cara a cara de 2-3 minutos.",
+      "duelsDesc": "Empareja estudiantes para batallas de palabras cara a cara de 2 minutos.",
       "classroomTitle": "Juego de aula en vivo",
       "classroomDesc": "Multijugador para toda la clase; el alumnado entra con un código de clase, sin correo electrónico."
     },
@@ -2296,7 +2297,7 @@ const es = {
     "bubbleBack": "¡Hola de nuevo! ¿Otra ronda?",
     "bubbleBackName": "¡Qué bueno verte, {name}!",
     "bubbleStreak": "¡Racha de {n} días! Sigue así.",
-    "chipFriends": "Amigos",
+    "chipMultiplayer": "En línea",
     "orFriends": "o juega con amigos",
     "tag": {
       "classic": "Original",
@@ -4765,7 +4766,7 @@ const es = {
     "delete": "Eliminar",
     "gold": "Oro",
     "aria": {
-      "levelProgress": "Progreso del nivel: {percent}%",
+      "levelProgress": "Progreso del nivel",
       "overallProgress": "Progreso total: {percent}%",
       "navigation": "Navegación"
     },
@@ -15427,12 +15428,22 @@ const es = {
       "chestDone": "Cofre abierto",
       "streak": "Mantén tu racha de {count} días",
       "streakDone": "Racha encendida hoy",
+      "streakStart": "Enciende tu llama",
       "warmupCta": "Calienta para el juego",
       "questShort": "Misión",
       "play": "Jugar"
     }
   },
   "teacher": {
+    "studentView": {
+      "banner": "Estás viendo lo que ven los alumnos",
+      "bannerShort": "Vista de alumno",
+      "exit": "Salir",
+      "liveRound": "Partida en vivo con bots",
+      "error": "No pudimos cargar las lecciones de esta clase.",
+      "retry": "Reintentar",
+      "studentName": "Tú"
+    },
     "classPage": {
       "noLists": "Esta clase aún no tiene listas de palabras.",
       "coverage": "Encontraron el {pct} % de la lista"
@@ -15696,7 +15707,10 @@ const es = {
       "failureTitle": "Aún no confirmamos Pro",
       "failureBody": "Si te cobramos, el acceso suele llegar en un minuto. Vuelve a comprobarlo, o escríbenos si sigue faltando.",
       "retry": "Comprobar de nuevo",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "signInTitle": "Inicia sesión para terminar de activar Teacher Pro",
+      "signInBody": "Tu pago se realizó. Inicia sesión con la misma cuenta de docente para activar Pro.",
+      "signInCta": "Iniciar sesión"
     },
     "plan": {
       "pro": "Pro",
@@ -15784,7 +15798,6 @@ const es = {
       "weeklyPracticeCta": "Mejora a Teacher Pro — {{price}}/mes",
       "weeklyPracticeHint": "¡Tus estudiantes practicaron esta semana! Mantén el ritmo con clases ilimitadas y analíticas.",
       "classroomWeekTitle": "Esta semana en tu clase",
-      "classroomWeekSubtitle": "Totales de práctica de los alumnos activos en los últimos 7 días.",
       "classroomWeekRegion": "Esta semana en {{classroom}}",
       "classroomWeekStudents": "Alumnos practicando",
       "classroomWeekSessions": "Sesiones de práctica",
@@ -15823,7 +15836,7 @@ const es = {
       "scheduleReteachConfirm": "Live de repaso programado para {{date}} (~{{days}} días). Se abrió la invitación del calendario.",
       "scheduleReteachHint": "Reconstruye las palabras difíciles y vuelve a jugar en unas dos semanas: repaso espaciado que se queda.",
       "unpluggedReteachLiveCta": "Empezar Unplugged reteach Live",
-      "reteachLiveCta": "Empezar reteach Live de 3 min",
+      "reteachLiveCta": "Empezar reteach Live de 2 min",
       "unpluggedReteachLiveFoil": "¿Hoy sin dispositivos para el alumnado? Proyecta los fallos y que respondan en papel.",
       "moodGreat_one": "{{count}} estudiante calificó la última ronda como genial.",
       "moodGreat_other": "{{count}} estudiantes calificaron la última ronda como genial.",
@@ -15841,6 +15854,7 @@ const es = {
       "giftedNoCard": "Sin tarjeta ni renovación: simplemente termina y vuelves al plan gratuito.",
       "giftedUntil": "Pro de cortesía hasta",
       "giftedBadge": "Regalo",
+      "upsellHeroAlt": "Un aula de dibujos de colores jugando a un juego de palabras con la mascota de LexiClash",
       "classLimitTitle": "Has alcanzado el límite de clases",
       "classLimitReached": "Límite de clases alcanzado. Pásate a Teacher Pro para tener clases ilimitadas.",
       "classLimitMessage": "Has creado {{current}} de {{limit}} clases gratuitas. Con Pro puedes tener clases ilimitadas.",
@@ -15914,6 +15928,17 @@ const es = {
       "pendingCheckoutTitle": "Completa tu configuración de Teacher Pro",
       "pendingCheckoutBody": "Iniciaste un pago de Teacher Pro que no se completó. Continúa donde lo dejaste para desbloquear aulas ilimitadas e informes imprimibles.",
       "pendingCheckoutCta": "Reanudar pago",
+      "pendingCheckoutTrialTitle": "Termina de empezar tu prueba gratis de 14 días",
+      "pendingCheckoutTrialBody": "$0 hoy, hace falta una tarjeta, cancela cuando quieras y te escribimos el día antes del cargo.",
+      "pendingCheckoutTrialCta": "Seguir con la prueba gratis",
+      "pendingCheckoutClassLine": "Tu clase tiene {count} estudiantes. Gratis cubre {limit}.",
+      "checkoutAbandonPrompt": "¿Qué te detuvo?",
+      "checkoutAbandonCard": "Necesitaba una tarjeta",
+      "checkoutAbandonPrice": "El precio",
+      "checkoutAbandonSchool": "Lo paga mi escuela",
+      "checkoutAbandonPro": "Quería ver qué añade Pro",
+      "checkoutAbandonLooking": "Solo estaba mirando",
+      "checkoutAbandonThanks": "Gracias — eso ayuda.",
       "paymentFailedTitle": "No se pudo cobrar tu Teacher Pro",
       "paymentFailedBody": "Tu tarjeta fue rechazada y la última renovación de Teacher Pro está pendiente. Pro sigue activo unos días más. Actualiza tu tarjeta para conservar clases e informes ilimitados.",
       "paymentFailedBodyPaused": "Tu tarjeta fue rechazada, así que Teacher Pro está en pausa. Actualiza tu tarjeta y las clases e informes ilimitados vuelven al instante.",
@@ -16039,23 +16064,28 @@ const es = {
         "hint": "Cada estudiante tiene un rival de nivel parecido durante la ronda."
       },
       "studentCap": "{{count}} / {{limit}} alumnos",
+      "studentCapHeadsUpFull": "Lista completa. Los alumnos nuevos aún pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
+      "studentCapHeadsUpOver": "{{over}} se unieron por encima del límite gratuito durante partidas en vivo. Los alumnos nuevos solo pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
+      "studentCapHeadsUpCeiling": "Los alumnos nuevos no podrán unirse hasta que quites a los que ya no están o te pases a Pro.",
       "studentCountPro": "{{count}} alumnos",
       "cardSeeAllStudents": "Ver los {{count}} alumnos",
       "cardRosterTitle": "Alumnos de {{name}}",
       "cardClassReport": "Informe de la clase",
+      "assignTitle": "Tareas",
+      "assignCta": "Asignar tarea",
       "presets": {
-        "title": "Ajustes rápidos",
+        "title": "¿Cómo va a jugar la clase?",
         "fridayBattle": {
           "name": "Batalla de vocabulario del viernes",
-          "desc": "Equipos · tu última lista · rápido y ruidoso"
+          "desc": "Dos equipos compiten por encontrar las palabras de la lección"
         },
         "sped": {
           "name": "Apoyo (SPED)",
-          "desc": "Menos palabras · más tiempo · letra grande"
+          "desc": "Menos palabras y letras más grandes"
         },
         "standard": {
           "name": "Estándar",
-          "desc": "Cada uno por su cuenta · 3 minutos"
+          "desc": "Cada uno juega por su cuenta"
         }
       },
       "playStyle": {
@@ -16258,7 +16288,6 @@ const es = {
     },
     "lesson": {
       "sectionTitle": "Tus lecciones",
-      "sectionHint": "Una lección es una lista de palabras. Juégala en vivo con toda la clase o compártela para que tus alumnos practiquen por su cuenta.",
       "pasteWords": "Pega tu lista de palabras",
       "pasteWordsPlaceholder": "Una palabra por línea o separadas por comas",
       "pasteWordsParsed": "{count} palabras listas",
@@ -16395,7 +16424,6 @@ const es = {
     },
     "reports": {
       "freeOtherClasses": "El plan gratuito incluye tu primera clase. Con Pro ves también estas:",
-      "valueLine": "Después de cada partida, ves qué palabras falló cada clase, quién necesita ayuda y qué practicar a continuación.",
       "homeworkShortcut": "Resultados de las tareas",
       "lockedValue": "Las palabras que falló tu clase aparecen gratis en la pantalla de resultados de cada partida. Los informes añaden quién necesita ayuda, alumno por alumno, en todas tus partidas.",
       "emptyClass": {
@@ -16616,6 +16644,11 @@ const es = {
         "averageScoreEmpty": "—",
         "upgrade": "Más detalles por alumno con Teacher Pro {{price}}",
         "never": "Nunca",
+        "testRun": {
+          "name": "Tú",
+          "badge": "Prueba",
+          "note": "La fila resaltada eres tú jugando como alumno. Solo tú la ves y no cuenta en los datos de la clase."
+        },
         "parentShare": {
           "title": "Compartir con las familias",
           "generated": "Progreso a fecha de {{date}}",
@@ -16799,6 +16832,10 @@ const es = {
       "typeLabel": "Tipo de tarea",
       "practiceMode": "Modo práctica",
       "duelChallenge": "Desafío de duelo",
+      "practiceHint": "Tarjetas, cuestionarios y ortografía con la lista",
+      "duelHint": "Los alumnos retan a un compañero con las palabras",
+      "alreadyAssignedNote": "Esta clase ya tiene esta lista. Si la vuelves a asignar, solo se actualizan la fecha y la actividad.",
+      "assignTo": "Asignar a {{name}}",
       "lessonLabel": "Elegir lección",
       "selectLesson": "Elige una lección",
       "words": "palabras",
@@ -16965,17 +17002,14 @@ const es = {
       "homeCta": "Ver esta semana"
     },
     "proPowered": {"hint": "Incluido en tu plan Teacher Pro"},
-    "trialUsage": {"lead": "Durante tu prueba:", "games_one": "{count} partida de clase", "games_other": "{count} partidas de clase", "students_one": "{count} alumno con seguimiento", "students_other": "{count} alumnos con seguimiento", "practice_one": "{count} sesión de práctica", "practice_other": "{count} sesiones de práctica"},
-    "schoolBulkCta": {
-      "text": "¿Lo usas en todo el centro escolar?",
-      "link": "Consulta precios para centros"
-    }
+    "trialUsage": {"lead": "Durante tu prueba:", "games_one": "{count} partida de clase", "games_other": "{count} partidas de clase", "students_one": "{count} alumno con seguimiento", "students_other": "{count} alumnos con seguimiento", "practice_one": "{count} sesión de práctica", "practice_other": "{count} sesiones de práctica"}
   },
   "education": {
     "race": {
       "claimedCount": "{claimed}/{total} atrapadas",
       "takenBy": "{name} encontró {word} primero",
       "youClaimed": "¡{word} es tuya! +{bonus}",
+      "listCleared": "¡La clase encontró las {count} palabras de la lección! 🎉",
       "claimedBy": "¡{name} se llevó {word}!",
       "projectorTitle": "Carrera de palabras"
     },
@@ -17542,10 +17576,10 @@ const es = {
       "shareGapPracticeHome": "Palabras para practicar en casa",
       "shareGapEmpty": "Aún no hay hueco de clase para compartir. Juega un juego de clase y luego comparte esta tarjeta con los padres.",
       "shareGapEmptyText": "{{lesson}}: aún no hay hueco de clase para compartir",
-      "startReteachLive": "Empezar reteach Live de 3 min",
-      "postReteachGoogleClassroom": "Publicar reteach de 3 min en Google Classroom",
-      "postReteachGoogleClassroomTitle": "Repaso en vivo de 3 min: {{lesson}}",
-      "postReteachGoogleClassroomBody": "Abre el enlace y empieza un juego en vivo de 3 min con las palabras falladas: {{missed}}. Los alumnos entran desde el tablón de la clase.",
+      "startReteachLive": "Empezar reteach Live de 2 min",
+      "postReteachGoogleClassroom": "Publicar reteach de 2 min en Google Classroom",
+      "postReteachGoogleClassroomTitle": "Repaso en vivo de 2 min: {{lesson}}",
+      "postReteachGoogleClassroomBody": "Abre el enlace y empieza un juego en vivo de 2 min con las palabras falladas: {{missed}}. Los alumnos entran desde el tablón de la clase.",
       "assignPracticeGoogleClassroom": "Asignar práctica en Google Classroom",
       "assignPracticeGoogleClassroomTitle": "Practicar palabras falladas: {{lesson}}",
       "assignPracticeGoogleClassroomBody": "Abre el enlace y practica en casa estas palabras: {{missed}}. Entrégalo cuando termines.",
@@ -17598,8 +17632,8 @@ const es = {
       "assignUnpluggedGoogleClassroomTitle": "Tarea de repaso sin pantallas: {{lesson}}",
       "assignUnpluggedGoogleClassroomBody": "Tarea sin dispositivos: abre el enlace, imprime la hoja con las palabras falladas y practica: {{missed}}. Los alumnos no necesitan dispositivo. Entrégala cuando termines.",
       "assignMissGapLiveGoogleClassroom": "Asignar en Google Classroom un juego en vivo con las palabras falladas",
-      "assignMissGapLiveGoogleClassroomTitle": "Juego en vivo de 3 min con las palabras falladas: {{lesson}}",
-      "assignMissGapLiveGoogleClassroomBody": "Abre el enlace y empieza un juego en vivo de 3 min con las palabras falladas: {{missed}}. Los alumnos entran desde Google Classroom. Funciona con Google Workspace for Education gratis, sin Education Plus.",
+      "assignMissGapLiveGoogleClassroomTitle": "Juego en vivo de 2 min con las palabras falladas: {{lesson}}",
+      "assignMissGapLiveGoogleClassroomBody": "Abre el enlace y empieza un juego en vivo de 2 min con las palabras falladas: {{missed}}. Los alumnos entran desde Google Classroom. Funciona con Google Workspace for Education gratis, sin Education Plus.",
       "launchMissGapQuestionPackLive": "Empezar un juego en vivo con preguntas sobre las palabras falladas",
       "missGapQuestionPackTitle": "Preguntas sobre las palabras falladas: {{lesson}}",
       "unpluggedReteachHint": "Los alumnos responden en la hoja impresa, sin dispositivos",
@@ -17719,7 +17753,7 @@ const es = {
     "classroomAddon": {
       "eyebrow": "Marketplace de Google Classroom",
       "title": "Asignar Live de miss-gap",
-      "subtitle": "Asigna en Classwork un Live de 3 min con las palabras falladas. Funciona en Google Workspace for Education gratis. El add-on de Classroom de Quizlet exige Education Plus. Solo palabras de clase, sin nombres de alumnos.",
+      "subtitle": "Asigna en Classwork un Live de 2 min con las palabras falladas. Funciona en Google Workspace for Education gratis. El add-on de Classroom de Quizlet exige Education Plus. Solo palabras de clase, sin nombres de alumnos.",
       "assignLive": "Asignar Live de miss-gap a Classroom",
       "freeWorkspaceFoil": "Funciona en Google Workspace for Education gratis. El add-on de Classroom de Quizlet exige Education Plus. LexiClash usa el diálogo de compartir de Google, así que no hace falta Plus.",
       "lessonLabel": "Nombre de la lección",
@@ -17740,7 +17774,7 @@ const es = {
         "modeClassic": "Classic Unplugged: la clase o los equipos debaten en el proyector",
         "modeTeam": "Team Tiles Unplugged: tablero compartido, el docente marca",
         "modeReteach": "Unplugged reteach Live: imprimible + proyector",
-        "modeLive3min": "Reteach Live de 3 min: proyector + devolución de notas",
+        "modeLive3min": "Reteach Live de 2 min: proyector + devolución de notas",
         "timerNote": "Temporizador de {{seconds}}s",
         "cefrNote": "Huecos CEFR {{level}}",
         "openLive": "Abrir Live planificado",
@@ -18626,7 +18660,7 @@ const es = {
         "blooketTitle": "Blooket: 「Gaps Set」 manual",
         "blooketBody": "Ordena el informe de Questions por Incorrect%, revisa Opportunities for Growth (Plus), anota los misses y abre Edit / Question Bank para reconstruir un 「Gaps Set」 de deberes o repaso. El diagnóstico es rápido; el set de reteach se sigue armando a mano.",
         "lexiTitle": "LexiClash: deep-link automático desde miss-gap (#1124)",
-        "lexiBody": "Los chips de misses de la última lección y el progreso del profesor ya llevan deep-links a Unplugged / reteach Live de 3 min. Un clic carga las palabras falladas en Live. Sin reconstruir un 「Gaps Set」, sin pasar por Question Bank.",
+        "lexiBody": "Los chips de misses de la última lección y el progreso del profesor ya llevan deep-links a Unplugged / reteach Live de 2 min. Un clic carga las palabras falladas en Live. Sin reconstruir un 「Gaps Set」, sin pasar por Question Bank.",
         "citePrefix": "Guía docente de Blooket:",
         "citeLabel": "Identify knowledge gaps in Blooket reports",
         "citeSuffix": " — Workflow 2: Build a Targeted Follow-Up Set (「Gaps Set」).",
@@ -18774,18 +18808,18 @@ const es = {
       },
       "session": {
         "warmUp": {
-          "name": "Calentamiento de 5 minutos",
+          "name": "Calentamiento de 2 minutos",
           "when": "Al empezar la clase. Un tablero rápido con palabras de la temporada pone a todos a pensar.",
           "whenShort": "Para empezar la clase"
         },
         "exitTicket": {
           "name": "Ticket de salida",
-          "when": "Los últimos 3 minutos. Un quiz corto muestra quién domina las palabras de hoy.",
+          "when": "Los últimos 2 minutos. Un quiz corto muestra quién domina las palabras de hoy.",
           "whenShort": "Antes de que se vayan"
         },
         "brainBreak": {
           "name": "Pausa activa",
-          "when": "Cuando baja la energía. Tres minutos rápidos de Blast, sin preparar lista.",
+          "when": "Cuando baja la energía. Dos minutos rápidos de Blast, sin preparar lista.",
           "whenShort": "Cuando baja la energía"
         },
         "icebreaker": {
@@ -18956,6 +18990,7 @@ const es = {
         "joinClassLine": "El juego de tu profe acaba de terminar. Únete a tu clase ahora y entrarás en el próximo.",
         "nextGameToast": "Ese juego acaba de terminar. Ya estás en la clase, así que entrarás en el próximo.",
         "title": "Este juego terminó",
+        "restart": "Reiniciar el juego",
         "retry": "Reintentar",
         "toClass": "Ir a mi clase",
         "newCode": "Poner otro código",
@@ -19333,6 +19368,11 @@ const es = {
     "badge": "Racha de {count} días",
     "freezeReady": "Congelación de racha lista: un día perdido no romperá tu racha",
     "freezeUsed": "¡La congelación salvó tu racha!",
+    "dayMoment": {
+      "started": "¡Empezaste una racha!",
+      "extended": "¡Racha de {days} días!",
+      "tomorrow": "Juega mañana para llegar a {days}"
+    },
     "streak_freeze_toast_message": "Congelación de racha usada: {day} a salvo · quedan {remaining}",
     "flame": {
       "dayStreak": "días de racha",
@@ -22573,6 +22613,10 @@ const es = {
     }
   },
   "eduStudent": {
+    "countdown": {
+      "goal": "¡Encuentra {count} palabras de la lección!",
+      "goalBonus": "+{bonus} puntos cada una"
+    },
     "mode": {
       "vocabQuiz": {
         "rule": "Lee la pista y toca la palabra que encaja. Rápido y bien es lo que más puntúa."
@@ -22600,19 +22644,34 @@ const es = {
       "studyLearned_other": "{count} palabras aprendidas"
     },
     "recall": {
-      "intro": "Léelas una vez y luego un quiz rápido comprueba que te las sabes.",
+      "intro": "Toca una palabra para ver qué significa.",
       "start": "Empezar el quiz",
       "question": "¿Qué palabra significa esto?",
       "spellQuestion": "Arma la palabra que significa esto",
       "progress": "{mastered} de {total} palabras aprendidas",
       "streak": "¡{count} seguidas!",
       "correct": "¡Bien!",
-      "wrongLead": "Casi. Era esta:",
+      "wrongLead": "Tranqui, es esta:",
       "next": "Siguiente",
       "practiceAgain": "Practicar otra vez",
       "readyLocked": "Aprende las {count} palabras para poder marcar listo",
       "quickRecall": "Repaso rápido",
-      "finished": "¡Las recordaste todas!"
+      "finished": "¡Las recordaste todas!",
+      "wrongComeback": "Esta palabra vuelve en un ratito, así que tendrás otra oportunidad.",
+      "peeked": "{count} de {total} vistas",
+      "multiplier": "×{count}",
+      "scoreLabel": "{score} puntos",
+      "finishTitle_one": "¡Ya te sabes esta palabra!",
+      "finishTitle": "¡Ya te sabes estas {count} palabras!",
+      "finishTitle_other": "¡Ya te sabes estas {count} palabras!",
+      "finishScore": "{score} puntos",
+      "bestCombo": "Mejor combo ×{count}",
+      "newBest": "¡Nuevo récord!",
+      "stars": "{count} de 3 estrellas",
+      "beatScore": "Juega otra vez y supera {score}",
+      "buildIntro": "Echa un vistazo a las palabras de hoy. Luego armarás cada una con letras revueltas.",
+      "buildStart": "¡A armar!",
+      "buildQuestion": "Arma esta palabra"
     },
     "exit": {
       "title": "¿Salir del juego?",
@@ -23526,7 +23585,7 @@ const es = {
       "challenge": {
         "title": "El reto de la clase de esta semana",
         "lastTitle": "El reto de la semana pasada: ya hay resultados",
-        "emptyHint": "Deja una lista de palabras abierta toda la semana. Tus alumnos la juegan cuando quieran desde su clase, sin partida en directo.",
+        "emptyHint": "Tus alumnos la juegan cuando quieran esta semana, sin partida en directo.",
         "start": "Abrir \"{list}\" durante 7 días",
         "pick": "Elegir una lista de palabras",
         "untitled": "Lista de palabras",
@@ -23644,14 +23703,14 @@ const es = {
         "language": "Idioma del juego"
       },
       "cue": {
-        "first": "¿Primer juego? Un calentamiento de 5 minutos es el comienzo más fácil.",
-        "closeOut": "Hoy ya jugaron. ¿Cierran la clase con un ticket de salida de 3 minutos?",
+        "first": "¿Primer juego? Un calentamiento de 2 minutos es el comienzo más fácil.",
+        "closeOut": "Hoy ya jugaron. ¿Cierran la clase con un ticket de salida de 2 minutos?",
         "season": {
-          "school": "Las palabras de vuelta al cole están listas. ¿Un calentamiento de 5 minutos?",
-          "autumn": "Las palabras de otoño están listas. ¿Un calentamiento de 5 minutos?",
-          "winter": "Las palabras de invierno están listas. ¿Un calentamiento de 5 minutos?",
-          "spring": "Las palabras de primavera están listas. ¿Un calentamiento de 5 minutos?",
-          "summer": "Las palabras de verano están listas. ¿Un calentamiento de 5 minutos?"
+          "school": "Las palabras de vuelta al cole están listas. ¿Un calentamiento de 2 minutos?",
+          "autumn": "Las palabras de otoño están listas. ¿Un calentamiento de 2 minutos?",
+          "winter": "Las palabras de invierno están listas. ¿Un calentamiento de 2 minutos?",
+          "spring": "Las palabras de primavera están listas. ¿Un calentamiento de 2 minutos?",
+          "summer": "Las palabras de verano están listas. ¿Un calentamiento de 2 minutos?"
         }
       }
     },
@@ -23673,7 +23732,7 @@ const es = {
       "streak": "días seguidos enseñando. ¡Sigue así!",
       "busiest": "es cuando tus clases juegan más",
       "topClass": "partidas esta semana en {{name}}, tu clase más activa",
-      "quiet": "días desde la última partida. Una ronda de 3 minutos los trae de vuelta.",
+      "quiet": "días desde la última partida. Una ronda de 2 minutos los trae de vuelta.",
       "reach": "estudiantes a un código de jugar",
       "month": "partidas en los últimos 30 días"
     },

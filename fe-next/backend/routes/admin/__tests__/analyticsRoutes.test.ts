@@ -59,7 +59,7 @@ describe('analyticsRoutes', () => {
 
       const result = await fetchCohortRetention(mockSupabase as never, 8);
 
-      expect(mockRpc).toHaveBeenCalledWith('admin_cohort_retention', { weeks: 8 });
+      expect(mockRpc).toHaveBeenCalledWith('admin_cohort_retention', { weeks: 8, p_tz: 'UTC' });
       expect(result).toHaveLength(2);
       expect(result[0].retention_pct).toBe(100);
       expect(result[1].retention_pct).toBe(40);
@@ -115,7 +115,7 @@ describe('analyticsRoutes', () => {
     it('calls admin_signup_growth with the week window', async () => {
       mockRpc.mockResolvedValue({ data: [{ week: '2026-11-02', signups: 15, total: 905 }], error: null });
       const result = await fetchSignupGrowth(mockSupabase as never, 26);
-      expect(mockRpc).toHaveBeenCalledWith('admin_signup_growth', { weeks: 26 });
+      expect(mockRpc).toHaveBeenCalledWith('admin_signup_growth', { weeks: 26, p_tz: 'UTC' });
       expect(result[0].total).toBe(905);
     });
 
@@ -139,10 +139,20 @@ describe('analyticsRoutes', () => {
   });
 
   describe('fetchDrilldown', () => {
-    it('passes kind and week to admin_drilldown', async () => {
+    it('passes kind, week and timezone to admin_drilldown', async () => {
       mockRpc.mockResolvedValue({ data: [{ id: 'u1' }], error: null });
-      expect(await fetchDrilldown(mockSupabase as never, 'signups', '2026-11-02')).toEqual([{ id: 'u1' }]);
-      expect(mockRpc).toHaveBeenCalledWith('admin_drilldown', { kind: 'signups', week: '2026-11-02' });
+      expect(await fetchDrilldown(mockSupabase as never, 'signups', '2026-11-02', 'Asia/Jerusalem')).toEqual([{ id: 'u1' }]);
+      expect(mockRpc).toHaveBeenCalledWith('admin_drilldown', {
+        kind: 'signups',
+        week: '2026-11-02',
+        p_tz: 'Asia/Jerusalem',
+      });
+    });
+
+    it('defaults the timezone to UTC', async () => {
+      mockRpc.mockResolvedValue({ data: [], error: null });
+      await fetchDrilldown(mockSupabase as never, 'signups', null);
+      expect(mockRpc).toHaveBeenCalledWith('admin_drilldown', { kind: 'signups', week: null, p_tz: 'UTC' });
     });
 
     it('returns an empty list on error', async () => {

@@ -12,6 +12,7 @@ import { getTierConfig } from './education/tierConfig'
 import { FREE_TIER_LIMITS } from './education/freeTierLimits'
 import { resolveProEntitlement, type SubscriptionSource } from './education/proGrant'
 import { teacherHasProAccess } from './education/accessTrialServer'
+import { seatVerdict } from './education/liveLessonSeats'
 
 export type SubscriptionStatus = 'active' | 'past_due' | 'canceled' | 'paused' | 'trialing'
 export type Tier = 'free' | 'pro'
@@ -148,12 +149,15 @@ export async function canCreateClass(
  * Returns { allowed, reason, currentCount, limit }.
  */
 export async function canAddStudent(
-  classroomId: string
+  classroomId: string,
+  options: { liveLesson?: boolean } = {}
 ): Promise<{
   allowed: boolean
   reason?: string
   currentCount: number
   limit: number | null
+  /** Admitted past the free cap because the class is in a live lesson (see liveLessonSeats.ts). */
+  overCap?: boolean
 }> {
   // Service-role, not the request-scoped client. The only caller is the join route, where
   // the person being counted is by definition NOT yet a member and not the teacher — and RLS
@@ -211,8 +215,15 @@ export async function canAddStudent(
 
   const limit = subscription.students_limit_per_class ?? FREE_TIER_LIMITS.studentsPerClass
 
+  // A live lesson admits past the free cap (up to a ceiling) rather than turning a
+  // student in the room away. See lib/education/liveLessonSeats.ts.
+  const verdict = seatVerdict(currentCount, limit, options.liveLesson === true)
+  if (verdict === 'live_overflow') {
+    return { allowed: true, overCap: true, currentCount, limit }
+  }
+
   // Grandfathering: allow addition only if under the free limit
-  if (currentCount >= limit) {
+  if (verdict === 'full') {
     return {
       allowed: false,
       reason: `This classroom has reached the free tier limit of ${limit} students.`,
@@ -535,7 +546,7 @@ export async function logSubscriptionEvent({
   eventType: string
   subscriptionId?: string | null
   payload: Record<string, unknown>
-}): Promise<void> {
+}): Promise<boolean> {
   // Service-role for the same reason as upsertSubscription. This insert used to
   // succeed on the anon client only because the table's policy was mistakenly
   // granted to PUBLIC — the hole that also let anyone forge billing events.
@@ -550,5 +561,7 @@ export async function logSubscriptionEvent({
 
   if (error) {
     console.error('[Subscription] Failed to log event:', error)
+    return false
   }
+  return true
 }

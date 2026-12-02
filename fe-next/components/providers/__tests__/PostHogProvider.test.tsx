@@ -20,6 +20,7 @@ vi.mock('@/lib/analytics/lazyPosthog', () => ({
     reset: vi.fn(),
     opt_in_capturing: vi.fn(),
     opt_out_capturing: vi.fn(),
+    set_config: vi.fn(),
     has_opted_out_capturing: vi.fn().mockReturnValue(true),
     onFeatureFlags: vi.fn(),
   },
@@ -95,6 +96,7 @@ describe('PostHogProvider', () => {
       capture_pageleave: true,
       surveys: false,
       disable_surveys: true,
+      enable_heatmaps: false,
     }));
   });
 
@@ -113,6 +115,7 @@ describe('PostHogProvider', () => {
     const instance = {
       opt_in_capturing: vi.fn(),
       opt_out_capturing: vi.fn(),
+      capture: vi.fn(),
       get_explicit_consent_status: vi.fn().mockReturnValue(consentStatus),
     };
     config.loaded(instance);
@@ -140,6 +143,14 @@ describe('PostHogProvider', () => {
     expect(instance.opt_out_capturing).not.toHaveBeenCalled();
   });
 
+  it.each(['pending', 'denied', 'granted'] as const)('captures the landing pageview once loaded (%s consent)', (status) => {
+    mockHasConsentValue = status === 'granted';
+    const instance = runLoaded(status);
+
+    expect(instance.capture).toHaveBeenCalledTimes(1);
+    expect(instance.capture).toHaveBeenCalledWith('$pageview', { $current_url: window.location.pathname + window.location.search });
+  });
+
   it('subscribes to consent changes', () => {
     render(<PostHogProvider><div>child</div></PostHogProvider>);
 
@@ -154,6 +165,7 @@ describe('PostHogProvider', () => {
     });
 
     expect(ph.opt_in_capturing).toHaveBeenCalled();
+    expect(ph.set_config).toHaveBeenCalledWith({ enable_heatmaps: true });
   });
 
   it('opts out when consent is revoked', () => {
@@ -164,6 +176,7 @@ describe('PostHogProvider', () => {
     });
 
     expect(ph.opt_out_capturing).toHaveBeenCalled();
+    expect(ph.set_config).toHaveBeenCalledWith({ enable_heatmaps: false });
   });
 
   it('does not initialize when NEXT_PUBLIC_POSTHOG_KEY is missing', () => {

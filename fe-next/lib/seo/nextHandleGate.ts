@@ -85,6 +85,7 @@ export const KNOWN_APP_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'leaderboard',
   'legal',
   'lexiclash-contra-wordle',
+  'lexiclash-join',
   'lexiclash-neged-wordle',
   'lexiclash-vs-apalabrados',
   'lexiclash-vs-blooket',
@@ -237,6 +238,9 @@ export const PUBLIC_DIRS: ReadonlySet<string> = new Set([
   'word-craft',
 ]);
 
+/** Root segment of the public MCP endpoint (/mcp, /mcp/server-card). Not under [locale]. */
+export const MCP_ROOT_SEGMENT = 'mcp';
+
 /** Scanner/secret probes. Same family as proxy.ts PROBE_RE. */
 export const PROBE_RE =
   /^\/(?:\.(?:env|git|aws|ssh|DS_Store)|wp-admin|wp-login|wp-includes|wp-content|phpmyadmin|phpinfo|xmlrpc\.php|config\.json|credentials|secrets\.json|backup\.zip|admin\.php|\.well-known\/security\.txt)/i;
@@ -321,6 +325,8 @@ export function decideNextHandle(
 
   const first = parts[0];
   if (first === '_next' || first === 'static' || first === 'api' || first === 'lcx') return { action: 'pass' };
+  // MCP server + its SEP-2127 card: next.config rewrites /mcp → /api/mcp (lib/seo/agentDiscovery.mjs).
+  if (first === MCP_ROOT_SEGMENT) return { action: 'pass' };
   const dotted = dottedNonLocaleDecision(parts);
   if (dotted) return dotted;
   // Static files in public/ subdirectories (/mascot/winner.webp,

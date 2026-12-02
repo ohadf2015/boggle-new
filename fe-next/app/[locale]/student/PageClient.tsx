@@ -20,9 +20,12 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useStudentClassroom } from '@/hooks/useStudentClassroom';
 import { EducationShell } from '@/components/education/shell/EducationShell';
-import { PageLoader } from '@/components/ui/PageLoader';
+import { StudentRouteLoader } from '@/components/student/StudentRouteLoader';
 import { AcademyHub } from '@/components/student/academy/AcademyHub';
 import { resolveStudentDisplayName } from '@/lib/education/studentDisplayName';
+import { isTeacherProfile } from '@/lib/education/teacherRole';
+import { endTeacherStudentMode, readTeacherStudentMode } from '@/lib/education/teacherStudentMode';
+import { StudentView as TeacherStudentHub } from '@/components/teacher/classroom/TeacherStudentView';
 import { signOut } from '@/lib/supabase';
 
 /**
@@ -38,6 +41,8 @@ export default function StudentPageClient() {
   const router = useRouter();
   const [isChecking, setIsChecking] = useState(true);
   const [profileStalled, setProfileStalled] = useState(false);
+  // A teacher walking through the student app for one of their classes (set by the class page).
+  const [teacherClassId, setTeacherClassId] = useState<string | null>(null);
   const { classroomId, classroom, classrooms, selectClassroom, level, isLoading: classroomLoading } = useStudentClassroom();
 
   useEffect(() => {
@@ -55,11 +60,11 @@ export default function StudentPageClient() {
       return;
     }
     if (!profile) return;
-    const isTeacherOrAdmin =
-      profile?.user_role === 'teacher' ||
-      profile?.user_role === 'admin' ||
-      profile?.is_admin === true;
-    if (isTeacherOrAdmin) { router.push(`/${language}/teacher`); return; }
+    if (isTeacherProfile(profile)) {
+      const mode = readTeacherStudentMode();
+      if (!mode) { router.push(`/${language}/teacher`); return; }
+      setTeacherClassId(mode.classroomId);
+    }
     setProfileStalled(false);
     setIsChecking(false);
   }, [user, profile, loading, router, language]);
@@ -70,14 +75,14 @@ export default function StudentPageClient() {
   // read has answered: before that every student, class or not, has a null id
   // (Nov 9: all 26 students who joined a class fired it, then saw the class).
   useEffect(() => {
-    if (isChecking || loading || classroomLoading) return;
+    if (isChecking || loading || classroomLoading || teacherClassId) return;
     if (!classroomId) {
       posthog.capture('student_no_classroom_prompt_viewed', {
         class_id: null,
         has_class: false,
       });
     }
-  }, [isChecking, loading, classroomLoading, classroomId]);
+  }, [isChecking, loading, classroomLoading, classroomId, teacherClassId]);
 
   // The wait above is correct but it had no floor. A profile read that fails any
   // way other than PGRST116 never resolves and never logs, and the guest join
@@ -91,9 +96,7 @@ export default function StudentPageClient() {
     return () => clearTimeout(timer);
   }, [loading, user, profile]);
 
-  // Every branch goes through the shell — the stalled and loading states are
-  // the ones a student is most likely to see first, and a page that scrolls
-  // for a second and then stops is a jolt on a phone.
+  // The stalled card goes through the shell so the page never scrolls for a second and then stops.
   if (profileStalled && isChecking) {
     return (
       <EducationShell contentClassName="flex items-center justify-center px-4">
@@ -116,15 +119,23 @@ export default function StudentPageClient() {
     );
   }
 
-  if (isChecking || loading) {
-    return (
-      <EducationShell contentClassName="flex items-center justify-center">
-        <PageLoader size="lg" text={t('common.loading')} />
-      </EducationShell>
-    );
-  }
+  // Same bare frame as the route boundary and the teacher hub's data wait: the hub that follows has no
+  // shell, so a shell header, tab bar and blurred map here were a third screen between two identical ones.
+  if (isChecking || loading) return <StudentRouteLoader />;
 
   if (!user) return null;
+
+  if (teacherClassId) {
+    return (
+      <TeacherStudentHub
+        classroomId={teacherClassId}
+        onMissing={() => {
+          endTeacherStudentMode();
+          router.push(`/${language}/teacher`);
+        }}
+      />
+    );
+  }
 
   const studentName = resolveStudentDisplayName(profile, user, t('student.dashboard.defaultName'));
   const profileFields = (profile ?? {}) as { total_xp?: number | null; avatar_config?: unknown };

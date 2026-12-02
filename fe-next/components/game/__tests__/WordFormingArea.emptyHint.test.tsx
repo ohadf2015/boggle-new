@@ -32,6 +32,15 @@ describe('WordFormingArea empty state on a classroom board', () => {
     expect(screen.getByTestId('word-forming-empty').className).toContain('text-neo-cream/55');
   });
 
+  it('given the arcade board inside a sky-skinned lesson page, then the hint swaps to page ink on a cream pill', () => {
+    render(<WordFormingArea word="" letterCount={0} />);
+    expect(screen.getByTestId('word-forming-empty')).toHaveClass(
+      'edu-sky:bg-edu-surface',
+      'edu-sky:border-edu-line/30',
+      'edu-sky:text-edu-ink/70',
+    );
+  });
+
   it('given a classroom board, then the hint reads in page ink on a cream pill', () => {
     render(<ClassroomBoardProvider value><WordFormingArea word="" letterCount={0} /></ClassroomBoardProvider>);
     const pill = screen.getByTestId('word-forming-empty');

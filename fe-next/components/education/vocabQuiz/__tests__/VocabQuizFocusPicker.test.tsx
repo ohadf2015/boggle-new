@@ -55,8 +55,8 @@ function setup(words: VocabularyWord[], overrides: Record<string, unknown> = {})
     <VocabQuizFocusPicker
       words={words}
       focus="any"
-      questionCount={10}
-      secondsPerQuestion={20}
+      questionCount={6}
+      secondsPerQuestion={15}
       onFocusChange={onFocusChange}
       onQuestionCountChange={onQuestionCountChange}
       onSecondsChange={onSecondsChange}
@@ -120,10 +120,12 @@ describe('VocabQuizFocusPicker', () => {
 
   it('lets the teacher set the round length and the per-question clock', async () => {
     const { onQuestionCountChange, onSecondsChange } = setup(ENRICHED);
-    await userEvent.click(screen.getByRole('radio', { name: '15' }));
-    expect(onQuestionCountChange).toHaveBeenCalledWith(15);
-    await userEvent.click(screen.getByRole('radio', { name: 'vocabQuiz.setup.seconds:30' }));
-    expect(onSecondsChange).toHaveBeenCalledWith(30);
+    await userEvent.click(screen.getByRole('radio', { name: '4' }));
+    expect(onQuestionCountChange).toHaveBeenCalledWith(4);
+    await userEvent.click(screen.getByRole('radio', { name: 'vocabQuiz.setup.seconds:10' }));
+    expect(onSecondsChange).toHaveBeenCalledWith(10);
+    // 6 x 15 is the default; 8 x (15 + reveal) would run past two minutes.
+    expect(screen.getByRole('radio', { name: '8' })).toBeDisabled();
   });
 
   it('marks the selected focus for assistive tech', () => {

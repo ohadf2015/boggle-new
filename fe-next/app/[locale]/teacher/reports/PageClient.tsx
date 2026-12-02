@@ -20,12 +20,13 @@ import { getClassroomStudents } from '@/lib/supabase/education/classrooms';
 import { resolveDisplayName } from '@/lib/displayName';
 import { ClassroomWeekPanel } from '@/components/teacher/digest/ClassroomWeekPanel';
 import { TeacherGate } from '@/components/education/TeacherGate';
-import { ReportsSkeleton } from '@/components/teacher/routeLoading/TeacherSkeletons';
+import { ReportsPickerSkeleton, ReportsSkeleton } from '@/components/teacher/routeLoading/TeacherSkeletons';
 import { trackEduReportsViewed } from '@/lib/education/telemetry';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { ClassroomPicker } from '@/components/teacher/reports/ClassroomPicker';
 import { ReportsNoClasses } from '@/components/teacher/reports/ReportsNoClasses';
-import { ReportsReteachPanel } from './ReportsReteachPanel';
+import { ReportsReteachLoading, ReportsReteachPanel } from './ReportsReteachPanel';
+import { ClassroomWeekSection } from '@/components/teacher/digest/ClassroomWeekSection';
 import { ReportsProGate } from './ReportsGate';
 import { ReportsClassView } from './ReportsClassView';
 import { ReportsStudentView } from './ReportsStudentView';
@@ -35,6 +36,7 @@ import { HeadingMascot } from '@/components/teacher/HeadingMascot';
 /** Slide distance for the drill-down; the direction follows depth and locale. */
 const SLIDE_PX = 56;
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
+const noop = () => {};
 
 /**
  * TeacherReportsInner - Teacher Reports Page
@@ -188,7 +190,9 @@ function TeacherReportsInner({ gradePassbackEnabled }: { gradePassbackEnabled: b
   const weekFocus = selectedClassroomId
     ? classrooms?.find((c) => c.id === selectedClassroomId) ?? null
     : classrooms?.find((c) => c.id === shownClassId) ?? classrooms?.[0] ?? null;
-  const weekPanel = weekFocus && classrooms && classrooms.length > 0 ? (
+  const weekPanel = classroomsLoading ? (
+    <ClassroomWeekSection classroomName="" digest={null} status="loading" showNudge={false} hostHref="" onRetry={noop} t={t} />
+  ) : weekFocus && classrooms && classrooms.length > 0 ? (
     <ClassroomWeekPanel
       classroomIds={classrooms.map((c) => c.id)}
       focusId={weekFocus.id}
@@ -202,32 +206,29 @@ function TeacherReportsInner({ gradePassbackEnabled }: { gradePassbackEnabled: b
   if (!selectedClassroomId) {
     view = (
       <>
-        <div className="mb-3 flex items-center justify-between gap-4">
+        <div className="mb-5 flex items-center justify-between gap-4">
           <h1 data-wipe className="min-w-0 font-neo-display text-4xl font-black leading-none text-edu-ink [overflow-wrap:anywhere] sm:text-6xl">
             {t('teacher.reports.title')}
           </h1>
           <HeadingMascot moment="success" testId="reports-heading-mascot" />
         </div>
-        <p data-testid="reports-value-line" dir="auto" className="mb-5 max-w-prose text-base leading-snug text-edu-ink/85 max-sm:hidden">
-          {t('teacher.reports.valueLine', 'After every game, see which words each class missed, who needs help, and what to practice next.')}
-        </p>
 
-        {weekPanel}
+        {weekPanel ? <div className="mb-6">{weekPanel}</div> : null}
 
-        {classrooms && classrooms.length > 0 ? (
+        {classroomsLoading ? (
+          <ReportsReteachLoading />
+        ) : classrooms && classrooms.length > 0 ? (
           <ReportsReteachPanel classrooms={classrooms} onShown={setShownClassId} />
         ) : null}
 
         <h2 className="mb-3 text-base font-bold text-edu-ink">{t('teacher.reports.selectClassroom')}</h2>
 
         {classroomsLoading ? (
-          <div aria-busy="true" className="grid gap-3 sm:grid-cols-2">
+          <div data-testid="reports-picker-loading" aria-busy="true">
             <span className="sr-only" role="status">
               {t('teacher.reports.loadingClassrooms')}
             </span>
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} aria-hidden="true" className="h-20 rounded-neo bg-edu-ink/10 motion-safe:animate-pulse" />
-            ))}
+            <ReportsPickerSkeleton />
           </div>
         ) : classrooms && classrooms.length > 0 ? (
           <div data-tm><ClassroomPicker classrooms={classrooms} onSelect={handleClassroomSelect} shownId={shownClassId} /></div>

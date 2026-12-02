@@ -107,9 +107,13 @@ const sv = {
   },
   // @holiday:start
   "holiday": {
+    "home": {
+      "line": "Högtidsspel, dagliga presenter och partyspel för hela familjen, bara den här säsongen.",
+      "cta": "Öppna högtidshubben",
+      "opens": "Öppnar {date}"
+    },
     // @holiday-arcade:start
     "arcade": {
-      "wordSection": "Ordspel",
       "lobby": {
         "home": "Hem",
         "night": "Kväll {n} av {total}",
@@ -145,12 +149,17 @@ const sv = {
         "combo": "{count}x kombo",
         "timeLeft_one": "{count} sekund kvar",
         "timeLeft_other": "{count} sekunder kvar",
-        "yourScore": "Mynten räknas på spelare 1:s poäng"
+        "yourScore": "Mynten räknas på spelare 1:s poäng",
+        "yourTurn": "{name}, din tur!",
+        "toBeat": "Att slå: {score}",
+        "scoreboard": "Poäng",
+        "mult": "x{n}!",
+        "onFire": "Du är het nu!"
       },
       "latke": {
         "title": "Latkevändning",
         "blurb": "Vänd latkesen när de blir gyllene. Låt dem inte bränna vid!",
-        "how": "Tryck på en latke när ringen når det gyllene fältet. Vänd båda sidorna för att servera den.",
+        "how": "Tryck på en latke när ringen når det gyllene fältet",
         "win": "Gyllene! Vilken stekning",
         "over": "Stekpannan har kallnat",
         "turnWin": "Latkelegend!",
@@ -159,17 +168,24 @@ const sv = {
         "cheer": "Kolla så gyllene och krispig!",
         "early": "Inte än!",
         "cough": "*hostar* Lite för krispig…",
-        "burnt": "Vidbränd!"
+        "burnt": "Vidbränd!",
+        "star": "Stjärnlatke! En perfekt vändning ger trippelt",
+        "level1": "En fjärde latke i pannan!",
+        "level2": "Oljan blir varmare!",
+        "level3": "Fem latkes på en gång!",
+        "level4": "Rusningstid vid spisen!",
+        "finale": "Pannan är av! Serverade latkes: {n}",
+        "finaleWin": "Vilken stekfest! Serverade latkes: {n}"
       },
       "spin": {
         "title": "Snurrstriden",
         "blurb": "Knäpp in din dreidel i ringen. Den som snurrar sist vinner.",
-        "how": "Svep för att skjuta iväg din blå dreidel. Knuffa omkull de andra och fortsätt snurra!",
+        "how": "Svep hårt för att skjuta iväg, tryck sedan på en motståndare för att knuffa den",
+        "swipe": "Svep uppåt för att skjuta iväg!",
         "win": "Snurrmästare!",
         "over": "Dreidlarna har talat",
         "turnWin": "Snurrmästare!",
         "turnOver": "Alla har snurrat klart!",
-        "round": "Runda {n} av {total}",
         "roundOf": "Runda {n} av {total}",
         "youWin": "Din snurrar fortfarande!",
         "knocked": "Omkullknuffad! Ta nästa runda",
@@ -179,28 +195,64 @@ const sv = {
           "hei": "Hej! +{gelt} chokladmynt",
           "shin": "Shin: +{gelt} chokladmynt",
           "pe": "Pe: +{gelt} chokladmynt"
-        }
+        },
+        "pushes": "Knuffar: {count}",
+        "rain": "Det regnar mynt! Snurra över dem",
+        "ko": "Knockout!",
+        "koCheer": "Mästare på krocksnurror!",
+        "level1": "Runda 2: en fjärde snurra är med!",
+        "level2": "Runda 3: se upp för jättesnurran!",
+        "level3": "Nu är det allvar!",
+        "level4": "Sista rundan!",
+        "finale": "Snurrorna har talat! Vunna rundor: {n}",
+        "finaleWin": "Snurrmästare! Vunna rundor: {n}"
+      },
+      "catch": {
+        "title": "Fånga munkarna",
+        "blurb": "Fånga munkarna som faller och undvik de brända latkesarna.",
+        "how": "Dra tallriken för att fånga munkarna",
+        "win": "Munkmästare!",
+        "over": "Bageriet har stängt",
+        "turnWin": "Full tallrik!",
+        "turnOver": "Tiden är ute!",
+        "frenzy": "MUNKSTORM!",
+        "frenzyCheer": "Det regnar sufganiyot!",
+        "burnt": "Bränd!",
+        "cough": "*host* Vem slängde in en bränd latke?",
+        "splat": "Splatt!",
+        "oops": "Neeej, sylten!",
+        "goldenComing": "Guldmunk på väg!",
+        "level1": "Se upp för brända latkes!",
+        "level2": "Vingliga munkar!",
+        "level3": "Dubbla munkar!",
+        "level4": "Snabbare och snabbare!",
+        "finale": "Bageriet stänger!",
+        "finaleWin": "Vilken fångst!"
       },
       "presents": {
-        "miss": "Hoppsan! Sikta på släden",
-        "lives_one": "{count} paket kvar",
-        "lives_other": "{count} paket kvar",
         "title": "Paketstapeln",
         "blurb": "Släpp de gungande paketen på tomtens släde. Hur högt kommer du?",
-        "how": "Tryck för att släppa paketet. Landa det mitt på toppen för en perfekt stapel.",
+        "how": "Tryck för att släppa paketet på högen",
         "win": "Släden är fullastad!",
-        "over": "Pang! Paketen flög åt alla håll",
+        "over": "Släden är packad för i kväll",
         "turnWin": "Vilket torn!",
-        "turnOver": "Pang!",
+        "turnOver": "Tiden är ute!",
         "perfect": "Perfekt stapel!",
         "cheer": "Tomten kommer att behöva en större släde!",
         "topple": "PANG!",
-        "facepalm": "Åh nej… renarna orkar inte titta"
+        "facepalm": "Åh nej… renarna orkar inte titta",
+        "golden": "Guldpaket! +300",
+        "level1": "Kranen går fortare!",
+        "level2": "Det börjar blåsa!",
+        "level3": "Snabbare gungningar!",
+        "level4": "Snöstorm!",
+        "finale": "Högsta tornet: {n}",
+        "finaleWin": "Ända upp till himlen! Högsta tornet: {n}"
       },
       "splat": {
         "title": "Snöbollssplash",
         "blurb": "Prick tomtenissarna och den lömska gremlinen. Träffa inte maskoten!",
-        "how": "Tryck eller svep för att kasta en snöboll. Gremlinen ger mest poäng. Låt maskoten vara!",
+        "how": "Tryck eller svep för att kasta. Träffa inte maskoten!",
         "win": "Snöbollsmästare!",
         "over": "Snöfästningen höll",
         "turnWin": "Splash-tastiskt!",
@@ -208,28 +260,47 @@ const sv = {
         "gotcha": "Där fick du, gremlin!",
         "cheer": "Vilken arm!",
         "oops": "Hoppsan!",
-        "mascotLine": "Hallå! Inte mig!"
+        "mascotLine": "Hallå! Inte mig!",
+        "party": "GREMLINFEST!",
+        "partyCheer": "Gremliner överallt! Pricka allihop!",
+        "level1": "Fler gremliner smyger fram!",
+        "level2": "De blir snabbare!",
+        "level3": "Akta dig, maskoten tittar fram!",
+        "level4": "Snöstorm på slutet!",
+        "finale": "Snöbollar som träffade: {n}",
+        "finaleWin": "Snöbollslegend! Träffar: {n}"
+      },
+      "dash": {
+        "title": "Slädfärden",
+        "blurb": "Flyg över taken, plocka julklappar och undvik ugglorna.",
+        "how": "Håll inne för att stiga, släpp för att glida ner",
+        "win": "Vilken klappskörd!",
+        "over": "Släden är parkerad för natten",
+        "turnWin": "Fena på att flyga!",
+        "turnOver": "Tiden är ute!",
+        "near": "Nära ögat! +{n}",
+        "owlHit": "Hoo! Förlåt, uggla!",
+        "smokeHit": "*host* Skorstensrök!",
+        "starComing": "Ta stjärnan!",
+        "turbo": "RENTURBO!",
+        "turboCheer": "Svisch! Nu stoppar oss ingen!",
+        "level1": "Ugglorna är ute!",
+        "level2": "Det går fortare!",
+        "level3": "Ugglepatrull!",
+        "level4": "Full fart mot midnatt!",
+        "finale": "Dags att landa!",
+        "finaleWin": "Tomtens bästa pilot!"
       },
       "back": "Tillbaka till arkaden",
       "scoreLabel": "Poäng",
       "pause": "Paus",
       "resume": "Spela vidare",
-      "rackHint": "Tryck på bokstäver för att bilda ett ord",
-      "erase": "Sudda",
-      "submit": "Klar",
-      "shuffle": "Blanda",
-      "great": "Snyggt!",
       "loading": "Laddar arkaden…",
-      "loadError": "Vi kunde inte starta spelet.",
-      "retry": "Försök igen",
-      "play": "Spela",
       "coinNote": "Varje spel räknas för dagens högtidsspår. Mynten har ett tak per dag.",
       "tileTitle": "Högtidsarkad",
-      "tileSubtitle": "Festspel för hela familjen och ordspel, bara den här säsongen",
+      "tileSubtitle": "Partyspel för hela familjen, bara den här säsongen",
       "tileLocked": "Öppnar den {date}",
       "shareText": "Jag fick {score} poäng i {game} på LexiClash! Klår du mig?",
-      "wordsFound_one": "{count} ord",
-      "wordsFound_other": "{count} ord",
       "saving": "Sparar dina poäng…",
       "saveError": "Vi kunde inte spara rundan. Den räknas ändå för i dag.",
       "coins_one": "+{count} mynt",
@@ -239,14 +310,6 @@ const sv = {
       "share": "Dela",
       "hub": "Alla spel",
       "signIn": "Logga in för att tjäna mynt",
-      "reject": {
-        "short": "För kort",
-        "letters": "Alla de bokstäverna finns inte här",
-        "dup": "Det ordet har du redan tagit",
-        "unknown": "Finns inte i vår ordlista",
-        "offline": "Anslutningen hackade, försök igen",
-        "all": "Använd alla bokstäver i paketet"
-      },
       "hanukkah": {
         "title": "Chanukka-arkad",
         "subtitle": "Snabba spel för ljusens högtid"
@@ -255,108 +318,45 @@ const sv = {
         "title": "Jularkad",
         "subtitle": "Snabba spel medan snön faller"
       },
-      "oil": {
-        "title": "Olja för 8 nätter",
-        "blurb": "Varje ord håller menoran tänd. Klara dig till den åttonde natten.",
-        "win": "Alla åtta ljus brinner!",
-        "over": "Oljan tog slut",
-        "nightLit": "Natt {night} är tänd",
-        "miracle": "Ett under! Sista droppen räcker",
-        "nightOf": "Natt {night} av {total}",
-        "candlesLit_one": "{count} ljus tänt",
-        "candlesLit_other": "{count} ljus tända",
-        "oilLevel": "Olja kvar",
-        "hint": "Längre ord fyller på mer olja"
-      },
-      "sleigh": {
-        "title": "Släde och stavning",
-        "blurb": "Stava ett ord vid varje skorsten för att släppa ner en julklapp.",
-        "win": "Alla julklappar levererade!",
-        "over": "Tomtens runda är slut",
-        "bells_one": "{count} bjällra kvar",
-        "bells_other": "{count} bjällror kvar",
-        "hint": "Stava ett ord innan skorstenen glider förbi",
-        "missed": "Den skorstenen missade du!"
-      },
-      "snowball": {
-        "title": "Snöbollskrig",
-        "blurb": "Fånga de riktiga orden och kasta tillbaka de falska.",
-        "win": "Vilket snöbollskrig!",
-        "over": "Snöbollskriget är slut",
-        "catch": "Fånga",
-        "toss": "Kasta",
-        "combo": "{count} i rad!",
-        "hint": "Svep uppåt för att fånga ett riktigt ord, åt sidan för att kasta ett falskt",
-        "oops": "Brr, det där var falskt!"
-      },
-      "wrap": {
-        "title": "Slå in det",
-        "blurb": "Kasta om bokstäverna i varje paket innan det rullar av bandet.",
-        "win": "Alla paket inslagna!",
-        "over": "Bandet vann den här gången",
-        "hint": "Använd alla bokstäver för att slå in paketet",
-        "missed": "Det paketet slank iväg!",
-        "misses_one": "{count} miss kvar",
-        "misses_other": "{count} missar kvar",
-        "mystery": "Hemligt paket öppnat!",
-        "mysteryHint": "Hemligt paket! Här gömmer sig ett julord"
-      },
-      "dreidel": {
-        "title": "Snurrduell",
-        "blurb": "Snurra, hitta ord och vinn mynten. Först till 10 vinner.",
-        "win": "Du vann alla mynt!",
-        "over": "Snurran valde andra sidan",
-        "you": "Du",
-        "bot": "Botten",
-        "yourSpin": "Din tur att snurra…",
-        "botSpin": "Botten snurrar…",
-        "botThinking": "Botten tänker…",
-        "botFound": "Botten hittade {word}",
-        "giveUp": "Hoppa över turen",
-        "goal": "Först till {count} mynt vinner",
-        "needLetter": "Ordet måste innehålla bokstaven {letter}",
-        "needLong": "Gimel kräver ett ord med minst {count} bokstäver",
-        "pot": "Potten: {count}",
-        "rule": {
-          "nun": "Nun: ingenting händer den här turen",
-          "gimel": "Gimel! Ett ord med {count}+ bokstäver tar hela potten",
-          "hei": "He! Vilket ord som helst tar halva potten",
-          "shin": "Shin: hitta ett ord med {letter} eller lägg ett mynt i potten"
-        },
-        "result": {
-          "nun": {
-            "win": "Nun, ingenting händer",
-            "miss": "Nun, ingenting händer"
-          },
-          "gimel": {
-            "win": "Gimel! Hela potten är din",
-            "miss": "Inget långt ord, potten ligger kvar"
-          },
-          "hei": {
-            "win": "He! Halva potten är din",
-            "miss": "Inget ord, inga mynt den här gången"
-          },
-          "shin": {
-            "win": "Klarade dig! Du betalar inget",
-            "miss": "Ett mynt åker ner i potten"
-          }
-        },
-        "side": {
-          "nun": "Nun",
-          "gimel": "Gimel",
-          "hei": "He",
-          "shin": "Shin"
+      "newBest": "Nytt rekord!",
+      "tieBest": "Du tangerade ditt rekord!",
+      "soClose": "Så nära! Bara {gap} från ditt rekord",
+      "bestScore": "Ditt rekord: {score}",
+      "party": {
+        "tie": "Oavgjort!",
+        "scanToJoin": "Skanna för att vara med",
+        "needPlayer": "Väntar på första spelaren…",
+        "haveCode": "Ska du vara med på storbildsfest? Skriv koden",
+        "badge": "TV",
+        "bigScreen": "Storbild + mobiler",
+        "waiting": "Väntar på spelare…",
+        "start": "Kör!",
+        "again": "En runda till",
+        "players": "Spelare: {n}",
+        "winner": "{name} vinner!",
+        "fullscreen": "Helskärm",
+        "joinTitle": "Häng med på festen",
+        "namePlaceholder": "Ditt namn",
+        "join": "Gå med",
+        "youreIn": "Du är med! Titta på storbilden",
+        "missing": "Den festen är slut. Fråga efter den nya koden på storbilden",
+        "full": "Festen är full (8 spelare)",
+        "reconnecting": "Ansluter igen…",
+        "holdToFly": "HÅLL FÖR ATT FLYGA",
+        "slide": "Dra för att flytta din tallrik",
+        "tapToThrow": "Tryck där du vill kasta",
+        "cough": "*host* {name} fångade en bränd latke!",
+        "frenzy": "{name} hittade guldmunken!",
+        "oops": "{name} träffade maskoten!",
+        "turbo": "{name} tog turbon!",
+        "codeLabel": "Kod",
+        "grabPhones": "Ta fram mobilerna och häng med på festen!",
+        "fort": "Fäste {n}",
+        "howTo": {
+          "catch": "Dra tallriken på mobilen och fånga munkarna. Undvik de brända latkesarna!",
+          "splat": "Tryck på ett snöfäste på mobilen för att kasta på den som tittar fram. Inte maskoten!",
+          "dash": "Håll på skärmen för att stiga, släpp för att glida. Ta julklapparna!"
         }
-      },
-      "sufganiyah": {
-        "title": "Munktornet",
-        "blurb": "Koppla ihop munkar som nuddar varandra till ord innan brickan blir full.",
-        "win": "Brickan höll!",
-        "over": "Brickan svämmade över",
-        "hint": "Dra över munkar som nuddar varandra för att stava ett ord",
-        "pick": "Välj munkar som nuddar varandra",
-        "splash": "Syltexplosion!",
-        "tray": "Munkbricka"
       }
     },
     // @holiday-arcade:end
@@ -411,11 +411,11 @@ const sv = {
       "eventOnly": "Högtidsevent",
       "eventOnlyHint": "Bara under högtidseventet. Spela en omgång varje dag för att få den."
     },
-    "toggle": {
-      "label": "Högtidstema",
+    "badge": {
       "hanukkah": "Chanukka",
       "christmas": "Jul",
-      "off": "Inget tema"
+      "swap": "Byt till {holiday}",
+      "swapError": "Kunde inte byta högtid. Försök igen."
     },
     "gift": {
       "hanukkah": {
@@ -960,6 +960,7 @@ const sv = {
       "mixedWarning": "De här listorna är på olika språk. Brädet får bokstäver på {language}.",
       "classMismatch": "Klassen är inställd på {classLanguage}. Brädet får bokstäver på {language}.",
       "switched": "Bytte till {language}. Ett spel använder ett språk, så de andra listorna togs bort.",
+      "pager": "Sidor med ordlistor",
       "searchLabel": "Sök bland ordlistor",
       "searchPlaceholder": "Sök i dina listor",
       "noMatch": "Inga listor matchar \"{query}\"",
@@ -1104,7 +1105,7 @@ const sv = {
       "heading": "Utforska utbildningslägen",
       "subhead": "Välj rätt format för ditt klassrum — snabba 1v1-dueller eller live-multiplayer för hela klassen.",
       "duelsTitle": "Ordförrådsdueller (1v1)",
-      "duelsDesc": "Para ihop elever för 2-3 minuters ordstrider mot varandra.",
+      "duelsDesc": "Para ihop elever för 2 minuters ordstrider mot varandra.",
       "classroomTitle": "Live klassrumsspel",
       "classroomDesc": "Multiplayer för hela klassen; eleverna ansluter med en klasskod, ingen e-post behövs."
     },
@@ -2296,7 +2297,7 @@ const sv = {
     "bubbleBack": "Välkommen tillbaka! En runda till?",
     "bubbleBackName": "Välkommen tillbaka, {name}!",
     "bubbleStreak": "{n} dagar i rad! Kör vidare.",
-    "chipFriends": "Vänner",
+    "chipMultiplayer": "Flerspelare",
     "orFriends": "eller spela med vänner",
     "tag": {
       "classic": "Originalet",
@@ -15791,12 +15792,22 @@ const sv = {
       "chestDone": "Kistan öppnad",
       "streak": "Håll din {count}-dagarslåga vid liv",
       "streakDone": "Lågan tänd idag",
+      "streakStart": "Tänd din låga",
       "warmupCta": "Värm upp inför spelet",
       "questShort": "Uppdrag",
       "play": "Spela"
     }
   },
   "teacher": {
+    "studentView": {
+      "banner": "Du ser det eleverna ser",
+      "bannerShort": "Elevvy",
+      "exit": "Avsluta",
+      "liveRound": "Livespel med bottar",
+      "error": "Vi kunde inte ladda klassens lektioner.",
+      "retry": "Försök igen",
+      "studentName": "Du"
+    },
     "classPage": {
       "noLists": "Klassen har inga ordlistor än.",
       "coverage": "{pct} % av listans ord hittade"
@@ -16060,7 +16071,10 @@ const sv = {
       "failureTitle": "Pro är inte bekräftat ännu",
       "failureBody": "Om du blev debiterad brukar åtkomsten komma inom en minut. Kontrollera igen, eller skriv till oss om den fortfarande saknas.",
       "retry": "Kontrollera igen",
-      "close": "Stäng"
+      "close": "Stäng",
+      "signInTitle": "Logga in för att aktivera Teacher Pro",
+      "signInBody": "Din betalning gick igenom. Logga in på samma lärarkonto för att slå på Pro.",
+      "signInCta": "Logga in"
     },
     "plan": {
       "pro": "Pro",
@@ -16147,7 +16161,6 @@ const sv = {
       "weeklyPracticeCta": "Uppgradera till Teacher Pro — {{price}}/mån",
       "weeklyPracticeHint": "Dina elever övade denna vecka! Håll farten uppe med obegränsade klasser och analys.",
       "classroomWeekTitle": "Den här veckan i klassrummet",
-      "classroomWeekSubtitle": "Övningstotaler för elever som varit aktiva de senaste 7 dagarna.",
       "classroomWeekRegion": "Den här veckan i {{classroom}}",
       "classroomWeekStudents": "Elever som övat",
       "classroomWeekSessions": "Övningspass",
@@ -16186,7 +16199,7 @@ const sv = {
       "scheduleReteachConfirm": "Reteach-Live schemalagd till {{date}} (~{{days}} dagar). Kalenderinbjudan öppnades.",
       "scheduleReteachHint": "Bygg om de svåra orden och spela igen om ungefär två veckor – utspridd repetition som fastnar.",
       "unpluggedReteachLiveCta": "Starta Unplugged reteach Live",
-      "reteachLiveCta": "Starta 3-minuters reteach Live",
+      "reteachLiveCta": "Starta 2-minuters reteach Live",
       "unpluggedReteachLiveFoil": "Inga elevenheter i dag? Projicera missarna – eleverna svarar på papper.",
       "moodGreat_one": "{{count}} elev betygsatte senaste omgången som toppen.",
       "moodGreat_other": "{{count}} elever betygsatte senaste omgången som toppen.",
@@ -16204,6 +16217,7 @@ const sv = {
       "giftedNoCard": "Inget kort registrerat, ingen förnyelse – det tar bara slut och du går tillbaka till gratis.",
       "giftedUntil": "Kostnadsfritt Pro till",
       "giftedBadge": "Gåva",
+      "upsellHeroAlt": "Ett färgglatt ritat klassrum som spelar ett ordspel med LexiClash-maskoten",
       "classLimitTitle": "Du har nått din klassgräns",
       "classLimitReached": "Gränsen för klassrum är nådd. Uppgradera till Teacher Pro för obegränsat antal klassrum.",
       "classLimitMessage": "Du har skapat {{current}} av {{limit}} gratisklasser. Uppgradera till Pro för obegränsat antal klasser.",
@@ -16277,6 +16291,17 @@ const sv = {
       "pendingCheckoutTitle": "Slutför din Teacher Pro-konfiguration",
       "pendingCheckoutBody": "Du påbörjade en Teacher Pro-betalning som inte slutfördes. Fortsätt där du slutade för att låsa upp obegränsade klassrum och utskrivbara rapporter.",
       "pendingCheckoutCta": "Återuppta betalning",
+      "pendingCheckoutTrialTitle": "Slutför starten av din kostnadsfria 14-dagars provperiod",
+      "pendingCheckoutTrialBody": "0 $ idag, kort behövs, avbryt när som helst. Vi mejlar dagen innan du debiteras.",
+      "pendingCheckoutTrialCta": "Fortsätt med gratis provperiod",
+      "pendingCheckoutClassLine": "Din klass har {count} elever. Gratis täcker {limit}.",
+      "checkoutAbandonPrompt": "Vad stoppade dig?",
+      "checkoutAbandonCard": "Behövde ett kort",
+      "checkoutAbandonPrice": "Priset",
+      "checkoutAbandonSchool": "Min skola betalar",
+      "checkoutAbandonPro": "Ville se vad Pro ger",
+      "checkoutAbandonLooking": "Tittade bara",
+      "checkoutAbandonThanks": "Tack — det hjälper.",
       "paymentFailedTitle": "Betalningen för Teacher Pro gick inte igenom",
       "paymentFailedBody": "Ditt kort nekades, så den senaste förnyelsen av Teacher Pro är obetald. Pro är kvar några dagar till. Uppdatera kortet för att behålla obegränsade klasser och rapporter.",
       "paymentFailedBodyPaused": "Ditt kort nekades, så Teacher Pro är pausat. Uppdatera kortet så kommer obegränsade klasser och rapporter tillbaka direkt.",
@@ -16423,23 +16448,28 @@ const sv = {
         "hint": "Varje elev får en rival på ungefär samma nivå under rundan."
       },
       "studentCap": "{{count}} / {{limit}} elever",
+      "studentCapHeadsUpFull": "Listan är full. Nya elever kan fortfarande gå med medan ett spel pågår. Ta bort elever som slutat för att frigöra platser.",
+      "studentCapHeadsUpOver": "{{over}} gick med över gratisgränsen under live-spel. Nya elever kan bara gå med medan ett spel pågår. Ta bort elever som slutat för att frigöra platser.",
+      "studentCapHeadsUpCeiling": "Nya elever kan inte gå med förrän du tar bort elever som slutat, eller skaffar Pro.",
       "studentCountPro": "{{count}} elever",
       "cardSeeAllStudents": "Visa alla {{count}} elever",
       "cardRosterTitle": "Elever i {{name}}",
       "cardClassReport": "Klassrapport",
+      "assignTitle": "Läxa",
+      "assignCta": "Ge en läxa",
       "presets": {
-        "title": "Snabbinställningar",
+        "title": "Hur ska klassen spela?",
         "fridayBattle": {
           "name": "Fredagens ordkamp",
-          "desc": "Lag · din senaste lista · högljutt och snabbt"
+          "desc": "Två lag tävlar om att hitta lektionsorden"
         },
         "sped": {
           "name": "Stöd (SPED)",
-          "desc": "Färre ord · mer tid · större text"
+          "desc": "Färre ord och större bokstäver"
         },
         "standard": {
           "name": "Standard",
-          "desc": "Alla mot alla · 3 minuter"
+          "desc": "Alla spelar för sig själva"
         }
       },
       "playStyle": {
@@ -16642,7 +16672,6 @@ const sv = {
     },
     "lesson": {
       "sectionTitle": "Dina lektioner",
-      "sectionHint": "En lektion är en ordlista. Kör den live med hela klassen, eller dela den så att eleverna kan öva på egen hand.",
       "pasteWords": "Klistra in din ordlista",
       "pasteWordsPlaceholder": "Ett ord per rad – eller separerade med kommatecken",
       "pasteWordsParsed": "{count} ord klara",
@@ -16753,6 +16782,10 @@ const sv = {
       "typeLabel": "Uppgiftstyp",
       "practiceMode": "Övningsläge",
       "duelChallenge": "Duellutmaning",
+      "practiceHint": "Kort, quiz och stavning med listan",
+      "duelHint": "Eleverna utmanar en klasskompis på orden",
+      "alreadyAssignedNote": "Klassen har redan den här listan. Om du delar ut den igen uppdateras bara datum och aktivitet.",
+      "assignTo": "Dela ut till {{name}}",
       "lessonLabel": "Välj lektion",
       "selectLesson": "Välj en lektion",
       "words": "ord",
@@ -16935,7 +16968,6 @@ const sv = {
     },
     "reports": {
       "freeOtherClasses": "Gratisplanen gäller din första klass. Med Pro ser du även de här:",
-      "valueLine": "Efter varje spel ser du vilka ord varje klass missade, vem som behöver hjälp och vad ni ska öva på härnäst.",
       "homeworkShortcut": "Läxresultat",
       "lockedValue": "Orden som klassen missade visas gratis på resultatskärmen efter varje spel. Rapporterna visar dessutom vem som behöver hjälp, elev för elev, i alla dina spel.",
       "emptyClass": {
@@ -17156,6 +17188,11 @@ const sv = {
         "averageScoreEmpty": "—",
         "upgrade": "Mer detaljer per elev med Teacher Pro {{price}}",
         "never": "Aldrig",
+        "testRun": {
+          "name": "Du",
+          "badge": "Testkörning",
+          "note": "Den markerade raden är du som spelar som elev. Bara du ser den, och den räknas inte i klassens siffror."
+        },
         "parentShare": {
           "title": "Dela med föräldrar",
           "generated": "Framsteg per {{date}}",
@@ -17328,17 +17365,14 @@ const sv = {
       "homeCta": "Se veckan"
     },
     "proPowered": {"hint": "Ingår i din Teacher Pro-plan"},
-    "trialUsage": {"lead": "Under din provperiod:", "games_one": "{count} klassmatch", "games_other": "{count} klassmatcher", "students_one": "{count} elev följs", "students_other": "{count} elever följs", "practice_one": "{count} övningspass", "practice_other": "{count} övningspass"},
-    "schoolBulkCta": {
-      "text": "Kör ni det här för hela skolan?",
-      "link": "Se prissättning för skolor"
-    }
+    "trialUsage": {"lead": "Under din provperiod:", "games_one": "{count} klassmatch", "games_other": "{count} klassmatcher", "students_one": "{count} elev följs", "students_other": "{count} elever följs", "practice_one": "{count} övningspass", "practice_other": "{count} övningspass"}
   },
   "education": {
     "race": {
       "claimedCount": "{claimed}/{total} tagna",
       "takenBy": "{name} hittade {word} först",
       "youClaimed": "{word} är din! +{bonus}",
+      "listCleared": "Klassen hittade alla {count} lektionsord! 🎉",
       "claimedBy": "{name} snodde {word}!",
       "projectorTitle": "Ordrace"
     },
@@ -17905,10 +17939,10 @@ const sv = {
       "shareGapPracticeHome": "Ord att öva hemma",
       "shareGapEmpty": "Ingen klasslucka att dela ännu. Spela ett klassspel och dela sedan kortet med föräldrar.",
       "shareGapEmptyText": "{{lesson}}: ingen klasslucka att dela ännu",
-      "startReteachLive": "Starta 3-minuters reteach Live",
-      "postReteachGoogleClassroom": "Publicera 3-minuters reteach i Google Classroom",
-      "postReteachGoogleClassroomTitle": "3-minuters repetition i livespel: {{lesson}}",
-      "postReteachGoogleClassroomBody": "Öppna länken och starta ett 3-minuters livespel på de missade orden: {{missed}}. Eleverna går med från klassens flöde.",
+      "startReteachLive": "Starta 2-minuters reteach Live",
+      "postReteachGoogleClassroom": "Publicera 2-minuters reteach i Google Classroom",
+      "postReteachGoogleClassroomTitle": "2-minuters repetition i livespel: {{lesson}}",
+      "postReteachGoogleClassroomBody": "Öppna länken och starta ett 2-minuters livespel på de missade orden: {{missed}}. Eleverna går med från klassens flöde.",
       "assignPracticeGoogleClassroom": "Tilldela hemövning i Google Classroom",
       "assignPracticeGoogleClassroomTitle": "Öva missade ord: {{lesson}}",
       "assignPracticeGoogleClassroomBody": "Öppna länken och öva dessa missade ord hemma: {{missed}}. Lämna in när du är klar.",
@@ -17961,8 +17995,8 @@ const sv = {
       "assignUnpluggedGoogleClassroomTitle": "Repetitionsläxa utan skärmar: {{lesson}}",
       "assignUnpluggedGoogleClassroomBody": "Läxa utan skärmar: öppna länken, skriv ut övningsbladet med de missade orden och öva: {{missed}}. Eleverna behöver ingen enhet. Lämna in när du är klar.",
       "assignMissGapLiveGoogleClassroom": "Lägg ut ett livespel på de missade orden i Google Classroom",
-      "assignMissGapLiveGoogleClassroomTitle": "3-minuters livespel på missade ord: {{lesson}}",
-      "assignMissGapLiveGoogleClassroomBody": "Öppna länken och starta ett 3-minuters livespel på de missade orden: {{missed}}. Eleverna går med från Google Classroom. Fungerar med gratis Google Workspace for Education, ingen Education Plus krävs.",
+      "assignMissGapLiveGoogleClassroomTitle": "2-minuters livespel på missade ord: {{lesson}}",
+      "assignMissGapLiveGoogleClassroomBody": "Öppna länken och starta ett 2-minuters livespel på de missade orden: {{missed}}. Eleverna går med från Google Classroom. Fungerar med gratis Google Workspace for Education, ingen Education Plus krävs.",
       "launchMissGapQuestionPackLive": "Starta ett livespel med frågor om de missade orden",
       "missGapQuestionPackTitle": "Frågor om de missade orden: {{lesson}}",
       "unpluggedReteachHint": "Eleverna svarar på det utskrivna övningsbladet. Inga enheter behövs",
@@ -18082,7 +18116,7 @@ const sv = {
     "classroomAddon": {
       "eyebrow": "Google Classroom Marketplace",
       "title": "Tilldela miss-gap Live",
-      "subtitle": "Tilldela i Classwork med ett klick: 3-min Live på missade ord. Fungerar på gratis Google Workspace for Education. Quizlets Classroom-tillägg kräver Education Plus. Endast klassord, inga elevnamn.",
+      "subtitle": "Tilldela i Classwork med ett klick: 2-min Live på missade ord. Fungerar på gratis Google Workspace for Education. Quizlets Classroom-tillägg kräver Education Plus. Endast klassord, inga elevnamn.",
       "assignLive": "Tilldela miss-gap Live till Classroom",
       "freeWorkspaceFoil": "Fungerar på gratis Google Workspace for Education. Quizlets Classroom-tillägg kräver Education Plus. LexiClash använder Googles delningsdialog, så Plus behövs inte.",
       "lessonLabel": "Lektionsnamn",
@@ -18103,7 +18137,7 @@ const sv = {
         "modeClassic": "Classic Unplugged: klass/lag diskuterar på projektorn",
         "modeTeam": "Team Tiles Unplugged: delad brickbräda, läraren markerar",
         "modeReteach": "Unplugged reteach Live: utskrift + projektor",
-        "modeLive3min": "3-min reteach Live: projektor + betygsåterkoppling",
+        "modeLive3min": "2-min reteach Live: projektor + betygsåterkoppling",
         "timerNote": "{{seconds}}s timer",
         "cefrNote": "CEFR {{level}}-luckor",
         "openLive": "Öppna planerad Live",
@@ -18989,7 +19023,7 @@ const sv = {
         "blooketTitle": "Blooket – manuell 「Gaps Set」",
         "blooketBody": "Sortera Questions-rapporten efter Incorrect%, skumma Opportunities for Growth (Plus), notera toppluckorna och öppna Edit / Question Bank för att bygga en 「Gaps Set」 som läxa eller fokuserad repetition. Diagnosen är snabb; reteach-setet byggs fortfarande för hand.",
         "lexiTitle": "LexiClash – automatisk miss-gap-djuplänk (#1124)",
-        "lexiBody": "Miss-chip från senaste lektionen och lärarens progress visar redan Unplugged / 3-min reteach Live-djuplänkar. Ett klick lägger in de missade orden i Live, ingen 「Gaps Set」, ingen Question Bank.",
+        "lexiBody": "Miss-chip från senaste lektionen och lärarens progress visar redan Unplugged / 2-min reteach Live-djuplänkar. Ett klick lägger in de missade orden i Live, ingen 「Gaps Set」, ingen Question Bank.",
         "citePrefix": "Blookets lärarguide:",
         "citeLabel": "Identify knowledge gaps in Blooket reports",
         "citeSuffix": " – Workflow 2: Build a Targeted Follow-Up Set (「Gaps Set」).",
@@ -19137,18 +19171,18 @@ const sv = {
       },
       "session": {
         "warmUp": {
-          "name": "Uppvärmning på 5 minuter",
+          "name": "Uppvärmning på 2 minuter",
           "when": "Lektionsstart. En snabb bricka med säsongens ord får igång alla.",
           "whenShort": "Starta lektionen"
         },
         "exitTicket": {
           "name": "Exit ticket",
-          "when": "De sista 3 minuterna. Ett kort quiz visar vem som fått koll på dagens ord.",
+          "when": "De sista 2 minuterna. Ett kort quiz visar vem som fått koll på dagens ord.",
           "whenShort": "Innan de går"
         },
         "brainBreak": {
           "name": "Hjärnpaus",
-          "when": "När orken tryter. Tre snabba minuter Blast, ingen lista att förbereda.",
+          "when": "När orken tryter. Två snabba minuter Blast, ingen lista att förbereda.",
           "whenShort": "När energin sjunker"
         },
         "icebreaker": {
@@ -19321,6 +19355,7 @@ const sv = {
         "joinClassLine": "Lärarens spel tog precis slut. Gå med i klassen nu så är du med i nästa.",
         "nextGameToast": "Det spelet tog precis slut. Nu är du med i klassen, så du kommer med i nästa.",
         "title": "Det här spelet är slut",
+        "restart": "Starta om spelet",
         "retry": "Försök igen",
         "toClass": "Till min klass",
         "newCode": "Skriv en ny kod",
@@ -19701,6 +19736,11 @@ const sv = {
     "badge": "{count} dagars svit",
     "freezeReady": "Svitskydd redo: en missad dag bryter inte sviten",
     "freezeUsed": "Svitskyddet räddade din svit!",
+    "dayMoment": {
+      "started": "Sviten har börjat!",
+      "extended": "{days} dagar i rad!",
+      "tomorrow": "Spela i morgon så blir det {days}"
+    },
     "streak_freeze_toast_message": "Svitskydd använt: {day} räddad · {remaining} kvar",
     "flame": {
       "dayStreak": "dagars svit",
@@ -22561,6 +22601,10 @@ const sv = {
     }
   },
   "eduStudent": {
+    "countdown": {
+      "goal": "Hitta {count} lektionsord!",
+      "goalBonus": "+{bonus} poäng per ord"
+    },
     "mode": {
       "vocabQuiz": {
         "rule": "Läs ledtråden och tryck på ordet som passar. Snabbt och rätt ger mest poäng."
@@ -22588,19 +22632,34 @@ const sv = {
       "studyLearned_other": "{count} ord klara"
     },
     "recall": {
-      "intro": "Läs igenom dem, sen kollar ett snabbt quiz att de sitter.",
+      "intro": "Tryck på ett ord för att se vad det betyder.",
       "start": "Starta quizet",
       "question": "Vilket ord betyder det här?",
       "spellQuestion": "Bygg ordet som betyder detta",
       "progress": "{mastered} av {total} ord klara",
       "streak": "{count} i rad!",
       "correct": "Rätt!",
-      "wrongLead": "Inte riktigt. Det är det här:",
+      "wrongLead": "Ingen fara, det är det här:",
       "next": "Nästa",
       "practiceAgain": "Öva igen",
       "readyLocked": "Lär dig alla {count} ord för att bli redo",
       "quickRecall": "Snabbrepetition",
-      "finished": "Alla rätt. Snyggt!"
+      "finished": "Alla rätt. Snyggt!",
+      "wrongComeback": "Ordet kommer tillbaka snart, så du får försöka igen.",
+      "peeked": "{count} av {total} kollade",
+      "multiplier": "×{count}",
+      "scoreLabel": "{score} poäng",
+      "finishTitle_one": "Du kan ordet!",
+      "finishTitle": "Du kan alla {count} orden!",
+      "finishTitle_other": "Du kan alla {count} orden!",
+      "finishScore": "{score} poäng",
+      "bestCombo": "Bästa kombo ×{count}",
+      "newBest": "Nytt rekord!",
+      "stars": "{count} av 3 stjärnor",
+      "beatScore": "Kör igen och slå {score}",
+      "buildIntro": "Kolla in dagens ord. Sen bygger du vart och ett av blandade bokstäver.",
+      "buildStart": "Nu bygger vi",
+      "buildQuestion": "Bygg det här ordet"
     },
     "exit": {
       "title": "Lämna spelet?",
@@ -23514,7 +23573,7 @@ const sv = {
       "challenge": {
         "title": "Veckans klassutmaning",
         "lastTitle": "Förra veckans utmaning: resultaten är klara",
-        "emptyHint": "Låt en ordlista vara öppen hela veckan. Eleverna spelar när de vill från sin klassida, utan livespel.",
+        "emptyHint": "Eleverna spelar när de vill den här veckan, utan livespel.",
         "start": "Öppna \"{list}\" i 7 dagar",
         "pick": "Välj en ordlista",
         "untitled": "Ordlista",
@@ -23632,14 +23691,14 @@ const sv = {
         "language": "Spelets språk"
       },
       "cue": {
-        "first": "Första spelet? En uppvärmning på 5 minuter är en enkel start.",
-        "closeOut": "Ni har spelat i dag. Runda av med klassen med en exit ticket på 3 minuter?",
+        "first": "Första spelet? En uppvärmning på 2 minuter är en enkel start.",
+        "closeOut": "Ni har spelat i dag. Runda av med klassen med en exit ticket på 2 minuter?",
         "season": {
-          "school": "Skolstartsorden är redo. Sugen på en uppvärmning på 5 minuter?",
-          "autumn": "Höstorden är redo. Sugen på en uppvärmning på 5 minuter?",
-          "winter": "Vinterorden är redo. Sugen på en uppvärmning på 5 minuter?",
-          "spring": "Vårorden är redo. Sugen på en uppvärmning på 5 minuter?",
-          "summer": "Sommarorden är redo. Sugen på en uppvärmning på 5 minuter?"
+          "school": "Skolstartsorden är redo. Sugen på en uppvärmning på 2 minuter?",
+          "autumn": "Höstorden är redo. Sugen på en uppvärmning på 2 minuter?",
+          "winter": "Vinterorden är redo. Sugen på en uppvärmning på 2 minuter?",
+          "spring": "Vårorden är redo. Sugen på en uppvärmning på 2 minuter?",
+          "summer": "Sommarorden är redo. Sugen på en uppvärmning på 2 minuter?"
         }
       }
     },
@@ -23661,7 +23720,7 @@ const sv = {
       "streak": "dagar i rad du har undervisat. Fortsätt så!",
       "busiest": "är dagen då dina klasser spelar mest",
       "topClass": "spel den här veckan för {{name}}, din mest aktiva klass",
-      "quiet": "dagar sedan senaste spelet. En runda på 3 minuter får igång dem igen.",
+      "quiet": "dagar sedan senaste spelet. En runda på 2 minuter får igång dem igen.",
       "reach": "elever är en kod från att spela",
       "month": "spel de senaste 30 dagarna"
     },

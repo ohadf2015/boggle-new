@@ -50,12 +50,14 @@ export function markPlayerReadyForNextGame(
 export function getPlayersReadyCount(game: ReadyStateGameBase | null): ReadyCountResult | null {
   if (!game) return null;
 
-  const readyUsernames = Object.keys(game.playersReadyForNextGame);
+  // Count non-bot, non-host users who are currently connected (host clicks Start, not Ready).
+  // The ready list is filtered to the same set: marks of students who dropped or left stay
+  // stored (a reconnect restores them) but must not count, or ready can reach total while a
+  // connected student has not confirmed.
+  const isEligible = (u: GameUser | undefined): boolean => !!u && !u.isBot && !u.disconnected && !u.isHost;
+  const readyUsernames = Object.keys(game.playersReadyForNextGame).filter((name) => isEligible(game.users[name]));
   const readyCount = readyUsernames.length;
-  // Count non-bot, non-host users who are currently connected (host clicks Start, not Ready)
-  const totalPlayers = Object.values(game.users).filter(
-    u => !u.isBot && !u.disconnected && !u.isHost
-  ).length;
+  const totalPlayers = Object.values(game.users).filter(isEligible).length;
 
   return { readyCount, totalPlayers, readyUsernames };
 }

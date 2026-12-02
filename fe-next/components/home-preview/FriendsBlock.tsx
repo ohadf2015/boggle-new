@@ -55,7 +55,7 @@ function FriendsDemo({ lang, t, showAvatars }: FriendsBlockProps) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 font-neo-display text-xs font-bold tracking-widest text-neo-pink uppercase">
+          <p className="flex items-center gap-1.5 font-neo-display text-xs font-bold tracking-widest text-neo-pink-light uppercase">
             <Users className="h-4 w-4" strokeWidth={2.75} aria-hidden="true" />
             {t('nav.play')}
           </p>

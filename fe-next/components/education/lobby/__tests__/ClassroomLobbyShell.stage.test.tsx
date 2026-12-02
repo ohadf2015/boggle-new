@@ -29,6 +29,11 @@ describe('ClassroomLobbyShell — the launch stage', () => {
     expect(mascot.className).toContain('pointer-events-none');
   });
 
+  it('leaves the mascot out when the first row below is a full-width strip it would cover', () => {
+    render(<ClassroomLobbyShell pinned={<div />} mascot={false}>body</ClassroomLobbyShell>);
+    expect(screen.queryByTestId('lobby-mascot')).toBeNull();
+  });
+
   it('keeps the subtitle a plain line of text, not a pill', () => {
     render(<ClassroomLobbyShell pinned={<div />}>body</ClassroomLobbyShell>);
     const sub = screen.getByTestId('lobby-stage-subtitle');

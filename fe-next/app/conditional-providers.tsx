@@ -38,9 +38,15 @@ const GameSpecificProviders = nextDynamic(
 // Same split as GameSpecificProviders: a static import of EssentialProviders
 // puts Auth/Music/Query/PostHog in the layout graph on every route, including
 // /singleplayer where we must not parse them before first paint.
+// No `loading` here on purpose. With one, next/dynamic wraps the provider in a
+// Suspense boundary, its lazy chunk suspends during SSR, and React streams the
+// whole page (every route's <main>) late inside <div hidden id="S:0">. Text-only
+// readers (AI agents, link previews, Growth Radar's audit) skip hidden content,
+// so the homepage read as 4 words. Without a boundary the server waits for the
+// chunk inside the shell and the page HTML arrives in place. The chunk split is
+// unchanged. Guarded by app/__tests__/conditional-providers.noHiddenMain.test.ts.
 const EssentialProviders = nextDynamic(
   () => import('./essential-providers').then((m) => m.EssentialProviders),
-  { loading: () => null },
 );
 import { getCachedTranslation } from '@/translations/loadTranslation';
 import type { Language } from '@/shared/types/game';

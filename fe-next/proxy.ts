@@ -49,6 +49,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`${gate.location}${search}`, request.url), 308);
   }
 
+  // The MCP server (/mcp → /api/mcp in next.config beforeFiles). No locale
+  // negotiation and no session refresh: MCP clients POST and never follow a 307.
+  if (pathname === '/mcp' || pathname.startsWith('/mcp/')) {
+    return NextResponse.next();
+  }
+
   // A page-level notFound() streams under [locale]/loading.tsx and answers 200.
   if (isHiddenQaRoute(pathname)) {
     const locale = pathname.split('/')[1];

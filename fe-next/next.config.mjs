@@ -7,6 +7,11 @@ import { RETIRED_PRACTICE_REDIRECTS } from './lib/seo/retiredPracticeRedirects.m
 import { GAME_ROUTE_ALIASES } from './lib/seo/gameRouteAliases.mjs';
 import { SCHOOL_ROUTE_ALIASES } from './lib/seo/schoolRouteAliases.mjs';
 import { RETIRED_MODE_REDIRECTS } from './lib/seo/retiredModeRedirects.mjs';
+import {
+  AGENT_AFTER_FILES_REWRITES,
+  AGENT_BEFORE_FILES_REWRITES,
+  AGENT_DISCOVERY_HEADERS,
+} from './lib/seo/agentDiscovery.mjs';
 import { ChunkLoadRetryPlugin } from './lib/deploy/chunkLoadRetryPlugin.mjs';
 import { uploadPosthogSourcemaps } from './lib/deploy/posthogSourcemaps.mjs';
 import { keepServerNames } from './lib/deploy/serverMinifier.mjs';
@@ -162,6 +167,8 @@ const nextConfig = {
         // which hid whole teacher sessions. Paths match PostHog's Next.js proxy recipe.
         { source: '/lcx/static/:path*', destination: 'https://eu-assets.i.posthog.com/static/:path*' },
         { source: '/lcx/:path*', destination: 'https://eu.i.posthog.com/:path*' },
+        // AgentReady: public read-only MCP server and its SEP-2127 card (lib/seo/agentDiscovery.mjs).
+        ...AGENT_BEFORE_FILES_REWRITES,
         // /singleplayer locale negotiation lives in proxy.ts as a hop-free
         // rewrite to the negotiated locale (not a hard-coded /en). A static
         // beforeFiles rewrite here would pin every visitor to English.
@@ -171,6 +178,8 @@ const nextConfig = {
           source: '/.well-known/apple-app-site-association',
           destination: '/api/.well-known/apple-app-site-association',
         },
+        // AI catalog + legacy MCP server-card paths (lib/seo/agentDiscovery.mjs).
+        ...AGENT_AFTER_FILES_REWRITES,
       ],
     };
   },
@@ -396,6 +405,8 @@ const nextConfig = {
   // Security headers and API caching
   async headers() {
     return [
+      // Homepage `Link` header: AI catalog, llms.txt, MCP card, markdown mirror (AR-FIND-04, AR-READ-09).
+      ...AGENT_DISCOVERY_HEADERS,
       // No X-Robots-Tag on `?_lc_chunk=<ts>` recovery reloads. #1533 added
       // `noindex, follow` there, but Googlebot's renderer itself takes that reload
       // (robots.txt used to block /_next/static/, so its chunk loads failed and the

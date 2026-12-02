@@ -21,7 +21,7 @@ describe('classroomHostPreset', () => {
   });
 
   it('converts the stored seconds back to the minutes the host timer expects', () => {
-    expect(classroomHostPreset({ timerSeconds: 300, difficulty: 'medium' })?.timerMinutes).toBe(5);
+    expect(classroomHostPreset({ timerSeconds: 300, difficulty: 'medium' })?.timerMinutes).toBe(2);
     expect(classroomHostPreset({ timerSeconds: 60, difficulty: 'medium' })?.timerMinutes).toBe(1);
   });
 
@@ -47,7 +47,7 @@ describe('classroomHostPreset', () => {
 
   it('falls back to sane values when a stored setting is malformed', () => {
     expect(classroomHostPreset({ timerSeconds: 0, difficulty: 'weird' as never })).toEqual({
-      timerMinutes: 3,
+      timerMinutes: 2,
       difficulty: 'MEDIUM',
       minWordLength: 3,
     });

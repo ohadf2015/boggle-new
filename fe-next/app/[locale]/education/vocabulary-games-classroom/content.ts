@@ -818,7 +818,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       line3: '生徒の登録は不要。',
     },
     heroSubtitle:
-      `先生が実際に使う語彙ゲーム。ライブマルチプレイヤー、あなたのリスト、${P.languages}言語 — 生徒はコードで参加、登録不要。`,
+      `クラスルームでそのまま使える、先生のための無料の語彙ゲームです。ライブマルチプレイヤーで自分の単語リストを使え、${P.languages}言語に対応。生徒はコードで参加でき、登録はいりません。参加リンクは Google Classroom にも貼れます。`,
     ctaSubLabel: '無料 · 生徒の登録不要',
     duelCta: { label: '⚔ 1対1のデュエルを開始', note: '生徒どうしを対戦させる' },
     related: {
@@ -827,7 +827,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       teachers: '→ 先生向けゲーム',
       hub: '→ 教育ハブ',
     },
-    whyTitle: 'LexiClashが選ばれる理由',
+    whyTitle: 'クラスルームでLexiClashが選ばれる理由',
     whyPoints: [
       '生徒の登録は不要。6文字のコードで参加でき、メールもいりません。',
       '単語を作るゲーム。フラッシュカードじゃない。スペリングと記憶で Quizlet より優れている。',

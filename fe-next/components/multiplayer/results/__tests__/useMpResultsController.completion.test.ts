@@ -74,15 +74,16 @@ vi.mock('../useMpNextRound', () => ({
   useMpNextRound: () => ({ isStartingNextRound: false }),
 }));
 
+let mockPlayerData: { username: string; score: number; wordsFoundCount: number } | null = null;
 vi.mock('@/hooks/useResultsData', () => ({
   useResultsData: () => ({
-    sortedScores: [{ username: 'alice', score: 42, wordsFoundCount: 5 }],
-    isCurrentUserWinner: true,
+    sortedScores: mockPlayerData ? [mockPlayerData] : [],
+    isCurrentUserWinner: !!mockPlayerData,
     currentPlayerRank: 1,
-    currentPlayerData: { username: 'alice', score: 42, wordsFoundCount: 5 },
-    currentPlayerValidWords: [{ word: 'hello', score: 8, validated: true }],
+    currentPlayerData: mockPlayerData,
+    currentPlayerValidWords: mockPlayerData ? [{ word: 'hello', score: 8, validated: true }] : [],
     normalizeUsername: (u: string) => u,
-    winner: { username: 'alice', score: 42 },
+    winner: mockPlayerData,
   }),
 }));
 
@@ -92,6 +93,29 @@ describe('useMpResultsController — MP completion emit (t_d96d8d58)', () => {
   beforeEach(() => {
     trackGameEnd.mockClear();
     recordMpGame.mockClear();
+    mockPlayerData = { username: 'alice', score: 42, wordsFoundCount: 5 };
+  });
+
+  it('GIVEN results open before final scores arrive WHEN they arrive THEN the game is recorded once with the real numbers', async () => {
+    mockPlayerData = null;
+    const props = {
+      finalScores: [] as never,
+      gameCode: 'ABCD',
+      username: 'alice',
+      socket: null,
+      isHost: false,
+      gameDuration: 90,
+      gameSessionId: 778,
+    };
+    const { rerender } = renderHook((p: typeof props) => useMpResultsController(p), { initialProps: props });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(trackGameEnd).not.toHaveBeenCalled();
+
+    mockPlayerData = { username: 'alice', score: 42, wordsFoundCount: 5 };
+    rerender({ ...props, finalScores: [mockPlayerData] as never });
+    await waitFor(() => expect(trackGameEnd).toHaveBeenCalledTimes(1));
+    expect(trackGameEnd.mock.calls[0][1]).toBe(42);
+    expect(trackGameEnd.mock.calls[0][2]).toBe(5);
   });
 
   it('GIVEN a teacher previewing a class game with bots WHEN results mount THEN it is not recorded as their first game', async () => {

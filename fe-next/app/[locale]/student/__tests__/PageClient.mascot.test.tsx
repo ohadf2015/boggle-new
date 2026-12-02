@@ -38,10 +38,11 @@ describe('Academy mascot ↔ hero button', () => {
     expect(screen.getByTestId('academy-mascot-line')).toHaveTextContent('academy.student.mascotStreakRisk');
   });
 
-  it('given a class with nothing assigned and no live round, Lexi waits with the button', async () => {
+  it('given a class with nothing assigned and no live round, Lexi waits with the button and leaves the saying to it', async () => {
     render(<StudentPageClient />);
     await screen.findByTestId('academy-cta');
     expect(screen.getByTestId('academy-cta')).toHaveAttribute('data-kind', 'waiting');
-    expect(screen.getByTestId('academy-mascot-line')).toHaveTextContent('academy.student.arenaWaiting');
+    expect(screen.getByTestId('academy-mascot')).toBeInTheDocument();
+    expect(screen.queryByTestId('academy-mascot-line')).toBeNull();
   });
 });

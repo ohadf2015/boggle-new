@@ -3,7 +3,7 @@
  *
  * Focused utilities for deeper engagement analytics beyond basic funnels:
  * - Super properties (attached to every event)
- * - User (person) properties — $set, $set_once, increment
+ * - User (person) properties — $set, $set_once
  * - Typed event helpers for behavioral signals (word_found, rage_quit, etc.)
  * - Dead-time detector (surfaces confusion / AFK players)
  * - Tab visibility tracker (attention-time signal)
@@ -60,22 +60,6 @@ export function setPostHogUserProps(props: Record<string, unknown>): void {
  */
 export function setPostHogUserPropsOnce(props: Record<string, unknown>): void {
   safe(() => (posthog.people?.set_once as PHFn | undefined)?.(props));
-}
-
-/**
- * Increment a person property. PostHog's JS SDK doesn't expose a typed
- * increment helper — we use the documented `$set` capture with a
- * `$add` operator as the canonical pattern. The `$set_once` mirror
- * seeds the counter on the first call so later `$add` calls accumulate.
- */
-export function incrementPostHogUserProp(key: string, by: number = 1): void {
-  safe(() => {
-    (posthog.capture as PHFn)('$set', {
-      $set: { [`${key}_last_inc_at`]: new Date().toISOString() },
-      $set_once: { [key]: 0 },
-      $add: { [key]: by },
-    });
-  });
 }
 
 // ---------- Typed event helpers ----------

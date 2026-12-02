@@ -49,14 +49,23 @@ export function renderHomeMarkdown(): string {
     '',
     `More for crawlers and agents: [llms.txt](${ORIGIN}/llms.txt), [llms-full.txt](${ORIGIN}/llms-full.txt), [sitemap](${ORIGIN}/sitemap.xml)`,
     '',
+    '## For AI agents',
+    '',
+    `- [MCP server](${ORIGIN}/mcp): public, read-only Model Context Protocol server over Streamable HTTP (no sign-in). Server card: ${ORIGIN}/mcp/server-card`,
+    `- [AI catalog](${ORIGIN}/.well-known/ai-catalog.json): every agent-facing resource on this site`,
+    '',
   ].join('\n');
 }
 
+/** Explicit markdown mirror of the English homepage, advertised by the homepage `Link` header. */
+const MARKDOWN_MIRROR_PATH = '/index.md';
+
 export function handleHomeMarkdown(req: Request, res: Response, pathname: string | null): boolean {
-  if (pathname !== '/' && pathname !== '/en') return false;
-  res.vary('Accept');
+  const mirror = pathname === MARKDOWN_MIRROR_PATH;
+  if (pathname !== '/' && pathname !== '/en' && !mirror) return false;
+  if (!mirror) res.vary('Accept');
   if (req.headers.host?.toLowerCase() === 'lexiclash.live') return false;
-  if (!prefersMarkdown(req.headers.accept)) return false;
+  if (!mirror && !prefersMarkdown(req.headers.accept)) return false;
   res
     .status(200)
     .type('text/markdown; charset=utf-8')

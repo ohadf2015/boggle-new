@@ -173,7 +173,7 @@ export const ProjectorLobby = memo<ProjectorLobbyProps>(function ProjectorLobby(
             <ProjectorJoinPanel key={classCode ?? gameCode} gameCode={gameCode} classCode={classCode} language={language} baseUrl={baseUrl} t={t} waiting={students.length === 0} compact={hasWords} />
           </div>
 
-          <div style={delay(2)} className={cn('flex flex-col @5xl:row-start-2 @5xl:min-h-0', RISE)}>
+          <div style={delay(2)} className={cn('flex flex-col @5xl:row-start-2 @5xl:min-h-0 @max-5xl:h-[clamp(14rem,38cqh,26rem)]', RISE)}>
             <ProjectorRoster
               students={students}
               readyUsernames={readyUsernames}

@@ -28,10 +28,12 @@ export function storeVisibility(v: RoomVisibility): void {
   } catch { /* private mode: the choice just isn't remembered */ }
 }
 
-export function RoomVisibilityPicker({ value, onChange, friendsLocked, t }: {
+export function RoomVisibilityPicker({ value, onChange, friendsLocked, onSignIn, t }: {
   value: RoomVisibility;
   onChange: (v: RoomVisibility) => void;
   friendsLocked: boolean;
+  /** A guest who taps the locked Friends option gets a way forward, not just a line of text; a second tap opens it. */
+  onSignIn?: () => void;
   t: (key: string) => string;
 }) {
   const [showLockReason, setShowLockReason] = useState(false);
@@ -53,6 +55,11 @@ export function RoomVisibilityPicker({ value, onChange, friendsLocked, t }: {
               aria-disabled={locked || undefined}
               data-testid={`create-visibility-${v}`}
               onClick={() => {
+                // A guest tapping locked Friends a second time has read why; take them to sign-in.
+                if (locked && showLockReason && onSignIn) {
+                  onSignIn();
+                  return;
+                }
                 setShowLockReason(locked);
                 if (!locked) onChange(v);
               }}
@@ -68,7 +75,19 @@ export function RoomVisibilityPicker({ value, onChange, friendsLocked, t }: {
           );
         })}
       </div>
-      <p aria-live="polite" className="mt-1.5 text-xs tv:text-lg text-neo-white/70">{t(hint)}</p>
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <p aria-live="polite" className="text-xs tv:text-lg text-neo-white/70">{t(hint)}</p>
+        {showLockReason && onSignIn && (
+          <button
+            type="button"
+            data-testid="create-visibility-sign-in"
+            onClick={onSignIn}
+            className="min-h-11 rounded-neo px-1 text-sm tv:text-xl font-bold text-neo-cyan underline decoration-2 underline-offset-4 hover:text-neo-lime"
+          >
+            {t('auth.signIn')}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

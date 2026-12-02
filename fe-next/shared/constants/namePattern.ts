@@ -27,3 +27,30 @@ export const USERNAME_SOCKET_MAX = 30;
 
 /** Control chars, zero-width joiners/spaces, BOM, and bidi overrides (display spoofing). */
 export const NAME_UNSAFE_PATTERN = /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/;
+
+/** Real names stack at most a few marks on one letter (pointed Hebrew, Arabic tashkeel, Vietnamese). */
+export const MAX_COMBINING_MARKS_PER_CHAR = 3;
+
+/**
+ * Display-safe copy of a name: at most MAX_COMBINING_MARKS_PER_CHAR marks per base character, and no
+ * leading marks. A name that stacks dozens of marks on one letter (zalgo) passes NAME_VALID_PATTERN
+ * but renders as a column of glyphs that overflows its box and covers the page.
+ */
+export function limitCombiningMarks(name: string): string {
+  let out = '';
+  let run = 0;
+  let hasBase = false;
+  for (const ch of name) {
+    if (/\p{M}/u.test(ch)) {
+      if (hasBase && run < MAX_COMBINING_MARKS_PER_CHAR) {
+        out += ch;
+        run++;
+      }
+    } else {
+      out += ch;
+      hasBase = true;
+      run = 0;
+    }
+  }
+  return out;
+}

@@ -14,7 +14,7 @@ vi.mock('../../utils/posthogEngagement', () => ({
 let exampleWord: string | null = 'cat';
 vi.mock('../useCoachExampleWord', () => ({ useCoachExampleWord: () => exampleWord }));
 
-import { useStuckCoach, AUTO_HIDE_MS, type UseStuckCoachArgs } from '../useStuckCoach';
+import { useStuckCoach, AUTO_HIDE_MS, TAP_NUDGE_MS, type UseStuckCoachArgs } from '../useStuckCoach';
 import { setCoachOnScreen } from '../../lib/tutorial/modeCoachStore';
 
 function args(overrides: Partial<UseStuckCoachArgs> = {}): UseStuckCoachArgs {
@@ -119,16 +119,90 @@ describe('useStuckCoach', () => {
     expect(result.current.visible).toBe(false);
   });
 
-  it('is once-ever per mode: a later round on this device stays silent', () => {
+  it('coaches a player who has not scored a second time, then stays silent for a third round', () => {
     const first = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
     tick(IDLE_MS + 1000);
+    expect(first.result.current.visible).toBe(true);
     first.unmount();
+
+    const second = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
+    tick(IDLE_MS + 1000);
+    expect(second.result.current.visible).toBe(true);
+    second.unmount();
     shownSpy.mockClear();
 
-    const later = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
+    const third = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
     tick(IDLE_MS * 3);
-    expect(later.result.current.visible).toBe(false);
+    expect(third.result.current.visible).toBe(false);
     expect(shownSpy).not.toHaveBeenCalled();
+  });
+
+  it('the nudge and its escalation in one round count as one showing', () => {
+    const first = renderHook(() => useStuckCoach(args()));
+    tick(IDLE_MS + 1000);
+    tick(AUTO_HIDE_MS);
+    tick(ESCALATE_MS + 1000);
+    expect(first.result.current.stage).toBe('example');
+    first.unmount();
+
+    const second = renderHook(() => useStuckCoach(args()));
+    tick(IDLE_MS + 1000);
+    expect(second.result.current.visible).toBe(true);
+  });
+
+  describe('tap nudge (repeated taps with no drag)', () => {
+    const tapTimes = (result: { current: { markTap: () => void } }, n: number) =>
+      act(() => { for (let i = 0; i < n; i++) result.current.markTap(); });
+
+    it('animates a swipe hint after TAP_MIN taps, even in a mode already coached twice', () => {
+      localStorage.setItem(stuckCoachKey('classic'), 'shown2');
+      const { result } = renderHook(() => useStuckCoach(args()));
+      expect(result.current.tapNudge).toBe(false);
+      tapTimes(result, TAP_MIN);
+      expect(result.current.tapNudge).toBe(true);
+      expect(result.current.visible).toBe(false);
+    });
+
+    it('hides itself after a few seconds', () => {
+      localStorage.setItem(stuckCoachKey('classic'), 'shown2');
+      const { result } = renderHook(() => useStuckCoach(args()));
+      tapTimes(result, TAP_MIN);
+      tick(TAP_NUDGE_MS + 100);
+      expect(result.current.tapNudge).toBe(false);
+    });
+
+    it('stops as soon as the player starts a drag', () => {
+      localStorage.setItem(stuckCoachKey('classic'), 'shown2');
+      const { result } = renderHook(() => useStuckCoach(args()));
+      tapTimes(result, TAP_MIN);
+      act(() => result.current.markDragStart());
+      expect(result.current.tapNudge).toBe(false);
+    });
+
+    it('is not shown to a player who has scored in this mode before, or this round', () => {
+      localStorage.setItem(stuckCoachKey('classic'), 'found');
+      const veteran = renderHook(() => useStuckCoach(args()));
+      tapTimes(veteran.result, TAP_MIN + 3);
+      expect(veteran.result.current.tapNudge).toBe(false);
+
+      localStorage.clear();
+      const scored = renderHook(() => useStuckCoach(args({ wordsFound: 1 })));
+      tapTimes(scored.result, TAP_MIN + 3);
+      expect(scored.result.current.tapNudge).toBe(false);
+    });
+
+    it('is not shown on desktop, and plays once per round', () => {
+      localStorage.setItem(stuckCoachKey('classic'), 'shown2');
+      const desktop = renderHook(() => useStuckCoach(args({ isDesktop: true })));
+      tapTimes(desktop.result, TAP_MIN + 3);
+      expect(desktop.result.current.tapNudge).toBe(false);
+
+      const { result } = renderHook(() => useStuckCoach(args()));
+      tapTimes(result, TAP_MIN);
+      tick(TAP_NUDGE_MS + 100);
+      tapTimes(result, TAP_MIN * 3);
+      expect(result.current.tapNudge).toBe(false);
+    });
   });
 
   it('a word found in a mode marks the player experienced there, even with no coach shown', () => {

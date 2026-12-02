@@ -112,7 +112,7 @@ export default function PracticePicker({
       {/* Header: ONE line. The lesson's name is the page title in the bar above
           this (see the route's PageClient), so repeating it here spent a second
           row of a 390x844 phone on the same six words. */}
-      <h1 className="shrink-0 pb-2 font-neo-display text-lg font-black uppercase leading-none text-edu-ink text-balance">
+      <h1 className="shrink-0 pb-2 font-neo-display text-lg font-black uppercase leading-none text-edu-ink text-balance lg:text-2xl">
         {t('education.practicePicker.title')}
       </h1>
 
@@ -124,20 +124,29 @@ export default function PracticePicker({
         aria-label={lessonName}
         className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain pb-2"
       >
-        {shortlist.recommended && (
-          <PracticePickerHero tile={shortlist.recommended} onSelect={handleSelect} />
-        )}
+        {/* From lg the hero takes the left column and the shortlist stacks beside
+            it, so the first desktop screen shows every recommended game at once
+            instead of one poster in a sky of empty map. Below lg it is the same
+            hero-over-three-tiles stack as before. */}
+        <div
+          data-testid="practice-picker-top"
+          className="grid gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-stretch"
+        >
+          {shortlist.recommended && (
+            <PracticePickerHero tile={shortlist.recommended} onSelect={handleSelect} />
+          )}
 
-        {shortlist.alsoReady.length > 0 && (
-          <div
-            data-testid="practice-picker-shortlist"
-            className="grid grid-cols-3 gap-2.5 sm:gap-3"
-          >
-            {shortlist.alsoReady.map((tile) => (
-              <PracticePickerTile key={tile.id} tile={tile} onSelect={handleSelect} />
-            ))}
-          </div>
-        )}
+          {shortlist.alsoReady.length > 0 && (
+            <div
+              data-testid="practice-picker-shortlist"
+              className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:grid-cols-1 lg:auto-rows-fr"
+            >
+              {shortlist.alsoReady.map((tile) => (
+                <PracticePickerTile key={tile.id} tile={tile} onSelect={handleSelect} />
+              ))}
+            </div>
+          )}
+        </div>
 
         {shortlist.rest.length > 0 && (
           <>

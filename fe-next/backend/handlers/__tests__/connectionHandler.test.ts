@@ -208,6 +208,28 @@ describe('connectionHandler', () => {
       );
     });
 
+    // A phone that re-joined on a new socket leaves the old socket mapped to the same name.
+    // The old socket's late disconnect (ping timeout) must not flag the live seat as dropped,
+    // or the teacher's lobby flips that student to "Reconnecting" until the next heartbeat.
+    it('ignores a late disconnect from a socket the seat has already moved off', () => {
+      const game = makeGame();
+      game.users.Player1.socketId = 'socket-p1-new';
+      const { socket, handlers } = createMockSocket('socket-p1-old');
+      registerConnectionHandlers(mockIo, socket);
+
+      mockGetGameBySocketId.mockReturnValue('GAME1');
+      mockGetUsernameBySocketId.mockReturnValue('Player1');
+      mockGetGame.mockReturnValue(game);
+      mockIsRoomEmpty.mockReturnValue(false);
+
+      handlers['disconnect']('ping timeout');
+
+      expect(game.users.Player1.disconnected).toBe(false);
+      expect(mockHandlePlayerDisconnect).not.toHaveBeenCalled();
+      expect(mockBroadcastToRoom).not.toHaveBeenCalled();
+      expect(mockTimerManager.setTimeout).not.toHaveBeenCalled();
+    });
+
     it('tells the lobby roster a student dropped, so the room count stops counting them', () => {
       const game = { ...makeGame(), isClassroom: true };
       const { socket, handlers } = createMockSocket('socket-p1');

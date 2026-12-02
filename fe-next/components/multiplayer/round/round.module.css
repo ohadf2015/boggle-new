@@ -172,12 +172,14 @@
 .roundLive :global([data-testid='achievement-inline-toast']) {
   display: none !important;
 }
+/* Offset by transform, not top: a container moved by top while a toast shows is a layout shift. 20px is the Toaster's own top. */
 .roundFrame :global([data-rht-toaster]) {
-  top: calc(env(safe-area-inset-top, 0px) + 6.75rem) !important;
+  transform: translateY(calc(env(safe-area-inset-top, 0px) + 6.75rem - 20px));
 }
 @media (min-width: 1024px) {
   .roundFrame :global([data-rht-toaster]) {
     /* above the rail's mode card (the column's foot) */
+    transform: none;
     top: auto !important;
     bottom: 10rem !important;
     height: 9rem;

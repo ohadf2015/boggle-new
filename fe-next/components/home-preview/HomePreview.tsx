@@ -21,7 +21,7 @@ import { WeeklyThemeCard } from '@/components/daily/WeeklyThemeCard';
 import { ClassroomStrip } from './ClassroomStrip';
 import { HomeEducationCardConnected } from '@/components/education/HomeEducationCardConnected';
 import { FreshAdSlot } from '@/components/landing/fresh/FreshAdSlot';
-import HolidayEventCard from '@/components/holidays/HolidayEventCard';
+import HolidayHomeCard from '@/components/holidays/HolidayHomeCard';
 import { pickHeroAvatar, type HeroAvatar } from './heroAvatar';
 import { heroBubble, type HeroBubbleLine } from './heroBubble';
 import { quickRoundsPlayed } from '@/lib/quickPlay/guestProgress';
@@ -69,13 +69,14 @@ export function HomePreview({ onPlay }: { onPlay?: () => void } = {}) {
         <HomeEducationCardConnected slot="top" />
       </div>
       <div className="relative isolate">
-        <AmbientBackdrop theme="home" hill={false} className="max-lg:bottom-[68%]" />
+        <AmbientBackdrop theme="home" density="lively" hill={false} className="max-lg:bottom-[68%]" />
         <PlayHero
           lang={language}
           t={tt}
           animate={animate}
           avatar={avatar}
           bubble={line ? tt(line.key, line.params) : null}
+          bubbleFlame={line && line.key !== 'homePlay.bubbleBack' && line.key !== 'homePlay.bubbleFirst' && line.key !== 'homePlay.bubbleBackName' ? streak : null}
           streak={streak}
           streakLoading={streakLoading}
           atRisk={streakView.atRisk}
@@ -93,8 +94,8 @@ export function HomePreview({ onPlay }: { onPlay?: () => void } = {}) {
         data-testid="hp-cards"
         className="mx-auto mt-16 grid w-full max-w-[480px] grid-cols-1 gap-8 lg:mt-10 lg:max-w-4xl lg:grid-cols-2 lg:gap-6 lg:px-6"
       >
-        <div id="holiday-event" className="min-w-0 scroll-mt-20 px-4 empty:hidden lg:col-span-2 lg:px-0">
-          <HolidayEventCard />
+        <div className="min-w-0 px-4 empty:hidden lg:col-span-2 lg:px-0">
+          <HolidayHomeCard />
         </div>
         <div className="flex min-w-0 flex-col gap-4 px-4 lg:px-0">
           <DailyBlock
@@ -108,6 +109,7 @@ export function HomePreview({ onPlay }: { onPlay?: () => void } = {}) {
             next={streakView.milestone?.next ?? null}
             isGuest={streakView.isGuest}
             onStreakChanged={() => streakView.refresh(true)}
+            animate={animate}
           />
           <StreakSavedToast saved={streakView.loading ? null : streakView.freezeSaved} />
           <StreakMilestoneCheer view={streakView} />

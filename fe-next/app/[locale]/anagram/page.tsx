@@ -244,7 +244,6 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   const { locale } = await params;
   const isEnglish = locale === 'en';
   const isSwedish = locale === 'sv';
-  const indexable = isEnglish || isSwedish;
   const enUrl = `${BASE_URL}/en/anagram`;
   const svUrl = `${BASE_URL}/sv/anagram`;
   const pageUrl = isSwedish ? svUrl : enUrl;
@@ -264,11 +263,8 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
         siteName: 'LexiClash',
         locale: 'sv_SE',
       },
-      alternates: {
-        canonical: svUrl,
-        languages: { 'x-default': enUrl, en: enUrl, sv: svUrl },
-      },
-      robots: { index: true, follow: true },
+      alternates: { canonical: enUrl },
+      robots: { index: false, follow: true },
     };
   }
 
@@ -285,11 +281,9 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
         'Enter any letters and find every word you can make. Free, instant, no signup. Built into LexiClash, the multiplayer word game.',
       siteName: 'LexiClash',
     },
-    // EN + SV indexed; other locales stay noindex and consolidate onto EN.
-    alternates: indexable
-      ? { canonical: enUrl, languages: { 'x-default': enUrl, en: enUrl, sv: svUrl } }
-      : enOnlyAlternates('/anagram'),
-    robots: { index: indexable, follow: true },
+    // Only EN is indexed; the SV body is mostly English sections, so every locale consolidates onto EN.
+    alternates: isEnglish ? { canonical: enUrl } : enOnlyAlternates('/anagram'),
+    robots: { index: isEnglish, follow: true },
   };
 }
 

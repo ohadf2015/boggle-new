@@ -4,6 +4,14 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { DashboardProOfferCard } from '../DashboardProOfferCard';
 import { resetProOfferSession } from '@/lib/education/pro/proOfferSession';
+import { EARLY_OFFER_DISMISS_KEY } from '@/lib/education/pro/earlyOfferDismiss';
+
+vi.mock('next/image', () => ({
+  default: ({ alt, src }: { alt?: string; src: string }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img alt={alt ?? ''} src={typeof src === 'string' ? src : ''} />
+  ),
+}));
 
 vi.mock('next/link', () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -33,6 +41,7 @@ const posts = () =>
 
 beforeEach(() => {
   resetProOfferSession();
+  sessionStorage.removeItem(EARLY_OFFER_DISMISS_KEY);
   start.mockClear();
   Object.assign(pro, { hasPro: false, loading: false, known: true, trialUsed: false, accessTrialExpires: null, accessTrialEnded: false });
   globalThis.fetch = vi.fn(async () => new Response(null, { status: 204 })) as unknown as typeof fetch;
@@ -115,5 +124,22 @@ describe('DashboardProOfferCard', () => {
       fireEvent.click(screen.getByTestId('dashboard-class-insight-link'));
       expect(navigator.sendBeacon).toHaveBeenCalledWith('/api/education/pro-offer-click', expect.anything());
     });
+  });
+it('uses the light Education hero and is dismissible for the rest of the session', () => {
+    const { unmount } = render(<DashboardProOfferCard language="en" t={t} />);
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/images/education/teacher-pro-upsell-hero.webp');
+    expect(screen.getByTestId('dashboard-pro-offer')).toHaveClass('bg-edu-surface');
+    fireEvent.click(screen.getByTestId('dashboard-pro-offer-dismiss'));
+    expect(screen.queryByTestId('dashboard-pro-offer')).not.toBeInTheDocument();
+    unmount();
+    render(<DashboardProOfferCard language="en" t={t} />);
+    expect(screen.queryByTestId('dashboard-pro-offer')).not.toBeInTheDocument();
+  });
+
+  it('keeps the offer on screen near a class cap, even after a session dismiss', () => {
+    sessionStorage.setItem(EARLY_OFFER_DISMISS_KEY, '1');
+    render(<DashboardProOfferCard language="en" t={t} usage={{ classroomCount: 2 }} />);
+    expect(screen.getByTestId('dashboard-pro-offer')).toBeInTheDocument();
+    expect(screen.queryByTestId('dashboard-pro-offer-dismiss')).not.toBeInTheDocument();
   });
 });

@@ -215,6 +215,59 @@ export function trackTeacherTrialUpgradeCtaClicked(args: {
 export const PRO_SUCCESS_SEEN_STORAGE_KEY = 'lexi_edu_pro_success_seen_at';
 /** Same window as the welcome event: a reload is not a second return. */
 export const RETURN_LANDED_STORAGE_KEY = 'lexi_edu_pro_return_landed_at';
+
+let checkoutReturnBeacon: Promise<void> | null = null;
+
+/** The in-flight return beacon, if any — so the UI can refresh Pro after the grant write. */
+export function checkoutReturnBeaconPromise(): Promise<void> | null {
+  return checkoutReturnBeacon;
+}
+
+/**
+ * POST the return beacon even if the unsigned landing already recorded it.
+ * After a teacher signs back in, this is what lets the server grant Pro.
+ * Never throws.
+ */
+export function claimCheckoutReturn(checkoutId?: string | null): Promise<void> {
+  let id = normalizeCheckoutId(checkoutId);
+  let path: string | undefined;
+  let url: string | null = null;
+  if (typeof window !== 'undefined') {
+    if (id === null) {
+      try {
+        id = checkoutIdFromSearch(window.location?.search ?? '');
+      } catch {
+        /* best-effort */
+      }
+    }
+    try {
+      path = window.location?.pathname;
+      const href = window.location?.href;
+      url = typeof href === 'string' && href.length <= 300 ? href : null;
+    } catch {
+      /* best-effort */
+    }
+  }
+  if (typeof fetch !== 'function') {
+    checkoutReturnBeacon = Promise.resolve();
+    return checkoutReturnBeacon;
+  }
+  const req = fetch('/api/subscription/checkout-return', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      product: 'teacher_pro',
+      provider: 'polar',
+      ...(path ? { path } : {}),
+      ...(id ? { checkout_id: id } : {}),
+      ...(url ? { url } : {}),
+    }),
+    keepalive: true,
+    credentials: 'same-origin',
+  }).then(() => undefined, () => undefined);
+  checkoutReturnBeacon = req;
+  return req;
+}
 /** A reload within this window is the same return from checkout, not a new one. */
 const SUCCESS_DEDUPE_MS = 24 * 3_600_000;
 
@@ -297,7 +350,7 @@ export function trackEduProCheckoutReturnLanded(
   try {
     if (typeof fetch === 'function') {
       const path = typeof window !== 'undefined' ? window.location?.pathname : undefined;
-      void fetch('/api/subscription/checkout-return', {
+      checkoutReturnBeacon = fetch('/api/subscription/checkout-return', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -309,7 +362,7 @@ export function trackEduProCheckoutReturnLanded(
         }),
         keepalive: true,
         credentials: 'same-origin',
-      }).catch(() => {});
+      }).then(() => undefined, () => undefined);
     }
   } catch {
     /* analytics must never block checkout return */

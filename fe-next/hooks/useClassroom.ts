@@ -15,6 +15,7 @@ import {
 import type { LeaderboardVisibility } from '@/lib/supabase/education/types';
 import logger from '@/utils/logger';
 import { trackEduTeacherActionFailed } from '@/lib/education/telemetry';
+import { rememberClassrooms } from '@/lib/education/pro/freeTierUsageCache';
 
 interface UseClassroomsState {
   classrooms: ClassroomWithMembers[];
@@ -106,6 +107,7 @@ export function useClassrooms(): UseClassroomsReturn {
         ({ data, error } = await read());
       }
 
+      if (!error) rememberClassrooms(userId, data);
       if (isMounted.current) {
         setState({
           classrooms: data,

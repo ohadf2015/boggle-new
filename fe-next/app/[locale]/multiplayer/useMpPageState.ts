@@ -323,7 +323,8 @@ export function useMpPageState() {
     players: playersInRoom,
     currentUsername: username,
     t,
-    enabled: isActive,
+    // The host's projector lobby shows arrivals and departures in its roster; the toast only covered its header.
+    enabled: isActive && !isClassroomHost,
     deferToQueue: gameActive,
   });
   const mpSounds = useMultiplayerSounds();

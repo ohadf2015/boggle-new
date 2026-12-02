@@ -35,7 +35,6 @@ vi.mock('@/utils/posthogEngagement', () => ({
   setPostHogUserPropsOnce: vi.fn(),
   setPostHogSuperProps: vi.fn(),
   setPostHogSuperPropsOnce: vi.fn(),
-  incrementPostHogUserProp: vi.fn(),
   trackRageQuit: vi.fn(),
   trackSessionDepth: vi.fn(),
 }));
@@ -46,6 +45,7 @@ vi.mock('@/utils/logger', () => ({
 }));
 
 import { trackGameEnd, trackGameStart } from '../growthTracking';
+import { setPostHogUserProps } from '@/utils/posthogEngagement';
 
 const KEY = 'games_completed_count';
 
@@ -77,6 +77,13 @@ describe('trackGameEnd — games_completed_count', () => {
     trackGameEnd('connections', 40, 4, true);
     trackGameEnd('connections', 0, 0, false);
     expect(read()).toBe('1');
+  });
+
+  it('sends the device count as the total_games_played person property', () => {
+    window.localStorage.setItem(KEY, '4');
+    trackGameStart('word-tower', {});
+    trackGameEnd('word-tower', 50, 6, true);
+    expect(setPostHogUserProps).toHaveBeenLastCalledWith(expect.objectContaining({ total_games_played: 5 }));
   });
 
   it('builds on a pre-existing stored count', () => {

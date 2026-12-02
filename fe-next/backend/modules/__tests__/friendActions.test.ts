@@ -11,7 +11,10 @@ const caps = vi.hoisted(() => vi.fn());
 const push = vi.hoisted(() => ({ notifyFriendRequest: vi.fn(), notifyFriendAccepted: vi.fn() }));
 const requestRow = vi.hoisted(() => ({ value: { user_id: 'sender', friend_id: 'me' } as Record<string, string> | null }));
 
+const invite = vi.hoisted(() => vi.fn(async () => false));
+
 vi.mock('../friendsManager', () => fm);
+vi.mock('../challengeInvite', () => ({ actorAcceptedChallengeFrom: (...a: unknown[]) => invite(...a) }));
 vi.mock('../../utils/socialPolicyServer', () => ({ resolveUserSocialCapabilities: (...a: unknown[]) => caps(...a) }));
 vi.mock('../pushNotificationTriggers', () => push);
 vi.mock('../../utils/socialHelpers', () => ({ getUserProfile: async (id: string) => ({ username: id, displayName: null }) }));
@@ -33,6 +36,7 @@ describe('runFriendAction', () => {
     emitted.length = 0;
     (globalThis as Record<string, unknown>).__lcIo = io;
     caps.mockResolvedValue({ friendManagement: true });
+    invite.mockResolvedValue(false);
     push.notifyFriendRequest.mockResolvedValue(undefined);
     push.notifyFriendAccepted.mockResolvedValue(undefined);
     requestRow.value = { user_id: 'sender', friend_id: 'me' };
@@ -60,6 +64,24 @@ describe('runFriendAction', () => {
     expect(await runFriendAction('me', 'request', 'them')).toEqual({ success: true });
     expect(emitted).toEqual(expect.arrayContaining([['user:them', 'friends:requestReceived'], ['user:me', 'friends:requestSent']]));
     expect(push.notifyFriendRequest).toHaveBeenCalledWith('them', 'me', 'me');
+  });
+
+  it('Given the actor already played the target\'s challenge, Then one tap accepts and does not leave a pending request', async () => {
+    invite.mockResolvedValue(true);
+    fm.sendFriendRequest.mockResolvedValue({ success: true, request: { requestId: 'r1' } });
+    fm.acceptFriendRequest.mockResolvedValue({ success: true });
+    expect(await runFriendAction('me', 'request', 'them')).toEqual({ success: true, autoAccepted: true });
+    expect(fm.acceptFriendRequest).toHaveBeenCalledWith('r1', 'them');
+    expect(emitted).toEqual(expect.arrayContaining([['user:them', 'friends:requestAccepted'], ['user:me', 'friends:requestAccepted']]));
+    expect(push.notifyFriendRequest).not.toHaveBeenCalled();
+  });
+
+  it('Given a played challenge from a child or unknown-age account, Then it stays a plain request', async () => {
+    invite.mockResolvedValue(true);
+    caps.mockImplementation(async (id: string) => ({ friendManagement: id !== 'them' }));
+    fm.sendFriendRequest.mockResolvedValue({ success: true, request: { requestId: 'r1' } });
+    expect(await runFriendAction('me', 'request', 'them')).toEqual({ success: true });
+    expect(fm.acceptFriendRequest).not.toHaveBeenCalled();
   });
 
   it('Given the target had already asked us, Then both sides learn it was accepted', async () => {

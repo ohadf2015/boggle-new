@@ -24,7 +24,7 @@ describe('<AcademyMascot>', () => {
         reducedMotion
       />,
     );
-    expect(screen.getByTestId('academy-mascot-art')).toHaveAttribute('data-variant', 'scared');
+    expect(screen.getByTestId('academy-mascot-art')).toHaveAttribute('src', '/mascot/scared-calm.webp');
     expect(screen.getByTestId('academy-mascot-line')).toHaveTextContent('academy.student.mascotStreakRisk');
   });
 
@@ -40,5 +40,13 @@ describe('<AcademyMascot>', () => {
       <AcademyMascot mood={{ variant: 'happy', lineKey: 'academy.student.mascotNext' }} reducedMotion />,
     );
     expect(container.firstChild).toHaveClass('pointer-events-none');
+  });
+});
+
+describe('<AcademyMascot> with nothing new to say', () => {
+  it('draws Lexi without a speech bubble when the hero button already carries the message', () => {
+    render(<AcademyMascot mood={{ variant: 'waving', lineKey: null }} reducedMotion />);
+    expect(screen.getByTestId('academy-mascot-art')).toBeInTheDocument();
+    expect(screen.queryByTestId('academy-mascot-line')).toBeNull();
   });
 });

@@ -5,7 +5,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { useTeacherAccess } from '@/lib/education/useTeacherAccess';
+import { isCheckoutSuccessSearch } from '@/lib/education/checkoutReturn';
 import { useExperiment } from '@/hooks/useExperiment';
+import { prefetchTeacherProStatus } from '@/lib/education/teacherProStatusRead';
 
 /**
  * Teachers whose access has ALREADY resolved as granted, by user id.
@@ -76,12 +78,20 @@ export function TeacherGate({
     'exp-teacher-gate-redirect-clarity-v1',
   );
 
+  // Every teacher surface reads the Pro status right after this gate opens. Start that read
+  // now, while the access request is still in flight, so the two waits overlap.
+  useEffect(() => {
+    if (userId) prefetchTeacherProStatus();
+  }, [userId]);
+
   useEffect(() => {
     if (!isLoading && !hasAccess && pathname) {
-      const locale = pathname.split('/')[1] || 'en';
-      // Keep ?checkout=success. Dropping it here is how a paid return never
-      // recorded: the dashboard that fires the event never mounts.
       const search = typeof window !== 'undefined' ? window.location.search : '';
+      // Stay on the return page when Polar just sent the teacher back: they
+      // may need to sign in again before Pro can turn on. Redirecting to
+      // /education/access unmounts the sign-in prompt.
+      if (isCheckoutSuccessSearch(search)) return;
+      const locale = pathname.split('/')[1] || 'en';
       const from = encodeURIComponent(`${pathname}${search}`);
       router.replace(`/${locale}/education/access?from=${from}`);
     }

@@ -58,17 +58,23 @@ export function ClassOverview({ classroomId, classroomName, surface = 'class_rep
   }, [students]);
 
   const focusWords = (
-    <ClassFocusWords classroomId={classroomId} classroomName={classroomName} fallback={metrics?.commonMistakes ?? []} surface={surface} />
+    <ClassFocusWords classroomId={classroomId} classroomName={classroomName} fallback={metrics?.commonMistakes ?? []} fallbackPending={isLoading} surface={surface} />
   );
-  const withFocus = (status: ReactNode) => (
+  const focusPanelClass = `${REPORT_HERO_PANEL} grid gap-6 lg:grid-cols-2 [&>:only-child]:lg:col-span-2`;
+  // Same tree position as the ready layout below, so the words panel is not remounted (and refetched) when metrics land.
+  const withFocus = (status: ReactNode, rosterPending = false) => (
     <div className="space-y-3">
       {status}
-      <div data-testid="overview-focus" className={REPORT_HERO_PANEL}>{focusWords}</div>
+      <div data-testid="overview-focus" className={focusPanelClass}>
+        {null}
+        {focusWords}
+      </div>
+      {rosterPending ? <div data-testid="overview-roster-fold-pending" aria-hidden="true" className="h-[73px] rounded-neo-lg bg-edu-ink/10 motion-safe:animate-pulse" /> : null}
     </div>
   );
 
   if (isLoading) {
-    return withFocus(<div aria-busy="true" className="h-16 rounded-neo-lg bg-edu-ink/10 motion-safe:animate-pulse" />);
+    return withFocus(<div key="loading" data-testid="overview-status-pending" aria-busy="true" className="h-12 rounded-neo-lg bg-edu-ink/10 motion-safe:animate-pulse" />, true);
   }
   if (error || !metrics) {
     return withFocus(
@@ -104,7 +110,7 @@ export function ClassOverview({ classroomId, classroomName, surface = 'class_rep
         <ProPoweredChip className="mt-1 shrink-0" />
       </div>
 
-      <div data-testid="overview-focus" className={`${REPORT_HERO_PANEL} grid gap-6 lg:grid-cols-2 [&>:only-child]:lg:col-span-2`}>
+      <div data-testid="overview-focus" className={focusPanelClass}>
         {attention.length > 0 ? (
           <section data-testid="overview-attention" aria-labelledby="ov-attn" className="min-w-0">
             <div className="flex items-center gap-2.5">

@@ -17,16 +17,18 @@ if (!supabaseUrl || !supabaseAnonKey) {
   logger.warn('Supabase credentials not configured. Auth features will be disabled.');
 }
 
-// auth-js turns a stolen lock into its timeout error only for waits that have a timeout. The
-// refresh tick asks with 0, so its raw AbortError escaped the tick as an unhandled rejection.
+// A stolen lock leaves the work running, so its caller gets that result instead of a
+// rejection (auth-js rethrows a raw AbortError when even its steal-back lock is stolen).
+// An ifAvailable probe (timeout 0, the refresh tick) stolen before it started just wasn't available.
 export async function stealSafeLock<R>(name: string, acquireTimeout: number, fn: () => Promise<R>): Promise<R> {
   if (typeof navigator === 'undefined' || !navigator.locks?.request) return await fn();
+  const started: { work?: Promise<R> } = {};
   try {
-    return await navigatorLock(name, acquireTimeout, fn);
+    return await navigatorLock(name, acquireTimeout, () => (started.work = fn()));
   } catch (e) {
-    if (acquireTimeout === 0 && (e as Error | null)?.name === 'AbortError') {
-      throw new NavigatorLockAcquireTimeoutError(`Lock "${name}" was stolen by another request`);
-    }
+    const stolen = (e as Error | null)?.name === 'AbortError' || e instanceof NavigatorLockAcquireTimeoutError;
+    if (stolen && started.work) return await started.work;
+    if (stolen && acquireTimeout === 0) throw new NavigatorLockAcquireTimeoutError(`Lock "${name}" was taken before the work started`);
     throw e;
   }
 }
@@ -288,9 +290,9 @@ export const PROFILE_SELECTS = {
   // Game-related stats for results and stats pages
   stats: 'id, display_name, total_games, total_score, total_words, casual_games, casual_wins, ranked_games, ranked_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_xp, current_level, player_title, achievement_counts, total_time_played, prestige_level, prestige_multiplier, practice_graduated_at',
   // Auth and settings fields
-  settings: 'id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, avatar_customized, has_customized_profile, player_style, player_style_modal_shown_at, is_admin, is_test_account, country_code, daily_email_subscribed, timezone, birth_year, social_features_override',
+  settings: 'id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, avatar_customized, has_customized_profile, player_style, player_style_modal_shown_at, is_admin, is_test_account, country_code, daily_email_subscribed, timezone, birth_year, social_features_override, holiday_key',
   // Full profile (use sparingly - only when all fields needed)
-  full: 'id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, avatar_customized, has_customized_profile, total_games, total_score, total_words, casual_games, casual_wins, ranked_games, ranked_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_xp, current_level, player_title, is_admin, is_test_account, total_hints_used, free_hints_available, country_code, created_at, updated_at, achievement_counts, total_time_played, total_coins, lifetime_coins_earned, daily_email_subscribed, timezone, gift_modal_dismissed_at, prestige_level, prestige_multiplier, prestige_unlocks, lifetime_xp, blast_access, is_beta_tester, practice_graduated_at, birth_year, social_features_override, player_style, player_style_modal_shown_at, user_role'
+  full: 'id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, avatar_customized, has_customized_profile, total_games, total_score, total_words, casual_games, casual_wins, ranked_games, ranked_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_xp, current_level, player_title, is_admin, is_test_account, total_hints_used, free_hints_available, country_code, created_at, updated_at, achievement_counts, total_time_played, total_coins, lifetime_coins_earned, daily_email_subscribed, timezone, gift_modal_dismissed_at, prestige_level, prestige_multiplier, prestige_unlocks, lifetime_xp, blast_access, is_beta_tester, practice_graduated_at, birth_year, social_features_override, player_style, player_style_modal_shown_at, user_role, holiday_key'
 } as const;
 
 export type ProfileSelectType = keyof typeof PROFILE_SELECTS;

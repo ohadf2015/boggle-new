@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { TeacherGate } from '@/components/education/TeacherGate';
 import { EducationShell } from '@/components/education/shell/EducationShell';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
-import { PageLoader } from '@/components/ui/PageLoader';
+import { ClassPageSkeleton } from '@/components/teacher/routeLoading/TeacherSkeletons';
 import { NeoButton } from '@/components/ui/button';
 import { fetchWithAuth } from '@/utils/authFetch';
 import { cn } from '@/lib/utils';
@@ -19,8 +19,7 @@ import { useHomeRoster } from '@/components/teacher/home/HomeRosterLive';
 import { HomeRosterFold } from '@/components/teacher/home/HomeRosterFold';
 import { useHomeWeekLoop } from '@/components/teacher/home/useHomeWeekLoop';
 import { HomeJoinGoal } from '@/components/teacher/home/HomeJoinGoal';
-import { RehearseWithBotsButton } from '@/components/teacher/home/RehearseWithBotsButton';
-import { HERO_SECONDARY, HERO_SECONDARY_WRAP } from '@/components/teacher/home/homeStyles';
+import { TryAsStudentLink } from '@/components/teacher/home/TryAsStudentLink';
 import { belowStudentGoal } from '@/components/teacher/hq/studentGoal';
 import { HomeShareSheet } from '@/components/teacher/home/HomeShareSheet';
 import { ClassPageView } from '@/components/teacher/classroom/page/ClassPageView';
@@ -35,7 +34,7 @@ export default function ClassPageClient({ classroomId }: { classroomId: string }
   const { t } = useLanguage();
   return (
     <EducationShell scrollRegionLabel={t('teacher.nav.classes')} contentClassName="p-4 sm:p-6 lg:px-8 lg:py-5">
-      <TeacherGate>
+      <TeacherGate loadingFallback={<ClassPageSkeleton />}>
         <ClassPage classroomId={classroomId} />
       </TeacherGate>
     </EducationShell>
@@ -47,7 +46,7 @@ function ClassPage({ classroomId }: { classroomId: string }) {
   const t = rawT as T;
   const { classrooms, isLoading, error, refresh } = useClassrooms();
   const classroom = classrooms.find((c) => c.id === classroomId);
-  if (!classroom && isLoading) return <PageLoader nested />;
+  if (!classroom && isLoading) return <ClassPageSkeleton />;
   if (!classroom && error) {
     return (
       <div role="alert" className={cn(NB_PANEL, 'mx-auto my-6 flex max-w-md flex-col items-center gap-3 p-6 text-center')}>
@@ -68,16 +67,17 @@ function ClassPage({ classroomId }: { classroomId: string }) {
       </div>
     );
   }
-  return <ClassPageLoaded classroom={{ ...classroom, join_code: classroom.join_code }} t={t} language={language} />;
+  return <ClassPageLoaded classroom={{ ...classroom, join_code: classroom.join_code }} t={t} language={language} classroomCount={classrooms.length} />;
 }
 
 interface LoadedProps {
   classroom: { id: string; name: string; join_code: string; language?: string | null; member_count?: number | null; created_at?: string };
   t: T;
   language: string;
+  classroomCount: number;
 }
 
-function ClassPageLoaded({ classroom, t, language }: LoadedProps) {
+function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps) {
   const router = useRouter();
   const [nowMs] = useState(() => Date.now());
   const roster = useHomeRoster(classroom.id, nowMs);
@@ -127,11 +127,19 @@ function ClassPageLoaded({ classroom, t, language }: LoadedProps) {
         listsLoading={assignmentsLoading || lessonsLoading}
         lastGame={loop.last}
         replay={loop.replay}
-        rehearse={<RehearseWithBotsButton classroomId={classroom.id} source="class" language={language} t={t} withSeat label={t('eduShell.home.practice.cta')} className={HERO_SECONDARY_WRAP} buttonClassName={HERO_SECONDARY} />}
+        rehearse={<TryAsStudentLink classroomId={classroom.id} language={language} t={t} />}
         joinGoal={belowStudentGoal(classroom.member_count ?? undefined) ? <HomeJoinGoal classroom={classroom} track={false} /> : undefined}
         onShare={() => setShareOpen(true)}
         onRequestDelete={() => setConfirmOpen(true)}
-        proOffer={<ClassroomProOffer />}
+        proOffer={
+          <ClassroomProOffer
+            usage={{
+              classroomCount,
+              studentCount: classroom.member_count ?? 0,
+              assignmentCount: assignments.length,
+            }}
+          />
+        }
         t={t}
       />
       {error ? <p className="mt-2 text-center text-sm font-bold text-neo-red" role="alert">{error}</p> : null}

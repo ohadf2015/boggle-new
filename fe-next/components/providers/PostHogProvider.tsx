@@ -87,6 +87,8 @@ function initPostHog() {
     // GDPR: opted-out visitors are captured cookielessly; only an accepted banner enables cookies.
     opt_out_capturing_by_default: true,
     cookieless_mode: 'on_reject',
+    // Cookieless capture still records heatmaps; they wait for accepted analytics consent.
+    enable_heatmaps: hasConsent('analytics'),
     capture_pageview: false, // We track manually on route change
     capture_pageleave: true,
     capture_exceptions: true, // Capture unhandled JS errors and promise rejections
@@ -116,6 +118,8 @@ function initPostHog() {
       // Cookieless (explicit opt-out) or opted-in: captures stick from here.
       // Do this inside loaded(), not before — a flush any earlier hits the drop.
       flushPendingActivation();
+      // PostHogPageView mounts before this idle-deferred init, so the landing page is captured here.
+      ph.capture('$pageview', { $current_url: window.location.pathname + window.location.search });
     },
   });
 }
@@ -202,6 +206,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
     // React to consent changes — opt out only if user explicitly declines
     const unsubscribe = onConsentChange((state) => {
+      posthog.set_config({ enable_heatmaps: state.analytics });
       if (!state.analytics) {
         posthog.opt_out_capturing();
       } else if (posthog.has_opted_out_capturing()) {

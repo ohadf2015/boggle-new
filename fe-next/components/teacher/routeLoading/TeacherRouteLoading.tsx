@@ -9,9 +9,9 @@ import { resolveEducationNav } from '@/components/education/shell/navItems';
 import { TEACHER_TV_SCALE } from '@/components/teacher/hq/tvScale';
 import { HomeSkeletonPage } from '@/components/teacher/home/HomeSkeleton';
 import { CLASSES_CONTENT_CLASS, LIBRARY_CONTENT_CLASS, REPORTS_CONTENT_CLASS } from './routeShellClasses';
-import { ClassesSkeleton, GenericTeacherSkeleton, LibrarySkeleton, ReportsSkeleton } from './TeacherSkeletons';
+import { ClassesSkeleton, ClassPageSkeleton, GenericTeacherSkeleton, LibrarySkeleton, ReportsSkeleton } from './TeacherSkeletons';
 
-type Variant = 'home' | 'classes' | 'library' | 'reports' | 'generic';
+type Variant = 'home' | 'classes' | 'class' | 'library' | 'reports' | 'generic';
 
 /** Tab → skeleton. Anything under /teacher that is not one of the four tabs keeps the chrome with a generic body. */
 function variantFor(pathname: string | null): { variant: Variant; chrome: boolean } {
@@ -24,6 +24,7 @@ function variantFor(pathname: string | null): { variant: Variant; chrome: boolea
   if (!nav || nav.kind !== 'teacher' || (tail.length > 0 && !known.has(tail[0]))) return { variant: 'generic', chrome: false };
   if (tail.length === 0) return { variant: 'home', chrome: true };
   if (tail.length === 1 && tail[0] === 'classroom') return { variant: 'classes', chrome: true };
+  if (tail.length === 2 && tail[0] === 'classroom' && tail[1] !== 'new') return { variant: 'class', chrome: true };
   if (tail.length === 1 && tail[0] === 'curriculum') return { variant: 'library', chrome: true };
   if (tail.length === 1 && tail[0] === 'reports') return { variant: 'reports', chrome: true };
   return { variant: 'generic', chrome: true };
@@ -53,6 +54,12 @@ export function TeacherRouteLoading() {
       return (
         <EducationShell className={TEACHER_TV_SCALE} scrollRegionLabel={t('teacher.nav.classes')} contentClassName={CLASSES_CONTENT_CLASS}>
           <ClassesSkeleton />
+        </EducationShell>
+      );
+    case 'class':
+      return (
+        <EducationShell scrollRegionLabel={t('teacher.nav.classes')} contentClassName="p-4 sm:p-6 lg:px-8 lg:py-5">
+          <ClassPageSkeleton />
         </EducationShell>
       );
     case 'library':

@@ -1,5 +1,6 @@
 import type { TeacherLocale } from '@/lib/education/types';
-import { day2ReportUrl, day2UpgradeUrl } from '@/lib/education/day2ValueEmail';
+import { day2ReportUrl, day2UpgradeUrl, type Day2CheckoutOffer } from '@/lib/education/day2ValueEmail';
+import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
 import { renderNeoEmail } from '@/lib/email/kit/neoEmail';
 import { TEACHER_EMAIL_REPLY_TO, firstName } from './teacherEmailLayout';
 
@@ -8,6 +9,8 @@ interface Args {
   locale: TeacherLocale;
   studentsJoined: number;
   gamesPlayed: number;
+  /** Defaults to the trial button: the typical free teacher two days after a first class. */
+  offer?: Day2CheckoutOffer;
 }
 
 interface Copy {
@@ -136,7 +139,7 @@ const COPY: Record<TeacherLocale, Copy> = {
   },
 };
 
-export function teacherDay2Value({ fullName, locale, studentsJoined, gamesPlayed }: Args): {
+export function teacherDay2Value({ fullName, locale, studentsJoined, gamesPlayed, offer = 'trial' }: Args): {
   subject: string;
   html: string;
   replyTo: string;
@@ -144,6 +147,10 @@ export function teacherDay2Value({ fullName, locale, studentsJoined, gamesPlayed
   const c = COPY[locale] ?? COPY.en;
   const n = Math.max(0, Math.floor(studentsJoined));
   const m = Math.max(0, Math.floor(gamesPlayed));
+  const trialCopy = resultsTrialCopy(locale);
+  const report = { label: c.report, href: day2ReportUrl(locale) };
+  const checkout = { label: offer === 'upgrade' ? trialCopy.upgradeCta : trialCopy.trialCta, href: day2UpgradeUrl(locale) };
+  const showCheckout = offer === 'trial' || offer === 'upgrade';
   const html = renderNeoEmail({
     lang: locale,
     dir: c.dir,
@@ -158,10 +165,10 @@ export function teacherDay2Value({ fullName, locale, studentsJoined, gamesPlayed
       { type: 'p', text: c.lead(n, m) },
       { type: 'p', text: c.reportWhy },
     ],
-    cta: { label: c.report, href: day2ReportUrl(locale) },
-    secondary: { label: c.pro, href: day2UpgradeUrl(locale) },
+    cta: showCheckout ? checkout : report,
+    secondary: showCheckout ? report : undefined,
     signoff: c.signoff,
-    footnote: `${c.reassurance} ${c.price}`,
+    footnote: showCheckout ? `${c.reassurance} ${c.price}` : c.reassurance,
   });
   return { subject: c.subject(n, m), html, replyTo: TEACHER_EMAIL_REPLY_TO };
 }

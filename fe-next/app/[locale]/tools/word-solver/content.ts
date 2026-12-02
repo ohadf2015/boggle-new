@@ -236,7 +236,7 @@ const content: Record<Locale, ToolContent> = {
   },
   sv: {
     title: 'Bilda Ord av Bokstäver — Anagramlösare Svenska',
-    subtitle: 'Lös anagram och hitta alla möjliga ord av dina bokstäver',
+    subtitle: 'Vilka ord kan bildas av dessa bokstäver? Skriv in dem så ser du alla svenska ord direkt, med en gratis anagramlösare och anagramgenerator.',
     description:
       'Gratis anagramlösare på svenska. Ange dina bokstäver och hitta alla möjliga ord direkt. Perfekt för Scrabble, Wordfeud och LexiClash.',
     metaDescription:
@@ -256,7 +256,7 @@ const content: Record<Locale, ToolContent> = {
     ctaButton: 'Spela LexiClash gratis',
     ctaDescription: 'Utmana vänner i ordstrider i realtid. Träna din hjärna!',
     fullDictionaryNote: 'Visar upp till 500 ord, de längsta först. Orden kontrolleras mot samma svenska ordlista som i LexiClash, med drygt 400 000 ord.',
-    howToTitle: 'Hur man använder ordlösaren',
+    howToTitle: 'Så skapar du ord av dina bokstäver',
     howToSteps: [
       'Skriv eller klistra in dina tillgängliga bokstäver i fältet ovan.',
       'Klicka på "Hitta ord" eller tryck Enter för att söka.',
@@ -295,7 +295,7 @@ const content: Record<Locale, ToolContent> = {
   },
   ja: {
     title: 'ワードソルバー＆アナグラムファインダー',
-    subtitle: '文字を解読してすべての可能な単語を見つけよう',
+    subtitle: '文字を入れるだけで、並べ替えて作れる単語をすべて表示します。日本語だけでなく、英語のアナグラム解析にも使えます。',
     description:
       '無料オンラインアナグラムソルバーとワードアンスクランブラー。文字を入力してすべての可能な単語を瞬時に見つけましょう。LexiClashに最適です。',
     metaDescription:
@@ -315,7 +315,7 @@ const content: Record<Locale, ToolContent> = {
     ctaButton: 'LexiClashを無料でプレイ',
     ctaDescription: 'リアルタイムのワードバトルで友達に挑戦。脳を鍛えよう！',
     fullDictionaryNote: '長い単語から順に最大500語を表示。LexiClashのゲームと同じ辞書で判定しています。',
-    howToTitle: 'ワードソルバーの使い方',
+    howToTitle: 'アナグラム解析ツールの使い方',
     howToSteps: [
       '上の欄に文字を入れます。ひらがな・カタカナ・漢字のどれでもよく、わからない文字は「?」にします。',
       '「単語を検索」をクリックするかEnterキーを押して検索します。',
@@ -327,7 +327,7 @@ const content: Record<Locale, ToolContent> = {
     faqTitle: 'よくある質問',
     faqs: [
       { question: 'アナグラムソルバーとは？', answer: 'LexiClashのアナグラムソルバーは、入力した文字を並べ替えて作れる日本語の単語をすべて表示する無料ツールです。ひらがな・カタカナ・漢字に対応し、約40万語の日本語辞書と照合します。例：「さくらんぼ」と入力すると「ぼんくら」「ぼくら」など20語が見つかります。最大20文字、登録不要。辞書は英語・スペイン語・スウェーデン語・ヘブライ語・ロシア語にも切り替えられます。' },
-      { question: '英単語のアナグラムも解析できますか？', answer: 'できます。上の「辞書の言語」を「English」にして、英字で入力してください。たとえば「listen」なら「silent」「enlist」「tinsel」など119語が見つかります。並び順は気にせず入れてかまいません。' },
+      { question: '英語のアナグラムも解析できますか？', answer: 'できます。上の「辞書の言語」を「English」にして、英字で入力してください。たとえば「listen」なら「silent」「enlist」「tinsel」など119語が見つかります。並び順は気にせず入れてかまいません。' },
       { question: '何文字あれば、いくつの言葉が作れますか？', answer: '文字の組み合わせでかなり変わります。「とうきょう」や「ちょこれーと」では14語、漢字の「会議室」では3語でした。「?」を1つ足すと候補が一気に増え、「ねこ?」だけで111語見つかります。' },
       { question: '謎解きや言葉遊びにも使えますか？', answer: '使えます。謎解きのアナグラム問題、文字の並べ替えクイズ、LexiClashのような文字盤のゲームで、手持ちの文字から作れる言葉を確かめるのに向いています。' },
       { question: 'なぜ一部の単語が結果にないのですか？', answer: 'LexiClashのゲーム辞書（日本語は約40万語）に載っていない語は表示されません。また、1回の検索で表示されるのは長い単語から順に最大500語です。' },
@@ -350,8 +350,8 @@ const content: Record<Locale, ToolContent> = {
     },
   },
   es: {
-    title: 'Buscador de Palabras y Anagramas',
-    subtitle: 'Descifra letras y encuentra todas las palabras posibles',
+    title: 'Buscador de Palabras con Letras Desordenadas',
+    subtitle: 'Escribe las letras que tienes, aunque estén revueltas, y descubre todas las palabras y anagramas que se pueden formar con ellas',
     description:
       'Solucionador de anagramas y descifrador de palabras gratuito en línea. Ingresa tus letras y encuentra todas las palabras posibles al instante. Perfecto para Scrabble, Boggle y LexiClash.',
     metaDescription:

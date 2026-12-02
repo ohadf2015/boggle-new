@@ -93,6 +93,8 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
           // Neo-brutalist base styling
           "bg-neo-cream text-neo-black dark:bg-neo-navy-elevated dark:text-white",
           "border-3 border-neo-black dark:border-neo-cream",
+          // Classroom sky skin keeps `.dark` on <html>, so the dark: pairs above must be overridden there
+          "edu-sky:bg-edu-surface edu-sky:text-edu-ink edu-sky:border-edu-line",
           "rounded-neo shadow-hard-sm",
           // Hover: lift up with bigger shadow
           "hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-hard",
@@ -123,7 +125,7 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
               <span className="font-bold text-sm">{selectedOption.endonym}</span>
             )}
             {!compact && (
-              <ChevronDown className="w-4 h-4 text-neo-black/60 dark:text-white" aria-hidden="true" />
+              <ChevronDown className="w-4 h-4 text-neo-black/60 dark:text-white edu-sky:text-edu-ink" aria-hidden="true" />
             )}
           </div>
         </SelectValue>
@@ -134,6 +136,7 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
           "min-w-[180px]",
           "bg-neo-cream dark:bg-neo-navy-light",
           "border-3 border-neo-black dark:border-neo-cream",
+          "edu-sky:bg-edu-surface edu-sky:text-edu-ink edu-sky:border-edu-line",
           "rounded-neo shadow-hard-lg",
           "p-1"
         )}
@@ -145,7 +148,7 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
             className={cn(
               "cursor-pointer rounded-neo",
               "px-3 py-2.5",
-              "font-bold text-neo-black dark:text-white",
+              "font-bold text-neo-black dark:text-white edu-sky:text-edu-ink",
               // Hover state - player-accent highlight (lime by default)
               "hover:bg-accent hover:text-accent-foreground",
               "focus:bg-accent focus:text-accent-foreground",
@@ -173,7 +176,7 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
           value={ARABIC_SOON_VALUE}
           className={cn(
             "cursor-pointer rounded-neo px-3 py-2.5",
-            "font-bold text-neo-black/70 dark:text-white/70",
+            "font-bold text-neo-black/70 dark:text-white/70 edu-sky:text-edu-ink/70",
             "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-hidden"
           )}
         >

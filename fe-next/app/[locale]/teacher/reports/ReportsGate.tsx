@@ -5,6 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { EducationShell } from "@/components/education/shell/EducationShell";
 import { ProGate } from "@/components/teacher/ProGate";
 import type { FreeWeekStatus } from "@/components/teacher/analytics/free/FreeWeekInsight";
+import { ReportsSkeleton } from "@/components/teacher/routeLoading/TeacherSkeletons";
 import { ReportsLockedTitle } from "./ReportsLockedTitle";
 
 export function ReportsProGate({ children }: { children: ReactNode }) {
@@ -24,24 +25,15 @@ export function ReportsProGate({ children }: { children: ReactNode }) {
   );
 }
 
+/** The entitlement check: the same placeholder the route fallback shows, so nothing re-lays out between them. */
 function ReportsChecking() {
   const { t } = useLanguage();
   return (
-    <div
-      data-testid="reports-checking"
-      aria-busy="true"
-      className="grid gap-3 sm:grid-cols-2"
-    >
+    <div data-testid="reports-checking" aria-busy="true">
       <span className="sr-only" role="status">
         {t("teacher.reports.loadingClassrooms")}
       </span>
-      {[0, 1, 2, 3].map((i) => (
-        <div
-          key={i}
-          aria-hidden="true"
-          className="h-20 rounded-neo bg-edu-ink/10 motion-safe:animate-pulse"
-        />
-      ))}
+      <ReportsSkeleton />
     </div>
   );
 }

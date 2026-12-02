@@ -59,3 +59,35 @@ describe('student home first frame: one thing to do', () => {
     expect(screen.queryByTestId('academy-cta')).toBeNull();
   });
 });
+
+describe('student home loading frame', () => {
+  it('Given the hub still reading a class student data, Then the waiting line slot is held above the pending action so it does not grow on arrival', async () => {
+    knobs.lessons = [lesson('1', 'completed')];
+    knobs.reviewLessonId = '1';
+    knobs.reviewCount = 5;
+    knobs.reviewSilent = true;
+    render(<StudentPageClient />);
+    const pending = await screen.findByTestId('academy-cta-pending');
+    expect(pending.previousElementSibling).toHaveAttribute('data-testid', 'academy-waiting-slot');
+  });
+
+  it('Given a source is still answering, Then the map art is not drawn yet, so it does not zoom from a full-view guess to the islands once they arrive', async () => {
+    knobs.lessons = [lesson('1', 'completed')];
+    knobs.reviewLessonId = '1';
+    knobs.reviewCount = 5;
+    knobs.reviewSilent = true;
+    render(<StudentPageClient />);
+    await screen.findByTestId('academy-cta-pending');
+    expect(screen.getByTestId('academy-map')).toBeInTheDocument();
+    expect(screen.queryByTestId('academy-map-canvas')).toBeNull();
+    expect(screen.queryByTestId('academy-map-art')).toBeNull();
+  });
+
+  it('Given every source has answered, Then the art is drawn straight at its solved rect', async () => {
+    knobs.lessons = [lesson('1')];
+    render(<StudentPageClient />);
+    await screen.findByTestId('academy-cta');
+    expect(screen.getByTestId('academy-map-canvas')).toBeInTheDocument();
+    expect(screen.getByTestId('academy-map-art')).toBeInTheDocument();
+  });
+});

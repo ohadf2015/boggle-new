@@ -28,7 +28,7 @@ import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Play, Zap } from 'lucide-react';
-import { practiceHeroArt, practiceTileAccent } from '@/lib/education/practiceTileArt';
+import { practiceTileArt, practiceTileAccent } from '@/lib/education/practiceTileArt';
 import { practiceXpRate } from '@/lib/education/practiceJuice';
 import type { PracticeTile } from '@/lib/education/practicePicker';
 import { pluralKeyOf } from '@/lib/i18n/pluralKey';
@@ -40,7 +40,7 @@ export interface PracticePickerHeroProps {
 
 export default function PracticePickerHero({ tile, onSelect }: PracticePickerHeroProps) {
   const { t, language } = useLanguage();
-  const art = practiceHeroArt(tile.id);
+  const art = practiceTileArt(tile.id);
   const accent = practiceTileAccent(tile.id);
   const xp = practiceXpRate(tile.id);
 
@@ -61,7 +61,7 @@ export default function PracticePickerHero({ tile, onSelect }: PracticePickerHer
       // depend on a stylesheet being in step with the markup.
       style={{ minHeight: 248 }}
       className={cn('focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-black',
-        'group relative flex w-full flex-col overflow-hidden rounded-neo border-[3px] border-neo-black text-start shadow-hard-lg transition',
+        'group relative flex w-full flex-col overflow-hidden rounded-neo border-[3px] border-neo-black text-start shadow-hard-lg transition lg:h-full',
         accent,
         'text-neo-black hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-hard'
       )}

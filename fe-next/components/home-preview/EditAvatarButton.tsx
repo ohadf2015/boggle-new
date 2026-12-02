@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { startTransition, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Pencil } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -42,7 +42,10 @@ export function EditAvatarButton({ t, config, onSaved }: EditAvatarButtonProps) 
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        // The editor mounts its stage, tabs and a grid of part previews in one
+        // render. As a transition that render yields, so the tap paints first
+        // instead of blocking it (p75 INP was 800ms on /en/quick-play).
+        onClick={() => startTransition(() => setOpen(true))}
         data-testid="hp-edit-avatar"
         aria-label={label}
         className="flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-black bg-neo-cream text-black shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-hard-pressed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan"

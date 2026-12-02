@@ -19,7 +19,6 @@ vi.mock('@/utils/posthogEngagement', () => ({
   setPostHogUserPropsOnce: vi.fn(),
   setPostHogSuperProps: vi.fn(),
   setPostHogSuperPropsOnce: vi.fn(),
-  incrementPostHogUserProp: vi.fn(),
   trackRageQuit: vi.fn(),
   trackSessionDepth: vi.fn(),
 }));

@@ -13,7 +13,7 @@
  *    attached the default has to be the mode that actually drills the words.
  */
 
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { ClassroomGameLobby } from '../ClassroomGameLobby';
 import * as supabaseTeacher from '@/lib/supabase/education';
 import { io } from 'socket.io-client';
@@ -59,11 +59,19 @@ const ecologyLesson = {
 
 const mockClassrooms = [{ id: 'class-1', name: 'Class A', member_count: 24 }];
 
+/** The word list opens from the setup row; pick the lesson, then close the picker with Done. */
+async function pickEcologyLesson() {
+  fireEvent.click(await screen.findByTestId('lobby-lesson-toggle'));
+  const body = await screen.findByTestId('lobby-lesson-body');
+  const option = (await within(body).findByText(/Ecology Vocabulary Audit/i)).closest('button')!;
+  // The lobby may already have auto-picked the only list; tapping a picked list would un-pick it.
+  if (option.getAttribute('aria-checked') !== 'true') fireEvent.click(option);
+  fireEvent.click(screen.getByTestId('lobby-lesson-done'));
+}
+
 async function openLessonAndStart() {
   render(<ClassroomGameLobby initialLessonId="" onBack={vi.fn()} />);
-  await waitFor(() => {
-    fireEvent.click(screen.getByText(/Ecology Vocabulary Audit/i).closest('button')!);
-  });
+  await pickEcologyLesson();
   await waitFor(() => {
     fireEvent.click(screen.getByTestId('lobby-go-live'));
   });
@@ -92,9 +100,7 @@ describe('ClassroomGameLobby — the lesson the teacher actually assigned', () =
 
   it('shows the teacher the lesson count, not the embeddable count', async () => {
     render(<ClassroomGameLobby initialLessonId="" onBack={vi.fn()} />);
-    await waitFor(() => {
-      fireEvent.click(screen.getByText(/Ecology Vocabulary Audit/i).closest('button')!);
-    });
+    await pickEcologyLesson();
     // 3 words in the lesson. Reporting 2 is the "10 words became 9" bug.
     await waitFor(() => {
       expect(
