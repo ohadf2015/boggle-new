@@ -208,11 +208,10 @@ describe('sitemap', () => {
     }
   });
 
-  it('lists the anagram hub for EN and SV (zero-click rec 6487)', () => {
+  it('lists the anagram hub for EN only (SV body is mostly English)', () => {
     const urls = new Set(sitemap().map((e) => e.url));
     expect(urls.has('https://www.lexiclash.live/en/anagram')).toBe(true);
-    expect(urls.has('https://www.lexiclash.live/sv/anagram')).toBe(true);
-    for (const locale of ['he', 'ja', 'es']) {
+    for (const locale of ['sv', 'he', 'ja', 'es']) {
       expect(urls.has(`https://www.lexiclash.live/${locale}/anagram`)).toBe(false);
     }
   });

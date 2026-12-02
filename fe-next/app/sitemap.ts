@@ -409,7 +409,6 @@ function getAllRoutes(): MetadataRoute.Sitemap {
   addForAllLocales(routes, '/faq', { lastModified: GUIDES_UPDATED, changeFrequency: 'monthly', priority: 0.8 });
   // English-only body (lib/seo/englishOnlyBodyPages): only /en is indexable.
   addForLocaleOnly(routes, '/about', { lastModified: GUIDES_UPDATED, changeFrequency: 'monthly', priority: 0.6 });
-  addForAllLocales(routes, '/contact', { lastModified: GUIDES_UPDATED, changeFrequency: 'monthly', priority: 0.5 });
   // /profile is noindexed — excluded from sitemap to avoid wasting crawl budget
   addForAllLocales(routes, '/accessibility', { lastModified: LEGAL_UPDATED, changeFrequency: 'monthly', priority: 0.4 });
 
@@ -499,18 +498,12 @@ function getAllRoutes(): MetadataRoute.Sitemap {
   // The /words hub above stays listed: it is a real navigable page, not a generated list.
   // Reversible — restore this block if a reapply lands and the pages are worth having.
 
-  // Anagram hub: EN + SV indexed (Growth Radar rec 6487 `anagram svenska`).
-  // Other locales stay noindex in page.tsx and must not appear here.
+  // Anagram hub: EN only. The SV page body is mostly English sections, so it is noindex.
   addForLocaleOnly(routes, '/anagram', {
     lastModified: LAST_DEPLOYED,
     changeFrequency: 'monthly',
     priority: 0.7,
   });
-  addForLocaleOnly(routes, '/anagram', {
-    lastModified: LAST_DEPLOYED,
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }, 'sv');
 
   // Word finder (Growth Radar rec 15849): English-only body, other locales noindex.
   addForLocaleOnly(routes, '/word-finder', {
