@@ -83,6 +83,13 @@ export const EDUCATION_XP_CONFIG = {
 
   // Daily Challenge XP (Phase 39)
   DAILY_CHALLENGE_COMPLETE: 100,
+
+  // Daily Quest: mixed recall tasks (meaning, context, spelling), worth more per answer than a flashcard.
+  DAILY_QUEST_CORRECT: 12,
+  DAILY_QUEST_COMPLETE: 40,
+  DAILY_QUEST_PERFECT: 50,
+  // A quest is ~16 tasks plus re-asks; the cap (quest part, excluding DAILY_PRACTICE_BASE) stops a padded run.
+  DAILY_QUEST_MAX_SESSION_XP: 260,
 } as const;
 
 // ============================================
@@ -90,7 +97,7 @@ export const EDUCATION_XP_CONFIG = {
 // ============================================
 
 export interface PracticeSessionXp {
-  type: 'flashcard' | 'solo_board' | 'lesson_completion' | 'matching' | 'spelling' | 'blitz' | 'duel_async' | 'duel_realtime' | 'daily_challenge';
+  type: 'flashcard' | 'solo_board' | 'lesson_completion' | 'matching' | 'spelling' | 'blitz' | 'daily_quest' | 'duel_async' | 'duel_realtime' | 'daily_challenge';
   sessionData: {
     // Flashcard specific
     cardsReviewed?: number;
@@ -160,6 +167,8 @@ export function calculatePracticeXp(session: PracticeSessionXp): PracticeXpResul
     totalXp += calculateSpellingXp(session.sessionData, breakdown);
   } else if (session.type === 'blitz') {
     totalXp += calculateBlitzXp(session.sessionData, breakdown);
+  } else if (session.type === 'daily_quest') {
+    totalXp += calculateDailyQuestXp(session.sessionData, breakdown);
   }
 
   // Streak multiplier (loss aversion - encourage consecutive days)
@@ -416,6 +425,15 @@ function calculateBlitzXp(
 // MASTERY MESSAGE GENERATION
 // ============================================
 
+function calculateDailyQuestXp(sessionData: PracticeSessionXp['sessionData'], breakdown: Record<string, number>): number {
+  const { cardsCorrect = 0, cardsReviewed = 0 } = sessionData;
+  breakdown.questCorrect = cardsCorrect * EDUCATION_XP_CONFIG.DAILY_QUEST_CORRECT;
+  if (cardsReviewed > 0) breakdown.questComplete = EDUCATION_XP_CONFIG.DAILY_QUEST_COMPLETE;
+  if (cardsReviewed > 0 && cardsCorrect >= cardsReviewed) breakdown.perfectSession = EDUCATION_XP_CONFIG.DAILY_QUEST_PERFECT;
+  const earned = breakdown.questCorrect + (breakdown.questComplete ?? 0) + (breakdown.perfectSession ?? 0);
+  return Math.min(earned, EDUCATION_XP_CONFIG.DAILY_QUEST_MAX_SESSION_XP);
+}
+
 /**
  * Generate mastery-focused message (avoid pure points)
  * CRITICAL: Messages emphasize WHAT was learned, not HOW MANY POINTS
@@ -447,6 +465,8 @@ export function getMasteryMessage(session: PracticeSessionXp): string {
   } else if (session.type === 'blitz') {
     const { blitzWordsFound = 0 } = session.sessionData;
     return `You found ${blitzWordsFound} words in 60 seconds!`;
+  } else if (session.type === 'daily_quest') {
+    return `Quest complete: ${session.sessionData.cardsCorrect ?? 0} right answers!`;
   } else {
     return session.sessionData.masteryLevel === 'mastered'
       ? 'Lesson mastered! You know these words!'

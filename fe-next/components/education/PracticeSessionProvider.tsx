@@ -41,7 +41,7 @@ import { trackEduPracticeComplete, trackEduError } from '@/lib/education/telemet
 // ============================================
 
 export interface CompletePracticeSessionData {
-  type: 'flashcard' | 'solo_board' | 'lesson_completion' | 'matching' | 'spelling' | 'blitz' | 'vocab_focus';
+  type: 'flashcard' | 'solo_board' | 'lesson_completion' | 'matching' | 'spelling' | 'blitz' | 'vocab_focus' | 'daily_quest';
   /** vocab_focus only: which skill was drilled. */
   focus?: VocabFocus;
   /**

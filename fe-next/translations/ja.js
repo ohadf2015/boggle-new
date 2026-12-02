@@ -1,5 +1,110 @@
 // Ja translations
 const ja = {
+  "wordTree": {
+    "title": "ことばの木",
+    "growing": "{count}個の言葉が育っているよ",
+    "sinceLast": "前回から+{count}",
+    "nextStage": "次は{stage}",
+    "fullyGrown": "大きく育ったよ！",
+    "needsWater": "水やりが必要",
+    "needsWaterCount": "{count}個が水やり待ち",
+    "growingOne": "{count}個の言葉が育っているよ",
+    "needsWaterOne": "{count}個が水やり待ち",
+    "wordsToNext": "あと{count}語育てると{stage}になるよ",
+    "wordsToNextOne": "あと1語育てると{stage}になるよ",
+    "loadError": "ことばの木を読み込めませんでした。",
+    "retry": "もう一度",
+    "loadErrorRetry": "ことばの木を読み込めませんでした。もう一度",
+    "questGrew": "木が育ったよ",
+    "questPoints": "+{count} 成長",
+    "homeAria": "ことばの木：{stage}。ことばの庭をひらく",
+    "stage": {
+      "seed": "たね",
+      "sapling": "なえぎ",
+      "young": "わかい木",
+      "leafy": "しげった木",
+      "blossom": "花さく木",
+      "golden": "金色の木"
+    },
+    "garden": {
+      "title": "ことばの庭",
+      "empty": "クエストやクラスのゲームをすると、最初の言葉がここで芽を出すよ。",
+      "start": "クエストを始める",
+      "open": "庭をひらく",
+      "close": "閉じる"
+    },
+    "stageUp": {
+      "title": "木が育ったよ！",
+      "body": "いまは「{stage}」だよ。",
+      "continue": "もっと育てよう"
+    }
+  },
+  "wordQuest": {
+    "title": "デイリークエスト",
+    "exit": "クエストをやめる",
+    "progress": "クエストの進み具合",
+    "combo": "{count}連続",
+    "stars": "スター{count}個",
+    "loading": "クエストを準備中…",
+    "intro": {
+      "summary": "かんたんな問題{count}問・約5分",
+      "new": "新しい",
+      "start": "クエストを始める"
+    },
+    "detective": {
+      "tag": "ヒント",
+      "question": "{word}はどんな意味だと思う？"
+    },
+    "meaning": {
+      "tag": "意味",
+      "question": "{word}の意味は？"
+    },
+    "right": "正解！",
+    "notQuite": "おしい！",
+    "meansReveal": "{word}の意味：{definition}",
+    "next": "次へ",
+    "fill": {
+      "tag": "文をうめよう",
+      "blank": "空らん",
+      "buildMeaning": "「{definition}」という意味の言葉を作ろう",
+      "unscramble": "文字を並べかえて言葉を作ろう",
+      "means": "意味：{definition}",
+      "slotFilled": "{n}文字目：{letter}",
+      "slotEmpty": "{n}文字目：空き",
+      "yourWord": "あなたの答え：{letters}",
+      "answerWas": "正解は{word}",
+      "tile": "文字 {letter}",
+      "hintAria": "ヒント：次の文字を見る（スター1個）",
+      "hint": "ヒント",
+      "check": "答え合わせ",
+      "gotIt": "わかった"
+    },
+    "stage": {
+      "seed": "種",
+      "sprout": "芽",
+      "plant": "苗",
+      "flower": "花",
+      "gold": "金"
+    },
+    "end": {
+      "title": "クエストクリア！",
+      "grew": "今日{count}個の言葉が育ったよ",
+      "practised": "{count}個の言葉を練習したよ",
+      "saving": "保存中…",
+      "notSaved": "今回は保存できませんでした",
+      "xp": "+{xp} XP",
+      "streak": "{count}日連続",
+      "correct": "{correct}/{total}問正解",
+      "wordsTitle": "あなたの言葉"
+    },
+    "signedOutTitle": "クラスに参加してクエストを始めよう",
+    "signedOutBody": "クエストはクラスの言葉から作られます。先にログインするか、クラスに参加してください。",
+    "loadErrorTitle": "言葉を読み込めませんでした",
+    "loadErrorBody": "接続を確認して、もう一度お試しください。",
+    "retry": "もう一度",
+    "emptyTitle": "まだ言葉がありません",
+    "emptyBody": "先生がレッスンを追加すると、ここにデイリークエストが届きます。"
+  },
   // @holiday:start
   "holiday": {
     "home": {
@@ -15378,6 +15483,7 @@ const ja = {
       "streakDone": "今日の炎はついた",
       "streakStart": "炎をともそう",
       "warmupCta": "ゲーム前にウォームアップ",
+      "questShort": "クエスト",
       "play": "プレイ"
     }
   },

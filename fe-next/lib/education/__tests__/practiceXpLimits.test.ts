@@ -3,6 +3,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 vi.mock("@/utils/logger", () => ({ default: { error: vi.fn(), warn: vi.fn(), info: vi.fn() } }));
 
 import logger from "@/utils/logger";
+import { EDUCATION_XP_CONFIG } from "@/backend/modules/educationXpManager";
 import {
   PRACTICE_DAILY_XP_CAP,
   PRACTICE_FIXED_COUNT_CEILING,
@@ -96,6 +97,18 @@ describe("allowedPracticeXp", () => {
     expect(allowedPracticeXp(201, PRACTICE_DAILY_XP_CAP - 200)).toBe(0);
   });
 
+  it("GIVEN a first daily quest in 24 hours WHEN awarded THEN it keeps its XP", () => {
+    expect(allowedPracticeXp(220, 0, { type: "daily_quest", questsLast24h: 0 })).toBe(220);
+  });
+
+  it("GIVEN a quest already earned in the last 24 hours WHEN another is awarded THEN it earns only the daily base", () => {
+    expect(allowedPracticeXp(220, 220, { type: "daily_quest", questsLast24h: 1 })).toBe(EDUCATION_XP_CONFIG.DAILY_PRACTICE_BASE);
+  });
+
+  it("GIVEN an earlier quest WHEN a different mode is awarded THEN the quest rule does not touch it", () => {
+    expect(allowedPracticeXp(160, 220, { type: "flashcard", questsLast24h: 1 })).toBe(160);
+  });
+
   it("GIVEN the cap WHEN compared with the heaviest real day of 480 XP THEN it is far above it", () => {
     expect(PRACTICE_DAILY_XP_CAP).toBeGreaterThanOrEqual(480 * 20);
   });
@@ -105,9 +118,9 @@ describe("readPracticeXpLimits", () => {
   it("GIVEN a lesson and earlier sessions WHEN read THEN it returns the deck and the XP of the last 24 hours", async () => {
     const { client, calls } = adminWith(
       { data: { words: [{ word: "a" }, "b", "c"] }, error: null },
-      { data: [{ xp_awarded: 100 }, { xp_awarded: 60 }], error: null },
+      { data: [{ xp_awarded: 100, practice_type: "daily_quest" }, { xp_awarded: 60, practice_type: "flashcard" }], error: null },
     );
-    await expect(read(() => client)).resolves.toEqual({ deckSize: 3, xpLast24h: 160 });
+    await expect(read(() => client)).resolves.toEqual({ deckSize: 3, xpLast24h: 160, questsLast24h: 1 });
     expect(calls).toContainEqual(["gte", ["completed_at", "2026-11-17T12:00:00.000Z"]]);
     expect(calls).toContainEqual(["gt", ["xp_awarded", 0]]);
   });
@@ -123,7 +136,7 @@ describe("readPracticeXpLimits", () => {
     const { client } = adminWith(lesson, { data: [{ xp_awarded: 70 }], error: null });
     const pending = read(() => client);
     await vi.advanceTimersByTimeAsync(PRACTICE_XP_LIMIT_TIMEOUT_MS);
-    await expect(pending).resolves.toEqual({ deckSize: null, xpLast24h: 70 });
+    await expect(pending).resolves.toEqual({ deckSize: null, xpLast24h: 70, questsLast24h: 0 });
   });
 
   it("GIVEN the daily read errors WHEN read THEN limits are unknown and it is logged", async () => {

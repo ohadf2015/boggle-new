@@ -12,6 +12,7 @@ import { captureStudentReturned } from '@/lib/education/studentReturnTelemetry';
 import { gateWordCraftCompletion } from '@/lib/education/wordcraftCompletionGate';
 import { practiceWordCounts } from '@/lib/education/practiceWordCounts';
 import { allowedPracticeXp, capPracticeXpInput, readPracticeXpLimits } from '@/lib/education/practiceXpLimits';
+import { isQuestBetaUser } from '@/lib/education/questBetaAccess';
 import { MISSED_REVIEW_SESSION_MODE, startSessionSchema, tooManyRequests, updateSessionSchema } from '@/lib/education/practiceSessionSchemas';
 import { grantPlayerXp, levelUpOf } from '@/backend/modules/xpGrant';
 import { readAwardState, type AwardState } from '@/lib/education/grantStudentAwards';
@@ -202,6 +203,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Service unavailable' }, { status: 503 });
     }
 
+    if (practiceType === 'daily_quest' && !(await isQuestBetaUser(admin, user.id))) {
+      return NextResponse.json({ error: 'Not available' }, { status: 403 });
+    }
+
     const hasAccess = await canStudentPracticeLesson(admin, user.id, lessonId);
     if (!hasAccess) {
       return NextResponse.json(
@@ -300,6 +305,9 @@ export async function PATCH(request: NextRequest) {
         { status: 403 }
       );
     }
+    if (existing.practice_type === 'daily_quest' && !(await isQuestBetaUser(createAdminClient(), user.id))) {
+      return NextResponse.json({ error: 'Not available' }, { status: 403 });
+    }
 
     // Idempotency guard: if already completed, return existing session without re-awarding XP.
     // Only the three guard columns are returned — the wider select above is an
@@ -354,6 +362,7 @@ export async function PATCH(request: NextRequest) {
         : practiceType === 'spelling' ? 'spelling'
         : practiceType === 'blitz' ? 'blitz'
         : practiceType === 'vocab_focus' ? 'flashcard' // 4-choice quiz → cards reviewed/correct
+        : practiceType === 'daily_quest' ? 'daily_quest'
         : 'flashcard';
 
       const xpSession: PracticeSessionXp = {
@@ -401,6 +410,7 @@ export async function PATCH(request: NextRequest) {
               streakDays,
             }).totalXp,
             xpLimits.xpLast24h,
+            { type: practiceType, questsLast24h: xpLimits.questsLast24h },
           )
         : 0;
 

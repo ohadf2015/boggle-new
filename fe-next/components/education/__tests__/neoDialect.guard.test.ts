@@ -59,6 +59,8 @@ const ALLOW: Record<PatternName, Record<string, number>> = {
     // Sticky offset inside its own slot, not added padding.
     'components/education/EducationHeader.tsx': 2,
     'components/education/academyModes/AcademyChrome.tsx': 1,
+    // Daily quest HUD heads a viewport-pinned (fixed inset-0) frame, like AcademyChrome.
+    'components/education/wordQuest/QuestChrome.tsx': 1,
     'components/education/economy/RewardChest.tsx': 1,
     // Viewport-pinned claim toast over the round HUD (fixed, so body.screen-fit padding does not reach it).
     'components/education/live/LessonClaimToast.tsx': 1,
