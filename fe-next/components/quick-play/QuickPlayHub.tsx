@@ -47,6 +47,11 @@ const QuickPlayResults = dynamic(() => import('./QuickPlayResults').then((m) => 
 
 type HubPhase = 'loading' | 'error' | 'playing' | 'results';
 
+/** Furthest funnel step of the in-flight round attempt — the `step` property
+ * of quick_play_bail. Mirrors the funnel events: a player who leaves is
+ * reported at the last step they reached. */
+type QuickPlayBailStep = 'mode_selected' | 'board_loading' | 'board_loaded' | 'round_started';
+
 function roundTargetWords(config: QuickRoundConfig): number {
   return roundTarget(config).words;
 }
@@ -146,6 +151,31 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
   // mounts can run before passive effects flush, and would read 'loading'.
   const phaseRef = useRef<HubPhase>('loading');
   phaseRef.current = phase;
+
+  /* Bail-point instrumentation, the other half: the fetch/round events mark
+     progress, this names the step a player was on when they LEFT mid-round
+     (tab close, back nav, quit = mode switch). Advanced alongside each funnel
+     event below; cleared the moment a round completes — a finished round is
+     not a bail. Fired once per exit (pagehide and unmount can both fire). */
+  const bailRef = useRef<{ step: QuickPlayBailStep; mode: QuickMode; roundIndex: number } | null>(null);
+  const fireBail = useCallback(() => {
+    const bail = bailRef.current;
+    if (!bail) return;
+    bailRef.current = null;
+    posthog.capture('quick_play_bail', bail);
+  }, []);
+  useEffect(() => {
+    const onPageHide = (e: PageTransitionEvent) => {
+      // persisted = entering the bfcache, not leaving — the player may return.
+      if (!e.persisted) fireBail();
+    };
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      // Unmount = left Quick Play (quit, back nav, mode switch).
+      fireBail();
+    };
+  }, [fireBail]);
 
   // Phase changes swap the whole screen with no page navigation, so screen
   // readers get no automatic signal and sighted keyboard focus is stranded
@@ -277,6 +307,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
     if (sel === 'random' && !activeChallenge) {
       posthog.capture('quick_play_mode_selected', { mode, method: 'random', roundIndex });
     }
+    bailRef.current = { step: 'mode_selected', mode, roundIndex };
     setRateLimited(false);
     setPhase('loading');
     const hold = strikeHoldMs(prefersReducedMotion());
@@ -286,6 +317,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
        into fetch start / success / failure / round actually on screen, so the
        drop-off gets a named step instead of a shrug. */
     posthog.capture('quick_play_board_fetch_started', { mode, roundIndex });
+    bailRef.current = { step: 'board_loading', mode, roundIndex };
     let fetchFailure: { reason: 'http' | 'invalid_payload'; status?: number } | null = null;
     try {
       const res = await fetch('/api/quick-play/round', {
@@ -311,6 +343,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
         roundIndex,
         durationMs: Date.now() - started,
       });
+      bailRef.current = { step: 'board_loaded', mode, roundIndex };
       if (variant === 'coach') round.coach = true;
       const elapsed = Date.now() - started;
       if (elapsed < hold) await sleep(hold - elapsed);
@@ -322,6 +355,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
         durationSec: round.durationSec,
         ...(variant ? { variant } : {}),
       });
+      bailRef.current = { step: 'round_started', mode, roundIndex };
     } catch {
       // Silent no-op on error is forbidden — surface it (a dead-looking wheel
       // tap is indistinguishable from a bug).
@@ -349,6 +383,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
     async (r: QuickRoundResult) => {
       if (submitting.current) return;
       submitting.current = true;
+      bailRef.current = null; // round completed — not a bail
       holdCalmUntilResults();
       setResult(r);
       try {
