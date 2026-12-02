@@ -32,7 +32,7 @@ export function RoomVisibilityPicker({ value, onChange, friendsLocked, onSignIn,
   value: RoomVisibility;
   onChange: (v: RoomVisibility) => void;
   friendsLocked: boolean;
-  /** A guest who taps the locked Friends option gets a way forward, not just a line of text. */
+  /** A guest who taps the locked Friends option gets a way forward, not just a line of text; a second tap opens it. */
   onSignIn?: () => void;
   t: (key: string) => string;
 }) {
@@ -55,6 +55,11 @@ export function RoomVisibilityPicker({ value, onChange, friendsLocked, onSignIn,
               aria-disabled={locked || undefined}
               data-testid={`create-visibility-${v}`}
               onClick={() => {
+                // A guest tapping locked Friends a second time has read why; take them to sign-in.
+                if (locked && showLockReason && onSignIn) {
+                  onSignIn();
+                  return;
+                }
                 setShowLockReason(locked);
                 if (!locked) onChange(v);
               }}
