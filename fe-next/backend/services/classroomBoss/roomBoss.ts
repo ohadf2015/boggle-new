@@ -19,6 +19,8 @@ import {
   type ClassroomBossView,
 } from '@/shared/types/classroomBoss';
 import { BOSS_RULES } from './rules';
+import { SIEGE_ID } from '@/shared/types/classroomSiege';
+import { armSiege, clearSiege, finishSiege, pauseSiege, resumeSiege, sendSiege, shootSiege, siegeOf, startSiegeClock, tickSiege } from './roomSiege';
 import { applyWord, createBoss, endBossRound, frozenTiles, shiftBoss, tick, toView, type BossState, type WordInput } from './engine';
 
 /** Long enough for the defeat cinematic on the projector before results take over. */
@@ -49,6 +51,13 @@ function send(io: Server, gameCode: string, view: ClassroomBossView | null, vola
 export function armRoomBoss(io: Server, gameCode: string, game: GameState, input: ArmInput): void {
   if (!game.isClassroom) return;
   BOSSES.delete(game);
+  clearSiege(game);
+  if (input.bossId === SIEGE_ID) {
+    send(io, gameCode, null);
+    armSiege(io, gameCode, game, { students: input.students, roundSeconds: input.roundSeconds, now: input.now ?? Date.now() });
+    return;
+  }
+  sendSiege(io, gameCode, null);
   if (!isClassroomBossId(input.bossId)) {
     send(io, gameCode, null);
     return;
@@ -76,6 +85,7 @@ export function hasRoomBoss(game: GameState): boolean {
 
 /** The round clock starts after the 3-2-1; the intro and first attack count from here, not from the deal. */
 export function startRoomBossClock(game: GameState, now = Date.now()): void {
+  startSiegeClock(game, now);
   const boss = BOSSES.get(game);
   if (!boss || boss.clockStarted) return;
   boss.state = shiftBoss(boss.state, now - boss.armedAt);
@@ -83,11 +93,13 @@ export function startRoomBossClock(game: GameState, now = Date.now()): void {
 }
 
 export function pauseRoomBoss(game: GameState, now = Date.now()): void {
+  pauseSiege(game, now);
   const boss = BOSSES.get(game);
   if (boss && boss.pausedAt === null) boss.pausedAt = now;
 }
 
 export function resumeRoomBoss(game: GameState, now = Date.now()): void {
+  resumeSiege(game, now);
   const boss = BOSSES.get(game);
   if (!boss || boss.pausedAt === null) return;
   boss.state = shiftBoss(boss.state, now - boss.pausedAt);
@@ -96,6 +108,7 @@ export function resumeRoomBoss(game: GameState, now = Date.now()): void {
 
 /** Driven by the game timer once a second. Re-sending the state each tick also catches up reconnects. */
 export function tickRoomBoss(io: Server, gameCode: string, game: GameState, now = Date.now()): void {
+  tickSiege(io, gameCode, game, now);
   const boss = BOSSES.get(game);
   if (!boss || !boss.clockStarted || boss.pausedAt !== null) return;
   const wasFreeze = boss.state.effect?.kind === 'freeze';
@@ -132,9 +145,15 @@ export function bossWordInput(game: Pick<GameState, 'lessonVocabulary' | 'langua
 
 /** Every accepted word path calls this; returns the private hit for the finder (or null outside a boss round). */
 export function hitRoomBoss(io: Server, gameCode: string, game: GameState, input: BossHitInput): ClassroomBossPlayerHit | null {
+  const now = input.now ?? Date.now();
+  const siege = siegeOf(game);
+  if (siege) {
+    const { fromLesson } = bossWordInput(game, input, now);
+    if (shootSiege(io, gameCode, game, { username: input.username, word: input.word, fromLesson, now })) scheduleDefeatEnd(io, gameCode, game, siege.sessionId);
+    return null;
+  }
   const boss = BOSSES.get(game);
   if (!boss) return null;
-  const now = input.now ?? Date.now();
   const r = applyWord(boss.state, bossWordInput(game, input, now));
   boss.state = r.state;
   if (!r.hit) return null;
@@ -156,6 +175,8 @@ function scheduleDefeatEnd(io: Server, gameCode: string, game: GameState, sessio
 }
 
 export function endRoomBoss(io: Server, gameCode: string, game: GameState, now = Date.now()): void {
+  const castleHeld = finishSiege(io, gameCode, game);
+  if (castleHeld !== null) recordRoomBossOutcome(gameCode, String(game.gameSessionId ?? gameCode), castleHeld ? 'defeated' : 'escaped');
   const boss = BOSSES.get(game);
   if (!boss) return;
   boss.state = endBossRound(boss.state);

@@ -872,6 +872,31 @@ const es = {
   },
   // @eduPickers:end
   // @eduBoss:start
+  "wordSiege": {
+    "soloHow": "Elige la palabra que encaja con el significado para disparar. Tres seguidas congelan a los monstruos.",
+    "start": "Empezar",
+    "playAgain": "Otra vez",
+    "title": "Asedio de palabras",
+    "cardHow": "Toda la clase defiende un castillo. Cada palabra dispara un cañón.",
+    "howto": "Las palabras largas pegan más fuerte. Con 6 letras o más mejoras la torre. Las palabras de la lección golpean todos los carriles.",
+    "steps": {
+      "1": "Los monstruos avanzan por tres carriles",
+      "2": "Elige un carril y busca palabras para disparar",
+      "3": "Mantened el castillo en pie entre todos"
+    },
+    "laneTop": "Arriba",
+    "laneMiddle": "Centro",
+    "laneBottom": "Abajo",
+    "pickLane": "Defiende un carril",
+    "progress": "{n}/{total} frenados",
+    "wonTitle": "¡Castillo a salvo!",
+    "heldTitle": "¡El castillo resistió!",
+    "overrunTitle": "¡Cayó el castillo!",
+    "stopped": "Monstruos frenados: {n}",
+    "hit": "Golpe {n}",
+    "upgraded": "¡Torre mejorada!",
+    "lessonStrike": "¡Golpe de lección!"
+  },
   "classroomBoss": {
     "lessonHit": "¡GOLPE DE LECCIÓN!",
     "chestUpgraded": "¡Jefe derrotado: tu cofre subió de nivel!",

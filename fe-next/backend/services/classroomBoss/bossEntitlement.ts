@@ -1,7 +1,8 @@
 import { getSupabase } from '../../modules/supabase/client.js';
 import logger from '../../utils/logger.js';
 import { resolveProEntitlement, type SubscriptionRowLike } from '@/lib/education/proGrant';
-import { FREE_CLASSROOM_BOSS_ID, isClassroomBossId, type ClassroomBossId } from '@/shared/types/classroomBoss';
+import { FREE_CLASSROOM_BOSS_ID, isClassroomBossId, type ClassroomTwistId } from '@/shared/types/classroomBoss';
+import { SIEGE_ID } from '@/shared/types/classroomSiege';
 
 interface ProLookup {
   row: SubscriptionRowLike | null;
@@ -10,6 +11,16 @@ interface ProLookup {
 
 interface Deps {
   lookup: (teacherId: string) => Promise<ProLookup>;
+  isAdmin?: (teacherId: string) => Promise<boolean>;
+}
+
+/** Word Siege is in beta: admins only. Fails closed. */
+async function lookupIsAdmin(teacherId: string): Promise<boolean> {
+  const client = getSupabase();
+  if (!client) return false;
+  const { data, error } = await client.from('profiles').select('is_admin').eq('id', teacherId).maybeSingle();
+  if (error) logger.warn('CLASSROOM_BOSS', `admin lookup failed for ${teacherId}: ${error.message}`);
+  return !!(data as { is_admin?: boolean } | null)?.is_admin;
 }
 
 async function lookupSubscription(teacherId: string): Promise<ProLookup> {
@@ -28,7 +39,15 @@ export async function resolveBossForTeacher(
   teacherId: string,
   requested: unknown,
   deps: Deps = { lookup: lookupSubscription },
-): Promise<ClassroomBossId | undefined> {
+): Promise<ClassroomTwistId | undefined> {
+  if (requested === SIEGE_ID) {
+    try {
+      return (await (deps.isAdmin ?? lookupIsAdmin)(teacherId)) ? SIEGE_ID : undefined;
+    } catch (err) {
+      logger.warn('CLASSROOM_BOSS', `admin lookup threw for ${teacherId}: ${(err as Error).message}`);
+      return undefined;
+    }
+  }
   if (!isClassroomBossId(requested)) return undefined;
   if (requested === FREE_CLASSROOM_BOSS_ID) return requested;
   try {

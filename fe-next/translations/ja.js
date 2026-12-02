@@ -872,6 +872,31 @@ const ja = {
   },
   // @eduPickers:end
   // @eduBoss:start
+  "wordSiege": {
+    "soloHow": "意味に合う単語を選ぶと発射！3回連続で正解するとモンスターが凍る。",
+    "start": "スタート",
+    "playAgain": "もう一回",
+    "title": "ワードこうぼうせん",
+    "cardHow": "クラス全員で1つの城を守ろう。単語を見つけると大砲が発射！",
+    "howto": "長い単語ほど強い。6文字以上で塔がパワーアップ。授業の単語は全レーンを攻撃。",
+    "steps": {
+      "1": "モンスターが3つのレーンを進んでくる",
+      "2": "レーンを選び、単語を見つけて撃つ",
+      "3": "みんなで城を守り抜こう"
+    },
+    "laneTop": "上",
+    "laneMiddle": "中",
+    "laneBottom": "下",
+    "pickLane": "守るレーンを選ぼう",
+    "progress": "{n}/{total}体を撃退",
+    "wonTitle": "城を守りきった！",
+    "heldTitle": "城は持ちこたえた！",
+    "overrunTitle": "城が落ちた！",
+    "stopped": "{n}体のモンスターを撃退",
+    "hit": "{n}ダメージ",
+    "upgraded": "塔がパワーアップ！",
+    "lessonStrike": "授業の一撃！"
+  },
   "classroomBoss": {
     "lessonHit": "レッスンヒット！",
     "chestUpgraded": "ボス撃破! 宝箱がランクアップ!",

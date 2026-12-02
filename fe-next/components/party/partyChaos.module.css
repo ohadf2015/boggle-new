@@ -1,0 +1,11 @@
+.layer { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+.layer img { position: absolute; width: clamp(72px, 16vmin, 180px); will-change: transform; }
+.hop { bottom: 12vh; right: 0; animation: hop 1.3s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+.launch { bottom: 0; left: 4vw; animation: launch 1.5s cubic-bezier(0.5, -0.3, 0.7, 1) forwards; }
+.splat { bottom: 6vh; left: 2vw; animation: splat 1.4s ease-in forwards; }
+.stampede { bottom: 2vh; left: 0; animation: run 1.9s linear forwards; }
+
+@keyframes hop { 0% { transform: translateX(110%) rotate(30deg); } 30%, 70% { transform: translateX(12%) rotate(-14deg); } 100% { transform: translateX(120%) rotate(20deg); } }
+@keyframes launch { 0% { transform: translate(0, 110%) rotate(-10deg); } 20% { transform: translate(0, 10%) rotate(8deg) scale(1.2, 0.8); } 100% { transform: translate(14vw, -130vh) rotate(380deg); } }
+@keyframes splat { 0% { transform: scale(3) rotate(-20deg); opacity: 0; } 14% { transform: scale(1.15, 0.85); opacity: 1; } 24% { transform: scale(1); } 65% { transform: translateY(2vh); opacity: 1; } 100% { transform: translateY(40vh) scale(0.95, 1.1); opacity: 0; } }
+@keyframes run { 0% { transform: translate(-130%, 0) rotate(-8deg); } 25% { transform: translate(24vw, -4vh) rotate(8deg); } 50% { transform: translate(48vw, 0) rotate(-8deg); } 75% { transform: translate(72vw, -4vh) rotate(8deg); } 100% { transform: translate(110vw, 0) rotate(-8deg); } }

@@ -4,6 +4,7 @@ import { Ban, Check, Clock, MonitorPlay, MonitorSmartphone, Smartphone, Sparkles
 import { cn } from '@/lib/utils';
 import { teacherGameMode } from '@/lib/education/gameModes';
 import { ARCADE_BLOCK, arcadeAccentAt, type ArcadeAccent } from '@/lib/education/arcadeAccent';
+import { useAuth } from '@/contexts/AuthContext';
 import { CATALOGUE_CATEGORIES, catalogueKeys, catalogueModes, deliveryKey, type CatalogueMode } from '../ClassroomModeCatalogueData';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -43,7 +44,8 @@ const GROUP_SPAN: Record<(typeof CATALOGUE_CATEGORIES)[number], string> = {
 
 /** Every game in one grid of labelled groups; a tile only selects, GO LIVE lives in the ready panel. */
 export function LobbyModeGrid({ selected, recommended = null, suggested = null, selectedMinutes, minutesFor, busy, dense = false, blocked = {}, onPick, t }: LobbyModeGridProps) {
-  const modes = catalogueModes();
+  const { isAdmin } = useAuth();
+  const modes = catalogueModes(isAdmin);
   let index = 0;
   return (
     <div role="radiogroup" aria-label={t('eg2Modes.title')} data-testid="lobby-mode-grid" className="@container">

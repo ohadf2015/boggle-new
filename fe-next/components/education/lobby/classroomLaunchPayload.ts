@@ -1,4 +1,4 @@
-import type { ClassroomBossId } from '@/shared/types/classroomBoss';
+import type { ClassroomTwistId } from '@/shared/types/classroomBoss';
 import type { ClassroomGameMode, PracticeFocusSetting, VocabQuizVariant } from '@/shared/types/vocabQuiz';
 import { clampTeamCount, type PlayStyle } from '@/shared/utils/teamBattle';
 import type { ClassroomAccessibility, ClassroomPressure } from '@/shared/types/classroom';
@@ -27,7 +27,7 @@ export interface ClassroomLaunchPayload {
     vocabQuizSeconds?: number;
     vocabQuizVariant?: VocabQuizVariant;
     treasureChestsEnabled?: boolean;
-    classroomBossId?: ClassroomBossId;
+    classroomBossId?: ClassroomTwistId;
     playStyle: PlayStyle;
     teamCount?: number;
     accessibility?: ClassroomAccessibility;
@@ -53,7 +53,7 @@ export interface ClassroomLaunchInput extends Omit<ClassroomLaunchPayload, 'sett
   playStyle: PlayStyle;
   economy?: LaunchSettings['economy'];
   rivalry?: boolean;
-  bossId?: ClassroomBossId | null;
+  bossId?: ClassroomTwistId | null;
   targetWord?: string;
   quiz?: {
     focus: PracticeFocusSetting;

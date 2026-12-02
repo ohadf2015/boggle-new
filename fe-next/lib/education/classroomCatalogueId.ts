@@ -2,18 +2,21 @@
 // A room still carrying the retired vocab-quiz 'boss' variant reads back as Boss Battle too.
 
 import { VOCAB_QUIZ_MODE, type ClassroomGameMode, type VocabQuizVariant } from '@/shared/types/vocabQuiz';
-import { FREE_CLASSROOM_BOSS_ID, isClassroomBossId, type ClassroomBossId } from '@/shared/types/classroomBoss';
+import { FREE_CLASSROOM_BOSS_ID, isClassroomBossId, isClassroomTwistId, type ClassroomTwistId } from '@/shared/types/classroomBoss';
+import { SIEGE_ID } from '@/shared/types/classroomSiege';
 
 export const BOSS_BATTLE_ID = 'boss-battle' as const;
-export type ClassroomCatalogueId = ClassroomGameMode | typeof BOSS_BATTLE_ID;
+export const WORD_SIEGE_ID = 'word-siege' as const;
+export type ClassroomCatalogueId = ClassroomGameMode | typeof BOSS_BATTLE_ID | typeof WORD_SIEGE_ID;
 
 export interface CatalogueLaunch {
   gameMode: ClassroomGameMode;
   vocabQuizVariant?: VocabQuizVariant;
-  classroomBossId?: ClassroomBossId;
+  classroomBossId?: ClassroomTwistId;
 }
 
-export function launchOf(id: ClassroomCatalogueId, bossId: ClassroomBossId = FREE_CLASSROOM_BOSS_ID): CatalogueLaunch {
+export function launchOf(id: ClassroomCatalogueId, bossId: ClassroomTwistId = FREE_CLASSROOM_BOSS_ID): CatalogueLaunch {
+  if (id === WORD_SIEGE_ID) return { gameMode: 'classic', classroomBossId: SIEGE_ID };
   return id === BOSS_BATTLE_ID ? { gameMode: 'classic', classroomBossId: bossId } : { gameMode: id };
 }
 
@@ -23,6 +26,7 @@ export function catalogueIdOf(
   bossId?: unknown,
 ): ClassroomCatalogueId {
   if (gameMode === VOCAB_QUIZ_MODE && variant === 'boss') return BOSS_BATTLE_ID;
+  if (gameMode === 'classic' && bossId === SIEGE_ID) return WORD_SIEGE_ID;
   if (gameMode === 'classic' && isClassroomBossId(bossId)) return BOSS_BATTLE_ID;
   return gameMode;
 }
@@ -63,17 +67,17 @@ export function readLocalQuizPlayable(): boolean | null {
   }
 }
 
-export function readLocalBossId(): ClassroomBossId | null {
+export function readLocalBossId(): ClassroomTwistId | null {
   try {
     const raw = sessionStorage.getItem(KEY);
     const id = raw ? (JSON.parse(raw) as { classroomBossId?: unknown }).classroomBossId : null;
-    return isClassroomBossId(id) ? id : null;
+    return isClassroomTwistId(id) ? id : null;
   } catch {
     return null;
   }
 }
 
-export function writeLocalBossId(bossId: ClassroomBossId | null): void {
+export function writeLocalBossId(bossId: ClassroomTwistId | null): void {
   try {
     const raw = sessionStorage.getItem(KEY);
     if (!raw) return;

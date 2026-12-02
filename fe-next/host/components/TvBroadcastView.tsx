@@ -29,6 +29,8 @@ import { useIsVocabQuizRoom } from '@/components/education/vocabQuiz/useIsVocabQ
 import { TEACHER_CONTROLS_INSET } from '@/components/education/controls/teacherBarInset';
 import { ProjectorBossStage } from '@/components/education/boss/ProjectorBossStage';
 import { useBossActive } from '@/stores/classroomBossStore';
+import { ProjectorSiegeStage } from '@/components/education/siege/ProjectorSiegeStage';
+import { useSiegeActive } from '@/stores/classroomSiegeStore';
 import RivalTicker from '@/components/education/projector/RivalTicker';
 import { useProjectorWheelPuzzle } from '@/components/education/live/ProjectorWheel';
 import { TvClassroomStage } from './tv-broadcast/TvClassroomStage';
@@ -156,6 +158,7 @@ const TvBroadcastView = memo<TvBroadcastViewProps>(({
   // traffic — the quiz is not a `GameMode`, so the room's mode cannot say.
   const isVocabQuizRoom = useIsVocabQuizRoom(socket);
   const bossActive = useBossActive();
+  const siegeActive = useSiegeActive();
 
   // CrazyGames platform detection - fullscreen is managed by CrazyGames, not us
   const { isOnCrazyGamesPlatform } = useCrazyGames();
@@ -339,6 +342,10 @@ const TvBroadcastView = memo<TvBroadcastViewProps>(({
 
   if (bossActive) {
     return <ProjectorBossStage remainingTime={remainingTime ?? 0} trailing={<>{fullscreenButton}{exitButton}</>} style={TEACHER_CONTROLS_INSET} />;
+  }
+
+  if (siegeActive) {
+    return <ProjectorSiegeStage remainingTime={remainingTime ?? 0} joinCode={gameCode} trailing={<>{fullscreenButton}{exitButton}</>} style={TEACHER_CONTROLS_INSET} />;
   }
 
   if (gameMode === 'crossword') return <TvCrosswordBroadcast joinBar={joinBar} socket={socket} remainingTime={remainingTime} t={t} />;

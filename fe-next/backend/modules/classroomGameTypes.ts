@@ -5,7 +5,7 @@ import type { Language } from '@/shared/types';
 import type { PracticeFocusSetting } from '@/lib/education/vocabFocus';
 import type { ClassroomTeam } from '@/shared/utils/teamBattle';
 import type { ClassroomSessionScores } from './classroomSessionScores';
-import type { ClassroomBossId } from '@/shared/types/classroomBoss';
+import type { ClassroomTwistId } from '@/shared/types/classroomBoss';
 
 export interface ClassroomGamePlayer {
   userId: string;
@@ -32,7 +32,7 @@ export interface ClassroomGameSettings {
   gameMode?: 'classic' | 'blast' | 'word-hunt' | 'wheel-rush' | 'vocab-quiz' | 'wordcraft' | 'crossword';
   vocabQuizVariant?: 'classic' | 'boss';
   /** Boss Battle v2: a classic board round fought against this boss. Absent = plain classic. */
-  classroomBossId?: ClassroomBossId;
+  classroomBossId?: ClassroomTwistId;
   /**
    * Word Hunt only: the lesson word the teacher pinned as the hunted target.
    * Empty/absent means "let the game pick". Re-validated against the lesson at

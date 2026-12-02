@@ -1,4 +1,5 @@
 /** Boss Battle v2 wire contract: a classic board round where the whole class fights one server-owned boss. */
+import { SIEGE_ID } from './classroomSiege';
 
 export const CLASSROOM_BOSS_IDS = [
   'lexiconDragon',
@@ -19,6 +20,13 @@ export const FREE_CLASSROOM_BOSS_ID: ClassroomBossId = 'lexiconDragon';
 
 export function isClassroomBossId(value: unknown): value is ClassroomBossId {
   return typeof value === 'string' && (CLASSROOM_BOSS_IDS as readonly string[]).includes(value);
+}
+
+/** What a classic round can be armed with: a boss fight, or the Word Siege tower defence. */
+export type ClassroomTwistId = ClassroomBossId | typeof SIEGE_ID;
+
+export function isClassroomTwistId(value: unknown): value is ClassroomTwistId {
+  return value === SIEGE_ID || isClassroomBossId(value);
 }
 
 export type ClassroomBossAttackKind = 'freeze' | 'blur' | 'drain';

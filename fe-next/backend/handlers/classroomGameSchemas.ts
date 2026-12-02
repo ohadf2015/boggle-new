@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { gameCodeSchema, usernameSchema } from '../utils/socketValidation.js';
 import { CLASSROOM_BOSS_IDS } from '@/shared/types/classroomBoss';
+import { SIEGE_ID } from '@/shared/types/classroomSiege';
 
 // ==========================================
 // Zod Schemas for classroom events
@@ -29,7 +30,7 @@ export const createClassroomGameSchema = z.object({
     rivalry: z.boolean().optional(),
     gameMode: z.enum(['classic', 'blast', 'word-hunt', 'wheel-rush', 'vocab-quiz', 'wordcraft', 'crossword']).optional(),
     vocabQuizVariant: z.enum(['classic', 'boss']).optional(),
-    classroomBossId: z.enum(CLASSROOM_BOSS_IDS).optional(),
+    classroomBossId: z.enum([...CLASSROOM_BOSS_IDS, SIEGE_ID]).optional(),
     // Word Hunt: teacher-pinned target. Length/charset is re-checked against the
     // lesson at game start (shared/utils/classroomHuntTarget), so this bound is
     // only a payload-size guard.

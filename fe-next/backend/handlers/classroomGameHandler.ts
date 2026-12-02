@@ -42,7 +42,7 @@ import { markTeacherRoomOpened } from '../modules/supabase/teacherActivation.js'
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import { validatePayload, gameCodeSchema, usernameSchema } from '../utils/socketValidation.js';
 import type { PracticeFocusSetting } from '@/lib/education/vocabFocus';
-import type { ClassroomBossId } from '@/shared/types/classroomBoss';
+import type { ClassroomTwistId } from '@/shared/types/classroomBoss';
 import logger from '../utils/logger.js';
 import { createClassroomGameSchema, startClassroomGameSchema, getActiveGamesSchema, joinClassroomGameSchema, leaveClassroomGameSchema } from './classroomGameSchemas.js';
 import { refuseClassroomJoin } from './classroomJoinRefusal.js';
@@ -81,7 +81,7 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
       settings?: {
         timerMinutes?: number; boardSize?: 'small' | 'medium' | 'large'; allowLateJoin?: boolean;
         gameMode?: 'classic' | 'blast' | 'word-hunt' | 'wheel-rush' | 'vocab-quiz' | 'wordcraft' | 'crossword'; targetWord?: string;
-        vocabQuizVariant?: 'classic' | 'boss'; classroomBossId?: ClassroomBossId;
+        vocabQuizVariant?: 'classic' | 'boss'; classroomBossId?: ClassroomTwistId;
         vocabQuizFocus?: PracticeFocusSetting;
         vocabQuizQuestionCount?: number; vocabQuizSeconds?: number;
         treasureChestsEnabled?: boolean;

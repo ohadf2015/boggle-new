@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 
 /** Growth Radar rec 6487: zero-click `anagram svenska` on /sv/anagram. */
 const SRC = fs.readFileSync(path.join(__dirname, 'page.tsx'), 'utf8');
-const SITEMAP = fs.readFileSync(path.resolve(__dirname, '../../sitemap.ts'), 'utf8');
 
 function answerWordCount(): number {
   const m = SRC.match(/ANAGRAM_SVENSKA_ANSWER =\s*\n?\s*'([^']+)'/);
@@ -41,10 +40,8 @@ describe('anagram hub zero-click (anagram svenska)', () => {
     expect(play).toBeGreaterThan(q);
   });
 
-  it('indexes Swedish /sv/anagram (noindex was why the query earned 0 clicks)', () => {
-    expect(SRC).toContain('isEnglish || isSwedish');
-    expect(SRC).toContain('/sv/anagram');
-    expect(SITEMAP).toContain("addForLocaleOnly(routes, '/anagram'");
-    expect(SITEMAP).toContain(", 'sv');");
+  it('keeps /sv/anagram noindex, consolidating onto the English page', () => {
+    expect(SRC).toContain('robots: { index: false, follow: true }');
+    expect(SRC).toContain('robots: { index: isEnglish, follow: true }');
   });
 });

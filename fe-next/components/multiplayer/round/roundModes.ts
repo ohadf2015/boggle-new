@@ -37,6 +37,7 @@ export function roundModeMeta(mode: string | null | undefined): RoundModeMeta {
 }
 
 /** Boss Battle v2: a classic board, announced (and taught) as the boss fight it is. */
+export const SIEGE_ROUND_META: RoundModeMeta = { slug: 'word-siege', color: 'lime', icon: 'Swords', nameKey: 'wordSiege.title', ruleKey: 'wordSiege.howto' };
 export const BOSS_ROUND_META: RoundModeMeta = { slug: 'boss-battle', color: 'pink', icon: 'Swords', nameKey: 'eg2Modes.boss.name', ruleKey: 'classroomBoss.howTo' };
 
 /**

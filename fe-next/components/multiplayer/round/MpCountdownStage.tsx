@@ -10,8 +10,9 @@ import { prefersStaticFullscreenOverlay } from '@/lib/native/webViewLayerFlash';
 import { cn } from '@/lib/utils';
 import { pluralKeyOf } from '@/lib/i18n/pluralKey';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
-import { MODE_FILL, MODE_TEXT, FALLBACK_MODE_ICON, MODE_ICONS, roundModeMeta, classroomRoundModeMeta, BOSS_ROUND_META } from './roundModes';
+import { MODE_FILL, MODE_TEXT, FALLBACK_MODE_ICON, MODE_ICONS, roundModeMeta, classroomRoundModeMeta, BOSS_ROUND_META, SIEGE_ROUND_META } from './roundModes';
 import { useBossActive } from '@/stores/classroomBossStore';
+import { useSiegeActive } from '@/stores/classroomSiegeStore';
 import { CoachDemo } from '@/components/tutorial/CoachDemo';
 import { MiniBoardDemo } from '@/components/tutorial/MiniBoardDemo';
 import { PopIn } from '@/components/motion/PopIn';
@@ -89,15 +90,16 @@ function MpCountdownStageImpl({ onComplete, t: tProp, players, classroom }: MpCo
   const [staticLayer] = useState(() => prefersStaticFullscreenOverlay());
   const storeMode = useGameMode();
   const bossRound = useBossActive();
+  const siegeRound = useSiegeActive();
   const typingDesktop = useTypingDesktop();
   const mode = bossRound
     ? BOSS_ROUND_META
-    : classroom ? classroomRoundModeMeta(classroom.mode, classroom.vocabQuizVariant) : roundModeMeta(storeMode);
-  const coachKey = bossRound ? undefined : mpCoachMode((classroom ? classroom.mode : storeMode) ?? undefined);
+    : siegeRound ? SIEGE_ROUND_META : classroom ? classroomRoundModeMeta(classroom.mode, classroom.vocabQuizVariant) : roundModeMeta(storeMode);
+  const coachKey = bossRound || siegeRound ? undefined : mpCoachMode((classroom ? classroom.mode : storeMode) ?? undefined);
   const howTo = coachKey ? getModeCoach(coachKey) : null;
   const race = useLessonClaims();
   const bankSize = useClassroomContextStore((s) => s.wordBank.length);
-  const lessonGoal = classroom && !bossRound && classroom.mode && LESSON_RACE_MODES.has(classroom.mode) ? (race?.total || bankSize) : 0;
+  const lessonGoal = classroom && !bossRound && !siegeRound && classroom.mode && LESSON_RACE_MODES.has(classroom.mode) ? (race?.total || bankSize) : 0;
 
   // onComplete in a ref: parent re-renders (timeUpdate) pass new callbacks and
   // must never reset the countdown clock (the old "stuck at 3" bug).
