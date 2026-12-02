@@ -40,7 +40,11 @@ function isByDesignTap(properties: Record<string, unknown> | undefined): boolean
   return typeof chain === 'string' && chain.includes(MARKER_IN_CHAIN);
 }
 
+// PostHog rejects these with an ingestion warning when the visitor has no person profile (cookieless / opted-out capture).
+const PERSON_ONLY_EVENTS = new Set(['$identify', '$create_alias', '$merge_dangerously', '$groupidentify', '$set', '$set_once']);
+
 export function posthogBeforeSend<T extends PostHogEventLike | null>(event: T): T | null {
+  if (event?.event && PERSON_ONLY_EVENTS.has(event.event) && event.properties?.$process_person_profile === false) return null;
   const kept = filterEmptyException(event);
   if (kept?.event === '$rageclick' && isByDesignTap(kept.properties)) {
     (kept as PostHogEventLike).event = 'rageclick_by_design';
