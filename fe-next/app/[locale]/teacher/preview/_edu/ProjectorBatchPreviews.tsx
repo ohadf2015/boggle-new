@@ -28,9 +28,11 @@ function roster(f: PreviewFixture, language: string, count: number): string[] {
   return [f.me, f.rival, ...f.classmates, ...(language === 'he' ? EXTRA_HE : EXTRA_EN)].slice(0, count);
 }
 
-/** Projector batch: the real classroom wall (join bar, header with a long-name toast, rival ticker, stage, leaderboard). v = feed | claim | full | norival | p3 | p30 | lobby | lobby-empty. */
+/** Projector batch: the real classroom wall (join bar, header with a long-name toast, rival ticker, stage, leaderboard). v = feed | claim | full | norival | p3 | p30 | lobby | lobby-empty | lobby-<n> (n students). */
 export function ProjectorPreview({ v }: { v?: string }) {
-  if (v === 'lobby' || v === 'lobby-empty') return <ProjectorLobbyPreview empty={v === 'lobby-empty'} />;
+  if (v === 'lobby' || v === 'lobby-empty') return <ProjectorLobbyPreview count={v === 'lobby-empty' ? 0 : 9} />;
+  const sized = v?.match(/^lobby-(\d{1,2})$/);
+  if (sized) return <ProjectorLobbyPreview count={Number(sized[1])} />;
   return <ProjectorRoundPreview v={v ?? 'feed'} />;
 }
 
@@ -125,12 +127,12 @@ function ProjectorRoundPreview({ v }: { v: string }) {
   );
 }
 
-function ProjectorLobbyPreview({ empty }: { empty: boolean }) {
+function ProjectorLobbyPreview({ count }: { count: number }) {
   const { t: rawT, language } = useLanguage();
   const t = rawT as T;
   const f = fixtureFor(language);
-  const all = useMemo(() => roster(f, language, 14), [f, language]);
-  const shown = empty ? 0 : 9;
+  const all = useMemo(() => roster(f, language, 28), [f, language]);
+  const shown = count;
 
   const students = all.slice(0, shown).map((username) => ({ username }));
   return (

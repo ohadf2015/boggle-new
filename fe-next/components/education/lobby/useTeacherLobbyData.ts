@@ -70,6 +70,17 @@ export function defaultLessonIdsFor(
   return lessons[0] ? [lessons[0].id] : [];
 }
 
+/** The class a linked list belongs to, so a `?lessonId=` link opens under its own class, not the first one. */
+export function classroomForLesson(
+  lessons: readonly Pick<VocabularyLesson, 'id' | 'classroom_id'>[],
+  classrooms: readonly Pick<Classroom, 'id'>[],
+  lessonId: string | undefined
+): string | null {
+  if (!lessonId) return null;
+  const owner = lessons.find((l) => l.id === lessonId)?.classroom_id;
+  return owner && classrooms.some((c) => c.id === owner) ? owner : null;
+}
+
 export function useTeacherLobbyData(
   userId: string | undefined,
   t: Translate,
@@ -126,7 +137,8 @@ export function useTeacherLobbyData(
         setClassrooms(classroomsResult.data);
         const prev = classroomIdRef.current;
         if (classroomsResult.data.length > 0 && !(prev && classroomsResult.data.some((c) => c.id === prev))) {
-          classroomIdRef.current = classroomsResult.data[0].id;
+          classroomIdRef.current =
+            classroomForLesson(lessonsResult.data ?? [], classroomsResult.data, initialLessonId) ?? classroomsResult.data[0].id;
           setClassroomIdState(classroomIdRef.current);
         }
       }
@@ -137,7 +149,7 @@ export function useTeacherLobbyData(
     } finally {
       setIsLoading(false);
     }
-  }, [userId, t, autoPickLessonFor]);
+  }, [userId, t, autoPickLessonFor, initialLessonId]);
 
   useEffect(() => {
     if (!userId) return;
