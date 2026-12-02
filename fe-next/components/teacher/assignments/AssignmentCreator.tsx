@@ -10,6 +10,7 @@ import { hasProAccess } from '@/lib/education/teacherPlanGate';
 import { isAssignmentLimitError } from '@/lib/education/assignmentLimit';
 import { AssignmentLimitUpsell } from './AssignmentLimitUpsell';
 import { AssignmentTemplateGallery } from './AssignmentTemplateGallery';
+import { AssignmentShareHandoff } from './AssignmentShareHandoff';
 import { useLessons } from '@/hooks/useVocabularyLesson';
 import { useClassrooms } from '@/hooks/useClassroom';
 import { cn } from '@/lib/utils';
@@ -108,6 +109,7 @@ export default function AssignmentCreator({
   const [wordCount, setWordCount] = useState(WORD_COUNT_DEFAULT);
   const [wordListRaw, setWordListRaw] = useState('');
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [showShareHandoff, setShowShareHandoff] = useState(false);
   const isWordGoal = selectedType === 'word_count' || selectedType === 'word_list';
 
   const selectedLesson = lessons.find(l => l.id === selectedLessonId);
@@ -147,6 +149,7 @@ export default function AssignmentCreator({
       setWordCount(WORD_COUNT_DEFAULT);
       setWordListRaw('');
       setGalleryOpen(emptyLessonList);
+      setShowShareHandoff(false);
       setDbCapHit(false);
     }
   }, [isOpen, initialLessonId, emptyLessonList]);
@@ -163,6 +166,22 @@ export default function AssignmentCreator({
   const submitHint = isWordGoal
     ? assignmentSubmitHintKey(true, Boolean(dueDate))
     : assignmentSubmitHintKey(Boolean(selectedLessonId), Boolean(dueDate));
+
+  const canOfferShareHandoff = Boolean(classroom?.join_code?.trim()) && classroom?.member_count === 0;
+  const finishCreated = () => {
+    if (canOfferShareHandoff) {
+      setShowShareHandoff(true);
+    } else {
+      onComplete();
+      onClose();
+    }
+  };
+  const handleClose = () => {
+    if (showShareHandoff) {
+      onComplete();
+    }
+    onClose();
+  };
 
   const showFailure = (err?: string) => (isAssignmentLimitError(err) ? setDbCapHit(true) : toast.error(err || t('teacher.assignment.error')));
   const handleSubmit = async () => {
@@ -214,8 +233,7 @@ export default function AssignmentCreator({
         if (assignmentCount === 0) {
           trackEduFirstAssignmentCreated({ classroomId });
         }
-        onComplete();
-        onClose();
+        finishCreated();
       } else {
         showFailure(result.error);
       }
@@ -258,8 +276,7 @@ export default function AssignmentCreator({
       if (assignmentCount === 0) {
         trackEduFirstAssignmentCreated({ classroomId });
       }
-      onComplete();
-      onClose();
+      finishCreated();
     } else {
       showFailure(result.error);
     }
@@ -304,8 +321,7 @@ export default function AssignmentCreator({
       if (assignmentCount === 0) {
         trackEduFirstAssignmentCreated({ classroomId });
       }
-      onComplete();
-      onClose();
+      finishCreated();
       return;
     }
     showFailure(result.assignmentError || result.error);
@@ -315,14 +331,20 @@ export default function AssignmentCreator({
   const alreadyAssigned = !isWordGoal && !!selectedLessonId && (assignments ?? []).some((a) => a.lesson_id === selectedLessonId);
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) handleClose(); }}>
       <NbDialogContent noDescription size="lg" phone="full">
         <NbDialogHeader
           color="yellow"
-          title={atAssignmentCap ? t('teacher.subscription.assignmentLimitTitle') : t('teacher.assignment.createTitle')}
+          title={
+            atAssignmentCap
+              ? t('teacher.subscription.assignmentLimitTitle')
+              : showShareHandoff
+                ? t('teacher.assignment.shareReadyTitle')
+                : t('teacher.assignment.createTitle')
+          }
           closeLabel={t('common.close')}
         >
-          {!atAssignmentCap && !galleryOpen && classroom ? (
+          {!atAssignmentCap && !galleryOpen && !showShareHandoff && classroom ? (
             <p data-testid="assignment-who" className="mt-1 flex flex-wrap items-center gap-x-2 font-neo-body text-sm font-bold">
               <span dir="auto">{classroom.name}</span>
               <span aria-hidden="true">·</span>
@@ -335,6 +357,16 @@ export default function AssignmentCreator({
           <NbDialogBody>
             <AssignmentLimitUpsell currentCount={assignmentCount} onClose={onClose} />
           </NbDialogBody>
+        ) : showShareHandoff && classroom?.join_code ? (
+          <AssignmentShareHandoff
+            classroom={{
+              id: classroom.id,
+              name: classroom.name,
+              join_code: classroom.join_code,
+              language: classroom.language,
+            }}
+            onDone={handleClose}
+          />
         ) : galleryOpen ? (
           <NbDialogBody>
             <AssignmentTemplateGallery

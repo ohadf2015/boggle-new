@@ -8,6 +8,7 @@
 import type { LessonWord } from '@/types/education';
 import type { VocabularyWord } from '@/lib/supabase/education/types';
 import type { StarterLessonPack } from '@/lib/education/starterLessonPacks';
+import type { TeacherPlan } from '@/lib/education/teacherOnboardingFunnel';
 import {
   createLessonAndAssign,
   type CreateLessonAndAssignResult,
@@ -29,12 +30,16 @@ export function assignStarterPack({
   classroomId,
   teacherId,
   createLesson,
+  locale,
+  plan,
 }: {
   pack: StarterLessonPack;
   title: string;
   classroomId: string;
   teacherId: string;
   createLesson: CreateLessonFn;
+  locale?: string;
+  plan?: TeacherPlan;
 }): Promise<CreateLessonAndAssignResult> {
   return createLessonAndAssign({
     lesson: {
@@ -45,5 +50,7 @@ export function assignStarterPack({
     },
     teacherId,
     createLesson,
+    locale,
+    plan,
   });
 }
