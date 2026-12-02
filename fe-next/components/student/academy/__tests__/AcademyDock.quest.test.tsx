@@ -16,6 +16,8 @@ vi.mock('next/link', () => ({
   __esModule: true,
   default: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => <a href={href} {...rest}>{children}</a>,
 }));
+const auth = vi.hoisted(() => ({ isAdmin: true }));
+vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth }));
 const capture = vi.fn();
 vi.mock('@/lib/analytics/lazyPosthog', () => ({ default: { capture: (...a: unknown[]) => capture(...a) } }));
 
@@ -43,6 +45,14 @@ describe('<AcademyDock> daily quest', () => {
   it('other student pages get a plain quest link', () => {
     render(<AcademyDock locale="he" />);
     expect(screen.getByTestId('academy-dock-quest')).toHaveAttribute('href', '/he/student/quest');
+  });
+
+  it('is an admin-only beta: a non-admin student never sees the quest item', () => {
+    auth.isAdmin = false;
+    render(<AcademyDock locale="en" reviewCount={3} quest={{ lessonId: 'L1', due: 4 }} />);
+    expect(screen.queryByTestId('academy-dock-quest')).toBeNull();
+    expect(screen.getByTestId('academy-dock-lessons')).toHaveTextContent('3');
+    auth.isAdmin = true;
   });
 
   it('has no quest item for a student with no lesson words', () => {

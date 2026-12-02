@@ -10,6 +10,7 @@ import { useAcademyData } from './useAcademyData';
 import { ReviewCountBridge } from './ReviewCountBridge';
 import { QuestEntryBridge, type QuestEntry } from './QuestEntryBridge';
 import { AcademyHubView, type AcademyHubProps } from './AcademyHubView';
+import { useQuestBeta } from '@/components/education/wordQuest/useQuestBeta';
 
 export type { AcademyHubProps } from './AcademyHubView';
 
@@ -33,9 +34,10 @@ export function AcademyHub(props: AcademyHubProps) {
   const base = useAcademyData(level);
   const [reviewCount, setReviewCount] = useState<number | null>(null);
   const reviewPending = !!base.reviewLessonId && reviewCount === null;
+  const questBeta = useQuestBeta();
   const questLessons = useMemo(
-    () => base.lessons.map((l) => ({ id: l.lessonId, wordCount: l.lesson?.words?.length ?? 0 })).filter((l) => l.wordCount > 0),
-    [base.lessons],
+    () => !questBeta ? [] : base.lessons.map((l) => ({ id: l.lessonId, wordCount: l.lesson?.words?.length ?? 0 })).filter((l) => l.wordCount > 0),
+    [base.lessons, questBeta],
   );
   const [quest, setQuest] = useState<QuestEntry | null>(null);
   const data = useMemo(

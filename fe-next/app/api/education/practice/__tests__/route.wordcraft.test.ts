@@ -44,6 +44,8 @@ vi.mock('@/lib/apiRateLimit', () => ({
 // Lesson access is read with the service-role client (classroom membership,
 // not lesson_assignments) — see lib/education/lessonAccess.ts.
 const mockAdmin = vi.fn();
+const questBeta = vi.hoisted(() => ({ admin: true }));
+vi.mock('@/lib/education/questBetaAccess', () => ({ isQuestBetaUser: async () => questBeta.admin }));
 vi.mock('@/utils/supabase/admin', () => ({
   createAdminClient: () => mockAdmin(),
 }));

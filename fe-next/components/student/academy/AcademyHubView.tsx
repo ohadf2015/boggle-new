@@ -27,6 +27,7 @@ import GameFeedback from '@/components/feedback/GameFeedback';
 import { ClassSheet } from './ClassSheet';
 import { HubTopCards } from './HubTopCards';
 import { HomeTreeButton } from '@/components/education/wordTree/HomeTreeButton';
+import { useQuestBeta } from '@/components/education/wordQuest/useQuestBeta';
 import { studentWarmup } from './todayItems';
 import { canOpenChest } from './dailyChestStore';
 import { buildFirstDayGoals } from './firstDayGoals';
@@ -170,8 +171,9 @@ export function AcademyHubView(props: AcademyHubViewProps) {
   );
   const warmup = useMemo(() => studentWarmup(data.lessons, language, classroomId), [data.lessons, language, classroomId]);
   const questHref = `/${language}/student/quest${data.quest?.lessonId ? `?lesson=${encodeURIComponent(data.quest.lessonId)}` : ''}`;
+  const questBeta = useQuestBeta();
   const treeButton = (size: string) =>
-    ready && data.quest && userId && !isGuest ? <HomeTreeButton userId={userId} questHref={questHref} className={cn('shrink-0', size)} /> : null;
+    ready && questBeta && data.quest && userId && !isGuest ? <HomeTreeButton userId={userId} questHref={questHref} className={cn('shrink-0', size)} /> : null;
   // Due-soon card: the next open assignment lands within 24h. Overdue nudge:
   // only when its once-per-day throttle allows it; marking happens in the
   // effect below, after the card has actually mounted.
@@ -441,6 +443,7 @@ export function AcademyHubView(props: AcademyHubViewProps) {
             <div className="min-w-0 flex-1">
               <AcademyDock
                 locale={language}
+                reviewCount={data.reviewCount}
                 quest={data.quest ?? null}
                 onOpenClass={classroomId ? () => setClassOpen(true) : undefined}
                 onSolo={!ready || action.kind !== 'solo' ? goSolo : undefined}

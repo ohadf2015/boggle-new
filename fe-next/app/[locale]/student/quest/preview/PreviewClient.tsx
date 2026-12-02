@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * DEV-ONLY: `/student/quest/preview?view=quest|intro|meaning|detective|fill|end|tree-stages|garden&lesson=en|he|ru&word=<word>`
+ * Dev, or an admin on prod: `/student/quest/preview?view=quest|intro|meaning|detective|fill|end|tree-stages|garden&lesson=en|he|ru&word=<word>`
  * drives the real quest screens from fixture lessons (long definitions, a
  * multi-word and a hyphenated word, a Hebrew and a Russian lesson).
  */

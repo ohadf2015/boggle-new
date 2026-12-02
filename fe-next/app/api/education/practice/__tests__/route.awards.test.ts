@@ -33,6 +33,8 @@ vi.mock('@/lib/education/practiceXpLimits', async (importOriginal) => ({
   readPracticeXpLimits: vi.fn().mockResolvedValue({ deckSize: 100, xpLast24h: 0 }),
 }));
 const mockAdmin = vi.fn();
+const questBeta = vi.hoisted(() => ({ admin: true }));
+vi.mock('@/lib/education/questBetaAccess', () => ({ isQuestBetaUser: async () => questBeta.admin }));
 vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: () => mockAdmin() }));
 
 import { NextRequest } from 'next/server';
@@ -193,6 +195,17 @@ describe('PATCH /api/education/practice awards', () => {
 
     const { DAILY_PRACTICE_BASE, DAILY_QUEST_CORRECT, DAILY_QUEST_COMPLETE } = EDUCATION_XP_CONFIG;
     expect(body.session.xp_awarded).toBe(DAILY_PRACTICE_BASE + 12 * DAILY_QUEST_CORRECT + DAILY_QUEST_COMPLETE);
+  });
+
+  it('GIVEN a student who is not an admin WHEN a daily quest is saved THEN it is refused (admin-only beta)', async () => {
+    studentClient({ practiceType: 'daily_quest' });
+    mockAdmin.mockReturnValue(awardsAdmin().client);
+    questBeta.admin = false;
+
+    const res = await PATCH(new NextRequest('http://localhost/api/education/practice', { method: 'PATCH', body: JSON.stringify({ sessionId: SESSION, completed: true, cardsReviewed: 16, cardsCorrect: 12 }) }));
+
+    questBeta.admin = true;
+    expect(res.status).toBe(403);
   });
 
   it('GIVEN a quest already paid in the last 24 hours WHEN another is saved THEN it earns only the daily base', async () => {
