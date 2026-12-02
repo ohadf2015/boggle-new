@@ -25,6 +25,8 @@ import { getXpProgress } from '@/backend/modules/xpManager';
 import { summarizeAwards } from '../achievements/awardsSummary';
 import { useAwardsRecord } from '../achievements/useAwardsRecord';
 import { ProfileXpBar } from './ProfileXpBar';
+import { WordTreeCard } from '@/components/education/wordTree/WordTreeCard';
+import { useQuestBeta } from '@/components/education/wordQuest/useQuestBeta';
 import Avatar from '@/components/Avatar';
 import { StreakFlame } from '@/components/streak/StreakFlame';
 
@@ -35,6 +37,7 @@ const STAT = 'rounded-[14px] border-3 border-edu-line bg-edu-surface p-3 shadow-
 
 export default function StudentProfilePageClient() {
   const { profile } = useAuth();
+  const questBeta = useQuestBeta();
   const { t: rawT, language } = useLanguage();
   const t = rawT as unknown as T;
   const { status, user } = useStudentSubpageGuard(language);
@@ -105,6 +108,8 @@ export default function StudentProfilePageClient() {
               <ProfileXpBar xp={xpProgress} level={currentLevel} />
             </div>
           </div>
+
+          {userId && questBeta && <WordTreeCard userId={userId} locale={language} className={CARD} style={toneStyle('teal', { shadow: 3, trim: 2 })} />}
 
           {isLoadingProgress ? (
             <div className="grid grid-cols-3 gap-2">

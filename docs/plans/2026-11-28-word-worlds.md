@@ -40,3 +40,17 @@ Each step ships separately with tests and before/after screenshots.
 ## Data gaps
 - Not every word has a definition and example sentence. Plan: fill missing fields with the existing AI enrich step when a lesson is saved, and skip a game for a word that lacks what it needs.
 - Picture clues need images per word: generate on demand later; start without.
+
+## 6. Word Tree (owner 2026-11-27: "make the users feel progress ... like growing tree and seeing it in their profile")
+- One tree per student, grown by every word they learn across all lessons. Growth points from the word memory: Sprout 1, Plant 2, Flower 3, Gold 4. A wilting (past-due) word counts at the stage it wilted to, so review keeps the tree green.
+- Tree stages, named and shown with a progress bar to the next: Seed (0), Sapling (8), Young tree (30), Leafy tree (80), Blossom tree (180), Golden tree (450). A mastered 12-word first lesson (12 x Flower = 36) is a Young tree; Golden needs about 150 strong words.
+- Leaves = words at Plant, flowers = Flower, golden fruit = Gold; a word that needs review shows a dry leaf until reviewed.
+- Where: student profile (hero, with stage name and "N words growing"), academy home (small tree beside the dock; tap opens the Word Garden), quest end screen ("your tree grew": points fly into the tree; a new stage celebrates on the rays, once).
+- Word Garden (tap the tree): each word as its plant at its stage, due ones marked "needs water", one button starts the quest.
+- No new table: computed from GET /api/education/word-memory (all lessons).
+- Art: painted style matching the academy island world, one image per stage plus leaf, flower, golden fruit and dry-leaf sprites, transparent background, generated with Higgsfield (public/images/education/tree/).
+- Owner addendum: "they will see it grow as they get better to give them motivation".
+  - Growth since last visit animates: the last-seen points are kept per student on the device (a display cue only); when profile or home opens with more points, the tree grows from the old look to the new one, new leaves and flowers pop on one by one, and a "+N since last time" chip shows.
+  - Close to the next stage (under 10 points), the bar says how many words to go ("3 words to Blossom tree").
+  - Stage-up: a full-screen once-only moment with the new tree on rays and the stage name, wherever it is first seen (quest end, home or profile).
+  - Wilting is gentle, never punishment: the copy says "needs water", a wilt never shows as lost points, and the quest button heals it.

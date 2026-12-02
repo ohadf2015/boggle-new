@@ -1,5 +1,110 @@
 // Sv translations
 const sv = {
+  "wordTree": {
+    "title": "Ditt ordträd",
+    "growing": "{count} ord växer",
+    "sinceLast": "+{count} sedan sist",
+    "nextStage": "Nästa: {stage}",
+    "fullyGrown": "Fullvuxet!",
+    "needsWater": "Behöver vatten",
+    "needsWaterCount": "{count} behöver vatten",
+    "growingOne": "{count} ord växer",
+    "needsWaterOne": "{count} behöver vatten",
+    "wordsToNext": "Odla {count} ord till för att nå {stage}",
+    "wordsToNextOne": "Odla 1 ord till för att nå {stage}",
+    "loadError": "Kunde inte ladda ditt ordträd.",
+    "retry": "Försök igen",
+    "loadErrorRetry": "Kunde inte ladda ditt ordträd. Försök igen",
+    "questGrew": "Ditt träd växte",
+    "questPoints": "+{count} tillväxt",
+    "homeAria": "Ditt ordträd: {stage}. Öppna ordträdgården",
+    "stage": {
+      "seed": "Frö",
+      "sapling": "Telning",
+      "young": "Ungt träd",
+      "leafy": "Lummigt träd",
+      "blossom": "Blommande träd",
+      "golden": "Gyllene träd"
+    },
+    "garden": {
+      "title": "Ordträdgården",
+      "empty": "Spela ett uppdrag eller ett klasspel så gror dina första ord här.",
+      "start": "Starta uppdraget",
+      "open": "Öppna trädgården",
+      "close": "Stäng"
+    },
+    "stageUp": {
+      "title": "Ditt träd växte!",
+      "body": "Nu är det ett {stage}.",
+      "continue": "Fortsätt växa"
+    }
+  },
+  "wordQuest": {
+    "title": "Dagens uppdrag",
+    "exit": "Lämna uppdraget",
+    "progress": "Framsteg i uppdraget",
+    "combo": "{count} i rad",
+    "stars": "{count} stjärnor",
+    "loading": "Packar ditt uppdrag…",
+    "intro": {
+      "summary": "{count} snabba uppgifter · cirka 5 minuter",
+      "new": "Ny",
+      "start": "Starta uppdraget"
+    },
+    "detective": {
+      "tag": "Ledtråd",
+      "question": "Vad tror du att {word} betyder?"
+    },
+    "meaning": {
+      "tag": "Betydelse",
+      "question": "Vad betyder {word}?"
+    },
+    "right": "Ja!",
+    "notQuite": "Inte riktigt.",
+    "meansReveal": "{word} betyder: {definition}",
+    "next": "Nästa",
+    "fill": {
+      "tag": "Fyll i meningen",
+      "blank": "tom plats",
+      "buildMeaning": "Bygg ordet som betyder: {definition}",
+      "unscramble": "Kasta om bokstäverna till rätt ord",
+      "means": "betyder: {definition}",
+      "slotFilled": "Bokstav {n}: {letter}",
+      "slotEmpty": "Bokstav {n}: tom",
+      "yourWord": "Ditt ord: {letters}",
+      "answerWas": "Ordet var {word}",
+      "tile": "Bokstaven {letter}",
+      "hintAria": "Ledtråd: visa nästa bokstav (kostar 1 stjärna)",
+      "hint": "Tips",
+      "check": "Kolla",
+      "gotIt": "Uppfattat"
+    },
+    "stage": {
+      "seed": "Frö",
+      "sprout": "Grodd",
+      "plant": "Planta",
+      "flower": "Blomma",
+      "gold": "Guld"
+    },
+    "end": {
+      "title": "Uppdraget klart!",
+      "grew": "{count} ord växte i dag",
+      "practised": "Du övade på {count} ord",
+      "saving": "Sparar…",
+      "notSaved": "Kunde inte spara den här gången",
+      "xp": "+{xp} XP",
+      "streak": "{count} dagar i rad",
+      "correct": "{correct}/{total} rätt",
+      "wordsTitle": "Dina ord"
+    },
+    "signedOutTitle": "Gå med i din klass för att starta uppdrag",
+    "signedOutBody": "Uppdraget byggs av klassens ord. Logga in eller gå med i en klass först.",
+    "loadErrorTitle": "Kunde inte ladda dina ord",
+    "loadErrorBody": "Kolla anslutningen och försök igen.",
+    "retry": "Försök igen",
+    "emptyTitle": "Inga ord än",
+    "emptyBody": "När din lärare lägger till en lektion väntar dagens uppdrag här."
+  },
   // @holiday:start
   "holiday": {
     "home": {
@@ -15714,6 +15819,7 @@ const sv = {
       "streakDone": "Lågan tänd idag",
       "streakStart": "Tänd din låga",
       "warmupCta": "Värm upp inför spelet",
+      "questShort": "Uppdrag",
       "play": "Spela"
     }
   },

@@ -33,11 +33,15 @@ vi.mock('@/lib/education/practiceXpLimits', async (importOriginal) => ({
   readPracticeXpLimits: vi.fn().mockResolvedValue({ deckSize: 100, xpLast24h: 0 }),
 }));
 const mockAdmin = vi.fn();
+const questBeta = vi.hoisted(() => ({ admin: true }));
+vi.mock('@/lib/education/questBetaAccess', () => ({ isQuestBetaUser: async () => questBeta.admin }));
 vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: () => mockAdmin() }));
 
 import { NextRequest } from 'next/server';
 import { PATCH } from '../route';
 import { createClient } from '@/utils/supabase/server';
+import { readPracticeXpLimits } from '@/lib/education/practiceXpLimits';
+import { EDUCATION_XP_CONFIG } from '@/backend/modules/educationXpManager';
 
 const SESSION = '550e8400-e29b-41d4-a716-446655440001';
 const STUDENT = '550e8400-e29b-41d4-a716-446655440002';
@@ -80,9 +84,9 @@ function awardsAdmin({ failAchievementWrite = false } = {}) {
   };
 }
 
-function studentClient({ xpError = false, sessionError = false, progress = { current_streak: 0, longest_streak: 0, last_practice_date: null } as Record<string, unknown> | null } = {}) {
+function studentClient({ xpError = false, sessionError = false, practiceType = 'flashcard', progress = { current_streak: 0, longest_streak: 0, last_practice_date: null } as Record<string, unknown> | null } = {}) {
   const rpc = vi.fn(async (name: string) => ({ data: null, error: xpError && name === 'award_education_xp' ? { message: 'rpc failed' } : null }));
-  const existing = { id: SESSION, student_id: STUDENT, lesson_id: LESSON, practice_type: 'flashcard', completed_at: null };
+  const existing = { id: SESSION, student_id: STUDENT, lesson_id: LESSON, practice_type: practiceType, completed_at: null };
   const writes: Array<Record<string, unknown>> = [];
   (createClient as unknown as Mock).mockResolvedValue({
     auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: STUDENT } }, error: null }) },
@@ -110,10 +114,10 @@ function studentClient({ xpError = false, sessionError = false, progress = { cur
   return { rpc };
 }
 
-const complete = async () => {
+const complete = async (cards: { cardsReviewed: number; cardsCorrect: number } = { cardsReviewed: 10, cardsCorrect: 10 }) => {
   const response = await PATCH(new NextRequest('http://localhost/api/education/practice', {
     method: 'PATCH',
-    body: JSON.stringify({ sessionId: SESSION, cardsReviewed: 10, cardsCorrect: 10, completed: true }),
+    body: JSON.stringify({ sessionId: SESSION, ...cards, completed: true }),
   }));
   return { status: response.status, body: await response.json() };
 };
@@ -182,5 +186,35 @@ describe('PATCH /api/education/practice awards', () => {
 
     expect(admin.updates).toEqual([{ table: 'student_lesson_progress', patch: { current_streak: 7, longest_streak: 7 } }]);
     expect(body.practiceStreak).toEqual({ current: 7, longest: 7 });
+  });
+  it('GIVEN a first daily quest today WHEN saved THEN it is scored by the quest rule', async () => {
+    studentClient({ practiceType: 'daily_quest' });
+    mockAdmin.mockReturnValue(awardsAdmin().client);
+
+    const { body } = await complete({ cardsReviewed: 16, cardsCorrect: 12 });
+
+    const { DAILY_PRACTICE_BASE, DAILY_QUEST_CORRECT, DAILY_QUEST_COMPLETE } = EDUCATION_XP_CONFIG;
+    expect(body.session.xp_awarded).toBe(DAILY_PRACTICE_BASE + 12 * DAILY_QUEST_CORRECT + DAILY_QUEST_COMPLETE);
+  });
+
+  it('GIVEN a student who is not an admin WHEN a daily quest is saved THEN it is refused (admin-only beta)', async () => {
+    studentClient({ practiceType: 'daily_quest' });
+    mockAdmin.mockReturnValue(awardsAdmin().client);
+    questBeta.admin = false;
+
+    const res = await PATCH(new NextRequest('http://localhost/api/education/practice', { method: 'PATCH', body: JSON.stringify({ sessionId: SESSION, completed: true, cardsReviewed: 16, cardsCorrect: 12 }) }));
+
+    questBeta.admin = true;
+    expect(res.status).toBe(403);
+  });
+
+  it('GIVEN a quest already paid in the last 24 hours WHEN another is saved THEN it earns only the daily base', async () => {
+    studentClient({ practiceType: 'daily_quest' });
+    mockAdmin.mockReturnValue(awardsAdmin().client);
+    (readPracticeXpLimits as Mock).mockResolvedValueOnce({ deckSize: 100, xpLast24h: 200, questsLast24h: 1 });
+
+    const { body } = await complete({ cardsReviewed: 16, cardsCorrect: 16 });
+
+    expect(body.session.xp_awarded).toBe(EDUCATION_XP_CONFIG.DAILY_PRACTICE_BASE);
   });
 });

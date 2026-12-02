@@ -854,4 +854,44 @@ describe('educationXpManager', () => {
       expect(message).toBe('You found 15 words in 60 seconds!');
     });
   });
+  describe('calculatePracticeXp - daily_quest', () => {
+    const quest = (cardsReviewed: number, cardsCorrect: number, streakDays = 0): PracticeSessionXp => ({
+      type: 'daily_quest',
+      sessionData: { cardsReviewed, cardsCorrect },
+      streakDays,
+    });
+
+    it('pays per right answer plus a completion bonus on top of the daily base', () => {
+      const r = calculatePracticeXp(quest(16, 12));
+      expect(r.breakdown).toMatchObject({
+        dailyPractice: 20,
+        questCorrect: 12 * EDUCATION_XP_CONFIG.DAILY_QUEST_CORRECT,
+        questComplete: EDUCATION_XP_CONFIG.DAILY_QUEST_COMPLETE,
+      });
+      expect(r.breakdown.perfectSession).toBeUndefined();
+      expect(r.totalXp).toBe(20 + 12 * 12 + 40);
+    });
+
+    it('adds the perfect bonus only when every answer was right', () => {
+      expect(calculatePracticeXp(quest(10, 10)).breakdown.perfectSession).toBe(EDUCATION_XP_CONFIG.DAILY_QUEST_PERFECT);
+      expect(calculatePracticeXp(quest(0, 0)).breakdown.perfectSession).toBeUndefined();
+    });
+
+    it('pays no completion bonus for a quest with no answers', () => {
+      expect(calculatePracticeXp(quest(0, 0)).breakdown.questComplete).toBeUndefined();
+    });
+
+    it('caps the quest part so a long run cannot farm XP', () => {
+      const r = calculatePracticeXp(quest(160, 160));
+      expect(r.totalXp).toBe(20 + EDUCATION_XP_CONFIG.DAILY_QUEST_MAX_SESSION_XP);
+    });
+
+    it('still gets the streak multiplier', () => {
+      expect(calculatePracticeXp(quest(16, 12, 7)).breakdown.streakBonus).toBeGreaterThan(0);
+    });
+
+    it('says what was practised, not points', () => {
+      expect(getMasteryMessage(quest(16, 12))).toBe('Quest complete: 12 right answers!');
+    });
+  });
 });

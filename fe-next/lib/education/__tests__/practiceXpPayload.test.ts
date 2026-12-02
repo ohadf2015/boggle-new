@@ -49,6 +49,13 @@ describe('practiceXpPayload', () => {
     });
   });
 
+  it('GIVEN a daily quest WHEN the payload is built THEN it carries the quest counts to the quest rule', () => {
+    expect(practiceXpPayload({ type: 'daily_quest', cardsReviewed: 12, cardsCorrect: 10 })).toEqual({
+      type: 'daily_quest',
+      sessionData: { cardsReviewed: 12, cardsCorrect: 10 },
+    });
+  });
+
   it('GIVEN a board round WHEN the payload is built THEN the found-word lists go through', () => {
     expect(
       practiceXpPayload({

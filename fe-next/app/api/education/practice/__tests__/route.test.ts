@@ -575,4 +575,33 @@ describe('POST /api/education/practice — lesson access (classroom membership, 
 
     expect(response.status).toBe(403);
   });
+  function questRequest() {
+    return new NextRequest('http://localhost/api/education/practice', {
+      method: 'POST',
+      body: JSON.stringify({ lessonId: LESSON, practiceType: 'daily_quest' }),
+    });
+  }
+  const memberRows = {
+    vocabulary_lessons: [{ teacher_id: 'teacher-1', classroom_id: CLASSROOM }],
+    classroom_memberships: [{ classroom_id: CLASSROOM }],
+  };
+
+  it('403s a daily quest for a student who is not an admin (admin-only beta), with no session written', async () => {
+    const insertMock = mockServerClient();
+    mockAdmin.mockReturnValue(adminDouble({ ...memberRows, profiles: [{ is_admin: false }] }));
+
+    const response = await POST(questRequest());
+
+    expect(response.status).toBe(403);
+    expect(insertMock).not.toHaveBeenCalled();
+  });
+
+  it('starts a daily quest for an admin', async () => {
+    mockServerClient();
+    mockAdmin.mockReturnValue(adminDouble({ ...memberRows, profiles: [{ is_admin: true }] }));
+
+    const response = await POST(questRequest());
+
+    expect(response.status).toBe(201);
+  });
 });
