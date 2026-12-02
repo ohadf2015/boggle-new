@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { nextStuckStage, shouldEscalate, type StuckStage } from '../lib/ftue/mpStuckCoach';
-import { isModeCoached, rememberMode, type StuckCoachMode } from '../lib/ftue/stuckCoachMemory';
+import { nextStuckStage, shouldEscalate, TAP_MIN, type StuckStage } from '../lib/ftue/mpStuckCoach';
+import { hasFoundWordInMode, isModeCoached, rememberMode, type StuckCoachMode } from '../lib/ftue/stuckCoachMemory';
 import { trackMpStuckCoachShown, trackMpStuckCoachOutcome } from '../utils/posthogEngagement';
 import { isCoachOnScreen } from '@/lib/tutorial/modeCoachStore';
 import { useCoachExampleWord } from './useCoachExampleWord';
@@ -10,6 +10,8 @@ import type { LetterGrid } from '@/shared/types/game';
 /** How long a hint stays up before auto-hiding (counts as "ignored"). */
 export const AUTO_HIDE_MS = 10000;
 const TICK_MS = 1000;
+/** How long the swipe demo plays after repeated taps. */
+export const TAP_NUDGE_MS = 4000;
 
 type Outcome = 'helped' | 'dismissed' | 'ignored';
 type Phase = 'watching' | 'first' | 'escalate' | 'second' | 'done';
@@ -40,6 +42,8 @@ export interface StuckCoach {
   mode: StuckCoachMode;
   stage: StuckStage;
   visible: boolean;
+  /** Repeated taps with no drag: play the wordless swipe demo on the board. */
+  tapNudge: boolean;
   exampleWord: string | null;
   markActivity: () => void;
   markTap: () => void;
@@ -57,6 +61,7 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
 
   const [stage, setStage] = useState<StuckStage>('none');
   const visible = stage !== 'none';
+  const [tapNudge, setTapNudge] = useState(false);
   const exampleWord = useCoachExampleWord({ stage, grid: grid ?? null, language: language || 'en' });
 
   const tapsRef = useRef(0);
@@ -71,6 +76,9 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
   const shownAtMsRef = useRef(0);
   const hiddenAtMsRef = useRef(0);
   const autoHideRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tapNudgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tapNudgePlayedRef = useRef(false);
+  const rememberedThisRoundRef = useRef(false);
   const wordsRef = useRef(wordsFound);
   wordsRef.current = wordsFound;
   const exampleRef = useRef(exampleWord);
@@ -109,7 +117,11 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
       shownStageRef.current = next;
       shownAtMsRef.current = Date.now();
       setStage(next);
-      rememberMode(mode, 'shown');
+      // Escalating from the nudge to the example card is one showing, not two.
+      if (!rememberedThisRoundRef.current) {
+        rememberedThisRoundRef.current = true;
+        rememberMode(mode, 'shown');
+      }
       trackMpStuckCoachShown({ stage: next, mode, gamesPlayed: totalGamesPlayed, isDesktop });
       callbacksRef.current.onShown?.(next);
       clearAutoHide();
@@ -125,6 +137,10 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
       phaseRef.current = 'done';
       return;
     }
+    rememberedThisRoundRef.current = false;
+    tapNudgePlayedRef.current = false;
+    if (tapNudgeTimerRef.current) clearTimeout(tapNudgeTimerRef.current);
+    setTapNudge(false);
     tapsRef.current = 0;
     dragsRef.current = 0;
     submitsRef.current = 0;
@@ -198,19 +214,44 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
   }, [active, deadEnabled, totalGamesPlayed, isDesktop, idleThresholdMs, show]);
 
   useEffect(() => clearAutoHide, [clearAutoHide]);
+  useEffect(() => () => { if (tapNudgeTimerRef.current) clearTimeout(tapNudgeTimerRef.current); }, []);
 
   const markActivity = useCallback(() => {
     lastActivityRef.current = Date.now();
     deadLastActivityRef.current = Date.now();
   }, []);
+  const stopTapNudge = useCallback(() => {
+    if (tapNudgeTimerRef.current) {
+      clearTimeout(tapNudgeTimerRef.current);
+      tapNudgeTimerRef.current = null;
+    }
+    setTapNudge(false);
+  }, []);
   const markTap = useCallback(() => {
     markActivity();
     tapsRef.current += 1;
-  }, [markActivity]);
+    // Taps with no drag mean they think the board is tap-to-select. The once-per-mode
+    // coach card may be spent, so this wordless demo plays on its own, once per round,
+    // for anyone who has never scored here.
+    if (
+      !isDesktop &&
+      !tapNudgePlayedRef.current &&
+      tapsRef.current >= TAP_MIN &&
+      dragsRef.current === 0 &&
+      submitsRef.current === 0 &&
+      wordsRef.current === 0 &&
+      !hasFoundWordInMode(mode)
+    ) {
+      tapNudgePlayedRef.current = true;
+      setTapNudge(true);
+      tapNudgeTimerRef.current = setTimeout(stopTapNudge, TAP_NUDGE_MS);
+    }
+  }, [markActivity, isDesktop, mode, stopTapNudge]);
   const markDragStart = useCallback(() => {
     markActivity();
     dragsRef.current += 1;
-  }, [markActivity]);
+    stopTapNudge();
+  }, [markActivity, stopTapNudge]);
   const markSubmit = useCallback(() => {
     markActivity();
     submitsRef.current += 1;
@@ -223,7 +264,7 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
 
   // Stable ref: feeds grid callback deps; a fresh literal per tick breaks the grid's memo.
   return useMemo(
-    () => ({ mode, stage, visible, exampleWord, markActivity, markTap, markDragStart, markSubmit, dismiss }),
-    [mode, stage, visible, exampleWord, markActivity, markTap, markDragStart, markSubmit, dismiss]
+    () => ({ mode, stage, visible, tapNudge, exampleWord, markActivity, markTap, markDragStart, markSubmit, dismiss }),
+    [mode, stage, visible, tapNudge, exampleWord, markActivity, markTap, markDragStart, markSubmit, dismiss]
   );
 }
