@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuth } from '@/contexts/AuthContext';
 import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ChevronsRight, MonitorPlay, MonitorSmartphone, Smartphone } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -106,7 +107,8 @@ function prefersReducedMotion(): boolean {
  * most 4 of 7 cards and could scroll the selected one out of view.
  */
 export function ClassroomModeCardRow({ selected, recommended = null, selectedMinutes, minutesFor, busy, onPick, dir, t }: ClassroomModeCardRowProps) {
-  const modes = catalogueModes();
+  const { isAdmin } = useAuth();
+  const modes = catalogueModes(isAdmin);
   const favoriteLabel = tr(t, 'teacher.subscription.popular', 'Most popular');
   const scrollerRef = useRef<HTMLDivElement>(null);
   const centredOnce = useRef(false);

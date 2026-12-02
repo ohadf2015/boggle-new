@@ -977,6 +977,31 @@ const en = {
   },
   // @eduPickers:end
   // @eduBoss:start
+  "wordSiege": {
+    "soloHow": "Pick the word that matches the meaning to fire. Three in a row freezes the monsters.",
+    "start": "Start",
+    "playAgain": "Play again",
+    "title": "Word Siege",
+    "cardHow": "The whole class defends one castle. Every word fires a cannon.",
+    "howto": "Longer words hit harder. 6+ letters upgrade the tower. Lesson words strike every lane.",
+    "steps": {
+      "1": "Monsters march down three lanes",
+      "2": "Pick a lane and find words to fire",
+      "3": "Keep the castle standing together"
+    },
+    "laneTop": "Top",
+    "laneMiddle": "Middle",
+    "laneBottom": "Bottom",
+    "pickLane": "Defend a lane",
+    "progress": "{n}/{total} stopped",
+    "wonTitle": "Castle saved!",
+    "heldTitle": "Castle held!",
+    "overrunTitle": "The castle fell!",
+    "stopped": "{n} monsters stopped",
+    "hit": "Hit {n}",
+    "upgraded": "Tower up!",
+    "lessonStrike": "Lesson strike!"
+  },
   "classroomBoss": {
     "lessonHit": "LESSON HIT!",
     "chestUpgraded": "Boss defeated: your chest was upgraded!",

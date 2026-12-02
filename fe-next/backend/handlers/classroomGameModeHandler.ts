@@ -33,7 +33,8 @@ import { getClassroomGame } from '../modules/classroomGameManager.js';
 import { setClassroomGameMode } from '../modules/classroomGameSettings.js';
 import type { SwitchableClassroomMode } from '../modules/classroomGameSettings';
 import { CLASSROOM_GAME_MODES, VOCAB_QUIZ_VARIANTS, type ClassroomGameMode, type VocabQuizVariant } from '@/shared/types/vocabQuiz';
-import { CLASSROOM_BOSS_IDS, type ClassroomBossId } from '@/shared/types/classroomBoss';
+import { CLASSROOM_BOSS_IDS, type ClassroomTwistId } from '@/shared/types/classroomBoss';
+import { SIEGE_ID } from '@/shared/types/classroomSiege';
 import { resolveBossForTeacher } from '../services/classroomBoss/bossEntitlement.js';
 import { broadcastToRoom, getGameRoom } from '../utils/socketHelpers.js';
 import { getAuthUserId, refuseUnidentified } from './classroomSocketAuth.js';
@@ -48,7 +49,7 @@ const updateModeSchema = z.object({
   // rejected here (recurring pitfall class 3).
   gameMode: z.enum(CLASSROOM_GAME_MODES as unknown as [ClassroomGameMode, ...ClassroomGameMode[]]),
   vocabQuizVariant: z.enum(VOCAB_QUIZ_VARIANTS).optional(),
-  classroomBossId: z.enum(CLASSROOM_BOSS_IDS).optional(),
+  classroomBossId: z.enum([...CLASSROOM_BOSS_IDS, SIEGE_ID]).optional(),
 });
 
 /**
@@ -73,7 +74,7 @@ export function registerClassroomGameModeHandlers(io: Server, socket: Socket): v
       return;
     }
     // CLASSROOM_GAME_MODES (the zod enum above) is exactly the switchable set, so the narrower type is a fact, not a cast of convenience.
-    const payload = validation.data as { gameCode: string; gameMode: SwitchableClassroomMode; vocabQuizVariant?: VocabQuizVariant; classroomBossId?: ClassroomBossId };
+    const payload = validation.data as { gameCode: string; gameMode: SwitchableClassroomMode; vocabQuizVariant?: VocabQuizVariant; classroomBossId?: ClassroomTwistId };
     const boss = payload.gameMode === 'vocab-quiz' && payload.vocabQuizVariant === 'boss';
 
     const authUserId = getAuthUserId(socket);

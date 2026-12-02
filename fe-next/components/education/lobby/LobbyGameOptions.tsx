@@ -5,7 +5,7 @@ import { Crown, Timer } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { VocabularyWord } from '@/lib/supabase/education/types';
 import type { ClassroomGameMode, VocabQuizVariant } from '@/shared/types/vocabQuiz';
-import type { ClassroomBossId } from '@/shared/types/classroomBoss';
+import { isClassroomBossId, type ClassroomTwistId } from '@/shared/types/classroomBoss';
 import { LobbySetupDisclosure } from './LobbySetupDisclosure';
 import { LobbySetupPanel } from './LobbySetupPanel';
 import { LobbyPressureDials, type LobbyPressureDialsProps } from './LobbyPressureDials';
@@ -20,7 +20,7 @@ export interface LobbyGameOptionsProps {
   roundMinutes: number;
   gameMode: ClassroomGameMode;
   vocabQuizVariant?: VocabQuizVariant;
-  classroomBossId?: ClassroomBossId;
+  classroomBossId?: ClassroomTwistId;
   allPlayableWords: string[];
   lessonWords: VocabularyWord[];
   lessonLanguage?: string;
@@ -73,7 +73,7 @@ export function LobbyGameOptions({ opts, roundMinutes, gameMode, vocabQuizVarian
               vocabQuizSeconds={opts.vocabQuizSeconds}
               treasureChestsEnabled={opts.treasureChestsEnabled}
               treasureChestsAvailable={vocabQuizVariant !== 'boss'}
-              bossId={classroomBossId}
+              bossId={isClassroomBossId(classroomBossId) ? classroomBossId : undefined}
               onBossChange={opts.setBossId}
               onTimerChange={opts.setTimerMinutes}
               onBoardSizeChange={opts.setBoardSize}

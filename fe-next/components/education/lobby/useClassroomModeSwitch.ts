@@ -27,7 +27,7 @@ import type { Socket } from 'socket.io-client';
 import toast from 'react-hot-toast';
 import { useGameActions } from '@/hooks/gameState';
 import { VOCAB_QUIZ_MODE, type ClassroomGameMode, type VocabQuizVariant } from '@/shared/types/vocabQuiz';
-import { isClassroomBossId } from '@/shared/types/classroomBoss';
+import { isClassroomTwistId } from '@/shared/types/classroomBoss';
 import { catalogueIdOf, launchOf, readLocalBossId, writeLocalBossId, writeLocalQuizVariant, type ClassroomCatalogueId } from '@/lib/education/classroomCatalogueId';
 import { catalogueEntry } from '../ClassroomModeCatalogueData';
 import type { GameMode } from '@/shared/types/game';
@@ -107,7 +107,7 @@ export function useClassroomModeSwitch({
       const id = catalogueIdOf(mode, payload.vocabQuizVariant, payload.classroomBossId);
       writeLocalGameMode(mode);
       writeLocalQuizVariant(payload.vocabQuizVariant ?? null);
-      writeLocalBossId(isClassroomBossId(payload.classroomBossId) ? payload.classroomBossId : null);
+      writeLocalBossId(isClassroomTwistId(payload.classroomBossId) ? payload.classroomBossId : null);
       // `vocab-quiz` is deliberately NOT a member of the board `GameMode`
       // union (see shared/types/vocabQuiz): it has no grid, no submitted words
       // and no rarity scoring, so writing it into the board store would drag

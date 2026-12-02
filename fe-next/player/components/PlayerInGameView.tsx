@@ -37,6 +37,8 @@ import { ClassroomRoundDock } from '@/components/education/live/ClassroomRoundDo
 import { ClassroomStreakFlame } from '@/components/education/economy/ClassroomStreakFlame';
 import { useRivalPresent } from '@/components/education/live/rivalPresence';
 import { useBossActive } from '@/stores/classroomBossStore';
+import { PhoneSiegeStrip } from '@/components/education/siege/PhoneSiegeStrip';
+import { useSiegeActive } from '@/stores/classroomSiegeStore';
 import { getMpInGameContainerClass, getMpInGamePlaceholderClass } from '@/lib/multiplayer/inGameContainerClass';
 import { useDesktopShellEnabled } from '@/hooks/useDesktopShellEnabled';
 import { useIsVocabQuizRoom } from '@/components/education/vocabQuiz/useIsVocabQuizRoom';
@@ -212,6 +214,7 @@ const PlayerInGameView = memo<PlayerInGameViewProps>(({
   // Live Vocab Quiz rooms replace the board entirely.
   const isVocabQuizRoom = useIsVocabQuizRoom(socket);
   const bossActive = useBossActive();
+  const siegeActive = useSiegeActive();
 
   // Wait for server to confirm mode before rendering — prevents one-frame classic flash
   // caused by the host handler setting tableData (React state) and gameMode (Zustand)
@@ -457,7 +460,7 @@ const PlayerInGameView = memo<PlayerInGameViewProps>(({
             onExit={onExitRoom}
             canvas={gameCanvas}
             socket={socket}
-            bossStrip={bossActive ? <PhoneBossStrip /> : undefined}
+            bossStrip={bossActive ? <PhoneBossStrip /> : siegeActive ? <PhoneSiegeStrip socket={socket} me={username} /> : undefined}
             dock={<ClassroomRoundDock gameCode={gameCode} socket={socket} me={username} />}
             hudBadge={<ClassroomStreakFlame comboLevel={comboLevel} />}
             quietRank={duelOn}

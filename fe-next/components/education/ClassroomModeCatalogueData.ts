@@ -1,7 +1,7 @@
 // One table for the picker, its tests and the locale check; every entry launches an existing engine.
 
 import { teacherGameMode, type ModeAccent } from '@/lib/education/gameModes';
-import { BOSS_BATTLE_ID, launchOf, type CatalogueLaunch, type ClassroomCatalogueId } from '@/lib/education/classroomCatalogueId';
+import { BOSS_BATTLE_ID, WORD_SIEGE_ID, launchOf, type CatalogueLaunch, type ClassroomCatalogueId } from '@/lib/education/classroomCatalogueId';
 import type { PlayStyle } from '@/shared/utils/teamBattle';
 
 export const CATALOGUE_CATEGORIES = ['finish', 'together', 'board'] as const;
@@ -43,6 +43,8 @@ export interface CatalogueMode {
   nameKey: string;
   howKey: string;
   poster: string;
+  /** In test: offered to admins only, and left out of every public list and count. */
+  beta?: boolean;
   /** Full poster for the mode's picker card and Home tile; `poster` stays the transparent sticker. */
   cover: string;
   /** Transparent cube-mascot sticker for the lobby's mode cards and ready panel. */
@@ -50,7 +52,7 @@ export interface CatalogueMode {
   accent: ModeAccent;
 }
 
-type Row = Omit<CatalogueMode, 'suffix' | 'stepsKey' | 'poster' | 'cover' | 'sticker' | 'accent' | 'launch' | 'nameKey' | 'howKey'>;
+type Row = { beta?: boolean } & Omit<CatalogueMode, 'suffix' | 'stepsKey' | 'poster' | 'cover' | 'sticker' | 'accent' | 'launch' | 'nameKey' | 'howKey'>;
 
 // Classic and Vocab Quiz lead: classroom rooms that actually start a round and that students finish.
 // Wordcraft and Crossword are played one board per student but raced on one class leaderboard, so they are offered as "play together".
@@ -61,6 +63,7 @@ const ROWS: readonly Row[] = [
   { id: 'crossword', category: 'together', complexity: 'medium', style: 'together', teamsCapable: false, bestFor: ['meanings', 'spelling'], preview: 'crossword', delivery: 'phones' },
   { id: 'blast', category: 'board', complexity: 'simple', style: 'ffa', teamsCapable: true, bestFor: ['energy', 'warmup'], preview: 'blast', delivery: 'phones' },
   { id: BOSS_BATTLE_ID, category: 'board', complexity: 'simple', style: 'class', teamsCapable: false, bestFor: ['teamwork', 'review'], preview: 'boss', delivery: 'projector' },
+  { id: WORD_SIEGE_ID, beta: true, category: 'board', complexity: 'simple', style: 'class', teamsCapable: false, bestFor: ['teamwork', 'energy'], preview: 'boss', delivery: 'projector' },
   { id: 'word-hunt', category: 'board', complexity: 'medium', style: 'ffa', teamsCapable: true, bestFor: ['focus', 'spelling'], preview: 'hunt', delivery: 'phones' },
   { id: 'wheel-rush', category: 'board', complexity: 'simple', style: 'ffa', teamsCapable: true, bestFor: ['warmup', 'review'], preview: 'wheel', delivery: 'both' },
 ];
@@ -77,6 +80,9 @@ const MODES: readonly CatalogueMode[] = ROWS.flatMap((row): CatalogueMode[] => {
   const sticker = `/mascot/teacher/modes/stickers/${row.id}.webp`;
   if (row.id === BOSS_BATTLE_ID) {
     return [{ ...row, launch, suffix: 'bossBattle', stepsKey: 'eg2Modes.steps.bossBattle', nameKey: 'eg2Modes.boss.name', howKey: 'classroomBoss.cardHow', poster: BOSS_CARD_POSTER, cover, sticker, accent: 'pink' }];
+  }
+  if (row.id === WORD_SIEGE_ID) {
+    return [{ ...row, launch, suffix: 'wordSiege', stepsKey: 'wordSiege.steps', nameKey: 'wordSiege.title', howKey: 'wordSiege.cardHow', poster: `/mascot/teacher/modes/${row.id}.webp`, cover, sticker, accent: 'lime' }];
   }
   const base = teacherGameMode(launch.gameMode);
   if (!base) return [];
@@ -97,8 +103,10 @@ export function deliveryKey(delivery: ModeDelivery): string {
   return `eduShell.delivery.${delivery}`;
 }
 
-export function catalogueModes(): readonly CatalogueMode[] {
-  return MODES;
+const PUBLIC_MODES = MODES.filter((m) => !m.beta);
+
+export function catalogueModes(includeBeta = false): readonly CatalogueMode[] {
+  return includeBeta ? MODES : PUBLIC_MODES;
 }
 
 export function catalogueEntry(id: string | null | undefined): CatalogueMode | undefined {

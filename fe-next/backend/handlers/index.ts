@@ -24,6 +24,7 @@ import { registerScorecardHandlers } from './scorecardHandler.js';
 import { registerVocabularyHandlers } from './vocabularyHandler.js';
 import { registerClassroomGameHandlers } from './classroomGameHandler.js';
 import { registerClassroomPressureHandlers } from './classroomPressureHandler.js';
+import { registerClassroomSiegeHandlers } from './classroomSiegeHandler.js';
 import { registerAvatarHandlers } from './avatarHandler.js';
 import { registerWordHuntHandlers } from './wordHuntHandler.js';
 import { registerWheelRushHandlers } from './wheelRushHandler.js';
@@ -73,6 +74,7 @@ function registerAllHandlers(io: Server, socket: Socket): void {
   });
   registerClassroomGameHandlers(io, socket);
   registerClassroomPressureHandlers(io, socket);
+  registerClassroomSiegeHandlers(io, socket);
   registerAvatarHandlers(io, socket);
   registerWordHuntHandlers(io, socket);
   registerWheelRushHandlers(io, socket);

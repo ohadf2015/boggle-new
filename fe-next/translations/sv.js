@@ -977,6 +977,31 @@ const sv = {
   },
   // @eduPickers:end
   // @eduBoss:start
+  "wordSiege": {
+    "soloHow": "Välj ordet som passar betydelsen för att skjuta. Tre i rad fryser monstren.",
+    "start": "Starta",
+    "playAgain": "Spela igen",
+    "title": "Ordbelägring",
+    "cardHow": "Hela klassen försvarar ett slott. Varje ord avfyrar en kanon.",
+    "howto": "Långa ord slår hårdare. 6 bokstäver eller fler uppgraderar tornet. Lektionsord träffar alla banor.",
+    "steps": {
+      "1": "Monster marscherar längs tre banor",
+      "2": "Välj en bana och hitta ord för att skjuta",
+      "3": "Håll slottet stående tillsammans"
+    },
+    "laneTop": "Övre",
+    "laneMiddle": "Mitten",
+    "laneBottom": "Nedre",
+    "pickLane": "Försvara en bana",
+    "progress": "{n}/{total} stoppade",
+    "wonTitle": "Slottet räddat!",
+    "heldTitle": "Slottet höll!",
+    "overrunTitle": "Slottet föll!",
+    "stopped": "{n} monster stoppade",
+    "hit": "Träff {n}",
+    "upgraded": "Tornet uppgraderat!",
+    "lessonStrike": "Lektionsslag!"
+  },
   "classroomBoss": {
     "lessonHit": "LEKTIONSTRÄFF!",
     "chestUpgraded": "Bossen besegrad: din kista har uppgraderats!",
