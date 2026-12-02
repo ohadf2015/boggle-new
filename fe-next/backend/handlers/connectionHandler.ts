@@ -322,6 +322,14 @@ function handleHostDisconnect(io: Server, socket: Socket, game: Game, gameCode: 
  * Handle player disconnection
  */
 function handlePlayerDisconnect(io: Server, _socket: Socket, game: Game, gameCode: string, username: string, reason: string): void {
+  // The seat may already live on a newer socket (the phone re-joined); the old socket's late
+  // disconnect says nothing about the live one and must not mark the seat dropped.
+  const seatSocketId = game.users?.[username]?.socketId;
+  if (seatSocketId && seatSocketId !== _socket.id) {
+    logger.debug('SOCKET', `Ignoring stale disconnect of ${_socket.id} for ${username} in ${gameCode} (seat is on ${seatSocketId})`);
+    return;
+  }
+
   logger.info('SOCKET', `Player ${username} disconnected from game ${gameCode}`);
 
   // Roster changed mid-lobby — cancel any in-flight auto-start countdown so it
