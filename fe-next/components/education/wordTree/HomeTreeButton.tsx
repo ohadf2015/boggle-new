@@ -34,7 +34,7 @@ export function HomeTreeButton({ userId, questHref, className }: { userId: strin
       </button>
     );
   }
-  if (!tree) return null;
+  if (!tree) return <span aria-hidden="true" data-testid="academy-tree-pending" className={cn('block aspect-square', className)} />;
   const stage = t(`wordTree.stage.${tree.stage}`, tree.stage);
   const fromPoints = growth.ready ? growth.fromPoints : undefined;
 

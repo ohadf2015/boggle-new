@@ -428,9 +428,9 @@ function calculateBlitzXp(
 function calculateDailyQuestXp(sessionData: PracticeSessionXp['sessionData'], breakdown: Record<string, number>): number {
   const { cardsCorrect = 0, cardsReviewed = 0 } = sessionData;
   breakdown.questCorrect = cardsCorrect * EDUCATION_XP_CONFIG.DAILY_QUEST_CORRECT;
-  breakdown.questComplete = EDUCATION_XP_CONFIG.DAILY_QUEST_COMPLETE;
+  if (cardsReviewed > 0) breakdown.questComplete = EDUCATION_XP_CONFIG.DAILY_QUEST_COMPLETE;
   if (cardsReviewed > 0 && cardsCorrect >= cardsReviewed) breakdown.perfectSession = EDUCATION_XP_CONFIG.DAILY_QUEST_PERFECT;
-  const earned = breakdown.questCorrect + breakdown.questComplete + (breakdown.perfectSession ?? 0);
+  const earned = breakdown.questCorrect + (breakdown.questComplete ?? 0) + (breakdown.perfectSession ?? 0);
   return Math.min(earned, EDUCATION_XP_CONFIG.DAILY_QUEST_MAX_SESSION_XP);
 }
 

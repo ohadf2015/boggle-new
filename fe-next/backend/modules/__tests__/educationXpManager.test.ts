@@ -877,6 +877,10 @@ describe('educationXpManager', () => {
       expect(calculatePracticeXp(quest(0, 0)).breakdown.perfectSession).toBeUndefined();
     });
 
+    it('pays no completion bonus for a quest with no answers', () => {
+      expect(calculatePracticeXp(quest(0, 0)).breakdown.questComplete).toBeUndefined();
+    });
+
     it('caps the quest part so a long run cannot farm XP', () => {
       const r = calculatePracticeXp(quest(160, 160));
       expect(r.totalXp).toBe(20 + EDUCATION_XP_CONFIG.DAILY_QUEST_MAX_SESSION_XP);

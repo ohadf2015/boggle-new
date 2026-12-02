@@ -66,7 +66,7 @@ function QuestSession({
     return {
       xp,
       streak: streakRef.current,
-      after: fresh ? questAfterStrengths(plan, fresh.words) : null,
+      after: fresh && before ? questAfterStrengths(plan, fresh.words) : null,
       tree: fresh && before ? { userId, before, after: wordTree(fresh.words) } : null,
     };
   };

@@ -129,6 +129,7 @@ describe('/student/quest', () => {
       outcome = await last().onFinish([{ word: 'burrow', correct: true, kind: 'spell' }]);
     });
     expect(outcome?.tree).toBeNull();
+    expect(outcome?.after).toBeNull();
   });
 
   it('shows a friendly empty state when no lesson has words', async () => {

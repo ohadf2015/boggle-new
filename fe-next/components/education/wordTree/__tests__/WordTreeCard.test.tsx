@@ -136,10 +136,14 @@ describe('Word Garden from the home tree', () => {
     h.isError = false;
   });
 
-  it('shows nothing until the memory answers', () => {
+  it('holds its round slot until the memory answers, so the hub row does not grow on arrival', () => {
     h.data = undefined;
-    render(<HomeTreeButton userId="u1" questHref="/en/student/quest" />);
+    render(<HomeTreeButton userId="u1" questHref="/en/student/quest" className="w-12" />);
     expect(screen.queryByTestId('academy-tree')).toBeNull();
+    const slot = screen.getByTestId('academy-tree-pending');
+    expect(slot).toHaveAttribute('aria-hidden', 'true');
+    expect(slot.className).toMatch(/aspect-square/);
+    expect(slot.className).toMatch(/w-12/);
   });
 });
 
