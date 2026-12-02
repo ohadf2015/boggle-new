@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isModeCoached, rememberMode, stuckCoachKey } from '../stuckCoachMemory';
+import { hasFoundWordInMode, isModeCoached, rememberMode, stuckCoachKey } from '../stuckCoachMemory';
 
 function memStorage(seed: Record<string, string> = {}) {
   const data = new Map(Object.entries(seed));
@@ -15,14 +15,34 @@ describe('stuck coach memory', () => {
     expect(isModeCoached('blast', memStorage())).toBe(false);
   });
 
-  it('a shown coach or a found word in that mode suppresses it for good', () => {
-    const s = memStorage();
-    rememberMode('blast', 'shown', s);
-    expect(isModeCoached('blast', s)).toBe(true);
-
+  it('a found word in that mode suppresses the coach for good', () => {
     const t = memStorage();
     rememberMode('wheelRush', 'found', t);
     expect(isModeCoached('wheelRush', t)).toBe(true);
+    expect(hasFoundWordInMode('wheelRush', t)).toBe(true);
+  });
+
+  it('one showing is not enough: a player who has not scored there gets one more round of help', () => {
+    const s = memStorage();
+    rememberMode('blast', 'shown', s);
+    expect(isModeCoached('blast', s)).toBe(false);
+    expect(hasFoundWordInMode('blast', s)).toBe(false);
+  });
+
+  it('a second showing without a scored word ends the coaching for good', () => {
+    const s = memStorage();
+    rememberMode('blast', 'shown', s);
+    rememberMode('blast', 'shown', s);
+    expect(isModeCoached('blast', s)).toBe(true);
+    expect(hasFoundWordInMode('blast', s)).toBe(false);
+  });
+
+  it('never downgrades a second showing back to the first', () => {
+    const s = memStorage();
+    rememberMode('blast', 'shown', s);
+    rememberMode('blast', 'shown', s);
+    rememberMode('blast', 'shown', s);
+    expect(isModeCoached('blast', s)).toBe(true);
   });
 
   it('keeps each mode separate, so a classic veteran still gets help in a new mode', () => {

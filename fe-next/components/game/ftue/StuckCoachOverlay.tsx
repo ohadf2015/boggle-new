@@ -13,6 +13,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 import { MPStuckCoachCard } from '@/components/game/ftue/MPStuckCoachCard';
+import { DragHintDiagram } from '@/components/game/ftue/DragHintDiagram';
 import { MpTrayNudge } from '@/components/multiplayer/round/MpRoundTray';
 import type { StuckCoach } from '@/hooks/useStuckCoach';
 
@@ -94,7 +95,20 @@ export function StuckCoachOverlay({
   /** One band, or several to try in order. */
   anchor?: StuckCoachAnchor | readonly StuckCoachAnchor[];
 }) {
-  if (!coach.visible) return null;
+  if (!coach.visible) {
+    if (!coach.tapNudge) return null;
+    // Wordless, so it needs no translation: the diagram shows the swipe the board expects.
+    const demo = (
+      <div
+        data-testid="tap-swipe-nudge"
+        className="pointer-events-none rounded-neo border-neo-thick border-neo-black bg-neo-cream px-3 py-2 shadow-hard-lg"
+      >
+        <DragHintDiagram />
+      </div>
+    );
+    if (!anchor) return <MpTrayNudge>{demo}</MpTrayNudge>;
+    return <AnchoredSlot anchors={'selector' in anchor ? [anchor] : [...anchor]}>{demo}</AnchoredSlot>;
+  }
   const card = (
     <MPStuckCoachCard stage={coach.stage} mode={coach.mode} exampleWord={coach.exampleWord} onDismiss={coach.dismiss} />
   );

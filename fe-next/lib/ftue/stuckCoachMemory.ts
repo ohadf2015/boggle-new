@@ -1,7 +1,8 @@
 /**
- * Once-ever memory for the stuck-player coach, per mode. "Experienced" is known
- * from this device alone (a word found in that mode, or the coach already shown
- * there), because guest game counters skip Blast and the wheels.
+ * Memory for the stuck-player coach, per mode. "Experienced" is known from this
+ * device alone, because guest game counters skip Blast and the wheels. A scored
+ * word ends coaching for good. A showing alone does not: a player who saw the
+ * coach once and still has not scored gets one more round of help, then none.
  */
 
 export type StuckCoachMode =
@@ -15,6 +16,8 @@ export type StuckCoachMode =
   | 'adventure';
 
 export type StuckCoachMark = 'shown' | 'found';
+
+// Stored values: 'shown' = coached once, 'shown2' = coached twice, 'found' = scored.
 
 export interface StuckCoachStorage {
   getItem(key: string): string | null;
@@ -50,7 +53,9 @@ export function isModeCoached(
 ): boolean {
   if (!storage) return true;
   try {
-    if (storage.getItem(stuckCoachKey(mode))) return true;
+    const mark = storage.getItem(stuckCoachKey(mode));
+    // Only a bare 'shown' (coached once, never scored) still earns another round of help.
+    if (mark && mark !== 'shown') return true;
     return LEGACY_FLAGS[mode]?.(storage) ?? false;
   } catch {
     return true;
@@ -63,9 +68,23 @@ export function rememberMode(
   storage: StuckCoachStorage | null = defaultStorage(),
 ): void {
   try {
-    if (!storage || storage.getItem(stuckCoachKey(mode)) === 'found') return;
-    storage.setItem(stuckCoachKey(mode), mark);
+    if (!storage) return;
+    const current = storage.getItem(stuckCoachKey(mode));
+    if (current === 'found' || current === 'shown2') return;
+    storage.setItem(stuckCoachKey(mode), mark === 'shown' && current === 'shown' ? 'shown2' : mark);
   } catch {
     /* blocked storage reads as "coached" anyway */
+  }
+}
+
+/** The player has scored a word in this mode on this device, so no coach or nudge applies. */
+export function hasFoundWordInMode(
+  mode: StuckCoachMode,
+  storage: StuckCoachStorage | null = defaultStorage(),
+): boolean {
+  try {
+    return storage?.getItem(stuckCoachKey(mode)) === 'found';
+  } catch {
+    return false;
   }
 }
