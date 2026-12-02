@@ -61,3 +61,15 @@ describe('posthogBeforeSend — exception filtering still applies', () => {
     expect(posthogBeforeSend(null)).toBeNull();
   });
 });
+
+describe('posthogBeforeSend — person-only events without a person profile', () => {
+  it.each(['$identify', '$create_alias', '$merge_dangerously', '$groupidentify', '$set', '$set_once'])('drops %s when the profile is off', (event) => {
+    expect(posthogBeforeSend({ event, properties: { $process_person_profile: false } })).toBeNull();
+  });
+
+  it('keeps them when the visitor has a profile, and keeps ordinary events either way', () => {
+    expect(posthogBeforeSend({ event: '$identify', properties: { $process_person_profile: true } })?.event).toBe('$identify');
+    expect(posthogBeforeSend({ event: '$identify', properties: {} })?.event).toBe('$identify');
+    expect(posthogBeforeSend({ event: 'word_found', properties: { $process_person_profile: false } })?.event).toBe('word_found');
+  });
+});
