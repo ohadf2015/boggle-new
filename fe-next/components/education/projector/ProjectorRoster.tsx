@@ -171,7 +171,7 @@ export const ProjectorRoster = memo<ProjectorRosterProps>(function ProjectorRost
           id="projector-roster-list"
           data-testid="projector-roster-list"
           data-burst={arrivals.still.size > 0 ? 'true' : 'false'}
-          className={cn('grid min-h-0 flex-1 auto-rows-min content-start pe-1 pt-1', tier.grid, tier.scrolls ? 'overflow-y-auto' : 'overflow-visible')}
+          className={cn('grid min-h-0 flex-1 auto-rows-min content-start pe-1 pt-1', tier.grid, tier.scrolls ? 'overflow-y-auto' : 'overflow-visible', '@max-5xl:overflow-y-auto')}
         >
           {students.map((student, index) => {
             const status = removeStatusOf?.(student.username) ?? 'idle';
