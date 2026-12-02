@@ -46,6 +46,27 @@ interface PlayHeroProps {
 
 const EASE_POP = 'cubic-bezier(0.34,1.56,0.64,1)';
 
+const BOARD = ['L', 'E', 'X', 'I', 'C', 'L', 'A', 'S', 'H', 'W', 'O', 'R', 'D', 'P', 'L', 'Y'];
+const LIT = new Set([0, 1, 2, 3]);
+
+/** Desktop only: a real 4×4 game board behind the avatar, cream tiles on hard edges, the word LEXI lit. */
+function HeroBoard() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden items-center justify-center lg:flex">
+      <div className="grid w-[min(100%,420px)] rotate-[-4deg] grid-cols-4 gap-2.5 rounded-[28px] border-[3px] border-black bg-neo-navy-light p-3.5 shadow-hard-pink-xl">
+        {BOARD.map((ch, i) => (
+          <span
+            key={i}
+            className={`flex aspect-square items-center justify-center rounded-xl border-[3px] border-black font-neo-display text-3xl font-bold shadow-[0_4px_0_0_rgb(var(--neo-black))] ${LIT.has(i) ? 'bg-neo-lime text-black' : 'bg-neo-cream text-black/70'}`}
+          >
+            {ch}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function AvatarStage({ avatar, animate, loop, t, onAvatarSaved }: Pick<PlayHeroProps, 'avatar' | 'animate' | 't' | 'onAvatarSaved'> & { loop: boolean }) {
   // The avatar UI (Avatar.tsx → AvatarRenderer → avatar/parts, and the edit
   // button → AvatarBuilderModal) must stay OUT of the landing module graph —
@@ -154,10 +175,13 @@ export function PlayHero({ lang, t, animate, avatar, bubble, bubbleFlame = null,
       ref={heroRef}
       aria-labelledby="hp-play-title"
       data-testid="hp-hero"
-      className="holiday-hero-glow relative mx-auto flex w-full max-w-[480px] flex-col gap-6 px-4 pb-2 pt-6 lg:max-w-[560px] lg:pt-10"
+      className="holiday-hero-glow relative mx-auto flex w-full max-w-[480px] flex-col gap-6 px-4 pb-2 pt-6 lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-x-16 lg:gap-y-5 lg:px-8 lg:pt-14"
     >
-      <div data-hero-row className="flex flex-col items-center gap-3">
-        <div className="relative flex w-full justify-center pt-2">
+      {/* Phones: one column, avatar first. Desktop: the words and keys on the left, the avatar on a
+          board on the right, so the hero fills the screen instead of a phone strip in the middle. */}
+      <div data-hero-row className="flex flex-col items-center gap-3 lg:contents">
+        <div className="relative flex w-full justify-center pt-2 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:items-center lg:py-10">
+          <HeroBoard />
           <AvatarStage avatar={avatar} animate={animate} loop={loop} t={t} onAvatarSaved={onAvatarSaved} />
           <div
             ref={bubbleRef}
@@ -180,15 +204,15 @@ export function PlayHero({ lang, t, animate, avatar, bubble, bubbleFlame = null,
             </p>
           </div>
         </div>
-        <div className="text-center">
-          <h1 id="hp-play-title" className="text-balance font-neo-display text-[19px] font-bold leading-tight text-neo-cream lg:text-2xl">
+        <div className="text-center lg:col-start-1 lg:row-start-1 lg:text-start">
+          <h1 id="hp-play-title" className="text-balance font-neo-display text-[26px] font-bold leading-[1.08] tracking-[-0.01em] text-neo-cream lg:text-[56px] xl:text-[64px]">
             {t('homePlay.heroLine')}
           </h1>
-          <p className="mt-0.5 text-xs text-neo-white/60 lg:text-sm">{t('homePlay.intro')}</p>
+          <p className="mt-1.5 text-sm text-neo-white/75 lg:mt-4 lg:text-lg">{t('homePlay.intro')}</p>
         </div>
       </div>
 
-      <div data-hero-row>
+      <div data-hero-row className="lg:col-start-1">
         <div data-hero-breathe>
           <PressSurface asChild lip={6}>
             <Link
@@ -210,11 +234,11 @@ export function PlayHero({ lang, t, animate, avatar, bubble, bubbleFlame = null,
         </div>
       </div>
 
-      <div data-hero-row>
+      <div data-hero-row className="lg:col-start-1">
         <HeroQuickLinks lang={lang} t={t} animate={animate} streak={streak} streakLoading={streakLoading} atRisk={atRisk} playedToday={playedToday} />
       </div>
 
-      <div data-hero-row>
+      <div data-hero-row className="lg:col-start-1">
         <ModeRail lang={lang} t={t} animate={loop} />
       </div>
     </section>
