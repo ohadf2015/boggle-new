@@ -1,5 +1,6 @@
 'use client';
 
+import { limitCombiningMarks } from '@/shared/constants/namePattern';
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Check, Loader2, Users, X } from 'lucide-react';
 import Avatar from '@/components/Avatar';
@@ -198,8 +199,8 @@ export const ProjectorRoster = memo<ProjectorRosterProps>(function ProjectorRost
                 <span aria-hidden="true" className="inline-flex size-[1.5em] shrink-0 overflow-hidden rounded-neo border-[3px] border-neo-black bg-neo-cream">
                   <Avatar userId={student.username} customAvatar={student.avatar?.customAvatar ?? undefined} size="xl" disableEffects className="!h-full !w-full" />
                 </span>
-                <span dir="auto" title={student.username} className={cn('min-w-0 flex-1 leading-[1.05] [overflow-wrap:anywhere]', Array.from(student.username).length > 11 && 'text-[0.7em]')}>
-                  {student.username}
+                <span dir="auto" title={student.username} className={cn('min-w-0 flex-1 overflow-hidden leading-[1.05] [overflow-wrap:anywhere]', Array.from(student.username).length > 11 && 'text-[0.7em]')}>
+                  {limitCombiningMarks(student.username)}
                   {student.reconnecting && (
                     <span className="block font-neo-body text-[0.55em] font-bold normal-case leading-tight text-edu-ink/80">{t('common.playerReconnecting')}</span>
                   )}
