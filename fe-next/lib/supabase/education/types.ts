@@ -243,6 +243,12 @@ export type AchievementCategory = 'progress' | 'skill' | 'consistency' | 'explor
 export type AssignmentType = 'practice' | 'duel';
 export type AssignmentStatus = 'active' | 'overdue' | 'completed';
 
+/**
+ * Assignment as the teacher UI consumes it. The name is historical: rows come
+ * from `lesson_assignments` (the never-written `teacher_assignments` table was
+ * dropped in 20261203120000), which has no teacher_id, title, instructions or
+ * assignment_type columns — callers that need them default them to null.
+ */
 export interface TeacherAssignment {
   id: string;
   classroom_id: string;
