@@ -191,10 +191,12 @@ describe('DailyChallengeLanding — Hub Redesign', () => {
     expect(questCards.length).toBeGreaterThan(0);
   });
 
-  it('shows the title without a second streak counter (the streak card owns the number)', () => {
+  it('keeps the title for screen readers only, without a second streak counter (the map says what the page is)', () => {
     renderComponent();
     const header = screen.getByTestId('daily-hub-header');
     expect(header).toHaveTextContent(/today['\s]s puzzles/i);
+    expect(header.className).toContain('contents');
+    expect(screen.getByRole('heading', { level: 1 }).className).toContain('sr-only');
     expect(screen.queryByTestId('streak-counter')).not.toBeInTheDocument();
   });
 });

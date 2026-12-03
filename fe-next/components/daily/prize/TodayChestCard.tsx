@@ -7,7 +7,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { maxPrizeCoins, type DayPrizeClaimResponse, type DayPrizeKind } from '@/lib/daily/dayPrize';
 import { DayPrizeReveal } from './DayPrizeReveal';
-import { fetchOpenedToday, readOpenedPrize } from './dayPrizeStore';
+import { onOpenTodayChest } from './dayPrizeStore';
+import { useTodayChestOpened } from './useTodayChestOpened';
 import { getSecondsUntilNextDaily } from '@/utils/dailyChallenge/dateUtils';
 import { COSMETICS } from '@/lib/cosmetics';
 import { isChestCosmeticDrop, isChestPartDrop } from '@/lib/avatar/chestDrops';
@@ -31,10 +32,6 @@ export function todayChestKind(progress: TodayChestProgress): DayPrizeKind {
   return progress.wordTower && progress.connections ? 'perfect' : 'clear';
 }
 
-function openedToday(): DayPrizeClaimResponse | null {
-  return readOpenedPrize('perfect') ?? readOpenedPrize('clear');
-}
-
 /** "H:MM" until the next UTC day, when a new chest comes. */
 function untilNextChest(): string {
   const total = getSecondsUntilNextDaily();
@@ -54,25 +51,14 @@ function untilNextChest(): string {
 export function TodayChestCard({ progress, className }: TodayChestCardProps) {
   const { t } = useLanguage();
   const { user } = useAuth();
-  const [opened, setOpened] = useState<DayPrizeClaimResponse | null>(null);
+  // Shared with the map's chest stop: device first, then the server, again on every return to the page.
+  const opened: DayPrizeClaimResponse | null = useTodayChestOpened(Boolean(user));
   const [revealing, setRevealing] = useState(false);
   const [nextIn, setNextIn] = useState('');
+  const ready = Boolean(user) && !opened && progress.wordWheel && progress.wordHunt;
 
-  // Read after mount: the hub SSRs, and storage during render would mismatch hydration.
-  // Then ask the server, so a chest opened on another device (or before this
-  // device remembered it) never shows as waiting again.
-  useEffect(() => {
-    const local = openedToday();
-    setOpened(local);
-    if (local || !user) return undefined;
-    let cancelled = false;
-    void fetchOpenedToday().then((server) => {
-      if (!cancelled && server) setOpened(server);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+  // The map's chest stop opens the box here, so there is one place a chest is claimed.
+  useEffect(() => (ready ? onOpenTodayChest(() => setRevealing(true)) : undefined), [ready]);
 
   // The countdown to tomorrow's chest, once open.
   useEffect(() => {
@@ -84,7 +70,6 @@ export function TodayChestCard({ progress, className }: TodayChestCardProps) {
 
   const close = useCallback(() => {
     setRevealing(false);
-    setOpened(openedToday());
   }, []);
 
   if (!user) {
@@ -102,6 +87,9 @@ export function TodayChestCard({ progress, className }: TodayChestCardProps) {
   ].filter(Boolean) as string[];
   const locked = requiredLeft.length > 0;
 
+  // Kept on screen when the claim lands: the chest turns open underneath while the reveal plays.
+  const reveal = revealing ? <DayPrizeReveal kind={kind} source="hub" onClose={close} /> : null;
+
   if (opened) {
     const item = opened.part;
     const cosmetic = isChestCosmeticDrop(item) ? COSMETICS.find((c) => c.id === item.cosmeticId) : undefined;
@@ -111,6 +99,7 @@ export function TodayChestCard({ progress, className }: TodayChestCardProps) {
         ? t(`revealUnlock.parts.${item.partId}`, t(chestPartNameKey(item)))
         : null;
     return (
+      <>
       <div
         data-testid="today-chest-opened"
         data-tier={opened.tier}
@@ -137,6 +126,8 @@ export function TodayChestCard({ progress, className }: TodayChestCardProps) {
           </span>
         )}
       </div>
+      {reveal}
+      </>
     );
   }
 
@@ -210,7 +201,7 @@ export function TodayChestCard({ progress, className }: TodayChestCardProps) {
           {t('daily.dayPrize.open')}
         </span>
       </button>
-      {revealing && <DayPrizeReveal kind={kind} source="hub" onClose={close} />}
+      {reveal}
     </>
   );
 }

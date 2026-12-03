@@ -2568,7 +2568,7 @@ const es = {
     "event": {
       "play": "Jugar los retos de hoy",
       "playRisk": "Juega y salva tu racha",
-      "pull": "Desliza para jugar",
+      "pull": "Reto diario",
       "pullRisk": "Desliza y salva tu racha",
       "openAria": "Abrir el reto diario de hoy",
       "doneCta": "Abrir los puzles de hoy",

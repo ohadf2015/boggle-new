@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
-import { Check, Play, RotateCw, Timer, X } from 'lucide-react';
+import { Check, Lock, Play, RotateCw, Timer, X } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { pickEventTheme } from '@/components/home-preview/event/eventThemes';
@@ -44,14 +44,20 @@ export interface DailyWorldProps {
   streak: { loading: boolean; current: number; nextChest: { days: number; coins: number } | null };
   /** Required games done today. */
   progress: { done: number; total: number };
+  /** Today's chest at the end of the trail: shut, ready to open (tap opens it), or open with what it paid. */
+  chest?: { state: 'guest' | 'locked' | 'ready' | 'opened'; coins?: number; onOpen?: () => void };
 }
 
 /** Stop centres in % of the map: a climbing zigzag on a phone, a rolling coastline on a wide screen. The last one is the day prize. */
-const TALL: readonly (readonly [number, number])[] = [[26, 87], [72, 68], [28, 49], [72, 30], [34, 10]];
+const TALL: readonly (readonly [number, number])[] = [[26, 88], [72, 71], [28, 54], [72, 37], [38, 14]];
+/** With the day cleared the mascot stands on the prize, so the prize sits lower to keep it clear of the header pills. */
+const TALL_CLEARED: readonly (readonly [number, number])[] = [...TALL.slice(0, -1), [38, 22]];
 const WIDE: readonly (readonly [number, number])[] = [[9, 64], [29, 36], [50, 66], [71, 36], [91, 60]];
 const LAND_AT_MS = 720;
 const GIVE_UP_MS = 1500;
 const SPARKS = [[-34, -18], [36, -14], [-22, 14], [26, 16], [0, -30]];
+/** Sun glints on the sea, in % of the map, each on its own beat. */
+const GLINTS = [[12, 30, 0], [88, 18, 1.1], [56, 46, 2.2], [10, 72, 0.6], [90, 84, 1.7]];
 
 function trailPath(spots: readonly (readonly [number, number])[], upTo: number): string {
   return spots.slice(0, upTo).map(([x, y], i) => {
@@ -62,10 +68,10 @@ function trailPath(spots: readonly (readonly [number, number])[], upTo: number):
   }).join(' ');
 }
 
-function Trail({ spots, done, className }: { spots: readonly (readonly [number, number])[]; done: number; className: string }) {
+function Trail({ spots, done, className, march = '' }: { spots: readonly (readonly [number, number])[]; done: number; className: string; march?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}>
-      <path d={trailPath(spots, spots.length)} fill="none" className="stroke-neo-cream" strokeWidth={5} strokeDasharray="2 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <path d={trailPath(spots, spots.length)} fill="none" className={`stroke-neo-cream ${march}`} strokeWidth={5} strokeDasharray="2 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       {done > 1 ? <path d={trailPath(spots, done)} fill="none" className="stroke-neo-black" strokeWidth={7} strokeLinecap="round" vectorEffect="non-scaling-stroke" /> : null}
     </svg>
   );
@@ -82,7 +88,7 @@ function ResetIn() {
 }
 
 /** The daily hub's map: today's games as islands in play order, the mascot on the next one, the day prize at the end, and one button to play. */
-export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progress }: DailyWorldProps) {
+export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progress, chest }: DailyWorldProps) {
   const haptics = useHaptics();
   const { playSound } = useSoundEffects();
   const rtl = lang === 'he';
@@ -122,8 +128,9 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
   }, [note, ready, landed]);
 
   const art = note?.art ?? holiday?.art ?? pickEventTheme(day).art;
+  const tall = mascotAt === modes.length ? TALL_CLEARED : TALL;
   const spotStyle = (i: number): CSSProperties => {
-    const [x, y] = TALL[i];
+    const [x, y] = tall[i];
     const [lx, ly] = WIDE[i];
     return { '--x': `${rtl ? 100 - x : x}%`, '--y': `${y}%`, '--lx': `${rtl ? 100 - lx : lx}%`, '--ly': `${ly}%` } as CSSProperties;
   };
@@ -139,6 +146,26 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
       )) : null}
     </span>
   );
+  const chestState = ready ? chest?.state ?? 'locked' : 'locked';
+  const chestImg = (
+    <span className="relative mx-auto block w-[78%]">
+      {/* eslint-disable-next-line @next/next/no-img-element -- chest sprites the streak card already ships */}
+      <img
+        src={chestState === 'opened' ? '/mascot/streak-chest-open-nobg.webp' : '/mascot/streak-chest-closed-nobg.webp'}
+        alt=""
+        width={96}
+        height={96}
+        loading="lazy"
+        decoding="async"
+        className={`h-auto w-full ${chestState === 'locked' ? 'grayscale-[0.6]' : ''} ${animate && chestState === 'ready' ? styles.rattle : ''}`}
+      />
+      {chestState === 'locked' ? (
+        <span aria-hidden="true" className="absolute -bottom-1 -end-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-neo-black bg-neo-cream">
+          <Lock className="h-3.5 w-3.5" strokeWidth={3} />
+        </span>
+      ) : null}
+    </span>
+  );
   const LABEL = 'mx-auto -mt-2 block w-max max-w-[150%] rounded-lg bg-neo-black px-2 py-1 text-center font-neo-display text-xs font-bold leading-tight text-neo-cream lg:text-base';
 
   return (
@@ -147,7 +174,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
       data-testid="daily-world"
       data-state={ready ? 'ready' : 'pending'}
       data-arrival={landing ? 'landing' : 'none'}
-      className={`relative isolate flex h-[calc(100svh-212px)] max-h-[720px] min-h-[500px] w-full flex-col overflow-hidden rounded-[28px] border-[3px] border-neo-black bg-neo-cyan text-neo-black ${styles.skin} lg:h-[calc(100svh-190px)] lg:max-h-[900px] lg:min-h-[520px] lg:w-[min(calc(100vw-48px),1480px)]`}
+      className={`relative isolate flex h-[calc(100svh_-_env(safe-area-inset-top,0px)_-_var(--header-height-mobile)_-_var(--bottom-stack-height,64px)_-_24px)] max-h-[720px] min-h-[440px] w-full flex-col overflow-hidden rounded-[28px] border-[3px] border-neo-black bg-neo-cyan text-neo-black ${styles.skin} lg:h-[calc(100svh-190px)] lg:max-h-[900px] lg:min-h-[520px] lg:w-[min(calc(100vw-48px),1480px)]`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${styles.sea}`} />
       {animate ? (
@@ -156,6 +183,9 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
           <span aria-hidden="true" className={`pointer-events-none absolute left-0 top-[52%] -z-10 h-4 w-12 rounded-full bg-neo-cream/60 ${styles.cloud}`} style={{ animationDelay: '-13s' }} />
           {[[14, 58], [70, 22], [46, 40], [86, 80]].map(([x, y], i) => (
             <span key={i} aria-hidden="true" className={`pointer-events-none absolute -z-10 h-1 w-7 rounded-full bg-neo-cream/70 ${styles.wave}`} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * -1.4}s` }} />
+          ))}
+          {GLINTS.map(([x, y, d], i) => (
+            <span key={`g${i}`} data-testid="world-glint" aria-hidden="true" className={`pointer-events-none absolute -z-10 h-3.5 w-3.5 bg-neo-cream [clip-path:polygon(50%_0,62%_38%,100%_50%,62%_62%,50%_100%,38%_62%,0_50%,38%_38%)] ${styles.glint}`} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />
           ))}
         </>
       ) : null}
@@ -177,8 +207,8 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
       </div>
 
       <div data-testid="secondary-modes" className="relative mx-3 mt-6 min-h-0 flex-1 lg:mx-12 lg:mt-10">
-        <Trail spots={mirror(TALL)} done={walked} className="lg:hidden" />
-        <Trail spots={mirror(WIDE)} done={walked} className="hidden lg:block" />
+        <Trail spots={mirror(tall)} done={walked} className="lg:hidden" march={animate ? styles.march : ''} />
+        <Trail spots={mirror(WIDE)} done={walked} className="hidden lg:block" march={animate ? styles.march : ''} />
 
         {note && !landed ? (
           <span data-testid="world-cover" aria-hidden="true" className={`pointer-events-none absolute z-30 h-10 w-10 rounded-full ${note.bg} ${styles.spot} ${styles.cover} ${ready ? styles.shrink : ''}`} style={spotStyle(Math.max(0, mascotAt))} />
@@ -208,7 +238,9 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
                     void haptics.tap();
                     mode.onPlay();
                   }}
-                  className="group relative block w-full text-neo-black focus-visible:outline-hidden"
+                  data-drift={animate && !here ? '' : undefined}
+                  className={`group relative block w-full text-neo-black focus-visible:outline-hidden ${animate && !here ? styles.drift : ''}`}
+                  style={animate && !here ? { animationDelay: `${-i * 0.9}s` } : undefined}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- three small keyed sprites shared by every stop */}
                   <img src={`/daily/world/${island}.webp`} alt="" width={300} height={266} decoding="async" className={`h-auto w-full drop-shadow-[0_5px_0_rgba(0,0,0,0.85)] transition-transform group-hover:-translate-y-1 group-focus-visible:-translate-y-1 ${here && landing && ready ? styles.thunk : ''}`} />
@@ -237,12 +269,33 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
           );
         })}
 
-        <div data-testid="world-stop" data-stop="prize" data-state={ready ? (mascotAt === modes.length ? 'here' : 'ahead') : 'pending'} className={`absolute z-10 w-[92px] -translate-x-1/2 -translate-y-1/2 lg:w-[150px] ${styles.spot}`} style={spotStyle(modes.length)}>
+        <div data-testid="world-stop" data-stop="prize" data-state={ready ? (mascotAt === modes.length ? 'here' : 'ahead') : 'pending'} data-chest={chestState} className={`absolute z-10 w-[92px] -translate-x-1/2 -translate-y-1/2 lg:w-[150px] ${styles.spot}`} style={spotStyle(modes.length)}>
           <div className={`relative ${animate ? styles.rise : ''}`} style={animate ? { animationDelay: `${modes.length * 70}ms` } : undefined}>
             {mascotAt === modes.length ? mascot : null}
-            {/* eslint-disable-next-line @next/next/no-img-element -- chest sprite the streak card already ships */}
-            <img src="/mascot/streak-chest-closed-nobg.webp" alt="" width={96} height={96} loading="lazy" decoding="async" className={`mx-auto h-auto w-[78%] ${animate ? styles.rattle : ''}`} />
-            <span className={LABEL}>{t('daily.todayChest.title')}</span>
+            {chestState === 'ready' && animate ? <span aria-hidden="true" className={`absolute inset-x-[4%] top-[-6%] aspect-square rounded-full border-4 border-neo-yellow ${styles.ping}`} /> : null}
+            {chestState === 'ready' ? (
+              <button
+                type="button"
+                data-testid="world-chest-open"
+                onClick={() => {
+                  void haptics.tap();
+                  chest?.onOpen?.();
+                }}
+                className="group relative block w-full focus-visible:outline-hidden"
+              >
+                {chestImg}
+                <span className={`${LABEL.replace('bg-neo-black', 'bg-neo-yellow').replace('text-neo-cream', 'text-neo-black')} relative ring-neo-black/50 group-focus-visible:ring-4`}>{t('daily.dayPrize.open')}</span>
+              </button>
+            ) : (
+              <>
+                {chestImg}
+                <span className={LABEL}>
+                  {chestState === 'opened' && chest?.coins !== undefined ? (
+                    <span className="text-neo-lime">{t('daily.dayPrize.coins', { coins: chest.coins })}</span>
+                  ) : t('daily.todayChest.title')}
+                </span>
+              </>
+            )}
           </div>
         </div>
         {holiday ? (() => {
@@ -280,15 +333,17 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
               void haptics.tap();
               primary.onPlay();
             }}
-            className={`flex h-[68px] w-full items-center gap-3 rounded-[22px] border-[3px] border-neo-black bg-neo-lime pe-4 ps-2 text-start font-neo-display text-xl font-bold uppercase leading-tight text-neo-black shadow-[0_5px_0_0] shadow-neo-black transition-transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-none focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-black/50 disabled:opacity-70 lg:h-20 lg:text-2xl ${animate ? styles.dock : ''}`}
+            className={`relative flex h-[68px] w-full items-center gap-3 overflow-hidden rounded-[22px] border-[3px] border-neo-black bg-neo-lime pe-4 ps-2 text-start font-neo-display text-xl font-bold uppercase leading-tight text-neo-black shadow-[0_5px_0_0] shadow-neo-black transition-transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-none focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-black/50 disabled:opacity-70 lg:h-20 lg:text-2xl ${animate ? styles.dock : ''}`}
           >
+            {animate ? <span aria-hidden="true" data-testid="world-dock-sweep" className={styles.sweep} /> : null}
             {/* eslint-disable-next-line @next/next/no-img-element -- the mode's own 96px art */}
             <img src={primary.art} alt="" width={96} height={96} decoding="async" className="h-[50px] w-[50px] shrink-0 rounded-2xl border-2 border-neo-black bg-neo-navy object-cover" />
             <span className="line-clamp-2 min-w-0 flex-1">{t(primary.state === 'lost' ? 'daily.world.retry' : 'daily.world.play', { mode: primary.title })}</span>
             {primary.state === 'lost' ? <RotateCw className="h-6 w-6 shrink-0" strokeWidth={3} aria-hidden="true" /> : <Play className="h-6 w-6 shrink-0 fill-neo-black rtl:-scale-x-100" strokeWidth={3} aria-hidden="true" />}
           </button>
         ) : (
-          <p className={`flex h-[68px] items-center justify-center gap-2 rounded-[22px] border-[3px] border-neo-black bg-neo-cream font-neo-display text-xl font-bold uppercase ${animate ? styles.dock : ''}`}>
+          <p className={`relative flex h-[68px] items-center justify-center gap-2 overflow-hidden rounded-[22px] border-[3px] border-neo-black bg-neo-cream font-neo-display text-xl font-bold uppercase ${animate ? styles.dock : ''}`}>
+            {animate ? <span aria-hidden="true" className={styles.sweep} /> : null}
             <Check className="h-6 w-6" strokeWidth={4} aria-hidden="true" />
             {t('daily.world.allClear')}
           </p>

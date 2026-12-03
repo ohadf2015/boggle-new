@@ -2568,7 +2568,7 @@ const en = {
     "event": {
       "play": "Play today's puzzles",
       "playRisk": "Play to save your streak",
-      "pull": "Slide to play",
+      "pull": "Daily challenge",
       "pullRisk": "Slide to save your streak",
       "openAria": "Open today's daily challenge",
       "doneCta": "Open today's puzzles",
