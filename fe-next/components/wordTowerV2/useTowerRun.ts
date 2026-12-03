@@ -37,7 +37,7 @@ import { MAGNET_VX_MUL, landingModsFor } from './rush/rushHelpers';
 import type { RushApi } from './rush/useRush';
 import { useRushBridge } from './rush/useRushBridge';
 import { useRunBanners } from './useRunBanners';
-import { type Hanging, LANDING_SOUND, type PendingLanding, REWARD_SOUND, dampSway, recordLanding, readBest, seedDemoTower, seededPeakM, standing, supportTop, writeBest } from './runHelpers';
+import { type Hanging, LANDING_SOUND, type PendingLanding, REWARD_SOUND, dampSway, recordLanding, readBest, restoreSavedTower, seedDemoTower, seededPeakM, standing, supportTop, writeBest } from './runHelpers';
 
 /** Word Tower v2 run loop: judges the SETTLED sim; a crash that leaves floors standing clears the rubble and the run goes on. */
 const POLL_MS = 100;
@@ -484,10 +484,10 @@ export function useTowerRun(opts?: { seed?: number; scriptedSwing?: boolean; rus
     adoptSeededTower();
   }, [adoptSeededTower]);
 
-  /** Rebuild the persisted daily tower (short settle per floor); a second call on a built world is a no-op. */
+  /** Rebuild a saved tower in one pass (base welded, top live); a second call on a built world is a no-op. */
   const restoreTower = useCallback((words: string[]): number => {
     if (dropCountRef.current > 0 || words.length === 0) return 0;
-    dropCountRef.current = seedDemoTower(worldRef.current, labelsRef.current, words, 250);
+    dropCountRef.current = restoreSavedTower(worldRef.current, labelsRef.current, words);
     adoptSeededTower();
     return dropCountRef.current;
   }, [adoptSeededTower]);

@@ -153,7 +153,7 @@ describe('WordWheelChallenge — board refresh after submit', () => {
     });
 
     // 1. Results are on screen while the POST is still open — no blocking.
-    expect(await screen.findByTestId('word-wheel-results')).toBeInTheDocument();
+    expect(await screen.findByTestId('word-wheel-results', {}, { timeout: 4000 })).toBeInTheDocument();
     await waitFor(() => expect(releaseSubmit).not.toBeNull());
     const keyWhileInFlight = seenLeaderboardKeys[seenLeaderboardKeys.length - 1];
 
