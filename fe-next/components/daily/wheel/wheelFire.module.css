@@ -1,0 +1,137 @@
+/* Today's fire letter. Everything here moves with transform and opacity only. */
+
+.aura {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transition: transform 220ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.aura[data-lit='true'] { transform: scale(1.14); }
+
+.flames {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.outer,
+.inner {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.outer { animation: fireFlicker 900ms ease-in-out infinite alternate; }
+.inner { animation: fireFlickerInner 620ms ease-in-out infinite alternate; }
+
+.aura[data-lit='true'] .outer { animation-duration: 420ms; }
+.aura[data-lit='true'] .inner { animation-duration: 300ms; }
+
+.ember {
+  --e: 0;
+  position: absolute;
+  bottom: 52%;
+  left: calc(22% + var(--e) * 14%);
+  width: 7%;
+  height: 7%;
+  border: 1.5px solid #0b0b1a;
+  border-radius: 2px;
+  background: var(--neo-yellow);
+  opacity: 0;
+  animation: emberRise 1700ms ease-out infinite;
+  animation-delay: calc(var(--e) * 330ms);
+}
+
+.ember:nth-child(odd) { background: var(--neo-orange); animation-duration: 2100ms; }
+
+.ring {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 220ms cubic-bezier(0.3, 1.5, 0.5, 1), opacity 220ms;
+  opacity: 0.85;
+}
+
+.ring[data-lit='true'] { transform: scale(1.1); opacity: 1; }
+
+.ringSvg {
+  width: 100%;
+  height: 100%;
+  animation: ringTurn 7s linear infinite;
+}
+
+.ring[data-lit='true'] .ringSvg { animation-duration: 2.4s; }
+
+.burst {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.spark {
+  --a: 0deg;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16%;
+  height: 26%;
+  margin: -13% 0 0 -8%;
+  border: 1.5px solid #0b0b1a;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(180deg, var(--neo-yellow) 0%, var(--neo-orange) 100%);
+  opacity: 0;
+  animation: sparkOut 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.flash {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  border: 0.9cqw solid var(--neo-orange);
+  opacity: 0;
+  animation: flashRing 520ms ease-out both;
+}
+
+.aura[data-still] *,
+.ring[data-still] * { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aura *, .ring *, .burst * { animation: none !important; }
+  .aura, .ring { transition: none; }
+}
+
+@keyframes fireFlicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  35% { transform: scale(1.03, 1.08) skewX(-3deg); }
+  70% { transform: scale(0.98, 0.95) skewX(2deg); }
+  100% { transform: scale(1.02, 1.1) skewX(-1deg); }
+}
+
+@keyframes fireFlickerInner {
+  0% { transform: scale(1, 0.94) skewX(2deg); }
+  50% { transform: scale(1.04, 1.1) skewX(-4deg); }
+  100% { transform: scale(0.97, 1.02) skewX(3deg); }
+}
+
+@keyframes emberRise {
+  0% { opacity: 0; transform: translate(0, 0) scale(1) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc((var(--e) - 2) * 18%), -520%) scale(0.4) rotate(140deg); }
+}
+
+@keyframes ringTurn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sparkOut {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(0.6); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-330%) scale(0.2); }
+}
+
+@keyframes flashRing {
+  0% { opacity: 1; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.7); }
+}
