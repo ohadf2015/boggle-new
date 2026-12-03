@@ -11,9 +11,9 @@ const bundles = { en: en.en, es: es.es, he: he.he, ja: ja.ja, ru: ru.ru, sv: sv.
 
 const required = {
   climb: ['showBoard', 'hideBoard', 'moreBoards'],
-  rank: ['title', 'open', 'toNext', 'top', 'reached', ...WHEEL_RANKS],
+  rank: ['title', 'toNext', 'top', 'reached', ...WHEEL_RANKS],
   praise: ['nice', 'great', 'superb', 'brilliant', 'fullWheel'],
-  strip: ['empty', 'label', 'all', 'close', 'longest'],
+  strip: ['empty', 'label', 'all', 'longest'],
 };
 
 const sharedKeys = [
