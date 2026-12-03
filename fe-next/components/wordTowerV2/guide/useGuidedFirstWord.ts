@@ -35,7 +35,7 @@ export interface Guide {
 /** Wheel slots spelling the shortest real word, tried in a fixed order so every player gets the same one. */
 export function findGuidePath(wheel: string[], dict: Set<string> | null, common: readonly string[] = []): number[] | null {
   // An everyday word teaches; the first valid letter order tends to be an obscure one.
-  const everyday = common.find((w) => w.length <= 5 && isAcceptedWord(w, wheel, dict));
+  const everyday = common.find((w) => w.length <= 6 && isAcceptedWord(w, wheel, dict));
   if (everyday) {
     const taken = new Set<number>();
     return [...everyday].map((letter) => {
