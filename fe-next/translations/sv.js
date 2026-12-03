@@ -2610,6 +2610,7 @@ const sv = {
     "intro": "LexiClash är ett gratis ordspel i webbläsaren, på sex språk.",
     "pickMode": "Eller välj ett sololäge",
     "newLook": "Ny design! Alla spel finns nedanför",
+    "towerDailyTitle": "Dagens ordtorn",
     "weeklyTitle": "Veckans bräde",
     "weeklyLine": "Veckans twist på brädet",
     "gamesLine": "För när du vill ha något lugnare, eller betydligt konstigare.",

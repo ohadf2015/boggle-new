@@ -2610,6 +2610,7 @@ const es = {
     "intro": "LexiClash es un juego de palabras gratis en el navegador, en seis idiomas.",
     "pickMode": "O elige un modo en solitario",
     "newLook": "¡Nuevo diseño! Todos los juegos abajo",
+    "towerDailyTitle": "Torre de palabras del día",
     "weeklyTitle": "Tablero semanal",
     "weeklyLine": "El giro de esta semana",
     "gamesLine": "Para cuando te apetezca algo más tranquilo, o bastante más raro.",

@@ -75,7 +75,7 @@ const GAMES: Game[] = [
 /** Linked from the old home; they live under More now. */
 const EXTRAS: Game[] = [
   { id: 'weekly', href: 'quick-play?weekly=1', titleKey: 'homePlay.weeklyTitle', lineKey: 'homePlay.weeklyLine', bg: 'bg-neo-yellow', tilt: 'rotate-1', art: { tower: ['A', 'B', 'C', 'D', 'E'] } },
-  { id: 'tower-daily', href: 'word-tower/daily', titleKey: 'wordTower.daily.questTitle', lineKey: 'wordTower.daily.questDesc', bg: 'bg-neo-cream', tilt: '-rotate-1', art: { tower: ['S', 'T', 'A', 'C', 'K'] } },
+  { id: 'tower-daily', href: 'word-tower/daily', titleKey: 'homePlay.towerDailyTitle', lineKey: 'wordTower.daily.questDesc', bg: 'bg-neo-cream', tilt: '-rotate-1', art: { tower: ['S', 'T', 'A', 'C', 'K'] } },
 ];
 
 /** Admin and beta preview: the old home showed it only to them, so the new shelf does the same. */

@@ -2610,6 +2610,7 @@ const ja = {
     "intro": "LexiClashはブラウザで遊べる無料の単語ゲーム。6言語対応。",
     "pickMode": "またはソロモードを選ぶ",
     "newLook": "新デザイン！全ゲームは下に",
+    "towerDailyTitle": "デイリーワードタワー",
     "weeklyTitle": "今週のボード",
     "weeklyLine": "今週限定のひねりが加わる",
     "gamesLine": "もっとのんびり遊びたいときや、ちょっと変わった遊びがしたいときに。",
