@@ -157,8 +157,13 @@ describe('V2TopBar', () => {
     expect(document.querySelector('[data-wt2-daily-target]')).toBeTruthy();
   });
 
-  it.each([false, true])('shows the next sky and the floors left to it (daily=%s)', (daily) => {
-    const { container } = render(bar({ daily }));
+  it('keeps the daily to its own target: no second goal', () => {
+    const { container } = render(bar({ daily: true }));
+    expect(container.querySelector('[data-wt2-next-sky]')).toBeNull();
+  });
+
+  it('shows the next sky and the floors left to it on the free tower', () => {
+    const { container } = render(bar());
     const sky = container.querySelector('[data-wt2-next-sky]');
     expect(sky?.textContent).toContain('wordTowerV2.biome.clouds');
     expect(sky?.textContent).toContain('3');

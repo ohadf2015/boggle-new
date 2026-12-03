@@ -215,7 +215,7 @@ export const V2TopBar = memo(function V2TopBar({
             <ComboMeter combo={run.combo} reducedMotion={reducedMotion} />
           </div>
           {/* Its own line: the contained row above is only as wide as the height chip and crushed a third chip to a sliver. */}
-          <NextSkyMeter t={t} floors={floors} />
+          {!daily ? <NextSkyMeter t={t} floors={floors} /> : null}
         </div>
 
         {/* ONE coin number: the bank plus what this run has banked into it.
