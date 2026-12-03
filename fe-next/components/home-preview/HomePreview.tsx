@@ -11,6 +11,7 @@ import { getOrCreateStoredCustomAvatar } from '@/utils/profileStorage';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { EventHero } from './EventHero';
+import { NewLookNote } from './NewLookNote';
 import { ModeRail } from './ModeRail';
 import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import { StreakSavedToast } from '@/components/streak/StreakSavedToast';
@@ -76,9 +77,10 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         avatar={avatar}
         name={ready && user ? name ?? null : null}
         onPlay={onPlay}
+        notice={mounted && !streakLoading ? <NewLookNote t={tt} streak={streak} /> : null}
       />
 
-      <div className="mx-auto flex w-full max-w-[480px] flex-col gap-5 px-4 pt-8 text-center lg:max-w-[560px] lg:pt-12">
+      <div id="hp-all-games" className="mx-auto flex w-full max-w-[480px] scroll-mt-20 flex-col gap-5 px-4 pt-8 text-center lg:max-w-[560px] lg:pt-12">
         <div>
           <h1 id="hp-play-title" className="text-balance font-neo-display text-[19px] font-bold leading-tight text-neo-cream lg:text-2xl">
             {tt('homePlay.dailyHeroLine')}

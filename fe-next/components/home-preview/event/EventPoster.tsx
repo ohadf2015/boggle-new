@@ -39,6 +39,8 @@ export interface EventPosterProps {
   peek: ReactNode;
   /** A first-time player's quick play opens the coached first round instead. */
   onPlay?: () => void;
+  /** A one-line heads-up under the date tag. */
+  notice?: ReactNode;
 }
 
 const PILL = 'flex h-[52px] min-w-0 items-center gap-2 rounded-2xl border-[3px] border-black bg-black pe-3 ps-1.5 font-neo-display text-base font-bold leading-tight text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40 xl:h-14 xl:text-lg';
@@ -85,7 +87,7 @@ function HolidayTag({ look, animate }: { look: HolidayLook; animate: boolean }) 
   );
 }
 
-export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay }: EventPosterProps) {
+export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, notice }: EventPosterProps) {
   const router = useRouter();
   const haptics = useHaptics();
   const { playSound } = useSoundEffects();
@@ -177,6 +179,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
             {streakKnown ? <EventStreak days={streak} atRisk={atRisk} animate={animate} label={streakLabel} /> : null}
           </p>
           {holiday ? <HolidayTag look={holiday} animate={animate} /> : null}
+          {notice}
         </div>
         {chip}
       </div>
