@@ -17,6 +17,7 @@ import { GuestNameEditor } from './results/GuestNameEditor';
 import { useExperiment } from '@/hooks/useExperiment';
 import { getPastWordHuntPerformance, setPendingDailyResult } from '@/utils/dailyChallenge';
 import { DailyScoreboard, type ScoreboardFold } from './results/DailyScoreboard';
+import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import { DailyRivalsBlock } from './results/DailyRivalsBlock';
 import { DailyResultsHook } from './results/DailyResultsHook';
 import { AttemptHistory } from './results/AttemptHistory';
@@ -313,7 +314,7 @@ export const WordHuntResultsContent: React.FC<WordHuntResultsContentProps> = ({
     <DailyScoreboard
       testId="word-hunt-scoreboard"
       hero={hero}
-      rivals={<DailyRivalsBlock justFinished="word-hunt" />}
+      rivals={puzzleDate === getDailyChallengeDate() ? <DailyRivalsBlock justFinished="word-hunt" /> : undefined}
       primary={primary}
       hook={
         // Signup lives in the shared social block: keep this result for it to carry over (as the old signup modal did).

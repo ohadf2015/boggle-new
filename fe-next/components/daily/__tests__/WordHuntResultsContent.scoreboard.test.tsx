@@ -31,6 +31,8 @@ vi.mock('../results', async (orig) => ({
 }));
 const pending = vi.hoisted(() => vi.fn());
 vi.mock('@/utils/dailyChallenge', async (orig) => ({ ...(await orig<object>()), getPastWordHuntPerformance: () => null, setPendingDailyResult: pending }));
+const today = vi.hoisted(() => ({ value: '2026-03-14' }));
+vi.mock('@/utils/dailyChallenge/dateUtils', async (orig) => ({ ...(await orig<object>()), getDailyChallengeDate: () => today.value }));
 vi.mock('@/utils/platform', async (orig) => ({ ...(await orig<object>()), isNative: () => false }));
 
 import { WordHuntResultsContent, type WordHuntResultsContentProps } from '../WordHuntResultsContent';
@@ -73,6 +75,13 @@ describe('WordHuntResultsContent scoreboard', () => {
     expect(document.querySelectorAll('[data-results-primary]')).toHaveLength(1);
     expect(screen.queryByTestId('result-display')).not.toBeInTheDocument();
     expect(screen.queryByTestId('stats-section')).not.toBeInTheDocument();
+  });
+
+  it('Given an archive catch-up play, Then no rivals card waits on today\'s board', () => {
+    today.value = '2026-03-20';
+    render(<WordHuntResultsContent {...props()} />);
+    expect(groups()).toEqual(['hero', 'primary', 'hook', 'board']);
+    today.value = '2026-03-14';
   });
 
   it('Given a guest, Then the same structure renders (one tree, no extra signup line)', () => {

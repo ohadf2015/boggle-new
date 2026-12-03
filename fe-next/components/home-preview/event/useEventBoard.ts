@@ -32,7 +32,7 @@ export function useEventBoard(day: string | null): EventBoardState {
     void (async () => {
       try {
         const fp = await getGuestFingerprint().catch(() => '');
-        const res = await getWithAuth(`/api/daily/leaderboard?date=${day}&lang=all&rivals=1&limit=${FETCH_LIMIT}${fp ? `&fp=${encodeURIComponent(fp)}` : ''}`, { cache: 'no-store' });
+        const res = await getWithAuth(`/api/daily/leaderboard?date=${day}&lang=all&rivals=1&cached=1&limit=${FETCH_LIMIT}${fp ? `&fp=${encodeURIComponent(fp)}` : ''}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`board ${res.status}`);
         const body = (await res.json()) as { data?: MergedLeaderboardEntry[]; total?: number; rivals?: { passedBy?: { name: string }[] } };
         if (!Array.isArray(body.data)) throw new Error('board shape');

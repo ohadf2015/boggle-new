@@ -13,7 +13,6 @@ export class DailyWordHuntPage {
   readonly streakCounter: Locator;
   readonly leaderboardTeaser: Locator;
   readonly dailyMissionsHeader: Locator;
-  readonly dateCard: Locator;
   readonly countdownTimer: Locator;
   readonly xpProgressBar: Locator;
   readonly questCards: Locator;
@@ -31,11 +30,10 @@ export class DailyWordHuntPage {
   constructor(page: Page) {
     this.page = page;
 
-    this.wordHuntHero = page.getByTestId('quest-card-word-hunt');
+    this.wordHuntHero = page.locator('[data-testid="quest-card-word-hunt"], [data-mode="word-hunt"]').first();
     this.streakCounter = page.getByTestId('streak-counter');
     this.leaderboardTeaser = page.getByTestId('leaderboard-teaser');
     this.dailyMissionsHeader = page.getByTestId('daily-missions-header');
-    this.dateCard = page.getByTestId('date-card');
     this.countdownTimer = page.getByTestId('countdown-timer');
     this.xpProgressBar = page.getByTestId('xp-progress-bar');
     this.questCards = page.locator('[data-testid^="quest-card-"]:not([data-testid^="quest-card-accent"]):not([data-testid^="quest-card-image"])');
@@ -76,11 +74,6 @@ export class DailyWordHuntPage {
 
   async expectStreak(value: number) {
     await expect(this.streakCounter).toContainText(String(value));
-  }
-
-  /** Dailies reset at midnight UTC, so the date card shows the UTC day. */
-  async expectTodaysDate() {
-    await expect(this.dateCard).toContainText(String(new Date().getUTCDate()));
   }
 
   getClueBox(index: number) {

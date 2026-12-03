@@ -38,7 +38,8 @@ export async function GET(request: NextRequest) {
     const you = userId ? `u:${userId}` : fp ? `g:${fp}` : null;
 
     const [ranked, friendIds] = await Promise.all([
-      loadRankedDailyBoard(admin, date, lang, you),
+      // `cached` (the home peek) never forces a rebuild for a caller who is not on the board yet.
+      loadRankedDailyBoard(admin, date, lang, url.searchParams.get('cached') === '1' ? null : you),
       userId && url.searchParams.get('friends') === '1' ? friendIdentities(admin, userId) : undefined,
     ]);
 

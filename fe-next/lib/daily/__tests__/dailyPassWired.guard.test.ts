@@ -32,3 +32,11 @@ describe('every daily results screen shows the rivals block', () => {
     });
   }
 });
+
+describe('the home board peek never forces a rebuild', () => {
+  const src = (f: string) => readFileSync(join(process.cwd(), f), 'utf8');
+  it('home asks for the cached board and the route honours it', () => {
+    expect(src('components/home-preview/event/useEventBoard.ts')).toContain('cached=1');
+    expect(src('app/api/daily/leaderboard/route.ts')).toContain("get('cached') === '1' ? null : you");
+  });
+});

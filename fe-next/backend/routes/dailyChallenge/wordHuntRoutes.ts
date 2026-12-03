@@ -362,7 +362,8 @@ router.post('/submit', async (req: WordHuntSubmitRequest, res: Response): Promis
     }
 
     const isRetry = !!existing;
-    if (!isCatchupRow) scheduleDailyPassCheck(supabase, { date: puzzleDate, identity: playerId ? `u:${playerId}` : `g:${guestFingerprint}`, mode: 'word-hunt' });
+    const raisedScore = !existing || Number(data?.efficiency_score) > Number(existing.efficiency_score ?? 0);
+    if (!isCatchupRow && raisedScore) scheduleDailyPassCheck(supabase, { date: puzzleDate, identity: playerId ? `u:${playerId}` : `g:${guestFingerprint}`, mode: 'word-hunt' });
     logger.info('API', `[WordHunt Submit] SUCCESS: id=${(data as { id?: string })?.id}, playerType=${playerId ? 'authenticated' : 'guest'}, displayName=${displayName}, solved=${solved}, isRetry=${isRetry}, isPaidRetry=${isPaidRetry}, penalty=${penaltyApplied}`);
 
     // mode 'word-hunt' satisfies the word-hunt discovery quest; the longest
