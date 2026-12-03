@@ -25,6 +25,24 @@
 .cloud { animation: cloud 26s linear infinite; }
 .stamp { animation: stamp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .spark { animation: spark 0.7s ease-out 0.72s both; }
+/* Every island floats on its own beat; the delay is set per stop so they never move as one. */
+.drift { animation: drift 3.8s ease-in-out infinite; }
+/* The dotted trail marches toward the next stop. One dash period (2 + 9) times two, so the loop has no seam. */
+.march { animation: march 1.4s linear infinite; }
+/* Sun glints on the sea: a four-point star that blinks in and out. */
+.glint { animation: glint 3.2s ease-in-out infinite; transform: scale(0); }
+/* A bright stripe that sweeps across the dock button now and then. */
+.sweep {
+  position: absolute;
+  inset-block: -20%;
+  inset-inline-start: 0;
+  width: 34%;
+  background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--neo-cream) 70%, transparent) 50%, transparent 62%);
+  transform: translateX(-170%) skewX(-18deg);
+  animation: sweep 4.2s cubic-bezier(0.45, 0, 0.2, 1) 1.8s infinite;
+  pointer-events: none;
+}
+:global([dir='rtl']) .sweep { animation-name: sweep-rtl; }
 
 @keyframes rise { from { transform: translateY(22px) scale(0.5); opacity: 0; } }
 @keyframes ping { 0% { transform: scale(0.7); opacity: 0.9; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
@@ -44,11 +62,16 @@
 @keyframes wave { 50% { transform: translateX(10px); } }
 @keyframes cloud { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
 @keyframes stamp { from { transform: scale(2.4); opacity: 0; } }
+@keyframes drift { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-1deg); } }
+@keyframes march { to { stroke-dashoffset: -22; } }
+@keyframes glint { 0%, 70%, 100% { transform: scale(0) rotate(0deg); } 80% { transform: scale(1) rotate(45deg); } 90% { transform: scale(0.3) rotate(90deg); } }
+@keyframes sweep { 0% { transform: translateX(-170%) skewX(-18deg); } 30%, 100% { transform: translateX(380%) skewX(-18deg); } }
+@keyframes sweep-rtl { 0% { transform: translateX(170%) skewX(18deg); } 30%, 100% { transform: translateX(-380%) skewX(18deg); } }
 @keyframes spark { 0% { transform: translate(0, 0) scale(0.4); opacity: 1; } 100% { transform: translate(var(--sx), var(--sy)) scale(1); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .ping, .bob, .land, .thunk, .shrink, .rattle, .pop, .dock, .wave, .cloud, .stamp, .spark { animation: none !important; }
-  .ping, .cover, .spark { display: none; }
+  .rise, .ping, .bob, .land, .thunk, .shrink, .rattle, .pop, .dock, .wave, .cloud, .stamp, .spark, .drift, .march, .glint, .sweep { animation: none !important; }
+  .ping, .cover, .spark, .glint, .sweep { display: none; }
 }
 
 /* Holiday skin, keyed on the pre-paint page class so the sea never changes colour after hydration. */

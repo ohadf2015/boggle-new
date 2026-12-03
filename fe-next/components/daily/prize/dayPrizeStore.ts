@@ -9,6 +9,33 @@ import { publishLevelUp } from '@/lib/avatar/revealTrigger';
  * opened (so the hub shows it without asking the server again).
  */
 
+/**
+ * Every view of today's chest (the map's chest stop, the chest card) listens here, so an open
+ * anywhere, or a server read that finds it open, shows on all of them at once.
+ */
+const chestListeners = new Set<() => void>();
+export function subscribeTodayChest(listener: () => void): () => void {
+  chestListeners.add(listener);
+  return () => {
+    chestListeners.delete(listener);
+  };
+}
+function chestChanged(): void {
+  chestListeners.forEach((listener) => listener());
+}
+
+/** The map's chest stop asks the chest card (the one place a chest opens) to open it. */
+const openListeners = new Set<() => void>();
+export function onOpenTodayChest(listener: () => void): () => void {
+  openListeners.add(listener);
+  return () => {
+    openListeners.delete(listener);
+  };
+}
+export function openTodayChest(): void {
+  openListeners.forEach((listener) => listener());
+}
+
 const shownKey = (kind: DayPrizeKind, date: string) => `lc:day-prize-shown:${kind}:${date}`;
 const openedKey = (kind: DayPrizeKind, date: string) => `lc:day-prize:${kind}:${date}`;
 
@@ -49,6 +76,7 @@ export function rememberOpenedPrize(prize: DayPrizeClaimResponse, date: string =
   } catch {
     // storage off: the hub asks the server again, which answers with the same prize
   }
+  chestChanged();
 }
 
 export type ClaimOutcome =

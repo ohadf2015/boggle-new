@@ -139,9 +139,15 @@ describe('DailyChallengeLanding — flow state', () => {
 
     it('keeps every finished quest reachable from the list (results, replay)', () => {
       renderHub();
-      const rows = screen.getByTestId('secondary-modes').querySelectorAll('button');
+      const rows = screen.getByTestId('secondary-modes').querySelectorAll('[data-testid="world-stop"]:not([data-stop="prize"]) button');
       expect(rows).toHaveLength(4);
       rows.forEach((row) => expect(row).not.toBeDisabled());
+    });
+
+    it('the chest at the end of the map opens through the chest card, the one place a chest is claimed', () => {
+      renderHub();
+      const prize = screen.getByTestId('secondary-modes').querySelector('[data-stop="prize"]');
+      expect(prize?.getAttribute('data-chest')).toMatch(/^(ready|guest|opened)$/);
     });
   });
 

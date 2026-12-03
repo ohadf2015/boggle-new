@@ -19,13 +19,12 @@ import type { Language } from '@/types';
 import { chainPips, markDailyHandoff, type ChainPip } from '@/components/daily/flow/dailyHandoff';
 import { useDailyReveal, useMountedAfterReveal } from './reveal/DailyRevealContext';
 import { REVEAL } from './reveal/revealSequence';
-import { DayPrizeReveal } from '@/components/daily/prize/DayPrizeReveal';
 import { StreakMilestonePopup } from '@/components/streak/StreakMilestonePopup';
-import { claimPopupSlot, releasePopupSlot, todayChestAlreadyOpened } from '@/components/daily/prize/dayPrizeStore';
+import { todayChestAlreadyOpened } from '@/components/daily/prize/dayPrizeStore';
 import { prizeToPop, finishingClearsDay } from '@/components/daily/prize/prizeEligibility';
 import type { DayPrizeKind } from '@/lib/daily/dayPrize';
 
-/** Let the results land before the prize box steps in. */
+/** Let the results land before the chest line steps in. */
 export const PRIZE_POP_DELAY_MS = 700;
 
 export interface NextQuestCtaProps {
@@ -128,10 +127,11 @@ export function NextQuestCta({
     if (pulse) playOn(arrowRef.current, PULSE, { duration: 650, iterations: 3, delay: 150, easing: 'ease-in-out' });
   }, [pulse]);
 
-  // The prize box pops once, on the results screen of the quest that cleared the day.
+  // Today's chest is opened only on the daily challenges page. The results screen that cleared
+  // the day says it is waiting there and links to it; it never opens it here.
   const { user } = useAuth();
   const signedIn = Boolean(user);
-  const [prizeKind, setPrizeKind] = useState<DayPrizeKind | null>(null);
+  const [chestWaiting, setChestWaiting] = useState<DayPrizeKind | null>(null);
   const settled = !reveal.active || reveal.done;
   const pending = signedIn && !played.loading && settled ? prizeToPop(playStateFromToday(played.today), justFinished) : null;
   useEffect(() => {
@@ -139,10 +139,9 @@ export function NextQuestCta({
     let cancelled = false;
     const timer = setTimeout(() => {
       void (async () => {
-        // Already opened on this device or another: do not pop the box again.
+        // Already opened on this device or another: nothing is waiting.
         if (await todayChestAlreadyOpened()) return;
-        if (cancelled) return;
-        if (claimPopupSlot(pending)) setPrizeKind(pending);
+        if (!cancelled) setChestWaiting(pending);
       })();
     }, PRIZE_POP_DELAY_MS);
     return () => {
@@ -150,14 +149,22 @@ export function NextQuestCta({
       clearTimeout(timer);
     };
   }, [pending]);
-  const closePrize = () => {
-    if (prizeKind) releasePopupSlot(prizeKind);
-    setPrizeKind(null);
-  };
   const prizeBox = (
     <>
-      {prizeKind && <DayPrizeReveal kind={prizeKind} source={source} onClose={closePrize} />}
-      <StreakMilestonePopup source={source} blocked={!settled || Boolean(prizeKind)} />
+      {chestWaiting ? (
+        <Link
+          href={`/${currentLanguage}/daily`}
+          data-testid="next-quest-chest-waiting"
+          data-kind={chestWaiting}
+          onClick={() => trackGrowthEvent('cross_promo_click', { target: 'daily_chest', source, placement: 'next_quest_cta', language: currentLanguage })}
+          className="mb-2 flex w-full items-center gap-2 rounded-xl border-3 border-neo-black bg-neo-yellow px-3 py-2.5 text-sm font-black text-neo-black shadow-hard-sm focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream active:translate-y-0.5 active:shadow-none"
+        >
+          <Gift className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1">{t(chestWaiting === 'perfect' ? 'daily.dayPrize.hubReadyPerfect' : 'daily.dayPrize.hubReady')}</span>
+          <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+        </Link>
+      ) : null}
+      <StreakMilestonePopup source={source} blocked={!settled} />
     </>
   );
 

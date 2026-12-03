@@ -37,6 +37,8 @@ import { DailyWorld } from './world/DailyWorld';
 import useReducedMotion from '@/hooks/useReducedMotion';
 import { DailyAllClearCard } from './landing/DailyAllClearCard';
 import { TodayChestCard } from './prize/TodayChestCard';
+import { useTodayChestOpened } from './prize/useTodayChestOpened';
+import { openTodayChest } from './prize/dayPrizeStore';
 import { LeaderboardTeaser } from './landing/LeaderboardTeaser';
 import { DailyBoardSheet } from './landing/DailyBoardSheet';
 import { useUtcDay } from '@/hooks/useUtcDay';
@@ -215,6 +217,13 @@ export function DailyChallengeLanding({
     connections: playedById.connections,
   };
   const primaryMode = dayCleared ? undefined : DAILY_MODES.find((mode) => mode.id === primaryModeId);
+  // The chest at the end of the map shows the same state as the chest card, and opens through it.
+  const chestOpened = useTodayChestOpened(Boolean(user));
+  const worldChest = {
+    state: !user ? 'guest' as const : chestOpened ? 'opened' as const : chestProgress.wordWheel && chestProgress.wordHunt ? 'ready' as const : 'locked' as const,
+    coins: chestOpened?.coins,
+    onOpen: openTodayChest,
+  };
   const showChest = Boolean(user) && statusReady && !isNewcomer;
 
   return (
@@ -250,6 +259,7 @@ export function DailyChallengeLanding({
         }))}
         streak={{ loading: streakView.loading, current: streakView.current, nextChest: streakView.milestone?.next ?? null }}
         progress={{ done: completedCount, total: REQUIRED_COUNT }}
+        chest={worldChest}
       />
 
       {statusReady ? (

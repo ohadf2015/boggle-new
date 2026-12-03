@@ -52,19 +52,16 @@ describe('NextQuestCta prize box', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('pops the day-clear box once after the second required quest, and still offers the next quest', async () => {
-    const { unmount } = render(<NextQuestCta justFinished="word-hunt" currentLanguage="en" />);
-    expect(screen.queryByTestId('day-prize-reveal')).toBeNull();
+  it('never opens the chest on a results screen: the quest that clears the day links to it on the daily page instead', async () => {
+    render(<NextQuestCta justFinished="word-hunt" currentLanguage="en" />);
     expect(screen.getByTestId('milestone-popup').getAttribute('data-blocked')).toBe('false');
     await flushPrizePop();
-    expect(screen.getByTestId('day-prize-reveal').getAttribute('data-phase')).toBe('closed');
-    expect(screen.getByTestId('milestone-popup').getAttribute('data-blocked')).toBe('true');
-    expect(screen.getByTestId('next-quest-cta').getAttribute('data-next-mode')).toBe('connections');
-    unmount();
-
-    render(<NextQuestCta justFinished="word-hunt" currentLanguage="en" />);
-    await flushPrizePop();
     expect(screen.queryByTestId('day-prize-reveal')).toBeNull();
+    const link = screen.getByTestId('next-quest-chest-waiting');
+    expect(link.getAttribute('href')).toBe('/en/daily');
+    expect(link.textContent).toContain('daily.dayPrize.hubReady');
+    expect(screen.getByTestId('milestone-popup').getAttribute('data-blocked')).toBe('false');
+    expect(screen.getByTestId('next-quest-cta').getAttribute('data-next-mode')).toBe('connections');
   });
 
   it('guests get no box', async () => {
@@ -82,12 +79,12 @@ describe('NextQuestCta prize box', () => {
     expect(screen.queryByTestId('day-prize-reveal')).toBeNull();
   });
 
-  it('the fourth quest pops the perfect-day box on the all-clear state', async () => {
+  it('the fourth quest points to the perfect-day chest on the daily page, on the all-clear state', async () => {
     playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
     render(<NextQuestCta justFinished="word-tower" currentLanguage="en" />);
     await flushPrizePop();
-    expect(screen.getByTestId('day-prize-reveal')).toBeTruthy();
-    expect(screen.getByText('daily.dayPrize.titlePerfect')).toBeTruthy();
+    expect(screen.queryByTestId('day-prize-reveal')).toBeNull();
+    expect(screen.getByTestId('next-quest-chest-waiting').getAttribute('data-kind')).toBe('perfect');
     expect(screen.getByTestId('next-quest-all-clear')).toBeTruthy();
   });
 
@@ -96,6 +93,7 @@ describe('NextQuestCta prize box', () => {
     render(<NextQuestCta justFinished="word-hunt" currentLanguage="en" />);
     await flushPrizePop();
     expect(screen.queryByTestId('day-prize-reveal')).toBeNull();
+    expect(screen.queryByTestId('next-quest-chest-waiting')).toBeNull();
   });
 
   it('does not pop the box when the server says it was already opened (other device)', async () => {
@@ -106,5 +104,6 @@ describe('NextQuestCta prize box', () => {
     render(<NextQuestCta justFinished="word-hunt" currentLanguage="en" />);
     await flushPrizePop();
     expect(screen.queryByTestId('day-prize-reveal')).toBeNull();
+    expect(screen.queryByTestId('next-quest-chest-waiting')).toBeNull();
   });
 });
