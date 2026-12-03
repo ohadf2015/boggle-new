@@ -61,10 +61,6 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
 
   return (
     <div className="overflow-x-clip bg-neo-navy pb-8" data-testid="home-preview">
-      {/* Teachers: their class first, above the play hero. Renders nothing for anyone else. */}
-      <div className="mx-auto w-full max-w-[480px] px-4 pt-3 empty:hidden lg:max-w-4xl lg:pt-6">
-        <HomeEducationCardConnected slot="top" />
-      </div>
       <EventHero
         lang={language}
         t={tt}
@@ -78,6 +74,8 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         name={ready && user ? name ?? null : null}
         onPlay={onPlay}
         notice={mounted && !streakLoading ? <NewLookNote t={tt} streak={streak} /> : null}
+        // Teachers: their class rides the top of the poster, so the slide to play stays on the first screen.
+        top={<HomeEducationCardConnected slot="top" />}
       />
 
       <div id="hp-all-games" className="mx-auto flex w-full max-w-[480px] scroll-mt-20 flex-col gap-5 px-4 pt-8 text-center lg:max-w-[560px] lg:pt-12">

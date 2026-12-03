@@ -7,6 +7,7 @@ import type { MergedLeaderboardEntry } from '@/lib/daily/mergeDailyLeaderboard';
 import { trackLandingCtaClick } from '@/utils/growthTracking';
 import { CrewAvatarSlot } from '../CrewAvatarSlot';
 import type { EventBoardState } from './useEventBoard';
+import { dailyHubFromHome } from '@/components/daily/world/arrival';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 export const BOARD_ID = 'hp-event-board';
@@ -97,7 +98,7 @@ export function EventBoard({ state, lang, t, className = '' }: { state: EventBoa
 
       {state.status === 'ready' && state.board.total > 0 ? (
         <Link
-          href={`/${lang}/daily`}
+          href={dailyHubFromHome(lang)}
           data-testid="hp-event-board-all"
           onClick={() => trackLandingCtaClick('home_board_full', { players: state.board.total })}
           className="mt-auto flex min-h-11 shrink-0 items-center justify-center border-t-2 border-neo-cream/15 px-4 text-xs font-bold text-neo-cyan underline underline-offset-2 hover:text-neo-lime"

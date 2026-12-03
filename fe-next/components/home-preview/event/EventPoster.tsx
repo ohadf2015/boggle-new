@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } fro
 import { Check, ChevronsRight, Play, Users } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
-import { holdWipe, leaveForWorld } from '@/components/daily/world/arrival';
+import { dailyHubFromHome, holdWipe, leaveForWorld } from '@/components/daily/world/arrival';
 import { getPuzzleNumber, getSecondsUntilNextDaily } from '@/utils/dailyChallenge/dateUtils';
 import { formatTimeHHMMSS } from '@/shared/utils/timeFormatting';
 import { quickPlayHref } from '@/lib/quickPlay/startMode';
@@ -41,6 +41,8 @@ export interface EventPosterProps {
   onPlay?: () => void;
   /** A one-line heads-up under the date tag. */
   notice?: ReactNode;
+  /** A teacher's class bar: its own row on top on a phone, between the tag and the chip on desktop. Renders nothing for anyone else. */
+  top?: ReactNode;
 }
 
 const PILL = 'flex h-[52px] min-w-0 items-center gap-2 rounded-2xl border-[3px] border-black bg-black pe-3 ps-1.5 font-neo-display text-base font-bold leading-tight text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40 xl:h-14 xl:text-lg';
@@ -87,7 +89,7 @@ function HolidayTag({ look, animate }: { look: HolidayLook; animate: boolean }) 
   );
 }
 
-export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, notice }: EventPosterProps) {
+export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, notice, top }: EventPosterProps) {
   const router = useRouter();
   const haptics = useHaptics();
   const { playSound } = useSoundEffects();
@@ -113,7 +115,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
     };
   }, [day, lang]);
 
-  const href = `/${lang}/daily`;
+  const href = dailyHubFromHome(lang);
   useEffect(() => {
     router.prefetch?.(href);
   }, [router, href]);
@@ -162,11 +164,11 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
       data-testid="hp-hero"
       data-theme={theme?.id ?? 'pending'}
       data-stage={pull.stage}
-      className={`relative isolate flex h-[calc(100svh-124px)] max-h-[860px] min-h-[500px] flex-col overflow-hidden px-4 pb-4 pt-3 text-black [container-type:inline-size] lg:max-h-[1000px] lg:min-h-[600px] lg:px-10 lg:pb-8 lg:pt-6 ${styles.skin} ${theme?.bg ?? 'bg-neo-navy-elevated'}`}
+      className={`relative isolate flex h-[calc(100svh-124px)] max-h-[860px] min-h-[500px] flex-col has-[[data-testid=home-teacher-class-card]]:h-auto has-[[data-testid=home-teacher-class-card]]:min-h-[max(500px,calc(100svh-124px))] overflow-hidden px-4 pb-4 pt-3 text-black [container-type:inline-size] lg:max-h-[1000px] lg:min-h-[600px] lg:px-10 lg:pb-8 lg:pt-6 ${styles.skin} ${theme?.bg ?? 'bg-neo-navy-elevated'}`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${styles.dots}`} />
 
-      <div className="relative z-20 flex items-start justify-between gap-3">
+      <div className="relative z-20 flex flex-wrap items-start justify-between gap-x-3 gap-y-2.5 lg:flex-nowrap">
         <div className="flex min-w-0 flex-col items-start gap-1.5">
           <p
             id="hp-event-label"
@@ -181,6 +183,8 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
           {holiday ? <HolidayTag look={holiday} animate={animate} /> : null}
           {notice}
         </div>
+        {/* First on a phone (its own full row above the tag and chip), in the middle of the row on desktop. */}
+        {top ? <div data-testid="hp-event-top" className="order-first w-full empty:hidden lg:order-none lg:w-auto lg:min-w-[320px] lg:max-w-[440px] lg:flex-1">{top}</div> : null}
         {chip}
       </div>
 

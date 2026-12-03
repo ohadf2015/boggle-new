@@ -19,8 +19,9 @@ interface TeacherClassEntryCardProps {
 }
 
 /**
- * A teacher's way into their class at the TOP of home: one compact row. The whole bar opens the
- * classroom; with a class it also shows the class, its join code and a Start button.
+ * A teacher's way into their class, riding the top of the home poster as one slim black bar
+ * (the poster's own pill language): a cyan cap tile, the class, its join code and a lime arrow.
+ * The whole bar opens the classroom; only the join code is its own button.
  */
 export function TeacherClassEntryCard({ trial, previewClass }: TeacherClassEntryCardProps) {
   const { t, language } = useLanguage();
@@ -32,60 +33,58 @@ export function TeacherClassEntryCard({ trial, previewClass }: TeacherClassEntry
     <div
       data-testid="home-teacher-class-card"
       className={cn(
-        'group relative isolate flex w-full flex-wrap items-center gap-x-3 gap-y-2.5 rounded-neo border-[3px] border-neo-black bg-neo-cyan px-3 py-2.5 text-neo-black shadow-hard',
+        'group relative isolate flex min-h-[54px] w-full items-center gap-2.5 overflow-hidden rounded-neo-xl bg-black p-1.5 text-neo-cream',
+        'shadow-[inset_0_-4px_0_0] shadow-neo-cyan/50',
         'motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 active:translate-y-px',
         motion.drop
       )}
     >
-      {/* Drifting stripes and a shine that sweeps across now and then; the CSS module stops both under reduced motion. */}
+      {/* Faint drifting stripes and a shine that sweeps across now and then; the CSS module stops both under reduced motion. */}
       <span data-testid="home-teacher-class-fx" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
-        <span className={motion.stripes} />
+        <span className={cn(motion.stripes, motion.stripesLight)} />
         <span data-testid="home-teacher-class-shine" className={motion.shine} style={{ animationDelay: '2.2s' }} />
       </span>
       <span
         aria-hidden="true"
-        className={cn('h-10 w-10 shrink-0 items-center justify-center rounded-neo border-2 border-neo-cream edu-sky:border-edu-line bg-neo-navy edu-sky:bg-edu-surface text-neo-cyan edu-sky:text-edu-cyan-ink motion-safe:transition-transform motion-safe:group-hover:-rotate-6', newest ? 'hidden sm:flex' : 'flex')}
+        className="flex h-10 w-10 shrink-0 -rotate-3 items-center justify-center rounded-neo-lg border-2 border-neo-black bg-neo-cyan text-black motion-safe:transition-transform motion-safe:group-hover:rotate-3"
       >
-        <GraduationCap className="h-5 w-5" strokeWidth={2.5} />
+        <GraduationCap className="h-[22px] w-[22px]" strokeWidth={2.5} />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <Link
-            href={`/${language}/teacher`}
-            data-testid="home-teacher-class-entry"
-            onClick={() => trackLandingCtaClick('education_strip', { role: 'teacher', target: 'teacher', placement: 'top' })}
-            className={cn(
-              'block truncate font-neo-display font-black leading-tight',
-              newest ? 'text-xs uppercase tracking-wide rtl:tracking-normal' : 'text-base sm:text-lg',
-              'after:absolute after:inset-0 after:rounded-[inherit] after:content-[""]',
-              'focus:outline-hidden focus-visible:after:ring-4 focus-visible:after:ring-neo-black focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-neo-navy edu-sky:focus-visible:after:ring-offset-edu-surface'
-            )}
-          >
-            {t('education.nav.myClassroom')}
-          </Link>
-          {newest ? <span className="relative z-10 shrink-0"><CopyCode code={newest.join_code} t={t} compact /></span> : null}
-        </div>
+        <Link
+          href={`/${language}/teacher`}
+          data-testid="home-teacher-class-entry"
+          onClick={() => trackLandingCtaClick('education_strip', { role: 'teacher', target: 'teacher', placement: 'top' })}
+          className={cn(
+            'block truncate font-neo-display font-bold leading-tight',
+            newest ? 'text-[11px] uppercase tracking-wider text-neo-cyan edu-sky:text-edu-cyan-ink rtl:tracking-normal' : 'text-base',
+            'after:absolute after:inset-0 after:rounded-[inherit] after:content-[""]',
+            'focus:outline-hidden focus-visible:after:ring-4 focus-visible:after:ring-inset focus-visible:after:ring-neo-cyan'
+          )}
+        >
+          {t('education.nav.myClassroom')}
+        </Link>
         {newest ? (
-          <p data-testid="home-teacher-class-name" className="mt-0.5 truncate font-neo-display text-lg font-black leading-tight">{newest.name}</p>
+          <p data-testid="home-teacher-class-name" className="truncate font-neo-display text-base font-bold leading-tight">{newest.name}</p>
         ) : null}
       </div>
-      {trial ? <TrialPill trial={trial} t={t} language={language} showOnPhones /> : null}
       {newest ? (
-        <span
-          aria-hidden="true"
-          data-testid="home-teacher-class-open"
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-neo border-2 border-neo-cream edu-sky:border-edu-line bg-neo-navy edu-sky:bg-edu-surface px-3 py-2 font-neo-display text-sm font-black text-neo-lime edu-sky:text-edu-lime-ink shadow-hard-sm sm:w-auto sm:shrink-0"
-        >
-          {t('homeFresh.sections.classrooms.openClassroom')}
-          <span className={cn('inline-flex', motion.nudge)}>
-            <DirectionalIcon icon={ArrowRight} className="h-4 w-4" />
-          </span>
+        // With a trial countdown on a phone, the countdown wins the room; the code is one tap away in the class.
+        <span className={cn('relative z-10 shrink-0', trial && 'max-sm:hidden')}>
+          <CopyCode code={newest.join_code} t={t} compact />
         </span>
-      ) : (
-        <span className={cn('relative inline-flex shrink-0', motion.nudge)}>
-          <DirectionalIcon icon={ArrowRight} className="h-5 w-5 shrink-0" />
+      ) : null}
+      {trial ? <TrialPill trial={trial} t={t} language={language} showOnPhones /> : null}
+      <span
+        aria-hidden="true"
+        data-testid={newest ? 'home-teacher-class-open' : undefined}
+        className="flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-neo-lg border-2 border-neo-black bg-neo-lime px-2 font-neo-display text-sm font-bold text-black shadow-[inset_0_-4px_0_0_rgba(0,0,0,0.25)]"
+      >
+        {newest ? <span className="hidden sm:inline">{t('homeFresh.sections.classrooms.openClassroom')}</span> : null}
+        <span className={cn('inline-flex', motion.nudge)}>
+          <DirectionalIcon icon={ArrowRight} className="h-5 w-5" />
         </span>
-      )}
+      </span>
     </div>
   );
 }

@@ -44,3 +44,10 @@ describe('EventBoard', () => {
     expect(wideOnly).toEqual(['hp-event-row-5', 'hp-event-row-6', 'hp-event-row-8', 'hp-event-row-9', 'hp-event-row-10']);
   });
 });
+
+describe('EventBoard full-board link', () => {
+  it('opens the daily hub from home, never the wheel shortcut', () => {
+    render(<EventBoard state={ready(12, 7)} lang="he" t={t} />);
+    expect(screen.getByTestId('hp-event-board-all').getAttribute('href')).toBe('/he/daily?from=home');
+  });
+});

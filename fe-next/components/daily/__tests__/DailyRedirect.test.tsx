@@ -85,6 +85,20 @@ describe('DailyRedirect', () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
+  it('shows the hub to a returning player who came from home, with no arrival note (the done button, the board link)', () => {
+    vi.mocked(storage.hasEverPlayedWordWheel).mockReturnValue(true);
+    vi.mocked(storage.hasEverPlayedWordHunt).mockReturnValue(true);
+    render(<DailyRedirect fromHome />);
+    expect(replace).not.toHaveBeenCalled();
+    expect(screen.getByTestId('daily-landing')).toBeInTheDocument();
+  });
+
+  it('a visit from home does not use up the once-a-session wheel shortcut', () => {
+    vi.mocked(storage.hasEverPlayedWordWheel).mockReturnValue(true);
+    render(<DailyRedirect fromHome />);
+    expect(sessionStorage.getItem('lexiclash_daily_auto_wheel')).toBeNull();
+  });
+
   it('shows the hub when today\'s wheel is already done', () => {
     vi.mocked(storage.hasEverPlayedWordWheel).mockReturnValue(true);
     vi.mocked(storage.hasPlayedWordWheelToday).mockReturnValue(true);
