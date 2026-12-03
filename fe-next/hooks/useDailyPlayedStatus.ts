@@ -28,6 +28,7 @@ import { dailyBestKey, isDailyTowerPlayed } from '@/lib/wordTower/dailyBest';
 import { utcDateKey } from '@/lib/wordTower/dailySeed';
 import { hasPlayedConnectionsToday } from '@/lib/connections/dailyClient';
 import { getWordHuntResultKey, getWordWheelResultKey } from '@/utils/dailyChallenge/constants';
+import { hasSupabaseSession } from '@/utils/onboardingStorage';
 import { ALL_LANGUAGES } from '@/lib/languageConfig';
 import { getWithAuth } from '@/utils/authFetch';
 
@@ -215,6 +216,11 @@ export function useDailyPlayedStatus(): DailyPlayedStatusResult {
   // SSRs, and touching localStorage there throws / mismatches hydration.
   const [local, setLocal] = useState<LocalSnapshot | null>(null);
   const syncLocal = useCallback(() => setLocal(readLocal()), []);
+  // The landing defers auth until first interaction; a device with no saved session is a guest already.
+  const [noSession, setNoSession] = useState(false);
+  useLayoutEffect(() => {
+    setNoSession(!hasSupabaseSession());
+  }, []);
 
   useLayoutEffect(() => {
     syncLocal();
@@ -269,7 +275,7 @@ export function useDailyPlayedStatus(): DailyPlayedStatusResult {
 
   const localEver = Boolean(local && (local.totalCompleted > 0 || local.streak.longest > 0));
 
-  if (authLoading) {
+  if (authLoading && !(noSession && local)) {
     return {
       today: NOTHING_PLAYED,
       streak: { current: 0, longest: 0 },

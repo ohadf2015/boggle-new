@@ -6,6 +6,8 @@ const auth = vi.hoisted(() => ({
   value: { user: { id: 'u1' } as { id: string } | null, isAuthenticated: true, loading: false },
 }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth.value }));
+// A signed-in player: the saved session is what keeps the hook waiting for auth.
+vi.mock('@/utils/onboardingStorage', async (orig) => ({ ...(await orig<object>()), hasSupabaseSession: () => true }));
 
 import { useDailyPlayedStatus, __resetDailyPlayedStatusStore } from '../useDailyPlayedStatus';
 
