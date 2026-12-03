@@ -49,6 +49,15 @@ export interface DailyTowerApi {
   resume: () => number;
 }
 
+/** Merely reading window.localStorage throws when the browser blocks storage. */
+function readableStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The persistent daily tower: restore what you left, save as you build, score
  * only today's growth. Everything pure lives in `lib/wordTowerV2/dailyTower`.
@@ -106,7 +115,7 @@ export function useDailyTower({ daily, language, phase, worldRef, labelsRef, han
           longestWord: words.reduce((a, w) => (w.length > a.length ? w : a), ''),
           towerWords: words.slice(-MAX_WRECK_BLOCKS),
         },
-        { language, guestFingerprint: getGuestFingerprint(), displayName: getChosenGuestName(), storage: window.localStorage, final },
+        { language, guestFingerprint: getGuestFingerprint(), displayName: getChosenGuestName(), storage: readableStorage() ?? undefined, final },
       );
       submittedRef.current = growth;
       if (final) finalSentRef.current = growth;
