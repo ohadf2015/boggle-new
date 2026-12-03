@@ -22699,7 +22699,7 @@ const ru = {
       "studyBack": "Назад",
       "studyNext": "Дальше",
       "studyDone": "Я их знаю",
-      "studyReadyLocked": "Пройди все слова ({count}), чтобы нажать «Готов»",
+      "studyReadyLocked": "Пройди слова ({count}), чтобы нажать «Готов»",
       "studyLearned_one": "Выучено {count} слово",
       "studyLearned_other": "Выучено {count} слов",
       "studyLearned_few": "Выучено {count} слова"
@@ -22715,7 +22715,7 @@ const ru = {
       "wrongLead": "Ничего страшного, вот это слово:",
       "next": "Дальше",
       "practiceAgain": "Повторить ещё раз",
-      "readyLocked": "Выучи все слова ({count}), чтобы нажать «Готов»",
+      "readyLocked": "Выучи слова ({count}), чтобы нажать «Готов»",
       "quickRecall": "Быстрое повторение",
       "finished": "Готово, все слова на месте. Отлично!",
       "wrongComeback": "Это слово скоро вернётся, и ты попробуешь ещё раз.",

@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 import type { ClassroomWaitingStageProps } from "@/components/education/lobby/ClassroomWaitingStage";
 import { WaitingWarmUp } from "@/components/education/lobby/WaitingWarmUp";
 import { useStudyDeck } from "@/lib/education/studyDeckStore";
-import { LobbyLearnRecall, canRecall } from "./LobbyLearnRecall";
+import { LobbyLearnRecall, canRecall, lobbyRoundSize } from "./LobbyLearnRecall";
+import { isPracticeSeatPage } from "@/utils/practiceSeatStorage";
 import { LIVE_KEYFRAMES, PRESS } from "./eduLiveStyles";
 import { EduStudentLobbyCrowd } from "./EduStudentLobbyCrowd";
 import { EduStudentLobbyFold } from "./EduStudentLobbyFold";
@@ -39,7 +40,8 @@ export function EduStudentLobby({
   const { cards, studied, markStudied } = useStudyDeck();
   const [skipOffered, setSkipOffered] = useState(false);
   const [skipped, setSkipped] = useState(false);
-  const locked = cards.length > 0 && !studied && !isReady && !skipped;
+  // The teacher's trial run is never held: their READY starts the round.
+  const locked = cards.length > 0 && !studied && !isReady && !skipped && !isPracticeSeatPage();
 
   useEffect(() => {
     if (!locked) return undefined;
@@ -184,7 +186,7 @@ export function EduStudentLobby({
                   canRecall(cards)
                     ? "eduStudent.recall.readyLocked"
                     : "eduStudent.lobby.studyReadyLocked",
-                  { count: cards.length },
+                  { count: lobbyRoundSize(cards) },
                 )}
               </p>
               {skipOffered && (

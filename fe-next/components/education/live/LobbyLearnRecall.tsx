@@ -33,6 +33,9 @@ interface LobbyLearnRecallProps {
 type Phase = 'meet' | 'quiz' | 'learned';
 
 const BUILD_MAX_LETTERS = 12;
+const clock = () => Date.now();
+/** READY waits for one short round: a 30-word list queued whole left classes starting without their students. */
+export const LOBBY_ROUND_WORDS = 6;
 
 const BUTTON = 'inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-neo border-[3px] px-4 font-neo-display text-base font-black uppercase shadow-hard-sm';
 
@@ -52,13 +55,23 @@ export function canRecall(cards: readonly StudyCard[]): boolean {
   return quizzableCards(cards).length >= 2;
 }
 
+export function lobbyRoundSize(cards: readonly StudyCard[]): number {
+  return Math.min(LOBBY_ROUND_WORDS, canRecall(cards) ? quizzableCards(cards).length : cards.length);
+}
+
+/** Round `n`'s words, wrapping so every round is full. */
+function roundOf<V>(list: readonly V[], n: number): V[] {
+  if (list.length <= LOBBY_ROUND_WORDS) return [...list];
+  return Array.from({ length: LOBBY_ROUND_WORDS }, (_, i) => list[(n * LOBBY_ROUND_WORDS + i) % list.length]);
+}
+
 export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, username, t }: LobbyLearnRecallProps) {
   const { language } = useLanguageSafe();
   const items = useMemo(() => quizzableCards(cards), [cards]);
   const pool = useMemo(() => cards.map((c) => c.word), [cards]);
   const buildable = useMemo(() => buildableCards(cards), [cards]);
   const [phase, setPhase] = useState<Phase>(studied ? 'learned' : 'meet');
-  const [round, setRound] = useState(0);
+  const [round, setRound] = useState(studied ? 1 : 0);
   const [open, setOpen] = useState<string | null>(null);
   const [peeked, setPeeked] = useState<ReadonlySet<string>>(() => new Set());
   const [run, setRun] = useState<{ summary: RecallSummary; newBest: boolean } | null>(null);
@@ -66,14 +79,18 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
   const startedAt = useRef(0);
 
   const building = items.length < 2;
-  const count = building ? buildable.length : items.length;
-  if (count < 1) return <LobbyWordStudy cards={cards} studied={studied} onDone={onDone} quiet={quiet} t={t} />;
+  const roundItems = roundOf(items, round);
+  const roundBuild = roundOf(buildable, round);
+  const count = building ? roundBuild.length : roundItems.length;
+  const roundKeys = new Set((building ? roundBuild : roundItems).map((c) => c.word.trim().toLowerCase()));
+  const meet = cards.length <= LOBBY_ROUND_WORDS ? cards : cards.filter((c) => roundKeys.has(c.word.trim().toLowerCase()));
+  if (count < 1) return <LobbyWordStudy cards={cards.slice(0, LOBBY_ROUND_WORDS)} studied={studied} onDone={onDone} quiet={quiet} t={t} />;
 
   const finish = (summary: RecallSummary) => {
     setRun({ summary, newBest: best > 0 && summary.score > best });
     setBest((b) => Math.max(b, summary.score));
     if (!studied) {
-      trackEduStudyCompleted({ words: count, seconds: Math.round((Date.now() - startedAt.current) / 1000) });
+      trackEduStudyCompleted({ words: count, seconds: Math.round((clock() - startedAt.current) / 1000) });
       onDone();
     }
     setPhase('learned');
@@ -99,11 +116,11 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
           <div className="flex items-baseline justify-between gap-2">
             <p className="font-neo-body text-base text-neo-cream/80 edu-sky:text-edu-ink/80">{t(building ? 'eduStudent.recall.buildIntro' : 'eduStudent.recall.intro')}</p>
             <span data-testid="recall-peeked" className="shrink-0 font-neo-display text-sm font-bold tabular-nums text-neo-cream/75 edu-sky:text-edu-ink/75">
-              {t('eduStudent.recall.peeked', { count: peeked.size, total: cards.length })}
+              {t('eduStudent.recall.peeked', { count: peeked.size, total: meet.length })}
             </span>
           </div>
           <ul data-testid="recall-meet" className="flex max-h-[40cqh] min-h-24 flex-wrap content-start gap-2 overflow-y-auto">
-            {cards.map((card, i) => {
+            {meet.map((card, i) => {
               const isOpen = open === card.word;
               const seen = peeked.has(card.word);
               return (
@@ -134,7 +151,7 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
             })}
           </ul>
           <button type="button" data-testid="recall-start" onClick={() => {
-              startedAt.current = Date.now();
+              startedAt.current = clock();
               setPhase('quiz');
             }} className={cn(BUTTON, PRESS, quiet ? SECONDARY : 'min-h-14 border-neo-black edu-sky:border-neo-black bg-neo-lime edu-sky:bg-neo-lime text-lg text-neo-black edu-sky:text-neo-black')}>
             <Play className="size-5" aria-hidden="true" />
@@ -143,9 +160,9 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
         </>
       )}
 
-      {phase === 'quiz' && building && <RecallBuild key={round} cards={buildable} onFinish={finish} t={t} />}
+      {phase === 'quiz' && building && <RecallBuild key={round} cards={roundBuild} onFinish={finish} t={t} />}
 
-      {phase === 'quiz' && !building && <RecallQuiz key={round} items={items} pool={pool} target={recallTarget(items.length)} onFinish={finish} t={t} />}
+      {phase === 'quiz' && !building && <RecallQuiz key={round} items={roundItems} pool={pool} target={recallTarget(roundItems.length)} onFinish={finish} t={t} />}
 
       {phase === 'learned' && run && <RecallFinishCard run={run.summary} words={count} newBest={run.newBest} t={t} />}
 
@@ -156,7 +173,7 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
           type="button"
           data-testid="recall-practice-again"
           onClick={() => {
-            setRound((r) => r + 1);
+            if (run) setRound((r) => r + 1);
             setPhase('quiz');
           }}
           className={cn(BUTTON, PRESS, SECONDARY)}

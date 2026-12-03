@@ -22001,7 +22001,7 @@ const en = {
       "studyBack": "Back",
       "studyNext": "Next",
       "studyDone": "I know these",
-      "studyReadyLocked": "Go through all {count} words to get ready",
+      "studyReadyLocked": "Go through {count} words to get ready",
       "studyLearned_one": "{count} word learned",
       "studyLearned_other": "{count} words learned"
     },
@@ -22016,7 +22016,7 @@ const en = {
       "wrongLead": "No worries, it's this one:",
       "next": "Next",
       "practiceAgain": "Practice again",
-      "readyLocked": "Learn all {count} words to get ready",
+      "readyLocked": "Learn {count} words to get ready",
       "quickRecall": "Quick recall",
       "finished": "All recalled. Nice work!",
       "wrongComeback": "This word will come back in a bit, so you get another try.",
