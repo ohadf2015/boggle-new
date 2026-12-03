@@ -5,7 +5,7 @@ import { keepRafLoopAlive, restartPixiTicker, releaseStuckPointers } from '@/lib
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import logger from '@/utils/logger';
-import { PX_PER_M, type TowerWorld, snapshotWorld, stepWorld } from '@/lib/wordTowerV2/engine';
+import { PX_PER_M, type TowerWorld, getTowerHeightM, snapshotWorld, stepWorld } from '@/lib/wordTowerV2/engine';
 import { CRANE_ARM_PX, CRANE_CLEARANCE_PX, SWING, fallTimeMs, predictLandingX, throwArc } from '@/lib/wordTowerV2/crane';
 import { type LandingQuality, perfectHalfWidth } from '@/lib/wordTowerV2/landing';
 import { buildSkyline, rulerTicks, skyProps } from '@/lib/wordTowerV2/scenery';
@@ -14,6 +14,7 @@ import { clampLook, clampLookX, focusX } from '@/lib/wordTowerV2/look';
 import { frameCamera, screenSize, towerSkirts, type DockSide } from '@/lib/wordTowerV2/camera';
 import { publishHeightM } from '@/lib/wordTowerV2/altitude';
 import { floorsAt, skyAt } from '@/lib/wordTowerV2/biomes';
+import { standingFloors } from './dailyRails';
 import { ParticlePool } from '@/lib/gameEngine/ParticleSystem';
 import { ScreenShake } from '@/lib/gameEngine/ScreenShake';
 import { COMBO_FLASH, CONFETTI_BURST, GOLD_STARS, RUBBLE_BURST, TOWER_DUST } from '@/lib/gameEngine/presets/particles';
@@ -501,7 +502,7 @@ export default function TowerCanvas(props: Props) {
           groundY: scene.y,
           scale,
           floorPx: BLOCK_HEIGHT_PX,
-          floors: Math.floor(floorsAt(mAt(h * 0.5))),
+          floors: standingFloors(getTowerHeightM(propsRef.current.world)),
           reducedMotion: !!p.reducedMotion,
         });
 
