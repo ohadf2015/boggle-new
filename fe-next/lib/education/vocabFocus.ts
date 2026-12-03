@@ -390,8 +390,7 @@ export function parseFocusParam(value: string | null | undefined): VocabFocus | 
 
 /**
  * Read `practice_focus` off any assignment-shaped row without depending on
- * the row's TypeScript type (lesson_assignments and teacher_assignments both
- * carry the column). `any`/missing → null.
+ * the row's TypeScript type. `any`/missing → null.
  */
 export function readAssignmentFocus(assignment: unknown): VocabFocus | null {
   if (!assignment || typeof assignment !== 'object') return null;
