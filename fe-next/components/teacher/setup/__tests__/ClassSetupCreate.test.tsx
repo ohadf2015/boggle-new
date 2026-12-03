@@ -27,7 +27,7 @@ vi.mock('@/lib/education/useTeacherAccess', () => ({ useTeacherAccess: () => ({ 
 vi.mock('@/lib/education/telemetry', () => ({ trackEduClassroomCreated: api.created, trackEduFirstAssignmentCreated: api.firstAssignment }));
 vi.mock('@/lib/education/teacherOnboardingFunnel', () => ({
   captureTeacherOnboardingFunnel: api.funnel,
-  TEACHER_ONBOARDING_FUNNEL_EVENTS: { classroomCreated: 'classroom_created' },
+  TEACHER_ONBOARDING_FUNNEL_EVENTS: { classroomCreated: 'classroom_created', assignmentCreated: 'assignment_created' },
   teacherFunnelPlan: () => 'free',
 }));
 vi.mock('@/components/teacher/ClassLimitUpsellModal', () => ({ default: ({ isOpen }: { isOpen: boolean }) => (isOpen ? <div data-testid="limit-modal" /> : null) }));
@@ -68,12 +68,13 @@ describe('ClassSetupCreate', () => {
     expect(api.createLesson).toHaveBeenCalledTimes(1);
     expect(api.createLesson).toHaveBeenCalledWith(expect.objectContaining({ name: pack.nameKey, language: pack.language, classroomId: 'new1' }));
     expect(api.assign).toHaveBeenCalledTimes(1);
-    expect(api.assign).toHaveBeenCalledWith(expect.objectContaining({ classroom_id: 'new1', lesson_id: 'lesson-1' }));
+    expect(api.assign).toHaveBeenCalledWith(expect.objectContaining({ classroom_id: 'new1', lesson_id: 'lesson-1', locale: 'en', plan: 'free' }));
     expect(nav.replace.mock.calls[0][0]).toBe(`/en/teacher/classroom/new?classroomId=new1&pack=${encodeURIComponent(pack.nameKey)}&lessonId=lesson-1`);
     expect(toastMock.success).toHaveBeenCalledWith('teacher.assignment.created');
     expect(api.firstAssignment).toHaveBeenCalledWith({ classroomId: 'new1' });
     expect(api.created).toHaveBeenCalledWith(expect.objectContaining({ classroomId: 'new1' }));
     expect(api.funnel).toHaveBeenCalledWith('classroom_created', expect.anything());
+    expect(api.funnel).toHaveBeenCalledWith('assignment_created', { locale: 'en', plan: 'free' });
   });
 
   it('Given the details step, Then there is one create button, not a second one that does the same thing', () => {

@@ -77,9 +77,10 @@ export function ClassSetupCreate() {
         rememberCreatedClassroom(result.data);
         trackEduClassroomCreated({ classroomId, createdVia: 'dashboard', language: result.data.language ?? classLanguage });
         // teacherFunnelPlan, not a hasPro ternary: a trialing teacher must stay plan=trial.
+        const funnelPlan = teacherFunnelPlan({ hasPro, status, loading: proLoading });
         captureTeacherOnboardingFunnel(TEACHER_ONBOARDING_FUNNEL_EVENTS.classroomCreated, {
           locale: language,
-          plan: teacherFunnelPlan({ hasPro, status, loading: proLoading }),
+          plan: funnelPlan,
         });
         const teacherId = user?.id ?? '';
         const assigned = ownList
@@ -92,11 +93,17 @@ export function ClassSetupCreate() {
               },
               teacherId,
               createLesson,
+              locale: language,
+              plan: funnelPlan,
             })
-          : await assignStarterPack({ pack, title: t(pack.nameKey), classroomId, teacherId, createLesson });
+          : await assignStarterPack({ pack, title: t(pack.nameKey), classroomId, teacherId, createLesson, locale: language, plan: funnelPlan });
         if (assigned.assigned) {
           toast.success(t('teacher.assignment.created'));
           trackEduFirstAssignmentCreated({ classroomId });
+          captureTeacherOnboardingFunnel(TEACHER_ONBOARDING_FUNNEL_EVENTS.assignmentCreated, {
+            locale: language,
+            plan: funnelPlan,
+          });
         } else {
           toast.error(t('eduShell.setup.assignFailed'));
         }
