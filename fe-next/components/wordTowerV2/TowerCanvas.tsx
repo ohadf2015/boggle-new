@@ -2,7 +2,9 @@
 
 import { Application, Container, Graphics, type Text } from 'pixi.js';
 import { keepRafLoopAlive, restartPixiTicker, releaseStuckPointers } from '@/lib/native/foregroundResume';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import logger from '@/utils/logger';
 import { PX_PER_M, type TowerWorld, snapshotWorld, stepWorld } from '@/lib/wordTowerV2/engine';
 import { CRANE_ARM_PX, CRANE_CLEARANCE_PX, SWING, fallTimeMs, predictLandingX, throwArc } from '@/lib/wordTowerV2/crane';
 import { type LandingQuality, perfectHalfWidth } from '@/lib/wordTowerV2/landing';
@@ -140,6 +142,8 @@ function percentile(sorted: number[], p: number): number {
 const FLASH_COLOUR: Partial<Record<LandingQuality, number>> = { perfect: 0xbfff00, miss: 0xff3366 };
 
 export default function TowerCanvas(props: Props) {
+  const { t } = useLanguage();
+  const [failed, setFailed] = useState(false);
   const hostRef = useRef<HTMLDivElement | null>(null);
   // Everything the rAF loop reads, in one ref, so the loop is created once and
   // never torn down by a re-render mid-run.
@@ -694,7 +698,10 @@ export default function TowerCanvas(props: Props) {
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
-    })();
+    })().catch((err) => {
+      logger.error('[word-tower] canvas failed to start', err);
+      if (!disposed) setFailed(true);
+    });
 
     return () => {
       disposed = true;
@@ -712,5 +719,17 @@ export default function TowerCanvas(props: Props) {
   }, []);
 
   // touch-action none: a vertical drag is the camera, never a pull-to-refresh.
-  return <div ref={hostRef} className={props.className} style={{ touchAction: 'none' }} />;
+  return (
+    <div ref={hostRef} className={props.className} style={{ touchAction: 'none' }}>
+      {failed ? (
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="absolute left-1/2 top-1/3 -translate-x-1/2 rounded-neo border-neo-thick border-black bg-neo-lime px-4 py-2 font-neo-display font-black text-neo-navy shadow-hard"
+        >
+          {t('common.retry')}
+        </button>
+      ) : null}
+    </div>
+  );
 }
