@@ -267,4 +267,40 @@ describe('EduStudentLobby learn then recall', () => {
     expect(Number(finish.getAttribute('data-stars'))).toBeLessThan(3);
     expect(screen.getByTestId('recall-practice-again')).toHaveTextContent(`"score":${best}`);
   });
+
+  const longDeck = Array.from({ length: 30 }, (_, i) => {
+    const word = `w${String.fromCharCode(97 + Math.floor(i / 26))}${String.fromCharCode(97 + (i % 26))}`;
+    return { word, definition: `meaning of ${word}` };
+  });
+
+  it('given a long word list, when the lobby opens, then READY asks for one short round, not the whole list', () => {
+    act(() => useStudyDeck.getState().setDeck('ROOM1', longDeck));
+    render(<EduStudentLobby {...base} />);
+    expect(screen.getByTestId('study-ready-locked')).toHaveTextContent('"count":6');
+    fireEvent.click(screen.getByTestId('recall-start'));
+    expect(screen.getByTestId('recall-progress')).toHaveTextContent('"mastered":0,"total":6');
+  });
+
+  it('given a long list already learned, when the student practices again, then the next words come up', () => {
+    act(() => {
+      useStudyDeck.getState().setDeck('ROOM1', longDeck);
+      useStudyDeck.getState().markStudied();
+    });
+    render(<EduStudentLobby {...base} />);
+    fireEvent.click(screen.getByTestId('recall-practice-again'));
+    const asked = screen.getByTestId('recall-definition').textContent!.replace('meaning of ', '');
+    expect(longDeck.slice(6, 12).map((c) => c.word)).toContain(asked);
+  });
+
+  it("given the teacher's practice seat, then READY is open at once so the game is one tap away", () => {
+    (window as unknown as { __LC_PRACTICE_SEAT__?: boolean }).__LC_PRACTICE_SEAT__ = true;
+    try {
+      act(() => useStudyDeck.getState().setDeck('ROOM1', longDeck));
+      render(<EduStudentLobby {...base} />);
+      expect(screen.getByTestId('ready-slot')).toBeInTheDocument();
+      expect(screen.queryByTestId('study-ready-locked')).not.toBeInTheDocument();
+    } finally {
+      delete (window as unknown as { __LC_PRACTICE_SEAT__?: boolean }).__LC_PRACTICE_SEAT__;
+    }
+  });
 });
