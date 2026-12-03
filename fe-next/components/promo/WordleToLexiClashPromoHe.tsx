@@ -1250,7 +1250,7 @@ const CTAScene: React.FC = () => {
           }}
         >
           <AnimatedImage
-            src={staticFile('mascot/celebration.gif')}
+            src={staticFile('mascot/event/party.webp')}
             width={280}
             height={280}
             fit="contain"

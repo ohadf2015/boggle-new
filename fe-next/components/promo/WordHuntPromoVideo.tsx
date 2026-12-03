@@ -629,7 +629,7 @@ const StatsScene: React.FC = () => {
 
         <div style={{ marginTop: 45, transform: `scale(${mIn})`, opacity: mIn > 0.01 ? mIn : 0 }}>
           <AnimatedImage
-            src={staticFile('mascot/celebration.gif')}
+            src={staticFile('mascot/event/party.webp')}
             width={250}
             height={250}
             fit="contain"

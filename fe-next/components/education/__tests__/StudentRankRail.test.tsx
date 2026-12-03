@@ -155,7 +155,7 @@ describe('StudentRankRail — what a classroom student sees while the round runs
 
     it('celebrates an accepted word', () => {
       withFeedback({ id: 'a', type: 'accepted', word: 'HOUSE', score: 5, timestamp: 1 });
-      expect(screen.getByTestId('student-mascot').getAttribute('src')).toContain('celebration');
+      expect(screen.getByTestId('student-mascot').getAttribute('src')).toContain('/mascot/event/party.webp');
       expect(screen.getByTestId('student-mascot-message')).toHaveTextContent(
         'education.student.feel.correct',
       );

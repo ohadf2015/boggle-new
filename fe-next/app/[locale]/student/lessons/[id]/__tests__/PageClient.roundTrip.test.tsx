@@ -187,9 +187,12 @@ describe('solo practice, picker to payoff', () => {
     expect(card).toHaveAttribute('data-rank', 'gold');
 
     // A sound fires on arrival, and it is not gated behind an active game.
-    expect(playSound).toHaveBeenCalledWith(
-      'epicVictory',
-      expect.objectContaining({ requiresGameActive: false })
+    // It fires from the card's mount effect, which a loaded runner can flush a tick after the card is found.
+    await waitFor(() =>
+      expect(playSound).toHaveBeenCalledWith(
+        'epicVictory',
+        expect.objectContaining({ requiresGameActive: false })
+      )
     );
     expect(fireVictoryConfetti).toHaveBeenCalled();
 

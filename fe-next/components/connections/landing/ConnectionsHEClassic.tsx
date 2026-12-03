@@ -17,7 +17,7 @@ export default function ConnectionsHEClassic({ copy }: Props): React.JSX.Element
         <div className="flex flex-col items-center gap-5 sm:flex-row">
           <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-neo border-3 border-neo-black bg-neo-cream shadow-hard sm:h-40 sm:w-40">
             <Image
-              src="/mascot/celebration.webp"
+              src="/mascot/event/party.webp"
               alt={copy.imageAlt}
               fill
               sizes="(min-width: 640px) 160px, 128px"

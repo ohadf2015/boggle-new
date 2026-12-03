@@ -346,7 +346,7 @@ describe('InteractiveMascot', () => {
       fireEvent.click(button);
 
       // 'happy' defaults to 'celebration' on click
-      expect(container.querySelector('img')).toHaveAttribute('src', '/mascot/celebration.webp');
+      expect(container.querySelector('img')).toHaveAttribute('src', '/mascot/event/party.webp');
     });
   });
 });

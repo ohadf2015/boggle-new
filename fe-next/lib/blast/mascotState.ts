@@ -35,7 +35,7 @@ export type MascotState =
 export const MASCOT_GIF_PATHS: Record<MascotState, string> = {
   idle: '/mascot-new-main.jpg',
   focused: '/mascot-new-thinking.jpg',
-  cheer: '/mascot/celebration.webp',
+  cheer: '/mascot/event/party.webp',
   wow: '/mascot/mindblown-nobg.webp',
   awe: '/mascot/onfire-nobg.webp',
   oh: '/mascot/powerup-nobg.webp',

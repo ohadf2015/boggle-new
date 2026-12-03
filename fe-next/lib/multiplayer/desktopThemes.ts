@@ -94,14 +94,14 @@ export function getMpTheme(mode: MpDesktopMode): MpDesktopTheme {
 
 const MASCOT_GIF: Record<MpThemeMascot, string> = {
   focused: '/mascot/explorer-nobg.gif',
-  excited: '/mascot/celebration.gif',
+  excited: '/mascot/event/party.webp',
   curious: '/mascot/mindblown-nobg.gif',
   wild: '/mascot/flexing.gif',
 };
 
 const MASCOT_FALLBACK: Record<MpThemeMascot, string> = {
   focused: '/mascot/explorer-nobg.webp',
-  excited: '/mascot/celebration.webp',
+  excited: '/mascot/event/party.webp',
   curious: '/mascot/mindblown-nobg.webp',
   wild: '/mascot/flexing.webp',
 };

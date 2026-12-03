@@ -190,7 +190,7 @@ export const SeasonAnnouncementModal: React.FC = () => {
                   className="relative rounded-full overflow-hidden bg-neo-navy w-[140px] h-[140px] border-neo-thick border-black"
                 >
                   <Image
-                    src="/mascot/celebration.webp"
+                    src="/mascot/event/party.webp"
                     alt=""
                     width={140}
                     height={140}

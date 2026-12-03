@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { fireConfetti } from '@/utils/confettiUtils';
 import { Star, Trophy, Crown, Sparkles } from 'lucide-react';
+import styles from './levelUp.module.css';
 import { CelebrationMascotWithEntrance } from '@/components/ui/CelebrationMascot';
 import { SharedFxApp } from '@/lib/pixiFx/SharedFxApp';
 import { TitleBadge } from '@/components/progression/TitleBadge';
@@ -34,15 +35,12 @@ interface LevelUpCelebrationProps {
 }
 
 /**
- * LevelUpCelebration - Epic level-up celebration sequence
- *
- * Uses GSAP for complex timeline animation:
- * 1. Screen flash
- * 2. Badge scale-in with rotation
- * 3. Level number reveal
- * 4. Particle burst
- * 5. Optional rewards display
- * 6. Confetti celebration
+ * LevelUpCelebration - the level-up moment, staged in one column so nothing overlaps:
+ * 1. A lime flash and turning sun rays behind the coin
+ * 2. The "Level up!" sticker slams in, the coin drops and spins in
+ * 3. The number rolls from the old level to the new one, with a punch and confetti
+ * 4. The reached line, title, rewards and the share button rise in after it
+ * The mascot cheers from the coin's corner, inside the coin's own box.
  *
  * @example
  * ```tsx
@@ -75,125 +73,26 @@ export function LevelUpCelebration({
   const { t } = useLanguage();
   const { isLowEnd, prefersReducedMotion, enableGlowEffects, enableComplexAnimations } =
     useDevicePerformance();
-  const containerRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<{ kill: () => void } | null>(null);
-  const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const [phase, setPhase] = useState<'flash' | 'badge' | 'reveal' | 'rewards' | 'done'>('flash');
+  // The coin first shows the level you left, then rolls over to the new one.
+  const [rolled, setRolled] = useState(false);
 
-  // Get icon based on level milestone
   const LevelIcon = level >= 50 ? Crown : level >= 25 ? Trophy : level >= 10 ? Star : Sparkles;
+  const still = prefersReducedMotion;
+  const lively = !still && !isLowEnd;
 
-  // GSAP Timeline Animation — dynamically imported to save ~30KB from initial bundle
   useEffect(() => {
-    if (!show || !containerRef.current || prefersReducedMotion) return;
-
-    const container = containerRef.current;
-    let ctx: { revert: () => void } | null = null;
-
-    import('gsap').then(({ default: gsap }) => {
-      if (!container.isConnected) return; // Component unmounted during load
-
-      ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          setPhase('done');
-          if (autoDismissAfter > 0 && onDismiss) {
-            clearTimeout(dismissTimerRef.current);
-            dismissTimerRef.current = setTimeout(onDismiss, autoDismissAfter - 2500);
-          }
-        },
-      });
-      timelineRef.current = tl;
-
-      // Phase 1: Flash
-      tl.to('.level-flash', {
-        opacity: 1,
-        duration: 0.1,
-        ease: 'power2.in',
-      })
-        .to('.level-flash', {
-          opacity: 0,
-          duration: 0.3,
-          ease: 'power2.out',
-          onComplete: () => setPhase('badge'),
-        })
-        // Phase 2: Badge entrance
-        .from(
-          '.level-badge',
-          {
-            scale: 0,
-            rotation: -180,
-            duration: 0.6,
-            ease: 'back.out(1.7)',
-          },
-          '-=0.1'
-        )
-        // Phase 3: Level number
-        .from(
-          '.level-number',
-          {
-            scale: 0,
-            opacity: 0,
-            duration: 0.4,
-            ease: 'back.out(2)',
-            onComplete: () => {
-              setPhase('reveal');
-              // Fire confetti
-              if (enableComplexAnimations) {
-                fireConfetti();
-                setTimeout(() => fireConfetti(), 300);
-              }
-            },
-          },
-          '-=0.2'
-        )
-        // Phase 4: Title
-        .from(
-          '.level-title',
-          {
-            y: 30,
-            opacity: 0,
-            duration: 0.4,
-            ease: 'power2.out',
-          },
-          '-=0.1'
-        )
-        // Phase 5: Rewards (if any) - only animate if element exists
-        if (rewards && (rewards.coins || rewards.unlocks?.length)) {
-          tl.from(
-            '.level-rewards',
-            {
-              y: 20,
-              opacity: 0,
-              duration: 0.4,
-              ease: 'power2.out',
-              onComplete: () => setPhase('rewards'),
-            },
-            '-=0.1'
-          );
-        } else {
-          // No rewards, just set phase
-          tl.call(() => setPhase('rewards'));
-        }
-        // Pulse the badge
-        tl
-        .to('.level-badge', {
-          scale: 1.05,
-          duration: 0.3,
-          yoyo: true,
-          repeat: 1,
-          ease: 'power1.inOut',
-        });
-    }, container);
-    }); // end dynamic import
-
-    return () => {
-      clearTimeout(dismissTimerRef.current);
-      ctx?.revert();
-      timelineRef.current?.kill();
-    };
-  }, [show, prefersReducedMotion, enableComplexAnimations, autoDismissAfter, onDismiss, rewards]);
+    if (!show) { setRolled(false); return undefined; }
+    if (still) { setRolled(true); return undefined; }
+    const roll = setTimeout(() => {
+      setRolled(true);
+      if (enableComplexAnimations) {
+        fireConfetti();
+        setTimeout(() => fireConfetti(), 300);
+      }
+    }, ROLL_AT_MS);
+    return () => clearTimeout(roll);
+  }, [show, still, enableComplexAnimations]);
 
   // Auto dismiss
   useEffect(() => {
@@ -245,13 +144,20 @@ export function LevelUpCelebration({
     );
   }
 
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { type: 'spring' as const, stiffness: 420, damping: 26, delay },
+  });
+  const shownLevel = rolled ? level : Math.max(level - 1, 1);
+
   return (
     <AnimatePresence>
       {show && (
         <m.div role="dialog" aria-modal="true"
-          ref={containerRef}
+          data-testid="level-up"
           className={cn(
-            'fixed inset-0 z-60 flex items-center justify-center',
+            'fixed inset-0 z-60 flex items-center justify-center overflow-hidden',
             className
           )}
           exit={{ opacity: 0 }}
@@ -261,152 +167,122 @@ export function LevelUpCelebration({
           {/* Backdrop */}
           <div className="absolute inset-0 bg-neo-navy" />
 
-          {/* Flash overlay */}
-          <div
-            className="level-flash absolute inset-0 bg-neo-lime opacity-0 pointer-events-none"
-          />
-
-          {/* Radial glow */}
+          {/* Sun rays turning behind the coin, and a glow that swells when the number rolls */}
+          {lively && <div aria-hidden className={styles.rays} />}
           {enableGlowEffects && !isLowEnd && (
-            <m.div
-              className="absolute inset-0 pointer-events-none"
-              animate={{
-                background: [
-                  'radial-gradient(circle at center, rgba(255,225,53,0.2) 0%, transparent 50%)',
-                  'radial-gradient(circle at center, rgba(255,225,53,0.4) 0%, transparent 60%)',
-                  'radial-gradient(circle at center, rgba(255,225,53,0.2) 0%, transparent 50%)',
-                ],
-              }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
+            <div aria-hidden className={styles.glow} data-rolled={rolled ? 'true' : 'false'} />
           )}
 
-          {/* Main content */}
-          <m.div
-            className="relative z-10 text-center px-4"
-            initial={prefersReducedMotion ? false : { y: 24, scale: 0.96 }}
-            animate={{ y: 0, scale: 1 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-          >
-            {/* Badge container */}
-            <div ref={badgeRef} className="level-badge relative inline-block mb-6">
-              {/* Rotating ring */}
-              {!isLowEnd && (
-                <m.div
-                  className="absolute inset-0 rounded-full border-4 border-dashed border-neo-lime/50"
-                  style={{ margin: -8 }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-                />
-              )}
+          {/* Flash */}
+          <div aria-hidden className={cn('absolute inset-0 bg-neo-lime pointer-events-none', styles.flash)} />
 
-              {/* Main badge */}
-              <div
-                className="w-28 h-28 rounded-full bg-linear-to-br from-amber-300 via-yellow-400 to-amber-500 border-4 border-neo-black shadow-hard flex items-center justify-center"
-                style={{
-                  boxShadow: enableGlowEffects
-                    ? '6px 6px 0 black, 0 0 40px rgba(255,225,53,0.5)'
-                    : '6px 6px 0 black',
-                }}
-              >
-                {/* Icon background */}
-                <div className="absolute inset-4 rounded-full bg-amber-600/30 flex items-center justify-center">
-                  <LevelIcon className="w-10 h-10 text-amber-800/50" />
-                </div>
-
-                {/* Level number */}
-                <span className="level-number relative z-10 text-5xl font-black text-neo-black drop-shadow-[0_2px_0_rgba(255,255,255,0.3)]">
-                  {level}
-                </span>
-              </div>
-
-              {/* Particle burst — dispatched via SharedFxApp.spawnBurst('level-up-burst') */}
-            </div>
-
-            {/* Title */}
-            <h2 className="level-title text-3xl md:text-4xl font-black text-neo-lime mb-2 drop-shadow-[0_4px_0_black]">
+          {/* One column: every piece has its own row, so nothing sits on top of the title */}
+          <div className="relative z-10 flex w-full max-w-sm flex-col items-center px-6 text-center">
+            <m.span
+              data-testid="level-up-sticker"
+              className="relative z-20 -mb-2 rounded-neo border-3 border-neo-black bg-neo-pink px-5 py-1.5 font-neo-display text-2xl font-black uppercase tracking-wide text-neo-white shadow-hard"
+              initial={{ scale: 2.4, rotate: -16, opacity: 0 }}
+              animate={{ scale: 1, rotate: -4, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 16, delay: 0.15 }}
+            >
               {t('levelUp.title')}
-            </h2>
+            </m.span>
 
-            <p className="level-title text-neo-white text-lg mb-4">
+            <m.div
+              ref={badgeRef}
+              className="level-badge relative mt-1"
+              initial={{ y: -120, scale: 0.4, rotate: -200 }}
+              animate={{ y: 0, scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.25 }}
+            >
+              {!isLowEnd && (
+                <span aria-hidden className={cn('absolute -inset-3 rounded-full border-4 border-dashed border-neo-lime/60', styles.ring)} />
+              )}
+              <m.div
+                className="relative flex h-36 w-36 items-center justify-center rounded-full border-4 border-neo-black bg-[radial-gradient(circle_at_50%_30%,#fff6b0_0%,#ffe135_45%,#ffb020_100%)] shadow-[6px_6px_0_#000,inset_0_-8px_0_rgba(150,80,0,0.3)]"
+                animate={rolled && lively ? { scale: [1, 1.18, 0.96, 1] } : { scale: 1 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+              >
+                <span aria-hidden className="absolute inset-3 rounded-full border-3 border-dashed border-amber-700/40" />
+                <LevelIcon aria-hidden className="absolute top-3 h-6 w-6 text-amber-800/60" />
+                <span className="level-number relative h-[3.5rem] overflow-hidden px-1 font-neo-display text-6xl font-black leading-[3.5rem] text-neo-black tabular-nums">
+                  <AnimatePresence initial={false} mode="popLayout">
+                    <m.span
+                      key={shownLevel}
+                      data-testid="level-up-number"
+                      className="block"
+                      initial={{ y: '100%' }}
+                      animate={{ y: 0 }}
+                      exit={{ y: '-100%' }}
+                      transition={{ type: 'spring', stiffness: 520, damping: 26 }}
+                    >
+                      {shownLevel}
+                    </m.span>
+                  </AnimatePresence>
+                </span>
+                {rolled && lively && <span aria-hidden className={styles.shock} />}
+              </m.div>
+
+              {/* The mascot cheers beside the coin: inside the coin's box, clear of the text below */}
+              <div className="pointer-events-none absolute -bottom-4 -end-[7.25rem]">
+                <CelebrationMascotWithEntrance
+                  variant="celebration"
+                  size="xs"
+                  delay={0.9}
+                />
+              </div>
+            </m.div>
+
+            <m.p {...rise(0.9)} className="level-title mt-6 font-neo-display text-xl font-black text-neo-lime drop-shadow-[0_3px_0_black]">
               {t('levelUp.reached', { level })}
-            </p>
+            </m.p>
 
             {title && (
-              <div data-testid="level-up-title" className="level-title mb-4 flex justify-center">
+              <m.div {...rise(1.05)} data-testid="level-up-title" className="level-title mt-3 flex justify-center">
                 <TitleBadge title={title} size="lg" announce />
-              </div>
+              </m.div>
             )}
 
-            {/* Rewards */}
             {rewards && (rewards.coins || rewards.unlocks?.length) && (
-              <div className="level-rewards space-y-2">
+              <m.div {...rise(1.15)} className="level-rewards mt-3 space-y-2">
                 {!!rewards.coins && (
-                  <m.div
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-neo bg-linear-to-r from-amber-400 to-yellow-400 border-3 border-neo-black shadow-hard"
-                    animate={
-                      enableGlowEffects
-                        ? {
-                            boxShadow: [
-                              '4px 4px 0 black',
-                              '4px 4px 0 black, 0 0 15px rgba(255,225,53,0.5)',
-                              '4px 4px 0 black',
-                            ],
-                          }
-                        : undefined
-                    }
-                    transition={{ duration: 1, repeat: Infinity }}
-                  >
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-neo bg-linear-to-r from-amber-400 to-yellow-400 border-3 border-neo-black shadow-hard">
                     <span className="text-xl">💰</span>
                     <span className="font-black text-neo-black">
                       +{rewards.coins} {t('common.coins')}
                     </span>
-                  </m.div>
+                  </div>
                 )}
-
-                {rewards.unlocks?.map((unlock, i) => (
-                  <m.div
-                    key={unlock}
-                    className="block text-neo-lime font-bold"
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                  >
+                {rewards.unlocks?.map((unlock) => (
+                  <div key={unlock} className="block text-neo-lime font-bold">
                     🔓 {unlock}
-                  </m.div>
+                  </div>
                 ))}
-              </div>
+              </m.div>
             )}
 
-            {action && <div className="relative z-10 mt-4 flex justify-center">{action}</div>}
+            {action && (
+              <m.div {...rise(1.25)} className="relative z-10 mt-5 flex justify-center">
+                {action}
+              </m.div>
+            )}
 
-            {/* Tap to continue */}
             <m.p
-              className="text-neo-white text-sm mt-6"
+              className="mt-6 text-sm font-bold text-neo-white/70"
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
+              animate={{ opacity: [0, 1, 0.55, 1] }}
+              transition={{ delay: 1.6, duration: 1.6 }}
             >
               {t('common.tapToContinue')}
             </m.p>
-
-            {/* Celebration Mascot - appears after reveal */}
-            {phase !== 'flash' && phase !== 'badge' && (
-              <div className="absolute bottom-8 end-8 sm:bottom-12 sm:end-12 pointer-events-none">
-                <CelebrationMascotWithEntrance
-                  variant="celebration"
-                  size="md"
-                  delay={0.8}
-                  className="drop-shadow-lg"
-                  clipBorder="none"
-                />
-              </div>
-            )}
-          </m.div>
+          </div>
         </m.div>
       )}
     </AnimatePresence>
   );
 }
+
+/** When the coin rolls from the old level to the new one. */
+export const ROLL_AT_MS = 750;
 
 export default LevelUpCelebration;

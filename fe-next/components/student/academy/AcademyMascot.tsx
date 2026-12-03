@@ -22,7 +22,7 @@ import type { AcademyMascotMood } from './academyMascotMood';
  */
 const CLEAR_ART: Partial<Record<MascotVariant, string>> = {
   happy: '/mascot/winner-calm.webp',
-  celebration: '/mascot/celebration-calm.webp',
+  celebration: '/mascot/event/party.webp',
   scared: '/mascot/scared-calm.webp',
   knight: '/mascot/knight-calm.webp',
   encouraging: '/mascot/encouraging-calm.webp',
