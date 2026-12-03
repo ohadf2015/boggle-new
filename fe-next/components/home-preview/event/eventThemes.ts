@@ -23,14 +23,14 @@ export interface EventOverride {
 const sprite = (id: string, bg: string, width: number, height: number): EventTheme => ({ id, art: `/mascot/event/${id}.webp`, bg, width, height });
 
 export const EVENT_THEMES: readonly EventTheme[] = [
-  sprite('pirate', 'bg-neo-orange', 520, 440),
+  sprite('pirate', 'bg-neo-cyan', 520, 440),
   sprite('astro', 'bg-neo-cyan', 445, 520),
   sprite('wizard', 'bg-neo-purple', 520, 508),
   sprite('party', 'bg-neo-lime', 492, 520),
   sprite('dj', 'bg-neo-pink', 520, 520),
   sprite('king', 'bg-neo-yellow', 388, 520),
   sprite('ninja', 'bg-neo-cream', 520, 445),
-  sprite('chef', 'bg-neo-orange', 497, 520),
+  sprite('chef', 'bg-neo-pink', 497, 520),
   sprite('hero', 'bg-neo-yellow', 520, 404),
   sprite('rocker', 'bg-neo-cyan', 483, 520),
   sprite('viking', 'bg-neo-lime', 479, 520),
@@ -47,18 +47,18 @@ export const EVENT_THEMES: readonly EventTheme[] = [
   sprite('hotdog', 'bg-neo-cyan', 455, 520),
   sprite('grandma', 'bg-neo-yellow', 419, 520),
   sprite('disco', 'bg-neo-pink', 420, 520),
-  sprite('scientist', 'bg-neo-orange', 497, 520),
+  sprite('scientist', 'bg-neo-lime', 497, 520),
   sprite('vampire', 'bg-neo-lime', 520, 482),
   sprite('robot', 'bg-neo-cyan', 501, 520),
   sprite('bee', 'bg-neo-pink', 457, 520),
   sprite('lifeguard', 'bg-neo-cyan', 520, 519),
   sprite('painter', 'bg-neo-cream', 496, 520),
   sprite('yoga', 'bg-neo-lime', 506, 520),
-  sprite('cactus', 'bg-neo-orange', 520, 500),
+  sprite('cactus', 'bg-neo-cream', 520, 500),
   sprite('sushi', 'bg-neo-pink', 520, 494),
   sprite('unicorn', 'bg-neo-yellow', 407, 520),
   sprite('builder', 'bg-neo-purple', 400, 520),
-  sprite('toothfairy', 'bg-neo-orange', 520, 438),
+  sprite('toothfairy', 'bg-neo-purple', 520, 438),
 ];
 
 /** Dated themes that take the day over the wardrobe (holidays). */

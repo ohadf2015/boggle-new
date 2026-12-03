@@ -2285,9 +2285,8 @@ const sv = {
     "event": {
       "play": "Spela dagens pussel",
       "playRisk": "Spela och rädda din svit",
-      "slingHint": "Dra ner mig och släpp",
-      "pull": "Dra för att öppna",
-      "pullRisk": "Dra och rädda din svit",
+      "pull": "Svep för att spela",
+      "pullRisk": "Svep och rädda din svit",
       "openAria": "Öppna dagens utmaning",
       "doneCta": "Öppna dagens pussel",
       "nextIn": "Nästa pussel om {time}",

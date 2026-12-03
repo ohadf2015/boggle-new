@@ -2285,9 +2285,8 @@ const en = {
     "event": {
       "play": "Play today's puzzles",
       "playRisk": "Play to save your streak",
-      "slingHint": "Pull me down, then let go",
-      "pull": "Pull to open",
-      "pullRisk": "Pull to save your streak",
+      "pull": "Slide to play",
+      "pullRisk": "Slide to save your streak",
       "openAria": "Open today's daily challenge",
       "doneCta": "Open today's puzzles",
       "nextIn": "Next puzzle in {time}",

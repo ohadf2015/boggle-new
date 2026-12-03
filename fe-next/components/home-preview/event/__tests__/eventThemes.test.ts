@@ -25,6 +25,10 @@ describe('pickEventTheme', () => {
     expect(pickEventTheme('2026-12-27', [holiday]).id).not.toBe('xmas');
   });
 
+  it('never paints the home orange', () => {
+    expect(EVENT_THEMES.filter((t) => t.bg === 'bg-neo-orange')).toEqual([]);
+  });
+
   it('falls back to the first theme for an unreadable date', () => {
     expect(pickEventTheme('')).toBe(EVENT_THEMES[0]);
   });

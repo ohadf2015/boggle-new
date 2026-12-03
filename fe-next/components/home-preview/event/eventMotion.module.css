@@ -61,24 +61,4 @@
 :global(html.holiday-christmas.holiday-live) .skin { background-color: var(--neo-holiday-red); }
 
 /* Slingshot. --py (px) and --pull (0..1) are written on the poster while a finger stretches the mascot. */
-.sling { transform: translateY(var(--py, 0px)) scale(calc(1 + var(--pull, 0) * 0.1), calc(1 - var(--pull, 0) * 0.14)); transform-origin: 50% 100%; }
-[data-stage='idle'] .sling { transition: transform 0.5s cubic-bezier(0.3, 1.9, 0.5, 1); }
-[data-stage='fly'] .sling, [data-stage='leave'] .sling { animation: fly 0.42s cubic-bezier(0.5, 0, 0.8, 0.35) forwards; }
-[data-stage='idle'] .teach { animation: teach 3.4s ease-in-out 2.6s infinite; }
-.rig { position: absolute; inset: 0; pointer-events: none; opacity: clamp(0, calc(var(--pull, 0) * 8), 1); }
-[data-stage='fly'] .rig, [data-stage='leave'] .rig { opacity: 0; }
-.bandL, .bandR { position: absolute; top: 80%; height: 6px; border-radius: 3px; background: black; transform-origin: 0 50%; width: hypot(92px, var(--py, 0px)); }
-.bandL { left: calc(50% - 92px); rotate: atan2(var(--py, 0px), 92px); }
-.bandR { left: calc(50% + 92px); rotate: calc(180deg - atan2(var(--py, 0px), 92px)); }
-.pegL, .pegR { position: absolute; top: calc(80% - 9px); width: 14px; height: 24px; border-radius: 7px; background: black; }
-.pegL { left: calc(50% - 99px); }
-.pegR { left: calc(50% + 85px); }
-.aim { position: absolute; left: calc(50% - 5px); bottom: calc(96% + var(--i) * 30px); width: 10px; height: 10px; border-radius: 50%; background: black; opacity: clamp(0, calc((var(--pull, 0) - var(--i) * 0.17) * 9), 1); scale: calc(1 - var(--i) * 0.12); }
-.brace { display: inline-block; transform: scale(calc(1 + var(--pull, 0) * 0.05)); }
-[data-stage='fly'] .brace, [data-stage='leave'] .brace { animation: burst 0.26s ease-in 0.2s forwards; }
-.shard { opacity: 0; animation: shard 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 
-@keyframes fly { 20% { transform: translateY(calc(var(--py, 0px) + 12px)) scale(1.16, 0.82); } 100% { transform: translateY(-170%) scale(0.8, 1.25); } }
-@keyframes teach { 0%, 72%, 100% { transform: none; } 82% { transform: translateY(16px) scale(1.07, 0.9); } 90% { transform: translateY(-10px) scale(0.96, 1.06); } }
-@keyframes burst { to { transform: scale(1.4); opacity: 0; } }
-@keyframes shard { from { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; } to { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); } }

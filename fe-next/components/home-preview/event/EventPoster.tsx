@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { Check, ChevronsDown, ChevronsRight, Play, Users } from 'lucide-react';
+import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { Check, ChevronsRight, Play, Users } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { holdWipe, leaveForWorld } from '@/components/daily/world/arrival';
@@ -17,7 +17,6 @@ import type { Language } from '@/types';
 import { EventStreak } from './EventStreak';
 import { pickEventTheme } from './eventThemes';
 import { usePullOpen, type PullVia } from './usePullOpen';
-import { useLaunch, type LaunchVia } from './useLaunch';
 import { useHolidayLook, type HolidayLook } from './holidayLook';
 import styles from './eventMotion.module.css';
 
@@ -40,13 +39,7 @@ export interface EventPosterProps {
   peek: ReactNode;
   /** A first-time player's quick play opens the coached first round instead. */
   onPlay?: () => void;
-  /** How a phone opens the daily: sling the mascot, or the older pull tab. */
-  launch?: 'sling' | 'pull';
 }
-
-/** The one-line switch between the two phone interactions. */
-export const PHONE_LAUNCH: 'sling' | 'pull' = 'sling';
-const HINT_KEY = 'lexiclash:home-sling-seen';
 
 const PILL = 'flex h-[52px] min-w-0 items-center gap-2 rounded-2xl border-[3px] border-black bg-black pe-3 ps-1.5 font-neo-display text-base font-bold leading-tight text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40 xl:h-14 xl:text-lg';
 const TWINKLES = [
@@ -70,7 +63,7 @@ function NextIn({ t }: { t: T }) {
   );
 }
 
-/** The home's one hero: today's daily as a poster in the day's colour and costume, opened by pulling its tab. */
+/** The home's one hero: today's daily as a poster in the day's colour and costume, opened by sliding on a phone, by a button on desktop. */
 const HOLIDAY_MASCOTS = [
   { key: 'hanukkah', src: '/holidays/m-hanukkah.webp', width: 416, height: 512 },
   { key: 'christmas', src: '/holidays/m-christmas.webp', width: 512, height: 443 },
@@ -92,7 +85,7 @@ function HolidayTag({ look, animate }: { look: HolidayLook; animate: boolean }) 
   );
 }
 
-export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, launch = PHONE_LAUNCH }: EventPosterProps) {
+export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay }: EventPosterProps) {
   const router = useRouter();
   const haptics = useHaptics();
   const { playSound } = useSoundEffects();
@@ -124,38 +117,19 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
   }, [router, href]);
 
   const onStep = useCallback(() => void haptics.selection(), [haptics]);
-  const onCommit = useCallback((via: PullVia | LaunchVia) => {
-    try {
-      localStorage.setItem(HINT_KEY, '1');
-    } catch {
-      /* storage blocked: the hint shows again next visit */
-    }
-    trackLandingCtaClick('home_daily_open', { via, launch, theme: holiday?.key ?? theme?.id ?? 'pending', streak, at_risk: atRisk, surface: 'home' });
+  const onCommit = useCallback((via: PullVia) => {
+    trackLandingCtaClick('home_daily_open', { via, theme: holiday?.key ?? theme?.id ?? 'pending', streak, at_risk: atRisk, surface: 'home' });
     if (holiday) leaveForWorld({ art: holiday.art, bg: holiday.bg });
     else if (theme) leaveForWorld({ art: theme.art, bg: theme.bg });
     void haptics.success();
     void playSound('swipeTransition', { requiresGameActive: false });
-  }, [theme, holiday, launch, streak, atRisk, haptics, playSound]);
+  }, [theme, holiday, streak, atRisk, haptics, playSound]);
   const onOpen = useCallback(() => {
     if (animate) holdWipe(holiday?.bg ?? theme?.bg ?? 'bg-neo-navy');
     router.push(href);
   }, [router, href, animate, holiday, theme]);
   const pull = usePullOpen({ steps: letters.length, dir, animate, onStep, onCommit, onOpen });
-  const sling = launch === 'sling';
-  const shot = useLaunch({ animate, enabled: sling && cleared === false, onTick: onStep, onCommit, onOpen });
-  const stage = sling ? shot.stage : pull.stage;
-  const flying = stage === 'fly' || stage === 'leave';
-
-  // Hidden until storage is read, so a returning player never sees the hint flash.
-  const [taught, setTaught] = useState(true);
-  useEffect(() => {
-    try {
-      setTaught(localStorage.getItem(HINT_KEY) !== null);
-    } catch {
-      /* storage blocked: no hint */
-    }
-  }, []);
-  const hint = sling && cleared === false && !taught && stage === 'idle';
+  const flying = pull.stage === 'leave';
 
   const [playHref, setPlayHref] = useState(() => quickPlayHref(lang, 'classic'));
   useEffect(() => {
@@ -174,7 +148,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
     onPlay();
   };
 
-  const opened = !sling && (pull.stage === 'open' || pull.stage === 'leave');
+  const opened = pull.stage === 'open' || pull.stage === 'leave';
   const reveal = cleared ? letters.length : pull.shown;
   const streakKnown = !streakLoading;
   const streakLabel = streak > 0 ? (atRisk ? t('dailyStreak.flame.atRisk', { n: streak }) : t('homePlay.event.streakDays', { n: streak })) : t('homePlay.event.streakStart');
@@ -185,10 +159,8 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
       aria-labelledby="hp-event-label"
       data-testid="hp-hero"
       data-theme={theme?.id ?? 'pending'}
-      ref={shot.root}
-      data-stage={stage}
-      onPointerDown={shot.skip}
-      className={`relative isolate flex h-[calc(100svh-124px)] max-h-[860px] min-h-[540px] flex-col overflow-hidden px-4 pb-4 pt-3 text-black [container-type:inline-size] lg:max-h-[1000px] lg:min-h-[600px] lg:px-10 lg:pb-8 lg:pt-6 ${styles.skin} ${theme?.bg ?? 'bg-neo-navy-elevated'}`}
+      data-stage={pull.stage}
+      className={`relative isolate flex h-[calc(100svh-124px)] max-h-[860px] min-h-[500px] flex-col overflow-hidden px-4 pb-4 pt-3 text-black [container-type:inline-size] lg:max-h-[1000px] lg:min-h-[600px] lg:px-10 lg:pb-8 lg:pt-6 ${styles.skin} ${theme?.bg ?? 'bg-neo-navy-elevated'}`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${styles.dots}`} />
 
@@ -217,7 +189,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
           className={`absolute inset-x-0 top-[3%] -rotate-[5deg] text-center font-neo-display text-[min(47cqw,22dvh)] font-bold leading-[0.8] tracking-tighter lg:static lg:text-start lg:text-[min(16cqw,36dvh)] xl:text-[min(18cqw,40dvh)] ${animate ? styles.slam : ''}`}
         >
           {number === null ? '' : (
-            <span className={animate ? styles.brace : 'inline-block'}>
+            <span className="inline-block">
               <span className="align-top text-[0.42em] opacity-80">#</span>
               {String(number).split('').map((digit, i) => (
                 <span key={i} className={animate ? styles.digit : 'inline-block'} style={animate ? { animationDelay: `${1.5 + i * 0.18}s` } : undefined}>{digit}</span>
@@ -226,34 +198,9 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
           )}
         </p>
 
-        {sling && animate && flying ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[22%] z-30 flex justify-center lg:end-auto lg:start-[22%] lg:top-[40%]">
-            {letters.map((ch, i) => {
-              const a = (i / Math.max(1, letters.length)) * Math.PI * 2 - Math.PI / 2;
-              return (
-                <span key={`${ch}-${i}`} className={`absolute flex h-11 w-10 items-center justify-center rounded-xl border-[3px] border-black bg-white font-neo-display text-2xl font-bold uppercase text-black shadow-[0_4px_0_0] shadow-neo-black ${i === 0 ? 'bg-neo-yellow' : ''} ${styles.shard}`} style={{ '--dx': `${Math.round(Math.cos(a) * 128)}px`, '--dy': `${Math.round(Math.sin(a) * 84)}px`, '--r': `${i % 2 ? 9 : -9}deg`, animationDelay: `${180 + i * 18}ms` } as CSSProperties}>{ch}</span>
-              );
-            })}
-          </div>
-        ) : null}
-
         {theme ? (
-          <div className={`absolute bottom-[26px] start-1/2 ${flying || pull.stage === 'leave' ? 'z-40' : ''} h-[min(60%,270px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
-            {sling && animate ? (
-              <span aria-hidden="true" className={`lg:hidden ${styles.rig}`}>
-                <i className={styles.bandL} />
-                <i className={styles.bandR} />
-                <i className={styles.pegL} />
-                <i className={styles.pegR} />
-                {[0, 1, 2, 3, 4].map((n) => <i key={n} className={styles.aim} style={{ '--i': n } as CSSProperties} />)}
-              </span>
-            ) : null}
-            <div
-              data-testid="hp-event-sling"
-              aria-hidden="true"
-              {...(sling ? shot.bind : {})}
-              className={`relative h-full ${sling && cleared === false ? 'pointer-coarse:touch-none pointer-coarse:select-none' : ''} ${sling && animate ? `${styles.sling} ${hint ? styles.teach : ''}` : ''}`}
-            >
+          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(60%,270px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
+            <div aria-hidden="true" className="relative h-full">
               {/* eslint-disable-next-line @next/next/no-img-element -- one keyed sprite; it is the hero image and is fetched first */}
               <img
                 data-testid="hp-event-mascot"
@@ -274,15 +221,6 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
               )) : null}
             </div>
           </div>
-        ) : null}
-
-        {hint ? (
-          <p data-testid="hp-event-hint" className={`pointer-events-none absolute inset-x-0 bottom-[-4px] z-20 flex justify-center lg:hidden ${animate ? styles.rise : ''}`}>
-            <span className="flex items-center gap-1 rounded-full bg-black px-2.5 py-1 font-neo-display text-xs font-bold text-neo-cream">
-              <ChevronsDown className={`h-3.5 w-3.5 ${animate ? styles.blink : ''}`} strokeWidth={3.5} aria-hidden="true" />
-              {t('homePlay.event.slingHint')}
-            </span>
-          </p>
         ) : null}
 
         {cleared ? (
@@ -317,30 +255,12 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
               <Check className="h-6 w-6 text-neo-lime" strokeWidth={3.5} aria-hidden="true" />
               {t('homePlay.event.doneCta')}
             </Link>
-          ) : sling ? (
-            cleared === false ? (
-              <button
-                type="button"
-                data-hero-primary
-                data-testid="hp-event-launch"
-                onClick={(e) => shot.launch(e.detail === 0 ? 'key' : 'tap')}
-                className={`flex h-[78px] w-full items-center gap-3 rounded-[26px] border-[3px] border-black bg-black pe-4 ps-[5px] text-start font-neo-display text-xl font-bold uppercase leading-tight tracking-wide text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream xl:h-[92px] ${animate ? styles.rise : ''}`}
-              >
-                <span className="relative flex h-[62px] w-[84px] shrink-0 items-center justify-center overflow-hidden rounded-[20px] border-[3px] border-black bg-neo-lime shadow-[inset_0_-6px_0_0_rgba(0,0,0,0.25)] xl:h-[76px] xl:w-[104px]">
-                  {animate && stage === 'idle' ? <span aria-hidden="true" className={styles.glint} /> : null}
-                  <Play className="h-8 w-8 fill-black text-black rtl:-scale-x-100 lg:h-10 lg:w-10" strokeWidth={3} aria-hidden="true" />
-                </span>
-                <span className="line-clamp-2 min-w-0 flex-1 text-[19px] xl:text-[26px]">{t(atRisk ? 'homePlay.event.playRisk' : 'homePlay.event.play')}</span>
-              </button>
-            ) : (
-              <span aria-hidden="true" data-testid="hp-event-track" data-state="pending" className="block h-[78px] rounded-[26px] border-[3px] border-black bg-black lg:h-[92px]" />
-            )
           ) : (
             <div
               ref={pull.track}
               data-testid="hp-event-track"
               data-state={cleared === null ? 'pending' : 'ready'}
-              className={`relative h-[78px] rounded-[26px] border-[3px] border-black bg-black lg:h-[92px] ${animate ? styles.rise : ''}`}
+              className={`relative h-[78px] rounded-[26px] border-[3px] border-black bg-black lg:hidden ${animate ? styles.rise : ''}`}
             >
               {cleared === false ? (
                 <>
@@ -366,6 +286,23 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
               ) : null}
             </div>
           )}
+          {cleared ? null : cleared === false ? (
+            <button
+              type="button"
+              data-hero-primary
+              data-testid="hp-event-launch"
+              onClick={(e) => pull.open(e.detail === 0 ? 'key' : 'tap')}
+              className={`hidden h-[92px] w-full items-center gap-3 rounded-[26px] border-[3px] border-black bg-black pe-4 ps-[5px] text-start font-neo-display font-bold uppercase leading-tight tracking-wide text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream lg:flex ${animate ? styles.rise : ''}`}
+            >
+              <span className="relative flex h-[76px] w-[104px] shrink-0 items-center justify-center overflow-hidden rounded-[20px] border-[3px] border-black bg-neo-lime shadow-[inset_0_-6px_0_0_rgba(0,0,0,0.25)]">
+                {animate && pull.stage === 'idle' ? <span aria-hidden="true" className={styles.glint} /> : null}
+                <Play className="h-10 w-10 fill-black text-black rtl:-scale-x-100" strokeWidth={3} aria-hidden="true" />
+              </span>
+              <span className="line-clamp-2 min-w-0 flex-1 text-[22px] xl:text-[26px]">{t(atRisk ? 'homePlay.event.playRisk' : 'homePlay.event.play')}</span>
+            </button>
+          ) : (
+            <span aria-hidden="true" className="hidden h-[92px] rounded-[26px] border-[3px] border-black bg-black lg:block" />
+          )}
 
           <div className={`mt-2 flex min-h-8 items-center justify-center lg:justify-start ${cleared ? '' : 'lg:hidden'} ${animate ? styles.peek : ''}`}>{cleared ? <NextIn t={t} /> : peek}</div>
 
@@ -386,7 +323,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
         </div>
       </div>
 
-      {stage === 'leave' && animate ? <span aria-hidden="true" className={`pointer-events-none absolute bottom-[150px] left-1/2 z-30 h-24 w-24 rounded-full ${holiday?.bg ?? theme?.bg ?? 'bg-neo-navy'} ${styles.wipe}`} /> : null}
+      {pull.stage === 'leave' && animate ? <span aria-hidden="true" className={`pointer-events-none absolute bottom-[150px] left-1/2 z-30 h-24 w-24 rounded-full ${holiday?.bg ?? theme?.bg ?? 'bg-neo-navy'} ${styles.wipe}`} /> : null}
     </section>
   );
 }

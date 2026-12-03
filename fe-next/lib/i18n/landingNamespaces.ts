@@ -64,8 +64,6 @@ export const LANDING_NAMESPACES = [
   // page, including the landing before the full catalogue upgrades in.
   'system',
   'pwa',
-  // Homepage hero EditAvatarButton opens AvatarBuilderModal before the full
-  // catalogue upgrades in (~2KiB); without it the editor paints raw keys.
   'avatarBuilder',
 ] as const;
 

@@ -116,5 +116,5 @@ export function usePullOpen({ steps, dir, animate, onStep, onCommit, onOpen }: P
     auto('key');
   };
 
-  return { track, handle, shown, stage, bind: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onKeyDown } };
+  return { track, handle, shown, stage, open: auto, bind: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onKeyDown } };
 }
