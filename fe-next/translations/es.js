@@ -22984,7 +22984,7 @@ const es = {
       "studyBack": "Atrás",
       "studyNext": "Siguiente",
       "studyDone": "Ya me las sé",
-      "studyReadyLocked": "Repasa las {count} palabras para poder marcar listo",
+      "studyReadyLocked": "Repasa {count} palabras para poder marcar listo",
       "studyLearned_one": "{count} palabra aprendida",
       "studyLearned_other": "{count} palabras aprendidas"
     },
@@ -22999,7 +22999,7 @@ const es = {
       "wrongLead": "Tranqui, es esta:",
       "next": "Siguiente",
       "practiceAgain": "Practicar otra vez",
-      "readyLocked": "Aprende las {count} palabras para poder marcar listo",
+      "readyLocked": "Aprende {count} palabras para poder marcar listo",
       "quickRecall": "Repaso rápido",
       "finished": "¡Las recordaste todas!",
       "wrongComeback": "Esta palabra vuelve en un ratito, así que tendrás otra oportunidad.",

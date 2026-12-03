@@ -33,6 +33,7 @@ interface LobbyLearnRecallProps {
 type Phase = 'meet' | 'quiz' | 'learned';
 
 const BUILD_MAX_LETTERS = 12;
+const clock = () => Date.now();
 /** READY waits for one short round: a 30-word list queued whole left classes starting without their students. */
 export const LOBBY_ROUND_WORDS = 6;
 
@@ -87,7 +88,7 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
     setRun({ summary, newBest: best > 0 && summary.score > best });
     setBest((b) => Math.max(b, summary.score));
     if (!studied) {
-      trackEduStudyCompleted({ words: count, seconds: Math.round((Date.now() - startedAt.current) / 1000) });
+      trackEduStudyCompleted({ words: count, seconds: Math.round((clock() - startedAt.current) / 1000) });
       onDone();
     }
     setPhase('learned');
@@ -148,7 +149,7 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
             })}
           </ul>
           <button type="button" data-testid="recall-start" onClick={() => {
-              startedAt.current = Date.now();
+              startedAt.current = clock();
               setPhase('quiz');
             }} className={cn(BUTTON, PRESS, quiet ? SECONDARY : 'min-h-14 border-neo-black edu-sky:border-neo-black bg-neo-lime edu-sky:bg-neo-lime text-lg text-neo-black edu-sky:text-neo-black')}>
             <Play className="size-5" aria-hidden="true" />

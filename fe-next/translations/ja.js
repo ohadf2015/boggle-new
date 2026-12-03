@@ -22972,7 +22972,7 @@ const ja = {
       "studyBack": "もどる",
       "studyNext": "つぎへ",
       "studyDone": "おぼえた！",
-      "studyReadyLocked": "{count}語ぜんぶ見たら「準備OK」を押せるよ",
+      "studyReadyLocked": "{count}語見たら「準備OK」を押せるよ",
       "studyLearned_one": "{count}語おぼえた",
       "studyLearned_other": "{count}語おぼえた"
     },
@@ -22987,7 +22987,7 @@ const ja = {
       "wrongLead": "だいじょうぶ、正解はこれ：",
       "next": "次へ",
       "practiceAgain": "もう一度練習する",
-      "readyLocked": "{count}語ぜんぶおぼえたら「準備OK」を押せるよ",
+      "readyLocked": "{count}語おぼえたら「準備OK」を押せるよ",
       "quickRecall": "クイック復習",
       "finished": "全部思い出せた。すごい！",
       "wrongComeback": "この単語はもうすぐまた出てくるから、もう一回チャレンジできるよ。",

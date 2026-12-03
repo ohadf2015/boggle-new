@@ -10,6 +10,7 @@ import { useTrialReminderBanner } from '@/lib/education/useTrialReminderBanner';
 import { isPolarTrialDay10Expiring, polarTrialDaysLeft } from '@/lib/education/polarTrial';
 import { isTrialReminderWindow } from '@/lib/education/trial';
 import { isPolarTrialChargeSoon } from '@/lib/education/polarTrialDayBefore';
+import { winbackRecallDue } from '@/lib/education/teacherWinback';
 import { useTeacherWinbackDismiss } from '@/hooks/useTeacherWinbackDismiss';
 import { selectTeacherBanner } from './teacherBannerSelect';
 
@@ -50,7 +51,8 @@ export function useTeacherBanner() {
     }),
     cancelAtPeriodEnd: pro.cancelAtPeriodEnd,
     trialExpiringDismissed: expiring.dismissed,
-    approved: access.latestRequest?.status === 'approved',
+    approved: access.latestRequest?.status === 'approved'
+      && winbackRecallDue(access.latestRequest.reviewed_at ?? access.latestRequest.created_at, nowMs),
     winbackDismissed: winback.dismissed,
   });
 

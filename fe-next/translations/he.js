@@ -22933,7 +22933,7 @@ const he = {
       "studyBack": "הקודם",
       "studyNext": "הבא",
       "studyDone": "סיימתי ללמוד",
-      "studyReadyLocked": "קודם עוברים על כל {count} המילים, ואז אפשר ללחוץ 'מוכן'",
+      "studyReadyLocked": "קודם עוברים על {count} מילים, ואז אפשר ללחוץ 'מוכן'",
       "studyLearned_one": "מילה אחת נלמדה",
       "studyLearned_other": "{count} מילים נלמדו"
     },
@@ -22948,7 +22948,7 @@ const he = {
       "wrongLead": "לא נורא, זאת המילה:",
       "next": "הבא",
       "practiceAgain": "לתרגל שוב",
-      "readyLocked": "קודם לומדים את כל {count} המילים, ואז אפשר ללחוץ 'מוכן'",
+      "readyLocked": "קודם לומדים {count} מילים, ואז אפשר ללחוץ 'מוכן'",
       "quickRecall": "חזרה מהירה",
       "finished": "זכרתם את כולן. כל הכבוד!",
       "wrongComeback": "המילה הזאת תחזור עוד מעט, ותהיה לכם עוד הזדמנות.",

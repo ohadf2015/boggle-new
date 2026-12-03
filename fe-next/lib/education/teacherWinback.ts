@@ -26,6 +26,12 @@ export function teacherWinbackEligible(s: TeacherWinbackSignals): boolean {
   return s.approved && !s.hasPro && !s.trialUsed && !s.activeTrial && !s.dismissed;
 }
 
+const RECALL_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
+
+export function winbackRecallDue(approvedAt: string | null | undefined, nowMs: number): boolean {
+  return nowMs - Date.parse(approvedAt ?? '') >= RECALL_AFTER_MS;
+}
+
 export function isTeacherWinbackDismissed(storage: StorageLike): boolean {
   try {
     return storage?.getItem?.(TEACHER_WINBACK_DISMISS_KEY) === 'true';

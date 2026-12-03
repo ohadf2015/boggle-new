@@ -22972,7 +22972,7 @@ const sv = {
       "studyBack": "Tillbaka",
       "studyNext": "Nästa",
       "studyDone": "Jag kan dem",
-      "studyReadyLocked": "Gå igenom alla {count} ord för att bli redo",
+      "studyReadyLocked": "Gå igenom {count} ord för att bli redo",
       "studyLearned_one": "{count} ord klart",
       "studyLearned_other": "{count} ord klara"
     },
@@ -22987,7 +22987,7 @@ const sv = {
       "wrongLead": "Ingen fara, det är det här:",
       "next": "Nästa",
       "practiceAgain": "Öva igen",
-      "readyLocked": "Lär dig alla {count} ord för att bli redo",
+      "readyLocked": "Lär dig {count} ord för att bli redo",
       "quickRecall": "Snabbrepetition",
       "finished": "Alla rätt. Snyggt!",
       "wrongComeback": "Ordet kommer tillbaka snart, så du får försöka igen.",
