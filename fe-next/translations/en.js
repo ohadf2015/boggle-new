@@ -978,9 +978,6 @@ const en = {
   // @eduPickers:end
   // @eduBoss:start
   "wordSiege": {
-    "soloHow": "Pick the word that matches the meaning to fire. Three in a row freezes the monsters.",
-    "start": "Start",
-    "playAgain": "Play again",
     "title": "Word Siege",
     "cardHow": "The whole class defends one castle. Every word fires a cannon.",
     "howto": "Longer words hit harder. 6+ letters upgrade the tower. Lesson words strike every lane.",
@@ -1001,6 +998,292 @@ const en = {
     "hit": "Hit {n}",
     "upgraded": "Tower up!",
     "lessonStrike": "Lesson strike!"
+  },
+  "wordSiegeTd": {
+    "hone": "Hone {n}/{max}",
+    "honeBlurb": "+{pct}% damage per rank. Each rank costs more.",
+    "difficulty": {
+      "title": "Difficulty",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard",
+      "easyBlurb": "Weaker enemies, more gold",
+      "normalBlurb": "The full siege",
+      "hardBlurb": "Tougher, scores x1.3"
+    },
+    "tips": {
+      "build": "Tap the glowing pad to build your first tower.",
+      "combo": "Build right next to it. Neighbours combo.",
+      "upgrade": "Tap your tower and upgrade it.",
+      "barracks": "Barracks put soldiers on the road to hold enemies.",
+      "ward": "Glowing enemies carry a ward. Give a tower the word for this meaning.",
+      "strike": "Meter full! Tap Rune strike.",
+      "branch": "Level 3 splits in two. Pick a style.",
+      "boss": "A boss! If it reaches the castle, you lose.",
+      "gotIt": "Got it",
+      "go": "Go",
+      "skip": "Skip tips",
+      "replay": "Replay tips"
+    },
+    "results": {
+      "score": "Score",
+      "newBestFor": "New {difficulty} best!",
+      "board": "Best runs on this device",
+      "waveShort": "W{n}",
+      "reasonBoss": "{name} reached the castle.",
+      "reasonLeaks": "Too many enemies got through.",
+      "tiers": {
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold",
+        "legend": "Legend"
+      },
+      "lines": {
+        "waves": "Waves cleared",
+        "victory": "Victory",
+        "lives": "Lives left",
+        "bosses": "Bosses slain",
+        "lesson": "Word power",
+        "combos": "Combos",
+        "efficiency": "Gold well spent",
+        "speed": "Early waves",
+        "idle": "Idle gold"
+      },
+      "tips": {
+        "tunnel": "Tip: guard the tunnel with a tower beside it.",
+        "spend": "Tip: spend gold as it comes in.",
+        "upgrade": "Tip: upgrade towers before building more.",
+        "runes": "Tip: inscribe the ward's word to break wards.",
+        "barracks": "Tip: barracks soldiers hold enemies in range.",
+        "combo": "Tip: pair different towers side by side."
+      },
+      "improve": {
+        "waves": "Next: hold more waves.",
+        "victory": "Next: hold all 15 waves.",
+        "lives": "Next: let fewer enemies through.",
+        "bosses": "Next: focus fire on bosses.",
+        "lesson": "Next: break more wards with the right words.",
+        "combos": "Next: try more tower pairs.",
+        "efficiency": "Next: upgrade what kills, sell less.",
+        "speed": "Next: send waves early for bonus gold.",
+        "idle": "Next: don't sit on gold. Hone your towers."
+      }
+    },
+    "title": "Word Siege",
+    "intro": "Build towers on the stone pads and hold fifteen waves. Some enemies carry a glowing ward with a word's meaning: a tower inscribed with the matching word breaks it. Neighbouring towers combo, and every boss changes the map.",
+    "start": "Start",
+    "playAgain": "Play again",
+    "close": "Close",
+    "mapLabel": "Tower defence map",
+    "padLabel": "Build pad {n}",
+    "lives": "Lives",
+    "gold": "Gold",
+    "wave": "Wave {n}/{total}",
+    "speed": "Speed x{n}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "mute": "Mute sound",
+    "unmute": "Turn sound on",
+    "nextWave": "Next wave",
+    "lastWave": "Final wave on the field",
+    "callWave": "Send wave",
+    "waveIn": "in {s}s",
+    "waveBanner": "Wave {n}",
+    "build": "Build a tower",
+    "tier": "Lv {n}",
+    "stats": "Damage {dmg} - Range {range}",
+    "maxed": "Max level",
+    "sell": "Sell +{gold}",
+    "tapPad": "Tap a stone pad to build or upgrade a tower.",
+    "towersTitle": "Towers",
+    "wavesTitle": "Waves",
+    "towers": {
+      "arrow": {
+        "name": "Archer",
+        "blurb": "Fast shots at one target. Armour blocks most of it."
+      },
+      "cannon": {
+        "name": "Cannon",
+        "blurb": "Splash damage on groups. Too slow to hit runners."
+      },
+      "frost": {
+        "name": "Frost",
+        "blurb": "Slows enemies down but barely hurts them."
+      },
+      "mage": {
+        "name": "Mage",
+        "blurb": "Magic goes through armour. Slow to recharge."
+      },
+      "barracks": {
+        "name": "Barracks",
+        "blurb": "Soldiers block the road and slow the wave."
+      }
+    },
+    "enemies": {
+      "grunt": "Goblin",
+      "brute": "Armoured brute",
+      "runner": "Runner",
+      "swarm": "Slime swarm",
+      "king": "Ogre King",
+      "golem": "Stone Golem",
+      "witch": "Frost Witch",
+      "tunneler": "Tunneler"
+    },
+    "meter": "Reinforcements",
+    "meterLocked": "Recharging",
+    "question": "Which word means this?",
+    "correct": "Correct! Pick your reinforcement",
+    "wrong": "The word was \"{word}\"",
+    "reinforce": {
+      "meteor": {
+        "name": "Meteor",
+        "blurb": "Smashes the biggest group, through armour"
+      },
+      "knights": {
+        "name": "Knights",
+        "blurb": "Block the road ahead of the enemy"
+      },
+      "freeze": {
+        "name": "Freeze",
+        "blurb": "Stops every enemy for 4 seconds"
+      },
+      "gold": {
+        "name": "Gold",
+        "blurb": "150 gold right now"
+      }
+    },
+    "won": "Castle saved!",
+    "lost": "The castle fell!",
+    "wonBody": "You held all {total} waves with {lives} lives left.",
+    "lostBody": "You reached wave {n} of {total}.",
+    "bossArrives": "{name} is coming!",
+    "comboHint": "Towers next to each other combo. The green tag shows what this pad would form.",
+    "stunned": "Knocked out by a boss",
+    "upgradeTo": "Upgrade to Lv {n}",
+    "rune": "Inscribe a rune word",
+    "runeHint": "Pick the word that matches the ward's meaning on the wave panel.",
+    "runeOn": "Rune: {word}",
+    "ward": "Ward:",
+    "strike": "Rune strike",
+    "strikeQuestion": "Which word breaks this ward?",
+    "offerTitle": "Pick a blessing",
+    "branches": {
+      "arrow": {
+        "0": {
+          "name": "Longbow",
+          "blurb": "Huge range, every 4th shot crits"
+        },
+        "1": {
+          "name": "Volley",
+          "blurb": "Three arrows at once"
+        }
+      },
+      "cannon": {
+        "0": {
+          "name": "Mortar",
+          "blurb": "Lobs giant shells from far away"
+        },
+        "1": {
+          "name": "Firebomb",
+          "blurb": "Shells leave enemies burning"
+        }
+      },
+      "frost": {
+        "0": {
+          "name": "Glacier",
+          "blurb": "Every 3rd hit freezes the target solid"
+        },
+        "1": {
+          "name": "Blizzard",
+          "blurb": "Chills everything around it, no aiming"
+        }
+      },
+      "mage": {
+        "0": {
+          "name": "Storm mage",
+          "blurb": "Bolts chain to 3 more enemies"
+        },
+        "1": {
+          "name": "Sunfire",
+          "blurb": "Melts armour, enemies take more damage"
+        }
+      },
+      "barracks": {
+        "0": {
+          "name": "Guardians",
+          "blurb": "Tough soldiers that hold the line"
+        },
+        "1": {
+          "name": "Berserkers",
+          "blurb": "Soldiers that hit hard"
+        }
+      }
+    },
+    "combos": {
+      "iceArrows": {
+        "name": "Ice arrows",
+        "blurb": "Arrows slow what they hit"
+      },
+      "runedArrows": {
+        "name": "Runed arrows",
+        "blurb": "Arrows go through armour"
+      },
+      "spotter": {
+        "name": "Spotter",
+        "blurb": "More range for both"
+      },
+      "shatter": {
+        "name": "Shatter",
+        "blurb": "Cannon hits slowed enemies 50% harder"
+      },
+      "firestorm": {
+        "name": "Firestorm",
+        "blurb": "Bigger blasts, stronger magic"
+      },
+      "storm": {
+        "name": "Storm",
+        "blurb": "Mage reaches further, frost slows more"
+      },
+      "drill": {
+        "name": "Drill",
+        "blurb": "Two of a kind fire faster"
+      },
+      "rally": {
+        "name": "Rally",
+        "blurb": "Soldiers get tougher, the tower hits harder"
+      }
+    },
+    "boons": {
+      "tithe": {
+        "name": "Tithe",
+        "blurb": "160 gold right now"
+      },
+      "sharpshot": {
+        "name": "Sharpshot",
+        "blurb": "All towers deal 15% more damage"
+      },
+      "masonry": {
+        "name": "Masonry",
+        "blurb": "Soldiers get 50% more health"
+      },
+      "scholar": {
+        "name": "Scholar",
+        "blurb": "The rune meter fills 50% faster"
+      },
+      "quartermaster": {
+        "name": "Quartermaster",
+        "blurb": "New towers cost 15% less"
+      },
+      "bulwark": {
+        "name": "Bulwark",
+        "blurb": "5 extra lives"
+      }
+    },
+    "events": {
+      "fog": "Fog: less range",
+      "bounty": "Bounty: more gold",
+      "rush": "Rush: faster spawns"
+    }
   },
   "classroomBoss": {
     "lessonHit": "LESSON HIT!",
@@ -14533,6 +14816,9 @@ const en = {
       "create": "Create assignment",
       "creating": "Creating...",
       "created": "Assignment created",
+      "shareReadyTitle": "Assignment ready — invite students",
+      "shareReadyBody": "Your assignment is live for {{name}}. Share the code or link so students can join and start right away.",
+      "shareDone": "Done",
       "error": "Couldn't create assignment",
       "missingFields": "Select a lesson and due date",
       "typeLabel": "Assignment type",

@@ -17,6 +17,7 @@
 import { createAssignment } from '@/lib/supabase/education/assignments';
 import type { Language, VocabularyWord } from '@/lib/supabase/education/types';
 import type { AssignmentFocusValue } from '@/lib/education/wordcraftAssignment';
+import type { TeacherPlan } from '@/lib/education/teacherOnboardingFunnel';
 import logger from '@/utils/logger';
 
 export interface NewLessonInput {
@@ -57,6 +58,8 @@ export async function createLessonAndAssign({
   createLesson,
   dueDate,
   practiceFocus,
+  locale,
+  plan,
 }: {
   lesson: NewLessonInput;
   teacherId: string;
@@ -64,6 +67,9 @@ export async function createLessonAndAssign({
   /** Local YYYY-MM-DD. Omitted stays null — the teacher can set it later. */
   dueDate?: string | null;
   practiceFocus?: AssignmentFocusValue | null;
+  /** Optional activation-funnel slices forwarded to createAssignment. */
+  locale?: string;
+  plan?: TeacherPlan;
 }): Promise<CreateLessonAndAssignResult> {
   const result = await createLesson({
     name: lesson.name,
@@ -109,6 +115,8 @@ export async function createLessonAndAssign({
       assignment_type: 'practice',
       ...(dueDate !== undefined ? { due_date: dueDate } : {}),
       ...(practiceFocus ? { practice_focus: practiceFocus } : {}),
+      ...(locale !== undefined ? { locale } : {}),
+      ...(plan !== undefined ? { plan } : {}),
     });
 
     if (assignment.error) {

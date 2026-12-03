@@ -978,9 +978,6 @@ const sv = {
   // @eduPickers:end
   // @eduBoss:start
   "wordSiege": {
-    "soloHow": "Välj ordet som passar betydelsen för att skjuta. Tre i rad fryser monstren.",
-    "start": "Starta",
-    "playAgain": "Spela igen",
     "title": "Ordbelägring",
     "cardHow": "Hela klassen försvarar ett slott. Varje ord avfyrar en kanon.",
     "howto": "Långa ord slår hårdare. 6 bokstäver eller fler uppgraderar tornet. Lektionsord träffar alla banor.",
@@ -1001,6 +998,292 @@ const sv = {
     "hit": "Träff {n}",
     "upgraded": "Tornet uppgraderat!",
     "lessonStrike": "Lektionsslag!"
+  },
+  "wordSiegeTd": {
+    "hone": "Slipa {n}/{max}",
+    "honeBlurb": "+{pct}% skada per nivå. Varje nivå kostar mer.",
+    "difficulty": {
+      "title": "Svårighet",
+      "easy": "Lätt",
+      "normal": "Normal",
+      "hard": "Svår",
+      "easyBlurb": "Svagare fiender, mer guld",
+      "normalBlurb": "Hela belägringen",
+      "hardBlurb": "Tuffare, poäng x1,3"
+    },
+    "tips": {
+      "build": "Tryck på den lysande plattan för att bygga ditt första torn.",
+      "combo": "Bygg precis bredvid. Grannar gör kombo.",
+      "upgrade": "Tryck på ditt torn och uppgradera det.",
+      "barracks": "Kasernen sätter soldater på vägen som håller fienden.",
+      "ward": "Lysande fiender bär en besvärjelse. Ge ett torn ordet för den här betydelsen.",
+      "strike": "Mätaren är full! Tryck på Runslag.",
+      "branch": "Nivå 3 delar sig i två. Välj en stil.",
+      "boss": "En boss! Når den slottet förlorar du.",
+      "gotIt": "Okej",
+      "go": "Kör",
+      "skip": "Inga tips",
+      "replay": "Visa tips igen"
+    },
+    "results": {
+      "score": "Poäng",
+      "newBestFor": "Nytt rekord på {difficulty}!",
+      "board": "Bästa spelen på den här enheten",
+      "waveShort": "V{n}",
+      "reasonBoss": "{name} nådde slottet.",
+      "reasonLeaks": "För många fiender tog sig igenom.",
+      "tiers": {
+        "bronze": "Brons",
+        "silver": "Silver",
+        "gold": "Guld",
+        "legend": "Legend"
+      },
+      "lines": {
+        "waves": "Vågor klarade",
+        "victory": "Seger",
+        "lives": "Liv kvar",
+        "bosses": "Bossar besegrade",
+        "lesson": "Ordkraft",
+        "combos": "Kombos",
+        "efficiency": "Väl använt guld",
+        "speed": "Tidiga vågor",
+        "idle": "Oanvänt guld"
+      },
+      "tips": {
+        "tunnel": "Tips: vakta tunneln med ett torn bredvid.",
+        "spend": "Tips: använd guldet när det kommer in.",
+        "upgrade": "Tips: uppgradera torn innan du bygger fler.",
+        "runes": "Tips: rista in besvärjelsens ord för att bryta den.",
+        "barracks": "Tips: kasernens soldater håller fienden kvar.",
+        "combo": "Tips: ställ olika torn bredvid varandra."
+      },
+      "improve": {
+        "waves": "Nästa gång: håll fler vågor.",
+        "victory": "Nästa gång: håll alla 15 vågor.",
+        "lives": "Nästa gång: släpp igenom färre fiender.",
+        "bosses": "Nästa gång: fokusera elden på bossar.",
+        "lesson": "Nästa gång: bryt fler besvärjelser med rätt ord.",
+        "combos": "Nästa gång: testa fler tornpar.",
+        "efficiency": "Nästa gång: uppgradera det som dödar, sälj mindre.",
+        "speed": "Nästa gång: skicka vågor tidigt för bonusguld.",
+        "idle": "Nästa gång: sitt inte på guldet. Slipa tornen."
+      }
+    },
+    "title": "Ordbelägring",
+    "intro": "Bygg torn på stenplattorna och håll emot femton vågor. Vissa fiender bär en lysande sköld med ett ords betydelse: ett torn med rätt ord inristat slår sönder den. Torn bredvid varandra kombar, och varje boss förändrar kartan.",
+    "start": "Starta",
+    "playAgain": "Spela igen",
+    "close": "Stäng",
+    "mapLabel": "Karta för tornförsvar",
+    "padLabel": "Byggplatta {n}",
+    "lives": "Liv",
+    "gold": "Guld",
+    "wave": "Våg {n}/{total}",
+    "speed": "Hastighet x{n}",
+    "pause": "Pausa",
+    "resume": "Fortsätt",
+    "mute": "Stäng av ljud",
+    "unmute": "Slå på ljud",
+    "nextWave": "Nästa våg",
+    "lastWave": "Sista vågen på fältet",
+    "callWave": "Skicka våg",
+    "waveIn": "om {s} s",
+    "waveBanner": "Våg {n}",
+    "build": "Bygg ett torn",
+    "tier": "Nv {n}",
+    "stats": "Skada {dmg} - Räckvidd {range}",
+    "maxed": "Högsta nivå",
+    "sell": "Sälj +{gold}",
+    "tapPad": "Tryck på en stenplatta för att bygga eller uppgradera ett torn.",
+    "towersTitle": "Torn",
+    "wavesTitle": "Vågor",
+    "towers": {
+      "arrow": {
+        "name": "Bågskytt",
+        "blurb": "Snabba skott mot ett mål. Rustning stoppar det mesta."
+      },
+      "cannon": {
+        "name": "Kanon",
+        "blurb": "Skada över ett område mot grupper. För långsam för löpare."
+      },
+      "frost": {
+        "name": "Frost",
+        "blurb": "Bromsar fiender men skadar dem knappt."
+      },
+      "mage": {
+        "name": "Magiker",
+        "blurb": "Magi går genom rustning. Laddar långsamt."
+      },
+      "barracks": {
+        "name": "Kasern",
+        "blurb": "Soldater blockerar vägen och bromsar vågen."
+      }
+    },
+    "enemies": {
+      "grunt": "Vätte",
+      "brute": "Bepansrad best",
+      "runner": "Löpare",
+      "swarm": "Slemsvärm",
+      "king": "Trollkungen",
+      "golem": "Stengolem",
+      "witch": "Frosthäxa",
+      "tunneler": "Tunnelgrävare"
+    },
+    "meter": "Förstärkning",
+    "meterLocked": "Laddar",
+    "question": "Vilket ord betyder detta?",
+    "correct": "Rätt! Välj din förstärkning",
+    "wrong": "Ordet var \"{word}\"",
+    "reinforce": {
+      "meteor": {
+        "name": "Meteor",
+        "blurb": "Krossar den största gruppen, rakt genom rustning"
+      },
+      "knights": {
+        "name": "Riddare",
+        "blurb": "Spärrar vägen framför fienden"
+      },
+      "freeze": {
+        "name": "Frys",
+        "blurb": "Stoppar alla fiender i 4 sekunder"
+      },
+      "gold": {
+        "name": "Guld",
+        "blurb": "150 guld direkt"
+      }
+    },
+    "won": "Slottet räddat!",
+    "lost": "Slottet föll!",
+    "wonBody": "Du höll emot alla {total} vågor med {lives} liv kvar.",
+    "lostBody": "Du nådde våg {n} av {total}.",
+    "bossArrives": "{name} kommer!",
+    "comboHint": "Torn bredvid varandra kombar. Den gröna etiketten visar vad den här plattan skulle ge.",
+    "stunned": "Utslaget av en boss",
+    "upgradeTo": "Uppgradera till nivå {n}",
+    "rune": "Rista in ett runord",
+    "runeHint": "Välj ordet som passar sköldens betydelse i vågpanelen.",
+    "runeOn": "Runa: {word}",
+    "ward": "Sköld:",
+    "strike": "Runslag",
+    "strikeQuestion": "Vilket ord bryter skölden?",
+    "offerTitle": "Välj en välsignelse",
+    "branches": {
+      "arrow": {
+        "0": {
+          "name": "Långbåge",
+          "blurb": "Enorm räckvidd, var fjärde pil är kritisk"
+        },
+        "1": {
+          "name": "Salva",
+          "blurb": "Tre pilar på en gång"
+        }
+      },
+      "cannon": {
+        "0": {
+          "name": "Mörsare",
+          "blurb": "Skjuter jättegranater långt ifrån"
+        },
+        "1": {
+          "name": "Brandbomb",
+          "blurb": "Granaterna sätter fiender i brand"
+        }
+      },
+      "frost": {
+        "0": {
+          "name": "Glaciär",
+          "blurb": "Var tredje träff fryser målet"
+        },
+        "1": {
+          "name": "Snöstorm",
+          "blurb": "Kyler allt runt omkring, utan att sikta"
+        }
+      },
+      "mage": {
+        "0": {
+          "name": "Stormmagiker",
+          "blurb": "Blixten hoppar till 3 fiender till"
+        },
+        "1": {
+          "name": "Solbrand",
+          "blurb": "Smälter rustning, fiender tar mer skada"
+        }
+      },
+      "barracks": {
+        "0": {
+          "name": "Väktare",
+          "blurb": "Tåliga soldater som håller linjen"
+        },
+        "1": {
+          "name": "Bärsärkar",
+          "blurb": "Soldater som slår hårt"
+        }
+      }
+    },
+    "combos": {
+      "iceArrows": {
+        "name": "Ispilar",
+        "blurb": "Pilarna bromsar det de träffar"
+      },
+      "runedArrows": {
+        "name": "Runpilar",
+        "blurb": "Pilarna går genom rustning"
+      },
+      "spotter": {
+        "name": "Spanare",
+        "blurb": "Mer räckvidd för båda"
+      },
+      "shatter": {
+        "name": "Krossa",
+        "blurb": "Kanonen gör 50% mer skada på bromsade fiender"
+      },
+      "firestorm": {
+        "name": "Eldstorm",
+        "blurb": "Större explosioner, starkare magi"
+      },
+      "storm": {
+        "name": "Storm",
+        "blurb": "Magikern når längre, frosten bromsar mer"
+      },
+      "drill": {
+        "name": "Drill",
+        "blurb": "Två likadana skjuter snabbare"
+      },
+      "rally": {
+        "name": "Samling",
+        "blurb": "Soldaterna blir tåligare, tornet slår hårdare"
+      }
+    },
+    "boons": {
+      "tithe": {
+        "name": "Tionde",
+        "blurb": "160 guld direkt"
+      },
+      "sharpshot": {
+        "name": "Skarpskytt",
+        "blurb": "Alla torn gör 15% mer skada"
+      },
+      "masonry": {
+        "name": "Murverk",
+        "blurb": "Soldaterna får 50% mer liv"
+      },
+      "scholar": {
+        "name": "Lärd",
+        "blurb": "Runmätaren fylls 50% snabbare"
+      },
+      "quartermaster": {
+        "name": "Kvartermästare",
+        "blurb": "Nya torn kostar 15% mindre"
+      },
+      "bulwark": {
+        "name": "Bålverk",
+        "blurb": "5 extra liv"
+      }
+    },
+    "events": {
+      "fog": "Dimma: kortare räckvidd",
+      "bounty": "Belöning: mer guld",
+      "rush": "Rusning: snabbare fiender"
+    }
   },
   "classroomBoss": {
     "lessonHit": "LEKTIONSTRÄFF!",
@@ -16831,6 +17114,9 @@ const sv = {
       "create": "Skapa uppgift",
       "creating": "Skapar...",
       "created": "Uppgift skapad",
+      "shareReadyTitle": "Uppgiften är klar — bjud in elever",
+      "shareReadyBody": "Din uppgift är live för {{name}}. Dela koden eller länken så att eleverna kan gå med och börja direkt.",
+      "shareDone": "Klar",
       "error": "Kunde inte skapa uppgift",
       "missingFields": "Välj en lektion och ett slutdatum",
       "typeLabel": "Uppgiftstyp",
