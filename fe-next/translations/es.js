@@ -978,9 +978,6 @@ const es = {
   // @eduPickers:end
   // @eduBoss:start
   "wordSiege": {
-    "soloHow": "Elige la palabra que encaja con el significado para disparar. Tres seguidas congelan a los monstruos.",
-    "start": "Empezar",
-    "playAgain": "Otra vez",
     "title": "Asedio de palabras",
     "cardHow": "Toda la clase defiende un castillo. Cada palabra dispara un cañón.",
     "howto": "Las palabras largas pegan más fuerte. Con 6 letras o más mejoras la torre. Las palabras de la lección golpean todos los carriles.",
@@ -1001,6 +998,292 @@ const es = {
     "hit": "Golpe {n}",
     "upgraded": "¡Torre mejorada!",
     "lessonStrike": "¡Golpe de lección!"
+  },
+  "wordSiegeTd": {
+    "hone": "Afilar {n}/{max}",
+    "honeBlurb": "+{pct}% de daño por rango. Cada rango cuesta más.",
+    "difficulty": {
+      "title": "Dificultad",
+      "easy": "Fácil",
+      "normal": "Normal",
+      "hard": "Difícil",
+      "easyBlurb": "Enemigos más débiles, más oro",
+      "normalBlurb": "El asedio completo",
+      "hardBlurb": "Más duro, puntos x1,3"
+    },
+    "tips": {
+      "build": "Toca la base que brilla para construir tu primera torre.",
+      "combo": "Construye justo al lado. Las vecinas hacen combo.",
+      "upgrade": "Toca tu torre y mejórala.",
+      "barracks": "El cuartel pone soldados en el camino para frenar enemigos.",
+      "ward": "Los enemigos que brillan llevan un sello. Dale a una torre la palabra de este significado.",
+      "strike": "¡Medidor lleno! Toca Golpe rúnico.",
+      "branch": "El nivel 3 se divide en dos. Elige un estilo.",
+      "boss": "¡Un jefe! Si llega al castillo, pierdes.",
+      "gotIt": "Entendido",
+      "go": "Vamos",
+      "skip": "Sin consejos",
+      "replay": "Ver consejos otra vez"
+    },
+    "results": {
+      "score": "Puntos",
+      "newBestFor": "¡Nuevo récord en {difficulty}!",
+      "board": "Mejores partidas en este dispositivo",
+      "waveShort": "O{n}",
+      "reasonBoss": "{name} llegó al castillo.",
+      "reasonLeaks": "Pasaron demasiados enemigos.",
+      "tiers": {
+        "bronze": "Bronce",
+        "silver": "Plata",
+        "gold": "Oro",
+        "legend": "Leyenda"
+      },
+      "lines": {
+        "waves": "Oleadas superadas",
+        "victory": "Victoria",
+        "lives": "Vidas restantes",
+        "bosses": "Jefes derrotados",
+        "lesson": "Poder de las palabras",
+        "combos": "Combos",
+        "efficiency": "Oro bien gastado",
+        "speed": "Oleadas adelantadas",
+        "idle": "Oro parado"
+      },
+      "tips": {
+        "tunnel": "Consejo: vigila el túnel con una torre al lado.",
+        "spend": "Consejo: gasta el oro en cuanto llega.",
+        "upgrade": "Consejo: mejora torres antes de construir más.",
+        "runes": "Consejo: graba la palabra del sello para romperlo.",
+        "barracks": "Consejo: los soldados del cuartel frenan a los enemigos.",
+        "combo": "Consejo: pon torres distintas una al lado de otra."
+      },
+      "improve": {
+        "waves": "La próxima: aguanta más oleadas.",
+        "victory": "La próxima: aguanta las 15 oleadas.",
+        "lives": "La próxima: deja pasar menos enemigos.",
+        "bosses": "La próxima: concentra el fuego en los jefes.",
+        "lesson": "La próxima: rompe más sellos con la palabra correcta.",
+        "combos": "La próxima: prueba más parejas de torres.",
+        "efficiency": "La próxima: mejora lo que mata y vende menos.",
+        "speed": "La próxima: adelanta oleadas para ganar oro extra.",
+        "idle": "La próxima: no guardes el oro. Afila tus torres."
+      }
+    },
+    "title": "Asedio de Palabras",
+    "intro": "Construye torres en las plataformas de piedra y aguanta quince oleadas. Algunos enemigos llevan un escudo brillante con el significado de una palabra: una torre grabada con la palabra correcta lo rompe. Las torres vecinas se combinan y cada jefe cambia el mapa.",
+    "start": "Empezar",
+    "playAgain": "Jugar otra vez",
+    "close": "Cerrar",
+    "mapLabel": "Mapa de defensa de torres",
+    "padLabel": "Plataforma {n}",
+    "lives": "Vidas",
+    "gold": "Oro",
+    "wave": "Oleada {n}/{total}",
+    "speed": "Velocidad x{n}",
+    "pause": "Pausa",
+    "resume": "Seguir",
+    "mute": "Silenciar",
+    "unmute": "Activar sonido",
+    "nextWave": "Próxima oleada",
+    "lastWave": "Última oleada en el campo",
+    "callWave": "Lanzar oleada",
+    "waveIn": "en {s} s",
+    "waveBanner": "Oleada {n}",
+    "build": "Construir torre",
+    "tier": "Nv {n}",
+    "stats": "Daño {dmg} - Alcance {range}",
+    "maxed": "Nivel máximo",
+    "sell": "Vender +{gold}",
+    "tapPad": "Toca una plataforma de piedra para construir o mejorar una torre.",
+    "towersTitle": "Torres",
+    "wavesTitle": "Oleadas",
+    "towers": {
+      "arrow": {
+        "name": "Arquero",
+        "blurb": "Disparos rápidos a un objetivo. La armadura frena casi todo."
+      },
+      "cannon": {
+        "name": "Cañón",
+        "blurb": "Daño en área contra grupos. Demasiado lento para los corredores."
+      },
+      "frost": {
+        "name": "Escarcha",
+        "blurb": "Frena a los enemigos, pero casi no hace daño."
+      },
+      "mage": {
+        "name": "Mago",
+        "blurb": "La magia atraviesa armaduras. Recarga lenta."
+      },
+      "barracks": {
+        "name": "Cuartel",
+        "blurb": "Los soldados bloquean el camino y frenan la oleada."
+      }
+    },
+    "enemies": {
+      "grunt": "Duende",
+      "brute": "Bruto acorazado",
+      "runner": "Corredor",
+      "swarm": "Enjambre de limos",
+      "king": "Rey Ogro",
+      "golem": "Gólem de piedra",
+      "witch": "Bruja de hielo",
+      "tunneler": "Excavador"
+    },
+    "meter": "Refuerzos",
+    "meterLocked": "Recargando",
+    "question": "¿Qué palabra significa esto?",
+    "correct": "¡Correcto! Elige tu refuerzo",
+    "wrong": "La palabra era \"{word}\"",
+    "reinforce": {
+      "meteor": {
+        "name": "Meteoro",
+        "blurb": "Aplasta al grupo más grande, aunque tenga armadura"
+      },
+      "knights": {
+        "name": "Caballeros",
+        "blurb": "Cortan el camino delante del enemigo"
+      },
+      "freeze": {
+        "name": "Congelar",
+        "blurb": "Detiene a todos los enemigos 4 segundos"
+      },
+      "gold": {
+        "name": "Oro",
+        "blurb": "150 de oro ahora mismo"
+      }
+    },
+    "won": "¡Castillo a salvo!",
+    "lost": "¡El castillo cayó!",
+    "wonBody": "Resististe las {total} oleadas con {lives} vidas de sobra.",
+    "lostBody": "Llegaste a la oleada {n} de {total}.",
+    "bossArrives": "¡Llega {name}!",
+    "comboHint": "Las torres juntas se combinan. La etiqueta verde muestra el combo que formaría esta plataforma.",
+    "stunned": "Aturdida por un jefe",
+    "upgradeTo": "Mejorar a Nv {n}",
+    "rune": "Graba una palabra rúnica",
+    "runeHint": "Elige la palabra que coincide con el significado del escudo en el panel de la oleada.",
+    "runeOn": "Runa: {word}",
+    "ward": "Escudo:",
+    "strike": "Golpe rúnico",
+    "strikeQuestion": "¿Qué palabra rompe este escudo?",
+    "offerTitle": "Elige una bendición",
+    "branches": {
+      "arrow": {
+        "0": {
+          "name": "Arco largo",
+          "blurb": "Alcance enorme, cada 4.º disparo es crítico"
+        },
+        "1": {
+          "name": "Ráfaga",
+          "blurb": "Tres flechas a la vez"
+        }
+      },
+      "cannon": {
+        "0": {
+          "name": "Mortero",
+          "blurb": "Lanza proyectiles enormes desde lejos"
+        },
+        "1": {
+          "name": "Bomba de fuego",
+          "blurb": "Los proyectiles dejan enemigos ardiendo"
+        }
+      },
+      "frost": {
+        "0": {
+          "name": "Glaciar",
+          "blurb": "Cada 3.er golpe congela al objetivo"
+        },
+        "1": {
+          "name": "Ventisca",
+          "blurb": "Congela todo a su alrededor, sin apuntar"
+        }
+      },
+      "mage": {
+        "0": {
+          "name": "Mago de tormenta",
+          "blurb": "Los rayos saltan a 3 enemigos más"
+        },
+        "1": {
+          "name": "Fuego solar",
+          "blurb": "Derrite la armadura, los enemigos reciben más daño"
+        }
+      },
+      "barracks": {
+        "0": {
+          "name": "Guardianes",
+          "blurb": "Soldados duros que aguantan la línea"
+        },
+        "1": {
+          "name": "Berserkers",
+          "blurb": "Soldados que pegan fuerte"
+        }
+      }
+    },
+    "combos": {
+      "iceArrows": {
+        "name": "Flechas de hielo",
+        "blurb": "Las flechas frenan a quien golpean"
+      },
+      "runedArrows": {
+        "name": "Flechas rúnicas",
+        "blurb": "Las flechas atraviesan la armadura"
+      },
+      "spotter": {
+        "name": "Vigía",
+        "blurb": "Más alcance para ambas"
+      },
+      "shatter": {
+        "name": "Quiebre",
+        "blurb": "El cañón hace un 50% más a enemigos frenados"
+      },
+      "firestorm": {
+        "name": "Tormenta de fuego",
+        "blurb": "Explosiones más grandes, magia más fuerte"
+      },
+      "storm": {
+        "name": "Tormenta",
+        "blurb": "El mago llega más lejos, el hielo frena más"
+      },
+      "drill": {
+        "name": "Instrucción",
+        "blurb": "Dos iguales disparan más rápido"
+      },
+      "rally": {
+        "name": "Arenga",
+        "blurb": "Soldados más duros, la torre pega más fuerte"
+      }
+    },
+    "boons": {
+      "tithe": {
+        "name": "Diezmo",
+        "blurb": "160 de oro ahora mismo"
+      },
+      "sharpshot": {
+        "name": "Puntería",
+        "blurb": "Todas las torres hacen un 15% más de daño"
+      },
+      "masonry": {
+        "name": "Albañilería",
+        "blurb": "Los soldados tienen un 50% más de vida"
+      },
+      "scholar": {
+        "name": "Erudito",
+        "blurb": "El medidor rúnico se llena un 50% más rápido"
+      },
+      "quartermaster": {
+        "name": "Intendente",
+        "blurb": "Las torres nuevas cuestan un 15% menos"
+      },
+      "bulwark": {
+        "name": "Baluarte",
+        "blurb": "5 vidas extra"
+      }
+    },
+    "events": {
+      "fog": "Niebla: menos alcance",
+      "bounty": "Recompensa: más oro",
+      "rush": "Avalancha: salen más rápido"
+    }
   },
   "classroomBoss": {
     "lessonHit": "¡GOLPE DE LECCIÓN!",

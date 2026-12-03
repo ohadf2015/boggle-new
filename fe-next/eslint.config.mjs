@@ -23,6 +23,7 @@ const PIXI_ALLOWED = [
   "components/holidays/arcade/kit/**",
   "components/holidays/arcade/family/**",
   "components/holidays/arcade/party/scenes/**",
+  "components/towerDefence/stage/**",
 ];
 const TEST_FILES = ["**/__tests__/**", "**/*.test.{ts,tsx}", "**/*.spec.{ts,tsx}", "e2e/**"];
 

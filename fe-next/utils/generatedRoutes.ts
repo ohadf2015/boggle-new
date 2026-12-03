@@ -83,6 +83,7 @@ export const PUBLIC_ROUTES: string[] = [
   "/dev/reward-chest",
   "/dev/siege",
   "/dev/streak",
+  "/dev/td",
   "/download-word-game-android",
   "/editorial-policy",
   "/education",

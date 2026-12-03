@@ -1,23 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { SoloSiege, type SiegeWord } from '@/components/education/siege/SoloSiege';
+import { WordSiegeTD } from '@/components/towerDefence/WordSiegeTD';
+import { SAMPLE_WORDS } from '@/components/towerDefence/sampleWords';
 import PartyChaos from '@/components/party/PartyChaos';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { emitMascotEvent } from '@/lib/blast/mascotBus';
 import type { MascotEvent } from '@/lib/blast/mascotState';
-
-const SAMPLE: SiegeWord[] = [
-  { word: 'orbit', meaning: 'The path a planet follows around a star' },
-  { word: 'comet', meaning: 'An icy body with a glowing tail' },
-  { word: 'planet', meaning: 'A large round body that circles a star' },
-  { word: 'galaxy', meaning: 'A huge system of billions of stars' },
-  { word: 'crater', meaning: 'A bowl-shaped hole left by an impact' },
-  { word: 'gravity', meaning: 'The force that pulls things together' },
-  { word: 'eclipse', meaning: 'When one space body hides another' },
-  { word: 'rocket', meaning: 'A vehicle pushed up by burning fuel' },
-];
 
 const GAGS: Array<[string, MascotEvent]> = [
   ['Duck hop', { kind: 'word-submitted', wordLength: 4, gemLetterUsed: false }],
@@ -33,11 +23,13 @@ export function GameLabClient() {
   const { language } = useLanguage();
   const { isAdmin } = useAuth();
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 text-neo-cream">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 text-neo-cream">
       <h1 className="font-neo-display text-3xl font-black uppercase">Game lab (beta)</h1>
       <section className="flex flex-col gap-2">
-        <h2 className="font-neo-display text-xl font-black">Word Siege, solo</h2>
-        <SoloSiege words={SAMPLE} />
+        <h2 className="font-neo-display text-xl font-black">Word Siege, solo tower defence</h2>
+        <div className="h-[min(88dvh,860px)]">
+          <WordSiegeTD words={SAMPLE_WORDS} />
+        </div>
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="font-neo-display text-xl font-black">Party gags (also play over every game for admins)</h2>
