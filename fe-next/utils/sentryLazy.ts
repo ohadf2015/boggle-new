@@ -42,7 +42,9 @@ export function loadSentry(): Promise<SentryModule> {
       }
       let S: SentryModule;
       try {
-        S = await import("@sentry/nextjs");
+        const mod = await import("@sentry/nextjs");
+        // The Node server gets the CommonJS build, with every function under `default`.
+        S = typeof mod.captureMessage === 'function' ? mod : (mod as unknown as { default: SentryModule }).default;
       } catch {
         // A tab left open across a deploy asks for an SDK chunk that no longer exists; ChunkErrorRecovery
         // reloads on the failed <script>, so the fire-and-forget callers just skip telemetry.
