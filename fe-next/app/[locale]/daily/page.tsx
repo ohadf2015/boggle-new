@@ -20,6 +20,7 @@ interface PageParams {
     whStreak?: string;
     whAvatar?: string; // Custom avatar image filename
     whScore?: string; // Rival score for "beat me" challenge
+    from?: string; // "home": the home poster opened the hub, never the wheel shortcut
   }>;
 }
 
@@ -294,7 +295,8 @@ export async function generateMetadata({ params, searchParams }: PageParams): Pr
  * fallback around those consumers SSRs "Loading Daily Challenge..." and
  * React #419 — do not put it back.
  */
-export default async function DailyChallengePage(_props: PageParams): Promise<React.JSX.Element> {
+export default async function DailyChallengePage({ searchParams }: PageParams): Promise<React.JSX.Element> {
+  const { from } = await searchParams;
   // No HomepageContentSection here. It rendered dailySeo.data.ts copy visibly below the hub
   // (2026-08-21, AdSense low-value-content remediation), but the hub is a `flex-1` child of
   // `body.screen-fit` (min-height:100dvh, flex column) — a content-sized sibling below it means
@@ -302,5 +304,5 @@ export default async function DailyChallengePage(_props: PageParams): Promise<Re
   // /multiplayer and /brain: "not show the faq in any game related screen". The copy is
   // untouched in dailySeo.data.ts and still feeds <meta> + JSON-LD via layout.tsx.
   // Pinned by app/[locale]/__tests__/appShellSeoContent.test.tsx.
-  return <DailyRedirect />;
+  return <DailyRedirect fromHome={from === 'home'} />;
 }

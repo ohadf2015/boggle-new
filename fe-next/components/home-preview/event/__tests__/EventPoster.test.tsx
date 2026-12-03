@@ -44,6 +44,21 @@ describe('EventPoster', () => {
     expect(screen.getByTestId('hp-event-mascot').getAttribute('src')).toBe(theme.art);
   });
 
+  it('given a teacher class bar, then it rides the top row (first on a phone) and the poster may grow to keep the slide on screen', () => {
+    renderPoster({ top: <div data-testid="home-teacher-class-card" /> });
+    const slot = screen.getByTestId('hp-event-top');
+    expect(slot.contains(screen.getByTestId('home-teacher-class-card'))).toBe(true);
+    expect(slot.className).toContain('order-first');
+    expect(slot.className).toContain('empty:hidden');
+    expect(slot.parentElement?.contains(screen.getByTestId('chip'))).toBe(true);
+    expect(screen.getByTestId('hp-hero').className).toContain('has-[[data-testid=home-teacher-class-card]]:h-auto');
+  });
+
+  it('given no top content, then no top slot is drawn', () => {
+    renderPoster();
+    expect(screen.queryByTestId('hp-event-top')).toBeNull();
+  });
+
   it('given no day yet, then nothing day-specific is painted', () => {
     renderPoster({ day: null });
     expect(screen.getByTestId('hp-hero').getAttribute('data-theme')).toBe('pending');
@@ -64,13 +79,13 @@ describe('EventPoster', () => {
 
   it('given the server render, then home already carries a real link to the daily', () => {
     renderPoster({ cleared: null });
-    expect(screen.getByTestId('hp-event-launch').getAttribute('href')).toBe('/en/daily');
+    expect(screen.getByTestId('hp-event-launch').getAttribute('href')).toBe('/en/daily?from=home');
   });
 
   it('given a click on the desktop button, then the daily world opens', () => {
     renderPoster();
     fireEvent.click(screen.getByTestId('hp-event-launch'), { detail: 1 });
-    expect(push).toHaveBeenCalledWith('/en/daily');
+    expect(push).toHaveBeenCalledWith('/en/daily?from=home');
     expect(track).toHaveBeenCalledWith('home_daily_open', expect.objectContaining({ via: 'tap' }));
   });
 
@@ -95,7 +110,7 @@ describe('EventPoster', () => {
   it('given Enter on the tab with motion off, then it opens the daily world at once and leaves the costume note', () => {
     renderPoster();
     fireEvent.keyDown(screen.getByTestId('hp-event-handle'), { key: 'Enter' });
-    expect(push).toHaveBeenCalledWith('/en/daily');
+    expect(push).toHaveBeenCalledWith('/en/daily?from=home');
     expect(track).toHaveBeenCalledWith('home_daily_open', expect.objectContaining({ via: 'key', theme: pickEventTheme(DAY).id }));
     expect(JSON.parse(sessionStorage.getItem('lexiclash:world-arrival') ?? '{}').art).toBe(pickEventTheme(DAY).art);
   });
@@ -108,7 +123,7 @@ describe('EventPoster', () => {
     fireEvent.pointerUp(handle, { pointerId: 1, clientX: 20 });
     expect(push).not.toHaveBeenCalled();
     act(() => void vi.advanceTimersByTime(2500));
-    expect(push).toHaveBeenCalledWith('/en/daily');
+    expect(push).toHaveBeenCalledWith('/en/daily?from=home');
     expect(track).toHaveBeenCalledWith('home_daily_open', expect.objectContaining({ via: 'tap' }));
     vi.useRealTimers();
   });
@@ -117,7 +132,7 @@ describe('EventPoster', () => {
     renderPoster({ cleared: true, streak: 6 });
     const primaries = document.querySelectorAll('[data-hero-primary]');
     expect(primaries).toHaveLength(1);
-    expect(primaries[0].getAttribute('href')).toBe('/en/daily');
+    expect(primaries[0].getAttribute('href')).toBe('/en/daily?from=home');
     expect(primaries[0].textContent).toContain('homePlay.event.doneCta');
     expect(screen.getByTestId('hp-event-next').textContent).toContain('homePlay.event.nextIn');
     expect(screen.queryByTestId('hp-event-handle')).toBeNull();

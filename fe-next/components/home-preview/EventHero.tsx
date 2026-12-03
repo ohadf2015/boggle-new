@@ -23,10 +23,12 @@ interface EventHeroProps {
   name: string | null;
   onPlay?: () => void;
   notice?: ReactNode;
+  /** A teacher's class bar for the poster's top row. */
+  top?: ReactNode;
 }
 
 /** The poster with the player around it: the profile chip, and today's board (a peek on phones, a rail on desktop). */
-export function EventHero({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, avatar, name, onPlay, notice }: EventHeroProps) {
+export function EventHero({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, avatar, name, onPlay, notice, top }: EventHeroProps) {
   const board = useEventBoard(day);
 
   return (
@@ -44,6 +46,7 @@ export function EventHero({ lang, t, animate, day, streak, streakLoading, atRisk
         peek={<EventBoardPeek state={board} t={t} />}
         onPlay={onPlay}
         notice={notice}
+        top={top}
       />
       <div className="mx-auto w-full max-w-[480px] px-4 pt-6 lg:absolute lg:bottom-8 lg:end-10 lg:top-24 lg:z-30 lg:w-[320px] lg:max-w-none lg:px-0 lg:pt-0">
         <EventBoard state={board} lang={lang} t={t} className="lg:h-full" />

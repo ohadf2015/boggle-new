@@ -19,7 +19,9 @@ import type { Language } from '@/types';
 const AUTO_WHEEL_SESSION_KEY = 'lexiclash_daily_auto_wheel';
 
 // Once per session: the wheel's exit goes back to /daily, which must then show the hub.
-function wantsAutoWheel(language: Language): boolean {
+// Never from home: the poster, its done button and its board link all promise the daily hub.
+function wantsAutoWheel(language: Language, fromHome: boolean): boolean {
+  if (fromHome) return false;
   if (new URLSearchParams(window.location.search).has('whName')) return false;
   if (hasWorldArrival()) return false;
   if (!hasEverPlayedWordHunt(language) && !hasEverPlayedWordWheel(language)) return false;
@@ -43,19 +45,24 @@ function DailyRivalChallengeCapture() {
   return null;
 }
 
-/** The /daily hub. Returning players skip it once per session and land in today's Word Wheel. */
-export default function DailyRedirect() {
+interface DailyRedirectProps {
+  /** Arrived from home (`?from=home`, read on the server): always the hub, never the wheel shortcut. */
+  fromHome?: boolean;
+}
+
+/** The /daily hub. Returning players who come from anywhere but home skip it once per session and land in today's Word Wheel. */
+export default function DailyRedirect({ fromHome = false }: DailyRedirectProps = {}) {
   const { language } = useLanguage();
   const router = useRouter();
   // False only while hydrating, so client navigations decide before the hub ever mounts.
   const canReadStorage = useSyncExternalStore(noopSubscribe, () => true, () => false);
-  const [autoWheel, setAutoWheel] = useState(() => canReadStorage && wantsAutoWheel(language as Language));
+  const [autoWheel, setAutoWheel] = useState(() => canReadStorage && wantsAutoWheel(language as Language, fromHome));
 
   // Read during render: the world uses the note up in its own effect, before this component's effect runs.
   const [launched] = useState(() => canReadStorage && hasWorldArrival());
 
   useEffect(() => {
-    if (launched || !wantsAutoWheel(language as Language)) return;
+    if (launched || !wantsAutoWheel(language as Language, fromHome)) return;
     try {
       sessionStorage.setItem(AUTO_WHEEL_SESSION_KEY, '1');
     } catch {
@@ -70,7 +77,7 @@ export default function DailyRedirect() {
       // On a cold load this can run before Next has initialized the app router.
       window.location.replace(url);
     }
-  }, [language, router, launched]);
+  }, [language, router, launched, fromHome]);
 
   if (autoWheel) return <DailyLoadingFallback mode="wordWheel" />;
 

@@ -12,6 +12,14 @@ export interface WorldArrival {
 }
 
 const KEY = 'lexiclash:world-arrival';
+
+/**
+ * Every way from home into the daily goes here. `from=home` is read by the /daily page on the
+ * server, so the hub never hands a home visitor straight to the wheel, whatever this device's storage says.
+ */
+export function dailyHubFromHome(lang: string): string {
+  return `/${lang}/daily?from=home`;
+}
 export const ARRIVAL_FRESH_MS = 8000;
 const BG = /^bg-neo-[a-z-]+$/;
 

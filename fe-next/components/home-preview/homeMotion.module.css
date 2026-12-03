@@ -38,6 +38,10 @@
   background-image: repeating-linear-gradient(-45deg, rgb(var(--neo-black) / 0.13) 0 6px, transparent 6px 14px);
   animation: hm-stripes 1.6s linear infinite;
 }
+.stripesLight {
+  /* The same drift on a black bar: faint cream stripes instead of black ones. */
+  background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--neo-cream) 7%, transparent) 0 6px, transparent 6px 14px);
+}
 @keyframes hm-stripes {
   from { transform: translateX(0); }
   to { transform: translateX(19.8px); }
