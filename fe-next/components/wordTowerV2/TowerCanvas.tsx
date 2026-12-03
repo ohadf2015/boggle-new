@@ -501,6 +501,7 @@ export default function TowerCanvas(props: Props) {
           groundY: scene.y,
           scale,
           floorPx: BLOCK_HEIGHT_PX,
+          floors: Math.floor(floorsAt(mAt(h * 0.5))),
           reducedMotion: !!p.reducedMotion,
         });
 

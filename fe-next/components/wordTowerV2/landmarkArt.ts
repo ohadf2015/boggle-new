@@ -1,9 +1,11 @@
 import { Assets, Container, Sprite, type Texture } from 'pixi.js';
-import { LANDMARKS, landmarkSrc } from '@/lib/wordTowerV2/landmarks';
+import { LANDMARKS, landmarkReveal, landmarkSrc } from '@/lib/wordTowerV2/landmarks';
 import logger from '@/utils/logger';
 
 /** Share of the stage width a landmark spans: big enough to be an event, behind the tower. */
 const WIDTH_SHARE = 0.55;
+/** Navy tint of a landmark not reached yet. */
+const SHADOW = 0x0a0e28;
 
 /** The sky landmarks. Art loads only once its floor is about to come into view. */
 export class LandmarkLayer {
@@ -11,10 +13,11 @@ export class LandmarkLayer {
   private readonly sprites = new Map<string, Sprite | 'loading'>();
 
   /** `yAt` maps a floor to screen y, with the same parallax as the other sky props. */
-  update(w: number, h: number, yAt: (floor: number) => number, ts: number, reducedMotion: boolean): void {
+  update(w: number, h: number, floors: number, yAt: (floor: number) => number, ts: number, reducedMotion: boolean): void {
     for (const l of LANDMARKS) {
       const y = yAt(l.floor);
-      const near = y > -h && y < h * 1.5;
+      const reveal = landmarkReveal(l.id, floors);
+      const near = reveal !== 'hidden' && y > -h && y < h * 1.5;
       const s = this.sprites.get(l.id);
       if (!s) {
         if (near) this.load(l.id);
@@ -23,6 +26,8 @@ export class LandmarkLayer {
       if (s === 'loading') continue;
       s.visible = near;
       if (!near) continue;
+      s.tint = reveal === 'shadow' ? SHADOW : 0xffffff;
+      s.alpha = reveal === 'shadow' ? 0.6 : 1;
       s.scale.set((w * WIDTH_SHARE) / s.texture.width);
       s.position.set(w / 2 + l.side * w * 0.26, y + (reducedMotion ? 0 : Math.sin(ts / 1400) * 6));
     }

@@ -290,6 +290,8 @@ export interface SkyFrame {
   /** Physics px per floor. */
   floorPx: number;
   reducedMotion: boolean;
+  /** Floors the camera is at: decides which landmarks are revealed. */
+  floors: number;
 }
 
 export class SkyLayer {
@@ -386,7 +388,7 @@ export class SkyLayer {
     this.weatherTo.update(sky.to.weather, w, h, f.ts, lift, sky.t, f.reducedMotion);
 
     const floorScreen = f.floorPx * f.scale;
-    this.landmarks.update(w, h, (floor) => h - (h - f.groundY) * PROP_PARALLAX - floor * floorScreen * PROP_PARALLAX, f.ts, f.reducedMotion);
+    this.landmarks.update(w, h, f.floors, (floor) => h - (h - f.groundY) * PROP_PARALLAX - floor * floorScreen * PROP_PARALLAX, f.ts, f.reducedMotion);
     for (const v of this.views) {
       const { prop } = v;
       const y = h - (h - f.groundY) * PROP_PARALLAX - prop.floor * floorScreen * PROP_PARALLAX;
