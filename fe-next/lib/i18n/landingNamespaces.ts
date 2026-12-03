@@ -70,6 +70,11 @@ export const LANDING_NAMESPACES = [
 export const LANDING_EXTRA_KEYS = [
   'revealUnlock.profileEntry',
   'revealUnlock.levelShort',
+  // Island names on /daily, painted by a home → /daily navigation before the full catalogue lands.
+  'wordWheel.hub.wordWheelQuest',
+  'wordWheel.hub.wordWheelDesc',
+  'connections.daily.questTitle',
+  'connections.daily.questDesc',
   'wordTower.daily.questTitle',
   'wordTower.daily.questDesc',
   'quickPlay.solo.title',

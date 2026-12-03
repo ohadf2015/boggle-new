@@ -62,6 +62,11 @@ describe('EventPoster', () => {
     expect(button.textContent).toContain('homePlay.event.play');
   });
 
+  it('given the server render, then home already carries a real link to the daily', () => {
+    renderPoster({ cleared: null });
+    expect(screen.getByTestId('hp-event-launch').getAttribute('href')).toBe('/en/daily');
+  });
+
   it('given a click on the desktop button, then the daily world opens', () => {
     renderPoster();
     fireEvent.click(screen.getByTestId('hp-event-launch'), { detail: 1 });
@@ -84,7 +89,7 @@ describe('EventPoster', () => {
   it('given the played state is still resolving, then the track holds no action', () => {
     renderPoster({ cleared: null });
     expect(screen.getByTestId('hp-event-track').getAttribute('data-state')).toBe('pending');
-    expect(document.querySelectorAll('[data-hero-primary]')).toHaveLength(0);
+    expect(screen.queryByTestId('hp-event-handle')).toBeNull();
   });
 
   it('given Enter on the tab with motion off, then it opens the daily world at once and leaves the costume note', () => {

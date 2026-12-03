@@ -6,6 +6,7 @@ import { hasCrosswordPuzzles } from '@/lib/crossword/locales';
 import { useLanguage } from '@/contexts/LanguageContext';
 import useReducedMotion from '@/hooks/useReducedMotion';
 import { useStreakView } from '@/hooks/useStreakView';
+import { useDailyPlayedStatus } from '@/hooks/useDailyPlayedStatus';
 import { getOrCreateStoredCustomAvatar } from '@/utils/profileStorage';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
@@ -33,6 +34,8 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
   const reduced = useReducedMotion();
   const streakView = useStreakView();
   const { current: streak, loading: streakLoading } = streakView;
+  // Done means a daily was played: the streak also counts quick rounds and multiplayer.
+  const daily = useDailyPlayedStatus();
   const [guestAvatar, setGuestAvatar] = useState<CustomAvatarConfig | null>(null);
   const [mounted, setMounted] = useState(false);
   const [lastAccount, setLastAccount] = useState<HeroAvatar | null>(null);
@@ -69,7 +72,7 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         streak={streak}
         streakLoading={streakLoading}
         atRisk={streakView.atRisk}
-        cleared={streakView.loading ? null : streakView.playedToday}
+        cleared={daily.loading || !mounted ? null : Object.values(daily.today).some(Boolean)}
         avatar={avatar}
         name={ready && user ? name ?? null : null}
         onPlay={onPlay}

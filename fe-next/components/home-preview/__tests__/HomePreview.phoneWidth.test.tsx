@@ -25,7 +25,13 @@ vi.mock('@/utils/profileStorage', () => ({ getOrCreateStoredCustomAvatar: () => 
 vi.mock('@/utils/onboardingStorage', () => ({ hasSupabaseSession: () => false }));
 vi.mock('@/utils/accountAvatarCache', () => ({ readLastAccountAvatar: () => null }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn(), trackLandingCtaClick: vi.fn() }));
-vi.mock('../EventHero', () => ({ EventHero: () => <div data-testid="slot-hero" /> }));
+const heroProps = vi.hoisted(() => ({ cleared: undefined as boolean | null | undefined }));
+vi.mock('../EventHero', () => ({ EventHero: (p: { cleared: boolean | null }) => { heroProps.cleared = p.cleared; return <div data-testid="slot-hero" />; } }));
+const daily = vi.hoisted(() => ({ today: { wordHunt: false, wordWheel: false, wordTower: false, connections: false } }));
+vi.mock('@/hooks/useDailyPlayedStatus', () => ({ useDailyPlayedStatus: () => ({ today: daily.today, loading: false }) }));
+vi.mock('@/hooks/useStreakView', () => ({ useStreakView: () => ({ current: 4, loading: false, playedToday: true, atRisk: false, freezeSaved: null }) }));
+vi.mock('@/components/streak/StreakSavedToast', () => ({ StreakSavedToast: () => null }));
+vi.mock('@/components/streak/StreakMilestoneCheer', () => ({ StreakMilestoneCheer: () => null }));
 vi.mock('../ClassroomStrip', () => ({ ClassroomStrip: () => <div data-testid="slot-classroom" /> }));
 vi.mock('../MoreGames', () => ({ MoreGames: () => <div data-testid="slot-games" /> }));
 vi.mock('@/components/daily/WeeklyThemeCard', () => ({ WeeklyThemeCard: () => <div data-testid="slot-weekly" /> }));
@@ -55,4 +61,11 @@ describe('Home at phone width', () => {
     }
   });
 
+  it('Given a quick round kept the streak but no daily was played, then the poster still offers the daily', () => {
+    render(<HomePreview />);
+    expect(heroProps.cleared).toBe(false);
+    daily.today = { ...daily.today, wordWheel: true };
+    render(<HomePreview />);
+    expect(heroProps.cleared).toBe(true);
+  });
 });

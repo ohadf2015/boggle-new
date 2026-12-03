@@ -131,7 +131,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
   const walked = mascotAt + 1;
 
   const mascot = (
-    <span className="pointer-events-none absolute bottom-[62%] left-1/2 z-10 block h-[84px] -translate-x-1/2 lg:h-[140px]">
+    <span className="pointer-events-none absolute bottom-[62%] left-1/2 z-10 block h-[84px] -translate-x-1/2 [@media(max-height:740px)]:h-[54px] lg:h-[140px]">
       {/* eslint-disable-next-line @next/next/no-img-element -- the day's keyed costume, the same file the home poster shows */}
       <img data-testid="world-mascot" src={art} alt="" width={520} height={520} decoding="async" className={`h-full w-auto max-w-none drop-shadow-[0_4px_0_rgba(0,0,0,0.85)] ${landing ? styles.land : animate ? styles.bob : ''}`} />
       {landing ? SPARKS.map(([sx, sy], k) => (
@@ -246,7 +246,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
           </div>
         </div>
         {holiday ? (() => {
-          const cls = `absolute z-10 flex w-[76px] -translate-x-1/2 -translate-y-1/2 flex-col items-center lg:w-[130px] ${styles.spot}`;
+          const cls = `absolute z-10 flex w-[76px] [@media(max-height:740px)]:w-[56px] -translate-x-1/2 -translate-y-1/2 flex-col items-center lg:w-[130px] ${styles.spot}`;
           const body = (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element -- holiday gift sprite the hub already ships */}
@@ -257,7 +257,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
               </span>
             </>
           );
-          const at = { '--x': `${rtl ? 24 : 76}%`, '--y': '90%', '--lx': `${rtl ? 70 : 30}%`, '--ly': '84%' } as CSSProperties;
+          const at = { '--x': `${rtl ? 24 : 76}%`, '--y': '94%', '--lx': `${rtl ? 70 : 30}%`, '--ly': '84%' } as CSSProperties;
           return holiday.href ? (
             <Link href={holiday.href} data-testid="world-holiday" className={`${cls} focus-visible:outline-hidden`} style={at}>{body}</Link>
           ) : (

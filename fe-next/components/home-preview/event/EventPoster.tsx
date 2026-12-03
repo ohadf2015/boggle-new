@@ -199,7 +199,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
         </p>
 
         {theme ? (
-          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(60%,270px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
+          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(52%,250px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
             <div aria-hidden="true" className="relative h-full">
               {/* eslint-disable-next-line @next/next/no-img-element -- one keyed sprite; it is the hero image and is fetched first */}
               <img
@@ -286,12 +286,17 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
               ) : null}
             </div>
           )}
-          {cleared ? null : cleared === false ? (
-            <button
-              type="button"
-              data-hero-primary
+          {/* A real link, server-rendered, so home keeps a crawlable path to the daily. */}
+          {cleared ? null : (
+            <Link
+              href={href}
+              data-hero-primary={cleared === false ? true : undefined}
               data-testid="hp-event-launch"
-              onClick={(e) => pull.open(e.detail === 0 ? 'key' : 'tap')}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                pull.open(e.detail === 0 ? 'key' : 'tap');
+              }}
               className={`hidden h-[92px] w-full items-center gap-3 rounded-[26px] border-[3px] border-black bg-black pe-4 ps-[5px] text-start font-neo-display font-bold uppercase leading-tight tracking-wide text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream lg:flex ${animate ? styles.rise : ''}`}
             >
               <span className="relative flex h-[76px] w-[104px] shrink-0 items-center justify-center overflow-hidden rounded-[20px] border-[3px] border-black bg-neo-lime shadow-[inset_0_-6px_0_0_rgba(0,0,0,0.25)]">
@@ -299,9 +304,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
                 <Play className="h-10 w-10 fill-black text-black rtl:-scale-x-100" strokeWidth={3} aria-hidden="true" />
               </span>
               <span className="line-clamp-2 min-w-0 flex-1 text-[22px] xl:text-[26px]">{t(atRisk ? 'homePlay.event.playRisk' : 'homePlay.event.play')}</span>
-            </button>
-          ) : (
-            <span aria-hidden="true" className="hidden h-[92px] rounded-[26px] border-[3px] border-black bg-black lg:block" />
+            </Link>
           )}
 
           <div className={`mt-2 flex min-h-8 items-center justify-center lg:justify-start ${cleared ? '' : 'lg:hidden'} ${animate ? styles.peek : ''}`}>{cleared ? <NextIn t={t} /> : peek}</div>
@@ -311,13 +314,13 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neo-cyan">
                 <Play className="h-5 w-5 fill-black text-black" strokeWidth={2.5} aria-hidden="true" />
               </span>
-              <span className="line-clamp-2 min-w-0 text-[15px] leading-[1.1] xl:text-lg">{t('homePlay.quickRound')}</span>
+              <span className="line-clamp-2 min-w-0 text-[15px] leading-[1.1] lg:max-xl:text-[13px] xl:text-lg">{t('homePlay.quickRound')}</span>
             </Link>
             <Link href={`/${lang}/multiplayer?autoCreate=true`} data-testid="hp-play-friends" onClick={() => trackLandingCtaClick('home_play_friends')} className={PILL}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neo-pink">
                 <Users className="h-5 w-5 text-black" strokeWidth={2.75} aria-hidden="true" />
               </span>
-              <span className="line-clamp-2 min-w-0 text-[15px] leading-[1.1] xl:text-lg">{t('homePlay.chipMultiplayer')}</span>
+              <span className="line-clamp-2 min-w-0 text-[15px] leading-[1.1] lg:max-xl:text-[13px] xl:text-lg">{t('homePlay.chipMultiplayer')}</span>
             </Link>
           </div>
         </div>
