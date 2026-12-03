@@ -13,6 +13,7 @@
  */
 import { useRef, useCallback, useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
+import posthog from '@/lib/analytics/lazyPosthog';
 import { roundTarget, type QuickRoundConfig, type QuickRoundResult } from '../types';
 import { BlastQuickRound } from './BlastQuickRound';
 import { QuickHuntLessonGate } from './QuickHuntLessonGate';
@@ -67,6 +68,23 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
     setIsInGame(true);
     return () => setIsInGame(false);
   }, [setIsInGame]);
+
+  /* Funnel coverage: the hub's board_fetch events only exist on the handlePlay
+     path. Every quick-play board — hub tap, challenge link, seeded link,
+     student quick-play — mounts through this adapter, so this is the one
+     "board actually on screen" step that fires regardless of path. Keyed per
+     round (mode+seed) so a remount or re-render can't double-count it. */
+  const boardLoadedFor = useRef<string | null>(null);
+  useEffect(() => {
+    const key = `${config.mode}:${config.seed}`;
+    if (boardLoadedFor.current === key) return;
+    boardLoadedFor.current = key;
+    posthog.capture('quick_play_board_loaded', {
+      mode: config.mode,
+      language: config.language,
+      durationSec: config.durationSec,
+    });
+  }, [config.mode, config.seed, config.language, config.durationSec]);
 
   const finish = useCallback(
     (result: QuickRoundResult) => {
