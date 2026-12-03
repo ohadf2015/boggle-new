@@ -5,6 +5,7 @@ import { m } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import WheelDiscLetter from './WheelDiscLetter';
 import WheelTrail from './WheelTrail';
+import WheelFireAura from './WheelFireAura';
 import { DiscFx, LetterBursts } from './WheelWordFx';
 import type { WheelReleaseEvent, WheelWordFxEvent } from './useWheelWordFx';
 import { DISC, letterPoint } from '@/lib/wordWheel/discGeometry';
@@ -139,6 +140,15 @@ const WheelDisc: React.FC<WheelDiscProps> = ({
         </div>
       </m.div>
       <div data-testid="wheel-letters" className="absolute inset-0" style={{ zIndex: 2 }}>
+        {goldIndex !== null && goldIndex >= 0 && goldIndex < outerLetters.length && (
+          <WheelFireAura
+            index={goldIndex}
+            outerCount={outerLetters.length}
+            lit={used.has(goldIndex) || livePress === goldIndex}
+            burstKey={celebrating && celebrating.indices.includes(goldIndex) ? celebrating.id : null}
+            reducedMotion={reducedMotion}
+          />
+        )}
         <WheelTrail
           indices={builtIndices}
           outerCount={outerLetters.length}

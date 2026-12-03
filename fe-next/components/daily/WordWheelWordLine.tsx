@@ -6,6 +6,7 @@ import { scoreWord } from '@/utils/dailyChallenge/wordWheelScoring';
 import { classifyLetterCoverage } from '@/lib/wheelRush/letterCoverage';
 import { praiseFor } from '@/lib/wordWheel/rankLadder';
 import { useTypingDesktop } from '@/lib/input/typedWordHint';
+import { FireGlyph } from './wheel/FireGlyph';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -122,7 +123,7 @@ export default function WordWheelWordLine({
                     acceptedGold ? 'bg-neo-yellow' : 'bg-neo-lime',
                   )}
                 >
-                  {acceptedGold && <span aria-hidden className="me-0.5">★</span>}
+                  {acceptedGold && <FireGlyph className="me-0.5" />}
                   +{acceptedPoints ?? scoreWord(accepted)}
                 </span>
                 {acceptedMultiplier != null && acceptedMultiplier > 1 && (

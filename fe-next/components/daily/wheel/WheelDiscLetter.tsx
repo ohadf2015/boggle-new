@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { DISC, letterPoint } from '@/lib/wordWheel/discGeometry';
 import { HoldRing } from '../WordWheelParts';
+import { GOLD_BONUS_MULTIPLIER } from '@/utils/dailyChallenge/wordWheelScoring';
 
 export interface WheelDiscLetterProps {
   letter: string;
@@ -52,12 +53,14 @@ const WheelDiscLetter: React.FC<WheelDiscLetterProps> = ({
         'wheel-letter-skinnable notranslate absolute pointer-events-auto flex items-center justify-center rounded-full',
         'border-[3px] border-neo-black font-neo-display font-black uppercase leading-none select-none touch-manipulation cursor-pointer',
         isHub ? 'text-[13cqw]' : 'text-[10cqw]',
-        lit
-          ? 'bg-neo-lime text-neo-black shadow-[inset_0_-4px_0_rgba(0,0,0,0.18),4px_5px_0_#000,0_0_0_5px_rgba(191,255,0,0.3)]'
-          : isHub
-            ? 'bg-[#0b1530] text-neo-lime shadow-[inset_0_0_0_0.9cqw_#bfff00,4px_5px_0_#000,0_0_0_6px_rgba(191,255,0,0.16)]'
-            : gold
-              ? 'bg-neo-yellow text-neo-black shadow-[inset_0_-4px_0_rgba(0,0,0,0.18),3px_4px_0_#000,0_0_0_4px_var(--neo-orange)]'
+        gold && !isHub
+          ? lit
+            ? 'bg-[radial-gradient(circle_at_50%_30%,#ffffff_0%,#fff3a0_34%,#ffd21f_66%,#ff8a1f_100%)] text-neo-black shadow-[inset_0_-4px_0_rgba(150,50,0,0.35),4px_5px_0_#000,0_0_0_5px_rgba(191,255,0,0.55)]'
+            : 'bg-[radial-gradient(circle_at_50%_28%,#fffbd1_0%,#ffe135_42%,#ff9f1c_78%,#ff6b35_100%)] text-neo-black shadow-[inset_0_-4px_0_rgba(150,50,0,0.35),3px_4px_0_#000]'
+          : lit
+            ? 'bg-neo-lime text-neo-black shadow-[inset_0_-4px_0_rgba(0,0,0,0.18),4px_5px_0_#000,0_0_0_5px_rgba(191,255,0,0.3)]'
+            : isHub
+              ? 'bg-[#0b1530] text-neo-lime shadow-[inset_0_0_0_0.9cqw_#bfff00,4px_5px_0_#000,0_0_0_6px_rgba(191,255,0,0.16)]'
               : 'bg-neo-cream text-neo-black shadow-[inset_0_-4px_0_rgba(0,0,0,0.14),3px_4px_0_#000] hover:bg-neo-white',
       )}
       style={{
@@ -106,9 +109,14 @@ const WheelDiscLetter: React.FC<WheelDiscLetterProps> = ({
           transition={{ duration: 0.42, ease: 'easeOut' }}
         />
       )}
-      {gold && !lit && (
-        <span aria-hidden className="absolute -top-[6%] -end-[6%] w-[34%] h-[34%] grid place-items-center rounded-full border-2 border-neo-black bg-neo-orange text-neo-black text-[4cqw] font-black">
-          ★
+      {gold && (
+        <span
+          aria-hidden
+          dir="ltr"
+          data-testid="wheel-fire-badge"
+          className="absolute -bottom-[16%] left-1/2 -translate-x-1/2 z-[1] whitespace-nowrap rounded-full border-2 border-neo-black bg-neo-black px-[1.3cqw] py-[0.4cqw] text-[3.3cqw] font-black leading-none text-neo-yellow normal-case"
+        >
+          ×{GOLD_BONUS_MULTIPLIER}
         </span>
       )}
       {showHoldRing && <HoldRing />}

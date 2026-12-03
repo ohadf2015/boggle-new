@@ -30,6 +30,8 @@ export interface HuntPlayfieldProps {
   stageOverlay?: React.ReactNode;
   /** First games: a word to trace, lit on the board, and the line that names it. */
   guide?: { path: HuntCell[]; prompt: string } | null;
+  /** Game over: how the board signs off behind the finish stamp. */
+  outcome?: 'win' | 'loss' | null;
   t: TFn;
 }
 
@@ -56,6 +58,7 @@ function HuntPlayfieldInner({
   size = 'phone',
   stageOverlay,
   guide = null,
+  outcome = null,
   t,
 }: HuntPlayfieldProps) {
   const typing =
@@ -107,6 +110,7 @@ function HuntPlayfieldInner({
           guidePath={typing ? undefined : guide?.path}
           calm={calm}
           size={size}
+          outcome={outcome}
           t={t}
         />
       </div>

@@ -29,13 +29,27 @@ export interface HuntBoardProps {
   guidePath?: HuntCell[];
   calm: boolean;
   size?: 'phone' | 'desktop';
+  /** Game over: the tiles turn over in a wave (win) or sink (loss) behind the finish stamp. */
+  outcome?: 'win' | 'loss' | null;
   t: TFn;
 }
 
 export const HUNT_IDLE_SUBMIT_MS = 2000;
+/** How long the tiles take to drop onto the tray when a board first appears. */
+export const HUNT_BOARD_ENTER_MS = 1100;
 
 const cellStyle = (idx: number | undefined, r: number, c: number) =>
-  ({ '--i': idx ?? 0, '--tilt': `${(r + c) % 2 ? 3 : -3}deg` }) as React.CSSProperties;
+  ({ '--i': idx ?? 0, '--w': r + c, '--tilt': `${(r + c) % 2 ? 3 : -3}deg` }) as React.CSSProperties;
+
+const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7];
+
+/** Centre of a word on the board, in cells. */
+export function pathCentre(path: HuntCell[]): { row: number; col: number } | null {
+  if (!path.length) return null;
+  const row = path.reduce((n, c) => n + c.row, 0) / path.length;
+  const col = path.reduce((n, c) => n + c.col, 0) / path.length;
+  return { row, col };
+}
 
 const key = (c: HuntCell) => `${c.row},${c.col}`;
 
@@ -78,6 +92,7 @@ export function HuntBoard({
   guidePath,
   calm,
   size = 'phone',
+  outcome = null,
   t,
 }: HuntBoardProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -88,6 +103,13 @@ export function HuntBoard({
   const { playTileSelectSound } = useSoundEffects();
   const [hasLive, setHasLive] = useState(false);
   const [clickHint, setClickHint] = useState(false);
+  // The tiles drop in once, when the board first shows.
+  const [entering, setEntering] = useState(!calm);
+  useEffect(() => {
+    if (!entering) return undefined;
+    const timer = window.setTimeout(() => setEntering(false), HUNT_BOARD_ENTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [entering]);
 
   const selection = useBoardSelection(wrapRef, {
     interactive,
@@ -172,7 +194,9 @@ export function HuntBoard({
             className={styles.tile}
             style={cellStyle(undefined, r, c)}
           >
-            <span className={styles.face} />
+            <span className={styles.face}>
+              <span className={styles.glint} />
+            </span>
           </div>
         )),
       ),
@@ -194,6 +218,24 @@ export function HuntBoard({
 
   // The held path is painted onto the existing tiles, like the live drag: a release then re-renders
   // two attributes per path tile instead of rebuilding every tile and glyph inside the pointerup.
+  // A found word sends a wave across the board from where it sits: each tile knows how far it is.
+  useLayoutEffect(() => {
+    const tray = trayRef.current;
+    const centre = pathCentre(heldKey.split(' ').filter(Boolean).map((k) => {
+      const [r, c] = k.split(',');
+      return { row: Number(r), col: Number(c) };
+    }));
+    if (!tray || !centre) return undefined;
+    tray.style.setProperty('--cx', `${((centre.col + 0.5) / Math.max(cols, 1)) * 100}%`);
+    tray.style.setProperty('--cy', `${((centre.row + 0.5) / Math.max(rows, 1)) * 100}%`);
+    for (const el of tray.querySelectorAll<HTMLElement>('[data-tile], [data-gk]')) {
+      const [r, c] = (el.dataset.key ?? el.dataset.gk ?? '').split(/[^0-9]+/).filter(Boolean).map(Number);
+      if (r === undefined || c === undefined) continue;
+      el.style.setProperty('--d', String(Math.round(Math.hypot(r - centre.row, c - centre.col) * 10) / 10));
+    }
+    return undefined;
+  }, [heldKey, cols, rows, tiles]);
+
   useLayoutEffect(() => {
     const tray = trayRef.current;
     if (!tray) return undefined;
@@ -226,6 +268,8 @@ export function HuntBoard({
         data-phase={phase}
         data-verdict={holding && verdict ? verdict : undefined}
         data-tier={lengthTier(shown.length)}
+        data-enter={entering && !calm ? 'true' : undefined}
+        data-outcome={outcome ?? undefined}
         onContextMenu={(e) => e.preventDefault()}
         className={styles.tray}
         style={{ '--cols': cols, '--rows': rows } as React.CSSProperties}
@@ -240,6 +284,13 @@ export function HuntBoard({
           <circle data-finger="" data-off="" r="0" />
         </svg>
         <div className={styles.layer} aria-hidden="true">
+          {!calm && (
+            <span className={styles.shock}>
+              {SPARKS.map((i) => (
+                <span key={i} className={styles.spark} style={{ '--a': `${i * 45}deg` } as React.CSSProperties} />
+              ))}
+            </span>
+          )}
           {shown.length > 0 && (
             <svg
               aria-hidden="true"

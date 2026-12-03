@@ -270,6 +270,7 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     discoveredWords: state.discoveredWords,
     calm,
     guide,
+    outcome: (state.isGameOver ? (state.hasWon ? 'win' : 'loss') : null) as 'win' | 'loss' | null,
     t,
   };
 

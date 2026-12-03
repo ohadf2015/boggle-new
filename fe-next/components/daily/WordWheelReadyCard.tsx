@@ -8,6 +8,7 @@ import { useWheelHowTo } from './wheel/useWheelHowTo';
 import { scoreForLength } from '@/utils/dailyChallenge/wordWheelScoring';
 import { useOverlayQuietZoneClaim } from '@/lib/overlayQuietZone';
 import { StreakFlame } from '@/components/streak/StreakFlame';
+import { FireGlyph } from './wheel/FireGlyph';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -130,7 +131,7 @@ export default function WordWheelReadyCard({
         )}
         {goldLetter && (
           <p data-testid="ready-gold-tip" className="mt-1 px-5 text-center text-xs font-semibold text-neo-yellow">
-            <span aria-hidden className="me-1">★</span>
+            <FireGlyph className="me-1" />
             {t('wordWheel.goldTip')}
           </p>
         )}
