@@ -74,7 +74,7 @@ export function seedDemoTower(
   world: TowerWorld,
   labels: Map<string, string>,
   words: string[] = DEMO_WORDS,
-  /** Physics time each floor gets to settle. A long restored tower passes less. */
+  /** Physics time each floor gets to settle. */
   settleMs = 900,
 ): number {
   words.forEach((word, index) => {
@@ -94,6 +94,49 @@ export function seedDemoTower(
     for (let t = 0; t < settleMs; t += 16.667) stepWorld(world, 16.667);
   });
   if (settleMs < 900) for (let t = 0; t < 900; t += 16.667) stepWorld(world, 16.667);
+  return words.length;
+}
+
+/** Floors left as live physics on top of a rebuilt tower; the ones below are welded. */
+export const RESTORE_LIVE_TOP = 3;
+const RESTORE_SETTLE_MS = 900;
+
+/**
+ * Rebuild a saved tower (daily or free) in one pass.
+ *
+ * The old rebuild dropped every floor and stepped physics for 250 ms after
+ * each one, so cost grew with the square of the tower: a 100-floor save froze
+ * a phone for seconds on open, and taps waited ~1 s behind it (PostHog INP,
+ * Nov 2026). Worse, a stack of 30+ loose Matter boxes does not stand: the
+ * restore toppled the tower the player had come back to.
+ *
+ * Floors are now placed straight onto each other at rest, everything below the
+ * top RESTORE_LIVE_TOP is welded (the rebar crate's static pose), and the live
+ * top gets one settle. Welded floors are marked landed by hand because Matter
+ * raises no collision between two static bodies.
+ */
+export function restoreSavedTower(
+  world: TowerWorld,
+  labels: Map<string, string>,
+  words: string[],
+  liveTop = RESTORE_LIVE_TOP,
+): number {
+  const weldBelow = words.length - liveTop;
+  words.forEach((word, index) => {
+    const id = `r0-b${index}`;
+    labels.set(id, word);
+    const body = spawnBlock(world, {
+      id,
+      x: (index % 2 === 0 ? 1 : -1) * (index % 4) * 2.6,
+      y: -(index * BLOCK_HEIGHT_PX + BLOCK_HEIGHT_PX / 2),
+      widthPx: blockWidthForWord(word),
+      heightPx: BLOCK_HEIGHT_PX,
+      vx: 0,
+    });
+    world.landed.add(id);
+    if (index < weldBelow) Body.setStatic(body, true);
+  });
+  for (let t = 0; t < RESTORE_SETTLE_MS; t += 16.667) stepWorld(world, 16.667);
   return words.length;
 }
 

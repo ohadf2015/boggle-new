@@ -5,6 +5,8 @@ import dynamic from 'next/dynamic';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PageLoader } from '@/components/ui/PageLoader';
+import { retryImport } from '@/utils/retryImport';
+import { afterLoadIdle } from '@/lib/perf/afterLoadIdle';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { buildQuitDialogConfig } from './survival/quitDialogConfig';
 import logger from '@/utils/logger';
@@ -15,9 +17,14 @@ import { DailyFlowChrome } from './flow/DailyFlowChrome';
 import { useWordWheelLoad } from './wheel/useWordWheelLoad';
 import { useWheelCompletion } from './wheel/useWheelCompletion';
 import { markBonusIntroSeen } from './wheel/bonusIntro';
-import WordWheelResults from './WordWheelResults';
 import ReadyLeaderboardPeek from './ReadyLeaderboardPeek';
 import WordWheelReadyCard from './WordWheelReadyCard';
+// The results screen (scoreboard, share, chest) only shows after the timer.
+// Kept out of the wheel's chunk so the board parses first on a phone, then
+// fetched once the page is idle so it is there when the round ends.
+const loadWheelResults = () => import('./WordWheelResults');
+// React.lazy, not next/dynamic: the screen renders inside <Suspense> below.
+const WordWheelResults = React.lazy(retryImport(loadWheelResults));
 const TabbedDailyLeaderboard = dynamic(() => import('./TabbedDailyLeaderboard'), {
   ssr: false,
 });
@@ -79,6 +86,7 @@ const WordWheelChallenge: React.FC = () => {
   const { isLowEnd, enableComplexAnimations } = useDevicePerformance();
   const [effectsReduced] = useReducedEffects();
   const skipFx = isLowEnd || !enableComplexAnimations || effectsReduced;
+  useEffect(() => afterLoadIdle(() => void loadWheelResults().catch(() => undefined)), []);
 
   // Catch-up: `?date=YYYY-MM-DD` launches a past daily within the 3-day window.
   const searchParams = useSearchParams();
@@ -408,18 +416,20 @@ const WordWheelChallenge: React.FC = () => {
           reads as part of the results ground, not a band of stage gradient. */}
       {(phase === 'completed' || phase === 'already-played') && gameResult && (
         <div className="flex-1 min-h-0 flex flex-col items-center justify-start overflow-y-auto overscroll-contain pb-bottom-stack bg-neo-navy">
-          <WordWheelResults
-            result={gameResult}
-            puzzleNumber={puzzleNumber}
-            puzzleDate={puzzleDate}
-            language={language as Language}
-            currentPlayerId={isAuthenticated && profile ? profile.id : null}
-            currentGuestFingerprint={!isAuthenticated ? guestFingerprint : null}
-            isAuthenticated={isAuthenticated}
-            alreadyPlayed={phase === 'already-played'}
-            leaderboardKey={leaderboardKey}
-            onPracticeAgain={isPractice ? handlePracticeAgain : undefined}
-          />
+          <React.Suspense fallback={<PageLoader />}>
+            <WordWheelResults
+              result={gameResult}
+              puzzleNumber={puzzleNumber}
+              puzzleDate={puzzleDate}
+              language={language as Language}
+              currentPlayerId={isAuthenticated && profile ? profile.id : null}
+              currentGuestFingerprint={!isAuthenticated ? guestFingerprint : null}
+              isAuthenticated={isAuthenticated}
+              alreadyPlayed={phase === 'already-played'}
+              leaderboardKey={leaderboardKey}
+              onPracticeAgain={isPractice ? handlePracticeAgain : undefined}
+            />
+          </React.Suspense>
         </div>
       )}
 

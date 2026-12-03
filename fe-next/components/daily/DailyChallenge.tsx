@@ -11,7 +11,6 @@ import { useInterstitialAd } from '@/hooks/useInterstitialAd';
 
 import AutoHideHeader from '@/components/AutoHideHeader';
 import DailyWordHuntSurvival, { type SurvivalGameResult } from './DailyWordHuntSurvival';
-import DailyWordHuntResults from './DailyWordHuntResults';
 import DailyReadyScreen, { type ChallengeData } from './DailyReadyScreen';
 import { DailyChallengeTutorial, type HuntTutorialSource } from './DailyChallengeTutorial';
 import { useAuth } from '@/contexts/AuthContext';
@@ -22,6 +21,8 @@ import { useMusic } from '@/contexts/MusicContext';
 import { formatTimeHHMMSS } from '@/shared/utils/timeFormatting';
 import { useWinStreak } from '@/hooks/useWinStreak';
 import { PageLoader } from '@/components/ui/PageLoader';
+import { retryImport } from '@/utils/retryImport';
+import { afterLoadIdle } from '@/lib/perf/afterLoadIdle';
 import {
   generateDailyPuzzle,
   getDailyChallengeDate,
@@ -55,6 +56,13 @@ import SessionRevealHost from '@/components/avatar/reveal/SessionRevealHost';
 import { useRevealHost } from '@/lib/levelUp/useRevealHost';
 import holidayDailyStyles from './holiday/holidayDaily.module.css';
 
+// The results screen (and its chest, avatar art and share code) is the end of a
+// run. Kept out of the board's chunk so the board parses first on a phone, then
+// fetched once the page is idle so it is there when the run ends.
+const loadHuntResults = () => import('./DailyWordHuntResults');
+// React.lazy, not next/dynamic: the screen renders inside <Suspense> below.
+const DailyWordHuntResults = React.lazy(retryImport(loadHuntResults));
+
 export type DailyChallengePhase = 'loading' | 'ready' | 'playing' | 'completed' | 'already-played' | 'offline-miss';
 
 const DailyChallenge: React.FC = () => {
@@ -66,6 +74,7 @@ const DailyChallenge: React.FC = () => {
   // screen keeps it. Leaving the route is the only stop — without it the track
   // looped on the hub and every page after.
   useEffect(() => () => stopMusic(500), [stopMusic]);
+  useEffect(() => afterLoadIdle(() => void loadHuntResults().catch(() => undefined)), []);
   const { recordWin: recordStreak } = useWinStreak();
   const isPractice = usePracticeFlag();
   const { showInterstitial } = useInterstitialAd();
@@ -424,18 +433,20 @@ const DailyChallenge: React.FC = () => {
         )}
 
         {(phase === 'completed' || phase === 'already-played') && storedResult && puzzleDate && (
-          <DailyWordHuntResults
-            result={storedResult.result}
-            puzzleNumber={puzzleNumber}
-            puzzleDate={puzzleDate}
-            language={gameLanguage}
-            countdown={countdown}
-            isNewCompletion={phase === 'completed'}
-            onBack={handleBack}
-            onRetry={handleRetryChallenge}
-            retryable={!isCatchup}
-            onGameLanguageChange={setGameLanguage}
-          />
+          <React.Suspense fallback={<PageLoader />}>
+            <DailyWordHuntResults
+              result={storedResult.result}
+              puzzleNumber={puzzleNumber}
+              puzzleDate={puzzleDate}
+              language={gameLanguage}
+              countdown={countdown}
+              isNewCompletion={phase === 'completed'}
+              onBack={handleBack}
+              onRetry={handleRetryChallenge}
+              retryable={!isCatchup}
+              onGameLanguageChange={setGameLanguage}
+            />
+          </React.Suspense>
         )}
       </AnimatePresence>
 
