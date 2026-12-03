@@ -127,9 +127,8 @@ function GameArt({ art }: { art: Game['art'] }) {
 }
 
 /** A shelf of game cartridges: each tilted a little, each its own colour. */
-export function MoreGames({ lang, t, hideAdventure = false, showCrossword = false }: { lang: string; t: (key: string) => string; hideAdventure?: boolean; showCrossword?: boolean }) {
-  const shelf = showCrossword ? [...GAMES, CROSSWORD] : GAMES;
-  const games = hideAdventure ? shelf.filter((g) => g.id !== 'adventure') : shelf;
+export function MoreGames({ lang, t, showCrossword = false }: { lang: string; t: (key: string) => string; showCrossword?: boolean }) {
+  const games = showCrossword ? [...GAMES, CROSSWORD] : GAMES;
   return (
     <section aria-labelledby="hp-games-title" data-testid="hp-games">
       <div className="mb-4 flex items-end justify-between gap-3 lg:mb-6">

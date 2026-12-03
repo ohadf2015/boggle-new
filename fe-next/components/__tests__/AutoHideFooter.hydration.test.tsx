@@ -86,6 +86,14 @@ describe('AutoHideFooter - hydration + behavior', () => {
     expect(screen.queryByTestId('full-footer')).toBeNull();
   });
 
+  it('renders no footer on the /dev preview pages (mobile)', () => {
+    mockUseIsDesktop.mockReturnValue(false);
+    mockUsePathname.mockReturnValue('/he/dev/daily-results');
+    const { container } = render(<AutoHideFooter />);
+    expect(container.querySelector('footer')).toBeNull();
+    expect(screen.queryByTestId('full-footer')).toBeNull();
+  });
+
   it('hides the full footer on the /word-craft GAME route (mobile)', () => {
     mockUseIsDesktop.mockReturnValue(false);
     mockUsePathname.mockReturnValue('/he/word-craft');

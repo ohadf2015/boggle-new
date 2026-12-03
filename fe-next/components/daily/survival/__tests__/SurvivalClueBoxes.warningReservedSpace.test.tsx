@@ -33,7 +33,6 @@ describe('SurvivalClueBoxes - warning reserved space (no layout shift)', () => {
     attempts: [],
     accumulatedClues: new Map<number, AccumulatedClue>(),
     revealedLetters: new Set<number>(),
-    knownLetters: new Set<string>(),
     latestAttemptFeedback: null,
     showFeedbackOverlay: false,
     isClueGaining: false,

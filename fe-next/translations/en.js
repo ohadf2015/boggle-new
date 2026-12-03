@@ -708,7 +708,7 @@ const en = {
     "alreadyFound": "You already found that one",
     "cantCheck": "Couldn't check it. Try again",
     "inappropriate": "Pick a different word",
-    "withPenalty": "{reason} −{n}",
+    "withPenalty": "{reason} −{n}"
   },
   // @avatarChest:start
   "avatarChest": {
@@ -2282,6 +2282,26 @@ const en = {
   // @quick-loop:end
   // @home-play:start
   "homePlay": {
+    "event": {
+      "play": "Play today's puzzles",
+      "playRisk": "Play to save your streak",
+      "slingHint": "Pull me down, then let go",
+      "pull": "Pull to open",
+      "pullRisk": "Pull to save your streak",
+      "openAria": "Open today's daily challenge",
+      "doneCta": "Open today's puzzles",
+      "nextIn": "Next puzzle in {time}",
+      "streakDays": "{n}-day streak",
+      "streakStart": "No streak yet. Play today to start one",
+      "peekYou": "You're #{rank} of {n} today",
+      "peekPlayers": "{n} played today",
+      "boardAll": "See all {n} players",
+      "profileAria": "Your profile"
+    },
+    "chipDaily": "Daily puzzle",
+    "chipStreak": "{n}-day streak",
+    "dailyNoStreak": "Start a streak today",
+    "friendsJoin": "Join with a code",
     "crew": {
       "title": "Your crew",
       "eyebrow": "Friends",
@@ -2303,27 +2323,14 @@ const en = {
       "empty": "No friends yet. Play a match and add who you meet.",
       "allFriends": "All friends"
     },
-    "heroLine": "60 seconds. Fresh board. Three rivals.",
+    "dailyHeroLine": "A fresh word puzzle every day",
+    "quickRound": "Quick round",
     "intro": "LexiClash is a free browser word game in six languages.",
     "pickMode": "Or pick a solo mode",
-    "dailyNoStreak": "Start a streak today",
-    "friendsJoin": "Join with a code",
     "gamesLine": "For when you want something slower, or a lot stranger.",
-    "greetingGuest": "Hey there",
-    "greetingUser": "Hey {name}",
-    "chipDaily": "Daily puzzle",
-    "chipStreak": "{n}-day streak",
-    "friendsPlay": "Play with friends",
     "playNow": "Play now",
     "random": "Random",
-    "dailyDone": "Done",
-    "dailyNextIn": "Next puzzle in {time}",
-    "bubbleFirst": "Ready for a word battle?",
-    "bubbleBack": "Welcome back! One more round?",
-    "bubbleBackName": "Welcome back, {name}!",
-    "bubbleStreak": "{n}-day streak! Keep it going.",
     "chipMultiplayer": "Multiplayer",
-    "orFriends": "or play with friends",
     "tag": {
       "classic": "Original",
       "blast": "Boom!",
@@ -3181,13 +3188,6 @@ const en = {
     "success": "Thanks, our team will review this.",
     "error": "Couldn't submit the report. Try again."
   },
-  "mpCrossPromo": {
-    "heading": "Play live with others",
-    "wheelRushTitle": "Word Wheel · Live",
-    "wheelRushDesc": "Race rivals on the wheel in real time",
-    "wordHuntTitle": "Word Hunt · Live",
-    "wordHuntDesc": "Hunt the hidden words against others"
-  },
   "playerStyle": {
     "styles": {
       "default": "Classic",
@@ -3494,7 +3494,7 @@ const en = {
         "hotel": "Hotel",
         "skytower": "Sky Tower",
         "radiomast": "Radio Mast",
-        "club": "Club",
+        "club": "Club"
       },
       "open": "Workshop",
       "title": "Tower workshop",
@@ -3533,14 +3533,14 @@ const en = {
         "craneYard": "Perfect window {n}% wider",
         "vault": "+{n}% coins per run",
         "insurance": "+{n} shield slots",
-        "landmark": "+{n}% run score",
+        "landmark": "+{n}% run score"
       },
       "chip": {
         "foundation": "{n}% steadier",
         "craneYard": "{n}% wider perfect",
         "vault": "+{n}% coins",
         "insurance": "+{n} shields",
-        "landmark": "+{n}% score",
+        "landmark": "+{n}% score"
       },
       "district": {
         "dockside": "Dockside",
@@ -3552,7 +3552,7 @@ const en = {
         "harbor-lights": "Harbor Lights",
         "glass-quarter": "Glass Quarter",
         "sky-gardens": "Sky Gardens",
-        "summit": "Summit",
+        "summit": "Summit"
       },
       "building": {
         "pier-footings": "Pier Footings",
@@ -3604,8 +3604,8 @@ const en = {
         "summit-crane": "Summit Crane",
         "golden-vault": "Golden Vault",
         "aegis-dome": "Aegis Dome",
-        "word-spire": "Word Spire",
-      },
+        "word-spire": "Word Spire"
+      }
     },
     "unitM": "m",
     "tenants": "{n} tenants",
@@ -3624,7 +3624,7 @@ const en = {
       "copied": "Link copied!",
       "challenge": "{name} dares you! Perfect drops earn wrecking balls. Then smash their tower.",
       "friend": "Your friend",
-      "back": "Play again",
+      "back": "Play again"
     },
     "cardTitle": "Word Tower",
     "cardDesc": "Real physics. Beta preview",
@@ -4191,6 +4191,11 @@ const en = {
     }
   },
   "cookieConsent": {
+    "oneLine": {
+      "afterGame": "Nice round! Cookies help us improve LexiClash and keep it free with ads.",
+      "browsing": "Cookies help us improve LexiClash and keep it free with ads."
+    },
+    "learnMoreShort": "Cookie policy",
     "title": "Care for a cookie? 🍪",
     "mascotAlt": "LexiClash mascot happily munching a cookie",
     "message": "Our mascot's already munching. We use cookies for analytics and ads. Hit Accept all and let's play, or customize below.",
@@ -10023,6 +10028,19 @@ const en = {
     "online": "online"
   },
   "daily": {
+    "world": {
+      "aria": "Your streak trail",
+      "day": "Day {n}",
+      "today": "today",
+      "cleared": "cleared",
+      "tomorrow": "tomorrow",
+      "inDays": "in {n} days",
+      "chestCoins": "chest: +{coins} coins",
+      "nextChest": "Next chest on day {day}: +{coins} coins",
+      "play": "Play {mode}",
+      "retry": "Try {mode} again",
+      "allClear": "Today is cleared"
+    },
     "qrWelcome": {
       "warping": "Taking you to today's puzzle…",
       "badge": "Scanned",
@@ -10030,6 +10048,14 @@ const en = {
     },
     "todaysPuzzles": "Today's puzzles",
     "results": {
+      "rankOf": "#{rank} of {total} today",
+      "rankToday": "#{rank} today",
+      "topPercent": "Top {pct}%",
+      "nextDailyIn": "New in",
+      "shareYourDay": "Share your day",
+      "answerTitle": "Today's word",
+      "scoreBreakdown": "Score breakdown",
+      "morePlay": "More to play",
       "fullRecap": "Full recap",
       "fullRecapSummary": "Your rank, your rarest word, your coins, and who you beat",
       "trailCount": "{n}/{total} today",
@@ -10060,7 +10086,6 @@ const en = {
     "journeyStepOf": "Step {n}/{total}",
     "journeyAllRequiredDone": "Today's quests: cleared! Bonus rounds are extra",
     "backToDailyHub": "Back to daily",
-    "alsoToday": "Also today",
     "skipOptional": "Skip",
     "bonusQuest": "Bonus",
     "untimedQuest": "Untimed quest",
@@ -10089,6 +10114,15 @@ const en = {
     "chaseRank": "#{rank} of {total}",
     "chaseChasingNoGap": "{name} is next",
     "chaseLeadingNoGap": "{name} is right behind you",
+    "rivalsTitle": "Your rivals today",
+    "rivalsPassedYou": "{name} passed you",
+    "rivalsPassedBy": "{points} ahead",
+    "rivalsMorePassed": "+{n} more passed you today",
+    "rivalsTied": "Tied with {name}",
+    "rivalsBeat": "Beat {name}",
+    "rivalsTomorrow": "Next shot: tomorrow's puzzle",
+    "rivalsAlone": "You're the only one on today's board so far",
+    "rivalsRank": "#{rank} of {total} · all games",
     "todaysTopPlayers": "Today's top players",
     "fullStandings": "Full standings",
     "dailyDouble": "Daily Double",
@@ -10121,8 +10155,6 @@ const en = {
       "tilePending": "Coming up",
       "tileHint": "Tap a missed day to catch up. Open for {days} days.",
       "expired": "That one's closed. Catch-up covers the last {days} days.",
-      "title": "Catch up missed dailies",
-      "subtitle": "You have {count} from the last few days still open",
       "yesterday": "Yesterday's puzzle",
       "daysAgo": "{count} days ago"
     },
@@ -10664,10 +10696,6 @@ const en = {
     "practice": {
       "again": "Spin another wheel"
     },
-    "replay": {
-      "title": "Play unlimited practice wheels",
-      "subtitle": "Already done today. Keep the streak warm"
-    },
     "hub": {
       "wordWheelQuest": "Word Wheel",
       "wordWheelDesc": "Spell words. Center letter required.",
@@ -10693,16 +10721,6 @@ const en = {
     "pointsPerWord": "Points per word"
   },
   "wordHunt": {
-    "suggest": {
-      "title": "Suggest tomorrow's word",
-      "placeholder": "Your word (5–7 letters)",
-      "button": "Suggest",
-      "success": "Thanks. We'll review your word.",
-      "duplicate": "Already suggested, thanks.",
-      "tooMany": "You already have pending suggestions.",
-      "error": "Couldn't submit. Try another word.",
-      "invalid": "Use a real 5–7 letter word."
-    },
     "title": "Word Hunt",
     "play": "Play Word Hunt",
     "categoryHint": "Category: {{category}}",
@@ -10836,6 +10854,24 @@ const en = {
       "blurbSolveRate": "Only {solveRate}% of players solved today."
     },
     "survival": {
+      "reward": {
+        "life": "+{amount} life",
+        "coins": "+{amount} coins"
+      },
+      "clueCaption": {
+        "nothingNew": "Nothing new: you already know these letters",
+        "oneGreen": "{letter} is in the word, in the right spot!",
+        "oneYellow": "{letter} is in the word, in another spot",
+        "many": "{count} letters are in the word, {green} in the right spot",
+        "manyNoneInPlace": "{count} letters are in the word, none in the right spot yet",
+        "none": "None of these letters are in the word"
+      },
+      "chase": {
+        "lead": "#1 today",
+        "behind": "#{rank} · {gap} to #{next}",
+        "topTen": "{gap} to top 10",
+        "explain": "Where this run would rank today if you solve now"
+      },
       "extraLifeModal": {
         "title": "Keep going?",
         "body": "You're out of life. Watch a quick ad to restore HP and continue this run.",
@@ -10874,7 +10910,7 @@ const en = {
       "clueAutoMessage": "Auto-unlocked at {cost} tokens",
       "allLettersRevealed": "All letters revealed!",
       "clueUnlocked": "{name} unlocked (-{cost} tokens)",
-      "longWordBonus": "🔥 +{bonus} long word bonus!",
+      "longWordBonus": "+{bonus} long word bonus!",
       "scoreBreakdownTooltip": "Tap for details",
       "stage": {
         "prompt": "Swipe letters to make a word",
@@ -15185,7 +15221,7 @@ const en = {
       "weeklyInactiveCount_other": "{{count}} students inactive 7 days"
     },
     "windowProgress": {
-      "activeLine": "{{active}} of {{roster}} students played",
+      "activeLine": "{{active}} of {{roster}} students played"
     },
     "subscription": {
       "giftedNoCard": "No card on file, no renewal. It just ends, and you go back to Free.",
@@ -17923,7 +17959,7 @@ const en = {
       "playCrossword": "Crossword",
       "playWordfall": "Wordfall",
       "playParty": "Party",
-      "playWordTower": "Word Tower",
+      "playWordTower": "Word Tower"
     }
   },
   "passAndPlay": {
@@ -18782,7 +18818,7 @@ const en = {
       "neonSmile": "A grin bright enough to light up the board.",
       "ghostFace": "Boo! Your rivals just saw a ghost.",
       "rainbowMohawk": "Loud hair. Even louder wins.",
-      "iceCrown": "Cool, calm, and crowned.",
+      "iceCrown": "Cool, calm, and crowned."
     },
     "parts": {
       "headphones": "Beat Headphones",
@@ -23127,7 +23163,7 @@ const en = {
   "wordcraftReview": {
     "cta": "Review missed words ({count})",
     "homeworkDone": "Homework done",
-    "next": "Missed words ({count})",
+    "next": "Missed words ({count})"
   },
   // @wordcraftReview:end
   // @eduCrossword:start
@@ -23139,7 +23175,7 @@ const en = {
     "steps": {
       "1": "Every phone gets the same crossword, built from your lesson words.",
       "2": "Each clue is the word's meaning from your lesson.",
-      "3": "Students race to fill the grid. Every solved clue counts in the recap.",
+      "3": "Students race to fill the grid. Every solved clue counts in the recap."
     },
     "tooFewWords": "This list can't make a crossword yet. It needs at least 3 words with meanings that share letters. Add meanings or play Classic.",
     "waiting": "Dealing the grid…",
@@ -23148,12 +23184,12 @@ const en = {
     "finished": "{count} of {total} finished",
     "done": "Done!",
     "percent": "{percent}%",
-    "more": "+{count} more",
+    "more": "+{count} more"
   },
   // @eduCrossword:end
   // @eduPolish:start
   "eduPolish": {
-    "seatCapReached": "{name} is watching: the class is full ({cap} players)",
+    "seatCapReached": "{name} is watching: the class is full ({cap} players)"
   },
   // @eduPolish:end
   // @eduRoster:start

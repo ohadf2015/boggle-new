@@ -708,7 +708,7 @@ const ja = {
     "alreadyFound": "もう見つけた単語です",
     "cantCheck": "確認できませんでした。もう一度",
     "inappropriate": "別の単語にしよう",
-    "withPenalty": "{reason} −{n}",
+    "withPenalty": "{reason} −{n}"
   },
   // @avatarChest:start
   "avatarChest": {
@@ -2282,6 +2282,26 @@ const ja = {
   // @quick-loop:end
   // @home-play:start
   "homePlay": {
+    "event": {
+      "play": "今日のパズルをプレイ",
+      "playRisk": "プレイして連続記録を守ろう",
+      "slingHint": "下に引っぱって、はなして",
+      "pull": "引いて開く",
+      "pullRisk": "引いて連続記録を守る",
+      "openAria": "今日のデイリーチャレンジを開く",
+      "doneCta": "今日のパズルを開く",
+      "nextIn": "次のパズルまで {time}",
+      "streakDays": "{n}日連続",
+      "streakStart": "まだ連続記録なし。今日遊んで始めよう",
+      "peekYou": "今日は{n}人中{rank}位",
+      "peekPlayers": "今日{n}人がプレイ",
+      "boardAll": "全{n}人を見る",
+      "profileAria": "あなたのプロフィール"
+    },
+    "chipDaily": "今日のパズル",
+    "chipStreak": "{n}日連続",
+    "dailyNoStreak": "今日から連続記録をスタート",
+    "friendsJoin": "コードで参加",
     "crew": {
       "title": "あなたの仲間",
       "eyebrow": "フレンド",
@@ -2303,27 +2323,14 @@ const ja = {
       "empty": "まだフレンドがいません。対戦して出会った人を追加しよう。",
       "allFriends": "すべてのフレンド"
     },
-    "heroLine": "60秒。新しい盤面。ライバル3人。",
+    "dailyHeroLine": "毎日、新しい言葉パズル",
+    "quickRound": "クイックプレイ",
     "intro": "LexiClashはブラウザで遊べる無料の単語ゲーム。6言語対応。",
     "pickMode": "またはソロモードを選ぶ",
-    "dailyNoStreak": "今日から連続記録をスタート",
-    "friendsJoin": "コードで参加",
     "gamesLine": "もっとのんびり遊びたいときや、ちょっと変わった遊びがしたいときに。",
-    "greetingGuest": "ようこそ",
-    "greetingUser": "こんにちは、{name}さん",
-    "chipDaily": "今日のパズル",
-    "chipStreak": "{n}日連続",
-    "friendsPlay": "友だちと遊ぶ",
     "playNow": "今すぐプレイ",
     "random": "おまかせ",
-    "dailyDone": "クリア",
-    "dailyNextIn": "次のパズルまで {time}",
-    "bubbleFirst": "ことばバトル、やってみる？",
-    "bubbleBack": "おかえり！もう1回やる？",
-    "bubbleBackName": "おかえり、{name}！",
-    "bubbleStreak": "{n}日連続！この調子！",
     "chipMultiplayer": "マルチ対戦",
-    "orFriends": "または友達とあそぶ",
     "tag": {
       "classic": "定番",
       "blast": "ドカン！",
@@ -3200,13 +3207,6 @@ const ja = {
     "success": "ありがとうございます。チームが確認します。",
     "error": "報告を送信できませんでした。もう一度お試しください。"
   },
-  "mpCrossPromo": {
-    "heading": "みんなとライブで対戦",
-    "wheelRushTitle": "ワードホイール · ライブ",
-    "wheelRushDesc": "ホイールでライバルとリアルタイム対戦",
-    "wordHuntTitle": "ワードハント · ライブ",
-    "wordHuntDesc": "隠れた単語を他のプレイヤーと取り合おう"
-  },
   "playerStyle": {
     "styles": {
       "default": "クラシック",
@@ -3562,7 +3562,7 @@ const ja = {
         "hotel": "ホテル",
         "skytower": "スカイタワー",
         "radiomast": "電波塔",
-        "club": "クラブ",
+        "club": "クラブ"
       },
       "open": "工房",
       "title": "タワー工房",
@@ -3601,14 +3601,14 @@ const ja = {
         "craneYard": "パーフェクト判定が{n}%広い",
         "vault": "1回ごとのコイン+{n}%",
         "insurance": "シールド枠+{n}",
-        "landmark": "スコア+{n}%",
+        "landmark": "スコア+{n}%"
       },
       "chip": {
         "foundation": "揺れ-{n}%",
         "craneYard": "判定+{n}%",
         "vault": "コイン+{n}%",
         "insurance": "シールド+{n}",
-        "landmark": "スコア+{n}%",
+        "landmark": "スコア+{n}%"
       },
       "district": {
         "dockside": "ふ頭地区",
@@ -3620,7 +3620,7 @@ const ja = {
         "harbor-lights": "港の灯り",
         "glass-quarter": "ガラス街区",
         "sky-gardens": "スカイガーデン",
-        "summit": "サミット",
+        "summit": "サミット"
       },
       "building": {
         "pier-footings": "桟橋の基礎",
@@ -3672,8 +3672,8 @@ const ja = {
         "summit-crane": "サミットクレーン",
         "golden-vault": "黄金の金庫",
         "aegis-dome": "イージスドーム",
-        "word-spire": "ワードスパイア",
-      },
+        "word-spire": "ワードスパイア"
+      }
     },
     "unitM": "m",
     "tenants": "住人 {n}人",
@@ -3692,7 +3692,7 @@ const ja = {
       "copied": "リンクをコピーしました",
       "challenge": "{name}からの挑戦状！パーフェクトで鉄球ゲット。最後にタワーを壊そう。",
       "friend": "友だち",
-      "back": "もう一回",
+      "back": "もう一回"
     },
     "cardTitle": "ワードタワー",
     "cardDesc": "本物の物理演算。ベータ版",
@@ -4575,6 +4575,11 @@ const ja = {
     }
   },
   "cookieConsent": {
+    "oneLine": {
+      "afterGame": "ナイスラウンド！Cookieは LexiClash の改善と、広告による無料提供に役立ちます。",
+      "browsing": "Cookieは LexiClash の改善と、広告による無料提供に役立ちます。"
+    },
+    "learnMoreShort": "Cookieポリシー",
     "title": "クッキー、いかが？🍪",
     "mascotAlt": "クッキーを頬張るLexiClashのマスコット",
     "message": "マスコットはもうモグモグ中。分析と、あなたにぴったりの広告のためにCookieを使っています。「すべて承認」でサクッと遊びに行こう。自分で選ぶなら下からどうぞ。",
@@ -10638,6 +10643,19 @@ const ja = {
     "online": "オンライン"
   },
   "daily": {
+    "world": {
+      "aria": "連続記録の道",
+      "day": "{n}日目",
+      "today": "今日",
+      "cleared": "クリア済み",
+      "tomorrow": "明日",
+      "inDays": "{n}日後",
+      "chestCoins": "宝箱: +{coins}コイン",
+      "nextChest": "次の宝箱は{day}日目: +{coins}コイン",
+      "play": "{mode}をプレイ",
+      "retry": "{mode}にもう一度挑戦",
+      "allClear": "今日はクリア"
+    },
     "qrWelcome": {
       "warping": "今日のパズルへ移動中…",
       "badge": "スキャン済み",
@@ -10645,6 +10663,14 @@ const ja = {
     },
     "todaysPuzzles": "今日のパズル",
     "results": {
+      "rankOf": "今日 {total}人中 {rank}位",
+      "rankToday": "今日 {rank}位",
+      "topPercent": "上位{pct}%",
+      "nextDailyIn": "次の更新まで",
+      "shareYourDay": "今日の結果をシェア",
+      "answerTitle": "今日の単語",
+      "scoreBreakdown": "スコア内訳",
+      "morePlay": "ほかにも遊ぶ",
       "fullRecap": "くわしい結果",
       "fullRecapSummary": "順位、いちばん珍しかった単語、コイン、そして誰に勝ったか",
       "trailCount": "今日 {n}/{total}",
@@ -10673,7 +10699,6 @@ const ja = {
     "journeyStepOf": "ステップ {n}/{total}",
     "journeyAllRequiredDone": "今日のクエストをクリア！ボーナスは自由参加です",
     "backToDailyHub": "デイリーに戻る",
-    "alsoToday": "今日のほかの挑戦",
     "skipOptional": "スキップ",
     "bonusQuest": "ボーナス",
     "untimedQuest": "フリークエスト",
@@ -10702,6 +10727,15 @@ const ja = {
     "chaseRank": "{total}人中 {rank}位",
     "chaseChasingNoGap": "次のライバルは {name}",
     "chaseLeadingNoGap": "{name} がすぐ後ろにいる",
+    "rivalsTitle": "今日のライバル",
+    "rivalsPassedYou": "{name}さんに抜かれた",
+    "rivalsPassedBy": "{points}点リード",
+    "rivalsMorePassed": "ほかに{n}人に抜かれたよ",
+    "rivalsTied": "{name}さんと同点",
+    "rivalsBeat": "{name}さんを抜こう",
+    "rivalsTomorrow": "次のチャンスは明日のパズル",
+    "rivalsAlone": "今日のボードにはまだあなただけ",
+    "rivalsRank": "全ゲーム合計 {total}人中{rank}位",
     "todaysTopPlayers": "今日のトッププレイヤー",
     "fullStandings": "全ランキング",
     "dailyDouble": "デイリーダブル",
@@ -10745,8 +10779,6 @@ const ja = {
       "tilePending": "これから",
       "tileHint": "逃した日をタップして挑戦。{days}日間有効",
       "expired": "その日はもう挑戦できません。挑戦できるのは直近{days}日間です",
-      "title": "見逃したデイリーに挑戦",
-      "subtitle": "直近の未完了が{count}件あります",
       "yesterday": "昨日のパズル",
       "daysAgo": "{count}日前"
     },
@@ -11255,10 +11287,6 @@ const ja = {
     "practice": {
       "again": "もう一度まわす"
     },
-    "replay": {
-      "title": "練習ホイールを無制限にプレイ",
-      "subtitle": "今日はもう完了。連続記録を保とう"
-    },
     "hub": {
       "wordWheelQuest": "ワードホイール",
       "wordWheelDesc": "単語を作ろう。中央の文字必須。",
@@ -11284,16 +11312,6 @@ const ja = {
     "pointsPerWord": "単語あたりのポイント"
   },
   "wordHunt": {
-    "suggest": {
-      "title": "明日の単語を提案",
-      "placeholder": "あなたの単語（2〜4文字）",
-      "button": "提案する",
-      "success": "ありがとう！確認します。",
-      "duplicate": "すでに提案されてるよ。ありがとう！",
-      "tooMany": "保留中の提案がすでにあります。",
-      "error": "送信できませんでした。別の単語をお試しください。",
-      "invalid": "実在する2〜4文字の単語を入力してください。"
-    },
     "title": "ワードハント",
     "dangerAlert": "危険！ライフが残り少ない！",
     "eliminatedAlert": "脱落しました！",
@@ -11431,6 +11449,24 @@ const ja = {
       "blurbSolveRate": "今日解いたのはわずか{solveRate}%のプレイヤーです。"
     },
     "survival": {
+      "reward": {
+        "life": "ライフ +{amount}",
+        "coins": "コイン +{amount}"
+      },
+      "clueCaption": {
+        "nothingNew": "新しい手がかりなし。この文字はもう分かっている",
+        "oneGreen": "{letter} は正しい位置!",
+        "oneYellow": "{letter} は単語にあるけど別の位置",
+        "many": "{count}文字が単語にあり、{green}文字は正しい位置",
+        "manyNoneInPlace": "{count}文字が単語にあるけど、位置はまだ違う",
+        "none": "この文字はどれも単語に入っていない"
+      },
+      "chase": {
+        "lead": "今日1位",
+        "behind": "{rank}位 · {next}位まで{gap}",
+        "topTen": "トップ10まで{gap}",
+        "explain": "今解いた場合の今日の順位"
+      },
       "extraLifeModal": {
         "title": "続ける？",
         "body": "ライフがなくなりました。短い広告を見てHPを回復して、ランを続けよう。",
@@ -11469,7 +11505,7 @@ const ja = {
       "clueAutoMessage": "{cost}トークンで自動解放",
       "allLettersRevealed": "全部の文字が出たよ",
       "clueUnlocked": "{name}解放！（-{cost}コイン）",
-      "longWordBonus": "🔥 +{bonus} 長い単語ボーナス！",
+      "longWordBonus": "+{bonus} 長い単語ボーナス！",
       "scoreBreakdownTooltip": "詳細はタップ",
       "stage": {
         "prompt": "文字をなぞって単語を作ろう",
@@ -15925,7 +15961,7 @@ const ja = {
       "weeklyInactiveCount_other": "7日間未活動の生徒 {{count}} 人"
     },
     "windowProgress": {
-      "activeLine": "{{roster}}人中{{active}}人がプレイ",
+      "activeLine": "{{roster}}人中{{active}}人がプレイ"
     },
     "subscription": {
       "giftedNoCard": "カード登録も自動更新もありません。期限が来たら無料プランに戻るだけです。",
@@ -19635,7 +19671,7 @@ const ja = {
       "playCrossword": "クロスワード",
       "playWordfall": "Wordfall",
       "playParty": "パーティー",
-      "playWordTower": "ワードタワー",
+      "playWordTower": "ワードタワー"
     }
   },
   "passAndPlay": {
@@ -20407,7 +20443,7 @@ const ja = {
       "neonSmile": "ボードを照らす、まぶしい笑顔。",
       "ghostFace": "ばあっ！ライバルがおばけを見た。",
       "rainbowMohawk": "派手な髪に、もっと派手な勝利。",
-      "iceCrown": "クールに決めて、王冠をかぶる。",
+      "iceCrown": "クールに決めて、王冠をかぶる。"
     },
     "parts": {
       "headphones": "ビートヘッドホン",
@@ -24098,7 +24134,7 @@ const ja = {
   "wordcraftReview": {
     "cta": "逃した単語を復習 ({count})",
     "homeworkDone": "宿題クリア",
-    "next": "逃した単語 ({count})",
+    "next": "逃した単語 ({count})"
   },
   // @wordcraftReview:end
   // @eduCrossword:start
@@ -24110,7 +24146,7 @@ const ja = {
     "steps": {
       "1": "全員のスマホに、レッスンの単語で作った同じクロスワードが届きます。",
       "2": "ヒントはレッスンにある単語の意味です。",
-      "3": "生徒はマスを早く埋めるのを競います。解いたヒントはすべて結果に反映されます。",
+      "3": "生徒はマスを早く埋めるのを競います。解いたヒントはすべて結果に反映されます。"
     },
     "tooFewWords": "このリストではまだクロスワードを作れません。文字を共有する、意味つきの単語が3つ以上必要です。意味を追加するか、クラシックで遊びましょう。",
     "waiting": "クロスワードを準備中…",
@@ -24119,12 +24155,12 @@ const ja = {
     "finished": "{total}人中{count}人が完成",
     "done": "完成！",
     "percent": "{percent}%",
-    "more": "ほか{count}人",
+    "more": "ほか{count}人"
   },
   // @eduCrossword:end
   // @eduPolish:start
   "eduPolish": {
-    "seatCapReached": "{name}さんは観戦中です：クラスが満員です（{cap}人）",
+    "seatCapReached": "{name}さんは観戦中です：クラスが満員です（{cap}人）"
   },
   // @eduPolish:end
   // @eduRoster:start

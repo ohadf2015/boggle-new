@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderHook, act, render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { REVEAL, REVEAL_TIMELINE_MS, useRevealSequence } from '../revealSequence';
+import { REVEAL, REVEAL_SHORT_MS, REVEAL_TIMELINE_MS, useRevealSequence } from '../revealSequence';
 import { DailyRevealProvider, useDailyReveal } from '../DailyRevealContext';
 
 describe('useRevealSequence', () => {
@@ -21,6 +21,16 @@ describe('useRevealSequence', () => {
     expect(result.current.stage).toBe(REVEAL.stats);
     act(() => { vi.advanceTimersByTime(REVEAL_TIMELINE_MS[REVEAL.done]); });
     expect(result.current.done).toBe(true);
+  });
+
+  it('given a revisit, then the short timeline plays every beat and settles within 0.9s', () => {
+    const { result } = renderHook(() => useRevealSequence(true, 'short'));
+    expect(result.current.stage).toBe(REVEAL.start);
+    act(() => { vi.advanceTimersByTime(REVEAL_SHORT_MS[REVEAL.score]); });
+    expect(result.current.stage).toBe(REVEAL.score);
+    act(() => { vi.advanceTimersByTime(900); });
+    expect(result.current.done).toBe(true);
+    expect(REVEAL_SHORT_MS[REVEAL.done]).toBeLessThanOrEqual(900);
   });
 
   it('caps the whole sequence at 2.5s', () => {
@@ -67,6 +77,15 @@ describe('DailyRevealProvider', () => {
     expect(p.dataset.stage).toBe(String(REVEAL.done));
     expect(p.dataset.in).toBe('false');
     expect(p.dataset.claim).toBe('truetrue');
+  });
+
+  it('given a revisit (no first-finish celebration), the provider still plays the short entrance', () => {
+    vi.useFakeTimers();
+    render(<DailyRevealProvider celebrate={false}><Probe /></DailyRevealProvider>);
+    expect(screen.getByTestId('probe').dataset.stage).toBe(String(REVEAL.start));
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(screen.getByTestId('probe').dataset.stage).toBe(String(REVEAL.done));
+    vi.useRealTimers();
   });
 
   it('inside a celebrating provider, the one-shot celebration is claimed once across every consumer', () => {

@@ -8,6 +8,7 @@
  * so chrome routes do not mount a second copy.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 import { render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

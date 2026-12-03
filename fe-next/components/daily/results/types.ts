@@ -58,11 +58,6 @@ export interface CoinReward {
 }
 
 /**
- * Bottom tab navigation types
- */
-export type ResultTab = 'results' | 'stats' | 'ranks';
-
-/**
  * Language option for "Try Another Language" section
  */
 export interface LanguageOption {

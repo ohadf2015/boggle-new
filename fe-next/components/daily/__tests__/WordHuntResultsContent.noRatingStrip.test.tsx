@@ -12,6 +12,7 @@ const mockWheelPlayed = vi.fn<() => boolean>(() => false);
 const mockIsGuest = vi.fn<() => boolean>(() => false);
 const mockLanguage = vi.fn<() => string>(() => 'en');
 
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/hooks/useDailyModePlayed', () => ({
   useDailyModePlayed: () => mockWheelPlayed(),
 }));
@@ -68,17 +69,6 @@ vi.mock('../results', async () => {
 
 vi.mock('../TabbedDailyLeaderboard', () => ({
   default: function MockLeaderboard() { return <div data-testid="leaderboard" />; },
-}));
-
-vi.mock('@/components/daily/results/DismissibleSignupLine', () => ({
-  __esModule: true,
-  default: function MockSignupLine() { return <div data-testid="signup-line" />; },
-  isSignupLineDismissedLocally: () => false,
-}));
-
-vi.mock('@/components/daily/results/ResultsSignupModal', () => ({
-  __esModule: true,
-  default: function MockSignupModal() { return <div data-testid="signup-modal" />; },
 }));
 
 vi.mock('../WatchAdButton', () => ({
@@ -147,8 +137,6 @@ function buildProps(overrides: Partial<WordHuntResultsContentProps>): WordHuntRe
       handleRevealTargetWordViaAd: vi.fn(),
     },
     isAuthenticated: true,
-    inlineSignupDismissed: false,
-    onInlineSignupDismiss: vi.fn(),
     leaderboardKey: 0,
     profile: { id: 'player-1' },
     guestFingerprint: null,

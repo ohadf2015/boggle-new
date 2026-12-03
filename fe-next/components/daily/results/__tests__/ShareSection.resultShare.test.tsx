@@ -13,20 +13,13 @@ const t = (key: string) => key;
 
 function renderWin(overrides: Partial<ShareSectionProps> = {}) {
   const props: ShareSectionProps = {
+    show: 'share',
     solved: true,
     onShare: vi.fn(),
-    onChallengeShare: vi.fn(),
     onRetry: vi.fn(),
     canAffordRetry: false,
     retryCost: 50,
     currentCoins: 0,
-    onWhatsApp: vi.fn(),
-    onTwitter: vi.fn(),
-    onTelegram: vi.fn(),
-    onCopy: vi.fn(),
-    onDownloadImage: vi.fn(),
-    copied: false,
-    isGeneratingImage: false,
     t,
     ...overrides,
   };
@@ -34,27 +27,21 @@ function renderWin(overrides: Partial<ShareSectionProps> = {}) {
   return props;
 }
 
-describe('ShareSection – a winner can share the result itself, not only a challenge', () => {
-  it('Given a solve, When the player taps Share my result, Then the result recap is shared', () => {
+describe('ShareSection – the share row is one Share button', () => {
+  it('Given a solve, When the player taps Share, Then the result recap is shared', () => {
     const props = renderWin();
-    fireEvent.click(screen.getByRole('button', { name: /wordHunt\.results\.shareResult/ }));
+    fireEvent.click(screen.getByRole('button', { name: /wordHunt\.results\.share\b/ }));
     expect(props.onShare).toHaveBeenCalledTimes(1);
-    expect(props.onChallengeShare).not.toHaveBeenCalled();
   });
 
-  it('Given a solve, When the player taps Copy, Then the recap goes to the clipboard', () => {
-    const props = renderWin();
-    fireEvent.click(screen.getByRole('button', { name: /wordHunt\.results\.copyResult/ }));
-    expect(props.onCopy).toHaveBeenCalledTimes(1);
-  });
-
-  it('Given the recap was just copied, Then the copy button says so', () => {
-    renderWin({ copied: true });
-    expect(screen.getByRole('button', { name: /wordHunt\.results\.copied/ })).toBeInTheDocument();
-  });
-
-  it('Given a solve, Then Challenge friends stays the primary action', () => {
+  it('Given a solve, Then there is no Challenge or Copy button (unused over 60 days)', () => {
     renderWin();
-    expect(screen.getAllByRole('button')[0]).toHaveTextContent('wordHunt.results.challengeFriends');
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+  });
+
+  it('Given the share row, Then its label cannot truncate and it does not compete with the next step (no lime)', () => {
+    renderWin();
+    expect(document.querySelector('.truncate')).toBeNull();
+    expect(screen.getByRole('button').className).not.toContain('bg-neo-lime');
   });
 });

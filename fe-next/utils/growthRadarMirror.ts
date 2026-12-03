@@ -53,6 +53,11 @@ const MIRRORED_EVENTS: ReadonlySet<string> = new Set([
   'next_game_picked',
   // Growth Radar reads events_real, not PostHog.
   'account_first_game',
+  // Cookie banner counts: PostHog cannot see a decline apart from an ignore.
+  'consent_banner_shown',
+  'consent_accepted',
+  'consent_declined',
+  'consent_custom_saved',
 ]);
 
 /** Keys matching this are dropped from mirrored props. `name` also covers

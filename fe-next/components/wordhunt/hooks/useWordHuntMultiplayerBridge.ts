@@ -25,7 +25,6 @@ import type { LetterFeedback as MPLetterFeedback } from '@/shared/types/game';
 import type { LetterFeedback as SPLetterFeedback } from '@/utils/wordHuntFeedback';
 import type { AccumulatedClue, TargetAttempt } from '@/components/daily/survival/types';
 import type { HintLevel } from '@/utils/aiHintGenerator';
-import { inferTargetLetterCounts, computeYellowState } from '@/utils/wordHuntYellowLogic';
 
 import { FEEDBACK_OVERLAY_DURATION } from '@/components/daily/survival/constants';
 const WRONG_GUESS_SHAKE_DURATION = 400;
@@ -69,7 +68,8 @@ export interface WordHuntMultiplayerBridgeResult {
   eliminatedPlayers: string[];
   attempts: TargetAttempt[];
   accumulatedClues: Map<number, AccumulatedClue>;
-  knownLetters: Set<string>;
+  /** Letters the server saw in the hidden word through board words. */
+  presentLetters: readonly string[];
   currentHint: HintLevel;
   showFeedbackOverlay: boolean;
   latestAttemptFeedback: SPLetterFeedback[] | null;
@@ -121,9 +121,7 @@ export function useWordHuntMultiplayerBridge(): WordHuntMultiplayerBridgeResult 
       clues.set(dc.position, { letter: dc.letter.toUpperCase(), type: 'green' });
     }
 
-    // Target guess feedback: only GREEN (exact position matches) go into accumulatedClues.
-    // Yellow letters go to knownLetters only (mirrors SP useSurvivalClues behavior).
-    // The HintBoxes component handles yellow display via its own persistedLetters logic.
+    // Only greens; the clue panel derives every yellow from the attempts.
     for (const attempt of attempts) {
       for (const fb of attempt.feedback) {
         if (fb.feedback === 'green') {
@@ -133,17 +131,6 @@ export function useWordHuntMultiplayerBridge(): WordHuntMultiplayerBridgeResult 
     }
     return clues;
   }, [attempts, discoveryClues]);
-
-  // Collect known letters using shared yellow logic (handles green-removes-yellow + capping)
-  const knownLetters = useMemo(() => {
-    const letterCounts = inferTargetLetterCounts(attempts);
-    const { knownLetters: computed } = computeYellowState(attempts, letterCounts, accumulatedClues);
-    // Add server-computed known letters from word discoveries
-    for (const letter of discoveryKnownLetters) {
-      computed.add(letter.toUpperCase());
-    }
-    return computed;
-  }, [attempts, discoveryKnownLetters, accumulatedClues]);
 
   // Synthetic hint: show discovered letters, underscores for unknown positions
   const currentHint = useMemo<HintLevel>(() => ({
@@ -218,7 +205,7 @@ export function useWordHuntMultiplayerBridge(): WordHuntMultiplayerBridgeResult 
     eliminatedPlayers,
     attempts,
     accumulatedClues,
-    knownLetters,
+    presentLetters: discoveryKnownLetters,
     currentHint,
     showFeedbackOverlay,
     latestAttemptFeedback,

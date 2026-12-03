@@ -59,15 +59,7 @@ vi.mock('@/utils/guestManager', () => ({
 }));
 
 // --- Sub-component mocks to avoid deep render trees ---
-vi.mock('../landing/DailyMissionsHeader', () => ({
-  DailyMissionsHeader: () => <div data-testid="missions-header" />,
-}));
-
-vi.mock('../landing/QuestCard', () => ({
-  QuestCard: ({ challengeId }: { challengeId: string }) => (
-    <div data-testid={`quest-card-${challengeId}`} />
-  ),
-}));
+vi.mock('../world/DailyWorld', () => ({ DailyWorld: () => <div data-testid="secondary-modes" /> }));
 
 vi.mock('../TabbedDailyLeaderboard', () => ({
   __esModule: true,

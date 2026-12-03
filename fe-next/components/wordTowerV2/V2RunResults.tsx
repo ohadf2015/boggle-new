@@ -108,6 +108,7 @@ export function V2RunResults({
               justFinished="word-tower"
               currentLanguage={language as Language}
               source="word_tower_results"
+              onAllClearShare={p.onShare}
             />
           ) : undefined
         }

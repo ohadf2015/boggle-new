@@ -51,7 +51,8 @@ function useSignupSheetActive(): boolean {
 }
 
 /** Guest results card: what this game would keep and unlock, with Google sign-in inline. */
-export function GuestSaveCard({ gained }: { gained: number }) {
+/** `secondary`: the screen's primary action is elsewhere, so "more ways" never takes the lime primary style. */
+export function GuestSaveCard({ gained, secondary = false }: { gained: number; secondary?: boolean }) {
   const { t, language } = useLanguage();
   const { isOnCrazyGamesPlatform } = useCrazyGames();
   // GSI fixes its width once at render; measured inside a results grid that is still sizing, it held the card wider than a 360px phone.
@@ -168,13 +169,15 @@ export function GuestSaveCard({ gained }: { gained: number }) {
         <button
           type="button"
           data-testid="guest-save-more-ways"
-          data-primary={!googleInline}
+          data-primary={!googleInline && !secondary}
           onClick={openMoreWays}
           className={cn(
             'font-bold',
             googleInline
               ? 'self-center px-2 py-1 text-sm text-neo-cyan underline decoration-2 underline-offset-4 hover:text-neo-lime'
-              : 'w-full rounded-neo border-3 border-neo-black bg-neo-lime px-4 py-3 text-base text-neo-black shadow-hard active:translate-y-0.5 active:shadow-hard-sm',
+              : secondary
+                ? 'w-full rounded-neo border-3 border-neo-cream bg-neo-navy px-4 py-2.5 text-base text-neo-cream shadow-hard-sm active:translate-y-0.5 active:shadow-none'
+                : 'w-full rounded-neo border-3 border-neo-black bg-neo-lime px-4 py-3 text-base text-neo-black shadow-hard active:translate-y-0.5 active:shadow-hard-sm',
           )}
         >
           {t('progression.unlock.moreWaysToSignIn')}

@@ -30,4 +30,12 @@ describe('global mute button clearance', () => {
     expect(screen.getByTestId('survival-rank-indicator').className).toMatch(/\bmin-w-0\b/);
     expect(screen.getByTestId('mobile-rival-chip').className).toMatch(/\bmin-w-0\b/);
   });
+
+  // 0 taps on the in-game effects toggle in 90 days; reduced effects stays in Settings and follows the OS setting.
+  it('has one control on the start side, Quit, and no effects toggle', () => {
+    render(
+      <SurvivalHeader liveScore={120} lastScoreIncrement={null} isScoreAnimating={false} onQuitClick={() => {}} t={t} />,
+    );
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+  });
 });

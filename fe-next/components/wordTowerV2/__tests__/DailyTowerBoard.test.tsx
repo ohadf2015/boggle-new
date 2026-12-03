@@ -25,13 +25,13 @@ function respond(rows: unknown[]) {
 beforeEach(() => vi.clearAllMocks());
 
 describe('DailyTowerBoard', () => {
-  it('shows the top climbers with the metres they GREW today, medals for the podium', async () => {
+  it('shows the top climbers with the metres they GREW today, medal icons (no emoji) for the podium', async () => {
     respond([row(1, 'Ana', 30), row(2, 'Bo', 21), row(3, 'Cy', 12), row(4, 'Di', 9)]);
     render(<DailyTowerBoard t={t} language="en" />);
     expect(await screen.findByText('Ana')).toBeTruthy();
     expect(screen.getByText('+30wordTowerV2.unitM')).toBeTruthy();
-    expect(screen.getByText('🥇')).toBeTruthy();
-    expect(screen.getByText('🥉')).toBeTruthy();
+    expect(screen.getByLabelText('#1')).toBeTruthy();
+    expect(screen.getByLabelText('#3')).toBeTruthy();
   });
 
   it('keeps YOUR row visible even when you are outside the top five', async () => {

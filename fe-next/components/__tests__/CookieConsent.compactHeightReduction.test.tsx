@@ -13,6 +13,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 import CookieConsent from '../CookieConsent';
 
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -41,7 +42,7 @@ describe('CookieConsent — compact height reduction', () => {
   it('does NOT clamp message so policy link remains visible for informed consent', () => {
     render(<CookieConsent />);
     // Find the message by looking for the learn more link's parent paragraph
-    const learnMoreLink = screen.getByRole('link', { name: 'cookieConsent.learnMore' });
+    const learnMoreLink = screen.getByRole('link', { name: 'cookieConsent.learnMoreShort' });
     const message = learnMoreLink.closest('p');
     expect(message).not.toHaveClass('line-clamp-1');
     expect(message).not.toHaveClass('line-clamp-2');
@@ -54,42 +55,27 @@ describe('CookieConsent — compact height reduction', () => {
     expect(decline).toHaveClass('text-sm');
   });
 
-  it('keeps Decline visually distinct from Customize', () => {
+  it('shows Customize as a quiet link next to the policy, not a third button', () => {
     render(<CookieConsent />);
     const customize = screen.getByRole('button', { name: 'cookieConsent.customize' });
-    const decline = screen.getByRole('button', { name: 'cookieConsent.decline' });
-    // Customize stays outline with lighter styling
-    expect(customize.className).toMatch(/border-neo-cyan/);
-    expect(decline.className).toMatch(/border-neo-cream/);
+    expect(customize.className).not.toMatch(/border-3/);
+    expect(customize.closest('p')).toBe(screen.getByRole('link', { name: 'cookieConsent.learnMoreShort' }).closest('p'));
   });
 
-  it('keeps mascot hidden on mobile to reduce height', () => {
+  it('keeps the mascot on every screen size, small on phones', () => {
     render(<CookieConsent />);
     const mascot = screen.getByAltText('cookieConsent.mascotAlt');
-    expect(mascot).toHaveClass('hidden');
-    expect(mascot).toHaveClass('sm:block');
-    // Mascot size stays h-10 w-10 when visible
-    expect(mascot).toHaveClass('h-10');
-    expect(mascot).toHaveClass('w-10');
+    expect(mascot).not.toHaveClass('hidden');
+    expect(mascot).toHaveClass('h-8', 'w-8', 'sm:h-10', 'sm:w-10');
   });
 
-  it('gives all three choices equal visual weight (border-3, text-sm)', () => {
+  it('gives Accept and Decline equal visual weight (fill, border-3, shadow, text-sm)', () => {
     render(<CookieConsent />);
-    const accept = screen.getByRole('button', { name: 'cookieConsent.accept' });
-    const customize = screen.getByRole('button', { name: 'cookieConsent.customize' });
-    const decline = screen.getByRole('button', { name: 'cookieConsent.decline' });
-
-    // Accept: filled cyan, border-3, text-sm
-    expect(accept).toHaveClass('bg-neo-cyan');
-    expect(accept).toHaveClass('border-3');
-    expect(accept).toHaveClass('text-sm');
-
-    // Decline: border-3, text-sm (equal to Accept)
-    expect(decline).toHaveClass('border-3');
-    expect(decline).toHaveClass('text-sm');
-
-    // Customize: now also border-3, text-sm (equal weight, but cyan outline for affordance)
-    expect(customize).toHaveClass('border-3');
-    expect(customize).toHaveClass('text-sm');
+    for (const name of ['cookieConsent.accept', 'cookieConsent.decline']) {
+      const btn = screen.getByRole('button', { name });
+      expect(btn).toHaveClass('border-3', 'text-sm', 'shadow-hard-sm', 'text-neo-black');
+      expect(btn.className).toMatch(/\bbg-neo-(cyan|cream)\b/);
+    }
+    expect(screen.getByRole('button', { name: 'cookieConsent.accept' })).toHaveClass('bg-neo-cyan');
   });
 });

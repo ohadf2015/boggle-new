@@ -76,6 +76,15 @@ describe('DailyRedirect', () => {
     expect(replace).toHaveBeenCalledWith(WHEEL_URL);
   });
 
+  it('shows the hub to a returning player who just launched from the home poster', () => {
+    vi.mocked(storage.hasEverPlayedWordWheel).mockReturnValue(true);
+    sessionStorage.setItem('lexiclash:world-arrival', JSON.stringify({ art: '/mascot/event/pirate.webp', bg: 'bg-neo-orange', at: Date.now() }));
+    // The world uses the note up as it mounts, before the hub's own effect runs.
+    landingMounts.mockImplementationOnce(() => sessionStorage.removeItem('lexiclash:world-arrival'));
+    render(<DailyRedirect />);
+    expect(replace).not.toHaveBeenCalled();
+  });
+
   it('shows the hub when today\'s wheel is already done', () => {
     vi.mocked(storage.hasEverPlayedWordWheel).mockReturnValue(true);
     vi.mocked(storage.hasPlayedWordWheelToday).mockReturnValue(true);

@@ -3,7 +3,6 @@
 import React, { memo } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { AccumulatedScoreDisplay } from './AccumulatedScoreDisplay';
-import { SurvivalAudioEffectsControls } from './SurvivalAudioEffectsControls';
 import { MobileRankIndicator } from '@/components/game/in-game/components/MobileRankIndicator';
 
 export interface SurvivalHeaderProps {
@@ -24,6 +23,8 @@ export interface SurvivalHeaderProps {
   selfUsername?: string;
   dir?: 'ltr' | 'rtl';
   center?: React.ReactNode;
+  /** Phone daily: where this run would land on today's board. */
+  chase?: React.ReactNode;
   /** First games: the score waits for the first word, so the opening screen has one thing moving. */
   hideScore?: boolean;
   t: (key: string) => string;
@@ -43,6 +44,7 @@ export const SurvivalHeader = memo<SurvivalHeaderProps>(({
   selfUsername = 'You',
   dir = 'ltr',
   center,
+  chase,
   hideScore = false,
   t,
 }) => {
@@ -53,7 +55,7 @@ export const SurvivalHeader = memo<SurvivalHeaderProps>(({
       ? [{ username: selfUsername, score: liveScore }, ...rivals].sort((a, b) => b.score - a.score)
       : null;
   return (
-    <div data-testid="survival-header" className="sticky top-0 z-20 flex items-center justify-between gap-1.5 mb-1 ps-2 pe-14 py-1 max-w-3xl mx-auto w-full bg-neo-navy/90 backdrop-blur-sm rounded-b-neo overflow-visible">
+    <div data-testid="survival-header" className="sticky top-0 z-20 flex min-h-12 items-center justify-between gap-1.5 mb-1 ps-2 pe-14 py-1 max-w-3xl mx-auto w-full bg-neo-navy/90 backdrop-blur-sm rounded-b-neo overflow-visible">
       <div className="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
@@ -61,10 +63,9 @@ export const SurvivalHeader = memo<SurvivalHeaderProps>(({
           className="flex items-center gap-1.5 bg-neo-black/50 text-neo-white px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide border-2 border-neo-cream/10 rounded-full hover:bg-neo-black/70 hover:text-neo-white active:scale-95 transition-[transform,translate,scale,rotate,box-shadow,background-color,border-color,color,opacity] duration-150"
         >
           <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
-          {t('common.quit')}
+          <span className={chase && !center ? 'max-sm:sr-only' : undefined}>{t('common.quit')}</span>
         </button>
 
-        <SurvivalAudioEffectsControls t={t} />
       </div>
 
       {center && (
@@ -74,9 +75,15 @@ export const SurvivalHeader = memo<SurvivalHeaderProps>(({
       )}
 
       {/* min-w-0 + flex-1: on a 390px phone the place pill and rival chip were
-          wider than what's left after Quit + effects, so they spilled into the
+          wider than what's left after Quit, so they spilled into the
           global mute button's corner (and off-screen). They shrink here instead;
           pe-14 keeps that corner clear of the 40px button and its inset. */}
+      {chase && !center && (
+        <div data-testid="survival-header-chase" className="flex min-w-0 flex-1 justify-center">
+          {chase}
+        </div>
+      )}
+
       {standing && (
         <div data-testid="survival-rank-indicator" className="flex min-w-0 flex-1 justify-end">
           <MobileRankIndicator
@@ -89,7 +96,11 @@ export const SurvivalHeader = memo<SurvivalHeaderProps>(({
       )}
 
       {!practice && !hideScore && (
-        <div className={center ? 'flex w-44 shrink-0 justify-end' : 'contents'}>
+        // The score is a size container, so it has no width of its own: beside the chip it needs one.
+        <div
+          data-testid="survival-header-score"
+          className={center ? 'flex w-44 shrink-0 justify-end' : chase ? 'flex w-24 shrink-0 justify-end' : 'contents'}
+        >
           <AccumulatedScoreDisplay
             currentScore={liveScore}
             lastIncrement={lastScoreIncrement}

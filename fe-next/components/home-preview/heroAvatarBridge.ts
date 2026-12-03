@@ -10,26 +10,13 @@ import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
  * reachable there, via a static import OR a literal `import('...')`, webpack
  * associates with the landing route and ships as first-paint JS
  * (LandingView.bundleGraph.test.ts). So home-preview components own their
- * LAYOUT and publish bare slot <div>s (plus the hero's avatar props) through
+ * LAYOUT and publish bare slot <div>s through
  * this bridge; HeroAvatarMount (rendered by PageClient, which LandingView
  * never imports) loads the island chunk with a runtime import() and portals
- * the avatars and the edit button into those slots. Same writer/reader shape
+ * the avatars into those slots. Same writer/reader shape
  * as freshPlayBridge.
  */
-export type HeroAvatarSlotName = 'hero' | 'heroEdit' | 'friendsYou' | 'friendsRival';
-
-export interface HeroAvatarBridgeProps {
-  userId: string;
-  customAvatar: CustomAvatarConfig | null;
-  t: (key: string) => string;
-  onAvatarSaved: (config: CustomAvatarConfig) => void;
-}
-
 export interface HeroAvatarBridgeState {
-  slots: Readonly<Partial<Record<HeroAvatarSlotName, HTMLElement | null>>>;
-  heroProps: HeroAvatarBridgeProps | null;
-  /** FriendsBlock's `showAvatars` gate (post-mount), so SSR/hydration match. */
-  friendsAvatars: boolean;
   /** Real players' faces in the home crew card, keyed by row. */
   crew: Readonly<Record<string, CrewAvatarSlotState>>;
 }
@@ -42,7 +29,7 @@ export interface CrewAvatarSlotState {
   pixelSize: number;
 }
 
-const EMPTY: HeroAvatarBridgeState = { slots: {}, heroProps: null, friendsAvatars: false, crew: {} };
+const EMPTY: HeroAvatarBridgeState = { crew: {} };
 
 let current: HeroAvatarBridgeState = EMPTY;
 const listeners = new Set<() => void>();
@@ -50,16 +37,6 @@ const listeners = new Set<() => void>();
 function emit(partial: Partial<HeroAvatarBridgeState>): void {
   current = { ...current, ...partial };
   listeners.forEach((notify) => notify());
-}
-
-export function setHeroAvatarSlot(name: HeroAvatarSlotName, el: HTMLElement | null): void {
-  if (current.slots[name] === el) return;
-  emit({ slots: { ...current.slots, [name]: el } });
-}
-
-export function setHeroAvatarProps(heroProps: HeroAvatarBridgeProps | null): void {
-  if (current.heroProps === heroProps) return;
-  emit({ heroProps });
 }
 
 export function setCrewAvatarSlot(key: string, slot: CrewAvatarSlotState | null): void {
@@ -70,11 +47,6 @@ export function setCrewAvatarSlot(key: string, slot: CrewAvatarSlotState | null)
   if (slot) crew[key] = slot;
   else delete crew[key];
   emit({ crew });
-}
-
-export function setFriendsAvatarsEnabled(friendsAvatars: boolean): void {
-  if (current.friendsAvatars === friendsAvatars) return;
-  emit({ friendsAvatars });
 }
 
 const SERVER_SNAPSHOT = EMPTY;

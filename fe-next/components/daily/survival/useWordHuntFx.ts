@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useExperiment } from '@/hooks/useExperiment';
 import { trackGrowthEvent } from '@/utils/growthTracking';
-import { useGameRewards } from '@/hooks/useGameRewards';
 import type { WordHuntEffect } from '../WordHuntEffectsCanvas';
 import type { SurvivalGameState } from './useSurvivalGameLogic';
 import { LIFE_DRAIN_RATE } from './constants';
@@ -15,7 +14,7 @@ export function isPenaltyDrop(drop: number): boolean {
 }
 
 /**
- * `skipAnimations` drops the heavy layers (Pixi particles, confetti) on a device
+ * `skipAnimations` drops the Pixi particle layer on a device
  * that cannot afford them. `calm` is motion the player asked to stop. A slow phone
  * keeps the light layer, the screen flash and a buzz per verdict, so a word still
  * lands like it does on desktop instead of going quiet.
@@ -26,7 +25,6 @@ export function useWordHuntFx(state: SurvivalGameState, skipAnimations: boolean,
   const [shakingClues, setShakingClues] = useState(false);
   const shakeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(shakeTimer.current), []);
-  const { rewardId, triggerReward } = useGameRewards();
   const [flashTrigger, setFlashTrigger] = useState(0);
   const [flashColor, setFlashColor] = useState('bg-neo-lime/15');
 
@@ -69,7 +67,6 @@ export function useWordHuntFx(state: SurvivalGameState, skipAnimations: boolean,
       hapticWordAccepted();
       flash('bg-neo-lime/15');
       if (skipAnimations) return;
-      triggerReward('wordFound');
       pushEffect({ type: 'wordValid', x: cx, y: cy, points: state.lastScoreIncrement ?? 1 });
     } else if (type === 'target-found') {
       hapticWordAccepted();
@@ -88,7 +85,6 @@ export function useWordHuntFx(state: SurvivalGameState, skipAnimations: boolean,
     state.feedbackSeq,
     state.feedbackType,
     state.lastScoreIncrement,
-    triggerReward,
     skipAnimations,
     calm,
     pushEffect,
@@ -139,7 +135,6 @@ export function useWordHuntFx(state: SurvivalGameState, skipAnimations: boolean,
     handleEffectsConsumed,
     flashTrigger,
     flashColor,
-    rewardId,
     shakingClues,
   };
 }

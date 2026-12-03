@@ -111,28 +111,26 @@ describe('DailyWordHuntSurvival word feedback', () => {
     global.fetch = vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }) as unknown as typeof fetch;
   });
 
-  it('Given a word that is not on the board, When submitted, Then its result stays in the feedback pill', async () => {
-    // A player past their first games pays the penalty, and the pill says so.
+  it('Given a word that is not on the board, When submitted, Then the stage gives the reason once and the pill row stays empty', async () => {
+    // A player past their first games pays the penalty, and the stage says so.
     localStorage.setItem('lexiclash_daily_challenge_progress', JSON.stringify({ challengesCompleted: 5 }));
     renderHunt();
     type('ht');
     fireEvent.keyDown(document, { key: 'Enter' });
-    await waitFor(() => expect(screen.getByTestId('hunt-feedback-pill')).toBeInTheDocument());
-    const pill = screen.getByTestId('hunt-feedback-pill');
-    expect(pill.getAttribute('data-type')).toBe('not-on-board');
-    expect(pill.textContent).toContain('wordVerdict.withPenalty');
+    await waitFor(() => expect(screen.getByTestId('hunt-stage-reason')).toBeInTheDocument());
+    expect(screen.getByTestId('hunt-stage-reason').textContent).toContain('wordVerdict.withPenalty');
+    expect(screen.queryByTestId('hunt-feedback-pill')).toBeNull();
     localStorage.removeItem('lexiclash_daily_challenge_progress');
   });
 
-  it('Given a typed word with a letter the board does not have, When Enter is pressed, Then the pill says it is not on the board', async () => {
+  it('Given a typed word with a letter the board does not have, When Enter is pressed, Then the stage says it is not on the board', async () => {
     localStorage.setItem('lexiclash_daily_challenge_progress', JSON.stringify({ challengesCompleted: 5 }));
     renderHunt();
     type('zap');
     fireEvent.keyDown(document, { key: 'Enter' });
-    await waitFor(() => expect(screen.getByTestId('hunt-feedback-pill')).toBeInTheDocument());
-    const pill = screen.getByTestId('hunt-feedback-pill');
-    expect(pill.getAttribute('data-type')).toBe('not-on-board');
-    expect(pill.textContent).toContain('ZAP');
+    await waitFor(() => expect(screen.getByTestId('hunt-stage-reason')).toBeInTheDocument());
+    expect(screen.getByTestId('hunt-stage').textContent).toContain('ZAP');
+    expect(screen.getByTestId('hunt-stage').getAttribute('data-verdict')).toBe('bad');
     localStorage.removeItem('lexiclash_daily_challenge_progress');
   });
 
@@ -160,19 +158,19 @@ describe('DailyWordHuntSurvival word feedback', () => {
     expect(late.textContent).toContain('SEA');
   });
 
-  it('Given a first game, When a word is not on the board, Then the pill names it without a life cost', async () => {
+  it('Given a first game, When a word is not on the board, Then the stage names it without a life cost', async () => {
     localStorage.removeItem('lexiclash_daily_challenge_progress');
     renderHunt();
     type('ht');
     fireEvent.keyDown(document, { key: 'Enter' });
-    await waitFor(() => expect(screen.getByTestId('hunt-feedback-pill')).toBeInTheDocument());
-    expect(screen.getByTestId('hunt-feedback-pill').textContent).toContain('wordVerdict.notOnBoard');
-    expect(screen.getByTestId('hunt-feedback-pill').textContent).not.toContain('withPenalty');
+    await waitFor(() => expect(screen.getByTestId('hunt-stage-reason')).toBeInTheDocument());
+    expect(screen.getByTestId('hunt-stage-reason').textContent).toContain('wordVerdict.notOnBoard');
+    expect(screen.getByTestId('hunt-stage-reason').textContent).not.toContain('withPenalty');
   });
 
-  it('Given no word submitted yet, Then the pill row is reserved but empty so the board never jumps', () => {
+  it('Given a phone, Then no row is reserved for a verdict pill: the stage shows verdicts and the board gets the height', () => {
     renderHunt();
-    expect(screen.getByTestId('hunt-feedback-row')).toBeInTheDocument();
+    expect(screen.queryByTestId('hunt-feedback-row')).toBeNull();
     expect(screen.queryByTestId('hunt-feedback-pill')).toBeNull();
   });
 

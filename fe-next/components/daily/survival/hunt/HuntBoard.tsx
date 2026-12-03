@@ -1,6 +1,6 @@
 'use client';
 
-import React, { startTransition, useEffect, useMemo, useRef, useState } from 'react';
+import React, { startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useBoardSelection } from '@/components/board/useBoardSelection';
 import { keyOf, type CellRef } from '@/components/board/selectionPath';
 import type { LetterGrid } from '@/types';
@@ -48,15 +48,12 @@ export function lengthTier(n: number): 1 | 2 | 3 {
 function useCanHover() {
   const [canHover, setCanHover] = useState(false);
   useEffect(() => {
-    try {
-      const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-      setCanHover(mq.matches);
-      const onChange = (e: MediaQueryListEvent) => setCanHover(e.matches);
-      mq.addEventListener?.('change', onChange);
-      return () => mq.removeEventListener?.('change', onChange);
-    } catch {
-      return undefined;
-    }
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    setCanHover(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setCanHover(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
   return canHover;
 }
@@ -148,61 +145,75 @@ export function HuntBoard({
   const cols = grid[0]?.length ?? 0;
   const rows = grid.length;
 
-  const boardSeed = grid.map((row) => row.join('')).join('|');
-  // Labels follow the board, not the selection; t() is stable for the round.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const cellLabels = useMemo(() => grid.map((row, r) => row.map((letter, c) => t('game.grid.cellLabel', { row: r + 1, col: c + 1, letter: String(letter) }))), [boardSeed]);
+  const cellLabels = useMemo(
+    () => grid.map((row, r) => row.map((letter, c) => t('game.grid.cellLabel', { row: r + 1, col: c + 1, letter: String(letter) }))),
+    [grid, t],
+  );
 
-  // Value keys, not identities: a drag start/end or an equal new Set must not rebuild every tile.
+  // Value keys, not identities: an equal new Set must not rebuild every tile.
   const heldKey = shown.map(key).join(' ');
   const eliminatedKey = [...eliminatedLetters].sort().join('\n');
   const { tiles, glyphs } = useMemo(() => {
-    const order = new Map(heldKey.split(' ').filter(Boolean).map((k, i) => [k, i]));
     const gone = new Set(eliminatedKey.split('\n'));
     const isGone = (letter: string) => gone.has(String(letter).toUpperCase());
     return {
       tiles: grid.map((row, r) =>
-        row.map((letter, c) => {
-          const idx = order.get(`${r},${c}`);
-          return (
-            <div
-              key={`${r},${c}`}
-              role="gridcell"
-              aria-label={cellLabels[r]?.[c] ?? String(letter)}
-              data-tile=""
-              data-key={keyOf(r, c)}
-              data-row={r}
-              data-col={c}
-              data-letter={letter}
-              data-state={idx !== undefined ? 'held' : undefined}
-              data-eliminated={isGone(letter) ? 'true' : undefined}
-              className={styles.tile}
-              style={cellStyle(idx, r, c)}
-            >
-              <span className={styles.face} />
-            </div>
-          );
-        }),
+        row.map((letter, c) => (
+          <div
+            key={`${r},${c}`}
+            role="gridcell"
+            aria-label={cellLabels[r]?.[c] ?? String(letter)}
+            data-tile=""
+            data-key={keyOf(r, c)}
+            data-row={r}
+            data-col={c}
+            data-letter={letter}
+            data-eliminated={isGone(letter) ? 'true' : undefined}
+            className={styles.tile}
+            style={cellStyle(undefined, r, c)}
+          >
+            <span className={styles.face} />
+          </div>
+        )),
       ),
       glyphs: grid.map((row, r) =>
-        row.map((letter, c) => {
-          const idx = order.get(`${r},${c}`);
-          return (
-            <span
-              key={`${r},${c}`}
-              data-gk={keyOf(r, c)}
-              className={styles.glyph}
-              data-state={idx !== undefined ? 'held' : undefined}
-              data-eliminated={isGone(letter) ? 'true' : undefined}
-              style={cellStyle(idx, r, c)}
-            >
-              <span className={styles.ch}>{letter}</span>
-            </span>
-          );
-        }),
+        row.map((letter, c) => (
+          <span
+            key={`${r},${c}`}
+            data-gk={keyOf(r, c)}
+            className={styles.glyph}
+            data-eliminated={isGone(letter) ? 'true' : undefined}
+            style={cellStyle(undefined, r, c)}
+          >
+            <span className={styles.ch}>{letter}</span>
+          </span>
+        )),
       ),
     };
-  }, [grid, cellLabels, heldKey, eliminatedKey]);
+  }, [grid, cellLabels, eliminatedKey]);
+
+  // The held path is painted onto the existing tiles, like the live drag: a release then re-renders
+  // two attributes per path tile instead of rebuilding every tile and glyph inside the pointerup.
+  useLayoutEffect(() => {
+    const tray = trayRef.current;
+    if (!tray) return undefined;
+    const lit: HTMLElement[] = [];
+    heldKey.split(' ').filter(Boolean).forEach((k, i) => {
+      const [r, c] = k.split(',');
+      const gk = keyOf(Number(r), Number(c));
+      for (const el of tray.querySelectorAll<HTMLElement>(`[data-key="${gk}"][data-tile], [data-gk="${gk}"]`)) {
+        el.dataset.state = 'held';
+        el.style.setProperty('--i', String(i));
+        lit.push(el);
+      }
+    });
+    return () => {
+      for (const el of lit) {
+        delete el.dataset.state;
+        el.style.setProperty('--i', '0');
+      }
+    };
+  }, [heldKey, tiles]);
 
   return (
     <div ref={wrapRef} className={styles.wrap} data-size={size} data-calm={calm ? 'true' : 'false'} data-large={largeLetters ? 'true' : undefined}>

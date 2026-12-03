@@ -53,12 +53,13 @@ describe('DailyResultsHero score reveal', () => {
     expect(screen.getByTestId('daily-results-score').className).not.toContain('invisible');
   });
 
-  it('Given the player turned effects down in game, Then the final score shows at once', () => {
+  // The in-game switch drops particles only (confetti, bursts); the score still counts up.
+  it('Given the player turned effects down in game, Then the score still counts up, with no confetti', () => {
     fx.reduced = true;
     vi.useFakeTimers();
     renderHero({ celebrate: true });
-    const score = screen.getByTestId('daily-results-score');
-    expect(score).toHaveTextContent('420');
-    expect(score.className).not.toContain('invisible');
+    expect(screen.getByTestId('daily-results-score')).toHaveTextContent('0');
+    expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-celebration', 'none');
+    vi.useRealTimers();
   });
 });

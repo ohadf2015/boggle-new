@@ -1,19 +1,13 @@
 'use client';
 
-/**
- * DailyWordHuntResults Component
- *
- * Results page with improved UI and mobile tab bar for detailed stats.
- * Results tab shows core metrics, Stats tab shows in-depth data.
- */
+/** Daily Word Hunt results: data, share and submission wiring around the shared scoreboard layout. */
 
 import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import GameFeedback from '@/components/feedback/GameFeedback';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, Trophy, BarChart3 } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { CoinSpendAnimation } from '@/components/animations/CoinSpendAnimation';
-import { MobileTabBar } from '@/components/layout/MobileTabBar';
 import { Button } from '@/components/ui/button';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 
@@ -41,14 +35,11 @@ import { DailyRevealProvider } from './results/reveal/DailyRevealContext';
 import {
   type WordHuntStats,
   type DailyWordHuntResultsProps,
-  type ResultTab,
   useShareHandlers,
   useResultSubmission,
   useCoinActions,
   useSpendAnimation,
   useStreakFreezeStatus,
-  AttemptHistory,
-  StatsSection,
   SharePanel,
 } from './results';
 
@@ -88,10 +79,8 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
   const [stats, setStats] = useState<WordHuntStats | null>(null);
   const [freezeSaved, setFreezeSaved] = useState<{ date: string; freezesRemaining: number } | null>(null);
   const [leaderboardKey, setLeaderboardKey] = useState(0);
-  const [activeTab, setActiveTab] = useState<ResultTab>('results');
   const [_countryCode, setCountryCode] = useState<string | null>(null);
   const [countryCodeReady, setCountryCodeReady] = useState(false);
-  const [inlineSignupDismissed, setInlineSignupDismissed] = useState(false);
   const [showCreatePuzzle, setShowCreatePuzzle] = useState(false);
   const spendAnimation = useSpendAnimation();
   const { freezesAvailable, isStreakProtected } = useStreakFreezeStatus(isAuthenticated);
@@ -229,8 +218,6 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
     onRetryFree: onRetry,
     retryable,
     isAuthenticated,
-    inlineSignupDismissed,
-    onInlineSignupDismiss: () => setInlineSignupDismissed(true),
     leaderboardKey,
     profile,
     guestFingerprint,
@@ -242,19 +229,10 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
     onGameLanguageChange,
     onShowCreatePuzzle: () => setShowCreatePuzzle(true),
     onSpendStart: spendAnimation.start,
-    onBackToLobby: onBack,
     freezesAvailable,
     isStreakProtected,
     t,
   };
-
-  /** Stats tab - Shows immersive attempt history and animated statistics */
-  const renderStatsContent = () => (
-    <div className="space-y-5 pb-4">
-      <AttemptHistory attempts={result.attempts} attemptsUsed={result.attemptsUsed} t={t} />
-      {stats && <StatsSection stats={stats} result={result} t={t} />}
-    </div>
-  );
 
   // ============================================================================
   // RENDER
@@ -274,31 +252,15 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
         </div>
       </div>
 
-      {/* Main Content - flex-1 min-h-0 fills remaining space after compact header */}
-      {/* Bottom padding clears the fixed MobileTabBar (--mobile-bottom-safe ≈ 80px
-          + safe-area) so the last CTA (retry/share) is never clipped. The global
-          nav + AdMob banner band is already reserved by the body's
-          has-global-bottom-nav padding, so it is not added again here. */}
-      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollable-area px-3 pb-[var(--mobile-bottom-safe)] md:pb-6">
+      {/* The global nav + AdMob band is already reserved by the body's has-global-bottom-nav padding. */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollable-area pb-6">
         {isPractice && (
-          <div className="max-w-md mx-auto pt-3">
+          <div className="max-w-md mx-auto px-4 pt-3">
             <PracticeChainCta currentMode="wordHunt" />
           </div>
         )}
-        {/* Mobile: Tab-based content */}
-        <div className="max-w-md mx-auto pt-4 md:hidden">
-          {activeTab === 'results' && <WordHuntResultsContent {...resultsContentProps} />}
-          {activeTab === 'stats' && renderStatsContent()}
-        </div>
-
-        {/* Desktop: Two-column layout — results left, stats right */}
-        <div className="hidden md:block max-w-md lg:max-w-5xl xl:max-w-6xl mx-auto pt-4">
-          <div className="lg:grid lg:grid-cols-[1fr_380px] lg:gap-8 xl:gap-10 lg:items-start">
-            <WordHuntResultsContent {...resultsContentProps} />
-            <div className="hidden lg:block lg:sticky lg:top-4">
-              {renderStatsContent()}
-            </div>
-          </div>
+        <div className="pt-3">
+          <WordHuntResultsContent {...resultsContentProps} />
         </div>
         {/* End-of-game sentiment (game_feedback, surface=word_hunt) — fresh
             completion only; shared throttle keeps it rare across surfaces. */}
@@ -312,12 +274,7 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
           />
         </div>
 
-        {/* Inline banner ad — CrazyGamesBanner covers web iframe; ResultsBannerSlot
-            covers native AdMob. Lives INSIDE the scrollport (not as a flex sibling
-            after it): the sticky CTA's `bottom` offset is calibrated against this
-            box's own edge, so if the banners sat outside it as separate flex items,
-            the scrollport would stop short of them and the CTA would stick ~120px
-            above the real page bottom — a big dead gap above the mobile tab bar. */}
+        {/* Inline banner ad — CrazyGamesBanner covers web iframe; ResultsBannerSlot covers native AdMob. */}
         <div className="hidden md:flex justify-center py-2">
           <CrazyGamesBanner size="728x90" />
         </div>
@@ -325,26 +282,6 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
           <CrazyGamesBanner size="320x50" />
         </div>
         <ResultsBannerSlot placement="word-hunt-complete" className="px-4" />
-      </div>
-
-      {/* Mobile Tab Bar — stacked ABOVE the global bottom nav and the native AdMob
-          banner (a SurfaceView composited above the WebView, pinned to the
-          viewport bottom) so neither covers the Results/Stats CTA.
-          The nav offset is gated on html.has-global-bottom-nav: /daily/word-hunt
-          is a heavy game path that never mounts GlobalBottomNav, so
-          --bottom-nav-height keeps its 64px CSS default there and an ungated
-          offset floated the bar 64px up with results scrolling in the band
-          below it. --bottom-stack-height is not used: its 16px floor would float
-          the bar above empty space when the nav is hidden. */}
-      <div className="shrink-0 fixed bottom-[var(--admob-banner-height,0px)] [html.has-global-bottom-nav_&]:bottom-[calc(var(--bottom-nav-height,0px)+var(--admob-banner-height,0px))] inset-x-0 z-50 bg-neo-navy border-t-4 border-neo-black md:hidden">
-        <MobileTabBar
-          tabs={[
-            { id: 'results', icon: <Trophy className="w-5 h-5" />, label: t('wordHunt.results.title') },
-            { id: 'stats', icon: <BarChart3 className="w-5 h-5" />, label: t('wordHunt.stats.title') },
-          ]}
-          activeTab={activeTab}
-          onTabChange={(id) => setActiveTab(id as ResultTab)}
-        />
       </div>
 
       {/* Share Panel Modal */}

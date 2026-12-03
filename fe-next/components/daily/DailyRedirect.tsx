@@ -13,6 +13,7 @@ import {
   hasEverPlayedWordWheel,
   hasPlayedWordWheelToday,
 } from '@/utils/dailyChallenge/storage';
+import { hasWorldArrival } from './world/arrival';
 import type { Language } from '@/types';
 
 const AUTO_WHEEL_SESSION_KEY = 'lexiclash_daily_auto_wheel';
@@ -20,6 +21,7 @@ const AUTO_WHEEL_SESSION_KEY = 'lexiclash_daily_auto_wheel';
 // Once per session: the wheel's exit goes back to /daily, which must then show the hub.
 function wantsAutoWheel(language: Language): boolean {
   if (new URLSearchParams(window.location.search).has('whName')) return false;
+  if (hasWorldArrival()) return false;
   if (!hasEverPlayedWordHunt(language) && !hasEverPlayedWordWheel(language)) return false;
   if (hasPlayedWordWheelToday(language)) return false;
   try {
@@ -49,8 +51,11 @@ export default function DailyRedirect() {
   const canReadStorage = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [autoWheel, setAutoWheel] = useState(() => canReadStorage && wantsAutoWheel(language as Language));
 
+  // Read during render: the world uses the note up in its own effect, before this component's effect runs.
+  const [launched] = useState(() => canReadStorage && hasWorldArrival());
+
   useEffect(() => {
-    if (!wantsAutoWheel(language as Language)) return;
+    if (launched || !wantsAutoWheel(language as Language)) return;
     try {
       sessionStorage.setItem(AUTO_WHEEL_SESSION_KEY, '1');
     } catch {
@@ -65,7 +70,7 @@ export default function DailyRedirect() {
       // On a cold load this can run before Next has initialized the app router.
       window.location.replace(url);
     }
-  }, [language, router]);
+  }, [language, router, launched]);
 
   if (autoWheel) return <DailyLoadingFallback mode="wordWheel" />;
 

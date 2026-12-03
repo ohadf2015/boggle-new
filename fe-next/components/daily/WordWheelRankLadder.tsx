@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { m } from 'framer-motion';
-import { ChevronDown, ChevronUp, Crown, X } from 'lucide-react';
+import { ChevronUp, Crown } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import { cn } from '@/lib/utils';
 import { WHEEL_RANKS, rankProgress } from '@/lib/wordWheel/rankLadder';
@@ -89,7 +89,6 @@ function RankList({ t, thresholds, index }: { t: T; thresholds: number[]; index:
 export default function WordWheelRankLadder({
   t, score, thresholds, rivals, showRival = false, variant = 'bar',
 }: WordWheelRankLadderProps) {
-  const [open, setOpen] = useState(false);
   const { index, position, toNext } = rankProgress(score, thresholds);
   const last = thresholds.length - 1;
   const rankName = t(`wordWheel.rank.${WHEEL_RANKS[index]}`);
@@ -224,17 +223,10 @@ export default function WordWheelRankLadder({
 
   return (
     <div data-testid="rank-ladder" data-rank-index={index} className="relative w-full z-30">
-      <button
-        type="button"
-        aria-label={`${rankName}. ${t('wordWheel.rank.open')}`}
-        aria-expanded={open}
-        onClick={() => setOpen(o => !o)}
-        className={cn('w-full flex items-center text-start touch-manipulation', wide ? 'gap-4' : 'gap-2')}
-      >
+      <div className={cn('w-full flex items-center', wide ? 'gap-4' : 'gap-2')}>
         {rankLabel}
         {track}
-        <ChevronDown className={cn('w-4 h-4 shrink-0 text-neo-white/50 transition-transform', open && 'rotate-180')} aria-hidden />
-      </button>
+      </div>
       <div className={cn('flex items-center justify-between gap-3 leading-none', wide ? 'h-6 text-sm' : 'h-5 text-xs')}>
         <span className="truncate text-neo-white/70 font-semibold">
           {toNext > 0
@@ -260,22 +252,6 @@ export default function WordWheelRankLadder({
           </span>
         )}
       </div>
-      {open && (
-        <div className="absolute top-full inset-x-0 mt-2 p-3 rounded-neo border-3 border-neo-black bg-neo-navy-light shadow-hard-lg">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-neo-display font-black text-neo-white">{t('wordWheel.rank.title')}</span>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label={t('wordWheel.strip.close')}
-              className="w-8 h-8 grid place-items-center rounded-full text-neo-white/70 hover:bg-neo-black/30"
-            >
-              <X className="w-4 h-4" aria-hidden />
-            </button>
-          </div>
-          <RankList t={t} thresholds={thresholds} index={index} />
-        </div>
-      )}
     </div>
   );
 }

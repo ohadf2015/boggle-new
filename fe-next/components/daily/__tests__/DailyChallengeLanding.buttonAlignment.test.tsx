@@ -154,8 +154,7 @@ describe('DailyChallengeLanding - Button Layout', () => {
     const wordHuntCard = screen.getByTestId('quest-card-word-wheel');
     expect(wordHuntCard).toBeInTheDocument();
 
-    // Plain "Play" CTA (the raw key until the lead merges the new strings)
-    expect(within(wordHuntCard).getByText(/^(play|daily\.hub\.play)$/i)).toBeInTheDocument();
+    expect(wordHuntCard).toHaveTextContent(/play|daily\.world\.play/i);
     expect(screen.queryByText(/start quest/i)).not.toBeInTheDocument();
   });
 
@@ -171,11 +170,10 @@ describe('DailyChallengeLanding - Button Layout', () => {
     expect(compactRows.length).toBe(3);
   });
 
-  it('should render clickable primary card with role="button"', () => {
+  it('should render the primary action as a real button', () => {
     renderComponent();
 
     const wordHuntCard = screen.getByTestId('quest-card-word-wheel');
-    // Quest card should be clickable (role="button")
-    expect(wordHuntCard.querySelector('[role="button"]')).toBeTruthy();
+    expect(wordHuntCard.tagName).toBe('BUTTON');
   });
 });

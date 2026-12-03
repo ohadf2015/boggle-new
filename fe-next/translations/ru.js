@@ -713,7 +713,7 @@ const ru = {
     "alreadyFound": "Это слово уже найдено",
     "cantCheck": "Не вышло проверить. Ещё раз?",
     "inappropriate": "Выбери другое слово",
-    "withPenalty": "{reason} −{n}",
+    "withPenalty": "{reason} −{n}"
   },
   // @avatarChest:start
   "avatarChest": {
@@ -2290,6 +2290,26 @@ const ru = {
   // @quick-loop:end
   // @home-play:start
   "homePlay": {
+    "event": {
+      "play": "Играть сегодня",
+      "playRisk": "Сыграйте, чтобы сохранить серию",
+      "slingHint": "Потяните меня вниз и отпустите",
+      "pull": "Потяните, чтобы открыть",
+      "pullRisk": "Потяните и сохраните серию",
+      "openAria": "Открыть ежедневное испытание",
+      "doneCta": "Открыть головоломки дня",
+      "nextIn": "Следующая через {time}",
+      "streakDays": "Серия: {n} дн.",
+      "streakStart": "Серии пока нет. Сыграйте сегодня",
+      "peekYou": "Вы №{rank} из {n} сегодня",
+      "peekPlayers": "Сегодня сыграли: {n}",
+      "boardAll": "Все игроки: {n}",
+      "profileAria": "Ваш профиль"
+    },
+    "chipDaily": "Пазл дня",
+    "chipStreak": "{n} дн. подряд",
+    "dailyNoStreak": "Начни серию сегодня",
+    "friendsJoin": "Войти по коду",
     "crew": {
       "title": "Твоя команда",
       "eyebrow": "Друзья",
@@ -2311,27 +2331,14 @@ const ru = {
       "empty": "Пока нет друзей. Сыграй матч и добавь соперников.",
       "allFriends": "Все друзья"
     },
-    "heroLine": "60 секунд. Новое поле. Три соперника.",
+    "dailyHeroLine": "Каждый день новая головоломка из слов",
+    "quickRound": "Быстрая игра",
     "intro": "LexiClash — бесплатная игра в слова в браузере, на шести языках.",
     "pickMode": "Или выбери соло-режим",
-    "dailyNoStreak": "Начни серию сегодня",
-    "friendsJoin": "Войти по коду",
     "gamesLine": "Когда хочется чего-то поспокойнее или гораздо страннее.",
-    "greetingGuest": "Привет",
-    "greetingUser": "Привет, {name}",
-    "chipDaily": "Пазл дня",
-    "chipStreak": "{n} дн. подряд",
-    "friendsPlay": "Играть с друзьями",
     "playNow": "Играть сейчас",
     "random": "Наугад",
-    "dailyDone": "Готово",
-    "dailyNextIn": "Новый пазл через {time}",
-    "bubbleFirst": "Готов к битве слов?",
-    "bubbleBack": "С возвращением! Ещё раунд?",
-    "bubbleBackName": "С возвращением, {name}!",
-    "bubbleStreak": "Серия: {n} дн. подряд! Так держать.",
     "chipMultiplayer": "Онлайн",
-    "orFriends": "или играй с друзьями",
     "tag": {
       "classic": "Оригинал",
       "blast": "Бум!",
@@ -3209,16 +3216,6 @@ const ru = {
     "error": "Не удалось отправить жалобу. Попробуйте ещё раз."
   },
   "wordHunt": {
-    "suggest": {
-      "title": "Предложите слово на завтра",
-      "placeholder": "Ваше слово (5–7 букв)",
-      "button": "Предложить",
-      "success": "Спасибо! Мы проверим ваше слово.",
-      "duplicate": "Уже предлагали. Спасибо!",
-      "tooMany": "У вас уже есть предложения на проверке.",
-      "error": "Не удалось отправить. Попробуйте другое слово.",
-      "invalid": "Введите настоящее слово из 5–7 букв."
-    },
     "title": "Охота за словами",
     "play": "Играть в Охоту за словами",
     "categoryHint": "Категория: {{category}}",
@@ -3352,6 +3349,24 @@ const ru = {
       "blurbSolveRate": "Только {solveRate}% игроков решили сегодня."
     },
     "survival": {
+      "reward": {
+        "life": "+{amount} к жизни",
+        "coins": "+{amount} монет"
+      },
+      "clueCaption": {
+        "nothingNew": "Ничего нового: эти буквы ты уже знаешь",
+        "oneGreen": "{letter} есть в слове и стоит на своём месте!",
+        "oneYellow": "{letter} есть в слове, но на другом месте",
+        "many": "Букв в слове: {count}, на своём месте: {green}",
+        "manyNoneInPlace": "Букв в слове: {count}, но пока ни одна не на месте",
+        "none": "Ни одной из этих букв нет в слове"
+      },
+      "chase": {
+        "lead": "1-е место сегодня",
+        "behind": "#{rank} · до #{next}: {gap}",
+        "topTen": "До топ-10: {gap}",
+        "explain": "Твоё место сегодня, если решишь сейчас"
+      },
       "extraLifeModal": {
         "title": "Продолжить?",
         "body": "Жизни закончились. Посмотри короткую рекламу, чтобы восстановить HP и продолжить этот раунд.",
@@ -3390,7 +3405,7 @@ const ru = {
       "clueAutoMessage": "Автоматически открыто за {cost} токенов",
       "allLettersRevealed": "Все буквы открыты!",
       "clueUnlocked": "Открыто: {name} (-{cost} монет)",
-      "longWordBonus": "🔥 +{bonus} за длинное слово!",
+      "longWordBonus": "+{bonus} за длинное слово!",
       "scoreBreakdownTooltip": "Нажми для деталей",
       "stage": {
         "prompt": "Проведи по буквам и собери слово",
@@ -7644,7 +7659,7 @@ const ru = {
         "hotel": "Отель",
         "skytower": "Небесная башня",
         "radiomast": "Радиомачта",
-        "club": "Клуб",
+        "club": "Клуб"
       },
       "open": "Мастерская",
       "title": "Мастерская башни",
@@ -7683,14 +7698,14 @@ const ru = {
         "craneYard": "Окно идеального шире на {n}%",
         "vault": "+{n}% монет за забег",
         "insurance": "+{n} слотов щита",
-        "landmark": "+{n}% очков",
+        "landmark": "+{n}% очков"
       },
       "chip": {
         "foundation": "{n}% устойчивее",
         "craneYard": "{n}% шире идеал",
         "vault": "+{n}% монет",
         "insurance": "+{n} щитов",
-        "landmark": "+{n}% очков",
+        "landmark": "+{n}% очков"
       },
       "district": {
         "dockside": "Причал",
@@ -7702,7 +7717,7 @@ const ru = {
         "harbor-lights": "Огни гавани",
         "glass-quarter": "Стеклянный квартал",
         "sky-gardens": "Небесные сады",
-        "summit": "Вершина",
+        "summit": "Вершина"
       },
       "building": {
         "pier-footings": "Основание пирса",
@@ -7754,8 +7769,8 @@ const ru = {
         "summit-crane": "Кран вершины",
         "golden-vault": "Золотое хранилище",
         "aegis-dome": "Купол эгиды",
-        "word-spire": "Шпиль слов",
-      },
+        "word-spire": "Шпиль слов"
+      }
     },
     "unitM": "м",
     "tenants": "Жильцов: {n}",
@@ -7774,7 +7789,7 @@ const ru = {
       "copied": "Ссылка скопирована!",
       "challenge": "{name} бросает тебе вызов! Идеальные броски дают ядра. Потом сноси башню.",
       "friend": "Друг",
-      "back": "Ещё раз",
+      "back": "Ещё раз"
     },
     "cardTitle": "Башня слов",
     "cardDesc": "Настоящая физика, бета",
@@ -12112,6 +12127,19 @@ const ru = {
   "wordRejected": "Слово не принято",
   "opponentReconnected": "Соперник снова в игре",
   "daily": {
+    "world": {
+      "aria": "Ваш путь серии",
+      "day": "День {n}",
+      "today": "сегодня",
+      "cleared": "пройден",
+      "tomorrow": "завтра",
+      "inDays": "через {n} дн.",
+      "chestCoins": "сундук: +{coins} монет",
+      "nextChest": "Следующий сундук на {day}-й день: +{coins} монет",
+      "play": "Играть: {mode}",
+      "retry": "{mode}: ещё раз",
+      "allClear": "День пройден"
+    },
     "qrWelcome": {
       "warping": "Открываем головоломку дня…",
       "badge": "Отсканировано",
@@ -12119,6 +12147,14 @@ const ru = {
     },
     "todaysPuzzles": "Головоломки дня",
     "results": {
+      "rankOf": "№{rank} из {total} сегодня",
+      "rankToday": "№{rank} сегодня",
+      "topPercent": "Топ {pct}%",
+      "nextDailyIn": "Новые через",
+      "shareYourDay": "Поделиться днём",
+      "answerTitle": "Слово дня",
+      "scoreBreakdown": "Из чего сложились очки",
+      "morePlay": "Ещё поиграть",
       "fullRecap": "Подробный итог",
       "fullRecapSummary": "Твоё место, самое редкое слово, монеты и те, кого ты обошёл",
       "trailCount": "{n}/{total} сегодня",
@@ -12149,7 +12185,6 @@ const ru = {
     "journeyStepOf": "Шаг {n}/{total}",
     "journeyAllRequiredDone": "Задания на сегодня выполнены! Бонусные раунды — по желанию",
     "backToDailyHub": "К заданиям дня",
-    "alsoToday": "Ещё сегодня",
     "skipOptional": "Пропустить",
     "bonusQuest": "Бонус",
     "untimedQuest": "Квест без таймера",
@@ -12178,6 +12213,15 @@ const ru = {
     "chaseRank": "#{rank} из {total}",
     "chaseChasingNoGap": "Следующий — {name}",
     "chaseLeadingNoGap": "{name} прямо позади",
+    "rivalsTitle": "Твои соперники сегодня",
+    "rivalsPassedYou": "{name} обходит тебя",
+    "rivalsPassedBy": "{points} впереди",
+    "rivalsMorePassed": "Ещё {n} обошли тебя сегодня",
+    "rivalsTied": "Поровну с игроком {name}",
+    "rivalsBeat": "Обойди игрока {name}",
+    "rivalsTomorrow": "Следующий шанс — завтрашний пазл",
+    "rivalsAlone": "Пока в сегодняшней таблице больше никого",
+    "rivalsRank": "#{rank} из {total} · все игры",
     "todaysTopPlayers": "Топ игроков сегодня",
     "fullStandings": "Полная таблица",
     "dailyDouble": "Дневной дубль",
@@ -12210,8 +12254,6 @@ const ru = {
       "tilePending": "Скоро",
       "tileHint": "Нажми на пропущенный день, чтобы наверстать. Доступно дней: {days}",
       "expired": "Этот день уже закрыт. Наверстать можно за период: {days} дн.",
-      "title": "Наверстай пропущенные ежедневки",
-      "subtitle": "За последние дни не пройдено: {count}",
       "yesterday": "Вчерашний пазл",
       "daysAgo": "{count} дня назад"
     },
@@ -14977,7 +15019,7 @@ const ru = {
       "playCrossword": "Кроссворд",
       "playWordfall": "Wordfall",
       "playParty": "Вечеринка",
-      "playWordTower": "Башня слов",
+      "playWordTower": "Башня слов"
     }
   },
   "passAndPlay": {
@@ -15612,7 +15654,7 @@ const ru = {
       "weeklyInactiveCount_few": "{{count}} ученика неактивны 7 дней"
     },
     "windowProgress": {
-      "activeLine": "{{active}} из {{roster}} учеников играли",
+      "activeLine": "{{active}} из {{roster}} учеников играли"
     },
     "subscription": {
       "giftedNoCard": "Карта не привязана, продления нет — срок просто закончится, и вы вернётесь на бесплатный план.",
@@ -17375,6 +17417,11 @@ const ru = {
     "tip": "Начни печатать любую букву, и пути на сетке найдутся сами"
   },
   "cookieConsent": {
+    "oneLine": {
+      "afterGame": "Отличный раунд! Cookie помогают нам улучшать LexiClash и сохранять его бесплатным благодаря рекламе.",
+      "browsing": "Cookie помогают нам улучшать LexiClash и сохранять его бесплатным благодаря рекламе."
+    },
+    "learnMoreShort": "Политика cookie",
     "title": "Не откажетесь от печеньки? 🍪",
     "mascotAlt": "Талисман LexiClash с удовольствием грызёт печенье",
     "message": "Талисман уже вовсю хрустит. Куки нужны для аналитики и более подходящей рекламы. Примите все и играйте или выберите сами ниже.",
@@ -18396,10 +18443,6 @@ const ru = {
     },
     "practice": {
       "again": "Крути новое колесо"
-    },
-    "replay": {
-      "title": "Тренируйся без ограничений",
-      "subtitle": "Сегодня уже сыграно. Держи серию в тонусе"
     },
     "hub": {
       "wordWheelQuest": "Колесо слов",
@@ -19893,7 +19936,7 @@ const ru = {
       "neonSmile": "Улыбка, от которой светится всё поле.",
       "ghostFace": "Бу! Соперники только что увидели призрака.",
       "rainbowMohawk": "Громкие волосы. Ещё более громкие победы.",
-      "iceCrown": "Холодный расчёт и корона.",
+      "iceCrown": "Холодный расчёт и корона."
     },
     "parts": {
       "headphones": "Бит-наушники",
@@ -21393,13 +21436,6 @@ const ru = {
       "botsStrong": "Боты слишком сильные",
       "technical": "Техническая проблема"
     }
-  },
-  "mpCrossPromo": {
-    "heading": "Играй с другими онлайн",
-    "wheelRushTitle": "Колесо слов · Онлайн",
-    "wheelRushDesc": "Гонка с соперниками на колесе в реальном времени",
-    "wordHuntTitle": "Охота за словами · Онлайн",
-    "wordHuntDesc": "Ищи скрытые слова наперегонки с другими"
   },
   "languages": {
     "english": "English",
@@ -23830,7 +23866,7 @@ const ru = {
   "wordcraftReview": {
     "cta": "Повторить пропущенные слова ({count})",
     "homeworkDone": "Домашка готова",
-    "next": "Пропущенные слова ({count})",
+    "next": "Пропущенные слова ({count})"
   },
   // @wordcraftReview:end
   // @eduCrossword:start
@@ -23842,7 +23878,7 @@ const ru = {
     "steps": {
       "1": "Все телефоны получают один и тот же кроссворд из слов вашего урока.",
       "2": "Каждая подсказка — значение слова из урока.",
-      "3": "Ученики соревнуются, кто быстрее заполнит сетку. Каждая решённая подсказка засчитывается в итогах.",
+      "3": "Ученики соревнуются, кто быстрее заполнит сетку. Каждая решённая подсказка засчитывается в итогах."
     },
     "tooFewWords": "Из этого списка пока не получится кроссворд. Нужно хотя бы 3 слова со значениями и общими буквами. Добавьте значения или выберите классический режим.",
     "waiting": "Готовим кроссворд…",
@@ -23851,12 +23887,12 @@ const ru = {
     "finished": "Закончили: {count} из {total}",
     "done": "Готово!",
     "percent": "{percent}%",
-    "more": "Ещё {count}",
+    "more": "Ещё {count}"
   },
   // @eduCrossword:end
   // @eduPolish:start
   "eduPolish": {
-    "seatCapReached": "{name} смотрит: класс заполнен ({cap} игроков)",
+    "seatCapReached": "{name} смотрит: класс заполнен ({cap} игроков)"
   },
   // @eduPolish:end
   // @eduRoster:start

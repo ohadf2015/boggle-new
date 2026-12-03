@@ -8,7 +8,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { SurvivalClueBoxes } from '../SurvivalClueBoxes';
 import type { AccumulatedClue } from '../types';
-import type { LetterFeedback } from '@/utils/wordHuntFeedback';
+import { getLetterFeedback, type LetterFeedback } from '@/utils/wordHuntFeedback';
 
 vi.mock('framer-motion', () => ({
   m: {
@@ -26,7 +26,6 @@ const BASE_PROPS = {
   attempts: [] as ReturnType<typeof Array<{ word: string; feedback: LetterFeedback[]; timestamp: number }>>,
   accumulatedClues: new Map<number, AccumulatedClue>(),
   revealedLetters: new Set<number>(),
-  knownLetters: new Set<string>(),
   latestAttemptFeedback: null as LetterFeedback[] | null,
   showFeedbackOverlay: false,
   isClueGaining: false,
@@ -34,6 +33,9 @@ const BASE_PROPS = {
   gameDir: 'ltr' as const,
   t: (k: string) => k,
 };
+
+// P seen in the last slot of APPLE: in the word, wrong place.
+const yellowP = { word: 'XXXXP', feedback: getLetterFeedback('XXXXP', 'APPLE'), timestamp: 1 };
 
 describe('SurvivalClueBoxes — design system color contract', () => {
   it('FeedbackOverlay green letter uses bg-emerald-400', () => {
@@ -85,24 +87,17 @@ describe('SurvivalClueBoxes — design system color contract', () => {
     expect(greenBox?.className).not.toContain('bg-green-');
   });
 
-  it('HintBoxes accumulated yellow clue uses bg-amber-400', () => {
-    const clues = new Map<number, AccumulatedClue>([[1, { letter: 'P', type: 'yellow' }]]);
-    render(<SurvivalClueBoxes
-      {...BASE_PROPS}
-      accumulatedClues={clues}
-    />);
-    const yellowBox = screen.getByText('P').closest('[class]') as HTMLElement;
+  it('HintBoxes yellow clue uses bg-amber-400', () => {
+    render(<SurvivalClueBoxes {...BASE_PROPS} attempts={[yellowP]} />);
+    const yellowBox = screen.getByTestId('clue-box-4');
     expect(yellowBox?.className).toContain('bg-amber-400');
     expect(yellowBox?.className).not.toContain('bg-yellow-');
   });
 
   it('green and yellow cells take black ink, never white', () => {
-    const clues = new Map<number, AccumulatedClue>([
-      [0, { letter: 'A', type: 'green' }],
-      [1, { letter: 'P', type: 'yellow' }],
-    ]);
-    render(<SurvivalClueBoxes {...BASE_PROPS} accumulatedClues={clues} />);
-    for (const idx of [0, 1]) {
+    const clues = new Map<number, AccumulatedClue>([[0, { letter: 'A', type: 'green' }]]);
+    render(<SurvivalClueBoxes {...BASE_PROPS} accumulatedClues={clues} attempts={[yellowP]} />);
+    for (const idx of [0, 4]) {
       const box = screen.getByTestId(`clue-box-${idx}`);
       expect(box.className).toContain('text-neo-black');
       expect(box.className).not.toContain('text-neo-white');

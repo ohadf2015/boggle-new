@@ -197,7 +197,7 @@ describe('useSurvivalClues', () => {
   });
 
   describe('handleCoinRevealedLetter - adding green clues and cleaning up knownLetters', () => {
-    it('should add green clue when letter is revealed via coins and keep knownLetters if not fully revealed', () => {
+    it('should add green clue when letter is revealed via coins, and not list a second copy the player never saw', () => {
       const { result } = renderHook(() =>
         useSurvivalClues({
           targetWord: 'APPLE',
@@ -227,12 +227,10 @@ describe('useSurvivalClues', () => {
         result.current[1].handleCoinRevealedLetter(1);
       });
 
-      // After revealing P at position 1 (first P in APPLE):
-      // - Should add green clue at position 1
-      // - P should still be in knownLetters since APPLE has 2 Ps and only 1 is revealed
+      // Only one P was ever seen, and it may be the one just placed: listing P again would leak APPLE's second P.
       const cluesAfter = result.current[0].accumulatedClues;
       expect(cluesAfter.get(1)).toEqual({ letter: 'P', type: 'green' });
-      expect(result.current[0].knownLetters.has('P')).toBe(true); // Still in knownLetters, 2nd P not found
+      expect(result.current[0].knownLetters.has('P')).toBe(false);
     });
 
     it('should remove letter from knownLetters when all occurrences are revealed as green', () => {
@@ -331,10 +329,9 @@ describe('useSurvivalClues', () => {
         result.current[1].handleCoinRevealedLetter(2);
       });
 
-      // Should now have green L at position 2
+      // Should now have green L at position 2; the one L seen may be this one, so it is not listed again
       expect(result.current[0].accumulatedClues.get(2)).toEqual({ letter: 'L', type: 'green' });
-      // L should still be in knownLetters because there are 2 Ls and only 1 is revealed
-      expect(result.current[0].knownLetters.has('L')).toBe(true);
+      expect(result.current[0].knownLetters.has('L')).toBe(false);
 
       // Reveal position 3 (second L)
       act(() => {

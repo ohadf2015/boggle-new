@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useMemo } from 'react';
+import { memo, useMemo, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { ShellPanel, type ShellT } from './ShellPanel';
 import { ShellLengthLadder } from './ShellLengthLadder';
@@ -12,7 +12,7 @@ export interface ShellWord {
   /** Omitted by modes that score by tiles cleared rather than per word. */
   score?: number;
   /** A mode's own reward label (e.g. "+12 ♥") shown where the score would be. */
-  detail?: string;
+  detail?: ReactNode;
 }
 
 interface ShellWordFeedProps {

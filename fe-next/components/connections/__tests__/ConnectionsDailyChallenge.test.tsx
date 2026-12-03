@@ -41,8 +41,8 @@ describe('ConnectionsDailyChallenge', () => {
   it('loads the daily set and shows progress + the on-screen keyboard', () => {
     render(<ConnectionsDailyChallenge />);
     // progress through the 5-puzzle daily set
-    expect(screen.getByTestId('daily-progress').textContent).toContain('1');
-    expect(screen.getByTestId('daily-progress').textContent).toContain('5');
+    expect(screen.getByTestId('daily-track').dataset.current).toBe('1');
+    expect(screen.getByTestId('daily-track').getAttribute('aria-valuetext')).toBe('1 / 5');
     // on-screen keyboard submit key (PuzzleCard reused)
     expect(screen.getByRole('button', { name: 'connections.submit' })).toBeTruthy();
   });

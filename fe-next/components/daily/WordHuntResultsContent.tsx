@@ -1,35 +1,26 @@
 'use client';
 
-/**
- * WordHuntResultsContent - Results tab content for DailyWordHuntResults.
- *
- * Extracted from DailyWordHuntResults to keep files under 500 lines.
- * Contains the main results view: result display, performance,
- * rank badge, facts, share section, signup CTA, fail state,
- * leaderboard, and more options.
- */
+/** Word Hunt's daily results, in the shared scoreboard layout (hero, next step, hook, board, folds). */
 
 import HolidayDailyResults from './holiday/HolidayDailyResults';
-import React, { useEffect, useMemo, useState } from 'react';
-import { m } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
-import DismissibleSignupLine, { isSignupLineDismissedLocally } from '@/components/daily/results/DismissibleSignupLine';
-import ResultsSignupModal from '@/components/daily/results/ResultsSignupModal';
+import React, { useEffect, useMemo } from 'react';
+import { BarChart3, BookOpen, RotateCcw, Sparkles } from 'lucide-react';
 import { useIsGuest } from '@/hooks/useIsGuest';
 import TabbedDailyLeaderboard from './TabbedDailyLeaderboard';
 import DailyInsightStack from './DailyInsightStack';
 import WordHuntTipBadge from '@/components/results/WordHuntTipBadge';
-import { SuggestWordCard } from './SuggestWordCard';
-import { RejectedWordAppeal } from '@/components/results/RejectedWordAppeal';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { NextQuestCta } from './results/NextQuestCta';
 import { WordHuntResultsHero } from './results/WordHuntResultsHero';
 import { WordHuntAnswerReveal } from './results/WordHuntAnswerReveal';
 import { GuestNameEditor } from './results/GuestNameEditor';
-import { STICKY_CTA_WORD_HUNT } from './stickyCta';
 import { useExperiment } from '@/hooks/useExperiment';
-import { getPastWordHuntPerformance } from '@/utils/dailyChallenge';
-import CollapsibleSection from '@/components/ui/CollapsibleSection';
+import { getPastWordHuntPerformance, setPendingDailyResult } from '@/utils/dailyChallenge';
+import { DailyScoreboard, type ScoreboardFold } from './results/DailyScoreboard';
+import { DailyRivalsBlock } from './results/DailyRivalsBlock';
+import { DailyResultsHook } from './results/DailyResultsHook';
+import { AttemptHistory } from './results/AttemptHistory';
+import { StatsSection } from './results/StatsSection';
 import type { WordHuntResult } from '@/utils/dailyChallenge/types';
 import type { Language } from '@/shared/types/game';
 import {
@@ -90,8 +81,6 @@ export interface WordHuntResultsContentProps {
   onRetryFree?: () => void | Promise<void>;
   retryable?: boolean;
   isAuthenticated: boolean;
-  inlineSignupDismissed: boolean;
-  onInlineSignupDismiss: () => void;
   leaderboardKey: number;
   profile: { id: string } | null;
   guestFingerprint: string | null;
@@ -100,7 +89,6 @@ export interface WordHuntResultsContentProps {
   onGameLanguageChange?: (lang: Language) => void;
   onShowCreatePuzzle: () => void;
   onSpendStart: (position: { x: number; y: number }, amount: number) => void;
-  onBackToLobby?: () => void;
   freezesAvailable?: number;
   isStreakProtected?: boolean;
   t: (path: string, fallbackOrParams?: string | Record<string, string | number>, paramsWhenFallback?: Record<string, string | number>) => string;
@@ -121,23 +109,18 @@ export const WordHuntResultsContent: React.FC<WordHuntResultsContentProps> = ({
   onRetryFree,
   retryable,
   isAuthenticated,
-  inlineSignupDismissed,
-  onInlineSignupDismiss,
   leaderboardKey,
   profile,
   guestFingerprint,
   guestName,
   onGuestRenamed,
-  onGameLanguageChange,
-  onShowCreatePuzzle,
   onSpendStart,
-  onBackToLobby: _onBackToLobby,
   freezesAvailable = 0,
   isStreakProtected = false,
   t,
 }) => {
-  // Resolution-aware: gating on the `isAuthenticated` prop alone would flash the
-  // simplified screen at a logged-in player on first paint (rules/60 Class 1).
+  // Resolution-aware: gating on the `isAuthenticated` prop alone would flash guest-only UI
+  // at a logged-in player on first paint (rules/60 Class 1).
   const isGuest = useIsGuest(isAuthenticated);
 
   // A/B: hide the dead "Tap a player to see their path" hint that causes rage clicks.
@@ -153,86 +136,51 @@ export const WordHuntResultsContent: React.FC<WordHuntResultsContentProps> = ({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trackHintExposure]);
 
-  // Local play history vs today's result — powers the "vs your past" comparison.
   const pastPerformance = useMemo(
     () => getPastWordHuntPerformance(language, puzzleDate),
     [language, puzzleDate],
   );
 
-  // Signup card state: check both session dismiss (prop) AND localStorage persistence
-  const locallyDismissed = isSignupLineDismissedLocally();
-  const shouldShowSignupLine = isGuest && !inlineSignupDismissed && !locallyDismissed;
-  const [showSignupModal, setShowSignupModal] = useState(false);
+  const shareProps = {
+    solved: result.solved,
+    onShare: shareHandlers.handleNativeShare,
+    onRetry: coinActions.handleRetryChallenge,
+    onRetryFree,
+    retryable,
+    canAffordRetry: coinActions.canAffordRetry,
+    retryCost: coinActions.retryCost,
+    currentCoins: coinActions.currentCoins,
+    onSpendStart,
+    t,
+  };
 
-  const shareNode = (
-    <ShareSection
-      solved={result.solved}
-      onShare={shareHandlers.handleNativeShare}
-      onChallengeShare={shareHandlers.handleChallengeShare}
-      onRetry={coinActions.handleRetryChallenge}
-      onRetryFree={onRetryFree}
-      retryable={retryable}
-      canAffordRetry={coinActions.canAffordRetry}
-      retryCost={coinActions.retryCost}
-      currentCoins={coinActions.currentCoins}
-      onWhatsApp={shareHandlers.handleWhatsApp}
-      onTwitter={shareHandlers.handleTwitter}
-      onTelegram={shareHandlers.handleTelegram}
-      onCopy={shareHandlers.handleCopy}
-      onDownloadImage={shareHandlers.handleDownloadShareImage}
-      copied={shareHandlers.copied}
-      isGeneratingImage={shareHandlers.isGeneratingImage}
-      onSpendStart={onSpendStart}
+  const hero = (
+    <WordHuntResultsHero
+      result={result}
+      puzzleNumber={puzzleNumber}
+      celebrate={!!isNewCompletion}
+      rank={{ position: stats?.yourStats?.rank ?? null, total: stats?.totalPlayers }}
       t={t}
+    >
+      <ShareSection show="share" {...shareProps} />
+    </WordHuntResultsHero>
+  );
+
+  const primary = (
+    <NextQuestCta
+      justFinished="word-hunt"
+      currentLanguage={language}
+      source={isGuest ? 'word_hunt_results_guest' : 'word_hunt_results'}
+      onAllClearShare={shareHandlers.handleChallengeShare ?? shareHandlers.handleNativeShare}
     />
   );
 
-  /* Shared hero (score, outcome, streak, quest trail) with the one share surface as its footer,
-     then the Word Hunt body: the answer, how the score was earned, and, after a loss, the reveal. */
-  const heroNode = (
-    <WordHuntResultsHero result={result} puzzleNumber={puzzleNumber} celebrate={!!isNewCompletion} t={t}>
-      {shareNode}
-    </WordHuntResultsHero>
-  );
-  const answerNode = (
-    <>
-      <HolidayDailyResults puzzleDate={puzzleDate} language={language} />
-      <ResultDisplay
-        solved={result.solved}
-        attemptsUsed={result.attemptsUsed}
-        targetWord={result.targetWord}
-        streakDays={result.streakDays}
-        language={language}
-        countdown={countdown}
-        lifeRemaining={result.lifeRemaining || 0}
-        wordsDiscovered={result.wordsDiscovered?.length || 0}
-        currentUserId={profile?.id}
-        meaning={result.meaning}
-        celebrate={!!isNewCompletion}
-        t={t}
-      />
-      {!result.solved && (
-        <WordHuntAnswerReveal
-          targetWord={result.targetWord}
-          meaning={result.meaning}
-          language={language}
-          revealed={coinActions.targetWordRevealed}
-          revealCost={coinActions.revealCost}
-          currentCoins={coinActions.currentCoins}
-          onReveal={coinActions.handleRevealTargetWord}
-          onSpendStart={onSpendStart}
-          t={t}
-        />
-      )}
-    </>
-  );
-
-  const leaderboardNode = (
+  const board = (
     <>
       {isGuest && guestName && onGuestRenamed && (
         <GuestNameEditor name={guestName} guestFingerprint={guestFingerprint} rank={stats?.yourStats?.rank} totalPlayers={stats?.totalPlayers} onRenamed={onGuestRenamed} t={t} />
       )}
-      {(result.wordsDiscovered?.length ?? 0) > 0 && hintVariant !== 'hide-hint' && <p className="text-xs text-neo-white text-center font-medium -mb-1">{t('wordHunt.results.tapPlayerHint', 'Tap a player to see their path')}</p>}
+      {(result.wordsDiscovered?.length ?? 0) > 0 && hintVariant !== 'hide-hint' && <p className="mb-1 text-xs text-neo-white text-center font-medium">{t('wordHunt.results.tapPlayerHint', 'Tap a player to see their path')}</p>}
       <div onClick={() => trackGrowthEvent('wordhunt_leaderboard_tap', { language, solved: result.solved })}>
         <TabbedDailyLeaderboard
           key={leaderboardKey}
@@ -251,174 +199,130 @@ export const WordHuntResultsContent: React.FC<WordHuntResultsContentProps> = ({
     </>
   );
 
-  // Minimal signup line for the default scroll path. The full heavy card is only
-  // shown in a modal if the player taps "Save your streak".
-  const signupLineNode = (
-    <DismissibleSignupLine
-      isVisible={shouldShowSignupLine}
-      onDismiss={onInlineSignupDismiss}
-      onOpenSignup={() => {
-        setShowSignupModal(true);
-        trackGrowthEvent('signup_prompt_clicked', { source: 'word_hunt_results' });
-      }}
-    />
-  );
-
-  // Simplified signup modal — shown only if tapped, not on default scroll path
-  const signupModalNode = showSignupModal && !isAuthenticated ? (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-40 flex items-center justify-center p-4">
-      <ResultsSignupModal
-        pendingResult={{ result, puzzleNumber, puzzleDate, language }}
-        onDismiss={() => {
-          setShowSignupModal(false);
-          onInlineSignupDismiss();
-        }}
-        className="fixed inset-0 z-40 flex items-center justify-center p-4"
-      />
-    </div>
-  ) : null;
-
-  /* An unregistered player has no streak, no coin balance, no past plays and no
-     stats row — the full recap is mostly empty cards plus promos. Show the
-     score, the answer, where they placed, and the one thing we want from them.
-     Dismissing the CTA falls through to the full recap (no dead end). */
-  if (isGuest && !inlineSignupDismissed && !locallyDismissed) {
-    return (
-      <div className="space-y-4">
-        {heroNode}
-
-        <NextQuestCta justFinished="word-hunt" currentLanguage={language} source="word_hunt_results_guest" />
-        {answerNode}
-        {leaderboardNode}
-        {signupLineNode}
-        {signupModalNode}
-      </div>
-    );
-  }
+  const words = result.wordsDiscovered ?? [];
+  const lengths = words.map((w) => w.word.length);
+  const folds: ScoreboardFold[] = [
+    {
+      id: 'answer',
+      title: t('daily.results.answerTitle', "Today's word"),
+      icon: <BookOpen className="w-4 h-4" />,
+      body: (
+        <div className="space-y-3">
+          <HolidayDailyResults puzzleDate={puzzleDate} language={language} />
+          <ResultDisplay
+            solved={result.solved}
+            attemptsUsed={result.attemptsUsed}
+            targetWord={result.targetWord}
+            streakDays={result.streakDays}
+            language={language}
+            countdown={countdown}
+            lifeRemaining={result.lifeRemaining || 0}
+            wordsDiscovered={words.length}
+            currentUserId={profile?.id}
+            meaning={result.meaning}
+            celebrate={false}
+            t={t}
+          />
+          {!result.solved && (
+            <WordHuntAnswerReveal
+              targetWord={result.targetWord}
+              meaning={result.meaning}
+              language={language}
+              revealed={coinActions.targetWordRevealed}
+              revealCost={coinActions.revealCost}
+              currentCoins={coinActions.currentCoins}
+              onReveal={coinActions.handleRevealTargetWord}
+              onSpendStart={onSpendStart}
+              t={t}
+            />
+          )}
+        </div>
+      ),
+    },
+    {
+      id: 'retry',
+      title: t('wordHunt.results.retry'),
+      icon: <RotateCcw className="w-4 h-4" />,
+      body: !result.solved && retryable !== false && <ShareSection show="retry" {...shareProps} />,
+    },
+    {
+      id: 'stats',
+      title: t('wordHunt.stats.title'),
+      icon: <BarChart3 className="w-4 h-4" />,
+      body: (
+        <div className="space-y-5">
+          <AttemptHistory attempts={result.attempts ?? []} attemptsUsed={result.attemptsUsed} t={t} />
+          {stats && <StatsSection stats={stats} result={result} t={t} />}
+        </div>
+      ),
+    },
+    {
+      id: 'recap',
+      title: t('daily.results.fullRecap', 'Full recap'),
+      summary: t('daily.results.fullRecapSummary', 'Your rank, your rarest word, your coins — and who you beat'),
+      icon: <Sparkles className="w-4 h-4" />,
+      body: (
+        <div className="space-y-4">
+          <PastPerformanceCompare currentScore={result.efficiencyScore ?? 0} solved={result.solved} past={pastPerformance} t={t} />
+          {(freezesAvailable > 0 || isStreakProtected) && (
+            <StreakFreezeIndicator freezesAvailable={freezesAvailable} isProtected={isStreakProtected} t={t} />
+          )}
+          {result.solved && (
+            <PerformanceSection
+              coinReward={coinActions.coinReward}
+              coinRewardMode={isAuthenticated ? 'earned' : 'teasing'}
+              survivalBonusTime={survivalBonusTime}
+              rarestWord={rarestWord}
+              solved={result.solved}
+              efficiencyScore={result.efficiencyScore || 0}
+              lifeRemaining={result.lifeRemaining || 0}
+              wordsDiscovered={words.length}
+              guessesUsed={result.attemptsUsed}
+              extraTries={result.extraTries}
+              t={t}
+              language={language}
+            />
+          )}
+          {stats && <RankBadge stats={stats} t={t} />}
+          {stats && <StatsBlurb stats={stats} solved={result.solved} t={t} />}
+          <div className="mx-auto max-w-xs">
+            <WordHuntTipBadge stats={{
+              score: result.efficiencyScore || 0,
+              survived: result.solved,
+              lifeRemaining: result.lifeRemaining || 0,
+              discoveryWords: words.length,
+              foundTarget: result.solved,
+              isFirstFinder: false,
+              totalPlayers: 1,
+              rank: 1,
+              validWordCount: words.length,
+              invalidWordCount: 0,
+              avgWordLength: lengths.length ? Math.round((lengths.reduce((a, b) => a + b, 0) / lengths.length) * 10) / 10 : 0,
+              longestWordLength: lengths.length ? Math.max(...lengths) : 0,
+              attemptsToFind: result.attemptsUsed,
+            }} />
+          </div>
+          {!isGuest && <DailyInsightStack mode="word_hunt" date={puzzleDate} />}
+          {stats && <DailyWordHuntFacts result={result} stats={stats} t={t} />}
+        </div>
+      ),
+    },
+  ];
 
   return (
-  <div className="space-y-4">
-    {heroNode}
-
-    {/* Exactly one next step, from the same server-backed play state the hub reads. */}
-    <NextQuestCta
-      justFinished="word-hunt"
-      currentLanguage={language}
-      source="word_hunt_results"
-      className={STICKY_CTA_WORD_HUNT}
+    <DailyScoreboard
+      testId="word-hunt-scoreboard"
+      hero={hero}
+      rivals={<DailyRivalsBlock justFinished="word-hunt" />}
+      primary={primary}
+      hook={
+        // Signup lives in the shared social block: keep this result for it to carry over (as the old signup modal did).
+        <div onClickCapture={isGuest ? () => setPendingDailyResult({ result, puzzleNumber, puzzleDate, language }) : undefined}>
+          <DailyResultsHook mode="word-hunt" score={result.efficiencyScore ?? 0} />
+        </div>
+      }
+      board={board}
+      folds={folds}
     />
-    {answerNode}
-    {/* Leaderboard — who else played, and how you stack up. */}
-    {leaderboardNode}
-
-    {/* Full recap — the long tail. `CollapsibleSection` (not `Collapsible`)
-        because it takes a `summary`: a bare chevron labelled "Full recap" gives
-        the player no reason to tap it. Same disclosure the wheel results use. */}
-    <CollapsibleSection
-      title={t('daily.results.fullRecap', 'Full recap')}
-      summary={t('daily.results.fullRecapSummary', 'Your rank, your rarest word, your coins — and who you beat')}
-      icon={<Sparkles className="w-4 h-4" />}
-      defaultExpanded={false}
-      variant="primary"
-    >
-      <div className="space-y-4">
-        {/* Vs your own past plays */}
-        <PastPerformanceCompare
-          currentScore={result.efficiencyScore ?? 0}
-          solved={result.solved}
-          past={pastPerformance}
-          t={t}
-        />
-
-        {/* Streak freeze shields */}
-        {(freezesAvailable > 0 || isStreakProtected) && (
-          <StreakFreezeIndicator
-            freezesAvailable={freezesAvailable}
-            isProtected={isStreakProtected}
-            t={t}
-          />
-        )}
-
-        {/* WIN state: Performance breakdown */}
-        {result.solved && (
-          <PerformanceSection
-            coinReward={coinActions.coinReward}
-            coinRewardMode={isAuthenticated ? 'earned' : 'teasing'}
-            survivalBonusTime={survivalBonusTime}
-            rarestWord={rarestWord}
-            solved={result.solved}
-            efficiencyScore={result.efficiencyScore || 0}
-            lifeRemaining={result.lifeRemaining || 0}
-            wordsDiscovered={result.wordsDiscovered?.length || 0}
-            guessesUsed={result.attemptsUsed}
-            extraTries={result.extraTries}
-            t={t}
-            language={language}
-          />
-        )}
-
-        {/* Rank badge */}
-        {stats && <RankBadge stats={stats} t={t} />}
-
-        {/* Stats blurb */}
-        {stats && <StatsBlurb stats={stats} solved={result.solved} t={t} />}
-
-        {/* Tip badge */}
-        {(() => {
-          const words = result.wordsDiscovered ?? [];
-          const lengths = words.map((w) => w.word.length);
-          const avgWordLength = lengths.length
-            ? Math.round((lengths.reduce((a, b) => a + b, 0) / lengths.length) * 10) / 10
-            : 0;
-          return (
-            <div className="mx-auto max-w-xs">
-              <WordHuntTipBadge stats={{
-                score: result.efficiencyScore || 0,
-                survived: result.solved,
-                lifeRemaining: result.lifeRemaining || 0,
-                discoveryWords: words.length,
-                foundTarget: result.solved,
-                isFirstFinder: false,
-                totalPlayers: 1,
-                rank: 1,
-                validWordCount: words.length,
-                invalidWordCount: 0,
-                avgWordLength,
-                longestWordLength: lengths.length ? Math.max(...lengths) : 0,
-                attemptsToFind: result.attemptsUsed,
-              }} />
-            </div>
-          );
-        })()}
-
-        {/* Daily Insights */}
-        <DailyInsightStack mode="word_hunt" date={puzzleDate} />
-
-
-        {/* Minimal signup line — guests see this in the default scroll path */}
-        {signupLineNode}
-
-        {/* Word Hunt facts */}
-        {stats && (
-          <m.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, type: 'spring', stiffness: 300, damping: 26 }}
-          >
-            <DailyWordHuntFacts result={result} stats={stats} t={t} />
-          </m.div>
-        )}
-
-        {/* Word appeal */}
-        <RejectedWordAppeal language={language} t={t} />
-
-        {/* Suggest word */}
-        <SuggestWordCard language={language} playerId={profile?.id} guestFingerprint={guestFingerprint} />
-      </div>
-    </CollapsibleSection>
-
-    {/* Signup modal — only shown if user tapped the minimal line */}
-    {signupModalNode}
-  </div>
   );
 };

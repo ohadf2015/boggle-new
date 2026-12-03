@@ -135,4 +135,33 @@ describe('GET /api/daily/leaderboard', () => {
     await GET(req('date=2026-09-21&lang=all'));
     expect(chain).toContainEqual(['connections_daily_scores', 'not:language:in:(he,ja)']);
   });
+
+  it('given rivals=1, adds the caller\'s closest rival even past the limit, with no ids', async () => {
+    getUser.mockResolvedValue({ data: { user: { id: 'zz-me' } }, error: null });
+    const { GET } = await import('../route');
+    const body = await (await GET(req('date=2026-09-21&lang=all&limit=1&rivals=1'))).json();
+    expect(body.rivals.you).toEqual({ rank: 4, total: 100 });
+    expect(body.rivals.closest).toMatchObject({ name: 'Racer 700', gap: 600, above: true });
+    expect(JSON.stringify(body.rivals)).not.toMatch(/zz-me|p3|identity/);
+  });
+
+  it('without rivals=1, the payload is unchanged', async () => {
+    const { GET } = await import('../route');
+    expect((await (await GET(req('date=2026-09-21&lang=all'))).json()).rivals).toBeUndefined();
+  });
+});
+
+describe('loadRankedDailyBoard fresh', () => {
+  it('a fresh read skips the cache (the pass check reads right after a write)', async () => {
+    const { loadRankedDailyBoard } = await import('@/lib/daily/loadDailyBoard');
+    const { createAdminClient } = await import('@/utils/supabase/admin');
+    __resetDailyBoardCache();
+    fromCalls.length = 0;
+    const db = createAdminClient() as never;
+    await loadRankedDailyBoard(db, '2026-09-21', 'all', null);
+    await loadRankedDailyBoard(db, '2026-09-21', 'all', null);
+    const cached = fromCalls.filter((t) => t === 'daily_word_hunt_leaderboard').length;
+    await loadRankedDailyBoard(db, '2026-09-21', 'all', null, { fresh: true });
+    expect(fromCalls.filter((t) => t === 'daily_word_hunt_leaderboard').length).toBe(cached + 1);
+  });
 });

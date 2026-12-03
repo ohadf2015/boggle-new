@@ -19,6 +19,7 @@ import { questResultForConnections } from '@/shared/dailyQuestPool';
 import { nextStreakValue, yesterdayISO } from '@/lib/connections/streak';
 import { scopeDailyBoard } from '@/lib/connections/dailyBoard';
 import { acceptGuestBoardName } from '@/lib/daily/guestBoardName';
+import { scheduleDailyPassCheck } from '@/lib/daily/dailyPassCheck';
 
 const GUEST_FALLBACK_NAME = 'Player';
 
@@ -120,6 +121,10 @@ export async function processConnectionsCompletion(
       if (insErr && insErr.code !== '23505') throw insErr;
     } else if (decision.action === 'update') {
       await admin.from('connections_daily_scores').update(rowData).eq('id', existing!.id);
+    }
+
+    if (decision.action !== 'keep' && isTodayUTC(sub.puzzleDate)) {
+      scheduleDailyPassCheck(admin, { date: sub.puzzleDate, identity: userIdForRow ? `u:${userIdForRow}` : `g:${guestIdForRow}`, mode: 'connections' });
     }
 
     // Resolve final score and time for ranking.

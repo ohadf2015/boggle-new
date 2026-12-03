@@ -21,9 +21,8 @@ describe('SurvivalClueBoxes clue states', () => {
     render(
       <SurvivalClueBoxes
         {...base}
-        attempts={[{ word: 'AXXXB', isDiscovery: false, feedback: [] } as never]}
-        accumulatedClues={new Map([[0, { letter: 'A', type: 'green' }], [1, { letter: 'B', type: 'yellow' }]]) as never}
-        knownLetters={new Set(['B'])}
+        attempts={[{ word: 'XCXXX', isDiscovery: false, feedback: [{ letter: 'C', position: 1, feedback: 'yellow' }] } as never]}
+        accumulatedClues={new Map([[0, { letter: 'A', type: 'green' }]]) as never}
       />,
     );
     const g = screen.getByTestId('clue-box-0');
@@ -39,7 +38,7 @@ describe('SurvivalClueBoxes clue states', () => {
   });
 
   it('keeps phone-size tiles finger readable (not the 24px cramped tiles)', () => {
-    render(<SurvivalClueBoxes {...base} attempts={[]} accumulatedClues={new Map()} knownLetters={new Set()} />);
+    render(<SurvivalClueBoxes {...base} attempts={[]} accumulatedClues={new Map()} />);
     expect(screen.getByTestId('clue-box-0').className).toMatch(/cramped:w-10/);
   });
 });

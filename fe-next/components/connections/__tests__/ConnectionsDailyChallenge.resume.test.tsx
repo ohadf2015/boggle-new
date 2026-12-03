@@ -68,11 +68,11 @@ describe('ConnectionsDailyChallenge — reloads and failed saves', () => {
     const first = render(<ConnectionsDailyChallenge />);
     guessWrong();
     guessWrong();
-    const before = screen.getByTestId('daily-progress').textContent;
+    const before = screen.getByTestId('daily-track').dataset.current;
     first.unmount();
 
     render(<ConnectionsDailyChallenge />);
-    expect(screen.getByTestId('daily-progress').textContent).toBe(before);
+    expect(screen.getByTestId('daily-track').dataset.current).toBe(before);
     for (let i = 0; i < DAILY_ATTEMPTS_PER_PUZZLE - 2; i++) guessWrong();
     expect(screen.getByRole('button', { name: /connections\.next/ })).toBeTruthy();
   });
@@ -123,7 +123,7 @@ describe('ConnectionsDailyChallenge — reloads and failed saves', () => {
       JSON.stringify({ kind: 'regular', language: 'he', score: 0, solvedCount: 0, outcomes: [], streak: 0, rank: null }),
     );
     render(<ConnectionsDailyChallenge />);
-    expect(screen.queryByTestId('daily-progress')).toBeNull();
+    expect(screen.queryByTestId('daily-track')).toBeNull();
     expect(screen.getByTestId('daily-results-hero')).toBeTruthy();
   });
 });

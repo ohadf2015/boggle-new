@@ -66,6 +66,8 @@ export interface RankedBoardRow extends Omit<MergedLeaderboardEntry, 'key' | 'is
   publicName: boolean;
   /** When the player's latest counted result landed — the tiebreak. */
   reachedAt: string;
+  /** When each mode's counted result landed: tells who passed whom. */
+  modeAt: Partial<Record<DailyModeId, string>>;
 }
 
 /**
@@ -147,6 +149,7 @@ export function rankDailyBoard(inputs: MergeInput[], opts: RankOptions = {}): Ra
           towerHeightM: null,
           playedModes: [],
           reachedAt: '',
+          modeAt: {},
           publicName: false,
         };
         byIdentity.set(identity, entry);
@@ -156,6 +159,7 @@ export function rankDailyBoard(inputs: MergeInput[], opts: RankOptions = {}): Ra
       if (points > entry.byMode[mode]) {
         entry.total += points - entry.byMode[mode];
         entry.byMode[mode] = points;
+        if (row.completed_at) entry.modeAt[mode] = row.completed_at;
       }
       if (!entry.playedModes.includes(mode)) entry.playedModes.push(mode);
       if (row.completed_at && row.completed_at > entry.reachedAt) entry.reachedAt = row.completed_at;
@@ -247,7 +251,7 @@ export function viewDailyBoard(ranked: RankedBoardRow[], opts: ViewOptions = {})
     const isFriend = !isYou && !!opts.friendIds?.has(row.identity);
     if (rank > limit && !isYou && !isFriend) continue;
 
-    const { identity, reachedAt: _reachedAt, publicName, ...pub } = row;
+    const { identity, reachedAt: _reachedAt, modeAt: _modeAt, publicName, ...pub } = row;
     data.push({
       ...pub,
       rank,

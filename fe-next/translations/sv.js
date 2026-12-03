@@ -708,7 +708,7 @@ const sv = {
     "alreadyFound": "Det ordet har du redan",
     "cantCheck": "Kunde inte kolla. Försök igen",
     "inappropriate": "Välj ett annat ord",
-    "withPenalty": "{reason} −{n}",
+    "withPenalty": "{reason} −{n}"
   },
   // @avatarChest:start
   "avatarChest": {
@@ -2282,6 +2282,26 @@ const sv = {
   // @quick-loop:end
   // @home-play:start
   "homePlay": {
+    "event": {
+      "play": "Spela dagens pussel",
+      "playRisk": "Spela och rädda din svit",
+      "slingHint": "Dra ner mig och släpp",
+      "pull": "Dra för att öppna",
+      "pullRisk": "Dra och rädda din svit",
+      "openAria": "Öppna dagens utmaning",
+      "doneCta": "Öppna dagens pussel",
+      "nextIn": "Nästa pussel om {time}",
+      "streakDays": "{n} dagar i rad",
+      "streakStart": "Ingen svit än. Spela i dag för att börja",
+      "peekYou": "Du är #{rank} av {n} i dag",
+      "peekPlayers": "{n} har spelat i dag",
+      "boardAll": "Se alla {n} spelare",
+      "profileAria": "Din profil"
+    },
+    "chipDaily": "Dagspussel",
+    "chipStreak": "{n} dagar i rad",
+    "dailyNoStreak": "Börja en svit i dag",
+    "friendsJoin": "Gå med med en kod",
     "crew": {
       "title": "Ditt gäng",
       "eyebrow": "Vänner",
@@ -2303,27 +2323,14 @@ const sv = {
       "empty": "Inga vänner än. Spela en match och lägg till dem du möter.",
       "allFriends": "Alla vänner"
     },
-    "heroLine": "60 sekunder. Ny bricka. Tre rivaler.",
+    "dailyHeroLine": "Ett nytt ordpussel varje dag",
+    "quickRound": "Snabb runda",
     "intro": "LexiClash är ett gratis ordspel i webbläsaren, på sex språk.",
     "pickMode": "Eller välj ett sololäge",
-    "dailyNoStreak": "Börja en svit i dag",
-    "friendsJoin": "Gå med med en kod",
     "gamesLine": "För när du vill ha något lugnare, eller betydligt konstigare.",
-    "greetingGuest": "Hej",
-    "greetingUser": "Hej {name}",
-    "chipDaily": "Dagspussel",
-    "chipStreak": "{n} dagar i rad",
-    "friendsPlay": "Spela med vänner",
     "playNow": "Spela nu",
     "random": "Slumpa",
-    "dailyDone": "Klart",
-    "dailyNextIn": "Nästa pussel om {time}",
-    "bubbleFirst": "Redo för en ordstrid?",
-    "bubbleBack": "Välkommen tillbaka! En runda till?",
-    "bubbleBackName": "Välkommen tillbaka, {name}!",
-    "bubbleStreak": "{n} dagar i rad! Kör vidare.",
     "chipMultiplayer": "Flerspelare",
-    "orFriends": "eller spela med vänner",
     "tag": {
       "classic": "Originalet",
       "blast": "Pang!",
@@ -3200,13 +3207,6 @@ const sv = {
     "success": "Tack. Vårt team tittar på det.",
     "error": "Det gick inte att skicka rapporten. Försök igen."
   },
-  "mpCrossPromo": {
-    "heading": "Spela live med andra",
-    "wheelRushTitle": "Ordhjul · Live",
-    "wheelRushDesc": "Tävla mot rivaler på hjulet i realtid",
-    "wordHuntTitle": "Ordjakt · Live",
-    "wordHuntDesc": "Jaga de dolda orden mot andra spelare"
-  },
   "playerStyle": {
     "styles": {
       "default": "Klassisk",
@@ -3923,7 +3923,7 @@ const sv = {
         "hotel": "Hotell",
         "skytower": "Skytorn",
         "radiomast": "Radiomast",
-        "club": "Klubb",
+        "club": "Klubb"
       },
       "open": "Verkstad",
       "title": "Tornverkstad",
@@ -3962,14 +3962,14 @@ const sv = {
         "craneYard": "Perfekt-fönstret {n}% bredare",
         "vault": "+{n}% mynt per omgång",
         "insurance": "+{n} sköldplatser",
-        "landmark": "+{n}% poäng",
+        "landmark": "+{n}% poäng"
       },
       "chip": {
         "foundation": "{n}% stadigare",
         "craneYard": "{n}% bredare perfekt",
         "vault": "+{n}% mynt",
         "insurance": "+{n} sköldar",
-        "landmark": "+{n}% poäng",
+        "landmark": "+{n}% poäng"
       },
       "district": {
         "dockside": "Hamnkanten",
@@ -3981,7 +3981,7 @@ const sv = {
         "harbor-lights": "Hamnljusen",
         "glass-quarter": "Glaskvarteret",
         "sky-gardens": "Himmelsträdgårdar",
-        "summit": "Toppen",
+        "summit": "Toppen"
       },
       "building": {
         "pier-footings": "Pirfundament",
@@ -4033,8 +4033,8 @@ const sv = {
         "summit-crane": "Toppkran",
         "golden-vault": "Gyllene valvet",
         "aegis-dome": "Aegiskupolen",
-        "word-spire": "Ordspiran",
-      },
+        "word-spire": "Ordspiran"
+      }
     },
     "unitM": "m",
     "tenants": "{n} hyresgäster",
@@ -4053,7 +4053,7 @@ const sv = {
       "copied": "Länk kopierad",
       "challenge": "{name} utmanar dig! Perfekta släpp ger rivningskulor. Sen river du tornet.",
       "friend": "Din vän",
-      "back": "Spela igen",
+      "back": "Spela igen"
     },
     "cardTitle": "Ordtornet",
     "cardDesc": "Äkta fysik – betaversion",
@@ -4936,6 +4936,11 @@ const sv = {
     }
   },
   "cookieConsent": {
+    "oneLine": {
+      "afterGame": "Snygg runda! Cookies hjälper oss att förbättra LexiClash och hålla det gratis med annonser.",
+      "browsing": "Cookies hjälper oss att förbättra LexiClash och hålla det gratis med annonser."
+    },
+    "learnMoreShort": "Cookiepolicy",
     "title": "Sugen på en kaka? 🍪",
     "mascotAlt": "LexiClash-maskoten som glatt mumsar på en kaka",
     "message": "Vår maskot har redan mumsat i sig ett par. Vi använder cookies för statistik och för att visa annonser som faktiskt passar. Godkänn alla så kör vi. Vill du välja själv? Anpassa nedan.",
@@ -10949,6 +10954,19 @@ const sv = {
     "online": "online"
   },
   "daily": {
+    "world": {
+      "aria": "Din svitstig",
+      "day": "Dag {n}",
+      "today": "i dag",
+      "cleared": "klarad",
+      "tomorrow": "i morgon",
+      "inDays": "om {n} dagar",
+      "chestCoins": "kista: +{coins} mynt",
+      "nextChest": "Nästa kista dag {day}: +{coins} mynt",
+      "play": "Spela {mode}",
+      "retry": "Försök {mode} igen",
+      "allClear": "Dagen är klarad"
+    },
     "qrWelcome": {
       "warping": "Tar dig till dagens pussel…",
       "badge": "Skannad",
@@ -10956,6 +10974,14 @@ const sv = {
     },
     "todaysPuzzles": "Dagens pussel",
     "results": {
+      "rankOf": "#{rank} av {total} i dag",
+      "rankToday": "#{rank} i dag",
+      "topPercent": "Topp {pct} %",
+      "nextDailyIn": "Nya om",
+      "shareYourDay": "Dela din dag",
+      "answerTitle": "Dagens ord",
+      "scoreBreakdown": "Poängfördelning",
+      "morePlay": "Mer att spela",
       "fullRecap": "Hela sammanfattningen",
       "fullRecapSummary": "Din placering, ditt ovanligaste ord, dina mynt och vem du slog",
       "trailCount": "{n}/{total} idag",
@@ -10985,8 +11011,6 @@ const sv = {
       "tilePending": "Kommer snart",
       "tileHint": "Tryck på en missad dag för att ta igen den. Öppet i {days} dagar",
       "expired": "Den dagen är stängd. Du kan ta igen de senaste {days} dagarna",
-      "title": "Ta igen missade dagliga",
-      "subtitle": "Du har {count} från de senaste dagarna kvar",
       "yesterday": "Gårdagens pussel",
       "daysAgo": "{count} dagar sedan"
     },
@@ -11008,7 +11032,6 @@ const sv = {
     "journeyStepOf": "Steg {n}/{total}",
     "journeyAllRequiredDone": "Dagens uppdrag är klara! Bonusrundorna är valfria",
     "backToDailyHub": "Tillbaka till dagens",
-    "alsoToday": "Också i dag",
     "skipOptional": "Hoppa över",
     "bonusQuest": "Bonus",
     "untimedQuest": "Utan timer",
@@ -11037,6 +11060,15 @@ const sv = {
     "chaseRank": "#{rank} av {total}",
     "chaseChasingNoGap": "{name} står näst på tur",
     "chaseLeadingNoGap": "{name} är tätt bakom",
+    "rivalsTitle": "Dina rivaler idag",
+    "rivalsPassedYou": "{name} gick förbi dig",
+    "rivalsPassedBy": "{points} före",
+    "rivalsMorePassed": "+{n} till gick förbi dig idag",
+    "rivalsTied": "Lika med {name}",
+    "rivalsBeat": "Slå {name}",
+    "rivalsTomorrow": "Nästa chans: morgondagens pussel",
+    "rivalsAlone": "Du är ensam på dagens tavla än så länge",
+    "rivalsRank": "#{rank} av {total} · alla spel",
     "todaysTopPlayers": "Dagens toppspelare",
     "fullStandings": "Hela listan",
     "dailyDouble": "Daglig dubbel",
@@ -11566,10 +11598,6 @@ const sv = {
     "practice": {
       "again": "Snurra ett nytt hjul"
     },
-    "replay": {
-      "title": "Spela obegränsade övningshjul",
-      "subtitle": "Redan klar idag – håll sviten varm"
-    },
     "hub": {
       "wordWheelQuest": "Ordhjul",
       "wordWheelDesc": "Bilda ord. Mittenbokstaven krävs.",
@@ -11595,16 +11623,6 @@ const sv = {
     "pointsPerWord": "Poäng per ord"
   },
   "wordHunt": {
-    "suggest": {
-      "title": "Föreslå morgondagens ord",
-      "placeholder": "Ditt ord (5–7 bokstäver)",
-      "button": "Föreslå",
-      "success": "Tack! Vi granskar ditt ord.",
-      "duplicate": "Redan föreslaget, tack!",
-      "tooMany": "Du har redan väntande förslag.",
-      "error": "Kunde inte skicka. Prova ett annat ord.",
-      "invalid": "Ange ett riktigt ord på 5–7 bokstäver."
-    },
     "play": "Spela Ordjakt",
     "categoryHint": "Kategori: {{category}}",
     "dangerAlert": "Fara! Lite liv kvar!",
@@ -11742,6 +11760,24 @@ const sv = {
       "blurbSolveRate": "Bara {solveRate}% av spelarna löste idag."
     },
     "survival": {
+      "reward": {
+        "life": "+{amount} liv",
+        "coins": "+{amount} mynt"
+      },
+      "clueCaption": {
+        "nothingNew": "Inget nytt: de här bokstäverna känner du redan till",
+        "oneGreen": "{letter} finns i ordet, på rätt plats!",
+        "oneYellow": "{letter} finns i ordet, men på en annan plats",
+        "many": "{count} bokstäver finns i ordet, {green} på rätt plats",
+        "manyNoneInPlace": "{count} bokstäver finns i ordet, ingen på rätt plats än",
+        "none": "Ingen av de här bokstäverna finns i ordet"
+      },
+      "chase": {
+        "lead": "Etta idag",
+        "behind": "#{rank} · {gap} till #{next}",
+        "topTen": "{gap} till topp 10",
+        "explain": "Din placering idag om du löser nu"
+      },
       "extraLifeModal": {
         "title": "Fortsätta?",
         "body": "Du har inga liv kvar. Titta på en snabb annons för att återställa HP och fortsätta rundan.",
@@ -11780,7 +11816,7 @@ const sv = {
       "clueAutoMessage": "Låses upp automatiskt vid {cost} poletter",
       "allLettersRevealed": "Alla bokstäver avslöjade!",
       "clueUnlocked": "{name} upplåst! (-{cost} mynt)",
-      "longWordBonus": "🔥 +{bonus} bonus för långt ord!",
+      "longWordBonus": "+{bonus} bonus för långt ord!",
       "scoreBreakdownTooltip": "Tryck för detaljer",
       "stage": {
         "prompt": "Dra över bokstäverna och bilda ett ord",
@@ -16236,7 +16272,7 @@ const sv = {
       "weeklyInactiveCount_other": "{{count}} elever inaktiva i 7 dagar"
     },
     "windowProgress": {
-      "activeLine": "{{active}} av {{roster}} elever spelade",
+      "activeLine": "{{active}} av {{roster}} elever spelade"
     },
     "subscription": {
       "giftedNoCard": "Inget kort registrerat, ingen förnyelse – det tar bara slut och du går tillbaka till gratis.",
@@ -19946,7 +19982,7 @@ const sv = {
       "playCrossword": "Korsord",
       "playWordfall": "Wordfall",
       "playParty": "Party",
-      "playWordTower": "Ordtornet",
+      "playWordTower": "Ordtornet"
     }
   },
   "passAndPlay": {
@@ -20769,7 +20805,7 @@ const sv = {
       "neonSmile": "Ett flin som lyser upp hela brädet.",
       "ghostFace": "Bu! Dina rivaler såg just ett spöke.",
       "rainbowMohawk": "Skrikigt hår. Ännu skrikigare vinster.",
-      "iceCrown": "Kall, lugn och krönt.",
+      "iceCrown": "Kall, lugn och krönt."
     },
     "parts": {
       "headphones": "Beat-lurar",
@@ -24098,7 +24134,7 @@ const sv = {
   "wordcraftReview": {
     "cta": "Repetera missade ord ({count})",
     "homeworkDone": "Läxan är klar",
-    "next": "Missade ord ({count})",
+    "next": "Missade ord ({count})"
   },
   // @wordcraftReview:end
   // @eduCrossword:start
@@ -24110,7 +24146,7 @@ const sv = {
     "steps": {
       "1": "Alla mobiler får samma korsord, byggt av dina lektionsord.",
       "2": "Varje ledtråd är ordets betydelse från lektionen.",
-      "3": "Eleverna tävlar om att fylla rutnätet. Varje löst ledtråd räknas i sammanfattningen.",
+      "3": "Eleverna tävlar om att fylla rutnätet. Varje löst ledtråd räknas i sammanfattningen."
     },
     "tooFewWords": "Den här listan räcker inte till ett korsord än. Det behövs minst 3 ord med betydelser som delar bokstäver. Lägg till betydelser eller spela Klassiskt.",
     "waiting": "Delar ut korsordet…",
@@ -24119,12 +24155,12 @@ const sv = {
     "finished": "{count} av {total} klara",
     "done": "Klar!",
     "percent": "{percent} %",
-    "more": "+{count} till",
+    "more": "+{count} till"
   },
   // @eduCrossword:end
   // @eduPolish:start
   "eduPolish": {
-    "seatCapReached": "{name} tittar på: klassen är full ({cap} spelare)",
+    "seatCapReached": "{name} tittar på: klassen är full ({cap} spelare)"
   },
   // @eduPolish:end
   // @eduRoster:start

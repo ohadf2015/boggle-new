@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import type { WordDiscovery } from './survival/types';
 
@@ -10,7 +10,6 @@ interface DiscoveredWordsListProps {
 }
 
 export const DiscoveredWordsList: React.FC<DiscoveredWordsListProps> = ({ words, t }) => {
-  const [obfuscated, setObfuscated] = useState(false);
 
   const sortedWords = useMemo(
     () => [...words].sort((a, b) => b.timestamp - a.timestamp),
@@ -18,8 +17,8 @@ export const DiscoveredWordsList: React.FC<DiscoveredWordsListProps> = ({ words,
   );
 
   return (
-    <div className="shrink-0 px-1 pb-1">
-      <div className="flex items-center justify-between px-2 py-1">
+    <div className="shrink-0 px-1 pb-1 cramped:flex cramped:items-center cramped:pb-0 cramped:pr-16">
+      <div className="flex items-center justify-between px-2 py-1 cramped:contents">
         <span className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-neo-white">
           {t('wordHunt.mobile.found')}
           <span
@@ -29,17 +28,11 @@ export const DiscoveredWordsList: React.FC<DiscoveredWordsListProps> = ({ words,
             {words.length}
           </span>
         </span>
-        <button type="button"
-          onClick={() => setObfuscated(!obfuscated)}
-          className="text-[10px] text-neo-white hover:text-neo-white font-medium transition-colors px-1.5 py-0.5 rounded"
-        >
-          {obfuscated ? t('common.show') : t('common.hide')}
-        </button>
       </div>
       {/* One row, newest first, scrolling sideways: a wrapping list grew taller
           with every found word, and the board (sized from the leftover height)
           shrank to make room. */}
-      <div data-testid="found-words-row" className="flex flex-nowrap gap-1 px-1 pt-0.5 pb-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div data-testid="found-words-row" className="flex flex-nowrap gap-1 px-1 pt-0.5 pb-1 cramped:min-w-0 cramped:flex-1 cramped:py-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <AnimatePresence mode="popLayout">
           {sortedWords.map((w) => (
             <m.span
@@ -56,7 +49,7 @@ export const DiscoveredWordsList: React.FC<DiscoveredWordsListProps> = ({ words,
                     : 'bg-neo-cream text-neo-black'
               }`}
             >
-              {obfuscated ? '•'.repeat(w.word.length) : w.word}
+              {w.word}
             </m.span>
           ))}
         </AnimatePresence>

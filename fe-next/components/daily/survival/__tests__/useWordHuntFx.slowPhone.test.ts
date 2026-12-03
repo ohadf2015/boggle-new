@@ -92,9 +92,9 @@ describe('useWordHuntFx on desktop', () => {
     expect(hook.result.current.pixiEffects.map((e) => e.type)).not.toContain('lowLife');
   });
 
-  it('Given a found word, Then confetti and particles run', () => {
+  it('Given a found word, Then the canvas burst runs and no DOM confetti competes with the next swipe', () => {
     const fx = verdict('valid-word', false, false);
-    expect(triggerReward).toHaveBeenCalledWith('wordFound');
+    expect(triggerReward).not.toHaveBeenCalled();
     expect(fx.pixiEffects.map((e) => e.type)).toContain('wordValid');
   });
 });

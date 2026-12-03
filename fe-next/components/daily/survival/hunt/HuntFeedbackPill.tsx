@@ -12,28 +12,28 @@ export interface HuntFeedbackPillProps {
   message: string;
   word: string | null;
   calm: boolean;
+  /** A verdict that arrived after the stage moved on to the next word: only the pill can show it. */
+  late?: boolean;
 }
 
 function tone(type: FeedbackType): string {
   if (type === 'valid-word') return 'bg-neo-lime/15 text-neo-lime';
-  if (type === 'duplicate') return 'bg-neo-cyan/15 text-neo-cyan';
-  if (type === 'unavailable') return 'bg-neo-yellow/15 text-neo-yellow';
-  if (type === 'too-short' || type === 'too-long') return 'bg-neo-orange/15 text-neo-orange';
   return 'bg-neo-red/15 text-neo-red';
 }
 
-const ANNOUNCED_ELSEWHERE: ReadonlySet<FeedbackType> = new Set(['too-short', 'too-long', 'not-on-board', 'not-in-dictionary', 'duplicate', 'unavailable']);
+// The word stage already shows these with their reason.
+const SHOWN_ON_STAGE: ReadonlySet<FeedbackType> = new Set(['too-short', 'too-long', 'not-on-board', 'not-in-dictionary', 'duplicate', 'unavailable']);
 
 /** Keyed by seq with no exit: a new result swaps in the same frame instead of queueing behind the old one. */
-export function HuntFeedbackPill({ seq, type, message, word, calm }: HuntFeedbackPillProps) {
+export function HuntFeedbackPill({ seq, type, message, word, calm, late = false }: HuntFeedbackPillProps) {
   return (
     <div data-testid="hunt-feedback-row" className="shrink-0 h-6 flex items-center justify-center">
-      {type && message && type !== 'target-found' && (
+      {type && message && type !== 'target-found' && (late || !SHOWN_ON_STAGE.has(type)) && (
         <m.div
           key={seq}
           data-testid="hunt-feedback-pill"
           data-type={type}
-          role={ANNOUNCED_ELSEWHERE.has(type) ? undefined : 'status'}
+          role={SHOWN_ON_STAGE.has(type) ? undefined : 'status'}
           initial={calm ? false : { y: -6, scale: 0.7 }}
           animate={{ y: 0, scale: 1 }}
           transition={SPRING_PRESETS.entrance}

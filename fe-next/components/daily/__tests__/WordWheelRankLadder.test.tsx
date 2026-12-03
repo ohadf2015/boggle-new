@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('@/components/Avatar', () => ({ default: () => null }));
@@ -47,13 +47,12 @@ describe('WordWheelRankLadder', () => {
     expect(screen.getByTestId('rival-marker')).toBeInTheDocument();
   });
 
-  it('opens the full rank list behind one tap', () => {
+  // 2 of 210 daily players opened the list in 60 days; the bar already names the rank and the next one.
+  it('the phone bar is a plain progress display with no list to open', () => {
     render(<WordWheelRankLadder t={t} score={50} thresholds={th} rivals={[]} />);
+    expect(screen.queryByRole('button')).toBeNull();
     expect(screen.queryByTestId('rank-list')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /wordWheel\.rank\.open/ }));
-    const list = screen.getByTestId('rank-list');
-    expect(list.querySelectorAll('li')).toHaveLength(th.length);
-    expect(list.querySelector('[aria-current="true"]')?.textContent).toMatch(/onARoll/);
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
   it('list variant shows the rank list without a tap', () => {

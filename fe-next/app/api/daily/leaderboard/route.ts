@@ -4,6 +4,7 @@ import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { captureApiError } from '@/utils/sentry';
 import { viewDailyBoard } from '@/lib/daily/mergeDailyLeaderboard';
 import { loadRankedDailyBoard, friendIdentities, opaqueRowKey } from '@/lib/daily/loadDailyBoard';
+import { dailyRivalsFor } from '@/lib/daily/dailyRivals';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -42,10 +43,11 @@ export async function GET(request: NextRequest) {
     ]);
 
     const view = viewDailyBoard(ranked, { limit, you, friendIds, keyOf: opaqueRowKey(date) });
+    const rivals = url.searchParams.get('rivals') === '1' ? { rivals: dailyRivalsFor(ranked, you) } : {};
 
     // Personalised (isYou) and read right after a player finishes — a shared
     // cache showed the board from before their result landed.
-    return NextResponse.json(view, { headers: { 'Cache-Control': 'private, no-store' } });
+    return NextResponse.json({ ...view, ...rivals }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (error) {
     captureApiError(error instanceof Error ? error : new Error(String(error)), '/api/daily/leaderboard');
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

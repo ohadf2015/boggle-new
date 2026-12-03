@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 
 const { path } = vi.hoisted(() => ({ path: { value: '/en/join/ABC123' as string | null } }));
 vi.mock('next/navigation', () => ({ usePathname: () => path.value }));
@@ -34,21 +35,22 @@ describe('CookieConsent on student pages', () => {
   it('still offers accept, customize and decline at equal weight, and the policy link', () => {
     path.value = '/en/join';
     render(<CookieConsent />);
-    const names = ['cookieConsent.accept', 'cookieConsent.customize', 'cookieConsent.decline'];
+    const names = ['cookieConsent.accept', 'cookieConsent.decline'];
     for (const name of names) {
       const btn = screen.getByRole('button', { name });
       expect(btn).toHaveClass('border-3');
       expect(btn).toHaveClass('text-sm');
       expect(btn).toHaveClass('min-w-0');
     }
-    expect(screen.getByRole('link', { name: 'cookieConsent.learnMore' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'cookieConsent.accept' }).parentElement).toHaveClass('grid-cols-3');
+    expect(screen.getByRole('button', { name: 'cookieConsent.customize' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'cookieConsent.learnMoreShort' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'cookieConsent.accept' }).parentElement).toHaveClass('grid-cols-2');
   });
 
   it('keeps the regular bar everywhere else', () => {
     path.value = '/en/multiplayer';
     render(<CookieConsent />);
     expect(document.querySelector('[data-cookie-consent]')).toHaveAttribute('data-density', 'regular');
-    expect(screen.getByText(/cookieConsent.message/)).toBeInTheDocument();
+    expect(screen.getByText(/cookieConsent.oneLine.browsing/)).toBeInTheDocument();
   });
 });

@@ -1,17 +1,12 @@
 /**
- * CookieConsent — all three action buttons have equal visual weight.
- *
- * Regression: Customize button was border-2/text-xs while Accept/Decline were
- * border-3/text-sm, making Customize appear weaker and discouraging users from
- * exercising their lawful right to customize consent choices.
- *
- * All three buttons (Accept All, Customize, Decline All) must have identical
- * border-width and text-size classes.
+ * Declining must be as easy as accepting: Accept and Decline share one shape,
+ * fill and shadow. Customize stays one tap away as a link beside the policy.
  */
 
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 
 const mocks = {
   hasConsentDecision: false,
@@ -38,6 +33,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
         'cookieConsent.accept': 'Accept All',
         'cookieConsent.decline': 'Decline',
         'cookieConsent.customize': 'Customize',
+        'cookieConsent.learnMoreShort': 'Cookie policy',
       };
       return translations[key] || key;
     },
@@ -71,37 +67,15 @@ describe('CookieConsent — button parity', () => {
     vi.clearAllMocks();
   });
 
-  it('all three action buttons have border-3 and text-sm', () => {
+  it('Accept and Decline share border, text size, fill and shadow', () => {
     render(<CookieConsent />);
-
-    const acceptBtn = screen.getByText('Accept All');
-    const declineBtn = screen.getByText('Decline');
-    const customizeBtn = screen.getByText('Customize');
-
-    expect(acceptBtn).toBeInTheDocument();
-    expect(declineBtn).toBeInTheDocument();
-    expect(customizeBtn).toBeInTheDocument();
-
-    // Extract classes and check for text-size and border-width
-    const getBorderAndTextClasses = (btn: HTMLElement) => {
-      const classes = Array.from(btn.classList);
-      const borderClass = classes.find((cls) => cls.match(/^border-\d+$/));
-      const textClass = classes.find((cls) => cls.match(/^text-(xs|sm|base|lg)$/));
-      return { borderClass, textClass };
-    };
-
-    const acceptClasses = getBorderAndTextClasses(acceptBtn);
-    const declineClasses = getBorderAndTextClasses(declineBtn);
-    const customizeClasses = getBorderAndTextClasses(customizeBtn);
-
-    // All should have border-3
-    expect(acceptClasses.borderClass).toBe('border-3');
-    expect(declineClasses.borderClass).toBe('border-3');
-    expect(customizeClasses.borderClass).toBe('border-3');
-
-    // All should have text-sm
-    expect(acceptClasses.textClass).toBe('text-sm');
-    expect(declineClasses.textClass).toBe('text-sm');
-    expect(customizeClasses.textClass).toBe('text-sm');
+    const weight = (btn: HTMLElement) =>
+      Array.from(btn.classList).filter((cls) => /^(border-\d+|text-(xs|sm|base|lg)|shadow-hard-sm|min-h-.*|px-.*|py-.*)$/.test(cls)).sort();
+    const accept = screen.getByText('Accept All');
+    const decline = screen.getByText('Decline');
+    expect(weight(accept)).toEqual(weight(decline));
+    expect(weight(accept)).toEqual(expect.arrayContaining(['border-3', 'text-sm', 'shadow-hard-sm']));
+    expect(accept.className).toMatch(/\bbg-neo-/);
+    expect(decline.className).toMatch(/\bbg-neo-/);
   });
 });

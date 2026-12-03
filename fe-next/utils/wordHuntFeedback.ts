@@ -6,7 +6,7 @@
  */
 
 import type { Language } from '@/types';
-import { normalizeHebrewLetter, sanitizeWord } from '@/shared/utils/wordNormalization';
+import { normalizeLetter, sanitizeWord } from '@/shared/utils/wordNormalization';
 import { findWordPath } from '@/utils/wordPathFinder';
 
 export type FeedbackType = 'green' | 'yellow' | 'gray';
@@ -59,14 +59,9 @@ export function getLetterFeedback(
 
   const feedback: LetterFeedback[] = [];
 
-  // For Hebrew, normalize final letters to regular forms for comparison
-  // This ensures ם matches מ, ך matches כ, etc.
-  const normalizeForComparison = (letter: string): string => {
-    if (language === 'he') {
-      return normalizeHebrewLetter(letter);
-    }
-    return letter;
-  };
+  // Hebrew finals, Spanish accents and Russian ё compare as their plain letter.
+  const normalizeForComparison = (letter: string): string =>
+    language ? normalizeLetter(letter, language).toUpperCase() : letter;
 
   const targetLetters = target.split('');
   const submittedLetters = submitted.split('');

@@ -22,6 +22,8 @@ import { MODAL_OPEN_CLASS } from '@/lib/native/modalOpenSignal';
 import { useInGameSurface } from '@/lib/inGameSurface';
 import { useOverlayQuietZone } from '@/lib/overlayQuietZone';
 import { isAdFreeRoute } from '@/lib/admob-routes';
+import { useConsentAskTrigger, type ConsentAskTrigger } from '@/lib/consent/consentAskMoment';
+import { mirrorGrowthEvent } from '@/utils/growthRadarMirror';
 
 /**
  * True while a modal owns the screen (`html.modal-open`, the ref-counted flag
@@ -69,6 +71,7 @@ export default function CookieConsent() {
   const adFree = isAdFreeRoute(pathname, typeof window === 'undefined' ? null : new URLSearchParams(window.location.search));
   const { isOnCrazyGamesPlatform } = useCrazyGames();
   const [visible, setVisible] = useState(false);
+  const [openedBy, setOpenedBy] = useState<ConsentAskTrigger | 'settings' | null>(null);
   const [showDetails, setShowDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [advertising, setAdvertising] = useState(false);
@@ -83,9 +86,10 @@ export default function CookieConsent() {
   // and the sheet reappears the instant the zone clears.
   const overlayQuietZone = useOverlayQuietZone();
   const showSheet = visible && !modalOwnsScreen && !overlayQuietZone;
+  const askTrigger = useConsentAskTrigger(pathname, overlayQuietZone);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !askTrigger) return;
 
     let cancelShow = () => {};
     if (!hasConsentDecision()) {
@@ -102,6 +106,7 @@ export default function CookieConsent() {
         // One promo overlay per session: the consent sheet counts, so the
         // install promo must not stack on top of it.
         markPromoShown();
+        setOpenedBy(askTrigger);
         setVisible(true);
       };
       if (typeof window.requestIdleCallback === 'function') {
@@ -112,21 +117,39 @@ export default function CookieConsent() {
         cancelShow = () => window.clearTimeout(id);
       }
     }
+    return cancelShow;
+  }, [askTrigger]);
 
+  useEffect(() => {
     // Listen for consent resets (from ManageCookiesButton) — re-open the sheet.
-    const unsubscribe = onConsentChange((state) => {
+    return onConsentChange((state) => {
       if (state.timestamp === 0) {
+        setOpenedBy('settings');
         setVisible(true);
         setShowDetails(false);
         setAnalytics(false);
         setAdvertising(false);
       }
     });
-    return () => {
-      cancelShow();
-      unsubscribe();
-    };
   }, []);
+
+  const variant = dense ? 'dense' : 'regular';
+  const countedOpening = useRef<string | null>(null);
+  useEffect(() => {
+    if (!showSheet || !openedBy || countedOpening.current === openedBy) return;
+    countedOpening.current = openedBy;
+    mirrorGrowthEvent('consent_banner_shown', { trigger: openedBy, variant });
+  }, [showSheet, openedBy, variant]);
+
+  const closeWith = useCallback(
+    (event: 'consent_accepted' | 'consent_declined' | 'consent_custom_saved') => {
+      mirrorGrowthEvent(event, { trigger: openedBy, variant });
+      countedOpening.current = null;
+      setVisible(false);
+      setShowDetails(false);
+    },
+    [openedBy, variant],
+  );
 
   // Intentionally NOT locking body scroll: this is a non-blocking bottom sheet.
   // The page behind it remains scrollable and usable, satisfying the "non-blocking"
@@ -175,21 +198,18 @@ export default function CookieConsent() {
 
   const handleAcceptAll = useCallback(() => {
     acceptAll();
-    setVisible(false);
-    setShowDetails(false);
-  }, []);
+    closeWith('consent_accepted');
+  }, [closeWith]);
 
   const handleDeclineAll = useCallback(() => {
     declineAll();
-    setVisible(false);
-    setShowDetails(false);
-  }, []);
+    closeWith('consent_declined');
+  }, [closeWith]);
 
   const handleSavePreferences = useCallback(() => {
     setConsentState({ analytics, advertising });
-    setVisible(false);
-    setShowDetails(false);
-  }, [analytics, advertising]);
+    closeWith('consent_custom_saved');
+  }, [analytics, advertising, closeWith]);
 
   // Deliberately no focus trap here: this is a non-blocking sheet (see header
   // comment) — trapping Tab/Shift+Tab would fully block keyboard-only users
@@ -203,6 +223,19 @@ export default function CookieConsent() {
   if (!showSheet) return null;
 
   const isRtl = language === 'he';
+  const message = dense
+    ? 'eduStudent.cookie.message'
+    : adFree
+      ? 'eg2Fix.cookie.adFreeMessage'
+      : openedBy === 'game_completed'
+        ? 'cookieConsent.oneLine.afterGame'
+        : 'cookieConsent.oneLine.browsing';
+  const choiceButton = cn(
+    'min-h-[44px] flex-1 px-3 py-2 text-sm font-bold uppercase max-sm:whitespace-nowrap max-sm:normal-case sm:flex-none sm:px-4',
+    'border-3 border-neo-black rounded-neo shadow-hard-sm edu-sky:border-edu-line',
+    'hover:shadow-hard active:shadow-hard-pressed transition-all duration-100',
+    dense && 'min-w-0 px-1 normal-case leading-tight sm:px-3 sm:uppercase',
+  );
 
   // Portal to <body> at z-[200]: the Android install Dialog portals to body at
   // z-90, and an in-tree sheet loses the stacking contest to that portal
@@ -254,7 +287,7 @@ export default function CookieConsent() {
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       <div className={cn('flex flex-col sm:flex-row sm:items-center sm:gap-3', dense ? 'gap-1.5' : 'gap-2')}>
-        <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {/* Small inline mascot — brand personality without owning the fold.
               Hidden on mobile to reduce reserved height; visible on tablet+ */}
           <Image
@@ -262,69 +295,47 @@ export default function CookieConsent() {
             alt={t('cookieConsent.mascotAlt')}
             width={40}
             height={40}
-            className="hidden sm:block mt-0.5 h-10 w-10 shrink-0 object-contain sm:mt-0"
+            className={cn('shrink-0 object-contain', dense ? 'h-7 w-7' : 'h-8 w-8 sm:h-10 sm:w-10')}
           />
           <div className="min-w-0 flex-1">
-            <h2 className={cn('text-sm font-bold font-neo-display text-neo-white edu-sky:text-edu-ink sm:text-base', dense && 'sr-only')}>
-              {t('cookieConsent.title')}
-            </h2>
-            <p className="mt-0.5 text-xs font-medium leading-snug text-neo-white/90 edu-sky:text-edu-ink sm:text-[13px]">
-              {t(dense ? 'eduStudent.cookie.message' : adFree ? 'eg2Fix.cookie.adFreeMessage' : 'cookieConsent.message')}{' '}
+            <h2 className="sr-only">{t('cookieConsent.title')}</h2>
+            <p className="text-xs font-medium leading-snug text-neo-white/90 edu-sky:text-edu-ink sm:text-[13px]">
+              {t(message)}{' '}
               <a
                 href={`/${language}/legal/cookies`}
                 className="font-bold text-neo-cyan edu-sky:text-edu-cyan-ink hover:underline"
               >
-                {t('cookieConsent.learnMore')}
+                {t('cookieConsent.learnMoreShort')}
               </a>
+              {' · '}
+              <button
+                type="button"
+                onClick={() => setShowDetails(!showDetails)}
+                aria-expanded={showDetails}
+                className="font-bold text-neo-cyan underline-offset-2 hover:underline edu-sky:text-edu-cyan-ink"
+              >
+                {t('cookieConsent.customize')}
+              </button>
             </p>
           </div>
         </div>
 
-        {/* Actions stay one-tap reachable. Accept is cyan — NOT neo-lime — so the
-            home Play CTA remains the only lime primary above the fold. All three
-            (Accept, Decline, Customize) have equal weight (border-3, text-sm) so
-            users have a lawful choice. Customize uses cyan borders to distinguish
-            its affordance from the other two. */}
-        <div className={cn('shrink-0 items-center sm:flex sm:justify-end', dense ? 'grid grid-cols-3 gap-1.5' : 'flex flex-wrap gap-2')}>
-          <button
-            type="button"
-            onClick={handleAcceptAll}
-            className={cn(
-              'min-h-[44px] flex-1 px-3 py-2 text-sm font-bold uppercase max-sm:whitespace-nowrap max-sm:px-1.5 max-sm:normal-case sm:flex-none sm:px-4',
-              'bg-neo-cyan text-neo-black',
-              'border-3 border-neo-black rounded-neo shadow-hard-sm',
-              'hover:shadow-hard active:shadow-hard-pressed',
-              'transition-all duration-100',
-              dense && 'min-w-0 px-1 normal-case leading-tight sm:px-3 sm:uppercase'
-            )}
-          >
-            {t('cookieConsent.accept')}
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowDetails(!showDetails)}
-            className={cn(
-              'min-h-[44px] flex-1 px-3 py-2 text-sm font-bold uppercase max-sm:whitespace-nowrap max-sm:px-1.5 max-sm:normal-case sm:flex-none',
-              'text-neo-cyan hover:text-neo-white',
-              'border-3 border-neo-cyan rounded-neo transition-colors duration-100',
-              'edu-sky:text-edu-ink edu-sky:border-edu-line edu-sky:hover:text-edu-ink',
-              dense && 'min-w-0 px-1 normal-case leading-tight sm:px-3 sm:uppercase'
-            )}
-          >
-            {t('cookieConsent.customize')}
-          </button>
+        {/* Accept and Decline share one shape, fill and shadow so declining is as easy as accepting.
+            Accept is cyan, not lime, so the page's lime Play stays the only lime primary. */}
+        <div className={cn('grid shrink-0 grid-cols-2 items-center sm:flex sm:justify-end', dense ? 'gap-1.5' : 'gap-2')}>
           <button
             type="button"
             onClick={handleDeclineAll}
-            className={cn(
-              'min-h-[44px] flex-1 px-3 py-2 text-sm font-bold uppercase max-sm:whitespace-nowrap max-sm:px-1.5 max-sm:normal-case sm:flex-none',
-              'text-neo-white',
-              'border-3 border-neo-cream rounded-neo transition-colors duration-100',
-              'edu-sky:text-edu-ink edu-sky:border-edu-line',
-              dense && 'min-w-0 px-1 normal-case leading-tight sm:px-3 sm:uppercase'
-            )}
+            className={cn(choiceButton, 'bg-neo-cream text-neo-black')}
           >
             {t('cookieConsent.decline')}
+          </button>
+          <button
+            type="button"
+            onClick={handleAcceptAll}
+            className={cn(choiceButton, 'bg-neo-cyan text-neo-black')}
+          >
+            {t('cookieConsent.accept')}
           </button>
         </div>
       </div>

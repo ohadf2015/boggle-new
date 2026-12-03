@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { SurvivalClueBoxes } from '../SurvivalClueBoxes';
 import type { LetterFeedback } from '@/utils/wordHuntFeedback';
 import type { AccumulatedClue } from '../types';
@@ -29,7 +29,6 @@ describe('SurvivalClueBoxes - Transition Tests', () => {
     attempts: [] as { word: string; feedback: LetterFeedback[]; timestamp: number }[],
     accumulatedClues: new Map<number, AccumulatedClue>(),
     revealedLetters: new Set<number>(),
-    knownLetters: new Set<string>(),
     latestAttemptFeedback: null as LetterFeedback[] | null,
     showFeedbackOverlay: false,
     isClueGaining: false,
@@ -66,7 +65,7 @@ describe('SurvivalClueBoxes - Transition Tests', () => {
     );
 
     // During overlay, should show feedback letters
-    expect(screen.getByText('P')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('P')).toBeInTheDocument();
 
     // Step 2: Transition to hint boxes (overlay dismisses)
     rerender(
@@ -79,10 +78,10 @@ describe('SurvivalClueBoxes - Transition Tests', () => {
     );
 
     // After overlay dismisses, yellow letter should STILL be visible
-    expect(screen.getByText('P')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('P')).toBeInTheDocument();
 
     // Verify it has yellow styling
-    const yellowBox = screen.getByText('P').closest('div');
+    const yellowBox = within(screen.getByTestId('clue-boxes')).getByText('P').closest('div');
     expect(yellowBox).toHaveClass('bg-amber-400');
   });
 
@@ -124,8 +123,8 @@ describe('SurvivalClueBoxes - Transition Tests', () => {
     );
 
     // Multiple yellow letters should persist
-    expect(screen.getByText('L')).toBeInTheDocument();
-    expect(screen.getByText('E')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('L')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('E')).toBeInTheDocument();
 
     // Rerender again (simulating React updates)
     rerender(
@@ -138,8 +137,8 @@ describe('SurvivalClueBoxes - Transition Tests', () => {
     );
 
     // Yellow letters should still be visible
-    expect(screen.getByText('L')).toBeInTheDocument();
-    expect(screen.getByText('E')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('L')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('E')).toBeInTheDocument();
   });
 
   it('should replace yellow with green when correct position found after transition', () => {
@@ -185,11 +184,11 @@ describe('SurvivalClueBoxes - Transition Tests', () => {
     );
 
     // Position 0 should show 'A' (green from second attempt)
-    const aBox = screen.getByText('A').closest('div');
+    const aBox = within(screen.getByTestId('clue-boxes')).getByText('A').closest('div');
     expect(aBox).toHaveClass('bg-emerald-400');
 
     // Position 1 should show 'P' (green from second attempt)
-    const pBox = screen.getByText('P').closest('div');
+    const pBox = within(screen.getByTestId('clue-boxes')).getByText('P').closest('div');
     expect(pBox).toHaveClass('bg-emerald-400');
   });
 });

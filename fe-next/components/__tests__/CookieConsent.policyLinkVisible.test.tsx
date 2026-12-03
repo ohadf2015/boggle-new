@@ -12,6 +12,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 
 const mocks = {
   hasConsentDecision: false,
@@ -34,7 +35,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
       const translations: Record<string, string> = {
         'cookieConsent.title': 'Care for a cookie?',
         'cookieConsent.message': 'We use cookies for analytics',
-        'cookieConsent.learnMore': 'Learn more',
+        'cookieConsent.learnMoreShort': 'Learn more',
         'cookieConsent.accept': 'Accept All',
         'cookieConsent.decline': 'Decline',
         'cookieConsent.customize': 'Customize',

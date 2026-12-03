@@ -6,6 +6,7 @@ import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 
 // ── ResultsBannerSlot mock (added in 2026-05-05; pulls in useAdMob) ──────────
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/components/ads/ResultsBannerSlot', () => ({ default: () => null }));
 
 // ── Shared hero mock — records whether it was asked to celebrate ─────────────
@@ -48,6 +49,7 @@ vi.mock('@/contexts/auth/authUtils', () => ({
 
 // ── Daily challenge utilities ─────────────────────────────────────────────────
 vi.mock('@/utils/dailyChallenge', () => ({
+  setPendingDailyResult: vi.fn(),
   getPastWordHuntPerformance: () => null,
   getGuestFingerprint: vi.fn().mockResolvedValue('test-fp'),
   getGuestDailyPlayer: vi.fn().mockResolvedValue({
@@ -274,6 +276,17 @@ describe('DailyWordHuntResults - one celebration', () => {
     render(<DailyWordHuntResults {...baseProps} isNewCompletion={false} />);
     expect(heroCelebrate.length).toBeGreaterThan(0);
     expect(heroCelebrate.some(Boolean)).toBe(false);
+  });
+
+  it('Given a revisit, When results open, Then the next step still enters after the hero (short staged entrance)', () => {
+    window.matchMedia = vi.fn().mockImplementation((q: string) => ({ matches: false, media: q, addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia;
+    vi.useFakeTimers();
+    render(<DailyWordHuntResults {...baseProps} isNewCompletion={false} />);
+    const primary = document.querySelector('[data-results-primary]') as HTMLElement;
+    expect(primary).toHaveAttribute('data-entrance', 'waiting');
+    act(() => { vi.advanceTimersByTime(1500); });
+    expect(primary).toHaveAttribute('data-entrance', 'in');
+    vi.useRealTimers();
   });
 
   it('Given results, When the header renders, Then score and streak are not repeated outside the hero', () => {

@@ -84,17 +84,10 @@ describe('DailyChallengeLanding — newcomer clarity and a simpler hub', () => {
     expect(screen.getByTestId('daily-hub-intro')).toHaveTextContent('daily.hub.intro');
   });
 
-  it('given a first visit, points the newcomer at the hero mode, and the tip can be dismissed for good', () => {
-    renderHub();
-    const tip = screen.getByTestId('daily-newcomer-tip');
-    expect(tip).toHaveTextContent('daily.hub.newcomerTip');
-    expect(tip).toHaveTextContent('wordWheel.hub.wordWheelQuest');
-
-    fireEvent.click(within(tip).getByRole('button'));
-    expect(screen.queryByTestId('daily-newcomer-tip')).not.toBeInTheDocument();
-
+  it('given a first visit, shows no separate tip: the world button already names the game to play', () => {
     renderHub();
     expect(screen.queryByTestId('daily-newcomer-tip')).not.toBeInTheDocument();
+    expect(screen.getByTestId('quest-card-word-wheel')).toHaveTextContent('daily.world.play');
   });
 
   it('given the player has finished a daily before, shows no newcomer tip', () => {

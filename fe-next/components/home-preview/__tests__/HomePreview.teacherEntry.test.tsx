@@ -16,13 +16,10 @@ vi.mock('@/hooks/useAccountStreak', () => ({ useAccountStreak: () => ({ streak: 
 vi.mock('@/utils/profileStorage', () => ({ getOrCreateStoredCustomAvatar: () => null }));
 vi.mock('@/utils/onboardingStorage', () => ({ hasSupabaseSession: () => false }));
 vi.mock('@/utils/accountAvatarCache', () => ({ readLastAccountAvatar: () => null }));
-vi.mock('../PlayHero', () => ({ PlayHero: () => <div data-testid="slot-hero" /> }));
-vi.mock('../DailyBlock', () => ({ DailyBlock: () => <div data-testid="slot-daily" /> }));
-vi.mock('../FriendsBlock', () => ({ FriendsBlock: () => <div data-testid="slot-friends" /> }));
+vi.mock('../EventHero', () => ({ EventHero: () => <div data-testid="slot-hero" /> }));
 vi.mock('../ClassroomStrip', () => ({ ClassroomStrip: () => <div data-testid="slot-classroom" /> }));
 vi.mock('@/components/daily/WeeklyThemeCard', () => ({ WeeklyThemeCard: () => <div data-testid="slot-weekly" /> }));
 vi.mock('@/components/landing/fresh/FreshAdSlot', () => ({ FreshAdSlot: () => <div data-testid="slot-ad" /> }));
-vi.mock('@/components/landing/home/HomeAdventureCard', () => ({ HomeAdventureCard: () => <div data-testid="slot-adventure" /> }));
 vi.mock('@/components/education/HomeEducationCardConnected', () => ({
   HomeEducationCardConnected: ({ slot }: { slot?: string }) => <div data-testid={`slot-edu-${slot}`} />,
 }));

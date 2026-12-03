@@ -8,6 +8,7 @@ import { completeDailyQuestsForResult } from '../../modules/dailyMissionsManager
 import { questResultForWordWheel } from '../../../shared/dailyQuestPool';
 import { getSupabase, isSupabaseConfigured } from '../../modules/supabaseServer';
 import logger from '../../utils/logger';
+import { scheduleDailyPassCheck } from '@/lib/daily/dailyPassCheck';
 
 import { isValidDateFormat, isValidLanguage, sanitizeGuestDisplayName } from './utils';
 import { updateDailyProfileStats } from './profileStats';
@@ -187,6 +188,8 @@ router.post('/submit', async (req: Request<unknown, unknown, WordWheelSubmitBody
       res.status(500).json({ error: 'Failed to submit result' });
       return;
     }
+
+    if (!insertData.is_catchup) scheduleDailyPassCheck(supabase, { date: puzzleDate, identity: playerId ? `u:${playerId}` : `g:${guestFingerprint}`, mode: 'word-wheel' });
 
     // Compute rank among authenticated players
     let rank: number | null = null;

@@ -1,17 +1,21 @@
 'use client';
 
-import React, { forwardRef, useState, useEffect, useRef } from 'react';
+import React, { forwardRef, useState, useEffect, useMemo } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { AdaptiveMotion, AdaptiveAnimatePresence } from '@/components/motion/AdaptiveMotion';
 import { cn } from '@/lib/utils';
 import type { LetterFeedback } from '@/utils/wordHuntFeedback';
 import type { HintLevel } from '@/utils/aiHintGenerator';
 import type { AccumulatedClue, TargetAttempt } from './types';
 import { MAX_ATTEMPTS, GRAY_LETTER_FADE_DELAY } from './constants';
-import { inferTargetLetterCounts, exactLetterCounts, computeYellowState } from '@/utils/wordHuntYellowLogic';
+import { deriveClueBoard, newClueInfo, overlayTones, clueKey, type ClueSlot, type OverlayTone } from './clueBoard';
 import type { Language } from '@/types';
 import { FeedbackLegend, KnownLettersDisplay } from './SurvivalClueLegend';
 import { HuntSolvedRow } from './hunt/HuntSolvedRow';
 import { useClassroomBoard } from '@/components/education/live/classroomBoard';
+import { ClueCaption } from './ClueCaption';
+import { useSoundEffects } from '@/contexts/SoundEffectsContext';
+import { hapticClueRevealed } from '@/utils/haptics';
 
 export interface SurvivalClueBoxesProps {
   currentHint: HintLevel | null;
@@ -19,7 +23,8 @@ export interface SurvivalClueBoxesProps {
   attempts: TargetAttempt[];
   accumulatedClues: Map<number, AccumulatedClue>;
   revealedLetters: Set<number>;
-  knownLetters: Set<string>;
+  /** Multiplayer: letters the server saw in the hidden word through board words, positions unknown. */
+  presentLetters?: readonly string[];
   latestAttemptFeedback: LetterFeedback[] | null;
   showFeedbackOverlay: boolean;
   isClueGaining: boolean;
@@ -55,6 +60,10 @@ export interface SurvivalClueBoxesProps {
  */
 const CLUE_GREEN = "bg-emerald-400 border-neo-black text-neo-black";
 const CLUE_YELLOW = "bg-amber-400 border-neo-black text-neo-black";
+/** A letter already placed: outlined, so a repeat never reads as a new wrong-spot clue. */
+const CLUE_PLACED = "bg-transparent border-emerald-400/70 text-emerald-300";
+/** In the word, position unknown (a word longer than the hidden one). */
+const CLUE_PRESENT = "bg-transparent border-amber-400 text-amber-300";
 const CLUE_UNKNOWN = "bg-neo-navy-elevated border-dashed border-neo-white/45 text-neo-white";
 const CLUE_UNKNOWN_CLASSROOM = "bg-edu-tile border-dashed border-edu-line/50 text-edu-ink";
 
@@ -90,7 +99,7 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
   attempts,
   accumulatedClues,
   revealedLetters,
-  knownLetters,
+  presentLetters,
   latestAttemptFeedback,
   showFeedbackOverlay,
   isClueGaining,
@@ -103,13 +112,41 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
   solvedWord = null,
   language,
 }, ref) => {
-  const shownRef = useRef<string[]>([]);
+  // What each box showed when the row last settled: only boxes that changed since then drop in.
+  const [settled, setSettled] = useState<string[]>([]);
   const classroom = useClassroomBoard();
+  const hint = currentHint?.hint ?? '';
+  // The flashing word counts as known even before it lands in `attempts`.
+  const latestIsLast = !!latestAttemptFeedback && attempts[attempts.length - 1]?.feedback === latestAttemptFeedback;
+  const known = useMemo(() => {
+    const present = [...new Set((presentLetters ?? []).map((l) => l.toUpperCase()))];
+    // Off-board positions: the letters count as seen but mark no slot.
+    const seen = present.length ? [{ feedback: present.map((letter) => ({ letter, position: Number.MAX_SAFE_INTEGER, feedback: 'yellow' as const })) }] : [];
+    const list = [...seen, ...attempts];
+    return latestAttemptFeedback && !latestIsLast ? [...list, { feedback: latestAttemptFeedback }] : list;
+  }, [attempts, presentLetters, latestAttemptFeedback, latestIsLast]);
+  const [board, before] = useMemo(() => {
+    const starter = hint.split(' ').filter((c) => c !== '').map((c, i) => (accumulatedClues.get(i)?.type === 'green' ? accumulatedClues.get(i)!.letter : c));
+    const derive = (list: typeof known) => deriveClueBoard({ target: targetWord, language, attempts: list, revealed: revealedLetters, starter });
+    const now = derive(known);
+    return [now, latestAttemptFeedback ? derive(known.slice(0, -1)) : now];
+  }, [hint, accumulatedClues, targetWord, language, known, revealedLetters, latestAttemptFeedback]);
   if (!currentHint) return null;
 
+  const tones = latestAttemptFeedback ? overlayTones(latestAttemptFeedback, board, targetWord.length, language) : [];
+  const fresh = newClueInfo(before, board);
+  // The caption names only what this word taught: a placed letter or one already listed is old news.
+  const learned: LetterFeedback[] = [];
+  (latestAttemptFeedback ?? []).forEach((fb, i) => {
+    const key = clueKey(fb.letter, language);
+    if (tones[i] === 'green' && fresh.greens.includes(fb.position)) learned.push(fb);
+    else if ((tones[i] === 'yellow' || tones[i] === 'present') && fresh.letters.includes(key)
+      && !learned.some((l) => l.feedback === 'yellow' && clueKey(l.letter, language) === key)) learned.push({ ...fb, feedback: 'yellow' });
+  });
+  const noCluesYet = board.slots.every((slot) => !slot) && board.wrongSpot.length === 0;
+
   const showMatchWarning = matchesTargetLength && !showFeedbackOverlay;
-  // Until the first guess, the tries row says what the game is: find the hidden word in ten tries.
-  const showGoal = explainRules && !attempts.some((a) => !a.isDiscovery);
+  const showCaption = explainRules && showFeedbackOverlay && !!latestAttemptFeedback && !solvedWord;
 
   return (
     <AdaptiveMotion.div
@@ -151,7 +188,7 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
             role="status"
             aria-live="polite"
           >
-            ⚠ {t('wordHunt.survival.matchesTargetWarning')}
+            <AlertTriangle aria-hidden="true" className="inline h-4 w-4 me-1 -mt-0.5" />{t('wordHunt.survival.matchesTargetWarning')}
           </span>
         )}
 
@@ -160,11 +197,21 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
       {(() => {
         const targetAttempts = attempts.filter(a => !a.isDiscovery).length;
         const triesRemaining = MAX_ATTEMPTS - targetAttempts;
-        if (showGoal) {
+        // The daily names its goal for the whole run, counting the tries it has left.
+        if (explainRules) {
+          const tone = triesRemaining <= 2 ? 'danger' : triesRemaining <= 4 ? 'warn' : 'plain';
           return (
             <div className={cn("text-center", compact ? "mb-0.5" : "mb-2 cramped:mb-0.5")}>
-              <span data-testid="hunt-goal" className={classroom ? "font-black text-edu-ink text-base sm:text-lg cramped:text-sm" : "font-black text-neo-white text-base sm:text-lg cramped:text-sm"}>
-                {t('wordHunt.survival.goal', { count: targetWord.length, tries: MAX_ATTEMPTS })}
+              <span
+                data-testid="hunt-goal"
+                data-tone={tone}
+                className={cn(
+                  "font-black",
+                  tone === 'danger' ? "text-neo-red" : tone === 'warn' ? "text-neo-yellow" : classroom ? "text-edu-ink" : "text-neo-white",
+                  "text-base sm:text-lg cramped:text-sm",
+                )}
+              >
+                {t('wordHunt.survival.goal', { count: targetWord.length, tries: triesRemaining })}
               </span>
             </div>
           );
@@ -198,19 +245,18 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
           ) : showFeedbackOverlay && latestAttemptFeedback ? (
             <FeedbackOverlay
               feedback={latestAttemptFeedback}
+              tones={tones}
               targetWordLength={targetWord.length}
               skipAnimations={skipAnimations}
               compact={compact}
             />
           ) : (
             <HintBoxes
-              currentHint={currentHint}
-              targetWord={targetWord}
-              accumulatedClues={accumulatedClues}
-              revealedLetters={revealedLetters}
-              attempts={attempts}
+              slots={board.slots}
               compact={compact}
-              shownRef={shownRef}
+              settled={settled}
+              onSettled={setSettled}
+              calm={skipAnimations}
             />
           )}
         </AdaptiveAnimatePresence>
@@ -219,25 +265,44 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
       {/* Legend / Known letters indicator. The floor holds the tallest state (chips + legend) so clues arriving never resize the board. */}
       <div className={cn(
         "flex flex-col justify-center",
-        compact ? "min-h-0" : "min-h-[52px] sm:min-h-[56px] cramped:min-h-[44px]",
+        compact ? "min-h-0" : explainRules ? "min-h-[52px] sm:min-h-[56px] cramped:min-h-[26px]" : "min-h-[52px] sm:min-h-[56px] cramped:min-h-[44px]",
       )}>
         {/* The legend is one persistent node: swapping it through AnimatePresence kept the exiting copy
             in flow next to the new one, so every release grew this panel ~50px and shrank the board. */}
         <div className="grid [&>*]:[grid-area:1/1]">
+          {/* The known-letters cell is empty while a word's letters flash: it names what they mean. */}
+          {/* Phones hide the reserved warning slot above, so the spends-a-try warning shows here too. */}
+          {showMatchWarning && (
+            <span
+              data-testid="match-target-warning-compact"
+              className="hidden cramped:flex justify-center text-center text-xs font-black text-neo-pink animate-neo-pop"
+            >
+              <AlertTriangle aria-hidden="true" className="inline h-4 w-4 me-1 -mt-0.5" />{t('wordHunt.survival.matchesTargetWarning')}
+            </span>
+          )}
+          {showCaption && latestAttemptFeedback && (
+            <div className="flex justify-center">
+              <ClueCaption feedback={learned} anyHit={tones.some((tone) => tone !== 'gray')} t={t} />
+            </div>
+          )}
           <AdaptiveAnimatePresence mode="sync">
             {!(showFeedbackOverlay && latestAttemptFeedback) && (
               <KnownLettersDisplay
+                hideOnCramped={showMatchWarning}
                 key="known-letters"
-                knownLetters={knownLetters}
-                noCluesYet={accumulatedClues.size === 0 && knownLetters.size === 0 && revealedLetters.size === 0}
+                letters={board.wrongSpot}
+                noCluesYet={noCluesYet}
                 cue={explainRules ? t('wordHunt.survival.cueShortVsGuess', { count: targetWord.length }) : t('wordHunt.survival.findWordsToReveal')}
                 t={t}
               />
             )}
           </AdaptiveAnimatePresence>
         </div>
-        {((showFeedbackOverlay && latestAttemptFeedback) || ((attempts.length > 0 || knownLetters.size > 0) && !compact)) && (
-          <FeedbackLegend t={t} />
+        {/* The daily's caption says what each colour taught, so its legend shows only on the first word and never on phones. */}
+        {(explainRules
+          ? showFeedbackOverlay && !!latestAttemptFeedback && attempts.length <= 1
+          : (showFeedbackOverlay && latestAttemptFeedback) || ((attempts.length > 0 || board.wrongSpot.length > 0) && !compact)) && (
+          <FeedbackLegend t={t} hideOnCramped={showCaption || explainRules} />
         )}
       </div>
     </AdaptiveMotion.div>
@@ -280,12 +345,13 @@ function normalizeToTargetLength(
 
 interface FeedbackOverlayProps {
   feedback: LetterFeedback[];
+  tones: OverlayTone[];
   targetWordLength: number;
   skipAnimations: boolean;
   compact?: boolean;
 }
 
-const FeedbackOverlay: React.FC<FeedbackOverlayProps> = ({ feedback, targetWordLength, skipAnimations, compact }) => {
+const FeedbackOverlay: React.FC<FeedbackOverlayProps> = ({ feedback, tones, targetWordLength, skipAnimations, compact }) => {
   // Gray letters flash briefly then fade to '?' after a delay
   const [grayFaded, setGrayFaded] = useState(false);
   const unknown = useClassroomBoard() ? CLUE_UNKNOWN_CLASSROOM : CLUE_UNKNOWN;
@@ -310,12 +376,15 @@ const FeedbackOverlay: React.FC<FeedbackOverlayProps> = ({ feedback, targetWordL
       className="flex justify-center flex-nowrap gap-1.5 sm:gap-2.5"
     >
       {normalizedFeedback.map((letterFb, idx) => {
-        const isClue = letterFb.feedback === 'green' || letterFb.feedback === 'yellow';
+        const tone: OverlayTone = letterFb.letter === '?' ? 'gray' : tones[idx] ?? letterFb.feedback;
+        const isClue = tone !== 'gray';
         const isGray = !isClue;
         const showGrayLetter = isGray && !grayFaded;
         return (
           <AdaptiveMotion.div
             key={`fb-${idx}-${letterFb.letter}`}
+            data-testid={`fb-box-${idx}`}
+            data-tone={tone}
             initial={skipAnimations ? { opacity: 0 } : { rotateX: 90, opacity: 0 }}
             animate={skipAnimations ? { opacity: 1 } : { rotateX: 0, opacity: 1 }}
             transition={skipAnimations ? {
@@ -330,8 +399,10 @@ const FeedbackOverlay: React.FC<FeedbackOverlayProps> = ({ feedback, targetWordL
             className={cn(
               "flex items-center justify-center border-2 rounded-neo font-bold transition-colors duration-500",
               sizeClass,
-              letterFb.feedback === 'green' && CLUE_GREEN,
-              letterFb.feedback === 'yellow' && CLUE_YELLOW,
+              tone === 'green' && CLUE_GREEN,
+              tone === 'yellow' && CLUE_YELLOW,
+              tone === 'placed' && CLUE_PLACED,
+              tone === 'present' && CLUE_PRESENT,
               isGray && showGrayLetter && "bg-slate-500 border-neo-black text-neo-white",
               isGray && !showGrayLetter && unknown
             )}
@@ -345,107 +416,75 @@ const FeedbackOverlay: React.FC<FeedbackOverlayProps> = ({ feedback, targetWordL
 };
 
 interface HintBoxesProps {
-  currentHint: HintLevel;
-  targetWord: string;
-  accumulatedClues: Map<number, AccumulatedClue>;
-  revealedLetters: Set<number>;
-  attempts: TargetAttempt[];
+  slots: (ClueSlot | null)[];
   compact?: boolean;
-  /** What each box showed last time; the row remounts after every guess and only changed boxes may pop. */
-  shownRef: React.MutableRefObject<string[]>;
+  /** What each box showed when the row last settled; the row remounts after every guess. */
+  settled: string[];
+  onSettled: (shown: string[]) => void;
+  calm: boolean;
 }
 
-const HintBoxes: React.FC<HintBoxesProps> = ({
-  currentHint,
-  targetWord,
-  accumulatedClues,
-  revealedLetters,
-  attempts,
-  compact,
-  shownRef,
-}) => {
-  const hintChars = currentHint.hint.split(' ').filter(c => c !== '');
+const HintBoxes: React.FC<HintBoxesProps> = ({ slots, compact, settled, onSettled, calm }) => {
   const unknown = useClassroomBoard() ? CLUE_UNKNOWN_CLASSROOM : CLUE_UNKNOWN;
-  const shownNow: string[] = [];
-  useEffect(() => { shownRef.current = shownNow; });
-  const wordLength = hintChars.length;
+  const sizeClass = tileSizeClass(slots.length, compact);
+  const boxes = slots.map((slot) => ({ char: slot?.letter ?? '?', type: slot?.kind ?? null }));
+  const shownKey = boxes.map((b) => b.char).join('\u0000');
+  useEffect(() => {
+    onSettled(shownKey.split('\u0000'));
+  }, [shownKey, onSettled]);
 
-  // Determine letter counts: exact when target is known, inferred from feedback when unknown (MP)
-  const letterCounts = React.useMemo(() => {
-    const isUnknown = targetWord.split('').every(c => c === '?');
-    return isUnknown ? inferTargetLetterCounts(attempts) : exactLetterCounts(targetWord);
-  }, [targetWord, attempts]);
-
-  const { persistedLetters } = React.useMemo(
-    () => computeYellowState(attempts, letterCounts, accumulatedClues),
-    [attempts, letterCounts, accumulatedClues]
-  );
-  const sizeClass = tileSizeClass(wordLength, compact);
-
+  // The row as it stood before the latest change: the last settle when this row mounted, then the
+  // previous render's row. Comparing with the settle that follows a mount would undo every pop.
+  const [track, setTrack] = useState({ key: shownKey, before: settled });
+  if (track.key !== shownKey) setTrack({ key: shownKey, before: track.key.split('\u0000') });
+  const before = track.before;
+  const first = before.length === 0;
+  const unlocked = first ? '' : boxes.flatMap((b, i) => (b.type === 'green' && before[i] !== b.char ? [i] : [])).join(',');
+  const { playHintRevealSound } = useSoundEffects();
+  useEffect(() => {
+    if (!unlocked) return;
+    playHintRevealSound?.();
+    hapticClueRevealed(unlocked.split(',').length);
+  }, [unlocked, playHintRevealSound]);
   return (
     <AdaptiveMotion.div
       key="hint-boxes"
-      initial={shownRef.current.length ? false : { opacity: 0, scale: 0.9 }}
+      initial={first ? { opacity: 0, scale: 0.9 } : false}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.15 }}
       className="flex justify-center flex-nowrap gap-1.5 sm:gap-2.5"
     >
-      {hintChars.map((char, idx) => {
-        const accumulatedClue = accumulatedClues.get(idx);
-        const persistedLetter = persistedLetters.get(idx);
-        const isHintRevealed = char !== '_';
-        const isShopRevealed = revealedLetters.has(idx);
-
-        let displayChar: string;
-        let bgClass: string;
-        let clueType: 'green' | 'yellow' | null = null;
-
-        // Priority: green from accumulatedClues > shop revealed > hint revealed > persisted letter > unknown
-        if (accumulatedClue) {
-          displayChar = accumulatedClue.letter;
-          clueType = accumulatedClue.type;
-          bgClass = accumulatedClue.type === 'green'
-            ? CLUE_GREEN
-            : CLUE_YELLOW;
-        } else if (isShopRevealed) {
-          displayChar = targetWord[idx]?.toUpperCase() || '?';
-          clueType = 'green';
-          bgClass = CLUE_GREEN;
-        } else if (isHintRevealed) {
-          displayChar = char;
-          clueType = 'green';
-          bgClass = CLUE_GREEN;
-        } else if (persistedLetter) {
-          displayChar = persistedLetter.letter;
-          clueType = persistedLetter.type;
-          bgClass = persistedLetter.type === 'green'
-            ? CLUE_GREEN
-            : CLUE_YELLOW;
-        } else {
-          displayChar = '?';
-          bgClass = unknown;
-        }
-
-        const isRevealed = !!accumulatedClue || isHintRevealed || isShopRevealed || !!persistedLetter;
-        shownNow[idx] = displayChar;
-
+      {boxes.map(({ char, type }, idx) => {
+        const landed = !first && before[idx] !== char;
         return (
           <AdaptiveMotion.div
-            key={`hint-${idx}`}
+            key={`hint-${idx}-${char}`}
             data-testid={`clue-box-${idx}`}
-            data-state={clueType ?? 'unknown'}
-            initial={shownRef.current[idx] === displayChar ? false : { scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: shownRef.current.length ? 0 : idx * 0.03, type: "spring", stiffness: 300 }}
+            data-state={type ?? 'unknown'}
+            initial={
+              first ? { scale: 0, opacity: 0 }
+                : !landed ? false
+                  : calm ? { opacity: 0 }
+                    : type === 'green' ? { y: -28, scale: 1.5, rotateX: -90, opacity: 0 }
+                      : { y: -22, scale: 1.35, opacity: 0 }
+            }
+            animate={{ y: 0, scale: 1, rotateX: 0, opacity: 1 }}
+            transition={first ? { delay: idx * 0.03, type: "spring", stiffness: 300 } : { type: "spring", stiffness: 520, damping: 15 }}
             className={cn(
-              "flex items-center justify-center border-2 rounded-neo font-bold",
+              "relative flex items-center justify-center border-2 rounded-neo font-bold",
               sizeClass,
-              bgClass,
-              
+              type === 'green' ? CLUE_GREEN : type === 'yellow' ? CLUE_YELLOW : unknown,
             )}
           >
-            {displayChar}
+            {char}
+            {!calm && type === 'green' && landed && (
+              <span
+                data-testid={`clue-burst-${idx}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-neo border-[3px] border-neo-lime text-neo-lime opacity-0 animate-[glow-ring-expand_0.7s_ease-out] motion-reduce:hidden"
+              />
+            )}
           </AdaptiveMotion.div>
         );
       })}

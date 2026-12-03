@@ -11,6 +11,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 // ── ResultsBannerSlot mock (added in 2026-05-05; pulls in useAdMob) ──────────
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/components/ads/ResultsBannerSlot', () => ({ default: () => null }));
 
 // ── Mascot mock ──────────────────────────────────────────────────────────────
@@ -44,6 +45,7 @@ vi.mock('@/contexts/auth/authUtils', () => ({
 
 // ── Daily challenge utilities ────────────────────────────────────────────────
 vi.mock('@/utils/dailyChallenge', () => ({
+  setPendingDailyResult: vi.fn(),
   getPastWordHuntPerformance: () => null,
   getGuestFingerprint: vi.fn().mockResolvedValue('test-fp'),
   getGuestDailyPlayer: vi.fn().mockResolvedValue({

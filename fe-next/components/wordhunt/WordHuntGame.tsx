@@ -307,7 +307,7 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
       currentHint={bridge.currentHint}
       attempts={bridge.attempts}
       accumulatedClues={bridge.accumulatedClues}
-      knownLetters={bridge.knownLetters}
+      presentLetters={bridge.presentLetters}
       latestAttemptFeedback={bridge.latestAttemptFeedback}
       showFeedbackOverlay={bridge.showFeedbackOverlay}
 

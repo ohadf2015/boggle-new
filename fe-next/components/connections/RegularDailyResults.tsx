@@ -70,7 +70,6 @@ export default function RegularDailyResults({
       stats={[
         { value: `${solvedCount}/${total}`, label: t('connections.daily.solvedLabel') },
         { value: totalMisses(outcomes), label: t('connections.daily.missesLabel') },
-        { value: board.rank != null ? `#${board.rank}` : '–', label: t('share.emojiCard.rank') },
       ]}
       meter={<BridgeOutcomeTiles outcomes={outcomes} />}
       celebrate={celebrate}

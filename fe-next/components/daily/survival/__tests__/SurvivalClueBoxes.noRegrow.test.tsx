@@ -18,7 +18,6 @@ const base = {
   targetWord: 'APPLE',
   attempts: [] as { word: string; feedback: LetterFeedback[]; timestamp: number }[],
   revealedLetters: new Set<number>(),
-  knownLetters: new Set<string>(),
   isClueGaining: false,
   skipAnimations: false,
   gameDir: 'ltr' as const,

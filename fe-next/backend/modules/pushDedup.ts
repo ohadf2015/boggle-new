@@ -39,6 +39,22 @@ export async function shouldSendDirectMessagePush(
   }
 }
 
+const DAILY_PASS_SLOT_SEC = 36 * 60 * 60;
+
+/** One "someone passed you" notice per recipient per puzzle day; closes the race between two passers. */
+export async function claimDailyPassPush(recipientUserId: string, date: string): Promise<boolean> {
+  try {
+    const redis = getRedisClient();
+    if (!redis) return true;
+    return (await redis.set(`push:daily_pass:${date}:${recipientUserId}`, '1', 'EX', DAILY_PASS_SLOT_SEC, 'NX')) === 'OK';
+  } catch (error) {
+    logger.warn('PUSH_DEDUP', 'claimDailyPassPush errored, allowing send', {
+      error: error instanceof Error ? error.message : String(error),
+    });
+    return true;
+  }
+}
+
 /** Test-only: drop the dedup key so suites can re-arm without waiting 60s. */
 export async function clearDirectMessagePushDedup(
   recipientUserId: string,

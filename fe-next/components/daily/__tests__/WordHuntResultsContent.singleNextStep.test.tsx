@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/utils/dailyChallenge/storage', () => ({
   hasPlayedWordWheelToday: () => true,
   hasPlayedWordHuntToday: () => false,
@@ -41,7 +42,6 @@ vi.mock('../results', () => ({
 }));
 vi.mock('../TabbedDailyLeaderboard', () => ({ default: () => <div data-testid="leaderboard" /> }));
 vi.mock('../DailyInsightStack', () => ({ default: () => <div data-testid="insight-stack" /> }));
-vi.mock('../CatchUpSuggestion', () => ({ default: () => <div data-testid="catch-up" /> }));
 vi.mock('@/components/auth/DailyChallengeInlineSignup', () => ({ default: () => <div data-testid="inline-signup" /> }));
 vi.mock('../WatchAdButton', () => ({ default: () => <div data-testid="watch-ad" /> }));
 
@@ -83,8 +83,6 @@ const baseProps: WordHuntResultsContentProps = {
     handleRevealTargetWord: vi.fn(), handleRevealTargetWordViaAd: vi.fn(),
   },
   isAuthenticated: true,
-  inlineSignupDismissed: true,
-  onInlineSignupDismiss: vi.fn(),
   leaderboardKey: 0,
   profile: null,
   guestFingerprint: null,

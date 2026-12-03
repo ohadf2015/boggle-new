@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { SurvivalClueBoxes } from '../SurvivalClueBoxes';
 import type { LetterFeedback } from '@/utils/wordHuntFeedback';
 import type { AccumulatedClue } from '../types';
@@ -30,7 +30,6 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
     attempts: [] as { word: string; feedback: LetterFeedback[]; timestamp: number }[],
     accumulatedClues: new Map<number, AccumulatedClue>(),
     revealedLetters: new Set<number>(),
-    knownLetters: new Set<string>(),
     latestAttemptFeedback: null as LetterFeedback[] | null,
     showFeedbackOverlay: false,
     isClueGaining: false,
@@ -83,14 +82,13 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
         {...defaultProps}
         attempts={attempts}
         accumulatedClues={accumulatedClues}
-        knownLetters={new Set<string>()} // P removed from knownLetters since all found
         showFeedbackOverlay={false}
       />
     );
 
     // Position 0 should show "?" NOT "P" - because the yellow P was at the wrong spot
     // and we've now found where all the P's are (positions 1 and 2)
-    const position0Box = screen.getAllByText(/[?PAX]/)[0]; // First box
+    const position0Box = within(screen.getByTestId('clue-boxes')).getAllByText(/[?PAX]/)[0]; // First box
     // Check that position 0 is NOT showing P (since we found both P's elsewhere)
 
     // Find all boxes and check position 0 specifically
@@ -101,15 +99,15 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
     );
 
     // Position 1 and 2 should show green P's
-    expect(screen.getAllByText('P')).toHaveLength(2); // Only 2 P's (at positions 1 and 2)
+    expect(within(screen.getByTestId('clue-boxes')).getAllByText('P')).toHaveLength(2); // Only 2 P's (at positions 1 and 2)
 
     // Position 0 should show "?" (since yellow P should be removed)
-    const questionMarks = screen.getAllByText('?');
+    const questionMarks = within(screen.getByTestId('clue-boxes')).getAllByText('?');
     expect(questionMarks.length).toBeGreaterThanOrEqual(1); // At least position 0 should have ?
 
     // Specifically verify position 0 doesn't have a yellow P
     // Get all elements with P and verify none have yellow background at position 0
-    const pElements = screen.getAllByText('P');
+    const pElements = within(screen.getByTestId('clue-boxes')).getAllByText('P');
     pElements.forEach(pEl => {
       const box = pEl.closest('div');
       // All P's should be green (in correct positions), not yellow
@@ -118,7 +116,7 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
     });
   });
 
-  it('should keep yellow letter when not all occurrences are found as green', () => {
+  it('should drop the yellow when the one copy the player saw may be the one now placed (no leak of a second copy)', () => {
     // Target: APPLE (P's are at positions 1 and 2)
     // Guess 1: PXXXX - Yellow P at position 0
     // Guess 2: XPXXX - Green P at position 1 only (one P found, one still missing)
@@ -160,7 +158,6 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
         {...defaultProps}
         attempts={attempts}
         accumulatedClues={accumulatedClues}
-        knownLetters={new Set<string>(['P'])} // P still in knownLetters (one more to find)
         showFeedbackOverlay={false}
       />
     );
@@ -168,16 +165,14 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
     // Position 0 SHOULD still show yellow P (because there's still one P to find)
     // Position 1 should show green P
     // Note: P also appears in the knownLetters section (small badge), so we check the clue boxes specifically
-    const clueBoxes = screen.getAllByText('P').filter(el => {
+    const clueBoxes = within(screen.getByTestId('clue-boxes')).getAllByText('P').filter(el => {
       const box = el.closest('div');
       // Filter to only clue boxes (larger, have w-10 or w-11 class)
       return box?.classList.contains('w-10') || box?.classList.contains('w-11');
     });
-    expect(clueBoxes).toHaveLength(2); // Yellow P at 0, green P at 1
-
-    // Find the yellow P (should be at position 0)
-    const yellowP = clueBoxes.find(el => el.closest('div')?.classList.contains('bg-amber-400'));
-    expect(yellowP).toBeDefined();
+    // Only one P was ever seen; keeping a yellow P would tell the player APPLE has a second P.
+    expect(clueBoxes).toHaveLength(1);
+    expect(clueBoxes.find(el => el.closest('div')?.classList.contains('bg-amber-400'))).toBeUndefined();
 
     // Find the green P (should be at position 1)
     const greenP = clueBoxes.find(el => el.closest('div')?.classList.contains('bg-emerald-400'));
@@ -225,13 +220,12 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
         {...defaultProps}
         attempts={attempts}
         accumulatedClues={accumulatedClues}
-        knownLetters={new Set<string>()} // A removed since found
         showFeedbackOverlay={false}
       />
     );
 
     // Only ONE A should be displayed (the green one at position 0)
-    const aElements = screen.getAllByText('A');
+    const aElements = within(screen.getByTestId('clue-boxes')).getAllByText('A');
     expect(aElements).toHaveLength(1);
 
     // The A should be green
@@ -240,7 +234,7 @@ describe('SurvivalClueBoxes - Yellow Letter Removal When Found Green', () => {
     expect(aBox).not.toHaveClass('bg-amber-400');
 
     // Position 1 should show "?" (yellow A removed)
-    const questionMarks = screen.getAllByText('?');
+    const questionMarks = within(screen.getByTestId('clue-boxes')).getAllByText('?');
     expect(questionMarks.length).toBeGreaterThanOrEqual(3); // Positions 1, 2, 3, 4 should be ?
   });
 });

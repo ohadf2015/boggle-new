@@ -46,6 +46,16 @@ describe('HuntBoard', () => {
     expect(cells[5].dataset).toMatchObject({ row: '1', col: '1', letter: 'E' });
   });
 
+  it('orders the held tiles and their glyphs along the path, so they hop one after another', () => {
+    const { container } = board({ phase: 'verdict', verdict: 'good', heldPath: [{ row: 1, col: 1 }, { row: 0, col: 0 }] });
+    const tile = (r: number, c: number) => container.querySelector<HTMLElement>(`[data-tile][data-row="${r}"][data-col="${c}"]`)!;
+    const glyph = (r: number, c: number) => container.querySelector<HTMLElement>(`[data-gk="${r}-${c}"]`)!;
+    expect(tile(1, 1).style.getPropertyValue('--i')).toBe('0');
+    expect(tile(0, 0).style.getPropertyValue('--i')).toBe('1');
+    expect(glyph(0, 0).style.getPropertyValue('--i')).toBe('1');
+    expect(glyph(0, 0).dataset.state).toBe('held');
+  });
+
   it('keeps the released path lit with the verdict colour', () => {
     board({ phase: 'verdict', verdict: 'good', heldPath: [{ row: 0, col: 0 }, { row: 1, col: 1 }] });
     expect(screen.getByRole('grid').dataset.verdict).toBe('good');

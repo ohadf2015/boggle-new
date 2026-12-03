@@ -5,6 +5,7 @@ import { DailyResultsHero } from '../DailyResultsHero';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { fireConfetti } from '@/utils/confettiUtils';
 import { DailyRevealProvider } from '../reveal/DailyRevealContext';
+import { setReducedEffects } from '@/hooks/useReducedEffects';
 
 vi.mock('@/utils/confettiUtils', () => ({ fireConfetti: vi.fn() }));
 vi.mock('@/components/Avatar', () => ({ default: ({ mood }: { mood?: string }) => <div data-testid="avatar" data-mood={mood} /> }));
@@ -42,6 +43,18 @@ describe('DailyResultsHero', () => {
     })) as unknown as typeof window.matchMedia;
   });
 
+  it('Given the OS asks for reduced motion, Then everything renders settled: no entrance, no count-up, no confetti', () => {
+    vi.useFakeTimers();
+    renderHero({ celebrate: true });
+    act(() => { vi.advanceTimersByTime(3000); });
+    vi.useRealTimers();
+    expect(fireConfetti).not.toHaveBeenCalled();
+    const hero = screen.getByTestId('daily-results-hero');
+    expect(hero).toHaveAttribute('data-reveal', 'done');
+    expect(hero).toHaveAttribute('data-entrance', 'none');
+    expect(screen.getByTestId('daily-results-score')).toHaveTextContent('420');
+  });
+
   it('Given a finished mode, When the hero renders, Then it names the mode from the shared registry and shows the outcome', () => {
     renderHero();
     const hero = screen.getByTestId('daily-results-hero');
@@ -52,20 +65,30 @@ describe('DailyResultsHero', () => {
     expect(within(hero).getByTestId('daily-results-score')).toHaveTextContent('420');
   });
 
-  it('Given today has two modes played, When the hero renders, Then the quest trail marks them done in hub order', () => {
-    renderHero();
-    const steps = screen.getAllByTestId(/^daily-trail-(word|connections)/);
-    expect(steps.map(s => s.getAttribute('data-testid'))).toEqual([
-      'daily-trail-word-wheel', 'daily-trail-word-hunt', 'daily-trail-connections', 'daily-trail-word-tower',
-    ]);
-    expect(steps.map(s => s.getAttribute('data-state'))).toEqual(['done', 'done', 'todo', 'todo']);
-    expect(screen.getByTestId('daily-trail-count')).toHaveTextContent('2/4');
+  it('Given a rank in a field, When the hero renders, Then it shows the place and percentile among today\'s players', () => {
+    renderHero({ rank: { position: 7, total: 120 } });
+    const rank = screen.getByTestId('daily-results-rank');
+    expect(rank).toHaveTextContent('#7 of 120 today');
+    expect(rank).toHaveTextContent('Top 6%');
   });
 
-  it('Given a live streak, When the hero renders, Then the streak comes from the same played-status source the hub uses', () => {
+  it('Given a rank without a field size, Then it shows the place alone', () => {
+    renderHero({ rank: { position: 4 } });
+    expect(screen.getByTestId('daily-results-rank')).toHaveTextContent('#4 today');
+    expect(screen.getByTestId('daily-results-rank')).not.toHaveTextContent('Top');
+  });
+
+  it('Given the rank has not arrived, Then its line is reserved empty so the CTA below never jumps', () => {
+    renderHero({ rank: { position: null } });
+    expect(screen.getByTestId('daily-results-rank')).toHaveTextContent('');
+  });
+
+  it('Given the hero, Then the trail, streak and social cards live outside it (hook line), keeping the hero short', () => {
     renderHero();
-    expect(screen.getByTestId('daily-results-streak')).toHaveTextContent('4');
-    expect(screen.getByTestId('daily-results-streak').querySelector('[data-testid="streak-flame"]')).toHaveAttribute('data-tier', 'flame');
+    const hero = screen.getByTestId('daily-results-hero');
+    expect(within(hero).queryByTestId('daily-trail')).not.toBeInTheDocument();
+    expect(within(hero).queryByTestId('results-social-slot')).not.toBeInTheDocument();
+    expect(within(hero).getByTestId('results-avatar-stage')).toBeInTheDocument();
   });
 
   it('Given mode stats, When the hero renders, Then every stat cell shows value and label', () => {
@@ -77,6 +100,9 @@ describe('DailyResultsHero', () => {
   });
 
   it('Given a fresh win, When the hero mounts, Then it celebrates exactly once', () => {
+    window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+      matches: false, media: q, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    })) as unknown as typeof window.matchMedia;
     vi.useFakeTimers();
     const { rerender } = renderHero({ celebrate: true });
     rerender(
@@ -109,12 +135,6 @@ describe('DailyResultsHero', () => {
     vi.useRealTimers();
   });
 
-  it('Given the score post has not landed yet, When the hero renders, Then the mode just finished already reads done', () => {
-    renderHero({ mode: 'connections' });
-    expect(screen.getByTestId('daily-trail-connections')).toHaveAttribute('data-state', 'done');
-    expect(screen.getByTestId('daily-trail-count')).toHaveTextContent('3/4');
-  });
-
   describe('with motion allowed', () => {
     beforeEach(() => {
       window.matchMedia = vi.fn().mockImplementation((q: string) => ({
@@ -133,10 +153,65 @@ describe('DailyResultsHero', () => {
       vi.useRealTimers();
     });
 
-    it('Given a revisit, Then the hero renders settled with no skip affordance', () => {
+    it('Given a revisit, Then a short entrance still plays: the score counts up and settles under a second', () => {
+      vi.useFakeTimers();
       renderHero({ celebrate: false });
-      expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-reveal', 'done');
-      expect(screen.getByTestId('daily-results-score')).toHaveTextContent('420');
+      const hero = screen.getByTestId('daily-results-hero');
+      expect(hero).toHaveAttribute('data-reveal', 'playing');
+      expect(hero).toHaveAttribute('data-entrance', 'short');
+      expect(screen.getByTestId('daily-results-score')).toHaveTextContent('0');
+      act(() => { vi.advanceTimersByTime(1500); });
+      expect(hero).toHaveAttribute('data-reveal', 'done');
+      vi.useRealTimers();
+    });
+
+    it('Given a revisit win, Then a small in-card puff celebrates (never the full-screen confetti)', () => {
+      vi.useFakeTimers();
+      renderHero({ celebrate: false, outcome: 'win' });
+      act(() => { vi.advanceTimersByTime(1500); });
+      vi.useRealTimers();
+      expect(fireConfetti).not.toHaveBeenCalled();
+      expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-celebration', 'puff');
+    });
+
+    it('Given a phone flagged low-end (full-screen confetti is skipped there), Then a first-finish win still celebrates with the in-card puff', () => {
+      document.documentElement.classList.add('low-end-device');
+      vi.useFakeTimers();
+      renderHero({ celebrate: true, outcome: 'win' });
+      act(() => { vi.advanceTimersByTime(3000); });
+      vi.useRealTimers();
+      document.documentElement.classList.remove('low-end-device');
+      expect(fireConfetti).not.toHaveBeenCalled();
+      expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-celebration', 'puff');
+      expect(screen.getAllByTestId('quick-confetti').length).toBe(1);
+    });
+
+    it('Given a revisit loss, Then there is no celebration at all', () => {
+      renderHero({ celebrate: false, outcome: 'loss' });
+      expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-celebration', 'none');
+    });
+
+    it('Given the in-game "reduce effects" switch, Then the entrance and count-up still play but no confetti', () => {
+      setReducedEffects(true);
+      vi.useFakeTimers();
+      renderHero({ celebrate: true });
+      const hero = screen.getByTestId('daily-results-hero');
+      expect(hero).toHaveAttribute('data-entrance', 'full');
+      act(() => { vi.advanceTimersByTime(3000); });
+      vi.useRealTimers();
+      setReducedEffects(false);
+      expect(fireConfetti).not.toHaveBeenCalled();
+      expect(hero).toHaveAttribute('data-celebration', 'none');
+    });
+
+    it('Given today\'s place arrives after the entrance, Then it pops in rather than appearing flat', () => {
+      const { rerender } = renderHero({ celebrate: false, rank: { position: null } });
+      rerender(
+        <LanguageProvider initialLanguage="en">
+          <DailyResultsHero mode="word-hunt" outcome="win" headline="Solved!" score={420} rank={{ position: 7, total: 120 }} />
+        </LanguageProvider>,
+      );
+      expect(screen.getByTestId('daily-results-rank').firstElementChild).toHaveAttribute('data-entrance', 'pop');
     });
 
     it('Given a screen that mounts the hero twice (mobile + desktop), Then a fresh win fires confetti once', () => {

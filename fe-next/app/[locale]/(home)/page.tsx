@@ -1,3 +1,4 @@
+import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { fetchLandingData } from '@/lib/landing/fetchLandingData';
@@ -111,7 +112,7 @@ export default async function HomePage({ params }: PageProps) {
       <FaqPageJsonLd faqs={content.faq.map(({ question, answer }) => ({ q: question, a: answer }))} />
       {/* English homepage as markdown (server/markdownHome.ts), for agents. Hoisted into <head>. */}
       {locale === 'en' && <HomeMarkdownAlternate />}
-      <HomeClient initialData={initialData} />
+      <HomeClient initialData={initialData} day={getDailyChallengeDate()} />
       {/* WebMCP (AR-ACT-07): play, daily and join-by-code as tools for in-browser agents. Renders nothing. */}
       <HomeWebMcpTools locale={locale} />
       {/* No cross-link banner boxes here (homepage gauntlet, SPEC §12): the

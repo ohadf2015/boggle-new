@@ -26,7 +26,6 @@ const baseProps = {
   currentHint: null,
   attempts: [],
   accumulatedClues: new Map(),
-  knownLetters: new Set<string>(),
   latestAttemptFeedback: null,
   showFeedbackOverlay: false,
   lifePoints: 100,

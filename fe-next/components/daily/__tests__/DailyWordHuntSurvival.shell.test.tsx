@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import DailyWordHuntSurvival from '../DailyWordHuntSurvival';
 import type { LetterGrid } from '@/types';
@@ -102,6 +102,31 @@ describe('DailyWordHuntSurvival in the desktop game shell', () => {
   beforeEach(() => {
     global.fetch = vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }) as unknown as typeof fetch;
   });
+  afterEach(() => { media.shell = false; });
+
+  it('Given no word found yet, Then no standing is claimed from the untouched starting score', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ data: [{ efficiency_score: 2000, solved: true }], totalPlayers: 1 }),
+    }) as unknown as typeof fetch;
+    renderHunt({ puzzleDate: '2026-10-10' });
+    await waitFor(() => expect(vi.mocked(global.fetch)).toHaveBeenCalled());
+    expect(screen.queryByTestId('hunt-chase')).toBeNull();
+  });
+
+  it('Given a practice run on a phone, Then no daily chase is shown', async () => {
+    renderHunt({ puzzleDate: '2026-10-10', practice: true });
+    await waitFor(() => expect(screen.getByTestId('survival-header')).toBeInTheDocument());
+    expect(screen.queryByTestId('hunt-chase')).toBeNull();
+  });
+
+  it('Given a phone, Then the hidden desktop rails mount nothing and the leaderboard is polled once', () => {
+    renderHunt({ puzzleDate: '2026-10-10' });
+    expect(screen.getByTestId('game-shell-left').childElementCount).toBe(0);
+    expect(screen.getByTestId('game-shell-right').childElementCount).toBe(0);
+    const urls = vi.mocked(global.fetch).mock.calls.map(([u]) => String(u));
+    expect(urls.filter((u) => u.includes('/leaderboard/') && u.includes('limit=10'))).toHaveLength(1);
+  });
 
   it('given a daily puzzle, then the hunt renders one tree inside the shared shell (no separate desktop grid)', () => {
     renderHunt({ puzzleDate: '2026-10-10' });
@@ -111,6 +136,7 @@ describe('DailyWordHuntSurvival in the desktop game shell', () => {
   });
 
   it('puts found words on the end rail and the hunt state + keys on the start rail', () => {
+    media.shell = true;
     renderHunt();
     expect(within(screen.getByTestId('game-shell-right')).getByTestId('shell-words')).toBeInTheDocument();
     const left = screen.getByTestId('game-shell-left');
@@ -119,6 +145,7 @@ describe('DailyWordHuntSurvival in the desktop game shell', () => {
   });
 
   it('given quick-play rivals, then the start rail races them against the player', () => {
+    media.shell = true;
     renderHunt({ rivals: [{ username: 'Ada', score: 40 }] });
     const left = screen.getByTestId('game-shell-left');
     expect(within(left).getByTestId('shell-standing-me').getAttribute('data-me')).toBe('true');
@@ -155,11 +182,11 @@ describe('DailyWordHuntSurvival in the desktop game shell', () => {
     });
   });
 
-  it('Given a phone, Then the feedback row and both hint slots stay reserved above the board', () => {
+  it('Given a phone, Then no empty feedback or hint rows sit above the board until a hint is revealed', () => {
     renderHunt();
     const stage = screen.getByTestId('game-shell-stage');
-    expect(within(stage).getByTestId('hunt-feedback-row')).toBeInTheDocument();
-    expect(within(stage).getByTestId('wordhunt-category-slot')).toBeInTheDocument();
+    expect(within(stage).queryByTestId('hunt-feedback-row')).toBeNull();
+    expect(within(stage).queryByTestId('wordhunt-category-slot')).toBeNull();
     expect(within(screen.getByTestId('game-shell-left')).queryByTestId('wordhunt-category-slot')).toBeNull();
   });
 

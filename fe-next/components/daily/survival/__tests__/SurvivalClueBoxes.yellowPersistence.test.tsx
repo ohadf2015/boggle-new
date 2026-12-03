@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { SurvivalClueBoxes } from '../SurvivalClueBoxes';
 import type { LetterFeedback } from '@/utils/wordHuntFeedback';
 import type { AccumulatedClue } from '../types';
@@ -19,7 +19,6 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     attempts: [],
     accumulatedClues: new Map<number, AccumulatedClue>(),
     revealedLetters: new Set<number>(),
-    knownLetters: new Set<string>(),
     latestAttemptFeedback: null,
     showFeedbackOverlay: false,
     isClueGaining: false,
@@ -32,7 +31,7 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     render(<SurvivalClueBoxes {...defaultProps} />);
 
     // All 5 boxes should show "?"
-    const boxes = screen.getAllByText('?');
+    const boxes = within(screen.getByTestId('clue-boxes')).getAllByText('?');
     expect(boxes).toHaveLength(5);
   });
 
@@ -49,9 +48,9 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     );
 
     // Position 0 should show 'A'
-    expect(screen.getByText('A')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('A')).toBeInTheDocument();
     // Other 4 positions should show "?"
-    const questionMarks = screen.getAllByText('?');
+    const questionMarks = within(screen.getByTestId('clue-boxes')).getAllByText('?');
     expect(questionMarks).toHaveLength(4);
   });
 
@@ -81,7 +80,7 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     );
 
     // Position 0 should show the yellow letter 'P' (persisted from attempt)
-    expect(screen.getByText('P')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('P')).toBeInTheDocument();
   });
 
   it('should replace yellow with green when green clue is found at same position', () => {
@@ -114,9 +113,9 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     );
 
     // Position 0 should show 'A' (green takes priority over yellow)
-    expect(screen.getByText('A')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('A')).toBeInTheDocument();
     // Yellow 'P' should NOT be shown since green 'A' replaced it
-    expect(screen.queryByText('P')).not.toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).queryByText('P')).not.toBeInTheDocument();
   });
 
   it('should persist most recent yellow/green letter at each position', () => {
@@ -157,7 +156,7 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     );
 
     // Position 0 should show 'E' (most recent yellow)
-    expect(screen.getByText('E')).toBeInTheDocument();
+    expect(within(screen.getByTestId('clue-boxes')).getByText('E')).toBeInTheDocument();
   });
 
   it('should NOT show gray letters from previous attempts', () => {
@@ -186,7 +185,7 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     );
 
     // All positions should show "?" (gray doesn't persist)
-    const questionMarks = screen.getAllByText('?');
+    const questionMarks = within(screen.getByTestId('clue-boxes')).getAllByText('?');
     expect(questionMarks).toHaveLength(5);
   });
 
@@ -214,7 +213,7 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
     );
 
     // The yellow letter should have yellow background styling
-    const yellowBox = screen.getByText('P').closest('div');
+    const yellowBox = within(screen.getByTestId('clue-boxes')).getByText('P').closest('div');
     expect(yellowBox).toHaveClass('bg-amber-400');
   });
 
@@ -246,11 +245,11 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
       );
 
       // Position 0 should show 'P' (yellow from discovery)
-      expect(screen.getByText('P')).toBeInTheDocument();
+      expect(within(screen.getByTestId('clue-boxes')).getByText('P')).toBeInTheDocument();
       // Position 1 should show 'A' (yellow from discovery)
-      expect(screen.getByText('A')).toBeInTheDocument();
+      expect(within(screen.getByTestId('clue-boxes')).getByText('A')).toBeInTheDocument();
       // Other positions (2, 3, 4) should show "?"
-      const questionMarks = screen.getAllByText('?');
+      const questionMarks = within(screen.getByTestId('clue-boxes')).getAllByText('?');
       expect(questionMarks).toHaveLength(3);
     });
 
@@ -372,7 +371,7 @@ describe('SurvivalClueBoxes - Yellow Letter Persistence', () => {
       );
 
       // Position 0 should show 'A' with green styling (green beats yellow)
-      const greenBox = screen.getByText('A').closest('div');
+      const greenBox = within(screen.getByTestId('clue-boxes')).getByText('A').closest('div');
       expect(greenBox).toHaveClass('bg-emerald-400');
     });
   });

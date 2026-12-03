@@ -31,6 +31,8 @@ interface LandingViewProps {
    * are real <a href> in the server HTML; this only upgrades their click.
    */
   onStartOnboarding?: () => void;
+  /** Today's puzzle day as the server rendered it. */
+  day?: string;
 }
 
 /**
@@ -38,7 +40,7 @@ interface LandingViewProps {
  * marks returning visitors and the native app before paint, which hides the SEO
  * tail, FAQ and footer for them (an app home, not a marketing page).
  */
-const LandingView: React.FC<LandingViewProps> = ({ onStartOnboarding }) => {
+const LandingView: React.FC<LandingViewProps> = ({ onStartOnboarding, day }) => {
   const { language } = useLanguage();
   const router = useRouter();
   useHomeTree();
@@ -80,7 +82,7 @@ const LandingView: React.FC<LandingViewProps> = ({ onStartOnboarding }) => {
       <HomeTreeBoot />
       <Header />
 
-      <HomePreview onPlay={onStartOnboarding} />
+      <HomePreview onPlay={onStartOnboarding} day={day} />
 
       {/* How to Play (homepage gauntlet, round 6): a section at the width and
           rhythm of sections 2-6, not a narrow fine-print column. Its steps are

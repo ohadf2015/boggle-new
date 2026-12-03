@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState, useCallback, memo } from 'react';
 import { AdaptiveMotion, AdaptiveAnimatePresence } from '@/components/motion/AdaptiveMotion';
 import { Heart } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { INVALID_WORD_PENALTY, NOT_IN_DICTIONARY_PENALTY } from './constants';
 
 export interface SurvivalLifeBarProps {
   lifePoints: number;
@@ -15,6 +16,8 @@ export interface SurvivalLifeBarProps {
 }
 
 const LIFE_GAIN_SETTLE_MS = 700;
+/** The drain takes ~1 point a second; only a drop the size of a miss penalty reads as a hit. */
+const HIT_MIN = Math.min(INVALID_WORD_PENALTY, NOT_IN_DICTIONARY_PENALTY);
 
 /** Color tier for the life bar */
 function getLifeTier(pct: number) {
@@ -43,6 +46,7 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
   const prevLifeRef = useRef(lifePoints);
   const [drips, setDrips] = useState<{ id: number; x: number; size: number; delay: number }[]>([]);
   const [isDamaged, setIsDamaged] = useState(false);
+  const [gainBand, setGainBand] = useState<{ from: number; to: number; id: number } | null>(null);
   const dripIdRef = useRef(0);
 
   const spawnDrips = useCallback((fillPct: number) => {
@@ -57,7 +61,18 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
   }, []);
 
   useEffect(() => {
-    if (lifePoints < prevLifeRef.current && !isGameOver) {
+    const prev = prevLifeRef.current;
+    if (lifePoints > prev && !skipAnimations && !isGameOver) {
+      const from = Math.min(100, Math.max(0, prev));
+      prevLifeRef.current = lifePoints;
+      if (pct > from) {
+        setGainBand({ from, to: pct, id: Date.now() });
+        const bandTimer = setTimeout(() => setGainBand(null), LIFE_GAIN_SETTLE_MS);
+        return () => clearTimeout(bandTimer);
+      }
+      return undefined;
+    }
+    if (lifePoints <= prev - HIT_MIN && !isGameOver) {
       spawnDrips(pct);
       setIsDamaged(true);
       const dripTimer = setTimeout(() => setDrips([]), 1200);
@@ -67,7 +82,7 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
     }
     prevLifeRef.current = lifePoints;
     return undefined;
-  }, [lifePoints, isGameOver, pct, spawnDrips]);
+  }, [lifePoints, isGameOver, pct, spawnDrips, skipAnimations]);
 
   useEffect(() => {
     if (lifeGainAmount == null) return undefined;
@@ -110,7 +125,7 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
           ease: 'easeInOut',
         }}
       >
-        <Heart className={cn(
+        <Heart data-testid="life-bar-heart" className={cn(
           "w-4 h-4 sm:w-5 sm:h-5 text-white fill-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]",
           isLifeGaining && "heart-beating"
         )} />
@@ -146,6 +161,19 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
           {/* Inner highlight — top edge glow */}
           <div className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-white/40 via-white/20 to-white/40 pointer-events-none" />
         </AdaptiveMotion.div>
+
+        {gainBand && (
+          <AdaptiveMotion.div
+            key={gainBand.id}
+            data-testid="life-gain-band"
+            aria-hidden="true"
+            className="absolute inset-y-0 bg-neo-white pointer-events-none"
+            style={{ insetInlineStart: `${gainBand.from}%`, width: `${gainBand.to - gainBand.from}%` }}
+            initial={{ opacity: 0.95 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+          />
+        )}
 
         {/* Segment markers */}
         {segments.map((seg) => (

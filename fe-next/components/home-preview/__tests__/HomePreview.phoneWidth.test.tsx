@@ -2,7 +2,6 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { HomePreview } from '../HomePreview';
-import { DailyBlock } from '../DailyBlock';
 import { StreakWeekStrip } from '@/components/streak/StreakWeekStrip';
 import { weekStrip } from '@/lib/daily/streakRewards';
 
@@ -26,13 +25,11 @@ vi.mock('@/utils/profileStorage', () => ({ getOrCreateStoredCustomAvatar: () => 
 vi.mock('@/utils/onboardingStorage', () => ({ hasSupabaseSession: () => false }));
 vi.mock('@/utils/accountAvatarCache', () => ({ readLastAccountAvatar: () => null }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn(), trackLandingCtaClick: vi.fn() }));
-vi.mock('../PlayHero', () => ({ PlayHero: () => <div data-testid="slot-hero" /> }));
-vi.mock('../FriendsBlock', () => ({ FriendsBlock: () => <div data-testid="slot-friends" /> }));
+vi.mock('../EventHero', () => ({ EventHero: () => <div data-testid="slot-hero" /> }));
 vi.mock('../ClassroomStrip', () => ({ ClassroomStrip: () => <div data-testid="slot-classroom" /> }));
 vi.mock('../MoreGames', () => ({ MoreGames: () => <div data-testid="slot-games" /> }));
 vi.mock('@/components/daily/WeeklyThemeCard', () => ({ WeeklyThemeCard: () => <div data-testid="slot-weekly" /> }));
 vi.mock('@/components/landing/fresh/FreshAdSlot', () => ({ FreshAdSlot: () => <div data-testid="slot-ad" /> }));
-vi.mock('@/components/landing/home/HomeAdventureCard', () => ({ HomeAdventureCard: () => <div data-testid="slot-adventure" /> }));
 vi.mock('@/components/education/HomeEducationCardConnected', () => ({ HomeEducationCardConnected: () => null }));
 vi.mock('next/dynamic', () => ({ default: () => () => null }));
 
@@ -58,10 +55,4 @@ describe('Home at phone width', () => {
     }
   });
 
-  it('Given a long translation, then the daily button wraps on a phone instead of pushing the card wider', () => {
-    render(<DailyBlock lang="en" t={t} streak={3} streakLoading={false} />);
-    const cta = screen.getByRole('link', { name: /homeFresh\.sections\.daily\.cta/ });
-    expect(classes(cta)).not.toContain('whitespace-nowrap');
-    expect(classes(cta)).toContain('max-w-full');
-  });
 });

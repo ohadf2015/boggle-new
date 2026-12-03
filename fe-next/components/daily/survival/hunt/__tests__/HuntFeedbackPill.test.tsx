@@ -8,11 +8,10 @@ describe('HuntFeedbackPill', () => {
     const { rerender } = render(<HuntFeedbackPill seq={1} type="valid-word" message="+3 life" word="CAT" calm={false} />);
     expect(screen.getByTestId('hunt-feedback-pill')).toHaveTextContent('CAT');
 
-    rerender(<HuntFeedbackPill seq={2} type="not-in-dictionary" message="Not a word -4" word="CAX" calm={false} />);
+    rerender(<HuntFeedbackPill seq={2} type="valid-word" message="+4 life" word="DOG" calm={false} />);
     const pills = screen.getAllByTestId('hunt-feedback-pill');
     expect(pills).toHaveLength(1);
-    expect(pills[0]).toHaveTextContent('CAX');
-    expect(pills[0]).toHaveAttribute('data-type', 'not-in-dictionary');
+    expect(pills[0]).toHaveTextContent('DOG');
   });
 
   it('Given no feedback, When rendered, Then the row stays empty', () => {
@@ -20,15 +19,14 @@ describe('HuntFeedbackPill', () => {
     expect(screen.queryByTestId('hunt-feedback-pill')).toBeNull();
   });
 
-  it('Given each outcome, When shown, Then valid, invalid, already-found and could-not-check each get their own colour', () => {
-    const toneOf = (type: 'valid-word' | 'not-in-dictionary' | 'duplicate' | 'unavailable') => {
+  it('Given a scored word and an unexplained rejection, Then each gets its own colour', () => {
+    const toneOf = (type: 'valid-word' | 'invalid-word') => {
       const { unmount } = render(<HuntFeedbackPill seq={1} type={type} message="m" word="W" calm />);
       const cls = screen.getByTestId('hunt-feedback-pill').className;
       unmount();
       return cls;
     };
-    const tones = new Set([toneOf('valid-word'), toneOf('not-in-dictionary'), toneOf('duplicate'), toneOf('unavailable')]);
-    expect(tones.size).toBe(4);
+    expect(toneOf('valid-word')).not.toBe(toneOf('invalid-word'));
   });
 
   it('Given the hidden word is found, Then no small pill shows: the clue row and board carry the solve', () => {
@@ -37,10 +35,24 @@ describe('HuntFeedbackPill', () => {
     expect(screen.queryByTestId('hunt-feedback-pill')).toBeNull();
   });
 
-  it('Given a rejected word, Then the pill is not a live region (the shared announcer reads it once); a scored word still is', () => {
-    const { rerender } = render(<HuntFeedbackPill seq={1} type="not-on-board" message="Not on the board" word="QZX" calm />);
-    expect(screen.getByTestId('hunt-feedback-pill')).not.toHaveAttribute('role');
-    rerender(<HuntFeedbackPill seq={2} type="valid-word" message="+3 life" word="CAT" calm />);
+  it.each(['not-in-dictionary', 'not-on-board', 'duplicate', 'unavailable', 'too-short', 'too-long'] as const)(
+    'Given a %s rejection the word stage already explains, Then the row stays empty so the reason shows once',
+    (type) => {
+      render(<HuntFeedbackPill seq={1} type={type} message="Not in our dictionary" word="EEA" calm />);
+      expect(screen.getByTestId('hunt-feedback-row')).toBeInTheDocument();
+      expect(screen.queryByTestId('hunt-feedback-pill')).toBeNull();
+    },
+  );
+
+  it('Given a late verdict for a word the stage has moved past, Then the pill still shows it, left to the shared announcer', () => {
+    render(<HuntFeedbackPill seq={1} type="not-in-dictionary" message="Not in our dictionary" word="SEA" late calm />);
+    const pill = screen.getByTestId('hunt-feedback-pill');
+    expect(pill).toHaveTextContent('SEA');
+    expect(pill).not.toHaveAttribute('role');
+  });
+
+  it('Given a scored word, Then the pill is a live region', () => {
+    render(<HuntFeedbackPill seq={2} type="valid-word" message="+3 life" word="CAT" calm />);
     expect(screen.getByTestId('hunt-feedback-pill')).toHaveAttribute('role', 'status');
   });
 

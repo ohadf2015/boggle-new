@@ -10,6 +10,7 @@
 import React from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 import CookieConsent from '../CookieConsent';
 
 vi.mock('@/contexts/LanguageContext', () => ({

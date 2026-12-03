@@ -15,7 +15,6 @@ const mockBridgeReturn = {
   eliminatedPlayers: [] as string[],
   attempts: [],
   accumulatedClues: new Map(),
-  knownLetters: new Set<string>(),
   currentHint: { hint: '_ _ _ _ _', level: 0, unlockCost: 0 },
   showFeedbackOverlay: false,
   latestAttemptFeedback: null,

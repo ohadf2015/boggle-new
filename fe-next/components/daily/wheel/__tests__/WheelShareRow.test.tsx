@@ -15,14 +15,16 @@ describe('WheelShareRow', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('Given a run, When copy is tapped, Then the share text has no emoji and links home', async () => {
+  it('Given a run and no share sheet, When share is tapped, Then the copied the share text has no emoji and links home', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true, writable: true });
     const onShareClick = vi.fn();
     render(<WheelShareRow {...base} onShareClick={onShareClick} />);
+    expect(screen.getByRole('button')).toBeInTheDocument();
     expect(screen.getByTestId('word-wheel-share')).toBeInTheDocument();
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'share.emojiCard.copy' }));
+      fireEvent.click(screen.getByText('share.emojiCard.share'));
     });
     expect(onShareClick).toHaveBeenCalledWith('copy');
     const text = writeText.mock.calls[0][0] as string;
@@ -30,12 +32,13 @@ describe('WheelShareRow', () => {
     expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
   });
 
-  it('Given the golden word was found, When copied, Then the text says so without revealing the word', async () => {
+  it('Given the golden word was found, When shared, Then the text says so without revealing the word', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true, writable: true });
     render(<WheelShareRow {...base} wordsFound={['ANT', 'RETAINS']} goldenWord="RETAINS" />);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'share.emojiCard.copy' }));
+      fireEvent.click(screen.getByText('share.emojiCard.share'));
     });
     const text = writeText.mock.calls[0][0] as string;
     expect(text).toContain('wordWheel.golden.share');

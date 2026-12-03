@@ -54,6 +54,7 @@ export function HuntWordStage({ phase, word, verdict, points, coins = null, mess
       data-size={size}
       data-calm={calm ? 'true' : 'false'}
       data-lucky={showVerdict && good && lucky ? 'true' : undefined}
+      data-combo={showVerdict && good && combo >= 2 ? (combo >= 5 ? '3' : combo >= 3 ? '2' : '1') : undefined}
       className={styles.stage}
       aria-live="polite"
     >
@@ -83,7 +84,7 @@ export function HuntWordStage({ phase, word, verdict, points, coins = null, mess
       </div>
       {showVerdict && !good && message && (
         <span className={styles.reward}>
-          <span className={styles.reason}>{message}</span>
+          <span data-testid="hunt-stage-reason" className={styles.reason}>{message}</span>
         </span>
       )}
       {showVerdict && good && points != null && (

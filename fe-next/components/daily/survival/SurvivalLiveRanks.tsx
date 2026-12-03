@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { useHuntLeaderboard, type HuntLeaderboardEntry } from './useHuntLeaderboard';
 import { AdaptiveMotion, AdaptiveAnimatePresence } from '@/components/motion/AdaptiveMotion';
 import { Trophy, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -9,17 +10,7 @@ import PlayerProfileTooltip from '@/components/ui/PlayerProfileTooltip';
 import { getRankDisplay } from '@/utils/rankingStyles';
 import type { Language } from '@/types';
 
-interface LeaderboardEntry {
-  rank: number;
-  displayName: string;
-  score: number;
-  solved: boolean;
-  playerId?: string;
-  guestFingerprint?: string;
-
-  avatar_image?: string | null;
-  custom_avatar?: import('@/shared/types/customAvatar').CustomAvatarConfig | null;
-}
+type LeaderboardEntry = HuntLeaderboardEntry;
 
 export interface SurvivalLiveRanksProps {
   puzzleDate: string;
@@ -28,8 +19,6 @@ export interface SurvivalLiveRanksProps {
   currentGuestFingerprint: string | null;
   t: (key: string) => string;
 }
-
-const POLL_INTERVAL = 30000; // 30 seconds
 
 /**
  * Left sidebar - live leaderboard during gameplay.
@@ -42,55 +31,7 @@ export const SurvivalLiveRanks: React.FC<SurvivalLiveRanksProps> = ({
   currentGuestFingerprint,
   t,
 }) => {
-  const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
-  const [totalPlayers, setTotalPlayers] = useState(0);
-  const [hasLoaded, setHasLoaded] = useState(false);
-
-  useEffect(() => {
-    let live = true;
-    const fetchLeaderboard = async () => {
-      try {
-        const fp = currentGuestFingerprint ? `&fp=${encodeURIComponent(currentGuestFingerprint)}` : '';
-        const url = `/api/daily-challenge/word-hunt/leaderboard/${puzzleDate}/${language}?limit=10${fp}`;
-        const response = await fetch(url);
-        if (!response.ok) return;
-
-        const data = await response.json();
-        // A response for a previous puzzle/language must not overwrite the current board.
-        if (!live) return;
-        // API returns snake_case from Supabase view — map to camelCase
-        const mapped: LeaderboardEntry[] = (data.data || []).map((row: Record<string, unknown>, idx: number) => ({
-          rank: (row.rank_position as number) ?? idx + 1,
-          displayName: (row.display_name as string) || 'Anonymous',
-          score: (row.efficiency_score as number) ?? 0,
-          solved: (row.solved as boolean) ?? false,
-          playerId: row.player_id as string | undefined,
-          guestFingerprint: row.guest_fingerprint as string | undefined,
-
-          avatar_image: row.avatar_image as string | null,
-          custom_avatar: (row.custom_avatar as import('@/shared/types/customAvatar').CustomAvatarConfig | null) ?? null,
-        }));
-        setEntries(mapped);
-        setTotalPlayers(data.totalPlayers || data.totalParticipants || 0);
-      } catch {
-        // Silently fail - leaderboard is non-critical during gameplay
-      } finally {
-        if (live) setHasLoaded(true);
-      }
-    };
-    const fetchIfVisible = () => {
-      if (!document.hidden) void fetchLeaderboard();
-    };
-
-    void fetchLeaderboard();
-    const interval = setInterval(fetchIfVisible, POLL_INTERVAL);
-    document.addEventListener('visibilitychange', fetchIfVisible);
-    return () => {
-      live = false;
-      clearInterval(interval);
-      document.removeEventListener('visibilitychange', fetchIfVisible);
-    };
-  }, [puzzleDate, language, currentGuestFingerprint]);
+  const { entries, totalPlayers, hasLoaded } = useHuntLeaderboard(puzzleDate, String(language), currentGuestFingerprint);
 
   const isCurrentPlayer = (entry: LeaderboardEntry) => {
     if (currentPlayerId && entry.playerId === currentPlayerId) return true;
