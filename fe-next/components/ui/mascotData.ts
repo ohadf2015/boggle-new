@@ -13,7 +13,7 @@ export type MascotVariant =
   | 'gaming'      // play.webp (dark)
   | 'thinking'    // question.webp (dark)
   | 'oops'        // oops.webp (dark)
-  | 'celebration' // celebration.webp (dark)
+  | 'celebration' // event/party.webp (nobg)
   | 'dj'          // dj.webp (dark)
   | 'trophy'      // trophy.webp (dark)
   | 'panic'       // panic.webp (dark)
@@ -73,7 +73,7 @@ export const MASCOT_IMAGES: Record<MascotVariant, string> = {
   gaming: '/mascot/play.webp',
   thinking: '/mascot/question.webp',
   oops: '/mascot/oops.webp',
-  celebration: '/mascot/celebration.webp',
+  celebration: '/mascot/event/party.webp',
   dj: '/mascot/dj.webp',
   trophy: '/mascot/trophy.webp',
   panic: '/mascot/panic.webp',
@@ -125,7 +125,7 @@ export const MASCOT_BG_TYPE: Record<MascotVariant, MascotBgType> = {
   gaming: 'dark',
   thinking: 'dark',
   oops: 'dark',
-  celebration: 'dark',
+  celebration: 'nobg',
   dj: 'dark',
   trophy: 'dark',
   panic: 'dark',

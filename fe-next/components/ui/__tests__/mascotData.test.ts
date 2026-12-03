@@ -21,7 +21,8 @@ describe('mascotData — server-safe pure module', () => {
   });
 
   it('resolves bg type from a raw src path', () => {
-    expect(getMascotBgTypeForSrc('/mascot/celebration.webp')).toBe('dark');
+    expect(getMascotBgTypeForSrc('/mascot/trophy.webp')).toBe('dark');
+    expect(getMascotBgTypeForSrc('/mascot/event/party.webp')).toBe('nobg');
     expect(getMascotBgTypeForSrc('/mascot/onfire-nobg.webp')).toBe('nobg');
     expect(getMascotBgTypeForSrc('/mascot/something-nobg.webp')).toBe('nobg');
     expect(getMascotBgTypeForSrc('/mascot/unknown.webp')).toBe('dark');

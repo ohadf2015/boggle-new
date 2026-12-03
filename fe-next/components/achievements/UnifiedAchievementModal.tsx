@@ -210,7 +210,7 @@ export function UnifiedAchievementModal(props: UnifiedAchievementModalProps) {
         {/* Celebration mascot */}
         <div className="flex justify-center mb-2 animate-in zoom-in-50 duration-300">
           <SilentVideo
-            src="/mascot/celebration.webp"
+            src="/mascot/event/party.webp"
             width={64}
             height={64}
             className="drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]"

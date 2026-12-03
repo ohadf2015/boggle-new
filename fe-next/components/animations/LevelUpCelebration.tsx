@@ -223,16 +223,12 @@ export function LevelUpCelebration({
                 {rolled && lively && <span aria-hidden className={styles.shock} />}
               </m.div>
 
-              {/* The mascot cheers from the coin's corner: inside the coin's box, clear of the text below */}
+              {/* The mascot cheers beside the coin: inside the coin's box, clear of the text below */}
               <div className="pointer-events-none absolute -bottom-4 -end-[7.25rem]">
                 <CelebrationMascotWithEntrance
                   variant="celebration"
                   size="xs"
                   delay={0.9}
-                  clipShape="circle"
-                  clipBorder="lime"
-                  clipBg="bg-neo-navy"
-                 
                 />
               </div>
             </m.div>

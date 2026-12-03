@@ -331,7 +331,7 @@ const TvActivityPanel = memo<TvActivityPanelProps>(({
             aria-hidden="true"
           >
             <Image
-              src="/mascot/celebration.webp"
+              src="/mascot/event/party.webp"
               alt=""
               width={100}
               height={100}

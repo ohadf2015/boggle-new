@@ -22,7 +22,7 @@ describe('Mascot — cosy background hook', () => {
   });
 
   it('tags an opaque dark-bg variant as dark so cosy CSS can frame it', () => {
-    const { container } = render(<Mascot variant="celebration" />);
+    const { container } = render(<Mascot variant="trophy" />);
     expect(container.querySelector('[data-mascot-bg="dark"]')).not.toBeNull();
   });
 
@@ -39,7 +39,7 @@ describe('Mascot — cosy background hook', () => {
 
 describe('getMascotBgTypeForSrc — path-based bg resolution for raw-src renderers', () => {
   it('resolves a known opaque variant path to its mapped bg type', () => {
-    expect(getMascotBgTypeForSrc('/mascot/celebration.webp')).toBe('dark');
+    expect(getMascotBgTypeForSrc('/mascot/trophy.webp')).toBe('dark');
     expect(getMascotBgTypeForSrc('/mascot/explorer.webp')).toBe('dark');
   });
 
@@ -63,9 +63,14 @@ describe('getMascotBgTypeForSrc — path-based bg resolution for raw-src rendere
  * attribute covers them without a live screen.
  */
 describe('Cosy hook on path-based renderers', () => {
-  it('CelebrationMascot tags its opaque trophy/celebration art as dark', () => {
-    const { container } = render(<CelebrationMascot variant="celebration" />);
+  it('CelebrationMascot tags its opaque trophy art as dark', () => {
+    const { container } = render(<CelebrationMascot variant="trophy" />);
     expect(container.querySelector('[data-mascot-bg="dark"]')).not.toBeNull();
+  });
+
+  it('CelebrationMascot uses the newer transparent party art for celebrations', () => {
+    const { container } = render(<CelebrationMascot variant="celebration" />);
+    expect(container.querySelector('[data-mascot-bg="nobg"]')).not.toBeNull();
   });
 
   it('EnhancedEmptyState tags an opaque mascot variant as dark', () => {

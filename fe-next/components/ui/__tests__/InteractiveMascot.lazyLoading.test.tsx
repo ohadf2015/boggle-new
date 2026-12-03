@@ -107,7 +107,7 @@ describe('InteractiveMascot - Lazy Loading', () => {
       '/mascot/play.webp',
       '/mascot/question.webp',
       '/mascot/oops.webp',
-      '/mascot/celebration.webp',
+      '/mascot/event/party.webp',
       '/mascot/dj.webp',
       '/mascot/trophy.webp',
     ];
@@ -172,7 +172,7 @@ describe('InteractiveMascot - Lazy Loading', () => {
     // happy → hover: gaming, click: celebration
     expect(mockImageConstructorCalls.length).toBe(2);
     expect(mockImageConstructorCalls.includes('/mascot/play.webp')).toBe(true); // gaming (hover)
-    expect(mockImageConstructorCalls.includes('/mascot/celebration.webp')).toBe(true); // celebration (click)
+    expect(mockImageConstructorCalls.includes('/mascot/event/party.webp')).toBe(true); // celebration (click)
 
     // AND: Other unused variants should NOT be preloaded
     expect(mockImageConstructorCalls.includes('/mascot/winner.webp')).toBe(false); // happy (already shown)

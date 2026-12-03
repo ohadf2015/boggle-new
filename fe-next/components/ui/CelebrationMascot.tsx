@@ -51,7 +51,7 @@ const SIZE_PIXELS: Record<MascotSize, number> = {
 
 const VARIANT_PATHS: Record<CelebrationVariant, string> = {
   trophy: '/mascot/trophy.webp',
-  celebration: '/mascot/celebration.webp',
+  celebration: '/mascot/event/party.webp',
 };
 
 interface CelebrationMascotProps {
@@ -102,7 +102,7 @@ export const CelebrationMascot = memo(function CelebrationMascot({
   const imageSrc = VARIANT_PATHS[variant];
   const altText = alt || `Lexi mascot - ${variant}`;
 
-  // Both celebration variants use dark-bg GIFs — auto-resolve styling
+  // celebration is the transparent party sticker, trophy a dark-bg GIF — auto-resolve styling
   const resolvedShape = clipShape ?? 'none';
   const resolvedBorder = clipBorder ?? 'none';
   const resolvedBg = clipBg ?? '';

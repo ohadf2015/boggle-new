@@ -103,7 +103,7 @@ const LevelUpCelebration = memo<LevelUpCelebrationProps>(
             {/* Celebration mascot */}
             <div className="mb-4">
               <SilentVideo
-                src="/mascot/celebration.webp"
+                src="/mascot/event/party.webp"
                 width={96}
                 height={96}
                 className="mx-auto drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]"

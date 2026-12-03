@@ -52,7 +52,7 @@ const en: LocaleStrings = {
     { mode: 'Blast', tag: 'JUICE', desc: 'Fast-paced cascading combos. Tiles fall, chains explode. The arcade-y one.', href: 'singleplayer', mascot: '/mascot/bomber.webp', accent: 'pink' },
     { mode: 'Brain Drills', tag: 'TRAIN', desc: 'Quick vocabulary workouts: anagrams, definitions, spelling sprints. 60-second sets.', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
     { mode: 'Vocabulary Duels', tag: 'EDU', desc: '1v1 student-vs-student vocabulary battles. Teacher dashboard + custom word lists.', href: 'education', mascot: '/mascot/encouraging.webp', accent: 'lime' },
-    { mode: 'Party Games', tag: 'PARTY', desc: 'TV + phone hybrid. Wheel Rush, Connections, Codenames-style group games.', href: 'multiplayer', mascot: '/mascot/celebration.webp', accent: 'cyan' },
+    { mode: 'Party Games', tag: 'PARTY', desc: 'TV + phone hybrid. Wheel Rush, Connections, Codenames-style group games.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
     { tag: 'PARTIES', title: 'Best for parties & groups', desc: '20+ players in one room. Share a QR, everyone plays at once. No app, no setup.', cta: 'Start a party room', href: 'multiplayer', color: 'pink' },
@@ -81,7 +81,7 @@ const he: LocaleStrings = {
     { mode: 'בלאסט', tag: 'ארקייד', desc: 'קומבואים מפלים מהירים. אריחים נופלים, שרשראות מתפוצצות. המצב הארקייד.', href: 'singleplayer', mascot: '/mascot/bomber.webp', accent: 'pink' },
     { mode: 'תרגילי מוח', tag: 'אימון', desc: 'אימוני אוצר מילים מהירים: אנאגרמות, הגדרות, ספרינטים של איות. סטים של 60 שניות.', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
     { mode: 'דו-קרבות אוצר מילים', tag: 'חינוך', desc: 'קרבות 1 על 1 בין תלמידים. לוח בקרה למורה + רשימות מילים מותאמות.', href: 'education', mascot: '/mascot/encouraging.webp', accent: 'lime' },
-    { mode: 'משחקי מסיבה', tag: 'מסיבה', desc: 'היברידי טלוויזיה+טלפון. וויל ראש, קונקשנס, משחקי קבוצה בסגנון קודנמס.', href: 'multiplayer', mascot: '/mascot/celebration.webp', accent: 'cyan' },
+    { mode: 'משחקי מסיבה', tag: 'מסיבה', desc: 'היברידי טלוויזיה+טלפון. וויל ראש, קונקשנס, משחקי קבוצה בסגנון קודנמס.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
     { tag: 'מסיבות', title: 'הכי מתאים למסיבות וקבוצות', desc: '20+ שחקנים בחדר אחד. שתפו QR, כולם משחקים יחד. בלי אפליקציה, בלי הגדרות.', cta: 'פתחו חדר מסיבה', href: 'multiplayer', color: 'pink' },
@@ -110,7 +110,7 @@ const sv: LocaleStrings = {
     { mode: 'Blast', tag: 'ARKAD', desc: 'Snabba kaskadkombos. Brickor faller, kedjor exploderar. Den arkadiga.', href: 'singleplayer', mascot: '/mascot/bomber.webp', accent: 'pink' },
     { mode: 'Hjärnträning', tag: 'TRÄNA', desc: 'Snabba ordförrådsövningar: anagram, definitioner, stavningssprint. 60-sekunders set.', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
     { mode: 'Ordduell', tag: 'SKOLA', desc: '1v1 elev-mot-elev ordförrådsstrider. Lärarpanel + anpassade ordlistor.', href: 'education', mascot: '/mascot/encouraging.webp', accent: 'lime' },
-    { mode: 'Festspel', tag: 'FEST', desc: 'TV + telefonhybrid. Wheel Rush, Connections, Codenames-stilade gruppspel.', href: 'multiplayer', mascot: '/mascot/celebration.webp', accent: 'cyan' },
+    { mode: 'Festspel', tag: 'FEST', desc: 'TV + telefonhybrid. Wheel Rush, Connections, Codenames-stilade gruppspel.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
     { tag: 'FESTER', title: 'Bäst för fester & grupper', desc: '20+ spelare i ett rum. Dela en QR, alla spelar samtidigt. Ingen app, ingen installation.', cta: 'Starta ett festrum', href: 'multiplayer', color: 'pink' },
@@ -139,7 +139,7 @@ const ja: LocaleStrings = {
     { mode: 'ブラスト', tag: 'アーケード', desc: '高速カスケードコンボ。タイルが落ち、連鎖が爆発。アーケード風モード。', href: 'singleplayer', mascot: '/mascot/bomber.webp', accent: 'pink' },
     { mode: 'ブレインドリル', tag: 'トレーニング', desc: '素早い語彙ワークアウト:アナグラム、定義、スペリングスプリント。60秒セット。', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
     { mode: '語彙デュエル', tag: '教育', desc: '生徒対生徒の1v1語彙バトル。教師ダッシュボード + カスタム単語リスト。', href: 'education', mascot: '/mascot/encouraging.webp', accent: 'lime' },
-    { mode: 'パーティーゲーム', tag: 'パーティー', desc: 'TV + 電話ハイブリッド。Wheel Rush、Connections、Codenamesスタイルのグループゲーム。', href: 'multiplayer', mascot: '/mascot/celebration.webp', accent: 'cyan' },
+    { mode: 'パーティーゲーム', tag: 'パーティー', desc: 'TV + 電話ハイブリッド。Wheel Rush、Connections、Codenamesスタイルのグループゲーム。', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
     { tag: 'パーティー', title: 'パーティーやグループに最適', desc: '1部屋に20+人。QRを共有、全員同時プレイ。アプリ不要、セットアップ不要。', cta: 'パーティールーム開始', href: 'multiplayer', color: 'pink' },
@@ -168,7 +168,7 @@ const es: LocaleStrings = {
     { mode: 'Blast', tag: 'ARCADE', desc: 'Combos en cascada rápidos. Las fichas caen, las cadenas explotan. El modo arcade.', href: 'singleplayer', mascot: '/mascot/bomber.webp', accent: 'pink' },
     { mode: 'Ejercicios Mentales', tag: 'ENTRENA', desc: 'Entrenamientos de vocabulario rápidos: anagramas, definiciones, sprints de ortografía. Sets de 60 seg.', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
     { mode: 'Duelos de Vocabulario', tag: 'EDU', desc: 'Batallas de vocabulario 1v1 entre estudiantes. Panel del profesor + listas personalizadas.', href: 'education', mascot: '/mascot/encouraging.webp', accent: 'lime' },
-    { mode: 'Juegos de Fiesta', tag: 'FIESTA', desc: 'Híbrido TV + teléfono. Wheel Rush, Connections, juegos grupales estilo Codenames.', href: 'multiplayer', mascot: '/mascot/celebration.webp', accent: 'cyan' },
+    { mode: 'Juegos de Fiesta', tag: 'FIESTA', desc: 'Híbrido TV + teléfono. Wheel Rush, Connections, juegos grupales estilo Codenames.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
     { tag: 'FIESTAS', title: 'Mejor para fiestas y grupos', desc: '20+ jugadores en una sala. Comparte un QR, todos juegan a la vez. Sin app, sin configuración.', cta: 'Iniciar sala de fiesta', href: 'multiplayer', color: 'pink' },
