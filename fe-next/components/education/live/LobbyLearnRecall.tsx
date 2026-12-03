@@ -82,7 +82,9 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
   const roundItems = roundOf(items, round);
   const roundBuild = roundOf(buildable, round);
   const count = building ? roundBuild.length : roundItems.length;
-  if (count < 1) return <LobbyWordStudy cards={cards} studied={studied} onDone={onDone} quiet={quiet} t={t} />;
+  const roundKeys = new Set((building ? roundBuild : roundItems).map((c) => c.word.trim().toLowerCase()));
+  const meet = cards.length <= LOBBY_ROUND_WORDS ? cards : cards.filter((c) => roundKeys.has(c.word.trim().toLowerCase()));
+  if (count < 1) return <LobbyWordStudy cards={cards.slice(0, LOBBY_ROUND_WORDS)} studied={studied} onDone={onDone} quiet={quiet} t={t} />;
 
   const finish = (summary: RecallSummary) => {
     setRun({ summary, newBest: best > 0 && summary.score > best });
@@ -114,11 +116,11 @@ export function LobbyLearnRecall({ cards, studied, onDone, quiet = false, userna
           <div className="flex items-baseline justify-between gap-2">
             <p className="font-neo-body text-base text-neo-cream/80 edu-sky:text-edu-ink/80">{t(building ? 'eduStudent.recall.buildIntro' : 'eduStudent.recall.intro')}</p>
             <span data-testid="recall-peeked" className="shrink-0 font-neo-display text-sm font-bold tabular-nums text-neo-cream/75 edu-sky:text-edu-ink/75">
-              {t('eduStudent.recall.peeked', { count: peeked.size, total: cards.length })}
+              {t('eduStudent.recall.peeked', { count: peeked.size, total: meet.length })}
             </span>
           </div>
           <ul data-testid="recall-meet" className="flex max-h-[40cqh] min-h-24 flex-wrap content-start gap-2 overflow-y-auto">
-            {cards.map((card, i) => {
+            {meet.map((card, i) => {
               const isOpen = open === card.word;
               const seen = peeked.has(card.word);
               return (

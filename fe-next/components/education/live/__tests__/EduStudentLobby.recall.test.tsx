@@ -277,6 +277,8 @@ describe('EduStudentLobby learn then recall', () => {
     act(() => useStudyDeck.getState().setDeck('ROOM1', longDeck));
     render(<EduStudentLobby {...base} />);
     expect(screen.getByTestId('study-ready-locked')).toHaveTextContent('"count":6');
+    expect(within(screen.getByTestId('recall-meet')).getAllByRole('button')).toHaveLength(6);
+    expect(screen.getByTestId('recall-peeked')).toHaveTextContent('"total":6');
     fireEvent.click(screen.getByTestId('recall-start'));
     expect(screen.getByTestId('recall-progress')).toHaveTextContent('"mastered":0,"total":6');
   });
