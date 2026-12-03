@@ -1,4 +1,5 @@
 import { nextSky } from '@/lib/wordTowerV2/biomes';
+import { landmarkSrc } from '@/lib/wordTowerV2/landmarks';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -17,6 +18,9 @@ export function NextSkyMeter({ t, floors }: { t: T; floors: number }) {
         <span className="block h-full bg-neo-lime" style={{ width: `${Math.round(sky.progress * 100)}%` }} />
       </span>
       <span aria-hidden className="flex items-center gap-1 pb-0.5 tabular-nums">
+        {/* A dark shape of what waits up there: the reason to find out. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={landmarkSrc(sky.id)} alt="" data-wt2-teaser className="h-6 w-6 object-contain brightness-0 invert opacity-80" />
         <span className="max-w-32 truncate">{name}</span>
         <span className="text-neo-lime">{sky.left}↑</span>
       </span>

@@ -3,6 +3,7 @@ import { type CritterKind, FOOD_KINDS, type PropKind, type Sky, type SkyFx, lerp
 import type { SkyProp } from '@/lib/wordTowerV2/scenery';
 import { buildCritter, isCritter } from './skyCritters';
 import { WeatherView } from './skyWeather';
+import { LandmarkLayer } from './landmarkArt';
 
 /**
  * The v2 sky, drawn by Pixi on the tower's own camera.
@@ -302,12 +303,13 @@ export class SkyLayer {
   private readonly weatherFrom = new WeatherView();
   private readonly weatherTo = new WeatherView();
   private readonly propLayer = new Container();
+  private readonly landmarks = new LandmarkLayer();
   private readonly views: PropView[];
   private bandKey = '';
   private starKey = '';
 
   constructor(props: SkyProp[]) {
-    this.container.addChild(this.bands, this.stars, this.fxFrom.g, this.fxTo.g, this.weatherFrom.container, this.weatherTo.container, this.propLayer);
+    this.container.addChild(this.bands, this.stars, this.fxFrom.g, this.fxTo.g, this.weatherFrom.container, this.weatherTo.container, this.landmarks.container, this.propLayer);
     this.views = props.map((prop) => ({ prop, g: null }));
   }
 
@@ -384,6 +386,7 @@ export class SkyLayer {
     this.weatherTo.update(sky.to.weather, w, h, f.ts, lift, sky.t, f.reducedMotion);
 
     const floorScreen = f.floorPx * f.scale;
+    this.landmarks.update(w, h, (floor) => h - (h - f.groundY) * PROP_PARALLAX - floor * floorScreen * PROP_PARALLAX, f.ts, f.reducedMotion);
     for (const v of this.views) {
       const { prop } = v;
       const y = h - (h - f.groundY) * PROP_PARALLAX - prop.floor * floorScreen * PROP_PARALLAX;

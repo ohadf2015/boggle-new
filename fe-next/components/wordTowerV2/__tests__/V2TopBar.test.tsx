@@ -167,5 +167,6 @@ describe('V2TopBar', () => {
     const sky = container.querySelector('[data-wt2-next-sky]');
     expect(sky?.textContent).toContain('wordTowerV2.biome.clouds');
     expect(sky?.textContent).toContain('3');
+    expect(sky?.querySelector('[data-wt2-teaser]')?.getAttribute('src')).toBe('/images/tower-landmarks/clouds.webp');
   });
 });
