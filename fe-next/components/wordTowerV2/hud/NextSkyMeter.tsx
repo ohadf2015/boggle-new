@@ -17,7 +17,7 @@ export function NextSkyMeter({ t, floors }: { t: T; floors: number }) {
         <span className="block h-full bg-neo-lime" style={{ width: `${Math.round(sky.progress * 100)}%` }} />
       </span>
       <span aria-hidden className="flex items-center gap-1 pb-0.5 tabular-nums">
-        <span className="max-w-24 truncate">{name}</span>
+        <span className="max-w-32 truncate">{name}</span>
         <span className="text-neo-lime">{sky.left}↑</span>
       </span>
     </div>
