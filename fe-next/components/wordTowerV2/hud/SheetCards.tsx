@@ -134,7 +134,7 @@ export function RivalsCard({ t, balls, target = null, raider = null, onOpen }: R
         aria-hidden
         className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-neo border-[3px] border-neo-cream bg-neo-navy text-2xl shadow-hard-sm"
       >
-        ⚒️
+        <Hammer className="h-6 w-6" />
         {balls > 0 ? (
           <span className="absolute -end-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-black bg-neo-yellow px-1 font-neo-display text-xs font-black tabular-nums text-neo-navy">
             {balls}

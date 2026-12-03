@@ -4,7 +4,9 @@ import { Hammer, Home, Medal, Send, Target, X } from 'lucide-react';
 import { Coins } from '@/components/ui/CoinsIcon';
 import { useRegisterHeaderAudioControl } from '@/contexts/NavigationContext';
 import { DailyResultsHero } from '@/components/daily/results/DailyResultsHero';
-import { DailyResultsFrame } from '@/components/daily/results/DailyResultsFrame';
+import { DailyScoreboard } from '@/components/daily/results/DailyScoreboard';
+import { DailyRivalsBlock } from '@/components/daily/results/DailyRivalsBlock';
+import { DailyResultsHook } from '@/components/daily/results/DailyResultsHook';
 import { DailyGuestNameSlot } from '@/components/daily/results/DailyGuestNameSlot';
 import type { GuestNameT } from '@/components/daily/results/useGuestNameSave';
 import { DailyRevealProvider, useDailyReveal } from '@/components/daily/results/reveal/DailyRevealContext';
@@ -38,9 +40,6 @@ function GoalMeter({ t, daily, coins, floors }: { t: Props['t']; daily: Props['d
           {hit ? t('wordTowerV2.dailyTower.goalHit') : t('wordTowerV2.dailyTower.goal')}
         </span>
         <span className="tabular-nums text-neo-white">{`${Math.min(daily.growthM, daily.targetM)}/${daily.targetM}${unit}`}</span>
-        <span className="ms-auto flex items-center gap-2 tabular-nums">
-          {daily.rank ? <span className="rounded-full border-2 border-neo-black bg-neo-purple px-1.5 text-neo-white">{`#${daily.rank}`}</span> : null}
-        </span>
       </div>
       <div className="h-2.5 overflow-hidden rounded-sm border-2 border-neo-cream bg-neo-navy" role="progressbar" aria-valuemin={0} aria-valuemax={daily.targetM} aria-valuenow={Math.min(daily.growthM, daily.targetM)}>
         <m.div
@@ -110,44 +109,106 @@ export function DailyTowerResults(p: Props) {
       </div>
     ) : null;
 
-  const hasAside = !!(p.nextSlot || p.boardSlot || p.rivals || p.extra || (p.onSmash && p.smashLabel));
-  const asideNode = hasAside ? (
+  const hero = (
+    <DailyResultsHero
+      mode="word-tower"
+      outcome={p.isBest || hit ? 'win' : 'done'}
+      headline={headline}
+      eyebrow={p.dateLabel}
+      score={daily.growthM}
+      scoreLabel={t('wordTowerV2.dailyTower.grewToday')}
+      celebrate={p.celebrate}
+      rank={{ position: daily.rank }}
+      meter={<GoalMeter t={t} daily={daily} coins={coinsLine} floors={floors} />}
+      stats={[
+        { value: floors, label: t('wordTowerV2.dailyResults.floors') },
+        { value: `${p.peakM.toFixed(1)}${t('wordTowerV2.unitM')}`, label: t('wordTowerV2.dailyResults.height') },
+        { value: p.bestWord ? p.bestWord.toUpperCase() : '—', label: t('wordTowerV2.dailyResults.bestWord') },
+      ]}
+    >
+      {p.recapSrc || p.onShare ? (
+        <div className="flex items-center gap-3">
+          {p.recapSrc ? (
+            // Runtime-generated recap PNG: next/image cannot optimize it.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={p.recapSrc}
+              alt={t('wordTowerV2.recapAlt', { floors, m: p.peakM.toFixed(1) })}
+              className="w-20 shrink-0 rounded-md border-2 border-neo-black"
+              width={1200}
+              height={630}
+            />
+          ) : null}
+          {p.onShare ? (
+            <m.button
+              type="button"
+              whileTap={{ scale: 0.92, rotate: -2 }}
+              onClick={p.onShare}
+              aria-label={t('wordTowerV2.wreck.share')}
+              className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-neo border-3 border-neo-black bg-neo-cyan px-3 font-neo-display text-sm font-black uppercase text-neo-navy shadow-hard-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+            >
+              <Send className="h-4 w-4 shrink-0" aria-hidden />
+              <span className="truncate">{t('wordTowerV2.wreck.share')}</span>
+            </m.button>
+          ) : null}
+        </div>
+      ) : null}
+    </DailyResultsHero>
+  );
+
+  const hook = (
+    <DailyResultsHook mode="word-tower" score={daily.growthM}>
+      <DailyChestRow t={t} payoutStatus={p.payoutStatus} reducedMotion={reducedMotion} />
+      {p.badges.length > 0 ? (
+        <ul className="flex flex-wrap justify-center gap-1.5" aria-label={t('wordTowerV2.results.badges')}>
+          {p.badges.map((id) => (
+            <li key={id} className="flex items-center gap-1 rounded-neo border-neo border-neo-black bg-neo-purple px-2 py-0.5 font-neo-display text-xs font-bold text-neo-white shadow-hard-sm">
+              <Medal className="h-3.5 w-3.5" aria-hidden />
+              {t(`wordTowerV2.ach.${id}.name`)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </DailyResultsHook>
+  );
+
+  const board = p.boardSlot ? (
     <>
-            {p.nextSlot}
-            {p.boardSlot ? (
-              <>
-                <DailyGuestNameSlot t={guestT} rank={daily.rank} onRenamed={() => setRenames((n) => n + 1)} />
-                {/* Remount refetches the board so the new name shows. */}
-                <Fragment key={renames}>{p.boardSlot}</Fragment>
-              </>
-            ) : null}
-            {p.rivals ? (
-              <RivalBoard
-                t={t}
-                estate={p.rivals.estate}
-                myTower={p.rivals.myTower}
-                myHeightM={p.peakM}
-                dailyLanguage={p.rivals.dailyLanguage}
-                onPick={(rival, revenge) => setTarget({ rival, revenge })}
-              />
-            ) : null}
-            {p.extra || (p.onSmash && p.smashLabel) ? (
-              <div className="flex gap-2">
-                {p.extra ? <div className="min-w-0 flex-1">{p.extra}</div> : null}
-                {p.onSmash && p.smashLabel ? (
-                  <button
-                    type="button"
-                    onClick={p.onSmash}
-                    className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-neo border-neo-thick border-neo-black bg-neo-lime px-4 py-2.5 font-neo-display text-base font-black uppercase text-neo-navy shadow-hard active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-pressed"
-                  >
-                    <Hammer className="h-5 w-5 shrink-0" aria-hidden />
-                    <span className="truncate">{p.smashLabel}</span>
-                  </button>
-                ) : null}
-              </div>
-            ) : null}
+      <DailyGuestNameSlot t={guestT} rank={daily.rank} onRenamed={() => setRenames((n) => n + 1)} />
+      {/* Remount refetches the board so the new name shows. */}
+      <Fragment key={renames}>{p.boardSlot}</Fragment>
     </>
-  ) : undefined;
+  ) : null;
+
+  const rivalsAndEstate = p.rivals || p.extra || (p.onSmash && p.smashLabel) ? (
+    <div className="flex flex-col gap-3">
+      {p.rivals ? (
+        <RivalBoard
+          t={t}
+          estate={p.rivals.estate}
+          myTower={p.rivals.myTower}
+          myHeightM={p.peakM}
+          dailyLanguage={p.rivals.dailyLanguage}
+          onPick={(rival, revenge) => setTarget({ rival, revenge })}
+        />
+      ) : null}
+      {p.extra || (p.onSmash && p.smashLabel) ? (
+        <div className="flex gap-2">
+          {p.extra ? <div className="min-w-0 flex-1">{p.extra}</div> : null}
+          {p.onSmash && p.smashLabel ? (
+            <button
+              type="button"
+              onClick={p.onSmash}
+              className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-neo border-neo-thick border-neo-black bg-neo-lime px-4 py-2.5 font-neo-display text-base font-black uppercase text-neo-navy shadow-hard active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-pressed"
+            >
+              <Hammer className="h-5 w-5 shrink-0" aria-hidden />
+              <span className="truncate">{p.smashLabel}</span>
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  ) : null;
 
   return (
     <DailyRevealProvider celebrate={!!p.celebrate}>
@@ -158,86 +219,38 @@ export function DailyTowerResults(p: Props) {
         role="dialog"
         aria-modal="true"
       >
-        <div className="relative h-14 shrink-0 pt-[env(safe-area-inset-top)]">
+        <div className="relative h-12 shrink-0 pt-[env(safe-area-inset-top)]">
           <ResultsMute />
           <button
             type="button"
             onClick={onClose}
             aria-label={t('wordTowerV2.results.close')}
-            className="absolute end-3 top-[max(0.75rem,env(safe-area-inset-top))] flex h-8 w-8 items-center justify-center rounded-neo border-neo border-neo-black bg-neo-cream text-neo-navy shadow-hard-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+            className="absolute end-3 top-[max(0.5rem,env(safe-area-inset-top))] flex h-8 w-8 items-center justify-center rounded-neo border-neo border-neo-black bg-neo-cream text-neo-navy shadow-hard-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
         </div>
         <div data-wt2-results-scroll className="min-h-0 flex-1 overflow-y-auto pb-4">
-          <DailyResultsFrame testId="wt2-daily-results-frame" maxWidth="lg:max-w-4xl" aside={asideNode}>
-            <DailyResultsHero
-              mode="word-tower"
-              outcome={p.isBest || hit ? 'win' : 'done'}
-              headline={headline}
-              eyebrow={p.dateLabel}
-              score={daily.growthM}
-              scoreLabel={t('wordTowerV2.dailyTower.grewToday')}
-              celebrate={p.celebrate}
-              meter={<GoalMeter t={t} daily={daily} coins={coinsLine} floors={floors} />}
-              stats={[
-                { value: floors, label: t('wordTowerV2.dailyResults.floors') },
-                { value: `${p.peakM.toFixed(1)}${t('wordTowerV2.unitM')}`, label: t('wordTowerV2.dailyResults.height') },
-                { value: p.bestWord ? p.bestWord.toUpperCase() : '—', label: t('wordTowerV2.dailyResults.bestWord') },
-              ]}
-            >
-              {p.recapSrc || p.onShare ? (
-                <div className="flex items-center gap-3">
-                  {p.recapSrc ? (
-                    // Runtime-generated recap PNG: next/image cannot optimize it.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={p.recapSrc}
-                      alt={t('wordTowerV2.recapAlt', { floors, m: p.peakM.toFixed(1) })}
-                      className="w-28 shrink-0 rounded-md border-2 border-neo-black"
-                      width={1200}
-                      height={630}
-                    />
-                  ) : null}
-                  {p.onShare ? (
-                    <m.button
-                      type="button"
-                      whileTap={{ scale: 0.92, rotate: -2 }}
-                      onClick={p.onShare}
-                      aria-label={t('wordTowerV2.wreck.share')}
-                      className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-neo border-neo-thick border-neo-black bg-neo-cyan px-3 py-2.5 font-neo-display text-base font-black uppercase text-neo-navy shadow-hard active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-pressed"
-                    >
-                      <Send className="h-5 w-5 shrink-0" aria-hidden />
-                      <span className="truncate">{t('wordTowerV2.wreck.share')}</span>
-                    </m.button>
-                  ) : null}
-                </div>
-              ) : null}
-            </DailyResultsHero>
-
-            {p.badges.length > 0 ? (
-              <ul className="flex flex-wrap justify-center gap-1.5" aria-label={t('wordTowerV2.results.badges')}>
-                {p.badges.map((id) => (
-                  <li key={id} className="flex items-center gap-1 rounded-neo border-neo border-neo-black bg-neo-purple px-2 py-0.5 font-neo-display text-xs font-bold text-neo-white shadow-hard-sm">
-                    <Medal className="h-3.5 w-3.5" aria-hidden />
-                    {t(`wordTowerV2.ach.${id}.name`)}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-
-            <DailyChestRow t={t} payoutStatus={p.payoutStatus} reducedMotion={reducedMotion} />
-            <ResultsBannerSlot placement="word-tower-complete" className="mt-3" />
-          </DailyResultsFrame>
+          <DailyScoreboard
+            testId="wt2-daily-results-frame"
+            maxWidth="lg:max-w-4xl"
+            hero={hero}
+            rivals={<DailyRivalsBlock justFinished="word-tower" />}
+            primary={p.nextSlot}
+            hook={hook}
+            board={board}
+            folds={[{ id: 'rivals', title: t('wordTowerV2.rivals.title'), body: rivalsAndEstate }]}
+            footer={<ResultsBannerSlot placement="word-tower-complete" className="mt-3" />}
+          />
         </div>
 
-        <div data-wt2-results-actions className="shrink-0 border-t-3 border-neo-cream bg-neo-navy-light p-3 pb-[max(0.75rem,env(safe-area-inset-bottom),var(--cap-safe-area-bottom,0px))]">
+        <div data-wt2-results-actions className="shrink-0 border-t-3 border-neo-cream bg-neo-navy-light p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom),var(--cap-safe-area-bottom,0px))]">
           <div className="mx-auto flex max-w-md items-center gap-2">
             <button
               type="button"
               onClick={p.onRestart}
               autoFocus
-              className="flex-1 rounded-neo border-neo-thick border-neo-black bg-neo-pink px-6 py-3 font-neo-display text-xl font-black uppercase text-neo-navy shadow-hard active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-pressed"
+              className="flex h-12 flex-1 items-center justify-center rounded-neo border-neo-thick border-neo-cream bg-neo-navy px-6 font-neo-display text-lg font-black uppercase text-neo-cream shadow-hard-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
             >
               {t('wordTowerV2.dailyTower.keepBuilding')}
             </button>
@@ -245,7 +258,7 @@ export function DailyTowerResults(p: Props) {
               type="button"
               onClick={p.onHome}
               aria-label={t('wordTowerV2.results.home')}
-              className="flex h-14 w-14 items-center justify-center rounded-neo border-neo border-neo-cream bg-neo-navy text-neo-cream shadow-hard-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+              className="flex h-12 w-12 items-center justify-center rounded-neo border-neo border-neo-cream bg-neo-navy text-neo-cream shadow-hard-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
             >
               <Home className="h-5 w-5" aria-hidden />
             </button>

@@ -281,7 +281,7 @@ export function useSurvivalWordSubmission({
       clueActions.triggerClueGainAnimation(cluesRevealed);
     }
 
-    const rewardMessage = formatRewardMessage({ lifeGained, tokensGained });
+    const rewardMessage = formatRewardMessage({ lifeGained, tokensGained }, t);
     const bonusMessage = longWordBonus > 0
       ? `${rewardMessage} ${t('wordHunt.survival.longWordBonus', { bonus: longWordBonus })}`
       : rewardMessage;
@@ -326,8 +326,9 @@ export function useSurvivalWordSubmission({
         recordNotOnBoard(displayWord, language, 'daily_word_hunt');
       }
     } else {
-      handleWordDiscoveryRef.current?.(displayWord);
-      handleDiscoveryFeedbackRef.current?.(displayWord, targetWord.toUpperCase());
+      void handleWordDiscoveryRef.current?.(displayWord).then((outcome) => {
+        if (outcome === 'accepted') handleDiscoveryFeedbackRef.current?.(displayWord, targetWord.toUpperCase());
+      });
     }
   }, [isGameOver, targetWord, grid, language, showToast, t, chargeMiss, verdicts, announceWordResult, missCost]);
 

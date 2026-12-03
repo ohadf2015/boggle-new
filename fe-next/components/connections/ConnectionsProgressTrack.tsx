@@ -31,7 +31,15 @@ export default function ConnectionsProgressTrack({ total, currentIndex, solvedIn
   const chest = chestState(solvedIndices.size, total, finished);
 
   return (
-    <div className="flex items-center gap-1.5" role="progressbar" aria-valuenow={solvedIndices.size} aria-valuemax={total}>
+    <div
+      data-testid="daily-track"
+      data-current={currentIndex + 1}
+      className="flex items-center gap-1.5"
+      role="progressbar"
+      aria-valuenow={solvedIndices.size}
+      aria-valuemax={total}
+      aria-valuetext={`${currentIndex + 1} / ${total}`}
+    >
       {nodes.map((n, i) => (
         <div key={n.index} className="flex flex-1 items-center gap-1.5">
           <m.div

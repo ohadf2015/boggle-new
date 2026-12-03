@@ -48,9 +48,10 @@ describe('PuzzleResolution', () => {
 });
 
 describe('DailyHeader', () => {
-  it('keeps the riddle counter left-to-right in Hebrew ("4 / 5", never "5 / 4")', () => {
+  it('keeps the desktop rail riddle counter left-to-right in Hebrew ("4 / 5", never "5 / 4")', () => {
     render(
       <DailyHeader
+        variant="rail"
         score={350}
         currentIndex={3}
         total={5}

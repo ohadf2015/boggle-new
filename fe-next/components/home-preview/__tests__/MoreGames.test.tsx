@@ -32,13 +32,6 @@ describe('MoreGames', () => {
     expect(shelfHrefs).toEqual(['/en/blast', '/en/word-craft', '/en/connections', '/en/adventure', '/en/brain']);
   });
 
-  it('given the page already has its own Adventure card, when hideAdventure is set, then no Adventure link is left on the shelf or under More', () => {
-    render(<MoreGames lang="en" t={(k) => k} hideAdventure />);
-    const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).not.toContain('/en/adventure');
-    expect(hrefs).toEqual(expect.arrayContaining(['/en/blast', '/en/word-tower']));
-  });
-
   it('given every still, then the file exists and stays small', async () => {
     const { statSync } = await import('node:fs');
     const { join } = await import('node:path');

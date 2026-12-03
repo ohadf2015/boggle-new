@@ -2,7 +2,6 @@
 
 import { createPortal } from 'react-dom';
 import Avatar from '@/components/Avatar';
-import { EditAvatarButton } from './EditAvatarButton';
 import { useHeroAvatarBridge } from './heroAvatarBridge';
 
 /**
@@ -15,43 +14,10 @@ import { useHeroAvatarBridge } from './heroAvatarBridge';
  * components published on heroAvatarBridge.
  */
 export default function HeroAvatarIsland() {
-  const { slots, heroProps, friendsAvatars, crew } = useHeroAvatarBridge();
+  const { crew } = useHeroAvatarBridge();
 
   return (
     <>
-      {heroProps && slots.hero
-        ? createPortal(
-            <>
-              <div className="lg:hidden">
-                <Avatar userId={heroProps.userId} customAvatar={heroProps.customAvatar ?? undefined} pixelSize={104} mood="idle" />
-              </div>
-              <div className="hidden lg:block">
-                <Avatar userId={heroProps.userId} customAvatar={heroProps.customAvatar ?? undefined} pixelSize={136} mood="idle" />
-              </div>
-            </>,
-            slots.hero,
-          )
-        : null}
-      {heroProps && slots.heroEdit
-        ? createPortal(
-            <EditAvatarButton t={heroProps.t} config={heroProps.customAvatar} onSaved={heroProps.onAvatarSaved} />,
-            slots.heroEdit,
-          )
-        : null}
-      {/* FriendsBlock's decorative demo faces (seeded, no real user data). The
-          layout owns the box; only the SVG itself rides the lazy chunk. */}
-      {friendsAvatars && slots.friendsYou
-        ? createPortal(
-            <Avatar userId="hp-friend-you" pixelSize={56} mood="emoteCool" />,
-            slots.friendsYou,
-          )
-        : null}
-      {friendsAvatars && slots.friendsRival
-        ? createPortal(
-            <Avatar userId="hp-friend-maya" pixelSize={56} mood="emoteSilly" />,
-            slots.friendsRival,
-          )
-        : null}
       {Object.entries(crew).map(([key, slot]) =>
         createPortal(
           <Avatar

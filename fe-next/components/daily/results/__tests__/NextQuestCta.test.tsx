@@ -100,3 +100,19 @@ describe('NextQuestCta', () => {
     expect(cta.textContent).toMatch(/next up/i);
   });
 });
+
+describe('NextQuestCta when the day is clear and the screen can share', () => {
+  it('Given every mode is done, When the screen passes a share action, Then share becomes the primary slab and reports the click', async () => {
+    playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
+    const onShare = vi.fn();
+    render(
+      <LanguageProvider initialLanguage="en">
+        <NextQuestCta justFinished="word-hunt" currentLanguage="en" source="word_hunt_results" onAllClearShare={onShare} />
+      </LanguageProvider>,
+    );
+    expect(screen.queryByTestId('next-quest-all-clear')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByTestId('next-quest-all-clear-share'));
+    expect(onShare).toHaveBeenCalledTimes(1);
+    expect(trackGrowthEvent).toHaveBeenCalledWith('cross_promo_click', expect.objectContaining({ target: 'share', placement: 'next_quest_cta' }));
+  });
+});

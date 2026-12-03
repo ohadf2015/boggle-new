@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { X } from 'lucide-react';
+import { X, Flame, Users } from 'lucide-react';
 import type { RunState } from '@/lib/wordTowerV2/run';
 import type { Estate } from '@/lib/wordTowerV2/estate';
 import { type RewardId } from '@/lib/wordTowerV2/rewards';
@@ -140,13 +140,13 @@ export function V2HudMenu({
                 value={run.combo}
                 note={run.bestCombo > 0 ? t('wordTowerV2.hud.sheet.streakBest', { n: run.bestCombo }) : undefined}
                 tone="bg-neo-orange"
-                icon="🔥"
+                icon={<Flame aria-hidden className="h-5 w-5" />}
               />
               <Stat
                 label={t('wordTowerV2.hud.sheet.tenants')}
                 value={tenants}
                 tone="bg-neo-cyan"
-                icon="👥"
+                icon={<Users aria-hidden className="h-5 w-5" />}
                 ariaLabel={tenants > 0 ? t('wordTowerV2.tenants', { n: tenants }) : undefined}
               />
             </div>
@@ -195,7 +195,7 @@ interface StatProps {
   value: number;
   note?: string;
   tone: string;
-  icon: string;
+  icon: ReactNode;
   ariaLabel?: string;
 }
 

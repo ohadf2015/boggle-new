@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 
 const { path } = vi.hoisted(() => ({ path: { value: '/en/join/ABC123' as string | null } }));
 vi.mock('next/navigation', () => ({ usePathname: () => path.value }));
@@ -28,7 +29,7 @@ describe('CookieConsent copy on ad-free surfaces', () => {
     (p) => {
       path.value = p;
       render(<CookieConsent />);
-      expect(screen.queryByText(/cookieConsent.message/)).toBeNull();
+      expect(screen.queryByText(/cookieConsent\.(message|oneLine)/)).toBeNull();
       expect(screen.getByText(/eg2Fix.cookie.adFreeMessage/)).toBeInTheDocument();
     },
   );
@@ -37,7 +38,7 @@ describe('CookieConsent copy on ad-free surfaces', () => {
     path.value = '/en/multiplayer';
     window.history.replaceState(null, '', '/en/multiplayer');
     render(<CookieConsent />);
-    expect(screen.getByText(/cookieConsent.message/)).toBeInTheDocument();
+    expect(screen.getByText(/cookieConsent\.(message|oneLine)/)).toBeInTheDocument();
   });
 
   it.each(['?room=ESH9HQ&classroom=true', '?academy=1'])(
@@ -46,7 +47,7 @@ describe('CookieConsent copy on ad-free surfaces', () => {
       path.value = '/en/multiplayer';
       window.history.replaceState(null, '', `/en/multiplayer${search}`);
       render(<CookieConsent />);
-      expect(screen.queryByText(/cookieConsent.message/)).toBeNull();
+      expect(screen.queryByText(/cookieConsent\.(message|oneLine)/)).toBeNull();
       expect(screen.getByText(/eg2Fix.cookie.adFreeMessage/)).toBeInTheDocument();
       window.history.replaceState(null, '', '/');
     },

@@ -52,6 +52,7 @@ const OnboardingFlow = dynamic(
 
 interface HomePageClientProps {
   initialData?: LandingInitialData;
+  day?: string;
 }
 
 /**
@@ -60,7 +61,7 @@ interface HomePageClientProps {
  * click it. Detection is localStorage-based (`isReturningVisitor`), no viewport
  * branching.
  */
-export default function HomePageClient({ initialData }: HomePageClientProps): React.JSX.Element {
+export default function HomePageClient({ initialData, day }: HomePageClientProps): React.JSX.Element {
   // Synchronous check: determine if user is new and parse URL invite params.
   // Kept synchronous (in useState initializer) so invite is saved before any
   // child effects that might redirect to /multiplayer read it.
@@ -316,6 +317,7 @@ export default function HomePageClient({ initialData }: HomePageClientProps): Re
     <>
       <LandingView
         initialData={initialData}
+        day={day}
         onStartOnboarding={isNewUser && routeAllowsOnboarding ? handleStartOnboarding : undefined}
       />
       {/* Hero avatar island loads from HERE, not inside LandingView: a runtime

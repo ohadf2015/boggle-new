@@ -708,7 +708,7 @@ const es = {
     "alreadyFound": "Esa ya la tienes",
     "cantCheck": "No pudimos comprobarla. Reintenta",
     "inappropriate": "Elige otra palabra",
-    "withPenalty": "{reason} −{n}",
+    "withPenalty": "{reason} −{n}"
   },
   // @avatarChest:start
   "avatarChest": {
@@ -2565,6 +2565,25 @@ const es = {
   // @quick-loop:end
   // @home-play:start
   "homePlay": {
+    "event": {
+      "play": "Jugar los retos de hoy",
+      "playRisk": "Juega y salva tu racha",
+      "pull": "Desliza para jugar",
+      "pullRisk": "Desliza y salva tu racha",
+      "openAria": "Abrir el reto diario de hoy",
+      "doneCta": "Abrir los puzles de hoy",
+      "nextIn": "Siguiente puzle en {time}",
+      "streakDays": "Racha de {n} días",
+      "streakStart": "Aún sin racha. Juega hoy para empezar",
+      "peekYou": "Vas #{rank} de {n} hoy",
+      "peekPlayers": "{n} jugaron hoy",
+      "boardAll": "Ver los {n} jugadores",
+      "profileAria": "Tu perfil"
+    },
+    "chipDaily": "Reto diario",
+    "chipStreak": "Racha de {n} días",
+    "dailyNoStreak": "Empieza una racha hoy",
+    "friendsJoin": "Únete con un código",
     "crew": {
       "title": "Tu grupo",
       "eyebrow": "Amigos",
@@ -2586,27 +2605,18 @@ const es = {
       "empty": "Aún no tienes amigos. Juega una partida y agrega a quien conozcas.",
       "allFriends": "Todos los amigos"
     },
-    "heroLine": "60 segundos. Tablero nuevo. Tres rivales.",
+    "dailyHeroLine": "Un reto de palabras nuevo cada día",
+    "quickRound": "Partida rápida",
     "intro": "LexiClash es un juego de palabras gratis en el navegador, en seis idiomas.",
     "pickMode": "O elige un modo en solitario",
-    "dailyNoStreak": "Empieza una racha hoy",
-    "friendsJoin": "Únete con un código",
+    "newLook": "¡Nuevo diseño! Todos los juegos abajo",
+    "towerDailyTitle": "Torre de palabras del día",
+    "weeklyTitle": "Tablero semanal",
+    "weeklyLine": "El giro de esta semana",
     "gamesLine": "Para cuando te apetezca algo más tranquilo, o bastante más raro.",
-    "greetingGuest": "¡Hola!",
-    "greetingUser": "Hola, {name}",
-    "chipDaily": "Reto diario",
-    "chipStreak": "Racha de {n} días",
-    "friendsPlay": "Juega con amigos",
     "playNow": "Juega ya",
     "random": "Al azar",
-    "dailyDone": "Hecho",
-    "dailyNextIn": "Siguiente reto en {time}",
-    "bubbleFirst": "¿Listo para una batalla de palabras?",
-    "bubbleBack": "¡Hola de nuevo! ¿Otra ronda?",
-    "bubbleBackName": "¡Qué bueno verte, {name}!",
-    "bubbleStreak": "¡Racha de {n} días! Sigue así.",
     "chipMultiplayer": "En línea",
-    "orFriends": "o juega con amigos",
     "tag": {
       "classic": "Original",
       "blast": "¡Bum!",
@@ -3483,13 +3493,6 @@ const es = {
     "success": "Gracias, nuestro equipo lo revisará.",
     "error": "No se pudo enviar el reporte. Inténtalo de nuevo."
   },
-  "mpCrossPromo": {
-    "heading": "Juega en vivo con otros",
-    "wheelRushTitle": "Rueda de Palabras · En vivo",
-    "wheelRushDesc": "Compite contra rivales en la rueda en tiempo real",
-    "wordHuntTitle": "Caza de Palabras · En vivo",
-    "wordHuntDesc": "Caza las palabras ocultas contra otros jugadores"
-  },
   "playerStyle": {
     "styles": {
       "default": "Clásico",
@@ -3844,7 +3847,7 @@ const es = {
         "hotel": "Hotel",
         "skytower": "Torre del cielo",
         "radiomast": "Antena de radio",
-        "club": "Club",
+        "club": "Club"
       },
       "open": "Taller",
       "title": "Taller de la torre",
@@ -3883,14 +3886,14 @@ const es = {
         "craneYard": "Ventana perfecta un {n}% más ancha",
         "vault": "+{n}% de monedas por partida",
         "insurance": "+{n} huecos de escudo",
-        "landmark": "+{n}% de puntos",
+        "landmark": "+{n}% de puntos"
       },
       "chip": {
         "foundation": "{n}% más estable",
         "craneYard": "{n}% más perfecto",
         "vault": "+{n}% monedas",
         "insurance": "+{n} escudos",
-        "landmark": "+{n}% puntos",
+        "landmark": "+{n}% puntos"
       },
       "district": {
         "dockside": "Zona del muelle",
@@ -3902,7 +3905,7 @@ const es = {
         "harbor-lights": "Luces del puerto",
         "glass-quarter": "Barrio de cristal",
         "sky-gardens": "Jardines del cielo",
-        "summit": "La cumbre",
+        "summit": "La cumbre"
       },
       "building": {
         "pier-footings": "Cimientos del muelle",
@@ -3954,8 +3957,8 @@ const es = {
         "summit-crane": "Grúa de la cumbre",
         "golden-vault": "Cámara dorada",
         "aegis-dome": "Cúpula égida",
-        "word-spire": "Aguja de palabras",
-      },
+        "word-spire": "Aguja de palabras"
+      }
     },
     "unitM": "m",
     "tenants": "{n} inquilinos",
@@ -3974,7 +3977,7 @@ const es = {
       "copied": "Enlace copiado",
       "challenge": "¡{name} te reta! Las caídas perfectas dan bolas de demolición. Luego derriba su torre.",
       "friend": "Tu amigo",
-      "back": "Otra vez",
+      "back": "Otra vez"
     },
     "cardTitle": "Torre de Palabras",
     "cardDesc": "Física real: versión beta",
@@ -4857,6 +4860,11 @@ const es = {
     }
   },
   "cookieConsent": {
+    "oneLine": {
+      "afterGame": "¡Buena ronda! Las cookies nos ayudan a mejorar LexiClash y a mantenerlo gratis con anuncios.",
+      "browsing": "Las cookies nos ayudan a mejorar LexiClash y a mantenerlo gratis con anuncios."
+    },
+    "learnMoreShort": "Política de cookies",
     "title": "¿Te apetece una cookie? 🍪",
     "mascotAlt": "La mascota de LexiClash mordisqueando una galleta feliz",
     "message": "Nuestra mascota ya le está dando un mordisco. Usamos cookies para analítica y para mostrar anuncios que de verdad encajan. Acepta todas y a jugar. ¿Prefieres elegir? Personaliza abajo.",
@@ -5039,8 +5047,6 @@ const es = {
     "edit": "Editar",
     "retry": "Reintentar",
     "join": "Unirse",
-    "show": "Mostrar",
-    "hide": "Ocultar",
     "showLess": "Menos",
     "showMore": "Más",
     "collapse": "Colapsar",
@@ -5310,11 +5316,9 @@ const es = {
     "earthquakeShake": "Vibración de pantalla",
     "fireRoundLights": "Luces parpadeantes",
     "keepAnimations": "Mantener efectos",
-    "disableAnimations": "Desactivar efectos",
     "settingsHint": "Puedes cambiar esto en cualquier momento en Ajustes",
     "fireRoundTitle": "🔥 ¡Ronda de Fuego!",
     "fireRoundPrompt": "Vibración y luces parpadeantes. ¿Desactivar?",
-    "enable": "Activar",
     "disable": "Desactivar"
   },
   "spam": {
@@ -8259,7 +8263,7 @@ const es = {
       "useAnyway": "Enviar igual",
       "teacherToggle": "Soy docente"
     },
-    "trustBadge": "Seguro y privado",
+    "trustBadge": "Seguro y privado"
   },
   "legal": {
     "title": "Legal",
@@ -10858,6 +10862,19 @@ const es = {
     "online": "en línea"
   },
   "daily": {
+    "world": {
+      "aria": "Tu camino de racha",
+      "day": "Día {n}",
+      "today": "hoy",
+      "cleared": "completado",
+      "tomorrow": "mañana",
+      "inDays": "en {n} días",
+      "chestCoins": "cofre: +{coins} monedas",
+      "nextChest": "Próximo cofre el día {day}: +{coins} monedas",
+      "play": "Jugar {mode}",
+      "retry": "Reintentar {mode}",
+      "allClear": "Día completado"
+    },
     "qrWelcome": {
       "warping": "Te llevamos al reto de hoy…",
       "badge": "Escaneado",
@@ -10865,6 +10882,14 @@ const es = {
     },
     "todaysPuzzles": "Los puzzles de hoy",
     "results": {
+      "rankOf": "#{rank} de {total} hoy",
+      "rankToday": "#{rank} hoy",
+      "topPercent": "Top {pct} %",
+      "nextDailyIn": "Nuevos en",
+      "shareYourDay": "Comparte tu día",
+      "answerTitle": "La palabra de hoy",
+      "scoreBreakdown": "Desglose de puntos",
+      "morePlay": "Más para jugar",
       "fullRecap": "Resumen completo",
       "fullRecapSummary": "Tu puesto, tu palabra más rara, tus monedas y a quién ganaste",
       "trailCount": "{n}/{total} hoy",
@@ -10917,8 +10942,6 @@ const es = {
       "tilePending": "Próximamente",
       "tileHint": "Toca un día perdido para recuperarlo. Disponible {days} días",
       "expired": "Ese día ya cerró: solo puedes recuperar los últimos {days} días",
-      "title": "Recupera los retos perdidos",
-      "subtitle": "Tienes {count} de los últimos días sin completar",
       "yesterday": "El reto de ayer",
       "daysAgo": "Hace {count} días"
     },
@@ -11096,7 +11119,6 @@ const es = {
     "journeyStepOf": "Paso {n}/{total}",
     "journeyAllRequiredDone": "¡Completaste las misiones de hoy! Las rondas extra son opcionales",
     "backToDailyHub": "Volver al reto diario",
-    "alsoToday": "También hoy",
     "skipOptional": "Saltar",
     "bonusQuest": "Extra",
     "untimedQuest": "Misión libre",
@@ -11125,6 +11147,15 @@ const es = {
     "chaseRank": "#{rank} de {total}",
     "chaseChasingNoGap": "{name} es tu siguiente objetivo",
     "chaseLeadingNoGap": "{name} te pisa los talones",
+    "rivalsTitle": "Tus rivales de hoy",
+    "rivalsPassedYou": "{name} te superó",
+    "rivalsPassedBy": "{points} por delante",
+    "rivalsMorePassed": "+{n} más te superaron hoy",
+    "rivalsTied": "Empate con {name}",
+    "rivalsBeat": "Supera a {name}",
+    "rivalsTomorrow": "Próxima oportunidad: el reto de mañana",
+    "rivalsAlone": "Por ahora nadie más está en la tabla de hoy",
+    "rivalsRank": "#{rank} de {total} · todos los juegos",
     "todaysTopPlayers": "Mejores jugadores de hoy",
     "fullStandings": "Clasificación completa",
     "dailyDouble": "Doble Diario",
@@ -11382,7 +11413,6 @@ const es = {
     },
     "rank": {
       "title": "Rangos",
-      "open": "Ver todos los rangos",
       "toNext": "{count} para {rank}",
       "top": "Rango máximo. ¡Leyenda!",
       "reached": "Tu rango de hoy",
@@ -11407,7 +11437,6 @@ const es = {
       "empty": "Tus palabras aparecen aquí",
       "label": "{count} halladas",
       "all": "Todas las palabras",
-      "close": "Cerrar",
       "longest": "La más larga"
     },
     "youFoundEverything": "Encontraste todas las palabras que ellos encontraron. Bien hecho.",
@@ -11498,10 +11527,6 @@ const es = {
     "practice": {
       "again": "Gira otra rueda"
     },
-    "replay": {
-      "title": "Juega ruedas de práctica ilimitadas",
-      "subtitle": "Ya jugaste hoy: mantén la racha viva"
-    },
     "hub": {
       "wordWheelQuest": "Rueda de palabras",
       "wordWheelDesc": "Forma palabras. La letra central es clave.",
@@ -11527,16 +11552,6 @@ const es = {
     "pointsPerWord": "Puntos por palabra"
   },
   "wordHunt": {
-    "suggest": {
-      "title": "Sugiere la palabra de mañana",
-      "placeholder": "Tu palabra (5–7 letras)",
-      "button": "Sugerir",
-      "success": "Gracias, revisaremos tu palabra.",
-      "duplicate": "Ya sugerida, ¡gracias!",
-      "tooMany": "Ya tienes sugerencias pendientes.",
-      "error": "No se pudo enviar. Prueba otra palabra.",
-      "invalid": "Usa una palabra real de 5–7 letras."
-    },
     "title": "Caza de Palabras",
     "play": "Jugar a Caza de Palabras",
     "categoryHint": "Categoría: {{category}}",
@@ -11588,6 +11603,24 @@ const es = {
       "blurbSolveRate": "Solo el {solveRate}% de los jugadores resolvió hoy."
     },
     "survival": {
+      "reward": {
+        "life": "+{amount} de vida",
+        "coins": "+{amount} monedas"
+      },
+      "clueCaption": {
+        "nothingNew": "Nada nuevo: ya conoces estas letras",
+        "oneGreen": "¡La {letter} está en la palabra y en su sitio!",
+        "oneYellow": "La {letter} está en la palabra, pero en otro sitio",
+        "many": "{count} letras están en la palabra, {green} en su sitio",
+        "manyNoneInPlace": "{count} letras están en la palabra, ninguna en su sitio aún",
+        "none": "Ninguna de estas letras está en la palabra"
+      },
+      "chase": {
+        "lead": "N.º 1 hoy",
+        "behind": "#{rank} · {gap} para el #{next}",
+        "topTen": "{gap} para el top 10",
+        "explain": "Tu puesto de hoy si lo resuelves ya"
+      },
       "extraLifeModal": {
         "title": "¿Continuar?",
         "body": "Te quedaste sin vida. Mira un anuncio corto para recuperar HP y continuar la partida.",
@@ -11626,7 +11659,7 @@ const es = {
       "clueAutoMessage": "Se desbloquea solo a {cost} fichas",
       "allLettersRevealed": "¡Todas las letras reveladas!",
       "clueUnlocked": "¡{name} desbloqueada! (-{cost} monedas)",
-      "longWordBonus": "🔥 +{bonus} bonus por palabra larga",
+      "longWordBonus": "+{bonus} bonus por palabra larga",
       "scoreBreakdownTooltip": "Toca para detalles",
       "stage": {
         "prompt": "Desliza por las letras y forma una palabra",
@@ -16156,7 +16189,7 @@ const es = {
       "weeklyInactiveCount_other": "{{count}} estudiantes inactivos 7 días"
     },
     "windowProgress": {
-      "activeLine": "{{active}} de {{roster}} estudiantes jugaron",
+      "activeLine": "{{active}} de {{roster}} estudiantes jugaron"
     },
     "subscription": {
       "giftedNoCard": "Sin tarjeta ni renovación: simplemente termina y vuelves al plan gratuito.",
@@ -19864,7 +19897,7 @@ const es = {
       "playCrossword": "Crucigrama",
       "playWordfall": "Wordfall",
       "playParty": "Fiesta",
-      "playWordTower": "Torre de palabras",
+      "playWordTower": "Torre de palabras"
     }
   },
   "passAndPlay": {
@@ -20747,7 +20780,7 @@ const es = {
       "neonSmile": "Una sonrisa que ilumina todo el tablero.",
       "ghostFace": "¡Bu! Tus rivales acaban de ver un fantasma.",
       "rainbowMohawk": "Pelo ruidoso. Victorias aún más ruidosas.",
-      "iceCrown": "Frío, sereno y coronado.",
+      "iceCrown": "Frío, sereno y coronado."
     },
     "parts": {
       "headphones": "Cascos Beat",
@@ -24396,7 +24429,7 @@ const es = {
   "wordcraftReview": {
     "cta": "Repasar palabras que faltaron ({count})",
     "homeworkDone": "Tarea completada",
-    "next": "Palabras que faltaron ({count})",
+    "next": "Palabras que faltaron ({count})"
   },
   // @wordcraftReview:end
   // @eduCrossword:start
@@ -24408,7 +24441,7 @@ const es = {
     "steps": {
       "1": "Todos los móviles reciben el mismo crucigrama, hecho con las palabras de tu lección.",
       "2": "Cada pista es el significado de la palabra en tu lección.",
-      "3": "Los estudiantes compiten por llenar la cuadrícula. Cada pista resuelta cuenta en el resumen.",
+      "3": "Los estudiantes compiten por llenar la cuadrícula. Cada pista resuelta cuenta en el resumen."
     },
     "tooFewWords": "Con esta lista todavía no se puede armar un crucigrama. Necesita al menos 3 palabras con significado que compartan letras. Añade significados o juega Clásico.",
     "waiting": "Preparando el crucigrama…",
@@ -24417,12 +24450,12 @@ const es = {
     "finished": "{count} de {total} terminaron",
     "done": "¡Listo!",
     "percent": "{percent} %",
-    "more": "+{count} más",
+    "more": "+{count} más"
   },
   // @eduCrossword:end
   // @eduPolish:start
   "eduPolish": {
-    "seatCapReached": "{name} está mirando: la clase está llena ({cap} jugadores)",
+    "seatCapReached": "{name} está mirando: la clase está llena ({cap} jugadores)"
   },
   // @eduPolish:end
   // @eduRoster:start

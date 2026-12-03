@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Crown, Hammer, Loader2, LogIn, Swords } from 'lucide-react';
+import { Crown, Hammer, Loader2, LogIn, Swords, Zap } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import type { TowerBlock } from '@/lib/wordTowerV2/estateTower';
@@ -233,7 +233,7 @@ function RuinChip({ t, ruins }: { t: T; ruins: NonNullable<RivalView['ruins']> }
       data-wt2-ruin
       className="mx-auto mt-0.5 line-clamp-2 w-fit max-w-full rounded-sm border-neo border-black bg-neo-orange px-1 text-center font-neo-display text-[10px] font-black uppercase leading-tight text-neo-navy"
     >
-      <span aria-hidden>💥 </span>
+      <Zap aria-hidden className="me-0.5 inline h-3 w-3 -mt-0.5" />
       {label}
     </p>
   );

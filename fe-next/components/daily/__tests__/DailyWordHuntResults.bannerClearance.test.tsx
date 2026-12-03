@@ -10,6 +10,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 // ── ResultsBannerSlot mock (added in 2026-05-05; pulls in useAdMob) ──────────
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/components/ads/ResultsBannerSlot', () => ({ default: () => null }));
 
 // ── Mascot mock ──────────────────────────────────────────────────────────────
@@ -43,6 +44,7 @@ vi.mock('@/contexts/auth/authUtils', () => ({
 
 // ── Daily challenge utilities ────────────────────────────────────────────────
 vi.mock('@/utils/dailyChallenge', () => ({
+  setPendingDailyResult: vi.fn(),
   getPastWordHuntPerformance: () => null,
   getGuestFingerprint: vi.fn().mockResolvedValue('test-fp'),
   getGuestDailyPlayer: vi.fn().mockResolvedValue({
@@ -258,13 +260,7 @@ vi.mock('@/components/results/WordHuntTipBadge', () => ({
   default: () => <div data-testid="word-hunt-tip-badge" />,
 }));
 
-vi.mock('@/components/results/RejectedWordAppeal', () => ({
-  RejectedWordAppeal: () => <div data-testid="rejected-word-appeal" />,
-}));
 
-vi.mock('@/components/daily/SuggestWordCard', () => ({
-  SuggestWordCard: () => <div data-testid="suggest-word-card" />,
-}));
 
 vi.mock('@/components/daily/DailyInsightStack', () => ({
   default: () => <div data-testid="daily-insight-stack" />,
@@ -340,38 +336,9 @@ describe('DailyWordHuntResults - banner/tab-bar clearance', () => {
     expect(setIsInGameSpy).not.toHaveBeenCalledWith(true);
   });
 
-  // The fixed Results/Stats tab bar must clear BOTH the global nav (published as
-  // --bottom-nav-height, 0 when the nav is hidden e.g. CrazyGames / >=sm) and the
-  // native AdMob banner overlay, never sit at a bare bottom-0.
-  it('lifts the mobile tab bar above the global nav and the AdMob banner', () => {
+  // Stats moved into a fold: no fixed Results/Stats bar competes with the nav or the AdMob banner.
+  it('has no fixed tab bar over the results', () => {
     render(<DailyWordHuntResults {...baseProps} />);
-    const wrapper = screen.getByTestId('mobile-tab-bar').parentElement;
-    expect(wrapper).not.toBeNull();
-    const cls = wrapper!.className;
-    expect(cls).toContain('fixed');
-    expect(cls).toMatch(/--bottom-nav-height/);
-    expect(cls).toMatch(/--admob-banner-height/);
-    expect(cls).not.toMatch(/(^|\s)bottom-0(\s|$)/);
-  });
-
-  // /daily/word-hunt never mounts GlobalBottomNav (heavy game path), so
-  // --bottom-nav-height keeps its 64px CSS default there. Lifting the bar by it
-  // unconditionally left a 64px band of scrolling results under the tab bar.
-  it('only lifts the tab bar by the nav height when the global nav is on screen', () => {
-    render(<DailyWordHuntResults {...baseProps} />);
-    const cls = screen.getByTestId('mobile-tab-bar').parentElement!.className.split(/\s+/);
-    expect(cls).toContain('bottom-[var(--admob-banner-height,0px)]');
-    const navOffset = cls.filter((c) => c.includes('--bottom-nav-height'));
-    expect(navOffset.length).toBeGreaterThan(0);
-    for (const c of navOffset) expect(c.startsWith('[html.has-global-bottom-nav_&]:')).toBe(true);
-  });
-
-  // Body padding (has-global-bottom-nav) already reserves nav + banner for the
-  // page, so the scroller only has to clear the tab bar itself.
-  it('reserves scroller bottom space for the tab bar height', () => {
-    const { container } = render(<DailyWordHuntResults {...baseProps} />);
-    const scroller = container.querySelector('.scrollable-area');
-    expect(scroller).not.toBeNull();
-    expect((scroller as HTMLElement).className).toMatch(/--mobile-tab-bar-height|--mobile-bottom-safe/);
+    expect(screen.queryByTestId('mobile-tab-bar')).toBeNull();
   });
 });

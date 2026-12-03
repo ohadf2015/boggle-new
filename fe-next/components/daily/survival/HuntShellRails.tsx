@@ -1,5 +1,6 @@
 'use client';
 
+import { Heart } from 'lucide-react';
 import { memo, useMemo, type ReactNode } from 'react';
 import { ShellKeysCard, ShellStandings, ShellStats, ShellWordFeed, type ShellStat, type ShellT } from '@/components/game/shell';
 import { SurvivalLiveRanks } from './SurvivalLiveRanks';
@@ -61,7 +62,7 @@ export const HuntLeftRail = memo(function HuntLeftRail({ t, liveScore, lifePoint
 
 export const HuntRightRail = memo(function HuntRightRail({ t, words }: { t: ShellT; words: readonly WordDiscovery[] }) {
   const feed = useMemo(
-    () => [...words].sort((a, b) => a.timestamp - b.timestamp).map((w) => ({ word: w.word, detail: w.lifeGained > 0 ? `+${w.lifeGained}♥` : undefined })),
+    () => [...words].sort((a, b) => a.timestamp - b.timestamp).map((w) => ({ word: w.word, detail: w.lifeGained > 0 ? <>+{w.lifeGained}<Heart aria-hidden="true" className="inline h-3 w-3 ms-0.5 -mt-0.5 fill-current" /></> : undefined })),
     [words],
   );
   return <ShellWordFeed words={feed} t={t} />;

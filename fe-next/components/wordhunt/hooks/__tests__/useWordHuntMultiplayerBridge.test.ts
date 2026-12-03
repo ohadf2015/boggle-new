@@ -150,28 +150,11 @@ describe('useWordHuntMultiplayerBridge', () => {
     });
   });
 
-  describe('known letters', () => {
-    it('should collect yellow letters into knownLetters set', () => {
-      mockWordHuntState.targetAttempts = [
-        { guess: 'HELLO', feedback: ['absent', 'present', 'absent', 'present', 'absent'] },
-      ];
+  describe('present letters', () => {
+    it("passes the server's board-word letters through for the clue panel, which derives every yellow", () => {
+      mockWordHuntState.knownLetters = ['e', 'L'];
       const { result } = renderHook(() => useWordHuntMultiplayerBridge());
-
-      expect(result.current.knownLetters.has('E')).toBe(true);
-      expect(result.current.knownLetters.has('L')).toBe(true);
-      expect(result.current.knownLetters.has('H')).toBe(false);
-    });
-
-    it('should not include green letters in knownLetters (they are in accumulatedClues)', () => {
-      mockWordHuntState.targetAttempts = [
-        { guess: 'HELLO', feedback: ['correct', 'present', 'absent', 'absent', 'absent'] },
-      ];
-      const { result } = renderHook(() => useWordHuntMultiplayerBridge());
-
-      // H is green (correct position) — should not be in knownLetters
-      expect(result.current.knownLetters.has('H')).toBe(false);
-      // E is yellow (present) — should be in knownLetters
-      expect(result.current.knownLetters.has('E')).toBe(true);
+      expect(result.current.presentLetters).toEqual(['e', 'L']);
     });
   });
 

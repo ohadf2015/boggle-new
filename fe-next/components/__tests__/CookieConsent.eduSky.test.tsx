@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/en/student' }));
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -29,14 +30,15 @@ describe('CookieConsent on a classroom sky page', () => {
     const bar = document.querySelector('[data-cookie-consent]') as HTMLElement;
     expect(bar).toHaveClass('bg-neo-navy', 'edu-sky:bg-edu-surface', 'edu-sky:border-edu-line');
     expect(screen.getByText(/eduStudent.cookie.message/)).toHaveClass('edu-sky:text-edu-ink');
-    expect(screen.getByRole('link', { name: 'cookieConsent.learnMore' })).toHaveClass('edu-sky:text-edu-cyan-ink');
+    expect(screen.getByRole('link', { name: 'cookieConsent.learnMoreShort' })).toHaveClass('edu-sky:text-edu-cyan-ink');
   });
 
   it('gives the light-on-navy buttons black ink and outline on cream', () => {
     render(<CookieConsent />);
-    for (const name of ['cookieConsent.customize', 'cookieConsent.decline']) {
-      expect(screen.getByRole('button', { name })).toHaveClass('edu-sky:text-edu-ink', 'edu-sky:border-edu-line');
+    for (const name of ['cookieConsent.accept', 'cookieConsent.decline']) {
+      expect(screen.getByRole('button', { name })).toHaveClass('text-neo-black', 'edu-sky:border-edu-line');
     }
+    expect(screen.getByRole('button', { name: 'cookieConsent.customize' })).toHaveClass('edu-sky:text-edu-cyan-ink');
   });
 
   it('keeps the preference toggles readable on cream', () => {

@@ -4,8 +4,10 @@ import React, { createContext, useCallback, useContext, useMemo, useRef, useStat
 import { REVEAL, useRevealSequence, type RevealSequence } from './revealSequence';
 
 export interface DailyReveal extends RevealSequence {
-  /** True while a first-finish reveal is playing or has played in this view. */
+  /** True while the entrance is playing or has played in this view (any visit, unless the OS asks for reduced motion). */
   active: boolean;
+  /** True only on the first view right after finishing: the long reveal and the confetti. */
+  full: boolean;
   inProvider: boolean;
   /** One-shot side effects (confetti): first caller wins. Some screens mount the hero twice (mobile + desktop). */
   claimCelebration: () => boolean;
@@ -17,6 +19,7 @@ const SETTLED: DailyReveal = {
   skipped: false,
   skip: () => {},
   active: false,
+  full: false,
   inProvider: false,
   claimCelebration: () => true,
 };
@@ -30,8 +33,9 @@ function prefersReducedMotion(): boolean {
 /** Shares one reveal timeline between a results screen's hero, details and next-quest CTA. */
 export function DailyRevealProvider({ celebrate, children }: { celebrate: boolean; children: React.ReactNode }) {
   const [reduced] = useState(prefersReducedMotion);
-  const active = celebrate && !reduced;
-  const seq = useRevealSequence(active);
+  const active = !reduced;
+  const full = celebrate && active;
+  const seq = useRevealSequence(active, celebrate ? 'full' : 'short');
   const claimed = useRef(false);
   const claimCelebration = useCallback(() => {
     if (claimed.current) return false;
@@ -40,8 +44,8 @@ export function DailyRevealProvider({ celebrate, children }: { celebrate: boolea
   }, []);
   const { stage, done, skipped, skip } = seq;
   const value = useMemo<DailyReveal>(
-    () => ({ stage, done, skipped, skip, active, inProvider: true, claimCelebration }),
-    [stage, done, skipped, skip, active, claimCelebration],
+    () => ({ stage, done, skipped, skip, active, full, inProvider: true, claimCelebration }),
+    [stage, done, skipped, skip, active, full, claimCelebration],
   );
   return <DailyRevealContext.Provider value={value}>{children}</DailyRevealContext.Provider>;
 }

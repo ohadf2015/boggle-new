@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within, act } from '@testing-library/react';
 import { createRun } from '@/lib/wordTowerV2/run';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
@@ -66,6 +66,20 @@ const daily = (over: Partial<P> = {}) =>
     </LanguageProvider>,
   );
 
+
+const motionAllowed = () => {
+  window.matchMedia = vi.fn().mockImplementation((q: string) => ({ matches: false, media: q, addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia;
+};
+const expectStagedEntrance = (advance: (ms: number) => void) => {
+  const primary = () => document.querySelector('[data-results-primary]') as HTMLElement;
+  expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-entrance', 'short');
+  expect(screen.getByTestId('daily-results-score')).toHaveTextContent('0');
+  expect(primary()).toHaveAttribute('data-entrance', 'waiting');
+  advance(1500);
+  expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-reveal', 'done');
+  expect(primary()).toHaveAttribute('data-entrance', 'in');
+};
+
 describe('V2Results — daily tower', () => {
   it('given a daily run, when results show, then it is the dark shared daily sheet with the hero on top', () => {
     const { container } = daily();
@@ -111,12 +125,11 @@ describe('V2Results — daily tower', () => {
     expect(screen.getByTestId('daily-results-hero').getAttribute('data-outcome')).toBe('win');
   });
 
-  it('given a rank, then the goal and rank show in the meter, and growth only once on the sheet', () => {
+  it('given a goal, then the goal shows in the meter, and growth only once on the sheet', () => {
     daily();
     const meter = screen.getByTestId('wt2-daily-meter');
     expect(meter.textContent).not.toContain('+12wordTowerV2.unitM');
     expect(meter.textContent).toContain('12/15wordTowerV2.unitM');
-    expect(meter.textContent).toContain('#4');
   });
 
   it('given the payout is still in flight (or not started), then coins show as incoming — never a dash', () => {
@@ -161,21 +174,31 @@ describe('V2Results — daily tower', () => {
     expect(screen.queryByTestId('wt2-daily-chest')).toBeNull();
   });
 
-  it('given a chest row, then it sits under the hero and before the next quest', () => {
+  it('given a chest row, then it sits in the hook, after the one next step', () => {
     daily({ payoutStatus: { status: 'paid', coins: 1, chest: { tier: 'common', coins: 45, shields: 0, bricks: 0, blueprints: 0 } } });
     const row = screen.getByTestId('wt2-daily-chest');
-    const hero = screen.getByTestId('daily-results-hero');
-    expect(hero.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(row.compareDocumentPosition(screen.getByTestId('next-quest')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId('next-quest').compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(row.closest('[data-scoreboard-group]')?.getAttribute('data-scoreboard-group')).toBe('hook');
   });
 
-  it('given the order of the sheet, then next quest comes before the leaderboard', () => {
+  it('given the sheet, then it is the shared scoreboard: hero, next quest, hook, board — one primary', () => {
     daily();
-    const next = screen.getByTestId('next-quest');
-    const board = screen.getByTestId('tower-board');
-    expect(next.compareDocumentPosition(board) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const hero = screen.getByTestId('daily-results-hero');
-    expect(hero.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const groups = [...document.querySelectorAll('[data-scoreboard-group]')].map((g) => g.getAttribute('data-scoreboard-group'));
+    expect(groups).toEqual(['hero', 'rivals', 'primary', 'hook', 'board']);
+    expect(document.querySelectorAll('[data-results-primary]')).toHaveLength(1);
+    expect(screen.getByTestId('next-quest').closest('[data-results-primary]')).not.toBeNull();
+  });
+
+  it('given the pinned bar, then keep building is a secondary button, not a second primary', () => {
+    daily();
+    const keep = screen.getByRole('button', { name: 'wordTowerV2.dailyTower.keepBuilding' });
+    expect(keep.className).not.toContain('bg-neo-pink');
+  });
+
+  it('given a rank, then the hero shows the place once (not again in the meter)', () => {
+    daily();
+    expect(screen.getByTestId('daily-results-rank').textContent).toContain('4');
+    expect(screen.getByTestId('wt2-daily-meter').textContent).not.toContain('#4');
   });
 
   it('given a share action, then the recap PNG and share button live in the hero footer', () => {
@@ -207,5 +230,15 @@ describe('V2Results — daily tower', () => {
     expect(bar?.contains(screen.getByLabelText('wordTowerV2.results.home'))).toBe(true);
     fireEvent.click(keep);
     expect(onRestart).toHaveBeenCalledOnce();
+  });
+});
+
+describe('V2Results — daily tower entrance', () => {
+  it('Given a reopened result (no celebration), Then it still plays a staged entrance: hero, count-up, then the next step', () => {
+    motionAllowed();
+    vi.useFakeTimers();
+    daily({ celebrate: false });
+    expectStagedEntrance((ms) => act(() => { vi.advanceTimersByTime(ms); }));
+    vi.useRealTimers();
   });
 });

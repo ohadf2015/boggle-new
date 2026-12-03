@@ -6,7 +6,7 @@
 'use client';
 
 import React, { useRef, useCallback, useState, useEffect } from 'react';
-import { Share2, RotateCcw, Loader2, Play, Copy, Check } from 'lucide-react';
+import { Share2, RotateCcw, Loader2, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CoinBalanceBadge } from '@/components/ui/CoinBalanceBadge';
 import { cn } from '@/lib/utils';
@@ -15,11 +15,12 @@ import { useRewardedAd } from '@/hooks/useRewardedAd';
 import { trackRewardedAdOffered } from '@/utils/growthTracking';
 
 export interface ShareSectionProps {
+  /** `share`: the compact row in the hero. `retry`: the try-again block, folded on the results screen. */
+  show: 'share' | 'retry';
   solved: boolean;
   /** False on a previous day's results: retry resets today's play. */
   retryable?: boolean;
   onShare: () => void;
-  onChallengeShare?: () => void;
   /** Web retry path — spends coins (wrapped by useCoinActions). */
   onRetry: () => void | Promise<void>;
   /** Native retry path — runs after rewarded-ad reward; no coin spend. */
@@ -27,13 +28,6 @@ export interface ShareSectionProps {
   canAffordRetry: boolean;
   retryCost: number;
   currentCoins: number;
-  onWhatsApp: () => void;
-  onTwitter: () => void;
-  onTelegram: () => void;
-  onCopy: () => void;
-  onDownloadImage: () => void;
-  copied: boolean;
-  isGeneratingImage: boolean;
   /** Optional callback when coin spend starts - for animation */
   onSpendStart?: (position: { x: number; y: number }, amount: number) => void;
   t: (key: string) => string;
@@ -84,17 +78,15 @@ function WatchAdRetryButton({
 }
 
 export const ShareSection: React.FC<ShareSectionProps> = ({
+  show,
   solved,
   retryable = true,
   onShare,
-  onChallengeShare,
   onRetry,
   onRetryFree,
   canAffordRetry,
   retryCost,
   currentCoins,
-  onCopy,
-  copied,
   onSpendStart,
   t,
 }) => {
@@ -122,97 +114,51 @@ export const ShareSection: React.FC<ShareSectionProps> = ({
     }
   }, [canAffordRetry, isRetrying, onRetry, onSpendStart, retryCost]);
 
-  return (
-    <div className="space-y-2">
-      {/* Screenshot share hint */}
-      <div className="text-center">
-        <span className="text-[11px] text-neo-white/60 font-medium">
-          {t('wordHunt.results.screenshotHint')}
-        </span>
-      </div>
-
-      {/* Failed players: Retry is primary, Share is secondary */}
-      {!solved && retryable ? (
-        <div className="max-w-btn mx-auto space-y-2">
-          {useAdRetry ? (
-            // Native (Android/iOS): rewarded-ad gated retry — no coin spend.
-            <WatchAdRetryButton onRetryFree={onRetryFree as () => void | Promise<void>} t={t} />
-          ) : (
-            <>
-              {/* Inline coin balance row */}
-              <div className="flex justify-end">
-                <CoinBalanceBadge
-                  balance={currentCoins}
-                  size="sm"
-                  canAfford={canAffordRetry}
-                />
-              </div>
-              <Button
-                ref={retryRef}
-                onClick={handleRetryClick}
-                disabled={!canAffordRetry || isRetrying}
-                className={cn(
-                  "w-full py-3.5 text-lg font-black uppercase border-3 rounded-neo transition-[transform,translate,scale,rotate,box-shadow,background-color,border-color,color,opacity]",
-                  canAffordRetry && !isRetrying
-                    ? "bg-neo-orange text-neo-black border-neo-black shadow-hard hover:shadow-hard-lg hover:-translate-y-0.5"
-                    : "bg-neo-navy text-neo-white/40 border-neo-black cursor-not-allowed shadow-hard"
-                )}
-              >
-                {isRetrying ? (
-                  <Loader2 className="me-2 w-5 h-5 animate-spin" />
-                ) : (
-                  <RotateCcw className="me-2 w-5 h-5" />
-                )}
-                {isRetrying ? t('common.loading') : t('wordHunt.results.retry')}
-                <span className="ms-2 text-sm opacity-70">({retryCost}🪙)</span>
-              </Button>
-              {!canAffordRetry && (
-                <p className="text-xs text-center text-neo-red font-bold">
-                  {t('wordHunt.results.earnMoreHint')}
-                </p>
+  if (show === 'retry') {
+    if (solved || !retryable) return null;
+    return (
+      <div className="max-w-btn mx-auto space-y-2">
+        {useAdRetry ? (
+          // Native (Android/iOS): rewarded-ad gated retry — no coin spend.
+          <WatchAdRetryButton onRetryFree={onRetryFree as () => void | Promise<void>} t={t} />
+        ) : (
+          <>
+            <div className="flex justify-end">
+              <CoinBalanceBadge balance={currentCoins} size="sm" canAfford={canAffordRetry} />
+            </div>
+            <Button
+              ref={retryRef}
+              onClick={handleRetryClick}
+              disabled={!canAffordRetry || isRetrying}
+              className={cn(
+                "w-full py-3 text-base font-black uppercase border-3 rounded-neo transition-[transform,translate,scale,rotate,box-shadow,background-color,border-color,color,opacity]",
+                canAffordRetry && !isRetrying
+                  ? "bg-neo-orange text-neo-black border-neo-black shadow-hard-sm"
+                  : "bg-neo-navy text-neo-white/40 border-neo-black cursor-not-allowed shadow-hard-sm"
               )}
-            </>
-          )}
-          <Button
-            onClick={onShare}
-            variant="ghost"
-            className="w-full py-2 text-sm font-medium uppercase text-neo-white/70 hover:text-neo-white border-2 border-neo-white/25 rounded-neo"
-          >
-            <Share2 className="me-1.5 w-4 h-4" />
-            {t('wordHunt.results.share')}
-          </Button>
-        </div>
-      ) : (
-        /* Winners: Challenge Friends CTA (falls back to native share) */
-        <Button
-          onClick={onChallengeShare ?? onShare}
-          className="w-full sm:max-w-btn sm:mx-auto py-3.5 text-lg font-black uppercase bg-linear-to-r from-neo-lime via-neo-lime to-neo-pink text-neo-black border-3 border-neo-black rounded-neo shadow-hard hover:shadow-hard-lg hover:-translate-y-0.5 active:translate-x-px active:translate-y-px active:shadow-hard-pressed transition-[transform,translate,scale,rotate,box-shadow,background-color,border-color,color,opacity]"
-        >
-          <Share2 className="me-2 w-5 h-5" />
-          {t('wordHunt.results.challengeFriends')}
-        </Button>
-      )}
-      {solved && (
-        <div className="grid w-full grid-cols-[1fr_auto] gap-2 sm:max-w-btn sm:mx-auto">
-          <button
-            type="button"
-            onClick={onShare}
-            className="h-11 rounded-neo border-3 border-neo-black bg-neo-cyan text-neo-black font-neo-display font-black text-sm uppercase shadow-hard-sm flex items-center justify-center gap-2 active:shadow-hard-pressed active:translate-x-px active:translate-y-px"
-          >
-            <Share2 className="w-4 h-4" strokeWidth={2.5} aria-hidden />
-            {t('wordHunt.results.shareResult')}
-          </button>
-          <button
-            type="button"
-            onClick={onCopy}
-            className="h-11 px-4 rounded-neo border-3 border-neo-black bg-neo-navy text-neo-white font-bold text-sm shadow-hard-sm flex items-center gap-2 active:shadow-hard-pressed active:translate-x-px active:translate-y-px"
-          >
-            {copied ? <Check className="w-4 h-4" aria-hidden /> : <Copy className="w-4 h-4" aria-hidden />}
-            {copied ? t('wordHunt.results.copied') : t('wordHunt.results.copyResult')}
-          </button>
-        </div>
-      )}
-    </div>
+            >
+              {isRetrying ? <Loader2 className="me-2 w-5 h-5 animate-spin" /> : <RotateCcw className="me-2 w-5 h-5" />}
+              {isRetrying ? t('common.loading') : t('wordHunt.results.retry')}
+              <span className="ms-2 text-sm opacity-70">({retryCost}🪙)</span>
+            </Button>
+            {!canAffordRetry && (
+              <p className="text-xs text-center text-neo-red font-bold">{t('wordHunt.results.earnMoreHint')}</p>
+            )}
+          </>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onShare}
+      className="h-11 w-full rounded-neo border-3 border-neo-black bg-neo-cyan font-neo-display text-sm font-black text-neo-black shadow-hard-sm flex items-center justify-center gap-1.5 px-2 active:shadow-hard-pressed active:translate-x-px active:translate-y-px"
+    >
+      <Share2 className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      <span>{t('wordHunt.results.share')}</span>
+    </button>
   );
 };
 

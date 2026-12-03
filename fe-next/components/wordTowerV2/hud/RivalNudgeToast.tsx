@@ -1,5 +1,6 @@
 'use client';
 
+import { Hammer } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { m } from 'framer-motion';
 import type { GhostRival } from '@/lib/wordTowerV2/rush/types';
@@ -64,7 +65,7 @@ export function RivalNudgeToast({ t, balls, target, onWreck, reducedMotion }: Pr
       className="pointer-events-auto flex w-full items-center gap-3 rounded-neo border-neo-thick border-black bg-neo-pink p-2.5 text-neo-navy shadow-hard"
     >
       <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-neo border-neo-thick border-black bg-neo-yellow text-xl motion-safe:animate-neo-shake">
-        ⚒️
+        <Hammer className="h-6 w-6" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-neo-display text-base font-black uppercase leading-tight">{t('wordTowerV2.nudge.ballTitle')}</span>

@@ -79,7 +79,6 @@ export interface SurvivalGameState {
   exampleSentence: string;
   revealedLetters: Set<number>;
   eliminatedLetters: Set<string>;
-  knownLetters: Set<string>;
   accumulatedClues: Map<number, AccumulatedClue>;
   showCategory: boolean;
   showExample: boolean;
@@ -193,6 +192,7 @@ export function useSurvivalGameLogic({
   const [clueState, clueActions] = useSurvivalClues({
     targetWord,
     clueContainerRef,
+    language,
   });
 
   const [hintState, hintActions] = useSurvivalHints({
@@ -436,7 +436,6 @@ export function useSurvivalGameLogic({
     exampleSentence: hintState.exampleSentence,
     revealedLetters: hintState.revealedLetters,
     eliminatedLetters: hintState.eliminatedLetters,
-    knownLetters: clueState.knownLetters,
     accumulatedClues: clueState.accumulatedClues,
     showCategory: hintState.showCategory,
     showExample: hintState.showExample,

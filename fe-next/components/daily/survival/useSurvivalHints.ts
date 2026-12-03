@@ -81,7 +81,7 @@ export function useSurvivalHints({
       i =>
         i !== lastIdx &&
         !revealedLetters.has(i) &&
-        !accumulatedClues?.has(i) &&
+        accumulatedClues?.get(i)?.type !== 'green' &&
         (hintChars[i] === '_' || hintChars[i] === undefined)
     );
   }, [targetWord, revealedLetters, accumulatedClues, currentHint]);
@@ -89,9 +89,11 @@ export function useSurvivalHints({
   // Determine hint availability based on state
   const unrevealedCount = useMemo(() => {
     if (!targetWord) return 0;
-    const greenPositions = accumulatedClues ? accumulatedClues.size : 0;
-    return targetWord.length - revealedLetters.size - greenPositions;
-  }, [targetWord, revealedLetters, accumulatedClues]);
+    const hintChars = currentHint?.hint.split(' ').filter(c => c !== '') ?? [];
+    return [...Array(targetWord.length).keys()].filter(
+      i => !revealedLetters.has(i) && accumulatedClues?.get(i)?.type !== 'green' && (hintChars[i] === '_' || hintChars[i] === undefined),
+    ).length;
+  }, [targetWord, revealedLetters, accumulatedClues, currentHint]);
 
   // We can reveal letters until only 1 is left hidden
   const canRevealLetter = unrevealedCount > 1;

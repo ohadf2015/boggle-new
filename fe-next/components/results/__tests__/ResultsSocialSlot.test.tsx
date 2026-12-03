@@ -42,6 +42,11 @@ describe('ResultsSocialSlot', () => {
     expect(ids).toEqual(['slot-record', 'slot-world', 'slot-rival', 'slot-name', 'slot-unlock']);
   });
 
+  it('Given worldRecord={false}, Then no world-record chip (daily results: one tap in 60 days)', () => {
+    render(<ResultsSocialSlot mode="daily" score={120} subMode="word-hunt" rival={null} worldRecord={false} />);
+    expect(screen.queryByTestId('slot-world')).toBeNull();
+  });
+
   it('Given holdNamePrompt and holdGuestSave, Then the name prompt is left out and the teaser is told to hold the guest card', () => {
     render(<ResultsSocialSlot mode="multiplayer" score={10} holdNamePrompt holdGuestSave />);
     expect(screen.queryByTestId('slot-name')).toBeNull();

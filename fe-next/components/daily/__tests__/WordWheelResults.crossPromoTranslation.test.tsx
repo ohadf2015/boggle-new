@@ -161,7 +161,7 @@ describe('WordWheelResults — cross-promo CTA translation + gating', () => {
      * NOW: Word Tower is a third daily mode in the same priority list, so the
      * all-clear hub link only appears once ALL FOUR modes are played.
      */
-    it('shows the all-clear hub link once every mode is done', async () => {
+    it('turns the primary step into share once every mode is done', async () => {
       playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
       vi.doMock('@/contexts/LanguageContext', () => ({
         useLanguage: () => ({
@@ -180,43 +180,8 @@ describe('WordWheelResults — cross-promo CTA translation + gating', () => {
           hasPlayedWordHunt={true}
         />
       );
-      const link = screen.getByTestId('next-quest-all-clear');
-      expect(link).toBeInTheDocument();
-      expect(link).toHaveAttribute('href', '/en/daily');
+      expect(screen.getByTestId('next-quest-all-clear-share')).toBeInTheDocument();
     });
 
-    /*
-     * ORIGINALLY: "renders the back-to-daily CTA with calm secondary styling
-     * (no loud full-fill)" — asserted the OLD hand-rolled hub link's exact
-     * Tailwind classes (bg-neo-navy-light, no shadow-hard-lg).
-     * NOW: that link is NextQuestCta's all-clear state, styled with its own
-     * (different, still deliberately calm/dark) classes — assert against what
-     * it actually ships (bg-neo-navy/95), keeping the same "no loud cyan
-     * full-fill, no -lg shadow bump" intent.
-     */
-    it('renders the all-clear hub link with calm secondary styling (no loud full-fill)', async () => {
-      playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
-      vi.doMock('@/contexts/LanguageContext', () => ({
-        useLanguage: () => ({
-          t: (k: string, fb?: unknown) => (typeof fb === 'string' ? fb : k),
-          language: 'en',
-          dir: 'ltr',
-        }),
-      }));
-      const { default: Component } = await import('../WordWheelResults');
-      render(
-        <Component
-          result={baseResult}
-          puzzleNumber={1}
-          puzzleDate="2026-04-21"
-          language="en"
-          hasPlayedWordHunt={true}
-        />
-      );
-      const cls = screen.getByTestId('next-quest-all-clear').className;
-      expect(cls).toContain('bg-neo-navy/95');
-      expect(cls).not.toMatch(/bg-neo-cyan\b/);
-      expect(cls).not.toContain('shadow-hard-lg');
-    });
   });
 });

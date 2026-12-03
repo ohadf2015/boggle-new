@@ -43,7 +43,6 @@ describe('SurvivalClueBoxes - Feedback Box Count', () => {
     }] : [],
     accumulatedClues: new Map<number, AccumulatedClue>(),
     revealedLetters: new Set<number>(),
-    knownLetters: new Set<string>(),
     latestAttemptFeedback: feedback,
     showFeedbackOverlay: showOverlay,
     isClueGaining: false,

@@ -64,14 +64,17 @@ export const LANDING_NAMESPACES = [
   // page, including the landing before the full catalogue upgrades in.
   'system',
   'pwa',
-  // Homepage hero EditAvatarButton opens AvatarBuilderModal before the full
-  // catalogue upgrades in (~2KiB); without it the editor paints raw keys.
   'avatarBuilder',
 ] as const;
 
 export const LANDING_EXTRA_KEYS = [
   'revealUnlock.profileEntry',
   'revealUnlock.levelShort',
+  // Island names on /daily, painted by a home → /daily navigation before the full catalogue lands.
+  'wordWheel.hub.wordWheelQuest',
+  'wordWheel.hub.wordWheelDesc',
+  'connections.daily.questTitle',
+  'connections.daily.questDesc',
   'wordTower.daily.questTitle',
   'wordTower.daily.questDesc',
   'quickPlay.solo.title',

@@ -1,14 +1,14 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Timer, CircleDot, Building2, Link2, CalendarDays } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 
-import { hasPlayedWordWheelToday } from '@/utils/dailyChallenge/storage';
+import { getWordWheelStatusToday, hasPlayedWordWheelToday } from '@/utils/dailyChallenge/storage';
 import { getPuzzleNumber } from '@/utils/dailyChallenge/dateUtils';
 import { parseRivalFromParams } from '@/utils/dailyChallenge/rivalChallenge';
 import { useDailyChallengeStatus } from '@/hooks/useDailyChallengeStatus';
@@ -31,12 +31,10 @@ import { dailyBestKey, isDailyTowerPlayed } from '@/lib/wordTower/dailyBest';
 import { hasPlayedConnectionsToday } from '@/lib/connections/dailyClient';
 import { utcDateKey } from '@/lib/wordTower/dailySeed';
 import { ScoreGauntletBanner } from './ScoreGauntletBanner';
-import { DailyMissionsHeader } from './landing/DailyMissionsHeader';
 import { DailyHubHeader } from './landing/DailyHubHeader';
 import { DailyHubIntro } from './landing/DailyHubIntro';
-import { NewcomerTip } from './landing/NewcomerTip';
-import { QuestCard } from './landing/QuestCard';
-import { CompactModeRow } from './landing/CompactModeRow';
+import { DailyWorld } from './world/DailyWorld';
+import useReducedMotion from '@/hooks/useReducedMotion';
 import { DailyAllClearCard } from './landing/DailyAllClearCard';
 import { TodayChestCard } from './prize/TodayChestCard';
 import { LeaderboardTeaser } from './landing/LeaderboardTeaser';
@@ -57,13 +55,6 @@ interface DailyChallengeLandingProps {
   onSelectWordWheel: () => void;
   currentLanguage: Language;
 }
-
-const MODE_ICON: Record<DailyModeId, ReactNode> = {
-  'word-wheel': <CircleDot className="w-8 h-8" />,
-  'word-hunt': <Timer className="w-8 h-8" />,
-  connections: <Link2 className="w-8 h-8" />,
-  'word-tower': <Building2 className="w-8 h-8" />,
-};
 
 const REQUIRED_COUNT = requiredDailyModes(DAILY_MODES).length;
 
@@ -105,6 +96,7 @@ export function DailyChallengeLanding({
   const dailyPlayedStatus = useDailyPlayedStatus();
   const streakView = useStreakView();
 
+  const reducedMotion = useReducedMotion();
   const [claimedChest, setClaimedChest] = useState<PendingChest | null>(null);
   const [boardOpen, setBoardOpen] = useState(false);
 
@@ -113,11 +105,19 @@ export function DailyChallengeLanding({
   // has them — a passive effect painted the optimistic all-unplayed hub (Word
   // Wheel hero) and flipped a frame later. `resolved` stays false through SSR,
   // where storage cannot be read, so the server HTML is the neutral skeleton.
-  const [local, setLocal] = useState({ resolved: false, wheel: false, tower: false, connections: false });
+  const [local, setLocal] = useState<{ resolved: boolean; wheel: boolean; tower: boolean; connections: boolean; scores: Partial<Record<DailyModeId, string>> }>({ resolved: false, wheel: false, tower: false, connections: false, scores: {} });
   const readLocal = useCallback(() => {
-    const next = { resolved: true, wheel: false, tower: false, connections: false };
+    const next = { resolved: true, wheel: false, tower: false, connections: false, scores: {} as Partial<Record<DailyModeId, string>> };
     try { next.wheel = hasPlayedWordWheelToday(currentLanguage); } catch { /* storage disabled */ }
-    try { next.tower = isDailyTowerPlayed(localStorage.getItem(dailyBestKey(utcDateKey()))); } catch { /* storage disabled */ }
+    try {
+      const best = localStorage.getItem(dailyBestKey(utcDateKey()));
+      next.tower = isDailyTowerPlayed(best);
+      if (next.tower) next.scores['word-tower'] = `${Math.round(Number(best))}m`;
+    } catch { /* storage disabled */ }
+    try {
+      const wheel = getWordWheelStatusToday(currentLanguage);
+      if (wheel) next.scores['word-wheel'] = wheel.score.toLocaleString(currentLanguage);
+    } catch { /* storage disabled */ }
     try { next.connections = hasPlayedConnectionsToday(); } catch { /* storage disabled */ }
     setLocal(next);
   }, [currentLanguage]);
@@ -216,7 +216,6 @@ export function DailyChallengeLanding({
   };
   const primaryMode = dayCleared ? undefined : DAILY_MODES.find((mode) => mode.id === primaryModeId);
   const showChest = Boolean(user) && statusReady && !isNewcomer;
-  const secondaryCount = DAILY_MODES.filter((mode) => mode.id !== primaryMode?.id).length;
 
   return (
     // No full-page opacity-0 entrance: the hub appears with its content
@@ -225,15 +224,33 @@ export function DailyChallengeLanding({
       className="flex-1 flex flex-col items-center px-3 py-2 sm:px-4 sm:py-2 pb-bottom-stack sm:pb-2 max-w-3xl mx-auto w-full relative gap-3"
     >
       <DailyHubHeader />
-      <DailyHubIntro />
-
-      <DailyMissionsHeader completedCount={completedCount} total={REQUIRED_COUNT} ready={statusReady} />
 
       {/* Score Gauntlet Banner: shown when arriving via a challenge share link.
           Nested empty Suspense so useSearchParams does not deopt the hub SSR. */}
       <Suspense fallback={null}>
         <DailyShareDecorations t={t} />
       </Suspense>
+
+      <DailyWorld
+        lang={currentLanguage}
+        t={t as never}
+        animate={!reducedMotion}
+        day={day}
+        ready={statusReady}
+        modes={DAILY_MODES.map((mode) => ({
+          id: mode.id,
+          title: t(mode.titleKey),
+          art: mode.art,
+          accent: mode.accent,
+          optional: Boolean(mode.optional),
+          state: mode.id === 'word-hunt' && wordHuntStatus === 'lost' ? 'lost' : playedById[mode.id] ? 'done' : mode.id === primaryMode?.id ? 'next' : 'todo',
+          score: local.scores[mode.id] ?? null,
+          busy: mode.id === 'word-hunt' ? dailyStatus.loading : false,
+          onPlay: () => playMode(mode),
+        }))}
+        streak={{ loading: streakView.loading, current: streakView.current, nextChest: streakView.milestone?.next ?? null }}
+        progress={{ done: completedCount, total: REQUIRED_COUNT }}
+      />
 
       {statusReady ? (
         <>
@@ -248,8 +265,6 @@ export function DailyChallengeLanding({
           </button>
         )}
 
-        {isNewcomer && primaryMode && <NewcomerTip modeTitle={t(primaryMode.titleKey)} />}
-
         {completedCount >= REQUIRED_COUNT && wordHuntStatus !== 'lost' && !dayCleared && (
           <p className="w-full text-center text-sm font-black text-neo-lime" data-testid="required-done-note">
             {t('daily.hub.requiredDone')}
@@ -257,49 +272,6 @@ export function DailyChallengeLanding({
         )}
 
         {dayCleared && <DailyAllClearCard streak={streakView.current} />}
-
-        {/* Primary hero card — the one mode to play right now, selected by pickPrimaryMode */}
-        {primaryMode && (
-          <QuestCard
-            challengeId={primaryMode.id}
-            icon={MODE_ICON[primaryMode.id]}
-            title={t(primaryMode.titleKey)}
-            tagline={t(primaryMode.descKey)}
-            color={primaryMode.accent}
-            status={primaryMode.id === 'word-hunt' ? wordHuntStatus : playedById[primaryMode.id] ? 'won' : 'new'}
-            isLoadingStatus={primaryMode.id === 'word-hunt' ? dailyStatus.loading : false}
-            onPlay={() => playMode(primaryMode)}
-            timeMode={primaryMode.timed ? 'timed' : 'relaxed'}
-            timeModeLabel={t(primaryMode.timed ? 'daily.hub.timed' : 'daily.hub.noTimer')}
-            previewImageUrl={primaryMode.art}
-            buttonText={t('daily.hub.play')}
-            delay={0.15}
-          />
-        )}
-
-        {/* Every other mode once, in play order; bonus modes are tagged. */}
-        <div
-          className={`w-full grid gap-3 ${secondaryCount === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}
-          data-testid="secondary-modes"
-        >
-          {DAILY_MODES
-            .filter((mode) => mode.id !== primaryMode?.id)
-            .map((mode, i) => (
-              <CompactModeRow
-                key={mode.id}
-                modeId={mode.id}
-                icon={MODE_ICON[mode.id]}
-                title={t(mode.titleKey)}
-                color={mode.accent}
-                artUrl={mode.art}
-                onPlay={() => playMode(mode)}
-                played={playedById[mode.id]}
-                badge={mode.optional ? t('daily.hub.bonusTag') : undefined}
-                doneLabel={t('daily.journeyDone')}
-                delay={0.25 + i * 0.05}
-              />
-            ))}
-        </div>
 
         {/* A cleared day shows its chest inside the all-clear card. */}
         {!dayCleared && <TodayChestCard progress={chestProgress} />}
@@ -313,6 +285,8 @@ export function DailyChallengeLanding({
           <div className="w-full h-14 rounded-xl skeleton" />
         </div>
       )}
+
+      <DailyHubIntro />
 
       <LeaderboardTeaser
         key={day}

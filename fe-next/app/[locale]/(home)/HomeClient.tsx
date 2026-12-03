@@ -12,6 +12,7 @@ import type { LandingInitialData } from '@/lib/landing/fetchLandingData';
  */
 const HomePageClient = dynamic(() => import('../PageClient'), { ssr: true });
 
-export default function HomeClient({ initialData }: { initialData?: LandingInitialData }) {
-  return <HomePageClient initialData={initialData} />;
+/** `day` is today's puzzle day as the server saw it, so the poster's colour and costume are in the HTML. */
+export default function HomeClient({ initialData, day }: { initialData?: LandingInitialData; day?: string }) {
+  return <HomePageClient initialData={initialData} day={day} />;
 }

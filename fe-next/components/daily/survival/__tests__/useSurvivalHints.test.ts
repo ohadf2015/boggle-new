@@ -138,6 +138,15 @@ describe('useSurvivalHints', () => {
       expect(nextClue?.cost).toBe(2);
     });
 
+    it('Given a hinted slot the player later also finds, Then it is counted once and letters can still be revealed', () => {
+      const { result, rerender } = renderHook((props: { accumulatedClues: Map<number, { letter: string; type: string }> }) =>
+        useSurvivalHints({ ...defaultProps, ...props }), { initialProps: { accumulatedClues: new Map() } });
+      act(() => { result.current[1].autoRevealLetter(); });
+      rerender({ accumulatedClues: new Map([[0, { letter: 'A', type: 'green' }], [1, { letter: 'P', type: 'green' }], [2, { letter: 'P', type: 'green' }]]) });
+      // Hidden: positions 3 and 4. Counting slot 0 twice left one, which ended letter reveals early.
+      expect(result.current[1].getNextAffordableClue(1)?.id).toBe('reveal_letter');
+    });
+
     it('should return null when tier 1 exhausted but tokens < 2 (save for tier 2)', () => {
       const { result } = renderHook(() => useSurvivalHints(defaultProps));
 

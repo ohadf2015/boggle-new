@@ -80,7 +80,7 @@ describe('ConnectionsDailyChallenge — finished day stays finished', () => {
     render(<ConnectionsDailyChallenge />);
 
     expect(screen.getByText('connections.daily.completeTough')).toBeTruthy();
-    expect(screen.queryByTestId('daily-progress')).toBeNull();
+    expect(screen.queryByTestId('daily-score')).toBeNull();
     expect(submitDailyScore).not.toHaveBeenCalled();
     // The board still loads for the restored results.
     await waitFor(() => expect(fetchDailyLeaderboard).toHaveBeenCalled());
@@ -92,7 +92,7 @@ describe('ConnectionsDailyChallenge — finished day stays finished', () => {
       JSON.stringify({ kind: 'regular', score: 5, solvedCount: 1, outcomes: [], streak: 1, rank: null }),
     );
     render(<ConnectionsDailyChallenge />);
-    expect(screen.getByTestId('daily-progress')).toBeTruthy();
+    expect(screen.getByTestId('daily-score')).toBeTruthy();
   });
 
   it('given the run ends, then the host is told it is terminal (also on a restored revisit)', async () => {

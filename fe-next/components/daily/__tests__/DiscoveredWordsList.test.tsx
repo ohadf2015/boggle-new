@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { DiscoveredWordsList } from '../DiscoveredWordsList';
 import type { WordDiscovery } from '../survival/types';
 
@@ -19,8 +19,6 @@ vi.mock('framer-motion', () => ({
 const t = (key: string) => {
   const dict: Record<string, string> = {
     'wordHunt.mobile.found': 'Found',
-    'common.show': 'Show',
-    'common.hide': 'Hide',
   };
   return dict[key] ?? key;
 };
@@ -48,12 +46,11 @@ describe('DiscoveredWordsList', () => {
     expect(chips[1]).toHaveTextContent('old');
   });
 
-  it('toggles obfuscation — words become bullets on Hide click', () => {
+  // 0 taps on Hide in 90 days: the row shows the words with no toggle.
+  it('has no show/hide toggle', () => {
     render(<DiscoveredWordsList words={[makeWord('puzzle', 1)]} t={t} />);
     expect(screen.getByText('puzzle')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Hide'));
-    expect(screen.queryByText('puzzle')).not.toBeInTheDocument();
-    expect(screen.getByText('••••••')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('Given many found words, Then they stay on one row that scrolls sideways (never wraps and grows taller)', () => {

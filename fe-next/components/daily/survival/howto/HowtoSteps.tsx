@@ -95,6 +95,12 @@ export function LessonClueStep({
 
   return (
     <div className="flex flex-col items-center gap-4">
+      {!cleared && (
+        <div data-testid="howto-goal" className="text-center">
+          <p className="font-display text-sm font-black uppercase tracking-wide text-neo-cyan">{t('tutorial.wordHunt.howto.goalTitle')}</p>
+          <p className="text-xs font-bold text-neo-white/70">{t('tutorial.wordHunt.howto.goalClues')}</p>
+        </div>
+      )}
       <HiddenWord
         length={lesson.target.length}
         revealed={cleared ? greens : NO_GREENS}

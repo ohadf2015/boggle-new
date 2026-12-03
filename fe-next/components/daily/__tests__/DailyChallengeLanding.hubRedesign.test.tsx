@@ -129,10 +129,9 @@ describe('DailyChallengeLanding — Hub Redesign', () => {
     expect(screen.getByText(/today['\s]s puzzles/i)).toBeInTheDocument();
   });
 
-  it('shows the date once, on the date card, not as a raw ISO string', () => {
+  it('never shows the day as a raw ISO string', () => {
     const { container } = renderComponent();
     expect(container.textContent).not.toMatch(/20\d{2}-\d{2}-\d{2}/);
-    expect(screen.getByTestId('date-card')).toHaveTextContent('JAN15');
   });
 
   it('should render three game cards in order: Word Hunt, Word Wheel, Word Tower', () => {

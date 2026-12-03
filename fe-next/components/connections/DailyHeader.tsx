@@ -105,9 +105,11 @@ export default function DailyHeader({
           >
             {score}
           </m.span>
-          <span data-testid="daily-progress" className="font-mono text-sm font-bold tabular-nums text-neo-cyan">
-            {currentIndex + 1} / {total}
-          </span>
+          {variant === 'rail' && (
+            <span data-testid="daily-progress" className="font-mono text-sm font-bold tabular-nums text-neo-cyan">
+              {currentIndex + 1} / {total}
+            </span>
+          )}
         </div>
       </div>
 
@@ -117,9 +119,10 @@ export default function DailyHeader({
           {hearts}
         </>
       ) : (
+        // The phone bar shows the rank only for a rank-up; the track below already shows the journey.
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <RankBadge compact standing={standing} rankUpId={rankUpId} onRankUpShown={onRankUpShown} />
+            {rankUpId && <RankBadge compact standing={standing} rankUpId={rankUpId} onRankUpShown={onRankUpShown} />}
           </div>
           {hearts}
         </div>

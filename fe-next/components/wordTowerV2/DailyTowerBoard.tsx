@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Hammer, Trophy } from 'lucide-react';
+import { Hammer, Trophy, Medal, Building2 } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { getWithAuth } from '@/utils/authFetch';
@@ -20,7 +20,7 @@ interface Row extends DailyRivalRow {
 type T = (key: string, params?: Record<string, string | number>) => string;
 
 const TOP = 5;
-const MEDAL = ['🥇', '🥈', '🥉'];
+const MEDAL = ['bg-neo-yellow', 'bg-neo-cream', 'bg-neo-orange'];
 const SUGGEST_KEY = { ahead: 'wreckAhead', chasing: 'wreckChasing', leader: 'wreckLeader' } as const;
 
 /**
@@ -105,7 +105,7 @@ export function DailyTowerBoard({
               }`}
             >
               <span className="w-7 text-center text-base font-black tabular-nums">
-                {r.rank <= 3 ? <span aria-label={`#${r.rank}`}>{MEDAL[r.rank - 1]}</span> : `#${r.rank}`}
+                {r.rank <= 3 ? <span aria-label={`#${r.rank}`} className={`inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-neo-black text-xs font-black text-neo-black ${MEDAL[r.rank - 1]}`}><Medal aria-hidden className="h-3.5 w-3.5" /></span> : `#${r.rank}`}
               </span>
               {!r.isGuest ? (
                 <Avatar customAvatar={r.avatarConfig ?? undefined} userId={r.username} size="sm" disableEffects className="shrink-0 rounded-full border border-neo-black" />
@@ -115,7 +115,7 @@ export function DailyTowerBoard({
                   className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-neo-black text-sm"
                   style={{ backgroundColor: r.avatarColor ?? '#6366f1' }}
                 >
-                  {r.avatarEmoji ?? '🏗️'}
+                  {r.avatarEmoji ?? <Building2 aria-hidden className="h-4 w-4 text-neo-white" />}
                 </span>
               )}
               <span className="min-w-0 flex-1 truncate text-sm font-bold">{r.username}</span>

@@ -87,6 +87,26 @@ describe('Word Hunt board motion', () => {
     expect(css).toMatch(/\[data-live-tier='3'\][^{]*\{\s*--rib:\s*var\(--neo-yellow\)/);
   });
 
+  describe('when a word is accepted', () => {
+    const goodRules = () => rules().filter(([sel]) => /data-verdict='good'\]/.test(sel) && /data-state='held'/.test(sel));
+
+    it('Then the path tiles hop one after another, slow enough to read as a sequence, inside the verdict hold', () => {
+      const steps = goodRules().map(([, body]) => body.match(/animation-delay:\s*calc\(var\(--i\)\s*\*\s*(\d+)ms\)/)).filter(Boolean);
+      expect(steps.length).toBeGreaterThan(0);
+      for (const [, body] of goodRules()) {
+        const dur = body.match(/animation:[^;]*?(\d+)ms/);
+        const step = body.match(/animation-delay:\s*calc\(var\(--i\)\s*\*\s*(\d+)ms\)/);
+        if (!dur || !step) continue;
+        expect(Number(step[1])).toBeGreaterThanOrEqual(40);
+        expect(Number(dur[1]) + 6 * Number(step[1])).toBeLessThanOrEqual(700);
+      }
+    });
+
+    it('Then each path tile rings as it hops', () => {
+      expect(goodRules().some(([sel, body]) => /::after/.test(sel) && animationNames(body).includes('tilePing'))).toBe(true);
+    });
+  });
+
   describe('when the hidden word is found', () => {
     const targetRules = () => rules().filter(([sel]) => /data-verdict='target'/.test(sel));
     const targetAnimations = () => targetRules().flatMap(([, body]) => animationNames(body));

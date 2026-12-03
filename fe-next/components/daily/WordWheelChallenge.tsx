@@ -41,7 +41,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useHideNavigation } from '@/contexts/NavigationContext';
 import type { WordWheelEffect } from './WordWheelEffectsCanvas';
 import { usePracticeFlag } from '@/hooks/usePracticeFlag';
-import { useDailyModePlayed } from '@/hooks/useDailyModePlayed';
 import { useInterstitialAd } from '@/hooks/useInterstitialAd';
 import PracticeBadge from '@/components/practice/PracticeBadge';
 import { useDesktopLayout } from '@/hooks/useDesktopLayout';
@@ -177,16 +176,6 @@ const WordWheelChallenge: React.FC = () => {
       if (typeof window !== 'undefined') window.location.assign(`/${language}/daily`);
     }
   }, [router, language, puzzle, isPractice, gameLang, setGameActive]);
-
-  // Cross-promo gate: has the player finished today's Word Hunt (this language)?
-  // Resolved localStorage-first, then server-of-record (cross-device) — so the
-  // CTA flips to "Back to Daily Hub" even when this device never stored it.
-  const hasPlayedWH = useDailyModePlayed('word-hunt', language as Language, {
-    isAuthenticated,
-    playerId: profile?.id,
-    guestFingerprint,
-    isPractice,
-  });
 
   // Daily guest identity (utils/dailyChallenge/guestPlayer) — the SAME fingerprint
   // Word Hunt records guests under, so a guest's hunt + wheel rows merge on the
@@ -424,14 +413,10 @@ const WordWheelChallenge: React.FC = () => {
             puzzleNumber={puzzleNumber}
             puzzleDate={puzzleDate}
             language={language as Language}
-            hasPlayedWordHunt={hasPlayedWH}
             currentPlayerId={isAuthenticated && profile ? profile.id : null}
             currentGuestFingerprint={!isAuthenticated ? guestFingerprint : null}
             isAuthenticated={isAuthenticated}
-            streakDays={getDailyStreak().currentStreak}
-            isFirstCompletion={getDailyStreak().totalDailiesCompleted <= 1}
             alreadyPlayed={phase === 'already-played'}
-            isCatchup={isCatchup}
             leaderboardKey={leaderboardKey}
             onPracticeAgain={isPractice ? handlePracticeAgain : undefined}
           />

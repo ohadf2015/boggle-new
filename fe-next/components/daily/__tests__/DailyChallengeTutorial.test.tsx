@@ -83,6 +83,14 @@ describe('Word Hunt first-play lesson', () => {
     expect(screen.queryByRole('button', { name: 'tutorial.wordHunt.howto.next' })).not.toBeInTheDocument();
   });
 
+  it('given a first open, then step 1 names the goal before asking for a short word', () => {
+    setup();
+    const goal = screen.getByTestId('howto-goal');
+    expect(goal.textContent).toContain('tutorial.wordHunt.howto.goalTitle');
+    expect(goal.textContent).toContain('tutorial.wordHunt.howto.goalClues');
+    expect(goal.compareDocumentPosition(screen.getByText('tutorial.wordHunt.lesson.clueTitle')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('given step 1, when the short word is traced, then it heals and drops its clue letters into the hidden word', () => {
     const { container } = setup();
     const before = life();

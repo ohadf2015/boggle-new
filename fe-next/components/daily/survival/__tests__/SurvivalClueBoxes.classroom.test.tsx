@@ -22,7 +22,6 @@ const base = {
   attempts: [attempt],
   accumulatedClues: clues,
   revealedLetters: new Set<number>(),
-  knownLetters: new Set<string>(['O']),
   latestAttemptFeedback: [{ letter: 'H', feedback: 'gray' }, { letter: 'O', feedback: 'yellow' }] as never,
   isClueGaining: false,
   skipAnimations: true,

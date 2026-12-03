@@ -12,9 +12,11 @@ import { LANDING_NAMESPACES, LANDING_EXTRA_KEYS } from '@/lib/i18n/landingNamesp
 
 const LOCALES = { en, he, sv, ja, es, ru } as Record<string, Record<string, unknown>>;
 const DIR = join(__dirname, '..');
-const SOURCES = readdirSync(DIR)
-  .filter((f) => f.endsWith('.tsx') || f.endsWith('.ts'))
-  .map((f) => ({ file: f, text: readFileSync(join(DIR, f), 'utf8') }));
+const SOURCES = [DIR, join(DIR, 'event')].flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.tsx') || f.endsWith('.ts'))
+    .map((f) => ({ file: f, text: readFileSync(join(dir, f), 'utf8') })),
+);
 
 function lookup(obj: Record<string, unknown>, key: string): unknown {
   return key.split('.').reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), obj);
@@ -35,7 +37,7 @@ describe('home play copy', () => {
   });
 
   it('finds the keys it guards', () => {
-    expect(KEYS).toContain('homePlay.heroLine');
+    expect(KEYS).toContain('homePlay.event.pull');
   });
 
   it.each(Object.keys(LOCALES))('every t() key the home uses exists in %s', (locale) => {

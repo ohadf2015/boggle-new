@@ -21,7 +21,6 @@ const base = {
   attempts: [attempt],
   accumulatedClues: new Map<number, AccumulatedClue>(),
   revealedLetters: new Set<number>(),
-  knownLetters: new Set<string>(),
   latestAttemptFeedback: [{ letter: 'H', feedback: 'gray' }] as never,
   isClueGaining: false,
   skipAnimations: true,

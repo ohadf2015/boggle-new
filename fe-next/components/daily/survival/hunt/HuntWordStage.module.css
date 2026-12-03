@@ -5,6 +5,16 @@
   .field[data-size='desktop'] { --hunt-stage-h: 86px; }
 }
 
+/* Short phones: a slimmer stage gives the board its height back. */
+@media (max-height: 760px) {
+  .field:not([data-size='desktop']) { --hunt-stage-h: 66px; }
+  .stage:not([data-size='desktop']) { padding-top: 2px; }
+  .stage:not([data-size='desktop']) .pill { min-height: 38px; padding: 2px 14px; box-shadow: 4px 4px 0 var(--ink); }
+  .stage:not([data-size='desktop']) .prompt { padding: 4px 12px; font-size: 13px; border-radius: 12px; }
+  .stage:not([data-size='desktop']) .word { font-size: clamp(18px, calc(40px - var(--n) * 2.5px), 26px); }
+  .stage:not([data-size='desktop']) .long { top: calc(100% + 4px); }
+}
+
 .stage {
   --ink: #0b0b1a;
   --fill: #fffef0;
@@ -214,6 +224,12 @@
   animation: burstPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* A combo steps the celebration up: a bigger punch and a wider burst each tier. */
+.stage[data-combo] .pill { animation: pillPunchBig 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.stage[data-combo='1'] .burst { width: 180px; height: 180px; margin: -90px 0 0 -90px; }
+.stage[data-combo='2'] .burst { width: 220px; height: 220px; margin: -110px 0 0 -110px; background: repeating-conic-gradient(var(--neo-pink) 0deg 10deg, transparent 10deg 30deg); }
+.stage[data-combo='3'] .burst { width: 260px; height: 260px; margin: -130px 0 0 -130px; background: repeating-conic-gradient(var(--neo-cyan) 0deg 10deg, transparent 10deg 20deg, var(--neo-pink) 20deg 30deg, transparent 30deg 40deg); }
+
 .stage[data-lucky='true'] .burst {
   width: 210px;
   height: 210px;
@@ -330,6 +346,12 @@
 @keyframes pillPunch {
   0% { transform: rotate(-1.5deg) scale(1); }
   40% { transform: rotate(1deg) scale(1.12); }
+  100% { transform: rotate(-1.5deg) scale(1); }
+}
+@keyframes pillPunchBig {
+  0% { transform: rotate(-1.5deg) scale(1); }
+  35% { transform: rotate(2.5deg) scale(1.24); }
+  65% { transform: rotate(-2.5deg) scale(0.97); }
   100% { transform: rotate(-1.5deg) scale(1); }
 }
 @keyframes pillStamp {

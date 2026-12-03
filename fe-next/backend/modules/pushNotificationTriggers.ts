@@ -49,6 +49,7 @@ export type PushNotificationType =
   | 'curator_assigned'
   | 'word_tower_wreck'
   | 'word_tower_pass'
+  | 'daily_pass'
   | 'rival_ping'
   | 'world_record_broken'
   | 'admin_alert';
@@ -70,6 +71,7 @@ const NOTIFICATION_TYPE_MAP: Record<PushNotificationType, string> = {
   turn_reminder: 'social',
   word_tower_wreck: 'social',
   word_tower_pass: 'social',
+  daily_pass: 'social',
   rival_ping: 'social',
   world_record_broken: 'social',
   admin_alert: 'system',
@@ -237,6 +239,7 @@ type PreferenceCategory =
 
 const CATEGORY_MAP: Partial<Record<PushNotificationType, PreferenceCategory>> = {
   daily_challenge: 'daily_challenge',
+  daily_pass: 'daily_challenge',
   friend_request: 'friend_invites',
   friend_accepted: 'friend_invites',
   game_invite: 'friend_invites',
@@ -868,6 +871,26 @@ export async function notifyWordTowerPass(
       deepLink: '/word-tower',
     },
   }, 'both', passerUserId);
+}
+
+/** Someone moved ahead of you on today's daily board. The caller caps it at one per day per recipient. */
+export async function notifyDailyPass(
+  victimUserId: string,
+  passerName: string,
+  gap: number,
+  date: string,
+  passerUserId?: string
+): Promise<void> {
+  const locale = await getUserLocale(victimUserId);
+  return triggerPush(victimUserId, 'daily_pass', {
+    title: translatePush(locale, 'dailyPass.title', { passer: passerName }),
+    body: translatePush(locale, 'dailyPass.body', { passer: passerName, gap }),
+    imageUrl: mascotImageUrl('celebration'),
+    data: {
+      type: 'daily_pass',
+      deepLink: '/daily',
+    },
+  }, 'both', passerUserId, `daily_pass:${date}`);
 }
 
 /** A canned taunt from one rival to another. The route has already checked blocks, students and limits. */

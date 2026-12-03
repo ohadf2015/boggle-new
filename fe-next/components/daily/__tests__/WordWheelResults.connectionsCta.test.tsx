@@ -209,11 +209,11 @@ describe('WordWheelResults — Connections daily follow-up CTA', () => {
      * the hub link (next-quest-all-clear) only appears once ALL FOUR modes are
      * played.
      */
-    it('shows Back to Daily Hub only when every mode is done', () => {
+    it('makes sharing the one primary step once every mode is done', () => {
       playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
       renderResults();
       expect(screen.queryByTestId('next-quest-cta')).not.toBeInTheDocument();
-      expect(screen.getByTestId('next-quest-all-clear')).toHaveAttribute('href', '/en/daily');
+      expect(screen.getByTestId('next-quest-all-clear-share')).toBeInTheDocument();
     });
 
     /*

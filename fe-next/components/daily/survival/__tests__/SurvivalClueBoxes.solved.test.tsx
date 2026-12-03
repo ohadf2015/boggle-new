@@ -10,7 +10,6 @@ const base = {
   attempts: [{ word: 'PLATE', isDiscovery: false, feedback: [] } as never],
   accumulatedClues: new Map(),
   revealedLetters: new Set<number>(),
-  knownLetters: new Set<string>(),
   isClueGaining: false,
   skipAnimations: false,
   gameDir: 'ltr' as const,

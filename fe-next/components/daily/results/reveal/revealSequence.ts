@@ -14,6 +14,18 @@ export const REVEAL_TIMELINE_MS: Record<RevealStage, number> = {
   5: 2300,
 };
 
+/** A revisit replays the same beats, compressed: the screen should never open flat. */
+export const REVEAL_SHORT_MS: Record<RevealStage, number> = {
+  0: 0,
+  1: 80,
+  2: 300,
+  3: 420,
+  4: 560,
+  5: 850,
+};
+
+export type RevealPace = 'full' | 'short';
+
 export interface RevealSequence {
   stage: RevealStage;
   done: boolean;
@@ -22,7 +34,7 @@ export interface RevealSequence {
   skip: () => void;
 }
 
-export function useRevealSequence(active: boolean): RevealSequence {
+export function useRevealSequence(active: boolean, pace: RevealPace = 'full'): RevealSequence {
   const [stage, setStage] = useState<RevealStage>(active ? REVEAL.start : REVEAL.done);
   const [skipped, setSkipped] = useState(false);
 
@@ -31,11 +43,12 @@ export function useRevealSequence(active: boolean): RevealSequence {
       setStage(REVEAL.done);
       return;
     }
+    const timeline = pace === 'short' ? REVEAL_SHORT_MS : REVEAL_TIMELINE_MS;
     const timers = ([REVEAL.score, REVEAL.stats, REVEAL.stamp, REVEAL.details, REVEAL.done] as RevealStage[]).map((s) =>
-      setTimeout(() => setStage((cur) => (cur < s ? s : cur)), REVEAL_TIMELINE_MS[s]),
+      setTimeout(() => setStage((cur) => (cur < s ? s : cur)), timeline[s]),
     );
     return () => timers.forEach(clearTimeout);
-  }, [active]);
+  }, [active, pace]);
 
   const skip = useCallback(() => {
     setStage((cur) => {

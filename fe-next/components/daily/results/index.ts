@@ -25,7 +25,6 @@ export type {
   WordHuntStats,
   DailyWordHuntResultsProps,
   CoinReward,
-  ResultTab,
   LanguageOption,
   ShareImageResult,
 } from './types';

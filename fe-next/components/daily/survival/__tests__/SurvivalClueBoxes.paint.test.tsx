@@ -21,7 +21,6 @@ const props = {
   attempts: [] as { word: string; feedback: LetterFeedback[]; timestamp: number }[],
   accumulatedClues: new Map<number, AccumulatedClue>(),
   revealedLetters: new Set<number>(),
-  knownLetters: new Set<string>(),
   latestAttemptFeedback: null as LetterFeedback[] | null,
   isClueGaining: false,
   skipAnimations: true,

@@ -2,7 +2,6 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { HomePreview } from '../HomePreview';
-import { DailyBlock } from '../DailyBlock';
 import { StreakWeekStrip } from '@/components/streak/StreakWeekStrip';
 import { weekStrip } from '@/lib/daily/streakRewards';
 
@@ -26,13 +25,17 @@ vi.mock('@/utils/profileStorage', () => ({ getOrCreateStoredCustomAvatar: () => 
 vi.mock('@/utils/onboardingStorage', () => ({ hasSupabaseSession: () => false }));
 vi.mock('@/utils/accountAvatarCache', () => ({ readLastAccountAvatar: () => null }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn(), trackLandingCtaClick: vi.fn() }));
-vi.mock('../PlayHero', () => ({ PlayHero: () => <div data-testid="slot-hero" /> }));
-vi.mock('../FriendsBlock', () => ({ FriendsBlock: () => <div data-testid="slot-friends" /> }));
+const heroProps = vi.hoisted(() => ({ cleared: undefined as boolean | null | undefined }));
+vi.mock('../EventHero', () => ({ EventHero: (p: { cleared: boolean | null }) => { heroProps.cleared = p.cleared; return <div data-testid="slot-hero" />; } }));
+const daily = vi.hoisted(() => ({ today: { wordHunt: false, wordWheel: false, wordTower: false, connections: false } }));
+vi.mock('@/hooks/useDailyPlayedStatus', () => ({ useDailyPlayedStatus: () => ({ today: daily.today, loading: false }) }));
+vi.mock('@/hooks/useStreakView', () => ({ useStreakView: () => ({ current: 4, loading: false, playedToday: true, atRisk: false, freezeSaved: null }) }));
+vi.mock('@/components/streak/StreakSavedToast', () => ({ StreakSavedToast: () => null }));
+vi.mock('@/components/streak/StreakMilestoneCheer', () => ({ StreakMilestoneCheer: () => null }));
 vi.mock('../ClassroomStrip', () => ({ ClassroomStrip: () => <div data-testid="slot-classroom" /> }));
 vi.mock('../MoreGames', () => ({ MoreGames: () => <div data-testid="slot-games" /> }));
 vi.mock('@/components/daily/WeeklyThemeCard', () => ({ WeeklyThemeCard: () => <div data-testid="slot-weekly" /> }));
 vi.mock('@/components/landing/fresh/FreshAdSlot', () => ({ FreshAdSlot: () => <div data-testid="slot-ad" /> }));
-vi.mock('@/components/landing/home/HomeAdventureCard', () => ({ HomeAdventureCard: () => <div data-testid="slot-adventure" /> }));
 vi.mock('@/components/education/HomeEducationCardConnected', () => ({ HomeEducationCardConnected: () => null }));
 vi.mock('next/dynamic', () => ({ default: () => () => null }));
 
@@ -58,10 +61,11 @@ describe('Home at phone width', () => {
     }
   });
 
-  it('Given a long translation, then the daily button wraps on a phone instead of pushing the card wider', () => {
-    render(<DailyBlock lang="en" t={t} streak={3} streakLoading={false} />);
-    const cta = screen.getByRole('link', { name: /homeFresh\.sections\.daily\.cta/ });
-    expect(classes(cta)).not.toContain('whitespace-nowrap');
-    expect(classes(cta)).toContain('max-w-full');
+  it('Given a quick round kept the streak but no daily was played, then the poster still offers the daily', () => {
+    render(<HomePreview />);
+    expect(heroProps.cleared).toBe(false);
+    daily.today = { ...daily.today, wordWheel: true };
+    render(<HomePreview />);
+    expect(heroProps.cleared).toBe(true);
   });
 });

@@ -9,7 +9,7 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { SurvivalClueBoxes } from '../SurvivalClueBoxes';
 import type { AccumulatedClue } from '../types';
 
@@ -20,7 +20,6 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
     attempts: [],
     accumulatedClues: new Map<number, AccumulatedClue>(),
     revealedLetters: new Set<number>(),
-    knownLetters: new Set<string>(),
     latestAttemptFeedback: null,
     showFeedbackOverlay: false,
     isClueGaining: false,
@@ -55,7 +54,7 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
     );
 
     // Count how many 'A' letters are displayed
-    const allAs = screen.getAllByText('A');
+    const allAs = within(screen.getByTestId('clue-boxes')).getAllByText('A');
     // Should show at most 1 'A' (the green one), since target only has 1 'A'
     // and we already found it as green
     expect(allAs.length).toBe(1);
@@ -94,7 +93,7 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
     );
 
     // Count 'P' letters - should be at most 2 (the target has 2 Ps)
-    const allPs = screen.getAllByText('P');
+    const allPs = within(screen.getByTestId('clue-boxes')).getAllByText('P');
     expect(allPs.length).toBeLessThanOrEqual(2);
 
     // Count yellow boxes - should be 0 since both Ps are green
@@ -102,7 +101,7 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
     expect(yellowBoxes.length).toBe(0);
   });
 
-  it('should allow yellows for remaining occurrences when not all are green', () => {
+  it('should allow yellows only for copies the player has actually seen', () => {
     // Target: "APPLE" (two 'P's at positions 1 and 2)
     // Only position 1 has green P, so position 0 can have yellow P
     const attempts = [
@@ -134,16 +133,10 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
       />
     );
 
-    // Should show 2 Ps total: 1 green (accumulated) + 1 yellow (persisted)
-    const allPs = screen.getAllByText('P');
-    expect(allPs.length).toBe(2);
-
-    // Count by color
-    const greenPs = allPs.filter(el => el.closest('div')?.classList.contains('bg-emerald-400'));
-    const yellowPs = allPs.filter(el => el.closest('div')?.classList.contains('bg-amber-400'));
-
-    expect(greenPs.length).toBe(1);
-    expect(yellowPs.length).toBe(1);
+    // One P seen, one P placed: the seen one may be the placed one, so no yellow hints at a second P.
+    const allPs = within(screen.getByTestId('clue-boxes')).getAllByText('P');
+    expect(allPs.length).toBe(1);
+    expect(allPs[0].closest('div')?.classList.contains('bg-emerald-400')).toBe(true);
   });
 
   it('should not show any yellows when all occurrences are found as green', () => {
@@ -180,14 +173,14 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
     );
 
     // Should show A and E as green only (no yellows)
-    const greenA = screen.getByText('A').closest('div');
-    const greenE = screen.getByText('E').closest('div');
+    const greenA = within(screen.getByTestId('clue-boxes')).getByText('A').closest('div');
+    const greenE = within(screen.getByTestId('clue-boxes')).getByText('E').closest('div');
 
     expect(greenA).toHaveClass('bg-emerald-400');
     expect(greenE).toHaveClass('bg-emerald-400');
 
     // No yellow boxes should exist for A or E
-    const allBoxes = screen.getAllByText(/[AE]/).map(el => el.closest('div'));
+    const allBoxes = within(screen.getByTestId('clue-boxes')).getAllByText(/[AE]/).map(el => el.closest('div'));
     const yellowBoxes = allBoxes.filter(box => box?.classList.contains('bg-amber-400'));
     expect(yellowBoxes.length).toBe(0);
   });
@@ -221,7 +214,7 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
     );
 
     // Should show exactly 3 'A's (target has 3)
-    const allAs = screen.getAllByText('A');
+    const allAs = within(screen.getByTestId('clue-boxes')).getAllByText('A');
     expect(allAs.length).toBe(3);
 
     // All 3 should be green (they're at the correct positions)
@@ -272,7 +265,7 @@ describe('SurvivalClueBoxes - Yellow Letter Count Limiting', () => {
     );
 
     // APPLE has 2 Ps, so we can show at most 2 yellow Ps
-    const allPs = screen.getAllByText('P');
+    const allPs = within(screen.getByTestId('clue-boxes')).getAllByText('P');
     expect(allPs.length).toBeLessThanOrEqual(2);
   });
 });

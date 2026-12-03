@@ -28,7 +28,6 @@ const baseProps = {
   currentHint: { hint: '_ _ _ _ _', level: 0, unlockCost: 0 },
   attempts: [],
   accumulatedClues: new Map(),
-  knownLetters: new Set<string>(),
   latestAttemptFeedback: null,
   showFeedbackOverlay: false,
   lifePoints: 100,

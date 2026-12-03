@@ -42,6 +42,9 @@ import { HuntFinishOverlay } from './survival/hunt/HuntFinishOverlay';
 import { HuntFeedbackPill } from './survival/hunt/HuntFeedbackPill';
 import { HuntHintSlots } from './survival/hunt/HuntHintSlots';
 import { HuntRoundClock } from './survival/hunt/HuntRoundClock';
+import { HuntChaseChip } from './survival/hunt/HuntChaseChip';
+import { HuntLifeFlight } from './survival/hunt/HuntLifeFlight';
+import { useHuntChase } from './survival/hunt/useHuntChase';
 import { useGameTimer } from '@/hooks/useGameTimer';
 import { calculateWordScore } from '@/shared/utils/scoring';
 import PracticeCoachTip from '@/components/practice/PracticeCoachTip';
@@ -71,27 +74,13 @@ interface DailyWordHuntSurvivalProps {
   practice?: boolean;
   /** Previous-day run: no ads. */
   adFree?: boolean;
-  /**
-   * Quick Play only: other players' scores on this mode, shown as a live
-   * standing in the practice header. Undefined for the daily challenge.
-   */
+  /** Quick Play only: other players' scores on this mode, raced in the practice header. */
   rivals?: Array<{ username: string; score: number }>;
-  /**
-   * Suppress ModeCoach FTUE and PracticeCoachTip (Quick Play arcade).
-   * Independent of `practice` so life-drain can stay off without coach UI.
-   */
+  /** Suppress ModeCoach and PracticeCoachTip (Quick Play arcade), independent of `practice`. */
   hideModeCoach?: boolean;
-  /**
-   * True when `onQuit` resets state and stays on this page (Quick Play)
-   * instead of navigating away (standalone Daily Word Hunt). Flips the nav
-   * guard's phantom-history handling below — see the `leaving` comment.
-   */
+  /** `onQuit` stays on this page (Quick Play) instead of navigating away; flips the nav guard's history handling. */
   quitStaysOnPage?: boolean;
-  /**
-   * Quick Play: the round lasts this many seconds. A clock takes the life
-   * bar's place and the round ends unsolved when it runs out. Undefined for
-   * the daily challenge, which is life-drain survival with no clock.
-   */
+  /** Quick Play: round length in seconds; a clock replaces the life bar. Undefined for the daily (life drain). */
   timeLimitSec?: number;
 }
 
@@ -148,7 +137,12 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     disableLifeDrain: practice,
     gentleStart: gentle,
   });
-  extraLife.restoreRef.current = actions.restoreLife;
+  const { clueContainerRef, dismissNotification, gameDir, handleTooShort, setShowQuitConfirm, skipFinish } = actions;
+  const { restoreRef } = extraLife;
+  const { restoreLife } = actions;
+  useEffect(() => {
+    restoreRef.current = restoreLife;
+  }, [restoreRef, restoreLife]);
 
   const { endRound } = actions;
   const roundClock = useGameTimer({
@@ -176,12 +170,14 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     language,
     isGameOver: state.isGameOver,
     showQuitConfirm: state.showQuitConfirm,
-    setShowQuitConfirm: actions.setShowQuitConfirm,
+    setShowQuitConfirm,
     onQuit,
     quitStaysOnPage,
   });
 
-  const fx = useWordHuntFx(state, skipAnimations, calm);
+  const {
+    containerRef: fxContainerRef, canvasSize, pixiEffects, handleEffectsConsumed, flashTrigger, flashColor, shakingClues,
+  } = useWordHuntFx(state, skipAnimations, calm);
   const { stage, live: onStageLive, release: onStageRelease, liveWord } = useHuntStage({
     feedbackSeq: state.feedbackSeq,
     feedbackType: state.feedbackType,
@@ -211,12 +207,12 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
   });
 
   const pixiOverlay =
-    !skipAnimations && fx.canvasSize.width > 0 && fx.canvasSize.height > 0 ? (
+    !skipAnimations && canvasSize.width > 0 && canvasSize.height > 0 ? (
       <WordHuntEffectsCanvas
-        width={fx.canvasSize.width}
-        height={fx.canvasSize.height}
-        effects={fx.pixiEffects}
-        onEffectsConsumed={fx.handleEffectsConsumed}
+        width={canvasSize.width}
+        height={canvasSize.height}
+        effects={pixiEffects}
+        onEffectsConsumed={handleEffectsConsumed}
       />
     ) : null;
 
@@ -268,7 +264,7 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     stage,
     onLive: onStageLive,
     onRelease: onStageRelease,
-    onTooShort: actions.handleTooShort,
+    onTooShort: handleTooShort,
     typedWord: keyboardInput.typedWord,
     feedbackMessage: state.feedbackMessage,
     discoveredWords: state.discoveredWords,
@@ -277,11 +273,6 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     t,
   };
 
-  const rewardAnchor = useMemo(
-    () => <span id={fx.rewardId} className="absolute left-1/2 top-8 pointer-events-none" />,
-    [fx.rewardId],
-  );
-
   const finishOverlay = state.isGameOver ? (
     <HuntFinishOverlay
       outcome={state.hasWon ? 'win' : 'loss'}
@@ -289,7 +280,7 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
       language={language}
       tries={state.attempts.filter((a) => !a.isDiscovery).length}
       calm={calm}
-      onSkip={actions.skipFinish}
+      onSkip={skipFinish}
       timedOut={timed && !state.hasWon && roundClock.remainingTime <= 0}
       t={t}
     />
@@ -298,8 +289,8 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
   const notifications = (
     <AutoClueStack
       notifications={state.activeNotifications}
-      onDismiss={actions.dismissNotification}
-      direction={actions.gameDir}
+      onDismiss={dismissNotification}
+      direction={gameDir}
       t={t}
       language={language}
     />
@@ -336,6 +327,10 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     [state.discoveredWords],
   );
   const shownScore = timed ? roundScore : state.liveScore;
+  const chase = useHuntChase({
+    enabled: !inShell && !practice && !timed && !state.isGameOver,
+    puzzleDate, language, playerId: currentPlayerId ?? null, guestFingerprint: currentGuestFingerprint ?? null, liveScore: state.liveScore, wordsFound: state.discoveredWords.length,
+  });
 
   // A timed round has no life drain, so its bar would sit at 100 forever: the
   // clock takes that slot instead.
@@ -364,7 +359,8 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     <GameShell
       mode="hunt"
       accent="yellow"
-      left={
+      // The rails are hidden on a phone; mounting them there re-rendered and polled for nothing.
+      left={inShell && (
         <HuntLeftRail
           t={t}
           liveScore={shownScore}
@@ -373,19 +369,19 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
           attempts={state.attempts}
           rivals={rivals}
           daily={puzzleDate ? { puzzleDate, language, currentPlayerId: currentPlayerId ?? null, currentGuestFingerprint: currentGuestFingerprint ?? null } : undefined}
-          hints={inShell ? hintSlots : undefined}
+          hints={hintSlots}
         />
-      }
-      right={<HuntRightRail t={t} words={state.discoveredWords} />}
+      )}
+      right={inShell && <HuntRightRail t={t} words={state.discoveredWords} />}
     >
     <div
-      ref={fx.containerRef}
+      ref={fxContainerRef}
       className="relative flex-1 flex flex-col bg-neo-navy px-2 sm:px-4 overflow-x-clip overflow-y-auto pt-3 sm:pt-2 shell:p-0 shell:h-full shell:overflow-hidden"
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))' }}
     >
       {pixiOverlay}
       {puzzleDate && !practice && <HolidayBoardLayer grid={grid} puzzleDate={puzzleDate} language={language} foundWords={foundWords} />}
-      <ScreenFlashOverlay trigger={fx.flashTrigger} colorClass={fx.flashColor} />
+      <ScreenFlashOverlay trigger={flashTrigger} colorClass={flashColor} />
       {coach}
 
       <SurvivalHeader
@@ -399,23 +395,23 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
         practice={practice}
         hideScore={gentle && state.discoveredWords.length === 0}
         center={inShell ? statusBar : undefined}
+        chase={chase ? <HuntChaseChip standing={chase} t={t} /> : undefined}
         t={t}
       />
 
-      <div className={cn('shrink-0', fx.shakingClues && 'animate-neo-shake')}>
+      <div className={cn('shrink-0', shakingClues && 'animate-neo-shake')}>
         <SurvivalClueBoxes
-          ref={actions.clueContainerRef}
+          ref={clueContainerRef}
           currentHint={state.currentHint}
           targetWord={targetWord}
           attempts={state.attempts}
           accumulatedClues={state.accumulatedClues}
           revealedLetters={state.revealedLetters}
-          knownLetters={state.knownLetters}
           latestAttemptFeedback={state.latestAttemptFeedback}
           showFeedbackOverlay={state.showFeedbackOverlay}
           isClueGaining={state.isClueGaining}
           skipAnimations={calm}
-          gameDir={actions.gameDir}
+          gameDir={gameDir}
           explainRules={!timed}
           solvedWord={state.isGameOver && state.hasWon ? targetWord : null}
           language={language}
@@ -427,19 +423,8 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
         />
       </div>
 
-      {/* The word stage above the board already shows each verdict and its reason,
-          so a timed round and the desktop shell give this row and the hints to the board. */}
-      {!timed && !inShell && (
-        <HuntFeedbackPill
-          seq={state.feedbackSeq}
-          type={state.feedbackType}
-          message={state.feedbackMessage}
-          word={state.feedbackWord}
-          calm={calm}
-        />
-      )}
-
-      {!inShell && (!timed || state.showCategory || state.showExample) && hintSlots}
+      {/* No reserved rows above the board: the stage shows verdicts, and a revealed hint takes its line once. */}
+      {!inShell && (state.showCategory || state.showExample) && hintSlots}
 
       {!inShell && (
         <div data-testid={timed ? 'hunt-clock-row' : 'hunt-life-row'} className="shrink-0 overflow-x-clip">
@@ -453,8 +438,7 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
           size={inShell ? 'desktop' : 'phone'}
           stageOverlay={
             <>
-              {rewardAnchor}
-              {timed && stage.late && state.feedbackSeq === stage.late.seq && (
+              {stage.late && state.feedbackSeq === stage.late.seq && (
                 <div className="absolute inset-x-0 -top-7 z-10 pointer-events-none">
                   <HuntFeedbackPill
                     seq={stage.late.seq}
@@ -462,6 +446,7 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
                     message={state.feedbackMessage}
                     word={state.feedbackWord}
                     calm={calm}
+                    late
                   />
                 </div>
               )}
@@ -473,11 +458,12 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
 
       {/* Fixed height, not just a floor: the board is sized from what's left, so a
           slot that grows would shrink the board every time a word is found. */}
-      <div className="shrink-0 min-h-[64px] h-[64px] overflow-hidden shell:hidden" data-testid="wordhunt-discovered-words-slot">
+      <div className="shrink-0 min-h-[64px] h-[64px] cramped:min-h-[40px] cramped:h-[40px] overflow-hidden shell:hidden" data-testid="wordhunt-discovered-words-slot">
         {state.discoveredWords.length > 0 && <DiscoveredWordsList words={state.discoveredWords} t={t} />}
       </div>
 
       {!state.isGameOver && <HuntMascot feed={state} language={language} remainingTime={timed ? roundClock.remainingTime : null} />}
+      <HuntLifeFlight seq={state.feedbackSeq} amount={state.feedbackType === 'valid-word' ? state.discoveredWords[state.discoveredWords.length - 1]?.lifeGained ?? null : null} calm={calm} />
       {notifications}
       {quitDialog}
       {extraLifeModal}

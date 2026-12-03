@@ -15,6 +15,7 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 

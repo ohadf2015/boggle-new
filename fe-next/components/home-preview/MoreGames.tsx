@@ -72,6 +72,12 @@ const GAMES: Game[] = [
   },
 ];
 
+/** Linked from the old home; they live under More now. */
+const EXTRAS: Game[] = [
+  { id: 'weekly', href: 'quick-play?weekly=1', titleKey: 'homePlay.weeklyTitle', lineKey: 'homePlay.weeklyLine', bg: 'bg-neo-yellow', tilt: 'rotate-1', art: { tower: ['A', 'B', 'C', 'D', 'E'] } },
+  { id: 'tower-daily', href: 'word-tower/daily', titleKey: 'homePlay.towerDailyTitle', lineKey: 'wordTower.daily.questDesc', bg: 'bg-neo-cream', tilt: '-rotate-1', art: { tower: ['S', 'T', 'A', 'C', 'K'] } },
+];
+
 /** Admin and beta preview: the old home showed it only to them, so the new shelf does the same. */
 const CROSSWORD: Game = {
   id: 'crossword',
@@ -84,7 +90,7 @@ const CROSSWORD: Game = {
 };
 
 /** Word Tower finishes ~37% of the time, so it stays one tap away under "More". */
-const TUCKED = new Set(['tower']);
+const TUCKED = new Set(['tower', 'weekly', 'tower-daily']);
 
 const TOWER_OFFSET = ['ms-3', 'ms-0', 'ms-4', 'ms-1', 'ms-2'];
 
@@ -127,9 +133,8 @@ function GameArt({ art }: { art: Game['art'] }) {
 }
 
 /** A shelf of game cartridges: each tilted a little, each its own colour. */
-export function MoreGames({ lang, t, hideAdventure = false, showCrossword = false }: { lang: string; t: (key: string) => string; hideAdventure?: boolean; showCrossword?: boolean }) {
-  const shelf = showCrossword ? [...GAMES, CROSSWORD] : GAMES;
-  const games = hideAdventure ? shelf.filter((g) => g.id !== 'adventure') : shelf;
+export function MoreGames({ lang, t, showCrossword = false }: { lang: string; t: (key: string) => string; showCrossword?: boolean }) {
+  const games = [...GAMES, ...EXTRAS, ...(showCrossword ? [CROSSWORD] : [])];
   return (
     <section aria-labelledby="hp-games-title" data-testid="hp-games">
       <div className="mb-4 flex items-end justify-between gap-3 lg:mb-6">

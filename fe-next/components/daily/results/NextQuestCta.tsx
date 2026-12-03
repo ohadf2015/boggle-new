@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Gift } from 'lucide-react';
+import { ArrowRight, Check, Gift, Share2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useDailyPlayedStatus } from '@/hooks/useDailyPlayedStatus';
@@ -18,12 +18,12 @@ import {
 import type { Language } from '@/types';
 import { chainPips, markDailyHandoff, type ChainPip } from '@/components/daily/flow/dailyHandoff';
 import { useDailyReveal, useMountedAfterReveal } from './reveal/DailyRevealContext';
+import { REVEAL } from './reveal/revealSequence';
 import { DayPrizeReveal } from '@/components/daily/prize/DayPrizeReveal';
 import { StreakMilestonePopup } from '@/components/streak/StreakMilestonePopup';
 import { claimPopupSlot, releasePopupSlot, todayChestAlreadyOpened } from '@/components/daily/prize/dayPrizeStore';
 import { prizeToPop, finishingClearsDay } from '@/components/daily/prize/prizeEligibility';
 import type { DayPrizeKind } from '@/lib/daily/dayPrize';
-import { NextQuestMore } from './NextQuestMore';
 
 /** Let the results land before the prize box steps in. */
 export const PRIZE_POP_DELAY_MS = 700;
@@ -44,10 +44,8 @@ export interface NextQuestCtaProps {
    * so there is nothing to keep in sync.
    */
   className?: string;
-  /** Tight placements (an overlay bar) show only the headline, without the second row. */
-  compact?: boolean;
-  /** Drop the "back to daily" link when the page already shows one. */
-  hideBack?: boolean;
+  /** Once every mode is done, sharing becomes the primary action. */
+  onAllClearShare?: () => void;
 }
 
 /* Motion only via WAAPI on the arrow chip: a full-width entrance flashes on mobile (rules/60 Class 5) and suites mock `m` as div-only. */
@@ -63,6 +61,12 @@ const SEND_OFF: Keyframe[] = [
   { transform: 'translateX(0) scale(1)' },
   { transform: 'translateX(-3px) scale(0.92)', offset: 0.3 },
   { transform: 'translateX(14px) scale(1.08)' },
+];
+/** The chip lands as the next step's entrance beat; small element, transform only. */
+const LAND: Keyframe[] = [
+  { transform: 'scale(0.4) rotate(-20deg)' },
+  { transform: 'scale(1.15) rotate(4deg)', offset: 0.6 },
+  { transform: 'scale(1)' },
 ];
 const PULSE: Keyframe[] = [
   { transform: 'scale(1)' },
@@ -106,15 +110,19 @@ export function NextQuestCta({
   currentLanguage,
   source = 'daily_results',
   className,
-  compact = false,
-  hideBack = false,
+  onAllClearShare,
 }: NextQuestCtaProps) {
   const { t } = useLanguage();
   const played = useDailyPlayedStatus();
   const reveal = useDailyReveal();
   const arrowRef = useRef<HTMLSpanElement>(null);
   const late = useMountedAfterReveal();
-  const pulse = reveal.active && reveal.done && !late;
+  const pulse = reveal.full && reveal.done && !late;
+
+  const land = reveal.active && !late && reveal.stage >= REVEAL.details && !reveal.skipped;
+  useEffect(() => {
+    if (land) playOn(arrowRef.current, LAND, { duration: 420, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
+  }, [land]);
 
   useEffect(() => {
     if (pulse) playOn(arrowRef.current, PULSE, { duration: 650, iterations: 3, delay: 150, easing: 'ease-in-out' });
@@ -163,25 +171,58 @@ export function NextQuestCta({
   // previous run spent seven rounds polishing.
   if (played.loading) {
     return (
-      <>
-        <div
-          className={cn('w-full h-[120px] md:h-[148px] rounded-xl skeleton', className)}
-          aria-hidden="true"
-          data-testid="next-quest-loading"
-        />
-        {!compact && <NextQuestMore modes={[]} currentLanguage={currentLanguage} source={source} loading hideBack={hideBack} />}
-      </>
+      <div
+        className={cn('w-full h-[120px] md:h-[148px] rounded-xl skeleton', className)}
+        aria-hidden="true"
+        data-testid="next-quest-loading"
+      />
     );
   }
 
   const state = playStateFromToday(played.today);
 
-  const [nextId = null, ...others] = pickUnplayedModes(state, justFinished);
+  const [nextId = null] = pickUnplayedModes(state, justFinished);
 
   if (!nextId) {
     // Every mode cleared. Still a link, not a dead end: the hub is where the
     // streak, the weekly chest and the board live, and it is what the old
     // `backToDailyCtaNode` offered at exactly this moment.
+    if (onAllClearShare) {
+      return (
+        <>
+        {prizeBox}
+        <button
+          type="button"
+          data-testid="next-quest-all-clear-share"
+          onClick={() => {
+            trackGrowthEvent('cross_promo_click', { target: 'share', source, placement: 'next_quest_cta', language: currentLanguage });
+            onAllClearShare();
+          }}
+          className={cn(
+            'w-full rounded-xl border-3 border-neo-black bg-neo-lime shadow-hard-lg px-4 py-4 text-start',
+            SLAB_HEIGHT,
+            'flex items-center gap-4 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream',
+            'hover:brightness-110 active:translate-y-0.5 active:shadow-none transition-[transform,translate,box-shadow,filter]',
+            className,
+          )}
+        >
+          <span className="flex-1 min-w-0">
+            <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-neo-black/80">
+              <Check className="w-4 h-4 shrink-0" strokeWidth={3} aria-hidden />
+              {t('daily.allClear.title')}
+            </span>
+            <span className="block mt-1 text-2xl leading-none font-neo-display font-black uppercase text-neo-black line-clamp-2">
+              {t('daily.results.shareYourDay', 'Share your day')}
+            </span>
+          </span>
+          <span ref={arrowRef} aria-hidden className="shrink-0 w-14 h-14 rounded-full border-3 border-neo-black bg-neo-black flex items-center justify-center text-neo-lime shadow-hard-sm">
+            <Share2 className="w-7 h-7" strokeWidth={3} />
+          </span>
+        </button>
+        </>
+      );
+    }
+
     return (
       <>
       {prizeBox}
@@ -287,7 +328,6 @@ export function NextQuestCta({
         <ArrowRight className="w-7 h-7 @md:w-10 @md:h-10 rtl:rotate-180" strokeWidth={3.5} />
       </span>
     </Link>
-    {!compact && <NextQuestMore modes={others} currentLanguage={currentLanguage} source={source} hideBack={hideBack} />}
     </>
   );
 }

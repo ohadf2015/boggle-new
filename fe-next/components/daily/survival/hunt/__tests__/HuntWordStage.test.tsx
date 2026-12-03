@@ -114,3 +114,22 @@ describe('HuntWordStage', () => {
     expect(screen.queryByTestId('hunt-stage-burst')).toBeNull();
   });
 });
+
+describe('HuntWordStage combo escalation', () => {
+  const good = (combo: number) => stage({ phase: 'verdict', word: 'CAT', verdict: 'good', points: 7, combo });
+
+  it('Given a first word, Then the celebration has no combo tier', () => {
+    good(1);
+    expect(screen.getByTestId('hunt-stage').dataset.combo).toBeUndefined();
+  });
+
+  it.each([[2, '1'], [3, '2'], [4, '2'], [5, '3'], [9, '3']])('Given a combo of %i, Then the celebration steps up to tier %s', (combo, tier) => {
+    good(combo);
+    expect(screen.getByTestId('hunt-stage').dataset.combo).toBe(tier);
+  });
+
+  it('Given a rejected word, Then no combo tier shows', () => {
+    stage({ phase: 'verdict', word: 'XQZ', verdict: 'bad', points: null, combo: 4, message: 'nope' });
+    expect(screen.getByTestId('hunt-stage').dataset.combo).toBeUndefined();
+  });
+});

@@ -10,6 +10,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 // ── ResultsBannerSlot mock (added in 2026-05-05; pulls in useAdMob) ──────────
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/components/ads/ResultsBannerSlot', () => ({ default: () => null }));
 
 // ── Mascot mock ──────────────────────────────────────────────────────────────
@@ -43,6 +44,7 @@ vi.mock('@/contexts/auth/authUtils', () => ({
 
 // ── Daily challenge utilities ────────────────────────────────────────────────
 vi.mock('@/utils/dailyChallenge', () => ({
+  setPendingDailyResult: vi.fn(),
   getPastWordHuntPerformance: () => null,
   getGuestFingerprint: vi.fn().mockResolvedValue('test-fp'),
   getGuestDailyPlayer: vi.fn().mockResolvedValue({
@@ -260,13 +262,7 @@ vi.mock('@/components/results/WordHuntTipBadge', () => ({
   default: () => <div data-testid="word-hunt-tip-badge" />,
 }));
 
-vi.mock('@/components/results/RejectedWordAppeal', () => ({
-  RejectedWordAppeal: () => <div data-testid="rejected-word-appeal" />,
-}));
 
-vi.mock('@/components/daily/SuggestWordCard', () => ({
-  SuggestWordCard: () => <div data-testid="suggest-word-card" />,
-}));
 
 vi.mock('@/components/daily/DailyInsightStack', () => ({
   default: () => <div data-testid="daily-insight-stack" />,
@@ -346,13 +342,9 @@ describe('DailyWordHuntResults - EmojiShareCard', () => {
     expect(screen.queryByTestId('emoji-share-card')).toBeNull();
   });
 
-  it('passes onChallengeShare to ShareSection when solved=true', () => {
+  it('gives ShareSection no challenge button (the share row is Share only)', () => {
     render(<DailyWordHuntResults {...baseProps} />);
-    // Both mobile+desktop render ShareSection; at least one must have the prop
     const sections = screen.getAllByTestId('share-section');
-    const hasChallenge = sections.some(
-      (el) => el.getAttribute('data-has-challenge-share') === 'true'
-    );
-    expect(hasChallenge).toBe(true);
+    expect(sections.every((el) => el.getAttribute('data-has-challenge-share') === 'false')).toBe(true);
   });
 });

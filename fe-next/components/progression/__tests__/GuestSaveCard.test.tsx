@@ -130,6 +130,16 @@ describe('GuestSaveCard', () => {
     expect(screen.getByTestId('guest-save-more-ways')).toHaveAttribute('data-primary', 'true');
   });
 
+  it('Given a screen whose primary is elsewhere (daily results), Then "more ways" is a full-width secondary button, never lime', () => {
+    native.value = true;
+    render(<GuestSaveCard gained={10} secondary />);
+    const btn = screen.getByTestId('guest-save-more-ways');
+    expect(btn).toHaveAttribute('data-primary', 'false');
+    expect(btn.className).not.toContain('bg-neo-lime');
+    expect(btn.className).toContain('w-full');
+    native.value = false;
+  });
+
   describe('frequency cap', () => {
     const shownOnGames = (games: number) => {
       const shown: number[] = [];

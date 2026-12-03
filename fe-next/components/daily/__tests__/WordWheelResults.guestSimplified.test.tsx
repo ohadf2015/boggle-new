@@ -53,25 +53,12 @@ vi.mock('../results/NextQuestCta', () => ({
   NextQuestCta: () => <div data-testid="next-quest-cta" />,
 }));
 
-vi.mock('../WordWheelSignupCta', () => ({
-  __esModule: true,
-  default: () => <div data-testid="wheel-signup-cta" />,
-}));
-
 vi.mock('../DailyInsightStack', () => ({
   __esModule: true,
   default: () => <div data-testid="insight-stack" />,
 }));
 
-vi.mock('../CatchUpSuggestion', () => ({
-  __esModule: true,
-  default: () => <div data-testid="catch-up" />,
-}));
 
-vi.mock('../MpModeCrossPromo', () => ({
-  __esModule: true,
-  default: () => <div data-testid="mp-cross-promo" />,
-}));
 
 const result: WordWheelGameResult = { score: 40, wordsFound: ['ABC', 'DEFGH'], timeSeconds: 120 };
 
@@ -99,7 +86,6 @@ describe('WordWheelResults — guest simplification', () => {
     expect(screen.queryByTestId('insight-stack')).toBeNull();
     expect(screen.queryByTestId('catch-up')).toBeNull();
     expect(screen.queryByTestId('mp-cross-promo')).toBeNull();
-    expect(screen.queryByText('wordWheel.foundWords')).toBeNull();
   });
 
   /* The recap still belongs to registered players — it just moved behind one tap
@@ -113,15 +99,11 @@ describe('WordWheelResults — guest simplification', () => {
     fireEvent.click(screen.getByRole('button', { name: /full recap/i }));
 
     expect(screen.getByTestId('insight-stack')).toBeInTheDocument();
-    expect(screen.getByTestId('catch-up')).toBeInTheDocument();
-    expect(screen.getByText('wordWheel.foundWords')).toBeInTheDocument();
   });
 
-  it('puts the next step before the single signup card for a guest', () => {
+  it('gives a guest the next step without a wheel-only signup card (the shared social block owns signup)', () => {
     renderResults(false);
-    const next = screen.getByTestId('next-quest-cta');
-    const signup = screen.getByTestId('wheel-signup-cta');
-    expect(next.compareDocumentPosition(signup) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getAllByTestId('wheel-signup-cta')).toHaveLength(1);
+    expect(screen.getByTestId('next-quest-cta')).toBeInTheDocument();
+    expect(screen.queryByTestId('wheel-signup-cta')).toBeNull();
   });
 });

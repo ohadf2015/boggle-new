@@ -50,9 +50,9 @@ For each language × puzzle_date in [today .. today+7]:
 
 ### Player word suggestions
 - `daily_word_suggestions` table (pending/approved/rejected/duplicate). RLS on, no policies — service-role API only.
-- `POST /api/daily-challenge/suggest-word` (Express, `backend/routes/dailyChallenge.ts`): validates language + length (5–7 / ja 2–4) + `validateGameWord`, caps pending per submitter, inserts pending (unique partial index dedupes).
+- ~~`POST /api/daily-challenge/suggest-word` (Express, `backend/routes/dailyChallenge.ts`): validates language + length (5–7 / ja 2–4) + `validateGameWord`, caps pending per submitter, inserts pending (unique partial index dedupes).~~ Removed 2026-12-03: no suggestion was ever submitted.
 - `SuggestWordCard` on the Word Hunt results page (6 locales).
-- Nightly: `processSuggestions` (pure, DI) judges pending suggestions with the SAME `judgeDailyWord` gate (+ length + recency); approved ones are placed on the furthest open future slot (today+2..+7, machine-owned only), marked approved with `used_date`+`meaning`; bad ones marked rejected with reason. Runs BEFORE the window validation so placed words are skipped idempotently. Capped per language per night.
+- ~~Nightly: `processSuggestions` (pure, DI) judges pending suggestions with the SAME `judgeDailyWord` gate (+ length + recency); approved ones are placed on the furthest open future slot (today+2..+7, machine-owned only), marked approved with `used_date`+`meaning`; bad ones marked rejected with reason. Runs BEFORE the window validation so placed words are skipped idempotently. Capped per language per night.~~ Removed 2026-12-03: no suggestion was ever submitted.
 
 ## Out of scope (follow-ups)
 - One-time full bank sweep (blocking-on-encounter converges it gradually).

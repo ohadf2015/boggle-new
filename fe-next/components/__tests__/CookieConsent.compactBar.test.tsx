@@ -9,6 +9,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 import CookieConsent from '../CookieConsent';
 
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -42,8 +43,7 @@ describe('CookieConsent — compact bottom bar', () => {
   it('keeps a small mascot (not the fold-owning 80px centered art)', () => {
     render(<CookieConsent />);
     const img = screen.getByAltText('cookieConsent.mascotAlt');
-    expect(img).toHaveClass('h-10');
-    expect(img).toHaveClass('w-10');
+    expect(img).toHaveClass('h-8', 'w-8', 'sm:h-10', 'sm:w-10');
     expect(img.className).not.toMatch(/h-20|w-20/);
   });
 

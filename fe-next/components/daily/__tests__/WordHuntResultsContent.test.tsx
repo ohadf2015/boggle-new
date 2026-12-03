@@ -4,14 +4,14 @@
  *
  * Post-gauntlet (2026-09-19): CatchUpSuggestion, both rewarded-ad buttons,
  * RivalCompareCard, MpModeCrossPromo, the more-options accordion and the heavy
- * DailyChallengeInlineSignup were removed from this screen; the guest signup
- * is now a one-line dismissible nudge (DismissibleSignupLine) that opens a
- * minimal ResultsSignupModal. See the "subtracted from this screen" test.
+ * DailyChallengeInlineSignup were removed from this screen; guest signup lives
+ * only in the shared social block. See the "subtracted from this screen" test.
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 
 // Mock all heavy dependencies
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, locale: 'en' }),
 }));
@@ -39,32 +39,14 @@ vi.mock('../results', () => ({
   CoinUnlockCard: () => <div data-testid="coin-unlock" />,
 }));
 vi.mock('../TabbedDailyLeaderboard', () => ({ default: function MockLeaderboard() { return <div data-testid="leaderboard" />; } }));
-// The heavy signup card is gone from this screen (replaced by DismissibleSignupLine
-// + ResultsSignupModal below). Mock kept only so the regression test can prove it
-// stays gone even if a future edit re-imports it here.
+// Mock kept so the regression test proves the heavy signup card stays gone.
 vi.mock('@/components/auth/DailyChallengeInlineSignup', () => ({ default: function MockLegacyInlineSignup() { return <div data-testid="legacy-inline-signup-card" />; } }));
 vi.mock('../WatchAdButton', () => ({ default: function MockWatchAdButton() { return <div data-testid="watch-ad" />; } }));
-// Minimal signup line + modal that replaced the heavy inline signup card.
-vi.mock('@/components/daily/results/DismissibleSignupLine', () => ({
-  __esModule: true,
-  default: ({ isVisible }: { isVisible: boolean }) => (isVisible ? <div data-testid="signup-line" /> : null),
-  isSignupLineDismissedLocally: () => false,
-}));
-vi.mock('@/components/daily/results/ResultsSignupModal', () => ({
-  __esModule: true,
-  default: function MockResultsSignupModal() { return <div data-testid="signup-modal" />; },
-}));
 // Cross-promo / social-proof cards subtracted from this screen. Not imported by
 // WordHuntResultsContent today — mocked so the "subtraction stuck" regression
 // test below actually fails if one of these is ever re-imported and rendered.
-vi.mock('../CatchUpSuggestion', () => ({
-  default: function MockCatchUp() { return <div data-testid="catch-up" />; },
-}));
 vi.mock('../RivalCompareCard', () => ({
   default: function MockRivalCompare() { return <div data-testid="rival-compare" />; },
-}));
-vi.mock('../MpModeCrossPromo', () => ({
-  default: function MockMpModeCrossPromo() { return <div data-testid="mp-cross-promo" />; },
 }));
 // Pass-through disclosure: this file asserts that the recap CONTENT exists, not
 // that it is collapsed on first paint. WordHuntResultsContent.catchUp.test.tsx
@@ -132,8 +114,6 @@ const baseProps: WordHuntResultsContentProps = {
   // Full recap is the registered-player screen; guests get the simplified
   // branch asserted in the "guest simplification" describe below.
   isAuthenticated: true,
-  inlineSignupDismissed: false,
-  onInlineSignupDismiss: vi.fn(),
   leaderboardKey: 0,
   profile: null,
   guestFingerprint: null,
@@ -155,7 +135,6 @@ import { hasPlayedWordWheelToday } from '@/utils/dailyChallenge/storage';
 describe('WordHuntResultsContent', () => {
   it('renders core sections for a solved puzzle', () => {
     render(<WordHuntResultsContent {...baseProps} />);
-    expect(screen.getByTestId('result-display')).toBeInTheDocument();
     expect(screen.getByTestId('share-section')).toBeInTheDocument();
     expect(screen.getByTestId('leaderboard')).toBeInTheDocument();
   });
@@ -189,66 +168,20 @@ describe('WordHuntResultsContent', () => {
     expect(screen.queryByTestId('legacy-inline-signup-card')).toBeNull();
   });
 
-  it('renders the minimal dismissible signup line for guests when not dismissed', () => {
-    render(<WordHuntResultsContent {...baseProps} isAuthenticated={false} inlineSignupDismissed={false} />);
-    expect(screen.getByTestId('signup-line')).toBeInTheDocument();
-  });
+  describe('guests', () => {
+    const guestProps = { ...baseProps, isAuthenticated: false };
 
-  describe('guest simplification', () => {
-    const guestProps = { ...baseProps, isAuthenticated: false, inlineSignupDismissed: false };
-
-    it('keeps score, the share artifact, leaderboard and the signup line', () => {
+    it('get the same screen with no separate signup line (the shared social block owns signup)', () => {
       render(<WordHuntResultsContent {...guestProps} />);
-      expect(screen.getByTestId('result-display')).toBeInTheDocument();
+      expect(screen.queryByTestId('signup-line')).toBeNull();
+      expect(screen.getByTestId('share-section')).toBeInTheDocument();
       expect(screen.getByTestId('leaderboard')).toBeInTheDocument();
-      expect(screen.getByTestId('signup-line')).toBeInTheDocument();
     });
 
-    // The signup nudge must never suppress sharing: ~90% of daily players are
-    // guests. A guest who has NOT dismissed the nudge still gets the share
-    // action — and only the one (the duplicate recap card is gone here too).
-    it('gives a guest who has not dismissed the nudge a single share action', () => {
-      render(<WordHuntResultsContent {...guestProps} />);
-      expect(screen.queryByTestId('emoji-share')).toBeNull();
-      expect(screen.getByTestId('share-section')).toBeInTheDocument();
-    });
-
-    it('drops the account-only recap sections', () => {
-      render(<WordHuntResultsContent {...guestProps} />);
-        expect(screen.queryByTestId('past-performance-compare')).toBeNull();
-      expect(screen.queryByTestId('performance-section')).toBeNull();
-      expect(screen.queryByTestId('facts')).toBeNull();
-    });
-
-    it('still shows the answer path on a failed puzzle', () => {
-      render(
-        <WordHuntResultsContent
-          {...guestProps}
-          result={{ ...guestProps.result, solved: false }}
-        />,
-      );
+    it('still reach the answer path on a failed puzzle, one tap away', () => {
+      render(<WordHuntResultsContent {...guestProps} result={{ ...guestProps.result, solved: false }} />);
+      fireEvent.click(screen.getByRole('button', { name: /daily.results.answerTitle/ }));
       expect(screen.getByTestId('coin-unlock')).toBeInTheDocument();
-    });
-
-    it('does not flash the simplified screen while auth is still resolving', () => {
-      auth.current = { ...auth.current, loading: true };
-      try {
-        // A logged-in player's first paint has isAuthenticated=false. useIsGuest
-        // must stay false while loading=true, so the full recap (share-section,
-        // past-performance-compare — never mounted in the guest branch) renders
-        // instead of the guest-simplified branch (rules/60 Class 1).
-        render(<WordHuntResultsContent {...guestProps} />);
-        expect(screen.getByTestId('share-section')).toBeInTheDocument();
-        expect(screen.getByTestId('past-performance-compare')).toBeInTheDocument();
-      } finally {
-        auth.current = { ...auth.current, loading: false };
-      }
-    });
-
-    it('falls back to the full recap once the guest dismisses the CTA', () => {
-      render(<WordHuntResultsContent {...guestProps} inlineSignupDismissed />);
-      expect(screen.getByTestId('share-section')).toBeInTheDocument();
-      expect(screen.getByTestId('past-performance-compare')).toBeInTheDocument();
     });
   });
 
@@ -260,7 +193,7 @@ describe('WordHuntResultsContent', () => {
        only falls back to the hub once the whole day is cleared. */
     it('offers the next unplayed mode rather than a bare hub link', () => {
       (hasPlayedWordWheelToday as ReturnType<typeof vi.fn>).mockReturnValue(true);
-      render(<WordHuntResultsContent {...baseProps} onBackToLobby={vi.fn()} />);
+      render(<WordHuntResultsContent {...baseProps} />);
       expect(screen.queryByTestId('back-to-daily-link')).toBeNull();
       const cta = screen.getByTestId('next-quest-cta');
       expect(cta.getAttribute('data-next-mode')).not.toBe('word-hunt');
@@ -268,7 +201,7 @@ describe('WordHuntResultsContent', () => {
 
     it('never offers the mode that was just finished', () => {
       (hasPlayedWordWheelToday as ReturnType<typeof vi.fn>).mockReturnValue(false);
-      render(<WordHuntResultsContent {...baseProps} onBackToLobby={vi.fn()} />);
+      render(<WordHuntResultsContent {...baseProps} />);
       expect(screen.getByTestId('next-quest-cta').getAttribute('data-next-mode')).not.toBe('word-hunt');
     });
   });

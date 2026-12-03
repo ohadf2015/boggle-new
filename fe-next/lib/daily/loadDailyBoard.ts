@@ -48,9 +48,10 @@ export async function loadRankedDailyBoard(
   date: string,
   lang: string,
   caller: string | null,
+  { fresh = false }: { fresh?: boolean } = {},
 ): Promise<RankedBoardRow[]> {
   const cacheKey = `${date}:${lang}`;
-  const hit = cache.get(cacheKey);
+  const hit = fresh ? undefined : cache.get(cacheKey);
   const age = hit ? Date.now() - hit.at : Infinity;
   const callerMissing = !!caller && !hit?.ranked.some((r) => r.identity === caller);
   if (hit && age < CACHE_TTL_MS && !(callerMissing && age >= MISSING_CALLER_REFRESH_MS)) {

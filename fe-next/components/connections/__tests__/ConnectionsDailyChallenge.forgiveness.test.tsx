@@ -69,7 +69,7 @@ describe('daily forgiveness', () => {
     expect(screen.getByTestId('daily-attempts').getAttribute('data-remaining')).toBe(
       String(DAILY_ATTEMPTS_PER_PUZZLE - 1),
     );
-    expect(screen.getByTestId('daily-progress').textContent).toContain('1');
+    expect(screen.getByTestId('daily-track').dataset.current).toBe('1');
   });
 
   it('given a puzzle burnt out, the answer is revealed and the run moves on rather than ending', () => {
@@ -78,7 +78,7 @@ describe('daily forgiveness', () => {
     // Reveal state: the "solution is" line + a Next button, not a results screen.
     expect(screen.getByText(/connections\.solutionIs/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /connections\.next/ }));
-    expect(screen.getByTestId('daily-progress').textContent).toContain('2');
+    expect(screen.getByTestId('daily-track').dataset.current).toBe('2');
   });
 
   it('given every puzzle burnt out, the results screen encourages instead of printing a bare 0', async () => {
@@ -93,12 +93,13 @@ describe('daily forgiveness', () => {
     expect(screen.queryByText('connections.daily.complete')).toBeNull();
   });
 
-  it('given a finished run, the answer key and the results ad slot are shown', async () => {
+  it('given a finished run, the answer key is one tap away and the results ad slot is shown', async () => {
     render(<ConnectionsDailyChallenge />);
     for (let p = 0; p < DAILY_PUZZLE_COUNT; p++) {
       for (let i = 0; i < DAILY_ATTEMPTS_PER_PUZZLE; i++) guessWrong();
       fireEvent.click(screen.getByRole('button', { name: /connections\.next/ }));
     }
+    fireEvent.click(await screen.findByRole('button', { name: /connections\.daily\.answerKey/ }));
     await waitFor(() => expect(screen.getByTestId('daily-answer-key')).toBeTruthy());
     expect(screen.getAllByTestId('answer-key-row')).toHaveLength(DAILY_PUZZLE_COUNT);
     expect(screen.getByTestId('results-banner').getAttribute('data-placement')).toBe('daily-complete');

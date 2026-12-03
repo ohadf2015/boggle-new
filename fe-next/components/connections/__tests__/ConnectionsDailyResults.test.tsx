@@ -1,5 +1,6 @@
+import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, fireEvent, act } from '@testing-library/react';
 import type { LeaderboardRow } from '@/lib/connections/dailyClient';
 import type { BridgeOutcome } from '@/lib/connections/shareGrid';
 import type { ConnectionPuzzle } from '@/lib/connections/types';
@@ -16,11 +17,15 @@ vi.mock('@/hooks/useDailyPlayedStatus', () => ({
   useDailyPlayedStatus: () => ({
     today: { wordHunt: true, wordWheel: true, wordTower: false, connections: true },
     streak: { current: 6, longest: 9 },
+    refresh: () => Promise.resolve(),
   }),
 }));
 const confetti = vi.hoisted(() => ({ fireConfetti: vi.fn(), fireVictoryConfetti: vi.fn() }));
 vi.mock('@/utils/confettiUtils', () => confetti);
 vi.mock('@/components/ads/ResultsBannerSlot', () => ({ default: () => <div data-testid="results-banner" /> }));
+vi.mock('@/components/daily/results/DailyResultsHook', () => ({
+  DailyResultsHook: ({ children }: { children?: React.ReactNode }) => <div data-testid="daily-results-hook">{children}</div>,
+}));
 vi.mock('@/components/daily/results/NextQuestCta', () => ({
   NextQuestCta: (p: { source: string }) => <div data-testid="next-quest-cta" data-source={p.source} />,
 }));
@@ -54,8 +59,26 @@ function renderResults(over: Partial<React.ComponentProps<typeof ConnectionsDail
   );
 }
 
+
+const motionAllowed = () => {
+  window.matchMedia = vi.fn().mockImplementation((q: string) => ({ matches: false, media: q, addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia;
+};
+const expectStagedEntrance = (advance: (ms: number) => void) => {
+  const primary = () => document.querySelector('[data-results-primary]') as HTMLElement;
+  expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-entrance', 'short');
+  expect(screen.getByTestId('daily-results-score')).toHaveTextContent('0');
+  expect(primary()).toHaveAttribute('data-entrance', 'waiting');
+  advance(1500);
+  expect(screen.getByTestId('daily-results-hero')).toHaveAttribute('data-reveal', 'done');
+  expect(primary()).toHaveAttribute('data-entrance', 'in');
+};
+
 describe('ConnectionsDailyResults', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    // Content tests read the settled screen; the entrance has its own describe below.
+    window.matchMedia = vi.fn().mockImplementation((q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener: vi.fn(), removeEventListener: vi.fn() })) as unknown as typeof window.matchMedia;
+  });
 
   it('Given a finished run, When results render, Then the shared daily hero leads with the connections mode, headline, score and stats', () => {
     renderResults();
@@ -68,39 +91,48 @@ describe('ConnectionsDailyResults', () => {
     expect(within(hero).getAllByTestId('recap-square')).toHaveLength(2);
   });
 
-  it('Given the hero owns streak and the flow chrome owns back, Then the screen draws no back link and no second streak chip', () => {
+  it('Given the shared hook owns the streak and the flow chrome owns back, Then the screen draws no back link and no streak chip of its own', () => {
     renderResults();
     expect(screen.queryByTestId('back-button')).toBeNull();
     expect(screen.queryByTestId('stat-chip-streak')).toBeNull();
-    expect(screen.getAllByTestId('daily-results-streak')).toHaveLength(1);
+    expect(screen.queryAllByTestId('daily-results-streak')).toHaveLength(0);
+    expect(screen.getByTestId('daily-results-hook')).toBeTruthy();
   });
 
-  it('Given the hero, Then its footer carries the share row that copies the paste text', async () => {
+  it('Given the hero, Then its footer carries one Share button that copies the paste text without a share sheet', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true, writable: true });
     const onShareClick = vi.fn();
     renderResults({ onShareClick });
-    const hero = screen.getByTestId('daily-results-hero');
-    within(hero).getByRole('button', { name: 'share.emojiCard.copy' }).click();
+    const row = within(screen.getByTestId('daily-results-hero')).getByTestId('bridge-share-row');
+    expect(within(row).getAllByRole('button')).toHaveLength(1);
+    within(row).getByRole('button').click();
     await screen.findByText('common.copied');
-    expect(writeText).toHaveBeenCalledWith('LexiClash · Word Bridge');
+    expect(writeText.mock.calls[0][0]).toContain('LexiClash · Word Bridge');
     expect(onShareClick).toHaveBeenCalledWith('copy');
   });
 
-  it('Given the screen order, Then hero → next quest → countdown → answer key → leaderboard', () => {
+  it('Given the screen order, Then the shared scoreboard: hero → next quest → hook → leaderboard, answer key folded', () => {
     renderResults();
-    const order = ['daily-results-hero', 'next-quest-cta', 'bridge-countdown', 'daily-answer-key', 'connections-leaderboard']
-      .map((id) => screen.getByTestId(id));
-    for (let i = 1; i < order.length; i++) {
-      expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    }
+    const groups = [...document.querySelectorAll('[data-scoreboard-group]')].map((g) => g.getAttribute('data-scoreboard-group'));
+    expect(groups).toEqual(['hero', 'rivals', 'primary', 'hook', 'board']);
+    expect(document.querySelectorAll('[data-results-primary]')).toHaveLength(1);
     expect(screen.getByTestId('next-quest-cta').getAttribute('data-source')).toBe('connections_daily_results');
+    expect(screen.queryByTestId('daily-answer-key')).toBeNull();
+    fireEvent.click(within(screen.getByTestId('scoreboard-folds')).getByRole('button', { name: /connections.daily.answerKey/ }));
+    expect(screen.getByTestId('daily-answer-key')).toBeTruthy();
+  });
+
+  it('Given a place on the board, Then the hero shows it among today\'s players', () => {
+    renderResults();
+    expect(screen.getByTestId('daily-results-rank').textContent).toContain('daily.results.rankOf');
   });
 
   it('Given no leaderboard (pyramid day), Then the board is simply absent', () => {
     renderResults({ leaderboard: undefined });
     expect(screen.queryByTestId('connections-leaderboard')).toBeNull();
-    expect(screen.getByTestId('daily-answer-key')).toBeTruthy();
+    expect(within(screen.getByTestId('scoreboard-folds')).getByRole('button', { name: /connections.daily.answerKey/ })).toBeTruthy();
   });
 
   it('Given a restored revisit, Then nothing celebrates; given a fresh win, Then exactly one confetti burst comes from the hero', async () => {
@@ -115,10 +147,21 @@ describe('ConnectionsDailyResults', () => {
     expect(container.innerHTML).not.toMatch(/class="[^"]*(rgba\(|text-slate-|shadow-\[0_0)/);
   });
 
-  it('Given a body slot (zero-solved note / pyramid reveal), Then it sits right under the hero', () => {
+  it('Given a body slot (zero-solved note / pyramid reveal), Then it sits in the hook card under the next step', () => {
     renderResults({ body: <p data-testid="body-note">note</p> });
     const hero = screen.getByTestId('daily-results-hero');
     const note = screen.getByTestId('body-note');
     expect(hero.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId('daily-results-hook')).toContainElement(note);
+  });
+});
+
+describe('ConnectionsDailyResults entrance', () => {
+  it('Given a restored revisit (Bridge or Pyramid), Then it still plays a staged entrance: hero, score count-up, then the next step', () => {
+    motionAllowed();
+    vi.useFakeTimers();
+    renderResults({ celebrate: false });
+    expectStagedEntrance((ms) => act(() => { vi.advanceTimersByTime(ms); }));
+    vi.useRealTimers();
   });
 });

@@ -1,0 +1,56 @@
+/* The daily island world. Motion is transform/opacity on small elements; with motion off none of these classes are applied. */
+
+.sea {
+  background-image: radial-gradient(rgb(0 0 0 / 0.14) 1.6px, transparent 2.1px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(200deg, black, transparent 70%);
+}
+
+.spot { left: var(--x); top: var(--y); }
+@media (min-width: 1024px) {
+  .spot { left: var(--lx); top: var(--ly); }
+}
+
+.rise { animation: rise 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.ping { animation: ping 2.2s ease-out 1.4s infinite; opacity: 0; }
+.bob { animation: bob 2.6s ease-in-out 1.6s infinite; transform-origin: 50% 100%; }
+.land { animation: land 0.62s cubic-bezier(0.3, 0, 0.3, 1) 0.18s both; transform-origin: 50% 100%; }
+.thunk { animation: thunk 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.68s both; transform-origin: 50% 100%; }
+.cover { transform: translate(-50%, -50%) scale(70); }
+.shrink { animation: shrink 0.6s cubic-bezier(0.6, 0, 0.3, 1) both; }
+.rattle { animation: rattle 4.6s ease-in-out 2.4s infinite; transform-origin: 50% 90%; }
+.pop { animation: pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.dock { animation: dock 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+.wave { animation: wave 6s ease-in-out infinite; }
+.cloud { animation: cloud 26s linear infinite; }
+.stamp { animation: stamp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.spark { animation: spark 0.7s ease-out 0.72s both; }
+
+@keyframes rise { from { transform: translateY(22px) scale(0.5); opacity: 0; } }
+@keyframes ping { 0% { transform: scale(0.7); opacity: 0.9; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes bob { 50% { transform: translateY(-5px) scale(0.98, 1.03); } }
+@keyframes land {
+  0% { transform: translateY(-260px) scale(0.9, 1.1); opacity: 0; }
+  20% { opacity: 1; }
+  72% { transform: translateY(0) scale(1.14, 0.8); }
+  86% { transform: translateY(-9px) scale(0.96, 1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes thunk { 35% { transform: scale(1.12, 0.88); } }
+@keyframes shrink { from { transform: translate(-50%, -50%) scale(70); } to { transform: translate(-50%, -50%) scale(0); } }
+@keyframes rattle { 0%, 86%, 100% { transform: rotate(0deg); } 89% { transform: rotate(-9deg); } 93% { transform: rotate(8deg); } 97% { transform: rotate(-4deg); } }
+@keyframes pop { from { transform: scale(0.5); opacity: 0; } }
+@keyframes dock { from { transform: translateY(30px); opacity: 0; } }
+@keyframes wave { 50% { transform: translateX(10px); } }
+@keyframes cloud { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+@keyframes stamp { from { transform: scale(2.4); opacity: 0; } }
+@keyframes spark { 0% { transform: translate(0, 0) scale(0.4); opacity: 1; } 100% { transform: translate(var(--sx), var(--sy)) scale(1); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .ping, .bob, .land, .thunk, .shrink, .rattle, .pop, .dock, .wave, .cloud, .stamp, .spark { animation: none !important; }
+  .ping, .cover, .spark { display: none; }
+}
+
+/* Holiday skin, keyed on the pre-paint page class so the sea never changes colour after hydration. */
+:global(html.holiday-hanukkah.holiday-live) .skin { background-color: var(--neo-holiday-blue); }
+:global(html.holiday-christmas.holiday-live) .skin { background-color: var(--neo-holiday-pine); }

@@ -78,7 +78,8 @@ describe('DailyWordHuntSurvival - reserved layout slots (no CLS)', () => {
   const mockOnComplete = vi.fn();
   const mockOnQuit = vi.fn();
 
-  it('reserves the category hint slot before any hint is unlocked', () => {
+  // The board takes the height; a revealed hint takes its line once, between words.
+  it('keeps no empty hint rows above the board before a hint is unlocked', () => {
     render(
       <DailyWordHuntSurvival
         grid={mockGrid}
@@ -89,21 +90,8 @@ describe('DailyWordHuntSurvival - reserved layout slots (no CLS)', () => {
         onQuit={mockOnQuit}
       />
     );
-    expect(screen.getByTestId('wordhunt-category-slot')).toBeInTheDocument();
-  });
-
-  it('reserves the example hint slot before any hint is unlocked', () => {
-    render(
-      <DailyWordHuntSurvival
-        grid={mockGrid}
-        puzzleNumber={1}
-        language="en"
-        targetWord="HOUSE"
-        onComplete={mockOnComplete}
-        onQuit={mockOnQuit}
-      />
-    );
-    expect(screen.getByTestId('wordhunt-example-slot')).toBeInTheDocument();
+    expect(screen.queryByTestId('wordhunt-category-slot')).toBeNull();
+    expect(screen.queryByTestId('wordhunt-example-slot')).toBeNull();
   });
 
   it('reserves the discovered-words slot before any word is found', () => {
@@ -120,6 +108,7 @@ describe('DailyWordHuntSurvival - reserved layout slots (no CLS)', () => {
     const slot = screen.getByTestId('wordhunt-discovered-words-slot');
     expect(slot).toBeInTheDocument();
     expect(slot.className).toMatch(/min-h-\[64px\]/);
+    expect(slot.className).toMatch(/cramped:h-\[40px\]/);
   });
 
   // The board's width is derived from the playfield height, so a slot that

@@ -113,7 +113,7 @@ describe('DailyWordHuntSurvival - timed round (Quick Play)', () => {
     expect(screen.queryByTestId('wordhunt-category-slot')).toBeNull();
     expect(screen.queryByTestId('wordhunt-example-slot')).toBeNull();
     // The found-words slot stays fixed so a found word never resizes the board.
-    expect(screen.getByTestId('wordhunt-discovered-words-slot').className).toMatch(/(^|\s)h-\[64px\]/);
+    expect(screen.getByTestId('wordhunt-discovered-words-slot').className).toMatch(/(^|\s)cramped:h-\[40px\]/);
   });
 
   it('ends the round with "time\'s up" when the clock runs out', () => {
@@ -139,12 +139,12 @@ describe('DailyWordHuntSurvival - timed round (Quick Play)', () => {
     expect(screen.getByTestId('clue-box-1').textContent).toBe('?');
   });
 
-  it('keeps the daily challenge untimed: life bar, feedback and hint rows as before', () => {
+  it('keeps the daily challenge untimed with its life bar, and no empty rows above the board', () => {
     renderHunt({ practice: false });
     expect(screen.queryByTestId('hunt-round-clock')).toBeNull();
     expect(screen.getByTestId('hunt-life-row')).toBeInTheDocument();
-    expect(screen.getByTestId('hunt-feedback-row')).toBeInTheDocument();
-    expect(screen.getByTestId('wordhunt-category-slot')).toBeInTheDocument();
+    expect(screen.queryByTestId('hunt-feedback-row')).toBeNull();
+    expect(screen.queryByTestId('wordhunt-category-slot')).toBeNull();
   });
 
   it('races rivals on the round score (sum of found words), not the daily 800 projection', () => {

@@ -1,9 +1,11 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { m } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { DailyResultsFrame } from '@/components/daily/results/DailyResultsFrame';
+import { DailyScoreboard } from '@/components/daily/results/DailyScoreboard';
+import { DailyRivalsBlock } from '@/components/daily/results/DailyRivalsBlock';
+import { DailyResultsHook } from '@/components/daily/results/DailyResultsHook';
 import { DailyRevealProvider, useDailyReveal } from '@/components/daily/results/reveal/DailyRevealContext';
 import { REVEAL } from '@/components/daily/results/reveal/revealSequence';
 import { DailyResultsHero, type DailyResultsStat } from '@/components/daily/results/DailyResultsHero';
@@ -12,7 +14,6 @@ import { DailyGuestNameSlot } from '@/components/daily/results/DailyGuestNameSlo
 import ResultsBannerSlot from '@/components/ads/ResultsBannerSlot';
 import type { LeaderboardRow } from '@/lib/connections/dailyClient';
 import type { ConnectionPuzzle } from '@/lib/connections/types';
-import BridgeCountdown from './BridgeCountdown';
 import BridgeShareRow from './BridgeShareRow';
 import DailyAnswerKey from './DailyAnswerKey';
 import ConnectionsLeaderboard from './ConnectionsLeaderboard';
@@ -29,9 +30,9 @@ export interface ConnectionsDailyResultsProps {
   celebrate: boolean;
   shareText: string;
   onShareClick?: (method: 'native' | 'copy') => void;
-  /** Flavor-specific note right under the hero (zero-solved encouragement, pyramid reveal). */
+  /** Flavor-specific note under the next step (zero-solved encouragement, pyramid reveal). */
   body?: ReactNode;
-  /** Score-save problems, right under the hero. */
+  /** Score-save problems, under the next step. */
   notice?: ReactNode;
   /** Lifetime rank + week strip. */
   progressSlot?: ReactNode;
@@ -58,10 +59,7 @@ function BridgeLay({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * Both Word Bridge daily flavors end here, so the chain and the pyramid read
- * as the same daily quest: shared hero, then what's next, then the details.
- */
+/** Both Word Bridge daily flavors end here, in the shared daily scoreboard layout. */
 export default function ConnectionsDailyResults({
   outcome,
   headline,
@@ -87,24 +85,32 @@ export default function ConnectionsDailyResults({
       ? leaderboard.rows.map((r) => (r.rank_position === leaderboard.rank ? { ...r, display_name: renamedTo } : r))
       : leaderboard?.rows;
 
-  const aside = (
-    <>
-      <NextQuestCta justFinished="connections" currentLanguage={language} source={ctaSource} />
-      <div data-testid="bridge-countdown" className="-mt-2 text-center">
-        <BridgeCountdown nextLabel={t('connections.daily.nextIn')} />
-      </div>
+  const shareRef = useRef<HTMLDivElement>(null);
 
-      {progressSlot}
-      <DailyAnswerKey
-        puzzles={answerKey.puzzles}
-        solvedIndices={answerKey.solvedIndices}
-        title={t('connections.daily.answerKey')}
-        isRTL={language === 'he'}
-      />
-      <ResultsBannerSlot placement="daily-complete" />
+  const hero = (
+    <DailyResultsHero
+      mode="connections"
+      outcome={outcome}
+      headline={headline}
+      eyebrow={eyebrow}
+      score={score}
+      scoreLabel={t('connections.score')}
+      stats={stats}
+      meter={<BridgeLay>{meter}</BridgeLay>}
+      rank={leaderboard ? { position: leaderboard.rank, total: leaderboard.totalPlayers } : null}
+      celebrate={celebrate}
+    >
+      <div ref={shareRef}>
+        <BridgeShareRow shareText={shareText} onShareClick={onShareClick} />
+      </div>
+    </DailyResultsHero>
+  );
+
+  const board = (
+    <>
       <DailyGuestNameSlot t={t} rank={leaderboard?.rank} totalPlayers={leaderboard?.totalPlayers} onRenamed={setRenamedTo} />
       {leaderboard && (
-        <div data-testid="connections-leaderboard">
+        <div data-testid="connections-leaderboard" className="mt-3">
           <ConnectionsLeaderboard
             rows={rows ?? leaderboard.rows}
             ownRank={leaderboard.rank}
@@ -118,24 +124,44 @@ export default function ConnectionsDailyResults({
 
   return (
     <DailyRevealProvider celebrate={celebrate}>
-      <DailyResultsFrame testId="connections-daily-results" className="pb-6 pt-2" aside={aside}>
-        <DailyResultsHero
-          mode="connections"
-          outcome={outcome}
-          headline={headline}
-          eyebrow={eyebrow}
-          score={score}
-          scoreLabel={t('connections.score')}
-          stats={stats}
-          meter={<BridgeLay>{meter}</BridgeLay>}
-          celebrate={celebrate}
-        >
-          <BridgeShareRow shareText={shareText} onShareClick={onShareClick} />
-        </DailyResultsHero>
-
-        {notice}
-        {body}
-      </DailyResultsFrame>
+      <DailyScoreboard
+        testId="connections-daily-results"
+        className="pb-6 pt-2"
+        hero={hero}
+        rivals={<DailyRivalsBlock justFinished="connections" />}
+        primary={
+          <NextQuestCta
+            justFinished="connections"
+            currentLanguage={language}
+            source={ctaSource}
+            // The share button lives in the hero's row; the all-clear slab presses it.
+            onAllClearShare={() => shareRef.current?.querySelector('button')?.click()}
+          />
+        }
+        hook={
+          <DailyResultsHook mode="connections" score={score}>
+            {notice}
+            {body}
+          </DailyResultsHook>
+        }
+        board={board}
+        folds={[
+          {
+            id: 'answers',
+            title: t('connections.daily.answerKey'),
+            body: (
+              <DailyAnswerKey
+                puzzles={answerKey.puzzles}
+                solvedIndices={answerKey.solvedIndices}
+                title={t('connections.daily.answerKey')}
+                isRTL={language === 'he'}
+              />
+            ),
+          },
+          { id: 'progress', title: t('daily.journeyProgress'), body: progressSlot },
+        ]}
+        footer={<ResultsBannerSlot placement="daily-complete" />}
+      />
     </DailyRevealProvider>
   );
 }

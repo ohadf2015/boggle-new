@@ -1,5 +1,6 @@
 'use client';
 
+import { Target } from 'lucide-react';
 import { useEffect } from 'react';
 import { m } from 'framer-motion';
 import { CHALLENGE_BONUS, type Challenge } from '@/lib/wordTowerV2/rush/challenges';
@@ -27,7 +28,7 @@ export function ChallengeChip({ t, challenge, reducedMotion }: { t: T; challenge
       className="pointer-events-auto flex shrink-0 items-center gap-1.5 rounded-neo border-neo-thick border-black bg-neo-yellow py-0.5 pe-2 ps-1 text-neo-navy shadow-hard-sm"
     >
       <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-neo-sm border-2 border-black bg-neo-pink text-sm motion-safe:animate-pulse">
-        🎯
+        <Target className="h-4 w-4" />
       </span>
       <span aria-hidden className="flex flex-col font-neo-display leading-none">
         <span className="text-xs font-black uppercase">{challengeText(t, challenge)}</span>

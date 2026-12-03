@@ -34,7 +34,7 @@ export interface WordHuntGameLayoutProps {
   currentHint: HintLevel | null;
   attempts: TargetAttempt[];
   accumulatedClues: Map<number, AccumulatedClue>;
-  knownLetters: Set<string>;
+  presentLetters: readonly string[];
   latestAttemptFeedback: LetterFeedback[] | null;
   showFeedbackOverlay: boolean;
 
@@ -109,7 +109,7 @@ export const WordHuntGameLayout = memo<WordHuntGameLayoutProps>(({
   currentHint,
   attempts,
   accumulatedClues,
-  knownLetters,
+  presentLetters,
   latestAttemptFeedback,
   showFeedbackOverlay,
 
@@ -198,7 +198,7 @@ export const WordHuntGameLayout = memo<WordHuntGameLayoutProps>(({
               attempts={attempts}
               accumulatedClues={accumulatedClues}
               revealedLetters={NO_REVEALED_LETTERS}
-              knownLetters={knownLetters}
+              presentLetters={presentLetters}
               latestAttemptFeedback={latestAttemptFeedback}
               showFeedbackOverlay={showFeedbackOverlay}
               isClueGaining={isClueGaining}

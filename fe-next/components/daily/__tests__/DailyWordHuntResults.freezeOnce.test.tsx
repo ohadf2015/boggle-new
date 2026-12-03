@@ -6,6 +6,7 @@ import { freezeToastKey } from '@/lib/daily/streakToastOnce';
 const captured = vi.hoisted(() => ({ onFreezeBridged: null as null | ((p: { freezesRemaining: number }) => void) }));
 
 // ── ResultsBannerSlot mock (added in 2026-05-05; pulls in useAdMob) ──────────
+vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/components/ads/ResultsBannerSlot', () => ({ default: () => null }));
 vi.mock('../results/NextQuestCta', () => ({ default: () => null, NextQuestCta: () => null }));
 
@@ -40,6 +41,7 @@ vi.mock('@/contexts/auth/authUtils', () => ({
 
 // ── Daily challenge utilities ────────────────────────────────────────────────
 vi.mock('@/utils/dailyChallenge', () => ({
+  setPendingDailyResult: vi.fn(),
   getPastWordHuntPerformance: () => null,
   getGuestFingerprint: vi.fn().mockResolvedValue('test-fp'),
   getGuestDailyPlayer: vi.fn().mockResolvedValue({
@@ -261,13 +263,7 @@ vi.mock('@/components/results/WordHuntTipBadge', () => ({
   default: () => <div data-testid="word-hunt-tip-badge" />,
 }));
 
-vi.mock('@/components/results/RejectedWordAppeal', () => ({
-  RejectedWordAppeal: () => <div data-testid="rejected-word-appeal" />,
-}));
 
-vi.mock('@/components/daily/SuggestWordCard', () => ({
-  SuggestWordCard: () => <div data-testid="suggest-word-card" />,
-}));
 
 vi.mock('@/components/daily/DailyInsightStack', () => ({
   default: () => <div data-testid="daily-insight-stack" />,

@@ -58,17 +58,22 @@ describe('NextQuestCta chain handoff', () => {
     playedStatus.today = { wordHunt: false, wordWheel: true, wordTower: false, connections: false };
   });
 
-  it('given a fresh finish, then the arrow pulses once the reveal settles; a revisit never pulses', () => {
+  it('given a fresh finish, then the arrow chip lands with the entrance and pulses once the reveal settles', () => {
     vi.useFakeTimers();
-    const { unmount } = render(<DailyRevealProvider celebrate><NextQuestCta justFinished="word-wheel" currentLanguage="en" /></DailyRevealProvider>);
+    render(<DailyRevealProvider celebrate><NextQuestCta justFinished="word-wheel" currentLanguage="en" /></DailyRevealProvider>);
+    expect(animate).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(animate).toHaveBeenCalledTimes(2);
+    expect(String(animate.mock.calls[0][0][0].transform)).toContain('scale(0.4)');
+  });
+
+  it('given a revisit, then the arrow chip still lands with the short entrance, without the pulse', () => {
+    vi.useFakeTimers();
+    render(<DailyRevealProvider celebrate={false}><NextQuestCta justFinished="word-wheel" currentLanguage="en" /></DailyRevealProvider>);
     expect(animate).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(3000); });
     expect(animate).toHaveBeenCalledTimes(1);
-    unmount();
-    animate.mockClear();
-    render(<DailyRevealProvider celebrate={false}><NextQuestCta justFinished="word-wheel" currentLanguage="en" /></DailyRevealProvider>);
-    act(() => { vi.advanceTimersByTime(3000); });
-    expect(animate).not.toHaveBeenCalled();
+    expect(String(animate.mock.calls[0][0][0].transform)).toContain('scale(0.4)');
   });
 });
 

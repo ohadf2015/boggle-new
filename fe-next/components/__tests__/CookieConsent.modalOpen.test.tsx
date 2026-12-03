@@ -17,6 +17,7 @@
 import React from 'react';
 import { render, screen, act, waitFor } from '@testing-library/react';
 import { vi } from 'vitest';
+vi.mock('@/lib/consent/consentAskMoment', () => ({ useConsentAskTrigger: () => 'browsing' }));
 import CookieConsent from '../CookieConsent';
 import { MODAL_OPEN_CLASS } from '@/lib/native/modalOpenSignal';
 

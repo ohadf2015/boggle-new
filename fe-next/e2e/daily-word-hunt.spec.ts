@@ -78,10 +78,6 @@ test.describe('Landing Page -- Fresh User', () => {
     await expect(new DailyWordHuntPage(page).dailyMissionsHeader).toBeVisible();
   });
 
-  test("date card shows today's date", async ({ page }) => {
-    await new DailyWordHuntPage(page).expectTodaysDate();
-  });
-
   test('Word Hunt hero card is visible', async ({ page }) => {
     await expect(new DailyWordHuntPage(page).wordHuntHero).toBeVisible();
   });
@@ -368,11 +364,6 @@ test.describe('Locale Support', () => {
 // 13. Hub art & completion
 // ---------------------------------------------------------------------------
 test.describe('Floating Decorations & Confetti', () => {
-  test('the Word Hunt hero card carries its art', async ({ page }) => {
-    await setupFreshDaily(page);
-    await expect(new DailyWordHuntPage(page).wordHuntHero.getByTestId('quest-card-image-overlay')).toBeVisible();
-  });
-
   test('a finished puzzle fills a missions segment', async ({ page }) => {
     await setupAlreadyPlayed(page);
     await expect

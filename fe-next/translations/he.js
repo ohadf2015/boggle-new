@@ -708,7 +708,7 @@ const he = {
     "alreadyFound": "המילה הזאת כבר נמצאה",
     "cantCheck": "לא הצלחנו לבדוק. שוב?",
     "inappropriate": "אולי מילה אחרת?",
-    "withPenalty": "{reason}, מינוס {n}",
+    "withPenalty": "{reason}, מינוס {n}"
   },
   // @avatarChest:start
   "avatarChest": {
@@ -2565,6 +2565,25 @@ const he = {
   // @quick-loop:end
   // @home-play:start
   "homePlay": {
+    "event": {
+      "play": "שחקו בחידות של היום",
+      "playRisk": "שחקו כדי לשמור על הרצף",
+      "pull": "החליקו כדי לשחק",
+      "pullRisk": "החליקו ושמרו על הרצף",
+      "openAria": "פתיחת האתגר היומי של היום",
+      "doneCta": "לחידות של היום",
+      "nextIn": "החידה הבאה בעוד {time}",
+      "streakDays": "רצף של {n} ימים",
+      "streakStart": "עוד אין רצף. שחקו היום כדי להתחיל",
+      "peekYou": "אתם במקום {rank} מתוך {n} היום",
+      "peekPlayers": "{n} שיחקו היום",
+      "boardAll": "לכל {n} השחקנים",
+      "profileAria": "הפרופיל שלכם"
+    },
+    "chipDaily": "חידת היום",
+    "chipStreak": "רצף של {n} ימים",
+    "dailyNoStreak": "מתחילים רצף היום",
+    "friendsJoin": "הצטרפות עם קוד",
     "crew": {
       "title": "החבר'ה שלך",
       "eyebrow": "חברים",
@@ -2586,27 +2605,18 @@ const he = {
       "empty": "עדיין אין חברים. שחקו משחק והוסיפו את מי שפגשתם.",
       "allFriends": "כל החברים"
     },
-    "heroLine": "60 שניות. לוח חדש. שלושה יריבים.",
+    "dailyHeroLine": "פאזל מילים חדש בכל יום",
+    "quickRound": "סיבוב מהיר",
     "intro": "LexiClash הוא משחק מילים חינמי בדפדפן, בשש שפות.",
     "pickMode": "או בחרו מצב סולו",
-    "dailyNoStreak": "מתחילים רצף היום",
-    "friendsJoin": "הצטרפות עם קוד",
+    "newLook": "עיצוב חדש! כל המשחקים למטה",
+    "towerDailyTitle": "מגדל המילים היומי",
+    "weeklyTitle": "הלוח השבועי",
+    "weeklyLine": "הטוויסט של השבוע על הלוח",
     "gamesLine": "כשבא לכם משהו רגוע יותר, או הרבה יותר מוזר.",
-    "greetingGuest": "היי",
-    "greetingUser": "היי {name}",
-    "chipDaily": "חידת היום",
-    "chipStreak": "רצף של {n} ימים",
-    "friendsPlay": "שחקו עם חברים",
     "playNow": "שחקו עכשיו",
     "random": "אקראי",
-    "dailyDone": "סיימת",
-    "dailyNextIn": "החידה הבאה בעוד {time}",
-    "bubbleFirst": "מוכנים לקרב מילים?",
-    "bubbleBack": "ברוכים השבים! עוד סיבוב?",
-    "bubbleBackName": "איזה כיף שחזרת, {name}!",
-    "bubbleStreak": "רצף של {n} ימים! ממשיכים ככה.",
     "chipMultiplayer": "מולטיפלייר",
-    "orFriends": "או לשחק עם חברים",
     "tag": {
       "classic": "המקורי",
       "blast": "בום!",
@@ -3483,13 +3493,6 @@ const he = {
     "success": "תודה, הצוות שלנו יבדוק את זה.",
     "error": "הדיווח לא נשלח. נסו שוב."
   },
-  "mpCrossPromo": {
-    "heading": "שחקו בשידור חי עם אחרים",
-    "wheelRushTitle": "מרוץ הגלגל · לייב",
-    "wheelRushDesc": "התחרו ביריבים על הגלגל בזמן אמת",
-    "wordHuntTitle": "ציד מילים · לייב",
-    "wordHuntDesc": "צודו את המילים הנסתרות מול שחקנים אחרים"
-  },
   "playerStyle": {
     "styles": {
       "default": "קלאסי",
@@ -3845,7 +3848,7 @@ const he = {
         "hotel": "מלון",
         "skytower": "מגדל שמיים",
         "radiomast": "תורן שידור",
-        "club": "מועדון",
+        "club": "מועדון"
       },
       "open": "סדנה",
       "title": "סדנת המגדל",
@@ -3884,14 +3887,14 @@ const he = {
         "craneYard": "חלון המושלם רחב ב-{n}%",
         "vault": "+{n}% מטבעות למשחק",
         "insurance": "+{n} מקומות למגן",
-        "landmark": "+{n}% ניקוד",
+        "landmark": "+{n}% ניקוד"
       },
       "chip": {
         "foundation": "{n}% יציב יותר",
         "craneYard": "{n}% מושלם רחב",
         "vault": "+{n}% מטבעות",
         "insurance": "+{n} מגנים",
-        "landmark": "+{n}% ניקוד",
+        "landmark": "+{n}% ניקוד"
       },
       "district": {
         "dockside": "הנמל",
@@ -3903,7 +3906,7 @@ const he = {
         "harbor-lights": "אורות הנמל",
         "glass-quarter": "רובע הזכוכית",
         "sky-gardens": "גני שמיים",
-        "summit": "הפסגה",
+        "summit": "הפסגה"
       },
       "building": {
         "pier-footings": "יסודות המזח",
@@ -3955,8 +3958,8 @@ const he = {
         "summit-crane": "מנוף הפסגה",
         "golden-vault": "הכספת הזהובה",
         "aegis-dome": "כיפת המגן",
-        "word-spire": "צריח המילים",
-      },
+        "word-spire": "צריח המילים"
+      }
     },
     "unitM": "מ'",
     "tenants": "{n} דיירים",
@@ -3975,7 +3978,7 @@ const he = {
       "copied": "הקישור הועתק!",
       "challenge": "אתגר חדש מ-{name}! נחיתות מושלמות = כדורי הריסה. בסוף מרסקים את המגדל.",
       "friend": "חבר",
-      "back": "עוד פעם",
+      "back": "עוד פעם"
     },
     "cardTitle": "מגדל מילים",
     "cardDesc": "פיזיקה אמיתית, גרסת בטא",
@@ -4870,6 +4873,11 @@ const he = {
     }
   },
   "cookieConsent": {
+    "oneLine": {
+      "afterGame": "סיבוב יפה! עוגיות עוזרות לנו לשפר את LexiClash ולהשאיר אותו חינמי בזכות פרסומות.",
+      "browsing": "עוגיות עוזרות לנו לשפר את LexiClash ולהשאיר אותו חינמי בזכות פרסומות."
+    },
+    "learnMoreShort": "מדיניות עוגיות",
     "title": "בא לכם עוגייה? 🍪",
     "mascotAlt": "הקמע של LexiClash זולל עוגייה בהנאה",
     "message": "הקמע שלנו כבר חוטף ביסים. אנחנו משתמשים בעוגיות לאנליטיקה ולהצגת פרסומות שבאמת מתאימות. אשרו הכול ונצא לשחק. מעדיפים לבחור? אפשר להתאים למטה.",
@@ -5060,8 +5068,6 @@ const he = {
     "edit": "עריכה",
     "retry": "נסו שוב",
     "join": "הצטרפו",
-    "show": "הצג",
-    "hide": "הסתר",
     "showLess": "פחות",
     "showMore": "עוד",
     "collapse": "כווץ",
@@ -5341,11 +5347,9 @@ const he = {
     "earthquakeShake": "רעידת מסך",
     "fireRoundLights": "אורות מהבהבים",
     "keepAnimations": "השאירו אפקטים",
-    "disableAnimations": "כבו אפקטים",
     "settingsHint": "אפשר לשנות בכל עת בהגדרות",
     "fireRoundTitle": "🔥 סיבוב אש!",
     "fireRoundPrompt": "רעידת מסך ואורות מהבהבים. לכבות?",
-    "enable": "הפעילו",
     "disable": "כבו"
   },
   "spam": {
@@ -10861,6 +10865,19 @@ const he = {
     "online": "מחוברים"
   },
   "daily": {
+    "world": {
+      "aria": "מסלול הרצף שלכם",
+      "day": "יום {n}",
+      "today": "היום",
+      "cleared": "הושלם",
+      "tomorrow": "מחר",
+      "inDays": "בעוד {n} ימים",
+      "chestCoins": "תיבה: +{coins} מטבעות",
+      "nextChest": "התיבה הבאה ביום {day}: +{coins} מטבעות",
+      "play": "שחקו ב{mode}",
+      "retry": "נסו שוב את {mode}",
+      "allClear": "היום הושלם"
+    },
     "qrWelcome": {
       "warping": "לוקחים אתכם לחידה של היום…",
       "badge": "נסרק",
@@ -10868,6 +10885,14 @@ const he = {
     },
     "todaysPuzzles": "החידות של היום",
     "results": {
+      "rankOf": "מקום {rank} מתוך {total} היום",
+      "rankToday": "מקום {rank} היום",
+      "topPercent": "טופ {pct}%",
+      "nextDailyIn": "חדשים בעוד",
+      "shareYourDay": "שתפו את היום שלכם",
+      "answerTitle": "המילה של היום",
+      "scoreBreakdown": "פירוט הניקוד",
+      "morePlay": "עוד משחקים",
       "fullRecap": "הסיכום המלא",
       "fullRecapSummary": "הדירוג, המילה הנדירה שמצאת, המטבעות ואת מי ניצחת",
       "trailCount": "{n}/{total} היום",
@@ -10897,8 +10922,6 @@ const he = {
       "tilePending": "בקרוב",
       "tileHint": "הקישו על יום שפספסתם כדי להשלים. פתוח {days} ימים",
       "expired": "היום הזה כבר נסגר. אפשר להשלים רק את {days} הימים האחרונים",
-      "title": "השלימו אתגרים שפספסתם",
-      "subtitle": "יש לכם {count} מהימים האחרונים שעדיין פתוחים",
       "yesterday": "החידה של אתמול",
       "daysAgo": "לפני {count} ימים"
     },
@@ -11079,7 +11102,6 @@ const he = {
     "journeyStepOf": "שלב {n}/{total}",
     "journeyAllRequiredDone": "סיימתם את המשימות של היום! אפשר להמשיך לבונוס",
     "backToDailyHub": "חזרה לאתגר היומי",
-    "alsoToday": "עוד היום",
     "skipOptional": "דלגו",
     "bonusQuest": "בונוס",
     "untimedQuest": "משימה חופשית",
@@ -11108,6 +11130,15 @@ const he = {
     "chaseRank": "{rank} מתוך {total}",
     "chaseChasingNoGap": "{name} הבא בתור",
     "chaseLeadingNoGap": "{name} ממש מאחוריכם",
+    "rivalsTitle": "היריבים שלך היום",
+    "rivalsPassedYou": "עקיפה מצד {name}",
+    "rivalsPassedBy": "{points} לפניך",
+    "rivalsMorePassed": "ועוד {n} עקפו אותך היום",
+    "rivalsTied": "תיקו עם {name}",
+    "rivalsBeat": "לעקוף את {name}",
+    "rivalsTomorrow": "ההזדמנות הבאה: הפאזל של מחר",
+    "rivalsAlone": "בינתיים אין עוד שחקנים בלוח של היום",
+    "rivalsRank": "מקום {rank} מתוך {total} · כל המשחקים",
     "todaysTopPlayers": "השחקנים המובילים היום",
     "fullStandings": "טבלה מלאה",
     "dailyDouble": "דאבל יומי",
@@ -11362,7 +11393,6 @@ const he = {
     },
     "rank": {
       "title": "דרגות",
-      "open": "כל הדרגות",
       "toNext": "{rank} בעוד {count}",
       "top": "דרגה עליונה. אגדה!",
       "reached": "הדרגה של היום",
@@ -11387,7 +11417,6 @@ const he = {
       "empty": "המילים שלך ינחתו כאן",
       "label": "נמצאו {count}",
       "all": "כל המילים",
-      "close": "סגירה",
       "longest": "הכי ארוכה"
     },
     "youFoundEverything": "מצאת כל מילה שגם הם מצאו. מגניב.",
@@ -11478,10 +11507,6 @@ const he = {
     "practice": {
       "again": "סובבו גלגל נוסף"
     },
-    "replay": {
-      "title": "לשחק גלגלי תרגול ללא הגבלה",
-      "subtitle": "כבר סיימתם היום. שמרו על הרצף"
-    },
     "hub": {
       "wordWheelQuest": "גלגל מילים",
       "wordWheelDesc": "מצאו מילים. האות המרכזית חובה.",
@@ -11507,16 +11532,6 @@ const he = {
     "pointsPerWord": "נקודות למילה"
   },
   "wordHunt": {
-    "suggest": {
-      "title": "הציעו את מילת המחר",
-      "placeholder": "המילה שלכם (5–7 אותיות)",
-      "button": "הצעה",
-      "success": "תודה! נבדוק את המילה.",
-      "duplicate": "כבר הוצעה, תודה!",
-      "tooMany": "כבר יש לכם הצעות שממתינות.",
-      "error": "ההגשה נכשלה. נסו מילה אחרת.",
-      "invalid": "הקלידו מילה אמיתית בת 5–7 אותיות."
-    },
     "title": "ציד מילים",
     "dangerAlert": "סכנה! נשארו מעט חיים!",
     "eliminatedAlert": "הודחת!",
@@ -11650,6 +11665,24 @@ const he = {
       "blurbSolveRate": "רק {solveRate}% מהשחקנים פתרו היום."
     },
     "survival": {
+      "reward": {
+        "life": "+{amount} חיים",
+        "coins": "+{amount} מטבעות"
+      },
+      "clueCaption": {
+        "nothingNew": "אין כאן משהו חדש: את האותיות האלה כבר גילית",
+        "oneGreen": "{letter} במילה, ובמקום הנכון!",
+        "oneYellow": "{letter} במילה, אבל במקום אחר",
+        "many": "{count} אותיות במילה, {green} במקום הנכון",
+        "manyNoneInPlace": "{count} אותיות במילה, אף אחת עוד לא במקום",
+        "none": "אף אחת מהאותיות האלה לא במילה"
+      },
+      "chase": {
+        "lead": "מקום 1 היום",
+        "behind": "מקום {rank} · עוד {gap} למקום {next}",
+        "topTen": "עוד {gap} לטופ 10",
+        "explain": "המקום שלכם היום אם תפתרו עכשיו"
+      },
       "extraLifeModal": {
         "title": "להמשיך?",
         "body": "נגמרו החיים. צפו בפרסומת קצרה כדי להחזיר HP ולהמשיך את הריצה.",
@@ -11688,7 +11721,7 @@ const he = {
       "clueAutoMessage": "נפתח אוטומטית ב-{cost} אסימונים",
       "allLettersRevealed": "כל האותיות נחשפו!",
       "clueUnlocked": "{name} נפתח! (-{cost} מטבעות)",
-      "longWordBonus": "🔥 +{bonus} בונוס מילה ארוכה!",
+      "longWordBonus": "+{bonus} בונוס מילה ארוכה!",
       "scoreBreakdownTooltip": "לחצו לפרטים",
       "stage": {
         "prompt": "החליקו על האותיות ויצרו מילה",
@@ -16093,7 +16126,7 @@ const he = {
       "weeklyInactiveCount_other": "{{count}} תלמידים לא פעילים 7 ימים"
     },
     "windowProgress": {
-      "activeLine": "{{active}} מתוך {{roster}} תלמידים שיחקו",
+      "activeLine": "{{active}} מתוך {{roster}} תלמידים שיחקו"
     },
     "subscription": {
       "giftedNoCard": "אין כרטיס במערכת ואין חידוש. זה פשוט מסתיים וחוזרים לחינמי.",
@@ -19803,7 +19836,7 @@ const he = {
       "playCrossword": "תשבץ",
       "playWordfall": "Wordfall",
       "playParty": "מסיבה",
-      "playWordTower": "מגדל מילים",
+      "playWordTower": "מגדל מילים"
     }
   },
   "passAndPlay": {
@@ -20740,7 +20773,7 @@ const he = {
       "neonSmile": "חיוך שמאיר את כל הלוח.",
       "ghostFace": "בו! היריבים שלך ראו רוח רפאים.",
       "rainbowMohawk": "שיער רועש. ניצחונות רועשים יותר.",
-      "iceCrown": "קר, רגוע ומוכתר.",
+      "iceCrown": "קר, רגוע ומוכתר."
     },
     "parts": {
       "headphones": "אוזניות ביט",
@@ -24345,7 +24378,7 @@ const he = {
   "wordcraftReview": {
     "cta": "חזרה על מילים שפספסת ({count})",
     "homeworkDone": "שיעורי הבית הושלמו",
-    "next": "מילים שפספסת ({count})",
+    "next": "מילים שפספסת ({count})"
   },
   // @wordcraftReview:end
   // @eduCrossword:start
@@ -24357,7 +24390,7 @@ const he = {
     "steps": {
       "1": "כל טלפון מקבל את אותו תשבץ, בנוי ממילות השיעור שלך.",
       "2": "כל הגדרה היא הפירוש של המילה מהשיעור.",
-      "3": "התלמידים מתחרים מי ימלא ראשון, וכל הגדרה שנפתרה נספרת בסיכום.",
+      "3": "התלמידים מתחרים מי ימלא ראשון, וכל הגדרה שנפתרה נספרת בסיכום."
     },
     "tooFewWords": "מהרשימה הזו עוד אי אפשר לבנות תשבץ. צריך לפחות 3 מילים עם פירוש שיש להן אותיות משותפות. הוסיפו פירושים או שחקו קלאסי.",
     "waiting": "מכינים את התשבץ…",
@@ -24366,12 +24399,12 @@ const he = {
     "finished": "{count} מתוך {total} סיימו",
     "done": "הושלם!",
     "percent": "{percent}%",
-    "more": "ועוד {count}",
+    "more": "ועוד {count}"
   },
   // @eduCrossword:end
   // @eduPolish:start
   "eduPolish": {
-    "seatCapReached": "{name} צופה: הכיתה מלאה ({cap} שחקנים)",
+    "seatCapReached": "{name} צופה: הכיתה מלאה ({cap} שחקנים)"
   },
   // @eduPolish:end
   // @eduRoster:start
@@ -24904,7 +24937,7 @@ const adminDashboardHe = {
   'overview.section.revenue': 'הכנסות',
   'overview.section.revenueHint': '{paying} משלמים, {trialing} בניסיון',
   'overview.section.tech': 'פריסה ואינדוקס',
-  'overview.section.techHint': 'הגרסה הנוכחית ופינגים למנועי חיפוש',
+  'overview.section.techHint': 'הגרסה הנוכחית ופינגים למנועי חיפוש'
 };
 
 /** Adds each path under `target` without overwriting anything already translated. */

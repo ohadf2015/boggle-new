@@ -27,7 +27,6 @@ const baseProps = {
   attempts: [] as TargetAttempt[],
   accumulatedClues: new Map<number, AccumulatedClue>(),
   revealedLetters: new Set<number>(),
-  knownLetters: new Set<string>(),
   latestAttemptFeedback: null,
   showFeedbackOverlay: false,
   isClueGaining: false,
@@ -54,11 +53,25 @@ describe('SurvivalClueBoxes - explainRules', () => {
     expect(screen.getByTestId('match-target-warning')).toBeInTheDocument();
   });
 
-  it('Given the first guess is made, Then the row goes back to counting tries', () => {
+  it('Given the first guess is made, Then the goal stays and counts down the tries left', () => {
     const attempts = [{ word: 'CRANE', feedback: [], timestamp: 1 }] as unknown as TargetAttempt[];
     render(<SurvivalClueBoxes {...baseProps} attempts={attempts} explainRules />);
-    expect(screen.queryByTestId('hunt-goal')).toBeNull();
-    expect(screen.getByText(/9\/10/)).toBeInTheDocument();
+    expect(screen.getByTestId('hunt-goal').textContent).toBe('wordHunt.survival.goal:{"count":5,"tries":9}');
+    expect(screen.getByTestId('hunt-goal').dataset.tone).toBe('plain');
+  });
+
+  it('Given two tries are left, Then the goal turns to a warning', () => {
+    const attempts = Array.from({ length: 8 }, (_, i) => ({ word: `GUES${i}`, feedback: [], timestamp: i })) as unknown as TargetAttempt[];
+    render(<SurvivalClueBoxes {...baseProps} attempts={attempts} explainRules />);
+    expect(screen.getByTestId('hunt-goal').textContent).toBe('wordHunt.survival.goal:{"count":5,"tries":2}');
+    expect(screen.getByTestId('hunt-goal').dataset.tone).toBe('danger');
+  });
+
+  it('Given a phone, Then the spends-a-try warning also shows in the row phones keep visible', () => {
+    render(<SurvivalClueBoxes {...baseProps} explainRules matchesTargetLength />);
+    const compact = screen.getByTestId('match-target-warning-compact');
+    expect(compact.textContent).toContain('wordHunt.survival.matchesTargetWarning');
+    expect(compact.className).toContain('cramped:flex');
   });
 
   it('leaves multiplayer copy alone when the rules are not asked for', () => {
