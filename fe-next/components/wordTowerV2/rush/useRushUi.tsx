@@ -44,7 +44,7 @@ export function useRushUi({ t, rush, game, daily, language, dailyBoard, dailyBas
   const hudSlot = (
     <div className="flex h-full w-full items-center justify-center gap-2">
       {/* Plain blocks need no forecast: the strip appears only when one changes how you drop. */}
-      {rush.slots.some((s) => !s.sealed && s.trait !== 'plain') ? <NextUpQueue t={t} slots={rush.slots} reducedMotion={reducedMotion} compact /> : null}
+      {rush.slots[0] && rush.slots[0].trait !== 'plain' ? <NextUpQueue t={t} slots={rush.slots} reducedMotion={reducedMotion} compact /> : null}
       {inRun ? <ChallengeChip t={t} challenge={rush.challenge} reducedMotion={reducedMotion} /> : null}
     </div>
   );

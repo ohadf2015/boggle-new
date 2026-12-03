@@ -11,7 +11,7 @@ export function NextSkyMeter({ t, floors }: { t: T; floors: number }) {
       data-wt2-next-sky
       role="img"
       aria-label={t('wordTowerV2.hud.nextSkyA11y', { name, n: sky.left })}
-      className="relative overflow-hidden rounded-neo border-neo border-neo-cream/40 bg-neo-navy/85 px-1.5 py-0.5 font-neo-display text-xs font-black leading-tight text-neo-cream lg:text-base"
+      className="relative w-max overflow-hidden rounded-neo border-neo border-neo-cream/40 bg-neo-navy/85 px-1.5 py-0.5 font-neo-display text-xs font-black leading-tight text-neo-cream lg:text-base"
     >
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-neo-cream/20">
         <span className="block h-full bg-neo-lime" style={{ width: `${Math.round(sky.progress * 100)}%` }} />

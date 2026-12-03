@@ -212,9 +212,10 @@ export const V2TopBar = memo(function V2TopBar({
                 <span aria-hidden>{bestM.toFixed(1)}</span>
               </div>
             ) : null}
-            <NextSkyMeter t={t} floors={floors} />
             <ComboMeter combo={run.combo} reducedMotion={reducedMotion} />
           </div>
+          {/* Its own line: the contained row above is only as wide as the height chip and crushed a third chip to a sliver. */}
+          <NextSkyMeter t={t} floors={floors} />
         </div>
 
         {/* ONE coin number: the bank plus what this run has banked into it.
