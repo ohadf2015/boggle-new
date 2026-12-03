@@ -13216,6 +13216,7 @@ const es = {
       "dailyChallenge": "Desafío Diario",
       "wikipediaWords": "Palabras Wikipedia",
       "wordBank": "Banco de Palabras",
+      "gameLab": "Laboratorio de juegos",
       "webVitals": "Rendimiento Web",
       "education": "Resumen educativo",
       "guests": "Invitados",

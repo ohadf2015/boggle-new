@@ -11335,6 +11335,7 @@ const ru = {
       "email": "Email",
       "invalidWords": "Невалидные слова",
       "milogWords": "Слова Milog",
+      "gameLab": "Игровая лаборатория",
       "webVitals": "Web Vitals",
       "education": "Обзор образования",
       "guests": "Гости",
