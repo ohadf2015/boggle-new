@@ -34,7 +34,7 @@ describe('adminNav config', () => {
 
   it('shows Content + Moderation in the More sheet once, ahead of the overflow items', () => {
     const keys = ADMIN_MORE_SHEET_ITEMS.map((t) => t.key);
-    expect(keys).toEqual(['content', 'moderation', 'system', 'webVitals', 'exit']);
+    expect(keys).toEqual(['content', 'moderation', 'gameLab', 'system', 'webVitals', 'exit']);
     expect(ADMIN_MORE_SHEET_ITEMS.find((i) => i.key === 'moderation')?.badge).toBe('moderation');
     expect(ADMIN_OVERFLOW_ITEMS.map((t) => t.key)).not.toEqual(expect.arrayContaining(['content']));
   });
@@ -172,5 +172,12 @@ describe('getActiveAdminTab — active route detection', () => {
   it('lights up the More tab for overflow routes (system/web-vitals)', () => {
     expect(getActiveAdminTab('/system')).toBe('more');
     expect(getActiveAdminTab('/web-vitals')).toBe('more');
+  });
+});
+
+describe('game lab entry', () => {
+  it('is reachable from the menu and lights up More', () => {
+    expect(ADMIN_OVERFLOW_ITEMS.find((i) => i.key === 'gameLab')?.defaultPath).toBe('/game-lab');
+    expect(getActiveAdminTab('/game-lab')).toBe('more');
   });
 });

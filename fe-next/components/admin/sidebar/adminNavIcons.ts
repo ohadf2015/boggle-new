@@ -24,6 +24,7 @@ import {
   Ban,
   Building2,
   Gift,
+  Gamepad2,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -49,6 +50,7 @@ export const ADMIN_NAV_ICONS: Record<string, LucideIcon> = {
   Ban,
   Building2,
   Gift,
+  Gamepad2,
 };
 
 /** Safe lookup with a sensible fallback so an unknown key never crashes. */

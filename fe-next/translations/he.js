@@ -13186,6 +13186,7 @@ const he = {
       "dailyChallenge": "אתגר יומי",
       "wikipediaWords": "מילות ויקיפדיה",
       "wordBank": "בנק מילים",
+      "gameLab": "מעבדת משחקים",
       "webVitals": "ביצועי אתר",
       "education": "סקירת חינוך",
       "guests": "אורחים",

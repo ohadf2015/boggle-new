@@ -119,6 +119,7 @@ export const ADMIN_ADVANCED_TABS: AdminNavBucket[] = [
 
 /** Extra items after the advanced buckets; `exit` leaves the admin zone. */
 export const ADMIN_OVERFLOW_ITEMS: AdminNavLeaf[] = [
+  { key: 'gameLab', labelKey: 'admin.nav.gameLab', iconKey: 'Gamepad2', defaultPath: '/game-lab' },
   { key: 'system', labelKey: 'admin.sidebar.system', iconKey: 'Settings', defaultPath: '/system' },
   { key: 'webVitals', labelKey: 'admin.nav.webVitals', iconKey: 'Activity', defaultPath: '/web-vitals' },
   { key: 'exit', labelKey: 'admin.nav.exitToSite', iconKey: 'LogOut', defaultPath: '' },

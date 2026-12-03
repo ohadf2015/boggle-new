@@ -13604,6 +13604,7 @@ const sv = {
       "dailyChallenge": "Daglig Utmaning",
       "wikipediaWords": "Wikipedia-ord",
       "wordBank": "Ordbank",
+      "gameLab": "Spellabbet",
       "webVitals": "Webbprestanda",
       "education": "Utbildningsöversikt",
       "guests": "Gäster",

@@ -21022,6 +21022,7 @@ const en = {
       "email": "Email",
       "invalidWords": "Invalid Words",
       "milogWords": "Milog Words",
+      "gameLab": "Game lab",
       "webVitals": "Web Vitals",
       "education": "Education overview",
       "guests": "Guests",

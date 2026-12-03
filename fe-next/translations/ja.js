@@ -13454,6 +13454,7 @@ const ja = {
       "dailyChallenge": "デイリーチャレンジ",
       "wikipediaWords": "Wikipedia単語",
       "wordBank": "単語バンク",
+      "gameLab": "ゲームラボ",
       "webVitals": "Webパフォーマンス",
       "education": "教育の概要",
       "guests": "ゲスト",
