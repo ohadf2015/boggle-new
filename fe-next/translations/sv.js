@@ -5123,8 +5123,6 @@ const sv = {
     "edit": "Redigera",
     "retry": "Försök igen",
     "join": "Gå med",
-    "show": "Visa",
-    "hide": "Dölj",
     "showLess": "Mindre",
     "showMore": "Mer",
     "collapse": "Minimera",
@@ -5412,11 +5410,9 @@ const sv = {
     "earthquakeShake": "Skärmskakning",
     "fireRoundLights": "Blinkande ljus",
     "keepAnimations": "Behåll effekter",
-    "disableAnimations": "Inaktivera effekter",
     "settingsHint": "Du kan ändra detta när som helst i Inställningar",
     "fireRoundTitle": "🔥 Eldrunda!",
     "fireRoundPrompt": "Skärmskakning & blinkande ljus. Stänga av?",
-    "enable": "Aktivera",
     "disable": "Inaktivera"
   },
   "spam": {
@@ -11482,7 +11478,6 @@ const sv = {
     },
     "rank": {
       "title": "Nivåer",
-      "open": "Alla nivåer",
       "toNext": "{count} kvar till {rank}",
       "top": "Högsta nivån. Legend!",
       "reached": "Dagens nivå",
@@ -11507,7 +11502,6 @@ const sv = {
       "empty": "Dina ord landar här",
       "label": "Hittade {count}",
       "all": "Alla ord",
-      "close": "Stäng",
       "longest": "Längsta"
     },
     "youFoundEverything": "Du hittade varje ord de hittade. Snyggt.",

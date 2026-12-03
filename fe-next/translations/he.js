@@ -4782,8 +4782,6 @@ const he = {
     "edit": "עריכה",
     "retry": "נסו שוב",
     "join": "הצטרפו",
-    "show": "הצג",
-    "hide": "הסתר",
     "showLess": "פחות",
     "showMore": "עוד",
     "collapse": "כווץ",
@@ -5063,11 +5061,9 @@ const he = {
     "earthquakeShake": "רעידת מסך",
     "fireRoundLights": "אורות מהבהבים",
     "keepAnimations": "השאירו אפקטים",
-    "disableAnimations": "כבו אפקטים",
     "settingsHint": "אפשר לשנות בכל עת בהגדרות",
     "fireRoundTitle": "🔥 סיבוב אש!",
     "fireRoundPrompt": "רעידת מסך ואורות מהבהבים. לכבות?",
-    "enable": "הפעילו",
     "disable": "כבו"
   },
   "spam": {
@@ -11111,7 +11107,6 @@ const he = {
     },
     "rank": {
       "title": "דרגות",
-      "open": "כל הדרגות",
       "toNext": "{rank} בעוד {count}",
       "top": "דרגה עליונה. אגדה!",
       "reached": "הדרגה של היום",
@@ -11136,7 +11131,6 @@ const he = {
       "empty": "המילים שלך ינחתו כאן",
       "label": "נמצאו {count}",
       "all": "כל המילים",
-      "close": "סגירה",
       "longest": "הכי ארוכה"
     },
     "youFoundEverything": "מצאת כל מילה שגם הם מצאו. מגניב.",

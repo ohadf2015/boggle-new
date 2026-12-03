@@ -14174,8 +14174,6 @@ const ru = {
     "save": "Сохранить",
     "edit": "Редактировать",
     "join": "Присоединиться",
-    "show": "Показать",
-    "hide": "Скрыть",
     "showLess": "Меньше",
     "showMore": "Больше",
     "collapse": "Свернуть",
@@ -18328,7 +18326,6 @@ const ru = {
     },
     "rank": {
       "title": "Ранги",
-      "open": "Все ранги",
       "toNext": "{count} до «{rank}»",
       "top": "Высший ранг. Легенда!",
       "reached": "Ранг дня",
@@ -18353,7 +18350,6 @@ const ru = {
       "empty": "Здесь появятся твои слова",
       "label": "Найдено: {count}",
       "all": "Все слова",
-      "close": "Закрыть",
       "longest": "Самое длинное"
     },
     "youFoundEverything": "Ты нашёл всё, что они нашли. Красиво.",
@@ -20246,11 +20242,9 @@ const ru = {
     "earthquakeShake": "Тряска экрана",
     "fireRoundLights": "Мигающие огни",
     "keepAnimations": "Оставить эффекты",
-    "disableAnimations": "Отключить эффекты",
     "settingsHint": "Это можно изменить в настройках в любой момент",
     "fireRoundTitle": "🔥 Раунд огня!",
     "fireRoundPrompt": "Впереди тряска экрана и мигающие огни. Отключить?",
-    "enable": "Включить",
     "disable": "Отключить"
   },
   "peerValidation": {

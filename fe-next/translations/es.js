@@ -4761,8 +4761,6 @@ const es = {
     "edit": "Editar",
     "retry": "Reintentar",
     "join": "Unirse",
-    "show": "Mostrar",
-    "hide": "Ocultar",
     "showLess": "Menos",
     "showMore": "Más",
     "collapse": "Colapsar",
@@ -5032,11 +5030,9 @@ const es = {
     "earthquakeShake": "Vibración de pantalla",
     "fireRoundLights": "Luces parpadeantes",
     "keepAnimations": "Mantener efectos",
-    "disableAnimations": "Desactivar efectos",
     "settingsHint": "Puedes cambiar esto en cualquier momento en Ajustes",
     "fireRoundTitle": "🔥 ¡Ronda de Fuego!",
     "fireRoundPrompt": "Vibración y luces parpadeantes. ¿Desactivar?",
-    "enable": "Activar",
     "disable": "Desactivar"
   },
   "spam": {
@@ -11131,7 +11127,6 @@ const es = {
     },
     "rank": {
       "title": "Rangos",
-      "open": "Ver todos los rangos",
       "toNext": "{count} para {rank}",
       "top": "Rango máximo. ¡Leyenda!",
       "reached": "Tu rango de hoy",
@@ -11156,7 +11151,6 @@ const es = {
       "empty": "Tus palabras aparecen aquí",
       "label": "{count} halladas",
       "all": "Todas las palabras",
-      "close": "Cerrar",
       "longest": "La más larga"
     },
     "youFoundEverything": "Encontraste todas las palabras que ellos encontraron. Bien hecho.",

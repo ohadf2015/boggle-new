@@ -4383,8 +4383,6 @@ const en = {
     "save": "Save",
     "edit": "Edit",
     "join": "Join",
-    "show": "Show",
-    "hide": "Hide",
     "showLess": "Less",
     "showMore": "More",
     "collapse": "Collapse",
@@ -4652,11 +4650,9 @@ const en = {
     "earthquakeShake": "Screen Shake",
     "fireRoundLights": "Flashing Lights",
     "keepAnimations": "Keep effects",
-    "disableAnimations": "Disable effects",
     "settingsHint": "You can change this anytime in Settings",
     "fireRoundTitle": "🔥 Fire Round!",
     "fireRoundPrompt": "Screen shake & flashing lights ahead. Disable?",
-    "enable": "Enable",
     "disable": "Disable"
   },
   "spam": {
@@ -10580,7 +10576,6 @@ const en = {
     },
     "rank": {
       "title": "Ranks",
-      "open": "See all ranks",
       "toNext": "{count} to {rank}",
       "top": "Top rank. Legend!",
       "reached": "Today's rank",
@@ -10605,7 +10600,6 @@ const en = {
       "empty": "Your words land here",
       "label": "Found {count}",
       "all": "All words",
-      "close": "Close",
       "longest": "Longest"
     },
     "youFoundEverything": "You found every word they did. Nice.",

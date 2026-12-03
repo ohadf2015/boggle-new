@@ -4770,8 +4770,6 @@ const ja = {
     "edit": "編集",
     "retry": "もう一度",
     "join": "参加",
-    "show": "表示",
-    "hide": "隠す",
     "showLess": "少なく",
     "showMore": "もっと",
     "collapse": "折りたたむ",
@@ -5051,11 +5049,9 @@ const ja = {
     "earthquakeShake": "画面の揺れ",
     "fireRoundLights": "点滅ライト",
     "keepAnimations": "効果を維持",
-    "disableAnimations": "効果を無効化",
     "settingsHint": "設定でいつでも変更できます",
     "fireRoundTitle": "🔥 ファイアラウンド！",
     "fireRoundPrompt": "画面の揺れと点滅あり。無効化？",
-    "enable": "有効",
     "disable": "無効"
   },
   "spam": {
@@ -11171,7 +11167,6 @@ const ja = {
     },
     "rank": {
       "title": "ランク",
-      "open": "ランク一覧",
       "toNext": "{rank}まであと{count}",
       "top": "最高ランク。伝説!",
       "reached": "今日のランク",
@@ -11196,7 +11191,6 @@ const ja = {
       "empty": "見つけた単語はここに",
       "label": "{count}語",
       "all": "すべての単語",
-      "close": "閉じる",
       "longest": "最長"
     },
     "youFoundEverything": "相手が見つけた言葉をすべて見つけました。お見事。",
