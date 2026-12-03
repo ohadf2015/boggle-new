@@ -76,6 +76,14 @@ export function biomeAt(floors: number): Biome {
   return out;
 }
 
+/** The next sky to climb into: the run's visible goal. Null in the last one. */
+export function nextSky(floors: number): { id: BiomeId; left: number; progress: number } | null {
+  const next = BIOMES.find((b) => b.fromFloor > floors);
+  if (!next) return null;
+  const from = biomeAt(floors).fromFloor;
+  return { id: next.id, left: next.fromFloor - floors, progress: (floors - from) / (next.fromFloor - from) };
+}
+
 export function lerpColour(a: number, b: number, t: number): number {
   const ch = (shift: number) => {
     const ca = (a >> shift) & 255;

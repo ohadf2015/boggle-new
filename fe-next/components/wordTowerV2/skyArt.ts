@@ -209,7 +209,7 @@ export const FX_DRAW: Record<SkyFx, (g: Graphics, w: number, h: number) => void>
 };
 
 /** How loud each effect is allowed to be at full blend. */
-const FX_ALPHA: Record<SkyFx, number> = { rays: 0.1, haze: 0.2, streaks: 0.14, curtain: 0.26, deep: 0.16 };
+const FX_ALPHA: Record<SkyFx, number> = { rays: 0.05, haze: 0.2, streaks: 0.14, curtain: 0.26, deep: 0.16 };
 
 /** One painted effect. Repainted only when the KIND or the viewport changes. */
 class FxView {

@@ -508,7 +508,7 @@ export default function TowerCanvas(props: Props) {
         const panW = w * LOOK_X_VIEWPORTS;
         const cityW = Math.ceil(w + 2 * panW) + 120;
         paintCity(farCity, `f${cityW}`, () => buildSkyline(41, cityW, 70, 160), { fill: 0x2a2f5a, edge: 0x2a2f5a, windowAlpha: 0.22 });
-        paintCity(nearCity, `n${cityW}`, () => buildSkyline(7, cityW, 36, 100), { fill: 0x141830, edge: 0x0b0e1c, windowAlpha: 0.85 });
+        paintCity(nearCity, `n${cityW}`, () => buildSkyline(7, cityW, 36, 100), { fill: 0x141830, edge: 0x0b0e1c, windowAlpha: 0.3 });
         // Beyond parallax the far city sinks as you climb, so by ~8m the skies
         // own the screen instead of a skyline hanging in space.
         const sink = Math.min(p.getSceneM?.() ?? 0, 8) * 22;
