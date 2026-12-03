@@ -23,7 +23,7 @@ export function GameLabClient() {
   const { language } = useLanguage();
   const { isAdmin } = useAuth();
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 text-neo-cream">
+    <main dir={language === 'he' ? 'rtl' : 'ltr'} className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 text-neo-cream">
       <h1 className="font-neo-display text-3xl font-black uppercase">Game lab (beta)</h1>
       <section className="flex flex-col gap-2">
         <h2 className="font-neo-display text-xl font-black">Word Siege, solo tower defence</h2>
