@@ -116,6 +116,7 @@ const ja = {
     "arcade": {
       "lobby": {
         "home": "ホーム",
+        "playNow": "今すぐあそぶ",
         "night": "{total}夜のうち{n}夜目",
         "day": "{total}個のうち{n}個目のギフト",
         "moreTitle": "ほかにもホリデーの楽しみ",

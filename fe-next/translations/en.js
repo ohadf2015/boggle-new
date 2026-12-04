@@ -116,6 +116,7 @@ const en = {
     "arcade": {
       "lobby": {
         "home": "Home",
+        "playNow": "Play now",
         "night": "Night {n} of {total}",
         "day": "Gift {n} of {total}",
         "moreTitle": "More holiday fun",

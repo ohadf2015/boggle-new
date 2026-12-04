@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, Trophy, Users } from 'lucide-react';
+import { ArrowLeft, Play, Trophy, Users } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useArcadeGate } from './useArcadeGate';
@@ -25,8 +25,8 @@ const PartyPhone = dynamic(() => import('./party/PartyPhone'), { ssr: false });
 const ArcadeBoardSheet = dynamic(() => import('./board/ArcadeBoardSheet'), { ssr: false });
 
 const LOOK = {
-  hanukkah: { hero: '/holidays/hero-hanukkah.webp', stripe: 'bg-neo-holiday-blue', bulbs: ['bg-neo-holiday-blue', 'bg-neo-holiday-snow', 'bg-neo-cyan'], chip: 'bg-neo-holiday-blue text-neo-white' },
-  christmas: { hero: '/holidays/hero-christmas.webp', stripe: 'bg-neo-holiday-red', bulbs: ['bg-neo-holiday-red', 'bg-neo-holiday-pine', 'bg-neo-holiday-snow'], chip: 'bg-neo-holiday-red text-neo-white' },
+  hanukkah: { hero: '/holidays/hero-hanukkah.webp', stripe: 'bg-neo-holiday-blue', bulbs: ['bg-neo-cream', 'bg-neo-lime', 'bg-neo-holiday-snow'], chip: 'bg-neo-holiday-blue text-neo-white' },
+  christmas: { hero: '/holidays/hero-christmas.webp', stripe: 'bg-neo-holiday-red', bulbs: ['bg-neo-cream', 'bg-neo-lime', 'bg-neo-holiday-pine'], chip: 'bg-neo-holiday-red text-neo-white' },
 } as const;
 
 export default function ArcadeHub() {
@@ -89,41 +89,48 @@ export default function ArcadeHub() {
         )}
       </nav>
 
-      <header className="relative overflow-hidden rounded-3xl border-[3px] border-black bg-neo-navy-light shadow-hard-lg">
-        <div className={cn('h-2', look.stripe)} aria-hidden="true" />
-        <div className={cn(styles.lights, 'absolute inset-x-3 top-3 z-[1]')} aria-hidden="true">
+      {/* The arcade's poster: the holiday's colour, its lights, the hero art, and the two things to do here. */}
+      <header data-testid="arcade-poster" className={cn('relative overflow-hidden rounded-3xl border-[3px] border-black shadow-hard-lg', look.stripe)}>
+        <span aria-hidden="true" className={cn('pointer-events-none absolute inset-0', styles.posterDots)} />
+        <div className={cn(styles.lights, 'absolute inset-x-3 top-2.5 z-[1]')} aria-hidden="true">
           {Array.from({ length: 14 }, (_, i) => (
             <span key={i} className={cn(styles.bulb, look.bulbs[i % look.bulbs.length])} />
           ))}
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={look.hero} alt="" className="aspect-[21/9] w-full border-b-[3px] border-black object-cover sm:aspect-[3/1]" />
-        <div className="p-4 sm:p-5">
-          <h1 id="arcade-title" className="font-neo-display text-3xl font-black leading-none sm:text-5xl">{t(`holiday.arcade.${holiday}.title`)}</h1>
-          <p className="mt-2 text-sm text-neo-white/80 sm:text-base">{t(`holiday.arcade.${holiday}.subtitle`)}</p>
+        <img src={look.hero} alt="" className="relative mx-3 mt-8 aspect-[21/9] w-[calc(100%-1.5rem)] -rotate-1 rounded-2xl border-[3px] border-black object-cover shadow-hard sm:aspect-[3/1]" />
+        <div className="relative p-4 pt-3 sm:p-5">
+          <h1 id="arcade-title" className="font-neo-display text-[2.6rem] font-black leading-[0.9] text-neo-white [text-shadow:3px_3px_0_rgb(0_0_0)] sm:text-6xl">{t(`holiday.arcade.${holiday}.title`)}</h1>
+          <p className="mt-2 text-sm font-bold text-neo-white/90 sm:text-base">{t(`holiday.arcade.${holiday}.subtitle`)}</p>
+          <div className="mt-4 grid grid-cols-[1fr_auto] gap-2.5">
+            <button
+              type="button"
+              data-testid="arcade-play-now"
+              onClick={() => go(games[0])}
+              onPointerDown={() => prefetchGame(games[0])}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[3px] border-black bg-neo-lime px-4 font-neo-display text-lg font-black text-black shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-pressed"
+            >
+              <Play className="size-5 fill-black rtl:-scale-x-100" aria-hidden="true" />
+              {t('holiday.arcade.lobby.playNow')}
+            </button>
+            <button
+              type="button"
+              data-testid="arcade-hub-board"
+              onClick={() => setBoard(games[0])}
+              className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl border-[3px] border-black bg-neo-cream px-3 font-neo-display text-sm font-black text-black shadow-hard active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-pressed"
+            >
+              <Trophy className="size-4" aria-hidden="true" />
+              {t('holiday.arcade.board.open')}
+            </button>
+          </div>
         </div>
       </header>
 
-      <div id="holiday-event" className="scroll-mt-20 empty:hidden">
-        <HolidayEventCard inHub />
-      </div>
-
       <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 font-neo-display text-2xl font-black text-neo-cream">
-            <Users className="size-6" aria-hidden="true" />
-            {t('holiday.arcade.family.section')}
-          </h2>
-          <button
-            type="button"
-            data-testid="arcade-hub-board"
-            onClick={() => setBoard(games[0])}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-[3px] border-black bg-neo-lime px-3 font-neo-display text-sm font-black text-neo-navy shadow-hard-sm active:translate-x-px active:translate-y-px active:shadow-hard-pressed"
-          >
-            <Trophy className="size-4" aria-hidden="true" />
-            {t('holiday.arcade.board.open')}
-          </button>
-        </div>
+        <h2 className="flex items-center gap-2 font-neo-display text-2xl font-black text-neo-cream">
+          <Users className="size-6" aria-hidden="true" />
+          {t('holiday.arcade.family.section')}
+        </h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {games.map((g, i) => (
             <li key={g} className={cn(i === 0 && 'col-span-2 sm:col-span-1')}>
@@ -133,6 +140,10 @@ export default function ArcadeHub() {
         </ul>
       </div>
       <p className="-mt-2 text-center text-xs text-neo-white/60">{t('holiday.arcade.coinNote')}</p>
+
+      <div id="holiday-event" className="scroll-mt-20 empty:hidden">
+        <HolidayEventCard inHub />
+      </div>
       <PartyCodeJoin label={t('holiday.arcade.party.haveCode')} cta={t('holiday.arcade.party.join')} onJoin={(code) => router.push(`${pathname}?party=${code}`)} />
 
       <ArcadeMoreFun holiday={holiday} lang={language} t={t} />
