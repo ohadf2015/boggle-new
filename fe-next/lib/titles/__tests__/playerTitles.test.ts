@@ -30,3 +30,37 @@ describe('playerTitles', () => {
     expect(isTitleUnlocked('LETTER_SCOUT', { level: 12 })).toBe(true);
   });
 });
+
+describe('titleRarity', () => {
+  it('grades level titles by how late they unlock', async () => {
+    const { titleRarity } = await import('../playerTitles');
+    expect(titleRarity('WORD_SEEKER')).toBe('common');
+    expect(titleRarity('LETTER_SCOUT')).toBe('common');
+    expect(titleRarity('VOCAB_WARRIOR')).toBe('rare');
+    expect(titleRarity('LEXICAL_MASTER')).toBe('rare');
+    expect(titleRarity('DICTIONARY_LORD')).toBe('epic');
+    expect(titleRarity('WORD_LEGEND')).toBe('epic');
+    expect(titleRarity('LEXICON_KING')).toBe('legendary');
+    expect(titleRarity('ETERNAL_CHAMPION')).toBe('legendary');
+  });
+
+  it('makes every prestige title legendary', async () => {
+    const { titleRarity } = await import('../playerTitles');
+    for (const id of ['ASCENDED_ONE', 'TWICE_RISEN', 'THRICE_BLESSED', 'ETERNAL_WARRIOR', 'LEXICON_IMMORTAL']) {
+      expect(titleRarity(id)).toBe('legendary');
+    }
+  });
+
+  it('grades achievement titles by how hard the achievement is', async () => {
+    const { titleRarity } = await import('../playerTitles');
+    expect(titleRarity('SOCIAL_BUTTERFLY')).toBe('rare');
+    expect(titleRarity('DAILY_REGULAR')).toBe('epic');
+    expect(titleRarity('NEMESIS')).toBe('epic');
+    expect(titleRarity('RECORD_BREAKER')).toBe('epic');
+  });
+
+  it('falls back to common for an unknown title', async () => {
+    const { titleRarity } = await import('../playerTitles');
+    expect(titleRarity('SOMETHING_NEW')).toBe('common');
+  });
+});

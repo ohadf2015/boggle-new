@@ -127,3 +127,12 @@ describe('LeaderboardPodium on a phone', () => {
     expect(ben.className).toMatch(/mt-4/);
   });
 });
+
+describe('LeaderboardPodium long handles', () => {
+  it('offers a line break after an underscore so a handle splits between words', () => {
+    render(<LeaderboardPodium entries={[{ player_id: 'x', display_name: 'sparkly_glitterdragon', total_score: 9 }]} language="en" />);
+    const name = screen.getByTestId('podium-name');
+    expect(name).toHaveTextContent('sparkly_glitterdragon');
+    expect(name.querySelectorAll('wbr')).toHaveLength(1);
+  });
+});

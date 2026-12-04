@@ -46,4 +46,12 @@ describe('TitlePicker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'common.retry' }));
     expect(hook.value.retry).toHaveBeenCalled();
   });
+
+  it('marks every title option with its rarity', () => {
+    render(<TitlePicker userId="u1" level={40} />);
+    expect(screen.getByRole('radio', { name: 'landing.home.titles.WORD_SEEKER' })).toHaveAttribute('data-rarity', 'common');
+    expect(screen.getByRole('radio', { name: 'landing.home.titles.WORD_KNIGHT' })).toHaveAttribute('data-rarity', 'rare');
+    expect(screen.getByRole('radio', { name: 'landing.home.titles.DICTIONARY_LORD' })).toHaveAttribute('data-rarity', 'epic');
+  });
 });
+

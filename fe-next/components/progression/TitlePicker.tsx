@@ -4,9 +4,10 @@ import { Lock, RotateCw } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LEVEL_TITLES } from '@/backend/modules/xpManager';
-import { getUnlockedTitles, resolveDisplayTitle, titleLabelKey } from '@/lib/titles/playerTitles';
+import { getUnlockedTitles, resolveDisplayTitle, titleLabelKey, titleRarity } from '@/lib/titles/playerTitles';
 import { cn } from '@/lib/utils';
-import { TitleBadge } from './TitleBadge';
+import { TitleBadge, TITLE_RARITY_FILL } from './TitleBadge';
+import { RARITY_TOKENS } from '@/lib/avatar/rarity';
 import { useChosenTitle } from './useChosenTitle';
 
 export interface TitlePickerProps {
@@ -83,11 +84,15 @@ export function TitlePicker({ userId, level, prestigeLevel, achievementKeys }: T
               aria-checked={title === id}
               aria-label={t(titleLabelKey(id))}
               onClick={() => void pick(id)}
+              data-rarity={titleRarity(id)}
               className={cn(
-                'rounded-md border-2 border-neo-black px-2 py-1 text-[11px] font-black uppercase',
-                title === id ? 'bg-neo-purple text-neo-white' : 'bg-neo-navy text-neo-white/80',
+                'inline-flex items-center gap-1.5 rounded-md border-2 border-neo-black px-2 py-1 text-[11px] font-black uppercase',
+                title === id ? TITLE_RARITY_FILL[titleRarity(id)] : 'bg-neo-navy text-neo-white/80',
               )}
             >
+              {title !== id && (
+                <span aria-hidden="true" className={cn('h-2 w-2 shrink-0 rounded-full', RARITY_TOKENS[titleRarity(id)].dot)} />
+              )}
               {t(titleLabelKey(id))}
             </button>
           ))}
