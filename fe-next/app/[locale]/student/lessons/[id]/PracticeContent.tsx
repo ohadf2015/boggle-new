@@ -27,10 +27,6 @@ import {
   type PracticeTile,
   type PracticeVariant,
 } from '@/lib/education/practicePicker';
-// PERF: deep imports, not the '@/components/education' barrel. The barrel
-// statically re-exports EducationHeader, ClassroomGameLobby, TeacherOnboarding,
-// ClassroomLeaderboard, EducationBadgeGrid and AchievementProgressCard, all of
-// which a student practising a lesson never renders.
 import { usePracticeSession } from '@/components/education/PracticeSessionProvider';
 import XpProgressBar from '@/components/education/XpProgressBar';
 import PracticeLevelStrip from '@/components/education/practicePicker/PracticeLevelStrip';

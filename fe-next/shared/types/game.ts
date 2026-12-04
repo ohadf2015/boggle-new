@@ -17,7 +17,6 @@ export type GameState = 'waiting' | 'in-progress' | 'finished' | 'validating';
  * in-progress MP room (classic Boggle, blast, word-hunt, wheel-rush).
  *
  * This is NOT the right type for:
- * - Share cards → use `ShareGameMode` from `shared/utils/shareResultGenerator`
  * - Standalone modes (daily / adventure / endless / drill / single player)
  *   which have their own local types in their respective modules.
  */

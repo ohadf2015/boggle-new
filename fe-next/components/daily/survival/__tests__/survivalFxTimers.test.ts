@@ -8,7 +8,6 @@ import type { SurvivalGameState } from '../useSurvivalGameLogic';
 vi.mock('@/utils/haptics', () => ({ hapticClueRevealed: vi.fn(), hapticError: vi.fn(), hapticWordAccepted: vi.fn() }));
 vi.mock('@/utils/confettiUtils', () => ({ fireConfetti: vi.fn() }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
-vi.mock('@/hooks/useGameRewards', () => ({ useGameRewards: () => ({ rewardId: 0, triggerReward: vi.fn() }) }));
 vi.mock('@/hooks/useExperiment', () => {
   const trackExposure = () => {};
   return { useExperiment: () => ({ variant: 'clue-shake', trackExposure }) };

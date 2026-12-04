@@ -9,10 +9,6 @@ vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, language: 'en', dir: 'ltr' }),
 }));
 
-vi.mock('@/components/landing/home/HomeDailyHero', () => ({
-  __esModule: true,
-  HomeDailyHero: () => <div data-testid="home-daily-hero" />,
-}));
 
 vi.mock('@/utils/contextualGuidanceStorage', () => ({ shouldShowGuidance: () => false }));
 vi.mock('@/utils/onboardingStorage', () => ({ hasCompletedOnboarding: () => true }));

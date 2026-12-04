@@ -25,7 +25,7 @@ import Icebreakers, { generateMetadata as metaIcebreakers } from '../first-day-o
  * Byte-for-byte parity harness for the six SEO landing pages.
  *
  * These pages were hand-rolled shells that got migrated onto
- * `components/education/EducationLandingTemplate`. The migration is only
+ * a shared landing template. The migration is only
  * acceptable if it is invisible: every heading, paragraph, FAQ, link label and
  * metadata field has to survive in all six locales. Prose is what these pages
  * ARE — they rank on it — so a diff here is a regression, not a nit.
@@ -38,7 +38,7 @@ import Icebreakers, { generateMetadata as metaIcebreakers } from '../first-day-o
  * that did not already contain it. `en` and `ja` were unaffected and are
  * untouched. Every other snapshot on every page is the pre-migration render,
  * except the visible-text snapshots for landings that render
- * `EducationLandingTemplate`: those now include `TeacherProCompareCheckoutStrip`
+ * a shared template: those now include `TeacherProCompareCheckoutStrip`
  * (`/{locale}/teacher/upgrade`, Start Teacher Pro — $9/mo). On
  * `vocabulary-games-classroom` the class-analytics cell is Teacher Pro
  * (Hebrew: פרו למורים) instead of a free claim. Since #1351 the shared

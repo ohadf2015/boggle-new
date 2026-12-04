@@ -13,7 +13,7 @@ const KEYWORDS =
 const DRILL_HREFS = ['/practice/wordHunt', '/practice/wheelRush', '/practice/classic', '/education/duels'];
 /**
  * Adapter onto the shared landing shape. The copy above is untouched — this
- * only re-labels it for `components/education/EducationLandingTemplate`, so no
+ * only re-labels it for `components/landing/education/EducationKitLanding`, so no
  * string is retyped and none can drift. `__tests__/landingTextParity.test.tsx`
  * diffs rendered text, link targets and metadata against pre-migration
  * snapshots.

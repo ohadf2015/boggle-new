@@ -2,7 +2,6 @@ import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { EducationKitLanding } from '../EducationKitLanding';
-import { EducationRelatedLinks } from '@/components/education/EducationRelatedLinks';
 import { getBoggleForKidsContent } from '@/app/[locale]/education/boggle-for-kids/content';
 import { getEslWordGamesLanding } from '@/app/[locale]/education/esl-word-games/landing';
 
@@ -47,21 +46,6 @@ describe('EducationKitLanding', () => {
       expect(screen.getByRole('heading', { level: 3, name: q }).closest('details')).toBeNull();
       expect(faq.textContent).toContain(a);
     }
-  });
-
-  it('links the same related pages as the shared rail', () => {
-    const content = getBoggleForKidsContent('en');
-    const { container } = render(<EducationKitLanding locale="en" path="/education/boggle-for-kids" content={content} />);
-    const old = render(
-      <EducationRelatedLinks
-        locale="en"
-        slug="boggle-for-kids"
-        extra={content.related}
-        count={Math.max(3, content.related.length + 3)}
-      />,
-    );
-    const mine = new Set(hrefs(container));
-    for (const href of hrefs(old.container)) expect(mine).toContain(href);
   });
 
   it('marks the schools link for measurement only where the teacher ask is shown, as before', () => {

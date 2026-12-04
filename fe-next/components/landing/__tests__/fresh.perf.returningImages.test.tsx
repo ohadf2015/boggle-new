@@ -27,37 +27,17 @@ vi.mock('next/link', () => ({
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, language: 'en', dir: 'ltr' }),
 }));
-vi.mock('@/hooks/useDailyChallengeStats', () => ({
-  useDailyChallengeStats: () => ({
-    countdown: '05:00:00',
-    hasPlayed: false,
-    hasSolved: false,
-    streak: 0,
-    puzzleNumber: 1,
-    isClient: true,
-    loading: false,
-  }),
-}));
 vi.mock('@/hooks/useWeeklyChest', () => ({
   useWeeklyChest: () => ({ loading: false, currentStreak: 0, completedDates: [], cycleStart: '' }),
 }));
 vi.mock('@/utils/dailyChallenge/storage', () => ({ getLastSevenDaysCompletion: () => [] }));
 vi.mock('@/utils/growthTracking', () => ({ trackLandingCtaClick: vi.fn() }));
 
-import { HomeDailyHero } from '../home/HomeDailyHero';
 import { HomeModeGrid } from '../home/HomeModeGrid';
 
 describe('returning-tree images never preload for fresh visitors', () => {
   beforeEach(() => {
     imageProps.length = 0;
-  });
-
-  it('shouldNotPrioritiseTheDailyHeroCube', () => {
-    // GIVEN the returning tree's daily hero
-    render(<HomeDailyHero />);
-    // THEN none of its images is a priority preload
-    expect(imageProps.length).toBeGreaterThan(0);
-    expect(imageProps.filter((p) => p.priority)).toEqual([]);
   });
 
   it('shouldNotPrioritiseTheAnchorModeCube', () => {

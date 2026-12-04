@@ -34,7 +34,6 @@ vi.mock('@/contexts/SoundEffectsContext', () => ({
 }));
 vi.mock('@/contexts/CoinContext', () => ({ useCoin: () => ({ coins: 0, updateCoins: vi.fn() }) }));
 vi.mock('@/contexts/HapticsContext', () => ({ useHapticsConfig: () => ({ isEnabled: true, toggle: vi.fn() }) }));
-vi.mock('@/hooks/useLiveRoomStats', () => ({ useLiveRoomStats: () => ({ openRooms: 0, totalPlayers: 0, refresh: vi.fn() }) }));
 vi.mock('@/hooks/useMobilePortrait', () => ({ useMobilePortrait: () => false }));
 vi.mock('@/hooks/useTiltEffect', () => ({
   useMouseParallax: () => ({ x: 0, y: 0 }),
@@ -55,16 +54,12 @@ vi.mock('@/utils/contextualGuidanceStorage', () => ({ shouldShowGuidance: () => 
 vi.mock('@/hooks/useDevicePerformance', () => ({
   useDevicePerformance: () => ({ enableComplexAnimations: false, prefersReducedMotion: true }),
 }));
-vi.mock('@/hooks/usePlayerStats', () => ({ usePlayerStats: () => ({ allTimeBest: null }) }));
 vi.mock('@/hooks/useDailyChallengeStatus', () => ({
   useDailyChallengeStatus: () => ({
     hasPlayed: false, hasSolved: false, currentStreak: 0, puzzleNumber: 1, loading: false,
   }),
 }));
 vi.mock('@/hooks/useTopPlayers', () => ({ useTopPlayers: () => ({ players: [], loading: false }) }));
-vi.mock('@/hooks/useEvents', () => ({
-  useEvents: () => ({ activeEvents: [], myEvents: [], joinEvent: vi.fn() }),
-}));
 vi.mock('@/utils/perfVariant', () => ({ getPerfVariant: () => 'low' }));
 vi.mock('@/utils/growthTracking', () => ({ trackModeSelected: vi.fn() }));
 vi.mock('@/components/CrazyGamesSDK', () => ({
@@ -116,7 +111,6 @@ vi.mock('@/components/Header', () => ({ default: () => <header /> }));
 vi.mock('../LandingChallengeCards', () => ({ LandingChallengeCards: () => <div /> }));
 vi.mock('../LandingSEOSection', () => ({ LandingSEOSection: () => <div /> }));
 vi.mock('@/components/ads', () => ({ AdPlaceholder: () => <div />, InlineBannerAd: () => <div /> }));
-vi.mock('@/components/events/EventBanner', () => ({ default: () => <div /> }));
 vi.mock('@/components/auth/AuthModal', () => ({ default: () => <div /> }));
 vi.mock('@/components/ui/PlayfulBackground', () => ({ PlayfulBackground: () => <div /> }));
 vi.mock('@/components/education/HomeEducationCardConnected', () => ({ HomeEducationCardConnected: () => <div /> }));

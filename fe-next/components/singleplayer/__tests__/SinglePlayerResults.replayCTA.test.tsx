@@ -183,7 +183,6 @@ vi.mock('@/components/results/WordPointsGroup', () => ({
   InvalidWordsSection: () => null,
 }));
 vi.mock('@/components/AchievementBadge', () => ({ AchievementBadge: () => null }));
-vi.mock('@/components/layout/MobileTabBar', () => ({ MobileTabBar: () => null }));
 vi.mock('@/components/voting/WordFeedbackModal', () => ({ default: () => null }));
 vi.mock('@/components/training', () => ({ TrainingAnalysisModal: () => null }));
 vi.mock('../results/components/SinglePlayerGoldTopUp', () => ({ default: () => null }));

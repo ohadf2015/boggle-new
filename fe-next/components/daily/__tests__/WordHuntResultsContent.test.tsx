@@ -40,7 +40,6 @@ vi.mock('../results', () => ({
 }));
 vi.mock('../TabbedDailyLeaderboard', () => ({ default: function MockLeaderboard() { return <div data-testid="leaderboard" />; } }));
 // Mock kept so the regression test proves the heavy signup card stays gone.
-vi.mock('@/components/auth/DailyChallengeInlineSignup', () => ({ default: function MockLegacyInlineSignup() { return <div data-testid="legacy-inline-signup-card" />; } }));
 vi.mock('../WatchAdButton', () => ({ default: function MockWatchAdButton() { return <div data-testid="watch-ad" />; } }));
 // Cross-promo / social-proof cards subtracted from this screen. Not imported by
 // WordHuntResultsContent today — mocked so the "subtraction stuck" regression

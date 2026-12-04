@@ -28,11 +28,6 @@ vi.mock('@/components/student/pages/AcademyPageFrame', () => ({
 vi.mock('@/components/Avatar', () => ({ default: () => <span /> }));
 vi.mock('@/components/streak/StreakFlame', () => ({ StreakFlame: () => <span /> }));
 vi.mock('@/lib/education/motion/useEduReducedMotion', () => ({ useEduReducedMotion: () => true }));
-vi.mock('@/components/education', () => ({
-  EducationBadgeGrid: ({ achievements }: { achievements: { achievementKey: string }[] }) => (
-    <div data-testid="badge-grid">{achievements.map((a) => a.achievementKey)}</div>
-  ),
-}));
 vi.mock('@/lib/supabase', () => ({
   supabase: {
     from: (table: string) => ({

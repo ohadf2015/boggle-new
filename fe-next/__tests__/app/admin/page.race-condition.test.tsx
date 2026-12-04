@@ -53,9 +53,6 @@ vi.mock('@/components/admin/TodayGamesHistory', () => {
 });
 
 
-vi.mock('@/utils/mobileAccessibility', () => ({
-  isMobileDevice: vi.fn(() => false),
-}));
 
 vi.mock('@/components/admin/overview/SystemHealth', () => ({
   SystemHealth: () => <div data-testid="system-health">SystemHealth</div>,

@@ -13,9 +13,6 @@ const mockIsGuest = vi.fn<() => boolean>(() => false);
 const mockLanguage = vi.fn<() => string>(() => 'en');
 
 vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
-vi.mock('@/hooks/useDailyModePlayed', () => ({
-  useDailyModePlayed: () => mockWheelPlayed(),
-}));
 
 vi.mock('@/hooks/useIsGuest', () => ({
   useIsGuest: () => mockIsGuest(),

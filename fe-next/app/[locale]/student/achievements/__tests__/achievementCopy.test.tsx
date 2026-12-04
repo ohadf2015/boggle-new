@@ -7,8 +7,8 @@
  * achievements, so every education achievement fell through `t()` and printed
  * its own key. The category row had the same shape of bug from the other
  * direction: the "Progress" tab borrowed `education.achievements.progress`,
- * which is the *count* format `{{current}}/{{next}}` used by
- * AchievementProgressCard, so the tab rendered a raw placeholder pair.
+ * which is the *count* format `{{current}}/{{next}}` used inside
+ * achievement badges, so the tab rendered a raw placeholder pair.
  *
  * Both are locale-data contracts, so they are asserted against the real
  * translation modules in all six locales rather than against a mock.

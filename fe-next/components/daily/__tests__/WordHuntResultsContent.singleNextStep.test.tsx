@@ -42,7 +42,6 @@ vi.mock('../results', () => ({
 }));
 vi.mock('../TabbedDailyLeaderboard', () => ({ default: () => <div data-testid="leaderboard" /> }));
 vi.mock('../DailyInsightStack', () => ({ default: () => <div data-testid="insight-stack" /> }));
-vi.mock('@/components/auth/DailyChallengeInlineSignup', () => ({ default: () => <div data-testid="inline-signup" /> }));
 vi.mock('../WatchAdButton', () => ({ default: () => <div data-testid="watch-ad" /> }));
 
 import { WordHuntResultsContent, type WordHuntResultsContentProps } from '../WordHuntResultsContent';

@@ -155,11 +155,6 @@ vi.mock('../results', () => ({
 }));
 
 // ── Inline sub-components ─────────────────────────────────────────────────────
-vi.mock('@/components/auth/DailyChallengeInlineSignup', () => ({
-  default: function MockInlineSignup() {
-    return <div data-testid="inline-signup" />;
-  },
-}));
 
 vi.mock('../TabbedDailyLeaderboard', () => ({
   default: function MockLeaderboard() {
@@ -183,9 +178,6 @@ vi.mock('@/components/animations/CoinSpendAnimation', () => ({
   CoinSpendAnimation: () => <div data-testid="coin-spend" />,
 }));
 
-vi.mock('@/components/layout/MobileTabBar', () => ({
-  MobileTabBar: () => <div data-testid="mobile-tab-bar" />,
-}));
 
 vi.mock('@/components/ui/button', () => ({
   Button: ({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) => (

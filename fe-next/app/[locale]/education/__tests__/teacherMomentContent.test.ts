@@ -34,7 +34,7 @@ const PAGES: Array<{ slug: string; get: (l: string) => EducationLandingContent }
   { slug: 'middle-school-word-games', get: getMiddleSchoolContent },
 ];
 
-/** Icon names EducationLandingSections can actually render. */
+/** Icon names the landing sections can render. */
 const ICONS = new Set([
   'book', 'clock', 'coins', 'globe', 'grid', 'graduation', 'list', 'lock',
   'monitor', 'sparkles', 'timer', 'trending', 'upload', 'users', 'wifi', 'zap',

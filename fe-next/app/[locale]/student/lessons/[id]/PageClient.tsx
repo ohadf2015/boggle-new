@@ -32,9 +32,6 @@ import { PageLoader } from '@/components/ui/PageLoader';
 import { parseFocusParam } from '@/lib/education/vocabFocus';
 import { recordGuestPracticeResult } from '@/lib/education/practiceGuestProgress';
 import { getGuestSessionId } from '@/utils/guestManager';
-// PERF: deep import, not the '@/components/education' barrel — the barrel
-// statically re-exports the whole teacher surface, none of which a student
-// practising a lesson renders.
 import { PracticeSessionProvider } from '@/components/education/PracticeSessionProvider';
 import PracticeContent, { type PracticeLessonShape } from './PracticeContent';
 

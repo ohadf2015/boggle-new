@@ -85,13 +85,7 @@ vi.mock('@/components/admin/EmailTestPanel', () => ({
   EmailTestPanel: () => <div data-testid="email-panel">EmailPanel</div>,
 }));
 
-vi.mock('@/components/ui/PullToRefreshWrapper', () => ({
-  PullToRefreshWrapper: ({ children }: any) => <div>{children}</div>,
-}));
 
-vi.mock('@/utils/mobileAccessibility', () => ({
-  isMobileDevice: () => false,
-}));
 
 vi.mock('@/hooks/useRealtimeNotifications', () => ({
   useRealtimeNotifications: () => ({ notifications: [], unreadCount: 0 }),

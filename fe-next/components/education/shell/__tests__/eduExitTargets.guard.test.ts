@@ -22,10 +22,7 @@ const SCAN = [
 const PUBLIC_PAGES = new Set([
   'components/education/landing',
   'components/education/EducationHero.tsx',
-  'components/education/EducationLandingSections.tsx',
-  'components/education/EducationLandingTemplate.tsx',
   'components/education/EducationPackages.tsx',
-  'components/education/EducationRelatedLinks.tsx',
 ]);
 
 const EDU_AREAS = new Set(['teacher', 'education', 'student', 'join', 'api']);

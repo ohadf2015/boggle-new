@@ -6,7 +6,6 @@
  * These tests lock down the navigation surfaces that previously leaked off-mode:
  *   - AuthButtonDropdownMenu (profile / leaderboard / friends / settings / admin)
  *   - HeaderMobileMenu (entire menu portal + external Ko-fi/Instagram links)
- *   - PostGameEngagement (WotdTeaser links to /daily)
  */
 
 import { vi, type MockedFunction } from 'vitest';
@@ -14,82 +13,14 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { AuthButtonDropdownMenu } from '@/components/auth/AuthButtonDropdownMenu';
 import { DropdownMenu } from '@/components/ui/dropdown-menu';
-import PostGameEngagement from '@/components/growth/PostGameEngagement';
-import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { useAuth } from '@/contexts/AuthContext';
 
-vi.mock('@/components/CrazyGamesSDK');
 vi.mock('@/contexts/AuthContext');
-// NextStepPrompt reads t/dir from useLanguage — without a mock the real
-// provider resolves translation keys to English text, breaking getByText(key).
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, language: 'en', dir: 'ltr' }),
 }));
-// Heavy children of PostGameEngagement — stub so we can assert the shell renders
-vi.mock('@/components/leagues/LeagueRivalsCard', () => ({
-  LeagueRivalsCard: () => <div data-testid="league-rivals-card" />,
-}));
-vi.mock('@/components/landing/WotdTeaser', () => ({
-  WotdTeaser: () => <div data-testid="wotd-teaser">WOTD</div>,
-}));
-vi.mock('@/components/vocabulary/WordCollectionCard', () => ({
-  WordCollectionCard: () => <div data-testid="word-collection-card" />,
-}));
-vi.mock('@/components/growth/CrazyGamesRetentionCard', () => ({
-  CrazyGamesRetentionCard: () => <div data-testid="cg-retention-card" />,
-}));
 
-const mockUseCrazyGames = useCrazyGames as MockedFunction<typeof useCrazyGames>;
 const mockUseAuth = useAuth as unknown as MockedFunction<() => any>;
-
-function cgContext(isOnPlatform: boolean) {
-  return {
-    isOnCrazyGamesPlatform: isOnPlatform,
-    isAvailable: isOnPlatform,
-    environment: isOnPlatform ? 'crazygames' : null,
-    isLoading: false,
-    deviceType: 'desktop',
-    isLandscape: true,
-    viewportSize: { width: 1024, height: 768 },
-    gameplayStart: vi.fn(),
-    gameplayStop: vi.fn(),
-    loadingStart: vi.fn(),
-    loadingStop: vi.fn(),
-    happyTime: vi.fn(),
-    showMidgameAd: vi.fn(),
-    showRewardedAd: vi.fn(),
-    hasAdblock: vi.fn(),
-    requestBanner: vi.fn(),
-    requestResponsiveBanner: vi.fn(),
-    clearBanner: vi.fn(),
-    clearAllBanners: vi.fn(),
-    saveData: vi.fn(),
-    loadData: vi.fn(),
-    removeData: vi.fn(),
-    clearData: vi.fn(),
-    getUser: vi.fn(),
-    showAuthPrompt: vi.fn(),
-    isUserAccountAvailable: vi.fn(),
-    getSystemInfo: vi.fn(),
-    inviteLink: vi.fn(),
-    showInviteButton: vi.fn(),
-    hideInviteButton: vi.fn(),
-    getInviteParam: vi.fn(),
-    getInviteParams: vi.fn(),
-    isInstantMultiplayer: false,
-    addJoinRoomListener: vi.fn(),
-    removeJoinRoomListener: vi.fn(),
-    getSettings: vi.fn(),
-    addSettingsChangeListener: vi.fn(),
-    removeSettingsChangeListener: vi.fn(),
-    addAuthListener: vi.fn(),
-    removeAuthListener: vi.fn(),
-    getUserToken: vi.fn(),
-    listFriends: vi.fn(),
-    showAccountLinkPrompt: vi.fn(),
-    submitLeaderboardScore: vi.fn(),
-  } as any;
-}
 
 describe('CrazyGames multiplayer-only gating', () => {
   beforeEach(() => {
@@ -147,20 +78,4 @@ describe('CrazyGames multiplayer-only gating', () => {
     });
   });
 
-  describe('PostGameEngagement', () => {
-    it('shows CG retention card instead of WotdTeaser on CrazyGames', () => {
-      mockUseCrazyGames.mockReturnValue(cgContext(true));
-      render(<PostGameEngagement />);
-      expect(screen.getByTestId('cg-retention-card')).toBeInTheDocument();
-      expect(screen.queryByTestId('wotd-teaser')).not.toBeInTheDocument();
-    });
-
-    it('renders engagement cards off CG', async () => {
-      mockUseCrazyGames.mockReturnValue(cgContext(false));
-      render(<PostGameEngagement />);
-      expect(screen.getByTestId('post-game-engagement')).toBeInTheDocument();
-      // WotdTeaser is loaded via next/dynamic — await the async mount.
-      expect(await screen.findByTestId('wotd-teaser')).toBeInTheDocument();
-    });
-  });
 });

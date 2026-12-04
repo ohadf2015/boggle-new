@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { BOT_CONFIG } from '@/backend/modules/botConfig';
-import { getRandomAvatar } from '@/backend/modules/avatarConfig';
+import { getRandomAvatar } from '@/utils/avatarConfig';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

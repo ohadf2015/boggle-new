@@ -60,7 +60,6 @@ describe('the no-account CTA', () => {
    */
   const TEMPLATES: Record<string, string> = {
     EducationKitLanding: join(ROOT, 'components', 'landing', 'education', 'EducationKitLanding.tsx'),
-    EducationLandingTemplate: join(ROOT, 'components', 'education', 'EducationLandingTemplate.tsx'),
   };
   const CARD = join(ROOT, 'components', 'landing', 'education', 'NoAccountCard.tsx');
   const sourceFor = (file: string) => {
