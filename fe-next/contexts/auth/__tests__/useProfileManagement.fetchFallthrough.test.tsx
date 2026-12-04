@@ -83,6 +83,21 @@ describe('fetchUserData — the silent fall-through', () => {
     // THEN the retry rescues it instead of leaving profile null forever
     await waitFor(() => expect(mockGetProfile).toHaveBeenCalledTimes(2));
     expect(setProfile).toHaveBeenCalled();
+    // A read the retry recovers is not reported
+    expect(mockLoggerWarn).not.toHaveBeenCalled();
+    expect(mockLoggerError).not.toHaveBeenCalled();
+  });
+
+  it('reports both responses once when the retry fails too', async () => {
+    mockGetProfile
+      .mockResolvedValueOnce({ data: null, error: { message: 'Failed to fetch' } })
+      .mockResolvedValueOnce({ data: null, error: { message: 'JWT expired', code: 'PGRST301' } });
+    const { result } = setup();
+
+    await act(async () => { await result.current.fetchUserData('u1'); });
+
+    expect(mockLoggerError).toHaveBeenCalledTimes(1);
+    expect(mockLoggerError.mock.calls[0][1]).toMatch(/JWT expired.*first read: .*Failed to fetch/);
   });
 
   it('logs when both attempts come back empty instead of vanishing', async () => {
