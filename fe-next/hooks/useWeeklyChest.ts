@@ -19,6 +19,8 @@ export interface PendingChest {
   labelKey?: string
   /** The avatar part the chest held (missing on legacy chests / if the part side was down). */
   part?: ChestItemDrop
+  /** Monday of the week this chest belongs to (opened chests only; missing on an older server). */
+  cycleStart?: string
 }
 
 export type ChestTier = 'bronze' | 'silver' | 'gold'
@@ -104,6 +106,7 @@ function normalizeOpenedChest(raw: unknown): PendingChest | null {
     ...(typeof raw.variantId === 'string' ? { variantId: raw.variantId } : {}),
     ...(typeof raw.labelKey === 'string' ? { labelKey: raw.labelKey } : {}),
     ...(isChestItemDrop(raw.part) ? { part: raw.part } : {}),
+    ...(typeof raw.cycleStart === 'string' ? { cycleStart: raw.cycleStart } : {}),
   }
 }
 

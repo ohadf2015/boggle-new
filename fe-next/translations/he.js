@@ -11213,6 +11213,7 @@ const he = {
       "daysRemaining": "עוד {n} ימים לתיבת {tier}!",
       "claimReady": "תיבת ה{tier} שלך מוכנה!",
       "openedTitle": "התיבה נפתחה: הפרס של השבוע",
+      "lastWeekOpened": "התיבה של שבוע שעבר",
       "claimButton": "פתחו תיבה",
       "claimError": "לא הצלחנו לפתוח את התיבה. נסו שוב.",
       "tierBronze": "ברונזה",

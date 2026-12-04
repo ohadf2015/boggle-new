@@ -11273,6 +11273,7 @@ const ja = {
       "daysRemaining": "{tier}チェストまであと{n}日！",
       "claimReady": "{tier}チェストの準備ができました！",
       "openedTitle": "チェストを開けました：今週の賞品",
+      "lastWeekOpened": "先週のチェスト",
       "claimButton": "チェストを開ける",
       "claimError": "チェストを開けられませんでした。もう一度お試しください。",
       "tierBronze": "ブロンズ",

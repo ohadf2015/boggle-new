@@ -43,11 +43,6 @@ vi.mock('framer-motion', () => ({
   AnimatePresence: ({ children }: { children: React.ReactNode }) => children,
 }))
 
-vi.mock('@/components/daily/ChestProgressDots', () => ({
-  __esModule: true,
-  default: () => <div data-testid="chest-dots" />,
-}))
-
 vi.mock('@/components/avatar/chest/ChestPartPrize', () => ({
   __esModule: true,
   default: ({ drop }: { drop: { key: string } }) => <div data-testid="part-prize">{drop.key}</div>,
@@ -102,9 +97,17 @@ describe('WeeklyChestCard', () => {
     expect(screen.queryByText('daily.weeklyChest.title')).toBeNull()
   })
 
-  it('renders progress dots when cycleStart exists', () => {
+  it('fills one chunky cell per counted day out of five, from the same server count as the chest', () => {
     render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
-    expect(screen.getByTestId('chest-dots')).toBeTruthy()
+    const cells = screen.getAllByTestId('chest-cell')
+    expect(cells).toHaveLength(5)
+    expect(cells.filter((c) => c.getAttribute('data-filled') === 'true')).toHaveLength(4)
+  })
+
+  it('shows no second week strip or freeze box: those live on the streak card above', () => {
+    render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
+    expect(screen.queryByTestId('chest-dots')).toBeNull()
+    expect(screen.queryByText(/MON|TUE|SUN/)).toBeNull()
   })
 
   it('displays days remaining text when not claimable', () => {
@@ -226,6 +229,12 @@ describe('WeeklyChestCard', () => {
       expect(alert.textContent).toBe('daily.weeklyChest.claimError')
     })
 
+    it('says the chest is ready, not how many days are left', () => {
+      mockUseWeeklyChest.mockReturnValue(claimable)
+      render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
+      expect(screen.getByTestId('chest-status').textContent).toBe('daily.weeklyChest.claimReady')
+    })
+
     it('shows no error message by default', () => {
       mockUseWeeklyChest.mockReturnValue(claimable)
       render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
@@ -273,6 +282,33 @@ describe('WeeklyChestCard', () => {
     render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
     expect(screen.getByTestId('chest-opened')).toBeTruthy()
     expect(screen.getByTestId('part-prize').textContent).toBe('hair:flame')
+  })
+
+  it('once this week\'s chest is opened, says so instead of "0 days left", and drops the teaser', () => {
+    mockUseWeeklyChest.mockReturnValue({
+      ...defaultMockData,
+      daysCompleted: 5,
+      openedChest: { tier: 'silver', coins: 300, badgeId: 'b', cycleStart: '2026-05-09' },
+    })
+    render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
+    expect(screen.getByTestId('chest-status').textContent).toBe('daily.weeklyChest.openedTitle')
+    expect(screen.queryByText((c) => c.includes('daysRemaining'))).toBeNull()
+    expect(screen.getByTestId('chest-opened').getAttribute('data-week')).toBe('this')
+    expect(screen.queryByTestId('chest-part-teaser')).toBeNull()
+  })
+
+  it('on a new week, labels the still-shown opened chest as last week\'s and keeps counting this week', () => {
+    mockUseWeeklyChest.mockReturnValue({
+      ...defaultMockData,
+      daysCompleted: 1,
+      cycleStart: '2026-05-16',
+      openedChest: { tier: 'gold', coins: 600, badgeId: 'b', cycleStart: '2026-05-09' },
+    })
+    render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
+    expect(screen.getByTestId('chest-status').textContent).toBe('daily.weeklyChest.daysRemaining')
+    expect(screen.getByTestId('chest-opened').getAttribute('data-week')).toBe('last')
+    expect(screen.getByText('daily.weeklyChest.lastWeekOpened')).toBeTruthy()
+    expect(screen.getByTestId('chest-day-counter').textContent).toBe('1/5')
   })
 
   it('hides the opened state while a chest is still claimable', () => {
