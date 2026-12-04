@@ -3,7 +3,7 @@ import type { Language } from '@/types';
 /**
  * Friendly, common words the home slide spells out as it opens: a new one on every visit.
  * Kept apart from the daily puzzles on purpose: the wheel's letters spell nothing, and a
- * puzzle word would be a spoiler. Every entry is 3 to 7 letters, so the row fits a phone.
+ * puzzle word would be a spoiler. Every entry is 2 to 7 letters, so the row fits a phone.
  */
 export const SLIDE_WORDS: Record<Language, readonly string[]> = {
   en: [
