@@ -14,6 +14,7 @@ import {
   ballSpent,
   buildWreckWorldFromTower,
   cutBall,
+  damageMarks,
   hangBall,
   pathHitsTower,
   stepWreck,
@@ -418,21 +419,7 @@ export default function WreckCanvas({ className, ...props }: Props) {
         // The floors that came down stay marked: cracked, scorched, tagged out.
         for (const id of wreckedIds(world)) downEver.add(id);
         const down = downEver;
-        paintDamage(
-          damage,
-          scale,
-          propsRef.current.hideDamage ? [] : [...down].map((id) => {
-            const b = world.tower.blocks.get(id)!;
-            return {
-              x: b.position.x,
-              y: b.position.y,
-              w: b.bounds.max.x - b.bounds.min.x,
-              h: BLOCK_HEIGHT_PX,
-              angle: b.angle,
-              seed: world.ids.indexOf(id) + 1,
-            };
-          }),
-        );
+        paintDamage(damage, scale, propsRef.current.hideDamage ? [] : damageMarks(world, down));
         // The called floor stays ringed until it comes down (or the round ends).
         const ti = propsRef.current.targetIndex;
         const calledId = ti != null && ti >= 0 && ti < world.ids.length ? world.ids[ti] : null;
