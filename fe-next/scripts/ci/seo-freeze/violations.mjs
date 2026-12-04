@@ -15,6 +15,12 @@ const NAME = '(?:(?:meta|seo|og|page|twitter)?(?:title|description)s?|(?:meta|se
 const SNIPPET_NAME = new RegExp(`^${NAME}$`, 'i');
 const SNIPPET_LINE = new RegExp(`(?:^|[^\\w$])${NAME}['"]?\\s*(:|=(?![{"'=]))`, 'i');
 
+// A whole-line comment or blank line never reaches the rendered snippet.
+const NOT_CODE = /^\s*($|\/\/|\*(\/\s*$|\s|$)|\/\*(?!.*\*\/\s*\S))/;
+
+// A one-line card or link tile (`{ title, body }`, `{ href, title }`) is page body: metadata has none of these keys.
+const CARD_LINE = /^\s*\{(?=.*\btitle:)(?=.*\b(?:body|tone|href):).*\},?\s*$/;
+
 const LOCALES = new Set(['en', 'he', 'sv', 'ja', 'es', 'ru']);
 const KEY_LINE = /^(\s*)['"]?([\w$-]+)['"]?\s*:/;
 
@@ -145,7 +151,7 @@ export function parseDiff(diffText, readFile) {
       const at = src ? localeKeyAt(src, n) : null;
       let snippet = scope === true || (scope && (inSnippetHunk || SNIPPET_LINE.test(line.slice(1))));
       if (scope && at && at.key !== undefined) snippet = SNIPPET_NAME.test(at.key);
-      if (snippet) {
+      if (snippet && !NOT_CODE.test(line.slice(1)) && !CARD_LINE.test(line.slice(1))) {
         cur.snippetLines.push(line);
         cur.locales.push(at?.locale ?? null);
       }

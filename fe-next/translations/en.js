@@ -10285,7 +10285,7 @@ const en = {
     "startPlaying": "Start playing now",
     "backToHome": "Back to home",
     "joinOrCreateDesc": "Make a room or join one with a code. Share the code and your friends are in.",
-    "raceAgainstTimeDesc": "The clock starts and you get about 90 seconds to find as many valid words as you can in the grid.",
+    "raceAgainstTimeDesc": "The clock starts and you get about 60 seconds to find as many valid words as you can in the grid.",
     "competeAndWinDesc": "The player with the highest score when time runs out wins! Play multiple rounds to crown the word champion.",
     "wordLength": "Word Length",
     "points": "Points",

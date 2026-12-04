@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     q: 'How long is a round?',
-    a: 'The host chooses 1 minute, 1:30, 2 minutes or 3 minutes. 1:30 is the default. Pick 3 minutes if you want the classic Boggle timer on the bigger board.',
+    a: 'The host chooses 1 minute, 1:30, 2 minutes or 3 minutes. 1 minute is the default. Pick 3 minutes if you want the classic Boggle timer on the bigger board.',
   },
   {
     q: 'What is the minimum word length?',

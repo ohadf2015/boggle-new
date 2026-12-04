@@ -18,11 +18,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     return {
         title: 'LexiClash vs Apalabrados — ¿Cuál Juego de Palabras Es Mejor 2026?',
-        description: 'LexiClash vs Apalabrados comparados: tiempo real contra por turnos, 90 segundos por partida en lugar de días, 2-20 jugadores, gratis en el navegador sin descargar. La mejor alternativa a Apalabrados para hispanohablantes.',
+        description: 'LexiClash vs Apalabrados comparados: tiempo real contra por turnos, 60 segundos por partida en lugar de días, 2-20 jugadores, gratis en el navegador sin descargar. La mejor alternativa a Apalabrados para hispanohablantes.',
         keywords: 'lexiclash vs apalabrados, alternativa apalabrados, juego de palabras gratis, juego de palabras multijugador online, juego de palabras tiempo real, mejor juego de palabras 2026, juegos de palabras navegador, words with friends español',
         openGraph: {
             title: 'LexiClash vs Apalabrados — ¿Tiempo Real o Por Turnos?',
-            description: 'Apalabrados tarda días por partida. LexiClash es síncrono — 90 segundos, 2-20 jugadores, sin descarga. Comparación completa para fans hispanohablantes.',
+            description: 'Apalabrados tarda días por partida. LexiClash es síncrono — 60 segundos, 2-20 jugadores, sin descarga. Comparación completa para fans hispanohablantes.',
             locale: 'es_ES',
             type: 'website',
             url: pageUrl,
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
     {
         q: '¿En qué se diferencia LexiClash de Apalabrados?',
-        a: 'Apalabrados es por turnos — tú juegas, tu rival juega, a veces con horas o días entre cada movimiento. LexiClash es sincronizado en tiempo real: todos los jugadores ven la misma cuadrícula de letras simultáneamente y buscan palabras a la vez. Una partida completa dura 90 segundos en lugar de días. Ambos son gratuitos, pero el ritmo de juego es completamente distinto.',
+        a: 'Apalabrados es por turnos — tú juegas, tu rival juega, a veces con horas o días entre cada movimiento. LexiClash es sincronizado en tiempo real: todos los jugadores ven la misma cuadrícula de letras simultáneamente y buscan palabras a la vez. Una partida completa dura 60 segundos en lugar de días. Ambos son gratuitos, pero el ritmo de juego es completamente distinto.',
     },
     {
         q: '¿Cuántos jugadores pueden jugar a LexiClash a la vez?',
@@ -122,7 +122,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
         artTone="yellow"
         more={
           <p>
-            LexiClash es algo distinto: sincronizado en tiempo real, 2-20+ jugadores en la misma cuadrícula al mismo tiempo, una partida completa en 90 segundos. Ambos son gratis. Ambos son aptos para navegador. Pero la sensación de juego es completamente diferente. Aquí está la comparación honesta para fans hispanohablantes.
+            LexiClash es algo distinto: sincronizado en tiempo real, 2-20+ jugadores en la misma cuadrícula al mismo tiempo, una partida completa en 60 segundos. Ambos son gratis. Ambos son aptos para navegador. Pero la sensación de juego es completamente diferente. Aquí está la comparación honesta para fans hispanohablantes.
           </p>
         }
       >
@@ -134,7 +134,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
           columns={['Característica', 'LexiClash', 'Apalabrados']}
           rows={[
             ['Ritmo de juego', 'Tiempo real (sincrónico)', 'Por turnos (días)'],
-            ['Duración por partida', '~90 segundos', 'Días o semanas'],
+            ['Duración por partida', '~60 segundos', 'Días o semanas'],
             ['Jugadores por sala', '2 a 20+', '2 (fijo)'],
             ['Mecánica de juego', 'Cuadrícula compartida, conectar letras', 'Tablero estilo Scrabble por turnos'],
             ['Diccionario español', 'Alineado con RAE', 'RAE'],
@@ -164,7 +164,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
             {
               tone: 'pink',
               title: 'LexiClash (Sincronizado En Tiempo Real)',
-              body: 'Todos los jugadores ven la misma cuadrícula de letras aleatorias. El reloj corre. Buscas palabras conectando letras adyacentes — diagonal, vertical, horizontal. Palabras más largas = más puntos. Los combos multiplican. Tras 90 segundos se acaba la partida. Más adrenalina, más trabajo cognitivo por minuto, menos espera. Genial para fiestas y descansos; menos adecuado para el estilo "respondo cuando tenga tiempo mañana".',
+              body: 'Todos los jugadores ven la misma cuadrícula de letras aleatorias. El reloj corre. Buscas palabras conectando letras adyacentes — diagonal, vertical, horizontal. Palabras más largas = más puntos. Los combos multiplican. Tras 60 segundos se acaba la partida. Más adrenalina, más trabajo cognitivo por minuto, menos espera. Genial para fiestas y descansos; menos adecuado para el estilo "respondo cuando tenga tiempo mañana".',
             },
           ]}
         />
@@ -202,7 +202,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
             <h3 className="font-neo-display text-xl font-bold text-neo-lime">Elige LexiClash Si Quieres:</h3>
             <CheckList
               items={[
-                'Una partida en 90 segundos, no en días',
+                'Una partida en 60 segundos, no en días',
                 'Reunir a 5-20 personas en la misma fiesta o aula',
                 'Jugar directo en el navegador sin descargar',
                 'Desafío diario con rachas (estilo Wordle)',
@@ -238,7 +238,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
               Apalabrados es un excelente juego por turnos — el clásico hispanohablante desde 2012. Si te gusta el estilo Scrabble pausado y táctico contra un rival concreto, no hay mejor opción. La gran base de jugadores y el matchmaking pulido son ventajas reales.
             </p>
             <p>
-              LexiClash es para quien quiere la misma diversión léxica pero en formato más rápido: partidas síncronas de 90 segundos, 2-20+ jugadores en la misma sala, sin descargas, modo aula, desafío diario. No es un reemplazo de Apalabrados — es un complemento para otros momentos. Apalabrados con el café de la mañana, LexiClash en la fiesta.
+              LexiClash es para quien quiere la misma diversión léxica pero en formato más rápido: partidas síncronas de 60 segundos, 2-20+ jugadores en la misma sala, sin descargas, modo aula, desafío diario. No es un reemplazo de Apalabrados — es un complemento para otros momentos. Apalabrados con el café de la mañana, LexiClash en la fiesta.
             </p>
             <p>Ambos son gratis. Ambos funcionan en español. Ambos tienen diccionarios sólidos. La diferencia está en qué sensación buscas.</p>
           </div>

@@ -10837,7 +10837,7 @@ const es = {
     "startPlaying": "Jugar ahora",
     "backToHome": "Volver al inicio",
     "joinOrCreateDesc": "Crea tu propia sala de juego o únete a una existente usando un código de sala.",
-    "raceAgainstTimeDesc": "Cuando el juego comienza, tienes tiempo limitado (típicamente 90 segundos) para encontrar tantas palabras válidas como sea posible.",
+    "raceAgainstTimeDesc": "Cuando el juego comienza, tienes tiempo limitado (típicamente 60 segundos) para encontrar tantas palabras válidas como sea posible.",
     "competeAndWinDesc": "Gana quien tenga más puntos cuando se acabe el tiempo.",
     "wordLength": "Longitud de palabra",
     "points": "Puntos",
