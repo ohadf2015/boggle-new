@@ -5,6 +5,8 @@
  * pollute error tracking and waste event quota.
  */
 
+import { THIRD_PARTY_SCRIPT_URLS } from '@/lib/sentry/benignErrorPatterns';
+
 interface PostHogEventLike {
   event?: string;
   properties?: Record<string, unknown>;
@@ -61,6 +63,20 @@ function isSupabaseLockAbort(entry: ExceptionListEntry): boolean {
   );
 }
 
+// Scripts the browser injects into the page document: Brave iOS (__firefox__,
+// window.ethereum) and Chrome iOS ('Na'). Their only frames are the page URL itself.
+const INJECTED_PAGE_SCRIPT_VALUES: RegExp[] = [/__firefox__/, /window\.ethereum\./, /^Na$/];
+const SCRIPT_FILE_RE = /\.m?js(?:[?#]|$)/;
+
+function isThirdPartyScriptError(entry: ExceptionListEntry): boolean {
+  const frames = (entry.stacktrace as Stacktrace | undefined)?.frames;
+  const throwSite = Array.isArray(frames) ? frames[frames.length - 1]?.filename : null;
+  if (typeof throwSite !== 'string') return false;
+  if (THIRD_PARTY_SCRIPT_URLS.some((re) => re.test(throwSite))) return true;
+  const value = typeof entry.value === 'string' ? entry.value : '';
+  return !SCRIPT_FILE_RE.test(throwSite) && INJECTED_PAGE_SCRIPT_VALUES.some((re) => re.test(value));
+}
+
 // Chunk-load failures carry a per-deploy file hash and, after the webpack
 // retry plugin, an `lc_retry=<ts>` cache-bust param. Minified frames are not
 // symbolicated, so each recurrence opened its own issue (inbox 01a0e5c7).
@@ -103,6 +119,7 @@ export function filterEmptyException<T extends PostHogEventLike | null>(
   }
 
   if (isSupabaseLockAbort(first)) return null;
+  if (isThirdPartyScriptError(first)) return null;
 
   if (event.properties) fingerprintChunkLoadError(event.properties, first);
 

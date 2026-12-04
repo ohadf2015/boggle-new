@@ -218,3 +218,37 @@ describe('filterEmptyException', () => {
     expect(filterEmptyException(event as never)).toBe(event);
   });
 });
+
+describe('filterEmptyException: scripts we do not ship', () => {
+  const exception = (type: string, value: string, filenames: string[]) => ({
+    event: '$exception',
+    properties: {
+      $exception_list: [{ type, value, stacktrace: { frames: filenames.map((filename) => ({ filename })) } }],
+    },
+  });
+  const ourChunk = 'https://www.lexiclash.live/_next/static/chunks/80564.88ebc2d484b17990.js';
+  const gsi = 'https://accounts.google.com/gsi/client?hl=en';
+
+  it('drops an error thrown inside Google sign-in', () => {
+    expect(filterEmptyException(exception('Error', 'pa', [ourChunk, gsi, gsi]) as never)).toBeNull();
+  });
+
+  it('keeps our own error even when Google sign-in called into our code', () => {
+    const event = exception('TypeError', 'x is undefined', [gsi, ourChunk]);
+    expect(filterEmptyException(event as never)).toBe(event);
+  });
+
+  it.each([
+    ['ReferenceError', "Can't find variable: __firefox__"],
+    ['TypeError', "undefined is not an object (evaluating 'window.__firefox__.reader')"],
+    ['TypeError', "undefined is not an object (evaluating 'window.ethereum.selectedAddress = undefined')"],
+    ['Error', 'Na'],
+  ])('drops %s "%s" thrown by a script the browser injected into the page', (type, value) => {
+    expect(filterEmptyException(exception(type, value, ['https://www.lexiclash.live/en/student']) as never)).toBeNull();
+  });
+
+  it('keeps the same messages when our bundle threw them', () => {
+    const event = exception('Error', 'Na', [ourChunk]);
+    expect(filterEmptyException(event as never)).toBe(event);
+  });
+});
