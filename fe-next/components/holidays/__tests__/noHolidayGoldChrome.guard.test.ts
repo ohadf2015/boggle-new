@@ -9,6 +9,7 @@ const REAL_GOLD: Record<string, string> = {
   'components/holidays/arcade/ArcadeResults.tsx': 'the coin icon next to coins earned',
   'components/holidays/arcade/party/PartyPodium.tsx': 'the #1 gold medal on the podium',
   'components/daily/holiday/HolidayCandles.tsx': 'the flame glow on lit candles',
+  'components/holidays/arcade/ArcadeStarGoal.tsx': 'the earned stars on the arcade results (a reward, like a medal)',
 };
 
 const GOLD_CLASS = /\b(?:bg|text|border|ring|outline|from|via|to|fill|stroke|decoration|shadow|divide)-neo-holiday-gold\b|\[[^\]\s]*var\(--neo-holiday-gold\)/;
