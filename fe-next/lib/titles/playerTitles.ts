@@ -1,5 +1,6 @@
 import { LEVEL_TITLES, PRESTIGE_CONFIG, getTitleForLevel } from '@/backend/modules/xpManager';
 import { ACHIEVEMENT_TITLE_REWARDS } from '@/backend/modules/achievements/progressionAchievements';
+import type { VisualTier } from '@/lib/avatar/rarity';
 
 export type TitleSource = 'level' | 'prestige' | 'achievement';
 
@@ -44,4 +45,38 @@ export function isTitleUnlocked(id: string, ctx: TitleContext): boolean {
 export function resolveDisplayTitle({ chosenTitle, level }: { chosenTitle?: string | null; level?: number | null }): string | null {
   if (chosenTitle) return chosenTitle;
   return getTitleForLevel(level ?? 1);
+}
+
+/** Level at which each level title unlocks, read from LEVEL_TITLES. */
+const LEVEL_FOR_TITLE: ReadonlyMap<string, number> = new Map(
+  Object.entries(LEVEL_TITLES)
+    .filter((e): e is [string, string] => !!e[1])
+    .map(([min, id]) => [id, Number(min)]),
+);
+
+const PRESTIGE_TITLE_IDS = new Set(Object.values(PRESTIGE_CONFIG.TITLES));
+
+/** Achievement titles graded by how hard the achievement is to earn. */
+const ACHIEVEMENT_TITLE_RARITY: Record<string, VisualTier> = {
+  SOCIAL_BUTTERFLY: 'rare',
+  DAILY_REGULAR: 'epic',
+  NEMESIS: 'epic',
+  RECORD_BREAKER: 'epic',
+};
+
+/**
+ * How rare a title is, on the same common/rare/epic/legendary scale players
+ * already see on avatar parts and chests. Level titles grade by unlock level,
+ * prestige titles are all legendary, unknown ids fall back to common.
+ */
+export function titleRarity(id: string): VisualTier {
+  if (PRESTIGE_TITLE_IDS.has(id)) return 'legendary';
+  const level = LEVEL_FOR_TITLE.get(id);
+  if (level != null) {
+    if (level >= 75) return 'legendary';
+    if (level >= 35) return 'epic';
+    if (level >= 15) return 'rare';
+    return 'common';
+  }
+  return ACHIEVEMENT_TITLE_RARITY[id] ?? 'common';
 }

@@ -28,4 +28,23 @@ describe('TitleBadge', () => {
     render(<TitleBadge title="NEMESIS" announce />);
     expect(screen.getByText('progression.titles.newTitle')).toBeInTheDocument();
   });
+
+  it('colors the badge by the title\'s rarity', () => {
+    const { rerender } = render(<TitleBadge title="WORD_SEEKER" />);
+    expect(screen.getByTestId('title-badge')).toHaveAttribute('data-rarity', 'common');
+    rerender(<TitleBadge title="VOCAB_WARRIOR" />);
+    expect(screen.getByTestId('title-badge')).toHaveAttribute('data-rarity', 'rare');
+    rerender(<TitleBadge title="WORD_LEGEND" />);
+    expect(screen.getByTestId('title-badge')).toHaveAttribute('data-rarity', 'epic');
+    rerender(<TitleBadge title="GRANDMASTER" />);
+    const legendary = screen.getByTestId('title-badge');
+    expect(legendary).toHaveAttribute('data-rarity', 'legendary');
+    expect(legendary.className).not.toMatch(/bg-neo-purple/);
+  });
+
+  it('names the rarity for screen readers and on hover', () => {
+    render(<TitleBadge title="WORD_LEGEND" />);
+    expect(screen.getByTestId('title-badge')).toHaveAttribute('title', expect.stringContaining('avatarBuilder.tiers.epic'));
+  });
 });
+

@@ -27,6 +27,15 @@ interface LeaderboardPodiumProps {
   className?: string;
 }
 
+/** Lets a long handle break after _ . - (sparkly_ / glitterdragon) instead of mid-word. */
+function softBreaks(name: string): React.ReactNode {
+  const parts = name.split(/(?<=[_.\-])/);
+  if (parts.length === 1) return name;
+  return parts.map((part, i) => (
+    <React.Fragment key={i}>{part}{i < parts.length - 1 && <wbr />}</React.Fragment>
+  ));
+}
+
 const PLAYER_CLS =
   'flex flex-col items-center w-full min-w-0 rounded-neo transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-cyan';
 
@@ -157,7 +166,7 @@ const LeaderboardPodium = memo<LeaderboardPodiumProps>(({ entries, language, cur
                   isYou ? 'mt-4 text-neo-cyan' : 'mt-2 text-white',
                 )}
               >
-                {name}
+                {softBreaks(name)}
               </span>
 
               {/* Score */}
