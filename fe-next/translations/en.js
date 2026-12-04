@@ -14494,6 +14494,8 @@ const en = {
       "studentCapHeadsUpFull": "Roster full. New students can still join while a game is live. Remove students who left to free seats.",
       "studentCapHeadsUpOver": "{{over}} joined past the free limit during live games. New students can join only while a game is live. Remove students who left to free seats.",
       "studentCapHeadsUpCeiling": "New students can't join until you remove students who left, or get Pro.",
+      "assignmentCap": "{{count}} / {{limit}} assignments",
+      "assignmentCapHeadsUpFull": "Assignment limit reached. Delete an old assignment to free a slot, or get Pro for unlimited assignments.",
       "studentCountPro": "{{count}} students",
       "cardSeeAllStudents": "See all {{count}} students",
       "cardRosterTitle": "Students in {{name}}",

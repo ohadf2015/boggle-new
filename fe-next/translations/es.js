@@ -16409,6 +16409,8 @@ const es = {
       "studentCapHeadsUpFull": "Lista completa. Los alumnos nuevos aún pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
       "studentCapHeadsUpOver": "{{over}} se unieron por encima del límite gratuito durante partidas en vivo. Los alumnos nuevos solo pueden unirse mientras haya una partida en vivo. Quita a los alumnos que ya no están para liberar plazas.",
       "studentCapHeadsUpCeiling": "Los alumnos nuevos no podrán unirse hasta que quites a los que ya no están o te pases a Pro.",
+      "assignmentCap": "{{count}} / {{limit}} tareas",
+      "assignmentCapHeadsUpFull": "Límite de tareas alcanzado. Elimina una tarea antigua para liberar un espacio, o pásate a Pro para tareas ilimitadas.",
       "studentCountPro": "{{count}} alumnos",
       "cardSeeAllStudents": "Ver los {{count}} alumnos",
       "cardRosterTitle": "Alumnos de {{name}}",

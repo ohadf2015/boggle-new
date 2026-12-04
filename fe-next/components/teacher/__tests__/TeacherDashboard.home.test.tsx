@@ -49,6 +49,11 @@ vi.mock('@/hooks/useClassStudentPreview', () => ({ useClassStudentPreview: () =>
 vi.mock('@/hooks/useStudentProgressMetrics', () => ({ useStudentProgressMetrics: () => ({ students: [], isLoading: true, error: null, refresh: vi.fn() }) }));
 
 import TeacherDashboard from '../TeacherDashboard';
+import {
+  rememberClassrooms,
+  rememberAssignments,
+  resetFreeTierUsageCache,
+} from '@/lib/education/pro/freeTierUsageCache';
 
 const FREE = { hasPro: false, loading: false, known: true, source: null, accessTrialExpires: null, refresh: vi.fn() };
 const PRO = { hasPro: true, loading: false, known: true, source: 'polar', status: 'active', refresh: vi.fn() };
@@ -69,6 +74,7 @@ afterEach(() => {
   search = '';
   viewed.mockReset();
   gateOpened.mockReset();
+  resetFreeTierUsageCache();
 });
 
 function openWeeklyReports() {
@@ -403,5 +409,29 @@ describe('Teacher Home', () => {
     search = 'classroomId=c4a';
     render(<TeacherDashboard />);
     expect(within(screen.getByTestId('dashboard-student-cap-meters')).getByTestId('student-cap-count').textContent).toContain('26');
+  });
+
+  it('Given a free teacher one assignment shy of the cap, Then the footer shows assignments used vs the free limit', () => {
+    rememberClassrooms('u1', CLASSES);
+    rememberAssignments('c5b', 2);
+    render(<TeacherDashboard />);
+    const footer = screen.getByTestId('home-footer');
+    const count = within(footer).getByTestId('assignment-cap-count');
+    expect(count.textContent).toContain('2');
+    expect(count.textContent).toContain('3');
+    expect(within(footer).getByTestId('assignment-cap-upgrade-cta')).toHaveAttribute('href', '/en/teacher/upgrade');
+  });
+
+  it('Given a free teacher with the assignment count not loaded, Then no assignment meter and no false zero', () => {
+    render(<TeacherDashboard />);
+    expect(screen.queryByTestId('assignment-cap-meter')).toBeNull();
+  });
+
+  it('Given a Pro teacher, Then no assignment cap meter renders', () => {
+    proState = PRO;
+    rememberClassrooms('u1', CLASSES);
+    rememberAssignments('c5b', 3);
+    render(<TeacherDashboard />);
+    expect(screen.queryByTestId('assignment-cap-meter')).toBeNull();
   });
 });

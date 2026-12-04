@@ -16482,6 +16482,8 @@ const ja = {
       "studentCapHeadsUpFull": "名簿がいっぱいです。ライブゲーム中は新しい生徒も参加できます。退出した生徒を削除すると枠が空きます。",
       "studentCapHeadsUpOver": "ライブゲーム中に無料枠を超えて{{over}}人が参加しました。新しい生徒はライブゲーム中のみ参加できます。退出した生徒を削除すると枠が空きます。",
       "studentCapHeadsUpCeiling": "退出した生徒を削除するかProにするまで、新しい生徒は参加できません。",
+      "assignmentCap": "課題 {{count}} / {{limit}} 件",
+      "assignmentCapHeadsUpFull": "課題の上限に達しました。古い課題を削除して枠を空けるか、Proにすると無制限になります。",
       "studentCountPro": "生徒 {{count}} 人",
       "cardSeeAllStudents": "生徒 {{count}} 人をすべて見る",
       "cardRosterTitle": "{{name}} の生徒",

@@ -16793,6 +16793,8 @@ const sv = {
       "studentCapHeadsUpFull": "Listan är full. Nya elever kan fortfarande gå med medan ett spel pågår. Ta bort elever som slutat för att frigöra platser.",
       "studentCapHeadsUpOver": "{{over}} gick med över gratisgränsen under live-spel. Nya elever kan bara gå med medan ett spel pågår. Ta bort elever som slutat för att frigöra platser.",
       "studentCapHeadsUpCeiling": "Nya elever kan inte gå med förrän du tar bort elever som slutat, eller skaffar Pro.",
+      "assignmentCap": "{{count}} / {{limit}} uppgifter",
+      "assignmentCapHeadsUpFull": "Uppgiftsgränsen är nådd. Ta bort en gammal uppgift för att frigöra en plats, eller skaffa Pro för obegränsat med uppgifter.",
       "studentCountPro": "{{count}} elever",
       "cardSeeAllStudents": "Visa alla {{count}} elever",
       "cardRosterTitle": "Elever i {{name}}",
