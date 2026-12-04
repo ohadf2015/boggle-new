@@ -29,7 +29,8 @@ vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => useLanguage(),
 }));
 
-const BODY = 'Your 14-day free Teacher Pro trial is waiting — set up your first class in 2 minutes';
+const trackGrowthEvent = vi.fn();
+vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: (...a: unknown[]) => trackGrowthEvent(...a) }));
 
 describe('TeacherWinbackBanner', () => {
   beforeEach(() => {
@@ -41,15 +42,17 @@ describe('TeacherWinbackBanner', () => {
     useLanguage.mockReturnValue({ t: (k: string) => k, language: 'en' });
   });
 
-  it('tells an approved teacher the 14-day trial is waiting, and records that it was shown', () => {
+  it('says what Pro gives the class, and records that it was shown', () => {
     render(<TeacherWinbackBanner approved />);
-    expect(screen.getByTestId('teacher-winback')).toHaveTextContent(BODY);
+    expect(screen.getByTestId('teacher-winback')).toHaveTextContent('Keep this class going with Teacher Pro');
+    expect(screen.getByTestId('teacher-winback')).toHaveTextContent('who-struggled reports after every round');
+    expect(trackGrowthEvent).toHaveBeenCalledWith('iap_viewed', { product: 'teacher_pro', source: 'dashboard_teacher_winback', event_type: 'impression' });
     expect(screen.getByTestId('teacher-winback-cta')).toHaveTextContent('Start 14-day free trial');
     expect(trackTeacherWinbackShown).toHaveBeenCalledTimes(1);
   });
 
   it('says a card is needed and the price before the teacher meets the card form', () => {
-    render(<TeacherWinbackBanner approved hasClass />);
+    render(<TeacherWinbackBanner approved />);
     expect(screen.getByTestId('teacher-winback-note')).toHaveTextContent('Card needed · Then $9/mo · Cancel anytime');
   });
 
@@ -87,6 +90,6 @@ describe('TeacherWinbackBanner', () => {
     useLanguage.mockReturnValue({ t: (k: string) => k, language: 'he' });
     render(<TeacherWinbackBanner approved />);
     expect(screen.getByTestId('teacher-winback')).toHaveAttribute('dir', 'rtl');
-    expect(screen.getByTestId('teacher-winback')).toHaveTextContent('ניסיון');
+    expect(screen.getByTestId('teacher-winback')).toHaveTextContent('ממשיכים עם הכיתה');
   });
 });

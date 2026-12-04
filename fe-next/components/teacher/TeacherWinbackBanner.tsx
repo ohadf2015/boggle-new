@@ -9,6 +9,7 @@ import {
   postTeacherProCheckout,
 } from '@/lib/education/postTeacherProCheckout';
 import { teacherWinbackCopy } from '@/lib/education/pro/teacherWinbackCopy';
+import { trackGrowthEvent } from '@/utils/growthTracking';
 import {
   trackTeacherWinbackClicked,
   trackTeacherWinbackDismissed,
@@ -27,23 +28,22 @@ export const TEACHER_WINBACK_PLACEMENT = 'dashboard_teacher_winback';
  */
 export function TeacherWinbackBanner({
   approved,
-  hasClass,
   onDismiss,
 }: {
   approved: boolean;
-  hasClass?: boolean;
   onDismiss?: () => void;
 }) {
   const { t, language } = useLanguage();
   const [pending, setPending] = useState(false);
   const shownRef = useRef(false);
-  const copy = teacherWinbackCopy(language, { hasClass });
+  const copy = teacherWinbackCopy(language);
 
   useEffect(() => {
     if (!approved || shownRef.current) return;
     shownRef.current = true;
     try {
       trackTeacherWinbackShown();
+      trackGrowthEvent('iap_viewed', { product: 'teacher_pro', source: TEACHER_WINBACK_PLACEMENT, event_type: 'impression' });
     } catch {
       /* analytics must never block the till */
     }
@@ -84,7 +84,12 @@ export function TeacherWinbackBanner({
         tone="calm"
         proLabel={t('eduShell.nav.pro')}
         title={copy.title}
-        body={<span data-testid="teacher-winback-note">{copy.note}</span>}
+        body={
+          <>
+            <span className="block">{copy.body}</span>
+            <span data-testid="teacher-winback-note" className="mt-1 block">{copy.note}</span>
+          </>
+        }
         onDismiss={() => {
           try {
             trackTeacherWinbackDismissed();

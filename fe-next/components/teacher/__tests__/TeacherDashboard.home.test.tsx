@@ -267,6 +267,27 @@ describe('Teacher Home', () => {
     expect(screen.queryByTestId('dashboard-pro-offer')).not.toBeInTheDocument();
   });
 
+  const winback = <div data-testid="winback-alert" />;
+
+  it('Given a class that has played a game, Then the win-back is offered and is the only ask', () => {
+    render(<TeacherDashboard winback={winback} />);
+    expect(screen.getByTestId('winback-alert')).toBeInTheDocument();
+    expect(screen.queryByTestId('dashboard-pro-offer')).not.toBeInTheDocument();
+  });
+
+  it('Given no class game yet, Then the win-back waits and does not suppress other asks', () => {
+    week = { status: 'ready', summary: { gamesPlayed: 0, totalStudents: 0, activeClasses: 0, lastPlayedAt: {} } };
+    render(<TeacherDashboard winback={winback} />);
+    expect(screen.queryByTestId('winback-alert')).not.toBeInTheDocument();
+    expect(screen.getByTestId('dashboard-pro-offer')).toBeInTheDocument();
+  });
+
+  it('Given game history still loading or unreadable, Then the win-back is not shown', () => {
+    week = { status: 'error', summary: null };
+    render(<TeacherDashboard winback={winback} />);
+    expect(screen.queryByTestId('winback-alert')).not.toBeInTheDocument();
+  });
+
   it('Given a Pro teacher, Then there is no Pro entry', () => {
     proState = PRO;
     render(<TeacherDashboard />);
