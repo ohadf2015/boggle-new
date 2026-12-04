@@ -24,6 +24,12 @@ export function HolidayArcadeCard({ lang, t }: { lang: string; t: T }) {
           <span key={i} className={`size-2.5 rounded-full border-2 border-black ${open ? BULBS[i % BULBS.length] : 'bg-neo-white/30'}`} />
         ))}
       </div>
+      {/* The night, or the countdown, hangs over the lights so the arcade's name keeps the whole row. */}
+      {(open ? look.chip : look.countdown) ? (
+        <span className="absolute end-3 top-1.5 z-10 rotate-3 whitespace-nowrap rounded-full border-[3px] border-black bg-neo-cream px-2 py-0.5 font-neo-display text-xs font-bold text-black">
+          {open ? look.chip : look.countdown}
+        </span>
+      ) : null}
       <div className="flex h-[52px] items-center gap-3 px-4 pt-2">
         {/* eslint-disable-next-line @next/next/no-img-element -- holiday prop sprite */}
         <img src={look.prop} alt="" width={44} height={44} loading="lazy" decoding="async" className={`size-11 shrink-0 -rotate-6 object-contain ${open ? '' : 'grayscale'}`} />
@@ -31,11 +37,6 @@ export function HolidayArcadeCard({ lang, t }: { lang: string; t: T }) {
           <h2 className="truncate font-neo-display text-xl font-bold leading-none text-white">{look.arcade}</h2>
           <p className="mt-1 truncate text-xs font-bold text-white/80">{open ? t('holiday.arcade.tileSubtitle') : t('holiday.arcade.tileLocked', { date: look.opensOn ? formatHolidayDay(look.opensOn, lang) : '' })}</p>
         </div>
-        {(open ? look.chip : look.countdown) ? (
-          <span className="shrink-0 rotate-3 whitespace-nowrap rounded-full border-[3px] border-black bg-neo-cream px-2 py-0.5 font-neo-display text-xs font-bold text-black">
-            {open ? look.chip : look.countdown}
-          </span>
-        ) : null}
       </div>
       <ul className="grid grid-cols-3 gap-2.5 px-4 pt-3">
         {look.games.map((g) => {
