@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     alternates: {
         canonical: 'https://www.lexiclash.live/',
         languages: {
-            'x-default': 'https://www.lexiclash.live/en',
+            'x-default': 'https://www.lexiclash.live/',
             en: 'https://www.lexiclash.live/en',
             he: 'https://www.lexiclash.live/he',
             sv: 'https://www.lexiclash.live/sv',

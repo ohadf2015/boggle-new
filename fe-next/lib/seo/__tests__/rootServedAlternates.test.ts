@@ -39,6 +39,27 @@ describe('rootServedAlternates', () => {
     }
   });
 
+  it('is exactly the locale-homepage set, so /en, /es, /he … and / all confirm each other', () => {
+    expect(hreflangAlternates('')).toEqual(rootServedAlternates());
+    expect(hreflangAlternates('')['x-default']).toBe(ROOT_CANONICAL);
+  });
+
+  it('leaves x-default at /en for every page other than the homepage', () => {
+    expect(hreflangAlternates('/play-boggle-online-free')['x-default']).toBe(
+      `${HREFLANG_BASE_URL}/en/play-boggle-online-free`,
+    );
+    expect(hreflangAlternates('/tools/word-solver')['x-default']).toBe(`${HREFLANG_BASE_URL}/en/tools/word-solver`);
+  });
+
+  it('puts the same homepage x-default in the sitemap as on the pages', async () => {
+    const { default: sitemap } = await import('../../../app/sitemap');
+    const homes = sitemap().filter((e) => HREFLANG_LOCALES.some((l) => e.url === `${HREFLANG_BASE_URL}/${l}`));
+    expect(homes.length).toBe(HREFLANG_LOCALES.length);
+    for (const h of homes) {
+      expect((h.alternates?.languages as Record<string, string>)['x-default']).toBe(ROOT_CANONICAL);
+    }
+  });
+
   it('exports the marker header name the rewrite layers set', () => {
     expect(ROOT_SERVED_HEADER).toBe('x-lc-root-served');
   });
