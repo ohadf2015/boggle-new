@@ -11,6 +11,7 @@ import { foldJoinCode } from '@/lib/education/joinCodeInput';
 import { ROOM_LOCKED } from '@/shared/types/classroomLobbyLock';
 import { isProfaneJoinName, joinNameLocale } from '@/lib/education/joinNameModeration';
 import { suggestPlayerName } from '@/utils/onboardingNameSuggestions';
+import { findReclaimableSeat } from '@/lib/education/seatReclaim';
 
 /**
  * POST /api/education/guest-name  { name, joinCode? }
@@ -39,6 +40,11 @@ import { suggestPlayerName } from '@/utils/onboardingNameSuggestions';
  *
  * FAILS OPEN throughout. A duplicate name is a cosmetic problem; a student who
  * cannot join because our lookup broke is a real one.
+ *
+ * A name held by an IDLE guest seat is not a clash: it is that student coming
+ * back on a wiped device, and the join route hands them their seat
+ * (lib/education/seatReclaim.ts). The answer is `available: true` with no hint
+ * of whose seat it is, so the route still names nobody on the roster.
  */
 export async function POST(request: Request) {
   // Sized for a class behind one school NAT; a roster prober needs far more.
@@ -115,6 +121,10 @@ export async function POST(request: Request) {
     }
 
     if (await classIsFull(classroomId, liveLesson)) {
+      // A returning student takes back a seat; they do not need a new one.
+      if (await findReclaimableSeat(admin, classroomId, name, { liveGameCode: liveLesson ? joinCode : null })) {
+        return NextResponse.json({ available: true, name });
+      }
       return NextResponse.json({ code: 'STUDENT_LIMIT_REACHED' }, { status: 403 });
     }
 
@@ -168,6 +178,9 @@ export async function POST(request: Request) {
 
     const suggestion = suggestAvailableGuestName(name, takenNames);
     if (suggestion.available) {
+      return NextResponse.json({ available: true, name });
+    }
+    if (await findReclaimableSeat(admin, classroomId, name, { liveGameCode: liveLesson ? joinCode : null })) {
       return NextResponse.json({ available: true, name });
     }
 

@@ -282,6 +282,7 @@ export function useJoinFlow(
               // they are shape-identical, so the resolution is the discriminator.
               matchedCodeType: result.gameCode ? 'game_code' : 'roster_code',
               source,
+              ...(result.seatReclaimed ? { seatReclaimed: true } : {}),
             });
             if (result.endedSessionCode && !result.gameCode) {
               // Enrolled off the ended game: the class page auto-joins them into the next room.

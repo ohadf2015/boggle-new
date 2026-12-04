@@ -100,6 +100,8 @@ export interface EduClassroomJoinArgs {
   matchedCodeType?: MatchedCodeType;
   /** Invite URL vs typed on /join. Never the code itself. */
   source?: 'invite_link' | 'typed_code';
+  /** A returning guest got their own idle seat back instead of a name_taken refusal. */
+  seatReclaimed?: boolean;
 }
 
 export interface StudentJoinStartedArgs {
@@ -137,6 +139,7 @@ export function trackEduClassroomJoin(args: EduClassroomJoinArgs): void {
   const props: Record<string, unknown> = { result: args.result };
   if (args.classroomId) props.classroom_id = args.classroomId;
   if (args.matchedCodeType) props.matched_code_type = args.matchedCodeType;
+  if (args.seatReclaimed) props.seat_reclaimed = true;
   if (args.attemptedCode) {
     props.code_length = args.attemptedCode.length;
     props.code_charset = charsetOf(args.attemptedCode);
