@@ -9,4 +9,6 @@ export const EDUCATION_SEO_TOP_LEVEL_SEGMENTS: ReadonlySet<string> = new Set([
   'vocabulary-games-for-middle-school',
   'hebrew-classroom-vocabulary-games',
   'juegos-vocabulario-aula',
+  'holiday-classroom-games',
+  'mischakei-chanuka-lakita',
 ]);
