@@ -18,6 +18,7 @@ import { StreakSavedToast } from '@/components/streak/StreakSavedToast';
 import { StreakMilestoneCheer } from '@/components/streak/StreakMilestoneCheer';
 import { MoreGames } from './MoreGames';
 import { ClassroomStrip } from './ClassroomStrip';
+import { HolidayArcadeCard } from './HolidayArcadeCard';
 import { HomeEducationCardConnected } from '@/components/education/HomeEducationCardConnected';
 import { FreshAdSlot } from '@/components/landing/fresh/FreshAdSlot';
 import { pickHeroAvatar, type HeroAvatar } from './heroAvatar';
@@ -77,6 +78,11 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         // Teachers: their class rides the top of the poster, so the slide to play stays on the first screen.
         top={<HomeEducationCardConnected slot="top" />}
       />
+
+      {/* The holiday arcade, right under the poster while a holiday is on or announced. Held from first paint by the page class. */}
+      <div data-testid="hp-holiday-arcade-slot" className="mx-auto hidden w-full max-w-[480px] px-4 pt-6 lg:max-w-[560px] lg:pt-10 [html.holiday-live_&]:block [html.holiday-preview_&]:block">
+        <HolidayArcadeCard lang={language} t={tt} />
+      </div>
 
       <div id="hp-all-games" className="mx-auto flex w-full max-w-[480px] scroll-mt-20 flex-col gap-5 px-4 pt-8 text-center lg:max-w-[560px] lg:pt-12">
         <div>

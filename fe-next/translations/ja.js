@@ -110,7 +110,15 @@ const ja = {
     "home": {
       "line": "ホリデーゲーム、毎日のプレゼント、家族で遊べるパーティーゲーム。この季節だけ！",
       "cta": "ホリデー広場へ",
-      "opens": "{date}オープン"
+      "opens": "{date}オープン",
+      "games": "{n}ゲーム",
+      "daysLeft_one": "あと{count}日",
+      "daysLeft": "あと{count}日",
+      "daysLeft_other": "あと{count}日",
+      "tomorrow": "明日オープン",
+      "play": "あそぶ",
+      "allGames": "ホリデーゲームをすべて見る",
+      "navLabel": "アーケード"
     },
     // @holiday-arcade:start
     "arcade": {

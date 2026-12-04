@@ -190,24 +190,35 @@ describe('EventPoster', () => {
     expect(screen.getByTestId('peek')).toBeTruthy();
   });
 
-  it('given a live holiday, then the poster carries one holiday tag into the hub and both holiday costumes wait behind the page class', () => {
+  it('given a live holiday, then the poster carries one arcade ticket into the hub and both holiday costumes wait behind the page class', () => {
     document.documentElement.className = 'holiday-hanukkah holiday-live';
     __resetHolidayStore();
     renderPoster();
     const tag = screen.getByTestId('hp-event-holiday');
     expect(tag.tagName).toBe('A');
     expect(tag.getAttribute('href')).toBe('/en/holiday-arcade');
-    expect(tag.textContent).toContain('holiday.event.hanukkah.title');
+    expect(tag.getAttribute('data-state')).toBe('open');
+    expect(tag.textContent).toContain('holiday.arcade.hanukkah.title');
+    expect(tag.textContent).toContain('holiday.home.play');
+    expect(tag.querySelectorAll('img')).toHaveLength(3);
     expect(screen.getByTestId('hp-event-mascot').className).toContain('holiday-mascot-default');
     expect(document.querySelector('img.holiday-mascot-hanukkah')?.getAttribute('loading')).toBe('lazy');
     expect(document.querySelector('img.holiday-mascot-christmas')?.getAttribute('loading')).toBe('lazy');
   });
 
-  it('given an announced holiday, then the tag is not a link', () => {
+  it('given an announced holiday, then the ticket is locked and leads to the holiday page, not the closed arcade', () => {
     document.documentElement.className = 'holiday-christmas holiday-preview';
     __resetHolidayStore();
     renderPoster();
-    expect(screen.getByTestId('hp-event-holiday').tagName).toBe('P');
+    const tag = screen.getByTestId('hp-event-holiday');
+    expect(tag.getAttribute('data-state')).toBe('soon');
+    expect(tag.getAttribute('href') ?? '').not.toContain('holiday-arcade');
+    expect(tag.textContent).not.toContain('holiday.home.play');
+  });
+
+  it('given a holiday on the page class, then the ticket row is held from first paint (no jump when it fills)', () => {
+    renderPoster();
+    expect(screen.getByTestId('hp-event-ticket-slot').className).toMatch(/hidden h-\[52px\].*\[html\.holiday-live_&\]:block.*\[html\.holiday-preview_&\]:block/);
   });
 
   it('given no holiday, then there is no holiday tag', () => {

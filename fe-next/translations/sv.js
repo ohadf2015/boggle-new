@@ -110,7 +110,15 @@ const sv = {
     "home": {
       "line": "Högtidsspel, dagliga presenter och partyspel för hela familjen, bara den här säsongen.",
       "cta": "Öppna högtidshubben",
-      "opens": "Öppnar {date}"
+      "opens": "Öppnar {date}",
+      "games": "{n} spel",
+      "daysLeft_one": "{count} dag kvar",
+      "daysLeft": "{count} dagar kvar",
+      "daysLeft_other": "{count} dagar kvar",
+      "tomorrow": "Öppnar i morgon",
+      "play": "Spela",
+      "allGames": "Alla helgspel",
+      "navLabel": "Arkad"
     },
     // @holiday-arcade:start
     "arcade": {

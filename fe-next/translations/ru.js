@@ -111,7 +111,17 @@ const ru = {
     "home": {
       "line": "Праздничные игры, ежедневные подарки и игры для всей семьи — только в этом сезоне.",
       "cta": "Открыть праздничный раздел",
-      "opens": "Откроется {date}"
+      "opens": "Откроется {date}",
+      "games": "{n} игры",
+      "daysLeft_one": "Ещё {count} день",
+      "daysLeft_few": "Ещё {count} дня",
+      "daysLeft_many": "Ещё {count} дней",
+      "daysLeft": "Ещё {count} дня",
+      "daysLeft_other": "Ещё {count} дня",
+      "tomorrow": "Откроется завтра",
+      "play": "Играть",
+      "allGames": "Все праздничные игры",
+      "navLabel": "Аркада"
     },
     // @holiday-arcade:start
     "arcade": {

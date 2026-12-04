@@ -110,7 +110,15 @@ const en = {
     "home": {
       "line": "Holiday games, daily gifts and party games for the whole family, only this season.",
       "cta": "Open the holiday hub",
-      "opens": "Opens {date}"
+      "opens": "Opens {date}",
+      "games": "{n} games",
+      "daysLeft_one": "{count} day to go",
+      "daysLeft": "{count} days to go",
+      "daysLeft_other": "{count} days to go",
+      "tomorrow": "Opens tomorrow",
+      "play": "Play",
+      "allGames": "All holiday games",
+      "navLabel": "Arcade"
     },
     // @holiday-arcade:start
     "arcade": {

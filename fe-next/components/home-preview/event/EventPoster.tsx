@@ -16,7 +16,8 @@ import { trackLandingCtaClick } from '@/utils/growthTracking';
 import { EventStreak } from './EventStreak';
 import { pickEventTheme } from './eventThemes';
 import { usePullOpen, type PullVia } from './usePullOpen';
-import { useHolidayLook, type HolidayLook } from './holidayLook';
+import { useHolidayLook } from './holidayLook';
+import { HolidayTicket } from './HolidayTicket';
 import { pickSlideWord, type SlidePick } from './slideWords';
 import styles from './eventMotion.module.css';
 
@@ -74,22 +75,6 @@ const HOLIDAY_MASCOTS = [
   { key: 'hanukkah', src: '/holidays/m-hanukkah.webp', width: 416, height: 512 },
   { key: 'christmas', src: '/holidays/m-christmas.webp', width: 512, height: 443 },
 ] as const;
-
-function HolidayTag({ look, animate }: { look: HolidayLook; animate: boolean }) {
-  const cls = `flex min-h-7 w-max max-w-[calc(100cqw-32px)] rotate-1 items-center gap-1.5 rounded-full border-2 border-black bg-neo-cream py-0.5 pe-2.5 ps-1 font-neo-display text-xs font-bold leading-none text-black lg:text-sm ${animate ? styles.slab : ''}`;
-  const body = (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element -- 22px holiday prop sprite */}
-      <img src={look.prop} alt="" width={22} height={22} decoding="async" className={`h-[22px] w-[22px] shrink-0 object-contain ${animate ? styles.sway : ''}`} />
-      <span className="min-w-0 truncate">{look.title}{look.chip ? <span className="opacity-70"> · {look.chip}</span> : null}</span>
-    </>
-  );
-  return look.href ? (
-    <Link href={look.href} data-testid="hp-event-holiday" onClick={() => trackLandingCtaClick('home_holiday_tag', { holiday: look.key })} className={`${cls} focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40`}>{body}</Link>
-  ) : (
-    <p data-testid="hp-event-holiday" className={cls}>{body}</p>
-  );
-}
 
 export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, notice, top }: EventPosterProps) {
   const router = useRouter();
@@ -176,12 +161,17 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
             </span>
             {streakKnown ? <EventStreak days={streak} atRisk={atRisk} animate={animate} label={streakLabel} /> : null}
           </p>
-          {holiday ? <HolidayTag look={holiday} animate={animate} /> : null}
-          {notice}
+                    {notice}
         </div>
         {/* First on a phone (its own full row above the tag and chip), in the middle of the row on desktop. */}
         {top ? <div data-testid="hp-event-top" className="order-first w-full empty:hidden lg:order-none lg:w-auto lg:min-w-[320px] lg:max-w-[440px] lg:flex-1">{top}</div> : null}
         {chip}
+      </div>
+
+      {/* The holiday arcade ticket gets its own row. The page class lands before first paint, so the row is
+          held from the start and the ticket fills it once the holiday look is read: no jump. */}
+      <div data-testid="hp-event-ticket-slot" className="relative z-20 mt-2.5 hidden h-[52px] [html.holiday-live_&]:block [html.holiday-preview_&]:block">
+        {holiday ? <HolidayTicket look={holiday} lang={lang} t={t} animate={animate} /> : null}
       </div>
 
       {/* On a phone this box is a size container: the number and the mascot scale with the room left, so the slide always fits, class bar or not. */}
