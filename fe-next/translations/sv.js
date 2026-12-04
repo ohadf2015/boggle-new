@@ -11238,7 +11238,7 @@ const sv = {
     "startPlaying": "Börja spela nu",
     "backToHome": "Tillbaka till startsidan",
     "joinOrCreateDesc": "Skapa ditt eget spelrum eller gå med i ett befintligt med en rumskod. Dela koden med vänner för att bjuda in dem direkt.",
-    "raceAgainstTimeDesc": "När spelet startar har du begränsad tid (vanligtvis 90 sekunder) att hitta så många giltiga ord som möjligt från bokstavsrutnätet.",
+    "raceAgainstTimeDesc": "När spelet startar har du begränsad tid (vanligtvis 60 sekunder) att hitta så många giltiga ord som möjligt från bokstavsrutnätet.",
     "competeAndWinDesc": "Spelaren med högst poäng när tiden är slut vinner. Spela flera omgångar för att utse ordmästaren.",
     "wordLength": "Ordlängd",
     "points": "Poäng",

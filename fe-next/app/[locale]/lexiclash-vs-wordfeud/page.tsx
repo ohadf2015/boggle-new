@@ -18,11 +18,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     return {
         title: 'LexiClash vs Wordfeud — Vilket Ordspel Är Bäst 2026? | LexiClash',
-        description: 'LexiClash vs Wordfeud i jämförelse: realtid kontra turordning, 90 sekunder per match istället för dagar, 2-20 spelare, gratis i webbläsaren utan nedladdning. Hitta det bästa ordspelet för svenska spelare.',
+        description: 'LexiClash vs Wordfeud i jämförelse: realtid kontra turordning, 60 sekunder per match istället för dagar, 2-20 spelare, gratis i webbläsaren utan nedladdning. Hitta det bästa ordspelet för svenska spelare.',
         keywords: 'lexiclash vs wordfeud, wordfeud alternativ, gratis ordspel online, ordspel multiplayer, snabbt ordspel svenska, ordspel utan väntetid, bästa ordspelet 2026, ordspel i webbläsaren, alfapet alternativ',
         openGraph: {
             title: 'LexiClash vs Wordfeud — Realtid eller Turordning?',
-            description: 'Wordfeud tar dagar per match. LexiClash kör synkront — 90 sekunder, 2-20 spelare, ingen nedladdning. Full jämförelse för svenska ordspelfans.',
+            description: 'Wordfeud tar dagar per match. LexiClash kör synkront — 60 sekunder, 2-20 spelare, ingen nedladdning. Full jämförelse för svenska ordspelfans.',
             locale: 'sv_SE',
             type: 'website',
             url: pageUrl,
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
     {
         q: 'Hur skiljer sig LexiClash från Wordfeud?',
-        a: 'Wordfeud är turbaserat — du och din motståndare lägger ord i tur och ordning, ofta med dagar mellan dragen. LexiClash är synkront i realtid: alla spelare ser samma bokstavsrutnät samtidigt och letar ord parallellt. En full match tar 90 sekunder istället för dagar. Båda spelen är gratis, men gameplay-rytmen är helt olika.',
+        a: 'Wordfeud är turbaserat — du och din motståndare lägger ord i tur och ordning, ofta med dagar mellan dragen. LexiClash är synkront i realtid: alla spelare ser samma bokstavsrutnät samtidigt och letar ord parallellt. En full match tar 60 sekunder istället för dagar. Båda spelen är gratis, men gameplay-rytmen är helt olika.',
     },
     {
         q: 'Hur många kan spela LexiClash samtidigt?',
@@ -81,7 +81,7 @@ const faqs = [
     },
     {
         q: 'Vad är skillnaden mellan Wordfeud, Alfapet och LexiClash?',
-        a: 'Wordfeud och Alfapet bygger på samma idé som Scrabble: du lägger brickor på en spelplan och väntar på motståndarens drag. I LexiClash finns ingen spelplan och ingen tur. Alla letar ord i samma bokstavsrutnät samtidigt, och en runda är över på 90 sekunder.',
+        a: 'Wordfeud och Alfapet bygger på samma idé som Scrabble: du lägger brickor på en spelplan och väntar på motståndarens drag. I LexiClash finns ingen spelplan och ingen tur. Alla letar ord i samma bokstavsrutnät samtidigt, och en runda är över på 60 sekunder.',
     },
 ];
 
@@ -118,7 +118,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
         artTone="cyan"
         more={
           <p>
-            LexiClash är något annat: synkront i realtid, 2-20+ spelare på samma rutnät samtidigt, en full match på 90 sekunder. Båda är gratis. Båda är webbläsarvänliga. Men gameplay-känslan är helt olika. Här är den ärliga jämförelsen för svenska ordspelfans.
+            LexiClash är något annat: synkront i realtid, 2-20+ spelare på samma rutnät samtidigt, en full match på 60 sekunder. Båda är gratis. Båda är webbläsarvänliga. Men gameplay-känslan är helt olika. Här är den ärliga jämförelsen för svenska ordspelfans.
           </p>
         }
       >
@@ -130,7 +130,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
           columns={['Funktion', 'LexiClash', 'Wordfeud']}
           rows={[
             ['Speltakt', 'Realtid (synkront)', 'Turbaserat (dagar)'],
-            ['Matchlängd', '~90 sekunder', 'Dagar till veckor'],
+            ['Matchlängd', '~60 sekunder', 'Dagar till veckor'],
             ['Antal spelare per rum', '2 till 20+', '2 (fast)'],
             ['Spelmekanik', 'Hitta ord på delat rutnät', 'Lägg ord på Scrabble-bräda'],
             ['Ordlista', 'SAOL-anpassad', 'SAOL-baserad'],
@@ -160,7 +160,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
             {
               tone: 'pink',
               title: 'LexiClash (Synkron Realtid)',
-              body: 'Alla spelare ser samma rutnät av slumpmässiga bokstäver. Klockan tickar. Du letar ord genom att koppla ihop intilliggande bokstäver — diagonalt, vertikalt, horisontellt. Längre ord = mer poäng. Komboer multiplicerar. Efter 90 sekunder är matchen slut. Mer puls, mer pannlobsarbete per minut, mindre väntan. Bra för fester och pauser; sämre för "jag svarar imorgon när jag har tid"-stilen.',
+              body: 'Alla spelare ser samma rutnät av slumpmässiga bokstäver. Klockan tickar. Du letar ord genom att koppla ihop intilliggande bokstäver — diagonalt, vertikalt, horisontellt. Längre ord = mer poäng. Komboer multiplicerar. Efter 60 sekunder är matchen slut. Mer puls, mer pannlobsarbete per minut, mindre väntan. Bra för fester och pauser; sämre för "jag svarar imorgon när jag har tid"-stilen.',
             },
           ]}
         />
@@ -198,7 +198,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
             <h3 className="font-neo-display text-xl font-bold text-neo-lime">Välj LexiClash Om Du Vill:</h3>
             <CheckList
               items={[
-                'Spela en match på 90 sekunder, inte dagar',
+                'Spela en match på 60 sekunder, inte dagar',
                 'Få med 5-20 personer på samma fest eller klass',
                 'Spela direkt i webbläsaren utan att ladda ner',
                 'Ha daglig utmaning med streaks (Wordle-stil)',
@@ -234,7 +234,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
               Wordfeud är ett briljant turbaserat ordspel — Sveriges ordspelsklassiker sedan 2010. Om du älskar långsam, taktisk Scrabble-stil mellan en specifik motståndare så finns det inget bättre. Den stora svenska spelarbasen och den välslipade matchningen är reella fördelar.
             </p>
             <p>
-              LexiClash är för dig som vill ha samma ordspelsglädje men i ett snabbare format: 90-sekunders synkrona matcher, 2-20+ spelare i samma rum, ingen nedladdning, klassrumsläge, daglig utmaning. Det är inte ett ersättning för Wordfeud — det är ett komplement för andra tillfällen. Wordfeud till morgonkaffet, LexiClash till festen.
+              LexiClash är för dig som vill ha samma ordspelsglädje men i ett snabbare format: 60-sekunders synkrona matcher, 2-20+ spelare i samma rum, ingen nedladdning, klassrumsläge, daglig utmaning. Det är inte ett ersättning för Wordfeud — det är ett komplement för andra tillfällen. Wordfeud till morgonkaffet, LexiClash till festen.
             </p>
             <p>Båda är gratis. Båda fungerar i Sverige. Båda har svenska ordlistor. Skillnaden är vilken känsla du är ute efter.</p>
           </div>

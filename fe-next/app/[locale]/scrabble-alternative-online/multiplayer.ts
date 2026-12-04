@@ -14,7 +14,7 @@ export const MULTIPLAYER_STEPS: ReadonlyArray<{ title: string; body: string }> =
   },
   {
     title: 'The host sets the game',
-    body: 'Pick a 5×5, 6×6 or 7×7 board, a round of 1, 1:30, 2 or 3 minutes (1:30 is the default), a shortest word of 2, 3 or 4 letters, and the dictionary: English, Spanish, Swedish, Japanese, Hebrew or Russian.',
+    body: 'Pick a 5×5, 6×6 or 7×7 board, a round of 1, 1:30, 2 or 3 minutes (1 minute is the default), a shortest word of 2, 3 or 4 letters, and the dictionary: English, Spanish, Swedish, Japanese, Hebrew or Russian.',
   },
   {
     title: 'Everyone plays at once',

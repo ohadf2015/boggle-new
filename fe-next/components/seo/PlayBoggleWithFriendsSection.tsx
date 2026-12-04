@@ -80,7 +80,7 @@ export function PlayBoggleWithFriendsSection({ locale }: { locale: string }) {
             <li>Letters must touch, including diagonally.</li>
             <li>Each cell is used once per word.</li>
             <li>The host sets the shortest word to 2, 3, or 4 letters. The default is 2.</li>
-            <li>The round timer defaults to 90 seconds. The host can set it from 30 seconds to 10 minutes.</li>
+            <li>The round timer defaults to 1 minute. The host can set it to 1, 1:30, 2 or 3 minutes.</li>
           </ul>
         </Prose>
         <Prose paper className="max-w-none">
