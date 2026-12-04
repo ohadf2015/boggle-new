@@ -103,3 +103,27 @@ describe('LeaderboardPodium', () => {
     });
   });
 });
+
+describe('LeaderboardPodium on a phone', () => {
+  it('never clips the champion crown or glow inside a scroll box', () => {
+    const { container } = render(<LeaderboardPodium entries={entries} language="en" />);
+    expect((container.firstChild as HTMLElement).className).not.toMatch(/overflow/);
+  });
+
+  it('lets names wrap to two lines in their own direction instead of cutting them', () => {
+    render(<LeaderboardPodium entries={entries} language="en" />);
+    const names = screen.getAllByTestId('podium-name');
+    for (const n of names) {
+      expect(n).toHaveAttribute('dir', 'auto');
+      expect(n.className).toMatch(/line-clamp-2/);
+      expect(n.className).not.toMatch(/\btruncate\b/);
+    }
+  });
+
+  it('hangs the YOU chip below the avatar and pushes the name down to clear it', () => {
+    render(<LeaderboardPodium entries={entries} language="en" currentUserId="b" />);
+    expect(screen.getByTestId('podium-you-chip').className).toMatch(/-bottom-3/);
+    const ben = screen.getByText('Ben');
+    expect(ben.className).toMatch(/mt-4/);
+  });
+});

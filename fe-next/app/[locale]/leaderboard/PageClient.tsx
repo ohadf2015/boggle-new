@@ -19,19 +19,11 @@ import { useAuth } from '@/contexts/AuthContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { useLeaderboard, useUserRank } from '@/hooks/useSupabaseRealtime';
 import { cn } from '@/lib/utils';
-import { TitleBadge } from '@/components/progression/TitleBadge';
 import { HallOfFame } from '@/components/records/HallOfFame';
-import { RecordHolderCrown } from '@/components/records/RecordHolderCrown';
-import { safeToLocaleString } from '@/utils/bcp47Locale';
-import Avatar from '@/components/Avatar';
 import { InlineBannerAd } from '@/components/ads';
-import LeaderboardPodium from '@/components/leaderboard/LeaderboardPodium';
-import { TierBadge } from '@/components/ui/TierBadge';
 import { FriendStatusProvider } from '@/components/friends/FriendStatusContext';
-import { FriendQuickAction } from '@/components/friends/FriendQuickAction';
-import { PlayerSummaryTrigger } from '@/components/players/PlayerSummaryTrigger';
-import type { PlayerSummarySeed } from '@/components/players/playerSummaryModel';
 import { YouCard } from '@/components/leaderboard/YouCard';
+import { LeaderboardBoard } from '@/components/leaderboard/LeaderboardBoard';
 import { useTierPromotion } from '@/hooks/useTierPromotion';
 import { useTierPosition } from '@/hooks/useTierPosition';
 import { useExperiment } from '@/hooks/useExperiment';
@@ -56,13 +48,6 @@ interface LeaderboardEntry {
   title?: string | null;
 }
 
-const summarySeed = (entry: LeaderboardEntry): PlayerSummarySeed => ({
-  id: entry.player_id,
-  name: entry.display_name || entry.username || '',
-  avatarImage: entry.avatar_image,
-  customAvatar: entry.avatar_config,
-  title: entry.title,
-});
 
 export default function LeaderboardPageClient(): React.JSX.Element {
   const { t, language } = useLanguage();
@@ -172,7 +157,7 @@ export default function LeaderboardPageClient(): React.JSX.Element {
   };
 
   const tabClass = (active: boolean, activeBg: string) => cn(
-    'inline-flex min-h-[40px] items-center gap-1.5 rounded-neo border-neo border-neo-black px-3 font-neo-display text-sm font-bold transition-transform active:translate-y-px',
+    'inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-neo border-neo border-neo-black px-2 text-center font-neo-display text-xs font-bold leading-tight transition-transform active:translate-y-px sm:px-3 sm:text-sm',
     active ? `${activeBg} text-neo-black shadow-hard-sm` : 'bg-neo-navy-light text-neo-cream/70 hover:text-neo-white',
   );
 
@@ -202,17 +187,17 @@ export default function LeaderboardPageClient(): React.JSX.Element {
           {/* The creators tab queries Supabase directly; with the static
               fallback there is only the players ranking. */}
           {isSupabaseEnabled && (
-            <div role="tablist" className="flex gap-1.5">
+            <div role="tablist" className="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto">
               <button type="button" role="tab" aria-selected={activeTab === 'players'} onClick={() => setActiveTab('players')} className={tabClass(activeTab === 'players', 'bg-neo-yellow')}>
-                <Trophy className="h-4 w-4" aria-hidden="true" />
+                <Trophy className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                 {t('leaderboard.players')}
               </button>
               <button type="button" role="tab" aria-selected={activeTab === 'creators'} onClick={() => setActiveTab('creators')} className={tabClass(activeTab === 'creators', 'bg-neo-pink')}>
-                <PencilRuler className="h-4 w-4" aria-hidden="true" />
+                <PencilRuler className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                 {t('ugc.creator.stats')}
               </button>
               <button type="button" role="tab" aria-selected={activeTab === 'records'} onClick={() => setActiveTab('records')} className={tabClass(activeTab === 'records', 'bg-neo-cyan')}>
-                <Crown className="h-4 w-4" aria-hidden="true" />
+                <Crown className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                 {t('worldRecords.tab')}
               </button>
             </div>
@@ -283,72 +268,12 @@ export default function LeaderboardPageClient(): React.JSX.Element {
             />
           }
         >
-          {leaderboard.length > 0 && (
-            <div className="mb-6 px-2 overflow-x-auto">
-              <LeaderboardPodium
-                entries={leaderboard.slice(0, 3)}
-                language={language}
-                currentUserId={user?.id}
-              />
-            </div>
-          )}
-
-          {leaderboard.length > 3 && (
-            <ol
-              data-testid="leaderboard-table"
-              start={4}
-              className="divide-y-2 divide-neo-black/40 overflow-hidden rounded-neo-lg border-neo-thick border-neo-black bg-neo-navy-light shadow-hard"
-            >
-              {leaderboard.slice(3).map((entry: LeaderboardEntry, index: number) => {
-                const rank = index + 4;
-                const isCurrentUser = user?.id === entry.player_id;
-                return (
-                  <li
-                    key={entry.player_id}
-                    data-testid="leaderboard-row"
-                    aria-current={isCurrentUser ? 'true' : undefined}
-                    className={cn(
-                      'grid grid-cols-[2.5rem_1fr_auto_auto] items-center gap-2 px-3 py-2.5 sm:gap-3',
-                      isCurrentUser ? 'bg-neo-cyan/15 shadow-[inset_4px_0_0_var(--neo-cyan)]' : 'hover:bg-neo-navy-elevated/40',
-                    )}
-                  >
-                    <span className="text-center font-neo-display text-base font-bold tabular-nums text-neo-cream/50">
-                      {rank}
-                    </span>
-                    <div className="flex min-w-0 items-center gap-2">
-                      <PlayerSummaryTrigger player={summarySeed(entry)} surface="global_leaderboard" labelled>
-                        <span className="shrink-0 rounded-full">
-                          <Avatar customAvatar={entry.avatar_config} userId={entry.player_id} size="sm" />
-                        </span>
-                      </PlayerSummaryTrigger>
-                      <PlayerSummaryTrigger player={summarySeed(entry)} surface="global_leaderboard">
-                        <span dir="auto" className={cn('min-w-0 truncate text-sm font-semibold hover:underline', isCurrentUser ? 'text-neo-cyan' : 'text-neo-white')}>
-                          {entry.display_name || entry.username}
-                        </span>
-                      </PlayerSummaryTrigger>
-                      <RecordHolderCrown userId={entry.player_id} />
-                      <TitleBadge title={entry.title} className="min-w-0 max-w-[40%] shrink" />
-                      <TierBadge
-                        tier={leaderboardTiers.get(entry.player_id) ?? getGlobalLeaderboardTier(entry.total_score ?? 0)}
-                        size="xs"
-                        animated={isCurrentUser}
-                      />
-                    </div>
-                    <span className="text-end font-neo-display text-sm font-bold tabular-nums text-neo-white">
-                      {safeToLocaleString(entry.total_score ?? 0, language)}
-                    </span>
-                    <span className="flex w-9 justify-end">
-                      <FriendQuickAction
-                        userId={entry.player_id}
-                        name={entry.display_name || entry.username || ''}
-                        surface="global_leaderboard"
-                      />
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
+          <LeaderboardBoard
+            entries={leaderboard}
+            tiers={leaderboardTiers}
+            currentUserId={user?.id}
+            language={language}
+          />
         </PageStateHandler>
         </>
         )}

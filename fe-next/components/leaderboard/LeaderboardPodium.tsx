@@ -77,7 +77,7 @@ const LeaderboardPodium = memo<LeaderboardPodiumProps>(({ entries, language, cur
 
   return (
     <div
-      className={cn('flex items-end justify-center gap-2 sm:gap-3 overflow-x-auto', className)}
+      className={cn('flex items-end justify-center gap-2 sm:gap-3', className)}
       aria-label={t('leaderboard.topThree')}
     >
       {visual.map(({ entry, rank }, idx) => {
@@ -96,7 +96,7 @@ const LeaderboardPodium = memo<LeaderboardPodiumProps>(({ entries, language, cur
             animate={{ opacity: 1, y: 0 }}
             transition={reduce ? { duration: 0 } : { delay: idx * 0.08, ease: [0.22, 1, 0.36, 1], duration: 0.45 }}
             className={cn(
-              'flex flex-col items-center w-[28%] max-w-[120px] min-w-0',
+              'flex flex-col items-center w-[31%] max-w-[136px] min-w-0',
               isChampion && '-mt-2',
             )}
           >
@@ -136,19 +136,32 @@ const LeaderboardPodium = memo<LeaderboardPodiumProps>(({ entries, language, cur
                   />
                 </div>
                 {isYou && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-px rounded-md bg-neo-cyan text-neo-navy text-[9px] font-bold uppercase tracking-wide shadow-hard-sm">
+                  <span
+                    data-testid="podium-you-chip"
+                    className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border-2 border-neo-black bg-neo-cyan px-1.5 py-px text-[10px] font-black uppercase leading-tight tracking-wide text-neo-black shadow-hard-sm"
+                  >
                     {t('mp.rivals.you')}
                   </span>
                 )}
               </div>
 
               {/* Name */}
-              <span className={cn('mt-2 w-full truncate text-center font-bold text-xs sm:text-sm', isYou ? 'text-neo-cyan' : 'text-white')}>
+              {/* Up to two lines, broken anywhere, so long and mixed-script
+                  names stay readable; dir=auto keeps an English name's start
+                  visible inside the Hebrew layout. */}
+              <span
+                dir="auto"
+                data-testid="podium-name"
+                className={cn(
+                  'w-full text-center font-bold text-sm leading-tight line-clamp-2 [overflow-wrap:anywhere]',
+                  isYou ? 'mt-4 text-neo-cyan' : 'mt-2 text-white',
+                )}
+              >
                 {name}
               </span>
 
               {/* Score */}
-              <span className={cn('font-mono tabular-nums font-black text-sm sm:text-base leading-none', style.score)}>
+              <span className={cn('mt-1 font-neo-display tabular-nums font-black text-lg sm:text-xl leading-none', style.score)}>
                 {safeToLocaleString(entry.total_score ?? 0, language)}
               </span>
             </PodiumPlayer>
