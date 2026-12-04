@@ -17,6 +17,7 @@ import { EndedCodeTriesNotice } from './hq/EndedCodeTriesNotice';
 import { belowStudentGoal } from './hq/studentGoal';
 import { HomeClassMeta } from './home/HomeClassList';
 import { StudentCapMeter } from './StudentCapMeter';
+import { AssignmentCapMeter } from './AssignmentCapMeter';
 import { HomeWeekChallenge } from './home/HomeWeekChallenge';
 import { useHomeRoster } from './home/HomeRosterLive';
 import { HomeDeskBoard } from './home/HomeDeskBoard';
@@ -462,9 +463,12 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
       accountBanner={accountBanner}
       proCard={proCard}
       footer={selectedClassroom && !hasPro ? (
-        <div data-testid="dashboard-student-cap-meters">
-          <StudentCapMeter key={selectedClassroom.id} classroomName={classrooms.length > 1 ? selectedClassroom.name : undefined} studentCount={selectedClassroom.member_count ?? 0} source="dashboard" />
-        </div>
+        <>
+          <div data-testid="dashboard-student-cap-meters">
+            <StudentCapMeter key={selectedClassroom.id} classroomName={classrooms.length > 1 ? selectedClassroom.name : undefined} studentCount={selectedClassroom.member_count ?? 0} source="dashboard" />
+          </div>
+          <AssignmentCapMeter key={selectedClassroom.id} classroomId={selectedClassroom.id} classroomName={classrooms.length > 1 ? selectedClassroom.name : undefined} source="dashboard" />
+        </>
       ) : null}
     >
       {selectedClassroom ? (
