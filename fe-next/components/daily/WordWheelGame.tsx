@@ -391,7 +391,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
       {showRivalLayer && <WheelPassToasts t={t} toasts={passToasts} reducedMotion={prefersReducedMotion} />}
 
       {/* Word line + wheel + actions centre together in the leftover height. */}
-      <div className="@container/wheel [container-type:size] flex-1 flex flex-col items-center justify-center w-full min-h-0 gap-2 py-1 short:gap-0.5 short:py-0" data-testid="wheel-cluster">
+      <div className="@container/wheel [container-type:size] flex-1 basis-0 flex flex-col items-center justify-center w-full min-h-0 gap-2 py-1 short:gap-0.5 short:py-0" data-testid="wheel-cluster">
       <WordWheelWordLine
         t={t}
         letters={builtLetters}
