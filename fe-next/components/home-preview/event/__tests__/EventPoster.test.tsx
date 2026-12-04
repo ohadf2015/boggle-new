@@ -14,6 +14,7 @@ import { __resetHolidayStore } from '@/lib/holidays/holidayDom';
 import { takeWorldArrival } from '@/components/daily/world/arrival';
 import { trackLandingCtaClick } from '@/utils/growthTracking';
 import { getPuzzleNumber } from '@/utils/dailyChallenge/dateUtils';
+import { SLIDE_WORDS } from '../slideWords';
 
 const track = vi.mocked(trackLandingCtaClick);
 const t = (key: string, params: Record<string, string | number> = {}) => `${key}${Object.keys(params).length ? JSON.stringify(params) : ''}`;
@@ -44,14 +45,13 @@ describe('EventPoster', () => {
     expect(screen.getByTestId('hp-event-mascot').getAttribute('src')).toBe(theme.art);
   });
 
-  it('given a teacher class bar, then it rides the top row (first on a phone) and the poster may grow to keep the slide on screen', () => {
+  it('given a teacher class bar, then it rides the top row (first on a phone)', () => {
     renderPoster({ top: <div data-testid="home-teacher-class-card" /> });
     const slot = screen.getByTestId('hp-event-top');
     expect(slot.contains(screen.getByTestId('home-teacher-class-card'))).toBe(true);
     expect(slot.className).toContain('order-first');
     expect(slot.className).toContain('empty:hidden');
     expect(slot.parentElement?.contains(screen.getByTestId('chip'))).toBe(true);
-    expect(screen.getByTestId('hp-hero').className).toContain('has-[[data-testid=home-teacher-class-card]]:h-auto');
   });
 
   it('given no top content, then no top slot is drawn', () => {
@@ -128,14 +128,29 @@ describe('EventPoster', () => {
     vi.useRealTimers();
   });
 
-  it('given today is played, then the primary is a link back to the day and the countdown shows', () => {
+  it('given today is played, then it is still the slide (a done day opens the daily page by sliding) and the countdown shows', () => {
     renderPoster({ cleared: true, streak: 6 });
-    const primaries = document.querySelectorAll('[data-hero-primary]');
-    expect(primaries).toHaveLength(1);
-    expect(primaries[0].getAttribute('href')).toBe('/en/daily?from=home');
-    expect(primaries[0].textContent).toContain('homePlay.event.doneCta');
+    const handle = screen.getByTestId('hp-event-handle');
+    const launch = screen.getByTestId('hp-event-launch');
+    expect([...document.querySelectorAll('[data-hero-primary]')]).toEqual([handle, launch]);
+    expect(launch.getAttribute('href')).toBe('/en/daily?from=home');
+    expect(launch.textContent).toContain('homePlay.event.doneCta');
+    expect(screen.queryByTestId('hp-event-done')).toBeNull();
     expect(screen.getByTestId('hp-event-next').textContent).toContain('homePlay.event.nextIn');
-    expect(screen.queryByTestId('hp-event-handle')).toBeNull();
+  });
+
+  it('given a visit, then the slide spells one of the real words for the language, not puzzle letters', () => {
+    renderPoster();
+    const tiles = screen.getByTestId('hp-hero').querySelectorAll('[data-testid="hp-event-tile"]');
+    const word = [...tiles].map((el) => el.textContent).join('');
+    expect(SLIDE_WORDS.en).toContain(word);
+  });
+
+  it('given a phone, then the number and mascot box scales with the room left so the slide fits, class bar or not', () => {
+    renderPoster({ top: <div data-testid="home-teacher-class-card" /> });
+    expect(screen.getByTestId('hp-event-stage').className).toContain('max-lg:[container-type:size]');
+    expect(screen.getByTestId('hp-hero').className).not.toContain('h-auto');
+    expect(screen.getByTestId('hp-event-number').className).toContain('cqh');
   });
 
   it('given quick play, then it keeps the first-game funnel event and hands a new player to onboarding', () => {

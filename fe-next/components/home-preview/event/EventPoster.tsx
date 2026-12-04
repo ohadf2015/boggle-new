@@ -13,11 +13,11 @@ import { quickPlayHref } from '@/lib/quickPlay/startMode';
 import { quickRoundsPlayed } from '@/lib/quickPlay/guestProgress';
 import { firstGameRoute } from '@/lib/onboarding/firstGameRoute';
 import { trackLandingCtaClick } from '@/utils/growthTracking';
-import type { Language } from '@/types';
 import { EventStreak } from './EventStreak';
 import { pickEventTheme } from './eventThemes';
 import { usePullOpen, type PullVia } from './usePullOpen';
 import { useHolidayLook, type HolidayLook } from './holidayLook';
+import { pickSlideWord } from './slideWords';
 import styles from './eventMotion.module.css';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -100,20 +100,12 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
   const dir = lang === 'he' ? -1 : 1;
   const holiday = useHolidayLook(lang, t);
 
-  // Today's letters ride a lazy chunk: they stay hidden until the tab moves, so the generator is kept out of first paint.
+  // A real word, a new one each visit, spelled out tile by tile as the tab moves. Picked after
+  // mount: a random pick during render would differ between the server and the client.
   const [letters, setLetters] = useState<string[]>([]);
   useEffect(() => {
-    if (!day) return undefined;
-    let live = true;
-    void import('@/utils/dailyChallenge/wordWheelGeneration').then((m) => {
-      if (live) setLetters(m.generateWordWheelPuzzle(day, lang as Language).allLetters);
-    }).catch(() => {
-      /* chunk failed to load: the tab still opens, without the letter reveal */
-    });
-    return () => {
-      live = false;
-    };
-  }, [day, lang]);
+    setLetters(pickSlideWord(lang));
+  }, [lang]);
 
   const href = dailyHubFromHome(lang);
   useEffect(() => {
@@ -153,7 +145,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
   };
 
   const opened = pull.stage === 'open' || pull.stage === 'leave';
-  const reveal = cleared ? letters.length : pull.shown;
+  const reveal = pull.shown;
   const streakKnown = !streakLoading;
   const streakLabel = streak > 0 ? (atRisk ? t('dailyStreak.flame.atRisk', { n: streak }) : t('homePlay.event.streakDays', { n: streak })) : t('homePlay.event.streakStart');
   const number = day ? getPuzzleNumber(day) : null;
@@ -164,7 +156,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
       data-testid="hp-hero"
       data-theme={theme?.id ?? 'pending'}
       data-stage={pull.stage}
-      className={`relative isolate flex h-[calc(100svh-124px)] max-h-[860px] min-h-[500px] flex-col has-[[data-testid=home-teacher-class-card]]:h-auto has-[[data-testid=home-teacher-class-card]]:min-h-[max(500px,calc(100svh-124px))] overflow-hidden px-4 pb-4 pt-3 text-black [container-type:inline-size] lg:max-h-[1000px] lg:min-h-[600px] lg:px-10 lg:pb-8 lg:pt-6 ${styles.skin} ${theme?.bg ?? 'bg-neo-navy-elevated'}`}
+      className={`relative isolate flex h-[calc(100svh_-_env(safe-area-inset-top,0px)_-_var(--header-height-mobile,60px)_-_var(--bottom-stack-height,64px))] max-h-[860px] min-h-[460px] flex-col overflow-hidden px-4 pb-4 pt-3 text-black [container-type:inline-size] lg:max-h-[1000px] lg:min-h-[600px] lg:px-10 lg:pb-8 lg:pt-6 ${styles.skin} ${theme?.bg ?? 'bg-neo-navy-elevated'}`}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${styles.dots}`} />
 
@@ -188,12 +180,13 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
         {chip}
       </div>
 
-      <div className="relative min-h-[200px] flex-1 lg:static lg:flex lg:items-center lg:me-[360px]">
+      {/* On a phone this box is a size container: the number and the mascot scale with the room left, so the slide always fits, class bar or not. */}
+      <div data-testid="hp-event-stage" className="relative min-h-[120px] flex-1 max-lg:[container-type:size] lg:static lg:flex lg:items-center lg:me-[360px]">
         <p
           data-testid="hp-event-number"
           aria-hidden="true"
           dir="ltr"
-          className={`absolute inset-x-0 top-[3%] -rotate-[5deg] text-center font-neo-display text-[min(47cqw,22dvh)] font-bold leading-[0.8] tracking-tighter lg:static lg:text-start lg:text-[min(16cqw,36dvh)] xl:text-[min(18cqw,40dvh)] ${animate ? styles.slam : ''}`}
+          className={`absolute inset-x-0 top-[3%] -rotate-[5deg] text-center font-neo-display text-[min(44cqw,44cqh)] font-bold leading-[0.8] tracking-tighter lg:static lg:text-start lg:text-[min(16cqw,36dvh)] xl:text-[min(18cqw,40dvh)] ${animate ? styles.slam : ''}`}
         >
           {number === null ? '' : (
             <span className="inline-block">
@@ -206,7 +199,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
         </p>
 
         {theme ? (
-          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(52%,250px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
+          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(54%,240px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
             <div aria-hidden="true" className="relative h-full">
               {/* eslint-disable-next-line @next/next/no-img-element -- one keyed sprite; it is the hero image and is fetched first */}
               <img
@@ -240,7 +233,8 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
           {letters.map((ch, i) => (
             <span
               key={`${ch}-${i}`}
-              className={`flex aspect-[10/11] w-[12.6%] max-w-[52px] items-center justify-center rounded-xl border-[3px] border-black font-neo-display text-[clamp(20px,6.4cqw,27px)] font-bold uppercase text-black shadow-[0_4px_0_0] shadow-neo-black lg:max-w-[64px] lg:text-3xl ${i % 2 ? 'rotate-3' : '-rotate-3'} ${cleared ? 'bg-neo-lime' : i === 0 ? 'bg-neo-yellow' : 'bg-white'} ${styles.tile} ${reveal > i ? styles.up : ''} ${opened && animate ? styles.cheer : ''}`}
+              data-testid="hp-event-tile"
+              className={`flex aspect-[10/11] w-[12.6%] max-w-[52px] items-center justify-center rounded-xl border-[3px] border-black font-neo-display text-[clamp(20px,6.4cqw,27px)] font-bold uppercase text-black shadow-[0_4px_0_0] shadow-neo-black lg:max-w-[64px] lg:text-3xl ${i % 2 ? 'rotate-3' : '-rotate-3'} ${cleared ? 'bg-neo-lime' : 'bg-white'} ${styles.tile} ${reveal > i ? styles.up : ''} ${opened && animate ? styles.cheer : ''}`}
               style={opened ? { animationDelay: `${i * 45}ms` } : undefined}
             >
               {ch}
@@ -251,25 +245,14 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
 
       <div className="relative z-10 mt-6 lg:me-[360px]">
         <div className="lg:max-w-[310px] xl:max-w-[500px]">
-          {cleared ? (
-            <Link
-              href={href}
-              data-hero-primary
-              data-testid="hp-event-done"
-              onClick={() => trackLandingCtaClick('home_daily_done', { theme: theme?.id ?? 'pending', surface: 'home' })}
-              className={`flex h-[78px] items-center justify-center gap-2.5 rounded-[26px] border-[3px] border-black bg-black px-4 text-center font-neo-display text-xl font-bold uppercase leading-tight text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40 lg:h-[92px] lg:text-3xl ${animate ? styles.rise : ''}`}
-            >
-              <Check className="h-6 w-6 text-neo-lime" strokeWidth={3.5} aria-hidden="true" />
-              {t('homePlay.event.doneCta')}
-            </Link>
-          ) : (
+          {/* Always the slide, even once today is done: a done day still opens the daily page by sliding. */}
             <div
               ref={pull.track}
               data-testid="hp-event-track"
               data-state={cleared === null ? 'pending' : 'ready'}
               className={`relative h-[78px] rounded-[26px] border-[3px] border-black bg-black lg:hidden ${animate ? styles.rise : ''}`}
             >
-              {cleared === false ? (
+              {cleared !== null ? (
                 <>
                   <span aria-hidden="true" className={`absolute inset-0 flex items-center justify-center gap-2 pe-3 ps-[96px] font-neo-display text-xl font-bold uppercase lg:ps-[120px] tracking-wide text-neo-cream/85 transition-opacity duration-150 lg:text-2xl ${pull.stage === 'idle' ? '' : 'opacity-0'}`}>
                     <span className="line-clamp-2 min-w-0 text-center text-[17px] leading-tight lg:text-2xl">{t(atRisk ? 'homePlay.event.pullRisk' : 'homePlay.event.pull')}</span>
@@ -292,12 +275,10 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
                 </>
               ) : null}
             </div>
-          )}
           {/* A real link, server-rendered, so home keeps a crawlable path to the daily. */}
-          {cleared ? null : (
-            <Link
+          <Link
               href={href}
-              data-hero-primary={cleared === false ? true : undefined}
+              data-hero-primary={cleared === null ? undefined : true}
               data-testid="hp-event-launch"
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -310,9 +291,8 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
                 {animate && pull.stage === 'idle' ? <span aria-hidden="true" className={styles.glint} /> : null}
                 <Play className="h-10 w-10 fill-black text-black rtl:-scale-x-100" strokeWidth={3} aria-hidden="true" />
               </span>
-              <span className="line-clamp-2 min-w-0 flex-1 text-[22px] xl:text-[26px]">{t(atRisk ? 'homePlay.event.playRisk' : 'homePlay.event.play')}</span>
+              <span className="line-clamp-2 min-w-0 flex-1 text-[22px] xl:text-[26px]">{t(cleared ? 'homePlay.event.doneCta' : atRisk ? 'homePlay.event.playRisk' : 'homePlay.event.play')}</span>
             </Link>
-          )}
 
           <div className={`mt-2 flex min-h-8 items-center justify-center lg:justify-start ${cleared ? '' : 'lg:hidden'} ${animate ? styles.peek : ''}`}>{cleared ? <NextIn t={t} /> : peek}</div>
 
