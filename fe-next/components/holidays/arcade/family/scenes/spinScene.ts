@@ -222,7 +222,7 @@ export function createSpinScene(ctx: KitCtx, opts: TurnOpts): Scene {
       embers(dt);
       flames.forEach((f, i) => { f.alpha = 0.7 + 0.3 * Math.sin(clock * 9 + i * 2.1); });
       report.hud({ score: g.score, left: 0, combo: g.kos, round: Math.min(SPIN_ROUNDS, g.round + 1), rounds: SPIN_ROUNDS, pushes: g.phase === 'spinning' ? g.pushes : undefined });
-      if (g.phase === 'over') finale(ctx, opts, report, { score: g.score, won: g.wins >= 2 }, opts.say(g.wins >= 2 ? 'spin.finaleWin' : 'spin.finale', { n: g.wins }));
+      if (g.phase === 'over') finale(ctx, opts, report, { score: g.score, won: g.wins >= 2, stat: g.wins }, opts.say(g.wins >= 2 ? 'spin.finaleWin' : 'spin.finale', { n: g.wins }));
     },
     pointerDown(p) {
       if (g.phase === 'spinning') {

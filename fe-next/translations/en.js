@@ -134,6 +134,8 @@ const en = {
         }
       },
       "family": {
+        "best": "Best {score}",
+        "startsOnMove": "The clock starts on your first move",
         "badge": "Pass & Play",
         "section": "Family party games",
         "players": "How many players?",
@@ -317,6 +319,19 @@ const en = {
       "christmas": {
         "title": "Christmas Arcade",
         "subtitle": "Quick games while the snow falls"
+      },
+      "stars": {
+        "earned": "{n} of {total} stars",
+        "next": "Next star",
+        "all": "All 3 stars!",
+        "stat": {
+          "latke": "Perfect flips",
+          "spin": "Rounds won",
+          "catch": "Doughnuts caught",
+          "presents": "Tallest tower",
+          "splat": "Snowballs landed",
+          "dash": "Gifts grabbed"
+        }
       },
       "newBest": "New best!",
       "tieBest": "Tied your best!",

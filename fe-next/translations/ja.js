@@ -134,6 +134,8 @@ const ja = {
         }
       },
       "family": {
+        "best": "ベスト {score}",
+        "startsOnMove": "最初の操作でタイマーがスタート",
         "badge": "みんなで",
         "section": "家族のパーティーゲーム",
         "players": "何人で遊ぶ？",
@@ -317,6 +319,19 @@ const ja = {
       "christmas": {
         "title": "クリスマス・アーケード",
         "subtitle": "雪の日に遊べるミニゲーム"
+      },
+      "stars": {
+        "earned": "星 {n} / {total}",
+        "next": "次の星まで",
+        "all": "星3つ達成！",
+        "stat": {
+          "latke": "パーフェクトなひっくり返し",
+          "spin": "勝ったラウンド",
+          "catch": "キャッチしたドーナツ",
+          "presents": "いちばん高いタワー",
+          "splat": "当てた雪玉",
+          "dash": "集めたプレゼント"
+        }
       },
       "newBest": "自己ベスト更新！",
       "tieBest": "自己ベストとタイ！",

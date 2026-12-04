@@ -17,6 +17,8 @@ export interface TurnHud {
 export interface TurnResult {
   score: number;
   won: boolean;
+  /** The count the game's finale celebrates (latkes served, tower height…); star goals grade it. */
+  stat?: number;
 }
 
 export interface TurnOpts {

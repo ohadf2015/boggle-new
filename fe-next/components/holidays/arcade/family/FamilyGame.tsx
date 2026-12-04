@@ -24,6 +24,12 @@ export interface FamilyGameProps {
   onEnd: (end: RoundEnd) => void;
   roster?: string[] | null;
   onRoster?: (names: string[]) => void;
+  /** exp-arcade-first-move-v1: each turn's clock waits for that player's first move. */
+  holdStart?: boolean;
+  /** exp-arcade-star-goals-v1: the solo best to chase, shown while playing (null = hidden). */
+  best?: number | null;
+  /** The first tap of a turn (index of the turn). */
+  onFirstMove?: (turn: number) => void;
 }
 
 interface Props extends FamilyGameProps {
@@ -42,7 +48,7 @@ function reducer(m: Match | null, a: Action): Match | null {
 
 const TURN_PAUSE_MS = 1400;
 
-export default function FamilyGame({ game, art, create, focus, content, onScore, onEnd, roster, onRoster }: Props) {
+export default function FamilyGame({ game, art, create, focus, content, onScore, onEnd, roster, onRoster, holdStart = false, best = null, onFirstMove }: Props) {
   const { t } = useLanguage();
   const fx = useArcadeFx();
   const sfx = useKitSfx();
@@ -52,6 +58,9 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
   const [hud, setHud] = useState<Hud | null>(null);
   const [turnOver, setTurnOver] = useState<TurnResult | null>(null);
   const won = useRef(false);
+  const stat = useRef<number | undefined>(undefined);
+  const moved = useRef(false);
+  const [movedTurn, setMovedTurn] = useState(-1);
   const ended = useRef(false);
   const meta = ARCADE_GAMES[game];
 
@@ -65,6 +74,8 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
       score: first,
       won: multi ? podium(match).find((p) => p.index === 0)?.place === 1 : won.current,
       players: match.players.length,
+      stat: stat.current,
+      moved: moved.current,
       ...(multi ? { champion: playerName(t, top, top.index), championScore: top.score } : {}),
     });
   }, [match, onEnd, t]);
@@ -85,6 +96,7 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
     },
     end: (r) => {
       won.current = r.won;
+      if (turn === 0) stat.current = r.stat;
       setTurnOver(r);
       window.setTimeout(() => {
         setTurnOver(null);
@@ -93,6 +105,12 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
       }, TURN_PAUSE_MS);
     },
   }), [content.seed, turn, meta.seconds, region, say, cheer, onScore]);
+
+  const firstMove = useCallback(() => {
+    if (turn === 0) moved.current = true;
+    setMovedTurn(turn);
+    onFirstMove?.(turn);
+  }, [turn, onFirstMove]);
 
   const optsRef = useRef(opts);
   optsRef.current = opts;
@@ -111,14 +129,19 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
             focus={focus}
             paused={fx.paused}
             onInput={() => setHintTurn(match.turn)}
+            onStart={firstMove}
+            holdUntilInput={holdStart}
             reduced={fx.reduced}
             sfx={sfx}
             label={t(`holiday.arcade.${game}.how`)}
           />
-          <TurnHud hud={hud} seconds={meta.seconds} players={multi ? match.players : undefined} turn={match.turn} />
-          {hintTurn !== match.turn && !turnOver && (
+          <TurnHud hud={hud} seconds={meta.seconds} players={multi ? match.players : undefined} turn={match.turn} best={multi ? null : best} />
+          {(hintTurn !== match.turn || (holdStart && movedTurn !== match.turn)) && !turnOver && (
             <p data-testid="family-hint" className="pointer-events-none absolute inset-x-3 top-16 z-10 mx-auto w-fit max-w-[calc(100%-1.5rem)] rounded-full border-[3px] border-black bg-neo-cream px-4 py-2 text-center font-neo-display text-base font-black leading-tight text-neo-navy shadow-hard">
               {t(`holiday.arcade.${game}.how`)}
+              {holdStart && movedTurn !== match.turn && (
+                <span data-testid="family-hold" className="mt-0.5 block text-xs font-bold text-neo-navy/70">{t('holiday.arcade.family.startsOnMove')}</span>
+              )}
             </p>
           )}
           {turnOver && (

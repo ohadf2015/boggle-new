@@ -5,7 +5,7 @@ import type { Application } from 'pixi.js';
 import { keepRafLoopAlive, restartPixiTicker } from '@/lib/native/foregroundResume';
 import { ScreenShake } from '@/lib/gameEngine/ScreenShake';
 import { TweenManager } from '@/lib/gameEngine/Tween';
-import { createFixedStep } from '@/lib/holidays/arcade/kit/fixedStep';
+import { createFixedStep, STEP_MS } from '@/lib/holidays/arcade/kit/fixedStep';
 import type { PointerSample } from '@/lib/holidays/arcade/kit/gesture';
 import { cn } from '@/lib/utils';
 import { ART_H, ART_W, artUrl, type FloatTone, type KitCtx, type Scene } from './types';
@@ -22,6 +22,10 @@ interface Props {
   focus?: { x: number; y: number };
   className?: string;
   onInput?: () => void;
+  /** Fires once, on the first tap, press or key (a hover does not count), held or not. */
+  onStart?: () => void;
+  /** exp-arcade-first-move-v1: the game clock stays still until that first move. */
+  holdUntilInput?: boolean;
   world?: { w: number; h: number };
 }
 
@@ -57,6 +61,7 @@ export default function PixiStage({ className, label, ...props }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const floatsRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<Scene | null>(null);
+  const beginRef = useRef<() => void>(() => undefined);
   const propsRef = useRef(props);
   propsRef.current = props;
 
@@ -65,6 +70,9 @@ export default function PixiStage({ className, label, ...props }: Props) {
     const floats = floatsRef.current;
     if (!host || !floats) return;
     let disposed = false;
+    let started = false;
+    let begin: () => void = () => undefined;
+    beginRef.current = () => begin();
     let app: Application | null = null;
     const offs: (() => void)[] = [];
     const keepAlive = keepRafLoopAlive(() => restartPixiTicker(app));
@@ -164,6 +172,17 @@ export default function PixiStage({ className, label, ...props }: Props) {
       };
       const scene = propsRef.current.create(ctx);
       sceneRef.current = scene;
+      const holding = !!propsRef.current.holdUntilInput;
+      // One step lays the opening board out; after that a held game waits for the first move.
+      if (holding) scene.update(STEP_MS / 1000);
+      let moved = false;
+      begin = () => {
+        if (moved) return;
+        moved = true;
+        started = true;
+        propsRef.current.onStart?.();
+      };
+      if (!holding) started = true;
 
       const loop = createFixedStep((dt) => {
         scene.update(dt);
@@ -176,6 +195,11 @@ export default function PixiStage({ className, label, ...props }: Props) {
         shaker.update(frame / 1000);
         world.position.set(view.x + shaker.offset.x, view.y + shaker.offset.y);
         if (propsRef.current.paused || document.hidden) return;
+        if (!started) {
+          tweens.update(frame / 1000);
+          particles.update(frame / 1000);
+          return;
+        }
         const scale = stopMs > 0 ? HIT_STOP_RATE : slowMs > 0 ? SLOW_MO_RATE : 1;
         stopMs = Math.max(0, stopMs - frame);
         slowMs = Math.max(0, slowMs - frame);
@@ -190,7 +214,10 @@ export default function PixiStage({ className, label, ...props }: Props) {
         const h = (e: PointerEvent) => {
           if (propsRef.current.paused) return;
           if (type === 'pointerdown' || type === 'pointermove') propsRef.current.onInput?.();
-          if (type === 'pointerdown') host.setPointerCapture?.(e.pointerId);
+          if (type === 'pointerdown') {
+            host.setPointerCapture?.(e.pointerId);
+            begin();
+          }
           fn(toWorld(e));
         };
         host.addEventListener(type, h);
@@ -219,6 +246,7 @@ export default function PixiStage({ className, label, ...props }: Props) {
     e.preventDefault();
     if (propsRef.current.paused) return;
     propsRef.current.onInput?.();
+    beginRef.current();
     if (steer) sceneRef.current?.steer?.(steer);
     else if (!e.repeat) sceneRef.current?.action?.();
   };

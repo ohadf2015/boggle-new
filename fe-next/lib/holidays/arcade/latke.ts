@@ -15,7 +15,8 @@ export interface Latke {
 
 export type LatkeEvent =
   | { type: 'perfect' | 'flip' | 'serve'; slot: number; points: number }
-  | { type: 'early' | 'burn' | 'spawn' | 'slot' | 'star'; slot: number }
+  | { type: 'early'; slot: number; points: number }
+  | { type: 'burn' | 'spawn' | 'slot' | 'star'; slot: number }
   | { type: 'level'; level: number }
   | { type: 'mult'; mult: number };
 
@@ -40,6 +41,8 @@ export interface LatkeGame {
 export const LATKE_POINTS = { perfect: 40, golden: 25, dark: 10, serve: 20, burn: 25 } as const;
 export const STAR_MULT = 3;
 export const burnPenalty = (level: number) => (level < 3 ? 0 : 5);
+/** A flip on a pale latke costs points, so mashing every latke stops out-scoring timed flips. */
+export const EARLY_PENALTY = 10;
 const PERFECT = [0.7, 0.82] as const;
 const SERVED_S = 0.6;
 const BURNT_S = 1.2;
@@ -119,7 +122,9 @@ export function flipLatke(g: LatkeGame, slot: number): void {
   const stage = latkeStage(l.cook);
   if (stage === 'raw' || stage === 'light') {
     g.combo = 0;
-    g.events.push({ type: 'early', slot });
+    const points = Math.min(g.score, EARLY_PENALTY);
+    g.score -= points;
+    g.events.push({ type: 'early', slot, points: -points });
     return;
   }
   const perfect = isPerfect(l.cook);

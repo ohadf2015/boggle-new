@@ -156,7 +156,7 @@ export function createSplatScene(ctx: KitCtx, opts: TurnOpts): Scene {
       reticle.clear();
       if (aimAt) reticle.circle(aimAt.x, aimAt.y, 34).stroke({ width: 5, color: snowColor, alpha: 0.9 }).circle(aimAt.x, aimAt.y, 6).fill({ color: snowColor });
       report.hud({ score: g.score, left: Math.ceil(g.seconds - g.time), combo: g.combo, mult: comboMult(g.combo) });
-      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.hits >= 20 }, opts.say(g.hits >= 20 ? 'splat.finaleWin' : 'splat.finale', { n: g.hits }));
+      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.hits >= 20, stat: g.hits }, opts.say(g.hits >= 20 ? 'splat.finaleWin' : 'splat.finale', { n: g.hits }));
     },
     pointerDown(p) {
       press = p;

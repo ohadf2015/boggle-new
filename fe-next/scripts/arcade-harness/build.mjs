@@ -19,6 +19,7 @@ const alias = {
   '@/utils/onboardingStorage': stub('noop.tsx'),
   '@/components/auth/AuthModal': stub('noop.tsx'),
   '@/utils/SocketContext': stub('SocketContext.tsx'),
+  '@/hooks/useExperiment': stub('useExperiment.ts'),
 };
 
 await build({

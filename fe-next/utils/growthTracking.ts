@@ -113,6 +113,10 @@ export type GrowthEvent =
   | 'results_viewed'
   | 'replay_countdown_shown'
   | 'results_autoplay_cancelled'
+  // Holiday arcade round funnel (components/holidays/arcade/arcadeTelemetry.ts)
+  | 'holiday_arcade_round_begun'
+  | 'holiday_arcade_round_ended'
+  | 'holiday_arcade_again'
   // MP signup-nudge session counter. Distinct from `game_completed` so it never
   // pollutes the game-log lifecycle query (see useMultiplayerSignupNudge).
   | 'mp_session_game'

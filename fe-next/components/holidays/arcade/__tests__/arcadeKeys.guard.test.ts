@@ -20,6 +20,7 @@ const dynamic = [
     ['title', 'blurb', 'win', 'over', 'how', 'turnWin', 'turnOver', 'finale', 'finaleWin', 'level1', 'level2', 'level3', 'level4'].map((k) => `${g}.${k}`),
   ),
   ...['hanukkah', 'christmas'].flatMap((h) => [`${h}.title`, `${h}.subtitle`]),
+  ...Object.keys(ARCADE_GAMES).map((g) => `stars.stat.${g}`),
   ...['nun', 'gimel', 'hei', 'shin', 'pe'].map((s) => `spin.side.${s}`),
   'newBest',
   'tieBest',

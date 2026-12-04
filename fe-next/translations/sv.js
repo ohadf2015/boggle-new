@@ -134,6 +134,8 @@ const sv = {
         }
       },
       "family": {
+        "best": "Rekord {score}",
+        "startsOnMove": "Klockan startar vid ditt första drag",
         "badge": "Hela familjen",
         "section": "Festspel för hela familjen",
         "players": "Hur många spelar?",
@@ -317,6 +319,19 @@ const sv = {
       "christmas": {
         "title": "Jularkad",
         "subtitle": "Snabba spel medan snön faller"
+      },
+      "stars": {
+        "earned": "{n} av {total} stjärnor",
+        "next": "Nästa stjärna",
+        "all": "Alla 3 stjärnor!",
+        "stat": {
+          "latke": "Perfekta vändningar",
+          "spin": "Vunna rundor",
+          "catch": "Fångade munkar",
+          "presents": "Högsta tornet",
+          "splat": "Snöbollar som träffade",
+          "dash": "Plockade paket"
+        }
       },
       "newBest": "Nytt rekord!",
       "tieBest": "Du tangerade ditt rekord!",

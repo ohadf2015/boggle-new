@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import type { RoundEnd, Settle } from './useArcadeRound';
 import styles from './arcade.module.css';
 import { useFreshTap } from './useFreshTap';
+import ArcadeStarGoal, { type StarGoalView } from './ArcadeStarGoal';
 
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
 
@@ -21,6 +22,8 @@ interface Props {
   end: RoundEnd;
   settle: Settle;
   best: BestResult;
+  /** exp-arcade-star-goals-v1 (solo rounds only). */
+  goal?: StarGoalView | null;
   headline: string;
   onAgain: () => void;
   onHub: () => void;
@@ -28,7 +31,7 @@ interface Props {
 
 const btn = 'flex h-12 items-center justify-center gap-2 rounded-xl border-[3px] border-black font-neo-display text-base font-black shadow-hard active:translate-x-px active:translate-y-px active:shadow-hard-pressed';
 
-export default function ArcadeResults({ game, end, settle, best, headline, onAgain, onHub }: Props) {
+export default function ArcadeResults({ game, end, settle, best, goal, headline, onAgain, onHub }: Props) {
   const { t, language } = useLanguage();
   const [authOpen, setAuthOpen] = useState(false);
   const { surface, guard } = useFreshTap();
@@ -49,6 +52,7 @@ export default function ArcadeResults({ game, end, settle, best, headline, onAga
       <h2 id="arcade-results-title" className={cn('font-neo-display font-black tabular-nums text-neo-white', end.champion ? 'text-3xl' : 'text-5xl', ' [text-shadow:3px_3px_0_rgb(var(--neo-black))]', styles.pop)}>
         {shown}
       </h2>
+      {goal && !end.champion && <ArcadeStarGoal goal={goal} />}
       {best.verdict && (
         <p
           data-testid="arcade-best"

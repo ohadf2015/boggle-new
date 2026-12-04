@@ -13,9 +13,11 @@ interface Props {
   seconds: number;
   players?: Player[];
   turn: number;
+  /** Solo best to chase (exp-arcade-star-goals-v1); null or 0 hides it. */
+  best?: number | null;
 }
 
-export default function TurnHud({ hud, seconds, players, turn }: Props) {
+export default function TurnHud({ hud, seconds, players, turn, best }: Props) {
   const { t, language } = useLanguage();
   const left = hud?.left ?? seconds;
   const mult = hud?.mult ?? 1;
@@ -48,6 +50,17 @@ export default function TurnHud({ hud, seconds, players, turn }: Props) {
               </li>
             ))}
           </ol>
+        ) : best ? (
+          <span
+            data-testid="family-best"
+            key={(hud?.score ?? 0) > best ? 'beat' : 'chase'}
+            className={cn(
+              'rounded-full border-2 border-black px-3 py-0.5 font-neo-display text-sm font-black tabular-nums shadow-hard-sm',
+              (hud?.score ?? 0) > best ? cn('bg-neo-lime text-neo-navy', styles.pop) : 'bg-neo-navy/85 text-neo-white',
+            )}
+          >
+            {(hud?.score ?? 0) > best ? t('holiday.arcade.newBest') : t('holiday.arcade.family.best', { score: best })}
+          </span>
         ) : (
           <span />
         )}

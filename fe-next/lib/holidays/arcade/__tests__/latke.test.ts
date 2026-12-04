@@ -111,3 +111,39 @@ describe('Latke Flip', () => {
     expect(g.served).toBeGreaterThan(20);
   });
 });
+
+describe('latke early flips', () => {
+  it('Given a pale latke, when tapped, then it costs EARLY_PENALTY points but never drops below zero', async () => {
+    const { EARLY_PENALTY } = await import('../latke');
+    const g = newLatkeGame(7, 45);
+    g.score = 100;
+    flipLatke(g, 0);
+    expect(g.score).toBe(100 - EARLY_PENALTY);
+    expect(g.events.find((e) => e.type === 'early')).toMatchObject({ points: -EARLY_PENALTY });
+    g.score = 4;
+    flipLatke(g, 0);
+    expect(g.score).toBe(0);
+  });
+
+  it('Given a player mashing every latke 5 times a second, then they score far less than one who flips in the gold', () => {
+    const play = (policy: (g: ReturnType<typeof newLatkeGame>, t: number) => void) => {
+      const g = newLatkeGame(11, 60);
+      let t = 0;
+      while (!g.over) {
+        stepLatke(g, 1 / 60);
+        t += 1 / 60;
+        policy(g, t);
+      }
+      return g;
+    };
+    let last = 0;
+    const mash = play((g, t) => {
+      if (t - last < 0.2) return;
+      last = t;
+      g.latkes.forEach((_, i) => flipLatke(g, i));
+    });
+    const timed = play((g) => g.latkes.forEach((l, i) => l.state === 'cooking' && l.cook >= 0.74 && flipLatke(g, i)));
+    expect(mash.perfects).toBe(0);
+    expect(timed.score).toBeGreaterThan(mash.score * 5);
+  });
+});

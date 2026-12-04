@@ -134,6 +134,8 @@ const es = {
         }
       },
       "family": {
+        "best": "Récord {score}",
+        "startsOnMove": "El reloj empieza con tu primer movimiento",
         "badge": "En familia",
         "section": "Juegos de fiesta en familia",
         "players": "¿Cuántos jugáis?",
@@ -317,6 +319,19 @@ const es = {
       "christmas": {
         "title": "Arcade de Navidad",
         "subtitle": "Juegos rápidos mientras cae la nieve"
+      },
+      "stars": {
+        "earned": "{n} de {total} estrellas",
+        "next": "Siguiente estrella",
+        "all": "¡Las 3 estrellas!",
+        "stat": {
+          "latke": "Volteos perfectos",
+          "spin": "Rondas ganadas",
+          "catch": "Sufganiyot atrapadas",
+          "presents": "Torre más alta",
+          "splat": "Bolas de nieve acertadas",
+          "dash": "Regalos recogidos"
+        }
       },
       "newBest": "¡Nuevo récord!",
       "tieBest": "¡Igualaste tu récord!",
