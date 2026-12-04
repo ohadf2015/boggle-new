@@ -55,4 +55,17 @@ describe('TeacherClassEntryCard (top of home)', () => {
     render(<TeacherClassEntryCard trial={trial as never} />);
     expect(screen.getByTestId('home-education-trial').className).not.toMatch(/(^|\s)hidden(\s|$)/);
   });
+  it('Given the bar shows, Then it takes over the room the poster held for it and is remembered for the next visit', () => {
+    document.documentElement.classList.add('home-teacher-bar');
+    localStorage.removeItem('lc_home_teacher_bar');
+    render(<TeacherClassEntryCard trial={null} />);
+    expect(document.documentElement.classList.contains('home-teacher-bar')).toBe(false);
+    expect(localStorage.getItem('lc_home_teacher_bar')).toBe('1');
+  });
+
+  it('Given a preview class (dev page), Then nothing is remembered', () => {
+    localStorage.removeItem('lc_home_teacher_bar');
+    render(<TeacherClassEntryCard trial={null} previewClass={{ id: 'p', name: 'P', join_code: 'AAAAAA' }} />);
+    expect(localStorage.getItem('lc_home_teacher_bar')).toBeNull();
+  });
 });

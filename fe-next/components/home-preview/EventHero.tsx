@@ -12,6 +12,8 @@ interface EventHeroProps {
   lang: string;
   t: (key: string, params?: Record<string, string | number>) => string;
   animate: boolean;
+  /** Play the poster's entrance (false when the server already painted it). */
+  enter?: boolean;
   day: string | null;
   streak: number;
   streakLoading: boolean;
@@ -28,7 +30,7 @@ interface EventHeroProps {
 }
 
 /** The poster with the player around it: the profile chip, and today's board (a peek on phones, a rail on desktop). */
-export function EventHero({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, avatar, name, onPlay, notice, top }: EventHeroProps) {
+export function EventHero({ lang, t, animate, enter, day, streak, streakLoading, atRisk, cleared, avatar, name, onPlay, notice, top }: EventHeroProps) {
   const board = useEventBoard(day);
 
   return (
@@ -37,6 +39,7 @@ export function EventHero({ lang, t, animate, day, streak, streakLoading, atRisk
         lang={lang}
         t={t}
         animate={animate}
+        enter={enter}
         day={day}
         streak={streak}
         streakLoading={streakLoading}
