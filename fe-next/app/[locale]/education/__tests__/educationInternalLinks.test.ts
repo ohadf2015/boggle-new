@@ -104,9 +104,8 @@ describe('each landing page links three siblings', () => {
     const siblings = educationRelatedPages(slug).map((r) => r.slug);
     // Three ways to satisfy this, all of which put the rotation on the page:
     // the thin pages render a shared template (`EducationKitLanding`), which mounts
-    // the shared rail; the older pages mount the rail (`EducationKitRelated` or
-    // `EducationRelatedLinks`) directly; or a page names all three siblings itself.
-    const usesShared = ['EducationRelatedLinks', 'EducationKitRelated', 'EducationLandingTemplate', 'EducationKitLanding'].some((name) =>
+    // the shared rail; the older pages mount the rail (`EducationKitRelated`) directly; or a page names all three siblings itself.
+    const usesShared = ['EducationKitRelated', 'EducationKitLanding'].some((name) =>
       src.includes(name),
     );
     const namesAll = siblings.every((s) => src.includes(s));

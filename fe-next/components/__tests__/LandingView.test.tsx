@@ -32,14 +32,6 @@ vi.mock('@/contexts/HapticsContext', () => ({
 }));
 
 // Mock hooks
-vi.mock('@/hooks/useLiveRoomStats', () => ({
-  useLiveRoomStats: () => ({
-    openRooms: 0,
-    totalPlayers: 0,
-    activePlayers: 0,
-    refresh: vi.fn(),
-  }),
-}));
 vi.mock('@/hooks/useMobilePortrait', () => ({
   useMobilePortrait: () => false,
 }));
@@ -56,9 +48,6 @@ vi.mock('@/hooks/useTiltEffect', () => ({
     style: {},
     handlers: {},
   }),
-}));
-vi.mock('@/hooks/usePlayerStats', () => ({
-  usePlayerStats: () => ({ allTimeBest: null }),
 }));
 vi.mock('@/hooks/useDailyChallengeStatus', () => ({
   useDailyChallengeStatus: () => ({
@@ -104,9 +93,6 @@ vi.mock('@/components/auth/AuthModal', () => {
 });
 vi.mock('@/components/ui/PlayfulBackground', () => ({
   PlayfulBackground: () => null,
-}));
-vi.mock('@/components/ui/IdleMascot', () => ({
-  IdleMascotWithEntrance: () => <div data-testid="mascot">Mascot</div>,
 }));
 vi.mock('@/components/ui/PullToRefreshIndicator', () => ({
   PullToRefreshIndicator: () => null,

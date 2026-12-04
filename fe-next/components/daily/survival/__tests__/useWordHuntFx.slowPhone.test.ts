@@ -8,7 +8,6 @@ const haptics = vi.hoisted(() => ({ hapticError: vi.fn(), hapticWordAccepted: vi
 vi.mock('@/utils/haptics', () => haptics);
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
 const triggerReward = vi.hoisted(() => vi.fn());
-vi.mock('@/hooks/useGameRewards', () => ({ useGameRewards: () => ({ rewardId: 'r', triggerReward }) }));
 vi.mock('@/hooks/useExperiment', () => {
   const trackExposure = () => {};
   return { useExperiment: () => ({ variant: 'control', trackExposure }) };

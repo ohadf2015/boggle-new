@@ -65,7 +65,7 @@ describe('arm 2 — a locale-invariant page emits no LearningResource off /en', 
 
   /**
    * Asserted against the emitted nodes, not the page source. The page moved onto
-   * `EducationLandingTemplate` in R2 and no longer names these builders inline —
+   * a shared template in R2 and no longer names these builders inline —
    * a source-text assertion would have gone quietly vacuous.
    */
   it('its LearningResource and HowTo are gated to the English route', () => {

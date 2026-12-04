@@ -38,7 +38,6 @@ vi.mock('@/contexts/AuthContext', () => ({
 }));
 vi.mock('@/contexts/NavigationContext', () => ({ useHideNavigation: () => vi.fn() }));
 vi.mock('@/hooks/usePracticeFlag', () => ({ usePracticeFlag: () => false }));
-vi.mock('@/hooks/useDailyModePlayed', () => ({ useDailyModePlayed: () => false }));
 
 const mockHasEverPlayed = vi.fn(() => true);
 vi.mock('@/hooks/useUtcDay', () => ({ useUtcDay: () => '2026-10-11', useDailyDate: () => '2026-10-11' }));

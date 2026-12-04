@@ -2,8 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MAX_DISTRICT, MAX_PLOT_LEVEL, PLOT_SLOTS } from '@/lib/wordTowerV2/estateCatalog';
-import { PLOT_ICONS, buildingSprite, buildingType, plotIdentity } from '../estateArt';
-import { PLOT_ICON_COMPONENTS } from '../estateIcons';
+import { buildingSprite, buildingType, plotIdentity } from '../estateArt';
 
 const PUBLIC = join(process.cwd(), 'public');
 const onDisk = (url: string) => existsSync(join(PUBLIC, url));
@@ -21,8 +20,6 @@ describe('plotIdentity', () => {
       const ids = PLOT_SLOTS.map((slot) => at(d, slot, 0));
       expect(new Set(ids.map((i) => i.ghost)).size, `district ${d} ghosts`).toBe(PLOT_SLOTS.length);
       expect(new Set(ids.map((i) => i.icon)).size, `district ${d} icons`).toBe(PLOT_SLOTS.length);
-      // Distinct ids are not enough — two ids could point at the same glyph.
-      expect(new Set(ids.map((i) => PLOT_ICON_COMPONENTS[i.icon])).size, `district ${d} glyphs`).toBe(PLOT_SLOTS.length);
     }
   });
 
@@ -50,17 +47,6 @@ describe('plotIdentity', () => {
       expect(id.ghost, `level ${level}`).toBeNull();
       expect(id.ghostOpacity).toBe(0);
     }
-  });
-
-  it('given every building type in the art pack, when an icon is asked for, then one is mapped', () => {
-    for (let d = 1; d <= MAX_DISTRICT; d += 1) {
-      for (const slot of PLOT_SLOTS) {
-        const type = buildingType(d, slot);
-        expect(PLOT_ICONS[type], type).toBeTruthy();
-        expect(PLOT_ICON_COMPONENTS[PLOT_ICONS[type]], type).toBeTruthy();
-      }
-    }
-    expect(Object.keys(PLOT_ICONS).length).toBe(15);
   });
 
   it('given a damaged, maxed, affordable or costly plot, when the state is resolved, then damage wins and cost loses', () => {

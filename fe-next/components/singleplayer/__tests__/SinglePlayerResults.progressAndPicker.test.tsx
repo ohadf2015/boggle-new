@@ -205,9 +205,6 @@ vi.mock('@/components/results/WordPointsGroup', () => ({
 vi.mock('@/components/AchievementBadge', () => ({
   AchievementBadge: () => null,
 }));
-vi.mock('@/components/layout/MobileTabBar', () => ({
-  MobileTabBar: () => null,
-}));
 vi.mock('@/components/voting/WordFeedbackModal', () => ({ default: () => null }));
 vi.mock('@/components/training', () => ({
   TrainingAnalysisModal: () => null,

@@ -47,8 +47,8 @@ export const AchievementGrid = memo<AchievementGridProps>(
     // Category tabs.
     //
     // `education.achievements.progress` is NOT the category noun — it is the
-    // count format `{{current}}/{{next}}` that AchievementProgressCard renders
-    // inside a badge. Borrowing it here printed a literal `{current}/{next}`
+    // count format `{{current}}/{{next}}` rendered inside
+    // a badge. Borrowing it here printed a literal `{current}/{next}`
     // where the tab label belongs, in all six locales. The nouns live under
     // `.categories.*`; the other three tabs happen to have a sibling at the
     // top level, so they are moved too and the row now reads from one place.

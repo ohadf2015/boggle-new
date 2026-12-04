@@ -51,9 +51,6 @@ vi.mock('@/components/admin/EmailTestPanel', () => ({
   EmailTestPanel: () => <div data-testid="email-panel">EmailTestPanel</div>,
 }));
 
-vi.mock('@/utils/mobileAccessibility', () => ({
-  isMobileDevice: () => false,
-}));
 
 vi.mock('@/components/admin/overview/SystemHealth', () => ({
   SystemHealth: () => <div data-testid="system-health">SystemHealth</div>,

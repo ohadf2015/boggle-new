@@ -27,7 +27,6 @@ vi.mock('@/contexts/AuthContext', () => ({
 }));
 vi.mock('@/contexts/NavigationContext', () => ({ useHideNavigation: () => vi.fn() }));
 vi.mock('@/hooks/usePracticeFlag', () => ({ usePracticeFlag: () => false }));
-vi.mock('@/hooks/useDailyModePlayed', () => ({ useDailyModePlayed: () => false }));
 
 const mockHasEverPlayedWordWheel = vi.fn(() => false);
 

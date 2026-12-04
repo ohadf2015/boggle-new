@@ -46,7 +46,7 @@ const KEYWORDS =
  * Adapter onto the shared landing shape.
  *
  * The copy above stays exactly where it was written — this only re-labels it
- * for `components/education/EducationLandingTemplate`, so no string is retyped
+ * for `components/landing/education/EducationKitLanding`, so no string is retyped
  * and none can drift. `__tests__/landingTextParity.test.tsx` diffs the rendered
  * text, the link targets and the metadata export against snapshots taken from
  * the pre-migration page.

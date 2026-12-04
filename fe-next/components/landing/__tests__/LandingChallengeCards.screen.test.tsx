@@ -7,10 +7,6 @@ import { LandingChallengeCards } from '../LandingChallengeCards';
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, language: 'en', dir: 'ltr' }),
 }));
-vi.mock('@/components/landing/home/HomeDailyHero', () => {
-  const HomeDailyHero = () => <div data-testid="home-daily-hero" />;
-  return { __esModule: true, HomeDailyHero };
-});
 vi.mock('@/utils/contextualGuidanceStorage', () => ({ shouldShowGuidance: () => false }));
 vi.mock('@/utils/onboardingStorage', () => ({ hasCompletedOnboarding: () => true }));
 vi.mock('@/hooks/useIsPracticeVeteran', () => ({ useIsPracticeVeteran: () => true }));

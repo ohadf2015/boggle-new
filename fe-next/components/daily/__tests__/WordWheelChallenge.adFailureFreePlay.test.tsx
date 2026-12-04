@@ -35,7 +35,6 @@ vi.mock('@/contexts/AuthContext', () => ({
 }));
 vi.mock('@/contexts/NavigationContext', () => ({ useHideNavigation: () => vi.fn() }));
 vi.mock('@/hooks/usePracticeFlag', () => ({ usePracticeFlag: () => false }));
-vi.mock('@/hooks/useDailyModePlayed', () => ({ useDailyModePlayed: () => false }));
 
 // Native app → the catch-up ad gate is active. Keep the rest real.
 vi.mock('@/utils/platform', async (importActual) => ({

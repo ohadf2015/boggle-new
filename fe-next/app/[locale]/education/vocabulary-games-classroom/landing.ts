@@ -18,7 +18,7 @@ const COMPARE_COLUMNS = ['Feature', 'LexiClash', 'Quizlet', 'Wordwall', 'Kahoot'
 
 /**
  * Adapter onto the shared landing shape. The copy in `content.ts` is untouched —
- * this only re-labels it for `components/education/EducationLandingTemplate`.
+ * this only re-labels it for `components/landing/education/EducationKitLanding`.
  * `__tests__/landingTextParity.test.tsx` diffs rendered text, link targets and
  * metadata against pre-migration snapshots.
  */

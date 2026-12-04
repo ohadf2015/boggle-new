@@ -13,7 +13,7 @@ const KEYWORDS =
 const MODE_HREFS = ['/daily/word-hunt', '/daily/word-wheel', '/quick-play', '/education/duels'];
 /**
  * Adapter onto the shared landing shape. The copy above is untouched — this
- * only re-labels it for `components/education/EducationLandingTemplate`.
+ * only re-labels it for `components/landing/education/EducationKitLanding`.
  * `__tests__/landingTextParity.test.tsx` diffs rendered text, link targets and
  * metadata against pre-migration snapshots.
  */
