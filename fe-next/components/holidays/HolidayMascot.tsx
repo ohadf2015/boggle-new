@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { HOLIDAY_MASCOT_ART } from '@/lib/holidays/mascotArt';
 
 interface Props {
   defaultSrc: string;
@@ -8,11 +9,6 @@ interface Props {
   sizes: string;
   className?: string;
 }
-
-const ART = [
-  { key: 'hanukkah', src: '/holidays/m-hanukkah.webp', width: 416, height: 512 },
-  { key: 'christmas', src: '/holidays/m-christmas.webp', width: 512, height: 443 },
-] as const;
 
 export default function HolidayMascot({ defaultSrc, defaultWidth, defaultHeight, sizes, className }: Props) {
   return (
@@ -26,7 +22,7 @@ export default function HolidayMascot({ defaultSrc, defaultWidth, defaultHeight,
         sizes={sizes}
         className={cn('holiday-mascot-default', className)}
       />
-      {ART.map((a) => (
+      {HOLIDAY_MASCOT_ART.map((a) => (
         <Image
           key={a.key}
           src={a.src}
