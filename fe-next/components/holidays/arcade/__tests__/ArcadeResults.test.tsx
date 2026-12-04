@@ -86,3 +86,26 @@ describe('ArcadeResults leaderboard', () => {
     expect(screen.queryByTestId('arcade-rank-strip')).toBeNull();
   });
 });
+
+describe('ArcadeResults recap', () => {
+  it('Given a solo round with counts, then each count shows with its label', () => {
+    render(<ArcadeResults {...props} end={{ score: 300, recap: { caught: 31, bestCombo: 9 } }} settle={{ state: 'guest' }} best={{ best: 300, previous: 0, verdict: null }} />);
+    const recap = screen.getByTestId('arcade-recap');
+    expect(recap).toHaveTextContent('31');
+    expect(recap).toHaveTextContent('holiday.arcade.recap.caught');
+    expect(recap).toHaveTextContent('holiday.arcade.recap.bestCombo');
+  });
+
+  it('Given a pass-and-play champion, then no recap shows', () => {
+    render(<ArcadeResults {...props} end={{ score: 300, champion: 'Ana', players: 2, recap: { caught: 31 } }} settle={{ state: 'guest' }} best={{ best: 300, previous: 0, verdict: null }} />);
+    expect(screen.queryByTestId('arcade-recap')).toBeNull();
+  });
+});
+
+describe('ArcadeResults recap with stars', () => {
+  it('Given the star goal already shows the graded count, then the recap leaves it out', () => {
+    render(<ArcadeResults {...props} end={{ score: 300, recap: { caught: 31, bestCombo: 9 } }} settle={{ state: 'guest' }} best={{ best: 300, previous: 0, verdict: null }} goal={{ game: 'catch', stars: 1, stat: 31, next: 60, bestStars: 1 }} />);
+    expect(screen.getByTestId('arcade-recap')).not.toHaveTextContent('holiday.arcade.recap.caught');
+    expect(screen.getByTestId('arcade-recap')).toHaveTextContent('holiday.arcade.recap.bestCombo');
+  });
+});

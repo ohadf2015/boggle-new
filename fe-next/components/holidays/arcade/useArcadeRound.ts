@@ -18,6 +18,8 @@ export interface RoundEnd {
   stat?: number;
   /** Whether the first player made any move at all this round. */
   moved?: boolean;
+  /** Solo round counts for the results recap (holiday.arcade.recap.<key>). */
+  recap?: Record<string, number>;
 }
 
 export type Settle =

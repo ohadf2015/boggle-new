@@ -19,6 +19,8 @@ export interface TurnResult {
   won: boolean;
   /** The count the game's finale celebrates (latkes served, tower height…); star goals grade it. */
   stat?: number;
+  /** A few counts for the results recap, keyed by holiday.arcade.recap.<key>. */
+  recap?: Record<string, number>;
 }
 
 export interface TurnOpts {

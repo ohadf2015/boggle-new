@@ -175,7 +175,7 @@ export function createCatchScene(ctx: KitCtx, opts: TurnOpts): Scene {
       sync(dt);
       sugar(dt);
       report.hud({ score: g.score, left: Math.ceil(g.seconds - g.time), combo: g.combo, mult: comboMult(g.combo) });
-      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.caught >= 40, stat: g.caught }, opts.say(g.caught >= 40 ? 'catch.finaleWin' : 'catch.finale'));
+      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.caught >= 40, stat: g.caught, recap: { caught: g.caught, bestCombo: g.bestCombo } }, opts.say(g.caught >= 40 ? 'catch.finaleWin' : 'catch.finale'));
     },
     pointerDown(p) {
       movePlate(g, p.x);

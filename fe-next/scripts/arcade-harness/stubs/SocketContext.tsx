@@ -19,3 +19,5 @@ export function useSocket() {
   }, [socket]);
   return { socket, isConnected };
 }
+
+export const useSocketOptional = () => null;

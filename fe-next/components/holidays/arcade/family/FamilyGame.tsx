@@ -59,6 +59,7 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
   const [turnOver, setTurnOver] = useState<TurnResult | null>(null);
   const won = useRef(false);
   const stat = useRef<number | undefined>(undefined);
+  const recap = useRef<Record<string, number> | undefined>(undefined);
   const moved = useRef(false);
   const [movedTurn, setMovedTurn] = useState(-1);
   const ended = useRef(false);
@@ -76,6 +77,7 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
       players: match.players.length,
       stat: stat.current,
       moved: moved.current,
+      ...(recap.current && !multi ? { recap: recap.current } : {}),
       ...(multi ? { champion: playerName(t, top, top.index), championScore: top.score } : {}),
     });
   }, [match, onEnd, t]);
@@ -96,7 +98,10 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
     },
     end: (r) => {
       won.current = r.won;
-      if (turn === 0) stat.current = r.stat;
+      if (turn === 0) {
+        stat.current = r.stat;
+        recap.current = r.recap;
+      }
       setTurnOver(r);
       window.setTimeout(() => {
         setTurnOver(null);

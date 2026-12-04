@@ -105,9 +105,9 @@ describe('FamilyGame Pass & Play', () => {
     fireEvent.pointerDown(screen.getByTestId('stage'));
     expect(onFirstMove).toHaveBeenCalledWith(0);
     expect(screen.queryByTestId('family-hint')).toBeNull();
-    act(() => turns[0].end({ score: 210, won: false, stat: 4 }));
+    act(() => turns[0].end({ score: 210, won: false, stat: 4, recap: { perfects: 4 } }));
     act(() => vi.advanceTimersByTime(2000));
-    expect(onEnd).toHaveBeenCalledWith({ score: 210, won: false, players: 1, stat: 4, moved: true });
+    expect(onEnd).toHaveBeenCalledWith({ score: 210, won: false, players: 1, stat: 4, moved: true, recap: { perfects: 4 } });
   });
 
   it('Given the control arm, then the clock is not held', () => {

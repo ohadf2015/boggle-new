@@ -7,3 +7,4 @@ export const HOLIDAY_HUNT_EVENT = 'holiday-hunt';
 export const holidayGet = () => new Promise<never>(() => {});
 export const celebrateHolidayEgg = () => {};
 export const loadHunt = async () => null;
+export const holidayQs = (x: { holiday: string; localDate: string; locale: string }) => `holiday=${x.holiday}&localDate=${x.localDate}&locale=${x.locale}`;

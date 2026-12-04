@@ -20,6 +20,11 @@ export const STAR_GOALS: Record<ArcadeGameId, readonly [number, number, number]>
 
 export const MAX_STARS = 3;
 
+/** The recap count each game's stars grade, so the results don't show it twice. */
+export const STAR_STAT_KEY: Record<ArcadeGameId, string> = {
+  latke: 'perfects', spin: 'wins', catch: 'caught', presents: 'bestHeight', splat: 'hits', dash: 'collected',
+};
+
 export function starsFor(game: ArcadeGameId, stat: number): number {
   return STAR_GOALS[game].filter((goal) => stat >= goal).length;
 }

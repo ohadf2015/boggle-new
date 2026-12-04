@@ -226,7 +226,7 @@ export function createLatkeScene(ctx: KitCtx, opts: TurnOpts): Scene {
         ctx.burst(bubbles, s.x + (Math.random() - 0.5) * 120, s.y + 30);
       }
       report.hud({ score: g.score, left: Math.ceil(g.seconds - g.time), combo: g.combo, mult: comboMult(g.combo) });
-      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.served >= 10, stat: g.perfects }, opts.say(g.served >= 10 ? 'latke.finaleWin' : 'latke.finale', { n: g.served }));
+      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.served >= 10, stat: g.perfects, recap: { perfects: g.perfects, served: g.served, bestCombo: g.bestCombo } }, opts.say(g.served >= 10 ? 'latke.finaleWin' : 'latke.finale', { n: g.served }));
     },
     pointerDown(p) {
       let best = -1;

@@ -14,6 +14,8 @@ import type { RoundEnd, Settle } from './useArcadeRound';
 import styles from './arcade.module.css';
 import { useFreshTap } from './useFreshTap';
 import ArcadeStarGoal, { type StarGoalView } from './ArcadeStarGoal';
+import ArcadeRecap from './ArcadeRecap';
+import { STAR_STAT_KEY } from '@/lib/holidays/arcade/stars';
 import ArcadeRankStrip from './board/ArcadeRankStrip';
 
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
@@ -54,6 +56,9 @@ export default function ArcadeResults({ game, end, settle, best, goal, headline,
       <h2 id="arcade-results-title" className={cn('font-neo-display font-black tabular-nums text-neo-white', end.champion ? 'text-3xl' : 'text-5xl', ' [text-shadow:3px_3px_0_rgb(var(--neo-black))]', styles.pop)}>
         {shown}
       </h2>
+      {end.recap && !end.champion && (
+        <ArcadeRecap recap={goal ? Object.fromEntries(Object.entries(end.recap).filter(([k]) => k !== STAR_STAT_KEY[game])) : end.recap} />
+      )}
       {goal && !end.champion && <ArcadeStarGoal goal={goal} />}
       {best.verdict && (
         <p
