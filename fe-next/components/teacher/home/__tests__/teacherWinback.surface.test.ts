@@ -23,7 +23,7 @@ describe('teacher win-back stays on the teacher dashboard', () => {
     expect(page).toContain("case 'winback'");
     // Empty Home hides the below-fold account slot. The recall has to sit on the
     // greeting alert line, which renders with or without a class.
-    const alertLine = page.split('\n').find((line) => line.includes('alert='));
+    const alertLine = page.split('\n').find((line) => line.includes('winback='));
     expect(alertLine).toContain('TeacherWinbackBanner');
     expect(hook).toContain("latestRequest?.status === 'approved'");
     expect(hook).toContain('winbackDismissed');

@@ -19,5 +19,6 @@ describe('teacher win-back PostHog events', () => {
       'teacher_winback_clicked',
       'teacher_winback_dismissed',
     ]);
+    expect(safeCapture.mock.calls.map((c) => c[1].v)).toEqual([2, 2, 2]);
   });
 });

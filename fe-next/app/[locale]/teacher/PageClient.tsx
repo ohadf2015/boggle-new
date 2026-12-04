@@ -35,7 +35,6 @@ const IMPRESSION_SOURCE: Partial<Record<TeacherBillingBanner, string>> = {
   trialEnding: 'trial_ending_card',
   trialExpired: 'trial_ending_card',
   trialReminder: 'trial_ending_card',
-  winback: 'dashboard_teacher_winback',
 };
 
 // Access is settled by <TeacherGate> above: it owns the loading state and the redirect.
@@ -61,7 +60,8 @@ function TeacherDashboardInner() {
 
   return (
     <TeacherDashboard
-      alert={banner === 'paymentFailed' ? <PaymentFailedBanner portalUrl={b.portalUrl} stillPro={b.hasPro} /> : banner === 'winback' ? <TeacherWinbackBanner approved={b.approved} hasClass={classroomsState.isLoading === true || (classroomsState.classrooms?.length ?? 0) > 0} onDismiss={b.dismissWinback} /> : undefined}
+      alert={banner === 'paymentFailed' ? <PaymentFailedBanner portalUrl={b.portalUrl} stillPro={b.hasPro} /> : undefined}
+      winback={banner === 'winback' ? <TeacherWinbackBanner approved={b.approved} onDismiss={b.dismissWinback} /> : undefined}
       banner={banner ? accountBanner(banner, b, {
         studentCount: largestRosterCount(classroomsState.classrooms),
         mode: pendingCheckoutMode,

@@ -69,6 +69,7 @@ export interface TeacherDashboardProps {
   banner?: ReactNode;
   /** Billing trouble on a paid plan (declined renewal). Sits right under the greeting, above the desk, with or without classes. */
   alert?: ReactNode;
+  winback?: ReactNode;
 }
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -79,7 +80,7 @@ function greetingKey(hour: number): string {
   return 'eduShell.home.greetEvening';
 }
 
-export default function TeacherDashboard({ banner, alert }: TeacherDashboardProps = {}) {
+export default function TeacherDashboard({ banner, alert: accountAlert, winback }: TeacherDashboardProps = {}) {
   const { t: rawT, language } = useLanguage();
   const t = rawT as T;
   const { profile, user } = useAuth();
@@ -129,6 +130,8 @@ export default function TeacherDashboard({ banner, alert }: TeacherDashboardProp
     assignmentRefreshKey: assign.open ? 'open' : 'closed',
     onOpenAssignment: () => assign.openWith(),
   });
+  // The trial recall waits for a first class game; unread history counts as none.
+  const alert = accountAlert ?? (Object.keys(week.summary?.lastPlayedAt ?? {}).length > 0 ? winback : undefined);
   const [lessonsOpen, setLessonsOpen] = useState(() => deepLink.reviewWords.length > 0);
   const welcomeKind = useCheckoutReturn(searchParams?.get('checkout') === 'success', pro);
 
