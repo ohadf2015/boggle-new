@@ -187,14 +187,15 @@ describe('generateMetadata canonical + hreflang (root-served override)', () => {
         mockRequestHeaders.current = new Headers();
     });
 
-    it('self-canonicalizes the locale page and names /en as x-default when the marker is absent', async () => {
+    it('self-canonicalizes the locale page and names the bare root as x-default when the marker is absent', async () => {
         const { generateMetadata } = await import('../layout');
 
         const metadata = await generateMetadata({ params: Promise.resolve({ locale: 'en' }) } as Parameters<typeof generateMetadata>[0]);
 
         expect(metadata.alternates?.canonical).toBe('https://www.lexiclash.live/en');
         const languages = metadata.alternates?.languages as Record<string, string>;
-        expect(languages['x-default']).toBe('https://www.lexiclash.live/en');
+        // Reciprocal with the root-served page: every homepage names `/` as x-default.
+        expect(languages['x-default']).toBe('https://www.lexiclash.live/');
         expect(languages.en).toBe('https://www.lexiclash.live/en');
         expect(languages.he).toBe('https://www.lexiclash.live/he');
         expect(metadata.openGraph?.url).toBe('https://www.lexiclash.live/en');
@@ -229,6 +230,21 @@ describe('generateMetadata canonical + hreflang (root-served override)', () => {
         expect(metadata.alternates?.canonical).toBe('https://www.lexiclash.live/');
         const languages = metadata.alternates?.languages as Record<string, string>;
         expect(languages['x-default']).toBe('https://www.lexiclash.live/');
+    });
+
+    it('gives /es and the root-served page the same hreflang set, so the cluster is reciprocal', async () => {
+        const { generateMetadata } = await import('../layout');
+        mockRequestHeaders.current = new Headers();
+        const es = await generateMetadata({ params: Promise.resolve({ locale: 'es' }) } as Parameters<typeof generateMetadata>[0]);
+        mockRequestHeaders.current = new Headers({ 'x-lc-root-served': 'en' });
+        const root = await generateMetadata({ params: Promise.resolve({ locale: 'en' }) } as Parameters<typeof generateMetadata>[0]);
+
+        expect(es.alternates?.canonical).toBe('https://www.lexiclash.live/es');
+        expect(root.alternates?.canonical).toBe('https://www.lexiclash.live/');
+        expect(es.alternates?.languages).toEqual(root.alternates?.languages);
+        // /es points at `/` and `/` points at /es: both sides confirm the pair.
+        expect(Object.values(es.alternates?.languages as Record<string, string>)).toContain('https://www.lexiclash.live/');
+        expect((root.alternates?.languages as Record<string, string>).es).toBe('https://www.lexiclash.live/es');
     });
 
     it('ignores a marker that names a different locale than the one being rendered', async () => {

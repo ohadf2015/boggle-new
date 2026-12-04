@@ -39,7 +39,15 @@ const REGIONAL: Record<string, string> = {
 };
 
 export function hreflangAlternates(path: string): Record<string, string> {
-  const alts: Record<string, string> = { 'x-default': `${HREFLANG_BASE_URL}/en${path}` };
+  // The homepage cluster's x-default is the negotiating bare root `/` (see
+  // ROOT_CANONICAL below), on EVERY member: /en, /es, /he, … and `/` itself.
+  // Until 2026-12 only the root-served page named `/` as x-default while the six
+  // locale homepages still named /en, so the root's annotations were one-sided
+  // and Google discarded them, leaving `/` as a stand-alone English duplicate of
+  // /en that also outranked /es and /he for brand searches. Every other path
+  // keeps /en as its x-default.
+  const xDefault = path === '' ? `${HREFLANG_BASE_URL}/` : `${HREFLANG_BASE_URL}/en${path}`;
+  const alts: Record<string, string> = { 'x-default': xDefault };
   for (const l of HREFLANG_LOCALES) alts[l] = `${HREFLANG_BASE_URL}/${l}${path}`;
   for (const [code, locale] of Object.entries(REGIONAL)) {
     alts[code] = `${HREFLANG_BASE_URL}/${locale}${path}`;
@@ -73,5 +81,6 @@ export const ROOT_CANONICAL = `${HREFLANG_BASE_URL}/`;
  * itself, so the set contains an entry that points back at the page it sits on.
  */
 export function rootServedAlternates(): Record<string, string> {
-  return { ...hreflangAlternates(''), 'x-default': ROOT_CANONICAL };
+  // Identical to every locale homepage's set, so the cluster is reciprocal.
+  return hreflangAlternates('');
 }
