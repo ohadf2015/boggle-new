@@ -3,7 +3,7 @@ import type { LocaleContent } from '../_englishLearner/types';
 
 export const he: LocaleContent = {
   metaTitle: 'משחקי אנגלית לפי נושאים — בהובלת המורה, 6 שפות | LexiClash',
-  metaDescription: 'משחקי אנגלית לכיתת יסוד: הילדים מצטרפים מהמחשב הלוח עם קוד בן שישה תווים, הלוח עולה על המקרן, ואתם קובעים תמיכה, ליבה או אתגר לכל ילד. שש שפות, בלי חשבונות תלמידים.',
+  metaDescription: 'אוצר מילים באנגלית לפי נושא: אוכל, חיות, נסיעות ובית ספר. מדביקים רשימה, משחקים יחד על המקרן וקובעים רמה לכל ילד. בלי חשבונות תלמידים.',
   ogTitle: 'משחקי אנגלית לפי נושאים',
   ogDescription: 'משחקי אנגלית בהובלת המורה לפי נושאים. אוכל, חיות, נסיעות ובית ספר, לוח משותף, שישה מילונים.',
   twitterDescription: 'משחקי אנגלית לפי נושאים. כיתה חיה, 6 שפות, בלי חשבונות תלמידים.',
@@ -81,7 +81,7 @@ export const he: LocaleContent = {
 
 export const sv: LocaleContent = {
   metaTitle: 'Engelsklekar för temavis ordförråd — lärarlett, 6 språk | LexiClash',
-  metaDescription: 'Engelsklekar för en lågstadieklass: barnen går med från surfplattan med en sexteckenskod, planen läggs upp på projektorn och du sätter Stöd, Kärna eller Utmaning per barn. Sex språk, inga elevkonton.',
+  metaDescription: 'Engelska ord efter tema: mat, djur, resor och skola. Klistra in listan, spela tillsammans på projektorn och välj nivå per barn. Inga elevkonton.',
   ogTitle: 'Engelsklekar för temavis ordförråd',
   ogDescription: 'Lärarledda engelsklekar för temavis ordförråd. Korta ord, delad plan, sex ordböcker.',
   twitterDescription: 'Engelsklekar för temavis ordförråd. Liveklass, 6 språk, inga elevkonton.',
