@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from 'react';
 import { formatHolidayDay, holidayWindows, localDateIn, trackIndex, windowFor, type HolidayKey } from '@/lib/holidays/calendar';
 import { getHolidayState, subscribeHoliday, type HolidayDomState } from '@/lib/holidays/holidayDom';
+import { ARCADE_GAMES, gamesFor, type ArcadeGameId } from '@/lib/holidays/arcade/games';
+import { landingFor, landingPath } from '@/lib/holidays/landing';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -19,6 +21,18 @@ export interface HolidayLook {
   chip: string | null;
   /** The holiday hub, only while it is open. */
   href: string | null;
+  /** The arcade's own name ("Hanukkah Arcade"). */
+  arcade: string;
+  /** The holiday's arcade games, in hub order, each with its cover and its own link while open. */
+  games: { id: ArcadeGameId; cover: string; title: string; href: string | null }[];
+  /** The day the games open (YYYY-MM-DD) while only announced; null once open. */
+  opensOn: string | null;
+  /** Whole days until they open while only announced; null once open. */
+  daysLeft: number | null;
+  /** While only announced: "9 days to go", "Opens tomorrow"; null once open. */
+  countdown: string | null;
+  /** While only announced: the holiday's own page, which says what is coming (null where the language has none). */
+  soonHref: string | null;
 }
 
 const ART: Record<HolidayKey, Pick<HolidayLook, 'art' | 'bg' | 'prop' | 'gift'>> = {
@@ -43,5 +57,10 @@ export function useHolidayLook(lang: string, t: T): HolidayLook | null {
     : opens
       ? t('holiday.home.opens', { date: formatHolidayDay(opens, lang) })
       : null;
-  return { key, live, ...ART[key], title: t(`holiday.event.${key}.title`), chip, href: live ? `/${lang}/holiday-arcade` : null };
+  const href = live ? `/${lang}/holiday-arcade` : null;
+  const games = gamesFor(key).map((id) => ({ id, cover: ARCADE_GAMES[id].cover, title: t(`holiday.arcade.${id}.title`), href: href ? `${href}?g=${id}` : null }));
+  const daysLeft = opens ? Math.max(0, Math.round((Date.parse(opens) - Date.parse(today)) / 86_400_000)) : null;
+    const landing = live ? null : landingFor(key, lang);
+  const countdown = daysLeft === 1 ? t('holiday.home.tomorrow') : daysLeft ? t('holiday.home.daysLeft', { count: daysLeft }) : null;
+  return { key, live, ...ART[key], title: t(`holiday.event.${key}.title`), chip, href, arcade: t(`holiday.arcade.${key}.title`), games, opensOn: opens, daysLeft, countdown, soonHref: landing ? landingPath(landing) : null };
 }

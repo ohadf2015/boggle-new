@@ -110,7 +110,15 @@ const he = {
     "home": {
       "line": "משחקי חג, מתנות יומיות ומשחקי מסיבה לכל המשפחה, רק בעונה הזאת.",
       "cta": "למתחם החג",
-      "opens": "נפתח ב־{date}"
+      "opens": "נפתח ב־{date}",
+      "games": "{n} משחקים",
+      "daysLeft_one": "עוד יום אחד",
+      "daysLeft": "עוד {count} ימים",
+      "daysLeft_other": "עוד {count} ימים",
+      "tomorrow": "נפתח מחר",
+      "play": "שחקו",
+      "allGames": "לכל משחקי החג",
+      "navLabel": "ארקייד"
     },
     // @holiday-arcade:start
     "arcade": {

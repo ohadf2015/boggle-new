@@ -110,7 +110,15 @@ const es = {
     "home": {
       "line": "Juegos festivos, regalos diarios y juegos de fiesta para toda la familia, solo esta temporada.",
       "cta": "Abrir el rincón festivo",
-      "opens": "Abre el {date}"
+      "opens": "Abre el {date}",
+      "games": "{n} juegos",
+      "daysLeft_one": "Falta {count} día",
+      "daysLeft": "Faltan {count} días",
+      "daysLeft_other": "Faltan {count} días",
+      "tomorrow": "Abre mañana",
+      "play": "Jugar",
+      "allGames": "Todos los juegos festivos",
+      "navLabel": "Arcade"
     },
     // @holiday-arcade:start
     "arcade": {

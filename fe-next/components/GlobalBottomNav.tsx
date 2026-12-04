@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import {
@@ -9,6 +9,7 @@ import {
     Trophy, User as UserIcon, Settings as SettingsIcon, Users2, Gift, Target,
     BookOpen, Map as MapIcon, ShieldCheck,
 } from 'lucide-react';
+import HolidayNavTab from '@/components/holidays/arcade/HolidayNavTab';
 import { GlobalBottomNavTab } from './GlobalBottomNavTab';
 import { cn } from '../lib/utils';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -389,7 +390,9 @@ export const GlobalBottomNav = memo(function GlobalBottomNav() {
         >
             {/* dir="ltr" locks source-order → visual-order so Home stays rightmost in RTL too */}
             <div dir="ltr" className="flex items-center justify-around h-16 short:h-12 medium-short:h-14 relative">
-                {tabs.map((tab) => (
+                {tabs.map((tab) => (<Fragment key={tab.id}>
+                    {/* The holiday arcade sits just before Home while a holiday is on or announced. */}
+                    {tab.id === 'home' ? <HolidayNavTab /> : null}
                     <GlobalBottomNavTab
                         key={tab.id}
                         tab={tab}
@@ -401,7 +404,7 @@ export const GlobalBottomNav = memo(function GlobalBottomNav() {
                         socialBadgeCount={socialBadgeCount}
                         navTier={navTier}
                     />
-                ))}
+                </Fragment>))}
             </div>
 
             {/* Auth Modal */}
