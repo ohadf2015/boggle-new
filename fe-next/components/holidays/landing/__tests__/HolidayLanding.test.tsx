@@ -15,7 +15,11 @@ describe('HolidayLanding', () => {
     expect(screen.getByTestId('holiday-landing-cta').getAttribute('href')).toBe('/he?holiday=hanukkah');
     expect(screen.getByRole('link', { name: 'לאתגר היומי' }).getAttribute('href')).toBe('/he/daily?holiday=hanukkah');
     const arcade = screen.getByTestId('holiday-landing-arcade');
-    expect(hrefs(arcade)).toEqual(['latke', 'spin', 'catch'].map((g) => `/he/holiday-arcade?g=${g}&holiday=hanukkah`));
+    expect(hrefs(arcade)).toEqual([
+      ...['latke', 'spin', 'catch'].map((g) => `/he/holiday-arcade?g=${g}&holiday=hanukkah`),
+      '/he/mischakei-chanuka-lyeladim',
+      '/he/mischakei-chanuka-lakita',
+    ]);
   });
 
   it('Given July 2027, When the en Hanukkah page renders, Then it shows the next start date and links to the regular game', () => {
@@ -24,7 +28,7 @@ describe('HolidayLanding', () => {
     expect(screen.getByTestId('holiday-landing-status').textContent).toContain('December 24, 2027');
     expect(screen.getByTestId('holiday-landing-cta').getAttribute('href')).toBe('/en/multiplayer');
     const arcade = screen.getByTestId('holiday-landing-arcade');
-    expect(arcade.querySelectorAll('a')).toHaveLength(0);
+    expect(arcade.querySelectorAll('a[href*="holiday-arcade"]')).toHaveLength(0);
     expect(within(arcade).getByText('The arcade opens with the holiday.')).toBeTruthy();
     expect(container.innerHTML).not.toContain('holiday-arcade');
   });

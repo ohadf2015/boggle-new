@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ARCADE_GAMES, gamesFor, type ArcadeGameId } from '@/lib/holidays/arcade/games';
 import type { HolidayKey } from '@/lib/holidays/calendar';
 import type { LandingFaq } from '@/lib/holidays/landing';
+import { arcadeLandingPath, arcadeLandingsLinkedFrom } from '@/lib/holidays/arcadeLanding';
 import type { LandingCopy } from '@/lib/holidays/landingCopy';
 import styles from './landing.module.css';
 
@@ -71,6 +72,15 @@ export function ArcadeSection({ copy, holiday, locale, live }: ArcadeProps) {
           ),
         )}
       </div>
+      <ul data-testid="holiday-landing-arcade-links" className="mt-4 flex flex-wrap gap-2 empty:hidden">
+        {arcadeLandingsLinkedFrom(holiday, locale).map((p) => (
+          <li key={p.slug}>
+            <Link href={arcadeLandingPath(p)} className="inline-block rounded-neo-pill border-2 border-neo-cream px-3 py-1 text-sm font-bold text-neo-cream underline-offset-4 hover:underline">
+              {p.linkLabel}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
