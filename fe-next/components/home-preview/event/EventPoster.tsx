@@ -199,7 +199,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
         </p>
 
         {theme ? (
-          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(54%,240px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
+          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(68%,300px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
             <div aria-hidden="true" className="relative h-full">
               {/* eslint-disable-next-line @next/next/no-img-element -- one keyed sprite; it is the hero image and is fetched first */}
               <img
