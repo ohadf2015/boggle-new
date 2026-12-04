@@ -111,7 +111,7 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
     },
     {
       q: 'Kan man spela mot datorn?',
-      a: 'Ja. Välj Spela ensam så möter du datorstyrda motståndare på nivå lätt, medel eller svår. Vill du spela mot riktiga människor skapar du ett rum och skickar länken.',
+      a: 'Ja. Skapa ett rum, bjud inte in någon och tryck på Starta mot bottar, så spelar du mot två eller tre datorspelare. Spela ensam är i stället en solorunda utan motståndare.',
     },
     {
       q: 'Är LexiClash samma sak som Alfapet?',
@@ -213,6 +213,23 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
           </Prose>
         </Section>
       </div>
+
+      <Section title="Spela mot datorn eller ensam">
+        <Prose>
+          <p>
+            Har du ingen att spela med just nu? Öppna flerspelarsidan, tryck på Skapa rum och sedan på
+            Starta striden. Så länge du är ensam i rummet heter startknappen Starta mot bottar. Då får du
+            två eller tre datorspelare att tävla mot på samma bokstavsrutnät.
+          </p>
+          <p>
+            Spela ensam är något annat: en snabb runda för dig själv, utan motståndare. Den passar när du
+            bara vill öva på att hitta ord.
+          </p>
+          <p>
+            <Link href={`/${locale}/multiplayer`}>Spela mot datorn →</Link>
+          </p>
+        </Prose>
+      </Section>
 
       <Section title="Varför spela LexiClash Multiplayer?">
         <CheckList
