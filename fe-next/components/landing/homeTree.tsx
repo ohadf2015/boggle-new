@@ -16,6 +16,7 @@
 import { useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { hasCompletedOnboarding, hasSupabaseSession } from '@/utils/onboardingStorage';
 import { HOME_TREE_SCRIPT, isNativeShell } from '@/utils/returningVisitor';
+import { TEACHER_BAR_HINT_SCRIPT } from '@/components/home-preview/teacherBarHint';
 
 export type HomeTreeName = 'fresh' | 'returning';
 export type HomeTree = HomeTreeName | 'ssr';
@@ -94,6 +95,10 @@ export function HomeTreeBoot() {
       <style>{TREE_CSS}</style>
       {hydrating && (
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: HOME_TREE_SCRIPT }} />
+      )}
+      {/* Holds the poster's room for a teacher's class bar before auth answers (teacherBarHint). */}
+      {hydrating && (
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: TEACHER_BAR_HINT_SCRIPT }} />
       )}
     </>
   );

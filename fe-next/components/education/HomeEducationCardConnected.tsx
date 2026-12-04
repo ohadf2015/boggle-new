@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { useAuth } from '@/contexts/AuthContext';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
@@ -9,6 +9,7 @@ import { useTeacherAccess } from '@/lib/education/useTeacherAccess';
 import { useStudentClassroom } from '@/hooks/useStudentClassroom';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { HomeEducationCard } from './HomeEducationCard';
+import { noTeacherBar } from '@/components/home-preview/teacherBarHint';
 
 // Teacher-only; a static import would pull the Supabase client into the landing bundle.
 const TeacherClassEntryCard = dynamic(() => import('./TeacherClassEntryCard').then((m) => m.TeacherClassEntryCard), {
@@ -43,8 +44,14 @@ const noopSubscribe = () => () => {};
 export type HomeEducationSlot = 'top' | 'bottom';
 
 export function HomeEducationCardConnected({ slot }: { slot?: HomeEducationSlot } = {}) {
-  const { isAuthenticated, isTeacher, isAdmin } = useAuth();
+  const { isAuthenticated, isTeacher, isAdmin, loading, profile } = useAuth();
   const isGuest = useIsGuest(isAuthenticated);
+  // Auth has answered (signed out, or signed in with a profile) and this account gets no class bar:
+  // drop the bar-sized room the poster held for it (teacherBarHint).
+  const noBar = slot === 'top' && !loading && (!isAuthenticated || !!profile) && !isTeacher && !isAdmin;
+  useEffect(() => {
+    if (noBar) noTeacherBar();
+  }, [noBar]);
   // false on the server and during hydration (no storage there), so the server
   // HTML and the first client render agree; the real value lands right after.
   const noStoredSession = useSyncExternalStore(noopSubscribe, () => !hasSupabaseSession(), () => false);

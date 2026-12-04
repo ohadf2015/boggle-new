@@ -1596,9 +1596,10 @@ body.crazygames-embed [aria-hidden="true"].h-header {
     min-height: 100dvh;
   }
 
-  /* Fix negative positioning issues */
+  /* Fix negative positioning issues. Not the header: it is fixed with a spacer that
+     reserves its room, and this sheet loads late, so un-fixing it here pushed every
+     page down by the header's height seconds after load (touch tablets in landscape). */
   main,
-  header,
   footer {
     position: relative;
   }

@@ -7,7 +7,7 @@ import { Check, ChevronsRight, Play, Users } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { dailyHubFromHome, holdWipe, leaveForWorld } from '@/components/daily/world/arrival';
-import { getPuzzleNumber, getSecondsUntilNextDaily } from '@/utils/dailyChallenge/dateUtils';
+import { getSecondsUntilNextDaily } from '@/utils/dailyChallenge/dateUtils';
 import { formatTimeHHMMSS } from '@/shared/utils/timeFormatting';
 import { quickPlayHref } from '@/lib/quickPlay/startMode';
 import { quickRoundsPlayed } from '@/lib/quickPlay/guestProgress';
@@ -46,8 +46,16 @@ export interface EventPosterProps {
   notice?: ReactNode;
   /** A teacher's class bar: its own row on top on a phone, between the tag and the chip on desktop. Renders nothing for anyone else. */
   top?: ReactNode;
+  /**
+   * Play the entrance (tag slab, mascot drop, slide rise). Only when the poster was not
+   * already on screen: after a server paint, replaying it made the mascot vanish and fly
+   * back in once the page woke up. The idle loops (sway, float, twinkles) follow `animate`.
+   */
+  enter?: boolean;
 }
 
+/** The teacher class bar's place in the top row: its own row first on a phone, mid-row on desktop. */
+const TOP_SLOT = 'order-first w-full lg:order-none lg:w-auto lg:min-w-[320px] lg:max-w-[440px] lg:flex-1';
 const PILL = 'flex h-[52px] min-w-0 items-center gap-2 rounded-2xl border-[3px] border-black bg-black pe-3 ps-1.5 font-neo-display text-base font-bold leading-tight text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40 xl:h-14 xl:text-lg';
 const TWINKLES = [
   { x: '-14%', y: '8%', s: 22, d: 0 },
@@ -76,7 +84,8 @@ const HOLIDAY_MASCOTS = [
   { key: 'christmas', src: '/holidays/m-christmas.webp', width: 512, height: 443 },
 ] as const;
 
-export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, notice, top }: EventPosterProps) {
+export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, notice, top, enter = animate }: EventPosterProps) {
+  const entering = animate && enter;
   const router = useRouter();
   const haptics = useHaptics();
   const { playSound } = useSoundEffects();
@@ -137,7 +146,6 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
   const reveal = pull.shown;
   const streakKnown = !streakLoading;
   const streakLabel = streak > 0 ? (atRisk ? t('dailyStreak.flame.atRisk', { n: streak }) : t('homePlay.event.streakDays', { n: streak })) : t('homePlay.event.streakStart');
-  const number = day ? getPuzzleNumber(day) : null;
 
   return (
     <section
@@ -150,50 +158,38 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
       <span aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${styles.dots}`} />
 
       <div className="relative z-20 flex flex-wrap items-start justify-between gap-x-3 gap-y-2.5 lg:flex-nowrap">
-        <div className="flex min-w-0 flex-col items-start gap-1.5">
+        {/* flex-1 from a zero basis on a phone: a wider tag or chip shrinks the column instead of wrapping the chip onto its own row. */}
+        <div className="flex min-w-0 flex-col items-start gap-1.5 max-lg:flex-1">
           <p
             id="hp-event-label"
             data-testid="hp-event-tag"
-            className={`flex min-h-9 min-w-0 -rotate-2 items-center gap-2.5 rounded-xl bg-black px-3 py-1.5 font-neo-display text-[17px] font-bold uppercase leading-none tracking-wide text-neo-cream lg:text-2xl ${day ? '' : 'invisible'} ${animate ? `${styles.slab} ${styles.sway}` : ''}`}
+            className={`flex min-h-9 min-w-0 -rotate-2 items-center gap-2.5 rounded-xl bg-black px-3 py-1.5 font-neo-display text-[17px] font-bold uppercase leading-none tracking-wide text-neo-cream lg:text-2xl ${day ? '' : 'invisible'} ${animate ? (entering ? `${styles.slab} ${styles.sway}` : styles.sway) : ''}`}
           >
             <span suppressHydrationWarning className="min-w-0 truncate whitespace-nowrap">
               {weekday} <span className="opacity-60 max-[379px]:hidden">· {dateLabel}</span>
             </span>
             {streakKnown ? <EventStreak days={streak} atRisk={atRisk} animate={animate} label={streakLabel} /> : null}
           </p>
-                    {notice}
+          {notice}
         </div>
         {/* First on a phone (its own full row above the tag and chip), in the middle of the row on desktop. */}
-        {top ? <div data-testid="hp-event-top" className="order-first w-full empty:hidden lg:order-none lg:w-auto lg:min-w-[320px] lg:max-w-[440px] lg:flex-1">{top}</div> : null}
+        {/* A bar-sized black placeholder while a teacher's device waits for auth (teacherBarHint); the bar takes it over in the same paint. */}
+        {top ? <span aria-hidden="true" data-testid="hp-event-top-hold" className={`${TOP_SLOT} hidden h-[54px] rounded-neo-xl bg-black [html.home-teacher-bar_&]:block`} /> : null}
+        {top ? <div data-testid="hp-event-top" className={`${TOP_SLOT} empty:hidden`}>{top}</div> : null}
         {chip}
       </div>
 
       {/* The holiday arcade ticket gets its own row. The page class lands before first paint, so the row is
           held from the start and the ticket fills it once the holiday look is read: no jump. */}
       <div data-testid="hp-event-ticket-slot" className="relative z-20 mt-2.5 hidden h-[52px] [html.holiday-live_&]:block [html.holiday-preview_&]:block">
-        {holiday ? <HolidayTicket look={holiday} lang={lang} t={t} animate={animate} /> : null}
+        {holiday ? <HolidayTicket look={holiday} lang={lang} t={t} animate={entering} /> : null}
       </div>
 
-      {/* On a phone this box is a size container: the number and the mascot scale with the room left, so the slide always fits, class bar or not. */}
+      {/* On a phone this box is a size container: the mascot scales with the room left, so the slide always fits, class bar or not. */}
       <div data-testid="hp-event-stage" className="relative min-h-[120px] flex-1 max-lg:[container-type:size] lg:static lg:flex lg:items-center lg:me-[360px]">
-        <p
-          data-testid="hp-event-number"
-          aria-hidden="true"
-          dir="ltr"
-          className={`absolute inset-x-0 top-[3%] -rotate-[5deg] text-center font-neo-display text-[min(44cqw,44cqh)] font-bold leading-[0.8] tracking-tighter lg:static lg:text-start lg:text-[min(16cqw,36dvh)] xl:text-[min(18cqw,40dvh)] ${animate ? styles.slam : ''}`}
-        >
-          {number === null ? '' : (
-            <span className="inline-block">
-              <span className="align-top text-[0.42em] opacity-80">#</span>
-              {String(number).split('').map((digit, i) => (
-                <span key={i} className={animate ? styles.digit : 'inline-block'} style={animate ? { animationDelay: `${1.5 + i * 0.18}s` } : undefined}>{digit}</span>
-              ))}
-            </span>
-          )}
-        </p>
 
         {theme ? (
-          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(68%,300px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${animate ? styles.drop : ''}`}>
+          <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(68%,300px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${entering ? styles.drop : ''}`}>
             <div aria-hidden="true" className="relative h-full">
               {/* eslint-disable-next-line @next/next/no-img-element -- one keyed sprite; it is the hero image and is fetched first */}
               <img
@@ -249,7 +245,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
               ref={pull.track}
               data-testid="hp-event-track"
               data-state={cleared === null ? 'pending' : 'ready'}
-              className={`relative h-[78px] rounded-[26px] border-[3px] border-black bg-black lg:hidden ${animate ? styles.rise : ''}`}
+              className={`relative h-[78px] rounded-[26px] border-[3px] border-black bg-black lg:hidden ${entering ? styles.rise : ''}`}
             >
               {cleared !== null ? (
                 <>
@@ -284,7 +280,7 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
                 e.preventDefault();
                 pull.open(e.detail === 0 ? 'key' : 'tap');
               }}
-              className={`hidden h-[92px] w-full items-center gap-3 rounded-[26px] border-[3px] border-black bg-black pe-4 ps-[5px] text-start font-neo-display font-bold uppercase leading-tight tracking-wide text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream lg:flex ${animate ? styles.rise : ''}`}
+              className={`hidden h-[92px] w-full items-center gap-3 rounded-[26px] border-[3px] border-black bg-black pe-4 ps-[5px] text-start font-neo-display font-bold uppercase leading-tight tracking-wide text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream lg:flex ${entering ? styles.rise : ''}`}
             >
               <span className="relative flex h-[76px] w-[104px] shrink-0 items-center justify-center overflow-hidden rounded-[20px] border-[3px] border-black bg-neo-lime shadow-[inset_0_-6px_0_0_rgba(0,0,0,0.25)]">
                 {animate && pull.stage === 'idle' ? <span aria-hidden="true" className={styles.glint} /> : null}

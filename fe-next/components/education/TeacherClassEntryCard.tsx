@@ -1,5 +1,6 @@
 'use client';
 
+import { useLayoutEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, GraduationCap } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -11,6 +12,7 @@ import type { TrialStatus } from '@/lib/education/trial';
 import { trackLandingCtaClick } from '@/utils/growthTracking';
 import { TrialPill } from './HomeEducationCard';
 import motion from '@/components/home-preview/homeMotion.module.css';
+import { teacherBarShown } from '@/components/home-preview/teacherBarHint';
 
 interface TeacherClassEntryCardProps {
   trial: TrialStatus | null;
@@ -28,6 +30,10 @@ export function TeacherClassEntryCard({ trial, previewClass }: TeacherClassEntry
   const { classrooms } = useClassrooms();
   // Ordered newest-created first.
   const newest = previewClass ?? (classrooms[0] as { id: string; name: string; join_code: string } | undefined);
+  // Takes over the room the poster held for it in the same paint, and remembers it for the next visit.
+  useLayoutEffect(() => {
+    if (!previewClass) teacherBarShown();
+  }, [previewClass]);
 
   return (
     <div
