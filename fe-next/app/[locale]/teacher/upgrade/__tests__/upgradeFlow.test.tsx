@@ -1,6 +1,6 @@
 /**
  * Behaviour of the upgrade page's money paths: who sees "current plan", who is
- * offered the trial, what a 401 / 503 does, and how a sign-in resumes checkout.
+ * offered the trial, what a 401 / 409 / 503 does, and how a sign-in resumes checkout.
  */
 import React from 'react';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
@@ -122,6 +122,14 @@ describe('upgrade page — logged-out visitor', () => {
     const { container } = render(<>{toastError.mock.calls[0][0]}</>);
     expect(container.textContent).toContain('eg2Pro.upgrade.checkoutOffline');
     expect(container.querySelector('a')?.getAttribute('href')).toBe('/en/contact');
+  });
+
+  it('a 409 says the subscription already exists, not a retryable "checkout error"', async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 409, json: async () => ({ error: 'already_subscribed' }) });
+    render(<PageClient />);
+    fireEvent.click(screen.getByTestId('pricing-paid-cta'));
+    fireEvent.click(screen.getByTestId('pre-checkout-confirm'));
+    await waitFor(() => expect(toastError).toHaveBeenCalledWith('teacher.subscription.alreadySubscribed'));
   });
 });
 
