@@ -5,7 +5,7 @@ type Cb = (m: Record<string, unknown>) => void;
 const handlers: { cls?: Cb; inp?: Cb; next?: Cb } = {};
 vi.mock('web-vitals/attribution', () => ({
   onINP: (cb: Cb) => { handlers.inp = cb; },
-  onCLS: (cb: Cb) => { handlers.cls = cb; },
+  onCLS: vi.fn((cb: Cb) => { handlers.cls = cb; }),
 }));
 vi.mock('next/web-vitals', () => ({ useReportWebVitals: (cb: Cb) => { handlers.next = cb; } }));
 vi.mock('../GoogleAnalytics', () => ({ trackEvent: vi.fn() }));
@@ -35,5 +35,14 @@ describe('WebVitalsReporter CLS', () => {
     expect(cls[0].metadata.clsAttribution).toEqual({
       target: 'div.mp-results>section', time: 4211, value: 0.21, loadState: 'complete',
     });
+  });
+
+  it('observes CLS once per page however often the reporter remounts', async () => {
+    vi.resetModules();
+    const { WebVitalsReporter: Fresh } = await import('../WebVitalsReporter');
+    const { onCLS } = await import('web-vitals/attribution');
+    render(<Fresh />).unmount();
+    render(<Fresh />);
+    expect(onCLS).toHaveBeenCalledTimes(1);
   });
 });

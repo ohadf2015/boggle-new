@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useReportWebVitals } from 'next/web-vitals';
 import { onCLS, onINP } from 'web-vitals/attribution';
 import { summarizeInpAttribution } from '@/lib/webVitals/inpAttribution';
@@ -158,13 +158,19 @@ function sendToSupabase(
   });
 }
 
+// Page-wide, not per mount: each remount registered new observers and the same CLS/INP
+// landed 2-6 times in the table.
+const reported = { current: new Set<string>() };
+let observing = false;
+
 export function WebVitalsReporter() {
-  const reported = useRef<Set<string>>(new Set());
 
   // INP and CLS with attribution. `useReportWebVitals` cannot supply this — Next
   // bundles web-vitals without the attribution build — so both are reported from
   // here instead, and skipped in the callback below.
   useEffect(() => {
+    if (observing) return;
+    observing = true;
     try {
       onINP((metric) => {
         const key = `INP-${metric.id}`;
