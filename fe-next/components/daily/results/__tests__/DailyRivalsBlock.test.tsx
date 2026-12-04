@@ -20,8 +20,8 @@ const p = (name: string, rank: number, gap: number) => ({
 function serve(rivals: DailyRivals | null, total = 8) {
   getWithAuth.mockResolvedValue({ ok: true, json: async () => ({ data: [], total, ...(rivals ? { rivals } : {}) }) });
 }
-const mount = () => render(
-  <LanguageProvider initialLanguage="en"><DailyRivalsBlock justFinished="word-hunt" /></LanguageProvider>,
+const mount = (justFinished: 'word-hunt' | 'word-tower' = 'word-hunt') => render(
+  <LanguageProvider initialLanguage="en"><DailyRivalsBlock justFinished={justFinished} /></LanguageProvider>,
 );
 
 describe('DailyRivalsBlock', () => {
@@ -35,52 +35,72 @@ describe('DailyRivalsBlock', () => {
     expect(getWithAuth.mock.calls[0][0]).toBe('/api/daily/leaderboard?date=2026-12-03&lang=all&limit=1&rivals=1&fp=fp-1');
   });
 
-  it('who passed you, by how much, and your closest rival with the gap', async () => {
-    serve({ you: { rank: 3, total: 500 }, closest: { ...p('Yoni', 2, 150), above: true, tied: false }, passedBy: [p('Dana', 1, 400)] });
+  it('a ladder: the rival above with their total, you below with yours, and the gap to pass between', async () => {
+    serve({ you: { rank: 3, total: 500 }, closest: { ...p('Yoni', 2, 150), total: 650, above: true, tied: false }, passedBy: [] });
+    mount();
+    expect(await screen.findByTestId('daily-rivals-rival')).toHaveTextContent(/2.*Yoni.*650/);
+    expect(screen.getByTestId('daily-rivals-you')).toHaveTextContent(/3.*You.*500/);
+    expect(screen.getByTestId('daily-rivals-gap')).toHaveTextContent('150 to pass');
+    expect(screen.getAllByTestId('avatar')).toHaveLength(2);
+  });
+
+  it('who passed you heads the card', async () => {
+    serve({ you: { rank: 3, total: 500 }, closest: { ...p('Yoni', 2, 150), above: true, tied: false }, passedBy: [p('Dana', 1, 400), p('Avi', 2, 100)] });
     mount();
     const block = await screen.findByTestId('daily-rivals');
     expect(block).toHaveTextContent('Dana passed you');
-    expect(block).toHaveTextContent('+400');
-    expect(block).toHaveTextContent('150 behind Yoni');
+    expect(block).toHaveTextContent(/1 more/);
   });
 
-  it('when the closest rival is the one who passed you, they show once', async () => {
-    serve({ you: { rank: 2, total: 500 }, closest: { ...p('Dana', 1, 400), above: true, tied: false }, passedBy: [p('Dana', 1, 400)] });
+  it('a guest who never picked a name reads as a guest, not "Guest Player"', async () => {
+    serve({ you: { rank: 2, total: 500 }, closest: { ...p('Guest Player', 1, 992), above: true, tied: false }, passedBy: [] });
     mount();
-    const block = await screen.findByTestId('daily-rivals');
-    expect(block.textContent?.match(/Dana/g)?.length).toBe(2); // headline + beat action
-    expect(screen.getAllByTestId('avatar')).toHaveLength(1);
+    const row = await screen.findByTestId('daily-rivals-rival');
+    expect(row).not.toHaveTextContent('Guest Player');
+    expect(row).toHaveTextContent('Guest');
   });
 
-  it('the action to beat them is a secondary link to the same next mode the next-step card offers, never a second primary', async () => {
+  it('the button names the next unplayed game and links to it, never a second primary', async () => {
     serve({ you: { rank: 2, total: 500 }, closest: { ...p('Yoni', 1, 150), above: true, tied: false }, passedBy: [] });
     mount();
     const link = await screen.findByTestId('daily-rivals-beat');
     expect(link).toHaveAttribute('href', '/en/connections/daily');
-    expect(link).toHaveTextContent('Beat Yoni');
+    expect(link).toHaveTextContent(/^Pass them in /);
     expect(document.querySelector('[data-results-primary]')).toBeNull();
   });
 
-  it('with every mode played, the next shot is tomorrow (no link)', async () => {
+  it('with every mode played, Word Tower is still open: climb the metres it takes to pass', async () => {
     Object.assign(played.today, { wordWheel: true, wordTower: true, connections: true });
     serve({ you: { rank: 2, total: 500 }, closest: { ...p('Yoni', 1, 150), above: true, tied: false }, passedBy: [] });
     mount();
-    await screen.findByTestId('daily-rivals');
-    expect(screen.queryByTestId('daily-rivals-beat')).toBeNull();
-    expect(screen.getByTestId('daily-rivals')).toHaveTextContent(/tomorrow/i);
+    const link = await screen.findByTestId('daily-rivals-beat');
+    expect(link).toHaveAttribute('href', '/en/word-tower/daily');
+    expect(link).toHaveTextContent('Build 31 m higher in Word Tower');
     Object.assign(played.today, { wordTower: false, connections: false });
   });
 
-  it('first place: you lead, and by how much', async () => {
-    serve({ you: { rank: 1, total: 900 }, closest: { ...p('Yoni', 2, 200), above: false, tied: false }, passedBy: [] });
+  it('on the tower\'s own results, the metres are a hint, not a link back to the same page', async () => {
+    Object.assign(played.today, { wordWheel: true, wordTower: true, connections: true });
+    serve({ you: { rank: 2, total: 500 }, closest: { ...p('Yoni', 1, 150), above: true, tied: false }, passedBy: [] });
+    mount('word-tower');
+    expect(await screen.findByTestId('daily-rivals-hint')).toHaveTextContent('Build 31 m higher to pass them');
+    expect(screen.queryByTestId('daily-rivals-beat')).toBeNull();
+    Object.assign(played.today, { wordTower: false, connections: false });
+  });
+
+  it('first place: you on top, by how much you lead, nothing to chase', async () => {
+    serve({ you: { rank: 1, total: 900 }, closest: { ...p('Yoni', 2, 200), total: 700, above: false, tied: false }, passedBy: [] });
     mount();
-    expect(await screen.findByTestId('daily-rivals')).toHaveTextContent('You lead Yoni by 200');
+    expect(await screen.findByTestId('daily-rivals-gap')).toHaveTextContent('+200 lead');
+    const rows = screen.getAllByTestId(/daily-rivals-(you|rival)/);
+    expect(rows[0]).toHaveAttribute('data-testid', 'daily-rivals-you');
+    expect(screen.queryByTestId('daily-rivals-beat')).toBeNull();
   });
 
   it('a tie says tied', async () => {
     serve({ you: { rank: 2, total: 500 }, closest: { ...p('Yoni', 1, 0), above: true, tied: true }, passedBy: [] });
     mount();
-    expect(await screen.findByTestId('daily-rivals')).toHaveTextContent('Tied with Yoni');
+    expect(await screen.findByTestId('daily-rivals-gap')).toHaveTextContent('Tied');
   });
 
   it('alone on the board: says so, invents nobody', async () => {
@@ -108,7 +128,7 @@ describe('DailyRivalsBlock', () => {
     await waitFor(() => expect(getWithAuth).toHaveBeenCalled());
     await act(async () => answer({ ok: true, json: async () => ({ data: [], total: 3, rivals: { you: { rank: 2, total: 5 }, closest: { ...p('Yoni', 1, 9), above: true, tied: false }, passedBy: [] } }) }));
     expect(await screen.findByTestId('daily-rivals', {}, { timeout: 5000 })).toHaveClass('min-h-[118px]');
-    expect(screen.getByTestId('daily-rivals')).toHaveTextContent('#2 of 3 · all games');
+    expect(screen.getByTestId('daily-rivals')).toHaveTextContent('#2 of 3');
   });
 
   it('a failed lookup renders nothing', async () => {
