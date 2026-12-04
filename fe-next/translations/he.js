@@ -322,6 +322,33 @@ const he = {
       "tieBest": "השוויתם את השיא!",
       "soClose": "כל כך קרוב! חסרו רק {gap} לשיא שלך",
       "bestScore": "השיא שלך: {score}",
+      "board": {
+        "title": "טבלת המובילים של {holiday}",
+        "holiday": {
+          "hanukkah": "חנוכה",
+          "christmas": "כריסמס"
+        },
+        "open": "טבלת מובילים",
+        "gameLabel": "משחק",
+        "scopeLabel": "הצגה",
+        "season": "כל החג",
+        "today": "היום",
+        "friends": "חברים",
+        "guest": "שחקן אורח",
+        "yourBest": "השיא שלך: {score}",
+        "notRanked": "שחקו סיבוב כדי להיכנס לטבלה",
+        "toPass": "עוד {points} כדי לעקוף את {name}",
+        "toMoveUp": "עוד {points} כדי לעלות מקום",
+        "onTop": "מקום ראשון. שמרו עליו!",
+        "joinBoard": "התחברו כדי שהתוצאות שלכם ייכנסו לטבלה",
+        "signIn": "התחברות",
+        "empty": "עוד אין תוצאות. היו הראשונים!",
+        "emptyFriends": "אף אחד מהחברים שלך עוד לא שיחק במשחק הזה",
+        "error": "לא הצלחנו לטעון את הטבלה",
+        "retry": "נסו שוב",
+        "play": "שחקו: {game}",
+        "rankLine": "מקום {rank} בחג"
+      },
       "party": {
         "tie": "תיקו!",
         "scanToJoin": "סרקו כדי להצטרף",

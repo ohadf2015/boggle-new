@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, Users } from 'lucide-react';
+import { ArrowLeft, Trophy, Users } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useArcadeGate } from './useArcadeGate';
@@ -22,6 +22,7 @@ import styles from './arcade.module.css';
 
 const PartyTv = dynamic(() => import('./party/PartyTv'), { ssr: false });
 const PartyPhone = dynamic(() => import('./party/PartyPhone'), { ssr: false });
+const ArcadeBoardSheet = dynamic(() => import('./board/ArcadeBoardSheet'), { ssr: false });
 
 const LOOK = {
   hanukkah: { hero: '/holidays/hero-hanukkah.webp', stripe: 'bg-neo-holiday-blue', bulbs: ['bg-neo-holiday-blue', 'bg-neo-holiday-snow', 'bg-neo-cyan'], chip: 'bg-neo-holiday-blue text-neo-white' },
@@ -38,6 +39,7 @@ export default function ArcadeHub() {
   const selected: ArcadeGameId | null = holiday && isArcadeGame(raw) && ARCADE_GAMES[raw].holiday === holiday ? raw : null;
   const rawParty = params.get('party');
   const party = rawParty && /^[A-Za-z0-9]{4}$/.test(rawParty) ? rawParty.toUpperCase() : null;
+  const [board, setBoard] = useState<ArcadeGameId | null>(null);
 
   useEffect(() => {
     if (resolved && !holiday && !party) router.replace(`/${language}`);
@@ -61,7 +63,7 @@ export default function ArcadeHub() {
   }
 
   if (selected && params.get('mode') === 'tv' && isPartyGame(selected)) return <PartyTv game={selected} holiday={holiday} onExit={() => go(null)} />;
-  if (selected) return <ArcadeGameHost key={selected} holiday={holiday} game={selected} onExit={() => go(null)} />;
+  if (selected) return <ArcadeGameHost key={selected} holiday={holiday} game={selected} onExit={() => go(null)} onPick={go} />;
 
   const games = gamesFor(holiday);
   const today = localDateIn(new Date());
@@ -107,10 +109,21 @@ export default function ArcadeHub() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="flex items-center gap-2 font-neo-display text-2xl font-black text-neo-cream">
-          <Users className="size-6" aria-hidden="true" />
-          {t('holiday.arcade.family.section')}
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 font-neo-display text-2xl font-black text-neo-cream">
+            <Users className="size-6" aria-hidden="true" />
+            {t('holiday.arcade.family.section')}
+          </h2>
+          <button
+            type="button"
+            data-testid="arcade-hub-board"
+            onClick={() => setBoard(games[0])}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-[3px] border-black bg-neo-lime px-3 font-neo-display text-sm font-black text-neo-navy shadow-hard-sm active:translate-x-px active:translate-y-px active:shadow-hard-pressed"
+          >
+            <Trophy className="size-4" aria-hidden="true" />
+            {t('holiday.arcade.board.open')}
+          </button>
+        </div>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
           {games.map((g, i) => (
             <li key={g} className={cn(i === 0 && 'col-span-2 sm:col-span-1')}>
@@ -123,6 +136,20 @@ export default function ArcadeHub() {
       <PartyCodeJoin label={t('holiday.arcade.party.haveCode')} cta={t('holiday.arcade.party.join')} onJoin={(code) => router.push(`${pathname}?party=${code}`)} />
 
       <ArcadeMoreFun holiday={holiday} lang={language} t={t} />
+      {board && (
+        <ArcadeBoardSheet
+          open
+          onClose={() => setBoard(null)}
+          holiday={holiday}
+          game={board}
+          onGame={setBoard}
+          surface="hub"
+          onPlay={(g) => {
+            setBoard(null);
+            go(g);
+          }}
+        />
+      )}
     </section>
   );
 }

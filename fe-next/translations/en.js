@@ -322,6 +322,33 @@ const en = {
       "tieBest": "Tied your best!",
       "soClose": "So close! Just {gap} short of your best",
       "bestScore": "Your best: {score}",
+      "board": {
+        "title": "{holiday} leaderboard",
+        "holiday": {
+          "hanukkah": "Hanukkah",
+          "christmas": "Christmas"
+        },
+        "open": "Leaderboard",
+        "gameLabel": "Game",
+        "scopeLabel": "Show",
+        "season": "Season",
+        "today": "Today",
+        "friends": "Friends",
+        "guest": "Guest player",
+        "yourBest": "Your best: {score}",
+        "notRanked": "Play a round to get on the board",
+        "toPass": "{points} more to pass {name}",
+        "toMoveUp": "{points} more to move up a place",
+        "onTop": "You're on top. Hold on to it!",
+        "joinBoard": "Sign in to get your scores on the board",
+        "signIn": "Sign in",
+        "empty": "No scores yet. Be the first!",
+        "emptyFriends": "None of your friends have played this one yet",
+        "error": "Couldn't load the leaderboard",
+        "retry": "Try again",
+        "play": "Play {game}",
+        "rankLine": "#{rank} this season"
+      },
       "party": {
         "tie": "It's a tie!",
         "scanToJoin": "Scan to join",

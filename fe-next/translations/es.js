@@ -322,6 +322,33 @@ const es = {
       "tieBest": "¡Igualaste tu récord!",
       "soClose": "¡Por poco! Te faltaron {gap} para tu récord",
       "bestScore": "Tu récord: {score}",
+      "board": {
+        "title": "Clasificación de {holiday}",
+        "holiday": {
+          "hanukkah": "Janucá",
+          "christmas": "Navidad"
+        },
+        "open": "Clasificación",
+        "gameLabel": "Juego",
+        "scopeLabel": "Mostrar",
+        "season": "Temporada",
+        "today": "Hoy",
+        "friends": "Amigos",
+        "guest": "Jugador invitado",
+        "yourBest": "Tu récord: {score}",
+        "notRanked": "Juega una ronda para entrar en la tabla",
+        "toPass": "{points} más para pasar a {name}",
+        "toMoveUp": "{points} más para subir un puesto",
+        "onTop": "¡Vas primero! Aguanta ahí",
+        "joinBoard": "Inicia sesión para que tus puntos entren en la tabla",
+        "signIn": "Iniciar sesión",
+        "empty": "Aún no hay puntuaciones. ¡Sé el primero!",
+        "emptyFriends": "Ninguno de tus amigos ha jugado a este todavía",
+        "error": "No se pudo cargar la clasificación",
+        "retry": "Reintentar",
+        "play": "Jugar a {game}",
+        "rankLine": "#{rank} esta temporada"
+      },
       "party": {
         "tie": "¡Empate!",
         "scanToJoin": "Escanea para unirte",
