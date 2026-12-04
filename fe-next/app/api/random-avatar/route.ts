@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getRandomAvatar } from '@/backend/modules/avatarConfig';
+import { getRandomAvatar } from '@/utils/avatarConfig';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
