@@ -51,6 +51,20 @@ describe('seo freeze', () => {
     expect(v).toHaveLength(1);
   });
 
+  it('ignores a comment removed below a snippet constant', () => {
+    const base = "const SV_DESCRIPTION =\n  'x';\n\n/** Why the answer below exists. */\nexport const ANSWER = 'y';\n";
+    const head = "const SV_DESCRIPTION =\n  'x';\n";
+    const diffText = [`diff --git a/${ES_PAGE} b/${ES_PAGE}`, `--- a/${ES_PAGE}`, `+++ b/${ES_PAGE}`, '@@ -3,2 +2,0 @@', '-', '-/** Why the answer below exists. */'].join('\n');
+    const changes = snippetChanges(diffText, (side: string) => (side === 'base' ? base : head));
+    expect(changes).toEqual([]);
+  });
+
+  it('treats a one-line card or link tile title as page body', () => {
+    const data = ES_PAGE.replace('page.tsx', 'data.ts');
+    expect(snippetChanges(diff(data, "-  { title: 'A', body: 'old' },", "+  { title: 'A', body: 'new' },"))).toEqual([]);
+    expect(snippetChanges(diff(data, "+  { href: '/x', title: 'B', tone: 'cyan' },"))).toEqual([]);
+  });
+
   it('allows body copy changes on a frozen page', () => {
     const v = findFreezeViolations({
       freeze,

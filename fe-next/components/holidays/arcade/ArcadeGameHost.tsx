@@ -16,6 +16,8 @@ import { useArcadeRound, type RoundEnd } from './useArcadeRound';
 import type { FamilyGameProps } from './family/FamilyGame';
 import { GAME_LOADERS } from './gameLoaders';
 
+const ArcadeBoardSheet = dynamic(() => import('./board/ArcadeBoardSheet'), { ssr: false });
+
 const loading = () => <div className="h-96 animate-pulse rounded-2xl bg-neo-navy-light/60" />;
 
 const GAMES: Record<ArcadeGameId, ComponentType<FamilyGameProps>> = {
@@ -31,9 +33,11 @@ interface Props {
   holiday: HolidayKey;
   game: ArcadeGameId;
   onExit: () => void;
+  /** Switches the arcade to another game, from the leaderboard's Play button. */
+  onPick?: (game: ArcadeGameId) => void;
 }
 
-export default function ArcadeGameHost({ holiday, game, onExit }: Props) {
+export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props) {
   const { t } = useLanguage();
   const { state, start, finish } = useArcadeRound(game);
   const [score, setScore] = useState(0);
@@ -66,6 +70,7 @@ export default function ArcadeGameHost({ holiday, game, onExit }: Props) {
     },
     [game, arms, roster],
   );
+  const [board, setBoard] = useState<ArcadeGameId | null>(null);
 
   const end = useCallback(
     (e: RoundEnd) => {
@@ -118,6 +123,7 @@ export default function ArcadeGameHost({ holiday, game, onExit }: Props) {
             headline={t(`holiday.arcade.${game}.${state.end.won ? 'win' : 'over'}`)}
             onAgain={again}
             onHub={onExit}
+            onBoard={() => setBoard(game)}
           />
         ) : undefined
       }
@@ -133,6 +139,21 @@ export default function ArcadeGameHost({ holiday, game, onExit }: Props) {
         best={starsOn ? chase : null}
         onFirstMove={onFirstMove}
       />
+      {board && (
+        <ArcadeBoardSheet
+          open
+          onClose={() => setBoard(null)}
+          holiday={holiday}
+          game={board}
+          onGame={setBoard}
+          surface="results"
+          onPlay={(g) => {
+            setBoard(null);
+            if (g === game) again();
+            else onPick?.(g);
+          }}
+        />
+      )}
     </ArcadeShell>
   );
 }

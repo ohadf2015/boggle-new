@@ -27,6 +27,7 @@ const dynamic = [
   'party.missing',
   ...['catch', 'splat', 'dash'].map((g) => `party.howTo.${g}`),
   'party.full',
+  ...['season', 'today', 'friends', 'empty', 'emptyFriends', 'holiday.hanukkah', 'holiday.christmas'].map((k) => `board.${k}`),
 ];
 
 const get = (tree: unknown, key: string) => key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], tree);

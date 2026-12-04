@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildLocaleLlms } from '../llms.txt/content';
 import { dictionaryFloor } from '@/lib/seo/dictionaryStats';
+import { GAME_PRESETS } from '@/components/multiplayer/lobby/gamePresets';
 import { SCRABBLE_SV_ANSWER, SCRABBLE_SV_QUESTION, SV_DICT_FLOOR } from './content';
 
 /** Growth Radar rec 2718: Bing grounds "scrabble på svenska" (111 groundings) but cites other domains. */
@@ -27,7 +28,7 @@ describe('swedish-multiplayer-word-game GEO (scrabble på svenska)', () => {
     expect(a).toMatch(/Scrabble på svenska/i);
     expect(a).toContain(`över ${SV_DICT_FLOOR} svenska ord`);
     expect(a).toMatch(/50 spelare/);
-    expect(a).toMatch(/90 sekunder/);
+    expect(a).toContain(`${GAME_PRESETS.fast.timer * 60} sekunder`);
   });
 
   it('quotes the measured Swedish dictionary floor, never a hand-typed count', () => {
@@ -39,6 +40,11 @@ describe('swedish-multiplayer-word-game GEO (scrabble på svenska)', () => {
     const faqs = SRC.slice(SRC.indexOf('const faqs = ['), SRC.indexOf('];', SRC.indexOf('const faqs = [')));
     expect(faqs).toContain('q: SCRABBLE_SV_QUESTION');
     expect(faqs).toContain('a: SCRABBLE_SV_ANSWER');
+  });
+
+  it('sends "mot datorn" readers to a room with bots, not to the bot-free solo round', () => {
+    expect(SRC).toContain('Starta mot bottar');
+    expect(SRC).not.toMatch(/Spela ensam så möter du datorstyrda/);
   });
 
   it('maps the query to the page in the Swedish llms.txt', () => {

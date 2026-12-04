@@ -111,7 +111,7 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
     },
     {
       q: 'Kan man spela mot datorn?',
-      a: 'Ja. Välj Spela ensam så möter du datorstyrda motståndare på nivå lätt, medel eller svår. Vill du spela mot riktiga människor skapar du ett rum och skickar länken.',
+      a: 'Ja. Skapa ett rum, bjud inte in någon och tryck på Starta mot bottar, så spelar du mot två eller tre datorspelare. Spela ensam är i stället en solorunda utan motståndare.',
     },
     {
       q: 'Är LexiClash samma sak som Alfapet?',
@@ -155,7 +155,7 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
                 step: [
                   { '@type': 'HowToStep', name: 'Öppna LexiClash', text: 'Gå till lexiclash.live i valfri webbläsare på telefon, surfplatta eller dator. Ingen nedladdning krävs.' },
                   { '@type': 'HowToStep', name: 'Skapa ett rum', text: 'Välj "Skapa rum" och dela länken via WhatsApp, Discord eller direktmeddelande. Upp till 50 spelare kan ansluta.' },
-                  { '@type': 'HowToStep', name: 'Hitta ord i realtid', text: 'Alla spelare ser samma rutnät samtidigt. Klicka eller dra för att skapa ord — längre ord ger fler poäng. En runda tar 90 sekunder.' },
+                  { '@type': 'HowToStep', name: 'Hitta ord i realtid', text: 'Alla spelare ser samma rutnät samtidigt. Klicka eller dra för att skapa ord — längre ord ger fler poäng. En runda tar 60 sekunder.' },
                 ],
               },
             ],
@@ -174,7 +174,7 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
             Letar du efter Alfapet eller Scrabble på svenska online? LexiClash är ett eget ordspel i samma
             anda och ett alternativ till Wordfeud i realtid: skapa ett rum, skicka länken, så bildar upp till 50
             spelare ord på samma bokstavsrutnät samtidigt. Gratis i webbläsaren, utan konto och utan app, med
-            över {SV_DICT_FLOOR} svenska ord. En runda tar 90 sekunder.
+            över {SV_DICT_FLOOR} svenska ord. En runda tar 60 sekunder.
           </span>
         }
         actions={
@@ -214,6 +214,23 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
         </Section>
       </div>
 
+      <Section title="Spela mot datorn eller ensam">
+        <Prose>
+          <p>
+            Har du ingen att spela med just nu? Öppna flerspelarsidan, tryck på Skapa rum och sedan på
+            Starta striden. Så länge du är ensam i rummet heter startknappen Starta mot bottar. Då får du
+            två eller tre datorspelare att tävla mot på samma bokstavsrutnät.
+          </p>
+          <p>
+            Spela ensam är något annat: en snabb runda för dig själv, utan motståndare. Den passar när du
+            bara vill öva på att hitta ord.
+          </p>
+          <p>
+            <Link href={`/${locale}/multiplayer`}>Spela mot datorn →</Link>
+          </p>
+        </Prose>
+      </Section>
+
       <Section title="Varför spela LexiClash Multiplayer?">
         <CheckList
           items={[
@@ -250,7 +267,7 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
           </p>
           <p>
             Spela multiplayer ordspel online med vänner, familj eller främlingar världen över. Kör en snabb runda på
-            90 sekunder eller sitt kvar en hel kväll – du bestämmer själv. Det intuitiva
+            60 sekunder eller sitt kvar en hel kväll – du bestämmer själv. Det intuitiva
             gränssnittet fungerar på både dator och mobil, så att du kan spela ordspel var som helst, när som helst.
           </p>
           <p>

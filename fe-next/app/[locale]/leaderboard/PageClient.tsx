@@ -5,9 +5,10 @@ import HolidayHideSpot from '@/components/holidays/hunt/HolidayHideSpot';
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import dynamic from 'next/dynamic';
-import { Trophy, ArrowLeft, PencilRuler, Crown } from 'lucide-react';
+import { Trophy, ArrowLeft, PencilRuler, Crown, Gift } from 'lucide-react';
 
 const CreatorLeaderboard = dynamic(() => import('@/components/ugc/CreatorLeaderboard'), { ssr: false });
+const HolidayBoardTab = dynamic(() => import('@/components/holidays/arcade/board/HolidayBoardTab'), { ssr: false });
 import { SkeletonCard } from '@/components/ui/EnhancedLoading';
 import { ErrorState, EnhancedEmptyState } from '@/components/ui/EnhancedEmptyState';
 import { useRouter } from 'next/navigation';
@@ -34,6 +35,7 @@ import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { getGlobalLeaderboardTier } from '@/lib/ranked/leaderboardTiers';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { toBoardEntries } from '@/lib/leaderboard/boardEntries';
+import { useArcadeGate } from '@/components/holidays/arcade/useArcadeGate';
 
 interface LeaderboardEntry {
   player_id: string;
@@ -53,10 +55,14 @@ export default function LeaderboardPageClient(): React.JSX.Element {
   const { t, language } = useLanguage();
   const { user, profile, loading: authLoading, isSupabaseEnabled } = useAuth();
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'players' | 'creators' | 'records'>('players');
+  const [activeTab, setActiveTab] = useState<'players' | 'creators' | 'records' | 'holiday'>('players');
+  // The holiday arcade boards get their own tab only while the player's holiday is on.
+  const { holiday: arcadeHoliday } = useArcadeGate();
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('tab') === 'records') setActiveTab('records');
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab === 'records' || tab === 'holiday') setActiveTab(tab);
   }, []);
+  const tab = activeTab === 'holiday' && !arcadeHoliday ? 'players' : activeTab;
   const { isOnCrazyGamesPlatform } = useCrazyGames();
   const [seasonScope, setSeasonScope] = useState<SeasonTabKey>(
     isOnCrazyGamesPlatform ? 'allTime' : 'season',
@@ -187,26 +193,34 @@ export default function LeaderboardPageClient(): React.JSX.Element {
           {/* The creators tab queries Supabase directly; with the static
               fallback there is only the players ranking. */}
           {isSupabaseEnabled && (
-            <div role="tablist" className="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto">
-              <button type="button" role="tab" aria-selected={activeTab === 'players'} onClick={() => setActiveTab('players')} className={tabClass(activeTab === 'players', 'bg-neo-yellow')}>
+            <div role="tablist" className={cn('grid w-full gap-1.5 sm:flex sm:w-auto', arcadeHoliday ? 'grid-cols-4' : 'grid-cols-3')}>
+              <button type="button" role="tab" aria-selected={tab === 'players'} onClick={() => setActiveTab('players')} className={tabClass(tab === 'players', 'bg-neo-yellow')}>
                 <Trophy className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                 {t('leaderboard.players')}
               </button>
-              <button type="button" role="tab" aria-selected={activeTab === 'creators'} onClick={() => setActiveTab('creators')} className={tabClass(activeTab === 'creators', 'bg-neo-pink')}>
+              <button type="button" role="tab" aria-selected={tab === 'creators'} onClick={() => setActiveTab('creators')} className={tabClass(tab === 'creators', 'bg-neo-pink')}>
                 <PencilRuler className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                 {t('ugc.creator.stats')}
               </button>
-              <button type="button" role="tab" aria-selected={activeTab === 'records'} onClick={() => setActiveTab('records')} className={tabClass(activeTab === 'records', 'bg-neo-cyan')}>
+              <button type="button" role="tab" aria-selected={tab === 'records'} onClick={() => setActiveTab('records')} className={tabClass(tab === 'records', 'bg-neo-cyan')}>
                 <Crown className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
                 {t('worldRecords.tab')}
               </button>
+              {arcadeHoliday && (
+                <button type="button" role="tab" data-testid="leaderboard-holiday-tab" aria-selected={tab === 'holiday'} onClick={() => setActiveTab('holiday')} className={tabClass(tab === 'holiday', 'bg-neo-lime')}>
+                  <Gift className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
+                  {t(`holiday.arcade.board.holiday.${arcadeHoliday}`)}
+                </button>
+              )}
             </div>
           )}
         </header>
 
-        {activeTab === 'creators' ? (
+        {tab === 'holiday' && arcadeHoliday ? (
+          <HolidayBoardTab holiday={arcadeHoliday} />
+        ) : tab === 'creators' ? (
           <CreatorLeaderboard />
-        ) : activeTab === 'records' ? (
+        ) : tab === 'records' ? (
           <HallOfFame viewerId={user?.id} />
         ) : (
         <>

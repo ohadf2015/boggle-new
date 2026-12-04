@@ -13,6 +13,11 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k, language: 'he' }) }));
 vi.mock('../ArcadeGameHost', () => ({ default: ({ game }: { game: string }) => <div data-testid="host">{game}</div> }));
+vi.mock('../board/ArcadeBoardSheet', () => ({
+  default: ({ game, onPlay }: { game: string; onPlay: (g: string) => void }) => (
+    <button type="button" data-testid="board-sheet" onClick={() => onPlay('spin')}>{game}</button>
+  ),
+}));
 const prefetch = vi.hoisted(() => vi.fn());
 vi.mock('../gameLoaders', () => ({ prefetchGame: prefetch }));
 
@@ -87,5 +92,17 @@ describe('ArcadeHub', () => {
   it('Given the event card tile, then it links to the arcade in the player language', () => {
     render(<ArcadeTile holiday="christmas" />);
     expect(screen.getByTestId('holiday-arcade-tile')).toHaveAttribute('href', '/he/holiday-arcade');
+  });
+});
+
+describe('ArcadeHub leaderboard', () => {
+  it('Given the hub, then the leaderboard button opens the first game\'s board and its play button opens a game', async () => {
+    holiday.mockReturnValue({ holiday: 'hanukkah', resolved: true });
+    render(<ArcadeHub />);
+    fireEvent.click(screen.getByTestId('arcade-hub-board'));
+    const sheet = await screen.findByTestId('board-sheet');
+    expect(sheet).toHaveTextContent('latke');
+    fireEvent.click(sheet);
+    expect(push).toHaveBeenCalledWith('/he/holiday-arcade?g=spin', { scroll: false });
   });
 });

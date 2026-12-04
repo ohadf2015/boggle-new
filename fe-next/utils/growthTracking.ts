@@ -217,6 +217,7 @@ export type GrowthEvent =
   | 'achievement_earned'
   | 'achievement_shared'
   | 'leaderboard_viewed'
+  | 'holiday_arcade_board_viewed'
   | 'profile_viewed'
   | 'feature_first_use'
   // Avatar "make it yours" nudge funnel (gentle, authed-only)

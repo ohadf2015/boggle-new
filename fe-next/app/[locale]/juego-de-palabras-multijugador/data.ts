@@ -133,7 +133,7 @@ export const FAQS = [
   },
   {
     q: '¿Qué juegos son parecidos a Scrabble online en español?',
-    a: 'Apalabrados y Words With Friends son por turnos (esperas horas). El Scrabble oficial es app + registro. Wordle es un puzzle diario en solitario. LexiClash es la partida multijugador en tiempo real: misma cuadrícula, 2–50 jugadores, rondas de 90 segundos, en el navegador.',
+    a: 'Apalabrados y Words With Friends son por turnos (esperas horas). El Scrabble oficial es app + registro. Wordle es un puzzle diario en solitario. LexiClash es la partida multijugador en tiempo real: misma cuadrícula, 2–50 jugadores, rondas de 60 segundos, en el navegador.',
   },
   {
     q: '¿Cuál es el objetivo de una partida multijugador?',
@@ -145,7 +145,7 @@ export const FAQS = [
   },
   {
     q: '¿Cuándo termina la partida?',
-    a: 'Cuando se acaba el tiempo de la ronda: 90 segundos por defecto en Clásico, aunque quien crea la sala puede cambiarlo. No hay bolsa de fichas que vaciar ni restar puntos del atril. El marcador se congela y puedes repetir o cambiar de modo.',
+    a: 'Cuando se acaba el tiempo de la ronda: 60 segundos por defecto en Clásico, aunque quien crea la sala puede cambiarlo. No hay bolsa de fichas que vaciar ni restar puntos del atril. El marcador se congela y puedes repetir o cambiar de modo.',
   },
   {
     q: '¿Puedo desafiar una palabra colocada por otro jugador?',
@@ -153,7 +153,7 @@ export const FAQS = [
   },
   {
     q: '¿Cómo se reparten las letras?',
-    a: 'No se reparten. En el Scrabble de tablero cada quien recibe 7 fichas al azar de una bolsa de 100. En LexiClash no hay bolsa ni atril: la sala comparte una cuadrícula y todos buscan a la vez. Si el tablero no te gusta, la ronda dura 90 segundos por defecto y la siguiente trae otra rejilla.',
+    a: 'No se reparten. En el Scrabble de tablero cada quien recibe 7 fichas al azar de una bolsa de 100. En LexiClash no hay bolsa ni atril: la sala comparte una cuadrícula y todos buscan a la vez. Si el tablero no te gusta, la ronda dura 60 segundos por defecto y la siguiente trae otra rejilla.',
   },
   {
     q: '¿Puedo ver las letras del rival?',
@@ -204,11 +204,11 @@ export const TIPS: { title: string; body: string }[] = [
   { title: 'Empieza por el centro', body: 'Las letras del medio tocan a más vecinas. Una R o una A central abre CASA, CARO y ARTE en la misma ronda.' },
   { title: 'Las de 3 letras pagan el combo', body: 'ASA, ORA, TES: 1 punto cada una, pero encadenadas en 5 segundos suben el multiplicador. No las desprecies.' },
   { title: 'Una letra extra cambia el tramo', body: 'CARTA vale 2; añade la S adyacente y CARTAS vale 3. Revisa siempre si la palabra sigue un paso más.' },
-  { title: 'No esperes turno', body: 'En Scrabble online clásico tu rival piensa 2 minutos. Aquí los 8 jugadores buscan a la vez y el reloj corre igual para todos: 90 segundos por defecto.' },
+  { title: 'No esperes turno', body: 'En Scrabble online clásico tu rival piensa 2 minutos. Aquí los 8 jugadores buscan a la vez y el reloj corre igual para todos: 60 segundos por defecto.' },
 ];
 
 export const SIMILAR_GAMES: { name: string; vs: string }[] = [
-  { name: 'Scrabble (app oficial)', vs: 'Por turnos, registro, tablero 15×15. LexiClash: misma sala, todos a la vez, rondas de 90 segundos.' },
+  { name: 'Scrabble (app oficial)', vs: 'Por turnos, registro, tablero 15×15. LexiClash: misma sala, todos a la vez, rondas de 60 segundos.' },
   { name: 'Apalabrados', vs: 'Asíncrono con amigos. LexiClash no te deja esperando el próximo movimiento.' },
   { name: 'Wordle en español', vs: 'Una palabra oculta al día y juegas solo. LexiClash también tiene reto diario, y además salas de 2 a 50 personas.' },
   { name: 'Boggle', vs: 'Misma idea de cuadrícula; LexiClash añade puntuación en vivo, 8 modos y 6 idiomas.' },
