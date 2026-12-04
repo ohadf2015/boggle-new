@@ -47,3 +47,13 @@ describe('ArcadeResults tie', () => {
     expect(screen.getByTestId('arcade-best')).toHaveTextContent('holiday.arcade.tieBest');
   });
 });
+
+describe('ArcadeResults leaderboard', () => {
+  it('Given a board handler, then the rank strip opens the leaderboard; without one there is no strip', () => {
+    const onBoard = vi.fn();
+    const { rerender } = render(<ArcadeResults {...props} onBoard={onBoard} end={{ score: 300 }} settle={{ state: 'guest' }} best={{ best: 300, previous: 0, verdict: 'new' }} />);
+    expect(screen.getByTestId('arcade-rank-strip')).toBeInTheDocument();
+    rerender(<ArcadeResults {...props} end={{ score: 300 }} settle={{ state: 'guest' }} best={{ best: 300, previous: 0, verdict: 'new' }} />);
+    expect(screen.queryByTestId('arcade-rank-strip')).toBeNull();
+  });
+});

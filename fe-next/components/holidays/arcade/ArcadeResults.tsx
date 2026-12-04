@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import type { RoundEnd, Settle } from './useArcadeRound';
 import styles from './arcade.module.css';
 import { useFreshTap } from './useFreshTap';
+import ArcadeRankStrip from './board/ArcadeRankStrip';
 
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
 
@@ -24,11 +25,12 @@ interface Props {
   headline: string;
   onAgain: () => void;
   onHub: () => void;
+  onBoard?: () => void;
 }
 
 const btn = 'flex h-12 items-center justify-center gap-2 rounded-xl border-[3px] border-black font-neo-display text-base font-black shadow-hard active:translate-x-px active:translate-y-px active:shadow-hard-pressed';
 
-export default function ArcadeResults({ game, end, settle, best, headline, onAgain, onHub }: Props) {
+export default function ArcadeResults({ game, end, settle, best, headline, onAgain, onHub, onBoard }: Props) {
   const { t, language } = useLanguage();
   const [authOpen, setAuthOpen] = useState(false);
   const { surface, guard } = useFreshTap();
@@ -75,6 +77,8 @@ export default function ArcadeResults({ game, end, settle, best, headline, onAga
           )}
         </div>
       )}
+
+      {onBoard && <ArcadeRankStrip game={game} saved={settle.state === 'done'} onOpen={guard(onBoard)} />}
 
       <div className="grid w-full max-w-xs gap-2">
         <button type="button" autoFocus onClick={guard(onAgain)} className={cn(btn, 'bg-neo-lime text-neo-navy')}>

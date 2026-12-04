@@ -322,6 +322,33 @@ const sv = {
       "tieBest": "Du tangerade ditt rekord!",
       "soClose": "Så nära! Bara {gap} från ditt rekord",
       "bestScore": "Ditt rekord: {score}",
+      "board": {
+        "title": "Topplista för {holiday}",
+        "holiday": {
+          "hanukkah": "hanukka",
+          "christmas": "jul"
+        },
+        "open": "Topplista",
+        "gameLabel": "Spel",
+        "scopeLabel": "Visa",
+        "season": "Säsong",
+        "today": "Idag",
+        "friends": "Vänner",
+        "guest": "Gästspelare",
+        "yourBest": "Ditt rekord: {score}",
+        "notRanked": "Spela en runda för att komma med på listan",
+        "toPass": "{points} till för att gå förbi {name}",
+        "toMoveUp": "{points} till för att klättra en placering",
+        "onTop": "Du leder. Håll i det!",
+        "joinBoard": "Logga in så hamnar dina poäng på listan",
+        "signIn": "Logga in",
+        "empty": "Inga poäng än. Bli först!",
+        "emptyFriends": "Ingen av dina vänner har spelat det här än",
+        "error": "Kunde inte ladda topplistan",
+        "retry": "Försök igen",
+        "play": "Spela {game}",
+        "rankLine": "#{rank} den här säsongen"
+      },
       "party": {
         "tie": "Oavgjort!",
         "scanToJoin": "Skanna för att vara med",

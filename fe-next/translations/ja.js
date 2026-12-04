@@ -322,6 +322,33 @@ const ja = {
       "tieBest": "自己ベストとタイ！",
       "soClose": "おしい！ベストまであと{gap}点",
       "bestScore": "自己ベスト：{score}",
+      "board": {
+        "title": "{holiday}ランキング",
+        "holiday": {
+          "hanukkah": "ハヌカ",
+          "christmas": "クリスマス"
+        },
+        "open": "ランキング",
+        "gameLabel": "ゲーム",
+        "scopeLabel": "表示",
+        "season": "シーズン",
+        "today": "今日",
+        "friends": "フレンド",
+        "guest": "ゲストプレイヤー",
+        "yourBest": "自己ベスト：{score}",
+        "notRanked": "1回プレイするとランキングに載ります",
+        "toPass": "あと{points}点で{name}さんを抜けます",
+        "toMoveUp": "あと{points}点で順位アップ",
+        "onTop": "1位です。キープしよう！",
+        "joinBoard": "ログインするとスコアがランキングに載ります",
+        "signIn": "ログイン",
+        "empty": "まだスコアがありません。一番乗りしよう！",
+        "emptyFriends": "このゲームをプレイしたフレンドはまだいません",
+        "error": "ランキングを読み込めませんでした",
+        "retry": "もう一度",
+        "play": "{game}をプレイ",
+        "rankLine": "今シーズン{rank}位"
+      },
       "party": {
         "tie": "引き分け！",
         "scanToJoin": "スキャンして参加",
