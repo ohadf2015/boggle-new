@@ -12,7 +12,7 @@ import type { Weather } from '@/lib/wordTowerV2/biomes';
  * move. The field also slides with the camera, so a climb visibly rushes past.
  */
 
-const COUNT: Record<Weather, number> = { confetti: 22, fireflies: 18, wisps: 9, wind: 14, snow: 34, twinkle: 26, meteors: 5 };
+const COUNT: Record<Weather, number> = { confetti: 6, fireflies: 8, wisps: 5, wind: 6, snow: 14, twinkle: 14, meteors: 3 };
 /** How much of the camera's climb the field slides by: depth. */
 const LIFT: Record<Weather, number> = { confetti: 0.55, fireflies: 0.4, wisps: 0.9, wind: 0.75, snow: 0.5, twinkle: 0.12, meteors: 0.2 };
 const CONFETTI = [0xbfff00, 0xff4d9d, 0x37e0ff, 0xffe135, 0xb06cff];

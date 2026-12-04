@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { FIRST_FLOOR_HINT_MS, useFirstFloorHint } from '../useFirstFloorHint';
+import { FIRST_FLOOR_HINT_MS, STUCK_HINT_MS, useFirstFloorHint } from '../useFirstFloorHint';
 
 afterEach(() => vi.useRealTimers());
 
@@ -41,11 +41,13 @@ describe('useFirstFloorHint', () => {
     expect(result.current).toBeNull();
   });
 
-  it('given a tower already standing (a returning player), when the wait passes, then no hint', () => {
+  it('given a tower already standing, when the player is stuck longer, then a word lights up', () => {
     vi.useFakeTimers();
-    const { result } = renderHook(() => useFirstFloorHint({ ...base, towerFloors: 4 }));
+    const { result } = renderHook(() => useFirstFloorHint({ ...base, floors: 4, towerFloors: 4 }));
     act(() => vi.advanceTimersByTime(FIRST_FLOOR_HINT_MS + 10));
     expect(result.current).toBeNull();
+    act(() => vi.advanceTimersByTime(STUCK_HINT_MS - FIRST_FLOOR_HINT_MS));
+    expect(result.current).not.toBeNull();
   });
 
   it('given the guided first word is showing, when the wait passes, then no second hint', () => {
@@ -55,12 +57,12 @@ describe('useFirstFloorHint', () => {
     expect(result.current).toBeNull();
   });
 
-  it('given a hint, when the first floor lands, then it goes away', () => {
+  it('given a hint, when the block is hung, then it goes away', () => {
     vi.useFakeTimers();
     const { result, rerender } = renderHook((p: typeof base) => useFirstFloorHint(p), { initialProps: base });
     act(() => vi.advanceTimersByTime(FIRST_FLOOR_HINT_MS + 10));
     expect(result.current).not.toBeNull();
-    rerender({ ...base, floors: 1 });
+    rerender({ ...base, phase: 'swinging' as never });
     expect(result.current).toBeNull();
   });
 });

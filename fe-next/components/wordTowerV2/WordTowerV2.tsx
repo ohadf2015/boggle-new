@@ -52,6 +52,7 @@ import { dailyDateLabel } from './dailyDateLabel';
 import { GuidedWordCoach } from './guide/GuidedWordCoach';
 import { useGuidedFirstWord } from './guide/useGuidedFirstWord';
 import { useFirstFloorHint } from './guide/useFirstFloorHint';
+import { useHintWords } from './guide/useHintWords';
 import { resolveWt2Screen } from '@/lib/wordTowerV2/exitTracking';
 import { useRush } from './rush/useRush';
 import { useRushUi } from './rush/useRushUi';
@@ -210,7 +211,8 @@ export default function WordTowerV2({ daily = false }: { daily?: boolean } = {})
   const placingNudge = useWordTowerPlacingNudge();
   const guide = useGuidedFirstWord({ daily, dict: dictRef.current, dictReady, dictError, wheel, selected, phase, towerFloors, floors: run.floors });
   const guideActive = guide.status !== 'off' && guide.status !== 'done';
-  const firstFloorHint = useFirstFloorHint({ dict: dictRef.current, dictReady, wheel, selectedCount: selected.length, phase, floors: run.floors, towerFloors, guideActive });
+  const hintWords = useHintWords(language);
+  const firstFloorHint = useFirstFloorHint({ common: hintWords, dict: dictRef.current, dictReady, wheel, selectedCount: selected.length, phase, floors: run.floors, towerFloors, guideActive });
 
   const feeds = useCanvasFeeds({ game, estateApi, word, valid, playSound });
   const { tenantsShown, onTenantArrive } = useTenantArrivals(run.tenants, playSound);
