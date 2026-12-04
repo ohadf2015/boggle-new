@@ -288,7 +288,7 @@ describe('WeeklyChestCard', () => {
     mockUseWeeklyChest.mockReturnValue({
       ...defaultMockData,
       daysCompleted: 5,
-      openedChest: { tier: 'silver', coins: 300, badgeId: 'b', cycleStart: '2026-05-09' },
+      openedChest: { tier: 'silver', coins: 300, badgeId: 'b', cycleStart: '2026-05-09', part: { key: 'hair:flame', category: 'hair', partId: 'flame', rarity: 'epic', duplicate: false, refundCoins: 0 } },
     })
     render(<WeeklyChestCard onChestClaimed={vi.fn()} />)
     expect(screen.getByTestId('chest-status').textContent).toBe('daily.weeklyChest.openedTitle')
