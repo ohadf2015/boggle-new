@@ -14,12 +14,12 @@ function contrast(a: string, b: string): number {
 }
 
 describe('home slide words', () => {
-  it('every language has a list of real words that fit the tile row (2 to 7 letters, no spaces)', () => {
+  it('every language has a list of real words of 4 to 7 letters (no spaces), so each one reads as a word and fits the row', () => {
     for (const [lang, words] of Object.entries(SLIDE_WORDS)) {
       expect(words.length, lang).toBeGreaterThanOrEqual(20);
       for (const { word, theme } of words) {
         const n = Array.from(word).length;
-        expect(n, `${lang} ${word}`).toBeGreaterThanOrEqual(2);
+        expect(n, `${lang} ${word}`).toBeGreaterThanOrEqual(4);
         expect(n, `${lang} ${word}`).toBeLessThanOrEqual(7);
         expect(word, `${lang} ${word}`).not.toMatch(/\s/);
         expect(SLIDE_THEMES[theme], `${lang} ${word}`).toBeDefined();

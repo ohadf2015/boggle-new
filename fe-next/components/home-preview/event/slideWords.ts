@@ -133,13 +133,13 @@ const w = (word: string, theme: SlideTheme): SlideWord => ({ word, theme });
 /**
  * Friendly, common words the home slide spells out as it opens: a new one on every visit, each
  * painted in the colors of what it means. Kept apart from the daily puzzles on purpose: a puzzle
- * word would be a spoiler. Every entry is 2 to 7 letters, so the row fits a phone.
+ * word would be a spoiler. Every entry is 4 to 7 letters: long enough to feel like a word, short enough to fit a phone.
  */
 export const SLIDE_WORDS: Record<Language, readonly SlideWord[]> = {
   en: [
     w('RAINBOW', 'rainbow'), w('FIRE', 'fire'), w('LAVA', 'fire'), w('OCEAN', 'ocean'), w('WAVE', 'ocean'),
     w('MOON', 'night'), w('STARS', 'night'), w('SUNNY', 'sun'), w('GOLD', 'gold'), w('CROWN', 'gold'),
-    w('DIAMOND', 'ice'), w('ICE', 'ice'), w('FOREST', 'forest'), w('LEAF', 'forest'), w('LOVE', 'love'),
+    w('DIAMOND', 'ice'), w('FROST', 'ice'), w('FOREST', 'forest'), w('LEAF', 'forest'), w('LOVE', 'love'),
     w('MAGIC', 'magic'), w('THUNDER', 'storm'), w('SNOW', 'snow'), w('CANDY', 'candy'), w('DRAGON', 'dragon'),
     w('ROCKET', 'space'), w('GALAXY', 'galaxy'), w('BRAIN', 'brain'), w('WINNER', 'victory'), w('PARTY', 'party'),
     w('PIANO', 'piano'), w('ZEBRA', 'piano'), w('PANDA', 'piano'), w('CHERRY', 'cherry'), w('LEMON', 'lemon'),
@@ -148,15 +148,15 @@ export const SLIDE_WORDS: Record<Language, readonly SlideWord[]> = {
     w('PUMPKIN', 'pumpkin'), w('GRAPE', 'grape'),
   ],
   he: [
-    w('קשת', 'rainbow'), w('אש', 'fire'), w('לבה', 'fire'), w('ים', 'ocean'), w('גל', 'ocean'),
-    w('ירח', 'night'), w('כוכב', 'night'), w('שמש', 'sun'), w('זהב', 'gold'), w('כתר', 'gold'),
-    w('אוצר', 'gold'), w('יהלום', 'ice'), w('קרח', 'ice'), w('יער', 'forest'), w('עלה', 'forest'),
-    w('אהבה', 'love'), w('קסם', 'magic'), w('חלום', 'magic'), w('סערה', 'storm'), w('שלג', 'snow'),
-    w('סוכריה', 'candy'), w('דרקון', 'dragon'), w('רקטה', 'space'), w('גלקסיה', 'galaxy'), w('מוח', 'brain'),
+    w('צבעוני', 'rainbow'), w('להבה', 'fire'), w('מדורה', 'fire'), w('גלים', 'ocean'), w('דולפין', 'ocean'),
+    w('לילה', 'night'), w('כוכב', 'night'), w('זריחה', 'sun'), w('מטבע', 'gold'), w('גביע', 'gold'),
+    w('אוצר', 'gold'), w('יהלום', 'ice'), w('קרחון', 'ice'), w('עצים', 'forest'), w('עלים', 'forest'),
+    w('אהבה', 'love'), w('קוסם', 'magic'), w('חלום', 'magic'), w('סערה', 'storm'), w('חורף', 'snow'),
+    w('סוכריה', 'candy'), w('דרקון', 'dragon'), w('רקטה', 'space'), w('גלקסיה', 'galaxy'), w('גאון', 'brain'),
     w('אלוף', 'victory'), w('מסיבה', 'party'), w('פסנתר', 'piano'), w('זברה', 'piano'), w('פנדה', 'piano'),
-    w('דובדבן', 'cherry'), w('תפוח', 'cherry'), w('לימון', 'lemon'), w('בננה', 'lemon'), w('ענן', 'sky'),
-    w('שמיים', 'sky'), w('צפרדע', 'grass'), w('פרח', 'flower'), w('עולם', 'earth'), w('קפה', 'coffee'),
-    w('פיצה', 'pizza'), w('נמר', 'tiger'), w('אפרסק', 'peach'), w('נענע', 'mint'), w('דלעת', 'pumpkin'),
+    w('דובדבן', 'cherry'), w('תפוח', 'cherry'), w('לימון', 'lemon'), w('בננה', 'lemon'), w('עננים', 'sky'),
+    w('שמיים', 'sky'), w('צפרדע', 'grass'), w('פרחים', 'flower'), w('עולם', 'earth'), w('שוקולד', 'coffee'),
+    w('פיצה', 'pizza'), w('טיגריס', 'tiger'), w('אפרסק', 'peach'), w('נענע', 'mint'), w('דלעת', 'pumpkin'),
     w('ענבים', 'grape'), w('פרפר', 'butterfly'),
   ],
   sv: [
@@ -164,27 +164,29 @@ export const SLIDE_WORDS: Record<Language, readonly SlideWord[]> = {
     w('DRÖM', 'magic'), w('IDAG', 'sun'), w('HJÄRNA', 'brain'), w('GENI', 'brain'), w('PUSSEL', 'party'),
     w('VINNARE', 'victory'), w('RAKET', 'space'), w('STJÄRNA', 'night'), w('GULD', 'gold'), w('ÄVENTYR', 'forest'),
     w('SEGER', 'victory'), w('GLÄDJE', 'party'), w('DIAMANT', 'ice'), w('DRAKE', 'dragon'), w('MÅNE', 'night'),
-    w('ELD', 'fire'), w('HAV', 'ocean'), w('SNÖ', 'snow'), w('SOL', 'sun'),
+    w('LÅGA', 'fire'), w('VÅGOR', 'ocean'), w('SNÖBOLL', 'snow'), w('SOLSKEN', 'sun'),
   ],
   es: [
     w('JUGAR', 'party'), w('PALABRA', 'magic'), w('MAGIA', 'magic'), w('SUERTE', 'grass'), w('GENIO', 'brain'),
     w('SUEÑO', 'magic'), w('BRILLO', 'sun'), w('CEREBRO', 'brain'), w('RETO', 'fire'), w('ENIGMA', 'magic'),
     w('GANADOR', 'victory'), w('COHETE', 'space'), w('VALOR', 'victory'), w('VIAJE', 'sky'), w('ALEGRÍA', 'party'),
     w('DRAGÓN', 'dragon'), w('LUNA', 'night'), w('MUNDO', 'earth'), w('FUEGO', 'fire'), w('TESORO', 'gold'),
-    w('MAR', 'ocean'), w('NIEVE', 'snow'), w('SOL', 'sun'),
+    w('OLAS', 'ocean'), w('NIEVE', 'snow'), w('VERANO', 'sun'),
   ],
   ja: [
-    w('ことば', 'magic'), w('ゆめ', 'magic'), w('ほし', 'night'), w('まほう', 'magic'), w('ちから', 'fire'),
-    w('ひかり', 'sun'), w('たから', 'gold'), w('えがお', 'sun'), w('にじ', 'rainbow'), w('そら', 'sky'),
-    w('あさひ', 'sun'), w('さくら', 'flower'), w('ゆうき', 'fire'), w('しあわせ', 'love'), w('ぼうけん', 'forest'),
-    w('ともだち', 'love'), w('きぼう', 'sun'), w('つばさ', 'sky'), w('うみ', 'ocean'), w('ゆき', 'snow'),
+    w('ことばあそび', 'magic'), w('まほうつかい', 'magic'), w('ほしぞら', 'night'), w('にじいろ', 'rainbow'),
+    w('たいよう', 'sun'), w('ひまわり', 'sun'), w('たからもの', 'gold'), w('きらきら', 'gold'),
+    w('ともだち', 'love'), w('しあわせ', 'love'), w('ぼうけん', 'forest'), w('おおぞら', 'sky'),
+    w('ゆきだるま', 'snow'), w('なみのり', 'ocean'), w('うみがめ', 'ocean'), w('ようがん', 'fire'),
+    w('がんばる', 'fire'), w('にこにこ', 'sun'), w('さくらんぼ', 'cherry'), w('どらごん', 'dragon'),
+    w('ろけっと', 'space'),
   ],
   fr: [
     w('JOUER', 'party'), w('MOTS', 'magic'), w('MAGIE', 'magic'), w('CHANCE', 'grass'), w('GÉNIE', 'brain'),
     w('RÊVE', 'magic'), w('ÉTOILE', 'night'), w('FUSÉE', 'space'), w('TRÉSOR', 'gold'), w('COURAGE', 'fire'),
     w('DRAGON', 'dragon'), w('LUNE', 'night'), w('SOLEIL', 'sun'), w('VOYAGE', 'sky'), w('ÉNIGME', 'magic'),
     w('CERVEAU', 'brain'), w('MONDE', 'earth'), w('DIAMANT', 'ice'), w('GAGNANT', 'victory'), w('JOIE', 'party'),
-    w('FEU', 'fire'), w('MER', 'ocean'), w('NEIGE', 'snow'),
+    w('FLAMME', 'fire'), w('VAGUE', 'ocean'), w('NEIGE', 'snow'),
   ],
   de: [
     w('SPIELEN', 'party'), w('WORT', 'magic'), w('MAGIE', 'magic'), w('GLÜCK', 'grass'), w('GENIE', 'brain'),
