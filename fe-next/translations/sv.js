@@ -387,11 +387,6 @@ const sv = {
       }
     },
     // @holiday-arcade:end
-    "classroomNudge": {
-      "title": "Juliga spel för din klass",
-      "body": "Visa ett juligt enminutsspel på tavlan. Eleverna går med från mobilen med en kod, utan konton.",
-      "cta": "Se spelen"
-    },
     "event": {
       "hanukkah": {
         "title": "Ljusens högtid",

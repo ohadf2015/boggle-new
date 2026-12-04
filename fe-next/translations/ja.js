@@ -387,11 +387,6 @@ const ja = {
       }
     },
     // @holiday-arcade:end
-    "classroomNudge": {
-      "title": "クラスで遊べるホリデーゲーム",
-      "body": "1分で終わるホリデーゲームを黒板の画面に映すだけ。生徒はスマホでコードを入れて参加でき、アカウントは不要です。",
-      "cta": "ゲームを見る"
-    },
     "event": {
       "hanukkah": {
         "title": "光の祭り",

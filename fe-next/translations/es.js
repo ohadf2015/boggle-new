@@ -387,11 +387,6 @@ const es = {
       }
     },
     // @holiday-arcade:end
-    "classroomNudge": {
-      "title": "Juegos navideños para tu clase",
-      "body": "Pon un juego navideño de un minuto en la pizarra. Los alumnos se unen desde el móvil con un código, sin cuentas.",
-      "cta": "Ver los juegos"
-    },
     "event": {
       "hanukkah": {
         "title": "Fiesta de las Luces",

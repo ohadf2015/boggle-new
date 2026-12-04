@@ -32,7 +32,6 @@ import { RehearseWithBotsButton } from './home/RehearseWithBotsButton';
 import { TryAsStudentLink } from './home/TryAsStudentLink';
 import { HomeSessionRail } from './home/HomeSessionRail';
 import { HERO_SECONDARY, HERO_SECONDARY_WRAP } from './home/homeStyles';
-import HolidayClassroomNudge from '@/components/holidays/HolidayClassroomNudge';
 import { WaitingStudentsNudge } from './home/WaitingStudentsNudge';
 import { ClassroomWeekPanel } from './digest/ClassroomWeekPanel';
 import { TeacherHomeView } from './home/TeacherHomeView';
@@ -445,7 +444,6 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
               {workspaceProCard}
             </div>
           ) : null}
-          {hasClasses ? <HolidayClassroomNudge /> : null}
         </>
       }
       sessions={showSessions ? (
