@@ -92,7 +92,7 @@ export default function HolidayLanding({ page, now }: Props) {
         </section>
 
         <FeatureSection copy={copy} />
-        <ArcadeSection copy={copy} holiday={holiday} locale={locale} live={season.live} />
+        <ArcadeSection copy={copy} holiday={holiday} locale={locale} live={season.phase === 'live'} />
         <EggSection copy={copy} />
         <FaqSection title={copy.faqTitle} faqs={faqs} />
         <ClosingSection copy={copy} ctaHref={ctaHref} ctaLabel={season.live ? copy.ctaLive : copy.ctaOff} ctaClass={accent.cta} />

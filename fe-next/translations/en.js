@@ -387,6 +387,11 @@ const en = {
       }
     },
     // @holiday-arcade:end
+    "classroomNudge": {
+      "title": "Holiday games for your class",
+      "body": "Put a one-minute holiday game on the board. Students join from their phones with a code, no accounts.",
+      "cta": "See the games"
+    },
     "event": {
       "hanukkah": {
         "title": "Festival of Lights",

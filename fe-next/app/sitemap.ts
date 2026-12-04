@@ -8,6 +8,7 @@ import { isAppScreenUrl } from '@/lib/seo/appScreens';
 import { blogPostLocales, getAllBlogEntries } from '@/lib/blog/posts';
 import buildInfo from '@/lib/seo/buildInfo.generated.json';
 import { HOLIDAY_LANDINGS, landingAlternates, landingUrl } from '@/lib/holidays/landing';
+import { ARCADE_LANDINGS, arcadeLandingAlternates, arcadeLandingUrl } from '@/lib/holidays/arcadeLanding';
 
 const BASE_URL = 'https://www.lexiclash.live';
 const LOCALES = ['he', 'en', 'sv', 'ja', 'es', 'ru'] as const;
@@ -328,6 +329,10 @@ function getAllRoutes(): MetadataRoute.Sitemap {
   // Holiday landings: evergreen, one native slug per language, hreflang across the same holiday.
   for (const p of HOLIDAY_LANDINGS) {
     routes.push({ url: landingUrl(p), lastModified: LAST_DEPLOYED, changeFrequency: 'weekly', priority: 0.85, alternates: { languages: landingAlternates(p) } });
+  }
+  // Holiday arcade landings (kids + classroom): native slug per language, hreflang within each group.
+  for (const p of ARCADE_LANDINGS) {
+    routes.push({ url: arcadeLandingUrl(p), lastModified: LAST_DEPLOYED, changeFrequency: 'weekly', priority: 0.85, alternates: { languages: arcadeLandingAlternates(p) } });
   }
 
   // ─── Education keyword landings (English-only body) ───
