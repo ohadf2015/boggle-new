@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CHRISTMAS_LOCALES, holidayWindows } from '../calendar';
 import { HOLIDAY_PREPAINT_SCRIPT, HOLIDAY_WINDOW_TABLE, buildPrepaintScript } from '../prepaintScript';
+import { HOLIDAY_MASCOT_ART } from '../mascotArt';
 
 interface Env {
   now: string;
@@ -9,15 +10,18 @@ interface Env {
   search?: string;
   cookie?: string;
   dev?: boolean;
+  pathname?: string;
 }
 
-function run({ now, timeZone = 'Europe/London', lang = 'en', search = '', cookie = '', dev = false }: Env) {
+function run({ now, timeZone = 'Europe/London', lang = 'en', search = '', cookie = '', dev = false, pathname = '/en/faq' }: Env) {
   vi.useFakeTimers();
   vi.setSystemTime(new Date(now));
   const classes = new Set<string>();
   const attrs: Record<string, string> = {};
   const writes: string[] = [];
+  const preloads: string[] = [];
   const doc = {
+    head: { insertAdjacentHTML: (_where: string, html: string) => preloads.push(html) },
     documentElement: {
       lang,
       classList: { add: (c: string) => classes.add(c) },
@@ -31,8 +35,8 @@ function run({ now, timeZone = 'Europe/London', lang = 'en', search = '', cookie
     },
   };
   const intl = { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone }) }) };
-  new Function('document', 'location', 'Intl', buildPrepaintScript(dev))(doc, { search }, intl);
-  return { classes: [...classes], attrs, writes };
+  new Function('document', 'location', 'Intl', buildPrepaintScript(dev))(doc, { search, pathname }, intl);
+  return { classes: [...classes], attrs, writes, preloads };
 }
 
 afterEach(() => vi.useRealTimers());
@@ -50,6 +54,17 @@ describe('holiday pre-paint script', () => {
     }
     const inScript = JSON.parse(HOLIDAY_PREPAINT_SCRIPT.match(/var W=(\[.*?\]\]);/)![1]);
     expect(inScript).toEqual(HOLIDAY_WINDOW_TABLE);
+  });
+
+  it('preloads the shown holiday mascot on the home only', () => {
+    const link = (key: string) => `<link rel=preload as=image fetchpriority=high href=/holidays/m-${key}.webp>`;
+    for (const pathname of ['/', '/en', '/ja/']) {
+      expect(run({ now: '2026-12-04T12:00:00', pathname }).preloads).toEqual([link('christmas')]);
+    }
+    expect(run({ now: '2026-12-04T12:00:00', pathname: '/', timeZone: 'Asia/Jerusalem' }).preloads).toEqual([link('hanukkah')]);
+    expect(run({ now: '2026-12-04T12:00:00', pathname: '/en/faq' }).preloads).toEqual([]);
+    expect(run({ now: '2026-11-15T12:00:00', pathname: '/en' }).preloads).toEqual([]);
+    for (const art of HOLIDAY_MASCOT_ART) expect(art.src).toBe(`/holidays/m-${art.key}.webp`);
   });
 
   it('given an Israeli time zone on night 1 local time, adds holiday-hanukkah', () => {
@@ -143,6 +158,6 @@ describe('holiday pre-paint script', () => {
   });
 
   it('stays tiny', () => {
-    expect(HOLIDAY_PREPAINT_SCRIPT.length).toBeLessThan(2048);
+    expect(HOLIDAY_PREPAINT_SCRIPT.length).toBeLessThan(2176);
   });
 });

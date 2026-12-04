@@ -19,6 +19,7 @@ import { usePullOpen, type PullVia } from './usePullOpen';
 import { useHolidayLook } from './holidayLook';
 import { HolidayTicket } from './HolidayTicket';
 import { pickSlideWord, type SlidePick } from './slideWords';
+import { HOLIDAY_MASCOT_ART } from '@/lib/holidays/mascotArt';
 import styles from './eventMotion.module.css';
 
 const NO_LETTERS: string[] = [];
@@ -79,11 +80,6 @@ function NextIn({ t }: { t: T }) {
 }
 
 /** The home's one hero: today's daily as a poster in the day's colour and costume, opened by sliding on a phone, by a button on desktop. */
-const HOLIDAY_MASCOTS = [
-  { key: 'hanukkah', src: '/holidays/m-hanukkah.webp', width: 416, height: 512 },
-  { key: 'christmas', src: '/holidays/m-christmas.webp', width: 512, height: 443 },
-] as const;
-
 export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRisk, cleared, chip, peek, onPlay, notice, top, enter = animate }: EventPosterProps) {
   const entering = animate && enter;
   const router = useRouter();
@@ -202,8 +198,8 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
                 decoding="async"
                 className={`holiday-mascot-default h-full w-auto max-w-none drop-shadow-[0_6px_0_rgba(0,0,0,0.9)] lg:w-full lg:object-contain lg:object-bottom ${opened ? styles.leap : animate ? styles.float : ''}`}
               />
-              {HOLIDAY_MASCOTS.map((m) => (
-                // eslint-disable-next-line @next/next/no-img-element -- shown only under the holiday page class; lazy, so a hidden one is never fetched
+              {HOLIDAY_MASCOT_ART.map((m) => (
+                // eslint-disable-next-line @next/next/no-img-element -- shown only under the holiday page class; lazy, so a hidden one is never fetched (the prepaint script preloads the shown one on the home)
                 <img key={m.key} src={m.src} alt="" width={m.width} height={m.height} loading="lazy" decoding="async" className={`holiday-mascot-${m.key} h-full w-auto max-w-none drop-shadow-[0_6px_0_rgba(0,0,0,0.9)] lg:w-full lg:object-contain lg:object-bottom ${opened ? styles.leap : animate ? styles.float : ''}`} />
               ))}
               {animate ? TWINKLES.map((tw, i) => (

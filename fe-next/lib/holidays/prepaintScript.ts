@@ -1,5 +1,6 @@
 import { CHRISTMAS_LOCALES, holidayWindows } from './calendar';
 import { HOLIDAY_COOKIE, HOLIDAY_COOKIE_MAX_AGE } from './override';
+import { locales } from '@/i18n/config';
 
 const FIRST_YEAR = 2026;
 const LAST_YEAR = 2028;
@@ -7,6 +8,8 @@ const LAST_YEAR = 2028;
 const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 
 type Row = [string, string, string, string, string];
+
+const HOME_PATH = `/^\\/((${locales.join('|')})\\/?)?$/`;
 
 export const HOLIDAY_WINDOW_TABLE: Row[] = YEARS.flatMap((y) => [
   ...holidayWindows(y).map((w): Row => [w.key, w.previewStart, w.start, w.end, '']),
@@ -35,7 +38,10 @@ export function buildPrepaintScript(dev: boolean): string {
     `var h=null,q=0,k=il?'hanukkah':'christmas';` +
     `if(v&&(f||o(v))){h=v;q=o(v);if(!q||P&&q<2){q=2;d.setAttribute('data-holiday-preview','1')}}else if(o(k)){h=k;q=o(k)}` +
     `d.setAttribute('data-holiday-region',il?'IL':'world');` +
-    `if(h){d.classList.add('holiday-'+h);d.classList.add(q>1?'holiday-live':'holiday-preview')}}catch(e){}})();`
+    `if(h){d.classList.add('holiday-'+h);d.classList.add(q>1?'holiday-live':'holiday-preview');` +
+    // The home's lazy holiday mascot is its LCP image; preloading it skips the wait for layout.
+    `if(${HOME_PATH}.test(location.pathname))document.head.insertAdjacentHTML('beforeend','<link rel=preload as=image fetchpriority=high href=/holidays/m-'+h+'.webp>')}` +
+    `}catch(e){}})();`
   );
 }
 
