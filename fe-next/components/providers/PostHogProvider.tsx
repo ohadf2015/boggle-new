@@ -32,6 +32,14 @@ import { installInpAttributionTracker } from '@/utils/inpAttribution';
 import { surfaceOf } from '@/lib/navigation/eduSections';
 
 let posthogInitialized = false;
+let lastPageviewPath: string | null = null;
+
+// PostHog's heatmap ingestion parses $current_url as an absolute URL, and a repeat of the same path is a remount, not a visit.
+function pageviewUrl(path: string): string | null {
+  if (path === lastPageviewPath) return null;
+  lastPageviewPath = path;
+  return window.location.origin + path;
+}
 
 /** Replay a first-game that happened before PostHog would keep the capture. */
 function flushPendingActivation(): void {
@@ -59,6 +67,7 @@ function flushPendingActivation(): void {
 /** @internal Reset init flag for testing only */
 export function _resetPostHogInit() {
   posthogInitialized = false;
+  lastPageviewPath = null;
 }
 
 function initPostHog() {
@@ -119,7 +128,8 @@ function initPostHog() {
       // Do this inside loaded(), not before — a flush any earlier hits the drop.
       flushPendingActivation();
       // PostHogPageView mounts before this idle-deferred init, so the landing page is captured here.
-      ph.capture('$pageview', { $current_url: window.location.pathname + window.location.search });
+      const landing = pageviewUrl(window.location.pathname + window.location.search);
+      if (landing) ph.capture('$pageview', { $current_url: landing });
     },
   });
 }
@@ -138,7 +148,8 @@ function PostHogPageView() {
       ? `${pathname}?${searchParams.toString()}`
       : pathname;
 
-    posthog.capture('$pageview', { $current_url: url });
+    const absolute = pageviewUrl(url);
+    if (absolute) posthog.capture('$pageview', { $current_url: absolute });
   }, [pathname, searchParams]);
 
   return null;

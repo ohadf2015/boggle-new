@@ -148,7 +148,16 @@ describe('PostHogProvider', () => {
     const instance = runLoaded(status);
 
     expect(instance.capture).toHaveBeenCalledTimes(1);
-    expect(instance.capture).toHaveBeenCalledWith('$pageview', { $current_url: window.location.pathname + window.location.search });
+    expect(instance.capture).toHaveBeenCalledWith('$pageview', { $current_url: window.location.href.split('#')[0] });
+  });
+
+  it('sends route pageviews with an absolute URL, once per path', () => {
+    const { rerender } = render(<PostHogProvider><div>child</div></PostHogProvider>);
+    rerender(<PostHogProvider><div>child</div></PostHogProvider>);
+    rerender(<PostHogProvider><div>child</div></PostHogProvider>);
+
+    const pageviews = ph.capture.mock.calls.filter(([event]) => event === '$pageview');
+    expect(pageviews).toEqual([['$pageview', { $current_url: `${window.location.origin}/en/play` }]]);
   });
 
   it('subscribes to consent changes', () => {
