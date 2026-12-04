@@ -108,7 +108,11 @@ describe('AssignmentCreator — post-publish student invite handoff', () => {
     expect(onClose).not.toHaveBeenCalled();
     expect(onComplete).not.toHaveBeenCalled();
     expect(screen.getByTestId('setup-join-code')).toHaveTextContent('K7Q2AB');
-    expect(mocks.trackJoinCodeShown).toHaveBeenCalledWith({ classroomId: 'classroom-1' });
+    // The join-code-shown event fires from the handoff's passive effect, which can flush a
+    // tick after the handoff paints on a loaded CI runner; wait for it like the copy below.
+    await waitFor(() => {
+      expect(mocks.trackJoinCodeShown).toHaveBeenCalledWith({ classroomId: 'classroom-1' });
+    });
 
     fireEvent.click(screen.getByTestId('setup-copy-link'));
     await waitFor(() => {
