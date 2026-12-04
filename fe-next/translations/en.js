@@ -143,6 +143,8 @@ const en = {
         }
       },
       "family": {
+        "best": "Best {score}",
+        "startsOnMove": "The clock starts on your first move",
         "badge": "Pass & Play",
         "section": "Family party games",
         "players": "How many players?",
@@ -189,7 +191,7 @@ const en = {
       "spin": {
         "title": "Dreidel Spin-Off",
         "blurb": "Flick your dreidel into the ring. The last one spinning wins.",
-        "how": "Swipe hard to launch, then tap a rival to ram it",
+        "how": "Swipe to launch, then hold and drag to steer into rivals",
         "swipe": "Swipe up to launch!",
         "win": "Spin champion!",
         "over": "The dreidels have spoken",
@@ -326,6 +328,33 @@ const en = {
       "christmas": {
         "title": "Christmas Arcade",
         "subtitle": "Quick games while the snow falls"
+      },
+      "recap": {
+        "perfects": "Perfect flips",
+        "served": "Latkes served",
+        "bestCombo": "Best combo",
+        "caught": "Caught",
+        "bestHeight": "Tallest tower",
+        "stacked": "Gifts stacked",
+        "hits": "Hits",
+        "collected": "Gifts",
+        "nearMisses": "Close calls",
+        "wins": "Rounds won",
+        "kos": "Knockouts",
+        "gelt": "Gelt grabbed"
+      },
+      "stars": {
+        "earned": "{n} of {total} stars",
+        "next": "Next star",
+        "all": "All 3 stars!",
+        "stat": {
+          "latke": "Perfect flips",
+          "spin": "Rounds won",
+          "catch": "Doughnuts caught",
+          "presents": "Tallest tower",
+          "splat": "Snowballs landed",
+          "dash": "Gifts grabbed"
+        }
       },
       "newBest": "New best!",
       "tieBest": "Tied your best!",

@@ -170,7 +170,7 @@ export function createPresentsScene(ctx: KitCtx, opts: TurnOpts): Scene {
         wobbleCd = 1.2;
       }
       report.hud({ score: g.score, left: Math.ceil(g.seconds - g.time), combo: g.combo, mult: comboMult(g.combo) });
-      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.bestHeight >= 8 }, opts.say(g.bestHeight >= 8 ? 'presents.finaleWin' : 'presents.finale', { n: g.bestHeight }));
+      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.bestHeight >= 8, stat: g.bestHeight, recap: { bestHeight: g.bestHeight, stacked: g.stacked } }, opts.say(g.bestHeight >= 8 ? 'presents.finaleWin' : 'presents.finale', { n: g.bestHeight }));
     },
     pointerDown() {
       dropGift(g);

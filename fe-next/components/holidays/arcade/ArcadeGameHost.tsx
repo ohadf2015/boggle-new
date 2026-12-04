@@ -1,11 +1,15 @@
 'use client';
 
-import { useCallback, useState, type ComponentType } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { HolidayKey } from '@/lib/holidays/calendar';
 import type { ArcadeGameId } from '@/lib/holidays/arcade/games';
 import { readBest, recordBest, type BestResult } from '@/lib/holidays/arcade/best';
+import { nextGoal, recordStars, starsFor } from '@/lib/holidays/arcade/stars';
+import { useExperiment } from '@/hooks/useExperiment';
+import { trackAgain, trackRoundBegun, trackRoundEnded, type ArcadeArms } from './arcadeTelemetry';
+import type { StarGoalView } from './ArcadeStarGoal';
 import ArcadeResults from './ArcadeResults';
 import ArcadeShell from './ArcadeShell';
 import { useArcadeRound, type RoundEnd } from './useArcadeRound';
@@ -39,23 +43,66 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
   const [score, setScore] = useState(0);
   const [roster, setRoster] = useState<string[] | null>(null);
   const [best, setBest] = useState<BestResult | null>(null);
+  const [goal, setGoal] = useState<StarGoalView | null>(null);
+  const firstMove = useExperiment('exp-arcade-first-move-v1');
+  const starGoals = useExperiment('exp-arcade-star-goals-v1');
+  const arms = useMemo<ArcadeArms>(() => ({ first_move: firstMove.variant, star_goals: starGoals.variant }), [firstMove.variant, starGoals.variant]);
+  const starsOn = starGoals.variant === 'stars';
+  const { trackExposure: exposeFirstMove } = firstMove;
+  const { trackExposure: exposeStars } = starGoals;
+  useEffect(() => {
+    exposeFirstMove();
+    exposeStars();
+  }, [exposeFirstMove, exposeStars]);
+
+  const startedAt = useRef(0);
+  const lastStars = useRef<number | null>(null);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, [state.key]);
+  // Read once per round: the pill chases the best from before this round.
+  const chase = useMemo(() => (starsOn && state.key > 0 ? readBest(game) : 0), [starsOn, game, state.key]);
+
+  const onFirstMove = useCallback(
+    (turn: number) => {
+      if (turn !== 0) return;
+      trackRoundBegun(game, { ...arms, players: roster?.length ?? 1, seconds_to_move: Math.round((Date.now() - startedAt.current) / 1000) });
+    },
+    [game, arms, roster],
+  );
   const [board, setBoard] = useState<ArcadeGameId | null>(null);
 
   const end = useCallback(
     (e: RoundEnd) => {
-      if ((e.players ?? 1) > 1) {
+      const solo = (e.players ?? 1) <= 1;
+      if (!solo) {
         const prior = readBest(game);
         setBest({ best: prior, previous: prior, verdict: null });
       } else setBest(recordBest(game, e.score));
+      const stars = solo && e.stat !== undefined ? starsFor(game, e.stat) : null;
+      lastStars.current = stars;
+      setGoal(starsOn && stars !== null && e.stat !== undefined ? { game, stars, stat: e.stat, next: nextGoal(game, e.stat), bestStars: recordStars(game, stars) } : null);
+      trackRoundEnded(game, {
+        ...arms,
+        players: e.players ?? 1,
+        score: e.score,
+        stat: e.stat ?? null,
+        stars,
+        moved: e.moved !== false,
+        won: e.won === true,
+        seconds: Math.round((Date.now() - startedAt.current) / 1000),
+      });
       finish(e);
     },
-    [game, finish],
+    [game, finish, starsOn, arms],
   );
 
   const again = useCallback(() => {
+    trackAgain(game, { ...arms, stars: lastStars.current });
     setScore(0);
+    setGoal(null);
     start();
-  }, [start]);
+  }, [start, game, arms]);
 
   const Game = GAMES[game];
   const over = state.phase === 'over';
@@ -72,6 +119,7 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
             end={state.end}
             settle={state.settle}
             best={best}
+            goal={goal}
             headline={t(`holiday.arcade.${game}.${state.end.won ? 'win' : 'over'}`)}
             onAgain={again}
             onHub={onExit}
@@ -80,7 +128,17 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
         ) : undefined
       }
     >
-      <Game key={state.key} content={{ seed: state.seed }} roster={roster} onRoster={setRoster} onScore={setScore} onEnd={end} />
+      <Game
+        key={state.key}
+        content={{ seed: state.seed }}
+        roster={roster}
+        onRoster={setRoster}
+        onScore={setScore}
+        onEnd={end}
+        holdStart={firstMove.variant === 'hold'}
+        best={starsOn ? chase : null}
+        onFirstMove={onFirstMove}
+      />
       {board && (
         <ArcadeBoardSheet
           open

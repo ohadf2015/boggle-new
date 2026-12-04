@@ -143,6 +143,8 @@ const es = {
         }
       },
       "family": {
+        "best": "Récord {score}",
+        "startsOnMove": "El reloj empieza con tu primer movimiento",
         "badge": "En familia",
         "section": "Juegos de fiesta en familia",
         "players": "¿Cuántos jugáis?",
@@ -189,7 +191,7 @@ const es = {
       "spin": {
         "title": "Batalla de perinolas",
         "blurb": "Lanza tu perinola al ruedo. Gana la última que siga girando.",
-        "how": "Desliza con fuerza para lanzar y toca a un rival para embestirlo",
+        "how": "Desliza para lanzar y luego mantén y arrastra para chocar con los rivales",
         "swipe": "¡Desliza hacia arriba para lanzar!",
         "win": "¡Campeón de la perinola!",
         "over": "Las perinolas han hablado",
@@ -326,6 +328,33 @@ const es = {
       "christmas": {
         "title": "Arcade de Navidad",
         "subtitle": "Juegos rápidos mientras cae la nieve"
+      },
+      "recap": {
+        "perfects": "Volteos perfectos",
+        "served": "Latkes servidos",
+        "bestCombo": "Mejor combo",
+        "caught": "Atrapadas",
+        "bestHeight": "Torre más alta",
+        "stacked": "Regalos apilados",
+        "hits": "Aciertos",
+        "collected": "Regalos",
+        "nearMisses": "Por los pelos",
+        "wins": "Rondas ganadas",
+        "kos": "Nocauts",
+        "gelt": "Monedas"
+      },
+      "stars": {
+        "earned": "{n} de {total} estrellas",
+        "next": "Siguiente estrella",
+        "all": "¡Las 3 estrellas!",
+        "stat": {
+          "latke": "Volteos perfectos",
+          "spin": "Rondas ganadas",
+          "catch": "Sufganiyot atrapadas",
+          "presents": "Torre más alta",
+          "splat": "Bolas de nieve acertadas",
+          "dash": "Regalos recogidos"
+        }
       },
       "newBest": "¡Nuevo récord!",
       "tieBest": "¡Igualaste tu récord!",

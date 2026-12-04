@@ -135,9 +135,10 @@ export function createLatkeScene(ctx: KitCtx, opts: TurnOpts): Scene {
         },
       });
     },
-    early(v: View) {
+    early(v: View, points: number) {
       ctx.sfx.play('bad');
       ctx.float(v.root.x, v.root.y - 70, opts.say('latke.early'), 'bad');
+      if (points < 0) ctx.float(v.root.x, v.root.y - 130, `${points}`, 'bad');
       if (ctx.reduced) return;
       ctx.tweens.add({ from: 0, to: 1, duration: 0.3, onUpdate: (k) => { v.body.rotation = Math.sin(k * Math.PI * 4) * 0.18 * (1 - k); } });
     },
@@ -194,7 +195,7 @@ export function createLatkeScene(ctx: KitCtx, opts: TurnOpts): Scene {
       if (!v) continue;
       if (e.type === 'perfect' || e.type === 'flip') fx.flip(v, e.points, e.type === 'perfect');
       else if (e.type === 'serve') fx.serve(v);
-      else if (e.type === 'early') fx.early(v);
+      else if (e.type === 'early') fx.early(v, e.points);
       else if (e.type === 'burn') fx.burn(v);
       else if (e.type === 'star') {
         ctx.sfx.play('giggle');
@@ -225,7 +226,7 @@ export function createLatkeScene(ctx: KitCtx, opts: TurnOpts): Scene {
         ctx.burst(bubbles, s.x + (Math.random() - 0.5) * 120, s.y + 30);
       }
       report.hud({ score: g.score, left: Math.ceil(g.seconds - g.time), combo: g.combo, mult: comboMult(g.combo) });
-      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.served >= 10 }, opts.say(g.served >= 10 ? 'latke.finaleWin' : 'latke.finale', { n: g.served }));
+      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.served >= 10, stat: g.perfects, recap: { perfects: g.perfects, served: g.served, bestCombo: g.bestCombo } }, opts.say(g.served >= 10 ? 'latke.finaleWin' : 'latke.finale', { n: g.served }));
     },
     pointerDown(p) {
       let best = -1;

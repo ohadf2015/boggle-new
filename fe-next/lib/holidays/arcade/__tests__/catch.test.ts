@@ -119,3 +119,18 @@ describe('Sufganiyah Catch', () => {
     expect(g.plate.x + CATCH.halfPlate).toBeLessThanOrEqual(748);
   });
 });
+
+describe('catch drop lane', () => {
+  it('Given a whole round, then every doughnut stays inside the open middle lane the plate can reach', async () => {
+    const { newCatchGame, stepCatch, CATCH } = await import('../catch');
+    const g = newCatchGame(21, 60);
+    while (!g.over) {
+      stepCatch(g, 1 / 60);
+      for (const it of g.items) {
+        expect(it.x).toBeGreaterThanOrEqual(CATCH.minX);
+        expect(it.x).toBeLessThanOrEqual(CATCH.maxX);
+        expect(Math.abs(it.x - Math.max(CATCH.plateMin, Math.min(CATCH.plateMax, it.x)))).toBeLessThanOrEqual(CATCH.halfPlate);
+      }
+    }
+  });
+});

@@ -143,6 +143,8 @@ const sv = {
         }
       },
       "family": {
+        "best": "Rekord {score}",
+        "startsOnMove": "Klockan startar vid ditt första drag",
         "badge": "Hela familjen",
         "section": "Festspel för hela familjen",
         "players": "Hur många spelar?",
@@ -189,7 +191,7 @@ const sv = {
       "spin": {
         "title": "Snurrstriden",
         "blurb": "Knäpp in din dreidel i ringen. Den som snurrar sist vinner.",
-        "how": "Svep hårt för att skjuta iväg, tryck sedan på en motståndare för att knuffa den",
+        "how": "Svep för att skjuta iväg, håll sedan kvar och dra för att styra in i motståndarna",
         "swipe": "Svep uppåt för att skjuta iväg!",
         "win": "Snurrmästare!",
         "over": "Dreidlarna har talat",
@@ -326,6 +328,33 @@ const sv = {
       "christmas": {
         "title": "Jularkad",
         "subtitle": "Snabba spel medan snön faller"
+      },
+      "recap": {
+        "perfects": "Perfekta vändningar",
+        "served": "Latkes serverade",
+        "bestCombo": "Bästa kombo",
+        "caught": "Fångade",
+        "bestHeight": "Högsta tornet",
+        "stacked": "Staplade paket",
+        "hits": "Träffar",
+        "collected": "Paket",
+        "nearMisses": "Nära ögat",
+        "wins": "Vunna rundor",
+        "kos": "Knockouts",
+        "gelt": "Gelt"
+      },
+      "stars": {
+        "earned": "{n} av {total} stjärnor",
+        "next": "Nästa stjärna",
+        "all": "Alla 3 stjärnor!",
+        "stat": {
+          "latke": "Perfekta vändningar",
+          "spin": "Vunna rundor",
+          "catch": "Fångade munkar",
+          "presents": "Högsta tornet",
+          "splat": "Snöbollar som träffade",
+          "dash": "Plockade paket"
+        }
       },
       "newBest": "Nytt rekord!",
       "tieBest": "Du tangerade ditt rekord!",

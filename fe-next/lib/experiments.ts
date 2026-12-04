@@ -1019,6 +1019,42 @@ export const EXPERIMENTS = {
     description:
       'Classroom word-study flashcard nav feedback. control = instant card swap. card-pulse = lime border flash on every Next/Back tap. Targets /education/live rageclicks on study-next/study-back (reach 35, 2026-11-27).',
   }),
+
+  /**
+   * Holiday arcade (Hanukkah + Christmas mini games) round start. Played on a
+   * phone 2026-12-04: the 60s clock runs from the Play tap, so the first latke
+   * burns while the player is still reading the "how to play" pill.
+   * control = clock starts at once (current).
+   * hold = the game stays still, hint up, until the player's first tap/press;
+   *   in pass-and-play every turn waits for its own player.
+   * Conversion = growth:holiday_arcade_round_ended with stat > 0 per round.
+   * Guardrail = rounds per player (must not fall).
+   * Ship to PostHog: flag key = 'exp-arcade-first-move-v1', 50/50 rollout.
+   */
+  'exp-arcade-first-move-v1': defineExperiment({
+    variants: ['control', 'hold'] as const,
+    default: 'control',
+    description:
+      'Holiday arcade round start. control = clock runs from Play. hold = game waits for the first tap/press before the clock moves. Conversion = rounds that end with a non-zero count (latkes served, doughnuts caught…).',
+  }),
+
+  /**
+   * Holiday arcade solo results. The results screen is a bare number with
+   * nothing to aim for next round.
+   * control = today's results (score, best, play again).
+   * stars = 3 stars per game graded on the count the game celebrates (third
+   *   star = the game's own win line), "next star: 4/6 latkes served" on the
+   *   results, and the solo best shown as a pill while playing.
+   * Conversion = players with a 2nd solo round of the same game in a visit
+   *   (growth:holiday_arcade_round_ended round_in_visit >= 2).
+   * Ship to PostHog: flag key = 'exp-arcade-star-goals-v1', 50/50 rollout.
+   */
+  'exp-arcade-star-goals-v1': defineExperiment({
+    variants: ['control', 'stars'] as const,
+    default: 'control',
+    description:
+      'Holiday arcade solo goals. control = score + best only. stars = 3 stars per game, next-star goal on results, best-score pill while playing. Conversion = second round of the same game in a visit.',
+  }),
 } as const;
 
 export type ExperimentKey = keyof typeof EXPERIMENTS;

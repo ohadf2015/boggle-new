@@ -3,7 +3,9 @@ import { comboMult, newPace, stepPace, type Pace } from './kit/pace';
 
 export type CatchKind = 'dough' | 'golden' | 'burnt';
 
-export const CATCH = { plateY: 1150, floorY: 1290, halfPlate: 120, minX: 90, maxX: 678, plateMin: 175, plateMax: 593 } as const;
+// Doughnuts fall in the open middle of the bakery: phones crop the art's sides,
+// and drops at x 90/678 landed over the side shelves or half off screen.
+export const CATCH = { plateY: 1150, floorY: 1290, halfPlate: 120, minX: 165, maxX: 603, plateMin: 175, plateMax: 593 } as const;
 export const FRENZY_S = 5;
 const STUN_S = 0.6;
 const PLATE_SPEED = 2600;
@@ -131,7 +133,10 @@ export function stepCatch(g: CatchGame, dt: number): void {
     const prevY = it.y;
     it.y += it.vy * dt;
     it.x += it.vx * dt;
-    if (it.x < CATCH.minX || it.x > CATCH.maxX) it.vx = -it.vx;
+    if (it.x < CATCH.minX || it.x > CATCH.maxX) {
+      it.x = Math.max(CATCH.minX, Math.min(CATCH.maxX, it.x));
+      it.vx = -it.vx;
+    }
     if (prevY < CATCH.plateY && it.y >= CATCH.plateY && Math.abs(it.x - g.plate.x) <= CATCH.halfPlate) {
       land(g, it);
       return false;

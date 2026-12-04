@@ -1,6 +1,6 @@
 import type { Container, Graphics, Sprite } from 'pixi.js';
 import { classifyGesture, type PointerSample } from '@/lib/holidays/arcade/kit/gesture';
-import { ARENA, launch, letterGelt, newSpinGame, nudge, SPIN_ROUNDS, stepSpin, type DreidelSide, type Top } from '@/lib/holidays/arcade/spin';
+import { ARENA, launch, letterGelt, newSpinGame, nudge, SPIN_ROUNDS, steer, stepSpin, type DreidelSide, type Top } from '@/lib/holidays/arcade/spin';
 import type { KitCtx, Scene } from '../../kit/types';
 import { neoColor } from '../../kit/neoColor';
 import { ambience, backdrop, burstPreset, fadeAway, finale, glow, levelUp, popIn, reporter, sprite, type TurnOpts } from './common';
@@ -10,6 +10,7 @@ export const SPIN_ART = ['bg-dreidel', 'spr-dreidel-blue', 'spr-dreidel-red', 's
 const LETTER: Record<DreidelSide, string> = { nun: 'נ', gimel: 'ג', hei: 'ה', shin: 'ש', pe: 'פ' };
 const CANDLES = [[190, 500], [575, 500], [150, 760], [615, 760], [290, 905], [480, 905]];
 const SPRITE_H = 118;
+const TAP_S = 0.18;
 
 interface View {
   top: Top;
@@ -45,6 +46,7 @@ export function createSpinScene(ctx: KitCtx, opts: TurnOpts): Scene {
   let views: View[] = [];
   let press: PointerSample | null = null;
   let drag: PointerSample | null = null;
+  let hold: { x: number; y: number; t: number } | null = null;
   let clock = 0;
   let aimIdle = 0;
   let nagged = false;
@@ -214,6 +216,10 @@ export function createSpinScene(ctx: KitCtx, opts: TurnOpts): Scene {
         aimIdle = 0;
         nagged = false;
       }
+      if (hold && g.phase === 'spinning') {
+        hold.t += dt;
+        if (hold.t > TAP_S) steer(g, hold.x, hold.y, dt);
+      } else if (g.phase !== 'spinning') hold = null;
       stepSpin(g, dt);
       handle();
       sync();
@@ -221,12 +227,12 @@ export function createSpinScene(ctx: KitCtx, opts: TurnOpts): Scene {
       syncCoins();
       embers(dt);
       flames.forEach((f, i) => { f.alpha = 0.7 + 0.3 * Math.sin(clock * 9 + i * 2.1); });
-      report.hud({ score: g.score, left: 0, combo: g.kos, round: Math.min(SPIN_ROUNDS, g.round + 1), rounds: SPIN_ROUNDS, pushes: g.phase === 'spinning' ? g.pushes : undefined });
-      if (g.phase === 'over') finale(ctx, opts, report, { score: g.score, won: g.wins >= 2 }, opts.say(g.wins >= 2 ? 'spin.finaleWin' : 'spin.finale', { n: g.wins }));
+      report.hud({ score: g.score, left: 0, combo: g.kos, round: Math.min(SPIN_ROUNDS, g.round + 1), rounds: SPIN_ROUNDS, pushes: g.phase === 'spinning' ? Math.ceil(g.pushes) : undefined });
+      if (g.phase === 'over') finale(ctx, opts, report, { score: g.score, won: g.wins >= 2, stat: g.wins, recap: { wins: g.wins, kos: g.kos, gelt: g.geltGrabbed } }, opts.say(g.wins >= 2 ? 'spin.finaleWin' : 'spin.finale', { n: g.wins }));
     },
     pointerDown(p) {
       if (g.phase === 'spinning') {
-        nudge(g, p.x, p.y);
+        hold = { x: p.x, y: p.y, t: 0 };
         return;
       }
       if (g.phase !== 'aim') return;
@@ -235,8 +241,18 @@ export function createSpinScene(ctx: KitCtx, opts: TurnOpts): Scene {
     },
     pointerMove(p) {
       if (press) drag = p;
+      if (hold) {
+        hold.x = p.x;
+        hold.y = p.y;
+      }
     },
     pointerUp(p) {
+      if (hold) {
+        // A quick tap still gives one sharp push; a held finger already steered.
+        if (hold.t <= TAP_S && g.phase === 'spinning') nudge(g, p.x, p.y);
+        hold = null;
+        return;
+      }
       if (!press || g.phase !== 'aim') return;
       const gesture = classifyGesture(press, p);
       press = null;

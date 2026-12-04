@@ -14,6 +14,12 @@ export interface RoundEnd {
   players?: number;
   champion?: string;
   championScore?: number;
+  /** The first player's count the star goals grade (latkes served, tower height…). */
+  stat?: number;
+  /** Whether the first player made any move at all this round. */
+  moved?: boolean;
+  /** Solo round counts for the results recap (holiday.arcade.recap.<key>). */
+  recap?: Record<string, number>;
 }
 
 export type Settle =

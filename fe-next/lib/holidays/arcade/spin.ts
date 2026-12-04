@@ -10,7 +10,10 @@ export const TOP_R = 34;
 export const SPIN_ROUNDS = 6;
 export const KO_POINTS = 150;
 export const GELT_COIN = 25;
+/** Push budget per round: a tap spends 1, holding a finger down steers and spends 1 per second. */
 const PUSHES = 3;
+const STEER_ACCEL = 1500;
+const STEER_MAX_SPEED = 900;
 const KO_WINDOW_S = 1.5;
 const MEGA = 1.35;
 export const PLACE_POINTS = [300, 100, 30, 0];
@@ -173,9 +176,30 @@ export function nudge(g: SpinGame, x: number, y: number): boolean {
   const dx = x - you.body.position.x;
   const dy = y - you.body.position.y;
   const d = Math.hypot(dx, dy) || 1;
-  Body.setVelocity(you.body, { x: you.body.velocity.x + (dx / d) * toStep(560), y: you.body.velocity.y + (dy / d) * toStep(560) });
-  g.pushes -= 1;
+  const share = Math.min(1, g.pushes);
+  Body.setVelocity(you.body, { x: you.body.velocity.x + (dx / d) * toStep(560 * share), y: you.body.velocity.y + (dy / d) * toStep(560 * share) });
+  g.pushes = Math.max(0, g.pushes - 1);
   g.events.push({ type: 'nudge', x: you.body.position.x, y: you.body.position.y });
+  return true;
+}
+
+/**
+ * Hold-to-steer: while a finger stays down your dreidel keeps accelerating
+ * toward it, spending the round's push budget at 1 per second.
+ */
+export function steer(g: SpinGame, x: number, y: number, dt: number): boolean {
+  const you = g.tops.find((t) => t.you);
+  if (g.phase !== 'spinning' || g.pushes <= 0 || !you || you.letter) return false;
+  const dx = x - you.body.position.x;
+  const dy = y - you.body.position.y;
+  const d = Math.hypot(dx, dy);
+  if (d < you.r) return true;
+  const used = Math.min(dt, g.pushes);
+  const v = { x: you.body.velocity.x + (dx / d) * toStep(STEER_ACCEL * used), y: you.body.velocity.y + (dy / d) * toStep(STEER_ACCEL * used) };
+  const speed = Math.hypot(v.x, v.y);
+  const cap = toStep(STEER_MAX_SPEED);
+  Body.setVelocity(you.body, speed > cap ? { x: (v.x / speed) * cap, y: (v.y / speed) * cap } : v);
+  g.pushes = Math.max(0, g.pushes - used);
   return true;
 }
 

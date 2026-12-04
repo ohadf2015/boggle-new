@@ -219,7 +219,7 @@ export function createDashScene(ctx: KitCtx, opts: TurnOpts): Scene {
       sync(dt);
       snow(dt);
       report.hud({ score: g.score, left: Math.ceil(g.seconds - g.time), combo: g.combo, mult: comboMult(g.combo) });
-      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.collected >= 40 }, opts.say(g.collected >= 40 ? 'dash.finaleWin' : 'dash.finale'));
+      if (g.over) finale(ctx, opts, report, { score: g.score, won: g.collected >= 40, stat: g.collected, recap: { collected: g.collected, nearMisses: g.nearMisses, bestCombo: g.bestCombo } }, opts.say(g.collected >= 40 ? 'dash.finaleWin' : 'dash.finale'));
     },
     pointerDown() {
       hold(g, true);

@@ -168,3 +168,27 @@ describe('Dreidel Spin-Off', () => {
     expect(aimed / 30).toBeGreaterThan((mashed / 30) * 1.3);
   });
 });
+
+describe('dreidel hold-to-steer', () => {
+  it('Given a held finger, then your dreidel keeps speeding toward it and the push budget drains by time held', async () => {
+    const { steer } = await import('../spin');
+    const g = newSpinGame(3, 'IL');
+    launch(g, 0, -300);
+    const you = g.tops.find((t) => t.you)!;
+    const target = { x: you.body.position.x + 220, y: you.body.position.y };
+    const before = you.body.velocity.x;
+    for (let i = 0; i < 30; i++) expect(steer(g, target.x, target.y, 1 / 60)).toBe(true);
+    expect(you.body.velocity.x).toBeGreaterThan(before);
+    expect(g.pushes).toBeCloseTo(2.5, 5);
+    for (let i = 0; i < 400; i++) steer(g, target.x, target.y, 1 / 60);
+    expect(g.pushes).toBe(0);
+    expect(steer(g, target.x, target.y, 1 / 60)).toBe(false);
+    expect(nudge(g, 0, 0)).toBe(false);
+  });
+
+  it('Given steering before launch, then nothing moves', async () => {
+    const { steer } = await import('../spin');
+    const g = newSpinGame(3, 'IL');
+    expect(steer(g, 0, 0, 1 / 60)).toBe(false);
+  });
+});
