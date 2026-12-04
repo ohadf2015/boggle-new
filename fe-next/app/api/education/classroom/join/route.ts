@@ -16,6 +16,7 @@ import { honorRehearsalJoin } from '@/lib/education/paidDay0';
 import { joinNameLocale, moderateJoinName } from '@/lib/education/joinNameModeration';
 import { deriveGuestUsername } from '@/lib/education/guestStudent';
 import { notifyFirstStudent } from '@/lib/education/firstStudentEmail';
+import { findReclaimableSeat, reclaimSeat } from '@/lib/education/seatReclaim';
 
 const TEACHER_OWN_CLASS = 'TEACHER_OWN_CLASS';
 
@@ -202,6 +203,13 @@ export async function POST(request: NextRequest) {
     // free roster cap; see lib/education/liveLessonSeats.ts. A locked lobby still counts:
     // the student is enrolled and then told the room is locked.
     const liveLesson = Boolean(ownLiveGameCode);
+    // A guest typing the name of their own idle seat (wiped school PC, new device) takes it
+    // back rather than being refused as "name taken". See lib/education/seatReclaim.ts.
+    let reclaimFrom: string | null = null;
+    const lookForSeat = async () =>
+      typedName && rehearsal !== true
+        ? findReclaimableSeat(createAdminClient(), classroom.id, shownName, { liveGameCode: ownLiveGameCode })
+        : null;
 
     if (!userId) {
       // The browser already minted this guest and sent that session. Minting
@@ -211,8 +219,12 @@ export async function POST(request: NextRequest) {
         logger.error('classroom join: presented session did not verify; not minting a second identity');
         return NextResponse.json({ error: 'Not authenticated', code: 'SESSION_MISMATCH' }, { status: 401 });
       }
-      const seat = await canAddStudent(classroom.id, { liveLesson });
-      if (seatRefused(seat)) return fullClass();
+      reclaimFrom = await lookForSeat();
+      // Taking back a seat needs no new one.
+      if (!reclaimFrom) {
+        const seat = await canAddStudent(classroom.id, { liveLesson });
+        if (seatRefused(seat)) return fullClass();
+      }
       const { data: authData, error: authError } = await supabase.auth.signInAnonymously({
         options: { data: guestSignInData(guestName) },
       });
@@ -259,8 +271,11 @@ export async function POST(request: NextRequest) {
         .maybeSingle();
       if (existing) return alreadyMember();
 
-      const studentCapCheck = await canAddStudent(classroom.id, { liveLesson });
-      if (seatRefused(studentCapCheck)) return fullClass();
+      reclaimFrom = await lookForSeat();
+      if (!reclaimFrom) {
+        const studentCapCheck = await canAddStudent(classroom.id, { liveLesson });
+        if (seatRefused(studentCapCheck)) return fullClass();
+      }
     }
 
     // Membership writes are service-role only; the database re-checks the seat cap atomically.
@@ -269,6 +284,22 @@ export async function POST(request: NextRequest) {
       logger.error('classroom join: service role key not configured');
       return NextResponse.json({ error: 'Failed to join classroom' }, { status: 500 });
     }
+    // The database re-checks every rule before it moves the seat; on any refusal this is an ordinary join.
+    if (reclaimFrom && (await reclaimSeat(admin, { classroomId: classroom.id, fromStudentId: reclaimFrom, toStudentId: userId! }))) {
+      if (lockedOutOfLiveGame) return lockedOut();
+      return NextResponse.json(
+        {
+          message: 'Welcome back',
+          classroomId: classroom.id,
+          alreadyMember: true,
+          seatReclaimed: true,
+          ...endedVerdict,
+          ...(liveGameCode ? { gameCode: liveGameCode } : {}),
+        },
+        { status: 200 }
+      );
+    }
+
     // A client-minted guest already carries the typed name; replace it before the roster sees it.
     if (user && nameReplaced) {
       const username = deriveGuestUsername(shownName);

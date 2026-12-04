@@ -26,6 +26,8 @@ export interface JoinClassroomResult {
   suggestedName?: string;
   /** Set to true when the student is already enrolled in the classroom. */
   alreadyMember?: boolean;
+  /** A returning guest on a new device was handed back their own idle seat (lib/education/seatReclaim.ts). */
+  seatReclaimed?: boolean;
   /** The code was an ended game's: the server enrolled them in that class instead. */
   endedSessionCode?: boolean;
   /** The server replaced the typed name (moderation); store this one, not what was typed. */
@@ -144,13 +146,14 @@ export function useJoinClassroom() {
       // `gameCode` is present only when the student joined by typing the LIVE GAME code
       // (the one on the projector) rather than the permanent roster code. It is the room
       // they should walk straight into — being on the roster is not the thing they came for.
-      const { classroomId, gameCode, alreadyMember, endedSessionCode, displayName } = await response.json();
+      const { classroomId, gameCode, alreadyMember, seatReclaimed, endedSessionCode, displayName } = await response.json();
 
       return {
         success: true,
         classroomId,
         ...(gameCode ? { gameCode } : {}),
         ...(alreadyMember ? { alreadyMember } : {}),
+        ...(seatReclaimed === true ? { seatReclaimed: true } : {}),
         ...(endedSessionCode ? { endedSessionCode: true } : {}),
         ...(typeof displayName === 'string' && displayName ? { displayName } : {}),
       };

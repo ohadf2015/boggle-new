@@ -16,6 +16,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const mockFrom = vi.fn();
+// The idle-seat hand-back has its own tests (route.seatReclaim.test.ts); here a clash stays a clash.
+vi.mock('@/lib/education/seatReclaim', () => ({ findReclaimableSeat: vi.fn(async () => null) }));
 const mockCreateAdminClient = vi.fn(() => ({ from: mockFrom }));
 vi.mock('@/utils/supabase/admin', () => ({
   createAdminClient: () => mockCreateAdminClient(),
