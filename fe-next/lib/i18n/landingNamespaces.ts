@@ -135,4 +135,8 @@ export const LANDING_EXTRA_KEYS = [
   'avatarChest.chestOnlyHint',
   'progression.unlock.atLevel',
   'progression.unlock.upNext',
+  // Cosmetic unlock toast (useUnlockNotifier runs on the home and keeps the `t` it fired with).
+  'cosmetics.unlockedLabel',
+  'cosmetics.equipCta',
+  'cosmetics.items',
 ] as const;
