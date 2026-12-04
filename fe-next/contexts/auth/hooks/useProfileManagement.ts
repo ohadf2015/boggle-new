@@ -264,14 +264,12 @@ export function useProfileManagement({
       // that left before the session token was attached comes back empty for a real row.
       const isMissingRow = (err: typeof profileError) => err?.code === 'PGRST116';
       if (!profileData) {
-        if (!isMissingRow(profileError)) {
-          logger.warn('AUTH', `Profile read for ${userId} returned nothing — retrying once`);
-        }
+        const firstError = profileError;
         ({ data: profileData, error: profileError } = await getProfile(userId));
         if (!profileData && !isMissingRow(profileError)) {
           logger.error(
             'AUTH',
-            `Profile unavailable for ${userId} after retry: ${JSON.stringify(profileError) ?? 'no error, no rows'}`
+            `Profile unavailable for ${userId} after retry: ${JSON.stringify(profileError) ?? 'no error, no rows'} (first read: ${JSON.stringify(firstError) ?? 'no error, no rows'})`
           );
         }
       }
