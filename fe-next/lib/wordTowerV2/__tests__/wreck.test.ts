@@ -21,7 +21,9 @@ import {
   swingLeftPx,
   raidVerdict,
   revengeLedger,
+  damageMarks,
 } from '../wreck';
+import { removeBlockBody } from '../debris';
 import type { TowerBlock } from '../estateTower';
 import { applyLanding, createRun } from '../run';
 
@@ -276,6 +278,20 @@ describe('the swing connects (round 2: no contact, no raid)', () => {
     expect(down.size).toBe(wreckedCount(w));
     expect(down.size).toBeGreaterThan(0);
     for (const id of down) expect(w.ids).toContain(id);
+  });
+
+  it('given a downed floor that fell off the playfield, when the damage is painted, then it is skipped', () => {
+    const w = buildWreckWorldFromTower(stored(9));
+    run(w, 600);
+    hangBall(w);
+    run(w, w.quarterPeriodMs);
+    cutBall(w);
+    run(w, 3000);
+    const down = wreckedIds(w);
+    const [gone, ...kept] = [...down];
+    removeBlockBody(w.tower, gone);
+    const marks = damageMarks(w, down);
+    expect(marks.map((m) => m.seed)).toEqual(kept.map((id) => w.ids.indexOf(id) + 1));
   });
 
   it('given a standing tower, when the aftermath frames it, then the box is tight on the building, not the rig', () => {

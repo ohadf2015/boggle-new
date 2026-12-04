@@ -329,6 +329,20 @@ export function wreckedIds(w: WreckWorld): Set<string> {
   return out;
 }
 
+/** Where to paint each downed floor; a floor despawned off the playfield has no body left to mark. */
+export function damageMarks(
+  w: WreckWorld,
+  down: Iterable<string>,
+): Array<{ x: number; y: number; w: number; h: number; angle: number; seed: number }> {
+  const out = [];
+  for (const id of down) {
+    const b = w.tower.blocks.get(id);
+    if (!b) continue;
+    out.push({ x: b.position.x, y: b.position.y, w: b.bounds.max.x - b.bounds.min.x, h: BLOCK_HEIGHT_PX, angle: b.angle, seed: w.ids.indexOf(id) + 1 });
+  }
+  return out;
+}
+
 /**
  * Everything the building still is, standing floors and rubble alike.
  *
