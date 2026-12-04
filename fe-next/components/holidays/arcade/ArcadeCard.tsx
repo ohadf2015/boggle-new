@@ -1,6 +1,6 @@
 'use client';
 
-import { Tv, Users } from 'lucide-react';
+import { Play, Tv, Users } from 'lucide-react';
 import { isPartyGame } from '@/lib/holidays/arcade/party/games';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ARCADE_GAMES, type ArcadeGameId } from '@/lib/holidays/arcade/games';
@@ -20,7 +20,7 @@ export default function ArcadeCard({ game, wide, onPick, onWarm }: { game: Arcad
       onFocus={onWarm}
       className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border-[3px] border-black bg-neo-navy-light text-start shadow-hard-lg transition-transform duration-200 hover:-rotate-1 hover:scale-[1.02] active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard motion-reduce:transition-none motion-reduce:hover:transform-none"
     >
-      <span className={cn('relative block w-full overflow-hidden border-b-[3px] border-black', wide ? 'aspect-[16/9] sm:aspect-[4/5]' : 'aspect-[4/5]')}>
+      <span className={cn('relative block w-full overflow-hidden border-b-[3px] border-black', wide ? 'aspect-[2/1] sm:aspect-[4/5]' : 'aspect-square sm:aspect-[4/5]')}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={meta.bg} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,6 +34,9 @@ export default function ArcadeCard({ game, wide, onPick, onWarm }: { game: Arcad
           <Users className="size-3" aria-hidden="true" />
           {t('holiday.arcade.family.badge')}
         </span>
+        <span aria-hidden="true" className="absolute bottom-2 end-2 flex size-10 items-center justify-center rounded-xl border-[3px] border-black bg-neo-lime shadow-hard-sm transition-transform group-hover:-rotate-6">
+          <Play className="size-5 fill-black rtl:-scale-x-100" />
+        </span>
         {isPartyGame(game) && (
           <span className="absolute end-2 top-2 inline-flex items-center gap-1 rounded-full border-2 border-black bg-neo-cyan px-2 py-0.5 font-neo-display text-[11px] font-black uppercase text-neo-navy shadow-hard-sm">
             <Tv className="size-3" aria-hidden="true" />
@@ -41,9 +44,10 @@ export default function ArcadeCard({ game, wide, onPick, onWarm }: { game: Arcad
           </span>
         )}
       </span>
-      <span className="block flex-1 p-3">
-        <span className="block font-neo-display text-lg font-black leading-tight text-neo-white">{t(`holiday.arcade.${game}.title`)}</span>
-        <span className="mt-1 line-clamp-3 block text-xs font-bold leading-snug text-neo-white/75">{t(`holiday.arcade.${game}.blurb`)}</span>
+      {/* Cream label with a lime play stud: reads as a button you press, like the home tiles. */}
+      <span className="block flex-1 bg-neo-cream p-3 text-black">
+        <span className="block font-neo-display text-lg font-black leading-tight">{t(`holiday.arcade.${game}.title`)}</span>
+        <span className="mt-1 line-clamp-2 block text-xs font-bold leading-snug text-black/70">{t(`holiday.arcade.${game}.blurb`)}</span>
       </span>
     </button>
   );

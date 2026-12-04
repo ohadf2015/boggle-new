@@ -124,6 +124,7 @@ const sv = {
     "arcade": {
       "lobby": {
         "home": "Hem",
+        "playNow": "Spela nu",
         "night": "Kväll {n} av {total}",
         "day": "Paket {n} av {total}",
         "moreTitle": "Mer högtidskul",

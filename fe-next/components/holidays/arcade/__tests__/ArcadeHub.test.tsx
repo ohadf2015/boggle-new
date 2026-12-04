@@ -52,6 +52,20 @@ describe('ArcadeHub', () => {
     expect(push).toHaveBeenCalledWith('/he/holiday-arcade?g=catch', { scroll: false });
   });
 
+  it('Given the hub, then the games come right after the poster, whose play button opens the first game, and the holiday track waits below them', () => {
+    holiday.mockReturnValue({ holiday: 'hanukkah', resolved: true });
+    render(<ArcadeHub />);
+    const poster = screen.getByTestId('arcade-poster');
+    const firstGame = screen.getByTestId('arcade-pick-latke');
+    const track = document.getElementById('holiday-event')!;
+    expect(poster.compareDocumentPosition(firstGame) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(firstGame.compareDocumentPosition(track) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.pointerDown(screen.getByTestId('arcade-play-now'));
+    expect(prefetch).toHaveBeenCalledWith('latke');
+    fireEvent.click(screen.getByTestId('arcade-play-now'));
+    expect(push).toHaveBeenCalledWith('/he/holiday-arcade?g=latke', { scroll: false });
+  });
+
   it('Given a shared link to the other holiday game or a retired word game, then the hub ignores it', () => {
     search = 'g=dash';
     holiday.mockReturnValue({ holiday: 'hanukkah', resolved: true });

@@ -124,6 +124,7 @@ const es = {
     "arcade": {
       "lobby": {
         "home": "Inicio",
+        "playNow": "Jugar ya",
         "night": "Noche {n} de {total}",
         "day": "Regalo {n} de {total}",
         "moreTitle": "Más diversión festiva",

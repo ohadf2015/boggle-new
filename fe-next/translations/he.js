@@ -124,6 +124,7 @@ const he = {
     "arcade": {
       "lobby": {
         "home": "בית",
+        "playNow": "שחקו עכשיו",
         "night": "נר {n} מתוך {total}",
         "day": "מתנה {n} מתוך {total}",
         "moreTitle": "עוד כיף של חג",

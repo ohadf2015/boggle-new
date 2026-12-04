@@ -127,6 +127,7 @@ const ru = {
     "arcade": {
       "lobby": {
         "home": "Главная",
+        "playNow": "Играть сейчас",
         "night": "Вечер {n} из {total}",
         "day": "Подарок {n} из {total}",
         "moreTitle": "Ещё больше праздника",

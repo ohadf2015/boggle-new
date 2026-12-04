@@ -131,3 +131,9 @@
 @media (prefers-reduced-motion: reduce) {
   .bulb { animation: none; }
 }
+
+/* The poster's halftone dots, as on the home poster. */
+.posterDots {
+  background-image: radial-gradient(rgb(0 0 0 / 0.16) 1.5px, transparent 1.6px);
+  background-size: 16px 16px;
+}
