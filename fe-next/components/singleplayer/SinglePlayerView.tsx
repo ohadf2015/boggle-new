@@ -76,6 +76,13 @@ export interface SinglePlayerGameState {
   minWordLength: number; // Classic floor: 3 (2 in Japanese)
   /** First round: find one real word, then the 60s clock. No bots, no start gate. */
   coach?: boolean;
+  /**
+   * Seconds the coach may hold the clock. 0 = clock runs immediately.
+   * Undefined keeps the historical "hold until the first word" behavior
+   * (single-player bare entry). Quick Play passes 0: a frozen 0:45 reads as
+   * a broken game and first-timers leave before the hint used to appear.
+   */
+  coachHoldCapSec?: number;
   /** Search/SEO lander: skip the lesson, clock runs, one inline hint. */
   shortCoach?: boolean;
 }

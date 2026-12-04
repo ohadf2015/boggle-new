@@ -114,6 +114,8 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
   gameplayFocusMode = false,
   clientAuthoritative = false,
   soloGoldenLetters,
+  /** Planted-word swipe on a coached quick round. Default off — MP renders as before. */
+  coachHintPath,
 
   // Achievement dock
   children,
@@ -693,6 +695,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
     wordHuntEliminatedPlayers,
     onWordHuntGuess,
     goldenLetters: soloGoldenLetters ?? goldenLetters,
+    coachHintPath,
     roundEvent,
     eventTiles,
     rushTiles,

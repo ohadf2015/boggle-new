@@ -168,7 +168,16 @@ export function useSinglePlayerCore({
   const coach = !!settings.coach;
   const awaitingStart = startsBehindGate(settings.mode, coach, !!settings.shortCoach) && !started;
   const validWordCount = foundWords.filter((fw) => fw.isValid === true).length;
-  const clockHeldForCoach = coachClockHeld(coach, validWordCount);
+  // Undefined cap = hold until the first word (single-player). 0 = don't hold.
+  const holdCapSec = settings.coachHoldCapSec;
+  const [holdExpired, setHoldExpired] = useState(() => holdCapSec === 0);
+  useEffect(() => {
+    if (!coach || holdCapSec == null || holdCapSec <= 0) return;
+    const id = setTimeout(() => setHoldExpired(true), holdCapSec * 1000);
+    return () => clearTimeout(id);
+  }, [coach, holdCapSec]);
+  const clockHeldForCoach =
+    coachClockHeld(coach, validWordCount) && holdCapSec !== 0 && !holdExpired;
   const handleStart = useCallback(() => setStarted(true), []);
   const held = isPaused || awaitingStart;
   // Read once: the "first game played" flag is written at game END.

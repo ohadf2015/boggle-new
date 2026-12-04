@@ -7,9 +7,10 @@
  * a warm-up. So onboarding now ends inside the actual engine.
  *
  * The first game is one coached Quick Play classic round, started straight
- * from the link (no wheel tap): a known word planted on the board, the clock
- * held until the first word, a hint if they stall. `coach=1` is ignored for a
- * device that has already finished a quick round (QuickPlayHub).
+ * from the link (no wheel tap): a known word planted on the board and named
+ * immediately, the clock running (a frozen clock read as a broken game),
+ * the round ending on that first word or after a short stall if none lands.
+ * `coach=1` is ignored for a device that has already finished a quick round.
  *
  * One function, because OnboardingFlow reaches "onboarding done" from three
  * different handlers — style-complete, quick-start, and the Play Now skip. Three

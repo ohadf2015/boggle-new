@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { popFor, rareTierFor, COACH_IDLE_HINT_SEC, COACH_ROUND_SECONDS } from '../roundPops';
+import { popFor, rareTierFor, COACH_IDLE_HINT_SEC, COACH_NO_WORD_FINISH_SEC, COACH_ROUND_SECONDS } from '../roundPops';
 
 const base = { points: 10, multiplier: 1, validCount: 3, coach: false };
 
@@ -24,8 +24,10 @@ describe('popFor', () => {
     expect(popFor({ ...base, word: 'ate' })).toBeNull();
   });
 
-  it('keeps the coach timings gentle', () => {
-    expect(COACH_IDLE_HINT_SEC).toBe(10);
+  it('names the planted word immediately and still ends a wordless coach round', () => {
+    expect(COACH_IDLE_HINT_SEC).toBe(0);
+    expect(COACH_NO_WORD_FINISH_SEC).toBeGreaterThan(0);
+    expect(COACH_NO_WORD_FINISH_SEC).toBeLessThan(15);
     expect(COACH_ROUND_SECONDS).toBeLessThan(60);
   });
 });
