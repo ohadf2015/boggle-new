@@ -83,7 +83,7 @@ export function YouCard({ userId, avatarConfig, rank, score, leaderboard, onPlay
           {safeToLocaleString(gap, language)}
         </span>
         <span className="shrink-0">{t('leaderboard.toCatch')}</span>
-        <span className="truncate font-bold text-neo-white">{above.display_name || above.username}</span>
+        <span dir="auto" className="min-w-0 truncate font-bold text-neo-white">{above.display_name || above.username}</span>
       </p>
     );
   } else {
@@ -104,8 +104,9 @@ export function YouCard({ userId, avatarConfig, rank, score, leaderboard, onPlay
           <p className="text-xs font-bold uppercase tracking-wider text-neo-cream/60">{t('leaderboard.you')}</p>
           <div className="mt-1 flex flex-wrap items-center gap-2">
             <TierBadge tier={tier} size="sm" showLabel />
-            <span className="text-sm tabular-nums text-neo-cream/80">
-              {safeToLocaleString(score, language)} {t('leaderboard.points')}
+            <span className="text-sm text-neo-cream/80">
+              <span className="font-neo-display text-base font-black tabular-nums text-neo-white">{safeToLocaleString(score, language)}</span>{' '}
+              {t('leaderboard.points')}
             </span>
           </div>
         </div>

@@ -44,8 +44,8 @@ export const SeasonLeaderboardTabs: React.FC<SeasonLeaderboardTabsProps> = ({
       role="tablist"
       aria-label="Leaderboard scope"
       className={`
-        inline-flex gap-1 p-1 rounded-neo border-neo border-black
-        bg-neo-navy shadow-hard-sm overflow-x-auto
+        grid w-full grid-cols-3 gap-1 p-1 rounded-neo border-neo border-black
+        bg-neo-navy shadow-hard-sm sm:inline-flex sm:w-auto
         ${className}
       `}
     >
@@ -59,8 +59,10 @@ export const SeasonLeaderboardTabs: React.FC<SeasonLeaderboardTabsProps> = ({
             aria-selected={isActive}
             onClick={() => onChange(key)}
             className={`
-              inline-flex items-center gap-1.5 px-3 py-2
-              rounded-neo border-neo border-black font-neo-display text-sm
+              flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-0.5 px-1.5 py-1.5
+              text-center font-neo-display text-xs font-bold leading-tight
+              sm:min-h-0 sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm
+              rounded-neo border-neo border-black
               transition motion-reduce:transition-none
               hover:shadow-hard
               active:translate-y-0.5 active:shadow-hard-pressed
@@ -70,7 +72,7 @@ export const SeasonLeaderboardTabs: React.FC<SeasonLeaderboardTabsProps> = ({
                 : 'bg-neo-navy-light text-neo-white hover:bg-neo-navy'}
             `}
           >
-            <Icon className="w-4 h-4" />
+            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
             {t(labelKey)}
           </button>
         );
