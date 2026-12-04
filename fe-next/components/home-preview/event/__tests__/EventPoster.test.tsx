@@ -35,13 +35,14 @@ describe('EventPoster', () => {
     __resetHolidayStore();
   });
 
-  it('given today, then the poster wears the day theme and shows the puzzle number', () => {
+  it('given today, then the poster wears the day theme and no puzzle number', () => {
     renderPoster();
     const hero = screen.getByTestId('hp-hero');
     const theme = pickEventTheme(DAY);
     expect(hero.getAttribute('data-theme')).toBe(theme.id);
     expect(hero.className).toContain(theme.bg);
-    expect(screen.getByTestId('hp-event-number').textContent).toContain(String(getPuzzleNumber(DAY)));
+    expect(screen.queryByTestId('hp-event-number')).toBeNull();
+    expect(screen.getByTestId('hp-hero').textContent).not.toContain(String(getPuzzleNumber(DAY)));
     expect(screen.getByTestId('hp-event-mascot').getAttribute('src')).toBe(theme.art);
   });
 
@@ -63,7 +64,6 @@ describe('EventPoster', () => {
     renderPoster({ day: null });
     expect(screen.getByTestId('hp-hero').getAttribute('data-theme')).toBe('pending');
     expect(screen.queryByTestId('hp-event-mascot')).toBeNull();
-    expect(screen.getByTestId('hp-event-number').textContent).toBe('');
   });
 
   it('given an unplayed day, then phones get the slider and desktop gets a plain button', () => {
@@ -146,11 +146,10 @@ describe('EventPoster', () => {
     expect(SLIDE_WORDS.en).toContain(word);
   });
 
-  it('given a phone, then the number and mascot box scales with the room left so the slide fits, class bar or not', () => {
+  it('given a phone, then the mascot box scales with the room left so the slide fits, class bar or not', () => {
     renderPoster({ top: <div data-testid="home-teacher-class-card" /> });
     expect(screen.getByTestId('hp-event-stage').className).toContain('max-lg:[container-type:size]');
     expect(screen.getByTestId('hp-hero').className).not.toContain('h-auto');
-    expect(screen.getByTestId('hp-event-number').className).toContain('cqh');
   });
 
   it('given quick play, then it keeps the first-game funnel event and hands a new player to onboarding', () => {
@@ -218,9 +217,8 @@ describe('EventPoster', () => {
     expect(takeWorldArrival()).toMatchObject({ art: '/holidays/m-hanukkah.webp', bg: 'bg-neo-holiday-blue' });
   });
   describe('nothing jumps while the home loads', () => {
-    it('given a server-painted poster, then the number, mascot, tag and slide do not replay their entrance but keep their idle motion', () => {
+    it('given a server-painted poster, then the mascot, tag and slide do not replay their entrance but keep their idle motion', () => {
       renderPoster({ animate: true, enter: false });
-      expect(screen.getByTestId('hp-event-number').className).not.toMatch(/slam/);
       expect(screen.getByTestId('hp-event-mascot').parentElement?.parentElement?.className).not.toMatch(/drop/);
       expect(screen.getByTestId('hp-event-track').className).not.toMatch(/rise/);
       expect(screen.getByTestId('hp-event-launch').className).not.toMatch(/rise/);
@@ -232,7 +230,6 @@ describe('EventPoster', () => {
 
     it('given a client navigation to home, then the entrance plays', () => {
       renderPoster({ animate: true });
-      expect(screen.getByTestId('hp-event-number').className).toMatch(/slam/);
       expect(screen.getByTestId('hp-event-mascot').parentElement?.parentElement?.className).toMatch(/drop/);
       expect(screen.getByTestId('hp-event-track').className).toMatch(/rise/);
     });

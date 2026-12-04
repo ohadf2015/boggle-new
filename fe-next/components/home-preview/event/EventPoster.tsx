@@ -7,7 +7,7 @@ import { Check, ChevronsRight, Play, Users } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { dailyHubFromHome, holdWipe, leaveForWorld } from '@/components/daily/world/arrival';
-import { getPuzzleNumber, getSecondsUntilNextDaily } from '@/utils/dailyChallenge/dateUtils';
+import { getSecondsUntilNextDaily } from '@/utils/dailyChallenge/dateUtils';
 import { formatTimeHHMMSS } from '@/shared/utils/timeFormatting';
 import { quickPlayHref } from '@/lib/quickPlay/startMode';
 import { quickRoundsPlayed } from '@/lib/quickPlay/guestProgress';
@@ -44,9 +44,9 @@ export interface EventPosterProps {
   /** A teacher's class bar: its own row on top on a phone, between the tag and the chip on desktop. Renders nothing for anyone else. */
   top?: ReactNode;
   /**
-   * Play the entrance (tag slab, number slam, mascot drop, slide rise). Only when the poster was not
-   * already on screen: after a server paint, replaying it made the number and mascot vanish and fly
-   * back in once the page woke up. The idle loops (sway, float, digits, twinkles) follow `animate`.
+   * Play the entrance (tag slab, mascot drop, slide rise). Only when the poster was not
+   * already on screen: after a server paint, replaying it made the mascot vanish and fly
+   * back in once the page woke up. The idle loops (sway, float, twinkles) follow `animate`.
    */
   enter?: boolean;
 }
@@ -160,7 +160,6 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
   const reveal = pull.shown;
   const streakKnown = !streakLoading;
   const streakLabel = streak > 0 ? (atRisk ? t('dailyStreak.flame.atRisk', { n: streak }) : t('homePlay.event.streakDays', { n: streak })) : t('homePlay.event.streakStart');
-  const number = day ? getPuzzleNumber(day) : null;
 
   return (
     <section
@@ -198,23 +197,8 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
         {chip}
       </div>
 
-      {/* On a phone this box is a size container: the number and the mascot scale with the room left, so the slide always fits, class bar or not. */}
+      {/* On a phone this box is a size container: the mascot scales with the room left, so the slide always fits, class bar or not. */}
       <div data-testid="hp-event-stage" className="relative min-h-[120px] flex-1 max-lg:[container-type:size] lg:static lg:flex lg:items-center lg:me-[360px]">
-        <p
-          data-testid="hp-event-number"
-          aria-hidden="true"
-          dir="ltr"
-          className={`absolute inset-x-0 top-[3%] -rotate-[5deg] text-center font-neo-display text-[min(44cqw,44cqh)] font-bold leading-[0.8] tracking-tighter lg:static lg:text-start lg:text-[min(16cqw,36dvh)] xl:text-[min(18cqw,40dvh)] ${entering ? styles.slam : ''}`}
-        >
-          {number === null ? '' : (
-            <span className="inline-block">
-              <span className="align-top text-[0.42em] opacity-80">#</span>
-              {String(number).split('').map((digit, i) => (
-                <span key={i} className={animate ? styles.digit : 'inline-block'} style={animate ? { animationDelay: `${1.5 + i * 0.18}s` } : undefined}>{digit}</span>
-              ))}
-            </span>
-          )}
-        </p>
 
         {theme ? (
           <div className={`absolute bottom-[26px] start-1/2 ${flying ? 'z-40' : ''} h-[min(68%,300px)] -translate-x-1/2 rtl:translate-x-1/2 lg:bottom-8 lg:end-[400px] lg:start-auto lg:h-[min(50%,340px)] lg:w-[250px] lg:translate-x-0 lg:rtl:translate-x-0 xl:end-[380px] xl:h-[min(72%,560px)] xl:w-[min(34cqw,460px)] ${entering ? styles.drop : ''}`}>
