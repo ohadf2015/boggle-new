@@ -10658,6 +10658,7 @@ const en = {
       "daysRemaining": "Days to your {tier} Chest: {n}",
       "claimReady": "Your {tier} Chest is ready!",
       "openedTitle": "Chest opened: this week's prize",
+      "lastWeekOpened": "Last week's chest",
       "claimButton": "Claim chest",
       "claimError": "Couldn't open your chest. Try again.",
       "tierBronze": "Bronze",

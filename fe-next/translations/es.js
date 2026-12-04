@@ -11233,6 +11233,7 @@ const es = {
       "daysRemaining": "¡{n} días más para tu cofre {tier}!",
       "claimReady": "¡Tu cofre {tier} está listo!",
       "openedTitle": "Cofre abierto: el premio de la semana",
+      "lastWeekOpened": "El cofre de la semana pasada",
       "claimButton": "Abrir cofre",
       "claimError": "No se pudo abrir el cofre. Inténtalo de nuevo.",
       "tierBronze": "Bronce",

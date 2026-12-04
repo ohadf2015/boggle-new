@@ -118,6 +118,11 @@ beforeEach(() => {
   }) as unknown as typeof fetch;
 });
 
+// Only the celebrate POSTs: analytics beacons from the app (session_start, quest_completed) can land
+// on the same fetch spy late, from a test that ran before, on a busy CI runner.
+const celebrateCalls = () =>
+  (global.fetch as ReturnType<typeof vi.fn>).mock.calls.filter((c) => String(c[0]).includes('/api/daily-missions/celebrate'));
+
 const EMPTY_DATA = {
   word_hunt_completed: false,
   adventure_completed: false,
@@ -416,7 +421,7 @@ describe('useDailyMissions — celebrate flow only fires for truly complete miss
     // let any pending effects / dynamic imports flush
     await new Promise(r => setTimeout(r, 0));
 
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect(celebrateCalls()).toHaveLength(0);
     expect(showQuestCompletionToast).not.toHaveBeenCalled();
   });
 
@@ -429,7 +434,7 @@ describe('useDailyMissions — celebrate flow only fires for truly complete miss
     const { result } = renderHook(() => useDailyMissions());
     await waitFor(() => expect(showQuestCompletionToast).toHaveBeenCalledTimes(1));
 
-    const bodies = (global.fetch as ReturnType<typeof vi.fn>).mock.calls.map(c => JSON.parse(c[1].body).key);
+    const bodies = celebrateCalls().map(c => JSON.parse(c[1].body).key);
     expect(bodies).toEqual(['adventure']);
     expect(result.current.isGrandSlam).toBe(false);
   });
@@ -442,10 +447,10 @@ describe('useDailyMissions — celebrate flow only fires for truly complete miss
 
     const { result } = renderHook(() => useDailyMissions());
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(celebrateCalls()).toHaveLength(2));
     await new Promise(r => setTimeout(r, 0));
 
-    const keys = (global.fetch as ReturnType<typeof vi.fn>).mock.calls.map(c => JSON.parse(c[1].body).key);
+    const keys = celebrateCalls().map(c => JSON.parse(c[1].body).key);
     expect(keys).not.toContain('grand_slam');
     expect(showQuestCompletionToast).not.toHaveBeenCalledWith(expect.objectContaining({ isGrandSlam: true }));
   });

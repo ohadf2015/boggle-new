@@ -12762,6 +12762,7 @@ const ru = {
       "daysRemaining": "Ещё {n} дн. до сундука ({tier})",
       "claimReady": "Сундук готов: {tier}",
       "openedTitle": "Сундук открыт: приз недели",
+      "lastWeekOpened": "Сундук прошлой недели",
       "claimButton": "Забрать сундук",
       "claimError": "Не удалось открыть сундук. Попробуй ещё раз.",
       "tierBronze": "Бронза",

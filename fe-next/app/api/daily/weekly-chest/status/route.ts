@@ -158,6 +158,8 @@ export async function GET(request: NextRequest) {
         part = await readChestPart(supabase, user.id, source, shown.cycle_start)
       }
       openedChest = {
+        // Which week it was: the card tells this week's opened chest from last week's.
+        cycleStart: shown.cycle_start,
         tier: shown.tier,
         coins: shown.contents?.coins,
         freezes: shown.contents?.freezes,

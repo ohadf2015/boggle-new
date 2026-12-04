@@ -17,8 +17,10 @@ import { EventStreak } from './EventStreak';
 import { pickEventTheme } from './eventThemes';
 import { usePullOpen, type PullVia } from './usePullOpen';
 import { useHolidayLook, type HolidayLook } from './holidayLook';
-import { pickSlideWord } from './slideWords';
+import { pickSlideWord, type SlidePick } from './slideWords';
 import styles from './eventMotion.module.css';
+
+const NO_LETTERS: string[] = [];
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -102,10 +104,12 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
 
   // A real word, a new one each visit, spelled out tile by tile as the tab moves. Picked after
   // mount: a random pick during render would differ between the server and the client.
-  const [letters, setLetters] = useState<string[]>([]);
+  // Each word comes with tile colors that match what it means (fire in flame colors, the sea in blues).
+  const [slide, setSlide] = useState<SlidePick | null>(null);
   useEffect(() => {
-    setLetters(pickSlideWord(lang));
+    setSlide(pickSlideWord(lang));
   }, [lang]);
+  const letters = slide?.letters ?? NO_LETTERS;
 
   const href = dailyHubFromHome(lang);
   useEffect(() => {
@@ -234,8 +238,13 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
             <span
               key={`${ch}-${i}`}
               data-testid="hp-event-tile"
-              className={`flex aspect-[10/11] w-[12.6%] max-w-[52px] items-center justify-center rounded-xl border-[3px] border-black font-neo-display text-[clamp(20px,6.4cqw,27px)] font-bold uppercase text-black shadow-[0_4px_0_0] shadow-neo-black lg:max-w-[64px] lg:text-3xl ${i % 2 ? 'rotate-3' : '-rotate-3'} ${cleared ? 'bg-neo-lime' : 'bg-white'} ${styles.tile} ${reveal > i ? styles.up : ''} ${opened && animate ? styles.cheer : ''}`}
-              style={opened ? { animationDelay: `${i * 45}ms` } : undefined}
+              className={`flex aspect-[10/11] w-[12.6%] max-w-[52px] items-center justify-center rounded-xl border-[3px] border-black font-neo-display text-[clamp(20px,6.4cqw,27px)] font-bold uppercase shadow-[0_4px_0_0] shadow-neo-black lg:max-w-[64px] lg:text-3xl ${i % 2 ? 'rotate-3' : '-rotate-3'} ${styles.tile} ${reveal > i ? styles.up : ''} ${opened && animate ? styles.cheer : ''}`}
+              data-theme={slide?.theme}
+              style={{
+                backgroundColor: slide?.tiles[i]?.bg ?? '#FFFFFF',
+                color: slide?.tiles[i]?.fg ?? '#000000',
+                ...(opened ? { animationDelay: `${i * 45}ms` } : {}),
+              }}
             >
               {ch}
             </span>

@@ -143,7 +143,12 @@ describe('EventPoster', () => {
     renderPoster();
     const tiles = screen.getByTestId('hp-hero').querySelectorAll('[data-testid="hp-event-tile"]');
     const word = [...tiles].map((el) => el.textContent).join('');
-    expect(SLIDE_WORDS.en).toContain(word);
+    const entry = SLIDE_WORDS.en.find((e) => e.word === word);
+    expect(entry).toBeDefined();
+    // Each tile wears its word's theme colors.
+    const theme = (tiles[0] as HTMLElement).dataset.theme;
+    expect(theme).toBe(entry?.theme);
+    for (const tile of tiles) expect((tile as HTMLElement).style.backgroundColor).not.toBe('');
   });
 
   it('given a phone, then the number and mascot box scales with the room left so the slide fits, class bar or not', () => {

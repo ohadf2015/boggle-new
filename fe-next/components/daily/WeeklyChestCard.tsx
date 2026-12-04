@@ -2,18 +2,17 @@
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { Calendar, Sparkles, Info } from 'lucide-react'
+import { Check, Sparkles, Info } from 'lucide-react'
 import { m, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { useWeeklyChest, type PendingChest } from '@/hooks/useWeeklyChest'
+import { useWeeklyChest, type PendingChest, type WeeklyChestState } from '@/hooks/useWeeklyChest'
 import posthog from '@/lib/analytics/lazyPosthog'
-import ChestProgressDots from './ChestProgressDots'
-import { StreakFreezeIndicator } from './results/StreakFreezeIndicator'
 import { CHEST_DAYS_REQUIRED } from '@/lib/daily/weeklyChest'
 import { WeeklyChestPlaceholder } from './WeeklyChestPlaceholder'
 import { CHEST_DROP_ODDS, weeklyChestSource } from '@/lib/avatar/chestDrops'
 import { RARITY_TOKENS } from '@/lib/avatar/rarity'
 import ChestItemPrize from '@/components/avatar/chest/ChestItemPrize'
+import motion from '@/components/home-preview/homeMotion.module.css'
 
 const WeeklyChestInfoModal = dynamic(() => import('./WeeklyChestInfoModal'), { ssr: false })
 
@@ -32,12 +31,27 @@ interface Props {
   onChestClaimed: (chest: PendingChest) => void
 }
 
+/**
+ * The weekly chest: five chunky day cells that fill on any five days of the week (the same
+ * server count the chest is claimed by), one status line, the prize inside, and the open button.
+ * The week strip and the freezes live on the streak card above it, so this card shows neither:
+ * two strips of the same week, built two ways, read as out of sync.
+ */
 export default function WeeklyChestCard({ onChestClaimed }: Props) {
+  return <WeeklyChestCardView chest={useWeeklyChest()} onChestClaimed={onChestClaimed} />
+}
+
+type ChestView = Pick<
+  WeeklyChestState,
+  'loading' | 'daysCompleted' | 'cycleStart' | 'isClaimable' | 'pendingChest' | 'openedChest' | 'projectedTier' | 'weekScore' | 'claiming' | 'claimError' | 'claim'
+>
+
+/** The card itself, fed the chest state (the hook's answer, or a fixed one for a preview). */
+export function WeeklyChestCardView({ chest, onChestClaimed }: Props & { chest: ChestView }) {
   const { t } = useLanguage()
   const {
     loading,
     daysCompleted,
-    completedDates,
     cycleStart,
     isClaimable,
     pendingChest,
@@ -47,11 +61,9 @@ export default function WeeklyChestCard({ onChestClaimed }: Props) {
     claiming,
     claimError,
     claim,
-    freezesAvailable,
-  } = useWeeklyChest()
+  } = chest
   const chestRef = useRef<HTMLButtonElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
-  const barRef = useRef<HTMLDivElement>(null)
   const [infoOpen, setInfoOpen] = useState(false)
 
   // Defensive: callers may receive partial / error payloads. Always render integers.
@@ -59,28 +71,14 @@ export default function WeeklyChestCard({ onChestClaimed }: Props) {
     ? Math.max(0, Math.min(7, Math.trunc(daysCompleted)))
     : 0
   // Any 5 days of the calendar week fill the chest (see lib/daily/weeklyChest).
+  const filled = Math.min(safeDays, CHEST_DAYS_REQUIRED)
   const remaining = Math.max(0, CHEST_DAYS_REQUIRED - safeDays)
-  const percent = Math.min(100, Math.round((safeDays / CHEST_DAYS_REQUIRED) * 100))
+  // The server keeps the latest opened chest for a week, so on a Monday it can be last week's.
+  // An older server sends no week: treat it as this week's, as before.
+  const openedThisWeek = !isClaimable && !!openedChest && (!openedChest.cycleStart || openedChest.cycleStart === cycleStart)
+  const openedLastWeek = !isClaimable && !!openedChest && !openedThisWeek
 
-  // Effects run once the real card is mounted (refs are null while loading).
-  // gsap is loaded on demand so guests and the hub's first load never pay for it.
-  // No opacity entrance: the placeholder → card swap is the appear (rules/60 Class 5).
-  useEffect(() => {
-    const bar = barRef.current
-    if (loading || !bar) return
-    if (reducedMotion()) {
-      bar.style.width = `${percent}%`
-      return
-    }
-    let tween: { kill: () => void } | undefined
-    let cancelled = false
-    void loadGsap().then((gsap) => {
-      if (!cancelled) tween = gsap.to(bar, { width: `${percent}%`, duration: 0.6, ease: 'power2.out' })
-    })
-    return () => { cancelled = true; tween?.kill() }
-  }, [loading, percent])
-
-  // Idle float; intensifies when claimable
+  // Idle float; intensifies when claimable. gsap loads on demand so the hub's first load never pays for it.
   useEffect(() => {
     const chest = chestRef.current
     if (loading || !chest || reducedMotion()) return
@@ -89,7 +87,7 @@ export default function WeeklyChestCard({ onChestClaimed }: Props) {
     void loadGsap().then((gsap) => {
       if (cancelled) return
       tween = isClaimable
-        ? gsap.to(chest, { scale: 1.12, y: -3, yoyo: true, repeat: -1, duration: 0.7, ease: 'sine.inOut' })
+        ? gsap.to(chest, { scale: 1.08, y: -3, yoyo: true, repeat: -1, duration: 0.7, ease: 'sine.inOut' })
         : gsap.to(chest, { y: -2, yoyo: true, repeat: -1, duration: 1.6, ease: 'sine.inOut' })
     })
     return () => { cancelled = true; tween?.kill() }
@@ -127,143 +125,136 @@ export default function WeeklyChestCard({ onChestClaimed }: Props) {
   if (loading) return <WeeklyChestPlaceholder />
 
   // Pre-claim, show the *projected* tier (what they'd get right now) instead of a
-  // misleading hardcoded fallback. Once claimable, the real pending tier wins.
-  const tier: 'bronze' | 'silver' | 'gold' = pendingChest?.tier ?? projectedTier ?? 'bronze'
+  // misleading hardcoded fallback. Once claimable, the real pending tier wins; once opened, the opened one.
+  const tier: 'bronze' | 'silver' | 'gold' =
+    pendingChest?.tier ?? (openedThisWeek ? openedChest?.tier : undefined) ?? projectedTier ?? 'bronze'
   const tierLabel = t(
     `daily.weeklyChest.tier${tier.charAt(0).toUpperCase() + tier.slice(1)}`
   )
 
+  const status = isClaimable
+    ? t('daily.weeklyChest.claimReady').replace('{tier}', tierLabel)
+    : openedThisWeek
+      ? t('daily.weeklyChest.openedTitle')
+      : t('daily.weeklyChest.daysRemaining').replace('{n}', String(remaining)).replace('{tier}', tierLabel)
+
   return (
     <div
       ref={cardRef}
-      className="w-full rounded-neo border-2 border-black bg-neo-navy-light shadow-hard p-4 relative overflow-hidden"
+      data-state={isClaimable ? 'ready' : openedThisWeek ? 'opened' : 'filling'}
+      className="relative isolate w-full overflow-hidden rounded-neo-xl border-[3px] border-neo-black bg-neo-navy-light p-4 shadow-hard"
     >
       {isClaimable && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{
-            background:
-              'radial-gradient(ellipse at 85% 30%, rgba(255,225,53,0.18) 0%, transparent 55%)',
-          }}
-        />
-      )}
-
-      {/* Header: title + day counter pill */}
-      <div className="flex items-center justify-between mb-3 relative">
-        <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-neo-white" />
-          <span className="font-neo-display font-black text-sm text-neo-white uppercase tracking-wider">
-            {t('daily.weeklyChest.title')}
-          </span>
-        </div>
-        <span
-          className="text-[11px] font-black text-neo-navy bg-neo-yellow rounded-full px-2.5 py-0.5 border-2 border-neo-black shadow-hard-xs"
-          data-testid="chest-day-counter"
-        >
-          {Math.min(safeDays, CHEST_DAYS_REQUIRED)}/{CHEST_DAYS_REQUIRED}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+          <span className={`${motion.stripes} ${motion.stripesLight}`} />
+          <span className={motion.shine} style={{ animationDelay: '1.2s' }} />
         </span>
-      </div>
-
-      {/* Freezes sit with the week: each one covers a missed day. */}
-      {(freezesAvailable ?? 0) > 0 && (
-        <div className="mb-3 relative">
-          <StreakFreezeIndicator freezesAvailable={freezesAvailable ?? 0} isProtected={false} t={t as never} />
-        </div>
       )}
 
-      {/* Main row: chest + progress */}
-      <div className="flex items-center gap-4 relative">
+      {/* Top: the chest, what this week is up to, and the day count. */}
+      <div className="flex items-center gap-3">
         <button
           ref={chestRef}
           type="button"
           onClick={() => setInfoOpen(true)}
-          aria-label={t('daily.weeklyChest.info.title')}
-          className="relative shrink-0 rounded-lg focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan"
+          className="relative shrink-0 -rotate-3 rounded-neo-lg border-[3px] border-neo-black bg-neo-lime p-1 shadow-[0_4px_0_0] shadow-neo-black focus:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cyan"
         >
           <Image
             src={CHEST_IMG[tier]}
             alt={tierLabel}
             data-testid="chest-tier-thumb"
-            width={72}
-            height={72}
-            className="rounded-lg border-2 border-neo-black shadow-hard-sm"
+            width={64}
+            height={64}
+            className="h-16 w-16 rounded-[10px]"
             unoptimized
           />
           {isClaimable && (
             <Sparkles
               aria-hidden="true"
-              className="absolute -top-2 -end-2 w-5 h-5 text-neo-yellow drop-shadow"
+              className="absolute -top-3 -end-3 h-6 w-6 text-neo-yellow drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]"
             />
           )}
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-1.5 -end-1.5 w-5 h-5 rounded-full border-2 border-neo-black bg-neo-cyan flex items-center justify-center shadow-hard-xs"
-          >
-            <Info className="w-3 h-3 text-neo-navy" strokeWidth={3} />
-          </span>
         </button>
 
-        <div className="flex-1 min-w-0">
-          {/* Progress bar */}
-          <div
-            className="relative h-3 w-full rounded-full bg-neo-navy border-2 border-neo-black overflow-hidden"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={CHEST_DAYS_REQUIRED}
-            aria-valuenow={Math.min(safeDays, CHEST_DAYS_REQUIRED)}
-            aria-label={t('daily.weeklyChest.title')}
-            data-testid="chest-progress-bar"
-          >
-            <div
-              ref={barRef}
-              className="absolute inset-y-0 start-0 bg-gradient-to-r from-neo-lime via-neo-cyan to-neo-yellow"
-              style={{ width: '0%' }}
-            />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <span className="font-neo-display text-[11px] font-bold uppercase tracking-wider text-neo-lime rtl:tracking-normal">
+              {t('daily.weeklyChest.title')}
+            </span>
+            <span
+              className="rounded-full border-2 border-neo-black bg-neo-yellow px-2 py-px font-neo-display text-[11px] font-bold leading-tight text-neo-black"
+              data-testid="chest-day-counter"
+            >
+              {filled}/{CHEST_DAYS_REQUIRED}
+            </span>
           </div>
-
-          {/* Status line: X of 7 + days remaining */}
-          <p className="mt-2 text-xs text-neo-white font-bold">
-            <span className="text-neo-white">
-              {t('daily.weeklyChest.dayProgress').replace('{day}', String(safeDays))}
-            </span>
-            {!isClaimable && (
-              <span className="ms-2 text-neo-white">
-                · {t('daily.weeklyChest.daysRemaining')
-                    .replace('{n}', String(remaining))
-                    .replace('{tier}', tierLabel)}
-              </span>
-            )}
-            {isClaimable && (
-              <span className="ms-2 text-neo-yellow">
-                · {t('daily.weeklyChest.claimReady').replace('{tier}', tierLabel)}
-              </span>
-            )}
+          <p
+            data-testid="chest-status"
+            className={`mt-0.5 font-neo-display text-lg font-bold leading-tight ${isClaimable ? 'text-neo-yellow' : 'text-neo-cream'}`}
+          >
+            {status}
           </p>
-
-          {/* What's inside: an avatar part, luckier on a better week. */}
-          <p data-testid="chest-part-teaser" className="mt-1 text-[11px] font-bold text-neo-white/80">
-            <span style={{ color: RARITY_TOKENS.legendary.hex }}>
-              {t('avatarChest.weeklyTeaser', { legendary: CHEST_DROP_ODDS[weeklyChestSource(tier)].legendary, tier: tierLabel })}
-            </span>
-          </p>
-
-          {/* Day markers (kept as `chest-dots` testid for existing tests) */}
-          {cycleStart && (
-            <div className="mt-2">
-              <ChestProgressDots
-                completedDates={completedDates}
-                cycleStart={cycleStart}
-              />
-            </div>
-          )}
         </div>
+
+        <button
+          type="button"
+          onClick={() => setInfoOpen(true)}
+          aria-label={t('daily.weeklyChest.info.title')}
+          className="flex h-8 w-8 shrink-0 items-center justify-center self-start rounded-full border-2 border-neo-black bg-neo-cyan text-neo-black shadow-hard-xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cream active:translate-y-px"
+        >
+          <Info className="h-4 w-4" strokeWidth={3} aria-hidden="true" />
+        </button>
       </div>
 
-      {/* The opened chest stays here (and after a reload) with the part it held. */}
-      {!isClaimable && openedChest && (
-        <div data-testid="chest-opened" className="mt-3 flex flex-col items-center gap-1.5 relative">
-          <p className="text-xs font-black text-neo-yellow">{t('daily.weeklyChest.openedTitle')}</p>
+      {/* Five days fill the chest: one chunky cell for each. */}
+      <div
+        className="mt-4 grid grid-cols-5 gap-2"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={CHEST_DAYS_REQUIRED}
+        aria-valuenow={filled}
+        aria-label={t('daily.weeklyChest.dayProgress').replace('{day}', String(filled))}
+        data-testid="chest-progress-bar"
+      >
+        {Array.from({ length: CHEST_DAYS_REQUIRED }, (_, i) => {
+          const on = i < filled
+          return (
+            <span
+              key={i}
+              data-testid="chest-cell"
+              data-filled={on}
+              aria-hidden="true"
+              className={
+                on
+                  ? 'flex h-10 items-center justify-center rounded-neo border-[3px] border-neo-black bg-neo-lime text-neo-black shadow-[0_3px_0_0] shadow-neo-black'
+                  : 'flex h-10 items-center justify-center rounded-neo border-[3px] border-dashed border-neo-cream/35 bg-neo-navy font-neo-display text-sm font-bold text-neo-cream/40'
+              }
+            >
+              {on ? <Check className="h-5 w-5" strokeWidth={4} /> : i + 1}
+            </span>
+          )
+        })}
+      </div>
+
+      {/* What's inside: an avatar part, luckier on a better week. */}
+      {!openedThisWeek && (
+        <p
+          data-testid="chest-part-teaser"
+          className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border-2 border-neo-black bg-neo-black/40 px-2.5 py-1 text-xs font-bold text-neo-cream"
+        >
+          <Sparkles aria-hidden="true" className="h-3.5 w-3.5 shrink-0" style={{ color: RARITY_TOKENS.legendary.hex }} />
+          <span className="min-w-0">
+            {t('avatarChest.weeklyTeaser', { legendary: CHEST_DROP_ODDS[weeklyChestSource(tier)].legendary, tier: tierLabel })}
+          </span>
+        </p>
+      )}
+
+      {/* The opened chest stays here (and after a reload) with the part it held: this week's, or last week's on a fresh week. */}
+      {(openedLastWeek || (openedThisWeek && openedChest?.part)) && openedChest && (
+        <div data-testid="chest-opened" data-week={openedThisWeek ? 'this' : 'last'} className="mt-3 flex flex-col items-center gap-1.5 rounded-neo-lg border-2 border-neo-black bg-neo-navy p-3">
+          {openedLastWeek && (
+            <p className="font-neo-display text-xs font-bold uppercase tracking-wider text-neo-cream/70 rtl:tracking-normal">{t('daily.weeklyChest.lastWeekOpened')}</p>
+          )}
           {openedChest.part && (
             <ChestItemPrize drop={openedChest.part} source={weeklyChestSource(openedChest.tier)} />
           )}
@@ -280,9 +271,10 @@ export default function WeeklyChestCard({ onChestClaimed }: Props) {
             onClick={handleClaim}
             disabled={claiming}
             aria-busy={claiming}
-            className="mt-3 w-full py-2 rounded-neo border-2 border-black bg-neo-yellow text-neo-navy font-neo-display font-black text-sm shadow-hard active:shadow-hard-pressed active:translate-y-px disabled:opacity-70 disabled:cursor-not-allowed"
+            className="relative mt-4 w-full overflow-hidden rounded-neo-lg border-[3px] border-neo-black bg-neo-yellow py-3 font-neo-display text-lg font-bold text-neo-black shadow-[0_5px_0_0] shadow-neo-black active:translate-y-[3px] active:shadow-[0_2px_0_0] disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {t('daily.weeklyChest.claimButton')}
+            <span className={motion.shine} aria-hidden="true" />
+            <span className="relative">{t('daily.weeklyChest.claimButton')}</span>
           </m.button>
         )}
       </AnimatePresence>

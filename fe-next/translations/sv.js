@@ -11584,6 +11584,7 @@ const sv = {
       "daysRemaining": "{n} dagar kvar för din {tier}-kista!",
       "claimReady": "Din {tier}-kista är klar!",
       "openedTitle": "Kistan är öppnad: veckans pris",
+      "lastWeekOpened": "Förra veckans kista",
       "claimButton": "Öppna kista",
       "claimError": "Kunde inte öppna kistan. Försök igen.",
       "tierBronze": "Brons",
