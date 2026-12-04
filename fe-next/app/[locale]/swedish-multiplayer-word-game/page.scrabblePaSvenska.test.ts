@@ -41,6 +41,11 @@ describe('swedish-multiplayer-word-game GEO (scrabble på svenska)', () => {
     expect(faqs).toContain('a: SCRABBLE_SV_ANSWER');
   });
 
+  it('sends "mot datorn" readers to a room with bots, not to the bot-free solo round', () => {
+    expect(SRC).toContain('Starta mot bottar');
+    expect(SRC).not.toMatch(/Spela ensam så möter du datorstyrda/);
+  });
+
   it('maps the query to the page in the Swedish llms.txt', () => {
     const sv = buildLocaleLlms('sv');
     expect(sv).toMatch(/scrabble på svenska/i);
