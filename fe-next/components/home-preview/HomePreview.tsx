@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { hasCrosswordPuzzles } from '@/lib/crossword/locales';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -29,7 +29,13 @@ interface HomePreviewProps {
   day?: string;
 }
 
+const noopSubscribe = () => () => {};
+
 export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
+  // True when this mount adopted server HTML (a page load), false on a client navigation to home.
+  // A server-painted poster is already on screen, so it skips its entrance (EventPoster `enter`).
+  const hydrating = useSyncExternalStore(noopSubscribe, () => false, () => true);
+  const [serverPainted] = useState(hydrating);
   const { t, language } = useLanguage();
   const { user, profile, loading: authLoading, canSeeInWorkModes } = useAuth();
   const reduced = useReducedMotion();
@@ -65,6 +71,7 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         lang={language}
         t={tt}
         animate={animate}
+        enter={!serverPainted}
         day={day}
         streak={streak}
         streakLoading={streakLoading}

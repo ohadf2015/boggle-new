@@ -210,4 +210,31 @@ describe('HomeEducationCardConnected slots (returning home)', () => {
     rerender(<HomeEducationCardConnected slot="bottom" />);
     expect(screen.getByTestId('home-education-strip')).toBeInTheDocument();
   });
+  describe('the room the home poster holds for a teacher bar', () => {
+    beforeEach(() => {
+      localStorage.setItem('lc_home_teacher_bar', '1');
+      document.documentElement.classList.add('home-teacher-bar');
+    });
+
+    it('Given auth answers with a non-teacher profile, Then the hint and the placeholder go', () => {
+      useAuthMock.mockReturnValue(auth({ profile: { id: 'u1' } }));
+      useStudentClassroomMock.mockReturnValue(studentClassroom());
+      render(<HomeEducationCardConnected slot="top" />);
+      expect(localStorage.getItem('lc_home_teacher_bar')).toBeNull();
+      expect(document.documentElement.classList.contains('home-teacher-bar')).toBe(false);
+    });
+
+    it('Given auth still loading, Then the placeholder stays', () => {
+      useAuthMock.mockReturnValue(auth({ isAuthenticated: false, loading: true }));
+      render(<HomeEducationCardConnected slot="top" />);
+      expect(localStorage.getItem('lc_home_teacher_bar')).toBe('1');
+      expect(document.documentElement.classList.contains('home-teacher-bar')).toBe(true);
+    });
+
+    it('Given a signed-in account whose profile has not arrived, Then the placeholder stays', () => {
+      useAuthMock.mockReturnValue(auth({ profile: null }));
+      render(<HomeEducationCardConnected slot="top" />);
+      expect(document.documentElement.classList.contains('home-teacher-bar')).toBe(true);
+    });
+  });
 });

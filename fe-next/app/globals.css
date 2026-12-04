@@ -1826,11 +1826,13 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     --header-height-tablet: 70px;
     --header-height-desktop: 80px;
     --footer-height: 60px;
-    /* Bottom-nav real height (h-16 + safe-area) — published by GlobalBottomNav via
-       ResizeObserver. The calc() is the SSR/pre-hydration fallback that matches
-       the rendered offsetHeight (h-16 + paddingBottom = env(safe-area-inset-bottom)),
-       avoiding a layout shift on iOS notched devices. JS overwrites once the nav mounts. */
-    --bottom-nav-height: calc(64px + env(safe-area-inset-bottom, 0px));
+    /* Bottom-nav real height — published by GlobalBottomNav via ResizeObserver.
+       The calc() is the SSR/pre-hydration fallback and must equal the rendered
+       offsetHeight, or every box sized from it (the home poster) jumps when JS
+       writes the real value: 3px top border + h-16 + env(safe-area-inset-bottom).
+       The bar is h-14 at medium-short heights and h-12 at short ones, and hidden
+       from sm up (JS writes 0px there): see the media overrides after :root. */
+    --bottom-nav-height: calc(67px + env(safe-area-inset-bottom, 0px));
     /* AdMob banner height (incl. its own safe-area) — published by AnchoredNativeBanner. */
     --admob-banner-height: 0px;
     /* Floor that bottom-anchored in-game UI must clear. Adventure used to anchor
@@ -2075,6 +2077,17 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     --status-inactive: var(--neo-gray);
     --status-error: var(--neo-red);
     --status-pending: var(--neo-yellow);
+  }
+
+  /* Pre-JS --bottom-nav-height per GlobalBottomNav's height steps (see :root). */
+  @media (max-height: 850px) {
+    :root { --bottom-nav-height: calc(59px + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (max-height: 600px) {
+    :root { --bottom-nav-height: calc(51px + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (min-width: 640px) {
+    :root { --bottom-nav-height: 0px; }
   }
 
   /* RTL Hard Shadow Offsets */
