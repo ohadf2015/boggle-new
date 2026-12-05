@@ -17,10 +17,11 @@ interface Props {
   line?: string;
   className?: string;
   bubbleClassName?: string;
+  imgClassName?: string;
   style?: CSSProperties;
 }
 
-export default function HolidayMascotPop({ holiday, cue, line, className, bubbleClassName, style }: Props) {
+export default function HolidayMascotPop({ holiday, cue, line, className, bubbleClassName, imgClassName, style }: Props) {
   const { t } = useLanguage();
   const [motion, setMotion] = useState<'bounce' | 'wiggle' | null>(null);
   const [taps, setTaps] = useState(0);
@@ -50,7 +51,7 @@ export default function HolidayMascotPop({ holiday, cue, line, className, bubble
         </span>
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={art.src} alt="" width={art.width} height={art.height} className="h-16 w-auto drop-shadow-[3px_3px_0_rgb(var(--neo-black))]" />
+      <img src={art.src} alt="" width={art.width} height={art.height} className={cn('h-16 w-auto drop-shadow-[3px_3px_0_rgb(var(--neo-black))]', imgClassName)} />
     </button>
   );
 }

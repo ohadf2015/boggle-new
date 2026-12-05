@@ -95,7 +95,7 @@ export default function ArcadeShell({ holiday, game, score, onExit, children, ov
   return (
     <Ctx.Provider value={fx}>
       <div data-testid={`arcade-${game}`} className={cn(holiday === 'hanukkah' ? '[--arcade-accent:var(--neo-holiday-blue)]' : '[--arcade-accent:var(--neo-holiday-red)]', 'mx-auto flex w-full max-w-lg flex-[1_0_auto] flex-col gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 text-neo-white')}>
-        <header className="flex items-center gap-2">
+        <header className="relative z-50 flex items-center gap-2">
           <button
             type="button"
             onClick={onExit}
@@ -104,7 +104,16 @@ export default function ArcadeShell({ holiday, game, score, onExit, children, ov
           >
             <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
           </button>
-          <h1 className="min-w-0 flex-1 truncate font-neo-display text-lg font-black">{t(`holiday.arcade.${game}.title`)}</h1>
+          <h1 className="line-clamp-2 min-w-0 flex-1 font-neo-display text-base font-black leading-tight">{t(`holiday.arcade.${game}.title`)}</h1>
+          {/* In the header so it takes no height from the game; the bubble floats over the stage. */}
+          <HolidayMascotPop
+            holiday={holiday}
+            cue={cue}
+            line={line}
+            className="shrink-0"
+            imgClassName="h-11"
+            bubbleClassName="absolute end-0 top-full mb-0 mt-1 w-max max-w-[13rem] text-sm"
+          />
           <output
             key={score}
             aria-label={t('holiday.arcade.scoreLabel')}
@@ -121,9 +130,6 @@ export default function ArcadeShell({ holiday, game, score, onExit, children, ov
             <Pause className="size-5" aria-hidden="true" />
           </button>
         </header>
-        <div className="flex min-h-16 items-center">
-          <HolidayMascotPop holiday={holiday} cue={cue} line={line} className="flex-row-reverse items-center gap-2" bubbleClassName="mb-0 max-w-[15rem] text-sm" />
-        </div>
         <div data-arcade-stage className={cn(styles.stage, 'flex flex-[1_0_auto] flex-col rounded-2xl border-[3px] border-black bg-neo-navy shadow-hard-lg')}>
           <div className="relative z-[1] flex flex-[1_0_auto] flex-col">{children}</div>
           <div ref={layer} className={styles.layer} aria-hidden="true" />
