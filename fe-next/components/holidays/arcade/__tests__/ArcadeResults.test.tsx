@@ -109,3 +109,14 @@ describe('ArcadeResults recap with stars', () => {
     expect(screen.getByTestId('arcade-recap')).toHaveTextContent('holiday.arcade.recap.bestCombo');
   });
 });
+
+describe('ArcadeResults standings', () => {
+  it('Given a pass-and-play round, then every player is listed with their score, best first', () => {
+    const standings = [
+      { name: 'Noa', color: 'neo-pink' as const, score: 340, place: 1 },
+      { name: 'Avi', color: 'neo-lime' as const, score: 210, place: 2 },
+    ];
+    render(<ArcadeResults {...props} end={{ score: 210, players: 2, champion: 'Noa', championScore: 340, standings }} settle={{ state: 'guest' }} best={{ best: 380, previous: 380, verdict: null }} />);
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['1Noa340', '2Avi210']);
+  });
+});

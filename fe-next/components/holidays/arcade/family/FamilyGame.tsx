@@ -78,7 +78,13 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
       stat: stat.current,
       moved: moved.current,
       ...(recap.current && !multi ? { recap: recap.current } : {}),
-      ...(multi ? { champion: playerName(t, top, top.index), championScore: top.score } : {}),
+      ...(multi
+        ? {
+            champion: playerName(t, top, top.index),
+            championScore: top.score,
+            standings: podium(match).map((p) => ({ name: playerName(t, p, p.index), color: p.color, score: p.score, place: p.place })),
+          }
+        : {}),
     });
   }, [match, onEnd, t]);
 
