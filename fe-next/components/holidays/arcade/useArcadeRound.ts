@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useHideNavigation } from '@/contexts/NavigationContext';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
+import type { Player } from '@/lib/holidays/arcade/kit/passPlay';
 import type { ArcadeGameId } from '@/lib/holidays/arcade/games';
 import { holidayPost, holidayQuery } from '@/lib/holidays/holidayClient';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
@@ -14,6 +15,8 @@ export interface RoundEnd {
   players?: number;
   champion?: string;
   championScore?: number;
+  /** Pass-and-play only: everyone, best first. */
+  standings?: { name: string; color: Player['color']; score: number; place: number }[];
   /** The first player's count the star goals grade (latkes served, tower height…). */
   stat?: number;
   /** Whether the first player made any move at all this round. */

@@ -84,7 +84,7 @@ describe('FamilyGame Pass & Play', () => {
     fireEvent.pointerDown(finish);
     fireEvent.click(finish);
     now.mockRestore();
-    expect(onEnd).toHaveBeenCalledWith({ score: 300, won: false, players: 3, champion: expect.stringContaining('playerN'), championScore: 900, stat: undefined, moved: false });
+    expect(onEnd).toHaveBeenCalledWith({ score: 300, won: false, players: 3, champion: expect.stringContaining('playerN'), championScore: 900, standings: expect.arrayContaining([expect.objectContaining({ score: 900, place: 1 })]), stat: undefined, moved: false });
   });
 
   it('Given a turn starts, then a one-line hint shows over the game and goes away on the first tap', () => {
