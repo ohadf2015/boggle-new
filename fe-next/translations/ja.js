@@ -3595,7 +3595,12 @@ const ja = {
       "description": "音楽ジャンルとアクセントカラー"
     }
   },
+  "boardInput": {
+    "send": "送信",
+    "clear": "単語を消す"
+  },
   "mpCoach": {
+    "tryOnBoard": "{word}を作ってみよう：1から{n}までなぞるか、順番にタップ",
     "tryWord": "例: {word}",
     "wheelNudge": "文字をタップかスワイプして単語を作ろう。どの単語にも真ん中の文字を使うよ",
     "idleNudge": "文字をなぞって単語を作ろう",
@@ -5248,7 +5253,32 @@ const ja = {
     "triple_threat": {
       "title": "トリプル",
       "desc": "1つの単語で同じ文字を3回使用。"
-    }
+    },
+    "ring_master": {
+      "title": "リングマスター",
+      "desc": "外周の文字を一筆ですべて囲んだ。"
+    },
+    "around_the_block": {
+      "title": "ぐるっと一周",
+      "desc": "1文字のまわり8文字をすべて囲んだ。"
+    },
+    "corner_to_corner": {
+      "title": "角から角へ",
+      "desc": "角から反対の角まで一筆で。"
+    },
+    "straight_line": {
+      "title": "一直線",
+      "desc": "1行か1列をまるごと一筆で。"
+    },
+    "snake": {
+      "title": "ヘビ",
+      "desc": "一筆で15文字以上。"
+    },
+    "tap_happy": {
+      "title": "連打の達人",
+      "desc": "同じ文字を10回タップ。"
+    },
+    "shelf": "見つけた秘密：{found} / {total}"
   },
   "easterEgg": {
     "konami": "おっと、隠しコマンド発見！君は伝説だ。🎉"

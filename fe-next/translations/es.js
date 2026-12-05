@@ -3595,7 +3595,12 @@ const es = {
       "description": "Tu género musical y color de acento"
     }
   },
+  "boardInput": {
+    "send": "Enviar",
+    "clear": "Borrar palabra"
+  },
   "mpCoach": {
+    "tryOnBoard": "Prueba {word}: desliza del 1 al {n} o toca las letras en orden",
     "tryWord": "Prueba: {word}",
     "wheelNudge": "Toca o desliza por las letras para formar una palabra. Todas llevan la letra del centro",
     "idleNudge": "Arrastra sobre las letras para formar una palabra",
@@ -5248,7 +5253,32 @@ const es = {
     "triple_threat": {
       "title": "Triple amenaza",
       "desc": "Una palabra con la misma letra tres veces."
-    }
+    },
+    "ring_master": {
+      "title": "Señor del anillo",
+      "desc": "Rodeaste todas las letras del borde de un solo trazo."
+    },
+    "around_the_block": {
+      "title": "Vuelta a la manzana",
+      "desc": "Rodeaste las 8 letras alrededor de una letra."
+    },
+    "corner_to_corner": {
+      "title": "De esquina a esquina",
+      "desc": "Un trazo de una esquina a la opuesta."
+    },
+    "straight_line": {
+      "title": "Línea recta",
+      "desc": "Una fila o columna entera de un trazo."
+    },
+    "snake": {
+      "title": "Serpiente",
+      "desc": "15 letras o más en un solo trazo."
+    },
+    "tap_happy": {
+      "title": "Dedo inquieto",
+      "desc": "Diez toques en la misma letra. Lo notó."
+    },
+    "shelf": "Secretos encontrados: {found} de {total}"
   },
   "easterEgg": {
     "konami": "¡Vaya, código secreto desbloqueado! Eres una leyenda. 🎉"

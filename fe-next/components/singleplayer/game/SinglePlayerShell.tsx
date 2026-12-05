@@ -37,6 +37,8 @@ export interface SinglePlayerShellProps {
   earthquakeState: EarthquakeState;
   currentFeedback: WordFeedback | null;
   highlightedPath: Array<{ row: number; col: number }>;
+  /** The stuck coach's word, lit on the board while the coach is up. */
+  coachPath?: Array<{ row: number; col: number }>;
   isTypingMode?: boolean;
   typedWord?: string;
   keyboardHighlight?: Array<{ row: number; col: number }>;

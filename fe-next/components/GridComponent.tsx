@@ -15,6 +15,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import type { WordFeedback } from './game/WordFormingArea';
 import { useEquippedCosmetic } from '@/hooks/useEquippedCosmetic';
 import { CLASSROOM_BOARD_FRAME, useClassroomBoard } from '@/components/education/live/classroomBoard';
+import { evaluateBoardSecrets, evaluateWordAchievements, triggerHiddenAchievement } from '@/lib/achievements/hiddenAchievementBus';
+import { createTapHappyCounter } from '@/lib/achievements/detectBoardSecrets';
 
 export interface HighlightedCell {
   row: number;
@@ -68,6 +70,10 @@ interface GridComponentProps {
   tileSkinOverride?: string;
   /** Why a locked board ignores taps; defaults to the pregame "wait for GO". */
   lockedHint?: string;
+  /** Phone taps build a word letter by letter, with Send and Clear. On by default. */
+  tapToSpell?: boolean;
+  /** The stuck-player coach's word, lit on the board and traced by the hand. */
+  coachPath?: HighlightedCell[];
 }
 
 const HINT_BLINK_MS = 1500;
@@ -114,6 +120,8 @@ const GridComponent = memo<GridComponentProps>(({
   showHandCoach = false,
   tileSkinOverride,
   lockedHint,
+  tapToSpell = true,
+  coachPath,
 }) => {
   const { t } = useLanguage();
   const reduceMotion = usePrefersReducedMotion();
@@ -133,11 +141,41 @@ const GridComponent = memo<GridComponentProps>(({
     latest.current = { onPathSubmit, onWordSubmit, onWordChange, onSelectionChange, onSingleTapDetected, cellFilter, playTileSelectSound };
   });
 
+  const rows = grid.length;
+  const cols = grid[0]?.length ?? 0;
   const handleSubmit = useCallback((path: CellRef[], method: SubmitMethod) => {
     const cells = toSelected(path);
+    evaluateBoardSecrets({ path: cells, rows, cols });
     latest.current.onPathSubmit?.(cells);
     latest.current.onWordSubmit?.(cells.map((c) => c.letter).join(''), { inputMethod: method === 'kb' ? 'kb' : 'drag' });
+  }, [rows, cols]);
+
+  const tapHappy = useRef(createTapHappyCounter());
+  const handlePress = useCallback((cell: CellRef) => {
+    if (tapHappy.current(cell, Date.now())) triggerHiddenAchievement('tap_happy');
   }, []);
+
+  // Word secrets (mirror word, speed demon, triple letter) in every mode: they
+  // read only words the game accepted, with seconds since the board went live.
+  const liveSince = useRef<number | null>(null);
+  const acceptedTimes = useRef<number[]>([]);
+  useEffect(() => {
+    if (!interactive) return;
+    liveSince.current = Date.now();
+    acceptedTimes.current = [];
+  }, [interactive, grid]);
+  const lastSecretFeedback = useRef<string | null>(null);
+  useEffect(() => {
+    if (!submitFeedback || submitFeedback.type !== 'accepted' || submitFeedback.id === lastSecretFeedback.current) return;
+    lastSecretFeedback.current = submitFeedback.id;
+    if (liveSince.current == null || !submitFeedback.word) return;
+    acceptedTimes.current.push((Date.now() - liveSince.current) / 1000);
+    try {
+      evaluateWordAchievements({ word: submitFeedback.word, validWordTimesSec: acceptedTimes.current });
+    } catch {
+      /* cosmetic */
+    }
+  }, [submitFeedback]);
 
   const handlePathChange = useCallback((path: CellRef[]) => {
     const cells = toSelected(path);
@@ -238,10 +276,18 @@ const GridComponent = memo<GridComponentProps>(({
           gridLabel={t('game.grid.label', 'Letter grid')}
           clickHint={t('game.enterOrDoubleClickToSubmit', 'Press Enter or double-click the last letter')}
           lockedHint={lockedHint ?? t('game.boardLocked', "Wait for GO — this board isn't live yet")}
+          tapToSpell={tapToSpell}
+          onPress={handlePress}
+          coachPath={coachPath}
+          sendLabel={t('boardInput.send', 'Send')}
+          clearLabel={t('boardInput.clear', 'Clear word')}
           gridClassName={cn(ghostCells && GRID_GAP_CLASS, className)}
           gridRef={setGridNode}
         />
-        {showHandCoach && (
+        {coachPath && coachPath.length >= 2 && (
+          <BoardHandCoach gridEl={gridNode} rows={grid.length} cols={grid[0]?.length ?? 0} path={coachPath} once={false} />
+        )}
+        {showHandCoach && !coachPath?.length && (
           <BoardHandCoach
             gridEl={gridNode}
             rows={grid.length}

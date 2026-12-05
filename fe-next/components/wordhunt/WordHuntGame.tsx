@@ -16,6 +16,7 @@ import { WordHuntQuickRules } from './WordHuntQuickRules';
 import { useWordHuntDangerAlerts } from '@/hooks/useWordHuntDangerAlerts';
 import { useStuckCoach } from '@/hooks/useStuckCoach';
 import { StuckCoachOverlay } from '@/components/game/ftue/StuckCoachOverlay';
+import { useStuckCoachBoardPath } from '@/hooks/useStuckCoachBoardPath';
 import { trackMpFtue } from '@/utils/posthogEngagement';
 import type { DeathRecapStats, DeathCause } from './WordHuntDeathRecap';
 import type { Socket } from 'socket.io-client';
@@ -141,6 +142,8 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
     onShown: () => trackMpFtue({ event: 'shown', mode: 'word_hunt' }),
     onDismissed: () => trackMpFtue({ event: 'dismissed', mode: 'word_hunt', reason: 'manual' }),
   });
+
+  const stuckCoachPath = useStuckCoachBoardPath(stuckCoach, grid, gameLanguage);
 
   // Handle word change from grid swiping
   // Keyed on the stable callback, not the per-render `ftue` object: a fresh
@@ -325,6 +328,7 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
       onWordSubmit={handleWordSubmitCb}
       onWordChange={handleWordChange}
       highlightedPath={keyboard.highlightedCells}
+      coachPath={stuckCoachPath}
 
       // Word forming
       formedWord={keyboard.isTypingMode ? keyboard.typedWord : formedWord}
@@ -351,7 +355,7 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
       t={t}
       gameDir={dir}
     />
-    <StuckCoachOverlay coach={stuckCoach} />
+    <StuckCoachOverlay coach={stuckCoach} boardLetters={stuckCoachPath?.length} />
     {!mpChrome && (
       <WordHuntFirstTimeNudges
         lifePoints={bridge.lifePoints}
