@@ -124,6 +124,10 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
             onAgain={again}
             onHub={onExit}
             onBoard={() => setBoard(game)}
+            onPlayers={() => {
+              setRoster(null);
+              again();
+            }}
           />
         ) : undefined
       }

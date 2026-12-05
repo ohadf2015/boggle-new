@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { RotateCcw, Share2, LayoutGrid } from 'lucide-react';
+import { RotateCcw, Share2, LayoutGrid, Users } from 'lucide-react';
 import { Coins } from '@/components/ui/CoinsIcon';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { pluralKeyOf } from '@/lib/i18n/pluralKey';
@@ -31,11 +31,13 @@ interface Props {
   onAgain: () => void;
   onHub: () => void;
   onBoard?: () => void;
+  /** Back to the player picker, with the last names filled in. */
+  onPlayers?: () => void;
 }
 
 const btn = 'flex h-12 items-center justify-center gap-2 rounded-xl border-[3px] border-black font-neo-display text-base font-black shadow-hard active:translate-x-px active:translate-y-px active:shadow-hard-pressed';
 
-export default function ArcadeResults({ game, end, settle, best, goal, headline, onAgain, onHub, onBoard }: Props) {
+export default function ArcadeResults({ game, end, settle, best, goal, headline, onAgain, onHub, onBoard, onPlayers }: Props) {
   const { t, language } = useLanguage();
   const [authOpen, setAuthOpen] = useState(false);
   const { surface, guard } = useFreshTap();
@@ -94,6 +96,12 @@ export default function ArcadeResults({ game, end, settle, best, goal, headline,
           <RotateCcw className="size-5" aria-hidden="true" />
           {t('holiday.arcade.again')}
         </button>
+        {onPlayers && (
+          <button type="button" onClick={guard(onPlayers)} className={cn(btn, 'bg-neo-cyan text-neo-navy')}>
+            <Users className="size-5" aria-hidden="true" />
+            {t('holiday.arcade.family.changePlayers')}
+          </button>
+        )}
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={guard(share)} className={cn(btn, 'bg-neo-cream text-neo-navy')}>
             <Share2 className="size-5" aria-hidden="true" />

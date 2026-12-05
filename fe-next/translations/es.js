@@ -151,6 +151,7 @@ const es = {
         "playerN": "Jugador {n}",
         "nameLabel": "Nombre del jugador {n}",
         "start": "Jugar",
+        "changePlayers": "Cambiar jugadores",
         "startTogether": "¡Que empiece la fiesta!",
         "passTo": "Pásale el móvil a",
         "ready": "¡Listo!",

@@ -151,6 +151,7 @@ const sv = {
         "playerN": "Spelare {n}",
         "nameLabel": "Namn för spelare {n}",
         "start": "Spela",
+        "changePlayers": "Byt spelare",
         "startTogether": "Kör igång festen",
         "passTo": "Skicka mobilen till",
         "ready": "Jag är redo!",

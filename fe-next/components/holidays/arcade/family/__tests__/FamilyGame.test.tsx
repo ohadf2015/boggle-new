@@ -144,3 +144,17 @@ describe('FamilyGame Pass & Play', () => {
     expect(board).toHaveTextContent('450');
   });
 });
+
+describe('player names are remembered', () => {
+  it('Given names were typed, when the setup is opened again, then they are filled in', () => {
+    localStorage.clear();
+    const first = render(<FamilyGame game="latke" art={[]} create={create} content={{ seed: 5 }} onScore={vi.fn()} onEnd={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('family-count-2'));
+    fireEvent.change(screen.getAllByRole('textbox')[1], { target: { value: 'Noa' } });
+    fireEvent.click(screen.getByTestId('family-start'));
+    first.unmount();
+    render(<FamilyGame game="spin" art={[]} create={create} content={{ seed: 5 }} onScore={vi.fn()} onEnd={vi.fn()} />);
+    expect(screen.getByTestId('family-count-2')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('textbox')[1]).toHaveValue('Noa');
+  });
+});
