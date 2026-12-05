@@ -21,6 +21,8 @@ const sock = vi.hoisted(() => {
 });
 const fire = (e: string, d: unknown) => act(() => (sock.listeners[e] ?? []).forEach((fn) => fn(d)));
 
+const growth = vi.hoisted(() => ({ trackGameStart: vi.fn(), trackGameEnd: vi.fn() }));
+vi.mock('@/utils/growthTracking', () => growth);
 vi.mock('@/utils/SocketContext', () => ({ useSocket: () => ({ socket: sock.socket, isConnected: true }) }));
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k, language: 'en' }) }));
 vi.mock('@/hooks/usePrefersReducedMotion', () => ({ usePrefersReducedMotion: () => true }));
@@ -116,5 +118,28 @@ describe('big screen party', () => {
     render(<PartyTv game="dash" holiday="christmas" onExit={vi.fn()} />);
     fire('party:end', { podium: ['Ana', 'Ben'].map((name, i) => ({ id: `p${i}`, name, color: 'neo-lime', score: 0, place: 1 })) });
     expect(screen.getByTestId('party-podium')).toHaveTextContent('holiday.arcade.party.tie');
+  });
+});
+
+describe('big screen party counting', () => {
+  it('Given a round plays out on the big screen, then it counts as one started and one finished holiday game', () => {
+    growth.trackGameStart.mockClear();
+    growth.trackGameEnd.mockClear();
+    sock.acks['party:host'] = { ok: true, code: 'ABCD', hostToken: 'h', phase: 'lobby', players: [] };
+    render(<PartyTv game="dash" holiday="christmas" onExit={() => {}} />);
+    expect(growth.trackGameStart).not.toHaveBeenCalled();
+    fire('party:go', { players: [{ id: 'p1' }, { id: 'p2' }] });
+    fire('party:end', { podium: [] });
+    expect(growth.trackGameStart).toHaveBeenCalledTimes(1);
+    expect(growth.trackGameStart.mock.calls[0][0]).toBe('holiday-party-dash');
+    expect(growth.trackGameEnd).toHaveBeenCalledTimes(1);
+    expect(growth.trackGameEnd.mock.calls[0][0]).toBe('holiday-party-dash');
+  });
+
+  it('Given the big screen reloads mid-round, then the round is not counted a second time', () => {
+    growth.trackGameStart.mockClear();
+    sock.acks['party:host'] = { ok: true, code: 'ABCD', hostToken: 'h', phase: 'playing', players: [] };
+    render(<PartyTv game="dash" holiday="christmas" onExit={() => {}} />);
+    expect(growth.trackGameStart).not.toHaveBeenCalled();
   });
 });
