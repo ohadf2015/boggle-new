@@ -96,6 +96,11 @@ export interface InGameScreenProps {
    * from the startGame payload instead; when set, this wins.
    */
   soloGoldenLetters?: Array<{ row: number; col: number }>;
+  /**
+   * Planted-word swipe on a coached quick round. Default off — multiplayer
+   * renders as before.
+   */
+  coachHintPath?: Array<{ row: number; col: number }>;
 
   // Achievement dock (rendered outside this component)
   children?: ReactNode;

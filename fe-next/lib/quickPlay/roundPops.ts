@@ -38,7 +38,15 @@ export function popFor(input: {
   return null;
 }
 
-/** Seconds of no accepted word on a coached board before the gentle hint shows. */
-export const COACH_IDLE_HINT_SEC = 10;
+/**
+ * The planted word is on screen the moment the board is. A 10s delay landed
+ * after the median first-timer had already left (6.5s, Dec 2026 quick-play).
+ */
+export const COACH_IDLE_HINT_SEC = 0;
 /** The coached first round is shorter than the 60s arcade round. */
 export const COACH_ROUND_SECONDS = 45;
+/**
+ * A coached round with no word still ends. The clock used to wait forever,
+ * so a player who never traced a word could not emit round_completed.
+ */
+export const COACH_NO_WORD_FINISH_SEC = 8;
