@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ArrowLeft, Pause, Play } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { MpRoundMute } from '@/components/multiplayer/round/MpRoundMute';
 import HolidayMascotPop from '@/components/daily/holiday/HolidayMascotPop';
 import { spawnBurst, type BurstKind } from '@/components/daily/holiday/holidayBurst';
 import type { HolidayKey } from '@/lib/holidays/calendar';
@@ -121,6 +122,8 @@ export default function ArcadeShell({ holiday, game, score, onExit, children, ov
           >
             {score}
           </output>
+          {/* Registers the header mute, so the floating one stays off the game. */}
+          <MpRoundMute />
           <button
             type="button"
             onClick={() => setPaused(true)}

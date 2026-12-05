@@ -20,6 +20,7 @@ const alias = {
   '@/components/auth/AuthModal': stub('noop.tsx'),
   '@/utils/SocketContext': stub('SocketContext.tsx'),
   '@/hooks/useExperiment': stub('useExperiment.ts'),
+  '@/components/multiplayer/round/MpRoundMute': stub('MpRoundMute.tsx'),
 };
 
 await build({
