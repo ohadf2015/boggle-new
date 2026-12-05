@@ -54,3 +54,26 @@ describe('CookieConsent on student pages', () => {
     expect(screen.getByText(/cookieConsent.oneLine.browsing/)).toBeInTheDocument();
   });
 });
+
+describe('CookieConsent on teacher paid-path pages', () => {
+  it.each(['/en/teacher/upgrade', '/he/education/access', '/es/teacher/upgrade/thanks'])(
+    'Given %s, Then the bar is dense but keeps teacher cookie copy',
+    (pathname) => {
+      path.value = pathname;
+      render(<CookieConsent />);
+      const bar = document.querySelector('[data-cookie-consent]') as HTMLElement;
+      expect(bar).toHaveAttribute('data-density', 'dense');
+      expect(screen.queryByText(/eduStudent.cookie.message/)).toBeNull();
+      expect(screen.getByText(/eg2Fix.cookie.adFreeMessage|cookieConsent.oneLine.browsing/)).toBeInTheDocument();
+    },
+  );
+
+  it.each(['/en/teacher', '/en/education', '/en/education/for-schools'])(
+    'Given %s, Then the bar stays the regular variant',
+    (pathname) => {
+      path.value = pathname;
+      render(<CookieConsent />);
+      expect(document.querySelector('[data-cookie-consent]')).toHaveAttribute('data-density', 'regular');
+    },
+  );
+});

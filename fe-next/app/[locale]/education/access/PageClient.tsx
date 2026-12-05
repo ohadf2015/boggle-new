@@ -8,6 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { AccessRedirectNotice } from '@/components/education/AccessRedirectNotice';
 import { AccessRequestGate } from '@/components/education/AccessRequestGate';
 import { DistrictUpsellStrip } from '@/components/education/DistrictUpsellStrip';
+import { AccessTeacherProLink } from '@/components/education/AccessTeacherProLink';
 import { AccessApprovedCard } from './AccessApprovedCard';
 import { AccessPendingCard } from './AccessPendingCard';
 import { useTeacherAccess } from '@/lib/education/useTeacherAccess';
@@ -222,6 +223,7 @@ export function PageClient() {
           )}
 
           <div className="mt-5 sm:mt-7">{statusCard}</div>
+          {showPitch && !handingOff && <AccessTeacherProLink />}
         </section>
 
         <section className={`mx-auto px-4 pb-14 ${showPitch ? 'max-w-lg' : 'max-w-2xl'}`}>
