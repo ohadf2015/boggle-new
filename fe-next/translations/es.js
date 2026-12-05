@@ -19651,6 +19651,9 @@ const es = {
         "step3_title": "Crea una clase y comparte el código",
         "step3_body": "Añade una lista de palabras, inicia un juego y el alumnado entra desde cualquier navegador."
       },
+      "pro_title": "¿Quieres Teacher Pro?",
+      "pro_body": "{price} al mes, {days} días de prueba gratis",
+      "pro_cta": "Ver Teacher Pro",
       "regular_game_title": "¿No eres maestro/a? Sin problema.",
       "regular_game_body": "LexiClash es gratis para todos. Juega primero, solicita acceso después.",
       "try_mp": "Jugar multijugador",

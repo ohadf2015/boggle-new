@@ -20040,6 +20040,9 @@ const sv = {
         "step3_title": "Skapa en klass, dela koden",
         "step3_body": "Lägg till en ordlista, starta ett spel, och eleverna går med från valfri webbläsare."
       },
+      "pro_title": "Vill du ha Teacher Pro?",
+      "pro_body": "{price}/månad, {days} dagars gratis provperiod",
+      "pro_cta": "Se Teacher Pro",
       "regular_game_title": "Inte lärare?",
       "regular_game_body": "Spela LexiClash gratis. Börja här, ansök om lärartillgång senare.",
       "try_mp": "Spela multiplayer",

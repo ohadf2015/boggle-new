@@ -19729,6 +19729,9 @@ const ja = {
         "step3_title": "クラスを作ってコードを共有",
         "step3_body": "単語リストを追加してゲームを開始。生徒はどのブラウザからでも参加できます。"
       },
+      "pro_title": "Teacher Proをご希望ですか？",
+      "pro_body": "月額{price}、{days}日間の無料体験",
+      "pro_cta": "Teacher Proを見る",
       "regular_game_title": "先生以外の方へ",
       "regular_game_body": "LexiClashは誰でも無料で遊べます。まずはゲームで遊んでみて、教室機能が必要になったときに戻ってきてください。",
       "try_mp": "マルチプレイヤーを試す",

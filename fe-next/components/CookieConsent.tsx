@@ -62,11 +62,14 @@ function useModalOwnsScreen(): boolean {
  */
 /** Student phone pages: one short line and one row of choices, so GO and READY stay clear. */
 const STUDENT_ROUTE = /^\/(?:en|he|sv|ja|es|ru)\/(?:join|student)(?:\/|$)/;
+/** Teacher paid-path pages where the regular bar covers a first-screen CTA or link. */
+const DENSE_TEACHER_ROUTE = /^\/(?:en|he|sv|ja|es|ru)\/(?:teacher\/upgrade|education\/access)(?:\/|$)/;
 
 export default function CookieConsent() {
   const { t, language } = useLanguage();
   const pathname = usePathname() ?? '';
-  const dense = STUDENT_ROUTE.test(pathname);
+  const isStudentRoute = STUDENT_ROUTE.test(pathname);
+  const dense = isStudentRoute || DENSE_TEACHER_ROUTE.test(pathname);
   // Same gate the ad loaders use, so the copy cannot promise ads where none run.
   const adFree = isAdFreeRoute(pathname, typeof window === 'undefined' ? null : new URLSearchParams(window.location.search));
   const { isOnCrazyGamesPlatform } = useCrazyGames();
@@ -223,7 +226,9 @@ export default function CookieConsent() {
   if (!showSheet) return null;
 
   const isRtl = language === 'he';
-  const message = dense
+  // Dense layout is shared with teacher paid-path pages, but the short student
+  // line stays on student routes only so teacher/education copy is unchanged.
+  const message = isStudentRoute
     ? 'eduStudent.cookie.message'
     : adFree
       ? 'eg2Fix.cookie.adFreeMessage'

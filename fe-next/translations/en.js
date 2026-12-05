@@ -17995,6 +17995,9 @@ const en = {
         "step3_title": "Make a class, share the code",
         "step3_body": "Add a word list, start a game, and students join from any browser."
       },
+      "pro_title": "Want Teacher Pro?",
+      "pro_body": "{price}/month, {days}-day free trial",
+      "pro_cta": "See Teacher Pro",
       "regular_game_title": "Not a teacher? No worries.",
       "regular_game_body": "LexiClash is free to play for anyone. Try the regular game and come back if you want classroom features.",
       "try_mp": "Play multiplayer",
