@@ -389,8 +389,14 @@ export async function PATCH(request: NextRequest) {
           lessonId: existing.lesson_id,
           studentId: existing.student_id,
           sessionMode: existing.mode,
-          extraWords: Array.isArray(merged.words_found) ? merged.words_found : [],
-          wordsAttempted: (merged.words_attempted as Record<string, { attempts?: number }> | null) ?? null,
+          extraWords: [
+            ...(Array.isArray(merged.words_found) ? merged.words_found : []),
+            ...(wordResults ?? []).map((r) => r.word),
+          ],
+          wordsAttempted:
+            merged.words_attempted && typeof merged.words_attempted === 'object' && !Array.isArray(merged.words_attempted)
+              ? (merged.words_attempted as Record<string, { attempts?: number }>)
+              : null,
           vocabularyWordsFound: Array.isArray(merged.vocabulary_words_found) ? merged.vocabulary_words_found : [],
         })
           .catch((err) => { logger.error('Assignment lookup failed:', err); return null; }),
