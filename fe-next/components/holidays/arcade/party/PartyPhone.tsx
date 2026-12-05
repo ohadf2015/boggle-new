@@ -1,10 +1,11 @@
 'use client';
 
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PARTY_HOLES } from '@/lib/holidays/arcade/party/field';
 import type { PartyGameId } from '@/lib/holidays/arcade/party/games';
+import { readPhoneName, savePhoneName } from '@/lib/holidays/arcade/rosterMemory';
 import { cn } from '@/lib/utils';
 import { seatBg } from './seatColor';
 import { usePhoneParty, type PodiumRow } from './useArcadeParty';
@@ -152,6 +153,7 @@ export default function PartyPhone({ code }: { code: string }) {
   const { t } = useLanguage();
   const { view, seat, join, input, again, connected } = usePhoneParty(code);
   const [name, setName] = useState('');
+  useEffect(() => setName((n) => n || readPhoneName()), []);
   const season = useArcadeGate().holiday === 'hanukkah' ? 'hanukkah' : 'christmas';
 
   if (view.phase === 'missing' || view.phase === 'full') {
@@ -164,7 +166,9 @@ export default function PartyPhone({ code }: { code: string }) {
         data-testid="party-join"
         onSubmit={(e) => {
           e.preventDefault();
-          if (name.trim()) join(name.trim());
+          if (!name.trim()) return;
+          savePhoneName(name.trim());
+          join(name.trim());
         }}
         className="fixed inset-0 z-50 flex flex-col justify-end gap-4 bg-neo-navy bg-cover bg-center px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 text-neo-white"
         style={{ backgroundImage: `linear-gradient(to bottom, transparent 20%, var(--neo-navy) 62%), url(${partyBg(season === 'hanukkah' ? 'catch' : 'splat')})` }}

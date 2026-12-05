@@ -151,6 +151,7 @@ const he = {
         "playerN": "שחקן {n}",
         "nameLabel": "השם של שחקן {n}",
         "start": "יאללה, משחקים",
+        "changePlayers": "החלפת שחקנים",
         "startTogether": "מתחילים!",
         "passTo": "מעבירים את הטלפון ל־",
         "ready": "מוכנים!",

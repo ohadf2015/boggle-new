@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Tv, Users } from 'lucide-react';
 import { isPartyGame } from '@/lib/holidays/arcade/party/games';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ARCADE_GAMES, type ArcadeGameId } from '@/lib/holidays/arcade/games';
 import { MAX_PLAYERS, PLAYER_COLORS } from '@/lib/holidays/arcade/kit/passPlay';
+import { readRoster, saveRoster } from '@/lib/holidays/arcade/rosterMemory';
 import { cn } from '@/lib/utils';
 import { PLAYER_BG } from './playerChip';
 import styles from './family.module.css';
@@ -21,6 +22,13 @@ export default function PassPlaySetup({ game, onStart }: Props) {
   const [count, setCount] = useState(1);
   const [names, setNames] = useState<string[]>(Array(MAX_PLAYERS).fill(''));
   const meta = ARCADE_GAMES[game];
+
+  useEffect(() => {
+    const saved = readRoster();
+    if (!saved) return;
+    setCount(saved.count);
+    setNames(saved.names);
+  }, []);
 
   return (
     <div data-testid="family-setup" className="absolute inset-0 z-10 flex flex-col items-center justify-end gap-3 overflow-y-auto bg-gradient-to-t from-neo-navy via-neo-navy/80 to-neo-navy/10 px-4 pb-5 pt-8 text-center">
@@ -77,7 +85,10 @@ export default function PassPlaySetup({ game, onStart }: Props) {
       <button
         type="button"
         data-testid="family-start"
-        onClick={() => onStart(names.slice(0, count))}
+        onClick={() => {
+          saveRoster(count, names);
+          onStart(names.slice(0, count));
+        }}
         className="h-14 w-full max-w-xs rounded-2xl border-[3px] border-black bg-neo-lime font-neo-display text-xl font-black text-neo-navy shadow-hard-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard"
       >
         {t(count > 1 ? 'holiday.arcade.family.startTogether' : 'holiday.arcade.family.start')}

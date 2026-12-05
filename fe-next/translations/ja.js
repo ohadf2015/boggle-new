@@ -151,6 +151,7 @@ const ja = {
         "playerN": "プレイヤー{n}",
         "nameLabel": "プレイヤー{n}の名前",
         "start": "プレイ",
+        "changePlayers": "プレイヤーを変更",
         "startTogether": "パーティー開始！",
         "passTo": "次はこの人にスマホを渡そう",
         "ready": "準備OK！",

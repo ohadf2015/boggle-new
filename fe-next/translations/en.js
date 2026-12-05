@@ -151,6 +151,7 @@ const en = {
         "playerN": "Player {n}",
         "nameLabel": "Name for player {n}",
         "start": "Play",
+        "changePlayers": "Change players",
         "startTogether": "Start the party",
         "passTo": "Pass the phone to",
         "ready": "I'm ready!",

@@ -154,6 +154,7 @@ const ru = {
         "playerN": "Игрок {n}",
         "nameLabel": "Имя игрока {n}",
         "start": "Играть",
+        "changePlayers": "Сменить игроков",
         "startTogether": "Начинаем веселье!",
         "passTo": "Передайте телефон",
         "ready": "Я готов!",
