@@ -9,6 +9,7 @@ import type { HolidayKey } from '@/lib/holidays/calendar';
 import type { PartyGameId } from '@/lib/holidays/arcade/party/games';
 import { FIELD } from '@/lib/holidays/arcade/party/field';
 import { cn } from '@/lib/utils';
+import { trackGameEnd, trackGameStart } from '@/utils/growthTracking';
 import PixiStage from '../kit/PixiStage';
 import type { KitCtx, Scene } from '../kit/types';
 import { useKitSfx } from '../kit/useKitSfx';
@@ -37,10 +38,27 @@ export default function PartyTv({ game, holiday, onExit }: { game: PartyGameId; 
   const [left, setLeft] = useState<number | null>(null);
   const look = PARTY_LOOK[holiday];
   const scene = SCENES[game];
-  const joinUrl = view.code ? `${window.location.origin}/${language}/holiday-arcade?party=${view.code}` : '';
-  const say = useCallback((k: string, v?: Record<string, string | number>) => t(`holiday.arcade.${k}`, v), [t]);
   const playersRef = useRef(view.players);
   playersRef.current = view.players;
+  // The TV is the one screen that sees every party round, so it counts the game.
+  const round = useRef<{ n: number; at: number } | null>(null);
+  // A reload mid-round comes back as connecting -> playing: that round was already counted.
+  const prevPhase = useRef(view.phase);
+  useEffect(() => {
+    const fresh = prevPhase.current !== 'connecting';
+    prevPhase.current = view.phase;
+    const mode = `holiday-party-${game}`;
+    if (view.phase === 'playing' && fresh && !round.current) {
+      round.current = { n: Date.now(), at: Date.now() };
+      trackGameStart(mode, { roundId: `${mode}-${round.current.n}`, holiday, isMultiplayer: true, players: playersRef.current.length });
+    } else if (view.phase === 'podium' && round.current) {
+      const { n, at } = round.current;
+      round.current = null;
+      trackGameEnd(mode, 0, view.players.length, true, Math.round((Date.now() - at) / 1000), { roundId: `${mode}-${n}`, holiday, isMultiplayer: true });
+    }
+  }, [view.phase, view.players.length, game, holiday]);
+  const joinUrl = view.code ? `${window.location.origin}/${language}/holiday-arcade?party=${view.code}` : '';
+  const say = useCallback((k: string, v?: Record<string, string | number>) => t(`holiday.arcade.${k}`, v), [t]);
 
   useEffect(() => {
     if (view.phase !== 'playing') return;
