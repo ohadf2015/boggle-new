@@ -16,7 +16,7 @@ export function AccessTeacherProLink() {
   return (
     <aside
       data-testid="access-teacher-pro-link"
-      className="mt-6 rounded-2xl border-2 border-edu-line bg-edu-surface/60 px-5 py-4 text-center"
+      className="mt-6 rounded-neo border-2 border-edu-line bg-edu-surface/60 px-5 py-4 text-center"
     >
       <p className="font-neo-display text-base font-bold text-edu-ink">
         {t('education.access.pro_title')}
