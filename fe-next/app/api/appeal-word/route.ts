@@ -10,6 +10,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/admin/server';
 import { captureApiError } from '@/utils/sentry';
+import { normalizeReportedLanguage, normalizeReportedWord } from '@/lib/wordReportInput';
 
 interface AppealWordResponse {
   success: boolean;
@@ -67,18 +68,28 @@ export async function POST(request: NextRequest): Promise<NextResponse<AppealWor
       return NextResponse.json({ success: false, error: 'Word too short to appeal' }, { status: 400 });
     }
 
+    // Unauthenticated write into the admin review queue: bound and allowlist the input.
+    const safeWord = normalizeReportedWord(normalizedWord);
+    if (!safeWord) {
+      return NextResponse.json({ success: false, error: 'Missing or invalid word' }, { status: 400 });
+    }
+    const safeLanguage = normalizeReportedLanguage(language);
+    if (!safeLanguage) {
+      return NextResponse.json({ success: false, error: 'Missing or invalid language' }, { status: 400 });
+    }
+
     const supabase = getSupabaseAdmin();
     if (!supabase) {
       return NextResponse.json({ success: true });
     }
 
     const { error } = await supabase.rpc('record_word_appeal', {
-      p_word: normalizedWord,
-      p_language: language,
+      p_word: safeWord,
+      p_language: safeLanguage,
     });
 
     if (error) {
-      console.warn(`[AppealWord] Failed to record appeal for "${normalizedWord}": ${error.message}`);
+      console.warn(`[AppealWord] Failed to record appeal for "${safeWord}": ${error.message}`);
     }
 
     return NextResponse.json({ success: true });
