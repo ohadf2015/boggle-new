@@ -158,6 +158,17 @@ function getAllRoutes(): MetadataRoute.Sitemap {
     });
   });
 
+  // /education/for-principals: the page a teacher sends to their principal (en + he bodies;
+  // BODY_LOCALES drops the other locales, and the page noindexes them). Not in EDUCATION_PAGES
+  // on purpose: it is a share target, so it stays out of the footer, the hub and the related-page
+  // rotation. Priority matches the other teacher-intent education landings.
+  addForAllLocales(routes, '/education/for-principals', {
+    lastModified: LAST_DEPLOYED,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+    images: [`${BASE_URL}/og-image-en.webp`],
+  });
+
   // ─── Public word lists: empty while every tier in indexPolicy is off ───
   routes.push(...wordListSitemapRoutes(WORD_LISTS_GENERATED_AT));
 

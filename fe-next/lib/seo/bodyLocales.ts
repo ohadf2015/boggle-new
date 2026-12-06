@@ -10,6 +10,7 @@ export const BODY_LOCALES: Record<string, readonly BodyLocale[]> = {
   '/about/ohad-fisher': ['en'],
   '/community': ['en', 'he', 'sv', 'ja', 'es'],
   '/editorial-policy': ['en'],
+  '/education/for-principals': ['en', 'he'],
   '/education/sight-words-practice': ['en'],
   '/glossary': ['en', 'he'],
   '/guides': ['en', 'he', 'sv', 'ja', 'es'],

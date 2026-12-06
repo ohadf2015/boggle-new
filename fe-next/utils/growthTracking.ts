@@ -371,6 +371,10 @@ export type GrowthEvent =
   | 'teacher_pro_checkout_started'
   | 'teacher_pro_checkout_redirect'
   | 'school_quote_requested'
+  // Principal page (/education/for-principals) + the teacher's "send this to your principal" share.
+  | 'principal_page_viewed'
+  | 'principal_share_clicked'
+  | 'principal_page_cta_clicked'
   // Teacher access gate telemetry (Growth Radar funnel)
   | 'edu_access_gate_viewed'
   | 'edu_access_signup_tapped'

@@ -28,6 +28,7 @@ import { splitLead } from '@/components/landing/splitLead';
 import { EducationKitRelated } from '@/components/landing/education/EducationKitRelated';
 import { ForSchoolsLead } from '@/components/landing/education/ForSchoolsLead';
 import { NoAccountCard } from '@/components/landing/education/NoAccountCard';
+import { SendToPrincipal } from '@/components/education/SendToPrincipal';
 
 export const revalidate = 3600;
 
@@ -140,6 +141,8 @@ export default async function Page({ params }: PageProps) {
       />
 
       <NoAccountCard locale={locale} />
+
+      <SendToPrincipal locale={locale} surface="for_schools" />
 
       <Section title={c.whyTitle}>
         <TileGrid columns={2} items={c.why.map((w) => ({ title: w.title, body: w.body }))} />
