@@ -36,6 +36,9 @@ import { EDU_ANALYTICS_HOST } from '@/backend/utils/educationTelemetry'
 import { logSubscriptionEvent } from '@/lib/subscriptions'
 import { resetWebhookTelemetryOnce } from '@/lib/education/pro/webhookTelemetryOnce'
 
+// Trials still running when the test runs: a fixed calendar date went stale and broke master CI.
+const TRIAL_END_FUTURE = new Date(Date.now() + 5 * 86_400_000).toISOString()
+
 const PRO = 'prod-pro-1'
 function polarEvent(type: string, data: Record<string, unknown>) {
   return new Request('https://www.lexiclash.live/api/webhook/polar', {
@@ -119,8 +122,8 @@ describe('polar webhook — edu_pro_checkout_succeeded', () => {
     const res = await POST(polarEvent('subscription.canceled', sub({
       status: 'trialing',
       metadata: { user_id: 'u1', trial: true },
-      trial_end: '2026-12-06T19:21:51.009Z',
-      current_period_end: '2026-12-06T19:21:51.009Z',
+      trial_end: TRIAL_END_FUTURE,
+      current_period_end: TRIAL_END_FUTURE,
       customer_cancellation_reason: 'too_expensive',
       customer_cancellation_comment: 'school pays',
       canceled_at: '2026-11-23T07:45:32.000Z',
@@ -139,7 +142,7 @@ describe('polar webhook — edu_pro_checkout_succeeded', () => {
       customer_cancellation_reason: 'too_expensive',
       customer_cancellation_comment: 'school pays',
       canceled_at: '2026-11-23T07:45:32.000Z',
-      ends_at: '2026-12-06T19:21:51.009Z',
+      ends_at: TRIAL_END_FUTURE,
     })
   })
 
@@ -148,8 +151,8 @@ describe('polar webhook — edu_pro_checkout_succeeded', () => {
       status: 'trialing',
       cancel_at_period_end: true,
       metadata: { user_id: 'u1', trial: true },
-      trial_end: '2026-12-06T00:00:00.000Z',
-      current_period_end: '2026-12-06T00:00:00.000Z',
+      trial_end: TRIAL_END_FUTURE,
+      current_period_end: TRIAL_END_FUTURE,
       customer_cancellation_reason: 'too_expensive',
       customer_cancellation_comment: 'free plan is enough',
     })))
