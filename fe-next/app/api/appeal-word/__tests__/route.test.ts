@@ -92,6 +92,20 @@ describe('POST /api/appeal-word', () => {
     expect(json.error).toMatch(/short/i);
   });
 
+  it('should reject unknown languages and not call the RPC', async () => {
+    const res = await POST(makeRequest({ word: 'hello', language: 'zz-not-a-language' }));
+    expect(res.status).toBe(400);
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('should reject oversized or non-word input and not call the RPC', async () => {
+    const huge = await POST(makeRequest({ word: 'a'.repeat(5000), language: 'en' }));
+    expect(huge.status).toBe(400);
+    const markup = await POST(makeRequest({ word: '<img src=x>', language: 'en' }));
+    expect(markup.status).toBe(400);
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
   it('should handle Supabase errors gracefully', async () => {
     mockRpc.mockResolvedValue({ error: { message: 'DB error' } });
     const res = await POST(makeRequest({ word: 'hello', language: 'en' }));
