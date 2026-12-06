@@ -17,6 +17,7 @@ import {
   pendingReturnCheckoutId,
   readPendingReturnCheckout,
   rememberPendingReturnCheckout,
+  searchWithoutSessionToken,
 } from '../checkoutReturn';
 
 function mem(): Storage {
@@ -182,5 +183,20 @@ describe('pending return checkout id', () => {
     const storage = mem();
     rememberPendingReturnCheckout(storage, 'not-a-uuid', 1_000);
     expect(readPendingReturnCheckout(storage, 1_000)).toBeNull();
+  });
+});
+
+describe('searchWithoutSessionToken', () => {
+  it('drops only the Polar customer_session_token and keeps the checkout id', () => {
+    const id = '4b9c2f1e-7a3d-4c5e-9f0a-1b2c3d4e5f6a';
+    const out = searchWithoutSessionToken(`?checkout=success&checkout_id=${id}&customer_session_token=polar_cst_x`);
+    expect(out).toBe(`?checkout=success&checkout_id=${id}`);
+    expect(checkoutIdFromSearch(out as string)).toBe(id);
+    expect(isCheckoutSuccessSearch(out as string)).toBe(true);
+  });
+  it('returns null when there is no token, and empty string when it was the only param', () => {
+    expect(searchWithoutSessionToken('?checkout=success')).toBeNull();
+    expect(searchWithoutSessionToken('')).toBeNull();
+    expect(searchWithoutSessionToken('?customer_session_token=abc')).toBe('');
   });
 });
