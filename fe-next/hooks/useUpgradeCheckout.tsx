@@ -72,6 +72,13 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
           setShowAuthModal(true);
           return;
         }
+        // 409 is the server's "a live subscription already exists" (past_due past
+        // grace, or Pro bought in another tab): a retry can never succeed, so say
+        // what checkoutFailureKey says everywhere else instead of "try again".
+        if (response.status === 409) {
+          toast.error(t('teacher.subscription.alreadySubscribed'));
+          return;
+        }
         // 503 is the server's own "till is shut": retrying cannot fix it, so say where to go instead.
         if (response.status === 503) {
           toast.error(
