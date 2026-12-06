@@ -466,6 +466,51 @@ export function trackSchoolQuoteRequested(args: {
   mirrorToGrowth('school_quote_requested', props);
 }
 
+export type PrincipalShareSurface = 'for_schools' | 'teacher_upgrade' | 'for_principals';
+export type PrincipalShareMethod = 'copy' | 'email' | 'native';
+
+/**
+ * The principal-facing page (/education/for-principals) was opened. `source` says
+ * where the link came from: the `src` the teacher's share link carries
+ * (teacher_upgrade | for_schools | for_principals), else `direct`.
+ */
+export function trackPrincipalPageViewed(args: {
+  locale: string;
+  source: string;
+  utmSource?: string;
+  utmCampaign?: string;
+  hasRequester: boolean;
+}): void {
+  const props = {
+    locale: args.locale,
+    source: args.source,
+    ...(args.utmSource ? { utm_source: args.utmSource } : {}),
+    ...(args.utmCampaign ? { utm_campaign: args.utmCampaign } : {}),
+    has_requester: args.hasRequester,
+    product: 'school_plan',
+  };
+  safeCapture('principal_page_viewed', props);
+  mirrorToGrowth('principal_page_viewed', props);
+}
+
+/** A teacher tapped "send this to your principal" (copy link / email / native share). */
+export function trackPrincipalShareClicked(args: {
+  surface: PrincipalShareSurface;
+  method: PrincipalShareMethod;
+  locale: string;
+}): void {
+  const props = { surface: args.surface, method: args.method, locale: args.locale, product: 'school_plan' };
+  safeCapture('principal_share_clicked', props);
+  mirrorToGrowth('principal_share_clicked', props);
+}
+
+/** A CTA on the principal page: the school quote form, or the single-teacher Teacher Pro link. */
+export function trackPrincipalPageCtaClicked(args: { cta: 'quote_form' | 'teacher_pro'; locale: string }): void {
+  const props = { cta: args.cta, locale: args.locale, product: 'school_plan' };
+  safeCapture('principal_page_cta_clicked', props);
+  mirrorToGrowth('principal_page_cta_clicked', props);
+}
+
 /**
  * HQ expired-trial banner impression. Same `trial_expired` name as the Polar
  * webhook lapse — distinguished by `surface: hq_banner`. Not mirrored:

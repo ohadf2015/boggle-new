@@ -108,6 +108,7 @@ written natively for that country's school system rather than machine-translated
 - [Hebrew Classroom Vocabulary Games (משחקי מילים לכיתה)](https://www.lexiclash.live/he/hebrew-classroom-vocabulary-games)
 - [Juegos de Vocabulario para el Aula (Spanish)](https://www.lexiclash.live/es/juegos-vocabulario-aula)
 - [For Schools & Departments (Teacher Pro $9/mo; school tier from $49 per teacher / year)](https://www.lexiclash.live/en/education/for-schools)
+- [For Principals (one-page summary of the school plan: from $49 per teacher / year, 5+ teachers, invoice or PO; English and Hebrew)](https://www.lexiclash.live/en/education/for-principals)
 
 Free word lists (one public page per curated list, every word and definition visible, playable as a live class game or solo practice):
 - [Word list library (by grade and topic)](https://www.lexiclash.live/en/education/lists)
