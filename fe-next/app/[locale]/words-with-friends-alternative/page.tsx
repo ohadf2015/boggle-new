@@ -115,7 +115,7 @@ const videoGameJsonLd = JSON.stringify({
   genre: ['Word Game', 'Puzzle', 'Multiplayer', 'Casual', 'Educational'],
   gamePlatform: ['Web Browser', 'iOS', 'Android', 'PWA'],
   playMode: ['MultiPlayer', 'SinglePlayer', 'CoOp'],
-  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 20 },
+  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 50 },
   applicationCategory: 'GameApplication',
   operatingSystem: 'Any (Web Browser)',
   inLanguage: ['en', 'he', 'sv', 'ja', 'es', 'ru'],
@@ -181,7 +181,7 @@ const stickerBadges = ['NO DOWNLOAD', 'NO SIGNUP', 'REAL-TIME', '2-50 PLAYERS', 
 const stats = [
   { value: '8', label: 'Game Modes' },
   { value: '6', label: 'Languages' },
-  { value: '20', label: 'Max Players/Room' },
+  { value: '50', label: 'Max Players/Room' },
   { value: '2-3min', label: 'Avg Match' },
 ];
 
@@ -191,8 +191,8 @@ const compareRows: ReadonlyArray<readonly [string, string, string]> = [
   ['Players per room', '2-50', '2 only'],
   ['Price', 'Free, no pay-to-win', 'Free with ads + paid boosts'],
   ['App download', 'No (browser)', 'Yes (app store install)'],
-  ['Languages', '6 (EN · HE · SV · JA · ES · RU)', '1 (English)'],
-  ['Daily challenges', 'Yes (Word Wheel + Word Hunt)', 'No'],
+  ['Languages', '6 (EN · HE · SV · JA · ES · RU)', '6 (EN · ES · FR · DE · IT · PT)'],
+  ['Daily challenges', 'Yes (Word Wheel + Word Hunt)', 'Daily goals for rewards'],
   ['Adventure / story mode', 'Yes (boss battles)', 'No'],
   ['Group / party mode', 'Yes (up to 50 players, classrooms)', 'No'],
   ['Brain training drills', 'Yes (5+ drill types)', 'No'],
@@ -255,7 +255,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
         }
         lead={
           <>
-            Stop waiting for turns. LexiClash is the browser-based word game where 2-20+ friends play the same grid
+            Stop waiting for turns. LexiClash is the browser-based word game where 2-50 friends play the same grid
             <em className="not-italic font-bold text-neo-lime"> at the same time</em>. Real-time, real-fast, really free.
             Eight game modes, six languages, zero downloads.
           </>
@@ -271,7 +271,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
         art={LANDING_ART.friends('Two LexiClash mascots high-fiving over a pile of letter tiles')}
       >
         <p className="text-xs font-bold uppercase tracking-wide text-neo-white/70">
-          No download · No signup · 30 sec · 5 min · Streak rewards · <span className="text-neo-lime">● live now</span> · 8 game modes · 6 languages · 20+ players/room
+          No download · No signup · 30 sec · 5 min · Streak rewards · <span className="text-neo-lime">● live now</span> · 8 game modes · 6 languages · up to 50 players/room
         </p>
         <ul className="flex flex-wrap gap-2">
           {stickerBadges.map((b) => (
