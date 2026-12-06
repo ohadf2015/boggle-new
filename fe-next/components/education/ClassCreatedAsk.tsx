@@ -7,7 +7,7 @@ import { showDay0FirstClassBridge } from '@/lib/education/day0FirstClassBridge';
 import { trackFirstRoundGuideShown } from '@/lib/education/firstRoundGuideTelemetry';
 import { captureTeacherOnboardingCompleted, captureTeacherOnboardingOpened } from '@/lib/education/teacherOnboardingGate';
 import { trackTeacherOnboardingStep } from '@/lib/education/telemetry';
-import { ResultsTeacherProTrialCard, CLASS_CREATED_TRIAL_PLACEMENT } from '@/components/education/results/ResultsTeacherProTrialCard';
+import { ClassCreatedProOffer } from '@/components/education/ClassCreatedProOffer';
 import { FirstClassBridgeCard } from '@/components/education/FirstClassBridgeCard';
 
 export interface ClassCreatedAskProps {
@@ -23,7 +23,7 @@ export interface ClassCreatedAskProps {
 /**
  * The ask under a brand-new class. A newly approved teacher on day 0–2 gets
  * the first-class card; day 3+ and a finished access trial get the Teacher Pro
- * offer card instead. While entitlement is loading or the teacher is on Pro,
+ * offer card instead (light Education card with the classroom hero; free plan only). While entitlement is loading or the teacher is on Pro,
  * render nothing: the offer card would otherwise count an impression and then
  * get swapped out.
  */
@@ -82,11 +82,5 @@ export function ClassCreatedAsk({ language, href, onStart, className, teacherId,
   if (bridge) {
     return <FirstClassBridgeCard language={language} href={href} onStart={start} className={className} />;
   }
-  return (
-    <ResultsTeacherProTrialCard
-      language={language}
-      placement={CLASS_CREATED_TRIAL_PLACEMENT}
-      className={className}
-    />
-  );
+  return <ClassCreatedProOffer className={className} />;
 }

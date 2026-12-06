@@ -32,7 +32,7 @@ vi.mock('@/lib/education/teacherOnboardingFunnel', () => ({
 }));
 vi.mock('@/components/teacher/hq/HqProjectorSheet', () => ({ HqProjectorSheet: () => <div data-testid="projector-sheet" /> }));
 vi.mock('@/components/teacher/home/RehearseWithBotsButton', () => ({ RehearseWithBotsButton: () => null }));
-vi.mock('@/components/education/results/ResultsTeacherProTrialCard', () => ({ ResultsTeacherProTrialCard: () => <div data-testid="pro-trial-card" />, CLASS_CREATED_TRIAL_PLACEMENT: 'class_created' }));
+vi.mock('@/components/education/ClassCreatedProOffer', () => ({ ClassCreatedProOffer: () => <div data-testid="pro-trial-card" /> }));
 vi.mock('@/components/education/EduMascot', () => ({ EduMascot: () => null }));
 vi.mock('@/components/education/LessonPlanPrompt', () => ({ LessonPlanPrompt: () => null }));
 const single = vi.hoisted(() => ({ getClassroom: vi.fn() }));
