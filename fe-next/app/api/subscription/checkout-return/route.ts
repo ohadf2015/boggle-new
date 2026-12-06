@@ -19,7 +19,14 @@ const GRANT_TIMEOUT_MS = 2000;
 const TEST_FLAG_LOOKUP_TIMEOUT_MS = 800;
 const LOCALE_RE = /^[a-z]{2}(-[A-Za-z]{2})?$/;
 
-/** The beacon accepts a $current_url only from our own surfaces. */
+/**
+ * Polar appends `customer_session_token` to the success URL. It opens that
+ * customer's Polar portal, so it must never be stored in subscription_events
+ * or sent to PostHog as part of $current_url.
+ */
+const SECRET_QUERY_PARAMS = ['customer_session_token'];
+
+/** The beacon accepts a $current_url only from our own surfaces, minus any session token. */
 function currentUrlFromBody(raw: unknown): string | undefined {
   if (typeof raw !== 'string' || raw.length > 300) return undefined;
   try {
@@ -27,7 +34,14 @@ function currentUrlFromBody(raw: unknown): string | undefined {
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return undefined;
     const host = u.hostname;
     if (host === 'localhost' || host === '127.0.0.1' || host === 'lexiclash.live' || host.endsWith('.lexiclash.live')) {
-      return raw;
+      let scrubbed = false;
+      for (const key of [...u.searchParams.keys()]) {
+        if (SECRET_QUERY_PARAMS.includes(key.toLowerCase())) {
+          u.searchParams.delete(key);
+          scrubbed = true;
+        }
+      }
+      return scrubbed ? u.toString() : raw;
     }
     return undefined;
   } catch {

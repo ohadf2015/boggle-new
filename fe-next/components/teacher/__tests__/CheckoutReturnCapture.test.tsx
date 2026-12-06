@@ -50,6 +50,17 @@ describe('<CheckoutReturnCapture>', () => {
     expect(sessionStorage.getItem('lexi_edu_checkout_return_intent')).toBeTruthy();
   });
 
+  it('removes the Polar customer_session_token from the address bar after recording the return, keeping the checkout id', () => {
+    const id = '52e32342-5f87-49e6-ac1c-7c636b5192ff';
+    window.history.pushState({}, '', `/en/teacher?checkout=success&checkout_id=${id}&customer_session_token=polar_cst_secret`);
+    let hrefAtTrack = '';
+    trackEduProCheckoutReturnLanded.mockImplementation(() => { hrefAtTrack = window.location.href; });
+    render(<CheckoutReturnCapture />);
+    expect(hrefAtTrack).toContain('checkout_id=' + id);
+    expect(window.location.search).toBe(`?checkout=success&checkout_id=${id}`);
+    expect(window.location.href).not.toContain('polar_cst_');
+  });
+
   it('does not record a normal teacher visit', () => {
     render(<CheckoutReturnCapture />);
     expect(trackEduProCheckoutReturnLanded).not.toHaveBeenCalled();

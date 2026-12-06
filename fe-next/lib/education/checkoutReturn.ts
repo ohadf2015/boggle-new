@@ -28,6 +28,20 @@ export function isCheckoutSuccessSearch(search: string): boolean {
   return new URLSearchParams(raw).get('checkout') === 'success';
 }
 
+/**
+ * Polar adds `customer_session_token` (a key to that customer's Polar portal) to the
+ * success URL. Returns the same search without it, or null when it carried none.
+ */
+export function searchWithoutSessionToken(search: string): string | null {
+  const raw = search.startsWith('?') ? search.slice(1) : search;
+  if (!raw) return null;
+  const params = new URLSearchParams(raw);
+  if (!params.has('customer_session_token')) return null;
+  params.delete('customer_session_token');
+  const rest = params.toString();
+  return rest ? `?${rest}` : '';
+}
+
 /** Polar checkout ids are UUIDs; anything else is not attribution. */
 const CHECKOUT_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

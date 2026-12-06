@@ -196,6 +196,26 @@ describe('POST /api/subscription/checkout-return', () => {
     expect(capture.mock.calls[0][0].properties).not.toHaveProperty('$current_url');
   });
 
+  it('strips the Polar customer_session_token from $current_url before it is stored or sent to PostHog', async () => {
+    getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@school.org' });
+    const checkoutId = '4b9c2f1e-7a3d-4c5e-9f0a-1b2c3d4e5f6a';
+    const url = `https://www.lexiclash.live/en/teacher?checkout=success&checkout_id=${checkoutId}&customer_session_token=polar_cst_secret123`;
+    const req = new Request('http://localhost/api/subscription/checkout-return', {
+      method: 'POST',
+      body: JSON.stringify({ checkout_id: checkoutId, url }),
+    });
+
+    const res = await POST(req as never);
+    expect(res.status).toBe(204);
+    const stored = logSubscriptionEvent.mock.calls[0][0].payload.current_url as string;
+    expect(stored).toBe(`https://www.lexiclash.live/en/teacher?checkout=success&checkout_id=${checkoutId}`);
+    expect(JSON.stringify(logSubscriptionEvent.mock.calls)).not.toContain('polar_cst_');
+    expect(JSON.stringify(capture.mock.calls)).not.toContain('polar_cst_');
+    for (const [arg] of capture.mock.calls) {
+      expect(arg.properties.$current_url).toBe(stored);
+    }
+  });
+
   it('still emits server telemetry for anonymous when session cookie expired during Polar redirect', async () => {
     getAuthedUser.mockResolvedValue(null);
     const req = new Request('http://localhost/api/subscription/checkout-return', {
