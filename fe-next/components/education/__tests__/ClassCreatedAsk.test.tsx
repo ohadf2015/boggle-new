@@ -29,9 +29,8 @@ vi.mock('@/lib/education/teacherOnboardingGate', () => ({
   captureTeacherOnboardingOpened: (...args: unknown[]) => opened(...args),
   captureTeacherOnboardingCompleted: (...args: unknown[]) => completed(...args),
 }));
-vi.mock('@/components/education/results/ResultsTeacherProTrialCard', () => ({
-  ResultsTeacherProTrialCard: () => <div data-testid="pro-trial-card" />,
-  CLASS_CREATED_TRIAL_PLACEMENT: 'class_created',
+vi.mock('@/components/education/ClassCreatedProOffer', () => ({
+  ClassCreatedProOffer: () => <div data-testid="pro-trial-card" />,
 }));
 
 import { ClassCreatedAsk } from '../ClassCreatedAsk';
