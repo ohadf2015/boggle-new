@@ -92,9 +92,9 @@ export interface SkyProp {
 }
 
 /** Floors of sky per prop: dense enough to feel the climb, sparse enough to stay calm. */
-const FLOORS_PER_PROP = 1.8;
+const FLOORS_PER_PROP = 3.5;
 /** Share of props that are a snack or toy from any sky instead of the sky's own. */
-export const SURPRISE_SHARE = 0.4;
+export const SURPRISE_SHARE = 0.2;
 /** Props keep out of the middle of the screen, where the tower and the hook are... */
 export const PROP_CLEAR_X = 0.5;
 /** ...and off the very edge, where half of one would hang off screen. */

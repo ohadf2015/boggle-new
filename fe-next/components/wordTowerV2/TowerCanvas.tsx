@@ -5,7 +5,7 @@ import { keepRafLoopAlive, restartPixiTicker, releaseStuckPointers } from '@/lib
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import logger from '@/utils/logger';
-import { PX_PER_M, type TowerWorld, snapshotWorld, stepWorld } from '@/lib/wordTowerV2/engine';
+import { PX_PER_M, type TowerWorld, getTowerHeightM, snapshotWorld, stepWorld } from '@/lib/wordTowerV2/engine';
 import { CRANE_ARM_PX, CRANE_CLEARANCE_PX, SWING, fallTimeMs, predictLandingX, throwArc } from '@/lib/wordTowerV2/crane';
 import { type LandingQuality, perfectHalfWidth } from '@/lib/wordTowerV2/landing';
 import { buildSkyline, rulerTicks, skyProps } from '@/lib/wordTowerV2/scenery';
@@ -14,6 +14,7 @@ import { clampLook, clampLookX, focusX } from '@/lib/wordTowerV2/look';
 import { frameCamera, screenSize, towerSkirts, type DockSide } from '@/lib/wordTowerV2/camera';
 import { publishHeightM } from '@/lib/wordTowerV2/altitude';
 import { floorsAt, skyAt } from '@/lib/wordTowerV2/biomes';
+import { standingFloors } from './dailyRails';
 import { ParticlePool } from '@/lib/gameEngine/ParticleSystem';
 import { ScreenShake } from '@/lib/gameEngine/ScreenShake';
 import { COMBO_FLASH, CONFETTI_BURST, GOLD_STARS, RUBBLE_BURST, TOWER_DUST } from '@/lib/gameEngine/presets/particles';
@@ -501,6 +502,7 @@ export default function TowerCanvas(props: Props) {
           groundY: scene.y,
           scale,
           floorPx: BLOCK_HEIGHT_PX,
+          floors: standingFloors(getTowerHeightM(propsRef.current.world)),
           reducedMotion: !!p.reducedMotion,
         });
 
@@ -508,7 +510,7 @@ export default function TowerCanvas(props: Props) {
         const panW = w * LOOK_X_VIEWPORTS;
         const cityW = Math.ceil(w + 2 * panW) + 120;
         paintCity(farCity, `f${cityW}`, () => buildSkyline(41, cityW, 70, 160), { fill: 0x2a2f5a, edge: 0x2a2f5a, windowAlpha: 0.22 });
-        paintCity(nearCity, `n${cityW}`, () => buildSkyline(7, cityW, 36, 100), { fill: 0x141830, edge: 0x0b0e1c, windowAlpha: 0.85 });
+        paintCity(nearCity, `n${cityW}`, () => buildSkyline(7, cityW, 36, 100), { fill: 0x141830, edge: 0x0b0e1c, windowAlpha: 0.3 });
         // Beyond parallax the far city sinks as you climb, so by ~8m the skies
         // own the screen instead of a skyline hanging in space.
         const sink = Math.min(p.getSceneM?.() ?? 0, 8) * 22;

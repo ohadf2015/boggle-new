@@ -19,27 +19,31 @@ interface Args {
   towerFloors: number;
   /** The scripted first-word guide is already showing the way. */
   guideActive: boolean;
+  /** Everyday words to prefer. */
+  common?: readonly string[];
 }
 
+/** The same, once they have built something: long enough to think first. */
+export const STUCK_HINT_MS = 12_000;
+
 /**
- * The first floor is the one players never get past: it can't be missed (it
- * lands on the street), but finding a first word can stall someone new. If
- * nothing is spelled for a few seconds on an empty tower, light up a real word.
- * Gone with the first floor; a shuffle or any letter restarts the wait.
+ * Finding a word is where a turn stalls (16-30s a floor in play data). After a
+ * quiet wait, light up a real word. A shuffle or any letter restarts the wait.
  */
-export function useFirstFloorHint({ dict, dictReady, wheel, selectedCount, phase, floors, towerFloors, guideActive }: Args): number[] | null {
+export function useFirstFloorHint({ dict, dictReady, wheel, selectedCount, phase, floors, towerFloors, guideActive, common }: Args): number[] | null {
   const [hint, setHint] = useState<number[] | null>(null);
-  const eligible = dictReady && phase === 'composing' && floors === 0 && towerFloors === 0 && !guideActive;
+  const eligible = dictReady && phase === 'composing' && !guideActive;
+  const waitMs = floors === 0 && towerFloors === 0 ? FIRST_FLOOR_HINT_MS : STUCK_HINT_MS;
   const wheelKey = wheel.join('');
 
-  // A new set of letters (shuffle, new run) or the first floor ends the old hint.
+  // A new set of letters or a hung block ends the old hint.
   useEffect(() => {
     setHint(null);
   }, [wheelKey, eligible]);
 
   useEffect(() => {
     if (!eligible || selectedCount > 0 || hint) return;
-    const id = setTimeout(() => setHint(findGuidePath(wheel, dict)), FIRST_FLOOR_HINT_MS);
+    const id = setTimeout(() => setHint(findGuidePath(wheel, dict, common)), waitMs);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eligible, selectedCount, wheelKey, hint]);
