@@ -177,6 +177,40 @@ describe('polar webhook — edu_pro_checkout_succeeded', () => {
     })
   })
 
+  it('Given a shifted test clock far past 2026-12-06, When trial_end is relative to the clock, Then cancel before trial_end emits trial_canceled with exact days_left and cancel after trial_end emits trial_expired', async () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date('2030-06-15T12:00:00.000Z'))
+      const trialEnd = stillRunningTrialEnd()
+
+      const beforeRes = await POST(polarEvent('subscription.canceled', sub({
+        status: 'trialing',
+        cancel_at_period_end: true,
+        metadata: { user_id: 'u1', trial: true },
+        trial_end: trialEnd,
+        current_period_end: trialEnd,
+      })))
+      expect(beforeRes.status).toBe(200)
+      expect(capture.mock.calls.map((c) => c[0].event)).toEqual(['trial_canceled', 'polar_subscription_canceled'])
+      expect(capture.mock.calls[0][0].properties.days_left).toBe(7)
+
+      capture.mockClear()
+      vi.setSystemTime(new Date(Date.parse(trialEnd) + 60_000))
+
+      const afterRes = await POST(polarEvent('subscription.canceled', sub({
+        status: 'canceled',
+        cancel_at_period_end: true,
+        metadata: { user_id: 'u1', trial: true },
+        trial_end: trialEnd,
+        current_period_end: trialEnd,
+      })))
+      expect(afterRes.status).toBe(200)
+      expect(capture.mock.calls.map((c) => c[0].event)).toEqual(['trial_expired', 'polar_subscription_canceled'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('Given subscription.revoked on a still-trialing Pro row, When handled, Then it fires trial_expired', async () => {
     const res = await POST(polarEvent('subscription.revoked', sub({
       status: 'trialing',
