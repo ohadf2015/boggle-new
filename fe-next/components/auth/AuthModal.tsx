@@ -52,6 +52,11 @@ interface AuthModalProps {
   onAuthSuccess?: () => void;
   /** 'teacher' when opened from education: teacher copy, a one-tap sign-in switch, no guest exit. */
   audience?: 'player' | 'teacher';
+  /**
+   * When set, "I'm new" / "create an account" goes here instead of the in-modal
+   * signup form — used so Teacher Pro can reuse /education/access?from=.
+   */
+  signupHref?: string;
 }
 
 interface GuestStats {
@@ -61,7 +66,7 @@ interface GuestStats {
 
 type AuthMode = 'signin' | 'signup';
 
-const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats = false, initialMode = 'signin', onAuthSuccess, audience = 'player' }) => {
+const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats = false, initialMode = 'signin', onAuthSuccess, audience = 'player', signupHref }) => {
   const isTeacher = audience === 'teacher';
   const { t, language } = useLanguage();
   const [isLoading, setIsLoading] = useState<string | null>(null);
@@ -450,6 +455,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
             {isTeacher ? (
               <AuthModalTeacherHeader
                 mode={authMode}
+                signupHref={signupHref}
                 onModeChange={(next) => {
                   setAuthMode(next);
                   setUsePassword(next === 'signin');
@@ -842,6 +848,15 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
                       </Button>
 
                       <div className="flex items-center justify-between">
+                        {authMode !== 'signup' && signupHref ? (
+                          <a
+                            href={signupHref}
+                            data-testid="auth-modal-signup-href"
+                            className="text-xs text-gray-400 hover:text-gray-300 transition-colors"
+                          >
+                            {t('auth.noAccount')}
+                          </a>
+                        ) : (
                         <button
                           type="button"
                           onClick={() => setAuthMode(authMode === 'signup' ? 'signin' : 'signup')}
@@ -851,6 +866,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
                             ? (t('auth.alreadyHaveAccount'))
                             : (t('auth.noAccount'))}
                         </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => setUsePassword(false)}

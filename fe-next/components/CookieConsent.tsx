@@ -230,11 +230,13 @@ export default function CookieConsent() {
   // line stays on student routes only so teacher/education copy is unchanged.
   const message = isStudentRoute
     ? 'eduStudent.cookie.message'
-    : adFree
-      ? 'eg2Fix.cookie.adFreeMessage'
-      : openedBy === 'game_completed'
-        ? 'cookieConsent.oneLine.afterGame'
-        : 'cookieConsent.oneLine.browsing';
+    : dense && adFree
+      ? 'eg2Fix.cookie.adFreeMessageDense'
+      : adFree
+        ? 'eg2Fix.cookie.adFreeMessage'
+        : openedBy === 'game_completed'
+          ? 'cookieConsent.oneLine.afterGame'
+          : 'cookieConsent.oneLine.browsing';
   const choiceButton = cn(
     'min-h-[44px] flex-1 px-3 py-2 text-sm font-bold uppercase max-sm:whitespace-nowrap max-sm:normal-case sm:flex-none sm:px-4',
     'border-3 border-neo-black rounded-neo shadow-hard-sm edu-sky:border-edu-line',
@@ -280,7 +282,7 @@ export default function CookieConsent() {
         // inside the viewport and still separates the bar.
         'bg-neo-navy border-t-4 border-s-4 border-e-4 border-neo-black rounded-t-2xl shadow-[0_-4px_0_0_#000]',
         'edu-sky:bg-edu-surface edu-sky:border-edu-line',
-        dense ? 'px-2.5 pt-1.5 sm:px-4 sm:pt-2' : 'px-3 pt-2 sm:px-4 sm:pt-3',
+        dense ? 'px-2.5 pt-1 sm:px-4 sm:pt-2' : 'px-3 pt-2 sm:px-4 sm:pt-3',
         'animate-slide-up pointer-events-auto'
       )}
       style={{
@@ -291,7 +293,7 @@ export default function CookieConsent() {
       }}
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      <div className={cn('flex flex-col sm:flex-row sm:items-center sm:gap-3', dense ? 'gap-1.5' : 'gap-2')}>
+      <div className={cn('flex flex-col sm:flex-row sm:items-center sm:gap-3', dense ? 'gap-1 sm:gap-1.5' : 'gap-2')}>
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {/* Small inline mascot — brand personality without owning the fold.
               Hidden on mobile to reduce reserved height; visible on tablet+ */}
@@ -300,11 +302,11 @@ export default function CookieConsent() {
             alt={t('cookieConsent.mascotAlt')}
             width={40}
             height={40}
-            className={cn('shrink-0 object-contain', dense ? 'h-7 w-7' : 'h-8 w-8 sm:h-10 sm:w-10')}
+            className={cn('shrink-0 object-contain', dense ? 'hidden h-7 w-7 sm:block' : 'h-8 w-8 sm:h-10 sm:w-10')}
           />
           <div className="min-w-0 flex-1">
             <h2 className="sr-only">{t('cookieConsent.title')}</h2>
-            <p className="text-xs font-medium leading-snug text-neo-white/90 edu-sky:text-edu-ink sm:text-[13px]">
+            <p className={cn('text-xs font-medium text-neo-white/90 edu-sky:text-edu-ink sm:text-[13px]', dense ? 'leading-tight' : 'leading-snug')}>
               {t(message)}{' '}
               <a
                 href={`/${language}/legal/cookies`}
@@ -327,7 +329,7 @@ export default function CookieConsent() {
 
         {/* Accept and Decline share one shape, fill and shadow so declining is as easy as accepting.
             Accept is cyan, not lime, so the page's lime Play stays the only lime primary. */}
-        <div className={cn('grid shrink-0 grid-cols-2 items-center sm:flex sm:justify-end', dense ? 'gap-1.5' : 'gap-2')}>
+        <div className={cn('grid shrink-0 grid-cols-2 items-center sm:flex sm:justify-end', dense ? 'gap-1 sm:gap-1.5' : 'gap-2')}>
           <button
             type="button"
             onClick={handleDeclineAll}

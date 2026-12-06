@@ -1722,7 +1722,8 @@ const en = {
   // @eg2Fix:start
   "eg2Fix": {
     "cookie": {
-      "adFreeMessage": "We use cookies for sign-in and to see which features help teachers most. No ads on teacher or student pages. Accept all, or pick below."
+      "adFreeMessage": "We use cookies for sign-in and to see which features help teachers most. No ads on teacher or student pages. Accept all, or pick below.",
+      "adFreeMessageDense": "Cookies for sign-in and to improve teacher tools. No ads on these pages.",
     },
     "palette": {
       "glossary": "Glossary",
@@ -22481,6 +22482,7 @@ const en = {
     "plans": {
       "bestFor": "Best for",
       "startFree": "Start free",
+      "createTeacherAccount": "Create a teacher account",
       "freeBestFor": "Trying it out with your first classes.",
       "trialBadge": "{days} days free",
       "recommended": "Recommended",

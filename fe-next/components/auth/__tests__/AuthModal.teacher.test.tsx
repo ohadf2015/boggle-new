@@ -172,6 +172,14 @@ describe('AuthModal — teacher audience', () => {
     expect(document.querySelector('#pwd-password-input')).not.toBeNull();
   });
 
+  it('Given a signupHref, Then the I\'m new tab goes to the teacher access form', () => {
+    const href = '/en/education/access?from=%2Fen%2Fteacher%2Fupgrade';
+    render(<AuthModal isOpen onClose={vi.fn()} audience="teacher" initialMode="signin" signupHref={href} />);
+    const tab = screen.getByTestId('auth-teacher-tab-signup');
+    expect(tab.tagName).toBe('A');
+    expect(tab).toHaveAttribute('href', href);
+  });
+
   it('Given the default audience, Then the player copy and guest exit are unchanged', () => {
     render(<AuthModal isOpen onClose={vi.fn()} />);
     expect(screen.getByText('Sign in to save progress!')).toBeInTheDocument();
