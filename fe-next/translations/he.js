@@ -16712,6 +16712,8 @@ const he = {
       "noWords": "אין מילים עדיין",
       "addWord": "הוסיפו מילה",
       "removeWord": "הסרה",
+      "clearAll": "ניקוי הכול",
+      "clearAllConfirm": "לחצו שוב כדי להסיר את כל {count} המילים",
       "wordPlaceholder": "הקלידו מילה...",
       "canIntegrate": "ניתן לשלב במשחקים",
       "singleWordsOnly": "על הלוח אפשר לשחק רק מילים בודדות. הסירו או פצלו: {{terms}}",

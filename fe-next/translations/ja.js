@@ -16827,6 +16827,8 @@ const ja = {
       "noWords": "まだ単語がありません",
       "addWord": "単語を追加",
       "removeWord": "削除",
+      "clearAll": "すべて削除",
+      "clearAllConfirm": "もう一度タップで{count}語をすべて削除",
       "wordPlaceholder": "単語を入力...",
       "canIntegrate": "ゲーム連携可能",
       "singleWordsOnly": "ボードで遊べるのは1語だけです。削除するか分けてください: {{terms}}",

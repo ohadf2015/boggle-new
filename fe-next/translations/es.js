@@ -16754,6 +16754,8 @@ const es = {
       "noWords": "Sin palabras aún",
       "addWord": "Agregar palabra",
       "removeWord": "Quitar",
+      "clearAll": "Quitar todas",
+      "clearAllConfirm": "Toca de nuevo para quitar las {count} palabras",
       "wordPlaceholder": "Escribe una palabra...",
       "canIntegrate": "Se puede usar en juegos",
       "singleWordsOnly": "En el tablero solo se pueden jugar palabras sueltas. Quita o separa: {{terms}}",
