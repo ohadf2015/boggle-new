@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdmin } from '@/lib/admin/server';
 import { captureApiError } from '@/utils/sentry';
 import { normalizeReportedLanguage, normalizeReportedWord } from '@/lib/wordReportInput';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 
 interface AppealWordResponse {
   success: boolean;
@@ -43,8 +44,7 @@ function checkRateLimit(ip: string): boolean {
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse<AppealWordResponse>> {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ||
-             request.headers.get('x-real-ip') || 'unknown';
+  const ip = clientIpFromHeaders(request.headers);
 
   if (!checkRateLimit(ip)) {
     return NextResponse.json({ success: false, error: 'Rate limit exceeded' }, { status: 429 });

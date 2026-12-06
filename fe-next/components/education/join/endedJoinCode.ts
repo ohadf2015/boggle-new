@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 import { checkRateLimitRedis, RATE_LIMIT_KEYS } from '@/backend/redis/rateLimit';
 import { readEndedClassroomSession } from '@/app/api/education/classroom/join/endedSessionCode';
 
@@ -13,7 +14,7 @@ export async function endedJoinCodeStatus(code: string): Promise<EndedJoinCodeSt
   const normalized = code.trim().toUpperCase();
   if (!CODE_RE.test(normalized)) return 'not_ended';
   // Without a cap this is a yes/no oracle for guessing finished session codes.
-  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  const ip = clientIpFromHeaders(await headers());
   const { limited } = await checkRateLimitRedis(RATE_LIMIT_KEYS.api(`ended-code:${ip}`), {
     maxRequests: LOOKUPS_PER_MINUTE,
     windowMs: 60_000,

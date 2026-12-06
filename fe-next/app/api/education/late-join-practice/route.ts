@@ -6,6 +6,7 @@ import { checkRateLimitRedis, RATE_LIMIT_KEYS } from '@/backend/redis/rateLimit'
 import { isAnyTestAccount } from '@/lib/education/eduTestAccount';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { lookupEndedClassroomSession } from '../classroom/join/endedSessionCode';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 
 /**
  * POST /api/education/late-join-practice — a student who reached an ended
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
     if (!CODE_RE.test(gameCode)) return new NextResponse(null, { status: 204 });
     const door = typeof body.door === 'string' && DOORS.has(body.door) ? body.door : 'join_flow';
 
-    const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+    const ip = clientIpFromHeaders(request.headers);
     const { limited } = await checkRateLimitRedis(RATE_LIMIT_KEYS.api(`late-join-practice:${ip}`), {
       maxRequests: PER_MINUTE,
       windowMs: 60_000,

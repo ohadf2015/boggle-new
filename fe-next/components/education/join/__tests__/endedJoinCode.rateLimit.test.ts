@@ -28,7 +28,7 @@ describe('isEndedJoinCode rate limit', () => {
     mockLimit.mockResolvedValue({ limited: true, remaining: 0, resetTime: 0 });
     await expect(isEndedJoinCode('ABC123')).resolves.toBe(false);
     expect(mockLookup).not.toHaveBeenCalled();
-    expect(mockLimit).toHaveBeenCalledWith('api:ended-code:9.9.9.9', expect.objectContaining({ maxRequests: expect.any(Number) }));
+    expect(mockLimit).toHaveBeenCalledWith('api:ended-code:1.1.1.1', expect.objectContaining({ maxRequests: expect.any(Number) }));
   });
 
   it('GIVEN an ip over the limit THEN the status says unverified, so callers never read it as a typo', async () => {

@@ -10,6 +10,7 @@
 
 import type { Socket } from 'socket.io';
 import type { Request } from 'express';
+import { clientIpFromExpress, clientIpFromHeaders } from '@/lib/clientIp';
 import logger from './logger';
 import {
   isIpBlockedRedis,
@@ -60,64 +61,22 @@ interface RateLimiterStats {
   };
 }
 
-type HeaderValue = string | string[] | undefined;
-
-/**
- * Extract the rightmost (proxy-appended) IP from a header value.
- * In a proxy chain like "client, proxy1, proxy2", the rightmost IP
- * is the one added by the trusted proxy closest to the server.
- * Using the leftmost (first) IP is insecure — it's client-controlled.
- */
-function extractLastIp(value: HeaderValue): string | null {
-  if (!value) return null;
-  const str = Array.isArray(value) ? value[0] : value;
-  const ips = str.split(',').map(ip => ip.trim()).filter(Boolean);
-  return ips[ips.length - 1] || null;
-}
-
 /**
  * Extract client IP from Socket.IO handshake headers.
- * Prefers socket.handshake.address (TCP-level, set by proxy after trust proxy config),
- * falls back to proxy headers using rightmost IP to prevent spoofing.
+ * Socket.IO does not inherit Express `trust proxy`, so we read platform
+ * headers (and the last X-Forwarded-For hop) rather than handshake.address.
  */
 export function getIpFromSocket(socket: Socket): string {
   if (!socket?.handshake) return 'unknown';
-
-  // TCP-level address is most reliable when trust proxy is configured
-  const directAddr = socket.handshake.address;
-
-  const headers = socket.handshake.headers || {};
-
-  // cf-connecting-ip is trustworthy when Cloudflare is the edge proxy
-  const cfIp = extractLastIp(headers['cf-connecting-ip']);
-  if (cfIp) return cfIp;
-
-  const forwardedFor = extractLastIp(headers['x-forwarded-for']);
-  if (forwardedFor) return forwardedFor;
-
-  const realIp = extractLastIp(headers['x-real-ip']);
-  if (realIp) return realIp;
-
-  return directAddr || 'unknown';
+  return clientIpFromHeaders(socket.handshake.headers || {}, socket.handshake.address);
 }
 
 /**
- * Extract client IP from Express request headers.
- * Uses rightmost IP from X-Forwarded-For to prevent spoofing.
+ * Extract client IP from an Express request.
+ * Same rules as the shared helper: Vercel header, x-real-ip, last XFF hop.
  */
 export function getIpFromRequest(req: Request): string {
-  const headers = req.headers || {};
-
-  const cfIp = extractLastIp(headers['cf-connecting-ip']);
-  if (cfIp) return cfIp;
-
-  const forwardedFor = extractLastIp(headers['x-forwarded-for']);
-  if (forwardedFor) return forwardedFor;
-
-  const realIp = extractLastIp(headers['x-real-ip']);
-  if (realIp) return realIp;
-
-  return req.ip || req.socket?.remoteAddress || 'unknown';
+  return clientIpFromExpress(req);
 }
 
 export class RateLimiterCore {

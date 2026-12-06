@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { deriveGuestUsername } from '@/lib/education/guestStudent';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 
 export const GUEST_NAME_MAX = 40;
 
@@ -32,13 +33,7 @@ const JOIN_MISS_WINDOW_MS = 10 * 60_000;
 const misses = new Map<string, { count: number; resetAt: number }>();
 
 function clientIp(request: NextRequest): string {
-  const h = request.headers;
-  return (
-    h.get('x-forwarded-for')?.split(',')[0].trim() ||
-    h.get('cf-connecting-ip') ||
-    h.get('x-real-ip') ||
-    'unknown'
-  );
+  return clientIpFromHeaders(request.headers);
 }
 
 function liveMisses(ip: string, now: number) {

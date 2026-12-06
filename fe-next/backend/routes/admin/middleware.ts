@@ -6,6 +6,7 @@
 import { Response, NextFunction } from 'express';
 import type { AdminRequest, AdminUser, RateLimitRecord } from './types';
 import logger from '../../utils/logger';
+import { clientIpFromExpress } from '@/lib/clientIp';
 import { getSupabase, isSupabaseConfigured } from '../../modules/supabaseServer';
 
 // ==================== Rate Limiting ====================
@@ -92,13 +93,7 @@ export function auditLog(adminUser: AdminUser | undefined, action: string, detai
  * Rate limiting middleware for admin routes
  */
 export function adminRateLimit(req: AdminRequest, res: Response, next: NextFunction): void {
-  // Use rightmost IP from X-Forwarded-For (proxy-appended, not client-controlled)
-  const forwardedFor = req.headers['x-forwarded-for'];
-  const forwardedIps = typeof forwardedFor === 'string' ? forwardedFor.split(',').map(s => s.trim()).filter(Boolean) : [];
-  const ip = (forwardedIps.length > 0 ? forwardedIps[forwardedIps.length - 1] : undefined) ||
-             (req.headers['x-real-ip'] as string) ||
-             req.socket.remoteAddress ||
-             'unknown';
+  const ip = clientIpFromExpress(req);
 
   if (!adminRateLimiter.isAllowed(ip)) {
     res.status(429).json({

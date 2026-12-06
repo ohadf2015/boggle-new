@@ -47,14 +47,28 @@ describe('RateLimiter', () => {
       expect(RateLimiter.getClientIp(socket)).toBe('192.168.1.2');
     });
 
-    it('should extract IP from cf-connecting-ip header (Cloudflare)', () => {
+    it('should not trust a client-supplied cf-connecting-ip over the socket address', () => {
       const socket = {
         handshake: {
           headers: { 'cf-connecting-ip': '192.168.1.3' },
           address: '127.0.0.1'
         }
       };
-      expect(RateLimiter.getClientIp(socket)).toBe('192.168.1.3');
+      expect(RateLimiter.getClientIp(socket)).toBe('127.0.0.1');
+    });
+
+    it('should prefer x-vercel-forwarded-for over x-real-ip and x-forwarded-for', () => {
+      const socket = {
+        handshake: {
+          headers: {
+            'x-forwarded-for': '9.9.9.9, 10.0.0.1',
+            'x-real-ip': '10.0.0.2',
+            'x-vercel-forwarded-for': '203.0.113.8',
+          },
+          address: '127.0.0.1'
+        }
+      };
+      expect(RateLimiter.getClientIp(socket)).toBe('203.0.113.8');
     });
 
     it('should fall back to socket address', () => {
