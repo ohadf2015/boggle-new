@@ -11426,7 +11426,9 @@ const sv = {
       "body": "Du har klarat alla dagens uppdrag.",
       "streak": "{n} dagar i rad. Kom tillbaka i morgon så håller sviten.",
       "reward": "Perfekt dag-låda: +{coins} mynt, +{xp} XP",
-      "guestNudge": "Logga in för att öppna en perfekt dag-låda värd upp till {coins} mynt."
+      "guestNudge": "Logga in för att öppna en perfekt dag-låda värd upp till {coins} mynt.",
+      "keepPlaying": "Fortsätt spela",
+      "keepPlayingHint": "Fler spel nu. En ny daglig imorgon."
     },
     "adminBeta": "Beta",
     "replay": "Spela igen",

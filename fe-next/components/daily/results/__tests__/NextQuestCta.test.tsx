@@ -101,6 +101,43 @@ describe('NextQuestCta', () => {
   });
 });
 
+describe('NextQuestCta when the day is clear but play can continue', () => {
+  it('Given every mode is done and a continue href, Then the primary step keeps playing instead of ending on tomorrow', () => {
+    playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
+    render(
+      <LanguageProvider initialLanguage="en">
+        <NextQuestCta
+          justFinished="connections"
+          currentLanguage="en"
+          source="pyramid_daily_results"
+          continueHref="/en/connections/play"
+          onAllClearShare={vi.fn()}
+        />
+      </LanguageProvider>,
+    );
+    const keep = screen.getByTestId('next-quest-keep-playing');
+    expect(keep).toHaveAttribute('href', '/en/connections/play');
+    expect(keep.textContent).toMatch(/keep playing/i);
+    expect(keep.textContent).not.toMatch(/see you tomorrow/i);
+    expect(screen.queryByTestId('next-quest-all-clear')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('next-quest-all-clear-share')).not.toBeInTheDocument();
+  });
+
+  it('Given Hebrew and a cleared day, Then the button answers that play can continue now', () => {
+    playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
+    render(
+      <LanguageProvider initialLanguage="he">
+        <NextQuestCta justFinished="connections" currentLanguage="he" continueHref="/he/connections/play" />
+      </LanguageProvider>,
+    );
+    const keep = screen.getByTestId('next-quest-keep-playing');
+    expect(keep).toHaveAttribute('href', '/he/connections/play');
+    expect(keep.textContent).toContain('המשיכו לשחק');
+    expect(keep.textContent).toContain('אפשר להמשיך עכשיו');
+    expect(keep.textContent).not.toContain('נתראה מחר');
+  });
+});
+
 describe('NextQuestCta when the day is clear and the screen can share', () => {
   it('Given every mode is done, When the screen passes a share action, Then share becomes the primary slab and reports the click', async () => {
     playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };

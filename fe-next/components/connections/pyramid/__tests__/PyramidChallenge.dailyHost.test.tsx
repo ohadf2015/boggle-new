@@ -108,7 +108,12 @@ describe('PyramidChallenge as the daily host', () => {
     winPyramid();
     expect(screen.getByTestId('next-quest-cta')).toBeTruthy();
     expect(nextQuest).toHaveBeenCalledWith(
-      expect.objectContaining({ justFinished: 'connections', currentLanguage: 'en', source: 'pyramid_daily_results' }),
+      expect.objectContaining({
+        justFinished: 'connections',
+        currentLanguage: 'en',
+        source: 'pyramid_daily_results',
+        continueHref: '/en/connections/pyramid',
+      }),
     );
     expect(screen.queryByTestId('pyramid-back-to-daily')).toBeNull();
   });

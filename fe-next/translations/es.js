@@ -11231,7 +11231,9 @@ const es = {
       "body": "Completaste todas las misiones de hoy.",
       "streak": "Racha de {n} días. Vuelve mañana para mantenerla.",
       "reward": "Caja de día perfecto: +{coins} monedas, +{xp} XP",
-      "guestNudge": "Inicia sesión para abrir una caja de día perfecto de hasta {coins} monedas."
+      "guestNudge": "Inicia sesión para abrir una caja de día perfecto de hasta {coins} monedas.",
+      "keepPlaying": "Sigue jugando",
+      "keepPlayingHint": "Más partidas ahora. El diario nuevo, mañana."
     },
     "adminBeta": "Beta",
     "replay": "Repetir",

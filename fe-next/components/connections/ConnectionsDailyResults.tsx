@@ -10,6 +10,7 @@ import { DailyRevealProvider, useDailyReveal } from '@/components/daily/results/
 import { REVEAL } from '@/components/daily/results/reveal/revealSequence';
 import { DailyResultsHero, type DailyResultsStat } from '@/components/daily/results/DailyResultsHero';
 import { NextQuestCta } from '@/components/daily/results/NextQuestCta';
+import { connectionsPrimaryPath } from '@/lib/connections/primaryPath';
 import { DailyGuestNameSlot } from '@/components/daily/results/DailyGuestNameSlot';
 import ResultsBannerSlot from '@/components/ads/ResultsBannerSlot';
 import type { LeaderboardRow } from '@/lib/connections/dailyClient';
@@ -134,7 +135,9 @@ export default function ConnectionsDailyResults({
             justFinished="connections"
             currentLanguage={language}
             source={ctaSource}
-            // The share button lives in the hero's row; the all-clear slab presses it.
+            continueHref={connectionsPrimaryPath(language)}
+            // Share stays on the hero row. Once the day is clear, continueHref
+            // is the way forward; this only fires if that href is absent.
             onAllClearShare={() => shareRef.current?.querySelector('button')?.click()}
           />
         }
