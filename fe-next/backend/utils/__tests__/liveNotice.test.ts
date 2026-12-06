@@ -29,6 +29,18 @@ describe('live in-app notice delivery', () => {
     }));
   });
 
+  it('forwards the sender avatar on the live notice, and leaves it off when none was given', () => {
+    const emit = installIo(1);
+    const avatar = { base: 'round', skinColor: '#FFDBB4' };
+    emitLiveNotice('abc', { type: 'friend_accepted', title: 'Hi', body: 'Maya accepted', senderId: 'maya', avatar });
+    expect(emit).toHaveBeenCalledWith(LIVE_NOTICE_EVENT, expect.objectContaining({ senderId: 'maya', avatar }));
+    emit.mockClear();
+    emitLiveNotice('abc', { type: 'word_tower_wreck', title: 'Wrecked', body: 'A floor fell' });
+    const payload = emit.mock.calls[0][1];
+    expect(payload.senderId).toBeUndefined();
+    expect(payload.avatar).toBeUndefined();
+  });
+
   it('returns false and still no-ops the emit when the socket server is down', () => {
     expect(userHasLiveSocket('abc')).toBe(false);
     expect(emitLiveNotice('abc', { type: 'gift_received', title: 'Gift', body: 'Hi' })).toBe(false);

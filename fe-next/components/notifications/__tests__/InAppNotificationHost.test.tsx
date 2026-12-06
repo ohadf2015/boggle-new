@@ -20,6 +20,11 @@ vi.mock('@/lib/supabaseRealtimeNotifications', () => ({
 }));
 const accept = vi.hoisted(() => vi.fn(async () => ({ success: true })));
 vi.mock('@/utils/friends', () => ({ acceptFriendRequest: accept }));
+vi.mock('@/components/Avatar', () => ({
+  default: ({ userId, customAvatar }: { userId?: string; customAvatar?: unknown }) => (
+    <div data-testid="avatar-face" data-user-id={userId} data-has-config={customAvatar ? '1' : '0'} />
+  ),
+}));
 
 type Handler = (data: unknown) => void;
 function makeSocket() {
@@ -99,6 +104,50 @@ describe('InAppNotificationHost', () => {
     expect(screen.getByText('Your tower was wrecked')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'friends.open' }));
     expect(nav.push).toHaveBeenCalledWith('/he/word-tower');
+  });
+
+  it('Given a gift with a sender avatar, Then shows that face, and falls back to the sender id when the config is missing', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, {
+      id: 'g-av',
+      type: 'gift_received',
+      title: 'You got a gift',
+      body: 'Maya sent you 50 coins',
+      deepLink: '/friends',
+      senderId: 'maya-id',
+      avatar: { base: 'round', skinColor: '#FFDBB4' },
+    }));
+    const face = screen.getByTestId('avatar-face');
+    expect(screen.getByTestId('in-app-notice-avatar')).toBeTruthy();
+    expect(face).toHaveAttribute('data-user-id', 'maya-id');
+    expect(face).toHaveAttribute('data-has-config', '1');
+  });
+
+  it('Given a friend accept with only a sender id, Then still renders an avatar slot for the initials fallback', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, {
+      id: 'fa1',
+      type: 'friend_accepted',
+      title: 'Maya accepted',
+      body: 'You are friends now',
+      deepLink: '/friends?tab=friends',
+      senderId: 'maya-id',
+    }));
+    expect(screen.getByTestId('avatar-face')).toHaveAttribute('data-user-id', 'maya-id');
+    expect(screen.getByTestId('avatar-face')).toHaveAttribute('data-has-config', '0');
+  });
+
+  it('Given a notice with no sender, Then does not invent an avatar', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, {
+      id: 's1',
+      type: 'season_start',
+      title: 'New season',
+      body: 'Play today',
+      deepLink: '/ranked',
+    }));
+    expect(screen.getByTestId('in-app-notice')).toBeTruthy();
+    expect(screen.queryByTestId('in-app-notice-avatar')).toBeNull();
   });
 
   it('Given a signed-out visitor, Then renders nothing', () => {

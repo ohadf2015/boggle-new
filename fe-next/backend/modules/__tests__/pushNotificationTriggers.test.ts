@@ -62,6 +62,11 @@ vi.mock('../supabase', () => ({
   isSupabaseConfigured: vi.fn(() => true),
 }));
 
+const { mockGetUserProfile } = vi.hoisted(() => ({ mockGetUserProfile: vi.fn() }));
+vi.mock('../../utils/socialHelpers', () => ({
+  getUserProfile: (...args: unknown[]) => mockGetUserProfile(...args),
+}));
+
 // Mock logger
 vi.mock('../../utils/logger', () => ({ default: {
   info: vi.fn(),
@@ -77,6 +82,7 @@ describe('pushNotificationTriggers', () => {
     mockMaybeSingle.mockResolvedValue({ data: { language: 'en' }, error: null });
     mockSendToUser.mockResolvedValue(undefined);
     mockShouldSendDM.mockResolvedValue(true);
+    mockGetUserProfile.mockResolvedValue(null);
   });
 
   describe('notifyFriendRequest', () => {

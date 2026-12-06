@@ -6,6 +6,7 @@
 
 import logger from '../utils/logger';
 import { emitLiveNotice, userHasLiveSocket } from '../utils/liveNotice';
+import { getUserProfile } from '../utils/socialHelpers';
 import { translatePush, type PushLocale, isPushLocale, countryToLocale } from '../utils/pushTranslations';
 import { resolveRivalDisplayName } from '@/lib/pushDisplayName';
 import { sendToUser, type FCMPayload } from './fcmService';
@@ -307,12 +308,22 @@ async function triggerPush(
     // Skip FCM when they're already in the app so they don't also get a push
     // banner; background clients have no socket (mobile disconnects on hide).
     if (mode !== 'push_only') {
+      let avatar: import('@/shared/types/customAvatar').CustomAvatarConfig | null | undefined;
+      if (senderId) {
+        try {
+          const profile = await getUserProfile(senderId);
+          avatar = profile?.avatar?.customAvatar ?? null;
+        } catch {
+          avatar = null;
+        }
+      }
       emitLiveNotice(userId, {
         type,
         title: payload.title,
         body: payload.body,
         deepLink: payload.data?.deepLink,
         senderId,
+        avatar,
       });
     }
     if (mode !== 'in_app_only') {
@@ -611,6 +622,7 @@ export async function notifyAsyncChallengeReceived(
   challengeId: string,
   targetScore: number,
   gameMode: string,
+  fromUserId?: string,
 ): Promise<void> {
   const locale = await getUserLocale(toUserId);
   const sender = resolveRivalDisplayName([fromUsername], locale);
@@ -628,7 +640,7 @@ export async function notifyAsyncChallengeReceived(
       targetScore: String(targetScore),
       gameMode,
     },
-  }, 'both');
+  }, 'both', fromUserId);
 }
 
 /**
@@ -642,6 +654,7 @@ export async function notifyAsyncChallengeResult(
   didWin: boolean,
   myScore: number,
   theirScore: number,
+  opponentUserId?: string,
 ): Promise<void> {
   const locale = await getUserLocale(toUserId);
   const isTie = myScore === theirScore;
@@ -670,7 +683,7 @@ export async function notifyAsyncChallengeResult(
       mine: String(myScore),
       theirs: String(theirScore),
     },
-  }, 'both');
+  }, 'both', opponentUserId);
 }
 
 /**
