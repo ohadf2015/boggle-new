@@ -117,12 +117,21 @@ export function PerkDraft({
     [reducedMotion],
   );
 
+  const chooseForMe = useCallback(() => {
+    pick(perks[Math.floor(Math.random() * perks.length)]?.id);
+  }, [perks, pick]);
+
   useEffect(() => {
     cardRefs.current[0]?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        chooseForMe();
+        return;
+      }
       const n = Number(e.key);
       if (Number.isInteger(n) && n >= 1 && n <= perks.length) {
         e.preventDefault();
@@ -131,7 +140,7 @@ export function PerkDraft({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [perks, pick]);
+  }, [perks, pick, chooseForMe]);
 
   const trapTab = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "Tab") return;
@@ -198,6 +207,16 @@ export function PerkDraft({
           />
         ))}
       </div>
+
+      <button
+        type="button"
+        data-testid="perk-draft-choose-for-me"
+        onClick={chooseForMe}
+        disabled={picked !== null}
+        className="rounded-neo border-2 border-neo-cream/40 bg-neo-navy-light px-4 py-2 font-neo-display text-sm font-bold text-neo-cream shadow-hard-sm transition-transform active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-cyan disabled:opacity-40"
+      >
+        {t("wordTowerV2.rush.draft.chooseForMe")}
+      </button>
     </div>,
     document.body,
   );

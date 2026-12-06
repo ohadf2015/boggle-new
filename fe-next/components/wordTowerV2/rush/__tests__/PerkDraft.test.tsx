@@ -28,6 +28,11 @@ const PERKS: Perk[] = [
   },
 ];
 
+const cardButtons = () =>
+  screen
+    .getAllByRole("button")
+    .filter((b) => b.dataset.testid !== "perk-draft-choose-for-me");
+
 const renderDraft = (onPick = vi.fn()) => {
   render(
     <PerkDraft t={t} perks={PERKS} onPick={onPick} floor={10} reducedMotion />,
@@ -44,7 +49,7 @@ describe("PerkDraft", () => {
     expect(document.getElementById(titleId as string)?.textContent).toContain(
       "wordTowerV2.rush.draft.title",
     );
-    expect(screen.getAllByRole("button")).toHaveLength(3);
+    expect(cardButtons()).toHaveLength(3);
     expect(
       screen.getByText("wordTowerV2.rush.perk.goldRush.name"),
     ).toBeTruthy();
@@ -56,20 +61,20 @@ describe("PerkDraft", () => {
 
   it("given a landscape phone, when cards render, then their glyphs opt out of the global 18px button-svg clamp", () => {
     renderDraft();
-    for (const card of screen.getAllByRole("button")) {
+    for (const card of cardButtons()) {
       expect(card.classList.contains("svg-free")).toBe(true);
     }
   });
 
   it("given the draft opens, when mounted, then the first card has focus", () => {
     renderDraft();
-    expect(document.activeElement).toBe(screen.getAllByRole("button")[0]);
+    expect(document.activeElement).toBe(cardButtons()[0]);
   });
 
   it("given a card, when clicked, then onPick gets that perk id once", () => {
     const onPick = renderDraft();
-    fireEvent.click(screen.getAllByRole("button")[1]);
-    fireEvent.click(screen.getAllByRole("button")[2]);
+    fireEvent.click(cardButtons()[1]);
+    fireEvent.click(cardButtons()[2]);
     expect(onPick).toHaveBeenCalledTimes(1);
     expect(onPick).toHaveBeenCalledWith("goldRush");
   });
@@ -91,7 +96,7 @@ describe("PerkDraft", () => {
     vi.useFakeTimers();
     const onPick = vi.fn();
     render(<PerkDraft t={t} perks={PERKS} onPick={onPick} floor={5} />);
-    fireEvent.click(screen.getAllByRole("button")[0]);
+    fireEvent.click(cardButtons()[0]);
     expect(onPick).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(600));
     expect(onPick).toHaveBeenCalledWith("wideLoad");
@@ -99,7 +104,7 @@ describe("PerkDraft", () => {
 
   it("given focus on the last card, when Tab is pressed, then focus wraps to the first card", () => {
     renderDraft();
-    const cards = screen.getAllByRole("button");
+    const cards = cardButtons();
     cards[2].focus();
     fireEvent.keyDown(cards[2], { key: "Tab" });
     expect(document.activeElement).toBe(cards[0]);
