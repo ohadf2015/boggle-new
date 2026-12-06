@@ -13,6 +13,7 @@ import { getSupabaseAdmin } from '@/lib/admin/server';
 import type { Language } from '@/types';
 import { captureApiError } from '@/utils/sentry';
 import { normalizeReportedLanguage, normalizeReportedWord } from '@/lib/wordReportInput';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 
 /** Valid reasons for invalid word submissions */
 type InvalidWordReason = 'not_on_board' | 'not_in_dictionary' | 'peer_rejected' | 'too_short';
@@ -66,9 +67,7 @@ function checkRateLimit(ip: string): boolean {
  */
 export async function POST(request: NextRequest): Promise<NextResponse<RecordInvalidWordResponse>> {
   // Get client IP for rate limiting
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ||
-             request.headers.get('x-real-ip') ||
-             'unknown';
+  const ip = clientIpFromHeaders(request.headers);
 
   // Check rate limit
   if (!checkRateLimit(ip)) {

@@ -3,6 +3,7 @@ import { getRateLimitClient, isRedisAvailable } from '../redis/connection';
 import { RATE_LIMITS } from '../config/rateLimits';
 
 import logger from '../utils/logger';
+import { clientIpFromExpress } from '@/lib/clientIp';
 
 /**
  * Create a rate limiter that uses Redis when available, falling back to in-memory.
@@ -89,10 +90,7 @@ export function httpRateLimitMiddleware() {
     if (isRateLimitExempt(req)) {
       return next();
     }
-    // Use rightmost IP from X-Forwarded-For (proxy-appended, not client-controlled)
-    const forwardedFor = req.headers['x-forwarded-for'];
-    const forwardedIps = typeof forwardedFor === 'string' ? forwardedFor.split(',').map((s: string) => s.trim()).filter(Boolean) : [];
-    const ip = (forwardedIps.length > 0 ? forwardedIps[forwardedIps.length - 1] : undefined) || req.socket?.remoteAddress || 'unknown';
+    const ip = clientIpFromExpress(req);
     try {
       // Timeout rate limit check to prevent slow Redis from blocking all HTTP requests
       const result = await Promise.race([

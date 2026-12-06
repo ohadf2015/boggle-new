@@ -12,6 +12,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import { getRedisClient } from '../redisClient';
 import logger from './logger';
+import { clientIpFromExpress } from '@/lib/clientIp';
 
 // ==========================================
 // Type Definitions
@@ -80,46 +81,13 @@ let rateLimitedUntil = 0;
 // ==========================================
 
 /**
- * Get client IP from request headers
- * Railway and most proxies use x-forwarded-for
+ * Get client IP from request headers (platform-appended last hop).
  */
 export function getClientIP(req: Request): string | null {
-  // Check various headers in order of reliability
-  const forwardedFor = req.headers['x-forwarded-for'];
-  if (forwardedFor) {
-    // x-forwarded-for can be comma-separated list, take first IP
-    const forwardedForStr = Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor;
-    const firstIP = forwardedForStr.split(',')[0].trim();
-    return firstIP;
-  }
-
-  // Railway-specific header
-  const railwayIP = req.headers['x-real-ip'];
-  if (railwayIP) {
-    return Array.isArray(railwayIP) ? railwayIP[0] : railwayIP;
-  }
-
-  // Cloudflare
-  const cfIP = req.headers['cf-connecting-ip'];
-  if (cfIP) {
-    return Array.isArray(cfIP) ? cfIP[0] : cfIP;
-  }
-
-  // Fallback to socket remote address
-  const socketIP = req.socket?.remoteAddress;
-  if (socketIP) {
-    // Handle IPv6 localhost
-    if (socketIP === '::1' || socketIP === '::ffff:127.0.0.1') {
-      return '127.0.0.1';
-    }
-    // Handle IPv4-mapped IPv6 addresses
-    if (socketIP.startsWith('::ffff:')) {
-      return socketIP.substring(7);
-    }
-    return socketIP;
-  }
-
-  return null;
+  // Same platform-appended IP as rate limiting. Taking the first
+  // X-Forwarded-For hop here would let a client spoof their country.
+  const ip = clientIpFromExpress(req);
+  return ip === 'unknown' ? null : ip;
 }
 
 /**
