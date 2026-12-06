@@ -10,7 +10,7 @@ import { SendToPrincipal } from '../SendToPrincipal';
 describe('SendToPrincipal', () => {
   it('copies the principal-page link and tracks the share', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.assign(navigator, { clipboard: { writeText } });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     render(<SendToPrincipal locale="en" surface="for_schools" />);
     fireEvent.click(screen.getByTestId('send-to-principal-copy'));
     await waitFor(() => expect(writeText).toHaveBeenCalled());

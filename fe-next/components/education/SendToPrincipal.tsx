@@ -43,7 +43,7 @@ export function SendToPrincipal({
   };
 
   const BTN =
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-neo border-3 border-neo-black bg-neo-cream px-4 text-sm font-black text-neo-black shadow-hard-sm transition-transform hover:-translate-y-0.5 motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white';
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-neo border-3 border-neo-black bg-neo-cream px-4 text-sm font-black text-neo-black shadow-hard-sm transition-transform hover:-translate-y-0.5 motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white edu-sky:focus-visible:outline-edu-line';
 
   return (
     <div
