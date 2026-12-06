@@ -1,8 +1,8 @@
 /**
  * Memory for the stuck-player coach, per mode. "Experienced" is known from this
  * device alone, because guest game counters skip Blast and the wheels. A scored
- * word ends coaching for good. A showing alone does not: a player who saw the
- * coach once and still has not scored gets one more round of help, then none.
+ * word ends coaching for good. A showing alone does not: a player who has not
+ * scored keeps getting help, once a round, for up to MAX_COACHED_ROUNDS rounds.
  */
 
 export type StuckCoachMode =
@@ -17,7 +17,16 @@ export type StuckCoachMode =
 
 export type StuckCoachMark = 'shown' | 'found';
 
-// Stored values: 'shown' = coached once, 'shown2' = coached twice, 'found' = scored.
+// Stored values: 'shown' = coached once, 'shownN' = coached N times, 'found' = scored.
+
+/** Rounds of help a player who never scores here gets before the coach stops for good. */
+export const MAX_COACHED_ROUNDS = 4;
+
+function shownCount(mark: string | null): number {
+  if (mark === 'shown') return 1;
+  const m = mark?.match(/^shown(\d+)$/);
+  return m ? Number(m[1]) : 0;
+}
 
 export interface StuckCoachStorage {
   getItem(key: string): string | null;
@@ -54,8 +63,9 @@ export function isModeCoached(
   if (!storage) return true;
   try {
     const mark = storage.getItem(stuckCoachKey(mode));
-    // Only a bare 'shown' (coached once, never scored) still earns another round of help.
-    if (mark && mark !== 'shown') return true;
+    if (mark === 'found') return true;
+    if (shownCount(mark) >= MAX_COACHED_ROUNDS) return true;
+    if (mark && shownCount(mark) === 0) return true;
     return LEGACY_FLAGS[mode]?.(storage) ?? false;
   } catch {
     return true;
@@ -70,8 +80,14 @@ export function rememberMode(
   try {
     if (!storage) return;
     const current = storage.getItem(stuckCoachKey(mode));
-    if (current === 'found' || current === 'shown2') return;
-    storage.setItem(stuckCoachKey(mode), mark === 'shown' && current === 'shown' ? 'shown2' : mark);
+    if (current === 'found') return;
+    if (mark === 'found') {
+      storage.setItem(stuckCoachKey(mode), 'found');
+      return;
+    }
+    const n = shownCount(current);
+    if (n >= MAX_COACHED_ROUNDS) return;
+    storage.setItem(stuckCoachKey(mode), n === 0 ? 'shown' : `shown${n + 1}`);
   } catch {
     /* blocked storage reads as "coached" anyway */
   }

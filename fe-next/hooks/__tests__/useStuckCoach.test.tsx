@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
 import { TAP_MIN, IDLE_MS, ESCALATE_MS } from '../../lib/ftue/mpStuckCoach';
-import { stuckCoachKey } from '../../lib/ftue/stuckCoachMemory';
+import { MAX_COACHED_ROUNDS, stuckCoachKey } from '../../lib/ftue/stuckCoachMemory';
 
 const shownSpy = vi.fn();
 const outcomeSpy = vi.fn();
@@ -119,21 +119,18 @@ describe('useStuckCoach', () => {
     expect(result.current.visible).toBe(false);
   });
 
-  it('coaches a player who has not scored a second time, then stays silent for a third round', () => {
-    const first = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
-    tick(IDLE_MS + 1000);
-    expect(first.result.current.visible).toBe(true);
-    first.unmount();
-
-    const second = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
-    tick(IDLE_MS + 1000);
-    expect(second.result.current.visible).toBe(true);
-    second.unmount();
+  it(`coaches a player who has not scored once a round for ${MAX_COACHED_ROUNDS} rounds, then stays silent`, () => {
+    for (let round = 0; round < MAX_COACHED_ROUNDS; round++) {
+      const r = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
+      tick(IDLE_MS + 1000);
+      expect(r.result.current.visible).toBe(true);
+      r.unmount();
+    }
     shownSpy.mockClear();
 
-    const third = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
+    const after = renderHook(() => useStuckCoach(args({ mode: 'blast' })));
     tick(IDLE_MS * 3);
-    expect(third.result.current.visible).toBe(false);
+    expect(after.result.current.visible).toBe(false);
     expect(shownSpy).not.toHaveBeenCalled();
   });
 

@@ -162,12 +162,25 @@ describe('GridComponent play', () => {
     expect(playTileSelectSound).toHaveBeenCalledTimes(2);
   });
 
-  it('given a touch tap, then the single-tap callback fires', () => {
+  it('given tap to spell is off, when a touch tap lands, then the single-tap callback fires', () => {
     const onSingleTapDetected = vi.fn();
-    const { container } = render(<GridComponent grid={GRID} interactive onSingleTapDetected={onSingleTapDetected} />, { wrapper: Wrapper });
+    const { container } = render(<GridComponent grid={GRID} interactive tapToSpell={false} onSingleTapDetected={onSingleTapDetected} />, { wrapper: Wrapper });
     press(container, 1, 1, 'touch');
     release(container, 'touch');
     expect(onSingleTapDetected).toHaveBeenCalledWith({ row: 1, col: 1, letter: 'O' });
+  });
+
+  it('given a touch tap by default, then the letter stays lit to start a tapped word', () => {
+    const onSingleTapDetected = vi.fn();
+    const onWordChange = vi.fn();
+    const { container } = render(
+      <GridComponent grid={GRID} interactive onSingleTapDetected={onSingleTapDetected} onWordChange={onWordChange} />,
+      { wrapper: Wrapper },
+    );
+    press(container, 1, 1, 'touch');
+    release(container, 'touch');
+    expect(onSingleTapDetected).not.toHaveBeenCalled();
+    expect(onWordChange).toHaveBeenLastCalledWith('O', 1);
   });
 });
 

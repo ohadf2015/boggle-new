@@ -23,6 +23,11 @@ export interface BoardHandCoachProps {
   /** A path the game already knows is a real word; falls back to a fixed gesture. */
   path?: CoachCell[] | null;
   enabled?: boolean;
+  /**
+   * The first-play lesson shows once per device. The stuck-player coach passes
+   * false: it traces each word it suggests, every time it suggests one.
+   */
+  once?: boolean;
 }
 
 /** How long one full trace of the path takes, and how many times it repeats. */
@@ -89,6 +94,7 @@ export default function BoardHandCoach({
   cols,
   path,
   enabled = true,
+  once = true,
 }: BoardHandCoachProps) {
   const { t, dir } = useLanguage();
   const reduced = usePrefersReducedMotion();
@@ -111,7 +117,15 @@ export default function BoardHandCoach({
   // Persist at SHOW time rather than dismiss time — a reload before the player
   // dismisses would otherwise re-pop it forever (the player-style-modal lesson,
   // Class 1 in .claude/rules/60-recurring-pitfalls.md).
+  const repeatKey = once ? '' : (path ?? []).map((c) => `${c.row}-${c.col}`).join(',');
   useEffect(() => {
+    if (once || !enabled || !gridEl || !repeatKey) return;
+    setCells(resolveCoachPath(pathRef.current, rows, cols));
+    setVisible(true);
+  }, [once, enabled, gridEl, rows, cols, repeatKey]);
+
+  useEffect(() => {
+    if (!once) return;
     if (!enabled || !gridEl) return;
     if (typeof window === 'undefined') return;
     let storage: Storage | null = null;
@@ -127,7 +141,7 @@ export default function BoardHandCoach({
     setVisible(true);
     // rows/cols are fixed for a given board; a re-run would hit the
     // already-seen guard above and no-op anyway.
-  }, [enabled, gridEl, rows, cols]);
+  }, [once, enabled, gridEl, rows, cols]);
 
   // Same measurement GridConnectorOverlay uses: cell centres relative to the
   // grid, cached, re-read only on resize. No per-frame layout reads.

@@ -53,6 +53,7 @@ import type { DeedEvent } from './deed/DeedStamp';
 import { ModeCoach } from '@/components/tutorial/ModeCoach';
 import { verdictMessage, wordVerdict } from '@/lib/wordVerdict/wordVerdict';
 import { StuckCoachOverlay } from '@/components/game/ftue/StuckCoachOverlay';
+import { useStuckCoachBoardPath } from '@/hooks/useStuckCoachBoardPath';
 import { useAdventureBoardCoach } from './useAdventureBoardCoach';
 import { rememberLoss, isReplay, clearReplay } from './intro/introReplay';
 const DraftOverlay = dynamic(() => import('./DraftOverlay'), { ssr: false });
@@ -226,6 +227,8 @@ export default function AdventureLevel({ world, level, hasNext, onExit, onNext, 
   const variantFilter = variant.cellFilter;
   const frozenFilter = useMemo(() => (r: number, c: number) => !run.frozen.has(`${r}-${c}`) && variantFilter(r, c), [run.frozen, variantFilter]);
 
+  const stuckCoachPath = useStuckCoachBoardPath(board.coach, run.grid, language);
+
   // Memoize GridComponent element so BoardFx.memo gets stable children
   const gridElement = useMemo(
     () => (
@@ -242,9 +245,10 @@ export default function AdventureLevel({ world, level, hasNext, onExit, onNext, 
         cellFilter={frozenFilter}
         submitFeedback={feedback}
         comboLevel={run.combo}
+        coachPath={stuckCoachPath}
       />
     ),
-    [run.grid, run.phase, onWordSubmit, onPathSubmit, board.onWordChange, board.onSingleTapDetected, language, world, ownedSkins, run.frozen, frozenFilter, feedback, run.combo],
+    [run.grid, run.phase, onWordSubmit, onPathSubmit, board.onWordChange, board.onSingleTapDetected, language, world, ownedSkins, run.frozen, frozenFilter, feedback, run.combo, stuckCoachPath],
   );
   // Hunt + chain goals live in the VariantPanel (tray / big letter) below the HUD.
   // Hunt: the foe cannot read K.O. before the hidden words are found (that is the real win).
@@ -456,7 +460,7 @@ export default function AdventureLevel({ world, level, hasNext, onExit, onNext, 
 
       {run.phase === 'playing' && <DeedStamp event={deed} />}
       {run.phase === 'playing' && <ModeCoach mode="adventure" />}
-      {run.phase === 'playing' && <StuckCoachOverlay coach={board.coach} anchor={COACH_ANCHOR} />}
+      {run.phase === 'playing' && <StuckCoachOverlay coach={board.coach} anchor={COACH_ANCHOR} boardLetters={stuckCoachPath?.length} />}
       {/* Ordinary fights: the rival's swing as a watched shot, not a line of HUD text. */}
       {run.phase === 'playing' && lvl && !isCombatKind(lvl.kind) && run.combat && (
         <RivalAttack combat={run.combat} feed={run.combatFx ?? []} />

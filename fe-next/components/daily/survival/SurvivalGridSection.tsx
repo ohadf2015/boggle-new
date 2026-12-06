@@ -11,6 +11,8 @@ export interface SurvivalGridSectionProps {
   onWordSubmit: (word: string) => void;
   onWordChange: (word: string, count: number) => void;
   highlightedPath?: HighlightedCell[];
+  /** The stuck coach's word, lit on the board while the coach is up. */
+  coachPath?: HighlightedCell[];
   t: (key: string) => string;
 }
 
@@ -24,6 +26,7 @@ export const SurvivalGridSection: React.FC<SurvivalGridSectionProps> = ({
   onWordSubmit,
   onWordChange,
   highlightedPath,
+  coachPath,
   t,
 }) => {
   return (
@@ -38,6 +41,7 @@ export const SurvivalGridSection: React.FC<SurvivalGridSectionProps> = ({
         comboLevel={0}
         eliminatedLetters={eliminatedLetters}
         highlightedPath={highlightedPath}
+        coachPath={coachPath}
         disableLetterKeyInput={true}
       />
     </div>

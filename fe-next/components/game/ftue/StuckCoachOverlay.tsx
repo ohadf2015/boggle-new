@@ -90,8 +90,11 @@ function AnchoredSlot({ anchors, children }: { anchors: StuckCoachAnchor[]; chil
 export function StuckCoachOverlay({
   coach,
   anchor,
+  boardLetters,
 }: {
   coach: StuckCoach;
+  /** The coach's word is lit on the board, this many letters long (coach look A). */
+  boardLetters?: number;
   /** One band, or several to try in order. */
   anchor?: StuckCoachAnchor | readonly StuckCoachAnchor[];
 }) {
@@ -110,7 +113,13 @@ export function StuckCoachOverlay({
     return <AnchoredSlot anchors={'selector' in anchor ? [anchor] : [...anchor]}>{demo}</AnchoredSlot>;
   }
   const card = (
-    <MPStuckCoachCard stage={coach.stage} mode={coach.mode} exampleWord={coach.exampleWord} onDismiss={coach.dismiss} />
+    <MPStuckCoachCard
+      stage={coach.stage}
+      mode={coach.mode}
+      exampleWord={coach.exampleWord}
+      boardLetters={boardLetters}
+      onDismiss={coach.dismiss}
+    />
   );
   if (!anchor) return <MpTrayNudge>{card}</MpTrayNudge>;
   const anchors: StuckCoachAnchor[] = 'selector' in anchor ? [anchor] : [...anchor];

@@ -6,6 +6,7 @@ import { useAchievementQueue } from '@/components/achievements';
 import { usePauseWhileHidden } from '@/hooks/usePauseWhileHidden';
 import { useStuckCoach } from '@/hooks/useStuckCoach';
 import { StuckCoachOverlay } from '@/components/game/ftue/StuckCoachOverlay';
+import { useStuckCoachBoardPath } from '@/hooks/useStuckCoachBoardPath';
 import { trackDeadTime, trackGrowthEvent } from '@/utils/growthTracking';
 import { createFirstMinuteSurvivalTimer, detectPlatform } from '@/utils/posthogEngagement';
 import { useBoardReadyTelemetry } from './game/hooks/useBoardReadyTelemetry';
@@ -223,6 +224,7 @@ function SinglePlayerGame({
     deadTime: { enabled: idleEnabled, thresholdMs: DEAD_TIME_THRESHOLD_MS, onDeadTime: handleIdle },
   });
 
+  const stuckCoachPath = useStuckCoachBoardPath(stuckCoach, core.grid as LetterGrid | null, settings.language);
   const reportActivity = stuckCoach.markActivity;
   const coreWordChange = core.handleWordChange;
   const wrappedWordChange = useCallback(
@@ -425,6 +427,7 @@ function SinglePlayerGame({
         earthquakeState={core.earthquakeState}
         currentFeedback={core.currentFeedback}
         highlightedPath={core.revealState.highlightedPath ?? []}
+        coachPath={stuckCoachPath}
         isTypingMode={core.keyboardInput?.isTypingMode}
         typedWord={core.keyboardInput?.typedWord}
         keyboardHighlight={core.keyboardInput?.highlightedCells}
@@ -446,7 +449,7 @@ function SinglePlayerGame({
         soloChrome={lesson.hud ?? (showSearchHint ? <SearchInlineHint onDismiss={dismissHint} /> : practiceCoachElement)}
         soloLessonActive={lesson.active}
       />
-      <StuckCoachOverlay coach={stuckCoach} anchor={GRID_COACH_ANCHOR} />
+      <StuckCoachOverlay coach={stuckCoach} anchor={GRID_COACH_ANCHOR} boardLetters={stuckCoachPath?.length} />
     </div>
   );
 }

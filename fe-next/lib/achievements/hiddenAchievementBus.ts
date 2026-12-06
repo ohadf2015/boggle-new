@@ -10,6 +10,7 @@
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import type { HiddenAchievementId } from './hiddenAchievements';
 import { markEarned } from './hiddenAchievementState';
+import { detectBoardSecrets, type BoardSecretContext } from './detectBoardSecrets';
 import {
   detectSelectionAchievements,
   detectWordAchievements,
@@ -64,4 +65,13 @@ export function evaluateSelectionAchievements(
 /** Run word-pattern detectors and trigger each qualifying achievement. */
 export function evaluateWordAchievements(ctx: WordAchievementContext): void {
   for (const id of detectWordAchievements(ctx)) triggerHiddenAchievement(id);
+}
+
+/** Run the board-gesture detectors on one released path and trigger each secret found. */
+export function evaluateBoardSecrets(ctx: BoardSecretContext): void {
+  try {
+    for (const id of detectBoardSecrets(ctx)) triggerHiddenAchievement(id);
+  } catch {
+    /* secrets are cosmetic: never break a word submit */
+  }
 }
