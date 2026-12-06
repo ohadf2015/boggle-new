@@ -364,6 +364,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
           isOpen={showAuthModal}
           onClose={() => setShowAuthModal(false)}
           initialMode="signin"
+          audience="teacher"
           onAuthSuccess={() => { void refresh(); }}
         />
       )}

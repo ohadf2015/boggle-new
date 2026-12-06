@@ -25,6 +25,7 @@ import {
   readReturnIntent,
   rememberPendingReturnCheckout,
   rememberReturnIntent,
+  searchWithoutSessionToken,
   takeCheckoutOrigin,
 } from '@/lib/education/checkoutReturn';
 import { claimCheckoutReturn, checkoutReturnBeaconPromise, trackEduProCheckoutReturnLanded } from '@/lib/education/proFunnelTelemetry';
@@ -72,6 +73,16 @@ export function CheckoutReturnCapture() {
         if (origin) {
           markCheckoutRedirect(window.sessionStorage, origin);
           router.replace(origin, { scroll: false });
+        }
+      }
+      // The beacon above has already read the id and URL. Drop Polar's portal token from the
+      // address bar so it is not left in history, screenshots or a shared link.
+      const cleaned = searchWithoutSessionToken(search);
+      if (cleaned !== null) {
+        try {
+          window.history.replaceState(window.history.state, '', `${window.location.pathname}${cleaned}${window.location.hash}`);
+        } catch {
+          /* cosmetic: never block the return banner */
         }
       }
       setActive(true);
