@@ -17138,6 +17138,8 @@ const sv = {
       "noWords": "Inga ord än",
       "addWord": "Lägg till ord",
       "removeWord": "Ta bort",
+      "clearAll": "Rensa alla",
+      "clearAllConfirm": "Tryck igen för att ta bort alla {count} ord",
       "wordPlaceholder": "Skriv ett ord...",
       "canIntegrate": "Kan användas i spel",
       "singleWordsOnly": "Bara enstaka ord kan spelas på brädet. Ta bort eller dela upp: {{terms}}",

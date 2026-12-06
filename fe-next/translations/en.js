@@ -14839,6 +14839,8 @@ const en = {
       "noWords": "No words yet",
       "addWord": "Add word",
       "removeWord": "Remove",
+      "clearAll": "Clear all",
+      "clearAllConfirm": "Tap again to remove all {count} words",
       "wordPlaceholder": "Enter a word...",
       "canIntegrate": "Playable in games",
       "singleWordsOnly": "Only single words can be played on the board. Remove or split: {{terms}}",

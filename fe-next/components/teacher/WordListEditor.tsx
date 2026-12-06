@@ -63,6 +63,7 @@ export default function WordListEditor({
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set());
   // Local drafts so comma-typing / blank-insertion never fights the controlled value
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [confirmClear, setConfirmClear] = useState(false);
   const [aiState, setAiState] = useState<'idle' | 'loading' | 'error'>('idle');
   // word → fields the AI filled, so the teacher can review them before saving
   const [aiFilled, setAiFilled] = useState<Record<string, EnrichableField[]>>({});
@@ -94,6 +95,16 @@ export default function WordListEditor({
     onWordsChange([...words, newWord]);
     setCurrentWord('');
   }, [currentWord, checkWordIntegration, language, onWordsChange, words, t]);
+
+  const handleClearAll = useCallback(() => {
+    if (!confirmClear) {
+      setConfirmClear(true);
+      return;
+    }
+    setConfirmClear(false);
+    setExpanded(new Set());
+    onWordsChange([]);
+  }, [confirmClear, onWordsChange]);
 
   const handleRemoveWord = useCallback((index: number) => {
     onWordsChange(words.filter((_, i) => i !== index));
@@ -260,6 +271,20 @@ export default function WordListEditor({
               examples: stats.withExamples,
             })}
           </p>
+          {words.length > 1 && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              data-testid="word-list-clear-all"
+              data-confirming={confirmClear ? 'true' : undefined}
+              onClick={handleClearAll}
+              onBlur={() => setConfirmClear(false)}
+              className={confirmClear ? 'text-edu-pink-ink border-neo-pink text-xs' : 'text-xs'}
+            >
+              {confirmClear ? t('teacher.lesson.clearAllConfirm', { count: words.length }) : t('teacher.lesson.clearAll')}
+            </Button>
+          )}
           {showAiFill && incompleteWords.length > 0 && (
             <Button
               type="button"

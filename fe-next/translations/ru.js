@@ -16527,6 +16527,8 @@ const ru = {
       "noWords": "Нет слов",
       "addWord": "Добавить слово",
       "removeWord": "Удалить",
+      "clearAll": "Очистить всё",
+      "clearAllConfirm": "Нажмите ещё раз, чтобы удалить все слова ({count})",
       "wordPlaceholder": "Введите слово...",
       "canIntegrate": "Можно встроить в игры",
       "singleWordsOnly": "На поле можно играть только отдельными словами. Удалите или разделите: {{terms}}",
