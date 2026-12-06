@@ -209,7 +209,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
     <EducationShell
       data-testid="education-shell"
       chromeFree={publicVisitor}
-      header={publicVisitor ? <LandingHeader /> : undefined}
+      header={publicVisitor ? <LandingHeader accessFrom={`/${language}/teacher/upgrade`} /> : undefined}
       contentClassName={cn('w-full px-4 lg:px-6', isRTL && 'rtl')}
     >
       <div ref={revealRef} className="mx-auto max-w-6xl pb-8 pt-4 lg:pt-6">
@@ -365,6 +365,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
           onClose={() => setShowAuthModal(false)}
           initialMode="signin"
           audience="teacher"
+          signupHref={`/${language}/education/access?from=${encodeURIComponent(`/${language}/teacher/upgrade`)}`}
           onAuthSuccess={() => { void refresh(); }}
         />
       )}

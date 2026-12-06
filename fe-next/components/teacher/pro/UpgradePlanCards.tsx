@@ -263,6 +263,15 @@ export function UpgradePlanCards({
               <p className="text-center text-xs font-bold text-neo-black/80">
                 {keep ? keep.note : ended ? ended.note : showTrial ? t('eg2Pro.plans.trialNote', { days: TEACHER_PRO_TRIAL_DAYS, price }) : t('teacher.subscription.proCtaSubtext')}
               </p>
+              {viewer === 'anon' && (
+                <Link
+                  data-testid="pricing-teacher-signup"
+                  href={`/${language}/education/access?from=${encodeURIComponent(`/${language}/teacher/upgrade`)}`}
+                  className="text-center text-xs font-black text-neo-black underline decoration-2 underline-offset-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+                >
+                  {t('eg2Pro.plans.createTeacherAccount')}
+                </Link>
+              )}
               {askSchool}
             </>
           )}

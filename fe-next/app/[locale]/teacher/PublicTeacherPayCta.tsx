@@ -15,8 +15,12 @@ import { isTeacherProfile } from '@/lib/education/teacherRole';
  * the teacher profile). It is positioned below the fold, out of the body's flex
  * column: in flow it shrank the h-dvh app shell beside it and floated the tab bar.
  */
-export function PublicTeacherPayCta({ locale }: { locale: string }) {
+export function PublicTeacherPayCta({ locale, hasSession = false }: { locale: string; hasSession?: boolean }) {
   const { profile, loading } = useAuth();
+  // A session cookie means a teacher may be resolving: don't flash the public
+  // upsell under HQ, then unmount it. Unsigned visitors and crawlers have no
+  // session, so the CTA still SSRs for them.
+  if (hasSession && loading) return null;
   if (!loading && isTeacherProfile(profile)) return null;
 
   return (

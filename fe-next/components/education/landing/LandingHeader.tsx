@@ -11,10 +11,13 @@ import { ForSchoolsLink } from '@/components/education/ForSchoolsLink';
 
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
 
-export function LandingHeader({ showStart = true }: { showStart?: boolean }) {
+export function LandingHeader({ showStart = true, accessFrom }: { showStart?: boolean; accessFrom?: string }) {
   const { t, language } = useLanguage();
   const { isAuthenticated } = useAuth();
   const [signInOpen, setSignInOpen] = useState(false);
+  const accessHref = accessFrom
+    ? `/${language}/education/access?from=${encodeURIComponent(accessFrom)}`
+    : `/${language}/education/access`;
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-edu-line bg-edu-surface">
@@ -54,7 +57,7 @@ export function LandingHeader({ showStart = true }: { showStart?: boolean }) {
           )}
           {showStart && (
             <Link
-              href={`/${language}/education/access`}
+              href={accessHref}
               data-testid="landing-header-start"
               onClick={() => trackGrowthEvent('landing_cta_clicked', { cta: 'education_header_start' })}
               className="inline-flex min-h-11 items-center whitespace-nowrap rounded-neo border-2 border-edu-line bg-transparent px-2.5 font-neo-display text-sm font-bold text-edu-ink transition-colors duration-150 hover:bg-edu-ink/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan motion-reduce:transition-none sm:px-4"
@@ -65,7 +68,13 @@ export function LandingHeader({ showStart = true }: { showStart?: boolean }) {
         </div>
       </div>
       {signInOpen && (
-        <AuthModal isOpen onClose={() => setSignInOpen(false)} initialMode="signin" audience="teacher" />
+        <AuthModal
+          isOpen
+          onClose={() => setSignInOpen(false)}
+          initialMode="signin"
+          audience="teacher"
+          signupHref={accessFrom ? accessHref : undefined}
+        />
       )}
     </header>
   );

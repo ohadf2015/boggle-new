@@ -84,6 +84,18 @@ describe('UpgradePlanCards', () => {
     );
   });
 
+  it('offers a teacher signup path back to upgrade for a signed-out visitor', () => {
+    setup('anon');
+    const link = screen.getByTestId('pricing-teacher-signup');
+    expect(link).toHaveAttribute('href', '/en/education/access?from=%2Fen%2Fteacher%2Fupgrade');
+    expect(link).toHaveTextContent('eg2Pro.plans.createTeacherAccount');
+  });
+
+  it.each(['free', 'pro'] as UpgradeViewer[])('hides the teacher signup link once the visitor is signed in as %s', (viewer) => {
+    setup(viewer);
+    expect(screen.queryByTestId('pricing-teacher-signup')).toBeNull();
+  });
+
   it.each(['anon', 'free', 'pro', 'loading'] as UpgradeViewer[])('gives the Free card a price note for %s, like the Pro card has', (viewer) => {
     setup(viewer);
     expect(screen.getByTestId('plan-free-note')).toHaveTextContent('eg2Polish.plans.freeNote');

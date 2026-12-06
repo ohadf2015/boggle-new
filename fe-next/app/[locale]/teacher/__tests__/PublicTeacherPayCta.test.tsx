@@ -61,3 +61,9 @@ describe('PublicTeacherPayCta', () => {
     expect(screen.queryByTestId('school-bulk-pricing-link')).not.toBeInTheDocument();
   });
 });
+
+  it('does not flash the public upsell while a signed-in teacher session is still resolving', () => {
+    mockUseAuth.mockReturnValue({ profile: null, loading: true });
+    const { container } = render(<PublicTeacherPayCta locale="en" hasSession />);
+    expect(container).toBeEmptyDOMElement();
+  });

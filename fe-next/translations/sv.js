@@ -1722,7 +1722,8 @@ const sv = {
   // @eg2Fix:start
   "eg2Fix": {
     "cookie": {
-      "adFreeMessage": "Vi använder cookies för inloggning och för att se vilka funktioner som hjälper lärare mest. Inga annonser på lärar- eller elevsidor. Godkänn alla eller välj nedan."
+      "adFreeMessage": "Vi använder cookies för inloggning och för att se vilka funktioner som hjälper lärare mest. Inga annonser på lärar- eller elevsidor. Godkänn alla eller välj nedan.",
+      "adFreeMessageDense": "Cookies för inloggning och för att förbättra lärarverktygen. Inga annonser på de här sidorna.",
     },
     "palette": {
       "glossary": "Ordlista",
@@ -23452,6 +23453,7 @@ const sv = {
     "plans": {
       "bestFor": "Passar för",
       "startFree": "Börja gratis",
+      "createTeacherAccount": "Skapa ett lärarkonto",
       "freeBestFor": "Att testa med dina första klasser.",
       "trialBadge": "{days} dagar gratis",
       "recommended": "Rekommenderas",

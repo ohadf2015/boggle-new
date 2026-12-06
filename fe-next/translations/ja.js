@@ -1722,7 +1722,8 @@ const ja = {
   // @eg2Fix:start
   "eg2Fix": {
     "cookie": {
-      "adFreeMessage": "ログインの維持と、先生に役立つ機能を知るためにCookieを使っています。先生・生徒向けのページに広告は出ません。「すべて承認」か、下から選んでください。"
+      "adFreeMessage": "ログインの維持と、先生に役立つ機能を知るためにCookieを使っています。先生・生徒向けのページに広告は出ません。「すべて承認」か、下から選んでください。",
+      "adFreeMessageDense": "ログインと先生向けツールの改善にクッキーを使います。これらのページに広告はありません。",
     },
     "palette": {
       "glossary": "用語集",
@@ -23452,6 +23453,7 @@ const ja = {
     "plans": {
       "bestFor": "こんな方に",
       "startFree": "無料で始める",
+      "createTeacherAccount": "教師アカウントを作る",
       "freeBestFor": "まずは最初のクラスで試してみたい方。",
       "trialBadge": "{days}日間無料",
       "recommended": "おすすめ",

@@ -12,14 +12,14 @@ vi.mock('@/components/QuickLanguageSwitcher', () => ({
 }));
 vi.mock('@/components/auth/AuthModal', () => ({
   __esModule: true,
-  default: ({ initialMode, audience }: { initialMode: string; audience: string }) => (
-    <div data-testid="auth-modal" data-mode={initialMode} data-audience={audience} />
+  default: ({ initialMode, audience, signupHref }: { initialMode: string; audience: string; signupHref?: string }) => (
+    <div data-testid="auth-modal" data-mode={initialMode} data-audience={audience} data-signup={signupHref ?? ''} />
   ),
 }));
 vi.mock('next/dynamic', () => ({
   __esModule: true,
-  default: () => (props: { initialMode: string; audience: string }) => (
-    <div data-testid="auth-modal" data-mode={props.initialMode} data-audience={props.audience} />
+  default: () => (props: { initialMode: string; audience: string; signupHref?: string }) => (
+    <div data-testid="auth-modal" data-mode={props.initialMode} data-audience={props.audience} data-signup={props.signupHref ?? ''} />
   ),
 }));
 const track = vi.fn();
@@ -66,5 +66,22 @@ describe('LandingHeader', () => {
   it('carries the language switcher', () => {
     render(<LandingHeader />);
     expect(screen.getByTestId('lang-switcher')).toBeInTheDocument();
+  });
+
+  it('sends Start free back to the upgrade page when opened from it', () => {
+    render(<LandingHeader accessFrom="/he/teacher/upgrade" />);
+    expect(screen.getByTestId('landing-header-start')).toHaveAttribute(
+      'href',
+      '/he/education/access?from=%2Fhe%2Fteacher%2Fupgrade',
+    );
+  });
+
+  it('hands the teacher access return URL to the sign-in modal', () => {
+    render(<LandingHeader accessFrom="/he/teacher/upgrade" />);
+    fireEvent.click(screen.getByTestId('education-sign-in'));
+    expect(screen.getByTestId('auth-modal')).toHaveAttribute(
+      'data-signup',
+      '/he/education/access?from=%2Fhe%2Fteacher%2Fupgrade',
+    );
   });
 });
