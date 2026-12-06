@@ -143,7 +143,7 @@ export async function canCreateClass(
  * Check if a teacher can add a student to a classroom.
  *
  * Grandfathering rule: caps apply only to NEW students going forward.
- * A free teacher's classroom can have 0-29 students and accept one more.
+ * A free teacher's classroom under the student limit can accept one more.
  * A free teacher's classroom at or over the student limit is blocked from adding more.
  *
  * Returns { allowed, reason, currentCount, limit }.
