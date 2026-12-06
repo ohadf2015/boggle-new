@@ -126,6 +126,15 @@ describe('PyramidChallenge as the daily host', () => {
     expect(screen.queryByTestId('next-quest-cta')).toBeNull();
   });
 
+  it('given today\'s pyramid is already finished, standalone play opens a different one', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    window.localStorage.setItem(dailyResultKey(today), JSON.stringify({
+      kind: 'pyramid', pyramidId: 'today-pyr', language: 'en', state: { status: 'lost' }, outcomes: [], streak: 0,
+    }));
+    render(<PyramidChallenge />);
+    expect(screen.getByTestId('pyramid-root')).toHaveAttribute('data-pyramid-id', 'other-pyr');
+  });
+
   it('given a won daily pyramid, when revisited the same day, then the same pyramid opens on its end screen', () => {
     const first = render(<PyramidChallenge sharePath={SHARE} />);
     winPyramid();
