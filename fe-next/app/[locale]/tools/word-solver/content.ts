@@ -236,11 +236,12 @@ const content: Record<Locale, ToolContent> = {
   },
   sv: {
     title: 'Bilda Ord av Bokstäver — Anagramlösare Svenska',
+    metaTitle: 'Bilda Ord av Bokstäver Gratis — Anagramlösare Svenska',
     subtitle: 'Vilka ord kan bildas av dessa bokstäver? Skriv in dem så ser du alla svenska ord direkt, med en gratis anagramlösare och anagramgenerator.',
     description:
       'Gratis anagramlösare på svenska. Ange dina bokstäver och hitta alla möjliga ord direkt. Perfekt för Scrabble, Wordfeud och LexiClash.',
     metaDescription:
-      'Bilda ord av dina bokstäver gratis — hitta alla möjliga svenska ord direkt. Anagramlösare för Scrabble, Wordfeud & LexiClash →',
+      'Bilda ord av bokstäver: skriv in dina och se direkt alla svenska ord, sorterade efter längd. Gratis och utan konto, för Wordfeud, Alfapet och Scrabble.',
     inputPlaceholder: 'Ange dina bokstäver (t.ex. AELRST)',
     inputLabel: 'Dina bokstäver',
     languageLabel: 'Ordboksspråk',
