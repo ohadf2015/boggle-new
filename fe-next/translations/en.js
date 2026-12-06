@@ -3576,7 +3576,12 @@ const en = {
       "description": "Your music genre and accent color"
     }
   },
+  "boardInput": {
+    "send": "Send",
+    "clear": "Clear word"
+  },
   "mpCoach": {
+    "tryOnBoard": "Try {word}: slide from 1 to {n}, or tap the letters in order",
     "tryWord": "Try: {word}",
     "wheelNudge": "Tap or swipe letters to spell a word. Every word uses the center letter",
     "idleNudge": "Drag across letters to spell a word",
@@ -4864,7 +4869,32 @@ const en = {
     "triple_threat": {
       "title": "Triple Threat",
       "desc": "One word, the same letter three times over."
-    }
+    },
+    "ring_master": {
+      "title": "Ring Master",
+      "desc": "You circled every letter on the edge in one swipe."
+    },
+    "around_the_block": {
+      "title": "Around the Block",
+      "desc": "You circled all 8 letters around one letter."
+    },
+    "corner_to_corner": {
+      "title": "Corner to Corner",
+      "desc": "One swipe from a corner to the opposite corner."
+    },
+    "straight_line": {
+      "title": "Straight Line",
+      "desc": "A whole row or column in one swipe."
+    },
+    "snake": {
+      "title": "Snake",
+      "desc": "15 letters or more in a single swipe."
+    },
+    "tap_happy": {
+      "title": "Tap Happy",
+      "desc": "Ten taps on the same letter. It felt that."
+    },
+    "shelf": "Secrets found: {found} of {total}"
   },
   "easterEgg": {
     "konami": "Whoa, secret unlocked! You're a legend."

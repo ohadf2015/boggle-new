@@ -88,6 +88,11 @@ async function start(): Promise<void> {
   await nextApp.prepare();
 
   const app: Application = express();
+  // Railway (and any single reverse proxy) sits one hop in front of this
+  // process. With this set, req.ip is the last X-Forwarded-For hop — the
+  // address the proxy appended — not the proxy itself, and not a
+  // client-supplied first hop. Socket.IO does not inherit this setting.
+  app.set('trust proxy', 1);
   const httpServer = http.createServer(app);
   
   // HTTP server optimizations

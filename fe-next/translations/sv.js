@@ -3595,7 +3595,12 @@ const sv = {
       "description": "Din musikgenre och accentfärg"
     }
   },
+  "boardInput": {
+    "send": "Skicka",
+    "clear": "Rensa ordet"
+  },
   "mpCoach": {
+    "tryOnBoard": "Testa {word}: dra från 1 till {n} eller tryck på bokstäverna i ordning",
     "tryWord": "Testa: {word}",
     "wheelNudge": "Tryck eller dra över bokstäverna för att stava ett ord. Alla ord har mittenbokstaven",
     "idleNudge": "Dra över bokstäverna för att stava ett ord",
@@ -5609,7 +5614,32 @@ const sv = {
     "triple_threat": {
       "title": "Trippelhot",
       "desc": "Ett ord, samma bokstav tre gånger."
-    }
+    },
+    "ring_master": {
+      "title": "Ringens herre",
+      "desc": "Du ringade in alla bokstäver längs kanten i ett drag."
+    },
+    "around_the_block": {
+      "title": "Runt kvarteret",
+      "desc": "Du ringade in alla 8 bokstäver runt en bokstav."
+    },
+    "corner_to_corner": {
+      "title": "Hörn till hörn",
+      "desc": "Ett drag från ett hörn till det motsatta."
+    },
+    "straight_line": {
+      "title": "Rak linje",
+      "desc": "En hel rad eller kolumn i ett drag."
+    },
+    "snake": {
+      "title": "Orm",
+      "desc": "15 bokstäver eller fler i ett drag."
+    },
+    "tap_happy": {
+      "title": "Tryckglad",
+      "desc": "Tio tryck på samma bokstav. Den kände det."
+    },
+    "shelf": "Hittade hemligheter: {found} av {total}"
   },
   "easterEgg": {
     "konami": "Oj, hemlig kod upplåst! Du är en legend. 🎉"

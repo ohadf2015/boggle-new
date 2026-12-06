@@ -9,6 +9,7 @@ const { ensureLanguageLoaded } = require('../dictionary');
  
 const { findWordsForBots, resolveSolverLanguage } = require('../modules/boggleSolver');
 import logger from '../utils/logger';
+import { clientIpFromExpress } from '@/lib/clientIp';
 import { getSupabase } from '../modules/supabaseServer';
 import { loadCommonWords } from '@/lib/adventure/play/commonWords';
 
@@ -58,7 +59,7 @@ const RATE_LIMIT_SWEEP_THRESHOLD = 5000;
  * Simple rate limiter middleware
  */
 function rateLimit(req: Request, res: Response, next: NextFunction): void {
-  const ip = req.ip || (req.headers['x-forwarded-for'] as string) || 'unknown';
+  const ip = clientIpFromExpress(req);
   const now = Date.now();
 
   // Expired entries are otherwise only overwritten when that same IP returns,

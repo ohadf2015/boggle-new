@@ -12,6 +12,8 @@ import logger from '@/utils/logger';
 import { getSupabaseAdmin } from '@/lib/admin/server';
 import type { Language } from '@/types';
 import { captureApiError } from '@/utils/sentry';
+import { normalizeReportedLanguage, normalizeReportedWord } from '@/lib/wordReportInput';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 
 /** Valid reasons for invalid word submissions */
 type InvalidWordReason = 'not_on_board' | 'not_in_dictionary' | 'peer_rejected' | 'too_short';
@@ -65,9 +67,7 @@ function checkRateLimit(ip: string): boolean {
  */
 export async function POST(request: NextRequest): Promise<NextResponse<RecordInvalidWordResponse>> {
   // Get client IP for rate limiting
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ||
-             request.headers.get('x-real-ip') ||
-             'unknown';
+  const ip = clientIpFromHeaders(request.headers);
 
   // Check rate limit
   if (!checkRateLimit(ip)) {
@@ -116,6 +116,16 @@ export async function POST(request: NextRequest): Promise<NextResponse<RecordInv
       return NextResponse.json({ success: true });
     }
 
+    // Unauthenticated write into the admin review queue: bound and allowlist the input.
+    const safeWord = normalizeReportedWord(normalizedWord);
+    if (!safeWord) {
+      return NextResponse.json({ success: false, error: 'Missing or invalid word' }, { status: 400 });
+    }
+    const safeLanguage = normalizeReportedLanguage(language);
+    if (!safeLanguage) {
+      return NextResponse.json({ success: false, error: 'Missing or invalid language' }, { status: 400 });
+    }
+
     // Check if Supabase is configured
     const supabase = getSupabaseAdmin();
     if (!supabase) {
@@ -126,8 +136,8 @@ export async function POST(request: NextRequest): Promise<NextResponse<RecordInv
 
     // Use the same RPC function as the backend
     const { error } = await supabase.rpc('record_invalid_word_submission', {
-      p_word: normalizedWord,
-      p_language: language,
+      p_word: safeWord,
+      p_language: safeLanguage,
       p_reason: reason,
     });
 

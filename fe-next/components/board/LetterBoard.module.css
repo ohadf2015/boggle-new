@@ -178,6 +178,34 @@
   background: linear-gradient(180deg, #fffdf4 0%, #f4ecd2 100%);
 }
 
+/* Tap to spell: the free letters touching the last tapped one. */
+.board[data-mode='click'] .tile[data-next] {
+  outline: 3px dashed var(--neo-lime, #bfff00);
+  outline-offset: 3px;
+}
+
+/* Stuck coach: its word lit and numbered, everything else stepped back. */
+.board[data-coaching] .tile:not([data-hint]):not([data-sel]),
+.board[data-coaching] .glyph:not([data-hint]):not([data-sel]) {
+  opacity: 0.38;
+  transition: opacity 240ms ease-out;
+}
+
+.board[data-coaching] .tile[data-hint]:not([data-sel]) {
+  animation: coach-pulse 1.3s ease-out infinite;
+}
+
+@keyframes coach-pulse {
+  0% { box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgb(191 255 0 / 0.9); }
+  100% { box-shadow: 0 4px 0 var(--ink), 0 0 0 14px rgb(191 255 0 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board[data-coaching] .tile[data-hint]:not([data-sel]) {
+    animation: none;
+  }
+}
+
 .badge {
   position: absolute;
   top: -6px;

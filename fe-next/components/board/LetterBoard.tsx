@@ -60,6 +60,15 @@ export interface LetterBoardProps {
   clickHint?: string;
   /** Reason shown the instant a tap lands before the board is live. */
   lockedHint?: string;
+  /** Phone taps build a word letter by letter (with Send and Clear) instead of vanishing. */
+  tapToSpell?: boolean;
+  /** Fires on every press on a letter (secret gestures listen here). */
+  onPress?: (cell: CellRef) => void;
+  /** The stuck-player coach's word: lit and numbered on the board, the rest dimmed. */
+  coachPath?: ReadonlyArray<{ row: number; col: number }>;
+  /** Labels for the Send and Clear buttons of a tapped word. */
+  sendLabel?: string;
+  clearLabel?: string;
   className?: string;
   gridClassName?: string;
   gridStyle?: CSSProperties;
@@ -114,6 +123,11 @@ function LetterBoard({
   gridLabel,
   clickHint,
   lockedHint,
+  tapToSpell = false,
+  onPress,
+  coachPath,
+  sendLabel,
+  clearLabel,
   className,
   gridClassName,
   gridStyle,
@@ -132,6 +146,8 @@ function LetterBoard({
     comboLevel,
     fireRoundActive,
     lockedHint,
+    tapToSpell,
+    onPress,
   });
   useBoardKeyboard(containerRef, api, { grid, interactive, language, disableLetterKeyInput, fireRoundActive });
 
@@ -167,9 +183,12 @@ function LetterBoard({
     gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
     gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
   };
+  const coaching = !!coachPath && coachPath.length >= 2;
+  const litPath = coaching ? coachPath : hintPath;
+  const litPhase = coaching ? undefined : hintPhase;
   const [tiles, glyphs] = useMemo(() => {
     const hintOrder = new Map<string, number>();
-    if (hintPhase !== null) hintPath?.forEach((c, i) => hintOrder.set(keyOf(c.row, c.col), i + 1));
+    if (litPhase !== null) litPath?.forEach((c, i) => hintOrder.set(keyOf(c.row, c.col), i + 1));
     return [
       grid.map((row, r) =>
         row.map((letter, c) => {
@@ -218,7 +237,7 @@ function LetterBoard({
         }),
       ),
     ];
-  }, [grid, cols, hintPhase, hintPath, marks, eliminatedLetters, cellLabel, ghost]);
+  }, [grid, cols, litPhase, litPath, marks, eliminatedLetters, cellLabel, ghost]);
 
   return (
     <div
@@ -229,7 +248,8 @@ function LetterBoard({
       data-ghost={ghost ? '' : undefined}
       data-enter={animateOnMount ? '' : undefined}
       data-shaking={shaking ? '' : undefined}
-      data-hint-phase={hintPhase ?? undefined}
+      data-hint-phase={litPhase ?? undefined}
+      data-coaching={coaching ? '' : undefined}
       data-mode="idle"
       data-len="0"
       data-heat="0"
@@ -248,6 +268,21 @@ function LetterBoard({
       )}
       {clickHint && interactive && !ghost && (
         <div className={fx.clickHint} aria-hidden="true">{clickHint}</div>
+      )}
+      {tapToSpell && interactive && !ghost && (
+        <div data-board-send="" className={fx.sendBar}>
+          <button type="button" className={fx.sendBtn} onClick={() => api.current?.submit('click')}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7" />
+            </svg>
+            {sendLabel}
+          </button>
+          <button type="button" className={fx.clearBtn} aria-label={clearLabel} onClick={() => api.current?.setPath([])}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
       )}
       <div
         data-locked-banner=""

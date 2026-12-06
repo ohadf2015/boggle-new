@@ -127,6 +127,65 @@
   }
 }
 
+/* ---------- tapped word: Send and Clear under the board ---------- */
+
+.sendBar {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  z-index: 30;
+  transform: translateX(-50%);
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* Phones only: a mouse player gets the Enter / double-click hint in this spot instead. */
+@media (hover: none), (pointer: coarse) {
+  :global([data-board][data-mode='click'][data-active]:not([data-len='1'])) .sendBar {
+    display: flex;
+    animation: send-in 180ms cubic-bezier(0.22, 1.4, 0.4, 1) both;
+  }
+}
+
+.sendBtn,
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border: 3px solid #0b0b1e;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #0b0b1e;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sendBtn {
+  padding: 0 18px;
+  background: var(--neo-lime, #bfff00);
+  color: #0b0b1e;
+  font-size: 16px;
+}
+
+.clearBtn {
+  width: 44px;
+  background: #2a2d5a;
+  color: #fff8e7;
+}
+
+.sendBtn:active,
+.clearBtn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0b0b1e;
+}
+
+@keyframes send-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(0.9); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+
 /* ---------- release and verdict layer ---------- */
 
 .layer {

@@ -17,6 +17,7 @@ import { scheduleSelection, useFrozenWhileSelecting, useSelectionReset } from '@
 import { useTapToDragGuidance } from '@/hooks/useTapToDragGuidance';
 import { useStuckCoach } from '@/hooks/useStuckCoach';
 import { StuckCoachOverlay } from '@/components/game/ftue/StuckCoachOverlay';
+import { useStuckCoachBoardPath } from '@/hooks/useStuckCoachBoardPath';
 import { useKeyboardWordInput } from '@/hooks/useKeyboardWordInput';
 import { isBoardInteractive } from '@/components/game/in-game/boardInteractive';
 import { useCrazyGamesLifecycle } from '@/hooks/useCrazyGamesLifecycle';
@@ -318,6 +319,9 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
     grid: letterGrid,
     language: gameLanguage || 'en',
   });
+
+  // Coach look A: the coach's word lit and numbered on the real board.
+  const stuckCoachPath = useStuckCoachBoardPath(stuckCoach, letterGrid, gameLanguage);
 
   // Earthquake/fire round effects
   useEarthquakeEffects({
@@ -696,6 +700,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
     onWordHuntGuess,
     goldenLetters: soloGoldenLetters ?? goldenLetters,
     coachHintPath,
+    stuckCoachPath,
     roundEvent,
     eventTiles,
     rushTiles,
@@ -724,7 +729,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
         {children}
       </PortraitLayout>
       {/* Stuck-player coach: under the board in the phone tray, else at the screen's foot. */}
-      <StuckCoachOverlay coach={stuckCoach} />
+      <StuckCoachOverlay coach={stuckCoach} boardLetters={stuckCoachPath?.length} />
     </>
   );
 });

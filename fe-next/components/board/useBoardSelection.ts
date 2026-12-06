@@ -37,6 +37,8 @@ export interface BoardSelectionOptions {
   autoSubmitIdleMs?: number;
   /** Touch too: a tap starts a tap-built word, like a mouse click, instead of being dropped. */
   tapToSpell?: boolean;
+  /** Fires on every press that lands on a letter, before anything else happens. */
+  onPress?: (cell: CellRef) => void;
   /** With a live combo, a touch finger resting on 3+ letters chains the word after 500ms. */
   comboLevel?: number;
   fireRoundActive?: boolean;
@@ -56,6 +58,11 @@ export interface BoardSelectionApi {
 type Mode = 'idle' | 'press' | 'drag' | 'click';
 
 const COMBO_CHAIN_MS = 500;
+/**
+ * A phone word built by taps sends itself after this pause. Longer than the
+ * desktop idle: a finger hunting for the next letter is slower than a mouse.
+ */
+export const TAP_IDLE_SUBMIT_MS = 2000;
 /** A locked-board hint reads once, then gets out of the way of the tiles. */
 const LOCKED_HINT_MS = 1400;
 
@@ -112,6 +119,7 @@ function bindBoard(
   let raf = 0;
   let idleTimer = 0;
   let comboTimer = 0;
+  let strayStart = false;
 
   const o = () => optsRef.current;
   const canEnter = (c: CellRef, len: number) => o().canEnter?.(c, len) ?? true;
@@ -129,11 +137,33 @@ function bindBoard(
     const { autoSubmitIdleMs, comboLevel = 0 } = o();
     if (path.length < 3) return;
     if (autoSubmitIdleMs != null && (!isTouch || (o().tapToSpell && mode === 'click'))) {
-      idleTimer = win.setTimeout(() => submit(mode === 'click' ? 'click' : 'drag'), autoSubmitIdleMs);
+      const wait = isTouch ? Math.max(autoSubmitIdleMs, TAP_IDLE_SUBMIT_MS) : autoSubmitIdleMs;
+      idleTimer = win.setTimeout(() => submit(mode === 'click' ? 'click' : 'drag'), wait);
     }
     if (isTouch && pressing && comboLevel > 0) {
       comboTimer = win.setTimeout(() => submit('drag'), COMBO_CHAIN_MS);
     }
+  }
+
+  /**
+   * While a word is being built by taps, outline the free letters that touch
+   * the last one: "you can go here next". Never during a swipe.
+   */
+  let nextMarked: HTMLElement[] = [];
+  function paintNext() {
+    for (const el of nextMarked) el.removeAttribute('data-next');
+    nextMarked = [];
+    const head = path[path.length - 1];
+    if (mode !== 'click' || !head) return;
+    const taken = new Set(path.map((c) => keyOf(c.row, c.col)));
+    root.querySelectorAll<HTMLElement>('[data-tile]').forEach((el) => {
+      if (!el.dataset.letter) return;
+      const cell = { row: Number(el.dataset.row), col: Number(el.dataset.col), letter: el.dataset.letter };
+      if (taken.has(keyOf(cell.row, cell.col))) return;
+      if (!adjacent(head, cell) || !canEnter(cell, path.length)) return;
+      el.setAttribute('data-next', '');
+      nextMarked.push(el);
+    });
   }
 
   function setPath(next: CellRef[], opts: { keepPreview?: boolean; silent?: boolean } = {}) {
@@ -141,6 +171,7 @@ function bindBoard(
     painter.setPath(next, opts);
     if (!opts.silent) o().onPathChange?.(next);
     armTimers();
+    paintNext();
   }
 
   function endGesture() {
@@ -278,8 +309,16 @@ function bindBoard(
     last = start;
     pressing = true;
 
+    o().onPress?.(cell);
+    strayStart = false;
     if (mode === 'click' && path.length && (!isTouch || o().tapToSpell)) {
-      if (clickTile(cell)) return;
+      const before = path.length;
+      if (clickTile(cell)) {
+        // One stray tapped letter, then a press beside it: if this press turns
+        // into a swipe, the swipe is the word, not the stray letter.
+        strayStart = isTouch && before === 1 && path.length === 2;
+        return;
+      }
     }
     clearFx(container);
     if (!canEnter(cell, 0)) {
@@ -302,6 +341,9 @@ function bindBoard(
       if (mode === 'press' || (mode === 'click' && onHead && keyOf(onHead.row, onHead.col) === keyOf(head.row, head.col))) {
         mode = 'drag';
         painter.setMode('drag');
+        if (strayStart) setPath([head]);
+        else paintNext();
+        strayStart = false;
       }
     }
     if (mode === 'drag') track(p);
@@ -328,6 +370,7 @@ function bindBoard(
         mode = 'click';
         painter.setMode('click');
         armTimers();
+        paintNext();
       }
     } else {
       armTimers();
@@ -361,7 +404,10 @@ function bindBoard(
 
   const onOutside = (e: PointerEvent) => {
     if (container.contains(e.target as Node)) return;
-    if (mode === 'click' && path.length) submit('click');
+    if (mode !== 'click' || !path.length) return;
+    // One lone tapped letter is a stray touch, not a word: let it go quietly.
+    if (path.length === 1) clear();
+    else submit('click');
   };
 
   const onEscape = (e: KeyboardEvent) => {

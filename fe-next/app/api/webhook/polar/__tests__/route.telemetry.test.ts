@@ -36,9 +36,6 @@ import { EDU_ANALYTICS_HOST } from '@/backend/utils/educationTelemetry'
 import { logSubscriptionEvent } from '@/lib/subscriptions'
 import { resetWebhookTelemetryOnce } from '@/lib/education/pro/webhookTelemetryOnce'
 
-// Trials still running when the test runs: a fixed calendar date went stale and broke master CI.
-const TRIAL_END_FUTURE = new Date(Date.now() + 5 * 86_400_000).toISOString()
-
 const PRO = 'prod-pro-1'
 function polarEvent(type: string, data: Record<string, unknown>) {
   return new Request('https://www.lexiclash.live/api/webhook/polar', {
@@ -118,12 +115,17 @@ describe('polar webhook — edu_pro_checkout_succeeded', () => {
     expect(capture.mock.calls[0][0].properties.$host).toBe(EDU_ANALYTICS_HOST)
   })
 
+  // A still-running trial must end in the future. Hardcoded calendar dates
+  // (e.g. 2026-12-06) made these tests fail the moment that instant passed.
+  const stillRunningTrialEnd = () => new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+
   it('Given a cancel while Polar still says trialing, even without cancel_at_period_end, Then it is trial_canceled with days_left, never trial_expired', async () => {
+    const trialEnd = stillRunningTrialEnd()
     const res = await POST(polarEvent('subscription.canceled', sub({
       status: 'trialing',
       metadata: { user_id: 'u1', trial: true },
-      trial_end: TRIAL_END_FUTURE,
-      current_period_end: TRIAL_END_FUTURE,
+      trial_end: trialEnd,
+      current_period_end: trialEnd,
       customer_cancellation_reason: 'too_expensive',
       customer_cancellation_comment: 'school pays',
       canceled_at: '2026-11-23T07:45:32.000Z',
@@ -142,17 +144,18 @@ describe('polar webhook — edu_pro_checkout_succeeded', () => {
       customer_cancellation_reason: 'too_expensive',
       customer_cancellation_comment: 'school pays',
       canceled_at: '2026-11-23T07:45:32.000Z',
-      ends_at: TRIAL_END_FUTURE,
+      ends_at: trialEnd,
     })
   })
 
   it('Given a cancel during a running trial (Pro stays until trial_end), When handled, Then it is not an expiry yet and the reason is kept', async () => {
+    const trialEnd = stillRunningTrialEnd()
     const res = await POST(polarEvent('subscription.canceled', sub({
       status: 'trialing',
       cancel_at_period_end: true,
       metadata: { user_id: 'u1', trial: true },
-      trial_end: TRIAL_END_FUTURE,
-      current_period_end: TRIAL_END_FUTURE,
+      trial_end: trialEnd,
+      current_period_end: trialEnd,
       customer_cancellation_reason: 'too_expensive',
       customer_cancellation_comment: 'free plan is enough',
     })))

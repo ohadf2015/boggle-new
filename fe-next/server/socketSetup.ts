@@ -13,6 +13,7 @@ import { broadcastActiveRooms } from '../backend/utils/socketHelpers';
 import { purgeStaleSocketEntries, getSocketMapSizes } from '../backend/modules/userManager';
 import { registerDuelHandlers } from '../backend/handlers/duel';
 import { checkConnectionRateLimit } from '../backend/middleware/rateLimiterRedis';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 import { pruneSolverCaches } from '../backend/modules/boggleSolver';
 
 import type { Server as HttpServer } from 'http';
@@ -67,7 +68,7 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
 
   // Connection rate limit middleware - prevents rapid reconnect abuse per IP
   io.use(async (socket, next) => {
-    const ip = socket.handshake.headers['x-forwarded-for'] as string || socket.handshake.address;
+    const ip = clientIpFromHeaders(socket.handshake.headers || {}, socket.handshake.address);
     const allowed = await checkConnectionRateLimit(ip);
     if (!allowed) {
       socketLogger.warn({ ip }, 'Connection rejected: rate limit exceeded');

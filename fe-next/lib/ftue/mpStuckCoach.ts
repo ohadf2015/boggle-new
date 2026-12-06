@@ -48,7 +48,7 @@ export const FRUITLESS_MS = 15000; // interacting this long with zero success �
 export const TAP_MIN = 3; // taps-without-drag before we assume confusion
 export const DRAG_MIN = 2; // paths begun before "you forgot to submit" help
 export const SUBMIT_MIN = 2; // junk submits before "spell a real word" help
-export const VETERAN_GAMES = 1; // > this many games played ⇒ no tutorialising
+export const VETERAN_GAMES = 3; // > this many games played ⇒ no tutorialising
 export const ESCALATE_MS = 8000; // after an ignored nudge → show a real word
 
 export function nextStuckStage(s: StuckSignals): StuckStage {

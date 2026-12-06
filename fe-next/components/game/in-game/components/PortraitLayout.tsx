@@ -210,6 +210,8 @@ interface PortraitLayoutProps {
   mpChrome?: boolean;
   /** Coached quick-play: highlight the planted word and play the hand swipe. */
   coachHintPath?: Array<{ row: number; col: number }>;
+  /** The stuck coach's word, lit and numbered on the board while the coach is up. */
+  stuckCoachPath?: Array<{ row: number; col: number }>;
 }
 
 /** mpChrome: the slot is just pill + board, no header/stats reserve. On a TV
@@ -293,6 +295,7 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
   inDesktopShell = false,
   mpChrome = false,
   coachHintPath,
+  stuckCoachPath,
 }) {
   // Derive avatar map from leaderboard for WordHunt player lives.
   // Use deferred so socket-burst leaderboard updates don't recompute mid-drag.
@@ -701,6 +704,7 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
                 earthquakeShaking={earthquakeState === 'shaking'}
                 highlightedPath={coachHintPath && coachHintPath.length >= 2 ? coachHintPath : gridHighlightedPath}
                 showHandCoach={!!(coachHintPath && coachHintPath.length >= 2)}
+                coachPath={stuckCoachPath}
                 onSingleTapDetected={onSingleTapDetected}
                 language={gameLanguage}
                 isTypingMode={isTypingMode}

@@ -20,6 +20,12 @@ interface MPStuckCoachCardProps {
   exampleWord?: string | null;
   /** Wheel modes are spelled by tapping or swiping around a center letter. */
   mode?: StuckCoachMode;
+  /**
+   * The example word is lit and numbered on the real board, this many letters
+   * long. The card then names it and points at the board instead of drawing a
+   * mini diagram of a different board.
+   */
+  boardLetters?: number;
 }
 
 // Each stage maps to copy that matches its specific confusion — never generic.
@@ -58,9 +64,45 @@ const isWheel = (mode?: StuckCoachMode) => mode === 'wheelRush' || mode === 'dai
  * with a stage-matched message, the wordless drag diagram, and a dismiss button.
  * Renders nothing when there is no active hint.
  */
-export function MPStuckCoachCard({ stage, onDismiss, exampleWord, mode }: MPStuckCoachCardProps) {
+export function MPStuckCoachCard({ stage, onDismiss, exampleWord, mode, boardLetters }: MPStuckCoachCardProps) {
   const { t } = useLanguage();
   if (stage === 'none') return null;
+
+  if (exampleWord && boardLetters && boardLetters >= 2) {
+    return (
+      <div
+        data-testid="mp-stuck-coach-card"
+        data-on-board=""
+        className="animate-neo-pop pointer-events-auto mx-auto flex w-full max-w-sm items-end gap-2 text-neo-black"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          data-testid="coach-mascot"
+          src="/mascot/hello-nobg.webp"
+          alt=""
+          width={64}
+          height={64}
+          className="h-16 w-16 shrink-0 object-contain"
+        />
+        <div className="relative flex-1 rounded-neo border-neo-thick border-neo-black bg-neo-cream px-3 py-2 shadow-hard-lg">
+          <p role="status" aria-live="polite" className="font-neo-body text-sm font-semibold leading-snug">
+            {t('mpCoach.tryOnBoard', 'Try {word}: slide from 1 to {n}, or tap the letters in order', {
+              word: applyHebrewFinalLetters(exampleWord).toUpperCase(),
+              n: String(boardLetters),
+            })}
+          </p>
+          <button
+            type="button"
+            onClick={onDismiss}
+            aria-label={t('mpCoach.dismiss', 'Got it')}
+            className="absolute -top-3 end-[-8px] rounded-neo border-neo border-neo-black bg-neo-lime p-1 text-neo-black active:animate-neo-press"
+          >
+            <X size={14} strokeWidth={3} />
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const copy = isWheel(mode) && stage === 'idle-nudge' ? WHEEL_NUDGE : COPY[stage];
   const showExample = !!exampleWord && stage === 'example';

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { hasFoundWordInMode, isModeCoached, rememberMode, stuckCoachKey } from '../stuckCoachMemory';
+import { hasFoundWordInMode, isModeCoached, MAX_COACHED_ROUNDS, rememberMode, stuckCoachKey } from '../stuckCoachMemory';
 
 function memStorage(seed: Record<string, string> = {}) {
   const data = new Map(Object.entries(seed));
@@ -22,27 +22,32 @@ describe('stuck coach memory', () => {
     expect(hasFoundWordInMode('wheelRush', t)).toBe(true);
   });
 
-  it('one showing is not enough: a player who has not scored there gets one more round of help', () => {
+  it('one showing is not enough: a player who has not scored there gets more rounds of help', () => {
     const s = memStorage();
     rememberMode('blast', 'shown', s);
     expect(isModeCoached('blast', s)).toBe(false);
     expect(hasFoundWordInMode('blast', s)).toBe(false);
   });
 
-  it('a second showing without a scored word ends the coaching for good', () => {
+  it(`helps for up to ${MAX_COACHED_ROUNDS} rounds without a scored word, then stops for good`, () => {
     const s = memStorage();
-    rememberMode('blast', 'shown', s);
+    for (let i = 0; i < MAX_COACHED_ROUNDS - 1; i++) rememberMode('blast', 'shown', s);
+    expect(isModeCoached('blast', s)).toBe(false);
     rememberMode('blast', 'shown', s);
     expect(isModeCoached('blast', s)).toBe(true);
     expect(hasFoundWordInMode('blast', s)).toBe(false);
   });
 
-  it('never downgrades a second showing back to the first', () => {
+  it('never counts back down once the rounds are spent', () => {
     const s = memStorage();
-    rememberMode('blast', 'shown', s);
-    rememberMode('blast', 'shown', s);
-    rememberMode('blast', 'shown', s);
+    for (let i = 0; i < MAX_COACHED_ROUNDS + 2; i++) rememberMode('blast', 'shown', s);
     expect(isModeCoached('blast', s)).toBe(true);
+  });
+
+  it('reads the older second-showing marker as one more round spent', () => {
+    const s = memStorage();
+    s.setItem(stuckCoachKey('blast'), 'shown2');
+    expect(isModeCoached('blast', s)).toBe(MAX_COACHED_ROUNDS <= 2);
   });
 
   it('keeps each mode separate, so a classic veteran still gets help in a new mode', () => {

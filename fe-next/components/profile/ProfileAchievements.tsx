@@ -14,6 +14,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { getAchievementRarity } from '@/lib/progression/artManifest';
 import { useAchievementGlobalStats } from '@/components/progression/useAchievementGlobalStats';
 import type { ProfileData } from '@/contexts/auth/authTypes';
+import { SecretsShelf } from './SecretsShelf';
 
 interface Achievement {
   icon: string;
@@ -126,6 +127,8 @@ export function ProfileAchievements({
           {hallOfFameAchievements.map((achievement, index) => renderAchievementBadge(achievement, index))}
         </div>
       </m.div>
+
+      <SecretsShelf />
 
       {/* Regular Achievements — frameless open field, grouped into a tier ladder.
           Pills are already bordered badges; wrapping them in another bordered card

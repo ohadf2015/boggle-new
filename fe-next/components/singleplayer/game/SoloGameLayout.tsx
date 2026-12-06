@@ -70,6 +70,8 @@ export interface SoloGameLayoutProps {
   earthquakeState: EarthquakeState;
   currentFeedback: WordFeedback | null;
   highlightedPath: Array<{ row: number; col: number }>;
+  /** The stuck coach's word, lit on the board while the coach is up. */
+  coachPath?: Array<{ row: number; col: number }>;
   /** Keyboard play: the typed word and the board path it matches. */
   isTypingMode?: boolean;
   typedWord?: string;
@@ -154,7 +156,7 @@ export const SoloGameLayout = memo(function SoloGameLayout(props: SoloGameLayout
   const {
     grid, language, score, remainingTime, totalSeconds, isPaused, isGameOver, bots,
     foundWords, comboLevel, fireRoundActive, fireRoundRemaining, earthquakeState, currentFeedback,
-    highlightedPath, isTypingMode = false, typedWord = '', keyboardHighlight, isDesktop, awaitingStart, onStart, onWordSubmit, onWordChange, onPathSubmit,
+    highlightedPath, coachPath, isTypingMode = false, typedWord = '', keyboardHighlight, isDesktop, awaitingStart, onStart, onWordSubmit, onWordChange, onPathSubmit,
     onExit, onPauseToggle, gameStatsRef, t, soloStreak = 0, soloMultiplier = 1, soloPraiseKey = null,
     soloMissions, soloChrome, soloLessonActive = false, children, personalBest = null,
   } = props;
@@ -320,6 +322,7 @@ export const SoloGameLayout = memo(function SoloGameLayout(props: SoloGameLayout
               fireRoundActive={fireRoundActive}
               earthquakeShaking={earthquakeState === 'shaking'}
               highlightedPath={isTypingMode && keyboardHighlight?.length ? keyboardHighlight : highlightedPath}
+              coachPath={coachPath}
               isTypingMode={isTypingMode}
               language={language}
               effectsProfile="lean"

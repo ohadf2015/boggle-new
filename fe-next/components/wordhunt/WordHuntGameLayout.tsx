@@ -55,6 +55,7 @@ export interface WordHuntGameLayoutProps {
   onWordSubmit: (word: string) => void;
   onWordChange: (word: string, count: number) => void;
   highlightedPath?: HighlightedCell[];
+  coachPath?: HighlightedCell[];
 
   // Word forming (kept for caller compat, not rendered — feedback shown in clue boxes)
   formedWord?: string;
@@ -132,6 +133,7 @@ export const WordHuntGameLayout = memo<WordHuntGameLayoutProps>(({
   onWordSubmit,
   onWordChange,
   highlightedPath,
+  coachPath,
 
   // Leaderboard
   playerLives,
@@ -286,6 +288,7 @@ export const WordHuntGameLayout = memo<WordHuntGameLayoutProps>(({
               onWordSubmit={onWordSubmit}
               onWordChange={onWordChange}
               highlightedPath={highlightedPath}
+              coachPath={coachPath}
               t={t}
             />
 

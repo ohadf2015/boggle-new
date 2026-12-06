@@ -6,6 +6,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { clientIpFromHeaders } from '@/lib/clientIp';
 import {
   checkRateLimitRedis,
   isIpBlockedRedis,
@@ -56,29 +57,8 @@ function scheduleCleanup() {
   }, 120000);
 }
 
-/**
- * Extract client IP from Next.js request
- */
 function getClientIp(request: NextRequest): string {
-  // Check various headers (Vercel, Cloudflare, nginx)
-  const forwardedFor = request.headers.get('x-forwarded-for');
-  if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim();
-  }
-
-  const cfIp = request.headers.get('cf-connecting-ip');
-  if (cfIp) return cfIp;
-
-  const realIp = request.headers.get('x-real-ip');
-  if (realIp) return realIp;
-
-  // Vercel specific
-  const vercelIp = request.headers.get('x-vercel-forwarded-for');
-  if (vercelIp) {
-    return vercelIp.split(',')[0].trim();
-  }
-
-  return 'unknown';
+  return clientIpFromHeaders(request.headers);
 }
 
 interface RateLimitConfig {
