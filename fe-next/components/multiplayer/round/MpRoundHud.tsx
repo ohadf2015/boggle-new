@@ -54,6 +54,7 @@ function MpRoundHudImpl({ remainingTime, totalTime, score, gain, rank, total, ra
       // group, so a symmetric 1fr|auto|1fr grid pushed it into the clock.
       // auto|1fr|auto keeps every group whole; the timer centres in the middle.
       className="px-2 lg:px-0 grid-cols-[auto_minmax(0,1fr)_auto]"
+      centerFit="stretch"
       start={
         <>
           <MpBackButton kind="leave" onPress={onExit} />
@@ -84,7 +85,7 @@ function MpRoundHudImpl({ remainingTime, totalTime, score, gain, rank, total, ra
         timerHidden ? (
           <span {...{ [HUD_FIRE_SLOT]: '' }} className="inline-flex empty:hidden" />
         ) : (
-          <GameTimerBar remaining={remainingTime} total={Math.max(totalTime, 1)} gentle={timerGentle} className="w-[calc(100vw-14rem)] max-w-[40rem] lg:w-[34vw]" />
+          <GameTimerBar remaining={remainingTime} total={Math.max(totalTime, 1)} gentle={timerGentle} className="mx-auto w-full max-w-[40rem]" />
         )
       }
       end={

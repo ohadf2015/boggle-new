@@ -6,6 +6,8 @@ export interface MpHudBarProps {
   center: ReactNode;
   end: ReactNode;
   className?: string;
+  /** `stretch`: the centre cell takes the whole middle track (a bar that must fit between the groups). */
+  centerFit?: 'center' | 'stretch';
 }
 
 /**
@@ -13,7 +15,7 @@ export interface MpHudBarProps {
  * tv `--mp-u` of 1.5). Three grid tracks follow the document direction, so
  * start/end swap in RTL with no physical left/right anywhere.
  */
-export function MpHudBar({ start, center, end, className }: MpHudBarProps) {
+export function MpHudBar({ start, center, end, className, centerFit = 'center' }: MpHudBarProps) {
   return (
     <div
       data-testid="mp-hud-bar"
@@ -24,7 +26,7 @@ export function MpHudBar({ start, center, end, className }: MpHudBarProps) {
       )}
     >
       <div className="flex items-center gap-2 justify-self-start min-w-0">{start}</div>
-      <div className="flex items-center gap-2 justify-self-center min-w-0">{center}</div>
+      <div className={cn('flex items-center gap-2 min-w-0', centerFit === 'stretch' ? 'justify-self-stretch' : 'justify-self-center')}>{center}</div>
       <div className="flex items-center gap-2 justify-self-end min-w-0">{end}</div>
     </div>
   );
