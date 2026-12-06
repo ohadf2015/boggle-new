@@ -31,6 +31,7 @@ export function emitLiveNotice(userId: string, notice: Omit<LiveNotice, 'id'> & 
     deepLink: notice.deepLink,
     senderId: notice.senderId,
     requestId: notice.requestId,
+    avatar: notice.avatar,
   };
   io.to(`user:${userId}`).emit(LIVE_NOTICE_EVENT, payload);
   return userHasLiveSocket(userId);

@@ -9,12 +9,14 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Avatar from '@/components/Avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { subscribeToNotifications, type RealtimeNotification } from '@/lib/supabaseRealtimeNotifications';
 import { acceptFriendRequest } from '@/utils/friends';
 import { useSocketOptional } from '@/utils/SocketContext';
 import { LIVE_NOTICE_EVENT, type LiveNotice } from '@/shared/liveNotice';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 /** Types already given a dedicated in-app surface, or self-generated celebrations. */
 const SKIP_TYPES = new Set([
@@ -40,6 +42,8 @@ type Banner = {
   body: string;
   deepLink?: string;
   requestId?: string;
+  senderId?: string;
+  avatar?: CustomAvatarConfig | null;
 };
 
 function fromLive(n: LiveNotice): Banner | null {
@@ -51,6 +55,8 @@ function fromLive(n: LiveNotice): Banner | null {
     body: n.body,
     deepLink: n.deepLink,
     requestId: n.requestId,
+    senderId: n.senderId,
+    avatar: n.avatar,
   };
 }
 
@@ -67,6 +73,7 @@ function fromRealtime(n: RealtimeNotification): Banner | null {
     title: n.title,
     body: n.body,
     deepLink: n.action_url ?? undefined,
+    senderId: n.sender_id ?? undefined,
   };
 }
 
@@ -80,6 +87,7 @@ function fromFriendRequest(data: { requestId?: string; fromUserId?: string; from
     body: '',
     deepLink: '/friends?tab=requests',
     requestId: data.requestId,
+    senderId: data.fromUserId,
   };
 }
 
@@ -159,6 +167,18 @@ function Host({ me }: { me: string }) {
     >
       <div className="pointer-events-auto w-full max-w-sm rounded-2xl border-[3px] border-neo-black bg-neo-pink p-3 shadow-hard-lg">
         <div className="flex items-start gap-3">
+          {banner.senderId ? (
+            <div
+              data-testid="in-app-notice-avatar"
+              className="shrink-0 overflow-hidden rounded-full border-2 border-neo-black bg-neo-white"
+            >
+              <Avatar
+                customAvatar={banner.avatar ?? null}
+                userId={banner.senderId}
+                size="sm"
+              />
+            </div>
+          ) : null}
           <p dir="auto" className="min-w-0 flex-1 font-neo-display text-base font-bold leading-tight text-neo-black">
             {banner.title}
             {banner.body ? <span className="mt-0.5 block font-neo-body text-sm font-semibold">{banner.body}</span> : null}

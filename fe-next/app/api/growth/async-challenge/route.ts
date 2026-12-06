@@ -205,6 +205,7 @@ export async function POST(req: NextRequest) {
       inserted.id,
       score as number,
       gameMode,
+      user.id,
     ).catch((err) => console.error('[async-challenge POST] push failed', err));
 
     return NextResponse.json({ challengeId: inserted.id }, { status: 201 });
@@ -340,6 +341,7 @@ export async function PUT(req: NextRequest) {
         challengerDidWin,
         challengerScore,
         challengedScore,
+        challenge.challenged_id,
       ).catch((err) => console.error('[async-challenge PUT challenged] push challenger failed', err));
 
       notifyAsyncChallengeResult(
@@ -349,6 +351,7 @@ export async function PUT(req: NextRequest) {
         challengedDidWin,
         challengedScore,
         challengerScore,
+        challenge.challenger_id,
       ).catch((err) => console.error('[async-challenge PUT challenged] push challenged failed', err));
 
       return NextResponse.json({ ok: true, winnerUserId });
