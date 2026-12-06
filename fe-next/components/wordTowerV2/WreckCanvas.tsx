@@ -350,7 +350,7 @@ export default function WreckCanvas({ className, ...props }: Props) {
           };
           impactPending = null;
         }
-        sky.update({ w, h, ts, dt, sky: sunset, groundY: scene.y, scale, floorPx: BLOCK_HEIGHT_PX, reducedMotion: !!propsRef.current.reducedMotion });
+        sky.update({ w, h, ts, dt, sky: sunset, groundY: scene.y, scale, floorPx: BLOCK_HEIGHT_PX, floors: 3, reducedMotion: !!propsRef.current.reducedMotion });
         const cityW = Math.ceil(w) + 120;
         paintCity(city, `n${cityW}`, () => buildSkyline(7, cityW, 36, 100), { fill: 0x3b1f4f, edge: 0x0b0e1c, windowAlpha: 0.85 });
         placeCity(city, -60 + shake.offset.x, scene.y, h, ts);

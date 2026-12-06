@@ -6,11 +6,11 @@ import { ArrowLeft, Flag, Menu, Target, Trophy } from 'lucide-react';
 import { DirectionalIcon } from '@/components/ui/DirectionalIcon';
 import { standingFloors } from './dailyRails';
 import type { RunState } from '@/lib/wordTowerV2/run';
-import { nextFloorGoal } from '@/lib/wordTowerV2/rewards';
 import { ITEM } from './estate/estateArt';
 import { useFloorPop } from './useFloorPop';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
 import { ComboMeter } from './hud/ComboMeter';
+import { NextSkyMeter } from './hud/NextSkyMeter';
 import { formatHudCount } from './hud/hudFormat';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -185,18 +185,6 @@ export const V2TopBar = memo(function V2TopBar({
                 </span>
               </div>
             ) : null}
-            {!daily ? (
-              <div
-                data-wt2-goal
-                className="flex items-center gap-0.5 rounded-neo border-neo border-black bg-neo-yellow px-1.5 py-0.5 font-neo-display text-xs font-black leading-tight text-neo-navy shadow-hard-sm lg:text-base"
-                aria-label={t('wordTowerV2.hud.goalA11y', { n: floors, goal: nextFloorGoal(floors) })}
-              >
-                <Target className="h-2.5 w-2.5 lg:h-3 lg:w-3" aria-hidden />
-                <span aria-hidden className="tabular-nums">
-                  {floors}/{nextFloorGoal(floors)}
-                </span>
-              </div>
-            ) : null}
             {daily && dailyTarget && dailyTarget.targetM > 0 ? (
               <div
                 data-wt2-daily-target
@@ -226,6 +214,8 @@ export const V2TopBar = memo(function V2TopBar({
             ) : null}
             <ComboMeter combo={run.combo} reducedMotion={reducedMotion} />
           </div>
+          {/* Its own line: the contained row above is only as wide as the height chip and crushed a third chip to a sliver. */}
+          {!daily ? <NextSkyMeter t={t} floors={floors} /> : null}
         </div>
 
         {/* ONE coin number: the bank plus what this run has banked into it.

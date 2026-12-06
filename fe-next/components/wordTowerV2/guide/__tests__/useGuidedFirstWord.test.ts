@@ -22,6 +22,11 @@ describe('findGuidePath', () => {
     expect(DICT.has(word)).toBe(true);
   });
 
+  it('prefers an everyday word over the first one the letters happen to allow', () => {
+    const path = findGuidePath(WHEEL, DICT, ['zebra', 'pot']);
+    expect(path!.map((i) => WHEEL[i]).join('')).toBe('pot');
+  });
+
   it('given no word can be made, then it returns null', () => {
     expect(findGuidePath(['x', 'q', 'z', 'j'], DICT)).toBeNull();
   });

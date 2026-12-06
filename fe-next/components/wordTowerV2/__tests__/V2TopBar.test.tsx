@@ -157,15 +157,16 @@ describe('V2TopBar', () => {
     expect(document.querySelector('[data-wt2-daily-target]')).toBeTruthy();
   });
 
-  it('given a free run, when rendered, then a goal chip names the next floor to reach', () => {
-    const { container } = render(bar());
-    const goal = container.querySelector('[data-wt2-goal]');
-    expect(goal?.getAttribute('aria-label')).toBe('wordTowerV2.hud.goalA11y:3,5');
-    expect(goal?.textContent).toContain('3/5');
+  it('keeps the daily to its own target: no second goal', () => {
+    const { container } = render(bar({ daily: true }));
+    expect(container.querySelector('[data-wt2-next-sky]')).toBeNull();
   });
 
-  it('given the daily, when rendered, then no free-run goal chip (the daily has its own target)', () => {
-    const { container } = render(bar({ daily: true }));
-    expect(container.querySelector('[data-wt2-goal]')).toBeNull();
+  it('shows the next sky and the floors left to it on the free tower', () => {
+    const { container } = render(bar());
+    const sky = container.querySelector('[data-wt2-next-sky]');
+    expect(sky?.textContent).toContain('wordTowerV2.biome.clouds');
+    expect(sky?.textContent).toContain('3');
+    expect(sky?.querySelector('[data-wt2-teaser]')?.getAttribute('src')).toBe('/images/tower-landmarks/clouds.webp');
   });
 });

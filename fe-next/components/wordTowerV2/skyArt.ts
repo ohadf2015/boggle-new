@@ -3,6 +3,7 @@ import { type CritterKind, FOOD_KINDS, type PropKind, type Sky, type SkyFx, lerp
 import type { SkyProp } from '@/lib/wordTowerV2/scenery';
 import { buildCritter, isCritter } from './skyCritters';
 import { WeatherView } from './skyWeather';
+import { LandmarkLayer } from './landmarkArt';
 
 /**
  * The v2 sky, drawn by Pixi on the tower's own camera.
@@ -209,7 +210,7 @@ export const FX_DRAW: Record<SkyFx, (g: Graphics, w: number, h: number) => void>
 };
 
 /** How loud each effect is allowed to be at full blend. */
-const FX_ALPHA: Record<SkyFx, number> = { rays: 0.1, haze: 0.2, streaks: 0.14, curtain: 0.26, deep: 0.16 };
+const FX_ALPHA: Record<SkyFx, number> = { rays: 0.05, haze: 0.2, streaks: 0.14, curtain: 0.26, deep: 0.16 };
 
 /** One painted effect. Repainted only when the KIND or the viewport changes. */
 class FxView {
@@ -289,6 +290,8 @@ export interface SkyFrame {
   /** Physics px per floor. */
   floorPx: number;
   reducedMotion: boolean;
+  /** Floors the camera is at: decides which landmarks are revealed. */
+  floors: number;
 }
 
 export class SkyLayer {
@@ -302,12 +305,13 @@ export class SkyLayer {
   private readonly weatherFrom = new WeatherView();
   private readonly weatherTo = new WeatherView();
   private readonly propLayer = new Container();
+  private readonly landmarks = new LandmarkLayer();
   private readonly views: PropView[];
   private bandKey = '';
   private starKey = '';
 
   constructor(props: SkyProp[]) {
-    this.container.addChild(this.bands, this.stars, this.fxFrom.g, this.fxTo.g, this.weatherFrom.container, this.weatherTo.container, this.propLayer);
+    this.container.addChild(this.bands, this.stars, this.fxFrom.g, this.fxTo.g, this.weatherFrom.container, this.weatherTo.container, this.landmarks.container, this.propLayer);
     this.views = props.map((prop) => ({ prop, g: null }));
   }
 
@@ -384,6 +388,7 @@ export class SkyLayer {
     this.weatherTo.update(sky.to.weather, w, h, f.ts, lift, sky.t, f.reducedMotion);
 
     const floorScreen = f.floorPx * f.scale;
+    this.landmarks.update(w, h, f.floors, (floor) => h - (h - f.groundY) * PROP_PARALLAX - floor * floorScreen * PROP_PARALLAX, f.ts, f.reducedMotion);
     for (const v of this.views) {
       const { prop } = v;
       const y = h - (h - f.groundY) * PROP_PARALLAX - prop.floor * floorScreen * PROP_PARALLAX;
