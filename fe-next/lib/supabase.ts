@@ -298,13 +298,22 @@ export const PROFILE_SELECTS = {
 export type ProfileSelectType = keyof typeof PROFILE_SELECTS;
 
 /**
- * Get profile with specific field selection to reduce over-fetching
- * @param userId - User ID to fetch
- * @param select - Which field set to fetch (default: 'full' for backward compatibility)
+ * A coded PostgREST answer (missing row, bad JWT) is the server's word.
+ * An empty code is a client abort: Safari stole the navigator lock inside
+ * getSession, or the fetch never left, and postgrest reports that as
+ * data:null with code ''. That is not a missing profile.
  */
-export async function getProfile(userId: string, select: ProfileSelectType = 'full'): Promise<ProfileResult> {
-  if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
-  const result = await supabase
+function isClientAbortMiss(
+  data: unknown,
+  error: { message: string; code?: string } | null
+): boolean {
+  if (data) return false;
+  if (!error) return true;
+  return !error.code;
+}
+
+async function queryProfile(userId: string, select: ProfileSelectType): Promise<ProfileResult> {
+  const result = await supabase!
     .from('profiles')
     .select(PROFILE_SELECTS[select])
     .eq('id', userId)
@@ -313,6 +322,25 @@ export async function getProfile(userId: string, select: ProfileSelectType = 'fu
     data: result.data as ProfileData | null,
     error: result.error ? { message: result.error.message, code: result.error.code } : null,
   };
+}
+
+/**
+ * Get profile with specific field selection to reduce over-fetching
+ * @param userId - User ID to fetch
+ * @param select - Which field set to fetch (default: 'full' for backward compatibility)
+ */
+export async function getProfile(userId: string, select: ProfileSelectType = 'full'): Promise<ProfileResult> {
+  if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
+  const first = await queryProfile(userId, select);
+  if (!isClientAbortMiss(first.data, first.error)) return first;
+  // The first read died before the request was sent. Wait until a session
+  // read finishes (that is the lock the abort was fighting), then read once more.
+  try {
+    await supabase.auth.getSession();
+  } catch {
+    // Lock still settling. The second query acquires it again.
+  }
+  return queryProfile(userId, select);
 }
 
 export async function updateProfile(userId: string, updates: Partial<ProfileData>): Promise<ProfileResult> {
