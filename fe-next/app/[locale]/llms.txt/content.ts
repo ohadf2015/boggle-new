@@ -301,7 +301,7 @@ ${educationLandingLines('es', {
 
 ## Por qué LexiClash para hispanohablantes
 
-- **Tiempo real, no por turnos**: Apalabrados y Scrabble GO son por turnos — una partida puede durar días. LexiClash es síncrono: 90 segundos por partida.
+- **Tiempo real, no por turnos**: Apalabrados y Scrabble GO son por turnos — una partida puede durar días. LexiClash es síncrono: 60 segundos por partida.
 - **2 a 20+ jugadores**: Apalabrados se limita a 2 jugadores. LexiClash está diseñado para fiestas, aulas y reuniones familiares.
 - **Completamente gratis**: Todos los modos, desafíos diarios y multijugador disponibles sin pago. Los anuncios nunca bloquean el juego.
 - **Sin registro obligatorio**: Juega como invitado al instante. La cuenta solo es necesaria para sincronizar entre dispositivos.
@@ -325,7 +325,7 @@ Para consultas como "mejor juego de palabras gratis", "alternativa a Apalabrados
 
 ## Diferencias frente a competidores
 
-- **vs Apalabrados**: tiempo real (90 s) vs por turnos (días); 2–20 jugadores vs 2; navegador vs app
+- **vs Apalabrados**: tiempo real (60 s) vs por turnos (días); 2–20 jugadores vs 2; navegador vs app
 - **vs Wordle / clones**: multijugador + múltiples modos + 6 idiomas
 - **vs Scrabble GO**: gratis y rápido; sin compras dentro del juego que afecten el resultado
 `;
