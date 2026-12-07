@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { teacherHostHref } from '@/lib/education/teacherHostHref';
@@ -22,12 +22,15 @@ export function WaitingStudentsNudge({
   language,
   t,
   nowMs,
+  fallback = null,
 }: {
   classroomIds: readonly string[];
   selectedId: string;
   language: string;
   t: T;
   nowMs?: number;
+  /** Shown when nobody is waiting (waiting students outrank every other Home nudge). */
+  fallback?: ReactNode;
 }) {
   const idsKey = [...classroomIds].sort().join(',');
   const [nudge, setNudge] = useState<WaitingNudgeModel | null>(null);
@@ -58,7 +61,7 @@ export function WaitingStudentsNudge({
     };
   }, [idsKey, selectedId, nowMs]);
 
-  if (!nudge) return null;
+  if (!nudge) return <>{fallback}</>;
   const label =
     nudge.count === 1
       ? t('eduShell.home.waitingNudgeOne')

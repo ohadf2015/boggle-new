@@ -33,6 +33,7 @@ import { TryAsStudentLink } from './home/TryAsStudentLink';
 import { HomeSessionRail } from './home/HomeSessionRail';
 import { HERO_SECONDARY, HERO_SECONDARY_WRAP } from './home/homeStyles';
 import { WaitingStudentsNudge } from './home/WaitingStudentsNudge';
+import { RepeatClassNudge } from './home/RepeatClassNudge';
 import { ClassroomWeekPanel } from './digest/ClassroomWeekPanel';
 import { TeacherHomeView } from './home/TeacherHomeView';
 import { useHomeWeekLoop } from './home/useHomeWeekLoop';
@@ -352,6 +353,7 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
               selectedId={effectiveId}
               language={language}
               t={t}
+              fallback={<RepeatClassNudge classrooms={classrooms} selectedId={effectiveId} language={language} t={t} />}
             />
           ) : null}
           <div data-tm>
