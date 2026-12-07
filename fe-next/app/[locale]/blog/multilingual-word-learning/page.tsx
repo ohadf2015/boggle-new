@@ -1,18 +1,10 @@
-import type { Metadata } from 'next';
-import { BlogPostingJsonLd, generateBlogMetadata } from '@/components/seo/BlogJsonLd';
-import { getBlogPostDates } from '@/lib/blog/posts';
-import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { blogPostPage } from '@/components/seo/blogPostPage';
 import MultilingualPageClient from './PageClient';
 import { contentByLocale } from './content';
 
 export const revalidate = 86400;
 
-interface PageProps {
-  params: Promise<{ locale: string }>;
-}
-
 const SLUG = 'multilingual-word-learning';
-const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
   en: 'Learn Languages Through Word Games - Free Multilingual Tips',
@@ -32,35 +24,7 @@ const metaDescriptions: Record<string, string> = {
   ru: 'Как словесные игры ускоряют изучение языков. Стратегии на основе исследований для английского, русского, иврита, шведского и японского.',
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { locale } = await params;
-  const title = metaTitles[locale] || metaTitles.en;
-  const description = metaDescriptions[locale] || metaDescriptions.en;
+const page = blogPostPage({ slug: SLUG, metaTitles, metaDescriptions, contentByLocale, PageClient: MultilingualPageClient });
 
-  return generateBlogMetadata({ slug: SLUG, locale, title, description, datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED, hasTranslation: locale in metaTitles, ruTranslated: 'ru' in metaTitles });
-}
-
-export default async function MultilingualPage({ params }: PageProps) {
-  const { locale } = await params;
-  const content = contentByLocale[locale] || contentByLocale.en;
-
-  const siteUrl = 'https://www.lexiclash.live';
-  return (
-    <>
-      <BreadcrumbJsonLd items={[
-        { name: 'Home', url: `${siteUrl}/${locale}` },
-        { name: 'Blog', url: `${siteUrl}/${locale}/blog` },
-        { name: content.title, url: `${siteUrl}/${locale}/blog/${SLUG}` },
-      ]} />
-      <BlogPostingJsonLd
-        title={content.title}
-        description={metaDescriptions[locale] || metaDescriptions.en}
-        slug={SLUG}
-        locale={locale}
-        datePublished={DATE_PUBLISHED}
-        dateModified={DATE_MODIFIED}
-      />
-      <MultilingualPageClient />
-    </>
-  );
-}
+export const generateMetadata = page.generateMetadata;
+export default page.Page;

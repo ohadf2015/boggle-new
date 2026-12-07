@@ -9,27 +9,19 @@
  */
 'use client';
 
-import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import { useMemo } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useMasterMute } from '@/hooks/useMasterMute';
-import { openMissedWordsPracticeSheet } from '@/lib/education/missedWordsPracticeSheet';
-import { openUnpluggedReteachPrintablePack } from '@/lib/education/unpluggedReteachPrintablePack';
-import { buildMissGapPracticeShareUrl } from '@/lib/education/missGapPracticeShare';
-import {
-  buildUnpluggedGradePassbackPath,
-  scoreUnpluggedReteach,
-} from '@/lib/education/unpluggedReteachGradePassback';
+import type { ClassGapSharePayload } from '@/lib/education/classGapShare';
 import { UNPLUGGED_FIRE_STREAK } from '@/lib/education/teamTilesUnpluggedGame';
-import { classGapCardKind, type ClassGapSharePayload } from '@/lib/education/classGapShare';
-import { shareWithFallback } from '@/utils/shareWithFallback';
 import { UnpluggedFinishCard } from './unplugged/UnpluggedFinishCard';
 import { UnpluggedHud } from './unplugged/UnpluggedHud';
-import { UnpluggedToolsBar } from './unplugged/UnpluggedToolsBar';
+import { UnpluggedEmptyScreen } from './unplugged/UnpluggedEmptyScreen';
+import { UnpluggedMissGapTools } from './unplugged/UnpluggedMissGapTools';
+import { useGradePassbackHref } from './unplugged/useGradePassbackHref';
 import type { UnpluggedMood } from './unplugged/UnpluggedMascot';
 import { TeamTilesStage } from './teamTiles/TeamTilesStage';
 import { useTeamTilesRun } from './teamTiles/useTeamTilesRun';
-import { ClassicUnpluggedExitLink } from './ClassicUnpluggedExitLink';
 
 export interface TeamTilesUnpluggedLiveProps {
   payload: ClassGapSharePayload;
@@ -42,7 +34,6 @@ export function TeamTilesUnpluggedLive({
 }: TeamTilesUnpluggedLiveProps) {
   const { t, language } = useLanguage();
   const words = payload.missedWords;
-  const [missGapShareState, setMissGapShareState] = useState<'idle' | 'copied' | 'shared'>('idle');
   const run = useTeamTilesRun(words);
   const mute = useMasterMute();
 
@@ -50,15 +41,7 @@ export function TeamTilesUnpluggedLive({
   const lesson = payload.lesson || t('education.results.title');
   const finished = run.state.phase === 'finished' && words.length > 0;
 
-  const gradePassbackHref = useMemo(() => {
-    if (!finished || words.length === 0) return null;
-    const score = scoreUnpluggedReteach({
-      cleared: run.state.cleared,
-      total: words.length,
-      completed: true,
-    });
-    return buildUnpluggedGradePassbackPath({ input: payload, score });
-  }, [finished, words.length, run.state.cleared, payload]);
+  const gradePassbackHref = useGradePassbackHref(payload, finished, run.state.cleared);
 
   const mood: UnpluggedMood = finished
     ? 'celebration'
@@ -75,86 +58,14 @@ export function TeamTilesUnpluggedLive({
     [t, words.length, run.state.judged],
   );
 
-  const printLabels = () => ({
-    title: t('education.results.printPracticeSheetTitle', { lesson: payload.lesson }),
-    subtitle: t('education.results.printPracticeSheetSubtitle'),
-    writeLabel: t('education.results.printPracticeSheetWriteLabel'),
-    sentenceLabel: t('education.results.printPracticeSheetSentenceLabel'),
-    nameLine: t('education.results.printPracticeSheetNameLine'),
-    dateLine: t('education.results.printPracticeSheetDateLine'),
-    footer: t('education.results.printPracticeSheetFooter'),
-  });
-
-  const handlePrint = () => {
-    if (words.length === 0) return;
-    openMissedWordsPracticeSheet({
-      lesson: payload.lesson,
-      teacher: payload.teacher,
-      missedWords: words,
-      locale: payload.locale || language,
-      labels: printLabels(),
-    });
-  };
-
-  const handlePrintPack = () => {
-    if (words.length === 0) return;
-    openUnpluggedReteachPrintablePack({
-      lesson: payload.lesson,
-      teacher: payload.teacher,
-      missedWords: words,
-      found: payload.found,
-      total: payload.total,
-      locale: payload.locale || language,
-      labels: {
-        ...printLabels(),
-        footer: t('education.results.unpluggedReteachPackFooter'),
-        packTitle: t('education.results.unpluggedReteachPackTitle', { lesson }),
-        packSubtitle: t('education.results.unpluggedReteachPackSubtitle'),
-        packFoil: t('education.results.unpluggedReteachPackFoil'),
-        qrHint: t('education.results.unpluggedReteachPackQrHint'),
-        packHowTo: t('education.results.unpluggedReteachPackHowTo'),
-        practiceHeading: t('education.results.unpluggedReteachPackPracticeHeading'),
-      },
-    });
-  };
-
-  const handleShareMissGapPractice = async () => {
-    if (words.length === 0) return;
-    const url = buildMissGapPracticeShareUrl(payload);
-    const text = t('education.results.shareMissGapPracticeText', {
-      lesson,
-      missed: words.join(', '),
-    });
-    const result = await shareWithFallback({
-      title: t('education.results.shareMissGapPracticeTitle'),
-      text,
-      url,
-      clipboardText: `${text}\n${url}`,
-    });
-    if (result === 'copied' || result === 'shared') setMissGapShareState(result);
-  };
-
   if (words.length === 0) {
     return (
-      <div
-        data-testid="team-tiles-unplugged-live"
-        className="fixed inset-0 z-40 overflow-hidden bg-neo-navy edu-sky:bg-edu-page flex items-center justify-center px-4"
-      >
-        <ClassicUnpluggedExitLink
-          href={homeHref}
-          label={t('education.results.teamTilesExit')}
-          className="absolute top-3 start-3"
-        />
-        <div className="w-full max-w-xl p-6 rounded-neo border-neo border-neo-cream edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface shadow-hard text-center">
-          <p className="text-neo-white edu-sky:text-edu-ink font-neo-body mb-4">{t(classGapCardKind(payload) === 'sweep' ? 'education.results.allFound' : 'eg2Fix.gap.empty')}</p>
-          <Link
-            href={homeHref}
-            className="inline-flex items-center justify-center px-4 py-3 font-bold bg-neo-lime text-neo-black border-neo border-neo-black rounded-neo shadow-hard focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-black"
-          >
-            {t('education.results.shareGapCta')}
-          </Link>
-        </div>
-      </div>
+      <UnpluggedEmptyScreen
+        payload={payload}
+        homeHref={homeHref}
+        testId="team-tiles-unplugged-live"
+        exitLabel={t('education.results.teamTilesExit')}
+      />
     );
   }
 
@@ -239,16 +150,7 @@ export function TeamTilesUnpluggedLive({
           />
         )}
 
-        <UnpluggedToolsBar
-          printSheetLabel={t('education.results.printPracticeSheet')}
-          printPackLabel={t('education.results.printUnpluggedReteachPack')}
-          shareLabel={t('education.results.shareMissGapPractice')}
-          shareCopiedLabel={t('education.results.shareMissGapPracticeCopied')}
-          shared={missGapShareState !== 'idle'}
-          onPrintSheet={handlePrint}
-          onPrintPack={handlePrintPack}
-          onShare={handleShareMissGapPractice}
-        />
+        <UnpluggedMissGapTools payload={payload} />
       </main>
     </div>
   );
