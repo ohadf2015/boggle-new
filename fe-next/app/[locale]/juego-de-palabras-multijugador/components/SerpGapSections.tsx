@@ -27,7 +27,7 @@ export function SerpGapSections({ locale }: { locale: string }) {
           <Prose>
             <p>
               No hay atril de 7 fichas ni turnos. En LexiClash todos ven la misma cuadrícula y buscan a la vez. Eso
-              es <strong>scrabble online español multijugador</strong> sin la espera: 2 a 50 jugadores, rondas de 90
+              es <strong>scrabble online español multijugador</strong> sin la espera: 2 a 50 jugadores, rondas de 60
               segundos, navegador.
             </p>
             <ol>
