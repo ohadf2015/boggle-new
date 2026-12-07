@@ -1,18 +1,10 @@
-import type { Metadata } from 'next';
-import { BlogPostingJsonLd, generateBlogMetadata } from '@/components/seo/BlogJsonLd';
-import { getBlogPostDates } from '@/lib/blog/posts';
-import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { blogPostPage } from '@/components/seo/blogPostPage';
 import WhyAddictivePageClient from './PageClient';
 import { contentByLocale } from './content';
 
 export const revalidate = 86400;
 
-interface PageProps {
-  params: Promise<{ locale: string }>;
-}
-
 const SLUG = 'why-word-games-are-addictive';
-const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
   en: 'Why Word Games Are So Addictive: Dopamine, Flow and More',
@@ -32,35 +24,7 @@ const metaDescriptions: Record<string, string> = {
   ru: 'Откройте для себя науку за словесными играми — дофамин, состояние потока, эффект Зейгарник и нейробиологию того, почему твой мозг хочет «еще один раунд».',
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { locale } = await params;
-  const title = metaTitles[locale] || metaTitles.en;
-  const description = metaDescriptions[locale] || metaDescriptions.en;
+const page = blogPostPage({ slug: SLUG, metaTitles, metaDescriptions, contentByLocale, PageClient: WhyAddictivePageClient });
 
-  return generateBlogMetadata({ slug: SLUG, locale, title, description, datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED, hasTranslation: locale in metaTitles, ruTranslated: 'ru' in metaTitles });
-}
-
-export default async function WhyAddictivePage({ params }: PageProps) {
-  const { locale } = await params;
-  const content = contentByLocale[locale] || contentByLocale.en;
-
-  const siteUrl = 'https://www.lexiclash.live';
-  return (
-    <>
-      <BreadcrumbJsonLd items={[
-        { name: 'Home', url: `${siteUrl}/${locale}` },
-        { name: 'Blog', url: `${siteUrl}/${locale}/blog` },
-        { name: content.title, url: `${siteUrl}/${locale}/blog/${SLUG}` },
-      ]} />
-      <BlogPostingJsonLd
-        title={content.title}
-        description={metaDescriptions[locale] || metaDescriptions.en}
-        slug={SLUG}
-        locale={locale}
-        datePublished={DATE_PUBLISHED}
-        dateModified={DATE_MODIFIED}
-      />
-      <WhyAddictivePageClient />
-    </>
-  );
-}
+export const generateMetadata = page.generateMetadata;
+export default page.Page;

@@ -10,8 +10,7 @@
  */
 
 import type { Language } from '@/types';
-import logger from '@/utils/logger';
-import { stripEmoji } from '@/lib/share/stripEmoji';
+import { downloadShareImage, type ShareImageResult } from './shareImageGenerator';
 
 // ==========================================
 // Types
@@ -39,13 +38,6 @@ export interface DailyShareImageOptions {
   displayName?: string;
   avatarEmoji?: string;
   avatarImage?: string | null;
-}
-
-export interface ShareImageResult {
-  blob: Blob;
-  dataUrl: string;
-  width: number;
-  height: number;
 }
 
 // ==========================================
@@ -562,60 +554,6 @@ export function downloadDailyShareImage(
   gameType: 'puzzle' | 'wordHunt',
   puzzleNumber: number
 ): void {
-  const filename = gameType === 'wordHunt'
-    ? `lexiclash-wordhunt-${puzzleNumber}.png`
-    : `lexiclash-daily-${puzzleNumber}.png`;
-
-  const link = document.createElement('a');
-  link.href = imageResult.dataUrl;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
-
-/**
- * Share the generated image using Web Share API
- */
-export async function shareDailyImage(
-  imageResult: ShareImageResult,
-  shareText: string,
-  gameType: 'puzzle' | 'wordHunt',
-  puzzleNumber: number
-): Promise<boolean> {
-  const filename = gameType === 'wordHunt'
-    ? `lexiclash-wordhunt-${puzzleNumber}.png`
-    : `lexiclash-daily-${puzzleNumber}.png`;
-
-  // Check if Web Share API with files is supported
-  if (typeof navigator !== 'undefined' && 'share' in navigator && navigator.canShare) {
-    try {
-      const file = new File([imageResult.blob], filename, { type: 'image/png' });
-
-      // Check if we can share files
-      if (navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          text: stripEmoji(shareText),
-        });
-        return true;
-      }
-    } catch (error) {
-      logger.log('Image share failed, trying text only:', error);
-    }
-  }
-
-  // Fallback: Try text-only share
-  if (typeof navigator !== 'undefined' && 'share' in navigator) {
-    try {
-      await navigator.share({
-        text: stripEmoji(shareText),
-      });
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  return false;
+  const mode = gameType === 'wordHunt' ? 'wordhunt' : 'daily';
+  downloadShareImage(imageResult, `lexiclash-${mode}-${puzzleNumber}.png`);
 }

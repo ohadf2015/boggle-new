@@ -1,14 +1,8 @@
 /**
- * Generic, language-parametrised Wiktionary verifier.
+ * Wiktionary verifier for every language read from en.wiktionary.org: each entry sits
+ * under its own `body.<lang>` section and POS labels are English. en and es wrap this.
  *
- * Mirrors wiktionaryEnVerifier / wiktionaryEsVerifier but takes a language code,
- * so new languages (Swedish today) need no copy-paste. en.wiktionary.org documents
- * every language under its own section (`body.<lang>`), and POS labels are English
- * regardless of the entry language, so one ACCEPTED/REJECTED map covers all.
- *
- * NOTE: This does NOT work for Japanese — Wiktionary structures Japanese under
- * kanji headwords, so hiragana lookups return no `body.ja`. Japanese uses the
- * Jisho/JMdict verifier instead (jishoVerifier.ts).
+ * Does NOT work for Japanese (headwords are kanji, so kana lookups miss): see jishoVerifier.ts.
  */
 
 import ky, { HTTPError } from 'ky';
@@ -17,7 +11,7 @@ import logger from '../utils/logger';
 import { requireAdminClient } from '@/utils/supabase/admin';
 import { withRealSenses, type WiktionaryEntry } from './wiktionaryPointerDefinitions';
 
-const USER_AGENT = 'LexiClash/1.0 (https://www.lexiclash.live; contact@lexiclash.live)';
+export const USER_AGENT = 'LexiClash/1.0 (https://www.lexiclash.live; contact@lexiclash.live)';
 const RATE_LIMIT_MS = 200;
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 1000;
@@ -41,7 +35,7 @@ export interface WiktionaryVerificationResult {
   partOfSpeechRaw?: string;
 }
 
-type WiktionaryResponse = Record<string, WiktionaryEntry[]>;
+export type WiktionaryResponse = Record<string, WiktionaryEntry[]>;
 
 const ACCEPTED_POS: Record<string, WiktionaryWordType> = {
   'Noun': 'noun', 'Verb': 'verb', 'Adjective': 'adjective', 'Adverb': 'adverb',
@@ -89,18 +83,22 @@ export function parseWiktionaryResponse(
   return { verified: false, status: 'needs_review', url, wordType: 'unknown', partOfSpeechRaw: entries[0]?.partOfSpeech };
 }
 
-async function enforceRateLimit(): Promise<void> {
+export async function enforceWiktionaryRateLimit(): Promise<void> {
   const now = Date.now();
   const elapsed = now - lastRequestTime;
   if (elapsed < RATE_LIMIT_MS) await new Promise(r => setTimeout(r, RATE_LIMIT_MS - elapsed));
   lastRequestTime = Date.now();
 }
 
+export function fetchDefinition(word: string): Promise<WiktionaryResponse> {
+  return fetchWithRetry(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`);
+}
+
 async function fetchWithRetry(url: string, retries = MAX_RETRIES): Promise<WiktionaryResponse> {
   let lastError: Error | null = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      await enforceRateLimit();
+      await enforceWiktionaryRateLimit();
       return await ky.get(url, {
         headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json' },
         timeout: 10000, retry: 0,
@@ -114,41 +112,55 @@ async function fetchWithRetry(url: string, retries = MAX_RETRIES): Promise<Wikti
   throw lastError || new Error('Failed after retries');
 }
 
-export async function verifyWordOnWiktionary(word: string, lang: string): Promise<WiktionaryVerificationResult> {
+const withRedisTimeout = <T>(op: Promise<T>): Promise<T> =>
+  Promise.race([
+    op,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('Redis timeout')), REDIS_TIMEOUT_MS)),
+  ]);
+
+/** `recover` gets a second look at a word the bare title could not find. */
+export async function verifyWordOnWiktionary(
+  word: string,
+  lang: string,
+  recover?: (word: string) => Promise<WiktionaryVerificationResult | null>
+): Promise<WiktionaryVerificationResult> {
   const cacheKey = `wiktionary-${lang}:${word}`;
   const redis = getRedisClient();
 
   if (redis) {
     try {
-      const cached = await Promise.race([
-        redis.get(cacheKey),
-        new Promise<null>((_, reject) => setTimeout(() => reject(new Error('Redis timeout')), REDIS_TIMEOUT_MS)),
-      ]);
+      const cached = await withRedisTimeout(redis.get(cacheKey));
       if (cached) return JSON.parse(cached);
-    } catch {
-      // fall through to network
+    } catch (error) {
+      logger.warn('WiktionaryVerify', 'Redis cache check failed', {
+        error: error instanceof Error ? error.message : 'Unknown',
+      });
     }
   }
 
+  let result: WiktionaryVerificationResult;
   try {
-    const url = `https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`;
     logger.info('WiktionaryVerify', `Verifying ${lang} word: ${word}`);
-    const body = await fetchWithRetry(url);
-    const result = parseWiktionaryResponse(body, lang, word);
-    if (redis) {
-      try { await redis.setex(cacheKey, CACHE_TTL, JSON.stringify(result)); } catch { /* */ }
-    }
-    return result;
+    result = parseWiktionaryResponse(await fetchDefinition(word), lang, word);
   } catch (error) {
-    if (error instanceof HTTPError && error.response.status === 404) {
-      const result: WiktionaryVerificationResult = { verified: false, status: 'not_found' };
-      if (redis) { try { await redis.setex(cacheKey, CACHE_TTL, JSON.stringify(result)); } catch { /* */ } }
-      return result;
+    if (!(error instanceof HTTPError && error.response.status === 404)) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      logger.error('WiktionaryVerify', `Error verifying "${word}" [${lang}]`, { error: errorMessage });
+      return { verified: false, status: 'error', error: errorMessage };
     }
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    logger.error('WiktionaryVerify', `Error verifying "${word}" [${lang}]`, { error: errorMessage });
-    return { verified: false, status: 'error', error: errorMessage };
+    result = { verified: false, status: 'not_found' };
   }
+
+  if (result.status === 'not_found' && recover) result = (await recover(word)) ?? result;
+
+  if (redis) {
+    try {
+      await withRedisTimeout(redis.setex(cacheKey, CACHE_TTL, JSON.stringify(result)));
+    } catch {
+      // a failed cache write never fails the verification
+    }
+  }
+  return result;
 }
 
 export interface ProcessQueueOptions { batchSize?: number; minSubmissions?: number; maxAttempts?: number }
@@ -156,7 +168,8 @@ export interface ProcessQueueResult { processed: number; verified: number; notFo
 
 export async function processWiktionaryVerificationQueue(
   lang: string,
-  options: ProcessQueueOptions = {}
+  options: ProcessQueueOptions = {},
+  verify: (word: string) => Promise<WiktionaryVerificationResult> = (word) => verifyWordOnWiktionary(word, lang)
 ): Promise<ProcessQueueResult> {
   const { batchSize = 50, minSubmissions = 2, maxAttempts = 3 } = options;
   const result: ProcessQueueResult = { processed: 0, verified: 0, notFound: 0, rejectedType: 0, errors: 0 };
@@ -176,18 +189,23 @@ export async function processWiktionaryVerificationQueue(
 
   for (const row of queue as Array<{ id: string; word: string }>) {
     try {
-      const v = await verifyWordOnWiktionary(row.word, lang);
+      const v = await verify(row.word);
       const { error: updateError } = await supabase.rpc('update_verification_result', {
         p_word_id: row.id, p_status: v.status, p_source: `wiktionary_${lang}`,
         p_url: v.url || null, p_word_type: v.wordType || null, p_error: v.error || null,
       });
-      if (updateError) { result.errors++; continue; }
+      if (updateError) {
+        logger.error('WiktionaryVerify', `Update failed for "${row.word}"`, { error: updateError.message });
+        result.errors++;
+        continue;
+      }
       result.processed++;
       if (v.verified) result.verified++;
       else if (v.status === 'rejected_type') result.rejectedType++;
       else if (v.status === 'not_found') result.notFound++;
       else if (v.status === 'error') result.errors++;
-    } catch {
+    } catch (error) {
+      logger.error('WiktionaryVerify', `Error processing "${row.word}"`, { error });
       result.errors++;
     }
   }
