@@ -19,7 +19,7 @@
  *
  * Usage:
  *   node fe-next/scripts/ci/check-seo-freeze.mjs [BASE] [HEAD]
- *   (defaults: HEAD^1 HEAD, i.e. a pull_request merge commit's base and result)
+ *   (defaults: a merge commit's first parent, else the branch's merge-base with origin/master; HEAD)
  */
 import { execFileSync } from 'node:child_process';
 import {
@@ -30,8 +30,18 @@ import {
   snippetChanges,
 } from './seo-freeze/violations.mjs';
 
-const [base = 'HEAD^1', head = 'HEAD'] = process.argv.slice(2);
+process.chdir(execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim());
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const headIsMerge = () => {
+  try {
+    git('rev-parse', '--verify', '-q', 'HEAD^2');
+    return true;
+  } catch {
+    return false;
+  }
+};
+const [base = headIsMerge() ? 'HEAD^1' : git('merge-base', 'origin/master', 'HEAD').trim(), head = 'HEAD'] =
+  process.argv.slice(2);
 const contentsAt = (baseRev, headRev) => (side, file) => {
   try {
     return execFileSync('git', ['show', `${side === 'base' ? baseRev : headRev}:${file}`], {
