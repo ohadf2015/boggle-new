@@ -83,6 +83,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          # public/ stays: a changed public/vendor/*.js is linted too.
+          sparse-checkout: &with-public |
+            /*
+            !/daily-content/
+            !/docs/
+            !/wk/
+            !/stickers/
+            !/fe-next/raw/
       - uses: ./.github/actions/setup-fe
       - name: Lint
         working-directory: fe-next
@@ -100,59 +110,129 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: &code-only |
+            /*
+            !/daily-content/
+            !/docs/
+            !/wk/
+            !/stickers/
+            !/fe-next/public/
+            !/fe-next/raw/
       - uses: ./.github/actions/setup-fe
-      - run: npx tsx scripts/build-i18n-assets.ts --skip-brotli && npx tsc --noEmit
+        with:
+          i18n: 'true'
+      # TypeScript 7 (native): same errors as tsc 5 on this tree, ~10x faster. build:schemas stays on tsc 5.
+      - run: npm run typecheck
         working-directory: fe-next
-        env:
-          NODE_OPTIONS: --max-old-space-size=8192
+      # The deploy build still runs tsc 5; master pushes check it so a tsgo/tsc divergence shows here first.
+      - if: github.event_name == 'push'
+        run: NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit
+        working-directory: fe-next
 
-  # Frontend tests, sharded. On a PR, --changed picks the tests whose import graph touches the diff;
-  # a shared file (translations, a context) selects a large slice, so the slice is split across shards.
-  # workflow_dispatch and master pushes run the full suite over the same shards.
+  # Picks the tests a PR can affect once, for every shard (vitest --changed spent ~100 s per shard on it).
+  # Master pushes and manual runs select the full suite.
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.pick.outputs.shards }}
+      shard_total: ${{ steps.pick.outputs.shard_total }}
+      frontend: ${{ steps.pick.outputs.frontend }}
+      backend: ${{ steps.pick.outputs.backend }}
+    steps:
+      # Only a PR selects; a master push or manual run takes the full suite and needs neither step.
+      - if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *code-only
+      - if: github.event_name == 'pull_request'
+        uses: ./.github/actions/setup-fe
+      - id: pick
+        run: |
+          shopt -s inherit_errexit
+          set -o pipefail
+          # all = run the whole suite; otherwise a gzip+base64 file list ("" = nothing to run).
+          pick() {
+            if [ "${{ github.event_name }}" != "pull_request" ]; then echo all; return; fi
+            ( cd fe-next && node scripts/ci/select-tests.mjs HEAD^1 "$1" ) > "/tmp/select-$1.json"
+            node -e "const r=require('/tmp/select-$1.json'); console.error('$1: ' + (r.all ? 'all (' + r.reason + ')' : r.reason)); process.stdout.write(r.all ? 'all' : r.files.map((f) => f + '\n').join(''))" > "/tmp/select-$1.txt"
+            if [ "$(cat "/tmp/select-$1.txt")" = all ]; then echo all
+            elif [ -s "/tmp/select-$1.txt" ]; then gzip -9c "/tmp/select-$1.txt" | base64 -w0
+            fi
+          }
+          FE=$(pick frontend)
+          BE=$(pick backend)
+          if [ "$FE" = all ]; then TOTAL=6
+          elif [ -z "$FE" ]; then TOTAL=0
+          else
+            N=$(wc -l < /tmp/select-frontend.txt)
+            TOTAL=$(( (N + 49) / 50 )); TOTAL=$(( TOTAL > 6 ? 6 : TOTAL ))
+          fi
+          echo "frontend shards: $TOTAL"
+          {
+            echo "frontend=$FE"
+            echo "backend=$BE"
+            echo "shard_total=$TOTAL"
+            echo "shards=$(node -e "console.log(JSON.stringify(Array.from({length: $TOTAL}, (_, i) => i + 1)))")"
+          } >> "$GITHUB_OUTPUT"
+
+  # Frontend tests. On a PR each shard runs its round-robin slice of the selected files; on master, --shard over all.
   test:
+    needs: select
+    if: needs.select.outputs.shard_total != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: ${{ fromJSON(needs.select.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *with-public
       - uses: ./.github/actions/setup-fe
         with:
-          prebuild: 'true'
-      - name: Frontend tests (shard ${{ matrix.shard }}/6)
+          i18n: 'true'
+          schemas: 'true'
+      - name: Frontend tests (shard ${{ matrix.shard }}/${{ needs.select.outputs.shard_total }})
         working-directory: fe-next
         env:
           CI: true
-        # Gate on each JSON report, not vitest's exit code: a worker fork can crash at
+          SELECTED: ${{ needs.select.outputs.frontend }}
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ needs.select.outputs.shard_total }}
+        # Gate on the JSON report, not vitest's exit code: a worker fork can crash at
         # teardown after every test passed (see assert-vitest-passed.mjs).
         run: |
-          run_vitest() {
-            NAME="$1"; shift
-            OUT="$PWD/vitest-$NAME.json"
-            set +e
-            npx vitest run "$@" --passWithNoTests --reporter=default --reporter=json --outputFile.json="$OUT"
-            RC=$?
-            set -e
-            # A clean exit that selected no tests (a shard that touches nothing relevant) is fine;
-            # any other zero-test report still fails the assert below.
-            if [ "$RC" = 0 ] && node -e "process.exit(require('$OUT').numTotalTests === 0 ? 0 : 1)"; then
-              echo "$NAME: no tests selected"
-              return 0
-            fi
-            node scripts/ci/assert-vitest-passed.mjs "$OUT" "$RC"
-          }
-          SHARD="--shard=${{ matrix.shard }}/6"
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            run_vitest frontend --config vitest.config.ts --changed HEAD^1 "$SHARD"
+          OUT="$PWD/vitest-frontend.json"
+          if [ "$SELECTED" = all ]; then
+            ARGS=(--shard="$SHARD/$TOTAL")
           else
-            run_vitest frontend --config vitest.config.ts "$SHARD"
+            set -o pipefail
+            printf '%s' "$SELECTED" | base64 -d | gunzip | awk -v s="$SHARD" -v t="$TOTAL" '(NR - 1) % t == s - 1' > /tmp/slice.txt
+            mapfile -t ARGS < /tmp/slice.txt
+            echo "${#ARGS[@]} test files in this slice"
+            [ "${#ARGS[@]}" -gt 0 ] || { echo "::error::empty slice from a non-empty selection"; exit 1; }
+          fi
+          set +e
+          npx vitest run --config vitest.config.ts "${ARGS[@]}" --reporter=default --reporter=json --outputFile.json="$OUT"
+          RC=$?
+          set -e
+          node scripts/ci/assert-vitest-passed.mjs "$OUT" "$RC"
+          # A selected file that never reached the report (a dropped arg, a filter that matched nothing) is a failure.
+          if [ "$SELECTED" != all ]; then
+            node -e "const p=require('path'),r=require('$OUT'),ran=new Set(r.testResults.map((t)=>p.relative(process.cwd(),t.name))),miss=require('fs').readFileSync('/tmp/slice.txt','utf8').split('\n').filter((f)=>f&&!ran.has(f));if(miss.length){console.error('::error::selected test files did not run: '+miss.join(' '));process.exit(1)}"
           fi
 
-  # Guard tests read source files instead of importing them, so --changed cannot see them: they always run on a PR.
+  # Guard tests read source files instead of importing them, so no import graph can see them: they always run on a PR.
   guards:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -160,10 +240,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *with-public
       - uses: ./.github/actions/setup-fe
         with:
-          prebuild: 'true'
+          i18n: 'true'
+          schemas: 'true'
       - name: Guard tests
         working-directory: fe-next
         env:
@@ -179,33 +262,43 @@ jobs:
           node scripts/ci/assert-vitest-passed.mjs "$OUT" "$RC"
 
   backend:
+    needs: select
+    if: needs.select.outputs.backend != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: *code-only
       - uses: ./.github/actions/setup-fe
         with:
-          prebuild: 'true'
+          i18n: 'true'
+          schemas: 'true'
       - name: Backend tests
         working-directory: fe-next
         env:
           CI: true
+          SELECTED: ${{ needs.select.outputs.backend }}
         run: |
-          set +e
           OUT="$PWD/vitest-backend.json"
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            npx vitest run --config backend/vitest.config.ts --changed HEAD^1 --passWithNoTests --reporter=default --reporter=json --outputFile.json="$OUT"
-          else
-            npx vitest run --config backend/vitest.config.ts --reporter=default --reporter=json --outputFile.json="$OUT"
+          ARGS=()
+          if [ "$SELECTED" != all ]; then
+            set -o pipefail
+            printf '%s' "$SELECTED" | base64 -d | gunzip > /tmp/slice.txt
+            mapfile -t ARGS < /tmp/slice.txt
+            [ "${#ARGS[@]}" -gt 0 ] || { echo "::error::empty backend list from a non-empty selection"; exit 1; }
           fi
+          set +e
+          npx vitest run --config backend/vitest.config.ts "${ARGS[@]}" --reporter=default --reporter=json --outputFile.json="$OUT"
           RC=$?
           set -e
-          if [ "$RC" = 0 ] && node -e "process.exit(require('$OUT').numTotalTests === 0 ? 0 : 1)"; then
-            echo "backend: no tests selected"; exit 0
-          fi
           node scripts/ci/assert-vitest-passed.mjs "$OUT" "$RC"
+          # A selected file that never reached the report (a dropped arg, a filter that matched nothing) is a failure.
+          if [ "$SELECTED" != all ]; then
+            node -e "const p=require('path'),r=require('$OUT'),ran=new Set(r.testResults.map((t)=>p.relative(process.cwd(),t.name))),miss=require('fs').readFileSync('/tmp/slice.txt','utf8').split('\n').filter((f)=>f&&!ran.has(f));if(miss.length){console.error('::error::selected test files did not run: '+miss.join(' '));process.exit(1)}"
+          fi
 
   # REQUIRED branch-protection gate; keep the name. Waits for quick and types.
   ci-success:
@@ -218,14 +311,21 @@ jobs:
           [[ "${{ needs.types.result }}" == "success" ]] || { echo "❌ type check failed"; exit 1; }
 
   # NOT required. Fails the run if any heavy job failed, so the PR shows red and master opens an issue.
+  # test and backend may be skipped only when select succeeded and picked nothing for them.
   ci-full:
     runs-on: ubuntu-latest
-    needs: [quick, lint, types, test, guards, backend]
+    needs: [quick, lint, types, select, test, guards, backend]
     if: always()
     steps:
-      - run: |
-          for r in "${{ needs.quick.result }}" "${{ needs.lint.result }}" "${{ needs.types.result }}" "${{ needs.test.result }}" "${{ needs.backend.result }}"; do
+      - env:
+          BACKEND_SELECTED: ${{ needs.select.outputs.backend }}
+        run: |
+          for r in "${{ needs.quick.result }}" "${{ needs.lint.result }}" "${{ needs.types.result }}" "${{ needs.select.result }}"; do
             [[ "$r" == "success" ]] || { echo "❌ a full-suite job did not succeed"; exit 1; }
           done
+          T="${{ needs.test.result }}"
+          [[ "$T" == "success" || ( "$T" == "skipped" && "${{ needs.select.outputs.shard_total }}" == "0" ) ]] || { echo "❌ frontend tests: $T"; exit 1; }
+          B="${{ needs.backend.result }}"
+          [[ "$B" == "success" || ( "$B" == "skipped" && -z "$BACKEND_SELECTED" ) ]] || { echo "❌ backend tests: $B"; exit 1; }
           G="${{ needs.guards.result }}"
           [[ "$G" == "success" || "$G" == "skipped" ]] || { echo "❌ guards failed"; exit 1; }
