@@ -24,7 +24,8 @@ import { getQuickPlayWordProgress } from '@/lib/quickPlay/wordCollection';
 import { updateGuestStatsAfterGame } from '@/utils/guestManager';
 import { useQuickResultsCalmBridge } from '@/lib/quickPlay/resultsCalm';
 import { shareQuickResult } from './challengeShare';
-import { RESULTS_LOOP_EVENTS, seededRoundRequest, type SeededChallengeLink } from '@/lib/quickPlay/seededChallengeLink';
+import { seededRoundRequest, type SeededChallengeLink } from '@/lib/quickPlay/seededChallengeLink';
+import { sendChallengeOpened } from '@/lib/analytics/challengeOpenBeacon';
 import { quickRank } from './quickRank';
 import { BackButton } from '@/components/ui/BackButton';
 import { Button } from '@/components/ui/button';
@@ -227,12 +228,13 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
           challengerId: typeof d.challenger_id === 'string' ? d.challenger_id : null,
         });
         if (!seeded) {
-          posthog.capture(RESULTS_LOOP_EVENTS.opened, {
+          // SDK capture is queued into opt_out_capturing_by_default and dropped
+          // for a recipient who has not accepted cookies. The beacon is the open.
+          sendChallengeOpened({
             mode: d.mode,
             seed: d.seed,
-            score_pct: Number(d.challenger_score_pct),
+            scorePct: Number(d.challenger_score_pct),
             source: 'row',
-            surface: 'quick_play',
           });
         }
       })
@@ -249,13 +251,12 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
   useEffect(() => {
     if (!seeded || openedLink.current) return;
     openedLink.current = true;
-    posthog.capture(RESULTS_LOOP_EVENTS.opened, {
+    sendChallengeOpened({
       mode: seeded.mode,
       seed: seeded.seed,
       score: seeded.score,
-      score_pct: seeded.scorePct,
+      scorePct: seeded.scorePct,
       source: 'link',
-      surface: 'quick_play',
     });
   }, [seeded]);
 

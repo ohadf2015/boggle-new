@@ -10,6 +10,8 @@ vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({ user: { id: 'u1' } }),
 }));
 vi.mock('@/lib/analytics/lazyPosthog', () => ({ default: { capture: vi.fn() } }));
+const sendChallengeOpened = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/analytics/challengeOpenBeacon', () => ({ sendChallengeOpened }));
 const publishLevelUp = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/avatar/revealTrigger', () => ({ publishLevelUp }));
 vi.mock('@/components/ui/BackButton', () => ({
@@ -299,6 +301,9 @@ describe('QuickPlayHub', () => {
     await waitFor(() => screen.getByTestId('mock-results'));
     const rival = resultsSpy.rival as { type?: string; userId?: string; name?: string; avatarUserId?: string } | null;
     expect(rival).toMatchObject({ type: 'challenge', userId: 'u-maya', name: 'Maya', avatarUserId: 'u-maya' });
+    expect(sendChallengeOpened).toHaveBeenCalledWith(
+      expect.objectContaining({ seed: 'shared-seed', source: 'row', mode: 'classic', scorePct: 68 }),
+    );
   });
 
   it('a guest-seeded challenge link has no challenger id, so no add-friend id is invented', async () => {
@@ -341,9 +346,9 @@ describe('QuickPlayHub', () => {
     expect(roundCalls).toHaveLength(1);
     expect(JSON.parse(roundCalls[0][1].body as string)).toMatchObject({ mode: 'classic', seed: 'shared-seed' });
     expect(fetchMock.mock.calls.some((c) => String(c[0]).includes('/challenge?id='))).toBe(false);
-    expect(posthog.capture).toHaveBeenCalledWith(
-      'challenge_opened',
-      expect.objectContaining({ seed: 'shared-seed', source: 'link', surface: 'quick_play' }),
+    expect(posthog.capture).not.toHaveBeenCalledWith('challenge_opened', expect.anything());
+    expect(sendChallengeOpened).toHaveBeenCalledWith(
+      expect.objectContaining({ seed: 'shared-seed', source: 'link', mode: 'classic' }),
     );
   });
 

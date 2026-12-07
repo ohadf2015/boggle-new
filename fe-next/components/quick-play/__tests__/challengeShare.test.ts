@@ -61,6 +61,7 @@ describe('shareQuickResult', () => {
     expect(payload.url).toContain('/en/quick-play?');
     expect(payload.url).toContain('cseed=seed-x');
     expect(payload.url).toContain('challenge=ch-1');
+    expect(payload.text).toContain(payload.url);
     expect(payload.text).toContain('quickPlay.solo.recap.header');
     expect(vi.mocked(posthog.capture)).toHaveBeenCalledWith(
       'challenge_created',
@@ -128,6 +129,7 @@ describe('shareQuickResult', () => {
     expect(copied).toContain('quickPlay.solo.recap.streak');
     expect(copied).toMatch(/\nhttps?:\/\/\S+\/en\/quick-play\?/);
     expect(copied).toContain('cseed=seed-x');
+    expect(copied.split('cseed=seed-x').length - 1).toBe(1);
     expect(trackShareCompleted).toHaveBeenCalledWith('clipboard', { surface: 'quick_results', mode: 'word-hunt' });
   });
 
