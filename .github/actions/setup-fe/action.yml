@@ -1,8 +1,11 @@
 name: Set up fe-next
-description: Node 20, npm ci in fe-next, and optionally the i18n assets and compiled schemas tests import.
+description: Node 22 and fe-next/node_modules (restored whole from cache; npm ci only on a miss), plus optional generated inputs.
 inputs:
-  prebuild:
-    description: Build the i18n assets and backend schemas
+  i18n:
+    description: Build the i18n assets and manifest (tsc and tests import the manifest)
+    default: 'false'
+  schemas:
+    description: Compile the backend schemas tests import
     default: 'false'
 runs:
   using: composite
@@ -10,16 +13,31 @@ runs:
     - uses: actions/setup-node@v4
       with:
         node-version: '22'
-        cache: npm
-        cache-dependency-path: fe-next/package-lock.json
-    - shell: bash
+    - id: node
+      shell: bash
+      run: echo "version=$(node -v)" >> "$GITHUB_OUTPUT"
+    # Exact Node version in the key: native addons in the cached tree are built for one ABI.
+    - id: nm
+      uses: actions/cache/restore@v4
+      with:
+        path: fe-next/node_modules
+        key: fe-nm-${{ runner.os }}-${{ runner.arch }}-node${{ steps.node.outputs.version }}-${{ hashFiles('fe-next/package-lock.json', 'fe-next/patches/**') }}
+    - if: steps.nm.outputs.cache-hit != 'true'
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm
+        key: npm-${{ runner.os }}-${{ hashFiles('fe-next/package-lock.json') }}
+        restore-keys: npm-${{ runner.os }}-
+    - if: steps.nm.outputs.cache-hit != 'true'
+      id: install
+      shell: bash
       working-directory: fe-next
       run: |
         # @posthog/cli's postinstall downloads a GitHub release asset that often 504s. CI never
         # uploads source maps, so after two tries install without scripts and rebuild every
         # package with an install script except @posthog/cli.
         for i in 1 2; do
-          npm ci --prefer-offline --no-audit && exit 0
+          if npm ci --prefer-offline --no-audit; then echo "clean=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "npm ci attempt $i failed; retrying in 15s"; sleep 15
         done
         echo "::warning::npm ci failing, falling back to --ignore-scripts + selective rebuild"
@@ -28,7 +46,35 @@ runs:
         npm rebuild @sentry/cli || echo "::warning::@sentry/cli binary missing (only used for source map upload)"
         npx esbuild --version
         node -e "require('sharp'); console.log('sharp OK')"
-    - if: inputs.prebuild == 'true'
+    # Only a clean install is cached; the --ignore-scripts fallback would freeze a partial tree.
+    - if: steps.install.outputs.clean == 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: fe-next/node_modules
+        key: ${{ steps.nm.outputs.cache-primary-key }}
+    # postinstall also writes public/sql/sql-wasm.wasm, outside node_modules, so a cache hit redoes that part.
+    - if: steps.nm.outputs.cache-hit == 'true'
       shell: bash
       working-directory: fe-next
-      run: npx tsx scripts/build-i18n-assets.ts --skip-brotli && npm run build:schemas
+      run: node scripts/copy-sql-wasm.mjs
+    - if: inputs.i18n == 'true'
+      uses: actions/cache@v4
+      with:
+        path: |
+          fe-next/public/i18n
+          fe-next/lib/i18n/messagesManifest.json
+        key: fe-i18n-${{ hashFiles('fe-next/translations/**', 'fe-next/i18n/**', 'fe-next/lib/i18n/**', 'fe-next/scripts/build-i18n-assets.ts') }}
+    # Runs on a hit too: the script compares its manifest with the sources and skips work when they match.
+    - if: inputs.i18n == 'true'
+      shell: bash
+      working-directory: fe-next
+      run: npx tsx scripts/build-i18n-assets.ts --skip-brotli
+    - if: inputs.schemas == 'true'
+      uses: actions/cache@v4
+      with:
+        path: fe-next/backend/dist
+        key: fe-schemas-${{ hashFiles('fe-next/backend/**/*.ts', 'fe-next/shared/**/*.ts', 'fe-next/backend/tsconfig.schemas.json', 'fe-next/package-lock.json') }}
+    - if: inputs.schemas == 'true'
+      shell: bash
+      working-directory: fe-next
+      run: npm run build:schemas
