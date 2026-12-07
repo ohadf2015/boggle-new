@@ -1,3 +1,12 @@
+---
+paths:
+  - "fe-next/supabase/**"
+  - "fe-next/app/api/**"
+  - "fe-next/backend/modules/supabase/**"
+  - "fe-next/lib/supabase*"
+  - "fe-next/utils/supabase/**"
+---
+
 # Supabase Performance Rules
 
 ## Realtime publication discipline

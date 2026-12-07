@@ -1,3 +1,15 @@
+---
+paths:
+  - "fe-next/app/**/page.tsx"
+  - "fe-next/app/**/layout.tsx"
+  - "fe-next/app/**/content.ts"
+  - "fe-next/lib/seo/**"
+  - "fe-next/lib/blog/**"
+  - "fe-next/components/seo/**"
+  - "seo-freeze.json"
+  - "docs/seo-daily/**"
+---
+
 # SEO Freeze — don't rewrite frozen titles or descriptions
 
 **Before editing any page's `<title>` or meta description, read `seo-freeze.json` at the repo root.**
