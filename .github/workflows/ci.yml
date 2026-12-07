@@ -127,6 +127,10 @@ jobs:
       # TypeScript 7 (native): same errors as tsc 5 on this tree, ~10x faster. build:schemas stays on tsc 5.
       - run: npm run typecheck
         working-directory: fe-next
+      # The deploy build still runs tsc 5; master pushes check it so a tsgo/tsc divergence shows here first.
+      - if: github.event_name == 'push'
+        run: NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit
+        working-directory: fe-next
 
   # Picks the tests a PR can affect once, for every shard (vitest --changed spent ~100 s per shard on it).
   # Master pushes and manual runs select the full suite.
@@ -212,9 +216,11 @@ jobs:
           if [ "$SELECTED" = all ]; then
             ARGS=(--shard="$SHARD/$TOTAL")
           else
+            set -o pipefail
             printf '%s' "$SELECTED" | base64 -d | gunzip | awk -v s="$SHARD" -v t="$TOTAL" '(NR - 1) % t == s - 1' > /tmp/slice.txt
             mapfile -t ARGS < /tmp/slice.txt
             echo "${#ARGS[@]} test files in this slice"
+            [ "${#ARGS[@]}" -gt 0 ] || { echo "::error::empty slice from a non-empty selection"; exit 1; }
           fi
           set +e
           npx vitest run --config vitest.config.ts "${ARGS[@]}" --reporter=default --reporter=json --outputFile.json="$OUT"
@@ -279,8 +285,10 @@ jobs:
           OUT="$PWD/vitest-backend.json"
           ARGS=()
           if [ "$SELECTED" != all ]; then
+            set -o pipefail
             printf '%s' "$SELECTED" | base64 -d | gunzip > /tmp/slice.txt
             mapfile -t ARGS < /tmp/slice.txt
+            [ "${#ARGS[@]}" -gt 0 ] || { echo "::error::empty backend list from a non-empty selection"; exit 1; }
           fi
           set +e
           npx vitest run --config backend/vitest.config.ts "${ARGS[@]}" --reporter=default --reporter=json --outputFile.json="$OUT"
@@ -309,13 +317,15 @@ jobs:
     needs: [quick, lint, types, select, test, guards, backend]
     if: always()
     steps:
-      - run: |
+      - env:
+          BACKEND_SELECTED: ${{ needs.select.outputs.backend }}
+        run: |
           for r in "${{ needs.quick.result }}" "${{ needs.lint.result }}" "${{ needs.types.result }}" "${{ needs.select.result }}"; do
             [[ "$r" == "success" ]] || { echo "❌ a full-suite job did not succeed"; exit 1; }
           done
           T="${{ needs.test.result }}"
           [[ "$T" == "success" || ( "$T" == "skipped" && "${{ needs.select.outputs.shard_total }}" == "0" ) ]] || { echo "❌ frontend tests: $T"; exit 1; }
           B="${{ needs.backend.result }}"
-          [[ "$B" == "success" || ( "$B" == "skipped" && "${{ needs.select.outputs.backend }}" == "" ) ]] || { echo "❌ backend tests: $B"; exit 1; }
+          [[ "$B" == "success" || ( "$B" == "skipped" && -z "$BACKEND_SELECTED" ) ]] || { echo "❌ backend tests: $B"; exit 1; }
           G="${{ needs.guards.result }}"
           [[ "$G" == "success" || "$G" == "skipped" ]] || { echo "❌ guards failed"; exit 1; }

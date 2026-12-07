@@ -47,7 +47,8 @@ runs:
         npx esbuild --version
         node -e "require('sharp'); console.log('sharp OK')"
     # Only a clean install is cached; the --ignore-scripts fallback would freeze a partial tree.
-    - if: steps.install.outputs.clean == 'true'
+    # Saved from master only: a ~2 GB PR entry would evict master's under the 10 GB repo cap.
+    - if: steps.install.outputs.clean == 'true' && github.ref == 'refs/heads/master'
       uses: actions/cache/save@v4
       with:
         path: fe-next/node_modules

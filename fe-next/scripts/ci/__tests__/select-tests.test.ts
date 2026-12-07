@@ -16,6 +16,8 @@ const sources: Record<string, string> = {
   'lib/__tests__/locale.test.ts': 'const m = await import(`../../translations/${lang}.js`);',
   'lib/__tests__/mocked.test.ts': `vi.mock('@/lib/a', () => ({}));`,
   'lib/__tests__/other.test.ts': `import x from 'react';`,
+  'lib/dir/index.ts': `export const d = 1;`,
+  'lib/__tests__/dir.test.ts': `import { d } from '../dir/';`,
   'translations/he.js': `export default {};`,
 };
 const files = new Set(Object.keys(sources));
@@ -43,7 +45,7 @@ describe('select-tests', () => {
   });
 
   it('given a lockfile, mock or config change, runs everything', () => {
-    for (const c of [['M', 'package-lock.json'], ['M', '__mocks__/gsap.ts'], ['M', 'vitest.setup.ts']] as Array<[string, string]>) {
+    for (const c of [['M', 'package-lock.json'], ['M', '__mocks__/gsap.ts'], ['M', 'vitest.setup.ts'], ['M', 'test/msw/handlers.ts']] as Array<[string, string]>) {
       expect(select(c).all).toBe(true);
     }
   });
@@ -71,6 +73,10 @@ describe('select-tests', () => {
       `const awaited = await import('./awaited');`,
     ].join('\n');
     expect([...extractSpecifiers(src)].sort()).toEqual(['./awaited', './lazy', './mixed', './real']);
+  });
+
+  it('given a directory import with a trailing slash, resolves its index', () => {
+    expect(select(['M', 'lib/dir/index.ts']).files).toEqual(['lib/__tests__/dir.test.ts']);
   });
 
   it('given only docs changed, selects nothing', () => {

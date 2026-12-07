@@ -25,6 +25,7 @@ const RUN_ALL = [
   /(^|\/)tsconfig[^/]*\.json$/,
   /(^|\/)__mocks__\//,
   /^scripts\/ci\/select-tests\.mjs$/,
+  /^test\//,
 ];
 
 const SPECIFIERS = [
@@ -70,8 +71,9 @@ function toPath(spec, fromFile, aliases) {
 }
 
 export function resolveSpecifier(spec, fromFile, aliases, files) {
-  const target = toPath(spec, fromFile, aliases);
-  if (target === null) return null;
+  const raw = toPath(spec, fromFile, aliases);
+  if (raw === null) return null;
+  const target = raw.replace(/\/+$/, '');
   const stem = target.replace(/\.(m?js|jsx)$/, '');
   const candidates = [target, ...EXTS.map((e) => target + e), ...EXTS.map((e) => `${target}/index${e}`)];
   if (stem !== target) candidates.push(...['.ts', '.tsx'].map((e) => stem + e));
