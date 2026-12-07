@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { createHmac } from 'crypto'
-import { PolarClient, getPolarEnvironment, getProProductId, probeCheckoutUrl } from '../polar'
+import { POLAR_API_VERSION, PolarClient, getPolarEnvironment, getProProductId, probeCheckoutUrl } from '../polar'
 
 const SECRET = 'polar-test-secret'
 
@@ -167,6 +167,9 @@ describe('PolarClient.createCheckout', () => {
     expect(endpoint).toBe('https://sandbox-api.polar.sh/v1/checkouts/')
     expect(init.method).toBe('POST')
     expect(init.headers.Authorization).toBe('Bearer token-123')
+    // Unpinned calls move to Polar's new default (2027-01) on Jan 11 2027.
+    expect(init.headers['Polar-Version']).toBe('2026-10')
+    expect(POLAR_API_VERSION).toBe('2026-10')
     const body = JSON.parse(init.body)
     expect(body).toMatchObject({
       products: ['prod-1'],

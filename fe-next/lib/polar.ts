@@ -27,6 +27,13 @@ export const POLAR_API_BASES = {
 export type PolarEnvironment = keyof typeof POLAR_API_BASES
 
 /**
+ * Sent as Polar-Version on every API call. Without it Polar uses its Current
+ * version, which becomes 2027-01 on Jan 11 2027. Set the webhook endpoint's
+ * api_version in the Polar dashboard to the same value.
+ */
+export const POLAR_API_VERSION = '2026-10'
+
+/**
  * Production is the default: an unset/typo'd POLAR_ENVIRONMENT used to route
  * real teachers at sandbox-api.polar.sh, where checkout returns 201 and
  * collects nothing. Sandbox is opt-in only.
@@ -99,6 +106,7 @@ export class PolarClient {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${this.accessToken}`,
+          'Polar-Version': POLAR_API_VERSION,
           ...options.headers,
         },
       })
