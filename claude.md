@@ -1,47 +1,20 @@
-# LexiClash - Project Overview
+# LexiClash
 
-> **Be extremely concise. Sacrifice grammar for brevity.**
+> Be extremely concise. Sacrifice grammar for brevity.
 
-> **Primary codebase is `fe-next/`** - See [fe-next/CLAUDE.md](fe-next/CLAUDE.md) for all standards.
+The app is `fe-next/` (Next.js 16 App Router + an Express/Socket.IO server in the same package, Supabase, Redis). Standards: [fe-next/CLAUDE.md](fe-next/CLAUDE.md). `AGENTS.md` is a symlink to this file. Rules in `.claude/rules/` load by path: most only when you touch files they govern.
 
-## Quick Start
-```bash
-cd fe-next && npm install && npm run dev
-```
+## Prove a change (run from fe-next/, under `bash -c` — zsh does not word-split a file list)
+- Tests for what you touched: `npx vitest related <files> --run` (backend files: add `--config backend/vitest.config.ts`). Read the "Tests N passed" line: "No test files found" exits 0 and proves nothing.
+- Types: `NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit` (a bare run can die out of memory and print 0 errors). Needs `npx tsx scripts/build-i18n-assets.ts --skip-brotli` once in a fresh worktree.
+- Lint: `npx eslint <files>`. Full `npm run test` / `npm run build` once, before merge.
+- SEO snippets: `node scripts/ci/check-seo-freeze.mjs origin/master HEAD` (no arguments only checks uncommitted edits).
 
-## Tech Stack
-Next.js 16 | TypeScript | Tailwind | Express | Socket.IO | Supabase | Redis | Vitest+Jest/Playwright
-
-## Critical Guidelines
-- All UI text: `t('key')` - NO hardcoded strings
-- 5 languages: Hebrew (RTL), English, Swedish, Japanese, Spanish
-- TDD mandatory: Test first, then implement
-- Max 500 lines per file
-- Run `npm run lint && npm run test && npm run build` after changes
-- Product/UX PR that should be graded: column-0 `GR-Intervention: surface=… kind=ux|bugfix|feature metric=… hypothesis="…"` (see `.claude/rules/10-git.md`). Not for radar/* SEO PRs, docs, or detector opt-outs.
+## Always
+- UI text through `t('key')`, with the key in all 6 locales (en he sv ja es ru; Hebrew is RTL, check `?locale=he`).
+- Test first for behaviour changes; max 500 lines per file.
+- Product/UX PR that should be graded: column-0 `GR-Intervention: surface=… kind=ux|bugfix|feature metric=… hypothesis="…"` (see `.claude/rules/10-git.md`). Not for radar/* SEO PRs, docs, refactors or detector opt-outs.
 
 ## Environment
-- Redis: `brew install redis && redis-server`
-- Copy `.env.example` → `.env.local`, add Supabase keys
-
-## Project Structure
-```
-boggle-new/
-├── fe-next/           # Main codebase (Next.js + Express backend)
-│   └── CLAUDE.md      # DETAILED STANDARDS - Read this
-├── docs/              # Documentation & archives
-└── .claude/rules/     # Coding standards (TDD, Git, Security)
-```
-
-## Common Gotchas
-- **RTL**: Test Hebrew with `?locale=he`, shadows auto-flip
-- **Translations**: Use `t('key')`, never hardcode text
-- **WebSocket**: Rate limit 50 msg/10s, auto-reconnect enabled
-
-## Design Context
-- **Users**: Mixed casual + competitive, ages 15-40, phones + TV/party screens, 5 languages (Hebrew RTL)
-- **Brand**: Quirky, electric, loud — party energy + competitive edge + surprising charm
-- **Aesthetic**: Neo-Brutalist refined — dark navy, hard pixel shadows, solid borders, electric color-coded modes (lime/pink/cyan/purple), Fredoka + Rubik fonts, kawaii mascot
-- **Principles**: Energy with intention · Phone AND TV · Personality everywhere · Competitive clarity · Coherent chaos
-- **Anti-references**: Generic mobile game UI, soft gradients, glassmorphism, corporate aesthetics
-- **Full context**: See [.impeccable.md](.impeccable.md)
+- Redis: `brew install redis && redis-server`; copy `fe-next/.env.example` → `.env.local` and add Supabase keys.
+- `cd fe-next && npm install && npm run dev`

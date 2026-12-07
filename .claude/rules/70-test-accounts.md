@@ -1,3 +1,14 @@
+---
+paths:
+  - "fe-next/e2e/**"
+  - "fe-next/scripts/**"
+  - "scripts/**"
+  - "fe-next/supabase/**"
+  - "fe-next/lib/education/teacherFunnel*"
+  - "fe-next/lib/admin/**"
+  - "fe-next/app/api/admin/**"
+---
+
 # Test / QA Accounts
 
 **Convention: every QA or automation account signs up with an `@lexiclash.test` email.**

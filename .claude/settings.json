@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./docs/nightly/artifacts/**)",
+      "Read(./daily-content/**)",
+      "Read(./fe-next/standalone/**)",
+      "Read(./fe-next/coverage/**)",
+      "Read(./fe-next/playwright-report/**)",
+      "Read(./fe-next/test-results/**)",
+      "Read(./fe-next/package-lock.json)"
+    ]
+  }
+}
