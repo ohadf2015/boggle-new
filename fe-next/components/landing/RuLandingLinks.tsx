@@ -7,7 +7,7 @@ export const RU_LANDINGS: { slug: string; label: string }[] = [
   { slug: 'filvordy-onlayn', label: 'Филворды онлайн' },
   { slug: 'slovo-dnya', label: 'Слово дня' },
   { slug: 'balda-onlayn', label: 'Балда онлайн' },
-  { slug: 'erudit-onlayn', label: 'Эрудит онлайн' },
+  { slug: 'erudit-onlayn', label: 'Эрудит онлайн с друзьями' },
   { slug: 'sostav-slova-iz-bukv', label: 'Составь слова из букв' },
 ];
 
