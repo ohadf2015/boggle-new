@@ -422,7 +422,7 @@ describe('Teacher Home', () => {
     expect(within(metersContainer).getAllByTestId('student-cap-meter')).toHaveLength(1);
     const count = within(metersContainer).getByTestId('student-cap-count');
     expect(count.textContent).toContain('28');
-    expect(count.textContent).toContain('50');
+    expect(count.textContent).toContain('teacher.classroom.studentCapActive');
     expect(within(metersContainer).getAllByTestId('student-cap-upgrade-cta')).toHaveLength(1);
   });
 

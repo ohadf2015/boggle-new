@@ -83,7 +83,8 @@ describe('StudentCapMeter', () => {
     render(<StudentCapMeter studentCount={2} />);
     const count = screen.getByTestId('student-cap-count');
     expect(count.textContent).toContain('2');
-    expect(count.textContent).toContain(String(FREE_TIER_LIMITS.studentsPerClass));
+    expect(count.textContent).toContain('teacher.classroom.studentCapActive');
+    expect(count.textContent).not.toContain(String(FREE_TIER_LIMITS.studentsPerClass));
     expect(screen.queryByTestId('student-cap-upgrade-cta')).toBeNull();
   });
 
@@ -192,11 +193,25 @@ describe('StudentCapMeter', () => {
     expect(cta.className).toMatch(/underline/);
   });
 
-  it('at the cap, labels the button with the plan ask that matches the student-limit sheet it opens', () => {
+  it('at the cap, offers the free trial when the teacher has never trialed', () => {
     render(<StudentCapMeter studentCount={FREE_TIER_LIMITS.studentsPerClass} />);
     const cta = screen.getByTestId('student-cap-upgrade-cta');
-    expect(cta).toHaveTextContent('academy.classes.proCta');
+    expect(cta).toHaveTextContent('teacher.classroom.capTrialCta');
+    expect(cta).not.toHaveTextContent('academy.classes.proCta');
     expect(cta).not.toHaveTextContent('academy.classes.proUnlocks');
+  });
+
+  it('at the cap, keeps the $9/mo ask once the trial is used', () => {
+    mockUseTeacherPro.mockReturnValue({
+      hasPro: false,
+      loading: false,
+      known: true,
+      trialUsed: true,
+      accessTrialEnded: false,
+      refresh: vi.fn(),
+    });
+    render(<StudentCapMeter studentCount={FREE_TIER_LIMITS.studentsPerClass} />);
+    expect(screen.getByTestId('student-cap-upgrade-cta')).toHaveTextContent('academy.classes.proCta');
   });
 
   it('is one plain line: no panel, no fill, no badge', () => {

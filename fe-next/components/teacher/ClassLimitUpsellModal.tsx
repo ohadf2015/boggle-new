@@ -20,6 +20,9 @@ import {
   beaconTeacherProUpgradeClicked,
 } from '@/lib/education/teacherProUpgradeBeacon';
 import { teacherProUpgradeCtaLabel } from '@/components/education/TeacherProCheckoutCta';
+import { useTeacherPro } from '@/hooks/useTeacherPro';
+import { capCheckoutRequestsTrial } from '@/lib/education/teacherPlanGate';
+import { beaconClassLimitModal } from '@/lib/education/capWallBeacon';
 import { TEACHER_PRO_UPSELL_HERO } from '@/lib/education/pro/teacherProUpsellHero';
 import Image from 'next/image';
 import { Dialog } from '@/components/ui/dialog';
@@ -44,6 +47,10 @@ interface ClassLimitUpsellModalProps {
   reason?: 'class_limit' | 'student_limit' | 'trial_expired';
   /** Trial-expired variant only: dismiss the ask and continue into the create wizard. */
   onContinueFree?: () => void;
+  /** Active students across the teacher's classes, for the trial-offer sentence. */
+  studentTotal?: number | null;
+  /** How many classes that sentence should name. */
+  classCount?: number | null;
 }
 
 function gateArgs(
@@ -62,11 +69,15 @@ export default function ClassLimitUpsellModal({
   limit,
   reason = 'class_limit',
   onContinueFree,
+  studentTotal = null,
+  classCount = null,
 }: ClassLimitUpsellModalProps) {
   const { t, language } = useLanguage();
+  const pro = useTeacherPro();
   const isTrialExpired = reason === 'trial_expired';
   const isStudentLimit = reason === 'student_limit';
   const source = isTrialExpired ? 'trial_expired' : isStudentLimit ? 'student_limit' : 'class_limit';
+  const trialEligible = !isTrialExpired && capCheckoutRequestsTrial(pro);
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
@@ -89,8 +100,17 @@ export default function ClassLimitUpsellModal({
         limit,
         locale: language,
       });
+      beaconClassLimitModal({
+        action: 'shown',
+        reason: source as 'class_limit' | 'student_limit',
+        trialEligible,
+        trialSent: trialEligible,
+        count: currentCount,
+        limit,
+        locale: language,
+      });
     }
-  }, [isOpen, currentCount, limit, source, isTrialExpired, reason, language]);
+  }, [isOpen, currentCount, limit, source, isTrialExpired, reason, language, trialEligible]);
 
   const startPolarCheckout = useCallback(async () => {
     if (pending) return;
@@ -107,6 +127,15 @@ export default function ClassLimitUpsellModal({
         limit,
         locale: language,
       });
+      beaconClassLimitModal({
+        action: 'clicked',
+        reason: source as 'class_limit' | 'student_limit',
+        trialEligible,
+        trialSent: trialEligible,
+        count: currentCount,
+        limit,
+        locale: language,
+      });
     }
     trackGrowthEvent('landing_cta_clicked', {
       cta: 'teacher_pro',
@@ -114,7 +143,11 @@ export default function ClassLimitUpsellModal({
     });
     setPending(true);
     try {
-      const result = await postTeacherProCheckout(fetch, { trial: false, locale: language, placement: `${source}_modal` });
+      const result = await postTeacherProCheckout(fetch, {
+        trial: trialEligible,
+        locale: language,
+        placement: `${source}_modal`,
+      });
       if (!result.ok) {
         toast.error(t(checkoutFailureKey(result)));
         return;
@@ -125,7 +158,7 @@ export default function ClassLimitUpsellModal({
     } finally {
       setPending(false);
     }
-  }, [pending, reason, isStudentLimit, isTrialExpired, currentCount, limit, language, t, source]);
+  }, [pending, reason, isStudentLimit, isTrialExpired, currentCount, limit, language, t, source, trialEligible]);
 
   const titleKey = isTrialExpired
     ? 'teacher.subscription.trialExpiredTitle'
@@ -133,7 +166,7 @@ export default function ClassLimitUpsellModal({
       ? 'teacher.subscription.studentLimitTitle'
       : 'teacher.subscription.classLimitTitle';
 
-  const message = isTrialExpired
+  const limitMessage = isTrialExpired
     ? t('teacher.subscription.trialExpiredMessage')
     : isStudentLimit
       ? t('teacher.subscription.studentLimitMessage', {
@@ -144,6 +177,21 @@ export default function ClassLimitUpsellModal({
           current: currentCount,
           limit: limit ?? FREE_TIER_LIMITS.classes,
         });
+  const trialOffer =
+    studentTotal != null && classCount != null
+      ? t(
+          'teacher.subscription.capTrialOffer',
+          'Start your free 14-day trial: $0 today, cancel anytime. Your classes: {{students}} students across {{classes}} classes.',
+          { students: studentTotal, classes: classCount },
+        )
+      : t(
+          'teacher.subscription.capTrialOfferShort',
+          'Start your free 14-day trial: $0 today, cancel anytime.',
+        );
+  const message = trialEligible ? trialOffer : limitMessage;
+  const ctaLabel = trialEligible
+    ? t('teacher.classroom.capTrialCta', 'Try Pro free for 14 days')
+    : teacherProUpgradeCtaLabel(language);
 
   const upgradeClass = cn(NB_PRIMARY, 'cursor-pointer');
   const benefits = [
@@ -201,10 +249,16 @@ export default function ClassLimitUpsellModal({
         </NbDialogBody>
         <NbDialogFooter className="flex flex-col items-stretch gap-2 bg-edu-surface sm:flex-col sm:gap-3">
           <p className="flex flex-wrap items-baseline justify-center gap-x-2 font-neo-body text-sm font-bold text-edu-ink/80">
-            <span>{t('teacher.subscription.priceUSD')}</span>
-            <span className="font-neo-display text-2xl font-black text-edu-cyan-ink sm:text-3xl">${TEACHER_PRO_PRICE_USD}</span>
-            <span>{t('teacher.subscription.perMonth')}</span>
-            <span className="basis-full text-center text-xs text-edu-ink/65">{t('teacher.subscription.autoRenew')}</span>
+            {trialEligible ? (
+              <span data-testid="cap-trial-price">{t('teacher.subscription.capTrialPrice', '$0 today, then {{price}}/mo. Cancel anytime.', { price: `$${TEACHER_PRO_PRICE_USD}` })}</span>
+            ) : (
+              <>
+                <span>{t('teacher.subscription.priceUSD')}</span>
+                <span className="font-neo-display text-2xl font-black text-edu-cyan-ink sm:text-3xl">${TEACHER_PRO_PRICE_USD}</span>
+                <span>{t('teacher.subscription.perMonth')}</span>
+                <span className="basis-full text-center text-xs text-edu-ink/65">{t('teacher.subscription.autoRenew')}</span>
+              </>
+            )}
           </p>
           <p className="text-center font-neo-body text-xs font-bold leading-snug text-edu-ink/70">
             {t('education.landing.districtCta.title')} {t('education.landing.districtCta.body')}{' '}
@@ -253,7 +307,7 @@ export default function ClassLimitUpsellModal({
                 }}
                 className={upgradeClass}
               >
-                {pending ? t('common.loading') : teacherProUpgradeCtaLabel(language)}
+                {pending ? t('common.loading') : ctaLabel}
               </button>
             )}
           </div>

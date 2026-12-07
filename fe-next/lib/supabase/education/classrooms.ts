@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import logger from '@/utils/logger';
 import { coerceLeaderboardVisibility, DEFAULT_LEADERBOARD_VISIBILITY, type Classroom, type ClassroomWithMembers, type ClassroomStudent, type VocabularyLevel, type LeaderboardVisibility } from './types';
 import { isVocabularyLevel } from '@/lib/education/differentiation';
+import { readActiveStudentCounts } from '@/lib/education/activeSeatCount';
 
 /**
  * Get all classrooms for a teacher
@@ -41,6 +42,17 @@ export async function getClassrooms(teacherId: string): Promise<{ data: Classroo
       return {
         data: classrooms.map(c => ({ ...c, member_count: 0 })),
         error: null
+      };
+    }
+
+    const active = await readActiveStudentCounts(supabase, classrooms.map(c => c.id));
+    if (active) {
+      return {
+        data: classrooms.map(classroom => ({
+          ...classroom,
+          member_count: active[classroom.id] ?? 0,
+        })),
+        error: null,
       };
     }
 
@@ -94,7 +106,8 @@ export async function getClassroom(classroomId: string): Promise<{ data: Classro
       return { data: { ...classroom, member_count: 0 }, error: null };
     }
 
-    return { data: { ...classroom, member_count: count || 0 }, error: null };
+    const active = await readActiveStudentCounts(supabase, [classroomId]);
+    return { data: { ...classroom, member_count: active ? (active[classroomId] ?? 0) : (count || 0) }, error: null };
   } catch (err) {
     const error = err instanceof Error ? err.message : 'Unknown error';
     logger.error('Exception in getClassroom:', error);

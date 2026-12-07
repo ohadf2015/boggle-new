@@ -73,10 +73,10 @@ describe('ClassCard with real StudentCapMeter', () => {
     // Meter is rendered
     expect(screen.getByTestId('student-cap-meter')).toBeInTheDocument();
 
-    // Real student count rendered (12 / 50 students)
+    // Active-seat count, not "12 / 50". The free limit stays on the heads-up, not this line.
     const countEl = screen.getByTestId('student-cap-count');
     expect(countEl.textContent).toContain('12');
-    expect(countEl.textContent).toContain(String(FREE_TIER_LIMITS.studentsPerClass));
+    expect(countEl.textContent).toContain('teacher.classroom.studentCapActive');
 
     // Impression event fired with classroom_card source
     expect(mockTrackGrowthEvent).toHaveBeenCalledWith('iap_viewed', {

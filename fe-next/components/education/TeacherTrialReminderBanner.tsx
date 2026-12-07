@@ -19,6 +19,7 @@ import {
 } from '@/lib/education/proFunnelTelemetry';
 import { teacherProUpgradeCtaLabel } from '@/components/education/TeacherProCheckoutCta';
 import { PRO_BANNER_CTA, ProBanner, ProCountdownTile, ProShine } from '@/components/teacher/pro/ProBanner';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 interface TeacherTrialReminderBannerProps {
   trial: TrialStatus | null | undefined;
@@ -49,11 +50,13 @@ export function TeacherTrialReminderBanner({
     if (shownRef.current) return;
     shownRef.current = true;
     trackEduTrialReminderShown({ days_remaining: trial.daysLeft });
-  }, [isEligible, isDismissed, trial]);
+    beaconBillingBanner({ banner: 'trial', action: 'shown', locale: language });
+  }, [isEligible, isDismissed, trial, language]);
 
   const handleUpgrade = useCallback(async () => {
     if (pending || !trial) return;
     trackEduTrialReminderCtaClick({ days_remaining: trial.daysLeft });
+    beaconBillingBanner({ banner: 'trial', action: 'clicked', locale: language });
     setPending(true);
     try {
       const result = await postTeacherProCheckout(fetch, {

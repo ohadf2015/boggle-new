@@ -275,6 +275,8 @@ export default function ClassroomManager({ heading }: ClassroomManagerProps = {}
           currentCount={classrooms.length}
           limit={FREE_TIER_LIMITS.classes}
           reason="class_limit"
+          studentTotal={classrooms.reduce((n, c) => n + (c.member_count || 0), 0)}
+          classCount={classrooms.length}
         />
       ) : null}
 

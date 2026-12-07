@@ -16,6 +16,7 @@ import {
   trackTeacherWinbackShown,
 } from '@/lib/education/teacherWinbackTelemetry';
 import { PRO_BANNER_CTA, ProBanner, ProShine } from './pro/ProBanner';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 /** Polar checkout placement for the approved-never-tried recall. */
 export const TEACHER_WINBACK_PLACEMENT = 'dashboard_teacher_winback';
@@ -44,15 +45,17 @@ export function TeacherWinbackBanner({
     try {
       trackTeacherWinbackShown();
       trackGrowthEvent('iap_viewed', { product: 'teacher_pro', source: TEACHER_WINBACK_PLACEMENT, event_type: 'impression' });
+      beaconBillingBanner({ banner: 'winback', action: 'shown', locale: language });
     } catch {
       /* analytics must never block the till */
     }
-  }, [approved]);
+  }, [approved, language]);
 
   const start = useCallback(async () => {
     if (pending || !approved) return;
     try {
       trackTeacherWinbackClicked();
+      beaconBillingBanner({ banner: 'winback', action: 'clicked', locale: language });
     } catch {
       /* analytics must never block the till */
     }
