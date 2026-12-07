@@ -90,6 +90,24 @@ describe('QuickPlayHub — quick_play_bail', () => {
     expect(bailCalls()[0][1]).toMatchObject({ step: 'round_started', mode: 'blast', roundIndex: 1 });
   });
 
+  it('leaving after mode selection but before board_fetch_started reports the mode_selected step', async () => {
+    /* The gap between quick_play_mode_selected and quick_play_board_fetch_started
+       is synchronous in handlePlay, so a real unmount can't land in it. Simulate
+       the tab close hitting that gap: unmount from inside the board_fetch_started
+       capture, before the bail ref advances to board_loading. If the hub never
+       sets bailRef at mode selection, the bail below never fires. mockClear
+       (clearMocks) doesn't reset once-implementations, so queue them per call. */
+    let unmount: () => void = () => undefined;
+    capture()
+      .mockImplementationOnce(() => undefined) // quick_play_mode_selected
+      .mockImplementationOnce((event: string) => {
+        if (event === 'quick_play_board_fetch_started') unmount();
+      });
+    ({ unmount } = render(<QuickPlayHub startMode="blast" />));
+    await waitFor(() => expect(bailCalls()).toHaveLength(1));
+    expect(bailCalls()[0][1]).toMatchObject({ step: 'mode_selected', mode: 'blast', roundIndex: 1 });
+  });
+
   it('leaving while the board fetch is in flight reports the board_loading step', async () => {
     fetchMock.mockImplementation((url: string) =>
       String(url).includes('/round')
