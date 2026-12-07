@@ -69,18 +69,22 @@ export default function PyramidChallenge({
   const [solvedPyramids] = useState<ReadonlySet<string>>(() => getSolvedIds('pyramid', language));
   const stored = useStoredDailyResult<StoredPyramidResult>(today, language, 'pyramid');
   const [savedRun] = useState(() => (isDailyHost && typeof window !== 'undefined' ? loadPyramidRun(today) : null));
-  // Daily host: render nothing until storage is read, rather than a fresh
-  // pyramid that flips to the end screen a frame later.
-  if (isDailyHost && !stored.checked) return null;
+  // Wait for storage before picking a pyramid. The daily host must not flash a
+  // fresh run that flips to the end screen. Standalone must not reopen the
+  // pyramid just finished today — the player already saw its answers.
+  if (!stored.checked) return null;
   const restored = isDailyHost ? stored.value : null;
   // Today's run is stored → reopen THAT pyramid. Winning marks it solved, so
   // the solved filter would otherwise serve a different one on revisit.
   const resumable = !restored && savedRun
     ? getPyramidsForLocale(savedRun.language).find((p) => p.id === savedRun.pyramidId)
     : undefined;
+  const skipIds = !isDailyHost && stored.value?.pyramidId
+    ? new Set<string>([...solvedPyramids, stored.value.pyramidId])
+    : solvedPyramids;
   const pyramid = restored
     ? (getPyramidsForLocale(restored.language).find((p) => p.id === restored.pyramidId) ?? dailyPyramid(today, restored.language))
-    : (resumable ?? dailyPyramid(today, language, solvedPyramids));
+    : (resumable ?? dailyPyramid(today, language, skipIds));
   if (!pyramid) return null;
   const restoredRun = restored && restored.pyramidId === pyramid.id ? restored : null;
   const resumedRun = resumable && savedRun ? savedRun : null;

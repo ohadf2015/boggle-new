@@ -10480,7 +10480,9 @@ const en = {
       "body": "You finished every quest today.",
       "streak": "{n}-day streak. Come back tomorrow to keep it alive.",
       "reward": "Perfect-day box: +{coins} coins, +{xp} XP",
-      "guestNudge": "Sign in to open a perfect-day box worth up to {coins} coins."
+      "guestNudge": "Sign in to open a perfect-day box worth up to {coins} coins.",
+      "keepPlaying": "Keep playing",
+      "keepPlayingHint": "More games now. A new daily tomorrow."
     },
     "adminBeta": "Beta",
     "replay": "Replay",

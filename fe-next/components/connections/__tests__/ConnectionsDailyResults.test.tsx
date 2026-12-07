@@ -27,7 +27,9 @@ vi.mock('@/components/daily/results/DailyResultsHook', () => ({
   DailyResultsHook: ({ children }: { children?: React.ReactNode }) => <div data-testid="daily-results-hook">{children}</div>,
 }));
 vi.mock('@/components/daily/results/NextQuestCta', () => ({
-  NextQuestCta: (p: { source: string }) => <div data-testid="next-quest-cta" data-source={p.source} />,
+  NextQuestCta: (p: { source: string; continueHref?: string }) => (
+    <div data-testid="next-quest-cta" data-source={p.source} data-continue={p.continueHref} />
+  ),
 }));
 
 const puzzles: ConnectionPuzzle[] = [
@@ -119,6 +121,7 @@ describe('ConnectionsDailyResults', () => {
     expect(groups).toEqual(['hero', 'rivals', 'primary', 'hook', 'board']);
     expect(document.querySelectorAll('[data-results-primary]')).toHaveLength(1);
     expect(screen.getByTestId('next-quest-cta').getAttribute('data-source')).toBe('connections_daily_results');
+    expect(screen.getByTestId('next-quest-cta').getAttribute('data-continue')).toBe('/en/connections/pyramid');
     expect(screen.queryByTestId('daily-answer-key')).toBeNull();
     fireEvent.click(within(screen.getByTestId('scoreboard-folds')).getByRole('button', { name: /connections.daily.answerKey/ }));
     expect(screen.getByTestId('daily-answer-key')).toBeTruthy();

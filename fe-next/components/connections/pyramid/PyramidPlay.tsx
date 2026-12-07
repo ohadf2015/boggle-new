@@ -58,6 +58,7 @@ export default function PyramidPlay({
       <div
         className="mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col gap-2.5 px-4 py-2 [container-type:size] shell:max-w-none shell:px-0 shell:py-0 shell:[container-type:normal]"
         data-testid="pyramid-root"
+        data-pyramid-id={state.pyramid.id}
       >
         {!inShell && (
           <PyramidHeader

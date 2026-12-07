@@ -43,8 +43,14 @@ export interface NextQuestCtaProps {
    * so there is nothing to keep in sync.
    */
   className?: string;
-  /** Once every mode is done, sharing becomes the primary action. */
+  /** Once every mode is done and no continueHref is set, sharing becomes the primary action. */
   onAllClearShare?: () => void;
+  /**
+   * Unlimited play of the mode just finished. Once the day is clear this
+   * replaces the "see you tomorrow" / share-only dead end — the daily score
+   * stays locked, but the player can keep going.
+   */
+  continueHref?: string;
 }
 
 /* Motion only via WAAPI on the arrow chip: a full-width entrance flashes on mobile (rules/60 Class 5) and suites mock `m` as div-only. */
@@ -101,8 +107,9 @@ const SLAB_HEIGHT = 'min-h-[120px] md:min-h-[148px]';
  * today. Deriving it locally is what made played-state drift between phone and
  * laptop before it was unified.
  *
- * When every mode is done it says so rather than linking back into a finished
- * game — `pickNextUnplayedMode` returns null for exactly that case.
+ * When every mode is done, a continueHref keeps the player in unlimited play of
+ * this mode. Without one, the slab says the day is clear rather than linking
+ * back into a finished daily — `pickUnplayedModes` returns none for that case.
  */
 export function NextQuestCta({
   justFinished,
@@ -110,6 +117,7 @@ export function NextQuestCta({
   source = 'daily_results',
   className,
   onAllClearShare,
+  continueHref,
 }: NextQuestCtaProps) {
   const { t } = useLanguage();
   const played = useDailyPlayedStatus();
@@ -191,9 +199,52 @@ export function NextQuestCta({
   const [nextId = null] = pickUnplayedModes(state, justFinished);
 
   if (!nextId) {
-    // Every mode cleared. Still a link, not a dead end: the hub is where the
-    // streak, the weekly chest and the board live, and it is what the old
-    // `backToDailyCtaNode` offered at exactly this moment.
+    // Every mode cleared. A continue href answers "can I keep going?" — the
+    // daily score stays locked until tomorrow, but unlimited play of this mode
+    // does not. Share already lives in the hero, so it must not be the only
+    // way forward.
+    if (continueHref) {
+      const finished = DAILY_MODES.find((candidate) => candidate.id === justFinished);
+      const accent = ACCENTS[finished?.accent ?? 'purple'];
+      return (
+        <>
+        {prizeBox}
+        <Link
+          href={continueHref}
+          data-testid="next-quest-keep-playing"
+          onClick={() => trackGrowthEvent('cross_promo_click', { target: 'keep_playing', source, placement: 'next_quest_cta', language: currentLanguage })}
+          className={cn(
+            'w-full rounded-xl border-3 border-neo-black shadow-hard-lg px-4 py-4 text-start',
+            SLAB_HEIGHT,
+            'flex items-center gap-4 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cream',
+            'hover:brightness-110 active:translate-y-0.5 active:shadow-none transition-[transform,translate,box-shadow,filter]',
+            accent.fill,
+            className,
+          )}
+        >
+          <span className="flex-1 min-w-0">
+            <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-neo-black/80">
+              <Check className="w-4 h-4 shrink-0" strokeWidth={3} aria-hidden />
+              {t('daily.allClear.title')}
+            </span>
+            <span className="block mt-1 text-2xl leading-none font-neo-display font-black uppercase text-neo-black line-clamp-2">
+              {t('daily.allClear.keepPlaying')}
+            </span>
+            <span className="mt-1 block text-sm font-bold text-neo-black/80 line-clamp-2">
+              {t('daily.allClear.keepPlayingHint')}
+            </span>
+          </span>
+          <span ref={arrowRef} aria-hidden className="shrink-0 w-14 h-14 rounded-full border-3 border-neo-black bg-neo-black flex items-center justify-center shadow-hard-sm">
+            <ArrowRight className={cn('w-7 h-7 rtl:rotate-180', accent.chip)} strokeWidth={3} />
+          </span>
+        </Link>
+        </>
+      );
+    }
+
+    // Still a link, not a dead end: the hub is where the streak, the weekly
+    // chest and the board live, and it is what the old `backToDailyCtaNode`
+    // offered at exactly this moment.
     if (onAllClearShare) {
       return (
         <>
