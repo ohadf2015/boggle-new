@@ -134,7 +134,7 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
             <p>
               Here&apos;s the catch with the classic: you take a turn, then wait hours — sometimes days — for
               your friend to notice. LexiClash is that same itch scratched at full speed: everyone plays the
-              same letter grid at the same time, live, and the bragging rights settle in 3 minutes instead of
+              same letter grid at the same time, live, and the bragging rights settle in a minute instead of
               3 weeks.
             </p>
             <p>
@@ -164,7 +164,7 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
           <p>
             Turn-based word games have a dirty secret: most matches never finish. Someone forgets, the
             notification gets buried, and three weeks later you&apos;re both pretending the game doesn&apos;t
-            exist. Real-time flips that — a LexiClash round is 2–3 minutes of everyone shouting at the same
+            exist. Real-time flips that — a LexiClash round lasts 1 minute by default (the host can make it longer), with everyone shouting at the same
             grid, and it always ends with a winner.
           </p>
           <p>
