@@ -406,6 +406,10 @@ export type GrowthEvent =
   | 'lesson_planned'
   | 'lesson_plan_invite_added'
   | 'lesson_plan_link_copied'
+  // Same class, same time (lib/education/repeatClassTelemetry.ts): Home nudge shown/clicked, email/home link landed.
+  | 'repeat_class_nudge_shown'
+  | 'repeat_class_nudge_clicked'
+  | 'repeat_class_opened'
   // Student join funnel — mirrored from lib/education/telemetry.ts
   // (trackStudentJoinStarted + the student_join_completed branch of
   // trackEduClassroomJoin) with identical props. NOT in CANONICAL_DUAL_EMIT:

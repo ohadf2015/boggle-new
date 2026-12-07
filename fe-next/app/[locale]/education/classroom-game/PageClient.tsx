@@ -24,6 +24,7 @@ import { CEFR_LEVELS, type CefrLevel } from '@/lib/education/eslCefrDemo';
 import { parseHostMinutes, parseHostMode } from '@/lib/education/teacherHostHref';
 import { QUICK_PRESENTATION_FLOW } from '@/components/education/lobby/quickLaunchProvision';
 import { REHEARSE_ENTRY_PARAM } from '@/lib/education/rehearsal';
+import { trackRepeatClassOpenedFromUrl } from '@/lib/education/repeatClassTelemetry';
 import { parseQuizQuestions, parseQuizSeconds, parseSessionPack, parseSessionPreset } from '@/components/education/lobby/sessionRunParams';
 import { cn } from '@/lib/utils';
 import { LIVE_SURFACE_PREVIEW_KINDS, type LiveSurfacePreviewKind } from './previewKinds';
@@ -141,6 +142,11 @@ function ClassroomGameInner() {
   // Setting up a game is not gameplay: keep the floating in-game mute button off
   // the teacher shell, where it sat on top of the class picker.
   useEffect(() => registerHeaderAudioControl(), [registerHeaderAudioControl]);
+  // Opened from the "same class, same time" email: counted once per page load.
+  useEffect(() => {
+    if (searchParams) trackRepeatClassOpenedFromUrl(new URLSearchParams(searchParams.toString()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per landing, not per param change
+  }, []);
 
   if (isChecking || authLoading) {
     if (flow === QUICK_LAUNCH_FLOW) return <QuickLaunchStage />;
