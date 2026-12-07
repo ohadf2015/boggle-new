@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WORD_SCORES } from '@/shared/utils/scoring';
-import { GAME_PRESETS } from '@/components/multiplayer/lobby/gamePresets';
+import { DEFAULT_TIMER } from '@/shared/constants/gameConstants';
 import { RuLanding } from '@/components/landing/ru/RuLanding';
 import { CompareTable, Section, Steps, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
@@ -99,7 +99,7 @@ export default async function Page({ params }: PageProps) {
             поднимайтесь в таблице лидеров. В отличие от настольного эрудита по очереди, здесь все играют одновременно в
             реальном времени — со счётом в прямом эфире и цепочками комбо. Чтобы сыграть с другом, откройте
             lexiclash.live/ru/multiplayer, нажмите «Создать комнату» и отправьте ему ссылку или код комнаты — раунд по
-            умолчанию длится {GAME_PRESETS.fast.timer * 60} секунд.
+            умолчанию длится {DEFAULT_TIMER} секунд.
           </p>
         ),
         art: LANDING_ART.trophy('Маскот LexiClash с кубком победителя'),
@@ -138,7 +138,7 @@ export default async function Page({ params }: PageProps) {
               ),
             },
             { title: 'Отправьте друзьям ссылку или код комнаты. Скачивать ничего не нужно, игра открывается в браузере.' },
-            { title: `Когда все зашли, запускайте раунд. По умолчанию он длится ${GAME_PRESETS.fast.timer * 60} секунд, и все ищут слова одновременно, без очереди.` },
+            { title: `Когда все зашли, запускайте раунд. По умолчанию он длится ${DEFAULT_TIMER} секунд, и все ищут слова одновременно, без очереди.` },
             { title: 'Если друзей рядом нет, сыграйте против ботов или случайных соперников, а комнату с друзьями соберите потом.' },
           ]}
         />
