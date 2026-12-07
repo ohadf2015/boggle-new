@@ -89,8 +89,16 @@ export async function shareQuickResult({
     t,
   })}\n`;
 
+  const shareText = `${text}${url}`;
+  // Desktop Chrome/Edge share targets keep `text` and drop the separate `url`
+  // field. The link has to be in the text or it never leaves the device.
   const hadShareSheet = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-  const outcome = await shareWithFallback({ title: t('quickPlay.solo.shareTitle'), text, url });
+  const outcome = await shareWithFallback({
+    title: t('quickPlay.solo.shareTitle'),
+    text: shareText,
+    url,
+    clipboardText: shareText,
+  });
 
   // Guests have no row, but the share still happened — the funnel was blind
   // there (quick_play_challenge_shared only fired when a row existed).
