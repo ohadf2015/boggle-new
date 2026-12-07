@@ -200,6 +200,8 @@ export function HomeHero({
           currentCount={classrooms.length}
           limit={classLimit}
           reason="class_limit"
+          studentTotal={classrooms.reduce((n, c) => n + (c.member_count ?? 0), 0)}
+          classCount={classrooms.length}
         />
       ) : null}
 

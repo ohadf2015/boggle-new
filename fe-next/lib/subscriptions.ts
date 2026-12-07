@@ -12,7 +12,8 @@ import { getTierConfig } from './education/tierConfig'
 import { FREE_TIER_LIMITS } from './education/freeTierLimits'
 import { resolveProEntitlement, type SubscriptionSource } from './education/proGrant'
 import { teacherHasProAccess } from './education/accessTrialServer'
-import { seatVerdict } from './education/liveLessonSeats'
+import { seatVerdict } from '@/lib/education/liveLessonSeats'
+import { readFreeCapSeatCount } from '@/lib/education/activeSeatCount'
 
 export type SubscriptionStatus = 'active' | 'past_due' | 'canceled' | 'paused' | 'trialing'
 export type Tier = 'free' | 'pro'
@@ -207,7 +208,8 @@ export async function canAddStudent(
     .eq('classroom_id', classroomId)
     .neq('student_id', teacherId)
 
-  const currentCount = count || 0
+  const activeCount = await readFreeCapSeatCount(admin, classroomId)
+  const currentCount = activeCount ?? (count || 0)
 
   if (await teacherHasProAccess(teacherId, subscription)) {
     return { allowed: true, currentCount, limit: null }

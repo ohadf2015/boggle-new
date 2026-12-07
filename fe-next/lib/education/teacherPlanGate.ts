@@ -55,3 +55,60 @@ export function hasProAccess(state: { hasPro: boolean; accessTrialExpires: strin
   const end = state.accessTrialExpires ? Date.parse(state.accessTrialExpires) : NaN;
   return Number.isFinite(end) && end > nowMs;
 }
+
+/**
+ * The at-cap wall should open a trial checkout unless we already know the
+ * teacher cannot have one. The checkout route still refuses a second trial
+ * (`polarTrialBlocked`); sending `trial: false` here is what charged a teacher
+ * who had never trialed.
+ */
+export function capCheckoutRequestsTrial(state: {
+  trialUsed?: boolean;
+  accessTrialEnded?: boolean;
+  hasPro?: boolean;
+}): boolean {
+  if (state.hasPro === true) return false;
+  if (state.trialUsed === true) return false;
+  if (state.accessTrialEnded === true) return false;
+  return true;
+}
+
+/** Anonymous guest seats older than this, with no play in the window, are not a free-cap seat. */
+export const ACTIVE_GUEST_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+
+export interface FreeCapSeat {
+  /** The teacher's own membership is a preview, not a student seat. */
+  isTeacher?: boolean;
+  isRehearsal?: boolean;
+  /** Anonymous guest account. Named/registered students are false. */
+  anonymous?: boolean;
+  joinedAt?: string | null;
+  /** Last play (`profiles.last_game_at`). Presence alone does not count as play. */
+  lastPlayedAt?: string | null;
+}
+
+function withinWindow(iso: string | null | undefined, nowMs: number): boolean {
+  if (!iso) return false;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) && nowMs - ms < ACTIVE_GUEST_WINDOW_MS && ms <= nowMs + 60_000;
+}
+
+/**
+ * Whether one roster row fills a free-cap seat.
+ * Rehearsal and named students count as they do today. An anonymous guest
+ * counts only if they joined or played in the last 14 days.
+ */
+export function seatCountsTowardFreeCap(seat: FreeCapSeat, nowMs: number): boolean {
+  if (seat.isTeacher) return false;
+  if (seat.isRehearsal) return true;
+  if (seat.anonymous !== true) return true;
+  return withinWindow(seat.joinedAt, nowMs) || withinWindow(seat.lastPlayedAt, nowMs);
+}
+
+export function countActiveFreeSeats(seats: readonly FreeCapSeat[], nowMs: number): number {
+  let n = 0;
+  for (const seat of seats) {
+    if (seatCountsTowardFreeCap(seat, nowMs)) n += 1;
+  }
+  return n;
+}

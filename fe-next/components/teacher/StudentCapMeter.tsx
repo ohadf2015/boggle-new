@@ -17,7 +17,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
-import { hasProAccess, isFreePlanUsageBlocked } from '@/lib/education/teacherPlanGate';
+import { hasProAccess, isFreePlanUsageBlocked, capCheckoutRequestsTrial } from '@/lib/education/teacherPlanGate';
 import { TEACHER_PRO_MILESTONE_MIN_STUDENTS } from '@/lib/education/teacherProMilestone';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import {
@@ -67,6 +67,7 @@ export function StudentCapMeter({
   const limit = FREE_TIER_LIMITS.studentsPerClass;
   const atCap = isFreePlanUsageBlocked(hasPro, count, limit);
   const showCta = !pro.loading && shouldShowStudentCapUpgradeCta(count, hasPro);
+  const trialEligible = capCheckoutRequestsTrial(pro);
   const [gateOpen, setGateOpen] = useState(false);
   const headsUp = rosterHeadsUp(count, limit);
 
@@ -94,7 +95,9 @@ export function StudentCapMeter({
 
   const ctaClass = 'inline-flex min-h-11 items-center text-start font-neo-body text-sm font-bold text-edu-ink underline decoration-2 underline-offset-4 hover:text-edu-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-edu-line';
   const ctaLabel = atCap
-    ? t('academy.classes.proCta', 'Get Pro: {{price}}/mo', { price: `$${TEACHER_PRO_PRICE_USD}` })
+    ? trialEligible
+      ? t('teacher.classroom.capTrialCta', 'Try Pro free for 14 days')
+      : t('academy.classes.proCta', 'Get Pro: {{price}}/mo', { price: `$${TEACHER_PRO_PRICE_USD}` })
     : t('academy.classes.proUnlocks', 'Pro adds class analytics + printable reports');
 
   return (
@@ -109,9 +112,8 @@ export function StudentCapMeter({
               {classroomName}
             </span>
           ) : null}
-          {t('teacher.classroom.studentCap', '{{count}} / {{limit}} students', {
+          {t('teacher.classroom.studentCapActive', '{{count}} active students', {
             count: String(count),
-            limit: String(limit),
           })}
         </p>
         {showCta ? (
@@ -167,10 +169,10 @@ export function StudentCapMeter({
           className="w-full border-s-4 border-edu-ink bg-edu-paper/60 ps-2 font-neo-body text-sm font-bold text-edu-ink"
         >
           {headsUp === 'ceiling'
-            ? t('teacher.classroom.studentCapHeadsUpCeiling', 'New students can\'t join until you remove students who left, or get Pro.')
+            ? t('teacher.classroom.studentCapHeadsUpCeiling', 'New students can\'t join until you get Pro. Seats from past lessons that haven\'t played in 14 days no longer count.')
             : headsUp === 'over'
-              ? t('teacher.classroom.studentCapHeadsUpOver', '{{over}} joined past the free limit during live games. New students can join only while a game is live. Remove students who left to free seats.', { over: String(count - limit) })
-              : t('teacher.classroom.studentCapHeadsUpFull', 'Roster full. New students can still join while a game is live. Remove students who left to free seats.')}
+              ? t('teacher.classroom.studentCapHeadsUpOver', '{{over}} joined past the free limit during live games. New students can join only while a game is live.', { over: String(count - limit) })
+              : t('teacher.classroom.studentCapHeadsUpFull', 'Roster full. New students can still join while a game is live.')}
         </p>
       ) : null}
       <ClassLimitUpsellModal
@@ -179,6 +181,7 @@ export function StudentCapMeter({
         currentCount={count}
         limit={limit}
         reason="student_limit"
+        studentTotal={count}
       />
     </div>
   );

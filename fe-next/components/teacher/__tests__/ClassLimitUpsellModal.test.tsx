@@ -35,6 +35,9 @@ vi.mock('@/lib/education/postTeacherProCheckout', async (importOriginal) => ({
   goToPolarCheckout: (...args: unknown[]) => goToPolarCheckout(...args),
 }));
 
+const mockUseTeacherPro = vi.fn();
+vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => mockUseTeacherPro() }));
+
 vi.mock('react-hot-toast', () => ({
   default: { error: vi.fn(), success: vi.fn() },
 }));
@@ -79,6 +82,14 @@ describe('ClassLimitUpsellModal', () => {
     goToPolarCheckout.mockClear();
     postTeacherProCheckout.mockReset();
     postTeacherProCheckout.mockResolvedValue({ ok: true, url: 'https://polar.example/checkout' });
+    mockUseTeacherPro.mockReturnValue({
+      hasPro: false,
+      loading: false,
+      known: true,
+      trialUsed: false,
+      accessTrialEnded: false,
+      refresh: vi.fn(),
+    });
   });
 
   it('shows a pointer cursor on every clickable control', () => {
@@ -119,7 +130,7 @@ describe('ClassLimitUpsellModal', () => {
     });
   });
 
-  it('POSTs the same Polar checkout the trial countdown CTA uses', async () => {
+  it('sends trial:true on the class wall when the teacher has never trialed', async () => {
     render(
       <ClassLimitUpsellModal isOpen={true} onClose={vi.fn()} currentCount={2} limit={2} />,
     );
@@ -127,9 +138,29 @@ describe('ClassLimitUpsellModal', () => {
     fireEvent.click(screen.getByTestId('plan-gate-upgrade'));
 
     await waitFor(() => {
-      expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, { trial: false, locale: 'en', placement: 'class_limit_modal' });
+      expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, { trial: true, locale: 'en', placement: 'class_limit_modal' });
     });
     expect(goToPolarCheckout).toHaveBeenCalledWith('https://polar.example/checkout');
+  });
+
+  it('sends trial:false on the class wall once the trial is used', async () => {
+    mockUseTeacherPro.mockReturnValue({
+      hasPro: false,
+      loading: false,
+      known: true,
+      trialUsed: true,
+      accessTrialEnded: false,
+      refresh: vi.fn(),
+    });
+    render(
+      <ClassLimitUpsellModal isOpen={true} onClose={vi.fn()} currentCount={2} limit={2} reason="class_limit" />,
+    );
+
+    fireEvent.click(screen.getByTestId('plan-gate-upgrade'));
+
+    await waitFor(() => {
+      expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, { trial: false, locale: 'en', placement: 'class_limit_modal' });
+    });
   });
 
   it('emits teacher_plan_gate_shown with surface and limit_type when the class wall opens', () => {
@@ -190,7 +221,7 @@ describe('ClassLimitUpsellModal', () => {
         limit: 50,
       }));
     });
-    expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, { trial: false, locale: 'en', placement: 'student_limit_modal' });
+    expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, { trial: true, locale: 'en', placement: 'student_limit_modal' });
   });
 
   it('shows a concrete sample of what Pro adds to every class, not just a bullet list', () => {

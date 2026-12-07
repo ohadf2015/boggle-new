@@ -18,6 +18,7 @@ import { freeStudentCap } from '@/lib/education/teacherPlanGate';
 import { attributionBody } from '@/utils/eventContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { PRO_BANNER_CTA, ProBanner, ProShine } from './pro/ProBanner';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 /** Matches the dashboard impression source in PageClient. */
 export const PENDING_CHECKOUT_PLACEMENT = 'dashboard_pending_checkout';
@@ -127,6 +128,10 @@ export function PendingCheckoutBanner({
     });
   }, [unpaidReturn, startedAt, mode]);
 
+  useEffect(() => {
+    beaconBillingBanner({ banner: 'pending_checkout', action: 'shown' });
+  }, []);
+
   const handleResume = useCallback(async () => {
     if (pending) return;
     if (isCheckoutBlockedInApp()) {
@@ -134,6 +139,7 @@ export function PendingCheckoutBanner({
       return;
     }
     trackGrowthEvent('pending_checkout_clicked', { mode, placement: PENDING_CHECKOUT_PLACEMENT });
+    beaconBillingBanner({ banner: 'pending_checkout', action: 'clicked', locale: language });
     signal({ event: 'pending_checkout_clicked', mode, placement: PENDING_CHECKOUT_PLACEMENT });
     setPending(true);
     try {
