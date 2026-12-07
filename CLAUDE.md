@@ -8,7 +8,7 @@ The app is `fe-next/` (Next.js 16 App Router + an Express/Socket.IO server in th
 - Tests for what you touched: `npx vitest related <files> --run` (backend files: add `--config backend/vitest.config.ts`). Read the "Tests N passed" line: "No test files found" exits 0 and proves nothing.
 - Types: `NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit` (a bare run can die out of memory and print 0 errors). Needs `npx tsx scripts/build-i18n-assets.ts --skip-brotli` once in a fresh worktree.
 - Lint: `npx eslint <files>`. Full `npm run test` / `npm run build` once, before merge.
-- SEO snippets: `node scripts/ci/check-seo-freeze.mjs origin/master HEAD` (no arguments only checks uncommitted edits).
+- SEO snippets: `node scripts/ci/check-seo-freeze.mjs` (checks every commit on the branch since origin/master).
 
 ## Always
 - UI text through `t('key')`, with the key in all 6 locales (en he sv ja es ru; Hebrew is RTL, check `?locale=he`).
