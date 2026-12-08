@@ -6,9 +6,8 @@
  * (word reaches target length) and disappears (on submit) the clue box height
  * changes and the grid below jumps.
  *
- * FIX: the warning lives inside a permanently-rendered slot with a min-height
- * floor (mirroring the legend row in the same component). The slot is always
- * present so toggling the warning text never reflows siblings.
+ * FIX: the warning lives in the status line under the clues, which always renders
+ * with a min-height floor, so toggling the warning never reflows siblings.
  */
 
 import React from 'react';
@@ -41,25 +40,19 @@ describe('SurvivalClueBoxes - warning reserved space (no layout shift)', () => {
     t: (key: string) => key,
   };
 
-  it('always renders the reserved warning slot regardless of matchesTargetLength', () => {
+  it('shows the warning in the status line, which is always rendered', () => {
     const { rerender } = render(
       <SurvivalClueBoxes {...baseProps} matchesTargetLength={false} />
     );
-    // Slot present even when no warning is shown — reserves the height.
-    expect(screen.getByTestId('match-target-warning-slot')).toBeInTheDocument();
-    // No warning content yet.
+    expect(screen.getByTestId('clue-status-row')).toBeInTheDocument();
     expect(screen.queryByTestId('match-target-warning')).not.toBeInTheDocument();
 
     rerender(<SurvivalClueBoxes {...baseProps} matchesTargetLength={true} />);
-    // Same slot still present; now it holds the warning.
-    expect(screen.getByTestId('match-target-warning-slot')).toBeInTheDocument();
-    expect(screen.getByTestId('match-target-warning')).toBeInTheDocument();
+    expect(screen.getByTestId('clue-status-row')).toContainElement(screen.getByTestId('match-target-warning'));
   });
 
-  it('reserved slot carries a min-height floor so it occupies space when empty', () => {
+  it('the status line carries a min-height floor so it occupies space when empty', () => {
     render(<SurvivalClueBoxes {...baseProps} matchesTargetLength={false} />);
-    const slot = screen.getByTestId('match-target-warning-slot');
-    // The reserved floor (min-h-*) is what prevents the collapse-on-submit shift.
-    expect(slot.className).toMatch(/min-h-/);
+    expect(screen.getByTestId('clue-status-row').className).toMatch(/min-h-/);
   });
 });

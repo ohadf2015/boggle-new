@@ -194,9 +194,7 @@ export function HuntBoard({
             className={styles.tile}
             style={cellStyle(undefined, r, c)}
           >
-            <span className={styles.face}>
-              <span className={styles.glint} />
-            </span>
+            <span className={styles.face} />
           </div>
         )),
       ),

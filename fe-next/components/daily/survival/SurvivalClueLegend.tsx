@@ -47,11 +47,11 @@ interface KnownLettersDisplayProps {
   /** The empty-state line. */
   cue: string;
   t: (key: string) => string;
-  /** Phones: keep the space but let the spends-a-try warning sit on top. */
-  hideOnCramped?: boolean;
+  /** Keep the space but let the spends-a-try warning sit on top. */
+  covered?: boolean;
 }
 
-export const KnownLettersDisplay: React.FC<KnownLettersDisplayProps> = ({ letters, noCluesYet, cue, t, hideOnCramped = false }) => {
+export const KnownLettersDisplay: React.FC<KnownLettersDisplayProps> = ({ letters, noCluesYet, cue, t, covered = false }) => {
   const classroom = useClassroomBoard();
   return (
   <AdaptiveMotion.div
@@ -60,7 +60,7 @@ export const KnownLettersDisplay: React.FC<KnownLettersDisplayProps> = ({ letter
     animate={{ opacity: 1 }}
     exit={{ opacity: 0 }}
     transition={{ duration: 0.15 }}
-    className={hideOnCramped ? "flex flex-col items-center gap-0.5 mt-0.5 cramped:invisible" : "flex flex-col items-center gap-0.5 mt-0.5"}
+    className={covered ? "flex flex-col items-center gap-0.5 mt-0.5 invisible" : "flex flex-col items-center gap-0.5 mt-0.5"}
   >
     {/* Empty-state cue: the blank boxes don't explain themselves, so when no
         clue has been revealed yet we say HOW to reveal them — spell words on the

@@ -88,16 +88,16 @@ describe('daily word hunt: every verdict names its word', () => {
     global.fetch = vi.fn(async () => new Response(JSON.stringify({ isValid: false, source: 'dictionary' }))) as unknown as typeof fetch;
     const { result, showToast } = setup();
     act(() => result.current.handleWordSubmit('hous'));
-    await waitFor(() => expect(showToast).toHaveBeenCalledWith('not-in-dictionary', 'wordVerdict.withPenalty{"reason":"wordVerdict.notAWord","n":4}', 'HOUS'));
+    await waitFor(() => expect(showToast).toHaveBeenCalledWith('not-in-dictionary', 'wordVerdict.notAWord', 'HOUS'));
     act(() => result.current.handleWordSubmit('hous'));
-    await waitFor(() => expect(showToast).toHaveBeenCalledWith('not-in-dictionary', 'wordVerdict.withPenalty{"reason":"wordVerdict.notAWordAgain","n":4}', 'HOUS'));
+    await waitFor(() => expect(showToast).toHaveBeenCalledWith('not-in-dictionary', 'wordVerdict.notAWordAgain', 'HOUS'));
   });
 
-  it('Given penalty mode and a word off the board, Then the reason carries its life cost', () => {
+  it('Given a word off the board, Then the reason is plain and carries no life cost', () => {
     onBoard.mockReturnValue(false);
     const { result, showToast } = setup();
     act(() => result.current.handleWordSubmit('hose'));
-    expect(showToast).toHaveBeenCalledWith('not-on-board', 'wordVerdict.withPenalty{"reason":"wordVerdict.notOnBoard","n":5}', 'HOSE');
+    expect(showToast).toHaveBeenCalledWith('not-on-board', 'wordVerdict.notOnBoard', 'HOSE');
   });
 
   it('Given a word the dictionary rejects, When the answer lands, Then the verdict carries the word', async () => {

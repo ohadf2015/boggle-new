@@ -111,14 +111,14 @@ describe('DailyWordHuntSurvival word feedback', () => {
     global.fetch = vi.fn().mockResolvedValue({ ok: false, json: async () => ({}) }) as unknown as typeof fetch;
   });
 
-  it('Given a word that is not on the board, When submitted, Then the stage gives the reason once and the pill row stays empty', async () => {
-    // A player past their first games pays the penalty, and the stage says so.
+  it('Given an experienced player and a word that is not on the board, When submitted, Then the stage gives the reason once, with no life cost, and the pill row stays empty', async () => {
     localStorage.setItem('lexiclash_daily_challenge_progress', JSON.stringify({ challengesCompleted: 5 }));
     renderHunt();
     type('ht');
     fireEvent.keyDown(document, { key: 'Enter' });
     await waitFor(() => expect(screen.getByTestId('hunt-stage-reason')).toBeInTheDocument());
-    expect(screen.getByTestId('hunt-stage-reason').textContent).toContain('wordVerdict.withPenalty');
+    expect(screen.getByTestId('hunt-stage-reason').textContent).toContain('wordVerdict.notOnBoard');
+    expect(screen.getByTestId('hunt-stage-reason').textContent).not.toContain('withPenalty');
     expect(screen.queryByTestId('hunt-feedback-pill')).toBeNull();
     localStorage.removeItem('lexiclash_daily_challenge_progress');
   });

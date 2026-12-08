@@ -301,6 +301,7 @@ export const WordHuntResultsContent: React.FC<WordHuntResultsContentProps> = ({
               avgWordLength: lengths.length ? Math.round((lengths.reduce((a, b) => a + b, 0) / lengths.length) * 10) / 10 : 0,
               longestWordLength: lengths.length ? Math.max(...lengths) : 0,
               attemptsToFind: result.attemptsUsed,
+              mode: 'daily',
             }} />
           </div>
           {!isGuest && <DailyInsightStack mode="word_hunt" date={puzzleDate} />}

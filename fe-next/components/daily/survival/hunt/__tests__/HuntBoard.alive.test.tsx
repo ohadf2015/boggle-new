@@ -75,8 +75,14 @@ describe('Word Hunt board feels alive', () => {
     expect(pathCentre([])).toBeNull();
   });
 
-  it('Then the idle sweep, the wave and the drop-in are all in the stylesheet, and still under reduced motion', () => {
-    for (const name of ['glintSweep', 'idleBob', 'boardWave', 'tileDrop', 'winFlip', 'lossSink', 'shockRing', 'sparkFly']) {
+  it('Then an idle board holds still: no light sweeping the tiles, no bob after it', () => {
+    const { container } = board({});
+    expect(container.querySelector('[data-tile] span span')).toBeNull();
+    expect(css).not.toMatch(/glint|idleBob/);
+  });
+
+  it('Then the wave and the drop-in are in the stylesheet, and still under reduced motion', () => {
+    for (const name of ['boardWave', 'tileDrop', 'winFlip', 'lossSink', 'shockRing', 'sparkFly']) {
       expect(css).toMatch(new RegExp(`@keyframes ${name}\\b`));
     }
     expect(css).toMatch(/prefers-reduced-motion[^{]*\{\s*\.wrap \*, \.tray \{ animation: none !important/);

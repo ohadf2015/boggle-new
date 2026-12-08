@@ -93,39 +93,6 @@
   pointer-events: none;
 }
 
-.glint {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Idle: a light sweeps across the board every few seconds, corner to corner. */
-.glint::before {
-  content: '';
-  position: absolute;
-  top: -30%;
-  bottom: -30%;
-  left: -70%;
-  width: 45%;
-  background: linear-gradient(100deg, transparent 0%, rgba(122, 162, 255, 0.75) 45%, rgba(255, 255, 255, 0.9) 55%, transparent 100%);
-  transform: translateX(0) skewX(-18deg);
-  opacity: 0;
-}
-
-.tray[data-phase='idle']:not([data-outcome]):not([data-enter]) .tile:not([data-sel]):not([data-eliminated='true']) .glint::before {
-  animation: glintSweep 7s ease-in-out infinite;
-  animation-delay: calc(1.4s + var(--w) * 70ms);
-}
-
-/* …and the tiles it passes bob up after it, so a board left alone still breathes. */
-.tray[data-phase='idle']:not([data-outcome]):not([data-enter]) .tile:not([data-sel]):not([data-state]),
-.tray[data-phase='idle']:not([data-outcome]):not([data-enter]) .glyph:not([data-sel]):not([data-state]) {
-  animation: idleBob 7s ease-in-out infinite;
-  animation-delay: calc(1.4s + var(--w) * 70ms);
-}
-
 .face::after {
   content: '';
   position: absolute;
@@ -428,16 +395,6 @@
   .wrap *, .tray { animation: none !important; transition: none !important; }
 }
 
-@keyframes idleBob {
-  0%, 9%, 100% { transform: translateY(0); }
-  4% { transform: translateY(-4px) rotate(calc(var(--tilt) * 0.5)); }
-}
-@keyframes glintSweep {
-  0% { opacity: 0; transform: translateX(0) skewX(-18deg); }
-  2% { opacity: 1; }
-  11% { opacity: 1; transform: translateX(420%) skewX(-18deg); }
-  12%, 100% { opacity: 0; transform: translateX(420%) skewX(-18deg); }
-}
 @keyframes tierFlash {
   0% { opacity: 1; transform: scale(0.99); }
   100% { opacity: 0; transform: scale(1.05); }

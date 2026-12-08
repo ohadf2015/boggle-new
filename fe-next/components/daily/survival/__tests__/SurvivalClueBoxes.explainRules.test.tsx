@@ -67,11 +67,11 @@ describe('SurvivalClueBoxes - explainRules', () => {
     expect(screen.getByTestId('hunt-goal').dataset.tone).toBe('danger');
   });
 
-  it('Given a phone, Then the spends-a-try warning also shows in the row phones keep visible', () => {
+  it('Given a word of the hidden length, Then the spends-a-try warning shows on every screen size', () => {
     render(<SurvivalClueBoxes {...baseProps} explainRules matchesTargetLength />);
-    const compact = screen.getByTestId('match-target-warning-compact');
-    expect(compact.textContent).toContain('wordHunt.survival.matchesTargetWarning');
-    expect(compact.className).toContain('cramped:flex');
+    const warning = screen.getByTestId('match-target-warning');
+    expect(warning.textContent).toContain('wordHunt.survival.matchesTargetWarning');
+    expect(warning.className).not.toMatch(/\bhidden\b/);
   });
 
   it('leaves multiplayer copy alone when the rules are not asked for', () => {

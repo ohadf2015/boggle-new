@@ -8,8 +8,6 @@ import type { FeedbackType, WordDiscovery, TargetAttempt } from './types';
 import type { SurvivalAction } from './survivalGameReducer';
 import {
   MAX_ATTEMPTS,
-  INVALID_WORD_PENALTY,
-  NOT_IN_DICTIONARY_PENALTY,
   FEEDBACK_OVERLAY_DURATION,
   WORD_CHECK_TIMEOUT_MS,
   getLifeBonusForWord,
@@ -52,8 +50,6 @@ export interface UseSurvivalWordSubmissionProps {
   lifeAnimationTimeout: SafeTimeout;
   // Ref for game over callback
   handleGameOverRef: React.MutableRefObject<((won: boolean, finalAttempts?: TargetAttempt[]) => void) | null>;
-  /** First games: a non-word or off-board swipe is named but costs no life. */
-  forgiveMisses?: boolean;
 }
 
 type DiscoveryOutcome = 'accepted' | 'invalid' | 'unavailable' | 'rejected';
@@ -82,7 +78,6 @@ export function useSurvivalWordSubmission({
   feedbackTimeout,
   lifeAnimationTimeout,
   handleGameOverRef,
-  forgiveMisses = false,
 }: UseSurvivalWordSubmissionProps): SurvivalWordSubmissionActions {
   // Callback refs for circular dependencies
   const handleTargetAttemptRef = useRef<((word: string, target: string, missAlreadyNamed?: boolean) => void) | null>(null);
@@ -99,13 +94,9 @@ export function useSurvivalWordSubmission({
   isGameOverRef.current = isGameOver;
   const inFlightRef = useRef<Set<string>>(new Set());
 
-  // A miss costs life, except in a player's first games, where it is only named.
-  const chargeMiss = useCallback((penalty: number) => {
-    if (!forgiveMisses) dispatch({ type: 'ADJUST_LIFE', payload: { delta: -penalty } });
-  }, [forgiveMisses, dispatch]);
+
   const verdicts = useWordVerdict({ t, playRejectedSound: playWordRejectedSound, resetKey: grid });
   const { announceWordResult } = useAnnouncer();
-  const missCost = useCallback((penalty: number) => (forgiveMisses ? 0 : penalty), [forgiveMisses]);
 
   const validateWordInDictionary = useCallback(async (word: string): Promise<WordVerdict> => {
     if (word.toLowerCase() === targetWord.toLowerCase()) return 'valid';
@@ -164,7 +155,6 @@ export function useSurvivalWordSubmission({
       return;
     }
 
-    dispatch({ type: 'ADJUST_LIFE', payload: { delta: -INVALID_WORD_PENALTY } });
     if (!missAlreadyNamed) showToast('target-attempt', t('tutorial.wordHunt.lesson.guessWrong'), word);
 
     const targetAttemptCount = newAttempts.filter(a => !a.isDiscovery).length;
@@ -223,8 +213,7 @@ export function useSurvivalWordSubmission({
     }
 
     if (!isWordOnBoard(word, grid, language)) {
-      chargeMiss(INVALID_WORD_PENALTY);
-      showToast('not-on-board', verdicts.reject(word, 'not-on-board', { penalty: missCost(INVALID_WORD_PENALTY) }).message, word);
+      showToast('not-on-board', verdicts.reject(word, 'not-on-board').message, word);
       recordNotOnBoard(word, language, 'daily_word_hunt');
       return 'rejected';
     }
@@ -243,8 +232,7 @@ export function useSurvivalWordSubmission({
       return 'unavailable';
     }
     if (verdict === 'invalid') {
-      chargeMiss(NOT_IN_DICTIONARY_PENALTY);
-      showToast('not-in-dictionary', verdicts.reject(word, 'not-a-word', { penalty: missCost(NOT_IN_DICTIONARY_PENALTY) }).message, word);
+      showToast('not-in-dictionary', verdicts.reject(word, 'not-a-word').message, word);
       recordNotInDictionary(word, language, 'daily_word_hunt');
       return 'invalid';
     }
@@ -288,7 +276,7 @@ export function useSurvivalWordSubmission({
     verdicts.clearRepeat();
     showToast('valid-word', bonusMessage, word);
     return 'accepted';
-  }, [grid, language, targetWord, playWordAcceptedSound, showToast, t, validateWordInDictionary, clueActions, lifeAnimationTimeout, dispatch, chargeMiss, verdicts, missCost]);
+  }, [grid, language, targetWord, playWordAcceptedSound, showToast, t, validateWordInDictionary, clueActions, lifeAnimationTimeout, dispatch, verdicts]);
 
   // Handle word submission (main entry point)
   const handleWordSubmit = useCallback((word: string) => {
@@ -321,8 +309,7 @@ export function useSurvivalWordSubmission({
           }
         });
       } else {
-        chargeMiss(INVALID_WORD_PENALTY);
-        showToast('not-on-board', verdicts.reject(displayWord, 'not-on-board', { penalty: missCost(INVALID_WORD_PENALTY) }).message, displayWord);
+        showToast('not-on-board', verdicts.reject(displayWord, 'not-on-board').message, displayWord);
         recordNotOnBoard(displayWord, language, 'daily_word_hunt');
       }
     } else {
@@ -330,7 +317,7 @@ export function useSurvivalWordSubmission({
         if (outcome === 'accepted') handleDiscoveryFeedbackRef.current?.(displayWord, targetWord.toUpperCase());
       });
     }
-  }, [isGameOver, targetWord, grid, language, showToast, t, chargeMiss, verdicts, announceWordResult, missCost]);
+  }, [isGameOver, targetWord, grid, language, showToast, t, verdicts, announceWordResult]);
 
   const handleTooShort = useCallback((word: string) => {
     if (isGameOverRef.current) return;

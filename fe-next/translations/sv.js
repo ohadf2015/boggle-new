@@ -8338,9 +8338,9 @@ const sv = {
 "guessWinTitle": "Du hittade det!",
 "guessWinBody": "Det är hela spelet. Det riktiga brädet är större.",
 "readyTitle": "Du är redo",
-"ruleLife": "Ditt liv sjunker. Hitta korta ord för att fylla på.",
+"ruleLife": "Ditt liv börjar sjunka efter ditt första ord. Hitta korta ord för att fylla på.",
 "ruleClues": "Alla andra ord är gratis och visar bokstäver.",
-"ruleGuess": "Ett ord lika långt som det dolda ordet är en gissning. Du har {tries}, och fel kostar liv."
+"ruleGuess": "Ett ord lika långt som det dolda ordet är en gissning. Du har {tries}. Fel gissning använder ett försök, inte liv."
 }
 },
     "welcome": {
@@ -20819,6 +20819,7 @@ const sv = {
     "accuracyDrainsLife": "{{invalid}} ogiltiga ord ({{accuracy}}% träffsäkerhet). Varje miss kostar liv. Satsa på säkra ord och spara riskfyllda gissningar tills livet är fullt.",
     "longerWordsSurvive": "Ditt snittord var {{avg}} bokstäver. Ord med 5+ bokstäver ger 2-3x mer poäng och mer liv tillbaka.",
     "shortWordsBetweenGuesses": "Hitta 2-3 korta ord mellan målgissningarna för att fylla på livet. Då överlever du felgissningar.",
+    "dailyExploreFree": "Missar kostar ingenting här. Testa ord du är osäker på: varje riktigt ord ger en ledtråd och fyller på livet.",
     "firstFinderPush": "Du hittade det först med {{words}} ord. För ännu mer poäng: samla ord på brädet innan du går på målet.",
     "winnerLongerWords": "Du vann, men ditt snittord var {{avg}} bokstäver. Sikta på 5+ bokstäver. De ger 2-3x mer poäng.",
     "winnerMoreWords": "Du vann med {{count}} ord. Skanna brädet snabbare. Prova diagonaler och baklänges.",

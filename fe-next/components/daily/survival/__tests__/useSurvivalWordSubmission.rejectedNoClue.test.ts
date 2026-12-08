@@ -57,7 +57,8 @@ describe('word hunt: a short word gives letter clues only once it is accepted', 
     answer({ isValid: false, source: 'unknown' });
     const { result, dispatch, clueActions } = setup();
     act(() => result.current.handleWordSubmit('USE'));
-    await waitFor(() => expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'ADJUST_LIFE' })));
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 50));
     expect(attemptAdded(dispatch)).toBe(false);
     expect(clueActions.updateCluesFromFeedback).not.toHaveBeenCalled();
   });

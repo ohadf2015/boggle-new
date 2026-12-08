@@ -16,6 +16,8 @@ export interface WordHuntTipInput {
    * used) but not in MP results. Drives guess-efficiency insights when known.
    */
   attemptsToFind?: number;
+  /** Daily / Quick Play: misses cost no life, so life-penalty tips do not apply. */
+  mode?: 'daily';
 }
 
 export interface WordHuntTip {
@@ -32,7 +34,7 @@ export function getWordHuntTip(stats: WordHuntTipInput): WordHuntTip {
   const {
     survived, lifeRemaining, validWordCount, invalidWordCount,
     avgWordLength, longestWordLength, rank, isFirstFinder,
-    foundTarget, attemptsToFind,
+    foundTarget, attemptsToFind, mode,
   } = stats;
 
   const totalAttempts = validWordCount + invalidWordCount;
@@ -82,6 +84,7 @@ export function getWordHuntTip(stats: WordHuntTipInput): WordHuntTip {
 
   // 4. Eliminated with decent stats → general survival tip
   if (!survived) {
+    if (mode === 'daily') return { key: 'wordHuntTips.dailyExploreFree' };
     return {
       key: 'wordHuntTips.shortWordsBetweenGuesses',
     };

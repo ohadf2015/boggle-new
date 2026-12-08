@@ -49,6 +49,8 @@ export interface SurvivalClueBoxesProps {
   /** The hidden word once found: its boxes turn over to it, above any guess feedback. */
   solvedWord?: string | null;
   language?: Language;
+  /** Revealed hints, shown inside the card under the clues. */
+  footer?: React.ReactNode;
 }
 
 /**
@@ -64,7 +66,7 @@ const CLUE_YELLOW = "bg-amber-400 border-neo-black text-neo-black";
 const CLUE_PLACED = "bg-transparent border-emerald-400/70 text-emerald-300";
 /** In the word, position unknown (a word longer than the hidden one). */
 const CLUE_PRESENT = "bg-transparent border-amber-400 text-amber-300";
-const CLUE_UNKNOWN = "bg-neo-navy-elevated border-dashed border-neo-white/45 text-neo-white";
+const CLUE_UNKNOWN = "bg-neo-navy border-dashed border-neo-white/45 text-neo-white";
 const CLUE_UNKNOWN_CLASSROOM = "bg-edu-tile border-dashed border-edu-line/50 text-edu-ink";
 
 /**
@@ -111,6 +113,7 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
   explainRules = false,
   solvedWord = null,
   language,
+  footer,
 }, ref) => {
   // What each box showed when the row last settled: only boxes that changed since then drop in.
   const [settled, setSettled] = useState<string[]>([]);
@@ -148,90 +151,44 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
   const showMatchWarning = matchesTargetLength && !showFeedbackOverlay;
   const showCaption = explainRules && showFeedbackOverlay && !!latestAttemptFeedback && !solvedWord;
 
+  const triesUsed = attempts.filter((a) => !a.isDiscovery).length;
+  const triesLeft = MAX_ATTEMPTS - triesUsed;
+  const triesTone = triesLeft <= 2 ? 'danger' : triesLeft <= 4 ? 'warn' : 'plain';
+
   return (
     <AdaptiveMotion.div
       ref={ref}
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       className={cn(
-        "mx-auto max-w-3xl w-full transition-[border-color,box-shadow] duration-300",
-        classroom ? "bg-edu-surface border-neo-black" : "bg-neo-navy/50 border-neo-black/20",
+        "mx-auto max-w-3xl w-full transition-[border-color] duration-200",
+        classroom ? "bg-edu-surface border-neo-black" : "bg-neo-navy-elevated border-neo-black",
         compact
           ? "px-1.5 py-px mb-0 border rounded-md"
-          : "px-3 py-2 mb-0.5 border-2 rounded-neo-lg cramped:py-px cramped:px-1.5 cramped:mb-0 cramped:border cramped:rounded-md",
+          : "px-3 pt-2 pb-1.5 mb-1 border-[3px] rounded-neo-lg shadow-hard cramped:px-2 cramped:pt-1 cramped:pb-0.5 cramped:mb-0.5 cramped:border-2 cramped:rounded-xl cramped:shadow-hard-sm",
         showFeedbackOverlay
-          ? "clue-feedback-active clue-container-attention animate-pulse ring-2 ring-neo-lime/60"
+          ? "border-neo-yellow"
           : showMatchWarning
-            ? "animate-pulse ring-2 ring-neo-pink/80 shadow-hard"
-            : isClueGaining
-              ? "clue-container-green-glow"
-              : "clue-container-glow"
+            ? "border-neo-pink"
+            : isClueGaining && "border-neo-lime",
       )}
     >
-      {/* Reserved slot — always rendered with a min-height floor so the warning
-          appearing (word reaches target length) / disappearing (on submit) never
-          reflows the boxes below. Collapses on short landscape where the warning
-          is hidden anyway. Mirrors the legend row's min-h reservation. */}
-      <div
-        data-testid="match-target-warning-slot"
-        className={cn(
-          "flex items-center justify-center",
-          compact
-            ? "hidden min-h-0 mb-0"
-            : "min-h-[1.5rem] sm:min-h-[1.75rem] mb-1 cramped:hidden cramped:min-h-0 cramped:mb-0",
-        )}
-      >
-        {showMatchWarning && (
-          <span
-            data-testid="match-target-warning"
-            className="text-center text-sm sm:text-base font-black text-neo-pink animate-neo-pop"
-            role="status"
-            aria-live="polite"
-          >
-            <AlertTriangle aria-hidden="true" className="inline h-4 w-4 me-1 -mt-0.5" />{t('wordHunt.survival.matchesTargetWarning')}
-          </span>
-        )}
-
+      <div className={cn("flex items-center justify-between gap-2", compact ? "mb-0.5" : "mb-2 cramped:mb-0.5")}>
+        <span
+          data-testid={explainRules ? 'hunt-goal' : 'hunt-tries-left'}
+          data-tone={triesTone}
+          className={cn(
+            "min-w-0 font-black leading-tight text-start",
+            compact ? "text-xs" : "text-sm sm:text-base cramped:text-xs",
+            triesTone === 'danger' ? "text-neo-red" : triesTone === 'warn' ? (classroom ? "text-edu-yellow-ink" : "text-neo-yellow") : classroom ? "text-edu-ink" : "text-neo-white",
+          )}
+        >
+          {explainRules
+            ? t('wordHunt.survival.goal', { count: targetWord.length, tries: triesLeft })
+            : `${triesLeft}/${MAX_ATTEMPTS} ${t('wordHunt.survival.triesLeft')}`}
+        </span>
+        {!compact && <TriesMeter used={triesUsed} tone={triesTone} classroom={classroom} />}
       </div>
-      {/* Tries counter - only count non-discovery attempts */}
-      {(() => {
-        const targetAttempts = attempts.filter(a => !a.isDiscovery).length;
-        const triesRemaining = MAX_ATTEMPTS - targetAttempts;
-        // The daily names its goal for the whole run, counting the tries it has left.
-        if (explainRules) {
-          const tone = triesRemaining <= 2 ? 'danger' : triesRemaining <= 4 ? 'warn' : 'plain';
-          return (
-            <div className={cn("text-center", compact ? "mb-0.5" : "mb-2 cramped:mb-0.5")}>
-              <span
-                data-testid="hunt-goal"
-                data-tone={tone}
-                className={cn(
-                  "font-black",
-                  tone === 'danger' ? "text-neo-red" : tone === 'warn' ? "text-neo-yellow" : classroom ? "text-edu-ink" : "text-neo-white",
-                  "text-base sm:text-lg cramped:text-sm",
-                )}
-              >
-                {t('wordHunt.survival.goal', { count: targetWord.length, tries: triesRemaining })}
-              </span>
-            </div>
-          );
-        }
-        return (
-          <div className={cn("text-center", compact ? "mb-0.5" : "mb-2 cramped:mb-0.5")}>
-            <span className={cn(
-              "font-black",
-              compact ? "text-sm" : "text-xl sm:text-2xl cramped:text-sm",
-              triesRemaining <= 2
-                ? "text-neo-red"
-                : triesRemaining <= 4
-                  ? (classroom ? "text-edu-yellow-ink" : "text-neo-yellow")
-                  : classroom ? "text-edu-ink" : "text-neo-white"
-            )}>
-              {triesRemaining}/{MAX_ATTEMPTS} {t('wordHunt.survival.triesLeft')}
-            </span>
-          </div>
-        );
-      })()}
 
       {/* Black boxes for target word OR Letter Feedback Overlay.
           CSS-grid stacking ([&>*]:[grid-area:1/1]) overlaps the exiting + entering
@@ -263,7 +220,7 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
       </div>
 
       {/* Legend / Known letters indicator. The floor holds the tallest state (chips + legend) so clues arriving never resize the board. */}
-      <div className={cn(
+      <div data-testid="clue-status-row" className={cn(
         "flex flex-col justify-center",
         compact ? "min-h-0" : explainRules ? "min-h-[52px] sm:min-h-[56px] cramped:min-h-[26px]" : "min-h-[52px] sm:min-h-[56px] cramped:min-h-[44px]",
       )}>
@@ -271,11 +228,12 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
             in flow next to the new one, so every release grew this panel ~50px and shrank the board. */}
         <div className="grid [&>*]:[grid-area:1/1]">
           {/* The known-letters cell is empty while a word's letters flash: it names what they mean. */}
-          {/* Phones hide the reserved warning slot above, so the spends-a-try warning shows here too. */}
           {showMatchWarning && (
             <span
-              data-testid="match-target-warning-compact"
-              className="hidden cramped:flex justify-center text-center text-xs font-black text-neo-pink animate-neo-pop"
+              data-testid="match-target-warning"
+              role="status"
+              aria-live="polite"
+              className="flex items-center justify-center text-center text-xs sm:text-sm font-black text-neo-pink animate-neo-pop"
             >
               <AlertTriangle aria-hidden="true" className="inline h-4 w-4 me-1 -mt-0.5" />{t('wordHunt.survival.matchesTargetWarning')}
             </span>
@@ -288,7 +246,7 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
           <AdaptiveAnimatePresence mode="sync">
             {!(showFeedbackOverlay && latestAttemptFeedback) && (
               <KnownLettersDisplay
-                hideOnCramped={showMatchWarning}
+                covered={showMatchWarning}
                 key="known-letters"
                 letters={board.wrongSpot}
                 noCluesYet={noCluesYet}
@@ -305,6 +263,11 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
           <FeedbackLegend t={t} hideOnCramped={showCaption || explainRules} />
         )}
       </div>
+      {footer && (
+        <div data-testid="clue-panel-footer" className="mt-1.5 pt-1.5 border-t-2 border-dashed border-neo-white/15 cramped:mt-0.5 cramped:pt-0.5">
+          {footer}
+        </div>
+      )}
     </AdaptiveMotion.div>
   );
 });
@@ -312,6 +275,26 @@ export const SurvivalClueBoxes = forwardRef<HTMLDivElement, SurvivalClueBoxesPro
 SurvivalClueBoxes.displayName = 'SurvivalClueBoxes';
 
 // Sub-components
+
+const PIP_TONE = { plain: 'bg-neo-lime', warn: 'bg-neo-yellow', danger: 'bg-neo-red' } as const;
+
+/** One pip per try: the ones left are lit, the spent ones go dark. */
+function TriesMeter({ used, tone, classroom }: { used: number; tone: keyof typeof PIP_TONE; classroom: boolean }) {
+  return (
+    <span data-testid="hunt-tries-meter" aria-hidden="true" className="flex shrink-0 items-center gap-[3px] cramped:gap-[2px]">
+      {Array.from({ length: MAX_ATTEMPTS }, (_, i) => (
+        <span
+          key={i}
+          data-pip={i < MAX_ATTEMPTS - used ? 'left' : 'used'}
+          className={cn(
+            'h-4 w-2 rounded-[3px] border-2 border-neo-black transition-colors duration-300 cramped:h-3 cramped:w-1.5 cramped:border',
+            i < MAX_ATTEMPTS - used ? PIP_TONE[tone] : classroom ? 'bg-edu-line/30' : 'bg-neo-white/15',
+          )}
+        />
+      ))}
+    </span>
+  );
+}
 
 /**
  * Normalizes feedback array to match target word length.

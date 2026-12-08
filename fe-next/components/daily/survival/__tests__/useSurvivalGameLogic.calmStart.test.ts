@@ -1,9 +1,8 @@
 // @vitest-environment happy-dom
 /**
- * First games (gentleStart): the life bar holds still until the first word is found, and a
- * swipe that is not a word, or not on the board, costs no life. New players quit after a few
- * rejected words with no word found; the penalty and the drain were punishing them for not
- * yet knowing the board.
+ * Every run: the life bar holds still until the first word is found, and a swipe that is not
+ * a word, or not on the board, costs no life. A run is for exploring the board; the drain and
+ * the miss penalty punished players for looking around before they knew it.
  */
 import { renderHook, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -62,7 +61,7 @@ async function submit(result: { current: ReturnType<typeof useSurvivalGameLogic>
   });
 }
 
-describe('useSurvivalGameLogic gentleStart', () => {
+describe('useSurvivalGameLogic calm start', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     verdict.value = 'invalid';
@@ -71,15 +70,15 @@ describe('useSurvivalGameLogic gentleStart', () => {
     vi.useRealTimers();
   });
 
-  it('Given a first game, When no word is found yet, Then the life bar holds at full', () => {
-    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps, gentleStart: true }));
+  it('Given any run, When no word is found yet, Then the life bar holds at full', () => {
+    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps }));
     act(() => { vi.advanceTimersByTime(20000); });
     expect(result.current[0].lifePoints).toBe(100);
   });
 
-  it('Given a first game, When the first word is found, Then the life bar starts to drain', async () => {
+  it('Given any run, When the first word is found, Then the life bar starts to drain', async () => {
     verdict.value = 'valid';
-    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps, gentleStart: true }));
+    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps }));
     await submit(result, 'CAT');
     expect(result.current[0].discoveredWords).toHaveLength(1);
     const afterWord = result.current[0].lifePoints;
@@ -87,24 +86,28 @@ describe('useSurvivalGameLogic gentleStart', () => {
     expect(result.current[0].lifePoints).toBeLessThan(afterWord);
   });
 
-  it('Given a first game, When the swipe is not a word, Then it costs no life', async () => {
-    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps, gentleStart: true }));
+  it('Given any run, When the swipe is not a word, Then it costs no life', async () => {
+    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps }));
     await submit(result, 'AAA');
     expect(result.current[0].feedbackType).toBe('not-in-dictionary');
     expect(result.current[0].feedbackMessage).toBe('wordVerdict.notAWord');
     expect(result.current[0].lifePoints).toBe(100);
   });
 
-  it('Given a first game, When the word is not on the board, Then it costs no life', async () => {
-    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps, gentleStart: true }));
+  it('Given any run, When the word is not on the board, Then it costs no life', async () => {
+    const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps }));
     await submit(result, 'XYZ');
     expect(result.current[0].feedbackType).toBe('not-on-board');
     expect(result.current[0].lifePoints).toBe(100);
   });
 
-  it('Given a regular game, When the swipe is not a word, Then it still costs life', async () => {
+  it('Given a word found, When a later swipe is not a word, Then it still costs no life', async () => {
+    verdict.value = 'valid';
     const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps, disableLifeDrain: true }));
+    await submit(result, 'CAT');
+    const afterWord = result.current[0].lifePoints;
+    verdict.value = 'invalid';
     await submit(result, 'AAA');
-    expect(result.current[0].lifePoints).toBe(96);
+    expect(result.current[0].lifePoints).toBe(afterWord);
   });
 });

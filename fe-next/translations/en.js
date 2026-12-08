@@ -7515,9 +7515,9 @@ const en = {
 "guessWinTitle": "You found it!",
 "guessWinBody": "That's the whole game. The real board is bigger.",
 "readyTitle": "You're ready",
-"ruleLife": "Your life drains. Find short words to refill it.",
+"ruleLife": "Your life starts to drain after your first word. Find short words to refill it.",
 "ruleClues": "Any other word is free and reveals letters.",
-"ruleGuess": "A word as long as the hidden word is a guess. You get {tries}, and a wrong one costs life."
+"ruleGuess": "A word as long as the hidden word is a guess. You get {tries}. A wrong one uses a try, not life."
 }
 },
     "welcome": {
@@ -18717,6 +18717,7 @@ const en = {
     "accuracyDrainsLife": "{{invalid}} invalid words ({{accuracy}}% accuracy). Each miss costs life. Stick to words you're sure about and save risky guesses for when your life is full.",
     "longerWordsSurvive": "Your avg word was {{avg}} letters. Words with 5+ letters score 2-3x more and give more life back. Look for prefixes like UN-, RE-, or endings like -ING, -TION.",
     "shortWordsBetweenGuesses": "Between target guesses, find 2-3 short discovery words to refill your life bar. That buffer lets you survive wrong guesses.",
+    "dailyExploreFree": "Misses are free here. Try words you're unsure about: every real word reveals a clue and refills your life.",
     "firstFinderPush": "You found it first with {{words}} words. To score even higher, rack up discovery words before going for the target. Each one adds points.",
     "winnerLongerWords": "You won, but your avg word was {{avg}} letters. Aim for 5+ letter words. They score 2-3x more and could double your score.",
     "winnerMoreWords": "You won with {{count}} words. Scan the board faster. Try reading diagonals and backwards to find words others miss.",
