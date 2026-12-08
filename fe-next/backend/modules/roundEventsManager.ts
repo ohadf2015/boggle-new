@@ -15,7 +15,7 @@ import logger from '../utils/logger.js';
 import { executeEarthquakeSequence } from '../handlers/earthquakeHandler.js';
 import { makePositionsMap, isWordOnBoard } from './wordValidator.js';
 import { emitTotalBoardWords } from './boardWordCount.js';
-import { seededRng, pickWeightedCatalyst, isLeaderMarginLarge } from './roundEventPick.js';
+import { seededRng, pickWeightedCatalyst, isLeaderMarginLarge, type CatalystType } from './roundEventPick.js';
 import { BLIZZARD_COMBO_DECAY_MULTIPLIER } from './comboDecay.js';
 import type { Language, LetterGrid } from '@/shared/types';
 
@@ -37,7 +37,7 @@ export const EVENT_CONFIG: Record<RoundEventType, { durationMs: number; warningM
   meteor: { durationMs: 12_000, warningMs: 3_000 },
 };
 
-export type CatalystType = RoundEventType | 'earthquake';
+export type { CatalystType };
 
 export const CATALYST_POOL: readonly CatalystType[] = [
   'blizzard',

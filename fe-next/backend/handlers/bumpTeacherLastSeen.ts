@@ -7,10 +7,8 @@
  * came back. The window matches the task: skip when the stored timestamp is
  * already within 5 minutes, so a burst of round starts is one write.
  *
- * Uses the service-role Supabase client the classroom recorder already holds.
- * Drizzle's profiles table does not include last_seen_at, and getDrizzleClient()
- * throws when DATABASE_URL is unset — a bump that cannot connect must not be
- * the path, and must never fail the round.
+ * Uses the service-role Supabase client the classroom recorder already holds,
+ * and must never fail the round.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Socket } from 'socket.io';

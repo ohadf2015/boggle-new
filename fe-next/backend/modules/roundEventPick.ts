@@ -1,4 +1,4 @@
-import type { CatalystType } from './roundEventsManager';
+export type CatalystType = 'blizzard' | 'lightning' | 'meteor' | 'earthquake';
 
 const CATALYSTS: readonly CatalystType[] = ['blizzard', 'lightning', 'meteor', 'earthquake'];
 // The earthquake reshuffles the board, wiping the leader's head start on it.

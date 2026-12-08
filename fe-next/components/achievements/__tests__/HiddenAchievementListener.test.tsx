@@ -14,6 +14,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
 
 vi.mock('@/utils/confettiUtils', () => ({
   fireFireworks: vi.fn(),
+  fireConfetti: vi.fn(),
 }));
 
 function fire(id: string) {

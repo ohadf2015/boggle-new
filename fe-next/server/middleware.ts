@@ -28,8 +28,6 @@ export const EXPRESS_API_ROUTES: string[] = ['/api/leaderboard', '/api/geolocati
 // rejects, so try/catch + withTimeout cannot rescue it). Add new entries when
 // adding Next-only admin POST/PUT/PATCH routes.
 const NEXT_ADMIN_BODY_ROUTES: string[] = [
-  '/api/admin/send-test-android-beta-launch',
-  '/api/admin/send-android-beta-launch-to-player',
   '/api/admin/send-test-android-release-launch',
   '/api/admin/send-android-release-launch-to-player',
   // Bulk "send to all" reads its body via request.json() too — without this it
@@ -360,9 +358,6 @@ export function requestTimeout(): RequestHandler {
     // bounds the Resend call itself to 10s, but nothing here bounds the rest
     // of the handler. Wrap with withRouteTimeout before relying on this
     // exclusion for anything beyond "no longer 408s at 30s".
-    '/api/admin/send-test-android-beta-launch',
-    '/api/admin/send-android-beta-launch-to-player',
-    '/api/admin/android-beta-launch-preview',
     '/api/admin/send-test-android-release-launch',
     '/api/admin/send-android-release-launch-to-player',
     '/api/admin/android-release-launch-preview',

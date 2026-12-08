@@ -1,20 +1,8 @@
 'use client';
 
-/**
- * InlineConfetti — CSS-only confetti burst using react-confetti-explosion.
- *
- * Ultra-lightweight (no canvas), perfect for inline celebrations
- * like achievement unlocks and streak milestones.
- *
- * @example
- * ```tsx
- * {showCelebration && <InlineConfetti />}
- * ```
- */
-
-import { memo } from 'react';
-import ConfettiExplosion from 'react-confetti-explosion';
+import { memo, useEffect, useRef } from 'react';
 import { useDevicePerformance } from '@/hooks/useDevicePerformance';
+import { fireConfetti } from '@/utils/confettiUtils';
 
 interface InlineConfettiProps {
   /** Size of the explosion area */
@@ -32,9 +20,9 @@ interface InlineConfettiProps {
 const NEO_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#FFFFFF'];
 
 const SIZE_CONFIG = {
-  sm: { force: 0.4, width: 200, particleCount: 20 },
-  md: { force: 0.6, width: 400, particleCount: 40 },
-  lg: { force: 0.8, width: 600, particleCount: 60 },
+  sm: { spread: 50, startVelocity: 25, particleCount: 20 },
+  md: { spread: 70, startVelocity: 35, particleCount: 40 },
+  lg: { spread: 90, startVelocity: 45, particleCount: 60 },
 } as const;
 
 export const InlineConfetti = memo(function InlineConfetti({
@@ -45,21 +33,33 @@ export const InlineConfetti = memo(function InlineConfetti({
   onComplete,
 }: InlineConfettiProps) {
   const { isLowEnd, prefersReducedMotion } = useDevicePerformance();
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+  const disabled = isLowEnd || prefersReducedMotion;
 
-  if (isLowEnd || prefersReducedMotion) return null;
+  useEffect(() => {
+    if (disabled) return;
+    const rect = anchorRef.current?.getBoundingClientRect();
+    const config = SIZE_CONFIG[size];
+    fireConfetti({
+      particleCount: particleCount ?? config.particleCount,
+      spread: config.spread,
+      startVelocity: config.startVelocity,
+      colors,
+      origin: rect
+        ? {
+            x: (rect.left + rect.width / 2) / window.innerWidth,
+            y: (rect.top + rect.height / 2) / window.innerHeight,
+          }
+        : undefined,
+    });
+    const timer = setTimeout(() => onCompleteRef.current?.(), duration);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one burst per mount
+  }, []);
 
-  const config = SIZE_CONFIG[size];
-
-  return (
-    <ConfettiExplosion
-      force={config.force}
-      duration={duration}
-      particleCount={particleCount ?? config.particleCount}
-      width={config.width}
-      colors={colors}
-      onComplete={onComplete}
-    />
-  );
+  return disabled ? null : <span ref={anchorRef} aria-hidden className="pointer-events-none" />;
 });
 
 export default InlineConfetti;

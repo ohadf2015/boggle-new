@@ -1,5 +1,14 @@
 import type { TeacherLocale } from '@/lib/education/types';
-import type { AbandonedCheckoutEmailMode } from './teacherAbandonedCheckout';
+import type { CheckoutMode } from '@/lib/education/abandonedCheckout';
+
+/**
+ * `keep`: a trial checkout from a teacher still inside the free access trial. They
+ * already have the trial, so the email asks them to keep Pro when it ends rather
+ * than "start a free 14-day trial" a second time.
+ * `ended`: the teacher's free access trial is over, so no trial is offered at all:
+ * continue with Teacher Pro at $9/mo.
+ */
+export type AbandonedCheckoutEmailMode = CheckoutMode | 'keep' | 'ended';
 
 export interface ModeCopy {
   subject: string;

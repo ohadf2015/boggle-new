@@ -62,7 +62,7 @@ import type { ReadyStateGameBase } from './readyStateManager';
 import type { QueryGameBase } from './gameQueryManager';
 import type { HostGameBase, TransferHostResult } from './hostManager';
 
-import { clearEngagementTimeouts } from '../services/gameLifecycle/gameResults';
+import { clearEngagementTimeouts } from '../services/gameLifecycle/engagementTimeouts';
 import timerManager from '../utils/timerManager';
 import { clearOpponentWordFeed } from '../utils/opponentWordFeedBatcher';
 import { clearPlayerFoundWords } from '../utils/playerFoundWordBatcher';

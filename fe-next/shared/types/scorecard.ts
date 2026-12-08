@@ -4,7 +4,7 @@
  */
 
 import type { Language, Avatar, WordDetail } from './game';
-import type { AchievementPayload } from './socket';
+import type { AchievementPayload } from './achievementPayload';
 
 // ==================== Score Card Statistics ====================
 

@@ -1,4 +1,4 @@
-import type { AssignmentTemplate } from './assignmentTemplates';
+import type { AssignmentTemplate } from './assignmentTemplateTypes';
 
 export interface IntlAssignmentTemplate extends AssignmentTemplate {
   /** The dictionary-checked curriculum list these words are copied from. */

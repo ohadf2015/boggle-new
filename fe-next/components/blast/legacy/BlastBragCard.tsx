@@ -16,7 +16,7 @@
  *
  * Sharing:
  *   - Prefer `navigator.share` (mobile-first) — shares text only, no image.
- *   - Fallback to clipboard copy + sonner toast.
+ *   - Fallback to clipboard copy + toast.
  * Telemetry fires exactly once per share attempt, tagged with method.
  *
  * This component is pure presentational + a single click handler; all
@@ -25,7 +25,7 @@
 
 import { useCallback, useMemo } from 'react';
 import { Crown, Share2, Trophy, Zap, Star } from 'lucide-react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { cn } from '@/lib/utils';
 import { shareWithFallback } from '@/utils/shareWithFallback';

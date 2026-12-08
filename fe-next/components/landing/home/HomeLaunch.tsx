@@ -15,9 +15,9 @@ import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import styles from './HomeLaunch.module.css';
-import { raiseLaunch } from './launchStore';
+import { raiseLaunch, type LaunchTone } from './launchStore';
 
-export type LaunchTone = 'yellow' | 'lime' | 'pink' | 'cyan' | 'purple' | 'orange' | 'blue';
+export type { LaunchTone };
 
 /** Long enough for the burst and the GO tiles to land, short enough to feel like a press. */
 export const LAUNCH_HOLD_MS = 420;

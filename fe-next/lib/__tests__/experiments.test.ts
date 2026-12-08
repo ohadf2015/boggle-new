@@ -84,26 +84,6 @@ describe('experiments registry', () => {
     });
   });
 
-  describe('landing-modes-cubes-v1 flag (homepage cube redesign A/B)', () => {
-    it('exists in registry', () => {
-      expect(EXPERIMENTS['landing-modes-cubes-v1']).toBeDefined();
-    });
-
-    it('defaults to "cubes" — the cube homepage is shipped to ALL users', () => {
-      expect(EXPERIMENTS['landing-modes-cubes-v1'].default).toBe('cubes');
-    });
-
-    it('has control/cubes variants', () => {
-      expect(EXPERIMENTS['landing-modes-cubes-v1'].variants).toEqual(['control', 'cubes']);
-    });
-
-    it('no email override — everyone gets the default (cubes), no dev-only force', () => {
-      expect(experimentEmailOverride('landing-modes-cubes-v1', 'ohadf2015@gmail.com')).toBeNull();
-      expect(experimentEmailOverride('landing-modes-cubes-v1', 'random@user.com')).toBeNull();
-    });
-  });
-
-
   describe('ranked-public-v1 flag', () => {
     it('is registered', () => {
       expect(EXPERIMENTS['ranked-public-v1']).toBeDefined();

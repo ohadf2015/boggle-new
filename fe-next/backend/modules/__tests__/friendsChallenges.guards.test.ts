@@ -8,7 +8,7 @@ vi.mock('../../utils/logger', () => {
   const l = { info: vi.fn(), error: vi.fn(), debug: vi.fn(), warn: vi.fn() };
   return { __esModule: true, default: l, ...l };
 });
-vi.mock('../friendsManager', () => ({
+vi.mock('../friendsRelations', () => ({
   __esModule: true,
   areFriends: vi.fn(),
 }));
@@ -27,7 +27,7 @@ vi.mock('../pushNotificationTriggers', () => ({
 
 import { vi, type Mock } from 'vitest';
 import { sendChallenge } from '../friendsChallenges';
-import { areFriends } from '../friendsManager';
+import { areFriends } from '../friendsRelations';
 import { getSupabase } from '../supabaseServer';
 
 const mockAreFriends = areFriends as unknown as Mock;

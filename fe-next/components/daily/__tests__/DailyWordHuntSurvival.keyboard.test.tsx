@@ -90,22 +90,6 @@ describe('DailyWordHuntSurvival - Keyboard Typing', () => {
     vi.clearAllMocks();
   });
 
-  it('should render KeyboardHintTooltip when game is active', () => {
-    render(
-      <DailyWordHuntSurvival
-        grid={mockGrid}
-        puzzleNumber={1}
-        language="en"
-        targetWord="HOUSE"
-        onComplete={mockOnComplete}
-        onQuit={mockOnQuit}
-      />
-    );
-
-    // KeyboardHintTooltip should be rendered (though may not be visible due to delay)
-    expect(document.body).toBeTruthy(); // Component renders
-  });
-
   it('should integrate keyboard input with survival game logic', async () => {
     render(
       <DailyWordHuntSurvival

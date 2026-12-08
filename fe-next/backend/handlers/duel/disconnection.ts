@@ -12,7 +12,7 @@ import type { Namespace } from 'socket.io';
 import type { DuelSocket, forfeitDuelSchema } from './types';
 import { EDUCATION_XP_CONFIG } from '@/backend/modules/educationXpManager';
 import { getSupabase } from '@/backend/modules/supabase/client';
-import { realtimeGames } from './realtime';
+import { realtimeGames } from './realtimeState';
 import timerManager from '@/backend/utils/timerManager';
 import logger from '@/backend/utils/logger';
 import { checkRateLimit } from '../../utils/rateLimiter';

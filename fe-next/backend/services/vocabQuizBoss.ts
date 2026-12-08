@@ -6,7 +6,7 @@ import {
   BOSS_MIN_HP,
   type VocabQuizBoss,
 } from '@/shared/types/vocabQuiz';
-import type { VocabQuizSession } from './vocabQuizEngine.js';
+import type { VocabQuizSession } from './vocabQuizSession.js';
 
 interface BossState {
   maxHp: number;

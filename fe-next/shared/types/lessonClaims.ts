@@ -1,5 +1,8 @@
 /** Lesson Word Race: the shared list of placed lesson words, and who claimed each first. */
 
+import type { Language } from '@/shared/types/game';
+import type { ClassroomTeam } from '@/shared/utils/teamBattle';
+
 export interface LessonClaimAvatar {
   emoji?: string;
   color?: string;
@@ -37,3 +40,10 @@ export interface LessonWordClaimedEvent extends LessonClaim {
 }
 
 export const LESSON_WORD_CLAIMED_EVENT = 'lessonWordClaimed';
+
+export interface LessonClaimsState {
+  roundId: number;
+  language: Language;
+  slots: Array<{ key: string; word: string; claim: LessonClaim | null }>;
+  teams: ClassroomTeam[] | null;
+}

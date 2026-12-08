@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { BlastTileType } from './types';
-import type { TilePhase } from './BlastTile';
+import type { BlastTileType, TilePhase } from './types';
 import { CLEARING_COLORS, CLEARING_ANIMS } from './blastTileVisuals';
 
 const CHARGE_LIME = '#BFFF00';

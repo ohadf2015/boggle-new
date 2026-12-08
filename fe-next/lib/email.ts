@@ -1,8 +1,8 @@
 /**
  * Email Service using Resend
  *
- * Handles sending daily challenge invitation emails to subscribed users.
- * Supports timezone-aware sending for user's local morning.
+ * Shared helpers for the Resend senders: unsubscribe tokens, timezone hours,
+ * and the admin daily-challenge test email.
  */
 
 import { Resend } from 'resend';
@@ -104,16 +104,6 @@ export const EMAIL_COLORS = {
   grayDark: '#374151',
 };
 
-interface EmailRecipient {
-  id: string;
-  email: string;
-  display_name: string | null;
-  username: string;
-  timezone: string | null;
-  email_unsubscribe_token: string | null;
-  country_code: string | null;
-}
-
 /**
  * Map country code to app locale for email links.
  * Falls back to 'en' for unknown countries.
@@ -126,93 +116,6 @@ export function getLocaleFromCountry(countryCode: string | null): string {
   if (cc === 'JP') return 'ja';
   if (['ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'GT', 'CU', 'DO', 'HN', 'SV', 'NI', 'CR', 'PA', 'UY', 'PY', 'BO'].includes(cc)) return 'es';
   return 'en';
-}
-
-/**
- * Get subscribed users who should receive emails at the current hour
- * Filters by timezone to send at approximately 8 AM local time
- */
-export async function getEligibleRecipients(_targetHourUTC: number): Promise<EmailRecipient[]> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    logger.error('EMAIL', 'Supabase admin client not available');
-    return [];
-  }
-
-  // Get all subscribed users with their auth email
-  // We join with auth.users to get the email address
-  const { data: profiles, error } = await supabase
-    .from('profiles')
-    .select(`
-      id,
-      display_name,
-      username,
-      timezone,
-      email_unsubscribe_token,
-      country_code,
-      last_daily_email_sent_at
-    `)
-    .eq('daily_email_subscribed', true);
-
-  if (error) {
-    logger.error('EMAIL', 'Error fetching subscribed profiles:', error);
-    return [];
-  }
-
-  if (!profiles || profiles.length === 0) {
-    return [];
-  }
-
-  // Get emails from auth.users for these profile IDs
-  const { data: authUsers, error: authError } = await supabase.auth.admin.listUsers();
-
-  if (authError) {
-    logger.error('EMAIL', 'Error fetching auth users:', authError);
-    return [];
-  }
-
-  // Create a map of user IDs to emails
-  const emailMap = new Map<string, string>();
-  authUsers.users.forEach(user => {
-    if (user.email) {
-      emailMap.set(user.id, user.email);
-    }
-  });
-
-  const today = getTodayDate();
-  const recipients: EmailRecipient[] = [];
-
-  for (const profile of profiles) {
-    const email = emailMap.get(profile.id);
-    if (!email) continue;
-
-    // Skip if already sent today
-    if (profile.last_daily_email_sent_at) {
-      const lastSentDate = new Date(profile.last_daily_email_sent_at).toISOString().split('T')[0];
-      if (lastSentDate === today) {
-        continue;
-      }
-    }
-
-    // Check if it's approximately 8 AM in user's timezone
-    const userTimezone = profile.timezone || 'UTC';
-    const localHour = getLocalHour(userTimezone);
-
-    // Send if local hour is 8 AM (allow some flexibility: 7-9 AM)
-    if (localHour >= 7 && localHour <= 9) {
-      recipients.push({
-        id: profile.id,
-        email,
-        display_name: profile.display_name,
-        username: profile.username,
-        timezone: profile.timezone,
-        email_unsubscribe_token: profile.email_unsubscribe_token,
-        country_code: profile.country_code ?? null,
-      });
-    }
-  }
-
-  return recipients;
 }
 
 /**
@@ -578,89 +481,6 @@ Privacy Policy: ${baseUrl}/en/privacy
 `;
 
   return { subject, html, text };
-}
-
-/**
- * Send daily challenge email to a single recipient
- */
-export async function sendDailyChallengeEmail(
-  recipient: EmailRecipient,
-  baseUrl: string
-): Promise<{ success: boolean; error?: string }> {
-  if (!resend) {
-    return { success: false, error: 'Resend not configured' };
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  if (!fromEmail) {
-    return { success: false, error: 'RESEND_FROM_EMAIL not configured' };
-  }
-
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    return { success: false, error: 'Supabase not configured' };
-  }
-
-  // Generate unsubscribe token if not exists
-  let unsubscribeToken = recipient.email_unsubscribe_token;
-  if (!unsubscribeToken) {
-    unsubscribeToken = generateUnsubscribeToken();
-    await supabase
-      .from('profiles')
-      .update({ email_unsubscribe_token: unsubscribeToken })
-      .eq('id', recipient.id);
-  }
-
-  const puzzleNumber = getPuzzleNumber();
-  const unsubscribeUrl = `${baseUrl}/api/email/unsubscribe?token=${unsubscribeToken}`;
-  const locale = getLocaleFromCountry(recipient.country_code);
-  const playUrl = `${baseUrl}/${locale}/daily`;
-  const recipientName = recipient.display_name || recipient.username || 'Word Hunter';
-
-  const { subject, html, text } = generateDailyChallengeEmail(
-    recipientName,
-    puzzleNumber,
-    unsubscribeUrl,
-    playUrl,
-    baseUrl
-  );
-
-  try {
-    // Add 10-second timeout to prevent hanging
-    const result = await withTimeout(
-      resend.emails.send({
-        from: fromEmail,
-        to: recipient.email,
-        subject,
-        html,
-        text,
-        headers: {
-          'List-Unsubscribe': `<${unsubscribeUrl}>`,
-          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-        },
-      }),
-      10000,
-      'Resend API timed out after 10 seconds'
-    );
-
-    if (result.error) {
-      logger.error('EMAIL', `Failed to send to ${recipient.email}:`, result.error);
-      return { success: false, error: result.error.message };
-    }
-
-    // Update last sent timestamp
-    await supabase
-      .from('profiles')
-      .update({ last_daily_email_sent_at: new Date().toISOString() })
-      .eq('id', recipient.id);
-
-    logger.info('EMAIL', `Successfully sent daily challenge to ${recipient.email}`);
-    return { success: true };
-  } catch (err) {
-    const error = err as Error;
-    logger.error('EMAIL', `Error sending to ${recipient.email}:`, error);
-    return { success: false, error: error.message };
-  }
 }
 
 /**

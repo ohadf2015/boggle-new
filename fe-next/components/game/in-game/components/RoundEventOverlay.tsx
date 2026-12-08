@@ -3,15 +3,9 @@
 import { memo, useEffect, useState } from 'react';
 import { AdaptiveAnimatePresence, AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { RoundEventCanvas } from './RoundEventCanvas';
-import type { TranslationFn } from '../types';
+import type { TranslationFn, RoundEventState, RoundEventType } from '../types';
 
-export type RoundEventType = 'blizzard' | 'lightning' | 'meteor';
-
-export interface RoundEventState {
-  type: RoundEventType;
-  phase: 'warning' | 'active' | 'idle';
-  duration?: number;
-}
+export type { RoundEventState, RoundEventType };
 
 interface RoundEventOverlayProps {
   event: RoundEventState | null;

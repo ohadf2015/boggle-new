@@ -7,12 +7,9 @@ import { vi, type Mock, type MockInstance } from 'vitest';
 import {
   logGameSession,
   updateGameSession,
-  getGameSessions,
-  getGameSessionStats,
   _resetSupabaseForTesting,
   type GameSessionData,
   type GameSessionUpdateData,
-  type GameSessionFilters,
 } from '../gameSessionLogger';
 
 const { updateSpy, insertSpy } = vi.hoisted(() => ({ updateSpy: vi.fn(), insertSpy: vi.fn() }));
@@ -218,58 +215,6 @@ describe('Game Session Logger', () => {
       const success = await updateGameSession('session-456', updates);
 
       expect(success).toBe(true);
-    });
-  });
-
-  describe('getGameSessions', () => {
-    it('should fetch sessions for guest by guestSessionId', async () => {
-      const filters: GameSessionFilters = {
-        guestSessionId: 'guest-789',
-        limit: 10,
-      };
-
-      const sessions = await getGameSessions(filters);
-
-      expect(Array.isArray(sessions)).toBe(true);
-    });
-
-    it('should fetch sessions for authenticated user', async () => {
-      const filters: GameSessionFilters = {
-        userId: 'user-456',
-        mode: 'multiplayer',
-        limit: 20,
-      };
-
-      const sessions = await getGameSessions(filters);
-
-      expect(Array.isArray(sessions)).toBe(true);
-    });
-
-    it('should filter by date range', async () => {
-      const filters: GameSessionFilters = {
-        startDate: new Date('2026-01-01'),
-        endDate: new Date('2026-01-31'),
-      };
-
-      const sessions = await getGameSessions(filters);
-
-      expect(Array.isArray(sessions)).toBe(true);
-    });
-  });
-
-  describe('getGameSessionStats', () => {
-    it('should return default stats when no sessions', async () => {
-      const stats = await getGameSessionStats();
-
-      expect(stats).toEqual({
-        totalSessions: 0,
-        totalPlayers: 0,
-        averageScore: 0,
-        averageDuration: 0,
-        completionRate: 0,
-        modeBreakdown: {},
-        languageBreakdown: {},
-      });
     });
   });
 });

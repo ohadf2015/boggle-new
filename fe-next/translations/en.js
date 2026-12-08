@@ -4743,7 +4743,6 @@ const en = {
     "join": "Join",
     "showLess": "Less",
     "showMore": "More",
-    "collapse": "Collapse",
     "closeMenu": "Close",
     "openMenu": "Menu",
     "swipeToClose": "Swipe to close",
@@ -6855,13 +6854,11 @@ const en = {
     "topPlayers": "Podium",
     "otherPlayers": "The Rest",
     "foundWords": "found",
-    "yourPerformance": "Your Performance",
     "viewDetails": "More stats",
     "viewAllWords": "Words",
     "viewXpBreakdown": "XP",
     "rewardsEarned": "Loot earned",
     "achievementUnlocked": "Trophy Unlocked!",
-    "achievementsUnlocked": "Trophies Unlocked!",
     "showDetails": "Show details",
     "details": "Details",
     "performanceDetails": "The Breakdown",
@@ -6906,22 +6903,14 @@ const en = {
     "rankings": "Rankings",
     "yourWords": "Your words",
     "fireRoundBonus": "Fire bonus",
-    "bonuses": "Bonuses",
-    "comboBonus": "Combo bonus",
-    "winStreak": "Streak",
     "finalScore": "Final score",
     "coinsEarned": "Coins earned",
     "detailedAnalysis": "Full breakdown",
     "gameStats": "Game stats",
-    "rewards": "Rewards",
     "standings": "Standings",
-    "guestSavePrompt": "Sign in so your loot doesn't vanish.",
-    "keepItUp": "Keep it up!",
-    "dailyPlayBonus": "Daily play bonus",
     "best": "Best",
     "avg": "Avg",
     "games": "Games",
-    "noRewards": "Keep playing to unlock loot.",
     "time": "Time",
     "place": "Place",
     "words": "Words",
@@ -7252,9 +7241,7 @@ const en = {
       "daysAgo": "{days}d ago"
     },
     "improving": "Improving",
-    "declining": "Declining",
-    "stable": "Stable",
-    "noHistory": "Play more games to see trends"
+    "declining": "Declining"
   },
   "archetypes": {
     "hint": "Based on your play style",
@@ -7554,56 +7541,6 @@ const en = {
       "title": "Swipe the letters",
       "tryWord": "Try:"
     }
-  },
-  "training": {
-    "hints": {
-      "tryDiagonal": "Try dragging diagonally",
-      "changeDirection": "Pro tip: change direction mid-word",
-      "checkCorners": "Check the corners for hidden words",
-      "longerWords": "Longer words, more points. Try 5+ letters",
-      "skillsUnlocked": "Skills unlocked. You're ready!"
-    },
-    "analysis": {
-      "titleComplete": "Training Done!",
-      "titleProgress": "Keep it up!",
-      "subtitleComplete": "Basics mastered!",
-      "subtitleProgress": "Few more skills to unlock",
-      "progress": "Skill progress",
-      "stats": "Your stats",
-      "wordsFound": "Words",
-      "longestWord": "Longest",
-      "dirChanges": "Dir. Changes",
-      "tips": "Next time try:",
-      "multiplayer": "Battle!",
-      "daily": "Daily",
-      "practiceMore": "More practice",
-      "tryAgain": "Again",
-      "skipAnyway": "Skip anyway"
-    },
-    "progress": {
-      "title": "Skill progress",
-      "complete": "Battle-Ready!",
-      "almostThere": "Almost there!",
-      "keepGoing": "Keep going!",
-      "getStarted": "Let's learn!",
-      "ready": "Ready!",
-      "readyForMultiplayer": "Ready for battle!",
-      "tapForDetails": "Tap for details",
-      "firstWord": "First word",
-      "diagonal": "Diagonal swipe",
-      "directionChange": "Direction change",
-      "targetScore": "Hit 15 points",
-      "fiveWords": "Find 5 words"
-    },
-    "unlock": {
-      "title": "Skill Unlocked!",
-      "firstWord": "First word found",
-      "diagonal": "Diagonal movement unlocked",
-      "directionChange": "Direction changes unlocked",
-      "targetScore": "50 points reached",
-      "fiveWords": "5 words found"
-    },
-    "viewProgress": "View progress"
   },
   "achievements": {
     "WORLD_RECORD": {"name":"World Record","description":"Hold a world record in any mode"},
@@ -10044,7 +9981,6 @@ const en = {
     "victory": "Victory!",
     "gameOver": "Game Over",
     "progressAnnouncement": "Found {found} words. {missed} more were hiding.",
-    "verifyingWords": "Grading your words...",
     "practiceComplete": "Nice practice!",
     "newHighScore": "New Record!",
     "noWordsFound": "No words found",
@@ -10084,7 +10020,6 @@ const en = {
     "imSure": "Quit",
     "gamePaused": "Paused",
     "needHint": "Need a hint?",
-    "getHint": "GET HINT",
     "dragInstruction": "Drag across letters to form words",
     "wordGoalUnit": "words",
     "botWords": "Words",
@@ -10320,12 +10255,6 @@ const en = {
     "stepStart": "Start",
     "stepOf": "Step {current} of {total}",
     "gameSettings": "Game Settings"
-  },
-  "landscape": {
-    "tutorialTitle": "Landscape Controls",
-    "tutorialPause": "Bottom-left: Pause/Resume game",
-    "tutorialQuit": "Bottom-right: Quit game",
-    "tutorialKeyboard": "Keyboard: Space = Pause, Esc = Quit, ? = Help"
   },
   "challenge": {
     "yourRecord": "Your Best",
@@ -14840,7 +14769,6 @@ const en = {
       "edit": "Edit lesson",
       "delete": "Delete lesson",
       "confirmDelete": "Delete this lesson? Student progress will be lost.",
-      "name": "Lesson name",
       "namePlaceholder": "e.g., Animal Vocabulary",
       "description": "Description (optional)",
       "descriptionPlaceholder": "Optional description",
@@ -14861,7 +14789,6 @@ const en = {
       "isPublic": "Make public",
       "publicDescription": "Other teachers can discover and use this lesson",
       "save": "Save lesson",
-      "saving": "Saving...",
       "saved": "Lesson saved",
       "noLessons": "No lessons yet",
       "createFirst": "Create your first vocabulary lesson",
@@ -15123,13 +15050,7 @@ const en = {
       "wordsMastered": "Words mastered"
     },
     "wordSelector": {
-      "title": "Select vocabulary words",
-      "saveAsLesson": "Save as lesson",
-      "saveLessonTitle": "Save vocabulary lesson",
-      "lessonNamePlaceholder": "Enter lesson name...",
-      "noClassroom": "No classroom (personal lesson)",
-      "selectWords": "Select words to create a vocabulary lesson",
-      "failedToSaveLesson": "Couldn't save lesson"
+      "title": "Select vocabulary words"
     },
     "reports": {
       "freeOtherClasses": "The free plan covers your first class. Pro shows these too:",
@@ -16139,8 +16060,6 @@ const en = {
       "languageFallback": "Word Craft has no tiles for this list’s language yet, so this round uses your app language."
     },
     "vocabFocus": {
-      "title": "Vocabulary focus",
-      "desc": "Drill one skill at a time",
       "focus": {
         "definition": "Definition match",
         "synonym": "Synonyms",
@@ -17498,11 +17417,6 @@ const en = {
       "correctCount": "{{count}} correct",
       "definition": "Definition",
       "dontKnow": "Skip",
-      "mastery": {
-        "started": "Started",
-        "practicing": "Practicing",
-        "mastered": "Mastered"
-      },
       "encouragement0": "Keep trying!",
       "encouragement100": "Perfect score!",
       "encouragement50": "Good effort!",
@@ -17520,14 +17434,11 @@ const en = {
       "matchingWords": "Match words",
       "maxStreak": "Best streak: {{count}}",
       "more": "More",
-      "moreOptions": "More options",
       "noDefinition": "No definition",
       "noResults": "No results",
       "noWords": "No words to practice",
       "points": "{{count}} pts",
-      "quickPractice": "Quick practice",
       "searchWords": "Search words",
-      "sessionsCompleted": "Sessions done: {{count}}",
       "soloBoard": "Solo board",
       "lessonUnavailable": "Can't open this lesson",
       "lessonUnavailableBody": "The link may be out of date, or the lesson was removed. Ask your teacher for a new one.",
@@ -21867,7 +21778,6 @@ const en = {
       "close": "Close",
       "copyCode": "Copy room code",
       "copied": "Copied!",
-      "timeLeft": "{seconds} seconds left",
       "rankOf": "Rank {rank} of {total}",
       "host": "Host",
       "bot": "Bot",

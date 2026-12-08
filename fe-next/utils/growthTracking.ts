@@ -27,7 +27,7 @@ import {
   saveJsonToLocalStorage,
 } from '@/utils/storageHelpers';
 import { incrementGamesCompletedCount, readGamesCompletedCount } from '@/utils/gamesCompletedCount';
-import { incrementGamesPlayed } from '@/utils/pushNotifications';
+import { incrementGamesPlayed } from '@/utils/pushNotifications/categoryPreferences';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { grDistinctId, mirrorGrowthEvent } from '@/utils/growthRadarMirror';
 import { pageContext, specificGameEventName } from '@/utils/eventContext';

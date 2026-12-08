@@ -6,7 +6,7 @@ import { useEffect, useRef, useCallback } from 'react';
 import { Graphics, Container } from 'pixi.js';
 import { PhysicsWorld } from '@/lib/gameEngine/PhysicsWorld';
 import { SHATTER_COLORS, RAINBOW_DEBRIS_COLORS } from './blastColorTokens';
-import type { ClearedTileEvent } from './BlastEffectsCanvas';
+import type { ClearedTileEvent } from './types';
 
 // ─── Debris fragment tracked per-body ────────────────────────────────
 

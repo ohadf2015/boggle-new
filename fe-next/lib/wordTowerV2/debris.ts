@@ -2,7 +2,7 @@
  * Cleanup of debris blocks that fell outside the playfield.
  * Imported by engine.ts but kept separate to manage line count.
  */
-import type { TowerWorld } from './engine';
+import type { TowerWorld } from './towerWorld';
 import { Composite } from 'matter-js';
 import { standingChain } from './stability';
 

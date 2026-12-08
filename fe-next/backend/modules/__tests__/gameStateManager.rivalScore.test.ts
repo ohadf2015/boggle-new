@@ -10,7 +10,7 @@ vi.mock('../gameState/persistence', () => ({
   deleteGameFromRedis: vi.fn(),
   clearPersistTimer: vi.fn(),
 }));
-vi.mock('../../services/gameLifecycle/gameResults', () => ({ clearEngagementTimeouts: vi.fn() }));
+vi.mock('../../services/gameLifecycle/engagementTimeouts', () => ({ clearEngagementTimeouts: vi.fn() }));
 
 import { vi } from 'vitest';
 import gsm from '../gameStateManager';

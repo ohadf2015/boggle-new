@@ -15,8 +15,8 @@ import {
 } from '@/shared/constants/lessonScoring';
 import {
   LESSON_WORD_CLAIMED_EVENT,
-  type LessonClaim,
   type LessonClaimAvatar,
+  type LessonClaimsState,
   type LessonClaimsView,
   type LessonWordClaimedEvent,
 } from '@/shared/types/lessonClaims';
@@ -25,12 +25,7 @@ import { broadcastToRoom, getGameRoom } from '../utils/socketHelpers.js';
 import { clearGameTimer } from '../utils/timerManager.js';
 import logger from '../utils/logger.js';
 
-export interface LessonClaimsState {
-  roundId: number;
-  language: Language;
-  slots: Array<{ key: string; word: string; claim: LessonClaim | null }>;
-  teams: ClassroomTeam[] | null;
-}
+export type { LessonClaimsState };
 
 export interface StartLessonClaimsInput {
   placedWords: readonly string[];

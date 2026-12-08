@@ -11,8 +11,6 @@ import type {
   TournamentData,
 } from '@/shared/types/view';
 import type { BoardTheme } from '@/shared/types/socket';
-import type { RoundEventState } from '@/components/game/in-game/components/RoundEventOverlay';
-import type { SpecialWordEvent } from '@/components/game/in-game/components/SpecialWordToast';
 
 /**
  * State for hints feature in single-player mode
@@ -163,4 +161,18 @@ export interface TappedCellPosition {
   row: number;
   col: number;
   letter: string;
+}
+
+export type RoundEventType = 'blizzard' | 'lightning' | 'meteor';
+
+export interface RoundEventState {
+  type: RoundEventType;
+  phase: 'warning' | 'active' | 'idle';
+  duration?: number;
+}
+
+export interface SpecialWordEvent {
+  word: string;
+  bonus: number;
+  finderUsername: string;
 }

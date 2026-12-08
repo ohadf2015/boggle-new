@@ -127,14 +127,14 @@ describe('useExperiment', () => {
   describe('cookie variant seed (fast first paint)', () => {
     it('seeds usePostHogFlag initial value from the variant cookie', () => {
       // A returning, already-bucketed visitor: the cookie carries the non-default
-      // arm (`control`, the kill-switch), so the first render must already pick it
-      // up (no 8s PostHog wait). Default is now `cubes` (shipped to all).
+      // arm (`control`), so the first render must already pick it up (no 8s
+      // PostHog wait).
       mockReadVariantCookie.mockReturnValue('control');
       mockFlagValue.mockImplementation((_key, fallback) => fallback);
-      renderHook(() => useExperiment('landing-modes-cubes-v1'));
+      renderHook(() => useExperiment('signup-prompt-friction-v1'));
       expect(mockFlagValue).toHaveBeenCalledWith(
-        'landing-modes-cubes-v1',
-        'cubes',
+        'signup-prompt-friction-v1',
+        'soft-sheet',
         'control',
       );
     });
@@ -142,17 +142,17 @@ describe('useExperiment', () => {
     it('persists a non-default resolved variant to the cookie', () => {
       mockReadVariantCookie.mockReturnValue(undefined);
       mockFlagValue.mockReturnValue('control'); // posthog resolved the non-default arm
-      renderHook(() => useExperiment('landing-modes-cubes-v1'));
+      renderHook(() => useExperiment('signup-prompt-friction-v1'));
       expect(mockPersistVariant).toHaveBeenCalledWith(
-        'landing-modes-cubes-v1',
+        'signup-prompt-friction-v1',
         'control',
       );
     });
 
     it('does not persist when the resolved variant equals the registry default', () => {
       mockReadVariantCookie.mockReturnValue(undefined);
-      mockFlagValue.mockImplementation((_key, fallback) => fallback); // control
-      renderHook(() => useExperiment('landing-modes-cubes-v1'));
+      mockFlagValue.mockImplementation((_key, fallback) => fallback);
+      renderHook(() => useExperiment('signup-prompt-friction-v1'));
       expect(mockPersistVariant).not.toHaveBeenCalled();
     });
   });

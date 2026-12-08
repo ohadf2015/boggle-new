@@ -8,7 +8,7 @@ import type { Server } from 'socket.io';
 import { getSupabase } from './supabaseServer';
 import logger from '../utils/logger';
 import type { Challenge } from '@/shared/types/friends';
-import { areFriends } from './friendsManager';
+import { areFriends } from './friendsRelations';
 import { broadcastToUser } from '../utils/socialHelpers';
 import { notifyChallengeResult } from './pushNotificationTriggers';
 

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { getBragTier, BlastBragCard } from '../BlastBragCard';
 import type { BlastResultsData } from '../types';
 
@@ -25,8 +25,8 @@ vi.mock('../utils/blastTelemetry', () => ({
   trackBlastBrag: (...args: unknown[]) => trackSpy(...args),
 }));
 
-vi.mock('sonner', () => ({
-  toast: { success: vi.fn(), error: vi.fn() },
+vi.mock('react-hot-toast', () => ({
+  default: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
 }));
 
 const t = (key: string, vars?: Record<string, string | number>) => {

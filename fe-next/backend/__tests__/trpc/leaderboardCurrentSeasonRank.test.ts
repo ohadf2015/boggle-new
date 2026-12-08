@@ -7,20 +7,7 @@ vi.mock('../../modules/supabaseServer', () => ({
   isSupabaseConfigured: vi.fn(() => true),
   getSupabase: vi.fn(() => ({ rpc })),
 }));
-vi.mock('../../redisClient', () => ({
-  getCachedLeaderboardTop100: vi.fn().mockResolvedValue(null),
-  cacheLeaderboardTop100: vi.fn().mockResolvedValue(undefined),
-  getCachedUserRank: vi.fn().mockResolvedValue(null),
-  cacheUserRank: vi.fn().mockResolvedValue(undefined),
-}));
-vi.mock('../../utils/requestCoalescing', () => ({
-  coalesce: vi.fn((_k: string, fn: () => Promise<any>) => fn()),
-}));
-vi.mock('../../db/queries/leaderboardQueries', () => ({
-  getTopPlayersByScore: vi.fn().mockResolvedValue([]),
-}));
 vi.mock('@/lib/seasons', () => ({
-  getCurrentSeasonDynamic: () => ({ id: 3, name: 's3', theme: '', startDate: new Date(), endDate: new Date(), rewards: [] }),
   getSeasonRewards: () => ({ coins: 0, badges: [], exclusives: [] }),
 }));
 

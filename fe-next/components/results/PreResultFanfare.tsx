@@ -52,7 +52,7 @@ export interface PreResultFanfareProps {
  *   if (showFanfare) {
  *     return <PreResultFanfare kind={kind} t={t} onComplete={() => setShowFanfare(false)} />;
  *   }
- *   return <ResultsLayout hero=... />;
+ *   return <Results ... />;
  */
 export const PreResultFanfare = memo(function PreResultFanfare({
   kind,

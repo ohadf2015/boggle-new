@@ -12,7 +12,7 @@ export { RANK_BADGE_COLORS };
 /**
  * RankBadge - Neo-brutalist rank circle for leaderboards.
  *
- * Shared between MobileCompactLeaderboard and ResultsInfoCards.
+ * Used by MobileCompactLeaderboard.
  * Shows a colored circle badge for ranks 1-3, plain number for 4+.
  */
 export function RankBadge({ rank }: { rank: number }) {

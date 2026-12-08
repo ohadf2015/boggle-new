@@ -19,6 +19,9 @@ import type {
 } from './game';
 
 import type { BlastTileType } from './blast';
+import type { AchievementPayload } from './achievementPayload';
+
+export type { AchievementPayload };
 import type { RoundBroadcastEvents } from './socketRoundEvents';
 
 import type {
@@ -451,13 +454,6 @@ export interface WordAcceptedPayload {
     bonusMove: boolean;
     comboType?: string | null;
   };
-}
-
-export interface AchievementPayload {
-  key: string;
-  icon: string;
-  /** Achievement count for tier calculation (GOLD/PLATINUM cinematics) */
-  count?: number;
 }
 
 export interface GameOverPayload {

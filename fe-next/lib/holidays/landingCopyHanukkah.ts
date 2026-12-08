@@ -1,4 +1,4 @@
-import type { LandingCopyTable } from './landingCopy';
+import type { LandingCopyTable } from './landingCopyTypes';
 
 export const HANUKKAH_COPY: LandingCopyTable = {
   he: {

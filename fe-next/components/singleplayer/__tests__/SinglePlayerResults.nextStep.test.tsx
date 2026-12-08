@@ -197,17 +197,7 @@ vi.mock('@/components/AchievementBadge', () => ({
   AchievementBadge: () => null,
 }));
 vi.mock('@/components/voting/WordFeedbackModal', () => ({ default: () => null }));
-vi.mock('@/components/training', () => ({
-  TrainingAnalysisModal: () => null,
-}));
 
-// Mock new components
-vi.mock('../results/components/CelebrationHero', () => ({
-  CelebrationHero: () => <div data-testid="celebration-hero">Hero</div>,
-}));
-vi.mock('../results/components/ResultsInfoCards', () => ({
-  ResultsInfoCards: () => <div data-testid="results-info-cards">Cards</div>,
-}));
 
 // Mock useResultsData and extracted hooks
 vi.mock('../results', () => ({
@@ -251,16 +241,10 @@ vi.mock('../results', () => ({
   }),
   // Component exports
   GlobalRankBadge: () => null,
-  RankingsSection: () => null,
-  LandscapeBanner: () => null,
-  LandscapeWordsSection: () => null,
-  ScoreDisplay: () => null,
   PerformanceSection: () => null,
   YourWordsSection: () => null,
   AchievementsSection: () => null,
   BotWordsSection: () => null,
-  MobileResultsTab: () => null,
-  MobileDetailsTab: () => null,
   ChallengeButton: () => null,
 }));
 

@@ -2,16 +2,10 @@ import { firstName } from './teacherEmailLayout';
 import type { TeacherLocale } from '@/lib/education/types';
 import { abandonedCheckoutUpgradeUrl, type CheckoutMode } from '@/lib/education/abandonedCheckout';
 import { renderNeoEmail, type NeoAccent, type NeoArt } from '@/lib/email/kit/neoEmail';
-import { ABANDONED_CHECKOUT_COPY } from './teacherAbandonedCheckout.copy';
+import { ABANDONED_CHECKOUT_COPY, type AbandonedCheckoutEmailMode } from './teacherAbandonedCheckout.copy';
 
-/**
- * `keep`: a trial checkout from a teacher still inside the free access trial. They
- * already have the trial, so the email asks them to keep Pro when it ends rather
- * than "start a free 14-day trial" a second time.
- * `ended`: the teacher's free access trial is over, so no trial is offered at all:
- * continue with Teacher Pro at $9/mo.
- */
-export type AbandonedCheckoutEmailMode = CheckoutMode | 'keep' | 'ended';
+export type { AbandonedCheckoutEmailMode };
+
 
 interface Args {
   full_name: string;

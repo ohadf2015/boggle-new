@@ -5,7 +5,7 @@
  * non-negative guard is the overdraft check. The estate row no longer holds a
  * balance — see estateServer (`loadEstate` folds any legacy column coins in).
  */
-import type { Db } from './estateServer';
+import type { Db } from './estateDb';
 
 export type WalletResult = { ok: true; balance: number } | { ok: false; reason: string };
 
