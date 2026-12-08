@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
       if (userIds.length > 0) {
         const { data: subRows, error: subError } = await supabase
           .from('subscriptions')
-          .select('user_id, tier, status, source, current_period_end')
+          .select('user_id, tier, status, source, current_period_end, provider_event_at')
           .in('user_id', userIds);
         // Fail closed: an unknown entitlement would ask a paying teacher to pay again.
         if (subError) throw new Error(`subscriptions select failed: ${subError.message}`);

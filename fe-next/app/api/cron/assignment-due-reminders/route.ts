@@ -172,7 +172,7 @@ export async function POST(request: NextRequest) {
 
       const { data: subRows, error: subError } = await supabase
         .from('subscriptions')
-        .select('user_id, tier, status, source, current_period_end')
+        .select('user_id, tier, status, source, current_period_end, provider_event_at')
         .in('user_id', teacherIds);
       // Fail closed: an unknown Pro status would pitch an upgrade to a paying teacher.
       if (subError) throw new Error(`subscriptions select failed: ${subError.message}`);

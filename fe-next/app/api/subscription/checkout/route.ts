@@ -79,7 +79,7 @@ async function polarTrialBlocked(userId: string): Promise<boolean> {
   try {
     const { data: sub } = await admin
       .from('subscriptions')
-      .select('tier,status,source,current_period_end')
+      .select('tier,status,source,current_period_end,provider_event_at')
       .eq('user_id', userId)
       .maybeSingle();
     if (sub && resolveProEntitlement(sub, Date.now()).hasPro) return true;

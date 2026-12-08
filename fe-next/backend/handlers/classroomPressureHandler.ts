@@ -51,7 +51,7 @@ async function teacherIsPro(userId: string): Promise<boolean> {
       import('@/lib/subscriptions'),
       import('@/lib/education/accessTrialServer'),
     ]);
-    return await teacherHasProAccess(userId, await checkTeacherSubscription(userId));
+    return (await teacherHasProAccess(userId, await checkTeacherSubscription(userId))) === true;
   } catch (error) {
     logger.error('CLASSROOM_GAME', `Pro lookup failed for pressure dials: ${error}`);
     return false;

@@ -65,3 +65,14 @@ describe('GET /api/subscription/status with a complimentary grant', () => {
     expect(body.portal_url).toBe('https://polar.sh/portal');
   });
 });
+
+describe('GET /api/subscription/status when the subscription read fails', () => {
+  it('answers 503 instead of has_pro:false, so the client keeps its neutral state and retries', async () => {
+    checkTeacherSubscription.mockResolvedValue({
+      has_pro: false, tier: 'free', status: 'active', source: 'polar', grant_expired: false,
+      current_period_end: null, cancel_at_period_end: false, lookup_failed: true,
+    });
+    const res = await GET(req());
+    expect(res.status).toBe(503);
+  });
+});

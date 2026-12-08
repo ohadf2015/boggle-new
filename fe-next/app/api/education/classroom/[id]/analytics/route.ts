@@ -24,7 +24,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   if (!auth.ok) return auth.response;
 
   const subscription = await checkTeacherSubscription(auth.userId);
-  if (await teacherHasProAccess(auth.userId, subscription)) {
+  const access = await teacherHasProAccess(auth.userId, subscription);
+  if (access === null) return NextResponse.json({ ok: false, error: 'entitlement_unavailable' }, { status: 503 });
+  if (access) {
     const { data, error } = await readClassAnalytics(auth.sb, auth.classroom.id, auth.userId);
     if (error || !data) return readFailed('pro', error);
     return NextResponse.json({ ok: true, metrics: data });

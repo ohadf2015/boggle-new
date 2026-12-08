@@ -20,9 +20,13 @@ export async function liveAccessTrialExpiry(userId: string): Promise<string | nu
  * "unknown / never had one", so a failed read never takes a trial away.
  */
 export async function accessTrialExpiryAny(userId: string): Promise<string | null> {
+  return (await readAccessTrialEnd(userId)).end;
+}
+
+async function readAccessTrialEnd(userId: string): Promise<{ end: string | null; failed: boolean }> {
   try {
     const admin = createAdminClient();
-    if (!admin) return null;
+    if (!admin) return { end: null, failed: true };
     const { data, error } = await admin
       .from('teacher_access_requests')
       .select('trial_expires_at')
@@ -31,18 +35,27 @@ export async function accessTrialExpiryAny(userId: string): Promise<string | nul
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
+    if (error) return { end: null, failed: true };
     const end = (data as { trial_expires_at?: string | null } | null)?.trial_expires_at;
-    if (error || !end || !Number.isFinite(Date.parse(end))) return null;
-    return end;
+    if (!end || !Number.isFinite(Date.parse(end))) return { end: null, failed: false };
+    return { end, failed: false };
   } catch {
-    return null;
+    return { end: null, failed: true };
   }
 }
 
-/** Paid Pro, or a live access trial: the entitlement the server-enforced Pro reads honour. */
-export async function teacherHasProAccess(userId: string, subscription: { has_pro: boolean }): Promise<boolean> {
+/**
+ * Paid Pro, or a live access trial: the entitlement the server-enforced Pro reads honour.
+ * Null when it could not be read; a gate answers that with "try again", never a paywall.
+ */
+export async function teacherHasProAccess(
+  userId: string,
+  subscription: { has_pro: boolean; lookup_failed?: boolean },
+): Promise<boolean | null> {
   if (subscription.has_pro) return true;
-  return (await liveAccessTrialExpiry(userId)) !== null;
+  const trial = await readAccessTrialEnd(userId);
+  if (trial.end && Date.parse(trial.end) > Date.now()) return true;
+  return subscription.lookup_failed || trial.failed ? null : false;
 }
 
 /**

@@ -62,7 +62,7 @@ export async function gateProTeacher(opts: { classroomId?: string } = {}): Promi
 
   const { data: sub, error: subErr } = await admin
     .from('subscriptions')
-    .select('tier,status,source,current_period_end')
+    .select('tier,status,source,current_period_end,provider_event_at')
     .eq('user_id', user.id)
     .maybeSingle();
   if (subErr) {
