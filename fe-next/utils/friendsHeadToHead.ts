@@ -244,6 +244,11 @@ export async function sendDirectChallenge(
   return { success: true };
 }
 
+// Callers can hand us the literal string "undefined"/"null" from a stale session;
+// Postgres rejects it as a uuid (22P02), so treat it as missing.
+const usableId = (id: string | null | undefined): string | undefined =>
+  id && id !== 'undefined' && id !== 'null' ? id : undefined;
+
 /**
  * Get pending direct challenges (incoming)
  */
@@ -251,7 +256,7 @@ export async function getPendingChallenges(userId?: string): Promise<FriendChall
   const supabase = await loadSupabaseClient();
 
   // Reuse the caller's user id when available — avoids a redundant auth.getUser() round-trip (50–200ms).
-  const uid = userId ?? (await supabase.auth.getUser()).data.user?.id;
+  const uid = usableId(userId) ?? usableId((await supabase.auth.getUser()).data.user?.id);
   if (!uid) return [];
 
   const { data: challenges, error } = await supabase
