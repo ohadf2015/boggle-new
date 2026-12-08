@@ -109,6 +109,7 @@ vi.mock('../../utils/socketValidation', () => ({
 
 vi.mock('../../utils/consts', () => ({
   MAX_PLAYERS_PER_ROOM: 8,
+  MAX_CLASSROOM_PLAYERS_PER_ROOM: 8,
 }));
 
 vi.mock('../../utils/gameStateMachine', () => ({
