@@ -24003,7 +24003,9 @@ const es = {
       "classGoal": "Botín de la clase: {found}/{total} palabras",
       "waitNext": "Tu profe decide qué sigue. Calienta mientras esperas.",
       "moreFromRound": "Más de esta ronda",
-      "backToResults": "Volver a los resultados"
+      "backToResults": "Volver a los resultados",
+      "saveTitle": "Guarda tu puesto para la próxima clase",
+      "saveBody": "Entra con Google. Esta puntuación se queda contigo."
     }
   }
   // @eduLiveRoom:end

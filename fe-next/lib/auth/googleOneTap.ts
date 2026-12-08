@@ -21,6 +21,15 @@ type AuthClientLike = {
     token: string;
     nonce?: string;
   }) => Promise<{ data: { session: unknown } | null; error: { message: string } | null }>;
+  getSession?: () => Promise<{
+    data: { session: { user?: { is_anonymous?: boolean } } | null };
+  }>;
+  linkIdentity?: (args: {
+    provider: 'google';
+    token: string;
+    nonce?: string;
+  }) => Promise<{ data: { session: unknown } | null; error: { message: string } | null }>;
+  refreshSession?: () => Promise<unknown>;
 };
 
 export interface OneTapNonce {
@@ -54,10 +63,18 @@ export async function generateOneTapNonce(): Promise<OneTapNonce> {
   return { rawNonce, hashedNonce };
 }
 
+/** Fired when a Google ID-token exchange fails, so the surface that asked can say so. */
+export const GOOGLE_AUTH_FAILED_EVENT = 'lc:google-auth-failed';
+
 /**
  * Exchange a Google credential (ID token) for a Supabase session.
  * On success, Supabase fires `SIGNED_IN`, which the existing
  * `onAuthStateChange` listener propagates — identical to every other login.
+ *
+ * An anonymous classroom session must be linked, not replaced. `signInWithIdToken`
+ * drops the class user and opens a different account. `linkIdentity` keeps the
+ * same user id, so the live room and the score stay theirs. A failed link does
+ * not fall through to sign-in: that would yank them out of the class.
  */
 export async function exchangeGoogleOneTapCredential(
   credential: string,
@@ -68,6 +85,25 @@ export async function exchangeGoogleOneTapCredential(
     const auth = authOverride === undefined ? (await loadAuthClient()).supabase?.auth : authOverride;
     if (!auth) {
       return { success: false, error: 'Supabase not configured' };
+    }
+
+    if (auth.getSession && auth.linkIdentity) {
+      const { data: sessionData } = await auth.getSession();
+      if (sessionData.session?.user?.is_anonymous === true) {
+        const linked = await auth.linkIdentity({
+          provider: 'google',
+          token: credential,
+          nonce: rawNonce,
+        });
+        // linkIdentity's overloads return either an OAuth redirect or a session.
+        // The id-token call is the session one; narrow before reading it.
+        const linkedSession = (linked.data as { session?: unknown } | null)?.session;
+        if (linked.error || !linkedSession) {
+          return { success: false, error: linked.error?.message ?? 'Could not save this class account' };
+        }
+        await auth.refreshSession?.();
+        return { success: true };
+      }
     }
 
     const { data, error } = await auth.signInWithIdToken({
@@ -167,6 +203,9 @@ export async function ensureGoogleIdInitialized(
     onError: (message) => {
       logger.debug('[GoogleAuth] sign-in failed:', message);
       trackSignupFailed('gsi_exchange_error', { message });
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent(GOOGLE_AUTH_FAILED_EVENT, { detail: { message } }));
+      }
     },
     onCancel: () => trackSignupFailed('gsi_cancel'),
   });

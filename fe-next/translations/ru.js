@@ -23725,7 +23725,9 @@ const ru = {
       "classGoal": "Улов класса: {found}/{total} слов",
       "waitNext": "Что дальше, решает учитель. А пока разомнись.",
       "moreFromRound": "Ещё об этом раунде",
-      "backToResults": "Назад к результатам"
+      "backToResults": "Назад к результатам",
+      "saveTitle": "Сохрани место к следующему уроку",
+      "saveBody": "Войди через Google. Этот счёт останется твоим."
     }
   }
   // @eduLiveRoom:end

@@ -29,6 +29,7 @@ const ALIASES: Record<string, string> = {
   edu_access: 'edu_access',
   header_or_menu: 'header_or_menu',
   results_card: 'results_card',
+  classroom_results: 'classroom_results',
 };
 
 /** Map a raw analytics string to the one id that surface uses everywhere. */

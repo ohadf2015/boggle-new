@@ -4,7 +4,7 @@
  * fresh-signup mark, no attribution write.
  */
 import { describe, expect, it } from 'vitest';
-import { isCountableSignupUser } from '../signupCountability';
+import { isCountableSignupUser, shouldCountSignupTransition } from '../signupCountability';
 
 describe('isCountableSignupUser', () => {
   it('rejects an anonymous (classroom guest) session', () => {
@@ -23,5 +23,24 @@ describe('isCountableSignupUser', () => {
   it('rejects a missing user (no signup without an account)', () => {
     expect(isCountableSignupUser(null)).toBe(false);
     expect(isCountableSignupUser(undefined)).toBe(false);
+  });
+});
+
+describe('shouldCountSignupTransition', () => {
+  const anon = { is_anonymous: true };
+  const real = { is_anonymous: false };
+
+  it('counts a guest who just became a real account', () => {
+    expect(shouldCountSignupTransition({ wasGuest: true, fromAnonymous: false, user: real })).toBe(true);
+  });
+
+  it('counts when an anonymous classroom session is replaced by a real account', () => {
+    // The student was already "authenticated" as anonymous, so wasGuest is false.
+    expect(shouldCountSignupTransition({ wasGuest: false, fromAnonymous: true, user: real })).toBe(true);
+  });
+
+  it('does not count the anonymous session itself', () => {
+    expect(shouldCountSignupTransition({ wasGuest: true, fromAnonymous: true, user: anon })).toBe(false);
+    expect(shouldCountSignupTransition({ wasGuest: false, fromAnonymous: false, user: real })).toBe(false);
   });
 });

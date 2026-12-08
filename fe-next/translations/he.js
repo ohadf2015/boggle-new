@@ -23952,7 +23952,9 @@ const he = {
       "classGoal": "השלל של הכיתה: {found}/{total} מילים",
       "waitNext": "מה הלאה? זה אצל המורה. בינתיים, חימום!",
       "moreFromRound": "עוד מהסבב הזה",
-      "backToResults": "חזרה לתוצאות"
+      "backToResults": "חזרה לתוצאות",
+      "saveTitle": "שמרו את המקום לשיעור הבא",
+      "saveBody": "היכנסו עם Google. הציון נשאר שלכם."
     }
   }
   // @eduLiveRoom:end

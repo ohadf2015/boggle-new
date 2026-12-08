@@ -51,6 +51,51 @@ describe('exchangeGoogleOneTapCredential', () => {
     expect(result).toEqual({ success: true });
   });
 
+  it('links Google onto an anonymous classroom session instead of opening a second account', async () => {
+    const signInWithIdToken = vi.fn();
+    const linkIdentity = vi.fn().mockResolvedValue({ data: { session: { access_token: 'linked' } }, error: null });
+    const refreshSession = vi.fn().mockResolvedValue({ data: {}, error: null });
+    const getSession = vi.fn().mockResolvedValue({
+      data: { session: { user: { is_anonymous: true } } },
+    });
+
+    const result = await exchangeGoogleOneTapCredential('id-token-abc', 'raw-nonce-123', {
+      signInWithIdToken,
+      getSession,
+      linkIdentity,
+      refreshSession,
+    });
+
+    expect(linkIdentity).toHaveBeenCalledWith({
+      provider: 'google',
+      token: 'id-token-abc',
+      nonce: 'raw-nonce-123',
+    });
+    expect(signInWithIdToken).not.toHaveBeenCalled();
+    expect(refreshSession).toHaveBeenCalledTimes(1);
+    expect(result).toEqual({ success: true });
+  });
+
+  it('does not replace the class session when the link fails', async () => {
+    const signInWithIdToken = vi.fn();
+    const linkIdentity = vi.fn().mockResolvedValue({
+      data: { session: null },
+      error: { message: 'Manual linking is disabled' },
+    });
+    const getSession = vi.fn().mockResolvedValue({
+      data: { session: { user: { is_anonymous: true } } },
+    });
+
+    const result = await exchangeGoogleOneTapCredential('t', 'n', {
+      signInWithIdToken,
+      getSession,
+      linkIdentity,
+    });
+
+    expect(signInWithIdToken).not.toHaveBeenCalled();
+    expect(result).toEqual({ success: false, error: 'Manual linking is disabled' });
+  });
+
   it('returns the error message when Supabase rejects the token', async () => {
     const signInWithIdToken = vi
       .fn()

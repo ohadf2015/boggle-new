@@ -39,6 +39,7 @@ import { EduStudentResultsMore } from './EduStudentResultsMore';
 import { EduStudentResultsPractice, missedPracticeKind } from './EduStudentResultsPractice';
 import { useRival } from './useRival';
 import { EduStudentShareButton } from './EduStudentShareButton';
+import { ClassroomGuestSave } from './ClassroomGuestSave';
 import { EduStudentClassGoal, EduStudentXpBar } from './EduStudentProgress';
 import { LIVE_KEYFRAMES, PRESS } from './eduLiveStyles';
 import { useClaimedLevelUp } from './useClaimedLevelUp';
@@ -180,6 +181,8 @@ function EduStudentResultsInner(props: EduStudentResultsProps) {
                 />
               </div>
             )}
+
+            <ClassroomGuestSave />
 
             <BossOutcomeCard size="phone" density="compact" className={cn(COLUMN, 'rounded-neo-lg border-[3px] border-edu-line shadow-hard-lg')} />
 

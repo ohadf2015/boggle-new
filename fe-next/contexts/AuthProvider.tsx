@@ -9,7 +9,7 @@ import { markAuthProviderMounted } from '@/lib/auth/authProviderMounted';
 import { persistProfileAttribution } from '@/utils/profileAttribution';
 import { emailSignupNeedsCatchup, metaString } from '@/lib/auth/signupAttributionApply';
 import { markFreshSignup } from '@/lib/retention/accountFirstGame';
-import { isCountableSignupUser } from './auth/signupCountability';
+import { shouldCountSignupTransition } from './auth/signupCountability';
 import type { AuthContextValue } from './auth/authTypes';
 import { AuthContext } from './AuthContext';
 
@@ -107,6 +107,7 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactElemen
   // Gated through syncAuthAnalyticsTransition so guest pageviews don't emit
   // spurious user_logged_out events (was firing 1:1 with $pageview on /he).
   const wasAuthenticatedRef = useRef(false);
+  const wasAnonymousRef = useRef(false);
   useEffect(() => {
     if (user && profile) {
       setSentryUser(user, profile);
@@ -118,6 +119,10 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactElemen
         typeof navigator !== 'undefined' ? navigator.language?.split('-')[0] ?? '' : '';
       const locale = docLang || navLang || 'en';
       const wasGuest = !wasAuthenticatedRef.current;
+      // Classroom join is already "authenticated". The signup is the moment
+      // that anonymous session becomes a real account, not the join.
+      const fromAnonymous = wasAnonymousRef.current && user.is_anonymous !== true;
+      wasAnonymousRef.current = user.is_anonymous === true;
       wasAuthenticatedRef.current = syncAuthAnalyticsTransition({
         wasAuthenticated: wasAuthenticatedRef.current,
         identify: {
@@ -138,7 +143,7 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactElemen
       // signup_completed, no attribution write and no account_first_game
       // goal. They have a profiles row and a <1h-old
       // account, so without this guard they passed every freshness check.
-      if (wasGuest && isCountableSignupUser(user)) {
+      if (shouldCountSignupTransition({ wasGuest, fromAnonymous, user })) {
         // Unconditional canonical emit so PostHog "Signup Completed" goal
         // can attribute *any* signup source (header / menu / onboarding /
         // post-game prompt). Source disambiguator is read from the pending
@@ -162,18 +167,25 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactElemen
         // user per device. A restored session on cold load (returning user)
         // resets `wasGuest` to true via the in-memory ref, but its account is
         // not recent and/or already counted, so no spurious signup is emitted.
-        if (recent) {
-          maybeTrackSignupCompleted({ userId: user.id, createdAt: user.created_at, source });
+        // An anonymous classroom account is hours or days old when the student
+        // links Google. That link is the signup; the dedupe still fires once.
+        if (recent || fromAnonymous) {
+          maybeTrackSignupCompleted({
+            userId: user.id,
+            createdAt: user.created_at,
+            source,
+            recentWindowMs: fromAnonymous ? Number.MAX_SAFE_INTEGER : undefined,
+          });
         }
         consumePendingSignupCompletion();
         // t_a80f937b / t_9eb9ad5f: persist first-touch + surface. Email confirms
         // older than the 1h client window still POST when this signup stashed
         // signup_surface in user_metadata — the server emits growth:signup_completed
         // once and ignores old accounts that never stashed it.
-        if (recent || emailSignupNeedsCatchup(user)) {
+        if (recent || fromAnonymous || emailSignupNeedsCatchup(user)) {
           void persistProfileAttribution(source, { metadata: meta });
         }
-        if (recent) {
+        if (recent || fromAnonymous) {
           // Arm the once-per-account first-game goal. Never blocks auth.
           markFreshSignup(user, source);
         }
@@ -212,6 +224,7 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactElemen
       if (wasAuthenticatedRef.current) {
         clearSentryUser();
       }
+      wasAnonymousRef.current = false;
       wasAuthenticatedRef.current = syncAuthAnalyticsTransition({
         wasAuthenticated: wasAuthenticatedRef.current,
         identify: null,
