@@ -504,3 +504,14 @@ describe('polar env helpers', () => {
     expect(getProProductId()).toBe('prod-x')
   })
 })
+
+describe('PolarClient.revokeSubscription', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('ends the subscription now with DELETE /v1/subscriptions/{id}', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ id: 'sub_1', status: 'canceled' }) })
+    vi.stubGlobal('fetch', fetchMock)
+    await new PolarClient('token-123', 'sandbox').revokeSubscription('sub_1')
+    expect(fetchMock).toHaveBeenCalledWith('https://sandbox-api.polar.sh/v1/subscriptions/sub_1', expect.objectContaining({ method: 'DELETE' }))
+  })
+})

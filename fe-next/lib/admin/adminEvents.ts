@@ -76,6 +76,29 @@ export function unmappedProNotice(p: { eventType: string; email?: string | null;
   };
 }
 
+export function refundNotice(p: { full: boolean; email?: string | null; orderId: string; amountCents?: number | null }): AdminNotice {
+  const amount = typeof p.amountCents === 'number' ? `$${(p.amountCents / 100).toFixed(2)} refunded` : null;
+  return {
+    kind: 'pro_refund',
+    severity: 'high',
+    title: p.full ? 'Pro order fully refunded: Pro ended and subscription revoked' : 'Pro order partially refunded: Pro kept',
+    body: join([p.email, amount]),
+    link: '/admin/teacher-pro',
+    dedupeKey: `pro:refund:${p.orderId}`,
+  };
+}
+
+export function refundRevokeFailedNotice(p: { email?: string | null; subscriptionId: string }): AdminNotice {
+  return {
+    kind: 'pro_refund_revoke_failed',
+    severity: 'high',
+    title: 'Refunded Pro subscription could not be revoked in Polar',
+    body: join([p.email, 'revoke it in Polar or it renews and charges again']),
+    link: '/admin/teacher-pro',
+    dedupeKey: `pro:refund-revoke:${p.subscriptionId}`,
+  };
+}
+
 export function retentionRequestNotice(p: {
   offer: 'pause' | 'discount';
   status: string;

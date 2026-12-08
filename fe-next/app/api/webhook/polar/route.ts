@@ -11,7 +11,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { PolarClient } from '@/lib/polar'
+import { PolarClient, getPolarClient } from '@/lib/polar'
 import { upsertSubscription, logSubscriptionEvent, grantProFromOrder, grantProFromCheckout, subscriptionRowIsPastDue, subscriptionRowStatus, subscriptionTrialAlreadyCounted, type Tier, type SubscriptionStatus } from '@/lib/subscriptions'
 import { maybeSendPaymentFailedEmail } from '@/lib/education/dunning'
 import { buildPolarCheckoutStatusEvent, buildPolarOrderPaidEvent, buildPolarSubscriptionEndedEvent, polarCancelRecord, polarRevenueProps, withRevenue } from '@/lib/education/polarRevenue'
@@ -30,7 +30,7 @@ import {
 import { firstWebhookTelemetry } from '@/lib/education/pro/webhookTelemetryOnce'
 import { shouldSkipQaMoneyCapture, teacherIsQa } from '@/lib/education/qaMoneyCapture'
 import { notifyAdmins } from '@/lib/admin/adminNotifications'
-import { proNotice, unmappedProNotice } from '@/lib/admin/adminEvents'
+import { proNotice, refundNotice, refundRevokeFailedNotice, unmappedProNotice } from '@/lib/admin/adminEvents'
 import { cleanAttribution } from '@/utils/eventContext'
 
 // Polar payloads are large; we only read a handful of fields.
@@ -282,6 +282,9 @@ export async function POST(request: NextRequest) {
       case 'order.paid':
         await handleOrderPaid(payload, userId)
         trackOrderPaid(payload, userId)
+        break
+      case 'order.refunded':
+        await handleOrderRefunded(payload, userId)
         break
       case 'checkout.created':
         trackCheckoutStatus(eventType, payload, userId)
@@ -681,6 +684,54 @@ async function handleOrderPaid(payload: WebhookPayload, userId?: string) {
   const data = payload?.data ?? {}
   if (getTierFromProductId(getProductId(payload)) !== 'pro') return
   await grantProFromOrder({ userId, providerOrderId: String(data.id ?? ''), allowGrant: isPaidOrder(payload) })
+}
+
+/**
+ * A Polar refund returns money but leaves the subscription running, so a full
+ * refund ends Pro here and revokes the subscription in Polar; a partial one is
+ * goodwill and keeps Pro. Polar then sends subscription.revoked, which repeats
+ * the same downgrade.
+ */
+async function handleOrderRefunded(payload: WebhookPayload, userId?: string) {
+  if (getTierFromProductId(getProductId(payload)) !== 'pro') return
+  const data = payload?.data ?? {}
+  const full = String(data.status ?? '') === 'refunded'
+  const subscriptionId = data.subscription_id != null && String(data.subscription_id) ? String(data.subscription_id) : null
+  const email = data.customer?.email ?? null
+  if (full && subscriptionId) {
+    if (userId) {
+      await upsertSubscription({
+        userId,
+        tier: 'free',
+        status: 'canceled',
+        providerSubscriptionId: subscriptionId,
+        cancelAtPeriodEnd: false,
+        eventAt: getEventAt(payload),
+        onlyForStoredSubscription: true,
+      })
+    }
+    try {
+      await getPolarClient().revokeSubscription(subscriptionId)
+    } catch (err) {
+      console.error('[Polar] revoke after refund failed:', err)
+      await notifySafely(refundRevokeFailedNotice({ email, subscriptionId }))
+    }
+  }
+  const amount = data.refunded_amount
+  await notifySafely(refundNotice({
+    full,
+    email,
+    orderId: String(data.id ?? subscriptionId ?? 'unknown'),
+    amountCents: typeof amount === 'number' ? amount : null,
+  }))
+}
+
+async function notifySafely(notice: Parameters<typeof notifyAdmins>[0]) {
+  try {
+    await notifyAdmins(notice)
+  } catch (err) {
+    console.error('[Polar] admin notification threw:', err)
+  }
 }
 
 /**

@@ -301,6 +301,11 @@ export class PolarClient {
     })
   }
 
+  /** Ends a subscription now (no renewal). A refund alone leaves it running in Polar. */
+  async revokeSubscription(subscriptionId: string): Promise<void> {
+    await this.request(`/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, { method: 'DELETE' })
+  }
+
   async resumeSubscription(subscriptionId: string): Promise<void> {
     await this.request(`/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, {
       method: 'PATCH',
