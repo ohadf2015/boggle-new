@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback, memo } from 'react';
-import { AdaptiveMotion, AdaptiveAnimatePresence } from '@/components/motion/AdaptiveMotion';
+import React, { useRef, useEffect, useState, memo } from 'react';
+import { AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { Heart } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { INVALID_WORD_PENALTY, NOT_IN_DICTIONARY_PENALTY } from './constants';
 
 export interface SurvivalLifeBarProps {
   lifePoints: number;
@@ -16,8 +15,6 @@ export interface SurvivalLifeBarProps {
 }
 
 const LIFE_GAIN_SETTLE_MS = 700;
-/** The drain takes ~1 point a second; only a drop the size of a miss penalty reads as a hit. */
-const HIT_MIN = Math.min(INVALID_WORD_PENALTY, NOT_IN_DICTIONARY_PENALTY);
 
 /** Color tier for the life bar */
 function getLifeTier(pct: number) {
@@ -27,7 +24,7 @@ function getLifeTier(pct: number) {
 }
 
 /**
- * Neo-brutalist life bar with animated heart, segmented pips, shimmer, and damage feedback
+ * Neo-brutalist life bar with animated heart, segmented pips and shimmer
  */
 export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
   lifePoints,
@@ -42,23 +39,8 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
   const isLow = pct <= 20;
   const isDanger = pct <= 33;
 
-  // Drip droplets + red flash on damage
   const prevLifeRef = useRef(lifePoints);
-  const [drips, setDrips] = useState<{ id: number; x: number; size: number; delay: number }[]>([]);
-  const [isDamaged, setIsDamaged] = useState(false);
   const [gainBand, setGainBand] = useState<{ from: number; to: number; id: number } | null>(null);
-  const dripIdRef = useRef(0);
-
-  const spawnDrips = useCallback((fillPct: number) => {
-    const count = 3 + Math.floor(Math.random() * 2);
-    const newDrips = Array.from({ length: count }, () => ({
-      id: dripIdRef.current++,
-      x: Math.max(8, fillPct) + (Math.random() * 6 - 3),
-      size: 3 + Math.random() * 3,
-      delay: Math.random() * 0.25,
-    }));
-    setDrips(newDrips);
-  }, []);
 
   useEffect(() => {
     const prev = prevLifeRef.current;
@@ -72,17 +54,9 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
       }
       return undefined;
     }
-    if (lifePoints <= prev - HIT_MIN && !isGameOver) {
-      spawnDrips(pct);
-      setIsDamaged(true);
-      const dripTimer = setTimeout(() => setDrips([]), 1200);
-      const damageTimer = setTimeout(() => setIsDamaged(false), 600);
-      prevLifeRef.current = lifePoints;
-      return () => { clearTimeout(dripTimer); clearTimeout(damageTimer); };
-    }
     prevLifeRef.current = lifePoints;
     return undefined;
-  }, [lifePoints, isGameOver, pct, spawnDrips, skipAnimations]);
+  }, [lifePoints, isGameOver, pct, skipAnimations]);
 
   useEffect(() => {
     if (lifeGainAmount == null) return undefined;
@@ -137,7 +111,7 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
         className={cn(
           "h-7 sm:h-8 cramped:h-5 rounded-neo overflow-hidden border-2 relative transition-colors duration-300",
           "bg-neo-navy/80",
-          isDamaged ? "border-neo-cream/30 bg-red-900/20" : "border-neo-cream/10",
+          "border-neo-cream/10",
           isLifeGaining && "life-gain-flash life-meter-pulse"
         )}
       >
@@ -221,37 +195,6 @@ export const SurvivalLifeBar = memo<SurvivalLifeBarProps>(({
         )}
       </AdaptiveMotion.div>
 
-        {/* Drip droplets — fall below the bar on damage */}
-        <AdaptiveAnimatePresence>
-          {drips.map((drip) => (
-            <AdaptiveMotion.div
-              key={drip.id}
-              data-testid="life-drip-droplet"
-              className="absolute rounded-full pointer-events-none"
-              style={{
-                left: `${drip.x}%`,
-                top: '100%',
-                width: drip.size,
-                height: drip.size,
-                background: pct > 42
-                  ? 'linear-gradient(to bottom, #fbbf24, #f59e0b)'
-                  : 'linear-gradient(to bottom, #f87171, #ef4444)',
-              }}
-              initial={{ y: -4, opacity: 0.9, scale: 1 }}
-              animate={{
-                y: [0, 8, 18],
-                opacity: [0.9, 0.7, 0],
-                scale: [1, 1.1, 0.5],
-              }}
-              exit={{ opacity: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: drip.delay,
-                ease: 'easeIn',
-              }}
-            />
-          ))}
-        </AdaptiveAnimatePresence>
       </div>
     </div>
   );

@@ -43,4 +43,14 @@ describe('variety helpers', () => {
     expect(lowEndMotion()).toBe(true);
     Object.defineProperty(nav, 'deviceMemory', { value: undefined, configurable: true });
   });
+
+  it('lowEndMotion ignores the 2 cores Safari reports on every iPhone', () => {
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    vi.spyOn(nav, 'hardwareConcurrency', 'get').mockReturnValue(2);
+    vi.spyOn(nav, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1');
+    Object.defineProperty(nav, 'deviceMemory', { value: undefined, configurable: true });
+    expect(lowEndMotion()).toBe(false);
+    vi.restoreAllMocks();
+  });
 });
+

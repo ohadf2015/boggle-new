@@ -102,3 +102,35 @@ describe('useDevicePerformance runtime downgrade', () => {
     expect(b.result.current.isLowEnd).toBe(true);
   });
 });
+
+describe('useDevicePerformance on Safari, which reports 2 cores on every iPhone', () => {
+  beforeEach(() => mockTier.__reset());
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('keeps an iPhone reporting 2 cores off the static low-end tier', () => {
+    // Given an iPhone: Safari caps hardwareConcurrency at 2 and has no deviceMemory
+    vi.stubGlobal('navigator', {
+      hardwareConcurrency: 2,
+      maxTouchPoints: 5,
+      userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+    });
+    window.matchMedia = (() => ({ matches: false, addEventListener() {}, removeEventListener() {} })) as never;
+    // When the tier is read
+    const { result } = renderHook(() => useDevicePerformance());
+    // Then effects stay on
+    expect(result.current.isLowEnd).toBe(false);
+    expect(result.current.staticLowEnd).toBeFalsy();
+  });
+
+  it('still rates a real 2-core Android phone low-end', () => {
+    vi.stubGlobal('navigator', {
+      hardwareConcurrency: 2,
+      deviceMemory: 4,
+      maxTouchPoints: 5,
+      userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',
+    });
+    window.matchMedia = (() => ({ matches: false, addEventListener() {}, removeEventListener() {} })) as never;
+    const { result } = renderHook(() => useDevicePerformance());
+    expect(result.current.staticLowEnd).toBe(true);
+  });
+});

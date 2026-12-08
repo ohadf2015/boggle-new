@@ -33,7 +33,7 @@ describe('SurvivalClueBoxes clue states', () => {
     expect(u.dataset.state).toBe('unknown');
     expect(g.className).toMatch(/bg-emerald-400/);
     expect(y.className).toMatch(/bg-amber-400/);
-    expect(u.className).toMatch(/bg-neo-navy-elevated/);
+    expect(u.className).toMatch(/bg-neo-navy(?!-)/);
     expect(screen.getByTestId('clue-legend')).toBeTruthy();
   });
 

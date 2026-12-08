@@ -135,7 +135,6 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     t,
     deferGameOver: extraLife.offerOpen,
     disableLifeDrain: practice,
-    gentleStart: gentle,
   });
   const { clueContainerRef, dismissNotification, gameDir, handleTooShort, setShowQuitConfirm, skipFinish } = actions;
   const { restoreRef } = extraLife;
@@ -416,6 +415,8 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
           explainRules={!timed}
           solvedWord={state.isGameOver && state.hasWon ? targetWord : null}
           language={language}
+          // A revealed hint joins the card once; nothing is reserved for it before.
+          footer={!inShell && (state.showCategory || state.showExample) ? hintSlots : undefined}
           matchesTargetLength={
             !state.isGameOver
             && (keyboardInput.typedWord ? keyboardInput.typedWord.length === targetWord.length : swipeMatchesTarget)
@@ -424,8 +425,6 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
         />
       </div>
 
-      {/* No reserved rows above the board: the stage shows verdicts, and a revealed hint takes its line once. */}
-      {!inShell && (state.showCategory || state.showExample) && hintSlots}
 
       {!inShell && (
         <div data-testid={timed ? 'hunt-clock-row' : 'hunt-life-row'} className="shrink-0 overflow-x-clip">

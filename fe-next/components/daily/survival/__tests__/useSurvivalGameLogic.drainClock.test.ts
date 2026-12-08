@@ -9,6 +9,7 @@ vi.mock('@/hooks/useGameMusic', () => ({ useGameMusic: () => ({ resetUrgentMusic
 vi.mock('@/utils/gameLogger', () => ({ logGameStart: vi.fn().mockResolvedValue('s'), logGameEnd: vi.fn(), formatWordsForLogging: vi.fn(() => '') }));
 vi.mock('@/utils/growthTracking', () => ({ trackGameStart: vi.fn(), trackGameEnd: vi.fn() }));
 vi.mock('@/utils/trainingProgressStorage', () => ({ isNewDailyPlayer: () => false, incrementDailyChallengesCompleted: vi.fn() }));
+vi.mock('@/lib/dictionary/checkWordRemote', () => ({ resolveWordVerdict: vi.fn(async () => 'valid') }));
 
 import { useSurvivalGameLogic } from '../useSurvivalGameLogic';
 import { LIFE_DRAIN_RATE } from '../constants';
@@ -21,6 +22,14 @@ const props = {
   onComplete: vi.fn(),
   t: (key: string) => key,
 };
+
+async function findFirstWord(result: { current: ReturnType<typeof useSurvivalGameLogic> }) {
+  await act(async () => {
+    result.current[1].handleWordSubmit('AAA');
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+}
 
 function setHidden(hidden: boolean) {
   Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
@@ -39,19 +48,23 @@ describe('useSurvivalGameLogic life drain clock', () => {
     expect(result.current[0].lifePoints).toBe(start);
   });
 
-  it('given the quit dialog was open for a while, when it closes, then the paused time is not charged', () => {
+  it('given the quit dialog was open for a while, when it closes, then the paused time is not charged', async () => {
     const { result } = renderHook(() => useSurvivalGameLogic(props));
+    await findFirstWord(result);
+    const start = result.current[0].lifePoints;
     act(() => result.current[1].setShowQuitConfirm(true));
     act(() => { vi.advanceTimersByTime(30_000); });
     act(() => result.current[1].setShowQuitConfirm(false));
     act(() => { vi.advanceTimersByTime(1000); });
-    expect(result.current[0].lifePoints).toBeCloseTo(100 - LIFE_DRAIN_RATE, 5);
+    expect(result.current[0].lifePoints).toBeCloseTo(start - LIFE_DRAIN_RATE, 5);
   });
 
-  it('given a throttled timer that fires late, when it ticks, then drain follows elapsed wall time', () => {
+  it('given a throttled timer that fires late, when it ticks, then drain follows elapsed wall time', async () => {
     const { result } = renderHook(() => useSurvivalGameLogic(props));
+    await findFirstWord(result);
+    const start = result.current[0].lifePoints;
     act(() => { vi.setSystemTime(Date.now() + 1500); vi.advanceTimersByTime(1000); });
-    expect(result.current[0].lifePoints).toBeCloseTo(100 - LIFE_DRAIN_RATE * 2.5, 5);
+    expect(result.current[0].lifePoints).toBeCloseTo(start - LIFE_DRAIN_RATE * 2.5, 5);
   });
 
   it('given the tab is hidden, when time passes, then no life drains', () => {

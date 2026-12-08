@@ -22,6 +22,7 @@ vi.mock('@/contexts/SoundEffectsContext', () => ({
     setGameActive: vi.fn(),
   }),
 }));
+vi.mock('@/lib/dictionary/checkWordRemote', () => ({ resolveWordVerdict: vi.fn(async () => 'valid') }));
 vi.mock('@/contexts/MusicContext');
 vi.mock('@/hooks/useGameMusic');
 vi.mock('@/utils/gameLogger', () => ({
@@ -91,9 +92,11 @@ describe('useSurvivalGameLogic - solve celebration (analytics never answers)', (
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
-  it('Given life runs out, When the game ends, Then the answer holds on the board before results open', async () => {
+  it('Given a word was found and life runs out, When the game ends, Then the answer holds on the board before results open', async () => {
     const onComplete = vi.fn();
     const { result } = renderHook(() => useSurvivalGameLogic({ ...baseProps, onComplete } as any));
+    await act(async () => { result.current[1].handleWordSubmit('AAA'); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
     await act(async () => { await vi.advanceTimersByTimeAsync(100_000 - LOSS_REVEAL_MS); });
     expect(result.current[0].isGameOver).toBe(true);
     await act(async () => { await vi.advanceTimersByTimeAsync(LOSS_REVEAL_MS); });

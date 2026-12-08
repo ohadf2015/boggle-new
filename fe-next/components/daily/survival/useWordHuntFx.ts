@@ -5,13 +5,8 @@ import { useExperiment } from '@/hooks/useExperiment';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import type { WordHuntEffect } from '../WordHuntEffectsCanvas';
 import type { SurvivalGameState } from './useSurvivalGameLogic';
-import { LIFE_DRAIN_RATE } from './constants';
 import { hapticError, hapticWordAccepted } from '@/utils/haptics';
 
-/** The per-second drain is shown by the life bar; only a penalty gets the screen shock. */
-export function isPenaltyDrop(drop: number): boolean {
-  return drop > LIFE_DRAIN_RATE;
-}
 
 /**
  * `skipAnimations` drops the Pixi particle layer on a device
@@ -101,7 +96,6 @@ export function useWordHuntFx(state: SurvivalGameState, skipAnimations: boolean,
     prevLifeRef.current = curr;
     if (skipAnimations) return;
     if (curr > prev) pushEffect({ type: 'lifeGain', amount: curr - prev });
-    else if (isPenaltyDrop(prev - curr)) pushEffect({ type: 'lifeDrop', amount: prev - curr });
   }, [state.lifePoints, skipAnimations, pushEffect]);
 
   const prevEliminatedRef = useRef(state.eliminatedLetters.size);

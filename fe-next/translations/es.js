@@ -9578,9 +9578,9 @@ const es = {
 "guessWinTitle": "¡La encontraste!",
 "guessWinBody": "Así es el juego. El tablero real es más grande.",
 "readyTitle": "¡Listo!",
-"ruleLife": "Tu vida baja. Encuentra palabras cortas para recargarla.",
+"ruleLife": "Tu vida empieza a bajar después de tu primera palabra. Encuentra palabras cortas para recargarla.",
 "ruleClues": "Cualquier otra palabra es gratis y revela letras.",
-"ruleGuess": "Una palabra tan larga como la oculta es un intento. Tienes {tries}, y fallar cuesta vida."
+"ruleGuess": "Una palabra tan larga como la oculta es un intento. Tienes {tries}. Fallar gasta un intento, no vida."
 }
 },
     "welcome": {
@@ -21092,6 +21092,7 @@ const es = {
     "accuracyDrainsLife": "{{invalid}} palabras inválidas ({{accuracy}}% de precisión): cada fallo cuesta vida. Usa palabras seguras y guarda las arriesgadas para cuando tu vida esté llena.",
     "longerWordsSurvive": "Tu promedio fue de {{avg}} letras. Las palabras de 5+ letras dan 2-3x más puntos y más vida.",
     "shortWordsBetweenGuesses": "Entre intentos del objetivo, encuentra 2-3 palabras cortas para recargar vida. Ese colchón te permite sobrevivir fallos.",
+    "dailyExploreFree": "Aquí fallar no cuesta nada. Prueba palabras de las que dudes: cada palabra real da una pista y recarga tu vida.",
     "firstFinderPush": "La encontraste primero con {{words}} palabras. Para más puntos, acumula palabras de descubrimiento antes de ir por el objetivo.",
     "winnerLongerWords": "Ganaste, pero tu promedio fue {{avg}} letras. Apunta a 5+ letras: dan 2-3x más puntos.",
     "winnerMoreWords": "Ganaste con {{count}} palabras. Escanea el tablero más rápido: prueba diagonales y al revés.",

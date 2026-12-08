@@ -59,10 +59,10 @@ describe('SurvivalClueBoxes - compact (short landscape)', () => {
     expect(tiles.some((el) => el.className.includes('w-10'))).toBe(true);
   });
 
-  it('collapses the reserved warning slot when compact', () => {
+  it('drops the tries meter when compact, keeping the count as text', () => {
     render(<SurvivalClueBoxes {...baseProps} compact />);
-    const slot = screen.getByTestId('match-target-warning-slot');
-    expect(slot.className).toContain('hidden');
+    expect(screen.queryByTestId('hunt-tries-meter')).toBeNull();
+    expect(screen.getByTestId('hunt-tries-left')).toBeInTheDocument();
   });
 
   it('drops the hard shadow when compact, in RTL as well (the RTL shadow-hard rule outranks a plain shadow-none)', () => {

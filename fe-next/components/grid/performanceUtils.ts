@@ -4,6 +4,7 @@
  */
 
 import type { PerformanceMode } from './types';
+import { reportedCores } from '@/lib/perf/reportedCores';
 
 // Extended navigator type for device detection (don't extend Navigator to avoid type conflicts)
 interface NavigatorWithMemory {
@@ -60,7 +61,7 @@ export function getPerformanceConfig(): PerformanceConfig {
   const nav = navigator as NavigatorWithMemory;
 
   // Check hardware capabilities
-  const cores = nav.hardwareConcurrency ?? 4;
+  const cores = reportedCores(navigator) ?? 4;
   const memory = nav.deviceMemory ?? 4;
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 

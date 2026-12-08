@@ -21,6 +21,7 @@ vi.mock('@/contexts/SoundEffectsContext', () => ({
     setGameActive: vi.fn(),
   }),
 }));
+vi.mock('@/lib/dictionary/checkWordRemote', () => ({ resolveWordVerdict: vi.fn(async () => 'valid') }));
 vi.mock('@/contexts/MusicContext');
 vi.mock('@/hooks/useGameMusic');
 vi.mock('@/utils/gameLogger', () => ({
@@ -33,6 +34,14 @@ vi.mock('@/utils/trainingProgressStorage', () => ({
   isNewDailyPlayer: () => false,
   incrementDailyChallengesCompleted: vi.fn(),
 }));
+
+async function findFirstWord(result: { current: ReturnType<typeof useSurvivalGameLogic> }) {
+  await act(async () => {
+    result.current[1].handleWordSubmit('AAA');
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+}
 
 describe('useSurvivalGameLogic - extra life', () => {
   const baseProps = {
@@ -61,13 +70,14 @@ describe('useSurvivalGameLogic - extra life', () => {
 
   afterEach(() => { vi.useRealTimers(); });
 
-  it('suppresses game-over while deferGameOver=true, then fires when flag flips', () => {
+  it('suppresses game-over while deferGameOver=true, then fires when flag flips', async () => {
     const onComplete = vi.fn();
-    const { rerender } = renderHook(
+    const { result, rerender } = renderHook(
       ({ defer }: { defer: boolean }) =>
         useSurvivalGameLogic({ ...baseProps, onComplete, deferGameOver: defer } as any),
       { initialProps: { defer: true } },
     );
+    await findFirstWord(result);
 
     // Drain until life hits zero (drain 1.2/s × 100s > 100 HP).
     act(() => { vi.advanceTimersByTime(100_000); });
@@ -82,12 +92,13 @@ describe('useSurvivalGameLogic - extra life', () => {
     expect(onComplete.mock.calls[0][0]).toMatchObject({ solved: false });
   });
 
-  it('keeps isGameOver=false while deferGameOver=true despite lifePoints hitting zero', () => {
+  it('keeps isGameOver=false while deferGameOver=true despite lifePoints hitting zero', async () => {
     const onComplete = vi.fn();
     const { result } = renderHook(() =>
       useSurvivalGameLogic({ ...baseProps, onComplete, deferGameOver: true } as any)
     );
 
+    await findFirstWord(result);
     act(() => { vi.advanceTimersByTime(100_000); });
 
     expect(result.current[0].lifePoints).toBe(0);
@@ -96,12 +107,13 @@ describe('useSurvivalGameLogic - extra life', () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 
-  it('fires game-over when deferGameOver is false (default) and lifePoints hit zero', () => {
+  it('fires game-over when deferGameOver is false (default) and lifePoints hit zero', async () => {
     const onComplete = vi.fn();
     const { result } = renderHook(() =>
       useSurvivalGameLogic({ ...baseProps, onComplete } as any)
     );
 
+    await findFirstWord(result);
     act(() => { vi.advanceTimersByTime(100_000); });
     act(() => { vi.advanceTimersByTime(LOSS_REVEAL_MS); });
 
@@ -111,12 +123,13 @@ describe('useSurvivalGameLogic - extra life', () => {
     expect(onComplete.mock.calls[0][0]).toMatchObject({ solved: false });
   });
 
-  it('restoreLife action resets lifePoints and keeps the game alive', () => {
+  it('restoreLife action resets lifePoints and keeps the game alive', async () => {
     const onComplete = vi.fn();
     const { result } = renderHook(() =>
       useSurvivalGameLogic({ ...baseProps, onComplete, deferGameOver: true } as any)
     );
 
+    await findFirstWord(result);
     act(() => { vi.advanceTimersByTime(100_000); });
     expect(result.current[0].lifePoints).toBe(0);
 

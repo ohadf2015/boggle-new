@@ -2310,43 +2310,6 @@ html.reduce-motion *::after {
    For Daily Challenge Target Word Hints
    ==================================== */
 
-/* Attention-grabbing pulse for clue container when new feedback appears */
-/* Uses single amber/gold color for elegant, non-distracting effect */
-@keyframes clue-attention-pulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 200, 50, 0.6);
-  }
-
-  50% {
-    transform: scale(1.015);
-    box-shadow: 0 0 24px 8px rgba(255, 200, 50, 0.35);
-  }
-
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 200, 50, 0);
-  }
-}
-
-/* Glow ring that expands outward from clue container */
-/* Single amber/gold color for consistency */
-@keyframes clue-glow-ring {
-  0% {
-    transform: scale(0.95);
-    opacity: 1;
-    box-shadow: inset 0 0 15px rgba(255, 200, 50, 0.6),
-      0 0 20px rgba(255, 200, 50, 0.4);
-  }
-
-  100% {
-    transform: scale(1.08);
-    opacity: 0;
-    box-shadow: inset 0 0 0 rgba(255, 200, 50, 0),
-      0 0 40px rgba(255, 200, 50, 0);
-  }
-}
-
 /* Bouncy entrance for feedback letters */
 @keyframes clue-letter-bounce {
   0% {
@@ -2393,21 +2356,6 @@ html.reduce-motion *::after {
   }
 }
 
-/* Border glow effect for active clue container */
-/* Single amber/gold color with subtle breathing - elegant and not distracting.
-   The halo sits on its own layer and only its opacity breathes: a looping box-shadow repaints the whole screen every frame. */
-@keyframes clue-border-glow {
-
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
 /* Flash effect for new clue reveal */
 /* Single amber/gold color for consistency */
 @keyframes clue-flash {
@@ -2420,99 +2368,12 @@ html.reduce-motion *::after {
   }
 }
 
-/* Utility classes for clue box animations */
-.clue-container-attention {
-  animation: clue-attention-pulse 0.6s ease-out;
-}
-
-.clue-container-glow {
-  position: relative;
-  border-color: color-mix(in srgb, var(--neo-yellow) 80%, transparent);
-  box-shadow: 4px 4px 0 rgb(var(--neo-black));
-}
-
-.clue-container-glow::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--neo-yellow) 35%, transparent), 0 0 24px color-mix(in srgb, var(--neo-yellow) 20%, transparent);
-  animation: clue-border-glow 3s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .clue-container-glow::after {
-    animation: none;
-  }
-}
-
 .clue-letter-entrance {
   animation: clue-letter-bounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 .clue-shake {
   animation: clue-shake 0.5s ease-in-out;
-}
-
-/* Persistent glow for clue container when showing feedback */
-/* Single amber/gold color for consistent, elegant styling */
-.clue-feedback-active {
-  background: rgba(255, 200, 50, 0.08);
-  border: 3px solid rgba(255, 200, 50, 0.9);
-  box-shadow: 0 0 16px rgba(255, 200, 50, 0.35),
-    0 0 32px rgba(255, 200, 50, 0.15),
-    4px 4px 0 rgb(var(--neo-black));
-}
-
-/* Green glow for clue container when word reveals new clues */
-.clue-container-green-glow {
-  animation: clue-green-pulse 0.8s ease-out;
-}
-
-@keyframes clue-green-pulse {
-  0% {
-    border-color: rgba(34, 197, 94, 0.3);
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.4),
-      0 0 16px rgba(34, 197, 94, 0.2),
-      4px 4px 0 rgb(var(--neo-black));
-  }
-
-  30% {
-    border-color: rgba(34, 197, 94, 1);
-    box-shadow: 0 0 24px rgba(34, 197, 94, 0.8),
-      0 0 48px rgba(34, 197, 94, 0.4),
-      0 0 72px rgba(34, 197, 94, 0.2),
-      4px 4px 0 rgb(var(--neo-black));
-  }
-
-  100% {
-    border-color: rgba(34, 197, 94, 0.3);
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.2),
-      4px 4px 0 rgb(var(--neo-black));
-  }
-}
-
-/* Low-end device fallback for green glow */
-.low-end-device .clue-container-green-glow {
-  animation: none;
-  border-color: rgba(34, 197, 94, 0.8);
-  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4),
-    4px 4px 0 rgb(var(--neo-black));
-}
-
-/* Low-end device fallback - simpler animations */
-.low-end-device .clue-container-attention {
-  animation: none;
-  transform: scale(1.02);
-  transition: transform 0.15s ease-out;
-}
-
-.low-end-device .clue-container-glow {
-  animation: none;
-  border-color: rgba(255, 200, 50, 0.8);
-  box-shadow: 0 0 10px rgba(255, 200, 50, 0.3),
-    4px 4px 0 rgb(var(--neo-black));
 }
 
 .low-end-device .clue-letter-entrance {

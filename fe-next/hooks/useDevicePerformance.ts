@@ -11,6 +11,7 @@
  * const { isLowEnd, targetFPS, enableComplexAnimations } = useDevicePerformance();
  */
 
+import { reportedCores } from '@/lib/perf/reportedCores';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import {
   startFrameWatch,
@@ -125,7 +126,7 @@ function detectDeviceCapabilities(): Omit<DevicePerformanceConfig, 'prefersReduc
   const nav = navigator as NavigatorWithMemory;
 
   // Check hardware capabilities
-  const cores = nav.hardwareConcurrency ?? 4;
+  const cores = reportedCores(navigator) ?? 4;
   const memory = nav.deviceMemory ?? 4;
 
   // Check connection quality

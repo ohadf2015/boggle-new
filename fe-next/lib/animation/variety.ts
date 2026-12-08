@@ -1,3 +1,5 @@
+import { reportedCores } from '@/lib/perf/reportedCores';
+
 /** Bounded randomness for repeated feedback, so the same moment never plays identically twice. */
 export type Rand = () => number;
 
@@ -17,5 +19,5 @@ export const sign = (rand: Rand = Math.random): 1 | -1 => (rand() < 0.5 ? -1 : 1
 export function lowEndMotion(): boolean {
   if (typeof navigator === 'undefined') return false;
   const nav = navigator as Navigator & { deviceMemory?: number };
-  return (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+  return (reportedCores(nav) || 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
 }

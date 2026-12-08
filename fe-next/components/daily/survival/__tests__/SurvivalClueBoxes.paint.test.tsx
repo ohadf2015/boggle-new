@@ -29,10 +29,10 @@ const props = {
 };
 
 describe('SurvivalClueBoxes paint cost', () => {
-  it.each([false, true])('Given the pulsing clue container (overlay %s), Then it only eases its border and shadow, never layout or the entrance motion', (showFeedbackOverlay) => {
+  it.each([false, true])('Given the pulsing clue container (overlay %s), Then it only eases its border, never layout or the entrance motion', (showFeedbackOverlay) => {
     const { container } = render(<SurvivalClueBoxes {...props} showFeedbackOverlay={showFeedbackOverlay} />);
     const box = container.firstElementChild as HTMLElement;
     expect(box.className).not.toMatch(/\btransition-all\b/);
-    expect(box.className).toContain('transition-[border-color,box-shadow]');
+    expect(box.className).toContain('transition-[border-color]');
   });
 });

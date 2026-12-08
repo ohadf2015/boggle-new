@@ -135,4 +135,22 @@ describe('getWordHuntTip', () => {
       expect(tip.params?.rank).toBe(2);
     });
   });
+
+  describe('daily mode (misses cost no life)', () => {
+    const daily = { ...baseStats, mode: 'daily' as const, survived: false, lifeRemaining: 0, rank: 1, invalidWordCount: 0, validWordCount: 8, avgWordLength: 4.5 };
+
+    it('does not tell an eliminated daily player to buffer life against wrong guesses', () => {
+      const tip = getWordHuntTip(daily);
+      expect(tip.key).toBe('wordHuntTips.dailyExploreFree');
+    });
+
+    it('still gives multiplayer the life-buffer tip', () => {
+      const { mode: _mode, ...mp } = daily;
+      expect(getWordHuntTip(mp).key).toBe('wordHuntTips.shortWordsBetweenGuesses');
+    });
+
+    it('keeps the few-words tip for daily', () => {
+      expect(getWordHuntTip({ ...daily, validWordCount: 2 }).key).toBe('wordHuntTips.needMoreWords');
+    });
+  });
 });

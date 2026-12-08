@@ -56,16 +56,6 @@ export function getLifeBonusForWord(wordLength: number): number {
 }
 
 /**
- * Life points lost for submitting a word not on the board
- */
-export const INVALID_WORD_PENALTY = 5;
-
-/**
- * Life points lost for submitting a word not in the dictionary
- */
-export const NOT_IN_DICTIONARY_PENALTY = 4;
-
-/**
  * Duration to show feedback overlay in milliseconds
  */
 export const FEEDBACK_OVERLAY_DURATION = 1200;

@@ -26,6 +26,7 @@ vi.mock('@/utils/growthTracking', () => ({
   trackGameStart: vi.fn(),
   trackGameEnd: vi.fn(),
 }));
+vi.mock('@/lib/dictionary/checkWordRemote', () => ({ resolveWordVerdict: vi.fn(async () => 'valid') }));
 
 import { useSurvivalGameLogic } from '../useSurvivalGameLogic';
 
@@ -38,12 +39,21 @@ const baseProps = {
   t: (key: string) => key,
 };
 
+async function findFirstWord(result: { current: ReturnType<typeof useSurvivalGameLogic> }) {
+  await act(async () => {
+    result.current[1].handleWordSubmit('AAA');
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+}
+
 describe('useSurvivalGameLogic disableLifeDrain', () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); });
 
-  it('drains life over time when disableLifeDrain is omitted', () => {
+  it('drains life over time once a word is found when disableLifeDrain is omitted', async () => {
     const { result } = renderHook(() => useSurvivalGameLogic(baseProps));
+    await findFirstWord(result);
     const start = result.current[0].lifePoints;
     act(() => { vi.advanceTimersByTime(5000); });
     expect(result.current[0].lifePoints).toBeLessThan(start);

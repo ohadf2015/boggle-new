@@ -64,10 +64,11 @@ describe('daily word hunt discovery when the dictionary server cannot answer', (
     expect(recordNotInDictionary).not.toHaveBeenCalled();
   });
 
-  it('given a definitive not-a-word answer, then the life penalty still applies', async () => {
+  it('given a definitive not-a-word answer, then it is called a non-word and costs no life', async () => {
     global.fetch = vi.fn(async () => new Response(JSON.stringify({ isValid: false, source: 'unknown' }))) as unknown as typeof fetch;
-    const { result, dispatch } = setup();
+    const { result, dispatch, showToast } = setup();
     act(() => result.current.handleWordSubmit('HOUSE'));
-    await waitFor(() => expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'ADJUST_LIFE' })));
+    await waitFor(() => expect(showToast).toHaveBeenCalledWith('not-in-dictionary', expect.any(String), 'HOUSE'));
+    expect(dispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'ADJUST_LIFE' }));
   });
 });

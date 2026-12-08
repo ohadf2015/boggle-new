@@ -47,12 +47,6 @@ export interface UseSurvivalGameLogicProps {
    * just no time pressure. Pairs with `?practice=1` URL flag.
    */
   disableLifeDrain?: boolean;
-  /**
-   * First games: the life bar holds until the first word is found, and a swipe that is not a
-   * word (or not on the board) costs no life. The drain and the -4/-5 penalties punished new
-   * players before they had learned the board, and they quit after a few rejected words.
-   */
-  gentleStart?: boolean;
 }
 
 export interface SurvivalGameState {
@@ -136,7 +130,6 @@ export function useSurvivalGameLogic({
   t,
   deferGameOver = false,
   disableLifeDrain = false,
-  gentleStart = false,
 }: UseSurvivalGameLogicProps): [SurvivalGameState, SurvivalGameActions] {
   const { user } = useAuth();
   const { playWordAcceptedSound, playWordRejectedSound, setGameActive } = useSoundEffects();
@@ -259,8 +252,9 @@ export function useSurvivalGameLogic({
   const baseDrainRate = isNewPlayer.current ? NEW_PLAYER_LIFE_DRAIN_RATE : LIFE_DRAIN_RATE;
   const drainRate = baseDrainRate * getLanguageDrainMultiplier(language);
 
-  // Drain by elapsed wall time, paused for practice, the quit dialog and a hidden tab.
-  const waitingForFirstWord = gentleStart && state.discoveredWords.length === 0;
+  // Drain by elapsed wall time, paused for practice, the quit dialog and a hidden tab, and held
+  // until the first word so a run starts by looking around the board.
+  const waitingForFirstWord = state.discoveredWords.length === 0;
   const drainPaused = state.isGameOver || disableLifeDrain || state.showQuitConfirm || waitingForFirstWord;
   useEffect(() => {
     if (drainPaused) {
@@ -314,7 +308,6 @@ export function useSurvivalGameLogic({
     feedbackTimeout,
     lifeAnimationTimeout,
     handleGameOverRef,
-    forgiveMisses: gentleStart,
   });
 
   const handleGameOver = useCallback(async (won: boolean, finalAttempts?: TargetAttempt[]) => {

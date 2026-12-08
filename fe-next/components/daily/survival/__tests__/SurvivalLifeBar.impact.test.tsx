@@ -8,18 +8,6 @@ const bar = (lifePoints: number, extra: Partial<React.ComponentProps<typeof Surv
 );
 
 describe('SurvivalLifeBar impact', () => {
-  it('Given the once-a-second drain, Then the bar does not bleed as if hit', () => {
-    const { rerender } = render(bar(80));
-    rerender(bar(78.8));
-    expect(screen.queryAllByTestId('life-drip-droplet')).toHaveLength(0);
-  });
-
-  it('Given a miss penalty, Then the bar bleeds', () => {
-    const { rerender } = render(bar(80));
-    rerender(bar(75));
-    expect(screen.queryAllByTestId('life-drip-droplet').length).toBeGreaterThan(0);
-  });
-
   it('Given a word buys life, Then the gained span of the bar lights up', () => {
     const { rerender } = render(bar(80));
     rerender(bar(92, { isLifeGaining: true, lifeGainAmount: 12 }));
