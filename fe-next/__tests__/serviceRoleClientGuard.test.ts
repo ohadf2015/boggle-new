@@ -47,6 +47,8 @@ function edgesOf(file: string): string[] {
   e = [];
   edges.set(file, e);
   if (!/\.(tsx?|jsx?|mjs)$/.test(file)) return e;
+  // A module-level 'use server' file reaches the client only as RPC stubs, never its imports.
+  if (isServerActionModule(file)) return e;
   for (const m of readFileSync(file, 'utf8').matchAll(IMPORT_RE)) {
     const [, , typeKw, clause, staticSpec, dynamicSpec] = m;
     if (typeKw || (clause && typeOnlyClause(clause))) continue;
@@ -56,6 +58,7 @@ function edgesOf(file: string): string[] {
   return e;
 }
 
+const isServerActionModule = (file: string) => /^\s*(['"])use server\1/.test(readFileSync(file, 'utf8'));
 const isClientEntry = (file: string) => /^\s*(['"])use client\1/.test(readFileSync(file, 'utf8'));
 const forbidden = new Set(SERVICE_ROLE_MODULES.map((m) => join(ROOT, m)));
 
