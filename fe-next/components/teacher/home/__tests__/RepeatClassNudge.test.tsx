@@ -35,7 +35,8 @@ describe('RepeatClassNudge', () => {
     const link = screen.getByRole('link');
     expect(link).toHaveAttribute('href', '/en/education/classroom-game?classroomId=c1&mode=vocab-quiz');
     expect(link).toHaveTextContent('"name":"9c GR"');
-    expect(trackShown).toHaveBeenCalledWith({ classroomId: 'c1', weeksAgo: 1 });
+    // The shown event fires from a post-render effect; wait for it instead of assuming it flushed with the card.
+    await waitFor(() => expect(trackShown).toHaveBeenCalledWith({ classroomId: 'c1', weeksAgo: 1 }));
     fireEvent.click(link);
     expect(trackClicked).toHaveBeenCalledWith({ classroomId: 'c1', weeksAgo: 1 });
   });
