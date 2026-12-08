@@ -293,6 +293,8 @@ export async function isPushAllowed(
 
 /** Lets the open app tell a friend's game invite apart from other social rows. */
 export const FRIEND_CHALLENGE_ENTITY = 'friend_challenge';
+/** Tags the history row of a live friend-challenge result so the in-app host can recognise it. */
+export const CHALLENGE_RESULT_ENTITY = 'challenge_result';
 
 async function triggerPush(
   userId: string,
@@ -586,6 +588,10 @@ export async function notifyChallengeResult(
   opponentUsername: string,
   outcome: 'win' | 'loss' | 'tie',
   challengeId: string,
+  /** The other player's id: gives the in-app banner the opponent's avatar and the Rematch target. */
+  opponentUserId?: string,
+  /** Final scores from the recipient's side; when present the banner title carries them. */
+  scores?: { mine: number; theirs: number },
 ): Promise<void> {
   const locale = await getUserLocale(toUserId);
   const titleKey =
@@ -597,9 +603,12 @@ export async function notifyChallengeResult(
     outcome === 'loss' ? 'challengeResult.bodyLoss' :
     'challengeResult.bodyTie';
   const opponent = resolveRivalDisplayName([opponentUsername], locale);
+  const scoreParams = scores ? { mine: String(scores.mine), theirs: String(scores.theirs) } : {};
   return triggerPush(toUserId, 'challenge_result', {
-    title: translatePush(locale, titleKey, { opponent }),
-    body: translatePush(locale, bodyKey, { opponent }),
+    title: translatePush(locale, titleKey, { opponent, ...scoreParams }),
+    body: scores
+      ? translatePush(locale, 'challengeResult.body', { opponent })
+      : translatePush(locale, bodyKey, { opponent }),
     imageUrl: mascotImageUrl(outcome === 'win' ? 'celebration' : outcome === 'loss' ? 'crying' : 'play'),
     data: {
       type: 'challenge_result',
@@ -607,7 +616,7 @@ export async function notifyChallengeResult(
       challengeId,
       outcome,
     },
-  }, 'both');
+  }, 'both', opponentUserId, CHALLENGE_RESULT_ENTITY);
 }
 
 /**
