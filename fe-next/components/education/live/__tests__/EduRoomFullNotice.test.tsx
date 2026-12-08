@@ -13,11 +13,11 @@ const room = [
 ];
 
 describe('EduRoomFullNotice', () => {
-  it('given students watching because the room is full, then the teacher sees seated students out of the 50-seat cap', () => {
+  it('given students watching because the room is full, then the teacher sees seated students out of the classroom seat cap', () => {
     render(<EduRoomFullNotice players={room} watching={3} t={t} />);
     const note = screen.getByTestId('edu-room-full-notice');
     expect(note).toHaveAttribute('role', 'status');
-    expect(note).toHaveTextContent('eduLiveRoom.lobby.roomFull{"seated":49,"max":50}');
+    expect(note).toHaveTextContent('eduLiveRoom.lobby.roomFull{"seated":49,"max":100}');
     expect(note).toHaveTextContent('eduLiveRoom.lobby.roomFullWatching{"count":3}');
   });
 

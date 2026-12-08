@@ -11,7 +11,7 @@ import { teacherHostHref } from '@/lib/education/teacherHostHref';
 import { clearSession } from '@/utils/session';
 import { cn } from '@/lib/utils';
 import { EDU_MASCOT } from '@/lib/education/mascotArt';
-import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+import { MAX_CLASSROOM_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { LIVE_KEYFRAMES, PRESS, PRIMARY_BUTTON, type Translate } from './eduLiveStyles';
 import ClassroomWaitStalled from './ClassroomWaitStalled';
 
@@ -120,7 +120,7 @@ export default function EduLiveEntry({ entry, urlRoom, isHost, isSpectator = fal
     return (
       <Frame testId="edu-live-room-full" mascot={EDU_MASCOT.tip}>
         <h1 role="status" aria-live="polite" className="font-neo-display text-2xl font-black">{t('eduLiveRoom.entry.roomFullTitle')}</h1>
-        <p className="font-neo-body text-base font-bold text-edu-ink/80">{t('eduLiveRoom.entry.roomFullHint', { max: MAX_PLAYERS_PER_ROOM })}</p>
+        <p className="font-neo-body text-base font-bold text-edu-ink/80">{t('eduLiveRoom.entry.roomFullHint', { max: MAX_CLASSROOM_PLAYERS_PER_ROOM })}</p>
       </Frame>
     );
   }

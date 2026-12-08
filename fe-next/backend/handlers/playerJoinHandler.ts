@@ -40,7 +40,7 @@ import { validatePayload, joinGameSchema } from '../utils/socketValidation.js';
 import { emitClassroomContext } from '../modules/classroomGameContext.js';
 import { broadcastRoomUsers } from './classroomUsersBroadcast.js';
 import { checkClassroomSeat } from './classroomSeatGate.js';
-import { MAX_PLAYERS_PER_ROOM } from '../utils/consts.js';
+import { MAX_PLAYERS_PER_ROOM, MAX_CLASSROOM_PLAYERS_PER_ROOM } from '../utils/consts.js';
 import { seatedPlayerCount } from '../modules/roomSeats.js';
 import { isInProgress, shouldSendGameState } from '../utils/gameStateMachine.js';
 import { notifyPlayerJoined } from '../modules/notificationService.js';
@@ -255,7 +255,11 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Check for existing user (reconnection)
     const existingSocketId = getSocketIdByUsername(gameCode, username);
 
-    if (!existingSocketId && seatedPlayerCount({ users: game.users, isClassroom: game.isClassroom || !!seat.game }) >= MAX_PLAYERS_PER_ROOM) {
+    // Classroom rooms seat the whole roster (MAX_CLASSROOM_PLAYERS_PER_ROOM);
+    // the ordinary cap would push students 51+ into the spectator slot mid-lesson.
+    const isClassroomRoom = game.isClassroom || !!seat.game;
+    const seatCap = isClassroomRoom ? MAX_CLASSROOM_PLAYERS_PER_ROOM : MAX_PLAYERS_PER_ROOM;
+    if (!existingSocketId && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
       // Add as spectator
       const userAvatar = avatar || generateRandomAvatar();
       addSpectatorToGame(gameCode, username, socket.id, {
@@ -282,7 +286,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
       });
 
       if ((game.isClassroom || seat.game) && game.hostSocketId) {
-        io.to(game.hostSocketId).emit('classroomSeatCapReached', { gameCode, username, cap: MAX_PLAYERS_PER_ROOM });
+        io.to(game.hostSocketId).emit('classroomSeatCapReached', { gameCode, username, cap: seatCap });
       }
 
       logger.info('SOCKET', `${username} joined as spectator in game ${gameCode}`);

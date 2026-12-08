@@ -62,7 +62,7 @@ describe('EduLiveEntry', () => {
     expect(screen.queryByTestId('edu-live-connecting')).not.toBeInTheDocument();
     const full = screen.getByTestId('edu-live-room-full');
     expect(full).toHaveTextContent('eduLiveRoom.entry.roomFullTitle');
-    expect(full).toHaveTextContent('eduLiveRoom.entry.roomFullHint{"max":50}');
+    expect(full).toHaveTextContent('eduLiveRoom.entry.roomFullHint{"max":100}');
   });
 
   it('given no room in the URL, when a student lands, then they are sent to enter a code (never the arcade)', () => {

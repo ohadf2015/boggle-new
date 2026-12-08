@@ -105,7 +105,7 @@ vi.mock('../../utils/socketValidation', () => ({
   joinGameSchema: {},
 }));
 
-vi.mock('../../utils/consts', () => ({ MAX_PLAYERS_PER_ROOM: 8 }));
+vi.mock('../../utils/consts', () => ({ MAX_PLAYERS_PER_ROOM: 8, MAX_CLASSROOM_PLAYERS_PER_ROOM: 12 }));
 
 vi.mock('../../utils/gameStateMachine', () => ({
   isInProgress: vi.fn().mockReturnValue(true),
@@ -434,7 +434,7 @@ describe('PlayerJoinHandler — reconnect after server restart (deploy)', () => 
   });
 });
 
-describe('PlayerJoinHandler — seats in a full room (cap mocked to 8)', () => {
+describe('PlayerJoinHandler — seats in a full room (caps mocked: 8 ordinary, 12 classroom)', () => {
   const crowd = (n: number, host: boolean) => {
     const users: Record<string, { isHost: boolean; socketId: string }> = {};
     if (host) users.Teacher = { isHost: true, socketId: 'host' };
@@ -460,13 +460,24 @@ describe('PlayerJoinHandler — seats in a full room (cap mocked to 8)', () => {
     expect(socket.emit).not.toHaveBeenCalledWith('joinedAsSpectator', expect.anything());
   });
 
-  it('a classroom with 8 students seated sends the 9th to watch', async () => {
+  it('a classroom seats past the ordinary cap: with 8 students seated the 9th still plays', async () => {
     mockGetGame.mockReturnValue(inProgressGame({ isClassroom: true, users: crowd(8, true) }));
     mockCheckSeat.mockResolvedValue({ game: { settings: {} }, refused: false });
     const { join, socket } = captureJoinHandler();
     await join({ gameCode: 'ABC123', username: 'Ninth' });
+    expect(addSpectatorToGame).not.toHaveBeenCalled();
+    expect(mockAddUserToGame).toHaveBeenCalled();
+    expect(socket.emit).not.toHaveBeenCalledWith('joinedAsSpectator', expect.anything());
+  });
+
+  it('a classroom at its own cap (12 students) sends the 13th to watch and tells the teacher the classroom cap', async () => {
+    mockGetGame.mockReturnValue(inProgressGame({ isClassroom: true, users: crowd(12, true), hostSocketId: 'host-sock' }));
+    mockCheckSeat.mockResolvedValue({ game: { settings: {} }, refused: false });
+    const { join, socket, io } = captureJoinHandler();
+    await join({ gameCode: 'ABC123', username: 'Thirteenth' });
     expect(addSpectatorToGame).toHaveBeenCalled();
     expect(socket.emit).toHaveBeenCalledWith('joinedAsSpectator', expect.objectContaining({ spectator: true }));
+    expect(io.emit).toHaveBeenCalledWith('classroomSeatCapReached', expect.objectContaining({ cap: 12 }));
   });
 
   it('an ordinary room still counts its playing host: 7 players + host is full', async () => {

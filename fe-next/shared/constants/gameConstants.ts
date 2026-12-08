@@ -114,6 +114,14 @@ export const MAX_DISCOVERY_WORD_LENGTH = 8;
 // ==================== Room Settings ====================
 
 export const MAX_PLAYERS_PER_ROOM = 50;
+/**
+ * A live classroom seats its whole roster, not a game-night party. The roster
+ * itself may reach LIVE_LESSON_ROSTER_CEILING (lib/education/liveLessonSeats.ts,
+ * mirrored by v_live_ceiling in migration 20261130120000) while a game is live,
+ * so the seat cap must match it or students enrolled past 50 land in the
+ * spectator slot and cannot play. Keep all three equal.
+ */
+export const MAX_CLASSROOM_PLAYERS_PER_ROOM = 100;
 export const MAX_BOTS_PER_ROOM = 3;
 export const MAX_ROOM_NAME_LENGTH = 50;
 export const ROOM_CODE_LENGTH = 4;

@@ -2,7 +2,7 @@
 
 import { Users } from 'lucide-react';
 import { NeoNote } from '@/components/ui/note';
-import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+import { MAX_CLASSROOM_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import type { Translate } from './eduLiveStyles';
 
 interface EduRoomFullNoticeProps {
@@ -25,7 +25,7 @@ export function EduRoomFullNotice({ players, watching, t }: EduRoomFullNoticePro
       >
         <Users className="size-5 shrink-0 text-edu-pink-ink" aria-hidden="true" />
         <p className="font-neo-body text-sm font-bold leading-snug md:text-base">
-          <span className="block font-neo-display font-black">{t('eduLiveRoom.lobby.roomFull', { seated, max: MAX_PLAYERS_PER_ROOM })}</span>
+          <span className="block font-neo-display font-black">{t('eduLiveRoom.lobby.roomFull', { seated, max: MAX_CLASSROOM_PLAYERS_PER_ROOM })}</span>
           <span className="block text-edu-ink/80">{t('eduLiveRoom.lobby.roomFullWatching', { count: watching })}</span>
         </p>
       </NeoNote>
