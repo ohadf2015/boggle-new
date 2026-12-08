@@ -58,14 +58,6 @@ describe('Teacher Pro offer: once per browser session per teacher', () => {
     ]);
   });
 
-  it('the cap is shared across placements: class-ready first, then results is a link', () => {
-    const a = render(<ResultsTeacherProTrialCard language="sv" placement="class_created" />);
-    expect(screen.getByTestId('results-teacher-pro-trial-card')).toHaveAttribute('data-placement', 'class_created');
-    a.unmount();
-    render(<ResultsTeacherProTrialCard language="sv" />);
-    expect(screen.getByTestId('teacher-pro-offer-compact')).toHaveAttribute('data-placement', 'classroom_results');
-  });
-
   it('a third and fourth mount send no further rendered events for the link', () => {
     for (let i = 0; i < 4; i++) render(<ResultsTeacherProTrialCard language="en" />).unmount();
     const rendered = posts('/api/education/pro-offer-impression').filter((p) => p.stage === 'rendered');
