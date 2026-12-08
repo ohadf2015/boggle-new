@@ -99,7 +99,7 @@ const TournamentStandings: React.FC<TournamentStandingsProps> = ({
                   className={cn(
                     'relative overflow-hidden rounded-lg border-2 p-3 transition-all duration-300',
                     isTopThree
-                      ? 'border-amber-500/50 shadow-lg'
+                      ? 'border-neo-yellow-hover/50 shadow-lg'
                       : 'border-purple-500/30 shadow-md'
                   )}
                 >

@@ -241,7 +241,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
           isOverLimit
             ? 'text-red-500'
             : text.length > maxLength * 0.9
-            ? 'text-yellow-500'
+            ? 'text-neo-yellow-hover'
             : isDark ? 'text-gray-500' : 'text-gray-400'
         )}>
           {t('friends.messageLimit', {

@@ -32,7 +32,7 @@ const TOKENS: Record<string, string> = {
   'neo-cyan': '#00ffff',
   'neo-pink': '#ff1493',
   'neo-red': '#ff3366',
-  'neo-yellow': '#ffe135',
+  'neo-yellow': '#7aa2ff',
   'neo-purple': '#8b5cf6',
   'neo-orange': '#ff6b35',
   // Classroom sky values (app/edu-sky.css): the education roots render under data-edu-theme="sky".

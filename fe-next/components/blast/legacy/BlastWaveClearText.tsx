@@ -24,7 +24,7 @@ const LEFTOVER_MOVE_BONUS = 5;
 const WAVE_CLEAR_TIERS = {
   perfect: { key: 'blast.waveClear.perfect', fallback: 'PERFECT!', color: 'text-neo-lime', glow: 'rgba(191,255,0,0.5)', scale: 1.4 },
   great:   { key: 'blast.waveClear.great',   fallback: 'GREAT!',   color: 'text-neo-cyan', glow: 'rgba(0,255,255,0.4)', scale: 1.1 },
-  clear:   { key: 'blast.waveClear.clear',   fallback: 'CLEAR!',   color: 'text-yellow-300', glow: 'rgba(255,215,0,0.3)', scale: 0.9 },
+  clear:   { key: 'blast.waveClear.clear',   fallback: 'CLEAR!',   color: 'text-neo-yellow', glow: 'rgba(122,162,255,0.3)', scale: 0.9 },
 } as const;
 
 type WaveClearTierKey = keyof typeof WAVE_CLEAR_TIERS;

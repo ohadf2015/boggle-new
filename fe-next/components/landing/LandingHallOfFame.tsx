@@ -136,7 +136,7 @@ export function LandingHallOfFame({ champions, loading }: LandingHallOfFameProps
 
               <div className={cn(
                 'relative',
-                originalIndex === 0 && 'ring-2 ring-yellow-400/50 ring-offset-2 ring-offset-transparent rounded-full',
+                originalIndex === 0 && 'ring-2 ring-neo-yellow/50 ring-offset-2 ring-offset-transparent rounded-full',
               )}>
                 <Avatar
                   avatarImage={champ.avatarImage ?? undefined}

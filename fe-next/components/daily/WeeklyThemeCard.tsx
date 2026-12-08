@@ -28,7 +28,7 @@ interface WeeklyThemeCardProps {
 
 /* Literal class strings only: Tailwind emits what it can read in source. */
 const THEME_STYLE: Record<WeeklyThemeId, { bg: string; text: string; tile: string }> = {
-  goldRush: { bg: 'bg-neo-yellow', text: 'text-neo-yellow', tile: 'bg-neo-yellow' },
+  goldRush: { bg: 'bg-tier-gold', text: 'text-tier-gold', tile: 'bg-tier-gold' },
   vowelParty: { bg: 'bg-neo-pink', text: 'text-neo-pink', tile: 'bg-neo-pink' },
   sStorm: { bg: 'bg-neo-cyan', text: 'text-neo-cyan', tile: 'bg-neo-cyan' },
   bigLetters: { bg: 'bg-neo-purple', text: 'text-neo-purple', tile: 'bg-neo-purple' },
@@ -59,7 +59,7 @@ function MiniBoard({ name, tileClass }: { name: string; tileClass: string }) {
           <span
             key={i}
             data-testid="weekly-gold-tile"
-            className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-md border-2 border-black bg-neo-yellow text-black shadow-[0_0_12px_rgba(255,214,10,0.85)] motion-safe:animate-[qp-avatar-bob_1.6s_ease-in-out_infinite]"
+            className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-md border-2 border-black bg-tier-gold text-black shadow-[0_0_12px_rgba(255,215,0,0.85)] motion-safe:animate-[qp-avatar-bob_1.6s_ease-in-out_infinite]"
           >
             <Sparkles className="h-4 w-4" strokeWidth={3} />
             <span className="pointer-events-none absolute inset-y-0 -left-2 w-2 rotate-12 bg-white/70 motion-safe:animate-[qp-shine_2.4s_ease-in-out_infinite]" />

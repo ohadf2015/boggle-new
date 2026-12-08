@@ -62,7 +62,7 @@ async function sheet(name: string, cells: Array<{ label: string; config: CustomA
       const row = Math.floor(i / COLS);
       const x = PAD + col * cw;
       const y = PAD + 28 + row * ch;
-      const tagColor = c.tag === 'EPIC' ? '#8B5CF6' : c.tag === 'LEGENDARY' ? '#FFD700' : c.tag === 'VIP' ? '#FFE135' : '';
+      const tagColor = c.tag === 'EPIC' ? '#8B5CF6' : c.tag === 'LEGENDARY' ? '#FFD700' : c.tag === 'VIP' ? '#7AA2FF' : '';
       const tag = c.tag
         ? `<text x="${x + CELL / 2}" y="${y + 11}" font-size="8" font-weight="900" fill="${tagColor}" text-anchor="middle">${c.tag}</text>`
         : '';

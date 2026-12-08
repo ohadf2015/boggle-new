@@ -163,7 +163,7 @@ const TomorrowCard: React.FC<TomorrowCardProps> = memo(({
     >
       <div
         aria-hidden
-        className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-amber-400 via-neo-yellow to-amber-600"
+        className="absolute top-0 inset-x-0 h-1 bg-linear-to-r from-neo-yellow via-neo-yellow to-neo-yellow-dark"
       />
 
       <button
@@ -176,7 +176,7 @@ const TomorrowCard: React.FC<TomorrowCardProps> = memo(({
       </button>
 
       <div className="flex items-center gap-2 mb-2 pe-8">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-neo border-2 border-neo-black bg-amber-400 shadow-hard-sm">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-neo border-2 border-neo-black bg-neo-yellow shadow-hard-sm">
           <Trophy className="h-5 w-5 text-neo-black" aria-hidden />
         </span>
         <h3 className="font-neo-display text-lg sm:text-xl font-black uppercase tracking-wide text-neo-white">

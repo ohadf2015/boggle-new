@@ -48,7 +48,7 @@ const variantClasses = {
 
 const glowStyles = {
   default: '0 0 10px rgba(255, 255, 255, 0.5)',
-  gold: '0 0 15px rgba(255, 225, 53, 0.6)',
+  gold: '0 0 15px rgba(122, 162, 255, 0.6)',
   success: '0 0 12px rgba(191, 255, 0, 0.5)',
   danger: '0 0 12px rgba(239, 68, 68, 0.5)',
 };

@@ -387,7 +387,7 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
   const comboGlow = comboLevel >= 7
     ? 'shadow-[0_0_20px_rgba(255,0,255,0.4)]'
     : comboLevel >= 5
-    ? 'shadow-[0_0_15px_rgba(255,225,53,0.4)]'
+    ? 'shadow-[0_0_15px_rgba(122,162,255,0.4)]'
     : comboLevel >= 3
     ? 'shadow-[0_0_10px_rgba(0,255,255,0.3)]'
     : '';

@@ -65,8 +65,8 @@ export const SCORE_TIERS: readonly ScoreTier[] = [
     key: 'wordHunt.results.scoreTierSolid',
     minPercent: 50,
     color: 'neo-yellow',
-    gradient: 'from-amber-400 via-yellow-300 to-amber-400',
-    glow: 'rgba(255,225,53,0.3)',
+    gradient: 'from-neo-yellow via-neo-yellow to-neo-yellow',
+    glow: 'rgba(122,162,255,0.3)',
   },
   {
     id: 'rising',

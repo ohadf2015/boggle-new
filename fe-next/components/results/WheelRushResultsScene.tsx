@@ -32,7 +32,7 @@ interface Props {
 }
 
 const RANK_GLOW = [
-  'shadow-[0_0_24px_rgba(255,225,53,0.55)]',
+  'shadow-[0_0_24px_rgba(122,162,255,0.55)]',
   'shadow-[0_0_18px_rgba(0,255,255,0.4)]',
   'shadow-[0_0_14px_rgba(255,20,147,0.35)]',
   'shadow-[0_0_10px_rgba(139,92,246,0.3)]',
@@ -177,7 +177,7 @@ export default function WheelRushResultsScene({ playerStats, scores, currentUser
         >
           <div className={`relative ${RANK_GLOW[0]} rounded-full`}>
             <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-              <Crown className="w-5 h-5 text-neo-yellow drop-shadow-[0_0_6px_rgba(255,225,53,0.7)]" />
+              <Crown className="w-5 h-5 text-neo-yellow drop-shadow-[0_0_6px_rgba(122,162,255,0.7)]" />
             </div>
             <Avatar
               customAvatar={avatarByUsername[winner[0]]?.customAvatar ?? null}

@@ -58,7 +58,7 @@ describe('ParticleLayer responsive scaling', () => {
     // scaledCount = round(20 * 0.305) = round(6.09) = 6
 
     render(
-      <ParticleLayer count={20} color="#FFE135" frame={60} width={390} height={219} />,
+      <ParticleLayer count={20} color="#7AA2FF" frame={60} width={390} height={219} />,
     );
 
     const particles = screen.getAllByTestId('particle');

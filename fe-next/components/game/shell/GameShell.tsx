@@ -9,7 +9,7 @@ export const SHELL_ACCENTS = {
   pink: '#ff1493',
   cyan: '#00ffff',
   purple: '#8b5cf6',
-  yellow: '#ffe135',
+  yellow: '#7aa2ff',
 } as const;
 export type ShellAccent = keyof typeof SHELL_ACCENTS;
 

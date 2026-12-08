@@ -56,7 +56,7 @@ export const PRESETS: PresetConfig[] = [
     nameKey: 'singlePlayer.preset.standard',
     descKey: 'singlePlayer.preset.standardDesc',
     Icon: Target,
-    color: 'from-neo-lime to-yellow-400',
+    color: 'from-neo-lime to-neo-yellow',
     bgColor: 'bg-neo-lime',
     settings: {
       difficulty: 'MEDIUM',
@@ -115,7 +115,7 @@ export const MODE_PRESETS: Record<SinglePlayerMode, PresetConfig[]> = {
       nameKey: 'singlePlayer.preset.competitive',
       descKey: 'singlePlayer.preset.competitiveDesc',
       Icon: Target,
-      color: 'from-neo-lime to-yellow-400',
+      color: 'from-neo-lime to-neo-yellow',
       bgColor: 'bg-neo-lime',
       settings: {
         difficulty: 'MEDIUM',
@@ -182,7 +182,7 @@ export const MODE_PRESETS: Record<SinglePlayerMode, PresetConfig[]> = {
       nameKey: 'singlePlayer.preset.mastery',
       descKey: 'singlePlayer.preset.masteryDesc',
       Icon: Trophy,
-      color: 'from-neo-lime to-yellow-400',
+      color: 'from-neo-lime to-neo-yellow',
       bgColor: 'bg-neo-lime',
       settings: {
         difficulty: 'HARD',
@@ -216,7 +216,7 @@ export const MODE_PRESETS: Record<SinglePlayerMode, PresetConfig[]> = {
       nameKey: 'singlePlayer.preset.personalBest',
       descKey: 'singlePlayer.preset.personalBestDesc',
       Icon: Trophy,
-      color: 'from-neo-lime to-yellow-400',
+      color: 'from-neo-lime to-neo-yellow',
       bgColor: 'bg-neo-lime',
       settings: {
         difficulty: 'MEDIUM',

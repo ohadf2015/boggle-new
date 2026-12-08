@@ -8,7 +8,7 @@ vi.mock('canvas-confetti', () => ({
 
 import { fireConfetti, cleanupConfetti, NEO_BRUTALIST_COLORS, RANK_COLORS } from '../confettiUtils';
 
-const NEO_HEX = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#FFE135', '#FF6B35'];
+const NEO_HEX = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#7AA2FF', '#FF6B35'];
 
 function fireWith(rand: number, opts: Options) {
   vi.spyOn(Math, 'random').mockReturnValue(rand);

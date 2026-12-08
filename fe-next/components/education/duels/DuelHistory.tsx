@@ -249,7 +249,7 @@ export function DuelHistory({ studentId, className }: DuelHistoryProps) {
                     'shrink-0 w-10 h-10 rounded-neo border-[2px] border-edu-line shadow-hard flex items-center justify-center',
                     isWin && 'bg-green-500',
                     isLoss && 'bg-red-500',
-                    isDraw && 'bg-yellow-500'
+                    isDraw && 'bg-neo-yellow-hover'
                   )}
                 >
                   {isWin && <Trophy className="w-5 h-5 text-edu-ink" />}

@@ -50,7 +50,7 @@ const PlayerLifeRow = memo<{
     : percentage > 60
       ? 'bg-linear-to-r from-green-500 to-emerald-400'
       : percentage > 30
-        ? 'bg-linear-to-r from-yellow-500 to-amber-400'
+        ? 'bg-linear-to-r from-neo-yellow-hover to-neo-yellow'
         : 'bg-linear-to-r from-red-500 to-rose-400';
 
   // Low-health glow (soft pulse, not shake)

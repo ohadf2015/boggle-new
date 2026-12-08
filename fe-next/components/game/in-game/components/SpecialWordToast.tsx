@@ -37,7 +37,7 @@ export const SpecialWordToast = memo<SpecialWordToastProps>(function SpecialWord
             pointer-events-none
             flex flex-col items-center gap-1
             px-6 py-4
-            bg-neo-navy border-3 border-yellow-400 rounded-neo shadow-hard
+            bg-neo-navy border-3 border-neo-yellow rounded-neo shadow-hard
             text-center
           "
           role="status"
@@ -48,15 +48,15 @@ export const SpecialWordToast = memo<SpecialWordToastProps>(function SpecialWord
             initial={{ scale: 0.6, opacity: 0.8 }}
             animate={{ scale: 1.6, opacity: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="absolute inset-0 rounded-neo border-2 border-yellow-400 pointer-events-none"
+            className="absolute inset-0 rounded-neo border-2 border-neo-yellow pointer-events-none"
             aria-hidden="true"
           />
 
           <span className="text-2xl" aria-hidden="true">🌟</span>
-          <span className="font-neo-display font-black text-yellow-400 text-xl sm:text-2xl uppercase tracking-widest">
+          <span className="font-neo-display font-black text-neo-yellow text-xl sm:text-2xl uppercase tracking-widest">
             {event.word}
           </span>
-          <span className="font-bold text-yellow-300 text-base">
+          <span className="font-bold text-neo-yellow text-base">
             {t('specialWord.bonus', { bonus: event.bonus })}
           </span>
           <span className="text-neo-white text-xs font-neo-body">

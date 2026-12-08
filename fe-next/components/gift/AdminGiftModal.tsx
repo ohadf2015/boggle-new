@@ -49,7 +49,7 @@ interface AdminGiftModalProps {
   className?: string;
 }
 
-const CONFETTI_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#FFE135', '#8B5CF6'];
+const CONFETTI_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#7AA2FF', '#8B5CF6'];
 
 const RARITY_RING: Record<string, string> = {
   common: 'border-neo-cream/60',

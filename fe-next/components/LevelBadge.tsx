@@ -61,9 +61,9 @@ const LEVEL_TIERS: Record<LevelTier, TierConfig> = {
   EPIC: {
     minLevel: 50,
     gradient: 'from-yellow-400 to-orange-500',
-    border: 'border-yellow-500',
-    shadow: 'shadow-yellow-500/30',
-    glow: 'shadow-yellow-400/40',
+    border: 'border-neo-yellow-hover',
+    shadow: 'shadow-neo-yellow-hover/30',
+    glow: 'shadow-neo-yellow/40',
   },
   LEGENDARY: {
     minLevel: 75,

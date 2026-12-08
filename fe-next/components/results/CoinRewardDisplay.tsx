@@ -116,7 +116,7 @@ const CoinRewardDisplay: React.FC<CoinRewardDisplayProps> = memo(({
   if (variant === 'compact') {
     return (
       <div className={cn(
-        'bg-linear-to-r from-neo-lime to-amber-400 rounded-neo border-3 border-neo-black shadow-hard px-4 py-2',
+        'bg-linear-to-r from-neo-lime to-neo-yellow rounded-neo border-3 border-neo-black shadow-hard px-4 py-2',
         className
       )}>
         <div className="flex items-center justify-center gap-2">
@@ -137,7 +137,7 @@ const CoinRewardDisplay: React.FC<CoinRewardDisplayProps> = memo(({
       animate={{ scale: 1, opacity: 1, y: 0 }}
       transition={{ delay: 0.3, type: 'spring', stiffness: 350, damping: 18 }}
       className={cn(
-        'px-4 py-3 bg-linear-to-r from-neo-lime via-lime-300 to-amber-400 rounded-neo border-3 border-neo-black shadow-hard relative overflow-hidden',
+        'px-4 py-3 bg-linear-to-r from-neo-lime via-lime-300 to-neo-yellow rounded-neo border-3 border-neo-black shadow-hard relative overflow-hidden',
         className
       )}
     >
@@ -181,7 +181,7 @@ const CoinRewardDisplay: React.FC<CoinRewardDisplayProps> = memo(({
             <span>{t('coins.streak')}: +{safeToLocaleString(reward.breakdown.streak ?? 0, language)}</span>
           )}
           {(reward.breakdown.streakBonus ?? 0) > 0 && (
-            <span className="text-amber-600 font-semibold">🔥 +{safeToLocaleString(reward.breakdown.streakBonus ?? 0, language)}</span>
+            <span className="text-neo-yellow-dark font-semibold">🔥 +{safeToLocaleString(reward.breakdown.streakBonus ?? 0, language)}</span>
           )}
         </div>
       )}
@@ -243,9 +243,9 @@ const TeasingDisplay: React.FC<TeasingDisplayProps> = memo(({
         className
       )}>
         <div className="flex items-center justify-center gap-2">
-          <Lock className="w-4 h-4 text-amber-400" />
+          <Lock className="w-4 h-4 text-neo-yellow" />
           <Coins className="w-5 h-5 text-amber-400/60" />
-          <span className="font-black text-xl text-amber-400/80">+{safeToLocaleString(reward.awarded, language)}</span>
+          <span className="font-black text-xl text-neo-yellow/80">+{safeToLocaleString(reward.awarded, language)}</span>
         </div>
         <p className="text-xs text-neo-white mt-1 text-center">
           {formattedMessage}
@@ -267,9 +267,9 @@ const TeasingDisplay: React.FC<TeasingDisplayProps> = memo(({
     >
       {/* Locked reward display */}
       <div className="flex items-center justify-center gap-2 mb-1">
-        <Lock className="w-4 h-4 text-amber-400" />
+        <Lock className="w-4 h-4 text-neo-yellow" />
         <Coins className="w-5 h-5 text-amber-400/60" />
-        <span className="font-black text-xl text-amber-400/80">+{safeToLocaleString(reward.awarded, language)}</span>
+        <span className="font-black text-xl text-neo-yellow/80">+{safeToLocaleString(reward.awarded, language)}</span>
         <span className="text-sm font-bold text-neo-white">
           {t('reveal.coins')}
         </span>

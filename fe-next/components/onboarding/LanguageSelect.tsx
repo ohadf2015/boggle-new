@@ -38,7 +38,7 @@ const LanguageSelect: React.FC<LanguageSelectProps> = ({ onSelect, onPlayNow }) 
   }, []);
 
   const handleConfirm = useCallback(() => {
-    fireOnboardingBurst({ y: 0.7 }, ['#BFFF00', '#FFE135', '#00FFFF']);
+    fireOnboardingBurst({ y: 0.7 }, ['#BFFF00', '#7AA2FF', '#00FFFF']);
     if (selected !== language) {
       setLanguage(selected, { skipNavigation: true });
     }

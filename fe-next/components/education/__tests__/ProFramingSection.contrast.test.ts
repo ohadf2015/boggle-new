@@ -35,7 +35,7 @@ const TOKENS: Record<string, string> = {
   'neo-lime': '#bfff00',
   'neo-cyan': '#00ffff',
   'neo-pink': '#ff1493',
-  'neo-yellow': '#ffe135',
+  'neo-yellow': '#7aa2ff',
   'edu-page': '#9ed8ff',
   'edu-surface': '#fff8ea',
   'edu-tile': '#ffefd2',

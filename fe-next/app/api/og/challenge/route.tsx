@@ -19,7 +19,7 @@ const C = {
   lime: '#BFFF00',
   cyan: '#00FFFF',
   pink: '#FF1493',
-  yellow: '#FFE135',
+  yellow: '#7AA2FF',
   orange: '#FF6B35',
   purple: '#A855F7',
 };

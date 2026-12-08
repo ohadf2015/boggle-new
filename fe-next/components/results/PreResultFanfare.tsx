@@ -13,14 +13,14 @@ import { prefersStaticFullscreenOverlay } from '@/lib/native/webViewLayerFlash';
  * "flashing white". The vivid lime/pink/cyan/gold/purple pop plenty on navy.
  */
 const CONFETTI_COLORS: Record<MascotCelebrationKind, string[]> = {
-  champion: ['#FFE135', '#FF6B35'],
+  champion: ['#7AA2FF', '#FF6B35'],
   'runner-up': ['#00FFFF', '#FF1493'],
   defeat: ['#8B5CF6', '#FF1493'],
-  bingo: ['#FF1493', '#00FFFF', '#FFE135'],
+  bingo: ['#FF1493', '#00FFFF', '#7AA2FF'],
   knight: ['#FF1493', '#00FFFF'],
-  streak: ['#BFFF00', '#00FFFF', '#FFE135'],
+  streak: ['#BFFF00', '#00FFFF', '#7AA2FF'],
   explorer: ['#00FFFF', '#FF1493', '#BFFF00'],
-  'mission-complete': ['#FFE135', '#FF6B35', '#BFFF00'],
+  'mission-complete': ['#7AA2FF', '#FF6B35', '#BFFF00'],
 };
 
 export interface PreResultFanfareProps {

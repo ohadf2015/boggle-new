@@ -528,9 +528,9 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
   animation: quick-knob-pulse 1.1s ease-out infinite;
 }
 @keyframes quick-knob-pulse {
-  0% { box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 3px 0 rgba(255,255,255,0.22), 0 0 0 0 rgba(255, 225, 53, 0.55); }
-  70% { box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 3px 0 rgba(255,255,255,0.22), 0 0 0 18px rgba(255, 225, 53, 0); }
-  100% { box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 3px 0 rgba(255,255,255,0.22), 0 0 0 0 rgba(255, 225, 53, 0); }
+  0% { box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 3px 0 rgba(255,255,255,0.22), 0 0 0 0 rgba(122, 162, 255, 0.55); }
+  70% { box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 3px 0 rgba(255,255,255,0.22), 0 0 0 18px rgba(122, 162, 255, 0); }
+  100% { box-shadow: 0 6px 0 rgba(0,0,0,0.8), inset 0 3px 0 rgba(255,255,255,0.22), 0 0 0 0 rgba(122, 162, 255, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1785,10 +1785,12 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     --neo-navy: #1a1a2e;
     --neo-navy-light: #16213e;
 
-    /* Semantic accents — reserved for celebration/star/warmth signals.
-       Do NOT use for primary CTAs, backgrounds, or generic chrome (use lime family). */
-    --neo-yellow: #ffe135;
-    --neo-yellow-hover: #ffd000;
+    /* Semantic accents — reserved for celebration/star/first-place signals.
+       Do NOT use for primary CTAs, backgrounds, or generic chrome (use lime family).
+       --neo-yellow is sky blue: the old #ffe135 lemon read muddy next to lime. Name kept for the 600+ call sites. */
+    --neo-yellow: #7aa2ff;
+    --neo-yellow-hover: #5c8aff;
+    --neo-yellow-dark: #2b4fb3;
     --neo-orange: #ff6b35;
     --neo-orange-hover: #ff5722;
     --neo-cream: #fffef0;
@@ -2008,7 +2010,7 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
 
     /* First Place Gradients */
     --gradient-rank-first-from: var(--neo-yellow);
-    --gradient-rank-first-via: #ffd000;
+    --gradient-rank-first-via: var(--neo-yellow-hover);
     --gradient-rank-first-to: var(--neo-yellow);
 
     /* Second Place Gradients */
@@ -2063,7 +2065,7 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     --badge-info: var(--neo-cyan);
     --badge-info-text: rgb(var(--neo-black));
 
-    --badge-warning: var(--neo-yellow);
+    --badge-warning: var(--neo-orange);
     --badge-warning-text: rgb(var(--neo-black));
 
     --badge-error: var(--neo-red);
@@ -2076,7 +2078,7 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     --status-active: var(--neo-lime);
     --status-inactive: var(--neo-gray);
     --status-error: var(--neo-red);
-    --status-pending: var(--neo-yellow);
+    --status-pending: var(--neo-orange);
   }
 
   /* Pre-JS --bottom-nav-height per GlobalBottomNav's height steps (see :root). */
@@ -3851,10 +3853,10 @@ html[data-cosy='true'] {
   --neo-cozy-muted: hsl(26 50% 57%);
   --neo-cozy-dark: hsl(25 45% 47%);
 
-  /* Celebration accents — warm gold + clay, charcoal text. --neo-red is
+  /* Celebration accents — dusty rose + clay, charcoal text. --neo-red is
      intentionally NOT overridden: error/destructive stays hot (safety). */
-  --neo-yellow: hsl(43 70% 66%);
-  --neo-yellow-hover: hsl(41 64% 60%);
+  --neo-yellow: hsl(352 46% 72%);
+  --neo-yellow-hover: hsl(352 40% 64%);
   --neo-orange: hsl(28 64% 66%);
   --neo-orange-hover: hsl(26 58% 60%);
 
@@ -4264,7 +4266,7 @@ html[data-cosy='true'] .animate-neo-press {
 .season-skin-legend   { background-image: linear-gradient(135deg, rgba(255,20,147,0.10), transparent 60%); }
 .season-skin-vocab    { background-image: linear-gradient(135deg, rgba(0,255,255,0.10), transparent 60%); }
 .season-skin-syllable { background-image: linear-gradient(135deg, rgba(139,92,246,0.12), transparent 60%); }
-.season-skin-phonic   { background-image: linear-gradient(135deg, rgba(255,225,53,0.10), transparent 60%); }
+.season-skin-phonic   { background-image: linear-gradient(135deg, rgba(122,162,255,0.10), transparent 60%); }
 .season-skin-lexicon  { background-image: linear-gradient(135deg, rgba(255,107,53,0.12), transparent 60%); }
 .season-skin-frost    { background-image: linear-gradient(135deg, rgba(125,211,252,0.16), transparent 60%); }
 .season-skin-neon     { background-image: linear-gradient(135deg, rgba(224,64,251,0.16), transparent 55%); }
@@ -4281,7 +4283,7 @@ html[data-cosy='true'] .animate-neo-press {
 .season-skin-legend   .game-board-container { outline: 2px solid #FF1493; outline-offset: 3px; }
 .season-skin-vocab    .game-board-container { outline: 2px solid #00FFFF; outline-offset: 3px; }
 .season-skin-syllable .game-board-container { outline: 2px solid #8B5CF6; outline-offset: 3px; }
-.season-skin-phonic   .game-board-container { outline: 2px solid #FFE135; outline-offset: 3px; }
+.season-skin-phonic   .game-board-container { outline: 2px solid #7AA2FF; outline-offset: 3px; }
 .season-skin-lexicon  .game-board-container { outline: 2px solid #FF6B35; outline-offset: 3px; }
 .season-skin-frost    .game-board-container { outline: 2px solid #7DD3FC; outline-offset: 3px; }
 .season-skin-neon     .game-board-container { outline: 2px solid #E040FB; outline-offset: 3px; }
@@ -4295,15 +4297,15 @@ html[data-cosy='true'] .animate-neo-press {
    class rather than a Tailwind utility. */
 .practice-hint-cell {
   position: relative;
-  outline: 3px solid #FFE135;
+  outline: 3px solid #7AA2FF;
   outline-offset: 1px;
   border-radius: 8px;
   animation: practice-hint-pulse 1s ease-in-out infinite;
   z-index: 5;
 }
 @keyframes practice-hint-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 225, 53, 0.7); }
-  50% { box-shadow: 0 0 0 7px rgba(255, 225, 53, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(122, 162, 255, 0.7); }
+  50% { box-shadow: 0 0 0 7px rgba(122, 162, 255, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .practice-hint-cell { animation: none; }
@@ -4658,8 +4660,8 @@ html[data-cosy='true'] .animate-neo-press {
 @media (hover: none) {
   .grid-cell-touch-pop:active {
     animation: grid-tile-touch-pop 160ms ease-out;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 225, 53, 0.35) 100%) !important;
-    box-shadow: inset 0 0 12px rgba(255, 225, 53, 0.35), 0 0 0 2px rgba(255, 225, 53, 0.6) !important;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.55) 0%, rgba(122, 162, 255, 0.35) 100%) !important;
+    box-shadow: inset 0 0 12px rgba(122, 162, 255, 0.35), 0 0 0 2px rgba(122, 162, 255, 0.6) !important;
   }
 }
 
