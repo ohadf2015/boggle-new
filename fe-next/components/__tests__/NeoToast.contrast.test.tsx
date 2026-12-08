@@ -106,7 +106,7 @@ describe('NeoToast Contrast Tests', () => {
     });
 
     it('should have good contrast for warning toast (yellow background, black text)', () => {
-      const NEO_YELLOW = '#7AA2FF';
+      const NEO_YELLOW = '#FFE135';
       const textColor = NEO_BLACK;
       const contrast = getContrastRatio(textColor, NEO_YELLOW);
       expect(contrast).toBeGreaterThanOrEqual(3.0);

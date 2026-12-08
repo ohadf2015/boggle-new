@@ -28,7 +28,7 @@ import { PlayerHolidayBadge } from '@/components/holidays/HolidayProfileBadge';
  * Percentile tier styling
  */
 function getPercentileTier(percentile: number) {
-  if (percentile <= 1) return { bg: 'bg-neo-yellow', text: 'text-neo-black', label: 'Elite' };
+  if (percentile <= 1) return { bg: 'bg-amber-400', text: 'text-neo-black', label: 'Elite' };
   if (percentile <= 5) return { bg: 'bg-purple-500', text: 'text-white', label: 'Master' };
   if (percentile <= 10) return { bg: 'bg-neo-cyan', text: 'text-neo-black', label: 'Expert' };
   if (percentile <= 25) return { bg: 'bg-neo-lime', text: 'text-neo-black', label: 'Skilled' };
@@ -265,7 +265,7 @@ export default function PlayerProfilePageClient() {
                   className={cn(
                     'flex items-center gap-1.5 px-2.5 py-1 rounded-neo border-2 border-neo-black',
                     isRare
-                      ? 'bg-neo-yellow-hover/20 border-neo-yellow-hover text-neo-yellow'
+                      ? 'bg-amber-500/20 border-amber-500 text-amber-200'
                       : 'bg-white/5 text-slate-400'
                   )}
                 >
@@ -279,7 +279,7 @@ export default function PlayerProfilePageClient() {
                   <span className={cn(
                     'text-[10px] font-black px-1 rounded',
                     isRare
-                      ? 'bg-neo-yellow text-neo-black'
+                      ? 'bg-amber-400 text-neo-black'
                       : 'bg-white/10 text-slate-300'
                   )}>
                     x{count}

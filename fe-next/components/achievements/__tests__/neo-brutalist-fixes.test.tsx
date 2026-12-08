@@ -122,10 +122,10 @@ describe('AchievementQueue inline toast - neo-brutalist fixes', () => {
     const innerDiv = toastContainer.querySelector('.shadow-hard-yellow');
     expect(innerDiv).toBeTruthy();
 
-    // Should NOT have inline boxShadow with #7AA2FF
+    // Should NOT have inline boxShadow with #FFE135
     const allDivs = toastContainer.querySelectorAll('div');
     allDivs.forEach((div) => {
-      expect(div.style.boxShadow).not.toContain('#7AA2FF');
+      expect(div.style.boxShadow).not.toContain('#FFE135');
     });
   });
 

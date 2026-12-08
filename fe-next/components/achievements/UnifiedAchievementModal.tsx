@@ -177,7 +177,7 @@ export function UnifiedAchievementModal(props: UnifiedAchievementModalProps) {
       particleCount: 50,
       spread: 60,
       origin: { y: 0.3 },
-      colors: ['#BFFF00', '#00FFFF', '#7AA2FF', '#FF6B35', '#FF1493'],
+      colors: ['#BFFF00', '#00FFFF', '#FFCB3D', '#FF6B35', '#FF1493'],
     });
   }, [unlockId, playAchievementSound]);
 

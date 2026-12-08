@@ -10,7 +10,7 @@ const f = (c: C): CustomAvatarConfig => ({ ...DEFAULT_AVATAR_CONFIG, eyebrows: '
 
 export const SHOWCASE: Record<VisualTier, CustomAvatarConfig[]> = {
   common: [
-    f({ gender: 'female', skinColor: '#8D5524', hair: 'pigtails', hairColor: '#2C1B18', eyes: 'happy', mouth: 'grin', eyebrows: 'thick', bgColor: '#7AA2FF', shirtColor: '#2C1B18' }),
+    f({ gender: 'female', skinColor: '#8D5524', hair: 'pigtails', hairColor: '#2C1B18', eyes: 'happy', mouth: 'grin', eyebrows: 'thick', bgColor: '#FFE135', shirtColor: '#2C1B18' }),
     f({ skinColor: '#FFDBB4', hair: 'spiky', hairColor: '#E8C07A', eyes: 'sparkle', mouth: 'tongue', bgColor: '#00FFFF', shirtColor: '#FF6B35' }),
     f({ gender: 'female', skinColor: '#F8D5C2', hair: 'long', hairColor: '#C62828', eyes: 'round', mouth: 'smile', accessory: 'glasses', accessoryColor: '#8B5CF6', bgColor: '#BFFF00', bodyStyle: 'turtleneck', shirtColor: '#2C1B18' }),
     f({ skinColor: '#694D3D', hair: 'afro', hairColor: '#2C1B18', eyes: 'wink', mouth: 'teeth', accessory: 'cap', accessoryColor: '#BFFF00', bgColor: '#8B5CF6', facialHair: 'none' }),
@@ -20,7 +20,7 @@ export const SHOWCASE: Record<VisualTier, CustomAvatarConfig[]> = {
   rare: [
     f({ gender: 'female', skinColor: '#F8D5C2', hair: 'cottonCandy', eyes: 'kawaii', mouth: 'smile', bgColor: '#8B5CF6', shirtColor: '#FFFFFF' }),
     f({ skinColor: '#AE5D29', hair: 'elvis', hairColor: '#2C1B18', eyes: 'confident', mouth: 'goldTooth', accessory: 'headphones', accessoryColor: '#FF1493', bgColor: '#BFFF00', bodyStyle: 'suit', shirtColor: '#2C1B18' }),
-    f({ gender: 'female', skinColor: '#D08B5B', hair: 'twintails', hairColor: '#6A1B9A', eyes: 'animeEye', eyeColor: '#A855F7', mouth: 'smile', bgColor: '#7AA2FF', shirtColor: '#FF1493' }),
+    f({ gender: 'female', skinColor: '#D08B5B', hair: 'twintails', hairColor: '#6A1B9A', eyes: 'animeEye', eyeColor: '#A855F7', mouth: 'smile', bgColor: '#FFE135', shirtColor: '#FF1493' }),
     f({ skinColor: '#FFDBB4', hair: 'undercut', hairColor: '#808080', eyes: 'round', accessory: 'cowboyHat', mouth: 'smirk', facialHair: 'handlebar', bgColor: '#FF6B35' }),
     f({ gender: 'female', skinColor: '#8D5524', hair: 'vaporwave', eyes: 'lashes', accessory: 'tiara', mouth: 'kiss', bgColor: '#00FFFF', bodyStyle: 'cropTop', shirtColor: '#8B5CF6' }),
     f({ skinColor: '#EDB98A', base: 'slime', hair: 'none', eyes: 'cyclops', mouth: 'fangs', bgColor: '#FF1493' }),

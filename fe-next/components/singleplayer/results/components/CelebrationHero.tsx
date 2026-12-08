@@ -224,7 +224,7 @@ export const CelebrationHero = memo(function CelebrationHero({
             {/* Coins Earned - amber icon square */}
             {coinReward && coinReward.awarded > 0 && (
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-neo-yellow border-2 border-neo-black flex items-center justify-center shadow-hard-sm">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-400 border-2 border-neo-black flex items-center justify-center shadow-hard-sm">
                   <Coins className="w-4 h-4 text-neo-black" />
                 </div>
                 <div className="text-start">

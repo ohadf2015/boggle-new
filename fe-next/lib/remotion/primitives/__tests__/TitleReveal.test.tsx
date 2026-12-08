@@ -53,7 +53,7 @@ describe('TitleReveal responsive scaling', () => {
     // GIVEN: portrait mobile composition width=390
     // WHEN: TitleReveal rendered without explicit fontSize
     const { container } = render(
-      <TitleReveal text="TEST" color="#7AA2FF" frame={10} fps={30} />,
+      <TitleReveal text="TEST" color="#FFE135" frame={10} fps={30} />,
     );
 
     // THEN: font size should scale with width (~390 * 0.07 ≈ 27)
@@ -67,7 +67,7 @@ describe('TitleReveal responsive scaling', () => {
   it('uses explicit fontSize prop when provided (backward compat)', () => {
     // GIVEN: explicit fontSize=96
     const { container } = render(
-      <TitleReveal text="TEST" color="#7AA2FF" fontSize={96} frame={10} fps={30} />,
+      <TitleReveal text="TEST" color="#FFE135" fontSize={96} frame={10} fps={30} />,
     );
 
     // THEN: uses the provided fontSize exactly

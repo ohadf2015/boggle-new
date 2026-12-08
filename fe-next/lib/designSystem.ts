@@ -346,8 +346,8 @@ export function getBadgeTokenClass(variant: BadgeVariant): string {
  *
  * @example
  * ```typescript
- * isHardcodedColor('#7AA2FF')           // true
- * isHardcodedColor('rgb(122, 162, 255)') // true
+ * isHardcodedColor('#FFE135')           // true
+ * isHardcodedColor('rgb(255, 225, 53)') // true
  * isHardcodedColor('var(--neo-yellow)') // false
  * isHardcodedColor('bg-neo-yellow')     // false
  * ```
@@ -355,7 +355,7 @@ export function getBadgeTokenClass(variant: BadgeVariant): string {
 export function isHardcodedColor(colorValue: string): boolean {
   if (!colorValue) return false;
 
-  // Check for hex colors (#7AA2FF or #FFF)
+  // Check for hex colors (#FFE135 or #FFF)
   const hexPattern = /^#([0-9A-Fa-f]{3}){1,2}$/;
   if (hexPattern.test(colorValue.trim())) return true;
 
@@ -381,7 +381,7 @@ export function isHardcodedColor(colorValue: string): boolean {
  *
  * @example
  * ```typescript
- * suggestDesignToken('#7AA2FF')  // 'neo-yellow'
+ * suggestDesignToken('#FFE135')  // 'neo-yellow'
  * suggestDesignToken('#4285F4')  // 'brand-google'
  * suggestDesignToken('#25D366')  // 'brand-whatsapp'
  * suggestDesignToken('#unknown') // null
@@ -396,8 +396,8 @@ export function suggestDesignToken(colorValue: string): string | null {
   // Neo-Brutalist palette mapping
   const colorMap: Record<string, string> = {
     // Primary Neo colors
-    '#7AA2FF': 'neo-yellow',
-    '#5C8AFF': 'neo-yellow-hover',
+    '#FFE135': 'neo-yellow',
+    '#FFD000': 'neo-yellow-hover',
     '#FF1493': 'neo-pink',
     '#FF69B4': 'neo-pink-light',
     '#00FFFF': 'neo-cyan',

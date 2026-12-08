@@ -161,7 +161,7 @@ describe('PreResultFanfare — pre-result video then transition to results', () 
     await vi.waitFor(() => expect(confettiMock).toHaveBeenCalled());
     // champion palette includes the celebration gold
     const colors = confettiMock.mock.calls[0][0].colors as string[];
-    expect(colors).toContain('#7AA2FF');
+    expect(colors).toContain('#FFCB3D');
   });
 
   it('does NOT fling pure-white confetti (white particles flashed on the dark results page)', async () => {

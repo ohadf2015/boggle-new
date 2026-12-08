@@ -180,7 +180,7 @@ const PuzzleWordEditor: React.FC<PuzzleWordEditorProps> = ({
                 animate={{
                   scale: 1,
                   backgroundColor: i < inputWord.length
-                    ? (validationStatus === 'valid' ? '#A3E635' : validationStatus === 'idle' ? '#7AA2FF' : '#FF1493')
+                    ? (validationStatus === 'valid' ? '#A3E635' : validationStatus === 'idle' ? '#FFCB3D' : '#FF1493')
                     : i < MIN_WORD_LENGTH ? '#374151' : '#6B7280'
                 }}
                 transition={{ delay: i * 0.02 }}

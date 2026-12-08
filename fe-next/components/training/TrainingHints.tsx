@@ -48,9 +48,9 @@ const HINT_CONFIGS: Record<TrainingHintType, HintConfig> = {
   },
   longWords: {
     icon: Trophy,
-    color: 'text-neo-yellow-hover',
-    bgColor: 'bg-neo-yellow/15 dark:bg-neo-yellow-dark/30',
-    borderColor: 'border-neo-yellow/45 dark:border-neo-yellow-hover/30',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-50 dark:bg-amber-900/30',
+    borderColor: 'border-amber-200 dark:border-amber-500/30',
   },
 };
 

@@ -120,7 +120,7 @@ export function getRandomFunnySentence(language: Language): string {
 
 const COLORS = {
   // Primary palette
-  neoYellow: '#7AA2FF',
+  neoYellow: '#FFCB3D',
   neoOrange: '#FF6B35',
   neoCyan: '#00D9FF',
   neoPink: '#FF1493',

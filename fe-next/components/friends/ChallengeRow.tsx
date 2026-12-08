@@ -64,7 +64,7 @@ export const ChallengeRow: React.FC<ChallengeRowProps> = ({
             t('friends.aPlayer', 'a player')
           )}
         </p>
-        <p className={cn('text-xs truncate', isDark ? 'text-neo-yellow' : 'text-neo-yellow-dark')}>
+        <p className={cn('text-xs truncate', isDark ? 'text-yellow-300' : 'text-yellow-600')}>
           {challenge.message || t('friends.challenges.defaultMessage')}
         </p>
       </div>

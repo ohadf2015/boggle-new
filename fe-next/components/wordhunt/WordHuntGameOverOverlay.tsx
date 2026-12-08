@@ -188,20 +188,20 @@ const ImpactContent: React.FC<{
         // Guess 1 — crown the genius
         <Crown
           size={88}
-          className="text-neo-yellow drop-shadow-[0_0_28px_rgba(122,162,255,0.95)]"
+          className="text-yellow-300 drop-shadow-[0_0_28px_rgba(253,224,71,0.95)]"
           strokeWidth={2.5}
         />
       ) : solveTier && solveTier.tier === 1 ? (
         // Guess 2 — electric
         <Zap
           size={80}
-          className="text-neo-yellow drop-shadow-[0_0_24px_rgba(122,162,255,0.9)]"
+          className="text-yellow-300 drop-shadow-[0_0_24px_rgba(253,224,71,0.9)]"
           strokeWidth={2.5}
         />
       ) : (
         <Trophy
           size={72}
-          className="text-neo-yellow drop-shadow-[0_0_20px_rgba(122,162,255,0.8)]"
+          className="text-yellow-400 drop-shadow-[0_0_20px_rgba(234,179,8,0.8)]"
           strokeWidth={2.5}
         />
       )}
@@ -219,7 +219,7 @@ const ImpactContent: React.FC<{
           ? 'border-neo-red bg-neo-red/90 text-neo-white'
           : isOtherFound
           ? 'border-blue-500 bg-blue-500/90 text-neo-white'
-          : 'border-neo-yellow-hover bg-neo-yellow-hover/90 text-neo-black',
+          : 'border-yellow-500 bg-yellow-500/90 text-neo-black',
       )}
     >
       {isEliminated
@@ -323,7 +323,7 @@ const VictoryParticles: React.FC<{ count?: number }> = ({ count = 12 }) => {
           }}
           className="absolute z-10"
         >
-          <Sparkles size={p.size} className="text-neo-yellow" />
+          <Sparkles size={p.size} className="text-yellow-300" />
         </AdaptiveMotion.div>
       ))}
     </>

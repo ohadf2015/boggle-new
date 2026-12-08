@@ -135,7 +135,6 @@ module.exports = {
           // DEPRECATED - Keep for backward compatibility during migration
           yellow: "var(--neo-yellow)",
           "yellow-hover": "var(--neo-yellow-hover)",
-          "yellow-dark": "var(--neo-yellow-dark)",
           orange: "var(--neo-orange)",
           "orange-hover": "var(--neo-orange-hover)",
         },

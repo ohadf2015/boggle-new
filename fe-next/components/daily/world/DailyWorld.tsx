@@ -272,7 +272,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
         <div data-testid="world-stop" data-stop="prize" data-state={ready ? (mascotAt === modes.length ? 'here' : 'ahead') : 'pending'} data-chest={chestState} className={`absolute z-10 w-[92px] -translate-x-1/2 -translate-y-1/2 lg:w-[150px] ${styles.spot}`} style={spotStyle(modes.length)}>
           <div className={`relative ${animate ? styles.rise : ''}`} style={animate ? { animationDelay: `${modes.length * 70}ms` } : undefined}>
             {mascotAt === modes.length ? mascot : null}
-            {chestState === 'ready' && animate ? <span aria-hidden="true" className={`absolute inset-x-[4%] top-[-6%] aspect-square rounded-full border-4 border-tier-gold ${styles.ping}`} /> : null}
+            {chestState === 'ready' && animate ? <span aria-hidden="true" className={`absolute inset-x-[4%] top-[-6%] aspect-square rounded-full border-4 border-neo-yellow ${styles.ping}`} /> : null}
             {chestState === 'ready' ? (
               <button
                 type="button"
@@ -284,7 +284,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
                 className="group relative block w-full focus-visible:outline-hidden"
               >
                 {chestImg}
-                <span className={`${LABEL.replace('bg-neo-black', 'bg-neo-lime').replace('text-neo-cream', 'text-neo-black')} relative ring-neo-black/50 group-focus-visible:ring-4`}>{t('daily.dayPrize.open')}</span>
+                <span className={`${LABEL.replace('bg-neo-black', 'bg-neo-yellow').replace('text-neo-cream', 'text-neo-black')} relative ring-neo-black/50 group-focus-visible:ring-4`}>{t('daily.dayPrize.open')}</span>
               </button>
             ) : (
               <>

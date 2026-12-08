@@ -80,7 +80,7 @@ export const NeoSkeleton = memo(function NeoSkeleton({
       <AdaptiveMotion.div
         className="absolute inset-0"
         style={{
-          background: `linear-gradient(90deg, transparent 0%, rgba(122, 162, 255, 0.08) 50%, transparent 100%)`,
+          background: `linear-gradient(90deg, transparent 0%, rgba(255, 203, 61, 0.08) 50%, transparent 100%)`,
         }}
         animate={{
           x: ['-100%', '100%'],

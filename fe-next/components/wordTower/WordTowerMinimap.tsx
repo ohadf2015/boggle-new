@@ -96,7 +96,7 @@ export function WordTowerMinimap({ heightM, viewM, personalBestM, rivals, onScro
         {showPb && (
           <div
             data-marker="pb"
-            className="absolute inset-x-0 h-0.5 bg-neo-yellow shadow-[0_0_6px_rgba(122,162,255,0.8)]"
+            className="absolute inset-x-0 h-0.5 bg-neo-yellow shadow-[0_0_6px_rgba(255,203,61,0.8)]"
             style={{ bottom: `${pbFrac * 100}%` }}
             aria-hidden
           />

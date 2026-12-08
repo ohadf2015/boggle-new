@@ -35,7 +35,7 @@ const CHEST_ART: Record<DayPrizeTier | 'closed', string> = {
 const TIER_STYLE: Record<DayPrizeTier, { stamp: string; ring: string }> = {
   common: { stamp: 'bg-neo-cream text-neo-black', ring: 'shadow-[4px_4px_0_black]' },
   lucky: { stamp: 'bg-neo-cyan text-neo-black', ring: 'shadow-[4px_4px_0_black,0_0_28px_rgba(0,255,255,0.45)]' },
-  jackpot: { stamp: 'bg-neo-yellow text-neo-black', ring: 'shadow-[4px_4px_0_black,0_0_40px_rgba(122,162,255,0.6)]' },
+  jackpot: { stamp: 'bg-neo-yellow text-neo-black', ring: 'shadow-[4px_4px_0_black,0_0_40px_rgba(255,203,61,0.6)]' },
 };
 
 function reducedMotion(): boolean {

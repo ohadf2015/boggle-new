@@ -259,7 +259,7 @@ async function sendToToken(
         priority: 'high',
         notification: {
           icon: 'ic_stat_icon_config_sample',
-          color: '#7AA2FF', // neo-yellow
+          color: '#FFCB3D', // neo-yellow
         },
       },
       apns: {

@@ -36,14 +36,14 @@
 }
 .mech-classic { --mech-accent: #00ffff; }
 .mech-hunt { --mech-accent: #bfff00; }
-.mech-chain { --mech-accent: #7aa2ff; }
+.mech-chain { --mech-accent: #ffcb3d; }
 .mech-fog { --mech-accent: #8b5cf6; }
 .mech-bomb { --mech-accent: #ff6b35; }
 .mech-elite, .mech-boss { --mech-accent: #ff1493; }
 
 /* Chain: the last tile of the first word is the first tile of the next. */
-.mech-chain .mech-tile:nth-child(3) { box-shadow: 0 0 0 3px #7aa2ff; }
-.mech-link { position: absolute; top: -6px; inset-inline-end: -6px; width: 14px; height: 14px; color: #000; background: #7aa2ff; border: 2px solid #000; border-radius: 999px; padding: 1px; }
+.mech-chain .mech-tile:nth-child(3) { box-shadow: 0 0 0 3px #ffcb3d; }
+.mech-link { position: absolute; top: -6px; inset-inline-end: -6px; width: 14px; height: 14px; color: #000; background: #ffcb3d; border: 2px solid #000; border-radius: 999px; padding: 1px; }
 
 /* Fog: far tiles hide under a drifting cloud, the word's neighbours stay clear. */
 .mech-far { color: transparent; background: #3b2a6b; }

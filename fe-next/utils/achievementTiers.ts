@@ -77,10 +77,10 @@ export const TIER_COLORS: Record<TierName, TierColors> = {
     glow: 'rgba(0, 255, 255, 0.5)',
   },
   GOLD: {
-    bg: '#FFD700', // tier-gold
+    bg: '#FFCB3D', // neo-yellow — gold tier, celebration semantic
     border: '#000000',
     text: '#000000',
-    glow: 'rgba(255, 215, 0, 0.55)',
+    glow: 'rgba(255, 203, 61, 0.55)',
   },
   PLATINUM: {
     bg: '#8B5CF6', // neo-purple — rarest, premium

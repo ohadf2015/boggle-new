@@ -37,7 +37,7 @@ interface MilestoneTier {
 const MILESTONE_TIERS: readonly MilestoneTier[] = [
   {
     threshold: 5000, key: '5000', Icon: Flame,
-    pillClass: 'bg-linear-to-r from-neo-yellow via-white to-neo-yellow text-neo-black',
+    pillClass: 'bg-linear-to-r from-yellow-300 via-white to-yellow-300 text-neo-black',
     iconClass: 'text-neo-pink',
     glow: '0 0 28px rgba(255,215,0,0.6), 3px 3px 0 #000',
   },
@@ -55,7 +55,7 @@ const MILESTONE_TIERS: readonly MilestoneTier[] = [
   },
   {
     threshold: 1500, key: '1500', Icon: Sparkles,
-    pillClass: 'bg-linear-to-r from-neo-yellow to-neo-yellow text-neo-black',
+    pillClass: 'bg-linear-to-r from-amber-400 to-yellow-300 text-neo-black',
     iconClass: 'text-neo-pink',
     glow: '0 0 18px rgba(251,191,36,0.45), 3px 3px 0 #000',
   },

@@ -29,7 +29,7 @@ export function OverlayBadge({ overlay }: { overlay: AvatarOverlay }) {
       {/* outer flame */}
       <path
         d="M70 18 C76 24.5 78 29 73.5 34 C71.5 36 66.5 35.5 65 32 C63.8 29.2 65.8 26 67 24.5 C66.4 27.6 68 29 69.6 29.6 C67 25.5 68.8 21 70 18 Z"
-        fill="#7AA2FF"
+        fill="#FFE135"
       />
       {/* inner flame */}
       <path d="M70 25.5 C72.4 28 72.8 30.4 70.8 32 C69.4 33 67.9 32 68.2 30.3 C68.5 28.6 69.2 27 70 25.5 Z" fill="#FF3366" />

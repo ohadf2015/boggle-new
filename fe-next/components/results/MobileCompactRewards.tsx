@@ -65,11 +65,11 @@ const MobileCompactRewards: React.FC<MobileCompactRewardsProps> = memo(({
         <div className="flex items-center gap-1.5">
           <Coins className={cn(
             'w-4 h-4',
-            isAuthenticated ? 'text-neo-lime' : 'text-neo-yellow/60'
+            isAuthenticated ? 'text-neo-lime' : 'text-amber-400/60'
           )} />
           <span className={cn(
             'text-base font-black',
-            isAuthenticated ? 'text-neo-lime' : 'text-neo-yellow/60'
+            isAuthenticated ? 'text-neo-lime' : 'text-amber-400/60'
           )}>
             +{safeToLocaleString(coins, language)}
           </span>
