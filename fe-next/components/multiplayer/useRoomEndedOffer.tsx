@@ -72,7 +72,10 @@ export function useRoomEndedOffer({ offer, onShown, onPlayNow, t, typedCodeRef }
           <button
             type="button"
             aria-label={tr('common.close')}
-            onClick={() => toast.dismiss(tt.id)}
+            onClick={() => {
+              toast.dismiss(tt.id);
+              trackGrowthEvent('mp_room_gone_recovery', { stage: 'dismissed' });
+            }}
             className="shrink-0 px-1 font-bold text-neo-black/70"
           >
             ✕
