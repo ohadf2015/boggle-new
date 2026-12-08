@@ -29,3 +29,14 @@ describe('console override in production', () => {
     expect(loadSentry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('console.error message text', () => {
+  it('Given a labelled Error, When it is logged, Then Sentry gets the error text instead of {}', async () => {
+    const captureMessage = vi.fn();
+    loadSentry.mockImplementationOnce(() => Promise.resolve({ captureMessage }) as never);
+    await installed();
+    console.error('Save avatar error:', new Error('JWT expired'));
+    await vi.waitFor(() => expect(captureMessage).toHaveBeenCalled());
+    expect(captureMessage.mock.calls[0][0]).toBe('Save avatar error: Error: JWT expired');
+  });
+});

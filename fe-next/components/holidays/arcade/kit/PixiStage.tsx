@@ -37,7 +37,7 @@ const TONE: Record<FloatTone, string> = {
 
 const HIT_STOP_RATE = 0.12;
 
-// A tween whose sprite was destroyed throws on every frame and freezes the game loop; drop it instead.
+// A tween whose sprite was destroyed (a round rebuild) throws on every frame and freezes the game loop; drop it quietly.
 function guardTweens(tweens: TweenManager): TweenManager {
   const add = tweens.add.bind(tweens);
   tweens.add = (opts) => {
@@ -48,7 +48,7 @@ function guardTweens(tweens: TweenManager): TweenManager {
         fn();
       } catch (err) {
         dead = true;
-        console.warn('[arcade] tween dropped', err);
+        console.info('[arcade] tween dropped', err);
       }
     };
     return add({ ...opts, onUpdate: (v) => safe(() => opts.onUpdate(v)), onComplete: opts.onComplete && (() => safe(() => opts.onComplete!())) });

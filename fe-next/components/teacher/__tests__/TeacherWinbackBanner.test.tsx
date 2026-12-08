@@ -3,6 +3,11 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { TeacherWinbackBanner } from '../TeacherWinbackBanner';
 
+// happy-dom has no sendBeacon: the beacon would fall back to a real fetch that happy-dom rejects unhandled at teardown.
+beforeEach(() => {
+  Object.defineProperty(navigator, 'sendBeacon', { configurable: true, writable: true, value: vi.fn(() => true) });
+});
+
 const trackTeacherWinbackShown = vi.fn();
 const trackTeacherWinbackClicked = vi.fn();
 const trackTeacherWinbackDismissed = vi.fn();

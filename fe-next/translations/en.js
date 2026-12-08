@@ -20142,6 +20142,7 @@ const en = {
     }
   },
   "socketErrors": {
+    "SOCIAL_RESTRICTED": "Chat and friends are turned off for this account",
     "AUTH_REQUIRED": "Sign in to do that",
     "GAME_NOT_FOUND": "Game not found. Check the code.",
     "GAME_NOT_IN_PROGRESS": "Game isn't running right now",

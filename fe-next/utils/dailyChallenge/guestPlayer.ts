@@ -1,12 +1,11 @@
 /**
  * Guest Player Utilities
  *
- * Guest player info management and browser fingerprinting
+ * Guest player info and the guest id
  */
 
 import type { GuestDailyPlayer } from './types';
 import { GUEST_DAILY_PLAYER_KEY, GUEST_FINGERPRINT_KEY } from './constants';
-import { hashString } from './prng';
 import {
   getJsonFromLocalStorage,
   saveJsonToLocalStorage,
@@ -87,55 +86,18 @@ export function updateGuestDailyPlayer(updates: Partial<GuestDailyPlayer>): Gues
 }
 
 /**
- * Generate or retrieve a stable guest fingerprint for tracking
- * Uses browser fingerprinting with UUID fallback to ensure we always have a valid ID
- * This is NOT for security - just to identify repeat guest plays
+ * This device's guest id, kept in localStorage. Random, never derived from
+ * device traits: identical phones (same model, OS, locale, timezone) hashed to
+ * the same id and were told they had already played today's daily.
+ * Ids stored by older builds are kept so returning guests keep their results.
  */
 export async function getGuestFingerprint(): Promise<string> {
   if (typeof window === 'undefined') return '';
-
-  try {
-    // First, check if we already have a stored fingerprint (for consistency across sessions)
-    const storedFingerprint = getFromLocalStorage(GUEST_FINGERPRINT_KEY);
-    if (storedFingerprint && storedFingerprint.length > 0) {
-      return storedFingerprint;
-    }
-
-    // Generate new fingerprint from browser components
-    const components = [
-      navigator.userAgent,
-      navigator.language,
-      screen.width.toString(),
-      screen.height.toString(),
-      screen.colorDepth.toString(),
-      new Date().getTimezoneOffset().toString(),
-      navigator.hardwareConcurrency?.toString() || '',
-      // Canvas fingerprint (simple version)
-      await getCanvasFingerprint(),
-    ];
-
-    const fingerprintData = components.filter(Boolean).join('|');
-    let fingerprint = hashString(fingerprintData).toString(36);
-
-    // Ensure fingerprint is always valid (fallback to UUID if empty/falsy)
-    if (!fingerprint || fingerprint === '0') {
-      fingerprint = generateGuestUUID();
-    }
-
-    // Store for consistency
-    saveToLocalStorage(GUEST_FINGERPRINT_KEY, fingerprint);
-
-    return fingerprint;
-  } catch {
-    // Fallback to UUID if anything fails
-    const fallbackId = generateGuestUUID();
-    try {
-      saveToLocalStorage(GUEST_FINGERPRINT_KEY, fallbackId);
-    } catch {
-      // localStorage might be disabled - that's ok, just return the UUID
-    }
-    return fallbackId;
-  }
+  const stored = getFromLocalStorage(GUEST_FINGERPRINT_KEY);
+  if (stored) return stored;
+  const id = generateGuestUUID();
+  saveToLocalStorage(GUEST_FINGERPRINT_KEY, id);
+  return id;
 }
 
 /**
@@ -150,23 +112,4 @@ function generateGuestUUID(): string {
   return 'xxxxxxxxxxxxxxxx'.replace(/x/g, () => {
     return Math.floor(Math.random() * 16).toString(16);
   });
-}
-
-/**
- * Simple canvas fingerprint
- */
-async function getCanvasFingerprint(): Promise<string> {
-  try {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return '';
-
-    ctx.textBaseline = 'top';
-    ctx.font = '14px Arial';
-    ctx.fillText('LexiClash Daily', 2, 2);
-
-    return canvas.toDataURL().slice(-50);
-  } catch {
-    return '';
-  }
 }

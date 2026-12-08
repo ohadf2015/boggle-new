@@ -129,7 +129,7 @@ describe('startTournamentRound: round boundary safety', () => {
   it('resets the room through the shared round reset, then starts through the state machine', () => {
     start(makeGame({ tournamentId: 'T1', gameState: 'finished' }));
 
-    expect(resetGameForNewRound).toHaveBeenCalledWith('G1');
+    expect(resetGameForNewRound).toHaveBeenCalledWith('G1', { caller: 'tournament-round' });
     expect(transitionGameState).toHaveBeenCalledWith('G1', 'START');
     const resetOrder = (resetGameForNewRound as Mock).mock.invocationCallOrder[0];
     const startOrder = (transitionGameState as Mock).mock.invocationCallOrder[0];

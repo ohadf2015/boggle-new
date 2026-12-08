@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, onTestFinished } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -288,6 +288,9 @@ describe('ClassroomRosterProgress', () => {
   });
 
   it('Given a student who joined earlier today and never practised, Then last active reads Today, never "0d ago"', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-08T12:00:00Z'));
+    onTestFinished(() => vi.useRealTimers());
     const joinedThisMorning = new Date(Date.now() - 60_000).toISOString();
     const joinedTwoDaysAgo = new Date(Date.now() - 2 * 86400000).toISOString();
     studentsState.data = [

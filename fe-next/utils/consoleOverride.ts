@@ -165,7 +165,7 @@ export function initConsoleOverride(): void {
     } else {
       // Otherwise, capture as a message
       const message = args.map(arg =>
-        typeof arg === 'string' ? arg : JSON.stringify(arg)
+        typeof arg === 'string' || arg instanceof Error ? String(arg) : JSON.stringify(arg)
       ).join(' ');
 
       void loadSentry().then((Sentry) =>

@@ -21638,6 +21638,7 @@ const ja = {
     }
   },
   "socketErrors": {
+    "SOCIAL_RESTRICTED": "このアカウントではチャットとフレンド機能はオフです",
     "AUTH_REQUIRED": "この操作にはサインインが必要です",
     "GAME_NOT_FOUND": "ゲームが見つかりません。コードを確認してください。",
     "GAME_NOT_IN_PROGRESS": "ゲームは現在進行中ではありません",

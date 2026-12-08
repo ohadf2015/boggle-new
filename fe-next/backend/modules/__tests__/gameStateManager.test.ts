@@ -323,6 +323,29 @@ describe('gameStateManager', () => {
       expect(gsm.resetGameForNewRound('NOPE')).toBe(false);
     });
 
+    it('Given the host aborts a live round on purpose, When reset, Then it goes to waiting without the bypass warning', async () => {
+      const logger = (await import('../../utils/logger')).default as unknown as { warn: Mock };
+      gsm.createGame('G1', defaultCreationData());
+      gsm.transitionGameState('G1', 'START');
+      logger.warn.mockClear();
+
+      expect(gsm.resetGameForNewRound('G1', { abortLiveRound: true })).toBe(true);
+
+      expect(gsm.getGame('G1').gameState).toBe('waiting');
+      expect(logger.warn).not.toHaveBeenCalledWith('GAME_STATE', expect.stringContaining('unexpected state'));
+    });
+
+    it('Given an unknown path resets a live round, When reset, Then the bypass warning still fires', async () => {
+      const logger = (await import('../../utils/logger')).default as unknown as { warn: Mock };
+      gsm.createGame('G1', defaultCreationData());
+      gsm.transitionGameState('G1', 'START');
+      logger.warn.mockClear();
+
+      gsm.resetGameForNewRound('G1', { caller: 'start-self-heal' });
+
+      expect(logger.warn).toHaveBeenCalledWith('GAME_STATE', expect.stringContaining("'in-progress' for G1 via start-self-heal"));
+    });
+
     it('clears stale wheelRushState so a reconnect during the between-rounds window cannot rehydrate the prior round', () => {
       gsm.createGame('G1', defaultCreationData());
       gsm.addUserToGame('G1', 'P1', 's1');

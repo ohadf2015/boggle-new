@@ -34,7 +34,7 @@ vi.mock('@/utils/dailyChallenge/storage', () => ({
   hasPlayedWordWheelToday: vi.fn(() => false),
 }));
 
-vi.mock('@/utils/guestManager', () => ({
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()),
   getGuestFingerprint: vi.fn().mockResolvedValue('test-fingerprint'),
 }));
 

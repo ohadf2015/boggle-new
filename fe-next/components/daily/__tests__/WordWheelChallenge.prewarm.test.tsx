@@ -75,9 +75,9 @@ vi.mock('@/utils/dailyChallenge/wordWheelGeneration', () => ({
     validWords: [],
   }),
 }));
-vi.mock('@/utils/guestManager', () => ({
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()), ...{
   getGuestFingerprint: () => 'test-fp',
-}));
+} }));
 
 const prewarmDictionary = vi.fn().mockResolvedValue(undefined);
 const hasWordInMemoryCache = vi.fn((word: string) => (word === 'CAB' ? true : false));

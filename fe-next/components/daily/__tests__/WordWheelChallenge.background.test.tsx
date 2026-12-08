@@ -77,9 +77,9 @@ vi.mock('@/utils/dailyChallenge/wordWheelGeneration', () => ({
     validWords: [],
   }),
 }));
-vi.mock('@/utils/guestManager', () => ({
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()), ...{
   getGuestFingerprint: () => null,
-}));
+} }));
 vi.mock('@/hooks/useRewardedAd', () => ({
   useRewardedAd: () => ({
     canShowAd: false,

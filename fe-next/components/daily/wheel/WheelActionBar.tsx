@@ -71,7 +71,7 @@ const WheelActionBar: React.FC<WheelActionBarProps> = ({
       {t('wordWheel.submit')}
     </m.button>
 
-    <button type="button" {...backspaceHold} disabled={!hasLetters} className={cn(round, 'relative')} aria-label={t('wordWheel.removeLetter')}>
+    <button type="button" {...backspaceHold} disabled={!hasLetters} className={cn(round, 'relative ph-no-rageclick')} aria-label={t('wordWheel.removeLetter')}>
       <Delete className="size-5 rtl:-scale-x-100 tv:size-9" strokeWidth={2.75} />
       {showHint && <HoldHintBubble label={t('common.holdToClear')} />}
     </button>

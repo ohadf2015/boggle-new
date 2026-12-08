@@ -7,6 +7,7 @@ import { countsTowardWheelStreak, type WordWheelRun } from '@/utils/dailyChallen
 import type { StoredWordWheelResult } from '@/utils/dailyChallenge/types';
 import { submitWordWheelDailyResult } from './submitWordWheelDailyResult';
 import { shouldPlayFinishBeat } from './WheelTimeUpStamp';
+import { trackDailyPuzzle } from '@/utils/growthTracking';
 import type { WordWheelPhase } from './useWordWheelLoad';
 import type { Language } from '@/types';
 
@@ -109,10 +110,11 @@ export function useWheelCompletion({
       return;
     }
     persist(result, meta);
+    trackDailyPuzzle('completed', 'word_wheel', { words: result.wordsFound.length, score: result.score, catchup: isCatchup });
     // Results wait for the buzzer beat; the run is already saved above.
     if (shouldPlayFinishBeat(result.timeSeconds)) setFinishing(true);
     else revealResults();
-  }, [isPractice, persist, setGameActive, setGameResult, revealResults]);
+  }, [isPractice, isCatchup, persist, setGameActive, setGameResult, revealResults]);
 
   /** A run left mid-game (quit or reload) counts with what was found; there is no fresh board. */
   const settleRun = useCallback((run: WordWheelRun, meta: PuzzleMeta): WordWheelGameResult => {

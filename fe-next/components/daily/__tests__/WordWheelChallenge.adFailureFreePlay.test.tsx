@@ -61,7 +61,7 @@ vi.mock('@/utils/dailyChallenge/wordWheelGeneration', () => ({
   generateWordWheelPuzzle: (date?: string) => ({
     puzzleDate: date, puzzleNumber: 42, language: 'en', centerLetter: 'A', outerLetters: ['B', 'C', 'D', 'E', 'F', 'G'], validWords: [] }),
 }));
-vi.mock('@/utils/guestManager', () => ({ getGuestFingerprint: () => null }));
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()), ...{ getGuestFingerprint: () => null } }));
 
 // showAd() simulates a non-reward terminal by firing the onAdError callback.
 vi.mock('@/hooks/useInterstitialAd', () => ({ useInterstitialAd: () => ({ showInterstitial: () => Promise.resolve() }) }));

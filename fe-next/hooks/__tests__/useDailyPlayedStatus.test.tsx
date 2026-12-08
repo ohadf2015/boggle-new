@@ -50,4 +50,13 @@ describe('useDailyPlayedStatus — failed fetch', () => {
     expect(result.current.failed).toBe(false);
     expect(result.current.streak.current).toBe(4);
   });
+
+  it('given the status fetch times out, says it failed without a warning (timeouts are not bugs)', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new DOMException('signal timed out', 'TimeoutError'); }));
+    const { result } = renderHook(() => useDailyPlayedStatus());
+    await waitFor(() => expect(result.current.failed).toBe(true));
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
 });
