@@ -82,7 +82,10 @@ export function TeacherCancelOfferDialog({ status, manageHref, external, onClose
         credentials: 'same-origin',
         body: JSON.stringify({ offer }),
       });
-      if (!res.ok) throw new Error(`retention-offer ${res.status}`);
+      if (!res.ok) {
+        const err = res.status === 409 ? ((await res.json().catch(() => null)) as { error?: string } | null) : null;
+        throw new Error(err?.error === 'already_paused' ? 'already_paused' : `retention-offer ${res.status}`);
+      }
       const body = (await res.json()) as { applied?: string; trial_end?: string };
       try {
         trackTrialCancelOfferAccepted({ offer, status });
@@ -90,8 +93,9 @@ export function TeacherCancelOfferDialog({ status, manageHref, external, onClose
         /* analytics must never block the offer */
       }
       setApplied({ offer, live: body.applied === 'pause', trialEnd: body.trial_end ?? null });
-    } catch {
-      toast.error(t('teacher.subscription.cancelOfferError'));
+    } catch (err) {
+      const alreadyPaused = err instanceof Error && err.message === 'already_paused';
+      toast.error(t(alreadyPaused ? 'teacher.subscription.cancelOfferAlreadyPaused' : 'teacher.subscription.cancelOfferError'));
     } finally {
       setPending(null);
     }

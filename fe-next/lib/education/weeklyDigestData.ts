@@ -76,7 +76,7 @@ export async function loadWeeklyDigestInputs(sb: Db, now: number): Promise<Weekl
     ),
     fetchInChunks<{ id: string; classroom_id: string | null }>(sb, 'lesson_assignments', 'id, classroom_id', 'classroom_id', classroomIds),
     fetchInChunks<{ user_id: string; tier: string; status: string; current_period_end: string | null }>(
-      sb, 'subscriptions', 'id, user_id, tier, status, source, current_period_end', 'user_id', teacherIds,
+      sb, 'subscriptions', 'id, user_id, tier, status, source, current_period_end, provider_event_at', 'user_id', teacherIds,
     ),
     fetchInChunks<{ user_id: string }>(sb, 'subscription_events', 'id, user_id', 'user_id', teacherIds, [
       { op: 'contains', column: 'payload', value: { trial: true } },

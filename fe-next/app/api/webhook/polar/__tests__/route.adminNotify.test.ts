@@ -62,6 +62,14 @@ describe('polar webhook — admin notifications', () => {
     expect(notifyAdmins).not.toHaveBeenCalled()
   })
 
+  it('a paid Pro subscription with no LexiClash user tells the admins instead of vanishing', async () => {
+    const res = await POST(event('subscription.active', { id: 'sub_6', status: 'active', product_id: PRO, metadata: {}, customer: { email: 'x@y.com' } }))
+    expect(res.status).toBe(200)
+    expect(notifyAdmins).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'pro_unmapped', severity: 'high', body: expect.stringContaining('x@y.com'), dedupeKey: 'pro:unmapped:sub_6' }),
+    )
+  })
+
   it('a failing notifier never fails the webhook', async () => {
     notifyAdmins.mockRejectedValueOnce(new Error('db down'))
     const res = await POST(event('subscription.active', { id: 'sub_5', status: 'active', product_id: PRO, metadata: { user_id: 'u5' } }))

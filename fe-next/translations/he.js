@@ -16307,6 +16307,7 @@ const he = {
       "cancelOfferRecorded": "נשמר כבקשה. החשבון לא השתנה.",
       "cancelOfferStillCancel": "לא תודה, המשך לביטול",
       "cancelOfferError": "לא הצלחנו להחיל את זה עכשיו. נסה שוב, או המשך לביטול.",
+      "cancelOfferAlreadyPaused": "כבר דחית את תקופת הניסיון פעם אחת. אפשר להשאיר אותה כמו שהיא, או להמשיך לביטול.",
       "cancelOfferDone": "סיום",
       "cancelReasonPrompt": "בלחיצה אחת — למה אתה עוזב?",
       "reasonTooExpensive": "יקר מדי",

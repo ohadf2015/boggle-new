@@ -16733,6 +16733,7 @@ const sv = {
       "cancelOfferRecorded": "Sparat som en förfrågan. Ingenting på fakturan har ändrats.",
       "cancelOfferStillCancel": "Nej tack, fortsätt till avslut",
       "cancelOfferError": "Det gick inte att tillämpa just nu. Försök igen, eller fortsätt till avslut.",
+      "cancelOfferAlreadyPaused": "Du har redan skjutit upp provperioden en gång. Du kan behålla den som den är eller fortsätta till avslut.",
       "cancelOfferDone": "Klart",
       "cancelReasonPrompt": "Ett tryck — varför lämnar du?",
       "reasonTooExpensive": "För dyrt",

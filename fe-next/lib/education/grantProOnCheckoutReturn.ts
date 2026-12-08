@@ -15,7 +15,10 @@ export const CHECKOUT_SUCCESS_STATUSES = new Set(['succeeded', 'confirmed', 'com
 
 export type PolarCheckoutSnapshot = Record<string, unknown>;
 
-export type CheckoutGrantSkipReason = 'not_success' | 'not_owner' | 'foreign_product' | 'missing_product';
+export type CheckoutGrantSkipReason = 'not_success' | 'not_owner' | 'foreign_product' | 'missing_product' | 'stale';
+
+/** The return grant only beats a late webhook; an older checkout is a reopened link, and the webhook owns that row. */
+export const CHECKOUT_RETURN_GRANT_WINDOW_MS = 60 * 60 * 1000;
 
 export type CheckoutGrantPlan =
   | { ok: false; reason: CheckoutGrantSkipReason }
@@ -117,9 +120,12 @@ function trialMarker(checkout: PolarCheckoutSnapshot): { trial: boolean; trialEn
  */
 export function planGrantFromPolarCheckout(
   checkout: PolarCheckoutSnapshot,
-  args: { authedUserId: string; authedEmail?: string | null; proProductId?: string | null },
+  args: { authedUserId: string; authedEmail?: string | null; proProductId?: string | null; now?: number },
 ): CheckoutGrantPlan {
   if (!checkoutIsSuccess(checkout)) return { ok: false, reason: 'not_success' };
+  const createdAt = Date.parse(str(checkout.created_at) ?? '');
+  const now = args.now ?? Date.now();
+  if (!Number.isFinite(createdAt) || now - createdAt > CHECKOUT_RETURN_GRANT_WINDOW_MS) return { ok: false, reason: 'stale' };
   if (!checkoutBelongsToTeacher(checkout, { authedUserId: args.authedUserId, authedEmail: args.authedEmail })) {
     return { ok: false, reason: 'not_owner' };
   }
@@ -147,12 +153,14 @@ export async function grantProOnCheckoutReturn(args: {
   authedUserId: string;
   authedEmail?: string | null;
   proProductId?: string | null;
+  now?: number;
   grant?: typeof grantProFromCheckout;
 }): Promise<CheckoutGrantResult> {
   const plan = planGrantFromPolarCheckout(args.checkout, {
     authedUserId: args.authedUserId,
     authedEmail: args.authedEmail,
     proProductId: args.proProductId,
+    now: args.now,
   });
   if (!plan.ok) return 'skipped';
   try {

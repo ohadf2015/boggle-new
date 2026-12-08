@@ -16370,6 +16370,7 @@ const es = {
       "cancelOfferRecorded": "Guardado como solicitud. Tu factura no ha cambiado.",
       "cancelOfferStillCancel": "No, gracias, continuar con la cancelación",
       "cancelOfferError": "No pudimos aplicarlo ahora. Inténtalo de nuevo o continúa con la cancelación.",
+      "cancelOfferAlreadyPaused": "Ya aplazaste tu prueba una vez. Puedes dejarla como está o continuar con la cancelación.",
       "cancelOfferDone": "Listo",
       "cancelReasonPrompt": "Un toque — ¿por qué te vas?",
       "reasonTooExpensive": "Demasiado caro",

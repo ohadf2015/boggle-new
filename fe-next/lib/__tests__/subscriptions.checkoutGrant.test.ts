@@ -100,7 +100,40 @@ describe('grantProFromCheckout — checkout completion must not wipe provider fi
     });
 
     expect(upsert).not.toHaveBeenCalled();
-    expect(update).toHaveBeenCalledWith({ tier: 'pro', status: 'active' });
+    expect(update).toHaveBeenCalledWith({
+      tier: 'pro',
+      status: 'active',
+      lemon_squeezy_subscription_id: 'sub_new',
+      cancel_at_period_end: false,
+    });
+  });
+
+  it('a revoked row re-subscribed as a new subscription takes the new id and period end', async () => {
+    const { client, update } = adminClient({
+      existing: {
+        tier: 'free',
+        status: 'canceled',
+        source: 'polar',
+        current_period_end: null,
+        lemon_squeezy_subscription_id: 'sub_A',
+      },
+    });
+    vi.mocked(createAdminClient).mockReturnValue(client as never);
+
+    await grantProFromCheckout({
+      userId: 'u1',
+      status: 'trialing',
+      providerSubscriptionId: 'sub_B',
+      currentPeriodEnd: '2027-01-20T00:00:00Z',
+    });
+
+    expect(update).toHaveBeenCalledWith({
+      tier: 'pro',
+      status: 'trialing',
+      lemon_squeezy_subscription_id: 'sub_B',
+      current_period_end: '2027-01-20T00:00:00Z',
+      cancel_at_period_end: false,
+    });
   });
 
   it('upgrades a trialing row to active on a paid checkout without wiping the period end', async () => {

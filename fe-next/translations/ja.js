@@ -16422,6 +16422,7 @@ const ja = {
       "cancelOfferRecorded": "依頼として保存しました。請求額は変わっていません。",
       "cancelOfferStillCancel": "結構です。解約に進む",
       "cancelOfferError": "今は適用できませんでした。もう一度試すか、解約に進んでください。",
+      "cancelOfferAlreadyPaused": "トライアルの延長はすでに1回使っています。このまま続けるか、解約に進んでください。",
       "cancelOfferDone": "完了",
       "cancelReasonPrompt": "ワンタップで — やめる理由は？",
       "reasonTooExpensive": "高すぎる",

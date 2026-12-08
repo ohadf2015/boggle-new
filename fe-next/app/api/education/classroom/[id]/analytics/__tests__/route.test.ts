@@ -120,3 +120,12 @@ describe('GET /api/education/classroom/[id]/analytics', () => {
     expect((await call()).status).toBe(500);
   });
 });
+
+describe('analytics when the entitlement read fails', () => {
+  it('answers 503, never the free slice or a 402', async () => {
+    vi.mocked(teacherHasProAccess).mockResolvedValueOnce(null);
+    const res = await call();
+    expect(res.status).toBe(503);
+    expect(readFreeInsightClassId).not.toHaveBeenCalled();
+  });
+});

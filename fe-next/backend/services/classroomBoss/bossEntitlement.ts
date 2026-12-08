@@ -28,7 +28,7 @@ async function lookupSubscription(teacherId: string): Promise<ProLookup> {
   if (!client) return { row: null, error: 'supabase not configured' };
   const { data, error } = await client
     .from('subscriptions')
-    .select('tier,status,source,current_period_end')
+    .select('tier,status,source,current_period_end,provider_event_at')
     .eq('user_id', teacherId)
     .maybeSingle();
   return { row: (data as SubscriptionRowLike | null) ?? null, error: error?.message };

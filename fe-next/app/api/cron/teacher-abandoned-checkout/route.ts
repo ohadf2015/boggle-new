@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
 
       const [events, subs, profiles, access, classrooms] = await Promise.all([
         supabase.from('subscription_events').select('user_id, event_type, created_at').in('user_id', userIds),
-        supabase.from('subscriptions').select('user_id, tier, status, source, current_period_end').in('user_id', userIds),
+        supabase.from('subscriptions').select('user_id, tier, status, source, current_period_end, provider_event_at').in('user_id', userIds),
         supabase.from('profiles').select('id, is_test_account, user_role').in('id', userIds),
         supabase
           .from('teacher_access_requests')

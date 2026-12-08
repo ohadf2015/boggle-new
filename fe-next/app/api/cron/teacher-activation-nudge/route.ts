@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
         fetchInChunks<{ teacher_id: string }>(supabase, 'classrooms', 'id, teacher_id', 'teacher_id', userIds),
         fetchInChunks<{ id: string }>(supabase, 'profiles', 'id', 'id', userIds, [{ op: 'eq', column: 'is_test_account', value: true }]),
         fetchInChunks<SubscriptionRowLike & { user_id: string }>(
-          supabase, 'subscriptions', 'id, user_id, tier, status, source, current_period_end', 'user_id', userIds,
+          supabase, 'subscriptions', 'id, user_id, tier, status, source, current_period_end, provider_event_at', 'user_id', userIds,
         ),
       ]);
       // Fail closed: an unknown exclusion would email a teacher who already has a class or Pro.

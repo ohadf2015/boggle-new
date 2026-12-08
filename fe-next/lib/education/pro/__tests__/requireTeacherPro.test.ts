@@ -24,4 +24,10 @@ describe('requireTeacherPro', () => {
     await expect(requireTeacherPro('t1')).resolves.toBeNull();
     expect(teacherHasProAccess).toHaveBeenCalledWith('t1', { has_pro: false });
   });
+
+  it('given the entitlement could not be read, then it answers 503 so a paying teacher is not shown a paywall', async () => {
+    vi.mocked(teacherHasProAccess).mockResolvedValue(null);
+    const res = await requireTeacherPro('t1');
+    expect(res?.status).toBe(503);
+  });
 });

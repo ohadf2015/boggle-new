@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
 
       const { data: subData, error: subError } = await supabase
         .from('subscriptions')
-        .select('user_id, tier, status, source, current_period_end')
+        .select('user_id, tier, status, source, current_period_end, provider_event_at')
         .in('status', ['trialing', 'canceled', 'unpaid', 'incomplete_expired', 'paused']);
       if (subError) throw new Error(`subscriptions select failed: ${subError.message}`);
 

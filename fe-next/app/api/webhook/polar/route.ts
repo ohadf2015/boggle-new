@@ -30,7 +30,7 @@ import {
 import { firstWebhookTelemetry } from '@/lib/education/pro/webhookTelemetryOnce'
 import { shouldSkipQaMoneyCapture, teacherIsQa } from '@/lib/education/qaMoneyCapture'
 import { notifyAdmins } from '@/lib/admin/adminNotifications'
-import { proNotice } from '@/lib/admin/adminEvents'
+import { proNotice, unmappedProNotice } from '@/lib/admin/adminEvents'
 import { cleanAttribution } from '@/utils/eventContext'
 
 // Polar payloads are large; we only read a handful of fields.
@@ -210,6 +210,20 @@ export async function POST(request: NextRequest) {
     if (eventType.startsWith('subscription.') && isForeignProduct(payload)) {
       console.log(`[Polar] Ignoring ${eventType} for non-Teacher-Pro product ${getProductId(payload)}`, { userId })
       return NextResponse.json({ received: true, ignored: 'foreign_product' })
+    }
+
+    if (!userId && GRANTING_EVENTS.has(eventType) && getTierFromProductId(getProductId(payload)) === 'pro') {
+      const data = payload?.data ?? {}
+      const subscriptionId = data.subscription_id ?? data.id
+      try {
+        await notifyAdmins(unmappedProNotice({
+          eventType,
+          email: data.customer?.email ?? data.customer_email ?? null,
+          subscriptionId: subscriptionId != null ? String(subscriptionId) : null,
+        }))
+      } catch (err) {
+        console.error('[Polar] unmapped-event notification threw:', err)
+      }
     }
 
     switch (eventType) {
@@ -534,6 +548,8 @@ function trackCheckoutStatus(eventType: string, payload: WebhookPayload, userId?
 }
 
 /** Tell the owner about a Pro subscription change. Never throws and never blocks the webhook. */
+const GRANTING_EVENTS = new Set(['subscription.created', 'subscription.active', 'subscription.uncanceled', 'order.paid'])
+
 async function tellAdminsAboutPro(payload: WebhookPayload, event: 'trial' | 'paid' | 'ended') {
   if (getTierFromProductId(getProductId(payload)) !== 'pro') return
   const data = payload?.data ?? {}
@@ -630,6 +646,7 @@ async function handleSubscriptionCanceled(payload: WebhookPayload, userId?: stri
     currentPeriodEnd: subscriptionPeriodEnd(data),
     cancelAtPeriodEnd: true,
     eventAt: getEventAt(payload),
+    onlyForStoredSubscription: true,
   })
 }
 
@@ -646,6 +663,7 @@ async function handleSubscriptionRevoked(payload: WebhookPayload, userId?: strin
     providerSubscriptionId: String(data.id ?? ''),
     cancelAtPeriodEnd: false,
     eventAt: getEventAt(payload),
+    onlyForStoredSubscription: true,
   })
   await tellAdminsAboutPro(payload, 'ended')
 }

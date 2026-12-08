@@ -57,4 +57,22 @@ describe('access trial (server)', () => {
     row = { trial_expires_at: inDays(-3) };
     expect(await teacherHasProAccess('u1', { has_pro: false })).toBe(false);
   });
+
+  it('is unknown (null), not free, when the subscription read failed and no trial is live', async () => {
+    expect(await teacherHasProAccess('u1', { has_pro: false, lookup_failed: true })).toBeNull();
+  });
+
+  it('is unknown (null), not free, when the trial read itself failed', async () => {
+    error = { message: 'timeout' };
+    expect(await teacherHasProAccess('u1', { has_pro: false })).toBeNull();
+  });
+
+  it('a live trial still opens Pro even if the subscription read failed', async () => {
+    row = { trial_expires_at: inDays(3) };
+    expect(await teacherHasProAccess('u1', { has_pro: false, lookup_failed: true })).toBe(true);
+  });
+
+  it('is plainly false for a free teacher whose reads both answered', async () => {
+    expect(await teacherHasProAccess('u1', { has_pro: false })).toBe(false);
+  });
 });

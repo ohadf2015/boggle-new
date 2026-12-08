@@ -130,6 +130,7 @@ async function hasPolarTrialEvent(userId: string): Promise<boolean> {
  *   trial_expires is the ISO trial end while status is trialing, else null.
  *   trial_used is true once a Polar trial has started (no second free trial).
  * - 401: Unauthorized
+ * - 503: The subscription could not be read (the client keeps its neutral state and retries)
  * - 500: Server error
  */
 export async function GET(request: NextRequest) {
@@ -141,6 +142,9 @@ export async function GET(request: NextRequest) {
     }
 
     const subscription = await checkTeacherSubscription(user.id);
+    if (subscription.lookup_failed) {
+      return NextResponse.json({ error: 'subscription_unavailable' }, { status: 503 });
+    }
     const isGrant = subscription.source === 'admin_grant';
     const trialExpires = polarTrialExpires(subscription);
     const onPolarTrial = trialExpires !== null || (

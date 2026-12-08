@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
           supabase, 'profiles', 'id, is_test_account, user_role', 'id', candidateIds,
         ),
         fetchInChunks<SubscriptionRowLike & { user_id: string }>(
-          supabase, 'subscriptions', 'id, user_id, tier, status, source, current_period_end', 'user_id', candidateIds,
+          supabase, 'subscriptions', 'id, user_id, tier, status, source, current_period_end, provider_event_at', 'user_id', candidateIds,
         ),
         fetchInChunks<{ user_id: string; event_type: string; payload: unknown }>(
           supabase, 'subscription_events', 'id, user_id, event_type, payload', 'user_id', candidateIds,
