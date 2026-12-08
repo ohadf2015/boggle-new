@@ -34,7 +34,7 @@ import timerManager, { clearGameTimer } from '../utils/timerManager.js';
 import { cleanupGameBots } from '../modules/botManager.js';
 import gameStartCoordinator from '../utils/gameStartCoordinator.js';
 import logger from '../utils/logger.js';
-import { MAX_PLAYERS_PER_ROOM } from '../utils/consts.js';
+import { MAX_PLAYERS_PER_ROOM, MAX_CLASSROOM_PLAYERS_PER_ROOM } from '../utils/consts.js';
 import { isInProgress } from '../utils/gameStateMachine.js';
 import { handleLateJoin } from './playerReconnectHandler';
 import { ensurePlayerState } from './playerDataInit';
@@ -191,8 +191,9 @@ export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void
 
     const username = spectator.username;
 
-    // Check if room has space
-    if (Object.keys(game.users).length >= MAX_PLAYERS_PER_ROOM) {
+    // Check if room has space (classroom rooms seat the whole roster; see playerJoinHandler)
+    const seatCap = game.isClassroom ? MAX_CLASSROOM_PLAYERS_PER_ROOM : MAX_PLAYERS_PER_ROOM;
+    if (Object.keys(game.users).length >= seatCap) {
       emitError(socket, ErrorCodes.GAME_FULL, { message: 'Room is still full. Please wait for a slot to open.' });
       return;
     }

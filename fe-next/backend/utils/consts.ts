@@ -31,6 +31,7 @@ export {
   generateRandomAvatar,
   // Room settings
   MAX_PLAYERS_PER_ROOM,
+  MAX_CLASSROOM_PLAYERS_PER_ROOM,
   MAX_ROOM_NAME_LENGTH,
   ROOM_CODE_LENGTH,
   // Connection constants
