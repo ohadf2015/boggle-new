@@ -79,6 +79,14 @@ export type GrowthEvent =
   | 'game_abandoned'
   | 'game_abandon_attempted'
   | 'mode_selected'
+  // Quick Play round funnel (components/quick-play/QuickPlayHub.tsx). The raw
+  // quick_play_* captures live outside the growth:* namespace the bail-point
+  // funnel queries, so a 7d PostHog read showed quick_play_bail for 31 users
+  // against 3 growth:mode_selected — every bailer must have passed selection.
+  // These twins make each funnel step a growth: event.
+  | 'board_fetch_started'
+  | 'round_started'
+  | 'round_completed'
   // A locked practice tile is a native `disabled` button — a tap on it
   // dispatches nothing, which rage-click detection flags with no event to
   // attribute it to (same gap quickstart_play_clicked closed for /multiplayer).
