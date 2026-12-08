@@ -10253,6 +10253,7 @@ const he = {
   },
   "blog": {
     "backToBlog": "חזרה לבלוג",
+    "addToGoogleFavorites": "הוספה למועדפים ב-Google",
     "dailyChallenge": "אתגר יומי",
     "date": "פורסם",
     "experience": "חוויה",

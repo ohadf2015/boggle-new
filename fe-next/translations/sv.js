@@ -10560,6 +10560,7 @@ const sv = {
   },
   "blog": {
     "backToBlog": "Tillbaka till bloggen",
+    "addToGoogleFavorites": "Lägg till i favoriter på Google",
     "dailyChallenge": "Daglig utmaning",
     "date": "Publicerad",
     "experience": "Erfarenhet",

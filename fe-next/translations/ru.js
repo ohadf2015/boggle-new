@@ -19158,6 +19158,7 @@ const ru = {
   },
   "blog": {
     "backToBlog": "Назад в блог",
+    "addToGoogleFavorites": "Добавить в избранное Google",
     "dailyChallenge": "Ежедневный вызов",
     "date": "Опубликовано",
     "experience": "Опыт",

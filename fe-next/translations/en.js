@@ -9701,6 +9701,7 @@ const en = {
   },
   "blog": {
     "backToBlog": "Back to blog",
+    "addToGoogleFavorites": "Add to favorites on Google",
     "dailyChallenge": "Daily Challenge",
     "date": "Published",
     "experience": "Experience",

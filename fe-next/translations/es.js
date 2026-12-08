@@ -10180,6 +10180,7 @@ const es = {
   },
   "blog": {
     "backToBlog": "Volver al blog",
+    "addToGoogleFavorites": "Añadir a favoritos en Google",
     "dailyChallenge": "Desafío diario",
     "date": "Publicado",
     "experience": "Experiencia",

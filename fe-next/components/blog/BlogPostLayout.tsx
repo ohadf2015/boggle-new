@@ -7,6 +7,7 @@ import { ArrowLeft, Calendar, Clock } from 'lucide-react';
 import AutoHideHeader from '@/components/AutoHideHeader';
 import { InlineBannerAd } from '@/components/ads';
 import { BlogProse } from '@/components/blog/BlogProse';
+import { BLOG_PILL_LINK_CLASS, GoogleFavoritesLink } from '@/components/blog/GoogleFavoritesLink';
 import { LandingButton, LandingPage, Prose, type LandingTone } from '@/components/landing/kit';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { BLOG_AUTHOR, getBlogPost } from '@/lib/blog/manifest';
@@ -75,7 +76,7 @@ export function BlogPostLayout({
           <header className="flex flex-col items-start gap-4 pt-2 lg:pt-6">
             <Link
               href={backHref ?? `/${locale}/blog`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-neo-white/25 px-4 text-sm font-bold text-neo-white/85 hover:border-neo-white/60 hover:text-neo-white focus-visible:outline-3 focus-visible:outline-neo-white"
+              className={BLOG_PILL_LINK_CLASS}
             >
               <ArrowLeft aria-hidden className="h-4 w-4 rtl:rotate-180" />
               {typeof backLabel === 'string' ? backLabel.replace(/^[←→\s]+/, '') : backLabel}
@@ -116,6 +117,7 @@ export function BlogPostLayout({
                 {readTime}
               </span>
             </div>
+            {post && <GoogleFavoritesLink slug={post.slug} locale={locale} />}
             {image && (
               <div className="relative mt-2 aspect-[16/9] w-full overflow-hidden rounded-neo-lg border-3 border-neo-black shadow-hard-xl">
                 <Image
