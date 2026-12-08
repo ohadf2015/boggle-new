@@ -178,7 +178,7 @@ export default function ConnectionsKeyboard({
               data-testid="keyboard-backspace"
               data-pressed={pressedKey === 'Backspace' || undefined}
               style={letterKeyStyle(columns, 1.5)}
-              className={`relative ${KEY_BASE} ${KEY_SIZE} bg-neo-pink text-neo-navy active:bg-neo-pink-light ${pressedKey === 'Backspace' ? PRESSED : ''}`}
+              className={`ph-no-rageclick relative ${KEY_BASE} ${KEY_SIZE} bg-neo-pink text-neo-navy active:bg-neo-pink-light ${pressedKey === 'Backspace' ? PRESSED : ''}`}
             >
               <Delete className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
               {showHint && clearHintLabel && <HoldHintBubble label={clearHintLabel} />}

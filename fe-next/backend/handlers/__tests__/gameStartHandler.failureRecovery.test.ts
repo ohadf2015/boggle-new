@@ -117,7 +117,7 @@ describe('startGame failure recovery and final-board setup', () => {
 
     await handlers['startGame'](START);
 
-    expect(resetGameForNewRound).toHaveBeenCalledWith('GAME1');
+    expect(resetGameForNewRound).toHaveBeenCalledWith('GAME1', { caller: 'start-self-heal' });
     expect(mockBroadcastToRoom).toHaveBeenCalledWith(expect.anything(), 'room:GAME1', 'resetGame', expect.anything());
     expect(emitError).toHaveBeenCalled();
   });

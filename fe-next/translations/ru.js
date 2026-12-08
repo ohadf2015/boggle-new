@@ -15516,6 +15516,7 @@ const ru = {
     }
   },
   "socketErrors": {
+    "SOCIAL_RESTRICTED": "Чат и друзья отключены для этого аккаунта",
     "AUTH_REQUIRED": "Чтобы это сделать, войдите в аккаунт",
     "GAME_NOT_FOUND": "Игра не найдена. Проверьте код",
     "GAME_NOT_IN_PROGRESS": "Сейчас игра не идёт",

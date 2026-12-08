@@ -5,6 +5,11 @@ import toast from 'react-hot-toast';
 import { TeacherTrialReminderBanner } from '../TeacherTrialReminderBanner';
 import type { TrialStatus } from '@/lib/education/trial';
 
+// happy-dom has no sendBeacon: the beacon would fall back to a real fetch that happy-dom rejects unhandled at teardown.
+beforeEach(() => {
+  Object.defineProperty(navigator, 'sendBeacon', { configurable: true, writable: true, value: vi.fn(() => true) });
+});
+
 process.env.NEXT_PUBLIC_POSTHOG_KEY = 'phc_test_key';
 
 vi.mock('@/contexts/LanguageContext', () => ({

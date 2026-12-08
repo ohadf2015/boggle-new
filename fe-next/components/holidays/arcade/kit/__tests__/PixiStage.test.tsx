@@ -100,14 +100,18 @@ describe('PixiStage tween safety', () => {
       return { update };
     });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
     render(<PixiStage art={[]} create={create as never} paused={false} reduced={false} sfx={sfx} label="game" />);
     await waitFor(() => expect(create).toHaveBeenCalled());
     const app = (create.mock.calls[0][0] as unknown as { app: { ticker: { add: ReturnType<typeof vi.fn> } } }).app;
     const tick = app.ticker.add.mock.calls[0][0] as (t: { deltaMS: number }) => void;
     for (let i = 0; i < 10; i++) expect(() => tick({ deltaMS: 1000 / 60 })).not.toThrow();
     expect(update.mock.calls.length).toBeGreaterThanOrEqual(9);
-    expect(warn).toHaveBeenCalledTimes(1);
+    // A sprite torn down mid-tween is a normal round reset, not a bug report.
+    expect(warn).not.toHaveBeenCalled();
+    expect(info).toHaveBeenCalledTimes(1);
     warn.mockRestore();
+    info.mockRestore();
   });
 
   it('Given a Hebrew page, when a score floats up, then it reads +50 instead of flipping to 50+', async () => {

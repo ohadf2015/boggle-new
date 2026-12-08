@@ -50,6 +50,11 @@ import * as AuthContext from '@/contexts/AuthContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import TeacherPage from '../PageClient';
 
+// happy-dom has no sendBeacon: the beacon would fall back to a real fetch that happy-dom rejects unhandled at teardown.
+beforeEach(() => {
+  Object.defineProperty(navigator, 'sendBeacon', { configurable: true, writable: true, value: vi.fn(() => true) });
+});
+
 const mockUseAuth = AuthContext.useAuth as ReturnType<typeof vi.fn>;
 const mockTrackGrowthEvent = vi.mocked(trackGrowthEvent);
 const teacher = { user: { id: 'u1' }, profile: { user_role: 'teacher', is_admin: false }, isAdmin: false, loading: false };

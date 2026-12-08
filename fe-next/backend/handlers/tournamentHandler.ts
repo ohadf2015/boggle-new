@@ -74,7 +74,7 @@ function startNextTournamentRound(
     return;
   }
   const minWordLength = game.minWordLength;
-  resetGameForNewRound(gameCode);
+  resetGameForNewRound(gameCode, { caller: 'tournament-round' });
   const transition = transitionGameState(gameCode, 'START');
   if (!transition?.success) {
     emitError(socket, ErrorCodes.TOURNAMENT_INVALID_STATE, { message: 'Could not start the round' });

@@ -236,7 +236,7 @@ describe('tournamentHandler', () => {
       registerTournamentHandlers(mockIo, socket);
       handlers['startTournamentRound']();
 
-      expect(resetGameForNewRound).toHaveBeenCalledWith('G1');
+      expect(resetGameForNewRound).toHaveBeenCalledWith('G1', { caller: 'tournament-round' });
       const startCall = mBroadcast.mock.calls.find((c: unknown[]) => c[2] === 'startGame');
       expect(startCall![3]).toEqual(expect.objectContaining({
         gameMode: 'classic',

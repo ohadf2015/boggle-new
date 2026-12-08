@@ -100,7 +100,7 @@ function selfHealBeforeStart(io: Server, gameCode: string, game: GameState): voi
   clearGameTimer(gameCode);
   gameStartCoordinator.cleanupSequence(gameCode);
   stopAllBots(gameCode);
-  if (!resetGameForNewRound(gameCode)) {
+  if (!resetGameForNewRound(gameCode, { caller: 'start-self-heal' })) {
     // Last-resort self-heal: bypass the state machine (timer + bots already stopped).
     logger.warn('SOCKET', `resetGameForNewRound failed for ${gameCode}, forcing state to waiting`);
     game.gameState = 'waiting';

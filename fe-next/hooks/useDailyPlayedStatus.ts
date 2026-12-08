@@ -162,7 +162,10 @@ function revalidate(playerId: string, force = false): Promise<void> {
       }
     } catch (error) {
       current.failed = true;
-      console.warn('[useDailyPlayedStatus] fetch error:', error);
+      const name = (error as { name?: string } | null)?.name;
+      // A slow network or a frozen background tab, already handled by `failed`.
+      if (name === 'TimeoutError' || name === 'AbortError') console.info('[useDailyPlayedStatus] timed out');
+      else console.warn('[useDailyPlayedStatus] fetch error:', error);
     } finally {
       current.settled = true;
       // A newer request may have replaced one that looked stuck: leave that one in place.

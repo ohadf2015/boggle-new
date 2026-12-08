@@ -73,7 +73,7 @@ vi.mock('@/utils/dailyChallenge/wordWheelGeneration', () => ({
     validWords: [],
   }),
 }));
-vi.mock('@/utils/guestManager', () => ({ getGuestFingerprint: () => 'test-fp' }));
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()), ...{ getGuestFingerprint: () => 'test-fp' } }));
 vi.mock('@/hooks/useRewardedAd', () => ({
   useRewardedAd: () => ({ showAd: vi.fn(), isAdAvailable: false, isPlaceholderCooldown: false }),
 }));

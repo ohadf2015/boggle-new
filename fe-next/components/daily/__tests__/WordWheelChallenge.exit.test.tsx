@@ -55,7 +55,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
 vi.mock('@/contexts/SoundEffectsContext', () => ({ useSoundEffects: () => ({ setGameActive: vi.fn() }) }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ profile: null, isAuthenticated: false }) }));
 vi.mock('@/contexts/NavigationContext', () => ({ useHideNavigation: () => vi.fn() }));
-vi.mock('@/utils/growthTracking', () => ({ trackModalInteraction: vi.fn() }));
+vi.mock('@/utils/growthTracking', () => ({ trackModalInteraction: vi.fn(), trackDailyPuzzle: vi.fn() }));
 
 vi.mock('@/utils/dailyChallenge', () => ({
   hasEverPlayedWordWheel: () => false,
@@ -72,7 +72,7 @@ vi.mock('@/utils/dailyChallenge/wordWheelGeneration', () => ({
   generateWordWheelPuzzle: (date?: string) => ({
     puzzleDate: date, puzzleNumber: 42, language: 'en', centerLetter: 'A', outerLetters: ['B', 'C', 'D', 'E', 'F', 'G'], validWords: [] }),
 }));
-vi.mock('@/utils/guestManager', () => ({ getGuestFingerprint: () => 'test-fp' }));
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()), ...{ getGuestFingerprint: () => 'test-fp' } }));
 vi.mock('@/hooks/useRewardedAd', () => ({
   useRewardedAd: () => ({ showAd: vi.fn(), isAdAvailable: false, isPlaceholderCooldown: false }),
 }));

@@ -21764,6 +21764,7 @@ const es = {
     }
   },
   "socketErrors": {
+    "SOCIAL_RESTRICTED": "El chat y los amigos están desactivados en esta cuenta",
     "AUTH_REQUIRED": "Se requiere iniciar sesión para esta acción",
     "GAME_NOT_FOUND": "Partida no encontrada. Revisa el código.",
     "GAME_NOT_IN_PROGRESS": "La partida no está en curso ahora",

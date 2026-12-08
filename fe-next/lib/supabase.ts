@@ -345,12 +345,17 @@ export async function getProfile(userId: string, select: ProfileSelectType = 'fu
 
 export async function updateProfile(userId: string, updates: Partial<ProfileData>): Promise<ProfileResult> {
   if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
-  const result = await supabase
-    .from('profiles')
-    .update(updates)
-    .eq('id', userId)
-    .select()
-    .single();
+  const write = () => supabase!.from('profiles').update(updates).eq('id', userId).select().single();
+  let result = await write();
+  // Same lock abort as getProfile: the write never left, so sending it once more is safe.
+  if (isClientAbortMiss(result.data, result.error)) {
+    try {
+      await supabase.auth.getSession();
+    } catch {
+      // Lock still settling. The second write acquires it again.
+    }
+    result = await write();
+  }
   return { data: result.data as ProfileData | null, error: result.error ? { message: result.error.message } : null };
 }
 

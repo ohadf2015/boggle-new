@@ -42,7 +42,7 @@ vi.mock('@/utils/dailyChallenge/storage', () => ({
   hasPlayedWordWheelToday: vi.fn(() => true), // wheel (step 1) done → Word Hunt is the hero
 }));
 
-vi.mock('@/utils/guestManager', () => ({
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()),
   getGuestFingerprint: vi.fn(() => 'test-fingerprint'),
 }));
 

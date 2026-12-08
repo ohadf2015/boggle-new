@@ -32,7 +32,7 @@ vi.mock('@/hooks/useDailyChallengeStatus', () => ({
   useDailyChallengeStatus: () => mockUseDailyChallengeStatus(),
 }));
 
-vi.mock('@/utils/guestManager', () => ({
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()),
   getGuestFingerprint: vi.fn(() => 'test-fingerprint'),
 }));
 

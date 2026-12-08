@@ -611,7 +611,7 @@ function registerGameLifecycleHandlers(io: Server, socket: Socket): void {
       clearAutoStartState(gameCode);
       stopAllBots(gameCode);
 
-      const resetSuccess = resetGameForNewRound(gameCode);
+      const resetSuccess = resetGameForNewRound(gameCode, { abortLiveRound: true });
       const gameAfterReset = getGame(gameCode);
       const stateAfterReset = gameAfterReset?.gameState;
 

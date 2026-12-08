@@ -21932,6 +21932,7 @@ const he = {
     }
   },
   "socketErrors": {
+    "SOCIAL_RESTRICTED": "צ'אט וחברים כבויים בחשבון הזה",
     "AUTH_REQUIRED": "צריך להתחבר כדי לעשות את זה",
     "GAME_NOT_FOUND": "לא מצאנו משחק. בדקו את הקוד",
     "GAME_NOT_IN_PROGRESS": "המשחק לא פעיל כעת",

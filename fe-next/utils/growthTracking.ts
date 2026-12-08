@@ -161,6 +161,9 @@ export type GrowthEvent =
   | 'league_panel_shown'
   | 'league_rival_cta_clicked'
   | 'daily_challenge_completed'
+  // Daily hub: one view per mount once played status resolves; one select per stop tap.
+  | 'daily_hub_viewed'
+  | 'daily_mode_selected'
   | 'daily_puzzle_opened'
   | 'daily_puzzle_completed'
   | 'daily_word_hunt_complete'

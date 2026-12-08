@@ -42,6 +42,7 @@ import { openTodayChest } from './prize/dayPrizeStore';
 import { LeaderboardTeaser } from './landing/LeaderboardTeaser';
 import { DailyBoardSheet } from './landing/DailyBoardSheet';
 import { useUtcDay } from '@/hooks/useUtcDay';
+import { trackGrowthEvent } from '@/utils/growthTracking';
 import { WeeklyChestPlaceholder } from './WeeklyChestPlaceholder';
 import { WeeklyThemeCard } from './WeeklyThemeCard';
 
@@ -202,10 +203,29 @@ export function DailyChallengeLanding({
   const primaryModeId = pickPrimaryMode(playState);
 
   const playMode = (mode: DailyModeDef) => {
+    trackGrowthEvent('daily_mode_selected', {
+      mode: mode.id,
+      primary: mode.id === primaryModeId,
+      played: playedById[mode.id],
+      completed: completedCount,
+    });
     if (mode.id === 'word-wheel') onSelectWordWheel();
     else if (mode.id === 'word-hunt') onSelectWordHunt();
     else router.push(dailyModeHref(mode, currentLanguage));
   };
+
+  const viewTracked = useRef(false);
+  useEffect(() => {
+    if (!statusReady || viewTracked.current) return;
+    viewTracked.current = true;
+    trackGrowthEvent('daily_hub_viewed', {
+      completed: completedCount,
+      newcomer: isNewcomer,
+      day_cleared: DAILY_MODES.every((mode) => playedById[mode.id]),
+      streak: dailyPlayedStatus.streak.current,
+      from: new URLSearchParams(window.location.search).get('from'),
+    });
+  });
 
   // Whole day done → closure card in the hero slot. A LOST Word Hunt is not
   // "done": it stays the hero so the retry is one tap away.

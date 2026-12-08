@@ -23,6 +23,7 @@ import type { StoredWordWheelResult } from '@/utils/dailyChallenge/types';
 import { prewarmDictionary } from '@/hooks/useDictionaryCache';
 import { useDailyDate } from '@/hooks/useUtcDay';
 import { wordWheelSkipsReady } from './readySkip';
+import { trackDailyPuzzle } from '@/utils/growthTracking';
 import type { Language } from '@/types';
 
 export type WordWheelPhase = 'loading' | 'ready' | 'playing' | 'completed' | 'already-played';
@@ -92,9 +93,10 @@ export function useWordWheelLoad({
 
   const enterPlaying = useCallback(() => {
     enteredKeyRef.current = loadKey;
+    if (!isPractice) trackDailyPuzzle('opened', 'word_wheel', { catchup: Boolean(catchupDate) });
     setGameActive(true);
     setPhase('playing');
-  }, [loadKey, setGameActive]);
+  }, [loadKey, setGameActive, isPractice, catchupDate]);
 
   useEffect(() => {
     if (authLoading) return;

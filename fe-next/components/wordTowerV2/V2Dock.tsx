@@ -115,7 +115,7 @@ export const V2Dock = memo(function V2Dock(p: Props) {
       {...backspaceHold}
       disabled={p.swinging ? !p.canPutBack : p.selected.length === 0 || !p.composing}
       aria-label={t(p.swinging ? 'wordTowerV2.changeWord' : 'wordTower.hud.backspace')}
-      className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-neo border-neo-thick border-black text-neo-navy shadow-hard transition-colors lg:h-14 lg:w-14 active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-pressed disabled:opacity-40 disabled:shadow-none ${
+      className={`ph-no-rageclick relative flex h-12 w-12 shrink-0 items-center justify-center rounded-neo border-neo-thick border-black text-neo-navy shadow-hard transition-colors lg:h-14 lg:w-14 active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-pressed disabled:opacity-40 disabled:shadow-none ${
         p.swinging ? 'bg-neo-pink' : 'bg-neo-cream'
       }`}
     >

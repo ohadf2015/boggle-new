@@ -29,7 +29,7 @@ vi.mock('@/utils/dailyChallenge/guestPlayer', () => ({
   getGuestFingerprint: vi.fn(() => Promise.resolve('daily-fp')),
 }));
 
-vi.mock('@/utils/guestManager', () => ({
+vi.mock('@/utils/guestManager', async (orig) => ({ ...(await orig<object>()),
   getGuestFingerprint: vi.fn(() => 'session-fp'),
 }));
 

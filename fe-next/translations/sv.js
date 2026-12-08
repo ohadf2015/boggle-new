@@ -21999,6 +21999,7 @@ const sv = {
     }
   },
   "socketErrors": {
+    "SOCIAL_RESTRICTED": "Chatt och vänner är avstängda för det här kontot",
     "AUTH_REQUIRED": "Inloggning krävs för denna åtgärd",
     "GAME_NOT_FOUND": "Spelet hittades inte. Kontrollera koden.",
     "GAME_NOT_IN_PROGRESS": "Spelet pågår inte just nu",

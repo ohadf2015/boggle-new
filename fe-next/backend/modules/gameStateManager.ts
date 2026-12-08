@@ -300,7 +300,7 @@ function getValidGameEvents(gameCode: string): string[] {
   return game ? getValidEvents(game.gameState) : [];
 }
 
-function resetGameForNewRound(gameCode: string): boolean {
+function resetGameForNewRound(gameCode: string, opts: { abortLiveRound?: boolean; caller?: string } = {}): boolean {
   const game = games[gameCode];
   if (!game) return false;
 
@@ -323,7 +323,9 @@ function resetGameForNewRound(gameCode: string): boolean {
     // back to 'waiting' so the room isn't wedged — but this bypasses the
     // state machine, so surface it loudly: reaching here means an upstream
     // path ended a round without going through 'finished'/'validating'.
-    logger.warn('GAME_STATE', `Reset from unexpected state '${currentState}' for ${gameCode} — forcing 'waiting' (state-machine bypassed)`);
+    const note = `Reset from unexpected state '${currentState}' for ${gameCode} via ${opts.caller ?? 'unknown'} — forcing 'waiting' (state-machine bypassed)`;
+    if (opts.abortLiveRound) logger.info('GAME_STATE', `Live round aborted for ${gameCode} from '${currentState}'`);
+    else logger.warn('GAME_STATE', note);
     game.gameState = 'waiting';
     transitionSuccess = true;
   }
