@@ -40,7 +40,7 @@ const content: Record<Locale, ToolContent> = {
   en: {
     title: 'Word Solver & Anagram Finder',
     metaTitle: 'Anagram Solver: Unscramble Letters Into Words',
-    subtitle: 'Unscramble letters and find every possible word',
+    subtitle: 'What words can you make with these letters? Type them in any order and the solver lists every one, longest first.',
     description:
       'Free online anagram solver and word unscrambler. Enter your letters and instantly find all possible words. Perfect for Scrabble, Boggle, Words With Friends, and LexiClash.',
     metaDescription:
@@ -60,7 +60,7 @@ const content: Record<Locale, ToolContent> = {
     ctaButton: 'Play LexiClash Free',
     ctaDescription: 'Challenge friends in real-time word battles. Train your brain to spot words instantly!',
     fullDictionaryNote: 'Showing results from the full LexiClash dictionary. Play LexiClash to test your word-finding skills!',
-    howToTitle: 'How to Use the Word Solver',
+    howToTitle: 'How to Find Words Using Your Letters',
     howToSteps: [
       'Type or paste your available letters into the input field above.',
       'Click "Find Words" or press Enter to search.',
@@ -92,12 +92,12 @@ const content: Record<Locale, ToolContent> = {
           'Type the letters into the box above — the order does not matter — and hit Find Words. The solver checks every combination against the full LexiClash dictionary and returns each valid word, longest first. For a two-word anagram, solve the long word first, then run the leftover letters again.',
       },
       {
-        question: 'How do I rearrange letters into words?',
+        question: 'How do I rearrange letters to form words?',
         answer:
           'Type the letters in any order and press Find Words. The solver tries every arrangement and lists each real word it makes, longest first, so "listen" turns into silent, enlist and tinsel along with 116 other words. It works as an anagram decoder too: paste the scrambled word and the answer is at the top of the list.',
       },
       {
-        question: 'Can I use this for Scrabble or Words With Friends?',
+        question: 'Can I use it as an anagram cheat for Scrabble or Words With Friends?',
         answer:
           'Yes! This word finder works for any word game including Scrabble, Words With Friends, Boggle, and LexiClash. Enter your rack letters and discover every possible word you can play.',
       },
