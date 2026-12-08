@@ -12,13 +12,28 @@
  * week, with the excess sitting on classroom days.
  *
  * An anonymous session is NOT a signup. The whole anonymous cohort is skipped
- * here; if an anonymous → permanent upgrade flow is ever added (none exists
- * today — no linkIdentity / email-claim call site in the repo), the upgrade is
- * where its signup must be counted, once.
+ * here. The upgrade (Google linkIdentity on the same user, see
+ * exchangeGoogleOneTapCredential) is where that signup is counted, once —
+ * including when the student was already "authenticated" as anonymous, so
+ * wasGuest is false.
  */
 export function isCountableSignupUser(
   user: { is_anonymous?: boolean | null } | null | undefined,
 ): boolean {
   if (!user) return false;
   return user.is_anonymous !== true;
+}
+
+/**
+ * A countable signup is a guest who just got a real account, or an anonymous
+ * classroom session that was just replaced by one. The anonymous session
+ * itself never counts.
+ */
+export function shouldCountSignupTransition(input: {
+  wasGuest: boolean;
+  fromAnonymous: boolean;
+  user: { is_anonymous?: boolean | null } | null | undefined;
+}): boolean {
+  if (!isCountableSignupUser(input.user)) return false;
+  return input.wasGuest || input.fromAnonymous;
 }

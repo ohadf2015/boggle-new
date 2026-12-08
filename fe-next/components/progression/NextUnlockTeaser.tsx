@@ -59,14 +59,18 @@ export function NextUnlockTeaser({ mode, xp, holdGuestSave = false, quietSignIn 
   const { user, profile, loading } = useAuth();
   const { t, language } = useLanguage();
   const levelUp = useSyncExternalStore(subscribeLevelUp, getPendingLevelUp, none);
-  const signedIn = !loading && !!user;
+  // A classroom join is an anonymous auth user. That is not a signed-in player
+  // on arcade results — the save card is how they keep the score. Classroom
+  // results own their own card (ClassroomGuestSave); this fold stays empty.
+  const anonymous = !loading && !!user && (user as { is_anonymous?: boolean }).is_anonymous === true;
+  const signedIn = !loading && !!user && !anonymous;
   const trustedTotal = useTrustedTotal(xp, signedIn);
 
   if (mode === 'edu') return null;
 
   const gained = Math.max(0, xp?.gained ?? 0);
   let body: ReactNode = null;
-  if (!loading && !user) {
+  if (!loading && (!user || anonymous)) {
     body = holdGuestSave ? null : <GuestSaveCard gained={gained} secondary={quietSignIn} />;
   } else if (!loading && profile) {
     const total = trustedTotal ?? profile.total_xp ?? 0;

@@ -23991,7 +23991,9 @@ const sv = {
       "classGoal": "Klassens fångst: {found}/{total} ord",
       "waitNext": "Läraren väljer vad som händer sen. Värm upp medan du väntar.",
       "moreFromRound": "Mer från den här rundan",
-      "backToResults": "Tillbaka till resultaten"
+      "backToResults": "Tillbaka till resultaten",
+      "saveTitle": "Spara din plats till nästa lektion",
+      "saveBody": "Logga in med Google. Poängen är din."
     }
   }
   // @eduLiveRoom:end

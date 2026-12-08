@@ -23020,7 +23020,9 @@ const en = {
       "classGoal": "Class haul: {found}/{total} words",
       "waitNext": "Your teacher picks what's next. Warm up while you wait.",
       "moreFromRound": "More from this round",
-      "backToResults": "Back to results"
+      "backToResults": "Back to results",
+      "saveTitle": "Keep your place for next class",
+      "saveBody": "Sign in with Google. This score stays yours."
     }
   }
   // @eduLiveRoom:end

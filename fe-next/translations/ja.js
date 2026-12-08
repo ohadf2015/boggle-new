@@ -23991,7 +23991,9 @@ const ja = {
       "classGoal": "クラスの合計：{found}/{total}語",
       "waitNext": "次は先生が決めるよ。待つ間にウォームアップ！",
       "moreFromRound": "このラウンドの詳細",
-      "backToResults": "結果に戻る"
+      "backToResults": "結果に戻る",
+      "saveTitle": "次の授業のために順位を保存",
+      "saveBody": "Googleでログイン。この得点はあなたのものです。"
     }
   }
   // @eduLiveRoom:end

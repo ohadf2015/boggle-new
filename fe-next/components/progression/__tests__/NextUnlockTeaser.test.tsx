@@ -74,6 +74,19 @@ describe('NextUnlockTeaser', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('does not bury a second Google save inside the classroom fold', () => {
+    auth.value = { loading: false, user: { id: 'guest', is_anonymous: true }, profile: { total_xp: 12 } };
+    const { container } = render(<NextUnlockTeaser mode="edu" xp={{ gained: 12, total: 12 }} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('treats an anonymous arcade session as a guest, not a signed-in player', () => {
+    auth.value = { loading: false, user: { id: 'guest', is_anonymous: true }, profile: { total_xp: 40 } };
+    render(<NextUnlockTeaser xp={{ gained: 20, total: 40 }} />);
+    expect(screen.getByTestId('next-unlock-guest')).toBeInTheDocument();
+    expect(screen.queryByTestId('next-unlock-teaser')).not.toBeInTheDocument();
+  });
+
   describe('XP moment', () => {
     const signedIn = (total: number, extra: Record<string, unknown> = {}) => ({
       loading: false, user: { id: 'u1' }, profile: { total_xp: total }, refreshProfile: vi.fn().mockResolvedValue(undefined), ...extra,
