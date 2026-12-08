@@ -12355,6 +12355,11 @@ const ru = {
     "shelf": "Найдено секретов: {found} из {total}"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "Счастливый раунд! ×{multiplier}",
+      "jackpot": "Джекпот! ×{multiplier}",
+      "bonus": "+{coins} бонусных монет"
+    },
     "solo": {
       "durationLabel": "Длительность",
       "durationUnit": "секунд",

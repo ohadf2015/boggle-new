@@ -14076,6 +14076,11 @@ const es = {
     "help": "Mostrar tutorial"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "¡Ronda de suerte! ×{multiplier}",
+      "jackpot": "¡Premio gordo! ×{multiplier}",
+      "bonus": "+{coins} monedas extra"
+    },
     "solo": {
       "durationLabel": "Duración",
       "durationUnit": "segundos",

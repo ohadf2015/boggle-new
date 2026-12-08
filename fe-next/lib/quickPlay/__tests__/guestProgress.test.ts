@@ -13,6 +13,11 @@ describe('quick play guest progression', () => {
     localStorage.clear();
   });
 
+  it('banks a lucky round\'s bonus coins in the pending ledger', () => {
+    const after = recordGuestRound({ mode: 'classic', scorePct: 40, bonusCoins: 65 });
+    expect(after.coinsPending).toBe(quickCoinsFor(40) + 65);
+  });
+
   it('accumulates rank points and pending rewards across rounds', () => {
     recordGuestRound({ mode: 'wheel-rush', scorePct: 18 });
     const after = recordGuestRound({ mode: 'classic', scorePct: 40 });

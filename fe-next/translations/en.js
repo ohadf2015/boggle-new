@@ -12478,6 +12478,11 @@ const en = {
     "help": "Show tutorial"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "Lucky round! ×{multiplier}",
+      "jackpot": "Jackpot! ×{multiplier}",
+      "bonus": "+{coins} bonus coins"
+    },
 "solo": {
       "durationLabel": "Duration",
       "durationUnit": "seconds",

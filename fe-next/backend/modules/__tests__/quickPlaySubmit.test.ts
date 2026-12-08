@@ -76,6 +76,37 @@ describe('processQuickSubmit', () => {
     expect(vi.mocked(awardCoinsServer)).toHaveBeenCalledTimes(1);
   });
 
+  it('a plain round reports no luck and pays the base coins', async () => {
+    const { db } = makeDb();
+    const out = await processQuickSubmit(db, { ...baseInput, seed: 's0', score: 750 });
+    expect(out.luck).toBeNull();
+    expect(out.coins).toBe(quickPlayCoinsFor(75));
+  });
+
+  it('a lucky round pays double in the same single award', async () => {
+    const { db } = makeDb();
+    const out = await processQuickSubmit(db, { ...baseInput, seed: 's13', score: 750 });
+    const base = quickPlayCoinsFor(75);
+    expect(out.luck).toEqual({ tier: 'lucky', multiplier: 2, bonusCoins: base });
+    expect(out.coins).toBe(base * 2);
+    expect(vi.mocked(awardCoinsServer)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(awardCoinsServer).mock.calls[0][1]).toBe(base * 2);
+  });
+
+  it('a round that scored nothing never rolls, even on a lucky seed', async () => {
+    const { db } = makeDb();
+    const out = await processQuickSubmit(db, { ...baseInput, seed: 's13', score: 0 });
+    expect(out.luck).toBeNull();
+    expect(out.coins).toBe(quickPlayCoinsFor(0));
+  });
+
+  it('a jackpot round pays triple', async () => {
+    const { db } = makeDb();
+    const out = await processQuickSubmit(db, { ...baseInput, seed: 's6', score: 750 });
+    expect(out.luck?.tier).toBe('jackpot');
+    expect(out.coins).toBe(quickPlayCoinsFor(75) * 3);
+  });
+
   it('grants XP via increment_player_xp RPC', async () => {
     const { db, rpc } = makeDb();
     await processQuickSubmit(db, baseInput);

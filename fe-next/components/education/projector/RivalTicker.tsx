@@ -112,7 +112,7 @@ export default function RivalTicker({ socket, className }: RivalTickerProps) {
             key={lead.id}
             data-testid="rival-ticker-item"
             data-kind="lead"
-            className={cn(ITEM, 'max-w-full shrink-0 px-[1cqi]', lead.fading ? 'opacity-0' : 'motion-safe:animate-pop-in')}
+            className={cn(ITEM, 'max-w-full shrink-0 px-[1cqi]', lead.fading ? 'opacity-0' : 'motion-safe:animate-[neo-pop-in_0.35s_ease-out]')}
           >
             <span data-testid="rival-ticker-bolt" className="grid size-[1.5em] shrink-0 place-items-center rounded-neo border-2 border-neo-black bg-neo-pink text-neo-black" aria-hidden="true">
               <Zap className="size-[0.9em]" />
@@ -131,7 +131,7 @@ export default function RivalTicker({ socket, className }: RivalTickerProps) {
                   data-testid="rival-ticker-item"
                   data-kind="chip"
                   aria-label={t('education.rivals.ticker.flip', { name: item.name })}
-                  className={cn(ITEM, 'h-[1.9em] shrink-0 px-[0.7cqi] text-edu-ink', item.fading ? 'opacity-0' : 'motion-safe:animate-pop-in')}
+                  className={cn(ITEM, 'h-[1.9em] shrink-0 px-[0.7cqi] text-edu-ink', item.fading ? 'opacity-0' : 'motion-safe:animate-[neo-pop-in_0.35s_ease-out]')}
                 >
                   <TickerAvatar item={item} />
                   <bdi aria-hidden="true">{item.name}</bdi>

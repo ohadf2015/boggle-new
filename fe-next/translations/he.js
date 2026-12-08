@@ -14014,6 +14014,11 @@ const he = {
     "help": "הצג מדריך"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "סיבוב מזל! ×{multiplier}",
+      "jackpot": "ג'קפוט! ×{multiplier}",
+      "bonus": "+{coins} מטבעות בונוס"
+    },
     "solo": {
       "durationLabel": "משך",
       "durationUnit": "שניות",

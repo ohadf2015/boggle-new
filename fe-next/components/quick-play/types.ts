@@ -2,6 +2,7 @@
  * Quick Play shared client types. Server-side counterparts live in
  * backend/modules/quickPlayRound.ts / quickPlaySubmit.ts — keep in sync.
  */
+import type { RoundLuck } from '@/shared/utils/roundLuck';
 import type { QuickGhostRival } from '@/lib/quickPlay/ghostRivals';
 import type { GoldenCell } from '@/shared/utils/goldenTile';
 import type { WeeklyThemeId } from '@/shared/utils/weeklyTheme';
@@ -99,4 +100,6 @@ export interface QuickSubmitOutcome {
   history: number[];
   /** All-time Quick Rank points (sum of score_pct) */
   totalPoints: number;
+  /** Lucky or jackpot round; its bonus is already inside `coins`. */
+  luck?: RoundLuck | null;
 }

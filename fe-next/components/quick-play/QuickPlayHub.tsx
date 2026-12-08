@@ -18,6 +18,7 @@ import { QuickModeAdapter } from './adapters/QuickModeAdapter';
 import { preloadQuickMode } from './adapters/preloadQuickMode';
 import type { QuickRival } from './QuickPlayResults';
 import type { CollectedWord } from './QuickWordsCollected';
+import { rollRoundLuck } from '@/shared/utils/roundLuck';
 import { recordGuestRound, quickCoinsFor, quickXpFor, recentAveragePct, quickRoundsPlayed, bestScoreFor } from '@/lib/quickPlay/guestProgress';
 import { COACH_SEED_PREFIX } from '@/shared/utils/coachBoard';
 import { weeklySeed } from '@/shared/utils/weeklyTheme';
@@ -404,7 +405,9 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
         // player's whole progression lives here (submit is auth-gated, so it
         // used to hand guests a row of zeros).
         setPrevBest(bestScoreFor(r.mode));
-        const local = recordGuestRound({ mode: r.mode, scorePct: r.scorePct, score: r.score });
+        // Guests never reach the server roll; their pending coins are display-only, so a local roll is safe.
+        const guestLuck = user?.id || r.scorePct <= 0 ? null : rollRoundLuck(`guest|${r.seed}`, quickCoinsFor(r.scorePct));
+        const local = recordGuestRound({ mode: r.mode, scorePct: r.scorePct, score: r.score, bonusCoins: guestLuck?.bonusCoins });
         setDayStreak(local.dayStreak);
         // The signup modal's teaser reads the SHARED guest ledger, not this
         // one — quick rounds bumped its game count but never its score, so it
@@ -433,11 +436,12 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
         }
         let out: QuickSubmitOutcome = {
           scorePct: r.scorePct,
-          coins: quickCoinsFor(r.scorePct),
+          coins: quickCoinsFor(r.scorePct) + (guestLuck?.bonusCoins ?? 0),
           xp: quickXpFor(r.scorePct),
           percentileToday: 0,
           history: local.history,
           totalPoints: local.points,
+          luck: guestLuck,
         };
         try {
           const res = await fetch('/api/quick-play/submit', {
@@ -467,6 +471,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
           coins: out.coins,
           xp: out.xp,
           percentile: out.percentileToday,
+          luck: out.luck?.tier ?? null,
           roundIndex,
         });
         trackGrowthEvent('round_completed', {

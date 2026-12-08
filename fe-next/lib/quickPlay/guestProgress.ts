@@ -80,7 +80,7 @@ function daysBetween(a: string, b: string): number {
  * Idempotency is the caller's job (the hub already guards double-submit).
  */
 export function recordGuestRound(
-  input: { mode: string; scorePct: number; score?: number },
+  input: { mode: string; scorePct: number; score?: number; bonusCoins?: number },
   now: Date = new Date()
 ): QuickGuestProgress {
   const prev = getGuestProgress();
@@ -92,7 +92,7 @@ export function recordGuestRound(
   const next: QuickGuestProgress = {
     points: prev.points + scorePct,
     history: [scorePct, ...prev.history].slice(0, HISTORY_LIMIT),
-    coinsPending: prev.coinsPending + quickCoinsFor(scorePct),
+    coinsPending: prev.coinsPending + quickCoinsFor(scorePct) + Math.max(0, input.bonusCoins ?? 0),
     xpPending: prev.xpPending + quickXpFor(scorePct),
     bestByMode: { ...prev.bestByMode, [input.mode]: Math.max(prev.bestByMode[input.mode] ?? 0, scorePct) },
     bestScoreByMode: {
