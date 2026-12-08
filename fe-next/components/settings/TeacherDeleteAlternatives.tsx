@@ -120,7 +120,7 @@ export default function TeacherDeleteAlternatives({
 
         {showProNote ? (
           <div className={cn(cardClass(isDarkMode, ''), 'cursor-default')} data-testid="teacher-delete-pro-note">
-            <CreditCard className="w-5 h-5 text-neo-yellow-hover shrink-0" />
+            <CreditCard className="w-5 h-5 text-amber-500 shrink-0" />
             <span>
               <span className={cn('block text-xs', textMuted)}>
                 {t('settings.teacherDeleteProActiveNote')}

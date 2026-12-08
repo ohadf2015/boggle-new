@@ -240,7 +240,7 @@ export function useWordCraftJuice(): UseWordCraftJuice {
     const rect = (target as HTMLElement).getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const colors = ['#BFFF00', '#00FFFF', '#FF1493', '#7AA2FF'];
+    const colors = ['#BFFF00', '#00FFFF', '#FF1493', '#FFE135'];
     const sparkTl = gsap.timeline();
     for (let i = 0; i < 6; i++) {
       const dot = document.createElement('div');

@@ -59,8 +59,8 @@ const TRAINING_SKILLS: TrainingSkill[] = [
     icon: Trophy,
     labelKey: 'training.progress.fiveWords',
     fallbackLabel: 'Find 5 Words',
-    color: 'text-neo-yellow-hover',
-    bgColor: 'bg-neo-yellow/25 dark:bg-neo-yellow-dark/30',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-100 dark:bg-amber-900/30',
   },
 ];
 

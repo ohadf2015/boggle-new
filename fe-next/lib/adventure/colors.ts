@@ -75,12 +75,12 @@ const WORLD_COLOR_DEFINITIONS: Record<string, WorldColorPalette> = {
     glowRgba: 'rgba(255,20,147,0.5)',
   },
   'neo-yellow': {
-    bg: 'bg-neo-yellow/20',
-    border: 'border-neo-yellow',
-    text: 'text-neo-yellow',
+    bg: 'bg-yellow-400/20',
+    border: 'border-yellow-400',
+    text: 'text-yellow-400',
     glow: 'shadow-[0_0_20px_rgba(250,204,21,0.3)]',
-    hoverBorder: 'hover:border-neo-yellow',
-    starFill: 'text-neo-yellow fill-neo-yellow',
+    hoverBorder: 'hover:border-yellow-400',
+    starFill: 'text-yellow-400 fill-yellow-400',
     glowRgba: 'rgba(255,215,0,0.6)',
   },
   'neo-red': {

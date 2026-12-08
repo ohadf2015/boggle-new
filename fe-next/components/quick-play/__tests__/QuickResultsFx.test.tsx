@@ -4,15 +4,15 @@ import { QuickResultsRays, ConfettiPuff, SparkleLoop } from '../QuickResultsFx';
 
 describe('QuickResultsRays', () => {
   it('renders a decorative ray layer in the given color', () => {
-    render(<QuickResultsRays color="#7aa2ff" spinning />);
+    render(<QuickResultsRays color="#ffe135" spinning />);
     const rays = screen.getByTestId('quick-results-rays');
     expect(rays).toHaveAttribute('aria-hidden', 'true');
-    expect(rays.innerHTML).toContain('#7aa2ff');
+    expect(rays.innerHTML).toContain('#ffe135');
     expect(rays).toHaveAttribute('data-spinning', 'true');
   });
 
   it('never looks the same twice: uneven rays on two layers turning at different speeds', () => {
-    render(<QuickResultsRays color="#7aa2ff" spinning />);
+    render(<QuickResultsRays color="#ffe135" spinning />);
     const layers = screen.getByTestId('quick-results-rays').querySelectorAll<HTMLElement>('[data-ray-layer]');
     expect(layers).toHaveLength(2);
     for (const layer of layers) expect(layer.style.background).not.toMatch(/repeating-conic/);
@@ -23,14 +23,14 @@ describe('QuickResultsRays', () => {
   });
 
   it('compact rays stay phone-sized below lg (GPU texture cost), full size on desktop', () => {
-    render(<QuickResultsRays color="#7aa2ff" spinning compact />);
+    render(<QuickResultsRays color="#ffe135" spinning compact />);
     const cls = screen.getByTestId('quick-results-rays').className;
     expect(cls).toContain('h-[640px]');
     expect(cls).toContain('lg:h-[1200px]');
   });
 
   it('stays as a still backdrop when motion is off', () => {
-    render(<QuickResultsRays color="#7aa2ff" spinning={false} />);
+    render(<QuickResultsRays color="#ffe135" spinning={false} />);
     expect(screen.getByTestId('quick-results-rays')).toHaveAttribute('data-spinning', 'false');
   });
 });

@@ -40,7 +40,7 @@ const COLOR_MAP: Record<string, string> = {
   'neo-lime': '#BFFF00',
   'neo-cyan': '#00FFFF',
   'neo-pink': '#FF1493',
-  'neo-yellow': '#7AA2FF',
+  'neo-yellow': '#FFE135',
   'neo-orange': '#FF6B35',
 };
 

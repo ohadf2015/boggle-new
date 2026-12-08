@@ -57,16 +57,16 @@ const RARITY_COLORS = {
   },
   // Level 5-6: Legendary - Neon Yellow/Gold (electric gold)
   legendary: {
-    gradient: 'bg-linear-to-r from-neo-yellow via-neo-yellow to-neo-yellow',
-    sparkles: ['#7AA2FF', '#FFFF00', '#FFD700', '#FFC300'], // neon yellow/gold variants
-    glow: 'linear-gradient(90deg, #7AA2FF, #FFFF00, #FFD700)',
-    shadow: 'rgba(122, 162, 255, 0.9)', // neon yellow glow
-    burst: '#7AA2FF',
+    gradient: 'bg-linear-to-r from-neo-yellow via-yellow-300 to-amber-400',
+    sparkles: ['#FFE135', '#FFFF00', '#FFD700', '#FFC300'], // neon yellow/gold variants
+    glow: 'linear-gradient(90deg, #FFE135, #FFFF00, #FFD700)',
+    shadow: 'rgba(255, 225, 53, 0.9)', // neon yellow glow
+    burst: '#FFE135',
   },
   // Level 7+: Mythic - Rainbow (special handling, unchanged)
   mythic: {
     gradient: '', // handled separately with animation
-    sparkles: ['#FF3366', '#7AA2FF', '#00FFFF', '#FF1493', '#BFFF00'],
+    sparkles: ['#FF3366', '#FFE135', '#00FFFF', '#FF1493', '#BFFF00'],
     glow: 'linear-gradient(90deg, #dc2626, #ea580c, #ca8a04, #16a34a, #0891b2)',
     shadow: 'rgba(255, 255, 255, 0.6)',
     burst: '#fff',
@@ -414,9 +414,9 @@ const ComboDisplay = memo<ComboDisplayProps>(({
                 'absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap',
                 'text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5 rounded',
                 rarity === 'mythic'
-                  ? 'bg-linear-to-r from-pink-500 via-cyan-500 to-neo-yellow-hover text-white'
+                  ? 'bg-linear-to-r from-pink-500 via-cyan-500 to-yellow-500 text-white'
                   : rarity === 'legendary'
-                  ? 'bg-linear-to-r from-neo-yellow-hover to-orange-500 text-white'
+                  ? 'bg-linear-to-r from-amber-500 to-orange-500 text-white'
                   : 'bg-neo-black text-white'
               )}
               style={{

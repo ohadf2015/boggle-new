@@ -245,7 +245,7 @@ describe('Color Validation', () => {
 describe('Design Token Suggestions', () => {
   describe('suggestDesignToken', () => {
     test('should suggest tokens for Neo-Brutalist palette', () => {
-      expect(suggestDesignToken('#7AA2FF')).toBe('neo-yellow');
+      expect(suggestDesignToken('#FFE135')).toBe('neo-yellow');
       expect(suggestDesignToken('#FF1493')).toBe('neo-pink');
       expect(suggestDesignToken('#00FFFF')).toBe('neo-cyan');
       expect(suggestDesignToken('#FF3366')).toBe('neo-red');
@@ -260,8 +260,8 @@ describe('Design Token Suggestions', () => {
     });
 
     test('should be case insensitive', () => {
-      expect(suggestDesignToken('#7aa2ff')).toBe('neo-yellow');
-      expect(suggestDesignToken('#7AA2FF')).toBe('neo-yellow');
+      expect(suggestDesignToken('#ffe135')).toBe('neo-yellow');
+      expect(suggestDesignToken('#FFE135')).toBe('neo-yellow');
     });
 
     test('should handle RGB format', () => {
@@ -303,7 +303,7 @@ describe('Integration Tests', () => {
   });
 
   test('Hardcoded color should trigger token suggestion', () => {
-    const hardcodedColor = '#7AA2FF';
+    const hardcodedColor = '#FFE135';
     expect(isHardcodedColor(hardcodedColor)).toBe(true);
     expect(suggestDesignToken(hardcodedColor)).toBe('neo-yellow');
   });

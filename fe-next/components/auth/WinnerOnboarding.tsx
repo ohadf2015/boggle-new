@@ -58,7 +58,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
           particleCount: 150,
           spread: 90,
           origin: { y: 0.3 },
-          colors: ['#7AA2FF', '#00D9FF', '#10B981', '#FF6B6B', '#FF69B4']
+          colors: ['#FFE135', '#00D9FF', '#10B981', '#FF6B6B', '#FF69B4']
         });
       }, 300);
       return () => clearTimeout(timer);
@@ -134,13 +134,13 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
           className={cn(
             'w-full max-w-2xl rounded-2xl p-8 shadow-2xl overflow-hidden relative border-4',
             isDarkMode
-              ? 'bg-neo-navy border-neo-yellow-hover/50'
-              : 'bg-white border-neo-yellow'
+              ? 'bg-neo-navy border-amber-500/50'
+              : 'bg-white border-amber-400'
           )}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Decorative background glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-neo-yellow-hover/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Trophy animation */}
           <Reveal
@@ -155,8 +155,8 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
               className="relative"
             >
-              <Trophy className="w-20 h-20 text-neo-yellow" />
-              <Sparkles className="absolute -top-2 -right-2 w-8 h-8 text-neo-yellow" />
+              <Trophy className="w-20 h-20 text-amber-400" />
+              <Sparkles className="absolute -top-2 -right-2 w-8 h-8 text-yellow-300" />
             </m.div>
           </Reveal>
 
@@ -197,7 +197,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
                 >
                   <div className={cn(
                     'w-32 h-32 rounded-2xl overflow-hidden border-4 shadow-hard',
-                    isDarkMode ? 'border-neo-yellow' : 'border-neo-yellow-hover'
+                    isDarkMode ? 'border-amber-400' : 'border-amber-500'
                   )}>
                     <Image
                       src={getAvatarPath(selectedAvatar)}
@@ -211,8 +211,8 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
                   <div className={cn(
                     'absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full border-2 text-xs font-bold whitespace-nowrap',
                     isDarkMode
-                      ? 'bg-neo-navy-light border-neo-yellow text-neo-yellow'
-                      : 'bg-white border-neo-yellow-hover text-neo-yellow-hover'
+                      ? 'bg-neo-navy-light border-amber-400 text-amber-300'
+                      : 'bg-white border-amber-500 text-amber-700'
                   )}>
                     {selectedAvatar.name}
                   </div>
@@ -238,7 +238,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
                     className={cn(
                       'relative w-full aspect-square rounded-xl overflow-hidden border-3 transition',
                       selectedAvatar.id === avatar.id
-                        ? 'border-neo-yellow ring-4 ring-neo-yellow/50'
+                        ? 'border-amber-400 ring-4 ring-amber-400/50'
                         : 'border-neo-black hover:border-gray-500'
                     )}
                   >
@@ -250,8 +250,8 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
                       className="object-cover"
                     />
                     {selectedAvatar.id === avatar.id && (
-                      <div className="absolute inset-0 bg-neo-yellow/20 flex items-center justify-center">
-                        <Check className="w-6 h-6 text-neo-yellow-hover drop-shadow-sm" />
+                      <div className="absolute inset-0 bg-amber-400/20 flex items-center justify-center">
+                        <Check className="w-6 h-6 text-amber-600 drop-shadow-sm" />
                       </div>
                     )}
                   </m.button>
@@ -279,8 +279,8 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
                 className={cn(
                   'w-full px-4 py-3 text-lg font-bold border-3 border-neo-black rounded-xl transition',
                   isDarkMode
-                    ? 'bg-neo-navy-elevated text-white placeholder-gray-500 focus:ring-4 focus:ring-neo-yellow/50'
-                    : 'bg-white text-neo-black placeholder-gray-400 focus:ring-4 focus:ring-neo-yellow/50',
+                    ? 'bg-neo-navy-elevated text-white placeholder-gray-500 focus:ring-4 focus:ring-amber-400/50'
+                    : 'bg-white text-neo-black placeholder-gray-400 focus:ring-4 focus:ring-amber-400/50',
                   error ? 'border-red-500' : ''
                 )}
                 aria-invalid={error ? 'true' : undefined}
@@ -307,7 +307,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
                 'w-full h-14 text-xl font-black rounded-xl border-4 shadow-hard transition',
                 'hover:shadow-hard-lg hover:-translate-y-1',
                 'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0',
-                'bg-neo-lime border-neo-yellow-hover text-neo-black'
+                'bg-neo-lime border-amber-600 text-neo-black'
               )}
               asChild={false}
             >

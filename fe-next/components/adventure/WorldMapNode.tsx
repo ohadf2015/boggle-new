@@ -274,7 +274,7 @@ export const WorldNode = memo(function WorldNode({
                 animate={prefersReducedMotion ? {} : { y: [0, -4, 0] }}
                 transition={prefersReducedMotion ? { duration: 0 } : { duration: 2, repeat: Infinity }}
               >
-                <Crown className="w-9 h-9 sm:w-10 sm:h-10 text-neo-yellow fill-neo-yellow drop-shadow-[0_0_10px_rgba(122,162,255,0.8)]" />
+                <Crown className="w-9 h-9 sm:w-10 sm:h-10 text-neo-yellow fill-neo-yellow drop-shadow-[0_0_10px_rgba(255,225,53,0.8)]" />
               </AdaptiveMotion.div>
             )}
 

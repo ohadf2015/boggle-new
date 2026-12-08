@@ -13,7 +13,7 @@ export interface TilePaint {
  */
 export const SLIDE_THEMES = {
   rainbow: { spread: true, tiles: [
-    { bg: '#FF4D4D', fg: '#000000' }, { bg: '#FF9F1C', fg: '#000000' }, { bg: '#7AA2FF', fg: '#000000' },
+    { bg: '#FF4D4D', fg: '#000000' }, { bg: '#FF9F1C', fg: '#000000' }, { bg: '#FFE135', fg: '#000000' },
     { bg: '#3DDC84', fg: '#000000' }, { bg: '#4D9DFF', fg: '#000000' }, { bg: '#5B3FE0', fg: '#FFFFFF' },
     { bg: '#C15CFF', fg: '#000000' },
   ] },
@@ -25,7 +25,7 @@ export const SLIDE_THEMES = {
     { bg: '#90E0EF', fg: '#000000' },
   ] },
   night: { spread: false, tiles: [
-    { bg: '#1B1F3B', fg: '#7AA2FF' }, { bg: '#2E3270', fg: '#FFFFFF' },
+    { bg: '#1B1F3B', fg: '#FFE135' }, { bg: '#2E3270', fg: '#FFFFFF' },
   ] },
   sun: { spread: false, tiles: [
     { bg: '#FFD60A', fg: '#000000' }, { bg: '#FFA200', fg: '#000000' },
@@ -46,13 +46,13 @@ export const SLIDE_THEMES = {
     { bg: '#5A189A', fg: '#FFFFFF' }, { bg: '#9D4EDD', fg: '#FFFFFF' }, { bg: '#F72585', fg: '#000000' },
   ] },
   storm: { spread: false, tiles: [
-    { bg: '#2B2D42', fg: '#7AA2FF' }, { bg: '#4A4E69', fg: '#B8CDFF' },
+    { bg: '#2B2D42', fg: '#FFE135' }, { bg: '#4A4E69', fg: '#FFE135' },
   ] },
   snow: { spread: false, tiles: [
     { bg: '#FFFFFF', fg: '#1E6FD9' }, { bg: '#DCEBFF', fg: '#1E3A8A' },
   ] },
   candy: { spread: false, tiles: [
-    { bg: '#FF8FB1', fg: '#000000' }, { bg: '#7AA2FF', fg: '#000000' }, { bg: '#7FDBFF', fg: '#000000' },
+    { bg: '#FF8FB1', fg: '#000000' }, { bg: '#FFE135', fg: '#000000' }, { bg: '#7FDBFF', fg: '#000000' },
   ] },
   dragon: { spread: false, tiles: [
     { bg: '#1B9E4B', fg: '#000000' }, { bg: '#C1121F', fg: '#FFFFFF' },
@@ -71,7 +71,7 @@ export const SLIDE_THEMES = {
     { bg: '#FFD700', fg: '#000000' }, { bg: '#111111', fg: '#FFD700' },
   ] },
   party: { spread: false, tiles: [
-    { bg: '#FF4D4D', fg: '#000000' }, { bg: '#7AA2FF', fg: '#000000' }, { bg: '#3DDC84', fg: '#000000' },
+    { bg: '#FF4D4D', fg: '#000000' }, { bg: '#FFE135', fg: '#000000' }, { bg: '#3DDC84', fg: '#000000' },
     { bg: '#4D9DFF', fg: '#000000' }, { bg: '#C15CFF', fg: '#000000' },
   ] },
   piano: { spread: false, tiles: [

@@ -212,7 +212,7 @@
 .tray[data-verdict='bad'] .glyph[data-state='held'] { transform: translateY(2px) rotate(calc(var(--tilt) * -1.6)); transition-duration: 220ms; }
 
 .tray[data-verdict='dupe'] .tile[data-state='held'] .face {
-  background: linear-gradient(180deg, #e3ebff 0%, #7aa2ff 100%);
+  background: linear-gradient(180deg, #fff6b8 0%, #ffe135 100%);
   box-shadow: 0 5px 0 #a68b00, 0 0 0 3px var(--ink);
 }
 .tray[data-verdict='dupe'] .tile[data-state='held'],

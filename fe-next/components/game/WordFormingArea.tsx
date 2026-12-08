@@ -476,7 +476,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
                   exit={{ scale: 0 }}
                   transition={{ delay: 0.25, ...SPRING_PRESETS.snappy }}
                   className={cn(
-                    'bg-linear-to-r from-neo-yellow to-neo-yellow-hover text-neo-black font-black rounded-md border-2 border-neo-yellow-hover/60 shadow-[0_0_10px_rgba(122,162,255,0.5)]',
+                    'bg-linear-to-r from-yellow-400 to-amber-500 text-amber-900 font-black rounded-md border-2 border-amber-600/60 shadow-[0_0_10px_rgba(255,215,0,0.5)]',
                     compact ? 'text-xs px-1.5 py-0.5' : 'text-sm px-2 py-0.5'
                   )}
                 >

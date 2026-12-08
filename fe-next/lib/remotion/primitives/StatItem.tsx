@@ -20,7 +20,7 @@ export interface StatItemProps {
   frame: number;
   /** Frames per second */
   fps: number;
-  /** Label text color (default: '#7AA2FF') */
+  /** Label text color (default: '#FFE135') */
   labelColor?: string;
 }
 
@@ -30,7 +30,7 @@ export const StatItem: React.FC<StatItemProps> = ({
   delay,
   frame,
   fps,
-  labelColor = '#7AA2FF',
+  labelColor = '#FFE135',
 }) => {
   const reveal = spring({
     frame: frame - delay,

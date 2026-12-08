@@ -177,7 +177,7 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({
                   : (t('wordHunt.results.coinsEarned'))}
               </span>
             </div>
-            <span className={`font-black ${isTeasing ? 'text-neo-yellow-hover/50' : 'text-neo-yellow'}`}>
+            <span className={`font-black ${isTeasing ? 'text-amber-500/50' : 'text-amber-400'}`}>
               +{coinReward.awarded}
             </span>
           </div>

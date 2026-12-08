@@ -364,7 +364,7 @@ const UnifiedShareModal: React.FC<UnifiedShareModalProps> = ({
                   noSlide
                   className={cn(
                     'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-neo border-2',
-                    gameResult.placement === 1 ? 'border-neo-yellow-hover/50 bg-neo-yellow-hover/20' :
+                    gameResult.placement === 1 ? 'border-yellow-500/50 bg-yellow-500/20' :
                     gameResult.placement === 2 ? 'border-gray-400/50 bg-gray-400/20' :
                     gameResult.placement === 3 ? 'border-orange-600/50 bg-orange-600/20' :
                     'border-white/30 bg-white/10'
@@ -372,7 +372,7 @@ const UnifiedShareModal: React.FC<UnifiedShareModalProps> = ({
                 >
                   <span className={cn(
                     'font-black',
-                    gameResult.placement === 1 ? 'text-neo-yellow' :
+                    gameResult.placement === 1 ? 'text-yellow-400' :
                     gameResult.placement === 2 ? 'text-gray-300' :
                     gameResult.placement === 3 ? 'text-orange-400' :
                     'text-white'

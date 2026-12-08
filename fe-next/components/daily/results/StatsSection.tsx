@@ -57,7 +57,7 @@ const AnimatedStat: React.FC<{
 function getBarColor(attemptNum: number): string {
   if (attemptNum <= 2) return 'from-emerald-400 to-emerald-500';
   if (attemptNum <= 4) return 'from-neo-cyan to-cyan-500';
-  if (attemptNum <= 6) return 'from-neo-yellow to-neo-yellow';
+  if (attemptNum <= 6) return 'from-neo-yellow to-amber-400';
   if (attemptNum <= 8) return 'from-neo-orange to-orange-500';
   return 'from-neo-pink to-rose-500';
 }
@@ -65,7 +65,7 @@ function getBarColor(attemptNum: number): string {
 function getBarGlow(attemptNum: number): string {
   if (attemptNum <= 2) return 'shadow-[0_0_12px_rgba(16,185,129,0.3)]';
   if (attemptNum <= 4) return 'shadow-[0_0_12px_rgba(0,255,255,0.3)]';
-  if (attemptNum <= 6) return 'shadow-[0_0_12px_rgba(122,162,255,0.3)]';
+  if (attemptNum <= 6) return 'shadow-[0_0_12px_rgba(255,225,53,0.3)]';
   if (attemptNum <= 8) return 'shadow-[0_0_12px_rgba(255,107,53,0.3)]';
   return 'shadow-[0_0_12px_rgba(255,20,147,0.3)]';
 }
@@ -251,7 +251,7 @@ export const StatsSection: React.FC<StatsSectionProps> = ({
                     }}
                     className={cn(
                       "h-full rounded-sm bg-linear-to-r flex items-center justify-end px-1.5",
-                      isYourAttempt ? "from-neo-yellow to-neo-yellow" : getBarColor(attemptNum),
+                      isYourAttempt ? "from-neo-yellow to-amber-400" : getBarColor(attemptNum),
                       isYourAttempt && getBarGlow(attemptNum)
                     )}
                   >

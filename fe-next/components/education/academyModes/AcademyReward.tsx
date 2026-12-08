@@ -262,7 +262,7 @@ export function AcademyReward({
                 open ? 'min-h-[10rem] justify-center pb-3 pt-6 lg:min-h-0' : 'py-2',
                 i === 0 && 'border-neo-lime',
               )}
-              style={open ? { boxShadow: `4px 4px 0 rgb(var(--neo-black)), 0 0 26px ${i === 0 ? 'rgba(191,255,0,0.35)' : 'rgba(122,162,255,0.3)'}` } : undefined}
+              style={open ? { boxShadow: `4px 4px 0 rgb(var(--neo-black)), 0 0 26px ${i === 0 ? 'rgba(191,255,0,0.35)' : 'rgba(255,225,53,0.3)'}` } : undefined}
             >
               {/* Trophy medallion riding the tile's top edge once the payout is the hero. */}
               <span

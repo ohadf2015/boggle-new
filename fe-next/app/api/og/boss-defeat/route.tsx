@@ -27,7 +27,7 @@ const C = {
   navy: '#1a1a2e',
   black: '#000000',
   white: '#FFFFFF',
-  yellow: '#7AA2FF',
+  yellow: '#FFE135',
   orange: '#FF6B35',
   pink: '#FF1493',
   cyan: '#00FFFF',

@@ -18,7 +18,7 @@ export const RAINBOW_DEBRIS_COLORS: string[] = [
 export const SHATTER_COLORS: Record<string, string[]> = {
   gold: ['#FFD700', '#FFA500', '#FFEC8B'],
   bomb: ['#FF4444', '#CC0000', '#FF6B35'],
-  rainbow: ['#FF1493', '#00FFFF', '#7AA2FF', '#7FFF00', '#A855F7'],
+  rainbow: ['#FF1493', '#00FFFF', '#FFE135', '#7FFF00', '#A855F7'],
   ice: ['#B4E6FF', '#82C8FF', '#E0F4FF'],
   lightning: ['#FFFF00', '#FFE100', '#00BFFF'],
   prism: ['#FF69B4', '#A855F7', '#00BFFF', '#FFD700'],
@@ -48,7 +48,7 @@ export const EXPLOSION_COLORS: Record<string, string> = {
   gem: '#50C878',
   combo: '#FF6B35',
   mega_blast: '#FF1493',
-  total_destruction: '#7AA2FF',
+  total_destruction: '#FFE135',
 };
 
 /* ------------------------------------------------------------------ */
@@ -87,7 +87,7 @@ export const NEBULA_COLORS: Record<number, string> = {
 };
 
 /** Ambient particle colors for reactive background */
-export const BACKGROUND_PARTICLE_COLORS = ['#00FFFF', '#FF1493', '#7AA2FF', '#7CFC00'];
+export const BACKGROUND_PARTICLE_COLORS = ['#00FFFF', '#FF1493', '#FFE135', '#7CFC00'];
 
 /* ------------------------------------------------------------------ */
 /*  Chain Glow Colors (cascade overlay)                                */

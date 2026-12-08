@@ -119,8 +119,8 @@ const NextStepPrompt: React.FC<NextStepPromptProps> = memo(({
           href: `/${language}/daily`,
           destination: 'daily' as const,
           icon: <Trophy className="w-6 h-6 sm:w-7 sm:h-7" />,
-          gradient: 'from-neo-yellow to-neo-yellow-dark',
-          iconBg: 'bg-neo-navy text-neo-yellow',
+          gradient: 'from-amber-400 to-amber-600',
+          iconBg: 'bg-neo-navy text-amber-400',
         };
       case 'solo-bots-to-mp':
         return {
@@ -150,8 +150,8 @@ const NextStepPrompt: React.FC<NextStepPromptProps> = memo(({
           href: `/${language}/daily`,
           destination: 'daily' as const,
           icon: <Trophy className="w-6 h-6 sm:w-7 sm:h-7" />,
-          gradient: 'from-neo-yellow to-neo-yellow-dark',
-          iconBg: 'bg-neo-navy text-neo-yellow',
+          gradient: 'from-amber-400 to-amber-600',
+          iconBg: 'bg-neo-navy text-amber-400',
         };
       case 'blast':
         return {
@@ -160,8 +160,8 @@ const NextStepPrompt: React.FC<NextStepPromptProps> = memo(({
           href: `/${language}/daily`,
           destination: 'daily' as const,
           icon: <Trophy className="w-6 h-6 sm:w-7 sm:h-7" />,
-          gradient: 'from-neo-yellow to-neo-yellow-dark',
-          iconBg: 'bg-neo-navy text-neo-yellow',
+          gradient: 'from-amber-400 to-amber-600',
+          iconBg: 'bg-neo-navy text-amber-400',
         };
       case 'word-hunt':
         return {

@@ -265,7 +265,7 @@ const ChallengeView: React.FC<ChallengeViewProps> = ({ challengeCode }) => {
             )}>
               <p className={cn(
                 'text-sm font-bold uppercase tracking-wide mb-2',
-                isDark ? 'text-neo-yellow' : 'text-neo-yellow-dark'
+                isDark ? 'text-yellow-300' : 'text-yellow-700'
               )}>
                 {t('challengeView.scoreToBeat')}
               </p>
@@ -273,7 +273,7 @@ const ChallengeView: React.FC<ChallengeViewProps> = ({ challengeCode }) => {
                 <Crown className="w-8 h-8 text-yellow-500" />
                 <span className={cn(
                   'text-5xl font-black',
-                  isDark ? 'text-neo-yellow' : 'text-neo-yellow-dark'
+                  isDark ? 'text-yellow-400' : 'text-yellow-600'
                 )}>
                   {challenge.creatorScore}
                 </span>

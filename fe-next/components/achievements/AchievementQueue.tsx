@@ -183,7 +183,7 @@ const INLINE_SPARKLE_OFFSETS: Array<{ x: number; y: number; delay: number; size:
   { x: 0, y: 20, delay: 0.5, size: 7 },
 ];
 
-const DEFAULT_INLINE_GLOW = 'rgba(122, 162, 255, 0.55)';
+const DEFAULT_INLINE_GLOW = 'rgba(255, 225, 53, 0.55)';
 
 function AchievementInlineToast({
   achievement,

@@ -90,7 +90,7 @@ const TIER_EFFECTS: Record<'GOLD' | 'PLATINUM', TierEffects> = {
   GOLD: {
     sparkleColor: '#FFD700',
     sparkleGlow: '#FFA500',
-    confettiColors: ['#FFD700', '#FFA500', '#7AA2FF', '#B8860B', '#FFFFFF'],
+    confettiColors: ['#FFD700', '#FFA500', '#FFE135', '#B8860B', '#FFFFFF'],
     bgIntensity: '33',
     hasFlash: false,
     hasRings: false,

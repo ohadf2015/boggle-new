@@ -54,7 +54,7 @@ describe('SparkleField responsive scaling', () => {
     // scale = min(1, 390/1280) ≈ 0.305
     // scaledCount = round(30 * 0.305) = round(9.14) = 9
 
-    render(<SparkleField count={30} color="#7AA2FF" seed={42} frame={60} />);
+    render(<SparkleField count={30} color="#FFE135" seed={42} frame={60} />);
 
     const sparkles = screen.getAllByTestId('sparkle');
     // Should be fewer than 30 (scaled down)

@@ -12,7 +12,7 @@ export interface KindMeta { icon: LucideIcon; bg: string; hex: string }
 export const KIND_META: Record<LevelKind, KindMeta> = {
   classic: { icon: BookOpen, bg: 'bg-neo-cyan', hex: '#00ffff' },
   hunt: { icon: Search, bg: 'bg-neo-lime', hex: '#bfff00' },
-  chain: { icon: Link2, bg: 'bg-neo-yellow', hex: '#7aa2ff' },
+  chain: { icon: Link2, bg: 'bg-neo-yellow', hex: '#ffe135' },
   fog: { icon: CloudFog, bg: 'bg-neo-purple', hex: '#8b5cf6' },
   bomb: { icon: Bomb, bg: 'bg-neo-orange', hex: '#ff6b35' },
   elite: { icon: Swords, bg: 'bg-neo-pink', hex: '#ff1493' },

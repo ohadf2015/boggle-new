@@ -72,7 +72,7 @@ export default function TrailNodeShape({ shape, fill, art, greyArt, className }:
       {shape === 'bomb' && (
         <g>
           <path d="M48 16Q50 4 62 5" fill="none" stroke="#000" strokeWidth={5} strokeLinecap="round" />
-          <circle cx={65} cy={5} r={6} fill="#7aa2ff" stroke="#000" strokeWidth={2.5} />
+          <circle cx={65} cy={5} r={6} fill="#ffe135" stroke="#000" strokeWidth={2.5} />
         </g>
       )}
       {art && clip && (

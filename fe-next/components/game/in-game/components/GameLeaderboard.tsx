@@ -116,7 +116,7 @@ export function windowAroundUser<T>(
 function getComboInfo(level: number): { label: string; className: string } | null {
   if (level >= 15) return { label: `${level}x`, className: 'bg-linear-to-r from-fuchsia-500 to-pink-500 text-white animate-pulse' };
   if (level >= 10) return { label: `${level}x`, className: 'bg-linear-to-r from-red-500 to-orange-500 text-white' };
-  if (level >= 5) return { label: `${level}x`, className: 'bg-linear-to-r from-neo-yellow to-neo-yellow text-neo-black' };
+  if (level >= 5) return { label: `${level}x`, className: 'bg-linear-to-r from-amber-400 to-yellow-300 text-neo-black' };
   if (level >= 3) return { label: `${level}x`, className: 'bg-neo-cyan text-neo-black' };
   return null;
 }

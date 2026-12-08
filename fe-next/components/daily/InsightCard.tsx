@@ -31,9 +31,9 @@ const TYPE_STYLE: Record<
     icon: 'text-neo-lime',
   },
   streak_complete: {
-    bg: 'bg-neo-yellow-hover/10',
-    border: 'border-neo-yellow-hover/40',
-    icon: 'text-neo-yellow',
+    bg: 'bg-amber-500/10',
+    border: 'border-amber-500/40',
+    icon: 'text-amber-400',
   },
   improved: {
     bg: 'bg-emerald-500/10',

@@ -145,7 +145,7 @@ export function CoinRewardHud({
           className={cn(
             'relative inline-flex items-center gap-2 font-bold rounded-neo-lg overflow-hidden',
             'border-3 border-neo-black shadow-hard px-4 py-2',
-            'bg-linear-to-br from-neo-yellow via-neo-yellow to-neo-yellow-hover',
+            'bg-linear-to-br from-amber-300 via-yellow-400 to-amber-500',
           )}
         >
           {/* Jackpot flair — gold ring burst + label, suppressed under calm. */}
@@ -160,7 +160,7 @@ export function CoinRewardHud({
           )}
           <Coins className="w-5 h-5 text-amber-700 drop-shadow-xs relative z-10" strokeWidth={2.5} />
           <span
-            className="relative z-10 font-black tracking-tight tabular-nums text-neo-yellow-dark drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]"
+            className="relative z-10 font-black tracking-tight tabular-nums text-amber-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]"
             data-testid="coin-hud-total"
           >
             {totalText}

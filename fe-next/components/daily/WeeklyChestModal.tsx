@@ -29,7 +29,7 @@ const TIER_COLORS: Record<string, string> = {
 const TIER_HALO: Record<string, string> = {
   bronze: 'rgba(245,158,11,0.35)',  // amber-500
   silver: 'rgba(203,213,225,0.30)', // slate-300
-  gold:   'rgba(122,162,255,0.45)',  // neo-yellow
+  gold:   'rgba(255,225,53,0.45)',  // neo-yellow
 }
 
 const SOUNDS = {
@@ -212,7 +212,7 @@ export default function WeeklyChestModal({ chest, streak = 0, onClose }: Props) 
           ref={raysRef}
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none rounded-full"
-          style={{ background: 'conic-gradient(from 0deg, transparent 0deg, rgba(122,162,255,0.14) 20deg, transparent 40deg, rgba(122,162,255,0.14) 60deg, transparent 80deg, rgba(122,162,255,0.14) 100deg, transparent 120deg, rgba(122,162,255,0.14) 140deg, transparent 160deg, rgba(122,162,255,0.14) 180deg, transparent 200deg, rgba(122,162,255,0.14) 220deg, transparent 240deg, rgba(122,162,255,0.14) 260deg, transparent 280deg, rgba(122,162,255,0.14) 300deg, transparent 320deg, rgba(122,162,255,0.14) 340deg, transparent 360deg)' }}
+          style={{ background: 'conic-gradient(from 0deg, transparent 0deg, rgba(255,225,53,0.14) 20deg, transparent 40deg, rgba(255,225,53,0.14) 60deg, transparent 80deg, rgba(255,225,53,0.14) 100deg, transparent 120deg, rgba(255,225,53,0.14) 140deg, transparent 160deg, rgba(255,225,53,0.14) 180deg, transparent 200deg, rgba(255,225,53,0.14) 220deg, transparent 240deg, rgba(255,225,53,0.14) 260deg, transparent 280deg, rgba(255,225,53,0.14) 300deg, transparent 320deg, rgba(255,225,53,0.14) 340deg, transparent 360deg)' }}
         />
 
         {/* The chest that shakes then flies off. Mascot-styled art so the gift

@@ -57,8 +57,8 @@ const SKILL_CONFIGS: Record<TrainingSkillId, SkillConfig> = {
     labelKey: 'training.unlock.fiveWords',
     fallbackLabel: '5 words found!',
     emoji: '🏆',
-    color: 'text-neo-yellow-hover',
-    bgColor: 'bg-neo-yellow-hover',
+    color: 'text-amber-500',
+    bgColor: 'bg-amber-500',
   },
 };
 

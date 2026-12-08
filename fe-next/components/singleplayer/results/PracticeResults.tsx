@@ -53,10 +53,10 @@ function getEncouragementTier(score: number): Tier {
 // ─── Tier-matched confetti colors ───
 
 const TIER_CONFETTI: Record<Tier, string[]> = {
-  legendary: ['#BFFF00', '#7AA2FF', '#f59e0b', '#fbbf24', '#a855f7'],
+  legendary: ['#BFFF00', '#FFE135', '#f59e0b', '#fbbf24', '#a855f7'],
   great:     ['#00FFFF', '#06b6d4', '#22d3ee', '#BFFF00', '#67e8f9'],
   nice:      ['#FF1493', '#ec4899', '#f472b6', '#00FFFF', '#BFFF00'],
-  warmup:    ['#BFFF00', '#FF1493', '#00FFFF', '#7AA2FF', '#a855f7'],
+  warmup:    ['#BFFF00', '#FF1493', '#00FFFF', '#FFE135', '#a855f7'],
 };
 
 // ─── Floating sparkle particle (CSS-only, compositor-friendly) ───
@@ -466,7 +466,7 @@ const PracticeResults = memo(function PracticeResults({
                   className={cn(
                     'w-full flex items-center justify-center gap-3',
                     'px-6 py-4',
-                    'bg-neo-yellow text-neo-black',
+                    'bg-amber-400 text-neo-black',
                     'font-black text-base uppercase',
                     'border-4 border-neo-black rounded-neo',
                     'shadow-hard-lg',
@@ -517,7 +517,7 @@ const PracticeResults = memo(function PracticeResults({
               data-variant={dailyCta.variant}
               animate={reducedMotion ? {} : { scale: [1, 1.03, 1] }}
               transition={{ duration: 2, repeat: ctaPulseRepeat, ease: 'easeInOut', repeatDelay: 1 }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-neo-yellow text-neo-black font-black text-sm uppercase border-3 border-neo-black rounded-neo shadow-hard"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-amber-400 text-neo-black font-black text-sm uppercase border-3 border-neo-black rounded-neo shadow-hard"
             >
               <Trophy className="w-4 h-4" />
               {t(dailyCta.ctaKey)}

@@ -40,7 +40,7 @@ export default function ArcadeStarGoal({ goal }: { goal: StarGoalView }) {
         ))}
       </div>
       {goal.next === null ? (
-        <p className="rounded-full border-[3px] border-black bg-neo-holiday-blue px-4 py-1 font-neo-display text-base font-black text-neo-navy shadow-hard">
+        <p className="rounded-full border-[3px] border-black bg-neo-holiday-gold px-4 py-1 font-neo-display text-base font-black text-neo-navy shadow-hard">
           {t('holiday.arcade.stars.all')}
         </p>
       ) : (
@@ -53,7 +53,7 @@ export default function ArcadeStarGoal({ goal }: { goal: StarGoalView }) {
           </p>
           <div className="mt-1.5 h-2.5 overflow-hidden rounded-full border-2 border-black bg-neo-navy" aria-hidden="true">
             <div
-              className="h-full origin-left bg-neo-holiday-blue rtl:origin-right"
+              className="h-full origin-left bg-neo-holiday-gold rtl:origin-right"
               style={{ transform: `scaleX(${Math.min(1, goal.stat / goal.next)})` }}
             />
           </div>
