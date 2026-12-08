@@ -13,7 +13,7 @@ function props(over: Partial<ClassPageViewProps> = {}): ClassPageViewProps {
     language: 'en',
     classesHref: '/en/teacher/classroom',
     startHref: '/en/education/classroom-game?classroomId=c1',
-    resultsHref: '/en/teacher/classroom/c1/analytics',
+    resultsHref: '/en/teacher/reports?classroomId=c1',
     libraryHref: '/en/teacher/curriculum',
     roster: <div data-testid="roster-slot" />,
     lists: [{ id: 'L1', name: 'Physics', wordCount: 8 }],
@@ -47,7 +47,7 @@ describe('ClassPageView', () => {
     expect(within(screen.getByTestId('class-page-lists')).getByText('Physics')).toBeInTheDocument();
     const last = screen.getByTestId('class-page-last-game');
     expect(last).toHaveTextContent('Noa');
-    expect(within(last).getByRole('link')).toHaveAttribute('href', '/en/teacher/classroom/c1/analytics');
+    expect(within(last).getByRole('link')).toHaveAttribute('href', '/en/teacher/reports?classroomId=c1');
   });
 
   it('Given the class page, Then it uses the open Home hero: the class name, the code chip and the secondary chip, on no colour slab', () => {

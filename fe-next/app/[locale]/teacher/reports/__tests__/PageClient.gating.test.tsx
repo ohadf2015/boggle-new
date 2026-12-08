@@ -227,6 +227,7 @@ describe('ReportsPageClient', () => {
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(query ? 'English 101' : 'Progress Reports');
       expect(screen.getByTestId('pro-gate-preview')).toBeInTheDocument();
       expect(screen.getByTestId('pro-gate-pill')).toBeInTheDocument();
+      expect(screen.getAllByTestId('pro-gate-upgrade-reports')).toHaveLength(1);
       expect(screen.getByTestId('pro-gate-upgrade-reports')).toHaveTextContent('teacher.proGate.reports.cta');
       expectNoReportData();
     });
