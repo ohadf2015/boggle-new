@@ -603,7 +603,7 @@ export async function notifyChallengeResult(
     outcome === 'loss' ? 'challengeResult.bodyLoss' :
     'challengeResult.bodyTie';
   const opponent = resolveRivalDisplayName([opponentUsername], locale);
-  const scoreParams = scores ? { mine: String(scores.mine), theirs: String(scores.theirs) } : {};
+  const scoreParams: Record<string, string> = scores ? { mine: String(scores.mine), theirs: String(scores.theirs) } : {};
   return triggerPush(toUserId, 'challenge_result', {
     title: translatePush(locale, titleKey, { opponent, ...scoreParams }),
     body: scores
