@@ -143,7 +143,7 @@ export interface SeasonClaimModalProps {
   onClose: () => void;
 }
 
-const CONFETTI_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#FFE135', '#FF6B35'];
+const CONFETTI_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#FFCB3D', '#FF6B35'];
 
 // Deterministic full-bleed confetti rain — SSR/CSR stable.
 const CONFETTI = Array.from({ length: 48 }, (_, i) => ({

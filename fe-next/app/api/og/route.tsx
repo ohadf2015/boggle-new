@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic';
 
 // Neo-brutalist color palette
 const COLORS = {
-  yellow: '#FFE135',
+  yellow: '#FFCB3D',
   orange: '#FF6B35',
   pink: '#FF1493',
   cyan: '#00FFFF',

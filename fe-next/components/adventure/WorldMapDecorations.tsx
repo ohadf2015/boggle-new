@@ -147,7 +147,7 @@ export function TrailPath({
           <path
             d={path}
             fill="none"
-            stroke="#FFE135"
+            stroke="#FFCB3D"
             strokeWidth="10"
             strokeLinecap="round"
             opacity={0.15}
@@ -156,7 +156,7 @@ export function TrailPath({
         <path
           d={path}
           fill="none"
-          stroke={isUnlocked ? '#FFE135' : 'rgba(255,255,255,0.12)'}
+          stroke={isUnlocked ? '#FFCB3D' : 'rgba(255,255,255,0.12)'}
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray={isUnlocked ? '0' : '10 8'}

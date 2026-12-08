@@ -53,10 +53,10 @@ function getEncouragementTier(score: number): Tier {
 // ─── Tier-matched confetti colors ───
 
 const TIER_CONFETTI: Record<Tier, string[]> = {
-  legendary: ['#BFFF00', '#FFE135', '#f59e0b', '#fbbf24', '#a855f7'],
+  legendary: ['#BFFF00', '#FFCB3D', '#f59e0b', '#fbbf24', '#a855f7'],
   great:     ['#00FFFF', '#06b6d4', '#22d3ee', '#BFFF00', '#67e8f9'],
   nice:      ['#FF1493', '#ec4899', '#f472b6', '#00FFFF', '#BFFF00'],
-  warmup:    ['#BFFF00', '#FF1493', '#00FFFF', '#FFE135', '#a855f7'],
+  warmup:    ['#BFFF00', '#FF1493', '#00FFFF', '#FFCB3D', '#a855f7'],
 };
 
 // ─── Floating sparkle particle (CSS-only, compositor-friendly) ───

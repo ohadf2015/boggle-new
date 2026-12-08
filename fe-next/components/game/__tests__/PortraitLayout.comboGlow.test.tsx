@@ -230,7 +230,7 @@ describe('PortraitLayout Combo Glow', () => {
   it('should have yellow glow when comboLevel >= 5', () => {
     render(<PortraitLayout {...baseProps} comboLevel={5} />);
     const gridContainer = screen.getByTestId('grid-container');
-    expect(gridContainer.className).toContain('shadow-[0_0_15px_rgba(255,225,53,0.4)]');
+    expect(gridContainer.className).toContain('shadow-[0_0_15px_rgba(255,203,61,0.4)]');
   });
 
   it('should have magenta glow when comboLevel >= 7', () => {

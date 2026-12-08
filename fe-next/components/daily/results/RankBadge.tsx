@@ -102,7 +102,7 @@ export const RankBadge: React.FC<RankBadgeProps> = ({ stats, t }) => {
           }
           style={{
             boxShadow: percentile <= 5
-              ? '0 0 20px rgba(255, 225, 53, 0.4), 0 0 40px rgba(255, 225, 53, 0.15)'
+              ? '0 0 20px rgba(255, 203, 61, 0.4), 0 0 40px rgba(255, 203, 61, 0.15)'
               : '0 0 12px rgba(191, 255, 0, 0.2)',
           }}
         >

@@ -65,7 +65,7 @@ function getBarColor(attemptNum: number): string {
 function getBarGlow(attemptNum: number): string {
   if (attemptNum <= 2) return 'shadow-[0_0_12px_rgba(16,185,129,0.3)]';
   if (attemptNum <= 4) return 'shadow-[0_0_12px_rgba(0,255,255,0.3)]';
-  if (attemptNum <= 6) return 'shadow-[0_0_12px_rgba(255,225,53,0.3)]';
+  if (attemptNum <= 6) return 'shadow-[0_0_12px_rgba(255,203,61,0.3)]';
   if (attemptNum <= 8) return 'shadow-[0_0_12px_rgba(255,107,53,0.3)]';
   return 'shadow-[0_0_12px_rgba(255,20,147,0.3)]';
 }

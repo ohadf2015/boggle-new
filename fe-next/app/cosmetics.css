@@ -136,8 +136,8 @@
 
 .frame-gold-crown {
   background: #1a1a2e;
-  border: 3px solid #ffe135;
-  box-shadow: 0 0 8px rgba(255, 225, 53, 0.5), 0 0 0 2px #886600;
+  border: 3px solid #ffcb3d;
+  box-shadow: 0 0 8px rgba(255, 203, 61, 0.5), 0 0 0 2px #886600;
 }
 
 .frame-diamond-halo {
@@ -250,7 +250,7 @@
 }
 
 .avatar-frame-gold {
-  box-shadow: 0 0 0 3px #ffe135, 0 0 12px 4px rgba(255, 225, 53, 0.55), 2px 2px 0 5px #000;
+  box-shadow: 0 0 0 3px #ffcb3d, 0 0 12px 4px rgba(255, 203, 61, 0.55), 2px 2px 0 5px #000;
 }
 
 .avatar-frame-diamond {

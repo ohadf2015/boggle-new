@@ -311,7 +311,7 @@ function CinematicPlayerInner({
               backgroundColor: '#0a0a1a',
             }}
           >
-            <div style={{ color: '#FFE135', fontSize: 24, fontFamily: 'sans-serif' }}>
+            <div style={{ color: '#FFCB3D', fontSize: 24, fontFamily: 'sans-serif' }}>
               Loading...
             </div>
           </div>

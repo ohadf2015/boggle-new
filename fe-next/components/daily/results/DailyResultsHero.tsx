@@ -60,7 +60,7 @@ const ACCENT = {
 
 const ACCENT_HEX: Record<keyof typeof ACCENT, string> = {
   orange: '#ff6b35',
-  yellow: '#ffe135',
+  yellow: '#ffcb3d',
   cyan: '#00ffff',
   purple: '#8b5cf6',
 };

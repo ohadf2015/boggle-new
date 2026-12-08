@@ -233,7 +233,7 @@ const ComicDustReveal = memo(({ visible, phase, intensity = 'medium' }: ComicDus
                         </feMerge>
                       </filter>
                       <radialGradient id="burstGradient">
-                        <stop offset="0%" stopColor="#FFE135" />
+                        <stop offset="0%" stopColor="#FFCB3D" />
                         <stop offset="50%" stopColor="#FF6B35" />
                         <stop offset="100%" stopColor="#FF3366" />
                       </radialGradient>
@@ -315,7 +315,7 @@ const ComicDustReveal = memo(({ visible, phase, intensity = 'medium' }: ComicDus
                     <svg width={star.size} height={star.size} viewBox="0 0 24 24">
                       <path
                         d="M12,1 L14,9 L22,12 L14,15 L12,23 L10,15 L2,12 L10,9 Z"
-                        fill="#FFE135"
+                        fill="#FFCB3D"
                         stroke="rgb(var(--neo-black))"
                         strokeWidth="1"
                       />

@@ -28,7 +28,7 @@ interface PrevSummary {
   peak_tier: string;
 }
 
-const CONFETTI_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#FFE135', '#FF6B35'];
+const CONFETTI_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#FFCB3D', '#FF6B35'];
 
 // Deterministic confetti positions so SSR/CSR match.
 const CONFETTI = Array.from({ length: 56 }, (_, i) => ({
@@ -168,7 +168,7 @@ export const SeasonAnnouncementModal: React.FC = () => {
                   className="absolute inset-0 rounded-full"
                   style={{
                     background:
-                      'conic-gradient(from 0deg, #BFFF00, #FF1493, #00FFFF, #FFE135, #BFFF00)',
+                      'conic-gradient(from 0deg, #BFFF00, #FF1493, #00FFFF, #FFCB3D, #BFFF00)',
                     filter: 'blur(14px)',
                     opacity: 0.55,
                   }}

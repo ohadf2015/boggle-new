@@ -58,15 +58,15 @@ const RARITY_COLORS = {
   // Level 5-6: Legendary - Neon Yellow/Gold (electric gold)
   legendary: {
     gradient: 'bg-linear-to-r from-neo-yellow via-yellow-300 to-amber-400',
-    sparkles: ['#FFE135', '#FFFF00', '#FFD700', '#FFC300'], // neon yellow/gold variants
-    glow: 'linear-gradient(90deg, #FFE135, #FFFF00, #FFD700)',
-    shadow: 'rgba(255, 225, 53, 0.9)', // neon yellow glow
-    burst: '#FFE135',
+    sparkles: ['#FFCB3D', '#FFFF00', '#FFD700', '#FFC300'], // neon yellow/gold variants
+    glow: 'linear-gradient(90deg, #FFCB3D, #FFFF00, #FFD700)',
+    shadow: 'rgba(255, 203, 61, 0.9)', // neon yellow glow
+    burst: '#FFCB3D',
   },
   // Level 7+: Mythic - Rainbow (special handling, unchanged)
   mythic: {
     gradient: '', // handled separately with animation
-    sparkles: ['#FF3366', '#FFE135', '#00FFFF', '#FF1493', '#BFFF00'],
+    sparkles: ['#FF3366', '#FFCB3D', '#00FFFF', '#FF1493', '#BFFF00'],
     glow: 'linear-gradient(90deg, #dc2626, #ea580c, #ca8a04, #16a34a, #0891b2)',
     shadow: 'rgba(255, 255, 255, 0.6)',
     burst: '#fff',

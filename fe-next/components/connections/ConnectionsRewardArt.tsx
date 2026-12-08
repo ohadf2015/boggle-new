@@ -13,7 +13,7 @@ const STROKE = '#0b0b14';
 
 /** Treasure chest. `state`: locked (shut, dim), ready (shut, glowing), open (lid up + loot). */
 export function ChestArt({ state, size = 40 }: { state: 'locked' | 'ready' | 'open'; size?: number }) {
-  const body = state === 'locked' ? '#3a3a52' : '#FFE135';
+  const body = state === 'locked' ? '#3a3a52' : '#FFCB3D';
   const lid = state === 'locked' ? '#4a4a66' : '#FF6B35';
   const lidRotate = state === 'open' ? -38 : 0;
   return (
@@ -26,8 +26,8 @@ export function ChestArt({ state, size = 40 }: { state: 'locked' | 'ready' | 'op
         >
           {/* loot glow + coins */}
           <circle cx="24" cy="20" r="9" fill="#BFFF00" opacity="0.5" />
-          <circle cx="20" cy="18" r="3.2" fill="#FFE135" stroke={STROKE} strokeWidth="1.5" />
-          <circle cx="28" cy="16" r="2.6" fill="#FFE135" stroke={STROKE} strokeWidth="1.5" />
+          <circle cx="20" cy="18" r="3.2" fill="#FFCB3D" stroke={STROKE} strokeWidth="1.5" />
+          <circle cx="28" cy="16" r="2.6" fill="#FFCB3D" stroke={STROKE} strokeWidth="1.5" />
           <circle cx="24" cy="13" r="2.2" fill="#00FFFF" stroke={STROKE} strokeWidth="1.5" />
         </m.g>
       )}
@@ -45,7 +45,7 @@ export function ChestArt({ state, size = 40 }: { state: 'locked' | 'ready' | 'op
       <rect x="21.5" y="26" width="5" height="6" rx="1" fill={STROKE} />
       {state === 'ready' && (
         <m.circle
-          cx="24" cy="20" r="20" fill="none" stroke="#FFE135" strokeWidth="2"
+          cx="24" cy="20" r="20" fill="none" stroke="#FFCB3D" strokeWidth="2"
           initial={{ opacity: 0.2, scale: 0.85 }}
           animate={{ opacity: [0.2, 0.7, 0.2], scale: [0.85, 1.05, 0.85] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
@@ -56,7 +56,7 @@ export function ChestArt({ state, size = 40 }: { state: 'locked' | 'ready' | 'op
 }
 
 const MEDAL_FILL: Record<Exclude<Medal, 'none'>, string> = {
-  gold: '#FFE135',
+  gold: '#FFCB3D',
   silver: '#E8ECF4',
   bronze: '#FF6B35',
 };

@@ -90,7 +90,7 @@ const SEASON_CATALOG: SeasonCatalogEntry[] = [
     twist: { key: 'combo-beat', emoji: '🥁', title: 'Combo Beat', blurb: 'Stack syllables, ride the combo, keep the tempo.', scoreMultiplier: 1 },
   },
   {
-    theme: 'Phonic Phenoms', tagline: 'Sound is the new strategy', accentColor: '#FFE135',
+    theme: 'Phonic Phenoms', tagline: 'Sound is the new strategy', accentColor: '#FFCB3D',
     imageUrl: '/seasons/season-5-phonic-phenoms.webp', gridSkinClass: 'season-skin-phonic',
     twist: { key: 'sound-wave', emoji: '🎧', title: 'Sound Wave', blurb: 'Mix beats and letters into chart-topping plays.', scoreMultiplier: 1 },
   },

@@ -32,7 +32,7 @@ const LIME = '#BFFF00';
 const PINK = '#FF1493';
 const CYAN = '#00FFFF';
 const BLACK = '#000000';
-const YELLOW = '#FFE135';
+const YELLOW = '#FFCB3D';
 const PURPLE = '#B47CFF';
 
 const MOMENT_ACCENT: Record<string, string> = { record: YELLOW, worldRecord: YELLOW, achievement: LIME, level: PURPLE };

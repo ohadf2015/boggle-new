@@ -12,7 +12,7 @@ describe('blastColorTokens', () => {
   test('SHATTER_COLORS has all tile types including standard fallback', () => {
     expect(SHATTER_COLORS.gold).toEqual(['#FFD700', '#FFA500', '#FFEC8B']);
     expect(SHATTER_COLORS.bomb).toEqual(['#FF4444', '#CC0000', '#FF6B35']);
-    expect(SHATTER_COLORS.rainbow).toEqual(['#FF1493', '#00FFFF', '#FFE135', '#7FFF00', '#A855F7']);
+    expect(SHATTER_COLORS.rainbow).toEqual(['#FF1493', '#00FFFF', '#FFCB3D', '#7FFF00', '#A855F7']);
     expect(SHATTER_COLORS.standard).toEqual(['#FFFFFF', '#E0E0E0', '#C0C0C0']);
     expect(Object.keys(SHATTER_COLORS)).toHaveLength(14);
   });
@@ -43,7 +43,7 @@ describe('blastColorTokens', () => {
   });
 
   test('BACKGROUND_PARTICLE_COLORS has 4 colors', () => {
-    expect(BACKGROUND_PARTICLE_COLORS).toEqual(['#00FFFF', '#FF1493', '#FFE135', '#7CFC00']);
+    expect(BACKGROUND_PARTICLE_COLORS).toEqual(['#00FFFF', '#FF1493', '#FFCB3D', '#7CFC00']);
   });
 
   test('CHAIN_GLOW_COLORS maps chain levels 0-3', () => {

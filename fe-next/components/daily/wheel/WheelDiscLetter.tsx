@@ -56,7 +56,7 @@ const WheelDiscLetter: React.FC<WheelDiscLetterProps> = ({
         gold && !isHub
           ? lit
             ? 'bg-[radial-gradient(circle_at_50%_30%,#ffffff_0%,#fff3a0_34%,#ffd21f_66%,#ff8a1f_100%)] text-neo-black shadow-[inset_0_-4px_0_rgba(150,50,0,0.35),4px_5px_0_#000,0_0_0_5px_rgba(191,255,0,0.55)]'
-            : 'bg-[radial-gradient(circle_at_50%_28%,#fffbd1_0%,#ffe135_42%,#ff9f1c_78%,#ff6b35_100%)] text-neo-black shadow-[inset_0_-4px_0_rgba(150,50,0,0.35),3px_4px_0_#000]'
+            : 'bg-[radial-gradient(circle_at_50%_28%,#fffbd1_0%,#ffcb3d_42%,#ff9f1c_78%,#ff6b35_100%)] text-neo-black shadow-[inset_0_-4px_0_rgba(150,50,0,0.35),3px_4px_0_#000]'
           : lit
             ? 'bg-neo-lime text-neo-black shadow-[inset_0_-4px_0_rgba(0,0,0,0.18),4px_5px_0_#000,0_0_0_5px_rgba(191,255,0,0.3)]'
             : isHub

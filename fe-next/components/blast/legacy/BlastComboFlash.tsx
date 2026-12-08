@@ -16,7 +16,7 @@ export interface BlastComboFlashProps {
 const TIER_CONFIG: Record<1 | 2 | 3, { color: string; duration: number; opacity: number }> = {
   1: { color: '#00FFFF', duration: 0.2, opacity: 0.15 },
   2: { color: '#FF6B35', duration: 0.3, opacity: 0.25 },
-  3: { color: 'linear-gradient(135deg, #FF1493, #FFE135, #00FFFF, #FF6B35)', duration: 0.45, opacity: 0.35 },
+  3: { color: 'linear-gradient(135deg, #FF1493, #FFCB3D, #00FFFF, #FF6B35)', duration: 0.45, opacity: 0.35 },
 };
 
 function buildFlashBg(cfg: { color: string }, isGradient: boolean, variation: ComboFlashVariation): string {

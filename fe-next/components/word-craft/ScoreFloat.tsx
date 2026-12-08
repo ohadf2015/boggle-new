@@ -40,7 +40,7 @@ export function ScoreFloat({ score, overdrive, isBingo, encouragement }: ScoreFl
     )
   }, [encouragement])
 
-  const scoreColor = isBingo ? '#FFE135' : overdrive ? '#BFFF00' : '#FFFFFF'
+  const scoreColor = isBingo ? '#FFCB3D' : overdrive ? '#BFFF00' : '#FFFFFF'
 
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center z-10" aria-hidden>

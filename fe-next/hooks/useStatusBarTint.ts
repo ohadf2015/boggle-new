@@ -28,7 +28,7 @@ const LIME = '#BFFF00';
 const PINK = '#FF1493';
 const CYAN = '#00FFFF';
 const PURPLE = '#8B5CF6';
-const YELLOW = '#FFE135';
+const YELLOW = '#FFCB3D';
 const ORANGE = '#FF6B35';
 
 interface RouteTint {

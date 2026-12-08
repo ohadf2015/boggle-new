@@ -66,7 +66,7 @@ export const SCORE_TIERS: readonly ScoreTier[] = [
     minPercent: 50,
     color: 'neo-yellow',
     gradient: 'from-amber-400 via-yellow-300 to-amber-400',
-    glow: 'rgba(255,225,53,0.3)',
+    glow: 'rgba(255,203,61,0.3)',
   },
   {
     id: 'rising',

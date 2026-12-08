@@ -58,7 +58,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
           particleCount: 150,
           spread: 90,
           origin: { y: 0.3 },
-          colors: ['#FFE135', '#00D9FF', '#10B981', '#FF6B6B', '#FF69B4']
+          colors: ['#FFCB3D', '#00D9FF', '#10B981', '#FF6B6B', '#FF69B4']
         });
       }, 300);
       return () => clearTimeout(timer);

@@ -7,8 +7,8 @@
 @keyframes hunt-stamp { from { transform: scale(2.4) rotate(-30deg); } to { transform: rotate(-8deg); } }
 
 /* CHAIN: the letter glows; a broken chain shakes the whole prompt. */
-.chain-letter { box-shadow: 3px 3px 0 #000, 0 0 18px 4px rgba(255, 225, 53, 0.55); animation: chain-glow 1.6s ease-in-out infinite alternate; }
-@keyframes chain-glow { from { box-shadow: 3px 3px 0 #000, 0 0 10px 2px rgba(255, 225, 53, 0.35); } to { box-shadow: 3px 3px 0 #000, 0 0 22px 6px rgba(255, 225, 53, 0.7); } }
+.chain-letter { box-shadow: 3px 3px 0 #000, 0 0 18px 4px rgba(255, 203, 61, 0.55); animation: chain-glow 1.6s ease-in-out infinite alternate; }
+@keyframes chain-glow { from { box-shadow: 3px 3px 0 #000, 0 0 10px 2px rgba(255, 203, 61, 0.35); } to { box-shadow: 3px 3px 0 #000, 0 0 22px 6px rgba(255, 203, 61, 0.7); } }
 .chain-broken { animation: chain-shake 0.45s ease-in-out; border-color: #ff3366; }
 @keyframes chain-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 
@@ -36,11 +36,11 @@
 .bomb-badge {
   position: absolute; top: -8px; inset-inline-end: -8px; width: 30px; height: 30px;
   display: grid; place-items: center; border-radius: 999px; border: 3px solid #000;
-  background: conic-gradient(#ffe135 calc(var(--fuse) * 360deg), #1a1a2e 0);
+  background: conic-gradient(#ffcb3d calc(var(--fuse) * 360deg), #1a1a2e 0);
   box-shadow: 2px 2px 0 #000;
 }
 .bomb-badge > svg { width: 16px; height: 16px; color: #000; background: #ff6b35; border-radius: 999px; padding: 1px; }
-.bomb-ring { position: absolute; inset: -1px; border-radius: 10px; border: 3px dashed #000; box-shadow: inset 0 0 0 3px #ffe135; background: rgba(15, 27, 61, 0.12); }
+.bomb-ring { position: absolute; inset: -1px; border-radius: 10px; border: 3px dashed #000; box-shadow: inset 0 0 0 3px #ffcb3d; background: rgba(15, 27, 61, 0.12); }
 .bomb-hot .bomb-ring { border: 3px solid #000; box-shadow: inset 0 0 0 4px #ff3366; background: rgba(255, 51, 102, 0.22); animation: bomb-hot 0.4s ease-in-out infinite alternate; }
 .bomb-hot .bomb-badge { animation: bomb-hot 0.4s ease-in-out infinite alternate; }
 @keyframes bomb-hot { from { transform: scale(1); } to { transform: scale(1.08); } }
