@@ -9325,6 +9325,14 @@ const sv = {
     "tapToRetry": "Något gick fel. Tryck på knappen för att försöka igen."
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP hämtat!",
+      "hints": "+{amount} ledtrådar till!",
+      "streak_freeze": "+{amount} streakfrys!",
+      "mystery_box": "Mysterielådan öppnad!",
+      "exclusive_title": "Exklusiv titel upplåst!",
+      "other": "Belöning hämtad!"
+    },
     "title": "Dagens byte",
     "description": "Plocka upp mynt, XP och godsaker varje dag.",
     "loadError": "Kunde inte ladda belöningar. Försök igen.",

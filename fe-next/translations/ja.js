@@ -8963,6 +8963,14 @@ const ja = {
     "tapToRetry": "うまくいきませんでした。ボタンをもう一度タップしてください。"
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP ゲット！",
+      "hints": "ヒント +{amount}！",
+      "streak_freeze": "連続記録フリーズ +{amount}！",
+      "mystery_box": "ミステリーボックスを開けた！",
+      "exclusive_title": "限定称号をゲット！",
+      "other": "報酬をゲット！"
+    },
     "title": "デイリー報酬",
     "description": "毎日コインやXP、特別アイテムがもらえるよ。",
     "loadError": "報酬の読み込みに失敗しました。もう一度お試しください。",

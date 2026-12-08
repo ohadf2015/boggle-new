@@ -8906,6 +8906,14 @@ const es = {
     "tapToRetry": "No se pudo completar. Toca el botón para intentar de nuevo."
   },
   "calendar": {
+    "claimed": {
+      "xp": "¡+{amount} XP conseguidos!",
+      "hints": "¡+{amount} pistas más!",
+      "streak_freeze": "¡+{amount} congelación de racha!",
+      "mystery_box": "¡Caja sorpresa abierta!",
+      "exclusive_title": "¡Título exclusivo desbloqueado!",
+      "other": "¡Premio conseguido!"
+    },
     "title": "Botín diario",
     "description": "Agarra monedas, XP y sorpresas cada día.",
     "loadError": "No se pudo cargar el botín. Inténtalo de nuevo.",

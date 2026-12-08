@@ -461,6 +461,11 @@ export type GrowthEvent =
   | 'streak_freeze_sheet_opened'
   | 'streak_freeze_bought'
   | 'streak_freeze_saved'
+  | 'calendar_opened'
+  | 'calendar_reward_claimed'
+  | 'comeback_bonus_shown'
+  | 'comeback_bonus_claimed'
+  | 'reaction_sent'
   | 'streak_day_moment_shown'
   // Avatar part out of a reward chest (components/avatar/chest).
   | 'avatar_chest_part_shown'
