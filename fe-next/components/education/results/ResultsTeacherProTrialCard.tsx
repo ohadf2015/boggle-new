@@ -14,15 +14,15 @@
  */
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Sparkles, X } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { resolveProOffer } from '@/lib/education/pro/proOfferCopy';
 import { proCopyLines, proCopyVariant } from '@/lib/education/pro/proCopyExperiment';
 import { useAuth } from '@/contexts/AuthContext';
-import { classCreatedTrialCopy, resultsTrialCopy, trialCopyBase, TRIAL_COPY_RTL } from '@/lib/education/pro/trialCtaCopy';
+import { resultsTrialCopy, trialCopyBase, TRIAL_COPY_RTL } from '@/lib/education/pro/trialCtaCopy';
 import { reportProCtaClick, reportProOfferClick, reportProOfferImpression } from '@/lib/education/reportProCtaClick';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { trackTeacherProUpgradeClick } from '@/lib/education/proFunnelTelemetry';
@@ -31,49 +31,24 @@ import { useProOfferSlot } from '@/lib/education/pro/useProOfferSlot';
 import { ProOfferCompactLink } from '@/components/education/results/ProOfferCompactLink';
 
 export const RESULTS_TRIAL_PLACEMENT = 'classroom_results' as const;
-export const CLASS_CREATED_TRIAL_PLACEMENT = 'class_created' as const;
-export type TeacherProTrialPlacement = typeof RESULTS_TRIAL_PLACEMENT | typeof CLASS_CREATED_TRIAL_PLACEMENT;
-
-/** Dismissal is remembered per placement for this long on this device. */
-const DISMISS_MS = 14 * 24 * 60 * 60 * 1000;
-const dismissKey = (placement: string) => `lexi:proTrialCardDismissed:${placement}`;
-
-function readDismissed(placement: string): boolean {
-  try {
-    const at = Number(window.localStorage.getItem(dismissKey(placement)));
-    return Number.isFinite(at) && at > 0 && Date.now() - at < DISMISS_MS;
-  } catch {
-    return false;
-  }
-}
 
 /**
- * `placement="class_created"` is the same card on the class-ready screen
- * (ClassSetupInvite, teacher setup flow), right after a teacher makes a class: its own
- * title, its own impression/click placement, and a "Not now" that hides it for
- * 14 days on this device. The results screen keeps no dismiss.
+ * The class-ready screen has its own offer, `ClassCreatedProOffer` (light Education card,
+ * hero, 14-day dismissal); this results-screen card no longer renders that placement.
  */
-
 export function ResultsTeacherProTrialCard({
   language,
   className,
-  placement = RESULTS_TRIAL_PLACEMENT,
 }: {
   language: string;
   className?: string;
-  placement?: TeacherProTrialPlacement;
 }) {
+  const placement = RESULTS_TRIAL_PLACEMENT;
   const { hasPro, loading, known, trialUsed, accessTrialExpires, accessTrialEnded } = useTeacherPro();
-  const dismissible = placement === CLASS_CREATED_TRIAL_PLACEMENT;
-  // Hidden until the stored dismissal is read, so a dismissed card never flashes.
-  const [dismissed, setDismissed] = useState<boolean | null>(dismissible ? null : false);
-  useEffect(() => {
-    if (dismissible) setDismissed(readDismissed(placement));
-  }, [dismissible, placement]);
-  const eligible = !loading && !hasPro && dismissed === false;
+  const eligible = !loading && !hasPro;
   // One shared decision (lib/education/pro/proOfferCopy) so this card, the access-success
   // page and the upgrade path always say the same thing.
-  const baseCopy = dismissible ? classCreatedTrialCopy(language) : { ...resultsTrialCopy(language), dismiss: '' };
+  const baseCopy = resultsTrialCopy(language);
   const proOffer = resolveProOffer(language, { known, trialUsed, accessTrialExpires, accessTrialEnded }, baseCopy);
   // A/B (`edu_pro_copy_v1`): heading + body only; button, note and checkout stay on resolveProOffer.
   const { user } = useAuth();
@@ -148,42 +123,18 @@ export function ResultsTeacherProTrialCard({
       dir={dir}
       className={cn(
         'shrink-0 rounded-neo-lg border-[3px] border-s-[6px] border-edu-line border-s-neo-pink bg-edu-surface text-edu-ink shadow-edu-lip-sm',
-        dismissible ? 'p-4' : 'px-3 py-2.5 @[96rem]/results:px-4 @[96rem]/results:py-3.5',
+        'px-3 py-2.5 @[96rem]/results:px-4 @[96rem]/results:py-3.5',
         className,
       )}
     >
       <div className="flex items-start gap-2">
-        <p className={cn('flex flex-1 items-center gap-2 font-neo-display font-black text-edu-pink-ink', dismissible ? 'text-base leading-snug' : 'text-sm leading-tight @[96rem]/results:text-lg')}>
+        <p className={cn('flex flex-1 items-center gap-2 font-neo-display font-black text-edu-pink-ink', 'text-sm leading-tight @[96rem]/results:text-lg')}>
           <Sparkles className="size-4 shrink-0" aria-hidden="true" />
           {copy.title}
         </p>
-        {dismissible ? (
-          <button
-            type="button"
-            data-testid="teacher-pro-trial-dismiss"
-            aria-label={copy.dismiss}
-            title={copy.dismiss}
-            onClick={() => {
-              try {
-                window.localStorage.setItem(dismissKey(placement), String(Date.now()));
-              } catch {
-                /* private mode: hide for this visit only */
-              }
-              try {
-                trackGrowthEvent('landing_cta_clicked', { cta: 'teacher_pro_trial_dismiss', source: placement });
-              } catch {
-                /* analytics must never block */
-              }
-              setDismissed(true);
-            }}
-            className="-me-1 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-neo text-edu-ink/70 hover:text-edu-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
-          >
-            <X className="size-4" aria-hidden="true" />
-          </button>
-        ) : null}
       </div>
-      <p className={cn('mt-1 text-edu-ink/80', dismissible ? 'text-sm leading-relaxed' : 'text-xs leading-snug @[96rem]/results:text-base')}>{copy.body}</p>
-      <div className={dismissible ? undefined : 'mt-2 flex flex-wrap items-center gap-x-3 gap-y-1'}>
+      <p className={cn('mt-1 text-edu-ink/80', 'text-xs leading-snug @[96rem]/results:text-base')}>{copy.body}</p>
+      <div className={'mt-2 flex flex-wrap items-center gap-x-3 gap-y-1'}>
       <Link
         href={`/${language}/teacher/upgrade?source=${placement}`}
         data-testid="results-teacher-pro-trial-cta"
@@ -199,16 +150,16 @@ export function ResultsTeacherProTrialCard({
         }}
         className={cn(
           'inline-flex items-center justify-center rounded-neo border-[3px] border-neo-pink bg-edu-surface px-4 text-center font-neo-display text-sm font-black text-edu-pink-ink transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan active:translate-y-px',
-          dismissible ? 'mt-3 min-h-11 w-full' : 'min-h-10 shrink-0 px-3 text-[0.8125rem] @[96rem]/results:min-h-12 @[96rem]/results:px-4 @[96rem]/results:text-base',
+          'min-h-10 shrink-0 px-3 text-[0.8125rem] @[96rem]/results:min-h-12 @[96rem]/results:px-4 @[96rem]/results:text-base',
         )}
       >
         {proOffer.label}
       </Link>
-      <p className={cn('text-xs font-semibold text-edu-ink/65', dismissible ? 'mt-1.5 text-center' : 'min-w-0 flex-1 basis-32 @[96rem]/results:text-sm')}>
+      <p className={cn('text-xs font-semibold text-edu-ink/65', 'min-w-0 flex-1 basis-32 @[96rem]/results:text-sm')}>
         {proOffer.note}
       </p>
       </div>
-      <div className={dismissible ? 'mt-3 border-t-2 border-dashed border-edu-line pt-3 text-center' : 'mt-2 flex flex-wrap items-baseline gap-x-2 border-t-2 border-dashed border-edu-line pt-1.5'}>
+      <div className={'mt-2 flex flex-wrap items-baseline gap-x-2 border-t-2 border-dashed border-edu-line pt-1.5'}>
         <Link
           href={`/${language}/education/for-schools?source=${placement}`}
           data-testid="results-school-quote-link"
@@ -219,11 +170,11 @@ export function ResultsTeacherProTrialCard({
               /* analytics must never block */
             }
           }}
-          className={cn('focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-black', 'font-bold text-edu-ink underline underline-offset-2 hover:text-edu-ink', dismissible ? 'text-sm' : 'text-xs @[96rem]/results:text-sm')}
+          className={cn('focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-black', 'font-bold text-edu-ink underline underline-offset-2 hover:text-edu-ink', 'text-xs @[96rem]/results:text-sm')}
         >
           {copy.quoteCta}
         </Link>
-        <p className={cn('text-xs text-edu-ink/60', dismissible ? 'mt-0.5' : '@[96rem]/results:text-sm')}>{copy.quoteNote}</p>
+        <p className={cn('text-xs text-edu-ink/60', '@[96rem]/results:text-sm')}>{copy.quoteNote}</p>
       </div>
     </aside>
   );

@@ -6,7 +6,6 @@ import toast from 'react-hot-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
-import { hasProAccess } from '@/lib/education/teacherPlanGate';
 import { checkoutFailureKey, goToPolarCheckout, postTeacherProCheckout } from '@/lib/education/postTeacherProCheckout';
 import { resolveProOffer } from '@/lib/education/pro/proOfferCopy';
 import { proCopyLines, proCopyVariant } from '@/lib/education/pro/proCopyExperiment';
@@ -26,18 +25,18 @@ export const CLASS_CREATED_OFFER_PLACEMENT = 'class_created' as const;
  * Teacher Pro offer on the class-ready screen, right after a teacher makes a class.
  * Same light Education card and Higgsfield hero as the Home and class-page offers.
  *
- * Free plan only: hidden for Pro, a Polar trial, a live free access window, billing
- * trouble (past_due is a card problem, not a new checkout), and while the entitlement
- * is unknown. Dismissible for 14 days on this device; at most one full card per browser
+ * Free plan or a live free access window: hidden for Pro, a Polar trial, billing trouble
+ * (past_due is a card problem, not a new checkout), and while the entitlement is unknown.
+ * Teachers inside a live access window see the "keep Teacher Pro after your free trial"
+ * variant (`data-offer="keep_after_trial"`, also the `offer` on every event). Dismissible for 14 days on this device; at most one full card per browser
  * session (later mounts get the one-line link). The button starts the same Polar
- * checkout as the in-app offers (trial, or plain $9/mo once the trial is used).
+ * checkout as the in-app offers (trial, trial to the end of the access window, or plain $9/mo once the trial is used).
  */
 export function ClassCreatedProOffer({ className }: { className?: string }) {
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const userId = user?.id ?? null;
   const { loading, known, hasPro, status, trialUsed, accessTrialExpires, accessTrialEnded } = useTeacherPro();
-  const [nowMs] = useState(() => Date.now());
   // Read after mount so SSR and the first client paint agree and a dismissed card never flashes.
   const [dismissed, setDismissed] = useState<boolean | null>(null);
   const [pending, setPending] = useState(false);
@@ -50,7 +49,9 @@ export function ClassCreatedProOffer({ className }: { className?: string }) {
     !loading &&
     known === true &&
     status !== 'past_due' &&
-    !hasProAccess({ hasPro, accessTrialExpires }, nowMs);
+    // hasPro covers paid Pro and a Polar trial. A live free access window is NOT excluded: it gets
+    // its own "keep Teacher Pro" variant (resolveProOffer -> keep_after_trial).
+    !hasPro;
   const slot = useProOfferSlot(userId, eligible);
   const show = eligible && slot === 'full';
   const compact = eligible && slot === 'compact';

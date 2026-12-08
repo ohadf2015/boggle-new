@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ClassCreatedProOffer, CLASS_CREATED_OFFER_PLACEMENT } from '../ClassCreatedProOffer';
 import { resetProOfferSession } from '@/lib/education/pro/proOfferSession';
+import { keepAfterTrialCopy } from '@/lib/education/pro/keepAfterTrialCopy';
 import { classCreatedTrialCopy, resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
 import { PRO_OFFER_PLACEMENTS } from '@/lib/education/pro/proOfferPlacements';
 import {
@@ -127,12 +128,13 @@ describe('ClassCreatedProOffer', () => {
     expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, expect.objectContaining({ trial: false, placement: 'class_created' }));
   });
 
-  it('stays off for Pro, a Polar trial, a live access trial, past-due billing, and an unread entitlement', () => {
+  it('stays off for Pro, a Polar trial, past-due billing, and an unread entitlement', () => {
     const cases: Array<Partial<typeof pro>> = [
       { hasPro: true },
       { hasPro: true, status: 'trialing' },
-      { accessTrialExpires: new Date(Date.now() + 5 * 86_400_000).toISOString() },
       { status: 'past_due' },
+      { status: 'past_due', accessTrialExpires: new Date(Date.now() + 5 * 86_400_000).toISOString() },
+      { hasPro: true, accessTrialExpires: new Date(Date.now() + 5 * 86_400_000).toISOString() },
       { loading: true },
       { known: false },
     ];
@@ -145,6 +147,79 @@ describe('ClassCreatedProOffer', () => {
     }
     expect(posts('/api/education/pro-offer-impression')).toEqual([]);
     expect(postTeacherProCheckout).not.toHaveBeenCalled();
+  });
+
+  describe('live free access window', () => {
+    const ends = () => new Date(Date.now() + 5 * 86_400_000).toISOString();
+
+    it('shows the same light card with the keep-after-trial variant and the existing checkout button', async () => {
+      pro.accessTrialExpires = ends();
+      render(<ClassCreatedProOffer />);
+      const card = screen.getByTestId('class-created-pro-offer');
+      expect(card).toHaveAttribute('data-edu-theme', 'sky');
+      expect(card).toHaveAttribute('data-placement', 'class_created');
+      expect(card).toHaveAttribute('data-offer', 'keep_after_trial');
+      expect(screen.getByRole('img')).toHaveAttribute('src', expect.stringContaining('teacher-pro-upsell-hero'));
+      const keep = keepAfterTrialCopy('en', pro.accessTrialExpires);
+      expect(screen.getByTestId('class-created-pro-offer-cta')).toHaveTextContent(keep.cta);
+      expect(screen.getByTestId('class-created-pro-offer-note')).toHaveTextContent('$9/mo');
+      expect(card.textContent).not.toMatch(/14-day|Try Teacher Pro free/);
+      fireEvent.click(screen.getByTestId('class-created-pro-offer-cta'));
+      await vi.waitFor(() => expect(postTeacherProCheckout).toHaveBeenCalledTimes(1));
+      expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, {
+        trial: true,
+        locale: 'en',
+        placement: 'class_created',
+        source: 'class_created',
+      });
+      expect(goToPolarCheckout).toHaveBeenCalledWith('https://polar.sh/c/new-class');
+    });
+
+    it('records impressions and clicks as offer=keep_after_trial under class_created', async () => {
+      pro.accessTrialExpires = ends();
+      render(<ClassCreatedProOffer />);
+      expect(posts('/api/education/pro-offer-impression')).toEqual([
+        expect.objectContaining({ placement: 'class_created', stage: 'rendered', cta: 'teacher_pro_trial', offer: 'keep_after_trial' }),
+      ]);
+      fireEvent.click(screen.getByTestId('class-created-pro-offer-cta'));
+      const beacon = (navigator.sendBeacon as unknown as ReturnType<typeof vi.fn>).mock.calls.find(([u]) => u === '/api/education/pro-offer-click');
+      expect(JSON.parse(await (beacon![1] as Blob).text())).toEqual(
+        expect.objectContaining({ placement: 'class_created', offer: 'keep_after_trial' }),
+      );
+    });
+
+    it('keeps the 14-day dismissal and the one-full-card-per-session cap', () => {
+      pro.accessTrialExpires = ends();
+      const first = render(<ClassCreatedProOffer />);
+      first.unmount();
+      render(<ClassCreatedProOffer />);
+      expect(screen.queryByTestId('class-created-pro-offer')).not.toBeInTheDocument();
+      expect(screen.getByText(keepAfterTrialCopy('en', pro.accessTrialExpires).cta)).toBeInTheDocument();
+
+      resetProOfferSession();
+      localStorage.setItem(CLASS_CREATED_OFFER_DISMISS_KEY, String(Date.now() - 86_400_000));
+      const { container } = render(<ClassCreatedProOffer />);
+      expect(container).toBeEmptyDOMElement();
+    });
+
+    it.each([
+      ['en', undefined],
+      ['he', 'rtl'],
+      ['es', undefined],
+      ['sv', undefined],
+      ['ja', undefined],
+      ['ru', undefined],
+    ])('speaks %s', (locale, dir) => {
+      language.current = locale;
+      pro.accessTrialExpires = ends();
+      render(<ClassCreatedProOffer />);
+      const card = screen.getByTestId('class-created-pro-offer');
+      if (dir) expect(card).toHaveAttribute('dir', dir);
+      else expect(card).not.toHaveAttribute('dir');
+      expect(screen.getByTestId('class-created-pro-offer-cta')).toHaveTextContent(keepAfterTrialCopy(locale, pro.accessTrialExpires).cta);
+      expect(screen.getByTestId('class-created-pro-offer-cta').textContent).not.toBe(resultsTrialCopy(locale).trialCta);
+      expect(card.textContent).not.toMatch(/teacher\.(subscription|assignment)\./);
+    });
   });
 
   it('shows the offer again after a free access window has ended', () => {
