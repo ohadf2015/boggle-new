@@ -1,4 +1,4 @@
-import { BLANK_LETTER } from './tileBag';
+import { BLANK_LETTER } from './blankLetter';
 
 /**
  * Scale a distribution to a target tile count using largest-remainder.

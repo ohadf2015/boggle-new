@@ -1,6 +1,6 @@
 import { render, screen, act } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { MpTimer, formatClock } from '../MpTimer';
+import { ShellBadgeTimer } from '../MpTimer';
 import { MpScoreChip } from '../MpScoreChip';
 import { MpRankChip } from '../MpRankChip';
 
@@ -15,53 +15,14 @@ vi.mock('@/components/ui/CircularTimer', () => ({
   ),
 }));
 
-describe('formatClock', () => {
-  it.each([[0, '0:00'], [5, '0:05'], [65, '1:05'], [600, '10:00'], [-3, '0:00'], [59.6, '1:00']])('%s → %s', (s, out) => {
-    expect(formatClock(s)).toBe(out);
-  });
-});
-
-describe('MpTimer', () => {
-  it('shows m:ss from the server seconds and sizes the ring per token', () => {
-    render(<MpTimer remainingSec={75} totalSec={120} size="md" />);
-    expect(screen.getByTestId('mp-timer-digits').textContent).toBe('1:15');
-    expect(screen.getByTestId('ring').getAttribute('data-size')).toBe('52');
-  });
-
-  it('draws the digits inside the ring, not beside it', () => {
-    render(<MpTimer remainingSec={75} totalSec={120} size="md" />);
-    const digits = screen.getByTestId('mp-timer-digits');
-    expect(digits.parentElement).toContainElement(screen.getByTestId('ring'));
-    expect(digits.className).toContain('absolute');
-    expect(screen.getByTestId('ring').getAttribute('data-hide-label')).toBe('true');
-  });
-
-  it.each([['sm', '32'], ['md', '52'], ['lg', '72'], ['xl', '96']] as const)('size %s → %spx ring', (size, px) => {
-    render(<MpTimer remainingSec={10} totalSec={60} size={size} />);
-    expect(screen.getByTestId('ring').getAttribute('data-size')).toBe(px);
-  });
-
-  it('turns urgent at 10s and below (pink ring), calm above', () => {
-    const { rerender } = render(<MpTimer remainingSec={11} totalSec={60} size="md" colorFamily="cyan" />);
-    expect(screen.getByTestId('mp-timer').getAttribute('data-urgent')).toBe('false');
-    expect(screen.getByTestId('ring').getAttribute('data-color')).toBe('cyan');
-    rerender(<MpTimer remainingSec={10} totalSec={60} size="md" colorFamily="cyan" />);
-    expect(screen.getByTestId('mp-timer').getAttribute('data-urgent')).toBe('true');
-    expect(screen.getByTestId('ring').getAttribute('data-color')).toBe('pink');
-  });
-
+describe('ShellBadgeTimer', () => {
   it('keeps the ring seeded across ordinary 1Hz ticks (resync only on drift)', () => {
-    const { rerender } = render(<MpTimer remainingSec={60} totalSec={60} size="md" />);
+    const { rerender } = render(<ShellBadgeTimer remainingTime={60} totalTime={60} />);
     const k0 = screen.getByTestId('ring').getAttribute('data-key');
-    rerender(<MpTimer remainingSec={59} totalSec={60} size="md" />);
+    rerender(<ShellBadgeTimer remainingTime={59} totalTime={60} />);
     expect(screen.getByTestId('ring').getAttribute('data-key')).toBe(k0);
-    rerender(<MpTimer remainingSec={90} totalSec={120} size="md" />);
+    rerender(<ShellBadgeTimer remainingTime={90} totalTime={120} />);
     expect(screen.getByTestId('ring').getAttribute('data-key')).not.toBe(k0);
-  });
-
-  it('announces time to assistive tech', () => {
-    render(<MpTimer remainingSec={42} totalSec={60} size="md" />);
-    expect(screen.getByTestId('mp-timer').getAttribute('aria-label')).toContain('mpUi.shell.timeLeft');
   });
 });
 

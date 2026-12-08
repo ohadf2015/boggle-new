@@ -8,7 +8,7 @@
  * (eyes y 49 at x 40/60, mouth y 61.5) always stays inside the shape.
  */
 import { BRAND, INK, Sparkle, WHITE, type ArtCtx } from './kit';
-import type { HeadDef } from './heads';
+import type { HeadDef } from './headDef';
 
 /* ── shield: heraldic knight's shield in polished steel, gold rim + rivets ── */
 const SHIELD = 'M27 24 Q38.5 19.5 50 23 Q61.5 19.5 73 24 L73 49 Q73 64 50 76 Q27 64 27 49 Z';

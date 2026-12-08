@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useCallback, useRef } from 'react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { TierPromotionToast } from '@/components/ui/TierPromotionToast';
 import {
   type LeaderboardTierId,

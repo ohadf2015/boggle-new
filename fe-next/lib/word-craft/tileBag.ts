@@ -6,11 +6,12 @@ import * as es from './tileBags/es';
 import * as ja from './tileBags/ja';
 import * as ru from './tileBags/ru';
 import { scaleDistribution } from './tileBag.scaler';
+import { BLANK_LETTER } from './blankLetter';
 import { mulberry32 } from '@/lib/rng/seededRandom';
 
 export const RACK_SIZE = 7;
 export const TOTAL_TILES = 100;
-export const BLANK_LETTER = '_';
+export { BLANK_LETTER };
 
 export const ENGLISH_TILE_VALUES: Record<string, number> = {
   A: 1, B: 3, C: 3, D: 2, E: 1, F: 4, G: 2, H: 4, I: 1, J: 8,

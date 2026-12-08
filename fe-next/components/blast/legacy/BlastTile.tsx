@@ -1,7 +1,7 @@
 'use client';
 
 import { memo, useEffect, useState } from 'react';
-import { GOLD_MULTIPLIER, type BlastTileType } from './types';
+import { GOLD_MULTIPLIER, type BlastTileType, type TilePhase } from './types';
 import type { BlastGemKind } from '@/shared/types/blast';
 import { GEM_DEFS, DEFAULT_GEM } from './utils/blastGems';
 import { gemTileStyle, GEM_PALETTE } from './blastGemVisuals';
@@ -25,7 +25,7 @@ const TILE_LETTER_LIGHT_STYLE = {
   textShadow: '0 0.07em 0 #0b1530',
 } as const;
 
-export type TilePhase = 'idle' | 'selected' | 'anticipation' | 'clearing' | 'falling' | 'appearing' | 'landing';
+export type { TilePhase };
 
 export interface BlastTileProps {
   letter: string;

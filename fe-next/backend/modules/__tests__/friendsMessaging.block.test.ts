@@ -8,7 +8,7 @@ vi.mock('../../utils/logger', () => {
   return { __esModule: true, default: l, ...l };
 });
 
-vi.mock('../friendsManager', () => ({
+vi.mock('../friendsRelations', () => ({
   __esModule: true,
   areFriends: vi.fn(),
   isBlocked: vi.fn(),
@@ -26,7 +26,7 @@ vi.mock('../supabaseServer', () => ({
 
 import { vi, describe, it, expect, beforeEach, type Mock } from 'vitest';
 import { sendMessage } from '../friendsMessaging';
-import { areFriends, isBlocked } from '../friendsManager';
+import { areFriends, isBlocked } from '../friendsRelations';
 
 describe('friendsMessaging.sendMessage block enforcement', () => {
   beforeEach(() => {

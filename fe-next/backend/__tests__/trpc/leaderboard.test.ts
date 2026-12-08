@@ -20,30 +20,7 @@ vi.mock('../../modules/supabaseServer', () => ({
   })),
 }));
 
-vi.mock('../../redisClient', () => ({
-  getCachedLeaderboardTop100: vi.fn().mockResolvedValue(null),
-  cacheLeaderboardTop100: vi.fn().mockResolvedValue(undefined),
-  getCachedUserRank: vi.fn().mockResolvedValue(null),
-  cacheUserRank: vi.fn().mockResolvedValue(undefined),
-}));
-
-vi.mock('../../utils/requestCoalescing', () => ({
-  coalesce: vi.fn((_key: string, fn: () => Promise<any>) => fn()),
-}));
-
-vi.mock('../../db/queries/leaderboardQueries', () => ({
-  getTopPlayersByScore: vi.fn().mockResolvedValue([]),
-}));
-
 vi.mock('@/lib/seasons', () => ({
-  getCurrentSeasonDynamic: () => ({
-    id: 1,
-    name: 'Season 1: Test',
-    theme: 'Test',
-    startDate: new Date('2026-01-01'),
-    endDate: new Date('2026-05-01'),
-    rewards: [],
-  }),
   getSeasonRewards: () => ({
     coins: 500,
     badges: [{ id: 'gold-season-1', name: 'Gold Season 1' }],
@@ -53,7 +30,6 @@ vi.mock('@/lib/seasons', () => ({
 
 import { vi } from 'vitest';
 import { appRouter } from '../../trpc/root';
-import { getTopPlayersByScore } from '../../db/queries/leaderboardQueries';
 import { getSupabase } from '../../modules/supabaseServer';
 
 describe('tRPC leaderboard router', () => {
@@ -61,39 +37,6 @@ describe('tRPC leaderboard router', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-  });
-
-  it('getTop validates input — rejects invalid period', async () => {
-    await expect(
-      caller.leaderboard.getTop({ period: 'invalid' as any, limit: 10 })
-    ).rejects.toThrow();
-  });
-
-  it('getTop validates input — rejects limit out of range', async () => {
-    await expect(
-      caller.leaderboard.getTop({ period: 'weekly', limit: 200 })
-    ).rejects.toThrow();
-  });
-
-  it('getTop accepts valid input and returns data', async () => {
-    const result = await caller.leaderboard.getTop({ period: 'weekly', limit: 10 });
-    expect(result).toBeDefined();
-  });
-
-  it('getTop with period=season passes the current seasonId to Drizzle', async () => {
-    await caller.leaderboard.getTop({ period: 'season', limit: 10 });
-    const calls = (getTopPlayersByScore as any).mock.calls;
-    expect(calls.length).toBeGreaterThan(0);
-    const lastCall = calls[calls.length - 1];
-    expect(lastCall[0]).toBe(10);
-    expect(lastCall[1]).toEqual({ seasonId: 1 });
-  });
-
-  it('getTop with explicit seasonId overrides current season', async () => {
-    await caller.leaderboard.getTop({ period: 'season', limit: 5, seasonId: 3 });
-    const calls = (getTopPlayersByScore as any).mock.calls;
-    const lastCall = calls[calls.length - 1];
-    expect(lastCall[1]).toEqual({ seasonId: 3 });
   });
 
   it('claimSeasonRewards calls the Postgres RPC and returns rewards on success', async () => {

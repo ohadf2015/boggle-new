@@ -14,7 +14,6 @@
  *       - Practice*Sandbox         t('practice.wordHunt.playRealCta' | 'practice.wordHunt.bailoutCta')
  *       - PracticeMistakeCoach     t(`practice.mistakeCoach.${kind}.title|body`)  kind ∈ MistakeCoachKind
  *       - PracticeInstructions     t(`practice.tips.${mode}.line${n}`)
- *       - PracticeModeSelector     t(`education.practice.mastery.${mastery}`)
  *
  *  2. STATIC `practice.*` keys present in en/he but whose entire sub-blocks
  *     (complete, classic, wordHunt, wheelRush, mistakeCoach) were absent in
@@ -38,7 +37,6 @@ const TRANSLATIONS_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'tr
 const PRACTICE_MODES = ['classic', 'wordHunt', 'wheelRush'] as const;
 const NEXT_MODES = ['wordHunt', 'wheelRush'] as const; // getNextPracticeMode never yields 'classic'
 const MISTAKE_KINDS = ['notAWord', 'notAdjacent', 'diagonalsOk', 'needsCenter'] as const;
-const MASTERY = ['started', 'practicing', 'mastered'] as const;
 
 // Build the full required dotted-path set the practice surface actually calls.
 const REQUIRED_KEYS: string[] = [
@@ -56,7 +54,6 @@ const REQUIRED_KEYS: string[] = [
     `practice.tips.${m}.line2`,
     `practice.tips.${m}.line3`,
   ]),
-  ...MASTERY.map((m) => `education.practice.mastery.${m}`),
 
   // --- static practice.* keys (en/he had these; sv/ja/es did not) ---
   'practice.again',

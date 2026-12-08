@@ -108,18 +108,6 @@ export const EXPERIMENTS = {
       'Post-game signup prompt surface (t_4833c3cd). control = blocking Dialog + 3.5s delay (legacy). soft-sheet = non-blocking bottom sheet, value before OAuth, 1.5s peak timing. Conversion = growth:signup_completed / growth:signup_prompt_shown.',
   }),
 
-  /**
-   * Daily landing hero CTA emphasis. /he/daily already 20% CTR; can we
-   * lift it further by varying mascot pose / score-tease vs control.
-   * Conversion = daily_started.
-   */
-  'daily-hero-cta-style': defineExperiment({
-    variants: ['control', 'mascot-front', 'score-tease'] as const,
-    default: 'control',
-    description:
-      'Daily challenge landing hero treatment. control = current, mascot-front = mascot leads above CTA, score-tease = preview today\'s top score teaser.',
-  }),
-
   /* CONCLUDED 2026-07-25 — `wordhunt-crosspromo-position` (wheel CTA above vs
      below the leaderboard) is gone: the primary CTA is now sticky-pinned to
      the bottom of the results scrollport, so both arms rendered identically.
@@ -182,61 +170,6 @@ export const EXPERIMENTS = {
     default: 'control',
     description:
       'MP signup nudge copy + toast gate. control = sheet+toast (status quo, 0/77 converts in 28d). toast-disabled = sheet only. value-prop / social-proof = alternate sheet copy. Conversion = signup_completed within 30min of sheet impression.',
-  }),
-
-  /**
-   * CrazyGames onboarding flow. Hypothesis: CG players bounce when
-   * forced to pick a mode before seeing gameplay (CG ranks games on
-   * 60s-survival rate). `autostart` deep-links straight into Word Hunt
-   * SP; `quick-play` shows a single big "Play Now" button above mode
-   * grid; `control` keeps the current landing.
-   * Conversion = first_minute_retained where platform = crazygames.
-   */
-  'cg-onboarding-flow': defineExperiment({
-    variants: ['control', 'quick-play', 'autostart'] as const,
-    default: 'control',
-    description:
-      'CrazyGames first-paint flow. control = current landing, quick-play = single Play Now CTA above mode grid, autostart = skip landing, deep-link to Word Hunt SP.',
-  }),
-
-  /**
-   * CrazyGames replay-CTA prominence. Drives plays-per-session — the
-   * second CG ranking lever after first-minute survival. Tests whether
-   * a pulsing/oversized "Play Again" lifts replay vs the default button.
-   * Conversion = next_game_started / game_completed within 30s.
-   */
-  'cg-replay-cta-style': defineExperiment({
-    variants: ['control', 'pulse', 'oversized'] as const,
-    default: 'control',
-    description:
-      'Replay CTA on results screen for CrazyGames. control = current button, pulse = animate-neo-wobble + glow, oversized = 1.5x scale w/ mascot. Drives plays/session.',
-  }),
-
-  /**
-   * Rewarded-ad revive offer. When player runs out of time / fails a
-   * level, offer "Watch ad → +30s / continue". Hypothesis: lifts both
-   * session length AND ad-completion-rate without harming retention.
-   * Conversion = ad_completed where placement = revive.
-   */
-  'cg-rewarded-revive': defineExperiment({
-    variants: ['off', 'on'] as const,
-    default: 'off',
-    description:
-      'Offer rewarded-ad revive (+30s or continue) on timeout/fail screens. on = show prompt, off = skip. Measures ad-completion lift vs retention impact.',
-  }),
-
-  /**
-   * Difficulty ramp for first-time CG players. CG players are mostly
-   * casual — too-hard first board → bounce. `easy-first-3` forces an
-   * easier letter set + longer timer for first 3 games of a CG session;
-   * `control` uses the standard board generator.
-   * Conversion = first_minute_retained AND session_depth_milestone(3).
-   */
-  'cg-difficulty-ramp': defineExperiment({
-    variants: ['control', 'easy-first-3'] as const,
-    default: 'control',
-    description:
-      'Ease-in difficulty for first 3 games on CrazyGames. control = standard board, easy-first-3 = vowel-rich letter pool + +30s timer. Anti-bounce.',
   }),
 
   /**
@@ -308,55 +241,6 @@ export const EXPERIMENTS = {
     default: 'control',
     description:
       'Personalized word-mastery profile. control = hidden, enabled = /profile/words lists mastered vs learning words and a practice CTA seeded from weakest words.',
-  }),
-  'landing-variant-homepage-v1': defineExperiment({
-    variants: ['control', 'variant'] as const,
-    default: 'control',
-    description:
-      'Homepage hero CTA variant. Adds subtitle + primary CTA button + live player count to hero. Hypothesis: above-fold CTA lifts game-start CVR by reducing scroll-to-action distance.',
-    forceVariantByEmail: {
-      'ohadf2015@gmail.com': 'variant',
-    },
-  }),
-
-  /**
-   * Homepage mode-section layout redesign. The current `LandingChallengeCards`
-   * renders same-shaped icon+heading+long-description cards in repeated grids
-   * (the "identical card grid" anti-pattern). `cubes` swaps the mode section
-   * for a compact bento of small mode "cubes" (arena = 2×2 anchor, others 1×1)
-   * with generated icons + one scroll-reveal. Both variants consume the SAME
-   * computed/ordered/gated mode list inside LandingChallengeCards, so the test
-   * compares layout only — no mode-logic drift.
-   *
-   * control = current card grid. cubes = bento cube layout.
-   * SHIPPED TO ALL: default flipped to `cubes` so every visitor gets the cube
-   * homepage (the A/B concluded). `control` is kept in the variant list only as
-   * a remote kill-switch — set the PostHog flag to `control` to roll back without
-   * a deploy. No email force needed anymore: the default already serves cubes.
-   */
-  'landing-modes-cubes-v1': defineExperiment({
-    variants: ['control', 'cubes'] as const,
-    default: 'cubes',
-    description:
-      'Homepage mode section layout. SHIPPED: cubes (default) = compact bento of mode cubes (arena 2×2 anchor) with generated icons + scroll reveal. control = legacy LandingChallengeCards grid, retained as a PostHog kill-switch only.',
-  }),
-
-  /**
-   * Daily-challenge hero treatment INSIDE the `cubes` homepage arm. banner =
-   * the legacy gradient banner with the floating mascot. cube = the new bento
-   * daily tile (full-bleed daily cube art, neo tile, shared idle sheen) so the
-   * daily hook joins the cube design language. Only consulted when the cubes
-   * layout renders; exposure fires only when both flags resolve to the new arm.
-   */
-  'landing-daily-cube-v1': defineExperiment({
-    variants: ['banner', 'cube'] as const,
-    default: 'cube',
-    description:
-      'Daily hero style in the cubes homepage arm. SHIPPED: cube (default) = bento daily tile with cube art, joining the cube design language. banner = legacy gradient + mascot, retained as a PostHog kill-switch only. Conversion = daily_banner CTA → daily start.',
-    forceVariantByEmail: {
-      'ohadf2015@gmail.com': 'cube',
-      'eden320@gmail.com': 'cube',
-    },
   }),
 
   /**
@@ -506,28 +390,6 @@ export const EXPERIMENTS = {
    * Wire: pass useExperiment('exp-game-abandon-confirm-v1') variant to quit-confirm
    *   modal in DailyChallengeGame.tsx / useSinglePlayerCore.ts + ExitConfirmation.tsx.
    */
-  /**
-   * MP round GameFeedback prompt position. PostHog 24h: mp_round sentiment
-   * avg 1/3 (bad) — but only 1 response in 24h, suggesting the feedback card
-   * is rarely seen (buried below series standings + consolation rows). The
-   * `top-prompt` variant renders the card BEFORE the podium so it's above the
-   * fold on mobile, increasing response rate and giving us signal to understand
-   * WHY mp_round feels bad before investing in a fix.
-   *
-   * control: current position (below series standings, line 360 ResultsMainContent).
-   * top-prompt: GameFeedback rendered at top of results (before NearRankTeaser).
-   *
-   * Primary metric: game_feedback rate on mp_round (responses / mp_results_viewed).
-   * Guardrail: mp_results_exit_clicked must not rise (don't tank results experience).
-   * Ship to PostHog: flag key = 'exp-mp-round-feedback-top-v1', 50/50 rollout.
-   */
-  'exp-mp-round-feedback-top-v1': defineExperiment({
-    variants: ['control', 'top-prompt'] as const,
-    default: 'control',
-    description:
-      'MP round GameFeedback card position. top-prompt = card above podium (above the fold). control = current below-series-standings position. Lifts mp_round feedback response rate to improve signal quality before investing in sentiment fixes.',
-  }),
-
   'exp-game-abandon-confirm-v1': defineExperiment({
     variants: ['control', 'stats-shown'] as const,
     default: 'control',
@@ -555,28 +417,6 @@ export const EXPERIMENTS = {
     default: 'control',
     description:
       'Word Hunt leaderboard tap-hint A/B. control = shows "Tap a player to see their path" (dead interaction → rage clicks). hide-hint = removes the hint. Targets rage-click regression on /he/daily/word-hunt (score 0.693). Conversion = wordhunt_leaderboard_tap drops.',
-  }),
-
-  /**
-   * MP between-round score-gap nudge. Signal: mp_round feedback avg 1.5
-   * (bad) + mp_player_dropped rate > completions in 24h (16 drops / 10
-   * completions). Hypothesis: showing a concrete "you're X pts behind the
-   * lead — keep pushing!" pill between rounds anchors the player to a
-   * catchable goal, reducing mid-series abandonment.
-   *
-   * control = no gap nudge (current).
-   * gap-nudge = small pill below the hero block; only shown when player
-   *   is NOT the round winner AND the series isn't over yet.
-   *
-   * Conversion = mp_round_ready_clicked (player stays for next round).
-   * Guardrail = mp_player_dropped (must not rise).
-   * Ship to PostHog: flag key = 'exp-mp-score-gap-nudge-v1', 50/50 rollout.
-   */
-  'exp-mp-score-gap-nudge-v1': defineExperiment({
-    variants: ['control', 'gap-nudge'] as const,
-    default: 'control',
-    description:
-      'MP between-round score-gap nudge. gap-nudge = show "X pts behind lead" encouragement pill when player lost the round and the series continues. Targets mp_player_dropped rate. Conversion = mp_round_ready_clicked.',
   }),
 
   /**
@@ -618,24 +458,6 @@ export const EXPERIMENTS = {
     default: 'control',
     description:
       'MP 1v1 third seat. control = 2 humans play alone. bot = server adds one easy bot when a public room starts with exactly 2 humans and no bot (never classroom/ranked/private). Host arm decides. Conversion = replay rate in 2-human rooms.',
-  }),
-
-  /**
-   * Landing page quick-play CTA. Hypothesis: rage-clicks on /es (and other
-   * locales) signal decision paralysis — the mode grid offers too many choices
-   * with no clear primary action. The `quick-play` arm adds a high-contrast
-   * "Play Now →" button below the hero that links directly to multiplayer,
-   * giving first-time visitors a single unambiguous action.
-   *
-   * Conversion = game_started within 2min of landing_view.
-   * Guardrail = bounce_rate (must not rise vs control).
-   * Ship to PostHog: flag key = 'exp-landing-quick-play-v1', 50/50 rollout.
-   */
-  'exp-landing-quick-play-v1': defineExperiment({
-    variants: ['control', 'quick-play'] as const,
-    default: 'control',
-    description:
-      'Landing page quick-play CTA. quick-play = prominent "Play Now" button below hero linking to multiplayer. Targets rage-click drop on /es and other locales. Control = current mode grid only.',
   }),
 
   /**
@@ -780,39 +602,6 @@ export const EXPERIMENTS = {
      rage clicks to increase 6→22 over 7d. Disabling the join button while
      connecting made users rage-tap other UI elements. Control (silent wait,
      button stays enabled) was measurably better. */
-
-  /**
-   * MP results "I'm Ready" micro-delight. Hypothesis: after clicking ready the
-   * player stares at a disabled button waiting for the host — low-engagement dead
-   * time. A brief emoji burst (🎯 shown for 1s before settling to the ✓ state)
-   * acknowledges the tap with positive feedback and reduces perceived wait.
-   * Conversion = mp_round_ready_clicked → game_feedback avg rating on mp_round.
-   * Guardrail = mp_results_exit_clicked must not rise.
-   * Wire: ResultsActionButtons.tsx — onClick handler for "I'M READY" button.
-   */
-  'exp-mp-round-reaction-v1': defineExperiment({
-    variants: ['control', 'emoji-burst'] as const,
-    default: 'control',
-    description:
-      'MP results ready-button micro-delight. emoji-burst = show 🎯 emoji for 1s after clicking ready (before settling to ✓ disabled state). control = immediate checkmark. Targets mp_round sentiment (avg 1.5/3). Conversion = game_feedback avg on mp_round improves.',
-  }),
-
-  /**
-   * Show rival's highest-scoring word in the 2-player round results stat strip.
-   * Hypothesis: knowing the word the opponent scored most on ("Rival's best: QUARTZ")
-   * makes the score gap feel earned and gives players a concrete takeaway, improving
-   * mp_round sentiment from its current 1.43/3 avg.
-   * Conversion: game_feedback avg rating on mp_round (surface='mp_round') rises.
-   * Guardrail: mp_results_exit_clicked must not rise (players shouldn't bail faster).
-   * PostHog flag key = 'exp-mp-results-rival-best-word-v1', 50/50 rollout.
-   * Wire: ResultsMainContent.tsx — highlightStats, 2-player only (showRivals=true).
-   */
-  'exp-mp-results-rival-best-word-v1': defineExperiment({
-    variants: ['control', 'show-rival-word'] as const,
-    default: 'control',
-    description:
-      'MP 2p results: show-rival-word = add rival\'s highest-scoring word as a stat chip ("Rival\'s best: WORD"). control = no change. Targets mp_round avg 1.43/3. Only shown when allPlayerWords data is present for the opponent.',
-  }),
 
   /**
    * Word Hunt clue-box shake on invalid word submission.

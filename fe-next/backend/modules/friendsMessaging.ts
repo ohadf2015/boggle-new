@@ -6,7 +6,7 @@
 import { getSupabase } from './supabaseServer';
 import logger from '../utils/logger';
 import type { Message } from '@/shared/types/friends';
-import { areFriends, isBlocked } from './friendsManager';
+import { areFriends, isBlocked } from './friendsRelations';
 
 /**
  * Send a message to a friend

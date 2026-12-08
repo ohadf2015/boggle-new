@@ -144,7 +144,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 # Image shrink: when the CDN is active, drop the fully-offloaded media dirs from
 # the runtime image (~169MB). Gated on the SAME var that makes getAssetUrl emit
 # CDN URLs, so files are removed only when references point elsewhere — no 404 risk.
-# videos/ stays: wordhunt-promo* are not CDN-wrapped (referenced outside Showcase3DClient).
+# videos/ stays: some clips (adventure bosses) are not CDN-wrapped.
 ARG NEXT_PUBLIC_ASSET_CDN_BASE
 RUN if [ -n "$NEXT_PUBLIC_ASSET_CDN_BASE" ]; then \
       rm -rf public/music public/sounds public/showcase3d && \

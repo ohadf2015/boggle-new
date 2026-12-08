@@ -2,7 +2,7 @@
  * Android Release Launch Email — render + send helpers for the public
  * "LexiClash is now on Google Play" announcement.
  *
- * Mirrors lib/androidBetaLaunchEmail.ts so the admin panel treats it as
+ * Shaped like the other admin email senders so the admin panel treats it as
  * "just another email type". Two real-send entry points:
  *   - sendAndroidReleaseLaunchToPlayer(identifier)  → single player (admin)
  *   - sendAndroidReleaseLaunchToRecipient(recipient) → pre-resolved, used by

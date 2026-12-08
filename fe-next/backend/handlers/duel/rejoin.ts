@@ -7,7 +7,7 @@
  */
 
 import { type DuelSocket, joinDuelRoomSchema } from './types';
-import { realtimeGames } from './realtime';
+import { realtimeGames } from './realtimeState';
 import logger from '@/backend/utils/logger';
 
 export function registerDuelRejoinHandler(socket: DuelSocket): void {

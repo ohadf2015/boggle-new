@@ -1,4 +1,4 @@
-import type { LandingCopyTable } from './landingCopy';
+import type { LandingCopyTable } from './landingCopyTypes';
 
 export const CHRISTMAS_COPY_JA_RU: LandingCopyTable = {
   ja: {

@@ -6,7 +6,7 @@
 import { createHmac, timingSafeEqual } from 'crypto';
 import type { LevelKind } from './levels';
 import type { RelicId } from './relics';
-import type { RunPayload } from './runToken';
+import type { RunPayload } from './runTypes';
 
 export interface AttemptPayload {
   u: string;

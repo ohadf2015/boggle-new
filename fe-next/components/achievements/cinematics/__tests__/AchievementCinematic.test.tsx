@@ -3,12 +3,6 @@ import { render, screen } from '@testing-library/react';
 
 import * as remotion from 'remotion';
 
-// Mock @remotion/transitions (transitive dep via WordHuntPromoVideo)
-vi.mock('@remotion/transitions', () => ({
-  TransitionSeries: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
-  linearTiming: () => ({}),
-}));
-
 vi.mock('../../../../lib/remotion/fonts', () => ({
   fredokaFamily: 'Fredoka, sans-serif',
   rubikFamily: 'Rubik, sans-serif',

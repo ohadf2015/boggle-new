@@ -12,7 +12,7 @@ import {
   readVariantCookie,
 } from '../variantCookie';
 
-const KEY = 'landing-modes-cubes-v1';
+const KEY = 'signup-prompt-friction-v1';
 
 function clearAllCookies() {
   for (const c of document.cookie.split(';')) {
@@ -25,12 +25,12 @@ describe('variantCookie', () => {
   beforeEach(clearAllCookies);
 
   it('namespaces the cookie name by experiment key', () => {
-    expect(variantCookieName(KEY)).toBe('exp_landing-modes-cubes-v1');
+    expect(variantCookieName(KEY)).toBe('exp_signup-prompt-friction-v1');
   });
 
   it('persists then reads back a valid variant', () => {
-    persistVariant(KEY, 'cubes');
-    expect(readVariantCookie(KEY)).toBe('cubes');
+    persistVariant(KEY, 'soft-sheet');
+    expect(readVariantCookie(KEY)).toBe('soft-sheet');
   });
 
   it('returns undefined when no cookie is set', () => {
@@ -43,8 +43,8 @@ describe('variantCookie', () => {
   });
 
   it('overwrites the stored variant when it changes', () => {
-    persistVariant(KEY, 'cubes');
-    expect(readVariantCookie(KEY)).toBe('cubes');
+    persistVariant(KEY, 'soft-sheet');
+    expect(readVariantCookie(KEY)).toBe('soft-sheet');
     persistVariant(KEY, 'control');
     expect(readVariantCookie(KEY)).toBe('control');
   });

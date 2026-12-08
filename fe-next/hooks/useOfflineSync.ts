@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { useLanguageSafe } from '@/contexts/LanguageContext';
 import { useNetworkState } from '@/hooks/useNetworkState';
 import { useOfflineModeFlag } from '@/hooks/useOfflineModeFlag';
@@ -39,7 +39,7 @@ export function useOfflineSync(): void {
           toast.success(t('offline.sync.adjusted').replace('{count}', String(summary.accepted)));
         }
         if (summary.rejectedWordCount > 0) {
-          toast.info(t('offline.sync.adjusted'));
+          toast(t('offline.sync.adjusted'));
         }
       } finally {
         inFlightRef.current = false;

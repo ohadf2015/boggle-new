@@ -32,7 +32,7 @@ export interface SelectedWord extends WordIntegrationResult {
 /**
  * Hook for vocabulary word selection in multiplayer games
  *
- * Enables hosts to select words after game ends for creating teacher lessons.
+ * Enables hosts to select words after a game ends.
  * Uses Socket.IO for real-time synchronization and checkWordIntegration to
  * determine if words can be embedded in future grids.
  *
@@ -41,7 +41,7 @@ export interface SelectedWord extends WordIntegrationResult {
  *
  * @example
  * ```tsx
- * const { selectedWords, toggleWord, saveAsLesson, canSelect } = useVocabularySelection({
+ * const { selectedWords, toggleWord, canSelect } = useVocabularySelection({
  *   socket,
  *   gameCode: 'ABCD',
  *   language: 'en',
@@ -53,7 +53,6 @@ export interface SelectedWord extends WordIntegrationResult {
 export function useVocabularySelection(options: UseVocabularySelectionOptions) {
   const { socket } = options;
   const [selectedWords, setSelectedWords] = useState<SelectedWord[]>([]);
-  const [isSaving, setIsSaving] = useState(false);
 
   // Calculate if selection is allowed
   const canSelect = options.isHost && options.gameState === 'finished';
@@ -102,81 +101,11 @@ export function useVocabularySelection(options: UseVocabularySelectionOptions) {
     });
   }, [socket, canSelect, selectedWords]);
 
-  /**
-   * Save selected words as a vocabulary lesson
-   *
-   * @param name - Lesson name
-   * @param classroomId - Optional classroom ID to assign lesson to
-   * @returns Promise that resolves when lesson is saved
-   */
-  const saveAsLesson = useCallback(async (name: string, classroomId?: string): Promise<void> => {
-    if (!socket || selectedWords.length === 0) {
-      logger.warn('[useVocabularySelection] Cannot save lesson:', {
-        hasSocket: !!socket,
-        wordCount: selectedWords.length,
-      });
-      throw new Error('Cannot save lesson - no socket or no words selected');
-    }
-
-    logger.info('[useVocabularySelection] Saving lesson:', {
-      name,
-      classroomId,
-      wordCount: selectedWords.length,
-    });
-
-    setIsSaving(true);
-
-    return new Promise<void>((resolve, reject) => {
-      // Success handler
-      const handleSaved = () => {
-        logger.info('[useVocabularySelection] Lesson saved successfully');
-        setIsSaving(false);
-        socket.off('vocabularyLessonSaved', handleSaved);
-        socket.off('vocabularyLessonError', handleError);
-        resolve();
-      };
-
-      // Error handler
-      const handleError = (error: { message: string }) => {
-        logger.error('[useVocabularySelection] Lesson save error:', error);
-        setIsSaving(false);
-        socket.off('vocabularyLessonSaved', handleSaved);
-        socket.off('vocabularyLessonError', handleError);
-        reject(new Error(error.message));
-      };
-
-      // Register handlers
-      socket.once('vocabularyLessonSaved', handleSaved);
-      socket.once('vocabularyLessonError', handleError);
-
-      // Emit save event
-      socket.emit('saveVocabularyLesson', {
-        name,
-        classroomId,
-        words: selectedWords.map(w => w.word),
-      });
-
-      // Timeout after 10 seconds
-      setTimeout(() => {
-        if (isSaving) {
-          socket.off('vocabularyLessonSaved', handleSaved);
-          socket.off('vocabularyLessonError', handleError);
-          setIsSaving(false);
-          reject(new Error('Lesson save timeout'));
-        }
-      }, 10000);
-    });
-  }, [socket, selectedWords, isSaving]);
-
   return {
     /** Currently selected words with integration status */
     selectedWords,
     /** Toggle word selection (add/remove) */
     toggleWord,
-    /** Save selected words as lesson */
-    saveAsLesson,
-    /** Whether currently saving */
-    isSaving,
     /** Whether selection is allowed (host in finished state) */
     canSelect,
   };

@@ -6,5 +6,4 @@
 
 export { useWordSubmission } from './useWordSubmission';
 export { useEarthquakeEffects } from './useEarthquakeEffects';
-export { useViewportTracking } from './useViewportTracking';
 export { useSocketFeedback } from './useSocketFeedback';

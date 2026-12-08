@@ -10,17 +10,6 @@ vi.mock('@/components/motion/AdaptiveMotion', () => ({
   AdaptiveAnimatePresence: ({ children }: React.PropsWithChildren) => <>{children}</>,
 }));
 
-vi.mock('@react-spring/web', () => ({
-  useSpring: () => ({
-    val: {
-      to: (fn: (v: number) => string) => fn(0),
-    },
-  }),
-  animated: {
-    span: ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => <span {...props}>{children}</span>,
-  },
-}));
-
 describe('AccumulatedScoreDisplay — no tier ladder in the live HUD', () => {
   it.each([0, 450, 750, 810, 1000])('Given a live score of %i, shows the number without a tier label, bar or maxed note', (score) => {
     render(

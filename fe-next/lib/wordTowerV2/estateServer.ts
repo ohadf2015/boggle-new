@@ -10,13 +10,14 @@
  * in it (old balances, a raid gain credited by the RPC) is folded into the
  * wallet on the next load.
  */
-import type { getSupabaseAdmin } from '@/lib/email';
 import { utcDateKey } from '@/lib/wordTower/dailySeed';
 import { type Estate, emptyEstate, sanitizeEstate } from './estate';
 import { encodeTower } from './estateTower';
 import { type Wallet, dbWallet } from './estateWallet';
 
-export type Db = NonNullable<ReturnType<typeof getSupabaseAdmin>>;
+import type { Db } from './estateDb';
+
+export type { Db };
 
 export const ESTATES = 'word_tower_estates';
 export const RAIDS = 'word_tower_raids';

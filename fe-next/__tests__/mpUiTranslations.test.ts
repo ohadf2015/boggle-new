@@ -19,11 +19,10 @@ const get = (o: unknown, path: string): unknown =>
 
 const SUB_BLOCKS = ['shell', 'entry', 'lobby', 'round', 'results'];
 const SHELL_KEYS = [
-  'back', 'home', 'leave', 'close', 'copyCode', 'copied', 'timeLeft', 'rankOf',
+  'back', 'home', 'leave', 'close', 'copyCode', 'copied', 'rankOf',
   'host', 'bot', 'ready', 'emptySeat', 'playersCount', 'backToArenas',
 ];
 const PARAMS: Record<string, string[]> = {
-  timeLeft: ['{seconds}'],
   rankOf: ['{rank}', '{total}'],
   playersCount: ['{count}', '{max}'],
 };

@@ -29,11 +29,8 @@ vi.mock('@/contexts/LanguageContext', () => ({
   useLanguageSafe: () => ({ t: (k: string) => k }),
 }));
 
-vi.mock('sonner', () => ({
-  toast: {
-    success: toastSuccess,
-    info: toastInfo,
-  },
+vi.mock('react-hot-toast', () => ({
+  default: Object.assign(toastInfo, { success: toastSuccess }),
 }));
 
 import { useOfflineSync } from '../useOfflineSync';

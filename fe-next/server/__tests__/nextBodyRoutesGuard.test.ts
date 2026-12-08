@@ -16,11 +16,7 @@ import { EXPRESS_API_ROUTES, shouldExpressParseJsonBody } from '../middleware';
  * /api/admin is out of scope: it has a large Express router plus its own
  * NEXT_ADMIN_BODY_ROUTES list, and many Next admin files are shadowed by it.
  */
-const EXPRESS_SHADOWED = new Set([
-  '/api/solve-grid', // backend/routes/solveGrid.ts
-  '/api/dictionary/check', // backend/routes/dictionary.ts
-  '/api/generate-word-hints', // backend/routes/aiHints.ts
-]);
+const EXPRESS_SHADOWED = new Set<string>();
 
 const APP_API = join(__dirname, '..', '..', 'app', 'api');
 

@@ -6,27 +6,10 @@
  */
 import type { ReactNode } from 'react';
 import { HEADS_CHEST } from './headsChest';
-import { BRAND, DETAIL, GoldFoil, INK, L, O, Shaded, Sparkle, WHITE, shade, tint, type ArtCtx } from './kit';
+import type { HeadDef } from './headDef';
 
-export interface HeadDef {
-  d: string;
-  /** ear centre x (left); null = no ears */
-  earX: number | null;
-  /** fixed costume color (overrides skin for head + neck) */
-  costume?: string;
-  /** draws its own nose anatomy → skip the nose part */
-  ownNose?: boolean;
-  /** blush reads wrong on this material */
-  noBlush?: boolean;
-  /** extra art clipped inside the head (texture, facets) */
-  inner?: (ctx: ArtCtx) => ReactNode;
-  /** art drawn ABOVE hair (cat ears, horns, antenna) */
-  top?: (ctx: ArtCtx) => ReactNode;
-  /** art drawn behind the head (fins, glow) */
-  behind?: (ctx: ArtCtx) => ReactNode;
-  /** horizontal scale for hair drawn for the 44-wide square head (default 1) */
-  hairScale?: number;
-}
+export type { HeadDef };
+import { BRAND, DETAIL, GoldFoil, INK, L, O, Shaded, Sparkle, WHITE, shade, tint, type ArtCtx } from './kit';
 
 const SQUARE = 'M28 37 Q28 22 43 22 L57 22 Q72 22 72 37 L72 57 Q72 71 57 71 L43 71 Q28 71 28 57 Z';
 

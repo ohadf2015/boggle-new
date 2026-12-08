@@ -249,7 +249,7 @@ describe('cosy contrast circuit-breakers — accent text, ink, dark:, panels (au
 
   it('flips PLAIN (non-dark:) light-gray muted text to readable muted ink', () => {
     // text-slate-300 / text-gray-400 (no dark: prefix) are secondary text on
-    // bg-neo-navy result panels (ResultsInfoCards, ConsolidatedPlayerCard); the
+    // bg-neo-navy result panels (ConsolidatedPlayerCard); the
     // panel flips to cream but the light gray stays unreadable without this.
     const rule = cosyRules(css).find(
       (r) => /\.text-slate-300/.test(r) && !/dark\\?:/.test(r) && /color\s*:/.test(r),

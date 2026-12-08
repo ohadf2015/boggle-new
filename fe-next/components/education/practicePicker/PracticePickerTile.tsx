@@ -19,7 +19,7 @@
  */
 
 import Image from 'next/image';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Lock, Zap } from 'lucide-react';

@@ -5,9 +5,9 @@
  */
 
 import type { Language } from '@/types';
-import type { SurvivalGameResult } from '../survival/types';
+import type { SurvivalGameResult, WordHuntRescueMethod } from '../survival/types';
 
-export type WordHuntRescueMethod = 'ad' | 'coin' | null;
+export type { WordHuntRescueMethod };
 
 export interface BuildWordHuntPayloadInput {
   result: SurvivalGameResult;

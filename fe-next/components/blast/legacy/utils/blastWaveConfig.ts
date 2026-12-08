@@ -102,7 +102,9 @@ const MAX_SCORE_PER_MOVE = 120;
 
 // ==================== Wave Objectives ====================
 
-import type { BlastObjective, WaveResult } from '../types';
+import type { BlastObjective, WaveResult, BlastWaveClearReward } from '../types';
+
+export type { BlastWaveClearReward };
 import { calculateEarnedStars } from './blastStarCalculator';
 import { getWaveTheme, getWavePassPct } from './blastWaveTheme';
 
@@ -112,13 +114,6 @@ export type { BlastWaveTheme, BlastWaveThemeId, BlastWaveThemeParams, BlastWaveA
 /** One goal per wave, always the same shape: clear the board to the wave's pass bar. */
 export function getWaveObjectives(wave: number): BlastObjective[] {
   return [{ type: 'clear_percent', target: getWavePassPct(Math.max(wave, 1)) }];
-}
-
-export interface BlastWaveClearReward {
-  coins: number;
-  stars: 1 | 2 | 3;
-  /** Extra coins for a three-star clear */
-  chestBonus: number;
 }
 
 /** Coins + stars + a three-star chest bonus for clearing a wave, scaled by its theme. */

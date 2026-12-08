@@ -2,13 +2,9 @@
 
 import { memo } from 'react';
 import { AdaptiveAnimatePresence, AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
-import type { TranslationFn } from '../types';
+import type { TranslationFn, SpecialWordEvent } from '../types';
 
-export interface SpecialWordEvent {
-  word: string;
-  bonus: number;
-  finderUsername: string;
-}
+export type { SpecialWordEvent };
 
 interface SpecialWordToastProps {
   event: SpecialWordEvent | null;

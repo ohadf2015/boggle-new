@@ -4043,7 +4043,7 @@ html[data-cosy='true'] .dark\:text-slate-400 {
 
 /* (C2) PLAIN (non-dark:) light-gray muted text — `text-slate-{200,300}` /
    `text-gray-{300,400,500}` used as secondary text on dark-default panels that
-   cosy flips to cream (results cards: ResultsInfoCards, ConsolidatedPlayerCard,
+   cosy flips to cream (results cards: ConsolidatedPlayerCard,
    SharePanel). Without a dark: prefix the existing (C) rule misses them, so the
    light gray (slate-300 ≈ L0.87) stays unreadable on cream. Flip to warm muted
    ink. Audited safe: no kept-dark surface (bg-[#hex] game scenes, scrims) pairs

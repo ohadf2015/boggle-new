@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useCallback, memo } from 'react';
-import type { RoundEventState } from './RoundEventOverlay';
+import type { RoundEventState } from '../types';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 // ─── Particle Types ────────────────────────────────────────────────────

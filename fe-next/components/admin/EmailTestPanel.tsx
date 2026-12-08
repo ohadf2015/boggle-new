@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Send, CheckCircle, XCircle, Loader2, Eye, Calendar, UserX, Rocket, Smartphone, PartyPopper } from 'lucide-react';
+import { Mail, Send, CheckCircle, XCircle, Loader2, Eye, Calendar, UserX, Rocket, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -17,7 +17,7 @@ interface EmailTestPanelProps {
 }
 
 type SendStatus = 'idle' | 'sending' | 'success' | 'error';
-type EmailType = 'welcome' | 'reengagement' | 'daily-challenge' | 'game-mode-announcement' | 'android-beta-launch' | 'android-release-launch';
+type EmailType = 'welcome' | 'reengagement' | 'daily-challenge' | 'game-mode-announcement' | 'android-release-launch';
 type GameMode = 'blast' | 'wordhunt' | 'adventure';
 
 const EMAIL_TYPE_CONFIG = {
@@ -68,18 +68,6 @@ const EMAIL_TYPE_CONFIG = {
     bgClass: 'bg-neo-pink',
     borderClass: 'border-neo-pink',
     textClass: 'text-neo-pink',
-  },
-  'android-beta-launch': {
-    label: 'Android Beta',
-    icon: Smartphone,
-    endpoint: '/api/admin/send-test-android-beta-launch',
-    previewEndpoint: '/api/admin/android-beta-launch-preview',
-    previewTitle: 'Android Beta Launch Preview',
-    infoText: 'Sends a test [TEST] Android closed-beta invite with Play Store CTA and LexiClash reminder block.',
-    color: 'neo-lime',
-    bgClass: 'bg-neo-lime',
-    borderClass: 'border-neo-lime',
-    textClass: 'text-neo-lime',
   },
   'android-release-launch': {
     label: 'Android Release',
@@ -166,7 +154,7 @@ export function EmailTestPanel({ authToken, userEmail, userName }: EmailTestPane
     : process.env.NEXT_PUBLIC_APP_URL || 'https://www.lexiclash.live';
 
   const previewUrl =
-    emailType === 'welcome' || emailType === 'reengagement' || emailType === 'android-beta-launch' || emailType === 'android-release-launch'
+    emailType === 'welcome' || emailType === 'reengagement' || emailType === 'android-release-launch'
       ? `${baseUrl}${config.previewEndpoint}?language=${language}`
       : emailType === 'game-mode-announcement'
         ? `${baseUrl}${config.previewEndpoint}?language=${language}&mode=${gameMode}`
@@ -352,7 +340,7 @@ export function EmailTestPanel({ authToken, userEmail, userName }: EmailTestPane
           emailType={emailType}
           emailLabel={config.label}
           gameMode={gameMode}
-          showBulk={emailType !== 'daily-challenge' && emailType !== 'android-beta-launch'}
+          showBulk={emailType !== 'daily-challenge'}
         />
 
         {/* Info Box */}

@@ -166,7 +166,7 @@ export async function adminAuth(req: AdminRequest, res: Response, next: NextFunc
 
     // Forward admin context to downstream Next.js handlers via mutated request
     // headers — saves a duplicate getUser+profile roundtrip in App Router routes
-    // mounted under /api/admin (e.g. android-beta send routes).
+    // mounted under /api/admin (e.g. android-release send routes).
     // Header values must be ASCII (RFC 7230); non-ASCII names crash undici's
     // ByteString conversion — percent-encode and decodeURIComponent on read.
     req.headers['x-admin-user-id'] = user.id;

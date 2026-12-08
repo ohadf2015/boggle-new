@@ -9,7 +9,7 @@ import { getOrCreateStoredUsername, getStoredUsername, setStoredUsername } from 
 import { GUEST_STORAGE_KEYS } from '@/utils/guestStorageKeys';
 import { updateGuestDailyPlayer } from '@/utils/dailyChallenge/guestPlayer';
 import { CARRYOVER_GUEST_SESSION_KEY } from '@/utils/dailyChallenge/constants';
-import { markPostGameCompleted } from '@/lib/auth/signupPromptCoordination';
+import { markPostGameCompleted } from '@/lib/auth/postGameCompleted';
 import { isDefaultPlayerName } from '@/utils/defaultPlayerNames';
 
 const GUEST_SESSION_KEY = 'boggle_guest_session_id';
