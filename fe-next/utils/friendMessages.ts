@@ -524,13 +524,18 @@ export async function declineChallenge(challengeId: string): Promise<{ success: 
   }
 }
 
+// Callers can hand us the literal string "undefined"/"null" from a stale session;
+// Postgres rejects it as a uuid (22P02), so treat it as missing.
+const usableId = (id: string | null | undefined): string | undefined =>
+  id && id !== 'undefined' && id !== 'null' ? id : undefined;
+
 /**
  * Get pending challenges
  */
 export async function getPendingChallenges(userId?: string): Promise<{ sent: Challenge[]; received: Challenge[] }> {
   try {
     const supabase = await loadSupabaseClient();
-    const uid = userId ?? (await supabase.auth.getUser()).data.user?.id;
+    const uid = usableId(userId) ?? usableId((await supabase.auth.getUser()).data.user?.id);
 
     if (!uid) {
       return { sent: [], received: [] };
@@ -554,7 +559,7 @@ export async function getPendingChallenges(userId?: string): Promise<{ sent: Cha
 
     // Map to Challenge type with profile data
     const received: Challenge[] = await Promise.all(
-      (receivedData || []).map(async (c) => {
+      (Array.isArray(receivedData) ? receivedData : []).map(async (c) => {
         const { data: profile } = await supabase
           .from(PUBLIC_PROFILES_TABLE)
           .select('username, display_name, avatar_emoji, avatar_color, avatar_image')
@@ -588,7 +593,7 @@ export async function getPendingChallenges(userId?: string): Promise<{ sent: Cha
     );
 
     const sent: Challenge[] = await Promise.all(
-      (sentData || []).map(async (c) => {
+      (Array.isArray(sentData) ? sentData : []).map(async (c) => {
         const { data: profile } = await supabase
           .from(PUBLIC_PROFILES_TABLE)
           .select('username, display_name, avatar_emoji, avatar_color, avatar_image')

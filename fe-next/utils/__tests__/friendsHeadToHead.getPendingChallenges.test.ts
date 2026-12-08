@@ -83,3 +83,28 @@ describe('getPendingChallenges — challenger profile', () => {
     expect(c.challengerAvatarEmoji).toBe('😊');
   });
 });
+
+describe('getPendingChallenges — stale user id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    tablesRead.length = 0;
+    for (const k of Object.keys(results)) delete results[k];
+  });
+
+  it('never queries with the literal "undefined" id (Postgres 22P02)', async () => {
+    mockGetUser.mockResolvedValue({ data: { user: null } });
+
+    expect(await getPendingChallenges('undefined')).toEqual([]);
+    expect(tablesRead).not.toContain('friend_challenges');
+  });
+
+  it('falls back to the signed-in user when the caller passes "undefined"', async () => {
+    mockGetUser.mockResolvedValue({ data: { user: { id: 'me-123' } } });
+    results.friend_challenges = { data: [], error: null };
+
+    await getPendingChallenges('undefined');
+
+    expect(mockGetUser).toHaveBeenCalled();
+    expect(tablesRead).toContain('friend_challenges');
+  });
+});
