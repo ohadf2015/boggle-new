@@ -15689,6 +15689,7 @@ const en = {
       "cancelOfferRecorded": "Saved as a request. Nothing on your bill has changed.",
       "cancelOfferStillCancel": "No thanks, continue to cancellation",
       "cancelOfferError": "Couldn't apply that just now. Try again, or continue to cancellation.",
+      "cancelOfferAlreadyPaused": "Your trial was already pushed back once. You can keep it as it is, or continue to cancellation.",
       "cancelOfferDone": "Done",
       "cancelReasonPrompt": "One tap — why are you going?",
       "reasonTooExpensive": "Too expensive",

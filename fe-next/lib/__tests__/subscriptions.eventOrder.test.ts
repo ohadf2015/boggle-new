@@ -51,4 +51,35 @@ describe('upsertSubscription — an older provider event never overwrites a newe
     expect(select).not.toHaveBeenCalled();
     expect(upsert.mock.calls[0][0]).not.toHaveProperty('provider_event_at');
   });
+
+  it('an ending event for an old subscription does not end the newer live one on the row', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { upsert, client } = admin({
+      data: { provider_event_at: '2026-10-09T10:00:00Z', status: 'active', lemon_squeezy_subscription_id: 'sub_B' },
+      error: null,
+    });
+    vi.mocked(createAdminClient).mockReturnValue(client as never);
+    await upsertSubscription({ ...revoked, providerSubscriptionId: 'sub_A', eventAt: '2026-10-09T11:00:00Z', onlyForStoredSubscription: true });
+    expect(upsert).not.toHaveBeenCalled();
+  });
+
+  it('an ending event for the subscription on the row still ends it', async () => {
+    const { upsert, client } = admin({
+      data: { provider_event_at: '2026-10-09T10:00:00Z', status: 'active', lemon_squeezy_subscription_id: 'sub_1' },
+      error: null,
+    });
+    vi.mocked(createAdminClient).mockReturnValue(client as never);
+    await upsertSubscription({ ...revoked, eventAt: '2026-10-09T11:00:00Z', onlyForStoredSubscription: true });
+    expect(upsert).toHaveBeenCalledTimes(1);
+  });
+
+  it('an ending event for an old subscription still lands when the row is not live any more', async () => {
+    const { upsert, client } = admin({
+      data: { provider_event_at: '2026-10-09T10:00:00Z', status: 'canceled', lemon_squeezy_subscription_id: 'sub_B' },
+      error: null,
+    });
+    vi.mocked(createAdminClient).mockReturnValue(client as never);
+    await upsertSubscription({ ...revoked, providerSubscriptionId: 'sub_A', eventAt: '2026-10-09T11:00:00Z', onlyForStoredSubscription: true });
+    expect(upsert).toHaveBeenCalledTimes(1);
+  });
 });

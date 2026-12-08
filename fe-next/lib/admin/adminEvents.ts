@@ -65,6 +65,33 @@ export function proNotice(p: { event: 'trial' | 'paid' | 'ended'; email?: string
   };
 }
 
+export function unmappedProNotice(p: { eventType: string; email?: string | null; subscriptionId?: string | null }): AdminNotice {
+  return {
+    kind: 'pro_unmapped',
+    severity: 'high',
+    title: 'Polar Pro payment with no LexiClash account attached',
+    body: join([p.email, p.eventType, 'grant Pro by hand or link the customer']),
+    link: '/admin/teacher-pro',
+    dedupeKey: p.subscriptionId ? `pro:unmapped:${p.subscriptionId}` : undefined,
+  };
+}
+
+export function retentionRequestNotice(p: {
+  offer: 'pause' | 'discount';
+  status: string;
+  email?: string | null;
+  subscriptionId: string;
+}): AdminNotice {
+  return {
+    kind: 'pro_retention_request',
+    severity: 'high',
+    title: p.offer === 'discount' ? 'Pro teacher asked for 50% off instead of cancelling' : 'Pro teacher asked to pause instead of cancelling',
+    body: join([p.email, p.status, 'apply it in Polar']),
+    link: '/admin/teacher-pro',
+    dedupeKey: `pro:retention:${p.offer}:${p.subscriptionId}`,
+  };
+}
+
 export interface DayCounts {
   games: number;
   signups: number;

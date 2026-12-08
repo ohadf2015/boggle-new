@@ -5,16 +5,24 @@ const getAuthedUser = vi.fn();
 const checkTeacherSubscription = vi.fn();
 const setTrialEnd = vi.fn();
 const selectSingle = vi.fn();
+const priorOffers = vi.fn();
+const logSubscriptionEvent = vi.fn();
+const notifyAdmins = vi.fn();
 const isNativeAppUserAgent = vi.fn();
 
 vi.mock('@/lib/auth/getAuthedUser', () => ({ getAuthedUser: (...a: unknown[]) => getAuthedUser(...a) }));
-vi.mock('@/lib/subscriptions', () => ({ checkTeacherSubscription: (...a: unknown[]) => checkTeacherSubscription(...a) }));
+vi.mock('@/lib/subscriptions', () => ({
+  checkTeacherSubscription: (...a: unknown[]) => checkTeacherSubscription(...a),
+  logSubscriptionEvent: (...a: unknown[]) => logSubscriptionEvent(...a),
+}));
+vi.mock('@/lib/admin/adminNotifications', () => ({ notifyAdmins: (...a: unknown[]) => notifyAdmins(...a) }));
 vi.mock('@/lib/polar', () => ({ getPolarClient: () => ({ setTrialEnd }) }));
 vi.mock('@/utils/supabase/admin', () => ({
   createAdminClient: () => ({
-    from: () => ({
-      select: () => ({ eq: () => ({ single: selectSingle }) }),
-    }),
+    from: (table: string) =>
+      table === 'subscription_events'
+        ? { select: () => ({ eq: () => ({ eq: () => ({ eq: () => ({ limit: priorOffers }) }) }) }) }
+        : { select: () => ({ eq: () => ({ single: selectSingle }) }) },
   }),
 }));
 vi.mock('@/lib/native/nativeHandoff', () => ({ isNativeAppUserAgent: (...a: unknown[]) => isNativeAppUserAgent(...a) }));
@@ -48,6 +56,43 @@ describe('POST /api/subscription/retention-offer', () => {
       error: null,
     });
     setTrialEnd.mockResolvedValue(undefined);
+    priorOffers.mockResolvedValue({ data: [], error: null });
+    logSubscriptionEvent.mockResolvedValue(true);
+    notifyAdmins.mockResolvedValue(true);
+  });
+
+  it('records a trial pause durably against the subscription it moved', async () => {
+    await POST(req({ offer: 'pause' }));
+    expect(logSubscriptionEvent).toHaveBeenCalledWith({
+      userId: 'u1',
+      eventType: 'retention_offer_applied',
+      subscriptionId: 'sub_1',
+      payload: { offer: 'pause', applied: 'pause', status: 'trialing', trial_end: '2027-01-06T00:00:00.000Z' },
+    });
+  });
+
+  it('refuses a second trial pause on the same subscription, so a trial cannot be stretched forever', async () => {
+    priorOffers.mockResolvedValue({ data: [{ id: 1 }], error: null });
+    const res = await POST(req({ offer: 'pause' }));
+    expect(res.status).toBe(409);
+    expect(await res.json()).toEqual({ error: 'already_paused' });
+    expect(setTrialEnd).not.toHaveBeenCalled();
+  });
+
+  it('refuses the pause when the earlier-pause lookup fails, rather than risk a second one', async () => {
+    priorOffers.mockResolvedValue({ data: null, error: { message: 'db down' } });
+    expect((await POST(req({ offer: 'pause' }))).status).toBe(503);
+    expect(setTrialEnd).not.toHaveBeenCalled();
+  });
+
+  it('sends a discount request to the admins, so a person actually answers it', async () => {
+    await POST(req({ offer: 'discount' }));
+    expect(notifyAdmins).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'pro_retention_request', severity: 'high', link: '/admin/teacher-pro' }),
+    );
+    expect(logSubscriptionEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ eventType: 'retention_offer_applied', subscriptionId: 'sub_1', payload: expect.objectContaining({ offer: 'discount', applied: 'recorded' }) }),
+    );
   });
 
   it('pause on a trial moves the Polar trial end out one month, on the same subscription', async () => {

@@ -109,6 +109,17 @@ describe('TeacherCancelOfferDialog', () => {
     expect(screen.getByTestId('cancel-offer-dialog')).toBeInTheDocument();
   });
 
+  it('a trial already paused once says so instead of a generic error', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 409,
+      json: async () => ({ error: 'already_paused' }),
+    } as Response);
+    render(<TeacherCancelOfferDialog status="trialing" manageHref={PORTAL} external onClose={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('cancel-offer-pause'));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('teacher.subscription.cancelOfferAlreadyPaused'));
+  });
+
   it('discount copy carries the price and the half price', () => {
     render(<TeacherCancelOfferDialog status="trialing" manageHref={PORTAL} external onClose={vi.fn()} />);
     expect(screen.getByTestId('cancel-offer-discount')).toHaveTextContent(

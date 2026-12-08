@@ -32,6 +32,8 @@ export interface TeacherSubscription {
   source: SubscriptionSource
   /** Set only for an admin grant whose deadline has passed (the row still says pro/active). */
   grant_expired: boolean
+  /** The read failed: callers that gate on Pro must answer "try again", not "upgrade". */
+  lookup_failed?: boolean
 }
 
 /**
@@ -57,7 +59,9 @@ export async function checkTeacherSubscription(
   // No subscription record → free tier
   if (error || !data) {
     const freeConfig = getTierConfig('free')
+    const lookupFailed = !!error && (error as { code?: string }).code !== 'PGRST116'
     return {
+      ...(lookupFailed ? { lookup_failed: true } : {}),
       tier: 'free',
       status: 'active',
       classes_limit: freeConfig.classes_limit,
@@ -254,6 +258,7 @@ export async function upsertSubscription({
   currentPeriodEnd,
   cancelAtPeriodEnd,
   eventAt,
+  onlyForStoredSubscription,
 }: {
   userId: string
   tier: Tier
@@ -265,22 +270,37 @@ export async function upsertSubscription({
   cancelAtPeriodEnd?: boolean
   /** Provider `modified_at` of the event; an older event than the row's is dropped. */
   eventAt?: string | null
+  /** For ending events: drop it when the row holds a different, still-live subscription. */
+  onlyForStoredSubscription?: boolean
 }): Promise<void> {
   // Called only from the payment webhooks, where there is no user session — the
   // request-scoped client is `anon` there, and `subscriptions` grants writes to
   // service_role only, so this upsert was refused by RLS and threw.
   const supabase = createAdminClient() ?? (await createClient())
 
-  if (eventAt) {
+  if (eventAt || onlyForStoredSubscription) {
     // Webhooks arrive out of order; a delayed `updated` after a `revoked` must not resurrect Pro.
     const { data: current, error: readError } = await supabase
       .from('subscriptions')
-      .select('provider_event_at')
+      .select(onlyForStoredSubscription ? 'provider_event_at,status,lemon_squeezy_subscription_id' : 'provider_event_at')
       .eq('user_id', userId)
       .maybeSingle()
-    const lastAt = !readError ? (current as { provider_event_at?: string | null } | null)?.provider_event_at : null
-    if (lastAt && Date.parse(lastAt) > Date.parse(eventAt)) {
+    const row = !readError
+      ? (current as { provider_event_at?: string | null; status?: string | null; lemon_squeezy_subscription_id?: string | null } | null)
+      : null
+    const lastAt = row?.provider_event_at
+    if (eventAt && lastAt && Date.parse(lastAt) > Date.parse(eventAt)) {
       console.warn('[Subscription] Skipping out-of-order provider event', { userId, eventAt, lastAt })
+      return
+    }
+    const storedId = row?.lemon_squeezy_subscription_id
+    const storedLive = row?.status === 'active' || row?.status === 'trialing'
+    if (onlyForStoredSubscription && providerSubscriptionId && storedId && storedId !== providerSubscriptionId && storedLive) {
+      console.warn('[Subscription] Skipping ending event for a subscription the row no longer holds', {
+        userId,
+        providerSubscriptionId,
+        storedId,
+      })
       return
     }
   }
@@ -413,7 +433,7 @@ export async function grantProFromOrder({
 
   const { data: existing, error: readError } = await supabase
     .from('subscriptions')
-    .select('tier,status,source,current_period_end')
+    .select('tier,status,source,current_period_end,provider_event_at')
     .eq('user_id', userId)
     .maybeSingle()
 
@@ -488,19 +508,22 @@ export async function grantProFromCheckout({
   }
 
   if (existing && !readError && existing.source !== 'admin_grant') {
-    const patch: Record<string, string> = {}
-    if (providerSubscriptionId && !existing.lemon_squeezy_subscription_id) {
+    const patch: Record<string, string | boolean> = {}
+    const live = existing.status === 'active' || existing.status === 'trialing'
+    // An ended row re-subscribed is a new subscription: keeping the old id would
+    // let its later cancel/revoke miss this row.
+    if (providerSubscriptionId && (!existing.lemon_squeezy_subscription_id || !live)) {
       patch.lemon_squeezy_subscription_id = providerSubscriptionId
     }
     if (providerOrderId) patch.lemon_squeezy_order_id = providerOrderId
-    if (currentPeriodEnd && !existing.current_period_end) patch.current_period_end = currentPeriodEnd
+    if (currentPeriodEnd && (!existing.current_period_end || !live)) patch.current_period_end = currentPeriodEnd
     if (existing.tier !== 'pro') patch.tier = 'pro'
+    if (!live) patch.cancel_at_period_end = false
     // hasPro requires tier=pro AND status active|trialing (proGrant.ts). A
     // revoked/canceled/past_due row that only gets tier flipped stays unpaid
     // in the product while checkout telemetry already fired. Paid completion
     // also upgrades trialing → active. Never downgrade active → trialing, and
     // never write a null period end (that wipe is why this is a patch).
-    const live = existing.status === 'active' || existing.status === 'trialing'
     if (status === 'active' && existing.status !== 'active') {
       patch.status = 'active'
     } else if (!live) {

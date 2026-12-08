@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
-import { checkTeacherSubscription } from '@/lib/subscriptions';
+import { checkTeacherSubscription, logSubscriptionEvent } from '@/lib/subscriptions';
+import { notifyAdmins } from '@/lib/admin/adminNotifications';
+import { retentionRequestNotice } from '@/lib/admin/adminEvents';
 import { getPolarClient } from '@/lib/polar';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { isNativeAppUserAgent } from '@/lib/native/nativeHandoff';
@@ -20,8 +22,9 @@ import { addMonthsUtc, type RetentionOfferKind } from '@/lib/education/teacherCa
  * - `pause` on an ACTIVE plan and every `discount` have no live call in the
  *   current billing client yet (Polar needs a pause primitive / a configured
  *   discount object applied via PATCH — see PR). Those are RECORDED only:
- *   the acceptance is durably captured server-side so the provider wiring has
- *   an audit trail, and the dialog says the offer "is being set up".
+ *   the acceptance is logged to subscription_events and sent to the admins, who
+ *   apply it by hand; the dialog says nothing on the bill has changed yet.
+ * - A trial is paused at most once per subscription.
  *
  * Read-only on plans/prices: no checkout, no product or price change.
  */
@@ -32,6 +35,8 @@ function emitOffer(userId: string, args: { offer: RetentionOfferKind; status: st
     /* analytics never blocks the offer */
   }
 }
+
+const RETENTION_EVENT = 'retention_offer_applied';
 
 export async function POST(request: NextRequest) {
   if (isNativeAppUserAgent(request.headers.get('user-agent'))) {
@@ -68,6 +73,15 @@ export async function POST(request: NextRequest) {
   const status = (data?.status as string | undefined) ?? sub.status;
 
   if (offer === 'pause' && status === 'trialing') {
+    const { data: prior, error: priorError } = await admin
+      .from('subscription_events')
+      .select('id')
+      .eq('user_id', user.id)
+      .eq('event_type', RETENTION_EVENT)
+      .eq('subscription_id', subscriptionId)
+      .limit(1);
+    if (priorError) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
+    if ((prior ?? []).length > 0) return NextResponse.json({ error: 'already_paused' }, { status: 409 });
     const base =
       typeof data?.current_period_end === 'string' && data.current_period_end
         ? data.current_period_end
@@ -79,10 +93,27 @@ export async function POST(request: NextRequest) {
       logger.error('[RetentionOffer] Polar refused to move the trial end:', err);
       return NextResponse.json({ error: 'provider_error' }, { status: 502 });
     }
+    await logSubscriptionEvent({
+      userId: user.id,
+      eventType: RETENTION_EVENT,
+      subscriptionId,
+      payload: { offer, applied: 'pause', status, trial_end: trialEnd },
+    });
     emitOffer(user.id, { offer, status, applied: 'pause' });
     return NextResponse.json({ ok: true, applied: 'pause', trial_end: trialEnd });
   }
 
+  await logSubscriptionEvent({
+    userId: user.id,
+    eventType: RETENTION_EVENT,
+    subscriptionId,
+    payload: { offer, applied: 'recorded', status },
+  });
+  try {
+    await notifyAdmins(retentionRequestNotice({ offer, status, email: user.email ?? null, subscriptionId }));
+  } catch (err) {
+    logger.error('[RetentionOffer] admin notification threw:', err);
+  }
   emitOffer(user.id, { offer, status, applied: 'recorded' });
   logger.log(`[RetentionOffer] ${offer} offer for ${user.id} (status ${status}) recorded — no live provider call wired yet`);
   return NextResponse.json({ ok: true, applied: 'recorded' });

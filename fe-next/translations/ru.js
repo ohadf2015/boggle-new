@@ -16121,6 +16121,7 @@ const ru = {
       "cancelOfferRecorded": "Сохранили как запрос. Счёт не изменился.",
       "cancelOfferStillCancel": "Нет, спасибо, продолжить отмену",
       "cancelOfferError": "Сейчас не получилось применить. Попробуйте ещё раз или продолжите отмену.",
+      "cancelOfferAlreadyPaused": "Вы уже один раз отложили пробный период. Можно оставить его как есть или продолжить отмену.",
       "cancelOfferDone": "Готово",
       "cancelReasonPrompt": "Одно нажатие — почему уходите?",
       "reasonTooExpensive": "Слишком дорого",
