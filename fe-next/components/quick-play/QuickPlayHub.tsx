@@ -13,6 +13,7 @@ import { useOverlayQuietZoneClaim } from '@/lib/overlayQuietZone';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAnnouncer } from '@/components/GameAnnouncer';
 import posthog from '@/lib/analytics/lazyPosthog';
+import { trackGrowthEvent, trackModeSelected } from '@/utils/growthTracking';
 import { QuickModeAdapter } from './adapters/QuickModeAdapter';
 import { preloadQuickMode } from './adapters/preloadQuickMode';
 import type { QuickRival } from './QuickPlayResults';
@@ -308,6 +309,11 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
     if (sel === 'random' && !activeChallenge) {
       posthog.capture('quick_play_mode_selected', { mode, method: 'random', roundIndex });
     }
+    /* growth: twin of the raw capture above — without it the growth: funnel
+       the bail analysis queries saw 3 mode_selected against 31 quick_play_bail
+       in 7d. Fired BEFORE bailRef arms step='mode_selected', so a bail at that
+       step can never precede its mode_selected. */
+    trackModeSelected(mode, 'quick_play');
     bailRef.current = { step: 'mode_selected', mode, roundIndex };
     setRateLimited(false);
     setPhase('loading');
@@ -318,6 +324,7 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
        into fetch start / success / failure / round actually on screen, so the
        drop-off gets a named step instead of a shrug. */
     posthog.capture('quick_play_board_fetch_started', { mode, roundIndex });
+    trackGrowthEvent('board_fetch_started', { gameMode: mode, roundIndex });
     bailRef.current = { step: 'board_loading', mode, roundIndex };
     let fetchFailure: { reason: 'http' | 'invalid_payload'; status?: number } | null = null;
     try {
@@ -355,6 +362,11 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
         roundIndex,
         durationSec: round.durationSec,
         ...(variant ? { variant } : {}),
+      });
+      trackGrowthEvent('round_started', {
+        gameMode: round.mode ?? mode,
+        roundIndex,
+        durationSec: round.durationSec,
       });
       bailRef.current = { step: 'round_started', mode, roundIndex };
     } catch {
@@ -455,6 +467,11 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
           coins: out.coins,
           xp: out.xp,
           percentile: out.percentileToday,
+          roundIndex,
+        });
+        trackGrowthEvent('round_completed', {
+          gameMode: r.mode,
+          scorePct: r.scorePct,
           roundIndex,
         });
         if (challenge) {
