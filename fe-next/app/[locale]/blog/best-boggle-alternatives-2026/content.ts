@@ -34,7 +34,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
 
 So naturally, I've spent an embarrassing amount of time and money trying every digital alternative to Boggle that promises to capture that feeling. Most of them don't. Some actively anger me. A handful are genuinely great.
 
-Below is my completely honest, occasionally unhinged ranking of the best alternatives to Boggle and other word games in 2026.`,
+Below is my completely honest, occasionally unhinged ranking of the games most similar to Boggle, plus a few other word games worth your time in 2026.`,
       },
       {
         slug: 'what-makes-good-word-game',
@@ -129,7 +129,7 @@ Verdict: Most fun I've had with a word game since physical Boggle. Not perfect, 
       },
       {
         slug: 'comparison',
-        title: 'The quick comparison',
+        title: 'How the games similar to Boggle compare',
         content: `For raw gameplay, pick Wordle for logic puzzles, Word Blitz for pure speed and LexiClash for depth and variety. Words With Friends has the biggest community (bring your wallet), Wordscapes is the one for relaxing, and Boggle With Friends is the one that makes you feel betrayed by capitalism.
 
 What matters most to me when evaluating alternatives: does the game respect my time investment and my wallet? Let me break it down.
