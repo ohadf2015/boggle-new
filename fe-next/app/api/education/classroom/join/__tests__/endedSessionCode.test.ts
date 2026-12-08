@@ -16,6 +16,30 @@ const redis = {
 };
 vi.mock('@/backend/cache/redisCache', () => ({ getCacheClient: () => redis }));
 
+type Round = { game_code: string; classroom_id: string; completed_at: string };
+let rounds: Round[] = [];
+let roundsError: unknown = null;
+const roundsSince = vi.fn();
+vi.mock('@/utils/supabase/admin', () => ({
+  createAdminClient: () => ({
+    from: () => {
+      const q = { code: '', since: '' };
+      const chain = {
+        select: () => chain,
+        eq: (_c: string, v: string) => ((q.code = v), chain),
+        gte: (_c: string, v: string) => ((roundsSince(v), (q.since = v)), chain),
+        order: () => chain,
+        limit: () => chain,
+        maybeSingle: async () => ({
+          data: roundsError ? null : rounds.find((r) => r.game_code === q.code && r.completed_at >= q.since) ?? null,
+          error: roundsError,
+        }),
+      };
+      return chain;
+    },
+  }),
+}));
+
 import {
   lookupEndedClassroomSession,
   readEndedClassroomSession,
@@ -25,6 +49,8 @@ import {
 } from '../endedSessionCode';
 
 beforeEach(() => {
+  rounds = [];
+  roundsError = null;
   store.clear();
   sets.clear();
   vi.clearAllMocks();
@@ -52,6 +78,30 @@ describe('lookupEndedClassroomSession', () => {
     await expect(lookupEndedClassroomSession('BAD000')).resolves.toBeNull();
     redis.get.mockRejectedValueOnce(new Error('down'));
     await expect(lookupEndedClassroomSession('ABC123')).resolves.toBeNull();
+  });
+});
+
+describe('an ended class game after its live record expired', () => {
+  it('given a round of that game was played this month, then it still names the class', async () => {
+    rounds = [{ game_code: 'WECRTF', classroom_id: 'c9', completed_at: new Date(Date.now() - 2 * 86_400_000).toISOString() }];
+    await expect(readEndedClassroomSession('WECRTF')).resolves.toEqual({ classroomId: 'c9' });
+  });
+
+  it('given the only round is older than 30 days, then the code is not reused as that class', async () => {
+    rounds = [{ game_code: 'OLD123', classroom_id: 'c9', completed_at: new Date(Date.now() - 45 * 86_400_000).toISOString() }];
+    await expect(readEndedClassroomSession('OLD123')).resolves.toBeNull();
+  });
+
+  it('given a live record in Redis, then the database is not asked', async () => {
+    store.set('classroom_game:ABC123', JSON.stringify({ classroomId: 'c1', status: 'playing' }));
+    await readEndedClassroomSession('ABC123');
+    expect(roundsSince).not.toHaveBeenCalled();
+  });
+
+  it('given the database read fails, then read rejects (callers report unverified, never wrong code)', async () => {
+    roundsError = { message: 'timeout' };
+    await expect(readEndedClassroomSession('WECRTF')).rejects.toThrow();
+    await expect(lookupEndedClassroomSession('WECRTF')).resolves.toBeNull();
   });
 });
 
