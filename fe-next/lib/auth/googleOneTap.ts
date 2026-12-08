@@ -95,7 +95,10 @@ export async function exchangeGoogleOneTapCredential(
           token: credential,
           nonce: rawNonce,
         });
-        if (linked.error || !linked.data?.session) {
+        // linkIdentity's overloads return either an OAuth redirect or a session.
+        // The id-token call is the session one; narrow before reading it.
+        const linkedSession = (linked.data as { session?: unknown } | null)?.session;
+        if (linked.error || !linkedSession) {
           return { success: false, error: linked.error?.message ?? 'Could not save this class account' };
         }
         await auth.refreshSession?.();
