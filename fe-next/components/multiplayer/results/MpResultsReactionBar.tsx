@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { REACTIONS } from '@/components/game/QuickReactions';
 import { cn } from '@/lib/utils';
+import { trackGrowthEvent } from '@/utils/growthTracking';
 
 /** Server allows 2/s per socket; one tap per 600ms keeps a mashing thumb under it. */
 const TAP_GAP_MS = 600;
@@ -20,6 +21,7 @@ export function MpResultsReactionBar({ onSend, t, className }: MpResultsReaction
     if (now - lastTap.current < TAP_GAP_MS) return;
     lastTap.current = now;
     onSend(id);
+    trackGrowthEvent('reaction_sent', { reaction: id, surface: 'mp_results' });
   };
 
   return (

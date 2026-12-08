@@ -8947,6 +8947,14 @@ const en = {
     "tapToRetry": "That didn't work. Tap the button to retry."
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP claimed!",
+      "hints": "+{amount} hints added!",
+      "streak_freeze": "+{amount} streak freeze!",
+      "mystery_box": "Mystery box opened!",
+      "exclusive_title": "Exclusive title unlocked!",
+      "other": "Reward claimed!"
+    },
     "title": "Daily Loot",
     "description": "Grab coins, XP, and goodies every day.",
     "loadError": "Couldn't load loot. Try again.",

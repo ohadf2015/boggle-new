@@ -7,6 +7,8 @@ const fx = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 vi.mock('react-hot-toast', () => ({ toast: { success: fx.success, error: fx.error } }));
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k, language: 'en' }) }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'p1' } }) }));
+const track = vi.hoisted(() => vi.fn());
+vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: track }));
 vi.mock('next/dynamic', () => ({ default: () => () => null }));
 vi.mock('@/utils/authFetch', () => ({
   fetchWithAuth: vi.fn(async () => ({
@@ -26,6 +28,13 @@ describe('CalendarRewardsModal mystery box', () => {
     render(<CalendarRewardsModal isOpen onClose={() => {}} />);
     fireEvent.click(await screen.findByText('calendar.claimToday'));
     await waitFor(() => expect(fx.success).toHaveBeenCalled());
-    expect(fx.success.mock.calls[0][0]).toBe('+100 XP claimed!');
+    expect(fx.success.mock.calls[0][0]).toBe('calendar.claimed.xp');
+  });
+
+  it('reports the open and the claim, with what the box paid', async () => {
+    render(<CalendarRewardsModal isOpen onClose={() => {}} />);
+    fireEvent.click(await screen.findByText('calendar.claimToday'));
+    await waitFor(() => expect(track).toHaveBeenCalledWith('calendar_reward_claimed', expect.objectContaining({ day: 7, type: 'mystery_box', paid_type: 'xp', amount: 100 })));
+    expect(track).toHaveBeenCalledWith('calendar_opened', expect.objectContaining({ can_claim: true, current_day: 7 }));
   });
 });

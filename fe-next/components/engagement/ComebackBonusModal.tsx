@@ -7,12 +7,13 @@
  * Displayed on first load when eligible, lets player claim before playing.
  */
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, Zap, Sparkles, Shield, Crown, Check, AlertCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { postWithAuth } from '@/utils/authFetch';
 import { captureApiError } from '@/utils/sentry';
+import { trackGrowthEvent } from '@/utils/growthTracking';
 import type { ComebackTier } from '@/shared/types/engagement';
 import { SilentVideo } from '@/components/ui/SilentVideo';
 
@@ -43,6 +44,11 @@ export function ComebackBonusModal({ isOpen, daysAway, tier, playerName, onClose
 
   useFocusTrap(dialogRef, isOpen, onClose);
 
+  const eventProps = { days_away: daysAway, multiplier: tier.xpMultiplier };
+  useEffect(() => {
+    if (isOpen) trackGrowthEvent('comeback_bonus_shown', { days_away: daysAway, multiplier: tier.xpMultiplier });
+  }, [isOpen, daysAway, tier.xpMultiplier]);
+
   const exhausted = attempts >= MAX_CLAIM_ATTEMPTS;
 
   const handleClaim = async () => {
@@ -53,6 +59,7 @@ export function ComebackBonusModal({ isOpen, daysAway, tier, playerName, onClose
       const response = await postWithAuth('/api/engagement/comeback');
       if (response.ok) {
         setClaimState('success');
+        trackGrowthEvent('comeback_bonus_claimed', eventProps);
         setTimeout(() => onClaimed(), 1800);
       } else {
         if (response.status >= 500) {

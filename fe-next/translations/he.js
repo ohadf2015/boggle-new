@@ -9463,6 +9463,14 @@ const he = {
     "tapToRetry": "משהו השתבש. לחצו על הכפתור כדי לנסות שוב."
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP נאספו!",
+      "hints": "+{amount} רמזים נוספו!",
+      "streak_freeze": "+{amount} הקפאת רצף!",
+      "mystery_box": "קופסת ההפתעה נפתחה!",
+      "exclusive_title": "תואר בלעדי נפתח!",
+      "other": "הפרס נאסף!"
+    },
     "title": "פרסים יומיים",
     "description": "אספו מטבעות, XP ופריטים מיוחדים בכל יום",
     "loadError": "טעינת הפרסים נכשלה. נסו שוב.",
