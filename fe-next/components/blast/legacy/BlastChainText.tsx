@@ -13,7 +13,7 @@ interface BlastChainTextProps {
 
 const TIERS = [
   null, // 0 - hidden
-  { key: 'blast.chain.cascade', color: 'text-yellow-300', glow: 'rgba(255,215,0,0.4)', scale: 0.85 },
+  { key: 'blast.chain.cascade', color: 'text-neo-yellow', glow: 'rgba(122,162,255,0.4)', scale: 0.85 },
   { key: 'blast.chain.double', color: 'text-neo-cyan', glow: 'rgba(0,255,255,0.4)', scale: 1.0 },
   { key: 'blast.chain.triple', color: 'text-neo-lime', glow: 'rgba(191,255,0,0.4)', scale: 1.2 },
   { key: 'blast.chain.mega', color: 'text-neo-pink', glow: 'rgba(255,20,147,0.4)', scale: 1.4 },

@@ -591,7 +591,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
         {activeTab === 'friends' && (
           <div className="space-y-4">
             {pendingChallenges.length > 0 && (
-              <div className={cn('p-3 rounded-neo border-2', isDark ? 'bg-neo-lime/20 border-neo-lime/40' : 'bg-yellow-50 border-yellow-300')}>
+              <div className={cn('p-3 rounded-neo border-2', isDark ? 'bg-neo-lime/20 border-neo-lime/40' : 'bg-neo-yellow/15 border-neo-yellow')}>
                 <div className="flex items-center gap-2 mb-2">
                   <Target className="w-4 h-4 text-neo-lime" />
                   <span className={cn('font-bold text-sm', isDark ? 'text-white' : 'text-gray-900')}>

@@ -9,7 +9,7 @@ const TONE_STOPS: Record<HaloTone, { inner: string; mid: string }> = {
   'pink-cyan': { inner: 'rgba(255,20,147,1)', mid: 'rgba(0,255,255,1)' },
   'lime-cyan': { inner: 'rgba(191,255,0,1)', mid: 'rgba(0,255,255,1)' },
   'purple-pink': { inner: 'rgba(139,92,246,1)', mid: 'rgba(255,20,147,1)' },
-  'yellow-orange': { inner: 'rgba(255,225,53,1)', mid: 'rgba(255,107,53,1)' },
+  'yellow-orange': { inner: 'rgba(122,162,255,1)', mid: 'rgba(255,107,53,1)' },
 };
 
 const INTENSITY: Record<HaloIntensity, { innerAlpha: number; midAlpha: number; blur: number; scaleHi: number }> = {

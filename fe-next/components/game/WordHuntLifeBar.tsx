@@ -21,7 +21,7 @@ interface WordHuntLifeBarProps {
 function getLifeColors(pct: number) {
   // Heart background and glow tier (CSS classes still needed for heart bg)
   if (pct > 66) return { heart: 'bg-emerald-500', glow: '' };
-  if (pct > 33) return { heart: 'bg-amber-500', glow: '' };
+  if (pct > 33) return { heart: 'bg-neo-yellow-hover', glow: '' };
   return { heart: 'bg-red-500', glow: 'life-bar-danger-glow' };
 }
 
@@ -32,7 +32,7 @@ function interpolateBarColor(pct: number): { from: string; via: string; to: stri
   // Red tier:   red-500      → rose-500   → red-600
   // We keep Tailwind classes for simplicity but blend at boundaries
   if (pct > 70) return { from: 'from-emerald-400', via: 'via-green-400', to: 'to-emerald-500' };
-  if (pct > 58) return { from: 'from-emerald-400', via: 'via-yellow-300', to: 'to-amber-400' };
+  if (pct > 58) return { from: 'from-emerald-400', via: 'via-neo-yellow', to: 'to-neo-yellow' };
   if (pct > 42) return { from: 'from-amber-400', via: 'via-yellow-400', to: 'to-orange-400' };
   if (pct > 28) return { from: 'from-orange-400', via: 'via-orange-500', to: 'to-red-400' };
   return { from: 'from-red-500', via: 'via-rose-500', to: 'to-red-600' };

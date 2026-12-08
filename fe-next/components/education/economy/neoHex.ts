@@ -3,7 +3,7 @@ export const NEO_HEX = {
   lime: '#bfff00',
   pink: '#ff1493',
   cyan: '#00ffff',
-  yellow: '#ffe135',
+  yellow: '#7aa2ff',
   orange: '#ff6b35',
   cream: '#fffef0',
   white: '#ffffff',

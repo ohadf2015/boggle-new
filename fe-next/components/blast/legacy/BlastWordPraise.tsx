@@ -37,7 +37,7 @@ const PRAISE_TIERS: (PraiseTier | null)[] = [
   null, null, null, null, // 0-3: no praise
   { key: 'blast.praise.nice',      fill: 'bg-neo-cyan',   hex: '#00FFFF', icon: Sparkles, scale: 0.78, rays: false, sparks: false }, // 4
   { key: 'blast.praise.great',     fill: 'bg-neo-lime',   hex: '#BFFF00', icon: Zap,      scale: 0.9,  rays: false, sparks: false }, // 5
-  { key: 'blast.praise.brilliant', fill: 'bg-yellow-300', hex: '#FDE047', icon: Star,     scale: 1.05, rays: true,  sparks: false }, // 6
+  { key: 'blast.praise.brilliant', fill: 'bg-neo-yellow', hex: '#7AA2FF', icon: Star,     scale: 1.05, rays: true,  sparks: false }, // 6
   { key: 'blast.praise.amazing',   fill: 'bg-neo-pink',   hex: '#FF1493', icon: Flame,    scale: 1.18, rays: true,  sparks: false }, // 7
   { key: 'blast.praise.legendary', fill: 'bg-neo-purple', hex: '#C084FC', icon: Crown,    scale: 1.34, rays: true,  sparks: true  }, // 8+
 ];

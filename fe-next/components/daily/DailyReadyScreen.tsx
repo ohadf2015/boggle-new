@@ -221,7 +221,7 @@ const DailyReadyScreenInner: React.FC<DailyReadyScreenProps> = ({
             transition={{ delay: 0.05, type: 'spring', stiffness: 400, damping: 22 }}
             className="inline-flex items-center gap-2"
           >
-            <Target className="w-6 h-6 text-amber-500" />
+            <Target className="w-6 h-6 text-neo-yellow-hover" />
             <span className="text-2xl font-black text-neo-white uppercase tracking-wide">
               {t('daily.badge')}
             </span>

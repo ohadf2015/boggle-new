@@ -110,7 +110,7 @@ describe('GameBadge', () => {
         <GameBadge variant="rank">Rank 1</GameBadge>
       );
       const badge = container.querySelector('span');
-      expect(badge).toHaveClass('bg-amber-400');
+      expect(badge).toHaveClass('bg-neo-yellow');
     });
 
     it('should render score-success variant', () => {
@@ -429,7 +429,7 @@ describe('GameBadge', () => {
 
       expect(screen.getByText('Rank 1/100')).toBeInTheDocument();
       expect(container.querySelector('svg')).toBeInTheDocument();
-      expect(container.querySelector('.bg-amber-400')).toBeInTheDocument();
+      expect(container.querySelector('.bg-neo-yellow')).toBeInTheDocument();
     });
 
     it('should render score success badge', () => {

@@ -74,7 +74,7 @@ export function CoinBalance({
         // Neo-brutalist styling
         'border-3 border-neo-black shadow-hard',
         // Premium gold gradient
-        'bg-linear-to-br from-amber-300 via-yellow-400 to-amber-500',
+        'bg-linear-to-br from-neo-yellow via-neo-yellow to-neo-yellow-hover',
         // Size-specific classes
         sizeClasses[size],
         className
@@ -109,7 +109,7 @@ export function CoinBalance({
         <Coins
           className={cn(
             iconSizes[size],
-            'text-amber-700 drop-shadow-xs'
+            'text-neo-yellow-dark drop-shadow-xs'
           )}
           aria-hidden="true"
           strokeWidth={2.5}
@@ -119,7 +119,7 @@ export function CoinBalance({
       {/* Coin count with enhanced styling */}
       <span className={cn(
         "relative z-10 font-black tracking-tight",
-        "text-amber-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]"
+        "text-neo-yellow-dark drop-shadow-[0_1px_0_rgba(255,255,255,0.5)]"
       )}>
         {safeToLocaleString(coins, language)}
       </span>
@@ -142,14 +142,14 @@ export function CoinBalance({
           <Sparkles
             className={cn(
               sparkleIconSizes[size],
-              'text-amber-600'
+              'text-neo-yellow-dark'
             )}
           />
         </m.div>
       )}
 
       {/* Bottom edge highlight for depth */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-linear-to-r from-amber-600/50 via-amber-500/30 to-amber-600/50" />
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-linear-to-r from-neo-yellow-dark/50 via-neo-yellow-hover/30 to-neo-yellow-dark/50" />
     </div>
   );
 

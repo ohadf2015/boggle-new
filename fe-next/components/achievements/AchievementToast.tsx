@@ -70,10 +70,10 @@ function AchievementToastContent({ payload, isVisible }: AchievementToastContent
   const tierColors = tier ? TIER_COLORS[tier] : TIER_COLORS.BRONZE;
   const tierStyle = getTierToastStyle(tier);
   const tierConfettiPalette: Record<string, string[]> = {
-    BRONZE: ['#CD7F32', '#FFE135', '#8B4513', '#FFFFFF'],
+    BRONZE: ['#CD7F32', '#7AA2FF', '#8B4513', '#FFFFFF'],
     SILVER: ['#C0C0C0', '#00FFFF', '#FFFFFF', '#BFFF00'],
-    GOLD: ['#FFD700', '#FFE135', '#FF6B35', '#FFFFFF', '#BFFF00'],
-    PLATINUM: ['#E5E4E2', '#9370DB', '#FF1493', '#00FFFF', '#FFE135', '#BFFF00'],
+    GOLD: ['#FFD700', '#7AA2FF', '#FF6B35', '#FFFFFF', '#BFFF00'],
+    PLATINUM: ['#E5E4E2', '#9370DB', '#FF1493', '#00FFFF', '#7AA2FF', '#BFFF00'],
   };
 
   // Play sound and confetti on mount (only once). Rarer tiers get more particles.
@@ -88,7 +88,7 @@ function AchievementToastContent({ payload, isVisible }: AchievementToastContent
         origin: { y: 0.18, x: 0.5 },
         colors: tier
           ? tierConfettiPalette[tier]
-          : ['#BFFF00', '#00FFFF', '#FFE135', '#FF6B35', '#FF1493'],
+          : ['#BFFF00', '#00FFFF', '#7AA2FF', '#FF6B35', '#FF1493'],
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

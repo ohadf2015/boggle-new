@@ -60,7 +60,7 @@ import { Confetti } from '../primitives/Confetti';
 
 describe('BackgroundGlow', () => {
   it('should render glow element with testid', () => {
-    render(<BackgroundGlow color="#FFE135" opacity={0.8} />);
+    render(<BackgroundGlow color="#7AA2FF" opacity={0.8} />);
     const glow = screen.getByTestId('background-glow');
     expect(glow).toBeInTheDocument();
   });
@@ -82,7 +82,7 @@ describe('BackgroundGlow', () => {
 describe('ParticleLayer', () => {
   it('should render correct number of particles', () => {
     render(
-      <ParticleLayer count={15} color="#FFE135" frame={60} width={1280} height={720} />
+      <ParticleLayer count={15} color="#7AA2FF" frame={60} width={1280} height={720} />
     );
     const particles = screen.getAllByTestId('particle');
     expect(particles).toHaveLength(15);
@@ -120,7 +120,7 @@ describe('StatItem', () => {
 
 describe('SparkleField', () => {
   it('should render correct number of sparkles with seeded placement', () => {
-    render(<SparkleField count={10} color="#FFE135" seed={42} frame={60} />);
+    render(<SparkleField count={10} color="#7AA2FF" seed={42} frame={60} />);
     const sparkles = screen.getAllByTestId('sparkle');
     expect(sparkles).toHaveLength(10);
   });
@@ -166,12 +166,12 @@ describe('FlashEffect', () => {
 
 describe('ExplosionRing', () => {
   it('should render ring-3 element', () => {
-    render(<ExplosionRing frame={15} color="#FFE135" delay={0} size={100} />);
+    render(<ExplosionRing frame={15} color="#7AA2FF" delay={0} size={100} />);
     const ring = screen.getByTestId('explosion-ring');
     expect(ring).toBeInTheDocument();
     // jsdom may convert hex to rgb
     const border = ring.style.border.toLowerCase();
-    expect(border.includes('#ffe135') || border.includes('rgb(255, 225, 53)')).toBe(true);
+    expect(border.includes('#7aa2ff') || border.includes('rgb(122, 162, 255)')).toBe(true);
   });
 });
 
@@ -189,7 +189,7 @@ describe('ShatterFragment', () => {
 describe('TitleReveal', () => {
   it('should render title text', () => {
     render(
-      <TitleReveal text="VICTORY!" color="#FFE135" fontSize={96} frame={30} fps={30} />
+      <TitleReveal text="VICTORY!" color="#7AA2FF" fontSize={96} frame={30} fps={30} />
     );
     expect(screen.getByText('VICTORY!')).toBeInTheDocument();
   });
@@ -205,7 +205,7 @@ describe('TitleReveal', () => {
 describe('StatsPanel', () => {
   it('should render children inside panel', () => {
     render(
-      <StatsPanel borderColor="#FFE135" frame={60} fps={30}>
+      <StatsPanel borderColor="#7AA2FF" frame={60} fps={30}>
         <div data-testid="child">Test Child</div>
       </StatsPanel>
     );

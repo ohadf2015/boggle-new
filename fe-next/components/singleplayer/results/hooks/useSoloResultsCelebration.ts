@@ -5,11 +5,11 @@ import type { SinglePlayerMode, SinglePlayerResultsData } from '../../SinglePlay
 
 // Neo palette hex, same values as RANK_COLORS / VICTORY_COLORS in confettiUtils (kept local: callers' test mocks only stub fireConfetti).
 const RANK_COLORS: Record<number, string[]> = {
-  1: ['#FFE135', '#BFFF00', '#00FFFF', '#FF1493'],
+  1: ['#7AA2FF', '#BFFF00', '#00FFFF', '#FF1493'],
   2: ['#C0C0C0', '#00FFFF', '#BFFF00', '#FF1493'],
-  3: ['#FF6B35', '#FF1493', '#FFE135'],
+  3: ['#FF6B35', '#FF1493', '#7AA2FF'],
 };
-const VICTORY_COLORS = ['#BFFF00', '#FFE135', '#00FFFF', '#FF1493'];
+const VICTORY_COLORS = ['#BFFF00', '#7AA2FF', '#00FFFF', '#FF1493'];
 
 interface Options {
   results: SinglePlayerResultsData;

@@ -235,7 +235,7 @@ const FirstWinSignupModal: React.FC<FirstWinSignupModalProps> = ({
               <div className="flex items-start gap-3">
                 {!isMultiGamesVariant && (
                   <Trophy
-                    className="text-yellow-500 shrink-0 mt-0.5 drop-shadow-[0_0_12px_rgb(234_179_8/0.45)]"
+                    className="text-neo-yellow-hover shrink-0 mt-0.5 drop-shadow-[0_0_12px_rgb(122_162_255/0.45)]"
                     size={36}
                     aria-hidden
                   />
@@ -260,7 +260,7 @@ const FirstWinSignupModal: React.FC<FirstWinSignupModalProps> = ({
                   <p
                     className={cn(
                       'text-xs mt-1.5 font-semibold',
-                      isDarkMode ? 'text-amber-200/90' : 'text-amber-800',
+                      isDarkMode ? 'text-neo-yellow/90' : 'text-neo-yellow-hover',
                     )}
                   >
                     {t('auth.firstWin.quickSave')}
@@ -316,8 +316,8 @@ const FirstWinSignupModal: React.FC<FirstWinSignupModalProps> = ({
         className={cn(
           'max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl',
           isDarkMode
-            ? 'bg-neo-navy border border-yellow-500/30'
-            : 'bg-white border border-yellow-400/50',
+            ? 'bg-neo-navy border border-neo-yellow-hover/30'
+            : 'bg-white border border-neo-yellow/50',
         )}
       >
         <DialogHeader variant="gradient" customBg="bg-transparent" className="border-b-0 p-0">
@@ -325,7 +325,7 @@ const FirstWinSignupModal: React.FC<FirstWinSignupModalProps> = ({
         </DialogHeader>
 
         <DialogBody className="relative p-6 pt-0">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-linear-to-b from-yellow-500/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-linear-to-b from-neo-yellow-hover/20 to-transparent rounded-full blur-3xl pointer-events-none" />
 
           <Reveal noSlide className="flex justify-center mb-4">
             <div className="relative">
@@ -337,17 +337,17 @@ const FirstWinSignupModal: React.FC<FirstWinSignupModalProps> = ({
                 transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
               >
                 <Trophy
-                  className="text-6xl text-yellow-500 drop-shadow-[0_0_20px_rgb(234_179_8/0.5)]"
+                  className="text-6xl text-neo-yellow-hover drop-shadow-[0_0_20px_rgb(122_162_255/0.5)]"
                   size={64}
                 />
               </m.div>
               <m.div
-                className="absolute -top-2 -right-2 rtl:-right-auto rtl:-left-2 w-4 h-4 bg-yellow-300 rounded-full"
+                className="absolute -top-2 -right-2 rtl:-right-auto rtl:-left-2 w-4 h-4 bg-neo-yellow rounded-full"
                 animate={{ scale: [0, 1, 0], opacity: [0, 1, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
               />
               <m.div
-                className="absolute -top-1 -left-3 rtl:-left-auto rtl:-right-3 w-3 h-3 bg-yellow-400 rounded-full"
+                className="absolute -top-1 -left-3 rtl:-left-auto rtl:-right-3 w-3 h-3 bg-neo-yellow rounded-full"
                 animate={{ scale: [0, 1, 0], opacity: [0, 1, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
               />

@@ -96,7 +96,7 @@ const participant = (over: Partial<DailyParticipant>): DailyParticipant => ({
   guest_fingerprint: null,
   display_name: 'Player',
   avatar_emoji: '🎯',
-  avatar_color: '#FFE135',
+  avatar_color: '#7AA2FF',
   country_code: 'IL',
   language: 'he',
   score: 100,

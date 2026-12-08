@@ -119,7 +119,7 @@ export const ResultsInfoCards = memo(function ResultsInfoCards({
         {trend && (
           <div className="flex items-center gap-4 mb-3">
             <div className="flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-amber-400" />
+              <Zap className="w-3.5 h-3.5 text-neo-yellow" />
               <div>
                 <span className="text-sm font-black text-white">{trend.bestScore}</span>
                 <span className="text-[9px] text-white block font-bold uppercase">{t('results.best')}</span>
@@ -202,14 +202,14 @@ export const ResultsInfoCards = memo(function ResultsInfoCards({
             <div className="flex items-center gap-3">
               <div className={cn(
                 'w-10 h-10 sm:w-12 sm:h-12 rounded-neo border-2 flex items-center justify-center',
-                isAuthenticated ? 'bg-neo-lime/20 border-neo-lime/30 text-neo-lime' : 'bg-white/10 border-white/10 text-amber-400',
+                isAuthenticated ? 'bg-neo-lime/20 border-neo-lime/30 text-neo-lime' : 'bg-white/10 border-white/10 text-neo-yellow',
               )}>
                 {isAuthenticated ? <Coins className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
               </div>
               <div>
                 <span className={cn(
                   'font-black text-lg',
-                  isAuthenticated ? 'text-neo-lime' : 'text-amber-400',
+                  isAuthenticated ? 'text-neo-lime' : 'text-neo-yellow',
                 )}>
                   +{safeToLocaleString(coins, language)}
                 </span>

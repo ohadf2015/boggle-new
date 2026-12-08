@@ -43,7 +43,7 @@ const EVENT_CONFIG: Record<RoundEventType, {
     warningText: 'roundEvent.lightningWarning',
     effectText: 'roundEvent.lightningEffect',
     icon: '⚡',
-    warningBg: 'bg-linear-to-r from-indigo-900/95 via-purple-900/95 to-indigo-900/95 border-yellow-300',
+    warningBg: 'bg-linear-to-r from-indigo-900/95 via-purple-900/95 to-indigo-900/95 border-neo-yellow',
     warningGlow: 'shadow-[0_0_60px_rgba(250,204,21,0.8),0_0_120px_rgba(250,204,21,0.3)]',
   },
   meteor: {

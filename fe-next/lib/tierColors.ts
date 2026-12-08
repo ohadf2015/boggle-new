@@ -21,7 +21,7 @@ export interface TierColor {
 const TIER_COLORS: Record<string, TierColor> = {
   Bronze:      { text: 'text-[#CD7F32]',  border: 'border-[#CD7F32]',  bg: 'bg-[#CD7F32]',  hex: '#CD7F32' },
   Silver:      { text: 'text-neo-cream',  border: 'border-neo-cream',  bg: 'bg-neo-cream',  hex: '#FFFEF0' },
-  Gold:        { text: 'text-neo-yellow', border: 'border-neo-yellow', bg: 'bg-neo-yellow', hex: '#FFE135' },
+  Gold:        { text: 'text-tier-gold', border: 'border-tier-gold', bg: 'bg-tier-gold', hex: '#FFD700' },
   Platinum:    { text: 'text-neo-cyan-light', border: 'border-neo-cyan-light', bg: 'bg-neo-cyan-light', hex: '#80FFFF' },
   Diamond:     { text: 'text-neo-cyan',   border: 'border-neo-cyan',   bg: 'bg-neo-cyan',   hex: '#00FFFF' },
   Master:      { text: 'text-neo-pink',   border: 'border-neo-pink',   bg: 'bg-neo-pink',   hex: '#FF1493' },

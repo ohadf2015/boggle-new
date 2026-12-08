@@ -250,7 +250,7 @@ const FloatingCoinAnimation = memo<FloatingCoinAnimationProps>(({
         {[...Array(6)].map((_, i) => (
           <m.div
             key={`sparkle-${i}`}
-            className="absolute w-2 h-2 rounded-full bg-yellow-300"
+            className="absolute w-2 h-2 rounded-full bg-neo-yellow"
             style={{
               left: startPosition?.x ?? '50%',
               top: startPosition?.y ?? '35%',

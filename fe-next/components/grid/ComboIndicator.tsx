@@ -201,9 +201,9 @@ const ComboIndicator: React.FC<ComboIndicatorProps> = ({
   const displayText = `+${visibleCombo}`;
 
   const sparkleColors = isRainbow
-    ? ['#FF3366', '#FFE135', '#00FFFF', '#FF1493', '#BFFF00']
-    : ['#FFD700', '#FF6B35', '#FF3366', '#FFE135'];
-  const confettiColors = ['#FF3366', '#00FFFF', '#FFE135', '#BFFF00', '#FF6B35', '#FF1493'];
+    ? ['#FF3366', '#7AA2FF', '#00FFFF', '#FF1493', '#BFFF00']
+    : ['#FFD700', '#FF6B35', '#FF3366', '#7AA2FF'];
+  const confettiColors = ['#FF3366', '#00FFFF', '#7AA2FF', '#BFFF00', '#FF6B35', '#FF1493'];
 
   // Scale effects with combo level, but cap aggressively at very high levels for performance
   // Skip confetti entirely on low-end devices or when motion is reduced
@@ -368,7 +368,7 @@ const ComboIndicator: React.FC<ComboIndicatorProps> = ({
                 className="text-sm font-black uppercase tracking-wide px-3 py-1 rounded-neo"
                 style={{
                   background: isInsaneCombo
-                    ? 'linear-gradient(135deg, #FF1493, #00FFFF, #FFE135)'
+                    ? 'linear-gradient(135deg, #FF1493, #00FFFF, #7AA2FF)'
                     : isVeryHighCombo
                     ? 'linear-gradient(135deg, #FF3366, #FF6B35)'
                     : '#1a1a2e',

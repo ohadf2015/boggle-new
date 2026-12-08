@@ -6,7 +6,7 @@ import type React from 'react';
 // anything that fades is small (a full-screen opacity tween flashes on mobile).
 
 const MAX_CONFETTI = 16;
-const CONFETTI_COLORS = ['#bfff00', '#ff4d9a', '#22d3ee', '#ffe135', '#c084fc'];
+const CONFETTI_COLORS = ['#bfff00', '#ff4d9a', '#22d3ee', '#7aa2ff', '#c084fc'];
 const BURST_ANGLES = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324];
 const SPARK_SLOTS = [
   { left: '20%', top: '16%', delay: '1.0s', color: 'text-neo-yellow', size: 'h-6 w-6' },

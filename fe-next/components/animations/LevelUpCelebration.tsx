@@ -199,7 +199,7 @@ export function LevelUpCelebration({
                 <span aria-hidden className={cn('absolute -inset-3 rounded-full border-4 border-dashed border-neo-lime/60', styles.ring)} />
               )}
               <m.div
-                className="relative flex h-36 w-36 items-center justify-center rounded-full border-4 border-neo-black bg-[radial-gradient(circle_at_50%_30%,#fff6b0_0%,#ffe135_45%,#ffb020_100%)] shadow-[6px_6px_0_#000,inset_0_-8px_0_rgba(150,80,0,0.3)]"
+                className="relative flex h-36 w-36 items-center justify-center rounded-full border-4 border-neo-black bg-[radial-gradient(circle_at_50%_30%,#fff6b0_0%,#7aa2ff_45%,#ffb020_100%)] shadow-[6px_6px_0_#000,inset_0_-8px_0_rgba(150,80,0,0.3)]"
                 animate={rolled && lively ? { scale: [1, 1.18, 0.96, 1] } : { scale: 1 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
               >
@@ -246,7 +246,7 @@ export function LevelUpCelebration({
             {rewards && (rewards.coins || rewards.unlocks?.length) && (
               <m.div {...rise(1.15)} className="level-rewards mt-3 space-y-2">
                 {!!rewards.coins && (
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-neo bg-linear-to-r from-amber-400 to-yellow-400 border-3 border-neo-black shadow-hard">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-neo bg-linear-to-r from-neo-yellow to-neo-yellow border-3 border-neo-black shadow-hard">
                     <span className="text-xl">💰</span>
                     <span className="font-black text-neo-black">
                       +{rewards.coins} {t('common.coins')}

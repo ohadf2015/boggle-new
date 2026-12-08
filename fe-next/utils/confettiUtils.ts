@@ -66,7 +66,7 @@ export const Z_INDEX = {
  * Primary: yellow, pink, cyan, lime, red (5 accent colors)
  */
 export const NEO_BRUTALIST_COLORS = [
-  '#FFE135', // neo-yellow
+  '#7AA2FF', // neo-yellow
   '#FF1493', // neo-pink
   '#00FFFF', // neo-cyan
   '#BFFF00', // neo-lime
@@ -94,7 +94,7 @@ export const NEO_BRUTALIST_DEFAULTS: Partial<Options> = {
 };
 
 /** canvas-confetti parses hex only, so these mirror the six neo accent tokens. */
-const VARIETY_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#FFE135', '#FF6B35'];
+const VARIETY_COLORS = ['#BFFF00', '#FF1493', '#00FFFF', '#8B5CF6', '#7AA2FF', '#FF6B35'];
 const SHAPE_MIXES: Shape[][] = [NEO_BRUTALIST_SHAPES, ['square'], ['square', 'circle']];
 
 const rotate = <T,>(items: T[], by: number) => items.map((_, i) => items[(i + by) % items.length]);
@@ -282,9 +282,9 @@ export function cleanupConfetti(): void {
  * All ranks include pink for visual consistency
  */
 export const RANK_COLORS: Record<number, string[]> = {
-  1: ['#FFE135', '#BFFF00', '#00FFFF', '#FF1493'], // Gold: yellow, lime, cyan, pink
+  1: ['#7AA2FF', '#BFFF00', '#00FFFF', '#FF1493'], // Gold: yellow, lime, cyan, pink
   2: ['#C0C0C0', '#00FFFF', '#BFFF00', '#FF1493'], // Silver: silver, cyan, lime, pink
-  3: ['#FF6B35', '#FF1493', '#FFE135'], // Bronze: orange, pink, yellow
+  3: ['#FF6B35', '#FF1493', '#7AA2FF'], // Bronze: orange, pink, yellow
 };
 
 /**
@@ -295,12 +295,12 @@ export const DEFAULT_COLORS = NEO_BRUTALIST_COLORS;
 /**
  * Victory celebration colors - emphasis on lime/cyan for success
  */
-export const VICTORY_COLORS = ['#BFFF00', '#FFE135', '#00FFFF', '#FF1493'];
+export const VICTORY_COLORS = ['#BFFF00', '#7AA2FF', '#00FFFF', '#FF1493'];
 
 /**
  * Streak celebration colors - warm/hot tones for intensity
  */
-export const STREAK_COLORS = ['#FF1493', '#FFE135', '#FF3366', '#00FFFF'];
+export const STREAK_COLORS = ['#FF1493', '#7AA2FF', '#FF3366', '#00FFFF'];
 
 /**
  * Fire rank-specific confetti burst with neo-brutalist styling
@@ -635,7 +635,7 @@ export function fireFireworks(count: number = 3, durationMs: number = 2000): () 
         angle: 90,
         spread: 15,
         origin: { x: xPos, y: 1 },
-        colors: [colors[i % colors.length] || '#FFE135'],
+        colors: [colors[i % colors.length] || '#7AA2FF'],
         startVelocity: 80,
         gravity: 1.5,
         ticks: 100,

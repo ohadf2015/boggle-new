@@ -54,7 +54,7 @@ export const RankBadge: React.FC<RankBadgeProps> = ({ stats, t }) => {
       <m.div
         animate={{ rotate: [0, -4, 4, -3, 3, 0] }}
         transition={{ delay: 1.3, duration: 0.6, ease: 'easeInOut' }}
-        className="relative inline-flex items-center gap-3 px-5 py-3 bg-amber-400 rounded-neo border-3 border-neo-black shadow-hard overflow-hidden"
+        className="relative inline-flex items-center gap-3 px-5 py-3 bg-neo-yellow rounded-neo border-3 border-neo-black shadow-hard overflow-hidden"
       >
         {/* Golden shimmer sweep */}
         <m.div
@@ -102,7 +102,7 @@ export const RankBadge: React.FC<RankBadgeProps> = ({ stats, t }) => {
           }
           style={{
             boxShadow: percentile <= 5
-              ? '0 0 20px rgba(255, 225, 53, 0.4), 0 0 40px rgba(255, 225, 53, 0.15)'
+              ? '0 0 20px rgba(122, 162, 255, 0.4), 0 0 40px rgba(122, 162, 255, 0.15)'
               : '0 0 12px rgba(191, 255, 0, 0.2)',
           }}
         >

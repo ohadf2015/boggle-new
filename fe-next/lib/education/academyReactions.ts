@@ -99,7 +99,7 @@ export interface RewardFx {
 const REWARD_FX: Record<AcademyChestTier, RewardFx> = {
   bronze: { hex: '#ff6b35', rays: 8, sparks: 10, spread: 0.6 },
   silver: { hex: '#00ffff', rays: 12, sparks: 18, spread: 0.8 },
-  gold: { hex: '#ffe135', rays: 18, sparks: 28, spread: 1 },
+  gold: { hex: '#7aa2ff', rays: 18, sparks: 28, spread: 1 },
 };
 
 export function rewardFx(tier: AcademyChestTier): RewardFx {
