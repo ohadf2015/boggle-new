@@ -93,7 +93,7 @@ export default function DiscoverFilters({ filters, onChange, total }: DiscoverFi
       </div>
 
       {showMore && (
-        <div id="discover-more-filters" className="space-y-2 motion-safe:animate-pop-in">
+        <div id="discover-more-filters" className="space-y-2 motion-safe:animate-[neo-pop-in_0.35s_ease-out]">
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('eduLibrary.discover.sourceLabel')}>
             {(['all', 'verified', 'teacher'] as const).map((s) => {
               const active = filters.source === s;

@@ -47,7 +47,7 @@ describe('FriendsTodayCard', () => {
     get.mockResolvedValue({ ok: true, json: async () => ({ data: [entry('Me', 600, { isYou: true }), entry('Dana', 500, { isFriend: true })], total: 9, countries: [] }) });
     render(<FriendsTodayCard />);
     const rows = await screen.findAllByRole('listitem');
-    rows.forEach((r) => expect(r.className).toContain('motion-safe:animate-pop-in'));
+    rows.forEach((r) => expect(r.className).toContain('motion-safe:animate-[neo-pop-in_0.35s_ease-out]'));
     expect(rows[0].style.animationDelay).toBe('0ms');
     expect(rows[1].style.animationDelay).toBe('70ms');
     expect(screen.getByTestId('friends-today-line').className).toContain('motion-safe:animate-neo-pop');

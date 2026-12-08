@@ -64,7 +64,7 @@ export default function MyListCard({
       data-testid={`my-list-${lesson.id}`}
       data-accent={accent}
       style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
-      className="motion-safe:animate-pop-in [animation-fill-mode:both]"
+      className="motion-safe:animate-[neo-pop-in_0.35s_ease-out] [animation-fill-mode:both]"
       color={accent}
       titleText={lesson.name}
       title={
