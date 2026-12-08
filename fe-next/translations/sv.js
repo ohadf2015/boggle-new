@@ -14431,6 +14431,11 @@ const sv = {
     "help": "Visa handledning"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "Turrunda! ×{multiplier}",
+      "jackpot": "Jackpott! ×{multiplier}",
+      "bonus": "+{coins} bonusmynt"
+    },
     "solo": {
       "durationLabel": "Speltid",
       "durationUnit": "sekunder",

@@ -13072,6 +13072,11 @@ const ja = {
     "help": "チュートリアルを表示"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "ラッキーラウンド！×{multiplier}",
+      "jackpot": "ジャックポット！×{multiplier}",
+      "bonus": "ボーナス +{coins} コイン"
+    },
     "solo": {
       "durationLabel": "制限時間",
       "durationUnit": "秒",
