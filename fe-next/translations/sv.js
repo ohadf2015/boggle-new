@@ -12555,7 +12555,8 @@ const sv = {
         "title": "{name} utmanade dig till en match",
         "notNow": "Inte nu",
         "close": "Stäng",
-        "join": "Gå med i matchen"
+        "join": "Gå med i matchen",
+        "rematch": "Returmatch"
       },
       "resultWin": "Du vann {mine}–{theirs}! 🏆",
       "resultLoss": "Du förlorade {mine}–{theirs}.",

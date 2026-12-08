@@ -7,7 +7,7 @@
  * can deliver on pages without a socket). Game invites stay on
  * IncomingChallengeToast so they keep Join/Not now + room routing.
  */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Avatar from '@/components/Avatar';
 import { useAuth } from '@/contexts/AuthContext';
@@ -17,6 +17,8 @@ import { acceptFriendRequest } from '@/utils/friends';
 import { useSocketOptional } from '@/utils/SocketContext';
 import { LIVE_NOTICE_EVENT, type LiveNotice } from '@/shared/liveNotice';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { sendChallengeWithAck } from '@/lib/friends/sendChallengeWithAck';
+import toast from 'react-hot-toast';
 
 /** Types already given a dedicated in-app surface, or self-generated celebrations. */
 const SKIP_TYPES = new Set([
@@ -24,13 +26,13 @@ const SKIP_TYPES = new Set([
   'direct_message',
   'challenge_accepted',
   'challenge_declined',
-  'challenge_result',
   'achievement',
   'level_up',
   'daily_challenge',
 ]);
 
 const FRIEND_CHALLENGE_ENTITY = 'friend_challenge';
+const CHALLENGE_RESULT_ENTITY = 'challenge_result';
 
 const action =
   'inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border-2 border-neo-black px-3 font-black text-neo-black shadow-hard-sm transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60';
@@ -45,6 +47,10 @@ type Banner = {
   senderId?: string;
   avatar?: CustomAvatarConfig | null;
 };
+
+/** Two deliveries of the same notice (live socket + Realtime history row, whose coarse category differs) share title and body. */
+const contentKey = (b: Banner) => `${b.title}\u0000${b.body}`;
+const CONTENT_DEDUPE_MS = 60_000;
 
 function fromLive(n: LiveNotice): Banner | null {
   if (!n?.type || SKIP_TYPES.has(n.type)) return null;
@@ -65,7 +71,12 @@ function fromRealtime(n: RealtimeNotification): Banner | null {
   // History rows store the coarse category (social/gift/…) in notification_type.
   // Prefer action_url + title, and skip rows IncomingChallengeToast already shows.
   if (!n.title) return null;
-  const typeGuess = n.notification_type === 'gift' ? 'gift_received' : n.notification_type;
+  // A live challenge result history row is tagged related_entity_type 'challenge_result'
+  // (notification_type is the coarse category "social").
+  const typeGuess =
+    n.related_entity_type === CHALLENGE_RESULT_ENTITY
+      ? 'challenge_result'
+      : n.notification_type === 'gift' ? 'gift_received' : n.notification_type;
   if (SKIP_TYPES.has(typeGuess)) return null;
   return {
     id: n.id,
@@ -106,12 +117,25 @@ function Host({ me }: { me: string }) {
   const [banner, setBanner] = useState<Banner | null>(null);
   const [busy, setBusy] = useState(false);
   const seen = useState(() => new Set<string>())[0];
+  const seenContent = useRef(new Map<string, number>());
 
   const show = useCallback((next: Banner | null) => {
     if (!next || seen.has(next.id)) return;
+    // Never banner the viewer's own action (scoped to challenge results).
+    if (next.type === 'challenge_result' && next.senderId && next.senderId === me) return;
+    // Content dedupe is scoped to challenge results only: the history row repeats the live
+    // notice with a different (DB) id, so remember recent result text and drop repeats for 60s.
+    // Every other banner type keeps the id-only dedupe it had before.
+    if (next.type === 'challenge_result') {
+      const key = contentKey(next);
+      const now = Date.now();
+      const at = seenContent.current.get(key);
+      if (at !== undefined && now - at < CONTENT_DEDUPE_MS) return;
+      seenContent.current.set(key, now);
+    }
     seen.add(next.id);
     setBanner((current) => current ?? next);
-  }, [seen]);
+  }, [seen, me]);
 
   useEffect(() => {
     if (!socket) return;
@@ -141,6 +165,28 @@ function Host({ me }: { me: string }) {
     router.push(path);
   };
 
+  const rematch = async () => {
+    const opponentId = banner?.senderId;
+    if (!opponentId || !socket) {
+      open();
+      return;
+    }
+    setBusy(true);
+    const res = await sendChallengeWithAck(socket, {
+      friendUserId: opponentId,
+      challengeType: 'new_game',
+      gameSettings: { language },
+    }).catch(() => ({ ok: false as const, code: 'SERVER_ERROR' }));
+    setBusy(false);
+    if (!res.ok) {
+      toast.error(t('friends.errors.sendFailed'));
+      return;
+    }
+    dismiss();
+    toast.success(t('friends.challenges.sent'));
+    if (res.data.roomCode) router.push(`/${language}/multiplayer?room=${encodeURIComponent(res.data.roomCode)}`);
+  };
+
   const accept = async () => {
     if (!banner?.requestId) {
       open();
@@ -156,6 +202,7 @@ function Host({ me }: { me: string }) {
 
   if (!banner) return null;
   const canAccept = banner.type === 'friend_request';
+  const canRematch = banner.type === 'challenge_result' && !!banner.senderId;
 
   return (
     <div
@@ -199,6 +246,16 @@ function Host({ me }: { me: string }) {
           {canAccept ? (
             <button type="button" disabled={busy} onClick={() => void accept()} className={`${action} bg-neo-lime`}>
               {t('friends.acceptRequest')}
+            </button>
+          ) : canRematch ? (
+            <button
+              type="button"
+              data-testid="in-app-notice-rematch"
+              disabled={busy}
+              onClick={() => void rematch()}
+              className={`${action} bg-neo-lime`}
+            >
+              {t('friends.challenges.toast.rematch')}
             </button>
           ) : (
             <button type="button" onClick={open} className={`${action} bg-neo-lime`}>

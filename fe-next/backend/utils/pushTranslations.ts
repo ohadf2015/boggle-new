@@ -119,6 +119,10 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'worldRecord.mode.blast': 'Blast',
     'worldRecord.mode.tower': 'Word Tower',
     'worldRecord.mode.single': 'Solo',
+    'challengeResult.titleWin': 'You won {mine}–{theirs}! 🏆',
+    'challengeResult.titleLoss': 'You lost {mine}–{theirs}.',
+    'challengeResult.titleTie': 'It\'s a tie, {mine}–{theirs}!',
+    'challengeResult.body': 'Friend challenge vs {opponent}',
   },
   he: {
     'friendRequest.title': 'בקשת חברות חדשה',
@@ -197,6 +201,10 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'worldRecord.mode.blast': 'בלאסט',
     'worldRecord.mode.tower': 'מגדל מילים',
     'worldRecord.mode.single': 'סולו',
+    'challengeResult.titleWin': 'ניצחת ⁦{mine}–{theirs}⁩! 🏆',
+    'challengeResult.titleLoss': 'הפסדת ⁦{mine}–{theirs}⁩.',
+    'challengeResult.titleTie': 'תיקו, ⁦{mine}–{theirs}⁩!',
+    'challengeResult.body': 'אתגר חברים מול {opponent}',
   },
   sv: {
     'friendRequest.title': 'Ny vänförfrågan',
@@ -275,6 +283,10 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'worldRecord.mode.blast': 'Blast',
     'worldRecord.mode.tower': 'Ordtorn',
     'worldRecord.mode.single': 'Solo',
+    'challengeResult.titleWin': 'Du vann {mine}–{theirs}! 🏆',
+    'challengeResult.titleLoss': 'Du förlorade {mine}–{theirs}.',
+    'challengeResult.titleTie': 'Oavgjort, {mine}–{theirs}!',
+    'challengeResult.body': 'Vänutmaning mot {opponent}',
   },
   ja: {
     'friendRequest.title': 'フレンド申請',
@@ -353,6 +365,10 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'worldRecord.mode.blast': 'ブラスト',
     'worldRecord.mode.tower': 'ワードタワー',
     'worldRecord.mode.single': 'ソロ',
+    'challengeResult.titleWin': '{mine}–{theirs} で勝利！🏆',
+    'challengeResult.titleLoss': '{mine}–{theirs} で敗北…',
+    'challengeResult.titleTie': '{mine}–{theirs} で引き分け！',
+    'challengeResult.body': '{opponent}さんとのフレンド対戦',
   },
   es: {
     'friendRequest.title': 'Nueva solicitud de amistad',
@@ -431,6 +447,10 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'worldRecord.mode.blast': 'Blast',
     'worldRecord.mode.tower': 'Torre de Palabras',
     'worldRecord.mode.single': 'Solo',
+    'challengeResult.titleWin': '¡Ganaste {mine}–{theirs}! 🏆',
+    'challengeResult.titleLoss': 'Perdiste {mine}–{theirs}.',
+    'challengeResult.titleTie': '¡Empate, {mine}–{theirs}!',
+    'challengeResult.body': 'Reto entre amigos contra {opponent}',
   },
   ru: {
     'friendRequest.title': 'Заявка в друзья',
@@ -509,6 +529,10 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'worldRecord.mode.blast': 'Молния',
     'worldRecord.mode.tower': 'Башня слов',
     'worldRecord.mode.single': 'Соло',
+    'challengeResult.titleWin': 'Победа {mine}–{theirs}! 🏆',
+    'challengeResult.titleLoss': 'Поражение {mine}–{theirs}.',
+    'challengeResult.titleTie': 'Ничья, {mine}–{theirs}!',
+    'challengeResult.body': 'Дружеский вызов против {opponent}',
   },
 };
 

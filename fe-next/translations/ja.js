@@ -12287,7 +12287,8 @@ const ja = {
         "title": "{name}さんから対戦の挑戦状が届きました",
         "notNow": "あとで",
         "close": "閉じる",
-        "join": "ゲームに参加"
+        "join": "ゲームに参加",
+        "rematch": "再戦"
       },
       "resultWin": "{mine}–{theirs} で勝利！🏆",
       "resultLoss": "{mine}–{theirs} で敗北…",

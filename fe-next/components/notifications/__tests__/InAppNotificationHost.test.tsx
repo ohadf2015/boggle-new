@@ -39,6 +39,11 @@ let socket = makeSocket();
 let hasSocket = true;
 vi.mock('@/utils/SocketContext', () => ({ useSocketOptional: () => (hasSocket ? { socket, isConnected: true } : null) }));
 
+const send = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/friends/sendChallengeWithAck', () => ({ sendChallengeWithAck: (...a: unknown[]) => send(...a) }));
+const hot = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
+vi.mock('react-hot-toast', () => ({ default: hot }));
+
 import InAppNotificationHost from '../InAppNotificationHost';
 
 beforeEach(() => {
@@ -155,5 +160,107 @@ describe('InAppNotificationHost', () => {
     auth.profile = null;
     const { container } = render(<InAppNotificationHost />);
     expect(container.innerHTML).toBe('');
+  });
+});
+
+describe('InAppNotificationHost live challenge result', () => {
+  const result = (over: Record<string, unknown> = {}) => ({
+    id: 'live-1',
+    type: 'challenge_result',
+    title: 'You won 120–80! 🏆',
+    body: 'Friend challenge vs Milo',
+    deepLink: '/friends',
+    senderId: 'milo-id',
+    avatar: null,
+    ...over,
+  });
+
+  it('shows the live result with the sender avatar and a Rematch button', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result()));
+    expect(screen.getByTestId('in-app-notice')).toHaveAttribute('data-notice-type', 'challenge_result');
+    expect(screen.getByText('You won 120–80! 🏆')).toBeTruthy();
+    expect(screen.getByTestId('in-app-notice-avatar')).toBeTruthy();
+    expect(screen.getByTestId('avatar-face')).toHaveAttribute('data-user-id', 'milo-id');
+    expect(screen.getByTestId('in-app-notice-rematch')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'friends.open' })).toBeNull();
+  });
+
+  it('Rematch sends a new-game challenge to the opponent and opens the room', async () => {
+    send.mockResolvedValue({ ok: true, data: { challengeId: 'c2', roomCode: 'ROOM42' } });
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result()));
+    fireEvent.click(screen.getByTestId('in-app-notice-rematch'));
+    await waitFor(() => expect(send).toHaveBeenCalledTimes(1));
+    expect(send.mock.calls[0][1]).toEqual(expect.objectContaining({ friendUserId: 'milo-id', challengeType: 'new_game' }));
+    await waitFor(() => expect(nav.push).toHaveBeenCalledWith('/he/multiplayer?room=ROOM42'));
+    expect(screen.queryByTestId('in-app-notice')).toBeNull();
+  });
+
+  it('a failed Rematch keeps the banner and reports the error', async () => {
+    send.mockResolvedValue({ ok: false, code: 'NOT_FRIENDS' });
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result()));
+    fireEvent.click(screen.getByTestId('in-app-notice-rematch'));
+    await waitFor(() => expect(hot.error).toHaveBeenCalled());
+    expect(nav.push).not.toHaveBeenCalled();
+    expect(screen.getByTestId('in-app-notice')).toBeTruthy();
+  });
+
+  it('does not double up when the Realtime history row repeats the live notice', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result()));
+    fireEvent.click(screen.getByRole('button', { name: 'friends.challenges.toast.close' }));
+    expect(screen.queryByTestId('in-app-notice')).toBeNull();
+    act(() => realtime.cb?.({
+      id: 'row-77',
+      title: 'You won 120–80! 🏆',
+      body: 'Friend challenge vs Milo',
+      notification_type: 'social',
+      action_url: '/friends',
+      related_entity_type: 'challenge_result',
+      sender_id: 'milo-id',
+    }));
+    expect(screen.queryByTestId('in-app-notice')).toBeNull();
+  });
+
+  it('a history row tagged as a challenge result shows the Rematch banner on a page without a socket', () => {
+    hasSocket = false;
+    render(<InAppNotificationHost />);
+    act(() => realtime.cb?.({
+      id: 'row-78',
+      title: 'You lost 80–120.',
+      body: 'Friend challenge vs Milo',
+      notification_type: 'social',
+      action_url: '/friends',
+      related_entity_type: 'challenge_result',
+      sender_id: 'milo-id',
+    }));
+    expect(screen.getByTestId('in-app-notice')).toHaveAttribute('data-notice-type', 'challenge_result');
+    expect(screen.getByTestId('in-app-notice-rematch')).toBeTruthy();
+  });
+
+  it('does not content-dedupe other banner types: a different type with the same text still shows', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result()));
+    fireEvent.click(screen.getByRole('button', { name: 'friends.challenges.toast.close' }));
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result({ id: 'gift-1', type: 'gift_received', senderId: 'nia-id' })));
+    expect(screen.getByTestId('in-app-notice')).toHaveAttribute('data-notice-type', 'gift_received');
+    fireEvent.click(screen.getByRole('button', { name: 'friends.challenges.toast.close' }));
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result({ id: 'gift-2', type: 'gift_received', senderId: 'nia-id' })));
+    expect(screen.getByTestId('in-app-notice')).toHaveAttribute('data-notice-type', 'gift_received');
+  });
+
+  it('never banners a notice whose sender is the viewer', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result({ senderId: 'me' })));
+    expect(screen.queryByTestId('in-app-notice')).toBeNull();
+  });
+
+  it('a result without a sender has no Rematch button (keeps Open)', () => {
+    render(<InAppNotificationHost />);
+    act(() => socket.fire(LIVE_NOTICE_EVENT, result({ senderId: undefined })));
+    expect(screen.queryByTestId('in-app-notice-rematch')).toBeNull();
+    expect(screen.getByRole('button', { name: 'friends.open' })).toBeTruthy();
   });
 });

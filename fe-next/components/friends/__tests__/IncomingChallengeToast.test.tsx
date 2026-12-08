@@ -254,7 +254,8 @@ describe('IncomingChallengeToast — my challenge was accepted', () => {
 
   it('registers exactly one listener per challenge event', () => {
     render(<IncomingChallengeToast />);
-    for (const ev of ['friends:challengeAccepted', 'friends:challengeDeclined', 'friends:challengeResult']) {
+    // challengeResult is no longer listened to here: InAppNotificationHost shows the result banner.
+    for (const ev of ['friends:challengeAccepted', 'friends:challengeDeclined']) {
       expect(socket.handlers.get(ev)?.size).toBe(1);
     }
   });

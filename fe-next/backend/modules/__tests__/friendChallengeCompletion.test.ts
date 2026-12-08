@@ -108,6 +108,8 @@ describe('processFriendChallengeCompletion', () => {
       expect.objectContaining({ challengeId: 'challenge-1', winnerUserId: 'u-a' }),
     );
     expect(notifyChallengeResultMock).toHaveBeenCalledTimes(2);
+    expect(notifyChallengeResultMock).toHaveBeenCalledWith('u-a', 'bob', 'win', 'challenge-1', 'u-b', { mine: 100, theirs: 80 });
+    expect(notifyChallengeResultMock).toHaveBeenCalledWith('u-b', 'alice', 'loss', 'challenge-1', 'u-a', { mine: 80, theirs: 100 });
   });
 
   it('marks tie when scores are equal (winnerUserId null)', async () => {

@@ -11749,7 +11749,8 @@ const en = {
         "title": "{name} challenged you to a game",
         "notNow": "Not now",
         "close": "Close",
-        "join": "Join the game"
+        "join": "Join the game",
+        "rematch": "Rematch"
       },
       "resultWin": "You won {mine}–{theirs}! 🏆",
       "resultLoss": "You lost {mine}–{theirs}.",

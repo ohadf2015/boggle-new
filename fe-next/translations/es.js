@@ -12212,7 +12212,8 @@ const es = {
         "title": "{name} te retó a una partida",
         "notNow": "Ahora no",
         "close": "Cerrar",
-        "join": "Unirse a la partida"
+        "join": "Unirse a la partida",
+        "rematch": "Revancha"
       },
       "resultWin": "¡Ganaste {mine}–{theirs}! 🏆",
       "resultLoss": "Perdiste {mine}–{theirs}.",

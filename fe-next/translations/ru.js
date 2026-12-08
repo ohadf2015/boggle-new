@@ -13220,7 +13220,8 @@ const ru = {
         "title": "{name} вызывает тебя на игру",
         "notNow": "Не сейчас",
         "close": "Закрыть",
-        "join": "Присоединиться"
+        "join": "Присоединиться",
+        "rematch": "Реванш"
       },
       "resultWin": "Победа {mine}–{theirs}! 🏆",
       "resultLoss": "Поражение {mine}–{theirs}.",

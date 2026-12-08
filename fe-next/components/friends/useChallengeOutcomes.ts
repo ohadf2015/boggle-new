@@ -33,6 +33,10 @@ export interface ReadyRoom {
 /**
  * Challenger-side outcomes of a friend challenge. The server echoes accepted/declined to the
  * player who answered too, so only events where I am the challenger (`fromUserId`) count.
+ *
+ * The result itself (`friends:challengeResult`) is no longer toasted here: the server's
+ * `challenge_result` live notice (scores, opponent avatar, Rematch) is shown once by
+ * InAppNotificationHost, so a second plain toast would double it.
  */
 export function useChallengeOutcomes({ socket, me, t, where, goToRoom }: Options) {
   const [ready, setReady] = useState<ReadyRoom | null>(null);
@@ -66,24 +70,11 @@ export function useChallengeOutcomes({ socket, me, t, where, goToRoom }: Options
       toast(latest.current.t('friends.challengeDeclinedToast', { name }), { icon: '🚫' });
     };
 
-    const onResult = (data: { winnerUserId: string | null; scores?: Record<string, number> }) => {
-      const scores = data?.scores ?? {};
-      const theirs = Object.entries(scores).find(([uid]) => uid !== me)?.[1];
-      const isTie = data.winnerUserId === null;
-      const didWin = data.winnerUserId === me;
-      const key = isTie ? 'friends.challenges.resultTie' : didWin ? 'friends.challenges.resultWin' : 'friends.challenges.resultLoss';
-      toast(latest.current.t(key, { mine: String(scores[me] ?? '?'), theirs: String(theirs ?? '?') }), {
-        icon: isTie ? '🤝' : didWin ? '🏆' : '💔',
-      });
-    };
-
     socket.on('friends:challengeAccepted', onAccepted);
     socket.on('friends:challengeDeclined', onDeclined);
-    socket.on('friends:challengeResult', onResult);
     return () => {
       socket.off('friends:challengeAccepted', onAccepted);
       socket.off('friends:challengeDeclined', onDeclined);
-      socket.off('friends:challengeResult', onResult);
     };
   }, [socket, me]);
 

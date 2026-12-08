@@ -326,6 +326,8 @@ export async function processFriendChallengeCompletion(
           opponentUsername,
           didWin ? 'win' : isTie ? 'tie' : 'loss',
           row.id as string,
+          opponentUserId as string,
+          { mine: scores[userId] ?? 0, theirs: scores[opponentUserId as string] ?? 0 },
         );
       } catch (err) {
         logger.warn('CHALLENGE', `Failed to send result push to ${userId}: ${(err as Error).message}`);

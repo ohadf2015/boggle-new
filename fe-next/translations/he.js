@@ -12180,7 +12180,8 @@ const he = {
         "title": "אתגר חדש מ-{name}",
         "notNow": "לא עכשיו",
         "close": "סגירה",
-        "join": "הצטרפות למשחק"
+        "join": "הצטרפות למשחק",
+        "rematch": "עוד סיבוב"
       },
       "resultWin": "ניצחת {mine}–{theirs}! 🏆",
       "resultLoss": "הפסדת {mine}–{theirs}.",
