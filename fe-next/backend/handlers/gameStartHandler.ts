@@ -45,6 +45,7 @@ import { initializePlayerData } from './playerDataInit.js';
 import { startVocabQuizForClassroom } from './vocabQuizHandler.js';
 import { DIFFICULTIES, DEFAULT_DIFFICULTY } from '@/shared/constants/gameConstants';
 import { beginClassroomRound, getClassroomGame } from '../modules/classroomGameManager.js';
+import { captureLiveRoundStarted } from '../utils/eduLiveEvents.js';
 import { getSupabase } from '../modules/supabase/client.js';
 import { bumpAuthedClassroomTeacher, classroomStarterAuthId } from './bumpTeacherLastSeen.js';
 import { readClassroomPressure } from '@/shared/utils/classroomPressure';
@@ -282,6 +283,7 @@ export function registerStartGameHandler(io: Server, socket: Socket): void {
       // Classroom game? Reads the record AND marks the code live for this round.
       const classroomGame = await beginClassroomRound(gameCode);
       if (classroomGame) {
+        void captureLiveRoundStarted(classroomGame);
         try {
           await bumpAuthedClassroomTeacher(
             getSupabase(),

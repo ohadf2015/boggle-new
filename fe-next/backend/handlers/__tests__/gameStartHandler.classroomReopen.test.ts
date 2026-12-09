@@ -30,6 +30,7 @@ const {
   mockGetGameBySocketId,
   mockBroadcastToRoom,
   mockLogger,
+  mockCaptureStart,
 } = vi.hoisted(() => ({
   mockAutoAdd: vi.fn(() => Promise.resolve({ botsAdded: 0 })),
   mockGenerateRandomTable: vi.fn(),
@@ -42,7 +43,9 @@ const {
   mockGetGameBySocketId: vi.fn(() => 'GAME1'),
   mockBroadcastToRoom: vi.fn(),
   mockLogger: { info: vi.fn(), debug: vi.fn(), warn: vi.fn(), error: vi.fn() },
+  mockCaptureStart: vi.fn(() => Promise.resolve()),
 }));
+vi.mock('../../../backend/utils/eduLiveEvents', () => ({ captureLiveRoundStarted: mockCaptureStart }));
 
 vi.mock('../../../backend/utils/rateLimiter', () => ({ checkRateLimit: vi.fn(() => true), default: { checkRateLimit: vi.fn(() => true) } }));
 vi.mock('../../../backend/utils/socketValidation', () => ({
@@ -172,5 +175,13 @@ describe('game start reopens the classroom code', () => {
 
     expect(mockSetPlaced).not.toHaveBeenCalled();
     expect(mockBroadcastToRoom).toHaveBeenCalled();
+    expect(mockCaptureStart).not.toHaveBeenCalled();
+  });
+
+  it('reports the classroom round start once', async () => {
+    await startHandlers()['startGame'](START_PAYLOAD);
+
+    expect(mockCaptureStart).toHaveBeenCalledTimes(1);
+    expect(mockCaptureStart).toHaveBeenCalledWith(expect.objectContaining({ gameCode: 'GAME1', classroomId: 'c1' }));
   });
 });
