@@ -212,6 +212,8 @@ export type GrowthEvent =
   // `method` prop so PostHog "Share Action (Any Method)" goal can match a
   // single event regardless of the channel.
   | 'share_completed'
+  // Blog header link that opens Google's "add to favorites" page for the site ({ slug, locale }).
+  | 'blog_favorites_click'
   | 'friend_added'
   | 'friend_request_sent'
   | 'friend_request_accepted'

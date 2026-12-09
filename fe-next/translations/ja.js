@@ -10143,6 +10143,7 @@ const ja = {
   },
   "blog": {
     "backToBlog": "ブログに戻る",
+    "addToGoogleFavorites": "Google のお気に入りに追加",
     "dailyChallenge": "デイリーチャレンジ",
     "date": "公開日",
     "experience": "体験記",
