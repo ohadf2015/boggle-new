@@ -6,6 +6,7 @@ import type { Language } from '@/shared/types/game';
 import { prewarmDictionary } from '@/hooks/useDictionaryCache';
 import { warmDictionaryCache } from '@/lib/offline/warmDictionary';
 import { isHeavyGamePath } from '@/lib/perf/heavyGamePath';
+import { isAutomatedUserAgent } from '@/lib/seo/botUa';
 
 interface Props {
   lang: Language;
@@ -21,6 +22,8 @@ interface Props {
 const LANDING_RE = /^\/([a-z]{2})?\/?$/i;
 
 function shouldSkipWarm(pathname: string | null): boolean {
+  // Bing's headless renderer registers the SW, so the offline warm below pulled the ~1 MB dictionary on every page it rendered.
+  if (isAutomatedUserAgent(navigator.userAgent)) return true;
   // Respect Save-Data / slow connections everywhere.
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') return true;
