@@ -2,21 +2,17 @@
 
 import { Shield } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { cn } from '@/lib/utils';
-import { AdminSidebar } from '@/components/admin/sidebar/AdminSidebar';
-import { AdminBottomNav } from '@/components/admin/sidebar/AdminBottomNav';
 import { BlockListManager } from '@/components/admin/blocklist/BlockListManager';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
+import { AdminChrome } from '@/components/admin/AdminChrome';
 
 export default function BlocklistPageClient() {
   const router = useRouter();
   const { t, language } = useLanguage();
-  const isRTL = language === 'he';
   const { user, profile, isAdmin, loading: authLoading } = useAuth();
   const { authToken, isLoading: tokenLoading } = useAdminAuth();
 
@@ -43,19 +39,12 @@ export default function BlocklistPageClient() {
   }
 
   return (
-    <div className={cn('flex-1 flex flex-col bg-neo-navy w-full overflow-x-hidden min-h-screen', isRTL && 'rtl')}>
-      <Header />
-      <div className="flex flex-1">
-        <AdminSidebar />
-        <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8 pb-20 sm:pb-6">
-          <div className="mb-6">
-            <h1 className="text-2xl font-neo-display text-neo-white">{t('admin.blocklist.title')}</h1>
-            <p className="text-sm text-slate-400 mt-1">{t('admin.blocklist.subtitle')}</p>
-          </div>
-          <BlockListManager authToken={authToken} />
-        </main>
+    <AdminChrome className="bg-neo-navy" subNav={false}>
+      <div className="mb-6">
+        <h1 className="text-2xl font-neo-display text-neo-white">{t('admin.blocklist.title')}</h1>
+        <p className="text-sm text-slate-400 mt-1">{t('admin.blocklist.subtitle')}</p>
       </div>
-      <AdminBottomNav />
-    </div>
+      <BlockListManager authToken={authToken} />
+    </AdminChrome>
   );
 }

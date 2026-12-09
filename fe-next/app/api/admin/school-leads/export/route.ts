@@ -1,11 +1,9 @@
-import { createClient } from '@/utils/supabase/server';
+import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 
 export async function GET(req: Request) {
-  const sb = await createClient();
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return new Response('Unauthorized', { status: 401 });
-  const { data: profile } = await sb.from('profiles').select('is_admin').eq('id', user.id).single();
-  if (!profile?.is_admin) return new Response('Forbidden', { status: 403 });
+  const auth = await getAdminCookieSession();
+  if (!auth.ok) return new Response(auth.status === 401 ? 'Unauthorized' : 'Forbidden', { status: auth.status });
+  const sb = auth.supabase;
 
   const url = new URL(req.url);
   let q = sb.from('school_leads').select('*').order('created_at', { ascending: false });
