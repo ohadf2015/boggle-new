@@ -495,6 +495,9 @@ function getAllRoutes(): MetadataRoute.Sitemap {
   // ─── Editorial policy (E-E-A-T trust) ───
   addForAllLocales(routes, '/editorial-policy', { lastModified: LAST_DEPLOYED, changeFrequency: 'monthly', priority: 0.6 });
 
+  // ─── AI info: quoted facts for answer engines (English-only; other locales redirect) ───
+  addForLocaleOnly(routes, '/ai-info', { lastModified: LAST_DEPLOYED, changeFrequency: 'monthly', priority: 0.5 });
+
   // ─── Words hub ───
 
   // ─── Programmatic word lists RETIRED from sitemap 2026-08-09 ───

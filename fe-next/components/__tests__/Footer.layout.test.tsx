@@ -59,6 +59,12 @@ describe('Footer layout', () => {
     expect(legal.getByRole('button', { name: 'Manage Cookies' })).toBeInTheDocument();
   });
 
+  it('links the English-only AI info page from the bottom bar', () => {
+    render(<Footer />);
+    const legal = within(screen.getByRole('navigation', { name: 'legal.title' }));
+    expect(legal.getByRole('link', { name: 'AI info' })).toHaveAttribute('href', '/en/ai-info');
+  });
+
   it('shows the LexiClash wordmark linking home', () => {
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'LexiClash' })).toHaveAttribute('href', '/en');

@@ -9607,6 +9607,7 @@ const en = {
     "resources": "Resources",
     "connect": "Connect",
     "sitemap": "Sitemap",
+    "aiInfo": "AI info",
     "forTeachers": "For Teachers",
     "educationHub": "Education Hub",
     "vocabularyGames": "Vocabulary Games",
