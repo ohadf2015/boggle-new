@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Shield, RefreshCw } from 'lucide-react';
+import Link from 'next/link';
+import { Flag, Shield, RefreshCw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -124,6 +125,20 @@ export default function ModerationPageClient() {
           <RefreshCw className="w-4 h-4" />
         </Button>
       </div>
+
+      {/* The admin bell links here for new player reports; this is the way to read them. */}
+      <Link
+        href={`/${language}/admin/reports`}
+        data-testid="moderation-player-reports-link"
+        className="mb-6 flex items-center justify-between gap-3 rounded-neo border-2 border-neo-pink bg-neo-navy-light px-4 py-3 text-neo-white hover:bg-neo-navy"
+      >
+        <span className="flex items-center gap-2">
+          <Flag className="h-4 w-4 text-neo-pink" aria-hidden="true" />
+          <span className="font-bold">{t('admin.playerReports.linkTitle')}</span>
+          <span className="hidden text-sm text-slate-400 sm:inline">{t('admin.playerReports.linkBody')}</span>
+        </span>
+        <span className="text-sm font-bold text-neo-cyan">{t('admin.playerReports.linkCta')} →</span>
+      </Link>
 
       <ModerationQueue items={queueItems} total={queueTotal} onAction={handleAction} />
     </AdminChrome>
