@@ -396,11 +396,11 @@ const FriendsList: React.FC<FriendsListProps> = ({
       <>
         <div className={cn(
           'p-4 rounded-neo border-2 text-center space-y-3',
-          isDark ? 'bg-neo-navy-light border-white/10' : 'bg-gray-50 border-gray-200',
+          'bg-neo-navy-light border-neo-black shadow-hard',
           className
         )}>
-          <Users className="w-8 h-8 mx-auto text-gray-400" />
-          <p className={cn('text-sm', isDark ? 'text-gray-400' : 'text-gray-500')}>
+          <Users className="w-8 h-8 mx-auto text-muted-foreground/80" />
+          <p className="text-sm text-muted-foreground/80">
             {t('friends.signInRequired')}
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2">
@@ -418,7 +418,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
               size="sm"
               haptic
               animation="pop"
-              className="bg-neo-pink text-white mx-auto"
+              className="bg-neo-pink text-neo-white mx-auto"
             >
               {t('auth.signIn')}
             </Button>
@@ -438,7 +438,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
     return (
       <div className={cn(
         'p-4 rounded-neo border-2 space-y-3',
-        isDark ? 'bg-neo-navy-light border-white/10' : 'bg-gray-50 border-gray-200',
+        'bg-neo-navy-light border-neo-black shadow-hard',
         className
       )}>
         <div className="flex gap-2 mb-4">
@@ -467,18 +467,18 @@ const FriendsList: React.FC<FriendsListProps> = ({
       <div className={cn('space-y-2', className)}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className={cn('w-4 h-4', isDark ? 'text-cyan-400' : 'text-cyan-600')} />
-            <span className={cn('font-bold text-sm', isDark ? 'text-white' : 'text-gray-900')}>
+            <Users className="w-4 h-4 text-neo-cyan" />
+            <span className="font-bold text-sm text-neo-white">
               {t('friends.title')}
             </span>
             {friends.length > 0 && (
-              <span className={cn('text-xs px-1.5 py-0.5 rounded-full', isDark ? 'bg-white/10 text-gray-300' : 'bg-gray-200 text-gray-600')}>
+              <span className="text-xs px-1.5 py-0.5 rounded-full bg-neo-white/10 text-muted-foreground">
                 {friends.length}
               </span>
             )}
           </div>
           {(notificationCount > 0 || unreadCount > 0) && (
-            <span className="flex items-center justify-center w-5 h-5 text-xs font-bold bg-neo-pink text-white rounded-full">
+            <span className="flex items-center justify-center w-5 h-5 text-xs font-bold bg-neo-pink text-neo-white rounded-full">
               {notificationCount + unreadCount > 9 ? '9+' : notificationCount + unreadCount}
             </span>
           )}
@@ -487,19 +487,14 @@ const FriendsList: React.FC<FriendsListProps> = ({
           <FriendRow key={friend.id} friend={friend} isDark={isDark} compact onChallengeClick={onChallengeClick} />
         ))}
         {friends.length === 0 && (
-          <p className={cn('text-xs text-center py-2', isDark ? 'text-gray-400' : 'text-gray-500')}>
+          <p className="text-xs text-center py-2 text-muted-foreground/80">
             {t('friends.noFriendsYet')}
           </p>
         )}
         {friends.length > 5 && (
           <button type="button"
             onClick={() => router.push(`/${language}/friends`)}
-            className={cn(
-              'w-full flex items-center justify-center gap-1 py-1.5 rounded-neo border-2 text-xs font-bold',
-              isDark
-                ? 'border-white/10 text-gray-300 hover:bg-white/5'
-                : 'border-gray-200 text-gray-600 hover:bg-gray-50'
-            )}
+            className="w-full flex items-center justify-center gap-1 py-1.5 rounded-neo border-2 text-xs font-bold border-neo-black text-muted-foreground hover:bg-neo-white/5"
           >
             {t('friends.seeAll')} ({friends.length})
             <ChevronRight className="w-3 h-3 rtl:scale-x-[-1]" />
@@ -522,18 +517,18 @@ const FriendsList: React.FC<FriendsListProps> = ({
           (inline-end) edge in both LTR and RTL and never displaced off-canvas. */}
       <div className="flex flex-nowrap items-center justify-between gap-2 min-w-0">
         <div className="flex items-center gap-2 min-w-0 flex-1">
-          <Users className={cn('w-5 h-5 shrink-0', isDark ? 'text-cyan-400' : 'text-cyan-600')} />
-          <h2 className={cn('font-black text-lg uppercase truncate', isDark ? 'text-white' : 'text-gray-900')}>
+          <Users className="w-5 h-5 shrink-0 text-neo-cyan" />
+          <h2 className="font-black text-lg uppercase truncate text-neo-white font-neo-display">
             {t('friends.title')}
           </h2>
           {(notificationCount > 0 || unreadCount > 0) && (
-            <span className="flex items-center justify-center w-6 h-6 text-xs font-bold bg-neo-pink text-white rounded-full animate-pulse shrink-0">
+            <span className="flex items-center justify-center w-6 h-6 text-xs font-bold bg-neo-pink text-neo-white rounded-full animate-pulse shrink-0">
               {notificationCount + unreadCount > 9 ? '9+' : notificationCount + unreadCount}
             </span>
           )}
         </div>
         <div data-testid="friends-header-actions" className="flex items-center justify-end gap-2 shrink-0">
-          <Button onClick={() => setShowPactSelector(true)} size="sm" haptic animation="pop" className="bg-neo-pink text-white" aria-label={t('wordPact.formPact')}>
+          <Button onClick={() => setShowPactSelector(true)} size="sm" haptic animation="pop" className="bg-neo-pink text-neo-white" aria-label={t('wordPact.formPact')}>
             <Handshake className="w-4 h-4" />
             {/* Label only from `sm` (tablet/desktop) — never at the `xs` (480px)
                 wide-phone width where the extra width pushed the header out. */}
@@ -571,7 +566,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
                 'flex items-center gap-2 px-3 sm:px-4 py-2 font-bold text-sm transition whitespace-nowrap shrink-0',
                 isActive
                   ? 'bg-neo-cyan text-neo-black border-2 border-neo-black border-b-0 -mb-0.5'
-                  : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'
+                  : 'text-muted-foreground/80 hover:text-neo-white'
               )}
             >
               <Icon className="w-4 h-4" />
@@ -580,8 +575,8 @@ const FriendsList: React.FC<FriendsListProps> = ({
                 <span className={cn(
                   'text-xs px-1.5 py-0.5 rounded-full',
                   tab === 'friends' && isActive ? 'bg-neo-black text-neo-cyan'
-                    : tab === 'friends' ? (isDark ? 'bg-white/10 text-gray-300' : 'bg-gray-200 text-gray-600')
-                    : 'flex items-center justify-center w-5 h-5 font-bold bg-neo-pink text-white'
+                    : tab === 'friends' ? 'bg-neo-white/10 text-muted-foreground'
+                    : 'flex items-center justify-center w-5 h-5 font-bold bg-neo-pink text-neo-white'
                 )}>
                   {badge}
                 </span>
@@ -596,10 +591,10 @@ const FriendsList: React.FC<FriendsListProps> = ({
         {activeTab === 'friends' && (
           <div className="space-y-4">
             {pendingChallenges.length > 0 && (
-              <div className={cn('p-3 rounded-neo border-2', isDark ? 'bg-neo-lime/20 border-neo-lime/40' : 'bg-yellow-50 border-yellow-300')}>
+              <div className="p-3 rounded-neo border-2 bg-neo-lime/20 border-neo-lime/40">
                 <div className="flex items-center gap-2 mb-2">
                   <Target className="w-4 h-4 text-neo-lime" />
-                  <span className={cn('font-bold text-sm', isDark ? 'text-white' : 'text-gray-900')}>
+                  <span className="font-bold text-sm text-neo-white">
                     {t('friends.challenges.pending')}
                   </span>
                 </div>
@@ -639,7 +634,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
               ) : (
                 <div className="flex flex-col gap-3">
                   <RecentOpponents source="friends_recent" />
-                  <p className={cn('text-sm font-bold', isDark ? 'text-neo-cream/80' : 'text-neo-black/70')}>
+                  <p className="text-sm font-bold text-neo-cream/80">
                     {t('friends.addFriendsToChallenge')}
                   </p>
                   <Button onClick={() => setShowAddFriend(true)} className="self-start">
@@ -652,13 +647,13 @@ const FriendsList: React.FC<FriendsListProps> = ({
 
             {/* Blocked users section */}
             {blockedUsers.length > 0 && (
-              <div className={cn('p-3 rounded-neo border-2 mt-4', isDark ? 'bg-red-500/10 border-red-500/30' : 'bg-red-50 border-red-300')}>
+              <div className="p-3 rounded-neo border-2 mt-4 bg-neo-red/10 border-neo-red/40">
                 <div className="flex items-center gap-2 mb-2">
-                  <ShieldOff className="w-4 h-4 text-red-400" />
-                  <span className={cn('font-bold text-sm', isDark ? 'text-red-300' : 'text-red-700')}>
+                  <ShieldOff className="w-4 h-4 text-neo-red" />
+                  <span className="font-bold text-sm text-neo-red">
                     {t('friends.blockedUsers')}
                   </span>
-                  <span className={cn('text-xs px-1.5 py-0.5 rounded-full', isDark ? 'bg-red-500/20 text-red-300' : 'bg-red-100 text-red-600')}>
+                  <span className="text-xs px-1.5 py-0.5 rounded-full bg-neo-red/20 text-neo-red">
                     {blockedUsers.length}
                   </span>
                 </div>
@@ -675,16 +670,13 @@ const FriendsList: React.FC<FriendsListProps> = ({
                           setSelectedBlockedUser(user);
                         }
                       }}
-                      className={cn(
-                        'flex items-center gap-3 p-2 rounded-neo cursor-pointer',
-                        isDark ? 'bg-black/20 hover:bg-black/40' : 'bg-white/50 hover:bg-white/80'
-                      )}
+                      className="flex items-center gap-3 p-2 rounded-neo cursor-pointer bg-neo-black/20 hover:bg-neo-black/40"
                     >
                       <Avatar avatarImage={user.avatarImage} customAvatar={user.customAvatar} size="sm" />
-                      <span className={cn('flex-1 font-bold text-sm truncate', isDark ? 'text-gray-300' : 'text-gray-600')}>
+                      <span className="flex-1 font-bold text-sm truncate text-muted-foreground">
                         {user.displayName || user.username}
                       </span>
-                      <span className={cn('text-xs', isDark ? 'text-red-400' : 'text-red-500')}>
+                      <span className="text-xs text-neo-red">
                         {t('friends.blocked')}
                       </span>
                     </div>
@@ -698,10 +690,10 @@ const FriendsList: React.FC<FriendsListProps> = ({
         {activeTab === 'requests' && (
           <div className="space-y-4">
             {pendingRequests.length > 0 && (
-              <div className={cn('p-3 rounded-neo border-2', isDark ? 'bg-neo-pink/20 border-neo-pink/40' : 'bg-pink-50 border-pink-300')}>
+              <div className="p-3 rounded-neo border-2 bg-neo-pink/20 border-neo-pink/40">
                 <div className="flex items-center gap-2 mb-2">
                   <Bell className="w-4 h-4 text-neo-pink" />
-                  <span className={cn('font-bold text-sm', isDark ? 'text-white' : 'text-gray-900')}>
+                  <span className="font-bold text-sm text-neo-white">
                     {t('friends.pendingRequests')}
                   </span>
                 </div>
@@ -727,16 +719,16 @@ const FriendsList: React.FC<FriendsListProps> = ({
               </div>
             )}
             {outgoingRequests.length > 0 && (
-              <div className={cn('p-3 rounded-neo border-2', isDark ? 'bg-neo-navy-elevated/50 border-white/10' : 'bg-gray-50 border-gray-200')}>
-                <p className={cn('text-xs font-bold mb-2', isDark ? 'text-gray-300' : 'text-gray-600')}>
+              <div className="p-3 rounded-neo border-2 bg-neo-navy-elevated/50 border-neo-black">
+                <p className="text-xs font-bold mb-2 text-muted-foreground">
                   {t('friends.sentRequests')}
                 </p>
                 <div className="space-y-2">
                   {outgoingRequests.map(req => (
                     <div key={req.id} className="flex items-center gap-2 text-sm">
                       <Avatar avatarImage={req.fromAvatarImage} customAvatar={req.fromCustomAvatar} size="sm" />
-                      <span className={cn('flex-1', isDark ? 'text-gray-300' : 'text-gray-600')}>{resolveDisplayName([req.fromDisplayName, req.fromUsername], t('friends.aPlayer', 'a player'))}</span>
-                      <span className={cn('text-xs', isDark ? 'text-gray-500' : 'text-gray-400')}>
+                      <span className="flex-1 text-muted-foreground">{resolveDisplayName([req.fromDisplayName, req.fromUsername], t('friends.aPlayer', 'a player'))}</span>
+                      <span className="text-xs text-muted-foreground/70">
                         ({t('friends.pending')})
                       </span>
                       <button type="button"
@@ -746,7 +738,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
                         aria-label={t('friends.cancelRequest')}
                         className={cn(
                           'p-1 rounded border-2 border-neo-black shadow-hard-sm font-bold transition-opacity',
-                          'bg-neo-pink text-white hover:opacity-80 disabled:opacity-40'
+                          'bg-neo-pink text-neo-white hover:opacity-80 disabled:opacity-40'
                         )}
                       >
                         <X className="w-3 h-3" />

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { Gift, Users, Copy, Check, Share2, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
-import { useTheme } from '@/utils/ThemeContext';
 import { cn } from '@/lib/utils';
 import { Loader } from '@/components/ui/Loader';
 
@@ -48,8 +47,6 @@ interface ReferralData {
 
 export function ReferralCard() {
   const { t } = useLanguage();
-  const { theme } = useTheme();
-  const isDarkMode = theme === 'dark';
   const [referralData, setReferralData] = useState<ReferralData | null>(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -138,10 +135,7 @@ export function ReferralCard() {
 
   if (loading) {
     return (
-      <div className={cn(
-        'rounded-3xl p-6 mb-4',
-        'bg-neo-navy-light border border-neo-pink/20 rounded-neo-xl'
-      )}>
+      <div className="p-6 mb-4 bg-neo-navy-light border-3 border-neo-black rounded-neo-xl shadow-hard-pink">
         <div className="flex items-center justify-center py-6">
           <Loader size="md" />
         </div>
@@ -151,11 +145,8 @@ export function ReferralCard() {
 
   if (error || !referralData) {
     return (
-      <div className={cn(
-        'rounded-3xl p-6 mb-4',
-        'bg-neo-navy-light border border-neo-pink/20 rounded-neo-xl'
-      )}>
-        <p className="text-center text-red-500 text-sm">{error || 'Failed to load referral data'}</p>
+      <div className="p-6 mb-4 bg-neo-navy-light border-3 border-neo-black rounded-neo-xl shadow-hard-pink">
+        <p className="text-center text-neo-red text-sm">{error || 'Failed to load referral data'}</p>
       </div>
     );
   }
@@ -164,43 +155,28 @@ export function ReferralCard() {
     <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className={cn(
-        'p-4 sm:p-6 mb-4',
-        'bg-neo-navy-light border border-neo-pink/20 rounded-neo-xl'
-      )}
+      className="p-4 sm:p-6 mb-4 bg-neo-navy-light border-3 border-neo-black rounded-neo-xl shadow-hard-pink"
     >
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
-        <div className={cn(
-          'p-2 rounded-xl',
-          isDarkMode ? 'bg-neo-pink/20' : 'bg-neo-pink/10'
-        )}>
+        <div className="p-2 rounded-neo-lg border-2 border-neo-black bg-neo-pink/20">
           <Gift className="w-5 h-5 text-neo-pink" />
         </div>
         <div className="flex-1">
-          <h3 className={cn(
-            'font-bold text-base',
-            isDarkMode ? 'text-white' : 'text-gray-900'
-          )}>
+          <h3 className="font-bold text-base text-neo-white font-neo-display">
             {t('profile.referralReward')}
           </h3>
-          <p className={cn(
-            'text-xs',
-            isDarkMode ? 'text-gray-400' : 'text-gray-600'
-          )}>
+          <p className="text-xs text-muted-foreground/80">
             {t('profile.referralDescription')}
           </p>
         </div>
         {/* Stats Summary */}
         <div className="flex items-center gap-3">
           <div className="text-center">
-            <div className={cn(
-              'text-lg font-bold',
-              isDarkMode ? 'text-neo-cyan' : 'text-neo-pink'
-            )}>
+            <div className="text-lg font-bold text-neo-cyan">
               {referralData.referralCount}
             </div>
-            <div className={cn('text-[10px]', isDarkMode ? 'text-gray-500' : 'text-gray-500')}>
+            <div className="text-[10px] text-muted-foreground/70">
               {t('profile.referralsCount')}
             </div>
           </div>
@@ -208,7 +184,7 @@ export function ReferralCard() {
             <div className="text-lg font-bold text-neo-lime">
               {referralData.referralRewardXp}
             </div>
-            <div className={cn('text-[10px]', isDarkMode ? 'text-gray-500' : 'text-gray-500')}>
+            <div className="text-[10px] text-muted-foreground/70">
               XP
             </div>
           </div>
@@ -216,19 +192,13 @@ export function ReferralCard() {
       </div>
 
       {/* Referral Code + Copy */}
-      <div className={cn(
-        'rounded-xl p-3 mb-4',
-        isDarkMode ? 'bg-neo-navy/50' : 'bg-gray-50'
-      )}>
+      <div className="rounded-neo-lg p-3 mb-4 border-2 border-neo-black bg-neo-navy/50">
         <div className="flex items-center gap-2">
           <div className="flex-1">
-            <div className={cn(
-              'text-[10px] font-medium uppercase tracking-wide mb-1',
-              isDarkMode ? 'text-gray-500' : 'text-gray-500'
-            )}>
+            <div className="text-[10px] font-medium uppercase tracking-wide mb-1 text-muted-foreground/70">
               {t('profile.yourReferralCode')}
             </div>
-            <code className="text-xl font-black text-neo-lime bg-neo-lime/10 px-3 py-1 rounded-lg tracking-wider">
+            <code className="text-xl font-black text-neo-lime bg-neo-lime/10 px-3 py-1 rounded-neo tracking-wider">
               {referralData.referralCode}
             </code>
           </div>
@@ -236,12 +206,10 @@ export function ReferralCard() {
             onClick={handleCopyLink}
             size="sm"
             className={cn(
-              'h-10 px-4 rounded-xl font-bold transition',
+              'h-10 px-4 rounded-neo-lg font-bold transition border-2 border-neo-black shadow-hard-sm',
               copied
-                ? 'bg-green-500 hover:bg-green-500 text-white'
-                : isDarkMode
-                  ? 'bg-neo-navy-elevated hover:bg-slate-600 text-white'
-                  : 'bg-gray-200 hover:bg-gray-300 text-gray-800'
+                ? 'bg-neo-lime hover:bg-neo-lime text-neo-black'
+                : 'bg-neo-navy-elevated hover:bg-neo-navy-light text-neo-white'
             )}
           >
             {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -255,7 +223,7 @@ export function ReferralCard() {
         <Button
           onClick={() => handleShare('whatsapp')}
           size="sm"
-          className="flex-1 h-10 bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-white rounded-xl font-bold"
+          className="flex-1 h-10 bg-brand-whatsapp hover:bg-brand-whatsapp-hover text-neo-white rounded-neo-lg border-2 border-neo-black shadow-hard-sm font-bold"
         >
           <WhatsAppIcon className="w-4 h-4 me-1.5" />
           <span className="hidden sm:inline">WhatsApp</span>
@@ -263,7 +231,7 @@ export function ReferralCard() {
         <Button
           onClick={() => handleShare('telegram')}
           size="sm"
-          className="flex-1 h-10 bg-brand-telegram hover:bg-brand-telegram-hover text-white rounded-xl font-bold"
+          className="flex-1 h-10 bg-brand-telegram hover:bg-brand-telegram-hover text-neo-white rounded-neo-lg border-2 border-neo-black shadow-hard-sm font-bold"
         >
           <TelegramIcon className="w-4 h-4 me-1.5" />
           <span className="hidden sm:inline">Telegram</span>
@@ -271,12 +239,7 @@ export function ReferralCard() {
         <Button
           onClick={() => handleShare('native')}
           size="sm"
-          className={cn(
-            'flex-1 h-10 rounded-xl font-bold',
-            isDarkMode
-              ? 'bg-neo-pink hover:bg-neo-pink/90 text-white'
-              : 'bg-neo-pink hover:bg-neo-pink/90 text-white'
-          )}
+          className="flex-1 h-10 rounded-neo-lg border-2 border-neo-black shadow-hard-sm font-bold bg-neo-pink hover:bg-neo-pink/90 text-neo-white"
         >
           <Share2 className="w-4 h-4 me-1.5" />
           <span className="hidden sm:inline">{t('common.share')}</span>
@@ -287,12 +250,7 @@ export function ReferralCard() {
       <button
         type="button"
         onClick={() => setShowRewards(!showRewards)}
-        className={cn(
-          'w-full flex items-center justify-between p-2 rounded-lg text-xs font-medium transition-colors',
-          isDarkMode
-            ? 'text-gray-400 hover:bg-neo-navy-elevated/50'
-            : 'text-gray-500 hover:bg-gray-100'
-        )}
+        className="w-full flex items-center justify-between p-2 rounded-neo text-xs font-medium transition-colors text-muted-foreground/80 hover:bg-neo-navy-elevated/50"
       >
         <span>💎 {t('profile.referralRewards')}</span>
         {showRewards ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -307,20 +265,17 @@ export function ReferralCard() {
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className={cn(
-              'grid grid-cols-2 gap-2 mt-2 p-3 rounded-lg text-xs',
-              isDarkMode ? 'bg-neo-navy/30' : 'bg-gray-50'
-            )}>
-              <div className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>
+            <div className="grid grid-cols-2 gap-2 mt-2 p-3 rounded-neo text-xs bg-neo-navy/30">
+              <div className="text-muted-foreground/80">
                 🎯 Friend joins: <span className="font-bold text-neo-pink">+100 XP</span>
               </div>
-              <div className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>
+              <div className="text-muted-foreground/80">
                 🎮 First game: <span className="font-bold text-neo-pink">+50 XP</span>
               </div>
-              <div className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>
+              <div className="text-muted-foreground/80">
                 🔥 5 games: <span className="font-bold text-neo-pink">+100 XP</span>
               </div>
-              <div className={isDarkMode ? 'text-gray-400' : 'text-gray-600'}>
+              <div className="text-muted-foreground/80">
                 ⭐ 10 games: <span className="font-bold text-neo-pink">+200 XP</span>
               </div>
             </div>
@@ -330,43 +285,28 @@ export function ReferralCard() {
 
       {/* Referred Users List - Compact */}
       {referralData.referrals.length > 0 && (
-        <div className={cn(
-          'mt-3 pt-3 border-t',
-          isDarkMode ? 'border-slate-700' : 'border-gray-200'
-        )}>
-          <div className={cn(
-            'text-xs font-medium mb-2',
-            isDarkMode ? 'text-gray-400' : 'text-gray-600'
-          )}>
+        <div className="mt-3 pt-3 border-t border-neo-navy-elevated">
+          <div className="text-xs font-medium mb-2 text-muted-foreground/80">
             👥 {t('profile.yourReferrals')} ({referralData.referrals.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
             {referralData.referrals.slice(0, 6).map((referral) => (
               <div
                 key={referral.id}
-                className={cn(
-                  'flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs',
-                  isDarkMode ? 'bg-neo-navy-elevated/50' : 'bg-gray-100'
-                )}
+                className="flex items-center gap-1.5 px-2 py-1 rounded-neo text-xs bg-neo-navy-elevated/50"
                 title={`${referral.display_name || referral.username} - ${referral.referred_games_played} games`}
               >
                 <Avatar customAvatar={referral.avatar_config} userId={referral.id} size="sm" />
-                <span className={cn(
-                  'font-medium truncate max-w-[60px]',
-                  isDarkMode ? 'text-gray-300' : 'text-gray-700'
-                )}>
+                <span className="font-medium truncate max-w-[60px] text-muted-foreground">
                   {referral.display_name || referral.username}
                 </span>
                 {referral.reward_granted && (
-                  <Check className="w-3 h-3 text-green-500" />
+                  <Check className="w-3 h-3 text-neo-lime" />
                 )}
               </div>
             ))}
             {referralData.referrals.length > 6 && (
-              <div className={cn(
-                'px-2 py-1 rounded-lg text-xs font-medium',
-                isDarkMode ? 'bg-neo-navy-elevated/50 text-gray-400' : 'bg-gray-100 text-gray-500'
-              )}>
+              <div className="px-2 py-1 rounded-neo text-xs font-medium bg-neo-navy-elevated/50 text-muted-foreground/80">
                 +{referralData.referrals.length - 6}
               </div>
             )}
@@ -376,11 +316,8 @@ export function ReferralCard() {
 
       {/* Empty State - More Compact */}
       {referralData.referrals.length === 0 && (
-        <div className={cn(
-          'mt-3 pt-3 border-t text-center',
-          isDarkMode ? 'border-slate-700' : 'border-gray-200'
-        )}>
-          <p className={cn('text-xs', isDarkMode ? 'text-gray-500' : 'text-gray-500')}>
+        <div className="mt-3 pt-3 border-t text-center border-neo-navy-elevated">
+          <p className="text-xs text-muted-foreground/70">
             <Users className="w-4 h-4 inline-block me-1 opacity-50" />
             {t('profile.noReferralsYet')}
           </p>

@@ -43,28 +43,21 @@ interface SettingRowProps {
   label: string;
   description?: string;
   children: React.ReactNode;
-  isDarkMode: boolean;
 }
 
-function SettingRow({ icon, label, description, children, isDarkMode }: SettingRowProps) {
+function SettingRow({ icon, label, description, children }: SettingRowProps) {
   return (
-    <div className={cn(
-      'flex items-center justify-between p-4 rounded-neo border-3 border-neo-black',
-      isDarkMode ? 'bg-neo-navy-light' : 'bg-white'
-    )}>
+    <div className="flex items-center justify-between p-4 rounded-neo border-3 border-neo-black bg-neo-navy-light shadow-hard">
       <div className="flex items-center gap-3 flex-1 min-w-0">
-        <div className={cn(
-          'w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center border-2 border-neo-black',
-          isDarkMode ? 'bg-neo-navy-elevated' : 'bg-neo-cream'
-        )}>
+        <div className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-neo flex items-center justify-center border-2 border-neo-black bg-neo-navy-elevated">
           {icon}
         </div>
         <div className="flex-1 min-w-0">
-          <p className={cn('font-bold', isDarkMode ? 'text-white' : 'text-neo-black')}>
+          <p className="font-bold text-neo-white">
             {label}
           </p>
           {description && (
-            <p className={cn('text-xs truncate', isDarkMode ? 'text-gray-400' : 'text-gray-600')}>
+            <p className="text-xs truncate text-muted-foreground/80">
               {description}
             </p>
           )}
@@ -80,13 +73,12 @@ function SettingRow({ icon, label, description, children, isDarkMode }: SettingR
 interface ToggleButtonProps {
   isOn: boolean;
   onToggle: () => void;
-  isDarkMode: boolean;
   label: string;
   onLabel?: string;
   offLabel?: string;
 }
 
-function ToggleButton({ isOn, onToggle, isDarkMode, label, onLabel = 'On', offLabel = 'Off' }: ToggleButtonProps) {
+function ToggleButton({ isOn, onToggle, label, onLabel = 'On', offLabel = 'Off' }: ToggleButtonProps) {
   return (
     <button
       type="button"
@@ -96,14 +88,12 @@ function ToggleButton({ isOn, onToggle, isDarkMode, label, onLabel = 'On', offLa
       aria-label={`${label}: ${isOn ? onLabel : offLabel}`}
       className={cn(
         'relative w-16 h-11 min-h-[44px] rounded-full border-3 border-neo-black transition-colors',
-        isOn
-          ? 'bg-neo-lime'
-          : isDarkMode ? 'bg-slate-600' : 'bg-gray-300'
+        isOn ? 'bg-neo-lime' : 'bg-neo-navy-elevated'
       )}
     >
       <div
         className={cn(
-          "absolute top-1 inset-s-1 w-8 h-8 bg-white rounded-full border-2 border-neo-black shadow-xs transition-transform duration-200",
+          "absolute top-1 inset-s-1 w-8 h-8 bg-neo-white rounded-full border-2 border-neo-black shadow-hard-sm transition-transform duration-200",
           isOn ? "translate-x-[24px] rtl:-translate-x-[24px]" : "translate-x-0"
         )}
       />
@@ -116,13 +106,12 @@ interface VolumeSliderProps {
   onChange: (value: number) => void;
   isMuted: boolean;
   onToggleMute: () => void;
-  isDarkMode: boolean;
   label: string;
   muteLabel?: string;
   unmuteLabel?: string;
 }
 
-function VolumeSlider({ value, onChange, isMuted, onToggleMute, isDarkMode, label, muteLabel = 'Mute', unmuteLabel = 'Unmute' }: VolumeSliderProps) {
+function VolumeSlider({ value, onChange, isMuted, onToggleMute, label, muteLabel = 'Mute', unmuteLabel = 'Unmute' }: VolumeSliderProps) {
   return (
     <div className="flex items-center gap-2">
       <button
@@ -131,10 +120,8 @@ function VolumeSlider({ value, onChange, isMuted, onToggleMute, isDarkMode, labe
         aria-label={isMuted ? `${unmuteLabel} ${label}` : `${muteLabel} ${label}`}
         aria-pressed={isMuted}
         className={cn(
-          'w-10 h-10 min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center border-2 border-neo-black transition-colors',
-          isMuted
-            ? 'bg-neo-red text-white'
-            : isDarkMode ? 'bg-neo-navy-elevated text-gray-300' : 'bg-neo-cream text-neo-black'
+          'w-10 h-10 min-w-[44px] min-h-[44px] rounded-neo flex items-center justify-center border-2 border-neo-black transition-colors',
+          isMuted ? 'bg-neo-red text-neo-white' : 'bg-neo-navy-elevated text-muted-foreground'
         )}
       >
         {isMuted ? <VolumeX className="w-5 h-5" aria-hidden="true" /> : <Volume2 className="w-5 h-5" aria-hidden="true" />}
@@ -154,7 +141,7 @@ function VolumeSlider({ value, onChange, isMuted, onToggleMute, isDarkMode, labe
         className={cn(
           'w-full sm:w-24 h-2 rounded-full appearance-none cursor-pointer',
           isMuted ? 'opacity-50' : '',
-          isDarkMode ? 'bg-slate-600' : 'bg-gray-300',
+          'bg-neo-navy-elevated',
           '[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-neo-lime [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-neo-black [&::-webkit-slider-thumb]:cursor-pointer'
         )}
       />
@@ -181,12 +168,7 @@ export default function SettingsPageClient(): React.JSX.Element {
   };
 
   return (
-    <div className={cn(
-      'flex-1 flex flex-col min-h-screen',
-      isDarkMode
-        ? 'bg-neo-navy'
-        : 'bg-linear-to-br from-neo-cream via-white to-neo-cream'
-    )}>
+    <div className="flex-1 flex flex-col min-h-screen bg-neo-navy">
       <HolidayHideSpot slot="settings" />
       <AutoHideHeader />
 
@@ -212,18 +194,12 @@ export default function SettingsPageClient(): React.JSX.Element {
             variant="outline"
             size="sm"
             onClick={() => router.push(`/${language}`)}
-            className={cn(
-              'rounded-neo border-3 border-neo-black shadow-hard',
-              isDarkMode ? 'bg-neo-navy-light text-white hover:bg-neo-navy-elevated hover:text-white' : 'bg-white text-neo-black hover:bg-neo-cream'
-            )}
+            className="rounded-neo border-3 border-neo-black shadow-hard bg-neo-navy-light text-neo-white hover:bg-neo-navy-elevated hover:text-neo-white"
           >
             <DirectionalIcon icon={ArrowLeft} className="w-4 h-4 me-1" />
             {t('common.back')}
           </Button>
-          <h1 className={cn(
-            'text-2xl font-black uppercase lg:text-3xl',
-            isDarkMode ? 'text-white' : 'text-neo-black'
-          )}>
+          <h1 className="text-2xl font-black uppercase lg:text-3xl text-neo-white font-neo-display">
             {t('settings.title')}
           </h1>
           <Image
@@ -248,10 +224,7 @@ export default function SettingsPageClient(): React.JSX.Element {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <h2 className={cn(
-              'text-sm font-black uppercase mb-3 flex items-center gap-2',
-              isDarkMode ? 'text-gray-400' : 'text-gray-600'
-            )}>
+            <h2 className="text-sm font-black uppercase mb-3 flex items-center gap-2 text-muted-foreground/80">
               <Eye className="w-4 h-4" />
               {t('settings.appearance')}
             </h2>
@@ -259,7 +232,6 @@ export default function SettingsPageClient(): React.JSX.Element {
               <SettingRow
                 icon={<Languages className="w-5 h-5 text-neo-cyan" />}
                 label={t('settings.language')}
-                isDarkMode={isDarkMode}
               >
                 <Select
                   value={language}
@@ -286,10 +258,7 @@ export default function SettingsPageClient(): React.JSX.Element {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            <h2 className={cn(
-              'text-sm font-black uppercase mb-3 flex items-center gap-2',
-              isDarkMode ? 'text-gray-400' : 'text-gray-600'
-            )}>
+            <h2 className="text-sm font-black uppercase mb-3 flex items-center gap-2 text-muted-foreground/80">
               <Volume2 className="w-4 h-4" />
               {t('settings.audio')}
             </h2>
@@ -297,14 +266,12 @@ export default function SettingsPageClient(): React.JSX.Element {
               <SettingRow
                 icon={<Music className="w-5 h-5 text-neo-pink" />}
                 label={t('settings.music')}
-                isDarkMode={isDarkMode}
               >
                 <VolumeSlider
                   value={musicVolume}
                   onChange={setMusicVolume}
                   isMuted={musicMuted}
                   onToggleMute={toggleMusicMute}
-                  isDarkMode={isDarkMode}
                   label={t('settings.music')}
                   muteLabel={t('settings.mute')}
                   unmuteLabel={t('settings.unmute')}
@@ -314,14 +281,12 @@ export default function SettingsPageClient(): React.JSX.Element {
               <SettingRow
                 icon={<Bell className="w-5 h-5 text-neo-lime" />}
                 label={t('settings.soundEffects')}
-                isDarkMode={isDarkMode}
               >
                 <VolumeSlider
                   value={sfxVolume}
                   onChange={setSfxVolume}
                   isMuted={sfxMuted}
                   onToggleMute={toggleSfxMute}
-                  isDarkMode={isDarkMode}
                   label={t('settings.soundEffects')}
                   muteLabel={t('settings.mute')}
                   unmuteLabel={t('settings.unmute')}
@@ -337,17 +302,11 @@ export default function SettingsPageClient(): React.JSX.Element {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
           >
-            <h2 className={cn(
-              'text-sm font-black uppercase mb-1 flex items-center gap-2',
-              isDarkMode ? 'text-gray-400' : 'text-gray-600'
-            )}>
+            <h2 className="text-sm font-black uppercase mb-1 flex items-center gap-2 text-muted-foreground/80">
               <Sparkles className="w-4 h-4" />
               {t('playerStyle.settings.title')}
             </h2>
-            <p className={cn(
-              'text-xs mb-3',
-              isDarkMode ? 'text-gray-500' : 'text-gray-500'
-            )}>
+            <p className="text-xs mb-3 text-muted-foreground/70">
               {t('playerStyle.settings.description')}
             </p>
             <StylePicker layout="inline" confirmLabelKey="playerStyle.picker.apply" />
@@ -364,10 +323,7 @@ export default function SettingsPageClient(): React.JSX.Element {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <h2 className={cn(
-              'text-sm font-black uppercase mb-3 flex items-center gap-2',
-              isDarkMode ? 'text-gray-400' : 'text-gray-600'
-            )}>
+            <h2 className="text-sm font-black uppercase mb-3 flex items-center gap-2 text-muted-foreground/80">
               <Sparkles className="w-4 h-4" />
               {t('settings.accessibility')}
             </h2>
@@ -383,12 +339,10 @@ export default function SettingsPageClient(): React.JSX.Element {
                     icon={<Coffee className="w-5 h-5 text-neo-lime" />}
                     label={t('settings.cosyMode')}
                     description={t('settings.cosyModeDescription')}
-                    isDarkMode={isDarkMode}
                   >
                     <ToggleButton
                       isOn={settings.cosyMode}
                       onToggle={toggleCosyMode}
-                      isDarkMode={isDarkMode}
                       label={t('settings.cosyMode')}
                       onLabel={t('settings.enabled')}
                       offLabel={t('settings.disabled')}
@@ -401,7 +355,6 @@ export default function SettingsPageClient(): React.JSX.Element {
                 icon={<Monitor className="w-5 h-5 text-neo-cyan" />}
                 label={t('settings.reduceMotion')}
                 description={t('settings.reduceMotionDescription')}
-                isDarkMode={isDarkMode}
               >
                 <button
                   type="button"
@@ -413,7 +366,7 @@ export default function SettingsPageClient(): React.JSX.Element {
                       ? 'bg-neo-lime text-neo-black'
                       : settings.reduceMotion === 'system'
                         ? 'bg-neo-cyan text-neo-black'
-                        : isDarkMode ? 'bg-slate-600 text-gray-300' : 'bg-gray-200 text-gray-700'
+                        : 'bg-neo-navy-elevated text-muted-foreground'
                   )}
                 >
                   {getReduceMotionLabel()}
@@ -424,12 +377,10 @@ export default function SettingsPageClient(): React.JSX.Element {
                 icon={<Zap className="w-5 h-5 text-neo-lime" />}
                 label={t('settings.fireRoundLights')}
                 description={t('settings.fireRoundLightsDescription')}
-                isDarkMode={isDarkMode}
               >
                 <ToggleButton
                   isOn={!settings.disableFireRoundLights}
                   onToggle={toggleFireRoundLights}
-                  isDarkMode={isDarkMode}
                   label={t('settings.fireRoundLights')}
                   onLabel={t('settings.enabled')}
                   offLabel={t('settings.disabled')}
@@ -440,12 +391,10 @@ export default function SettingsPageClient(): React.JSX.Element {
                 icon={<Sparkles className="w-5 h-5 text-neo-pink" />}
                 label={t('settings.earthquakeEffects')}
                 description={t('settings.earthquakeEffectsDescription')}
-                isDarkMode={isDarkMode}
               >
                 <ToggleButton
                   isOn={!settings.disableEarthquakeEffects}
                   onToggle={toggleEarthquakeEffects}
-                  isDarkMode={isDarkMode}
                   label={t('settings.earthquakeEffects')}
                   onLabel={t('settings.enabled')}
                   offLabel={t('settings.disabled')}
@@ -460,10 +409,7 @@ export default function SettingsPageClient(): React.JSX.Element {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
           >
-            <h2 className={cn(
-              'text-sm font-black uppercase mb-3 flex items-center gap-2',
-              isDarkMode ? 'text-gray-400' : 'text-gray-600'
-            )}>
+            <h2 className="text-sm font-black uppercase mb-3 flex items-center gap-2 text-muted-foreground/80">
               <Bell className="w-4 h-4" />
               {t('settings.notifications')}
             </h2>
@@ -476,36 +422,28 @@ export default function SettingsPageClient(): React.JSX.Element {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
           >
-            <h2 className={cn(
-              'text-sm font-black uppercase mb-3 flex items-center gap-2',
-              isDarkMode ? 'text-gray-400' : 'text-gray-600'
-            )}>
+            <h2 className="text-sm font-black uppercase mb-3 flex items-center gap-2 text-muted-foreground/80">
               <MessageSquare className="w-4 h-4" />
               {t('settings.support')}
             </h2>
             <Link
               href={`/${language}/contact`}
-              className={cn(
-                'flex items-center justify-between p-4 rounded-neo border-3 border-neo-black transition-[translate,scale,rotate,transform,background-color] hover:scale-[1.01]',
-                isDarkMode ? 'bg-neo-navy-light hover:bg-neo-navy-elevated' : 'bg-white hover:bg-neo-cream shadow-hard'
-              )}
+              className="flex items-center justify-between p-4 rounded-neo border-3 border-neo-black shadow-hard transition-[translate,scale,rotate,transform,background-color] hover:scale-[1.01] bg-neo-navy-light hover:bg-neo-navy-elevated"
             >
               <div className="flex items-center gap-3">
-                <div className={cn(
-                  'w-10 h-10 rounded-lg flex items-center justify-center border-2 border-neo-black bg-neo-cyan'
-                )}>
+                <div className="w-10 h-10 rounded-neo flex items-center justify-center border-2 border-neo-black bg-neo-cyan">
                   <MessageSquare className="w-5 h-5 text-neo-black" />
                 </div>
                 <div>
-                  <p className={cn('font-bold', isDarkMode ? 'text-white' : 'text-neo-black')}>
+                  <p className="font-bold text-neo-white">
                     {t('contact.title')}
                   </p>
-                  <p className={cn('text-xs', isDarkMode ? 'text-gray-400' : 'text-gray-600')}>
+                  <p className="text-xs text-muted-foreground/80">
                     {t('settings.contactDescription')}
                   </p>
                 </div>
               </div>
-              <ChevronRight className={cn('w-5 h-5 rtl:rotate-180', isDarkMode ? 'text-gray-400' : 'text-gray-500')} />
+              <ChevronRight className="w-5 h-5 rtl:rotate-180 text-muted-foreground/80" />
             </Link>
           <RemoveAdsProbe isDarkMode={isDarkMode} />
           </m.section>
@@ -524,10 +462,7 @@ export default function SettingsPageClient(): React.JSX.Element {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className={cn(
-              'rounded-neo border-neo p-4',
-              isDarkMode ? 'bg-neo-navy-light border-neo-black' : 'bg-white border-neo-black'
-            )}
+            className="rounded-neo border-neo p-4 bg-neo-navy-light border-neo-black"
           >
             <OfflineDownloadManager />
           </m.section>
@@ -545,13 +480,9 @@ export default function SettingsPageClient(): React.JSX.Element {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
-          className={cn(
-            // Reduced margin: 16px top, 8px padding (was 32px/16px)
-            'mt-4 pt-2 border-t text-center',
-            isDarkMode ? 'border-slate-700' : 'border-gray-200'
-          )}
+          className="mt-4 pt-2 border-t text-center border-neo-navy-elevated"
         >
-          <p className={cn('text-xs', isDarkMode ? 'text-gray-500' : 'text-gray-400')}>
+          <p className="text-xs text-muted-foreground/70">
             {t('settings.savedAutomatically')}
           </p>
           <PermanentEgg kind="snowman" className="mt-2" />
