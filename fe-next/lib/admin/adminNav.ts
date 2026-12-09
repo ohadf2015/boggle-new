@@ -112,7 +112,7 @@ export const ADMIN_ADVANCED_TABS: AdminNavBucket[] = [
     labelKey: 'admin.sidebar.moderation',
     iconKey: 'ShieldAlert',
     defaultPath: '/moderation',
-    ownedPrefixes: ['/moderation'],
+    ownedPrefixes: ['/moderation', '/reports'],
     badge: 'moderation',
   },
 ];
@@ -154,6 +154,10 @@ export const ADMIN_BUCKET_CHILDREN: Record<string, AdminNavLeaf[]> = {
     { key: 'word-bank', labelKey: 'admin.nav.wordBank', iconKey: 'Database', defaultPath: '/word-bank' },
     { key: 'connections-review', labelKey: 'admin.sidebar.puzzleReview', iconKey: 'Puzzle', defaultPath: '/connections-review' },
     { key: 'curators', labelKey: 'curator.admin.title', iconKey: 'Languages', defaultPath: '/curators' },
+  ],
+  moderation: [
+    { key: 'moderation', labelKey: 'admin.moderation.title', iconKey: 'ShieldAlert', defaultPath: '/moderation' },
+    { key: 'player-reports', labelKey: 'admin.playerReports.title', iconKey: 'ShieldAlert', defaultPath: '/reports' },
   ],
   people: [
     { key: 'players', labelKey: 'admin.sidebar.players', iconKey: 'Users', defaultPath: '/players' },
