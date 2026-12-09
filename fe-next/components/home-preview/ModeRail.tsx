@@ -4,11 +4,10 @@ import Link from 'next/link';
 import { PressSurface } from '@/components/motion/PressSurface';
 import { ModeGlyph } from '@/components/quick-play/ModeGlyph';
 import { NODE_COLORS } from '@/components/quick-play/modeColors';
-import type { QuickMode } from '@/components/quick-play/types';
+import { QUICK_MODES } from '@/components/quick-play/types';
 import { quickPlayHref } from '@/lib/quickPlay/startMode';
 import styles from './homeMotion.module.css';
 
-const MODES: QuickMode[] = ['classic', 'blast', 'word-hunt', 'wheel-rush'];
 const TILT = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2'];
 
 interface ModeRailProps {
@@ -24,7 +23,7 @@ export function ModeRail({ lang, t, animate = false }: ModeRailProps) {
     <div>
       <p className="mb-2 text-center text-xs font-bold text-neo-white/60 lg:text-sm">{t('homePlay.pickMode')}</p>
       <ul className="grid grid-cols-4 gap-2.5 lg:gap-3" data-testid="hp-keycaps">
-        {MODES.map((mode, i) => (
+        {QUICK_MODES.map((mode, i) => (
           <li key={mode} data-motion={animate ? 'float' : undefined} className={`min-w-0 ${TILT[i]}`}>
             <div className={animate ? styles.bob : undefined} style={animate ? { animationDelay: `${-i * 0.8}s` } : undefined}>
             <PressSurface asChild lip={4}>

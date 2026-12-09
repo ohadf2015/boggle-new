@@ -5,7 +5,7 @@
  * shows word-wheel with 0 starts / 4 completions.
  */
 import React from 'react';
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const trackGameStart = vi.fn();
@@ -87,5 +87,48 @@ describe('WordWheelGame trackGameStart', () => {
     );
     expect(trackGameStart).toHaveBeenCalledTimes(1);
     expect(trackGameStart).toHaveBeenCalledWith('word-wheel', expect.any(Object));
+  });
+
+  it('given the quick-play wheel (hideCompetitive), when the clock runs out, then no word-wheel start or completion is logged', () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <WordWheelGame
+          puzzle={puzzle}
+          duration={2}
+          hideCompetitive
+          onComplete={vi.fn()}
+          onValidateWord={vi.fn().mockResolvedValue(false)}
+          onEffect={vi.fn()}
+          language="en"
+        />
+      );
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(trackGameStart).not.toHaveBeenCalled();
+      expect(trackGameEnd).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('given the daily wheel, when the clock runs out, then one word-wheel completion pairs the start', () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <WordWheelGame
+          puzzle={puzzle}
+          duration={2}
+          onComplete={vi.fn()}
+          onValidateWord={vi.fn().mockResolvedValue(false)}
+          onEffect={vi.fn()}
+          language="en"
+        />
+      );
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(trackGameEnd).toHaveBeenCalledTimes(1);
+      expect(trackGameEnd.mock.calls[0][0]).toBe('word-wheel');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

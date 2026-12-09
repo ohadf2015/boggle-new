@@ -21,15 +21,15 @@ describe('MoreGames', () => {
     for (const s of sources) expect(s.getAttribute('media')).toBe('(min-width: 1024px)');
   });
 
-  it('given Adventure, then it sits on the main shelf and only Word Tower stays under More', () => {
+  it('given the shelf, then modes run strongest first and only the weekly and tower daily stay under More', () => {
     render(<MoreGames lang="en" t={(k) => k} />);
-    const more = screen.getByTestId('hp-games-more');
-    expect(more.tagName).toBe('DETAILS');
-    expect(screen.getByTestId('hp-games-more-tower').getAttribute('href')).toBe('/en/word-tower');
-    expect(screen.queryByTestId('hp-games-more-adventure')).toBeNull();
+    expect(screen.getByTestId('hp-games-more').tagName).toBe('DETAILS');
+    expect(screen.queryByTestId('hp-games-more-tower')).toBeNull();
+    expect(screen.getByTestId('hp-games-more-weekly').getAttribute('href')).toBe('/en/quick-play?weekly=1');
+    expect(screen.getByTestId('hp-games-more-tower-daily').getAttribute('href')).toBe('/en/word-tower/daily');
     const shelf = screen.getByTestId('hp-games').querySelector('ul')!;
     const shelfHrefs = Array.from(shelf.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(shelfHrefs).toEqual(['/en/blast', '/en/word-craft', '/en/connections', '/en/adventure', '/en/brain']);
+    expect(shelfHrefs).toEqual(['/en/blast', '/en/connections', '/en/word-tower', '/en/adventure', '/en/word-craft', '/en/brain']);
   });
 
   it('given every still, then the file exists and stays small', async () => {

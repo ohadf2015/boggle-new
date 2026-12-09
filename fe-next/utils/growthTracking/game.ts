@@ -208,10 +208,14 @@ export function engineModeFor(uiMode: string): string {
 /**
  * Track game start across any mode (SP, MP, daily, adventure, drill, blast)
  */
+// Classroom live Word Craft runs under the engine id 'wordcraft'; reports count it with solo Word Craft.
+const MODE_ALIASES: Record<string, string> = { wordcraft: 'word-craft' };
+
 export const trackGameStart = (
-  mode: string,
+  rawMode: string,
   extras: Record<string, unknown> = {}
 ): void => {
+  const mode = MODE_ALIASES[rawMode] ?? rawMode;
   sessionGameCount += 1;
   // Re-arm this mode's one-end-per-start guard in trackGameEnd.
   endEmittedModes.delete(mode);
@@ -250,13 +254,14 @@ export const trackGameStart = (
  * Track game completion across any mode
  */
 export const trackGameEnd = (
-  mode: string,
+  rawMode: string,
   score: number,
   wordCount: number,
   completed: boolean,
   durationSec?: number,
   extras: Record<string, unknown> = {}
 ): void => {
+  const mode = MODE_ALIASES[rawMode] ?? rawMode;
   // One end per start. Callers re-report a finished game more often than you
   // would think: `useSaveDrillResult` emits on every call with no client guard,
   // and word-craft's `gameEndTrackedRef` is per component instance, so a remount
