@@ -51,6 +51,7 @@ const COINS_CAP = 200;
 // Blast cascades legitimately exceed the initial-grid solver max; anything past
 // 3x is a forged payload. Other modes cannot exceed perfect at all.
 const BLAST_OVERSHOOT_LIMIT = 3;
+const MIN_GAP_BETWEEN_REWARDS_MS = 20_000;
 
 export function quickPlayCoinsFor(scorePct: number): number {
   return Math.min(COINS_CAP, COINS_FLAT + Math.round(scorePct));
@@ -71,6 +72,12 @@ export async function processQuickSubmit(
   // Measured against the 60-second par; perfect only bounds what is plausible.
   const target = round.parScore > 0 ? round.parScore : round.perfectScore;
   const scorePct = Math.min(100, Math.round((score / target) * 100));
+
+  if (!(await roundEarnsReward(db, userId, mode, seed))) {
+    if (challengeId) await acceptChallenge(db, challengeId, userId, score, scorePct);
+    const stats = await readStandings(db, userId, mode, scorePct);
+    return { scorePct, coins: 0, xp: 0, newTotalXp: null, levelUp: null, luck: null, ...stats };
+  }
 
   const { data: resultRow, error: insertError } = await db.from('quick_play_results').insert({
     user_id: userId,
@@ -129,13 +136,39 @@ export async function processQuickSubmit(
     logger.warn('QUICK_PLAY', `rival update failed for ${userId}: ${String(e)}`);
   }
 
-  if (challengeId) {
-    await db.from('quick_play_challenges')
-      .update({ accepted_by: userId, accepted_score: score, accepted_score_pct: scorePct })
-      .eq('id', challengeId)
-      .is('accepted_by', null);
-  }
+  if (challengeId) await acceptChallenge(db, challengeId, userId, score, scorePct);
+  const { percentileToday, history, totalPoints } = await readStandings(db, userId, mode, scorePct);
 
+  return { scorePct, coins, xp, newTotalXp, percentileToday, history, totalPoints, levelUp, luck };
+}
+
+// A replayed board or a result faster than any real round pays nothing. A failed check pays: a real player never loses a round to a DB hiccup.
+async function roundEarnsReward(db: SupabaseLike, userId: string, mode: QuickMode, seed: string): Promise<boolean> {
+  const since = new Date(Date.now() - MIN_GAP_BETWEEN_REWARDS_MS).toISOString();
+  const [sameBoard, recent] = await Promise.all([
+    db.from('quick_play_results').select('id', { count: 'exact', head: true })
+      .eq('user_id', userId).eq('mode', mode).eq('seed', seed),
+    db.from('quick_play_results').select('id', { count: 'exact', head: true })
+      .eq('user_id', userId).gt('created_at', since),
+  ]);
+  for (const r of [sameBoard, recent]) {
+    if (r.error) logger.error('QUICK_PLAY', `reward check failed for ${userId}: ${r.error.message}`);
+  }
+  if ((sameBoard.count ?? 0) > 0 || (recent.count ?? 0) > 0) {
+    logger.warn('QUICK_PLAY', `no reward for ${userId}: ${(sameBoard.count ?? 0) > 0 ? 'replayed board' : 'too soon'} (${mode})`);
+    return false;
+  }
+  return true;
+}
+
+async function acceptChallenge(db: SupabaseLike, challengeId: string, userId: string, score: number, scorePct: number): Promise<void> {
+  await db.from('quick_play_challenges')
+    .update({ accepted_by: userId, accepted_score: score, accepted_score_pct: scorePct })
+    .eq('id', challengeId)
+    .is('accepted_by', null);
+}
+
+async function readStandings(db: SupabaseLike, userId: string, mode: QuickMode, scorePct: number) {
   const { data: pctData, error: pctError } = await db.rpc('quick_play_percentile_today', {
     p_score_pct: scorePct,
   });
@@ -156,8 +189,7 @@ export async function processQuickSubmit(
     .order('created_at', { ascending: false })
     .limit(10);
   const history = (historyRows ?? []).map((r: { score_pct: number }) => Number(r.score_pct));
-
-  return { scorePct, coins, xp, newTotalXp, percentileToday, history, totalPoints, levelUp, luck };
+  return { percentileToday, history, totalPoints };
 }
 
 // The level only drives the level-up celebration, so a failed read skips it rather than the submit.
