@@ -325,7 +325,12 @@ export function useJoinFlow(
           }
 
           const failure = joinFailure(result.code);
-          trackEduClassroomJoin({ result: failure.outcome, attemptedCode: trimmedCode, source });
+          trackEduClassroomJoin({
+            result: failure.outcome,
+            attemptedCode: trimmedCode,
+            source,
+            ...(result.serverErrorDetail ? { serverErrorDetail: result.serverErrorDetail } : {}),
+          });
 
           if (failure.effect === 'name_taken') {
             // A problem the student can fix in a single tap should cost them a single tap.

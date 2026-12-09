@@ -102,6 +102,12 @@ export interface EduClassroomJoinArgs {
   source?: 'invite_link' | 'typed_code';
   /** A returning guest got their own idle seat back instead of a name_taken refusal. */
   seatReclaimed?: boolean;
+  /**
+   * For `server_error`: the bounded tag the join route returned (`membership_insert:57014`,
+   * `service_role_missing`, …) or `client_network`. Without it every 500 is the same
+   * opaque reason in PostHog. Never the raw error message.
+   */
+  serverErrorDetail?: string;
 }
 
 export interface StudentJoinStartedArgs {
@@ -167,6 +173,7 @@ export function trackEduClassroomJoin(args: EduClassroomJoinArgs): void {
     failed.code_charset = charsetOf(args.attemptedCode);
   }
   if (args.source) failed.source = args.source;
+  if (args.serverErrorDetail) failed.server_error_detail = args.serverErrorDetail;
   safeCapture('student_join_failed', failed);
 }
 
