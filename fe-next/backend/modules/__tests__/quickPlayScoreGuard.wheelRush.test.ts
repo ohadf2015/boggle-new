@@ -38,9 +38,10 @@ import { processQuickSubmit } from '../quickPlaySubmit';
 
 function makeDb() {
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};
-  for (const m of ['select', 'eq', 'order', 'update', 'is']) {
+  for (const m of ['select', 'eq', 'gt', 'order', 'update', 'is']) {
     chain[m] = vi.fn(() => chain);
   }
+  chain.then = vi.fn((ok: (v: unknown) => unknown) => ok({ count: 0, error: null }));
   chain.insert = vi.fn(() => ({ select: () => ({ single: () => Promise.resolve({ data: { id: 'row-1' }, error: null }) }) }));
   chain.limit = vi.fn().mockResolvedValue({ data: [], error: null });
   chain.single = vi.fn().mockResolvedValue({ data: { sum: 500 }, error: null });

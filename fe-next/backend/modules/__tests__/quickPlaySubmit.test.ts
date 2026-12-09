@@ -21,12 +21,13 @@ import { processQuickSubmit, quickPlayCoinsFor } from '../quickPlaySubmit';
 import { savePlayerWord } from '../supabase/words';
 import { awardCoinsServer } from '../../services/economy/awardCoins';
 
-function makeDb(rowId = 'row-1') {
+function makeDb(rowId = 'row-1', counts: Array<{ count: number | null; error: { message: string } | null }> = []) {
   const historyRows = [{ score_pct: 40 }, { score_pct: 50 }];
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};
-  for (const m of ['select', 'eq', 'order', 'update', 'is']) {
+  for (const m of ['select', 'eq', 'gt', 'order', 'update', 'is']) {
     chain[m] = vi.fn(() => chain);
   }
+  chain.then = vi.fn((ok: (v: unknown) => unknown) => ok(counts.shift() ?? { count: 0, error: null }));
   chain.insert = vi.fn(() => ({
     select: () => ({ single: () => Promise.resolve({ data: { id: rowId }, error: null }) }),
   }));
@@ -191,6 +192,35 @@ describe('processQuickSubmit', () => {
     // Should not throw
     const out = await processQuickSubmit(db, { ...baseInput, words });
     expect(out.scorePct).toBe(68); // Still processes normally
+  });
+});
+
+describe('processQuickSubmit — one reward per round', () => {
+  it('a board this player already submitted pays no coins or XP and adds no result', async () => {
+    const { db, rpc, chain } = makeDb('row-1', [{ count: 1, error: null }, { count: 0, error: null }]);
+    const out = await processQuickSubmit(db, baseInput);
+    expect(out.coins).toBe(0);
+    expect(out.xp).toBe(0);
+    expect(out.luck).toBeNull();
+    expect(vi.mocked(awardCoinsServer)).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalledWith('increment_player_xp', expect.anything());
+    expect(chain.insert).not.toHaveBeenCalled();
+    expect(out.scorePct).toBe(68);
+  });
+
+  it('a result within 20 seconds of the last one pays nothing', async () => {
+    const { db, chain } = makeDb('row-1', [{ count: 0, error: null }, { count: 1, error: null }]);
+    const out = await processQuickSubmit(db, baseInput);
+    expect(out.coins).toBe(0);
+    expect(chain.insert).not.toHaveBeenCalled();
+    expect(chain.gt).toHaveBeenCalledWith('created_at', expect.any(String));
+  });
+
+  it('a failed check still pays the round', async () => {
+    const { db } = makeDb('row-1', [{ count: null, error: { message: 'timeout' } }, { count: null, error: { message: 'timeout' } }]);
+    const out = await processQuickSubmit(db, baseInput);
+    expect(out.coins).toBe(quickPlayCoinsFor(68));
+    expect(vi.mocked(awardCoinsServer)).toHaveBeenCalledTimes(1);
   });
 });
 
