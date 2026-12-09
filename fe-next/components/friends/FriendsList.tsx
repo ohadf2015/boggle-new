@@ -78,8 +78,13 @@ const FriendsList: React.FC<FriendsListProps> = ({
     block,
     unblock,
     blockedUsers,
+    refreshBlockedUsers,
     search,
   } = useFriends();
+
+  useEffect(() => {
+    if (isAuthenticated && !compact) void refreshBlockedUsers();
+  }, [isAuthenticated, compact, refreshBlockedUsers]);
 
   const router = useRouter();
   const searchParams = useSearchParams();

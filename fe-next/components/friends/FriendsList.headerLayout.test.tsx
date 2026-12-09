@@ -61,7 +61,7 @@ const friend = {
 
 const friendsState = (over: Record<string, unknown> = {}) => ({
   friends: [friend], pendingRequests: [], outgoingRequests: [], pendingChallenges: [],
-  isLoading: false, blockedUsers: [],
+  isLoading: false, blockedUsers: [], refreshBlockedUsers: vi.fn(() => Promise.resolve()),
   sendRequest: vi.fn(), acceptRequest: vi.fn(), declineRequest: vi.fn(),
   cancelRequest: vi.fn(), unfriend: vi.fn(), block: vi.fn(), unblock: vi.fn(),
   search: vi.fn(),
