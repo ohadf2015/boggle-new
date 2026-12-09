@@ -26,7 +26,7 @@ export interface ScoreGameBase {
   startTime?: number;
   /** Maps word to the first player who found it (for first-to-find scoring) */
   firstFinderMap?: Record<string, FirstFinderEntry>;
-  lessonClaims?: import('./lessonClaims').LessonClaimsState | null;
+  lessonClaims?: import('@/shared/types/lessonClaims').LessonClaimsState | null;
   /** Teacher-run room: the host is a spectator, never a contestant. */
   isClassroom?: boolean;
   /** Blast only: per-player coins/diamonds collected */

@@ -3,13 +3,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Shield, RefreshCw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { cn } from '@/lib/utils';
-import { AdminSidebar } from '@/components/admin/sidebar/AdminSidebar';
-import { AdminBottomNav } from '@/components/admin/sidebar/AdminBottomNav';
 import { RetentionHeatmap } from '@/components/admin/analytics/RetentionHeatmap';
 import { EngagementFunnel } from '@/components/admin/analytics/EngagementFunnel';
 import { ChurnRiskPanel } from '@/components/admin/analytics/ChurnRiskPanel';
@@ -20,6 +16,7 @@ import { AuthSessionsPanel } from '@/components/admin/analytics/AuthSessionsPane
 import { PageLoader } from '@/components/ui/PageLoader';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { withViewerTz } from '@/lib/admin/viewerTimeZone';
+import { AdminChrome } from '@/components/admin/AdminChrome';
 
 interface CohortRow {
   cohort_week: string;
@@ -47,7 +44,6 @@ interface ChurnPlayer {
 export default function AnalyticsPageClient() {
   const router = useRouter();
   const { t, language } = useLanguage();
-  const isRTL = language === 'he';
   const { user, profile, isAdmin, loading: authLoading } = useAuth();
   const { authToken, isLoading: tokenLoading } = useAdminAuth();
 
@@ -108,34 +104,27 @@ export default function AnalyticsPageClient() {
   }
 
   return (
-    <div className={cn('flex-1 flex flex-col bg-neo-navy w-full overflow-x-hidden min-h-screen', isRTL && 'rtl')}>
-      <Header />
-      <div className="flex flex-1">
-        <AdminSidebar />
-        <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8 pb-20 sm:pb-6">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-neo-display text-neo-white">{t('admin.analytics.title')}</h1>
-            <Button variant="ghost" size="sm" onClick={fetchAnalytics} className="text-slate-400">
-              <RefreshCw className="w-4 h-4" />
-            </Button>
-          </div>
-
-          <EngagementFunnel funnel={funnel} />
-          <RetentionHeatmap cohorts={cohorts} />
-          {authToken && (
-            <>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <CountryBreakdown authToken={authToken} />
-                <AcquisitionSources authToken={authToken} />
-              </div>
-              <AuthSessionsPanel authToken={authToken} />
-              <GuestActivityPanel authToken={authToken} />
-            </>
-          )}
-          <ChurnRiskPanel players={churnPlayers} total={churnTotal} />
-        </main>
+    <AdminChrome className="bg-neo-navy" subNav={false}>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-2xl font-neo-display text-neo-white">{t('admin.analytics.title')}</h1>
+        <Button variant="ghost" size="sm" onClick={fetchAnalytics} className="text-slate-400">
+          <RefreshCw className="w-4 h-4" />
+        </Button>
       </div>
-      <AdminBottomNav />
-    </div>
+
+      <EngagementFunnel funnel={funnel} />
+      <RetentionHeatmap cohorts={cohorts} />
+      {authToken && (
+        <>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <CountryBreakdown authToken={authToken} />
+            <AcquisitionSources authToken={authToken} />
+          </div>
+          <AuthSessionsPanel authToken={authToken} />
+          <GuestActivityPanel authToken={authToken} />
+        </>
+      )}
+      <ChurnRiskPanel players={churnPlayers} total={churnTotal} />
+    </AdminChrome>
   );
 }

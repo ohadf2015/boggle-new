@@ -82,9 +82,6 @@ const nextConfig = {
   output: 'standalone',
 
   // Disable Next.js built-in compression — Express compression middleware handles it.
-  // This allows the CrazyGames SDK injector (server/crazyGamesInjector.ts) to intercept
-  // uncompressed HTML before Express compresses it. Without this, Next.js compresses
-  // the response internally and the injector can't find <head> to inject into.
   compress: false,
 
   // No outputFileTracingIncludes: the Dockerfile copies the full production

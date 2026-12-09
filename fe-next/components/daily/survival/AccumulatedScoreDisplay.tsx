@@ -1,7 +1,6 @@
 'use client';
 
-import { memo } from 'react';
-import { useSpring, animated } from '@react-spring/web';
+import { memo, useEffect, useRef, useState } from 'react';
 import { AdaptiveMotion, AdaptiveAnimatePresence } from '@/components/motion/AdaptiveMotion';
 import { TrendingUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -16,17 +15,32 @@ export interface AccumulatedScoreDisplayProps {
  * Live projected Season-2 score (0–1000) in the Word Hunt header. No tier label:
  * the projection opens at 800 and only decays, so a tier ladder read "maxed out" from the first word.
  */
+const COUNT_MS = 700;
+
+function useCountTo(target: number): number {
+  const [shown, setShown] = useState(0);
+  const fromRef = useRef(0);
+  useEffect(() => {
+    const from = fromRef.current;
+    const start = performance.now();
+    let raf = requestAnimationFrame(function tick(now) {
+      const p = Math.min(1, (now - start) / COUNT_MS);
+      const v = from + (target - from) * (1 - (1 - p) ** 3);
+      fromRef.current = v;
+      setShown(v);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return shown;
+}
+
 export const AccumulatedScoreDisplay = memo<AccumulatedScoreDisplayProps>(({
   currentScore,
   lastIncrement,
   isAnimating,
 }) => {
-  const springProps = useSpring({
-    val: Math.max(0, currentScore),
-    from: { val: 0 },
-    config: { tension: 120, friction: 20 },
-  });
-
+  const shown = useCountTo(Math.max(0, currentScore));
   return (
     <div className="relative @container flex flex-col items-end gap-0.5">
       <AdaptiveMotion.div
@@ -78,11 +92,9 @@ export const AccumulatedScoreDisplay = memo<AccumulatedScoreDisplayProps>(({
         </div>
 
         <div className="relative overflow-visible">
-          <animated.span
-            className="text-xl @[100px]:text-2xl font-black font-neo-display text-neo-white tabular-nums block whitespace-nowrap"
-          >
-            {springProps.val.to((v) => Math.round(v).toLocaleString())}
-          </animated.span>
+          <span className="text-xl @[100px]:text-2xl font-black font-neo-display text-neo-white tabular-nums block whitespace-nowrap">
+            {Math.round(shown).toLocaleString()}
+          </span>
         </div>
       </AdaptiveMotion.div>
 

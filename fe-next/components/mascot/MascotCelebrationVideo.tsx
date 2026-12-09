@@ -67,9 +67,9 @@ const VARIANTS: Record<MascotCelebrationKind, VariantConfig> = {
     tone: 'yellow-orange',
     intensity: 'bold',
     defaultTitle: 'CHAMPION!',
-    titleGradient: 'from-neo-yellow via-neo-yellow/45 to-neo-yellow',
-    edgeGlow: { primary: '#7AA2FF', secondary: '#FF6B35' },
-    sparkleColors: ['#7AA2FF', '#FF6B35', '#FFFFFF'],
+    titleGradient: 'from-amber-300 via-yellow-200 to-amber-300',
+    edgeGlow: { primary: '#FFCB3D', secondary: '#FF6B35' },
+    sparkleColors: ['#FFCB3D', '#FF6B35', '#FFFFFF'],
   },
   'runner-up': {
     srcs: ['/mascots/celebration-runner-up.mp4'],
@@ -98,7 +98,7 @@ const VARIANTS: Record<MascotCelebrationKind, VariantConfig> = {
     defaultTitle: 'BINGO!',
     titleGradient: 'from-cyan-300 via-pink-300 to-cyan-300',
     edgeGlow: { primary: '#FF1493', secondary: '#00FFFF' },
-    sparkleColors: ['#FF1493', '#00FFFF', '#7AA2FF', '#FFFFFF'],
+    sparkleColors: ['#FF1493', '#00FFFF', '#FFCB3D', '#FFFFFF'],
   },
   knight: {
     // Original + previous + latest post-feedback (pencil knight charge + helmet slip klutz + peace sign)
@@ -118,7 +118,7 @@ const VARIANTS: Record<MascotCelebrationKind, VariantConfig> = {
     defaultTitle: 'ON FIRE!',
     titleGradient: 'from-lime-300 via-cyan-200 to-lime-300',
     edgeGlow: { primary: '#BFFF00', secondary: '#00FFFF' },
-    sparkleColors: ['#BFFF00', '#00FFFF', '#7AA2FF'],
+    sparkleColors: ['#BFFF00', '#00FFFF', '#FFCB3D'],
   },
   explorer: {
     // Still powered by knight variants (latest post-feedback knight-3 included for more variety)
@@ -137,8 +137,8 @@ const VARIANTS: Record<MascotCelebrationKind, VariantConfig> = {
     intensity: 'bold',
     defaultTitle: 'ALL CLEAR!',
     titleGradient: 'from-yellow-300 via-orange-200 to-yellow-300',
-    edgeGlow: { primary: '#7AA2FF', secondary: '#FF6B35' },
-    sparkleColors: ['#7AA2FF', '#FF6B35', '#BFFF00'],
+    edgeGlow: { primary: '#FFCB3D', secondary: '#FF6B35' },
+    sparkleColors: ['#FFCB3D', '#FF6B35', '#BFFF00'],
   },
 };
 

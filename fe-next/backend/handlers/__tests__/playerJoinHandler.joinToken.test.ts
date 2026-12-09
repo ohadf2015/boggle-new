@@ -97,7 +97,7 @@ vi.mock('../../utils/socketValidation', () => ({
   joinGameSchema: {},
 }));
 
-vi.mock('../../utils/consts', () => ({ MAX_PLAYERS_PER_ROOM: 8 }));
+vi.mock('../../utils/consts', () => ({ MAX_PLAYERS_PER_ROOM: 8, MAX_CLASSROOM_PLAYERS_PER_ROOM: 12 }));
 
 vi.mock('../../utils/gameStateMachine', () => ({
   isInProgress: vi.fn().mockReturnValue(true),

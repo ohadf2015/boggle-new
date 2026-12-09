@@ -45,11 +45,11 @@ export type UseClassroomsReturn = UseClassroomsState & UseClassroomsActions;
  *
  * The rows live in a per-instance `useState`, so each consumer holds a private
  * copy — ClassroomManager, LessonBuilder, TeacherDashboard,
- * LessonAssignmentDialog, PlayTabFirstRunCard and HostWordSelector all mount
- * their own. A teacher who created a class in one of them found her new class
- * missing from the lesson editor's dropdown until a full reload, because the
+ * LessonAssignmentDialog and PlayTabFirstRunCard all mount their own. A
+ * teacher who created a class in one of them found her new class missing
+ * from the lesson editor's dropdown until a full reload, because the
  * optimistic update reached exactly one copy (recurring pitfall class 1: one
- * fact, six copies, no way to tell which is current).
+ * fact, five copies, no way to tell which is current).
  *
  * A write therefore tells the others to refetch. Doing it here rather than
  * asking six call sites to remember is the point: a rule that must be followed

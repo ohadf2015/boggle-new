@@ -11,7 +11,6 @@
  */
 
 import { COIN_EARNING_OTHER } from '@/utils/coinManager';
-import { seededRandom } from './soloDaily';
 
 export type SoloMode = 'crossword';
 
@@ -87,4 +86,16 @@ export function crosswordScore(elapsedMs: number, hintsUsed: number, wordsTotal:
   const completion = Math.max(0, wordsTotal) * 6; // base for finishing the grid
   const hintPenalty = Math.max(0, hintsUsed) * 10;
   return Math.max(0, completion + speedBonus - hintPenalty);
+}
+
+/** mulberry32 PRNG — pure, reproducible, returns a thunk yielding [0, 1). */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }

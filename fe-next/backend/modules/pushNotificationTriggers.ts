@@ -407,26 +407,6 @@ export async function notifyGameInvite(
 }
 
 /**
- * Notify user it's their turn (async multiplayer)
- */
-export async function notifyTurnReminder(
-  toUserId: string,
-  opponentUsername: string,
-  roomCode: string
-): Promise<void> {
-  const locale = await getUserLocale(toUserId);
-  return triggerPush(toUserId, 'turn_reminder', {
-    title: translatePush(locale, 'turnReminder.title'),
-    body: translatePush(locale, 'turnReminder.body', { opponent: opponentUsername }),
-    imageUrl: mascotImageUrl('encouraging'),
-    data: {
-      type: 'turn_reminder',
-      deepLink: `/multiplayer?room=${roomCode}`,
-    },
-  });
-}
-
-/**
  * Notify user of a single achievement unlock.
  * Accepts an achievement KEY (e.g. 'WORD_MASTER') — resolves the localized
  * display name from the user's profile.language. Pre-localized name strings

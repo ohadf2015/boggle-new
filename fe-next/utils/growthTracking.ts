@@ -27,7 +27,7 @@ import {
   saveJsonToLocalStorage,
 } from '@/utils/storageHelpers';
 import { incrementGamesCompletedCount, readGamesCompletedCount } from '@/utils/gamesCompletedCount';
-import { incrementGamesPlayed } from '@/utils/pushNotifications';
+import { incrementGamesPlayed } from '@/utils/pushNotifications/categoryPreferences';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { grDistinctId, mirrorGrowthEvent } from '@/utils/growthRadarMirror';
 import { pageContext, specificGameEventName } from '@/utils/eventContext';
@@ -212,6 +212,8 @@ export type GrowthEvent =
   // `method` prop so PostHog "Share Action (Any Method)" goal can match a
   // single event regardless of the channel.
   | 'share_completed'
+  // Blog header link that opens Google's "add to favorites" page for the site ({ slug, locale }).
+  | 'blog_favorites_click'
   | 'friend_added'
   | 'friend_request_sent'
   | 'friend_request_accepted'
@@ -461,6 +463,11 @@ export type GrowthEvent =
   | 'streak_freeze_sheet_opened'
   | 'streak_freeze_bought'
   | 'streak_freeze_saved'
+  | 'calendar_opened'
+  | 'calendar_reward_claimed'
+  | 'comeback_bonus_shown'
+  | 'comeback_bonus_claimed'
+  | 'reaction_sent'
   | 'streak_day_moment_shown'
   // Avatar part out of a reward chest (components/avatar/chest).
   | 'avatar_chest_part_shown'

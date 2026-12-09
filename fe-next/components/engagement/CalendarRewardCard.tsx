@@ -41,7 +41,7 @@ const rarityGlows = {
   common: '',
   rare: 'shadow-[0_0_10px_rgba(0,255,255,0.3)]',
   epic: 'shadow-[0_0_15px_rgba(139,92,246,0.4)]',
-  legendary: 'shadow-[0_0_20px_rgba(122,162,255,0.5)]',
+  legendary: 'shadow-[0_0_20px_rgba(255,203,61,0.5)]',
 };
 
 function getRewardIcon(type: CalendarReward['type'], rarity?: string) {

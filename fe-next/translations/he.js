@@ -5142,7 +5142,6 @@ const he = {
     "join": "הצטרפו",
     "showLess": "פחות",
     "showMore": "עוד",
-    "collapse": "כווץ",
     "or": "או",
     "and": "ו",
     "closeMenu": "סגור תפריט",
@@ -7368,13 +7367,11 @@ const he = {
     "topPlayers": "הפודיום",
     "otherPlayers": "גם השתתפו",
     "foundWords": "מצא",
-    "yourPerformance": "הביצועים שלך",
     "viewDetails": "כל הפרטים",
     "viewAllWords": "כל המילים",
     "viewXpBreakdown": "פירוט XP",
     "rewardsEarned": "שלל שנאסף",
     "achievementUnlocked": "הישג נפתח",
-    "achievementsUnlocked": "הישגים נפתחו",
     "showDetails": "הצגת פרטים",
     "details": "פרטים",
     "performanceDetails": "הפירוט המלא",
@@ -7419,22 +7416,14 @@ const he = {
     "rankings": "דירוגים",
     "yourWords": "המילים שלך",
     "fireRoundBonus": "סיבוב אש",
-    "bonuses": "בונוסים",
-    "comboBonus": "בונוס קומבו",
-    "winStreak": "רצף",
     "finalScore": "תוצאה סופית",
     "coinsEarned": "מטבעות שנצברו",
     "detailedAnalysis": "ניתוח מפורט",
     "gameStats": "סטטיסטיקות משחק",
-    "rewards": "פרסים",
     "standings": "דירוג",
-    "guestSavePrompt": "התחברו כדי לשמור פרסים",
-    "keepItUp": "המשיכו ככה!",
-    "dailyPlayBonus": "בונוס משחק יומי",
     "best": "שיא",
     "avg": "ממוצע",
     "games": "משחקים",
-    "noRewards": "שחקו עוד כדי לזכות בפרסים",
     "time": "זמן",
     "place": "מקום",
     "words": "מילים",
@@ -7765,9 +7754,7 @@ const he = {
       "daysAgo": "לפני {days} ימים"
     },
     "improving": "משתפר",
-    "declining": "יורד",
-    "stable": "יציב",
-    "noHistory": "שחקו עוד משחקים כדי לראות מגמות"
+    "declining": "יורד"
   },
   "archetypes": {
     "hint": "לפי סגנון המשחק שלך 🎮",
@@ -8070,56 +8057,6 @@ const he = {
       "title": "החליקו על האותיות",
       "tryWord": "נסו:"
     }
-  },
-  "training": {
-    "hints": {
-      "tryDiagonal": "נסו להחליק באלכסון",
-      "changeDirection": "טיפ: אפשר לשנות כיוון באמצע מילה",
-      "checkCorners": "בדקו את הפינות, יש שם אוצרות",
-      "longerWords": "מילים ארוכות = יותר נקודות",
-      "skillsUnlocked": "כישורים נפתחו, אתם מוכנים לקרב!"
-    },
-    "analysis": {
-      "titleComplete": "האימון הושלם!",
-      "titleProgress": "המשיכו להתאמן!",
-      "subtitleComplete": "שלטת בבסיס!",
-      "subtitleProgress": "עוד כמה כישורים לפתוח",
-      "progress": "התקדמות",
-      "stats": "הסטטיסטיקות שלך",
-      "wordsFound": "מילים",
-      "longestWord": "הכי ארוכה",
-      "dirChanges": "שינויי כיוון",
-      "tips": "טיפים לפעם הבאה:",
-      "multiplayer": "רב משתתפים",
-      "daily": "אתגר יומי",
-      "practiceMore": "עוד אימון",
-      "tryAgain": "נסו שוב",
-      "skipAnyway": "לדלג בכל זאת"
-    },
-    "progress": {
-      "title": "התקדמות אימון",
-      "complete": "מוכנים!",
-      "almostThere": "כמעט שם!",
-      "keepGoing": "המשיכו!",
-      "getStarted": "בואו נתחיל!",
-      "ready": "מוכנים!",
-      "readyForMultiplayer": "מוכנים לרב משתתפים!",
-      "tapForDetails": "הקישו לפרטים",
-      "firstWord": "מצאו מילה ראשונה",
-      "diagonal": "החליקו באלכסון",
-      "directionChange": "שנו כיוון",
-      "targetScore": "הגיעו ל-15 נקודות",
-      "fiveWords": "מצאו 5 מילים"
-    },
-    "unlock": {
-      "title": "מיומנות נפתחה",
-      "firstWord": "המילה הראשונה נמצאה",
-      "diagonal": "תנועת אלכסון נפתחה",
-      "directionChange": "החלפות כיוון נפתחו",
-      "targetScore": "50 נקודות הושגו",
-      "fiveWords": "נמצאו 5 מילים"
-    },
-    "viewProgress": "צפו בהתקדמות"
   },
   "achievements": {
     "WORLD_RECORD": {"name":"שיא עולם","description":"החזיקו שיא עולם במצב משחק כלשהו"},
@@ -9463,6 +9400,14 @@ const he = {
     "tapToRetry": "משהו השתבש. לחצו על הכפתור כדי לנסות שוב."
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP נאספו!",
+      "hints": "+{amount} רמזים נוספו!",
+      "streak_freeze": "+{amount} הקפאת רצף!",
+      "mystery_box": "קופסת ההפתעה נפתחה!",
+      "exclusive_title": "תואר בלעדי נפתח!",
+      "other": "הפרס נאסף!"
+    },
     "title": "פרסים יומיים",
     "description": "אספו מטבעות, XP ופריטים מיוחדים בכל יום",
     "loadError": "טעינת הפרסים נכשלה. נסו שוב.",
@@ -10253,6 +10198,7 @@ const he = {
   },
   "blog": {
     "backToBlog": "חזרה לבלוג",
+    "addToGoogleFavorites": "הוספה למועדפים ב-Google",
     "dailyChallenge": "אתגר יומי",
     "date": "פורסם",
     "experience": "חוויה",
@@ -10596,7 +10542,6 @@ const he = {
     "victory": "ניצחון!",
     "gameOver": "המשחק נגמר",
     "progressAnnouncement": "מצאת {found} מילים. עוד {missed} הסתתרו!",
-    "verifyingWords": "מאמת מילים...",
     "practiceComplete": "האימון הושלם!",
     "newHighScore": "שיא חדש!",
     "noWordsFound": "לא נמצאו מילים",
@@ -10639,7 +10584,6 @@ const he = {
     "imSure": "יציאה",
     "gamePaused": "המשחק מושהה",
     "needHint": "צריכים רמז?",
-    "getHint": "קבלו רמז",
     "dragInstruction": "גררו על האותיות כדי ליצור מילים",
     "wordGoalUnit": "מילים",
     "botWords": "מילים שנמצאו",
@@ -10875,12 +10819,6 @@ const he = {
     "stepStart": "התחלה",
     "stepOf": "שלב {current} מתוך {total}",
     "gameSettings": "הגדרות משחק"
-  },
-  "landscape": {
-    "tutorialTitle": "פקדי מסך רחב",
-    "tutorialPause": "שמאל למטה: השהיה/המשך משחק",
-    "tutorialQuit": "ימין למטה: יציאה מהמשחק",
-    "tutorialKeyboard": "מקלדת: רווח = השהיה, Esc = יציאה, ? = עזרה"
   },
   "challenge": {
     "yourRecord": "השיא שלך",
@@ -14014,6 +13952,11 @@ const he = {
     "help": "הצג מדריך"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "סיבוב מזל! ×{multiplier}",
+      "jackpot": "ג'קפוט! ×{multiplier}",
+      "bonus": "+{coins} מטבעות בונוס"
+    },
     "solo": {
       "durationLabel": "משך",
       "durationUnit": "שניות",
@@ -16712,7 +16655,6 @@ const he = {
       "edit": "ערכו שיעור",
       "delete": "מחקו שיעור",
       "confirmDelete": "למחוק את השיעור? התקדמות התלמידים תאבד.",
-      "name": "שם השיעור",
       "namePlaceholder": "לדוגמה, אוצר מילים של בעלי חיים",
       "description": "תיאור (אופציונלי)",
       "descriptionPlaceholder": "תיאור אופציונלי",
@@ -16733,7 +16675,6 @@ const he = {
       "isPublic": "הפכו לציבורי",
       "publicDescription": "מורים אחרים יוכלו להשתמש בשיעור",
       "save": "שמרו שיעור",
-      "saving": "שומרים...",
       "saved": "השיעור נשמר",
       "noLessons": "אין שיעורים עדיין",
       "createFirst": "צרו את שיעור אוצר המילים הראשון",
@@ -16995,13 +16936,7 @@ const he = {
       "wordsMastered": "מילים שנשלטו"
     },
     "wordSelector": {
-      "title": "בחירת מילים",
-      "saveAsLesson": "שמרו כשיעור",
-      "saveLessonTitle": "שמירת שיעור",
-      "lessonNamePlaceholder": "הקלידו שם שיעור...",
-      "noClassroom": "ללא כיתה (שיעור אישי)",
-      "selectWords": "בחרו מילים ליצירת שיעור",
-      "failedToSaveLesson": "שמירת השיעור נכשלה"
+      "title": "בחירת מילים"
     },
     "reports": {
       "freeOtherClasses": "בתוכנית החינמית רואים את הכיתה הראשונה שלכם. בפרו רואים גם את אלה:",
@@ -17727,8 +17662,6 @@ const he = {
       "languageFallback": "ל-Word Craft עוד אין אריחים בשפה של הרשימה, אז הסיבוב הזה בשפת האפליקציה שלך."
     },
     "vocabFocus": {
-      "title": "מיקוד אוצר מילים",
-      "desc": "מתרגלים מיומנות אחת בכל פעם",
       "focus": {
         "definition": "התאמת הגדרה",
         "synonym": "מילים נרדפות",
@@ -19095,11 +19028,6 @@ const he = {
       "correctCount": "{{count}} נכונות",
       "definition": "הגדרה",
       "dontKnow": "דלגו",
-      "mastery": {
-        "started": "התחלת",
-        "practicing": "בתרגול",
-        "mastered": "שלטת"
-      },
       "encouragement0": "ממשיכים! 💪",
       "encouragement100": "ציון מושלם! 🌟",
       "encouragement50": "יפה, עוד קצת!",
@@ -19117,14 +19045,11 @@ const he = {
       "matchingWords": "התאימו מילים",
       "maxStreak": "רצף שיא: {{count}}",
       "more": "עוד",
-      "moreOptions": "אפשרויות נוספות",
       "noDefinition": "אין הגדרה",
       "noResults": "אין תוצאות",
       "noWords": "אין מילים לתרגול",
       "points": "{{count}} נק׳",
-      "quickPractice": "תרגול מהיר",
       "searchWords": "חפשו מילים",
-      "sessionsCompleted": "{{count}} אימונים בוצעו",
       "soloBoard": "לוח עצמאי",
       "lessonUnavailable": "אי אפשר לפתוח את השיעור",
       "lessonUnavailableBody": "ייתכן שהקישור כבר לא בתוקף או שהשיעור נמחק. בקשו מהמורה קישור חדש.",
@@ -22794,7 +22719,6 @@ const he = {
       "close": "סגירה",
       "copyCode": "העתקת קוד החדר",
       "copied": "הועתק",
-      "timeLeft": "נותרו {seconds} שניות",
       "rankOf": "מקום {rank} מתוך {total}",
       "host": "מארח",
       "bot": "בוט",

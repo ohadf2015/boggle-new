@@ -228,7 +228,7 @@ export default function ListEditorSheet({ open, onOpenChange, initial, classroom
             />
             <p data-testid="list-paste-feedback" aria-live="polite" className="mt-1.5 min-h-5 text-xs font-bold">
               {feedback && feedback.added > 0 && (
-                <span key={`${draft.words.length}`} className="me-2 inline-block text-edu-lime-ink motion-safe:animate-pop-in">
+                <span key={`${draft.words.length}`} className="me-2 inline-block text-edu-lime-ink motion-safe:animate-[neo-pop-in_0.35s_ease-out]">
                   {t('eduLibrary.editor.addedWords', { count: feedback.added })}
                 </span>
               )}

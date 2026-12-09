@@ -54,11 +54,9 @@ export default defineConfig({
       '@/types': path.resolve(__dirname, './types'),
       // Mock remotion packages
       'remotion': path.resolve(__dirname, './__mocks__/remotion.ts'),
-      '@remotion/media': path.resolve(__dirname, './__mocks__/@remotion/media.ts'),
       '@remotion/player': path.resolve(__dirname, './__mocks__/@remotion/player.ts'),
       '@remotion/transitions': path.resolve(__dirname, './__mocks__/@remotion/transitions.ts'),
       '@capgo/capacitor-social-login': path.resolve(__dirname, './__mocks__/@capgo/capacitor-social-login.ts'),
-      '@vfx-js/core': path.resolve(__dirname, './__mocks__/@vfx-js/core.ts'),
       'canvas-confetti': path.resolve(__dirname, './__mocks__/canvas-confetti.ts'),
       // More-specific gsap sub-package aliases must come before the base 'gsap' alias.
       // Vite alias matching does prefix+/ replacement, so 'gsap' would intercept

@@ -135,7 +135,7 @@ export interface GameState {
   /** Lesson words this classroom round offered. Empty: none. Undefined: unknown. */
   classroomOfferedWords?: string[];
   /** Lesson Word Race for this round; null when off (no deck, fewer than 2 students, or a mode outside the race). */
-  lessonClaims?: import('../lessonClaims').LessonClaimsState | null;
+  lessonClaims?: import('@/shared/types/lessonClaims').LessonClaimsState | null;
   allowLateJoin: boolean;
   aiApprovedWords: AiApprovedWord[];
   peerValidationWord: AiApprovedWord | null;
@@ -151,12 +151,6 @@ export interface GameState {
   playersReadyForNextGame: Record<string, boolean>;
   selectedVocabulary?: Set<string>;
   lessonVocabulary?: Set<string>;
-  activeWordPack?: {
-    id: string;
-    name: string;
-    emoji: string | null;
-    wordCount: number;
-  } | null;
   chatHistory?: { username: string; message: string; timestamp: number; isHost?: boolean }[];
   totalBoardWords?: number;
   firstWordFound?: boolean;

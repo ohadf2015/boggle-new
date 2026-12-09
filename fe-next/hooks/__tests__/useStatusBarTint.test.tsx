@@ -71,7 +71,7 @@ describe('useStatusBarTint', () => {
   });
 
   it('uses dark icons (Style.Light) over a light route background', async () => {
-    // GIVEN /daily → YELLOW (#7AA2FF), high luminance
+    // GIVEN /daily → YELLOW (#FFE135), high luminance
     mockPathname = '/daily';
 
     // WHEN

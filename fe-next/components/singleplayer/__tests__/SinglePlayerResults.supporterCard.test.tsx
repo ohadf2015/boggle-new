@@ -137,17 +137,10 @@ vi.mock('@/components/results/WordPointsGroup', () => ({
 }));
 vi.mock('@/components/AchievementBadge', () => ({ AchievementBadge: () => null }));
 vi.mock('@/components/voting/WordFeedbackModal', () => ({ default: () => null }));
-vi.mock('@/components/training', () => ({ TrainingAnalysisModal: () => null }));
 vi.mock('../results/components/SinglePlayerGoldTopUp', () => ({ default: () => null }));
 vi.mock('@/components/ads/RewardedAdGoldButton', () => ({ default: () => null }));
 vi.mock('@/components/monetization/SupporterInterestCard', () => ({
   SupporterInterestCard: () => <div data-testid="supporter-interest-card" />,
-}));
-vi.mock('../results/components/CelebrationHero', () => ({
-  CelebrationHero: () => <div data-testid="celebration-hero" />,
-}));
-vi.mock('../results/components/ResultsInfoCards', () => ({
-  ResultsInfoCards: () => <div data-testid="results-info-cards" />,
 }));
 
 vi.mock('../results', () => ({

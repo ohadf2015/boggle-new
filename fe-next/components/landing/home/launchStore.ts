@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { LaunchTone } from './HomeLaunch';
+export type LaunchTone = 'yellow' | 'lime' | 'pink' | 'cyan' | 'purple' | 'orange' | 'blue';
 
 /** A launch whose navigation never leaves the page is dropped after this. */
 export const DEAD_NAV_MS = 15000;

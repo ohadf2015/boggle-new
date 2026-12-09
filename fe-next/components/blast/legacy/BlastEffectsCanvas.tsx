@@ -38,7 +38,7 @@ import {
 } from '@/lib/gameEngine/presets/particles';
 import { pickRandom } from './blastEffectVariations';
 import type { ParticleConfig } from '@/lib/gameEngine/types';
-import type { BlastTileType } from './types';
+import type { ClearedTileEvent } from './types';
 
 // ─── Lingering sparkle dust — slow-rising ambient particles after clears ─
 const LINGER_SPARKLE: ParticleConfig = {
@@ -60,11 +60,7 @@ const LINGER_SPARKLE: ParticleConfig = {
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
-export interface ClearedTileEvent {
-  row: number;
-  col: number;
-  type: BlastTileType;
-}
+export type { ClearedTileEvent };
 
 interface BlastEffectsCanvasProps {
   width: number;

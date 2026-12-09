@@ -5121,7 +5121,6 @@ const es = {
     "join": "Unirse",
     "showLess": "Menos",
     "showMore": "Más",
-    "collapse": "Colapsar",
     "or": "o",
     "and": "y",
     "closeMenu": "Cerrar",
@@ -7085,14 +7084,12 @@ const es = {
     "topPlayers": "Podio",
     "otherPlayers": "También jugaron",
     "foundWords": "encontró",
-    "yourPerformance": "Tu rendimiento",
     "viewDetails": "A fondo",
     "viewAllWords": "Todas las palabras",
     "viewXpBreakdown": "Desglose XP",
     "showDetails": "Ver detalles",
     "rewardsEarned": "Botín ganado",
     "achievementUnlocked": "Logro desbloqueado",
-    "achievementsUnlocked": "Logros desbloqueados",
     "details": "Detalles",
     "performanceDetails": "El desglose",
     "badges": "Insignias",
@@ -7136,22 +7133,14 @@ const es = {
     "rankings": "Clasificaciones",
     "yourWords": "Tus palabras",
     "fireRoundBonus": "Ronda de Fuego",
-    "bonuses": "Bonificaciones",
-    "comboBonus": "Bonus de combo",
-    "winStreak": "Racha",
     "finalScore": "Puntuación Final",
     "coinsEarned": "Monedas ganadas",
     "detailedAnalysis": "Análisis detallado",
     "gameStats": "Estadísticas",
-    "rewards": "Recompensas",
     "standings": "Clasificación",
-    "guestSavePrompt": "Inicia sesión para guardar recompensas",
-    "keepItUp": "¡Sigue así!",
-    "dailyPlayBonus": "Bonus diario",
     "best": "Mejor",
     "avg": "Promedio",
     "games": "Partidas",
-    "noRewards": "Juega más para ganar recompensas",
     "time": "Tiempo",
     "place": "Lugar",
     "words": "Palabras",
@@ -7479,9 +7468,7 @@ const es = {
       "daysAgo": "hace {days}d"
     },
     "improving": "Mejorando",
-    "declining": "Bajando",
-    "stable": "Estable",
-    "noHistory": "Juega más partidas para ver tendencias"
+    "declining": "Bajando"
   },
   "archetypes": {
     "hint": "Basado en tu estilo de juego",
@@ -8919,6 +8906,14 @@ const es = {
     "tapToRetry": "No se pudo completar. Toca el botón para intentar de nuevo."
   },
   "calendar": {
+    "claimed": {
+      "xp": "¡+{amount} XP conseguidos!",
+      "hints": "¡+{amount} pistas más!",
+      "streak_freeze": "¡+{amount} congelación de racha!",
+      "mystery_box": "¡Caja sorpresa abierta!",
+      "exclusive_title": "¡Título exclusivo desbloqueado!",
+      "other": "¡Premio conseguido!"
+    },
     "title": "Botín diario",
     "description": "Agarra monedas, XP y sorpresas cada día.",
     "loadError": "No se pudo cargar el botín. Inténtalo de nuevo.",
@@ -9618,56 +9613,6 @@ const es = {
     },
     "multiDirection": "¡Desliza en cualquier dirección! Las palabras pueden zigzaguear por la grilla."
   },
-  "training": {
-    "hints": {
-      "tryDiagonal": "Prueba arrastrar en diagonal",
-      "changeDirection": "Pro tip: cambia de dirección a mitad de palabra",
-      "checkCorners": "Busca palabras ocultas en las esquinas",
-      "longerWords": "Palabras largas = más puntos. Prueba con 5+ letras",
-      "skillsUnlocked": "¡Habilidades desbloqueadas! Ya estás listo"
-    },
-    "analysis": {
-      "titleComplete": "¡Entrenamiento completo!",
-      "titleProgress": "¡Sigue practicando!",
-      "subtitleComplete": "¡Has dominado lo básico!",
-      "subtitleProgress": "Algunas habilidades más por desbloquear",
-      "progress": "Progreso de habilidades",
-      "stats": "Tus estadísticas",
-      "wordsFound": "Palabras",
-      "longestWord": "Más larga",
-      "dirChanges": "Cambios Dir.",
-      "tips": "Consejos para la próxima:",
-      "multiplayer": "Multijugador",
-      "daily": "Diario",
-      "practiceMore": "Practicar más",
-      "tryAgain": "Intentar de nuevo",
-      "skipAnyway": "Continuar de todos modos"
-    },
-    "progress": {
-      "title": "Progreso del entrenamiento",
-      "complete": "¡Listo para la batalla!",
-      "almostThere": "¡Casi lo logras!",
-      "keepGoing": "¡Sigue así!",
-      "getStarted": "¡Empecemos!",
-      "ready": "¡Listo!",
-      "readyForMultiplayer": "¡Estás listo para multijugador!",
-      "tapForDetails": "Toca para ver detalles",
-      "firstWord": "Encuentra tu primera palabra",
-      "diagonal": "Desliza en diagonal",
-      "directionChange": "Cambia de dirección",
-      "targetScore": "Consigue 15 puntos",
-      "fiveWords": "Encuentra 5 palabras"
-    },
-    "unlock": {
-      "title": "Habilidad desbloqueada",
-      "firstWord": "Primera palabra encontrada",
-      "diagonal": "Movimiento diagonal desbloqueado",
-      "directionChange": "Cambios de dirección desbloqueados",
-      "targetScore": "50 puntos alcanzados",
-      "fiveWords": "5 palabras encontradas"
-    },
-    "viewProgress": "Ver progreso"
-  },
   "leaderboard": {
     "gameModes": {
       "classic": "Clásico",
@@ -10180,6 +10125,7 @@ const es = {
   },
   "blog": {
     "backToBlog": "Volver al blog",
+    "addToGoogleFavorites": "Añadir a favoritos en Google",
     "dailyChallenge": "Desafío diario",
     "date": "Publicado",
     "experience": "Experiencia",
@@ -10523,7 +10469,6 @@ const es = {
     "victory": "¡Victoria!",
     "gameOver": "Fin del juego",
     "progressAnnouncement": "Encontraste {found} palabras. Otras {missed} seguían escondidas.",
-    "verifyingWords": "Verificando palabras...",
     "practiceComplete": "¡Buena práctica!",
     "newHighScore": "¡Nuevo récord!",
     "noWordsFound": "No se encontraron palabras",
@@ -10566,7 +10511,6 @@ const es = {
     "imSure": "Salir",
     "gamePaused": "Juego pausado",
     "needHint": "¿Necesitas una pista?",
-    "getHint": "OBTENER PISTA",
     "dragInstruction": "Arrastra sobre las letras para formar palabras",
     "wordGoalUnit": "palabras",
     "botWords": "Palabras encontradas",
@@ -10872,12 +10816,6 @@ const es = {
     "stepStart": "Iniciar",
     "stepOf": "Paso {current} de {total}",
     "gameSettings": "Configuración del juego"
-  },
-  "landscape": {
-    "tutorialTitle": "Controles en horizontal",
-    "tutorialPause": "Abajo izquierda: Pausar/Reanudar juego",
-    "tutorialQuit": "Abajo derecha: Salir del juego",
-    "tutorialKeyboard": "Teclado: Espacio = Pausar, Esc = Salir, ? = Ayuda"
   },
   "challenge": {
     "yourRecord": "Tu récord",
@@ -14076,6 +14014,11 @@ const es = {
     "help": "Mostrar tutorial"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "¡Ronda de suerte! ×{multiplier}",
+      "jackpot": "¡Premio gordo! ×{multiplier}",
+      "bonus": "+{coins} monedas extra"
+    },
     "solo": {
       "durationLabel": "Duración",
       "durationUnit": "segundos",
@@ -16754,7 +16697,6 @@ const es = {
       "edit": "Editar lección",
       "delete": "Eliminar lección",
       "confirmDelete": "¿Eliminar lección? Se perderá el progreso.",
-      "name": "Nombre de la lección",
       "namePlaceholder": "p. ej., Vocabulario de animales",
       "description": "Descripción (opcional)",
       "descriptionPlaceholder": "Descripción opcional",
@@ -16775,7 +16717,6 @@ const es = {
       "isPublic": "Hacer pública",
       "publicDescription": "Otros profesores pueden descubrir esta lección",
       "save": "Guardar lección",
-      "saving": "Guardando...",
       "saved": "Lección guardada",
       "noLessons": "Sin lecciones aún",
       "createFirst": "Crea tu primera lección de vocabulario",
@@ -16874,13 +16815,7 @@ const es = {
       "wordsMastered": "Palabras dominadas"
     },
     "wordSelector": {
-      "title": "Seleccionar vocabulario",
-      "saveAsLesson": "Guardar como lección",
-      "saveLessonTitle": "Guardar lección",
-      "lessonNamePlaceholder": "Nombre de la lección...",
-      "noClassroom": "Sin aula (lección personal)",
-      "selectWords": "Selecciona palabras para crear una lección",
-      "failedToSaveLesson": "No se pudo guardar la lección"
+      "title": "Seleccionar vocabulario"
     },
     "reports": {
       "freeOtherClasses": "El plan gratuito incluye tu primera clase. Con Pro ves también estas:",
@@ -17790,8 +17725,6 @@ const es = {
       "languageFallback": "Word Craft aún no tiene fichas en el idioma de la lista, así que esta ronda usa el idioma de la app."
     },
     "vocabFocus": {
-      "title": "Enfoque de vocabulario",
-      "desc": "Practica una habilidad a la vez",
       "focus": {
         "definition": "Definiciones",
         "synonym": "Sinónimos",
@@ -19158,11 +19091,6 @@ const es = {
       "correctCount": "{{count}} correctas",
       "definition": "Definición",
       "dontKnow": "Saltar",
-      "mastery": {
-        "started": "Iniciado",
-        "practicing": "Practicando",
-        "mastered": "Dominado"
-      },
       "encouragement0": "¡Sigue así!",
       "encouragement100": "¡Perfecto!",
       "encouragement50": "¡Muy bien!",
@@ -19180,14 +19108,11 @@ const es = {
       "matchingWords": "Emparejar palabras",
       "maxStreak": "Mejor racha: {{count}}",
       "more": "Más",
-      "moreOptions": "Más opciones",
       "noDefinition": "Sin definición",
       "noResults": "Sin resultados",
       "noWords": "Sin palabras para practicar",
       "points": "{{count}} pts",
-      "quickPractice": "Práctica rápida",
       "searchWords": "Buscar palabras",
-      "sessionsCompleted": "{{count}} sesiones",
       "soloBoard": "Tablero individual",
       "lessonUnavailable": "No se puede abrir la lección",
       "lessonUnavailableBody": "Puede que el enlace ya no sirva o que la lección se haya borrado. Pídele uno nuevo a tu profe.",
@@ -22845,7 +22770,6 @@ const es = {
       "close": "Cerrar",
       "copyCode": "Copiar código de sala",
       "copied": "Copiado",
-      "timeLeft": "Quedan {seconds} segundos",
       "rankOf": "Puesto {rank} de {total}",
       "host": "Anfitrión",
       "bot": "Bot",

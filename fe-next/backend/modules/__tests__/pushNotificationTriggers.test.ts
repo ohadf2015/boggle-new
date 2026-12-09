@@ -16,7 +16,6 @@ import {
   notifyChallengeAccepted,
   notifyDirectMessage,
   notifyGiftReceived,
-  notifyTurnReminder,
   notifySeasonStart,
   notifyCuratorAssigned,
 } from '../pushNotificationTriggers';
@@ -289,11 +288,6 @@ describe('pushNotificationTriggers', () => {
     it('notifyGameInvite → play', async () => {
       await notifyGameInvite('uid', 'Ohad', 'ABC');
       expect(mockSendToUser).toHaveBeenCalledWith('uid', expectMascot('play'));
-    });
-
-    it('notifyTurnReminder → encouraging', async () => {
-      await notifyTurnReminder('uid', 'Rival', 'ABC');
-      expect(mockSendToUser).toHaveBeenCalledWith('uid', expectMascot('encouraging'));
     });
 
     it('notifyAchievement → mindblown', async () => {

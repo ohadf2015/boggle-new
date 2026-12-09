@@ -11,7 +11,7 @@
  * gaps are short. Each boss (w2+) adds ONE rule twist — `BOSS_RULES` — that the
  * UI names in a sentence (`adventurePlay.combat.rule.w<N>`).
  */
-import type { Attack, AttackEffect, BossRules } from './combat';
+import type { Attack, AttackEffect, BossRules } from './combatTypes';
 
 interface WorldScript {
   cadenceMs: number;

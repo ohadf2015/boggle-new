@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/utils/supabase/server';
+import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 import { captureApiError } from '@/utils/sentry';
 
 /**
@@ -8,28 +8,13 @@ import { captureApiError } from '@/utils/sentry';
  */
 export async function GET() {
   try {
-    const supabase = await createClient();
-
-    // Check admin auth
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const auth = await getAdminCookieSession();
+    if (!auth.ok) {
+      return auth.status === 401
+        ? NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+        : NextResponse.json({ error: 'Forbidden - Admin access required' }, { status: 403 });
     }
-
-    // Check if user is admin
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('is_admin')
-      .eq('id', user.id)
-      .single();
-
-    if (profileError || !profile?.is_admin) {
-      return NextResponse.json({ error: 'Forbidden - Admin access required' }, { status: 403 });
-    }
+    const { supabase, user } = auth;
 
     // Fetch all active badges
     const { data: badges, error: badgesError } = await supabase

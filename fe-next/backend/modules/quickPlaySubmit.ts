@@ -8,6 +8,7 @@ import { awardCoinsServer } from '../services/economy/awardCoins';
 import { updateRivalScore } from './ghostRivalManager';
 import { savePlayerWord } from './supabase/words';
 import logger from '../utils/logger';
+import { rollRoundLuck, type RoundLuck } from '@/shared/utils/roundLuck';
 
 type SupabaseLike = {
   rpc: (name: string, params?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
@@ -39,6 +40,8 @@ export interface QuickSubmitOutcome {
   /** All-time sum of score_pct across every quick round — Quick Rank points */
   totalPoints: number;
   levelUp: { oldLevel: number; newLevel: number } | null;
+  /** Lucky or jackpot round; its bonus is already inside `coins`. */
+  luck: RoundLuck | null;
 }
 
 const QUICK_XP_BASE = 20;
@@ -69,14 +72,14 @@ export async function processQuickSubmit(
   const target = round.parScore > 0 ? round.parScore : round.perfectScore;
   const scorePct = Math.min(100, Math.round((score / target) * 100));
 
-  const { error: insertError } = await db.from('quick_play_results').insert({
+  const { data: resultRow, error: insertError } = await db.from('quick_play_results').insert({
     user_id: userId,
     mode,
     seed,
     score,
     perfect_score: round.perfectScore,
     score_pct: scorePct,
-  });
+  }).select('id').single();
   if (insertError) throw new Error(`quick_play_results insert failed: ${insertError.message}`);
 
   // Save words to player's collection (best-effort, non-blocking)
@@ -98,8 +101,11 @@ export async function processQuickSubmit(
     }
   }
 
-  const coins = quickPlayCoinsFor(scorePct);
-  await awardCoinsServer(userId, coins, 'quick_play_round', { mode, seed, scorePct });
+  const baseCoins = quickPlayCoinsFor(scorePct);
+  // Keyed on the server-made row id: the seed comes from the client, so a player could pick lucky ones.
+  const luck = scorePct > 0 && resultRow?.id ? rollRoundLuck(`${userId}|${resultRow.id}`, baseCoins) : null;
+  const coins = baseCoins + (luck?.bonusCoins ?? 0);
+  await awardCoinsServer(userId, coins, 'quick_play_round', { mode, seed, scorePct, luck: luck?.tier ?? 'none' });
 
   const xpRequested = Math.round(QUICK_XP_BASE + scorePct * QUICK_XP_PCT_FACTOR);
   const levelBefore = await readLevel(db, userId);
@@ -151,7 +157,7 @@ export async function processQuickSubmit(
     .limit(10);
   const history = (historyRows ?? []).map((r: { score_pct: number }) => Number(r.score_pct));
 
-  return { scorePct, coins, xp, newTotalXp, percentileToday, history, totalPoints, levelUp };
+  return { scorePct, coins, xp, newTotalXp, percentileToday, history, totalPoints, levelUp, luck };
 }
 
 // The level only drives the level-up celebration, so a failed read skips it rather than the submit.

@@ -83,7 +83,7 @@ const VARIANT_STYLES: Record<GameBadgeVariant, string> = {
   'new-player': 'bg-neo-pink text-neo-black border-neo-black/50',
   'new-feature': 'bg-neo-lime text-neo-black border-neo-black',
   'late-joiner': 'bg-neo-pink/20 text-neo-black border-neo-black',
-  'rank': 'bg-neo-yellow text-neo-black border-neo-black',
+  'rank': 'bg-amber-400 text-neo-black border-neo-black',
   'score-success': 'bg-neo-lime text-neo-black border-neo-black',
   'score-fail': 'bg-neo-gray text-white border-neo-black',
   'streak': 'bg-neo-orange text-neo-black border-neo-black',

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/utils/supabase/server';
+import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 import { sendEmail } from '@/lib/email/send';
 import { teacherAccessConfirmation } from '@/lib/email/templates/teacherAccessConfirmation';
 
@@ -11,12 +11,9 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const { id } = await ctx.params;
   let body: any = {}; try { body = await req.json(); } catch {}
   const message = typeof body.message === 'string' ? body.message.slice(0, 1000) : undefined;
-  const sb = await createClient();
-
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return NextResponse.json({ ok: false }, { status: 401 });
-  const { data: profile } = await sb.from('profiles').select('id, is_admin').eq('id', user.id).single();
-  if (!profile?.is_admin) return NextResponse.json({ ok: false }, { status: 403 });
+  const auth = await getAdminCookieSession();
+  if (!auth.ok) return NextResponse.json({ ok: false }, { status: auth.status });
+  const sb = auth.supabase;
 
   const { data: row, error: fetchErr } = await sb.from('teacher_access_requests').select('*').eq('id', id).single();
   if (fetchErr || !row) return NextResponse.json({ ok: false, error: 'not found' }, { status: 404 });

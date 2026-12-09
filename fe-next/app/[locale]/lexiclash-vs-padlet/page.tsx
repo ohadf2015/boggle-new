@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { VsFoilPage } from '@/components/seo/VsFoilPage';
 import { copies, resolveVsLocale } from './copy';
-import { PadletNeonFreeHonestyStrip } from '@/components/education/PadletNeonFreeHonestyStrip';
+import { CompetitorHonestyStrip } from '@/components/education/CompetitorHonestyStrip';
 
 export const revalidate = 86400;
 
@@ -65,7 +65,7 @@ export default async function Page({ params }: PageProps) {
       locale={locale}
       copy={copies[resolveVsLocale(locale)]}
       slug="lexiclash-vs-padlet"
-      strip={<PadletNeonFreeHonestyStrip locale={locale} />}
+      strip={<CompetitorHonestyStrip strip="padletNeonFree" locale={locale} />}
       relatedHrefs={['/lexiclash-vs-peardeck', '/lexiclash-vs-nearpod', '/lexiclash-vs-kahoot']}
     />
   );

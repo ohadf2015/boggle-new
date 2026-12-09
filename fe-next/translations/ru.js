@@ -5428,8 +5428,6 @@ const ru = {
       "languageFallback": "В Word Craft пока нет фишек на языке списка, поэтому этот раунд идёт на языке приложения."
     },
     "vocabFocus": {
-      "title": "Фокус по лексике",
-      "desc": "Отрабатывай один навык за раз",
       "focus": {
         "definition": "Подбор определения",
         "synonym": "Синонимы",
@@ -6789,11 +6787,6 @@ const ru = {
       "correctCount": "{{count}} правильно",
       "definition": "Определение",
       "dontKnow": "Пропустить",
-      "mastery": {
-        "started": "Начато",
-        "practicing": "Тренируюсь",
-        "mastered": "Освоено"
-      },
       "encouragement0": "Не сдавайся!",
       "encouragement100": "Идеальный результат!",
       "encouragement50": "Хороший результат!",
@@ -6811,14 +6804,11 @@ const ru = {
       "matchingWords": "Сопоставь слова",
       "maxStreak": "Лучшая серия: {{count}}",
       "more": "Ещё",
-      "moreOptions": "Ещё опции",
       "noDefinition": "Нет определения",
       "noResults": "Нет результатов",
       "noWords": "Нет слов для практики",
       "points": "{{count}} пт",
-      "quickPractice": "Быстрая практика",
       "searchWords": "Поиск слов",
-      "sessionsCompleted": "Занятий пройдено: {{count}}",
       "soloBoard": "Одиночная доска",
       "lessonUnavailable": "Не удаётся открыть урок",
       "lessonUnavailableBody": "Возможно, ссылка устарела или урок удалили. Попроси у учителя новую.",
@@ -7620,56 +7610,6 @@ const ru = {
       "dontShowAgain": "Не показывать снова",
       "letsPlay": "Играем!"
     }
-  },
-  "training": {
-    "hints": {
-      "tryDiagonal": "Попробуй тащить по диагонали!",
-      "changeDirection": "Совет: меняй направление прямо в слове!",
-      "checkCorners": "Загляни в углы, там прячутся слова!",
-      "longerWords": "Длинные слова = больше очков! Попробуй 5+ букв",
-      "skillsUnlocked": "Навыки разблокированы! Ты готов!"
-    },
-    "analysis": {
-      "titleComplete": "Тренировка завершена!",
-      "titleProgress": "Так держать!",
-      "subtitleComplete": "Основы освоены!",
-      "subtitleProgress": "Ещё несколько навыков для разблокировки",
-      "progress": "Прогресс навыков",
-      "stats": "Твоя статистика",
-      "wordsFound": "Слова",
-      "longestWord": "Самое длинное",
-      "dirChanges": "Смены напр.",
-      "tips": "В следующий раз попробуй:",
-      "multiplayer": "Сражение!",
-      "daily": "Ежедневно",
-      "practiceMore": "Больше практики",
-      "tryAgain": "Снова!",
-      "skipAnyway": "Всё равно пропустить"
-    },
-    "progress": {
-      "title": "Прогресс навыков",
-      "complete": "Готов к сражению!",
-      "almostThere": "Почти готово!",
-      "keepGoing": "Продолжай!",
-      "getStarted": "Давай учиться!",
-      "ready": "Готов!",
-      "readyForMultiplayer": "Готов к сражению!",
-      "tapForDetails": "Нажми для деталей",
-      "firstWord": "Первое слово",
-      "diagonal": "Диагональный свайп",
-      "directionChange": "Смена направления",
-      "targetScore": "Достичь 15 очков",
-      "fiveWords": "Найти 5 слов"
-    },
-    "unlock": {
-      "title": "Навык разблокирован!",
-      "firstWord": "Первое слово найдено",
-      "diagonal": "Диагональное движение разблокировано",
-      "directionChange": "Смены направления разблокированы",
-      "targetScore": "50 очков достигнуто",
-      "fiveWords": "5 слов найдено"
-    },
-    "viewProgress": "Посмотреть прогресс"
   },
   "customPuzzle": {
     "title": "Своя головоломка",
@@ -9040,7 +8980,6 @@ const ru = {
     "victory": "Победа!",
     "gameOver": "Конец игры",
     "progressAnnouncement": "Найдено {found} слов, ещё {missed} остались на поле",
-    "verifyingWords": "Проверяю слова…",
     "practiceComplete": "Хорошая практика!",
     "newHighScore": "Новый рекорд!",
     "noWordsFound": "Слов не найдено",
@@ -9080,7 +9019,6 @@ const ru = {
     "imSure": "Выйти",
     "gamePaused": "Пауза",
     "needHint": "Нужна подсказка?",
-    "getHint": "ПОЛУЧИТЬ ПОДСКАЗКУ",
     "dragInstruction": "Проведи по буквам, чтобы составить слово",
     "botWords": "Слова",
     "beatYourRecord": "Новый рекорд!",
@@ -9777,13 +9715,11 @@ const ru = {
     "topPlayers": "Подиум",
     "otherPlayers": "Остальные",
     "foundWords": "найдено",
-    "yourPerformance": "Твоя игра",
     "viewDetails": "Полный разбор",
     "viewAllWords": "Слова",
     "viewXpBreakdown": "Опыт",
     "rewardsEarned": "Добыча получена",
     "achievementUnlocked": "Трофей разблокирован!",
-    "achievementsUnlocked": "Трофеи разблокированы!",
     "showDetails": "Показать детали",
     "details": "Детали",
     "performanceDetails": "Разбор",
@@ -9826,22 +9762,14 @@ const ru = {
     "rankings": "Рейтинг",
     "yourWords": "Твои слова",
     "fireRoundBonus": "Бонус огня",
-    "bonuses": "Бонусы",
-    "comboBonus": "Бонус комбо",
-    "winStreak": "Серия",
     "finalScore": "Финальный счёт",
     "coinsEarned": "Монет получено",
     "detailedAnalysis": "Полный разбор",
     "gameStats": "Статистика игры",
-    "rewards": "Награды",
     "standings": "Итоги",
-    "guestSavePrompt": "Войди, чтобы сохранить добычу!",
-    "keepItUp": "Продолжай в том же духе!",
-    "dailyPlayBonus": "Ежедневный бонус",
     "best": "Лучшее",
     "avg": "Средн",
     "games": "Игры",
-    "noRewards": "Играй дальше, чтобы получить награды",
     "time": "Время",
     "place": "Место",
     "words": "Слова",
@@ -12258,9 +12186,7 @@ const ru = {
       "daysAgo": "{days}д назад"
     },
     "improving": "Улучшается",
-    "declining": "Снижается",
-    "stable": "Стабильно",
-    "noHistory": "Играй больше, чтобы видеть тренды"
+    "declining": "Снижается"
   },
   "bots": {
     "title": "ИИ-соперники",
@@ -12355,6 +12281,11 @@ const ru = {
     "shelf": "Найдено секретов: {found} из {total}"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "Счастливый раунд! ×{multiplier}",
+      "jackpot": "Джекпот! ×{multiplier}",
+      "bonus": "+{coins} бонусных монет"
+    },
     "solo": {
       "durationLabel": "Длительность",
       "durationUnit": "секунд",
@@ -14572,7 +14503,6 @@ const ru = {
     "join": "Присоединиться",
     "showLess": "Меньше",
     "showMore": "Больше",
-    "collapse": "Свернуть",
     "closeMenu": "Закрыть",
     "openMenu": "Меню",
     "swipeToClose": "Проведите, чтобы закрыть",
@@ -16529,7 +16459,6 @@ const ru = {
       "edit": "Редактировать урок",
       "delete": "Удалить урок",
       "confirmDelete": "Удалить этот урок? Прогресс учеников будет потерян.",
-      "name": "Название урока",
       "namePlaceholder": "например, Словарь животных",
       "description": "Описание (необязательно)",
       "descriptionPlaceholder": "Необязательное описание",
@@ -16550,7 +16479,6 @@ const ru = {
       "isPublic": "Сделать общедоступным",
       "publicDescription": "Другие учителя могут найти и использовать этот урок",
       "save": "Сохранить урок",
-      "saving": "Сохранение...",
       "saved": "Урок сохранён",
       "noLessons": "Нет уроков",
       "createFirst": "Создайте свой первый словарный урок",
@@ -16815,13 +16743,7 @@ const ru = {
       "wordsMastered": "Освоено слов"
     },
     "wordSelector": {
-      "title": "Выбрать словарные слова",
-      "saveAsLesson": "Сохранить как урок",
-      "saveLessonTitle": "Сохранить словарный урок",
-      "lessonNamePlaceholder": "Введите название урока...",
-      "noClassroom": "Класс не выбран (личный урок)",
-      "selectWords": "Выберите слова для создания словарного урока",
-      "failedToSaveLesson": "Не удалось сохранить урок"
+      "title": "Выбрать словарные слова"
     },
     "reports": {
       "freeOtherClasses": "Бесплатный план показывает ваш первый класс. В Pro видны и эти:",
@@ -19158,6 +19080,7 @@ const ru = {
   },
   "blog": {
     "backToBlog": "Назад в блог",
+    "addToGoogleFavorites": "Добавить в избранное Google",
     "dailyChallenge": "Ежедневный вызов",
     "date": "Опубликовано",
     "experience": "Опыт",
@@ -19207,6 +19130,14 @@ const ru = {
     "tapToRetry": "Не получилось. Нажми кнопку ещё раз."
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP получено!",
+      "hints": "+{amount} подсказок!",
+      "streak_freeze": "+{amount} заморозка серии!",
+      "mystery_box": "Сундук-сюрприз открыт!",
+      "exclusive_title": "Эксклюзивный титул открыт!",
+      "other": "Награда получена!"
+    },
     "title": "Ежедневный лут",
     "description": "Бери монеты, XP и призы каждый день",
     "loadError": "Не удалось загрузить лут. Попробуй ещё раз",
@@ -20737,12 +20668,6 @@ const ru = {
     "body": "Хочешь продолжить тренировку или завершить?",
     "continue": "Продолжать",
     "skip": "Смотреть результаты"
-  },
-  "landscape": {
-    "tutorialTitle": "Управление в альбомном режиме",
-    "tutorialPause": "Низ слева: пауза/возобновление игры",
-    "tutorialQuit": "Низ справа: выход из игры",
-    "tutorialKeyboard": "Клавиатура: пробел = пауза, Esc = выход, ? = помощь"
   },
   "logo": {
     "lexi": "Лекси",
@@ -22562,7 +22487,6 @@ const ru = {
       "close": "Закрыть",
       "copyCode": "Скопировать код комнаты",
       "copied": "Скопировано!",
-      "timeLeft": "Осталось {seconds} с",
       "rankOf": "Место {rank} из {total}",
       "host": "Хозяин",
       "bot": "Бот",

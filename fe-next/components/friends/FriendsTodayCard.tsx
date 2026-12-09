@@ -87,7 +87,7 @@ export function FriendsTodayCard({ className }: { className?: string }) {
               data-you={r.isYou || undefined}
               style={{ animationDelay: `${i * ROW_STAGGER_MS}ms` }}
               className={cn(
-                'flex items-center gap-2 rounded-neo border-2 px-2 py-1.5 motion-safe:animate-pop-in motion-safe:[animation-fill-mode:both]',
+                'flex items-center gap-2 rounded-neo border-2 px-2 py-1.5 motion-safe:animate-[neo-pop-in_0.35s_ease-out] motion-safe:[animation-fill-mode:both]',
                 r.isYou ? 'border-neo-cyan bg-neo-cyan/15' : 'border-neo-black bg-neo-navy',
               )}
             >

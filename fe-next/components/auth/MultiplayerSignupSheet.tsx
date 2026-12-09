@@ -143,8 +143,8 @@ export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
             <div className={cn(
               'flex items-center gap-3 p-3.5 rounded-xl mb-5 border-3 border-black shadow-hard',
               isDarkMode
-                ? 'bg-gradient-to-br from-neo-yellow-hover/25 to-neo-yellow-dark/10'
-                : 'bg-gradient-to-br from-neo-yellow/25 to-neo-yellow/15',
+                ? 'bg-gradient-to-br from-amber-500/25 to-amber-600/10'
+                : 'bg-gradient-to-br from-amber-100 to-amber-50',
             )}>
               {/* Shield in a gold chip with a soft pulse to draw the eye */}
               <div className="relative shrink-0">
@@ -156,7 +156,7 @@ export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
               <div className="min-w-0">
                 <p className={cn(
                   'text-[15px] leading-tight font-black font-neo-display',
-                  isDarkMode ? 'text-neo-yellow' : 'text-neo-yellow-dark',
+                  isDarkMode ? 'text-amber-200' : 'text-amber-800',
                 )}>
                   {t('auth.mpSignup.statsAtRisk', {
                     words: stats.totalWords,

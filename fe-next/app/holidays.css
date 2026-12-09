@@ -54,7 +54,7 @@ html.holiday-christmas.holiday-live .holiday-bonus-tile:not([data-sel]):not([dat
   color: var(--neo-holiday-snow) !important;
 }
 
-/* ── Mascot swap (HolidayMascot renders all three; the html class picks one) ── */
+/* ── Mascot swap (the html class picks which holiday mascot shows) ── */
 
 .holiday-mascot-hanukkah,
 .holiday-mascot-christmas,

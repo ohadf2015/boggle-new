@@ -5130,7 +5130,6 @@ const ja = {
     "join": "参加",
     "showLess": "少なく",
     "showMore": "もっと",
-    "collapse": "折りたたむ",
     "or": "または",
     "and": "と",
     "closeMenu": "閉じる",
@@ -7315,13 +7314,11 @@ const ja = {
     "share": "自慢する",
     "yourProgress": "今回の成績",
     "topPlayers": "表彰台",
-    "yourPerformance": "あなたの成績",
     "viewDetails": "くわしく見る",
     "viewAllWords": "すべての単語",
     "viewXpBreakdown": "XP内訳",
     "rewardsEarned": "ゲットした報酬",
     "achievementUnlocked": "アチーブメント解除",
-    "achievementsUnlocked": "アチーブメント解除",
     "showDetails": "詳細を表示",
     "details": "詳細",
     "performanceDetails": "内訳",
@@ -7368,22 +7365,14 @@ const ja = {
     "rankings": "ランキング",
     "yourWords": "あなたの単語",
     "fireRoundBonus": "ファイアボーナス",
-    "bonuses": "ボーナス",
-    "comboBonus": "コンボボーナス",
-    "winStreak": "連勝",
     "finalScore": "最終スコア",
     "coinsEarned": "獲得コイン",
     "detailedAnalysis": "詳細分析",
     "gameStats": "ゲーム統計",
-    "rewards": "報酬",
     "standings": "順位",
-    "guestSavePrompt": "ログインして報酬を保存しよう",
-    "keepItUp": "その調子！",
-    "dailyPlayBonus": "デイリーボーナス",
     "best": "最高",
     "avg": "平均",
     "games": "回数",
-    "noRewards": "もっとプレイして報酬を獲得しよう",
     "time": "時間",
     "place": "位",
     "words": "単語",
@@ -7711,9 +7700,7 @@ const ja = {
       "daysAgo": "{days}日前"
     },
     "improving": "上昇中",
-    "declining": "下降中",
-    "stable": "安定",
-    "noHistory": "もっとプレイしてトレンドを確認しよう"
+    "declining": "下降中"
   },
   "archetypes": {
     "hint": "あなたのプレイスタイルに基づく",
@@ -8016,56 +8003,6 @@ const ja = {
       "title": "文字をスワイプ",
       "tryWord": "試してみて："
     }
-  },
-  "training": {
-    "hints": {
-      "tryDiagonal": "斜めにドラッグしてみて！",
-      "changeDirection": "プロのコツ：途中で方向転換！",
-      "checkCorners": "隅っこに隠れた単語をチェック！",
-      "longerWords": "長い単語ほど高得点！5文字以上を狙え",
-      "skillsUnlocked": "スキル解放！準備OK"
-    },
-    "analysis": {
-      "titleComplete": "トレーニング完了！",
-      "titleProgress": "もう少し練習！",
-      "subtitleComplete": "基本をマスターしました！",
-      "subtitleProgress": "あと少しでスキル解放",
-      "progress": "スキル進捗",
-      "stats": "あなたの成績",
-      "wordsFound": "単語数",
-      "longestWord": "最長",
-      "dirChanges": "方向転換",
-      "tips": "次回のヒント：",
-      "multiplayer": "マルチプレイヤー",
-      "daily": "デイリー",
-      "practiceMore": "もっと練習",
-      "tryAgain": "もう一度",
-      "skipAnyway": "そのまま進む"
-    },
-    "progress": {
-      "title": "トレーニング進捗",
-      "complete": "準備完了！",
-      "almostThere": "もう少し！",
-      "keepGoing": "続けて！",
-      "getStarted": "始めよう！",
-      "ready": "準備完了！",
-      "readyForMultiplayer": "マルチプレイの準備OK！",
-      "tapForDetails": "タップして詳細を見る",
-      "firstWord": "最初の単語を見つける",
-      "diagonal": "斜めにスワイプ",
-      "directionChange": "方向を変える",
-      "targetScore": "15点獲得",
-      "fiveWords": "5単語見つける"
-    },
-    "unlock": {
-      "title": "スキルをアンロック",
-      "firstWord": "最初の単語を発見",
-      "diagonal": "斜め移動が解禁",
-      "directionChange": "方向変更が解禁",
-      "targetScore": "50点に到達",
-      "fiveWords": "5単語を見つけた"
-    },
-    "viewProgress": "進捗を見る"
   },
   "achievements": {
     "WORLD_RECORD": {"name":"世界記録","description":"いずれかのモードで世界記録を持つ"},
@@ -9026,6 +8963,14 @@ const ja = {
     "tapToRetry": "うまくいきませんでした。ボタンをもう一度タップしてください。"
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP ゲット！",
+      "hints": "ヒント +{amount}！",
+      "streak_freeze": "連続記録フリーズ +{amount}！",
+      "mystery_box": "ミステリーボックスを開けた！",
+      "exclusive_title": "限定称号をゲット！",
+      "other": "報酬をゲット！"
+    },
     "title": "デイリー報酬",
     "description": "毎日コインやXP、特別アイテムがもらえるよ。",
     "loadError": "報酬の読み込みに失敗しました。もう一度お試しください。",
@@ -10198,6 +10143,7 @@ const ja = {
   },
   "blog": {
     "backToBlog": "ブログに戻る",
+    "addToGoogleFavorites": "Google のお気に入りに追加",
     "dailyChallenge": "デイリーチャレンジ",
     "date": "公開日",
     "experience": "体験記",
@@ -10541,7 +10487,6 @@ const ja = {
     "victory": "勝利！",
     "gameOver": "ゲームオーバー",
     "progressAnnouncement": "{found}個の単語を発見。あと{missed}個が隠れていたよ",
-    "verifyingWords": "単語を確認中...",
     "practiceComplete": "練習完了！",
     "newHighScore": "新記録！",
     "noWordsFound": "単語が見つかりません",
@@ -10584,7 +10529,6 @@ const ja = {
     "imSure": "終了する",
     "gamePaused": "ゲーム一時停止中",
     "needHint": "ヒントが必要?",
-    "getHint": "ヒントを見る",
     "dragInstruction": "文字をなぞって単語を作ろう",
     "wordGoalUnit": "単語",
     "botWords": "発見した単語",
@@ -10884,12 +10828,6 @@ const ja = {
     "stepStart": "スタート",
     "stepOf": "ステップ {current} / {total}",
     "gameSettings": "ゲーム設定"
-  },
-  "landscape": {
-    "tutorialTitle": "横画面コントロール",
-    "tutorialPause": "左下：一時停止/再開",
-    "tutorialQuit": "右下：ゲームを終了",
-    "tutorialKeyboard": "キーボード：スペース=一時停止、Esc=終了、?=ヘルプ"
   },
   "challenge": {
     "yourRecord": "あなたの記録",
@@ -13072,6 +13010,11 @@ const ja = {
     "help": "チュートリアルを表示"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "ラッキーラウンド！×{multiplier}",
+      "jackpot": "ジャックポット！×{multiplier}",
+      "bonus": "ボーナス +{coins} コイン"
+    },
     "solo": {
       "durationLabel": "制限時間",
       "durationUnit": "秒",
@@ -16827,7 +16770,6 @@ const ja = {
       "edit": "レッスン編集",
       "delete": "レッスン削除",
       "confirmDelete": "レッスンを削除しますか？生徒の進捗が失われます",
-      "name": "レッスン名",
       "namePlaceholder": "例：動物の語彙",
       "description": "説明（任意）",
       "descriptionPlaceholder": "説明（任意）",
@@ -16848,7 +16790,6 @@ const ja = {
       "isPublic": "公開する",
       "publicDescription": "他の教師がこのレッスンを使用できます",
       "save": "保存",
-      "saving": "保存中...",
       "saved": "保存しました",
       "noLessons": "まだレッスンがありません",
       "createFirst": "最初の語彙レッスンを作成しましょう",
@@ -17110,13 +17051,7 @@ const ja = {
       "wordsMastered": "習得単語数"
     },
     "wordSelector": {
-      "title": "語彙を選択",
-      "saveAsLesson": "レッスンとして保存",
-      "saveLessonTitle": "語彙レッスンを保存",
-      "lessonNamePlaceholder": "レッスン名を入力...",
-      "noClassroom": "クラスなし（個人レッスン）",
-      "selectWords": "単語を選んで語彙レッスンを作成",
-      "failedToSaveLesson": "レッスンの保存に失敗しました"
+      "title": "語彙を選択"
     },
     "reports": {
       "freeOtherClasses": "無料プランで見られるのは最初のクラスです。Proならこちらも見られます：",
@@ -17842,8 +17777,6 @@ const ja = {
       "languageFallback": "Word Craftにはまだこのリストの言語のタイルがないため、このラウンドはアプリの言語で遊びます。"
     },
     "vocabFocus": {
-      "title": "語彙フォーカス",
-      "desc": "スキルを1つずつ集中練習",
       "focus": {
         "definition": "意味あわせ",
         "synonym": "類義語",
@@ -19210,11 +19143,6 @@ const ja = {
       "correctCount": "{{count}}問正解",
       "definition": "定義",
       "dontKnow": "スキップ",
-      "mastery": {
-        "started": "開始",
-        "practicing": "練習中",
-        "mastered": "習得済み"
-      },
       "encouragement0": "ドンマイ！続ければ必ず上達するよ",
       "encouragement100": "パーフェクト！",
       "encouragement50": "いい感じ！",
@@ -19232,14 +19160,11 @@ const ja = {
       "matchingWords": "単語を合わせよう",
       "maxStreak": "最高連続：{{count}}",
       "more": "もっと見る",
-      "moreOptions": "その他",
       "noDefinition": "定義なし",
       "noResults": "見つかりません",
       "noWords": "練習する単語がありません",
       "points": "{{count}}pt",
-      "quickPractice": "クイック練習",
       "searchWords": "単語を検索",
-      "sessionsCompleted": "{{count}}セッション完了",
       "soloBoard": "ソロボード",
       "lessonUnavailable": "このレッスンを開けません",
       "lessonUnavailableBody": "リンクが古いか、レッスンが削除された可能性があります。先生に新しいリンクをもらってね。",
@@ -22833,7 +22758,6 @@ const ja = {
       "close": "閉じる",
       "copyCode": "ルームコードをコピー",
       "copied": "コピーしました",
-      "timeLeft": "残り{seconds}秒",
       "rankOf": "{total}人中{rank}位",
       "host": "ホスト",
       "bot": "ボット",

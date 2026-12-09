@@ -168,7 +168,7 @@ const PlayerArchetypeBadge = memo<PlayerArchetypeBadgeProps>(({
     explorer: 'bg-neo-red',
     perfectionist: 'bg-neo-pink',
     maverick: 'bg-neo-red',
-    workhorse: 'bg-neo-yellow',
+    workhorse: 'bg-amber-400',
     closer: 'bg-neo-lime',
     trailblazer: 'bg-violet-400',
   };

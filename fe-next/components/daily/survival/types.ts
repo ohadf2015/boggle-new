@@ -4,7 +4,6 @@
 
 import type { LetterGrid, Language } from '@/types';
 import type { LetterFeedback } from '@/utils/wordHuntFeedback';
-import type { WordHuntRescueMethod } from '../analytics/wordHuntCompletePayload';
 
 /**
  * Props for the main DailyWordHuntSurvival component
@@ -99,3 +98,5 @@ export type FeedbackType =
   | 'discovery'
   | 'short-valid'
   | 'unavailable';
+
+export type WordHuntRescueMethod = 'ad' | 'coin' | null;

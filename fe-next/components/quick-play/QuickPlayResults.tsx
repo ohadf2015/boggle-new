@@ -39,6 +39,7 @@ import { QuickWordsCollected, type CollectedWord } from './QuickWordsCollected';
 import { QuickLeaderboardCard } from './QuickLeaderboardCard';
 import { celebrationTier } from './celebrationTier';
 import { QuickHeroRank } from './QuickHeroRank';
+import { QuickRoundLuckStamp } from './QuickRoundLuckStamp';
 import { quickRank } from './quickRank';
 import { NODE_COLORS } from './modeColors';
 import type { QuickGhostRival } from '@/lib/quickPlay/ghostRivals';
@@ -365,6 +366,7 @@ export function QuickPlayResults({
 
             <QuickHeroRank totalPoints={outcome.totalPoints} animate={animate} />
 
+            {outcome.luck && <QuickRoundLuckStamp luck={outcome.luck} mode={result.mode} signedIn={!isGuest} t={t} />}
             <RewardLine
               coins={outcome.coins}
               xp={outcome.xp}

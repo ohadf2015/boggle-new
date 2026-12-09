@@ -15,8 +15,8 @@ describe('lexiclash-vs-blooket Gaps Set honesty foil', () => {
   const en = readFileSync(EN, 'utf8');
   const he = readFileSync(HE, 'utf8');
 
-  it('mounts BlooketGapsSetHonestyStrip on the vs page', () => {
-    expect(page).toContain('BlooketGapsSetHonestyStrip');
+  it('mounts the Blooket Gaps Set honesty strip on the vs page', () => {
+    expect(page).toContain('strip="blooketGapsSet"');
     expect(page).toContain('locale={locale}');
   });
 

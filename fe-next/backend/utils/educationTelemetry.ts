@@ -34,7 +34,7 @@ import { shouldSkipQaMoneyCapture } from '@/lib/education/qaMoneyCapture';
 // becomes reachable from an `app/api/**/route.ts` gets webpack-bundled, and a
 // `.js` relative specifier passes tsx, tsc, vitest and eslint while breaking
 // ONLY `npm run build` — the slowest possible place to find out.
-import type { ClassroomGame } from '../modules/classroomGameManager';
+import type { ClassroomGame } from '../modules/classroomGameTypes';
 import logger from './logger';
 import { classroomRosterCount } from '../modules/classroomRosterCount';
 

@@ -13,18 +13,12 @@ import { useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { cn } from '@/lib/utils';
-import Header from '@/components/Header';
-import { AdminNotificationBell } from '@/components/admin/AdminNotificationBell';
-import { AdminSidebar } from '@/components/admin/sidebar/AdminSidebar';
-import { AdminBottomNav } from '@/components/admin/sidebar/AdminBottomNav';
-import { AdminSubNav } from '@/components/admin/sidebar/AdminSubNav';
+import { AdminChrome } from '@/components/admin/AdminChrome';
 
-export function AdminPageShell({ children }: { children: ReactNode }) {
+export function AdminPageShell({ children, notifications = true }: { children: ReactNode; notifications?: boolean }) {
   const { user, profile, isAdmin, loading } = useAuth();
   const { language } = useLanguage();
   const router = useRouter();
-  const isRTL = language === 'he';
 
   // `loading` flips false when the session resolves, but `profile` is fetched
   // afterwards — during that gap `profile` is null. Don't treat a real admin
@@ -40,18 +34,9 @@ export function AdminPageShell({ children }: { children: ReactNode }) {
   if (loading || profileLoading || !isAdmin) return null;
 
   return (
-    <div className={cn('flex-1 flex flex-col w-full overflow-x-hidden min-h-screen bg-neo-navy text-neo-white', isRTL && 'rtl')}>
-      <Header />
-      <AdminSubNav />
-      <div className="flex flex-1">
-        <AdminSidebar />
-        <main className="flex-1 min-w-0 pb-20 sm:pb-6">
-          {children}
-        </main>
-      </div>
-      <AdminBottomNav />
-      <AdminNotificationBell />
-    </div>
+    <AdminChrome className="bg-neo-navy text-neo-white" padded={false} notifications={notifications}>
+      {children}
+    </AdminChrome>
   );
 }
 

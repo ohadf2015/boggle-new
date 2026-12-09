@@ -14,7 +14,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import PracticePickerTile from './PracticePickerTile';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { useExperiment } from '@/hooks/useExperiment';
@@ -29,7 +29,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
   }),
 }));
 
-vi.mock('sonner', () => ({ toast: vi.fn() }));
+vi.mock('react-hot-toast', () => ({ default: vi.fn() }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
 vi.mock('@/hooks/useExperiment', () => ({ useExperiment: vi.fn(() => ({ variant: 'control', trackExposure: vi.fn() })) }));
 

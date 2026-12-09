@@ -1,16 +1,12 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
-import { Check, AlertTriangle, BookOpen, Save } from 'lucide-react';
-import * as Dialog from '@radix-ui/react-dialog';
+import { useMemo } from 'react';
+import { m } from 'framer-motion';
+import { Check, AlertTriangle, BookOpen } from 'lucide-react';
 import { Socket } from 'socket.io-client';
 import { useVocabularySelection } from '@/hooks/useVocabularySelection';
-import { useClassrooms } from '@/hooks/useClassroom';
 import { cn } from '@/lib/utils';
 import type { Language } from '@/shared/types';
-import { pluralKeyOf } from '@/lib/i18n/pluralKey';
-import { useLanguageSafe } from '@/contexts/LanguageContext';
 
 /**
  * Word item from game results
@@ -45,13 +41,11 @@ interface HostWordSelectorProps {
  * Host Word Selector Component
  *
  * Allows multiplayer hosts (who are teachers) to select vocabulary words
- * after a game ends for creating vocabulary lessons. Shows integration status
- * (can embed in grids vs track only) and provides lesson save functionality.
+ * after a game ends. Shows integration status (can embed in grids vs track only).
  *
  * Features:
  * - Visual distinction for selected words (neo-cyan border)
  * - Integration status icons (checkmark for dictionary, warning for community words)
- * - Save as lesson modal with classroom assignment
  * - Neo-brutalist styling (shadow-hard, border-neo, dark theme)
  * - Mobile responsive grid layout
  *
@@ -77,24 +71,13 @@ export function HostWordSelector({
   allWords,
   t,
 }: HostWordSelectorProps) {
-  const { language: uiLanguage } = useLanguageSafe();
-  // Vocabulary selection state and actions
-  const { selectedWords, toggleWord, saveAsLesson, isSaving, canSelect } = useVocabularySelection({
+  const { selectedWords, toggleWord, canSelect } = useVocabularySelection({
     socket,
     gameCode,
     language,
     isHost,
     gameState,
   });
-
-  // Classroom data for lesson assignment
-  const { classrooms } = useClassrooms();
-
-  // Save lesson dialog state
-  const [saveDialogOpen, setSaveDialogOpen] = useState(false);
-  const [lessonName, setLessonName] = useState('');
-  const [selectedClassroom, setSelectedClassroom] = useState<string | undefined>();
-  const [saveError, setSaveError] = useState<string | null>(null);
 
   // Sort words by score (highest first) - must be before early return
   const sortedWords = useMemo(() => {
@@ -104,27 +87,6 @@ export function HostWordSelector({
   // Only show if host and game is finished
   if (!canSelect) return null;
 
-  /**
-   * Handle save lesson button click
-   */
-  const handleSave = async () => {
-    if (!lessonName.trim()) {
-      setSaveError(t('teacher.lesson.name') + ' is required');
-      return;
-    }
-
-    setSaveError(null);
-
-    try {
-      await saveAsLesson(lessonName.trim(), selectedClassroom);
-      setSaveDialogOpen(false);
-      setLessonName('');
-      setSelectedClassroom(undefined);
-    } catch (error) {
-      setSaveError(error instanceof Error ? error.message : t('teacher.wordSelector.failedToSaveLesson'));
-    }
-  };
-
   return (
     <div className="bg-neo-navy/80 border-neo rounded-neo p-4 shadow-hard">
       {/* Header */}
@@ -133,15 +95,6 @@ export function HostWordSelector({
           <BookOpen className="w-5 h-5 text-neo-cyan" />
           {t('teacher.wordSelector.title')}
         </h3>
-        {selectedWords.length > 0 && (
-          <button type="button"
-            onClick={() => setSaveDialogOpen(true)}
-            className="btn-neo-primary text-sm px-3 py-1 flex items-center gap-2"
-          >
-            <Save className="w-4 h-4" />
-            {t('teacher.wordSelector.saveAsLesson')} ({selectedWords.length})
-          </button>
-        )}
       </div>
 
       {/* Words Grid */}
@@ -181,80 +134,6 @@ export function HostWordSelector({
           );
         })}
       </div>
-
-      {/* Save Lesson Dialog */}
-      <Dialog.Root open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-black/60 z-50" />
-          <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-neo-navy border-neo-thick rounded-neo p-6 shadow-hard-lg z-50 w-full max-w-md">
-            <Dialog.Title className="font-neo-display text-xl text-neo-white mb-4">
-              {t('teacher.wordSelector.saveLessonTitle')}
-            </Dialog.Title>
-
-            {/* Lesson Name Input */}
-            <input
-              type="text"
-              value={lessonName}
-              onChange={(e) => {
-                setLessonName(e.target.value);
-                setSaveError(null);
-              }}
-              placeholder={t('teacher.wordSelector.lessonNamePlaceholder')}
-              aria-label={t('teacher.wordSelector.saveLessonTitle')}
-              className="w-full p-3 bg-neo-navy/50 border-neo rounded-neo text-neo-white placeholder:text-gray-500 mb-4"
-            />
-
-            {/* Classroom Dropdown */}
-            {classrooms && classrooms.length > 0 && (
-              <select
-                value={selectedClassroom || ''}
-                onChange={(e) => setSelectedClassroom(e.target.value || undefined)}
-                className="w-full p-3 bg-neo-navy/50 border-neo rounded-neo text-neo-white mb-4"
-              >
-                <option value="">{t('teacher.wordSelector.noClassroom')}</option>
-                {classrooms.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name} ({t(pluralKeyOf('teacher.classroom.members', c.member_count || 0, uiLanguage), { count: c.member_count || 0 })})
-                  </option>
-                ))}
-              </select>
-            )}
-
-            {/* Error Message */}
-            <AnimatePresence>
-              {saveError && (
-                <m.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="bg-red-500/20 border-2 border-red-500 text-red-200 p-3 rounded-neo mb-4"
-                >
-                  {saveError}
-                </m.div>
-              )}
-            </AnimatePresence>
-
-            {/* Action Buttons */}
-            <div className="flex gap-3 justify-end">
-              <Dialog.Close asChild>
-                <button type="button" className="btn-neo-secondary px-4 py-2">
-                  {t('common.cancel')}
-                </button>
-              </Dialog.Close>
-              <button type="button"
-                onClick={handleSave}
-                disabled={isSaving || !lessonName.trim()}
-                className={cn(
-                  'btn-neo-primary px-4 py-2',
-                  (isSaving || !lessonName.trim()) && 'opacity-50 cursor-not-allowed'
-                )}
-              >
-                {isSaving ? t('teacher.lesson.saving') : t('common.save')}
-              </button>
-            </div>
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
     </div>
   );
 }

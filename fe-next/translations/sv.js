@@ -5483,7 +5483,6 @@ const sv = {
     "join": "Gå med",
     "showLess": "Mindre",
     "showMore": "Mer",
-    "collapse": "Minimera",
     "or": "eller",
     "and": "och",
     "closeMenu": "Stäng",
@@ -7678,13 +7677,11 @@ const sv = {
     "topPlayers": "Pallen",
     "otherPlayers": "Andra spelare",
     "foundWords": "hittade",
-    "yourPerformance": "Din prestation",
     "viewDetails": "Djupdykning",
     "viewAllWords": "Alla ord",
     "viewXpBreakdown": "XP-uppdelning",
     "rewardsEarned": "Belöningar",
     "achievementUnlocked": "Prestation upplåst!",
-    "achievementsUnlocked": "Prestationer upplåsta",
     "showDetails": "Visa detaljer",
     "details": "Detaljer",
     "performanceDetails": "Detaljerna",
@@ -7729,22 +7726,14 @@ const sv = {
     "rankings": "Rankningar",
     "yourWords": "Dina ord",
     "fireRoundBonus": "Eldrunda",
-    "bonuses": "Bonusar",
-    "comboBonus": "Kombobonus",
-    "winStreak": "Svit",
     "finalScore": "Slutpoäng",
     "coinsEarned": "Intjänade mynt",
     "detailedAnalysis": "Detaljerad analys",
     "gameStats": "Spelstatistik",
-    "rewards": "Belöningar",
     "standings": "Ställning",
-    "guestSavePrompt": "Logga in för att spara belöningar",
-    "keepItUp": "Fortsätt så!",
-    "dailyPlayBonus": "Daglig spelbonus",
     "best": "Bäst",
     "avg": "Snitt",
     "games": "Spel",
-    "noRewards": "Spela mer för att tjäna belöningar.",
     "time": "Tid",
     "place": "Plats",
     "words": "Ord",
@@ -8072,9 +8061,7 @@ const sv = {
       "daysAgo": "{days}d sedan"
     },
     "improving": "Förbättras",
-    "declining": "Sjunker",
-    "stable": "Stabil",
-    "noHistory": "Spela fler spel för att se trender"
+    "declining": "Sjunker"
   },
   "archetypes": {
     "hint": "Baserat på din spelstil",
@@ -8377,56 +8364,6 @@ const sv = {
       "title": "Svep över bokstäverna",
       "tryWord": "Prova:"
     }
-  },
-  "training": {
-    "hints": {
-      "tryDiagonal": "Prova att dra diagonalt!",
-      "changeDirection": "Tips: byt riktning mitt i ordet!",
-      "checkCorners": "Kolla hörnen för dolda ord!",
-      "longerWords": "Längre ord ger fler poäng. Prova 5+ bokstäver",
-      "skillsUnlocked": "Kunskaper upplåsta! Du är redo!"
-    },
-    "analysis": {
-      "titleComplete": "Träning klar!",
-      "titleProgress": "Fortsätt öva!",
-      "subtitleComplete": "Du har bemästrat grunderna!",
-      "subtitleProgress": "Några fler kunskaper att låsa upp",
-      "progress": "Kunskapsframsteg",
-      "stats": "Din statistik",
-      "wordsFound": "Ord",
-      "longestWord": "Längsta",
-      "dirChanges": "Riktningsbyten",
-      "tips": "Tips till nästa gång:",
-      "multiplayer": "Flerspelare",
-      "daily": "Daglig",
-      "practiceMore": "Öva mer",
-      "tryAgain": "Försök igen",
-      "skipAnyway": "Fortsätt ändå"
-    },
-    "progress": {
-      "title": "Träningsframsteg",
-      "complete": "Du är redo!",
-      "almostThere": "Nästan där!",
-      "keepGoing": "Fortsätt!",
-      "getStarted": "Nu börjar vi!",
-      "ready": "Redo!",
-      "readyForMultiplayer": "Du är redo för multiplayer!",
-      "tapForDetails": "Tryck för detaljer",
-      "firstWord": "Hitta första ordet",
-      "diagonal": "Svep diagonalt",
-      "directionChange": "Byt riktning",
-      "targetScore": "Få 15 poäng",
-      "fiveWords": "Hitta 5 ord"
-    },
-    "unlock": {
-      "title": "Färdighet upplåst",
-      "firstWord": "Första ordet hittat",
-      "diagonal": "Diagonalrörelse upplåst",
-      "directionChange": "Riktningsbyten upplåsta",
-      "targetScore": "50 poäng uppnådda",
-      "fiveWords": "5 ord hittade"
-    },
-    "viewProgress": "Se framsteg"
   },
   "achievements": {
     "WORLD_RECORD": {"name":"Världsrekord","description":"Håll ett världsrekord i valfritt spelläge"},
@@ -9388,6 +9325,14 @@ const sv = {
     "tapToRetry": "Något gick fel. Tryck på knappen för att försöka igen."
   },
   "calendar": {
+    "claimed": {
+      "xp": "+{amount} XP hämtat!",
+      "hints": "+{amount} ledtrådar till!",
+      "streak_freeze": "+{amount} streakfrys!",
+      "mystery_box": "Mysterielådan öppnad!",
+      "exclusive_title": "Exklusiv titel upplåst!",
+      "other": "Belöning hämtad!"
+    },
     "title": "Dagens byte",
     "description": "Plocka upp mynt, XP och godsaker varje dag.",
     "loadError": "Kunde inte ladda belöningar. Försök igen.",
@@ -10560,6 +10505,7 @@ const sv = {
   },
   "blog": {
     "backToBlog": "Tillbaka till bloggen",
+    "addToGoogleFavorites": "Lägg till i favoriter på Google",
     "dailyChallenge": "Daglig utmaning",
     "date": "Publicerad",
     "experience": "Erfarenhet",
@@ -10903,7 +10849,6 @@ const sv = {
     "victory": "Seger!",
     "gameOver": "Spelet slut",
     "progressAnnouncement": "Hittade {found} ord. {missed} till gömde sig!",
-    "verifyingWords": "Verifierar ord...",
     "practiceComplete": "Övning slutförd!",
     "newHighScore": "Nytt rekord!",
     "noWordsFound": "Inga ord hittade",
@@ -10946,7 +10891,6 @@ const sv = {
     "imSure": "Avsluta",
     "gamePaused": "Spelet pausat",
     "needHint": "Behöver du en ledtråd?",
-    "getHint": "FÅ LEDTRÅD",
     "dragInstruction": "Dra över bokstäverna för att bilda ord",
     "wordGoalUnit": "ord",
     "botWords": "Hittade ord",
@@ -11246,12 +11190,6 @@ const sv = {
     "stepStart": "Starta",
     "stepOf": "Steg {current} av {total}",
     "gameSettings": "Spelinställningar"
-  },
-  "landscape": {
-    "tutorialTitle": "Landskapskontroller",
-    "tutorialPause": "Nere till vänster: Pausa/Återuppta spel",
-    "tutorialQuit": "Nere till höger: Avsluta spel",
-    "tutorialKeyboard": "Tangentbord: Mellanslag = Pausa, Esc = Avsluta, ? = Hjälp"
   },
   "challenge": {
     "yourRecord": "Ditt rekord",
@@ -14431,6 +14369,11 @@ const sv = {
     "help": "Visa handledning"
   },
   "quickPlay": {
+    "luck": {
+      "lucky": "Turrunda! ×{multiplier}",
+      "jackpot": "Jackpott! ×{multiplier}",
+      "bonus": "+{coins} bonusmynt"
+    },
     "solo": {
       "durationLabel": "Speltid",
       "durationUnit": "sekunder",
@@ -17138,7 +17081,6 @@ const sv = {
       "edit": "Redigera lektion",
       "delete": "Ta bort lektion",
       "confirmDelete": "Ta bort lektionen? Elevframsteg försvinner.",
-      "name": "Lektionsnamn",
       "namePlaceholder": "t.ex. Djurvokabulär",
       "description": "Beskrivning (valfritt)",
       "descriptionPlaceholder": "Valfri beskrivning",
@@ -17159,7 +17101,6 @@ const sv = {
       "isPublic": "Gör offentlig",
       "publicDescription": "Andra lärare kan hitta och använda lektionen",
       "save": "Spara lektion",
-      "saving": "Sparar...",
       "saved": "Lektion sparad",
       "noLessons": "Inga lektioner än",
       "createFirst": "Skapa din första gloslektion",
@@ -17421,13 +17362,7 @@ const sv = {
       "wordsMastered": "Behärskade ord"
     },
     "wordSelector": {
-      "title": "Välj glosor",
-      "saveAsLesson": "Spara som lektion",
-      "saveLessonTitle": "Spara gloslektion",
-      "lessonNamePlaceholder": "Ange lektionsnamn...",
-      "noClassroom": "Inget klassrum (privat lektion)",
-      "selectWords": "Välj ord för att skapa en gloslektion",
-      "failedToSaveLesson": "Kunde inte spara lektionen"
+      "title": "Välj glosor"
     },
     "reports": {
       "freeOtherClasses": "Gratisplanen gäller din första klass. Med Pro ser du även de här:",
@@ -18153,8 +18088,6 @@ const sv = {
       "languageFallback": "Word Craft har inga brickor för listans språk än, så den här rundan använder appens språk."
     },
     "vocabFocus": {
-      "title": "Ordförrådsfokus",
-      "desc": "Öva en färdighet i taget",
       "focus": {
         "definition": "Definitioner",
         "synonym": "Synonymer",
@@ -19521,11 +19454,6 @@ const sv = {
       "correctCount": "{{count}} rätt",
       "definition": "Betydelse",
       "dontKnow": "Hoppa över",
-      "mastery": {
-        "started": "Påbörjad",
-        "practicing": "Övar",
-        "mastered": "Bemästrad"
-      },
       "encouragement0": "Försök igen!",
       "encouragement100": "Perfekt!",
       "encouragement50": "Bra!",
@@ -19543,14 +19471,11 @@ const sv = {
       "matchingWords": "Koppla ord",
       "maxStreak": "Bästa rad: {{count}}",
       "more": "Mer",
-      "moreOptions": "Fler val",
       "noDefinition": "Ingen beskrivning",
       "noResults": "Inga träffar",
       "noWords": "Inga ord att öva",
       "points": "{{count}} poäng",
-      "quickPractice": "Snabböva",
       "searchWords": "Sök",
-      "sessionsCompleted": "{{count}} slutförda",
       "soloBoard": "Ensamt spel",
       "lessonUnavailable": "Kan inte öppna lektionen",
       "lessonUnavailableBody": "Länken kan vara för gammal, eller så är lektionen borttagen. Be din lärare om en ny.",
@@ -22833,7 +22758,6 @@ const sv = {
       "close": "Stäng",
       "copyCode": "Kopiera rumskod",
       "copied": "Kopierad",
-      "timeLeft": "{seconds} sekunder kvar",
       "rankOf": "Plats {rank} av {total}",
       "host": "Värd",
       "bot": "Bot",

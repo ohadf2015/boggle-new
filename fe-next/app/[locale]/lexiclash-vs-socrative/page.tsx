@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { VsFoilPage } from '@/components/seo/VsFoilPage';
 import { copies, resolveVsLocale } from './copy';
-import { SocrativeFreeTierHonestyStrip } from '@/components/education/SocrativeFreeTierHonestyStrip';
+import { CompetitorHonestyStrip } from '@/components/education/CompetitorHonestyStrip';
 
 export const revalidate = 86400;
 
@@ -64,7 +64,7 @@ export default async function Page({ params }: PageProps) {
       locale={locale}
       copy={copies[resolveVsLocale(locale)]}
       slug="lexiclash-vs-socrative"
-      strip={<SocrativeFreeTierHonestyStrip locale={locale} />}
+      strip={<CompetitorHonestyStrip strip="socrativeFreeTier" locale={locale} />}
       relatedHrefs={['/lexiclash-vs-wayground', '/lexiclash-vs-mentimeter', '/lexiclash-vs-kahoot']}
     />
   );

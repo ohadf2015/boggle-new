@@ -2,7 +2,7 @@
  * Adventure level types — objectives, archetype, and level configuration.
  */
 
-import type { BossTwistType } from '../boss';
+import type { BossTwistType } from '../bossTwist';
 import type { SpecialTile } from './tiles';
 
 export type ObjectiveType =

@@ -26,6 +26,8 @@ vi.mock('@/utils/authFetch', () => ({
   postWithAuth: vi.fn(),
 }));
 
+const track = vi.hoisted(() => vi.fn());
+vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: track }));
 vi.mock('@/utils/sentry', () => ({ captureApiError: vi.fn() }));
 
 import { postWithAuth } from '@/utils/authFetch';
@@ -104,6 +106,15 @@ describe('ComebackBonusModal', () => {
     fireEvent.click(screen.getByText('comebackBonus.claimButton'));
     await waitFor(() => expect(mockPostWithAuth).toHaveBeenCalled());
     await waitFor(() => expect(captureApiError).toHaveBeenCalledTimes(reports));
+  });
+
+  it('reports being shown once and the successful claim', async () => {
+    mockPostWithAuth.mockResolvedValueOnce({ ok: true, json: async () => ({}) } as Response);
+    const { rerender } = render(<ComebackBonusModal isOpen={true} daysAway={7} tier={tier} onClose={vi.fn()} onClaimed={vi.fn()} />);
+    rerender(<ComebackBonusModal isOpen={true} daysAway={7} tier={tier} onClose={vi.fn()} onClaimed={vi.fn()} />);
+    expect(track.mock.calls.filter((c) => c[0] === 'comeback_bonus_shown')).toEqual([['comeback_bonus_shown', { days_away: 7, multiplier: 2 }]]);
+    fireEvent.click(screen.getByText('comebackBonus.claimButton'));
+    await waitFor(() => expect(track).toHaveBeenCalledWith('comeback_bonus_claimed', { days_away: 7, multiplier: 2 }));
   });
 
   it('calls onClose when close button clicked', () => {

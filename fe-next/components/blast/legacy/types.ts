@@ -101,7 +101,7 @@ export interface WaveResult {
   wordsFound: number;
   clearPercentage: number;
   /** Coins, stars and chest bonus earned by clearing this wave */
-  reward?: import('./utils/blastWaveConfig').BlastWaveClearReward;
+  reward?: BlastWaveClearReward;
 }
 
 // ==================== Results ====================
@@ -292,4 +292,19 @@ export interface BlastScorePopup {
   timestamp: number;
   /** Tile type that triggered this popup (for color-coded display) */
   tileType?: BlastTileType;
+}
+
+export interface BlastWaveClearReward {
+  coins: number;
+  stars: 1 | 2 | 3;
+  /** Extra coins for a three-star clear */
+  chestBonus: number;
+}
+
+export type TilePhase = 'idle' | 'selected' | 'anticipation' | 'clearing' | 'falling' | 'appearing' | 'landing';
+
+export interface ClearedTileEvent {
+  row: number;
+  col: number;
+  type: BlastTileType;
 }

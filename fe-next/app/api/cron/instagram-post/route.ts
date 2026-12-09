@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { timingSafeEqual } from 'crypto';
+import { isAuthorizedCronRequest } from '@/lib/cronAuth';
 import logger from '@/utils/logger';
 import { withCronLock } from '@/backend/redis/locking';
 import { enPostFor, HE_POSTS } from '@/lib/instagram/postCalendar';
@@ -85,17 +85,7 @@ async function createAndPublish(
  */
 export async function GET(request: NextRequest) {
   try {
-    // Auth check (same pattern as other cron routes)
-    const authHeader = request.headers.get('authorization');
-    const cronSecret = process.env.CRON_SECRET;
-    const expected = `Bearer ${cronSecret}`;
-
-    if (
-      !cronSecret ||
-      !authHeader ||
-      authHeader.length !== expected.length ||
-      !timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected))
-    ) {
+    if (!isAuthorizedCronRequest(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

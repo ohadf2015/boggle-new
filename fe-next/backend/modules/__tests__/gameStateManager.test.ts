@@ -26,7 +26,7 @@ vi.mock('../gameState/persistence', () => ({
 }));
 
 // Mock engagement timeout cleanup
-vi.mock('../../services/gameLifecycle/gameResults', () => ({
+vi.mock('../../services/gameLifecycle/engagementTimeouts', () => ({
   clearEngagementTimeouts: vi.fn(),
 }));
 

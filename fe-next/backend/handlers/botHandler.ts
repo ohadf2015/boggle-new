@@ -1,6 +1,6 @@
 /**
  * Bot Handler
- * Handles bot management events: add, remove, list bots
+ * Handles bot management events: add, remove, auto-fill bots
  */
 
 import type { Server, Socket } from 'socket.io';
@@ -44,14 +44,6 @@ interface SetAutoFillPayload {
   enabled: boolean;
   targetCount?: number;
 }
-
-interface SetAutoStartPayload {
-  enabled: boolean;
-  countdownSeconds?: number;
-}
-
-// Store for auto-start timers
-const autoStartTimers: Map<string, NodeJS.Timeout> = new Map();
 
 interface Bot {
   id: string;
@@ -302,28 +294,6 @@ function registerBotHandlers(io: Server, socket: Socket): void {
     broadcastActiveRooms(io, getActiveRooms() as unknown as ActiveRoom[]);
   });
 
-  // Handle get bots list
-  socket.on('getBots', () => {
-    // Light RL: read-only but maps over bot list per call
-    if (!checkRateLimit(socket.id)) return;
-    const gameCode = getGameBySocketId(socket.id);
-
-    if (!gameCode) {
-      socket.emit('botsList', { bots: [] });
-      return;
-    }
-
-    const bots: Bot[] = botManager.getGameBots(gameCode);
-    socket.emit('botsList', {
-      bots: bots.map(bot => ({
-        id: bot.id,
-        username: bot.username,
-        difficulty: bot.difficulty,
-        avatar: bot.avatar
-      }))
-    });
-  });
-
   // Handle auto-fill bots request
   socket.on('setAutoFill', (data: SetAutoFillPayload) => {
     if (!checkRateLimit(socket.id)) {
@@ -403,91 +373,6 @@ function registerBotHandlers(io: Server, socket: Socket): void {
 
     socket.emit('autoFillComplete', { botsAdded });
     broadcastActiveRooms(io, getActiveRooms() as unknown as ActiveRoom[]);
-  });
-
-  // Handle auto-start timer request
-  socket.on('setAutoStart', (data: SetAutoStartPayload) => {
-    if (!checkRateLimit(socket.id)) {
-      socket.emit('rateLimited');
-      return;
-    }
-
-    const { enabled, countdownSeconds = 30 } = data || {};
-    const gameCode = getGameBySocketId(socket.id);
-
-    if (!gameCode) {
-      emitError(socket, ErrorCodes.PLAYER_NOT_IN_GAME);
-      return;
-    }
-
-    const game = getGame(gameCode);
-    if (!game) {
-      emitError(socket, ErrorCodes.GAME_NOT_FOUND);
-      return;
-    }
-
-    // Verify sender is host
-    if (game.hostSocketId !== socket.id) {
-      emitError(socket, ErrorCodes.PLAYER_NOT_HOST, { message: 'Only the host can enable auto-start' });
-      return;
-    }
-
-    // Check if game is in progress
-    if (isInProgress(game.gameState)) {
-      emitError(socket, ErrorCodes.GAME_ALREADY_STARTED, { message: 'Cannot enable auto-start during a game' });
-      return;
-    }
-
-    // Clear any existing timer for this game
-    const existingTimer = autoStartTimers.get(gameCode);
-    if (existingTimer) {
-      clearInterval(existingTimer);
-      autoStartTimers.delete(gameCode);
-    }
-
-    if (!enabled) {
-      logger.info('BOT', `Auto-start cancelled for game ${gameCode}`);
-      broadcastToRoom(io, getGameRoom(gameCode), 'autoStartCancelled', {});
-      return;
-    }
-
-    // Check minimum players
-    const playerCount = Object.keys(game.users).length;
-    if (playerCount < 2) {
-      emitError(socket, ErrorCodes.VALIDATION_INVALID_PAYLOAD, { message: 'Need at least 2 players to auto-start' });
-      return;
-    }
-
-    logger.info('BOT', `Auto-start enabled for game ${gameCode} - ${countdownSeconds}s countdown`);
-
-    let remaining = countdownSeconds;
-
-    // Broadcast initial countdown
-    broadcastToRoom(io, getGameRoom(gameCode), 'autoStartCountdown', { remaining });
-
-    // Start countdown timer
-    const countdownInterval = setInterval(() => {
-      remaining--;
-
-      if (remaining <= 0) {
-        clearInterval(countdownInterval);
-        autoStartTimers.delete(gameCode);
-
-        // Verify game still exists and is in waiting state
-        const currentGame = getGame(gameCode);
-        if (currentGame && !isInProgress(currentGame.gameState)) {
-          logger.info('BOT', `Auto-start: Starting game ${gameCode}`);
-          // Emit to host socket to trigger game start
-          socket.emit('autoStartTrigger', {});
-        }
-        return;
-      }
-
-      // Broadcast countdown update
-      broadcastToRoom(io, getGameRoom(gameCode), 'autoStartCountdown', { remaining });
-    }, 1000);
-
-    autoStartTimers.set(gameCode, countdownInterval);
   });
 }
 

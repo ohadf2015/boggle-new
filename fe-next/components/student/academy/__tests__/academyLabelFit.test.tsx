@@ -137,7 +137,6 @@ describe('user-facing labels in student/practice turf never truncate', () => {
     'components/student/academy/ClassSheet.tsx',
     'components/student/academy/AcademySidePanel.tsx',
     'components/student/pages/LessonsList.tsx',
-    'components/practice/PracticeHeader.tsx',
     'components/practice/VocabFocusPractice.tsx',
   ];
   it.each(FILES)('%s is truncate-free', (file) => {

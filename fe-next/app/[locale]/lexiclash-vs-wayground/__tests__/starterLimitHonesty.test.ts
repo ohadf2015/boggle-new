@@ -16,8 +16,8 @@ describe('lexiclash-vs-wayground Basic 20 max honesty foil', () => {
   const en = readFileSync(EN, 'utf8');
   const he = readFileSync(HE, 'utf8');
 
-  it('mounts WaygroundStarterLimitHonestyStrip on the vs page', () => {
-    expect(page).toContain('WaygroundStarterLimitHonestyStrip');
+  it('mounts the Wayground Starter Limit honesty strip on the vs page', () => {
+    expect(page).toContain('strip="waygroundStarterLimit"');
     expect(page).toContain('locale={locale}');
   });
 
@@ -34,12 +34,12 @@ describe('lexiclash-vs-wayground Basic 20 max honesty foil', () => {
   });
 
   it('does not re-implement Mentimeter/Wooclap/Nearpod/Blooket/Gimkit product surfaces', () => {
-    expect(page).not.toContain('MentimeterFreeTierHonestyStrip');
-    expect(page).not.toContain('WooclapStarterHonestyStrip');
-    expect(page).not.toContain('NearpodSilverFreeTierHonestyStrip');
-    expect(page).not.toContain('BlooketFreeTierHonestyStrip');
-    expect(page).not.toContain('GimkitProExclusiveModesHonestyStrip');
-    expect(page).not.toContain('KahootGoLimitHonestyStrip');
+    expect(page).not.toContain('strip="mentimeterFreeTier"');
+    expect(page).not.toContain('strip="wooclapStarter"');
+    expect(page).not.toContain('strip="nearpodSilverFreeTier"');
+    expect(page).not.toContain('strip="blooketFreeTier"');
+    expect(page).not.toContain('strip="gimkitProExclusiveModes"');
+    expect(page).not.toContain('strip="kahootGoLimit"');
   });
 
   it('ships en/he education.vsWayground.starterLimit copy with dual cite keys', () => {

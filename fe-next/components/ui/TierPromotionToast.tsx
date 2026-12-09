@@ -11,7 +11,7 @@ interface TierPromotionToastProps {
 
 /**
  * Toast content shown when a player gets promoted to a new tier.
- * Used with sonner's toast.custom().
+ * Used with react-hot-toast's toast.custom().
  */
 export const TierPromotionToast = memo<TierPromotionToastProps>(({ tier, t }) => (
   <div

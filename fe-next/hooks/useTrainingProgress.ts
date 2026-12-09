@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
-import type { TrainingSkillId } from '@/components/training';
 import { triggerHaptic } from '@/utils/hapticFeedback';
+
+export type TrainingSkillId = 'firstWord' | 'diagonal' | 'directionChange' | 'targetScore' | 'fiveWords';
 
 const TARGET_SCORE = 15;
 const TARGET_WORDS = 5;

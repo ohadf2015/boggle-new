@@ -5,10 +5,6 @@
  * strategy so they do not block initial page rendering. The bootstrap code
  * polls for the SDK with retries, so load ordering is independently handled.
  *
- * This component was previously injected via Express middleware
- * (crazyGamesInjector.ts), which caused hydration mismatches because React
- * didn't know about the extra DOM nodes. Moved into the React tree.
- *
  * SECURITY: All content is static string literals — no user input.
  */
 

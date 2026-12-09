@@ -1,4 +1,3 @@
-export { default as PracticeModeSelector } from './PracticeModeSelector';
 export { default as FlashcardReview } from './FlashcardReview';
 export { default as WordListPreview } from './WordListPreview';
 export { default as SoloPracticeBoard } from './SoloPracticeBoard';
@@ -12,9 +11,6 @@ export { ProducePractice } from './ProducePractice';
 export type { ProducePracticeProps, ProduceResults } from './ProducePractice';
 
 // New unified practice components
-export { QuickPracticeButton } from './QuickPracticeButton';
-export { PracticeHeader } from './PracticeHeader';
-export type { PracticeHeaderProps } from './PracticeHeader';
 export { PracticeResultsCard } from './PracticeResultsCard';
 export type { PracticeResultsCardProps } from './PracticeResultsCard';
 export {

@@ -93,7 +93,7 @@ export default function LibraryCard({ item, index, onOpen }: LibraryCardProps) {
         GAME_CARD,
         GAME_CARD_HOVER,
         'focus:outline-hidden focus-visible:ring-4 focus-visible:ring-edu-line',
-        'motion-safe:animate-pop-in [animation-fill-mode:both]',
+        'motion-safe:animate-[neo-pop-in_0.35s_ease-out] [animation-fill-mode:both]',
       )}
     >
       <span aria-hidden="true" data-testid="list-card-accent" className={cn(LIST_CARD_ACCENT, ARCADE_BLOCK[accent])} />

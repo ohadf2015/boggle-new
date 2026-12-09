@@ -55,7 +55,7 @@ export const FEEDBACK_WIDGET_INTENT_EVENTS = [
 
 // LexiClash brand tokens (see app/globals.css: --neo-yellow, --neo-black).
 // --neo-black is rgb(58 50 42) in the dark theme.
-const NEO_YELLOW = '#7aa2ff';
+const NEO_YELLOW = '#ffcb3d';
 const NEO_BLACK = '#3a322a';
 
 const LEXICLASH_THEME = JSON.stringify({

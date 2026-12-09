@@ -6,7 +6,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 import logger from '../utils/logger';
-import { LANGUAGE_CONFIG, type HintGenerationResponse } from './aiHintsCore';
+import { LANGUAGE_CONFIG, type HintGenerationResponse } from './aiHintsShared';
 import type { GenAIModel, GenAIContentResult } from '@/lib/ai-service/client';
 
 interface GoogleCredentials {

@@ -3,15 +3,9 @@
 import { memo, useEffect, useState } from 'react';
 import { AdaptiveAnimatePresence, AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { RoundEventCanvas } from './RoundEventCanvas';
-import type { TranslationFn } from '../types';
+import type { TranslationFn, RoundEventState, RoundEventType } from '../types';
 
-export type RoundEventType = 'blizzard' | 'lightning' | 'meteor';
-
-export interface RoundEventState {
-  type: RoundEventType;
-  phase: 'warning' | 'active' | 'idle';
-  duration?: number;
-}
+export type { RoundEventState, RoundEventType };
 
 interface RoundEventOverlayProps {
   event: RoundEventState | null;
@@ -43,7 +37,7 @@ const EVENT_CONFIG: Record<RoundEventType, {
     warningText: 'roundEvent.lightningWarning',
     effectText: 'roundEvent.lightningEffect',
     icon: '⚡',
-    warningBg: 'bg-linear-to-r from-indigo-900/95 via-purple-900/95 to-indigo-900/95 border-neo-yellow',
+    warningBg: 'bg-linear-to-r from-indigo-900/95 via-purple-900/95 to-indigo-900/95 border-yellow-300',
     warningGlow: 'shadow-[0_0_60px_rgba(250,204,21,0.8),0_0_120px_rgba(250,204,21,0.3)]',
   },
   meteor: {

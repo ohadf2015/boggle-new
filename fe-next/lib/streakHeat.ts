@@ -58,7 +58,7 @@ export const STREAK_HEAT: Record<StreakTierConfig['id'], StreakHeat> = {
     mascot: 'onfire',
     from: '#e07a10',
     to: '#f5a623',
-    ring: '#7aa2ff',
+    ring: '#ffcb3d',
     ink: '#fff8dc',
     track: 'rgba(0,0,0,0.20)',
     labelKey: 'daily.streakHeat.fire',

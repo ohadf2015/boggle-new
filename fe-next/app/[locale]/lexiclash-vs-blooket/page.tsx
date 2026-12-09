@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { BlooketGapsSetHonestyStrip } from '@/components/education/BlooketGapsSetHonestyStrip';
-import { BlooketFreeTierHonestyStrip } from '@/components/education/BlooketFreeTierHonestyStrip';
+import { CompetitorHonestyStrip } from '@/components/education/CompetitorHonestyStrip';
 import { TeacherProCompareCheckoutStrip } from '@/components/education/TeacherProCompareCheckoutStrip';
 import { CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Prose, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
@@ -138,8 +137,8 @@ export default async function Page({ params }: PageProps) {
       </Section>
 
       <div className="min-w-0">
-        <BlooketFreeTierHonestyStrip locale={locale} />
-        <BlooketGapsSetHonestyStrip locale={locale} />
+        <CompetitorHonestyStrip strip="blooketFreeTier" locale={locale} />
+        <CompetitorHonestyStrip strip="blooketGapsSet" locale={locale} />
       </div>
 
       <Section title="When LexiClash beats Blooket">

@@ -7,7 +7,7 @@
   --accent-deep: #b3005e;
   --ok: #bfff00;
   --bad: #ff3366;
-  --dupe: #7aa2ff;
+  --dupe: #ffcb3d;
   --pad: clamp(5px, 2.4%, 12px);
   --gap: clamp(4px, 1.8%, 10px);
   position: relative;
@@ -151,7 +151,7 @@
 }
 
 .tile[data-charged] {
-  background: linear-gradient(135deg, #fff7b0, #7aa2ff);
+  background: linear-gradient(135deg, #fff7b0, #ffcb3d);
   box-shadow: 0 4px 0 var(--ink), 0 0 16px rgb(250 204 21 / 0.7);
 }
 
@@ -277,7 +277,7 @@
 }
 
 .board .tile[data-fx='dupe'] {
-  background: linear-gradient(180deg, #e3ebff 0%, var(--dupe) 100%);
+  background: linear-gradient(180deg, #fff6b8 0%, var(--dupe) 100%);
 }
 
 .board[data-ghost] .tile[data-fx] {

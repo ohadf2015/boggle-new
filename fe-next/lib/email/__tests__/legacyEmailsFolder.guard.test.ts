@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // New emails are built on lib/email/kit/neoEmail; this folder holds the retired react-email format.
-const RETIRED = ['androidBetaLaunch.tsx', 'androidReleaseLaunch.strings.ts', 'androidReleaseLaunch.tsx', 'gameModeAnnouncement.tsx', 'magic-link.html', 'static'];
+const RETIRED = ['androidReleaseLaunch.strings.ts', 'androidReleaseLaunch.tsx', 'gameModeAnnouncement.tsx'];
 
 describe('fe-next/emails is closed to new templates', () => {
   it('holds only the retired files', () => {

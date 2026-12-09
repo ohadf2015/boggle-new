@@ -1,4 +1,4 @@
-import type { ArcadeGameCopy, ArcadeLandingCopy } from './arcadeLandingCopy';
+import type { ArcadeGameCopy, ArcadeLandingCopy } from './arcadeLandingCopyTypes';
 import type { ArcadeGameId } from './arcade/games';
 
 const GAMES: Partial<Record<ArcadeGameId, ArcadeGameCopy>> = {

@@ -7,14 +7,14 @@
  *   1. Computes earned badge ids (pure)
  *   2. Diffs against the persisted store to find new unlocks
  *   3. Persists them
- *   4. Fires one sonner toast + haptic per new unlock (staggered)
+ *   4. Fires one toast + haptic per new unlock (staggered)
  *   5. Returns enriched badge descriptors for the UI
  *
  * Idempotent across React 19 strict-mode double-invocation: a ref guards
  * the effect so toasts fire exactly once per results mount.
  */
 import { useEffect, useMemo, useRef } from 'react';
-import { toast } from 'sonner';
+import toast from 'react-hot-toast';
 import {
   BLAST_BADGES,
   computeEarnedBadges,
@@ -83,10 +83,10 @@ export function useBlastBadgeUnlocks({
       if (!def) return;
       const timer = window.setTimeout(() => {
         triggerHaptic('success');
-        toast.success(t('blast.results.newBadge', 'NEW BADGE'), {
-          description: t(def.labelKey, def.id),
-          duration: 4000,
-        });
+        toast.success(
+          `${t('blast.results.newBadge', 'NEW BADGE')}: ${t(def.labelKey, def.id)}`,
+          { duration: 4000 },
+        );
       }, i * toastStaggerMs);
       timers.push(timer);
     });

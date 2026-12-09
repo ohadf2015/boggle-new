@@ -212,7 +212,7 @@ const CgLobbyHero: React.FC<CgLobbyHeroProps> = ({ variant, displayName, onPlay,
             >
               <polygon
                 points="20,20 50,5 80,25 110,0 140,22 170,8 195,28 175,55 198,80 165,90 135,72 105,98 75,75 45,95 20,75 0,55"
-                fill="#7AA2FF"
+                fill="#FFCB3D"
                 stroke="#000"
                 strokeWidth="3"
               />
@@ -347,7 +347,7 @@ const CgLobbyHero: React.FC<CgLobbyHeroProps> = ({ variant, displayName, onPlay,
           >
             <path
               d="M12 2 L14.5 9 L22 9.5 L16 14 L18 21 L12 17 L6 21 L8 14 L2 9.5 L9.5 9 Z"
-              fill="#7AA2FF"
+              fill="#FFCB3D"
               stroke="#000"
               strokeWidth="2"
               strokeLinejoin="round"

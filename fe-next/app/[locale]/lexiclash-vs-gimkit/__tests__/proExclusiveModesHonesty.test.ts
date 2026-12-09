@@ -15,8 +15,8 @@ describe('lexiclash-vs-gimkit Pro-Exclusive 5-player honesty foil', () => {
   const en = readFileSync(EN, 'utf8');
   const he = readFileSync(HE, 'utf8');
 
-  it('mounts GimkitProExclusiveModesHonestyStrip on the vs page', () => {
-    expect(page).toContain('GimkitProExclusiveModesHonestyStrip');
+  it('mounts the Gimkit Pro Exclusive Modes honesty strip on the vs page', () => {
+    expect(page).toContain('strip="gimkitProExclusiveModes"');
     expect(page).toContain('locale={locale}');
   });
 
@@ -37,9 +37,9 @@ describe('lexiclash-vs-gimkit Pro-Exclusive 5-player honesty foil', () => {
   });
 
   it('does not re-implement Wayground #1136, Kahoot Go #1132, or Blooket Gaps #1125 surfaces', () => {
-    expect(page).not.toContain('WaygroundStarterLimitHonestyStrip');
-    expect(page).not.toContain('KahootGoLimitHonestyStrip');
-    expect(page).not.toContain('BlooketGapsSetHonestyStrip');
+    expect(page).not.toContain('strip="waygroundStarterLimit"');
+    expect(page).not.toContain('strip="kahootGoLimit"');
+    expect(page).not.toContain('strip="blooketGapsSet"');
     expect(page).not.toContain('MissGapUnpluggedReteachLiveCta');
   });
 

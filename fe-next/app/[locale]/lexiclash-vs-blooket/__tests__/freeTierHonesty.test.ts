@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('lexiclash-vs-blooket free-tier honesty wiring', () => {
-  it('wires BlooketFreeTierHonestyStrip on the compare page', () => {
+  it('wires the Blooket Free Tier honesty strip on the compare page', () => {
     const page = readFileSync(
       join(__dirname, '../page.tsx'),
       'utf8',
     );
-    expect(page).toMatch(/BlooketFreeTierHonestyStrip/);
-    expect(page).toMatch(/BlooketGapsSetHonestyStrip/); // #1125 kept
+    expect(page).toMatch(/strip="blooketFreeTier"/);
+    expect(page).toMatch(/strip="blooketGapsSet"/); // #1125 kept
   });
 
   it('JA/ES CTA i18n has LexiClash 50 only — no competitor caps', () => {

@@ -20,7 +20,7 @@ const RING_HEX: Record<RingColor, string> = {
   lime: '#BFFF00',
   pink: '#FF1493',
   purple: '#8B5CF6',
-  yellow: '#7AA2FF',
+  yellow: '#FFCB3D',
 };
 
 /** SVG viewBox radius — leaves headroom for the stroke width. */

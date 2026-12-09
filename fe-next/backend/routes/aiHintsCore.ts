@@ -7,35 +7,13 @@ import { z } from 'zod';
 import { ANY_LANGUAGE_WORD_PATTERN } from '@/shared/utils/wordNormalization';
 // logger available if needed for future debugging
 
+import { LANGUAGE_CONFIG, type HintLevel, type HintGenerationResponse } from './aiHintsShared';
+
+export { LANGUAGE_CONFIG };
+export type { HintLevel, HintGenerationResponse };
+
 // Re-export AI enhancement module
 export { getGeminiModel, generateAIEnhancedData } from './aiHintsAI';
-
-export interface HintLevel {
-  level: number;
-  hint: string;
-  unlockCost: number;
-}
-
-export interface HintGenerationResponse {
-  hints: HintLevel[];
-  category: string;
-  exampleSentence: string;
-  wordType?: string;
-  difficulty?: 'easy' | 'medium' | 'hard';
-  lettersToEliminate?: string[];
-  tokenUsage?: { input: number; output: number };
-}
-
-export const LANGUAGE_CONFIG: Record<string, { name: string; vowels: string[]; alphabet: string }> = {
-  en: { name: 'English', vowels: ['A', 'E', 'I', 'O', 'U'], alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
-  he: { name: 'Hebrew', vowels: ['א', 'ע', 'י', 'ו'], alphabet: 'אבגדהוזחטיכלמנסעפצקרשת' },
-  sv: { name: 'Swedish', vowels: ['A', 'E', 'I', 'O', 'U', 'Y', 'Å', 'Ä', 'Ö'], alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' },
-  ja: { name: 'Japanese', vowels: ['あ', 'い', 'う', 'え', 'お', 'ア', 'イ', 'ウ', 'エ', 'オ'], alphabet: 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん' },
-  es: { name: 'Spanish', vowels: ['A', 'E', 'I', 'O', 'U', 'Á', 'É', 'Í', 'Ó', 'Ú'], alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ' },
-  ru: { name: 'Russian', vowels: ['А', 'Е', 'И', 'О', 'У', 'Ы', 'Э', 'Ю', 'Я'], alphabet: 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ' },
-  fr: { name: 'French', vowels: ['A', 'E', 'I', 'O', 'U', 'Y', 'À', 'Â', 'É', 'È', 'Ê', 'Ë', 'Î', 'Ï', 'Ô', 'Ù', 'Û', 'Ü', 'Ÿ'], alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
-  de: { name: 'German', vowels: ['A', 'E', 'I', 'O', 'U', 'Ä', 'Ö', 'Ü'], alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß' },
-};
 
 const HINT_UNLOCK_COSTS = { LEVEL_1: 0, LEVEL_2: 4, LEVEL_3: 8, LEVEL_4: 12, LEVEL_5: 16 } as const;
 

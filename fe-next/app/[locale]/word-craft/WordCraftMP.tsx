@@ -249,7 +249,7 @@ export default function WordCraftMPClient({ matchId }: WordCraftMPProps) {
                     onClick={() => isYourTurn && selectedRackTile && setSelectedBoardPos({ row: r, col: c })}
                     className={`w-8 h-8 border border-gray-600 flex items-center justify-center text-xs font-bold ${
                       cell ? 'bg-neo-pink text-white' : 'bg-gray-900 hover:bg-gray-800'
-                    } ${selectedBoardPos?.row === r && selectedBoardPos?.col === c ? 'ring-2 ring-neo-yellow' : ''}`}
+                    } ${selectedBoardPos?.row === r && selectedBoardPos?.col === c ? 'ring-2 ring-yellow-400' : ''}`}
                   >
                     {cell?.letter || '.'}
                   </button>
@@ -268,7 +268,7 @@ export default function WordCraftMPClient({ matchId }: WordCraftMPProps) {
                 key={tile.id}
                 onClick={() => isYourTurn && setSelectedRackTile(tile.id)}
                 className={`px-3 py-2 rounded font-bold text-sm ${
-                  selectedRackTile === tile.id ? 'bg-neo-yellow-hover text-black' : 'bg-neo-pink text-white hover:bg-neo-pink/80'
+                  selectedRackTile === tile.id ? 'bg-yellow-500 text-black' : 'bg-neo-pink text-white hover:bg-neo-pink/80'
                 }`}
               >
                 {tile.letter}

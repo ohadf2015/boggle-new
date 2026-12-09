@@ -6,7 +6,7 @@
  */
 import { createHash } from 'node:crypto';
 import { EDU_EVENTS } from '@/lib/analytics/eduEvents';
-import type { ClassroomGame } from '../modules/classroomGameManager';
+import type { ClassroomGame } from '../modules/classroomGameTypes';
 import type { EduServerEvent } from './educationTelemetry';
 import { classroomRosterCount } from '../modules/classroomRosterCount';
 

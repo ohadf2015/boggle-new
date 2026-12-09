@@ -12,6 +12,7 @@ import { toast } from 'react-hot-toast';
 import { Loader } from '@/components/ui/Loader';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { fetchWithAuth, postWithAuth } from '@/utils/authFetch';
+import { trackGrowthEvent } from '@/utils/growthTracking';
 import { publishLevelUp } from '@/lib/avatar/revealTrigger';
 import { Reveal } from '@/components/ui/Reveal';
 
@@ -56,20 +57,21 @@ export function CalendarRewardsModal({ isOpen, onClose }: CalendarRewardsModalPr
       if (response.ok) {
         const data = await response.json();
         setCalendarStatus(data);
+        trackGrowthEvent('calendar_opened', { can_claim: Boolean(data.canClaimToday), current_day: data.currentDay });
       } else {
         // Handle HTTP errors (401, 500, etc.)
         console.error('[Calendar] API error:', response.status, response.statusText);
-        setFetchError(response.status === 401 ? 'Session expired. Please refresh the page.' : 'Failed to load calendar. Please try again.');
+        setFetchError(t('calendar.loadError'));
       }
     } catch (error) {
       // Serialize error properly - Error objects don't stringify well
       const errorMessage = error instanceof Error ? error.message : String(error);
       console.error('[Calendar] Error fetching status:', errorMessage);
-      setFetchError('Network error. Please check your connection.');
+      setFetchError(t('calendar.loadError'));
     } finally {
       setIsLoading(false);
     }
-  }, [user?.id]);
+  }, [user?.id, t]);
 
   useEffect(() => {
     if (isOpen) {
@@ -103,7 +105,9 @@ export function CalendarRewardsModal({ isOpen, onClose }: CalendarRewardsModalPr
 
         // Show success toast. A mystery box names what the server put in it (and paid).
         const contents = data.appliedReward?.type === 'mystery_box' ? data.appliedReward.contents : null;
-        const rewardText = getRewardText(contents ? { day: data.reward.day, type: contents.type, amount: contents.amount } : data.reward);
+        const paid = contents ? { day: data.reward.day, type: contents.type, amount: contents.amount } : data.reward;
+        trackGrowthEvent('calendar_reward_claimed', { day: data.reward.day, type: data.reward.type, paid_type: paid.type, amount: paid.amount ?? null });
+        const rewardText = getRewardText(paid);
         toast.success(rewardText, {
           icon: '🎁',
           duration: 3000,
@@ -122,20 +126,8 @@ export function CalendarRewardsModal({ isOpen, onClose }: CalendarRewardsModalPr
   };
 
   const getRewardText = (reward: CalendarReward): string => {
-    switch (reward.type) {
-      case 'xp':
-        return `+${reward.amount} XP claimed!`;
-      case 'hints':
-        return `+${reward.amount} hints added!`;
-      case 'streak_freeze':
-        return `+${reward.amount} streak freeze!`;
-      case 'mystery_box':
-        return 'Mystery box opened!';
-      case 'exclusive_title':
-        return 'Exclusive title unlocked!';
-      default:
-        return 'Reward claimed!';
-    }
+    const known = ['xp', 'hints', 'streak_freeze', 'mystery_box', 'exclusive_title'];
+    return t(`calendar.claimed.${known.includes(reward.type) ? reward.type : 'other'}`, { amount: reward.amount ?? 0 });
   };
 
   const monthName = calendarStatus

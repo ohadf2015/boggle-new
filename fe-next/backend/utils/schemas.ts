@@ -45,7 +45,6 @@ export {
   UpdateGameSettingsSchema,
   BroadcastShufflingGridSchema,
   GenerateScoreCardSchema,
-  ApplyWordPackSchema,
 
   ClientEventSchemas,
   validatePayload,
@@ -74,7 +73,6 @@ export {
   type TransferHostData,
   type CreateTournamentData,
   type ReconnectData,
-  type ApplyWordPackData,
 } from '../../shared/schemas/socketSchemas';
 
 import { ClientEventSchemas } from '../../shared/schemas/socketSchemas';

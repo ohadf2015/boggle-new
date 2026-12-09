@@ -42,15 +42,6 @@ function registerPresenceHandlers(io: Server, socket: Socket): void {
     socket.emit('pong');
   });
 
-  // Handle latency check (RTT measurement via acknowledgment callback)
-  // Client sends { t: timestamp }, server immediately invokes callback
-  // Client measures round-trip time from the timestamp delta
-  socket.on('latencyCheck', (_data: unknown, callback: () => void) => {
-    if (typeof callback === 'function') {
-      callback();
-    }
-  });
-
   // Handle presence update (active/idle/afk status)
   socket.on('presenceUpdate', (data: PresenceUpdatePayload) => {
     if (!checkRateLimit(socket.id, 0.2)) return;

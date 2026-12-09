@@ -6,8 +6,8 @@
  *
  * ROOT CAUSE — not a cache at all. `useClassrooms` keeps its rows in a plain
  * `useState`, so EVERY caller gets a private copy. `ClassroomManager`,
- * `LessonBuilder`, `TeacherDashboard`, `LessonAssignmentDialog`,
- * `PlayTabFirstRunCard` and `HostWordSelector` each mount their own. The
+ * `LessonBuilder`, `TeacherDashboard`, `LessonAssignmentDialog` and
+ * `PlayTabFirstRunCard` each mount their own. The
  * optimistic prepend inside `createClassroom` therefore updates exactly one of
  * them — the one that happened to create it — and the rest keep serving rows
  * they fetched on mount until something remounts them.

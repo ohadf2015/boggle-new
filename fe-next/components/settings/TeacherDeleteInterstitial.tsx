@@ -105,11 +105,11 @@ export default function TeacherDeleteInterstitial({
       <div
         className={cn(
           'p-3 rounded-neo border-2',
-          isDarkMode ? 'bg-neo-navy-elevated border-slate-600' : 'bg-neo-yellow/15 border-neo-yellow'
+          isDarkMode ? 'bg-neo-navy-elevated border-slate-600' : 'bg-amber-50 border-amber-300'
         )}
       >
         <div className="flex items-start gap-2">
-          <GraduationCap className="w-5 h-5 text-neo-yellow-hover shrink-0 mt-0.5" />
+          <GraduationCap className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className={cn('text-sm font-bold', textPrimary)}>
               {t('settings.teacherDeleteImpactTitle')}

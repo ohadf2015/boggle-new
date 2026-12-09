@@ -42,7 +42,7 @@ const LiveScore = memo(function LiveScore({
       animate={
         reduce || bump === 0
           ? undefined
-          : { scale: [1, 1.35, 1], color: ['#7AA2FF', emphasised ? '#0A1828' : '#FFFEF0'] }
+          : { scale: [1, 1.35, 1], color: ['#FFCB3D', emphasised ? '#0A1828' : '#FFFEF0'] }
       }
       transition={{ duration: 0.45, ease: 'easeOut' }}
       className={cn('ms-auto pl-1 font-black tabular-nums', emphasised ? 'text-base' : 'text-sm')}

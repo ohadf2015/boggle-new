@@ -93,7 +93,6 @@ describe('presenceHandler', () => {
     expect(handlers.has('ping')).toBe(true);
     expect(handlers.has('presenceUpdate')).toBe(true);
     expect(handlers.has('presenceHeartbeat')).toBe(true);
-    expect(handlers.has('latencyCheck')).toBe(true);
   });
 
   describe('ping', () => {
@@ -242,27 +241,6 @@ describe('presenceHandler', () => {
         String(c[1] || '').startsWith('Stale user Alice'),
       );
       expect(staleLogs.length).toBe(2);
-    });
-  });
-
-  describe('latencyCheck', () => {
-    it('should invoke callback for RTT measurement', () => {
-      const { trigger } = createTestHarness();
-      const callback = vi.fn();
-      const handler = (trigger as any);
-
-      // latencyCheck passes data + callback
-      const handlers = new Map<string, Function>();
-      const socket: any = {
-        id: 'socket-1',
-        emit: vi.fn(),
-        on: vi.fn((event: string, h: Function) => { handlers.set(event, h); }),
-      };
-      registerPresenceHandlers({} as any, socket);
-      const latencyHandler = handlers.get('latencyCheck')!;
-      latencyHandler({ t: Date.now() }, callback);
-
-      expect(callback).toHaveBeenCalled();
     });
   });
 });

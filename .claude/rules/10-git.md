@@ -34,4 +34,4 @@ A product/UX PR that should be graded appends one column-0 line per surface, out
 GR-Intervention: surface=/en/multiplayer kind=ux metric=frustration hypothesis="why this metric should move"
 ```
 
-kind: `ux` | `bugfix` | `feature`. metric: `frustration` | `errors` | `funnel_conversion` | `conversions` (or another scorer metric). A bad line fails the gr-intervention check; edit the merged PR body and re-run that job within 26 hours. Later than that is a post-fix baseline — do not back-record.
+kind: `ux` | `bugfix` | `feature`. metric: one of the scorer's own names only: `engagement` | `funnel_conversion` | `conversions` | `frustration` | `errors` (or `cls` / `inp_ms` / `lcp_ms` / `not_found` for speed and redirect fixes). An event name such as `growth:round_completed` is not a metric and fails the recorder. A bad line fails the gr-intervention check; edit the merged PR body and re-run that job within 26 hours. Later than that is a post-fix baseline — do not back-record.

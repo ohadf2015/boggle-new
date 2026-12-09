@@ -75,7 +75,7 @@ export default function WordChips({ words, language, fresh, selected, onSelect, 
       {current && selected !== null && (
         <div
           data-testid="list-word-edit"
-          className="grid gap-2 rounded-neo border-2 border-neo-cyan bg-neo-black/40 p-3 shadow-hard-sm motion-safe:animate-pop-in sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]"
+          className="grid gap-2 rounded-neo border-2 border-neo-cyan bg-neo-black/40 p-3 shadow-hard-sm motion-safe:animate-[neo-pop-in_0.35s_ease-out] sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]"
         >
           <label className="block min-w-0">
             <span className="mb-1 block text-xs font-bold uppercase text-edu-ink/70">{t('eduLibrary.editor.word')}</span>

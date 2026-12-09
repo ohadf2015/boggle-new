@@ -51,7 +51,7 @@ vi.mock('../gameState/persistence', () => ({
   clearPersistTimer: vi.fn(),
 }));
 
-vi.mock('../../services/gameLifecycle/gameResults', () => ({
+vi.mock('../../services/gameLifecycle/engagementTimeouts', () => ({
   clearEngagementTimeouts: vi.fn(),
 }));
 
