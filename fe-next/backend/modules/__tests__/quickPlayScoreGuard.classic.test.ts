@@ -36,7 +36,7 @@ function makeDb() {
   for (const m of ['select', 'eq', 'order', 'update', 'is']) {
     chain[m] = vi.fn(() => chain);
   }
-  chain.insert = vi.fn().mockResolvedValue({ error: null });
+  chain.insert = vi.fn(() => ({ select: () => ({ single: () => Promise.resolve({ data: { id: 'row-1' }, error: null }) }) }));
   chain.limit = vi.fn().mockResolvedValue({ data: [], error: null });
   chain.single = vi.fn().mockResolvedValue({ data: { sum: 100 }, error: null });
   const rpc = vi.fn((name: string) => {
