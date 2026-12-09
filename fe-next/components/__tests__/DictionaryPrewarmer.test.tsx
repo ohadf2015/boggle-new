@@ -47,6 +47,18 @@ describe('DictionaryPrewarmer', () => {
     if (ric) (window as Window & { requestIdleCallback?: unknown }).requestIdleCallback = ric;
   });
 
+  it('skips both warms for headless crawlers', () => {
+    const ua = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.7680.165 Safari/537.36',
+    );
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    render(<DictionaryPrewarmer lang="en" />);
+    expect(prewarmMock).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    ua.mockRestore();
+    fetchSpy.mockRestore();
+  });
+
   it('re-prewarms when the language changes', () => {
     pathnameMock.mockReturnValue('/en/blog');
     const { rerender } = render(<DictionaryPrewarmer lang="en" />);
