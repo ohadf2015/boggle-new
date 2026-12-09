@@ -17,6 +17,7 @@ import { joinNameLocale, moderateJoinName } from '@/lib/education/joinNameModera
 import { deriveGuestUsername } from '@/lib/education/guestStudent';
 import { notifyFirstStudent } from '@/lib/education/firstStudentEmail';
 import { findReclaimableSeat, reclaimSeat } from '@/lib/education/seatReclaim';
+import { classifyJoinServerError } from '@/lib/education/joinServerErrorDetail';
 
 const TEACHER_OWN_CLASS = 'TEACHER_OWN_CLASS';
 
@@ -231,7 +232,7 @@ export async function POST(request: NextRequest) {
       if (authError || !authData.user) {
         logger.error('Failed to create guest session:', authError);
         return NextResponse.json(
-          { error: 'Failed to create guest session' },
+          { error: 'Failed to create guest session', detail: classifyJoinServerError('guest_session_create', authError ?? undefined) },
           { status: 500 }
         );
       }
@@ -282,7 +283,10 @@ export async function POST(request: NextRequest) {
     const admin = createAdminClient();
     if (!admin) {
       logger.error('classroom join: service role key not configured');
-      return NextResponse.json({ error: 'Failed to join classroom' }, { status: 500 });
+      return NextResponse.json(
+        { error: 'Failed to join classroom', detail: classifyJoinServerError('service_role_missing') },
+        { status: 500 }
+      );
     }
     // The database re-checks every rule before it moves the seat; on any refusal this is an ordinary join.
     if (reclaimFrom && (await reclaimSeat(admin, { classroomId: classroom.id, fromStudentId: reclaimFrom, toStudentId: userId! }))) {
@@ -322,7 +326,7 @@ export async function POST(request: NextRequest) {
       if (membershipError.message?.includes('STUDENT_LIMIT_REACHED')) return fullClass();
       logger.error('Error joining classroom:', membershipError);
       return NextResponse.json(
-        { error: 'Failed to join classroom' },
+        { error: 'Failed to join classroom', detail: classifyJoinServerError('membership_insert', membershipError) },
         { status: 500 }
       );
     }
@@ -351,10 +355,10 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     );
   } catch (err) {
-    const error = err instanceof Error ? err.message : 'Unknown error';
-    logger.error('Exception in POST /api/education/classroom/join:', error);
+    const detail = classifyJoinServerError('unhandled', err);
+    logger.error(`Exception in POST /api/education/classroom/join (${detail}):`, err);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Internal server error', detail },
       { status: 500 }
     );
   }

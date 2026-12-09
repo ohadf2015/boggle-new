@@ -32,6 +32,13 @@ export interface JoinClassroomResult {
   endedSessionCode?: boolean;
   /** The server replaced the typed name (moderation); store this one, not what was typed. */
   displayName?: string;
+  /**
+   * Why the join 500'd, as a bounded machine tag from the route
+   * (`membership_insert:57014`, `guest_session_create:53300`, …) or
+   * `client_network` when the request never reached the server. Rides
+   * `student_join_failed` as `server_error_detail` — never rendered.
+   */
+  serverErrorDetail?: string;
   error?: string;
 }
 
@@ -139,6 +146,7 @@ export function useJoinClassroom() {
         return {
           success: false,
           ...(response.status === 400 ? { code: 'INVALID_CODE' as const } : {}),
+          ...(typeof data?.detail === 'string' ? { serverErrorDetail: data.detail } : {}),
           error: data.error || 'Failed to join classroom',
         };
       }
@@ -160,7 +168,9 @@ export function useJoinClassroom() {
     } catch (err) {
       const error = err instanceof Error ? err.message : 'Failed to join classroom';
       logger.error('Exception in joinClassroom:', error);
-      return { success: false, error };
+      // The request never reached the server (or its answer never made it
+      // back) — a different failure from any 500, and worth telling apart.
+      return { success: false, error, serverErrorDetail: 'client_network' };
     }
   }, [user]);
 
