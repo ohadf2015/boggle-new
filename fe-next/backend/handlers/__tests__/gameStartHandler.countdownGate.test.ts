@@ -38,9 +38,9 @@ describe('gameStartHandler — countdown gate', () => {
   });
 });
 
-describe('gameLifecycleHandler — countdownComplete handler', () => {
+describe('gameRoundHandlers — countdownComplete handler', () => {
   const source = readFileSync(
-    resolve(__dirname, '../gameLifecycleHandler.ts'),
+    resolve(__dirname, '../gameRoundHandlers.ts'),
     'utf8',
   );
 
