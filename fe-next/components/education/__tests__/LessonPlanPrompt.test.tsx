@@ -63,7 +63,7 @@ describe('<LessonPlanPrompt>', () => {
     render(<LessonPlanPrompt classroomId="class-1" source="teacher_home" />);
     expect(await screen.findByRole('heading', { name: `${K}.homeTitle` })).toBeInTheDocument();
     expect(screen.getByText(`${K}.homeBody`)).toBeInTheDocument();
-    expect(track).toHaveBeenCalledWith('lesson_plan_prompt_shown', { source: 'teacher_home' });
+    await waitFor(() => expect(track).toHaveBeenCalledWith('lesson_plan_prompt_shown', { source: 'teacher_home' }));
   });
 
   it('Given the teacher taps tomorrow at 9, When the save succeeds, Then posts tomorrow 9:00 with the browser timezone, says when the email comes and tracks it', async () => {
@@ -199,7 +199,7 @@ describe('<LessonPlanPrompt>', () => {
       expect(await screen.findByRole('heading', { name: `${K}.setupTitle` })).toBeInTheDocument();
       expect(screen.getByTestId('lesson-plan')).toHaveTextContent(`${K}.setupBody`);
       expect(screen.queryByText(`${K}.title`)).toBeNull();
-      expect(track).toHaveBeenCalledWith('lesson_plan_prompt_shown', { source: 'class_setup' });
+      await waitFor(() => expect(track).toHaveBeenCalledWith('lesson_plan_prompt_shown', { source: 'class_setup' }));
     });
 
     it('Given source class_setup, When the teacher saves tomorrow at 9, Then the plan is stored for this class and tracked as class_setup', async () => {
