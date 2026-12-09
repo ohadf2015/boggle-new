@@ -12,6 +12,7 @@ import { ManageCookiesButton } from '@/components/CookieConsent';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import EmailSignupForm from './EmailSignupForm';
 import { EDUCATION_PAGES, educationPageLabel } from '@/lib/seo/educationPageLinks';
+import { AI_INFO_PATH } from '@/lib/seo/aiInfo/paths';
 
 const KofiIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em">
@@ -62,6 +63,8 @@ export default function Footer({ className }: FooterProps): React.ReactElement {
     { path: '/legal/refund', label: t('legal.refundPolicy') },
     { path: '/sitemap', label: t('footer.sitemap', 'Sitemap') },
   ];
+  // English-only page (other locales redirect to it), so the link skips the locale prefix.
+  const aiInfoLabel = t('footer.aiInfo', 'AI info');
   const linkList = (items: { path: string; label: string }[]) => (
     <ul>
       {items.map((item) => (
@@ -187,6 +190,9 @@ export default function Footer({ className }: FooterProps): React.ReactElement {
                   <Link prefetch={false} href={href(item.path)} className={bottomLinkClass}>{item.label}</Link>
                 </li>
               ))}
+              <li>
+                <Link prefetch={false} href={AI_INFO_PATH} hrefLang="en" className={bottomLinkClass}>{aiInfoLabel}</Link>
+              </li>
               <li className="text-xs [&_button]:py-2 [&_button]:text-xs [&_button]:text-neo-white/80 [&_button]:no-underline [&_button:hover]:text-neo-lime"><ManageCookiesButton /></li>
             </ul>
           </nav>

@@ -19070,6 +19070,7 @@ const ru = {
     "resources": "Ресурсы",
     "connect": "Мы в соцсетях",
     "sitemap": "Карта сайта",
+    "aiInfo": "Информация для ИИ",
     "forTeachers": "Для учителей",
     "educationHub": "Образовательный хаб",
     "vocabularyGames": "Игры на словарный запас",

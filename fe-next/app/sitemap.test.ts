@@ -211,4 +211,9 @@ describe('sitemap', () => {
       ).toBeUndefined();
     }
   });
+
+  it('lists the AI info page in English only: other locales redirect to it', () => {
+    expect(routes.find((r) => r.url === `${BASE_URL}/en/ai-info`)).toBeDefined();
+    expect(routes.filter((r) => /\/(?:he|sv|ja|es|ru)\/ai-info$/.test(r.url))).toEqual([]);
+  });
 });

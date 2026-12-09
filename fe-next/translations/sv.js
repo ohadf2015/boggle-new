@@ -10466,6 +10466,7 @@ const sv = {
     "resources": "Resurser",
     "connect": "Följ oss",
     "sitemap": "Webbkarta",
+    "aiInfo": "AI-info",
     "forTeachers": "För lärare",
     "educationHub": "Utbildningshub",
     "vocabularyGames": "Ordförrådsspel",

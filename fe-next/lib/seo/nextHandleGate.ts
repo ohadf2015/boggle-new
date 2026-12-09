@@ -26,6 +26,7 @@ export const KNOWN_APP_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'admin',
   'adventure',
   'ai-fanfare-demo',
+  'ai-info',
   'anagram',
   'arabic-word-game',
   'auth',

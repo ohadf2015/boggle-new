@@ -10086,6 +10086,7 @@ const es = {
     "resources": "Recursos",
     "connect": "Conectar",
     "sitemap": "Mapa del sitio",
+    "aiInfo": "Info para IA",
     "forTeachers": "Para docentes",
     "educationHub": "Centro de educación",
     "vocabularyGames": "Juegos de vocabulario",

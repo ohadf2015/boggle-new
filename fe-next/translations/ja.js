@@ -10104,6 +10104,7 @@ const ja = {
     "resources": "リソース",
     "connect": "つながる",
     "sitemap": "サイトマップ",
+    "aiInfo": "AI向け情報",
     "forTeachers": "先生向け",
     "educationHub": "教育ハブ",
     "vocabularyGames": "語彙ゲーム",

@@ -10159,6 +10159,7 @@ const he = {
     "resources": "משאבים",
     "connect": "עקבו אחרינו",
     "sitemap": "מפת אתר",
+    "aiInfo": "מידע ל-AI",
     "forTeachers": "למורים",
     "educationHub": "מרכז החינוך",
     "vocabularyGames": "משחקי אוצר מילים",
