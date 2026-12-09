@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useStudentClassroom } from '@/hooks/useStudentClassroom';
 import { EDU_MASCOT } from '@/lib/education/mascotArt';
 import { DeadEndPracticeLink } from '@/components/education/join/DeadEndPracticeLink';
+import { safeCapture } from '@/lib/education/telemetryCore';
 
 interface ClassroomGameEndedStateProps {
   /** The room the student tried to reach; empty when unknown. */
@@ -17,8 +18,10 @@ interface ClassroomGameEndedStateProps {
   onRestart?: (roomCode: string) => void;
 }
 
-const SECONDARY =
-  'flex min-h-12 w-full items-center justify-center rounded-neo border-[3px] border-neo-black bg-edu-paper px-6 py-3 font-neo-display font-black text-neo-black shadow-edu-lip-sm transition hover:shadow-hard-pressed active:translate-x-[2px] active:translate-y-[2px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-black';
+const ACTION =
+  'flex min-h-12 w-full items-center justify-center rounded-neo border-[3px] border-neo-black px-6 py-3 font-neo-display font-black text-neo-black shadow-edu-lip-sm transition hover:shadow-hard-pressed active:translate-x-[2px] active:translate-y-[2px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-black';
+const SECONDARY = `${ACTION} bg-edu-paper`;
+const PRIMARY = `${ACTION} bg-neo-lime`;
 
 export function ClassroomGameEndedState({ roomCode, message, hubHref, onRetry, onRestart }: ClassroomGameEndedStateProps) {
   const { t, language } = useLanguage();
@@ -54,11 +57,25 @@ export function ClassroomGameEndedState({ roomCode, message, hubHref, onRetry, o
               {t('education.student.gameEnded.restart')}
             </button>
           )}
-          <DeadEndPracticeLink state="room_gone" className="bg-neo-lime text-neo-black focus-visible:outline-neo-black" />
+          {/* An enrolled class usually plays on in the teacher's next game, so the class comes before solo practice. */}
           {!isLoading && classroomId && (
-            <Link data-testid="ended-primary" href={hubHref} className={SECONDARY}>
+            <Link
+              data-testid="ended-primary"
+              href={hubHref}
+              onClick={() => safeCapture('edu_dead_end_recovered', { state: 'room_gone', target: 'class_hub' })}
+              className={PRIMARY}
+            >
               {t('education.student.gameEnded.toClass')}
             </Link>
+          )}
+          {isLoading || classroomId ? (
+            <DeadEndPracticeLink
+              state="room_gone"
+              variant="quiet"
+              className="w-full justify-center self-stretch border-[3px] border-neo-black bg-edu-paper text-neo-black shadow-edu-lip-sm edu-sky:bg-edu-paper edu-sky:text-neo-black focus-visible:outline-neo-black"
+            />
+          ) : (
+            <DeadEndPracticeLink state="room_gone" className="bg-neo-lime text-neo-black focus-visible:outline-neo-black" />
           )}
           {!isLoading && !classroomId && (
             <Link data-testid="ended-primary" href={`/${language}/join`} className={SECONDARY}>
