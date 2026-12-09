@@ -22,4 +22,6 @@ export const PRO_OFFER_PLACEMENTS: ReadonlySet<string> = new Set([
   'day2_value_email',
   // Class page header: the screen an engaged teacher actually sits on, not the live projector.
   'classroom_page',
+  // Classes tab at the free class cap. The meter link lands here; checkout must ask for a trial.
+  'class_cap_meter',
 ]);

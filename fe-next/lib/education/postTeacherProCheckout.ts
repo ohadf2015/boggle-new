@@ -8,6 +8,7 @@
 
 import { trackEduProCheckoutFailed, type EduProCheckoutFailReason } from '@/lib/education/proFunnelTelemetry';
 import { entrySourceTag } from '@/lib/education/pro/upgradeEntry';
+import { isAtCapCheckoutPlacement, sharedCheckoutTrialFlag } from '@/lib/education/checkoutTrial';
 import { isNative } from '@/utils/platform';
 import { attributionBody } from '@/utils/eventContext';
 
@@ -41,7 +42,7 @@ export async function postTeacherProCheckout(
   fetchFn: typeof fetch = fetch,
   options: { trial?: boolean; locale?: string; placement?: string; source?: string } = {},
 ): Promise<TeacherProCheckoutResult> {
-  const trial = options.trial === true;
+  const trial = sharedCheckoutTrialFlag({ trial: options.trial === true, placement: options.placement });
   const placement = options.placement ?? 'other';
   const source = entrySourceTag(options.source);
   if (isCheckoutBlockedInApp()) {
@@ -49,7 +50,8 @@ export async function postTeacherProCheckout(
     return { ok: false, status: 0, nativeApp: true };
   }
   const attr = attributionBody();
-  const hasOptions = options.trial !== undefined || options.locale !== undefined || source !== null;
+  const capPlacement = isAtCapCheckoutPlacement(options.placement) ? options.placement : null;
+  const hasOptions = options.trial !== undefined || options.locale !== undefined || source !== null || capPlacement !== null;
   let response: Response;
   try {
     response = await fetchFn(
@@ -62,6 +64,7 @@ export async function postTeacherProCheckout(
               trial,
               ...(options.locale ? { locale: options.locale } : {}),
               ...(source ? { source } : {}),
+              ...(capPlacement ? { placement: capPlacement } : {}),
               ...attr,
             }),
           }

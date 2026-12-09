@@ -57,7 +57,7 @@ describe('ClassCapMeter', () => {
       limit: LIMIT,
     }));
     const cta = screen.getByTestId('class-cap-cta');
-    expect(cta).toHaveAttribute('href', '/en/teacher/upgrade');
+    expect(cta).toHaveAttribute('href', '/en/teacher/upgrade?source=class_cap_meter');
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(LIMIT));
     fireEvent.click(cta);
     expect(mockBeaconClicked).toHaveBeenCalledWith(expect.objectContaining({

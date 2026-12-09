@@ -502,6 +502,43 @@ describe('POST /api/subscription/checkout', () => {
     expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: false, trialDays: undefined }))
   })
 
+  it('at-cap checkout keeps the trial when the modal sends trial:false', async () => {
+    getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@example.com' })
+    createCheckout.mockResolvedValue({ url: 'https://polar.sh/checkout/trial', id: '5c0d3e2f-8b4e-4d6f-0a1b-2c3d4e5f6a7b' })
+    const res = await POST(new Request('http://localhost/api/subscription/checkout', {
+      method: 'POST',
+      body: JSON.stringify({ trial: false, placement: 'class_limit_modal', locale: 'en' }),
+      headers: { 'Content-Type': 'application/json' },
+    }))
+    expect(res.status).toBe(200)
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
+  })
+
+  it('at-cap checkout still offers a trial after the free access window ended', async () => {
+    getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@example.com' })
+    createCheckout.mockResolvedValue({ url: 'https://polar.sh/checkout/trial', id: '5c0d3e2f-8b4e-4d6f-0a1b-2c3d4e5f6a7b' })
+    accessTrialExpiryAny.mockResolvedValue(new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString())
+    await POST(new Request('http://localhost/api/subscription/checkout', {
+      method: 'POST',
+      body: JSON.stringify({ trial: false, placement: 'class_cap_meter' }),
+      headers: { 'Content-Type': 'application/json' },
+    }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
+  })
+
+  it('at-cap checkout still refuses a second Polar trial', async () => {
+    getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@example.com' })
+    createCheckout.mockResolvedValue({ url: 'https://polar.sh/checkout/paid', id: '6d1e4f3a-9c5f-4e7a-1b2c-3d4e5f6a7b8c' })
+    maybeSingle.mockResolvedValue({ data: null, error: null })
+    limitEvents.mockResolvedValue({ data: [{ id: 'used' }], error: null })
+    await POST(new Request('http://localhost/api/subscription/checkout', {
+      method: 'POST',
+      body: JSON.stringify({ trial: false, placement: 'class_limit_modal' }),
+      headers: { 'Content-Type': 'application/json' },
+    }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: false }))
+  })
+
   it('free access trial already ended: a straight $9/mo checkout, no Polar trial', async () => {
     getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@example.com' })
     createCheckout.mockResolvedValue({ url: 'https://polar.sh/checkout/paid', id: '6d1e4f3a-9c5f-4e7a-1b2c-3d4e5f6a7b8c' })

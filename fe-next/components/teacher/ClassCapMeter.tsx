@@ -72,7 +72,7 @@ export function ClassCapMeter({ count, className }: { count: number; className?:
       </div>
       {full ? (
         <Link
-          href={`/${language}${TEACHER_PRO_CHECKOUT_PATH}`}
+          href={`/${language}${TEACHER_PRO_CHECKOUT_PATH}?source=class_cap_meter`}
           data-testid="class-cap-cta"
           title={t('eduPlans.cap.cta')}
           onClick={() => {

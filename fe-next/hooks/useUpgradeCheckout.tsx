@@ -17,6 +17,7 @@ import {
   trackEduProCheckoutFailed,
 } from '@/lib/education/proFunnelTelemetry';
 import { resumeDecision } from '@/lib/education/pro/resumeDecision';
+import { sharedCheckoutTrialFlag, isAtCapCheckoutPlacement } from '@/lib/education/checkoutTrial';
 import { attributionBody } from '@/utils/eventContext';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -47,14 +48,15 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
   const [explainerFor, setExplainerFor] = useState<null | 'trial' | 'paid'>(null);
 
   const runCheckout = useCallback(async (trial: boolean) => {
-    setPending(trial ? 'trial' : 'paid');
+    const askTrial = sharedCheckoutTrialFlag({ trial, placement: entrySource });
+    setPending(askTrial ? 'trial' : 'paid');
     try {
       trackTeacherProUpgradeClick({
         page: typeof window !== 'undefined' ? window.location.pathname : `/${language}/teacher/upgrade`,
         locale: language,
         placement: 'teacher_upgrade',
       });
-      trackTeacherProCheckoutStarted({ trial, signed_in: Boolean(user), source: entrySource });
+      trackTeacherProCheckoutStarted({ trial: askTrial, signed_in: Boolean(user), source: entrySource });
     } catch {
       /* analytics must never block the till */
     }
@@ -62,13 +64,19 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
       const response = await fetch('/api/subscription/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ trial, locale: language, ...(entrySource ? { source: entrySource } : {}), ...attributionBody() }),
+        body: JSON.stringify({
+          trial: askTrial,
+          locale: language,
+          ...(entrySource ? { source: entrySource } : {}),
+          ...(isAtCapCheckoutPlacement(entrySource) ? { placement: entrySource } : {}),
+          ...attributionBody(),
+        }),
       });
       if (!response.ok) {
         if (response.status === 401) {
           // Designed anon gate: open sign-in and resume. Not a failed checkout.
           toast.error(t('teacher.subscription.signInRequired'));
-          markResumeCheckoutIntent({ trial });
+          markResumeCheckoutIntent({ trial: askTrial });
           setShowAuthModal(true);
           return;
         }
@@ -96,14 +104,14 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
       clearResumeCheckoutIntent();
       const { url } = await response.json();
       try {
-        trackTeacherProCheckoutRedirect({ trial });
+        trackTeacherProCheckoutRedirect({ trial: askTrial });
       } catch {
         /* analytics must never block the till */
       }
       window.location.href = url;
     } catch {
       try {
-        trackEduProCheckoutFailed({ reason: 'network', placement: 'teacher_upgrade', trial });
+        trackEduProCheckoutFailed({ reason: 'network', placement: 'teacher_upgrade', trial: askTrial });
       } catch {
         /* analytics must never block the till */
       }
@@ -115,19 +123,20 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
 
   // CTA opens the explainer, not the till. The confirm button runs the checkout.
   const handleUpgrade = useCallback((trial: boolean, opts?: { auto?: boolean }) => {
+    const askTrial = sharedCheckoutTrialFlag({ trial, placement: entrySource });
     if (isCheckoutBlockedInApp()) {
       if (!opts?.auto) toast(t('teacher.subscription.notInApp'));
       return;
     }
-    if (trial && !opts?.auto) {
+    if (askTrial && !opts?.auto) {
       try {
         trackTrialCtaTap({ source: 'upgrade_page' });
       } catch {
         /* analytics must never block the till */
       }
     }
-    setExplainerFor(trial ? 'trial' : 'paid');
-  }, [t]);
+    setExplainerFor(askTrial ? 'trial' : 'paid');
+  }, [t, entrySource]);
 
   const confirmExplainer = useCallback(() => {
     const mode = explainerFor;
