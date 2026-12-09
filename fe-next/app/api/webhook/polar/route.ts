@@ -7,11 +7,12 @@
  *   URL: https://<app-domain>/api/webhook/polar
  *   Secret → POLAR_WEBHOOK_SECRET (Standard Webhooks; `whsec_` secrets are decoded)
  * Events handled: subscription.* (Teacher Pro product only), order.paid,
+ *   order.refunded (full refund ends Pro and revokes the subscription),
  *   checkout.completed, checkout.updated (status succeeded/confirmed/complete).
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { PolarClient, getPolarClient } from '@/lib/polar'
+import { PolarApiError, PolarClient, getPolarClient } from '@/lib/polar'
 import { upsertSubscription, logSubscriptionEvent, grantProFromOrder, grantProFromCheckout, subscriptionRowIsPastDue, subscriptionRowStatus, subscriptionTrialAlreadyCounted, type Tier, type SubscriptionStatus } from '@/lib/subscriptions'
 import { maybeSendPaymentFailedEmail } from '@/lib/education/dunning'
 import { buildPolarCheckoutStatusEvent, buildPolarOrderPaidEvent, buildPolarSubscriptionEndedEvent, polarCancelRecord, polarRevenueProps, withRevenue } from '@/lib/education/polarRevenue'
@@ -137,7 +138,7 @@ function isCheckoutSuccess(eventType: string, payload: WebhookPayload): boolean 
 function eventRequiresProProductId(eventType: string, payload: WebhookPayload): boolean {
   if (eventType === 'subscription.revoked') return false
   if (eventType.startsWith('subscription.')) return true
-  if (eventType === 'order.paid') return true
+  if (eventType === 'order.paid' || eventType === 'order.refunded') return true
   return isCheckoutSuccess(eventType, payload)
 }
 
@@ -686,6 +687,13 @@ async function handleOrderPaid(payload: WebhookPayload, userId?: string) {
   await grantProFromOrder({ userId, providerOrderId: String(data.id ?? ''), allowGrant: isPaidOrder(payload) })
 }
 
+/** A replay, or a Polar dispute-prevention refund that already ended the sub, is not a failure. */
+function polarSubscriptionAlreadyEnded(err: unknown): boolean {
+  if (!(err instanceof PolarApiError)) return false
+  if (err.status !== 404 && err.status !== 409 && err.status !== 422) return false
+  return /already|revoked|canceled|cancelled|not active|inactive/i.test(err.body)
+}
+
 /**
  * A Polar refund returns money but leaves the subscription running, so a full
  * refund ends Pro here and revokes the subscription in Polar; a partial one is
@@ -698,6 +706,7 @@ async function handleOrderRefunded(payload: WebhookPayload, userId?: string) {
   const full = String(data.status ?? '') === 'refunded'
   const subscriptionId = data.subscription_id != null && String(data.subscription_id) ? String(data.subscription_id) : null
   const email = data.customer?.email ?? null
+  let revoked = false
   if (full && subscriptionId) {
     if (userId) {
       await upsertSubscription({
@@ -712,14 +721,23 @@ async function handleOrderRefunded(payload: WebhookPayload, userId?: string) {
     }
     try {
       await getPolarClient().revokeSubscription(subscriptionId)
+      revoked = true
     } catch (err) {
-      console.error('[Polar] revoke after refund failed:', err)
-      await notifySafely(refundRevokeFailedNotice({ email, subscriptionId }))
+      if (polarSubscriptionAlreadyEnded(err)) {
+        revoked = true
+      } else {
+        console.error('[Polar] revoke after refund failed:', err)
+        await notifySafely(refundRevokeFailedNotice({ email, subscriptionId }))
+      }
     }
+  } else if (full) {
+    console.error('[Polar] full refund has no subscription id — cannot stop renewal')
+    await notifySafely(refundRevokeFailedNotice({ email, subscriptionId: String(data.id ?? 'unknown') }))
   }
   const amount = data.refunded_amount
   await notifySafely(refundNotice({
     full,
+    revoked,
     email,
     orderId: String(data.id ?? subscriptionId ?? 'unknown'),
     amountCents: typeof amount === 'number' ? amount : null,

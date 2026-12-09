@@ -76,12 +76,17 @@ export function unmappedProNotice(p: { eventType: string; email?: string | null;
   };
 }
 
-export function refundNotice(p: { full: boolean; email?: string | null; orderId: string; amountCents?: number | null }): AdminNotice {
+export function refundNotice(p: { full: boolean; revoked?: boolean; email?: string | null; orderId: string; amountCents?: number | null }): AdminNotice {
   const amount = typeof p.amountCents === 'number' ? `$${(p.amountCents / 100).toFixed(2)} refunded` : null;
+  const title = !p.full
+    ? 'Pro order partially refunded: Pro kept'
+    : p.revoked
+      ? 'Pro order fully refunded: Pro ended and subscription revoked'
+      : 'Pro order fully refunded: renewal was not stopped';
   return {
     kind: 'pro_refund',
     severity: 'high',
-    title: p.full ? 'Pro order fully refunded: Pro ended and subscription revoked' : 'Pro order partially refunded: Pro kept',
+    title,
     body: join([p.email, amount]),
     link: '/admin/teacher-pro',
     dedupeKey: `pro:refund:${p.orderId}`,

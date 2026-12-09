@@ -5,8 +5,20 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
-const revokeSubscription = vi.fn(async (_id: string) => {})
+const { revokeSubscription, PolarApiError } = vi.hoisted(() => {
+  class PolarApiError extends Error {
+    status: number
+    body: string
+    constructor(status: number, body: string) {
+      super(`Polar API error: ${status} ${body}`)
+      this.status = status
+      this.body = body
+    }
+  }
+  return { revokeSubscription: vi.fn(async (_id: string) => {}), PolarApiError }
+})
 vi.mock('@/lib/polar', () => ({
+  PolarApiError,
   PolarClient: { validateWebhookSignature: () => true },
   getPolarClient: () => ({ revokeSubscription: (id: string) => revokeSubscription(id) }),
 }))
@@ -64,7 +76,9 @@ describe('polar webhook — order.refunded', () => {
     }))
     expect(revokeSubscription).toHaveBeenCalledWith('sub_1')
     expect(notifyAdmins).toHaveBeenCalledWith(expect.objectContaining({
-      kind: 'pro_refund', severity: 'high', dedupeKey: 'pro:refund:ord_1', body: expect.stringContaining('t@school.org'),
+      kind: 'pro_refund', severity: 'high', dedupeKey: 'pro:refund:ord_1',
+      title: expect.stringMatching(/revoked/),
+      body: expect.stringContaining('t@school.org'),
     }))
   })
 
@@ -81,6 +95,32 @@ describe('polar webhook — order.refunded', () => {
     expect(res.status).toBe(200)
     expect(upsertSubscription).toHaveBeenCalled()
     expect(notifyAdmins).toHaveBeenCalledWith(expect.objectContaining({ kind: 'pro_refund_revoke_failed', severity: 'high', dedupeKey: 'pro:refund-revoke:sub_1' }))
+    expect(notifyAdmins).toHaveBeenCalledWith(expect.objectContaining({ kind: 'pro_refund', title: expect.stringMatching(/not stopped/) }))
+  })
+
+  it('given Polar already ended the subscription, then the replay is not paged as a failed revoke', async () => {
+    revokeSubscription.mockRejectedValueOnce(new PolarApiError(422, 'Subscription already canceled'))
+    const res = await POST(refunded({ status: 'refunded', refunded_amount: 900 }))
+    expect(res.status).toBe(200)
+    expect(notifyAdmins).not.toHaveBeenCalledWith(expect.objectContaining({ kind: 'pro_refund_revoke_failed' }))
+    expect(notifyAdmins).toHaveBeenCalledWith(expect.objectContaining({ kind: 'pro_refund', title: expect.stringMatching(/revoked/) }))
+  })
+
+  it('given a full refund with no subscription id, then Pro is not claimed ended and admins are asked to stop renewal', async () => {
+    await POST(refunded({ status: 'refunded', subscription_id: null, refunded_amount: 900 }))
+    expect(upsertSubscription).not.toHaveBeenCalled()
+    expect(revokeSubscription).not.toHaveBeenCalled()
+    expect(notifyAdmins).toHaveBeenCalledWith(expect.objectContaining({ kind: 'pro_refund_revoke_failed' }))
+    expect(notifyAdmins).toHaveBeenCalledWith(expect.objectContaining({ kind: 'pro_refund', title: expect.stringMatching(/not stopped/) }))
+  })
+
+  it('given POLAR_PRO_PRODUCT_ID is unset, then the refund is not acked — a 200 would leave Pro running', async () => {
+    delete process.env.POLAR_PRO_PRODUCT_ID
+    const res = await POST(refunded({ status: 'refunded', refunded_amount: 900 }))
+    expect(res.status).toBe(503)
+    expect(await res.json()).toMatchObject({ missing: ['POLAR_PRO_PRODUCT_ID'] })
+    expect(upsertSubscription).not.toHaveBeenCalled()
+    expect(revokeSubscription).not.toHaveBeenCalled()
   })
 
   it('given a full refund with no LexiClash user, then nothing is downgraded but Polar still stops billing and admins are told', async () => {
