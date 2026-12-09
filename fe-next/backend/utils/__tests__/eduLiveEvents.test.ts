@@ -36,7 +36,7 @@ vi.mock('@/lib/education/endedCodeTries', () => ({
   recordEndedCodeTry: vi.fn(async (classroomId: string, key: string) => { tally.calls.push([classroomId, key]); }),
 }));
 
-import { captureLiveGameEnded, captureJoinRefusal } from '../eduLiveEvents';
+import { captureLiveGameEnded, captureJoinRefusal, captureLiveRoundStarted } from '../eduLiveEvents';
 
 const game = { gameCode: 'G1', classroomId: 'c1', teacherId: 't1', players: [], lessonIds: [], settings: {}, startedAt: '2026-10-01T10:00:00Z' } as unknown as ClassroomGame;
 
@@ -105,5 +105,24 @@ describe('captureJoinRefusal', () => {
     await captureJoinRefusal({ gameCode: 'G1', classroomId: 'c1', reason: 'ROOM_GONE', door: 'join', actorId: 's1' });
     await captureJoinRefusal({ gameCode: 'G1', classroomId: null, reason: 'SESSION_ENDED', door: 'join', actorId: 's1' });
     expect(tally.calls).toEqual([]);
+  });
+});
+
+describe('captureLiveRoundStarted', () => {
+  beforeEach(() => { captured.length = 0; db.flagged = []; });
+
+  it('sends the classroom start and live round start for the teacher', async () => {
+    await captureLiveRoundStarted(game);
+    const names = captured.filter((c) => !c.event.startsWith('growth:')).map((c) => c.event);
+    expect(names).toEqual(['edu_classroom_game_started', 'edu_live_round_started']);
+    expect(captured.every((c) => c.distinctId === 't1')).toBe(true);
+    expect(captured[0].properties.is_test_account).toBe(false);
+  });
+
+  it('marks a test teacher', async () => {
+    db.flagged = ['t1'];
+    await captureLiveRoundStarted(game);
+    expect(captured.length).toBeGreaterThan(0);
+    expect(captured.every((c) => c.properties.is_test_account === true)).toBe(true);
   });
 });
