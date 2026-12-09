@@ -21,13 +21,15 @@ import { processQuickSubmit, quickPlayCoinsFor } from '../quickPlaySubmit';
 import { savePlayerWord } from '../supabase/words';
 import { awardCoinsServer } from '../../services/economy/awardCoins';
 
-function makeDb() {
+function makeDb(rowId = 'row-1') {
   const historyRows = [{ score_pct: 40 }, { score_pct: 50 }];
   const chain: Record<string, ReturnType<typeof vi.fn>> = {};
   for (const m of ['select', 'eq', 'order', 'update', 'is']) {
     chain[m] = vi.fn(() => chain);
   }
-  chain.insert = vi.fn().mockResolvedValue({ error: null });
+  chain.insert = vi.fn(() => ({
+    select: () => ({ single: () => Promise.resolve({ data: { id: rowId }, error: null }) }),
+  }));
   chain.limit = vi.fn().mockResolvedValue({ data: historyRows, error: null });
   chain.single = vi.fn().mockResolvedValue({ data: { sum: 468 }, error: null });
   chain.maybeSingle = vi.fn().mockResolvedValue({ data: null, error: null });
@@ -77,15 +79,15 @@ describe('processQuickSubmit', () => {
   });
 
   it('a plain round reports no luck and pays the base coins', async () => {
-    const { db } = makeDb();
-    const out = await processQuickSubmit(db, { ...baseInput, seed: 's0', score: 750 });
+    const { db } = makeDb('row-1');
+    const out = await processQuickSubmit(db, { ...baseInput, score: 750 });
     expect(out.luck).toBeNull();
     expect(out.coins).toBe(quickPlayCoinsFor(75));
   });
 
   it('a lucky round pays double in the same single award', async () => {
-    const { db } = makeDb();
-    const out = await processQuickSubmit(db, { ...baseInput, seed: 's13', score: 750 });
+    const { db } = makeDb('row-34');
+    const out = await processQuickSubmit(db, { ...baseInput, score: 750 });
     const base = quickPlayCoinsFor(75);
     expect(out.luck).toEqual({ tier: 'lucky', multiplier: 2, bonusCoins: base });
     expect(out.coins).toBe(base * 2);
@@ -93,18 +95,24 @@ describe('processQuickSubmit', () => {
     expect(vi.mocked(awardCoinsServer).mock.calls[0][1]).toBe(base * 2);
   });
 
-  it('a round that scored nothing never rolls, even on a lucky seed', async () => {
-    const { db } = makeDb();
-    const out = await processQuickSubmit(db, { ...baseInput, seed: 's13', score: 0 });
+  it('a round that scored nothing never rolls, even on a lucky result row', async () => {
+    const { db } = makeDb('row-34');
+    const out = await processQuickSubmit(db, { ...baseInput, score: 0 });
     expect(out.luck).toBeNull();
     expect(out.coins).toBe(quickPlayCoinsFor(0));
   });
 
   it('a jackpot round pays triple', async () => {
-    const { db } = makeDb();
-    const out = await processQuickSubmit(db, { ...baseInput, seed: 's6', score: 750 });
+    const { db } = makeDb('row-0');
+    const out = await processQuickSubmit(db, { ...baseInput, score: 750 });
     expect(out.luck?.tier).toBe('jackpot');
     expect(out.coins).toBe(quickPlayCoinsFor(75) * 3);
+  });
+
+  it('the seed a client sends cannot pick the roll', async () => {
+    const { db } = makeDb('row-1');
+    const out = await processQuickSubmit(db, { ...baseInput, seed: 's6', score: 750 });
+    expect(out.luck).toBeNull();
   });
 
   it('grants XP via increment_player_xp RPC', async () => {

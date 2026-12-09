@@ -72,14 +72,14 @@ export async function processQuickSubmit(
   const target = round.parScore > 0 ? round.parScore : round.perfectScore;
   const scorePct = Math.min(100, Math.round((score / target) * 100));
 
-  const { error: insertError } = await db.from('quick_play_results').insert({
+  const { data: resultRow, error: insertError } = await db.from('quick_play_results').insert({
     user_id: userId,
     mode,
     seed,
     score,
     perfect_score: round.perfectScore,
     score_pct: scorePct,
-  });
+  }).select('id').single();
   if (insertError) throw new Error(`quick_play_results insert failed: ${insertError.message}`);
 
   // Save words to player's collection (best-effort, non-blocking)
@@ -102,7 +102,8 @@ export async function processQuickSubmit(
   }
 
   const baseCoins = quickPlayCoinsFor(scorePct);
-  const luck = scorePct > 0 ? rollRoundLuck(`${userId}|${seed}`, baseCoins) : null;
+  // Keyed on the server-made row id: the seed comes from the client, so a player could pick lucky ones.
+  const luck = scorePct > 0 && resultRow?.id ? rollRoundLuck(`${userId}|${resultRow.id}`, baseCoins) : null;
   const coins = baseCoins + (luck?.bonusCoins ?? 0);
   await awardCoinsServer(userId, coins, 'quick_play_round', { mode, seed, scorePct, luck: luck?.tier ?? 'none' });
 
