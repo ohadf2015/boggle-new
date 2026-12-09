@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { timingSafeEqual } from 'crypto';
+import { isAuthorizedCronRequest } from '@/lib/cronAuth';
 import logger from '@/utils/logger';
 import { verifyAdminAuth } from '@/lib/auth/adminAuth';
 import { captureApiError } from '@/utils/sentry';
@@ -33,12 +33,7 @@ export const maxDuration = 60;
  */
 export async function GET(request: NextRequest) {
   try {
-    // Verify cron secret
-    const authHeader = request.headers.get('authorization');
-    const cronSecret = process.env.CRON_SECRET;
-
-    const expected = `Bearer ${cronSecret}`;
-    if (!cronSecret || !authHeader || authHeader.length !== expected.length || !timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected))) {
+    if (!isAuthorizedCronRequest(request)) {
       logger.error('[Cron] Unauthorized: Invalid cron secret');
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }

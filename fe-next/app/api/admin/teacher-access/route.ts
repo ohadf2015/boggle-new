@@ -1,12 +1,10 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/utils/supabase/server';
+import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 
 export async function GET(req: Request) {
-  const sb = await createClient();
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return NextResponse.json({ ok: false }, { status: 401 });
-  const { data: profile } = await sb.from('profiles').select('id, is_admin').eq('id', user.id).single();
-  if (!profile?.is_admin) return NextResponse.json({ ok: false }, { status: 403 });
+  const auth = await getAdminCookieSession();
+  if (!auth.ok) return NextResponse.json({ ok: false }, { status: auth.status });
+  const sb = auth.supabase;
 
   const url = new URL(req.url);
   const status = url.searchParams.get('status');

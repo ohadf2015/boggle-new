@@ -5,6 +5,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import type { SupabaseClient, User } from '@supabase/supabase-js';
 
 export interface AdminUser {
   id: string;
@@ -115,60 +116,43 @@ async function verifyBearerToken(token: string): Promise<AdminAuthResult> {
   }
 }
 
+export type AdminCookieSession =
+  | { ok: true; user: User; username?: string; supabase: SupabaseClient }
+  | { ok: false; status: 401 | 403 };
+
 /**
- * Verify cookie-based session authentication
+ * Cookie-session admin check that leaves the response to the caller, for routes
+ * whose unauthorized bodies differ. Throws propagate. The returned client is the
+ * caller's request-scoped (RLS) client.
  */
+export async function getAdminCookieSession(): Promise<AdminCookieSession> {
+  const { createClient } = await import('@/utils/supabase/server');
+  const supabase = await createClient();
+
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) return { ok: false, status: 401 };
+
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('is_admin, username')
+    .eq('id', user.id)
+    .single();
+  if (profileError || !profile?.is_admin) return { ok: false, status: 403 };
+
+  return { ok: true, user, username: profile.username, supabase };
+}
+
 async function verifyCookieSession(): Promise<AdminAuthResult> {
   try {
-    // Dynamic import to avoid issues in edge runtime
-    const { createClient } = await import('@/utils/supabase/server');
-    const supabase = await createClient();
-
-    // Get user from cookie session
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-
-    if (authError || !user) {
+    const session = await getAdminCookieSession();
+    if (session.ok) {
       return {
-        success: false,
-        error: 'Unauthorized',
-        response: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }),
+        success: true,
+        user: { id: session.user.id, email: session.user.email!, username: session.username },
       };
     }
-
-    // Check admin status in profile
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles')
-      .select('is_admin, username')
-      .eq('id', user.id)
-      .single();
-
-    if (profileError || !profile?.is_admin) {
-      return {
-        success: false,
-        error: 'Admin access required',
-        response: NextResponse.json(
-          { error: 'Admin access required' },
-          { status: 403 }
-        ),
-      };
-    }
-
-    return {
-      success: true,
-      user: {
-        id: user.id,
-        email: user.email!,
-        username: profile.username,
-      },
-    };
   } catch {
-    return {
-      success: false,
-      error: 'Authentication failed',
-      response: NextResponse.json(
-        { error: 'Authentication failed' },
-        { status: 500 }
-      ),
-    };
+    // verifyAdminAuth answers every cookie failure with the same 401
   }
+  return { success: false };
 }

@@ -3,18 +3,15 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Shield, RefreshCw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { cn } from '@/lib/utils';
 import logger from '@/utils/logger';
 import { neoErrorToast } from '@/components/NeoToast';
-import { AdminSidebar } from '@/components/admin/sidebar/AdminSidebar';
-import { AdminBottomNav } from '@/components/admin/sidebar/AdminBottomNav';
 import { ModerationQueue } from '@/components/admin/moderation/ModerationQueue';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
+import { AdminChrome } from '@/components/admin/AdminChrome';
 
 interface QueueItem {
   id: string;
@@ -28,7 +25,6 @@ interface QueueItem {
 export default function ModerationPageClient() {
   const router = useRouter();
   const { t, language } = useLanguage();
-  const isRTL = language === 'he';
   const { user, profile, isAdmin, loading: authLoading } = useAuth();
   const { authToken, isLoading: tokenLoading } = useAdminAuth();
 
@@ -121,22 +117,15 @@ export default function ModerationPageClient() {
   }
 
   return (
-    <div className={cn('flex-1 flex flex-col bg-neo-navy w-full overflow-x-hidden min-h-screen', isRTL && 'rtl')}>
-      <Header />
-      <div className="flex flex-1">
-        <AdminSidebar moderationCount={queueTotal} />
-        <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8 pb-20 sm:pb-6">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-neo-display text-neo-white">{t('admin.moderation.title')}</h1>
-            <Button variant="ghost" size="sm" onClick={fetchQueue} className="text-slate-400">
-              <RefreshCw className="w-4 h-4" />
-            </Button>
-          </div>
-
-          <ModerationQueue items={queueItems} total={queueTotal} onAction={handleAction} />
-        </main>
+    <AdminChrome className="bg-neo-navy" subNav={false} moderationCount={queueTotal}>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-2xl font-neo-display text-neo-white">{t('admin.moderation.title')}</h1>
+        <Button variant="ghost" size="sm" onClick={fetchQueue} className="text-slate-400">
+          <RefreshCw className="w-4 h-4" />
+        </Button>
       </div>
-      <AdminBottomNav moderationCount={queueTotal} />
-    </div>
+
+      <ModerationQueue items={queueItems} total={queueTotal} onAction={handleAction} />
+    </AdminChrome>
   );
 }

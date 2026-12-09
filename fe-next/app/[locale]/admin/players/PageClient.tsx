@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Shield } from 'lucide-react';
-import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { DirectionalIcon } from '@/components/ui/DirectionalIcon';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -13,9 +12,7 @@ import { cn } from '@/lib/utils';
 import { PlayerManager } from '@/components/admin/PlayerManager';
 import { useTheme } from '@/utils/ThemeContext';
 import { PageLoader } from '@/components/ui/PageLoader';
-import { AdminSidebar } from '@/components/admin/sidebar/AdminSidebar';
-import { AdminBottomNav } from '@/components/admin/sidebar/AdminBottomNav';
-import { AdminSubNav } from '@/components/admin/sidebar/AdminSubNav';
+import { AdminChrome } from '@/components/admin/AdminChrome';
 
 export default function PlayersPageClient() {
   const router = useRouter();
@@ -71,36 +68,20 @@ export default function PlayersPageClient() {
     );
   }
 
-  const isRTL = language === 'he';
-
   return (
-    <div className={cn(
-      'flex-1 flex flex-col w-full overflow-x-hidden min-h-screen',
-      isDarkMode ? 'bg-neo-navy' : 'bg-linear-to-br from-blue-50 via-white to-purple-50',
-      isRTL && 'rtl'
-    )}>
-      <Header />
-      <AdminSubNav />
-      <div className="flex flex-1">
-        <AdminSidebar />
-
-        <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8 pb-20 sm:pb-6">
-          <div className="flex items-center gap-4 mb-6">
-            <div>
-              <h1 className={cn("text-2xl font-bold", isDarkMode ? "text-white" : "text-gray-900")}>
-                Player Management
-              </h1>
-              <p className="text-sm text-slate-500">
-                View and search registered players
-              </p>
-            </div>
-          </div>
-
-          <PlayerManager authToken={authToken} />
-        </main>
+    <AdminChrome className={isDarkMode ? 'bg-neo-navy' : 'bg-linear-to-br from-blue-50 via-white to-purple-50'}>
+      <div className="flex items-center gap-4 mb-6">
+        <div>
+          <h1 className={cn("text-2xl font-bold", isDarkMode ? "text-white" : "text-gray-900")}>
+            Player Management
+          </h1>
+          <p className="text-sm text-slate-500">
+            View and search registered players
+          </p>
+        </div>
       </div>
 
-      <AdminBottomNav />
-    </div>
+      <PlayerManager authToken={authToken} />
+    </AdminChrome>
   );
 }

@@ -1,15 +1,12 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/utils/supabase/server';
+import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 
-// Admin list of school/district leads. Inline cookie auth + is_admin (mirrors the
-// teacher-access admin route); school_leads SELECT is admin-only under RLS so the
-// admin session can read while the public anon form path cannot.
+// school_leads SELECT is admin-only under RLS, so reads go through the admin's
+// cookie-session client while the public anon form path cannot read.
 export async function GET(req: Request) {
-  const sb = await createClient();
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return NextResponse.json({ ok: false }, { status: 401 });
-  const { data: profile } = await sb.from('profiles').select('id, is_admin').eq('id', user.id).single();
-  if (!profile?.is_admin) return NextResponse.json({ ok: false }, { status: 403 });
+  const auth = await getAdminCookieSession();
+  if (!auth.ok) return NextResponse.json({ ok: false }, { status: auth.status });
+  const sb = auth.supabase;
 
   const url = new URL(req.url);
   const role = url.searchParams.get('role');
