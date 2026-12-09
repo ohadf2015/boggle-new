@@ -4,7 +4,7 @@
  * dynamic import(); landing waits for pointer/key.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 
 const feRoot = join(__dirname, '..', '..');
@@ -12,7 +12,8 @@ const essential = join(feRoot, 'app', 'essential-providers.tsx');
 const deferred = join(feRoot, 'app', 'deferredAuthProvider.tsx');
 const authContext = join(feRoot, 'contexts', 'AuthContext.tsx');
 const coin = join(feRoot, 'contexts', 'CoinContext.tsx');
-const growth = join(feRoot, 'utils', 'growthTracking.ts');
+const growthDir = join(feRoot, 'utils', 'growthTracking');
+const growth = join(growthDir, 'core.ts');
 const authFetch = join(feRoot, 'utils', 'authFetch.ts');
 
 const exts = ['.ts', '.tsx', '.js', '.jsx'];
@@ -106,7 +107,9 @@ describe('landing gotrue defer', () => {
 
   it('defers the other landing edges that used to pull the same client', () => {
     expect(readFileSync(coin, 'utf8')).not.toMatch(/from\s+['"]@\/lib\/supabase['"]/);
-    expect(readFileSync(growth, 'utf8')).not.toMatch(/from\s+['"]@\/lib\/supabase['"]/);
+    for (const f of readdirSync(growthDir)) {
+      expect(readFileSync(join(growthDir, f), 'utf8')).not.toMatch(/from\s+['"]@\/lib\/supabase['"]/);
+    }
     expect(readFileSync(authFetch, 'utf8')).not.toMatch(/from\s+['"]@\/lib\/supabase['"]/);
     expect(readFileSync(growth, 'utf8')).toMatch(/shouldDeferLandingGotrue/);
   });

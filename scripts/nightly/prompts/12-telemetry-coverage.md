@@ -26,7 +26,7 @@ the backlog (§1b) and the per-mode completion holes (§2). Drain it incremental
   funnels). To fix a label mismatch, correct the EMITTER to send the agreed name, don't rename the
   event in PostHog.
 - **NO new realtime tables**, **NO new `auth.getUser()` calls** in API routes.
-- New events must be members of the `GrowthEvent` union in `fe-next/utils/growthTracking.ts`
+- New events must be members of the `GrowthEvent` unions in `fe-next/utils/growthTracking/events*.ts`
   (most P1 backlog events ALREADY are — you only add the call site). Any new user-facing string in
   5 locales (en/he/sv/ja/es), Hebrew RTL-safe.
 - TDD: a wired event gets a test asserting `trackGrowthEvent` (or the engagement helper) is called
@@ -36,7 +36,7 @@ the backlog (§1b) and the per-mode completion holes (§2). Drain it incremental
 ```bash
 . scripts/nightly/lib/posthog-coverage.sh
 TMP=$(mktemp -d)
-nightly_extract_growth_events fe-next/utils/growthTracking.ts > "$TMP/code.txt"
+nightly_extract_growth_events fe-next/utils/growthTracking/events*.ts > "$TMP/code.txt"
 bash scripts/nightly/lib/posthog-query.sh hogql \
   "SELECT event, countIf(timestamp > now() - INTERVAL 7 DAY) AS d7, countIf(timestamp <= now() - INTERVAL 7 DAY AND timestamp > now() - INTERVAL 14 DAY) AS prev7 FROM events WHERE timestamp > now() - INTERVAL 14 DAY AND (properties.\$host = 'www.lexiclash.live' OR properties.\$host IS NULL) GROUP BY event LIMIT 500" \
   | jq -r '.results[] | [.[0],(.[1]|tostring),(.[2]|tostring)] | @tsv' > "$TMP/live.tsv"
@@ -64,7 +64,7 @@ previously-healthy server-side event as newly-dead.
 ═══ STEP 2 — Triage (judgment — do NOT dump the raw list) ═══
 Bucket every flagged event:
 - **WIRED-BUT-SILENT** (a call site exists in code, 0 volume): for each, grep the call site
-  (`grep -rE "(trackGrowthEvent|capture)\(['\"]<event>['\"]" fe-next --include='*.ts' --include='*.tsx' | grep -vE '\.test\.|growthTracking\.ts'`).
+  (`grep -rE "(trackGrowthEvent|capture)\(['\"]<event>['\"]" fe-next --include='*.ts' --include='*.tsx' | grep -vE '\.test\.|growthTracking/'`).
   If a real fire site exists but volume is 0, it's a likely REGRESSION (deploy broke it) or an
   unreachable branch → this is the priority to FIX.
 - **NEVER-WIRED** (0 call sites): backlog item from §1b → wire ONE P1 event tonight if in scope.
