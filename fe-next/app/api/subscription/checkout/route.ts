@@ -12,8 +12,8 @@ import { isNativeAppUserAgent } from '@/lib/native/nativeHandoff';
 import { logSubscriptionEvent } from '@/lib/subscriptions';
 import { withTimeout } from '@/lib/server/routeTimeout';
 import { accessTrialExpiryAny } from '@/lib/education/accessTrialServer';
-import { polarTrialPlan } from '@/lib/education/pro/accessTrialCheckout';
 import { buildCheckoutTrafficTags } from '@/lib/education/checkoutTrafficTags';
+import { resolveSharedCheckoutTrial, isAtCapCheckoutPlacement } from '@/lib/education/checkoutTrial';
 import { entrySourceTag } from '@/lib/education/pro/upgradeEntry';
 import {
   resolveCheckoutAnalyticsIdentity,
@@ -127,20 +127,21 @@ async function liveProviderSubscription(userId: string): Promise<'live' | 'none'
  */
 async function parseCheckoutBody(
   request: NextRequest,
-): Promise<{ trial: boolean; locale: string; returnTo: string; source: string | null; attribution: Record<string, string> }> {
+): Promise<{ trial: boolean; locale: string; returnTo: string; source: string | null; placement: string | null; attribution: Record<string, string> }> {
   const raw = await request.text();
-  if (!raw.trim()) return { trial: false, locale: '', returnTo: '', source: null, attribution: {} };
+  if (!raw.trim()) return { trial: false, locale: '', returnTo: '', source: null, placement: null, attribution: {} };
   try {
-    const parsed = JSON.parse(raw) as { trial?: unknown; locale?: unknown; returnTo?: unknown; source?: unknown; attribution?: unknown };
+    const parsed = JSON.parse(raw) as { trial?: unknown; locale?: unknown; returnTo?: unknown; source?: unknown; placement?: unknown; attribution?: unknown };
     return {
       trial: parsed?.trial === true,
       locale: typeof parsed?.locale === 'string' ? parsed.locale : '',
       returnTo: typeof parsed?.returnTo === 'string' ? parsed.returnTo : '',
       source: entrySourceTag(parsed?.source),
+      placement: isAtCapCheckoutPlacement(parsed?.placement) ? parsed.placement : null,
       attribution: cleanAttribution(parsed?.attribution),
     };
   } catch {
-    return { trial: false, locale: '', returnTo: '', source: null, attribution: {} };
+    return { trial: false, locale: '', returnTo: '', source: null, placement: null, attribution: {} };
   }
 }
 
@@ -226,12 +227,19 @@ export async function POST(request: NextRequest) {
     if (live === 'error') return NextResponse.json({ error: 'plan_lookup_failed' }, { status: 503 });
 
     const body = await parseCheckoutBody(request);
-    // One trial: inside the free access window the Polar trial runs only to its end,
-    // so the first charge lands the day the free trial ends, not 14 days later. Once
-    // that window has ended there is no second trial: a straight $9/mo checkout.
-    // An unknown window (lookup failed) keeps the standard trial.
-    const trialPlan = body.trial ? polarTrialPlan(await accessTrialEnd(user.id), Date.now()) : null;
-    const trial = body.trial && trialPlan !== null && trialPlan.days > 0 && !(await polarTrialBlocked(user.id));
+    // Cap walls always ask for a trial. A modal that still posts trial:false
+    // must not open a paid checkout; polarTrialBlocked still refuses a second one.
+    // An ended access window stays a paid checkout everywhere else.
+    const asksTrial = body.trial || body.placement !== null;
+    const trialPlanInput = asksTrial ? await accessTrialEnd(user.id) : null;
+    const decided = resolveSharedCheckoutTrial({
+      placement: body.placement,
+      requestedTrial: body.trial,
+      accessTrialExpiresAt: trialPlanInput,
+      polarTrialBlocked: asksTrial ? await polarTrialBlocked(user.id) : false,
+      nowMs: Date.now(),
+    });
+    const trial = decided.allowTrial;
     const locale = resolveCheckoutLocale(body.locale, request.headers.get('cookie'));
     // Prefill + QA-tag lookup share the one profiles row read; it sits before
     // checkout creation so the hosted page opens with name/email filled in.
@@ -243,7 +251,7 @@ export async function POST(request: NextRequest) {
       email: user.email ?? undefined,
       name: profile.displayName ?? undefined,
       allowTrial: trial,
-      trialDays: trial ? trialPlan?.days : undefined,
+      trialDays: trial ? decided.trialDays : undefined,
       locale,
       analyticsDistinctId: identity.distinctId,
       ...(Object.keys(body.attribution).length ? { attribution: body.attribution } : {}),

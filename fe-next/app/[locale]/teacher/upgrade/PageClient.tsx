@@ -32,6 +32,7 @@ import { ParentReportPack } from '@/components/teacher/pro/ParentReportPack';
 import { ProPlanPanel, PlanCardsSkeleton } from '@/components/teacher/pro/ProPlanPanel';
 import { UpgradeYourClasses } from '@/components/teacher/pro/UpgradeYourClasses';
 import { entrySourceTag, isProOfferEntry } from '@/lib/education/pro/upgradeEntry';
+import { sharedCheckoutTrialFlag } from '@/lib/education/checkoutTrial';
 import { showProCardAsk, trialCardAskTiming } from '@/lib/education/pro/accessTrialCheckout';
 import { PreCheckoutExplainer } from '@/components/teacher/pro/PreCheckoutExplainer';
 import { useClassrooms } from '@/hooks/useClassroom';
@@ -107,7 +108,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
     // is precisely the measured 0%-conversion path.
     if (!cardAskOpen) return;
     autoOpened.current = true;
-    handleUpgrade(showTrial, { auto: true });
+    handleUpgrade(sharedCheckoutTrialFlag({ trial: showTrial, placement: entrySource }), { auto: true });
   }, [entrySource, viewer, blockedInApp, showTrial, handleUpgrade, cardAskOpen]);
   // Signed in and waiting on the entitlement: a skeleton, not a trial offer that flips away.
   const resolvingPlan = viewer === 'loading' && (Boolean(user) || hasSession);
