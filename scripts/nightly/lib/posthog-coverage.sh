@@ -10,21 +10,22 @@
 #                silently broke the call site — the most insidious regression).
 #
 # Pure/testable functions (no network — the lane supplies live data via posthog-query.sh):
-#   nightly_extract_growth_events <growthTracking.ts>   -> event names, one per line
+#   nightly_extract_growth_events <events*.ts>...   -> event names, one per line
 #   nightly_coverage_classify <code-events-file> <live-tsv>  -> markdown of DEAD+CRATERED
 #
 # live-tsv rows: "<eventName>\t<vol_last_7d>\t<vol_prior_7d>" (include both the bare name
 # and the 'growth:'-prefixed name; the emit helper dual-prefixes). See test for fixtures.
 set -uo pipefail
 
-# Extract the string-literal members of the `export type GrowthEvent = ... ;` union.
-# Scoped strictly between the union declaration and its terminating semicolon so we never
+# Extract the string-literal members of every `export type <X>GrowthEvent =` union
+# (utils/growthTracking/events*.ts splits the event list into several unions).
+# Scoped strictly between each union declaration and its terminating semicolon so we never
 # pick up literals from neighbouring code or the GrowthEventData interface.
-nightly_extract_growth_events() { # <file>
-  local file="$1"
-  [ -f "$file" ] || return 1
+nightly_extract_growth_events() { # <file>...
+  local f
+  for f in "$@"; do [ -f "$f" ] || return 1; done
   awk '
-    /export[ \t]+type[ \t]+GrowthEvent[ \t]*=/ { inunion=1; next }
+    /export[ \t]+type[ \t]+[A-Za-z]*GrowthEvent[ \t]*=[ \t]*$/ { inunion=1; next }
     inunion {
       line = $0
       sub(/^[ \t]*/, "", line)
@@ -34,10 +35,10 @@ nightly_extract_growth_events() { # <file>
       if (line ~ /^\|/ && match(line, /'\''[a-zA-Z0-9_:.-]+'\''/)) {
         lit = substr(line, RSTART+1, RLENGTH-2)
         print lit
-        if (line ~ /;[ \t]*(\/\/.*)?$/) exit
+        if (line ~ /;[ \t]*(\/\/.*)?$/) inunion=0
       }
     }
-  ' "$file" | awk '!seen[$0]++'
+  ' "$@" | awk '!seen[$0]++'
 }
 
 # ponytail: CRATER threshold tuned for nightly noise — only flag when the prior-7d baseline
