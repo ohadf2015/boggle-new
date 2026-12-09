@@ -33,8 +33,6 @@ vi.mock('../../modules/engagementManager', () => ({
   logMysteryReward: (...a: unknown[]) => logMysteryReward(...a),
   getEngagementStatus: vi.fn(),
 }));
-vi.mock('../../modules/dailyMissionsManager', () => ({ getDailyMissions: vi.fn() }));
-vi.mock('../../modules/wordOfTheDayManager', () => ({ getWordOfTheDay: vi.fn(), recordWotdAttempt: vi.fn(), getWotdStats: vi.fn() }));
 
 import * as handler from '../engagementHandler';
 import * as rewards from '../../modules/engagementRewards';

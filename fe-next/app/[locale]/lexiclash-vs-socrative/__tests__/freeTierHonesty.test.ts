@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('lexiclash-vs-socrative Free 5/1/50 honesty wiring', () => {
-  it('wires SocrativeFreeTierHonestyStrip and locks 5 Quizzes / 1 Room / 50 + URLs', () => {
+  it('wires the Socrative Free Tier honesty strip and locks 5 Quizzes / 1 Room / 50 + URLs', () => {
     const page = readFileSync(join(__dirname, '../page.tsx'), 'utf8') + readFileSync(join(__dirname, '../copy.ts'), 'utf8');
-    expect(page).toMatch(/SocrativeFreeTierHonestyStrip/);
+    expect(page).toMatch(/strip="socrativeFreeTier"/);
     expect(page).toMatch(/5 Quizzes/);
     expect(page).toMatch(/1 Room/);
     expect(page).toMatch(/50 student/);

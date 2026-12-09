@@ -13,8 +13,6 @@ import {
   getClassroomGame,
   getActiveClassroomGames,
   addPlayerToClassroomGame,
-  removePlayerFromClassroomGame,
-  updateClassroomGameStatus,
   type CreateClassroomGameData,
 } from '../modules/classroomGameManager.js';
 import { isClassroomSessionEnded } from '../modules/classroomGameSessionState.js';
@@ -36,18 +34,15 @@ import { registerClassroomReteachHandlers } from './classroomReteachHandler.js';
 import { getAuthUserId, classroomIdentityRefusal, refuseUnidentified } from './classroomSocketAuth.js';
 import { cleanClassroomSeatName } from './classroomSeatName.js';
 import { persistLiveRoomState, getPersistedLiveRoomState } from '../modules/classroomLiveRoomPersistence.js';
-import { getSupabase } from '../modules/supabase/client.js';
-import { bumpTeacherLastSeen } from './bumpTeacherLastSeen.js';
 import { markTeacherRoomOpened } from '../modules/supabase/teacherActivation.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import { validatePayload, gameCodeSchema, usernameSchema } from '../utils/socketValidation.js';
 import type { PracticeFocusSetting } from '@/lib/education/vocabFocus';
 import type { ClassroomTwistId } from '@/shared/types/classroomBoss';
 import logger from '../utils/logger.js';
-import { createClassroomGameSchema, startClassroomGameSchema, getActiveGamesSchema, joinClassroomGameSchema, leaveClassroomGameSchema } from './classroomGameSchemas.js';
+import { createClassroomGameSchema, getActiveGamesSchema, joinClassroomGameSchema } from './classroomGameSchemas.js';
 import { refuseClassroomJoin } from './classroomJoinRefusal.js';
 import { resolveBossForTeacher } from '../services/classroomBoss/bossEntitlement.js';
-import { captureLiveRoundStarted } from '../utils/eduLiveEvents';
 import { EDU_MAX_ROUND_SEC } from '@/shared/constants/lessonScoring';
 import { capQuizToRound } from '@/shared/types/vocabQuiz';
 
@@ -426,134 +421,6 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
     } catch (error) {
       logger.error('CLASSROOM_GAME', `Failed to join game: ${error}`);
       refuseClassroomJoin(socket, joinPayload.gameCode, 'JOIN_THREW', { error: 'Failed to join game' }, existingGame.classroomId);
-    }
-  });
-
-  /**
-   * Leave a classroom game
-   */
-  socket.on('leaveClassroomGame', async (data: unknown) => {
-    if (!checkRateLimit(socket.id)) {
-      socket.emit('rateLimited');
-      return;
-    }
-
-    // Validate payload
-    const leaveValidation = validatePayload(leaveClassroomGameSchema, data);
-    if (!leaveValidation.success) {
-      socket.emit('classroomGameError', { error: `Invalid payload: ${leaveValidation.error}`, code: 'INVALID_PAYLOAD' });
-      return;
-    }
-    const leavePayload = leaveValidation.data as { gameCode: string; userId: string };
-
-    // Auth check: authentication required, and userId must match authenticated user
-    const leaveAuthUserId = getAuthUserId(socket);
-    if (!leaveAuthUserId) {
-      refuseUnidentified(socket, 'leaveClassroomGame', { gameCode: leavePayload.gameCode });
-      return;
-    }
-    if (leaveAuthUserId !== leavePayload.userId) {
-      socket.emit('classroomGameError', { error: 'User ID does not match authenticated user', code: 'USER_ID_MISMATCH' });
-      return;
-    }
-
-    try {
-      await removePlayerFromClassroomGame(leavePayload.gameCode, leavePayload.userId);
-      // A deliberate leave removes the student from the joined roster too, so
-      // the lobby headline can stop counting them.
-      broadcastClassroomRoster(io, leavePayload.gameCode);
-      void (async () => {
-        try {
-          const current = await getPersistedLiveRoomState(leavePayload.gameCode);
-          if (current && current.roster) {
-            current.roster = current.roster.filter((p) => p.userId !== leavePayload.userId);
-            await persistLiveRoomState(current);
-          }
-        } catch (err) {
-          logger.warn('CLASSROOM_GAME', `Failed to update roster on leave in persisted room: ${err}`);
-        }
-      })();
-      logger.info('CLASSROOM_GAME', `Player ${leavePayload.userId} left game ${leavePayload.gameCode}`);
-    } catch (error) {
-      logger.error('CLASSROOM_GAME', `Failed to leave game: ${error}`);
-    }
-  });
-
-  /**
-   * S2.7: Start a classroom game (teacher only)
-   * Validates teacher auth, updates status, emits start event to all players
-   */
-  socket.on('startClassroomGame', async (data: unknown) => {
-    if (!checkRateLimit(socket.id)) {
-      socket.emit('rateLimited');
-      return;
-    }
-
-    const validation = startClassroomGameSchema.safeParse(data);
-    if (!validation.success) {
-      socket.emit('classroomGameError', { error: `Invalid payload: ${validation.error.issues[0]?.message}`, code: 'INVALID_PAYLOAD' });
-      return;
-    }
-    const payload = validation.data as { gameCode: string; playerScores?: Array<{ userId: string; score: number; wordsFound?: string[] }> };
-
-    const authUserId = getAuthUserId(socket);
-    if (!authUserId) {
-      refuseUnidentified(socket, 'startClassroomGame', { gameCode: payload.gameCode });
-      return;
-    }
-
-    try {
-      const game = await getClassroomGame(payload.gameCode);
-      if (!game) {
-        socket.emit('classroomGameError', { error: 'Game not found', code: 'GAME_NOT_FOUND' });
-        return;
-      }
-
-      if (authUserId !== game.teacherId) {
-        socket.emit('classroomGameError', { error: 'Only the teacher can start this game', code: 'NOT_TEACHER' });
-        return;
-      }
-
-      if (game.status !== 'waiting') {
-        socket.emit('classroomGameError', { error: 'Game has already started or finished', code: 'GAME_ALREADY_STARTED' });
-        return;
-      }
-
-      await updateClassroomGameStatus(payload.gameCode, 'playing');
-      // Persist phase transition to playing for dead-room recovery across restarts
-      void (async () => {
-        try {
-          const current = await getPersistedLiveRoomState(payload.gameCode);
-          if (current) {
-            current.currentPhase = 'playing';
-            await persistLiveRoomState(current);
-          }
-        } catch (err) {
-          logger.warn('CLASSROOM_GAME', `Failed to update phase in persisted room: ${err}`);
-        }
-      })();
-      // authUserId was checked against game.teacherId above. Never throws.
-      await bumpTeacherLastSeen(getSupabase(), authUserId);
-
-      io.to(`classroom:${game.classroomId}`).emit('classroomGameStarted', {
-        gameCode: payload.gameCode,
-        // The client had no way to learn which classroom it was playing in —
-        // this broadcast omitted it AND had no listener. Both are fixed now;
-        // the receiver checks this against its own subscribed classroom rather
-        // than trusting the room it thinks it is in.
-        classroomId: game.classroomId,
-        gameMode: game.settings.gameMode || 'classic',
-        settings: game.settings,
-        playerCount: game.players.length,
-        vocabularyWords: game.vocabularyWords,
-      });
-
-      await captureLiveRoundStarted(game);
-
-      logger.info('CLASSROOM_GAME', `Teacher ${authUserId} started game ${payload.gameCode}`);
-    } catch (error) {
-      logger.error('CLASSROOM_GAME', `Failed to start game: ${error}`);
-      socket.emit('classroomGameError', { error: 'Failed to start game', code: 'START_FAILED' });
     }
   });
 

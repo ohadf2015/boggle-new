@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('lexiclash-vs-wooclap Starter 5 active / 30d honesty wiring', () => {
-  it('wires WooclapStarterHonestyStrip and locks 5-active + URLs', () => {
+  it('wires the Wooclap Starter honesty strip and locks 5-active + URLs', () => {
     const page = readFileSync(join(__dirname, '../page.tsx'), 'utf8') + readFileSync(join(__dirname, '../copy.ts'), 'utf8');
-    expect(page).toMatch(/WooclapStarterHonestyStrip/);
+    expect(page).toMatch(/strip="wooclapStarter"/);
     expect(page).toMatch(/5 active questions/);
     expect(page).toMatch(/30 days/);
     expect(page).toMatch(/3\+ responses from unique participants/);

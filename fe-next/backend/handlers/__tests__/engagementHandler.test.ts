@@ -42,18 +42,6 @@ vi.mock('../../modules/engagementManager', () => ({
   getEngagementStatus: vi.fn(),
 }));
 
-// Mock dailyMissionsManager
-vi.mock('../../modules/dailyMissionsManager', () => ({
-  getDailyMissions: vi.fn(),
-  completeMission: vi.fn(),
-  checkAndClaimGrandSlam: vi.fn(),
-}));
-
-// Mock wordOfTheDayManager
-vi.mock('../../modules/wordOfTheDayManager', () => ({
-  getWordOfTheDay: vi.fn(),
-}));
-
 import { registerEngagementHandlers } from '../engagementHandler';
 import { safeEmit } from '../../utils/socketHelpers';
 import { checkRateLimit } from '../../utils/rateLimiter';

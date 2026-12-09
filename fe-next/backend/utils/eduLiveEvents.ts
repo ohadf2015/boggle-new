@@ -3,25 +3,12 @@ import type { ClassroomGame } from '../modules/classroomGameTypes';
 import { isAnyTestAccount } from '@/lib/education/eduTestAccount';
 import { recordEndedCodeTry } from '@/lib/education/endedCodeTries';
 import {
-  buildClassroomGameStartedEvent,
   buildClassroomJoinRefusedEvent,
   captureEduServerEvents,
   type ClassroomJoinRefusal,
 } from './educationTelemetry';
-import { buildLiveGameEndedEvent, buildLiveRoundStartedEvent } from './educationRoundTelemetry';
+import { buildLiveGameEndedEvent } from './educationRoundTelemetry';
 import logger from './logger';
-
-export async function captureLiveRoundStarted(game: ClassroomGame): Promise<void> {
-  try {
-    const isTestAccount = await isAnyTestAccount(getSupabase(), [game.teacherId]);
-    captureEduServerEvents(
-      [buildClassroomGameStartedEvent(game, { isTestAccount }), buildLiveRoundStartedEvent(game, { isTestAccount })]
-        .filter((e) => e !== null),
-    );
-  } catch (err) {
-    logger.error('EDU_TELEMETRY', `live round start event failed for ${game?.gameCode}: ${(err as Error).message}`);
-  }
-}
 
 async function readRecordedRounds(game: ClassroomGame): Promise<{ count: number; peakPlayers: number } | null> {
   const sb = getSupabase();

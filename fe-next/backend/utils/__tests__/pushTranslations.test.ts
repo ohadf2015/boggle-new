@@ -95,7 +95,6 @@ describe('pushTranslations', () => {
         'friendRequest.title', 'friendRequest.body',
         'friendAccepted.title', 'friendAccepted.body',
         'gameInvite.title', 'gameInvite.body',
-        'turnReminder.title', 'turnReminder.body',
         'achievement.title', 'achievement.body',
         'directMessage.title', 'directMessage.body',
         'challengeAccepted.title', 'challengeAccepted.body',

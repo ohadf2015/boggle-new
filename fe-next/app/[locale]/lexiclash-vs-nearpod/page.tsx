@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { VsFoilPage } from '@/components/seo/VsFoilPage';
 import { copies, resolveVsLocale } from './copy';
-import { NearpodSilverFreeTierHonestyStrip } from '@/components/education/NearpodSilverFreeTierHonestyStrip';
+import { CompetitorHonestyStrip } from '@/components/education/CompetitorHonestyStrip';
 
 export const revalidate = 86400;
 
@@ -64,7 +64,7 @@ export default async function Page({ params }: PageProps) {
       locale={locale}
       copy={copies[resolveVsLocale(locale)]}
       slug="lexiclash-vs-nearpod"
-      strip={<NearpodSilverFreeTierHonestyStrip locale={locale} />}
+      strip={<CompetitorHonestyStrip strip="nearpodSilverFreeTier" locale={locale} />}
       relatedHrefs={['/lexiclash-vs-blooket', '/lexiclash-vs-gimkit', '/lexiclash-vs-kahoot']}
     />
   );

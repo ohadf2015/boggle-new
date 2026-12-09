@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('lexiclash-vs-nearpod Silver free-tier honesty wiring', () => {
-  it('wires NearpodSilverFreeTierHonestyStrip on the compare page', () => {
+  it('wires the Nearpod Silver Free Tier honesty strip on the compare page', () => {
     const page = readFileSync(join(__dirname, '../page.tsx'), 'utf8');
-    expect(page).toMatch(/NearpodSilverFreeTierHonestyStrip/);
+    expect(page).toMatch(/strip="nearpodSilverFreeTier"/);
     expect(page).toMatch(/40 joins per lesson/);
     expect(page).toMatch(/300 MB/);
   });

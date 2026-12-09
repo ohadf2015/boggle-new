@@ -71,7 +71,6 @@ export interface ClientToServerEvents {
   // Bot events
   addBot: (data: { difficulty?: string }) => void;
   removeBot: (data: { botId?: string; username?: string }) => void;
-  getBots: () => void;
 
   // Tournament events
   createTournament: (data: { name: string; totalRounds: number }) => void;
@@ -197,7 +196,6 @@ export interface ServerToClientEvents extends RoundBroadcastEvents {
   // Bot events
   botAdded: (data: BotAddedPayload) => void;
   botRemoved: (data: { success: boolean; botId: string; username: string }) => void;
-  botsList: (data: { bots: BotInfo[] }) => void;
 
   // Tournament events
   tournamentCreated: (data: TournamentCreatedPayload) => void;
@@ -303,12 +301,9 @@ export interface ServerToClientEvents extends RoundBroadcastEvents {
   playerListUpdate: (data: { users: unknown[] }) => void;
   playersReadyUpdate: (data: { readyCount: number; totalPlayers: number; readyUsernames: string[] }) => void;
   allPlayersReady: (data: { readyCount: number; totalPlayers: number }) => void;
-  autoStartCountdown: (data: { remaining: number }) => void;
-  autoStartCancelled: (data: Record<string, never>) => void;
   // Lobby auto-start: server-owned countdown that begins when every non-host
   // human marks ready, so a stalled host no longer blocks the game. Distinct
-  // from the bot auto-fill `autoStart*` events above and from the post-start
-  // 3-2-1 countdown.
+  // from the post-start 3-2-1 countdown.
   lobbyAutoStartTick: (data: { secondsLeft: number }) => void;
   lobbyAutoStartCancelled: (data: Record<string, never>) => void;
   lobbyAutoStartFire: (data: Record<string, never>) => void;
@@ -326,12 +321,8 @@ export interface ServerToClientEvents extends RoundBroadcastEvents {
   roomCreate: (data: { gameCode: string; roomName: string }) => void;
   avatarUpdated: (data: { username: string; avatarImage?: unknown; customAvatar?: unknown }) => void;
 
-  // Engagement — daily missions & grand slam
-  'engagement:dailyMissions': (data: { missions: unknown[] }) => void;
+  // Engagement — grand slam
   'engagement:grandSlamClaimed': (data: { claimed: boolean; [key: string]: unknown }) => void;
-
-  // Engagement — Word of the Day
-  'engagement:wotd': (data: { word: string; language: string; [key: string]: unknown }) => void;
 
   // Party game events
   'party:gameUpdate': (data: Record<string, unknown>) => void;

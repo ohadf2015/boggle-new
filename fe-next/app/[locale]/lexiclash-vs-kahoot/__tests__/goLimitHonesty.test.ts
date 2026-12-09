@@ -18,8 +18,8 @@ describe('lexiclash-vs-kahoot Go Free limit honesty foil', () => {
   const en = readFileSync(EN, 'utf8');
   const he = readFileSync(HE, 'utf8');
 
-  it('mounts KahootGoLimitHonestyStrip on the vs page', () => {
-    expect(page).toContain('KahootGoLimitHonestyStrip');
+  it('mounts the Kahoot Go Limit honesty strip on the vs page', () => {
+    expect(page).toContain('strip="kahootGoLimit"');
     expect(page).toContain('locale={locale}');
   });
 
@@ -36,7 +36,7 @@ describe('lexiclash-vs-kahoot Go Free limit honesty foil', () => {
   it('does not re-implement Kahoot Unplugged #1124 CTA product surface', () => {
     expect(page).not.toContain('MissGapUnpluggedReteachLiveCta');
     expect(page).not.toContain('missGapUnpluggedReteachDeeplink');
-    expect(page).not.toContain('BlooketGapsSetHonestyStrip');
+    expect(page).not.toContain('strip="blooketGapsSet"');
     expect(page).not.toContain('kahoot.com/blog/2026/09/21');
   });
 

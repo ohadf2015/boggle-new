@@ -32,14 +32,6 @@ import {
   getEngagementStatus,
 } from '../modules/engagementManager';
 
-import {
-  getDailyMissions,
-} from '../modules/dailyMissionsManager';
-
-import {
-  getWordOfTheDay,
-} from '../modules/wordOfTheDayManager';
-
 import { safeEmit } from '../utils/socketHelpers';
 import { checkRateLimit } from '../utils/rateLimiter';
 import logger from '../utils/logger';
@@ -336,31 +328,6 @@ function registerEngagementHandlers(io: Server, socket: Socket): void {
     }
   });
 
-  // ==================== Daily Missions ====================
-
-  socket.on('engagement:getDailyMissions', async () => {
-    if (!checkRateLimit(socket.id)) {
-      socket.emit('rateLimited');
-      return;
-    }
-
-    const playerId = getAuthedPlayerId(socket);
-    if (!playerId) {
-      safeEmit(socket, 'engagement:error', { message: 'Authentication required' });
-      return;
-    }
-
-    try {
-      const missions = await getDailyMissions(playerId);
-      safeEmit(socket, 'engagement:dailyMissions', { missions });
-      logger.debug('ENGAGEMENT', `Sent daily missions to ${playerId}`);
-    } catch (error: unknown) {
-      const err = error as Error;
-      logger.error('ENGAGEMENT', `Error getting daily missions: ${err.message}`);
-      safeEmit(socket, 'engagement:error', { message: 'Failed to get daily missions' });
-    }
-  });
-
   // NOTE: a former `engagement:completeMission` socket handler let the CLIENT
   // mark any daily slot complete by key. Under condition-based quests that was a
   // bypass/exploit (complete arbitrary slots → Grand Slam XP with no gameplay)
@@ -400,30 +367,6 @@ function registerEngagementHandlers(io: Server, socket: Socket): void {
     }
   });
 
-  // ==================== Word of the Day ====================
-
-  socket.on('engagement:getWotd', async (data: { language: string; date?: string }) => {
-    if (!checkRateLimit(socket.id)) {
-      socket.emit('rateLimited');
-      return;
-    }
-
-    const { language, date } = data || {};
-    if (!language) {
-      safeEmit(socket, 'engagement:error', { message: 'Language required' });
-      return;
-    }
-
-    try {
-      const wotd = await getWordOfTheDay(language, date);
-      safeEmit(socket, 'engagement:wotd', wotd);
-      logger.debug('ENGAGEMENT', `Sent WOTD to socket ${socket.id}`);
-    } catch (error: unknown) {
-      const err = error as Error;
-      logger.error('ENGAGEMENT', `Error getting WOTD: ${err.message}`);
-      safeEmit(socket, 'engagement:error', { message: 'Failed to get Word of the Day' });
-    }
-  });
 }
 
 /**
