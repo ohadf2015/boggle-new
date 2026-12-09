@@ -43,8 +43,6 @@ const submitMoveSchema = z.object({
 
 const submitPassSchema = z.object({});
 
-const requestStateSchema = z.object({});
-
 type SubmitMovePayload = z.infer<typeof submitMoveSchema>;
 
 // Map roomId → { player1SocketId, player2SocketId, started }
@@ -285,27 +283,6 @@ export function registerWordCraftHandlers(io: Server, socket: Socket): void {
     } catch (err) {
       logger.error('WORDCRAFT', `Pass error: ${err}`);
       socket.emit('wordcraftError', { error: 'PASS_ERROR' });
-    }
-  });
-
-  // Request current game state (polling or reconnect)
-  socket.on('requestWordCraftState', (rawData: unknown) => {
-    // No seat means no view to build — a socket that never joined has no
-    // business receiving either player's rack.
-    if (!currentRoomId || !currentPlayer) {
-      socket.emit('wordcraftError', { error: 'NOT_IN_ROOM' });
-      return;
-    }
-
-    const validation = validatePayload(requestStateSchema, rawData);
-    if (!validation.success) {
-      socket.emit('wordcraftError', { error: 'INVALID_PAYLOAD' });
-      return;
-    }
-
-    const state = getMatchState(currentRoomId);
-    if (state) {
-      socket.emit('wordcraftState', stateFor(currentPlayer, state, currentRoomId));
     }
   });
 

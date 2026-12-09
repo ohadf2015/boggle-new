@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 describe('lexiclash-vs-classpoint Basic Free 25/5Q honesty wiring', () => {
-  it('wires ClassPointBasicFreeHonestyStrip and locks 25 / 5 Q + URLs', () => {
+  it('wires the ClassPoint Basic Free honesty strip and locks 25 / 5 Q + URLs', () => {
     const page = readFileSync(join(__dirname, '../page.tsx'), 'utf8') + readFileSync(join(__dirname, '../copy.ts'), 'utf8');
-    expect(page).toMatch(/ClassPointBasicFreeHonestyStrip/);
+    expect(page).toMatch(/strip="classPointBasicFree"/);
     expect(page).toMatch(/Max 25 class size/);
     expect(page).toMatch(/5 Questions per PPT/);
     expect(page).toMatch(/3 Draggable objects/);

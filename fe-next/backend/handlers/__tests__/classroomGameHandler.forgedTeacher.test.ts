@@ -68,26 +68,10 @@ describe('classroom teacher actions with a forged identity', () => {
     expect(socket.emit).toHaveBeenCalledWith('classroomGameError', expect.objectContaining({ code: 'AUTH_REQUIRED' }));
   });
 
-  it("Given a socket claiming the teacher's id only in the handshake, When it starts the round, Then the round does not start", async () => {
-    const { socket, send } = forged();
-    await send('startClassroomGame', { gameCode: 'ACT123' });
-    expect(classroomGameManager.updateClassroomGameStatus).not.toHaveBeenCalled();
-    expect(socket.emit).toHaveBeenCalledWith('classroomGameError', expect.objectContaining({ code: 'AUTH_REQUIRED' }));
-  });
-
-  it('Given the verified teacher, When she creates and starts the game, Then both go through', async () => {
+  it('Given the verified teacher, When she creates the game, Then it goes through', async () => {
     const { send } = teacher();
     await send('createClassroomGame', createPayload);
-    await send('startClassroomGame', { gameCode: 'ACT123' });
     expect(classroomGameManager.createClassroomGame).toHaveBeenCalled();
-    expect(classroomGameManager.updateClassroomGameStatus).toHaveBeenCalledWith('ACT123', 'playing');
-  });
-
-  it('Given a verified student, When she starts the round, Then she is told only the teacher can', async () => {
-    const { socket, send } = socketFor({ verifiedUserId: '00000000-0000-4000-8000-000000000009' });
-    await send('startClassroomGame', { gameCode: 'ACT123' });
-    expect(classroomGameManager.updateClassroomGameStatus).not.toHaveBeenCalled();
-    expect(socket.emit).toHaveBeenCalledWith('classroomGameError', { error: 'Only the teacher can start this game', code: 'NOT_TEACHER' });
   });
 
   it('Given any socket that knows a game code, When it asks for the lobby roster, Then it is not subscribed to the room and gets no names', () => {

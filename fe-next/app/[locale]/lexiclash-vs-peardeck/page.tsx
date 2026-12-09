@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { VsFoilPage } from '@/components/seo/VsFoilPage';
 import { copies, resolveVsLocale } from './copy';
-import { PearDeckTeacherFreeHonestyStrip } from '@/components/education/PearDeckTeacherFreeHonestyStrip';
+import { CompetitorHonestyStrip } from '@/components/education/CompetitorHonestyStrip';
 
 export const revalidate = 86400;
 
@@ -65,7 +65,7 @@ export default async function Page({ params }: PageProps) {
       locale={locale}
       copy={copies[resolveVsLocale(locale)]}
       slug="lexiclash-vs-peardeck"
-      strip={<PearDeckTeacherFreeHonestyStrip locale={locale} />}
+      strip={<CompetitorHonestyStrip strip="pearDeckTeacherFree" locale={locale} />}
       relatedHrefs={['/lexiclash-vs-classpoint', '/lexiclash-vs-socrative', '/lexiclash-vs-kahoot']}
     />
   );

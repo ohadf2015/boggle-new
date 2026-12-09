@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { KahootGoLimitHonestyStrip } from '@/components/education/KahootGoLimitHonestyStrip';
+import { CompetitorHonestyStrip } from '@/components/education/CompetitorHonestyStrip';
 import { TeacherProCompareCheckoutStrip } from '@/components/education/TeacherProCompareCheckoutStrip';
 import { copies, resolveVsLocale } from './copy';
 import { CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Prose, Section, TileGrid } from '@/components/landing/kit';
@@ -111,7 +111,7 @@ export default async function Page({ params }: PageProps) {
       </Section>
 
       <div className="min-w-0">
-        <KahootGoLimitHonestyStrip locale={locale} />
+        <CompetitorHonestyStrip strip="kahootGoLimit" locale={locale} />
       </div>
 
       <Section title={c.beatsTitle}>

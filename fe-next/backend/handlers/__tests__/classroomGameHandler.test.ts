@@ -95,7 +95,6 @@ describe('ClassroomGameHandler', () => {
       expect(mockSocket.on).toHaveBeenCalledWith('createClassroomGame', expect.any(Function));
       expect(mockSocket.on).toHaveBeenCalledWith('getActiveClassroomGames', expect.any(Function));
       expect(mockSocket.on).toHaveBeenCalledWith('joinClassroomGame', expect.any(Function));
-      expect(mockSocket.on).toHaveBeenCalledWith('leaveClassroomGame', expect.any(Function));
     });
   });
 
@@ -368,53 +367,6 @@ describe('ClassroomGameHandler', () => {
     });
   });
 
-  describe('startClassroomGame handler', () => {
-    it('should include vocabularyWords in classroomGameStarted event', async () => {
-      // GIVEN
-      const gameCode = 'ABC123';
-      const teacherId = '00000000-0000-4000-8000-000000000001';
-      const game = {
-        gameCode,
-        classroomId: '00000000-0000-4000-8000-000000000002',
-        teacherId,
-        teacherName: 'Mr Smith',
-        lessonIds: ['00000000-0000-4000-8000-000000000003'],
-        vocabularyWords: ['cat', 'dog', 'bird'],
-        settings: { gameMode: 'classic' },
-        players: [{ userId: 'student-1', username: 'Alice', socketId: 's1' }],
-        status: 'waiting' as const,
-        createdAt: '2026-01-01T00:00:00.000Z',
-      };
-
-      (classroomGameManager.getClassroomGame as Mock).mockResolvedValue(game);
-      (classroomGameManager.updateClassroomGameStatus as Mock).mockResolvedValue(undefined);
-
-      registerClassroomGameHandlers(mockIo, mockSocket);
-
-      const startHandler = mockSocket.on.mock.calls.find(
-        (call: any[]) => call[0] === 'startClassroomGame'
-      )[1];
-
-      // WHEN
-      await startHandler({ gameCode });
-
-      // THEN
-      expect(mockIo.emit).toHaveBeenCalledWith('classroomGameStarted', {
-        gameCode,
-        // The client had no way to learn which classroom it was playing in:
-        // this payload omitted classroomId AND had no listener at all. Both are
-        // wired now — `useActiveClassroomGame` receives it and scopes analytics
-        // to the class. Kept as an EXACT payload assertion on purpose; it is
-        // what forces anyone adding a field here to come and read the contract.
-        classroomId: '00000000-0000-4000-8000-000000000002',
-        gameMode: 'classic',
-        settings: game.settings,
-        playerCount: 1,
-        vocabularyWords: ['cat', 'dog', 'bird'],
-      });
-    });
-  });
-
   describe('classroom membership gate (F-03, F-08, F-11, F-12)', () => {
     const validCreatePayload = {
       gameCode: 'ABC123',
@@ -580,39 +532,4 @@ describe('ClassroomGameHandler', () => {
     });
   });
 
-  describe('leaveClassroomGame handler', () => {
-    it('should remove player from game', async () => {
-      // GIVEN
-      const studentId = 'student-1';
-      const data = {
-        gameCode: 'ABC123',
-        userId: studentId,
-      };
-
-      // Set auth to student for this test
-      mockSocket.data.verifiedUserId = studentId;
-
-      (classroomGameManager.removePlayerFromClassroomGame as Mock).mockResolvedValue(undefined);
-      (classroomGameManager.getClassroomGame as Mock).mockResolvedValue({
-        gameCode: data.gameCode,
-        players: [],
-      });
-
-      registerClassroomGameHandlers(mockIo, mockSocket);
-
-      const leaveHandler = mockSocket.on.mock.calls.find(
-        (call: any[]) => call[0] === 'leaveClassroomGame'
-      )[1];
-
-      // WHEN
-      await leaveHandler(data);
-
-      // THEN
-      expect(classroomGameManager.removePlayerFromClassroomGame).toHaveBeenCalledWith(
-        data.gameCode,
-        data.userId
-      );
-      expect(mockIo.to).not.toHaveBeenCalled();
-    });
-  });
 });

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { GimkitProExclusiveModesHonestyStrip } from '@/components/education/GimkitProExclusiveModesHonestyStrip';
+import { CompetitorHonestyStrip } from '@/components/education/CompetitorHonestyStrip';
 import { TeacherProCompareCheckoutStrip } from '@/components/education/TeacherProCompareCheckoutStrip';
 import { locales } from '@/lib/i18n';
 import { translateKey } from '@/lib/i18n/serverTranslate';
@@ -129,7 +129,7 @@ export default async function Page({ params }: PageProps) {
 
       <div className="min-w-0">
         <TeacherProCompareCheckoutStrip locale={locale} />
-        <GimkitProExclusiveModesHonestyStrip locale={locale} />
+        <CompetitorHonestyStrip strip="gimkitProExclusiveModes" locale={locale} />
       </div>
 
       <Section title={K('sideHeading', locale)}>

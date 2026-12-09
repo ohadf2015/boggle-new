@@ -58,10 +58,6 @@ export const createClassroomGameSchema = z.object({
   }).optional(),
 });
 
-export const startClassroomGameSchema = z.object({
-  gameCode: gameCodeSchema,
-});
-
 export const getActiveGamesSchema = z.object({
   classroomId: classroomIdSchema,
 });
@@ -70,9 +66,4 @@ export const joinClassroomGameSchema = z.object({
   gameCode: gameCodeSchema,
   userId: z.string().uuid('userId must be a valid UUID'),
   username: usernameSchema,
-});
-
-export const leaveClassroomGameSchema = z.object({
-  gameCode: gameCodeSchema,
-  userId: z.string().uuid('userId must be a valid UUID'),
 });
