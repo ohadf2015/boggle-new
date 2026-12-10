@@ -4,9 +4,14 @@
  * PostHog (www.lexiclash.live, 2026-12-03..10): round 1 bails at a median of
  * 4s (classic/wheel) while completions cluster at the 60–120s clock. The
  * coached path already finishes on its own clock — do not rewrite it.
+ *
+ * 8s was too short to read the hint and swipe: zero-word first rounds went
+ * from 12% to 25% after it shipped (Dec 10), and before it a zero-word first
+ * round led to a second round 36% of the time vs 59% after a found word.
+ * 30s still ends well before the 60–120s clock; finding the word ends it at once.
  */
 
-export const FIRST_ROUND_NO_WORD_FINISH_SEC = 8;
+export const FIRST_ROUND_NO_WORD_FINISH_SEC = 30;
 
 const SWIPEABLE_MAX = 5;
 
@@ -29,7 +34,7 @@ export function starterHintWord(
 }
 
 /**
- * Teaching round: 8s clock, no rival race. A coached round and a round with
+ * Teaching round: short clock, no rival race. A coached round and a round with
  * no starter word are returned unchanged (same reference).
  */
 export function withFirstRoundAssist<T extends {

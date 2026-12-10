@@ -1,6 +1,6 @@
 /**
  * The 60–120s clock is what emits round_completed. First-timers leave before
- * it. A hinted uncoached round must hand every mode an 8s clock and a visible
+ * it. A hinted uncoached round must hand every mode a 30s clock and a visible
  * word. A coached round keeps the duration the coach board already owns.
  */
 import { render, screen, waitFor } from '@testing-library/react';
@@ -72,30 +72,30 @@ describe('QuickModeAdapter — uncoached first round can finish', () => {
     blastProps.length = 0;
   });
 
-  it('gives classic an 8s clock and no rivals', async () => {
+  it('gives classic a 30s clock and no rivals', async () => {
     render(<QuickModeAdapter config={config('classic', { hintWord: 'cat' })} onDone={vi.fn()} onQuit={vi.fn()} />);
     await screen.findByTestId('mock-classic');
-    expect((classicProps[0].config as QuickRoundConfig).durationSec).toBe(8);
+    expect((classicProps[0].config as QuickRoundConfig).durationSec).toBe(30);
     expect((classicProps[0].config as QuickRoundConfig).ghosts).toEqual([]);
   });
 
-  it('gives wheel an 8s clock and names the word', async () => {
+  it('gives wheel a 30s clock and names the word', async () => {
     render(<QuickModeAdapter config={config('wheel-rush', { hintWord: 'cab', words: ['cab'] })} onDone={vi.fn()} onQuit={vi.fn()} />);
     await screen.findByTestId('mock-wheel');
-    expect(wheelProps[0].duration).toBe(8);
+    expect(wheelProps[0].duration).toBe(30);
     expect(screen.getByTestId('quick-coach-hint')).toHaveTextContent('CAB');
   });
 
-  it('gives blast an 8s clock', async () => {
+  it('gives blast a 30s clock', async () => {
     render(<QuickModeAdapter config={config('blast', { hintWord: 'wet' })} onDone={vi.fn()} onQuit={vi.fn()} />);
     await screen.findByTestId('mock-blast');
-    expect((blastProps[0].config as QuickRoundConfig).durationSec).toBe(8);
+    expect((blastProps[0].config as QuickRoundConfig).durationSec).toBe(30);
   });
 
   it('skips the blocking hunt lesson and shortens that clock', async () => {
     render(<QuickModeAdapter config={config('word-hunt', { hintWord: 'wet', targetWord: 'quiz', durationSec: 120 })} onDone={vi.fn()} onQuit={vi.fn()} />);
     await screen.findByTestId('mock-hunt');
-    expect(huntProps[0].timeLimitSec).toBe(8);
+    expect(huntProps[0].timeLimitSec).toBe(30);
   });
 
   it('does not shorten a coached round', async () => {
