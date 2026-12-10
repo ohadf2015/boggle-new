@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { useOvertakeAlert } from '@/hooks/useOvertakeAlert';
@@ -35,7 +36,13 @@ export function MobileRankIndicator({
   t,
   dir = 'ltr',
 }: MobileRankIndicatorProps) {
-  const { myRank, alert } = useOvertakeAlert(leaderboard, currentUsername);
+  // Rank math expects best-first order. Quick play hands its ghost rivals in
+  // seat order, which showed "#1 leading" next to "{rival} 44 ahead".
+  const ranked = useMemo(
+    () => [...leaderboard].sort((a, b) => b.score - a.score),
+    [leaderboard],
+  );
+  const { myRank, alert } = useOvertakeAlert(ranked, currentUsername);
 
   // Only meaningful when I'm on a multiplayer board.
   if (myRank === 0 || leaderboard.length < 2) return null;
