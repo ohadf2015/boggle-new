@@ -143,6 +143,27 @@ describe('ClassLimitUpsellModal', () => {
     expect(goToPolarCheckout).toHaveBeenCalledWith('https://polar.example/checkout');
   });
 
+  it('still offers the 14-day trial after the free access window ended', async () => {
+    mockUseTeacherPro.mockReturnValue({
+      hasPro: false,
+      loading: false,
+      known: true,
+      trialUsed: false,
+      accessTrialEnded: true,
+      refresh: vi.fn(),
+    });
+    render(
+      <ClassLimitUpsellModal isOpen={true} onClose={vi.fn()} currentCount={2} limit={2} reason="class_limit" />,
+    );
+
+    expect(screen.getByTestId('cap-trial-price')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('plan-gate-upgrade'));
+
+    await waitFor(() => {
+      expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, { trial: true, locale: 'en', placement: 'class_limit_modal' });
+    });
+  });
+
   it('sends trial:false on the class wall once the trial is used', async () => {
     mockUseTeacherPro.mockReturnValue({
       hasPro: false,
