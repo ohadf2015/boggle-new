@@ -32,6 +32,7 @@ import { generateRichBoard } from '../utils/boardSelection.js';
 import logger from '../utils/logger.js';
 import { hasValidWords } from '@/components/blast/legacy/utils/blastDeadEndDetector';
 import { isValidWord } from '../dictionary.js';
+import { BLAST_RESYNC_CLEARED_BY, BLAST_SHUFFLE_WAIT_CLEARED_BY } from '@/shared/utils/blastServerSync';
 
 /** Word search on a shrunken board only: few tiles keep it to a few thousand checks. */
 const SPARSE_BOARD_TILES = 12;
@@ -146,11 +147,18 @@ function refreshBoard(params: { gameCode: string; game: GameState; username: str
 
 /** A dead-end report this soon after a refresh was about the board it replaced. */
 const DEAD_END_STALE_MS = 3000;
+export const MAX_SHUFFLE_REGENS = 20;
+
+function isStuck(game: GameState, board: BlastPlayerBoard): boolean {
+  const lang = (game.language || 'en') as Language;
+  const checkWord = (w: string) => isValidWord(w.toLowerCase(), lang) !== false;
+  return isBlastBoardExhausted(board.tileStates, game.minWordLength ?? DEFAULT_MIN_WORD_LENGTH, { grid: board.grid, checkWord });
+}
 
 /**
  * A player's board has no word left. With anyone else in the room the round
  * goes on (it ends on the timer), so only that player's board refreshes; a
- * solo room may end early, as it always has.
+ * solo room may end early, as it always has. A Shuffle never ends the round.
  */
 export function refreshBlastBoardOnDeadEnd(params: {
   io: Server;
@@ -159,14 +167,30 @@ export function refreshBlastBoardOnDeadEnd(params: {
   username: string;
   socket?: Socket;
   now: number;
+  shuffle?: boolean;
 }): 'regenerated' | 'recent' | 'solo' {
-  const { gameCode, game, username, socket, now } = params;
+  const { gameCode, game, username, socket, now, shuffle } = params;
   const blastState = game.blastModeState;
-  if (!blastState || Object.keys(game.users ?? {}).length < 2) return 'solo';
+  if (!blastState) return shuffle ? 'recent' : 'solo';
+  if (!shuffle && Object.keys(game.users ?? {}).length < 2) return 'solo';
   const board = getOrInitPlayerBoard(blastState, username);
-  if (board.regeneratedAt !== undefined && now - board.regeneratedAt < DEAD_END_STALE_MS) return 'recent';
   const lockKey = `${gameCode}:${username}`;
-  if (!tryBeginWaveAdvance(lockKey)) return 'recent';
+  const stale = board.regeneratedAt !== undefined && now - board.regeneratedAt < DEAD_END_STALE_MS;
+  const refused = shuffle && (!isStuck(game, board) || (board.shuffleRegens ?? 0) >= MAX_SHUFFLE_REGENS);
+  if (stale || refused || !tryBeginWaveAdvance(lockKey)) {
+    if (socket && board.grid && board.tileStates) {
+      safeEmit(socket, 'blastBoardUpdate', {
+        grid: board.grid,
+        tileStates: board.tileStates,
+        clearedBy: shuffle ? BLAST_SHUFFLE_WAIT_CLEARED_BY : BLAST_RESYNC_CLEARED_BY,
+        word: '',
+        clearedCount: 0,
+        totalMoves: board.totalMoves ?? 0,
+      });
+    }
+    return 'recent';
+  }
+  if (shuffle) board.shuffleRegens = (board.shuffleRegens ?? 0) + 1;
   try {
     refreshBoard({ gameCode, game, username, board, socket, now });
     logger.info('BLAST', `Dead end in ${gameCode} for ${username} — fresh board (refill #${board.refillCount})`);

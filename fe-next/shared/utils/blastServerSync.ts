@@ -11,6 +11,8 @@ export const BLAST_RESYNC_CLEARED_BY = '__server_resync__';
 export const BLAST_RESYNC_REQUEST = 'blastRequestBoard';
 /** A fresh board replaced the one every in-flight word was aimed at. */
 export const BLAST_REGEN_CLEARED_BY = '__board_regenerated__';
+/** The server did not deal a board for a Shuffle (board not stuck, too soon, capped): the current board, applied like any snapshot only once nothing is pending. */
+export const BLAST_SHUFFLE_WAIT_CLEARED_BY = '__shuffle_wait__';
 /** GridPositionSchema's bound on submitWord.path cells. */
 const SUBMIT_PATH_MAX_INDEX = 10;
 

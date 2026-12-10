@@ -11,7 +11,7 @@ import { processTilesForWord } from '../utils/clearTilesProcessor';
 import { computeGravityResult, type GravityResult } from '../utils/blastGravity';
 import type { SpecialCombo } from '../utils/blastCombos';
 import { hasValidWords } from '../utils/blastDeadEndDetector';
-import { shuffleForPlayableWord } from '../utils/blastShuffle';
+import { canShuffleRescue, shuffleForPlayableWord } from '../utils/blastShuffle';
 import { recordFoundWord } from '../utils/blastFoundWords';
 import { buildDeadEndGrid } from '../utils/blastDeadEndGrid';
 import { calculateEarnedStars } from '../utils/blastStarCalculator';
@@ -50,6 +50,12 @@ export interface UseBlastEngineOptions {
   mpInitialGrid?: LetterGrid | null;
   /** Minimum word length for dead-end detection (defaults to 2) */
   minWordLength?: number;
+  /** The server validates words against its own board (live MP, not quick play), so Shuffle must ask it for a new one. */
+  serverOwnsBoard?: boolean;
+  /** Live MP: ask the server for a fresh board (Shuffle, or a dead board left alone). */
+  onRequestShuffle?: () => void;
+  /** The round is paused (teacher pause): nothing shuffles on its own. */
+  paused?: boolean;
 }
 
 export interface WordSubmitResult {
@@ -246,6 +252,9 @@ export function useBlastEngine(
 
   // MP counts tiles across every board the server refreshes, so "complete" there means THIS board is empty.
   const isMp = !!options?.isMultiplayer;
+  const serverOwnsBoard = !!options?.serverOwnsBoard;
+  const requestShuffleRef = useRef(options?.onRequestShuffle);
+  requestShuffleRef.current = options?.onRequestShuffle;
   const boardEmpty = isMp
     ? tileStates.length > 0 && tileStates.every((row) => row.every((t) => t.isCleared))
     : tilesCleared >= totalTiles && totalTiles > 0;
@@ -265,6 +274,14 @@ export function useBlastEngine(
   }, [isComplete, isDeadEnd, movesUsed, gsMovesRemaining, gsTotalMoves, options?.isMultiplayer]);
 
   // ── Dead-end detection ──
+  const markDeadBoard = useCallback((dead: boolean, tiles: BlastTileState[][]) => {
+    setNoWordsRemaining(dead);
+    if (dead && !options?.serverOwnsBoard && !canShuffleRescue(tiles, options?.minWordLength ?? 2)) {
+      setGameState(prev => (prev.isComplete || prev.isDeadEnd ? prev : { ...prev, isDeadEnd: true }));
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- minWordLength is stable config
+  }, []);
+
   const wordsFoundCount = gameState.wordsFound.length;
 
   useEffect(() => {
@@ -278,7 +295,7 @@ export function useBlastEngine(
         const displayGrid = buildDeadEndGrid(effectiveGrid, tileStates);
         const foundSet = new Set<string>();
         const valid = hasValidWords(displayGrid, language, checkWordInDict, foundSet, options?.minWordLength ?? 2);
-        setNoWordsRemaining(!valid);
+        markDeadBoard(!valid, tileStates);
       }, 1500);
       return () => clearTimeout(initialTimer);
     }
@@ -290,7 +307,7 @@ export function useBlastEngine(
       const run = () => {
         const foundSet = new Set(gameState.wordsFound);
         const valid = hasValidWords(displayGrid, language, checkWordInDict, foundSet, options?.minWordLength ?? 2);
-        setNoWordsRemaining(!valid);
+        markDeadBoard(!valid, tileStates);
       };
       if (typeof requestIdleCallback === 'function') {
         deadEndIdleRef.current = requestIdleCallback(run, { timeout: 1000 });
@@ -307,20 +324,8 @@ export function useBlastEngine(
       }
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- minWordLength is stable config; including it would re-run dead-end detection on every render
-  }, [isDictLoaded, effectiveGrid, gameState.isComplete, gameState.isDeadEnd, wordsFoundCount, gameState.wordsFound, language, checkWordInDict, tileStates, isCascading]);
+  }, [isDictLoaded, effectiveGrid, gameState.isComplete, gameState.isDeadEnd, wordsFoundCount, gameState.wordsFound, language, checkWordInDict, tileStates, isCascading, markDeadBoard]);
 
-  // ── Auto-end game when no valid words remain (after grace period for shuffle) ──
-  useEffect(() => {
-    if (!noWordsRemaining || gameState.isComplete || gameState.isDeadEnd) return;
-    // Give player 2 seconds to use the shuffle button before ending
-    const timer = setTimeout(() => {
-      setGameState(prev => {
-        if (prev.isComplete || prev.isDeadEnd) return prev;
-        return { ...prev, isDeadEnd: true };
-      });
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, [noWordsRemaining, gameState.isComplete, gameState.isDeadEnd]);
 
   // ── submitWord ──
   const submitWord = useCallback((
@@ -458,6 +463,10 @@ export function useBlastEngine(
 
   // ── shuffleGrid ──
   const shuffleGrid = useCallback(() => {
+    if (serverOwnsBoard) {
+      requestShuffleRef.current?.();
+      return;
+    }
     const grid = effectiveGridRef.current;
     if (!grid) return;
 
@@ -479,7 +488,15 @@ export function useBlastEngine(
     effectiveGridRef.current = newGrid;
     setNoWordsRemaining(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- minWordLength is stable config
-  }, [language, checkWordInDict]);
+  }, [language, checkWordInDict, serverOwnsBoard]);
+
+  // A dead board the player leaves alone: solo re-rolls it for them, MP asks the server for a new one.
+  const paused = !!options?.paused;
+  useEffect(() => {
+    if (!noWordsRemaining || paused || isCascading || gameState.isComplete || gameState.isDeadEnd) return;
+    const timer = setTimeout(shuffleGrid, 2000);
+    return () => clearTimeout(timer);
+  }, [noWordsRemaining, paused, isCascading, gameState.isComplete, gameState.isDeadEnd, shuffleGrid]);
 
   // ── endGame ──
   const endGame = useCallback(() => {

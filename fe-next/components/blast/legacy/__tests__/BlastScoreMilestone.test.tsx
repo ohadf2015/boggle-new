@@ -67,6 +67,12 @@ describe('BlastScoreMilestone (de-rounded)', () => {
     expect(pill.textContent).toContain('tr:blast.milestone.100');
   });
 
+  it('says it counts the wave score, since the HUD shows the run score', () => {
+    const t = (key: string) => `tr:${key}`;
+    render(<BlastScoreMilestone score={140} seed={SEED} t={t} />);
+    expect(screen.getByTestId('blast-milestone-pill').textContent).toContain('tr:blast.milestone.wave');
+  });
+
   it('formats large scores with a thousands separator', () => {
     const { rerender } = render(<BlastScoreMilestone score={140} seed={SEED} />);
     act(() => { vi.advanceTimersByTime(1700); });

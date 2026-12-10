@@ -2,13 +2,12 @@
 
 import { memo, useRef, useState, useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { Shuffle, AlertTriangle, Lightbulb } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { GameShell } from '@/components/game/shell';
 import { BlastLeftRail, BlastRightRail } from './BlastShellRails';
 import { useBlastKeyboard } from './hooks/useBlastKeyboard';
 const BlastTileGuide = dynamic(() => import('./BlastTileGuide'), { ssr: false });
 import { AdaptiveMotion, AdaptiveAnimatePresence } from '@/components/motion/AdaptiveMotion';
-import { Button } from '@/components/ui/button';
 
 const BlastEffectsCanvas = dynamic(
   () => import('./BlastEffectsCanvas'),
@@ -20,6 +19,7 @@ import { shouldMountBlastFxCanvas } from './utils/shouldMountBlastFxCanvas';
 import { createCellsChannel, listSpecialTiles } from './effects/blastFxEvents';
 import { useBlastTileFirstUse } from './hooks/useBlastTileFirstUse';
 import { BlastBoardFooter } from './board/BlastBoardFooter';
+import { BlastStuckNotice } from './board/BlastStuckNotice';
 import { BlastHUD } from './BlastHUD';
 import { BlastMPLeaderboard } from './BlastMPLeaderboard';
 import { selectMyBlastScore } from '@/lib/blast/selectMyBlastScore';
@@ -275,7 +275,7 @@ export const BlastStage = memo(function BlastStage({
   const { currentId: microId } = useBlastMicroAchievements(microStateRef.current, { enabled: false });
 
   const stage = (
-    <div className="flex-1 flex flex-col h-full overflow-hidden relative pb-safe" data-testid="blast-stage">
+    <div className="flex-1 flex flex-col h-full overflow-hidden supports-[overflow:clip]:overflow-clip relative pb-safe" data-testid="blast-stage">
       {/* Urgency vignette at low moves */}
       {movesRemaining <= 3 && !isComplete && (
         <div
@@ -359,7 +359,7 @@ export const BlastStage = memo(function BlastStage({
           board is as big as the stage's short side allows. */}
       <div
         className={cn(
-          'flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-1 min-h-0',
+          'relative flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-1 min-h-0',
           !isDesktopCanvas && 'shell:px-0',
           explosionShake && explosionShake >= 2 ? 'animate-neo-shake' :
           explosionShake === 1 ? 'animate-neo-wobble' :
@@ -489,7 +489,7 @@ export const BlastStage = memo(function BlastStage({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 10 }}
             transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-            className="px-4 max-w-[360px] md:max-w-[480px] mx-auto w-full shrink-0 pb-safe"
+            className="absolute inset-x-0 bottom-2 z-50 shell:static shell:shrink-0 [@media(max-height:740px)]:static [@media(max-height:740px)]:shrink-0 px-4 max-w-[360px] md:max-w-[480px] mx-auto w-full pb-safe"
             data-testid="blast-out-of-moves-notice"
           >
             <div
@@ -508,42 +508,7 @@ export const BlastStage = memo(function BlastStage({
         )}
       </AdaptiveAnimatePresence>
 
-      {/* 5b. Dead-end — mobile only */}
-      <AdaptiveAnimatePresence>
-        {noWordsRemaining && !isComplete && (
-          <AdaptiveMotion.div
-            initial={{ scale: 0.6, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.8, opacity: 0, y: 10 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-            className="px-4 max-w-[360px] md:max-w-[480px] mx-auto w-full shrink-0 pb-safe"
-            data-testid="blast-stuck-notice"
-          >
-            <div
-              className={cn(
-                'flex items-center justify-between gap-3 px-4 py-2.5',
-                'rounded-neo border-3 border-neo-black shadow-hard',
-                'bg-linear-to-r from-neo-purple via-neo-pink to-neo-purple',
-                'font-neo-display font-black uppercase tracking-wider text-sm text-neo-white',
-              )}
-              style={{ textShadow: '0 0 12px rgba(255,20,147,0.65)', boxShadow: '0 0 24px rgba(139,92,246,0.55), 3px 3px 0 #000' }}
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                <Lightbulb className="w-5 h-5 shrink-0" strokeWidth={2.75} />
-                <span className="truncate">{t('blast.stuck')}</span>
-              </div>
-              <Button
-                size="sm"
-                onClick={onShuffle}
-                className="border-2 border-neo-black shadow-hard-sm hover:shadow-hard active:shadow-hard-pressed bg-neo-lime text-neo-black font-neo-display font-black uppercase text-xs shrink-0"
-              >
-                <Shuffle className="h-3.5 w-3.5 me-1" strokeWidth={2.75} />
-                {t('blast.shuffle')}
-              </Button>
-            </div>
-          </AdaptiveMotion.div>
-        )}
-      </AdaptiveAnimatePresence>
+      <BlastStuckNotice noWordsRemaining={noWordsRemaining} isComplete={isComplete} isDeadEnd={isDeadEnd} onShuffle={onShuffle} t={t} />
 
       {/* Tile Guide modal */}
       <BlastTileGuide isOpen={showTileGuide} onClose={() => setShowTileGuide(false)} t={t} />

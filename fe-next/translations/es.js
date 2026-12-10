@@ -15196,6 +15196,7 @@ const es = {
       "clear": "¡LIMPIO!"
     },
     "milestone": {
+      "wave": "Oleada",
       "100": "¡100!",
       "250": "¡250!",
       "500": "¡500!",

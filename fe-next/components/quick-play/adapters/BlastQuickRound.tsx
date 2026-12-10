@@ -16,9 +16,12 @@
  *    the perfect total uses,
  *  - finishes on timer 0, dead-end, or board clear — whichever first.
  */
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useGameTimer } from '@/hooks/useGameTimer';
+import { useGameStartTelemetry } from '@/hooks/useGameStartTelemetry';
+import { trackGameEnd } from '@/utils/growthTracking';
+import { updateActiveGameExtras } from '@/utils/abandonOnPagehide';
 import { hashString } from '@/utils/dailyChallenge/prng';
 import { calculateWordScore } from '@/shared/utils/scoring';
 import { fromBlast } from './normalizeResult';
@@ -32,6 +35,7 @@ const BlastGame = dynamic(
 
 /** Identity used for the synthetic solo leaderboard (HUD score path). */
 export const BLAST_QUICK_SOLO_USERNAME = 'you';
+const QUICK_SUB_MODE = 'quick-blast';
 
 interface BlastQuickRoundProps {
   config: QuickRoundConfig;
@@ -52,6 +56,14 @@ export function BlastQuickRound({ config, onDone, onQuit }: BlastQuickRoundProps
   );
 
   const target = roundTarget(config);
+
+  const startedAtRef = useRef(0);
+  useEffect(() => { startedAtRef.current = Date.now(); }, []);
+  const startExtras = useMemo(() => ({ subMode: QUICK_SUB_MODE, sp_mode: QUICK_SUB_MODE, language: config.language }), [config.language]);
+  useGameStartTelemetry({ mode: 'blast', isGameActive: true, extras: startExtras });
+  useEffect(() => {
+    updateActiveGameExtras({ words_found: foundWords.length, sp_mode: QUICK_SUB_MODE, score: liveScore });
+  }, [foundWords.length, liveScore]);
 
   const finishRef = useRef<() => void>(() => undefined);
   const { remainingTime: remaining } = useGameTimer({
@@ -92,6 +104,7 @@ export function BlastQuickRound({ config, onDone, onQuit }: BlastQuickRoundProps
     doneRef.current = true;
     const words = wordsRef.current;
     const score = words.reduce((sum, w) => sum + calculateWordScore(w, 0), 0);
+    trackGameEnd('blast', score, words.length, true, Math.round((Date.now() - startedAtRef.current) / 1000), { subMode: QUICK_SUB_MODE });
     onDone(fromBlast({ score, wordsFound: words }, config));
   };
   finishRef.current = finish;

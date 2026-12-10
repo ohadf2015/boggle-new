@@ -41,6 +41,7 @@ import { useDictionaryCache } from '@/hooks/useDictionaryCache';
 import { useBlastCascade } from './hooks/useBlastCascade';
 import { useBlastWordHandler } from './hooks/useBlastWordHandler';
 import { useBlastSessionCoins } from './hooks/useBlastSessionCoins';
+import { useBlastAbandonProgress } from './hooks/useBlastAbandonProgress';
 import { useBlastGameEnd, type DeadEndFinaleTile } from './hooks/useBlastGameEnd';
 import { BlastContinueModal } from './BlastContinueModal';
 import { BlastLoadingGate, useBlastBoardWait } from './BlastLoadingGate';
@@ -72,6 +73,8 @@ interface BlastGameProps {
   waveNumber?: number;
   waveConfig?: WaveConfig;
   cumulativeScore?: number;
+  /** SP: words found in the run's earlier waves. */
+  wordsBeforeWave?: number;
   onWaveComplete?: (waveScore: number, waveWords: string[], clearPct: number, collected: { diamonds: number; bombs: number; gems?: BlastGemCounts }) => void;
   onGameEnd: (results: BlastResultsData) => void;
   onMPDeadEnd?: () => void;
@@ -113,6 +116,10 @@ interface BlastGameProps {
   onGridRetry?: () => void;
   /** Live MP only: ask the server for this player's board (a sent word was never acked). */
   onRequestBoard?: () => void;
+  /** Live MP only: ask the server for a fresh board (Shuffle). */
+  onRequestShuffle?: () => void;
+  /** The round is paused, so a dead board does not shuffle on its own. */
+  paused?: boolean;
   /** True when rendered as the center slot of the MP desktop shell. Collapses
    *  BlastStage's own desktop side-rails (rivals/word-area) so the board fills
    *  the slot and stops duplicating the shell's rails. */
@@ -132,7 +139,8 @@ export function BlastGame({
   mode = 'singleplayer',
   waveNumber = 1,
   waveConfig,
-  cumulativeScore: _cumulativeScore = 0,
+  cumulativeScore = 0,
+  wordsBeforeWave = 0,
   onWaveComplete,
   onGameEnd,
   onMPDeadEnd,
@@ -149,6 +157,8 @@ export function BlastGame({
   serverGrid,
   serverPointsOnly = false,
   onRequestBoard,
+  onRequestShuffle,
+  paused,
   remainingTime: _remainingTime,
   totalTime: _totalTime,
   leaderboard,
@@ -178,6 +188,7 @@ export function BlastGame({
     [waveNumber, isMultiplayer],
   );
 
+  const requestShuffleRef = useRef<(() => void) | undefined>(undefined);
   // Core engine
   const engine = useBlastEngine(config, {
     movesAllowed: waveConfig?.movesAllowed,
@@ -188,6 +199,16 @@ export function BlastGame({
     initialTileStates: isMultiplayer ? initialTileStates : undefined,
     mpInitialGrid: isMultiplayer ? serverGrid : undefined,
     minWordLength,
+    serverOwnsBoard: isMultiplayer && !!onRequestBoard,
+    onRequestShuffle: () => requestShuffleRef.current?.(),
+    paused,
+  });
+
+  useBlastAbandonProgress({
+    enabled: !isMultiplayer,
+    wordsBeforeWave,
+    waveWords: engine.gameState.wordsFound.length,
+    score: cumulativeScore + engine.gameState.score,
   });
 
   // Pre-game buff effects (wave-1, SP only): bomb seed, shield revive, combo2x score multiplier.
@@ -215,7 +236,14 @@ export function BlastGame({
   // Queue updates during cascade to prevent ref corruption mid-animation
   const pendingBoardUpdatesRef = useRef<Array<{ grid: LetterGrid; tileStates: BlastTileState[][]; clearedBy: string }>>([]);
   const blastBoardUpdate = useGameStore((s) => s.blastBoardUpdate);
-  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled } = useBlastServerSync({ enabled: isMultiplayer && !!onRequestBoard, username, onRequestBoard });
+  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled, requestShuffle } = useBlastServerSync({
+    enabled: isMultiplayer && !!onRequestBoard,
+    username,
+    onRequestBoard,
+    onRequestShuffle,
+    shuffleWanted: engine.noWordsRemaining && !paused && !engine.gameState.isComplete && !engine.gameState.isDeadEnd,
+  });
+  useEffect(() => { requestShuffleRef.current = requestShuffle; }, [requestShuffle]);
   useEffect(() => {
     if (!isMultiplayer || !blastBoardUpdate) return;
     const boardData = { grid: blastBoardUpdate.grid, tileStates: blastBoardUpdate.tileStates, clearedBy: blastBoardUpdate.clearedBy };

@@ -4,7 +4,7 @@
  * independent and the round ends on the timer).
  */
 import { describe, it, expect, vi } from 'vitest';
-import { refreshBlastBoardOnDeadEnd } from '../blastBoardRegen';
+import { refreshBlastBoardOnDeadEnd, MAX_SHUFFLE_REGENS } from '../blastBoardRegen';
 import { initBlastModeState, getOrInitPlayerBoard } from '../blastModeManager';
 import type { GameState } from '../gameState/types';
 
@@ -59,5 +59,52 @@ describe('refreshBlastBoardOnDeadEnd', () => {
     const outcome = refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', now: 11_000 });
     expect(outcome).toBe('recent');
     expect(getOrInitPlayerBoard(game.blastModeState!, 'Ada').refillCount).toBe(1);
+  });
+
+  function strandLoneTile(game: GameState, user: string) {
+    const board = getOrInitPlayerBoard(game.blastModeState!, user);
+    board.tileStates = board.tileStates.map((row, r) => row.map((t, c) => ({ ...t, isCleared: !(r === 0 && c === 0) })));
+    return board;
+  }
+
+  it('Given a solo room with a stuck board, When the player asks for a shuffle, Then they get a fresh board and the round goes on', () => {
+    const game = makeGame(['Ada']);
+    strandLoneTile(game, 'Ada');
+    const socket = { emit: vi.fn(), connected: true };
+    const outcome = refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 10_000, shuffle: true });
+    expect(outcome).toBe('regenerated');
+    expect(getOrInitPlayerBoard(game.blastModeState!, 'Ada').refillCount).toBe(1);
+  });
+
+  it('Given a board that still has words, When a shuffle request arrives, Then it is refused and the player is told to keep waiting', () => {
+    const game = makeGame(['Ada', 'Bo']);
+    const socket = { emit: vi.fn(), connected: true };
+    const outcome = refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 10_000, shuffle: true });
+    expect(outcome).toBe('recent');
+    expect(getOrInitPlayerBoard(game.blastModeState!, 'Ada').refillCount).toBe(0);
+    expect(socket.emit).toHaveBeenCalledWith('blastBoardUpdate', expect.objectContaining({ clearedBy: '__shuffle_wait__' }));
+  });
+
+  it('Given a board refreshed a moment ago, When a shuffle request arrives, Then the player is told to keep waiting', () => {
+    const game = makeGame(['Ada', 'Bo']);
+    const socket = { emit: vi.fn(), connected: true };
+    strandLoneTile(game, 'Ada');
+    refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 10_000, shuffle: true });
+    strandLoneTile(game, 'Ada');
+    socket.emit.mockClear();
+    const outcome = refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 11_000, shuffle: true });
+    expect(outcome).toBe('recent');
+    expect(socket.emit).toHaveBeenCalledWith('blastBoardUpdate', expect.objectContaining({ clearedBy: '__shuffle_wait__' }));
+  });
+
+  it('Given a player who has used up the shuffles for this round, When another stuck board is reported, Then no new board is dealt', () => {
+    const game = makeGame(['Ada']);
+    let now = 10_000;
+    for (let i = 0; i < 30; i++) {
+      strandLoneTile(game, 'Ada');
+      refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', now, shuffle: true });
+      now += 5_000;
+    }
+    expect(getOrInitPlayerBoard(game.blastModeState!, 'Ada').refillCount).toBe(MAX_SHUFFLE_REGENS);
   });
 });

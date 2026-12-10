@@ -94,6 +94,7 @@ const MILESTONE_TIERS: readonly MilestoneTier[] = [
 interface MilestoneConfig {
   score: number;
   label: string;
+  waveLabel?: string;
   tier: MilestoneTier;
 }
 
@@ -111,7 +112,7 @@ function getMilestoneConfig(
   const tier = MILESTONE_TIERS.find((m) => m.key === String(base))
     ?? MILESTONE_TIERS[MILESTONE_TIERS.length - 1];
   const label = t?.(`blast.milestone.${tier.key}`) || `${tier.key}!`;
-  return { score, label, tier };
+  return { score, label, waveLabel: t?.('blast.milestone.wave'), tier };
 }
 
 interface BlastScoreMilestoneProps {
@@ -178,7 +179,7 @@ export const BlastScoreMilestone = memo(function BlastScoreMilestone({ score, t,
             />
             <div className="flex flex-col items-start leading-none">
               <span className="font-black uppercase tracking-wider text-[11px] opacity-80">
-                {activeMilestone.label}
+                {activeMilestone.waveLabel && <>{activeMilestone.waveLabel} · </>}{activeMilestone.label}
               </span>
               <span className="font-black tabular-nums text-2xl tracking-tight">
                 {activeMilestone.score.toLocaleString()}

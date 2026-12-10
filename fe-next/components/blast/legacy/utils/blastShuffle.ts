@@ -18,6 +18,11 @@ function hasAdjacentLivePair(tiles: BlastTileState[][]): boolean {
   return false;
 }
 
+/** Whether any re-roll of the live letters could ever spell a word. */
+export function canShuffleRescue(tiles: BlastTileState[][], minWordLength: number): boolean {
+  return minWordLength <= 1 || hasAdjacentLivePair(tiles);
+}
+
 /**
  * Re-roll the live letters until at least one word can be played. Returns null
  * when no re-roll can help (live tiles too scattered, or the bounded attempts ran
@@ -31,7 +36,7 @@ export function shuffleForPlayableWord(
   nextLetter: () => string,
   foundWords: ReadonlySet<string> = new Set(),
 ): string[][] | null {
-  if (minWordLength > 1 && !hasAdjacentLivePair(tiles)) return null;
+  if (!canShuffleRescue(tiles, minWordLength)) return null;
   for (let attempt = 0; attempt < MAX_REROLLS; attempt++) {
     const candidate = grid.map((row, r) => row.map((cell, c) => (tiles[r]?.[c]?.isCleared ? cell : nextLetter())));
     if (hasValidWords(buildDeadEndGrid(candidate, tiles), '', checkWord, new Set(foundWords), minWordLength)) return candidate;

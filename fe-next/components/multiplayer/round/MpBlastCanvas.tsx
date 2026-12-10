@@ -7,6 +7,7 @@ import { GameLoadingFallback } from '@/components/ui/GameLoadingFallback';
 import { useBlastMultiplayerBridge } from '@/components/blast/legacy/hooks/useBlastMultiplayerBridge';
 import type { LetterGrid } from '@/shared/types/game';
 import { BLAST_RESYNC_REQUEST } from '@/shared/utils/blastServerSync';
+import { useTeacherPaused } from '@/hooks/useTeacherPause';
 
 const BlastGame = dynamic(
   () => import('@/components/blast/legacy/BlastGame').then((m) => ({ default: m.BlastGame })),
@@ -41,6 +42,8 @@ function MpBlastCanvasImpl({ grid, username, socket, totalTime, onQuit, onWordWi
   // usePlayerPhase) — the server re-emits startGame with the current board.
   const onGridRetry = useCallback(() => socket?.emit('requestGameState'), [socket]);
   const onRequestBoard = useCallback(() => socket?.emit(BLAST_RESYNC_REQUEST), [socket]);
+  const onRequestShuffle = useCallback(() => socket?.emit('blastDeadEnd', { shuffle: true }), [socket]);
+  const paused = useTeacherPaused();
   return (
     <BlastGame
       config={bridge.config}
@@ -60,6 +63,8 @@ function MpBlastCanvasImpl({ grid, username, socket, totalTime, onQuit, onWordWi
       isDesktopCanvas
       onGridRetry={onGridRetry}
       onRequestBoard={onRequestBoard}
+      onRequestShuffle={onRequestShuffle}
+      paused={paused}
     />
   );
 }
