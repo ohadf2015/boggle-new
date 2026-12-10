@@ -21,6 +21,8 @@ import { fromWordWheel, fromSurvival } from './normalizeResult';
 import { ghostsToWheelRivals } from '@/lib/quickPlay/ghostRivals';
 import { useHideNavigation } from '@/contexts/NavigationContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { QuickCoachHint } from './QuickRoundPops';
+import { isFirstRoundAssist, withFirstRoundAssist } from '@/lib/quickPlay/firstRoundAssist';
 
 // Classic runs the multiplayer board (InGameScreen) solo for everyone.
 const QuickClassicBoard = dynamic(() => import('./QuickClassicBoard'), { ssr: false });
@@ -95,15 +97,18 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
     [onDone]
   );
 
+  const playConfig = useMemo(() => withFirstRoundAssist(config), [config]);
+  const assist = isFirstRoundAssist(config);
   // Wheel + word-hunt rivals are finished targets ("N points to pass Ada"), so
   // they need no per-tick pacing — unlike the classic/blast boards, which race
-  // them live on the MP leaderboard.
+  // them live on the MP leaderboard. The teaching round drops rivals: a "6 ahead"
+  // pill on a board the player has not touched is why first rounds close.
   const selfUsername = t('mp.rivals.you');
-  const targetScore = roundTarget(config).score;
+  const targetScore = roundTarget(playConfig).score;
   const wheelRivals = useMemo(() => {
-    const rows = ghostsToWheelRivals(config.ghosts ?? [], targetScore, selfUsername);
+    const rows = ghostsToWheelRivals(playConfig.ghosts ?? [], targetScore, selfUsername);
     return rows.length > 0 ? rows : undefined;
-  }, [config.ghosts, targetScore, selfUsername]);
+  }, [playConfig.ghosts, targetScore, selfUsername]);
 
   const huntRivals = useMemo(
     () => wheelRivals?.map((r) => ({ username: r.name, score: r.score })),
@@ -116,9 +121,9 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
       return (
         <div className={STAGE_WHEEL} data-testid="quick-stage-wheel-rush">
           <WordWheelGame
-            puzzle={config.wheel as never}
-            duration={config.durationSec}
-            language={config.language as never}
+            puzzle={playConfig.wheel as never}
+            duration={playConfig.durationSec}
+            language={playConfig.language as never}
             hideCompetitive
             lessonHud
             // The wheel owns a rival pill + pass toasts already; hideCompetitive
@@ -130,41 +135,48 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
             onEffect={() => undefined}
             onValidateWord={async (word: string) => wordSet.current!.has(word.toLowerCase())}
             onComplete={(r: { wordsFound: string[]; score: number; timeSeconds: number }) =>
-              finish(fromWordWheel(r, config))
+              finish(fromWordWheel(r, playConfig))
             }
             onExit={onQuit}
           />
+          {assist && playConfig.hintWord ? <QuickCoachHint word={playConfig.hintWord} t={t} /> : null}
         </div>
       );
     }
-    case 'word-hunt':
+    case 'word-hunt': {
+      const hunt = (
+        <DailyWordHuntSurvival
+          grid={playConfig.grid}
+          puzzleNumber={0}
+          language={playConfig.language as never}
+          targetWord={playConfig.targetWord ?? ''}
+          practice={true}
+          rivals={huntRivals}
+          hideModeCoach={true}
+          onComplete={(r: { wordsDiscovered: Array<{ word: string }> }) =>
+            finish(fromSurvival(r, playConfig))
+          }
+          onQuit={onQuit}
+          quitStaysOnPage={true}
+          timeLimitSec={playConfig.durationSec}
+        />
+      );
       return (
         <div className={STAGE_HUNT} data-testid="quick-stage-word-hunt">
-          <QuickHuntLessonGate language={config.language as never}>
-            <DailyWordHuntSurvival
-              grid={config.grid}
-              puzzleNumber={0}
-              language={config.language as never}
-              targetWord={config.targetWord ?? ''}
-              practice={true}
-              rivals={huntRivals}
-              hideModeCoach={true}
-              onComplete={(r: { wordsDiscovered: Array<{ word: string }> }) =>
-                finish(fromSurvival(r, config))
-              }
-              onQuit={onQuit}
-              quitStaysOnPage={true}
-              timeLimitSec={config.durationSec}
-            />
-          </QuickHuntLessonGate>
+          {/* The blocking lesson is what word-hunt first-timers leave during
+              (bail median 10.5s, before the board). The named word replaces it. */}
+          {assist ? hunt : <QuickHuntLessonGate language={config.language as never}>{hunt}</QuickHuntLessonGate>}
+          {assist && playConfig.hintWord ? <QuickCoachHint word={playConfig.hintWord} t={t} /> : null}
         </div>
       );
+    }
     case 'blast':
       return (
         <div className={STAGE_FILL} data-testid="quick-stage-blast">
           <div className="relative flex h-full min-h-0 w-full flex-1 flex-col">
-            <BlastQuickRound config={config} onDone={finish} onQuit={onQuit} hideModeCoach />
+            <BlastQuickRound config={playConfig} onDone={finish} onQuit={onQuit} hideModeCoach />
           </div>
+          {assist && playConfig.hintWord ? <QuickCoachHint word={playConfig.hintWord} t={t} /> : null}
         </div>
       );
     case 'classic':
@@ -174,7 +186,7 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
          chrome, so there is deliberately no single-player fallback here. */
       return (
         <div className={STAGE_FILL} data-testid="quick-stage-classic">
-          <QuickClassicBoard config={config} onDone={finish} onQuit={onQuit} />
+          <QuickClassicBoard config={playConfig} onDone={finish} onQuit={onQuit} />
         </div>
       );
   }

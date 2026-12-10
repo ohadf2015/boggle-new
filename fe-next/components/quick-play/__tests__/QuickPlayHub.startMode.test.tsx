@@ -58,4 +58,18 @@ describe('QuickPlayHub start mode deep link', () => {
     await new Promise((r) => setTimeout(r, 30));
     expect(roundCalls()).toHaveLength(1);
   });
+
+  it('asks for a starter word only on a first uncoached round', async () => {
+    localStorage.removeItem('lexiclash_quick_guest_v1');
+    const { unmount } = render(<QuickPlayHub startMode="classic" />);
+    await waitFor(() => expect(roundCalls()).toHaveLength(1));
+    expect(JSON.parse(roundCalls()[0][1].body).firstRound).toBe(true);
+    unmount();
+
+    localStorage.setItem('lexiclash_quick_guest_v1', JSON.stringify({ history: [40] }));
+    render(<QuickPlayHub startMode="classic" />);
+    await waitFor(() => expect(roundCalls()).toHaveLength(2));
+    expect(JSON.parse(roundCalls()[1][1].body).firstRound).toBeUndefined();
+    localStorage.removeItem('lexiclash_quick_guest_v1');
+  });
 });

@@ -72,6 +72,14 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
     coachFinished.current = true;
     onDone(fromSinglePlayer({ score, wordsFound: words }, config));
   }, [coach, onDone, config]);
+  // Uncoached first round: the server named a word. Finish on it so a found
+  // word is not thrown away when the short clock ends. Coach keeps its own path.
+  const assistFinished = useRef(false);
+  const finishAssistRound = useCallback((score: number, words: string[]) => {
+    if (coach || !config.hintWord || assistFinished.current) return;
+    assistFinished.current = true;
+    onDone(fromSinglePlayer({ score, wordsFound: words }, config));
+  }, [coach, config, onDone]);
 
   // Golden tile: a word traced through it scores double. The server picked the
   // cell from the seed and prices it into the submit ceiling.
@@ -92,6 +100,9 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
         // clock is how first-timers who found a word still never finished.
         finishCoachRound(e.points, [e.word]);
       }
+      if (!coach && config.hintWord && e.validCount === 1) {
+        finishAssistRound(e.points, [e.word]);
+      }
       if (next?.kind === 'rare') {
         posthog.capture('rare_word_pop', { mode: config.mode, tier: next.tier, word_length: e.word.length });
       }
@@ -100,7 +111,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
       if (popTimer.current) clearTimeout(popTimer.current);
       popTimer.current = setTimeout(() => setPop(null), next.kind === 'first' ? 2200 : 1600);
     },
-    [coach, config.mode, config.language, finishCoachRound]
+    [coach, config.mode, config.language, config.hintWord, finishCoachRound, finishAssistRound]
   );
 
   const core = useSinglePlayerCore({
@@ -192,6 +203,9 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
   }, [coach, config.hintWord, core.grid, validCount]);
   const showPlantedHint =
     coach && !!config.hintWord && !!core.grid && validCount === 0 && (COACH_IDLE_HINT_SEC === 0 || showHint);
+  // Same first-paint word, without the coach clock or coach analytics.
+  const showAssistHint = !coach && !!config.hintWord && !!core.grid && validCount === 0;
+  const showWordHint = showPlantedHint || showAssistHint;
   const hintShownTracked = useRef(false);
   useEffect(() => {
     if (!showPlantedHint || hintShownTracked.current) return;
@@ -207,11 +221,11 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
   }, [coach, core.grid, validCount, finishCoachRound]);
 
   const coachHintPath = useMemo(() => {
-    if (!showPlantedHint || !config.hintWord || !core.grid) return undefined;
+    if (!showWordHint || !config.hintWord || !core.grid) return undefined;
     const path = findWordPath(config.hintWord, core.grid as unknown as LetterGrid, config.language as Language);
     if (!path || path.length < 2) return undefined;
     return path.map(({ row, col }) => ({ row, col }));
-  }, [showPlantedHint, config.hintWord, config.language, core.grid]);
+  }, [showWordHint, config.hintWord, config.language, core.grid]);
 
   const validWords = useMemo(
     () => (core.foundWords as Array<{ word: string; score: number; isValid: boolean | null }>).filter((w) => w.isValid !== false),
@@ -282,7 +296,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
       />
       </GameShell>
       {coach && validCount === 0 && !showPlantedHint && <QuickCoachIntro t={t} />}
-      {showPlantedHint && config.hintWord && <QuickCoachHint word={config.hintWord} t={t} />}
+      {showWordHint && config.hintWord && <QuickCoachHint word={config.hintWord} t={t} />}
       <QuickRoundPop pop={pop} t={t} />
     </div>
   );

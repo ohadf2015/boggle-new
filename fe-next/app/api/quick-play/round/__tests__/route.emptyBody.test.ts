@@ -51,4 +51,28 @@ describe('POST /api/quick-play/round body guard', () => {
     expect(res.status).toBe(200);
     expect(buildQuickRound).toHaveBeenCalledWith('classic', 'en', undefined);
   });
+
+  it('names one short word on a first round and still strips the word list', async () => {
+    buildQuickRound.mockResolvedValue({
+      seed: 's',
+      mode: 'classic',
+      words: ['elephant', 'cat', 'tone'],
+      hintWord: undefined,
+    });
+    const res = await POST(post(JSON.stringify({ mode: 'classic', language: 'en', firstRound: true })));
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.hintWord).toBe('cat');
+    expect(body.words).toBeUndefined();
+  });
+
+  it('does not replace a coach hint and does not hint a returning round', async () => {
+    buildQuickRound.mockResolvedValue({ seed: 's', mode: 'classic', words: ['cat', 'wet'], hintWord: 'planted' });
+    const coached = await POST(post(JSON.stringify({ mode: 'classic', language: 'en', firstRound: true })));
+    expect((await coached.json()).hintWord).toBe('planted');
+
+    buildQuickRound.mockResolvedValue({ seed: 's', mode: 'classic', words: ['cat', 'wet'] });
+    const returning = await POST(post(JSON.stringify({ mode: 'classic', language: 'en' })));
+    expect((await returning.json()).hintWord).toBeUndefined();
+  });
 });
