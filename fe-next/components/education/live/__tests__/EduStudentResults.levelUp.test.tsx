@@ -12,12 +12,13 @@ const controller = vi.hoisted(() => ({ current: null as unknown }));
 vi.mock('@/components/multiplayer/results/useMpResultsController', () => ({ useMpResultsController: () => controller.current }));
 vi.mock('@/components/results/ResultsFriendStatus', () => ({ ResultsFriendStatusProvider: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 const reward = vi.hoisted(() => ({ args: [] as unknown[] }));
-vi.mock('@/components/education/economy/useRoundReward', () => ({
-  useRoundReward: (gameCode: string | null, roundId: string | null) => {
+vi.mock('@/components/education/economy/useRoundReward', () => {
+  const useRoundReward = (gameCode: string | null, roundId: string | null) => {
     reward.args = [gameCode, roundId];
     return gameCode && roundId ? { gameCode, roundId, rarity: 'rare', xp: 35, itemId: 'hat', roundCash: 0, rank: 1, size: 2 } : null;
-  },
-}));
+  };
+  return { useRoundReward, useRoundRewardState: (gameCode: string | null, roundId: string | null) => ({ reveal: useRoundReward(gameCode, roundId), pending: false }) };
+});
 vi.mock('@/components/education/results/StudentChestBeat', () => ({
   StudentChestBeat: ({ reveal }: { reveal: { gameCode: string; roundId: string } }) => <div data-testid="chest-cta" data-code={reveal.gameCode} data-round={reveal.roundId} />,
 }));

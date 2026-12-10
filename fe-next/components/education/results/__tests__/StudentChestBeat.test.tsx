@@ -69,4 +69,11 @@ describe('StudentChestBeat', () => {
     render(<StudentChestBeat reveal={reveal} beat="done" reduceMotion t={t} />);
     expect(screen.getByTestId('edu-student-chest')).toHaveClass('edu-rays-dark', 'border-[3px]', 'border-neo-black');
   });
+
+  it('given the chest is still on its way, then a sealed chest holds its place and the payout area is already full height', () => {
+    render(<StudentChestBeat reveal={null} beat="done" reduceMotion={false} t={t} />);
+    expect(screen.getByTestId('edu-student-chest')).toHaveAttribute('data-phase', 'sealed');
+    expect(screen.queryByTestId('edu-student-chest-payout')).toBeNull();
+    expect(screen.getByTestId('edu-student-chest-result').className).toMatch(/min-h-/);
+  });
 });

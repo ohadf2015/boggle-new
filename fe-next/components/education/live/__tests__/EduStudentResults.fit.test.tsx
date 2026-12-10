@@ -6,9 +6,10 @@ import '@testing-library/jest-dom';
 const controller = vi.hoisted(() => ({ current: null as unknown }));
 vi.mock('@/components/multiplayer/results/useMpResultsController', () => ({ useMpResultsController: () => controller.current }));
 vi.mock('@/components/results/ResultsFriendStatus', () => ({ ResultsFriendStatusProvider: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
-vi.mock('@/components/education/economy/useRoundReward', () => ({
-  useRoundReward: (gameCode: string | null, roundId: string | null) => (gameCode && roundId ? { gameCode, roundId, rarity: 'rare', xp: 35, itemId: 'hat', roundCash: 0, rank: 1, size: 2 } : null),
-}));
+vi.mock('@/components/education/economy/useRoundReward', () => {
+  const useRoundReward = (gameCode: string | null, roundId: string | null) => (gameCode && roundId ? { gameCode, roundId, rarity: 'rare', xp: 35, itemId: 'hat', roundCash: 0, rank: 1, size: 2 } : null);
+  return { useRoundReward, useRoundRewardState: (gameCode: string | null, roundId: string | null) => ({ reveal: useRoundReward(gameCode, roundId), pending: false }) };
+});
 vi.mock('@/components/education/results/StudentChestBeat', () => ({ StudentChestBeat: () => <div data-testid="chest-cta" /> }));
 vi.mock('@/components/education/economy/RoundShop', () => ({ default: () => <div data-testid="round-shop" /> }));
 vi.mock('@/components/student/live/StudentMissedWords', () => ({ StudentMissedWords: ({ words }: { words: string[] }) => <div data-testid="missed" data-words={words.join(',')} /> }));

@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push, replace: push }), 
 vi.mock('@/components/multiplayer/results/useMpResultsController', () => ({ useMpResultsController: () => controller.current }));
 vi.mock('@/components/results/ResultsFriendStatus', () => ({ ResultsFriendStatusProvider: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 vi.mock('@/components/results/ResultsSocialSlot', () => ({ ResultsSocialSlot: () => <div data-testid="social-slot" /> }));
-vi.mock('@/components/education/economy/useRoundReward', () => ({ useRoundReward: () => null }));
+vi.mock('@/components/education/economy/useRoundReward', () => ({ useRoundReward: () => null, useRoundRewardState: () => ({ reveal: null, pending: false }) }));
 vi.mock('@/components/education/economy/RoundShop', () => ({ default: () => <div data-testid="round-shop" /> }));
 vi.mock('@/components/education/results/ClassModeBridgeCard', () => ({ ClassModeBridgeCard: () => <div data-testid="class-mode-bridge" /> }));
 vi.mock('@/components/education/live/useRival', () => ({ useRival: () => ({ rivalOutcome: null }) }));

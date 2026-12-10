@@ -277,7 +277,7 @@ export function AcademyHubView(props: AcademyHubViewProps) {
       data-chrome={hub.chrome}
       data-scale={hub.scale}
       ref={hubRef}
-      className="fixed inset-x-0 top-0 bottom-[var(--cookie-consent-height,0px)] overflow-hidden bg-edu-page text-edu-ink [&[data-covered]>main]:[content-visibility:hidden]"
+      className="fixed inset-0 overflow-hidden bg-edu-page text-edu-ink [&[data-covered]>main]:[content-visibility:hidden]"
     >
       {/* Inline position: a global landscape-phone rule forces every <main> to relative. */}
       <main className="absolute inset-0" style={{ position: 'absolute', inset: 0 }} aria-label={t('academy.student.mapLabel', 'Academy map')}>
@@ -332,7 +332,7 @@ export function AcademyHubView(props: AcademyHubViewProps) {
       </div>
 
       {noClass && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center px-4 pb-28 pt-24">
+        <div className="pointer-events-none absolute inset-0 z-20 flex -translate-y-[calc(var(--cookie-consent-height,0px)/2)] items-center px-4 pb-28 pt-24">
           <NoClassPanel />
         </div>
       )}
@@ -361,7 +361,8 @@ export function AcademyHubView(props: AcademyHubViewProps) {
           · hero · dock (end), all over the cloud band. */}
       <div
         className={cn(
-          'absolute inset-x-0 bottom-0 z-20',
+          // Lifted, not shrunk: a transform moves the chrome clear of the late cookie bar without re-fitting the map under it.
+          'absolute inset-x-0 bottom-0 z-20 -translate-y-[var(--cookie-consent-height,0px)]',
           rail
             ? 'ps-[max(0.5rem,env(safe-area-inset-left,0px))] pe-[max(0.5rem,env(safe-area-inset-right,0px))] pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)]'
             : 'px-3 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] sm:px-6 sm:pb-5',

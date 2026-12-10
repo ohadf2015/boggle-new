@@ -16,7 +16,8 @@ const SHAKE_MS = 600;
 const BURST_MS = 700;
 
 interface StudentChestBeatProps {
-  reveal: ClassroomChestReveal;
+  /** Null while the server has not answered yet: the chest stays sealed and keeps its full size. */
+  reveal: ClassroomChestReveal | null;
   beat: RevealBeat;
   reduceMotion: boolean;
   t: Translate;
@@ -42,14 +43,14 @@ function Payout({ reveal, t }: { reveal: ClassroomChestReveal; t: Translate }) {
 /** The round's chest inside the reveal: sealed while the rank and verdict land, then it shakes, bursts and pays out in place. */
 export function StudentChestBeat({ reveal, beat, reduceMotion, t }: StudentChestBeatProps) {
   const { playChestOpenSound } = useSoundEffects();
-  const [phase, setPhase] = useState<ChestPhase>(reduceMotion ? 'revealed' : 'sealed');
+  const [phase, setPhase] = useState<ChestPhase>(reduceMotion && reveal ? 'revealed' : 'sealed');
   const cued = useRef(false);
-  const due = beatReached(beat, 'chest');
+  const due = !!reveal && beatReached(beat, 'chest');
 
   useEffect(() => {
-    if (reduceMotion) setPhase('revealed');
+    if (reduceMotion && reveal) setPhase('revealed');
     else if (due) setPhase((p) => (p === 'sealed' ? 'shaking' : p));
-  }, [due, reduceMotion]);
+  }, [due, reduceMotion, reveal]);
 
   useEffect(() => {
     if (phase !== 'shaking' && phase !== 'bursting') return undefined;
@@ -70,22 +71,24 @@ export function StudentChestBeat({ reveal, beat, reduceMotion, t }: StudentChest
       data-phase={phase}
       className="relative flex flex-col items-center gap-1 overflow-hidden edu-rays-dark rounded-neo-lg border-[3px] border-neo-black px-2 pb-2.5 pt-2 text-edu-ink"
     >
-      {reveal.underdog && (
+      {reveal?.underdog && (
         <p data-testid="chest-comeback" className="relative z-10 rounded-full border-2 border-neo-black bg-neo-pink px-3 py-0.5 text-center font-neo-display text-sm font-black text-neo-black shadow-hard-sm">
           {t('economy.reward.comeback')}
         </p>
       )}
-      {reveal.bossWin && <p className="relative z-10 text-center font-neo-body text-xs font-bold">{t('classroomBoss.chestUpgraded')}</p>}
+      {reveal?.bossWin && <p className="relative z-10 text-center font-neo-body text-xs font-bold">{t('classroomBoss.chestUpgraded')}</p>}
       <div className="relative h-36 w-full sm:h-44">
         <div className="absolute inset-x-0 top-1/2 flex h-[min(64vw,32vh,320px)] -translate-y-1/2 scale-[0.55] sm:scale-[0.62]">
-          <ChestStage phase={phase} rarity={reveal.rarity} onTap={() => setPhase('revealed')} openLabel={t('economy.chest.open')} />
+          <ChestStage phase={phase} rarity={reveal?.rarity ?? 'common'} onTap={() => setPhase('revealed')} openLabel={t('economy.chest.open')} />
         </div>
       </div>
-      {phase === 'revealed' ? (
-        <Payout reveal={reveal} t={t} />
-      ) : (
-        <p className="relative font-neo-display text-lg font-black uppercase leading-none">{t('economy.reward.ready')}</p>
-      )}
+      <div data-testid="edu-student-chest-result" className="flex min-h-24 w-full flex-col items-center justify-center">
+        {phase === 'revealed' && reveal ? (
+          <Payout reveal={reveal} t={t} />
+        ) : (
+          <p className="relative font-neo-display text-lg font-black uppercase leading-none">{t('economy.reward.ready')}</p>
+        )}
+      </div>
     </div>
   );
 }

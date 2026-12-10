@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { ResultsFriendStatusProvider } from '@/components/results/ResultsFriendStatus';
 import { useMpResultsController, type MpResultsProps } from '@/components/multiplayer/results/useMpResultsController';
 import { useOpenLessonPractice } from '@/components/multiplayer/results/useOpenLessonPractice';
-import { useRoundReward } from '@/components/education/economy/useRoundReward';
+import { useRoundRewardState } from '@/components/education/economy/useRoundReward';
 import { rewardRoundId } from '@/shared/constants/classroomEconomy';
 import RoundShop from '@/components/education/economy/RoundShop';
 import { StudentRevealHero } from '@/components/education/results/StudentRevealHero';
@@ -112,7 +112,7 @@ function EduStudentResultsInner(props: EduStudentResultsProps) {
   });
   const xpGained = c.socketEvents?.xpGainedData ?? null;
   const beat = useStudentReveal(reduceMotion);
-  const reveal = useRoundReward(props.gameCode || null, rewardRoundId(props.gameSessionId, props.gameCode));
+  const { reveal, pending: chestPending } = useRoundRewardState(props.gameCode || null, rewardRoundId(props.gameSessionId, props.gameCode));
   const [claimedLevelUp, releaseLevelUp] = useClaimedLevelUp();
   // The level-up overlay waits for the chest to settle, so it reads as the last payoff, not an interruption.
   const levelUp = beat === STUDENT_REVEAL_FINAL ? claimedLevelUp : null;
@@ -176,7 +176,7 @@ function EduStudentResultsInner(props: EduStudentResultsProps) {
                   rival={rivalOutcome}
                   gap={gap}
                   reduceMotion={reduceMotion}
-                  chest={reveal ? <StudentChestBeat reveal={reveal} beat={beat} reduceMotion={reduceMotion} t={t} /> : null}
+                  chest={reveal || chestPending ? <StudentChestBeat reveal={reveal} beat={beat} reduceMotion={reduceMotion} t={t} /> : null}
                   t={t}
                 />
               </div>

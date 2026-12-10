@@ -12,9 +12,10 @@ const missedProps = vi.hoisted(() => ({ current: null as Record<string, unknown>
 const capture = vi.hoisted(() => vi.fn());
 vi.mock('@/components/multiplayer/results/useMpResultsController', () => ({ useMpResultsController: () => controller.current }));
 vi.mock('@/components/results/ResultsFriendStatus', () => ({ ResultsFriendStatusProvider: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
-vi.mock('@/components/education/economy/useRoundReward', () => ({
-  useRoundReward: (gameCode: string | null, roundId: string | null) => (gameCode && roundId ? { gameCode, roundId, rarity: 'rare', xp: 35, itemId: 'hat', roundCash: 0, rank: 1, size: 2 } : null),
-}));
+vi.mock('@/components/education/economy/useRoundReward', () => {
+  const useRoundReward = (gameCode: string | null, roundId: string | null) => (gameCode && roundId ? { gameCode, roundId, rarity: 'rare', xp: 35, itemId: 'hat', roundCash: 0, rank: 1, size: 2 } : null);
+  return { useRoundReward, useRoundRewardState: (gameCode: string | null, roundId: string | null) => ({ reveal: useRoundReward(gameCode, roundId), pending: false }) };
+});
 vi.mock('@/components/education/results/StudentChestBeat', () => ({
   StudentChestBeat: (p: Record<string, unknown>) => {
     chestProps.current = p;
