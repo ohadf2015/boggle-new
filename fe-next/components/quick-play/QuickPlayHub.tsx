@@ -335,7 +335,15 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
         // recentPct lets the server aim the rival field at THIS player: without
         // it a beginner passes nobody and a strong player passes everyone,
         // every round. Local history, so guests are covered too; 0 = unknown.
-        body: JSON.stringify({ mode, language, seed, recentPct: recentAveragePct() }),
+        body: JSON.stringify({
+          mode,
+          language,
+          seed,
+          recentPct: recentAveragePct(),
+          // First uncoached round only. The server names one short word; the
+          // adapter shortens the clock. Coach and challenges keep their boards.
+          ...(variant !== 'coach' && !activeChallenge && quickRoundsPlayed() === 0 ? { firstRound: true } : {}),
+        }),
       });
       if (!res.ok) {
         setRateLimited(res.status === 429);
