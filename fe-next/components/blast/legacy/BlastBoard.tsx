@@ -190,7 +190,7 @@ export const BlastBoard = memo(function BlastBoard({
   return (
     <div
       ref={containerRef}
-      className={`blast-board relative w-full aspect-square overflow-hidden${equippedBoardTheme ? ` cosmetic-board-${equippedBoardTheme.replace('board-', '')}` : ''}`}
+      className={`blast-board relative w-full aspect-square overflow-hidden supports-[overflow:clip]:overflow-clip${equippedBoardTheme ? ` cosmetic-board-${equippedBoardTheme.replace('board-', '')}` : ''}`}
       {...(equippedTileSkin && { 'data-tile-skin': equippedTileSkin.replace('tile-', '') })}
       style={{ contain: 'layout paint' }}
     >

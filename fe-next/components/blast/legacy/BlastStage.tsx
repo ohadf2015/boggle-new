@@ -275,7 +275,7 @@ export const BlastStage = memo(function BlastStage({
   const { currentId: microId } = useBlastMicroAchievements(microStateRef.current, { enabled: false });
 
   const stage = (
-    <div className="flex-1 flex flex-col h-full overflow-hidden relative pb-safe" data-testid="blast-stage">
+    <div className="flex-1 flex flex-col h-full overflow-hidden supports-[overflow:clip]:overflow-clip relative pb-safe" data-testid="blast-stage">
       {/* Urgency vignette at low moves */}
       {movesRemaining <= 3 && !isComplete && (
         <div
