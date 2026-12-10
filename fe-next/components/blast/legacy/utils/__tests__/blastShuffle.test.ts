@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { shuffleForPlayableWord } from '../blastShuffle';
+import { canShuffleRescue, shuffleForPlayableWord } from '../blastShuffle';
 import type { BlastTileState } from '../../types';
 
 const WORDS = new Set(['at', 'ta']);
@@ -40,5 +40,15 @@ describe('shuffleForPlayableWord', () => {
     const result = shuffleForPlayableWord(grid(), t, checkWord, 2, () => { calls++; return 'q'; });
     expect(result).toBeNull();
     expect(calls).toBeLessThanOrEqual(2 * 40);
+  });
+});
+
+describe('canShuffleRescue', () => {
+  it('is false when every live tile stands alone, so no re-roll can spell a word', () => {
+    expect(canShuffleRescue(tiles([[0, 0], [2, 2]]), 2)).toBe(false);
+  });
+
+  it('is true when two live tiles touch', () => {
+    expect(canShuffleRescue(tiles([[1, 1], [2, 2]]), 2)).toBe(true);
   });
 });
