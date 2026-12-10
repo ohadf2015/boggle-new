@@ -39,8 +39,8 @@ interface Props {
 
 export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props) {
   const { t } = useLanguage();
-  const { state, start, finish } = useArcadeRound(game);
   const [score, setScore] = useState(0);
+  const { state, start, finish, record } = useArcadeRound(game, score);
   const [roster, setRoster] = useState<string[] | null>(null);
   const [best, setBest] = useState<BestResult | null>(null);
   const [goal, setGoal] = useState<StarGoalView | null>(null);
@@ -72,16 +72,11 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
   );
   const [board, setBoard] = useState<ArcadeGameId | null>(null);
 
-  const end = useCallback(
-    (e: RoundEnd) => {
-      const solo = (e.players ?? 1) <= 1;
-      if (!solo) {
-        const prior = readBest(game);
-        setBest({ best: prior, previous: prior, verdict: null });
-      } else setBest(recordBest(game, e.score));
-      const stars = solo && e.stat !== undefined ? starsFor(game, e.stat) : null;
-      lastStars.current = stars;
-      setGoal(starsOn && stars !== null && e.stat !== undefined ? { game, stars, stat: e.stat, next: nextGoal(game, e.stat), bestStars: recordStars(game, stars) } : null);
+  const counted = useRef(-1);
+  const countEnd = useCallback(
+    (e: RoundEnd, stars: number | null) => {
+      if (counted.current === state.key) return;
+      counted.current = state.key;
       trackRoundEnded(game, {
         ...arms,
         players: e.players ?? 1,
@@ -92,9 +87,32 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
         won: e.won === true,
         seconds: Math.round((Date.now() - startedAt.current) / 1000),
       });
+    },
+    [game, arms, state.key],
+  );
+
+  const end = useCallback(
+    (e: RoundEnd) => {
+      const solo = (e.players ?? 1) <= 1;
+      if (!solo) {
+        const prior = readBest(game);
+        setBest({ best: prior, previous: prior, verdict: null });
+      } else setBest(recordBest(game, e.score));
+      const stars = solo && e.stat !== undefined ? starsFor(game, e.stat) : null;
+      lastStars.current = stars;
+      setGoal(starsOn && stars !== null && e.stat !== undefined ? { game, stars, stat: e.stat, next: nextGoal(game, e.stat), bestStars: recordStars(game, stars) } : null);
+      countEnd(e, stars);
       finish(e);
     },
-    [game, finish, starsOn, arms],
+    [game, finish, starsOn, countEnd],
+  );
+
+  const matchOver = useCallback(
+    (e: RoundEnd) => {
+      countEnd(e, null);
+      record(e);
+    },
+    [countEnd, record],
   );
 
   const again = useCallback(() => {
@@ -139,6 +157,7 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
         onRoster={setRoster}
         onScore={setScore}
         onEnd={end}
+        onOver={matchOver}
         holdStart={firstMove.variant === 'hold'}
         best={starsOn ? chase : null}
         onFirstMove={onFirstMove}

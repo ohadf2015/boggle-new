@@ -191,4 +191,22 @@ describe('dreidel hold-to-steer', () => {
     const g = newSpinGame(3, 'IL');
     expect(steer(g, 0, 0, 1 / 60)).toBe(false);
   });
+
+  it('Given every dreidel has stopped moving, then the round settles within two seconds instead of waiting out the spin', async () => {
+    const { Body } = await import('matter-js');
+    for (let seed = 1; seed <= 30; seed++) {
+      const g = newSpinGame(seed * 7919, 'world');
+      launch(g, 0, -600);
+      run(g, 1.5);
+      if (g.phase !== 'spinning') continue;
+      for (const t of g.tops) if (!t.letter) Body.setVelocity(t.body, { x: 0, y: 0 });
+      let waited = 0;
+      while (g.phase === 'spinning' && waited < 20) {
+        stepSpin(g, 1 / 60);
+        waited += 1 / 60;
+      }
+      expect(waited).toBeLessThan(2);
+    }
+  });
 });
+

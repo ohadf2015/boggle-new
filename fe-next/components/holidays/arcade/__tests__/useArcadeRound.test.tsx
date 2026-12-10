@@ -97,4 +97,28 @@ describe('useArcadeRound', () => {
     unmount();
     expect(fx.inGame).toHaveBeenLastCalledWith(false);
   });
+
+  it('Given the player leaves mid-round, then the round is reported as abandoned with its live score and an exit reason', () => {
+    const { rerender, unmount } = renderHook(({ score }) => useArcadeRound('spin', score), { initialProps: { score: 0 } });
+    rerender({ score: 420 });
+    unmount();
+    expect(fx.end).toHaveBeenCalledTimes(1);
+    expect(fx.end).toHaveBeenCalledWith('holiday-arcade-spin', 420, 1, false, expect.any(Number), expect.objectContaining({ reason: 'exit', roundId: expect.any(String) }));
+  });
+
+  it('Given a finished round, when the player leaves, then nothing more is reported', () => {
+    const { result, unmount } = renderHook(() => useArcadeRound('spin', 30));
+    act(() => result.current.finish({ score: 30 }));
+    unmount();
+    expect(fx.end).toHaveBeenCalledTimes(1);
+  });
+
+  it('Given a pass-and-play match reached its podium, then it counts as finished at once, and closing the podium reports nothing more', () => {
+    const { result, unmount } = renderHook(() => useArcadeRound('latke', 300));
+    act(() => result.current.record({ score: 300, players: 3 }));
+    expect(fx.end).toHaveBeenCalledWith('holiday-arcade-latke', 300, 3, true, expect.any(Number), expect.any(Object));
+    unmount();
+    expect(fx.end).toHaveBeenCalledTimes(1);
+  });
 });
+

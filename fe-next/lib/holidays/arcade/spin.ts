@@ -21,6 +21,8 @@ const GELT: Record<DreidelSide, number> = { nun: 0, gimel: 40, hei: 20, shin: 5,
 const FALL_SPIN = 4;
 const DECAY = 2.1;
 const MAX_ROUND_S = 16;
+const STILL_SPEED = 40;
+const STILL_RUSH = 12;
 const LANDED_S = 1.8;
 const MAX_FLICK = 950;
 const MIN_FLICK = 260;
@@ -260,9 +262,12 @@ export function stepSpin(g: SpinGame, dt: number): void {
     winner.place = 1;
     g.events.push({ type: 'winner', id: winner.id, you: winner.you });
   }
-  const rush = g.t > MAX_ROUND_S ? 4 : 1;
+  const pxPerSec = (t: Top) => Math.hypot(t.body.velocity.x, t.body.velocity.y) * 60;
+  // A still board can't clash any more: don't make the player watch the spins run down.
+  const still = live.every((t) => pxPerSec(t) < STILL_SPEED);
+  const rush = still ? STILL_RUSH : g.t > MAX_ROUND_S ? 4 : 1;
   for (const t of live) {
-    const speed = Math.hypot(t.body.velocity.x, t.body.velocity.y) * 60;
+    const speed = pxPerSec(t);
     const fast = t.place === 1 ? 3 : 1;
     t.spin = Math.max(0, t.spin - (DECAY + speed * 0.0015) * dt * rush * fast);
     t.angle += t.spin * dt;
