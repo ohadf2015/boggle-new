@@ -9,6 +9,7 @@ import { HqLoadError } from '../hq/HqLoadError';
 import { HomeSkeleton } from './HomeSkeleton';
 import { HOME_FIRST_FRAME, HOME_GREETING_ROW, HOME_GRID_BASE, HOME_MAIN_COLUMN } from './homeLayout';
 import { HomeGreeting } from './HomeGreeting';
+import { HomeSupplyLinks } from './HomeSupplyLinks';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -31,13 +32,15 @@ export interface TeacherHomeViewProps {
   proCard: ReactNode | null;
   /** Below the ready-made games: per-class seat counts and other things a teacher checks now and then. */
   footer?: ReactNode;
+  /** Affiliate supply links: the live Home only, never previews. */
+  supplies?: boolean;
   welcome?: ReactNode;
   children?: ReactNode;
 }
 
 export function TeacherHomeView({
   t, isRTL, revealRef, greeting, ready, error, onRetry, hasClasses, onboarding, desk,
-  sessions, accountBanner, alert = null, proCard, footer, welcome, children,
+  sessions, accountBanner, alert = null, proCard, footer, supplies = false, welcome, children,
 }: TeacherHomeViewProps) {
   const deskShown = ready && !error && hasClasses;
   return (
@@ -65,6 +68,7 @@ export function TeacherHomeView({
         {sessions}
         {deskShown && accountBanner ? <div data-testid="home-account-banner" className="min-w-0">{accountBanner}</div> : null}
         {deskShown && footer ? <div data-testid="home-footer" className="min-w-0">{footer}</div> : null}
+        {deskShown && supplies ? <HomeSupplyLinks /> : null}
       </div>
 
       {children}

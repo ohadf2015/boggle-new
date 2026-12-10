@@ -45,7 +45,7 @@ const AHEAD_OF_CODE = [
 ];
 
 const KEEP_IN_ENGLISH =
-  /LexiClash|Teacher Pro|Google Classroom|Google Workspace for Education|Education Plus|Google|Slack|Marketplace|WhatsApp|Word ?[Cc]raft|Blast|Blitz|CSV|TSV|ESL|SPED|CEFR|PDF|QR|email|Dolch|Fry|Kahoot|Gimkit|Blooket|Quizlet|Wordwall|Pro Exclusive|\b(?:Pro|XP|HP|MAX|VS|vs)\b/g;
+  /LexiClash|Shopli|Teacher Pro|Google Classroom|Google Workspace for Education|Education Plus|Google|Slack|Marketplace|WhatsApp|Word ?[Cc]raft|Blast|Blitz|CSV|TSV|ESL|SPED|CEFR|PDF|QR|email|Dolch|Fry|Kahoot|Gimkit|Blooket|Quizlet|Wordwall|Pro Exclusive|\b(?:Pro|XP|HP|MAX|VS|vs)\b/g;
 
 const SAME_WORD_AS_ENGLISH: Record<string, Set<string>> = {
   es: new Set(['min', 'pts', 'Top', 'Tutorial', 'Solo', 'Supernova', 'Combo']),

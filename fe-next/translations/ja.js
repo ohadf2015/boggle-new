@@ -24003,6 +24003,23 @@ const ja = {
       "both": "プロジェクター任意"
     },
     "home": {
+      "supplies": {
+        "title": "教室のことば遊びにあると便利なもの",
+        "items": {
+          "whiteboards": "ミニホワイトボード",
+          "timer": "ビジュアルタイマー",
+          "stickers": "ごほうびシール",
+          "letters": "マグネット文字"
+        },
+        "context": {
+          "whiteboards": "全員が見つけたことばを書いて、ボードを掲げます",
+          "timer": "ラウンドの残り時間が子どもにも見えます",
+          "stickers": "学期末にラウンドの勝者へ贈るごほうびに",
+          "letters": "ボードでいちばん長いことばをみんなで作ります"
+        },
+        "sold": "{orders}個以上販売",
+        "disclosure": "リンク先は私たちが運営するショッピングサイト「Shopli」です。少額の紹介料を受け取ります。"
+      },
       "regionLabel": "先生のホーム",
       "railLabel": "今週の様子とプラン",
       "weeklyReports": "週間レポート",
