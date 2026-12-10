@@ -14,4 +14,9 @@ describe('BlastStuckNotice', () => {
     render(<BlastStuckNotice noWordsRemaining isComplete={false} isDeadEnd onShuffle={() => {}} t={t} />);
     expect(screen.queryByTestId('blast-stuck-notice')).toBeNull();
   });
+
+  it('floats over the stage instead of pushing the board up when it appears', () => {
+    render(<BlastStuckNotice noWordsRemaining isComplete={false} isDeadEnd={false} onShuffle={() => {}} t={t} />);
+    expect(screen.getByTestId('blast-stuck-notice').className).toMatch(/\babsolute\b/);
+  });
 });

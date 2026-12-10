@@ -359,7 +359,7 @@ export const BlastStage = memo(function BlastStage({
           board is as big as the stage's short side allows. */}
       <div
         className={cn(
-          'flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-1 min-h-0',
+          'relative flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-1 min-h-0',
           !isDesktopCanvas && 'shell:px-0',
           explosionShake && explosionShake >= 2 ? 'animate-neo-shake' :
           explosionShake === 1 ? 'animate-neo-wobble' :
@@ -489,7 +489,7 @@ export const BlastStage = memo(function BlastStage({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 10 }}
             transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-            className="px-4 max-w-[360px] md:max-w-[480px] mx-auto w-full shrink-0 pb-safe"
+            className="absolute inset-x-0 bottom-2 z-50 px-4 max-w-[360px] md:max-w-[480px] mx-auto w-full pb-safe"
             data-testid="blast-out-of-moves-notice"
           >
             <div

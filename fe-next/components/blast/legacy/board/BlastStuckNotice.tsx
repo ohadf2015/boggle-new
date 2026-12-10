@@ -20,7 +20,7 @@ export function BlastStuckNotice({ noWordsRemaining, isComplete, isDeadEnd, onSh
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.8, opacity: 0, y: 10 }}
           transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-          className="px-4 max-w-[360px] md:max-w-[480px] mx-auto w-full shrink-0 pb-safe"
+          className="absolute inset-x-0 bottom-2 z-50 px-4 max-w-[360px] md:max-w-[480px] mx-auto w-full pb-safe"
           data-testid="blast-stuck-notice"
         >
           <div
