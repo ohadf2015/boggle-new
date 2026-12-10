@@ -8,7 +8,8 @@ import {
 } from '@/shared/utils/blastServerSync';
 
 export const BLAST_RESYNC_AFTER_MS = 1500;
-const SHUFFLE_ASKS_MAX = 5;
+const SHUFFLE_QUICK_ASKS = 5;
+const SHUFFLE_SLOW_ASK_MS = 5000;
 
 /**
  * Gates server board snapshots in live MP Blast and heals a board the server
@@ -20,11 +21,14 @@ export function useBlastServerSync({
   username,
   onRequestBoard,
   onRequestShuffle,
+  shuffleWanted = false,
 }: {
   enabled: boolean;
   username: string | undefined;
   onRequestBoard?: () => void;
   onRequestShuffle?: () => void;
+  /** The board is stuck and the round is live; the shuffle loop runs only while this holds. */
+  shuffleWanted?: boolean;
 }) {
   const stateRef = useRef(INITIAL_BLAST_SYNC);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -57,15 +61,22 @@ export function useBlastServerSync({
     shuffleAsksRef.current = 0;
   };
 
-  // The server answers a Shuffle it skips (rate limit, refresh window, lock) with nothing new, so keep asking until a fresh board lands.
+  const wantedRef = useRef(shuffleWanted);
+  useEffect(() => {
+    wantedRef.current = shuffleWanted;
+    if (!shuffleWanted) clearShuffle();
+  }, [shuffleWanted]);
+
+  // A skipped Shuffle (rate limit, refresh window, refused, dropped) brings no board, so keep asking until one lands.
   const askShuffle = useCallback(() => {
     shuffleAsksRef.current += 1;
     shuffleRef.current?.();
+    const delay = shuffleAsksRef.current < SHUFFLE_QUICK_ASKS ? BLAST_RESYNC_AFTER_MS : SHUFFLE_SLOW_ASK_MS;
     shuffleTimerRef.current = setTimeout(() => {
       shuffleTimerRef.current = null;
-      if (shuffleAsksRef.current < SHUFFLE_ASKS_MAX) askShuffle();
+      if (wantedRef.current) askShuffle();
       else shuffleAsksRef.current = 0;
-    }, BLAST_RESYNC_AFTER_MS);
+    }, delay);
   }, []);
 
   const requestShuffle = useCallback(() => {
@@ -83,7 +94,7 @@ export function useBlastServerSync({
 
   const receive = useCallback((clearedBy: string): boolean => {
     if (!enabled) return true;
-    if (clearedBy === BLAST_REGEN_CLEARED_BY || clearedBy === '__server_reconnect__') clearShuffle();
+    if (clearedBy === BLAST_REGEN_CLEARED_BY) clearShuffle();
     const { apply, state } = receiveBlastBoard(stateRef.current, clearedBy, username);
     stateRef.current = state;
     if (state.pending === 0) clearTimer();

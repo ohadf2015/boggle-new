@@ -76,8 +76,12 @@ describe('useBlastEngine — a dead board', () => {
     act(() => { vi.advanceTimersByTime(1600); });
     expect(result.current.noWordsRemaining).toBe(true);
     act(() => { result.current.startCascade(); });
+    expect(result.current.isCascading).toBe(true);
     act(() => { vi.advanceTimersByTime(2100); });
     expect(result.current.grid).toEqual(DEAD_GRID);
+    act(() => { result.current.stopCascade(); });
+    act(() => { vi.advanceTimersByTime(2100); });
+    expect(result.current.grid).not.toEqual(DEAD_GRID);
   });
 
   it('Given a quick-play round on the MP engine with no server behind it, When the player taps Shuffle, Then the letters re-roll and the round goes on', () => {

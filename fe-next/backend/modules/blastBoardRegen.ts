@@ -32,7 +32,7 @@ import { generateRichBoard } from '../utils/boardSelection.js';
 import logger from '../utils/logger.js';
 import { hasValidWords } from '@/components/blast/legacy/utils/blastDeadEndDetector';
 import { isValidWord } from '../dictionary.js';
-import { BLAST_RESYNC_CLEARED_BY } from '@/shared/utils/blastServerSync';
+import { BLAST_RESYNC_CLEARED_BY, BLAST_SHUFFLE_WAIT_CLEARED_BY } from '@/shared/utils/blastServerSync';
 
 /** Word search on a shrunken board only: few tiles keep it to a few thousand checks. */
 const SPARSE_BOARD_TILES = 12;
@@ -147,6 +147,13 @@ function refreshBoard(params: { gameCode: string; game: GameState; username: str
 
 /** A dead-end report this soon after a refresh was about the board it replaced. */
 const DEAD_END_STALE_MS = 3000;
+export const MAX_SHUFFLE_REGENS = 20;
+
+function isStuck(game: GameState, board: BlastPlayerBoard): boolean {
+  const lang = (game.language || 'en') as Language;
+  const checkWord = (w: string) => isValidWord(w.toLowerCase(), lang) !== false;
+  return isBlastBoardExhausted(board.tileStates, game.minWordLength ?? DEFAULT_MIN_WORD_LENGTH, { grid: board.grid, checkWord });
+}
 
 /**
  * A player's board has no word left. With anyone else in the room the round
@@ -169,12 +176,13 @@ export function refreshBlastBoardOnDeadEnd(params: {
   const board = getOrInitPlayerBoard(blastState, username);
   const lockKey = `${gameCode}:${username}`;
   const stale = board.regeneratedAt !== undefined && now - board.regeneratedAt < DEAD_END_STALE_MS;
-  if (stale || !tryBeginWaveAdvance(lockKey)) {
+  const refused = shuffle && (!isStuck(game, board) || (board.shuffleRegens ?? 0) >= MAX_SHUFFLE_REGENS);
+  if (stale || refused || !tryBeginWaveAdvance(lockKey)) {
     if (socket && board.grid && board.tileStates) {
       safeEmit(socket, 'blastBoardUpdate', {
         grid: board.grid,
         tileStates: board.tileStates,
-        clearedBy: BLAST_RESYNC_CLEARED_BY,
+        clearedBy: shuffle ? BLAST_SHUFFLE_WAIT_CLEARED_BY : BLAST_RESYNC_CLEARED_BY,
         word: '',
         clearedCount: 0,
         totalMoves: board.totalMoves ?? 0,
@@ -182,6 +190,7 @@ export function refreshBlastBoardOnDeadEnd(params: {
     }
     return 'recent';
   }
+  if (shuffle) board.shuffleRegens = (board.shuffleRegens ?? 0) + 1;
   try {
     refreshBoard({ gameCode, game, username, board, socket, now });
     logger.info('BLAST', `Dead end in ${gameCode} for ${username} — fresh board (refill #${board.refillCount})`);

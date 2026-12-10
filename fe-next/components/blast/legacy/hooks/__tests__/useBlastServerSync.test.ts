@@ -2,7 +2,7 @@
 import { renderHook, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useBlastServerSync, BLAST_RESYNC_AFTER_MS } from '../useBlastServerSync';
-import { BLAST_REGEN_CLEARED_BY, BLAST_RESYNC_CLEARED_BY } from '@/shared/utils/blastServerSync';
+import { BLAST_REGEN_CLEARED_BY, BLAST_RESYNC_CLEARED_BY, BLAST_SHUFFLE_WAIT_CLEARED_BY } from '@/shared/utils/blastServerSync';
 
 describe('useBlastServerSync', () => {
   beforeEach(() => vi.useFakeTimers());
@@ -61,7 +61,7 @@ describe('useBlastServerSync', () => {
   describe('Shuffle', () => {
     it('asks again when no fresh board comes back (rate-limited, inside the refresh window, lock held), and stops once one does', () => {
       const onRequestShuffle = vi.fn();
-      const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn(), onRequestShuffle }));
+      const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn(), onRequestShuffle, shuffleWanted: true }));
 
       act(() => result.current.requestShuffle());
       expect(onRequestShuffle).toHaveBeenCalledTimes(1);
@@ -77,9 +77,56 @@ describe('useBlastServerSync', () => {
 
     it('does not stack requests when Shuffle is tapped again while one is waiting', () => {
       const onRequestShuffle = vi.fn();
-      const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn(), onRequestShuffle }));
+      const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn(), onRequestShuffle, shuffleWanted: true }));
       act(() => { result.current.requestShuffle(); result.current.requestShuffle(); });
       expect(onRequestShuffle).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('Shuffle loop', () => {
+    const setup = (wanted: { v: boolean }) => {
+      const onRequestShuffle = vi.fn();
+      const hook = renderHook(({ w }) => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn(), onRequestShuffle, shuffleWanted: w }), { initialProps: { w: wanted.v } });
+      return { onRequestShuffle, hook };
+    };
+
+    it('keeps asking on a slow beat after the quick asks run out, until a fresh board lands', () => {
+      const { onRequestShuffle, hook } = setup({ v: true });
+      act(() => hook.result.current.requestShuffle());
+      act(() => { vi.advanceTimersByTime(BLAST_RESYNC_AFTER_MS * 5 + 10); });
+      const afterQuick = onRequestShuffle.mock.calls.length;
+      act(() => { vi.advanceTimersByTime(30_000); });
+      expect(onRequestShuffle.mock.calls.length).toBeGreaterThan(afterQuick);
+      act(() => { hook.result.current.receive(BLAST_REGEN_CLEARED_BY); });
+      const atRegen = onRequestShuffle.mock.calls.length;
+      act(() => { vi.advanceTimersByTime(30_000); });
+      expect(onRequestShuffle.mock.calls.length).toBe(atRegen);
+    });
+
+    it('a reconnect board does not end the wait while the board is still stuck', () => {
+      const { onRequestShuffle, hook } = setup({ v: true });
+      act(() => hook.result.current.requestShuffle());
+      act(() => { hook.result.current.receive('__server_reconnect__'); });
+      act(() => { vi.advanceTimersByTime(BLAST_RESYNC_AFTER_MS + 1); });
+      expect(onRequestShuffle).toHaveBeenCalledTimes(2);
+    });
+
+    it('stops asking once the board is live again, the round ends or the round pauses', () => {
+      const { onRequestShuffle, hook } = setup({ v: true });
+      act(() => hook.result.current.requestShuffle());
+      hook.rerender({ w: false });
+      act(() => { vi.advanceTimersByTime(60_000); });
+      expect(onRequestShuffle).toHaveBeenCalledTimes(1);
+    });
+
+    it('a keep-waiting reply changes nothing: words in flight stay pending and the board is not snapped back', () => {
+      const { hook } = setup({ v: true });
+      expect(hook.result.current.receive(BLAST_SHUFFLE_WAIT_CLEARED_BY)).toBe(false);
+      act(() => hook.result.current.noteSubmit());
+      let apply = true;
+      act(() => { apply = hook.result.current.receive(BLAST_SHUFFLE_WAIT_CLEARED_BY); });
+      expect(apply).toBe(false);
+      expect(hook.result.current.isSettled()).toBe(false);
     });
   });
 });

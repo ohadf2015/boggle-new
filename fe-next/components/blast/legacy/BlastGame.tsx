@@ -236,7 +236,13 @@ export function BlastGame({
   // Queue updates during cascade to prevent ref corruption mid-animation
   const pendingBoardUpdatesRef = useRef<Array<{ grid: LetterGrid; tileStates: BlastTileState[][]; clearedBy: string }>>([]);
   const blastBoardUpdate = useGameStore((s) => s.blastBoardUpdate);
-  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled, requestShuffle } = useBlastServerSync({ enabled: isMultiplayer && !!onRequestBoard, username, onRequestBoard, onRequestShuffle });
+  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled, requestShuffle } = useBlastServerSync({
+    enabled: isMultiplayer && !!onRequestBoard,
+    username,
+    onRequestBoard,
+    onRequestShuffle,
+    shuffleWanted: engine.noWordsRemaining && !paused && !engine.gameState.isComplete && !engine.gameState.isDeadEnd,
+  });
   useEffect(() => { requestShuffleRef.current = requestShuffle; }, [requestShuffle]);
   useEffect(() => {
     if (!isMultiplayer || !blastBoardUpdate) return;

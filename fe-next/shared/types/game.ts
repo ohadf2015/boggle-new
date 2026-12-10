@@ -476,6 +476,8 @@ export interface BlastPlayerBoard {
   refillCount: number;
   /** ms epoch of the last in-place refresh; a dead-end report right after one is stale. */
   regeneratedAt?: number;
+  /** Boards dealt for a Shuffle this round (capped). */
+  shuffleRegens?: number;
 }
 
 export interface BlastModeState {
