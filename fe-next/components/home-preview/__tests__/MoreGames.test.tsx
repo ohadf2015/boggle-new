@@ -3,33 +3,32 @@ import { render, screen } from '@testing-library/react';
 import { MoreGames } from '../MoreGames';
 
 describe('MoreGames', () => {
-  it('given the home, then every mode the old home linked to is still one tap away', () => {
+  it('given the home, then the kept modes are one tap away and the retired ones are off the shelf', () => {
     render(<MoreGames lang="sv" t={(k) => k} />);
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(
-      expect.arrayContaining(['/sv/word-tower', '/sv/blast', '/sv/word-craft', '/sv/connections', '/sv/adventure', '/sv/brain']),
-    );
+    expect(hrefs).toEqual(expect.arrayContaining(['/sv/word-tower', '/sv/blast', '/sv/connections', '/sv/quick-play?weekly=1']));
+    for (const gone of ['/sv/word-craft', '/sv/adventure', '/sv/brain']) expect(hrefs).not.toContain(gone);
   });
 
   it('given a phone, then the cards load one still frame each and only desktop gets the animated mascots', () => {
     const { container } = render(<MoreGames lang="he" t={(k) => k} />);
     const imgs = screen.getAllByTestId('hp-game-art') as HTMLImageElement[];
-    expect(imgs.length).toBe(4);
+    expect(imgs.length).toBe(1);
     for (const img of imgs) expect(img.getAttribute('src')).toMatch(/^\/mascot\/stills\/.+\.webp$/);
     const sources = Array.from(container.querySelectorAll('picture source'));
-    expect(sources).toHaveLength(4);
+    expect(sources).toHaveLength(1);
     for (const s of sources) expect(s.getAttribute('media')).toBe('(min-width: 1024px)');
   });
 
-  it('given the shelf, then modes run strongest first and only the weekly and tower daily stay under More', () => {
+  it('given the shelf, then modes run strongest first and only the tower daily stays under More', () => {
     render(<MoreGames lang="en" t={(k) => k} />);
     expect(screen.getByTestId('hp-games-more').tagName).toBe('DETAILS');
     expect(screen.queryByTestId('hp-games-more-tower')).toBeNull();
-    expect(screen.getByTestId('hp-games-more-weekly').getAttribute('href')).toBe('/en/quick-play?weekly=1');
+    expect(screen.queryByTestId('hp-games-more-weekly')).toBeNull();
     expect(screen.getByTestId('hp-games-more-tower-daily').getAttribute('href')).toBe('/en/word-tower/daily');
     const shelf = screen.getByTestId('hp-games').querySelector('ul')!;
     const shelfHrefs = Array.from(shelf.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(shelfHrefs).toEqual(['/en/blast', '/en/connections', '/en/word-tower', '/en/adventure', '/en/word-craft', '/en/brain']);
+    expect(shelfHrefs).toEqual(['/en/blast', '/en/connections', '/en/word-tower', '/en/quick-play?weekly=1']);
   });
 
   it('given every still, then the file exists and stays small', async () => {

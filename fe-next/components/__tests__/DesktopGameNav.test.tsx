@@ -120,7 +120,6 @@ describe('DesktopGameNav navigation targets', () => {
       ['nav.home', '/en'],
       ['nav.play', '/en/multiplayer'],
       ['nav.daily', '/en/daily'],
-      ['nav.adventure', '/en/adventure'],
       ['nav.leaderboard', '/en/leaderboard'],
       ['nav.friends', '/en/friends'],
       ['education.nav.forTeachers', '/en/education'],
@@ -134,9 +133,8 @@ describe('DesktopGameNav navigation targets', () => {
     }
   });
 
-  it('marks the Adventure tab active on adventure routes', () => {
-    mockPathname = '/en/adventure/world/3';
-    const { getByText } = render(<DesktopGameNav />);
-    expect(getByText('nav.adventure').closest('button')).toHaveAttribute('aria-current', 'page');
+  it('has no Adventure tab (off the menus since the Dec 10 mode audit)', () => {
+    const { queryByText } = render(<DesktopGameNav />);
+    expect(queryByText('nav.adventure')).toBeNull();
   });
 });

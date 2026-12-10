@@ -40,6 +40,8 @@ import { QuickLeaderboardCard } from './QuickLeaderboardCard';
 import { celebrationTier } from './celebrationTier';
 import { QuickHeroRank } from './QuickHeroRank';
 import { QuickRoundLuckStamp } from './QuickRoundLuckStamp';
+import { QuickTodayPlan } from './QuickTodayPlan';
+import { useTodayPlan } from './useTodayPlan';
 import { quickRank } from './quickRank';
 import { NODE_COLORS } from './modeColors';
 import type { QuickGhostRival } from '@/lib/quickPlay/ghostRivals';
@@ -233,6 +235,9 @@ export function QuickPlayResults({
     };
   }, [language]);
 
+  const today = useTodayPlan(language, result.mode);
+  const showPlan = today.daily !== undefined;
+
   const modeColor = NODE_COLORS[result.mode];
   const wordList: CollectedWord[] =
     collected.length > 0 ? collected : (result.words ?? []).map((w) => ({ word: w.word, score: w.score, isNew: false }));
@@ -364,7 +369,11 @@ export function QuickPlayResults({
               </p>
             )}
 
-            <QuickHeroRank totalPoints={outcome.totalPoints} animate={animate} />
+            {showPlan ? (
+              <QuickTodayPlan plan={today.plan} streak={today.streak} />
+            ) : (
+              <QuickHeroRank totalPoints={outcome.totalPoints} animate={animate} />
+            )}
 
             {outcome.luck && <QuickRoundLuckStamp luck={outcome.luck} mode={result.mode} signedIn={!isGuest} t={t} />}
             <RewardLine
@@ -477,6 +486,7 @@ export function QuickPlayResults({
         onChallenge={onChallenge}
         shine={animate}
         isGuest={isGuest}
+        daily={today.daily}
       />
     </div>
   );

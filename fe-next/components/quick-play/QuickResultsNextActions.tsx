@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, RotateCcw, Swords } from 'lucide-react';
+import Link from 'next/link';
+import { CalendarCheck, Check, RotateCcw, Swords } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { ResultsNextBar } from '@/components/results/stage/ResultsNextBar';
@@ -22,9 +23,16 @@ export function QuickResultsCtaBar({
   onNextRound,
   onChallenge,
   shine,
+  daily,
 }: {
   /** The mode just played; when given, the next-mode chips pin above the button. */
   currentMode?: QuickMode;
+  /**
+   * Today's next daily game. Takes the chips' place: in solo quick play a
+   * player switched mode after 3% of boards, and the daily is what brings
+   * players back (3% vs 23% back within a week).
+   */
+  daily?: { label: string; href: string; onClick: () => void };
   onNextRound: (mode?: WheelSelection) => void;
   /** Resolves with the share outcome so the bar can confirm a copy. */
   onChallenge: () => Promise<unknown> | void;
@@ -54,7 +62,21 @@ export function QuickResultsCtaBar({
       testId="quick-results-cta-bar"
       shine={shine}
       clearAdBand
-      top={currentMode ? <QuickResultsModeSwitch currentMode={currentMode} onNextRound={onNextRound} compact /> : undefined}
+      top={
+        daily ? (
+          <Link
+            href={daily.href}
+            onClick={daily.onClick}
+            data-testid="quick-results-daily"
+            className="flex h-[56px] w-full items-center justify-center gap-2 rounded-2xl border-[3px] border-black bg-neo-cyan px-3 font-neo-display text-lg font-bold text-black shadow-hard active:translate-y-0.5 active:shadow-none"
+          >
+            <CalendarCheck className="h-6 w-6 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+            <span className="truncate">{daily.label}</span>
+          </Link>
+        ) : currentMode ? (
+          <QuickResultsModeSwitch currentMode={currentMode} onNextRound={onNextRound} compact />
+        ) : undefined
+      }
       primary={{
         // Straight to a fresh board in the SAME mode: no menu, no spin. The mode
         // chips above stay for a switch; Random is one of them.

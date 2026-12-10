@@ -4,6 +4,10 @@ import { QuickPlayResults } from '../QuickPlayResults';
 import type { QuickRoundResult, QuickSubmitOutcome } from '../types';
 
 // --- Mocks ---
+vi.mock('../useTodayPlan', () => ({
+  // Day already cleared: these tests cover the screen without today's plan.
+  useTodayPlan: () => ({ plan: { steps: [], requiredDone: 2, requiredTotal: 2, next: null }, streak: 0 }),
+}));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, language: 'en' }),
 }));

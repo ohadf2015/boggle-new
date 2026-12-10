@@ -23,6 +23,6 @@ describe('home below the fold', () => {
     const cards = Array.from(shelf.querySelectorAll('a')) as HTMLElement[];
     expect(cards.length).toBeGreaterThan(0);
     cards.forEach(expectChunky);
-    expectChunky(screen.getByTestId('hp-games-more-weekly'));
+    expectChunky(screen.getByTestId('hp-games-more-tower-daily'));
   });
 });

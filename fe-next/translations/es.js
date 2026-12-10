@@ -2585,6 +2585,16 @@ const es = {
   "quickLoop": {
     "nextBoard": "Siguiente tablero",
     "moreGames": "Más juegos",
+    "todayPlan": {
+      "title": "El plan de hoy",
+      "board": "Un tablero rápido",
+      "minutes": "{n} min",
+      "now": "Ahora",
+      "done": "Hecho",
+      "count": "{done} de {total} hechos hoy. Termina ambos y el día queda completo.",
+      "cta": "Hoy: {game}",
+      "ctaTimed": "Hoy: {game} · {n} min"
+    },
     "pop": {
       "firstWord": "¡{word}! ¡Primera palabra!",
       "clockStarts": "El reloj empieza ahora",

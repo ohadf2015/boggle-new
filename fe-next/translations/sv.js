@@ -2585,6 +2585,16 @@ const sv = {
   "quickLoop": {
     "nextBoard": "Nästa bräde",
     "moreGames": "Fler spel",
+    "todayPlan": {
+      "title": "Dagens plan",
+      "board": "Ett snabbt bräde",
+      "minutes": "{n} min",
+      "now": "Nu",
+      "done": "Klar",
+      "count": "{done} av {total} klara idag. Klara båda så är dagen klar.",
+      "cta": "Idag: {game}",
+      "ctaTimed": "Idag: {game} · {n} min"
+    },
     "pop": {
       "firstWord": "{word}! Första ordet!",
       "clockStarts": "Klockan startar nu",
