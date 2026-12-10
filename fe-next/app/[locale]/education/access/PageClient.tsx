@@ -190,7 +190,6 @@ export function PageClient() {
               happens to carry a `from` needs their status, not this. */}
           {showPitch && !handingOff && <AccessRedirectNotice from={redirectedFrom} />}
 
-          {/* No `priority`: the h1 is the LCP; the mascot is a fixed box, so it never shifts it. */}
           {showPitch && (
             <div aria-hidden="true" dir="ltr" data-testid="access-art" className="relative isolate mx-auto flex h-[176px] sm:h-[232px] w-full max-w-[19rem] items-end justify-center sm:max-w-[25rem]">
               <span data-testid="access-stage" className="absolute bottom-1 left-1/2 -z-10 h-9 w-44 -translate-x-1/2 rounded-[50%] border-[3px] border-neo-black bg-neo-cyan shadow-edu-lip sm:h-11 sm:w-60" />
@@ -202,6 +201,8 @@ export function PageClient() {
                   width={1024}
                   height={1024}
                   sizes="250px"
+                  preload
+                  fetchPriority="high"
                   data-testid="access-mascot"
                   className="-mb-3 h-[180px] w-[180px] drop-shadow-[0_4px_0_black] sm:-mb-5 sm:h-[250px] sm:w-[250px]"
                 />
