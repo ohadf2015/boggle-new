@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
 import { generatePageMetadata } from '@/lib/seo/generatePageMetadata';
 import { hasSupabaseSessionCookie } from '@/lib/auth/hasSessionCookie';
 import { ACADEMY_MAP_SIZES, academyMapSrc } from '@/components/student/academy/academyMapArt';
@@ -21,21 +22,12 @@ const MAP_ART = [
 
 export default async function StudentPage() {
   // The map is the LCP but mounts only after auth and class reads; fetch it meanwhile.
-  const signedIn = hasSupabaseSessionCookie((await cookies()).getAll().map((c) => c.name));
-  return (
-    <>
-      {signedIn &&
-        MAP_ART.map(([art, media]) => (
-          <link
-            key={art}
-            rel="preload"
-            as="image"
-            imageSrcSet={getImageProps({ src: academyMapSrc(art), alt: '', fill: true, sizes: ACADEMY_MAP_SIZES }).props.srcSet}
-            imageSizes={ACADEMY_MAP_SIZES}
-            media={media}
-          />
-        ))}
-      <StudentPageClient />
-    </>
-  );
+  // ReactDOM.preload, not a <link> in the body: hydration drops that element and aborts the download.
+  if (hasSupabaseSessionCookie((await cookies()).getAll().map((c) => c.name))) {
+    for (const [art, media] of MAP_ART) {
+      const { src, srcSet } = getImageProps({ src: academyMapSrc(art), alt: '', fill: true, sizes: ACADEMY_MAP_SIZES }).props;
+      preload(src, { as: 'image', imageSrcSet: srcSet, imageSizes: ACADEMY_MAP_SIZES, media });
+    }
+  }
+  return <StudentPageClient />;
 }
