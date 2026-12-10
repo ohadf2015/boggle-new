@@ -32,6 +32,46 @@ assert "unconfigured server → returns 0 (non-fatal)" "[ $RC2 -eq 0 ]"
 assert "unconfigured server → prints skip"           "[[ \"\$OUT2\" == *skip* ]]"
 rm -f "$TMP"
 
+echo "── mcp-probe: probe_posthog_auth (REST auth surface, stubbed curl) ──"
+# THE 2026-12-09 SURFACE: the personal API key 403'd (authentication_failed) for
+# 10+ days while posthog-query.sh's exit-0 {"error":...} made every PostHog lane
+# ship blind. A revoked/rotated key must be a loud fail:auth, never ok/transport.
+PHBIN=$(mktemp -d -t phprobe.XXXXXX)
+trap 'rm -rf "$PHBIN"' EXIT
+mkcurl() { # mkcurl <printed-stdout> [rc]
+  printf '#!/bin/bash\nprintf "%%s" "%s"\nexit %s\n' "$1" "${2:-0}" > "$PHBIN/curl"
+  chmod +x "$PHBIN/curl"
+}
+export POSTHOG_HOST="https://eu.posthog.com"
+export POSTHOG_PERSONAL_API_KEY="phx_test"
+
+mkcurl "200"
+OUT=$(PATH="$PHBIN:$PATH" probe_posthog_auth); RC=$?
+assert "HTTP 200 → ok"                          "[ $RC -eq 0 ]"
+assert "HTTP 200 → prints ok"                   "[[ \"\$OUT\" == \"posthog auth probe: ok\" ]]"
+
+mkcurl "403"
+OUT=$(PATH="$PHBIN:$PATH" probe_posthog_auth); RC=$?
+assert "HTTP 403 (THE incident) → returns 1"    "[ $RC -eq 1 ]"
+assert "HTTP 403 → fail:auth, NOT ok/transport" "[[ \"\$OUT\" == *fail:auth* && \"\$OUT\" != *ok* && \"\$OUT\" != *transport* ]]"
+
+mkcurl "401"
+OUT=$(PATH="$PHBIN:$PATH" probe_posthog_auth); RC=$?
+assert "HTTP 401 → fail:auth"                   "[[ \"\$OUT\" == *fail:auth* ]]"
+
+mkcurl "000" 7
+OUT=$(PATH="$PHBIN:$PATH" probe_posthog_auth); RC=$?
+assert "curl rc 7 (unreachable) → fail:transport, not auth" "[ $RC -eq 1 ] && [[ \"\$OUT\" == *fail:transport* && \"\$OUT\" != *fail:auth* ]]"
+
+mkcurl "503"
+OUT=$(PATH="$PHBIN:$PATH" probe_posthog_auth); RC=$?
+assert "HTTP 503 (blip) → fail:transport, not auth" "[[ \"\$OUT\" == *fail:transport* && \"\$OUT\" != *fail:auth* ]]"
+
+unset POSTHOG_PERSONAL_API_KEY
+OUT=$(PATH="$PHBIN:$PATH" probe_posthog_auth); RC=$?
+assert "unset key → skip, non-fatal (rc 0)"     "[ $RC -eq 0 ] && [[ \"\$OUT\" == *skip* ]]"
+export POSTHOG_PERSONAL_API_KEY="phx_test"
+
 echo
 echo "mcp-probe: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

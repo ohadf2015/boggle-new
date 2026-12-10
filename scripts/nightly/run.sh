@@ -391,6 +391,27 @@ done
 log "$MCP_PROBE_LINE"
 [[ "$MCP_PROBE_LINE" == *fail:* ]] && tg_alert "⚠️ nightly preflight — $MCP_PROBE_LINE after ${_probe_try} attempt(s) (lanes 01/02 supabase fixes will degrade to REST/skip)"
 
+# --- PostHog personal-key auth probe (observability) -------------------------
+# Same contract as the supabase probe above: pin the auth-surface verdict in the
+# run log BEFORE lanes run. The 2026-12-09 miss: the personal API key 403'd
+# (authentication_failed) for 10+ days while posthog-query.sh's exit-0
+# {"error":...} output made every PostHog lane ship blind (quick-play funnel
+# verification blocked, P1). fail:auth is NOT retried (a 401/403 won't self-heal
+# — the key must be rotated); only transport blips retry, like the supabase probe.
+PH_PROBE_LINE="$(probe_posthog_auth)" || true
+_ph_try=1; _ph_max="${NIGHTLY_PROBE_RETRIES:-3}"; _ph_slp="${NIGHTLY_PROBE_RETRY_SLEEP:-10}"
+while [[ "$PH_PROBE_LINE" == *fail:transport* && "$_ph_try" -lt "$_ph_max" ]]; do
+  log "posthog auth probe: $PH_PROBE_LINE — attempt $_ph_try/$_ph_max (blip?), retrying in ${_ph_slp}s"
+  sleep "$_ph_slp"
+  _ph_try=$((_ph_try+1))
+  PH_PROBE_LINE="$(probe_posthog_auth)" || true
+done
+log "$PH_PROBE_LINE"
+[[ "$PH_PROBE_LINE" == *fail:auth* ]] \
+  && tg_alert "🚨 nightly preflight — PostHog personal API key INVALID ($PH_PROBE_LINE). ACTION REQUIRED: rotate at https://app.posthog.com/me/settings → Personal API keys, update ~/.config/lexi-nightly/env (POSTHOG_PERSONAL_API_KEY). PostHog lanes (triage/perf/engagement/telemetry) ship BLIND until then — this is the 2026-12-09 P1 (quick-play funnel verification blocked)."
+[[ "$PH_PROBE_LINE" == *fail:transport* ]] \
+  && tg_alert "⚠️ nightly preflight — $PH_PROBE_LINE after ${_ph_try} attempt(s) (posthog reachability; PostHog lanes degrade to REST/skip)"
+
 # --- run lanes -------------------------------------------------------------
 # Ordered PRIORITY-FIRST (2026-06-23). The shared Claude usage window can drain mid-run
 # (rc=75 cutoffs, see circuit breaker below), so the lanes the founder most wants must run
