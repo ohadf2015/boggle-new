@@ -10,8 +10,8 @@ describe('capCheckoutRequestsTrial', () => {
     expect(capCheckoutRequestsTrial({ trialUsed: true, accessTrialEnded: false, hasPro: false })).toBe(false);
   });
 
-  it('sends trial:false after the free access window has ended', () => {
-    expect(capCheckoutRequestsTrial({ trialUsed: false, accessTrialEnded: true, hasPro: false })).toBe(false);
+  it('still asks for a Polar trial after the free access window ended', () => {
+    expect(capCheckoutRequestsTrial({ trialUsed: false, accessTrialEnded: true, hasPro: false })).toBe(true);
   });
 
   it('does not offer a trial to a teacher who already has Pro', () => {

@@ -57,10 +57,11 @@ export function hasProAccess(state: { hasPro: boolean; accessTrialExpires: strin
 }
 
 /**
- * The at-cap wall should open a trial checkout unless we already know the
- * teacher cannot have one. The checkout route still refuses a second trial
- * (`polarTrialBlocked`); sending `trial: false` here is what charged a teacher
- * who had never trialed.
+ * The at-cap wall should open a trial checkout unless a Polar trial was
+ * already used or the teacher already has Pro. An ended free access window
+ * never took a card — treating it as "no trial" is what showed a $9 button
+ * and posted `trial: false` for capped teachers. The checkout route still
+ * refuses a second Polar trial (`polarTrialBlocked`).
  */
 export function capCheckoutRequestsTrial(state: {
   trialUsed?: boolean;
@@ -69,7 +70,6 @@ export function capCheckoutRequestsTrial(state: {
 }): boolean {
   if (state.hasPro === true) return false;
   if (state.trialUsed === true) return false;
-  if (state.accessTrialEnded === true) return false;
   return true;
 }
 
