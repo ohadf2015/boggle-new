@@ -214,7 +214,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
       gameOverRef.current = true;
       onEffect({ type: 'gameComplete', score: scoreRef.current });
       playEpicVictorySound();
-      trackGameEnd('word-wheel', scoreRef.current, wordsFoundRef.current.length, true, duration, { isWinner: wordsFoundRef.current.length > 0 });
+      if (!hideCompetitive) trackGameEnd('word-wheel', scoreRef.current, wordsFoundRef.current.length, true, duration, { isWinner: wordsFoundRef.current.length > 0 });
       finish(duration);
     },
   });

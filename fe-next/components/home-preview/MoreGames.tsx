@@ -15,16 +15,8 @@ interface Game {
   art: { src: string; still?: string } | { tower: string[] };
 }
 
+/** Ordered by how often players finish a mode and come back to it. */
 const GAMES: Game[] = [
-  {
-    id: 'tower',
-    href: 'word-tower',
-    titleKey: 'homeFresh.modes.items.wordTower.title',
-    lineKey: 'homeFresh.modes.items.wordTower.line',
-    bg: 'bg-neo-cyan',
-    tilt: '-rotate-2',
-    art: { tower: ['S', 'T', 'A', 'C', 'K'] },
-  },
   {
     id: 'blast',
     href: 'blast',
@@ -33,15 +25,6 @@ const GAMES: Game[] = [
     bg: 'bg-neo-pink',
     tilt: 'rotate-1',
     art: { src: '/mascot/mindblown-nobg.webp', still: '/mascot/stills/mindblown-nobg.webp' },
-  },
-  {
-    id: 'craft',
-    href: 'word-craft',
-    titleKey: 'homeFresh.modes.items.wordCraft.title',
-    lineKey: 'homeFresh.modes.items.wordCraft.line',
-    bg: 'bg-neo-purple',
-    tilt: 'rotate-2',
-    art: { src: '/mascot/knight.webp', still: '/mascot/stills/knight.webp' },
   },
   {
     id: 'bridge',
@@ -53,6 +36,15 @@ const GAMES: Game[] = [
     art: { src: '/mascot/bridge-cheer-nobg.webp' },
   },
   {
+    id: 'tower',
+    href: 'word-tower',
+    titleKey: 'homeFresh.modes.items.wordTower.title',
+    lineKey: 'homeFresh.modes.items.wordTower.line',
+    bg: 'bg-neo-cyan',
+    tilt: '-rotate-2',
+    art: { tower: ['S', 'T', 'A', 'C', 'K'] },
+  },
+  {
     id: 'adventure',
     href: 'adventure',
     titleKey: 'homeFresh.modes.items.adventure.title',
@@ -60,6 +52,15 @@ const GAMES: Game[] = [
     bg: 'bg-neo-orange',
     tilt: 'rotate-1',
     art: { src: '/mascot/explorer-nobg.webp', still: '/mascot/stills/explorer-nobg.webp' },
+  },
+  {
+    id: 'craft',
+    href: 'word-craft',
+    titleKey: 'homeFresh.modes.items.wordCraft.title',
+    lineKey: 'homeFresh.modes.items.wordCraft.line',
+    bg: 'bg-neo-purple',
+    tilt: 'rotate-2',
+    art: { src: '/mascot/knight.webp', still: '/mascot/stills/knight.webp' },
   },
   {
     id: 'brain',
@@ -89,8 +90,7 @@ const CROSSWORD: Game = {
   art: { src: '/mascot/scholar.webp' },
 };
 
-/** Word Tower finishes ~37% of the time, so it stays one tap away under "More". */
-const TUCKED = new Set(['tower', 'weekly', 'tower-daily']);
+const TUCKED = new Set(['weekly', 'tower-daily']);
 
 const TOWER_OFFSET = ['ms-3', 'ms-0', 'ms-4', 'ms-1', 'ms-2'];
 

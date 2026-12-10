@@ -113,3 +113,14 @@ describe('trackGameStart — t_c7d4f54a no bare dual-emit', () => {
     expect(names).not.toContain('game_started');
   });
 });
+
+describe('mode id aliases', () => {
+  beforeEach(() => captureMock.mockClear());
+
+  it("given the classroom Word Craft id 'wordcraft', then start and completion report the one mode id 'word-craft'", () => {
+    trackGameStart('wordcraft', { engineMode: 'multiplayer', gameMode: 'wordcraft' });
+    expect(findCapture('game_started')!.mode).toBe('word-craft');
+    trackGameEnd('wordcraft', 10, 2, true, 60);
+    expect(findCapture('game_completed')!.mode).toBe('word-craft');
+  });
+});
