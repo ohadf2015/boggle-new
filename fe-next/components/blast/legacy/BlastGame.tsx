@@ -41,6 +41,7 @@ import { useDictionaryCache } from '@/hooks/useDictionaryCache';
 import { useBlastCascade } from './hooks/useBlastCascade';
 import { useBlastWordHandler } from './hooks/useBlastWordHandler';
 import { useBlastSessionCoins } from './hooks/useBlastSessionCoins';
+import { useBlastAbandonProgress } from './hooks/useBlastAbandonProgress';
 import { useBlastGameEnd, type DeadEndFinaleTile } from './hooks/useBlastGameEnd';
 import { BlastContinueModal } from './BlastContinueModal';
 import { BlastLoadingGate, useBlastBoardWait } from './BlastLoadingGate';
@@ -72,6 +73,8 @@ interface BlastGameProps {
   waveNumber?: number;
   waveConfig?: WaveConfig;
   cumulativeScore?: number;
+  /** SP: words found in the run's earlier waves. */
+  wordsBeforeWave?: number;
   onWaveComplete?: (waveScore: number, waveWords: string[], clearPct: number, collected: { diamonds: number; bombs: number; gems?: BlastGemCounts }) => void;
   onGameEnd: (results: BlastResultsData) => void;
   onMPDeadEnd?: () => void;
@@ -132,7 +135,8 @@ export function BlastGame({
   mode = 'singleplayer',
   waveNumber = 1,
   waveConfig,
-  cumulativeScore: _cumulativeScore = 0,
+  cumulativeScore = 0,
+  wordsBeforeWave = 0,
   onWaveComplete,
   onGameEnd,
   onMPDeadEnd,
@@ -189,6 +193,13 @@ export function BlastGame({
     mpInitialGrid: isMultiplayer ? serverGrid : undefined,
     minWordLength,
     serverOwnsBoard: isMultiplayer && !!onRequestBoard,
+  });
+
+  useBlastAbandonProgress({
+    enabled: !isMultiplayer,
+    wordsBeforeWave,
+    waveWords: engine.gameState.wordsFound.length,
+    score: cumulativeScore + engine.gameState.score,
   });
 
   // Pre-game buff effects (wave-1, SP only): bomb seed, shield revive, combo2x score multiplier.

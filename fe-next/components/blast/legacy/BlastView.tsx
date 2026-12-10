@@ -430,6 +430,7 @@ export function BlastView() {
             waveNumber={currentWave}
             waveConfig={enhancedWaveConfig}
             cumulativeScore={totalScore}
+            wordsBeforeWave={allWordsFound.length}
             initialBuff={pregameBuff}
             modifierScoreMultiplier={enhancedModifierScoreMultiplier}
             activeModifier={activeModifier}
