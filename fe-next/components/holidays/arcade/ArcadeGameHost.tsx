@@ -39,8 +39,8 @@ interface Props {
 
 export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props) {
   const { t } = useLanguage();
-  const { state, start, finish } = useArcadeRound(game);
   const [score, setScore] = useState(0);
+  const { state, start, finish, record } = useArcadeRound(game, score);
   const [roster, setRoster] = useState<string[] | null>(null);
   const [best, setBest] = useState<BestResult | null>(null);
   const [goal, setGoal] = useState<StarGoalView | null>(null);
@@ -139,6 +139,7 @@ export default function ArcadeGameHost({ holiday, game, onExit, onPick }: Props)
         onRoster={setRoster}
         onScore={setScore}
         onEnd={end}
+        onOver={record}
         holdStart={firstMove.variant === 'hold'}
         best={starsOn ? chase : null}
         onFirstMove={onFirstMove}

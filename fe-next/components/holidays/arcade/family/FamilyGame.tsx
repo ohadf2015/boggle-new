@@ -22,6 +22,8 @@ export interface FamilyGameProps {
   content: FamilyContent;
   onScore: (score: number) => void;
   onEnd: (end: RoundEnd) => void;
+  /** The match is decided (podium up): counts the game as finished before anyone closes the podium. */
+  onOver?: (end: RoundEnd) => void;
   roster?: string[] | null;
   onRoster?: (names: string[]) => void;
   /** exp-arcade-first-move-v1: each turn's clock waits for that player's first move. */
@@ -48,7 +50,7 @@ function reducer(m: Match | null, a: Action): Match | null {
 
 const TURN_PAUSE_MS = 1400;
 
-export default function FamilyGame({ game, art, create, focus, content, onScore, onEnd, roster, onRoster, holdStart = false, best = null, onFirstMove }: Props) {
+export default function FamilyGame({ game, art, create, focus, content, onScore, onEnd, onOver, roster, onRoster, holdStart = false, best = null, onFirstMove }: Props) {
   const { t } = useLanguage();
   const fx = useArcadeFx();
   const sfx = useKitSfx();
@@ -66,12 +68,11 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
   const meta = ARCADE_GAMES[game];
 
   useEffect(() => {
-    if (!match || match.phase !== 'done' || ended.current) return;
-    ended.current = true;
+    if (!match || (match.phase !== 'done' && match.phase !== 'podium') || ended.current) return;
     const first = match.players[0].score ?? 0;
     const multi = match.players.length > 1;
     const top = podium(match)[0];
-    onEnd({
+    const end: RoundEnd = {
       score: first,
       won: multi ? podium(match).find((p) => p.index === 0)?.place === 1 : won.current,
       players: match.players.length,
@@ -85,8 +86,14 @@ export default function FamilyGame({ game, art, create, focus, content, onScore,
             standings: podium(match).map((p) => ({ name: playerName(t, p, p.index), color: p.color, score: p.score, place: p.place })),
           }
         : {}),
-    });
-  }, [match, onEnd, t]);
+    };
+    if (match.phase === 'podium') {
+      onOver?.(end);
+      return;
+    }
+    ended.current = true;
+    onEnd(end);
+  }, [match, onEnd, onOver, t]);
 
   const say = useCallback((key: string, vars?: Record<string, string | number>) => t(`holiday.arcade.${key}`, vars), [t]);
   const cheer = fx.cheer;

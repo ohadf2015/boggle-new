@@ -67,7 +67,8 @@ describe('FamilyGame Pass & Play', () => {
 
   it('Given three players, then each gets a hand-off and their own turn, the podium crowns the best, and only player 1 is submitted', () => {
     const onEnd = vi.fn();
-    render(<FamilyGame game="splat" art={[]} create={create} content={{ seed: 9 }} onScore={vi.fn()} onEnd={onEnd} />);
+    const onOver = vi.fn();
+    render(<FamilyGame game="splat" art={[]} create={create} content={{ seed: 9 }} onScore={vi.fn()} onEnd={onEnd} onOver={onOver} />);
     fireEvent.click(screen.getByTestId('family-count-3'));
     fireEvent.click(screen.getByTestId('family-start'));
     for (const score of [300, 900, 100]) {
@@ -77,6 +78,8 @@ describe('FamilyGame Pass & Play', () => {
     expect(new Set(turns.map((t) => t.seed)).size).toBe(3);
     expect(screen.getByTestId('family-podium')).toBeInTheDocument();
     expect(onEnd).not.toHaveBeenCalled();
+    expect(onOver).toHaveBeenCalledTimes(1);
+    expect(onOver).toHaveBeenCalledWith(expect.objectContaining({ score: 300, players: 3, championScore: 900 }));
     const finish = screen.getByTestId('family-finish');
     fireEvent.click(finish);
     expect(onEnd).not.toHaveBeenCalled();
@@ -84,6 +87,7 @@ describe('FamilyGame Pass & Play', () => {
     fireEvent.pointerDown(finish);
     fireEvent.click(finish);
     now.mockRestore();
+    expect(onOver).toHaveBeenCalledTimes(1);
     expect(onEnd).toHaveBeenCalledWith({ score: 300, won: false, players: 3, champion: expect.stringContaining('playerN'), championScore: 900, standings: expect.arrayContaining([expect.objectContaining({ score: 900, place: 1 })]), stat: undefined, moved: false });
   });
 

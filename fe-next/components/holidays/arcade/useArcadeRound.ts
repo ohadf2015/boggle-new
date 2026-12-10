@@ -39,7 +39,7 @@ export const arcadeMode = (game: ArcadeGameId) => `holiday-arcade-${game}`;
 
 const newSeed = () => 1 + Math.floor(Math.random() * (2 ** 31 - 2));
 
-export function useArcadeRound(game: ArcadeGameId) {
+export function useArcadeRound(game: ArcadeGameId, liveScore = 0) {
   const roundKey = useRef(1);
   const [state, setRaw] = useState<Phase>(() => ({ phase: 'playing', seed: newSeed(), key: roundKey.current }));
   const live = useRef(state);
@@ -51,6 +51,9 @@ export function useArcadeRound(game: ArcadeGameId) {
   const startedAt = useRef(0);
   const trackId = useRef('');
   const roundId = useRef<Promise<string | null>>(Promise.resolve(null));
+  const reported = useRef(false);
+  const score = useRef(liveScore);
+  score.current = liveScore;
   const setSfxActive = sfx.setGameActive;
   const setInGame = useHideNavigation();
   const setGameActive = useCallback(
@@ -65,6 +68,7 @@ export function useArcadeRound(game: ArcadeGameId) {
     const q = holidayQuery();
     trackId.current = `${game}-${Date.now()}-${roundKey.current}`;
     startedAt.current = Date.now();
+    reported.current = false;
     trackGameStart(arcadeMode(game), { roundId: trackId.current, holiday: q?.holiday });
     setGameActive(true);
     roundId.current = q
@@ -97,12 +101,22 @@ export function useArcadeRound(game: ArcadeGameId) {
     }
   }, []);
 
+  const seconds = () => Math.round((Date.now() - startedAt.current) / 1000);
+
+  const record = useCallback(
+    (end: RoundEnd) => {
+      if (reported.current) return;
+      reported.current = true;
+      trackGameEnd(arcadeMode(game), end.score, end.players ?? 1, true, seconds(), { roundId: trackId.current, won: end.won === true });
+    },
+    [game],
+  );
+
   const finish = useCallback(
     (end: RoundEnd) => {
       const s = live.current;
       if (s.phase !== 'playing') return;
-      const duration = Math.round((Date.now() - startedAt.current) / 1000);
-      trackGameEnd(arcadeMode(game), end.score, end.players ?? 1, true, duration, { roundId: trackId.current, won: end.won === true });
+      record(end);
       setGameActive(false);
       setState({ phase: 'over', seed: s.seed, key: s.key, end, settle: hasSupabaseSession() ? { state: 'saving' } : { state: 'guest' } });
       void settle(end, roundId.current).then((result) => {
@@ -110,13 +124,19 @@ export function useArcadeRound(game: ArcadeGameId) {
         if (cur.phase === 'over' && cur.key === s.key) setState({ ...cur, settle: result });
       });
     },
-    [game, setGameActive, settle, setState],
+    [record, setGameActive, settle, setState],
   );
 
   useEffect(() => {
     register();
-    return () => setGameActive(false);
-  }, [register, setGameActive]);
+    return () => {
+      if (!reported.current) {
+        reported.current = true;
+        trackGameEnd(arcadeMode(game), score.current, 1, false, seconds(), { roundId: trackId.current, reason: 'exit' });
+      }
+      setGameActive(false);
+    };
+  }, [register, setGameActive, game]);
 
-  return { state, start, finish };
+  return { state, start, finish, record };
 }
