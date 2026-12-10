@@ -23102,7 +23102,7 @@ const en = {
       "greetEvening": "Good evening, {name}",
       "sendLink": {
         "title": "Not with your class right now?",
-        "body": "Get the class link, a QR code to scan and 3 steps for your first lesson by email. Open it in class and students join in a minute.",
+        "body": "Get the class link, a QR code to scan and 3 steps for your first game by email. Open it in class and students join in a minute.",
         "cta": "Email me my class link",
         "sending": "Sending…",
         "sent": "Sent to {email}. Open it in class.",

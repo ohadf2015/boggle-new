@@ -24073,7 +24073,7 @@ const sv = {
       "greetEvening": "God kväll, {name}",
       "sendLink": {
         "title": "Inte med klassen just nu?",
-        "body": "Få klasslänken, en QR-kod att skanna och 3 steg för första lektionen via mejl. Öppna den på lektionen så är eleverna med på en minut.",
+        "body": "Få klasslänken, en QR-kod att skanna och 3 steg för första spelet via mejl. Öppna den på lektionen så är eleverna med på en minut.",
         "cta": "Mejla mig klasslänken",
         "sending": "Skickar…",
         "sent": "Skickat till {email}. Öppna det på lektionen.",

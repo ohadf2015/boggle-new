@@ -24085,7 +24085,7 @@ const es = {
       "greetEvening": "Buenas noches, {name}",
       "sendLink": {
         "title": "¿No estás con tu clase ahora?",
-        "body": "Te enviamos por correo el enlace de la clase, un QR para escanear y 3 pasos para tu primera clase. Ábrelo en clase y los alumnos entran en un minuto.",
+        "body": "Te enviamos por correo el enlace de la clase, un QR para escanear y 3 pasos para tu primer juego. Ábrelo en clase y los alumnos entran en un minuto.",
         "cta": "Enviarme el enlace de la clase",
         "sending": "Enviando…",
         "sent": "Enviado a {email}. Ábrelo en clase.",
