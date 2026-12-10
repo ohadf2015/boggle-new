@@ -93,6 +93,15 @@ describe('ClassSetupInvite: what next with no students yet', () => {
     await waitFor(() => expect(track).toHaveBeenCalledWith('lesson_plan_prompt_shown', { source: 'class_setup' }));
   });
 
+  it('Given a teacher preparing alone, Then emailing the class link comes first, before the lesson reminder', async () => {
+    render(<ClassSetupInvite classroomId="c1" />);
+    const prompt = await screen.findByTestId('lesson-plan');
+    const card = screen.getByTestId('send-class-link');
+    expect(screen.getByTestId('setup-plan-lead')).toContainElement(card);
+    expect(follows(card, prompt)).toBe(true);
+    await waitFor(() => expect(track).toHaveBeenCalledWith('class_link_nudge_shown', { classroom_id: 'c1', source: 'class_setup' }));
+  });
+
   it('Given a class with no students, When the teacher saves tomorrow at 9, Then the plan is stored for this class with source class_setup', async () => {
     render(<ClassSetupInvite classroomId="c1" />);
     fireEvent.click(await screen.findByTestId('lesson-plan-tomorrow'));

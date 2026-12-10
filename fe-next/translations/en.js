@@ -23100,6 +23100,17 @@ const en = {
       "greetMorning": "Good morning, {name}",
       "greetAfternoon": "Good afternoon, {name}",
       "greetEvening": "Good evening, {name}",
+      "sendLink": {
+        "title": "Not with your class right now?",
+        "body": "Get the class link, a QR code to scan and 3 steps for your first lesson by email. Open it in class and students join in a minute.",
+        "cta": "Email me my class link",
+        "sending": "Sending…",
+        "sent": "Sent to {email}. Open it in class.",
+        "already": "Already sent today to {email}. Check your inbox.",
+        "spam": "Not there? Check spam or promotions.",
+        "error": "That didn't send. Check your connection and try again.",
+        "retry": "Try again"
+      },
       "greetNoName": "Welcome back",
       "startWith": "Start a game with",
       "waitingNudge": "{count} students are waiting — start a round",
