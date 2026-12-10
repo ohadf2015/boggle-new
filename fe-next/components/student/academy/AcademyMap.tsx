@@ -23,6 +23,7 @@ import { planMap } from './mapPlan';
 import { nodeExtents } from './nodeExtents';
 import { AcademyNodeButton, bossChip, nodeLabel } from './AcademyNodeButton';
 import { AcademyAmbient } from './AcademyAmbient';
+import { ACADEMY_MAP_SIZES, academyMapSrc } from './academyMapArt';
 import type { Tone } from './chrome';
 
 /** Beam light per spotlight tone (r,g,b). */
@@ -169,7 +170,7 @@ export function AcademyMap({ layout, islands, boss, recommendedKey, spotlightTag
   const mask: CSSProperties = feather.length
     ? { WebkitMaskImage: feather.join(','), maskImage: feather.join(','), WebkitMaskComposite: 'source-in', maskComposite: 'intersect' }
     : {};
-  const src = `/images/education/academy-map-${layout}.webp`;
+  const src = academyMapSrc(layout);
   const bigArt = layout === 'landscape';
 
   return (
@@ -193,7 +194,7 @@ export function AcademyMap({ layout, islands, boss, recommendedKey, spotlightTag
           alt=""
           aria-hidden="true"
           fill
-          sizes="100vw"
+          sizes={ACADEMY_MAP_SIZES}
           data-testid="academy-map-backdrop"
           className="pointer-events-none select-none object-cover"
           style={{ filter: 'blur(14px)', transform: 'scale(1.08)', maxWidth: 'none' }}
@@ -208,7 +209,7 @@ export function AcademyMap({ layout, islands, boss, recommendedKey, spotlightTag
           aria-hidden="true"
           fill
           priority
-          sizes="100vw"
+          sizes={ACADEMY_MAP_SIZES}
           className="pointer-events-none select-none object-cover"
           style={{ maxWidth: 'none' }}
           draggable={false}
