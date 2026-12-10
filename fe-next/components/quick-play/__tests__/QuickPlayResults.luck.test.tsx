@@ -4,6 +4,10 @@ import { QuickPlayResults } from '../QuickPlayResults';
 import type { QuickRoundResult, QuickSubmitOutcome } from '../types';
 
 const capture = vi.fn();
+vi.mock('../useTodayPlan', () => ({
+  // Day already cleared: these tests cover the screen without today's plan.
+  useTodayPlan: () => ({ plan: { steps: [], requiredDone: 2, requiredTotal: 2, next: null }, streak: 0 }),
+}));
 vi.mock('@/lib/analytics/lazyPosthog', () => ({ default: { capture: (...a: unknown[]) => capture(...a) } }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string, p?: Record<string, unknown>) => (p ? `${k}:${JSON.stringify(p)}` : k), language: 'en' }),

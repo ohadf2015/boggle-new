@@ -2585,6 +2585,16 @@ const he = {
   "quickLoop": {
     "nextBoard": "הלוח הבא",
     "moreGames": "עוד משחקים",
+    "todayPlan": {
+      "title": "התוכנית של היום",
+      "board": "לוח מהיר אחד",
+      "minutes": "{n} דק׳",
+      "now": "עכשיו",
+      "done": "בוצע",
+      "count": "{done} מתוך {total} היום. סיימו את שתיהן והיום סגור.",
+      "cta": "היום: {game}",
+      "ctaTimed": "היום: {game} · {n} דק׳"
+    },
     "pop": {
       "firstWord": "{word}! מילה ראשונה!",
       "clockStarts": "השעון מתחיל עכשיו",

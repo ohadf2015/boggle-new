@@ -2585,6 +2585,16 @@ const en = {
   "quickLoop": {
     "nextBoard": "Next board",
     "moreGames": "More games",
+    "todayPlan": {
+      "title": "Today's plan",
+      "board": "One quick board",
+      "minutes": "{n} min",
+      "now": "Now",
+      "done": "Done",
+      "count": "{done} of {total} done today. Finish both to clear the day.",
+      "cta": "Today: {game}",
+      "ctaTimed": "Today: {game} · {n} min"
+    },
     "pop": {
       "firstWord": "{word}! First word!",
       "clockStarts": "The clock starts now",

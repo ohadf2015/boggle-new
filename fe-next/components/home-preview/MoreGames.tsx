@@ -44,36 +44,16 @@ const GAMES: Game[] = [
     tilt: '-rotate-2',
     art: { tower: ['S', 'T', 'A', 'C', 'K'] },
   },
-  {
-    id: 'adventure',
-    href: 'adventure',
-    titleKey: 'homeFresh.modes.items.adventure.title',
-    lineKey: 'homeFresh.modes.items.adventure.line',
-    bg: 'bg-neo-orange',
-    tilt: 'rotate-1',
-    art: { src: '/mascot/explorer-nobg.webp', still: '/mascot/stills/explorer-nobg.webp' },
-  },
-  {
-    id: 'craft',
-    href: 'word-craft',
-    titleKey: 'homeFresh.modes.items.wordCraft.title',
-    lineKey: 'homeFresh.modes.items.wordCraft.line',
-    bg: 'bg-neo-purple',
-    tilt: 'rotate-2',
-    art: { src: '/mascot/knight.webp', still: '/mascot/stills/knight.webp' },
-  },
-  {
-    id: 'brain',
-    href: 'brain',
-    titleKey: 'homeFresh.modes.items.brainGym.title',
-    lineKey: 'homeFresh.modes.items.brainGym.line',
-    bg: 'bg-neo-lime',
-    tilt: '-rotate-2',
-    art: { src: '/mascot/powerup-nobg.webp', still: '/mascot/stills/powerup-nobg.webp' },
-  },
 ];
 
-/** Linked from the old home; they live under More now. */
+/*
+ * Off the shelf since the Dec 10 mode audit: 30-day PostHog (lexiclash, bots
+ * and test accounts out) had Adventure at 5 players, Brain Gym at 4 and solo
+ * Word Craft at 3. Their pages stay up for search and direct links. To bring
+ * one back, restore its GAMES entry from the commit that removed it.
+ */
+
+/** Linked from the old home. The weekly board took a retired mode's slot on the shelf. */
 const EXTRAS: Game[] = [
   { id: 'weekly', href: 'quick-play?weekly=1', titleKey: 'homePlay.weeklyTitle', lineKey: 'homePlay.weeklyLine', bg: 'bg-neo-yellow', tilt: 'rotate-1', art: { tower: ['A', 'B', 'C', 'D', 'E'] } },
   { id: 'tower-daily', href: 'word-tower/daily', titleKey: 'homePlay.towerDailyTitle', lineKey: 'wordTower.daily.questDesc', bg: 'bg-neo-cream', tilt: '-rotate-1', art: { tower: ['S', 'T', 'A', 'C', 'K'] } },
@@ -90,7 +70,7 @@ const CROSSWORD: Game = {
   art: { src: '/mascot/scholar.webp' },
 };
 
-const TUCKED = new Set(['weekly', 'tower-daily']);
+const TUCKED = new Set(['tower-daily']);
 
 const TOWER_OFFSET = ['ms-3', 'ms-0', 'ms-4', 'ms-1', 'ms-2'];
 

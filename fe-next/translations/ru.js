@@ -2595,6 +2595,16 @@ const ru = {
   "quickLoop": {
     "nextBoard": "Следующее поле",
     "moreGames": "Ещё игры",
+    "todayPlan": {
+      "title": "План на сегодня",
+      "board": "Одно быстрое поле",
+      "minutes": "{n} мин",
+      "now": "Сейчас",
+      "done": "Готово",
+      "count": "Сегодня {done} из {total}. Пройдите обе, и день закрыт.",
+      "cta": "Сегодня: {game}",
+      "ctaTimed": "Сегодня: {game} · {n} мин"
+    },
     "pop": {
       "firstWord": "{word}! Первое слово!",
       "clockStarts": "Таймер пошёл",

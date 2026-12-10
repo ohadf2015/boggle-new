@@ -2585,6 +2585,16 @@ const ja = {
   "quickLoop": {
     "nextBoard": "次のボード",
     "moreGames": "その他のゲーム",
+    "todayPlan": {
+      "title": "今日のプラン",
+      "board": "クイックボード1回",
+      "minutes": "{n}分",
+      "now": "今",
+      "done": "完了",
+      "count": "今日は{total}つ中{done}つ完了。両方クリアで今日はクリア。",
+      "cta": "今日: {game}",
+      "ctaTimed": "今日: {game}・{n}分"
+    },
     "pop": {
       "firstWord": "{word}! 最初の単語!",
       "clockStarts": "ここから時計スタート",

@@ -5,7 +5,7 @@ import { Command } from 'cmdk';
 import { useRouter } from 'next/navigation';
 import {
   Home, Swords, ScrollText, Users, User, Settings, Trophy,
-  Gamepad2, BookOpen, ShieldCheck, Globe, Zap, HelpCircle,
+  Gamepad2, BookOpen, ShieldCheck, Zap, HelpCircle,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -25,7 +25,6 @@ export const NAV_ITEMS: CommandItem[] = [
   { id: 'multiplayer', labelKey: 'nav.play', icon: Swords, href: '/multiplayer', group: 'navigation' },
   { id: 'singleplayer', labelKey: 'nav.singleplayer', icon: Gamepad2, href: '/quick-play', group: 'navigation' },
   { id: 'daily', labelKey: 'nav.daily', icon: Zap, href: '/daily', group: 'navigation' },
-  { id: 'adventure', labelKey: 'nav.adventure', icon: Globe, href: '/adventure', group: 'navigation' },
   { id: 'quests', labelKey: 'nav.quests', icon: ScrollText, href: '/quests', group: 'navigation' },
   { id: 'friends', labelKey: 'nav.friends', icon: Users, href: '/friends', group: 'navigation' },
   { id: 'profile', labelKey: 'nav.profile', icon: User, href: '/profile', group: 'account' },

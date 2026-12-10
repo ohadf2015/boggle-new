@@ -92,6 +92,10 @@ export type CoreGrowthEvent =
   // postgame_daily_cta_clicked: CTA on TomorrowCard.
   //   props { variant: 'finish-today'|'keep-streak', source: 'solo'|'mp' }.
   | 'postgame_daily_cta_clicked'
+  // Quick Play results: today's daily plan card and its next-game button.
+  //   props { next: DailyModeId, required_done, streak?, mode }.
+  | 'quick_today_plan_shown'
+  | 'quick_today_plan_clicked'
   | 'save_streak_clicked'
   // NextStepPrompt — the only cross-mode CTA in the product, and until now it
   // emitted nothing, so a 151/14d `daily_puzzle_opened` count could not be told
