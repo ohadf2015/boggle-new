@@ -20,7 +20,7 @@ function SupplyTile({ card, index, language, t, motion }: { card: SupplyCard; in
     .join(' · ');
   return (
     <li className={cn('relative w-64 shrink-0 snap-start sm:w-auto', motion && 'supply-rise')} style={{ '--i': index } as CSSProperties}>
-      <span aria-hidden="true" className="absolute inset-0 translate-x-1 translate-y-1 rounded-neo-lg bg-neo-black" />
+      <span aria-hidden="true" className="absolute inset-0 translate-y-1 ltr:translate-x-1 rtl:-translate-x-1 rounded-neo-lg bg-neo-black" />
       <a
         href={card.href}
         target="_blank"
@@ -29,12 +29,12 @@ function SupplyTile({ card, index, language, t, motion }: { card: SupplyCard; in
         className={cn(
           'group relative flex h-full flex-col gap-2.5 rounded-neo-lg border-[3px] border-neo-black bg-edu-surface p-2.5 text-edu-ink',
           'transition-transform duration-[var(--duration-release)] ease-[var(--ease-release)] motion-reduce:transition-none',
-          'hover:-translate-x-0.5 hover:-translate-y-1 focus-visible:-translate-x-0.5 focus-visible:-translate-y-1 active:translate-x-0.5 active:translate-y-0.5 active:scale-[0.98]',
+          'hover:-translate-y-1 focus-visible:-translate-y-1 active:translate-y-0.5 active:scale-[0.98]',
           'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan',
         )}
       >
         <span className="flex items-center gap-3">
-          <span className="relative block size-[72px] shrink-0 overflow-hidden rounded-neo border-2 border-edu-line bg-white">
+          <span className="relative block size-[72px] shrink-0 overflow-hidden rounded-neo border-2 border-edu-line bg-neo-white">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote CDN thumbnail, sized and lazy */}
             <img
               src={card.imageUrl}
@@ -45,7 +45,7 @@ function SupplyTile({ card, index, language, t, motion }: { card: SupplyCard; in
               decoding="async"
               className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
             />
-            {motion ? <span aria-hidden="true" className="supply-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-white/40" style={{ '--i': index } as CSSProperties} /> : null}
+            {motion ? <span aria-hidden="true" className="supply-sheen pointer-events-none absolute inset-y-0 start-0 w-1/2 bg-neo-white/40" style={{ '--i': index } as CSSProperties} /> : null}
           </span>
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="font-neo-display text-base font-black leading-tight">{t(`eduShell.home.supplies.items.${card.topic}`)}</span>
