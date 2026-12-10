@@ -14,14 +14,21 @@ const MAX_ASKS = 4;
  * is only ever the server's: a null reply is never turned into a local one.
  */
 export function useRoundReward(gameCode: string | null, roundId: string | null) {
+  return useRoundRewardState(gameCode, roundId).reveal;
+}
+
+/** The reveal, plus whether one may still arrive (so a screen can hold the chest's place). */
+export function useRoundRewardState(gameCode: string | null, roundId: string | null) {
   const emit = useSocketEmit();
   const [reveal, setReveal] = useState<ClassroomChestReveal | null>(null);
+  const [gaveUp, setGaveUp] = useState(false);
   const [tick, setTick] = useState(0);
   const asks = useRef(0);
   const [round, setRound] = useState(`${gameCode}:${roundId}`);
   if (round !== `${gameCode}:${roundId}`) {
     setRound(`${gameCode}:${roundId}`);
     setReveal(null);
+    setGaveUp(false);
     asks.current = 0;
   }
 
@@ -34,6 +41,7 @@ export function useRoundReward(gameCode: string | null, roundId: string | null) 
         return;
       }
       if (asks.current < MAX_ASKS) setTimeout(() => setTick((n) => n + 1), RETRY_MS);
+      else setGaveUp(true);
     },
     [gameCode, roundId]
   );
@@ -45,5 +53,5 @@ export function useRoundReward(gameCode: string | null, roundId: string | null) 
     emit(E.requestReward, { gameCode, roundId });
   }, [gameCode, roundId, reveal, tick, emit]);
 
-  return reveal;
+  return { reveal, pending: !!gameCode && !!roundId && !reveal && !gaveUp };
 }

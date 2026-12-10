@@ -13,7 +13,7 @@ vi.mock('@/utils/SocketContext', () => ({
 const publishLevelUp = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/avatar/revealTrigger', () => ({ publishLevelUp }));
 
-import { useRoundReward } from '../useRoundReward';
+import { useRoundReward, useRoundRewardState } from '../useRoundReward';
 
 const reveal = { gameCode: 'ABC', roundId: '7', rarity: 'rare', xp: 25, itemId: 'tile-neon', roundCash: 9, rank: 1, size: 3 };
 
@@ -76,5 +76,21 @@ describe('useRoundReward', () => {
     expect(emit).toHaveBeenCalledTimes(1);
     act(() => vi.advanceTimersByTime(2000));
     expect(emit).toHaveBeenCalledTimes(2);
+  });
+
+  it('Given the chest is still on its way, Then the hook says it is pending, so the results can hold its place', () => {
+    const { result } = renderHook(() => useRoundRewardState('ABC', '7'));
+    expect(result.current).toEqual({ reveal: null, pending: true });
+    act(() => listeners['classroomEconomy:reward'](reveal));
+    expect(result.current).toEqual({ reveal, pending: false });
+  });
+
+  it('Given the server never settles the round, When every ask is spent, Then it stops being pending', () => {
+    const { result } = renderHook(() => useRoundRewardState('ABC', '7'));
+    for (let i = 0; i < 4; i += 1) {
+      act(() => listeners['classroomEconomy:reward'](null));
+      act(() => vi.advanceTimersByTime(2000));
+    }
+    expect(result.current.pending).toBe(false);
   });
 });

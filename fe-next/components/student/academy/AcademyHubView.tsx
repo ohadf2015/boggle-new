@@ -332,7 +332,7 @@ export function AcademyHubView(props: AcademyHubViewProps) {
       </div>
 
       {noClass && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center px-4 pb-28 pt-24">
+        <div className="pointer-events-none absolute inset-0 z-20 flex -translate-y-[calc(var(--cookie-consent-height,0px)/2)] items-center px-4 pb-28 pt-24">
           <NoClassPanel />
         </div>
       )}

@@ -27,14 +27,16 @@ describe('<JoinFlow> stage stays put when the step under the header changes', ()
     mockResolve.mockResolvedValue({ verdict: 'game', label: 'Room 5', gameCode: 'ABC123' });
   });
 
-  it('GIVEN a returning student whose prompt replaces the name step THEN the stage keeps its reserved height and top-aligned content', () => {
+  it('GIVEN a step that lands later is shorter (returning prompt) or taller (room locked) THEN the stage top is fixed by the viewport, not by its content', () => {
     localStorage.setItem('boggle_username', 'Maya');
     render(<JoinFlow initialCode="ABC123" />);
 
     const stage = classesOf(screen.getByTestId('join-stage'));
     expect(stage).toContain('justify-start');
     expect(stage.some((c) => /(^|:)justify-center$/.test(c))).toBe(false);
-    expect(stage.some((c) => /^min-h-\[min\(100%,/.test(c))).toBe(true);
-    expect(stage.some((c) => /^lg:min-h-\[min\(100%,/.test(c))).toBe(true);
+    expect(stage.some((c) => /(^|:)my-auto$/.test(c))).toBe(false);
+    for (const bp of ['', 'lg:', 'tv:']) {
+      expect(stage.some((c) => c.startsWith(`${bp}mt-[max(0px,calc((100dvh`))).toBe(true);
+    }
   });
 });

@@ -15,4 +15,9 @@ describe('full-viewport student surfaces stay clear of the cookie bar', () => {
     expect(hub).not.toContain('bottom-[var(--cookie-consent-height,0px)]');
     expect(hub).toContain('-translate-y-[var(--cookie-consent-height,0px)]');
   });
+
+  it('the no-class panel centred over the map rises by half the bar, as a transform, so the lifted dock never covers its button', () => {
+    const hub = read('components/student/academy/AcademyHubView.tsx');
+    expect(hub).toMatch(/noClass && \(\s*<div className="[^"]*-translate-y-\[calc\(var\(--cookie-consent-height,0px\)\/2\)\]/);
+  });
 });
