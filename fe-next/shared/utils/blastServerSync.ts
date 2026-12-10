@@ -11,7 +11,7 @@ export const BLAST_RESYNC_CLEARED_BY = '__server_resync__';
 export const BLAST_RESYNC_REQUEST = 'blastRequestBoard';
 /** A fresh board replaced the one every in-flight word was aimed at. */
 export const BLAST_REGEN_CLEARED_BY = '__board_regenerated__';
-/** The server did not deal a board for a Shuffle (board not stuck, too soon, capped); the client keeps waiting. */
+/** The server did not deal a board for a Shuffle (board not stuck, too soon, capped): the current board, applied like any snapshot only once nothing is pending. */
 export const BLAST_SHUFFLE_WAIT_CLEARED_BY = '__shuffle_wait__';
 /** GridPositionSchema's bound on submitWord.path cells. */
 const SUBMIT_PATH_MAX_INDEX = 10;
@@ -42,7 +42,6 @@ export function receiveBlastBoard(
   username: string | undefined
 ): { apply: boolean; state: BlastSyncState } {
   if (clearedBy === '__server_reconnect__' || clearedBy === BLAST_REGEN_CLEARED_BY) return { apply: true, state: INITIAL_BLAST_SYNC };
-  if (clearedBy === BLAST_SHUFFLE_WAIT_CLEARED_BY) return { apply: false, state: s };
   if (clearedBy === BLAST_RESYNC_CLEARED_BY) {
     const after = s.sentSinceResync ?? 0;
     return { apply: after === 0, state: { pending: after, sentSinceResync: null } };

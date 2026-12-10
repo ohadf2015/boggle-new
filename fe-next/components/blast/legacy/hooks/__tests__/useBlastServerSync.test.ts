@@ -119,9 +119,9 @@ describe('useBlastServerSync', () => {
       expect(onRequestShuffle).toHaveBeenCalledTimes(1);
     });
 
-    it('a keep-waiting reply changes nothing: words in flight stay pending and the board is not snapped back', () => {
+    it('a keep-waiting reply never snaps back words in flight, but repairs a drifted board when nothing is pending', () => {
       const { hook } = setup({ v: true });
-      expect(hook.result.current.receive(BLAST_SHUFFLE_WAIT_CLEARED_BY)).toBe(false);
+      expect(hook.result.current.receive(BLAST_SHUFFLE_WAIT_CLEARED_BY)).toBe(true);
       act(() => hook.result.current.noteSubmit());
       let apply = true;
       act(() => { apply = hook.result.current.receive(BLAST_SHUFFLE_WAIT_CLEARED_BY); });
