@@ -106,4 +106,6 @@ export type EducationGrowthEvent =
   // /education/esl-word-games. Props: { cefr: 'A1'|'A2'|'B1', page }.
   | 'edu_page_play_demo_started'
   | 'edu_page_play_demo_completed'
-  | 'esl_list_used';
+  | 'esl_list_used'
+  // Teacher Home supply links (affiliate). Props: { item, locale }.
+  | 'teacher_supply_click';

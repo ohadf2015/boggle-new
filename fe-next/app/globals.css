@@ -5445,3 +5445,18 @@ html.feedback-capturing [data-dialog-overlay] {
 @media (prefers-reduced-motion: reduce) {
   .neo-ambient-bob { animation: none; }
 }
+
+/* Teacher Home supply cards: staggered rise, then one sheen across each photo. */
+@keyframes supply-rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes supply-sheen {
+  from { transform: translateX(-120%) skewX(-12deg); }
+  to { transform: translateX(240%) skewX(-12deg); }
+}
+.supply-rise { animation: supply-rise 520ms var(--ease-release) calc(var(--i, 0) * 80ms) both; }
+.supply-sheen { transform: translateX(-120%); animation: supply-sheen 900ms ease-out calc(1200ms + var(--i, 0) * 80ms) 1 both; }
+@media (prefers-reduced-motion: reduce) {
+  .supply-rise, .supply-sheen { animation: none; }
+}

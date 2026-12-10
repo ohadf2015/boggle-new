@@ -24015,6 +24015,23 @@ const es = {
       "both": "Proyector opcional"
     },
     "home": {
+      "supplies": {
+        "title": "Pequeños extras para juegos de palabras en clase",
+        "items": {
+          "whiteboards": "Minipizarra blanca",
+          "timer": "Temporizador visual",
+          "stickers": "Pegatinas de premio",
+          "letters": "Letras magnéticas"
+        },
+        "context": {
+          "whiteboards": "Cada uno escribe sus palabras y levanta la pizarra",
+          "timer": "Los niños ven cómo se acaba la ronda",
+          "stickers": "Premios de fin de trimestre para quienes ganan",
+          "letters": "Formad juntos la palabra más larga en la pizarra"
+        },
+        "sold": "{orders}+ vendidos",
+        "disclosure": "Los enlaces llevan a Shopli, una tienda en línea que gestionamos. Recibimos una pequeña comisión."
+      },
       "regionLabel": "Inicio del docente",
       "railLabel": "Esta semana y tu plan",
       "weeklyReports": "Informes semanales",

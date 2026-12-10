@@ -464,6 +464,7 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
       ) : null}
       accountBanner={accountBanner}
       proCard={proCard}
+      supplies
       footer={selectedClassroom && !hasPro ? (
         <>
           <div data-testid="dashboard-student-cap-meters">

@@ -23032,6 +23032,23 @@ const en = {
       "both": "Projector optional"
     },
     "home": {
+      "supplies": {
+        "title": "Little extras for word games in class",
+        "items": {
+          "whiteboards": "Mini whiteboard",
+          "timer": "Visual timer",
+          "stickers": "Reward stickers",
+          "letters": "Magnetic letters"
+        },
+        "context": {
+          "whiteboards": "Everyone writes their words, then holds up the board",
+          "timer": "Kids can see the round running out",
+          "stickers": "End-of-term prizes for the round winners",
+          "letters": "Build the longest word together on the board"
+        },
+        "sold": "{orders}+ sold",
+        "disclosure": "Links go to Shopli, a shopping site we run. We earn a small commission."
+      },
       "regionLabel": "Teacher home",
       "railLabel": "This week and your plan",
       "weeklyReports": "Weekly reports",

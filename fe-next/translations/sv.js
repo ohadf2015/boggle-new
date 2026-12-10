@@ -24003,6 +24003,23 @@ const sv = {
       "both": "Projektor valfri"
     },
     "home": {
+      "supplies": {
+        "title": "Små extragrejer för ordlekar i klassrummet",
+        "items": {
+          "whiteboards": "Liten whiteboard",
+          "timer": "Visuell timer",
+          "stickers": "Belöningsklistermärken",
+          "letters": "Magnetiska bokstäver"
+        },
+        "context": {
+          "whiteboards": "Alla skriver sina ord och håller upp tavlan",
+          "timer": "Eleverna ser hur rundan tar slut",
+          "stickers": "Terminspriser till rundornas vinnare",
+          "letters": "Bygg det längsta ordet tillsammans på tavlan"
+        },
+        "sold": "{orders}+ sålda",
+        "disclosure": "Länkarna går till Shopli, en webbutik som vi driver. Vi får en liten provision."
+      },
       "regionLabel": "Lärarens startsida",
       "railLabel": "Den här veckan och din plan",
       "weeklyReports": "Veckorapporter",
