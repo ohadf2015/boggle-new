@@ -24071,6 +24071,17 @@ const sv = {
       "greetMorning": "God morgon, {name}",
       "greetAfternoon": "God eftermiddag, {name}",
       "greetEvening": "God kväll, {name}",
+      "sendLink": {
+        "title": "Inte med klassen just nu?",
+        "body": "Få klasslänken, en QR-kod att skanna och 3 steg för första spelet via mejl. Öppna den på lektionen så är eleverna med på en minut.",
+        "cta": "Mejla mig klasslänken",
+        "sending": "Skickar…",
+        "sent": "Skickat till {email}. Öppna det på lektionen.",
+        "already": "Redan skickat i dag till {email}. Titta i inkorgen.",
+        "spam": "Inte där? Titta i skräpposten.",
+        "error": "Det gick inte att skicka. Kontrollera anslutningen och försök igen.",
+        "retry": "Försök igen"
+      },
       "greetNoName": "Välkommen tillbaka",
       "startWith": "Starta ett spel med",
       "waitingNudge": "{count} elever väntar — starta en runda",

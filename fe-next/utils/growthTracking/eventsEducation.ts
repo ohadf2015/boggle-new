@@ -77,6 +77,11 @@ export type EducationGrowthEvent =
   | 'repeat_class_nudge_shown'
   | 'repeat_class_nudge_clicked'
   | 'repeat_class_opened'
+  // Send me my class link (lib/education/classLinkTelemetry.ts): card shown/tapped, send result, email link landed.
+  | 'class_link_nudge_shown'
+  | 'class_link_send_clicked'
+  | 'class_link_send_result'
+  | 'class_link_opened'
   // Student join funnel — mirrored from lib/education/telemetry.ts
   // (trackStudentJoinStarted + the student_join_completed branch of
   // trackEduClassroomJoin) with identical props. NOT in CANONICAL_DUAL_EMIT:

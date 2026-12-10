@@ -17,6 +17,19 @@ afterEach(() => {
 });
 
 describe('<HomeNextLesson>', () => {
+  it('Given a class with no students, When Home shows it, Then "send me my class link" leads, above the lesson ask', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    render(<HomeNextLesson classroomId="c1" memberCount={0} />);
+    const card = screen.getByTestId('send-class-link');
+    expect(card.compareDocumentPosition(screen.getByTestId('lesson-plan-placeholder')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('Given a class with students, When Home shows it, Then there is no class-link ask', () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    render(<HomeNextLesson classroomId="c1" memberCount={3} />);
+    expect(screen.queryByTestId('send-class-link')).toBeNull();
+  });
+
   it('Given a class with no students, When it mounts before the saved plan arrives, Then it holds the card space so the desk under it does not jump', () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
     render(<HomeNextLesson classroomId="c1" memberCount={0} />);

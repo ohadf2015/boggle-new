@@ -25,6 +25,7 @@ import { parseHostMinutes, parseHostMode } from '@/lib/education/teacherHostHref
 import { QUICK_PRESENTATION_FLOW } from '@/components/education/lobby/quickLaunchProvision';
 import { REHEARSE_ENTRY_PARAM } from '@/lib/education/rehearsal';
 import { trackRepeatClassOpenedFromUrl } from '@/lib/education/repeatClassTelemetry';
+import { trackClassLinkOpenedFromUrl } from '@/lib/education/classLinkTelemetry';
 import { parseQuizQuestions, parseQuizSeconds, parseSessionPack, parseSessionPreset } from '@/components/education/lobby/sessionRunParams';
 import { cn } from '@/lib/utils';
 import { LIVE_SURFACE_PREVIEW_KINDS, type LiveSurfacePreviewKind } from './previewKinds';
@@ -142,9 +143,11 @@ function ClassroomGameInner() {
   // Setting up a game is not gameplay: keep the floating in-game mute button off
   // the teacher shell, where it sat on top of the class picker.
   useEffect(() => registerHeaderAudioControl(), [registerHeaderAudioControl]);
-  // Opened from the "same class, same time" email: counted once per page load.
+  // Opened from the "same class, same time" or "class link" email: counted once per page load.
   useEffect(() => {
-    if (searchParams) trackRepeatClassOpenedFromUrl(new URLSearchParams(searchParams.toString()));
+    if (!searchParams) return;
+    const search = new URLSearchParams(searchParams.toString());
+    if (!trackRepeatClassOpenedFromUrl(search)) trackClassLinkOpenedFromUrl(search, 'game');
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per landing, not per param change
   }, []);
 
