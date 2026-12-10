@@ -34,7 +34,7 @@ function SupplyTile({ card, index, language, t, motion }: { card: SupplyCard; in
         )}
       >
         <span className="flex items-center gap-3">
-          <span className="relative block size-[72px] shrink-0 overflow-hidden rounded-neo border-2 border-edu-line bg-neo-white">
+          <span className="relative block size-[72px] shrink-0 overflow-hidden rounded-neo border-2 border-edu-line bg-edu-surface">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote CDN thumbnail, sized and lazy */}
             <img
               src={card.imageUrl}
@@ -45,7 +45,7 @@ function SupplyTile({ card, index, language, t, motion }: { card: SupplyCard; in
               decoding="async"
               className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
             />
-            {motion ? <span aria-hidden="true" className="supply-sheen pointer-events-none absolute inset-y-0 start-0 w-1/2 bg-neo-white/40" style={{ '--i': index } as CSSProperties} /> : null}
+            {motion ? <span aria-hidden="true" className="supply-sheen pointer-events-none absolute inset-y-0 start-0 w-1/2 bg-edu-surface/50" style={{ '--i': index } as CSSProperties} /> : null}
           </span>
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="font-neo-display text-base font-black leading-tight">{t(`eduShell.home.supplies.items.${card.topic}`)}</span>
