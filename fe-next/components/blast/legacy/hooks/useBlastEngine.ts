@@ -52,6 +52,10 @@ export interface UseBlastEngineOptions {
   minWordLength?: number;
   /** The server validates words against its own board (live MP, not quick play), so Shuffle must ask it for a new one. */
   serverOwnsBoard?: boolean;
+  /** Live MP: ask the server for a fresh board (Shuffle, or a dead board left alone). */
+  onRequestShuffle?: () => void;
+  /** The round is paused (teacher pause): nothing shuffles on its own. */
+  paused?: boolean;
 }
 
 export interface WordSubmitResult {
@@ -249,6 +253,8 @@ export function useBlastEngine(
   // MP counts tiles across every board the server refreshes, so "complete" there means THIS board is empty.
   const isMp = !!options?.isMultiplayer;
   const serverOwnsBoard = !!options?.serverOwnsBoard;
+  const requestShuffleRef = useRef(options?.onRequestShuffle);
+  requestShuffleRef.current = options?.onRequestShuffle;
   const boardEmpty = isMp
     ? tileStates.length > 0 && tileStates.every((row) => row.every((t) => t.isCleared))
     : tilesCleared >= totalTiles && totalTiles > 0;
@@ -270,7 +276,7 @@ export function useBlastEngine(
   // ── Dead-end detection ──
   const markDeadBoard = useCallback((dead: boolean, tiles: BlastTileState[][]) => {
     setNoWordsRemaining(dead);
-    if (dead && !canShuffleRescue(tiles, options?.minWordLength ?? 2)) {
+    if (dead && !options?.serverOwnsBoard && !canShuffleRescue(tiles, options?.minWordLength ?? 2)) {
       setGameState(prev => (prev.isComplete || prev.isDeadEnd ? prev : { ...prev, isDeadEnd: true }));
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- minWordLength is stable config
@@ -458,7 +464,7 @@ export function useBlastEngine(
   // ── shuffleGrid ──
   const shuffleGrid = useCallback(() => {
     if (serverOwnsBoard) {
-      setGameState(prev => (prev.isComplete || prev.isDeadEnd ? prev : { ...prev, isDeadEnd: true }));
+      requestShuffleRef.current?.();
       return;
     }
     const grid = effectiveGridRef.current;
@@ -485,11 +491,12 @@ export function useBlastEngine(
   }, [language, checkWordInDict, serverOwnsBoard]);
 
   // A dead board the player leaves alone: solo re-rolls it for them, MP asks the server for a new one.
+  const paused = !!options?.paused;
   useEffect(() => {
-    if (!noWordsRemaining || gameState.isComplete || gameState.isDeadEnd) return;
+    if (!noWordsRemaining || paused || isCascading || gameState.isComplete || gameState.isDeadEnd) return;
     const timer = setTimeout(shuffleGrid, 2000);
     return () => clearTimeout(timer);
-  }, [noWordsRemaining, gameState.isComplete, gameState.isDeadEnd, shuffleGrid]);
+  }, [noWordsRemaining, paused, isCascading, gameState.isComplete, gameState.isDeadEnd, shuffleGrid]);
 
   // ── endGame ──
   const endGame = useCallback(() => {

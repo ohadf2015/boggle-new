@@ -116,6 +116,10 @@ interface BlastGameProps {
   onGridRetry?: () => void;
   /** Live MP only: ask the server for this player's board (a sent word was never acked). */
   onRequestBoard?: () => void;
+  /** Live MP only: ask the server for a fresh board (Shuffle). */
+  onRequestShuffle?: () => void;
+  /** The round is paused, so a dead board does not shuffle on its own. */
+  paused?: boolean;
   /** True when rendered as the center slot of the MP desktop shell. Collapses
    *  BlastStage's own desktop side-rails (rivals/word-area) so the board fills
    *  the slot and stops duplicating the shell's rails. */
@@ -153,6 +157,8 @@ export function BlastGame({
   serverGrid,
   serverPointsOnly = false,
   onRequestBoard,
+  onRequestShuffle,
+  paused,
   remainingTime: _remainingTime,
   totalTime: _totalTime,
   leaderboard,
@@ -182,6 +188,7 @@ export function BlastGame({
     [waveNumber, isMultiplayer],
   );
 
+  const requestShuffleRef = useRef<(() => void) | undefined>(undefined);
   // Core engine
   const engine = useBlastEngine(config, {
     movesAllowed: waveConfig?.movesAllowed,
@@ -193,6 +200,8 @@ export function BlastGame({
     mpInitialGrid: isMultiplayer ? serverGrid : undefined,
     minWordLength,
     serverOwnsBoard: isMultiplayer && !!onRequestBoard,
+    onRequestShuffle: () => requestShuffleRef.current?.(),
+    paused,
   });
 
   useBlastAbandonProgress({
@@ -227,7 +236,8 @@ export function BlastGame({
   // Queue updates during cascade to prevent ref corruption mid-animation
   const pendingBoardUpdatesRef = useRef<Array<{ grid: LetterGrid; tileStates: BlastTileState[][]; clearedBy: string }>>([]);
   const blastBoardUpdate = useGameStore((s) => s.blastBoardUpdate);
-  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled } = useBlastServerSync({ enabled: isMultiplayer && !!onRequestBoard, username, onRequestBoard });
+  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled, requestShuffle } = useBlastServerSync({ enabled: isMultiplayer && !!onRequestBoard, username, onRequestBoard, onRequestShuffle });
+  useEffect(() => { requestShuffleRef.current = requestShuffle; }, [requestShuffle]);
   useEffect(() => {
     if (!isMultiplayer || !blastBoardUpdate) return;
     const boardData = { grid: blastBoardUpdate.grid, tileStates: blastBoardUpdate.tileStates, clearedBy: blastBoardUpdate.clearedBy };

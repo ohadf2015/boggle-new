@@ -120,7 +120,8 @@ export function registerRoundHandlers(io: Server, socket: Socket): void {
 
   // Blast dead-end: this player's board has no word left. Boards are per player,
   // so only a solo room ends early; otherwise the reporter gets a fresh board.
-  socket.on('blastDeadEnd', () => {
+  socket.on('blastDeadEnd', (payload?: unknown) => {
+    const shuffle = typeof payload === 'object' && payload !== null && (payload as { shuffle?: unknown }).shuffle === true;
     if (!checkRateLimit(socket.id)) { socket.emit('rateLimited'); return; }
     const gameCode = getGameBySocketId(socket.id);
     if (!gameCode) return;
@@ -128,6 +129,6 @@ export function registerRoundHandlers(io: Server, socket: Socket): void {
     if (!game || game.gameMode !== 'blast' || !isInProgress(game.gameState)) return;
     const username = getUsernameBySocketId(socket.id);
     if (!username) return;
-    if (refreshBlastBoardOnDeadEnd({ io, gameCode, game, username, socket, now: Date.now() }) === 'solo') endGame(io, gameCode);
+    if (refreshBlastBoardOnDeadEnd({ io, gameCode, game, username, socket, now: Date.now(), shuffle }) === 'solo') endGame(io, gameCode);
   });
 }

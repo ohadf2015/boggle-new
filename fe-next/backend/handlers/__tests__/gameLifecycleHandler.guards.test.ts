@@ -276,13 +276,13 @@ describe('host reclaim on an existing classroom room', () => {
 });
 
 describe('blastDeadEnd', () => {
-  function fire(gameState: string, username: string | null = 'Ada') {
+  function fire(gameState: string, username: string | null = 'Ada', payload?: unknown) {
     mockGetGameBySocketId.mockReturnValue('BLAST1');
     vi.mocked(getUsernameBySocketId).mockReturnValue(username as never);
     mockGetGame.mockReturnValue({ gameMode: 'blast', gameState });
     const socket = createSocket();
     registerGameLifecycleHandlers(fakeIo, socket as never);
-    socket.handlers['blastDeadEnd']();
+    socket.handlers['blastDeadEnd'](payload);
   }
 
   it('ends a blast round that is in progress', () => {
@@ -295,6 +295,12 @@ describe('blastDeadEnd', () => {
     fire('in-progress');
     expect(mockRefreshDeadEnd).toHaveBeenCalledWith(expect.objectContaining({ gameCode: 'BLAST1' }));
     expect(mockEndGame).not.toHaveBeenCalled();
+  });
+
+  it('passes a Shuffle tap through as a shuffle, so the server never ends the round on it', () => {
+    mockRefreshDeadEnd.mockReturnValueOnce('regenerated');
+    fire('in-progress', 'Ada', { shuffle: true });
+    expect(mockRefreshDeadEnd).toHaveBeenCalledWith(expect.objectContaining({ shuffle: true }));
   });
 
   it('ignores a report from a socket with no seat (never builds a board for a blank name)', () => {

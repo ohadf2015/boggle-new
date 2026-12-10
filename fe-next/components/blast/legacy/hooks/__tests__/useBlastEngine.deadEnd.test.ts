@@ -44,11 +44,40 @@ describe('useBlastEngine — a dead board', () => {
     expect(result.current.grid).not.toEqual(DEAD_GRID);
   });
 
-  it('Given a multiplayer board the server owns, When the player taps Shuffle, Then it asks for a fresh board instead of re-rolling letters the server never sees', () => {
-    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: true, serverOwnsBoard: true, blastSeed: 1, initialTileStates: FULL, mpInitialGrid: DEAD_GRID }));
+  it('Given a multiplayer board the server owns, When the player taps Shuffle, Then it asks for a fresh board without playing the dead-end ending', () => {
+    const onRequestShuffle = vi.fn();
+    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: true, serverOwnsBoard: true, onRequestShuffle, blastSeed: 1, initialTileStates: FULL, mpInitialGrid: DEAD_GRID }));
     act(() => result.current.shuffleGrid());
+    expect(onRequestShuffle).toHaveBeenCalledTimes(1);
     expect(result.current.grid).toEqual(DEAD_GRID);
-    expect(result.current.gameState.isDeadEnd).toBe(true);
+    expect(result.current.gameState.isDeadEnd).toBe(false);
+  });
+
+  it('Given an MP board with only lone tiles, When it goes dead, Then the server is asked for a fresh board instead of ending the round', () => {
+    const onRequestShuffle = vi.fn();
+    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: true, serverOwnsBoard: true, onRequestShuffle, blastSeed: 1, initialTileStates: SCATTERED, mpInitialGrid: DEAD_GRID }));
+    act(() => { vi.advanceTimersByTime(1600); });
+    expect(result.current.gameState.isDeadEnd).toBe(false);
+    act(() => { vi.advanceTimersByTime(2100); });
+    expect(onRequestShuffle).toHaveBeenCalledTimes(1);
+  });
+
+  it('Given the round is paused, When the board sits dead, Then nothing shuffles for the player', () => {
+    const onRequestShuffle = vi.fn();
+    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: true, serverOwnsBoard: true, onRequestShuffle, paused: true, blastSeed: 1, initialTileStates: FULL, mpInitialGrid: DEAD_GRID }));
+    act(() => { vi.advanceTimersByTime(1600); });
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(result.current.noWordsRemaining).toBe(true);
+    expect(onRequestShuffle).not.toHaveBeenCalled();
+  });
+
+  it('Given a cascade is still falling, When the 2s pass, Then the auto shuffle waits for it', () => {
+    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: false, initialTileStates: FULL }));
+    act(() => { vi.advanceTimersByTime(1600); });
+    expect(result.current.noWordsRemaining).toBe(true);
+    act(() => { result.current.startCascade(); });
+    act(() => { vi.advanceTimersByTime(2100); });
+    expect(result.current.grid).toEqual(DEAD_GRID);
   });
 
   it('Given a quick-play round on the MP engine with no server behind it, When the player taps Shuffle, Then the letters re-roll and the round goes on', () => {

@@ -60,4 +60,22 @@ describe('refreshBlastBoardOnDeadEnd', () => {
     expect(outcome).toBe('recent');
     expect(getOrInitPlayerBoard(game.blastModeState!, 'Ada').refillCount).toBe(1);
   });
+
+  it('Given a solo room, When the player asks for a shuffle, Then they get a fresh board and the round goes on', () => {
+    const game = makeGame(['Ada']);
+    const socket = { emit: vi.fn(), connected: true };
+    const outcome = refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 10_000, shuffle: true });
+    expect(outcome).toBe('regenerated');
+    expect(getOrInitPlayerBoard(game.blastModeState!, 'Ada').refillCount).toBe(1);
+  });
+
+  it('Given a board refreshed a moment ago, When a shuffle request arrives, Then the player is sent the current board so the client is never left waiting', () => {
+    const game = makeGame(['Ada', 'Bo']);
+    const socket = { emit: vi.fn(), connected: true };
+    refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 10_000 });
+    socket.emit.mockClear();
+    const outcome = refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 11_000, shuffle: true });
+    expect(outcome).toBe('recent');
+    expect(socket.emit).toHaveBeenCalledWith('blastBoardUpdate', expect.objectContaining({ clearedBy: '__server_resync__' }));
+  });
 });

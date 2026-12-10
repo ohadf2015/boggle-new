@@ -2,7 +2,7 @@
 import { renderHook, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useBlastServerSync, BLAST_RESYNC_AFTER_MS } from '../useBlastServerSync';
-import { BLAST_RESYNC_CLEARED_BY } from '@/shared/utils/blastServerSync';
+import { BLAST_REGEN_CLEARED_BY, BLAST_RESYNC_CLEARED_BY } from '@/shared/utils/blastServerSync';
 
 describe('useBlastServerSync', () => {
   beforeEach(() => vi.useFakeTimers());
@@ -56,5 +56,30 @@ describe('useBlastServerSync', () => {
     expect(result.current.receive('ana')).toBe(true);
     act(() => { vi.advanceTimersByTime(BLAST_RESYNC_AFTER_MS * 2); });
     expect(onRequestBoard).not.toHaveBeenCalled();
+  });
+
+  describe('Shuffle', () => {
+    it('asks again when no fresh board comes back (rate-limited, inside the refresh window, lock held), and stops once one does', () => {
+      const onRequestShuffle = vi.fn();
+      const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn(), onRequestShuffle }));
+
+      act(() => result.current.requestShuffle());
+      expect(onRequestShuffle).toHaveBeenCalledTimes(1);
+
+      act(() => { result.current.receive(BLAST_RESYNC_CLEARED_BY); });
+      act(() => { vi.advanceTimersByTime(BLAST_RESYNC_AFTER_MS + 1); });
+      expect(onRequestShuffle).toHaveBeenCalledTimes(2);
+
+      act(() => { result.current.receive(BLAST_REGEN_CLEARED_BY); });
+      act(() => { vi.advanceTimersByTime(BLAST_RESYNC_AFTER_MS * 3); });
+      expect(onRequestShuffle).toHaveBeenCalledTimes(2);
+    });
+
+    it('does not stack requests when Shuffle is tapped again while one is waiting', () => {
+      const onRequestShuffle = vi.fn();
+      const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn(), onRequestShuffle }));
+      act(() => { result.current.requestShuffle(); result.current.requestShuffle(); });
+      expect(onRequestShuffle).toHaveBeenCalledTimes(1);
+    });
   });
 });
