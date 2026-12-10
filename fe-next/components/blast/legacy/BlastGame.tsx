@@ -188,6 +188,7 @@ export function BlastGame({
     initialTileStates: isMultiplayer ? initialTileStates : undefined,
     mpInitialGrid: isMultiplayer ? serverGrid : undefined,
     minWordLength,
+    serverOwnsBoard: isMultiplayer && !!onRequestBoard,
   });
 
   // Pre-game buff effects (wave-1, SP only): bomb seed, shield revive, combo2x score multiplier.

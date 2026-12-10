@@ -45,9 +45,16 @@ describe('useBlastEngine — a dead board', () => {
   });
 
   it('Given a multiplayer board the server owns, When the player taps Shuffle, Then it asks for a fresh board instead of re-rolling letters the server never sees', () => {
-    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: true, blastSeed: 1, initialTileStates: FULL, mpInitialGrid: DEAD_GRID }));
+    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: true, serverOwnsBoard: true, blastSeed: 1, initialTileStates: FULL, mpInitialGrid: DEAD_GRID }));
     act(() => result.current.shuffleGrid());
     expect(result.current.grid).toEqual(DEAD_GRID);
     expect(result.current.gameState.isDeadEnd).toBe(true);
+  });
+
+  it('Given a quick-play round on the MP engine with no server behind it, When the player taps Shuffle, Then the letters re-roll and the round goes on', () => {
+    const { result } = renderHook(() => useBlastEngine(config, { isMultiplayer: true, blastSeed: 1, initialTileStates: FULL, mpInitialGrid: DEAD_GRID }));
+    act(() => result.current.shuffleGrid());
+    expect(result.current.grid).not.toEqual(DEAD_GRID);
+    expect(result.current.gameState.isDeadEnd).toBe(false);
   });
 });

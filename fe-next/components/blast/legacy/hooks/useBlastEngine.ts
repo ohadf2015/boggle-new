@@ -50,6 +50,8 @@ export interface UseBlastEngineOptions {
   mpInitialGrid?: LetterGrid | null;
   /** Minimum word length for dead-end detection (defaults to 2) */
   minWordLength?: number;
+  /** The server validates words against its own board (live MP, not quick play), so Shuffle must ask it for a new one. */
+  serverOwnsBoard?: boolean;
 }
 
 export interface WordSubmitResult {
@@ -246,6 +248,7 @@ export function useBlastEngine(
 
   // MP counts tiles across every board the server refreshes, so "complete" there means THIS board is empty.
   const isMp = !!options?.isMultiplayer;
+  const serverOwnsBoard = !!options?.serverOwnsBoard;
   const boardEmpty = isMp
     ? tileStates.length > 0 && tileStates.every((row) => row.every((t) => t.isCleared))
     : tilesCleared >= totalTiles && totalTiles > 0;
@@ -454,8 +457,7 @@ export function useBlastEngine(
 
   // ── shuffleGrid ──
   const shuffleGrid = useCallback(() => {
-    // MP boards are server-owned: a local re-roll would be rejected word by word, so ask the server for a fresh board.
-    if (isMp) {
+    if (serverOwnsBoard) {
       setGameState(prev => (prev.isComplete || prev.isDeadEnd ? prev : { ...prev, isDeadEnd: true }));
       return;
     }
@@ -480,7 +482,7 @@ export function useBlastEngine(
     effectiveGridRef.current = newGrid;
     setNoWordsRemaining(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- minWordLength is stable config
-  }, [language, checkWordInDict, isMp]);
+  }, [language, checkWordInDict, serverOwnsBoard]);
 
   // A dead board the player leaves alone: solo re-rolls it for them, MP asks the server for a new one.
   useEffect(() => {
