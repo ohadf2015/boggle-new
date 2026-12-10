@@ -156,8 +156,9 @@ export function JoinFlow({
         <main
           data-testid="join-stage"
           className={cn(
-            'mx-auto flex w-full max-w-md flex-col justify-center short:justify-start sm:max-w-lg [@media(orientation:landscape)_and_(max-height:520px)_and_(min-width:600px)]:max-w-3xl [@media(orientation:landscape)_and_(max-height:520px)_and_(min-width:600px)]:justify-center',
-            'my-auto w-full flex-none px-4 py-6 short:py-3 lg:max-w-2xl lg:px-6 lg:py-10 tv:max-w-4xl'
+            'mx-auto flex w-full max-w-md flex-col justify-start sm:max-w-lg [@media(orientation:landscape)_and_(max-height:520px)_and_(min-width:600px)]:max-w-3xl',
+            // Centred as a box the height of the tallest step, so a shorter step that lands later (returning prompt, success) never moves the header.
+            'my-auto min-h-[min(100%,38.75rem)] w-full flex-none px-4 py-6 short:py-3 lg:min-h-[min(100%,43rem)] lg:max-w-2xl lg:px-6 lg:py-10 tv:min-h-[min(100%,45.5rem)] tv:max-w-4xl'
           )}
         >
           <header className="mb-5 flex items-center justify-between gap-3 short:mb-3 lg:mb-8">

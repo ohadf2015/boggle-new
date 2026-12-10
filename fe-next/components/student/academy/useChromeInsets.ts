@@ -27,9 +27,10 @@ export function useChromeInsets(
       const box = hub.current?.getBoundingClientRect();
       const hubTop = box && box.height > 0 ? box.top : 0;
       const hubBottom = box && box.height > 0 ? box.bottom : window.innerHeight;
+      const lift = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cookie-consent-height')) || 0;
       const next = {
         top: tr.bottom - hubTop + CHROME_GAP,
-        bottom: Math.max(0, hubBottom - br.top) + CHROME_GAP,
+        bottom: Math.max(0, hubBottom - br.top - lift) + CHROME_GAP,
         left: CHROME_GAP,
         right: CHROME_GAP,
       };
