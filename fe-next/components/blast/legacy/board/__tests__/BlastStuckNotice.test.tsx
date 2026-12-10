@@ -19,4 +19,9 @@ describe('BlastStuckNotice', () => {
     render(<BlastStuckNotice noWordsRemaining isComplete={false} isDeadEnd={false} onShuffle={() => {}} t={t} />);
     expect(screen.getByTestId('blast-stuck-notice').className).toMatch(/\babsolute\b/);
   });
+
+  it('docks in the flow on a short phone, where floating would cover the word chip under the board', () => {
+    render(<BlastStuckNotice noWordsRemaining isComplete={false} isDeadEnd={false} onShuffle={() => {}} t={t} />);
+    expect(screen.getByTestId('blast-stuck-notice').className).toContain('[@media(max-height:740px)]:static');
+  });
 });
