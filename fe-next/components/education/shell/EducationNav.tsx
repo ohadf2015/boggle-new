@@ -9,6 +9,7 @@ import {
   Dumbbell,
   Home,
   Library,
+  MessagesSquare,
   Play,
   Trophy,
   User,
@@ -37,6 +38,7 @@ const ICONS = {
   trophy: Trophy,
   dumbbell: Dumbbell,
   users: Users,
+  room: MessagesSquare,
 } as const;
 
 export type TeacherPlan = 'free' | 'trial' | 'pro';

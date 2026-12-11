@@ -198,6 +198,6 @@ describe('EducationShell with a passed nav (a teacher screen under /education)',
     const nav = teacherEducationNav('he');
     expect(nav.kind).toBe('teacher');
     expect(nav.activeKey).toBeNull();
-    expect(nav.items.map((i) => i.href)).toEqual(['/he/teacher', '/he/teacher/classroom', '/he/teacher/curriculum', '/he/teacher/reports']);
+    expect(nav.items.map((i) => i.href)).toEqual(['/he/teacher', '/he/teacher/classroom', '/he/teacher/curriculum', '/he/teacher/reports', '/he/teacher/community']);
   });
 });

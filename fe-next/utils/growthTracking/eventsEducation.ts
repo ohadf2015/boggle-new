@@ -113,4 +113,13 @@ export type EducationGrowthEvent =
   | 'edu_page_play_demo_completed'
   | 'esl_list_used'
   // Teacher Home supply links (affiliate). Props: { item, locale }.
-  | 'teacher_supply_click';
+  | 'teacher_supply_click'
+  // Teachers' blog (/education/blog). Props: { page: 'index' | 'post', slug?, locale }.
+  | 'teacher_blog_viewed'
+  // Teachers' room (/teacher/community). viewed { locale }; post_completed { kind, language, grade, with_list };
+  // comment_completed { post_id }; helpful { post_id, kind }; saved { post_id, kind }.
+  | 'teacher_community_viewed'
+  | 'teacher_community_saved'
+  | 'teacher_community_post_completed'
+  | 'teacher_community_comment_completed'
+  | 'teacher_community_helpful';

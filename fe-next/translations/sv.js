@@ -1,5 +1,172 @@
 // Sv translations
 const sv = {
+  "teacherBlog": {
+    "eyebrow": "För lärare",
+    "title": "Lärarbloggen",
+    "lead": "Ordspel och ordförrådsövningar som du kan köra i klassrummet i morgon, med tider och steg.",
+    "empty": "Nya inlägg för lärare är på väg.",
+    "draft": "Utkast",
+    "draftNotice": "Utkast: bara du ser det här. Det är inte publicerat än.",
+    "readTime": "{count} min läsning",
+    "back": "Alla inlägg för lärare",
+    "updated": "Uppdaterad {date}",
+    "faq": "Frågor som lärare ställer",
+    "ctaButton": "Öppna",
+    "roomCta": "Till lärarrummet",
+    "fromTeachers": "Skrivet av lärare",
+    "fromTeachersLead": "Idéer som lärare delat i lärarrummet, utvalda så att alla kan använda dem.",
+    "byTeacher": "Av {name}",
+    "writeTitle": "Skriv för lärarbloggen",
+    "writeBody": "Dela en aktivitet eller lektion i lärarrummet och kryssa i rutan för att erbjuda den här. Vi lyfter fram dem som andra lärare kan använda direkt.",
+    "writeCta": "Dela din idé",
+    "discussTitle": "Hur gick det i din klass?",
+    "discussCount": "{count} lärare har delat hur de använde det här.",
+    "discussEmpty": "Bli den första läraren att dela hur du använde det här.",
+    "discussShare": "Dela hur du använde det",
+    "discussSee": "Läs vad lärarna skrev",
+    "writtenByTeacher": "Skrivet av en lärare",
+    "writtenByTeacherNote": "En lärare delade det här i lärarrummet och erbjöd det till bloggen. Det visas som det skrevs."
+  },
+  "teacherRoom": {
+    "title": "Lärarrummet",
+    "lead": "Dela det som fungerade i din klass, fråga andra lärare och dela ordlistor. Bara lärare ser det här rummet.",
+    "share": "Dela en idé",
+    "blogLink": "Lärarbloggen",
+    "filterLabel": "Visa",
+    "languageLabel": "Språk",
+    "filter": {
+      "all": "Allt",
+      "mine": "Mina inlägg",
+      "saved": "Sparade"
+    },
+    "kind": {
+      "activity": "Aktivitet",
+      "tip": "Tips",
+      "question": "Fråga",
+      "lesson": "Lektionsidé"
+    },
+    "grade": {
+      "k-2": "F–åk 2",
+      "3-5": "Åk 3–5",
+      "6-8": "Åk 6–8",
+      "9-12": "Åk 9 och gymnasiet",
+      "adult": "Vuxna"
+    },
+    "language": {
+      "all": "Alla språk",
+      "en": "Engelska",
+      "he": "Hebreiska",
+      "sv": "Svenska",
+      "ja": "Japanska",
+      "es": "Spanska",
+      "ru": "Ryska"
+    },
+    "loading": "Laddar",
+    "loadFailed": "Vi kunde inte ladda lärarrummet.",
+    "retry": "Försök igen",
+    "loadMore": "Visa fler",
+    "anonymous": "En lärare",
+    "empty": {
+      "title": "Bli först med att dela",
+      "body": "Lägg upp en aktivitet, ett tips eller en fråga, så ser andra lärare det här."
+    },
+    "emptyMine": {
+      "title": "Du har inte skrivit något än",
+      "body": "Dela något som fungerade i din klass den här veckan."
+    },
+    "post": {
+      "helpful": "Hjälpsamt · {count}",
+      "comments": "Kommentarer · {count}",
+      "ownHelpful": "Det här är ditt inlägg",
+      "wordList": "Ordlista: {name} ({count} ord)",
+      "delete": "Ta bort inlägget",
+      "deleteConfirm": "Ta bort inlägget och dess kommentarer?",
+      "save": "Spara",
+      "unsave": "Ta bort från sparade",
+      "buildOn": "Bygg vidare",
+      "buildsOn": "Bygger på: {title}",
+      "builds": "{count} har byggt vidare",
+      "onBlog": "På bloggen",
+      "aboutBlog": "Om ett inlägg i lärarbloggen"
+    },
+    "comments": {
+      "empty": "Inga kommentarer än.",
+      "placeholder": "Skriv ett svar",
+      "send": "Skicka svar",
+      "delete": "Ta bort kommentaren",
+      "retry": "Ladda kommentarerna igen"
+    },
+    "compose": {
+      "title": "Dela med andra lärare",
+      "description": "Bara för lärare. Skriv inte elevers namn eller personuppgifter.",
+      "kind": "Vad delar du?",
+      "language": "Språk",
+      "grade": "Årskurs",
+      "anyGrade": "Alla årskurser",
+      "titleLabel": "Rubrik",
+      "bodyLabel": "Detaljer",
+      "titlePlaceholder": {
+        "activity": "t.ex. Ordkedja som uppvärmning i åk 3",
+        "tip": "t.ex. Så får jag tysta elever att vara med",
+        "question": "t.ex. Hur kör ni ett spel med bara 5 surfplattor?",
+        "lesson": "t.ex. En lektion på 40 minuter om väderord"
+      },
+      "bodyPlaceholder": {
+        "activity": "Hur lång tid det tar, vad du behöver och hur du gör.",
+        "tip": "Vad du gör, och varför det fungerar.",
+        "question": "Vad vill du veta? Berätta om klassens ålder och förutsättningar.",
+        "lesson": "Lektionens steg, och vilket spel du använde."
+      },
+      "attachList": "Bifoga en av dina ordlistor (valfritt)",
+      "noList": "Ingen ordlista",
+      "attachNote": "När du bifogar en lista delas den också i biblioteket, så att andra lärare kan kopiera den.",
+      "guidelines": "Var vänlig och konkret. Inlägg som tre lärare anmäler döljs tills vi har granskat dem.",
+      "submit": "Publicera",
+      "posted": "Publicerat i lärarrummet",
+      "listModeration": "Den ordlistan kan inte delas som den är. Kontrollera orden och försök igen.",
+      "buildingOn": "Bygger på: {title}",
+      "aboutBlog": "Om blogginlägget: {title}",
+      "sharePublicly": "Erbjud det här till den öppna lärarbloggen",
+      "sharePubliclyNote": "Om vi lyfter fram det kan alla läsa det där med ditt visningsnamn. Lämna rutan tom för att behålla det i lärarrummet."
+    },
+    "report": {
+      "title": "Anmäl",
+      "description": "Berätta vad som är fel. Vi granskar varje anmälan.",
+      "details": "Något mer vi bör veta? (valfritt)",
+      "submit": "Skicka anmälan",
+      "thanks": "Tack, vi tittar på det.",
+      "failed": "Vi kunde inte skicka anmälan. Försök igen.",
+      "reason": {
+        "inappropriate": "Passar inte i skolan",
+        "spam": "Spam eller reklam",
+        "offensive": "Kränkande",
+        "off_topic": "Handlar inte om undervisning"
+      }
+    },
+    "errors": {
+      "UNAUTHORIZED": "Logga in för att använda lärarrummet.",
+      "TEACHER_ROLE_REQUIRED": "Lärarrummet är för lärarkonton.",
+      "INVALID_BODY": "Kontrollera rubriken och detaljerna och försök igen.",
+      "MODERATION": "Några ord i inlägget kan inte delas. Redigera det och försök igen.",
+      "RATE_LIMITED": "Du har nått dagens gräns för inlägg. Försök igen i morgon.",
+      "NOT_FOUND": "Inlägget finns inte längre.",
+      "FAILED": "Något gick fel. Försök igen."
+    },
+    "writeForBlog": "Skriv för bloggen",
+    "emptySaved": {
+      "title": "Inget sparat än",
+      "body": "Tryck på bokmärket på ett inlägg för att spara det här."
+    },
+    "emptyFocus": {
+      "title": "Inga inlägg här än",
+      "body": "Bli först med att lägga till ditt."
+    },
+    "focus": {
+      "blog": "Lärare om: {title}",
+      "buildsOn": "Bygger på: {title}",
+      "clear": "Visa alla inlägg"
+    }
+  },
   "wordTree": {
     "title": "Ditt ordträd",
     "growing": "{count} ord växer",
@@ -16266,7 +16433,8 @@ const sv = {
       "studentPractice": "Träna",
       "studentAchievements": "Utmärkelser",
       "sidebarLabel": "Lärarens avsnitt",
-      "tabsLabel": "Huvudavsnitt"
+      "tabsLabel": "Huvudavsnitt",
+      "community": "Lärarrummet"
     },
     "emptyClassroom": {
       "title": "Ingen klass än – och det behövs inte",
