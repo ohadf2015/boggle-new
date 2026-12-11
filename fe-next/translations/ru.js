@@ -22769,7 +22769,13 @@ const ru = {
       "roundByRound": "По раундам",
       "roundShort": "Р{n}",
       "total": "Итого",
-      "player": "Игрок"
+      "player": "Игрок",
+      "verdictYouWon": "Победа за тобой!",
+      "verdictTheyWon": "Победа за {name}!",
+      "verdictTheyWonSeries": "{name} выигрывает серию!",
+      "verdictYourPlace": "Ты #{rank} из {total}",
+      "playerReady": "{name} в игре",
+      "playerWaiting": "Ждём: {name}"
     }
   },
   "eduStudent": {
