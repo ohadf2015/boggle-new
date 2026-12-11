@@ -10,6 +10,7 @@ import { isNative } from '@/utils/platform';
 import { isOneTapBlockedPath, oneTapMayPrompt } from '@/lib/auth/oneTapGate';
 import { useConsentDecided } from '@/hooks/useConsentDecided';
 import { isLandingPath } from '@/lib/i18n/isLandingPath';
+import { yieldToPaint } from '@/lib/perf/yieldToPaint';
 import { isAuthClientConfigured } from '@/lib/auth/loadAuthClient';
 import {
   ensureGoogleIdInitialized,
@@ -80,7 +81,8 @@ export default function GoogleOneTapInitializer() {
   useEffect(() => {
     if (!deferForPsi || landingGsiArmed) return;
     const opts = { capture: true, passive: true } as const;
-    const arm = () => setLandingGsiArmed(true);
+    // Mounting the GSI <Script> inside pointerdown was part of the /he INP long task.
+    const arm = () => yieldToPaint(() => setLandingGsiArmed(true));
     for (const type of LANDING_GSI_EVENTS) window.addEventListener(type, arm, opts);
     return () => {
       for (const type of LANDING_GSI_EVENTS) window.removeEventListener(type, arm, opts);

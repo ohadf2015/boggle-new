@@ -9,6 +9,7 @@ import { useLocalStorageObject } from '@/hooks/useLocalStorageState';
 import { createLazyHowl, preloadAudioOnDemand, preloadByPriority, AUDIO_LOAD_PRIORITY, ensureHowl } from '@/lib/audio/audioLoader';
 import { isLandingPath } from '@/lib/i18n/isLandingPath';
 import { hasPriorEngagement, onFirstEngagement } from '@/lib/perf/onFirstEngagement';
+import { yieldToPaint } from '@/lib/perf/yieldToPaint';
 import { isNativeShell } from '@/utils/returningVisitor';
 import { getCountdownBeepParams } from '@/utils/countdownBeepParams';
 import { pickVariant, SOUND_VARIATIONS, comboLevelSrc, wordLengthSrc } from '@/lib/audio/soundVariations';
@@ -242,7 +243,8 @@ export function SoundEffectsProvider({ children }: SoundEffectsProviderProps) {
       // The first Howl creates the AudioContext, the costliest task of a cold landing visit,
       // and nothing can play before a gesture anyway.
       if (isLandingPath(window.location.pathname) && !isNativeShell() && !hasPriorEngagement()) {
-        cancelBuild = onFirstEngagement(buildSounds);
+        // Building every Howl on the pointerdown turn stacked onto the /he INP long task.
+        cancelBuild = onFirstEngagement(() => yieldToPaint(buildSounds));
       } else {
         buildSounds();
       }

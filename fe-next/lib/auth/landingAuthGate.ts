@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { isLandingPath } from '@/lib/i18n/isLandingPath';
 import { hasPriorEngagement, onFirstEngagement } from '@/lib/perf/onFirstEngagement';
+import { yieldToPaint } from '@/lib/perf/yieldToPaint';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
 import { isNativeShell } from '@/utils/returningVisitor';
 
@@ -25,6 +26,7 @@ export function hasAuthParamsInUrl(search: string, hash: string): boolean {
 
 let open = false;
 let cancelEngagement: (() => void) | null = null;
+let yieldPending = false;
 const subscribers = new Set<() => void>();
 
 /**
@@ -54,9 +56,16 @@ export function isLandingAuthGateOpen(): boolean {
 function subscribe(onChange: () => void): () => void {
   subscribers.add(onChange);
   if (!open && !cancelEngagement) {
+    // Notify after paint. Opening the gate mounts AuthModal and the signup
+    // modal; doing that inside pointerdown was the /he INP long task.
     cancelEngagement = onFirstEngagement(() => {
-      open = true;
-      for (const notify of subscribers) notify();
+      yieldPending = true;
+      yieldToPaint(() => {
+        if (!yieldPending) return;
+        yieldPending = false;
+        open = true;
+        for (const notify of subscribers) notify();
+      });
     });
   }
   return () => {
@@ -73,6 +82,7 @@ export function useLandingAuthGate(): boolean {
 export function resetLandingAuthGateForTests(): void {
   cancelEngagement?.();
   cancelEngagement = null;
+  yieldPending = false;
   open = false;
   subscribers.clear();
 }

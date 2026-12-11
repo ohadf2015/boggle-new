@@ -196,6 +196,10 @@ describe('SoundEffectsProvider build gate', () => {
     expect(howlConstructorCalls.length).toBe(0);
 
     window.dispatchEvent(new Event('pointerdown'));
+    expect(howlConstructorCalls.length).toBe(0);
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
     expect(howlConstructorCalls.length).toBeGreaterThan(0);
   });
 
