@@ -18,7 +18,6 @@ const ENTRY_FILES = [
     .map((name) => `${ENTRY_DIR}/${name}`),
   'components/multiplayer/RoomListView.tsx',
   'components/multiplayer/MultiplayerFlow.tsx',
-  'components/multiplayer/ArenaCTAStrip.tsx',
   'components/multiplayer/ArenaEmptyState.tsx',
 ];
 

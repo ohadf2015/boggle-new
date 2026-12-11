@@ -21858,7 +21858,7 @@ const en = {
       "editAvatar": "Edit avatar",
       "codeLabel": "Got a room code?",
       "codeAria": "Room code, character {{n}} of {{total}}",
-      "codeHint": "6 characters from your host · No code? Hit Quick Start",
+      "codeHint": "6 characters from your host · No code? Hit Play now",
       "openArenas": "Open games",
       "playingNow": "{{count}} playing",
       "moreArenas": "+{{count}} more",
@@ -21896,7 +21896,16 @@ const en = {
       "codeTicket": "Room code",
       "reconnectElapsed": "{{seconds}}s",
       "hostLeftIn": "Back to arenas in {{seconds}}s",
-      "editName": "Change name"
+      "editName": "Change name",
+      "playNow": "Play now",
+      "playNowSub": "Jump into a match in seconds",
+      "findingMatch": "Finding players…",
+      "playFriends": "Play with friends",
+      "playFriendsSub": "Private room · send the link",
+      "settingUp": "Setting up your room…",
+      "haveCode": "Have a code?",
+      "browseRooms": "Browse open games",
+      "liveQuiet": "Quiet arena. Start the party!"
     },
     "lobby": {
       "squad": "Squad",

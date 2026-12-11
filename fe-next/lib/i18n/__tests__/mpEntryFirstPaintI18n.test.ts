@@ -18,8 +18,9 @@ const FIRST_PAINT_FILES = [
   'components/multiplayer/entry/CodeEntry.tsx',
   'components/multiplayer/entry/ArenaList.tsx',
   'components/multiplayer/ArenaEmptyState.tsx',
-  'components/multiplayer/ArenaCTAStrip.tsx',
   'components/multiplayer/RoomListView.tsx',
+  'components/multiplayer/entry/EntryChoices.tsx',
+  'components/multiplayer/entry/EntryLivePulse.tsx',
 ];
 const INDIRECT_KEYS = ['mpUi.shell.back', 'mpUi.shell.home', 'mpUi.shell.leave'];
 

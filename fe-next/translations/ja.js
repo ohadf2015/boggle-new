@@ -22829,7 +22829,7 @@ const ja = {
       "editAvatar": "アバターを編集",
       "codeLabel": "ルームコードある？",
       "codeAria": "ルームコード {{total}}文字中{{n}}文字目",
-      "codeHint": "ホストから届く6文字のコード・コードがなければクイックスタート",
+      "codeHint": "ホストから届く6文字のコード・コードがなければ今すぐプレイ",
       "openArenas": "参加できるゲーム",
       "playingNow": "{{count}}人がプレイ中",
       "moreArenas": "ほか{{count}}件",
@@ -22867,7 +22867,16 @@ const ja = {
       "codeTicket": "ルームコード",
       "reconnectElapsed": "{{seconds}}秒",
       "hostLeftIn": "{{seconds}}秒後にアリーナへ戻ります",
-      "editName": "名前を変更"
+      "editName": "名前を変更",
+      "playNow": "今すぐプレイ",
+      "playNowSub": "数秒でマッチに参加",
+      "findingMatch": "プレイヤーを探しています…",
+      "playFriends": "友だちとプレイ",
+      "playFriendsSub": "プライベートルーム・リンクを送ろう",
+      "settingUp": "ルームを準備中…",
+      "haveCode": "コードをお持ちですか？",
+      "browseRooms": "公開中のゲームを見る",
+      "liveQuiet": "アリーナは静か。パーティーを始めよう！"
     },
     "lobby": {
       "squad": "メンバー",

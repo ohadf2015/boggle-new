@@ -22829,7 +22829,7 @@ const sv = {
       "editAvatar": "Redigera avatar",
       "codeLabel": "Har du en rumskod?",
       "codeAria": "Rumskod, tecken {{n}} av {{total}}",
-      "codeHint": "6 tecken från värden · Ingen kod? Tryck på Snabbstart",
+      "codeHint": "6 tecken från värden · Ingen kod? Tryck på Spela nu",
       "openArenas": "Öppna spel",
       "playingNow": "{{count}} spelar",
       "moreArenas": "+{{count}} till",
@@ -22867,7 +22867,16 @@ const sv = {
       "codeTicket": "Rumskod",
       "reconnectElapsed": "{{seconds}} s",
       "hostLeftIn": "Tillbaka till arenorna om {{seconds}} s",
-      "editName": "Byt namn"
+      "editName": "Byt namn",
+      "playNow": "Spela nu",
+      "playNowSub": "In i en match på några sekunder",
+      "findingMatch": "Letar efter spelare…",
+      "playFriends": "Spela med vänner",
+      "playFriendsSub": "Privat rum · skicka länken",
+      "settingUp": "Gör i ordning ditt rum…",
+      "haveCode": "Har du en kod?",
+      "browseRooms": "Se öppna spel",
+      "liveQuiet": "Lugnt i arenan. Starta festen!"
     },
     "lobby": {
       "squad": "Gänget",

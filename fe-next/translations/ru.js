@@ -22558,7 +22558,7 @@ const ru = {
       "editAvatar": "Изменить аватар",
       "codeLabel": "Есть код комнаты?",
       "codeAria": "Код комнаты, символ {{n}} из {{total}}",
-      "codeHint": "6 символов от хоста · Нет кода? Жмите «Быстрый старт»",
+      "codeHint": "6 символов от хоста · Нет кода? Жмите «Играть сейчас»",
       "openArenas": "Открытые игры",
       "playingNow": "Играют: {{count}}",
       "moreArenas": "Ещё {{count}}",
@@ -22596,7 +22596,16 @@ const ru = {
       "codeTicket": "Код комнаты",
       "reconnectElapsed": "{{seconds}} с",
       "hostLeftIn": "Возврат к аренам через {{seconds}} с",
-      "editName": "Сменить имя"
+      "editName": "Сменить имя",
+      "playNow": "Играть сейчас",
+      "playNowSub": "В матч за пару секунд",
+      "findingMatch": "Ищем игроков…",
+      "playFriends": "Играть с друзьями",
+      "playFriendsSub": "Приватная комната · отправь ссылку",
+      "settingUp": "Готовим комнату…",
+      "haveCode": "Есть код?",
+      "browseRooms": "Открытые игры",
+      "liveQuiet": "На арене тихо. Начни вечеринку!"
     },
     "lobby": {
       "squad": "Команда",

@@ -22790,7 +22790,7 @@ const he = {
       "editAvatar": "עריכת אווטאר",
       "codeLabel": "יש לך קוד חדר?",
       "codeAria": "קוד חדר, תו {{n}} מתוך {{total}}",
-      "codeHint": "6 תווים מהמארח · אין קוד? לחצו על התחלה מהירה",
+      "codeHint": "6 תווים מהמארח · אין קוד? לחצו על שחקו עכשיו",
       "openArenas": "משחקים פתוחים",
       "playingNow": "משחקים עכשיו: {{count}}",
       "moreArenas": "עוד {{count}}",
@@ -22828,7 +22828,16 @@ const he = {
       "codeTicket": "קוד חדר",
       "reconnectElapsed": "{{seconds}} שנ׳",
       "hostLeftIn": "חוזרים לזירות בעוד {{seconds}} שנ׳",
-      "editName": "שינוי שם"
+      "editName": "שינוי שם",
+      "playNow": "שחקו עכשיו",
+      "playNowSub": "נכנסים למשחק תוך שניות",
+      "findingMatch": "מחפשים שחקנים…",
+      "playFriends": "שחקו עם חברים",
+      "playFriendsSub": "חדר פרטי · שלחו קישור",
+      "settingUp": "מכינים לכם חדר…",
+      "haveCode": "יש לכם קוד?",
+      "browseRooms": "למשחקים הפתוחים",
+      "liveQuiet": "הזירה שקטה. פתחו את המסיבה!"
     },
     "lobby": {
       "squad": "החבורה",

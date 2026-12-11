@@ -22841,7 +22841,7 @@ const es = {
       "editAvatar": "Editar avatar",
       "codeLabel": "¿Tienes un código de sala?",
       "codeAria": "Código de sala, carácter {{n}} de {{total}}",
-      "codeHint": "6 caracteres del anfitrión · ¿Sin código? Pulsa Inicio rápido",
+      "codeHint": "6 caracteres del anfitrión · ¿Sin código? Pulsa Jugar ahora",
       "openArenas": "Partidas abiertas",
       "playingNow": "{{count}} jugando",
       "moreArenas": "+{{count}} más",
@@ -22879,7 +22879,16 @@ const es = {
       "codeTicket": "Código de sala",
       "reconnectElapsed": "{{seconds}} s",
       "hostLeftIn": "Volviendo a las arenas en {{seconds}} s",
-      "editName": "Cambiar nombre"
+      "editName": "Cambiar nombre",
+      "playNow": "Jugar ahora",
+      "playNowSub": "Entra en una partida en segundos",
+      "findingMatch": "Buscando jugadores…",
+      "playFriends": "Jugar con amigos",
+      "playFriendsSub": "Sala privada · comparte el enlace",
+      "settingUp": "Preparando tu sala…",
+      "haveCode": "¿Tienes un código?",
+      "browseRooms": "Ver partidas abiertas",
+      "liveQuiet": "La arena está tranquila. ¡Empieza la fiesta!"
     },
     "lobby": {
       "squad": "Tu equipo",

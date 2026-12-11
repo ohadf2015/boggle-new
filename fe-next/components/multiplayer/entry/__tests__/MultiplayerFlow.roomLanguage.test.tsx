@@ -22,12 +22,13 @@ vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: stri
 vi.mock('@/hooks/useNetworkState', () => ({ useNetworkState: () => ({ online: true, rttMs: 20 }) }));
 vi.mock('../../RoomListView', () => ({
   __esModule: true,
-  default: ({ roomLanguage, onRoomLanguageChange, onCreateRoom }: {
-    roomLanguage: string; onRoomLanguageChange: (l: string) => void; onCreateRoom: () => void;
+  default: ({ roomLanguage, onRoomLanguageChange, onCreateRoom, onPlayWithFriends }: {
+    roomLanguage: string; onRoomLanguageChange: (l: string) => void; onCreateRoom: () => void; onPlayWithFriends: () => void;
   }) => (
     <div data-testid="room-list-view" data-language={roomLanguage}>
       <button type="button" onClick={() => onRoomLanguageChange('he')}>to-he</button>
       <button type="button" onClick={onCreateRoom}>create-side</button>
+      <button type="button" onClick={onPlayWithFriends}>friends</button>
     </div>
   ),
 }));
@@ -55,7 +56,7 @@ describe('MultiplayerFlow room language', () => {
     expect(screen.getByTestId('room-list-view')).toHaveAttribute('data-language', 'en');
   });
 
-  it('Given the viewer switched the list to Hebrew, When the side CREATE is pressed, Then CREATE opens in Hebrew', () => {
+  it('Given the viewer switched the list to Hebrew, When CREATE ROOM is pressed, Then CREATE opens in Hebrew', () => {
     render(<MultiplayerFlow {...props} />);
     fireEvent.click(screen.getByText('to-he'));
     expect(screen.getByTestId('room-list-view')).toHaveAttribute('data-language', 'he');
@@ -63,10 +64,10 @@ describe('MultiplayerFlow room language', () => {
     expect(screen.getByTestId('create-sheet-mock').textContent).toBe('he');
   });
 
-  it('Given the list is on Hebrew, When the footer CREATE is used, Then it also opens in Hebrew', () => {
+  it('Given the list is browsing Hebrew, When PLAY WITH FRIENDS is used, Then the room is in the player\'s own language', () => {
     render(<MultiplayerFlow {...props} />);
     fireEvent.click(screen.getByText('to-he'));
-    fireEvent.click(screen.getByTestId('arena-create-room'));
-    expect(screen.getByTestId('create-sheet-mock').textContent).toBe('he');
+    fireEvent.click(screen.getByText('friends'));
+    expect(props.handleJoin).toHaveBeenCalledWith(true, 'en', expect.any(String), expect.any(String), 'StoredPlayer', { visibility: 'private' });
   });
 });
