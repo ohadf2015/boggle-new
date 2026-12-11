@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useGameStore } from '@/hooks/gameState';
-import type { GameStore } from '@/hooks/gameState';
+import { useGameStore, type GameStore } from '@/hooks/gameState';
 
 type BoardUpdate = NonNullable<GameStore['blastBoardUpdate']>;
 
