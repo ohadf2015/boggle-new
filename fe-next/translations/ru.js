@@ -22615,7 +22615,14 @@ const ru = {
       "chatUnread": "{count} новых",
       "modeOn": "{mode} выбран — жми Старт",
       "progressNotSaved": "Не удалось сохранить игру. Если сервер перезапустится, прогресс может пропасть.",
-      "hostPicked": "Выбор хоста"
+      "hostPicked": "Выбор хоста",
+      "more": "Ещё",
+      "reactions": "Отправить реакцию",
+      "inviteHeadline": "Зови друзей",
+      "inviteSub": "Отправь ссылку — друзья сразу попадут в твою комнату.",
+      "inviteMore": "Пригласить ещё друзей",
+      "playerJoined": "{name} в комнате",
+      "playerLeft": "{name} покидает комнату"
     },
     "round": {
       "getReady": "Приготовься",

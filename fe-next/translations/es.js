@@ -22898,7 +22898,14 @@ const es = {
       "chatUnread": "{count} nuevos",
       "modeOn": "{mode} está listo — pulsa Empezar",
       "progressNotSaved": "No pudimos guardar la partida. Si el servidor se reinicia, podrías perder el progreso.",
-      "hostPicked": "El anfitrión eligió"
+      "hostPicked": "El anfitrión eligió",
+      "more": "Más",
+      "reactions": "Enviar una reacción",
+      "inviteHeadline": "Trae a tu gente",
+      "inviteSub": "Envía el enlace: tus amigos entran directo a tu sala.",
+      "inviteMore": "Invita a más amigos",
+      "playerJoined": "{name} se unió",
+      "playerLeft": "{name} salió"
     },
     "round": {
       "getReady": "Prepárate",

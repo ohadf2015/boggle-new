@@ -21915,7 +21915,14 @@ const en = {
       "chatUnread": "{count} new",
       "modeOn": "{mode} is on. Press Start",
       "progressNotSaved": "Couldn't save this game. If the server restarts, progress may be lost.",
-      "hostPicked": "Host picked"
+      "hostPicked": "Host picked",
+      "more": "More",
+      "reactions": "Send a reaction",
+      "inviteHeadline": "Bring your crew",
+      "inviteSub": "Send the link: friends land right in your room.",
+      "inviteMore": "Invite more friends",
+      "playerJoined": "{name} joined",
+      "playerLeft": "{name} left"
     },
     "round": {
       "getReady": "Get ready",

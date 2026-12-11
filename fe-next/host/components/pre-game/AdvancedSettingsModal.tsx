@@ -27,6 +27,8 @@ interface AdvancedSettingsModalProps {
   /** Controlled open state — lets another control (the rail's settings summary) open the dialog. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** No header gear: another control (the lobby's "more" tray) opens the dialog. */
+  hideTrigger?: boolean;
 }
 
 // Minutes. 1.5 (= 1:30) is the default round length for classic MP.
@@ -62,6 +64,7 @@ export const AdvancedSettingsModal = memo<AdvancedSettingsModalProps>(function A
   t,
   open: openProp,
   onOpenChange,
+  hideTrigger = false,
 }) {
   const [openLocal, setOpenLocal] = useState(false);
   const open = openProp ?? openLocal;
@@ -108,7 +111,7 @@ export const AdvancedSettingsModal = memo<AdvancedSettingsModalProps>(function A
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+      {!hideTrigger && <DialogTrigger asChild>
         {/* Header gear: same 40px icon-button as the rest of the lobby header.
             The board-language flag rides on it so the host sees what the board
             will be spelled in without a separate chip. */}
@@ -121,7 +124,7 @@ export const AdvancedSettingsModal = memo<AdvancedSettingsModalProps>(function A
           <Settings aria-hidden="true" className="w-5 h-5" />
           <span aria-hidden="true" className="absolute -bottom-1.5 -end-1.5 text-sm leading-none">{languageFlag(roomLanguage)}</span>
         </m.button>
-      </DialogTrigger>
+      </DialogTrigger>}
       <DialogContent
         noDescription
         className="bg-neo-navy border-3 border-neo-black shadow-hard-xl max-w-sm mx-auto p-0 overflow-hidden rounded-neo"

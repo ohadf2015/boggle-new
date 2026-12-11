@@ -22847,7 +22847,14 @@ const he = {
       "chatUnread": "{count} חדשות",
       "modeOn": "{mode} נבחר — לחצו התחל",
       "progressNotSaved": "לא הצלחנו לשמור את המשחק. אם השרת יופעל מחדש, ההתקדמות עלולה ללכת לאיבוד.",
-      "hostPicked": "המארח בחר"
+      "hostPicked": "המארח בחר",
+      "more": "עוד",
+      "reactions": "שליחת תגובה",
+      "inviteHeadline": "תביאו את החבר'ה",
+      "inviteSub": "שלחו את הקישור: החברים נוחתים ישר בחדר שלכם.",
+      "inviteMore": "הזמינו עוד חברים",
+      "playerJoined": "{name} בחדר!",
+      "playerLeft": "{name} כבר לא בחדר"
     },
     "round": {
       "getReady": "היכונו",
