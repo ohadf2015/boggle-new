@@ -31,9 +31,8 @@ describe('host lobby no-squeeze contract', () => {
   it('phone CTA strip is pinned OUTSIDE the scroll region (after </main>) so it never scrolls', () => {
     const mainClose = hostView.indexOf('</main>');
     expect(mainClose).toBeGreaterThan(-1);
-    expect(hostView.indexOf('data-testid="lobby-invite-button"')).toBeGreaterThan(mainClose);
-    const stripLine = hostView.split('\n').find((l) => l.includes('lobby-invite-button'));
-    expect(stripLine).toBeDefined();
+    expect(hostView.indexOf("'lobby-phone-footer'")).toBeGreaterThan(mainClose);
+    expect(hostView.indexOf('{startButton}</div>')).toBeGreaterThan(mainClose);
   });
 
   it('phone column keeps its automatic minimum (no min-h-0 clamp above the mode grid)', () => {
@@ -54,7 +53,7 @@ describe('host lobby no-squeeze contract', () => {
     expect(battleModeCard).not.toContain('auto-rows-fr');
     // The overlap enabler: min-h-0 on the fr-row grid. Never reintroduce it.
     expect(battleModeCard).not.toContain("fill && 'flex-1 min-h-0 auto-rows-fr'");
-    const gridLine = battleModeCard.split('\n').find((l) => l.includes('grid-cols-3'));
+    const gridLine = battleModeCard.split('\n').find((l) => l.includes('grid grid-cols-2'));
     expect(gridLine).toBeDefined();
     expect(gridLine).not.toContain('min-h-0');
   });

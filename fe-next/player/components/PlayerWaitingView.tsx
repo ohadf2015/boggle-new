@@ -1,30 +1,28 @@
 'use client';
 
 /**
- * Joiner lobby. One screen, no page scroll:
- *   header  [exit] [board language] … [invite] [chat] [sound]
- *   body    8-seat grid (same `lobbySeats` source as the host) · DJ Lexi + status
- *   footer  READY toggle
- * Desktop (≥720px): seats + DJ Lexi status (rules pill) left; invite +
- * chat right — the base suite pins chat and rules as mounted on the joiner's
- * desktop, so they stay there (the host's rail follows DESIGN §3: launcher).
+ * Joiner lobby — the host's lobby, mirrored (Ohad 2026-12):
+ *   header  [exit] [board language] … [more]
+ *   phone   invite row · DJ Lexi + status · live seats + one-tap reactions · the host's mode (live tiles)
+ *   footer  READY toggle — the one solid CTA
+ * Chat, how to play, sound, the waiting game and quests live behind "more".
+ * Desktop (≥720px): seats + status + mode left; invite + chat right (the base
+ * suite pins chat as mounted on the joiner's desktop rail).
  * A classroom student gets EduStudentLobby instead (unchanged contract).
  */
 import { QuestGoalChip } from '@/components/quests/QuestGoalChip';
 import React, { memo, useState, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-import { Check, HelpCircle, Pencil, X } from 'lucide-react';
+import { Check, CircleHelp, MessageCircle, Pencil, X } from 'lucide-react';
 import Avatar from '../../components/Avatar';
 import AvatarBuilderModal from '../../components/avatar/AvatarBuilderModal';
 import { useAvatarPremium } from '@/hooks/useAvatarPremium';
-import { LobbyAudioButton } from '../../host/components/pre-game/LobbyAudioButton';
 import { LobbyAutoStartStatus } from '@/components/lobby/LobbyAutoStartStatus';
 import { EmoteTray } from './lobby/EmoteTray';
 import { useSocketOptional } from '@/utils/SocketContext';
 import { useLobbyEmotes } from '@/hooks/useLobbyEmotes';
 import { useLobbyAdGate } from '@/hooks/useLobbyAdGate';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
-import { MobileShareSection } from '../../host/components/pre-game/MobileShareSection';
 import { PlayerRoster } from '../../host/components/pre-game/PlayerRoster';
 import { DesktopLobbyLayout, InviteCard } from '../../host/components/pre-game/desktop';
 import { GameInstructions } from '../../host/components/pre-game/GameInstructions';
@@ -45,9 +43,12 @@ import { LobbyQuip } from '@/components/multiplayer/lobby/LobbyQuip';
 import { WaitingGameDock } from '@/components/multiplayer/lobby/waitingGame/WaitingGameDock';
 import { useChatUnread } from '@/components/multiplayer/lobby/useChatUnread';
 import { useLobbyWide } from '@/components/multiplayer/lobby/useLobbyWide';
-import { LobbyExitButton, LobbyChatButton, LobbyChatPanel, HowToPlaySheet, ChatSheet } from '@/components/multiplayer/lobby/LobbyChrome';
+import { LobbyExitButton, LobbyChatPanel, HowToPlaySheet, ChatSheet } from '@/components/multiplayer/lobby/LobbyChrome';
+import { LobbyMoreMenu, LobbyMoreRow } from '@/components/multiplayer/lobby/LobbyMoreMenu';
+import { LobbyInviteHero } from '@/components/multiplayer/lobby/LobbyInviteHero';
+import { QuickReactions } from '@/components/multiplayer/lobby/QuickReactions';
+import { BattleModeCard } from '../../host/components/pre-game/BattleModeCard';
 import { LobbySettingsSummary } from '@/components/multiplayer/lobby/LobbySettingsSummary';
-import { LobbyModeChip } from '@/components/multiplayer/lobby/LobbyModeChip';
 import { useLobbySettingsFor } from '@/components/multiplayer/lobby/lobbySettingsStore';
 import { useLobbySettingsSync } from '../hooks/useLobbySettingsSync';
 import type { Language, Avatar as AvatarType, PresenceStatus } from '@/shared/types/game';
@@ -120,7 +121,6 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
   const hostPick = useLobbySettingsFor(gameCode);
 
   const [sheet, setSheet] = useState<'howto' | 'chat' | null>(null);
-  const [gameOpen, setGameOpen] = useState(false);
   const closeSheet = useCallback(() => setSheet(null), []);
   const unread = useChatUnread({ socket, username, open: sheet === 'chat' });
   const wide = useLobbyWide();
@@ -146,17 +146,20 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
   // Same seat source as the host → the joiner's count can never read 0.
   const seats = useMemo(() => lobbySeats(playersReady, username, readyUsernames), [playersReady, username, readyUsernames]);
   const { ready: readyCount, total: readyTotal } = readyTally(seats);
+  // Invites from a joiner still name the room's host: "Dana invited you" is whose game it is.
+  const roomHost = seats.find((s) => s.isHost)?.name;
 
   // How-to-play follows the room: a classroom's teacher-chosen mode (a quiz
   // has no board to teach), otherwise the host's broadcast pick.
   const howToMode: GameModeOption | null = isClassroomMode
     ? (classroomGameMode && classroomGameMode !== VOCAB_QUIZ_MODE ? (classroomGameMode as GameModeOption) : null)
     : (hostPick?.mode ?? ((gameMode || 'classic') as GameModeOption));
+  // The host's pick as the same four tiles, read-only: a host switch slides the tint on every phone.
+  // Nothing shows until the server answers (no default that flips).
   const pickRow = hostPick && (
-    <div data-testid="lobby-host-pick" className="w-full max-w-md flex flex-wrap items-center justify-center gap-2">
-      <LobbyModeChip mode={hostPick.mode} t={t} />
+    <div data-testid="lobby-host-pick" className={cn(CARD, 'w-full flex flex-col items-center gap-2')}>
+      <BattleModeCard readOnly selectedGameMode={hostPick.mode} t={t} className="w-full" />
       <LobbySettingsSummary timerValue={hostPick.timerSeconds / 60} difficulty={hostPick.difficulty} minWordLength={hostPick.minWordLength} t={t} />
-      {!isClassroomMode && <QuestGoalChip screen="multiplayer" />}
     </div>
   );
   const lang = gameLanguage ?? 'en';
@@ -166,6 +169,7 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
   ) : null;
   const status = <LobbyAutoStartStatus readyCount={readyCount} readyTotal={readyTotal} t={t} />;
   const emote = <EmoteTray onEmote={sendEmote} t={t} disabled={cooldownActive} compact />;
+  const reactions = <QuickReactions onReact={sendEmote} t={t} disabled={cooldownActive} className="pt-1" />;
 
   const StudentStage = eduSurfaces.StudentLobby ?? EduStudentLobby;
   const dialogs = (
@@ -233,52 +237,50 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
         onSelfAvatarClick={openAvatarBuilder}
         onSelfNameChange={handleSelfNameChange}
         canEditSelfName={!isAuthenticated}
-        selfActions={emote}
+        footer={reactions}
       />
     </div>
   );
 
-  // The how-to pill opens the rules sheet at every width; an inline accordion overflowed the 720p card.
-  const howToPill = howToMode && (
-    <button
-      type="button"
-      onClick={() => setSheet('howto')}
-      className="inline-flex items-center gap-1.5 rounded-full border-2 border-neo-black bg-neo-navy edu-sky:bg-edu-surface px-3 py-1 text-xs font-bold text-neo-cyan edu-sky:text-edu-cyan-ink shadow-hard-sm active:translate-y-0.5"
-    >
-      <HelpCircle aria-hidden="true" className="w-3.5 h-3.5" />
-      {t('mpUi.lobby.howToPlay')}
-    </button>
+  // Everything that is not invite · seats · mode · READY lives in one tray.
+  const more = (
+    <LobbyMoreMenu t={t} unread={wide ? 0 : unread}>
+      {(close) => (
+        <>
+          {!wide && (
+            <LobbyMoreRow testId="more-chat" icon={MessageCircle} label={t('mpUi.lobby.chat')} detail={unread > 0 ? t('mpUi.lobby.chatUnread', { count: unread }) : t('mpUi.lobby.chatHint')} onSelect={() => { close(); setSheet('chat'); }} />
+          )}
+          {howToMode && <LobbyMoreRow testId="more-howto" icon={CircleHelp} label={t('mpUi.lobby.howToPlay')} onSelect={() => { close(); setSheet('howto'); }} />}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <WaitingGameDock t={t} className="w-full" />
+            <QuestGoalChip screen="multiplayer" />
+          </div>
+        </>
+      )}
+    </LobbyMoreMenu>
   );
 
-  // DJ Lexi holds the floor while the host sets up: the card fills the body's
-  // free height (no dead band above READY). On a phone it never shrinks below
-  // its content (the stack scrolls); on desktop it scrolls inside its column.
+  // DJ Lexi holds the floor while the host sets up: mascot, a quip, the ready pips and the status line.
   const waitingCard = (
-    <div data-testid="waiting-status" className={cn(CARD, 'flex flex-col items-center justify-center-safe gap-3 text-center', wide ? 'flex-1 min-h-0 overflow-y-auto overscroll-contain' : 'flex-[1_0_auto]')}>
+    <div data-testid="waiting-status" className={cn(CARD, 'flex flex-col items-center gap-2 text-center')}>
       <div className="w-full max-w-md flex items-center justify-center gap-3">
-        {/* MascotRig's idle breathe, CSS-only: no framer on the lobby path. */}
-        {!gameOpen && (
-          <span className="shrink-0 inline-block neo-mascot-idle">
-            <DJMascot size="xs" className="!w-[min(calc(120px*var(--mp-u,1)),12vh)] !h-[min(calc(120px*var(--mp-u,1)),12vh)] min-h-14 min-w-14 shrink-0 -rotate-3 rounded-neo-lg border-3 border-neo-black shadow-hard overflow-hidden" alt="" />
-          </span>
-        )}
-        <div className={cn('min-w-0 flex flex-col items-center gap-2', gameOpen && 'w-full')}>
-          {!gameOpen && (
-            <LobbyQuip t={t} className="rounded-neo border-2 border-neo-black bg-neo-cream px-3 py-1.5 text-start font-neo-body text-[length:calc(13px*var(--mp-u,1))] font-bold leading-snug text-neo-black shadow-hard-sm rotate-1" />
-          )}
-          <WaitingGameDock t={t} onOpenChange={setGameOpen} className="w-full" />
-        </div>
+        {/* MascotRig's idle breathe, CSS-only. */}
+        <span className="shrink-0 inline-block neo-mascot-idle">
+          <DJMascot size="xs" className="!w-[min(calc(88px*var(--mp-u,1)),10vh)] !h-[min(calc(88px*var(--mp-u,1)),10vh)] min-h-12 min-w-12 shrink-0 -rotate-3 rounded-neo-lg border-3 border-neo-black shadow-hard overflow-hidden" alt="" />
+        </span>
+        <LobbyQuip t={t} className="min-w-0 rounded-neo border-2 border-neo-black bg-neo-cream px-3 py-1.5 text-start font-neo-body text-[length:calc(13px*var(--mp-u,1))] font-bold leading-snug text-neo-black shadow-hard-sm rotate-1" />
       </div>
       {/* The shared status line truncates to one line; here it has room to wrap. */}
       <div className="min-w-0 max-w-md flex flex-col items-center gap-2 [&_p]:whitespace-normal [&_p]:line-clamp-3 [&_p]:text-neo-white/85 edu-sky:[&_p]:text-edu-ink/85 [&_p]:font-bold [&_p]:text-[length:calc(15px*var(--mp-u,1))]">
         <ReadyMeter seats={seats} meId={username} />
         {status}
       </div>
-      {!gameOpen && pickRow}
-      {!gameOpen && howToPill}
     </div>
   );
 
+  const invite = (
+    <LobbyInviteHero gameCode={gameCode} hostName={roomHost} t={t} emphasis="quiet" utmSource="joiner-lobby" />
+  );
 
   return (
     <div className="flex-1 flex flex-col min-h-0 w-full text-neo-white edu-sky:text-edu-ink relative lg:max-w-[calc(1280px*var(--mp-u,1))] lg:mx-auto">
@@ -294,13 +296,7 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
               </span>
             ) : null
           }
-          end={
-            <>
-              <MobileShareSection gameCode={gameCode} t={props.t} compact />
-              {!wide && <LobbyChatButton onPress={() => setSheet('chat')} unread={unread} t={t} />}
-              <LobbyAudioButton />
-            </>
-          }
+          end={more}
         />
       </header>
 
@@ -310,13 +306,14 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
             <DesktopLobbyLayout
               leftContent={
                 <>
-                  {roster}
                   {waitingCard}
+                  {roster}
+                  {pickRow}
                 </>
               }
               rightContent={
                 <div data-testid="desktop-chat-area" className="flex-1 min-h-0 flex flex-col gap-4">
-                  <InviteCard gameCode={gameCode} t={props.t} />
+                  <InviteCard gameCode={gameCode} hostName={roomHost} utmSource="joiner-lobby" t={props.t} />
                   <section className="flex-1 min-h-28 flex flex-col overflow-hidden rounded-neo-lg border-3 border-neo-black bg-neo-navy-light/70 edu-sky:bg-edu-surface/70 shadow-hard">
                     <h2 className="shrink-0 px-4 py-2 border-b-2 border-neo-black font-neo-display text-sm font-bold uppercase tracking-wider text-neo-white/80 edu-sky:text-edu-ink/80">
                       {t('mpUi.lobby.chat')}
@@ -337,8 +334,10 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
         ) : (
           <div data-testid="lobby-phone" className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-3 px-3 py-3 w-full max-w-[600px] mx-auto">
-              {roster}
+              {invite}
               {waitingCard}
+              {roster}
+              {pickRow}
             </div>
             {readyButton && (
               <div className="shrink-0 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">

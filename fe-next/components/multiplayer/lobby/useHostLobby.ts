@@ -31,6 +31,7 @@ import { isTvTutorialComplete } from '@/host/components/tv-broadcast/TvTutorialO
 import type { GameModeOption } from '@/components/GameModeSelector';
 import type { Avatar as AvatarType, DifficultyLevel, Language, PresenceStatus } from '@/shared/types/game';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+import { mpLobbyMode } from '@/lib/multiplayer/mpModes';
 
 export interface HostLobbyPlayer {
   username: string;
@@ -113,14 +114,15 @@ export function useHostLobby({
   // Source of truth for the host's intent is `hostSelectedGameMode` (preserved
   // across rounds). A classroom teacher's `lessonData.gameMode` is authoritative
   // for the initial selection — without it the emit carries 'random' and the
-  // backend silently rolls a random mode, dropping the teacher's choice.
+  // backend silently rolls a random mode, dropping the teacher's choice. A
+  // leftover 'random' (Random is no longer offered here) opens as Classic.
   const hostSelectedGameMode = useHostSelectedGameMode();
-  const initialMode: GameModeOption = lessonData?.gameMode ?? hostSelectedGameMode ?? 'random';
-  const [selectedGameMode, setSelectedGameMode] = useState<GameModeOption>(initialMode || 'random');
+  const initialMode: GameModeOption = lessonData?.gameMode ?? mpLobbyMode(hostSelectedGameMode);
+  const [selectedGameMode, setSelectedGameMode] = useState<GameModeOption>(initialMode);
   const { setGameMode: setStoreGameMode, setHostSelectedGameMode } = useGameActions();
 
   useEffect(() => {
-    const mode = selectedGameMode || 'random';
+    const mode = selectedGameMode || mpLobbyMode(null);
     setStoreGameMode(mode);
     setHostSelectedGameMode(mode);
   }, [selectedGameMode, setStoreGameMode, setHostSelectedGameMode]);

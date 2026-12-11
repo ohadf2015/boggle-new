@@ -61,10 +61,10 @@ vi.mock('@/components/multiplayer/lobby/gamePresets', () => ({
     challenge: { timer: 5, difficulty: 'HARD', nameKey: 'hostView.presetPro' },
   },
 }));
-// Render the roster's self-actions slot so the host emote tray flows through.
+// Render the roster's footer slot so the host's one-tap reactions flow through.
 vi.mock('../components/pre-game/PlayerRoster', () => ({
-  PlayerRoster: ({ selfActions }: { selfActions?: React.ReactNode }) =>
-    React.createElement('div', { 'data-testid': 'roster-mock' }, selfActions as React.ReactNode),
+  PlayerRoster: ({ footer }: { footer?: React.ReactNode }) =>
+    React.createElement('div', { 'data-testid': 'roster-mock' }, footer as React.ReactNode),
 }));
 vi.mock('../components/pre-game/BattleModeCard', () => ({ BattleModeCard: () => null }));
 vi.mock('../components/pre-game/StartButton', () => ({ StartButton: () => null }));
@@ -125,17 +125,16 @@ describe('HostPreGameView lobby emote (avatar emotion picker)', () => {
     expect(screen.queryByTestId('host-lobby-emote-fab')).toBeNull();
   });
 
-  it('renders an emote tray so the host can change their avatar emotion', () => {
+  it('shows one-tap reactions in the roster so the host can change their avatar emotion', () => {
     render(<HostPreGameView {...baseProps} />);
-    // EmoteTray is fed through the roster self-actions slot.
-    expect(screen.getAllByTestId('emote-tray').length).toBeGreaterThan(0);
+    // Ohad 2026-12: always in view, no tray to open first.
+    expect(screen.getByTestId('quick-reactions')).toBeInTheDocument();
+    expect(screen.queryByTestId('emote-trigger')).toBeNull();
   });
 
   it('emits a lobbyEmote over the socket when the host picks an emote', () => {
     render(<HostPreGameView {...baseProps} />);
-    // The compact emote tray hides its faces behind a trigger — open it first,
-    // then tap the first emote face → server-echoed lobbyEmote drives the swap.
-    fireEvent.click(screen.getAllByTestId('emote-trigger')[0]);
+    // One tap on a face → server-echoed lobbyEmote drives the swap.
     const laugh = screen.getAllByLabelText('lobby.emote.laugh')[0];
     fireEvent.click(laugh);
     expect(emitMock).toHaveBeenCalledWith('lobbyEmote', { emote: 'emoteLaugh' });

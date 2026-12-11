@@ -2,21 +2,22 @@
 
 /**
  * Host lobby (host is playing). One screen, no page scroll, at phone, desktop
- * and TV sizes:
- *   header  [exit] [room code → copy + invite sheet] … [chat] [sound] [gear]
- *   body    status lane · 8-seat grid · mode picker (+ "How to play")
- *   footer  [INVITE] [START BATTLE · n/8 | vs bots]
- * Desktop (≥720px) keeps the 7/5 grid: seats + mode left; invite, settings
- * summary and a chat launcher right (chat itself only ever opens in a sheet).
- * All timers / bot rescue / start guards live in `useHostLobby`.
+ * and TV sizes. Ohad 2026-12: fewer controls, clearer order, more life.
+ *   header  [exit] [room code → invite sheet] … [more]
+ *   phone   status lane · invite card · live seats + one-tap reactions · 4 mode tiles
+ *   footer  [START] — the one solid CTA
+ * Chat, how to play, round settings, sound, bots, the waiting game, quests and
+ * the TV toggle all live behind the one "more" control (LobbyMoreMenu).
+ * Desktop (≥720px) keeps the 7/5 grid: seats + mode left; invite QR, settings
+ * summary and a chat launcher right. Timers / bot rescue / start guards live
+ * in `useHostLobby`.
  */
 import { QuestGoalChip } from '@/components/quests/QuestGoalChip';
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { BookOpen, Monitor, UserPlus } from 'lucide-react';
+import { BookOpen, Bot, CircleHelp, MessageCircle, Monitor, Settings } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
-import { EmoteTray } from '@/player/components/lobby/EmoteTray';
 import { useLobbyEmotes } from '@/hooks/useLobbyEmotes';
 import { MpHudBar } from '@/components/multiplayer/shell/MpHudBar';
 import { MpRoomCode } from '@/components/multiplayer/shell/MpRoomCode';
@@ -24,22 +25,27 @@ import { StartButton } from './pre-game/StartButton';
 import { PlayerRoster } from './pre-game/PlayerRoster';
 import { BattleModeCard } from './pre-game/BattleModeCard';
 import { AdvancedSettingsModal } from './pre-game/AdvancedSettingsModal';
-import { LobbyAudioButton } from './pre-game/LobbyAudioButton';
 import { DesktopLobbyLayout, InviteCard } from './pre-game/desktop';
 import { LobbyOnlineFriends } from '@/components/multiplayer/lobby/LobbyOnlineFriends';
 import { LobbyVisibilityChip } from '@/components/multiplayer/lobby/LobbyVisibilityChip';
+import { LobbyInviteHero } from '@/components/multiplayer/lobby/LobbyInviteHero';
+import { LobbyMoreMenu, LobbyMoreRow } from '@/components/multiplayer/lobby/LobbyMoreMenu';
+import { QuickReactions } from '@/components/multiplayer/lobby/QuickReactions';
+import { WaitingGameDock } from '@/components/multiplayer/lobby/waitingGame/WaitingGameDock';
 import TvTutorialOverlay from './tv-broadcast/TvTutorialOverlay';
 import { useHostLobby, LOBBY_MAX_PLAYERS, type HostLobbyPlayer } from '@/components/multiplayer/lobby/useHostLobby';
 import { HostStatusLane } from '@/components/multiplayer/lobby/HostStatusLane';
 import { useChatUnread } from '@/components/multiplayer/lobby/useChatUnread';
 import { useLobbyWide } from '@/components/multiplayer/lobby/useLobbyWide';
-import { lobbySeats, lobbyMax, startSublabel } from '@/components/multiplayer/lobby/lobbySeats';
+import { lobbySeats, lobbyMax, startSublabel, LOBBY_SEATS } from '@/components/multiplayer/lobby/lobbySeats';
 import {
-  LobbyExitButton, LobbyChatButton, LobbyChatLauncher, LobbyCountPill, LobbyChatPanel, InviteSheet, HowToPlaySheet, ChatSheet,
+  LobbyExitButton, LobbyChatLauncher, LobbyCountPill, LobbyChatPanel, InviteSheet, HowToPlaySheet, ChatSheet,
 } from '@/components/multiplayer/lobby/LobbyChrome';
 import { LobbySettingsSummary } from '@/components/multiplayer/lobby/LobbySettingsSummary';
 import { useAvatarPremium } from '@/hooks/useAvatarPremium';
 import { getOrCreateStoredCustomAvatar, setStoredCustomAvatar } from '@/utils/profileStorage';
+import { languageFlag, languageLabelKey } from '@/lib/i18n/languageLabels';
+import { MAX_BOTS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { cn } from '@/lib/utils';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import type { Language, LetterGrid, DifficultyLevel, RoomVisibility } from '@/shared/types/game';
@@ -121,6 +127,9 @@ type T = (path: string, params?: Record<string, string | number>) => string;
 // Sections sit straight on the lobby backdrop: spacing only, no panel chrome.
 const CARD = 'p-1 min-[720px]:p-2 desktop-tall:p-3';
 
+
+type Sheet = 'invite' | 'howto' | 'chat' | null;
+
 function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
   const {
     gameCode, roomLanguage, username, timerValue, setTimerValue, difficulty, setDifficulty, minWordLength, setMinWordLength,
@@ -136,7 +145,7 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
   const { isOnCrazyGamesPlatform } = useCrazyGames();
   const { sendEmote, cooldownActive } = useLobbyEmotes({ socket: lobby.socket });
 
-  const [sheet, setSheet] = useState<'invite' | 'howto' | 'chat' | null>(null);
+  const [sheet, setSheet] = useState<Sheet>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const closeSheet = () => setSheet(null);
   const unread = useChatUnread({ socket: lobby.socket, username, open: sheet === 'chat' });
@@ -156,38 +165,21 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
     const trimmed = newName.trim();
     if (trimmed && trimmed !== username) onNameChange?.(trimmed);
   };
-  const openAvatarBuilder = () => setIsAvatarBuilderOpen(true);
 
   // A classroom room's mode was fixed in the setup wizard: no picker here.
   const isClassroomRoom = Boolean(lessonData);
-  const invitePrimary = roomVisibility === 'private';
-  const onlineFriends = !isPrivate && !isClassroomRoom && <LobbyOnlineFriends gameCode={gameCode} onMore={() => setSheet('invite')} />;
+  const canInvite = !isPrivate && !isClassroomRoom;
   const seats = lobbySeats(lobby.seatedPlayers, username, readyUsernames);
+  const botCount = seats.filter((s) => s.isBot).length;
+  const canAddBot = seats.length < Math.min(LOBBY_MAX_PLAYERS, LOBBY_SEATS) && botCount < MAX_BOTS_PER_ROOM;
   // "Everyone's in" is the server's call (playersReadyUpdate totals), not a
   // client recount — one source of truth (pitfall class 3).
   const allReady = readyTotal > 0 && readyUsernames.length >= readyTotal;
   const sublabel = lobby.startsVsBots
     ? t('mpUi.lobby.seatsTaken', { count: seats.length, max: lobbyMax(seats.length) })
     : startSublabel({ seated: seats.length, humanGuests: lobby.humanGuestCount, t });
-
-  // TV/projector toggle. useHostViewState pins phone/tablet (<1024px, read at
-  // mount) to player mode, so the toggle only exists where it can take effect.
-  const tvModeToggle = (
-    <button
-      type="button"
-      onClick={() => setHostPlaying((prev) => !prev)}
-      aria-label={`${t('hostView.broadcastModeTitle')} — ${t('hostView.broadcastModeDesc')}`}
-      className={cn(
-        'hidden lg:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-neo border-2 border-neo-black text-[11px] font-bold uppercase tracking-wider shadow-hard-sm active:translate-y-0.5',
-        !hostPlaying ? 'bg-neo-cyan text-neo-black' : 'bg-neo-navy text-neo-white/70 hover:text-neo-white',
-      )}
-    >
-      <Monitor aria-hidden="true" className="w-4 h-4" />
-      <span>{t('hostView.broadcastModeTitle')}</span>
-    </button>
-  );
-
-  const emote = <EmoteTray onEmote={sendEmote} t={t} disabled={cooldownActive} compact />;
+  // Inviting leads until a friend is in — and always in a private room, where the link is the only way in.
+  const inviteLeads = lobby.humanGuestCount === 0 || roomVisibility === 'private';
 
   const statusLane = (
     <HostStatusLane
@@ -202,10 +194,11 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
     />
   );
 
-  const roster = (headerExtra?: React.ReactNode, note?: React.ReactNode) => (
+  const onlineFriends = canInvite && <LobbyOnlineFriends gameCode={gameCode} onMore={() => setSheet('invite')} />;
+
+  const roster = (
     // Never squeezed: a big room's grid caps and scrolls itself (deskWall), so seat names are never cut.
     <div className={cn(CARD, 'min-[720px]:flex min-[720px]:flex-col shrink-0')}>
-      {note}
       <PlayerRoster
         className="min-[720px]:min-h-0 min-[720px]:flex-1"
         players={lobby.seatedPlayers}
@@ -214,12 +207,12 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
         maxPlayers={LOBBY_MAX_PLAYERS}
         readyUsernames={readyUsernames}
         t={t}
-        onSelfAvatarClick={openAvatarBuilder}
+        onSelfAvatarClick={() => setIsAvatarBuilderOpen(true)}
         onSelfNameChange={handleSelfNameChange}
         canEditSelfName={!isAuthenticated}
-        selfActions={emote}
-        headerExtra={headerExtra}
-        waitingGame={!isClassroomRoom}
+        botChairs={false}
+        waitingGame={false}
+        footer={<QuickReactions onReact={sendEmote} t={t} disabled={cooldownActive} className="pt-1" />}
       />
     </div>
   );
@@ -235,15 +228,7 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
         isAdmin={lobby.isAdmin}
         showInWorkModes={lobby.canSeeInWorkModes}
         language={roomLanguage}
-        onHowToPlay={() => setSheet('howto')}
       />
-    </div>
-  );
-
-  const settingsSummary = (
-    <div className="flex flex-col items-center gap-2">
-      <LobbySettingsSummary timerValue={timerValue} difficulty={difficulty} minWordLength={minWordLength} t={t} onPress={() => setSettingsOpen(true)} />
-      {!isClassroomRoom && <QuestGoalChip screen="multiplayer" />}
     </div>
   );
 
@@ -259,6 +244,35 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
       sublabel={sublabel}
       celebrate={allReady}
     />
+  );
+
+  // Everything that is not invite · seats · mode · GO lives in one tray.
+  const more = (
+    <LobbyMoreMenu t={t} unread={unread}>
+      {(close) => {
+        const open = (fn: () => void) => () => { close(); fn(); };
+        return (
+          <>
+            <LobbyMoreRow testId="more-chat" icon={MessageCircle} label={t('mpUi.lobby.chat')} detail={unread > 0 ? t('mpUi.lobby.chatUnread', { count: unread }) : t('mpUi.lobby.chatHint')} onSelect={open(() => setSheet('chat'))} />
+            {!isClassroomRoom && <LobbyMoreRow testId="more-howto" icon={CircleHelp} label={t('mpUi.lobby.howToPlay')} onSelect={open(() => setSheet('howto'))} />}
+            <LobbyMoreRow testId="more-settings" icon={Settings} label={t('mpUi.lobby.editSettings')} detail={`${languageFlag(roomLanguage)} ${t(languageLabelKey(roomLanguage))}`} onSelect={open(() => setSettingsOpen(true))} />
+            {canAddBot && (
+              <LobbyMoreRow testId="more-add-bot" icon={Bot} label={t('hostView.addBot')} onSelect={() => lobby.socket?.emit('addBot', { difficulty: 'medium', gameCode })} />
+            )}
+            {/* TV/projector toggle: useHostViewState pins phones to player mode, so it only shows where it can work. */}
+            <div className="hidden lg:block">
+              <LobbyMoreRow testId="more-tv-mode" icon={Monitor} label={t('hostView.broadcastModeTitle')} detail={t('hostView.broadcastModeDesc')} pressed={!hostPlaying} onSelect={open(() => setHostPlaying((prev) => !prev))} />
+            </div>
+            {!isClassroomRoom && (
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <WaitingGameDock t={t} className="w-full" />
+                <QuestGoalChip screen="multiplayer" />
+              </div>
+            )}
+          </>
+        );
+      }}
+    </LobbyMoreMenu>
   );
 
   return (
@@ -286,34 +300,14 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
                 </div>
               )
           }
-          end={
-            <>
-              {!wide && <LobbyChatButton onPress={() => setSheet('chat')} unread={unread} t={t} />}
-              <LobbyAudioButton />
-              <AdvancedSettingsModal
-                timerValue={timerValue}
-                setTimerValue={setTimerValue}
-                difficulty={difficulty}
-                setDifficulty={setDifficulty}
-                minWordLength={minWordLength}
-                setMinWordLength={setMinWordLength}
-                roomLanguage={roomLanguage}
-                onRoomLanguageChange={lobby.handleRoomLanguageChange}
-                t={t}
-                open={settingsOpen}
-                onOpenChange={setSettingsOpen}
-              />
-            </>
-          }
+          end={more}
         />
       </header>
 
       {/*
-       * Round 3 (Ohad 2026-09-27): main is the SINGLE scroll region — the phone
-       * CTA strip is a pinned sibling below it, so the bottom section never
-       * scrolls. The root is h-full (fixed to the MpScreen body); no
-       * overflow-hidden anywhere — overflowing content grows main's scroll,
-       * never clips (tile rows must never compress into each other).
+       * main is the SINGLE scroll region — the CTA strip is a pinned sibling
+       * below it, so it never scrolls. No overflow-hidden anywhere —
+       * overflowing content grows main's scroll, never clips.
        */}
       <main className="flex-1 min-h-0 overflow-y-auto flex flex-col">
         <h1 className="sr-only">{t('hostView.lobbyTitle')}</h1>
@@ -323,7 +317,7 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
             <DesktopLobbyLayout
               leftContent={
                 <>
-                  {roster(tvModeToggle)}
+                  {roster}
                   {modePicker}
                 </>
               }
@@ -331,57 +325,49 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
                 <div data-testid="desktop-chat-area" className="flex-1 min-h-0 flex flex-col gap-4">
                   {statusLane}
                   {onlineFriends}
-                  {!isPrivate && <InviteCard gameCode={gameCode} t={props.t} showHint={lobby.humanGuestCount === 0} className="flex-1 justify-center" />}
-                  {settingsSummary}
-                  <LobbyChatLauncher onPress={() => setSheet('chat')} unread={unread} t={t} className={isPrivate ? 'mt-auto' : undefined} />
+                  {canInvite && <InviteCard gameCode={gameCode} hostName={username} t={props.t} showHint={lobby.humanGuestCount === 0} className="flex-1 justify-center" />}
+                  <div className="flex justify-center">
+                    <LobbySettingsSummary timerValue={timerValue} difficulty={difficulty} minWordLength={minWordLength} t={t} onPress={() => setSettingsOpen(true)} />
+                  </div>
+                  <LobbyChatLauncher onPress={() => setSheet('chat')} unread={unread} t={t} className={canInvite ? undefined : 'mt-auto'} />
                 </div>
               }
             />
           </div>
         ) : (
           <div data-testid="lobby-phone" className="flex flex-col">
-            <div className="flex-1 flex flex-col gap-2 px-3 py-2 w-full max-w-[600px] mx-auto">
+            <div className="flex-1 flex flex-col gap-3 px-3 py-2 w-full max-w-[600px] mx-auto">
+              {statusLane}
+              {canInvite && (
+                <LobbyInviteHero gameCode={gameCode} hostName={username} t={t} emphasis={inviteLeads ? 'hero' : 'quiet'} utmSource="lobby-hero" />
+              )}
               {onlineFriends}
-              {roster(undefined, statusLane)}
+              {roster}
               {modePicker}
-              {settingsSummary}
             </div>
           </div>
         )}
       </main>
-      {/* Pinned siblings after the scroll region, so the CTA never scrolls away. */}
-      {wide && (
-        <div data-testid="lobby-wide-footer" className="shrink-0 px-6 py-3">
-          <div className="mx-auto w-full max-w-[480px] tv:max-w-[720px]">{startButton}</div>
-        </div>
-      )}
-      {!wide && (
-        <div data-testid="lobby-phone-footer" className="shrink-0 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-          <div className="max-w-[600px] mx-auto flex items-stretch gap-2">
-            {!isPrivate && (
-              <button
-                type="button"
-                onClick={() => setSheet('invite')}
-                data-testid="lobby-invite-button"
-                // A private room is never listed, so the link is the only way in.
-                data-primary={invitePrimary || undefined}
-                className={cn(
-                  'flex items-center justify-center rounded-neo border-3 font-neo-display font-bold uppercase shadow-hard-sm active:translate-y-0.5 active:shadow-none',
-                  invitePrimary
-                    ? 'flex-1 min-w-0 gap-2 border-neo-black bg-neo-cyan text-neo-black text-sm'
-                    : 'shrink-0 w-20 flex-col gap-0.5 border-neo-cyan bg-neo-navy text-neo-cyan text-xs hover:bg-neo-cyan/10',
-                )}
-              >
-                <UserPlus aria-hidden="true" className="w-6 h-6" />
-                {t(invitePrimary ? 'mpUi.lobby.inviteTitle' : 'mpUi.lobby.invite')}
-              </button>
-            )}
-            <div className="flex-1 min-w-0">{startButton}</div>
-          </div>
-        </div>
-      )}
+      {/* Pinned after the scroll region, so the one CTA never scrolls away. */}
+      <div data-testid={wide ? 'lobby-wide-footer' : 'lobby-phone-footer'} className={wide ? 'shrink-0 px-6 py-3' : 'shrink-0 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]'}>
+        <div className={wide ? 'mx-auto w-full max-w-[480px] tv:max-w-[720px]' : 'max-w-[600px] mx-auto'}>{startButton}</div>
+      </div>
 
-      {!isPrivate && <InviteSheet open={sheet === 'invite'} onClose={closeSheet} gameCode={gameCode} t={t} />}
+      <AdvancedSettingsModal
+        hideTrigger
+        timerValue={timerValue}
+        setTimerValue={setTimerValue}
+        difficulty={difficulty}
+        setDifficulty={setDifficulty}
+        minWordLength={minWordLength}
+        setMinWordLength={setMinWordLength}
+        roomLanguage={roomLanguage}
+        onRoomLanguageChange={lobby.handleRoomLanguageChange}
+        t={t}
+        open={settingsOpen}
+        onOpenChange={setSettingsOpen}
+      />
+      {canInvite && <InviteSheet open={sheet === 'invite'} onClose={closeSheet} gameCode={gameCode} hostName={username} t={t} />}
       <HowToPlaySheet open={sheet === 'howto'} onClose={closeSheet} mode={lobby.selectedGameMode} lang={roomLanguage} t={t} />
       <ChatSheet open={sheet === 'chat'} onClose={closeSheet} t={t}>
         <LobbyChatPanel username={username} isHost gameCode={gameCode} t={t} crazyGames={isOnCrazyGamesPlatform} />

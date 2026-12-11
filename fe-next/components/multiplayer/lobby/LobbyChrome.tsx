@@ -6,7 +6,8 @@
  * lobby body — squad art, the how-to-play accordion, the chat panel, the chat
  * FAB — lives behind one of these now, so the body is seats + mode only.
  */
-import { useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useSheetSide } from './useSheetSide';
 import { ChevronRight, LogOut, MessageCircle } from 'lucide-react';
 import { MpSheet } from '@/components/multiplayer/shell/MpSheet';
 import RoomChat from '@/components/RoomChat';
@@ -20,15 +21,6 @@ import { cn } from '@/lib/utils';
 
 type T = (path: string, params?: Record<string, string | number>) => string;
 
-/** Sheets open on a tap, so reading the viewport then is safe (no first-paint density hook). */
-function useSheetSide(open: boolean): 'bottom' | 'end' {
-  const [side, setSide] = useState<'bottom' | 'end'>('bottom');
-  useEffect(() => {
-    if (!open || typeof window === 'undefined' || !window.matchMedia) return;
-    setSide(window.matchMedia('(min-width: 720px)').matches ? 'end' : 'bottom');
-  }, [open]);
-  return side;
-}
 
 const ICON_BUTTON =
   'relative inline-flex items-center justify-center shrink-0 w-10 h-10 tv:w-16 tv:h-16 rounded-neo border-2 border-neo-cream/40 bg-neo-navy-light text-neo-white shadow-hard-sm transition-transform active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-neo-cyan';
@@ -119,13 +111,13 @@ export function LobbyCountPill({ count, max, className }: { count: number; max: 
   );
 }
 
-export function InviteSheet({ open, onClose, gameCode, t }: { open: boolean; onClose: () => void; gameCode: string; t: T }) {
+export function InviteSheet({ open, onClose, gameCode, hostName, t }: { open: boolean; onClose: () => void; gameCode: string; hostName?: string; t: T }) {
   const side = useSheetSide(open);
   return (
     <MpSheet open={open} onClose={onClose} title={t('mpUi.lobby.inviteTitle')} side={side} testId="lobby-invite-sheet">
       <div className="flex flex-col gap-4">
         {open && <FriendInviteList gameCode={gameCode} />}
-        <InviteCard gameCode={gameCode} t={t as InviteCardProps['t']} variant="sheet" />
+        <InviteCard gameCode={gameCode} hostName={hostName} utmSource="lobby-invite-sheet" t={t as InviteCardProps['t']} variant="sheet" />
       </div>
     </MpSheet>
   );

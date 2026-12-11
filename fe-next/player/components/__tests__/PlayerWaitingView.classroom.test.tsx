@@ -107,16 +107,19 @@ describe('PlayerWaitingView — classroom students get no host controls', () => 
 
   it('drops the share code and the invite card in a classroom room', () => {
     render(<PlayerWaitingView {...defaultProps} isClassroomMode />);
-    expect(screen.queryByTestId('mobile-share-section')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('lobby-invite-hero')).not.toBeInTheDocument();
     expect(screen.queryByTestId('invite-card')).not.toBeInTheDocument();
   });
 
   it('keeps both for an ordinary public room', () => {
     setLobbyViewport('desktop');
     onTestFinished(() => setLobbyViewport('phone'));
-    render(<PlayerWaitingView {...defaultProps} />);
-    expect(screen.getAllByTestId('mobile-share-section').length).toBeGreaterThanOrEqual(1);
+    const { unmount } = render(<PlayerWaitingView {...defaultProps} />);
     expect(screen.getAllByTestId('invite-card').length).toBeGreaterThanOrEqual(1);
+    unmount();
+    setLobbyViewport('phone');
+    render(<PlayerWaitingView {...defaultProps} />);
+    expect(screen.getByTestId('lobby-invite-hero')).toBeInTheDocument();
   });
 
   it('trims duplicate language chrome in a classroom room (EducationHeader owns it)', () => {
@@ -132,8 +135,9 @@ describe('PlayerWaitingView — classroom students get no host controls', () => 
     expect(screen.queryByTestId('lobby-audio-button')).not.toBeInTheDocument();
   });
 
-  it('hosts the in-header mute control in a public room (no visible header there)', () => {
+  it('hosts the mute control in its "more" tray in a public room (no visible header there)', () => {
     render(<PlayerWaitingView {...defaultProps} />);
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
     expect(screen.getByTestId('lobby-audio-button')).toBeInTheDocument();
   });
 
@@ -152,7 +156,8 @@ describe('PlayerWaitingView — classroom students get no host controls', () => 
     setLobbyViewport('desktop');
     onTestFinished(() => setLobbyViewport('phone'));
     render(<PlayerWaitingView {...defaultProps} />);
-    fireEvent.click(screen.getByText('mpUi.lobby.howToPlay'));
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    fireEvent.click(screen.getByTestId('more-howto'));
     expect(screen.getAllByTestId('game-instructions')[0].getAttribute('data-mode')).toBe('classic');
   });
 });

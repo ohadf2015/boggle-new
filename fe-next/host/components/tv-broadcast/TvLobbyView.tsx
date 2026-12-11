@@ -20,6 +20,7 @@ import { useLobbyAutoStart } from '@/hooks/useLobbyAutoStart';
 import { useClassroomModeSeed } from '../../hooks/useClassroomModeSeed';
 import type { Language, DifficultyLevel, Avatar as AvatarType, PresenceStatus } from '@/shared/types/game';
 import type { GameModeOption } from '@/components/GameModeSelector';
+import { mpLobbyMode } from '@/lib/multiplayer/mpModes';
 import { VOCAB_QUIZ_MODE, type ClassroomGameMode } from '@/shared/types/vocabQuiz';
 import { LobbySettingsSummary } from '@/components/multiplayer/lobby/LobbySettingsSummary';
 import { readLocalGameMode } from '@/components/education/lobby/useClassroomModeSwitch';
@@ -154,7 +155,7 @@ const TvLobbyView = memo<TvLobbyViewProps>(({
   const projectorStudents = useLobbyRoster(playersReady, username, gameCode);
   const hostSelectedGameMode = useHostSelectedGameMode();
   const { setGameMode: setStoreGameMode, setHostSelectedGameMode } = useGameActions();
-  const [localGameMode, setLocalGameMode] = useState<GameModeOption>(hostSelectedGameMode || 'random');
+  const [localGameMode, setLocalGameMode] = useState<GameModeOption>(() => mpLobbyMode(hostSelectedGameMode));
 
   const selectedGameMode = selectedGameModeProp ?? localGameMode;
   const setSelectedGameMode = setSelectedGameModeProp ?? ((mode: GameModeOption) => {
@@ -169,7 +170,7 @@ const TvLobbyView = memo<TvLobbyViewProps>(({
     // default here re-ran after the seed whenever React re-ran effects, and
     // the room launched as a random roll — CLASSIC played as Word Hunt.
     if (isClassroomMode) return;
-    const mode = selectedGameMode || 'random';
+    const mode = selectedGameMode || mpLobbyMode(null);
     setStoreGameMode(mode);
     setHostSelectedGameMode(mode);
   }, [isClassroomMode, selectedGameMode, setStoreGameMode, setHostSelectedGameMode]);

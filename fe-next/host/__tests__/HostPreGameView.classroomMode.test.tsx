@@ -136,10 +136,11 @@ describe('HostPreGameView — classroom game-mode seeding', () => {
     expect(setHostSelectedGameModeMock).toHaveBeenCalledWith('wheel-rush');
   });
 
-  it('falls back to the store default (random) for non-classroom games (no lessonData)', () => {
+  it('Given a leftover Random pick in the store, When a non-classroom lobby opens, Then it picks Classic', () => {
     render(<HostPreGameView {...baseProps} lessonData={null} />);
 
-    expect(setHostSelectedGameModeMock).toHaveBeenCalledWith('random');
+    expect(setHostSelectedGameModeMock).toHaveBeenCalledWith('classic');
+    expect(setHostSelectedGameModeMock).not.toHaveBeenCalledWith('random');
     expect(setHostSelectedGameModeMock).not.toHaveBeenCalledWith('word-hunt');
   });
 });

@@ -36,7 +36,7 @@ describe('BattleModeCard — Blast visibility', () => {
   // BattleModeCard.tsx). These assert the public contract; isAdmin no longer
   // gates Blast (it only gates the Word Tower preview).
   const baseProps = {
-    selectedGameMode: 'random' as const,
+    selectedGameMode: 'classic' as const,
     setSelectedGameMode: vi.fn(),
     t,
   };
@@ -58,7 +58,7 @@ describe('BattleModeCard — Blast visibility', () => {
 
   it('shows other modes regardless of admin status', () => {
     render(<BattleModeCard {...baseProps} isAdmin={false} />);
-    expect(screen.getByTestId('game-mode-random')).toBeInTheDocument();
+    expect(screen.queryByTestId('game-mode-random')).toBeNull();
     expect(screen.getByTestId('game-mode-classic')).toBeInTheDocument();
     expect(screen.getByTestId('game-mode-word-hunt')).toBeInTheDocument();
     expect(screen.getByTestId('game-mode-wheel-rush')).toBeInTheDocument();
@@ -89,7 +89,7 @@ describe('BattleModeCard — Showcase cards (expand selected on click)', () => {
   it('keeps every mode name visible even when collapsed', () => {
     render(<BattleModeCard {...baseProps} isAdmin={false} />);
     expect(screen.getByText('gameModes.classic.name')).toBeInTheDocument();
-    expect(screen.getByText('gameModes.random')).toBeInTheDocument();
+    expect(screen.getByText('gameModes.wheelRush.name')).toBeInTheDocument();
     expect(screen.getByText('gameModes.wordHunt.name')).toBeInTheDocument();
     expect(screen.getByText('gameModes.blast.name')).toBeInTheDocument();
   });

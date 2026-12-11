@@ -22888,7 +22888,14 @@ const ja = {
       "chatUnread": "新着 {count}件",
       "modeOn": "{mode}を選択中 — スタートを押して",
       "progressNotSaved": "ゲームを保存できませんでした。サーバーが再起動すると進行状況が失われる可能性があります。",
-      "hostPicked": "ホストの選択"
+      "hostPicked": "ホストの選択",
+      "more": "その他",
+      "reactions": "リアクションを送る",
+      "inviteHeadline": "仲間を呼ぼう",
+      "inviteSub": "リンクを送れば、友だちはそのままあなたのルームに入れます。",
+      "inviteMore": "さらに友だちを招待",
+      "playerJoined": "{name}が参加しました",
+      "playerLeft": "{name}が退出しました"
     },
     "round": {
       "getReady": "準備して",

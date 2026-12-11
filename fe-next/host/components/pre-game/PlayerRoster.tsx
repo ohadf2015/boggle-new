@@ -1,6 +1,7 @@
 'use client';
 
 import React, { memo, useRef, useState } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
 import { Bot, Check, Crown, Pencil, Plus, X } from 'lucide-react';
 import Avatar from '../../../components/Avatar';
 import { useSocket } from '../../../utils/SocketContext';
@@ -12,7 +13,8 @@ import { SeatNameText } from '@/components/multiplayer/lobby/SeatName';
 import { lobbySeats, readyTally, lobbyMax, LOBBY_SEATS, type LobbyPlayerInput, type LobbySeat } from '@/components/multiplayer/lobby/lobbySeats';
 import { deskWall, tvWall, useHiddenBelow } from './rosterLayout';
 import styles from '@/components/multiplayer/lobby/lobby.module.css';
-import { JoinBurst, seatMotionStyle, useArrivals } from '@/components/multiplayer/lobby/seatMotion';
+import { JoinBurst, seatMotionStyle, useArrivals, useRosterAnnouncer } from '@/components/multiplayer/lobby/seatMotion';
+import { ReactionFloat } from '@/components/multiplayer/lobby/ReactionFloat';
 import { WaitingGameDock } from '@/components/multiplayer/lobby/waitingGame/WaitingGameDock';
 import { lowEndMotion } from '@/lib/animation/variety';
 import useReducedMotion from '@/hooks/useReducedMotion';
@@ -50,6 +52,10 @@ interface PlayerRosterProps {
   variant?: 'host' | 'guest' | 'tv';
   /** Host "Play while you wait" chip under the seats (off for classroom rooms). */
   waitingGame?: boolean;
+  /** Host: empty chairs are "+ BOT" buttons. Off where adding a bot lives in the lobby's "more" tray. */
+  botChairs?: boolean;
+  /** Under the seats, inside the roster (the one-tap reactions). */
+  footer?: React.ReactNode;
   className?: string;
 }
 
@@ -88,6 +94,8 @@ export const PlayerRoster = memo(function PlayerRoster({
   readyUsernames = [],
   variant = 'host',
   waitingGame = true,
+  botChairs = true,
+  footer,
   className,
 }: PlayerRosterProps): React.ReactElement {
   const { socket } = useSocket();
@@ -109,6 +117,7 @@ export const PlayerRoster = memo(function PlayerRoster({
   const wallHidden = isTv ? seats.length - wall.shown : 0;
   const botCount = seats.filter((s) => s.isBot).length;
   const arrivals = useArrivals(seats.map((s) => s.id));
+  const announcement = useRosterAnnouncer(seats.map((s) => s.name), t);
   const reducedMotion = useReducedMotion();
   const calmMotion = useCalmMotion();
   const bob = !calmMotion && !isTv && !lowEndMotion();
@@ -119,7 +128,7 @@ export const PlayerRoster = memo(function PlayerRoster({
   const gridRef = useRef<HTMLDivElement>(null);
   const seatsBelow = useHiddenBelow(gridRef, seats.length);
   const hiddenBelow = isTv ? 0 : seatsBelow;
-  const canAddBot = isHostView && seats.length < chairs && botCount < MAX_BOTS_PER_ROOM;
+  const canAddBot = isHostView && botChairs && seats.length < chairs && botCount < MAX_BOTS_PER_ROOM;
   // Ohad 2026-09-27: at most MAX_BOTS_PER_ROOM clickable "+ BOT" chairs — the
   // room cap stays 3; the leftover empty seats render as plain open chairs so
   // the strip doesn't look like a wall of bot buttons.
@@ -165,7 +174,9 @@ export const PlayerRoster = memo(function PlayerRoster({
       <span
         className={cn(
           // Avatar pins an inline px size; `!` lets the face fill the responsive seat.
-          'block rounded-full border-[3px] border-neo-black overflow-hidden bg-neo-navy-light shadow-hard-sm [&>div]:!w-full [&>div]:!h-full',
+          'block rounded-full border-[3px] overflow-hidden bg-neo-navy-light shadow-hard-sm transition-colors duration-300 [&>div]:!w-full [&>div]:!h-full',
+          // Ready lights the seat up live: the ring flips lime and the face pops once.
+          seat.isReady ? cn('border-neo-lime', styles.readyGlow) : 'border-neo-black',
           isMe && 'outline-[3px] outline-solid outline-neo-lime outline-offset-2',
           seat.conn !== 'ok' && 'grayscale',
         )}
@@ -181,12 +192,17 @@ export const PlayerRoster = memo(function PlayerRoster({
         />
       </span>
     );
+    const reaction = emotesByUsername[seat.name];
     return (
-      <div
+      // A leaver fades and shrinks out; the seats left behind glide to close the gap (layout).
+      <m.div
         key={seat.id}
+        layout={!isTv}
+        exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.22 } }}
         data-testid="lobby-seat"
         data-player={seat.id}
         data-me={String(isMe)}
+        data-ready={seat.isReady || undefined}
         className={cn(
           'group/seat relative flex flex-col items-center gap-1 min-w-0 w-full',
           styles.seatIn,
@@ -195,6 +211,7 @@ export const PlayerRoster = memo(function PlayerRoster({
       >
         <div className={cn('relative shrink-0', bob && styles.bob)} data-bob={bob || undefined} style={seatBox}>
           {!reducedMotion && !isMe && arrivals.has(seat.id) && <JoinBurst />}
+          {reaction && <ReactionFloat key={reaction.nonce} emote={reaction.emote} />}
           {isMe && onSelfAvatarClick ? (
             <button
               type="button"
@@ -303,7 +320,7 @@ export const PlayerRoster = memo(function PlayerRoster({
             <SeatNameText name={seat.name} />
           </span>
         )}
-      </div>
+      </m.div>
     );
   };
 
@@ -409,8 +426,10 @@ export const PlayerRoster = memo(function PlayerRoster({
           hiddenBelow > 0 && 'min-[720px]:[mask-image:linear-gradient(to_bottom,black_70%,transparent)]',
         )}
       >
-        {meSeat ? renderSeat(meSeat) : null}
-        {otherSeats.map(renderSeat)}
+        <AnimatePresence initial={false}>
+          {meSeat ? renderSeat(meSeat) : null}
+          {otherSeats.map(renderSeat)}
+        </AnimatePresence>
         {Array.from({ length: emptyCount }, (_, i) => renderEmptySeat(i))}
         {wallHidden > 0 && (
           <div data-testid="roster-overflow-tile" className="flex flex-col items-center gap-1 min-w-0 w-full">
@@ -424,6 +443,9 @@ export const PlayerRoster = memo(function PlayerRoster({
           </div>
         )}
       </div>
+      {footer}
+      {/* Joins and leaves, read out: the spring pop is the sighted half. */}
+      <p data-testid="roster-announcer" aria-live="polite" className="sr-only">{announcement}</p>
       {isHostView && waitingGame && <WaitingGameDock t={t} onOpenChange={setGameOpen} className="mt-1" />}
       {hiddenBelow > 0 && (
         <button

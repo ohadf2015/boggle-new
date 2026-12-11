@@ -132,10 +132,11 @@ export const getBragShareUrl = (
  * @param gameCode - The game code
  * @param t - Translation function (optional for backward compatibility)
  * @param utmSource - UTM source for tracking (defaults to 'copy')
+ * @param hostName - Host display name for the invitee's "X invited you" banner
  * @returns Success status
  */
-export const copyJoinUrl = async (gameCode: string, t: TranslationFunction | null = null, utmSource: string = 'copy'): Promise<boolean> => {
-  const url = getJoinUrl(gameCode, utmSource);
+export const copyJoinUrl = async (gameCode: string, t: TranslationFunction | null = null, utmSource: string = 'copy', hostName?: string): Promise<boolean> => {
+  const url = getJoinUrl(gameCode, utmSource, hostName);
 
   try {
     await navigator.clipboard.writeText(url);
@@ -211,9 +212,9 @@ export const copyJoinUrl = async (gameCode: string, t: TranslationFunction | nul
  * @param roomName - The room name (optional)
  * @param t - Translation function
  */
-export const shareViaWhatsApp = (gameCode: string, roomName: string = '', t: TranslationFunction): void => {
+export const shareViaWhatsApp = (gameCode: string, roomName: string = '', t: TranslationFunction, hostName?: string): void => {
   // Use utm_source=whatsapp to track shares from WhatsApp
-  const url = getJoinUrl(gameCode, 'whatsapp');
+  const url = getJoinUrl(gameCode, 'whatsapp', hostName);
 
   const roomText = roomName ? `\n${t('share.room')}: ${roomName}` : '';
   const message = `🎮 ${t('share.inviteMessage')}\n${roomText}\n${t('share.code')}: ${gameCode}\n\n${t('share.joinViaLink')}:\n${url}`;

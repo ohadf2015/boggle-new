@@ -208,9 +208,10 @@ describe('PlayerWaitingView', () => {
   });
 
   describe('Lobby emote — single avatar-mood affordance', () => {
-    it('renders the avatar-mood EmoteTray', () => {
+    it('renders the avatar-mood reactions as one-tap buttons, always in view', () => {
       render(<PlayerWaitingView {...defaultProps} />);
-      expect(screen.getAllByTestId('emote-tray').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByTestId('quick-reactions')).toBeInTheDocument();
+      expect(screen.queryByTestId('emote-trigger')).not.toBeInTheDocument();
     });
 
     it('does NOT render the floating-emoji LobbyReactions toy (dedup)', () => {
@@ -235,8 +236,9 @@ describe('PlayerWaitingView', () => {
   });
 
   describe('Header audio control (FAB overlap fix)', () => {
-    it('hosts its own mute control in the header so the global in-game FAB stands down', () => {
+    it('hosts its own mute control (in the "more" tray) so the global in-game FAB stands down', () => {
       render(<PlayerWaitingView {...defaultProps} />);
+      fireEvent.click(screen.getByTestId('lobby-more-button'));
       expect(screen.getByTestId('lobby-audio-button')).toBeInTheDocument();
     });
   });

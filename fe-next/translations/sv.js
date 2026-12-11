@@ -22888,7 +22888,14 @@ const sv = {
       "chatUnread": "{count} nya",
       "modeOn": "{mode} är valt — tryck Start",
       "progressNotSaved": "Vi kunde inte spara spelet. Om servern startas om kan framstegen gå förlorade.",
-      "hostPicked": "Värden valde"
+      "hostPicked": "Värden valde",
+      "more": "Mer",
+      "reactions": "Skicka en reaktion",
+      "inviteHeadline": "Ta med gänget",
+      "inviteSub": "Skicka länken: vännerna hamnar direkt i ditt rum.",
+      "inviteMore": "Bjud in fler vänner",
+      "playerJoined": "{name} gick med",
+      "playerLeft": "{name} lämnade"
     },
     "round": {
       "getReady": "Gör dig redo",

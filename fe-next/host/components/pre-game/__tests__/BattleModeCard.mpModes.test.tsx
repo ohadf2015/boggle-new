@@ -7,18 +7,42 @@ import { BattleModeCard } from '../BattleModeCard';
 const t = (key: string) => key;
 
 const baseProps = {
-  selectedGameMode: 'random' as const,
+  selectedGameMode: 'classic' as const,
   setSelectedGameMode: vi.fn(),
   t,
 };
 
 describe('BattleModeCard — MP mode list (Ohad 2026-09-27)', () => {
-  it('offers the five MP modes + how-to', () => {
-    render(<BattleModeCard {...baseProps} isAdmin onHowToPlay={vi.fn()} />);
-    for (const mode of ['random', 'classic', 'word-hunt', 'wheel-rush', 'blast']) {
-      expect(screen.getByTestId(`game-mode-${mode}`)).toBeInTheDocument();
-    }
-    expect(screen.getByTestId('lobby-how-to-play')).toBeInTheDocument();
+  it('offers exactly the four MP modes, in order: classic, word hunt, wheel rush, blast (no Random, no how-to tile)', () => {
+    render(<BattleModeCard {...baseProps} isAdmin />);
+    const tiles = screen.getAllByRole('button').map((b) => b.getAttribute('data-testid'));
+    expect(tiles).toEqual(['game-mode-classic', 'game-mode-word-hunt', 'game-mode-wheel-rush', 'game-mode-blast']);
+    expect(screen.queryByTestId('game-mode-random')).toBeNull();
+    expect(screen.queryByTestId('lobby-how-to-play')).toBeNull();
+  });
+
+  it('Given a stored Random pick, Then Classic shows as the picked tile', () => {
+    render(<BattleModeCard {...baseProps} selectedGameMode="random" />);
+    expect(screen.getByTestId('game-mode-classic')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('Given a joiner (read-only), Then the tiles show the host pick and cannot be changed', () => {
+    const setSelectedGameMode = vi.fn();
+    render(<BattleModeCard {...baseProps} readOnly selectedGameMode="blast" setSelectedGameMode={setSelectedGameMode} />);
+    const blast = screen.getByTestId('game-mode-blast');
+    expect(blast).toHaveAttribute('aria-pressed', 'true');
+    expect(blast).toBeDisabled();
+    screen.getByTestId('game-mode-classic').click();
+    expect(setSelectedGameMode).not.toHaveBeenCalled();
+  });
+
+  it('When the pick moves, Then one shared highlight marks the picked tile (it slides between tiles)', () => {
+    const { rerender } = render(<BattleModeCard {...baseProps} readOnly selectedGameMode="classic" />);
+    expect(screen.getAllByTestId('mode-tile-highlight')).toHaveLength(1);
+    expect(screen.getByTestId('game-mode-classic')).toContainElement(screen.getByTestId('mode-tile-highlight'));
+    rerender(<BattleModeCard {...baseProps} readOnly selectedGameMode="wheel-rush" />);
+    expect(screen.getAllByTestId('mode-tile-highlight')).toHaveLength(1);
+    expect(screen.getByTestId('game-mode-wheel-rush')).toContainElement(screen.getByTestId('mode-tile-highlight'));
   });
 
   it('hides the in-work modes from ordinary hosts (admin flag alone too)', () => {
@@ -46,10 +70,10 @@ describe('BattleModeCard — MP mode list (Ohad 2026-09-27)', () => {
     expect(screen.getByTestId('game-mode-crossword')).toBeInTheDocument();
   });
 
-  it('falls back to random when the room switches to a language without crossword', () => {
+  it('falls back to classic when the room switches to a language without crossword', () => {
     const setSelectedGameMode = vi.fn();
     render(<BattleModeCard {...baseProps} setSelectedGameMode={setSelectedGameMode} selectedGameMode="crossword" showInWorkModes language="fr" />);
-    expect(setSelectedGameMode).toHaveBeenCalledWith('random');
+    expect(setSelectedGameMode).toHaveBeenCalledWith('classic');
   });
 
   it('leaves non-picker selections (e.g. classroom wordcraft) alone', () => {
