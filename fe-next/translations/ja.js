@@ -21586,7 +21586,9 @@ const ja = {
       "loading": "読み込み中...",
       "fogActive": "戦場の霧 発動中！",
       "loadFailed": "ラウンドを読み込めませんでした。もう一度お試しください。",
-      "loadFailedQuit": "ロビーに戻る"
+      "loadFailedQuit": "ロビーに戻る",
+      "liveFind": "{name}が単語を見つけた！",
+      "liveFindFirst": "{name}が一番乗りで単語を見つけた！"
     }
   },
   "boosts": {

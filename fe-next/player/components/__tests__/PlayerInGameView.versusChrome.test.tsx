@@ -104,8 +104,8 @@ vi.mock('@/components/wordhunt/WordHuntGame', () => ({
   WordHuntGame: () => <div data-testid="word-hunt-game" />,
 }));
 
-vi.mock('@/components/multiplayer/WheelRushView', () => ({
-  WheelRushView: ({ onQuit }: { onQuit?: () => void }) => <button data-testid="versus-exit" onClick={onQuit}>exit</button>,
+vi.mock('@/components/multiplayer/wheel/MpWordWheel', () => ({
+  MpWordWheel: ({ onQuit }: { onQuit?: () => void }) => <button data-testid="versus-exit" onClick={onQuit}>exit</button>,
 }));
 vi.mock('@/lib/multiplayer/usePendingWords', () => ({
   usePendingWords: () => ({ pendingWords: new Map(), enqueuePending: vi.fn(), confirmPending: vi.fn(), rejectPending: vi.fn(), dismissPending: vi.fn(), clearAll: vi.fn(), isPending: vi.fn().mockReturnValue(false) }),

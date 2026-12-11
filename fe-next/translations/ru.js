@@ -19286,7 +19286,9 @@ const ru = {
       "loading": "Загрузка...",
       "fogActive": "Туман войны активен",
       "loadFailed": "Не удалось загрузить раунд. Попробуйте ещё раз.",
-      "loadFailedQuit": "Вернуться в лобби"
+      "loadFailedQuit": "Вернуться в лобби",
+      "liveFind": "{name}: новое слово!",
+      "liveFindFirst": "{name}: новое слово — раньше всех!"
     }
   },
   "challengeAction": "Вызвать",

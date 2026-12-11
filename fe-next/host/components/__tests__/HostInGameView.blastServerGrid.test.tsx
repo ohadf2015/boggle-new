@@ -71,8 +71,8 @@ vi.mock('@/components/wordhunt/WordHuntGame', () => ({
   WordHuntGame: () => <div data-testid="word-hunt-game" />,
 }));
 
-vi.mock('@/components/multiplayer/WheelRushView', () => ({
-  WheelRushView: () => <div data-testid="wheel-rush-view" />,
+vi.mock('@/components/multiplayer/wheel/MpWordWheel', () => ({
+  MpWordWheel: () => <div data-testid="wheel-rush-view" />,
 }));
 vi.mock('@/lib/multiplayer/usePendingWords', () => ({
   usePendingWords: () => ({ pendingWords: new Map(), enqueuePending: vi.fn(), confirmPending: vi.fn(), rejectPending: vi.fn(), dismissPending: vi.fn(), clearAll: vi.fn(), isPending: vi.fn().mockReturnValue(false) }),

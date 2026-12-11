@@ -25,8 +25,8 @@ const VocabQuizHostView = dynamic(
   () => import('@/components/education/vocabQuiz/VocabQuizHostView').then(m => ({ default: m.VocabQuizHostView })),
   { ssr: false },
 );
-const WheelRushView = dynamic(
-  () => import('@/components/multiplayer/WheelRushView').then(m => ({ default: m.WheelRushView })),
+const MpWordWheel = dynamic(
+  () => import('@/components/multiplayer/wheel/MpWordWheel').then(m => ({ default: m.MpWordWheel })),
   { ssr: false, loading: () => <GameLoadingFallback /> },
 );
 // Lightweight gridless versus views (no pixi/gsap) — static-imported so they
@@ -329,14 +329,16 @@ const HostInGameView: React.FC<HostInGameViewProps> = ({
     return (
       <>
         {wrapCanvas(
-        <WheelRushView
+        <MpWordWheel
           socket={socket}
           username={username}
           leaderboard={leaderboard}
           onQuit={handleStopGameClick}
           t={t}
           remainingTime={remainingTime}
+          totalTime={totalTime}
           isDesktopCanvas={inShell}
+          gameLanguage={roomLanguage}
         />
         )}
         {connectionOverlays}

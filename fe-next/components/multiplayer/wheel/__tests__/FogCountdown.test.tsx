@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { FogCountdown } from '../WheelRushView';
+import { FogCountdown } from '../FogCountdown';
 
 describe('FogCountdown (MP perf — ref-driven, no re-render)', () => {
   beforeEach(() => {

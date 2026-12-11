@@ -32,8 +32,8 @@ vi.mock('@/components/TournamentStandings', () => ({ __esModule: true, default: 
 vi.mock('@/lib/multiplayer/usePendingWords', () => ({
   usePendingWords: () => ({ pendingWords: new Map(), enqueuePending: vi.fn(), confirmPending: vi.fn(), rejectPending: vi.fn(), dismissPending: vi.fn(), clearAll: vi.fn(), isPending: vi.fn().mockReturnValue(false) }),
 }));
-vi.mock('@/components/multiplayer/WheelRushView', () => ({
-  WheelRushView: (props: any) => <div data-testid="wheel-rush-view" data-remaining-time={props.remainingTime ?? 'none'} />,
+vi.mock('@/components/multiplayer/wheel/MpWordWheel', () => ({
+  MpWordWheel: (props: any) => <div data-testid="wheel-rush-view" data-remaining-time={props.remainingTime ?? 'none'} />,
 }));
 vi.mock('@/lib/multiplayer/useReconnectFlow', () => ({
   useReconnectFlow: () => ({ isReconnecting: false, reconnectAttempt: 0, maxReconnectAttempts: 30, showAbortModal: false, lastServerSeq: 0, triggerAbort: vi.fn(), dismissAbortModal: vi.fn() }),

@@ -21880,7 +21880,9 @@ const he = {
       "loading": "טוען...",
       "fogActive": "ערפל הקרב פעיל!",
       "loadFailed": "טעינת הסיבוב נכשלה. נסה שוב.",
-      "loadFailedQuit": "חזרה ללובי"
+      "loadFailedQuit": "חזרה ללובי",
+      "liveFind": "מילה חדשה · {name}",
+      "liveFindFirst": "מילה ראשונה בחדר · {name}"
     }
   },
   "boosts": {

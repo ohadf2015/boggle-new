@@ -58,8 +58,8 @@ vi.mock('@/components/wordhunt/WordHuntGame', () => ({
   WordHuntGame: () => <div data-testid="word-hunt-game" />,
 }));
 
-vi.mock('@/components/multiplayer/WheelRushView', () => ({
-  WheelRushView: () => <div data-testid="wheel-rush-view" />,
+vi.mock('@/components/multiplayer/wheel/MpWordWheel', () => ({
+  MpWordWheel: () => <div data-testid="wheel-rush-view" />,
 }));
 // The next/dynamic mock above calls importFn() at module evaluation, so every
 // dynamic() in HostInGameView starts a real import chain immediately. WordTower

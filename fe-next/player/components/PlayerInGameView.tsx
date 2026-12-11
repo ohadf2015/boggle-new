@@ -12,8 +12,8 @@ const WordHuntGame = dynamic(
   () => import('@/components/wordhunt/WordHuntGame').then(m => ({ default: m.WordHuntGame })),
   { ssr: false, loading: () => <GameLoadingFallback /> },
 );
-const WheelRushView = dynamic(
-  () => import('@/components/multiplayer/WheelRushView').then(m => ({ default: m.WheelRushView })),
+const MpWordWheel = dynamic(
+  () => import('@/components/multiplayer/wheel/MpWordWheel').then(m => ({ default: m.MpWordWheel })),
   { ssr: false, loading: () => <GameLoadingFallback /> },
 );
 const VocabQuizView = dynamic(
@@ -260,14 +260,16 @@ const PlayerInGameView = memo<PlayerInGameViewProps>(({
   if (gameMode === 'wheel-rush') {
     const wheelCanvas = (
       <RoundClock>{(remainingTime) => (
-        <WheelRushView
+        <MpWordWheel
           socket={socket}
           username={username}
           leaderboard={leaderboard}
           onQuit={onExitRoom}
           t={t}
           remainingTime={remainingTime}
+          totalTime={totalTime}
           isDesktopCanvas={shellEnabled}
+          gameLanguage={gameLanguage}
         />
       )}</RoundClock>
     );

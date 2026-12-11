@@ -21712,7 +21712,9 @@ const es = {
       "loading": "Cargando...",
       "fogActive": "¡Niebla de guerra activa!",
       "loadFailed": "No se pudo cargar la ronda. Inténtalo de nuevo.",
-      "loadFailedQuit": "Volver al lobby"
+      "loadFailedQuit": "Volver al lobby",
+      "liveFind": "¡{name} encontró una palabra!",
+      "liveFindFirst": "¡{name} encontró una palabra primero!"
     }
   },
   "boosts": {
