@@ -1,6 +1,8 @@
 import type { GameMode, GameModeSelection } from '@/shared/types/game';
+import { MP_MODES } from '@/lib/multiplayer/mpModes';
 
-export const VALID_MODES: GameMode[] = ['classic', 'blast', 'word-hunt', 'wheel-rush'];
+/** The MP lobby's own list: a ?mode= deep link can only pre-pick a mode the lobby offers. */
+export const VALID_MODES: readonly GameMode[] = MP_MODES;
 
 /**
  * Apply a `?mode=` deep-link to the game-mode store. Writes BOTH fields:

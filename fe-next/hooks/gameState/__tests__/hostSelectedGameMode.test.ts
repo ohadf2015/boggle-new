@@ -19,8 +19,8 @@ describe('hostSelectedGameMode (host intent persistence)', () => {
     useGameStore.getState().resetAll();
   });
 
-  it('defaults to "random" on a fresh store', () => {
-    expect(useGameStore.getState().hostSelectedGameMode).toBe('random');
+  it('defaults to "classic" on a fresh store (Random is no longer offered in the MP lobby)', () => {
+    expect(useGameStore.getState().hostSelectedGameMode).toBe('classic');
   });
 
   it('updates via setHostSelectedGameMode action', () => {
@@ -63,9 +63,9 @@ describe('hostSelectedGameMode (host intent persistence)', () => {
   it('is reset to default by resetAll', () => {
     const store = useGameStore;
 
-    store.getState().setHostSelectedGameMode('classic');
+    store.getState().setHostSelectedGameMode('blast');
     store.getState().resetAll();
 
-    expect(store.getState().hostSelectedGameMode).toBe('random');
+    expect(store.getState().hostSelectedGameMode).toBe('classic');
   });
 });

@@ -53,7 +53,8 @@ const initialState: GameState = {
   boardTheme: null,
   gameMode: 'classic',
   gameModeConfirmed: false,
-  hostSelectedGameMode: 'random',
+  // A new room starts on Classic; 'random' is no longer offered in the MP lobby.
+  hostSelectedGameMode: 'classic',
   blastTileOverlay: [],
   blastBoardClears: 0,
   blastTotalTileBonus: 0,

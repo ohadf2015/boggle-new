@@ -22,6 +22,7 @@ import type { TournamentData } from './useHostViewState';
 import type { BoardTheme } from '@/shared/types/socket';
 import { useGameMode, useHostSelectedGameMode } from '@/hooks/gameState';
 import { fixedRoundSeconds } from '@/shared/utils/fixedRoundTimer';
+import { DEFAULT_MP_MODE } from '@/lib/multiplayer/mpModes';
 
 interface UseHostGameActionsOptions {
   socket: Socket | null;
@@ -246,7 +247,7 @@ export function useHostGameActions(options: UseHostGameActionsOptions): UseHostG
       minWordLength: minWordLength,
       difficulty: difficulty,
       boardTheme: boardTheme,
-      gameMode: hostSelectedGameMode || 'random',
+      gameMode: hostSelectedGameMode || DEFAULT_MP_MODE,
       tvMode: !hostPlaying,
       ...(boostToken ? { boostToken } : {}),
       ...(duoBot ? { duoBot: true } : {}),
@@ -450,7 +451,7 @@ export function useHostGameActions(options: UseHostGameActionsOptions): UseHostG
           minWordLength: minWordLength,
           difficulty: difficulty,
           boardTheme: boardTheme,
-          gameMode: options?.gameMode || hostSelectedGameMode || 'random',
+          gameMode: options?.gameMode || hostSelectedGameMode || DEFAULT_MP_MODE,
           tvMode: !hostPlaying,
         });
         // No success toast — the countdown stage is the GO (see executeStartGame).

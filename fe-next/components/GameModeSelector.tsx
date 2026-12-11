@@ -5,6 +5,7 @@ import { m } from 'framer-motion';
 import { Shuffle, FileText, Bomb, Crosshair, Disc3, Building2, Grid3x3, Grid2x2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { GameMode } from '@/shared/types/game';
+import { MP_MODES } from '@/lib/multiplayer/mpModes';
 
 export type GameModeOption = GameMode | 'random';
 
@@ -97,7 +98,7 @@ export function GameModeSelector({
   showRandom = true,
   compact = false,
 }: GameModeSelectorProps) {
-  const baseModes: GameModeOption[] = ['classic', 'word-hunt', 'wheel-rush', 'blast'];
+  const baseModes: GameModeOption[] = [...MP_MODES];
   const modes: GameModeOption[] = showRandom ? ['random', ...baseModes] : baseModes;
   const [tooltipMode, setTooltipMode] = React.useState<GameModeOption | null>(null);
   const activeTooltip = tooltipMode ?? selectedMode;

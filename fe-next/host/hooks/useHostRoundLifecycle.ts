@@ -23,6 +23,7 @@ import { useGameStartTelemetry } from '@/hooks/useGameStartTelemetry';
 import { useGameEndTelemetry } from '@/hooks/useGameEndTelemetry';
 import type { GameStartData } from '../hostViewTypes';
 import { useHostPendingGameStart } from './useHostPendingGameStart';
+import { DEFAULT_MP_MODE } from '@/lib/multiplayer/mpModes';
 
 type HostState = ReturnType<typeof useHostViewState>;
 type HostActions = ReturnType<typeof useHostGameActions>;
@@ -89,7 +90,7 @@ export function useHostRoundLifecycle({
     extras: {
       gameCode, role: 'host', isMultiplayer: true,
       engineMode: 'multiplayer', gameMode: currentGameMode ?? 'classic',
-      requestedMode: hostSelectedGameMode ?? 'random',
+      requestedMode: hostSelectedGameMode ?? DEFAULT_MP_MODE,
       playerCount: lobbyComposition.humans,
       botCount: lobbyComposition.bots,
     },
@@ -111,7 +112,7 @@ export function useHostRoundLifecycle({
     extras: {
       gameCode, role: 'host', isMultiplayer: true,
       engineMode: 'multiplayer', gameMode: currentGameMode ?? 'classic',
-      requestedMode: hostSelectedGameMode ?? 'random',
+      requestedMode: hostSelectedGameMode ?? DEFAULT_MP_MODE,
       playerCount: tournament.finalScores?.players?.length ?? 0,
       botCount: botPlayerCount,
       // Align with Results-path roundId so HostView + MpResultsScreen cannot
