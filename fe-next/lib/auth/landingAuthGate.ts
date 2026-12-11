@@ -36,6 +36,11 @@ const subscribers = new Set<() => void>();
  */
 export function isLandingAuthGateOpen(): boolean {
   if (open) return true;
+  // First tap marks the session engaged, then yields the mount. A snapshot
+  // read on that same turn (keydown re-render, another listener's setState)
+  // must not treat the fresh flag as "open" or the auth modal lands back
+  // inside the INP long task.
+  if (yieldPending) return false;
   if (typeof window === 'undefined') return false;
   try {
     const { pathname, search, hash } = window.location;
