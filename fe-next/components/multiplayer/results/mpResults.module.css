@@ -104,6 +104,11 @@
   transition: stroke-dashoffset 1s linear;
 }
 
+/* The CTA's countdown bar: one linear step per second, transform only. */
+.ctaDrain {
+  transition: transform 1s linear;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .timeSlam,
   .titleDrop,
@@ -118,7 +123,8 @@
   .tick {
     animation: none;
   }
-  .ringArc {
+  .ringArc,
+  .ctaDrain {
     transition: none;
   }
 }

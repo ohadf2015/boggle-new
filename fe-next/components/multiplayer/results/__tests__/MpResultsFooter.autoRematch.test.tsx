@@ -9,7 +9,7 @@ import { MpFinalFooter, MpIntermissionFooter } from '../MpResultsFooter';
 const t = (k: string, p?: Record<string, string | number>) => (p ? `${k}:${JSON.stringify(p)}` : k);
 
 const final = (over: Partial<React.ComponentProps<typeof MpFinalFooter>> = {}) => ({
-  isHost: true, isReady: false, onRematch: vi.fn(), onLeave: vi.fn(), onShare: vi.fn(), t, ...over,
+  isHost: true, isReady: false, onRematch: vi.fn(), onLeave: vi.fn(), t, ...over,
 });
 
 describe('MpFinalFooter auto ring', () => {

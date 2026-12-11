@@ -22,7 +22,7 @@ const final = (over: Partial<React.ComponentProps<typeof MpFinalFooter>> = {}) =
   isReady: true,
   onRematch: vi.fn(),
   onLeave: vi.fn(),
-  onShare: vi.fn(),
+ 
   t,
   ...over,
 });
