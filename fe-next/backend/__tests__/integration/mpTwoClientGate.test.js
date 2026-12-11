@@ -259,7 +259,7 @@ describe('MP two-client gate: score → drop → rejoin → end, per auto-rotate
     // The reconnected client must be able to keep playing from what IT was handed.
     let clientView;
     if (mode === 'wheel-rush') {
-      // WheelRushView emits this on mount/reconnect (components/multiplayer/WheelRushView.tsx:357).
+      // The MP wheel emits this on mount/reconnect (components/multiplayer/wheel/useWheelRushSocket.ts).
       await rejoined.receiveEvent('requestWheelRushState');
       const init = snap(lastEvent(rejoined, 'wheelRushInit'));
       expect(init?.puzzle, eventDump(rejoined)).toBeTruthy();

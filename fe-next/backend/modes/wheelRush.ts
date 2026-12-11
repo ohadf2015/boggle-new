@@ -16,7 +16,7 @@ export const wheelRushMode: GameModeModule = {
     game.wheelRushState = initWheelRushState(puzzle, playerUsernames);
   },
 
-  // Not in initRound: the client mounts WheelRushView only after startGame.
+  // Not in initRound: the client mounts the MP wheel (MpWordWheel) only after startGame.
   // Late joiners / reconnects pull it with requestWheelRushState.
   afterStart(io, gameCode, game) {
     const state = game.wheelRushState;

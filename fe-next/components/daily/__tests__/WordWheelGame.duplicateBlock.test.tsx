@@ -5,7 +5,7 @@
  * typing it again should be rejected outright (no points, "already found"
  * toast). This differs from multiplayer Wheel Rush, where the same word can be
  * legitimately re-submitted because another player found it first — but that
- * path is server-authoritative (WheelRushView), so the client-side block here
+ * path is server-authoritative (MpWordWheel validates on the server), so the client-side block here
  * is daily-only.
  *
  * Regression guard for the old "repeat bonus" behavior, where the first
