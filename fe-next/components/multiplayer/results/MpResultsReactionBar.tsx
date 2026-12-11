@@ -14,6 +14,7 @@ export interface MpResultsReactionBarProps {
   className?: string;
 }
 
+/** The compact live reaction strip under the podium: each tap floats up over the podium for the whole room. */
 export function MpResultsReactionBar({ onSend, t, className }: MpResultsReactionBarProps) {
   const lastTap = useRef(-Infinity);
 
@@ -30,7 +31,7 @@ export function MpResultsReactionBar({ onSend, t, className }: MpResultsReaction
       aria-label={t('reactions.label')}
       data-testid="mp-results-reactions"
       onPointerDown={(e) => e.stopPropagation()}
-      className={cn('flex items-center justify-center gap-[calc(6px*var(--mp-u,1))]', className)}
+      className={cn('flex items-center justify-center gap-[calc(4px*var(--mp-u,1))]', className)}
     >
       {REACTIONS.map((r) => (
         <button
@@ -39,9 +40,9 @@ export function MpResultsReactionBar({ onSend, t, className }: MpResultsReaction
           aria-label={t(r.labelKey)}
           onClick={(e) => send(r.id, e.timeStamp)}
           className={cn(
-            'flex items-center justify-center rounded-full border-2 border-neo-black bg-neo-navy-light shadow-hard-sm',
-            'w-[calc(40px*var(--mp-u,1))] h-[calc(40px*var(--mp-u,1))] text-[calc(20px*var(--mp-u,1))] leading-none',
-            'hover:bg-neo-navy-elevated active:translate-y-0.5 active:scale-90 active:shadow-none motion-safe:transition-transform',
+            'flex items-center justify-center rounded-full border-2 border-neo-cream/40 bg-neo-navy-light/80',
+            'w-[calc(40px*var(--mp-u,1))] h-[calc(40px*var(--mp-u,1))] text-[calc(19px*var(--mp-u,1))] leading-none',
+            'hover:bg-neo-navy-elevated hover:-translate-y-0.5 active:translate-y-0.5 active:scale-75 motion-safe:transition-transform',
           )}
         >
           <span aria-hidden="true">{r.emoji}</span>

@@ -4,6 +4,7 @@ import { Crown } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import { AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { MOTION } from '@/components/motion/tokens';
+import { CountUp } from '@/components/motion/CountUp';
 import { cn } from '@/lib/utils';
 import { podiumTier, type MpStandingRow } from './mpStandings';
 
@@ -26,7 +27,12 @@ export interface MpPodiumProps {
   className?: string;
 }
 
-/** The top three rise in on springs: avatar, name and score over a block sized by place. */
+/**
+ * The top three rise in on springs: avatar, name and a score that counts up
+ * over a block sized by place. Slots are layout-animated, so a late re-rank
+ * (a word validated after the reveal) slides players into place instead of
+ * snapping. Reduced motion: AdaptiveMotion skips all of it.
+ */
 export function MpPodium({ rows, isRevealed, label, t, className }: MpPodiumProps) {
   return (
     <ol data-testid="mp-podium" aria-label={label} className={cn('flex items-end justify-center gap-[calc(8px*var(--mp-u,1))] w-full', className)}>
@@ -34,7 +40,9 @@ export function MpPodium({ rows, isRevealed, label, t, className }: MpPodiumProp
         const slot = PLACE[Math.min(Math.max(r.rank, 1), 3)];
         const shown = isRevealed(i + 1);
         return (
-          <li
+          <AdaptiveMotion.li
+            layout
+            transition={MOTION.settle}
             key={r.username}
             data-testid="mp-standing-row"
             data-rank={r.rank}
@@ -61,7 +69,9 @@ export function MpPodium({ rows, isRevealed, label, t, className }: MpPodiumProp
               <span dir="auto" className={cn('mt-1 max-w-full truncate font-neo-display font-bold text-[calc(12px*var(--mp-u,1))] leading-tight', r.isMe ? 'text-neo-lime' : 'text-neo-white')}>
                 {r.username}
               </span>
-              <span data-testid="mp-standing-score" dir="ltr" className="font-neo-display font-bold tabular-nums text-[calc(13px*var(--mp-u,1))] text-neo-white/80 leading-tight">{r.score}</span>
+              <span data-testid="mp-standing-score" dir="ltr" className="font-neo-display font-bold tabular-nums text-[calc(13px*var(--mp-u,1))] text-neo-white/80 leading-tight">
+                <CountUp value={shown ? r.score : 0} size="sm" className="!text-[length:inherit] text-inherit" />
+              </span>
               {r.roundScore !== undefined && (
                 <span data-testid="mp-standing-round" className={cn('max-w-full truncate text-[calc(10px*var(--mp-u,1))] font-bold tabular-nums text-neo-white/60', r.roundScore === 0 && 'opacity-60')}>
                   {t('mpUi.results.roundGain', { points: `\u2066+${r.roundScore}\u2069` })}
@@ -74,7 +84,7 @@ export function MpPodium({ rows, isRevealed, label, t, className }: MpPodiumProp
                 {r.rank}
               </span>
             </AdaptiveMotion.div>
-          </li>
+          </AdaptiveMotion.li>
         );
       })}
     </ol>

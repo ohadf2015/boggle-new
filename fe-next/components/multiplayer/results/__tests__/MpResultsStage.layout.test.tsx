@@ -108,24 +108,48 @@ describe('MpResultsStage layout', () => {
     expect(screen.getByTestId('mp-results-stage').className).toMatch(/max-w-xl/);
   });
 
-  it('Given the host on an intermission, Then every next mode is one tap away in the footer, right above the primary', () => {
+  it('Given the host on an intermission, Then the next mode is one small chip beside the CTA that opens a four-mode picker', () => {
     renderAt(1, true);
     const next = screen.getByTestId('mp-next-mode');
     expect(screen.getByTestId('mp-results-footer')).toContainElement(next);
     expect(screen.getByTestId('mp-results-body')).not.toContainElement(next);
-    expect(within(next).getAllByRole('radio')).toHaveLength(5);
-    expect(next.textContent).not.toContain('hook');
+    expect(within(next).queryAllByRole('radio')).toHaveLength(0);
+    fireEvent.click(within(next).getByRole('button'));
+    expect(within(screen.getByTestId('mp-next-mode-picker')).getAllByRole('radio')).toHaveLength(4);
   });
 
-  it('Given a phone, Then the first screen is the podium and my card, with words behind the Details pill', () => {
+  it('Given a phone, Then the first screen reads verdict, podium, my card — words, share and records sit behind Details or below', () => {
     renderAt(1, true);
     const body = screen.getByTestId('mp-results-body');
-    expect(within(body).getByTestId('mp-podium')).toBeTruthy();
-    expect(within(body).getByTestId('mp-my-card')).toBeTruthy();
-    for (const id of ['mp-word-showdown', 'mp-brag-strip', 'mp-tomorrow-card']) {
+    const verdict = within(body).getByTestId('mp-verdict-line');
+    const podium = within(body).getByTestId('mp-podium');
+    const card = within(body).getByTestId('mp-my-card');
+    expect(verdict.compareDocumentPosition(podium) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(podium.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const id of ['mp-word-showdown', 'mp-brag-strip', 'mp-tomorrow-card', 'mp-results-share', 'mp-mmr-change']) {
       expect(within(body).queryByTestId(id)).toBeNull();
     }
     expect(within(body).getByTestId('mp-results-details-open').textContent).toContain('mpUi.results.details');
+  });
+
+  it('Given results, Then the ad banner sits below my card, never in the pinned footer with the CTA', () => {
+    renderAt(1, true);
+    const banner = screen.getByTestId('results-banner-slot-mock');
+    expect(screen.getByTestId('mp-results-footer')).not.toContainElement(banner);
+    expect(screen.getByTestId('mp-my-card').compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('Given the reveal is over, Then the pinned footer holds exactly one primary CTA', async () => {
+    renderAt(1, true);
+    await waitFor(() => expect(screen.getAllByTestId('mp-primary-cta')).toHaveLength(1));
+    expect(screen.getByTestId('mp-results-footer')).toContainElement(screen.getByTestId('mp-primary-cta'));
+  });
+
+  it('Given a joiner, Then who is in for the next round shows live beside the CTA', async () => {
+    renderAt(1, false);
+    const strip = await screen.findByTestId('mp-ready-avatars');
+    expect(screen.getByTestId('mp-results-footer')).toContainElement(strip);
+    expect(within(strip).getAllByTestId('mp-ready-seat')).toHaveLength(2);
   });
 
   it('Given a bots-only round mid-series, Then the daily promo waits for the final round', async () => {
@@ -150,7 +174,8 @@ describe('MpResultsStage layout', () => {
   it('Given the series final, When the host views it, Then the host can still change the mode for the rematch', async () => {
     renderAt(3, true);
     await waitFor(() => expect(screen.getByTestId('mp-results-stage').getAttribute('data-branch')).toBe('final'));
-    expect(within(screen.getByTestId('mp-next-mode')).getAllByRole('radio').length).toBeGreaterThan(0);
+    fireEvent.click(within(screen.getByTestId('mp-next-mode')).getByRole('button'));
+    expect(within(screen.getByTestId('mp-next-mode-picker')).getAllByRole('radio').length).toBeGreaterThan(0);
   });
 });
 
@@ -158,6 +183,8 @@ describe('MpResultsStage emoji reactions', () => {
   it('Given results, When a player taps an emoji, Then it is sent to the room', () => {
     renderAt(1, false);
     const bar = screen.getByTestId('mp-results-reactions');
+    // the compact strip lives with the podium, where the reactions float up
+    expect(screen.getByTestId('mp-podium-stage')).toContainElement(bar);
     const buttons = within(bar).getAllByRole('button');
     expect(buttons).toHaveLength(7);
     fireEvent.click(within(bar).getByRole('button', { name: 'reactions.fire' }));

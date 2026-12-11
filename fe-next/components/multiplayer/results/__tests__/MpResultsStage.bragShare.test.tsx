@@ -91,7 +91,7 @@ const shareModalOpened = () =>
   h.modals.mock.calls.some(([p]) => (p as { shareModal?: { showShareModal?: boolean } }).shareModal?.showShareModal === true);
 
 describe('MpResultsStage brag share', () => {
-  it('Given a series-final win, Then no share modal auto-opens and the footer Share sends the brag link', async () => {
+  it('Given a series-final win, Then no share modal auto-opens and Share in DETAILS sends the brag link', async () => {
     render(
       <MpResultsScreen
         finalScores={WIN}
@@ -106,6 +106,7 @@ describe('MpResultsStage brag share', () => {
         onResetSeries={vi.fn()}
       />,
     );
+    fireEvent.click(await screen.findByTestId('mp-results-details-open'));
     expect(await screen.findByTestId('mp-results-share')).toBeTruthy();
     expect(shareModalOpened()).toBe(false);
     fireEvent.click(screen.getByTestId('mp-results-share'));
