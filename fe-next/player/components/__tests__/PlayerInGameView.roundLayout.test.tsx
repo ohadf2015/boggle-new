@@ -57,9 +57,9 @@ vi.mock('@/components/blast/legacy/BlastGame', () => ({ BlastGame: (p: any) => {
 vi.mock('@/components/blast/legacy/hooks/useBlastMultiplayerBridge', () => ({
   useBlastMultiplayerBridge: () => ({ config: {}, initialTileStates: null, blastSeed: 42 }),
 }));
-vi.mock('@/components/multiplayer/WheelRushView', async () => {
+vi.mock('@/components/multiplayer/wheel/MpWordWheel', async () => {
   const { useClassroomBoard } = await import('@/components/education/live/classroomBoard');
-  return { WheelRushView: () => <div data-testid="mode-view" data-classroom={String(useClassroomBoard())} /> };
+  return { MpWordWheel: () => <div data-testid="mode-view" data-classroom={String(useClassroomBoard())} /> };
 });
 vi.mock('@/components/TournamentStandings', () => ({ __esModule: true, default: () => null }));
 vi.mock('@/lib/multiplayer/usePendingWords', () => ({

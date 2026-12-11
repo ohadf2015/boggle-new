@@ -19808,7 +19808,9 @@ const en = {
       "loading": "Loading...",
       "fogActive": "Fog of War active!",
       "loadFailed": "Couldn't load the round. Try again.",
-      "loadFailedQuit": "Back to lobby"
+      "loadFailedQuit": "Back to lobby",
+      "liveFind": "{name} found a word!",
+      "liveFindFirst": "{name} found a word first!"
     }
   },
   "connections": {

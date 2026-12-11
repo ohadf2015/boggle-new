@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { vi } from 'vitest';
 /**
- * Test: HostInGameView passes remainingTime to WheelRushView
+ * Test: HostInGameView passes remainingTime to MpWordWheel
  *
  * Mirrors PlayerInGameView regression guard. Host's wheel-rush branch
- * was also mounting WheelRushView without `remainingTime`, hiding the
+ * was also mounting MpWordWheel without `remainingTime`, hiding the
  * timer pill and giving the impression the round had no time limit.
  */
 
@@ -59,8 +59,8 @@ vi.mock('@/components/wordhunt/WordHuntGame', () => ({
   WordHuntGame: () => <div data-testid="word-hunt-game" />,
 }));
 
-vi.mock('@/components/multiplayer/WheelRushView', () => ({
-  WheelRushView: (props: any) => (
+vi.mock('@/components/multiplayer/wheel/MpWordWheel', () => ({
+  MpWordWheel: (props: any) => (
     <div
       data-testid="wheel-rush-view"
       data-remaining-time={props.remainingTime ?? 'undefined'}
@@ -105,7 +105,7 @@ const baseProps = {
 };
 
 describe('HostInGameView wheel-rush timer prop', () => {
-  it('passes remainingTime to WheelRushView so the in-game timer pill renders', () => {
+  it('passes remainingTime to MpWordWheel so the in-game timer pill renders', () => {
     mockGameMode.value = 'wheel-rush';
 
     render(<HostInGameView {...baseProps} />);

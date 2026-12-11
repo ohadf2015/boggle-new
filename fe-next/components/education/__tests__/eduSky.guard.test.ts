@@ -140,9 +140,8 @@ const CLASSROOM_BRANCHES: ReadonlyArray<readonly [string, RegExp, readonly strin
   ['components/multiplayer/shell/MpBackButton.tsx', HOOK, ['bg-edu-surface text-edu-ink']],
   ['components/multiplayer/shell/MpRankChip.tsx', HOOK, ['bg-edu-surface', 'text-edu-ink']],
   ['components/multiplayer/shell/MpRosterStrip.tsx', HOOK, ['bg-edu-surface', 'text-edu-ink']],
-  ['components/multiplayer/WheelRushView.tsx', HOOK, ['bg-edu-page', 'bg-edu-surface']],
-  ['components/multiplayer/WheelRushHeader.tsx', HOOK, ['HUD_EXIT_BUTTON_CLASSROOM', 'bg-edu-surface']],
-  ['components/multiplayer/WheelRushPieces.tsx', HOOK, ['bg-edu-surface', 'text-edu-ink']],
+  // MP Word Wheel runs the solo wheel; a classroom gets it on a dark island (the wheel's pieces are drawn for navy).
+  ['components/multiplayer/wheel/MpWordWheel.tsx', HOOK, ['data-edu-theme', 'bg-edu-page text-edu-ink']],
   ['components/multiplayer/crossword/CrosswordVersus.tsx', HOOK, ['bg-edu-page', 'bg-edu-surface']],
   ['components/multiplayer/wordcraft/WordcraftLiveView.tsx', HOOK, ['bg-edu-page', 'bg-edu-surface']],
   ['components/wordTower/WordTowerVersus.tsx', HOOK, ['bg-edu-page', 'bg-edu-surface']],

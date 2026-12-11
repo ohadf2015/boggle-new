@@ -3,7 +3,7 @@
 /** DEV-ONLY: `?preview=wheelphone|towerphone|wordcraftphone|blastphone|huntphone[&arcade=1]` a student's phone mid Wheel Rush / Word Tower / Wordcraft / Blast / Word Hunt in a classroom (arcade=1: the main game's look). */
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { WheelRushView } from '@/components/multiplayer/WheelRushView';
+import { MpWordWheel } from '@/components/multiplayer/wheel/MpWordWheel';
 import { WordTowerVersus } from '@/components/wordTower/WordTowerVersus';
 import { WordcraftLiveView } from '@/components/multiplayer/wordcraft/WordcraftLiveView';
 import { MpBlastCanvas } from '@/components/multiplayer/round/MpBlastCanvas';
@@ -55,7 +55,7 @@ export function VersusPhonePreview({ mode }: { mode: 'wheel' | 'tower' | 'wordcr
     <ClassroomBoardProvider value={classroom}>
       {mode === 'wheel' ? (
         <div className="flex h-dvh flex-col">
-          <WheelRushView socket={socket} username="Maya" leaderboard={LEADERBOARD} onQuit={() => undefined} t={t as never} remainingTime={95} totalTime={120} />
+          <MpWordWheel socket={socket} username="Maya" leaderboard={LEADERBOARD} onQuit={() => undefined} t={t as never} remainingTime={95} totalTime={120} />
         </div>
       ) : mode === 'blast' ? (
         <div className="flex h-dvh flex-col bg-edu-page" style={classroom ? undefined : ARCADE_PAGE}>

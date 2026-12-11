@@ -61,4 +61,41 @@ describe('useWheelTimer', () => {
     act(() => { vi.advanceTimersByTime(2000); });
     expect(listener).toHaveBeenCalledTimes(2);
   });
+
+  describe('with a server-owned clock (external)', () => {
+    it('shows the server second and never runs its own countdown', () => {
+      const h = handlers();
+      const { result } = renderHook(() => useWheelTimer({ duration: 60, running: true, external: 42, ...h }));
+      expect(result.current.clock.timeLeft()).toBe(42);
+      act(() => { vi.advanceTimersByTime(10_000); });
+      expect(result.current.clock.timeLeft()).toBe(42);
+    });
+
+    it('shows the full duration while the server clock is unknown', () => {
+      const h = handlers();
+      const { result } = renderHook(() => useWheelTimer({ duration: 60, running: true, external: null, ...h }));
+      expect(result.current.clock.timeLeft()).toBe(60);
+      expect(h.onExpire).not.toHaveBeenCalled();
+    });
+
+    it('follows server updates: warns once, beeps the last seconds, expires once at zero', () => {
+      const h = handlers();
+      const listener = vi.fn();
+      const { result, rerender } = renderHook(
+        ({ external }) => useWheelTimer({ duration: 60, running: true, external, ...h }),
+        { initialProps: { external: 12 as number | null } },
+      );
+      result.current.clock.subscribe(listener);
+      rerender({ external: 9 });
+      expect(result.current.clock.timeLeft()).toBe(9);
+      expect(listener).toHaveBeenCalledTimes(1);
+      expect(h.onWarning).toHaveBeenCalledTimes(1);
+      expect(h.onTick).toHaveBeenLastCalledWith(9);
+      rerender({ external: 8 });
+      expect(h.onWarning).toHaveBeenCalledTimes(1);
+      rerender({ external: 0 });
+      rerender({ external: 0 });
+      expect(h.onExpire).toHaveBeenCalledTimes(1);
+    });
+  });
 });

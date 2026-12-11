@@ -21947,7 +21947,9 @@ const sv = {
       "loading": "Laddar...",
       "fogActive": "Krigets dimma är aktiv",
       "loadFailed": "Kunde inte ladda rundan. Försök igen.",
-      "loadFailedQuit": "Tillbaka till lobbyn"
+      "loadFailedQuit": "Tillbaka till lobbyn",
+      "liveFind": "{name} hittade ett ord!",
+      "liveFindFirst": "{name} hittade ett ord först!"
     }
   },
   "boosts": {

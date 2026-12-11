@@ -1,6 +1,6 @@
 /**
  * Geometry helpers for the radial Word Wheel (daily `WordWheelGame` +
- * multiplayer `WheelRushView`). Pure so it can be unit-tested and shared.
+ * multiplayer wheel). Pure so it can be unit-tested and shared.
  */
 
 /**
@@ -67,7 +67,7 @@ export interface WheelRadiusInput {
 
 /**
  * Single source of truth for the wheel orbit radius across the daily
- * `WordWheelGame` and the multiplayer `WheelRushView`. Both render the same
+ * `WordWheelGame` and the multiplayer wheel. Both render the same
  * square container at every breakpoint, so they MUST resolve to the same radius
  * for the same box — historically they drifted (MP capped at 96 while daily
  * capped at 136), making the multiplayer flower orbit ~40px tighter inside an

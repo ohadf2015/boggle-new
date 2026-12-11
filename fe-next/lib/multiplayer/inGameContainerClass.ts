@@ -21,8 +21,8 @@ export function getMpInGameContainerClass(gameMode: string, { classroom = false 
   return cn(
     'flex-1 flex flex-col min-h-0',
     classroom ? 'bg-edu-page' : 'bg-neo-navy',
-    // Wheel-rush has its own internal scroll container (WheelRushView with overflow-hidden
-    // on the root + flex layout). Adding overflow-y-auto here creates a redundant outer
+    // Wheel-rush has its own internal scroll container (MpWordWheel scrolls its own
+    // stage). Adding overflow-y-auto here creates a redundant outer
     // scroll region that pushes the score bars ~30% down the viewport. Classic/Blast/
     // Word-Hunt scroll on this outer wrapper; wheel-rush scrolls internally only.
     gameMode === 'wheel-rush' ? 'overflow-hidden' : 'overflow-x-clip overflow-y-auto',
