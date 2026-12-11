@@ -145,7 +145,7 @@ describe('DailyChallengeLanding - Quest Card Layout', () => {
     expect(screen.getByTestId('quest-card-word-wheel')).toBeInTheDocument();
   });
 
-  it('should render three secondary compact rows', () => {
+  it('should render two secondary compact rows', () => {
     render(
       <Wrapper>
         <DailyChallengeLanding {...mockProps} />
@@ -153,9 +153,9 @@ describe('DailyChallengeLanding - Quest Card Layout', () => {
     );
 
     // After redesign, the secondary modes render as compact rows
-    // There should be 3 secondary rows (all except the primary)
+    // There should be 2 secondary rows (all except the primary; Word Tower is not a daily mode)
     const compactRows = screen.getAllByTestId(/^compact-row-/);
-    expect(compactRows.length).toBe(3);
+    expect(compactRows.length).toBe(2);
   });
 
   it('should NOT constrain primary card to a fixed height — sizing is flexible', () => {

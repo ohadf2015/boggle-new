@@ -1,14 +1,7 @@
 /**
- * Word Tower is a PUBLIC daily quest — rendered with the SAME `QuestCard` box as
- * Word Hunt and Word Wheel, and wired into the quest chain the same way.
- *
- * Two regressions are guarded here:
- *  1. The original one: the card was rendered ONLY from `adminOnlyDailyModes()`
- *     behind `canSeeInWorkModes`, so every ordinary player saw a two-card hub.
- *  2. The follow-up: Word Tower rendered through the generic `DailyModeQuestCard`
- *     (a hard-nav `<a>` at `/word-tower?daily=1`), so it read as a detached
- *     afterthought instead of quest 3. It now uses `QuestCard` + `router.push`
- *     at `/daily/word-tower`, exactly like its two siblings.
+ * Word Tower left the daily challenge (owner's call, 2026-12): the hub shows
+ * Word Wheel, Word Hunt and Connections only, and a Word Tower daily climb on
+ * this device neither shows on the map nor counts toward the day.
  */
 
 import React from 'react';
@@ -17,6 +10,8 @@ import userEvent from '@testing-library/user-event';
 import { DailyChallengeLanding } from '../DailyChallengeLanding';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { AuthProvider } from '@/contexts/AuthProvider';
+import { dailyBestKey } from '@/lib/wordTower/dailyBest';
+import { utcDateKey } from '@/lib/wordTower/dailySeed';
 
 const mockPush = vi.fn();
 
@@ -96,59 +91,31 @@ function renderHub() {
   );
 }
 
-describe('DailyChallengeLanding — Word Tower is a first-class daily quest', () => {
+describe('DailyChallengeLanding — Word Tower is not part of the daily challenge', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
     mockFetch.mockImplementation(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ data: [] }) }));
   });
 
-  it('renders Word Tower as a first-class daily quest (primary QuestCard or secondary CompactModeRow)', async () => {
-    renderHub();
-    await waitFor(() => {
-      // Word Tower is reachable as either a primary hero card (quest-card-word-tower)
-      // or as a secondary CompactModeRow (compact-row-cyan, where cyan is its color).
-      // At least one rendering must exist to confirm it's part of the daily quest chain.
-      const heroCard = screen.queryByTestId('quest-card-word-tower');
-      const compactRow = screen.queryByTestId('compact-row-cyan');
-      expect(heroCard || compactRow).toBeTruthy();
-    });
-    // The three main daily quests are always reachable, whether as hero or compact
-    const primaryOrHeroWordHunt =
-      screen.queryByTestId('quest-card-word-hunt') ||
-      screen.queryByTestId('compact-row-orange');
-    expect(primaryOrHeroWordHunt).toBeInTheDocument();
-  });
-
-  it('renders Word Tower with the shared QuestCard (or CompactModeRow), not the generic registry card', async () => {
+  it('shows no Word Tower stop, card or row on the hub', async () => {
     renderHub();
     await screen.findByTestId('secondary-modes');
-    // Word Tower now uses the shared quest-card-word-tower testid (primary)
-    // or compact-row-cyan testid (secondary), not the legacy DailyModeQuestCard
-    const heroCard = screen.queryByTestId('quest-card-word-tower');
-    const compactRow = screen.queryByTestId('compact-row-cyan');
-    expect(heroCard || compactRow).toBeInTheDocument();
-    // Confirm the generic registry card is NOT used for Word Tower
-    expect(screen.queryByTestId('daily-quest-card-word-tower')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('quest-card-word-tower')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('compact-row-cyan')).not.toBeInTheDocument();
+    expect(document.querySelector('[data-stop="word-tower"]')).toBeNull();
+    const stops = screen.getAllByTestId('world-stop').map((s) => s.getAttribute('data-stop'));
+    expect(stops).toEqual(['word-wheel', 'word-hunt', 'connections', 'prize']);
   });
 
-  it('routes to the daily Word Tower run via the SPA router', async () => {
-    const user = userEvent.setup();
+  it('given a Word Tower daily climb on this device, then the day still opens on Word Wheel', async () => {
+    localStorage.setItem(dailyBestKey(utcDateKey()), '42');
     renderHub();
-    await screen.findByTestId('secondary-modes');
-    // Word Tower is either a primary hero card or a secondary compact row
-    const heroCard = screen.queryByTestId('quest-card-word-tower');
-    const compactRow = screen.queryByTestId('compact-row-cyan');
-    const card = heroCard || compactRow;
-
-    expect(card).toBeInTheDocument();
-    // Click the button (either within the card or the button itself)
-    const button = card?.querySelector('button');
-    expect(button).toBeInTheDocument();
-    await user.click(button!);
-    expect(mockPush).toHaveBeenCalledWith('/en/word-tower/daily');
+    const primary = await screen.findByTestId('quest-card-word-wheel');
+    expect(primary).toBeInTheDocument();
   });
 
-  it('leaves the optional Word Tower out of the progress bar', async () => {
+  it('keeps the progress bar on the two required games', async () => {
     renderHub();
     await waitFor(() => {
       const bar = screen.getByTestId('xp-progress-bar');
@@ -156,49 +123,13 @@ describe('DailyChallengeLanding — Word Tower is a first-class daily quest', ()
     });
   });
 
-  it('renders Word Tower as a public quest (reachable as primary or secondary)', async () => {
-    renderHub();
-    await screen.findByTestId('secondary-modes');
-    // Word Tower is reachable as a QuestCard (if primary) or CompactModeRow (if secondary).
-    // The layout changed from "four equal cards" to "one hero + three compact rows",
-    // so geometry assertions are no longer valid. Instead, verify Word Tower is
-    // present and functional (button exists, not hidden, not broken).
-    const heroCard = screen.queryByTestId('quest-card-word-tower');
-    const compactRow = screen.queryByTestId('compact-row-cyan');
-
-    expect(heroCard || compactRow).toBeInTheDocument();
-
-    // If it's a hero card, verify it has the QuestCard structure
-    if (heroCard) {
-      const button = heroCard.querySelector('[role="button"]');
-      expect(button).toBeInTheDocument();
-      expect(button).toContain('min-h-[170px]');
-    } else if (compactRow) {
-      // If it's a compact row, verify it has the row structure
-      const button = compactRow.querySelector('button');
-      expect(button).toBeInTheDocument();
-    }
-  });
-
   it('renders Connections as a public quest (no BETA tag)', async () => {
     renderHub();
-    // Connections graduated from the admin-gated registry card to a public
-    // daily quest — present for ordinary players, no BETA tag.
-    // It may render as a primary hero card (quest-card-connections) or
-    // as a secondary compact row (compact-row-purple).
     await waitFor(() => {
       const heroCard = screen.queryByTestId('quest-card-connections');
       const compactRow = screen.queryByTestId('compact-row-purple');
-      const legacyCard = screen.queryByTestId('daily-quest-card-connections');
-
-      // At least one must be present
-      expect(heroCard || compactRow || legacyCard).toBeInTheDocument();
+      expect(heroCard || compactRow).toBeInTheDocument();
     });
-
-    // Verify no BETA tag is present (legacy registry card specific check)
-    const legacyCard = screen.queryByTestId('daily-quest-card-connections');
-    if (legacyCard) {
-      expect(legacyCard.textContent).not.toMatch(/beta/i);
-    }
+    expect(screen.queryByTestId('daily-quest-card-connections')).not.toBeInTheDocument();
   });
 });

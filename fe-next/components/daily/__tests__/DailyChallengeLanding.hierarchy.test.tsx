@@ -115,20 +115,22 @@ describe('DailyChallengeLanding — Visual Hierarchy', () => {
     const questCard = document.querySelector('[data-testid="quest-card-word-hunt"]');
     expect(questCard).toBeInTheDocument();
 
-    // Word Wheel, Word Tower, Connections should be compact rows
+    // Word Wheel and Connections should be compact rows
     expect(document.querySelector('[data-testid="compact-row-yellow"]')).toBeInTheDocument();
-    expect(document.querySelector('[data-testid="compact-row-cyan"]')).toBeInTheDocument();
     expect(document.querySelector('[data-testid="compact-row-purple"]')).toBeInTheDocument();
+    // Word Tower is not a daily mode
+    expect(document.querySelector('[data-testid="compact-row-cyan"]')).toBeNull();
   });
 
   it('should render compact rows for non-primary modes', () => {
     renderComponent();
 
     // Word Hunt is primary (hero) when all modes are new
-    // So Word Wheel, Word Tower, Connections should be compact rows
+    // So Word Wheel and Connections should be compact rows
     expect(document.querySelector('[data-testid="compact-row-yellow"]')).toBeInTheDocument();
-    expect(document.querySelector('[data-testid="compact-row-cyan"]')).toBeInTheDocument();
     expect(document.querySelector('[data-testid="compact-row-purple"]')).toBeInTheDocument();
+    // Word Tower is not a daily mode
+    expect(document.querySelector('[data-testid="compact-row-cyan"]')).toBeNull();
   });
 
   it('should show Word Hunt as primary when Word Hunt is new (unplayed)', () => {
@@ -142,7 +144,7 @@ describe('DailyChallengeLanding — Visual Hierarchy', () => {
     const secondaryModes = document.querySelector('[data-testid="secondary-modes"]');
     expect(secondaryModes).toBeInTheDocument();
     const compactRows = secondaryModes?.querySelectorAll('[data-testid^="compact-row"]');
-    expect(compactRows?.length).toBe(3);
+    expect(compactRows?.length).toBe(2);
   });
 
   it('moves the hero off Word Hunt once Word Hunt has been won today', () => {
@@ -163,11 +165,11 @@ describe('DailyChallengeLanding — Visual Hierarchy', () => {
     // ...and it must appear as one of the compact secondary rows instead.
     const secondaryModes = document.querySelector('[data-testid="secondary-modes"]');
     const rows = secondaryModes?.querySelectorAll('[data-testid^="compact-row"]') ?? [];
-    expect(rows.length).toBe(3);
+    expect(rows.length).toBe(2);
     // Exactly one mode holds the hero slot, and it is some mode other than Word Hunt.
     // Match the mode ids explicitly: `quest-card-accent` / `quest-card-image-overlay` are inner
     // parts of a single card, so a `^="quest-card-"` selector counts one card three times.
-    const MODE_IDS = ['word-hunt', 'word-wheel', 'word-tower', 'connections'];
+    const MODE_IDS = ['word-hunt', 'word-wheel', 'connections'];
     const heroModes = MODE_IDS.filter((id) => document.querySelector(`[data-testid="quest-card-${id}"]`));
     expect(heroModes).toHaveLength(1);
     expect(heroModes[0]).not.toBe('word-hunt');

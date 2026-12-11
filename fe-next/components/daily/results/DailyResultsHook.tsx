@@ -4,15 +4,14 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Clock } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDailyPlayedStatus } from '@/hooks/useDailyPlayedStatus';
-import { DAILY_MODES, type DailyModeId } from '@/lib/dailyModes';
+import { DAILY_MODES, type DailyModeId, type DailyResultsModeId } from '@/lib/dailyModes';
 import { StreakFlame } from '@/components/streak/StreakFlame';
 import { DailyResultsSocial } from './DailyResultsHero';
 
-const PLAYED_KEY: Record<DailyModeId, 'wordWheel' | 'wordHunt' | 'connections' | 'wordTower'> = {
+const PLAYED_KEY: Record<DailyModeId, 'wordWheel' | 'wordHunt' | 'connections'> = {
   'word-wheel': 'wordWheel',
   'word-hunt': 'wordHunt',
   connections: 'connections',
-  'word-tower': 'wordTower',
 };
 
 /** Every daily resets at midnight UTC. */
@@ -26,7 +25,8 @@ function hhmm(ms: number): string {
 }
 
 /** Group 3 of the scoreboard, one card: streak, today's count and the next reset, mode extras, then the shared social block. */
-export function DailyResultsHook({ mode, score, children }: { mode: DailyModeId; score?: number; children?: ReactNode }) {
+/** On Word Tower's own daily results the count is the daily challenge's: the climb is not part of it. */
+export function DailyResultsHook({ mode, score, children }: { mode: DailyResultsModeId; score?: number; children?: ReactNode }) {
   const { t } = useLanguage();
   const played = useDailyPlayedStatus();
   const [left, setLeft] = useState(() => msUntilNextUtcDay());

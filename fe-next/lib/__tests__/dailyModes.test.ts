@@ -7,12 +7,8 @@ import {
 } from '@/lib/dailyModes';
 
 describe('dailyModes registry', () => {
-  it('lists the four known daily modes', () => {
-    const ids = DAILY_MODES.map((m) => m.id);
-    expect(ids).toContain('word-hunt');
-    expect(ids).toContain('word-wheel');
-    expect(ids).toContain('word-tower');
-    expect(ids).toContain('connections');
+  it('lists the three daily challenge modes (Word Tower is not one)', () => {
+    expect(DAILY_MODES.map((m) => m.id).sort()).toEqual(['connections', 'word-hunt', 'word-wheel']);
   });
 
   it('requires Word Wheel and Word Hunt to clear the day; the rest are bonus', () => {
@@ -34,8 +30,8 @@ describe('dailyModes registry', () => {
   // Same commit moved Word Tower off the hard-nav query form (/word-tower?daily=1)
   // onto the SPA daily route, so the href is a plain locale-prefixed path now.
   it('prefixes the locale on the daily route href', () => {
-    const tower = DAILY_MODES.find((m) => m.id === 'word-tower')!;
-    expect(dailyModeHref(tower, 'he')).toBe('/he/word-tower/daily');
+    const hunt = DAILY_MODES.find((m) => m.id === 'word-hunt')!;
+    expect(dailyModeHref(hunt, 'he')).toBe('/he/daily/word-hunt');
   });
 
   it('every mode carries i18n title + desc keys', () => {

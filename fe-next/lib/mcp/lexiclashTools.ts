@@ -18,7 +18,6 @@ const DAILY_MODE_NAMES: Record<DailyModeId, string> = {
   'word-wheel': 'Word Wheel',
   'word-hunt': 'Word Hunt Survival',
   connections: 'Connections',
-  'word-tower': 'Word Tower',
 };
 
 const abs = (path: string) => `${SITE_ORIGIN}${path}`;

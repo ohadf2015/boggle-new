@@ -293,26 +293,13 @@ describe('completeDailyQuestsForResult — new daily-mode results', () => {
   const updatedColumns = () =>
     mockUpdate.mock.calls.map((c) => Object.keys(c[0] as object)[0]).filter((k) => COLS.includes(k));
 
-  it('a big daily Word Tower climb completes exactly the tower-slot quest(s), and only those', async () => {
-    const date = dateWith('tower_climb_25');
-    setup();
-    await completeDailyQuestsForResult(PLAYER_ID, questResultForWordTower({ heightM: 60, floors: 20 }), date);
-    const quests = getDailyQuests(date);
-    const expectedCols = quests
-      .map((q, i) => ({ q, i }))
-      .filter(({ q }) => q.href === '/word-tower/daily')
-      .map(({ i }) => COLS[i]);
-    expect(updatedColumns().sort()).toEqual(expectedCols.sort());
-    expect(expectedCols.length).toBeGreaterThan(0);
-  });
-
-  it('a Word Tower result below every target completes only the play quest (if served)', async () => {
-    const date = dateWith('tower_climb_25');
-    setup();
-    await completeDailyQuestsForResult(PLAYER_ID, questResultForWordTower({ heightM: 2, floors: 1 }), date);
-    const quests = getDailyQuests(date);
-    const idx = quests.findIndex((q) => q.id === 'tower_climb_25');
-    expect(updatedColumns()).not.toContain(COLS[idx]);
+  it('a big daily Word Tower climb completes no quest: Word Tower quests are no longer served', async () => {
+    for (const date of ['2026-12-09', '2026-12-11', '2026-12-13']) {
+      mockUpdate.mockClear();
+      setup();
+      await completeDailyQuestsForResult(PLAYER_ID, questResultForWordTower({ heightM: 600, floors: 60 }), date);
+      expect(updatedColumns()).toEqual([]);
+    }
   });
 
   it('a Connections result completes the connections-slot quest', async () => {

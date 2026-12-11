@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDailyPlayedStatus } from '@/hooks/useDailyPlayedStatus';
 import { useReducedEffects } from '@/hooks/useReducedEffects';
-import { DAILY_MODES, type DailyModeDef, type DailyModeId } from '@/lib/dailyModes';
+import { dailyResultsModeDef, type DailyResultsModeId } from '@/lib/dailyModes';
 import { SPRING_PRESETS } from '@/lib/animation/presets';
 import { MOTION } from '@/components/motion/tokens';
 import { fireConfetti } from '@/utils/confettiUtils';
@@ -31,7 +31,7 @@ export interface DailyResultsRank {
 }
 
 export interface DailyResultsHeroProps {
-  mode: DailyModeId;
+  mode: DailyResultsModeId;
   outcome: 'win' | 'loss' | 'done';
   headline: string;
   /** Small line above the headline, e.g. the puzzle number or the solved word. */
@@ -82,7 +82,7 @@ export function DailyResultsHero({
 }: DailyResultsHeroProps) {
   const { t } = useLanguage();
   const played = useDailyPlayedStatus();
-  const def = DAILY_MODES.find(d => d.id === mode) as DailyModeDef;
+  const def = dailyResultsModeDef(mode);
   const accent = ACCENT[def.accent];
   const [osReduced] = useState(prefersReducedMotion);
   const [noConfetti] = useState(confettiSkipped);
@@ -275,7 +275,7 @@ function rankText(rank: DailyResultsRank, t: HeroT): { place: string; top: strin
 }
 
 /** The shared social block (record, rival, next unlock, guest save) — below the CTA, never inside the hero. */
-export function DailyResultsSocial({ mode, score }: { mode: DailyModeId; score?: number }) {
+export function DailyResultsSocial({ mode, score }: { mode: DailyResultsModeId; score?: number }) {
   const xp = useResultsXp(`daily:${mode}`);
   // The rivals block under the hero is the daily rival; a second, differently picked one read as a contradiction.
   return <ResultsSocialSlot mode="daily" score={score} subMode={mode} xp={xp} rival={null} worldRecord={false} holdNamePrompt quietSignIn />;

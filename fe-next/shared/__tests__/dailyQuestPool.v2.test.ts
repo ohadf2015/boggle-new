@@ -11,6 +11,7 @@ import {
   DAILY_QUEST_POOL_V2,
   QUEST_POOL_V2_START,
   isDailyCompletable,
+  isRetiredQuest,
 } from '../dailyQuestPool';
 
 const day = (start: string, n: number) =>
@@ -45,7 +46,7 @@ describe('daily quest pool v2', () => {
 
   it('serves the new quests, so the pool actually widens', () => {
     const served = new Set(YEAR.flatMap((d) => getDailyQuests(d).map((q) => q.id)));
-    const added = DAILY_QUEST_POOL_V2.filter((q) => !DAILY_QUEST_POOL.includes(q));
+    const added = DAILY_QUEST_POOL_V2.filter((q) => !DAILY_QUEST_POOL.includes(q) && !isRetiredQuest(q));
     expect(added.length).toBeGreaterThanOrEqual(6);
     for (const q of added) expect(served.has(q.id)).toBe(true);
   });

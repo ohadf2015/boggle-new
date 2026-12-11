@@ -67,5 +67,13 @@ describe('Home at phone width', () => {
     daily.today = { ...daily.today, wordWheel: true };
     render(<HomePreview />);
     expect(heroProps.cleared).toBe(true);
+    daily.today = { ...daily.today, wordWheel: false };
+  });
+
+  it('Given only a Word Tower daily climb today, then the poster still offers the daily challenge', () => {
+    daily.today = { wordHunt: false, wordWheel: false, wordTower: true, connections: false };
+    render(<HomePreview />);
+    expect(heroProps.cleared).toBe(false);
+    daily.today = { ...daily.today, wordTower: false };
   });
 });

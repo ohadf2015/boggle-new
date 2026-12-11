@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest';
 import type { DailyModePlayState } from '@/lib/dailyModes';
 import { finishingClearsDay, prizeToPop } from '../prizeEligibility';
 
-const none: DailyModePlayState = { wordWheel: 'new', wordHunt: 'new', wordTower: false, connections: false };
+const none: DailyModePlayState = { wordWheel: 'new', wordHunt: 'new', connections: false };
 const two: DailyModePlayState = { ...none, wordWheel: 'played', wordHunt: 'won' };
-const four: DailyModePlayState = { ...two, wordTower: true, connections: true };
+const all: DailyModePlayState = { ...two, connections: true };
 
 describe('prizeToPop', () => {
   it('pops the day-clear box on the results of the second required quest', () => {
@@ -14,11 +14,11 @@ describe('prizeToPop', () => {
   it('pops nothing after only one required quest', () => {
     expect(prizeToPop({ ...none, wordWheel: 'played' }, 'word-wheel')).toBeNull();
   });
-  it('a bonus finished after the day was cleared pops nothing', () => {
-    expect(prizeToPop({ ...two, connections: true }, 'connections')).toBeNull();
+  it('Connections, the one bonus, finishes a perfect day without Word Tower', () => {
+    expect(prizeToPop(all, 'connections')).toBe('perfect');
   });
-  it('the fourth quest pops the perfect-day box', () => {
-    expect(prizeToPop(four, 'word-tower')).toBe('perfect');
+  it('the perfect-day box no longer waits on Word Tower', () => {
+    expect(prizeToPop(all, 'word-hunt')).toBe('perfect');
   });
 });
 

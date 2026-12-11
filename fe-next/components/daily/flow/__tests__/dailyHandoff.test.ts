@@ -18,8 +18,8 @@ describe('daily chain handoff marker', () => {
   });
 
   it('given a stale marker, when the mode arrives later than the TTL, then it is a normal arrival', () => {
-    markDailyHandoff('word-tower', 1000);
-    expect(consumeDailyHandoff('word-tower', 1000 + HANDOFF_TTL_MS + 1)).toBe(false);
+    markDailyHandoff('connections', 1000);
+    expect(consumeDailyHandoff('connections', 1000 + HANDOFF_TTL_MS + 1)).toBe(false);
   });
 
   it('given storage that throws, then both calls fail closed without throwing', () => {
@@ -39,11 +39,11 @@ describe('daily chain handoff marker', () => {
 
 describe('chainPips', () => {
   it('without play state, marks earlier steps done, this one active, later ones next', () => {
-    expect(chainPips('connections')).toEqual(['done', 'done', 'active', 'next']);
+    expect(chainPips('connections')).toEqual(['done', 'done', 'active']);
   });
 
   it('with play state, uses it for every step but the active one', () => {
     const played = (id: string) => id === 'word-wheel';
-    expect(chainPips('connections', played)).toEqual(['done', 'next', 'active', 'next']);
+    expect(chainPips('connections', played)).toEqual(['done', 'next', 'active']);
   });
 });

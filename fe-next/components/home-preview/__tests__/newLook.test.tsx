@@ -17,10 +17,11 @@ describe('the new home', () => {
     rounds.n = 0;
   });
 
-  it('keeps the weekly board and the daily tower reachable under More games', () => {
+  it('keeps the weekly board reachable; the daily tower is no longer promoted on the home', () => {
     render(<MoreGames lang="en" t={t} />);
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(expect.arrayContaining(['/en/quick-play?weekly=1', '/en/word-tower/daily']));
+    expect(hrefs).toContain('/en/quick-play?weekly=1');
+    expect(hrefs).not.toContain('/en/word-tower/daily');
   });
 
   it('tells a returning player about the new look once, with a way down to all games', () => {

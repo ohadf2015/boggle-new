@@ -77,7 +77,8 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         streak={streak}
         streakLoading={streakLoading}
         atRisk={streakView.atRisk}
-        cleared={daily.loading || !mounted ? null : Object.values(daily.today).some(Boolean)}
+        // A daily challenge game, not Word Tower's own daily (it left the challenge).
+        cleared={daily.loading || !mounted ? null : daily.today.wordHunt || daily.today.wordWheel || daily.today.connections}
         avatar={avatar}
         name={ready && user ? name ?? null : null}
         onPlay={onPlay}

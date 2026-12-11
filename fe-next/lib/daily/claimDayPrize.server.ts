@@ -12,7 +12,6 @@ import { levelBeforeGrant } from '@/shared/xp/levelCurve'
 /** Attempt tables per daily mode, the same ones /api/daily/status reads. */
 const HUNT = { table: 'daily_word_hunt_attempts', catchupFlag: true }
 const WHEEL = { table: 'daily_word_wheel_attempts', catchupFlag: true }
-const TOWER = { table: 'daily_word_tower_attempts', catchupFlag: false }
 const CONNECTIONS = { table: 'connections_daily_scores', catchupFlag: false }
 
 interface PrizeConfig {
@@ -26,7 +25,7 @@ interface PrizeConfig {
 
 export const DAY_PRIZE_CONFIG: Record<DayPrizeKind, PrizeConfig> = {
   clear: { tables: [WHEEL, HUNT], claimTable: 'daily_day_clear_claims', reason: 'daily_day_clear' },
-  perfect: { tables: [HUNT, WHEEL, TOWER, CONNECTIONS], claimTable: 'daily_all_clear_claims', reason: 'daily_all_clear' },
+  perfect: { tables: [HUNT, WHEEL, CONNECTIONS], claimTable: 'daily_all_clear_claims', reason: 'daily_all_clear' },
 }
 
 const PART_SOURCE: Record<DayPrizeKind, ChestDropSource> = { clear: 'day_clear', perfect: 'day_perfect' }

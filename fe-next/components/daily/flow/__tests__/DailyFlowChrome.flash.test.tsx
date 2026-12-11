@@ -59,7 +59,7 @@ describe('DailyFlowChrome intro', () => {
 
   it('shows the step as a single interpolated label', () => {
     render(<DailyFlowChrome modeId="connections" backLink={false} />);
-    expect(screen.getByTestId('daily-intro').textContent).toContain('daily.journeyStepOf:{"n":3,"total":4}');
+    expect(screen.getByTestId('daily-intro').textContent).toContain('daily.journeyStepOf:{"n":3,"total":3}');
   });
 
   it('decides the intro before paint (layout effect), not in a passive effect', () => {

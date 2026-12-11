@@ -80,15 +80,15 @@ describe('POST /api/daily/all-clear/claim', () => {
   })
 
   it('400 and no payout while a mode is unplayed', async () => {
-    const { insert } = setup({ played: { tower: false } })
+    const { insert } = setup({ played: { connections: false } })
     const res = await POST(req())
     expect(res.status).toBe(400)
     expect(insert).not.toHaveBeenCalled()
     expect(awardCoinsServer).not.toHaveBeenCalled()
   })
 
-  it('pays the rolled perfect-day prize once when all four modes are played', async () => {
-    const { insert, rpc } = setup()
+  it('pays the rolled perfect-day prize once when wheel, hunt and Connections are played, with no Word Tower', async () => {
+    const { insert, rpc } = setup({ played: { tower: false } })
     const res = await POST(req())
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ ...PRIZE, fixed: false, claimed: true })

@@ -18,7 +18,7 @@ export interface TodayChestProgress {
   wordWheel: boolean;
   /** Word Hunt solved (a lost hunt does not count). */
   wordHunt: boolean;
-  wordTower: boolean;
+  /** The one bonus puzzle: finishing it too makes the bigger chest. */
   connections: boolean;
 }
 
@@ -27,9 +27,9 @@ interface TodayChestCardProps {
   className?: string;
 }
 
-/** The box this progress opens: the bigger one once all four are done. */
+/** The box this progress opens: the bigger one once all three are done. */
 export function todayChestKind(progress: TodayChestProgress): DayPrizeKind {
-  return progress.wordTower && progress.connections ? 'perfect' : 'clear';
+  return progress.connections ? 'perfect' : 'clear';
 }
 
 /** "H:MM" until the next UTC day, when a new chest comes. */
@@ -44,8 +44,8 @@ function untilNextChest(): string {
  * Today's one chest on the daily hub.
  *
  * Locked until Word Wheel and Word Hunt are done: it says what is left and has
- * no Open button. Then it opens with one tap; finishing both bonus puzzles
- * first makes it the bigger chest. Once open it shows what it held. Guests see
+ * no Open button. Then it opens with one tap; finishing the bonus puzzle
+ * (Connections) first makes it the bigger chest. Once open it shows what it held. Guests see
  * what signing in would get them.
  */
 export function TodayChestCard({ progress, className }: TodayChestCardProps) {
@@ -172,7 +172,7 @@ export function TodayChestCard({ progress, className }: TodayChestCardProps) {
     );
   }
 
-  const bonusLeft = Number(!progress.wordTower) + Number(!progress.connections);
+  const bonusLeft = Number(!progress.connections);
   return (
     <>
       <button

@@ -7,7 +7,7 @@ import {
 
 /**
  * Client-only probe: have today's *required* daily hub quests been cleared on
- * this device? Optional modes (Connections, Word Tower) do not block "done".
+ * this device? The optional mode (Connections) does not block "done".
  * Uses the same localStorage writers the games already update — no new API.
  */
 export function isDailyHubDoneLocally(language: Language): boolean {

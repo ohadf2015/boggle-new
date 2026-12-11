@@ -15,7 +15,7 @@ interface Game {
   art: { src: string; still?: string } | { tower: string[] };
 }
 
-/** Ordered by how often players finish a mode and come back to it. */
+/** Ordered by how often players finish a mode and come back to it; Word Tower (WORD_TOWER) always closes the shelf. */
 const GAMES: Game[] = [
   {
     id: 'blast',
@@ -35,16 +35,18 @@ const GAMES: Game[] = [
     tilt: '-rotate-1',
     art: { src: '/mascot/bridge-cheer-nobg.webp' },
   },
-  {
-    id: 'tower',
-    href: 'word-tower',
-    titleKey: 'homeFresh.modes.items.wordTower.title',
-    lineKey: 'homeFresh.modes.items.wordTower.line',
-    bg: 'bg-neo-cyan',
-    tilt: '-rotate-2',
-    art: { tower: ['S', 'T', 'A', 'C', 'K'] },
-  },
 ];
+
+/** Kept but no longer featured (owner's call, 2026-12): last on the shelf, and its daily climb is not promoted. */
+const WORD_TOWER: Game = {
+  id: 'tower',
+  href: 'word-tower',
+  titleKey: 'homeFresh.modes.items.wordTower.title',
+  lineKey: 'homeFresh.modes.items.wordTower.line',
+  bg: 'bg-neo-cyan',
+  tilt: '-rotate-2',
+  art: { tower: ['S', 'T', 'A', 'C', 'K'] },
+};
 
 /*
  * Off the shelf since the Dec 10 mode audit: 30-day PostHog (lexiclash, bots
@@ -56,7 +58,6 @@ const GAMES: Game[] = [
 /** Linked from the old home. The weekly board took a retired mode's slot on the shelf. */
 const EXTRAS: Game[] = [
   { id: 'weekly', href: 'quick-play?weekly=1', titleKey: 'homePlay.weeklyTitle', lineKey: 'homePlay.weeklyLine', bg: 'bg-neo-yellow', tilt: 'rotate-1', art: { tower: ['A', 'B', 'C', 'D', 'E'] } },
-  { id: 'tower-daily', href: 'word-tower/daily', titleKey: 'homePlay.towerDailyTitle', lineKey: 'wordTower.daily.questDesc', bg: 'bg-neo-cream', tilt: '-rotate-1', art: { tower: ['S', 'T', 'A', 'C', 'K'] } },
 ];
 
 /** Admin and beta preview: the old home showed it only to them, so the new shelf does the same. */
@@ -70,7 +71,6 @@ const CROSSWORD: Game = {
   art: { src: '/mascot/scholar.webp' },
 };
 
-const TUCKED = new Set(['tower-daily']);
 
 const TOWER_OFFSET = ['ms-3', 'ms-0', 'ms-4', 'ms-1', 'ms-2'];
 
@@ -114,7 +114,7 @@ function GameArt({ art }: { art: Game['art'] }) {
 
 /** A shelf of game cartridges: each tilted a little, each its own colour. */
 export function MoreGames({ lang, t, showCrossword = false }: { lang: string; t: (key: string) => string; showCrossword?: boolean }) {
-  const games = [...GAMES, ...EXTRAS, ...(showCrossword ? [CROSSWORD] : [])];
+  const games = [...GAMES, ...EXTRAS, ...(showCrossword ? [CROSSWORD] : []), WORD_TOWER];
   return (
     <section aria-labelledby="hp-games-title" data-testid="hp-games">
       <div className="mb-4 flex items-end justify-between gap-3 lg:mb-6">
@@ -126,7 +126,7 @@ export function MoreGames({ lang, t, showCrossword = false }: { lang: string; t:
         </div>
       </div>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:gap-8">
-        {games.filter((g) => !TUCKED.has(g.id)).map((g) => (
+        {games.map((g) => (
           <li key={g.id}>
             <PressSurface asChild lip={4}>
               <Link
@@ -150,28 +150,6 @@ export function MoreGames({ lang, t, showCrossword = false }: { lang: string; t:
           </li>
         ))}
       </ul>
-      <details className="group mt-4 lg:mt-6" data-testid="hp-games-more">
-        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border-[3px] border-black bg-neo-navy-elevated px-4 font-neo-display text-sm font-bold text-neo-cream shadow-hard-sm [&::-webkit-details-marker]:hidden lg:text-base">
-          {t('quickLoop.moreGames')}
-          <span aria-hidden="true" className="transition-transform group-open:rotate-180">▾</span>
-        </summary>
-        <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {games.filter((g) => TUCKED.has(g.id)).map((g) => (
-            <li key={g.id}>
-              <PressSurface asChild lip={2}>
-                <Link
-                  href={`/${lang}/${g.href}`}
-                  data-testid={`hp-games-more-${g.id}`}
-                  className={`flex h-full flex-col gap-0.5 rounded-2xl border-[3px] border-black p-3 text-black ${g.bg}`}
-                >
-                  <span className="font-neo-display text-sm font-bold leading-tight lg:text-lg">{t(g.titleKey)}</span>
-                  <span className="text-[12px] leading-snug font-medium lg:text-sm">{t(g.lineKey)}</span>
-                </Link>
-              </PressSurface>
-            </li>
-          ))}
-        </ul>
-      </details>
     </section>
   );
 }

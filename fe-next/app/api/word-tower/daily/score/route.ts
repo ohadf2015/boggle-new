@@ -32,7 +32,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
-import { scheduleDailyPassCheck } from '@/lib/daily/dailyPassCheck';
 import { getSupabaseAdmin } from '@/lib/email';
 import { captureApiError } from '@/utils/sentry';
 import { mergeDailyBest } from '@/lib/wordTower/dailyBest';
@@ -102,7 +101,6 @@ export async function POST(request: NextRequest) {
       : { column: 'guest_fingerprint' as const, value: guestFingerprint as string };
 
     const reply = async (payload: Record<string, unknown>, questCredit?: ReturnType<typeof creditDailyQuests>) => {
-      if (isFinal) scheduleDailyPassCheck(supabase, { date: puzzleDate, identity: user ? `u:${user.id}` : `g:${guestFingerprint}`, mode: 'word-tower' });
       if (!isFinal || !user) return NextResponse.json(payload);
       const [xp, questLevelUp] = await Promise.all([
         claimDailyTowerXp(supabase, user.id, puzzleDate, language),

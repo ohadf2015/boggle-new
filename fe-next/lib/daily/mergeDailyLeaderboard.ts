@@ -5,9 +5,10 @@ import { isPublicName } from '@/lib/names/publicName';
 /**
  * Merge one day's per-mode results into a single per-player board.
  *
- * The four daily modes each keep their own table, keyed the same way
- * (`player_id` / `guest_fingerprint` / `puzzle_date` / `language`), but they do
- * NOT score on the same scale — see {@link TOWER_METRES_TO_POINTS}.
+ * The three daily modes each keep their own table, keyed the same way
+ * (`player_id` / `guest_fingerprint` / `puzzle_date` / `language`), and score
+ * on a comparable points scale (see the note above `EMPTY_BY_MODE`). Word
+ * Tower left the daily challenge, so its climbs are not on this board.
  *
  * Identity is used to GROUP and is then dropped: public entries carry display
  * data, scores and at most an opaque per-day `key`, never a player id or guest
@@ -44,8 +45,6 @@ export interface MergedLeaderboardEntry {
   total: number;
   /** Points per mode — 0 for a mode the player has not played today. */
   byMode: Record<DailyModeId, number>;
-  /** Raw Word Tower height in metres, so the breakdown can show the real unit. */
-  towerHeightM: number | null;
   /** Modes actually played today (byMode is 0 for both "unplayed" and "scored 0"). */
   playedModes: DailyModeId[];
   /** The caller's own row — set only when `opts.you` matched. */
@@ -71,34 +70,19 @@ export interface RankedBoardRow extends Omit<MergedLeaderboardEntry, 'key' | 'is
 }
 
 /**
- * How each mode's raw metric becomes comparable points.
+ * Each mode's raw metric is already points, on a comparable scale.
  *
  * Measured over 60 days of production rows (2026-09-20):
  *   word-hunt   efficiency_score  avg 796   max  996
  *   word-wheel  score             avg 537   max 1698
  *   connections score             avg 993   max 1750
- *   word-tower  best_height_m     avg 103   max  578   <- metres, not points
  *
- * Three modes already share a scale. Word Tower does not: summing raw metres
- * would weight a 103m tower like a 103-point run and make the mode nearly
- * invisible in the total. x5 puts its average (~515) beside Word Wheel's (~537)
- * without flattening a genuinely exceptional tower.
- *
- * ponytail: a fixed multiplier, not a percentile normalisation — at ~12 weekly
- * players a distribution-based scale would swing wildly day to day. Revisit if
- * the tower's own scoring ever becomes point-based.
+ * (Word Tower scored in metres and was converted x5 until it left the daily
+ * challenge in 2026-12.)
  */
-export const TOWER_METRES_TO_POINTS = 5;
-
-export function towerPoints(heightM: number | null | undefined): number {
-  if (typeof heightM !== 'number' || !Number.isFinite(heightM) || heightM <= 0) return 0;
-  return Math.round(heightM * TOWER_METRES_TO_POINTS);
-}
-
 const EMPTY_BY_MODE = (): Record<DailyModeId, number> => ({
   'word-hunt': 0,
   'word-wheel': 0,
-  'word-tower': 0,
   connections: 0,
 });
 
@@ -128,11 +112,11 @@ export function rankDailyBoard(inputs: MergeInput[], opts: RankOptions = {}): Ra
     for (const row of rows ?? []) {
       const identity = identityOf(row);
       // A row with neither id cannot be attributed to a player, and merging it
-      // under a shared bucket would invent a person who played four modes.
+      // under a shared bucket would invent a person who played every mode.
       if (!identity) continue;
       if (row.player_id && opts.excludePlayerIds?.has(row.player_id)) continue;
 
-      const points = mode === 'word-tower' ? towerPoints(row.value) : Math.max(0, Math.round(row.value ?? 0));
+      const points = Math.max(0, Math.round(row.value ?? 0));
 
       let entry = byIdentity.get(identity);
       if (!entry) {
@@ -146,7 +130,6 @@ export function rankDailyBoard(inputs: MergeInput[], opts: RankOptions = {}): Ra
           countryCode: row.country_code ?? null,
           total: 0,
           byMode: EMPTY_BY_MODE(),
-          towerHeightM: null,
           playedModes: [],
           reachedAt: '',
           modeAt: {},
@@ -163,10 +146,6 @@ export function rankDailyBoard(inputs: MergeInput[], opts: RankOptions = {}): Ra
       }
       if (!entry.playedModes.includes(mode)) entry.playedModes.push(mode);
       if (row.completed_at && row.completed_at > entry.reachedAt) entry.reachedAt = row.completed_at;
-
-      if (mode === 'word-tower' && typeof row.value === 'number') {
-        entry.towerHeightM = Math.max(entry.towerHeightM ?? 0, row.value);
-      }
 
       // Later rows can fill in display data the first one lacked.
       if (!entry.name) entry.name = chosenName(row.display_name);

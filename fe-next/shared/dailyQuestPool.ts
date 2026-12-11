@@ -2,8 +2,10 @@
  * Daily quest pool — deterministic daily rotation of IN-GAMEPLAY ACHIEVEMENT
  * quests (find a long word, climb the tower, solve connections), NOT mode grinds.
  * Most quests are completable from the Daily Challenge hub (/daily,
- * /word-tower/daily, /connections/daily); `getDailyQuests` guarantees at least
- * two such quests per day so a daily-only player can always progress.
+ * /connections/daily); `getDailyQuests` guarantees at least two such quests per
+ * day so a daily-only player can always progress. Word Tower left the daily
+ * challenge (2026-12): its quests stay in the pools only so the seeded rotation
+ * of every other slot is unchanged, and are swapped out when served.
  *
  * Each day picks 3 quests from the pool (slots 0/1/2) via a seeded shuffle so
  * frontend and backend always agree without storing config. Completion is
@@ -216,12 +218,25 @@ export function questResultForConnections(run: {
 }
 
 /** Routes from the Daily Challenge hub that can credit quests. */
-export const DAILY_QUEST_HREFS = ['/daily', '/word-tower/daily', '/connections/daily'] as const;
+export const DAILY_QUEST_HREFS = ['/daily', '/connections/daily'] as const;
 
 /** True when the quest can be finished inside the Daily Challenge modes. */
 export function isDailyCompletable(quest: DailyQuest): boolean {
   return (DAILY_QUEST_HREFS as readonly string[]).includes(quest.href);
 }
+
+/**
+ * Word Tower quests: never served any more. They stay in the pools because
+ * the rotation reproduces past picks (yesterday's quests are excluded, and the
+ * DB stores completion per slot), so removing them would reshuffle every slot
+ * of every day, today's included. `getDailyQuests` swaps them out instead.
+ */
+export function isRetiredQuest(quest: DailyQuest): boolean {
+  return quest.type === 'towerMetres' || quest.type === 'towerFloors' || quest.href.startsWith('/word-tower');
+}
+
+/** The completable set the rotation was seeded with, tower route included, so non-tower slots never move. */
+const ROTATION_DAILY_HREFS: readonly string[] = [...DAILY_QUEST_HREFS, '/word-tower/daily'];
 
 export const DAILY_QUEST_POOL: DailyQuest[] = [
   // DAILY-COMPLETABLE (href on the Daily Challenge routes). Each seam reports:
@@ -313,11 +328,61 @@ export const DAILY_QUEST_POOL_V2: DailyQuest[] = [
 
 const v2Memo = new Map<string, [DailyQuest, DailyQuest, DailyQuest]>();
 const nextDay = (d: string) => new Date(Date.parse(`${d}T00:00:00Z`) + 86_400_000).toISOString().split('T')[0];
+const prevDay = (d: string) => new Date(Date.parse(`${d}T00:00:00Z`) - 86_400_000).toISOString().split('T')[0];
 
+/**
+ * Today's 3 quests in slot order. The seeded rotation (`rotationQuests`) is
+ * kept exactly as it always was; a retired (Word Tower) quest in it is swapped
+ * for another quest in the same slot, so the other two slots never move.
+ */
 export function getDailyQuests(
   dateStr?: string,
 ): [DailyQuest, DailyQuest, DailyQuest] {
   const date = dateStr ?? new Date().toISOString().split('T')[0];
+  const rotation = rotationQuests(date);
+  if (!rotation.some(isRetiredQuest)) return rotation;
+  const pool = date < QUEST_POOL_V2_START ? DAILY_QUEST_POOL : DAILY_QUEST_POOL_V2;
+  // v2 never repeats a quest across two days: a swap-in must not be yesterday's
+  // (as served) nor one tomorrow's rotation already holds.
+  const neighbours = date >= QUEST_POOL_V2_START
+    ? [...(date > QUEST_POOL_V2_START ? getDailyQuests(prevDay(date)) : []), ...rotationQuests(nextDay(date))]
+    : [];
+  return replaceRetired(rotation, pool, seedFor(date), new Set(neighbours.map((x) => x.id)));
+}
+
+/**
+ * Swap each retired quest for the first quest of the day's (differently)
+ * seeded shuffle that keeps the day's rules: unique type, at most one PvP,
+ * not served the day before or after, and from the daily hub.
+ */
+function replaceRetired(
+  rotation: [DailyQuest, DailyQuest, DailyQuest],
+  pool: DailyQuest[],
+  seed: number,
+  exclude: ReadonlySet<string>,
+): [DailyQuest, DailyQuest, DailyQuest] {
+  const out = [...rotation];
+  const candidates = seededShuffle(pool.filter((x) => !isRetiredQuest(x) && !exclude.has(x.id)), seed ^ 0x7a3e);
+  out.forEach((quest, slot) => {
+    if (!isRetiredQuest(quest)) return;
+    const others = out.filter((_, i) => i !== slot);
+    const fits = (x: DailyQuest) =>
+      !others.includes(x) &&
+      !others.some((o) => o.type === x.type) &&
+      !(x.family === 'pvp' && others.some((o) => o.family === 'pvp'));
+    // The rotation counted the tower route as daily-completable; keep the slot on the hub.
+    const replacement =
+      candidates.find((x) => fits(x) && isDailyCompletable(x)) ??
+      candidates.find(fits) ??
+      // Class 4: never a short or retired day, even if every rule cannot hold.
+      candidates.find((x) => !others.includes(x));
+    if (replacement) out[slot] = replacement;
+  });
+  return [out[0], out[1], out[2]];
+}
+
+/** The seeded rotation exactly as served before Word Tower left the daily quests. */
+function rotationQuests(date: string): [DailyQuest, DailyQuest, DailyQuest] {
   if (date < QUEST_POOL_V2_START) return pickQuests(DAILY_QUEST_POOL, seedFor(date), new Set());
   const hit = v2Memo.get(date);
   if (hit) return hit;
@@ -360,7 +425,7 @@ function pickQuests(
   let dailyCount = 0;
   for (const quest of shuffled) {
     if (dailyCount >= MIN_DAILY_COMPLETABLE) break;
-    if (isDailyCompletable(quest) && tryPick(quest)) dailyCount++;
+    if (ROTATION_DAILY_HREFS.includes(quest.href) && tryPick(quest)) dailyCount++;
   }
   // Pass 2: fill the remaining slot(s) from the whole shuffled pool.
   for (const quest of shuffled) tryPick(quest);

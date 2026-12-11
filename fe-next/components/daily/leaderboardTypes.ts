@@ -30,7 +30,6 @@ export interface DailyParticipant {
   /** Combined board: points per mode and which modes were played. */
   by_mode?: Record<DailyModeId, number>;
   played_modes?: DailyModeId[];
-  tower_height_m?: number | null;
   /** Combined board: the server matched this row to the viewer / a friend. */
   is_you?: boolean;
   is_friend?: boolean;

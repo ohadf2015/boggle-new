@@ -25,7 +25,6 @@ const MAX_TRIES = 3;
 const CARD = 'w-full rounded-neo border-3 bg-neo-navy-light p-3 shadow-hard-sm';
 /** The stand-in name guests submit with when they never picked one. */
 const DEFAULT_GUEST_NAME = 'Guest Player';
-const TOWER = DAILY_MODES.find((m) => m.id === 'word-tower')!;
 
 interface RowPerson {
   rank: number;
@@ -127,15 +126,8 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
 
   const next = played.loading ? undefined : pickUnplayedModes(playStateFromToday(played.today), justFinished)[0] ?? null;
   const action = rivalAction({ chasing, gap: closest.gap, next });
-  const actionMode = action?.kind === 'play' ? DAILY_MODES.find((m) => m.id === action.mode) : action?.kind === 'tower' ? TOWER : undefined;
-  // On the tower's own results its "keep building" button is right there: a link back to the same page would do nothing.
-  const linkMode = action?.kind === 'tower' && justFinished === 'word-tower' ? undefined : actionMode;
-  let actionLabel: string | null = null;
-  if (action && actionMode) {
-    const game = t(actionMode.titleKey);
-    if (action.kind === 'play') actionLabel = t('daily.rivalsPassIn', { game });
-    else actionLabel = linkMode ? t('daily.rivalsTowerPass', { m: action.metres, game }) : t('daily.rivalsTowerHint', { m: action.metres });
-  }
+  const linkMode = action ? DAILY_MODES.find((m) => m.id === action.mode) : undefined;
+  const actionLabel = linkMode ? t('daily.rivalsPassIn', { game: t(linkMode.titleKey) }) : null;
 
   const gapChip = closest.tied
     ? { text: t('daily.rivalsTiedShort'), Icon: Equal, tone: 'bg-neo-yellow text-neo-black' }
@@ -184,7 +176,7 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
             trackGrowthEvent('cross_promo_click', {
               target: linkMode.id,
               source: `${justFinished}_results`,
-              placement: action?.kind === 'tower' ? 'daily_rivals_tower' : 'daily_rivals_beat',
+              placement: 'daily_rivals_beat',
               language,
             });
           }}
@@ -193,8 +185,6 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
           <span className="min-w-0 truncate">{actionLabel}</span>
           <ArrowRight aria-hidden className="h-5 w-5 shrink-0 rtl:-scale-x-100" />
         </Link>
-      ) : actionLabel ? (
-        <p data-testid="daily-rivals-hint" className="mt-2.5 text-center text-sm font-black text-neo-yellow">{actionLabel}</p>
       ) : !chasing ? (
         <p className="mt-2.5 text-center text-xs font-semibold text-neo-white/60">{t('daily.chaseLeadingCta')}</p>
       ) : null}

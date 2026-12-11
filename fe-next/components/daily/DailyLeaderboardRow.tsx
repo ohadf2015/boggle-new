@@ -231,7 +231,7 @@ function RowShell({
   );
 }
 
-/** One dot + points per played mode (combined board). Tower shows its real metres. */
+/** One dot + points per played mode (combined board). */
 function ModeBreakdown({ p, t }: { p: DailyParticipant; t: T }) {
   const played = p.played_modes ?? [];
   if (played.length < 2) return null;
@@ -240,7 +240,7 @@ function ModeBreakdown({ p, t }: { p: DailyParticipant; t: T }) {
       {DAILY_MODES.filter((mode) => played.includes(mode.id)).map((mode) => (
         <span key={mode.id} className="inline-flex items-center gap-1" title={t(mode.titleKey)}>
           <span aria-hidden className={`w-1.5 h-1.5 rounded-full ${MODE_DOT[mode.id]}`} />
-          {mode.id === 'word-tower' && p.tower_height_m != null ? `${Math.round(p.tower_height_m)}m` : p.by_mode?.[mode.id] ?? 0}
+          {p.by_mode?.[mode.id] ?? 0}
         </span>
       ))}
     </span>

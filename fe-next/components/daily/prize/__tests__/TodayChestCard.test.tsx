@@ -11,7 +11,7 @@ vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
 
 import { TodayChestCard, todayChestKind } from '../TodayChestCard';
 
-const NONE = { wordWheel: false, wordHunt: false, wordTower: false, connections: false };
+const NONE = { wordWheel: false, wordHunt: false, connections: false };
 const today = () => new Date().toISOString().slice(0, 10);
 const shut = () => getWithAuth.mockResolvedValue(new Response(JSON.stringify({ fixed: false, opened: null }), { status: 200 }));
 
@@ -46,8 +46,8 @@ describe('TodayChestCard: one chest a day', () => {
     expect(screen.getByTestId('today-chest-upgrade')).toBeTruthy();
   });
 
-  it('given all four are done, then it is the bigger chest', () => {
-    const all = { wordWheel: true, wordHunt: true, wordTower: true, connections: true };
+  it('given wheel, hunt and Connections are done (no Word Tower), then it is the bigger chest', () => {
+    const all = { wordWheel: true, wordHunt: true, connections: true };
     expect(todayChestKind(all)).toBe('perfect');
     render(<TodayChestCard progress={all} />);
     expect(screen.getByTestId('today-chest-ready').getAttribute('data-kind')).toBe('perfect');
@@ -67,7 +67,7 @@ describe('TodayChestCard: one chest a day', () => {
       fixed: false,
       opened: { kind: 'perfect', tier: 'common', coins: 60, xp: 100, claimed: false, fixed: false },
     }), { status: 200 }));
-    render(<TodayChestCard progress={{ wordWheel: true, wordHunt: true, wordTower: true, connections: true }} />);
+    render(<TodayChestCard progress={{ wordWheel: true, wordHunt: true, connections: true }} />);
     await waitFor(() => expect(screen.getByTestId('today-chest-opened').textContent).toContain('"coins":60'));
     expect(localStorage.getItem(`lc:day-prize:perfect:${today()}`)).toContain('"coins":60');
   });

@@ -27,9 +27,7 @@ import {
   type DailyModePlayState,
   type DailyModeId,
 } from '@/lib/dailyModes';
-import { dailyBestKey, isDailyTowerPlayed } from '@/lib/wordTower/dailyBest';
 import { hasPlayedConnectionsToday } from '@/lib/connections/dailyClient';
-import { utcDateKey } from '@/lib/wordTower/dailySeed';
 import { ScoreGauntletBanner } from './ScoreGauntletBanner';
 import { DailyHubHeader } from './landing/DailyHubHeader';
 import { DailyHubIntro } from './landing/DailyHubIntro';
@@ -103,20 +101,14 @@ export function DailyChallengeLanding({
   const [claimedChest, setClaimedChest] = useState<PendingChest | null>(null);
   const [boardOpen, setBoardOpen] = useState(false);
 
-  // This device's played markers (Word Wheel result, Word Tower best, Word
-  // Bridge marker). Read in a LAYOUT effect so the first client paint already
+  // This device's played markers (Word Wheel result, Connections marker). Read in a LAYOUT effect so the first client paint already
   // has them — a passive effect painted the optimistic all-unplayed hub (Word
   // Wheel hero) and flipped a frame later. `resolved` stays false through SSR,
   // where storage cannot be read, so the server HTML is the neutral skeleton.
-  const [local, setLocal] = useState<{ resolved: boolean; wheel: boolean; tower: boolean; connections: boolean; scores: Partial<Record<DailyModeId, string>> }>({ resolved: false, wheel: false, tower: false, connections: false, scores: {} });
+  const [local, setLocal] = useState<{ resolved: boolean; wheel: boolean; connections: boolean; scores: Partial<Record<DailyModeId, string>> }>({ resolved: false, wheel: false, connections: false, scores: {} });
   const readLocal = useCallback(() => {
-    const next = { resolved: true, wheel: false, tower: false, connections: false, scores: {} as Partial<Record<DailyModeId, string>> };
+    const next = { resolved: true, wheel: false, connections: false, scores: {} as Partial<Record<DailyModeId, string>> };
     try { next.wheel = hasPlayedWordWheelToday(currentLanguage); } catch { /* storage disabled */ }
-    try {
-      const best = localStorage.getItem(dailyBestKey(utcDateKey()));
-      next.tower = isDailyTowerPlayed(best);
-      if (next.tower) next.scores['word-tower'] = `${Math.round(Number(best))}m`;
-    } catch { /* storage disabled */ }
     try {
       const wheel = getWordWheelStatusToday(currentLanguage);
       if (wheel) next.scores['word-wheel'] = wheel.score.toLocaleString(currentLanguage);
@@ -183,7 +175,6 @@ export function DailyChallengeLanding({
     'word-wheel': wordWheelPlayed,
     'word-hunt': wordHuntPlayed,
     connections: played.connections || local.connections,
-    'word-tower': played.wordTower || local.tower,
   };
 
   // Pessimistic until every source of played-state has resolved: render a
@@ -197,7 +188,6 @@ export function DailyChallengeLanding({
   const playState: DailyModePlayState = {
     wordHunt: wordHuntStatus,
     wordWheel: wordWheelPlayed ? 'played' : 'new',
-    wordTower: playedById['word-tower'],
     connections: playedById.connections,
   };
   const primaryModeId = pickPrimaryMode(playState);
@@ -233,7 +223,6 @@ export function DailyChallengeLanding({
   const chestProgress = {
     wordWheel: wordWheelPlayed,
     wordHunt: wordHuntStatus === 'won',
-    wordTower: playedById['word-tower'],
     connections: playedById.connections,
   };
   const primaryMode = dayCleared ? undefined : DAILY_MODES.find((mode) => mode.id === primaryModeId);

@@ -29,7 +29,7 @@ describe('Word Bridge in-game title', () => {
     render(<DailyQuestHeading />);
     expect(screen.getByRole('heading', { name: 'connections.daily.questTitle' })).toBeTruthy();
     expect(screen.getByTestId('daily-quest-step').textContent).toBe(
-      'daily.journeyStepOf({"n":3,"total":4}) · daily.journeyOptional',
+      'daily.journeyStepOf({"n":3,"total":3}) · daily.journeyOptional',
     );
   });
 
