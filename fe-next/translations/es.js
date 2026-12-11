@@ -28,6 +28,15 @@ const es = {
     "writtenByTeacherNote": "Un docente lo compartió en la Sala de profes y lo ofreció para el blog. Se muestra tal como lo escribió."
   },
   "teacherRoom": {
+    "entry": {
+      "homeTitle": "Nuevo: la Sala de profes",
+      "homeBody": "Mira lo que otros docentes hicieron en clase esta semana, haz una pregunta o comparte una actividad que te funcionó.",
+      "homeShare": "Compartir lo que funcionó",
+      "homeOpen": "Abrir la sala",
+      "dismiss": "Cerrar",
+      "afterGame": "¿Algo funcionó bien en esta ronda? A otros docentes les encantará saberlo.",
+      "afterGameCta": "Compartirlo con docentes"
+    },
     "title": "Sala de profes",
     "lead": "Comparte lo que funcionó en tu clase, pregunta a otros docentes y pásales listas de palabras. Solo los docentes ven esta sala.",
     "share": "Compartir una idea",

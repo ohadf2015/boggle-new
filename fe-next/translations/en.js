@@ -28,6 +28,15 @@ const en = {
     "writtenByTeacherNote": "A teacher shared this in the Teachers' room and offered it for the blog. It's shown as they wrote it."
   },
   "teacherRoom": {
+    "entry": {
+      "homeTitle": "New: the Teachers' room",
+      "homeBody": "See what other teachers ran in class this week, ask a question, or share an activity that worked for you.",
+      "homeShare": "Share what worked",
+      "homeOpen": "Open the room",
+      "dismiss": "Close",
+      "afterGame": "Did something work well this round? Other teachers would love to hear it.",
+      "afterGameCta": "Share it with teachers"
+    },
     "title": "Teachers' room",
     "lead": "Share what worked in your class, ask other teachers, and pass on word lists. Only teachers can see this room.",
     "share": "Share an idea",

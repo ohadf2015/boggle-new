@@ -10,6 +10,7 @@ import { HomeSkeleton } from './HomeSkeleton';
 import { HOME_FIRST_FRAME, HOME_GREETING_ROW, HOME_GRID_BASE, HOME_MAIN_COLUMN } from './homeLayout';
 import { HomeGreeting } from './HomeGreeting';
 import { HomeSupplyLinks } from './HomeSupplyLinks';
+import { HomeTeacherRoomCard } from './HomeTeacherRoomCard';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -68,6 +69,7 @@ export function TeacherHomeView({
         {sessions}
         {deskShown && accountBanner ? <div data-testid="home-account-banner" className="min-w-0">{accountBanner}</div> : null}
         {deskShown && footer ? <div data-testid="home-footer" className="min-w-0">{footer}</div> : null}
+        {ready && !error ? <HomeTeacherRoomCard /> : null}
         {deskShown && supplies ? <HomeSupplyLinks /> : null}
       </div>
 

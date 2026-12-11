@@ -39,9 +39,10 @@ export function TeacherRoom({ locale, blogTitles }: { locale: string; blogTitles
   }));
   const [reporting, setReporting] = useState<RoomReportTarget | null>(null);
 
+  const from = searchParams.get('from');
   useEffect(() => {
-    trackGrowthEvent('teacher_community_viewed', { locale });
-  }, [locale]);
+    trackGrowthEvent('teacher_community_viewed', { locale, source: from === 'home' || from === 'after_game' ? from : 'direct' });
+  }, [locale, from]);
 
   const query = useCallback(
     (before?: string): FeedQuery => ({

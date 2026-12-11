@@ -120,6 +120,9 @@ export type EducationGrowthEvent =
   // comment_completed { post_id }; helpful { post_id, kind }; saved { post_id, kind }.
   | 'teacher_community_viewed'
   | 'teacher_community_saved'
+  // Ways in: entry_shown / entry_clicked { source: 'home' | 'after_game', action? }.
+  | 'teacher_community_entry_shown'
+  | 'teacher_community_entry_clicked'
   | 'teacher_community_post_completed'
   | 'teacher_community_comment_completed'
   | 'teacher_community_helpful';

@@ -28,6 +28,15 @@ const sv = {
     "writtenByTeacherNote": "En lärare delade det här i lärarrummet och erbjöd det till bloggen. Det visas som det skrevs."
   },
   "teacherRoom": {
+    "entry": {
+      "homeTitle": "Nytt: lärarrummet",
+      "homeBody": "Se vad andra lärare körde i klassrummet den här veckan, ställ en fråga eller dela en aktivitet som fungerade.",
+      "homeShare": "Dela det som fungerade",
+      "homeOpen": "Öppna rummet",
+      "dismiss": "Stäng",
+      "afterGame": "Fungerade något bra i den här rundan? Andra lärare vill gärna höra det.",
+      "afterGameCta": "Dela med lärare"
+    },
     "title": "Lärarrummet",
     "lead": "Dela det som fungerade i din klass, fråga andra lärare och dela ordlistor. Bara lärare ser det här rummet.",
     "share": "Dela en idé",
