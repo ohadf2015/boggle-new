@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { WordWheelPuzzle } from '@/utils/dailyChallenge/wordWheelGeneration';
 import type { WordCheck } from '../useWordWheelSubmit';
 import type { WordWheelEffect } from '../WordWheelEffectsCanvas';
@@ -70,4 +71,19 @@ export interface WordWheelGameProps {
    * quit-confirm dialog + navigation. Omit to hide the button.
    */
   onExit?: () => void;
+  /**
+   * Multiplayer: the room's clock in whole seconds (null while unknown). Replaces the wheel's own
+   * countdown; the round expires when it reaches 0.
+   */
+  remainingTime?: number | null;
+  /** Multiplayer: the points the server credited for an accepted word (local scoring when undefined). */
+  pointsFor?: (word: string) => number | undefined;
+  /** Words already found (uppercase), e.g. a reconnect snapshot. Read on mount only. */
+  initialWords?: string[];
+  /** Score already earned, paired with `initialWords`. Read on mount only. */
+  initialScore?: number;
+  /** Mounted inside a frame that owns the desktop rails (MP desktop shell): the wheel draws no shell of its own. */
+  embedded?: boolean;
+  /** Caller content under the HUD (MP: live room standings). */
+  liveSlot?: ReactNode;
 }

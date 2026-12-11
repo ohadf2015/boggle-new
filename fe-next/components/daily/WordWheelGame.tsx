@@ -42,8 +42,8 @@ import WordWheelFoundWords from './WordWheelFoundWords';
 import { useFirstWheelHint } from './WordWheelHintFlag';
 import WordWheelHud from './WordWheelHud';
 import WheelGameHud from './wheel/WheelGameHud';
-import WordWheelLiveRanks from './WordWheelLiveRanks';
-import { GameShell, ShellKeysCard, SHELL_MEDIA } from '@/components/game/shell';
+import WordWheelFrame from './wheel/WordWheelFrame';
+import { SHELL_MEDIA } from '@/components/game/shell';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { wheelRankLadder } from '@/lib/wordWheel/rankLadder';
 import { GameMascotReactions } from '@/components/mascot/GameMascotReactions';
@@ -63,13 +63,14 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
   hideCompetitive = false, rivals: rivalsOverride, onWordFound,
   puzzleDate, currentPlayerId = null, currentGuestFingerprint = null, onExit,
   bonuses = false, goldLetter: goldProp = null,
+  remainingTime, pointsFor, initialWords, initialScore = 0, embedded = false, liveSlot,
 }) => {
   const goldLetter = bonuses ? goldProp : null;
   const goldIndex = goldLetter ? puzzle.outerLetters.indexOf(goldLetter) : -1;
   const isGoldenWord = useWheelGoldenWord(puzzle.puzzleDate, puzzle.language, !practice);
   const { t } = useLanguage();
   const firstRoundHint = useFirstWheelHint();
-  const inShell = useMediaQuery(SHELL_MEDIA);
+  const inShell = useMediaQuery(SHELL_MEDIA) && !embedded;
   const prefersReducedMotion = useReducedMotion() ?? false;
   // Builder direction follows the wheel's letters, not the UI locale.
   const wordDir = useMemo(() => wheelWordDir(puzzle.allLetters, language as Language), [puzzle.allLetters, language]);
@@ -82,8 +83,8 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
 
   // Built word: array of { letter, wheelIndex } — wheelIndex: -1 = center
   const [builtLetters, setBuiltLetters] = useState<Array<{ letter: string; wheelIndex: number }>>([]);
-  const [wordsFound, setWordsFound] = useState<string[]>([]);
-  const [score, setScore] = useState(0);
+  const [wordsFound, setWordsFound] = useState<string[]>(() => initialWords ?? []);
+  const [score, setScore] = useState(initialScore);
   const outerLetters = puzzle.outerLetters;
   const { fx, fire: fireFx, release, hold: holdRelease, drop: dropRelease } = useWheelWordFx();
   const timers = useChannelTimers();
@@ -100,8 +101,8 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
   const mascotStage = useWheelMascotStages();
 
   const gameOverRef = useRef(false);
-  const wordsFoundRef = useRef<string[]>([]);
-  const scoreRef = useRef(0);
+  const wordsFoundRef = useRef<string[]>(wordsFound);
+  const scoreRef = useRef(initialScore);
   const gameContainerRef = useRef<HTMLDivElement>(null);
   const wheelContainerRef = useRef<HTMLDivElement>(null);
   const idleSubmitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -203,6 +204,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
   const { clock } = useWheelTimer({
     duration,
     running: !paused && !practice,
+    external: remainingTime,
     onWarning: () => { onEffect({ type: 'timeWarning' }); emitFinalSeconds(10); },
     onTick: (secondsLeft) => {
       playCountdownBeep(secondsLeft);
@@ -238,7 +240,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
     const cx = gameContainerRef.current ? gameContainerRef.current.getBoundingClientRect().width / 2 : 200;
     const step = registerCombo();
     const gold = bonuses && usesGold(word, goldLetter);
-    const points = bonuses ? wordPoints(word, { gold: goldLetter, multiplier: step.multiplier }) : scoreWord(word);
+    const points = pointsFor?.(word) ?? (bonuses ? wordPoints(word, { gold: goldLetter, multiplier: step.multiplier }) : scoreWord(word));
     acceptedLogRef.current.push({ word, multiplier: step.multiplier });
     const nextWordsFound = [...wordsFoundRef.current, word];
     wordsFoundRef.current = nextWordsFound;
@@ -282,7 +284,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
     });
 
     if (coverage !== 'none') triggerFeatBanner(coverage, word, points);
-  }, [verdicts, puzzle, bonuses, goldLetter, registerCombo, builtLettersRef, showSuccess, onEffect, playWordAcceptedSound, playLegendaryWordSound, playComboSound, playWordLengthSound, triggerFeatBanner, onWordFound, fireFx, timers]);
+  }, [verdicts, puzzle, bonuses, goldLetter, pointsFor, registerCombo, builtLettersRef, showSuccess, onEffect, playWordAcceptedSound, playLegendaryWordSound, playComboSound, playWordLengthSound, triggerFeatBanner, onWordFound, fireFx, timers]);
 
   const rejectWord = useCallback((v: WheelVerdict, clear: LetterClear, spelled: { letter: string; wheelIndex: number }[], kind: RejectKind) => {
     const cx = gameContainerRef.current ? gameContainerRef.current.getBoundingClientRect().width / 2 : 200;
@@ -384,6 +386,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
 
       <div className="w-full flex flex-col gap-3 shell:gap-4 shrink-0">
         {hud}
+        {liveSlot}
         {ladder}
         {!inShell && <div className="w-full shell:hidden">{foundWords}</div>}
       </div>
@@ -459,24 +462,9 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
 
   // One tree for every screen: on desktop the GameShell frames it with rails.
   return (
-    <GameShell
-      mode="wheel"
-      accent="lime"
-      left={inShell ? (
-        <>
-          <div className="min-h-0 flex-1 overflow-hidden rounded-neo zone-panel-pink">
-            {hideCompetitive ? (
-              <div className="p-4">
-                <WordWheelRankLadder t={t} score={score} thresholds={thresholds} rivals={rivals} variant="list" />
-              </div>
-            ) : (
-              <WordWheelLiveRanks t={t} score={score} rivals={[...rivals].reverse()} />
-            )}
-          </div>
-          <ShellKeysCard t={t} mascotStageRef={mascotStage.railRef} />
-        </>
-      ) : null}
-      right={inShell ? <div className="h-full min-h-0 overflow-hidden rounded-neo zone-panel-lime">{foundWords}</div> : null}
+    <WordWheelFrame
+      t={t} embedded={embedded} inShell={inShell} hideCompetitive={hideCompetitive} score={score}
+      thresholds={thresholds} rivals={rivals} mascotRailRef={mascotStage.railRef} foundWords={foundWords}
     >
       <div
         ref={gameContainerRef}
@@ -491,7 +479,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
         {wheelCluster}
         {!paused && inShell && <GameMascotReactions {...mascotProps} personality="full" slotClassName={WHEEL_MASCOT_SLOT} stages={mascotStage.stages} />}
       </div>
-    </GameShell>
+    </WordWheelFrame>
   );
 };
 
