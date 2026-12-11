@@ -295,13 +295,14 @@ export function QuickPlayResults({
               cheering={result.wordsFound > 0}
               confettiCount={confettiCount}
               hopping={hopping}
+              compact={showPlan}
             />
 
             <div className="relative z-10 flex flex-col items-center gap-1 text-center">
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-neo-display text-[32px] font-bold leading-tight text-neo-yellow outline-none! [text-shadow:0_3px_0_#000] lg:text-5xl"
+                className={`font-neo-display ${showPlan ? 'text-[26px]' : 'text-[32px]'} font-bold leading-tight text-neo-yellow outline-none! [text-shadow:0_3px_0_#000] lg:text-5xl`}
               >
                 {t('quickPlay.solo.roundComplete')}
               </h1>
