@@ -25,7 +25,7 @@ function SupplyTile({ card, index, language, t, motion }: { card: SupplyCard; in
         href={card.href}
         target="_blank"
         rel="sponsored noopener"
-        onClick={() => trackGrowthEvent('teacher_supply_click', { item: card.topic, locale: language })}
+        onClick={() => trackGrowthEvent('teacher_supply_click', { item: card.topic, product_id: card.productId, locale: language })}
         className={cn(
           'group relative flex h-full flex-col gap-2.5 rounded-neo-lg border-[3px] border-neo-black bg-edu-surface p-2.5 text-edu-ink',
           'transition-transform duration-[var(--duration-release)] ease-[var(--ease-release)] motion-reduce:transition-none',
@@ -33,6 +33,9 @@ function SupplyTile({ card, index, language, t, motion }: { card: SupplyCard; in
           'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan',
         )}
       >
+        {/* Counts one view of this card at Shopli, which uses it to learn which products to show. */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- 1x1 view counter */}
+        <img src={card.seen} alt="" aria-hidden="true" width={1} height={1} loading="lazy" decoding="async" className="pointer-events-none absolute size-px opacity-0" />
         <span className="flex items-center gap-3">
           <span className="relative block size-[72px] shrink-0 overflow-hidden rounded-neo border-2 border-edu-line bg-edu-surface">
             {/* eslint-disable-next-line @next/next/no-img-element -- remote CDN thumbnail, sized and lazy */}

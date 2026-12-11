@@ -10,16 +10,19 @@ vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => pro.value }));
 vi.mock('@/lib/education/motion/useEduReducedMotion', () => ({ useEduReducedMotion: () => true }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
 
-import { pickSupply, supplyRegion } from '@/lib/education/teacherSupplies';
+import { toSupplyCard, supplyRegion } from '@/lib/education/teacherSupplies';
 import { HomeSupplyLinks } from '../HomeSupplyLinks';
 
-const product = (over: Record<string, unknown>) => ({
+const slotCard = (over: Record<string, unknown>) => ({
+  topic: 'timer',
+  productId: '1005001',
   price: 4.39,
   currency: 'ILS',
   rating: 98,
-  totalOrders: 100,
+  orders: 300,
   imageUrl: 'https://ae-pic-a1.aliexpress-media.com/kf/a.png',
-  url: 'https://www.tryshopli.com/il/product/1?utm_source=shopli-agent&utm_medium=api',
+  href: 'https://www.tryshopli.com/api/slots/go?s=lexiclash_teacher&t=timer&p=1005001&r=il',
+  seen: 'https://www.tryshopli.com/api/slots/seen?s=lexiclash_teacher&t=timer&p=1005001&r=il',
   ...over,
 });
 
@@ -35,28 +38,33 @@ describe('supplyRegion', () => {
   });
 });
 
-describe('pickSupply', () => {
-  it('takes the most-ordered product rated 90+ in the region currency and retags the link', () => {
-    const card = pickSupply('timer', [
-      product({ totalOrders: 900, rating: 85 }),
-      product({ totalOrders: 800, currency: 'USD' }),
-      product({ totalOrders: 300, url: 'https://www.tryshopli.com/il/product/2?utm_source=shopli-agent&utm_medium=api' }),
-      product({ totalOrders: 200 }),
-    ], 'ILS');
-    expect(card?.orders).toBe(300);
-    expect(card?.href).toBe('https://www.tryshopli.com/il/product/2?utm_source=lexiclash&utm_medium=teacher_home&utm_campaign=supplies');
+describe('toSupplyCard', () => {
+  it('keeps a Shopli slot card rated 90+ in the region currency with its click and view counters', () => {
+    const card = toSupplyCard(slotCard({}), 'ILS');
+    expect(card).toMatchObject({ topic: 'timer', productId: '1005001', orders: 300 });
+    expect(card?.href).toBe('https://www.tryshopli.com/api/slots/go?s=lexiclash_teacher&t=timer&p=1005001&r=il');
+  });
+
+  it('drops other currencies, low ratings, unknown topics and links that are not Shopli counters', () => {
+    expect(toSupplyCard(slotCard({ currency: 'USD' }), 'ILS')).toBeNull();
+    expect(toSupplyCard(slotCard({ rating: 85 }), 'ILS')).toBeNull();
+    expect(toSupplyCard(slotCard({ topic: 'stylus' }), 'ILS')).toBeNull();
+    expect(toSupplyCard(slotCard({ href: 'https://www.tryshopli.com/il/product/1' }), 'ILS')).toBeNull();
+    expect(toSupplyCard(slotCard({ seen: 'https://evil.example/api/slots/seen' }), 'ILS')).toBeNull();
   });
 });
 
 describe('<HomeSupplyLinks>', () => {
   it('renders sponsored product cards for a free teacher', async () => {
     pro.value = { hasPro: false, known: true, loading: false };
-    const card = pickSupply('timer', [product({})], 'ILS');
+    const card = toSupplyCard(slotCard({}), 'ILS');
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ cards: [card] }) })));
     render(<HomeSupplyLinks />);
     const link = await screen.findByRole('link');
     expect(link).toHaveAttribute('rel', 'sponsored noopener');
     expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('href', card?.href);
+    expect(link.querySelector('img[width="1"]')).toHaveAttribute('src', card?.seen);
   });
 
   it('renders nothing and fetches nothing for a Teacher Pro teacher', () => {
