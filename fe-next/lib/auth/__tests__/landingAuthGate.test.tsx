@@ -118,6 +118,13 @@ describe('landingAuthGate', () => {
     await act(async () => {
       window.dispatchEvent(new Event(type));
     });
+    // The gate notifies after paint so the tap itself is not the long task.
+    // A snapshot read on this turn must not treat the fresh engagement flag as open.
+    expect(isLandingAuthGateOpen()).toBe(false);
+    expect(screen.getByTestId('gate').textContent).toBe('closed');
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
     expect(screen.getByTestId('gate').textContent).toBe('open');
     expect(sessionStorage.getItem(ENGAGED_SESSION_KEY)).toBe('1');
   });

@@ -32,7 +32,7 @@ KINDS = (
     "indexnow", "ux", "bugfix", "feature",
 )
 METRICS = (
-    "impressions", "clicks", "ctr", "position", "citations", "lcp_ms", "cls",
+    "impressions", "clicks", "ctr", "position", "citations", "lcp_ms", "inp_ms", "cls",
     "conversions", "funnel_conversion", "errors", "engagement", "frustration",
     "crawler_errors", "fake_crawler_share", "not_found",
 )

@@ -12,6 +12,7 @@ async function getHowler(): Promise<typeof import('howler')['Howler']> {
 }
 import { useMusicFocusManager } from '@/lib/audio/useMusicFocusManager';
 import { restartStalledHowl } from '@/lib/audio/howlStall';
+import { yieldToPaint } from '@/lib/perf/yieldToPaint';
 import { usePlayerStyle } from '@/contexts/PlayerStyleContext';
 import { resolveStyleTrack } from '@/lib/playerStyle/styles';
 import type { HolidayKey } from '@/lib/holidays/calendar';
@@ -324,7 +325,9 @@ export function MusicProvider({ children }: MusicProviderProps): React.ReactElem
     }).catch(() => {});
 
     audioUnlockedRef.current = true;
-    setAudioUnlocked(true);
+    // Ref is sync so play() stays inside the gesture. The React state re-renders
+    // every music consumer; that flush belonged after paint (see yieldToPaint).
+    yieldToPaint(() => setAudioUnlocked(true));
 
     if (pendingUnlockTrackRef.current) {
       const { trackKey, fadeOutMs, fadeInMs } = pendingUnlockTrackRef.current;
@@ -499,7 +502,7 @@ export function MusicProvider({ children }: MusicProviderProps): React.ReactElem
       logger.log('[Music] First user interaction detected, unlocking audio...');
 
       audioUnlockedRef.current = true;
-      setAudioUnlocked(true);
+      yieldToPaint(() => setAudioUnlocked(true));
 
       // iOS: start the pending track SYNCHRONOUSLY inside the gesture handler —
       // html5 audio won't autoplay once we leave the user-activation window, and

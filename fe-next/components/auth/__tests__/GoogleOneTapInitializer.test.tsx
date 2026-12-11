@@ -103,12 +103,16 @@ describe('GoogleOneTapInitializer', () => {
     expect(screen.queryByTestId('gsi-script')).not.toBeNull();
   });
 
-  it('does not load GSI on the PSI landing until pointerdown', () => {
+  it('does not load GSI on the PSI landing until pointerdown', async () => {
     mockPathname.mockReturnValue('/en');
     render(<GoogleOneTapInitializer />);
     expect(screen.queryByTestId('gsi-script')).toBeNull();
     act(() => {
       window.dispatchEvent(new Event('pointerdown'));
+    });
+    expect(screen.queryByTestId('gsi-script')).toBeNull();
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
     expect(screen.getByTestId('gsi-script').getAttribute('data-src')).toContain(
       'https://accounts.google.com/gsi/client',

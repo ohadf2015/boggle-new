@@ -75,6 +75,10 @@ describe('SignupPromptHost', () => {
     await act(async () => {
       window.dispatchEvent(new Event('pointerdown'));
     });
+    expect(modalMounts.count).toBe(0);
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
     expect(modalMounts.count).toBeGreaterThan(0);
   });
 
