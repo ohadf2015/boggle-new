@@ -18,6 +18,8 @@ interface CodeEntryProps {
   /** A join is in flight: boxes lock; when it ends while still mounted, it failed. */
   busy?: boolean;
   className?: string;
+  /** Opened on request ("Have a code?"): the first box takes focus so typing starts at once. */
+  autoFocus?: boolean;
 }
 
 /**
@@ -27,7 +29,7 @@ interface CodeEntryProps {
  * join fails (busy ends and we are still on the entry), the boxes shake, keep the
  * typed code and focus the last box.
  */
-export function CodeEntry({ onSubmit, busy = false, className }: CodeEntryProps) {
+export function CodeEntry({ onSubmit, busy = false, className, autoFocus = false }: CodeEntryProps) {
   const { t } = useLanguage();
   const sfx = useEntrySfx();
   const [chars, setChars] = useState<string[]>(EMPTY);
@@ -63,6 +65,12 @@ export function CodeEntry({ onSubmit, busy = false, className }: CodeEntryProps)
     if (window.matchMedia?.('(pointer: coarse)').matches) return;
     refs.current[CODE_LENGTH - 1]?.focus();
   }, [shake]);
+
+  useEffect(() => {
+    if (autoFocus) refs.current[0]?.focus();
+    // Mount only: a re-render must never pull focus back to the first box.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const focus = (i: number) => refs.current[Math.max(0, Math.min(CODE_LENGTH - 1, i))]?.focus();
 
@@ -161,7 +169,7 @@ export function CodeEntry({ onSubmit, busy = false, className }: CodeEntryProps)
           />
         ))}
       </div>
-      {/* Phones have QUICK START right under the list, so the hint is read out
+      {/* Phones have PLAY NOW right above, so the hint is read out
           (aria-describedby) but not drawn: the row stays one label + six boxes. */}
       <p id={hintId} className="sr-only lg:not-sr-only lg:mt-2 lg:block text-xs tv:text-base font-bold text-neo-white/70">
         {t('mpUi.entry.codeHint')}

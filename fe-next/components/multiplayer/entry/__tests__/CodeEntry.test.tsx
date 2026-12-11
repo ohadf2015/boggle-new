@@ -145,4 +145,14 @@ describe('CodeEntry', () => {
     expect(boxes()).not.toContain(document.activeElement);
     matchMedia.mockRestore();
   });
+
+  it('autoFocus: opened from "Have a code?", the first box takes focus so the player can type at once', () => {
+    render(<CodeEntry onSubmit={vi.fn()} autoFocus />);
+    expect(document.activeElement).toBe(boxes()[0]);
+  });
+
+  it('without autoFocus it never grabs focus on mount', () => {
+    render(<CodeEntry onSubmit={vi.fn()} />);
+    expect(boxes()).not.toContain(document.activeElement);
+  });
 });

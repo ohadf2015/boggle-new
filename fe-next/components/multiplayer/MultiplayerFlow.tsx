@@ -5,7 +5,6 @@ import RoomListView from './RoomListView';
 import JoinRoomModal from './entry/JoinSheet';
 import CreateRoomModal from './entry/CreateSheet';
 import CgLobbyHero from './CgLobbyHero';
-import ArenaCTAStrip from './ArenaCTAStrip';
 import type { Language, ActiveRoom, RoomVisibility } from '@/shared/types/game';
 import { getStoredUsername } from '@/utils/profileStorage';
 import ClassroomJoinNamePrompt from './ClassroomJoinNamePrompt';
@@ -100,9 +99,10 @@ export interface MultiplayerFlowProps {
 const TEST_ID = 'mp-entry';
 
 /**
- * MultiplayerFlow — the MP entry (DESIGN §b.1/§b.2): ONE no-scroll MpScreen with
- * the header slot, the arenas body (identity, join by code, open arenas) and a
- * QUICK START footer; create / join are MpSheets over it.
+ * MultiplayerFlow — the MP entry: ONE MpScreen with the header slot and the
+ * entry body (redesign 2026-12: a live hero with PLAY NOW and PLAY WITH
+ * FRIENDS, quiet code / create links, then the open games); create / join are
+ * MpSheets over it. No footer bar: the two choices are the hero.
  *
  * State and join actions live in `useMultiplayerFlowState`; which view shows
  * comes from the pure `resolveEntryView` (classroom name prompt → classroom
@@ -208,7 +208,8 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
         });
       }}
       disabled={rankedAction === 'locked' || s.matchmaking.status !== 'idle'}
-      className="w-full rounded-neo border-3 border-neo-black bg-neo-pink px-4 py-2 font-neo-display font-bold uppercase tracking-tight text-neo-black shadow-hard-sm active:translate-y-0.5 active:shadow-hard-pressed disabled:opacity-50"
+      // Secondary to the two big choices: an outline, never a second solid slab.
+      className="w-full min-h-11 tv:min-h-16 rounded-neo border-2 border-neo-pink bg-transparent px-4 py-2 font-neo-display text-sm tv:text-xl font-bold uppercase tracking-tight text-neo-pink transition-transform duration-100 hover:bg-neo-pink/10 active:translate-y-0.5 disabled:opacity-50 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-lime"
     >
       {rankedAction === 'locked'
         ? t('matchmaking.rankedLocked', { n: gamesUntilRanked })
@@ -224,8 +225,8 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
         testId={TEST_ID}
         header={header}
         backdrop={<AmbientBackdrop theme="multiplayer" />}
-        // The arenas body scrolls inside its region on short phones rather than
-        // clipping behind the QUICK START footer; the page itself never scrolls.
+        // The entry body scrolls inside its region (the open games sit below the
+        // hero on phones); the page itself never scrolls.
         bodyScroll={heroOwnsScreen ? 'none' : 'inner'}
         body={
           heroOwnsScreen ? (
@@ -245,7 +246,9 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
               onRoomClick={s.handleRoomClick}
               onCreateRoom={s.openCreate}
               onQuickPlay={s.handleQuickPlay}
-              isQuickPlayLoading={!!s.joiningRoomCode || isJoining || s.isQuickPlayPending}
+              isQuickPlayLoading={!s.isFriendsPending && (!!s.joiningRoomCode || isJoining || s.isQuickPlayPending)}
+              onPlayWithFriends={s.handlePlayWithFriends}
+              isFriendsLoading={s.isFriendsPending}
               joiningRoomCode={s.joiningRoomCode}
               onJoinCode={s.handleCodeJoin}
               isJoining={isJoining || s.isQuickPlayPending}
@@ -256,15 +259,6 @@ const MultiplayerFlow: React.FC<MultiplayerFlowProps> = (props) => {
               rankedSlot={rankedSlot}
               roomLanguage={roomLanguage}
               onRoomLanguageChange={setRoomLanguage}
-            />
-          )
-        }
-        footer={
-          heroOwnsScreen ? undefined : (
-            <ArenaCTAStrip
-              onQuickPlay={s.handleQuickPlay}
-              onCreateRoom={s.openCreate}
-              isQuickPlayLoading={!!s.joiningRoomCode || isJoining || s.isQuickPlayPending}
             />
           )
         }

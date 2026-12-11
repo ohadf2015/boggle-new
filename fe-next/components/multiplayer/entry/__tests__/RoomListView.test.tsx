@@ -1,11 +1,10 @@
 /**
- * The entry body (DESIGN §b.1) composes identity, JOIN BY CODE and OPEN ARENAS
- * on one screen. Replaces the RoomListView.* suites of the old scrolling lobby:
- * list a11y / keyboard / one-join-at-a-time moved with the rows to
- * ArenaList.test, How-to-play moved to the header (EntryHeader.test). The hero
- * art banner, the single max-w-2xl column and the in-list CrazyGames back link
- * are removed by DESIGN §b.1 ("Removed: the hero art banner … the CG back link";
- * "Desktop and TV: two columns").
+ * The entry body (redesign 2026-12): ONE hierarchy. A live hero (identity,
+ * who is playing right now) with TWO big choices — PLAY NOW and PLAY WITH
+ * FRIENDS — then quiet links: "Have a code?" (expands the code boxes in place),
+ * "Create room" (the full create sheet) and, on phones, "Browse open games",
+ * which scrolls to the open-games list below the hero. Desktop/TV keep two
+ * columns: the hero left, the open games right. No hero art, no links out.
  */
 import React from 'react';
 import { render, screen, fireEvent, within } from '@testing-library/react';
@@ -23,6 +22,8 @@ vi.mock('../EntryIdentity', () => ({ EntryIdentity: () => <div data-testid="entr
 const net = { online: true, rttMs: 20 };
 vi.mock('@/hooks/useNetworkState', () => ({ useNetworkState: () => net }));
 vi.mock('@/utils/posthogEngagement', () => ({ trackMpRoomJoinClicked: vi.fn(), trackMpRoomJoinBlocked: vi.fn() }));
+const track = vi.fn();
+vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: (...a: unknown[]) => track(...a) }));
 
 import RoomListView from '../../RoomListView';
 
@@ -32,6 +33,7 @@ const rooms: ActiveRoom[] = [
 ];
 const props = {
   activeRooms: rooms, roomsLoading: false, onRefreshRooms: vi.fn(), onRoomClick: vi.fn(), onCreateRoom: vi.fn(),
+  onQuickPlay: vi.fn(), onPlayWithFriends: vi.fn(),
   onJoinCode: vi.fn(), roomLanguage: 'en' as const, onRoomLanguageChange: vi.fn(),
 };
 
@@ -41,26 +43,74 @@ describe('RoomListView (entry body)', () => {
     net.online = true;
   });
 
-  it('puts identity, join-by-code and the arenas in the chosen language on one screen', () => {
+  it('leads with identity, the live pulse and the two big choices, then the open games', () => {
     render(<RoomListView {...props} />);
-    expect(screen.getByTestId('entry-identity')).toBeInTheDocument();
-    expect(screen.getAllByRole('textbox')).toHaveLength(6);
+    const hero = screen.getByTestId('entry-hero');
+    expect(hero).toContainElement(screen.getByTestId('entry-identity'));
+    expect(hero).toContainElement(screen.getByTestId('entry-live-pulse'));
+    expect(hero).toContainElement(screen.getByTestId('arena-quick-start'));
+    expect(hero).toContainElement(screen.getByTestId('entry-play-friends'));
     expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(1);
+    // The open games come after the hero in reading order.
+    expect(hero.compareDocumentPosition(screen.getByTestId('entry-open-games')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('PLAY NOW fires quick play; PLAY WITH FRIENDS fires the one-tap private room', () => {
+    render(<RoomListView {...props} />);
+    fireEvent.click(screen.getByTestId('arena-quick-start'));
+    fireEvent.click(screen.getByTestId('entry-play-friends'));
+    expect(props.onQuickPlay).toHaveBeenCalledTimes(1);
+    expect(props.onPlayWithFriends).toHaveBeenCalledTimes(1);
+  });
+
+  it('"Have a code?" keeps the code boxes folded until asked, then opens them in place', () => {
+    render(<RoomListView {...props} />);
+    expect(screen.queryAllByRole('textbox')).toHaveLength(0);
+    const toggle = screen.getByTestId('entry-code-toggle');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getAllByRole('textbox')).toHaveLength(6);
+    expect(track).toHaveBeenCalledWith('mp_entry_choice', { choice: 'code' });
   });
 
   it('a complete code joins through onJoinCode', () => {
     render(<RoomListView {...props} />);
+    fireEvent.click(screen.getByTestId('entry-code-toggle'));
     fireEvent.paste(screen.getAllByRole('textbox')[0], { clipboardData: { getData: () => 'xwuct4' } });
     expect(props.onJoinCode).toHaveBeenCalledWith('XWUCT4');
   });
 
-  it('desktop: two columns, CREATE in the left column', () => {
+  it('one quiet CREATE ROOM link (the full sheet) — no create button twice', () => {
     render(<RoomListView {...props} />);
-    expect(screen.getByTestId('entry-body').className).toMatch(/lg:grid-cols-/);
-    const create = screen.getByTestId('entry-create-side');
-    expect(create.className).toMatch(/hidden lg:flex/);
+    expect(screen.getAllByRole('button', { name: /mpUi\.entry\.create\b/ })).toHaveLength(1);
+    const create = screen.getByTestId('entry-create-link');
+    expect(create.className).not.toMatch(/\bbg-neo-(?!navy\b)[a-z-]+(?![/\w])/);
     fireEvent.click(create);
     expect(props.onCreateRoom).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledWith('mp_entry_choice', { choice: 'create' });
+  });
+
+  it('phones: "Browse open games" names how many and scrolls to the list', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    render(<RoomListView {...props} />);
+    const browse = screen.getByTestId('entry-browse-link');
+    expect(browse.className).toMatch(/lg:hidden/);
+    expect(browse.textContent).toContain('2');
+    fireEvent.click(browse);
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledWith('mp_entry_choice', { choice: 'browse' });
+  });
+
+  it('no open games: no browse link to an empty list', () => {
+    render(<RoomListView {...props} activeRooms={[]} />);
+    expect(screen.queryByTestId('entry-browse-link')).toBeNull();
+  });
+
+  it('desktop: two columns, the hero left and the open games right', () => {
+    render(<RoomListView {...props} />);
+    expect(screen.getByTestId('entry-body').className).toMatch(/lg:grid-cols-/);
   });
 
   it('no hero art, no links out of multiplayer (not even on CrazyGames)', () => {
@@ -75,10 +125,10 @@ describe('RoomListView (entry body)', () => {
     expect(markGuidanceShown).not.toHaveBeenCalled();
   });
 
-  it('offline: the desktop CREATE goes inert like the footer CTAs', () => {
+  it('offline: CREATE ROOM goes inert like the two choices', () => {
     net.online = false;
     render(<RoomListView {...props} />);
-    const create = screen.getByTestId('entry-create-side');
+    const create = screen.getByTestId('entry-create-link');
     expect(create).toBeDisabled();
     fireEvent.click(create);
     expect(props.onCreateRoom).not.toHaveBeenCalled();

@@ -1,7 +1,8 @@
 /**
- * The redesigned entry frame (DESIGN §b.1): MultiplayerFlow renders the ONE
- * MpScreen — header slot, the arenas body, and a footer holding QUICK START —
- * and wires JOIN BY CODE into the same join path an invite link takes.
+ * The entry frame (redesign 2026-12): MultiplayerFlow renders the ONE MpScreen
+ * — header slot and the entry body, whose hero holds the two big choices (no
+ * footer bar any more) — and wires PLAY NOW, PLAY WITH FRIENDS (one tap to a
+ * private room) and JOIN BY CODE into the same join paths as before.
  * (The MultiplayerFlow.* guard tests keep the create/join/quick-play contract.)
  */
 import React from 'react';
@@ -24,13 +25,18 @@ vi.mock('@/hooks/useMatchmaking', () => ({
   useMatchmaking: () => ({ status: 'idle', roomId: null, eloRange: 0, queueSize: 0, waitTime: 0, opponent: null, joinQueue: vi.fn(), leaveQueue: vi.fn() }),
 }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ isAdmin: false, profile: null }) }));
-vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k }) }));
+vi.mock('@/contexts/LanguageContext', () => ({
+  useLanguage: () => ({ t: (k: string, p?: Record<string, string>) => (p?.name ? `${p.name} Room` : k) }),
+}));
 vi.mock('@/hooks/useNetworkState', () => ({ useNetworkState: () => ({ online: true, rttMs: 20 }) }));
 vi.mock('../../RoomListView', () => ({
   __esModule: true,
-  default: ({ onJoinCode }: { onJoinCode?: (code: string) => void }) => (
-    <div data-testid="room-list-view">
-      <button type="button" onClick={() => onJoinCode?.('ABC123')}>code</button>
+  default: (p: { onJoinCode?: (code: string) => void; onQuickPlay?: () => void; onPlayWithFriends?: () => void; onCreateRoom: () => void; isFriendsLoading?: boolean }) => (
+    <div data-testid="room-list-view" data-friends-loading={p.isFriendsLoading ? 'true' : 'false'}>
+      <button type="button" onClick={() => p.onJoinCode?.('ABC123')}>code</button>
+      <button type="button" onClick={p.onQuickPlay}>play-now</button>
+      <button type="button" onClick={p.onPlayWithFriends}>play-friends</button>
+      <button type="button" onClick={p.onCreateRoom}>create-link</button>
     </div>
   ),
 }));
@@ -61,12 +67,13 @@ describe('MultiplayerFlow entry frame', () => {
     completeProfile = true;
   });
 
-  it('renders one MpScreen with the header slot, the arenas body and the QUICK START footer', () => {
+  it('renders one MpScreen with the header slot and the entry body — the choices live in the body, no footer bar', () => {
     render(<MultiplayerFlow {...props} header={<div data-testid="slot-header" />} />);
     expect(screen.getByTestId('mp-entry')).toBeInTheDocument();
     expect(screen.getByTestId('mp-entry-header')).toContainElement(screen.getByTestId('slot-header'));
     expect(screen.getByTestId('mp-entry-body')).toContainElement(screen.getByTestId('room-list-view'));
-    expect(screen.getByTestId('mp-entry-footer')).toContainElement(screen.getByTestId('arena-quick-start'));
+    expect(screen.queryByTestId('mp-entry-footer')).toBeNull();
+    expect(screen.queryByTestId('arena-cta-strip')).toBeNull();
   });
 
   it('sits on the multiplayer ambient backdrop', () => {
@@ -84,18 +91,29 @@ describe('MultiplayerFlow entry frame', () => {
     expect(body.className).not.toMatch(/\boverflow-hidden\b/);
   });
 
-  it('QUICK START in the footer fires quick play', () => {
+  it('PLAY NOW fires quick play', () => {
     render(<MultiplayerFlow {...props} />);
-    fireEvent.click(screen.getByTestId('arena-quick-start'));
+    fireEvent.click(screen.getByText('play-now'));
     expect(props.handleJoin).toHaveBeenCalledWith(
       expect.any(Boolean), expect.anything(), expect.any(String), expect.anything(), expect.any(String),
       expect.objectContaining({ quickPlay: true }),
     );
   });
 
-  it('CREATE hands the picked visibility to the room create', () => {
+  it('PLAY WITH FRIENDS creates a private room in the player\'s language in ONE tap — no sheet', () => {
+    render(<MultiplayerFlow {...props} defaultLanguage="he" />);
+    fireEvent.click(screen.getByText('play-friends'));
+    expect(screen.queryByTestId('create-start-battle')).toBeNull();
+    expect(props.handleJoin).toHaveBeenCalledTimes(1);
+    expect(props.handleJoin).toHaveBeenCalledWith(
+      true, 'he', expect.stringMatching(/^[A-Z2-9]{6}$/), 'StoredPlayer Room', 'StoredPlayer', { visibility: 'private' },
+    );
+    expect(screen.getByTestId('room-list-view').getAttribute('data-friends-loading')).toBe('true');
+  });
+
+  it('CREATE ROOM (the quiet link) still opens the full sheet and hands the picked visibility on', () => {
     render(<MultiplayerFlow {...props} />);
-    fireEvent.click(screen.getByTestId('arena-create-room'));
+    fireEvent.click(screen.getByText('create-link'));
     fireEvent.click(screen.getByTestId('create-start-battle'));
     expect(props.handleJoin).toHaveBeenCalledWith(
       true, expect.anything(), expect.any(String), expect.any(String), expect.any(String),
