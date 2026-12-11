@@ -16,6 +16,7 @@ import { withBlastCredit, type BlastCredit } from './utils/withBlastCredit';
 import { useSpamDetection } from '@/components/singleplayer/game/hooks/useSpamDetection';
 import { useBlastEngine } from './hooks/useBlastEngine';
 import { useBlastServerSync } from './hooks/useBlastServerSync';
+import { useServerBoardFeed } from './hooks/useServerBoardFeed';
 import { pickQueuedBoard } from '@/shared/utils/blastServerSync';
 import { useBlastObjectives } from './hooks/useBlastObjectives';
 import { useBlastHint } from './hooks/useBlastHint';
@@ -51,7 +52,6 @@ import { useBlastBuffEffects } from './hooks/useBlastBuffEffects';
 import { useBlastObjectiveEffects } from './hooks/useBlastObjectiveEffects';
 import type { ScoreFlyEvent } from './BlastScoreFly';
 import type { ClearedTileEvent } from './BlastEffectsCanvas';
-import { useGameStore } from '@/hooks/gameState';
 import { useStuckCoach } from '@/hooks/useStuckCoach';
 import { StuckCoachOverlay } from '@/components/game/ftue/StuckCoachOverlay';
 import { trackDeadTime } from '@/utils/growthTracking';
@@ -120,6 +120,8 @@ interface BlastGameProps {
   onRequestShuffle?: () => void;
   /** The round is paused, so a dead board does not shuffle on its own. */
   paused?: boolean;
+  /** MP: bumps each time the server turns down one of this player's words. */
+  serverRejections?: number;
   /** True when rendered as the center slot of the MP desktop shell. Collapses
    *  BlastStage's own desktop side-rails (rivals/word-area) so the board fills
    *  the slot and stops duplicating the shell's rails. */
@@ -159,6 +161,7 @@ export function BlastGame({
   onRequestBoard,
   onRequestShuffle,
   paused,
+  serverRejections = 0,
   remainingTime: _remainingTime,
   totalTime: _totalTime,
   leaderboard,
@@ -235,8 +238,7 @@ export function BlastGame({
   // MP board sync: apply server-authoritative board state when blastBoardUpdate arrives
   // Queue updates during cascade to prevent ref corruption mid-animation
   const pendingBoardUpdatesRef = useRef<Array<{ grid: LetterGrid; tileStates: BlastTileState[][]; clearedBy: string }>>([]);
-  const blastBoardUpdate = useGameStore((s) => s.blastBoardUpdate);
-  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled, requestShuffle } = useBlastServerSync({
+  const { noteSubmit: noteServerSubmit, receive: receiveServerBoard, isSettled: serverSettled, requestShuffle, requestBoardNow } = useBlastServerSync({
     enabled: isMultiplayer && !!onRequestBoard,
     username,
     onRequestBoard,
@@ -244,20 +246,25 @@ export function BlastGame({
     shuffleWanted: engine.noWordsRemaining && !paused && !engine.gameState.isComplete && !engine.gameState.isDeadEnd,
   });
   useEffect(() => { requestShuffleRef.current = requestShuffle; }, [requestShuffle]);
+  // The server turned a word down: heal the optimistic pop now, not after the resync timer.
   useEffect(() => {
-    if (!isMultiplayer || !blastBoardUpdate) return;
-    const boardData = { grid: blastBoardUpdate.grid, tileStates: blastBoardUpdate.tileStates, clearedBy: blastBoardUpdate.clearedBy };
-    useGameStore.getState().setBlastBoardUpdate(null);
-    if (!receiveServerBoard(blastBoardUpdate.clearedBy)) return;
+    if (serverRejections) requestBoardNow();
+  }, [serverRejections, requestBoardNow]);
+  const cascadeRef = useRef({ isCascading: engine.isCascading, applyServerBoard: engine.applyServerBoard });
+  useEffect(() => {
+    cascadeRef.current = { isCascading: engine.isCascading, applyServerBoard: engine.applyServerBoard };
+  }, [engine.isCascading, engine.applyServerBoard]);
+  useServerBoardFeed(isMultiplayer, (update) => {
+    if (!receiveServerBoard(update.clearedBy)) return;
+    const boardData = { grid: update.grid, tileStates: update.tileStates, clearedBy: update.clearedBy };
     // If mid-cascade, queue — apply after cascade completes
-    if (engine.isCascading) {
+    if (cascadeRef.current.isCascading) {
       pendingBoardUpdatesRef.current.push(boardData);
       return;
     }
     // Not cascading: apply immediately to correct any drift
-    engine.applyServerBoard(boardData.grid, boardData.tileStates);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentionally using engine.* properties, not full engine object
-  }, [blastBoardUpdate, isMultiplayer, username, engine.isCascading, engine.applyServerBoard, receiveServerBoard]);
+    cascadeRef.current.applyServerBoard(boardData.grid, boardData.tileStates);
+  });
 
   // Flush queued board updates after cascade completes. Each is a full snapshot, so one
   // wins; a word sent during the cascade makes plain acks stale (pickQueuedBoard).

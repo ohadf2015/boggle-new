@@ -13,6 +13,8 @@ export const BLAST_RESYNC_REQUEST = 'blastRequestBoard';
 export const BLAST_REGEN_CLEARED_BY = '__board_regenerated__';
 /** The server did not deal a board for a Shuffle (board not stuck, too soon, capped): the current board, applied like any snapshot only once nothing is pending. */
 export const BLAST_SHUFFLE_WAIT_CLEARED_BY = '__shuffle_wait__';
+/** An unrequested copy of the current board (e.g. a dead-end report about a board already replaced): applied only once nothing is pending, and it never settles a word. */
+export const BLAST_SNAPSHOT_CLEARED_BY = '__board_snapshot__';
 /** GridPositionSchema's bound on submitWord.path cells. */
 const SUBMIT_PATH_MAX_INDEX = 10;
 

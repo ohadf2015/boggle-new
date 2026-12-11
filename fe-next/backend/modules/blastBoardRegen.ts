@@ -32,7 +32,7 @@ import { generateRichBoard } from '../utils/boardSelection.js';
 import logger from '../utils/logger.js';
 import { hasValidWords } from '@/components/blast/legacy/utils/blastDeadEndDetector';
 import { isValidWord } from '../dictionary.js';
-import { BLAST_RESYNC_CLEARED_BY, BLAST_SHUFFLE_WAIT_CLEARED_BY } from '@/shared/utils/blastServerSync';
+import { BLAST_SNAPSHOT_CLEARED_BY, BLAST_SHUFFLE_WAIT_CLEARED_BY } from '@/shared/utils/blastServerSync';
 
 /** Word search on a shrunken board only: few tiles keep it to a few thousand checks. */
 const SPARSE_BOARD_TILES = 12;
@@ -182,7 +182,8 @@ export function refreshBlastBoardOnDeadEnd(params: {
       safeEmit(socket, 'blastBoardUpdate', {
         grid: board.grid,
         tileStates: board.tileStates,
-        clearedBy: shuffle ? BLAST_SHUFFLE_WAIT_CLEARED_BY : BLAST_RESYNC_CLEARED_BY,
+        // Never the resync id: the client did not ask, and a resync would settle its in-flight words.
+        clearedBy: shuffle ? BLAST_SHUFFLE_WAIT_CLEARED_BY : BLAST_SNAPSHOT_CLEARED_BY,
         word: '',
         clearedCount: 0,
         totalMoves: board.totalMoves ?? 0,

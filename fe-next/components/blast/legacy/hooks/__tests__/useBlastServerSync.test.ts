@@ -29,6 +29,19 @@ describe('useBlastServerSync', () => {
     expect(onRequestBoard).toHaveBeenCalledTimes(2);
   });
 
+  it('asks at once when the server turns a word down, and only while a word is unacked', () => {
+    const onRequestBoard = vi.fn();
+    const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard }));
+
+    act(() => result.current.requestBoardNow());
+    expect(onRequestBoard).not.toHaveBeenCalled();
+
+    act(() => result.current.noteSubmit());
+    act(() => result.current.requestBoardNow());
+    expect(onRequestBoard).toHaveBeenCalledTimes(1);
+    expect(result.current.receive(BLAST_RESYNC_CLEARED_BY)).toBe(true);
+  });
+
   it('reports settled only once every sent word is acked', () => {
     const { result } = renderHook(() => useBlastServerSync({ enabled: true, username: 'ana', onRequestBoard: vi.fn() }));
     act(() => result.current.noteSubmit());

@@ -61,6 +61,14 @@ describe('refreshBlastBoardOnDeadEnd', () => {
     expect(getOrInitPlayerBoard(game.blastModeState!, 'Ada').refillCount).toBe(1);
   });
 
+  it('Given a stale dead-end report, When the server answers with the current board, Then it is a plain snapshot, not a resync that would settle words in flight', () => {
+    const game = makeGame(['Ada', 'Bo']);
+    refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', now: 10_000 });
+    const socket = { emit: vi.fn(), connected: true };
+    refreshBlastBoardOnDeadEnd({ io, gameCode: 'R1', game, username: 'Ada', socket: socket as never, now: 11_000 });
+    expect(socket.emit).toHaveBeenCalledWith('blastBoardUpdate', expect.objectContaining({ clearedBy: '__board_snapshot__' }));
+  });
+
   function strandLoneTile(game: GameState, user: string) {
     const board = getOrInitPlayerBoard(game.blastModeState!, user);
     board.tileStates = board.tileStates.map((row, r) => row.map((t, c) => ({ ...t, isCleared: !(r === 0 && c === 0) })));

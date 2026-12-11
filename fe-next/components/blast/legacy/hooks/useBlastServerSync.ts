@@ -104,5 +104,13 @@ export function useBlastServerSync({
 
   const isSettled = useCallback(() => !enabled || stateRef.current.pending === 0, [enabled]);
 
-  return { noteSubmit, receive, isSettled, requestShuffle };
+  /** A word was turned down: ask for the board now instead of waiting out the timer. */
+  const requestBoardNow = useCallback(() => {
+    if (!enabled || stateRef.current.pending === 0 || !requestRef.current) return;
+    stateRef.current = noteBlastResyncRequested(stateRef.current);
+    requestRef.current();
+    arm();
+  }, [enabled, arm]);
+
+  return { noteSubmit, receive, isSettled, requestShuffle, requestBoardNow };
 }
