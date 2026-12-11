@@ -83,6 +83,10 @@ export type PlayGrowthEvent =
   //   mp_quickplay_joined — lobby join confirmed (onJoined callback fired).
   //     Props: { asHost: boolean, language: string }.
   | 'mp_quickplay_initiated'
+  // MP entry (redesign 2026-12): which door a player takes from /multiplayer.
+  //   Props: { choice: 'play_now' | 'friends' | 'code' | 'create' | 'browse' }.
+  //   play_now precedes mp_quickplay_initiated; friends is the one-tap private room.
+  | 'mp_entry_choice'
   | 'mp_quickplay_eager_shown'
   | 'mp_quickplay_socket_wait'
   | 'mp_quickplay_seeking'

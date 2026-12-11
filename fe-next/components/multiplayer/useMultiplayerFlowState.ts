@@ -24,6 +24,7 @@ import { entryFlowReducer, INITIAL_ENTRY_FLOW, resolveEntryView } from '@/lib/mu
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import { useQuickPlay, generateGameCode } from './useQuickPlay';
 import { codeTicket, resolveJoinTarget } from './entry/joinTarget';
+import { useFriendsRoom } from './entry/useFriendsRoom';
 import type { MultiplayerFlowProps } from './MultiplayerFlow';
 
 export function useMultiplayerFlowState({
@@ -292,6 +293,12 @@ export function useMultiplayerFlowState({
   const handleCreateClick = useCallback(() => dispatchFlow({ type: 'OPEN_CREATE' }), []);
   const handleModalClose = useCallback(() => dispatchFlow({ type: 'CLOSE' }), []);
 
+  // PLAY WITH FRIENDS: a private room in one tap (the sheet only when a signed-in player has no name yet).
+  const { handlePlayWithFriends, isFriendsPending } = useFriendsRoom({
+    handleJoin, isJoining, isAuthenticated, displayName, defaultLanguage,
+    setGameCode, setUsername, setRoomName, setHostUsername, cgShowInvite, openCreate: handleCreateClick,
+  });
+
   // Join from the join sheet (custom avatar is already stored by JoinRoomModal)
   const handleJoinFromModal = useCallback(
     (username: string) => {
@@ -377,9 +384,9 @@ export function useMultiplayerFlowState({
 
   return {
     entryView, flowView: flow.view, selectedRoom, joinTarget, matchmaking, joiningRoomCode, roomFetchTimedOut,
-    isQuickPlayPending, showCgHero, heroExpanded, heroVariant,
+    isQuickPlayPending, isFriendsPending, showCgHero, heroExpanded, heroVariant,
     openCreate: handleCreateClick, handleModalClose, handleRoomClick, handleJoinFromModal, handleCreateFromModal,
-    handleQuickPlay, handleClassroomNameSubmit, dismissSeeking, handleCodeJoin, typedCodeRef,
+    handleQuickPlay, handlePlayWithFriends, handleClassroomNameSubmit, dismissSeeking, handleCodeJoin, typedCodeRef,
     onHeroPlay: () => { heroVariant.markSeen(); handleQuickPlay(); },
     onHeroBrowse: () => { heroVariant.markSeen(); setHeroExpanded(true); setHeroDismissed(true); },
   };
