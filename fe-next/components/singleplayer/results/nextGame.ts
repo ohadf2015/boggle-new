@@ -89,7 +89,8 @@ function applyNewPlayerRotation(
  * copy. Only modes the landing hub shows EVERY player — admin/beta previews
  * (quickPlay, crossword…) stay out.
  */
-export const DISCOVERY_MODES = ['wordTowerV2', 'connections', 'blast', 'wordCraft'] as const;
+// Word Tower last: kept, but no longer featured (2026-12).
+export const DISCOVERY_MODES = ['connections', 'blast', 'wordCraft', 'wordTowerV2'] as const;
 
 const VARIANT_ACCENT: Partial<Record<ModeCubeVariant, NextGameAccent>> = {
   lime: 'lime', cyan: 'cyan', blue: 'cyan', orange: 'amber', pink: 'pink', purple: 'pink',

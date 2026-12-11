@@ -144,10 +144,9 @@ describe('WordWheelResults — Connections daily follow-up CTA', () => {
     /*
      * ORIGINALLY: asserted the hand-rolled Connections CTA pointed at
      * /connections/daily whenever the hasPlayedConnections PROP was false.
-     * NOW: Connections is last in NextQuestCta's priority order
-     * (word-hunt -> word-wheel -> word-tower -> connections), so it is only
-     * offered once the other three modes are already played — drive the
-     * mocked hook into exactly that state instead of a prop.
+     * NOW: Connections is last in NextQuestCta's priority order (Word Tower
+     * left the daily challenge in 2026-12), so it is offered once the other
+     * modes are played — drive the mocked hook into that state instead of a prop.
      */
     it('points the primary follow-up CTA at /connections/daily when Connections is the only mode left', () => {
       playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: false };
@@ -219,8 +218,8 @@ describe('WordWheelResults — Connections daily follow-up CTA', () => {
     /*
      * ORIGINALLY: "does NOT show Back to Daily Hub when only Word Hunt is done
      * (Connections still open)" — guarded against a premature hub link.
-     * NOW: with Word Tower also unplayed, the offered mode is word-tower (it
-     * outranks connections), and the hub link must stay absent.
+     * NOW: Connections is still open (Word Tower is no longer a daily mode,
+     * so it is never offered), and the hub link must stay absent.
      */
     it('does NOT show Back to Daily Hub while any mode is still open', () => {
       playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: false, connections: false };

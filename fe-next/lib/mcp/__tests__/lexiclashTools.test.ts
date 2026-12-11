@@ -38,6 +38,12 @@ describe('dailyChallengeInfo', () => {
     expect(JSON.stringify(info)).not.toMatch(/targetWord/);
   });
 
+  it('does not list Word Tower among the daily modes', () => {
+    const info = dailyChallengeInfo('en', NOON);
+    expect(info.modes.map((m) => m.id)).toEqual(['word-wheel', 'word-hunt', 'connections']);
+    expect(JSON.stringify(info.modes)).not.toMatch(/tower/i);
+  });
+
   it('carries the word of the day for the locale', () => {
     const info = dailyChallengeInfo('en', NOON);
     expect(info.wordOfTheDay.word.length).toBeGreaterThan(0);

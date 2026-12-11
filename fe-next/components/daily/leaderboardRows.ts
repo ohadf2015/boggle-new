@@ -17,7 +17,6 @@ import type {
 export const MODE_DOT: Record<DailyModeId, string> = {
   'word-hunt': 'bg-neo-orange',
   'word-wheel': 'bg-neo-yellow',
-  'word-tower': 'bg-neo-cyan',
   connections: 'bg-neo-purple',
 };
 
@@ -39,7 +38,6 @@ export function fromMergedEntries(entries: MergedLeaderboardEntry[]): DailyParti
     row_key: e.key,
     by_mode: e.byMode,
     played_modes: e.playedModes,
-    tower_height_m: e.towerHeightM,
     is_you: e.isYou || undefined,
     is_friend: e.isFriend || undefined,
     is_member: e.member || undefined,

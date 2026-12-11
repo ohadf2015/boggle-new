@@ -22,4 +22,10 @@ describe('buildTodayPlan', () => {
     expect(plan.requiredDone).toBe(2);
     expect(plan.steps.filter((s) => s.optional).every((s) => !s.done)).toBe(true);
   });
+
+  it('lists the daily challenge games only: never Word Tower', () => {
+    const plan = buildTodayPlan({}, 'en');
+    expect(plan.steps.map((s) => s.id)).toEqual(['word-wheel', 'word-hunt', 'connections']);
+    expect(plan.steps.some((s) => s.href.includes('word-tower'))).toBe(false);
+  });
 });

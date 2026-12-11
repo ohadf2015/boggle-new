@@ -17,7 +17,7 @@ describe('NextGamePicker — choose the next game without leaving single player'
     const options = screen.getAllByTestId(/^next-game-/);
     expect(options).toHaveLength(5);
     expect(options[0]).toHaveAttribute('data-testid', 'next-game-rematch-harder');
-    expect(screen.getByTestId('next-game-discover')).toHaveAttribute('href', '/en/word-tower');
+    expect(screen.getByTestId('next-game-discover')).toHaveAttribute('href', '/en/connections/pyramid');
     expect(screen.getByTestId('next-game-practice')).toHaveAttribute('href', '/en/singleplayer?autoStart=practice');
     expect(screen.getByTestId('next-game-daily')).toHaveAttribute('href', '/en/daily');
   });

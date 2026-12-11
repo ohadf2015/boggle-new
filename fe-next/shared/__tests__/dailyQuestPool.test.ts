@@ -11,6 +11,8 @@ import {
   questResultForWordTower,
   questResultForConnections,
   isDailyCompletable,
+  isRetiredQuest,
+  DAILY_QUEST_POOL_V2,
   type DailyQuest,
   type QuestGameResult,
   type QuestConditionType,
@@ -296,16 +298,17 @@ describe('daily-completable guarantee', () => {
     }
   });
 
-  it('isDailyCompletable is true only for /daily, /word-tower/daily and /connections/daily hrefs', () => {
+  it('isDailyCompletable is true only for /daily and /connections/daily hrefs (Word Tower left the daily challenge)', () => {
     for (const quest of DAILY_QUEST_POOL) {
-      const expected = ['/daily', '/word-tower/daily', '/connections/daily'].includes(quest.href);
+      const expected = ['/daily', '/connections/daily'].includes(quest.href);
       expect(isDailyCompletable(quest), quest.id).toBe(expected);
     }
   });
 
-  it('the pool has a majority of daily-completable quests', () => {
-    const n = DAILY_QUEST_POOL.filter(isDailyCompletable).length;
-    expect(n).toBeGreaterThan(DAILY_QUEST_POOL.length / 2);
+  it('the servable pool has enough daily-completable quests of distinct types to fill two slots', () => {
+    const daily = DAILY_QUEST_POOL.filter((x) => !isRetiredQuest(x) && isDailyCompletable(x));
+    expect(daily.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(daily.map((x) => x.type)).size).toBeGreaterThanOrEqual(3);
   });
 
   it('keeps at most one PvP quest and no PvP/combo quest steers to a daily route', () => {
@@ -317,6 +320,41 @@ describe('daily-completable guarantee', () => {
   it('every pool quest has a unique id', () => {
     const ids = DAILY_QUEST_POOL.map((x) => x.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('Word Tower is out of the daily quests', () => {
+  const dates = Array.from({ length: 730 }, (_, d) =>
+    new Date(Date.UTC(2026, 0, 1) + d * 86_400_000).toISOString().split('T')[0],
+  );
+
+  it('given any day, past, today or future, then no Word Tower quest is served', () => {
+    for (const date of dates) {
+      const tower = getDailyQuests(date).filter((x) => isRetiredQuest(x) || x.href.startsWith('/word-tower'));
+      expect(tower.map((x) => `${date}:${x.id}`)).toEqual([]);
+    }
+  });
+
+  it('marks every tower quest as retired and nothing else', () => {
+    const retired = DAILY_QUEST_POOL_V2.filter(isRetiredQuest).map((x) => x.id).sort();
+    expect(retired).toEqual(['play_tower_daily', 'tower_climb_25', 'tower_climb_50', 'tower_floors_12', 'tower_floors_8']);
+  });
+
+  it('given a day whose rotation held a tower quest, then only that slot changes, to a daily-hub quest', () => {
+    // 2026-12-11 rotated words_20, combo_6, tower_floors_12 (slot 2).
+    const [a, b, c] = getDailyQuests('2026-12-11');
+    expect([a.id, b.id]).toEqual(['words_20', 'combo_6']);
+    expect(isRetiredQuest(c)).toBe(false);
+    expect(isDailyCompletable(c)).toBe(true);
+    expect(new Set([a.type, b.type, c.type]).size).toBe(3);
+    // 2026-12-13 rotated tower_floors_8 (slot 0), score_300, connections_solve_3.
+    const later = getDailyQuests('2026-12-13');
+    expect(later.slice(1).map((x) => x.id)).toEqual(['score_300', 'connections_solve_3']);
+    expect(isRetiredQuest(later[0])).toBe(false);
+  });
+
+  it('given a day without a tower quest, then its quests are unchanged', () => {
+    expect(getDailyQuests('2026-12-12').map((x) => x.id)).toEqual(['connections_solve_2', 'play_mp', 'words_10']);
   });
 });
 

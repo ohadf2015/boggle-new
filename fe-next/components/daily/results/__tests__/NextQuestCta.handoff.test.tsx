@@ -47,7 +47,7 @@ describe('NextQuestCta chain handoff', () => {
   it('shows where the next quest sits in the chain, from the same play state', () => {
     render(<NextQuestCta justFinished="word-wheel" currentLanguage="en" />);
     const pips = screen.getByTestId('next-quest-pips').children;
-    expect(Array.from(pips).map((p) => p.getAttribute('data-pip'))).toEqual(['done', 'active', 'next', 'next']);
+    expect(Array.from(pips).map((p) => p.getAttribute('data-pip'))).toEqual(['done', 'active', 'next']);
   });
 
   it('given the all-clear state, then nothing marks a handoff', () => {

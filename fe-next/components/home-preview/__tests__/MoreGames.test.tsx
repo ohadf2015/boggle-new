@@ -20,15 +20,21 @@ describe('MoreGames', () => {
     for (const s of sources) expect(s.getAttribute('media')).toBe('(min-width: 1024px)');
   });
 
-  it('given the shelf, then modes run strongest first and only the tower daily stays under More', () => {
+  it('given the shelf, then Word Tower sits last and its daily climb is not promoted at all', () => {
     render(<MoreGames lang="en" t={(k) => k} />);
-    expect(screen.getByTestId('hp-games-more').tagName).toBe('DETAILS');
-    expect(screen.queryByTestId('hp-games-more-tower')).toBeNull();
-    expect(screen.queryByTestId('hp-games-more-weekly')).toBeNull();
-    expect(screen.getByTestId('hp-games-more-tower-daily').getAttribute('href')).toBe('/en/word-tower/daily');
     const shelf = screen.getByTestId('hp-games').querySelector('ul')!;
     const shelfHrefs = Array.from(shelf.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(shelfHrefs).toEqual(['/en/blast', '/en/connections', '/en/word-tower', '/en/quick-play?weekly=1']);
+    expect(shelfHrefs).toEqual(['/en/blast', '/en/connections', '/en/quick-play?weekly=1', '/en/word-tower']);
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).not.toContain('/en/word-tower/daily');
+    expect(screen.queryByTestId('hp-games-more')).toBeNull();
+  });
+
+  it('given an admin shelf with Crossword, then Word Tower is still last', () => {
+    render(<MoreGames lang="en" t={(k) => k} showCrossword />);
+    const shelf = screen.getByTestId('hp-games').querySelector('ul')!;
+    const shelfHrefs = Array.from(shelf.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(shelfHrefs.at(-1)).toBe('/en/word-tower');
+    expect(shelfHrefs).toContain('/en/crossword');
   });
 
   it('given every still, then the file exists and stays small', async () => {

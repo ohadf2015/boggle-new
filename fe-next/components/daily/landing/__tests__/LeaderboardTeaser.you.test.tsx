@@ -23,8 +23,7 @@ const entry = (rank: number, name: string, extra: Record<string, unknown> = {}) 
   avatarImage: null,
   customAvatar: null,
   total: 1686,
-  byMode: { 'word-hunt': 780, 'word-wheel': 906, 'word-tower': 0, connections: 0 },
-  towerHeightM: null,
+  byMode: { 'word-hunt': 780, 'word-wheel': 906, connections: 0 },
   playedModes: ['word-hunt', 'word-wheel'],
   ...extra,
 });
@@ -65,16 +64,15 @@ describe('LeaderboardTeaser — the viewer and real scores', () => {
   it('shows each game\'s real score on the row, not only the combined total', async () => {
     mockBoard([
       entry(1, 'Olys', {
-        total: 290,
-        byMode: { 'word-hunt': 0, 'word-wheel': 0, 'word-tower': 290, connections: 0 },
-        towerHeightM: 58,
-        playedModes: ['word-tower'],
+        total: 1290,
+        byMode: { 'word-hunt': 0, 'word-wheel': 0, connections: 1290 },
+        playedModes: ['connections'],
       }),
       entry(2, 'Fish'),
     ]);
     renderBoard();
-    const tower = await screen.findByTestId('leaderboard-row-1');
-    expect(tower.textContent).toContain('58m'); // real height, not the 290 conversion alone
+    const olys = await screen.findByTestId('leaderboard-row-1');
+    expect(olys.textContent).toContain('1,290');
     const fish = screen.getByTestId('leaderboard-row-2');
     expect(fish.textContent).toContain('780');
     expect(fish.textContent).toContain('906');

@@ -122,10 +122,10 @@ export const MODE_META: Record<string, ModeMetaEntry> = {
     Icon: Grid3x3, variant: 'cyan', badge: 'NEW', category: 'calm', genIcon: '/modes/cubes/crossword.png',
   },
   // Word Tower v2 — the physics rebuild (matter-js rigid bodies, emergent
-  // collapse). Now public (GA) and replaces v1 on the hub.
+  // collapse). Public, but no longer featured (2026-12): no NEW badge.
   wordTowerV2: {
     titleKey: 'wordTowerV2.cardTitle', descKey: 'wordTowerV2.cardDesc', path: '/word-tower',
-    Icon: Building2, variant: 'purple', badge: 'NEW', genIcon: '/modes/cubes/wordtower.png',
+    Icon: Building2, variant: 'purple', genIcon: '/modes/cubes/wordtower.png',
   },
 };
 

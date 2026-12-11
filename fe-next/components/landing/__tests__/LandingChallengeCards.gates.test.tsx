@@ -269,6 +269,28 @@ describe('LandingChallengeCards — every mode on the page, sorted into intent g
   });
 });
 
+describe('LandingChallengeCards — Word Tower is no longer featured', () => {
+  it('puts Word Tower last in the solo section, after every other solo mode', () => {
+    mockIsNewPlayer.mockReturnValue(false);
+    mockGamesCompleted.mockReturnValue(10);
+    mockUserStats.mockReturnValue({ totalGamesPlayed: 10 });
+    mockUserEmail.mockReturnValue(undefined);
+    const { container } = render(<LandingChallengeCards {...baseProps} />);
+    const solo = Array.from(container.querySelectorAll('[data-testid="home-group-solo"] [data-cube-key]'))
+      .map((el) => el.getAttribute('data-cube-key'));
+    expect(solo.length).toBeGreaterThan(1);
+    expect(solo.at(-1)).toBe('wordTowerV2');
+    expect(solo[0]).toBe('adventure');
+  });
+
+  it('drops the NEW badge from the Word Tower card', () => {
+    const { container } = render(<LandingChallengeCards {...baseProps} />);
+    const card = container.querySelector('[data-cube-key="wordTowerV2"]');
+    expect(card).not.toBeNull();
+    expect(card?.textContent ?? '').not.toMatch(/landing\.badge\.new|\bNEW\b/i);
+  });
+});
+
 describe('LandingChallengeCards — Japanese locale gates', () => {
   // Connections was hidden for ja from 2026-05-12 until 2026-08-09 — a gate added
   // three months BEFORE the Japanese puzzle pool existed. The pool now has 194

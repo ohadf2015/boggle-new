@@ -7,11 +7,11 @@ const BASE = 'https://www.lexiclash.live';
 describe('getWelcomeEmailModes — dynamic public mode list for the welcome email', () => {
   it('includes only public modes available to all players', () => {
     const keys = getWelcomeEmailModes('en', BASE).map((m) => m.key);
-    // Exactly the promoted public set (adventure and wordTowerV2 are now GA).
-    // Excludes crossword (not yet public to all players) and admin modes.
+    // Exactly the promoted public set; Word Tower is kept but no longer
+    // featured, so it closes the list. Excludes crossword (not yet public to
+    // all players) and admin modes.
     expect(keys).toEqual([
       'adventure',
-      'wordTowerV2',
       'arena',
       'daily',
       'blast',
@@ -19,6 +19,7 @@ describe('getWelcomeEmailModes — dynamic public mode list for the welcome emai
       'wordCraft',
       'brainGym',
       'practice',
+      'wordTowerV2',
     ]);
   });
 

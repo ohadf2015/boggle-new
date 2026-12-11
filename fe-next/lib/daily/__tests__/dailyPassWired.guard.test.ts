@@ -6,7 +6,6 @@ const SUBMIT_PATHS: Record<string, string> = {
   'word-hunt': 'backend/routes/dailyChallenge/wordHuntRoutes.ts',
   'word-wheel': 'backend/routes/dailyChallenge/wordWheelRoutes.ts',
   connections: 'app/api/connections/daily/score/processCompletion.ts',
-  'word-tower': 'app/api/word-tower/daily/score/route.ts',
 };
 
 describe('every daily score submit runs the pass check', () => {
@@ -22,7 +21,6 @@ const RESULT_SCREENS: Record<string, string> = {
   'word-hunt': 'components/daily/WordHuntResultsContent.tsx',
   'word-wheel': 'components/daily/WordWheelResults.tsx',
   connections: 'components/connections/ConnectionsDailyResults.tsx',
-  'word-tower': 'components/wordTowerV2/DailyTowerResults.tsx',
 };
 
 describe('every daily results screen shows the rivals block', () => {
@@ -31,6 +29,16 @@ describe('every daily results screen shows the rivals block', () => {
       expect(readFileSync(join(process.cwd(), file), 'utf8')).toContain(`<DailyRivalsBlock justFinished="${mode}" />`);
     });
   }
+});
+
+describe('Word Tower is off the daily board, so its climb runs no pass check and shows no daily rivals', () => {
+  const src = (f: string) => readFileSync(join(process.cwd(), f), 'utf8');
+  it('the daily tower score route does not schedule a pass check', () => {
+    expect(src('app/api/word-tower/daily/score/route.ts')).not.toContain('scheduleDailyPassCheck(');
+  });
+  it('the daily tower results do not show the daily rivals block', () => {
+    expect(src('components/wordTowerV2/DailyTowerResults.tsx')).not.toContain('<DailyRivalsBlock');
+  });
 });
 
 describe('the home board peek never forces a rebuild', () => {

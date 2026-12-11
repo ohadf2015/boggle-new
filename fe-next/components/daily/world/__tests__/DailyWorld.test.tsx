@@ -21,7 +21,6 @@ const MODES = [
   mode('word-wheel', 'yellow', 'done', { score: '412' }),
   mode('word-hunt', 'orange', 'next'),
   mode('connections', 'purple', 'todo', { optional: true }),
-  mode('word-tower', 'cyan', 'todo', { optional: true }),
 ];
 
 function renderWorld(overrides: Partial<React.ComponentProps<typeof DailyWorld>> = {}) {
@@ -43,10 +42,19 @@ describe('DailyWorld', () => {
   it('given today\'s games, then each is one island with its name and art, in play order, ending at the day prize', () => {
     renderWorld();
     const stops = screen.getAllByTestId('world-stop');
-    expect(stops.map((s) => s.getAttribute('data-stop'))).toEqual(['word-wheel', 'word-hunt', 'connections', 'word-tower', 'prize']);
+    expect(stops.map((s) => s.getAttribute('data-stop'))).toEqual(['word-wheel', 'word-hunt', 'connections', 'prize']);
     expect(stops[0].textContent).toContain('T-word-wheel');
     expect(stops[0].querySelector('img[src="/daily/modes/word-wheel.webp"]')).not.toBeNull();
-    expect(stops[4].textContent).toContain('daily.todayChest.title');
+    expect(stops[3].textContent).toContain('daily.todayChest.title');
+  });
+
+  it('given three games, then the trail has one spot per stop, each in its own place, and no empty stop', () => {
+    const { container } = renderWorld();
+    const spots = screen.getAllByTestId('world-stop').map((s) => `${s.style.getPropertyValue('--x')},${s.style.getPropertyValue('--y')}`);
+    expect(new Set(spots).size).toBe(4);
+    for (const path of container.querySelectorAll('svg path.stroke-neo-cream')) {
+      expect((path.getAttribute('d') ?? '').split(' C ').length).toBe(4);
+    }
   });
 
   it('given a played game with a known score, then its island shows done and the score; bonus games are tagged', () => {
@@ -55,7 +63,7 @@ describe('DailyWorld', () => {
     expect(wheel.getAttribute('data-state')).toBe('done');
     expect(within(wheel).getByTestId('yellow-done-badge')).toBeTruthy();
     expect(wheel.textContent).toContain('412');
-    expect(screen.getAllByText('daily.hub.bonusTag')).toHaveLength(2);
+    expect(screen.getAllByText('daily.hub.bonusTag')).toHaveLength(1);
   });
 
   it('given the next unplayed game, then the mascot stands on it in the day costume and the one button names it', () => {
@@ -71,9 +79,9 @@ describe('DailyWorld', () => {
 
   it('given any island, then tapping it opens that game, and every game is listed exactly once', () => {
     renderWorld();
-    fireEvent.click(within(screen.getByTestId('compact-row-cyan')).getByRole('button'));
-    expect(play).toHaveBeenCalledWith('word-tower');
-    for (const id of ['word-wheel', 'word-hunt', 'connections', 'word-tower']) expect(document.querySelectorAll(`[data-mode="${id}"]`)).toHaveLength(1);
+    fireEvent.click(within(screen.getByTestId('compact-row-purple')).getByRole('button'));
+    expect(play).toHaveBeenCalledWith('connections');
+    for (const id of ['word-wheel', 'word-hunt', 'connections']) expect(document.querySelectorAll(`[data-mode="${id}"]`)).toHaveLength(1);
   });
 
   it('given played state is not resolved, then no island claims a state and the dock holds no action', () => {
@@ -84,14 +92,14 @@ describe('DailyWorld', () => {
   });
 
   it('given a lost hunt, then the action is a retry and says so', () => {
-    renderWorld({ modes: [MODES[0], mode('word-hunt', 'orange', 'lost'), MODES[2], MODES[3]] });
+    renderWorld({ modes: [MODES[0], mode('word-hunt', 'orange', 'lost'), MODES[2]] });
     expect(screen.getByTestId('lost-badge').className).toContain('bg-neo-pink');
     expect(screen.getByTestId('quest-card-word-hunt').textContent).toContain('daily.world.retry');
   });
 
   it('given every game is done, then the mascot stands at the prize and no play action remains', () => {
     renderWorld({ modes: MODES.map((m) => ({ ...m, state: 'done' as const })), progress: { done: 2, total: 2 } });
-    expect(within(screen.getAllByTestId('world-stop')[4]).getByTestId('world-mascot')).toBeTruthy();
+    expect(within(screen.getAllByTestId('world-stop')[3]).getByTestId('world-mascot')).toBeTruthy();
     expect(screen.getByTestId('world-dock').getAttribute('data-state')).toBe('cleared');
   });
 

@@ -194,7 +194,7 @@ describe('DailyChallengeLanding Completion Indicator', () => {
       // Secondary rows are rendered in CompactModeRow with played={false}
       await waitFor(() => {
         const compactRows = screen.getAllByTestId(/^compact-row-/);
-        expect(compactRows.length).toBe(3);
+        expect(compactRows.length).toBe(2);
       });
 
       // Word Wheel (step 1) is played, so exactly its row carries the done badge
@@ -266,7 +266,7 @@ describe('DailyChallengeLanding Completion Indicator', () => {
       // Three non-primary modes render as compact rows
       await waitFor(() => {
         const compactRows = screen.getAllByTestId(/^compact-row-/);
-        expect(compactRows.length).toBe(3);
+        expect(compactRows.length).toBe(2);
       });
     });
   });

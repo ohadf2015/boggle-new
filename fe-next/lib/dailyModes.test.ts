@@ -7,7 +7,6 @@ describe('pickPrimaryMode', () => {
       const state: DailyModePlayState = {
         wordHunt: 'new',
         wordWheel: 'new',
-        wordTower: false,
         connections: false,
       };
       expect(pickPrimaryMode(state)).toBe('word-wheel');
@@ -19,7 +18,6 @@ describe('pickPrimaryMode', () => {
       const state: DailyModePlayState = {
         wordHunt: 'new',
         wordWheel: 'played',
-        wordTower: true,
         connections: true,
       };
       expect(pickPrimaryMode(state)).toBe('word-hunt');
@@ -29,7 +27,6 @@ describe('pickPrimaryMode', () => {
       const state: DailyModePlayState = {
         wordHunt: 'lost',
         wordWheel: 'played',
-        wordTower: true,
         connections: true,
       };
       expect(pickPrimaryMode(state)).toBe('word-hunt');
@@ -41,20 +38,18 @@ describe('pickPrimaryMode', () => {
       const state: DailyModePlayState = {
         wordHunt: 'won',
         wordWheel: 'new',
-        wordTower: false,
         connections: false,
       };
       expect(pickPrimaryMode(state)).toBe('word-wheel');
     });
 
-    it('prioritizes word-tower when first two modes done and tower unplayed', () => {
+    it('falls back to word-wheel once wheel, hunt and connections are done (Word Tower is not a daily step)', () => {
       const state: DailyModePlayState = {
         wordHunt: 'won',
         wordWheel: 'played',
-        wordTower: false,
         connections: true,
       };
-      expect(pickPrimaryMode(state)).toBe('word-tower');
+      expect(pickPrimaryMode(state)).toBe('word-wheel');
     });
   });
 
@@ -63,7 +58,6 @@ describe('pickPrimaryMode', () => {
       const state: DailyModePlayState = {
         wordHunt: 'won',
         wordWheel: 'played',
-        wordTower: true,
         connections: true,
       };
       expect(pickPrimaryMode(state)).toBe('word-wheel');
@@ -73,7 +67,6 @@ describe('pickPrimaryMode', () => {
       const state: DailyModePlayState = {
         wordHunt: 'won',
         wordWheel: 'played',
-        wordTower: true,
         connections: false,
       };
       expect(pickPrimaryMode(state)).toBe('connections');
@@ -85,13 +78,11 @@ describe('pickPrimaryMode', () => {
       const stateWon: DailyModePlayState = {
         wordHunt: 'won',
         wordWheel: 'played',
-        wordTower: false,
         connections: false,
       };
       const stateLost: DailyModePlayState = {
         wordHunt: 'lost',
         wordWheel: 'played',
-        wordTower: false,
         connections: false,
       };
       // Won → move on to the optional Connections
@@ -112,7 +103,6 @@ describe('pickNextUnplayedMode', () => {
   const allNew: DailyModePlayState = {
     wordHunt: 'new',
     wordWheel: 'new',
-    wordTower: false,
     connections: false,
   };
 
@@ -124,7 +114,6 @@ describe('pickNextUnplayedMode', () => {
     const state: DailyModePlayState = {
       wordHunt: 'won',
       wordWheel: 'played',
-      wordTower: true,
       connections: false,
     };
     expect(pickNextUnplayedMode(state, 'word-hunt')).toBe('connections');
@@ -134,7 +123,6 @@ describe('pickNextUnplayedMode', () => {
     const state: DailyModePlayState = {
       wordHunt: 'won',
       wordWheel: 'played',
-      wordTower: true,
       connections: true,
     };
     expect(pickNextUnplayedMode(state, 'word-hunt')).toBeNull();
@@ -150,7 +138,6 @@ describe('pickNextUnplayedMode', () => {
     const state: DailyModePlayState = {
       wordHunt: 'won',
       wordWheel: 'new',
-      wordTower: false,
       connections: false,
     };
     expect(pickNextUnplayedMode(state, 'word-wheel')).toBe('connections');
@@ -160,7 +147,6 @@ describe('pickNextUnplayedMode', () => {
     const allNew: DailyModePlayState = {
       wordHunt: 'new',
       wordWheel: 'new',
-      wordTower: false,
       connections: false,
     };
 
@@ -168,13 +154,13 @@ describe('pickNextUnplayedMode', () => {
       expect(pickNextUnplayedMode(allNew, 'word-wheel')).toBe('word-hunt');
     });
 
-    it('Connections points at the optional Word Tower even when Word Hunt/Wheel are unplayed', () => {
-      expect(pickNextUnplayedMode(allNew, 'connections')).toBe('word-tower');
+    it('Connections wraps to Word Wheel: Word Tower is never offered as a daily step', () => {
+      expect(pickNextUnplayedMode(allNew, 'connections')).toBe('word-wheel');
     });
 
     it('wraps around to earlier modes once the later ones are played', () => {
-      const state: DailyModePlayState = { ...allNew, wordTower: true, connections: true };
-      expect(pickNextUnplayedMode(state, 'word-tower')).toBe('word-wheel');
+      const state: DailyModePlayState = { ...allNew, connections: true };
+      expect(pickNextUnplayedMode(state, 'word-hunt')).toBe('word-wheel');
     });
   });
 });

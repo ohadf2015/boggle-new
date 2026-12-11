@@ -95,26 +95,29 @@ describe('DailyChallengeLanding — flow state', () => {
     expect(screen.queryByTestId('quest-card-word-hunt')).not.toBeInTheDocument();
   });
 
-  it('given the server says Connections was played today on another device, then the hub shows it done and moves on to Word Tower', () => {
+  it('given the server says Connections was played today on another device, then the day is clear without Word Tower', () => {
     local.wheel = true;
     Object.assign(huntStatus, { hasPlayed: true, hasSolved: true });
     played.today = { wordHunt: true, wordWheel: true, wordTower: false, connections: true };
     renderHub();
-    expect(document.querySelector('[data-mode="connections"]')).toHaveAttribute('data-state', 'done');
-    expect(screen.getByTestId('quest-card-word-tower')).toBeInTheDocument();
+    expect(screen.getByTestId('daily-all-clear')).toBeInTheDocument();
+    expect(screen.queryByTestId('quest-card-word-tower')).not.toBeInTheDocument();
   });
 
-  it('given the server says Word Tower was played today, then the Word Tower step is done', () => {
+  it('given the server says only Word Tower was played today, then nothing on the hub counts as done', () => {
+    Object.assign(local, { tower: true });
     played.today = { wordHunt: false, wordWheel: false, wordTower: true, connections: false };
     renderHub();
-    expect(document.querySelector('[data-mode="word-tower"]')).toHaveAttribute('data-state', 'done');
+    expect(document.querySelector('[data-mode="word-tower"]')).toBeNull();
+    expect(screen.getByTestId('quest-card-word-wheel')).toBeInTheDocument();
+    expect(screen.getByTestId('daily-world').querySelectorAll('[data-state="done"]')).toHaveLength(0);
   });
 
   describe('given every quest is played today', () => {
     beforeEach(() => {
-      Object.assign(local, { wheel: true, connections: true, tower: true });
+      Object.assign(local, { wheel: true, connections: true });
       Object.assign(huntStatus, { hasPlayed: true, hasSolved: true });
-      played.today = { wordHunt: true, wordWheel: true, wordTower: true, connections: true };
+      played.today = { wordHunt: true, wordWheel: true, wordTower: false, connections: true };
     });
 
     it('closes the day with an all-clear card instead of a START QUEST hero on a finished game', () => {
@@ -140,7 +143,7 @@ describe('DailyChallengeLanding — flow state', () => {
     it('keeps every finished quest reachable from the list (results, replay)', () => {
       renderHub();
       const rows = screen.getByTestId('secondary-modes').querySelectorAll('[data-testid="world-stop"]:not([data-stop="prize"]) button');
-      expect(rows).toHaveLength(4);
+      expect(rows).toHaveLength(3);
       rows.forEach((row) => expect(row).not.toBeDisabled());
     });
 
@@ -152,7 +155,7 @@ describe('DailyChallengeLanding — flow state', () => {
   });
 
   it('given a lost Word Hunt and everything else done, keeps Word Hunt as the hero for the retry', () => {
-    Object.assign(local, { wheel: true, connections: true, tower: true });
+    Object.assign(local, { wheel: true, connections: true });
     Object.assign(huntStatus, { hasPlayed: true, hasSolved: false });
     renderHub();
     expect(screen.getByTestId('quest-card-word-hunt')).toBeInTheDocument();

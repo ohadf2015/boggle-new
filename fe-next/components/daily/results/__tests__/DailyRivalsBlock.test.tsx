@@ -20,7 +20,7 @@ const p = (name: string, rank: number, gap: number) => ({
 function serve(rivals: DailyRivals | null, total = 8) {
   getWithAuth.mockResolvedValue({ ok: true, json: async () => ({ data: [], total, ...(rivals ? { rivals } : {}) }) });
 }
-const mount = (justFinished: 'word-hunt' | 'word-tower' = 'word-hunt') => render(
+const mount = (justFinished: 'word-hunt' | 'connections' = 'word-hunt') => render(
   <LanguageProvider initialLanguage="en"><DailyRivalsBlock justFinished={justFinished} /></LanguageProvider>,
 );
 
@@ -69,23 +69,15 @@ describe('DailyRivalsBlock', () => {
     expect(document.querySelector('[data-results-primary]')).toBeNull();
   });
 
-  it('with every mode played, Word Tower is still open: climb the metres it takes to pass', async () => {
-    Object.assign(played.today, { wordWheel: true, wordTower: true, connections: true });
+  it('with every mode played, the card offers no button: Word Tower is not a way up the daily board', async () => {
+    Object.assign(played.today, { wordWheel: true, wordTower: false, connections: true });
     serve({ you: { rank: 2, total: 500 }, closest: { ...p('Yoni', 1, 150), above: true, tied: false }, passedBy: [] });
     mount();
-    const link = await screen.findByTestId('daily-rivals-beat');
-    expect(link).toHaveAttribute('href', '/en/word-tower/daily');
-    expect(link).toHaveTextContent('Build 31 m higher in Word Tower');
-    Object.assign(played.today, { wordTower: false, connections: false });
-  });
-
-  it('on the tower\'s own results, the metres are a hint, not a link back to the same page', async () => {
-    Object.assign(played.today, { wordWheel: true, wordTower: true, connections: true });
-    serve({ you: { rank: 2, total: 500 }, closest: { ...p('Yoni', 1, 150), above: true, tied: false }, passedBy: [] });
-    mount('word-tower');
-    expect(await screen.findByTestId('daily-rivals-hint')).toHaveTextContent('Build 31 m higher to pass them');
+    expect(await screen.findByTestId('daily-rivals-gap')).toHaveTextContent('150 to pass');
     expect(screen.queryByTestId('daily-rivals-beat')).toBeNull();
-    Object.assign(played.today, { wordTower: false, connections: false });
+    expect(screen.queryByTestId('daily-rivals-hint')).toBeNull();
+    expect(document.querySelector('a[href*="word-tower"]')).toBeNull();
+    Object.assign(played.today, { connections: false });
   });
 
   it('first place: you on top, by how much you lead, nothing to chase', async () => {

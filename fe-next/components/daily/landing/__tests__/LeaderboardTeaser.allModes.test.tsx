@@ -6,10 +6,10 @@ import { LeaderboardTeaser } from '../LeaderboardTeaser';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
 /**
- * The hub board summed Word Hunt + Word Wheel only, while the hub showed four
- * cards — Word Tower and Connections were missing from "today's top players".
- * It now reads one server-merged endpoint covering all four, and a row expands
- * to show what the player scored in each mode.
+ * The hub board summed Word Hunt + Word Wheel only, while the hub showed more
+ * cards — Connections was missing from "today's top players". It now reads one
+ * server-merged endpoint covering the three daily modes (Word Tower left the
+ * daily challenge), and a row expands to show what the player scored in each.
  *
  * Rendered through the REAL LanguageProvider: a mocked identity `t` would let a
  * wrong key path pass while the screen showed the literal key.
@@ -22,10 +22,9 @@ const ENTRY = {
   avatarColor: null,
   avatarImage: null,
   customAvatar: null,
-  total: 4266,
-  byMode: { 'word-hunt': 942, 'word-wheel': 564, 'word-tower': 1110, connections: 1650 },
-  towerHeightM: 222,
-  playedModes: ['word-hunt', 'word-wheel', 'word-tower', 'connections'],
+  total: 3156,
+  byMode: { 'word-hunt': 942, 'word-wheel': 564, connections: 1650 },
+  playedModes: ['word-hunt', 'word-wheel', 'connections'],
 };
 
 const ONE_MODE = {
@@ -33,8 +32,7 @@ const ONE_MODE = {
   rank: 2,
   name: 'Chunky Cookie',
   total: 654,
-  byMode: { 'word-hunt': 0, 'word-wheel': 654, 'word-tower': 0, connections: 0 },
-  towerHeightM: null,
+  byMode: { 'word-hunt': 0, 'word-wheel': 654, connections: 0 },
   playedModes: ['word-wheel'],
 };
 
@@ -51,7 +49,7 @@ const renderBoard = () =>
     </LanguageProvider>,
   );
 
-describe('LeaderboardTeaser — all four modes', () => {
+describe('LeaderboardTeaser — all three daily modes', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockBoard([ENTRY, ONE_MODE]);
@@ -70,14 +68,14 @@ describe('LeaderboardTeaser — all four modes', () => {
 
   it('shows the combined total for a player', async () => {
     renderBoard();
-    expect(await screen.findByText('4,266')).toBeInTheDocument();
+    expect(await screen.findByText('3,156')).toBeInTheDocument();
   });
 
   it('does not name the modes it covers in the header', async () => {
     // Was a "Word Hunt + Word Wheel" scope line, needed only because the board
-    // covered 2 of 4. Covering all four makes it noise.
+    // covered 2 of them. Covering every mode makes it noise.
     renderBoard();
-    await screen.findByText('4,266');
+    await screen.findByText('3,156');
     expect(screen.queryByTestId('leaderboard-scope')).not.toBeInTheDocument();
   });
 
@@ -91,14 +89,15 @@ describe('LeaderboardTeaser — all four modes', () => {
     const breakdown = await screen.findByTestId('leaderboard-breakdown-1');
     expect(breakdown).toHaveTextContent('942');
     expect(breakdown).toHaveTextContent('564');
-    expect(breakdown).toHaveTextContent('1,110');
     expect(breakdown).toHaveTextContent('1,650');
   });
 
-  it('shows the real tower height alongside its points', async () => {
+  it('has no Word Tower line in the breakdown', async () => {
     renderBoard();
     await userEvent.click(await screen.findByTestId('leaderboard-row-1'));
-    expect(await screen.findByTestId('leaderboard-breakdown-1')).toHaveTextContent('222');
+    const breakdown = await screen.findByTestId('leaderboard-breakdown-1');
+    expect(breakdown.children).toHaveLength(3);
+    expect(breakdown).not.toHaveTextContent(/tower/i);
   });
 
   it('collapses again on a second click', async () => {
@@ -117,8 +116,8 @@ describe('LeaderboardTeaser — all four modes', () => {
     await userEvent.click(await screen.findByTestId('leaderboard-row-2'));
     const breakdown = await screen.findByTestId('leaderboard-breakdown-2');
     expect(breakdown).toHaveTextContent('654');
-    // Three unplayed modes render as a dash, not "0".
-    expect(breakdown.querySelectorAll('[data-unplayed="true"]')).toHaveLength(3);
+    // Two unplayed modes render as a dash, not "0".
+    expect(breakdown.querySelectorAll('[data-unplayed="true"]')).toHaveLength(2);
   });
 
   it('is operable by keyboard, since it is now interactive', async () => {
@@ -135,7 +134,7 @@ describe('LeaderboardTeaser — all four modes', () => {
 
   it('resolves its translation keys — no raw key on screen', async () => {
     const { container } = renderBoard();
-    await screen.findByText('4,266');
+    await screen.findByText('3,156');
     await userEvent.click(screen.getByTestId('leaderboard-row-1'));
     const text = container.textContent ?? '';
     expect(text).not.toMatch(/daily\.[a-zA-Z]/);

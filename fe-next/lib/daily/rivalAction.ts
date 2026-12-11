@@ -1,17 +1,13 @@
 import type { DailyModeId } from '@/lib/dailyModes';
-import { TOWER_METRES_TO_POINTS } from './mergeDailyLeaderboard';
 
 /**
  * What the rival card offers to close the gap.
  *
  * The board sums every daily mode, so an unplayed mode is the obvious way up.
- * Once all four are played, Word Tower is the only one still open: its best
- * climb counts all day, so a higher climb adds `TOWER_METRES_TO_POINTS` per metre.
+ * Once all are played there is nothing left to offer today (Word Tower, which
+ * used to be the open-ended way up, left the daily challenge).
  */
-export type RivalAction =
-  | { kind: 'play'; mode: DailyModeId }
-  | { kind: 'tower'; metres: number }
-  | null;
+export type RivalAction = { kind: 'play'; mode: DailyModeId } | null;
 
 export function rivalAction(opts: {
   /** The closest rival is above you (or level with you). */
@@ -21,8 +17,6 @@ export function rivalAction(opts: {
   /** Next unplayed mode; null when every mode is played, undefined while loading. */
   next: DailyModeId | null | undefined;
 }): RivalAction {
-  if (!opts.chasing || opts.next === undefined) return null;
-  if (opts.next) return { kind: 'play', mode: opts.next };
-  const metres = Math.ceil((Math.max(0, opts.gap) + 1) / TOWER_METRES_TO_POINTS);
-  return { kind: 'tower', metres: Math.max(1, metres) };
+  if (!opts.chasing || !opts.next) return null;
+  return { kind: 'play', mode: opts.next };
 }

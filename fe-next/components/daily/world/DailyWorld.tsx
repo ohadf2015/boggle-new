@@ -48,18 +48,32 @@ export interface DailyWorldProps {
   chest?: { state: 'guest' | 'locked' | 'ready' | 'opened'; coins?: number; onOpen?: () => void };
 }
 
-/** Stop centres in % of the map: a climbing zigzag on a phone, a rolling coastline on a wide screen. The last one is the day prize. */
-const TALL: readonly (readonly [number, number])[] = [[26, 88], [72, 71], [28, 54], [72, 37], [38, 14]];
-/** With the day cleared the mascot stands on the prize, so the prize sits lower to keep it clear of the header pills. */
-const TALL_CLEARED: readonly (readonly [number, number])[] = [...TALL.slice(0, -1), [38, 22]];
-const WIDE: readonly (readonly [number, number])[] = [[9, 64], [29, 36], [50, 66], [71, 36], [91, 60]];
+type Spots = readonly (readonly [number, number])[];
+/**
+ * Stop centres in % of the map, keyed by stop count (games + the day prize, which is last):
+ * a climbing zigzag on a phone, a rolling coastline on a wide screen. With the
+ * day cleared the mascot stands on the prize, so `tallCleared` sits it lower to
+ * keep it clear of the header pills.
+ */
+const LAYOUTS: Record<number, { tall: Spots; tallCleared: Spots; wide: Spots }> = {
+  4: {
+    tall: [[26, 86], [72, 64], [28, 41], [62, 15]],
+    tallCleared: [[26, 86], [72, 64], [28, 41], [62, 22]],
+    wide: [[11, 64], [37, 36], [63, 66], [89, 40]],
+  },
+  5: {
+    tall: [[26, 88], [72, 71], [28, 54], [72, 37], [38, 14]],
+    tallCleared: [[26, 88], [72, 71], [28, 54], [72, 37], [38, 22]],
+    wide: [[9, 64], [29, 36], [50, 66], [71, 36], [91, 60]],
+  },
+};
 const LAND_AT_MS = 720;
 const GIVE_UP_MS = 1500;
 const SPARKS = [[-34, -18], [36, -14], [-22, 14], [26, 16], [0, -30]];
 /** Sun glints on the sea, in % of the map, each on its own beat. */
 const GLINTS = [[12, 30, 0], [88, 18, 1.1], [56, 46, 2.2], [10, 72, 0.6], [90, 84, 1.7]];
 
-function trailPath(spots: readonly (readonly [number, number])[], upTo: number): string {
+function trailPath(spots: Spots, upTo: number): string {
   return spots.slice(0, upTo).map(([x, y], i) => {
     if (i === 0) return `M ${x} ${y}`;
     const [px, py] = spots[i - 1];
@@ -68,7 +82,7 @@ function trailPath(spots: readonly (readonly [number, number])[], upTo: number):
   }).join(' ');
 }
 
-function Trail({ spots, done, className, march = '' }: { spots: readonly (readonly [number, number])[]; done: number; className: string; march?: string }) {
+function Trail({ spots, done, className, march = '' }: { spots: Spots; done: number; className: string; march?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}>
       <path d={trailPath(spots, spots.length)} fill="none" className={`stroke-neo-cream ${march}`} strokeWidth={5} strokeDasharray="2 9" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
@@ -128,13 +142,14 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
   }, [note, ready, landed]);
 
   const art = note?.art ?? holiday?.art ?? pickEventTheme(day).art;
-  const tall = mascotAt === modes.length ? TALL_CLEARED : TALL;
+  const layout = LAYOUTS[modes.length + 1] ?? LAYOUTS[5];
+  const tall = mascotAt === modes.length ? layout.tallCleared : layout.tall;
   const spotStyle = (i: number): CSSProperties => {
     const [x, y] = tall[i];
-    const [lx, ly] = WIDE[i];
+    const [lx, ly] = layout.wide[i];
     return { '--x': `${rtl ? 100 - x : x}%`, '--y': `${y}%`, '--lx': `${rtl ? 100 - lx : lx}%`, '--ly': `${ly}%` } as CSSProperties;
   };
-  const mirror = (spots: readonly (readonly [number, number])[]) => (rtl ? spots.map(([x, y]) => [100 - x, y] as const) : spots);
+  const mirror = (spots: Spots) => (rtl ? spots.map(([x, y]) => [100 - x, y] as const) : spots);
   const walked = mascotAt + 1;
 
   const mascot = (
@@ -208,7 +223,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
 
       <div data-testid="secondary-modes" className="relative mx-3 mt-6 min-h-0 flex-1 lg:mx-12 lg:mt-10">
         <Trail spots={mirror(tall)} done={walked} className="lg:hidden" march={animate ? styles.march : ''} />
-        <Trail spots={mirror(WIDE)} done={walked} className="hidden lg:block" march={animate ? styles.march : ''} />
+        <Trail spots={mirror(layout.wide)} done={walked} className="hidden lg:block" march={animate ? styles.march : ''} />
 
         {note && !landed ? (
           <span data-testid="world-cover" aria-hidden="true" className={`pointer-events-none absolute z-30 h-10 w-10 rounded-full ${note.bg} ${styles.spot} ${styles.cover} ${ready ? styles.shrink : ''}`} style={spotStyle(Math.max(0, mascotAt))} />

@@ -132,7 +132,7 @@ describe('WordWheelResults — cross-promo CTA translation + gating', () => {
      * and positively assert the CTA now points somewhere else.
      */
     it('does not offer Word Hunt once it is already played today', async () => {
-      playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: false, connections: true };
+      playedStatus.today = { wordHunt: true, wordWheel: true, wordTower: false, connections: false };
       vi.doMock('@/contexts/LanguageContext', () => ({
         useLanguage: () => ({
           t: (k: string, fb?: unknown) => (typeof fb === 'string' ? fb : k),

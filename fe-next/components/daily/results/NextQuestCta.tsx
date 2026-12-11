@@ -11,9 +11,10 @@ import { cn } from '@/lib/utils';
 import {
   DAILY_MODES,
   dailyModeHref,
+  dailyResultsModeDef,
   pickUnplayedModes,
   playStateFromToday,
-  type DailyModeId,
+  type DailyResultsModeId,
 } from '@/lib/dailyModes';
 import type { Language } from '@/types';
 import { chainPips, markDailyHandoff, type ChainPip } from '@/components/daily/flow/dailyHandoff';
@@ -28,8 +29,11 @@ import type { DayPrizeKind } from '@/lib/daily/dayPrize';
 export const PRIZE_POP_DELAY_MS = 700;
 
 export interface NextQuestCtaProps {
-  /** The mode whose results screen this is — never offered as the next step. */
-  justFinished: DailyModeId;
+  /**
+   * The mode whose results screen this is — never offered as the next step.
+   * Word Tower's own daily is outside the challenge: it hands off to the challenge's first open mode.
+   */
+  justFinished: DailyResultsModeId;
   currentLanguage: Language;
   /** Analytics source, e.g. `word_hunt_results`. */
   source?: string;
@@ -204,7 +208,7 @@ export function NextQuestCta({
     // does not. Share already lives in the hero, so it must not be the only
     // way forward.
     if (continueHref) {
-      const finished = DAILY_MODES.find((candidate) => candidate.id === justFinished);
+      const finished = dailyResultsModeDef(justFinished);
       const accent = ACCENTS[finished?.accent ?? 'purple'];
       return (
         <>
@@ -310,7 +314,7 @@ export function NextQuestCta({
     if (id === justFinished) return true;
     if (id === 'word-hunt') return state.wordHunt !== 'new';
     if (id === 'word-wheel') return state.wordWheel === 'played';
-    return id === 'word-tower' ? state.wordTower : state.connections;
+    return state.connections;
   });
 
   const oneToGo = signedIn && finishingClearsDay(state, mode.id);

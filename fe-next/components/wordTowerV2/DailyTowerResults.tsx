@@ -5,7 +5,6 @@ import { Coins } from '@/components/ui/CoinsIcon';
 import { useRegisterHeaderAudioControl } from '@/contexts/NavigationContext';
 import { DailyResultsHero } from '@/components/daily/results/DailyResultsHero';
 import { DailyScoreboard } from '@/components/daily/results/DailyScoreboard';
-import { DailyRivalsBlock } from '@/components/daily/results/DailyRivalsBlock';
 import { DailyResultsHook } from '@/components/daily/results/DailyResultsHook';
 import { DailyGuestNameSlot } from '@/components/daily/results/DailyGuestNameSlot';
 import type { GuestNameT } from '@/components/daily/results/useGuestNameSave';
@@ -68,9 +67,10 @@ function GoalMeter({ t, daily, coins, floors }: { t: Props['t']; daily: Props['d
 }
 
 /**
- * The daily tower's results: the same dark sheet and hero every daily mode
- * ends on, so finishing the tower reads like finishing the rest of the day.
- * Coins fill in when the server answers — the sheet never waits for it.
+ * The daily tower's results, in the dark sheet and hero the daily modes end on.
+ * The tower's own daily is not part of the daily challenge: no daily-board
+ * rivals here (its own rival towers sit in a fold), and the one next step
+ * points into the challenge. Coins fill in when the server answers.
  */
 export function DailyTowerResults(p: Props) {
   const { t, daily, run } = p;
@@ -235,7 +235,6 @@ export function DailyTowerResults(p: Props) {
             testId="wt2-daily-results-frame"
             maxWidth="lg:max-w-4xl"
             hero={hero}
-            rivals={<DailyRivalsBlock justFinished="word-tower" />}
             primary={p.nextSlot}
             hook={hook}
             board={board}

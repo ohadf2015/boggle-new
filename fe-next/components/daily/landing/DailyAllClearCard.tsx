@@ -7,7 +7,7 @@ import { triggerHaptic } from '@/utils/hapticFeedback';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TodayChestCard } from '../prize/TodayChestCard';
 
-const ALL_DONE = { wordWheel: true, wordHunt: true, wordTower: true, connections: true };
+const ALL_DONE = { wordWheel: true, wordHunt: true, connections: true };
 import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import { StreakFlame } from '@/components/streak/StreakFlame';
 

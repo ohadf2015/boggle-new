@@ -12,7 +12,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
 describe('DailyArrivalCard', () => {
   it('shows step, title and art for the mode', () => {
     const { container } = render(<DailyArrivalCard modeId="connections" />);
-    expect(screen.getByText('daily.journeyStepOf:3/4')).toBeInTheDocument();
+    expect(screen.getByText('daily.journeyStepOf:3/3')).toBeInTheDocument();
     expect(screen.getByText('connections.daily.questTitle')).toBeInTheDocument();
     expect(container.querySelector('img')?.getAttribute('src')).toBe('/daily/modes/connections.webp');
   });
@@ -20,12 +20,12 @@ describe('DailyArrivalCard', () => {
   it('marks the chain with one active pip', () => {
     render(<DailyArrivalCard modeId="word-hunt" />);
     const pips = screen.getByTestId('daily-arrival-pips').children;
-    expect(pips).toHaveLength(4);
+    expect(pips).toHaveLength(3);
     expect(pips[1].getAttribute('data-pip')).toBe('active');
   });
 
   it('has no spinner and no fullscreen opacity entrance', () => {
-    const { container } = render(<DailyArrivalCard modeId="word-tower" />);
+    const { container } = render(<DailyArrivalCard modeId="connections" />);
     expect(container.innerHTML).not.toMatch(/animate-spin|opacity-0/);
   });
 

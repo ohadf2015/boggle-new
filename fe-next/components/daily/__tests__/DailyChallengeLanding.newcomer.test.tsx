@@ -99,13 +99,14 @@ describe('DailyChallengeLanding — newcomer clarity and a simpler hub', () => {
   it('lists each mode exactly once (hero + rows), with no Required/Now chips', () => {
     renderHub();
     expect(screen.queryByTestId('daily-journey')).not.toBeInTheDocument();
-    for (const id of ['word-wheel', 'word-hunt', 'connections', 'word-tower']) {
+    for (const id of ['word-wheel', 'word-hunt', 'connections']) {
       const hits = document.querySelectorAll(`[data-mode="${id}"]`);
       expect(hits).toHaveLength(1);
     }
+    expect(document.querySelector('[data-mode="word-tower"]')).toBeNull();
     expect(screen.queryByText('daily.journeyRequired')).not.toBeInTheDocument();
     expect(screen.queryByText('daily.journeyNow')).not.toBeInTheDocument();
-    expect(screen.getAllByText('daily.hub.bonusTag')).toHaveLength(2);
+    expect(screen.getAllByText('daily.hub.bonusTag')).toHaveLength(1);
   });
 
   it('given the played status is still loading, does not paint a 0/2 bar that jumps later', () => {

@@ -165,9 +165,9 @@ describe('DailyChallengeLanding - Button Layout', () => {
     const secondaryModes = screen.getByTestId('secondary-modes');
     expect(secondaryModes).toBeInTheDocument();
 
-    // There should be 3 secondary rows (all modes except the primary)
+    // There should be 2 secondary rows (all modes except the primary)
     const compactRows = screen.getAllByTestId(/^compact-row-/);
-    expect(compactRows.length).toBe(3);
+    expect(compactRows.length).toBe(2);
   });
 
   it('should render the primary action as a real button', () => {

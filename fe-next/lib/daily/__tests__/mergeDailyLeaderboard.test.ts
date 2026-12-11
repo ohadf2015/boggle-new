@@ -3,17 +3,14 @@ import {
   mergeDailyLeaderboard,
   rankDailyBoard,
   viewDailyBoard,
-  towerPoints,
-  TOWER_METRES_TO_POINTS,
   type MergeInput,
 } from '../mergeDailyLeaderboard';
 
 /**
- * The hub board summed Word Hunt + Word Wheel only, while the hub showed four
- * cards — so two modes were silently missing from "today's top players".
- * These pin the merge across all four, and the two things that make it not a
- * plain sum: Word Tower scores in METRES, and identity has to group an account
- * and a guest differently.
+ * The hub board summed Word Hunt + Word Wheel only, while the hub showed more
+ * cards — so modes were silently missing from "today's top players". These pin
+ * the merge across the three daily modes (Word Tower left the daily challenge),
+ * and that identity has to group an account and a guest differently.
  */
 
 const hunt = (id: string, value: number, name = 'A') => ({
@@ -21,36 +18,17 @@ const hunt = (id: string, value: number, name = 'A') => ({
 });
 
 describe('mergeDailyLeaderboard', () => {
-  it('sums one player across all four modes into a single row', () => {
+  it('sums one player across the three daily modes into a single row', () => {
     const inputs: MergeInput[] = [
       { mode: 'word-hunt', rows: [hunt('p1', 800)] },
       { mode: 'word-wheel', rows: [hunt('p1', 500)] },
       { mode: 'connections', rows: [hunt('p1', 900)] },
-      { mode: 'word-tower', rows: [hunt('p1', 100)] }, // 100m -> 500 pts
     ];
     const [entry] = mergeDailyLeaderboard(inputs);
-    expect(entry.total).toBe(800 + 500 + 900 + 500);
-    expect(entry.byMode).toEqual({
-      'word-hunt': 800, 'word-wheel': 500, connections: 900, 'word-tower': 500,
-    });
-    expect(entry.playedModes).toHaveLength(4);
-  });
-
-  it('converts Word Tower metres to points so the mode is not invisible in the total', () => {
-    // Raw metres would contribute 103 against Word Wheel's ~537 average.
-    expect(towerPoints(103)).toBe(103 * TOWER_METRES_TO_POINTS);
-    expect(towerPoints(0)).toBe(0);
-    expect(towerPoints(null)).toBe(0);
-    expect(towerPoints(undefined)).toBe(0);
-    expect(towerPoints(-5)).toBe(0);
-  });
-
-  it('keeps the raw tower height so the breakdown can show a real unit', () => {
-    const [entry] = mergeDailyLeaderboard([
-      { mode: 'word-tower', rows: [hunt('p1', 42)] },
-    ]);
-    expect(entry.towerHeightM).toBe(42);
-    expect(entry.byMode['word-tower']).toBe(210);
+    expect(entry.total).toBe(800 + 500 + 900);
+    expect(entry.byMode).toEqual({ 'word-hunt': 800, 'word-wheel': 500, connections: 900 });
+    expect(entry.playedModes).toHaveLength(3);
+    expect(entry).not.toHaveProperty('towerHeightM');
   });
 
   it('reports 0 for a mode the player has not played, and does not claim they played it', () => {

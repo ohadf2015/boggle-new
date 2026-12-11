@@ -1,5 +1,2 @@
-import { DailyArrivalCard } from '@/components/daily/flow/DailyArrivalCard';
-
-export default function Loading() {
-  return <DailyArrivalCard modeId="word-tower" />;
-}
+// Word Tower's own daily climb is not part of the daily challenge: no step card.
+export { default } from '@/components/ui/RouteLoading';

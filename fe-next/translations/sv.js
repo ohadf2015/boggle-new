@@ -11367,8 +11367,8 @@ const sv = {
     "aPlayer": "En spelare",
     "modesPlayedCount": "{count} av 4 spel idag",
     "nextUp": "Härnäst",
-    "dayPrize": {"title": "Dagen klar!", "titlePerfect": "Perfekt dag!", "ready": "Din prislåda är redo", "readyPerfect": "Alla fyra klara. Bonuslåda upplåst", "tapToOpen": "Tryck för att öppna", "open": "Öppna", "opening": "Öppnar...", "later": "Senare", "collect": "Hämta", "coins": "+{coins} mynt", "xp": "+{xp} XP", "notYet": "Klara dagens två pussel för att öppna den", "failed": "Kunde inte öppna just nu. Försök igen från dagliga sidan", "tier": {"common": "Snyggt!", "lucky": "Tur!", "jackpot": "Jackpot!"}, "todayLine": "Bra jobbat i dag.", "odds": "Lådans odds: {common}% Snyggt · {lucky}% Tur · {jackpot}% Jackpot", "hubReady": "Dagens prislåda väntar", "hubReadyPerfect": "Din perfekta-dagen-låda väntar", "hubOpened": "Dagens låda: +{coins} mynt", "hubOpenedPerfect": "Perfekt dag-låda: +{coins} mynt", "oneToGo": "1 kvar till dagens pris", "guestNudge": "Logga in för att öppna en daglig prislåda, upp till {coins} mynt"},
-    "todayChest": {"title": "Dagens kista", "and": " och ", "locked": "Klara {modes} för att öppna den", "progress": "{done}/{total}", "ready": "Dagens kista är redo", "readyBig": "Stor kista redo: alla fyra klara!", "upgradeHint": "Klara bonuspusslen först för en större kista", "opened": "Dagens kista: +{coins} mynt", "alreadyOpen": "Du har redan öppnat dagens kista. Kom tillbaka i morgon för en ny.", "upgradeLater": "Eller klara bonuspusslen först för en större kista.", "next": "Nästa om {time}"},
+    "dayPrize": {"title": "Dagen klar!", "titlePerfect": "Perfekt dag!", "ready": "Din prislåda är redo", "readyPerfect": "Alla tre klara. Bonuslåda upplåst", "tapToOpen": "Tryck för att öppna", "open": "Öppna", "opening": "Öppnar...", "later": "Senare", "collect": "Hämta", "coins": "+{coins} mynt", "xp": "+{xp} XP", "notYet": "Klara dagens två pussel för att öppna den", "failed": "Kunde inte öppna just nu. Försök igen från dagliga sidan", "tier": {"common": "Snyggt!", "lucky": "Tur!", "jackpot": "Jackpot!"}, "todayLine": "Bra jobbat i dag.", "odds": "Lådans odds: {common}% Snyggt · {lucky}% Tur · {jackpot}% Jackpot", "hubReady": "Dagens prislåda väntar", "hubReadyPerfect": "Din perfekta-dagen-låda väntar", "hubOpened": "Dagens låda: +{coins} mynt", "hubOpenedPerfect": "Perfekt dag-låda: +{coins} mynt", "oneToGo": "1 kvar till dagens pris", "guestNudge": "Logga in för att öppna en daglig prislåda, upp till {coins} mynt"},
+    "todayChest": {"title": "Dagens kista", "and": " och ", "locked": "Klara {modes} för att öppna den", "progress": "{done}/{total}", "ready": "Dagens kista är redo", "readyBig": "Stor kista redo: alla tre klara!", "upgradeHint": "Klara bonuspusslet först för en större kista", "opened": "Dagens kista: +{coins} mynt", "alreadyOpen": "Du har redan öppnat dagens kista. Kom tillbaka i morgon för en ny.", "upgradeLater": "Eller klara bonuspusslet först för en större kista.", "next": "Nästa om {time}"},
     "allClearToday": "Klart för idag — vi ses i morgon",
     "allClear": {
       "title": "Allt klart!",
@@ -11710,7 +11710,7 @@ const sv = {
 "timed": "På tid",
 "noTimer": "Ingen tidsgräns",
 "progressLabel": "Dagens framsteg",
-"requiredDone": "Dagens två är klara! Bonuspusslen är extra.",
+"requiredDone": "Dagens två är klara! Bonuspusslet är extra.",
 "pastPuzzles": "Missat en dag? Tidigare pussel"
 },
 "archivePage": { "backToHub": "Tillbaka till dagens pussel",

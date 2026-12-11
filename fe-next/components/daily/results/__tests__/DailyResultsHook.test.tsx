@@ -50,7 +50,16 @@ describe('DailyResultsHook', () => {
 
   it('Given the score post has not landed, Then the mode just finished already counts toward today', () => {
     renderHook();
-    expect(screen.getByTestId('daily-trail-count')).toHaveTextContent('2/4');
+    expect(screen.getByTestId('daily-trail-count')).toHaveTextContent('2/3');
+  });
+
+  it('Given Word Tower\'s own daily results, Then the climb does not count toward the daily challenge', () => {
+    render(
+      <LanguageProvider initialLanguage="en">
+        <DailyResultsHook mode="word-tower" score={12} />
+      </LanguageProvider>,
+    );
+    expect(screen.getByTestId('daily-trail-count')).toHaveTextContent('1/3');
   });
 
   it('Given any finish, Then it says when the next dailies arrive', () => {

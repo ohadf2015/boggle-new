@@ -12,13 +12,12 @@ const MISSING_CALLER_REFRESH_MS = 2_000;
 
 const IDENTITY = 'player_id, guest_fingerprint, display_name, avatar_emoji, avatar_color, language';
 
-/* Three modes read their LEADERBOARD VIEW (keeps identity and joins custom_avatar
+/* Word Hunt and Word Wheel read their LEADERBOARD VIEW (keeps identity and joins custom_avatar
    off the profile). Connections reads its base table: its public view strips
    identity, so rows could not be attributed to a player. */
 const SOURCES: Array<{ mode: MergeInput['mode']; table: string; metric: string; columns: string; doneAt: string }> = [
   { mode: 'word-hunt', table: 'daily_word_hunt_leaderboard', metric: 'efficiency_score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, avatar_image, country_code, completed_at, efficiency_score` },
   { mode: 'word-wheel', table: 'daily_word_wheel_leaderboard', metric: 'score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, avatar_image, country_code, completed_at, score` },
-  { mode: 'word-tower', table: 'daily_word_tower_leaderboard', metric: 'best_height_m', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, country_code, completed_at, best_height_m` },
   { mode: 'connections', table: 'connections_daily_scores', metric: 'score', doneAt: 'updated_at', columns: `${IDENTITY}, avatar_image, updated_at, score` },
 ];
 

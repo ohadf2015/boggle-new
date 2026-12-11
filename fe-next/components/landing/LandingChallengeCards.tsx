@@ -186,17 +186,12 @@ export function LandingChallengeCards({
       .filter((m) => SP_MODES.has(m))
       .filter((m) => !(featurePractice && m === 'practice'))
       .filter((m) => !(hideAdventure && m === 'adventure'));
-    // Feature Adventure and Word Tower V2 prominently (first in the solo section).
-    const featured: LandingCardKey[] = [];
-    const other: LandingCardKey[] = [];
-    for (const mode of filtered) {
-      if (mode === 'adventure' || mode === 'wordTowerV2') {
-        featured.push(mode);
-      } else {
-        other.push(mode);
-      }
-    }
-    return [...featured, ...other];
+    // Feature Adventure first in the solo section; Word Tower is kept but no
+    // longer featured (owner's call, 2026-12), so it closes the section.
+    const featured = filtered.filter((m) => m === 'adventure');
+    const last = filtered.filter((m) => m === 'wordTowerV2');
+    const other = filtered.filter((m) => m !== 'adventure' && m !== 'wordTowerV2');
+    return [...featured, ...other, ...last];
   })();
 
 
@@ -214,7 +209,7 @@ export function LandingChallengeCards({
       if (TRACK_SELECTED.has(key)) trackModeSelected(key as never, 'home');
       trackLandingCtaClick('mode_card', { mode: key, variant: meta.variant, ...(featured && { featured: true }) });
       // Track featured mode card engagement for promoted modes.
-      if (key === 'adventure' || key === 'wordTowerV2') {
+      if (key === 'adventure') {
         trackGrowthEvent('featured_mode_card_clicked', {
           mode: key,
           surface: 'home',

@@ -1,8 +1,8 @@
 /**
  * Hub progress counts Connections and all daily modes.
  *
- * The /N progress bar on the daily hub must show correct counts for all modes:
- * hunt + wheel + tower + connections = /4 total. The indicator increments when
+ * The hub lists hunt + wheel + connections (Word Tower left the daily
+ * challenge); the /N progress bar counts the two required ones. The indicator increments when
  * each mode is completed and decrements only per UTC day (modes reset daily).
  * Connections uses localStorage marker (hasPlayedConnectionsToday from lib/connections/dailyClient).
  */
@@ -123,7 +123,7 @@ function renderHub() {
   );
 }
 
-describe('DailyChallengeLanding — progress counts the required quests; Word Tower is a last, optional bonus', () => {
+describe('DailyChallengeLanding — progress counts the required quests; Connections is the optional bonus', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     window.localStorage.clear();
@@ -136,18 +136,16 @@ describe('DailyChallengeLanding — progress counts the required quests; Word To
     expect(bar).toHaveAttribute('aria-valuemax', '2');
   });
 
-  it('lists Word Tower last among the quests, tagged as a bonus', async () => {
+  it('lists Connections last among the quests, tagged as the bonus; no Word Tower row', async () => {
     renderHub();
     const secondary = await screen.findByTestId('secondary-modes');
     const rows = Array.from(secondary.querySelectorAll('[data-testid^="compact-row-"]'));
     expect(rows.map((r) => r.getAttribute('data-testid'))).toEqual([
       'compact-row-yellow',
       'compact-row-purple',
-      'compact-row-cyan',
     ]);
     expect(rows[0]).not.toHaveTextContent(/bonus/i);
     expect(rows[1]).toHaveTextContent(/bonus/i);
-    expect(rows[2]).toHaveTextContent(/bonus/i);
   });
 
   it('renders primary hero card and secondary modes', async () => {
@@ -177,12 +175,12 @@ describe('DailyChallengeLanding — progress counts the required quests; Word To
     const bar = await screen.findByTestId('xp-progress-bar');
     expect(bar).toHaveAttribute('aria-valuemax', '2');
 
-    // Verify all 4 modes are present:
+    // Verify all 3 modes are present:
     // Primary: quest-card-word-hunt
     await screen.findByTestId('quest-card-word-hunt');
-    // Secondary compact rows for the other 3
+    // Secondary compact rows for the other 2
     const compactRows = screen.getAllByTestId(/^compact-row-/);
-    expect(compactRows.length).toBe(3);
+    expect(compactRows.length).toBe(2);
   });
 
   it('ignores stale Connections localStorage marker from previous day', async () => {

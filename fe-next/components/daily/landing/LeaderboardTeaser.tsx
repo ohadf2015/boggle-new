@@ -47,14 +47,13 @@ const RANK_STYLES = [
  * Today's top players across the WHOLE daily challenge.
  *
  * Previously this fetched the Word Hunt and Word Wheel boards and summed them
- * client-side — 2 of the 4 modes the hub shows, so Word Tower and Connections
- * were silently missing and the header had to name its own scope to stay
- * honest. It now reads one server-merged endpoint covering all four, which is
- * also the only way to include Connections: its public board exposes no player
- * identity, so a client cannot join it to anything.
+ * client-side, so Connections was silently missing and the header had to name
+ * its own scope to stay honest. It now reads one server-merged endpoint
+ * covering every daily mode, which is also the only way to include
+ * Connections: its public board exposes no player identity, so a client cannot
+ * join it to anything.
  *
- * Tapping a row opens what that player scored in each mode. Word Tower scores
- * in metres, so its points are shown with the real height beside them.
+ * Tapping a row opens what that player scored in each mode.
  * Tapping a player's avatar or name opens their summary card instead.
  */
 export function LeaderboardTeaser({ onViewFull }: LeaderboardTeaserProps) {
@@ -182,16 +181,12 @@ export function LeaderboardTeaser({ onViewFull }: LeaderboardTeaserProps) {
                         {entry.name || t('daily.aPlayer')}
                       </span>
                     </PlayerSummaryTrigger>
-                    {/* Each game's REAL score, beside the combined total — the total
-                        alone (with tower metres converted to points) read as
-                        points nobody actually scored. */}
+                    {/* Each game's REAL score, beside the combined total. */}
                     <div className="flex flex-wrap items-center gap-x-2 text-[10px] text-neo-white/60 tabular-nums">
                       {DAILY_MODES.filter((m) => entry.playedModes?.includes(m.id)).map((m) => (
                         <span key={m.id} className="inline-flex items-center gap-1" title={t(m.titleKey)}>
                           <span className={cn('w-1.5 h-1.5 rounded-full', MODE_DOT[m.id])} aria-hidden="true" />
-                          {m.id === 'word-tower' && entry.towerHeightM != null
-                            ? `${Math.round(entry.towerHeightM)}m`
-                            : (entry.byMode?.[m.id] ?? 0).toLocaleString()}
+                          {(entry.byMode?.[m.id] ?? 0).toLocaleString()}
                         </span>
                       ))}
                     </div>
@@ -232,12 +227,6 @@ export function LeaderboardTeaser({ onViewFull }: LeaderboardTeaserProps) {
                           {played ? (
                             <span className="font-bold tabular-nums text-neo-white">
                               {points.toLocaleString()}
-                              {/* Tower scores in metres; show the real unit next to its points. */}
-                              {mode.id === 'word-tower' && entry.towerHeightM != null && (
-                                <span className="ms-1 font-normal text-neo-white/60">
-                                  ({Math.round(entry.towerHeightM)}m)
-                                </span>
-                              )}
                             </span>
                           ) : (
                             // A bare 0 reads as "played it and scored nothing".

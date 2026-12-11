@@ -181,10 +181,10 @@ describe('V2Results — daily tower', () => {
     expect(row.closest('[data-scoreboard-group]')?.getAttribute('data-scoreboard-group')).toBe('hook');
   });
 
-  it('given the sheet, then it is the shared scoreboard: hero, next quest, hook, board — one primary', () => {
+  it('given the sheet, then it is the shared scoreboard: hero, next quest, hook, board — one primary, no daily-board rivals', () => {
     daily();
     const groups = [...document.querySelectorAll('[data-scoreboard-group]')].map((g) => g.getAttribute('data-scoreboard-group'));
-    expect(groups).toEqual(['hero', 'rivals', 'primary', 'hook', 'board']);
+    expect(groups).toEqual(['hero', 'primary', 'hook', 'board']);
     expect(document.querySelectorAll('[data-results-primary]')).toHaveLength(1);
     expect(screen.getByTestId('next-quest').closest('[data-results-primary]')).not.toBeNull();
   });

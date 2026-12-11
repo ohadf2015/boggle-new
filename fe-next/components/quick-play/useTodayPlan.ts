@@ -19,14 +19,10 @@ export function useTodayPlan(locale: string, mode: string): QuickTodayPlanState 
   const played = useDailyPlayedStatus();
   // The hub's own streak source (server when signed in, this device for a guest).
   const streak = played.loading ? 0 : played.streak.current;
-  const { wordHunt, wordWheel, wordTower, connections } = played.today;
+  const { wordHunt, wordWheel, connections } = played.today;
   const plan = useMemo(
-    () =>
-      buildTodayPlan(
-        { 'word-hunt': wordHunt, 'word-wheel': wordWheel, 'word-tower': wordTower, connections },
-        locale,
-      ),
-    [wordHunt, wordWheel, wordTower, connections, locale],
+    () => buildTodayPlan({ 'word-hunt': wordHunt, 'word-wheel': wordWheel, connections }, locale),
+    [wordHunt, wordWheel, connections, locale],
   );
   const next = played.loading ? null : plan.next;
 

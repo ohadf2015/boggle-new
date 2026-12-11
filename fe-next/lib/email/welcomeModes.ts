@@ -37,11 +37,11 @@ export interface WelcomeEmailMode {
 /**
  * The promoted public set, in email order. Mirrors the landing FEATURED_MODES
  * minus admin-gated modes and minus `crossword` (not yet public to all players).
- * `adventure` and `wordTowerV2` lead (now GA); `daily` follows as the habit hook.
+ * `adventure` leads; `daily` follows as the habit hook. `wordTowerV2` is kept
+ * but no longer featured (2026-12), so it comes last.
  */
 export const PUBLIC_WELCOME_MODE_ORDER = [
   'adventure',
-  'wordTowerV2',
   'arena',
   'daily',
   'blast',
@@ -49,6 +49,7 @@ export const PUBLIC_WELCOME_MODE_ORDER = [
   'wordCraft',
   'brainGym',
   'practice',
+  'wordTowerV2',
 ] as const;
 
 /** `daily` is not in MODE_META (it renders as a banner) — its email metadata. */
