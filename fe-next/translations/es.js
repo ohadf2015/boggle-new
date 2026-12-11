@@ -23054,7 +23054,13 @@ const es = {
       "roundByRound": "Ronda a ronda",
       "roundShort": "R{n}",
       "total": "Total",
-      "player": "Jugador"
+      "player": "Jugador",
+      "verdictYouWon": "¡Te la llevaste!",
+      "verdictTheyWon": "¡{name} se la lleva!",
+      "verdictTheyWonSeries": "¡{name} gana la serie!",
+      "verdictYourPlace": "Quedaste #{rank} de {total}",
+      "playerReady": "{name} está dentro",
+      "playerWaiting": "Esperando a {name}"
     }
   },
   "eduStudent": {

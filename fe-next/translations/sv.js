@@ -23042,7 +23042,13 @@ const sv = {
       "roundByRound": "Runda för runda",
       "roundShort": "R{n}",
       "total": "Totalt",
-      "player": "Spelare"
+      "player": "Spelare",
+      "verdictYouWon": "Du tog den!",
+      "verdictTheyWon": "{name} tar hem den!",
+      "verdictTheyWonSeries": "{name} vinner serien!",
+      "verdictYourPlace": "Du är #{rank} av {total}",
+      "playerReady": "{name} är med",
+      "playerWaiting": "Väntar på {name}"
     }
   },
   "eduStudent": {

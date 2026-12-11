@@ -3,9 +3,12 @@
 import { getModePresentation, type ModeColorFamily } from '@/lib/multiplayer/modePresentation';
 import type { GameModeOption } from '@/components/GameModeSelector';
 import { FALLBACK_MODE_ICON, MODE_ICONS } from '../round/roundModes';
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { PressSurface } from '@/components/motion/PressSurface';
 import { PopIn } from '@/components/motion/PopIn';
 import { cn } from '@/lib/utils';
+import { MpSheet } from '../shell/MpSheet';
 
 type TFn = (key: string, params?: Record<string, string | number>) => string;
 
@@ -25,78 +28,109 @@ export interface NextModeOption {
   labelKey: string;
 }
 
-/** The next-round modes a host can pick from results; the server relay accepts exactly these. */
-export const NEXT_MODES: GameModeOption[] = ['word-hunt', 'classic', 'wheel-rush', 'blast', 'random'];
+/** The next-round modes a host can pick from results (a subset of what the server relay accepts). */
+export const NEXT_MODES: GameModeOption[] = ['classic', 'word-hunt', 'wheel-rush', 'blast'];
 
 export const BOARD_NEXT_OPTIONS: NextModeOption[] = NEXT_MODES.map((id) => {
   const p = getModePresentation(id);
   return { id, color: p.color, icon: p.icon, labelKey: p.labelKey };
 });
 
-export interface MpNextModeCardProps {
+export interface MpNextModeChipProps {
   /** The upcoming mode; null for a joiner before the host's pick arrives. */
   mode: string | null;
   options?: NextModeOption[];
-  /** Host (or teacher): pick with one tap. Without it the viewer just sees the pick. */
+  /** Host (or teacher): the chip opens a picker. Without it the viewer just sees the pick. */
   onChange?: (mode: string) => void;
+  /** The picker opened / closed (the stage holds the auto-advance while it is open). */
+  onOpenChange?: (open: boolean) => void;
   t: TFn;
   className?: string;
 }
 
-/** Host: one row of mode chips above START. Joiner: the pick, popping in each time it changes. */
-export function MpNextModeCard({ mode, options = BOARD_NEXT_OPTIONS, onChange, t, className }: MpNextModeCardProps) {
-  if (onChange) {
-    return (
-      <div data-testid="mp-next-mode" data-mode={mode ?? ''} className={cn('flex flex-col gap-[calc(6px*var(--mp-u,1))]', className)}>
-        <span id="mp-next-mode-label" className="text-center font-neo-display text-[calc(11px*var(--mp-u,1))] font-bold uppercase tracking-widest text-neo-white/60">
-          {t('mpUi.results.nextLabel')}
+/**
+ * NEXT UP as one small chip beside the CTA. Host: tap it to open the picker
+ * (one tap picks and closes). Joiner: the host's pick, popping in each time it
+ * changes, or "host is picking" until it lands.
+ */
+export function MpNextModeChip({ mode, options = BOARD_NEXT_OPTIONS, onChange, onOpenChange, t, className }: MpNextModeChipProps) {
+  const [open, setOpen] = useState(false);
+  const setPicker = (next: boolean) => {
+    setOpen(next);
+    onOpenChange?.(next);
+  };
+  const p = mode ? getModePresentation(mode) : null;
+  const o = options.find((x) => x.id === mode) ?? (p ? { id: mode as string, color: p.color, icon: p.icon, labelKey: p.labelKey } : null);
+  const Icon = o ? MODE_ICONS[o.icon] ?? FALLBACK_MODE_ICON : FALLBACK_MODE_ICON;
+  const face = (
+    <>
+      <span className={cn('shrink-0 grid place-items-center rounded-full border-2 border-neo-black w-[calc(24px*var(--mp-u,1))] h-[calc(24px*var(--mp-u,1))]', o ? MODE_TONE[o.color].icon : 'bg-neo-navy text-neo-white/70')}>
+        <Icon aria-hidden="true" className="w-[calc(14px*var(--mp-u,1))] h-[calc(14px*var(--mp-u,1))]" />
+      </span>
+      <span className="min-w-0 flex flex-col items-start leading-none">
+        <span className="text-[calc(9px*var(--mp-u,1))] tracking-widest text-neo-white/60">{t('mpUi.results.nextUp')}</span>
+        <span className={cn('max-w-full truncate font-neo-display text-[calc(12px*var(--mp-u,1))]', o ? MODE_TONE[o.color].text : 'text-neo-white/70')}>
+          {o ? t(o.labelKey) : t('mpUi.results.hostPicking')}
         </span>
-        <div role="radiogroup" aria-labelledby="mp-next-mode-label" className="relative flex gap-[calc(6px*var(--mp-u,1))] overflow-x-auto px-0.5 pb-1.5 pt-0.5 [scrollbar-width:none]">
-          {options.map((o) => {
-            const active = o.id === mode;
-            const Icon = MODE_ICONS[o.icon] ?? FALLBACK_MODE_ICON;
-            return (
-              <PressSurface
-                key={o.id}
-                role="radio"
-                aria-checked={active}
-                data-testid={`mp-next-mode-option-${o.id}`}
-                lip={active ? 4 : 2}
-                onClick={() => onChange(o.id)}
-                className={cn(
-                  'flex-1 shrink-0 min-w-[calc(62px*var(--mp-u,1))] flex flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-1 py-[calc(6px*var(--mp-u,1))]',
-                  active ? cn(MODE_TONE[o.color].icon, 'border-neo-black') : 'border-neo-cream/25 bg-neo-navy-light text-neo-white/80 shadow-neo-black/60',
-                )}
-              >
-                <Icon aria-hidden="true" className="w-[calc(20px*var(--mp-u,1))] h-[calc(20px*var(--mp-u,1))]" />
-                <span className="max-w-full line-clamp-2 break-words text-center font-neo-display text-[calc(10px*var(--mp-u,1))] font-bold uppercase leading-[1.1]">{t(o.labelKey)}</span>
-              </PressSurface>
-            );
-          })}
-        </div>
+      </span>
+    </>
+  );
+  const chip = cn(
+    'inline-flex items-center max-w-full min-w-0 rounded-full border-2 bg-neo-navy-light ps-1 pe-2.5 h-[calc(40px*var(--mp-u,1))] gap-[calc(6px*var(--mp-u,1))] font-bold uppercase',
+    o ? MODE_TONE[o.color].card : 'border-neo-cream/40',
+  );
+
+  if (!onChange) {
+    return (
+      <div data-testid="mp-next-mode" data-mode={mode ?? ''} role="status" aria-live="polite" className={cn('min-w-0', className)}>
+        <PopIn key={mode ?? 'pending'} className={chip}>{face}</PopIn>
       </div>
     );
   }
 
-  const o = options.find((x) => x.id === mode);
-  const Icon = o ? MODE_ICONS[o.icon] ?? FALLBACK_MODE_ICON : FALLBACK_MODE_ICON;
   return (
-    <div data-testid="mp-next-mode" data-mode={mode ?? ''} role="status" aria-live="polite" className={cn('flex justify-center', className)}>
-      <PopIn
-        key={mode ?? 'pending'}
-        className={cn(
-          'inline-flex items-center max-w-full min-w-0 rounded-full border-2 bg-neo-navy-light ps-1 pe-3 h-[calc(32px*var(--mp-u,1))] gap-[calc(6px*var(--mp-u,1))] text-[calc(12px*var(--mp-u,1))] font-bold uppercase',
-          o ? MODE_TONE[o.color].card : 'border-neo-cream/30',
-        )}
+    <div data-testid="mp-next-mode" data-mode={mode ?? ''} className={cn('min-w-0', className)}>
+      <PressSurface
+        aria-haspopup="dialog"
+        aria-label={`${t('mpUi.results.chooseMode')}: ${o ? t(o.labelKey) : ''}`}
+        lip={2}
+        onClick={() => setPicker(true)}
+        className={chip}
       >
-        <span className={cn('shrink-0 grid place-items-center rounded-full border-2 border-neo-black w-[calc(24px*var(--mp-u,1))] h-[calc(24px*var(--mp-u,1))]', o ? MODE_TONE[o.color].icon : 'bg-neo-navy text-neo-white/70')}>
-          <Icon aria-hidden="true" className="w-[calc(14px*var(--mp-u,1))] h-[calc(14px*var(--mp-u,1))]" />
-        </span>
-        <span className="shrink-0 tracking-wider text-neo-white/70">{t('mpUi.results.nextUp')}</span>
-        <span className={cn('font-neo-display truncate', o ? MODE_TONE[o.color].text : 'text-neo-white/70')}>
-          {o ? t(o.labelKey) : t('mpUi.results.hostPicking')}
-        </span>
-      </PopIn>
+        {face}
+        <ChevronDown aria-hidden="true" className="shrink-0 w-4 h-4 text-neo-white/70" />
+      </PressSurface>
+      {open && (
+        <MpSheet open onClose={() => setPicker(false)} title={t('mpUi.results.chooseMode')} testId="mp-next-mode-picker">
+          <div role="radiogroup" aria-label={t('mpUi.results.chooseMode')} className="grid grid-cols-2 gap-3 pb-2">
+            {options.map((opt, i) => {
+              const active = opt.id === mode;
+              const OptIcon = MODE_ICONS[opt.icon] ?? FALLBACK_MODE_ICON;
+              return (
+                <PopIn key={opt.id} index={i}>
+                  <PressSurface
+                    role="radio"
+                    aria-checked={active}
+                    data-testid={`mp-next-mode-option-${opt.id}`}
+                    lip={active ? 4 : 2}
+                    onClick={() => {
+                      onChange(opt.id);
+                      setPicker(false);
+                    }}
+                    className={cn(
+                      'w-full min-h-[72px] flex flex-col items-center justify-center gap-1 rounded-2xl border-2 px-2 py-2',
+                      active ? cn(MODE_TONE[opt.color].icon, 'border-neo-black') : cn('bg-neo-navy-light text-neo-white', MODE_TONE[opt.color].card),
+                    )}
+                  >
+                    <OptIcon aria-hidden="true" className="w-6 h-6" />
+                    <span className="max-w-full line-clamp-2 break-words text-center font-neo-display text-sm font-bold uppercase leading-tight">{t(opt.labelKey)}</span>
+                  </PressSurface>
+                </PopIn>
+              );
+            })}
+          </div>
+        </MpSheet>
+      )}
     </div>
   );
 }

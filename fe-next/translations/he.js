@@ -23003,7 +23003,13 @@ const he = {
       "roundByRound": "סיבוב אחר סיבוב",
       "roundShort": "ס׳{n}",
       "total": "סה״כ",
-      "player": "שחקן"
+      "player": "שחקן",
+      "verdictYouWon": "ניצחת!",
+      "verdictTheyWon": "הניצחון של {name}!",
+      "verdictTheyWonSeries": "הסדרה של {name}!",
+      "verdictYourPlace": "המקום שלך: #{rank} מתוך {total}",
+      "playerReady": "{name} בפנים",
+      "playerWaiting": "מחכים ל-{name}"
     }
   },
   "eduStudent": {

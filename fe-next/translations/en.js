@@ -22071,7 +22071,13 @@ const en = {
       "roundByRound": "Round by round",
       "roundShort": "R{n}",
       "total": "Total",
-      "player": "Player"
+      "player": "Player",
+      "verdictYouWon": "You took it!",
+      "verdictTheyWon": "{name} takes it!",
+      "verdictTheyWonSeries": "{name} wins the series!",
+      "verdictYourPlace": "You're #{rank} of {total}",
+      "playerReady": "{name} is in",
+      "playerWaiting": "Waiting on {name}"
     }
   },
   "eduStudent": {

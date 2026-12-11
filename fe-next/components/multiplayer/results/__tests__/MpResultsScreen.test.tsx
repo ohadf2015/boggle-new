@@ -210,10 +210,11 @@ describe('MpResultsScreen', () => {
     expect(screen.getByTestId('mp-next-mode').getAttribute('data-mode')).toBe('blast');
   });
 
-  it('intermission host: one tap on a mode chip picks it and tells the room', () => {
+  it('intermission host: the NEXT UP chip opens the picker, and one tap picks a mode and tells the room', () => {
     useGameStore.getState().setHostSelectedGameMode('classic');
     const { socket } = renderScreen({ isHost: true });
     skip();
+    fireEvent.click(within(screen.getByTestId('mp-next-mode')).getByRole('button'));
     fireEvent.click(screen.getByTestId('mp-next-mode-option-blast'));
     expect(screen.getByTestId('mp-next-mode').getAttribute('data-mode')).toBe('blast');
     expect(socket.emit).toHaveBeenCalledWith('updateNextMode', { gameCode: 'ROOM12', mode: 'blast' });

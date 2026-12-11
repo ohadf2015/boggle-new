@@ -8,12 +8,12 @@ const t = (k: string) => k;
 
 describe('classroom host results exit', () => {
   it('the final footer can label its exit "back to class"', () => {
-    render(<MpFinalFooter isHost isReady={false} onRematch={vi.fn()} onLeave={vi.fn()} onShare={vi.fn()} leaveKey="mpUi.results.backToClass" t={t} />);
+    render(<MpFinalFooter isHost isReady={false} onRematch={vi.fn()} onLeave={vi.fn()} leaveKey="mpUi.results.backToClass" t={t} />);
     expect(screen.getByTestId('mp-results-leave')).toHaveTextContent('mpUi.results.backToClass');
   });
 
   it('an arcade room leaves from the header, not the footer', () => {
-    render(<MpFinalFooter isHost isReady={false} onRematch={vi.fn()} onLeave={vi.fn()} onShare={vi.fn()} t={t} />);
+    render(<MpFinalFooter isHost isReady={false} onRematch={vi.fn()} onLeave={vi.fn()} t={t} />);
     expect(screen.queryByTestId('mp-results-leave')).toBeNull();
   });
 

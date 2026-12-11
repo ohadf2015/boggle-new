@@ -23042,7 +23042,13 @@ const ja = {
       "roundByRound": "ラウンド別",
       "roundShort": "R{n}",
       "total": "合計",
-      "player": "プレイヤー"
+      "player": "プレイヤー",
+      "verdictYouWon": "あなたの勝ち！",
+      "verdictTheyWon": "{name}の勝ち！",
+      "verdictTheyWonSeries": "{name}がシリーズ優勝！",
+      "verdictYourPlace": "{total}人中{rank}位",
+      "playerReady": "{name}は準備OK",
+      "playerWaiting": "{name}を待っています"
     }
   },
   "eduStudent": {

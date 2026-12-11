@@ -4,21 +4,24 @@ import { mpH2hRival } from '@/lib/rivals/pickers';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useReducedMotion } from 'framer-motion';
-import { ChevronRight, ListOrdered, Trophy } from 'lucide-react';
+import { ChevronRight, ListOrdered } from 'lucide-react';
 import { DirectionalIcon } from '@/components/ui/DirectionalIcon';
 import { MpScreen } from '../shell/MpScreen';
 import { AmbientBackdrop } from '@/components/motion/AmbientBackdrop';
 import { ResultsModals } from '@/components/results/ResultsModals';
 import { PostRoundSummary } from '@/components/results/PostRoundSummary';
 import ResultsBannerSlot from '@/components/ads/ResultsBannerSlot';
-import InlineSignupCard from '@/components/auth/InlineSignupCard';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { SERIES_TOTAL_GAMES } from '@/hooks/useSeriesTracker';
 import type { GameModeOption } from '@/components/GameModeSelector';
 import { cn } from '@/lib/utils';
 import { buildMpStandings, podiumTier } from './mpStandings';
-import { guestAskPlan, nextModeForViewer, pickBestWord, pickVisibleRows, readyTally, seriesLadder, seriesPlacing, showInlineSignup } from './mpResultsView';
-import { challengeTapDestination } from './challengeTap';
+import { guestAskPlan, nextModeForViewer, pickBestWord, pickVisibleRows, readyTally, seriesLadder, seriesPlacing } from './mpResultsView';
+import { reactionAnchorX, readyRoster, verdictLine } from './mpResultsLive';
+import { MpVerdictLine } from './MpVerdictLine';
+import { MpResultsCtaBar } from './MpResultsCtaBar';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { useMpResultsShare } from './useMpResultsShare';
 import { MpPodium } from './MpPodium';
 import { MpDetailsExtras } from './MpDetailsExtras';
 import { ResultsSocialSlot } from '@/components/results/ResultsSocialSlot';
@@ -36,13 +39,12 @@ import { MpMyCard } from './MpMyCard';
 import { pickBestMissedWord } from '@/components/results/bestMissedWord';
 import { useClassroomPressure } from '@/hooks/gameState/classroomPressureStore';
 import { isLeaderboardHidden } from '@/shared/utils/classroomPressure';
-import { MpNextModeCard } from './MpNextModeCard';
+import { MpNextModeChip } from './MpNextModeCard';
 import { MpResultsReactionBar } from './MpResultsReactionBar';
 import { MpFinalFooter, MpIntermissionFooter } from './MpResultsFooter';
 import { useMpBrag } from './MpBragStrip';
 import { MpGuestAddPromptProvider } from './MpGuestAddChip';
 import MpResultsDetails from './MpResultsDetails';
-import { useFriends } from '@/hooks/useFriends';
 import ChestRewardCta from '@/components/education/economy/ChestRewardCta';
 import { rewardRoundId } from '@/shared/constants/classroomEconomy';
 import RoundShop from '@/components/education/economy/RoundShop';
@@ -69,7 +71,6 @@ const MultiplayerSignupSheet = dynamic(() => import('@/components/auth/Multiplay
 const SignupToast = dynamic(() => import('@/components/auth/SignupToast'), { ssr: false });
 const CrazyGamesBanner = dynamic(() => import('@/components/CrazyGamesBanner'), { ssr: false });
 const FloatingReaction = dynamic(() => import('@/components/game/QuickReactions').then((m) => m.FloatingReaction), { ssr: false });
-const MmrChangeBadge = dynamic(() => import('@/components/results/MmrChangeBadge'), { ssr: false });
 
 /** Podium (3) + up to 2 rows below it; in a bigger room I stay visible. */
 const MAX_ROWS = 5;
@@ -78,8 +79,11 @@ const NO_CHAMPIONS: readonly string[] = [];
 const NUDGE_DELAY_MS = 4000;
 
 /**
- * The results show: TIME! → standings rise last → 1st → my card rolls → footer.
- * One screen, zero page scroll; everything else is behind DETAILS.
+ * The results show: TIME! → standings rise last → 1st (the verdict lands with
+ * it) → my card rolls → the one CTA. Above the fold: verdict, podium (with the
+ * live reaction strip), my card; pinned: who is in, next mode, the CTA with its
+ * countdown. Words, scenes, share and rating sit behind DETAILS; records, the
+ * rival and ads sit below the fold.
  */
 export function MpResultsStage({ c }: { c: MpResultsController }) {
   // ResultsModals' levelUp slot shows the unlock reveal once the stage is done.
@@ -87,7 +91,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
   const { props, t, data, socketEvents } = c;
   const { username, isHost = false, seriesRoundNumber = 0, seriesTotalGames = SERIES_TOTAL_GAMES, seriesStandings, gameCode } = props;
   const reduced = !!useReducedMotion();
-  const { friends } = useFriends();
+  const { dir } = useLanguage();
   const { challengeFriend, setChallengeFriend, challengeDialog } = useMpResultsChallenge({ gameCode, t });
 
   const rows = useMemo(() => buildMpStandings({
@@ -141,6 +145,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
 
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [standingsOpen, setStandingsOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   // A guest's first MP game of the session ends on the replay countdown alone (guestAskPlan).
   const asks = guestAskPlan({ isGuest: c.isGuest, isClassroom: c.isClassroom, sessionGame: c.mpSessionGame });
@@ -161,8 +166,14 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
     return () => clearTimeout(id);
   }, [done]);
   const nudgeSheetOpen = nudgeReady && c.nudge.activeNudge === 'sheet';
+  // ONE sign-up surface at a time: while a nudge is up, the guest save card below the fold holds.
+  const nudgeShown = nudgeReady && (c.nudge.activeNudge === 'sheet' || c.nudge.activeNudge === 'toast');
 
   const tally = useMemo(() => readyTally(data.sortedScores, socketEvents.readyUsernames), [data.sortedScores, socketEvents.readyUsernames]);
+  const roster = useMemo(() => {
+    const avatarOf = new Map(rows.map((r) => [r.username, r.avatar]));
+    return readyRoster(data.sortedScores.map((p) => ({ ...p, avatar: avatarOf.get(p.username) })), socketEvents.readyUsernames, username);
+  }, [rows, data.sortedScores, socketEvents.readyUsernames, username]);
   const isReady = socketEvents.isCurrentPlayerReady;
   const { isOnCrazyGamesPlatform } = useCrazyGames();
   const mpExit = useMpExit();
@@ -171,16 +182,9 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
   const { handleNewSeries } = c;
   // exp-mp-auto-continue-v1 extends this ring (series final, one-screen cancel).
   const auto = useMpAutoContinue({
-    branch,
-    isClassroom: c.isClassroom,
-    isHost,
-    isReady,
-    armed: footerShown,
-    paused: detailsOpen || standingsOpen || nudgeSheetOpen || c.showExitConfirm || c.showShareModal || !!challengeFriend || socketEvents.showWordFeedback || c.adGate.anyAdActive,
-    persistCancel: !isOnCrazyGamesPlatform,
-    onStartNext: handleStartGame,
-    onNewSeries: handleNewSeries,
-    onReady: handleMarkReady,
+    branch, isClassroom: c.isClassroom, isHost, isReady, armed: footerShown,
+    paused: detailsOpen || standingsOpen || pickerOpen || nudgeSheetOpen || c.showExitConfirm || c.showShareModal || !!challengeFriend || socketEvents.showWordFeedback || c.adGate.anyAdActive,
+    persistCancel: !isOnCrazyGamesPlatform, onStartNext: handleStartGame, onNewSeries: handleNewSeries, onReady: handleMarkReady,
   });
   const startNext = useCallback(() => {
     auto.clearCancel();
@@ -246,37 +250,21 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
     () => resultCallout({ rows: boardRows, uniqueCount, h2h: showH2hStrip ? null : h2h }),
     [boardRows, uniqueCount, h2h, showH2hStrip],
   );
-  const rivalFriend = useMemo(() => {
-    if (!rival?.userId) return null;
-    return friends.find((f) => f.odUserId === rival.userId) ?? null;
-  }, [friends, rival]);
-  const openChallenge = useCallback(() => {
-    auto.cancel();
-    const isFriend = !!rivalFriend;
-    trackGrowthEvent('results_challenge_cta_tapped', { hasRival: !!rival, isFriend });
-    trackGrowthEvent('mp_results_challenge_cta', { surface: 'mp_results' });
-    // `|| !rivalFriend` is the type narrowing the destination helper cannot
-    // express: in_app_friend only happens when the rival is already a friend.
-    // A missing friend still one-tap shares — never a dead tap.
-    if (challengeTapDestination({
-      authenticated: c.isAuthenticated,
-      isGuest: c.isGuest,
-      hasRivalFriend: !!rivalFriend,
-    }) === 'one_tap_share' || !rivalFriend) {
-      // Room-code modal was the dead end: taps, then dismiss, zero shares.
-      void brag.share('mp_results_challenge');
-      return;
-    }
-    setChallengeFriend({
-      odUserId: rivalFriend.odUserId,
-      username: rivalFriend.username,
-      displayName: rivalFriend.displayName,
-    });
-  }, [auto, rivalFriend, rival, c.isAuthenticated, c.isGuest, setChallengeFriend, brag]);
+  const openShareModal = useCallback(() => {
+    setDetailsOpen(false);
+    setShowShareModal(true);
+  }, [setShowShareModal]);
+  const { openChallenge, share } = useMpResultsShare({
+    auto,
+    rival,
+    isAuthenticated: c.isAuthenticated,
+    isGuest: c.isGuest,
+    setChallengeFriend,
+    brag,
+    canBrag,
+    openShareModal,
+  });
   const champions = series?.champions ?? NO_CHAMPIONS;
-
-  const signupShown = showInlineSignup({ isGuest: c.isGuest, isClassroom: c.isClassroom, footerShown, branch });
-  const signupSlot = showInlineSignup({ isGuest: c.isGuest, isClassroom: c.isClassroom, footerShown: true, branch: expectedBranch });
 
   const exitCopy = resultsExitCopy({ isClassroom: c.isClassroom, isHost });
   const bossOutcome = useClassroomBossStore((s) => s.view?.status === 'defeated' || s.view?.status === 'escaped');
@@ -296,6 +284,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
   const detailsExtras = c.isClassroom ? null : (
     <MpDetailsExtras
       onChallenge={branch === 'final' ? () => { setDetailsOpen(false); openChallenge(); } : undefined}
+      onShare={branch === 'final' || canBrag ? share : undefined}
       allPlayerWords={c.allPlayerWords}
       username={username}
       bestMissed={bestMissed}
@@ -305,6 +294,13 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
       t={t}
     />
   );
+  const tiedAtMine = boardRows.filter((r) => r.rank === myRank).length > 1;
+  const allZero = boardRows.length > 1 && topTwo.top === 0;
+  const verdict = verdictLine({
+    rank: myRank, total: data.sortedScores.length, score: myScore, tied: tiedAtMine, allZero, calm: hideOutcome, series: !!series,
+    iWon: iWon && rows.length > 1, winnerName: topTwo.top > 0 ? boardRows[0]?.username : undefined,
+  });
+  const podiumNames = visible.rows.slice(0, 3).map((r) => r.username);
   const body = (
     <>
     <div
@@ -317,36 +313,25 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
       )}
     >
       <BossOutcomeCard size="phone" className="relative z-10 shrink-0 w-full" />
-      {champions.length > 0 && (
-        <p data-testid="mp-series-champion" className={cn('shrink-0 inline-flex items-center gap-1.5 rounded-full border-2 border-neo-black bg-neo-yellow px-3 py-0.5 text-neo-black font-bold text-[calc(12px*var(--mp-u,1))]', fx.chipPop)}>
-          <Trophy aria-hidden="true" className="w-4 h-4" />
-          <span dir="auto" className="truncate max-w-[12rem]">{champions[0]}</span>
-          {champions.length > 1 && <span className="tabular-nums">+{champions.length - 1}</span>}
-          <span className="uppercase">· {t('mpUi.results.seriesChampion')}</span>
-        </p>
-      )}
       {hideOutcome && (
         <p data-testid="mp-results-reveal-note" className="rounded-neo border-[2px] border-neo-cream bg-neo-navy-elevated p-3 text-center font-neo-body font-bold text-neo-cream">
           {t('education.classroomGame.pressure.revealAtEnd')}
         </p>
       )}
+      {!bossOutcome && (
+        <MpVerdictLine verdict={verdict} champions={champions} revealed={podiumShown ? seen('row-1') : seen('card')} t={t} />
+      )}
       {!bossOutcome && podiumShown && (
-        <>
+        <div data-testid="mp-podium-stage" className="relative w-full flex flex-col items-center gap-[calc(10px*var(--mp-u,1))]">
           <MpPodium rows={visible.rows} isRevealed={(pos) => seen(`row-${pos}`)} label={t('mpUi.results.podium')} t={t} />
-          {visible.rows.length > 3 && (
-            <MpStandingsSection
-              allRows={boardRows}
-              rows={visible.rows.slice(3)}
-              hiddenCount={visible.hiddenCount}
-              gapBeforeLast={visible.gapBeforeLast}
-              isRevealed={(pos) => seen(`row-${pos + 3}`)}
-              onOpenChange={setStandingsOpen}
-              layout="list"
-              t={t}
-              className="w-full"
-            />
-          )}
-        </>
+          {!c.isClassroom && <MpResultsReactionBar onSend={c.reactions.sendReaction} t={t} className={cn('w-full', !seen('row-1') && 'invisible')} />}
+          {/* Live reactions rise over the podium, from the sender's column when they stand on it. */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-40 overflow-visible">
+            {c.reactions.floatingReactions.map((r) => (
+              <FloatingReaction key={r.id} id={r.id} emoji={r.emoji} username={r.username} x={reactionAnchorX(r.username, podiumNames, dir === 'rtl') ?? r.x} y={r.y * 0.6} onComplete={c.reactions.dismissReaction} />
+            ))}
+          </div>
+        </div>
       )}
       {!bossOutcome && (
         <div className="relative w-full pt-[calc(14px*var(--mp-u,1))]">
@@ -370,8 +355,8 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
             winner={iWon && rows.length > 1}
             total={data.sortedScores.length}
             score={myScore}
-            tied={boardRows.filter((r) => r.rank === myRank).length > 1}
-            allZero={boardRows.length > 1 && topTwo.top === 0}
+            tied={tiedAtMine}
+            allZero={allZero}
             bestWord={bestWord}
             xp={socketEvents.xpGainedData?.xpEarned ?? null}
             coins={c.sideEffects.coinReward?.awarded ?? null}
@@ -385,12 +370,19 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
           />
         </div>
       )}
-      {!c.isClassroom && <MpResultsReactionBar onSend={c.reactions.sendReaction} t={t} className="w-full" />}
-      {username ? (
-        <div className="shrink-0 empty:hidden" data-testid="mp-mmr-change">
-          <MmrChangeBadge username={username} />
-        </div>
-      ) : null}
+      {!bossOutcome && podiumShown && visible.rows.length > 3 && (
+        <MpStandingsSection
+          allRows={boardRows}
+          rows={visible.rows.slice(3)}
+          hiddenCount={visible.hiddenCount}
+          gapBeforeLast={visible.gapBeforeLast}
+          isRevealed={(pos) => seen(`row-${pos + 3}`)}
+          onOpenChange={setStandingsOpen}
+          layout="list"
+          t={t}
+          className="w-full"
+        />
+      )}
       {classroomStudent && props.gameCode && (
         <div className={cn('shrink-0 w-full empty:hidden', seen('card') ? fx.chestStagger : 'invisible')}>
           <ChestRewardCta gameCode={props.gameCode} roundId={rewardRoundId(props.gameSessionId, props.gameCode)} />
@@ -406,21 +398,8 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
           className={cn('shrink-0 w-full', !seen('card') && 'invisible', seen('card') && fx.cardIn)}
         />
       ) : null}
-      {/* Native AdMob banner / CrazyGames banner. The web dev placeholder
-          ([data-ad-zone], null in production) is hidden so dev matches prod.
-          Classroom rounds are ad-free (for-schools pricing promise). */}
-      {!c.isClassroom && (
-        <div className="shrink-0 empty:hidden [&_[data-ad-zone]]:hidden">
-          <ResultsBannerSlot placement="multiplayer-round-complete" />
-          <CrazyGamesBanner size="320x50" />
-        </div>
-      )}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-40 overflow-hidden">
-        {c.reactions.floatingReactions.map((r) => (
-          <FloatingReaction key={r.id} id={r.id} emoji={r.emoji} username={r.username} x={r.x} y={r.y} onComplete={c.reactions.dismissReaction} />
-        ))}
-      </div>
     </div>
+    {/* Below the fold: records, rival, name prompt, unlock teaser (one guest sign-up ask at most), then ads. */}
     {seen('card') && !c.isClassroom && (
         <div className="w-full max-w-xl mx-auto px-[calc(16px*var(--mp-u,1))] pb-6"><ResultsSocialSlot
             mode="multiplayer"
@@ -429,10 +408,19 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
             xp={socketEvents.xpGainedData && { gained: socketEvents.xpGainedData.xpEarned, total: socketEvents.xpGainedData.newTotalXp }}
             opponentUserIds={boardRows.flatMap((r) => (!r.isMe && !r.isBot && r.userId ? [r.userId] : []))}
             holdNamePrompt={!asks.namePrompt}
-            holdGuestSave={!asks.saveCard}
+            holdGuestSave={!asks.saveCard || nudgeShown}
             {...(showH2hStrip ? { rival: mpH2hRival(rival, h2h), onRematch: rematch } : {})}
           /></div>
       )}
+    {/* Native AdMob banner / CrazyGames banner, below the fold (never above the CTA). The web dev
+        placeholder ([data-ad-zone], null in production) is hidden so dev matches prod.
+        Classroom rounds are ad-free (for-schools pricing promise). */}
+    {!c.isClassroom && (
+      <div className="w-full max-w-xl mx-auto shrink-0 empty:hidden flex flex-col items-center pb-4 [&_[data-ad-zone]]:hidden">
+        <ResultsBannerSlot placement="multiplayer-round-complete" />
+        <CrazyGamesBanner size="320x50" />
+      </div>
+    )}
     </>
   );
 
@@ -441,47 +429,42 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
     auto.restart();
   };
   const teacherPicks = isHost && c.isClassroom;
-  const nextModeCard = classroomStudent || !nextModeSlot ? null : teacherPicks ? (
-    branch === 'final' ? null : <MpNextModeCard mode={teacherNext.mode} options={CLASSROOM_NEXT_OPTIONS} onChange={(m) => { teacherNext.pick(m); auto.restart(); }} t={t} />
+  const nextModeChip = classroomStudent || !nextModeSlot ? null : teacherPicks ? (
+    branch === 'final' ? null : <MpNextModeChip mode={teacherNext.mode} options={CLASSROOM_NEXT_OPTIONS} onChange={(m) => { teacherNext.pick(m); auto.restart(); }} onOpenChange={setPickerOpen} t={t} />
   ) : (
-    <MpNextModeCard mode={nextMode} onChange={isHost ? pickNext : undefined} t={t} />
+    <MpNextModeChip mode={nextMode} onChange={isHost ? pickNext : undefined} onOpenChange={setPickerOpen} t={t} />
   );
   const joinerReady = !isHost && isReady && !c.isClassroom;
+  const showReady = !c.isClassroom && roster.total > 0;
+  const showChip = !!nextModeChip && !joinerReady;
 
   const footer = (
-    <div className="relative w-full max-w-xl lg:max-w-2xl tv:max-w-4xl lg:[--mp-u:1.15] tv:[--mp-u:1.6] mx-auto px-[calc(16px*var(--mp-u,1))] pt-2 pb-[calc(12px*var(--mp-u,1))] min-h-[calc(84px*var(--mp-u,1))] flex flex-col justify-center gap-[calc(10px*var(--mp-u,1))]">
-      {nextModeCard && !joinerReady && (
-        <div className={cn(!seen('card') && 'invisible', seen('card') && fx.cardIn)}>{nextModeCard}</div>
-      )}
-      {footerShown ? (
-        <div className={fx.footerUp}>
-          {branch === 'final' ? (
-            <MpFinalFooter isHost={isHost} isReady={isReady} onRematch={rematch} onLeave={c.requestExit} onShare={canBrag ? () => { auto.cancel(); void brag.share('mp_results_footer'); } : () => setShowShareModal(true)} leaveKey={exitCopy.leaveKey} auto={auto} t={t} />
-          ) : (
-            <MpIntermissionFooter
-              isHost={isHost}
-              isClassroom={c.isClassroom}
-              isReady={isReady}
-              ready={tally.ready}
-              total={tally.total}
-              auto={auto}
-              adHold={c.adGate.anyAdActive}
-              onStart={startNext}
-              onReady={markReady}
-              nextModeLabel={classroomStudent ? nextModeLabel : nextMode ? t(getModePresentation(nextMode).labelKey) : undefined}
-              t={t}
-            />
-          )}
-        </div>
+    <MpResultsCtaBar
+      revealed={seen('card')}
+      footerShown={footerShown}
+      ready={showReady ? roster : null}
+      nextModeChip={showChip ? nextModeChip : null}
+      onSkip={handleSkip}
+      t={t}
+    >
+      {branch === 'final' ? (
+        <MpFinalFooter isHost={isHost} isReady={isReady} onRematch={rematch} onLeave={c.requestExit} leaveKey={exitCopy.leaveKey} auto={auto} t={t} />
       ) : (
-        <button type="button" onClick={handleSkip} className="self-center rounded-full px-4 py-2 text-[calc(12px*var(--mp-u,1))] font-bold uppercase tracking-widest text-neo-white/60">
-          {t('mpUi.results.skipHint')}
-        </button>
+        <MpIntermissionFooter
+          isHost={isHost}
+          isClassroom={c.isClassroom}
+          isReady={isReady}
+          ready={tally.ready}
+          total={tally.total}
+          auto={auto}
+          adHold={c.adGate.anyAdActive}
+          onStart={startNext}
+          onReady={markReady}
+          nextModeLabel={classroomStudent ? nextModeLabel : nextMode ? t(getModePresentation(nextMode).labelKey) : undefined}
+          t={t}
+        />
       )}
-      {signupSlot && (
-        <InlineSignupCard isAuthenticated={c.isAuthenticated} analyticsSource="results_inline" compact held={!signupShown} className={cn('shrink-0', signupShown ? fx.cardIn : 'invisible')} />
-      )}
-    </div>
+    </MpResultsCtaBar>
   );
 
   return (
