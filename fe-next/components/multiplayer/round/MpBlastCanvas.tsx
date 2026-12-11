@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Socket } from 'socket.io-client';
 import { GameLoadingFallback } from '@/components/ui/GameLoadingFallback';
@@ -15,6 +15,9 @@ const BlastGame = dynamic(
 );
 
 const noop = () => {};
+
+/** Server replies that turn a submitted word down (no board ack follows them). */
+const REJECTION_EVENTS = ['wordRejected', 'wordNotOnBoard', 'wordAlreadyFound', 'wordTooShort', 'wordBlockedByCooldown'] as const;
 
 export interface MpBlastCanvasProps {
   grid: LetterGrid | null;
@@ -44,6 +47,13 @@ function MpBlastCanvasImpl({ grid, username, socket, totalTime, onQuit, onWordWi
   const onRequestBoard = useCallback(() => socket?.emit(BLAST_RESYNC_REQUEST), [socket]);
   const onRequestShuffle = useCallback(() => socket?.emit('blastDeadEnd', { shuffle: true }), [socket]);
   const paused = useTeacherPaused();
+  const [serverRejections, setServerRejections] = useState(0);
+  useEffect(() => {
+    if (!socket) return;
+    const bump = () => setServerRejections((n) => n + 1);
+    REJECTION_EVENTS.forEach((ev) => socket.on(ev, bump));
+    return () => { REJECTION_EVENTS.forEach((ev) => socket.off(ev, bump)); };
+  }, [socket]);
   return (
     <BlastGame
       config={bridge.config}
@@ -65,6 +75,7 @@ function MpBlastCanvasImpl({ grid, username, socket, totalTime, onQuit, onWordWi
       onRequestBoard={onRequestBoard}
       onRequestShuffle={onRequestShuffle}
       paused={paused}
+      serverRejections={serverRejections}
     />
   );
 }

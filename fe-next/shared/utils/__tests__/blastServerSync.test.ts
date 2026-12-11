@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   BLAST_REGEN_CLEARED_BY,
   BLAST_RESYNC_CLEARED_BY,
+  BLAST_SNAPSHOT_CLEARED_BY,
   INITIAL_BLAST_SYNC,
   pickQueuedBoard,
   blastSubmitPayload,
@@ -42,6 +43,13 @@ describe('receiveBlastBoard', () => {
     const r = receiveBlastBoard(playedOn, BLAST_RESYNC_CLEARED_BY, ME);
     expect(r.apply).toBe(false);
     expect(r.state.pending).toBe(1);
+  });
+
+  it('holds an unrequested snapshot while a word is in flight, and keeps that word pending', () => {
+    const r = receiveBlastBoard(noteBlastSubmit(INITIAL_BLAST_SYNC), BLAST_SNAPSHOT_CLEARED_BY, ME);
+    expect(r.apply).toBe(false);
+    expect(r.state.pending).toBe(1);
+    expect(receiveBlastBoard(INITIAL_BLAST_SYNC, BLAST_SNAPSHOT_CLEARED_BY, ME).apply).toBe(true);
   });
 
   it('always applies a reconnect snapshot and forgets anything in flight', () => {

@@ -36,6 +36,7 @@ import { validatePayload, submitWordSchema } from '../utils/socketValidation.js'
 import { handleValidatedWord } from './wordValidationHandler';
 import { registerWordVoteHandlers } from './wordVoteHandlers';
 import { registerBlastBoardResyncHandler } from './blastBoardResyncHandler';
+import { beginSubmit, endSubmit } from '../modules/submitInflight.js';
 import { wordBlockedByFreeze } from '../services/classroomBoss/roomBoss.js';
 import { wordBlockedByBlizzard } from '../modules/blizzardFreeze.js';
 import { duplicateHalvingApplies, handleConfirmationWord } from './wordConfirmation';
@@ -142,7 +143,7 @@ function registerWordHandlers(io: Server, socket: Socket): void {
   registerBlastBoardResyncHandler(socket);
 
   // Handle word submission
-  socket.on('submitWord', async (data: SubmitWordPayload) => {
+  const onSubmitWord = async (data: SubmitWordPayload): Promise<void> => {
     if (isSocketMigrating(socket)) return;
 
     // Echo the word on a rate-limit bounce so an optimistic client tile resolves instead of hanging.
@@ -462,6 +463,17 @@ function registerWordHandlers(io: Server, socket: Socket): void {
           await releaseGracePeriodLock(catchGameCode2, gracePeriodLockId, catchUsername2 || undefined);
         }
       }
+    }
+  };
+
+  // Counted while processing, so a Blast board resync answers only after the
+  // words sent before it have settled (see submitInflight.ts).
+  socket.on('submitWord', async (data: SubmitWordPayload) => {
+    beginSubmit(socket.id);
+    try {
+      await onSubmitWord(data);
+    } finally {
+      endSubmit(socket.id);
     }
   });
 
