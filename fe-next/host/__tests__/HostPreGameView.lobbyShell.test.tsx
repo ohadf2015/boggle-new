@@ -131,14 +131,10 @@ describe('HostPreGameView — lobby on the shell', () => {
     expect(within(within(screen.getByTestId('lobby-phone-footer')).getByTestId('lobby-start')).getByText('mpUi.lobby.seatsTaken')).toBeInTheDocument();
   });
 
-  it('phone footer: INVITE is an outlined secondary beside the one solid START', () => {
+  it('phone footer: START alone; the invite lives in its card above the seats', () => {
     render(<HostPreGameView {...baseProps} hostPlaying playersReady={[{ username: 'Host', isHost: true }]} />);
-    const invite = within(screen.getByTestId('lobby-phone-footer')).getByTestId('lobby-invite-button');
-    // A solid cyan tile with a hard shadow competed with START BATTLE! at 390px.
-    expect(invite.className).not.toMatch(/\bbg-neo-cyan(?![/\w-])/);
-    expect(invite.className).not.toMatch(/\bshadow-hard(?![-\w])/);
-    expect(invite.className).toContain('border-neo-cyan');
-    expect(invite.className).toContain('text-neo-cyan');
+    expect(within(screen.getByTestId('lobby-phone-footer')).queryByTestId('lobby-invite-button')).toBeNull();
+    expect(within(screen.getByTestId('lobby-invite-hero')).getByTestId('lobby-invite-button')).toBeInTheDocument();
   });
 
   it('a private room shows the head count instead of a shareable code, and no invite', () => {
@@ -148,10 +144,11 @@ describe('HostPreGameView — lobby on the shell', () => {
     expect(screen.queryByTestId('lobby-invite-button')).toBeNull();
   });
 
-  it('chat opens in a sheet from the header — no floating chat FAB in the lobby', () => {
+  it('chat opens in a sheet from the "more" tray — no floating chat FAB in the lobby', () => {
     render(<HostPreGameView {...baseProps} />);
     expect(screen.queryByTestId('chat-bubble')).toBeNull();
-    fireEvent.click(screen.getByTestId('lobby-chat-button'));
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    fireEvent.click(screen.getByTestId('more-chat'));
     expect(screen.getByTestId('lobby-chat-sheet')).toBeInTheDocument();
   });
 });

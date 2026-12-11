@@ -61,38 +61,41 @@ describe('PlayerWaitingView — joiner lobby on the shell', () => {
     expect(phone().getByText('4/8')).toBeInTheDocument();
   });
 
-  it('keeps chat out of the phone body: it opens in a sheet from the header', () => {
+  it('keeps chat out of the phone body: it opens in a sheet from the "more" tray', () => {
     render(<PlayerWaitingView {...props} />);
     expect(phone().queryByTestId('room-chat')).toBeNull();
-    fireEvent.click(screen.getByTestId('lobby-chat-button'));
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    fireEvent.click(screen.getByTestId('more-chat'));
     expect(within(screen.getByTestId('lobby-chat-sheet')).getByTestId('room-chat')).toBeInTheDocument();
   });
 
-  it('badges the chat icon with unread messages from others', () => {
+  it('badges the "more" control with unread messages from others', () => {
     render(<PlayerWaitingView {...props} />);
     act(() => handlers.get('chatMessage')?.({ username: 'Bo', message: 'hi' }));
-    expect(screen.getByTestId('lobby-chat-unread')).toHaveTextContent('1');
+    expect(screen.getByTestId('lobby-more-unread')).toHaveTextContent('1');
   });
 
   it('opens how-to-play in a sheet instead of an in-body accordion', () => {
     render(<PlayerWaitingView {...props} />);
     expect(phone().queryByTestId('game-instructions')).toBeNull();
-    fireEvent.click(phone().getByText('mpUi.lobby.howToPlay'));
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    fireEvent.click(screen.getByTestId('more-howto'));
     expect(within(screen.getByTestId('lobby-howto-sheet')).getByTestId('game-instructions')).toHaveAttribute('data-mode', 'classic');
   });
 
-  it('one how-to control at every width: the pill opens the rules sheet (an inline accordion overflowed 720p)', () => {
+  it('one how-to control at every width: the "more" tray opens the rules sheet (an inline accordion overflowed 720p)', () => {
     setLobbyViewport('desktop');
     onTestFinished(() => setLobbyViewport('phone'));
     const { unmount } = render(<PlayerWaitingView {...props} />);
-    const desktop = within(screen.getByTestId('desktop-lobby-layout'));
-    expect(desktop.queryByTestId('game-instructions')).toBeNull();
-    expect(desktop.getByText('mpUi.lobby.howToPlay')).toBeInTheDocument();
+    expect(within(screen.getByTestId('desktop-lobby-layout')).queryByTestId('game-instructions')).toBeNull();
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    expect(screen.getByTestId('more-howto')).toBeInTheDocument();
     unmount();
     setLobbyViewport('phone');
     render(<PlayerWaitingView {...props} />);
     expect(phone().queryByTestId('game-instructions')).toBeNull();
-    expect(phone().getByText('mpUi.lobby.howToPlay')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    expect(screen.getByTestId('more-howto')).toBeInTheDocument();
   });
 
   it('on narrow phones the language chip keeps its flag and the name goes to screen readers (ru INVITE pushed it under EXIT)', () => {

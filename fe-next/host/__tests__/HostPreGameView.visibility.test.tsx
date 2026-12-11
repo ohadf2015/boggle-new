@@ -124,9 +124,19 @@ describe('HostPreGameView room visibility', () => {
     expect(invite).toHaveTextContent('mpUi.lobby.inviteTitle');
   });
 
-  it('Given a public room, When the lobby shows, Then invite stays the small side button', () => {
+  it('Given a public room, When nobody has joined yet, Then inviting leads too', () => {
     render(<HostPreGameView {...baseProps} roomVisibility="public" />);
+    expect(screen.getByTestId('lobby-invite-button')).toHaveAttribute('data-primary', 'true');
+  });
+
+  it('Given a public room with a friend in, When the lobby shows, Then invite steps back to a quiet row', () => {
+    render(<HostPreGameView {...baseProps} roomVisibility="public" playersReady={[{ username: 'Host', isHost: true }, { username: 'Ada', isHost: false }]} />);
     expect(screen.getByTestId('lobby-invite-button')).not.toHaveAttribute('data-primary');
+  });
+
+  it('Given a private room with a friend in, Then inviting still leads (the link is the only way in)', () => {
+    render(<HostPreGameView {...baseProps} roomVisibility="private" playersReady={[{ username: 'Host', isHost: true }, { username: 'Ada', isHost: false }]} />);
+    expect(screen.getByTestId('lobby-invite-button')).toHaveAttribute('data-primary', 'true');
   });
 
   it('Given a classroom or Quick Play room, When the lobby shows, Then no visibility chip appears', () => {

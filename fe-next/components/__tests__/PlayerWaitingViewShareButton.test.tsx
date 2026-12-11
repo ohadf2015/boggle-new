@@ -13,7 +13,7 @@
  */
 
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { setLobbyViewport } from '@/components/multiplayer/lobby/__tests__/lobbyViewport';
 
@@ -245,29 +245,30 @@ describe('PlayerWaitingView - Command Center Style', () => {
   });
 
   describe('Mobile Layout', () => {
-    it('should render MobileShareSection', () => {
+    it('shows one invite row in the body (no share button crowding the header)', () => {
       render(<PlayerWaitingView {...defaultProps} />, { wrapper: createWrapper() });
-      // MobileShareSection renders in both header (compact) and mobile content
-      const sections = screen.getAllByTestId('mobile-share-section');
-      expect(sections.length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByTestId('lobby-invite-hero')).toHaveAttribute('data-emphasis', 'quiet');
+      expect(within(screen.getByRole('banner')).queryByTestId('mobile-share-section')).toBeNull();
     });
   });
 
   describe('Waiting fun', () => {
-    it('Given a guest waiting on the host, Then the mascot has a playful line and the game waits behind a chip', () => {
+    it('Given a guest waiting on the host, Then the mascot has a playful line and the game waits in the "more" tray', () => {
       render(<PlayerWaitingView {...defaultProps} />, { wrapper: createWrapper() });
       const card = screen.getByTestId('waiting-status');
       expect(card).toContainElement(screen.getByTestId('lobby-quip'));
-      expect(card).toContainElement(screen.getByTestId('waiting-game-chip'));
+      expect(screen.queryByTestId('waiting-game-chip')).toBeNull();
+      fireEvent.click(screen.getByTestId('lobby-more-button'));
+      expect(within(screen.getByTestId('lobby-more-sheet')).getByTestId('waiting-game-chip')).toBeInTheDocument();
       expect(screen.queryByTestId('bubble-pop')).toBeNull();
     });
 
-    it('When the guest opens the game, Then it takes the mascot spot in the card and the status stays', () => {
+    it('When the guest opens the game, Then it plays in the tray and the lobby status stays', () => {
       render(<PlayerWaitingView {...defaultProps} />, { wrapper: createWrapper() });
+      fireEvent.click(screen.getByTestId('lobby-more-button'));
       fireEvent.click(screen.getByTestId('waiting-game-chip'));
-      const card = screen.getByTestId('waiting-status');
-      expect(card).toContainElement(screen.getByTestId('bubble-pop'));
-      expect(screen.queryByTestId('lobby-quip')).toBeNull();
+      expect(within(screen.getByTestId('lobby-more-sheet')).getByTestId('bubble-pop')).toBeInTheDocument();
+      expect(screen.getByTestId('lobby-quip')).toBeInTheDocument();
       expect(screen.getAllByText('playerView.hostWillStart').length).toBeGreaterThan(0);
     });
   });

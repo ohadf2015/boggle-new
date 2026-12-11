@@ -63,14 +63,16 @@ describe('PlayerWaitingView — the host\'s lobby pick', () => {
 
   it('shows nothing about the round until the server answers (no default that flips)', () => {
     render(<PlayerWaitingView {...props} />);
-    expect(screen.queryByTestId('lobby-mode-chip')).toBeNull();
+    expect(screen.queryByTestId('lobby-host-pick')).toBeNull();
     expect(screen.queryByTestId('lobby-settings-summary')).toBeNull();
   });
 
   it('shows the mode chip and a read-only summary once the host pick arrives', () => {
     render(<PlayerWaitingView {...props} />);
     fire('lobbySettings', BLAST);
-    expect(phone().getByTestId('lobby-mode-chip')).toHaveTextContent('gameModes.blast.name');
+    // The host's pick shows as the same tiles, read-only, with the picked one lit.
+    expect(phone().getByTestId('game-mode-blast')).toHaveAttribute('aria-pressed', 'true');
+    expect(phone().getByTestId('game-mode-blast')).toBeDisabled();
     const summary = phone().getByTestId('lobby-settings-summary');
     expect(summary.tagName).not.toBe('BUTTON');
     expect(summary).toHaveTextContent('7×7');
@@ -80,7 +82,8 @@ describe('PlayerWaitingView — the host\'s lobby pick', () => {
   it('how-to-play teaches the host\'s mode, not the fallback', () => {
     render(<PlayerWaitingView {...props} />);
     fire('lobbySettings', BLAST);
-    fireEvent.click(phone().getByText('mpUi.lobby.howToPlay'));
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    fireEvent.click(screen.getByTestId('more-howto'));
     expect(within(screen.getByTestId('lobby-howto-sheet')).getByTestId('game-instructions')).toHaveAttribute('data-mode', 'blast');
   });
 
@@ -88,7 +91,8 @@ describe('PlayerWaitingView — the host\'s lobby pick', () => {
     render(<PlayerWaitingView {...props} />);
     fire('lobbySettings', BLAST);
     fire('lobbySettings', { ...BLAST, mode: 'word-hunt', difficulty: 'EASY' });
-    expect(phone().getByTestId('lobby-mode-chip')).toHaveTextContent('gameModes.wordHunt.name');
+    expect(phone().getByTestId('game-mode-word-hunt')).toHaveAttribute('aria-pressed', 'true');
+    expect(phone().getByTestId('game-mode-blast')).toHaveAttribute('aria-pressed', 'false');
     expect(phone().getByTestId('lobby-settings-summary')).toHaveTextContent('5×5');
   });
 
@@ -98,8 +102,9 @@ describe('PlayerWaitingView — the host\'s lobby pick', () => {
     render(<PlayerWaitingView {...props} />);
     fire('lobbySettings', BLAST);
     const desktop = within(screen.getByTestId('desktop-lobby-layout'));
-    expect(desktop.getByTestId('lobby-mode-chip')).toHaveTextContent('gameModes.blast.name');
-    fireEvent.click(desktop.getByText('mpUi.lobby.howToPlay'));
+    expect(desktop.getByTestId('game-mode-blast')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByTestId('lobby-more-button'));
+    fireEvent.click(screen.getByTestId('more-howto'));
     expect(screen.getByTestId('game-instructions')).toHaveAttribute('data-mode', 'blast');
   });
 });

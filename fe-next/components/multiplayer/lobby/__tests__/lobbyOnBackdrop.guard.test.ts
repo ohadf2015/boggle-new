@@ -29,9 +29,9 @@ describe('waiting room on the backdrop', () => {
     }
   });
 
-  it('the solo "no one here yet" note is a line in the SQUAD section, not its own banner', () => {
+  it('the solo "no one here yet" note is a plain line right above the invite card, not its own banner', () => {
     expect(solo.split('\n').find((l) => l.includes('data-testid="solo-play-prompt"') || l.includes("cn('flex items-center gap-2 min-w-0"))).not.toMatch(CHROME);
-    expect(host).toContain('roster(undefined, statusLane)');
+    expect(host).toMatch(/\{statusLane\}\s*\{canInvite && \(\s*<LobbyInviteHero/);
   });
 
   it('the guest mascot breathes with the idle rig motion', () => {
