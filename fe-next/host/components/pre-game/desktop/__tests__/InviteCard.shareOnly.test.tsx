@@ -44,8 +44,9 @@ vi.mock('react-dom', async (orig) => {
 });
 
 vi.mock('@/utils/share', () => ({
-  getJoinUrl: (code: string) => `https://example.test/join?code=${code}`,
+  getJoinUrl: (code: string, _utm?: string, host?: string) => `https://example.test/join?code=${code}${host ? `&host=${host}` : ''}`,
   copyJoinUrl: vi.fn().mockResolvedValue(true),
+  trackShareCompleted: vi.fn(),
 }));
 
 const t = (key: string) => key;
@@ -96,13 +97,13 @@ describe('InviteCard share-only lobby surface', () => {
     );
     const { copyJoinUrl } = await import('@/utils/share');
     vi.mocked(copyJoinUrl).mockClear();
-    render(<InviteCard gameCode="ABC123" t={t} />);
+    render(<InviteCard gameCode="ABC123" t={t} hostName="Dana" />);
 
     // When the player taps SHARE
     fireEvent.click(screen.getByTestId('native-share-button'));
 
-    // Then the join link is copied instead
-    await waitFor(() => expect(copyJoinUrl).toHaveBeenCalledWith('ABC123', t));
+    // Then the join link — still naming the host — is copied instead
+    await waitFor(() => expect(copyJoinUrl).toHaveBeenCalledWith('ABC123', t, 'lobby-invite', 'Dana'));
   });
 
   it('does not copy when the player dismisses the share sheet', async () => {
@@ -120,6 +121,12 @@ describe('InviteCard share-only lobby surface', () => {
     // Then nothing else happens
     await waitFor(() => expect(navigator.share).toHaveBeenCalled());
     expect(copyJoinUrl).not.toHaveBeenCalled();
+  });
+
+  it('the QR and the shared link name the host, so the invitee sees who invited them', async () => {
+    render(<InviteCard gameCode="ABC123" t={t} hostName="Dana" />);
+    fireEvent.click(screen.getByTestId('native-share-button'));
+    await waitFor(() => expect(navigator.share).toHaveBeenCalledWith(expect.objectContaining({ url: expect.stringContaining('host=Dana') })));
   });
 
   it('still renders the share button when navigator.share is unavailable so users on non-Web-Share browsers get the copy fallback', () => {

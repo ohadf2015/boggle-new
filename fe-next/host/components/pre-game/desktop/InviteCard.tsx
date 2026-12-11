@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
+import React from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Check, Share2 } from 'lucide-react';
-import { getJoinUrl, copyJoinUrl } from '../../../../utils/share';
+import { useRoomInvite } from '@/components/multiplayer/lobby/useRoomInvite';
 import { cn } from '../../../../lib/utils';
 
 export interface InviteCardProps {
@@ -18,6 +18,10 @@ export interface InviteCardProps {
   showHint?: boolean;
   /** `panel` (desktop right column, card chrome) · `sheet` (inside the invite sheet, no card chrome). */
   variant?: 'panel' | 'sheet';
+  /** The room host's name, carried on the QR and the shared link ("Dana invited you"). */
+  hostName?: string;
+  /** Which surface sent the invite (utm_source). */
+  utmSource?: string;
 }
 
 /**
@@ -27,37 +31,10 @@ export interface InviteCardProps {
  * solid-lime CTA; inside the invite sheet it is the only action, so it goes solid.
  * The code is display-only here — copying lives on the header code chip.
  */
-export function InviteCard({ gameCode, t, className, showHint = false, variant = 'panel' }: InviteCardProps): React.ReactElement {
-  const [linkCopied, setLinkCopied] = useState(false);
-  const joinUrl = getJoinUrl(gameCode);
+export function InviteCard({ gameCode, t, className, showHint = false, variant = 'panel', hostName, utmSource = 'lobby-invite' }: InviteCardProps): React.ReactElement {
+  // Native share sheet, copy fallback; the link names the host (useRoomInvite).
+  const { joinUrl, share: handleNativeShare, copied: linkCopied } = useRoomInvite({ gameCode, hostName, utmSource, t });
   const joinHost = joinUrl.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
-
-  const handleCopyLink = useCallback(async () => {
-    const success = await copyJoinUrl(gameCode, t);
-    if (success) {
-      setLinkCopied(true);
-      setTimeout(() => setLinkCopied(false), 2000);
-    }
-  }, [gameCode, t]);
-
-  const handleNativeShare = useCallback(async () => {
-    if (!navigator.share) {
-      await handleCopyLink();
-      return;
-    }
-    try {
-      await navigator.share({
-        title: t('share.title'),
-        text: t('share.text', { code: gameCode }) || `Join my game with code: ${gameCode}`,
-        url: joinUrl,
-      });
-    } catch (err) {
-      // Dismissing the sheet is a choice. Anything else (in-app webviews, a lost
-      // gesture) refused the share: copy instead of dying silently (GR #10878).
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      await handleCopyLink();
-    }
-  }, [gameCode, joinUrl, t, handleCopyLink]);
 
   return (
     <div

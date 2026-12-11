@@ -144,7 +144,7 @@ describe('useHostGameActions - gameMode in handleStartNewGame', () => {
     );
   });
 
-  it('should default gameMode to random when host intent is undefined', () => {
+  it('should default gameMode to classic when host intent is undefined (Random is no longer the MP default)', () => {
     // GIVEN: useHostSelectedGameMode returns undefined (mocked)
     (useHostSelectedGameMode as any).mockReturnValue(undefined);
 
@@ -161,7 +161,7 @@ describe('useHostGameActions - gameMode in handleStartNewGame', () => {
     );
     expect(startGameCall).toBeDefined();
     expect(startGameCall![1]).toEqual(
-      expect.objectContaining({ gameMode: 'random' })
+      expect.objectContaining({ gameMode: 'classic' })
     );
   });
 
