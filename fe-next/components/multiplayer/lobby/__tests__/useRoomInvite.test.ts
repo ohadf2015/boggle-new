@@ -34,6 +34,15 @@ describe('useRoomInvite — one invite action that always names the host', () =>
     expect(copyJoinUrl).not.toHaveBeenCalled();
   });
 
+  it('Given copy with emoji, When the invite is shared, Then the share sheet gets the text without emoji', async () => {
+    const emojiT = (k: string) => (k === 'share.title' ? '🎮 Play LexiClash' : '🔥 Join my room');
+    const { result } = renderHook(() => useRoomInvite({ gameCode: 'ABC123', hostName: 'Dana', utmSource: 'lobby-invite', t: emojiT }));
+    await act(() => result.current.share());
+    const arg = (navigator.share as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(arg.title).toBe('Play LexiClash');
+    expect(arg.text).toBe('Join my room');
+  });
+
   it('Given no share sheet, When the invite is shared, Then the named link is copied instead and the button says so', async () => {
     Reflect.deleteProperty(navigator, 'share');
     const { result } = renderHook(() => useRoomInvite({ gameCode: 'ABC123', hostName: 'Dana', utmSource: 'lobby-invite', t }));

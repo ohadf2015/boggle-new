@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { copyJoinUrl, getJoinUrl, trackShareCompleted } from '@/utils/share';
 import { trackReferralInviteSent } from '@/utils/viralTracking';
+import { stripEmoji } from '@/lib/share/stripEmoji';
 
 type T = (path: string, params?: Record<string, string | number>) => string;
 
@@ -42,7 +43,7 @@ export function useRoomInvite({ gameCode, hostName, utmSource, t }: UseRoomInvit
       return;
     }
     try {
-      await navigator.share({ title: t('share.title'), text: t('share.text', { code: gameCode }), url: joinUrl });
+      await navigator.share({ title: stripEmoji(t('share.title')), text: stripEmoji(t('share.text', { code: gameCode })), url: joinUrl });
       trackShareCompleted('web_share_api', { utm_source: utmSource });
       trackReferralInviteSent();
     } catch (err) {
