@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getFeaturedRoomPost } from '@/lib/education/teacherRoom/publicPosts';
 import { SITE_URL } from '@/lib/education/teacherBlog/seo';
-import { TeacherWrittenArticle } from '@/components/education/teacherBlog/TeacherWrittenArticle';
+import { TeacherWrittenArticle } from '@/components/blog/teachers/TeacherWrittenArticle';
 
 // A post written by a teacher in the Teachers' room, offered by its author and featured by an admin.
 export const revalidate = 3600;

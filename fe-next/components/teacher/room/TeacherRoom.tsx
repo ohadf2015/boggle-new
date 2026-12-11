@@ -7,7 +7,7 @@ import { BookOpen, Loader2, Plus, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
-import { NB_BLOCK, NB_PANEL, NB_PRIMARY, NB_SMALL } from '@/components/teacher/nb/nbStyles';
+import { NB_BLOCK, NB_INPUT, NB_PANEL, NB_PRIMARY, NB_SMALL } from '@/components/teacher/nb/nbStyles';
 import { fetchRoomPosts, type FeedQuery } from '@/lib/education/teacherRoom/client';
 import { ROOM_KINDS, ROOM_LANGUAGES, type RoomKind, type RoomLanguage, type RoomPost } from '@/lib/education/teacherRoom/types';
 import { trackGrowthEvent } from '@/utils/growthTracking';
@@ -137,7 +137,7 @@ export function TeacherRoom({ locale, blogTitles }: { locale: string; blogTitles
         </div>
         <label className="ms-auto flex items-center gap-2 text-sm font-bold">
           {t('teacherRoom.languageLabel')}
-          <select value={feedLanguage} onChange={(e) => setFeedLanguage(e.target.value as RoomLanguage | 'all')} className="rounded-neo-lg border-2 border-edu-ink/40 bg-edu-surface px-2 py-1.5">
+          <select value={feedLanguage} onChange={(e) => setFeedLanguage(e.target.value as RoomLanguage | 'all')} className={cn(NB_INPUT, 'w-auto py-1.5')}>
             <option value="all">{t('teacherRoom.language.all')}</option>
             {ROOM_LANGUAGES.map((l) => (
               <option key={l} value={l}>{t(`teacherRoom.language.${l}`)}</option>

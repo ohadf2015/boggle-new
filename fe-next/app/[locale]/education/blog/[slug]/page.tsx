@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { findTeacherBlogPost, TEACHER_BLOG_POSTS, teacherBlogLocalesFor, teacherBlogShowsDrafts } from '@/lib/education/teacherBlog';
 import { BLOG_AUTHOR } from '@/lib/blog/manifest';
 import { SITE_URL, teacherBlogAlternates } from '@/lib/education/teacherBlog/seo';
-import { TeacherBlogArticle } from '@/components/education/teacherBlog/TeacherBlogArticle';
+import { TeacherBlogArticle } from '@/components/blog/teachers/TeacherBlogArticle';
 import { countBlogDiscussion } from '@/lib/education/teacherRoom/publicPosts';
 
 export const revalidate = 3600;

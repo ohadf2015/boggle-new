@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { listTeacherBlogPosts, TEACHER_BLOG_LOCALES } from '@/lib/education/teacherBlog';
 import { SITE_URL, TEACHER_BLOG_INDEX_META, isTeacherBlogLocale, teacherBlogAlternates } from '@/lib/education/teacherBlog/seo';
-import { TeacherBlogIndex } from '@/components/education/teacherBlog/TeacherBlogIndex';
+import { TeacherBlogIndex } from '@/components/blog/teachers/TeacherBlogIndex';
 import { listFeaturedRoomPosts } from '@/lib/education/teacherRoom/publicPosts';
 
 // Hourly, so a post an admin features from the Teachers' room shows up the same hour.
