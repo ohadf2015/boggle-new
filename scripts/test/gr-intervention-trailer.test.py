@@ -52,6 +52,13 @@ class TrailerTests(unittest.TestCase):
         self.assertEqual(row["summary"], "fix(multiplayer): stop the rage")
         self.assertEqual(row["evidence"], "https://github.com/ohadf2015/boggle-new/pull/1500 deadbeef")
 
+    def test_inp_ms_is_a_scorer_metric(self):
+        rows = self.parse(
+            'GR-Intervention: surface=/he kind=bugfix metric=inp_ms hypothesis="yielding first-tap setState cuts field INP"'
+        )
+        self.assertEqual(rows[0]["metric"], "inp_ms")
+        self.assertEqual(rows[0]["surface"], "/he")
+
     def test_two_surfaces(self):
         body = "\n".join(
             [
