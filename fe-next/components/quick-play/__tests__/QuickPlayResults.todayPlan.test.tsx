@@ -54,6 +54,8 @@ describe('QuickPlayResults today plan', () => {
     expect(screen.queryByTestId('quick-next-mode-picker')).toBeNull();
     fireEvent.click(daily);
     expect(onDailyClick).toHaveBeenCalledTimes(1);
+    // The smaller avatar leaves room for the whole plan above the bar on a phone.
+    expect(screen.getByTestId('results-avatar-stage').className).toContain('h-[min(22dvh,180px)]');
   });
 
   it('marks Word Wheel done and points at Word Hunt next', () => {
@@ -70,5 +72,6 @@ describe('QuickPlayResults today plan', () => {
     expect(screen.queryByTestId('quick-results-daily')).toBeNull();
     expect(screen.getByTestId('quick-hero-rank')).toBeInTheDocument();
     expect(screen.getByTestId('quick-next-mode-picker')).toBeInTheDocument();
+    expect(screen.getByTestId('results-avatar-stage').className).toContain('h-[min(34dvh,290px)]');
   });
 });

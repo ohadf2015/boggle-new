@@ -45,7 +45,7 @@ export function QuickTodayPlan({ plan, streak }: { plan: TodayPlan; streak: numb
             key={r.key}
             data-testid={`quick-today-plan-${r.key}`}
             data-done={r.done || undefined}
-            className={`flex items-center gap-2 border-b-2 border-dashed border-black/15 py-1.5 text-sm font-bold last:border-b-0 ${r.optional && !r.done ? 'opacity-70' : ''}`}
+            className={`flex items-center gap-2 border-b-2 border-dashed border-black/15 py-1 text-sm font-bold last:border-b-0 ${r.optional && !r.done ? 'opacity-70' : ''}`}
           >
             <span
               aria-hidden="true"
