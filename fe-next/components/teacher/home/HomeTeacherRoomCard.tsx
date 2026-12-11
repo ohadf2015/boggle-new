@@ -18,7 +18,7 @@ function closed(): boolean {
   }
 }
 
-/** Teacher Home: the way into the Teachers' room until the teacher closes it (the nav tab stays). */
+/** Teacher Home: the way into the Teachers' room until the teacher closes it (the nav tab stays). No lime: Start a game is Home's one lime fill. */
 export function HomeTeacherRoomCard() {
   const { t, language } = useLanguage();
   const [hidden, setHidden] = useState(true);
@@ -55,7 +55,7 @@ export function HomeTeacherRoomCard() {
         <Link
           href={`${base}?compose=1&from=home`}
           onClick={() => trackGrowthEvent('teacher_community_entry_clicked', { source: 'home', action: 'share' })}
-          className={cn(NB_SMALL, NB_BLOCK.lime, 'min-h-11')}
+          className={cn(NB_SMALL, NB_BLOCK.yellow, 'min-h-11')}
         >
           {t('teacherRoom.entry.homeShare')}
         </Link>

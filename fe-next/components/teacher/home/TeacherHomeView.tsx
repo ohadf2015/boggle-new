@@ -64,12 +64,14 @@ export function TeacherHomeView({
           {!ready ? <HomeSkeleton /> : error ? <HqLoadError onRetry={onRetry} /> : hasClasses ? desk : onboarding}
 
           {deskShown && proCard ? <div data-tm className="min-w-0">{proCard}</div> : null}
+
+          {/* The way into the Teachers' room. It sits in the main column: after the session rail only the footer may follow. */}
+          {ready && !error ? <HomeTeacherRoomCard /> : null}
         </div>
 
         {sessions}
         {deskShown && accountBanner ? <div data-testid="home-account-banner" className="min-w-0">{accountBanner}</div> : null}
         {deskShown && footer ? <div data-testid="home-footer" className="min-w-0">{footer}</div> : null}
-        {ready && !error ? <HomeTeacherRoomCard /> : null}
         {deskShown && supplies ? <HomeSupplyLinks /> : null}
       </div>
 
