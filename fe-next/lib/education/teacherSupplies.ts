@@ -8,32 +8,38 @@ const REGIONS: Record<string, { region: string; currency: string }> = {
   it: { region: 'it', currency: 'EUR' },
 };
 
-export const SUPPLY_TOPICS = [
-  { id: 'whiteboards', query: 'kids dry wipe whiteboard' },
-  { id: 'timer', query: 'classroom visual timer' },
-  { id: 'stickers', query: 'teacher reward stickers' },
-  { id: 'letters', query: 'magnetic letters numbers fridge' },
-] as const;
+/** Shopli picks one product per topic on every view and learns which ones teachers click and buy. */
+export const SHOPLI_SLOT_PICKS = 'https://www.tryshopli.com/api/slots/picks?slot=lexiclash_teacher';
 
-export type SupplyTopicId = (typeof SUPPLY_TOPICS)[number]['id'];
+export const SUPPLY_TOPICS = ['whiteboards', 'timer', 'stickers', 'letters'] as const;
 
-export interface ShopliProduct {
-  price?: number;
-  currency?: string;
-  rating?: number | null;
-  totalOrders?: number | null;
-  imageUrl?: string;
-  url?: string;
+export type SupplyTopicId = (typeof SUPPLY_TOPICS)[number];
+
+/** A card as Shopli's slot sends it; validated before it reaches a teacher. */
+export interface ShopliSlotCard {
+  topic?: unknown;
+  productId?: unknown;
+  price?: unknown;
+  currency?: unknown;
+  rating?: unknown;
+  orders?: unknown;
+  imageUrl?: unknown;
+  href?: unknown;
+  seen?: unknown;
 }
 
 export interface SupplyCard {
   topic: SupplyTopicId;
+  productId: string;
   price: number;
   currency: string;
   rating: number;
   orders: number;
   imageUrl: string;
+  /** Shopli's click counter, which opens the product page. */
   href: string;
+  /** Shopli's 1x1 view counter. */
+  seen: string;
 }
 
 export function supplyRegion(locale: string): string | null {
@@ -54,28 +60,22 @@ function isHttps(value: unknown, host: RegExp): value is string {
   }
 }
 
-export function lexiHref(productUrl: string): string {
-  const u = new URL(productUrl);
-  u.searchParams.set('utm_source', 'lexiclash');
-  u.searchParams.set('utm_medium', 'teacher_home');
-  u.searchParams.set('utm_campaign', 'supplies');
-  return u.toString();
+/** Only Shopli's own slot counters: they are what teach Shopli which card to show. */
+export function isShopliSlotUrl(value: unknown, path: '/api/slots/go' | '/api/slots/seen'): value is string {
+  if (!isHttps(value, /^www\.tryshopli\.com$/)) return false;
+  return new URL(value).pathname === path;
 }
 
-/** Most-ordered well-rated product priced in the region's own currency; null when none qualifies. */
-export function pickSupply(topic: SupplyTopicId, products: unknown, currency: string): SupplyCard | null {
-  if (!Array.isArray(products)) return null;
-  let best: SupplyCard | null = null;
-  for (const p of products as ShopliProduct[]) {
-    const rating = Number(p?.rating ?? 0);
-    const price = Number(p?.price ?? 0);
-    const orders = Number(p?.totalOrders ?? 0);
-    if (!(rating >= 90 && price > 0 && p.currency === currency)) continue;
-    if (!isHttps(p.url, /^www\.tryshopli\.com$/) || !isHttps(p.imageUrl, /./)) continue;
-    if (best && orders <= best.orders) continue;
-    best = { topic, price, currency, rating, orders, imageUrl: p.imageUrl, href: lexiHref(p.url) };
-  }
-  return best;
+/** A Shopli slot card rated 90+ and priced in the region's own currency; null for anything else. */
+export function toSupplyCard(raw: ShopliSlotCard, currency: string): SupplyCard | null {
+  const topic = SUPPLY_TOPICS.find((t) => t === raw?.topic);
+  const price = Number(raw?.price ?? 0);
+  const rating = Number(raw?.rating ?? 0);
+  const orders = Number(raw?.orders ?? 0);
+  if (!topic || !(price > 0 && rating >= 90) || raw.currency !== currency) return null;
+  if (typeof raw.productId !== 'string' || !/^\d{6,20}$/.test(raw.productId)) return null;
+  if (!isShopliSlotUrl(raw.href, '/api/slots/go') || !isShopliSlotUrl(raw.seen, '/api/slots/seen') || !isHttps(raw.imageUrl, /./)) return null;
+  return { topic, productId: raw.productId, price, currency, rating, orders: Number.isFinite(orders) ? orders : 0, imageUrl: raw.imageUrl, href: raw.href, seen: raw.seen };
 }
 
 /** 5,234 → 5,200; 348 → 300; 47 → 40. Rounded down so the claim never overstates. */
