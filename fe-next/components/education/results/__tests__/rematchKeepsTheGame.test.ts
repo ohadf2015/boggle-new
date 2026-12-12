@@ -30,13 +30,13 @@ describe('the classroom rematch', () => {
   it('lets a caller pin the mode instead of always re-rolling it', () => {
     // The restart emit must be able to carry a caller-supplied mode.
     expect(actions).toMatch(/handleStartNewGame\s*=\s*useCallback\(\s*\(\s*options/);
-    expect(actions).toMatch(/options\?\.gameMode\s*\|\|\s*hostSelectedGameMode\s*\|\|\s*'random'/);
+    expect(actions).toMatch(/options\?\.gameMode\s*\|\|\s*hostSelectedGameMode\s*\|\|\s*DEFAULT_MP_MODE/);
   });
 
-  it('keeps the general host\'s "Random" meaning a fresh mode every round', () => {
-    // No caller mode ⇒ the old expression exactly. A general results screen
-    // calls `handleStartNewGame()` with nothing and must not change behaviour.
-    expect(actions).toMatch(/hostSelectedGameMode\s*\|\|\s*'random'/);
+  it('keeps the general host\'s pick when no caller mode is given', () => {
+    // No caller mode ⇒ the host's own pick. Multiplayer no longer offers
+    // "Random" (Dec 2026), so an unset pick falls back to the shared default.
+    expect(actions).toMatch(/hostSelectedGameMode\s*\|\|\s*DEFAULT_MP_MODE/);
   });
 
   it('hands the projector rematch the mode the class just played', () => {
