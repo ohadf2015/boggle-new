@@ -43,6 +43,7 @@ import { ResultsMoreTools } from '@/components/education/results/ResultsMoreTool
 import { ZeroRoundNote } from '@/components/education/results/ZeroRoundNote';
 import { PostGameTeacherProOffer } from '@/components/education/results/PostGameTeacherProOffer';
 import { TeacherInviteNudge, showTeacherInvite } from '@/components/education/results/TeacherInviteNudge';
+import { ShareWhatWorkedNudge, showShareWhatWorked } from '@/components/education/results/ShareWhatWorkedNudge';
 import { EmptyRoundCard } from '@/components/education/results/EmptyRoundCard';
 import { useRoundEndReveal } from '@/components/education/results/useRoundEndReveal';
 import { useIsPhoneRecap } from '@/components/education/results/useIsPhoneRecap';
@@ -400,6 +401,11 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
             {!proLoading && hasPro && showTeacherInvite(outcome.celebrate, students) && (
               <div className="[@container_results_(height<56.25rem)]:hidden">
                 <TeacherInviteNudge students={students} language={language} whatsapp={phone} compact={phone} t={t} />
+              </div>
+            )}
+            {showShareWhatWorked(practice, students) && (
+              <div className="[@container_results_(height<56.25rem)]:hidden">
+                <ShareWhatWorkedNudge language={language} t={t} />
               </div>
             )}
           </div>

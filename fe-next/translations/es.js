@@ -1,5 +1,181 @@
 // Es translations
 const es = {
+  "teacherBlog": {
+    "eyebrow": "Para docentes",
+    "title": "El blog para docentes",
+    "lead": "Juegos de palabras y actividades de vocabulario para usar en clase mañana, con tiempos y pasos.",
+    "empty": "Pronto habrá nuevas publicaciones para docentes.",
+    "draft": "Borrador",
+    "draftNotice": "Borrador: solo tú lo ves. Todavía no es público.",
+    "readTime": "{count} min de lectura",
+    "back": "Todas las publicaciones para docentes",
+    "updated": "Actualizado el {date}",
+    "faq": "Preguntas de docentes",
+    "ctaButton": "Abrir",
+    "roomCta": "Ir a la Sala de profes",
+    "fromTeachers": "Escrito por docentes",
+    "fromTeachersLead": "Ideas que los docentes compartieron en la Sala de profes, elegidas para que todos las usen.",
+    "byTeacher": "Por {name}",
+    "writeTitle": "Escribe para el blog de docentes",
+    "writeBody": "Comparte una actividad o una clase en la Sala de profes y marca la casilla para ofrecerla aquí. Publicamos las que otros docentes pueden usar enseguida.",
+    "writeCta": "Compartir tu idea",
+    "discussTitle": "¿Cómo te fue en clase?",
+    "discussCount": "{count} docentes contaron cómo lo usaron.",
+    "discussEmpty": "Sé el primer docente en contar cómo lo usaste.",
+    "discussShare": "Contar cómo lo usé",
+    "discussSee": "Leer lo que contaron los docentes",
+    "writtenByTeacher": "Escrito por un docente",
+    "writtenByTeacherNote": "Un docente lo compartió en la Sala de profes y lo ofreció para el blog. Se muestra tal como lo escribió."
+  },
+  "teacherRoom": {
+    "entry": {
+      "homeTitle": "Nuevo: la Sala de profes",
+      "homeBody": "Mira lo que otros docentes hicieron en clase esta semana, haz una pregunta o comparte una actividad que te funcionó.",
+      "homeShare": "Compartir lo que funcionó",
+      "homeOpen": "Abrir la sala",
+      "dismiss": "Cerrar",
+      "afterGame": "¿Algo funcionó bien en esta ronda? A otros docentes les encantará saberlo.",
+      "afterGameCta": "Compartirlo con docentes"
+    },
+    "title": "Sala de profes",
+    "lead": "Comparte lo que funcionó en tu clase, pregunta a otros docentes y pásales listas de palabras. Solo los docentes ven esta sala.",
+    "share": "Compartir una idea",
+    "blogLink": "Blog para docentes",
+    "filterLabel": "Mostrar",
+    "languageLabel": "Idioma",
+    "filter": {
+      "all": "Todo",
+      "mine": "Mis publicaciones",
+      "saved": "Guardados"
+    },
+    "kind": {
+      "activity": "Actividad",
+      "tip": "Consejo",
+      "question": "Pregunta",
+      "lesson": "Idea de clase"
+    },
+    "grade": {
+      "k-2": "Infantil–2.º",
+      "3-5": "3.º–5.º",
+      "6-8": "6.º–8.º",
+      "9-12": "9.º–12.º",
+      "adult": "Adultos"
+    },
+    "language": {
+      "all": "Todos los idiomas",
+      "en": "Inglés",
+      "he": "Hebreo",
+      "sv": "Sueco",
+      "ja": "Japonés",
+      "es": "Español",
+      "ru": "Ruso"
+    },
+    "loading": "Cargando",
+    "loadFailed": "No pudimos cargar la Sala de profes.",
+    "retry": "Reintentar",
+    "loadMore": "Ver más",
+    "anonymous": "Un docente",
+    "empty": {
+      "title": "Sé el primero en compartir",
+      "body": "Publica una actividad, un consejo o una pregunta, y otros docentes lo verán aquí."
+    },
+    "emptyMine": {
+      "title": "Aún no has publicado",
+      "body": "Comparte algo que funcionó en tu clase esta semana."
+    },
+    "post": {
+      "helpful": "Útil · {count}",
+      "comments": "Comentarios · {count}",
+      "ownHelpful": "Es tu publicación",
+      "wordList": "Lista de palabras: {name} ({count} palabras)",
+      "delete": "Borrar publicación",
+      "deleteConfirm": "¿Borrar esta publicación y sus comentarios?",
+      "save": "Guardar",
+      "unsave": "Quitar de guardados",
+      "buildOn": "Crear a partir de esto",
+      "buildsOn": "Basado en: {title}",
+      "builds": "{count} lo usaron como base",
+      "onBlog": "En el blog",
+      "aboutBlog": "Sobre una entrada del blog de docentes"
+    },
+    "comments": {
+      "empty": "Aún no hay comentarios.",
+      "placeholder": "Escribe una respuesta",
+      "send": "Enviar respuesta",
+      "delete": "Borrar comentario",
+      "retry": "Volver a cargar los comentarios"
+    },
+    "compose": {
+      "title": "Compartir con otros docentes",
+      "description": "Solo para docentes. No incluyas nombres ni datos personales de alumnos.",
+      "kind": "¿Qué compartes?",
+      "language": "Idioma",
+      "grade": "Curso",
+      "anyGrade": "Cualquier curso",
+      "titleLabel": "Título",
+      "bodyLabel": "Detalles",
+      "titlePlaceholder": {
+        "activity": "p. ej., Cadena de palabras para empezar en 3.º",
+        "tip": "p. ej., Cómo consigo que participen los alumnos callados",
+        "question": "p. ej., ¿Cómo hacéis un juego con solo 5 tabletas?",
+        "lesson": "p. ej., Una clase de 45 minutos sobre el tiempo"
+      },
+      "bodyPlaceholder": {
+        "activity": "Cuánto dura, qué necesitas y cómo se hace.",
+        "tip": "Qué haces y por qué funciona.",
+        "question": "¿Qué quieres saber? Cuenta la edad de la clase y los medios que tienes.",
+        "lesson": "Los pasos de la clase y qué juego usaste."
+      },
+      "attachList": "Adjuntar una de tus listas de palabras (opcional)",
+      "noList": "Sin lista de palabras",
+      "attachNote": "Al adjuntar una lista, también se comparte en la Biblioteca para que otros docentes puedan copiarla.",
+      "guidelines": "Sé amable y práctico. Las publicaciones que denuncian 3 docentes se ocultan hasta que las revisemos.",
+      "submit": "Publicar",
+      "posted": "Publicado en la Sala de profes",
+      "listModeration": "Esa lista de palabras no se puede compartir así. Revisa sus palabras e inténtalo de nuevo.",
+      "buildingOn": "Basado en: {title}",
+      "aboutBlog": "Sobre la entrada del blog: {title}",
+      "sharePublicly": "Ofrecer esto para el blog público de docentes",
+      "sharePubliclyNote": "Si lo publicamos, cualquiera podrá leerlo allí con tu nombre visible. Déjalo sin marcar para que quede en la Sala de profes."
+    },
+    "report": {
+      "title": "Denunciar",
+      "description": "Cuéntanos qué pasa. Revisamos todas las denuncias.",
+      "details": "¿Algo más que debamos saber? (opcional)",
+      "submit": "Enviar denuncia",
+      "thanks": "Gracias. Lo revisaremos.",
+      "failed": "No pudimos enviar la denuncia. Inténtalo de nuevo.",
+      "reason": {
+        "inappropriate": "No es apropiado para un colegio",
+        "spam": "Spam o publicidad",
+        "offensive": "Ofensivo o hiriente",
+        "off_topic": "No trata de enseñanza"
+      }
+    },
+    "errors": {
+      "UNAUTHORIZED": "Inicia sesión para usar la Sala de profes.",
+      "TEACHER_ROLE_REQUIRED": "La Sala de profes es para cuentas de docente.",
+      "INVALID_BODY": "Revisa el título y los detalles e inténtalo de nuevo.",
+      "MODERATION": "Algunas palabras de esta publicación no se pueden compartir. Edítala e inténtalo de nuevo.",
+      "RATE_LIMITED": "Has llegado al límite de publicaciones de hoy. Vuelve a intentarlo mañana.",
+      "NOT_FOUND": "Esta publicación ya no está disponible.",
+      "FAILED": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "writeForBlog": "Escribir para el blog",
+    "emptySaved": {
+      "title": "Aún no has guardado nada",
+      "body": "Toca el marcador de una publicación para guardarla aquí."
+    },
+    "emptyFocus": {
+      "title": "Aún no hay publicaciones aquí",
+      "body": "Sé el primero en añadir la tuya."
+    },
+    "focus": {
+      "blog": "Docentes sobre: {title}",
+      "buildsOn": "Basado en: {title}",
+      "clear": "Ver todas las publicaciones"
+    }
+  },
   "wordTree": {
     "title": "Tu árbol de palabras",
     "growing": "{count} palabras creciendo",
@@ -15902,7 +16078,8 @@ const es = {
       "studentPractice": "Practicar",
       "studentAchievements": "Logros",
       "sidebarLabel": "Secciones del profesor",
-      "tabsLabel": "Secciones principales"
+      "tabsLabel": "Secciones principales",
+      "community": "Sala de profes"
     },
     "emptyClassroom": {
       "title": "Aún no hay clase, y no hace falta",

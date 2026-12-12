@@ -1,5 +1,181 @@
 // Ja translations
 const ja = {
+  "teacherBlog": {
+    "eyebrow": "先生向け",
+    "title": "先生のためのブログ",
+    "lead": "明日の授業ですぐ使えることばゲームと語彙アクティビティを、時間と手順つきで紹介します。",
+    "empty": "先生向けの新しい記事を準備中です。",
+    "draft": "下書き",
+    "draftNotice": "下書き：あなただけに表示されています。まだ公開されていません。",
+    "readTime": "{count}分で読めます",
+    "back": "先生向けの記事一覧",
+    "updated": "{date} 更新",
+    "faq": "先生からよくある質問",
+    "ctaButton": "開く",
+    "roomCta": "職員室へ",
+    "fromTeachers": "先生たちが書いた記事",
+    "fromTeachersLead": "職員室で先生たちが共有したアイデアから、みんなで使えるものを選びました。",
+    "byTeacher": "{name} さん",
+    "writeTitle": "先生のためのブログに寄稿しよう",
+    "writeBody": "職員室でアクティビティや授業を共有し、チェックを入れるとここへの掲載候補になります。ほかの先生がすぐ使えるものを紹介します。",
+    "writeCta": "アイデアを共有",
+    "discussTitle": "あなたのクラスではどうでしたか？",
+    "discussCount": "{count}人の先生が使ってみた感想を共有しています。",
+    "discussEmpty": "使ってみた感想を最初に共有しましょう。",
+    "discussShare": "使ってみた感想を共有",
+    "discussSee": "先生たちの感想を読む",
+    "writtenByTeacher": "先生が書いた記事",
+    "writtenByTeacherNote": "職員室で先生が共有し、ブログへの掲載を希望した記事です。書かれたとおりに掲載しています。"
+  },
+  "teacherRoom": {
+    "entry": {
+      "homeTitle": "新しくなりました：職員室",
+      "homeBody": "今週ほかの先生が授業で何をしたか見たり、質問したり、うまくいったアクティビティを共有したりできます。",
+      "homeShare": "うまくいったことを共有",
+      "homeOpen": "職員室を開く",
+      "dismiss": "閉じる",
+      "afterGame": "このラウンドでうまくいったことはありましたか？ほかの先生もきっと知りたいはずです。",
+      "afterGameCta": "先生たちと共有"
+    },
+    "title": "職員室",
+    "lead": "授業でうまくいったことを共有したり、ほかの先生に質問したり、単語リストを分け合ったりできます。この部屋は先生だけが見られます。",
+    "share": "アイデアを共有",
+    "blogLink": "先生のためのブログ",
+    "filterLabel": "表示",
+    "languageLabel": "言語",
+    "filter": {
+      "all": "すべて",
+      "mine": "自分の投稿",
+      "saved": "保存済み"
+    },
+    "kind": {
+      "activity": "アクティビティ",
+      "tip": "ヒント",
+      "question": "質問",
+      "lesson": "授業のアイデア"
+    },
+    "grade": {
+      "k-2": "幼児〜小2",
+      "3-5": "小3〜小5",
+      "6-8": "小6〜中2",
+      "9-12": "中3〜高校",
+      "adult": "大人"
+    },
+    "language": {
+      "all": "すべての言語",
+      "en": "英語",
+      "he": "ヘブライ語",
+      "sv": "スウェーデン語",
+      "ja": "日本語",
+      "es": "スペイン語",
+      "ru": "ロシア語"
+    },
+    "loading": "読み込み中",
+    "loadFailed": "職員室を読み込めませんでした。",
+    "retry": "もう一度試す",
+    "loadMore": "もっと見る",
+    "anonymous": "先生",
+    "empty": {
+      "title": "最初に共有してみましょう",
+      "body": "アクティビティやヒント、質問を投稿すると、ほかの先生がここで見られます。"
+    },
+    "emptyMine": {
+      "title": "まだ投稿していません",
+      "body": "今週の授業でうまくいったことを共有しましょう。"
+    },
+    "post": {
+      "helpful": "役に立った · {count}",
+      "comments": "コメント · {count}",
+      "ownHelpful": "あなたの投稿です",
+      "wordList": "単語リスト：{name}（{count}語）",
+      "delete": "投稿を削除",
+      "deleteConfirm": "この投稿とコメントを削除しますか？",
+      "save": "保存",
+      "unsave": "保存を解除",
+      "buildOn": "これをもとに投稿",
+      "buildsOn": "もとにした投稿：{title}",
+      "builds": "{count}件がこれをもとに投稿",
+      "onBlog": "ブログに掲載",
+      "aboutBlog": "先生ブログの記事について"
+    },
+    "comments": {
+      "empty": "まだコメントはありません。",
+      "placeholder": "返信を書く",
+      "send": "返信を送る",
+      "delete": "コメントを削除",
+      "retry": "コメントをもう一度読み込む"
+    },
+    "compose": {
+      "title": "ほかの先生と共有",
+      "description": "先生専用です。生徒の名前や個人情報は書かないでください。",
+      "kind": "何を共有しますか？",
+      "language": "言語",
+      "grade": "学年",
+      "anyGrade": "すべての学年",
+      "titleLabel": "タイトル",
+      "bodyLabel": "詳細",
+      "titlePlaceholder": {
+        "activity": "例：小3向けしりとりウォームアップ",
+        "tip": "例：おとなしい生徒が参加しやすくなる工夫",
+        "question": "例：タブレット5台でゲームをするには？",
+        "lesson": "例：天気のことばを学ぶ40分の授業"
+      },
+      "bodyPlaceholder": {
+        "activity": "所要時間、必要なもの、進め方。",
+        "tip": "何をするのか、なぜうまくいくのか。",
+        "question": "知りたいことは？クラスの年齢や環境も書いてください。",
+        "lesson": "授業の流れと、使ったゲーム。"
+      },
+      "attachList": "自分の単語リストを添付（任意）",
+      "noList": "単語リストなし",
+      "attachNote": "リストを添付するとライブラリでも共有され、ほかの先生がコピーできるようになります。",
+      "guidelines": "思いやりのある、実践的な投稿を。3人の先生から報告された投稿は、確認が終わるまで非表示になります。",
+      "submit": "投稿する",
+      "posted": "職員室に投稿しました",
+      "listModeration": "この単語リストはこのままでは共有できません。単語を確認してもう一度お試しください。",
+      "buildingOn": "もとにした投稿：{title}",
+      "aboutBlog": "ブログ記事について：{title}",
+      "sharePublicly": "公開の先生ブログへの掲載を希望する",
+      "sharePubliclyNote": "掲載された場合、あなたの表示名とともに誰でも読めるようになります。チェックしなければ職員室の中だけに残ります。"
+    },
+    "report": {
+      "title": "報告",
+      "description": "何が問題か教えてください。すべての報告を確認します。",
+      "details": "ほかに伝えたいことは？（任意）",
+      "submit": "報告を送る",
+      "thanks": "ありがとうございます。確認します。",
+      "failed": "報告を送れませんでした。もう一度お試しください。",
+      "reason": {
+        "inappropriate": "学校にふさわしくない",
+        "spam": "スパム・宣伝",
+        "offensive": "不快・攻撃的",
+        "off_topic": "教育と関係ない"
+      }
+    },
+    "errors": {
+      "UNAUTHORIZED": "職員室を使うにはログインしてください。",
+      "TEACHER_ROLE_REQUIRED": "職員室は先生アカウント専用です。",
+      "INVALID_BODY": "タイトルと詳細を確認して、もう一度お試しください。",
+      "MODERATION": "この投稿には共有できないことばが含まれています。編集してもう一度お試しください。",
+      "RATE_LIMITED": "今日の投稿上限に達しました。明日もう一度お試しください。",
+      "NOT_FOUND": "この投稿はもう表示できません。",
+      "FAILED": "問題が発生しました。もう一度お試しください。"
+    },
+    "writeForBlog": "ブログに寄稿",
+    "emptySaved": {
+      "title": "まだ保存していません",
+      "body": "投稿のブックマークを押すと、ここにあとで見るために保存されます。"
+    },
+    "emptyFocus": {
+      "title": "まだ投稿はありません",
+      "body": "最初に投稿してみましょう。"
+    },
+    "focus": {
+      "blog": "この記事について：{title}",
+      "buildsOn": "これをもとに：{title}",
+      "clear": "すべての投稿を表示"
+    }
+  },
   "wordTree": {
     "title": "ことばの木",
     "growing": "{count}個の言葉が育っているよ",
@@ -15955,7 +16131,8 @@ const ja = {
       "studentPractice": "れんしゅう",
       "studentAchievements": "トロフィー",
       "sidebarLabel": "先生メニュー",
-      "tabsLabel": "メインメニュー"
+      "tabsLabel": "メインメニュー",
+      "community": "職員室"
     },
     "emptyClassroom": {
       "title": "クラスはまだなくて大丈夫",

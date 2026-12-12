@@ -10,6 +10,7 @@ import { HomeSkeleton } from './HomeSkeleton';
 import { HOME_FIRST_FRAME, HOME_GREETING_ROW, HOME_GRID_BASE, HOME_MAIN_COLUMN } from './homeLayout';
 import { HomeGreeting } from './HomeGreeting';
 import { HomeSupplyLinks } from './HomeSupplyLinks';
+import { HomeTeacherRoomCard } from './HomeTeacherRoomCard';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -63,6 +64,9 @@ export function TeacherHomeView({
           {!ready ? <HomeSkeleton /> : error ? <HqLoadError onRetry={onRetry} /> : hasClasses ? desk : onboarding}
 
           {deskShown && proCard ? <div data-tm className="min-w-0">{proCard}</div> : null}
+
+          {/* The way into the Teachers' room. It sits in the main column: after the session rail only the footer may follow. */}
+          {ready && !error ? <HomeTeacherRoomCard /> : null}
         </div>
 
         {sessions}

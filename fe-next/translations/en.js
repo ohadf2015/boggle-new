@@ -1,5 +1,181 @@
 // EN translations
 const en = {
+  "teacherBlog": {
+    "eyebrow": "For teachers",
+    "title": "The teachers' blog",
+    "lead": "Word games and vocabulary activities you can run in class tomorrow, with timings and steps.",
+    "empty": "New posts for teachers are on the way.",
+    "draft": "Draft",
+    "draftNotice": "Draft: only you can see this. It is not public yet.",
+    "readTime": "{count} min read",
+    "back": "All posts for teachers",
+    "updated": "Updated {date}",
+    "faq": "Questions teachers ask",
+    "ctaButton": "Open it",
+    "roomCta": "Go to the Teachers' room",
+    "fromTeachers": "Written by teachers",
+    "fromTeachersLead": "Ideas teachers shared in the Teachers' room, picked for everyone to use.",
+    "byTeacher": "By {name}",
+    "writeTitle": "Write for the teachers' blog",
+    "writeBody": "Share an activity or lesson in the Teachers' room and tick the box to offer it here. We feature the ones other teachers can use right away.",
+    "writeCta": "Share your idea",
+    "discussTitle": "How did it go in your class?",
+    "discussCount": "{count} teachers shared how they used this.",
+    "discussEmpty": "Be the first teacher to share how you used this.",
+    "discussShare": "Share how you used it",
+    "discussSee": "Read what teachers said",
+    "writtenByTeacher": "Written by a teacher",
+    "writtenByTeacherNote": "A teacher shared this in the Teachers' room and offered it for the blog. It's shown as they wrote it."
+  },
+  "teacherRoom": {
+    "entry": {
+      "homeTitle": "New: the Teachers' room",
+      "homeBody": "See what other teachers ran in class this week, ask a question, or share an activity that worked for you.",
+      "homeShare": "Share what worked",
+      "homeOpen": "Open the room",
+      "dismiss": "Close",
+      "afterGame": "Did something work well this round? Other teachers would love to hear it.",
+      "afterGameCta": "Share it with teachers"
+    },
+    "title": "Teachers' room",
+    "lead": "Share what worked in your class, ask other teachers, and pass on word lists. Only teachers can see this room.",
+    "share": "Share an idea",
+    "blogLink": "Teachers' blog",
+    "filterLabel": "Show",
+    "languageLabel": "Language",
+    "filter": {
+      "all": "Everything",
+      "mine": "My posts",
+      "saved": "Saved"
+    },
+    "kind": {
+      "activity": "Activity",
+      "tip": "Tip",
+      "question": "Question",
+      "lesson": "Lesson idea"
+    },
+    "grade": {
+      "k-2": "Grades K–2",
+      "3-5": "Grades 3–5",
+      "6-8": "Grades 6–8",
+      "9-12": "Grades 9–12",
+      "adult": "Adults"
+    },
+    "language": {
+      "all": "All languages",
+      "en": "English",
+      "he": "Hebrew",
+      "sv": "Swedish",
+      "ja": "Japanese",
+      "es": "Spanish",
+      "ru": "Russian"
+    },
+    "loading": "Loading",
+    "loadFailed": "We couldn't load the Teachers' room.",
+    "retry": "Try again",
+    "loadMore": "Show more",
+    "anonymous": "A teacher",
+    "empty": {
+      "title": "Be the first to share",
+      "body": "Post an activity, a tip or a question, and other teachers will see it here."
+    },
+    "emptyMine": {
+      "title": "You haven't posted yet",
+      "body": "Share something that worked in your class this week."
+    },
+    "post": {
+      "helpful": "Helpful · {count}",
+      "comments": "Comments · {count}",
+      "ownHelpful": "This is your post",
+      "wordList": "Word list: {name} ({count} words)",
+      "delete": "Delete post",
+      "deleteConfirm": "Delete this post and its comments?",
+      "save": "Save",
+      "unsave": "Remove from saved",
+      "buildOn": "Build on this",
+      "buildsOn": "Builds on: {title}",
+      "builds": "{count} built on this",
+      "onBlog": "On the blog",
+      "aboutBlog": "About a teachers' blog post"
+    },
+    "comments": {
+      "empty": "No comments yet.",
+      "placeholder": "Write a reply",
+      "send": "Send reply",
+      "delete": "Delete comment",
+      "retry": "Load the comments again"
+    },
+    "compose": {
+      "title": "Share with other teachers",
+      "description": "Teachers only. Keep student names and personal details out.",
+      "kind": "What are you sharing?",
+      "language": "Language",
+      "grade": "Grade",
+      "anyGrade": "Any grade",
+      "titleLabel": "Title",
+      "bodyLabel": "Details",
+      "titlePlaceholder": {
+        "activity": "e.g. Word chain warm-up for grade 3",
+        "tip": "e.g. How I get quiet students to join in",
+        "question": "e.g. How do you run a game with only 5 tablets?",
+        "lesson": "e.g. A 40-minute weather vocabulary lesson"
+      },
+      "bodyPlaceholder": {
+        "activity": "How long it takes, what you need, and how you run it.",
+        "tip": "What you do, and why it works.",
+        "question": "What do you want to know? Add your class's age and setup.",
+        "lesson": "The steps of the lesson, and which game you used."
+      },
+      "attachList": "Attach one of your word lists (optional)",
+      "noList": "No word list",
+      "attachNote": "Attaching a list also shares it in the Library, so other teachers can copy it.",
+      "guidelines": "Be kind and practical. Posts reported by 3 teachers are hidden until we review them.",
+      "submit": "Post",
+      "posted": "Posted to the Teachers' room",
+      "listModeration": "That word list can't be shared as it is. Check its words and try again.",
+      "buildingOn": "Building on: {title}",
+      "aboutBlog": "About the blog post: {title}",
+      "sharePublicly": "Offer this for the public teachers' blog",
+      "sharePubliclyNote": "If we feature it, anyone can read it there with your display name. Leave it unticked to keep it in the Teachers' room."
+    },
+    "report": {
+      "title": "Report",
+      "description": "Tell us what's wrong. We review every report.",
+      "details": "Anything else we should know? (optional)",
+      "submit": "Send report",
+      "thanks": "Thanks. We'll take a look.",
+      "failed": "We couldn't send the report. Try again.",
+      "reason": {
+        "inappropriate": "Not right for a school setting",
+        "spam": "Spam or advertising",
+        "offensive": "Offensive or hurtful",
+        "off_topic": "Not about teaching"
+      }
+    },
+    "errors": {
+      "UNAUTHORIZED": "Sign in to use the Teachers' room.",
+      "TEACHER_ROLE_REQUIRED": "The Teachers' room is for teacher accounts.",
+      "INVALID_BODY": "Check the title and details and try again.",
+      "MODERATION": "Some words in this post can't be shared. Edit it and try again.",
+      "RATE_LIMITED": "You've reached today's posting limit. Try again tomorrow.",
+      "NOT_FOUND": "This post is no longer available.",
+      "FAILED": "Something went wrong. Try again."
+    },
+    "writeForBlog": "Write for the blog",
+    "emptySaved": {
+      "title": "Nothing saved yet",
+      "body": "Tap the bookmark on a post to keep it here for later."
+    },
+    "emptyFocus": {
+      "title": "No posts here yet",
+      "body": "Be the first to add yours."
+    },
+    "focus": {
+      "blog": "Teachers on: {title}",
+      "buildsOn": "Built on: {title}",
+      "clear": "Show all posts"
+    }
+  },
   "wordTree": {
     "title": "Your word tree",
     "growing": "{count} words growing",
@@ -14208,7 +14384,8 @@ const en = {
       "studentPractice": "Practice",
       "studentAchievements": "Awards",
       "sidebarLabel": "Teacher sections",
-      "tabsLabel": "Main sections"
+      "tabsLabel": "Main sections",
+      "community": "Teachers' room"
     },
     "emptyClassroom": {
       "title": "No class yet, and you don't need one",

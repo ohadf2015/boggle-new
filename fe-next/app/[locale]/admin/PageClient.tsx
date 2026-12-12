@@ -37,6 +37,7 @@ const DailyActivityChart = dynamic(
 import { RevenuePanel } from '@/components/admin/overview/RevenuePanel';
 import { AppStatsPanel } from '@/components/admin/overview/AppStatsPanel';
 import { HolidayStatsPanel } from '@/components/admin/overview/HolidayStatsPanel';
+import { TeacherRoomPanel } from '@/components/admin/overview/TeacherRoomPanel';
 import { SignupGrowthChart } from '@/components/admin/overview/SignupGrowthChart';
 import { DeploymentInfoPanel } from '@/components/admin/overview/DeploymentInfoPanel';
 
@@ -204,6 +205,9 @@ export default function AdminPageClient() {
               </DrillSection>
               <DrillSection id="overview-holiday" title={t('admin.overview.section.holiday', 'Holiday games')} summary={t('admin.overview.section.holidayHint', 'How many holiday games were played, and by how many people')} open={isOpen('overview-holiday')} onOpenChange={setSection('overview-holiday')}>
                 <HolidayStatsPanel authToken={authToken} />
+              </DrillSection>
+              <DrillSection id="overview-teacher-room" title={t('admin.overview.section.teacherRoom', "Teachers' room")} summary={t('admin.overview.section.teacherRoomHint', 'Posts, comments and reports from teachers, last 30 days')} open={isOpen('overview-teacher-room')} onOpenChange={setSection('overview-teacher-room')}>
+                <TeacherRoomPanel authToken={authToken} />
               </DrillSection>
               <DrillSection id="overview-signups" title={t('admin.overview.section.signups', 'Signups')} summary={stats ? t('admin.overview.section.signupsHint', '{today} today, {week} in the last 7 days', { today: stats.activity.signupsToday, week: stats.activity.signupsWeek }) : undefined} open={isOpen('overview-signups')} onOpenChange={setSection('overview-signups')}>
                 <SignupGrowthChart authToken={authToken} />
