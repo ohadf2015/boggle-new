@@ -8,7 +8,7 @@
 
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { Shield, Trophy, TrendingUp, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -19,6 +19,7 @@ import { OAuthButtonGroup } from './shared';
 import { GsiClientPreloader } from './GsiClientPreloader';
 import { useOAuthSignIn } from './hooks/useOAuthSignIn';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
+import { yieldToPaint } from '@/lib/perf/yieldToPaint';
 import type { AccumulatedStats } from '@/hooks/useMultiplayerSignupNudge';
 
 interface MultiplayerSignupSheetProps {
@@ -37,6 +38,26 @@ interface MultiplayerSignupSheetProps {
 
 // Gap (px) between the sheet's bottom edge and the top of the sticky bar.
 const SHEET_BAR_GAP = 8;
+
+/**
+ * Hide the sheet in this click, then run `onClose` after the browser can paint.
+ *
+ * React flushes onClick setState before paint. dismissNudge writes the signup
+ * funnel and clears the nudge, which re-renders the whole results tree. On
+ * /es/multiplayer that flush was the Growth Radar slow click (median 6032ms):
+ * the tracker only counts a response once the DOM actually changes, and a
+ * handler that blocks for seconds answers late. A style hide here is the
+ * response; the teardown waits for the next frame.
+ */
+function dismissSheetAfterPaint(from: EventTarget | null, sheet: HTMLElement | null, onClose: () => void) {
+  const el = from instanceof HTMLElement ? from : null;
+  const node = (el?.closest('[data-testid="mp-signup-sheet"]') as HTMLElement | null) ?? sheet;
+  if (node) {
+    node.style.display = 'none';
+    node.setAttribute('hidden', '');
+  }
+  yieldToPaint(onClose);
+}
 
 export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
   isOpen,
@@ -61,16 +82,23 @@ export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
     },
   });
 
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const dismissedRef = useRef(false);
+  const requestDismiss = useCallback((from: EventTarget | null) => {
+    dismissedRef.current = true;
+    dismissSheetAfterPaint(from, sheetRef.current, onClose);
+  }, [onClose]);
+
   // Non-modal by design (doesn't block interaction with results), but still
   // dismissible via Escape like its visible close affordances (X, "maybe later").
   useEffect(() => {
     if (!isOpen || isOnCrazyGamesPlatform) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') requestDismiss(sheetRef.current);
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, isOnCrazyGamesPlatform, onClose]);
+  }, [isOpen, isOnCrazyGamesPlatform, requestDismiss]);
 
   // Clear framer transform after settle — GSI anti-clickjacking ignores clicks
   // when any ancestor still has a CSS transform (t_375bffc3).
@@ -80,6 +108,9 @@ export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
   }, [isOpen]);
 
   if (isOnCrazyGamesPlatform) return null;
+  // Already hidden in the click. Skip the spring exit so the results tree
+  // teardown cannot paint the sheet back in.
+  if (dismissedRef.current && !isOpen) return <GsiClientPreloader />;
 
   return (
     <>
@@ -87,6 +118,7 @@ export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
       <AnimatePresence>
       {isOpen && (
         <m.div
+          ref={sheetRef}
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '100%', opacity: 0 }}
@@ -127,7 +159,7 @@ export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
           {/* Close button */}
           <button
             type="button"
-            onClick={onClose}
+            onClick={(e) => requestDismiss(e.currentTarget)}
             className={cn(
               'absolute top-3 inset-e-3 p-1.5 rounded-full transition-colors',
               isDarkMode ? 'text-gray-400 hover:text-gray-200 hover:bg-neo-navy-elevated' : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
@@ -213,7 +245,7 @@ export const MultiplayerSignupSheet: React.FC<MultiplayerSignupSheetProps> = ({
             {/* Dismiss */}
             <button
               type="button"
-              onClick={onClose}
+              onClick={(e) => requestDismiss(e.currentTarget)}
               className={cn(
                 'w-full mt-3 text-center text-xs py-2',
                 isDarkMode ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-gray-600',
