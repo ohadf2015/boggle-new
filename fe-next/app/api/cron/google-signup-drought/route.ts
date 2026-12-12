@@ -12,13 +12,19 @@ import {
 } from '@/lib/auth/googleSignupDrought';
 
 const ROUTE = '/api/cron/google-signup-drought';
-const LOOKBACK_HOURS = 8;
+const LOOKBACK_HOURS = 24;
 const ALERT_RECORD_JOB = 'google-signup-drought-alert';
 
 const TRAFFIC_LABEL = {
   landing_cta_clicks: 'landing CTA clicks',
   games_started: 'games started',
 } as const;
+
+// About 4 Google signups a day: ~1 per 13 landing CTA clicks, ~1 per 50 games started.
+const MIN_ARRIVALS: Record<keyof typeof TRAFFIC_LABEL, number> = {
+  landing_cta_clicks: 40,
+  games_started: 150,
+};
 
 interface Traffic {
   source: keyof typeof TRAFFIC_LABEL;
@@ -27,8 +33,8 @@ interface Traffic {
 
 /**
  * POST /api/cron/google-signup-drought
- * Hourly 14:00–21:00 UTC (Israel afternoon). Alerts at most once per UTC day when 8 daytime
- * hours have 0 new Google accounts while people are still arriving.
+ * Hourly 14:00–21:00 UTC (Israel afternoon). Alerts at most once per UTC day when 24 hours
+ * have 0 new Google accounts while enough people arrived that 0 is unlikely by chance.
  * Counts Auth accounts and landing traffic, never growth:signup_failed.
  * Edge gsi_render_timeout is a false paint alarm and must not feed this alert.
  * `?dry=1` evaluates and sends nothing.
@@ -53,6 +59,7 @@ export async function POST(request: NextRequest) {
     const alert = traffic !== null && shouldAlertGoogleSignupDrought({
       googleSignups,
       arrivals: traffic.count,
+      minArrivals: MIN_ARRIVALS[traffic.source],
       daytimeHours,
     });
     const result = { alert, dry, daytimeHours, googleSignups, traffic, inconclusive, since };

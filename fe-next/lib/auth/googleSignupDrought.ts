@@ -23,12 +23,14 @@ export interface GoogleSignupDroughtInput {
   googleSignups: number;
   /** Landing CTA clicks in the same window, or games started when those cannot be read. */
   arrivals: number;
+  /** Arrivals at which the usual signup rate predicts about 3 Google signups, so 0 is unlikely by chance. */
+  minArrivals: number;
   /** Hours of the window that fall in local daytime (08:00–24:00). */
   daytimeHours: number;
 }
 
 export function shouldAlertGoogleSignupDrought(input: GoogleSignupDroughtInput): boolean {
-  return input.daytimeHours >= 8 && input.googleSignups === 0 && input.arrivals > 10;
+  return input.daytimeHours >= 8 && input.googleSignups === 0 && input.arrivals >= input.minArrivals;
 }
 
 /** Hours in the lookback whose local time is 08:00–23:59. Night hours do not count. */

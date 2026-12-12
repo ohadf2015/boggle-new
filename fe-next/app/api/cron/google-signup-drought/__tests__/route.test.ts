@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 
 const h = vi.hoisted(() => ({
   users: [] as unknown[],
-  gamesStarted: { count: 50 as number | null, error: null as { message: string } | null },
+  gamesStarted: { count: 150 as number | null, error: null as { message: string } | null },
   heartbeat: { data: null as unknown, error: null as { message: string } | null },
   upsert: vi.fn(),
   send: vi.fn(),
@@ -47,7 +47,7 @@ describe('POST /api/cron/google-signup-drought', () => {
     vi.stubEnv('POSTHOG_PERSONAL_API_KEY', 'key');
     vi.stubGlobal('fetch', posthogClicks(40));
     h.users = [];
-    h.gamesStarted = { count: 50, error: null };
+    h.gamesStarted = { count: 150, error: null };
     h.heartbeat = { data: null, error: null };
     h.upsert.mockReset().mockResolvedValue({ error: null });
     h.send.mockReset().mockResolvedValue(true);
@@ -138,8 +138,8 @@ describe('POST /api/cron/google-signup-drought', () => {
 
     const body = await (await call()).json();
 
-    expect(body.traffic).toEqual({ source: 'games_started', count: 50 });
-    expect(h.send.mock.calls[0][0]).toContain('games started=50');
+    expect(body.traffic).toEqual({ source: 'games_started', count: 150 });
+    expect(h.send.mock.calls[0][0]).toContain('games started=150');
     expect(h.send.mock.calls[0][0]).not.toContain('CTA');
   });
 
@@ -148,7 +148,7 @@ describe('POST /api/cron/google-signup-drought', () => {
 
     const body = await (await call()).json();
 
-    expect(body.traffic).toEqual({ source: 'games_started', count: 50 });
+    expect(body.traffic).toEqual({ source: 'games_started', count: 150 });
     expect(fetch).not.toHaveBeenCalled();
   });
 
