@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useLayoutEffect, useRef } from 'react';
 import { ClipboardPaste } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PressSurface } from '@/components/motion/PressSurface';
@@ -72,9 +72,8 @@ export function JoinCodeField({
   const cells = Array.from({ length: JOIN_CODE_LENGTH }, (_, i) => value[i] ?? '');
   const activeIndex = Math.min(value.length, JOIN_CODE_LENGTH - 1);
 
-  const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const raw = e.target.value;
+  const applyTyped = useCallback(
+    (raw: string) => {
       const linked = extractJoinCode(raw);
       if (value.length === JOIN_CODE_LENGTH && joinCodeOverflows(raw) && !linked) return;
       const next = linked ?? sanitizeJoinCode(raw);
@@ -86,6 +85,25 @@ export function JoinCodeField({
     },
     [value, onChange, onComplete, onStripped]
   );
+
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => applyTyped(e.target.value),
+    [applyTyped]
+  );
+
+  // A code typed into the server markup lives only in the DOM until React adopts it.
+  // While hydrating, React keeps whatever the input already holds and records it as
+  // the current value, so no change event ever fires for it: the cells stay blank and
+  // the step never moves, however long the student waits. On a slow phone a student
+  // can type all six characters before the page has loaded (the phone post-deploy
+  // smoke on /en/join failed this way on Dec 11 and Dec 12). Layout effect, so it
+  // runs before any re-render can write the empty controlled value over the DOM.
+  useLayoutEffect(() => {
+    const typed = inputRef.current?.value ?? '';
+    if (typed && typed !== value) applyTyped(typed);
+    // Mount only: after hydration every keystroke reaches onChange.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // A paste longer than a code is refused out loud instead of being cut to six.
   const handleNativePaste = useCallback(
