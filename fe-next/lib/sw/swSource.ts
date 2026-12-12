@@ -97,6 +97,7 @@ async function safeCachePut(cache, request, response) {
       msg.includes('status code 206') ||
       msg.includes('convert value to') ||
       msg.includes('QuotaExceeded') ||
+      msg.includes('Failed writing data to the file system') ||
       msg.includes('Unexpected internal error')
     ) {
       return;
