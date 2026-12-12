@@ -41,8 +41,13 @@ export function JoinCodeStep({ flow, pasteNoteKey, onPaste }: JoinCodeStepProps)
     if (waveTimer.current) clearTimeout(waveTimer.current);
   }, []);
   // An edit during the beat withdraws it: the code on screen is no longer the one accepted.
+  // Only a real change counts. On mount the code has not changed, and a code adopted from
+  // the server markup starts its beat before this effect first runs with the old empty code.
+  const lastCode = useRef(flow.code);
   useEffect(() => {
-    if (waveTimer.current && flow.code.length < 6) cancelWave();
+    const changed = lastCode.current !== flow.code;
+    lastCode.current = flow.code;
+    if (changed && waveTimer.current && flow.code.length < 6) cancelWave();
   }, [flow.code]);
   const completeCode = (next: string) => {
     if (reduced) return flow.advance(next);
