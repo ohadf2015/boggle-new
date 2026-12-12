@@ -4,7 +4,7 @@
  * Validates rendering, stats display, dismiss behavior, OAuth wiring.
  */
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import React from 'react';
 
 // Mock dependencies
@@ -99,7 +99,7 @@ describe('MultiplayerSignupSheet', () => {
     expect(container.querySelector('[role="region"]')).toBeNull();
   });
 
-  it('calls onClose when dismiss button clicked', () => {
+  it('calls onClose when dismiss button clicked', async () => {
     const onClose = vi.fn();
     render(
       <MultiplayerSignupSheet isOpen={true} onClose={onClose} stats={defaultStats} />
@@ -108,10 +108,10 @@ describe('MultiplayerSignupSheet', () => {
     // "Maybe Later" button
     const laterBtn = screen.getByText('auth.firstWin.maybeLater');
     fireEvent.click(laterBtn);
-    expect(onClose).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
-  it('calls onClose when X button clicked', () => {
+  it('calls onClose when X button clicked', async () => {
     const onClose = vi.fn();
     render(
       <MultiplayerSignupSheet isOpen={true} onClose={onClose} stats={defaultStats} />
@@ -119,7 +119,7 @@ describe('MultiplayerSignupSheet', () => {
 
     const closeBtn = screen.getByLabelText('common.close');
     fireEvent.click(closeBtn);
-    expect(onClose).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
   it('renders OAuth buttons', () => {
@@ -141,14 +141,14 @@ describe('MultiplayerSignupSheet', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('calls onClose when Escape is pressed', () => {
+  it('calls onClose when Escape is pressed', async () => {
     const onClose = vi.fn();
     render(
       <MultiplayerSignupSheet isOpen={true} onClose={onClose} stats={defaultStats} />
     );
 
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(onClose).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 
   it('sits above the sticky ready bar using the measured bottomOffset', () => {
