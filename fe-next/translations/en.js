@@ -1408,6 +1408,36 @@ const en = {
       "lockedName": "{name} (Pro)",
       "freeHint": "Free classes fight the Lexicon Dragon every game. Teacher Pro brings a new boss each visit and unlocks all 10.",
       "proHint": "Teacher Pro: a new boss every visit. Tap one to keep it."
+    },
+    "preview": {
+      "sameFight": "Same class boss fight, a new villain on the big screen.",
+      "tryCta": "Try {boss} with {className} free",
+      "tryCtaNoClass": "Try {boss} free with your class",
+      "freeTryNote": "One free class game with each boss. It counts once the round starts.",
+      "unlockAll": "Unlock all {count} bosses with Teacher Pro",
+      "usedOn": "Your class already fought {boss} on {date}.",
+      "loadError": "Couldn't check your free try.",
+      "retry": "Try again",
+      "close": "Close",
+      "armed": "Free try",
+      "loading": "Checking your free try…",
+      "tagline": {
+        "lexiconDragon": "Guardian of the Dragon's Library, where every word is kept.",
+        "msGrammar": "A strict teacher who wants your class to follow the rules.",
+        "spellingBee": "Queen of the Honey Archives. She buzzes and boasts the whole fight.",
+        "professorThesaurus": "An old scholar who knows a word for everything.",
+        "captainMetaphor": "A pirate of the Figurative Seas who talks only in idioms.",
+        "baronBuildaword": "A steam-powered inventor with a word-building machine.",
+        "puzzleMaster": "Keeper of a labyrinth that shifts like an anagram.",
+        "reflectionKing": "An icy king in a frozen palace of mirrors.",
+        "cosmicWordsmith": "An ancient star-maker who invented language itself.",
+        "linguistSage": "A mountaintop sage who speaks every language at once."
+      }
+    },
+    "tryResult": {
+      "title": "{className} beat {boss}!",
+      "titleNoClass": "Your class beat {boss}!",
+      "more": "{count} more bosses with Teacher Pro"
     }
   },
   // @eduBoss:end
@@ -15744,6 +15774,7 @@ const en = {
       "proHeroAlt": "A teacher watching a live class leaderboard on the board while students play from their seats.",
       "valueHeadline": "Best for everyday review and exit tickets. Run a whole-class check in one round.",
       "matrix": {
+        "bosses": "Classroom bosses",
         "mastery": "Mastery heatmap & hardest words",
         "missedPractice": "Missed practice, spaced 1-3-7 days",
         "title": "Compare plans",
@@ -22390,6 +22421,7 @@ const en = {
   // @eduLive:end
   "eduPro": {
     "table": {
+      "bosses": "Classroom bosses",
       "modes": "Live game modes",
       "assignments": "Assignments per class"
     },

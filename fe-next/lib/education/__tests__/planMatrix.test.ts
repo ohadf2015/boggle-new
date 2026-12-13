@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PLAN_MATRIX_ROWS } from '../planMatrix';
 import { FREE_TIER_LIMITS, PRO_LIMITS } from '../freeTierLimits';
 import { getTierConfig } from '../tierConfig';
+import { CLASSROOM_BOSS_IDS } from '@/shared/types/classroomBoss';
 // @ts-expect-error — translations are untyped .js bundles
 import { en } from '../../../translations/en';
 
@@ -23,7 +24,9 @@ import { en } from '../../../translations/en';
 const LOCALES = ['en', 'es', 'he', 'ja', 'ru', 'sv'] as const;
 
 /** `null` means unlimited — the same convention `TierConfig.classes_limit` already uses. */
-const countRows = () => PLAN_MATRIX_ROWS.filter((r) => typeof r.free === 'number' || r.free === null);
+/** Roster rows count what a plan includes, not a usage cap, so they are checked against their own source. */
+const ROSTER_ROWS = new Set(['bosses']);
+const countRows = () => PLAN_MATRIX_ROWS.filter((r) => !ROSTER_ROWS.has(r.key) && (typeof r.free === 'number' || r.free === null));
 const flagRows = () => PLAN_MATRIX_ROWS.filter((r) => typeof r.free === 'boolean');
 
 /**
@@ -86,6 +89,11 @@ describe('plan comparison matrix', () => {
     // One count row per cap in FREE_TIER_LIMITS: a cap the server enforces but the pricing
     // page omits is a surprise paywall, and a count row with no cap behind it is a lie.
     expect(countRows().map((r) => r.key).sort()).toEqual(Object.keys(FREE_TIER_LIMITS).sort());
+  });
+
+  it('Given the boss roster, then Free shows the one free boss and Pro shows every classroom boss', () => {
+    const bosses = PLAN_MATRIX_ROWS.find((r) => r.key === 'bosses');
+    expect(bosses).toMatchObject({ free: 1, pro: CLASSROOM_BOSS_IDS.length });
   });
 
   it('never ticks Free for something the product gates', () => {

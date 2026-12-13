@@ -24,4 +24,8 @@ export const PRO_OFFER_PLACEMENTS: ReadonlySet<string> = new Set([
   'classroom_page',
   // Classes tab at the free class cap. The meter link lands here; checkout must ask for a trial.
   'class_cap_meter',
+  // Locked-boss preview sheet in the lobby boss picker.
+  'boss_preview',
+  // Teacher's own results after a free boss try round.
+  'boss_try_result',
 ]);

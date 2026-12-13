@@ -53,6 +53,12 @@ describe('POST /api/education/pro-cta-click', () => {
     expect(capture).not.toHaveBeenCalled()
   })
 
+  it.each(['boss_preview', 'boss_try_result'])('Given the boss upsell placement %s, When a teacher taps, Then the tap is recorded', async (placement) => {
+    getAuthedUser.mockResolvedValue({ id: 't1', email: 'teacher@school.org' })
+    await POST(req({ placement, locale: 'en', cta: 'teacher_pro' }))
+    expect(capture.mock.calls[0][0].properties).toMatchObject({ placement, cta: 'teacher_pro' })
+  })
+
   it('never fails, even on a bad body', async () => {
     getAuthedUser.mockResolvedValue({ id: 't1' })
     const res = await POST({ headers: new Headers(), text: async () => '{nope' } as never)

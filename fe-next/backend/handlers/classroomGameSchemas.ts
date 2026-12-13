@@ -31,6 +31,7 @@ export const createClassroomGameSchema = z.object({
     gameMode: z.enum(['classic', 'blast', 'word-hunt', 'wheel-rush', 'vocab-quiz', 'wordcraft', 'crossword']).optional(),
     vocabQuizVariant: z.enum(['classic', 'boss']).optional(),
     classroomBossId: z.enum([...CLASSROOM_BOSS_IDS, SIEGE_ID]).optional(),
+    classroomBossTry: z.boolean().optional(),
     // Word Hunt: teacher-pinned target. Length/charset is re-checked against the
     // lesson at game start (shared/utils/classroomHuntTarget), so this bound is
     // only a payload-size guard.

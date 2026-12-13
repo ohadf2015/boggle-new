@@ -9,6 +9,8 @@
  */
 
 import { armRoomBoss, hasRoomBoss } from '../services/classroomBoss/roomBoss.js';
+import { settleRoundBoss } from '../services/classroomBoss/bossTry.js';
+import { REAL_CLASS_MIN_PLAYERS } from '@/lib/education/teacherUsagePrompt';
 import type { Server, Socket } from 'socket.io';
 import type { LetterGrid, Language, DifficultyLevel, GameMode } from '@/shared/types';
 import { classicMinWordLength } from '@/shared/utils/classicWordRules';
@@ -394,7 +396,14 @@ export function registerStartGameHandler(io: Server, socket: Socket): void {
         io, gameCode, game, letterGrid, language: gameLang, mode: resolvedMode, vocabToEmbed, classroomGame, stagedWords,
       });
 
-      const bossId = resolvedMode === 'classic' ? classroomGame?.settings?.classroomBossId : undefined;
+      const bossId = resolvedMode === 'classic' && classroomGame
+        ? await settleRoundBoss(
+          classroomGame.teacherId,
+          classroomGame.settings?.classroomBossId,
+          classroomGame.settings?.classroomBossTry === true,
+          !classroomGame.settings?.rehearsal && users.filter((u) => !u.isBot && !(hostWatches && u.isHost)).length >= REAL_CLASS_MIN_PLAYERS,
+        )
+        : undefined;
       armRoomBoss(io, gameCode, game, { bossId, students: playerUsernames.length, roundSeconds: validTimer });
 
       const messageId = gameStartCoordinator.initializeSequence(gameCode, humanUsernames, timerSeconds);

@@ -28,7 +28,7 @@ import toast from 'react-hot-toast';
 import { useGameActions } from '@/hooks/gameState';
 import { VOCAB_QUIZ_MODE, type ClassroomGameMode, type VocabQuizVariant } from '@/shared/types/vocabQuiz';
 import { isClassroomTwistId } from '@/shared/types/classroomBoss';
-import { catalogueIdOf, launchOf, readLocalBossId, writeLocalBossId, writeLocalQuizVariant, type ClassroomCatalogueId } from '@/lib/education/classroomCatalogueId';
+import { catalogueIdOf, launchOf, readLocalBossId, readLocalBossTry, writeLocalBossId, writeLocalQuizVariant, type ClassroomCatalogueId } from '@/lib/education/classroomCatalogueId';
 import { catalogueEntry } from '../ClassroomModeCatalogueData';
 import type { GameMode } from '@/shared/types/game';
 import { isClassroomIdentityRefusal } from '@/shared/constants/classroomIdentityRefusal';
@@ -155,7 +155,7 @@ export function useClassroomModeSwitch({
       }
       setPendingMode(mode);
       pendingRef.current = mode;
-      socket.emit('updateClassroomGameMode', { gameCode, ...launchOf(mode, readLocalBossId() ?? undefined) });
+      socket.emit('updateClassroomGameMode', { gameCode, ...launchOf(mode, readLocalBossId() ?? undefined), ...(readLocalBossTry() ? { classroomBossTry: true } : {}) });
     },
     [appliedMode, currentMode, gameCode, socket, t]
   );

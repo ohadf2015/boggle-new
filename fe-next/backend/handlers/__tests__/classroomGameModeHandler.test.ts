@@ -26,8 +26,14 @@ const { mockGetClassroomGame, mockSetMode, mockBroadcastToRoom, mockResolveBoss 
   mockResolveBoss: vi.fn(),
 }));
 
-vi.mock('../../services/classroomBoss/bossEntitlement', () => ({ resolveBossForTeacher: mockResolveBoss }));
-vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({ resolveBossForTeacher: mockResolveBoss }));
+vi.mock('../../services/classroomBoss/bossEntitlement', () => ({
+  resolveBossForTeacher: mockResolveBoss,
+  resolveBossGrant: async (t: string, r: unknown, wantsTry: boolean) => ({ bossId: await mockResolveBoss(t, r), freeTry: wantsTry === true }),
+}));
+vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({
+  resolveBossForTeacher: mockResolveBoss,
+  resolveBossGrant: async (t: string, r: unknown, wantsTry: boolean) => ({ bossId: await mockResolveBoss(t, r), freeTry: wantsTry === true }),
+}));
 
 vi.mock('../../modules/classroomGameManager', () => ({
   createClassroomGame: vi.fn(),
@@ -200,6 +206,16 @@ describe('updateClassroomGameMode — the room keeps its code', () => {
     expect(mockBroadcastToRoom).toHaveBeenCalledWith(
       expect.anything(), `game:${CODE}`, 'classroomGameModeChanged', expect.objectContaining({ classroomBossId: 'lexiconDragon' }),
     );
+  });
+
+  it('given a free try the server grants on a switch into Boss Battle, then the room is marked as the try', async () => {
+    mockResolveBoss.mockResolvedValue('msGrammar');
+    const socket = makeSocket(TEACHER_ID);
+    registerClassroomGameModeHandlers(makeIo(), socket as never);
+
+    await handlerOf(socket)({ gameCode: CODE, gameMode: 'classic', classroomBossId: 'msGrammar', classroomBossTry: true });
+
+    expect(mockSetMode).toHaveBeenCalledWith(CODE, 'classic', undefined, 'msGrammar', true);
   });
 
   it('refuses a teacher who does not own the room, out loud', async () => {

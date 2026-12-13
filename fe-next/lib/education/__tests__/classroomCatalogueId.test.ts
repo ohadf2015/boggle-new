@@ -8,6 +8,7 @@ import {
   writeLocalQuizVariant,
   readLocalBossId,
   writeLocalBossId,
+  readLocalBossTry,
 } from '../classroomCatalogueId';
 
 describe('classroom catalogue ids', () => {
@@ -54,5 +55,13 @@ describe('classroom catalogue ids', () => {
     expect(readLocalBossId()).toBeNull();
     sessionStorage.setItem('lessonGameData', JSON.stringify({ classroomBossId: 'bogus' }));
     expect(readLocalBossId()).toBeNull();
+  });
+
+  it('Given the launch armed a free boss try, Then an in-room switch can ask for it again; otherwise not', () => {
+    expect(readLocalBossTry()).toBe(false);
+    sessionStorage.setItem('lessonGameData', JSON.stringify({ classroomBossId: 'msGrammar', classroomBossTry: true }));
+    expect(readLocalBossTry()).toBe(true);
+    sessionStorage.setItem('lessonGameData', JSON.stringify({ classroomBossId: 'msGrammar', classroomBossTry: 'yes' }));
+    expect(readLocalBossTry()).toBe(false);
   });
 });

@@ -8,8 +8,14 @@ import * as classroomMembership from '../../modules/supabase/classroomMembership
 
 // Mock the modules
 const { mockResolveBoss } = vi.hoisted(() => ({ mockResolveBoss: vi.fn() }));
-vi.mock('../../services/classroomBoss/bossEntitlement', () => ({ resolveBossForTeacher: mockResolveBoss }));
-vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({ resolveBossForTeacher: mockResolveBoss }));
+vi.mock('../../services/classroomBoss/bossEntitlement', () => ({
+  resolveBossForTeacher: mockResolveBoss,
+  resolveBossGrant: async (t: string, r: unknown, wantsTry: boolean) => ({ bossId: await mockResolveBoss(t, r), freeTry: wantsTry === true }),
+}));
+vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({
+  resolveBossForTeacher: mockResolveBoss,
+  resolveBossGrant: async (t: string, r: unknown, wantsTry: boolean) => ({ bossId: await mockResolveBoss(t, r), freeTry: wantsTry === true }),
+}));
 vi.mock('../../modules/classroomGameManager');
 vi.mock('../../modules/gameStateManager', () => ({
   bindSocketToGame: vi.fn(),

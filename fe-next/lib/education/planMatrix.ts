@@ -45,6 +45,8 @@ export const PLAN_MATRIX_ROWS: readonly PlanMatrixRow[] = [
   { key: 'assignmentsPerClass', free: FREE_TIER_LIMITS.assignmentsPerClass, pro: PRO_LIMITS.assignmentsPerClass },
   { key: 'customLists', free: true, pro: true },
   { key: 'noAds', free: true, pro: true },
+  // Classroom bosses: the Lexicon Dragon is free, all 10 are Pro (CLASSROOM_BOSS_IDS; the test binds it).
+  { key: 'bosses', free: 1, pro: 10 },
   { key: 'analytics', free: false, pro: true },
   { key: 'mastery', free: false, pro: true },
   { key: 'missedPractice', free: false, pro: true },

@@ -1408,6 +1408,36 @@ const es = {
       "lockedName": "{name} (Pro)",
       "freeHint": "Las clases gratis se enfrentan siempre al Dragón del Léxico. Pro trae un jefe nuevo en cada visita y desbloquea los 10.",
       "proHint": "Pro: un jefe nuevo en cada visita. Toca uno para quedarte con él."
+    },
+    "preview": {
+      "sameFight": "La misma batalla de clase contra el jefe, con un villano nuevo en la pantalla grande.",
+      "tryCta": "Prueba a {boss} con {className} gratis",
+      "tryCtaNoClass": "Prueba a {boss} gratis con tu clase",
+      "freeTryNote": "Una partida de clase gratis con cada jefe. Cuenta cuando empieza la ronda.",
+      "unlockAll": "Desbloquea los {count} jefes con Teacher Pro",
+      "usedOn": "Tu clase ya se enfrentó a {boss} el {date}.",
+      "loadError": "No pudimos comprobar tu prueba gratis.",
+      "retry": "Reintentar",
+      "close": "Cerrar",
+      "armed": "Prueba gratis",
+      "loading": "Comprobando tu prueba gratis…",
+      "tagline": {
+        "lexiconDragon": "Guardián de la Biblioteca del Dragón, donde se guarda cada palabra.",
+        "msGrammar": "Una profesora estricta que quiere que la clase siga las reglas.",
+        "spellingBee": "La reina de los Archivos de Miel. Zumba y presume toda la batalla.",
+        "professorThesaurus": "Un viejo erudito que tiene una palabra para todo.",
+        "captainMetaphor": "Un pirata de los Mares Figurados que solo habla con modismos.",
+        "baronBuildaword": "Un inventor a vapor con una máquina de construir palabras.",
+        "puzzleMaster": "El guardián de un laberinto que cambia como un anagrama.",
+        "reflectionKing": "Un rey helado en un palacio de espejos congelado.",
+        "cosmicWordsmith": "Un antiguo forjador de estrellas que inventó el propio lenguaje.",
+        "linguistSage": "Un sabio en la cima de la montaña que habla todos los idiomas a la vez."
+      }
+    },
+    "tryResult": {
+      "title": "¡{className} venció a {boss}!",
+      "titleNoClass": "¡Tu clase venció a {boss}!",
+      "more": "{count} jefes más con Teacher Pro"
     }
   },
   // @eduBoss:end
@@ -16471,6 +16501,7 @@ const es = {
       "proHeroAlt": "Una profesora mira la clasificación de la clase en directo en la pizarra mientras el alumnado juega desde sus asientos.",
       "valueHeadline": "Ideal para el repaso diario y tickets de salida. Comprueba a toda la clase en una ronda.",
       "matrix": {
+        "bosses": "Jefes de clase",
         "mastery": "Mapa de dominio y palabras difíciles",
         "missedPractice": "Práctica de fallos, espaciada 1-3-7 días",
         "title": "Comparar planes",
@@ -23373,6 +23404,7 @@ const es = {
   // @eduLive:end
   "eduPro": {
     "table": {
+      "bosses": "Jefes de clase",
       "modes": "Modos de juego en vivo",
       "assignments": "Tareas por clase"
     },

@@ -21,6 +21,7 @@ export interface LobbyGameOptionsProps {
   gameMode: ClassroomGameMode;
   vocabQuizVariant?: VocabQuizVariant;
   classroomBossId?: ClassroomTwistId;
+  classroomName?: string;
   allPlayableWords: string[];
   lessonWords: VocabularyWord[];
   lessonLanguage?: string;
@@ -32,7 +33,7 @@ export interface LobbyGameOptionsProps {
 }
 
 /** Play style, support, round, economy, homework and the Pro dials: one grouped sheet behind a one-line summary. */
-export function LobbyGameOptions({ opts, roundMinutes, gameMode, vocabQuizVariant, classroomBossId, allPlayableWords, lessonWords, lessonLanguage, homework, proAccess, defaultOpen = false }: LobbyGameOptionsProps) {
+export function LobbyGameOptions({ opts, roundMinutes, gameMode, vocabQuizVariant, classroomBossId, classroomName, allPlayableWords, lessonWords, lessonLanguage, homework, proAccess, defaultOpen = false }: LobbyGameOptionsProps) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(defaultOpen);
   const summary = lobbySetupSummary({ playStyle: opts.playStyle, teamCount: opts.teamCount, rivalry: opts.rivalry, roundMinutes }, t);
@@ -75,6 +76,9 @@ export function LobbyGameOptions({ opts, roundMinutes, gameMode, vocabQuizVarian
               treasureChestsAvailable={vocabQuizVariant !== 'boss'}
               bossId={isClassroomBossId(classroomBossId) ? classroomBossId : undefined}
               onBossChange={opts.setBossId}
+              bossTryId={opts.bossTry ? opts.bossId : null}
+              onBossTry={opts.tryBoss}
+              classroomName={classroomName}
               onTimerChange={opts.setTimerMinutes}
               onBoardSizeChange={opts.setBoardSize}
               onMinWordLengthChange={opts.setMinWordLength}

@@ -33,6 +33,8 @@ export interface ClassroomGameSettings {
   vocabQuizVariant?: 'classic' | 'boss';
   /** Boss Battle v2: a classic board round fought against this boss. Absent = plain classic. */
   classroomBossId?: ClassroomTwistId;
+  /** A non-Pro teacher's one free game with this locked boss; spent when the round starts. */
+  classroomBossTry?: boolean;
   /**
    * Word Hunt only: the lesson word the teacher pinned as the hunted target.
    * Empty/absent means "let the game pick". Re-validated against the lesson at
