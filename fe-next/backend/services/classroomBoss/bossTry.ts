@@ -47,7 +47,7 @@ export async function settleRoundBoss(
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const timeout = new Promise<BossTryClaim>((resolve) => {
-      timer = setTimeout(() => resolve('error'), deps.timeoutMs ?? 1500);
+      timer = setTimeout(() => resolve('error'), deps.timeoutMs ?? 3000);
     });
     const result = await Promise.race([deps.claim(teacherId, bossId), timeout]);
     if (result !== 'claimed') return FREE_CLASSROOM_BOSS_ID;
