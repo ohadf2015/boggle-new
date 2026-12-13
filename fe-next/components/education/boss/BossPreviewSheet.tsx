@@ -105,7 +105,7 @@ export function BossPreviewSheet({ bossId, classroomName, tries, onRetry, onTry,
             {t('classroomBoss.preview.usedOn', { boss, date: formatDay(usedAt, language) })}
           </p>
         )}
-        {tries.status !== 'loading' && (
+        {tries.status !== 'loading' && pro.known && (
           <div className="flex flex-col gap-1">
             <ProOfferCompactLink
               label={t('classroomBoss.preview.unlockAll', { count: CLASSROOM_BOSS_IDS.length })}
@@ -116,7 +116,7 @@ export function BossPreviewSheet({ bossId, classroomName, tries, onRetry, onTry,
               userId={user?.id ?? null}
               variant={usedAt ? 'primary' : undefined}
               href={`/${language}/teacher/upgrade?source=${BOSS_PREVIEW_PLACEMENT}`}
-              className={usedAt ? `${EDU_BUTTON.primary} w-full self-stretch no-underline` : 'text-edu-ink hover:text-edu-ink'}
+              className={usedAt ? `${EDU_BUTTON.primary} w-full self-stretch no-underline edu-sky:text-neo-black edu-sky:hover:text-neo-black` : 'text-edu-ink hover:text-edu-ink edu-sky:text-edu-ink edu-sky:hover:text-edu-ink'}
             />
             <p className="font-neo-body text-xs text-edu-ink/70">{offer.note}</p>
           </div>

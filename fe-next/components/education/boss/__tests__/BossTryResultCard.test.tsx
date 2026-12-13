@@ -75,4 +75,9 @@ describe('<BossTryResultCard> — after a free boss try', () => {
     state.pro = { ...state.pro, accessTrialExpires: null, loading: true } as typeof state.pro;
     expect(render(<BossTryResultCard />).container).toBeEmptyDOMElement();
   });
+
+  it('Given the plan read failed, Then no upsell shows, since she may already pay', () => {
+    state.pro = { ...state.pro, known: false };
+    expect(render(<BossTryResultCard />).container).toBeEmptyDOMElement();
+  });
 });

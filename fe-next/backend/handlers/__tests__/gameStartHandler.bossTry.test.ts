@@ -140,7 +140,7 @@ describe('a free boss try at round start', () => {
   it('given a room holding a free try, when the round starts, then the try is settled and the boss it returns is the one armed', async () => {
     mockSettle.mockResolvedValue('lexiconDragon');
     await startHandlers()['startGame'](START_PAYLOAD);
-    expect(mockSettle).toHaveBeenCalledWith('t1', 'msGrammar', true);
+    expect(mockSettle).toHaveBeenCalledWith('t1', 'msGrammar', true, false);
     expect(mockArmBoss.mock.calls[0][3]).toMatchObject({ bossId: 'lexiconDragon' });
   });
 });

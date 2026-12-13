@@ -41,6 +41,7 @@ export function BossTryResultCard() {
   const show =
     phone &&
     !pro.loading &&
+    pro.known &&
     !hasProAccess({ hasPro: pro.hasPro, accessTrialExpires: pro.accessTrialExpires ?? null }, nowMs) &&
     view?.status === 'defeated' &&
     !!bossId &&
@@ -70,7 +71,7 @@ export function BossTryResultCard() {
         offer={offer.offer}
         userId={user?.id ?? null}
         href={`/${language}/teacher/upgrade?source=${BOSS_TRY_RESULT_PLACEMENT}`}
-        className="text-edu-ink hover:text-edu-ink"
+        className="text-edu-ink hover:text-edu-ink edu-sky:text-edu-ink edu-sky:hover:text-edu-ink"
       />
     </div>
   );

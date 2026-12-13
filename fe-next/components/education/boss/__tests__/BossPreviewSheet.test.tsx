@@ -3,14 +3,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
-const { mockTrack } = vi.hoisted(() => ({ mockTrack: vi.fn() }));
+const { mockTrack, pro } = vi.hoisted(() => ({
+  mockTrack: vi.fn(),
+  pro: { hasPro: false, loading: false, known: true, trialUsed: false, accessTrialExpires: null, accessTrialEnded: false },
+}));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string, p?: Record<string, unknown>) => (p ? `${k}:${JSON.stringify(p)}` : k), language: 'en' }),
 }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'teacher-1' } }) }));
-vi.mock('@/hooks/useTeacherPro', () => ({
-  useTeacherPro: () => ({ hasPro: false, loading: false, known: true, trialUsed: false, accessTrialExpires: null, accessTrialEnded: false }),
-}));
+vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => pro }));
 vi.mock('@/lib/education/reportProCtaClick', () => ({
   reportProCtaClick: vi.fn(),
   reportProOfferClick: vi.fn(),
@@ -23,7 +24,10 @@ import { BossPreviewSheet } from '../BossPreviewSheet';
 const base = { bossId: 'msGrammar' as const, classroomName: '7B', onRetry: vi.fn(), onTry: vi.fn(), onClose: vi.fn() };
 
 describe('<BossPreviewSheet> — a free teacher taps a locked boss', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    pro.known = true;
+  });
 
   it('Given the try is unused, Then the boss art, name and line show, the try is primary and Pro links to the upgrade page', () => {
     render(<BossPreviewSheet {...base} tries={{ status: 'ready', usedAt: null }} />);
@@ -76,5 +80,12 @@ describe('<BossPreviewSheet> — a free teacher taps a locked boss', () => {
     rerender(<BossPreviewSheet {...base} tries={{ status: 'ready', usedAt: '2026-11-03T10:00:00Z' }} />);
     expect(mockTrack).toHaveBeenCalledTimes(1);
     expect(mockTrack).toHaveBeenCalledWith('boss_preview_opened', expect.objectContaining({ boss: 'msGrammar', locked: true, tried: true, surface: 'lobby' }));
+  });
+
+  it('Given the plan read failed, Then the try still shows but no Pro upsell does', () => {
+    pro.known = false;
+    render(<BossPreviewSheet {...base} tries={{ status: 'ready', usedAt: null }} />);
+    expect(screen.getByTestId('boss-preview-try')).toBeInTheDocument();
+    expect(screen.queryByTestId('teacher-pro-offer-compact')).toBeNull();
   });
 });

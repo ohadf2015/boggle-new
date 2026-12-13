@@ -31,14 +31,19 @@ function trackTryStarted(teacherId: string, bossId: string): void {
 
 const DEFAULT_DEPS: Deps = { claim: claimTryRow, onStarted: trackTryStarted };
 
-/** The boss a starting round really fights: a free try is spent here, so a cancelled lobby never burns it; any failure fights the free boss. */
+/**
+ * The boss a starting round really fights. A free try is spent only by a real class round (not a
+ * rehearsal or a solo test), so a cancelled lobby or a practice run keeps it; any failure fights the free boss.
+ */
 export async function settleRoundBoss(
   teacherId: string,
   bossId: ClassroomTwistId | undefined,
   freeTry: boolean,
+  realClass: boolean,
   deps: Deps = DEFAULT_DEPS,
 ): Promise<ClassroomTwistId | undefined> {
   if (!freeTry || !isClassroomBossId(bossId) || bossId === FREE_CLASSROOM_BOSS_ID) return bossId;
+  if (!realClass) return FREE_CLASSROOM_BOSS_ID;
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const timeout = new Promise<BossTryClaim>((resolve) => {
