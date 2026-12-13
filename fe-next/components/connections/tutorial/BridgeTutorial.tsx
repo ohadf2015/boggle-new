@@ -19,7 +19,8 @@ import ConnectionsKeyboard from '../ConnectionsKeyboard';
 import BridgeSubmitButton from '../BridgeSubmitButton';
 import { BridgeSolveReveal } from '../BridgeSolveReveal';
 import { useBridgeTyping } from '../useBridgeTyping';
-import { tutorialPuzzle } from './tutorialGate';
+import { tutorialExample, tutorialPuzzle } from './tutorialGate';
+import { trackGrowthEvent } from '@/utils/growthTracking';
 
 type Status = 'playing' | 'wrong' | 'correct';
 const SHOW_ME_AFTER = 2;
@@ -34,12 +35,22 @@ export default function BridgeTutorial({ onDone }: { onDone: () => void }) {
   const sfx = useSoundEffects();
   const shake = useAnimationControls();
   const [puzzle] = useState(() => tutorialPuzzle(language));
+  const [example] = useState(() => tutorialExample(language));
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<Status>('playing');
   const [misses, setMisses] = useState(0);
   const solved = status === 'correct';
   const isRTL = language === 'he';
   const setIsInGame = useHideNavigation();
+  // Seen and solved: tells whether first-time players get through the lesson or leave on it.
+  useEffect(() => {
+    trackGrowthEvent('connections_tutorial_viewed', { gameMode: 'connections' });
+  }, []);
+  useEffect(() => {
+    if (solved) trackGrowthEvent('connections_tutorial_completed', { gameMode: 'connections', misses });
+    // Once per solve; the miss count is read at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [solved]);
   useEffect(() => {
     setIsInGame(true);
     return () => setIsInGame(false);
@@ -135,6 +146,22 @@ export default function BridgeTutorial({ onDone }: { onDone: () => void }) {
           </li>
         ))}
       </ol>
+
+      {/* A solved example first: "type the hidden word" alone left new players guessing what counts. */}
+      <div
+        data-testid="tutorial-example"
+        className="rounded-neo border-2 border-neo-black bg-neo-navy-light/70 px-3 py-2 shadow-hard-sm [@media(max-height:620px)]:hidden"
+      >
+        <p className="text-[11px] font-black uppercase tracking-wide text-neo-cream/70">{t('connections.tutorial.example')}</p>
+        <p className="font-neo-display text-base font-black text-neo-white">
+          {example.word1} <span aria-hidden="true">+</span>{' '}
+          <span data-testid="tutorial-example-bridge" className="text-neo-lime">{example.bridge}</span>{' '}
+          <span aria-hidden="true">+</span> {example.word2}
+        </p>
+        <p className="text-xs font-bold text-neo-white/80">
+          {example.left} · {example.right}
+        </p>
+      </div>
 
       <m.div
         animate={shake}

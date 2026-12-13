@@ -50,7 +50,7 @@ export function passwordForm({ state, isTeacher, signupHref }: PasswordFormArgs)
             onChange={(e) => handlePasswordChange(e.target.value)}
             placeholder={t('auth.inlineSignup.passwordPlaceholder')}
             aria-invalid={passwordError ? true : undefined}
-            aria-describedby={passwordError ? 'pwd-password-error' : undefined}
+            aria-describedby={passwordError ? 'pwd-password-error' : authMode === 'signup' ? 'pwd-password-hint' : undefined}
             className={cn(
               'w-full px-4 py-3 pe-12 rounded-neo border-2 bg-neo-navy-light text-white placeholder-gray-500',
               AUTH_INPUT_FOCUS,
@@ -67,8 +67,12 @@ export function passwordForm({ state, isTeacher, signupHref }: PasswordFormArgs)
             {showPassword ? <EyeOff className="w-5 h-5" aria-hidden="true" /> : <Eye className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
-        {passwordError && (
+        {passwordError ? (
           <m.p id="pwd-password-error" role="alert" className="mt-1 text-xs text-red-400" {...ERROR_ENTER}>{passwordError}</m.p>
+        ) : authMode === 'signup' && (
+          <p id="pwd-password-hint" data-testid="auth-password-hint" className="mt-1 text-xs text-gray-300">
+            {t('auth.inlineSignup.passwordHint')}
+          </p>
         )}
       </div>
 

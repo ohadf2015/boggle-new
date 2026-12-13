@@ -38,6 +38,7 @@ export const PLAN_TABLE_ROWS: readonly PlanTableRow[] = [
   { id: 'students', labelKey: 'teacher.subscription.matrix.studentsPerClass', fallback: 'Students on each class roster', free: FREE_TIER_LIMITS.studentsPerClass, pro: PRO_LIMITS.studentsPerLiveGame },
   { id: 'assignments', labelKey: 'eduPro.table.assignments', fallbackKey: 'teacher.dashboard.assignments', fallback: 'Assignments per class', free: FREE_TIER_LIMITS.assignmentsPerClass, pro: PRO_LIMITS.assignmentsPerClass },
   { id: 'aiLists', labelKey: 'teacher.subscription.matrix.aiListsPerMonth', fallback: 'AI word lists each month', free: FREE_TIER_LIMITS.aiListsPerMonth, pro: PRO_LIMITS.aiListsPerMonth },
+  { id: 'certificates', labelKey: 'teacher.subscription.matrix.certificates', fallback: 'Award certificates after each class game', free: FREE_TIER_LIMITS.certificates, pro: PRO_LIMITS.certificates },
   { id: 'modes', labelKey: 'eduPro.table.modes', fallbackKey: 'landing.home.gameModes', fallback: 'Live game modes', free: CLASSROOM_MODE_COUNT, pro: CLASSROOM_MODE_COUNT },
   { id: 'customLists', labelKey: 'teacher.subscription.matrix.customLists', fallback: 'Your own word lists', free: true, pro: true },
   { id: 'bosses', labelKey: 'eduPro.table.bosses', fallback: 'Classroom bosses', free: 1, pro: CLASSROOM_BOSS_IDS.length },

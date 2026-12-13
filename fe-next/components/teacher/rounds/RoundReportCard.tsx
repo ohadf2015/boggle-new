@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { accuracyTone, activeLineParams, buildRoundReport, roundTitleKey, sortRoundRows, TONE_TEXT } from './roundReport';
 import { RoundStudentsTab } from './RoundStudentsTab';
 import { RoundWordsTab } from './RoundWordsTab';
+import { CertificatesLink } from '@/components/teacher/certificates/CertificatesLink';
 
 const MISSED_SHOWN = 5;
 
@@ -65,7 +66,7 @@ export function RoundReportCard({ game, hasPro, classroomId, classroomName, onSt
           {t(roundTitleKey(game.gameMode))}
           <span className="ms-2 text-sm font-bold text-edu-ink/70">{when}</span>
         </h3>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <p data-testid="round-report-played" className="inline-flex items-center gap-1.5 text-sm font-bold text-edu-cyan-ink">
             <Users className="size-4" aria-hidden />
             {t('teacher.windowProgress.activeLine', activeLineParams(game.participation))}
@@ -79,6 +80,13 @@ export function RoundReportCard({ game, hasPro, classroomId, classroomName, onSt
             <Printer className="size-4" aria-hidden />
             {t('teacher.classReport.print')}
           </button>
+          <CertificatesLink
+            language={language}
+            classroomId={classroomId}
+            gameCode={game.gameCode}
+            label={t('teacher.certificates.open')}
+            className="min-h-9 rounded-neo border-2 px-2.5 text-xs font-black shadow-none print:hidden"
+          />
         </div>
       </header>
       {game.missedWords.length === 0 ? (

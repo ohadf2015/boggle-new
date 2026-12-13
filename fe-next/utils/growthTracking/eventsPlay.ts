@@ -1,6 +1,9 @@
 export type PlayGrowthEvent =
   // Cross-promo CTA tracking (e.g. Word Hunt → Word Wheel, Daily → Multiplayer)
   | 'cross_promo_click'
+  // Word Bridge first-run lesson (components/connections/tutorial): seen / solved { misses }.
+  | 'connections_tutorial_viewed'
+  | 'connections_tutorial_completed'
   | 'day_prize_shown'
   | 'day_prize_opened'
   // Daily streak rewards (components/streak): { days, coins, source } / { result }.

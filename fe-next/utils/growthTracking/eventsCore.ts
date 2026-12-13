@@ -297,4 +297,8 @@ export type CoreGrowthEvent =
   // "Make a list with AI" in the teacher list editor
   | 'ai_list_generate_clicked'
   | 'ai_list_generated'
-  | 'ai_list_limit_shown';
+  | 'ai_list_limit_shown'
+  // Printable class certificates sheet (teacher-only page). Props: { surface, mode, students | set, count }.
+  | 'certificates_opened'
+  | 'certificates_printed'
+  | 'certificates_pro_locked_shown';
