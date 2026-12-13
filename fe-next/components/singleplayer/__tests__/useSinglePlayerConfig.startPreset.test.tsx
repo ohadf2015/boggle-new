@@ -72,6 +72,19 @@ describe('useSinglePlayerConfig — handleStartPreset', () => {
     expect(result.current.phase).toBe('playing');
   });
 
+  it('Given "earthquake", When started, Then a 7x7 board whose round always shakes, and the next preset drops the shake', () => {
+    const { result } = renderHook(() => useSinglePlayerConfig({ searchParams: useSearchParams() }));
+    act(() => result.current.setPhase('results'));
+    act(() => result.current.handleStartPreset('earthquake'));
+    expect(result.current.gameState.difficulty).toBe('HARD');
+    expect(result.current.gameState.earthquake).toBe(true);
+    expect(result.current.phase).toBe('playing');
+
+    act(() => result.current.setPhase('results'));
+    act(() => result.current.handleStartPreset('competitive'));
+    expect(result.current.gameState.earthquake).toBe(false);
+  });
+
   it('Given an unknown preset id, When started, Then it degrades to a plain replay of the current setup', () => {
     const { result } = renderHook(() => useSinglePlayerConfig({ searchParams: useSearchParams() }));
     const before = result.current.gameState;

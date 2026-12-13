@@ -2746,6 +2746,10 @@ const es = {
           "title": "Cadena de Palabras",
           "line": "Encuentra la palabra que une otras dos."
         },
+        "earthquake": {
+          "title": "Terremoto",
+          "line": "Tablero grande de 7×7. A mitad de partida un terremoto cambia todas las letras."
+        },
         "brainGym": {
           "title": "Entrenamiento Cerebral",
           "line": "Ejercicios rápidos para afinar la mente."
