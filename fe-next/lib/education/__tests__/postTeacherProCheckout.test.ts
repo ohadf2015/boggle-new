@@ -174,4 +174,12 @@ describe('checkoutFailureKey', () => {
   it('Given the teacher already has a live subscription (409), When checkout is refused, Then she is told she is already subscribed', () => {
     expect(checkoutFailureKey({ ok: false, status: 409 })).toBe('teacher.subscription.alreadySubscribed');
   });
+
+  it('Given a student or player account (403), When checkout is refused, Then they are told Teacher Pro needs a teacher account', () => {
+    expect(checkoutFailureKey({ ok: false, status: 403 })).toBe('teacher.subscription.teacherOnly');
+  });
+
+  it('Given the Play app wrapper, When checkout is refused, Then the in-app message still wins over the teacher-only one', () => {
+    expect(checkoutFailureKey({ ok: false, status: 403, nativeApp: true })).toBe('teacher.subscription.notInApp');
+  });
 });

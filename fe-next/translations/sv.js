@@ -16799,6 +16799,7 @@ const sv = {
       "districtSubtitle": "Hanterar du flera lärare eller klassrum? Vi erbjuder flexibel prissättning för skolor och kommuner.",
       "districtCta": "Kontakta oss för skolpriser",
       "checkoutUnavailable": "Kassan är stängd just nu. Inget har debiterats. Försök igen om en stund.",
+      "teacherOnly": "Teacher Pro är för lärarkonton, och det här kontot är ett elev- eller spelarkonto. Logga in med ditt lärarkonto för att prenumerera.",
       "alreadySubscribed": "Du har redan Teacher Pro, så du behöver inte betala igen. Du kan hantera eller avsluta det på din plansida.",
       "notInApp": "Teacher Pro går inte att köpa i appen.",
       "featureOutcome1": "Kör alla klasser du undervisar, utan tak",

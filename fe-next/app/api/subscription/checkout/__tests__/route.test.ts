@@ -188,6 +188,27 @@ describe('POST /api/subscription/checkout', () => {
     }
   )
 
+  it('Given a student account, When it posts a Teacher Pro checkout, Then it is sent to teacher signup instead of paying for pages it cannot open', async () => {
+    getAuthedUser.mockResolvedValue({ id: 'u2', email: 'kid@example.com' })
+    maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: { user_role: 'student', is_admin: false, display_name: 'Kid' }, error: null })
+    const res = await POST(new Request('http://localhost/api/subscription/checkout', { method: 'POST' }))
+    expect(res.status).toBe(403)
+    expect(await res.json()).toEqual({ error: 'not_teacher' })
+    expect(createCheckout).not.toHaveBeenCalled()
+  })
+
+  it('Given the role lookup fails, When a teacher buys, Then checkout still opens', async () => {
+    getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@example.com' })
+    createCheckout.mockResolvedValue({ url: 'https://polar.sh/checkout/u1', id: '4b9c2f1e-7a3d-4c5e-9f0a-1b2c3d4e5f6a' })
+    maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: 'boom' } })
+    const res = await POST(new Request('http://localhost/api/subscription/checkout', { method: 'POST' }))
+    expect(res.status).toBe(200)
+  })
+
   it('Given a gifted Pro or an ended subscription, When the teacher buys, Then checkout opens', async () => {
     getAuthedUser.mockResolvedValue({ id: 'u1', email: 'teacher@example.com' })
     createCheckout.mockResolvedValue({ url: 'https://polar.sh/checkout/u1', id: '4b9c2f1e-7a3d-4c5e-9f0a-1b2c3d4e5f6a' })

@@ -15709,6 +15709,7 @@ const en = {
       "districtSubtitle": "Managing multiple teachers or classrooms? We offer flexible pricing for schools and districts.",
       "districtCta": "Get in touch for school pricing",
       "checkoutUnavailable": "Checkout is closed right now. Nothing was charged. Try again shortly.",
+      "teacherOnly": "Teacher Pro is for teacher accounts, and this one is set up as a student or player. Sign in with your teacher account to subscribe.",
       "alreadySubscribed": "You already have Teacher Pro, so there's nothing more to pay. You can manage or cancel it from your plan page.",
       "notInApp": "Teacher Pro can't be bought in the app.",
       "featureOutcome1": "Run every class you teach, no cap",

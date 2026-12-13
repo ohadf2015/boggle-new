@@ -51,21 +51,25 @@ async function accessTrialEnd(userId: string): Promise<string | null> {
  * checkout (one row read, so checkout stays one DB hit). Either field is null
  * when unknown. Never throws, never slow.
  */
-async function profileCheckoutFields(userId: string): Promise<{ isTest: boolean | null; displayName: string | null }> {
+const TEACHER_ROLES = new Set(['teacher', 'admin']);
+
+// Teacher Pro opens only teacher pages, so a student or player account would pay for nothing; an unread role lets the buyer through.
+async function profileCheckoutFields(userId: string): Promise<{ isTest: boolean | null; displayName: string | null; nonTeacher: boolean }> {
   const admin = createAdminClient();
-  if (!admin) return { isTest: null, displayName: null };
+  if (!admin) return { isTest: null, displayName: null, nonTeacher: false };
   try {
     const { data } = await withTimeout(
-      Promise.resolve(admin.from('profiles').select('is_test_account, display_name').eq('id', userId).maybeSingle()),
+      Promise.resolve(admin.from('profiles').select('is_test_account, display_name, user_role, is_admin').eq('id', userId).maybeSingle()),
       TEST_FLAG_LOOKUP_TIMEOUT_MS,
     );
-    const row = data as { is_test_account?: boolean | null; display_name?: string | null } | null;
+    const row = data as { is_test_account?: boolean | null; display_name?: string | null; user_role?: string | null; is_admin?: boolean | null } | null;
     return {
+      nonTeacher: typeof row?.user_role === 'string' && !TEACHER_ROLES.has(row.user_role) && row.is_admin !== true,
       isTest: typeof row?.is_test_account === 'boolean' ? row.is_test_account : null,
       displayName: typeof row?.display_name === 'string' && row.display_name.trim() ? row.display_name.trim() : null,
     };
   } catch {
-    return { isTest: null, displayName: null };
+    return { isTest: null, displayName: null, nonTeacher: false };
   }
 }
 
@@ -225,6 +229,8 @@ export async function POST(request: NextRequest) {
     const live = await liveProviderSubscription(user.id);
     if (live === 'live') return NextResponse.json({ error: 'already_subscribed' }, { status: 409 });
     if (live === 'error') return NextResponse.json({ error: 'plan_lookup_failed' }, { status: 503 });
+    const profile = await profileCheckoutFields(user.id);
+    if (profile.nonTeacher) return NextResponse.json({ error: 'not_teacher' }, { status: 403 });
 
     const body = await parseCheckoutBody(request);
     // Cap walls always ask for a trial. A modal that still posts trial:false
@@ -241,9 +247,6 @@ export async function POST(request: NextRequest) {
     });
     const trial = decided.allowTrial;
     const locale = resolveCheckoutLocale(body.locale, request.headers.get('cookie'));
-    // Prefill + QA-tag lookup share the one profiles row read; it sits before
-    // checkout creation so the hosted page opens with name/email filled in.
-    const profile = await profileCheckoutFields(user.id);
     const client = getPolarClient();
     const checkout = await client.createCheckout({
       userId: user.id,
