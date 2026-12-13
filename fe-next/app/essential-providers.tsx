@@ -7,7 +7,7 @@
  * ONLY include providers that are needed on EVERY page
  */
 
-import { useEffect, useMemo, ReactNode } from 'react';
+import { Suspense, useEffect, useMemo, ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import { ThemeProvider } from '@/utils/ThemeContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
@@ -70,6 +70,7 @@ import { HomeOnlySeasonGate } from '@/components/seasons/HomeOnlySeasonGate';
 // The game-only gate on some members (off classroom pages) changes what renders, not what loads.
 const AnchoredNativeBanner = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/ads/AnchoredNativeBanner'), { ssr: false });
 const BannerCoordinatorMount = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/ads/BannerCoordinatorMount'), { ssr: false });
+const AuthLinkRecovery = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/auth/AuthLinkRecovery').then(m => m.AuthLinkRecovery), { ssr: false });
 const SignupPromptHost = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ '@/components/auth/SignupPromptHost').then(m => m.SignupPromptHost), { ssr: false });
 const PlayerStyleOnboardingWrapper = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ './components/PlayerStyleOnboardingWrapper'), { ssr: false });
 const AgeGatePromptWrapper = dynamic(() => import(/* webpackChunkName: "app-root-mounts" */ './components/AgeGatePromptWrapper'), { ssr: false });
@@ -327,6 +328,7 @@ export function EssentialProviders({ children, lang, initialTranslations }: Esse
                                                 </HomeOnlySeasonGate>
                                                 {/* Global guest signup prompt — fires on first win or 5+ games regardless of mode. MP routes delegate to useMultiplayerSignupNudge. */}
                                                 {gameSurface && <SignupPromptHost />}
+                                                <Suspense fallback={null}><AuthLinkRecovery /></Suspense>
                                                 {/* One-time "pick your music/theme style" popup for existing users.
                                                     Gated (shouldShowStylePopup): never double-prompts, defers to
                                                     profile-customization, skips fresh-onboarding visitors. */}

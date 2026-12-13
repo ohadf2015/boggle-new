@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { isCheckoutBlockedInApp } from '@/lib/education/postTeacherProCheckout';
+import { checkoutFailureKey, isCheckoutBlockedInApp } from '@/lib/education/postTeacherProCheckout';
 import {
   markResumeCheckoutIntent,
   clearResumeCheckoutIntent,
@@ -98,7 +98,7 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
           );
           return;
         }
-        toast.error(t('teacher.subscription.checkoutError'));
+        toast.error(t(checkoutFailureKey({ ok: false, status: response.status })));
         return;
       }
       clearResumeCheckoutIntent();

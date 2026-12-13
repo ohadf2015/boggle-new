@@ -27,6 +27,7 @@ import {
 import { LoadingUI } from './CallbackLoadingUI';
 import { clearSupabaseAuthData } from './clearSupabaseAuthData';
 import { isBareCallbackVisit } from './noSessionReport';
+import { callbackFailureReason, emailLinkToken } from './emailLinkToken';
 import { reportCallbackNoSession } from './reportCallbackNoSession';
 import { clearOAuthProvider } from '@/lib/auth/oauthProviderLatch';
 
@@ -210,9 +211,6 @@ function AuthCallbackContent(): React.JSX.Element {
     // Initialize cross-tab sync
     initCrossTabAuthSync();
 
-    // Note: User-facing retry button handles timeout instead of automatic redirect.
-    // After RETRY_TIMEOUT_SECONDS, user sees "Try Again" button to manually retry.
-
     const handleCallback = async (): Promise<void> => {
       const { url: next, isDefault } = getRedirectUrl();
 
@@ -237,7 +235,26 @@ function AuthCallbackContent(): React.JSX.Element {
           });
           broadcastAuthFailed(errorMessage);
           reportCallbackNoSession();
-          safeRedirect(failureHref(oauthError));
+          safeRedirect(failureHref(callbackFailureReason(window.location.search, window.location.hash) ?? oauthError));
+          return;
+        }
+
+        const emailLink = emailLinkToken(searchParams);
+        if (emailLink) {
+          const { data, error } = await withTimeout(
+            supabase.auth.verifyOtp({ token_hash: emailLink.tokenHash, type: emailLink.type }),
+            CODE_EXCHANGE_TIMEOUT,
+            'Email link verify timed out'
+          );
+          if (data?.session) {
+            broadcastAuthSuccess(data.session.user.id);
+            await redirectWithRole(data.session.user.id, next, isDefault);
+            return;
+          }
+          const reason = (error as { code?: string } | null)?.code || 'token_hash_error';
+          broadcastAuthFailed(error ? getAuthErrorMessage(error as SupabaseAuthError) : 'No session from email link');
+          reportCallbackNoSession(reason);
+          safeRedirect(failureHref(reason));
           return;
         }
 
@@ -339,7 +356,7 @@ function AuthCallbackContent(): React.JSX.Element {
             logExchange.call(logger, 'Auth callback: Code exchange error:', authMessage);
             broadcastAuthFailed(authMessage);
             reportCallbackNoSession('code_exchange_error');
-            safeRedirect(failureHref());
+            safeRedirect(failureHref('code_exchange_error'));
             return;
           }
 
@@ -407,8 +424,6 @@ function AuthCallbackContent(): React.JSX.Element {
           return;
         }
 
-        // Fallback: redirect to home with error
-        // Log diagnostic info - use variables already declared above (code, accessToken)
         const noSessionDiag = {
           hadCode: !!code,
           hadHashTokens: !!accessToken,
@@ -421,7 +436,7 @@ function AuthCallbackContent(): React.JSX.Element {
         }
         broadcastAuthFailed('No session found');
         reportCallbackNoSession();
-        safeRedirect(failureHref('no_session'));
+        safeRedirect(failureHref(callbackFailureReason(window.location.search, window.location.hash) ?? 'no_session'));
       } catch (err) {
         logger.error('Auth callback exception:', err);
         releaseCodeLock();

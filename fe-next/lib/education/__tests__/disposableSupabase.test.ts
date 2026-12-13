@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertDisposableSupabase, isHostedSupabaseUrl, stripHostedSupabaseEnv } from '../../../scripts/disposableSupabase.mjs';
+import { assertDisposableSupabase, isHostedSupabaseUrl, stripHostedSupabaseEnv, stripAnalyticsEnv } from '../../../scripts/disposableSupabase.mjs';
 
 describe('verify-teacher-funnel prod guard', () => {
   it('refuses the LexiClash hosted Supabase URL', () => {
@@ -22,6 +22,20 @@ describe('verify-teacher-funnel prod guard', () => {
     expect(stripHostedSupabaseEnv(env)).toEqual(['NEXT_PUBLIC_SUPABASE_URL', 'SUPABASE_URL']);
     expect(env.NEXT_PUBLIC_SUPABASE_URL).toBeUndefined();
     expect(env.SUPABASE_URL).toBeUndefined();
+    expect(env.DATABASE_URL).toBe('postgres://127.0.0.1:54322/postgres');
+  });
+
+  it('drops PostHog keys so harness webhooks never log a fake paid teacher in prod analytics', () => {
+    const env = {
+      NEXT_PUBLIC_POSTHOG_KEY: 'phc_x',
+      POSTHOG_PROJECT_KEY: 'phc_y',
+      POSTHOG_API_KEY: 'phx_z',
+      DATABASE_URL: 'postgres://127.0.0.1:54322/postgres',
+    };
+    stripAnalyticsEnv(env);
+    expect(env.NEXT_PUBLIC_POSTHOG_KEY).toBeUndefined();
+    expect(env.POSTHOG_PROJECT_KEY).toBeUndefined();
+    expect(env.POSTHOG_API_KEY).toBeUndefined();
     expect(env.DATABASE_URL).toBe('postgres://127.0.0.1:54322/postgres');
   });
 });

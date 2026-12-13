@@ -8135,6 +8135,11 @@ const en = {
     "privacyLink": "Privacy",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
+    "linkFailed": {
+      "expired": "That sign-in link expired or was already used. Some school email systems open links before you do. Get a 6-digit code below instead, or use Google.",
+      "otherBrowser": "That link opened in a different browser from the one you asked in. Get a 6-digit code below instead. It works in any browser.",
+      "generic": "Sign-in didn't finish. Try again below."
+    },
     "upgradePrompt": "Sign in to save progress and climb the leaderboard.",
     "firstWin": {
       "title": "Save your win",
@@ -15727,6 +15732,7 @@ const en = {
       "districtSubtitle": "Managing multiple teachers or classrooms? We offer flexible pricing for schools and districts.",
       "districtCta": "Get in touch for school pricing",
       "checkoutUnavailable": "Checkout is closed right now. Nothing was charged. Try again shortly.",
+      "teacherOnly": "Teacher Pro is for teacher accounts, and this one is set up as a student or player. Sign in with your teacher account to subscribe.",
       "alreadySubscribed": "You already have Teacher Pro, so there's nothing more to pay. You can manage or cancel it from your plan page.",
       "notInApp": "Teacher Pro can't be bought in the app.",
       "featureOutcome1": "Run every class you teach, no cap",

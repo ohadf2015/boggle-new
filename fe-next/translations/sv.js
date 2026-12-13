@@ -8958,6 +8958,11 @@ const sv = {
     "privacyLink": "Integritetspolicy",
     "showPassword": "Visa lösenord",
     "hidePassword": "Dölj lösenord",
+    "linkFailed": {
+      "expired": "Inloggningslänken har gått ut eller redan använts. Vissa skolors e-post öppnar länkar innan du gör det. Hämta en sexsiffrig kod nedan i stället, eller logga in med Google.",
+      "otherBrowser": "Länken öppnades i en annan webbläsare än den där du bad om den. Få en 6-siffrig kod nedan i stället. Den fungerar i alla webbläsare.",
+      "generic": "Inloggningen blev inte klar. Försök igen nedan."
+    },
     "upgradePrompt": "Logga in för att spara dina framsteg och tävla på topplistan.",
     "firstWin": {
       "title": "Grattis till din första vinst!",
@@ -16817,6 +16822,7 @@ const sv = {
       "districtSubtitle": "Hanterar du flera lärare eller klassrum? Vi erbjuder flexibel prissättning för skolor och kommuner.",
       "districtCta": "Kontakta oss för skolpriser",
       "checkoutUnavailable": "Kassan är stängd just nu. Inget har debiterats. Försök igen om en stund.",
+      "teacherOnly": "Teacher Pro är för lärarkonton, och det här kontot är ett elev- eller spelarkonto. Logga in med ditt lärarkonto för att prenumerera.",
       "alreadySubscribed": "Du har redan Teacher Pro, så du behöver inte betala igen. Du kan hantera eller avsluta det på din plansida.",
       "notInApp": "Teacher Pro går inte att köpa i appen.",
       "featureOutcome1": "Kör alla klasser du undervisar, utan tak",

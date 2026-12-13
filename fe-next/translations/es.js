@@ -8235,6 +8235,11 @@ const es = {
     "privacyLink": "Política de privacidad",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
+    "linkFailed": {
+      "expired": "Ese enlace de acceso caducó o ya se usó. Algunos correos escolares abren los enlaces antes que tú. Pide abajo un código de 6 dígitos o entra con Google.",
+      "otherBrowser": "Ese enlace se abrió en un navegador distinto al que usaste para pedirlo. Pide abajo un código de 6 dígitos: funciona en cualquier navegador.",
+      "generic": "El inicio de sesión no terminó. Inténtalo de nuevo abajo."
+    },
     "upgradePrompt": "Inicia sesión para guardar tu progreso y subir en la clasificación.",
     "firstWin": {
       "title": "¡Tu primera victoria!",
@@ -16454,6 +16459,7 @@ const es = {
       "districtSubtitle": "¿Gestionas varios profesores o clases? Ofrecemos precios flexibles para escuelas y distritos.",
       "districtCta": "Contáctanos para precios escolares",
       "checkoutUnavailable": "El pago está cerrado ahora mismo; no se ha cobrado nada. Inténtalo de nuevo en un rato.",
+      "teacherOnly": "Teacher Pro es para cuentas de docente, y esta está configurada como estudiante o jugador. Inicia sesión con tu cuenta de docente para suscribirte.",
       "alreadySubscribed": "Ya tienes Teacher Pro, así que no hace falta pagar otra vez. Puedes gestionarlo o cancelarlo desde la página de tu plan.",
       "notInApp": "Teacher Pro no se puede comprar en la app.",
       "featureOutcome1": "Gestiona todas las clases que das, sin tope",
