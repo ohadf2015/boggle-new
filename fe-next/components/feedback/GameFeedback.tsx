@@ -8,6 +8,8 @@ import {
   type FeedbackRating,
   type UseGameFeedbackArgs,
 } from '@/hooks/useGameFeedback';
+import type { FeedbackAnswer, FeedbackPrompt } from '@/lib/feedback/sendFeedbackNote';
+import { FeedbackNoteStep } from './FeedbackNoteStep';
 
 /**
  * GameFeedback — compact "how was that?" card for end-of-game surfaces.
@@ -18,6 +20,10 @@ import {
  * player sees this at most once every few days, never on their first game, and
  * never twice for the same surface in a session. CSS-only entrance keeps the
  * unit test- and bundle-light.
+ *
+ * On a player's first game in a mode it asks "was it clear how to play?"
+ * instead. Either answer can open one optional line for the player to say
+ * why (never on class rounds: students don't get a free-text box).
  */
 
 const RATINGS: ReadonlyArray<{ key: FeedbackRating; emoji: string; labelKey: string }> = [
@@ -30,18 +36,35 @@ export type GameFeedbackProps = UseGameFeedbackArgs;
 
 export const GameFeedback: React.FC<GameFeedbackProps> = (props) => {
   const { t } = useLanguage();
-  const { shouldShow, recordRating, dismiss } = useGameFeedback(props);
-  const [phase, setPhase] = useState<'prompt' | 'thanks'>('prompt');
+  const { shouldShow, kind, recordRating, recordClarity, dismiss } = useGameFeedback(props);
+  const [phase, setPhase] = useState<'prompt' | 'note' | 'thanks'>('prompt');
+  const [note, setNote] = useState<{ prompt: FeedbackPrompt; answer: FeedbackAnswer; key: string } | null>(null);
   const [hidden, setHidden] = useState(false);
 
   if (!shouldShow || hidden) return null;
 
-  const handleRate = (rating: FeedbackRating) => {
-    recordRating(rating);
+  const thank = () => {
     setPhase('thanks');
     if (typeof window !== 'undefined') {
       window.setTimeout(() => setHidden(true), 1600);
     }
+  };
+
+  const askWhy = (prompt: FeedbackPrompt, answer: FeedbackAnswer, key: string) => {
+    if (props.surface === 'class_round') return thank();
+    setNote({ prompt, answer, key });
+    setPhase('note');
+  };
+
+  const handleRate = (rating: FeedbackRating) => {
+    recordRating(rating);
+    askWhy('rating_followup', rating, rating === 'great' ? 'gameFeedback.note.greatPrompt' : 'gameFeedback.note.badPrompt');
+  };
+
+  const handleClarity = (clear: boolean) => {
+    recordClarity(clear);
+    if (clear) return thank();
+    askWhy('clarity', 'unclear', 'gameFeedback.clarity.notePrompt');
   };
 
   const handleDismiss = () => {
@@ -58,7 +81,7 @@ export const GameFeedback: React.FC<GameFeedbackProps> = (props) => {
         <>
           <div className="flex items-center justify-between gap-2">
             <span className="font-neo-body font-semibold text-neo-white text-sm">
-              {t('gameFeedback.prompt')}
+              {t(kind === 'clarity' ? 'gameFeedback.clarity.prompt' : 'gameFeedback.prompt')}
             </span>
             <button
               type="button"
@@ -69,20 +92,41 @@ export const GameFeedback: React.FC<GameFeedbackProps> = (props) => {
               <X className="w-4 h-4" />
             </button>
           </div>
-          <div className="mt-2 flex items-center justify-center gap-3">
-            {RATINGS.map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                aria-label={t(r.labelKey)}
-                onClick={() => handleRate(r.key)}
-                className="w-12 h-12 flex items-center justify-center text-2xl border-2 border-black rounded-neo bg-neo-navy shadow-hard-sm hover:shadow-hard active:shadow-hard-pressed hover:-translate-y-0.5 active:translate-y-0 transition"
-              >
-                <span aria-hidden="true">{r.emoji}</span>
-              </button>
-            ))}
-          </div>
+          {kind === 'clarity' ? (
+            <div className="mt-2 flex items-center justify-center gap-3">
+              {([true, false] as const).map((clear) => (
+                <button
+                  key={String(clear)}
+                  type="button"
+                  onClick={() => handleClarity(clear)}
+                  className="min-h-11 px-4 font-neo-body text-sm font-bold border-2 border-black rounded-neo bg-neo-navy text-neo-white shadow-hard-sm hover:shadow-hard active:shadow-hard-pressed transition"
+                >
+                  {t(clear ? 'gameFeedback.clarity.yes' : 'gameFeedback.clarity.no')}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-2 flex items-center justify-center gap-3">
+              {RATINGS.map((r) => (
+                <button
+                  key={r.key}
+                  type="button"
+                  aria-label={t(r.labelKey)}
+                  onClick={() => handleRate(r.key)}
+                  className="w-12 h-12 flex items-center justify-center text-2xl border-2 border-black rounded-neo bg-neo-navy shadow-hard-sm hover:shadow-hard active:shadow-hard-pressed hover:-translate-y-0.5 active:translate-y-0 transition"
+                >
+                  <span aria-hidden="true">{r.emoji}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </>
+      ) : phase === 'note' && note ? (
+        <FeedbackNoteStep
+          promptKey={note.key}
+          context={{ prompt: note.prompt, answer: note.answer, surface: props.surface, gameMode: props.gameMode, role: 'player' }}
+          onDone={() => setHidden(true)}
+        />
       ) : (
         <div className="flex items-center justify-center gap-2 py-1">
           <span aria-hidden="true" className="text-xl">

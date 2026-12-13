@@ -15,6 +15,7 @@ import { DailyGuestNameSlot } from '@/components/daily/results/DailyGuestNameSlo
 import ResultsBannerSlot from '@/components/ads/ResultsBannerSlot';
 import type { LeaderboardRow } from '@/lib/connections/dailyClient';
 import type { ConnectionPuzzle } from '@/lib/connections/types';
+import { GameFeedback } from '@/components/feedback/GameFeedback';
 import BridgeShareRow from './BridgeShareRow';
 import DailyAnswerKey from './DailyAnswerKey';
 import ConnectionsLeaderboard from './ConnectionsLeaderboard';
@@ -145,6 +146,8 @@ export default function ConnectionsDailyResults({
           <DailyResultsHook mode="connections" score={score}>
             {notice}
             {body}
+            {/* Fresh finish only: a same-day revisit never asks. */}
+            {celebrate && <GameFeedback surface="daily" eligible gameMode="connections" language={language} throttleKey={ctaSource} />}
           </DailyResultsHook>
         }
         board={board}

@@ -149,4 +149,35 @@ describe('useGameFeedback', () => {
     act(() => other.result.current.recordRating('ok'));
     expect(saveClassRoundRating).not.toHaveBeenCalled();
   });
+
+  describe('first game in a mode', () => {
+    it('asks whether it was clear how to play, once per mode', () => {
+      const first = renderHook(() => useGameFeedback({ ...base, gameMode: 'connections', throttleKey: 'c1' }));
+      expect(first.result.current.kind).toBe('clarity');
+      window.localStorage.removeItem('lc_fb_last');
+      const second = renderHook(() => useGameFeedback({ ...base, gameMode: 'connections', throttleKey: 'c2' }));
+      expect(second.result.current.kind).toBe('rating');
+    });
+
+    it('still respects the shared budget', () => {
+      window.localStorage.setItem('lc_fb_last', String(Date.now()));
+      const { result } = renderHook(() => useGameFeedback({ ...base, gameMode: 'blast' }));
+      expect(result.current.shouldShow).toBe(false);
+    });
+
+    it('never swaps the question on a class round', () => {
+      const { result } = renderHook(() => useGameFeedback({ ...base, surface: 'class_round', gameMode: 'wordcraft' }));
+      expect(result.current.kind).toBe('rating');
+    });
+
+    it('records the answer and opens the cooldown', () => {
+      const { result } = renderHook(() => useGameFeedback({ ...base, gameMode: 'connections' }));
+      act(() => result.current.recordClarity(false));
+      expect(trackGrowthEvent).toHaveBeenCalledWith(
+        'mode_clarity_feedback',
+        expect.objectContaining({ surface: 'singleplayer', clear: false, gameMode: 'connections' }),
+      );
+      expect(window.localStorage.getItem('lc_fb_last')).not.toBeNull();
+    });
+  });
 });

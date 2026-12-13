@@ -8,6 +8,7 @@ import { sendTelegramMessage, sendTelegramPhoto, escapeTelegramMarkdownV2, isTel
 import { awardCoinsServer } from '@/backend/services/economy/awardCoins';
 import { getSupabaseAdmin } from '@/lib/admin/server';
 import { grantPlayerXp, levelUpOf } from '@/backend/modules/xpGrant';
+import { describeContext, parsePromptContext, PROMPTED_MIN_CHARS, REPORT_MIN_CHARS, type PromptContext } from '@/lib/feedback/promptContext';
 
 /**
  * Feedback / Bug-Report API
@@ -54,6 +55,7 @@ const TYPE_META: Record<FeedbackType, { emoji: string; label: string }> = {
 
 interface FeedbackFields {
   message: string;
+  context: PromptContext | null;
   type: FeedbackType;
   page: string;
   url: string;
@@ -84,6 +86,7 @@ function buildTelegramMessage(f: FeedbackFields): string {
     `*Page:* ${esc(f.url || f.page) || '_unknown_'}`,
     `*User:* ${userDisplay}`,
     `*Locale:* ${esc(f.locale) || '_?_'}`,
+    ...(f.context ? [`*Asked:* ${esc(describeContext(f.context))}`] : []),
     `*Browser:* ${esc(f.userAgent.slice(0, 180)) || '_?_'}`,
   ];
   if (f.viewport) lines.push(`*Viewport:* ${esc(f.viewport)}`);
@@ -113,14 +116,14 @@ async function sendEmail(f: FeedbackFields): Promise<boolean> {
         to: FEEDBACK_EMAIL,
         ...(f.email ? { replyTo: f.email } : {}),
         subject: `[LexiClash ${f.type === 'bug' ? 'Bug' : f.type === 'feature' ? 'Feature' : 'Feedback'}] ${f.message.replace(/\n/g, ' ').replace(/\r/g, '').slice(0, 60)}`,
-        text: `${meta.label}:\n\n${f.message}\n\nPage: ${f.url || f.page}\nUser: ${userDisplay}\nEmail: ${f.email || 'n/a'}\nLocale: ${f.locale}\nViewport: ${f.viewport}\nScreen: ${f.screen}\nPlatform: ${f.platform}\nNetwork: ${f.connection}\nApp: ${f.appVersion}\nBrowser: ${f.userAgent}${screenshotBase64 ? '\nScreenshot: attached' : ''}`,
+        text: `${meta.label}:\n\n${f.message}\n\n${f.context ? `Asked: ${describeContext(f.context)}\n` : ''}Page: ${f.url || f.page}\nUser: ${userDisplay}\nEmail: ${f.email || 'n/a'}\nLocale: ${f.locale}\nViewport: ${f.viewport}\nScreen: ${f.screen}\nPlatform: ${f.platform}\nNetwork: ${f.connection}\nApp: ${f.appVersion}\nBrowser: ${f.userAgent}${screenshotBase64 ? '\nScreenshot: attached' : ''}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: ${c.navy || '#1a1a2e'}; padding: 24px; border-radius: 12px;">
             <h2 style="color: ${c.lime || '#BFFF00'};">${meta.emoji} New ${escapeHtml(meta.label)}</h2>
             <p style="white-space: pre-wrap; color: ${c.white || '#fff'}; line-height: 1.6;">${escapeHtml(f.message)}</p>
             <hr style="border-color: ${c.grayDark || '#333'};" />
             <p style="color: ${c.gray || '#aaa'}; font-size: 13px;">
-              Page: ${escapeHtml(f.url || f.page)}<br/>
+              ${f.context ? `Asked: ${escapeHtml(describeContext(f.context))}<br/>` : ''}Page: ${escapeHtml(f.url || f.page)}<br/>
               User: ${escapeHtml(userDisplay)}<br/>
               Reply: ${f.email ? escapeHtml(f.email) : 'n/a'}<br/>
               Locale: ${escapeHtml(f.locale)} · Viewport: ${escapeHtml(f.viewport)} · Screen: ${escapeHtml(f.screen)} · Network: ${escapeHtml(f.connection)} · App: ${escapeHtml(f.appVersion)}<br/>
@@ -161,7 +164,8 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
 
     const message = str(body.message, 5000);
-    if (message.length < 10) {
+    const context = parsePromptContext(body.context);
+    if (message.length < (context ? PROMPTED_MIN_CHARS : REPORT_MIN_CHARS)) {
       return NextResponse.json(
         { error: 'Please describe what happened (at least 10 characters).' },
         { status: 400 }
@@ -176,6 +180,7 @@ export async function POST(request: NextRequest) {
       : null;
     const fields: FeedbackFields = {
       message,
+      context,
       type: rawType === 'feature' || rawType === 'general' ? rawType : 'bug',
       page: str(body.page, 300),
       url: str(body.url, 500),
@@ -204,8 +209,9 @@ export async function POST(request: NextRequest) {
     let dbStored = false;
     let shouldReward = false;
     if (supabase) {
-      // Check if already rewarded today (UTC)
-      if (fields.userId) {
+      // Check if already rewarded today (UTC). A note answering an in-app
+      // question earns nothing: a reward there would buy filler, not feedback.
+      if (fields.userId && !fields.context) {
         const todayStart = new Date();
         todayStart.setUTCHours(0, 0, 0, 0);
         const { count } = await supabase
@@ -245,6 +251,7 @@ export async function POST(request: NextRequest) {
           platform: fields.platform || null,
           connection: fields.connection || null,
           hasScreenshot: !!fields.screenshotDataUrl,
+          ...(fields.context ? { context: fields.context } : {}),
         },
       };
       let { error } = await supabase.from('feedback_reports').insert(richRow);

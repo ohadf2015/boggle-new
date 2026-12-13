@@ -3904,7 +3904,7 @@ const ja = {
       "captionHard": "今日は元素が手強かった 😅"
     }
   },
-  "gameFeedback": {
+  "gameFeedback": {"note":{"badPrompt": "何が気になりましたか？", "greatPrompt": "一番よかったところは？", "placeholder": "任意です。一行で十分です", "send": "送信", "skip": "スキップ", "sent": "ありがとうございます！すべて読んでいます。", "failed": "送信できませんでした。後でもう一度お試しください。"},"clarity":{"prompt": "遊び方はわかりやすかったですか？", "yes": "はい", "no": "あまり", "notePrompt": "どこがわかりにくかったですか？"},"teacher":{"prompt": "最近の授業はいかがでしたか？", "notePrompt": "クラスにとってLexiClashをもっと良くするには？"},
     "prompt": "今のラウンドはどうだった？",
     "bad": "うーん",
     "ok": "良かった",
