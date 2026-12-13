@@ -55,7 +55,7 @@ describe('resolveEducationNav', () => {
 
   it('lists the teacher tabs as Home, Classes, Library, Reports, in order', () => {
     const nav = resolveEducationNav('/en/teacher');
-    expect(nav?.items.map((item) => item.key)).toEqual(['home', 'classes', 'library', 'reports']);
+    expect(nav?.items.map((item) => item.key)).toEqual(['home', 'classes', 'library', 'reports', 'community']);
     expect(nav?.items[0].href).toBe('/en/teacher');
     expect(nav?.items[2].href).toBe('/en/teacher/curriculum');
     const classes = nav?.items[1];
@@ -157,7 +157,7 @@ describe('<EducationNav>', () => {
     const { getByTestId } = render(<EducationNav nav={resolveEducationNav('/en/teacher/curriculum')!} t={t} variant="tabs" />);
     const track = getByTestId('education-tab-indicator-track');
     await waitFor(() => expect(track.style.getPropertyValue('--tab-i')).toBe('2'));
-    expect(track.style.getPropertyValue('--tab-n')).toBe('4');
+    expect(track.style.getPropertyValue('--tab-n')).toBe('5');
     expect(track.className).toMatch(/transition-\[translate\]/);
     expect(track.className).toMatch(/duration-200/);
     expect(track.className).toContain('motion-reduce:transition-none');
@@ -287,10 +287,10 @@ describe('EducationNav — teacher sidebar extras', () => {
     expect(side.contains(getByTestId('acct'))).toBe(true);
   });
 
-  it('keeps the phone tab bar to the four destinations (Pro lives in the avatar menu)', () => {
+  it('keeps the phone tab bar to the five destinations (Pro lives in the avatar menu)', () => {
     const nav = resolveEducationNav('/en/teacher')!;
     const { getByTestId, queryByTestId } = render(<EducationNav nav={nav} t={t} variant="tabs" />);
-    expect(getByTestId('education-tabbar').querySelectorAll('a')).toHaveLength(4);
+    expect(getByTestId('education-tabbar').querySelectorAll('a')).toHaveLength(5);
     expect(queryByTestId('education-side-pro')).toBeNull();
   });
 });

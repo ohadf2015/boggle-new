@@ -163,7 +163,10 @@ describe('EduHostResults: the words to reteach lead the wall', () => {
     expect(screen.queryByTestId('class-report-teaser')).toBeNull();
     const more = screen.getByTestId('edu-results-more');
     const invite = screen.queryByTestId('teacher-invite');
-    const outside = Array.from(document.querySelectorAll('a, button')).filter((el) => !more.contains(el) && !invite?.contains(el));
+    // The "share what worked" prompt is a dismissible side note like the colleague invite, not a wall action.
+    const shareWorked = screen.queryByTestId('share-what-worked');
+    expect(shareWorked).toBeInTheDocument();
+    const outside = Array.from(document.querySelectorAll('a, button')).filter((el) => !more.contains(el) && !invite?.contains(el) && !shareWorked?.contains(el));
     expect(outside.map((el) => el.getAttribute('data-testid'))).toEqual(['edu-replay-missed', 'edu-results-play-again', 'edu-results-next-mode', 'edu-results-end', 'edu-results-report', 'struggle-open-grid']);
     expect(more).toContainElement(screen.getByTestId('edu-results-parent-share'));
     expect(more).toContainElement(screen.getByTestId('report-pdf-export'));

@@ -6,6 +6,7 @@ import { WORD_LISTS_GENERATED_AT } from '@/lib/seo/wordLists/catalog';
 import { wordListSitemapRoutes } from '@/lib/seo/wordLists/sitemapRoutes';
 import { isAppScreenUrl } from '@/lib/seo/appScreens';
 import { blogPostLocales, getAllBlogEntries } from '@/lib/blog/posts';
+import { publishedTeacherBlogEntries } from '@/lib/education/teacherBlog';
 import buildInfo from '@/lib/seo/buildInfo.generated.json';
 import { HOLIDAY_LANDINGS, landingAlternates, landingUrl } from '@/lib/holidays/landing';
 import { ARCADE_LANDINGS, arcadeLandingAlternates, arcadeLandingUrl } from '@/lib/holidays/arcadeLanding';
@@ -191,6 +192,31 @@ function getAllRoutes(): MetadataRoute.Sitemap {
     },
     images: [`${BASE_URL}/og-image-en.webp`],
   });
+
+  // ─── Teachers' blog (/education/blog): published posts only, each in the locales it is written in ───
+  const teacherBlog = publishedTeacherBlogEntries();
+  const teacherBlogUrl = (locale: string, slug?: string) => `${BASE_URL}/${locale}/education/blog${slug ? `/${slug}` : ''}`;
+  const teacherBlogLanguages = (locales: readonly string[], slug?: string) => {
+    const languages: Record<string, string> = {};
+    for (const l of locales) languages[l] = teacherBlogUrl(l, slug);
+    languages['x-default'] = teacherBlogUrl(locales.includes('en') ? 'en' : locales[0], slug);
+    return languages;
+  };
+  const teacherBlogIndexLocales = LOCALES.filter((l) => teacherBlog.some((p) => (p.locales as readonly string[]).includes(l)));
+  for (const locale of teacherBlogIndexLocales) {
+    routes.push({ url: teacherBlogUrl(locale), lastModified: LAST_DEPLOYED, changeFrequency: 'weekly', priority: 0.6, alternates: { languages: teacherBlogLanguages(teacherBlogIndexLocales) } });
+  }
+  for (const post of teacherBlog) {
+    for (const locale of post.locales) {
+      routes.push({
+        url: teacherBlogUrl(locale, post.slug),
+        lastModified: `${post.dateModified}T00:00:00.000Z`,
+        changeFrequency: 'monthly',
+        priority: 0.6,
+        alternates: { languages: teacherBlogLanguages(post.locales, post.slug) },
+      });
+    }
+  }
 
   // ─── Hebrew dedicated education landing (HE primary market) ───
   routes.push({

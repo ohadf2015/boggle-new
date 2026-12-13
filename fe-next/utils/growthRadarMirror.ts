@@ -58,6 +58,9 @@ const MIRRORED_EVENTS: ReadonlySet<string> = new Set([
   'consent_accepted',
   'consent_declined',
   'consent_custom_saved',
+  // Teachers' room: low volume, teacher-only; the post is the community's conversion.
+  'teacher_community_viewed',
+  'teacher_community_post_completed',
 ]);
 
 /** Keys matching this are dropped from mirrored props. `name` also covers

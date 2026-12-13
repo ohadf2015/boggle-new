@@ -2,7 +2,7 @@
  * The tab set behind the education nav shell, derived from the path alone —
  * pure, so `EducationShell` resolves it from `usePathname()` with no prop for a
  * page to forget. Projector, in-game and join surfaces return `null`.
- * Teacher: Home · Classes · Library · Reports; Pro and Profile sit outside the
+ * Teacher: Home · Classes · Library · Reports · Teachers' room; Pro and Profile sit outside the
  * row (sidebar bottom / avatar menu).
  */
 
@@ -18,7 +18,7 @@ export interface EducationNavItem {
   /** Translation key — resolved by the caller, which owns `t`. */
   labelKey: string;
   /** lucide icon name, resolved in `EducationNav` so this module stays pure. */
-  icon: 'home' | 'play' | 'book' | 'library' | 'chart' | 'user' | 'trophy' | 'dumbbell' | 'users';
+  icon: 'home' | 'play' | 'book' | 'library' | 'chart' | 'user' | 'trophy' | 'dumbbell' | 'users' | 'room';
 }
 
 type NavTemplate = Omit<EducationNavItem, 'href'>;
@@ -28,6 +28,7 @@ const TEACHER_TABS: readonly NavTemplate[] = [
   { key: 'classes', segment: 'classroom', labelKey: 'teacher.nav.classes', icon: 'users' },
   { key: 'library', segment: 'curriculum', labelKey: 'eduShell.nav.library', icon: 'library' },
   { key: 'reports', segment: 'reports', labelKey: 'teacher.nav.reports', icon: 'chart' },
+  { key: 'community', segment: 'community', labelKey: 'teacher.nav.community', icon: 'room' },
 ];
 
 const STUDENT_TABS: readonly NavTemplate[] = [
