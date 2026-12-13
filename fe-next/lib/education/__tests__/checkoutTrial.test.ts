@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { resolveSharedCheckoutTrial, sharedCheckoutTrialFlag } from '@/lib/education/checkoutTrial';
+import { isAtCapCheckoutPlacement, resolveSharedCheckoutTrial, sharedCheckoutTrialFlag } from '@/lib/education/checkoutTrial';
 
 describe('sharedCheckoutTrialFlag', () => {
+  it('Given the AI list limit, When checkout opens from it, Then it is treated as a cap wall that asks for the trial', () => {
+    expect(isAtCapCheckoutPlacement('ai_list_limit')).toBe(true);
+  });
+
   it('keeps a trial ask that the caller already made', () => {
     expect(sharedCheckoutTrialFlag({ trial: true, placement: 'dashboard_trial_offer' })).toBe(true);
   });

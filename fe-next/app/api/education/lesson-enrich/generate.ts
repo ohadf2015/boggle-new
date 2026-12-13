@@ -21,7 +21,8 @@ const MAX_OUTPUT_TOKENS = 4096;
 
 let aiPromise: Promise<GoogleGenAI> | null = null;
 
-async function getAi(): Promise<GoogleGenAI> {
+/** Shared Vertex client (also used by the AI word-list generator). */
+export async function getAi(): Promise<GoogleGenAI> {
   if (!aiPromise) {
     aiPromise = initializeVertexAI(parseGoogleCredentials())
       .then(({ ai }) => ai)
@@ -33,10 +34,10 @@ async function getAi(): Promise<GoogleGenAI> {
   return aiPromise;
 }
 
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: NodeJS.Timeout;
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`Lesson enrichment timed out after ${ms / 1000}s`)), ms);
+    timer = setTimeout(() => reject(new Error(`Vertex call timed out after ${ms / 1000}s`)), ms);
   });
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }

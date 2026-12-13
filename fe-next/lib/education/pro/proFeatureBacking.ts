@@ -129,6 +129,17 @@ export const PRO_FEATURE_BACKING: Record<string, ProFeatureBacking> = {
       status: 402,
     },
   },
+  aiListsPerMonth: {
+    route: 'app/api/education/word-list/generate/route.ts',
+    guard: 'readAiListAllowance(',
+    ui: 'components/teacher/lesson-creation/AiListGenerator.tsx',
+    tapsFromHq: 2,
+    refusal: {
+      file: 'app/api/education/word-list/generate/__tests__/route.test.ts',
+      name: 'Given a free teacher at the limit, When posting, Then 402 with the allowance and no model call',
+      status: 402,
+    },
+  },
   gradePassback: {
     route: 'app/api/education/google-classroom/grades/route.ts',
     guard: 'gateProTeacher(',

@@ -39,6 +39,12 @@ describe('POST /api/education/pro-cta-click', () => {
     })
   })
 
+  it('Given the AI list limit upsell, When a free teacher taps it, Then the tap is recorded with that placement', async () => {
+    getAuthedUser.mockResolvedValue({ id: 't1', email: 'teacher@school.org' })
+    await POST(req({ placement: 'ai_list_limit', locale: 'es', cta: 'teacher_pro_trial' }))
+    expect(capture.mock.calls[0][0].properties).toMatchObject({ placement: 'ai_list_limit', locale: 'es' })
+  })
+
   it('flags a QA alias', async () => {
     getAuthedUser.mockResolvedValue({ id: 't1', email: 'x+lexitest@gmail.com' })
     await POST(req({ placement: 'class_created', locale: 'en' }))

@@ -28,4 +28,6 @@ export const PRO_OFFER_PLACEMENTS: ReadonlySet<string> = new Set([
   'boss_preview',
   // Teacher's own results after a free boss try round.
   'boss_try_result',
+  // "Make a list with AI" after a free teacher's monthly AI lists are used.
+  'ai_list_limit',
 ]);

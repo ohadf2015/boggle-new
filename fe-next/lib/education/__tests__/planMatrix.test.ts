@@ -86,6 +86,10 @@ describe('plan comparison matrix', () => {
     expect(byKey.assignmentsPerClass.free).toBe(FREE_TIER_LIMITS.assignmentsPerClass);
     expect(byKey.assignmentsPerClass.pro).toBeNull();
 
+    expect(byKey.aiListsPerMonth, 'matrix has no "aiListsPerMonth" row').toBeTruthy();
+    expect(byKey.aiListsPerMonth.free).toBe(FREE_TIER_LIMITS.aiListsPerMonth);
+    expect(byKey.aiListsPerMonth.pro).toBeNull();
+
     // One count row per cap in FREE_TIER_LIMITS: a cap the server enforces but the pricing
     // page omits is a surprise paywall, and a count row with no cap behind it is a lie.
     expect(countRows().map((r) => r.key).sort()).toEqual(Object.keys(FREE_TIER_LIMITS).sort());

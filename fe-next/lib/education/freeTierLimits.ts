@@ -63,6 +63,8 @@ export const FREE_TIER_LIMITS = {
    * the enforce_free_assignment_cap insert trigger refuses the same rows server-side.
    */
   assignmentsPerClass: 3,
+  /** "Make a list with AI" runs per calendar month (UTC). Pro or a live access trial lifts it. */
+  aiListsPerMonth: 3,
 } as const;
 
 /**
@@ -75,6 +77,7 @@ export const PRO_LIMITS = {
   assignmentsPerClass: null,
   studentsPerRoster: null,
   studentsPerLiveGame: MAX_PLAYERS_PER_ROOM,
+  aiListsPerMonth: null,
 } as const;
 
 /** Teacher Pro monthly price in USD. Used by client-side upgrade/landing pages. */

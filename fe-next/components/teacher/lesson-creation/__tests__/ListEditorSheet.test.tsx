@@ -12,6 +12,12 @@ vi.mock('@/components/teacher/WordListEditor', () => ({
   default: ({ words }: { words: { word: string }[] }) => <div data-testid="word-details-editor">{words.length}</div>,
 }));
 
+vi.mock('../AiListGenerator', () => ({
+  default: ({ onEntries, gradeBand }: { onEntries: (e: { word: string; definition?: string }[]) => void; gradeBand: string | null }) => (
+    <button data-testid="ai-list-fake" data-grade={gradeBand ?? ''} onClick={() => onEntries([{ word: 'nebula', definition: 'a cloud in space' }, { word: 'osmosis' }])} />
+  ),
+}));
+
 import ListEditorSheet, { emptyListDraft } from '../ListEditorSheet';
 
 function setup(overrides: Partial<Parameters<typeof ListEditorSheet>[0]> = {}) {
@@ -45,6 +51,13 @@ describe('ListEditorSheet', () => {
     ]);
     expect(box().value).toBe('');
     expect(screen.queryByTestId('lesson-paste-add')).not.toBeInTheDocument();
+  });
+
+  it('Given AI-made words, When the teacher adds them, Then they join the list as chips without duplicates', () => {
+    setup();
+    fireEvent.paste(box(), { clipboardData: { getData: () => 'osmosis' } });
+    fireEvent.click(screen.getByTestId('ai-list-fake'));
+    expect(chips().map((c) => c.textContent)).toEqual([expect.stringContaining('osmosis'), expect.stringContaining('nebula')]);
   });
 
   it('commits a word as soon as a separator is typed and keeps the unfinished fragment', () => {
