@@ -14,7 +14,7 @@ import { reportProOfferClick, reportProOfferImpression } from '@/lib/education/r
 import { ProBadge } from '@/components/ui/ProBadge';
 
 /** Surfaces where a free teacher sees real class data first and Pro second. */
-export type ProInsightPlacement = 'analytics_week_insight' | 'results_hardest_words' | 'home_class_insight';
+export type ProInsightPlacement = 'analytics_week_insight' | 'results_hardest_words' | 'home_class_insight' | 'certificates_full_class';
 
 interface ProInsightLinkProps {
   placement: ProInsightPlacement;
