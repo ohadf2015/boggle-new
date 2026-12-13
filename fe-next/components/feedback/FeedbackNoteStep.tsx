@@ -21,31 +21,30 @@ export interface FeedbackNoteStepProps {
   context: FeedbackNoteContext;
   /** Called once the step is over: sent, skipped, or failed and acknowledged. */
   onDone: () => void;
-  /** `game` on the dark game screens, `edu` on the light teacher screens. */
-  tone?: 'game' | 'edu';
+  /** Text and box classes; the game look by default. The teacher screens pass their own light look. */
+  tone?: NoteTone;
 }
 
-const TONES = {
-  game: {
-    label: 'text-neo-white',
-    box: 'border-black bg-neo-navy text-neo-white placeholder:text-neo-white/50',
-    skip: 'text-neo-white/80 hover:text-neo-white',
-    sent: 'text-neo-lime',
-    failed: 'text-neo-white/80',
-  },
-  edu: {
-    label: 'text-edu-ink',
-    box: 'border-edu-line bg-white text-edu-ink placeholder:text-edu-ink/50',
-    skip: 'text-edu-ink/70 hover:text-edu-ink',
-    sent: 'text-edu-ink',
-    failed: 'text-edu-ink/80',
-  },
-} as const;
+export interface NoteTone {
+  label: string;
+  box: string;
+  skip: string;
+  sent: string;
+  failed: string;
+}
+
+const GAME_TONE: NoteTone = {
+  label: 'text-neo-white',
+  box: 'border-black bg-neo-navy text-neo-white placeholder:text-neo-white/50',
+  skip: 'text-neo-white/80 hover:text-neo-white',
+  sent: 'text-neo-lime',
+  failed: 'text-neo-white/80',
+};
 
 type Phase = 'editing' | 'sending' | 'sent' | 'failed';
 
-export const FeedbackNoteStep: React.FC<FeedbackNoteStepProps> = ({ promptKey, context, onDone, tone = 'game' }) => {
-  const c = TONES[tone];
+export const FeedbackNoteStep: React.FC<FeedbackNoteStepProps> = ({ promptKey, context, onDone, tone = GAME_TONE }) => {
+  const c = tone;
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const [text, setText] = useState('');

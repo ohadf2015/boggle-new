@@ -8,6 +8,15 @@ import { canPromptTeacher, markTeacherPrompted } from '@/lib/feedback/feedbackTh
 import { FeedbackNoteStep } from '@/components/feedback/FeedbackNoteStep';
 import type { FeedbackRating } from '@/hooks/useGameFeedback';
 
+/** The light teacher look for the note step (kept here: FeedbackNoteStep also renders on dark game pages). */
+const EDU_NOTE_TONE = {
+  label: 'text-edu-ink',
+  box: 'border-edu-line bg-edu-page text-edu-ink placeholder:text-edu-ink/50',
+  skip: 'text-edu-ink/70 hover:text-edu-ink',
+  sent: 'text-edu-ink',
+  failed: 'text-edu-ink/80',
+};
+
 /**
  * TeacherSessionFeedback — "How did your recent class go?" on Teacher Home.
  *
@@ -57,7 +66,7 @@ export const TeacherSessionFeedback: React.FC = () => {
           promptKey="gameFeedback.teacher.notePrompt"
           context={{ prompt: 'teacher_session', surface: 'teacher_home', answer: rating, role: 'teacher' }}
           onDone={() => setShow(false)}
-          tone="edu"
+          tone={EDU_NOTE_TONE}
         />
       ) : (
         <>
@@ -79,7 +88,7 @@ export const TeacherSessionFeedback: React.FC = () => {
                 type="button"
                 aria-label={t(r.labelKey)}
                 onClick={() => rate(r.key)}
-                className="flex h-12 w-12 items-center justify-center rounded-neo border-2 border-edu-line bg-white text-2xl shadow-edu-lip transition active:translate-y-0.5"
+                className="flex h-12 w-12 items-center justify-center rounded-neo border-2 border-edu-line bg-edu-tile text-2xl shadow-edu-lip transition active:translate-y-0.5"
               >
                 <span aria-hidden="true">{r.emoji}</span>
               </button>
