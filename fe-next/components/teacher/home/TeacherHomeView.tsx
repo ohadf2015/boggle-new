@@ -10,6 +10,7 @@ import { HomeSkeleton } from './HomeSkeleton';
 import { HOME_FIRST_FRAME, HOME_GREETING_ROW, HOME_GRID_BASE, HOME_MAIN_COLUMN } from './homeLayout';
 import { HomeGreeting } from './HomeGreeting';
 import { HomeSupplyLinks } from './HomeSupplyLinks';
+import { TeacherSessionFeedback } from './TeacherSessionFeedback';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -32,7 +33,7 @@ export interface TeacherHomeViewProps {
   proCard: ReactNode | null;
   /** Below the ready-made games: per-class seat counts and other things a teacher checks now and then. */
   footer?: ReactNode;
-  /** Affiliate supply links: the live Home only, never previews. */
+  /** The live Home, never previews: affiliate supply links and the class feedback ask. */
   supplies?: boolean;
   welcome?: ReactNode;
   children?: ReactNode;
@@ -63,6 +64,8 @@ export function TeacherHomeView({
           {!ready ? <HomeSkeleton /> : error ? <HqLoadError onRetry={onRetry} /> : hasClasses ? desk : onboarding}
 
           {deskShown && proCard ? <div data-tm className="min-w-0">{proCard}</div> : null}
+          {/* "How did your recent class go?": self-gated, the live Home only (supplies marks it). */}
+          {deskShown && supplies ? <TeacherSessionFeedback /> : null}
         </div>
 
         {sessions}

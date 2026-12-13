@@ -115,3 +115,98 @@ export function markSurfaceHandled(surface: string, throttleKey?: string): void 
     /* ignore */
   }
 }
+
+// ---------------------------------------------------------------------------
+// First game in a mode: "was it clear how to play?" replaces the rating once
+// per mode, so a confusing new mode (e.g. Word Bridge) is caught while the
+// confusion is fresh. Still inside the shared budget above.
+
+const LS_MODES_SEEN = 'lc_fb_modes';
+const MAX_MODES_TRACKED = 40;
+
+function readModes(store: Storage): string[] {
+  try {
+    const parsed: unknown = JSON.parse(store.getItem(LS_MODES_SEEN) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((m): m is string => typeof m === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Count this finished game toward its mode and say whether it was the first
+ * one in that mode on this device. No storage → false (never ask blind).
+ */
+export function noteModeSeen(mode: string | undefined): boolean {
+  const store = ls();
+  if (!store || !mode) return false;
+  const modes = readModes(store);
+  if (modes.includes(mode)) return false;
+  try {
+    store.setItem(LS_MODES_SEEN, JSON.stringify([...modes, mode].slice(-MAX_MODES_TRACKED)));
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Teachers: their own, slower budget. Asked on Teacher Home (their own screen,
+// never the projector), after a live class on at least TEACHER_MIN_DAYS
+// different days, the latest within TEACHER_RECENT_DAYS, at most once per
+// TEACHER_COOLDOWN_DAYS.
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const TEACHER_MIN_DAYS = 2;
+const TEACHER_RECENT_DAYS = 3;
+const TEACHER_COOLDOWN_DAYS = 14;
+const LS_TEACHER_DAYS = 'lc_fb_t_days';
+const LS_TEACHER_LAST = 'lc_fb_t_last';
+const SS_TEACHER_HANDLED = 'lc_fb_t_sess';
+
+function readTeacherDays(store: Storage): string[] {
+  try {
+    const parsed: unknown = JSON.parse(store.getItem(LS_TEACHER_DAYS) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((d): d is string => typeof d === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** A real live class round just ended on this teacher's device. */
+export function noteTeacherClassDay(now: number = Date.now()): void {
+  const store = ls();
+  if (!store) return;
+  const day = new Date(now).toISOString().slice(0, 10);
+  const days = readTeacherDays(store);
+  if (days.includes(day)) return;
+  try {
+    store.setItem(LS_TEACHER_DAYS, JSON.stringify([...days, day].slice(-10)));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function canPromptTeacher(now: number = Date.now()): boolean {
+  const store = ls();
+  if (!store) return false;
+  if (ss()?.getItem(SS_TEACHER_HANDLED) === '1') return false;
+  const days = readTeacherDays(store);
+  if (days.length < TEACHER_MIN_DAYS) return false;
+  const latest = Date.parse(`${days[days.length - 1]}T23:59:59Z`);
+  if (!Number.isFinite(latest) || now - latest > TEACHER_RECENT_DAYS * DAY_MS) return false;
+  const last = parseInt(store.getItem(LS_TEACHER_LAST) || '0', 10) || 0;
+  return !(last > 0 && now - last < TEACHER_COOLDOWN_DAYS * DAY_MS);
+}
+
+/** Answered or dismissed: open the teacher cooldown. */
+export function markTeacherPrompted(now: number = Date.now()): void {
+  const store = ls();
+  if (!store) return;
+  try {
+    store.setItem(LS_TEACHER_LAST, String(now));
+    ss()?.setItem(SS_TEACHER_HANDLED, '1');
+  } catch {
+    /* ignore */
+  }
+}

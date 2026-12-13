@@ -12,7 +12,7 @@
  * practice, Next game and End game side by side in view (a teacher must never hunt for the exit), the rarer class-win share, certificates, Share with parents and PDF export under More, one Pro slot. Sized off its own size container, so a preview
  * frame or a zoomed TV lays out like the wall.
  */
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Loader2, LogOut, PartyPopper, RotateCcw, Shuffle, Target } from 'lucide-react';
 import toast from 'react-hot-toast';
 import posthog from '@/lib/analytics/lazyPosthog';
@@ -50,6 +50,7 @@ import { useIsPhoneRecap } from '@/components/education/results/useIsPhoneRecap'
 import { buildTvRecap } from '@/components/education/results/tvRecapModel';
 import { trackReteachStarted, trackResultsAction } from '@/components/education/results/trackResultsAction';
 import { isRehearsalRound } from '@/components/education/results/isPracticeRound';
+import { noteTeacherClassDay } from '@/lib/feedback/feedbackThrottle';
 import { useOverlayQuietZoneClaim } from '@/lib/overlayQuietZone';
 import { isRevealed } from '@/lib/education/roundEndStage';
 import { classSwept } from '@/lib/education/roundEndSweep';
@@ -214,6 +215,10 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
   };
   const students = stats?.students ?? 0;
   const practice = isRehearsalRound(players, searchParams?.get('practice') === '1' || undefined);
+  // A real class round on this device: counts toward asking the teacher, later and on Home, how class went.
+  useEffect(() => {
+    if (!practice && students > 0) noteTeacherClassDay();
+  }, [practice, students]);
   const shortWall = bossOver;
   const classWin = practice ? null : buildClassWinShare({ summary, players, gameCode, locale: language, t: (key, params) => tf(key, CLASS_WIN_FALLBACK[key] ?? key, params) });
   // Free teacher upsell card on completed real rounds: Teacher Pro unlocks advanced

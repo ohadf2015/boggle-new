@@ -32,6 +32,7 @@ import { ChallengeFriendCta } from './ChallengeFriendCta';
 import { ResultsAvatarStage } from '@/components/results/stage/ResultsAvatarStage';
 import { QuickResultsStats } from './QuickResultsStats';
 import { QuickResultsCtaBar } from './QuickResultsNextActions';
+import { GameFeedback } from '@/components/feedback/GameFeedback';
 import { QuickPlayRankCard } from './QuickPlayRankCard';
 import { QuickRivalsPassed } from './QuickRivalsPassed';
 import { ResultsSocialSlot } from '@/components/results/ResultsSocialSlot';
@@ -398,6 +399,7 @@ export function QuickPlayResults({
           data-testid="quick-results-details"
         >
           <div className="flex flex-col gap-3">
+            <GameFeedback surface="quick_play" eligible gameMode={result.mode} language={language} throttleKey={result.seed} />
             <ResultsSocialSlot
               mode="quickPlay"
               score={result.score}

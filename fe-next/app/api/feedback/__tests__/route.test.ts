@@ -279,3 +279,51 @@ describe('POST /api/feedback', () => {
     expect(json.rewarded).toBe(false);
   });
 });
+
+describe('POST /api/feedback — a note answering an in-app question', () => {
+  const context = { prompt: 'rating_followup', surface: 'mp_round', answer: 'bad', gameMode: 'blast', role: 'player' };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockCheckRateLimit.mockReturnValue({ success: true, remaining: 4, resetAt: Date.now() });
+    mockInsert.mockResolvedValue({ error: null });
+    mockSelect.mockReturnValue({ eq: mockEq });
+    mockEq.mockReturnValue({ single: mockSingle });
+    mockSingle.mockResolvedValue({ data: null, error: null });
+    mockSelectCount.mockReturnValue({ eq: mockEqUser });
+    mockEqUser.mockReturnValue({ eq: mockEqReward });
+    mockEqReward.mockReturnValue({ gte: mockGte });
+    mockGte.mockResolvedValue({ count: 0, error: null });
+    mockRpc.mockResolvedValue({ data: [{}], error: null });
+    mockSendTelegram.mockResolvedValue(true);
+    mockEmailSend.mockResolvedValue({ error: null });
+  });
+
+  it('accepts a short note, stores its context and tells the owner which question it answers', async () => {
+    const res = await POST(makeRequest({ ...validBody, message: 'too fast', type: 'general', context }));
+    const json = await res.json();
+    expect(json.success).toBe(true);
+    const inserted = mockInsert.mock.calls[0][0];
+    expect(inserted.type).toBe('general');
+    expect(inserted.metadata.context).toEqual(context);
+    const tgText = mockSendTelegram.mock.calls[0][0] as string;
+    expect(tgText).toContain('Asked');
+    expect(tgText).toContain('blast');
+  });
+
+  it('never rewards a prompted note, even on the first of the day', async () => {
+    const res = await POST(makeRequest({ ...validBody, message: 'loved the wheel', context }));
+    const json = await res.json();
+    expect(json.rewarded).toBe(false);
+    expect(mockInsert.mock.calls[0][0].reward_granted).toBe(false);
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('treats a malformed context as a plain report (10-character minimum, no context stored)', async () => {
+    const short = await POST(makeRequest({ ...validBody, message: 'too fast', context: { prompt: 'hack', surface: 'x' } }));
+    expect(short.status).toBe(400);
+    const res = await POST(makeRequest({ ...validBody, context: { ...context, surface: 'DROP TABLE' } }));
+    expect((await res.json()).success).toBe(true);
+    expect(mockInsert.mock.calls[0][0].metadata).not.toHaveProperty('context');
+  });
+});

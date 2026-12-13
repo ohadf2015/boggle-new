@@ -57,6 +57,7 @@ import { useOpenLessonPractice } from './useOpenLessonPractice';
 import { classroomRoundModeMeta } from '../round/roundModes';
 import { StudentMissedWords } from '@/components/student/live/StudentMissedWords';
 import { MpResultsExitDialog } from './MpResultsExitDialog';
+import { MpRoundFeedback } from './MpRoundFeedback';
 import { myMissedWords } from '@/components/student/live/missedWords';
 import { resultsExitCopy } from '@/lib/multiplayer/resultsExitCopy';
 import { trackGrowthEvent } from '@/utils/growthTracking';
@@ -398,6 +399,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
           className={cn('shrink-0 w-full', !seen('card') && 'invisible', seen('card') && fx.cardIn)}
         />
       ) : null}
+      {done && !c.isClassroom && !bossOutcome && <MpRoundFeedback mode={c.resolvedGameMode} gameCode={gameCode} sessionGame={c.mpSessionGame} />}
     </div>
     {/* Below the fold: records, rival, name prompt, unlock teaser (one guest sign-up ask at most), then ads. */}
     {seen('card') && !c.isClassroom && (

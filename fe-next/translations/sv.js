@@ -4265,7 +4265,7 @@ const sv = {
       "captionHard": "Elementen kämpade emot idag 😅"
     }
   },
-  "gameFeedback": {
+  "gameFeedback": {"note":{"badPrompt": "Vad var i vägen?", "greatPrompt": "Vad gillade du mest?", "placeholder": "Valfritt. En rad räcker", "send": "Skicka", "skip": "Hoppa över", "sent": "Tack! Vi läser varje kommentar.", "failed": "Det gick inte att skicka. Försök igen senare."},"clarity":{"prompt": "Var det tydligt hur man spelar?", "yes": "Ja", "no": "Inte riktigt", "notePrompt": "Vad var förvirrande?"},"teacher":{"prompt": "Hur gick din senaste lektion?", "notePrompt": "Vad skulle göra LexiClash bättre för din klass?"},
     "prompt": "Hur var rundan?",
     "bad": "Sådär",
     "ok": "Bra",

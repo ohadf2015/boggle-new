@@ -3903,7 +3903,7 @@ const es = {
       "captionHard": "Los elementos se resistieron hoy 😅"
     }
   },
-  "gameFeedback": {
+  "gameFeedback": {"note":{"badPrompt": "¿Qué te estorbó?", "greatPrompt": "¿Qué es lo que más te gustó?", "placeholder": "Opcional. Una línea basta", "send": "Enviar", "skip": "Omitir", "sent": "¡Gracias! Leemos cada comentario.", "failed": "No se pudo enviar. Inténtalo más tarde."},"clarity":{"prompt": "¿Quedó claro cómo jugar?", "yes": "Sí", "no": "No mucho", "notePrompt": "¿Qué fue confuso?"},"teacher":{"prompt": "¿Cómo fue tu última clase?", "notePrompt": "¿Qué haría LexiClash mejor para tu clase?"},
     "prompt": "¿Qué te pareció la ronda?",
     "bad": "Regular",
     "ok": "Bien",

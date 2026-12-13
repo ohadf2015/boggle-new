@@ -7,6 +7,7 @@ import {
   markPrompted,
   surfaceHandledThisSession,
   markSurfaceHandled,
+  noteModeSeen,
 } from '@/lib/feedback/feedbackThrottle';
 
 /**
@@ -22,7 +23,14 @@ import {
  * the rest.
  */
 
-export type FeedbackSurface = 'mp_round' | 'singleplayer' | 'daily' | 'word_hunt' | 'class_round';
+export type FeedbackSurface = 'mp_round' | 'singleplayer' | 'daily' | 'word_hunt' | 'class_round' | 'quick_play';
+
+/**
+ * What the card asks. `clarity` replaces the rating on a player's first
+ * finished game in a mode ("was it clear how to play?"); `rating` otherwise.
+ * Class rounds always rate: students get no free-text follow-ups.
+ */
+export type FeedbackKind = 'rating' | 'clarity';
 
 export type FeedbackRating = 'bad' | 'ok' | 'great';
 
@@ -45,7 +53,10 @@ export interface UseGameFeedbackArgs {
 
 export interface UseGameFeedbackResult {
   shouldShow: boolean;
+  kind: FeedbackKind;
   recordRating: (rating: FeedbackRating) => void;
+  /** Answer to the first-game-in-mode question. */
+  recordClarity: (clear: boolean) => void;
   dismiss: () => void;
 }
 
@@ -60,6 +71,7 @@ export function useGameFeedback({
   studentId,
 }: UseGameFeedbackArgs): UseGameFeedbackResult {
   const [shouldShow, setShouldShow] = useState(false);
+  const [kind, setKind] = useState<FeedbackKind>('rating');
   const ran = useRef(false);
 
   // Decide visibility once per mount, after counting this game toward the
@@ -69,6 +81,8 @@ export function useGameFeedback({
     if (ran.current) return;
     ran.current = true;
     noteGameSeen();
+    const firstInMode = noteModeSeen(gameMode);
+    if (firstInMode && surface !== 'class_round') setKind('clarity');
     setShouldShow(
       eligible &&
         canPromptGlobally() &&
@@ -111,11 +125,20 @@ export function useGameFeedback({
     [surface, throttleKey, gameMode, language, classroomId, gameCode, studentId],
   );
 
+  const recordClarity = useCallback(
+    (clear: boolean) => {
+      markPrompted();
+      markSurfaceHandled(surface, throttleKey);
+      trackGrowthEvent('mode_clarity_feedback', { surface, clear, gameMode, language });
+    },
+    [surface, throttleKey, gameMode, language],
+  );
+
   const dismiss = useCallback(() => {
     close();
   }, [close]);
 
-  return { shouldShow, recordRating, dismiss };
+  return { shouldShow, kind, recordRating, recordClarity, dismiss };
 }
 
 export default useGameFeedback;
