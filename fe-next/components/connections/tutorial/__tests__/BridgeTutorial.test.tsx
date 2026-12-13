@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import BridgeTutorial from '../BridgeTutorial';
-import { shouldAutoShowTutorial, tutorialPuzzle, markTutorialSeen, TUTORIAL_SEEN_KEY } from '../tutorialGate';
+import { shouldAutoShowTutorial, tutorialPuzzle, tutorialExample, markTutorialSeen, TUTORIAL_SEEN_KEY } from '../tutorialGate';
 import { dailyResultKey } from '@/lib/connections/dailyResultStore';
 
 const lang = vi.hoisted(() => ({ value: 'en' }));
@@ -11,6 +11,8 @@ vi.mock('@/contexts/LanguageContext', () => ({
 const setInGame = vi.hoisted(() => vi.fn());
 vi.mock('@/contexts/NavigationContext', () => ({ useHideNavigation: () => setInGame }));
 vi.mock('@/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
+const track = vi.hoisted(() => vi.fn());
+vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: track }));
 vi.mock('@/contexts/SoundEffectsContext', () => ({
   useSoundEffects: () => ({ playMatchFoundSound: vi.fn(), playErrorSound: vi.fn() }),
 }));
@@ -134,5 +136,36 @@ describe('tutorialGate', () => {
     for (const l of ['en', 'he', 'es', 'sv', 'ja', 'ru']) {
       expect(tutorialPuzzle(l).id.startsWith(`${l}-`)).toBe(true);
     }
+  });
+});
+
+describe('BridgeTutorial — solved example', () => {
+  beforeEach(() => {
+    lang.value = 'en';
+    window.localStorage.clear();
+    track.mockClear();
+  });
+
+  it('Given the tutorial, Then a solved example shows both real words the hidden word makes', () => {
+    render(<BridgeTutorial onDone={vi.fn()} />);
+    const ex = screen.getByTestId('tutorial-example');
+    expect(ex.textContent).toContain('SUN');
+    expect(screen.getByTestId('tutorial-example-bridge').textContent).toBe('FLOWER');
+    expect(ex.textContent).toContain('sunflower · flowerpot');
+  });
+
+  it.each(['en', 'he', 'es', 'sv', 'ja', 'ru'])('Given %s, Then the example is never the lesson riddle and makes two real words', (l) => {
+    const ex = tutorialExample(l);
+    expect(ex.bridge).not.toBe(tutorialPuzzle(l).bridge);
+    expect(ex.left.length).toBeGreaterThan(0);
+    expect(ex.right.length).toBeGreaterThan(0);
+  });
+
+  it('Given the tutorial opens and is solved, Then it reports seen and solved once each', () => {
+    render(<BridgeTutorial onDone={vi.fn()} />);
+    expect(track).toHaveBeenCalledWith('connections_tutorial_viewed', { gameMode: 'connections' });
+    type('FISH');
+    expect(track).toHaveBeenCalledWith('connections_tutorial_completed', { gameMode: 'connections', misses: 0 });
+    expect(track.mock.calls.filter((c) => c[0] === 'connections_tutorial_completed')).toHaveLength(1);
   });
 });

@@ -181,16 +181,60 @@ describe('LetterBoard taps and clicks', () => {
 });
 
 describe('LetterBoard auto-submit', () => {
-  it('given a desktop selection of 3+ letters left idle, then it submits after the idle window', () => {
+  it('given a mouse drag held still on 3+ letters, then nothing submits until the button is released', () => {
     vi.useFakeTimers();
     const { container, onSubmit } = setup({ autoSubmitIdleMs: 1000 });
     drag(container, [[0, 0], [0, 1], [0, 2]]);
+    act(() => { vi.advanceTimersByTime(5000); });
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(selectedKeys(container)).toEqual(['0-0', '0-1', '0-2']);
+    release(container);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(word(onSubmit.mock.calls[0])).toBe('CAT');
+    expect(onSubmit.mock.calls[0][1]).toBe('drag');
+  });
+
+  it('given a slow mouse drag that pauses mid-word, then the whole word is sent on release', () => {
+    vi.useFakeTimers();
+    const { container, onSubmit } = setup({ autoSubmitIdleMs: 1000 });
+    drag(container, [[0, 0], [0, 1], [0, 2]]);
+    act(() => { vi.advanceTimersByTime(1500); });
+    moveTo(container, 1, 2);
+    act(() => { vi.advanceTimersByTime(1500); });
+    expect(onSubmit).not.toHaveBeenCalled();
+    release(container);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(word(onSubmit.mock.calls[0])).toBe('CATG');
+  });
+
+  it('given a click-built word of 3+ letters left idle, then it submits after the idle window', () => {
+    vi.useFakeTimers();
+    const { container, onSubmit } = setup({ autoSubmitIdleMs: 1000 });
+    for (const [r, c] of [[0, 0], [0, 1], [0, 2]] as const) {
+      press(container, r, c);
+      release(container);
+    }
     act(() => { vi.advanceTimersByTime(999); });
     expect(onSubmit).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(2); });
     expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(word(onSubmit.mock.calls[0])).toBe('CAT');
+  });
+
+  it('given a click-built word, when the mouse is held down on the next letter, then it waits for the release', () => {
+    vi.useFakeTimers();
+    const { container, onSubmit } = setup({ autoSubmitIdleMs: 1000 });
+    for (const [r, c] of [[0, 0], [0, 1]] as const) {
+      press(container, r, c);
+      release(container);
+    }
+    press(container, 0, 2);
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(onSubmit).not.toHaveBeenCalled();
     release(container);
+    act(() => { vi.advanceTimersByTime(1001); });
     expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(word(onSubmit.mock.calls[0])).toBe('CAT');
   });
 
   it('given a touch drag paused on the last tile, then idle auto-submit never fires', () => {

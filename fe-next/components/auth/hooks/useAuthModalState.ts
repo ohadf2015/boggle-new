@@ -9,6 +9,7 @@ import { trackEvent } from '@/components/GoogleAnalytics';
 import { isNative } from '../../../utils/platform';
 import { emailHintBlocksSubmit, resolveEmailHint, type EmailHint } from '@/lib/auth/emailDomainHint';
 import { validateEmail, validatePassword } from '../../../utils/validation';
+import { signupErrorKey } from '@/lib/auth/signupErrorKey';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useErrorShake } from '@/hooks/useErrorShake';
@@ -223,6 +224,9 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
           setAuthMode('signin');
         } else if (result.error.message.includes('Invalid login')) {
           setError(t('auth.invalidCredentials'));
+        } else if (signupErrorKey(result.error)) {
+          // Next to the field it is about, so the player knows which box to change.
+          setPasswordError(t(signupErrorKey(result.error)!));
         } else {
           setError(result.error.message);
         }

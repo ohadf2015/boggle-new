@@ -33,7 +33,10 @@ export interface BoardSelectionOptions {
   onStep?: (length: number) => void;
   canEnter?: (cell: CellRef, pathLength: number) => boolean;
   adjacent?: (a: CellRef, b: CellRef) => boolean;
-  /** A 3+ letter selection left untouched this long submits (touch: tap-built words only). */
+  /**
+   * A 3+ letter word built by clicks or taps and left alone this long submits.
+   * Never while the button or finger is still down: a held drag submits on release.
+   */
   autoSubmitIdleMs?: number;
   /** Touch too: a tap starts a tap-built word, like a mouse click, instead of being dropped. */
   tapToSpell?: boolean;
@@ -136,7 +139,10 @@ function bindBoard(
     clearTimers();
     const { autoSubmitIdleMs, comboLevel = 0 } = o();
     if (path.length < 3) return;
-    if (autoSubmitIdleMs != null && (!isTouch || (o().tapToSpell && mode === 'click'))) {
+    // A held mouse button is a word still being drawn, however long the player
+    // hunts for the next letter: only the release ends it. Firing here cut slow
+    // desktop swipes into their first few letters ("you made that word already").
+    if (autoSubmitIdleMs != null && !pressing && (!isTouch || (o().tapToSpell && mode === 'click'))) {
       const wait = isTouch ? Math.max(autoSubmitIdleMs, TAP_IDLE_SUBMIT_MS) : autoSubmitIdleMs;
       idleTimer = win.setTimeout(() => submit(mode === 'click' ? 'click' : 'drag'), wait);
     }
