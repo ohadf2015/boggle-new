@@ -115,9 +115,10 @@ describe('MilogWordVerifier', () => {
       const html = `
         <html>
           <body>
-            <a href="https://milog.co.il/בית/e_1001">definition 1 - שם עצם</a>
-            <a href="https://milog.co.il/בית/e_1002">definition 2 - שם עצם</a>
-            <a href="https://milog.co.il/בית/e_1003">definition 3 - שם עצם</a>
+            <a href="https://milog.co.il/בית/e_1001">בַּיִת - שם עצם, זכר</a>
+            <a href="https://milog.co.il/בית/e_1002">בֵּית - שם עצם, זכר</a>
+            <a href="https://milog.co.il/בית/e_1003">בַּיִת - שם עצם, זכר</a>
+            <a href="https://milog.co.il/בית_ספר/e_1004">בֵּית סֵפֶר - שם עצם, זכר</a>
           </body>
         </html>
       `;
@@ -468,8 +469,8 @@ describe('MilogWordVerifier', () => {
 
       // Mock ky responses
       mockGet
-        .mockReturnValueOnce({ text: () => Promise.resolve('<a href="https://milog.co.il/שלום/e_1">def - שם עצם</a>') })
-        .mockReturnValueOnce({ text: () => Promise.resolve('<a href="https://milog.co.il/בוקר/e_2">def - שם עצם</a>') });
+        .mockReturnValueOnce({ text: () => Promise.resolve('<a href="https://milog.co.il/שלום/e_1">שָׁלוֹם - שם עצם</a>') })
+        .mockReturnValueOnce({ text: () => Promise.resolve('<a href="https://milog.co.il/בוקר/e_2">בֹּקֶר - שם עצם</a>') });
 
       mockRedisGet.mockResolvedValue(null);
 
@@ -499,7 +500,7 @@ describe('MilogWordVerifier', () => {
         })
         .mockResolvedValue({ error: null });
 
-      mockGet.mockReturnValueOnce({ text: () => Promise.resolve('<a href="https://milog.co.il/בדיקה/e_1">def - שם עצם</a>') });
+      mockGet.mockReturnValueOnce({ text: () => Promise.resolve('<a href="https://milog.co.il/בדיקה/e_1">בְּדִיקָה - שם עצם</a>') });
 
       mockRedisGet.mockResolvedValue(null);
 

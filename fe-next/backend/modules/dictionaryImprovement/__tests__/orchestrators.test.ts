@@ -81,4 +81,23 @@ describe('runDictionaryMetrics', () => {
     expect(row.gold_invalid_n).toBe(2);
     expect(String(row.notes)).toMatch(/gold_invalid_accepted=1\/2/);
   });
+
+  it('flags the verifier as suspect when no sampled word re-verifies, even against a 0 baseline', async () => {
+    const deps = baseDeps();
+    const words = Array.from({ length: 25 }, (_, i) => `w${i}`);
+    deps.sampleAcceptedWords = vi.fn(async () => words);
+    deps.reverify = vi.fn(async () => false);
+    deps.loadPrevPrecision = vi.fn(async () => 0);
+    const res = await runDictionaryMetrics('he', { sampleN: 25, deps });
+    expect(res.gate.ok).toBe(true); // 0 vs 0 is "within tolerance"…
+    const row = deps.save.mock.calls[0][0] as Record<string, unknown>;
+    expect(String(row.notes)).toMatch(/VERIFIER SUSPECT: 0\/25/); // …so the note must say it
+  });
+
+  it('does not flag a small sample or a partly failing one', async () => {
+    const deps = baseDeps();
+    await runDictionaryMetrics('en', { sampleN: 3, deps });
+    const row = deps.save.mock.calls[0][0] as Record<string, unknown>;
+    expect(String(row.notes)).not.toMatch(/VERIFIER SUSPECT/);
+  });
 });
