@@ -8310,6 +8310,8 @@ const en = {
       "passwordTooShort": "Password must be at least 8 characters",
       "passwordTooLong": "Password is too long",
       "weakPassword": "Password needs uppercase, lowercase, and a number",
+      "passwordHint": "Use 8 or more characters. Passwords that have leaked online won't work, so a few random words is a good choice.",
+      "leakedPassword": "That password has shown up in a leak online, so it's easy to guess. Try a longer one, like three random words, or use a sign-in link instead.",
       "skipForNow": "Skip for now",
       "skipHover": "(Lexi will be sad, but okay...)",
       "mascotTooltip": "Click me!",
@@ -20192,7 +20194,7 @@ const en = {
       "crossPromoBody": "Two words. One bridge. Free.",
       "crossPromoCta": "Play"
     },
-"tutorial": { "step1": "One hidden word links the top and the bottom.",
+"tutorial": { "example": "For example", "step1": "One hidden word links the top and the bottom.",
 "step2": "Type it in. The boxes show how many letters.",
 "step3": "Each answer builds a plank of your bridge.",
 "tryAgain": "Not quite. Try again!",

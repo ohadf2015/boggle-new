@@ -4152,7 +4152,7 @@ const sv = {
       "crossPromoBody": "Två ord. En bro. Gratis.",
       "crossPromoCta": "Spela"
     },
-"tutorial": { "step1": "Ett dolt ord binder ihop ordet överst och ordet nederst.",
+"tutorial": { "example": "Till exempel", "step1": "Ett dolt ord binder ihop ordet överst och ordet nederst.",
 "step2": "Skriv in det. Rutorna visar hur många bokstäver det har.",
 "step3": "Varje svar lägger en planka på din bro.",
 "tryAgain": "Nästan. Försök igen!",
@@ -9133,6 +9133,8 @@ const sv = {
       "passwordTooShort": "Lösenordet måste vara minst 8 tecken",
       "passwordTooLong": "Lösenordet är för långt",
       "weakPassword": "Lösenordet behöver versaler, gemener och en siffra",
+      "passwordHint": "Minst 8 tecken. Lösenord som har läckt på nätet fungerar inte, så några slumpmässiga ord är ett bra val.",
+      "leakedPassword": "Det lösenordet har förekommit i en läcka på nätet, så det är lätt att gissa. Prova ett längre, till exempel tre slumpmässiga ord, eller logga in med en länk i stället.",
       "skipForNow": "Hoppa över för nu",
       "skipHover": "(Lexi blir ledsen, men okej...)",
       "mascotTooltip": "Klicka på mig!",

@@ -8410,6 +8410,8 @@ const es = {
       "passwordTooShort": "La contraseña debe tener al menos 8 caracteres",
       "passwordTooLong": "La contraseña es demasiado larga",
       "weakPassword": "La contraseña necesita mayúsculas, minúsculas y un número",
+      "passwordHint": "Usa 8 caracteres o más. Las contraseñas filtradas en internet no sirven, así que unas cuantas palabras al azar son buena opción.",
+      "leakedPassword": "Esa contraseña apareció en una filtración en internet, así que es fácil de adivinar. Prueba una más larga, como tres palabras al azar, o entra con un enlace.",
       "skipForNow": "Saltar por ahora",
       "skipHover": "(Lexi estará triste, pero está bien...)",
       "mascotTooltip": "¡Haz clic!",
@@ -22595,7 +22597,7 @@ const es = {
       "crossPromoBody": "Dos palabras. Un puente. Gratis.",
       "crossPromoCta": "Jugar"
     },
-"tutorial": { "step1": "Una palabra oculta une la de arriba con la de abajo.",
+"tutorial": { "example": "Por ejemplo", "step1": "Una palabra oculta une la de arriba con la de abajo.",
 "step2": "Escríbela. Las casillas te dicen cuántas letras tiene.",
 "step3": "Cada respuesta pone una tabla en tu puente.",
 "tryAgain": "Casi. ¡Prueba otra vez!",
