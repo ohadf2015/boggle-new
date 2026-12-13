@@ -84,7 +84,7 @@ export default function LegalPageLayout({
             <button
               type="button"
               onClick={goBack}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-neo-white/25 px-4 text-sm font-bold text-neo-white/85 hover:border-neo-white/60 hover:text-neo-white"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-neo border-2 border-neo-white/25 px-4 text-sm font-bold text-neo-white/85 hover:border-neo-white/60 hover:text-neo-white"
             >
               <ArrowLeft aria-hidden className="h-4 w-4 rtl:rotate-180" />
               {t('legal.backToGame')}

@@ -116,19 +116,15 @@ export function Frame({ variant, lang, t, mascot = 'edu-firstClass', children }:
           ) : (
             <>
               <div className={rise('delay-100')}>
-                {pitch ? (
-                  <p className="inline-flex items-center gap-1.5 rounded-md border-2 border-black bg-neo-navy px-2 py-0.5 font-neo-display text-[11px] font-bold tracking-widest text-neo-lime uppercase rtl:tracking-normal lg:text-sm">
-                    <GraduationCap className="h-3.5 w-3.5 lg:h-4 lg:w-4" strokeWidth={2.75} aria-hidden="true" />
-                    {t('footer.forTeachers')}
-                  </p>
-                ) : null}
+                {/* No "For teachers" eyebrow over the title: the cap icon and the class copy carry the audience. */}
                 <h2
                   id="hp-class-title"
                   className={cn(
                     'font-neo-display font-bold',
-                    pitch ? 'mt-1.5 text-lg leading-tight lg:text-4xl lg:leading-tight' : 'text-sm leading-tight tracking-wide uppercase lg:text-base'
+                    pitch ? 'flex items-center gap-2 text-lg leading-tight lg:gap-3 lg:text-4xl lg:leading-tight' : 'text-sm leading-tight tracking-wide uppercase lg:text-base'
                   )}
                 >
+                  {pitch ? <GraduationCap className="h-5 w-5 shrink-0 lg:h-9 lg:w-9" strokeWidth={2.75} aria-hidden="true" /> : null}
                   {t(TITLES[variant])}
                 </h2>
                 {pitch ? <p className="mt-1 hidden text-lg font-medium lg:block">{t('homeFresh.sections.classrooms.line')}</p> : null}
@@ -139,10 +135,10 @@ export function Frame({ variant, lang, t, mascot = 'edu-firstClass', children }:
                   <Link
                     href={`/${lang}/education`}
                     onClick={() => trackLandingCtaClick('home_classroom_pitch')}
-                    className={cn(PRIMARY, ACTIONS, 'group/cta hover:-translate-y-0.5 transition-transform')}
+                    className={cn(PRIMARY, ACTIONS, 'group/cta')}
                   >
                     {t('homeFresh.sections.classrooms.cta')}
-                    <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover/cta:translate-x-1 rtl:-scale-x-100 rtl:group-hover/cta:-translate-x-1" strokeWidth={3} aria-hidden="true" />
+                    <ArrowRight className="h-5 w-5 shrink-0 rtl:-scale-x-100 motion-safe:transition-transform motion-safe:group-hover/cta:translate-x-1 motion-safe:rtl:group-hover/cta:-translate-x-1" strokeWidth={3} aria-hidden="true" />
                   </Link>
                 </div>
               ) : null}

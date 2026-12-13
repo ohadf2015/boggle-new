@@ -140,9 +140,9 @@ export default function Footer({ className }: FooterProps): React.ReactElement {
                     rel="noopener noreferrer"
                     title={t('support.kofiTooltip')}
                     aria-label={`${t('support.kofiFooter')} (${t('common.opensInNewTab')})`}
-                    className="inline-flex items-center gap-2 py-2 text-sm text-neo-pink hover:text-neo-lime transition-colors duration-100 group"
+                    className="inline-flex items-center gap-2 py-2 text-sm text-neo-pink hover:text-neo-lime transition-colors duration-100"
                   >
-                    <KofiIcon className="group-hover:animate-bounce" />
+                    <KofiIcon />
                     <span>{t('support.kofiFooter')}</span>
                   </a>
                 </li>

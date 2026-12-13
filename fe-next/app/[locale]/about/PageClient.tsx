@@ -28,7 +28,7 @@ function FeatureCard({
       className={cn(
         'p-5 rounded-neo border-3 border-neo-black h-full',
         isDarkMode ? 'bg-neo-navy-light' : 'bg-white shadow-hard',
-        href && 'transition-[translate,scale,rotate,transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg'
+        href && 'transition-[border-color,box-shadow] duration-150 hover:border-neo-cyan hover:shadow-hard-lg'
       )}
     >
       <div className="flex items-center gap-3 mb-3">
@@ -204,12 +204,7 @@ export default function AboutPageClient(): React.ReactElement {
                 isDarkMode ? 'bg-neo-navy-light' : 'bg-white shadow-hard'
               )}
             >
-              <div
-                className={cn(
-                  'w-10 h-10 rounded-lg flex items-center justify-center border-2 border-neo-black mx-auto mb-3',
-                  isDarkMode ? 'bg-neo-pink' : 'bg-neo-pink'
-                )}
-              >
+              <div className="w-10 h-10 rounded-lg flex items-center justify-center border-2 border-neo-black mx-auto mb-3 bg-neo-pink">
                 <ValIcon className="w-5 h-5 text-white" />
               </div>
               <h3 className={cn('font-bold mb-2', isDarkMode ? 'text-white' : 'text-gray-900')}>
@@ -238,7 +233,7 @@ export default function AboutPageClient(): React.ReactElement {
           <a
             href="mailto:lexiclash.game@gmail.com"
             className={cn(
-              'flex items-center gap-3 p-4 rounded-neo border-3 border-neo-black transition-[translate,scale,rotate,transform,background-color,box-shadow] hover:scale-[1.02]',
+              'flex items-center gap-3 p-4 rounded-neo border-3 border-neo-black transition-[background-color,box-shadow] duration-150',
               isDarkMode
                 ? 'bg-neo-navy-light hover:bg-neo-navy-elevated'
                 : 'bg-white hover:bg-neo-cream shadow-hard hover:shadow-hard-lg'
@@ -262,16 +257,13 @@ export default function AboutPageClient(): React.ReactElement {
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              'flex items-center gap-3 p-4 rounded-neo border-3 border-neo-black transition-[translate,scale,rotate,transform,background-color,box-shadow] hover:scale-[1.02]',
+              'flex items-center gap-3 p-4 rounded-neo border-3 border-neo-black transition-[background-color,box-shadow] duration-150',
               isDarkMode
                 ? 'bg-neo-navy-light hover:bg-neo-navy-elevated'
                 : 'bg-white hover:bg-neo-cream shadow-hard hover:shadow-hard-lg'
             )}
           >
-            <div className={cn(
-              'w-12 h-12 rounded-lg flex items-center justify-center border-2 border-neo-black',
-              'bg-linear-to-br from-purple-500 via-pink-500 to-orange-400'
-            )}>
+            <div className="w-12 h-12 rounded-lg flex items-center justify-center border-2 border-neo-black bg-neo-pink">
               <InstagramIcon className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -303,7 +295,7 @@ export default function AboutPageClient(): React.ReactElement {
               [c.businessInfo.instagramLabel, c.businessInfo.instagram],
             ] as const).map(([label, value]) => (
               <div key={label}>
-                <dt className="text-sm font-bold uppercase mb-1 text-gray-500">{label}</dt>
+                <dt className={cn('text-sm font-bold uppercase mb-1', isDarkMode ? 'text-gray-400' : 'text-gray-500')}>{label}</dt>
                 <dd className={cn('font-medium', isDarkMode ? 'text-white' : 'text-neo-black')}>
                   {value}
                 </dd>
