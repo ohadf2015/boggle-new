@@ -115,7 +115,7 @@ describe('landingAuthGate', () => {
   it.each(['pointerdown', 'keydown', 'touchstart'])('opens and stays open on %s', async (type) => {
     render(<Probe />);
     expect(screen.getByTestId('gate').textContent).toBe('closed');
-    await act(async () => {
+    act(() => {
       window.dispatchEvent(new Event(type));
     });
     // The gate notifies after paint so the tap itself is not the long task.
