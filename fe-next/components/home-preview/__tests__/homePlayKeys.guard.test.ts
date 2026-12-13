@@ -27,6 +27,8 @@ const KEYS = [
   ...new Set([
     ...SOURCES.flatMap(({ text }) => [...text.matchAll(/'([a-zA-Z]+\.[\w.-]+)'/g)].map((m) => m[1])),
     ...['classic', 'blast', 'word-hunt', 'wheel-rush'].map((m) => `quickPlay.solo.mode.${m}`),
+    ...['daily', 'solo', 'friends'].map((k) => `homePlay.allGames.${k}`),
+    ...Object.keys((en as { homePlay: { allGames: { games: object } } }).homePlay.allGames.games).map((k) => `homePlay.allGames.games.${k}`),
   ]),
 ].filter((k) => NAMESPACES.has(k.split('.')[0]) && !k.startsWith('mascot.'));
 
