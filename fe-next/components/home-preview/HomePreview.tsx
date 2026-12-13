@@ -17,6 +17,7 @@ import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import { StreakSavedToast } from '@/components/streak/StreakSavedToast';
 import { StreakMilestoneCheer } from '@/components/streak/StreakMilestoneCheer';
 import { MoreGames } from './MoreGames';
+import { AllGames } from './AllGames';
 import { ClassroomStrip } from './ClassroomStrip';
 import { HolidayArcadeCard } from './HolidayArcadeCard';
 import { HomeEducationCardConnected } from '@/components/education/HomeEducationCardConnected';
@@ -116,6 +117,9 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         </div>
         <div className="min-w-0 px-4 lg:col-span-2 lg:px-0">
           <MoreGames lang={language} t={tt} showCrossword={canSeeInWorkModes && hasCrosswordPuzzles(language)} />
+        </div>
+        <div className="min-w-0 px-4 lg:col-span-2 lg:px-0">
+          <AllGames lang={language} t={tt} />
         </div>
       </div>
 
