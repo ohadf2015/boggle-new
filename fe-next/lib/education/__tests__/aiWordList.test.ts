@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   AI_LIST_TOPIC_MAX,
   AI_LIST_TEXT_MAX,
+  AI_LIST_DAILY_CAP,
   aiListAllowance,
   buildAiListPrompt,
   filterToDictionary,
@@ -137,13 +138,17 @@ describe('aiListAllowance', () => {
     expect(aiListAllowance({ hasPro: true, used: 40 })).toMatchObject({ allowed: true, unlimited: true });
   });
 
-  it('Given the Pro lookup failed, When checked, Then generation is allowed and no meter is shown', () => {
-    expect(aiListAllowance({ hasPro: null, used: 9 })).toMatchObject({ allowed: true, unlimited: true });
+  it('Given the Pro lookup failed, When checked, Then generation is allowed and the meter is unknown, not unlimited', () => {
+    expect(aiListAllowance({ hasPro: null, used: 9 })).toMatchObject({ allowed: true, unlimited: false, unknown: true });
   });
 
-  it('Given the usage count failed, When checked, Then generation is allowed and no meter is shown', () => {
-    expect(aiListAllowance({ hasPro: false, used: null })).toMatchObject({ allowed: true, unlimited: true });
+  it('Given the usage count failed, When checked, Then generation is allowed and the meter is unknown, not unlimited', () => {
+    expect(aiListAllowance({ hasPro: false, used: null })).toMatchObject({ allowed: true, unlimited: false, unknown: true });
   });
+});
+
+describe('AI_LIST_DAILY_CAP', () => {
+  it('is 100 generations a day for every teacher', () => expect(AI_LIST_DAILY_CAP).toBe(100));
 });
 
 describe('monthStartUtc', () => {

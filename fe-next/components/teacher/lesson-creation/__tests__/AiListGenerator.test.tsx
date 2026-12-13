@@ -53,6 +53,21 @@ describe('AiListGenerator', () => {
     expect(screen.queryByTestId('ai-list-meter')).not.toBeInTheDocument();
   });
 
+  it('Given the server could not read usage, When the panel opens or a list is generated, Then no meter is shown, not an unlimited claim', async () => {
+    setup({ unknown: true } as never);
+    open();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(screen.queryByTestId('ai-list-meter')).not.toBeInTheDocument();
+    fireEvent.change(screen.getByTestId('ai-list-topic'), { target: { value: 'space' } });
+    fetchMock.mockImplementation((_u: string, init?: RequestInit) =>
+      init?.method === 'POST' ? json(200, { words: [{ word: 'moon', definition: 'x' }], dropped: 0, allowance: { unknown: true } }) : json(200, { unknown: true }),
+    );
+    fireEvent.click(screen.getByTestId('ai-list-generate'));
+    await screen.findAllByTestId('ai-list-chip');
+    expect(screen.queryByTestId('ai-list-meter')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ai-list-limit')).not.toBeInTheDocument();
+  });
+
   it('Given the meter read fails, When the panel opens, Then the form still works and no upsell shows', async () => {
     fetchMock = vi.fn(() => Promise.reject(new Error('offline')));
     vi.stubGlobal('fetch', fetchMock);

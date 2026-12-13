@@ -143,18 +143,24 @@ export function filterToDictionary(
   return { kept, dropped };
 }
 
+/** Per-teacher ceiling for everyone, Pro included. Enforced inside reserve_ai_list_generation. */
+export const AI_LIST_DAILY_CAP = 100;
+
 export interface AiListAllowance {
   allowed: boolean;
-  /** True for Pro, and whenever usage could not be read (then no meter is shown). */
+  /** True only for Pro or a live trial. */
   unlimited: boolean;
+  /** True when usage could not be read: generation is allowed, but no meter is shown. */
+  unknown?: boolean;
   used: number;
   limit: number;
 }
 
-/** Free: N per calendar month. Pro or a live trial: unlimited. A failed read never blocks. */
+/** Free: N per calendar month. Pro or a live trial: unlimited. A failed read never blocks, and never claims unlimited. */
 export function aiListAllowance({ hasPro, used }: { hasPro: boolean | null; used: number | null }): AiListAllowance {
   const limit = FREE_TIER_LIMITS.aiListsPerMonth;
-  if (hasPro !== false || used === null) return { allowed: true, unlimited: true, used: used ?? 0, limit };
+  if (hasPro === true) return { allowed: true, unlimited: true, used: used ?? 0, limit };
+  if (hasPro === null || used === null) return { allowed: true, unlimited: false, unknown: true, used: used ?? 0, limit };
   return { allowed: used < limit, unlimited: false, used, limit };
 }
 

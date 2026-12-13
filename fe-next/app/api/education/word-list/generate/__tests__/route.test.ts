@@ -2,15 +2,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('next/server', () => {
   class MockNextRequest {
-    private _body: unknown;
+    private _raw: string | undefined;
     url: string;
     headers = new Map<string, string>();
     constructor(url: string, init?: { method?: string; body?: string }) {
       this.url = url;
-      this._body = init?.body ? JSON.parse(init.body) : null;
+      this._raw = init?.body;
     }
     async json() {
-      return this._body;
+      return JSON.parse(this._raw ?? '');
     }
   }
   return {
@@ -31,10 +31,14 @@ vi.mock('@/lib/apiRateLimit', () => ({
 const mockGenerate = vi.fn();
 vi.mock('../generate', () => ({ generateAiListText: (...a: unknown[]) => mockGenerate(...a) }));
 const mockAllowance = vi.fn();
-const mockRecord = vi.fn();
+const mockReserve = vi.fn();
+const mockFinish = vi.fn();
+const mockRefund = vi.fn();
 vi.mock('@/lib/education/aiWordListServer', () => ({
   readAiListAllowance: (...a: unknown[]) => mockAllowance(...a),
-  recordAiListGeneration: (...a: unknown[]) => mockRecord(...a),
+  reserveAiListGeneration: (...a: unknown[]) => mockReserve(...a),
+  finishAiListGeneration: (...a: unknown[]) => mockFinish(...a),
+  refundAiListGeneration: (...a: unknown[]) => mockRefund(...a),
 }));
 const mockChecker = vi.fn();
 vi.mock('@/lib/server/dictionarySet', () => ({ loadWordChecker: (...a: unknown[]) => mockChecker(...a) }));
@@ -57,8 +61,14 @@ function mockSupabase(profile: { user_role?: string } | null, user: { id: string
 }
 
 const post = (body: unknown) =>
-  POST(new NextRequest('http://localhost/api/education/word-list/generate', { method: 'POST', body: JSON.stringify(body) }) as never);
+  POST(
+    new NextRequest('http://localhost/api/education/word-list/generate', {
+      method: 'POST',
+      body: typeof body === 'string' ? body : JSON.stringify(body),
+    }) as never,
+  );
 const free = (used: number) => ({ allowed: used < 3, unlimited: false, used, limit: 3 });
+const reserved = (used: number, id: string | null = 'g1') => ({ status: 'reserved', id, allowance: free(used) });
 const reply = (words: string[]) => JSON.stringify({ words: words.map((word) => ({ word, definition: `about ${word}` })) });
 
 describe('POST /api/education/word-list/generate', () => {
@@ -67,6 +77,7 @@ describe('POST /api/education/word-list/generate', () => {
     mockRate.mockReturnValue({ success: true });
     mockSupabase({ user_role: 'teacher' });
     mockAllowance.mockResolvedValue(free(1));
+    mockReserve.mockResolvedValue(reserved(2));
     mockChecker.mockResolvedValue((w: string) => ['ocean', 'reef', 'tide'].includes(w));
   });
 
@@ -90,15 +101,39 @@ describe('POST /api/education/word-list/generate', () => {
     expect((await post({ topic: 'ocean', language: 'en', count: 50 })).status).toBe(400);
   });
 
+  it('Given a malformed JSON body, When posting, Then 400 and nothing is reserved', async () => {
+    expect((await post('{"topic": "oce')).status).toBe(400);
+    expect(mockReserve).not.toHaveBeenCalled();
+  });
+
+  it('Given a signed-in teacher, When posting, Then the rate limit is keyed on the user id, after auth', async () => {
+    mockGenerate.mockResolvedValue(reply(['ocean']));
+    await post({ topic: 'ocean', language: 'en' });
+    expect(mockRate).toHaveBeenCalledTimes(1);
+    expect(mockRate.mock.calls[0][1]).toContain(TEACHER);
+    mockRate.mockClear();
+    mockSupabase(null, null);
+    await post({ topic: 'ocean', language: 'en' });
+    expect(mockRate).not.toHaveBeenCalled();
+  });
+
+  it('Given the daily cap is hit, When posting, Then 429 and no model call', async () => {
+    mockReserve.mockResolvedValue({ status: 'daily' });
+    const res = await post({ topic: 'ocean', language: 'en' });
+    expect(res.status).toBe(429);
+    expect(await res.json()).toEqual({ code: 'ai_list_daily_cap' });
+    expect(mockGenerate).not.toHaveBeenCalled();
+  });
+
   it('Given a free teacher at the limit, When posting, Then 402 with the allowance and no model call', async () => {
-    mockAllowance.mockResolvedValue(free(3));
+    mockReserve.mockResolvedValue({ status: 'limit', allowance: free(3) });
     const res = await post({ topic: 'ocean', language: 'en' });
     expect(res.status).toBe(402);
     expect(await res.json()).toEqual({ code: 'ai_list_allowance', used: 3, limit: 3 });
     expect(mockGenerate).not.toHaveBeenCalled();
   });
 
-  it('Given a free teacher under the limit, When the model returns words, Then only dictionary words come back and one use is recorded', async () => {
+  it('Given a free teacher under the limit, When the model returns words, Then only dictionary words come back and the reservation is finished', async () => {
     mockGenerate.mockResolvedValue(reply(['Ocean', 'reef', 'glarbix', 'tide']));
     const res = await post({ topic: 'ocean', language: 'en', count: 10 });
     expect(res.status).toBe(200);
@@ -106,7 +141,9 @@ describe('POST /api/education/word-list/generate', () => {
     expect(body.words.map((w: { word: string }) => w.word)).toEqual(['ocean', 'reef', 'tide']);
     expect(body.dropped).toBe(1);
     expect(body.allowance).toEqual({ unlimited: false, used: 2, limit: 3 });
-    expect(mockRecord).toHaveBeenCalledWith(TEACHER, 'en', 3);
+    expect(mockReserve).toHaveBeenCalledWith(TEACHER, 'en');
+    expect(mockFinish).toHaveBeenCalledWith('g1', 3);
+    expect(mockRefund).not.toHaveBeenCalled();
   });
 
   it('Given a long pasted passage with control characters, When posting, Then the model sees it capped and clean', async () => {
@@ -117,22 +154,52 @@ describe('POST /api/education/word-list/generate', () => {
     expect(prompt.length).toBeLessThan(5500);
   });
 
-  it('Given every word fails the dictionary, When posting, Then the teacher gets an empty list and no use is spent', async () => {
+  it('Given every word fails the dictionary, When posting, Then the teacher gets an empty list and the use is refunded', async () => {
     mockGenerate.mockResolvedValue(reply(['glarbix']));
     const body = await (await post({ topic: 'ocean', language: 'en' })).json();
     expect(body.words).toEqual([]);
-    expect(mockRecord).not.toHaveBeenCalled();
+    expect(body.allowance).toEqual({ unlimited: false, used: 1, limit: 3 });
+    expect(mockRefund).toHaveBeenCalledWith('g1');
+    expect(mockFinish).not.toHaveBeenCalled();
   });
 
-  it('Given the model is down, When posting, Then 503 and no use is spent', async () => {
+  it('Given the model is down, When posting, Then 503 and the use is refunded', async () => {
     mockGenerate.mockRejectedValue(new Error('vertex down'));
     expect((await post({ topic: 'ocean', language: 'en' })).status).toBe(503);
-    expect(mockRecord).not.toHaveBeenCalled();
+    expect(mockRefund).toHaveBeenCalledWith('g1');
+    expect(mockFinish).not.toHaveBeenCalled();
   });
 
-  it('Given the dictionary is unavailable, When posting, Then 503 before the model is called', async () => {
+  it('Given the reserve itself failed, When the model returns words, Then 200 with an unknown meter, not unlimited', async () => {
+    mockReserve.mockResolvedValue({ status: 'reserved', id: null, allowance: { allowed: true, unlimited: false, unknown: true, used: 0, limit: 3 } });
+    mockGenerate.mockResolvedValue(reply(['ocean']));
+    const res = await post({ topic: 'ocean', language: 'en' });
+    expect(res.status).toBe(200);
+    expect((await res.json()).allowance).toEqual({ unknown: true });
+  });
+
+  it('Given used=2 and five parallel posts, When the reserve is atomic, Then exactly one gets 200 and four get 402', async () => {
+    let used = 2;
+    mockReserve.mockImplementation(async () => {
+      await Promise.resolve();
+      if (used >= 3) return { status: 'limit', allowance: free(used) };
+      used += 1;
+      return reserved(used, `g${used}`);
+    });
+    mockGenerate.mockImplementation(async () => {
+      await new Promise((r) => setTimeout(r, 5));
+      return reply(['ocean']);
+    });
+    const statuses = (await Promise.all(Array.from({ length: 5 }, () => post({ topic: 'ocean', language: 'en' })))).map((r) => r.status);
+    expect(statuses.filter((s) => s === 200)).toHaveLength(1);
+    expect(statuses.filter((s) => s === 402)).toHaveLength(4);
+    expect(mockGenerate).toHaveBeenCalledTimes(1);
+  });
+
+  it('Given the dictionary is unavailable, When posting, Then 503 before anything is reserved or the model is called', async () => {
     mockChecker.mockResolvedValue(null);
     expect((await post({ topic: 'ocean', language: 'en' })).status).toBe(503);
+    expect(mockReserve).not.toHaveBeenCalled();
     expect(mockGenerate).not.toHaveBeenCalled();
   });
 });
@@ -147,6 +214,11 @@ describe('GET /api/education/word-list/generate', () => {
     mockAllowance.mockResolvedValue(free(2));
     const res = await GET();
     expect(await res.json()).toEqual({ unlimited: false, used: 2, limit: 3 });
+  });
+
+  it('Given the usage could not be read, When reading the meter, Then the meter is unknown, not unlimited', async () => {
+    mockAllowance.mockResolvedValue({ allowed: true, unlimited: false, unknown: true, used: 0, limit: 3 });
+    expect(await (await GET()).json()).toEqual({ unknown: true });
   });
 
   it('Given a signed-out visitor, When reading the meter, Then 401', async () => {

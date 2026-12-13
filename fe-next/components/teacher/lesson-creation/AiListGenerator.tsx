@@ -92,7 +92,7 @@ export default function AiListGenerator({ language, gradeBand, onEntries }: AiLi
       setWords(body.words);
       setGenerated(body.words.length);
       setDropped(typeof body.dropped === 'number' ? body.dropped : 0);
-      if (body.allowance) setMeter(body.allowance);
+      if (typeof body.allowance?.used === 'number' && typeof body.allowance?.limit === 'number') setMeter(body.allowance);
       setStatus(body.words.length ? 'idle' : 'empty');
     } catch {
       setStatus('error');
