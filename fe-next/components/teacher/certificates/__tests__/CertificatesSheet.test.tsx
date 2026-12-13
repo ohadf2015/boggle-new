@@ -92,4 +92,16 @@ describe('CertificatesSheet', () => {
     expect(screen.getByTestId('certificates-empty')).toBeInTheDocument();
     expect(screen.getByTestId('certificates-print')).toBeDisabled();
   });
+
+  it('given the sheet, then print CSS keeps the list in flow and hides chrome with display none, one landscape page per certificate', () => {
+    sheet();
+    const css = document.querySelector('style')?.textContent ?? '';
+    expect(css).not.toContain('position:absolute');
+    expect(css).not.toContain('visibility');
+    expect(css).toContain('display:none!important');
+    expect(css).toContain('position:static');
+    expect(css).toContain(':has([data-cert-list])');
+    expect(css).toContain('size:landscape');
+    expect(css).toContain('break-after:page');
+  });
 });

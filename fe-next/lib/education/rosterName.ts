@@ -1,4 +1,4 @@
-import { resolveDisplayName } from '@/lib/displayName';
+import { isEmailPrefixName, resolveDisplayName } from '@/lib/displayName';
 
 export const ROSTER_NAME_MAX = 40;
 
@@ -18,5 +18,5 @@ type ProfileNames = { display_name?: string | null; username?: string | null } |
 /** The name a teacher sees: their own roster name for the student, else the student's own name. */
 export function teacherFacingName(rosterName: unknown, profile: ProfileNames, fallback: string): string {
   const own = typeof rosterName === 'string' ? rosterName.trim() : '';
-  return own || resolveDisplayName([profile?.display_name, profile?.username], fallback);
+  return own || resolveDisplayName([profile?.display_name, profile?.username].map((n) => (isEmailPrefixName(n) ? null : n)), fallback);
 }

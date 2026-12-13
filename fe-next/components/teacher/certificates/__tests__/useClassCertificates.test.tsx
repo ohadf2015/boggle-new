@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { ROUND_FIXTURE } from '@/components/teacher/rounds/roundFixture';
 
-const pro = { hasPro: false, known: true, loading: false };
+const refreshEntitlement = vi.fn();
+const pro = { hasPro: false, known: true, loading: false, refresh: refreshEntitlement };
 const fetchWithAuth = vi.fn();
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k, language: 'en' }) }));
 vi.mock('@/hooks/useRecentClassroomGames', () => ({
@@ -21,6 +22,7 @@ const CLASS = '11111111-1111-4111-8111-111111111111';
 describe('useClassCertificates', () => {
   beforeEach(() => {
     fetchWithAuth.mockReset();
+    refreshEntitlement.mockReset();
     Object.assign(pro, { hasPro: false, known: true, loading: false });
   });
 
@@ -54,5 +56,14 @@ describe('useClassCertificates', () => {
     const { result } = renderHook(() => useClassCertificates(CLASS, 'NOPE'));
     expect(result.current.status).toBe('missing');
     expect(result.current.view).toBeNull();
+  });
+
+  it('given the server says 402 while the client believed Pro, then it refreshes the entitlement and keeps the podium set', async () => {
+    Object.assign(pro, { hasPro: true });
+    fetchWithAuth.mockResolvedValue({ ok: false, status: 402, json: async () => ({}) });
+    const { result } = renderHook(() => useClassCertificates(CLASS, 'FIX001'));
+    await waitFor(() => expect(refreshEntitlement).toHaveBeenCalled());
+    expect(result.current.view?.classFailed).toBe(false);
+    expect(result.current.view?.podium).toHaveLength(3);
   });
 });

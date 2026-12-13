@@ -5,6 +5,10 @@ vi.mock('@/utils/logger', () => ({ default: { info: vi.fn(), warn: vi.fn(), erro
 vi.mock('@/lib/subscriptions', () => ({ checkTeacherSubscription: vi.fn() }));
 vi.mock('@/lib/education/accessTrialServer', () => ({ teacherHasProAccess: vi.fn() }));
 vi.mock('@/lib/education/ownedClassroomRoute', () => ({ authorizeClassroomOwner: vi.fn() }));
+vi.mock('@/lib/education/certificates/classCertificates', async (orig) => {
+  const actual = await orig<typeof import('@/lib/education/certificates/classCertificates')>();
+  return { ...actual, buildCertificates: vi.fn(actual.buildCertificates) };
+});
 vi.mock('@/lib/supabase/analyticsLastGame', () => ({ getRecentClassroomGames: vi.fn() }));
 
 import { GET } from '../route';
@@ -13,6 +17,7 @@ import { teacherHasProAccess } from '@/lib/education/accessTrialServer';
 import { authorizeClassroomOwner } from '@/lib/education/ownedClassroomRoute';
 import { getRecentClassroomGames } from '@/lib/supabase/analyticsLastGame';
 import { ROUND_FIXTURE } from '@/components/teacher/rounds/roundFixture';
+import { buildCertificates } from '@/lib/education/certificates/classCertificates';
 
 const CLASSROOM = '11111111-1111-4111-8111-111111111111';
 const call = (query = '?game=FIX001&fallback=Student') =>
@@ -61,5 +66,21 @@ describe('GET /api/education/classroom/[id]/certificates', () => {
     const body = await res.json();
     expect(body.certificates.map((c: { studentId: string }) => c.studentId).sort()).toEqual(['s1', 's2', 's3']);
     expect(getRecentClassroomGames).toHaveBeenCalledWith(CLASSROOM, expect.any(Number), { fallbackName: 'Student' }, expect.anything());
+  });
+});
+
+describe('certificates route: previous game for Most Improved', () => {
+  const run = async (older: Record<string, unknown>) => {
+    vi.mocked(getRecentClassroomGames).mockResolvedValue({ data: [ROUND_FIXTURE, { ...ROUND_FIXTURE, gameCode: 'OLD001', ...older }], error: null });
+    vi.mocked(buildCertificates).mockClear();
+    await call();
+    return vi.mocked(buildCertificates).mock.calls[0][0].previousPlayers;
+  };
+
+  it('passes the previous game only when mode and lessons match', async () => {
+    expect(await run({})).toEqual(ROUND_FIXTURE.players);
+    expect(await run({ gameMode: 'blast' })).toBeUndefined();
+    expect(await run({ lessonIds: ['l2'] })).toBeUndefined();
+    expect(await run({ lessonIds: ['l1', 'l2'] })).toBeUndefined();
   });
 });

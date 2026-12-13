@@ -35,9 +35,14 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   const index = data.findIndex((g) => g.gameCode === game);
   if (index < 0) return NextResponse.json({ ok: false, error: 'Game not found' }, { status: 404 });
 
+  const current = data[index];
+  const previous = data[index + 1];
+  const sameLessons = (a: string[], b: string[]) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
+  const comparable = !!previous && previous.gameMode === current.gameMode && sameLessons(previous.lessonIds, current.lessonIds);
+
   const certificates = buildCertificates({
-    players: data[index].players,
-    previousPlayers: data[index + 1]?.players,
+    players: current.players,
+    previousPlayers: comparable ? previous.players : undefined,
     set: 'class',
     fallbackName,
   });

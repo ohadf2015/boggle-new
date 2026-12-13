@@ -21,14 +21,13 @@ const LOCK_LINE = {
   other: 'teacher.certificates.lockLine_other',
 };
 
-/** Only the certificates reach the paper, one per landscape page, cream and borders kept. */
+/** Everything but the certificates leaves the layout, so the list prints in normal flow, one landscape page each. */
 const PRINT_CSS =
   '@page{size:landscape;margin:0}' +
-  '@media print{html,body{background:#fff!important;color-scheme:light}' +
-  'body *{visibility:hidden!important}' +
-  '[data-cert-list],[data-cert-list] *{visibility:visible!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}' +
-  '[data-cert-list]{position:absolute;inset:0 auto auto 0;width:100%;max-width:none;margin:0;padding:0;gap:0!important}' +
-  '[data-cert-page]{height:100vh;box-sizing:border-box;padding:10mm;display:flex;align-items:center;background:#fff;break-after:page;page-break-after:always}' +
+  '@media print{html,body{margin:0!important;padding:0!important;background:#fff!important;color-scheme:light}' +
+  'body *:not([data-cert-list]):not([data-cert-list] *):not(:has([data-cert-list])){display:none!important}' +
+  '[data-cert-list]{position:static;display:block;width:100%;max-width:none;margin:0;padding:0;gap:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}' +
+  '[data-cert-page]{height:100vh;box-sizing:border-box;padding:10mm;display:flex;align-items:center;background:#fff;break-after:page;page-break-after:always;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}' +
   '[data-cert-page]:last-child{break-after:auto;page-break-after:auto}}';
 
 const SET_BUTTON =

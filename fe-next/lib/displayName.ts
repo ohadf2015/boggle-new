@@ -46,3 +46,12 @@ export function resolveDisplayName(
   }
   return fallback;
 }
+
+/**
+ * A single ASCII token shaped like the local part of an email address ("dana.levi92"). Signup copies
+ * that prefix into display_name, so anything printed for others must not show it.
+ */
+export function isEmailPrefixName(name: string | null | undefined): boolean {
+  const n = name?.trim() ?? '';
+  return /^[a-z0-9]+(?:[._+][a-z0-9]+)+$/i.test(n) || /^[a-z]+\d{2,}$/.test(n);
+}

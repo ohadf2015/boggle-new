@@ -27,7 +27,10 @@ export interface ClassCertificates {
 export function useClassCertificates(classroomId: string, gameCode: string): ClassCertificates {
   const { t } = useLanguage();
   const fetched = useRecentClassroomGames({ classroomId, limit: GAMES_SCANNED });
-  const entitlement = useTeacherPro();
+  const teacherPro = useTeacherPro();
+  const refreshPro = teacherPro.refresh;
+  const [denied, setDenied] = useState(false);
+  const entitlement = denied ? { ...teacherPro, hasPro: false, known: true } : teacherPro;
   const [className, setClassName] = useState('');
   const [proSet, setProSet] = useState<ProSetState>({ status: 'idle' });
   const [attempt, setAttempt] = useState(0);
@@ -59,6 +62,13 @@ export function useClassCertificates(classroomId: string, gameCode: string): Cla
     const query = new URLSearchParams({ game: gameCode, fallback: fallbackName });
     fetchWithAuth(`/api/education/classroom/${classroomId}/certificates?${query}`)
       .then(async (res) => {
+        if (res.status === 402) {
+          if (live) {
+            setDenied(true);
+            void refreshPro();
+          }
+          return;
+        }
         const body = res.ok ? ((await res.json()) as { certificates?: Certificate[] }) : null;
         if (!live) return;
         setProSet(body?.certificates ? { status: 'ready', certificates: body.certificates } : { status: 'error' });
@@ -69,7 +79,7 @@ export function useClassCertificates(classroomId: string, gameCode: string): Cla
     return () => {
       live = false;
     };
-  }, [pro, hasGame, classroomId, gameCode, fallbackName, attempt]);
+  }, [pro, hasGame, classroomId, gameCode, fallbackName, attempt, refreshPro]);
 
   const status: CertificatesStatus = fetched.isLoading ? 'loading' : fetched.error ? 'error' : game ? 'ready' : 'missing';
   return {
