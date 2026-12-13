@@ -331,7 +331,7 @@ const HeaderMobileMenu = memo<HeaderMobileMenuProps>(({ unclaimedCount, onOpenGi
                     {showMobileMenu && (
                         <>
                             <div
-                                className="fixed inset-0 bg-neo-black/60 backdrop-blur-[2px] z-70 animate-in fade-in-0 duration-200"
+                                className="fixed inset-0 bg-neo-black/60 z-70 animate-in fade-in-0 duration-200"
                                 onClick={closeMenu}
                             />
 

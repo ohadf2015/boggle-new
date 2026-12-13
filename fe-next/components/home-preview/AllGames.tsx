@@ -55,7 +55,7 @@ export function AllGames({ lang, t }: { lang: string; t: (key: string) => string
                 <li key={name}>
                   <Link
                     href={`/${lang}/${href}`}
-                    className="inline-block rounded-xl border-2 border-black bg-neo-cream px-3 py-1.5 text-sm font-bold text-black shadow-[0_3px_0_0_rgb(0_0_0)] transition-transform hover:-translate-y-0.5 lg:text-base"
+                    className="inline-block rounded-xl border-2 border-black bg-neo-cream px-3 py-1.5 text-sm font-bold text-black shadow-[0_3px_0_0_rgb(0_0_0)] transition-colors duration-150 hover:bg-neo-white lg:text-base"
                   >
                     {t(`homePlay.allGames.games.${name}`)}
                   </Link>
