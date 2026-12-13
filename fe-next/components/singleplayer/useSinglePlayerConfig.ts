@@ -361,7 +361,7 @@ export function useSinglePlayerConfig({ searchParams }: UseSinglePlayerConfigOpt
         setPhase('playing');
       }
     }
-  }, [autoStart, presetParam, uiLanguage]);
+  }, [autoStart, presetParam, uiLanguage, isBareEntry, rawAutoStart]);
 
   // Auto-start async friend-challenge game (autoStart=challenge).
   // Both sides of the async flow land here: the challenger (config stashed under
