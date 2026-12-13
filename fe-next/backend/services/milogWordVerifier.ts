@@ -25,151 +25,17 @@ const CACHE_TTL = 86400 * 7; // 7 days - word existence doesn't change often
 const REDIS_PREFIX = 'milog:';
 const REDIS_TIMEOUT_MS = 2000;
 
-/**
- * Word type classification from Milog HTML
- */
-export type MilogWordType =
-  | 'noun'
-  | 'verb'
-  | 'adjective'
-  | 'adverb'
-  | 'preposition'
-  | 'conjunction'
-  | 'pronoun'
-  | 'numeral'
-  | 'interjection'
-  | 'abbreviation'
-  | 'proper_name'
-  | 'unknown';
+import { parseVerificationResult, type MilogVerificationResult } from './milogParser';
 
-// Hebrew labels -> accepted word types (valid for gameplay)
-const ACCEPTED_WORD_TYPES: Record<string, MilogWordType> = {
-  'שם עצם': 'noun',
-  'פועל': 'verb',
-  'שם תואר': 'adjective',
-  'תואר הפועל': 'adverb',
-  'מילת יחס': 'preposition',
-  'מילת חיבור': 'conjunction',
-  'כינוי': 'pronoun',
-  'שם מספר': 'numeral',
-  'מילת קריאה': 'interjection',
-};
-
-// Hebrew labels -> rejected word types (not valid for gameplay)
-const REJECTED_WORD_TYPES: Record<string, MilogWordType> = {
-  'ראשי תיבות': 'abbreviation',
-  'שם פרטי': 'proper_name',
-};
-
-const ACCEPTED_TYPE_VALUES = new Set(Object.values(ACCEPTED_WORD_TYPES));
-const REJECTED_TYPE_VALUES = new Set(Object.values(REJECTED_WORD_TYPES));
-
-/**
- * Result of verifying a word on milog.co.il
- */
-export interface MilogVerificationResult {
-  verified: boolean;
-  status: 'verified' | 'not_found' | 'error' | 'rejected_type' | 'needs_review';
-  definitionCount: number;
-  url?: string;
-  error?: string;
-  wordType?: MilogWordType;
-  wordTypeRaw?: string;
-  rejectedReason?: string;
-}
-
-// All types sorted by label length descending (longer/more-specific labels match first)
-// This prevents "פועל" matching before "תואר הפועל"
-const ALL_TYPES_BY_LENGTH = [
-  ...Object.entries(REJECTED_WORD_TYPES),
-  ...Object.entries(ACCEPTED_WORD_TYPES),
-].sort((a, b) => b[0].length - a[0].length);
-
-/**
- * Extract word type from text surrounding a definition link.
- * Milog shows types like: "שָׁלוֹם - שם עצם, זכר"
- */
-function extractWordType(text: string): { type: MilogWordType; raw: string } | null {
-  for (const [label, type] of ALL_TYPES_BY_LENGTH) {
-    if (text.includes(label)) return { type, raw: label };
-  }
-  return null;
-}
-
-/**
- * Parse milog.co.il HTML to determine if word has definitions.
- * Checks word type to reject abbreviations and proper names.
- */
-// Minimum word length for gameplay (single letters have definitions on Milog but aren't game words)
-const MIN_WORD_LENGTH = 2;
-
-export function parseVerificationResult(html: string, word: string): MilogVerificationResult {
-  if (!html) {
-    return { verified: false, status: 'not_found', definitionCount: 0 };
-  }
-
-  // Reject words that are too short for gameplay
-  if (word.length < MIN_WORD_LENGTH) {
-    return {
-      verified: false, status: 'rejected_type', definitionCount: 0,
-      rejectedReason: `Word is too short for gameplay (minimum ${MIN_WORD_LENGTH} letters)`,
-    };
-  }
-
-  const linkPattern = /milog\.co\.il\/[^/]+\/e_\d+/gi;
-  const matches = html.match(linkPattern);
-  const definitionCount = matches ? matches.length : 0;
-
-  if (definitionCount === 0) {
-    return { verified: false, status: 'not_found', definitionCount: 0 };
-  }
-
-  const encodedWord = encodeURIComponent(word);
-  const url = `https://milog.co.il/${encodedWord}`;
-
-  // Extract word types from <a> tags containing /e_\d+ links
-  const linkWithTextPattern = /<a[^>]*href="[^"]*\/e_\d+"[^>]*>([^<]*)<\/a>/gi;
-  const foundTypes: { type: MilogWordType; raw: string }[] = [];
-  let linkMatch: RegExpExecArray | null;
-
-  while ((linkMatch = linkWithTextPattern.exec(html)) !== null) {
-    const linkText = linkMatch[1];
-    const afterStart = linkMatch.index + linkMatch[0].length;
-    const afterText = html.substring(afterStart, afterStart + 100);
-    const combined = linkText + ' ' + afterText;
-
-    const typeInfo = extractWordType(combined);
-    if (typeInfo) foundTypes.push(typeInfo);
-  }
-
-  // Strict decision: reject if ANY rejected type found (abbreviation/proper_name)
-  // This prevents abbreviations that also have non-abbreviation definitions from leaking through
-  const rejectedEntry = foundTypes.find(t => REJECTED_TYPE_VALUES.has(t.type));
-  const acceptedEntry = foundTypes.find(t => ACCEPTED_TYPE_VALUES.has(t.type));
-
-  if (rejectedEntry) {
-    return {
-      verified: false, status: 'rejected_type', definitionCount, url,
-      wordType: rejectedEntry.type, wordTypeRaw: rejectedEntry.raw,
-      rejectedReason: `Word type '${rejectedEntry.type}' is not accepted for gameplay`,
-    };
-  }
-
-  if (acceptedEntry) {
-    return {
-      verified: true, status: 'verified', definitionCount, url,
-      wordType: acceptedEntry.type, wordTypeRaw: acceptedEntry.raw,
-    };
-  }
-
-  // Default-deny on unknown POS (audit H3): if the parser can't classify the
-  // type but Milog has links, park for human review instead of permissively
-  // promoting. Prevents abbreviation/proper-name leaks when Milog markup shifts.
-  return {
-    verified: false, status: 'needs_review', definitionCount, url, wordType: 'unknown',
-    rejectedReason: 'word type could not be determined — needs human review',
-  };
-}
+export {
+  parseVerificationResult,
+  extractMilogEntries,
+  milogCompareForm,
+  milogHeadwordMatches,
+  type MilogVerificationResult,
+  type MilogWordType,
+  type MilogEntry,
+} from './milogParser';
 
 /**
  * Enforce rate limiting between requests

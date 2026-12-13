@@ -75,7 +75,15 @@ async function verifyHolds(lang: LangCode, word: string): Promise<boolean> {
       case 'es': verified = (await verifyWordOnWiktionaryEs(word)).verified; break;
       case 'sv': case 'ru': verified = (await verifyWordOnWiktionary(word, lang)).verified; break;
       case 'ja': verified = (await verifyWordOnJisho(word)).verified; break;
-      case 'he': verified = (await verifyWordOnMilog(word)).verified; break;
+      case 'he': {
+        // verifyWordOnMilog never throws: a network or HTTP failure comes back
+        // as status 'error'. Count that as "holds", like a thrown error below,
+        // so an unreachable Milog can't read as 100% garbage.
+        const r = await verifyWordOnMilog(word);
+        if (r.status === 'error') return true;
+        verified = r.verified;
+        break;
+      }
     }
     if (!verified) return false;
     // A word that became offensive does NOT hold up.

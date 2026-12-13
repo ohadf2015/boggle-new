@@ -69,6 +69,14 @@ export async function runDictionaryMetrics(
 
   const noteParts = [gate.ok ? gate.reason : `GATE FAIL: ${gate.reason}`];
   if (goldInvalidAccepted > 0) noteParts.push(`gold_invalid_accepted=${goldInvalidAccepted}/${goldInvalidN}`);
+  // A whole sample failing re-verification almost always means the verifier
+  // is broken (e.g. the source's page layout changed), not that every word is
+  // garbage. Flag it loudly: the gate alone compares 0 to a 0 baseline and
+  // calls it "within-tolerance", which hid a broken Hebrew check for months.
+  if (precision.total >= 20 && precision.held === 0) {
+    noteParts.push(`VERIFIER SUSPECT: 0/${precision.total} sample words re-verified`);
+    deps.log?.(`[metrics ${lang}] VERIFIER SUSPECT: no sampled word re-verified (0/${precision.total})`);
+  }
 
   await deps.save({
     language: lang,
