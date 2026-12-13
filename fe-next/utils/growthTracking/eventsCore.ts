@@ -290,4 +290,7 @@ export type CoreGrowthEvent =
   | 'landing_cta_clicked'
   | 'education_upsell_impression'
   | 'school_lead_submitted'
-  | 'school_lead_form_viewed';
+  | 'school_lead_form_viewed'
+  // Teacher Pro boss taste: locked-boss preview sheet and the free-try result card.
+  | 'boss_preview_opened'
+  | 'boss_try_result_shown';

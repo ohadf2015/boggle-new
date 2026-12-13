@@ -3,6 +3,7 @@ import { TEACHER_PRO_TRIAL_DAYS } from './pro/trialDays';
 import { SCHOOL_PRICING } from './pro/schoolPricing';
 import { catalogueModes } from '@/components/education/ClassroomModeCatalogueData';
 import { locales } from '@/lib/i18n';
+import { CLASSROOM_BOSS_IDS } from '@/shared/types/classroomBoss';
 
 /**
  * What Free and Teacher Pro each include, for every public surface that describes the plans
@@ -38,6 +39,7 @@ export const PLAN_TABLE_ROWS: readonly PlanTableRow[] = [
   { id: 'assignments', labelKey: 'eduPro.table.assignments', fallbackKey: 'teacher.dashboard.assignments', fallback: 'Assignments per class', free: FREE_TIER_LIMITS.assignmentsPerClass, pro: PRO_LIMITS.assignmentsPerClass },
   { id: 'modes', labelKey: 'eduPro.table.modes', fallbackKey: 'landing.home.gameModes', fallback: 'Live game modes', free: CLASSROOM_MODE_COUNT, pro: CLASSROOM_MODE_COUNT },
   { id: 'customLists', labelKey: 'teacher.subscription.matrix.customLists', fallback: 'Your own word lists', free: true, pro: true },
+  { id: 'bosses', labelKey: 'eduPro.table.bosses', fallback: 'Classroom bosses', free: 1, pro: CLASSROOM_BOSS_IDS.length },
   { id: 'noAds', labelKey: 'teacher.subscription.matrix.noAds', fallback: 'Ad-free for students', free: true, pro: true },
   { id: 'analytics', labelKey: 'education.landing.pro.analytics', fallback: 'Per-student progress analytics', free: false, pro: true, gate: 'analytics' },
   { id: 'reports', labelKey: 'eg6Land.pro.reports', fallback: 'Printable class reports', free: false, pro: true, gate: 'reports' },

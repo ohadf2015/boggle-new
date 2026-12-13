@@ -1408,6 +1408,36 @@ const sv = {
       "lockedName": "{name} (Pro)",
       "freeHint": "Gratisklasser möter alltid Lexikondraken. Pro ger en ny boss varje besök och låser upp alla 10.",
       "proHint": "Pro: en ny boss varje besök. Tryck på en för att behålla den."
+    },
+    "preview": {
+      "sameFight": "Samma bossfight för klassen, en ny skurk på storskärmen.",
+      "tryCta": "Testa {boss} med {className} gratis",
+      "tryCtaNoClass": "Testa {boss} gratis med din klass",
+      "freeTryNote": "En gratis klassmatch med varje boss. Den räknas först när rundan startar.",
+      "unlockAll": "Lås upp alla {count} bossar med Teacher Pro",
+      "usedOn": "Din klass har redan mött {boss} den {date}.",
+      "loadError": "Vi kunde inte kolla ditt gratisförsök.",
+      "retry": "Försök igen",
+      "close": "Stäng",
+      "armed": "Gratis test",
+      "loading": "Kollar ditt gratisförsök…",
+      "tagline": {
+        "lexiconDragon": "Väktaren av Drakens bibliotek, där varje ord finns.",
+        "msGrammar": "En sträng lärare som vill att klassen följer reglerna.",
+        "spellingBee": "Drottningen av Honungsarkivet. Hon surrar och skryter hela striden.",
+        "professorThesaurus": "En gammal lärd som har ett ord för allt.",
+        "captainMetaphor": "En pirat från Bildspråkshavet som bara talar i idiom.",
+        "baronBuildaword": "En ångdriven uppfinnare med en ordbyggarmaskin.",
+        "puzzleMaster": "Väktaren av en labyrint som skiftar som ett anagram.",
+        "reflectionKing": "En iskall kung i ett fruset spegelpalats.",
+        "cosmicWordsmith": "En urgammal stjärnsmed som uppfann språket självt.",
+        "linguistSage": "En vis man på bergstoppen som talar alla språk på en gång."
+      }
+    },
+    "tryResult": {
+      "title": "{className} besegrade {boss}!",
+      "titleNoClass": "Din klass besegrade {boss}!",
+      "more": "{count} bossar till med Teacher Pro"
     }
   },
   // @eduBoss:end
@@ -16834,6 +16864,7 @@ const sv = {
       "proHeroAlt": "En lärare tittar på klassens live-topplista på tavlan medan eleverna spelar från sina platser.",
       "valueHeadline": "Bäst för daglig repetition och exit tickets. Kolla hela klassen på en runda.",
       "matrix": {
+        "bosses": "Klassbossar",
         "mastery": "Värmekarta och svåraste orden",
         "missedPractice": "Missade ord, utspritt över 1-3-7 dagar",
         "title": "Jämför planer",
@@ -23361,6 +23392,7 @@ const sv = {
   // @eduLive:end
   "eduPro": {
     "table": {
+      "bosses": "Klassbossar",
       "modes": "Livespellägen",
       "assignments": "Uppgifter per klass"
     },

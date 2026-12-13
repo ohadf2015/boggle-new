@@ -77,6 +77,15 @@ export function readLocalBossId(): ClassroomTwistId | null {
   }
 }
 
+export function readLocalBossTry(): boolean {
+  try {
+    const raw = sessionStorage.getItem(KEY);
+    return raw ? (JSON.parse(raw) as { classroomBossTry?: unknown }).classroomBossTry === true : false;
+  } catch {
+    return false;
+  }
+}
+
 export function writeLocalBossId(bossId: ClassroomTwistId | null): void {
   try {
     const raw = sessionStorage.getItem(KEY);

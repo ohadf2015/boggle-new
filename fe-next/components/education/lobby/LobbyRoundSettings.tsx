@@ -55,6 +55,9 @@ export interface LobbyRoundSettingsProps {
   /** Boss Battle only: the boss the class fights. */
   bossId?: ClassroomBossId;
   onBossChange?: (id: ClassroomBossId) => void;
+  bossTryId?: ClassroomBossId | null;
+  onBossTry?: (id: ClassroomBossId) => void;
+  classroomName?: string;
 }
 
 export function LobbyRoundSettings({
@@ -81,6 +84,9 @@ export function LobbyRoundSettings({
   onTreasureChestsChange,
   bossId,
   onBossChange,
+  bossTryId,
+  onBossTry,
+  classroomName,
 }: LobbyRoundSettingsProps) {
   const { t } = useLanguage();
   const isQuiz = gameMode === VOCAB_QUIZ_MODE;
@@ -116,7 +122,9 @@ export function LobbyRoundSettings({
 
   return (
     <div data-testid="lobby-round-settings" className="space-y-3">
-      {bossId && onBossChange && <ClassroomBossPicker value={bossId} onChange={onBossChange} />}
+      {bossId && onBossChange && (
+        <ClassroomBossPicker value={bossId} onChange={onBossChange} tryBossId={bossTryId} onTry={onBossTry} classroomName={classroomName} />
+      )}
       <LobbyChoiceRow
         id="lobby-timer-label"
         label={t('teacher.classroom.timer.title')}

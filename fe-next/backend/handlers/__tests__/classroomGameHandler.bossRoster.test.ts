@@ -8,8 +8,14 @@ import * as classroomMembership from '../../modules/supabase/classroomMembership
 
 // Mock the modules
 const { mockResolveBoss } = vi.hoisted(() => ({ mockResolveBoss: vi.fn() }));
-vi.mock('../../services/classroomBoss/bossEntitlement', () => ({ resolveBossForTeacher: mockResolveBoss }));
-vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({ resolveBossForTeacher: mockResolveBoss }));
+vi.mock('../../services/classroomBoss/bossEntitlement', () => ({
+  resolveBossForTeacher: mockResolveBoss,
+  resolveBossGrant: async (t: string, r: unknown, wantsTry: boolean) => ({ bossId: await mockResolveBoss(t, r), freeTry: wantsTry === true }),
+}));
+vi.mock('../../services/classroomBoss/bossEntitlement.js', () => ({
+  resolveBossForTeacher: mockResolveBoss,
+  resolveBossGrant: async (t: string, r: unknown, wantsTry: boolean) => ({ bossId: await mockResolveBoss(t, r), freeTry: wantsTry === true }),
+}));
 vi.mock('../../modules/classroomGameManager');
 vi.mock('../../modules/gameStateManager', () => ({
   bindSocketToGame: vi.fn(),
@@ -99,4 +105,39 @@ describe('createClassroomGame — boss roster', () => {
     expect(settings.classroomBossId).toBe('lexiconDragon');
   });
 
+
+  it('given a free try the server grants, then the room stores the boss and marks it as the try', async () => {
+    (classroomGameManager.createClassroomGame as Mock).mockResolvedValue(undefined);
+    mockResolveBoss.mockResolvedValue('msGrammar');
+    registerClassroomGameHandlers(mockIo, mockSocket);
+    const createHandler = mockSocket.on.mock.calls.find((call: any[]) => call[0] === 'createClassroomGame')[1];
+    await createHandler({
+      gameCode: 'BOS126',
+      classroomId: '00000000-0000-4000-8000-000000000002',
+      teacherId: '00000000-0000-4000-8000-000000000001',
+      teacherName: 'Mr Smith',
+      lessonIds: ['00000000-0000-4000-8000-000000000003'],
+      settings: { gameMode: 'classic', classroomBossId: 'msGrammar', classroomBossTry: true },
+    });
+    const settings = (classroomGameManager.createClassroomGame as Mock).mock.calls.at(-1)![0].settings;
+    expect(settings.classroomBossId).toBe('msGrammar');
+    expect(settings.classroomBossTry).toBe(true);
+  });
+
+  it('given no try was asked for, then the room carries no try mark', async () => {
+    (classroomGameManager.createClassroomGame as Mock).mockResolvedValue(undefined);
+    mockResolveBoss.mockResolvedValue('lexiconDragon');
+    registerClassroomGameHandlers(mockIo, mockSocket);
+    const createHandler = mockSocket.on.mock.calls.find((call: any[]) => call[0] === 'createClassroomGame')[1];
+    await createHandler({
+      gameCode: 'BOS127',
+      classroomId: '00000000-0000-4000-8000-000000000002',
+      teacherId: '00000000-0000-4000-8000-000000000001',
+      teacherName: 'Mr Smith',
+      lessonIds: ['00000000-0000-4000-8000-000000000003'],
+      settings: { gameMode: 'classic', classroomBossId: 'msGrammar' },
+    });
+    const settings = (classroomGameManager.createClassroomGame as Mock).mock.calls.at(-1)![0].settings;
+    expect(settings.classroomBossTry).toBeUndefined();
+  });
 });

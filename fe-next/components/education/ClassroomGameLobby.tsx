@@ -191,6 +191,7 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
         return;
       }
       const presetCap = opts.activePreset ? getPresetValues(opts.activePreset).vocabularyCap : 0;
+      const bossTry = opts.bossTry && !!boss && boss === opts.bossId;
       const playableWords = applyVocabularyCap(allPlayableWords, presetCap);
       const lessonNames = selectedLessons.map((l) => l.name);
       const { timerMinutes, boardSize, minWordLength, allowLateJoin, playStyle, teamCount, accessibility, targetWord } = opts;
@@ -206,6 +207,8 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
             gameMode: mode,
             ...(variant ? { vocabQuizVariant: variant } : {}),
             ...(boss ? { classroomBossId: boss } : {}),
+            ...(boss && bossTry ? { classroomBossTry: true } : {}),
+            classroomName: classroom.name,
             quizPlayable,
             targetWord,
             playStyle,
@@ -245,6 +248,7 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
           economy: opts.economy,
           rivalry: opts.rivalry,
           bossId: boss,
+          bossTry,
           targetWord,
           quiz: { focus: opts.vocabQuizFocus, questionCount: opts.vocabQuizQuestionCount, seconds: opts.vocabQuizSeconds, treasureChestsEnabled: opts.treasureChestsEnabled, variant },
           playStyle,
@@ -375,6 +379,7 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
               gameMode={gameMode}
               vocabQuizVariant={vocabQuizVariant}
               classroomBossId={classroomBossId}
+              classroomName={classroom?.name}
               allPlayableWords={allPlayableWords}
               lessonWords={lessonWords}
               lessonLanguage={lessonLanguage}

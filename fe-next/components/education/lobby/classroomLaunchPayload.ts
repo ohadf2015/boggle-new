@@ -28,6 +28,8 @@ export interface ClassroomLaunchPayload {
     vocabQuizVariant?: VocabQuizVariant;
     treasureChestsEnabled?: boolean;
     classroomBossId?: ClassroomTwistId;
+    /** Asks the server for the teacher's one free game with this locked boss. */
+    classroomBossTry?: boolean;
     playStyle: PlayStyle;
     teamCount?: number;
     accessibility?: ClassroomAccessibility;
@@ -54,6 +56,7 @@ export interface ClassroomLaunchInput extends Omit<ClassroomLaunchPayload, 'sett
   economy?: LaunchSettings['economy'];
   rivalry?: boolean;
   bossId?: ClassroomTwistId | null;
+  bossTry?: boolean;
   targetWord?: string;
   quiz?: {
     focus: PracticeFocusSetting;
@@ -68,7 +71,7 @@ export interface ClassroomLaunchInput extends Omit<ClassroomLaunchPayload, 'sett
 }
 
 export function buildClassroomLaunchPayload(input: ClassroomLaunchInput): ClassroomLaunchPayload {
-  const { mode, timerMinutes, boardSize, allowLateJoin, playStyle, economy, rivalry, bossId, targetWord, quiz, teamCount, accessibility, pressure, ...room } = input;
+  const { mode, timerMinutes, boardSize, allowLateJoin, playStyle, economy, rivalry, bossId, bossTry, targetWord, quiz, teamCount, accessibility, pressure, ...room } = input;
   const accessibilityOn = accessibility && (accessibility.largeText || accessibility.audioCues || accessibility.participationPoints);
   return {
     ...room,
@@ -80,6 +83,7 @@ export function buildClassroomLaunchPayload(input: ClassroomLaunchInput): Classr
       ...(rivalry === false ? { rivalry: false } : {}),
       gameMode: mode,
       ...(bossId ? { classroomBossId: bossId } : {}),
+      ...(bossId && bossTry ? { classroomBossTry: true } : {}),
       ...(targetWord ? { targetWord } : {}),
       ...(mode === 'vocab-quiz' && quiz
         ? {

@@ -12,6 +12,7 @@ import { SCHOOL_PRICING } from '../pro/schoolPricing';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { catalogueModes } from '@/components/education/ClassroomModeCatalogueData';
 import { locales } from '@/lib/i18n';
+import { CLASSROOM_BOSS_IDS } from '@/shared/types/classroomBoss';
 
 describe('proFeatures: the one Pro truth', () => {
   it('lists exactly the features ProGate refuses', () => {
@@ -43,6 +44,11 @@ describe('proFeatures: the one Pro truth', () => {
     expect(modes.free).toBe(catalogueModes().length);
     expect(modes.pro).toBe(catalogueModes().length);
     expect(PRO_COPY_PARAMS.modes).toBe(catalogueModes().length);
+  });
+
+  it('Given the boss roster, then the table sells one free boss and all of them on Pro', () => {
+    const bosses = PLAN_TABLE_ROWS.find((r) => r.id === 'bosses');
+    expect(bosses).toMatchObject({ free: 1, pro: CLASSROOM_BOSS_IDS.length });
   });
 
   it('has no duels row (0 duels ever played)', () => {

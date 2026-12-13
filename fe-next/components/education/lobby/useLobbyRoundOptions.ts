@@ -10,6 +10,7 @@ import { DEFAULT_CLASSROOM_PRESSURE } from '@/shared/utils/classroomPressure';
 import { ZERO_ECONOMY_SNAPSHOT } from '@/shared/constants/classroomEconomy';
 import type { VocabularyLesson } from '@/lib/supabase/education';
 import { useRotatingBoss } from '../boss/useRotatingBoss';
+import type { ClassroomBossId } from '@/shared/types/classroomBoss';
 import type { ClassroomEconomyConfig } from './LobbyEconomyToggles';
 import { readRememberedRoundDefaults } from './rememberedRoundDefaults';
 import { defaultLessonIdsFor } from './useTeacherLobbyData';
@@ -29,7 +30,16 @@ interface Args {
 /** Every round setting behind "Game options", each with a default so none is a question before GO LIVE. */
 export function useLobbyRoundOptions({ initialMinutes, initialQuestions, initialSeconds, lessons, selectedClassroomId, setSelectedLessonIds }: Args) {
   const [remembered] = useState(readRememberedRoundDefaults);
-  const [bossId, setBossId] = useRotatingBoss();
+  const [bossId, setRotatingBossId] = useRotatingBoss();
+  const [bossTry, setBossTry] = useState(false);
+  const setBossId = useCallback((id: ClassroomBossId) => {
+    setBossTry(false);
+    setRotatingBossId(id);
+  }, [setRotatingBossId]);
+  const tryBoss = useCallback((id: ClassroomBossId) => {
+    setBossTry(true);
+    setRotatingBossId(id);
+  }, [setRotatingBossId]);
   const [vocabQuizFocus, setVocabQuizFocus] = useState<PracticeFocusSetting>('any');
   const [initialQuiz] = useState(() => capQuizToRound(initialQuestions ?? VOCAB_QUIZ_DEFAULT_QUESTION_COUNT, initialSeconds ?? VOCAB_QUIZ_DEFAULT_SECONDS));
   const [vocabQuizQuestionCount, setVocabQuizQuestionCount] = useState(initialQuiz.questionCount);
@@ -67,7 +77,7 @@ export function useLobbyRoundOptions({ initialMinutes, initialQuestions, initial
   const activePreset = matchingPreset({ timerMinutes, boardSize, minWordLength, playStyle, teamCount, accessibility });
 
   return {
-    bossId, setBossId,
+    bossId, setBossId, bossTry, tryBoss,
     vocabQuizFocus, setVocabQuizFocus,
     vocabQuizQuestionCount, setVocabQuizQuestionCount,
     vocabQuizSeconds, setVocabQuizSeconds,

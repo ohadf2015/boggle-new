@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { ClassroomTvResultsScreenProps } from '@/host/components/tv-results/ClassroomTvResultsScreen';
 import { BossOutcomeCard } from '@/components/education/boss/BossOutcomeCard';
+import { BossTryResultCard } from '@/components/education/boss/BossTryResultCard';
 import { useClassroomBossStore } from '@/stores/classroomBossStore';
 import { PodiumStage } from '@/components/education/results/PodiumStage';
 import { ClassChest } from '@/components/education/results/ClassChest';
@@ -384,6 +385,7 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
               {summary.classroomId && summary.lessonIds?.[0] && students > 0 && !practice ? (
                 <KeepOpenHomework classroomId={summary.classroomId} lessonId={summary.lessonIds[0]} />
               ) : null}
+              <BossTryResultCard />
               {proCard && (
                 <PostGameTeacherProOffer
                   language={language}

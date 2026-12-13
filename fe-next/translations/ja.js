@@ -1408,6 +1408,36 @@ const ja = {
       "lockedName": "{name}(Pro)",
       "freeHint": "無料プランは毎回レキシコンドラゴンと対戦。Proなら訪れるたびに新しいボスが登場し、10体すべて選べます。",
       "proHint": "Pro：訪れるたびに新しいボス。タップで固定できます。"
+    },
+    "preview": {
+      "sameFight": "いつものクラスボス戦に、新しい敵が大画面に登場。",
+      "tryCta": "{className}で{boss}を無料で試す",
+      "tryCtaNoClass": "クラスで{boss}を無料で試す",
+      "freeTryNote": "各ボスにつきクラス対戦1回まで無料。ラウンド開始時にカウントされます。",
+      "unlockAll": "Teacher Proで{count}体のボスをすべて解放",
+      "usedOn": "クラスは{date}に{boss}と対戦済みです。",
+      "loadError": "無料体験の状況を確認できませんでした。",
+      "retry": "もう一度",
+      "close": "閉じる",
+      "armed": "無料体験",
+      "loading": "無料体験を確認中…",
+      "tagline": {
+        "lexiconDragon": "すべての言葉が眠るドラゴンの図書館の番人。",
+        "msGrammar": "クラスにルールを守らせたい厳しい先生。",
+        "spellingBee": "ハチミツ書庫の女王。戦いの間ずっとブンブン自慢してくる。",
+        "professorThesaurus": "何にでも言葉を知っている老学者。",
+        "captainMetaphor": "慣用句でしか話さない、比喩の海の海賊。",
+        "baronBuildaword": "言葉組み立てマシンを持つ蒸気仕掛けの発明家。",
+        "puzzleMaster": "アナグラムのように形を変える迷宮の主。",
+        "reflectionKing": "凍った鏡の宮殿に住む氷の王。",
+        "cosmicWordsmith": "言葉そのものを生み出した古の星の鍛冶師。",
+        "linguistSage": "あらゆる言語を同時に話す山頂の賢者。"
+      }
+    },
+    "tryResult": {
+      "title": "{className}が{boss}を倒した！",
+      "titleNoClass": "クラスが{boss}を倒した！",
+      "more": "Teacher Proならあと{count}体のボス"
     }
   },
   // @eduBoss:end
@@ -16523,6 +16553,7 @@ const ja = {
       "proHeroAlt": "生徒が席からプレイする中、教師が黒板のライブ順位表を見ている様子。",
       "valueHeadline": "毎日の復習と出口チケットに最適。1ラウンドでクラス全員を確認。",
       "matrix": {
+        "bosses": "クラスボス",
         "mastery": "定着度ヒートマップと難しい単語",
         "missedPractice": "ミス単語の練習(1・3・7日間隔)",
         "title": "プラン比較",
@@ -23361,6 +23392,7 @@ const ja = {
   // @eduLive:end
   "eduPro": {
     "table": {
+      "bosses": "クラスボス",
       "modes": "ライブゲームのモード",
       "assignments": "クラスごとの課題数"
     },

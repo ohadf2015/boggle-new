@@ -51,6 +51,14 @@ describe('classroom launch payload', () => {
     expect(asBoard.settings.vocabQuizFocus).toBeUndefined();
   });
 
+  it('Given a free boss try is armed, Then the create payload asks for it and the server schema accepts it', () => {
+    const { createPayload } = splitLaunchPayload(buildClassroomLaunchPayload({ ...LOBBY_DEFAULTS, bossId: 'msGrammar', bossTry: true }));
+    expect(createPayload.settings).toMatchObject({ classroomBossId: 'msGrammar', classroomBossTry: true });
+    expect(createClassroomGameSchema.safeParse(wire(createPayload)).success).toBe(true);
+    const plain = splitLaunchPayload(buildClassroomLaunchPayload({ ...LOBBY_DEFAULTS, bossId: 'msGrammar' })).createPayload;
+    expect('classroomBossTry' in plain.settings).toBe(false);
+  });
+
   it('Given Pro pressure dials, When split, Then they leave the create payload and come back separately', () => {
     const pressure = { calm: true } as never;
     const { createPayload, pressure: peeled } = splitLaunchPayload(buildClassroomLaunchPayload({ ...LOBBY_DEFAULTS, pressure }));

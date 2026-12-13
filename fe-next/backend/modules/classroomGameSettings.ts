@@ -43,17 +43,19 @@ export function setClassroomGameMode(
   gameCode: string,
   gameMode: SwitchableClassroomMode,
   vocabQuizVariant?: VocabQuizVariant,
-  classroomBossId?: ClassroomTwistId
+  classroomBossId?: ClassroomTwistId,
+  bossTry?: boolean
 ): Promise<boolean> {
   // Same queue as the roster writers — a join mid-switch must not drop the new mode.
-  return withClassroomGameLock(gameCode, () => setClassroomGameModeUnlocked(gameCode, gameMode, vocabQuizVariant, classroomBossId));
+  return withClassroomGameLock(gameCode, () => setClassroomGameModeUnlocked(gameCode, gameMode, vocabQuizVariant, classroomBossId, bossTry));
 }
 
 async function setClassroomGameModeUnlocked(
   gameCode: string,
   gameMode: SwitchableClassroomMode,
   vocabQuizVariant?: VocabQuizVariant,
-  classroomBossId?: ClassroomTwistId
+  classroomBossId?: ClassroomTwistId,
+  bossTry?: boolean
 ): Promise<boolean> {
   try {
     const redis = getRedisClient();
@@ -68,12 +70,13 @@ async function setClassroomGameModeUnlocked(
     }
 
     // The variant is rewritten on EVERY switch, so Boss -> Quiz (same gameMode) cannot keep a stale boss.
-    const { vocabQuizVariant: _stale, classroomBossId: _staleBoss, ...rest } = game.settings ?? {};
+    const { vocabQuizVariant: _stale, classroomBossId: _staleBoss, classroomBossTry: _staleTry, ...rest } = game.settings ?? {};
     game.settings = {
       ...rest,
       gameMode,
       ...(gameMode === 'vocab-quiz' && vocabQuizVariant === 'boss' ? { vocabQuizVariant } : {}),
       ...(gameMode === 'classic' && classroomBossId ? { classroomBossId } : {}),
+      ...(gameMode === 'classic' && classroomBossId && bossTry ? { classroomBossTry: true } : {}),
     };
 
     await redis.setex(

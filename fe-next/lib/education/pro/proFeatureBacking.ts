@@ -152,6 +152,11 @@ export const PRO_FEATURES_GATED_ON_SOCKET: Record<string, { handler: string; gua
     guard: 'teacherHasProAccess',
     test: 'backend/handlers/__tests__/classroomPressureHandler.test.ts',
   },
+  bosses: {
+    handler: 'backend/services/classroomBoss/bossEntitlement.ts',
+    guard: 'resolveProEntitlement',
+    test: 'backend/services/classroomBoss/__tests__/bossTryEntitlement.test.ts',
+  },
 };
 
 export const PRO_FEATURES_GATED_IN_DATABASE: Record<string, { migration: string; guard: string; test: string }> = {

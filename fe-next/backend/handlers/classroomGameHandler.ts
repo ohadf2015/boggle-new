@@ -42,7 +42,7 @@ import type { ClassroomTwistId } from '@/shared/types/classroomBoss';
 import logger from '../utils/logger.js';
 import { createClassroomGameSchema, getActiveGamesSchema, joinClassroomGameSchema } from './classroomGameSchemas.js';
 import { refuseClassroomJoin } from './classroomJoinRefusal.js';
-import { resolveBossForTeacher } from '../services/classroomBoss/bossEntitlement.js';
+import { resolveBossGrant } from '../services/classroomBoss/bossEntitlement.js';
 import { EDU_MAX_ROUND_SEC } from '@/shared/constants/lessonScoring';
 import { capQuizToRound } from '@/shared/types/vocabQuiz';
 
@@ -76,7 +76,7 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
       settings?: {
         timerMinutes?: number; boardSize?: 'small' | 'medium' | 'large'; allowLateJoin?: boolean;
         gameMode?: 'classic' | 'blast' | 'word-hunt' | 'wheel-rush' | 'vocab-quiz' | 'wordcraft' | 'crossword'; targetWord?: string;
-        vocabQuizVariant?: 'classic' | 'boss'; classroomBossId?: ClassroomTwistId;
+        vocabQuizVariant?: 'classic' | 'boss'; classroomBossId?: ClassroomTwistId; classroomBossTry?: boolean;
         vocabQuizFocus?: PracticeFocusSetting;
         vocabQuizQuestionCount?: number; vocabQuizSeconds?: number;
         treasureChestsEnabled?: boolean;
@@ -128,8 +128,8 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
 
     try {
       // Build game data with settings (including gameMode, default to 'classic')
-      const classroomBossId = (payload.settings?.gameMode ?? 'classic') === 'classic'
-        ? await resolveBossForTeacher(payload.teacherId, payload.settings?.classroomBossId)
+      const bossGrant = (payload.settings?.gameMode ?? 'classic') === 'classic'
+        ? await resolveBossGrant(payload.teacherId, payload.settings?.classroomBossId, payload.settings?.classroomBossTry === true)
         : undefined;
       const gameData: CreateClassroomGameData = {
         gameCode: payload.gameCode,
@@ -151,7 +151,8 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
           vocabQuizQuestionCount: payload.settings?.vocabQuizQuestionCount,
           vocabQuizSeconds: payload.settings?.vocabQuizSeconds,
           vocabQuizVariant: payload.settings?.gameMode === 'vocab-quiz' ? payload.settings?.vocabQuizVariant : undefined,
-          classroomBossId,
+          classroomBossId: bossGrant?.bossId,
+          ...(bossGrant?.freeTry ? { classroomBossTry: true } : {}),
           treasureChestsEnabled: payload.settings?.treasureChestsEnabled ?? true,
           playStyle: payload.settings?.playStyle,
           teamCount: payload.settings?.teamCount,

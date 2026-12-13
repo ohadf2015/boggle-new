@@ -72,6 +72,19 @@ describe('setClassroomGameMode', () => {
     expect(written.settings.classroomBossId).toBeUndefined();
   });
 
+  it('given a granted free try, then the room carries the try mark beside the boss', async () => {
+    await setClassroomGameMode('ABC123', 'classic', undefined, 'msGrammar', true);
+    const written = JSON.parse(mockSetex.mock.calls[0][2] as string);
+    expect(written.settings).toMatchObject({ classroomBossId: 'msGrammar', classroomBossTry: true });
+  });
+
+  it('given a room that held a free try, when it switches to another boss without one, then the stale try mark is dropped', async () => {
+    mockGetClassroomGame.mockResolvedValue({ ...GAME, settings: { ...GAME.settings, classroomBossId: 'msGrammar', classroomBossTry: true } });
+    await setClassroomGameMode('ABC123', 'classic', undefined, 'lexiconDragon');
+    const written = JSON.parse(mockSetex.mock.calls[0][2] as string);
+    expect(written.settings.classroomBossTry).toBeUndefined();
+  });
+
   it('writes the new mode back under the same key and keeps everything else', async () => {
     const ok = await setClassroomGameMode('ABC123', 'vocab-quiz');
 
