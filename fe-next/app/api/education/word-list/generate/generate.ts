@@ -20,6 +20,8 @@ const RESPONSE_SCHEMA: Schema = {
 
 const TIMEOUT_MS = 20_000;
 const MAX_OUTPUT_TOKENS = 4096;
+// The app-wide model is a slow reasoning model (17s for 15 words); a list must answer well inside TIMEOUT_MS.
+const LIST_MODEL = 'gemini-3.5-flash-lite';
 
 /** One Vertex call for a word list; returns the raw JSON text. Throws when Vertex is unavailable. */
 export async function generateAiListText(prompt: string): Promise<string> {
@@ -28,7 +30,7 @@ export async function generateAiListText(prompt: string): Promise<string> {
     () =>
       withTimeout(
         ai.models.generateContent({
-          model: process.env.VERTEX_AI_MODEL || 'gemini-1.5-flash-002',
+          model: process.env.AI_LIST_MODEL || LIST_MODEL,
           contents: prompt,
           config: {
             maxOutputTokens: MAX_OUTPUT_TOKENS,
