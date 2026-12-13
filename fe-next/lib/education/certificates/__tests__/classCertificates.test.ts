@@ -164,11 +164,3 @@ describe('buildCertificates: names', () => {
     expect(certs[0].name).toBe('מאיה כהן');
   });
 });
-
-describe('buildCertificates: names', () => {
-  it('given a student whose name is their email prefix, then the certificate carries the fallback, not the prefix', () => {
-    const players = [player('a', 50, [], [], 'dana.levi92'), player('b', 40, [], [], 'Omar')];
-    const certs = buildCertificates({ players, set: 'podium', fallbackName: FALLBACK });
-    expect(certs.map((c) => c.name)).toEqual([FALLBACK, 'Omar']);
-  });
-});

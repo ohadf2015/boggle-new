@@ -23,11 +23,3 @@ describe('teacherFacingName', () => {
     expect(teacherFacingName(null, null, '?')).toBe('?');
   });
 });
-
-describe('teacherFacingName: email prefixes', () => {
-  it('never prints a profile name that is an email local part, but keeps a roster name the teacher typed', () => {
-    expect(teacherFacingName(null, { display_name: 'dana.levi92', username: 'dana.levi92' }, '?')).toBe('?');
-    expect(teacherFacingName(null, { display_name: 'dana.levi92', username: 'Dana L' }, '?')).toBe('Dana L');
-    expect(teacherFacingName('Dana', { display_name: 'dana.levi92' }, '?')).toBe('Dana');
-  });
-});

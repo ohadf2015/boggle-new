@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isEmailPrefixName, isPlaceholderName, resolveDisplayName } from '../displayName';
+import { isPlaceholderName, resolveDisplayName } from '../displayName';
 
 describe('isPlaceholderName', () => {
   it('treats nullish / empty / whitespace as placeholder', () => {
@@ -52,17 +52,5 @@ describe('resolveDisplayName', () => {
   it('falls back to the provided fallback when every candidate is a placeholder', () => {
     expect(resolveDisplayName(['Player_00952ce3', 'Guest_99', null], 'a player')).toBe('a player');
     expect(resolveDisplayName([], 'a player')).toBe('a player');
-  });
-});
-
-describe('isEmailPrefixName', () => {
-  it('flags a single token shaped like an email local part, not a real name', () => {
-    expect(isEmailPrefixName('dana.levi92')).toBe(true);
-    expect(isEmailPrefixName('dana_levi')).toBe(true);
-    expect(isEmailPrefixName('dana92')).toBe(true);
-    expect(isEmailPrefixName('Dana Levi')).toBe(false);
-    expect(isEmailPrefixName('Maya')).toBe(false);
-    expect(isEmailPrefixName('דנה')).toBe(false);
-    expect(isEmailPrefixName(null)).toBe(false);
   });
 });

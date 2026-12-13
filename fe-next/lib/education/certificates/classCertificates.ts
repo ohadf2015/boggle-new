@@ -1,5 +1,5 @@
 import type { LastGamePlayer } from '@/lib/supabase/analyticsLastGame';
-import { isEmailPrefixName, resolveDisplayName } from '@/lib/displayName';
+import { resolveDisplayName } from '@/lib/displayName';
 import { FREE_TIER_LIMITS } from '@/lib/education/freeTierLimits';
 
 export type CertificateSet = 'podium' | 'class';
@@ -66,7 +66,7 @@ interface Superlative {
  */
 export function buildCertificates({ players, previousPlayers, set, fallbackName }: BuildCertificatesInput): Certificate[] {
   const ranked = [...players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-  const nameOf = (p: LastGamePlayer) => resolveDisplayName([isEmailPrefixName(p.name) ? null : p.name], fallbackName);
+  const nameOf = (p: LastGamePlayer) => resolveDisplayName([p.name], fallbackName);
   const certs = new Map<string, Certificate>();
   const give = (p: LastGamePlayer, award: CertificateAward, stat: CertificateStat) => {
     if (!certs.has(p.studentId)) certs.set(p.studentId, { studentId: p.studentId, name: nameOf(p), award, stat });
