@@ -1414,7 +1414,7 @@ const he = {
       "tryCta": "לנסות את {boss} עם {className} בחינם",
       "tryCtaNoClass": "לנסות את {boss} בחינם עם הכיתה",
       "freeTryNote": "משחק כיתתי אחד בחינם עם כל בוס. הוא נספר רק כשהסבב מתחיל.",
-      "unlockAll": "לפתוח את כל {count} הבוסים עם Teacher Pro",
+      "unlockAll": "לפתוח את כל {count} הבוסים עם פרו למורים",
       "usedOn": "הכיתה כבר נלחמה נגד {boss} ב-{date}.",
       "loadError": "לא הצלחנו לבדוק את הניסיון החינמי.",
       "retry": "לנסות שוב",
@@ -1437,7 +1437,7 @@ const he = {
     "tryResult": {
       "title": "{className} ניצחה את {boss}!",
       "titleNoClass": "הכיתה ניצחה את {boss}!",
-      "more": "עוד {count} בוסים עם Teacher Pro"
+      "more": "עוד {count} בוסים עם פרו למורים"
     }
   },
   // @eduBoss:end

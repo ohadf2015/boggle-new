@@ -58,7 +58,7 @@ export function BossTryResultCard() {
   return (
     <div data-testid="boss-try-result" className="flex flex-col gap-1 rounded-neo border-[3px] border-edu-line bg-edu-surface px-3 py-2 text-edu-ink">
       <p className="flex items-center gap-2 font-neo-display text-base font-black">
-        <Trophy className="size-5 shrink-0 text-neo-lime" aria-hidden="true" />
+        <Trophy className="size-5 shrink-0 text-edu-lime-ink" aria-hidden="true" />
         <span dir="auto">
           {className ? t('classroomBoss.tryResult.title', { className, boss }) : t('classroomBoss.tryResult.titleNoClass', { boss })}
         </span>
