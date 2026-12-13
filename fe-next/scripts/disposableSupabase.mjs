@@ -35,3 +35,10 @@ export function stripHostedSupabaseEnv(env) {
   }
   return stripped;
 }
+
+const ANALYTICS_ENV_KEYS = ['NEXT_PUBLIC_POSTHOG_KEY', 'POSTHOG_PROJECT_KEY', 'POSTHOG_API_KEY'];
+
+/** Harness billing events must never reach the real PostHog project as a paying teacher. */
+export function stripAnalyticsEnv(env) {
+  for (const key of ANALYTICS_ENV_KEYS) delete env[key];
+}

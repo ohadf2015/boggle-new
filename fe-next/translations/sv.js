@@ -8935,6 +8935,11 @@ const sv = {
     "privacyLink": "Integritetspolicy",
     "showPassword": "Visa lösenord",
     "hidePassword": "Dölj lösenord",
+    "linkFailed": {
+      "expired": "Inloggningslänken har gått ut eller redan använts. Vissa skolors e-post öppnar länkar innan du gör det. Hämta en sexsiffrig kod nedan i stället, eller logga in med Google.",
+      "otherBrowser": "Länken öppnades i en annan webbläsare än den där du bad om den. Skicka en ny länk nedan.",
+      "generic": "Inloggningen blev inte klar. Försök igen nedan."
+    },
     "upgradePrompt": "Logga in för att spara dina framsteg och tävla på topplistan.",
     "firstWin": {
       "title": "Grattis till din första vinst!",

@@ -18,6 +18,9 @@ interface AuthModalProps {
   onClose: () => void;
   showGuestStats?: boolean;
   initialMode?: 'signin' | 'signup';
+  /** Shown above the form, e.g. why the last sign-in link failed. */
+  notice?: string;
+  preferCode?: boolean;
   /**
    * Fired whenever this modal establishes a session itself — OAuth, password
    * sign-in/sign-up with email confirmation off, or OTP verify. NOT fired for
@@ -42,9 +45,9 @@ interface GuestStats {
   totalScore: number;
 }
 
-const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats = false, initialMode = 'signin', onAuthSuccess, audience = 'player', signupHref }) => {
+const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats = false, initialMode = 'signin', onAuthSuccess, audience = 'player', signupHref, notice, preferCode }) => {
   const isTeacher = audience === 'teacher';
-  const state = useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher });
+  const state = useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode });
   const {
     t, language, modalRef, isOnCrazyGamesPlatform, error, errorShake,
     teacherCheckEmail, setTeacherCheckEmail, authMode, setAuthMode, setUsePassword, setError,
@@ -108,6 +111,12 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
               <X size={16} />
             </button>
           </div>
+
+          {notice && (
+            <p role="status" className="mb-4 rounded-neo border-2 border-neo-cyan bg-neo-cyan/10 p-3 text-sm font-bold text-white">
+              {notice}
+            </p>
+          )}
 
           {/* Guest Stats Preview */}
           {showGuestStats && guestStats && guestStats.gamesPlayed > 0 && (

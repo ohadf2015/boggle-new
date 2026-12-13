@@ -20,7 +20,7 @@ export function callbackSessionLoss(input: {
   if (input.override) return { reason: input.override, provider };
   const query = new URLSearchParams(input.search.replace(/^\?/, ''));
   const hash = new URLSearchParams(input.hash.replace(/^#/, ''));
-  const oauthError = query.get('error') || hash.get('error') || hash.get('error_code');
+  const oauthError = query.get('error_code') || hash.get('error_code') || query.get('error') || hash.get('error');
   if (oauthError) return { reason: oauthError, provider };
   if (query.get('code')) return { reason: 'code_no_session', provider };
   if (hash.get('access_token')) return { reason: 'hash_no_session', provider };

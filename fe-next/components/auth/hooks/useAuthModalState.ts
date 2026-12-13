@@ -22,9 +22,11 @@ interface UseAuthModalStateArgs {
   initialMode: AuthMode;
   onAuthSuccess?: () => void;
   isTeacher: boolean;
+  /** Open on the 6-digit code step, e.g. after a sign-in link was already spent. */
+  preferCode?: boolean;
 }
 
-export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher }: UseAuthModalStateArgs) {
+export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode = false }: UseAuthModalStateArgs) {
   const { t, language } = useLanguage();
   const [isLoading, setIsLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -363,7 +365,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
   const isAnyLoading = isLoading !== null || oauthLoadingProvider !== null;
   // Use OTP on native — magic links open Safari and never return to the app.
   // Re-check on mount in case Capacitor bridge initializes after first render.
-  const [showOtpFlow, setShowOtpFlow] = useState(isNative);
+  const [showOtpFlow, setShowOtpFlow] = useState(() => preferCode || isNative());
   useEffect(() => {
     if (!showOtpFlow && isNative()) setShowOtpFlow(true);
   }, [showOtpFlow]);
