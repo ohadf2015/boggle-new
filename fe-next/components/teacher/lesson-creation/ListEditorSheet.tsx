@@ -23,6 +23,7 @@ import {
 import { SINGLE_WORDS_ONLY_KEY, formatRejectedTerms, invalidLessonTerms } from '@/lib/education/singleWordTerm';
 import WordChips from './WordChips';
 import ListImportBar from './ListImportBar';
+import AiListGenerator from './AiListGenerator';
 import ListMetaFields from './ListMetaFields';
 import ShareToDiscoverSwitch from './ShareToDiscoverSwitch';
 
@@ -251,6 +252,8 @@ export default function ListEditorSheet({ open, onOpenChange, initial, classroom
             }}
             onFileError={() => setHint(t('eduLibrary.editor.fileError'))}
           />
+
+          <AiListGenerator language={draft.language} gradeBand={draft.gradeBand} onEntries={(entries) => addEntries(entries)} />
 
           <section aria-labelledby="list-words-heading" className="space-y-2">
             <div className="flex items-center justify-between gap-2">

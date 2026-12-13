@@ -14,6 +14,7 @@ export const AT_CAP_CHECKOUT_PLACEMENTS = [
   'class_cap_meter',
   'student_cap_dashboard',
   'student_cap_classroom_card',
+  'ai_list_limit',
 ] as const;
 
 export type AtCapCheckoutPlacement = (typeof AT_CAP_CHECKOUT_PLACEMENTS)[number];

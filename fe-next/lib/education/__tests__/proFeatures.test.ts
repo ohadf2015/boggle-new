@@ -33,6 +33,11 @@ describe('proFeatures: the one Pro truth', () => {
     expect(byId.students.free).toBe(FREE_TIER_LIMITS.studentsPerClass);
   });
 
+  it('Given the AI list allowance, When the table is read, Then free shows the monthly cap and Pro is unlimited', () => {
+    const ai = PLAN_TABLE_ROWS.find((r) => r.id === 'aiLists');
+    expect(ai).toMatchObject({ free: FREE_TIER_LIMITS.aiListsPerMonth, pro: null });
+  });
+
   it('never sells unlimited students: the live room cap binds on every plan', () => {
     const students = PLAN_TABLE_ROWS.find((r) => r.id === 'students')!;
     expect(students.pro).not.toBeNull();

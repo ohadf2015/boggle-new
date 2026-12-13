@@ -293,4 +293,8 @@ export type CoreGrowthEvent =
   | 'school_lead_form_viewed'
   // Teacher Pro boss taste: locked-boss preview sheet and the free-try result card.
   | 'boss_preview_opened'
-  | 'boss_try_result_shown';
+  | 'boss_try_result_shown'
+  // "Make a list with AI" in the teacher list editor
+  | 'ai_list_generate_clicked'
+  | 'ai_list_generated'
+  | 'ai_list_limit_shown';
