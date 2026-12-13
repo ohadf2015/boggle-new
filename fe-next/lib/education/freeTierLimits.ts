@@ -65,6 +65,11 @@ export const FREE_TIER_LIMITS = {
   assignmentsPerClass: 3,
   /** "Make a list with AI" runs per calendar month (UTC). Pro or a live access trial lifts it. */
   aiListsPerMonth: 3,
+  /**
+   * Printable award certificates per class game: the podium (top three ranks). Pro prints one
+   * for every student; the whole-class set comes from a route behind requireTeacherPro.
+   */
+  certificates: 3,
 } as const;
 
 /**
@@ -78,6 +83,7 @@ export const PRO_LIMITS = {
   studentsPerRoster: null,
   studentsPerLiveGame: MAX_PLAYERS_PER_ROOM,
   aiListsPerMonth: null,
+  certificates: null,
 } as const;
 
 /** Teacher Pro monthly price in USD. Used by client-side upgrade/landing pages. */

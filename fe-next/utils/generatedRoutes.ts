@@ -230,6 +230,7 @@ export const PUBLIC_ROUTES: string[] = [
   "/substitute-teacher-word-games",
   "/swedish-multiplayer-word-game",
   "/teacher",
+  "/teacher/certificates",
   "/teacher/class-ready",
   "/teacher/classroom",
   "/teacher/classroom/new",

@@ -9,7 +9,7 @@
  * Mounts only in the host tree, so no student sees the report or the upsell; z-[75] clears the lobby's
  * z-[65]. Dark-only and painted from frame one: the reveal only swaps what is written inside (Class 5).
  * One primary (Practice these words when the class missed some, else Play again), a quiet Play again under
- * practice, Next game and End game side by side in view (a teacher must never hunt for the exit), the rarer class-win share, Share with parents and PDF export under More, one Pro slot. Sized off its own size container, so a preview
+ * practice, Next game and End game side by side in view (a teacher must never hunt for the exit), the rarer class-win share, certificates, Share with parents and PDF export under More, one Pro slot. Sized off its own size container, so a preview
  * frame or a zoomed TV lays out like the wall.
  */
 import type { ReactNode } from 'react';
@@ -63,6 +63,7 @@ import { useReteachRound } from './useReteachRound';
 import { NeoButton } from '@/components/ui/button';
 import { KeepOpenHomework } from './KeepOpenHomework';
 import { LessonPlanPrompt } from '@/components/education/LessonPlanPrompt';
+import { CertificatesLink } from '@/components/teacher/certificates/CertificatesLink';
 
 /** Play again, Next mode and End game: room controls, drawn as a quiet row so they never compete with the one primary. */
 const TERTIARY = cn(
@@ -84,13 +85,15 @@ interface ActionsProps extends Pick<ClassroomTvResultsScreenProps, 'onRematch' |
   proSlot?: ReactNode;
   /** Share class win: a name-free class card, under More. */
   bragSlot?: ReactNode;
+  /** Printable certificates, opened in the teacher's own tab, under More. */
+  certificatesSlot?: ReactNode;
 }
 
 /**
  * One primary on the wall (Practice these words, else Play again). When practice leads, Play again sits right
  * under it as the one quiet rematch. Next game and End game stay visible as a quiet pair; class-win share, parent share and export wait under More.
  */
-function Actions({ t, onRematch, onClose, onExitRoom, practiceLeads, secondary, exportSlot, proSlot, bragSlot }: ActionsProps) {
+function Actions({ t, onRematch, onClose, onExitRoom, practiceLeads, secondary, exportSlot, proSlot, bragSlot, certificatesSlot }: ActionsProps) {
   const playAgain = onRematch
     ? () => {
         trackResultsAction('rematch', 'projector');
@@ -98,7 +101,7 @@ function Actions({ t, onRematch, onClose, onExitRoom, practiceLeads, secondary, 
       }
     : undefined;
   const quietPlayAgain = practiceLeads && !!playAgain;
-  const hasMore = !!bragSlot || !!secondary || !!exportSlot || !!proSlot;
+  const hasMore = !!bragSlot || !!certificatesSlot || !!secondary || !!exportSlot || !!proSlot;
 
   return (
     <div data-testid="edu-results-actions" className="flex shrink-0 flex-col gap-2 @5xl/results:gap-3">
@@ -134,6 +137,7 @@ function Actions({ t, onRematch, onClose, onExitRoom, practiceLeads, secondary, 
         <ResultsMoreTools label={t('eduLiveRoom.hostResults.more')}>
           <div data-testid="edu-results-tertiary" className="flex flex-col gap-2 @5xl/results:gap-3">
             {bragSlot}
+            {certificatesSlot}
             {secondary}
             {exportSlot}
             {proSlot}
@@ -347,6 +351,11 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
                 onClose={onClose}
                 onExitRoom={onExitRoom}
                 practiceLeads={practiceLeads}
+                certificatesSlot={
+                  summary.classroomId && gameCode && students > 0 && !practice ? (
+                    <CertificatesLink language={language} classroomId={summary.classroomId} gameCode={gameCode} label={tf('teacher.certificates.open', 'Print certificates')} className={cn(TERTIARY, 'basis-auto')} />
+                  ) : null
+                }
                 bragSlot={
                   classWin ? (
                     <ShareClassWinButton

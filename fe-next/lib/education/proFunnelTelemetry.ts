@@ -404,6 +404,7 @@ export type TeacherProUpgradePlacement =
   | 'class_created'
   | 'class_report_button'
   | 'results_report_pdf'
+  | 'certificates_full_class'
   | 'education_landing'
   | 'trial_ending_card'
   | 'teacher_desk'

@@ -37,6 +37,11 @@ describe('RoundReportCard', () => {
     expect(within(card).getByText('academy.student.review')).toBeInTheDocument();
   });
 
+  it('given a played game, when the report renders, then it links that game to its printable certificates', () => {
+    render(<RoundReportCard {...props} hasPro />);
+    expect(screen.getByTestId('certificates-link')).toHaveAttribute('href', '/en/teacher/certificates?class=c1&game=FIX001');
+  });
+
   it('collapses the students who did not play into one line with their names', () => {
     render(<RoundReportCard {...props} hasPro={false} />);
     const absent = screen.getByTestId('round-report-absent');
