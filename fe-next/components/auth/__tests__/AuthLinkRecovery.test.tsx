@@ -38,8 +38,14 @@ describe('AuthLinkRecovery', () => {
     expect(trackGrowthEvent).toHaveBeenCalledWith('auth_link_recovery_shown', { reason: 'otp_expired' });
   });
 
-  it('a link opened in another browser just gets a fresh link, no code step', async () => {
+  it('a link opened in another browser lands on the code step, since a code works in any browser', async () => {
     query = 'auth_error=true&reason=code_exchange_error';
+    render(<AuthLinkRecovery />);
+    expect(await screen.findByTestId('auth-modal')).toHaveAttribute('data-code', 'true');
+  });
+
+  it('an unexplained failure keeps the normal sign-in form', async () => {
+    query = 'auth_error=true&reason=access_denied';
     render(<AuthLinkRecovery />);
     expect(await screen.findByTestId('auth-modal')).toHaveAttribute('data-code', 'false');
   });

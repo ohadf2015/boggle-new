@@ -49,7 +49,7 @@ export function AuthLinkRecovery() {
       isOpen
       audience={teacherPage ? 'teacher' : 'player'}
       notice={t(linkFailureNoticeKey(reason))}
-      preferCode={reason === 'otp_expired'}
+      preferCode={reason === 'otp_expired' || reason === 'code_exchange_error'}
       onClose={() => {
         setOpen(false);
         dropAuthErrorParams();

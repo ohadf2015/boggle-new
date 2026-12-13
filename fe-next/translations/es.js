@@ -8214,7 +8214,7 @@ const es = {
     "hidePassword": "Ocultar contraseña",
     "linkFailed": {
       "expired": "Ese enlace de acceso caducó o ya se usó. Algunos correos escolares abren los enlaces antes que tú. Pide abajo un código de 6 dígitos o entra con Google.",
-      "otherBrowser": "Ese enlace se abrió en otro navegador distinto al que usaste para pedirlo. Pide uno nuevo abajo.",
+      "otherBrowser": "Ese enlace se abrió en un navegador distinto al que usaste para pedirlo. Pide abajo un código de 6 dígitos: funciona en cualquier navegador.",
       "generic": "El inicio de sesión no terminó. Inténtalo de nuevo abajo."
     },
     "upgradePrompt": "Inicia sesión para guardar tu progreso y subir en la clasificación.",

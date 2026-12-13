@@ -94,7 +94,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
     if (isOpen) {
       setAuthMode(initialMode);
       // A returning teacher signs in with a password — land on that form, not the magic link.
-      setUsePassword(isTeacher && initialMode === 'signin');
+      setUsePassword(isTeacher && initialMode === 'signin' && !preferCode);
       setEmail('');
       setPassword('');
       setEmailError(null);
@@ -108,7 +108,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
       setOtpCode('');
       setOtpCooldown(0);
     }
-  }, [isOpen, initialMode, isTeacher]);
+  }, [isOpen, initialMode, isTeacher, preferCode]);
 
   // Escape is handled by useFocusTrap — only handle Tab here
   const handleKeyDown = useCallback((e: KeyboardEvent) => {

@@ -172,6 +172,12 @@ describe('AuthModal — teacher audience', () => {
     expect(document.querySelector('#pwd-password-input')).not.toBeNull();
   });
 
+  it('Given a teacher whose sign-in link was spent, When the sheet opens with preferCode, Then it lands on the code form the notice points to, not the password form', () => {
+    render(<AuthModal isOpen onClose={vi.fn()} audience="teacher" initialMode="signin" preferCode />);
+    expect(document.querySelector('#pwd-password-input')).toBeNull();
+    expect(document.querySelector('#otp-email-input')).not.toBeNull();
+  });
+
   it('Given a signupHref, Then the I\'m new tab goes to the teacher access form', () => {
     const href = '/en/education/access?from=%2Fen%2Fteacher%2Fupgrade';
     render(<AuthModal isOpen onClose={vi.fn()} audience="teacher" initialMode="signin" signupHref={href} />);

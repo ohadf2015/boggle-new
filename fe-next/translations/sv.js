@@ -8937,7 +8937,7 @@ const sv = {
     "hidePassword": "Dölj lösenord",
     "linkFailed": {
       "expired": "Inloggningslänken har gått ut eller redan använts. Vissa skolors e-post öppnar länkar innan du gör det. Hämta en sexsiffrig kod nedan i stället, eller logga in med Google.",
-      "otherBrowser": "Länken öppnades i en annan webbläsare än den där du bad om den. Skicka en ny länk nedan.",
+      "otherBrowser": "Länken öppnades i en annan webbläsare än den där du bad om den. Få en 6-siffrig kod nedan i stället. Den fungerar i alla webbläsare.",
       "generic": "Inloggningen blev inte klar. Försök igen nedan."
     },
     "upgradePrompt": "Logga in för att spara dina framsteg och tävla på topplistan.",

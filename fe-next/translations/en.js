@@ -8114,7 +8114,7 @@ const en = {
     "hidePassword": "Hide password",
     "linkFailed": {
       "expired": "That sign-in link expired or was already used. Some school email systems open links before you do. Get a 6-digit code below instead, or use Google.",
-      "otherBrowser": "That link opened in a different browser from the one you asked in. Send a new link below.",
+      "otherBrowser": "That link opened in a different browser from the one you asked in. Get a 6-digit code below instead. It works in any browser.",
       "generic": "Sign-in didn't finish. Try again below."
     },
     "upgradePrompt": "Sign in to save progress and climb the leaderboard.",
