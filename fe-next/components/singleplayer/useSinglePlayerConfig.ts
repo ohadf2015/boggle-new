@@ -169,6 +169,7 @@ function gameStateForPreset(preset: PresetConfig, uiLanguage: string): Omit<Sing
     bots,
     language: (uiLanguage as Language) || 'en',
     minWordLength: getMinWordLength(uiLanguage, preset.settings.difficulty),
+    earthquake: !!preset.settings.earthquake,
   };
 }
 
@@ -227,6 +228,9 @@ export function useSinglePlayerConfig({ searchParams }: UseSinglePlayerConfigOpt
         coach: true,
       };
     }
+    // A preset link opens straight into 'playing', so the preset must be the first state.
+    const linkedPreset = presetParam && presetParam !== 'bots' ? getPresetById(presetParam) : undefined;
+    if (linkedPreset) return { ...gameStateForPreset(linkedPreset, uiLanguage), grid: null };
     return {
       mode: 'solo-bots',
       difficulty: 'MEDIUM',
@@ -335,14 +339,14 @@ export function useSinglePlayerConfig({ searchParams }: UseSinglePlayerConfigOpt
     setPhase('playing');
   }, [autoStart, uiLanguage, isBareEntry]);
 
-  // Auto-start bot game (autoStart=bots)
+  // Auto-start bot game (autoStart=bots, or the older preset=bots link)
   useEffect(() => {
-    if (autoStart === 'bots' && !hasAutoStartedRef.current) {
+    if ((autoStart === 'bots' || (!autoStart && presetParam === 'bots')) && !hasAutoStartedRef.current) {
       hasAutoStartedRef.current = true;
       const botsPreset = getDefaultPreset('solo-bots');
       if (botsPreset) {
         const { config, isFirstWin } = firstWinConfigFor(botsPreset.settings);
-        if (isFirstWin) trackFirstWinConfigApplied(isBareEntry && !rawAutoStart ? 'bare->bots' : 'autoStart=bots');
+        if (isFirstWin) trackFirstWinConfigApplied(presetParam === 'bots' && !rawAutoStart ? 'preset=bots' : isBareEntry && !rawAutoStart ? 'bare->bots' : 'autoStart=bots');
         const bots = generateBotsForPreset(config.bots, config.botDifficulty);
         const minWordLength = getMinWordLength(uiLanguage, config.difficulty);
         setGameState({
@@ -357,46 +361,7 @@ export function useSinglePlayerConfig({ searchParams }: UseSinglePlayerConfigOpt
         setPhase('playing');
       }
     }
-  }, [autoStart, uiLanguage]);
-
-  // Auto-start with preset param
-  useEffect(() => {
-    if (autoStart) return;
-    if (!presetParam || hasAutoStartedRef.current) return;
-    if (phase === 'playing') return;
-
-    hasAutoStartedRef.current = true;
-
-    if (presetParam === 'bots') {
-      const botsPreset = getDefaultPreset('solo-bots');
-      if (botsPreset) {
-        const { config, isFirstWin } = firstWinConfigFor(botsPreset.settings);
-        if (isFirstWin) trackFirstWinConfigApplied('preset=bots');
-        const minWordLength = getMinWordLength(uiLanguage, config.difficulty);
-        const bots = config.bots > 0
-          ? generateBotsForPreset(config.bots, config.botDifficulty)
-          : [];
-        setGameState(prev => ({
-          ...prev,
-          mode: 'solo-bots',
-          difficulty: config.difficulty,
-          timerSeconds: config.timerSeconds,
-          bots,
-          language: (uiLanguage as Language) || 'en',
-          grid: null,
-          minWordLength,
-        }));
-        setPhase('playing');
-      }
-      return;
-    }
-
-    const preset = getPresetById(presetParam);
-    if (preset) {
-      setGameState(prev => ({ ...prev, ...gameStateForPreset(preset, uiLanguage), grid: null }));
-      setPhase('playing');
-    }
-  }, [presetParam, autoStart, phase, uiLanguage]);
+  }, [autoStart, presetParam, uiLanguage]);
 
   // Auto-start async friend-challenge game (autoStart=challenge).
   // Both sides of the async flow land here: the challenger (config stashed under

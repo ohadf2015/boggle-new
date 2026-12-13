@@ -85,6 +85,8 @@ export interface SinglePlayerGameState {
   coachHoldCapSec?: number;
   /** Search/SEO lander: skip the lesson, clock runs, one inline hint. */
   shortCoach?: boolean;
+  /** The Earthquake game: the round always shakes, first game included. */
+  earthquake?: boolean;
 }
 
 export interface PlayerWordData {
@@ -388,6 +390,7 @@ const SinglePlayerView: React.FC = () => {
                 onQuickRematch={handleQuickRematch}
                 onBackToLobby={handleBackToLobby}
                 onStartPreset={handleStartPreset}
+                earthquake={gameState.earthquake}
               />
             )}
             <SessionRevealHost />

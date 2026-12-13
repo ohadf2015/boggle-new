@@ -335,7 +335,7 @@ export function useSinglePlayerCore({
   });
 
   const { earthquakeState, fireRoundActive, fireRoundRemaining, getScoreMultiplier } = useEarthquakeFireRound({
-    enabled: roundEventsEnabled(settings.mode, isFirstGame, coach), gameDurationSeconds: settings.timerSeconds,
+    enabled: roundEventsEnabled(settings.mode, isFirstGame, coach, !!settings.earthquake), gameDurationSeconds: settings.timerSeconds,
     currentTimeSeconds: timer.remainingTime, language: settings.language,
     difficulty: settings.difficulty, mode: 'singleplayer',
     onGridRegenerate: (newGrid) => { setGrid(newGrid); foundWordsSetRef.current.clear(); },

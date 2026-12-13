@@ -208,6 +208,7 @@ vi.mock('@/components/AchievementBadge', () => ({
 vi.mock('@/components/voting/WordFeedbackModal', () => ({ default: () => null }));
 
 
+const mockRotation: { current: Record<string, unknown> } = vi.hoisted(() => ({ current: {} }));
 // Mock useResultsData and extracted hooks
 vi.mock('../results', () => ({
   useResultsData: () => ({
@@ -226,6 +227,7 @@ vi.mock('../results', () => ({
     botWordDetails: [],
     playerArchetype: null,
     missedWords: [],
+    ...mockRotation.current,
   }),
   useGuestStatsSync: () => ({ hasUpdatedStats: true }),
   useLeaderboardSync: () => ({ globalRank: null, hasSyncedLeaderboard: false }),
@@ -326,6 +328,26 @@ describe('SinglePlayerResults — progress, picker, interstitial-on-exit', () =>
     expect(pulse).toBeInTheDocument();
     expect(pulse).toHaveTextContent('results.progressPulse.game');
     expect(screen.queryByTestId('progress-delta')).toBeNull();
+  });
+
+  it('Given a new player finishing an Earthquake round, When Run it back is tapped, Then the same Earthquake setup replays, not a beginner preset', async () => {
+    mockRotation.current = { soloGamesPlayed: 1, dailyDoneEver: false };
+    const user = userEvent.setup();
+    render(
+      <SinglePlayerResults
+        results={baseResults as any}
+        mode="solo-bots"
+        difficulty="HARD"
+        earthquake
+        onPlayAgain={onPlayAgain}
+        onBackToLobby={onBackToLobby}
+        onStartPreset={onStartPreset}
+      />
+    );
+    await user.click(screen.getByTestId('quick-replay-btn'));
+    await vi.waitFor(() => expect(onPlayAgain).toHaveBeenCalledOnce());
+    expect(onStartPreset).not.toHaveBeenCalled();
+    mockRotation.current = {};
   });
 
   it('Given a solo-bots win, When rendered, Then the next-game picker offers a harder rematch that starts in-page', async () => {

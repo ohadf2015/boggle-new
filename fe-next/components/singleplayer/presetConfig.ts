@@ -13,6 +13,7 @@ export interface PresetSettings {
   bots: number;
   botDifficulty: 'easy' | 'medium' | 'hard';
   minWordLength?: number; // Minimum word length (defaults to 2 for all presets)
+  earthquake?: boolean;
 }
 
 export interface PresetConfig {
@@ -85,6 +86,24 @@ export const PRESETS: PresetConfig[] = [
       minWordLength: 2, // Accept 2-letter words (especially for Japanese)
     },
     modes: ['solo-bots', 'practice', 'challenge'],
+  },
+  // Earthquake: the big 7x7 board, and mid-round the letters shake into a new board.
+  {
+    id: 'earthquake',
+    nameKey: 'homeFresh.modes.items.earthquake.title',
+    descKey: 'homeFresh.modes.items.earthquake.line',
+    Icon: Flame,
+    color: 'from-neo-orange to-neo-pink',
+    bgColor: 'bg-neo-orange',
+    settings: {
+      difficulty: 'HARD',
+      timerSeconds: 180,
+      bots: 2,
+      botDifficulty: 'medium',
+      minWordLength: 2,
+      earthquake: true,
+    },
+    modes: ['solo-bots'],
   },
 ];
 

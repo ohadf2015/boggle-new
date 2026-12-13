@@ -8,8 +8,8 @@
  * still learning what a word on this board looks like, that is noise — their
  * first game has none. Practice never has them.
  */
-export function roundEventsEnabled(mode: string, isFirstGame: boolean, coach = false): boolean {
-  return mode !== 'practice' && !isFirstGame && !coach;
+export function roundEventsEnabled(mode: string, isFirstGame: boolean, coach = false, earthquake = false): boolean {
+  return mode !== 'practice' && (earthquake || (!isFirstGame && !coach));
 }
 
 /** Timed rounds deal the board, then wait for a Start tap before the clock runs.

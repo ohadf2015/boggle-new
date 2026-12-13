@@ -13,6 +13,9 @@ describe('roundEventsEnabled', () => {
   it('never runs events in practice', () => {
     expect(roundEventsEnabled('practice', false)).toBe(false);
   });
+  it('an Earthquake round always shakes, even as a first game', () => {
+    expect(roundEventsEnabled('solo-bots', true, false, true)).toBe(true);
+  });
 });
 
 describe('startsBehindGate', () => {

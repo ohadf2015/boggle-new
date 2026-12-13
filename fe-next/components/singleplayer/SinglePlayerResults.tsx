@@ -87,6 +87,8 @@ interface SinglePlayerResultsProps {
   difficulty?: DifficultyLevel;
   /** Start a preset in-page (the "choose your next game" affordance). Picker hidden when absent. */
   onStartPreset?: (presetId: string) => void;
+  /** An Earthquake round replays as itself, never as a new-player rotation preset. */
+  earthquake?: boolean;
 }
 
 const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
@@ -98,6 +100,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
   onBackToLobby,
   difficulty = 'MEDIUM',
   onStartPreset,
+  earthquake = false,
 }) => {
   const {
     gateWithInterstitial, handleBackToLobby, handlePlayAgainGated, handleStartPresetGated,
@@ -246,7 +249,7 @@ const SinglePlayerResults: React.FC<SinglePlayerResultsProps> = ({
   // "What's next?" — the mode choice single player lost with its lobby.
   // "Run it back" IS the picker's same-setup option (incl. the new-player
   // rotation preset), so the picker hides that tile instead of duplicating it.
-  const pickerGamesPlayed = mode === 'solo-bots' && typeof soloGamesPlayed === 'number' ? soloGamesPlayed : undefined;
+  const pickerGamesPlayed = mode === 'solo-bots' && !earthquake && typeof soloGamesPlayed === 'number' ? soloGamesPlayed : undefined;
   const pickerDailyDoneEver = mode === 'solo-bots' && typeof dailyDoneEver === 'boolean' ? dailyDoneEver : undefined;
   const replayPresetId = useMemo(() => {
     if (!onStartPreset) return '';

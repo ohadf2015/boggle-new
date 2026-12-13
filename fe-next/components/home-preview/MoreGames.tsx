@@ -35,6 +35,15 @@ const GAMES: Game[] = [
     tilt: '-rotate-1',
     art: { src: '/mascot/bridge-cheer-nobg.webp' },
   },
+  {
+    id: 'earthquake',
+    href: 'singleplayer?preset=earthquake',
+    titleKey: 'homeFresh.modes.items.earthquake.title',
+    lineKey: 'homeFresh.modes.items.earthquake.line',
+    bg: 'bg-neo-orange',
+    tilt: 'rotate-1',
+    art: { src: '/mascot/panic-nobg.webp', still: '/mascot/stills/panic-nobg.webp' },
+  },
 ];
 
 /** Kept but no longer featured (owner's call, 2026-12): last on the shelf, and its daily climb is not promoted. */
@@ -125,7 +134,7 @@ export function MoreGames({ lang, t, showCrossword = false }: { lang: string; t:
           <p className="mt-1 text-sm text-neo-white/65 lg:text-lg">{t('homePlay.gamesLine')}</p>
         </div>
       </div>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:gap-8">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-5 lg:gap-5">
         {games.map((g) => (
           <li key={g.id}>
             <PressSurface asChild lip={4}>
@@ -141,8 +150,8 @@ export function MoreGames({ lang, t, showCrossword = false }: { lang: string; t:
                   </span>
                   <GameArt art={g.art} />
                 </div>
-                <div className="flex flex-1 flex-col gap-0.5 p-2.5 lg:p-5">
-                  <h3 className="font-neo-display text-base font-bold leading-tight lg:text-2xl">{t(g.titleKey)}</h3>
+                <div className="flex flex-1 flex-col gap-0.5 p-2.5 lg:p-4">
+                  <h3 className="font-neo-display text-base font-bold leading-tight break-words hyphens-auto lg:text-xl">{t(g.titleKey)}</h3>
                   <p className="text-[12px] leading-snug font-medium lg:text-base">{t(g.lineKey)}</p>
                 </div>
               </Link>

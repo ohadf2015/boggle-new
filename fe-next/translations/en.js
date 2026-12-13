@@ -2746,6 +2746,10 @@ const en = {
           "title": "Word Bridge",
           "line": "Find the word that links two others."
         },
+        "earthquake": {
+          "title": "Earth\u00ADquake",
+          "line": "Big 7×7 board. Mid-game a quake shakes up every letter."
+        },
         "brainGym": {
           "title": "Brain Training",
           "line": "Quick drills that sharpen your mind."

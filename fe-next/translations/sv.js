@@ -2746,6 +2746,10 @@ const sv = {
           "title": "Ordkedja",
           "line": "Hitta ordet som binder ihop två andra."
         },
+        "earthquake": {
+          "title": "Jord\u00ADbävning",
+          "line": "Stor 7×7-bricka. Mitt i spelet skakar ett skalv om alla bokstäver."
+        },
         "brainGym": {
           "title": "Hjärnträning",
           "line": "Korta övningar som skärper tanken."
