@@ -30,4 +30,6 @@ export const PRO_OFFER_PLACEMENTS: ReadonlySet<string> = new Set([
   'boss_try_result',
   // "Make a list with AI" after a free teacher's monthly AI lists are used.
   'ai_list_limit',
+  // Locked whole-class option on the printable certificates sheet (a teacher-only page).
+  'certificates_full_class',
 ]);

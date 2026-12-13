@@ -75,4 +75,9 @@ describe('POST /api/education/pro-cta-click', () => {
     await POST(req({ placement: 'access_success', locale: 'sv', cta: 'teacher_pro_trial' }))
     expect(capture.mock.calls[0][0]).toMatchObject({ event: 'edu_pro_cta_clicked', properties: { placement: 'access_success', locale: 'sv' } })
   })
+  it('records a tap on the locked whole-class certificates option', async () => {
+    getAuthedUser.mockResolvedValue({ id: 't1', email: 'teacher@school.org' })
+    await POST(req({ placement: 'certificates_full_class', locale: 'en', cta: 'teacher_pro_trial' }))
+    expect(capture.mock.calls[0][0]).toMatchObject({ event: 'edu_pro_cta_clicked', properties: { placement: 'certificates_full_class' } })
+  })
 })
