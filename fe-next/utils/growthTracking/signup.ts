@@ -203,7 +203,8 @@ export const consumePendingSignupCompletion = (): void => {
  *
  * t_b6131f7d: the Growth Radar copy of signup_completed is SERVER-canonical —
  * /api/auth/attribution emits growth:signup_completed exactly once per account
- * (first writer of profiles.signup_surface wins). The client must feed neither
+ * (first writer of profiles.signup_surface wins), and persistProfileAttribution
+ * mirrors that one answer through window.gr. This emitter must feed neither
  * GR pipe: no window.gr mirror (mirror:false — the per-device localStorage
  * dedupe double-counts one account across two browsers) and no growth: copy in
  * PostHog (posthogGrowth:false — GR's PostHog ingest imports every growth:*

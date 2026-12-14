@@ -98,4 +98,26 @@ describe('persistProfileAttribution', () => {
     fetchMock.mockResolvedValue({ ok: false, status: 500 });
     await expect(persistProfileAttribution('header_or_menu')).resolves.toBe(false);
   });
+
+  it('records the signup in Growth Radar only in the browser the server keyed it to', async () => {
+    const capture = vi.fn();
+    vi.stubGlobal('location', { pathname: '/en/education', hostname: 'www.lexiclash.live', search: '' });
+    (window as unknown as { gr?: unknown }).gr = { capture };
+    const signup = { source: 'header_or_menu', surface: 'header_or_menu', method: 'google', gr_distinct_id: 'mi7x2k3a-8f3k2l9q0zp1' };
+    fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true, signup }) });
+
+    localStorage.setItem('gr_did', 'mi7x2k3a-otherbrowser');
+    await persistProfileAttribution('header_or_menu');
+    expect(capture).not.toHaveBeenCalled();
+
+    localStorage.setItem('gr_did', signup.gr_distinct_id);
+    await persistProfileAttribution('header_or_menu');
+    expect(capture).toHaveBeenCalledTimes(1);
+    expect(capture).toHaveBeenCalledWith('growth:signup_completed', expect.objectContaining({ source: 'header_or_menu', method: 'google' }));
+
+    fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true, applied: [] }) });
+    await persistProfileAttribution('header_or_menu');
+    expect(capture).toHaveBeenCalledTimes(1);
+    delete (window as unknown as { gr?: unknown }).gr;
+  });
 });
