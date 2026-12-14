@@ -23,6 +23,7 @@ import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
 import type { ReactElement } from 'react';
 
+vi.mock('@/hooks/useAdsSuppressed', () => ({ useAdsSuppressed: () => false }));
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => false } }));
 vi.mock('@/hooks/useAdMob', () => ({
   useAdMob: () => ({ isAvailable: false, showRewarded: vi.fn(), prepareRewarded: vi.fn() }),

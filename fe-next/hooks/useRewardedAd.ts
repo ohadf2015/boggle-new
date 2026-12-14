@@ -5,6 +5,7 @@ import { Capacitor } from '@capacitor/core';
 import { Howler } from 'howler';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { useAdMob } from '@/hooks/useAdMob';
+import { useAdsSuppressed } from '@/hooks/useAdsSuppressed';
 import { useH5GamesAds } from '@/hooks/useH5GamesAds';
 import { isH5EnvEnabled } from '@/lib/ads/h5GamesAds';
 import { useGameDistributionAds } from '@/hooks/useGameDistributionAds';
@@ -298,6 +299,7 @@ export function useRewardedAd(options: UseRewardedAdOptions = {}): UseRewardedAd
   const h5Ads = useH5GamesAds();
   const gdAds = useGameDistributionAds();
   const ayetAds = useAyetVideoAds();
+  const adsSuppressed = useAdsSuppressed();
 
   // Determine which ad platform to use (priority order).
   // `webProvidersSettled` keeps the first client render identical to SSR: the
@@ -379,6 +381,12 @@ export function useRewardedAd(options: UseRewardedAdOptions = {}): UseRewardedAd
     if (isOnAdFreeRoute()) {
       trackRewardedAdDeclined('ad_free_route', platformForDecline, telemetrySurface);
       onAdError?.('Ads are disabled here');
+      return;
+    }
+
+    if (adsSuppressed) {
+      trackRewardedAdDeclined('ads_suppressed', platformForDecline, telemetrySurface);
+      onAdError?.('Ads are turned off');
       return;
     }
 
@@ -606,7 +614,7 @@ export function useRewardedAd(options: UseRewardedAdOptions = {}): UseRewardedAd
       onAdStarted?.();
       awardCoinsAndNotify();
     }
-  }, [status, isDev, isPlaceholder, shouldUseCrazyGames, shouldUseAdMob, shouldUseAyet, shouldUseGd, shouldUseH5, shouldUseSimulation, crazyGames, adMob, ayetAds, gdAds, h5Ads, onRewardEarned, onAdError, onAdStarted, awardWatchedAd, rewardKind, surface, telemetrySurface, t]);
+  }, [status, adsSuppressed, isDev, isPlaceholder, shouldUseCrazyGames, shouldUseAdMob, shouldUseAyet, shouldUseGd, shouldUseH5, shouldUseSimulation, crazyGames, adMob, ayetAds, gdAds, h5Ads, onRewardEarned, onAdError, onAdStarted, awardWatchedAd, rewardKind, surface, telemetrySurface, t]);
 
   // Pre-load AdMob rewarded slot when caller signals likely intent (button
   // mount). CrazyGames SDK auto-prepares; simulation/placeholder paths
@@ -647,7 +655,7 @@ export function useRewardedAd(options: UseRewardedAdOptions = {}): UseRewardedAd
     // render while dailyLimitReached is still the pre-effect SSR default — a
     // capped player would see canShowAd flash true then flip false once the
     // real daily-cap effect resolves.
-    canShowAd: hasMounted && !adFreeRoute && !dailyLimitReached && !(isPlaceholder && !isDev),
+    canShowAd: hasMounted && !adsSuppressed && !adFreeRoute && !dailyLimitReached && !(isPlaceholder && !isDev),
     viewsToday: dailyViewCount,
     maxViews: MAX_DAILY_AD_VIEWS,
     isDailyLimitReached: dailyLimitReached,

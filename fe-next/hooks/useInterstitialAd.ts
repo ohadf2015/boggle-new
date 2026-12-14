@@ -8,6 +8,7 @@ import { useCrazyGamesAds } from '@/hooks/useCrazyGamesAds';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
 import { useAdMob, INTERSTITIAL_MAX_WAIT_MS } from '@/hooks/useAdMob';
 import { useH5GamesAds } from '@/hooks/useH5GamesAds';
+import { useAdsSuppressed } from '@/hooks/useAdsSuppressed';
 
 /**
  * Unified interstitial ad hook — fires on the surface-appropriate platform.
@@ -26,6 +27,7 @@ export function useInterstitialAd() {
   const { isOnCrazyGamesPlatform } = useCrazyGames();
   const adMob = useAdMob();
   const h5Ads = useH5GamesAds();
+  const adsSuppressed = useAdsSuppressed();
   const firedRef = useRef<Set<string>>(new Set());
   // Education / teacher / student / classroom surfaces are ad-free in every
   // format. No trigger site lives there today; this keeps it that way if one
@@ -42,7 +44,7 @@ export function useInterstitialAd() {
       // location.search (not useSearchParams) — the classroom flag is fixed at
       // page entry and this avoids a CSR bailout on statically rendered pages.
       const search = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search);
-      if (isAdFreeRoute(pathname, search)) return;
+      if (adsSuppressed || isAdFreeRoute(pathname, search)) return;
       if (firedRef.current.has(name)) return;
       firedRef.current.add(name);
 
@@ -71,7 +73,7 @@ export function useInterstitialAd() {
         await h5Ads.showInterstitial(name);
       }
     },
-    [pathname, requestMidgameAd, isOnCrazyGamesPlatform, adMob, h5Ads],
+    [adsSuppressed, pathname, requestMidgameAd, isOnCrazyGamesPlatform, adMob, h5Ads],
   );
 
   return { showInterstitial };

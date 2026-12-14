@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useRewardedFeatureUnlock } from '@/hooks/useRewardedFeatureUnlock';
+import { useAdsSuppressed } from '@/hooks/useAdsSuppressed';
 import { isNative } from '@/utils/platform';
 
 interface UseClueAdOptions {
@@ -8,9 +9,10 @@ interface UseClueAdOptions {
   onFailed: () => void;
 }
 
-/** Rewarded ad for the clue after the free ones are spent; web has no ad path and the caller grants directly. */
+/** Rewarded ad for the clue after the free ones are spent; web and child accounts have no ad path and the caller grants directly. */
 export function useClueAd({ grantClue, cluesRemaining, onFailed }: UseClueAdOptions) {
-  const isAdClue = isNative() && cluesRemaining <= 0;
+  const adsSuppressed = useAdsSuppressed();
+  const isAdClue = isNative() && !adsSuppressed && cluesRemaining <= 0;
   const ad = useRewardedFeatureUnlock({
     placement: 'wordcraft_clue',
     surface: 'hint',

@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useClueAd } from '../useClueAd';
 
+const ads = vi.hoisted(() => ({ suppressed: false }));
+vi.mock('@/hooks/useAdsSuppressed', () => ({ useAdsSuppressed: () => ads.suppressed }));
 const native = vi.hoisted(() => ({ value: true }));
 vi.mock('@/utils/platform', () => ({ isNative: () => native.value }));
 
@@ -24,6 +26,7 @@ vi.mock('@/utils/growthTracking', () => ({ trackRewardedAdOffered: vi.fn() }));
 describe('useClueAd', () => {
   beforeEach(() => {
     native.value = true;
+    ads.suppressed = false;
     adState.status = 'idle';
     adState.canShowAd = true;
     showAd.mockReset();
@@ -59,6 +62,13 @@ describe('useClueAd', () => {
 
   it('web: no ad path, so the caller keeps granting for free', () => {
     native.value = false;
+    const { result } = renderHook(() => useClueAd({ grantClue: vi.fn(), cluesRemaining: 0, onFailed: vi.fn() }));
+    expect(result.current.isAdClue).toBe(false);
+    expect(adState.warm).toBe(false);
+  });
+
+  it('native child account: no ad, so the caller grants as on web', () => {
+    ads.suppressed = true;
     const { result } = renderHook(() => useClueAd({ grantClue: vi.fn(), cluesRemaining: 0, onFailed: vi.fn() }));
     expect(result.current.isAdClue).toBe(false);
     expect(adState.warm).toBe(false);

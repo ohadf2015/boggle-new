@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useId, memo } from 'react';
 import { useCrazyGames, type BannerSize } from './CrazyGamesSDK';
+import { useAdsSuppressed } from '@/hooks/useAdsSuppressed';
 import { cn } from '@/lib/utils';
 
 // Module-level cooldown shared across all CrazyGamesBanner instances.
@@ -55,8 +56,10 @@ const CrazyGamesBanner = memo<CrazyGamesBannerProps>(({
   responsive = false,
   size = '300x250',
   className,
-  show = true,
+  show: showProp = true,
 }) => {
+  const adsSuppressed = useAdsSuppressed();
+  const show = showProp && !adsSuppressed;
   const uniqueId = useId();
   const containerId = `cg-banner-${uniqueId.replace(/:/g, '')}`;
   const containerRef = useRef<HTMLDivElement>(null);
