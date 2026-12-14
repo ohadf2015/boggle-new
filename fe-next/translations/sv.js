@@ -15907,9 +15907,11 @@ const sv = {
       "survival": "Överlevnad",
       "silence": "Tyst våg"
     },
-    "sugarCrush": {
-      "title": "SOCKERKROSS!"
+    "finale": {
+      "title": "Brädet är klart!",
+      "subtitle": "Inga ord kvar att hitta"
     },
+    "freshBoard": "Nytt bräde!",
     "moveWarning": {
       "label": "FÅ DRAG!"
     },

@@ -15555,9 +15555,11 @@ const es = {
       "survival": "Supervivencia",
       "silence": "Ola silenciosa"
     },
-    "sugarCrush": {
-      "title": "¡EXPLOSIÓN DULCE!"
+    "finale": {
+      "title": "¡Tablero terminado!",
+      "subtitle": "No quedan palabras por encontrar"
     },
+    "freshBoard": "¡Tablero nuevo!",
     "moveWarning": {
       "label": "¡POCOS MOVIMIENTOS!"
     },

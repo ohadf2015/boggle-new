@@ -1,22 +1,28 @@
 /**
- * useBlastGameEnd — extracted game-end detection + Sugar Crush from BlastGame.
+ * useBlastGameEnd — game-end detection for BlastGame.
  * SP: moves run out, board clears, or dead end.
- * MP: server timer controls end, but dead-end still triggers locally.
+ * MP: server timer controls end, but a dead board still triggers locally (the
+ * server swaps in a fresh one).
+ *
+ * A dead end plays a light send-off: the leftover tiles hop and pop away from
+ * the centre out (see utils/blastBoardSweep), with a rising note per ring.
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { planSugarCrush } from '../utils/blastSugarCrush';
+import {
+  BOARD_SWEEP_RING_MS,
+  BOARD_SWEEP_TILE_MS,
+  boardSweepRingCount,
+  countLeftoverTiles,
+  markBoardSweep,
+} from '../utils/blastBoardSweep';
 import type { BlastResultsData, BlastTileState, BlastTileType } from '../types';
 import type { WaveConfig } from '../utils/blastWaveConfig';
 import { getWavePassPct } from '../utils/blastWaveTheme';
 import type { BlastGemCounts } from '../utils/blastGems';
 
-/** Shape we pass to the debris spawner for the dead-end finale burst. */
-export interface DeadEndFinaleTile {
-  row: number;
-  col: number;
-  type: BlastTileType;
-}
+/** SP: how long the "that's the board" banner stays after the last tile pops. */
+export const FINALE_HOLD_MS = 450;
 
 interface GameEndDeps {
   engine: {
@@ -41,29 +47,28 @@ interface GameEndDeps {
   waveNumber?: number;
   objectives: { allObjectivesComplete: boolean };
   onGameEnd: (results: BlastResultsData) => void;
-  /** MP only: called after Sugar Crush animation — signal server to end game early on dead-end. */
+  /** MP only: called after the send-off — the server swaps in a fresh board (or ends a solo room). */
   onMPDeadEnd?: () => void;
   /** MP only: the shared board was fully cleared — fire a win-flavored local celebration before results. */
   onMPBoardCleared?: () => void;
   onWaveComplete?: (score: number, words: string[], clearPct: number, collected: { diamonds: number; bombs: number; gems?: BlastGemCounts }) => void;
   /** Fires when board is cleared and highlight phase should start (SP only). */
   onHighlightStart?: (finalScore: number) => void;
-  /** Fires after Sugar Crush with every non-cleared tile, so the view can trigger a finale debris burst. */
-  onDeadEndFinale?: (tiles: DeadEndFinaleTile[]) => void;
-  /** When true, a dead-end state will NOT kick off the Sugar Crush finale — caller is showing a continue offer. */
+  /** When true, a dead-end state will NOT start the send-off — caller is showing a continue offer. */
   deferDeadEndFinale?: boolean;
   maxCombo: number;
   sounds: {
-    playSpecialTileSound: (type: string) => void;
+    /** Rising pentatonic note; one per ripple ring of the send-off. */
+    playPathTone: (step: number) => void;
   };
-  setExplosionShake: (intensity: number) => void;
-  explosionShakeTimerRef: React.RefObject<ReturnType<typeof setTimeout> | null>;
   /** Highlight recorder for Blast Highlight Reel. Records game-end event before transitioning to highlight phase. */
   recorder?: import('@/lib/blast/highlightRecorder').HighlightRecorder;
 }
 
+const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+
 /**
- * Manages game-end detection with Sugar Crush finale sequence.
+ * Manages game-end detection with the light send-off on a dead board.
  * Uses refs for callbacks to avoid stale closures without re-triggering the effect.
  */
 function waveCollected(gs: { diamondsCollected?: number; gemsByKind?: BlastGemCounts; tileTypeClears?: Partial<Record<BlastTileType, number>> }) {
@@ -80,13 +85,13 @@ export function useBlastGameEnd(deps: GameEndDeps) {
   const depsRef = useRef(deps);
   useEffect(() => { depsRef.current = deps; }, [deps]);
 
-  const sugarCrushRunningRef = useRef(false);
-  const [sugarCrushActive, setSugarCrushActive] = useState(false);
+  const finaleRunningRef = useRef(false);
+  const [finaleActive, setFinaleActive] = useState(false);
 
-  // IMPORTANT: Do NOT include `engine` in deps — Sugar Crush mutates tileStates which would
+  // IMPORTANT: Do NOT include `engine` in deps — the send-off mutates tileStates which would
   // recreate the engine object, cancel the async loop via cleanup, and restart it infinitely.
   useEffect(() => {
-    const { onGameEnd, onWaveComplete, onHighlightStart, maxCombo, sounds, setExplosionShake, explosionShakeTimerRef, recorder } = depsRef.current;
+    const { onGameEnd, onWaveComplete, onHighlightStart, maxCombo, recorder } = depsRef.current;
 
     // Board cleared in MP: boards are per player and the server refreshes an exhausted
     // one on its own, so this only celebrates; the round ends on the timer.
@@ -122,93 +127,49 @@ export function useBlastGameEnd(deps: GameEndDeps) {
       return () => clearTimeout(timer);
     }
 
-    // Dead end — run Sugar Crush finale, then end game.
-    // If caller is offering a continue, defer the finale until they decline or the revive clears isDeadEnd.
+    // Dead end — light send-off, then end (SP) or ask for a fresh board (MP).
+    // If caller is offering a continue, defer until they decline or the revive clears isDeadEnd.
     if (engine.gameState.isDeadEnd && !depsRef.current.deferDeadEndFinale) {
-      if (sugarCrushRunningRef.current) return undefined;
-      sugarCrushRunningRef.current = true;
-      setSugarCrushActive(true);
+      if (finaleRunningRef.current) return undefined;
+      finaleRunningRef.current = true;
+      setFinaleActive(true);
 
       // Record dead-end in highlight recorder (no highlight reel for losses)
-      const { recorder } = depsRef.current;
-      recorder?.recordEnd('deadEnd', engine.gameState.score);
+      depsRef.current.recorder?.recordEnd('deadEnd', engine.gameState.score);
 
       let cancelled = false;
 
       (async () => {
-        const tiles = engine.getLatestState().tileStates;
-        const steps = planSugarCrush(tiles, gridSize);
-
-        if (steps.length > 0) {
-          for (let i = 0; i < steps.length; i++) {
+        if (countLeftoverTiles(engine.getLatestState().tileStates) > 0) {
+          // Leftovers keep isCleared=false: clear % and gems count only real blasts.
+          engine.setTileStates(markBoardSweep);
+          // One rising note per ripple ring, then let the outer ring finish popping.
+          const rings = boardSweepRingCount(gridSize);
+          for (let ring = 0; ring < rings; ring++) {
             if (cancelled) return;
-            const step = steps[i];
-            const delay = i === 0 ? step.delayMs : step.delayMs - steps[i - 1].delayMs;
-            await new Promise<void>(r => setTimeout(r, delay));
-            if (cancelled) return;
-
-            engine.setTileStates(prev => prev.map((row, ri) =>
-              row.map((tile, ci) => {
-                if (ri === step.row && ci === step.col) {
-                  return { ...tile, type: step.convertTo, hitsRemaining: 1, activationEffect: 'sugar-crush' };
-                }
-                return tile;
-              }),
-            ));
-
-            sounds.playSpecialTileSound(step.convertTo);
-            if (step.intensity === 'high' || step.convertTo === 'bomb') {
-              if (explosionShakeTimerRef.current) clearTimeout(explosionShakeTimerRef.current);
-              setExplosionShake(step.convertTo === 'bomb' ? 3 : 2);
-              explosionShakeTimerRef.current = setTimeout(() => setExplosionShake(0), 500);
-            }
+            depsRef.current.sounds.playPathTone(ring + 2);
+            if (ring < rings - 1) await wait(BOARD_SWEEP_RING_MS);
           }
-
-          if (!cancelled) await new Promise<void>(r => setTimeout(r, 500));
+          await wait(BOARD_SWEEP_TILE_MS);
         }
 
         if (cancelled) return;
-
-        // Finale burst: flag all remaining tiles for a debris/shockwave explosion
-        // before the game-end transition unmounts the canvas.
         const latestDeps = depsRef.current;
-        if (latestDeps.onDeadEndFinale) {
-          const finalTiles = engine.getLatestState().tileStates;
-          const remaining: DeadEndFinaleTile[] = [];
-          for (let r = 0; r < finalTiles.length; r++) {
-            const row = finalTiles[r];
-            for (let c = 0; c < row.length; c++) {
-              const tile = row[c];
-              if (tile && !tile.isCleared) {
-                remaining.push({ row: r, col: c, type: tile.type });
-              }
-            }
-          }
-          if (remaining.length > 0) {
-            latestDeps.onDeadEndFinale(remaining);
-            // Give debris time to render + physics to fling before phase transition.
-            await new Promise<void>(r => setTimeout(r, 1400));
-            if (cancelled) return;
-          }
-        }
 
-        setSugarCrushActive(false);
-
-        // End game — read latest deps
-        const { score, wordsFound, totalTiles } = engine.gameState;
-
-        // clearPct reflects only what the player actually cleared through gameplay.
-        // The finale visually explodes remaining tiles as debris but those don't
-        // count toward the player's clear percentage.
-        const tilesCleared = engine.gameState.tilesCleared;
-        const clearPct = totalTiles > 0 ? Math.min(100, Math.round((tilesCleared / totalTiles) * 100)) : 0;
-
-        // In MP, signal the server to end the game — Sugar Crush played for visual clarity,
-        // but results come from the server, not the client engine.
+        // MP: results come from the server. Ask for the next board straight away.
         if (isMultiplayer) {
+          setFinaleActive(false);
           latestDeps.onMPDeadEnd?.();
           return;
         }
+
+        await wait(FINALE_HOLD_MS);
+        if (cancelled) return;
+        setFinaleActive(false);
+
+        const { score, wordsFound, totalTiles, tilesCleared } = engine.gameState;
+        // clearPct reflects only what the player actually cleared through gameplay.
+        const clearPct = totalTiles > 0 ? Math.min(100, Math.round((tilesCleared / totalTiles) * 100)) : 0;
 
         // Advance the wave if the primary board-clear objective (the wave's pass bar) is met.
         // Secondary objectives affect stars but don't block progression.
@@ -227,14 +188,14 @@ export function useBlastGameEnd(deps: GameEndDeps) {
 
       return () => {
         cancelled = true;
-        // A fresh board (MP) or a revive clears isDeadEnd mid-finale: the next dead end must run again.
-        sugarCrushRunningRef.current = false;
-        setSugarCrushActive(false);
+        // A fresh board (MP) or a revive clears isDeadEnd mid-send-off: the next dead end must run again.
+        finaleRunningRef.current = false;
+        setFinaleActive(false);
       };
     }
 
     return undefined;
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- engine excluded: Sugar Crush mutates tileStates
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- engine excluded: the send-off mutates tileStates
   }, [
     engine.gameState.isComplete,
     engine.gameState.isDeadEnd,
@@ -244,5 +205,5 @@ export function useBlastGameEnd(deps: GameEndDeps) {
     gridSize,
   ]);
 
-  return { sugarCrushActive };
+  return { finaleActive };
 }

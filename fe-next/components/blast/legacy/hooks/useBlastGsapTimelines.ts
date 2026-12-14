@@ -59,9 +59,11 @@ function makeTransientFilterStack(camera: Container) {
   const bloom = createAdvancedBloomFilter(1);
   let destroyed = false;
 
+  // Light look: timelines may still ask for RGB split / zoom blur, but only the
+  // soft bloom reaches the screen (no chromatic or zoom smear over the letters).
   const apply = (filters: Filter[]) => {
     if (camera.destroyed || destroyed) return;
-    camera.filters = filters;
+    camera.filters = filters.filter(f => f !== rgb && f !== zoom);
   };
 
   const destroy = () => {
@@ -149,7 +151,7 @@ export function useBlastGsapTimelines({
 
       const stack = makeTransientFilterStack(camera);
       stack.setZoom(0, width / 2, height / 2);
-      if (depth >= 2) stack.apply([stack.rgb, stack.zoom, stack.bloom]);
+      if (depth >= 2) stack.apply([stack.bloom]);
 
       const tl = buildCascadePunchTimeline(gsap, {
         depth,
@@ -186,7 +188,7 @@ export function useBlastGsapTimelines({
 
       const stack = makeTransientFilterStack(camera);
       stack.setZoom(0, cx, cy);
-      stack.apply(length >= 7 ? [stack.rgb, stack.zoom, stack.bloom] : [stack.zoom, stack.bloom]);
+      stack.apply([stack.bloom]);
 
       const tl = buildLongWordPunchTimeline(gsap, {
         length,

@@ -1,11 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useBlastGameEnd } from '../useBlastGameEnd';
-
-// Sugar Crush is irrelevant to the MP end-signal logic under test.
-vi.mock('../../utils/blastSugarCrush', () => ({
-  planSugarCrush: () => [],
-}));
+import { boardSweepDurationMs } from '../../utils/blastBoardSweep';
 
 type TileState = { type: string; isCleared: boolean };
 
@@ -45,11 +41,8 @@ const makeMpDeps = (overrides: Partial<{
     onMPDeadEnd: vi.fn(),
     onMPBoardCleared: vi.fn(),
     onWaveComplete: vi.fn(),
-    onDeadEndFinale: vi.fn(),
     maxCombo: 5,
-    sounds: { playSpecialTileSound: vi.fn() },
-    setExplosionShake: vi.fn(),
-    explosionShakeTimerRef: { current: null },
+    sounds: { playPathTone: vi.fn() },
   };
 };
 
@@ -104,5 +97,17 @@ describe('useBlastGameEnd — multiplayer end signals', () => {
     expect(deps.onMPDeadEnd).toHaveBeenCalledTimes(1);
     expect(deps.onMPBoardCleared).not.toHaveBeenCalled();
     expect(deps.onGameEnd).not.toHaveBeenCalled();
+  });
+
+  it('on dead end in MP, sends the leftovers off lightly and asks for the next board without waiting on a banner', async () => {
+    const deps = makeMpDeps({ isDeadEnd: true });
+    const { result } = renderHook(() => useBlastGameEnd(deps));
+
+    expect(deps.engine.setTileStates).toHaveBeenCalledTimes(1);
+    expect(result.current.finaleActive).toBe(true);
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(boardSweepDurationMs(2)); });
+    expect(deps.onMPDeadEnd).toHaveBeenCalledTimes(1);
+    expect(result.current.finaleActive).toBe(false);
   });
 });

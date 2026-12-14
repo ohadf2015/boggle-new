@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useState, type CSSProperties } from 'react';
 import { GOLD_MULTIPLIER, type BlastTileType, type TilePhase } from './types';
 import type { BlastGemKind } from '@/shared/types/blast';
 import { GEM_DEFS, DEFAULT_GEM } from './utils/blastGems';
@@ -12,6 +12,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { getTileTooltip } from './utils/blastTileTooltips';
 import { TILE_VISUALS } from './blastTileVisuals';
 import { getPhaseStyles, getSelectionStyles } from './blastCascadeStyle';
+import { BOARD_SWEEP_EFFECT } from './utils/blastBoardSweep';
 
 /* Dark letters on light faces: a crisp (blur-free) light emboss — the old
  * blurred drop shadow smeared the glyph edges at small sizes. */
@@ -47,6 +48,8 @@ export interface BlastTileProps {
   isNearMiss?: boolean;
   /** Activation effect from game engine (tile-earned, diamond-spawn, etc.) */
   activationEffect?: string | null;
+  /** Board send-off: ms to wait before this tile hops and pops away (ripple from the centre). */
+  sweepDelayMs?: number;
   /** Combo preview — this tile will participate in a combo if the word is submitted */
   isComboPreview?: boolean;
   /** Selection index in the current word path (0-based, undefined if not selected) */
@@ -107,7 +110,7 @@ function getColorTagGlow(colorTag?: 'pink' | 'cyan' | 'lime'): string {
 
 export const BlastTile = memo(function BlastTile({
   letter, type, gem, phase, isSelected, isCleared,
-  fallOffset, clearRotate, spawnOffset, isNearMiss, activationEffect, isComboPreview,
+  fallOffset, clearRotate, spawnOffset, isNearMiss, activationEffect, sweepDelayMs, isComboPreview,
   selectionIndex, selectionTotal, zonePreview, blastPreview,
   isCascadeHighlight, colorTag, hideTooltip, onClick, col,
 }: BlastTileProps) {
@@ -145,6 +148,10 @@ export const BlastTile = memo(function BlastTile({
     ? getPhaseStyles(effectivePhase, type, fallOffset, clearRotate, spawnOffset, col)
     : {};
   const selectionStyle = getSelectionStyles(isSelected, selectionIndex, selectionTotal);
+  const isSweeping = activationEffect === BOARD_SWEEP_EFFECT;
+  const sweepStyle: CSSProperties | undefined = isSweeping
+    ? ({ '--farewell-delay': `${sweepDelayMs ?? 0}ms`, '--farewell-rot': (col ?? 0) % 2 === 0 ? '9deg' : '-9deg' } as CSSProperties)
+    : undefined;
   // Narrow willChange to the property the current phase actually animates — avoid forcing
   // unnecessary compositor layers for idle tiles.
   let willChangeValue: string | undefined;
@@ -180,6 +187,7 @@ export const BlastTile = memo(function BlastTile({
         type !== 'standard' ? `blast-tile-${type}` : '',
         liveActivationEffect === 'tile-earned' || liveActivationEffect === 'diamond-spawn' ? 'blast-tile-earned' : '',
         RARE_LETTERS.has(letter.toUpperCase()) ? 'blast-rare-letter' : '',
+        isSweeping ? (reducedMotion ? 'blast-tile-farewell-still' : 'blast-tile-farewell') : '',
         isComboPreview ? 'blast-combo-preview' : '',
         isCascadeHighlight ? 'blast-tile-cascade-highlight' : '',
         isNearMiss ? 'ring-2 ring-neo-lime/80 animate-pulse' : '',
@@ -191,6 +199,7 @@ export const BlastTile = memo(function BlastTile({
         ...phaseStyle,
         ...(gemKind && effectivePhase === 'clearing' ? { background: `radial-gradient(circle, ${GEM_PALETTE[gemKind].light} 0%, ${GEM_PALETTE[gemKind].dark} 100%)` } : {}),
         ...selectionStyle,
+        ...sweepStyle,
         ...(willChangeValue && { willChange: willChangeValue }),
         containerType: 'inline-size',
       }}
@@ -275,6 +284,7 @@ export const BlastTile = memo(function BlastTile({
   prev.spawnOffset === next.spawnOffset &&
   prev.isNearMiss === next.isNearMiss &&
   prev.activationEffect === next.activationEffect &&
+  prev.sweepDelayMs === next.sweepDelayMs &&
   prev.isComboPreview === next.isComboPreview &&
   prev.blastPreview === next.blastPreview &&
   prev.selectionIndex === next.selectionIndex &&
