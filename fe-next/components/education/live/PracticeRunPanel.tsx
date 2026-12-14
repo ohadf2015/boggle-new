@@ -12,6 +12,8 @@ import { useRegisterHeaderAudioControl } from '@/contexts/NavigationContext';
 import { cn } from '@/lib/utils';
 import { practiceSeatPath } from '@/lib/education/classroomLivePath';
 import { NB_BLOCK, NB_SMALL } from '@/components/teacher/nb/nbStyles';
+import { useLiveClassroomGameInfo } from '@/hooks/useLiveClassroomGameInfo';
+import { PracticeClassLinkStrip } from './PracticeClassLinkStrip';
 import type { Translate } from './eduLiveStyles';
 
 interface PracticeRunPanelProps {
@@ -25,14 +27,19 @@ interface PracticeRunPanelProps {
   onOpenChange: (open: boolean) => void;
   onExit: () => void;
   t: Translate;
+  /** Set by the dev preview only; the live page reads the room's class from its record. */
+  classroomId?: string | null;
 }
 
-export function PracticeRunPanel({ gameCode, language, joined, started, ended, open, onOpenChange, onExit, t }: PracticeRunPanelProps) {
+export function PracticeRunPanel({ gameCode, language, joined, started, ended, open, onOpenChange, onExit, t, classroomId: classroomIdProp }: PracticeRunPanelProps) {
   const [frameKey, setFrameKey] = useState(0);
   const [timedOut, setTimedOut] = useState(false);
   const [hasStarted, setHasStarted] = useState(started);
   if (started && !hasStarted) setHasStarted(true);
   useRegisterHeaderAudioControl();
+  // Which class this practice is for: the strip emails that class's link for the real lesson.
+  const roomClassId = useLiveClassroomGameInfo(gameCode, classroomIdProp === undefined)?.classroomId ?? null;
+  const classroomId = classroomIdProp === undefined ? roomClassId : classroomIdProp;
 
   useEffect(() => {
     const reload = () => {
@@ -93,6 +100,7 @@ export function PracticeRunPanel({ gameCode, language, joined, started, ended, o
             </button>
           </div>
         </header>
+        {classroomId && <PracticeClassLinkStrip key={classroomId} classroomId={classroomId} t={t} />}
         <div className="relative min-h-0 flex-1">
           <iframe
             key={frameKey}

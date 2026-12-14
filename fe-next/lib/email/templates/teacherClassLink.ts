@@ -14,6 +14,8 @@ interface Args {
   classLanguage: string | null;
   /** The join link's QR modules; null sends the email without the code picture. */
   qr: QrMatrix | null;
+  /** 'auto': sent by itself right after the class was made (own footnote, src=auto on teacher links). */
+  trigger?: 'tap' | 'auto';
 }
 
 const BODY = 'Arial,Helvetica,sans-serif';
@@ -28,10 +30,10 @@ function joinBlock(qr: QrMatrix | null, joinUrl: string, joinDisplay: string, sc
 <p dir="ltr" style="margin:0;font-family:${BODY};font-size:15px;color:${NEO_COLORS.ink};text-align:center;">${escapeHtml(orOpen)} <a href="${escapeHtml(joinUrl)}" style="color:${NEO_COLORS.ink};font-weight:700;text-decoration:underline;">${escapeHtml(joinDisplay)}</a></p></div>`;
 }
 
-export function teacherClassLink({ fullName, locale, className, joinCode, classroomId, classLanguage, qr }: Args) {
+export function teacherClassLink({ fullName, locale, className, joinCode, classroomId, classLanguage, qr, trigger = 'tap' }: Args) {
   const lang: TeacherLocale = CLASS_LINK_COPY[locale] ? locale : 'en';
   const c = CLASS_LINK_COPY[lang];
-  const urls = classLinkUrls({ locale: lang, classLanguage, classroomId, joinCode, className });
+  const urls = classLinkUrls({ locale: lang, classLanguage, classroomId, joinCode, className, trigger });
 
   const html = renderNeoEmail({
     lang,
@@ -52,7 +54,7 @@ export function teacherClassLink({ fullName, locale, className, joinCode, classr
     cta: { label: c.cta, href: urls.gameUrl },
     secondary: { label: c.secondary, href: urls.sheetUrl },
     signoff: c.signoff,
-    footnote: c.footnote,
+    footnote: trigger === 'auto' ? c.footnoteAuto : c.footnote,
   });
 
   return { subject: c.subject(className), html, replyTo: TEACHER_EMAIL_REPLY_TO };

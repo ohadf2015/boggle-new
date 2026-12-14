@@ -23942,6 +23942,11 @@ const he = {
   // @eduLiveRoom:start
   "eduLiveRoom": {
     "practice": {
+      "classLink": {
+        "title": "מוכנים לכיתה האמיתית?",
+        "body": "קבלו במייל את הקישור לכיתה, קוד QR וצעדים למשחק הראשון.",
+        "hide": "להסתיר"
+      },
       "seatName": "תלמיד לתרגול",
       "title": "לנסות כתלמיד",
       "show": "לנסות כתלמיד",

@@ -23981,6 +23981,11 @@ const ja = {
   // @eduLiveRoom:start
   "eduLiveRoom": {
     "practice": {
+      "classLink": {
+        "title": "本番のクラスの準備はできましたか？",
+        "body": "クラスリンク、QRコード、最初のゲームの手順をメールで受け取れます。",
+        "hide": "閉じる"
+      },
       "seatName": "練習用の生徒",
       "title": "生徒として試す",
       "show": "生徒として試す",

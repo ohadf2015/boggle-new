@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { z } from 'zod';
@@ -16,10 +16,13 @@ import { emitTeacherFunnelStep } from '@/lib/education/teacherFunnelStepServer';
 import { EDUCATION_LANGUAGES } from '@/lib/supabase/education/types';
 import { parseCapDetail } from '@/lib/education/capDetail';
 import { classCreatedWhileAtStudentCap } from '@/lib/education/atCapWorkaround';
+import { autoSendClassLink } from '@/lib/education/classLinkAutoSend';
 
 const createClassroomSchema = z.object({
   name: z.string().trim().min(1).max(100),
   language: z.enum(EDUCATION_LANGUAGES),
+  /** The page language, for the automatic class-link email; the class's own language stays `language`. */
+  uiLocale: z.string().max(10).optional().nullable(),
 });
 
 /**
@@ -57,7 +60,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, language } = parsed.data;
+    const { name, language, uiLocale } = parsed.data;
 
     // Check subscription tier limits
     const capCheck = await canCreateClass(user.id);
@@ -182,6 +185,16 @@ export async function POST(request: NextRequest) {
       /* analytics must never fail class creation */
     }
 
+    // New teachers leave before Teacher Home; email the class link now, after the response so creation stays fast.
+    runAfterResponse(() => autoSendClassLink({
+      admin: createAdminClient(),
+      user: { id: user.id, email: user.email },
+      room: { id: classroom.id, name: classroom.name ?? name, join_code: classroom.join_code ?? null, language: classroom.language ?? language },
+      classesBefore: classroomsBeforeInsert,
+      locale: uiLocale,
+      isTestAccount,
+    }));
+
     return NextResponse.json(
       {
         data: classroom,
@@ -196,5 +209,15 @@ export async function POST(request: NextRequest) {
       { error: 'Internal server error' },
       { status: 500 }
     );
+  }
+}
+
+/** Runs after the response is sent; outside a request scope (tests, scripts) it runs detached. Never throws. */
+function runAfterResponse(task: () => Promise<unknown>): void {
+  const run = () => task().catch((err) => logger.error('classroom create: post-create task failed:', err));
+  try {
+    after(run);
+  } catch {
+    void run();
   }
 }

@@ -15,6 +15,8 @@ export interface ClassLinkCopy {
   secondary: string;
   signoff: string;
   footnote: string;
+  /** Sent by itself right after the class was made. */
+  footnoteAuto: string;
   dir: 'ltr' | 'rtl';
 }
 
@@ -38,6 +40,7 @@ export const CLASS_LINK_COPY: Record<TeacherLocale, ClassLinkCopy> = {
     secondary: 'Print join slips for the class',
     signoff: 'Have a great first lesson! Ohad from LexiClash',
     footnote: 'You get this because you asked for your class link on LexiClash.',
+    footnoteAuto: 'You get this because you just made a class on LexiClash.',
     dir: 'ltr',
   },
   he: {
@@ -59,6 +62,7 @@ export const CLASS_LINK_COPY: Record<TeacherLocale, ClassLinkCopy> = {
     secondary: 'להדפיס פתקי הצטרפות לכיתה',
     signoff: 'שיעור ראשון מוצלח! אוהד מ-LexiClash',
     footnote: 'קיבלתם את המייל כי ביקשתם את הקישור לכיתה ב-LexiClash.',
+    footnoteAuto: 'קיבלתם את המייל כי יצרתם עכשיו כיתה ב-LexiClash.',
     dir: 'rtl',
   },
   es: {
@@ -80,6 +84,7 @@ export const CLASS_LINK_COPY: Record<TeacherLocale, ClassLinkCopy> = {
     secondary: 'Imprimir fichas para entrar',
     signoff: '¡Que vaya genial la primera clase! Ohad, de LexiClash',
     footnote: 'Te llega porque pediste el enlace de tu clase en LexiClash.',
+    footnoteAuto: 'Te llega porque acabas de crear una clase en LexiClash.',
     dir: 'ltr',
   },
   sv: {
@@ -101,6 +106,7 @@ export const CLASS_LINK_COPY: Record<TeacherLocale, ClassLinkCopy> = {
     secondary: 'Skriv ut lappar till klassen',
     signoff: 'Lycka till med första lektionen! Ohad på LexiClash',
     footnote: 'Du får det här för att du bad om din klasslänk på LexiClash.',
+    footnoteAuto: 'Du får det här för att du just skapade en klass på LexiClash.',
     dir: 'ltr',
   },
   ja: {
@@ -122,6 +128,7 @@ export const CLASS_LINK_COPY: Record<TeacherLocale, ClassLinkCopy> = {
     secondary: '参加用カードを印刷する',
     signoff: '最初の授業がうまくいきますように！ LexiClashのOhadより',
     footnote: 'LexiClashでクラスリンクをリクエストされたため、このメールをお送りしています。',
+    footnoteAuto: 'LexiClashでクラスを作成されたため、このメールをお送りしています。',
     dir: 'ltr',
   },
   ru: {
@@ -143,6 +150,7 @@ export const CLASS_LINK_COPY: Record<TeacherLocale, ClassLinkCopy> = {
     secondary: 'Распечатать карточки для входа',
     signoff: 'Удачного первого урока! Охад из LexiClash',
     footnote: 'Вы получили это письмо, потому что запросили ссылку на класс в LexiClash.',
+    footnoteAuto: 'Вы получили это письмо, потому что только что создали класс в LexiClash.',
     dir: 'ltr',
   },
 };
