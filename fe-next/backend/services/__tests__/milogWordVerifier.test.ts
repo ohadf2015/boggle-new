@@ -425,7 +425,7 @@ describe('MilogWordVerifier', () => {
       await verifyWordOnMilog('בית');
 
       expect(mockRedisSetex).toHaveBeenCalledWith(
-        expect.stringContaining('milog:בית'),
+        'milog:v2:בית',
         expect.any(Number),
         expect.any(String)
       );
@@ -561,7 +561,7 @@ describe('MilogWordVerifier', () => {
 
       await invalidateMilogCache('שלום');
 
-      expect(mockRedisDel).toHaveBeenCalledWith('milog:שלום');
+      expect(mockRedisDel).toHaveBeenCalledWith('milog:v2:שלום', 'milog:שלום');
     });
 
     it('should handle Redis errors gracefully', async () => {

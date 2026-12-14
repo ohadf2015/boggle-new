@@ -4,6 +4,13 @@
  */
 
 /**
+ * Bump whenever parsing rules change. Cached Milog results are keyed by this
+ * version, so a result produced by an older parser is never reused: the
+ * Dec 13 fix kept reading 7-day-old results from the broken parser.
+ */
+export const MILOG_PARSER_VERSION = 2;
+
+/**
  * Word type classification from Milog HTML
  */
 export type MilogWordType =
