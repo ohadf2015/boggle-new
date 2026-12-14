@@ -77,7 +77,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Get class reports for your new class — {price}/mo',
       access_trial_live: {
-        title: 'Keep your class reports: keep Teacher Pro after your free trial',
+        title: 'Keep your class reports: keep Teacher Pro after your free access ends',
         body: 'On {date} your who-struggled reports, word mastery and CSV export lock again unless you keep Teacher Pro.',
       },
       access_trial_ended: {
@@ -96,7 +96,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Try Teacher Pro free with your new class',
       access_trial_live: {
-        title: 'Keep Teacher Pro after your free trial',
+        title: 'Keep Teacher Pro after your free access ends',
         body: 'Your class reports, word mastery and CSV export stay on after {date}.',
       },
       access_trial_ended: {
@@ -117,7 +117,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'דוחות כיתה לכיתה החדשה — {price} לחודש',
       access_trial_live: {
-        title: 'שומרים על דוחות הכיתה: ממשיכים עם פרו למורים אחרי תקופת הניסיון',
+        title: 'שומרים על דוחות הכיתה: ממשיכים עם פרו למורים אחרי שהגישה החינמית מסתיימת',
         body: 'ב־{date} דוחות "מי התקשה", שליטה במילים וייצוא ל־CSV יינעלו שוב, אלא אם תמשיכו עם פרו למורים.',
       },
       access_trial_ended: {
@@ -136,7 +136,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'נסו את פרו למורים בחינם עם הכיתה החדשה',
       access_trial_live: {
-        title: 'ממשיכים עם פרו למורים אחרי תקופת הניסיון',
+        title: 'ממשיכים עם פרו למורים אחרי שהגישה החינמית מסתיימת',
         body: 'דוחות הכיתה, שליטה במילים וייצוא ל־CSV נשארים פתוחים גם אחרי {date}.',
       },
       access_trial_ended: {
@@ -157,7 +157,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Informes de clase para tu nueva clase — {price}/mes',
       access_trial_live: {
-        title: 'Conserva tus informes de clase: sigue con Teacher Pro después de tu prueba gratis',
+        title: 'Conserva tus informes de clase: sigue con Teacher Pro cuando termine tu acceso gratis',
         body: 'El {date} tus informes de dificultades, el dominio de palabras y la exportación CSV se bloquean de nuevo si no sigues con Teacher Pro.',
       },
       access_trial_ended: {
@@ -176,7 +176,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Prueba Teacher Pro gratis con tu nueva clase',
       access_trial_live: {
-        title: 'Sigue con Teacher Pro después de tu prueba gratis',
+        title: 'Sigue con Teacher Pro cuando termine tu acceso gratis',
         body: 'Tus informes de clase, el dominio de palabras y la exportación CSV siguen activos después del {date}.',
       },
       access_trial_ended: {
@@ -197,7 +197,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Klassrapporter för din nya klass — {price}/mån',
       access_trial_live: {
-        title: 'Behåll dina klassrapporter: behåll Teacher Pro efter din gratisperiod',
+        title: 'Behåll dina klassrapporter: behåll Teacher Pro när din kostnadsfria åtkomst tar slut',
         body: 'Den {date} låses rapporterna, ordbehärskning och CSV-export igen om du inte behåller Teacher Pro.',
       },
       access_trial_ended: {
@@ -216,7 +216,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Prova Teacher Pro gratis med din nya klass',
       access_trial_live: {
-        title: 'Behåll Teacher Pro efter din gratisperiod',
+        title: 'Behåll Teacher Pro när din kostnadsfria åtkomst tar slut',
         body: 'Dina klassrapporter, ordbehärskning och CSV-export finns kvar efter {date}.',
       },
       access_trial_ended: {
@@ -237,7 +237,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: '新しいクラスにクラスレポートを — 月{price}',
       access_trial_live: {
-        title: 'クラスレポートを残す：無料トライアル後もTeacher Proを続ける',
+        title: 'クラスレポートを残す：無料アクセス終了後もTeacher Proを続ける',
         body: '{date}以降、Teacher Proを続けないと「つまずいた生徒」レポート、単語の習熟度、CSV書き出しは再びロックされます。',
       },
       access_trial_ended: {
@@ -256,7 +256,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: '新しいクラスでTeacher Proを無料で試す',
       access_trial_live: {
-        title: '無料トライアル後もTeacher Proを続ける',
+        title: '無料アクセス終了後もTeacher Proを続ける',
         body: 'クラスレポート、単語の習熟度、CSV書き出しは{date}以降もそのまま使えます。',
       },
       access_trial_ended: {
@@ -277,7 +277,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Отчёты для вашего нового класса — {price}/мес',
       access_trial_live: {
-        title: 'Сохраните отчёты по классу: сохраните Teacher Pro после бесплатного периода',
+        title: 'Сохраните отчёты по классу: сохраните Teacher Pro после окончания бесплатного доступа',
         body: '{date} отчёты «кому было трудно», освоение слов и экспорт в CSV снова закроются, если не сохранить Teacher Pro.',
       },
       access_trial_ended: {
@@ -296,7 +296,7 @@ const COPY: Record<string, Record<ProCopyVariant, VariantCopy>> = {
       },
       never_trialed_class_created: 'Попробуйте Teacher Pro бесплатно с новым классом',
       access_trial_live: {
-        title: 'Сохраните Teacher Pro после бесплатного периода',
+        title: 'Сохраните Teacher Pro после окончания бесплатного доступа',
         body: 'Отчёты по классу, освоение слов и экспорт в CSV останутся после {date}.',
       },
       access_trial_ended: {

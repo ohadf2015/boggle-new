@@ -172,9 +172,9 @@ describe('UpgradePlanCards inside the free access trial', () => {
 
   it('asks to keep Pro after the free trial instead of a second 14-day trial', () => {
     setup('free', { showTrial: true, accessTrialEndsAt: soon() });
-    expect(screen.getByTestId('pricing-trial-cta')).toHaveTextContent('Keep Teacher Pro after my trial');
+    expect(screen.getByTestId('pricing-trial-cta')).toHaveTextContent('Keep Teacher Pro after my free access ends');
     const card = screen.getByTestId('plan-card-pro');
-    expect(card).toHaveTextContent('$9/mo starts when your trial ends');
+    expect(card).toHaveTextContent('$9/mo starts when your free access ends');
     expect(card).toHaveTextContent('Free until');
     expect(card).not.toHaveTextContent('eg2Pro.plans.trialCta');
     expect(card).not.toHaveTextContent('eg2Pro.plans.trialBadge');

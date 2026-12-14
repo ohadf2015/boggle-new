@@ -19,7 +19,7 @@ describe('keepAfterTrialCopy', () => {
       expect(c.note).toContain('$9');
       expect(c.note).not.toMatch(/14/);
     }
-    expect(keepAfterTrialCopy('en', END).note).toBe('$9/mo starts when your trial ends (Nov 7) · Cancel anytime');
+    expect(keepAfterTrialCopy('en', END).note).toBe('$9/mo starts when your free access ends (Nov 7) · Cancel anytime');
   });
 
   it('isolates the price and date inside Hebrew', () => {

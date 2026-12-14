@@ -85,9 +85,9 @@ describe('ResultsTeacherProTrialCard', () => {
     pro.accessTrialExpires = new Date(Date.now() + 6 * 24 * 60 * 60 * 1000).toISOString();
     render(<ResultsTeacherProTrialCard language="en" />);
     const card = screen.getByTestId('results-teacher-pro-trial-card');
-    expect(card).toHaveTextContent('Keep Teacher Pro after your free trial');
-    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Keep Teacher Pro after my trial');
-    expect(card).toHaveTextContent('$9/mo starts when your trial ends');
+    expect(card).toHaveTextContent('Keep Teacher Pro after your free access ends');
+    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Keep Teacher Pro after my free access ends');
+    expect(card).toHaveTextContent('$9/mo starts when your free access ends');
     expect(card).toHaveTextContent('Cancel anytime');
     expect(card).not.toHaveTextContent('14-day');
   });
@@ -252,13 +252,13 @@ describe('ResultsTeacherProTrialCard server-side (cookie-independent) impression
     pro.accessTrialExpires = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString();
     render(<ResultsTeacherProTrialCard language="sv" />);
     expect(posts()).toEqual([
-      { placement: 'classroom_results', locale: 'sv', cta: 'teacher_pro_trial', offer: 'keep_after_trial', stage: 'rendered' },
+      { placement: 'classroom_results', locale: 'sv', cta: 'teacher_pro_trial', offer: 'keep_after_free_access', stage: 'rendered' },
     ]);
     act(() => observers.forEach((o) => o.cb([{ isIntersecting: true, intersectionRatio: 1 }])));
     act(() => observers.forEach((o) => o.cb([{ isIntersecting: true, intersectionRatio: 1 }])));
     expect(posts()).toEqual([
-      { placement: 'classroom_results', locale: 'sv', cta: 'teacher_pro_trial', offer: 'keep_after_trial', stage: 'rendered' },
-      { placement: 'classroom_results', locale: 'sv', cta: 'teacher_pro_trial', offer: 'keep_after_trial', stage: 'viewed' },
+      { placement: 'classroom_results', locale: 'sv', cta: 'teacher_pro_trial', offer: 'keep_after_free_access', stage: 'rendered' },
+      { placement: 'classroom_results', locale: 'sv', cta: 'teacher_pro_trial', offer: 'keep_after_free_access', stage: 'viewed' },
     ]);
   });
 
@@ -322,13 +322,13 @@ describe('ResultsTeacherProTrialCard copy A/B (edu_pro_copy_v1)', () => {
     expect(card).toHaveTextContent('Try Teacher Pro free for 14 days');
   });
 
-  it('variant a inside the access trial still says keep Teacher Pro after the free trial, no new trial', async () => {
+  it('variant a inside the access trial still says keep Teacher Pro after the free access ends, no new trial', async () => {
     auth.user = { id: await idFor('a') };
     pro.accessTrialExpires = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
     render(<ResultsTeacherProTrialCard language="en" />);
     const card = screen.getByTestId('results-teacher-pro-trial-card');
-    expect(card).toHaveTextContent('keep Teacher Pro after your free trial');
-    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Keep Teacher Pro after my trial');
+    expect(card).toHaveTextContent('keep Teacher Pro after your free access ends');
+    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Keep Teacher Pro after my free access ends');
     expect(card).not.toHaveTextContent(/14-day|Start your/);
   });
 

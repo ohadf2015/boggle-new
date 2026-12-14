@@ -93,7 +93,7 @@ describe('TeacherTrialEndingCard', () => {
     expect(card).toHaveTextContent('Keep class reports for $9/mo.');
     expect(card).not.toHaveTextContent('14-day');
     const cta = screen.getByTestId('teacher-trial-ending-cta');
-    expect(cta).toHaveTextContent('Keep Teacher Pro after your free trial');
+    expect(cta).toHaveTextContent('Keep Teacher Pro after your free access ends');
     expect(cta.getAttribute('href')).toBe('/en/teacher/upgrade?source=trial_ending_card');
   });
 
@@ -147,7 +147,7 @@ describe('TeacherTrialEndingCard', () => {
     expect(posts().map((p) => p.stage)).toEqual(['rendered']);
     expect(posts()[0]).toMatchObject({
       placement: 'trial_ending_card',
-      offer: 'keep_after_trial',
+      offer: 'keep_after_free_access',
       stage: 'rendered',
       locale: 'en',
     });

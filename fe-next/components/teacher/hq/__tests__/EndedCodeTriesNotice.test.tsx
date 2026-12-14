@@ -51,11 +51,11 @@ describe('<EndedCodeTriesNotice> — students who tried to join after the game e
     expect(link.textContent).toMatch(/14/);
   });
 
-  it('Given a teacher inside the free access trial, Then the Pro line says keep Teacher Pro after the trial (no second trial)', async () => {
+  it('Given a teacher inside the free access trial, Then the Pro line says keep Teacher Pro after the free access ends (no second trial)', async () => {
     tries(2);
     render(<EndedCodeTriesNotice classroomId="c1" pro={free({ accessTrialExpires: new Date(Date.now() + 5 * DAY).toISOString() })} />);
     expect(await screen.findByTestId('hq-late-join-pro')).toHaveAttribute('data-offer', 'keep_after_trial');
-    expect(screen.getByTestId('teacher-pro-offer-compact').textContent).toMatch(/Keep Teacher Pro after my trial/);
+    expect(screen.getByTestId('teacher-pro-offer-compact').textContent).toMatch(/Keep Teacher Pro after my free access ends/);
   });
 
   it('Given a teacher whose access trial ended, Then the Pro line is the straight $9/mo ask with no trial', async () => {

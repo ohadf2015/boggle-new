@@ -142,15 +142,15 @@ describe('ClassReportButton (round results, free teacher)', () => {
     expect(reports.reportProOfferClick).toHaveBeenLastCalledWith(expect.objectContaining({ placement: 'class_report_button', format: 'report_teaser', offer: 'trial' }));
   });
 
-  it('inside the free access trial: keep Teacher Pro after the free trial, no new trial', () => {
+  it('inside the free access trial: keep Teacher Pro after the free access ends, no new trial', () => {
     pro.accessTrialExpires = new Date(Date.now() + 5 * DAY).toISOString();
     render(<ClassReportButton language="en" underHalf={1} bars={[20]} />);
     const teaser = screen.getByTestId('class-report-teaser');
     expect(teaser).toHaveAttribute('data-offer', 'keep_after_trial');
-    expect(teaser).toHaveTextContent(/Keep Teacher Pro after your free trial/i);
+    expect(teaser).toHaveTextContent(/Keep Teacher Pro after your free access ends/i);
     expect(teaser).not.toHaveTextContent(/14-day|Start your/);
     // The access trial opens the report right now, so the teaser links to it instead of calling it locked.
-    expect(teaser).toHaveTextContent('Your class report is open during your free trial');
+    expect(teaser).toHaveTextContent('Your class report is open during your free access');
     expect(screen.getByTestId('class-report-teaser-open')).toHaveAttribute('href', '/en/teacher/reports');
     // One action per Pro slot: while the report is open, no second upgrade link competes with it.
     expect(screen.queryByTestId('class-report-teaser-cta')).toBeNull();

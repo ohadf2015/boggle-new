@@ -28,12 +28,23 @@ export function reportProCtaClick(args: { placement: string; locale: string; cta
 export type ProOfferStage = 'rendered' | 'viewed';
 export type ProOfferKind = 'trial' | 'keep_after_trial' | 'paid';
 
+/**
+ * Value of the `offer` property on edu_pro_offer_* events. A teacher inside the
+ * free ACCESS window is reported as `keep_after_free_access`, distinct from the
+ * Polar trial (`trial`). The UI variant name stays `keep_after_trial`.
+ */
+export type ProOfferEventValue = ProOfferKind | 'keep_after_free_access';
+export function offerEventValue(offer: ProOfferKind): ProOfferEventValue {
+  return offer === 'keep_after_trial' ? 'keep_after_free_access' : offer;
+}
+
 type OfferArgs = { placement: string; locale: string; cta: string; offer: ProOfferKind; format?: ProOfferFormat };
 
 /** `format` rides on the body only when it is not the default full card (older payloads stay byte-identical). */
 function body<T extends OfferArgs>(args: T): Omit<T, 'format'> & { format?: ProOfferFormat } {
   const { format, ...rest } = args;
-  return format && format !== 'card' ? { ...rest, format } : rest;
+  const mapped = { ...rest, offer: offerEventValue(rest.offer) };
+  return format && format !== 'card' ? { ...mapped, format } : mapped;
 }
 
 /**
