@@ -128,13 +128,34 @@ describe('RivalPingButton', () => {
     await waitFor(() => expect(screen.getByText('rivalPings.error.blocked')).toBeTruthy());
   });
 
-  it('reports from the ... menu', async () => {
+  it('asks what happened before reporting, then files that pick once', async () => {
     render(<RivalPingButton {...props} />);
     fireEvent.click(screen.getByRole('button', { name: 'rivalPings.more' }));
     fireEvent.click(screen.getByRole('menuitem', { name: 'rivalPings.report' }));
 
-    await waitFor(() => expect(reportRival).toHaveBeenCalledWith('them'));
+    expect(reportRival).not.toHaveBeenCalled();
+    expect(screen.getByTestId('rival-report-sheet')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'rivalPings.reportSheet.spam' }));
+
+    await waitFor(() => expect(reportRival).toHaveBeenCalledWith('them', 'spam'));
     await waitFor(() => expect(screen.getByText('rivalPings.reported')).toBeTruthy());
+    fireEvent.click(screen.getByRole('button', { name: 'rivalPings.more' }));
+    expect(screen.queryByRole('menuitem', { name: 'rivalPings.report' })).toBeNull();
+  });
+
+  it('lets the player cancel the report or block instead', async () => {
+    render(<RivalPingButton {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'rivalPings.more' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'rivalPings.report' }));
+    fireEvent.click(screen.getByRole('button', { name: 'rivalPings.reportSheet.cancel' }));
+    expect(screen.queryByTestId('rival-report-sheet')).toBeNull();
+    expect(reportRival).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'rivalPings.more' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'rivalPings.report' }));
+    fireEvent.click(screen.getByRole('button', { name: 'rivalPings.reportSheet.blockInstead|Noam' }));
+    await waitFor(() => expect(blockUser).toHaveBeenCalledWith('them'));
+    expect(reportRival).not.toHaveBeenCalled();
   });
 
   it('renders nothing on classroom screens', () => {

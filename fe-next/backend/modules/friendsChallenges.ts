@@ -9,6 +9,7 @@ import { getSupabase } from './supabaseServer';
 import logger from '../utils/logger';
 import type { Challenge } from '@/shared/types/friends';
 import { areFriends } from './friendsRelations';
+import { isAdminRestricted } from './socialRestrictionGate';
 import { broadcastToUser } from '../utils/socialHelpers';
 import { notifyChallengeResult } from './pushNotificationTriggers';
 
@@ -53,6 +54,10 @@ export async function sendChallenge(
     const isFriend = await areFriends(challengerId, challengedId);
     if (!isFriend) {
       return { success: false, errorCode: 'NOT_FRIENDS' };
+    }
+
+    if (await isAdminRestricted(challengerId, challengedId, 'challenge')) {
+      return { success: false, errorCode: 'USER_BLOCKED' };
     }
 
     const supabase = getSupabase();

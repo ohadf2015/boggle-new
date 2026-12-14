@@ -1,30 +1,26 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { fetchWithAuth } from '@/utils/authFetch';
 import { viewerTimeZone } from '@/lib/admin/viewerTimeZone';
-import type { PlayerReport } from '@/lib/admin/playerReports';
+import type { ReportCase } from '@/lib/admin/reportCases';
+import { ReportCaseCard } from './ReportCaseCard';
+import type { ActRequest } from './ReportCaseActions';
 
 type Filter = 'all' | 'pending' | 'reviewed' | 'actioned' | 'dismissed';
 const FILTERS: Filter[] = ['all', 'pending', 'reviewed', 'actioned', 'dismissed'];
-
-const STATUS_STYLE: Record<string, string> = {
-  pending: 'bg-neo-yellow text-neo-black',
-  reviewed: 'bg-neo-cyan text-neo-black',
-  actioned: 'bg-neo-lime text-neo-black',
-  dismissed: 'bg-slate-600 text-neo-white',
-};
+const ACT_DONE_KEY: Record<string, string> = { warn: 'aWarn', mute_pings: 'aMute', contact_block: 'aContact', suspend: 'aSuspend', ban: 'aBan' };
 
 export function PlayerReportsQueue() {
   const { t, language } = useLanguage();
   const tt = t as (k: string, p?: Record<string, string | number>) => string;
-  const [filter, setFilter] = useState<Filter>('all');
-  const [items, setItems] = useState<PlayerReport[] | null>(null);
+  const [filter, setFilter] = useState<Filter>('pending');
+  const [items, setItems] = useState<ReportCase[] | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ key: string; text: string; actionId: string | null } | null>(null);
   const [tz, setTz] = useState('UTC');
 
   useEffect(() => {
@@ -53,69 +49,87 @@ export function PlayerReportsQueue() {
     void load();
   }, [load]);
 
-  const setStatus = async (id: string, status: string) => {
-    if (busy) return;
-    setBusy(id);
+  const run = async (key: string, req: () => Promise<Response>, errorKey: string): Promise<Record<string, unknown> | null> => {
+    if (busy) return null;
+    setBusy(key);
+    setError(null);
     try {
-      const res = await fetchWithAuth('/api/admin/reports', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, status }),
-      });
+      const res = await req();
       if (!res.ok) throw new Error(String(res.status));
+      const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
       await load();
+      return body;
     } catch {
-      setError(tt('admin.playerReports.updateError'));
+      setError(tt(errorKey));
+      return null;
     } finally {
       setBusy(null);
     }
   };
 
-  const fmt = (iso: string) => {
+  const setStatus = async (c: ReportCase, status: string) => {
+    const done = await run(
+      c.key,
+      () => fetchWithAuth('/api/admin/reports', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: c.reportIds, status }) }),
+      'admin.playerReports.updateError',
+    );
+    if (done) setToast(null);
+  };
+
+  const act = async (c: ReportCase, req: ActRequest) => {
+    if (!c.reported) return;
+    const body = {
+      action: req.action,
+      days: req.days,
+      targetId: c.reported.id,
+      otherId: req.action === 'contact_block' ? c.reporter?.id : undefined,
+      reportIds: c.reportIds,
+    };
+    const done = await run(
+      c.key,
+      () => fetchWithAuth('/api/admin/reports/actions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+      'admin.playerReports.actionError',
+    );
+    if (done) {
+      const what = tt(`admin.playerReports.${ACT_DONE_KEY[req.action]}`, { other: c.reporter?.name ?? '' });
+      setToast({ key: c.key, text: tt('admin.playerReports.done', { what }), actionId: typeof done.actionId === 'string' ? done.actionId : null });
+    }
+  };
+
+  const undo = async (actionId: string) => {
+    const done = await run(actionId, () => fetchWithAuth(`/api/admin/reports/actions?id=${actionId}`, { method: 'DELETE' }), 'admin.playerReports.actionError');
+    if (done) setToast(null);
+  };
+
+  const format = (iso: string, withTime: boolean) => {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
     try {
       return new Intl.DateTimeFormat(language, {
         timeZone: tz,
-        year: 'numeric',
+        year: withTime ? undefined : 'numeric',
         month: 'short',
         day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
+        ...(withTime ? { hour: '2-digit', minute: '2-digit', second: '2-digit' } : {}),
       }).format(d);
     } catch {
       return d.toISOString();
     }
   };
 
-  const reasonLabel = (r: string) => {
-    const key = { harassment: 'rHarassment', spam: 'rSpam', inappropriate: 'rInappropriate', other: 'rOther' }[r];
-    return key ? tt(`admin.playerReports.${key}`) : r;
-  };
-  const typeLabel = (r: string) => {
-    const key = { user: 'tUser', direct_message: 'tDm', room_chat: 'tRoom' }[r];
-    return key ? tt(`admin.playerReports.${key}`) : r;
-  };
-  const statusLabel = (s: string) => (FILTERS.includes(s as Filter) && s !== 'all' ? tt(`admin.playerReports.${s}`) : s);
-
-  const person = (p: PlayerReport['reported']) =>
-    p ? (
-      <Link href={`/${language}/admin/players/${p.id}`} className="font-bold text-neo-cyan hover:underline" data-testid="report-person-link">
-        {p.name}
-      </Link>
-    ) : (
-      <span className="text-slate-400">{tt('admin.playerReports.deletedPlayer')}</span>
-    );
+  // A toast follows its case: after an action the reports leave "pending", so keep it on the filtered list too.
+  const toastFor = (c: ReportCase) => (toast && toast.key === c.key ? toast : null);
+  const orphanToast = toast && items && !items.some((c) => c.key === toast.key) ? toast : null;
 
   return (
-    <div className="mx-auto max-w-6xl p-6" data-testid="player-reports">
+    <div className="mx-auto max-w-3xl p-4 sm:p-6" data-testid="player-reports">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-3xl font-extrabold text-neo-white">{tt('admin.playerReports.title')}</h1>
           <p className="mt-1 text-sm text-slate-400">{tt('admin.playerReports.subtitle')}</p>
           <p className="mt-0.5 text-xs text-slate-500">{tt('admin.playerReports.tzNote', { tz })}</p>
         </div>
-        <button type="button" onClick={() => void load()} className="rounded bg-neo-lime px-3 py-1 text-sm font-bold text-neo-navy">
+        <button type="button" onClick={() => void load()} className="min-h-[40px] rounded-lg border-2 border-neo-black bg-neo-lime px-3 py-1 text-sm font-black text-neo-black shadow-hard-lg">
           {tt('admin.playerReports.refresh')}
         </button>
       </div>
@@ -129,9 +143,7 @@ export function PlayerReportsQueue() {
             aria-selected={filter === f}
             data-testid={`reports-filter-${f}`}
             onClick={() => setFilter(f)}
-            className={`rounded-full border-2 px-3 py-1 text-sm font-bold ${
-              filter === f ? 'border-neo-lime bg-neo-lime text-neo-navy' : 'border-slate-600 text-neo-white'
-            }`}
+            className={`min-h-[40px] rounded-full border-2 px-3 py-1 text-sm font-bold ${filter === f ? 'border-neo-lime bg-neo-lime text-neo-navy' : 'border-slate-600 text-neo-white'}`}
           >
             {tt(`admin.playerReports.${f}`)}
             {counts[f] !== undefined ? <span className="ms-1 opacity-70">({counts[f]})</span> : null}
@@ -139,78 +151,38 @@ export function PlayerReportsQueue() {
         ))}
       </div>
 
-      {error ? <p className="mt-3 text-sm text-neo-pink">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm font-bold text-neo-pink" role="alert">{error}</p> : null}
+      {orphanToast ? (
+        <div role="status" className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-neo-black px-3 py-2 text-sm text-neo-white">
+          <span>✓ {orphanToast.text}</span>
+          {orphanToast.actionId ? (
+            <button type="button" disabled={!!busy} onClick={() => void undo(orphanToast.actionId!)} className="min-h-[36px] font-black text-neo-lime">
+              {tt('admin.playerReports.undo')}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
-      <div className="mt-4 grid gap-3">
+      <div className="mt-4 grid gap-4">
         {items === null ? (
           <div className="p-6 text-center text-slate-400">…</div>
         ) : items.length === 0 ? (
           <div className="p-6 text-center text-slate-400">{tt('admin.playerReports.empty')}</div>
         ) : (
-          items.map((r) => (
-            <article key={r.id} data-testid="report-card" className="rounded-neo border-2 border-slate-700 bg-neo-navy-light p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`rounded px-2 py-0.5 text-xs font-bold ${r.reason === 'harassment' ? 'bg-neo-pink text-neo-black' : 'bg-slate-600 text-neo-white'}`}>
-                  {reasonLabel(r.reason)}
-                </span>
-                <span className="rounded bg-neo-navy px-2 py-0.5 text-xs text-slate-300">{typeLabel(r.targetType)}</span>
-                <span className={`rounded px-2 py-0.5 text-xs font-bold ${STATUS_STYLE[r.status] ?? 'bg-slate-600 text-neo-white'}`}>{statusLabel(r.status)}</span>
-                <time dateTime={r.createdAt} className="ms-auto text-xs text-slate-400">{fmt(r.createdAt)}</time>
-              </div>
-
-              <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
-                <div className="flex gap-2">
-                  <dt className="text-slate-400">{tt('admin.playerReports.reporter')}:</dt>
-                  <dd>{person(r.reporter)}</dd>
-                </div>
-                <div className="flex gap-2">
-                  <dt className="text-slate-400">{tt('admin.playerReports.reported')}:</dt>
-                  <dd>{person(r.reported)}</dd>
-                </div>
-                {r.gameCode ? (
-                  <div className="flex gap-2">
-                    <dt className="text-slate-400">{tt('admin.playerReports.room')}:</dt>
-                    <dd className="font-mono text-neo-white">{r.gameCode}</dd>
-                  </div>
-                ) : null}
-                {r.context ? (
-                  <div className="flex gap-2">
-                    <dt className="text-slate-400">{tt('admin.playerReports.context')}:</dt>
-                    <dd dir="auto" className="text-neo-white">{r.context}</dd>
-                  </div>
-                ) : null}
-              </dl>
-
-              {r.excerpt ? (
-                <blockquote dir="auto" data-testid="report-excerpt" className="mt-3 rounded border-s-4 border-neo-pink bg-neo-navy px-3 py-2 text-sm text-neo-white">
-                  {r.excerpt.senderName ? <span className="font-bold">{r.excerpt.senderName}: </span> : null}
-                  {r.excerpt.text}
-                </blockquote>
-              ) : null}
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                {r.status !== 'reviewed' ? (
-                  <button type="button" disabled={busy === r.id} onClick={() => void setStatus(r.id, 'reviewed')} className="rounded border-2 border-neo-cyan px-3 py-1 text-xs font-bold text-neo-cyan disabled:opacity-50">
-                    {tt('admin.playerReports.markReviewed')}
-                  </button>
-                ) : null}
-                {r.status !== 'actioned' ? (
-                  <button type="button" disabled={busy === r.id} onClick={() => void setStatus(r.id, 'actioned')} className="rounded border-2 border-neo-lime px-3 py-1 text-xs font-bold text-neo-lime disabled:opacity-50">
-                    {tt('admin.playerReports.markActioned')}
-                  </button>
-                ) : null}
-                {r.status !== 'dismissed' ? (
-                  <button type="button" disabled={busy === r.id} onClick={() => void setStatus(r.id, 'dismissed')} className="rounded border-2 border-slate-500 px-3 py-1 text-xs font-bold text-slate-300 disabled:opacity-50">
-                    {tt('admin.playerReports.markDismissed')}
-                  </button>
-                ) : null}
-                {r.status !== 'pending' ? (
-                  <button type="button" disabled={busy === r.id} onClick={() => void setStatus(r.id, 'pending')} className="rounded border-2 border-slate-500 px-3 py-1 text-xs font-bold text-slate-300 disabled:opacity-50">
-                    {tt('admin.playerReports.reopen')}
-                  </button>
-                ) : null}
-              </div>
-            </article>
+          items.map((c) => (
+            <ReportCaseCard
+              key={c.key}
+              c={c}
+              tt={tt}
+              language={language}
+              fmt={(iso) => format(iso, true)}
+              fmtDay={(iso) => format(iso, false)}
+              busy={busy !== null}
+              toast={toastFor(c)}
+              onStatus={(cc, s) => void setStatus(cc, s)}
+              onAct={(cc, r) => void act(cc, r)}
+              onUndo={(id) => void undo(id)}
+            />
           ))
         )}
       </div>

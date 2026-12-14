@@ -62,6 +62,10 @@ const NEXT_ADMIN_BODY_ROUTES: string[] = [
   // inside the same handler that timeout wraps. Prefix covers
   // /api/admin/teacher-pro and /api/admin/teacher-pro/:id/revoke.
   '/api/admin/teacher-pro',
+  // Player reports: PATCH /api/admin/reports (status) and POST /api/admin/reports/actions
+  // (warn, mute, suspend...) read request.json(). Missing from this list, every status
+  // button on the reports page hung and no report ever left "pending".
+  '/api/admin/reports',
 ];
 
 // Same bug class as NEXT_ADMIN_BODY_ROUTES, outside /api/admin: Next.js App

@@ -34,6 +34,20 @@ describe('POST /api/rivals/report', () => {
     expect(reportUser).toHaveBeenCalledWith('me', THEM, 'harassment', 'rival_ping');
   });
 
+  it.each([
+    ['mean', 'harassment'],
+    ['spam', 'spam'],
+    ['other', 'other'],
+  ])('files what the player picked (%s) as the reason', async (what, reason) => {
+    expect((await read(await POST(req({ targetUserId: THEM, what })))).status).toBe(200);
+    expect(reportUser).toHaveBeenCalledWith('me', THEM, reason, 'rival_ping');
+  });
+
+  it('rejects an unknown pick', async () => {
+    expect((await read(await POST(req({ targetUserId: THEM, what: 'bored' })))).status).toBe(400);
+    expect(reportUser).not.toHaveBeenCalled();
+  });
+
   it('requires sign-in', async () => {
     vi.mocked(getAuthedUser).mockResolvedValue(null);
     const { status } = await read(await POST(req({ targetUserId: THEM })));

@@ -8,7 +8,7 @@ const calls: Array<[string, string, unknown[]]> = [];
 function chain(table: string) {
   const next = results[table]?.shift() ?? { data: [], error: null };
   const c: Record<string, unknown> = {};
-  for (const m of ['select', 'order', 'limit', 'eq', 'in', 'update']) {
+  for (const m of ['select', 'order', 'limit', 'eq', 'in', 'update', 'or', 'like', 'not']) {
     c[m] = (...args: unknown[]) => {
       calls.push([table, m, args]);
       return c;
@@ -83,13 +83,25 @@ describe('GET /api/admin/reports', () => {
     expect(calls).toContainEqual(['user_reports', 'order', ['created_at', { ascending: false }]]);
     expect(body.items).toHaveLength(1);
     expect(body.items[0]).toMatchObject({
+      reportIds: [ID],
       reason: 'harassment',
       status: 'pending',
       context: 'rival_ping',
       reporter: { id: REPORTER, name: 'Nia' },
       reported: { id: TARGET, name: 'milo' },
+      flags: { noContact: true },
     });
     expect(body.counts).toMatchObject({ all: 3, pending: 2, reviewed: 1 });
+  });
+
+  it('shows an error rather than empty context when a lookup fails', async () => {
+    results = {
+      user_reports: [{ data: [row()], error: null }, { data: [], error: null }],
+      friend_messages: [{ data: null, error: { message: 'timeout' } }],
+    };
+    const res = await GET(get());
+    expect(res.status).toBe(500);
+    expect((await res.json()).error).toContain('messages');
   });
 
   it('filters by a valid status and rejects an unknown one', async () => {
@@ -109,7 +121,7 @@ describe('GET /api/admin/reports', () => {
         { data: [], error: null },
       ],
       profiles: [{ data: [], error: null }],
-      friend_messages: [{ data: [{ id: DM, message: 'dm text' }], error: null }],
+      friend_messages: [{ data: [], error: null }, { data: [{ id: DM, message: 'dm text' }], error: null }],
     };
     const body = await (await GET(get())).json();
     expect(body.items[0].excerpt).toEqual({ text: 'dm text', senderName: null });
@@ -131,7 +143,7 @@ describe('PATCH /api/admin/reports', () => {
   });
 
   it('marks a report reviewed and stamps reviewed_at', async () => {
-    results = { user_reports: [{ data: { id: ID, status: 'reviewed', reviewed_at: 'x' }, error: null }] };
+    results = { user_reports: [{ data: [{ id: ID, status: 'reviewed', reviewed_at: 'x' }], error: null }] };
     const res = await PATCH(patch({ id: ID, status: 'reviewed' }));
     expect(res.status).toBe(200);
     const upd = calls.find((c) => c[1] === 'update');
@@ -139,8 +151,15 @@ describe('PATCH /api/admin/reports', () => {
     expect((upd?.[2][0] as { reviewed_at: string | null }).reviewed_at).toBeTruthy();
   });
 
+  it('updates every report of a grouped case in one call', async () => {
+    const SECOND = '66666666-6666-4666-8666-666666666666';
+    results = { user_reports: [{ data: [{ id: ID }, { id: SECOND }], error: null }] };
+    expect((await PATCH(patch({ ids: [ID, SECOND], status: 'dismissed' }))).status).toBe(200);
+    expect(calls).toContainEqual(['user_reports', 'in', ['id', [ID, SECOND]]]);
+  });
+
   it('reopening clears reviewed_at; unknown id is 404', async () => {
-    results = { user_reports: [{ data: null, error: null }] };
+    results = { user_reports: [{ data: [], error: null }] };
     expect((await PATCH(patch({ id: ID, status: 'pending' }))).status).toBe(404);
     const upd = calls.find((c) => c[1] === 'update');
     expect((upd?.[2][0] as { reviewed_at: string | null }).reviewed_at).toBeNull();

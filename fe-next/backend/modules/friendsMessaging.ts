@@ -7,6 +7,7 @@ import { getSupabase } from './supabaseServer';
 import logger from '../utils/logger';
 import type { Message } from '@/shared/types/friends';
 import { areFriends, isBlocked } from './friendsRelations';
+import { isAdminRestricted } from './socialRestrictionGate';
 
 /**
  * Send a message to a friend
@@ -24,6 +25,11 @@ export async function sendMessage(
 
     // Social Apps policy: a block must sever messaging even if a stale friendship row lingers.
     if (await isBlocked(senderId, recipientId)) {
+      return { success: false, errorCode: 'USER_BLOCKED' };
+    }
+
+    // An admin suspension or contact block reads like a block to the sender.
+    if (await isAdminRestricted(senderId, recipientId, 'message')) {
       return { success: false, errorCode: 'USER_BLOCKED' };
     }
 

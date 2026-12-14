@@ -1,26 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import { buildPlayerReports, isReportStatus, type ReportRow } from '../playerReports';
+import { isReportStatus, isUuid, personName } from '../playerReports';
 
-const base: ReportRow = {
-  id: 'r1', reporter_id: 'a', target_user_id: 'b', target_type: 'user', target_ref: null, game_code: null,
-  message_snapshot: null, reason: 'harassment', context: null, status: 'pending', created_at: '2026-12-01T00:00:00Z',
-  reviewed_at: null, admin_notes: null,
-};
-
-describe('buildPlayerReports', () => {
-  it('falls back to a short id when a profile has no name, and null when there is no id', () => {
-    const [r] = buildPlayerReports([{ ...base, reporter_id: null, target_user_id: 'abcdef1234' }], [], []);
-    expect(r.reporter).toBeNull();
-    expect(r.reported).toEqual({ id: 'abcdef1234', name: 'abcdef12' });
+describe('playerReports helpers', () => {
+  it('prefers display_name over username, and null when there is neither', () => {
+    expect(personName({ username: 'u', display_name: 'Display' })).toBe('Display');
+    expect(personName({ username: 'u', display_name: ' ' })).toBe('u');
+    expect(personName(undefined)).toBeNull();
   });
 
-  it('prefers display_name over username', () => {
-    const [r] = buildPlayerReports([base], [{ id: 'a', username: 'u', display_name: 'Display' }], []);
-    expect(r.reporter?.name).toBe('Display');
-  });
-
-  it('validates statuses', () => {
+  it('validates statuses and ids', () => {
     expect(isReportStatus('reviewed')).toBe(true);
     expect(isReportStatus('resolved')).toBe(false);
+    expect(isUuid('11111111-1111-4111-8111-111111111111')).toBe(true);
+    expect(isUuid('nope')).toBe(false);
   });
 });
