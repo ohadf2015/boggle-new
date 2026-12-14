@@ -5,7 +5,9 @@ import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { captureApiError } from '@/utils/sentry';
 import { reportUser } from '@/backend/modules/reportManager';
 
-const Body = z.object({ targetUserId: z.string().uuid() });
+// What the player picked in the report sheet. Missing = an older client, filed as harassment.
+const WHAT_TO_REASON = { mean: 'harassment', spam: 'spam', other: 'other' } as const;
+const Body = z.object({ targetUserId: z.string().uuid(), what: z.enum(['mean', 'spam', 'other']).optional() });
 
 export async function POST(request: NextRequest) {
   try {
@@ -18,7 +20,8 @@ export async function POST(request: NextRequest) {
     const parsed = Body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'invalid_request' }, { status: 400 });
 
-    const result = await reportUser(user.id, parsed.data.targetUserId, 'harassment', 'rival_ping');
+    const reason = WHAT_TO_REASON[parsed.data.what ?? 'mean'];
+    const result = await reportUser(user.id, parsed.data.targetUserId, reason, 'rival_ping');
     if (!result.success) {
       const status = result.errorCode === 'CANNOT_REPORT_SELF' ? 400 : 503;
       return NextResponse.json({ error: status === 400 ? 'self' : 'unavailable' }, { status });

@@ -43,6 +43,8 @@ type Dict = Record<string, string>;
 // stable post-i18n refactor.
 export const PUSH_STRINGS: Record<PushLocale, Dict> = {
   en: {
+    'moderation.warn.title': 'A note from LexiClash',
+    'moderation.warn.body': 'Another player reported how you reached out to them. Please keep pings and messages friendly.',
     'friendRequest.title': 'New friend request',
     'friendRequest.body': '{sender} wants to be friends',
     'friendAccepted.title': 'You have a new friend',
@@ -123,6 +125,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'challengeResult.body': 'Friend challenge vs {opponent}',
   },
   he: {
+    'moderation.warn.title': 'הודעה מלקסיקלאש',
+    'moderation.warn.body': 'שחקן אחר דיווח על הפניות שקיבל ממך. כדאי לשמור על פינגים והודעות נעימים.',
     'friendRequest.title': 'בקשת חברות חדשה',
     'friendRequest.body': 'בקשת חברות מ-{sender}',
     'friendAccepted.title': 'בקשת החברות אושרה',
@@ -203,6 +207,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'challengeResult.body': 'אתגר חברים מול {opponent}',
   },
   sv: {
+    'moderation.warn.title': 'Ett meddelande från LexiClash',
+    'moderation.warn.body': 'En annan spelare har rapporterat hur du kontaktade dem. Håll pingar och meddelanden vänliga.',
     'friendRequest.title': 'Ny vänförfrågan',
     'friendRequest.body': '{sender} vill bli vän med dig',
     'friendAccepted.title': 'Du har en ny vän',
@@ -283,6 +289,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'challengeResult.body': 'Vänutmaning mot {opponent}',
   },
   ja: {
+    'moderation.warn.title': 'LexiClashからのお知らせ',
+    'moderation.warn.body': 'ほかのプレイヤーから、あなたからの連絡について報告がありました。ピンやメッセージは気持ちよく送ってね。',
     'friendRequest.title': 'フレンド申請',
     'friendRequest.body': '{sender}さんからフレンド申請が届いたよ',
     'friendAccepted.title': 'フレンドになったよ',
@@ -363,6 +371,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'challengeResult.body': '{opponent}さんとのフレンド対戦',
   },
   es: {
+    'moderation.warn.title': 'Un aviso de LexiClash',
+    'moderation.warn.body': 'Otro jugador informó sobre cómo te pusiste en contacto. Mantén los toques y mensajes amables.',
     'friendRequest.title': 'Nueva solicitud de amistad',
     'friendRequest.body': '{sender} te envió una solicitud de amistad',
     'friendAccepted.title': 'Solicitud aceptada',
@@ -443,6 +453,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
     'challengeResult.body': 'Reto entre amigos contra {opponent}',
   },
   ru: {
+    'moderation.warn.title': 'Сообщение от LexiClash',
+    'moderation.warn.body': 'Другой игрок пожаловался на твои пинги или сообщения. Пожалуйста, пиши дружелюбно.',
     'friendRequest.title': 'Заявка в друзья',
     'friendRequest.body': '{sender} хочет добавить тебя в друзья',
     'friendAccepted.title': 'Новый друг',

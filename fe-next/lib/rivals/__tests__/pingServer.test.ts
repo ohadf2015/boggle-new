@@ -33,6 +33,16 @@ describe('checkPingAllowed', () => {
     expect(result).toEqual({ ok: true, senderName: 'Maya' });
   });
 
+  it('refuses a sender an admin has restricted, without saying why', async () => {
+    const d = db({ moderation_actions: () => ({ data: [{ action_type: 'mute_pings', expires_at: null, other_player_id: null }], error: null }) });
+    expect(await checkPingAllowed(d.client, ME, THEM, NOW)).toMatchObject({ ok: false, code: 'not_allowed', status: 403 });
+  });
+
+  it('refuses when the restriction lookup fails', async () => {
+    const d = db({ moderation_actions: () => ({ data: null, error: { message: 'down' } }) });
+    expect(await checkPingAllowed(d.client, ME, THEM, NOW)).toMatchObject({ ok: false, code: 'unavailable', status: 503 });
+  });
+
   it('rejects pinging yourself', async () => {
     expect(await checkPingAllowed(db().client, ME, ME, NOW)).toMatchObject({ ok: false, code: 'self', status: 400 });
   });

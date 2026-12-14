@@ -100,3 +100,10 @@ describe('shouldExpressParseJsonBody: Next.js body routes under Express prefixes
     expect(shouldExpressParseJsonBody(path)).toBe(true);
   });
 });
+
+describe('shouldExpressParseJsonBody — admin player reports', () => {
+  it('does NOT pre-parse the report status PATCH or the report actions POST', () => {
+    expect(shouldExpressParseJsonBody('/api/admin/reports')).toBe(false);
+    expect(shouldExpressParseJsonBody('/api/admin/reports/actions')).toBe(false);
+  });
+});

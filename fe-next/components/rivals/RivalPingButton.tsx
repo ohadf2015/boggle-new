@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import posthog from '@/lib/analytics/lazyPosthog';
-import { pingErrorKey, reportRival, sendRivalPing } from '@/lib/rivals/pingClient';
+import { pingErrorKey, reportRival, sendRivalPing, type ReportWhat } from '@/lib/rivals/pingClient';
 import { pingsFor, type PingSituation, type RivalPingErrorCode, type RivalPingId } from '@/lib/rivals/pings';
 import { blockUser } from '@/utils/friends';
 import { RivalPingPicker } from './RivalPingPicker';
@@ -35,11 +35,13 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [pickerOpen, setPickerOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [reported, setReported] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const closeSheets = () => {
     setPickerOpen(false);
     setMenuOpen(false);
+    setReportOpen(false);
   };
 
   if (context === 'edu') return null;
@@ -65,16 +67,26 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
   };
 
   const block = async () => {
-    setMenuOpen(false);
+    closeSheets();
     const result = await blockUser(targetUserId);
     if (!result.success) return;
     posthog.capture('rival_ping_blocked', { context });
     setStatus({ kind: 'refused', code: 'blocked' });
   };
 
-  const report = async () => {
+  // Report asks what happened first: a one-tap report right after a ping was filed by mistake more than once.
+  const openReport = () => {
     setMenuOpen(false);
-    if (await reportRival(targetUserId)) setReported(true);
+    setReportOpen(true);
+    posthog.capture('rival_report_opened', { context });
+  };
+
+  const report = async (what: ReportWhat) => {
+    setReportOpen(false);
+    if (await reportRival(targetUserId, what)) {
+      setReported(true);
+      posthog.capture('rival_report_sent', { context, what });
+    }
   };
 
   const refusal = status.kind === 'refused' ? status.code : null;
@@ -138,8 +150,30 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
             <button role="menuitem" type="button" onClick={block} className="min-h-[44px] px-3 text-start font-bold text-neo-black hover:bg-neo-cream">
               {t('rivalPings.block', { name: targetName })}
             </button>
-            <button role="menuitem" type="button" onClick={report} className="min-h-[44px] border-t-2 border-neo-black px-3 text-start font-bold text-neo-red hover:bg-neo-cream">
-              {t('rivalPings.report')}
+            {!reported && (
+              <button role="menuitem" type="button" onClick={openReport} className="min-h-[44px] border-t-2 border-neo-black px-3 text-start font-bold text-neo-red hover:bg-neo-cream">
+                {t('rivalPings.report')}
+              </button>
+            )}
+          </div>
+        </PingSheet>
+      )}
+
+      {reportOpen && (
+        <PingSheet testId="rival-report-sheet" label={t('rivalPings.reportSheet.title', { name: targetName })} onClose={closeSheets}>
+          <p className="text-base font-black text-neo-black">{t('rivalPings.reportSheet.title', { name: targetName })}</p>
+          <p className="mt-1 text-sm text-neo-black/70">{t('rivalPings.reportSheet.hint')}</p>
+          <div className="mt-3 flex flex-col gap-2">
+            {(['mean', 'spam', 'other'] as const).map((what) => (
+              <button key={what} type="button" onClick={() => void report(what)} className={`${chip} w-full justify-start bg-neo-white text-neo-black`}>
+                {t(`rivalPings.reportSheet.${what}`)}
+              </button>
+            ))}
+            <button type="button" onClick={() => void block()} className={`${chip} w-full justify-start bg-neo-cyan text-neo-black`}>
+              {t('rivalPings.reportSheet.blockInstead', { name: targetName })}
+            </button>
+            <button type="button" onClick={closeSheets} className="min-h-[44px] font-bold text-neo-black underline">
+              {t('rivalPings.reportSheet.cancel')}
             </button>
           </div>
         </PingSheet>

@@ -5,6 +5,7 @@ import { grantCountLadder, type RpcClient } from '@/backend/modules/achievements
 import { COUNT_LADDERS } from '@/backend/modules/achievements/progressionAchievements';
 import type { IncomingPingView } from './pingClient';
 import { shieldedIds } from './shielded';
+import { socialRestriction } from '@/lib/moderation/restrictions';
 import {
   RIVAL_PING_DAILY_LIMIT,
   RIVAL_PING_ENTITY_PREFIX,
@@ -42,7 +43,7 @@ export async function checkPingAllowed(db: Db, senderId: string, targetId: strin
   if (senderId === targetId) return fail('self', 400);
 
   const pair = [senderId, targetId];
-  const [profiles, blocks, students, consents, sent] = await Promise.all([
+  const [profiles, blocks, students, consents, sent, restricted] = await Promise.all([
     db.from('profiles').select('id, display_name, username, birth_year').in('id', pair),
     db
       .from('friends')
@@ -60,8 +61,13 @@ export async function checkPingAllowed(db: Db, senderId: string, targetId: strin
       .gte('created_at', new Date(now.getTime() - DAY_MS).toISOString())
       .order('created_at', { ascending: false })
       .limit(RIVAL_PING_DAILY_LIMIT + 5),
+    socialRestriction(db, senderId, targetId, 'ping', now),
   ]);
-  if (profiles.error || blocks.error || students.error || consents.error || sent.error) return fail('unavailable', 503);
+  if (profiles.error || blocks.error || students.error || consents.error || sent.error || restricted.error) {
+    return fail('unavailable', 503);
+  }
+  // An admin restriction (suspended, pings muted, or kept away from this player) reads as a generic refusal.
+  if (restricted.restriction) return fail('not_allowed', 403);
 
   const rows = (profiles.data ?? []) as ProfileRow[];
   const target = rows.find((r) => r.id === targetId);

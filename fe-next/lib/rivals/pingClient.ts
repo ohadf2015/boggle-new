@@ -47,12 +47,14 @@ export async function fetchIncomingPings(): Promise<IncomingPingView[]> {
   }
 }
 
-export async function reportRival(targetUserId: string): Promise<boolean> {
+export type ReportWhat = 'mean' | 'spam' | 'other';
+
+export async function reportRival(targetUserId: string, what: ReportWhat = 'mean'): Promise<boolean> {
   try {
     const res = await fetch('/api/rivals/report', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ targetUserId }),
+      body: JSON.stringify({ targetUserId, what }),
     });
     return res.ok;
   } catch {

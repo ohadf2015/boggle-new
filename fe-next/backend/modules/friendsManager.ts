@@ -8,6 +8,7 @@
 
 import { getSupabase } from './supabaseServer';
 import { areFriends, isBlocked, isValidUserId, pairFilter } from './friendsRelations';
+import { isAdminRestricted } from './socialRestrictionGate';
 
 export { areFriends, isBlocked, isValidUserId };
 import logger from '../utils/logger';
@@ -73,6 +74,10 @@ export async function sendFriendRequest(
 
     if (!isValidUserId(fromUserId) || !isValidUserId(toUserId)) {
       return { success: false, errorCode: 'VALIDATION_FAILED', message: 'Invalid user ID' };
+    }
+
+    if (await isAdminRestricted(fromUserId, toUserId, 'friend_request')) {
+      return { success: false, errorCode: 'USER_BLOCKED', message: 'Cannot send request to this user' };
     }
 
     const supabase = getSupabase();
