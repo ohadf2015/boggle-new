@@ -155,7 +155,7 @@ async function roundEarnsReward(db: SupabaseLike, userId: string, mode: QuickMod
     if (r.error) logger.error('QUICK_PLAY', `reward check failed for ${userId}: ${r.error.message}`);
   }
   if ((sameBoard.count ?? 0) > 0 || (recent.count ?? 0) > 0) {
-    logger.warn('QUICK_PLAY', `no reward for ${userId}: ${(sameBoard.count ?? 0) > 0 ? 'replayed board' : 'too soon'} (${mode})`);
+    logger.info('QUICK_PLAY', `no reward for ${userId}: ${(sameBoard.count ?? 0) > 0 ? 'replayed board' : 'too soon'} (${mode})`);
     return false;
   }
   return true;
