@@ -197,10 +197,10 @@ export default async function HebrewMultiplayerWordGamePage({ params }: PageProp
         </p>
       </Section>
 
-      <Section title="הוראות סקראבל בעברית, בקצרה">
+      <Section title="הוראות סקריבל בעברית, בקצרה">
         <Prose>
           <p>
-            יש שכותבים סקריבל או סקרבל, וזה אותו משחק. משחקים בו שניים עד ארבעה, וכל אחד שולף בהתחלה שבע אותיות
+            יש שכותבים סקראבל או סקרבל, וזה אותו משחק. משחקים בו שניים עד ארבעה, וכל אחד שולף בהתחלה שבע אותיות
             מהשקית.
           </p>
           <ol className="list-decimal space-y-2 ps-6">
