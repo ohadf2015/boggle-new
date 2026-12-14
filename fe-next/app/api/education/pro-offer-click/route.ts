@@ -15,7 +15,8 @@ import { PRO_COPY_EXPERIMENT, PRO_COPY_PLACEMENTS, proCopyVariant } from '@/lib/
  * Sent with keepalive/sendBeacon so the tap never waits on it. Anonymous callers
  * and unknown placements record nothing. Always 204.
  */
-const OFFERS = new Set(['trial', 'keep_after_trial', 'paid']);
+// `keep_after_trial` is still accepted from tabs opened before the rename.
+const OFFERS = new Set(['trial', 'keep_after_trial', 'keep_after_free_access', 'paid']);
 const LOCALE_RE = /^[a-z]{2}(-[A-Za-z]{2})?$/;
 /** card = full offer card (default), link = the compact line once the session cap is used, report_* = the class-report button and its teaser. */
 const FORMATS = new Set(['card', 'link', 'report_button', 'report_teaser']);

@@ -19,7 +19,7 @@ describe('trialEndingCardCopy', () => {
     const en = trialEndingLiveCopy('en', 10, END);
     expect(en.title).toBe('Your trial ends in 10 days');
     expect(en.body).toBe('Keep class reports for $9/mo.');
-    expect(en.cta).toBe('Keep Teacher Pro after your free trial');
+    expect(en.cta).toBe('Keep Teacher Pro after your free access ends');
     expect(en.note).toContain('$9');
     expect(en.cta + en.title + en.body).not.toMatch(/14-day/);
     expect(trialEndingLiveCopy('en', 1, END).title).toBe('Your trial ends today');

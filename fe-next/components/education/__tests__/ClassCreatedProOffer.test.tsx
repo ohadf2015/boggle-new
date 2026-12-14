@@ -179,12 +179,12 @@ describe('ClassCreatedProOffer', () => {
       pro.accessTrialExpires = ends();
       render(<ClassCreatedProOffer />);
       expect(posts('/api/education/pro-offer-impression')).toEqual([
-        expect.objectContaining({ placement: 'class_created', stage: 'rendered', cta: 'teacher_pro_trial', offer: 'keep_after_trial' }),
+        expect.objectContaining({ placement: 'class_created', stage: 'rendered', cta: 'teacher_pro_trial', offer: 'keep_after_free_access' }),
       ]);
       fireEvent.click(screen.getByTestId('class-created-pro-offer-cta'));
       const beacon = (navigator.sendBeacon as unknown as ReturnType<typeof vi.fn>).mock.calls.find(([u]) => u === '/api/education/pro-offer-click');
       expect(JSON.parse(await (beacon![1] as Blob).text())).toEqual(
-        expect.objectContaining({ placement: 'class_created', offer: 'keep_after_trial' }),
+        expect.objectContaining({ placement: 'class_created', offer: 'keep_after_free_access' }),
       );
     });
 

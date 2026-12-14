@@ -58,11 +58,11 @@ describe('proCopyLines', () => {
     expect(proCopyLines('en', 'b', offerFor('en', NEVER), { placement: 'class_created' }).title).toBe('Try Teacher Pro free with your new class');
   });
 
-  it('inside the free access trial both variants say "Keep Teacher Pro after your free trial", never a new trial', () => {
+  it('inside the free access trial both variants say "Keep Teacher Pro after your free access ends", never a new trial', () => {
     const live = LIVE();
     for (const v of ['a', 'b'] as ProCopyVariant[]) {
       const c = proCopyLines('en', v, offerFor('en', live), { accessTrialExpires: live.accessTrialExpires });
-      expect(c.title).toMatch(/Keep Teacher Pro after your free trial/i);
+      expect(c.title).toMatch(/Keep Teacher Pro after your free access ends/i);
       expect(`${c.title} ${c.body}`).not.toMatch(/14[- ]?day|Try Teacher Pro free|Start your/);
       expect(c.body).not.toMatch(/\{date\}/);
     }

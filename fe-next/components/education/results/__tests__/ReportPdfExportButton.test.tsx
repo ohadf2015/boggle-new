@@ -105,7 +105,7 @@ describe('ReportPdfExportButton', () => {
     expect(pdf.downloadReportPdf).not.toHaveBeenCalled();
   });
 
-  it('inside the free access trial: keep Teacher Pro after the free trial, no new trial wording', async () => {
+  it('inside the free access trial: keep Teacher Pro after the free access ends, no new trial wording', async () => {
     pro.accessTrialExpires = new Date(Date.now() + 5 * DAY).toISOString();
     render(<ReportPdfExportButton language="en" summary={summary} players={players} />);
     expect(screen.getByTestId('report-pdf-locked')).toHaveAttribute('data-offer', 'keep_after_trial');

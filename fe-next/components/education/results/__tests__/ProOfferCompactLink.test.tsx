@@ -46,7 +46,7 @@ describe('ProOfferCompactLink impressions', () => {
   it('reports rendered on mount and viewed once half is on screen, with format=link', () => {
     render(
       <ProOfferCompactLink
-        label="Keep Teacher Pro after my trial"
+        label="Keep Teacher Pro after my free access ends"
         placement="dashboard"
         language="en"
         cta="teacher_pro_trial"
@@ -57,7 +57,7 @@ describe('ProOfferCompactLink impressions', () => {
     );
     expect(screen.getByTestId('teacher-pro-offer-compact')).toBeTruthy();
     expect(posts()).toEqual([
-      { placement: 'dashboard', locale: 'en', cta: 'teacher_pro_trial', offer: 'keep_after_trial', format: 'link', stage: 'rendered' },
+      { placement: 'dashboard', locale: 'en', cta: 'teacher_pro_trial', offer: 'keep_after_free_access', format: 'link', stage: 'rendered' },
     ]);
     act(() => observers.forEach((o) => o.cb([{ isIntersecting: true, intersectionRatio: 1 }])));
     expect(posts().map((p) => p.stage)).toEqual(['rendered', 'viewed']);

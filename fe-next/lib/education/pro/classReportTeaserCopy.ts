@@ -37,7 +37,7 @@ const COPY: Record<string, ClassReportTeaserCopy> = {
     bodyNone: 'The report shows how every student did, word by word, and which words to reteach.',
     includes: 'Who struggled · word mastery · CSV export',
     close: 'Close',
-    trialOpenTitle: 'Your class report is open during your free trial',
+    trialOpenTitle: 'Your class report is open during your free access',
     openReport: 'Open the class report',
   },
   he: {
@@ -48,7 +48,7 @@ const COPY: Record<string, ClassReportTeaserCopy> = {
     bodyNone: 'הדוח מראה איך כל תלמיד הצליח, מילה אחר מילה, ואילו מילים כדאי לתרגל שוב.',
     includes: 'מי התקשה · שליטה במילים · ייצוא ל־CSV',
     close: 'סגירה',
-    trialOpenTitle: 'דוח הכיתה פתוח לכם בתקופת הניסיון החינמית',
+    trialOpenTitle: 'דוח הכיתה פתוח לכם בתקופת הגישה החינמית',
     openReport: 'לפתיחת דוח הכיתה',
   },
   es: {
@@ -59,7 +59,7 @@ const COPY: Record<string, ClassReportTeaserCopy> = {
     bodyNone: 'El informe muestra cómo le fue a cada estudiante, palabra por palabra, y qué palabras repasar.',
     includes: 'Quién tuvo dificultades · dominio de palabras · exportación CSV',
     close: 'Cerrar',
-    trialOpenTitle: 'El informe de tu clase está abierto durante tu prueba gratis',
+    trialOpenTitle: 'El informe de tu clase está abierto durante tu acceso gratis',
     openReport: 'Abrir el informe de la clase',
   },
   sv: {
@@ -70,7 +70,7 @@ const COPY: Record<string, ClassReportTeaserCopy> = {
     bodyNone: 'Rapporten visar hur varje elev gick, ord för ord, och vilka ord ni bör öva igen.',
     includes: 'Vem som hade svårt · ordbehärskning · CSV-export',
     close: 'Stäng',
-    trialOpenTitle: 'Klassrapporten är öppen under din gratisperiod',
+    trialOpenTitle: 'Klassrapporten är öppen under din kostnadsfria åtkomst',
     openReport: 'Öppna klassrapporten',
   },
   ja: {
@@ -81,7 +81,7 @@ const COPY: Record<string, ClassReportTeaserCopy> = {
     bodyNone: 'レポートでは生徒一人ひとりの結果を単語ごとに確認でき、復習すべき単語も分かります。',
     includes: 'つまずいた生徒 · 単語の習熟度 · CSVエクスポート',
     close: '閉じる',
-    trialOpenTitle: '無料トライアル中はクラスレポートを見られます',
+    trialOpenTitle: '無料アクセス中はクラスレポートを見られます',
     openReport: 'クラスレポートを開く',
   },
   ru: {
@@ -92,7 +92,7 @@ const COPY: Record<string, ClassReportTeaserCopy> = {
     bodyNone: 'Отчёт покажет результат каждого ученика по словам и какие слова стоит повторить.',
     includes: 'Кому было трудно · освоение слов · экспорт в CSV',
     close: 'Закрыть',
-    trialOpenTitle: 'Во время бесплатного пробного периода отчёт по классу открыт',
+    trialOpenTitle: 'Во время бесплатного доступа отчёт по классу открыт',
     openReport: 'Открыть отчёт по классу',
   },
 };
