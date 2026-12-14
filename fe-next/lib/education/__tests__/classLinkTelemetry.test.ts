@@ -24,6 +24,11 @@ describe('classLinkTelemetry', () => {
     expect(track).toHaveBeenCalledWith('class_link_opened', { classroom_id: 'c1', page: 'game', source: 'email' });
   });
 
+  it('Given the automatic email, When a teacher page opens from it, Then the open says it came from the automatic send', () => {
+    expect(trackClassLinkOpenedFromUrl(new URLSearchParams('classroomId=c1&src=auto&utm_campaign=class_link'), 'sheet')).toBe(true);
+    expect(track).toHaveBeenCalledWith('class_link_opened', { classroom_id: 'c1', page: 'sheet', source: 'email_auto' });
+  });
+
   it('Given any other visit, When the page opens, Then nothing is counted', () => {
     expect(trackClassLinkOpenedFromUrl(new URLSearchParams('utm_campaign=repeat_class'), 'sheet')).toBe(false);
     expect(track).not.toHaveBeenCalled();

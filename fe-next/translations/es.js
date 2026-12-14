@@ -23993,6 +23993,11 @@ const es = {
   // @eduLiveRoom:start
   "eduLiveRoom": {
     "practice": {
+      "classLink": {
+        "title": "¿Listo para tu clase de verdad?",
+        "body": "Recibe por email el enlace de la clase, un código QR y los pasos del primer juego.",
+        "hide": "Ocultar"
+      },
       "seatName": "Estudiante de práctica",
       "title": "Pruébalo como estudiante",
       "show": "Pruébalo como estudiante",

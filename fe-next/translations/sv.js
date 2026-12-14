@@ -23981,6 +23981,11 @@ const sv = {
   // @eduLiveRoom:start
   "eduLiveRoom": {
     "practice": {
+      "classLink": {
+        "title": "Redo för din riktiga klass?",
+        "body": "Få klasslänken, en QR-kod och stegen för första spelet via e-post.",
+        "hide": "Dölj"
+      },
       "seatName": "Övningselev",
       "title": "Testa som elev",
       "show": "Testa som elev",

@@ -8,6 +8,11 @@ import { PracticeRunPanel } from "@/components/education/live/PracticeRunPanel";
 import NavigationContext from "@/contexts/NavigationContext";
 
 vi.mock("howler", () => ({ Howler: { mute: vi.fn() } }));
+const liveInfo = vi.hoisted(() => ({ value: null as { classroomId: string } | null }));
+vi.mock("@/hooks/useLiveClassroomGameInfo", () => ({ useLiveClassroomGameInfo: () => liveInfo.value }));
+vi.mock("@/components/education/live/PracticeClassLinkStrip", () => ({
+  PracticeClassLinkStrip: ({ classroomId }: { classroomId: string }) => <div data-testid="practice-class-link" data-class={classroomId} />,
+}));
 
 const t = (key: string) => key;
 
@@ -16,7 +21,21 @@ function Panel(props: Partial<React.ComponentProps<typeof PracticeRunPanel>>) {
 }
 
 describe("PracticeRunPanel", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    liveInfo.value = null;
+  });
+
+  it("given the practice room belongs to a class, then the class-link band sits under the header for that class", () => {
+    liveInfo.value = { classroomId: "c-9" };
+    render(<Panel />);
+    expect(screen.getByTestId("practice-class-link")).toHaveAttribute("data-class", "c-9");
+  });
+
+  it("given the room's class is not known yet, then no class-link band shows", () => {
+    render(<Panel />);
+    expect(screen.queryByTestId("practice-class-link")).toBeNull();
+  });
 
   it("given a practice run, then the real student page fills the screen as a practice seat, with no new-tab detour", () => {
     render(<Panel />);

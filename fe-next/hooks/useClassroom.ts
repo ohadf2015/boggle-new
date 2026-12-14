@@ -163,7 +163,8 @@ export function useClassrooms(): UseClassroomsReturn {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name, language }),
+        // uiLocale: the language of the automatic class-link email (the page's), not the class's.
+        body: JSON.stringify({ name, language, uiLocale: typeof document !== 'undefined' ? document.documentElement.lang || null : null }),
       });
 
       if (response.status === 403) {

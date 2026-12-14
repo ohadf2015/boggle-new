@@ -71,7 +71,7 @@ export function QuickLaunchProvisioner({ intent, onReady, onOpenFullSetup }: Qui
           const res = await fetch('/api/education/classroom/create', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, language: lang }),
+            body: JSON.stringify({ name, language: lang, uiLocale: latest.current.language }),
           });
           const body = await res.json().catch(() => ({}));
           if (!res.ok) return { success: false, error: body?.message, code: body?.error };

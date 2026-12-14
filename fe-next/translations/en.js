@@ -23010,6 +23010,11 @@ const en = {
   // @eduLiveRoom:start
   "eduLiveRoom": {
     "practice": {
+      "classLink": {
+        "title": "Ready for your real class?",
+        "body": "Get the class link, a QR code and first-game steps by email.",
+        "hide": "Hide"
+      },
       "seatName": "Practice student",
       "title": "Try it as a student",
       "show": "Try it as a student",
