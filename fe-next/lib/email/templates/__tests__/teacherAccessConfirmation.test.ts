@@ -128,12 +128,12 @@ describe('teacherAccessConfirmation email', () => {
   describe('Teacher Pro line (secondary, single-trial wording)', () => {
     const inTrial = () => new Date(Date.now() + 14 * 24 * 3600 * 1000).toISOString();
     const KEEP: Record<string, string> = {
-      en: 'Keep Teacher Pro after my trial',
-      he: 'להמשיך עם פרו למורים אחרי הניסיון',
-      sv: 'Behåll Teacher Pro efter min provperiod',
-      ja: 'トライアル後もTeacher Proを続ける',
-      es: 'Seguir con Teacher Pro después de mi prueba',
-      ru: 'Сохранить Teacher Pro после пробного периода',
+      en: 'Keep Teacher Pro after my free access ends',
+      he: 'להמשיך עם פרו למורים אחרי שהגישה החינמית מסתיימת',
+      sv: 'Behåll Teacher Pro när min kostnadsfria åtkomst tar slut',
+      ja: '無料アクセス終了後もTeacher Proを続ける',
+      es: 'Seguir con Teacher Pro cuando termine mi acceso gratis',
+      ru: 'Сохранить Teacher Pro после окончания бесплатного доступа',
     };
 
     it.each(LOCALES)('%s: in the free access trial asks to keep Pro, with the date and $9, tracked link', (locale) => {
