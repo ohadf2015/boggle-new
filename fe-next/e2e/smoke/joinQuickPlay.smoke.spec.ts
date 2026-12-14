@@ -15,14 +15,20 @@ async function expectNoOverflow(page: Page) {
 }
 
 test.describe('classroom student join (/en/join)', () => {
-  test('code entry renders, advances to nickname, and throws nothing', async ({ page, pageErrors }) => {
+  test('code entry renders, advances to nickname, and throws nothing', async ({ page, pageErrors, consoleErrors }) => {
     const res = await page.goto('/en/join', { waitUntil: 'domcontentloaded' });
     expect(res?.status()).toBeLessThan(400);
     await expect(page.getByTestId('join-code-input')).toBeVisible();
     await expect(page.getByTestId('join-code-cell')).toHaveCount(6);
 
+    // Typed as soon as the field shows, often before the page script runs: a real student on a slow phone does the same.
     await page.getByTestId('join-code-input').fill('ABC123');
-    await expect(page.getByTestId('join-name-step')).toBeVisible();
+    try {
+      await expect(page.getByTestId('join-name-step')).toBeVisible();
+    } catch (err) {
+      const said = [...pageErrors.map((e) => `pageerror: ${e}`), ...consoleErrors];
+      throw new Error(`${(err as Error).message}\nWhat the page reported: ${said.join(' | ') || 'nothing'}`);
+    }
     await expect(page.getByTestId('join-code-chip')).toHaveText('ABC123');
 
     await page.waitForLoadState('load');

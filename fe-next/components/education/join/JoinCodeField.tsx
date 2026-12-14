@@ -7,6 +7,7 @@ import { PressSurface } from '@/components/motion/PressSurface';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { foldJoinCode, joinCodeStripped } from '@/lib/education/joinCodeInput';
 import { extractJoinCode } from './joinCodeFromLink';
+import { JOIN_CODE_INPUT_ATTR, forgetTypedJoinCode, takeTypedJoinCode } from '@/lib/education/joinCodeCapture';
 
 export const JOIN_CODE_LENGTH = 6;
 
@@ -87,7 +88,10 @@ export function JoinCodeField({
   );
 
   const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => applyTyped(e.target.value),
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      forgetTypedJoinCode();
+      applyTyped(e.target.value);
+    },
     [applyTyped]
   );
 
@@ -98,8 +102,13 @@ export function JoinCodeField({
   // can type all six characters before the page has loaded (the phone post-deploy
   // smoke on /en/join failed this way on Dec 11 and Dec 12). Layout effect, so it
   // runs before any re-render can write the empty controlled value over the DOM.
+  //
+  // The DOM is not always enough: React may replace the server field with an empty one
+  // (client-rendering after a hydration mismatch), and a keystroke while the page script
+  // is still loading reaches no handler. The inline capture script kept that typing.
   useLayoutEffect(() => {
-    const typed = inputRef.current?.value ?? '';
+    const captured = takeTypedJoinCode();
+    const typed = inputRef.current?.value || captured;
     if (typed && typed !== value) applyTyped(typed);
     // Mount only: after hydration every keystroke reaches onChange.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -108,6 +117,7 @@ export function JoinCodeField({
   // A paste longer than a code is refused out loud instead of being cut to six.
   const handleNativePaste = useCallback(
     (e: React.ClipboardEvent<HTMLInputElement>) => {
+      forgetTypedJoinCode();
       const raw = e.clipboardData.getData('text');
       const linked = extractJoinCode(raw);
       if (linked) {
@@ -202,6 +212,7 @@ export function JoinCodeField({
             spellCheck={false}
             autoFocus={autoFocus}
             data-testid="join-code-input"
+            {...{ [JOIN_CODE_INPUT_ATTR]: '' }}
             // Transparent, but a real focusable input covering the cells: the
             // software keyboard, the caret and long-press-paste all belong to it.
             className="absolute inset-0 h-full w-full cursor-pointer rounded-neo bg-transparent text-center font-neo-display text-3xl tracking-[0.6em] text-transparent caret-transparent selection:bg-transparent outline-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-neo-cyan"

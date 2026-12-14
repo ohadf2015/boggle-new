@@ -7,9 +7,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 import StudentJoinPageClient from './PageClient';
+import { JoinCodeCaptureScript } from '@/components/education/join/JoinCodeCaptureScript';
 
 export const dynamic = 'force-dynamic';
 
 export default function StudentJoinPage() {
-  return <StudentJoinPageClient />;
+  return (
+    <>
+      <JoinCodeCaptureScript />
+      <StudentJoinPageClient />
+    </>
+  );
 }
