@@ -15412,9 +15412,11 @@ const he = {
       "survival": "הישרדות",
       "silence": "גל שקט"
     },
-    "sugarCrush": {
-      "title": "ריסוק מתוק!"
+    "finale": {
+      "title": "זה כל הלוח!",
+      "subtitle": "לא נשארו מילים למצוא"
     },
+    "freshBoard": "לוח חדש!",
     "moveWarning": {
       "label": "מעט מהלכים!"
     },

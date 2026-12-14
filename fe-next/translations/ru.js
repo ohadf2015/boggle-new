@@ -21360,9 +21360,11 @@ const ru = {
       "survival": "Выживание",
       "silence": "Безмолвная волна"
     },
-    "sugarCrush": {
-      "title": "СЛАДКИЙ КРАХ!"
+    "finale": {
+      "title": "Доска пройдена!",
+      "subtitle": "Слов больше не осталось"
     },
+    "freshBoard": "Новая доска!",
     "moveWarning": {
       "label": "МАЛО ХОДОВ!"
     },

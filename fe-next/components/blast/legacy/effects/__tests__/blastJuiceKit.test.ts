@@ -136,6 +136,21 @@ describe('blastJuiceKit', () => {
     expect(() => kit.destroy()).not.toThrow();
   });
 
+  it('keeps a light look: no RGB split or zoom blur on any punch, and gentle shakes', async () => {
+    const pf = await import('pixi-filters');
+    const eng = makeFakeEngine();
+    const kit = createBlastJuiceKit(eng as any);
+    const seen: unknown[] = [];
+    kit.megaPunch({ cx: 1, cy: 1 }); seen.push(...(eng.camera.filters ?? []));
+    kit.waveClearBurst({ cx: 1, cy: 1 }); seen.push(...(eng.camera.filters ?? []));
+    kit.comboPulse(5); seen.push(...(eng.camera.filters ?? []));
+    expect(seen.some(f => f instanceof (pf as any).RGBSplitFilter)).toBe(false);
+    expect(seen.some(f => f instanceof (pf as any).ZoomBlurFilter)).toBe(false);
+    const maxShake = Math.max(...(eng.shake.shake as any).mock.calls.map((c: any[]) => c[0].intensity));
+    expect(maxShake).toBeLessThanOrEqual(8);
+    kit.destroy();
+  });
+
   describe('prefers-reduced-motion gating', () => {
     it('megaPunch no-ops when motionOk returns false', () => {
       const eng = makeFakeEngine();

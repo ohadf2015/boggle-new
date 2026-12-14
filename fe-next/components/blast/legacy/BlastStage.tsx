@@ -32,9 +32,7 @@ import { LIFT_OK_HOLD_MS } from '@/components/board/boardLift';
 import { BlastEffectsLayer } from './BlastEffectsLayer';
 import { BlastScoreMilestone } from './BlastScoreMilestone';
 import { ComboMilestoneAnnouncement } from '@/components/game/ComboMilestoneAnnouncement';
-import { BlastMicroToast } from './BlastMicroToast';
-import { useBlastMicroAchievements } from './hooks/useBlastMicroAchievements';
-import type { BlastMicroState } from './utils/blastMicroAchievements';
+import { BlastFreshBoardCue } from './BlastFreshBoardCue';
 import type { ScoreFlyEvent } from './BlastScoreFly';
 import { BlastBackground } from './BlastBackground';
 import { cn } from '@/lib/utils';
@@ -125,6 +123,8 @@ interface BlastStageProps {
    *  rivals/roster + found-words), so the board fills the slot and the
    *  closest-rivals panel isn't duplicated. */
   isDesktopCanvas?: boolean;
+  /** MP: bumps each time the server swaps in a fresh board. */
+  freshBoardTick?: number;
   /** Solo round on the MP engine (quick-play): no round shell hosts a mute, so the HUD carries one. */
   ownMute?: boolean;
   // Translation
@@ -186,6 +186,7 @@ export const BlastStage = memo(function BlastStage({
   remainingTime,
   totalTime,
   isDesktopCanvas = false,
+  freshBoardTick = 0,
   ownMute,
   t,
   activeModifier,
@@ -252,28 +253,6 @@ export const BlastStage = memo(function BlastStage({
   // hook sees monotonic stats even though props only carry latest values.
   // gemsCollected / specialTilesCleared / biggestSingleClear stay 0 until
   // engine plumbing exists; their predicates simply never fire (graceful).
-  const microStateRef = useRef<BlastMicroState>({
-    maxCombo: 0,
-    wordsSubmitted: 0,
-    longestWordLen: 0,
-    biggestSingleClear: 0,
-    gemsCollected: 0,
-    specialTilesCleared: 0,
-    wavesCompleted: 0,
-  });
-  microStateRef.current = {
-    ...microStateRef.current,
-    maxCombo: Math.max(microStateRef.current.maxCombo, comboLevel),
-    wordsSubmitted: Math.max(microStateRef.current.wordsSubmitted, wordSubmitCount),
-    longestWordLen: Math.max(microStateRef.current.longestWordLen, lastWordLength),
-    wavesCompleted: Math.max(microStateRef.current.wavesCompleted, Math.max(0, waveNumber - 1)),
-  };
-  // Sprint 1 clarity guard: in-wave micro-achievement toasts disabled — they
-  // pile up over goal banner + combos and read as noise per LLM critique
-  // consensus. Achievements still surface in the end-of-wave summary via
-  // useBlastBadgeUnlocks (a separate path).
-  const { currentId: microId } = useBlastMicroAchievements(microStateRef.current, { enabled: false });
-
   const stage = (
     <div className="flex-1 flex flex-col h-full overflow-hidden supports-[overflow:clip]:overflow-clip relative pb-safe" data-testid="blast-stage">
       {/* Urgency vignette at low moves */}
@@ -283,20 +262,6 @@ export const BlastStage = memo(function BlastStage({
           style={{
             background: 'radial-gradient(ellipse at center, transparent 50%, rgba(255,30,30,0.25) 100%)',
             opacity: movesRemaining <= 1 ? 0.9 : movesRemaining <= 2 ? 0.6 : 0.35,
-          }}
-        />
-      )}
-      {/* Chain vignette — purple/gold escalation during cascades */}
-      {sequencerState?.chainLevel != null && sequencerState.chainLevel >= 1 && (
-        <div
-          className="absolute inset-0 z-30 pointer-events-none transition-opacity duration-300"
-          style={{
-            background: sequencerState.chainLevel >= 4
-              ? 'radial-gradient(ellipse at center, transparent 40%, rgba(255,200,0,0.3) 100%)'
-              : sequencerState.chainLevel >= 2
-              ? 'radial-gradient(ellipse at center, transparent 45%, rgba(139,92,246,0.25) 100%)'
-              : 'radial-gradient(ellipse at center, transparent 55%, rgba(139,92,246,0.12) 100%)',
-            opacity: Math.min(sequencerState.chainLevel * 0.25, 1),
           }}
         />
       )}
@@ -361,11 +326,8 @@ export const BlastStage = memo(function BlastStage({
         className={cn(
           'relative flex-1 flex flex-col items-center justify-center px-2 sm:px-6 py-1 min-h-0',
           !isDesktopCanvas && 'shell:px-0',
-          explosionShake && explosionShake >= 2 ? 'animate-neo-shake' :
-          explosionShake === 1 ? 'animate-neo-wobble' :
-          sequencerState?.chainLevel && sequencerState.chainLevel >= 3 ? 'animate-neo-shake' :
-          sequencerState?.chainLevel && sequencerState.chainLevel >= 2 ? 'animate-neo-wobble' :
-          sequencerState?.phase === 'clearing' ? 'animate-neo-wobble' : '',
+          // Light look: one gentle wobble for big moments, never a hard shake.
+          (explosionShake && explosionShake >= 2) || (sequencerState?.chainLevel ?? 0) >= 3 ? 'animate-neo-wobble' : '',
         )}
         style={{
           transform: explosionShake && explosionShake >= 3
@@ -457,7 +419,9 @@ export const BlastStage = memo(function BlastStage({
         {/* Chain escalation text — scoped within board area */}
         <BlastChainText chainLevel={sequencerState?.chainLevel ?? 0} t={t} />
         <BlastWordPraise wordLength={lastWordLength} submitCount={wordSubmitCount} t={t} delayMs={LIFT_OK_HOLD_MS} suppressed={waveCleared} />
-        <BlastWaveClearText waveCleared={waveCleared} movesRemaining={movesRemaining} t={t} />
+        {/* MP rounds have no waves; the round frame already calls out big moments. */}
+        {!isMultiplayer && <BlastWaveClearText waveCleared={waveCleared} movesRemaining={movesRemaining} t={t} />}
+        <BlastFreshBoardCue tick={freshBoardTick} boardRef={boardContainerRef} t={t} />
       </div>
 
       </div>
@@ -476,9 +440,8 @@ export const BlastStage = memo(function BlastStage({
       <BlastGemCollectFx boardRef={boardContainerRef} gridSize={gridSize} />
 
       {/* Score milestone announcements */}
-      <BlastScoreMilestone score={score} t={t} />
+      {!isMultiplayer && <BlastScoreMilestone score={score} t={t} />}
       <ComboMilestoneAnnouncement comboLevel={comboLevel} />
-      <BlastMicroToast id={microId} t={t} />
 
 
       {/* 5a. Out of moves — mobile only */}
@@ -496,10 +459,9 @@ export const BlastStage = memo(function BlastStage({
               className={cn(
                 'flex items-center justify-center gap-2 px-4 py-2.5',
                 'rounded-neo border-3 border-neo-black shadow-hard',
-                'bg-linear-to-r from-neo-red via-orange-400 to-neo-red',
-                'font-neo-display font-black uppercase tracking-wider text-base text-neo-black',
+                'bg-neo-yellow',
+                'font-neo-display font-black uppercase tracking-wider text-base text-neo-navy',
               )}
-              style={{ boxShadow: '0 0 24px rgba(255,51,102,0.55), 3px 3px 0 #000' }}
             >
               <AlertTriangle className="w-5 h-5 shrink-0" strokeWidth={2.75} />
               <span>{t('blast.outOfMoves')}</span>

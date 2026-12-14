@@ -184,6 +184,21 @@ describe('useBlastGsapTimelines.runLongWordPunch', () => {
   });
 });
 
+// ─── light look ─────────────────────────────────────────────────────────
+describe('useBlastGsapTimelines light look', () => {
+  it('only a soft bloom reaches the screen: no RGB split or zoom blur over the letters', () => {
+    const { deps } = makeDeps();
+    const camera = deps.camera as unknown as { filters: Array<Record<string, unknown>> | null };
+    const { result } = renderHook(() => useBlastGsapTimelines(deps));
+    result.current.runCascadePunch(3);
+    expect(camera.filters).toHaveLength(1);
+    expect(camera.filters![0]).toHaveProperty('bloomScale');
+    result.current.runLongWordPunch(8, 10, 10);
+    expect(camera.filters).toHaveLength(1);
+    expect(camera.filters![0]).toHaveProperty('bloomScale');
+  });
+});
+
 // ─── runWaveClearShower ─────────────────────────────────────────────────
 describe('useBlastGsapTimelines.runWaveClearShower', () => {
   it('builds timeline tracked for unmount', () => {

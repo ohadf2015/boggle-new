@@ -13780,9 +13780,11 @@ const en = {
       "survival": "Survival",
       "silence": "Silent Wave"
     },
-    "sugarCrush": {
-      "title": "SUGAR CRUSH!"
+    "finale": {
+      "title": "That's the board!",
+      "subtitle": "No words left to find"
     },
+    "freshBoard": "Fresh board!",
     "moveWarning": {
       "label": "LOW MOVES!"
     },

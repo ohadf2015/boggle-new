@@ -29,7 +29,8 @@ import { useBlastColorSeeding } from './hooks/useBlastColorSeeding';
 import { BlastStage } from './BlastStage';
 import { BlastLevelIntro } from '@/components/blast/progress/BlastLevelIntro';
 import type { BlastHudProgress } from '@/components/blast/progress/BlastHudProgress';
-import { BlastSugarCrushFinale } from './BlastSugarCrushFinale';
+import { BlastRoundOverBanner } from './BlastRoundOverBanner';
+import { useFreshBoardTick } from './hooks/useFreshBoardTick';
 import { BlastMoveWarningMascot } from './BlastMoveWarningMascot';
 import { BlastFxBridge } from './BlastFxBridge';
 import { type BlastComboType, type SpecialCombo } from './utils/blastCombos';
@@ -43,7 +44,7 @@ import { useBlastCascade } from './hooks/useBlastCascade';
 import { useBlastWordHandler } from './hooks/useBlastWordHandler';
 import { useBlastSessionCoins } from './hooks/useBlastSessionCoins';
 import { useBlastAbandonProgress } from './hooks/useBlastAbandonProgress';
-import { useBlastGameEnd, type DeadEndFinaleTile } from './hooks/useBlastGameEnd';
+import { useBlastGameEnd } from './hooks/useBlastGameEnd';
 import { BlastContinueModal } from './BlastContinueModal';
 import { BlastLoadingGate, useBlastBoardWait } from './BlastLoadingGate';
 import { resolveBlastRecover, BLAST_MAX_LIVES } from './utils/blastLives';
@@ -564,23 +565,6 @@ export function BlastGame({
     explosionShakeTimerRef, flyIdRef,
   });
 
-  // Dead-end finale: flag every leftover tile as a 'bomb' event so spawnDebris routes
-  // them through physics.applyExplosion — no new physics code, maximum visual payoff.
-  const handleDeadEndFinale = useCallback((tiles: DeadEndFinaleTile[]) => {
-    setClearedTilesForEffects(tiles.map(t => ({
-      row: t.row, col: t.col, type: 'bomb' as BlastTileType,
-    })));
-    // Mark all finale tiles as cleared so they disappear from the board
-    const coords = new Set(tiles.map(t => `${t.row},${t.col}`));
-    engine.setTileStates(prev => prev.map((row, ri) =>
-      row.map((tile, ci) => coords.has(`${ri},${ci}`) ? { ...tile, isCleared: true } : tile),
-    ));
-    sounds.playSpecialTileSound('bomb');
-    if (explosionShakeTimerRef.current) clearTimeout(explosionShakeTimerRef.current);
-    setExplosionShake(3);
-    explosionShakeTimerRef.current = setTimeout(() => setExplosionShake(0), 800);
-  }, [sounds, engine]);
-
   // Rewarded-ad "continue" offer — SP only, single-use per game.
   // While the modal is open we defer Sugar Crush so the player can revive cleanly.
   const hasUsedContinueRef = useRef(false);
@@ -661,17 +645,17 @@ export function BlastGame({
     onGameEnd(enriched);
   }, [objectives.objectiveProgress, onGameEnd, isMultiplayer, sessionCoins]);
 
-  // Game end detection + Sugar Crush (extracted to useBlastGameEnd)
-  const { sugarCrushActive } = useBlastGameEnd({
+  // Game end detection + the light board send-off (extracted to useBlastGameEnd)
+  const { finaleActive } = useBlastGameEnd({
     engine, isMultiplayer, gridSize: config.gridSize,
     waveConfig, waveNumber, objectives, onGameEnd: handleGameEnd, onMPDeadEnd, onMPBoardCleared, onWaveComplete,
     onHighlightStart,
     maxCombo: combo.maxCombo, sounds,
-    setExplosionShake, explosionShakeTimerRef,
-    onDeadEndFinale: handleDeadEndFinale,
     deferDeadEndFinale: recoverMode !== 'none',
     recorder: highlightRecorderRef.current,
   });
+  // MP: a spent board (dead end or cleared) swapped for the server's next one.
+  const freshBoardTick = useFreshBoardTick(isMultiplayer, engine.gameState.isDeadEnd || engine.gameState.isComplete);
 
   // Loading state — wait for both grid generation AND dictionary cache.
   // The gate owns the recovery ladder (status + Retry at 8s, stuck telemetry at
@@ -701,7 +685,8 @@ export function BlastGame({
 
       {!isMultiplayer && waveConfig && <BlastLevelIntro wave={waveNumber} />}
 
-      <BlastSugarCrushFinale active={sugarCrushActive} t={tAdapter} />
+      {/* MP keeps moving: the next board drops in instead of a banner. */}
+      <BlastRoundOverBanner active={finaleActive && !isMultiplayer} t={tAdapter} />
 
       <BlastContinueModal
         isOpen={continueModalOpen}
@@ -813,6 +798,7 @@ export function BlastGame({
         remainingTime={_remainingTime}
         totalTime={_totalTime}
         isDesktopCanvas={isDesktopCanvas}
+        freshBoardTick={freshBoardTick}
         progress={isMultiplayer ? undefined : progress}
         t={tAdapter}
       />

@@ -19,7 +19,6 @@ import {
   createRGBSplitFilter,
   createZoomBlurFilter,
   createAdvancedBloomFilter,
-  createAdjustmentFilter,
 } from './pixiFilterPresets';
 
 type RGBSplit = ReturnType<typeof createRGBSplitFilter>;
@@ -144,39 +143,29 @@ export function createBlastJuiceKit(eng: JuiceEngine): BlastJuiceKit {
     activeCancellers.push(cancelRgb, cancelZoom, cancelBloom);
   };
 
-  const megaPunch = (origin: { cx: number; cy: number }) => {
+  // Light look: a soft bloom and a small nudge, no RGB split or zoom blur.
+  // The old chromatic/zoom punches read as a dated 2010s "impact" filter and
+  // muddied the letters right when the player wants to read the next word.
+  const megaPunch = (_origin: { cx: number; cy: number }) => {
     if (destroyed || !motionOk()) return;
-    const rgb = createRGBSplitFilter(8);
-    const zoom = createZoomBlurFilter({ strength: 0.35, center: [origin.cx, origin.cy] });
-    const bloom = createAdvancedBloomFilter(3);
-
-    runFilterBurst([rgb, zoom, bloom], { rgb: 10, zoom: 0.35, bloomScale: 2.2 }, 280, rgb, zoom, bloom);
-
-    eng.shake.shake({ intensity: 14, duration: 0.35, decay: 'exponential' });
-    eng.timeDilation.freeze(0.08);
+    const bloom = createAdvancedBloomFilter(1.6);
+    runFilterBurst([bloom], { bloomScale: 1.6 }, 260, undefined, undefined, bloom);
+    eng.shake.shake({ intensity: 6, duration: 0.25, decay: 'exponential' });
+    eng.timeDilation.freeze(0.05);
   };
 
   const comboPulse = (tier: number) => {
     if (destroyed || !motionOk()) return;
     const t = Math.max(1, tier);
-    const rgb = createRGBSplitFilter(2 + t);
-    const adj = createAdjustmentFilter({ saturation: 1 + t * 0.1, brightness: 1.05 });
-
-    runFilterBurst([rgb, adj], { rgb: 2 + t * 1.5 }, 180, rgb, undefined, undefined);
-
-    eng.shake.shake({ intensity: 3 + t * 1.5, duration: 0.18, decay: 'exponential' });
+    eng.shake.shake({ intensity: 1.5 + t * 0.75, duration: 0.14, decay: 'exponential' });
   };
 
-  const waveClearBurst = (origin: { cx: number; cy: number }) => {
+  const waveClearBurst = (_origin: { cx: number; cy: number }) => {
     if (destroyed || !motionOk()) return;
-    const rgb = createRGBSplitFilter(12);
-    const zoom = createZoomBlurFilter({ strength: 0.5, center: [origin.cx, origin.cy] });
-    const bloom = createAdvancedBloomFilter(4);
-
-    runFilterBurst([rgb, zoom, bloom], { rgb: 14, zoom: 0.5, bloomScale: 2.8 }, 420, rgb, zoom, bloom);
-
-    eng.shake.shake({ intensity: 18, duration: 0.5, decay: 'exponential' });
-    eng.timeDilation.freeze(0.12);
+    const bloom = createAdvancedBloomFilter(2);
+    runFilterBurst([bloom], { bloomScale: 2 }, 380, undefined, undefined, bloom);
+    eng.shake.shake({ intensity: 8, duration: 0.35, decay: 'exponential' });
+    eng.timeDilation.freeze(0.08);
   };
 
   const destroy = () => {

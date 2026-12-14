@@ -15538,9 +15538,11 @@ const ja = {
       "survival": "サバイバル",
       "silence": "サイレントウェーブ"
     },
-    "sugarCrush": {
-      "title": "シュガークラッシュ！"
+    "finale": {
+      "title": "盤面はここまで！",
+      "subtitle": "見つけられる単語はもうありません"
     },
+    "freshBoard": "新しい盤面！",
     "moveWarning": {
       "label": "残り手数わずか！"
     },

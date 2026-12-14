@@ -15,6 +15,7 @@ import { useEquippedCosmetic } from '@/hooks/useEquippedCosmetic';
 import { COMBO_ELIGIBLE_TILES } from './utils/blastCombos';
 import { getTileTooltip } from './utils/blastTileTooltips';
 import { buildBlastPreview } from './utils/blastPreview';
+import { BOARD_SWEEP_EFFECT, boardSweepDelayMs } from './utils/blastBoardSweep';
 
 const TILE_TOOLTIP_HOLD_MS = 550;
 
@@ -267,6 +268,7 @@ export const BlastBoard = memo(function BlastBoard({
                 isCleared={tile.isCleared}
                 isNearMiss={nearMissSet.has(key)}
                 activationEffect={tile.activationEffect}
+                sweepDelayMs={tile.activationEffect === BOARD_SWEEP_EFFECT ? boardSweepDelayMs(tile.row, tile.col, gridSize) : undefined}
                 isComboPreview={comboPreviewSet?.has(key) ?? false}
                 selectionIndex={selectionIndexMap.get(key)}
                 selectionTotal={selectedCells.length}

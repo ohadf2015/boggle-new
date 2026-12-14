@@ -1,43 +1,20 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useBlastGameEnd } from '../useBlastGameEnd';
+import { useBlastGameEnd, FINALE_HOLD_MS } from '../useBlastGameEnd';
+import { BOARD_SWEEP_EFFECT, boardSweepDurationMs, boardSweepRingCount } from '../../utils/blastBoardSweep';
+import type { BlastTileState } from '../../types';
 
-// Force planSugarCrush to a no-op so the dead-end effect races straight
-// to the finale burst — the only thing this test cares about.
-vi.mock('../../utils/blastSugarCrush', () => ({
-  planSugarCrush: () => [],
-}));
+const tile = (row: number, col: number, type: string, isCleared: boolean) =>
+  ({ uid: `${row}-${col}`, row, col, type, isCleared, activationEffect: null, hitsRemaining: 1 } as unknown as BlastTileState);
 
-type TileState = { type: string; isCleared: boolean };
-
-const buildTiles = (): TileState[][] => [
-  [
-    { type: 'normal', isCleared: false },
-    { type: 'normal', isCleared: true },  // already cleared — excluded
-    { type: 'bomb', isCleared: false },
-  ],
-  [
-    { type: 'normal', isCleared: false },
-    { type: 'gem', isCleared: false },
-    { type: 'normal', isCleared: true },
-  ],
+const buildTiles = (): BlastTileState[][] => [
+  [tile(0, 0, 'standard', false), tile(0, 1, 'standard', true), tile(0, 2, 'bomb', false)],
+  [tile(1, 0, 'standard', false), tile(1, 1, 'diamond', false), tile(1, 2, 'standard', true)],
+  [tile(2, 0, 'standard', false), tile(2, 1, 'standard', false), tile(2, 2, 'standard', false)],
 ];
 
-interface EngineState {
-  gameState: {
-    isComplete: boolean;
-    isDeadEnd: boolean;
-    score: number;
-    wordsFound: string[];
-    tilesCleared: number;
-    totalTiles: number;
-    diamondsCollected?: number;
-    tileTypeClears?: Record<string, number>;
-  };
-}
-
-const makeDeps = (overrides: Partial<EngineState['gameState']> = {}) => {
-  const tileStates = buildTiles();
+const makeDeps = (overrides: Record<string, unknown> = {}) => {
+  let tileStates = buildTiles();
   const engine = {
     gameState: {
       isComplete: false,
@@ -45,12 +22,12 @@ const makeDeps = (overrides: Partial<EngineState['gameState']> = {}) => {
       score: 500,
       wordsFound: ['HELLO'],
       tilesCleared: 2,
-      totalTiles: 6,
+      totalTiles: 9,
       ...overrides,
     },
     getResults: vi.fn(() => ({ finalScore: 500 } as any)),
     getLatestState: () => ({ tileStates }),
-    setTileStates: vi.fn(),
+    setTileStates: vi.fn((fn: (prev: BlastTileState[][]) => BlastTileState[][]) => { tileStates = fn(tileStates); }),
   };
   return {
     engine,
@@ -59,116 +36,93 @@ const makeDeps = (overrides: Partial<EngineState['gameState']> = {}) => {
     waveConfig: undefined,
     objectives: { allObjectivesComplete: false },
     onGameEnd: vi.fn(),
-    onWaveComplete: undefined,
-    onDeadEndFinale: vi.fn(),
+    onWaveComplete: undefined as undefined | ReturnType<typeof vi.fn>,
     maxCombo: 3,
-    sounds: { playSpecialTileSound: vi.fn() },
-    setExplosionShake: vi.fn(),
-    explosionShakeTimerRef: { current: null },
+    sounds: { playPathTone: vi.fn() },
+    tiles: () => tileStates,
   };
 };
 
-describe('useBlastGameEnd — dead-end finale callback', () => {
+describe('useBlastGameEnd — light send-off on a dead board', () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); });
 
-  it('does nothing while gameState is neither complete nor dead-end', () => {
+  it('does nothing while the board is neither complete nor dead', () => {
     const deps = makeDeps();
-    renderHook(() => useBlastGameEnd(deps));
-    expect(deps.onDeadEndFinale).not.toHaveBeenCalled();
+    const { result } = renderHook(() => useBlastGameEnd(deps));
+    expect(deps.engine.setTileStates).not.toHaveBeenCalled();
     expect(deps.onGameEnd).not.toHaveBeenCalled();
+    expect(result.current.finaleActive).toBe(false);
   });
 
-  it('fires onDeadEndFinale with remaining non-cleared tiles on dead end', async () => {
+  it('pops every leftover tile away without clearing it, bombing it or adding any', async () => {
     const deps = makeDeps({ isDeadEnd: true });
     renderHook(() => useBlastGameEnd(deps));
 
-    // Flush the async sugar-crush loop (empty steps → immediate finale path).
-    await act(async () => {
-      await vi.runAllTimersAsync();
-    });
+    const flat = deps.tiles().flat();
+    expect(flat.filter(t => t.activationEffect === BOARD_SWEEP_EFFECT)).toHaveLength(7);
+    // Types are untouched: no tile is turned into a bomb or gold any more.
+    expect(flat.map(t => t.type)).toEqual(buildTiles().flat().map(t => t.type));
+    // Still only the 2 tiles the player actually blasted count as cleared.
+    expect(flat.filter(t => t.isCleared)).toHaveLength(2);
+  });
 
-    expect(deps.onDeadEndFinale).toHaveBeenCalledTimes(1);
-    const [tiles] = deps.onDeadEndFinale.mock.calls[0];
-    // 6 grid cells, 2 cleared → 4 remaining, in row-major order.
-    expect(tiles).toEqual([
-      { row: 0, col: 0, type: 'normal' },
-      { row: 0, col: 2, type: 'bomb' },
-      { row: 1, col: 0, type: 'normal' },
-      { row: 1, col: 1, type: 'gem' },
-    ]);
+  it('plays one rising note per ripple ring', async () => {
+    const deps = makeDeps({ isDeadEnd: true });
+    renderHook(() => useBlastGameEnd(deps));
+    await act(async () => { await vi.runAllTimersAsync(); });
+    const notes = deps.sounds.playPathTone.mock.calls.map(c => c[0]);
+    expect(notes).toHaveLength(boardSweepRingCount(3));
+    expect(notes).toEqual([...notes].sort((a, b) => a - b));
+  });
+
+  it('ends quickly: results right after the sweep and a short banner beat', async () => {
+    const deps = makeDeps({ isDeadEnd: true });
+    const { result } = renderHook(() => useBlastGameEnd(deps));
+    expect(result.current.finaleActive).toBe(true);
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(boardSweepDurationMs(3) + FINALE_HOLD_MS - 20); });
+    expect(deps.onGameEnd).not.toHaveBeenCalled();
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(40); });
+    expect(deps.onGameEnd).toHaveBeenCalledTimes(1);
+    expect(deps.engine.getResults).toHaveBeenCalledWith(3, undefined, undefined, false);
+    expect(result.current.finaleActive).toBe(false);
+    // The whole ending stays well under the old ~4s bomb finale.
+    expect(boardSweepDurationMs(8) + FINALE_HOLD_MS).toBeLessThan(1300);
   });
 
   it("passes the wave's diamonds and bombs to onWaveComplete so the run can total them", async () => {
-    const deps = { ...makeDeps({ isDeadEnd: true, tilesCleared: 6, diamondsCollected: 2, tileTypeClears: { bomb: 3 } }), onWaveComplete: vi.fn() };
+    const deps = { ...makeDeps({ isDeadEnd: true, tilesCleared: 9, diamondsCollected: 2, tileTypeClears: { bomb: 3 } }), onWaveComplete: vi.fn() };
     renderHook(() => useBlastGameEnd(deps));
-
     await act(async () => { await vi.runAllTimersAsync(); });
-
     expect(deps.onWaveComplete).toHaveBeenCalledWith(500, ['HELLO'], 100, { diamonds: 2, bombs: 3, gems: {} });
   });
 
-  it('ends the game after the finale burst has time to play', async () => {
-    const deps = makeDeps({ isDeadEnd: true });
-    renderHook(() => useBlastGameEnd(deps));
-
-    await act(async () => { await vi.runAllTimersAsync(); });
-
-    expect(deps.onGameEnd).toHaveBeenCalledTimes(1);
-    // getResults signature now (maxCombo, wavesCompleted?, waveResults?, allObjectivesComplete?)
-    // — the wave-end caller passes the objective-complete flag through so
-    // the results screen caps stars at 2 when objectives weren't met.
-    expect(deps.engine.getResults).toHaveBeenCalledWith(3, undefined, undefined, false);
-  });
-
-  it('flips sugarCrushActive true during cascade and false after finale', async () => {
-    const deps = makeDeps({ isDeadEnd: true });
-    const { result } = renderHook(() => useBlastGameEnd(deps));
-
-    // Effect runs synchronously on mount → already active.
-    expect(result.current.sugarCrushActive).toBe(true);
-
-    // After the finale finishes, flips back to false.
-    await act(async () => { await vi.runAllTimersAsync(); });
-    expect(result.current.sugarCrushActive).toBe(false);
-  });
-
-  it('exposes sugarCrushActive=false when not in a dead end', () => {
-    const deps = makeDeps();
-    const { result } = renderHook(() => useBlastGameEnd(deps));
-    expect(result.current.sugarCrushActive).toBe(false);
-  });
-
-  it('defers dead-end finale while deferDeadEndFinale=true, runs it when flag flips', async () => {
+  it('waits while a continue is offered, then runs when the offer is declined', async () => {
     const deps = makeDeps({ isDeadEnd: true });
     const { result, rerender } = renderHook(
-      ({ defer }: { defer: boolean }) =>
-        useBlastGameEnd({ ...deps, deferDeadEndFinale: defer } as any),
+      ({ defer }: { defer: boolean }) => useBlastGameEnd({ ...deps, deferDeadEndFinale: defer }),
       { initialProps: { defer: true } },
     );
-
     await act(async () => { await vi.runAllTimersAsync(); });
-    expect(deps.onDeadEndFinale).not.toHaveBeenCalled();
+    expect(deps.engine.setTileStates).not.toHaveBeenCalled();
     expect(deps.onGameEnd).not.toHaveBeenCalled();
-    expect(result.current.sugarCrushActive).toBe(false);
+    expect(result.current.finaleActive).toBe(false);
 
     rerender({ defer: false });
     await act(async () => { await vi.runAllTimersAsync(); });
-    expect(deps.onDeadEndFinale).toHaveBeenCalledTimes(1);
+    expect(deps.engine.setTileStates).toHaveBeenCalledTimes(1);
     expect(deps.onGameEnd).toHaveBeenCalledTimes(1);
   });
 
-  it('skips onDeadEndFinale cleanly when every tile is already cleared', async () => {
+  it('skips the sweep cleanly when every tile is already cleared', async () => {
     const deps = makeDeps({ isDeadEnd: true });
-    // Override getLatestState to return a fully-cleared board.
-    deps.engine.getLatestState = () => ({
-      tileStates: [[{ type: 'normal', isCleared: true }]] as any,
-    });
+    deps.engine.getLatestState = () => ({ tileStates: [[tile(0, 0, 'standard', true)]] });
     renderHook(() => useBlastGameEnd(deps));
-
     await act(async () => { await vi.runAllTimersAsync(); });
-
-    expect(deps.onDeadEndFinale).not.toHaveBeenCalled();
+    expect(deps.engine.setTileStates).not.toHaveBeenCalled();
+    expect(deps.sounds.playPathTone).not.toHaveBeenCalled();
     expect(deps.onGameEnd).toHaveBeenCalledTimes(1);
   });
 });
