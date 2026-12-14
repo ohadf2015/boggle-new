@@ -173,7 +173,10 @@ export async function POST(request: Request) {
     }
   }
 
+  let signup: Record<string, unknown> | null = null;
   if (decision.emit && decision.source) {
+    const trackerId = normalizeGrDistinctId(metaString(meta, 'gr_distinct_id')) ?? normalizeGrDistinctId(body.gr_distinct_id);
+    signup = { source: decision.source, surface: decision.source, method: decision.method, gr_distinct_id: trackerId };
     captureEduServerEvents([
       {
         distinctId: user.id,
@@ -189,12 +192,12 @@ export async function POST(request: Request) {
           ...signupPages(body.page, decision.update.landing_path ?? (profile.landing_path as string | null), decision.update.referrer ?? (profile.referrer as string | null)),
           is_test_account: profile.is_test_account === true,
           // Growth Radar keys this signup on the browser's tracker id so it joins that visitor's pageviews.
-          gr_distinct_id: normalizeGrDistinctId(metaString(meta, 'gr_distinct_id')) ?? normalizeGrDistinctId(body.gr_distinct_id),
+          gr_distinct_id: trackerId,
         },
       },
     ]);
     await markSignupEventEmitted(admin, user.id);
   }
 
-  return NextResponse.json({ ok: true, applied: Object.keys(decision.update) });
+  return NextResponse.json({ ok: true, applied: Object.keys(decision.update), ...(signup ? { signup } : {}) });
 }

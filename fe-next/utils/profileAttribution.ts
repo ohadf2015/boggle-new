@@ -10,7 +10,7 @@
 import { supabase } from '@/lib/supabase';
 import { getFirstTouchAttribution } from '@/utils/utmCapture';
 import logger from '@/utils/logger';
-import { grDistinctId } from '@/utils/growthRadarMirror';
+import { grDistinctId, mirrorGrowthEvent } from '@/utils/growthRadarMirror';
 
 export interface ProfileAttributionPayload {
   referrer_domain?: string | null;
@@ -35,6 +35,16 @@ export interface AttributionExtras {
 function metaStr(meta: Record<string, unknown> | null | undefined, key: string): string | null {
   const value = meta?.[key];
   return typeof value === 'string' && value.trim() ? value.trim() : null;
+}
+
+/**
+ * Growth Radar's own record of the signup, sent from the visitor's session so it opens their recording.
+ * Only on the server's once-per-account answer, and only in the browser it is keyed to: another browser's id would be a second person.
+ */
+async function mirrorConfirmedSignup(res: Response): Promise<void> {
+  const signup = ((await res.json().catch(() => null)) as { signup?: Record<string, unknown> } | null)?.signup;
+  if (!signup?.gr_distinct_id || signup.gr_distinct_id !== grDistinctId()) return;
+  mirrorGrowthEvent('signup_completed', { source: signup.source, surface: signup.surface, method: signup.method, page: window.location.pathname });
 }
 
 /**
@@ -97,6 +107,7 @@ export async function persistProfileAttribution(
         if (res.status !== 401) logger.warn('[attribution] profile persist failed with status', res.status);
         return false;
       }
+      await mirrorConfirmedSignup(res).catch(() => {});
       return true;
     }
     return false;

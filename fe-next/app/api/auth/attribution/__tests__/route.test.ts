@@ -244,6 +244,17 @@ describe('POST /api/auth/attribution — server-canonical GR signup (t_b6131f7d)
     });
   });
 
+  it('tells the browser about the signup once, with the tracker id it was keyed on', async () => {
+    getUser.mockResolvedValue(AUTHED);
+    const first = await POST(req({ signup_surface: 'header_or_menu', gr_distinct_id: 'mi7x2k3a-8f3k2l9q0zp1' }));
+    expect((await first.json()).signup).toEqual({
+      source: 'header_or_menu', surface: 'header_or_menu', method: 'email', gr_distinct_id: 'mi7x2k3a-8f3k2l9q0zp1',
+    });
+    state.profile = { ...EMPTY_PROFILE, signup_surface: 'header_or_menu' };
+    const reload = await POST(req({ signup_surface: 'header_or_menu', gr_distinct_id: 'mi7x2k3a-8f3k2l9q0zp1' }));
+    expect((await reload.json()).signup).toBeUndefined();
+  });
+
   it('cross-device: a second browser finds signup_surface set and emits nothing', async () => {
     getUser.mockResolvedValue(AUTHED);
     // First device already wrote signup_surface; second device carries a new referrer.
