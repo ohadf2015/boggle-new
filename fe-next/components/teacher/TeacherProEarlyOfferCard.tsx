@@ -98,10 +98,10 @@ export function TeacherProEarlyOfferCard({
           disabled={pending}
           aria-busy={pending || undefined}
           onClick={onActivate}
-          className={cn(NB_SMALL, NB_BLOCK.yellow, 'cursor-pointer w-full min-h-12')}
+          className={cn(NB_SMALL, NB_BLOCK.yellow, 'cursor-pointer w-full min-w-0 min-h-12 whitespace-normal break-words px-3 py-2 text-center leading-tight')}
         >
           {pending ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : null}
-          <span>{ctaLabel}</span>
+          <span className="min-w-0 text-balance">{ctaLabel}</span>
         </button>
         {children}
       </div>

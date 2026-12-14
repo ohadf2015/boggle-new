@@ -150,7 +150,7 @@ export function ResultsTeacherProTrialCard({
         }}
         className={cn(
           'inline-flex items-center justify-center rounded-neo border-[3px] border-neo-pink bg-edu-surface px-4 text-center font-neo-display text-sm font-black text-edu-pink-ink transition-transform hover:-translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan active:translate-y-px',
-          'min-h-10 shrink-0 px-3 text-[0.8125rem] @[96rem]/results:min-h-12 @[96rem]/results:px-4 @[96rem]/results:text-base',
+          'min-h-10 min-w-0 max-w-full shrink px-3 py-1.5 text-[0.8125rem] leading-tight whitespace-normal break-words text-balance @[96rem]/results:min-h-12 @[96rem]/results:px-4 @[96rem]/results:text-base',
         )}
       >
         {proOffer.label}
