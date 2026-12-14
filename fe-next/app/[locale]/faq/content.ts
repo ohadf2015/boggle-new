@@ -123,12 +123,12 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'privacy',
         question: 'Does LexiClash show ads?',
-        answer: 'We partner with Google AdMob to display relevant advertisements. Ads help us keep the game free for everyone. You can learn more about ad personalization and opt-out options in our Privacy Policy.',
+        answer: 'Yes, outside of class. You may see an ad between games, a banner in the mobile app, or a video you choose to watch for a reward. Teacher, student and classroom pages have no ads, and neither do games played with a class. There is no paid ad-free version for players right now. Our Privacy Policy explains how to turn off ad personalization.',
       },
       {
         category: 'privacy',
         question: 'Can I opt out of data collection?',
-        answer: 'While some data collection is necessary for the game to function (like your username and scores), you can opt out of analytics and personalized ads in Settings > Privacy.',
+        answer: 'Partly. The game needs some data to run, such as your username and scores, and crash reports are sent automatically. Analytics and advertising cookies are up to you. Tap "Manage cookies" at the bottom of the page or in the menu, and change your choice whenever you like.',
       },
     ],
   },
@@ -225,12 +225,12 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'privacy',
         question: 'האם LexiClash מציג פרסומות?',
-        answer: 'אנחנו משתפים פעולה עם Google AdMob להצגת פרסומות רלוונטיות. פרסומות עוזרות לנו לשמור על המשחק חינמי לכולם. תוכלו ללמוד עוד על התאמת פרסומות ואפשרויות ביטול במדיניות הפרטיות.',
+        answer: 'כן, אבל לא בכיתה. אפשר להיתקל בפרסומת בין משחקים, בבאנר באפליקציה לנייד או בסרטון שבוחרים לראות כדי לקבל פרס. בדפים של מורים, תלמידים וכיתות אין פרסומות, וגם לא במשחקים עם הכיתה. כרגע אין לשחקנים גרסה בתשלום בלי פרסומות. איך מבטלים התאמה אישית של פרסומות? זה מוסבר במדיניות הפרטיות.',
       },
       {
         category: 'privacy',
         question: 'אפשר לבטל איסוף נתונים?',
-        answer: 'בעוד שחלק מאיסוף הנתונים הכרחי לתפקוד המשחק (כמו שם משתמש וציונים), אפשר לבטל אנליטיקס ופרסומות מותאמות אישית בהגדרות > פרטיות.',
+        answer: 'חלקית. בלי חלק מהנתונים, כמו שם המשתמש והניקוד, המשחק לא יכול לעבוד, ודוחות על תקלות נשלחים אוטומטית. לגבי עוגיות של סטטיסטיקה ופרסום, ההחלטה שלכם: לוחצים על "ניהול עוגיות" בתחתית העמוד או בתפריט, ואפשר לשנות את הבחירה בכל רגע.',
       },
     ],
   },
@@ -327,12 +327,12 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'privacy',
         question: 'Visar LexiClash annonser?',
-        answer: 'Vi samarbetar med Google AdMob för att visa relevanta annonser. Annonser hjälper oss att hålla spelet gratis för alla. Du kan läsa mer om annonsanpassning och alternativ i vår integritetspolicy.',
+        answer: 'Ja, men inte i klassrummet. Du kan få se en annons mellan spel, en banner i mobilappen eller en video som du själv väljer att titta på för att få en belöning. Sidorna för lärare, elever och klasser är helt reklamfria, och det är även spel med klassen. Just nu finns ingen reklamfri betalversion för spelare. I vår integritetspolicy står det hur du stänger av anpassade annonser.',
       },
       {
         category: 'privacy',
         question: 'Kan jag välja bort datainsamling?',
-        answer: 'Viss datainsamling är nödvändig för att spelet ska fungera (som ditt användarnamn och poäng), men du kan välja bort analys och personliga annonser i Inställningar > Integritet.',
+        answer: 'Delvis. Spelet behöver vissa uppgifter för att fungera, till exempel ditt användarnamn och dina poäng, och kraschrapporter skickas automatiskt. Cookies för analys och annonser bestämmer du själv över. Tryck på "Hantera cookies" längst ner på sidan eller i menyn, så kan du ändra ditt val när du vill.',
       },
     ],
   },
@@ -429,12 +429,12 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'privacy',
         question: 'LexiClashに広告はありますか？',
-        answer: 'Google AdMobと提携して関連広告を表示しています。広告はゲームを無料に保つために役立っています。広告のパーソナライズとオプトアウトオプションについてはプライバシーポリシーをご覧ください。',
+        answer: 'はい、授業以外では表示されることがあります。ゲームとゲームの間の広告、モバイルアプリのバナー、報酬をもらうために自分で選んで見る動画の3種類です。先生・生徒・クラス用のページと、クラスで遊ぶゲームには広告が出ません。プレイヤー向けの広告なし有料版は、今のところありません。広告のパーソナライズを止める方法は、プライバシーポリシーで説明しています。',
       },
       {
         category: 'privacy',
         question: 'データ収集をオプトアウトできますか？',
-        answer: 'ゲームの機能に必要なデータ収集（ユーザー名やスコアなど）がありますが、設定 > プライバシーでアナリティクスやパーソナライズ広告をオプトアウトできます。',
+        answer: '一部はできます。ユーザー名やスコアなど、ゲームを動かすのに必要なデータは集めています。不具合のレポートも自動で送信されます。分析用と広告用のCookieは自分で選べます。ページの一番下かメニューにある「Cookie管理」を押せば、いつでも変更できます。',
       },
     ],
   },
@@ -531,12 +531,12 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'privacy',
         question: '¿LexiClash muestra anuncios?',
-        answer: 'Nos asociamos con Google AdMob para mostrar anuncios relevantes. Los anuncios nos ayudan a mantener el juego gratuito para todos. Puedes aprender más sobre la personalización de anuncios y opciones de exclusión en nuestra Política de privacidad.',
+        answer: 'Sí, pero no en clase. Puede salirte un anuncio entre partidas, un banner en la app móvil o un vídeo que tú eliges ver a cambio de una recompensa. Las páginas de profesores, alumnos y clases no llevan anuncios, y las partidas con la clase tampoco. Por ahora no hay una versión de pago sin anuncios para jugadores. En la Política de privacidad te contamos cómo desactivar los anuncios personalizados.',
       },
       {
         category: 'privacy',
         question: '¿Puedo optar por no participar en la recopilación de datos?',
-        answer: 'Si bien cierta recopilación de datos es necesaria para el funcionamiento del juego (como tu nombre de usuario y puntuaciones), puedes optar por no participar en análisis y anuncios personalizados en Configuración > Privacidad.',
+        answer: 'En parte. El juego necesita algunos datos para funcionar, como tu nombre de usuario y tus puntuaciones, y los informes de errores se envían solos. Las cookies de análisis y de publicidad las decides tú: pulsa "Gestionar cookies" al final de la página o en el menú y cambia tu elección cuando quieras.',
       },
     ],
   },
@@ -633,12 +633,12 @@ export const contentByLocale: Record<string, FAQContent> = {
       {
         category: 'privacy',
         question: 'LexiClash показывает объявления?',
-        answer: 'Мы сотрудничаем с Google AdMob для показа релевантных объявлений. Объявления помогают нам сохранять игру бесплатной для всех. Вы можете узнать больше о персонализации объявлений и возможностях отказа в нашей политике конфиденциальности.',
+        answer: 'Да, но не на уроках. Реклама может появиться между играми, баннером в мобильном приложении или в виде ролика, который вы сами решаете посмотреть за награду. На страницах для учителей, учеников и классов рекламы нет, в играх с классом тоже. Платной версии без рекламы для игроков пока нет. Как отключить персонализацию рекламы, написано в Политике конфиденциальности.',
       },
       {
         category: 'privacy',
         question: 'Могу ли я отказаться от сбора данных?',
-        answer: 'Хотя некоторый сбор данных необходим для работы игры (например, ваше имя пользователя и результаты), вы можете отказаться от аналитики и персонализированных объявлений в разделе "Настройки" > "Конфиденциальность".',
+        answer: 'Частично. Некоторые данные нужны для самой игры, например имя пользователя и результаты, а отчёты о сбоях отправляются автоматически. Файлы cookie для аналитики и рекламы остаются на ваше усмотрение: нажмите «Управлять куки» внизу страницы или в меню. Выбор можно поменять в любой момент.',
       },
     ],
   },

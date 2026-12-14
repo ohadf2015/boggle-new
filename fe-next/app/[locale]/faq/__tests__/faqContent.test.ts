@@ -8,6 +8,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { contentByLocale } from '../content';
+import { loadTranslation } from '@/translations/loadTranslation';
+import type { Language } from '@/types';
 
 describe('FAQ content — locale parity', () => {
   it('every locale has the same number of FAQ items as en', () => {
@@ -30,4 +32,12 @@ describe('FAQ content — Hebrew lists all 5 supported languages', () => {
       expect(langAnswer).toContain(lang);
     },
   );
+});
+
+describe('FAQ content — privacy answers match the product', () => {
+  it.each(Object.keys(contentByLocale))('%s opt-out answer names the real cookie control', async (loc) => {
+    const t = (await loadTranslation(loc as Language)) as { cookieConsent: { manageCookies: string } };
+    const answers = contentByLocale[loc].items.filter((i) => i.category === 'privacy').map((i) => i.answer);
+    expect(answers.some((a) => a.includes(t.cookieConsent.manageCookies))).toBe(true);
+  });
 });
