@@ -18,6 +18,7 @@ vi.mock('../supabase/words', () => ({
 }));
 
 import { processQuickSubmit, quickPlayCoinsFor } from '../quickPlaySubmit';
+import logger from '../../utils/logger';
 import { savePlayerWord } from '../supabase/words';
 import { awardCoinsServer } from '../../services/economy/awardCoins';
 
@@ -221,6 +222,31 @@ describe('processQuickSubmit — one reward per round', () => {
     const out = await processQuickSubmit(db, baseInput);
     expect(out.coins).toBe(quickPlayCoinsFor(68));
     expect(vi.mocked(awardCoinsServer)).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('processQuickSubmit — what reaches Sentry (warn and error do, info does not)', () => {
+  const ok = { count: 0, error: null };
+  const hit = { count: 1, error: null };
+
+  it.each([
+    ['replayed board', [hit, ok]],
+    ['too soon', [ok, hit]],
+  ])('an expected refusal (%s) is logged at info', async (reason, counts) => {
+    const info = vi.spyOn(logger, 'info');
+    const warn = vi.spyOn(logger, 'warn');
+    const error = vi.spyOn(logger, 'error');
+    await processQuickSubmit(makeDb('row-1', counts).db, baseInput);
+    expect(info).toHaveBeenCalledWith('QUICK_PLAY', expect.stringContaining(reason));
+    expect(warn).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+  });
+
+  it('a failed reward check is still an error', async () => {
+    const error = vi.spyOn(logger, 'error');
+    const failed = { count: null, error: { message: 'timeout' } };
+    await processQuickSubmit(makeDb('row-1', [failed, ok]).db, baseInput);
+    expect(error).toHaveBeenCalledWith('QUICK_PLAY', expect.stringContaining('reward check failed'));
   });
 });
 
