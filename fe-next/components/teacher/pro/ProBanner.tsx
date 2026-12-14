@@ -10,7 +10,7 @@ export type ProBannerTone = 'calm' | 'urgent';
 export const PRO_BANNER_CTA = cn(
   NB_SMALL,
   NB_BLOCK.yellow,
-  'animate-edu-shine min-h-12 shrink-0 px-5 text-base max-sm:w-full',
+  'animate-edu-shine min-h-12 min-w-0 shrink px-5 py-2 text-center text-base leading-tight whitespace-normal break-words max-sm:w-full',
   // SEO pages render this CTA on the dark site.
   'focus-visible:ring-offset-neo-navy edu-sky:focus-visible:ring-offset-edu-surface',
 );
