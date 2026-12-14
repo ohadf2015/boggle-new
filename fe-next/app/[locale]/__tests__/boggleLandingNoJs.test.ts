@@ -40,6 +40,6 @@ describe('boggle landing pages — reachable without JavaScript', () => {
     // button renders as dead markup until hydration. Matching the interpolated
     // locale var loosely (not its exact spelling, and not the closing backtick)
     // keeps a prettier reflow or an added ?quickPlay=true from failing the guard.
-    expect(read(rel)).toMatch(/href=\{`\/\$\{\w+\}\/(?:singleplayer|multiplayer)/);
+    expect(read(rel)).toMatch(/href=\{`\/\$\{\w+\}\/(?:quick-play|singleplayer|multiplayer)/);
   });
 });

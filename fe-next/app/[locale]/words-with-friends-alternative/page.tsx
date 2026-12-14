@@ -205,7 +205,7 @@ const gameModes = [
   { mode: 'Word Hunt Survival', tag: 'DAILY', desc: 'Wordle-meets-Boggle. Find a hidden 4-6 letter target in 10 attempts. Green/yellow feedback.', href: 'daily/word-hunt', mascot: '/mascot/explorer.webp', accent: 'cyan' },
   { mode: 'Daily Word Wheel', tag: 'DAILY', desc: 'One letter wheel, the whole world plays it. Use the center letter, climb the global leaderboard.', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
   { mode: 'Adventure', tag: 'STORY', desc: 'Roguelike word-crawler. Boss battles, abilities, loot. 5-8 rooms per run, 3 chapters.', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
-  { mode: 'Blast', tag: 'JUICE', desc: 'Fast-paced cascading combos. Tiles fall, chains explode. The arcade-y one.', href: 'singleplayer', mascot: '/mascot/bomber.webp', accent: 'pink' },
+  { mode: 'Blast', tag: 'JUICE', desc: 'Fast-paced cascading combos. Tiles fall, chains explode. The arcade-y one.', href: 'blast', mascot: '/mascot/bomber.webp', accent: 'pink' },
   { mode: 'Brain Drills', tag: 'TRAIN', desc: 'Quick vocabulary workouts: anagrams, definitions, spelling sprints. 60-second sets.', href: 'brain', mascot: '/mascot/flexing.webp', accent: 'purple' },
   { mode: 'Vocabulary Duels', tag: 'EDU', desc: '1v1 student-vs-student vocabulary battles. Teacher dashboard + custom word lists.', href: 'education', mascot: '/mascot/encouraging.webp', accent: 'lime' },
   { mode: 'Party Games', tag: 'PARTY', desc: 'TV + phone hybrid. Wheel Rush, Connections, Codenames-style group games.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
