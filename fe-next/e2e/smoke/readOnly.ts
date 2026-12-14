@@ -6,7 +6,7 @@ import { test as base, expect } from '@playwright/test';
 // analytics beacon (PostHog, GA, Growth Radar, Sentry, ads).
 const ALLOWED_THIRD_PARTY = /^https:\/\/(fonts\.(googleapis|gstatic)\.com|[a-z0-9]+\.supabase\.co\/storage\/)/;
 
-export const test = base.extend<{ pageErrors: string[] }>({
+export const test = base.extend<{ pageErrors: string[]; consoleErrors: string[] }>({
   pageErrors: async ({ page, baseURL }, provide) => {
     const origin = new URL(baseURL!).origin;
     await page.route('**/*', (route) => {
@@ -21,6 +21,18 @@ export const test = base.extend<{ pageErrors: string[] }>({
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await provide(errors);
+  },
+  // For failure messages only: CI keeps no trace, so this is the one view of what the page said.
+  // Aborted requests are this fixture's own doing and say nothing about the page.
+  consoleErrors: async ({ page }, provide) => {
+    const messages: string[] = [];
+    page.on('console', (m) => {
+      if (m.type() !== 'error' && m.type() !== 'warning') return;
+      const text = m.text();
+      if (/^Failed to load resource/.test(text)) return;
+      messages.push(`${m.type()}: ${text.slice(0, 300)}`);
+    });
+    await provide(messages);
   },
 });
 
