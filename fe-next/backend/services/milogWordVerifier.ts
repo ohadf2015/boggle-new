@@ -22,16 +22,20 @@ const RETRY_DELAY_MS = 1000;
 
 // Cache configuration
 const CACHE_TTL = 86400 * 7; // 7 days - word existence doesn't change often
-const REDIS_PREFIX = 'milog:';
+// Versioned so results from an older parser are never read back.
+const REDIS_PREFIX = `milog:v${MILOG_PARSER_VERSION}:`;
+// Pre-versioning key, still cleared on invalidation until it expires.
+const LEGACY_REDIS_PREFIX = 'milog:';
 const REDIS_TIMEOUT_MS = 2000;
 
-import { parseVerificationResult, type MilogVerificationResult } from './milogParser';
+import { MILOG_PARSER_VERSION, parseVerificationResult, type MilogVerificationResult } from './milogParser';
 
 export {
   parseVerificationResult,
   extractMilogEntries,
   milogCompareForm,
   milogHeadwordMatches,
+  MILOG_PARSER_VERSION,
   type MilogVerificationResult,
   type MilogWordType,
   type MilogEntry,
@@ -323,7 +327,7 @@ export async function invalidateMilogCache(word: string): Promise<void> {
   if (!redis) return;
 
   try {
-    await redis.del(`${REDIS_PREFIX}${word}`);
+    await redis.del(`${REDIS_PREFIX}${word}`, `${LEGACY_REDIS_PREFIX}${word}`);
   } catch (error) {
     logger.warn('Milog', `Failed to invalidate cache for "${word}"`, { error: error instanceof Error ? error.message : 'Unknown error' });
   }
