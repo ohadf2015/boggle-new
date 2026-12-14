@@ -14,6 +14,7 @@ const howlerMute = vi.fn();
 
 let capturedCallbacks: { adStarted?: () => void; adFinished?: () => void; adError?: (e: string) => void } | null = null;
 
+vi.mock('@/hooks/useAdsSuppressed', () => ({ useAdsSuppressed: () => false }));
 vi.mock('howler', () => ({
   Howler: { mute: (v: boolean) => howlerMute(v) },
 }));

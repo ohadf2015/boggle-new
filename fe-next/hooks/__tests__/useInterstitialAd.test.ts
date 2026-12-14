@@ -20,6 +20,7 @@ const { midgame, admobShow, h5Show, cgFlag, nativeFlag, pathnameRef } = vi.hoist
   pathnameRef: { value: '/' as string | null },
 }));
 
+vi.mock('@/hooks/useAdsSuppressed', () => ({ useAdsSuppressed: () => false }));
 vi.mock('next/navigation', () => ({
   usePathname: () => pathnameRef.value,
 }));

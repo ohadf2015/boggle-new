@@ -12,6 +12,7 @@ import { CoinBalanceBadge } from '@/components/ui/CoinBalanceBadge';
 import { cn } from '@/lib/utils';
 import { isNative } from '@/utils/platform';
 import { useRewardedAd } from '@/hooks/useRewardedAd';
+import { useAdsSuppressed } from '@/hooks/useAdsSuppressed';
 import { trackRewardedAdOffered } from '@/utils/growthTracking';
 
 export interface ShareSectionProps {
@@ -90,7 +91,8 @@ export const ShareSection: React.FC<ShareSectionProps> = ({
   onSpendStart,
   t,
 }) => {
-  const useAdRetry = isNative() && !!onRetryFree;
+  const adsSuppressed = useAdsSuppressed();
+  const useAdRetry = isNative() && !!onRetryFree && !adsSuppressed;
   const retryRef = useRef<HTMLButtonElement>(null);
   const [isRetrying, setIsRetrying] = useState(false);
 

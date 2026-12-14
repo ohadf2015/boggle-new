@@ -8,6 +8,8 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
+const ads = vi.hoisted(() => ({ suppressed: false }));
+vi.mock('@/hooks/useAdsSuppressed', () => ({ useAdsSuppressed: () => ads.suppressed }));
 vi.mock('framer-motion', () => ({
   m: {
     div: ({ children, ...props }: React.ComponentProps<'div'>) => (
@@ -86,6 +88,7 @@ const baseProps = {
 
 describe('ShareSection — retry CTA platform branching', () => {
   beforeEach(() => {
+    ads.suppressed = false;
     isNativeMock.mockReset();
     isNativeMock.mockReturnValue(false);
     adMockState.onReward = undefined;
@@ -132,6 +135,16 @@ describe('ShareSection — retry CTA platform branching', () => {
     fireEvent.click(adBtn);
     await waitFor(() => expect(onRetryFree).toHaveBeenCalled());
     expect(onRetry).not.toHaveBeenCalled();
+  });
+
+  it('Native child account: gets the coin retry, not an ad button that can never pay out', () => {
+    isNativeMock.mockReturnValue(true);
+    ads.suppressed = true;
+    const onRetry = vi.fn();
+    render(<ShareSection show="retry" {...baseProps} onRetry={onRetry} onRetryFree={vi.fn()} />);
+    expect(screen.queryByText(/watchAdRetry/)).toBeNull();
+    fireEvent.click(screen.getByText(/wordHunt.results.retry/));
+    expect(onRetry).toHaveBeenCalled();
   });
 
   // Retry resets today's result, so on a previous day's results it must not appear (nor its ad).

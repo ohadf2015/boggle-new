@@ -13,6 +13,7 @@ const awardWatchedAd = vi.fn().mockResolvedValue({ awarded: 30 });
 
 let gdCallbacks: { onReward?: () => void; onError?: (r: string) => void } | null = null;
 
+vi.mock('@/hooks/useAdsSuppressed', () => ({ useAdsSuppressed: () => false }));
 vi.mock('howler', () => ({ Howler: { mute: vi.fn() } }));
 
 vi.mock('@capacitor/core', () => ({

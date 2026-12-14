@@ -8,6 +8,7 @@
 import { renderHook, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+vi.mock('@/hooks/useAdsSuppressed', () => ({ useAdsSuppressed: () => false }));
 vi.mock('@/utils/growthTracking', () => ({
   trackRewardedAdOffered: vi.fn(),
   trackRewardedAdWatched: vi.fn(),
