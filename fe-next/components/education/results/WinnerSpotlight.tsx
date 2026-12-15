@@ -31,7 +31,7 @@ import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { fireRankConfetti, cleanupConfetti } from '@/utils/confettiUtils';
 import { playRoundEndCue, ROUND_WIN_SOUND } from '@/lib/education/roundEndSound';
 import type { RoundOutcomeKind } from './roundOutcome';
-import type { AvatarsByName } from '@/shared/types/customAvatar';
+import type { AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 const TROPHY_STILL = '/mascot/teacher/badge-trophy.webp';
 

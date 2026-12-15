@@ -6,7 +6,7 @@ import { Flame } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import { cn } from '@/lib/utils';
 import { chipAccent } from '@/components/education/projector/projectorLobbyModel';
-import type { AvatarsByName } from '@/shared/types/customAvatar';
+import type { AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 export interface WordDrop {
   id: number;

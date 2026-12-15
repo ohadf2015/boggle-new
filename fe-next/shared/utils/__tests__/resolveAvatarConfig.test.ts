@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getSeededAvatarConfig, hashString, isValidCustomAvatar } from '@/shared/types/customAvatar';
-import { resolveAvatarConfig } from '../resolveAvatarConfig';
+import { avatarsByName, resolveAvatarConfig } from '../resolveAvatarConfig';
 
 describe('resolveAvatarConfig', () => {
   it('returns a saved config untouched', () => {
@@ -21,5 +21,13 @@ describe('resolveAvatarConfig', () => {
 
   it.each([null, undefined, ''])('still draws a face when an untyped row has no id (%s)', (seed) => {
     expect(isValidCustomAvatar(resolveAvatarConfig(null, seed))).toBe(true);
+  });
+});
+
+describe('avatarsByName', () => {
+  it('maps names to saved configs and leaves the rest to the generated face', () => {
+    const saved = getSeededAvatarConfig(1);
+    expect(avatarsByName(['Ann', { username: 'Bo', avatar: { customAvatar: saved } }, { username: 'Cy', avatar: null }])).toEqual({ Ann: undefined, Bo: saved, Cy: undefined });
+    expect(avatarsByName(null)).toEqual({});
   });
 });

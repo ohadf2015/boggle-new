@@ -34,7 +34,7 @@ import { useClassroomPressure } from '@/hooks/gameState/classroomPressureStore';
 import { isLeaderboardHidden } from '@/shared/utils/classroomPressure';
 import { VocabQuizNextUp } from './VocabQuizNextUp';
 import { TreasureChestTicker } from './TreasureChestTicker';
-import type { AvatarsByName } from '@/shared/types/customAvatar';
+import type { AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 export interface VocabQuizHostViewProps {
   socket: Socket | null;

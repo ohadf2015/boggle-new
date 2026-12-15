@@ -6,7 +6,7 @@ import type { PodiumEntry } from './ResultsPodium';
 import { orderPodiumByScore } from './podiumOrder';
 import { lessonWordsLanded, podiumLessonCount } from './lessonTally';
 import { roundOutcome, type RoundOutcome } from './roundOutcome';
-import type { AvatarsByName } from '@/shared/types/customAvatar';
+import { avatarsByName, type AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
@@ -29,7 +29,7 @@ function podiumSource(summary: ClassroomSummary, players: PlayerResult[] | undef
 
 export function buildTvRecap(summary: ClassroomSummary, players: PlayerResult[] | undefined, t: Translate): TvRecap {
   const landed = lessonWordsLanded(summary);
-  const avatars: AvatarsByName = Object.fromEntries((players ?? []).map((p) => [p.username, p.avatar?.customAvatar]));
+  const avatars = avatarsByName(players);
   const podium = orderPodiumByScore(
     podiumSource(summary, players).map((p) => {
       const lesson = podiumLessonCount(p, landed);

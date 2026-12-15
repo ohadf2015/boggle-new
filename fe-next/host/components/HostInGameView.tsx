@@ -54,6 +54,7 @@ import { useDesktopShellEnabled } from '@/hooks/useDesktopShellEnabled';
 import { useIsVocabQuizRoom } from '@/components/education/vocabQuiz/useIsVocabQuizRoom';
 import { MpDesktopShellFrame, isShellMode } from '@/components/multiplayer/desktop/MpDesktopShellFrame';
 import { getMpInGameContainerClass } from '@/lib/multiplayer/inGameContainerClass';
+import { avatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 // ==================== Types ====================
 
@@ -317,7 +318,7 @@ const HostInGameView: React.FC<HostInGameViewProps> = ({
           socket={socket}
           joinCode={gameCode}
           playerCount={leaderboard?.length}
-          avatars={Object.fromEntries((leaderboard ?? []).map((p) => [p.username, p.avatar?.customAvatar]))}
+          avatars={avatarsByName(leaderboard)}
           t={t}
         />
         {isReconnecting && <ReconnectingOverlay attempt={reconnectAttempt} maxAttempts={maxReconnectAttempts} onGiveUp={triggerAbort} isServerUpdating={isServerUpdating} />}

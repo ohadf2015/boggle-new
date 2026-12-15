@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { useClassroomBoard } from '@/components/education/live/classroomBoard';
 import Image from 'next/image';
 import { TvWordDropFeed, FEED_ROWS, type WordDrop } from './TvWordDropFeed';
-import type { AvatarsByName } from '@/shared/types/customAvatar';
+import type { AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 // ==================== Types ====================
 

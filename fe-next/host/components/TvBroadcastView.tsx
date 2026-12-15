@@ -34,6 +34,7 @@ import { useSiegeActive } from '@/stores/classroomSiegeStore';
 import RivalTicker from '@/components/education/projector/RivalTicker';
 import { useProjectorWheelPuzzle } from '@/components/education/live/ProjectorWheel';
 import { TvClassroomStage } from './tv-broadcast/TvClassroomStage';
+import { avatarsByName } from '@/shared/utils/resolveAvatarConfig';
 import { roundHasScore } from '@/shared/utils/roundCelebration';
 import { wordHuntAlive } from './tv-broadcast/wordHuntAlive';
 import TvRoundFxLayers from './tv-broadcast/TvRoundFxLayers';
@@ -245,19 +246,11 @@ const TvBroadcastView = memo<TvBroadcastViewProps>(({
         isHost: isHost || playerUsername === username,
       };
     })
-      .filter(p => {
-        // Filter out Host from TV leaderboard if they haven't found any words
-        if (p.isHost && p.wordCount === 0) {
-          return false;
-        }
-        return true;
-      });
+      // Filter out Host from TV leaderboard if they haven't found any words
+      .filter((p) => !(p.isHost && p.wordCount === 0));
   }, [playersReady, playerScores, playerWordCounts, username]);
 
-  const avatars = useMemo(
-    () => Object.fromEntries(playersReady.flatMap((p) => (typeof p === 'object' ? [[p.username, p.avatar?.customAvatar]] : []))),
-    [playersReady],
-  );
+  const avatars = useMemo(() => avatarsByName(playersReady), [playersReady]);
 
   const wheelPuzzle = useProjectorWheelPuzzle(socket, !!classroomLive && gameMode === 'wheel-rush');
 

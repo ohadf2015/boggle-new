@@ -37,7 +37,7 @@ import { trackResultsAction } from '../results/trackResultsAction';
 import { SchoolGlyph } from '../results/resultsGlyphs';
 import { PodiumStage } from '../results/PodiumStage';
 import { useRoundEndReveal } from '../results/useRoundEndReveal';
-import type { AvatarsByName } from '@/shared/types/customAvatar';
+import type { AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 export interface VocabQuizFinaleProps {
   standings: VocabQuizStanding[];
