@@ -201,7 +201,6 @@ export const PUBLIC_DIRS: ReadonlySet<string> = new Set([
   'archetypes',
   'assets',
   'audio',
-  'avatars',
   'badges',
   'blast',
   'brain-drills',
