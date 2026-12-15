@@ -72,7 +72,6 @@ function profileRow(id = THEM) {
     id,
     username: 'Eden',
     display_name: 'Eden D',
-    avatar_emoji: '🦊',
     avatar_color: '#BFFF00',
     avatar_config: null,
     total_games: 3,

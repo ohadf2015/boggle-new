@@ -101,7 +101,7 @@ function createTestHarness() {
 const PROFILE_A = {
   username: 'alice',
   displayName: 'Alice',
-  avatar: { emoji: '😀', color: '#ff0000' },
+  avatar: {},
   isOnline: true,
 };
 

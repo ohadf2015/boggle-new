@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 vi.mock('@/components/Avatar', () => ({
-  default: ({ userId, avatarImage, pixelSize }: { userId?: string; avatarImage?: string; pixelSize?: number }) => (
-    <div data-testid={`avatar-${userId}`} data-image={avatarImage ?? ''} data-px={pixelSize} />
+  default: ({ userId, pixelSize }: { userId?: string; pixelSize?: number }) => (
+    <div data-testid={`avatar-${userId}`} data-px={pixelSize} />
   ),
 }));
 vi.mock('@/components/quick-play/QuickResultsFx', () => ({ QuickResultsRays: () => null, SparkleLoop: () => null }));
@@ -33,14 +33,13 @@ describe('HeroAvatarIsland', () => {
   it('given crew rows publish avatar slots, then the island portals each friend\'s avatar into its own box and drops it on unmount', () => {
     const { unmount } = render(
       <>
-        <CrewAvatarSlot slotKey="crew-bea" userId="bea" customAvatar={null} avatarImage="https://img/bea.png" />
+        <CrewAvatarSlot slotKey="crew-bea" userId="bea" customAvatar={null} />
         <CrewAvatarSlot slotKey="crew-cal" userId="cal" customAvatar={null} />
         <HeroAvatarIsland />
       </>,
     );
     expect(screen.getByTestId('crew-avatar-crew-bea').querySelector('[data-testid="avatar-bea"]')).not.toBeNull();
     expect(screen.getByTestId('crew-avatar-crew-cal').querySelector('[data-testid="avatar-cal"]')).not.toBeNull();
-    expect(screen.getByTestId('avatar-bea').getAttribute('data-image')).toBe('https://img/bea.png');
     unmount();
     render(<HeroAvatarIsland />);
     expect(screen.queryByTestId('avatar-bea')).toBeNull();

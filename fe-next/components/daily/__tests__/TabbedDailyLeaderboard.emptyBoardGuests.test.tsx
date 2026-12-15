@@ -31,14 +31,6 @@ vi.mock('framer-motion', () => ({
   useReducedMotion: () => false,
 }));
 
-// Mock avatar config utilities
-vi.mock('@/utils/avatarConfig', () => ({
-  AVATARS: [{ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }],
-  getAvatarPath: (avatar: { id: string; filename: string } | string) =>
-    typeof avatar === 'string' ? `/avatars/${avatar}.png` : `/avatars/${avatar.filename}`,
-  getRandomAvatar: () => ({ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }),
-}));
-
 // Mock shared utils
 vi.mock('@/shared/utils', () => ({
   formatDistanceToNow: () => '5 minutes ago',

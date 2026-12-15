@@ -325,9 +325,6 @@ function PyramidRun({
       score: pyramidState.score,
       timeTakenSeconds: startRef.current ? Math.floor((Date.now() - startRef.current) / 1000) : 0,
       puzzlesSolved: outcomes.filter(([, o]) => o.solved).length,
-      avatarEmoji: profile?.avatar_emoji,
-      avatarColor: profile?.avatar_color,
-      avatarImage: profile?.avatar_image,
     };
     saveDailyResult(today, runLanguage, {
       kind: 'pyramid',

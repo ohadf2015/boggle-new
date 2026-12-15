@@ -108,7 +108,7 @@ function pickFallbackName(language: string): string {
  */
 export async function fetchRandomPlayerName(
   language = 'en'
-): Promise<{ name: string; avatar: { emoji: string; color: string } }> {
+): Promise<{ name: string }> {
   try {
     const response = await fetch('/api/random-name?language=' + language, {
       method: 'GET',
@@ -122,32 +122,7 @@ export async function fetchRandomPlayerName(
     logger.warn('Failed to fetch random name, using fallback:', error);
     return {
       name: pickFallbackName(language),
-      avatar: { emoji: '😀', color: '#8B5CF6' },
     };
-  }
-}
-
-/**
- * Fetch a random generic avatar for OAuth users
- * Generic avatars are neutral and work with any name
- */
-export async function fetchRandomGenericAvatar(): Promise<{
-  emoji: string;
-  color: string;
-}> {
-  try {
-    const response = await fetch('/api/random-avatar', {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-    });
-    if (!response.ok) {
-      throw new Error('Failed to fetch random avatar');
-    }
-    const data = await response.json();
-    return data.avatar;
-  } catch (error) {
-    logger.warn('Failed to fetch random avatar, using fallback:', error);
-    return { emoji: '😊', color: '#8B5CF6' };
   }
 }
 

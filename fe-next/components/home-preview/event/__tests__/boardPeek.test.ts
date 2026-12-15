@@ -3,7 +3,7 @@ import { boardPeek } from '../boardPeek';
 import type { MergedLeaderboardEntry } from '@/lib/daily/mergeDailyLeaderboard';
 
 const row = (rank: number, extra: Partial<MergedLeaderboardEntry> = {}) =>
-  ({ rank, key: `k${rank}`, name: `P${rank}`, total: 1000 - rank, avatarImage: null, customAvatar: null, ...extra }) as MergedLeaderboardEntry;
+  ({ rank, key: `k${rank}`, name: `P${rank}`, total: 1000 - rank, customAvatar: null, ...extra }) as MergedLeaderboardEntry;
 
 describe('boardPeek', () => {
   it('is empty when nobody has played', () => {

@@ -8,6 +8,7 @@
 import { getSupabase } from './supabaseServer';
 import logger from '../utils/logger';
 import { isPlaceholderName } from '../../lib/pushDisplayName';
+import type { CustomAvatarConfig } from '../../shared/types/customAvatar';
 
 /**
  * Resolve a rival's shown name. The DB default username is a `Player_<hex>`
@@ -25,7 +26,7 @@ function rivalName(p: { display_name?: string | null; username?: string | null }
 export interface RivalProfile {
   id: string;
   username: string;
-  avatar: string;
+  customAvatar: CustomAvatarConfig | null;
   score: number;
 }
 
@@ -65,7 +66,7 @@ type RivalCandidate = {
   id: string;
   username: string;
   display_name: string | null;
-  avatar_image: string;
+  avatar_config: CustomAvatarConfig | null;
   total_score: number;
 };
 
@@ -95,7 +96,7 @@ async function findSkillSimilarRival(
   const queryCandidates = async (lang: string | null): Promise<RivalCandidate[]> => {
     let q = supabase
       .from('profiles')
-      .select('id, username, display_name, avatar_image, total_score, language')
+      .select('id, username, display_name, avatar_config, total_score, language')
       .neq('id', playerId)
       .gte('total_score', minScore)
       .lte('total_score', maxScore);
@@ -153,7 +154,7 @@ export async function getOrCreateWeeklyRival(
   // Check existing rivalry this week
   const { data: existing } = await supabase
     .from('ghost_rivals')
-    .select('*, rival:profiles!ghost_rivals_rival_id_fkey(id, username, display_name, avatar_image, total_score)')
+    .select('*, rival:profiles!ghost_rivals_rival_id_fkey(id, username, display_name, avatar_config, total_score)')
     .eq('player_id', playerId)
     .eq('week_start', weekStartDate)
     .single();
@@ -163,7 +164,7 @@ export async function getOrCreateWeeklyRival(
       rival: {
         id: existing.rival.id,
         username: rivalName(existing.rival),
-        avatar: existing.rival.avatar_image ?? '',
+        customAvatar: existing.rival.avatar_config ?? null,
         score: existing.rival_score ?? 0,
       },
       player: { score: existing.player_score ?? 0 },
@@ -208,7 +209,7 @@ export async function getOrCreateWeeklyRival(
     rival: {
       id: rival.id,
       username: rivalName(rival),
-      avatar: rival.avatar_image ?? '',
+      customAvatar: rival.avatar_config ?? null,
       score: 0,
     },
     player: { score: 0 },
@@ -298,7 +299,7 @@ export async function getWeeklyRivalStatus(
 
   const { data } = await supabase
     .from('ghost_rivals')
-    .select('*, rival:profiles!ghost_rivals_rival_id_fkey(id, username, display_name, avatar_image, total_score)')
+    .select('*, rival:profiles!ghost_rivals_rival_id_fkey(id, username, display_name, avatar_config, total_score)')
     .eq('player_id', playerId)
     .eq('week_start', weekStartDate)
     .single();
@@ -309,7 +310,7 @@ export async function getWeeklyRivalStatus(
     rival: {
       id: data.rival.id,
       username: rivalName(data.rival),
-      avatar: data.rival.avatar_image ?? '',
+      customAvatar: data.rival.avatar_config ?? null,
       score: data.rival_score ?? 0,
     },
     player: { score: data.player_score ?? 0 },

@@ -6,7 +6,7 @@
 
 export interface RivalData {
   name: string;
-  emoji: string;
+  playerId?: string;
   score: number;
   puzzleNumber: number;
 }
@@ -25,12 +25,12 @@ export function parseRivalFromParams(
   try {
     // Extract and validate required params
     const name = typeof params.whName === 'string' ? params.whName : undefined;
-    const emoji = typeof params.whEmoji === 'string' ? params.whEmoji : undefined;
+    const playerId = typeof params.whId === 'string' && params.whId ? params.whId : undefined;
     const scoreStr = typeof params.whScore === 'string' ? params.whScore : undefined;
     const puzzleStr = typeof params.whPuzzle === 'string' ? params.whPuzzle : undefined;
 
     // Check all required params are present
-    if (name === undefined || emoji === undefined || scoreStr === undefined || puzzleStr === undefined) {
+    if (name === undefined || scoreStr === undefined || puzzleStr === undefined) {
       return null;
     }
 
@@ -50,7 +50,7 @@ export function parseRivalFromParams(
 
     return {
       name,
-      emoji,
+      ...(playerId && { playerId }),
       score,
       puzzleNumber,
     };

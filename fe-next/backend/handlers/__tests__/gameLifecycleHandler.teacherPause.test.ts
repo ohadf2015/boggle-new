@@ -102,7 +102,6 @@ vi.mock('../../../backend/modules/leaderboardManager', () => ({
 }));
 vi.mock('../../../backend/modules/botManager', () => ({ stopAllBots: vi.fn() }));
 vi.mock('../../../backend/modules/notificationService', () => ({ notifyRoomCreated: vi.fn() }));
-vi.mock('../../../backend/utils/gameUtils', () => ({ generateRandomAvatar: vi.fn() }));
 vi.mock('../../../backend/dictionary', () => ({
   getRandomLongWordsWithTheme: vi.fn(), ensureLanguageLoaded: vi.fn(),
 }));

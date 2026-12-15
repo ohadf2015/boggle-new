@@ -57,8 +57,8 @@ describe('getPendingChallenges — challenger profile', () => {
     results.friend_challenges = { data: [challenge('c1', 'milo-1')], error: null };
     results.public_profiles = {
       data: [{
-        id: 'milo-1', username: 'milo', display_name: 'Milo', avatar_emoji: '🧙',
-        avatar_color: '#BFFF00', avatar_image: 'https://x/a.png', avatar_config: built,
+        id: 'milo-1', username: 'milo', display_name: 'Milo',
+        avatar_color: '#BFFF00', avatar_config: built,
       }],
       error: null,
     };
@@ -69,8 +69,6 @@ describe('getPendingChallenges — challenger profile', () => {
     expect(tablesRead).not.toContain('profiles');
     expect(c.challengerUsername).toBe('milo');
     expect(c.challengerDisplayName).toBe('Milo');
-    expect(c.challengerAvatarEmoji).toBe('🧙');
-    expect(c.challengerAvatarImage).toBe('https://x/a.png');
     expect(c.challengerCustomAvatar).toEqual(built);
   });
 
@@ -80,7 +78,7 @@ describe('getPendingChallenges — challenger profile', () => {
     const [c] = await getPendingChallenges();
 
     expect(c.challengerUsername).toBe('');
-    expect(c.challengerAvatarEmoji).toBe('😊');
+    expect(c.challengerCustomAvatar).toBeUndefined();
   });
 });
 

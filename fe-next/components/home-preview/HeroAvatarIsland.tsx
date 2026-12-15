@@ -23,7 +23,6 @@ export default function HeroAvatarIsland() {
           <Avatar
             userId={slot.userId}
             customAvatar={slot.customAvatar ?? undefined}
-            avatarImage={slot.avatarImage ?? undefined}
             pixelSize={slot.pixelSize}
           />,
           slot.el,

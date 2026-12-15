@@ -10,9 +10,6 @@ export interface Friend {
   username: string;
   displayName?: string;
   avatar: {
-    emoji: string;
-    color: string;
-    image?: string;
   };
   isOnline: boolean;
   presenceStatus: 'online' | 'away' | 'dnd' | 'offline';
@@ -27,9 +24,6 @@ export interface FriendRequest {
   fromUsername: string;
   fromDisplayName?: string;
   fromAvatar: {
-    emoji: string;
-    color: string;
-    image?: string;
     customAvatar?: import('./customAvatar').CustomAvatarConfig;
   };
   toUserId: string;
@@ -58,9 +52,6 @@ export interface MessageThread {
   friendUsername: string;
   friendDisplayName?: string;
   friendAvatar: {
-    emoji: string;
-    color: string;
-    image?: string;
     customAvatar?: import('./customAvatar').CustomAvatarConfig;
   };
   lastMessage: string;
@@ -75,9 +66,6 @@ export interface Challenge {
   fromUsername: string;
   fromDisplayName?: string;
   fromAvatar: {
-    emoji: string;
-    color: string;
-    image?: string;
     customAvatar?: import('./customAvatar').CustomAvatarConfig;
   };
   toUserId: string;
@@ -170,9 +158,6 @@ export interface SearchUser {
   username: string;
   displayName?: string;
   avatar: {
-    emoji: string;
-    color: string;
-    image?: string;
   };
   isFriend: boolean;
   isPending: boolean; // Request sent or received
@@ -193,9 +178,6 @@ export interface FriendThreadRow {
   friend_id: string;
   username: string;
   display_name: string | null;
-  avatar_emoji: string | null;
-  avatar_color: string | null;
-  avatar_image: string | null;
   avatar_config: import('./customAvatar').CustomAvatarConfig | null;
   last_seen_at: string | null;
   last_message: string;

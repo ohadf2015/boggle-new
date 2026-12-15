@@ -42,9 +42,6 @@ interface WordWheelSubmitBody {
   playerId?: string;
   guestFingerprint?: string;
   displayName?: string;
-  avatarEmoji?: string;
-  avatarColor?: string;
-  avatarImage?: string;
   countryCode?: string;
   score?: number;
   wordCount?: number;
@@ -68,7 +65,7 @@ router.post('/submit', async (req: Request<unknown, unknown, WordWheelSubmitBody
 
     const {
       puzzleDate, language, guestFingerprint,
-      displayName, avatarEmoji, avatarColor, avatarImage,
+      displayName,
       countryCode, score: claimedScore, wordsFound: claimedWords, timeSeconds: claimedTime, isCatchup,
     } = req.body;
 
@@ -131,9 +128,6 @@ router.post('/submit', async (req: Request<unknown, unknown, WordWheelSubmitBody
       center_letter: puzzle.centerLetter,
       completed_at: now.toISOString(),
       display_name: sanitizeGuestDisplayName(displayName),
-      avatar_emoji: avatarEmoji || '🎯',
-      avatar_color: avatarColor || '#6366f1',
-      avatar_image: avatarImage || null,
       country_code: countryCode || null,
     };
 
@@ -436,7 +430,7 @@ const handleWords = async (req: Request<WordsRouteParams>, res: Response): Promi
 
     const base = supabase
       .from('daily_word_wheel_attempts')
-      .select('words_found, score, word_count, longest_word, display_name, avatar_emoji, avatar_color, avatar_image')
+      .select('words_found, score, word_count, longest_word, display_name')
       .eq('puzzle_date', date)
       .eq('language', language);
     const { data, error } = await (playerId
@@ -464,9 +458,6 @@ const handleWords = async (req: Request<WordsRouteParams>, res: Response): Promi
       score: data.score ?? 0,
       longestWord: data.longest_word ?? null,
       displayName: data.display_name ?? 'Anonymous',
-      avatarEmoji: data.avatar_emoji ?? '🎯',
-      avatarColor: data.avatar_color ?? '#6366f1',
-      avatarImage: data.avatar_image ?? null,
     });
   } catch (error) {
     const err = error as Error;

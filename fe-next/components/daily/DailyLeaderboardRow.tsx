@@ -86,7 +86,6 @@ interface ShellPerson {
   player_id: string | null;
   guest_fingerprint: string | null;
   display_name: string;
-  avatar_image?: string | null;
   custom_avatar?: CustomAvatarConfig | null;
   country_code?: string | null;
   is_friend?: boolean;
@@ -124,7 +123,6 @@ function RowShell({
     id: person.player_id,
     boardKey,
     name,
-    avatarImage: person.avatar_image,
     customAvatar: person.custom_avatar,
     countryCode: person.country_code,
     title: person.title,
@@ -155,7 +153,6 @@ function RowShell({
                 regardless of stylesheet order, so the tile always matches this
                 responsive circle instead of rendering 48px inside a 40px ring. */}
             <Avatar
-              avatarImage={person.avatar_image ?? undefined}
               customAvatar={person.custom_avatar ?? undefined}
               userId={avatarSeed(person)}
               size="lg"
@@ -178,7 +175,6 @@ function RowShell({
               boardKey,
               title: person.title,
               username: name,
-              avatarImage: person.avatar_image ?? undefined,
               customAvatar: person.custom_avatar,
               countryCode: person.country_code,
               ...tooltip,

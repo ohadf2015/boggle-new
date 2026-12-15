@@ -6,7 +6,7 @@
  * Extracted from botManager.ts for better separation of concerns
  */
 
-import type { LetterGrid, Language } from '@/shared/types/game';
+import type { Avatar, LetterGrid, Language } from '@/shared/types/game';
 
 const { findWordsForBots } = require('./boggleSolver');
 const { BOT_CONFIG } = require('./botConfig');
@@ -37,11 +37,7 @@ export interface Bot {
   id: string;
   gameCode: string;
   username: string;
-  avatar: {
-    avatarImage?: string;
-    emoji?: string;
-    color?: string;
-  };
+  avatar: Avatar;
   difficulty: 'easy' | 'medium' | 'hard';
   personality: string;
   isBot: boolean;

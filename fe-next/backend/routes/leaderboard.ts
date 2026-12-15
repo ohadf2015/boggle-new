@@ -58,9 +58,6 @@ interface LeaderboardEntry {
   player_id: string;
   username: string;
   display_name?: string;
-  avatar_emoji: string;
-  avatar_color: string;
-  avatar_image?: string;
   total_score: number;
   games_played: number;
   games_won: number;

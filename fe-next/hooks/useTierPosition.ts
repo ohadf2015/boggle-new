@@ -7,7 +7,6 @@ export interface TierPositionNeighbor {
   player_id: string;
   display_name: string | null;
   total_score: number;
-  avatar_image: string | null;
   avatar_config: unknown | null;
   rank_in_tier: number;
 }

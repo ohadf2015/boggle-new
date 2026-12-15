@@ -20,7 +20,6 @@ describe('RivalCompareCard', () => {
     render(
       <RivalCompareCard
         rivalName="Alice"
-        rivalEmoji="🎯"
         rivalScore={250}
         myScore={300}
         t={mockT}
@@ -28,7 +27,7 @@ describe('RivalCompareCard', () => {
     );
 
     expect(screen.getByText('Alice')).toBeInTheDocument();
-    expect(screen.getByText('🎯')).toBeInTheDocument();
+    expect(screen.getAllByTestId('header-avatar')).toHaveLength(2);
     expect(screen.getByText('250')).toBeInTheDocument();
     expect(screen.getByText('300')).toBeInTheDocument();
   });
@@ -37,7 +36,6 @@ describe('RivalCompareCard', () => {
     render(
       <RivalCompareCard
         rivalName="Alice"
-        rivalEmoji="🎯"
         rivalScore={250}
         myScore={300}
         t={mockT}
@@ -54,7 +52,6 @@ describe('RivalCompareCard', () => {
     render(
       <RivalCompareCard
         rivalName="Bob"
-        rivalEmoji="🔥"
         rivalScore={350}
         myScore={300}
         t={mockT}
@@ -71,7 +68,6 @@ describe('RivalCompareCard', () => {
     render(
       <RivalCompareCard
         rivalName="Charlie"
-        rivalEmoji="💫"
         rivalScore={300}
         myScore={300}
         t={mockT}
@@ -87,7 +83,6 @@ describe('RivalCompareCard', () => {
     const { container } = render(
       <RivalCompareCard
         rivalName="Alice"
-        rivalEmoji="🎯"
         rivalScore={250}
         myScore={300}
         t={mockT}
@@ -103,7 +98,6 @@ describe('RivalCompareCard', () => {
     const { container } = render(
       <RivalCompareCard
         rivalName="Alice"
-        rivalEmoji="🎯"
         rivalScore={0}
         myScore={0}
         t={mockT}
@@ -123,7 +117,6 @@ describe('RivalCompareCard', () => {
     const { container } = render(
       <RivalCompareCard
         rivalName="Alice"
-        rivalEmoji="🎯"
         rivalScore={9999}
         myScore={10000}
         t={mockT}
@@ -136,7 +129,7 @@ describe('RivalCompareCard', () => {
   });
 
   it('leans the tug-of-war bar toward whoever is ahead', () => {
-    render(<RivalCompareCard rivalName="Joker" rivalEmoji="🃏" rivalScore={100} myScore={300} t={mockT} />);
+    render(<RivalCompareCard rivalName="Joker" rivalScore={100} myScore={300} t={mockT} />);
     expect(screen.getByTestId('rival-tug')).toHaveAttribute('aria-valuenow', '75');
   });
 });

@@ -6,6 +6,7 @@ import { Flame } from 'lucide-react';
 import Avatar from '@/components/Avatar';
 import { cn } from '@/lib/utils';
 import { chipAccent } from '@/components/education/projector/projectorLobbyModel';
+import type { AvatarsByName } from '@/shared/types/customAvatar';
 
 export interface WordDrop {
   id: number;
@@ -19,6 +20,7 @@ const LONG_WORD = 6;
 
 interface TvWordDropFeedProps {
   drops: WordDrop[];
+  avatars?: AvatarsByName;
   totalWords: number;
   avgLength: string;
   longest: number;
@@ -35,7 +37,7 @@ function Stat({ id, label, value, accent }: { id: string; label: string; value: 
 }
 
 // The wall sees who scored and how long the word was — never the letters, which would hand the board to every phone.
-export const TvWordDropFeed = memo<TvWordDropFeedProps>(function TvWordDropFeed({ drops, totalWords, avgLength, longest, t }) {
+export const TvWordDropFeed = memo<TvWordDropFeedProps>(function TvWordDropFeed({ drops, avatars, totalWords, avgLength, longest, t }) {
   const reduceMotion = useReducedMotion();
   const shown = drops.slice(-FEED_ROWS).reverse();
 
@@ -74,7 +76,7 @@ export const TvWordDropFeed = memo<TvWordDropFeedProps>(function TvWordDropFeed(
                   )}
                 >
                   <span className="relative size-12 2xl:size-16 shrink-0 overflow-hidden rounded-full border-3 border-neo-cream bg-neo-navy [&_svg]:h-full [&_svg]:w-full">
-                    <Avatar userId={drop.username} size="xl" disableEffects className="!h-full !w-full" />
+                    <Avatar customAvatar={avatars?.[drop.username]} userId={drop.username} size="xl" disableEffects className="!h-full !w-full" />
                   </span>
                   <span
                     className={cn(

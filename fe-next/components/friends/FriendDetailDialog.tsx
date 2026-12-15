@@ -87,8 +87,7 @@ export function FriendDetailDialog({
             <DialogHeader variant={headerVariant} className="text-start">
               <div className="flex items-center gap-3">
                 <Avatar
-                  avatarImage={friend.avatarImage}
-                  customAvatar={friend.customAvatar}
+                  customAvatar={friend.customAvatar} userId={friend.odUserId}
                   size="lg"
                   className="border-3 border-neo-black shadow-hard-sm"
                 />

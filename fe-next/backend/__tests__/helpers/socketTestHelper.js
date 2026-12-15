@@ -410,7 +410,7 @@ function createTestEnvironment() {
         language: 'en',
         hostUsername: 'TestHost',
         playerId: this.generateUUID(), // UUID v4 format required by schema
-        avatar: { emoji: '🎮', color: '#FF6B6B' },
+        avatar: {},
         ...overrides,
       };
     },
@@ -426,7 +426,7 @@ function createTestEnvironment() {
         gameCode,
         username: `Player${Math.floor(Math.random() * 1000)}`,
         playerId: this.generateUUID(), // UUID v4 format required by schema
-        avatar: { emoji: '🎯', color: '#4ECDC4' },
+        avatar: {},
         ...overrides,
       };
     },

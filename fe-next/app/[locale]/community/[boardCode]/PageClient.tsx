@@ -79,7 +79,7 @@ export default function BoardPlayPageClient({ boardCode }: Props) {
         {/* Creator */}
         <div className="flex items-center gap-2">
           <Avatar
-            customAvatar={(board.creator_avatar as CustomAvatarConfig | null) ?? null}
+            customAvatar={(board.creator_avatar as CustomAvatarConfig | null) ?? null} userId={board.creator_id ?? board.creator_display_name}
             size="sm"
           />
           <span className="text-neo-white text-xs font-neo-body">

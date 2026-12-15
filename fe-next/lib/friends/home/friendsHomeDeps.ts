@@ -56,7 +56,7 @@ export function friendsHomeDeps(db: SupabaseClient): FriendsHomeDeps {
     async profiles(ids) {
       const { data, error } = await db
         .from('profiles')
-        .select('id, username, display_name, avatar_config, avatar_image, last_seen_at, is_test_account, birth_year, social_features_override, created_at')
+        .select('id, username, display_name, avatar_config, last_seen_at, is_test_account, birth_year, social_features_override, created_at')
         .in('id', ids.slice(0, PROFILE_LIMIT));
       if (error) throw new Error(error.message);
       return (data ?? []) as HomeProfileRow[];

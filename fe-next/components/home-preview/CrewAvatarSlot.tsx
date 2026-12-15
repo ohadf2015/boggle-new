@@ -8,21 +8,20 @@ interface Props {
   slotKey: string;
   userId: string;
   customAvatar: CustomAvatarConfig | null;
-  avatarImage?: string | null;
   pixelSize?: number;
   className?: string;
 }
 
 /** A fixed-size box the lazy avatar island fills; keeps Avatar.tsx out of the landing bundle. */
-export function CrewAvatarSlot({ slotKey, userId, customAvatar, avatarImage = null, pixelSize = 44, className = '' }: Props) {
+export function CrewAvatarSlot({ slotKey, userId, customAvatar, pixelSize = 44, className = '' }: Props) {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const ref = useCallback((node: HTMLDivElement | null) => setEl(node), []);
 
   useEffect(() => {
     if (!el) return;
-    setCrewAvatarSlot(slotKey, { el, userId, customAvatar, avatarImage, pixelSize: pixelSize - 6 });
+    setCrewAvatarSlot(slotKey, { el, userId, customAvatar, pixelSize: pixelSize - 6 });
     return () => setCrewAvatarSlot(slotKey, null);
-  }, [el, slotKey, userId, customAvatar, avatarImage, pixelSize]);
+  }, [el, slotKey, userId, customAvatar, pixelSize]);
 
   return (
     <div

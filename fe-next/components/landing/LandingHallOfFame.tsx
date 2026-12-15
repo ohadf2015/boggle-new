@@ -139,9 +139,8 @@ export function LandingHallOfFame({ champions, loading }: LandingHallOfFameProps
                 originalIndex === 0 && 'ring-2 ring-yellow-400/50 ring-offset-2 ring-offset-transparent rounded-full',
               )}>
                 <Avatar
-                  avatarImage={champ.avatarImage ?? undefined}
 
-                  customAvatar={champ.avatarConfig}
+                  customAvatar={champ.avatarConfig} userId={champ.playerId}
                   size={originalIndex === 0 ? 'xl' : 'lg'}
                 />
               </div>

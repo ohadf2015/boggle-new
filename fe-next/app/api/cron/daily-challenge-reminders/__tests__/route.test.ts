@@ -103,7 +103,6 @@ describe('/api/cron/daily-challenge-reminders no-rival telemetry', () => {
             username: 'rival1',
             mode: 'wordHunt',
             additionalCount: 0,
-            avatarImage: null,
           },
         ],
       ])

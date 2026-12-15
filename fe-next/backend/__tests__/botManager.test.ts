@@ -53,7 +53,6 @@ import {
   getBotManagerStats,
   clearBotManagerCaches,
   generateRandomPlayerName,
-  getRandomGenericAvatar,
   BOT_CONFIG,
 } from '../modules/botManager';
 
@@ -343,15 +342,6 @@ describe('Bot Manager', () => {
       expect(enResult.name).toBeDefined();
       expect(heResult.name).toBeDefined();
     });
-
-    test('getRandomGenericAvatar returns valid avatar', () => {
-      const avatar = getRandomGenericAvatar();
-
-      expect(avatar).toBeDefined();
-      expect(avatar.customAvatar).toBeDefined();
-      expect(avatar.emoji).toBeDefined();
-      expect(avatar.color).toBeDefined();
-    });
   });
 });
 
@@ -364,7 +354,7 @@ describe('Bot Behavior', () => {
         id: 'bot-test',
         gameCode: 'TEST',
         username: 'TestBot',
-        avatar: { avatarImage: 'test', emoji: '⚙️', color: '#000' },
+        avatar: {},
         difficulty: 'medium',
         personality: 'steady',
         isBot: true,

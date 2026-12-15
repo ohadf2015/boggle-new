@@ -95,7 +95,7 @@ export function FriendsTodayCard({ className }: { className?: string }) {
                 {r.rank === 1 ? <Crown aria-label="1" className="mx-auto h-4 w-4 fill-neo-yellow text-neo-yellow motion-safe:animate-neo-wobble" /> : r.rank}
               </span>
               <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-neo-black">
-                <Avatar avatarImage={r.avatarImage ?? undefined} customAvatar={(r.customAvatar as CustomAvatarConfig | null) ?? undefined} userId={r.key} size="sm" className="h-full w-full" />
+                <Avatar customAvatar={(r.customAvatar as CustomAvatarConfig | null) ?? undefined} userId={r.key} size="sm" className="h-full w-full" />
               </span>
               <span dir="auto" className={cn('min-w-0 flex-1 truncate text-sm font-bold', r.isYou ? 'text-neo-cyan' : 'text-neo-white')}>
                 {r.isYou ? t('friendSocial.today.you') : r.name}

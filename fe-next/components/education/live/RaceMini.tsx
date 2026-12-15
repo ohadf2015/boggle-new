@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import type { StripSlot } from './lessonTargets';
 import { raceMiniView } from './roundBarModel';
 import { useLastLessonClaim } from './useLessonClaims';
+import Avatar from '@/components/Avatar';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
@@ -76,7 +77,7 @@ export function RaceMini({ slots, t, dir, className }: { slots: StripSlot[]; t: 
               </span>
             ) : (
               <>
-                {chip.state === 'taken' && chip.avatar?.emoji && <span aria-hidden="true" className="normal-case">{chip.avatar.emoji}</span>}
+                {chip.state === 'taken' && <Avatar customAvatar={chip.avatar?.customAvatar} userId={chip.by} pixelSize={18} disableEffects />}
                 <span dir="auto" aria-hidden={chip.state === 'taken' ? 'true' : undefined} className={chip.state === 'taken' ? 'line-through decoration-2' : undefined}>{chip.word}</span>
               </>
             )}

@@ -12,7 +12,7 @@ vi.mock('@/components/Avatar', () => ({ default: () => <span data-testid="avatar
 vi.mock('@/components/ui/Loader', () => ({ Loader: () => <span data-testid="loader" /> }));
 
 const referral = (i: number, rewarded = false) => ({
-  id: `u${i}`, username: `user${i}`, display_name: `Friend ${i}`, avatar_emoji: '', avatar_color: '',
+  id: `u${i}`, username: `user${i}`, display_name: `Friend ${i}`, avatar_color: '',
   created_at: '2026-12-01', referred_games_played: i, reward_granted: rewarded,
 });
 

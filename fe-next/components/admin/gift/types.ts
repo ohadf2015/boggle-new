@@ -19,8 +19,6 @@ export interface GiftRecipient {
   id: string;
   username: string;
   display_name: string | null;
-  avatar_emoji: string | null;
-  avatar_color: string | null;
   avatar_config?: import('@/shared/types/customAvatar').CustomAvatarConfig | null;
   total_score?: number;
   total_games?: number;
@@ -63,8 +61,6 @@ export interface GiftMessage {
   recipient?: {
     username: string;
     display_name: string | null;
-    avatar_emoji: string | null;
-    avatar_color: string | null;
   };
   sender?: {
     username: string;

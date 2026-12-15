@@ -244,8 +244,7 @@ const TvResultsStatsGrid = memo<TvResultsStatsGridProps>(({
               {stat.player && (
                 <div className="mt-auto flex items-center gap-2 border-t-2 border-neo-black/20 pt-1.5">
                   <Avatar
-                    avatarImage={stat.player.avatar?.avatarImage}
-                    customAvatar={stat.player.avatar?.customAvatar}
+                    customAvatar={stat.player.avatar?.customAvatar} userId={stat.player.username}
                     size="md"
                     className="shrink-0 border-2 border-neo-black"
                   />

@@ -123,7 +123,7 @@ describe('Game State Manager', () => {
       });
 
       const result = addUserToGame('USR1', 'Player1', 'player-socket-1', {
-        avatar: { emoji: '🎮', color: '#FF0000' },
+        avatar: {},
         isHost: false,
       });
 

@@ -55,7 +55,6 @@ describe('OnboardingGoogleSignup', () => {
     render(<OnboardingGoogleSignup name="  Zelda  " avatar={avatar} nameValid nameEdited />);
     expect(savePendingOnboardingProfile).toHaveBeenCalledWith({
       displayName: 'Zelda',
-      avatarId: 'custom',
       nameEdited: true,
     });
     expect(setStoredCustomAvatar).toHaveBeenCalledWith(avatar);

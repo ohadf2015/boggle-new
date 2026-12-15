@@ -1,18 +1,19 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { publicNameOrNull } from '@/lib/names/publicName';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 export interface LeagueMemberRow {
   user_id: string;
   weekly_xp: number;
   display_name: string | null;
   joined_at: string;
-  profiles: { username: string | null; avatar_image: string | null } | null;
+  profiles: { username: string | null; avatar_config: CustomAvatarConfig | null } | null;
 }
 
 export interface LeagueNeighbor {
   userId: string;
   username: string;
-  avatar: string;
+  customAvatar: CustomAvatarConfig | null;
   score: number;
   position: number;
 }
@@ -44,7 +45,7 @@ export function pickLeagueNeighbors(members: LeagueMemberRow[], userId: string):
     for (let i = from; i >= 0 && i < sorted.length; i += step) {
       const m = sorted[i];
       const name = publicNameOrNull(m.profiles?.username) ?? publicNameOrNull(m.display_name);
-      if (name) return { userId: m.user_id, username: name, avatar: m.profiles?.avatar_image || '', score: m.weekly_xp, position: i + 1 };
+      if (name) return { userId: m.user_id, username: name, customAvatar: m.profiles?.avatar_config ?? null, score: m.weekly_xp, position: i + 1 };
     }
     return null;
   };
@@ -70,7 +71,7 @@ export async function loadLeagueNeighbors(supabase: SupabaseClient, userId: stri
 
   const { data: members } = await supabase
     .from('league_members')
-    .select('user_id, weekly_xp, display_name, joined_at, profiles!inner(username, avatar_image)')
+    .select('user_id, weekly_xp, display_name, joined_at, profiles!inner(username, avatar_config)')
     .eq('league_id', (membership as { league_id: string }).league_id)
     .order('weekly_xp', { ascending: false })
     .limit(100);

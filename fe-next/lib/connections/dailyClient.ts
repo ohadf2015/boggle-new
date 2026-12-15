@@ -94,9 +94,6 @@ export interface SubmitPayload {
   /** The puzzles actually played — the server's score ceiling follows them. */
   puzzleIds?: string[];
   guestFingerprint?: string;
-  avatarEmoji?: string;
-  avatarColor?: string;
-  avatarImage?: string;
 }
 
 export interface SubmitResult {
@@ -162,9 +159,6 @@ export async function submitDailyScore(payload: SubmitPayload): Promise<SubmitOu
 export interface LeaderboardRow {
   rank_position: number;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
-  avatar_image: string | null;
   /** The only field `Avatar` actually renders — without it every row gets a generated face. */
   custom_avatar: CustomAvatarConfig | null;
   score: number;

@@ -44,7 +44,6 @@ const baseProps = {
   puzzleDate: '2026-02-22',
   language: 'en' as const,
   displayName: 'TestPlayer',
-  avatarEmoji: '🌟',
   stats: null,
   isAuthenticated: false,
   profile: null,
@@ -74,7 +73,7 @@ describe('useShareHandlers - challenge share', () => {
   });
 
   // The share URL MUST use the same param contract the receiver parses
-  // (whName/whEmoji/whScore/whPuzzle via parseRivalFromParams). This is the
+  // (whName/whScore/whPuzzle via parseRivalFromParams). This is the
   // cross-boundary guard the two halves lacked — a mismatch here silently
   // killed the whole ghost-rival pipeline.
   it('challenge URL uses the rival contract params', async () => {
@@ -89,7 +88,7 @@ describe('useShareHandlers - challenge share', () => {
     const callArg = mockShare.mock.calls[0][0];
     expect(callArg.url).toContain('whName=TestPlayer');
     expect(callArg.url).toContain('whScore=87'); // efficiencyScore
-    expect(callArg.url).toContain('whEmoji=');
+    expect(callArg.url).not.toContain('whEmoji');
     expect(callArg.url).toContain('whPuzzle=42');
   });
 

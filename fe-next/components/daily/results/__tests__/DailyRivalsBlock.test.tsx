@@ -15,7 +15,7 @@ const played = { today: { wordHunt: true, wordWheel: false, wordTower: false, co
 vi.mock('@/hooks/useDailyPlayedStatus', () => ({ useDailyPlayedStatus: () => played }));
 
 const p = (name: string, rank: number, gap: number) => ({
-  name, rank, gap, total: 0, avatarEmoji: null, avatarColor: null, avatarImage: null, customAvatar: null,
+  name, rank, gap, total: 0, avatarColor: null, customAvatar: null,
 });
 function serve(rivals: DailyRivals | null, total = 8) {
   getWithAuth.mockResolvedValue({ ok: true, json: async () => ({ data: [], total, ...(rivals ? { rivals } : {}) }) });

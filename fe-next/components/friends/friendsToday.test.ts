@@ -2,7 +2,7 @@ import { buildFriendsToday } from './friendsToday';
 import type { MergedLeaderboardEntry } from '@/lib/daily/mergeDailyLeaderboard';
 
 const e = (name: string, total: number, rank: number, flags: { isYou?: boolean; isFriend?: boolean } = {}): MergedLeaderboardEntry => ({
-  rank, key: `k-${name}`, name, total, avatarEmoji: null, avatarColor: null, avatarImage: null, customAvatar: null,
+  rank, key: `k-${name}`, name, total, avatarColor: null, customAvatar: null,
   byMode: { 'word-hunt': total, 'word-wheel': 0, 'word-tower': 0, connections: 0 }, towerHeightM: null, playedModes: ['word-hunt'], ...flags,
 });
 

@@ -777,3 +777,5 @@ export function hashString(str: string): number {
 export function isValidCustomAvatar(value: unknown): value is CustomAvatarConfig {
   return customAvatarSchema.safeParse(value).success;
 }
+
+export type AvatarsByName = Record<string, CustomAvatarConfig | undefined>;

@@ -5,7 +5,8 @@ import dynamic from 'next/dynamic';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useIsGuest } from '@/hooks/useIsGuest';
-import { DEFAULT_AVATAR_CONFIG, type CustomAvatarConfig } from '@/shared/types/customAvatar';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { getStoredCustomAvatar } from '@/utils/profileStorage';
 import type { LevelUnlock } from '@/lib/avatar/unlocks';
 import { trackAvatarSaved, trackAvatarUnlockRevealed } from '@/lib/avatar/avatarTelemetry';
@@ -38,8 +39,8 @@ export default function ConnectedUnlockReveal({ reveal, onClose, replay = false 
   const configRef = useRef<CustomAvatarConfig | null>(null);
   const profileConfig = profile?.avatar_config as CustomAvatarConfig | null | undefined;
   const currentConfig = useCallback(
-    (): CustomAvatarConfig => configRef.current ?? profileConfig ?? getStoredCustomAvatar() ?? DEFAULT_AVATAR_CONFIG,
-    [profileConfig],
+    (): CustomAvatarConfig => configRef.current ?? resolveAvatarConfig(profileConfig ?? getStoredCustomAvatar(), profile?.id ?? 'guest'),
+    [profileConfig, profile?.id],
   );
 
   const handleShown = useCallback(() => {

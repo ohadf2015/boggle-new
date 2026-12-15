@@ -40,7 +40,7 @@ const outcomes: BridgeOutcome[] = [
   { reached: true, solved: true, wrongAttempts: 0, hintUsed: false },
   { reached: true, solved: false, wrongAttempts: 2, hintUsed: true },
 ];
-const rows: LeaderboardRow[] = [{ rank: 1, displayName: 'P1', score: 500, avatarEmoji: '😀' } as LeaderboardRow];
+const rows: LeaderboardRow[] = [{ rank: 1, displayName: 'P1', score: 500 } as LeaderboardRow];
 
 function renderResults(over: Partial<React.ComponentProps<typeof ConnectionsDailyResults>> = {}) {
   return render(

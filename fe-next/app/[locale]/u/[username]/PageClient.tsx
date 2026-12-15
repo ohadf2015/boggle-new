@@ -20,6 +20,7 @@ import { getCollectionProgress } from '@/lib/avatar/unlocks';
 import { scoreTier } from '@/lib/seasons/scoreTier';
 import { getXpProgress } from '@/backend/modules/xpManager';
 import { trpc } from '@/lib/trpc';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 
 /**
  * Public profile — same showcase stage as the owner sees (no coins, email or
@@ -103,7 +104,7 @@ export default function PublicProfilePageClient({ username }: { username: string
             {t('profile.backToGame')}
           </Link>
           <ShowcaseStage
-            config={profile.customAvatar}
+            config={resolveAvatarConfig(profile.customAvatar, profile.id)}
             name={name}
             isPlaceholderName={isPlaceholder}
             handle={isPlaceholder ? null : profile.username}

@@ -19,9 +19,6 @@ export interface ModeResultRow {
   player_id?: string | null;
   guest_fingerprint?: string | null;
   display_name?: string | null;
-  avatar_emoji?: string | null;
-  avatar_color?: string | null;
-  avatar_image?: string | null;
   custom_avatar?: unknown;
   country_code?: string | null;
   /** The puzzle language, used to localize a stand-in name. */
@@ -36,9 +33,6 @@ export interface MergedLeaderboardEntry {
   /** Opaque per-day row key (React keys, movement chips). Never the raw id. */
   key?: string;
   name: string;
-  avatarEmoji: string | null;
-  avatarColor: string | null;
-  avatarImage: string | null;
   customAvatar: unknown;
   countryCode?: string | null;
   /** Sum of every mode's POINTS contribution. */
@@ -54,7 +48,8 @@ export interface MergedLeaderboardEntry {
   /** A signed-in player (not a guest). Carries no id; the friend button resolves the key on tap. */
   member?: boolean;
   /** The caller's own row is hidden from everyone else until they pick a public name. */
-  needsPublicName?: boolean;  /** The title the player shows (picked, else their level title); guests have none. */
+  needsPublicName?: boolean;
+  /** The title the player shows (picked, else their level title); guests have none. */
   title?: string | null;
 }
 
@@ -123,9 +118,6 @@ export function rankDailyBoard(inputs: MergeInput[], opts: RankOptions = {}): Ra
         entry = {
           identity,
           name: chosenName(row.display_name),
-          avatarEmoji: row.avatar_emoji ?? null,
-          avatarColor: row.avatar_color ?? null,
-          avatarImage: row.avatar_image ?? null,
           customAvatar: row.custom_avatar ?? null,
           countryCode: row.country_code ?? null,
           total: 0,
@@ -150,9 +142,6 @@ export function rankDailyBoard(inputs: MergeInput[], opts: RankOptions = {}): Ra
       // Later rows can fill in display data the first one lacked.
       if (!entry.name) entry.name = chosenName(row.display_name);
       if (!fallbackLang.has(identity) && row.language) fallbackLang.set(identity, row.language);
-      entry.avatarEmoji ??= row.avatar_emoji ?? null;
-      entry.avatarColor ??= row.avatar_color ?? null;
-      entry.avatarImage ??= row.avatar_image ?? null;
       entry.customAvatar ??= row.custom_avatar ?? null;
       entry.countryCode ??= row.country_code ?? null;
     }

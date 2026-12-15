@@ -14,7 +14,6 @@ describe('Daily Rival Challenge Integration', () => {
   it('should persist rival challenge data to sessionStorage', () => {
     const params = {
       whName: 'Alice',
-      whEmoji: '🎯',
       whScore: '250',
       whPuzzle: '42',
     };
@@ -42,7 +41,6 @@ describe('Daily Rival Challenge Integration', () => {
   it('should not persist stale puzzle challenges', () => {
     const params = {
       whName: 'Alice',
-      whEmoji: '🎯',
       whScore: '250',
       whPuzzle: '41', // yesterday's puzzle
     };

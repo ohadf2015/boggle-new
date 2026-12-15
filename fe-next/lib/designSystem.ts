@@ -18,13 +18,6 @@ export type OAuthState = 'default' | 'hover' | 'dark';
 
 export type SharePlatform = 'whatsapp' | 'facebook' | 'twitter' | 'linkedin' | 'telegram';
 
-export type AvatarCharacter =
-  | 'broccoli-bob' | 'drippy-drop' | 'sunny-steve' | 'cloudy-carl'
-  | 'octo-otto' | 'pizza-pete' | 'prickly-pat' | 'melon-molly'
-  | 'avo-alex' | 'frosty-frank' | 'flaky-fred' | 'eggy-ed'
-  | 'slimy-sam' | 'starry-stella' | 'shroom-shelly' | 'donut-danny'
-  | 'jelly-jen';
-
 export type RankPosition = 1 | 2 | 3;
 
 export type StatType = 'positive' | 'negative' | 'neutral';
@@ -123,119 +116,6 @@ export function getShareBrandColor(platform: SharePlatform): string {
  */
 export function getShareBrandColorVar(platform: SharePlatform): string {
   return `var(--brand-${platform})`;
-}
-
-// ============================================================================
-// Avatar Colors
-// ============================================================================
-
-/**
- * Get Tailwind background class for avatar character
- *
- * @param character - Avatar character name
- * @returns Tailwind bg class
- *
- * @example
- * ```tsx
- * <div className={getAvatarColor('broccoli-bob')}>🥦</div>
- * // Outputs: 'bg-avatar-10'
- * ```
- */
-export function getAvatarColor(character: AvatarCharacter): string {
-  const characterMap: Record<AvatarCharacter, string> = {
-    'broccoli-bob': 'bg-avatar-10',
-    'drippy-drop': 'bg-avatar-2',
-    'sunny-steve': 'bg-avatar-9',
-    'cloudy-carl': 'bg-avatar-8',
-    'octo-otto': 'bg-avatar-7',
-    'pizza-pete': 'bg-avatar-1',
-    'prickly-pat': 'bg-avatar-12',
-    'melon-molly': 'bg-avatar-11',
-    'avo-alex': 'bg-avatar-5',
-    'frosty-frank': 'bg-avatar-3',
-    'flaky-fred': 'bg-avatar-5',
-    'eggy-ed': 'bg-avatar-6',
-    'slimy-sam': 'bg-avatar-12',
-    'starry-stella': 'bg-avatar-13',
-    'shroom-shelly': 'bg-avatar-15',
-    'donut-danny': 'bg-avatar-13',
-    'jelly-jen': 'bg-avatar-7',
-  };
-
-  return characterMap[character] || 'bg-avatar-1'; // Default fallback
-}
-
-/**
- * Get CSS variable reference for avatar colors (for inline styles)
- *
- * @param character - Avatar character name
- * @returns CSS variable string
- *
- * @example
- * ```tsx
- * <div style={{ backgroundColor: getAvatarColorVar('broccoli-bob') }}>🥦</div>
- * ```
- */
-export function getAvatarColorVar(character: AvatarCharacter): string {
-  const characterMap: Record<AvatarCharacter, string> = {
-    'broccoli-bob': 'var(--avatar-10)',
-    'drippy-drop': 'var(--avatar-2)',
-    'sunny-steve': 'var(--avatar-9)',
-    'cloudy-carl': 'var(--avatar-8)',
-    'octo-otto': 'var(--avatar-7)',
-    'pizza-pete': 'var(--avatar-1)',
-    'prickly-pat': 'var(--avatar-12)',
-    'melon-molly': 'var(--avatar-11)',
-    'avo-alex': 'var(--avatar-5)',
-    'frosty-frank': 'var(--avatar-3)',
-    'flaky-fred': 'var(--avatar-5)',
-    'eggy-ed': 'var(--avatar-6)',
-    'slimy-sam': 'var(--avatar-12)',
-    'starry-stella': 'var(--avatar-13)',
-    'shroom-shelly': 'var(--avatar-15)',
-    'donut-danny': 'var(--avatar-13)',
-    'jelly-jen': 'var(--avatar-7)',
-  };
-
-  return characterMap[character] || 'var(--avatar-1)'; // Default fallback
-}
-
-/**
- * Get hex color value for avatar character
- *
- * Use this for contexts requiring hex colors (socket communication, database storage)
- * where CSS variables cannot be resolved.
- *
- * @param character - Avatar character name
- * @returns Hex color string (e.g., '#52B788')
- *
- * @example
- * ```typescript
- * getAvatarColorHex('broccoli-bob') // '#52B788'
- * ```
- */
-export function getAvatarColorHex(character: AvatarCharacter): string {
-  const characterMap: Record<AvatarCharacter, string> = {
-    'broccoli-bob': '#52B788',
-    'drippy-drop': '#4ECDC4',
-    'sunny-steve': '#F8B739',
-    'cloudy-carl': '#85C1E2',
-    'octo-otto': '#BB8FCE',
-    'pizza-pete': '#FF6B6B',
-    'prickly-pat': '#6BCF7F',
-    'melon-molly': '#FF8FAB',
-    'avo-alex': '#98D8C8',
-    'frosty-frank': '#45B7D1',
-    'flaky-fred': '#98D8C8',
-    'eggy-ed': '#F7DC6F',
-    'slimy-sam': '#6BCF7F',
-    'starry-stella': '#FFB347',
-    'shroom-shelly': '#FF6F61',
-    'donut-danny': '#FFB347',
-    'jelly-jen': '#BB8FCE',
-  };
-
-  return characterMap[character] || '#FF6B6B'; // Default fallback
 }
 
 // ============================================================================
@@ -465,11 +345,6 @@ export const designSystem = {
   // Social Share
   getShareBrandColor,
   getShareBrandColorVar,
-
-  // Avatars
-  getAvatarColor,
-  getAvatarColorVar,
-  getAvatarColorHex,
 
   // Gradients
   getRankGradient,

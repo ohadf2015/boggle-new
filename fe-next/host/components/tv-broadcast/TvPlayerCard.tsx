@@ -205,8 +205,7 @@ const TvPlayerCard = memo<TvPlayerCardProps>(({
       <div className="relative shrink-0">
         <Avatar
 
-          avatarImage={avatar?.avatarImage}
-          customAvatar={avatar?.customAvatar ?? undefined}
+          customAvatar={avatar?.customAvatar ?? undefined} userId={username}
           size="lg"
           className={cn(
             "border-2 border-neo-black",

@@ -68,7 +68,6 @@ const TEACHER = {
   id: 'teacher-1',
   display_name: 'Jane Smith',
   username: 'teacher_jane',
-  avatar_emoji: '👩‍🏫',
   is_admin: false,
   user_role: 'teacher' as const,
 };

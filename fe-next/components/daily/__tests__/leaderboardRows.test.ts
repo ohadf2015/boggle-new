@@ -11,12 +11,12 @@ import type { DailyParticipant, AllTimeParticipant } from '../leaderboardTypes';
 import type { MergedLeaderboardEntry } from '@/lib/daily/mergeDailyLeaderboard';
 
 const row = (over: Partial<DailyParticipant>): DailyParticipant => ({
-  player_id: null, guest_fingerprint: null, display_name: 'X', avatar_emoji: '', avatar_color: '',
+  player_id: null, guest_fingerprint: null, display_name: 'X', avatar_color: '',
   score: 0, word_count: 0, time_seconds: 0, completed_at: '', rank_position: 0, ...over,
 });
 
 const entry = (over: Partial<MergedLeaderboardEntry>): MergedLeaderboardEntry => ({
-  rank: 1, key: 'k', name: 'N', avatarEmoji: null, avatarColor: null, avatarImage: null, customAvatar: null,
+  rank: 1, key: 'k', name: 'N', avatarColor: null, customAvatar: null,
   total: 10, byMode: { 'word-hunt': 10, 'word-wheel': 0, 'word-tower': 0, connections: 0 },
   towerHeightM: null, playedModes: ['word-hunt'], ...over,
 });
@@ -84,7 +84,7 @@ describe('mergeTodayRows', () => {
 
 describe('mergeAllTimeRows', () => {
   const at = (id: string, pts: number, last = ''): AllTimeParticipant => ({
-    player_id: id, guest_fingerprint: null, player_identifier: id, display_name: id, avatar_emoji: '', avatar_color: '',
+    player_id: id, guest_fingerprint: null, player_identifier: id, display_name: id, avatar_color: '',
     total_efficiency_score: pts, total_games: 1, games_won: 1, avg_attempts: null, best_efficiency: pts, last_played_at: last, rank_position: 0,
   });
 

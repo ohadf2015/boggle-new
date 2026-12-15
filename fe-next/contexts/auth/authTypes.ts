@@ -12,9 +12,6 @@ export interface ProfileData {
   id: string;
   username: string;
   display_name?: string;
-  avatar_image?: string; // New: Avatar image ID
-  avatar_emoji?: string;
-  avatar_color?: string;
   avatar_config?: CustomAvatarConfig | null;
   // True once the user deliberately saved an avatar from the builder. New
   // accounts default false (eligible for the "make it yours" nudge); rows
@@ -145,9 +142,7 @@ export interface AuthContextValue {
 
   // Actions
   setupProfile: (
-    username: string,
-    avatarEmoji?: string,
-    avatarColor?: string
+    username: string
   ) => Promise<{ data: ProfileData | null; error: { message: string } | null }>;
   updateProfile: (
     updates: Partial<ProfileData>
@@ -186,9 +181,7 @@ export interface AuthState {
 export interface ProfileManagementActions {
   fetchUserData: (userId: string, userMetadata?: Record<string, unknown>) => Promise<void>;
   setupProfile: (
-    username: string,
-    avatarEmoji?: string,
-    avatarColor?: string
+    username: string
   ) => Promise<{ data: ProfileData | null; error: { message: string } | null }>;
   updateUserProfile: (
     updates: Partial<ProfileData>

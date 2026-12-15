@@ -11,10 +11,9 @@ import toast from 'react-hot-toast';
 import logger from '@/utils/logger';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { MP_TOAST_IDS } from '@/utils/multiplayer/mpToastIds';
-import { getRandomDefaultNameWithAvatar, getAvatarForName } from '@/utils/defaultNames';
-import { getOrCreateStoredUsername, getStoredAvatarId, getStoredCustomAvatar, setStoredCustomAvatar } from '@/utils/profileStorage';
-import { getAvatarEmojiAndColor } from '@/utils/avatarConfig';
-import { getRandomAvatarConfig, type CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { getOrCreateStoredUsername, getOrCreateStoredCustomAvatar } from '@/utils/profileStorage';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { sanitizeRoomName, sanitizeUsername } from '@/utils/consts';
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import { getGuestSessionId, hashToken } from '@/utils/guestManager';
@@ -29,10 +28,6 @@ import type { Language, Avatar, RoomVisibility } from '@/shared/types/game';
 import { redialSocket } from '@/lib/multiplayer/redialSocket';
 import { accessToken } from '@/utils/supabase/bearerHeader';
 
-// Hex color validation pattern (must match backend schema)
-const HEX_COLOR_PATTERN = /^#[0-9A-Fa-f]{6}$/;
-const DEFAULT_AVATAR_COLOR = '#FF6B6B';
-
 // How long to wait for a cold socket before giving up. Was 5s, which a phone
 // waking its radio routinely misses — every one of the 50 recorded dead-socket
 // taps carried socketReady:false, and 26 of the 28 people affected were in
@@ -40,52 +35,12 @@ const DEFAULT_AVATAR_COLOR = '#FF6B6B';
 // state is shown before it starts.
 const SOCKET_CONNECT_TIMEOUT_MS = 12_000;
 
-function sanitizeAvatarColor(
-  color: string | undefined | null,
-  avatarImage?: string | null
-): string {
-  if (color && HEX_COLOR_PATTERN.test(color)) return color;
-  if (avatarImage) return getAvatarEmojiAndColor(avatarImage).color;
-  return DEFAULT_AVATAR_COLOR;
-}
-
-function resolveCustomAvatar(
+function seatAvatar(
   profile: { avatar_config?: CustomAvatarConfig | null } | null,
-  isGuest: boolean
-): CustomAvatarConfig | undefined {
-  if (profile?.avatar_config) return profile.avatar_config;
-  if (isGuest) {
-    const stored = getStoredCustomAvatar();
-    if (stored) return stored;
-    const generated = getRandomAvatarConfig();
-    setStoredCustomAvatar(generated);
-    return generated;
-  }
-  return undefined;
-}
-
-function buildAvatar(
-  profile: { avatar_emoji?: string; avatar_color?: string; avatar_image?: string; avatar_config?: CustomAvatarConfig | null } | null,
-  fallbackAvatar: { emoji: string; color: string },
-  avatarImageId: string | null,
-  isGuest: boolean
-): { emoji?: string; color: string; avatarImage?: string; customAvatar?: CustomAvatarConfig } {
-  const effectiveAvatarImage = avatarImageId || profile?.avatar_image;
-  const customAvatar = resolveCustomAvatar(profile, isGuest);
-  if (profile) {
-    return {
-      emoji: profile.avatar_emoji,
-      color: sanitizeAvatarColor(profile.avatar_color, effectiveAvatarImage),
-      avatarImage: effectiveAvatarImage,
-      customAvatar,
-    };
-  }
-  return {
-    ...fallbackAvatar,
-    color: sanitizeAvatarColor(fallbackAvatar.color, avatarImageId),
-    avatarImage: avatarImageId || undefined,
-    customAvatar,
-  };
+  userId: string | undefined,
+): Avatar {
+  if (!userId) return { customAvatar: getOrCreateStoredCustomAvatar() };
+  return { customAvatar: resolveAvatarConfig(profile?.avatar_config, userId) };
 }
 
 interface UseMultiplayerJoinOptions {
@@ -98,11 +53,9 @@ interface UseMultiplayerJoinOptions {
   t: (path: string, params?: Record<string, string | number>) => string;
   isSupabaseEnabled: boolean;
   user: { id?: string; email?: string; user_metadata?: { full_name?: string; name?: string } } | null;
-  profile: { display_name?: string; avatar_emoji?: string; avatar_color?: string; avatar_image?: string; avatar_config?: CustomAvatarConfig | null } | null;
+  profile: { display_name?: string; avatar_config?: CustomAvatarConfig | null } | null;
   loading: boolean;
   authLoadingStartTime: number | null;
-  guestAvatar: { emoji: string; color: string } | null;
-  setGuestAvatar: (avatar: { emoji: string; color: string }) => void;
   setUsername: (username: string) => void;
   setError: (error: string) => void;
   setIsJoining: (isJoining: boolean) => void;
@@ -130,8 +83,6 @@ export function useMultiplayerJoin({
   profile,
   loading,
   authLoadingStartTime,
-  guestAvatar,
-  setGuestAvatar,
   setUsername,
   setError,
   setIsJoining,
@@ -145,8 +96,8 @@ export function useMultiplayerJoin({
   // Auth-sensitive values, re-read AFTER the await in the join body. The
   // callback's closure copies go stale the instant we yield, and picking up the
   // profile that just landed is the entire point of waiting for it.
-  const latestAuthRef = useRef({ user, profile, username, guestAvatar, loading });
-  latestAuthRef.current = { user, profile, username, guestAvatar, loading };
+  const latestAuthRef = useRef({ user, profile, username, loading });
+  latestAuthRef.current = { user, profile, username, loading };
 
   return useCallback(
     async (
@@ -285,7 +236,6 @@ export function useMultiplayerJoin({
         user: liveUser,
         profile: liveProfile,
         username: liveUsername,
-        guestAvatar: liveGuestAvatar,
       } = latestAuthRef.current;
 
       // Compute effective username
@@ -295,16 +245,12 @@ export function useMultiplayerJoin({
           ? liveProfile?.display_name || liveUser?.user_metadata?.full_name || liveUser?.user_metadata?.name || liveUser?.email?.split('@')[0] || liveUsername
           : liveUsername;
 
-      let generatedAvatar: { emoji: string; color: string } | null = null;
       if (!effectiveUsername?.trim() && !liveUser) {
         // Same persisted identity the room modals show. Previously this
         // invented a fresh random name every time and never stored it, so a
         // guest who bypassed the modals (quick-play, ?room= deep link) got a
         // different name each session than the one the modals displayed.
         effectiveUsername = getOrCreateStoredUsername(language);
-        const { avatar } = getRandomDefaultNameWithAvatar(language);
-        generatedAvatar = avatar;
-        setGuestAvatar(avatar);
       }
 
       // Sanitize at the emit chokepoint, same as the game code and room name
@@ -319,10 +265,7 @@ export function useMultiplayerJoin({
         setUsername(effectiveUsername);
       }
 
-      const avatarImageId = getStoredAvatarId();
-      const isGuest = !liveUser;
-      const fallbackAvatar = generatedAvatar || liveGuestAvatar || getAvatarForName(effectiveUsername);
-      const effectiveAvatar = buildAvatar(liveProfile, fallbackAvatar, avatarImageId, isGuest);
+      const effectiveAvatar = seatAvatar(liveProfile, liveUser?.id);
 
       const safetyTimeout = setTimeout(() => {
         detachListeners();
@@ -426,8 +369,6 @@ export function useMultiplayerJoin({
       if (isHostMode) {
         const finalHostUsername = liveUser ? effectiveUsername : hostUsername || effectiveUsername;
         const finalRoomName = sanitizeRoomName(overrideRoomName || roomName || `${finalHostUsername} Room`);
-        const hostFallbackAvatar = generatedAvatar || liveGuestAvatar || getAvatarForName(finalHostUsername);
-        const hostAvatar = buildAvatar(liveProfile, hostFallbackAvatar, avatarImageId, isGuest);
 
         socket.emit('createGame', {
           gameCode: attemptCode,
@@ -437,7 +378,7 @@ export function useMultiplayerJoin({
           authUserId,
           guestTokenHash,
           guestSessionId,
-          avatar: hostAvatar,
+          avatar: effectiveAvatar,
           ...(options?.isPrivate && { isPrivate: true }),
           // Audit T4 (2026-05-10): server-side flag protects against
           // student-promotion if teacher disconnects mid-session.
@@ -458,7 +399,7 @@ export function useMultiplayerJoin({
           authUserId,
           guestTokenHash,
           guestSessionId,
-          avatar: hostAvatar,
+          avatar: effectiveAvatar,
           ...classroomHostJoinFlag(),
         });
 
@@ -498,14 +439,14 @@ export function useMultiplayerJoin({
         });
       }
     },
-    // user/profile/username/guestAvatar/loading deliberately absent: they are
+    // user/profile/username/loading deliberately absent: they are
     // read through latestAuthRef (they change across the await anyway), so
     // listing them here only churned handleJoin's identity on every auth
     // render and re-rendered the whole lobby with it.
     [
       socketFromProps, gameCode, roomName, language, t,
       isSupabaseEnabled, authLoadingStartTime,
-      hostUsername, setGuestAvatar, setUsername, setError, setIsJoining,
+      hostUsername, setUsername, setError, setIsJoining,
     ]
   );
 }

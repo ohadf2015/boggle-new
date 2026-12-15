@@ -46,8 +46,6 @@ export async function GET(request: NextRequest) {
         player_id,
         guest_fingerprint,
         display_name,
-        avatar_emoji,
-        avatar_color,
         solved,
         attempts_used,
         target_word,

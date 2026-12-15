@@ -83,8 +83,6 @@ router.post('/submit', async (req: WordHuntSubmitRequest, res: Response): Promis
       playerId: bodyPlayerId,
       guestFingerprint,
       displayName,
-      avatarEmoji,
-      avatarColor,
       countryCode,
       isCatchup,
       solved,
@@ -219,8 +217,6 @@ router.post('/submit', async (req: WordHuntSubmitRequest, res: Response): Promis
       attempt_words: attemptWords,
       completed_at: new Date().toISOString(),
       display_name: sanitizeGuestDisplayName(displayName),
-      avatar_emoji: avatarEmoji || '🎯',
-      avatar_color: avatarColor || '#6366f1',
       country_code: countryCode || undefined,
       is_catchup: isCatchupRow
     };

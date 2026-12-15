@@ -131,7 +131,6 @@ export function buildGhostRows(
 export interface WheelRival {
   name: string;
   score: number;
-  avatarImage: string | null;
   customAvatar: CustomAvatarConfig | null;
   playerId: string | null;
   guestFingerprint: string | null;
@@ -157,7 +156,6 @@ export function ghostsToWheelRivals(
     .map((g) => ({
       name: g.name,
       score: Math.round(perfectScore * (g.scorePct / 100)),
-      avatarImage: null,
       customAvatar: g.customAvatar ?? null,
       playerId: g.userId,
       guestFingerprint: null,

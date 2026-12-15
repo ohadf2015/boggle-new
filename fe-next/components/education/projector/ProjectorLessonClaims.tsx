@@ -9,6 +9,7 @@ import { useEduReducedMotion } from '@/lib/education/motion/useEduReducedMotion'
 import { useLessonClaims } from '@/components/education/live/useLessonClaims';
 import type { LessonClaimSlot } from '@/shared/types/lessonClaims';
 import { raceTilesToShow } from './raceCapacity';
+import Avatar from '@/components/Avatar';
 
 export interface ProjectorLessonClaimsProps {
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -101,9 +102,8 @@ function ClaimTile({ slot, reduced, t }: { slot: LessonClaimSlot; reduced: boole
         {claim ? (
           <>
             <span data-testid="claim-tile-text" dir="auto" className="shrink-0 whitespace-nowrap uppercase">{claim.word}</span>
+            <Avatar customAvatar={claim.avatar?.customAvatar} userId={claim.username} size="sm" className="!h-[1.1em] !w-[1.1em]" disableEffects />
             <span data-testid="claim-tile-name" className="min-w-0 truncate font-neo-body text-[0.72em] font-bold">
-              <span aria-hidden="true">· </span>
-              {claim.avatar?.emoji && <span aria-hidden="true">{claim.avatar.emoji} </span>}
               <bdi>{claim.username}</bdi>
             </span>
           </>

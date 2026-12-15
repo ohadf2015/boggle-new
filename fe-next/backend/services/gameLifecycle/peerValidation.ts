@@ -43,7 +43,7 @@ export function handlePeerValidation(
       setTimeout(() => {
         for (const [username, userData] of Object.entries(game.users) as [
           string,
-          { socketId: string; avatar?: { emoji: string; color: string } }
+          { socketId: string }
         ][]) {
           // Skip the submitter - they shouldn't vote on their own word
           if (username === selectedWord.submitter) continue;

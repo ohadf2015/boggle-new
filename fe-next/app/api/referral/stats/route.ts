@@ -68,14 +68,12 @@ export async function GET(request: NextRequest) {
     let referredUsers: Array<{
       id: string;
       username: string | null;
-      avatar_emoji: string | null;
-      avatar_color: string | null;
     }> = [];
 
     if (referredIds.length > 0) {
       const { data: users } = await supabase
         .from('public_profiles')
-        .select('id, username, avatar_emoji, avatar_color')
+        .select('id, username')
         .in('id', referredIds);
 
       referredUsers = users || [];
@@ -98,8 +96,6 @@ export async function GET(request: NextRequest) {
         gamesPlayed: referral.referred_games_played,
         username: referred?.username || null,
         displayName: null, // PII: real names no longer exposed for other users
-        avatarEmoji: referred?.avatar_emoji || null,
-        avatarColor: referred?.avatar_color || null,
         status,
       };
     });

@@ -92,7 +92,6 @@ vi.mock('../../../backend/handlers/gameStartHandler', () => ({ registerStartGame
 vi.mock('../../../backend/modules/leaderboardManager', () => ({ getLeaderboard: vi.fn().mockReturnValue([]) }));
 vi.mock('../../../backend/modules/botManager', () => ({ stopAllBots: vi.fn() }));
 vi.mock('../../../backend/modules/notificationService', () => ({ notifyRoomCreated: vi.fn() }));
-vi.mock('../../../backend/utils/gameUtils', () => ({ generateRandomAvatar: vi.fn() }));
 vi.mock('../../../backend/dictionary', () => ({ getRandomLongWordsWithTheme: vi.fn(), ensureLanguageLoaded: vi.fn() }));
 vi.mock('../../../backend/utils/socketValidation', () => ({
   validatePayload: vi.fn(), createGameSchema: {}, getWordsForBoardSchema: {},

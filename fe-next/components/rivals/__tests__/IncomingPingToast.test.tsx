@@ -27,7 +27,7 @@ const ping = {
   id: 'n1',
   pingId: 'rematch',
   createdAt: '2026-11-11T10:00:00Z',
-  sender: { id: 'maya-id', name: 'Maya', avatar: { emoji: null, color: null, image: null, config: null } },
+  sender: { id: 'maya-id', name: 'Maya', avatar: { config: null } },
 };
 
 beforeEach(() => {

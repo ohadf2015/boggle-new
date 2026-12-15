@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { Mascot } from '@/components/ui/Mascot';
 import { currentPlayer, type PartyState } from '@/lib/party';
+import { PartyAvatar } from './PartyAvatar';
 
 interface PartyHandoffProps {
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -14,13 +15,7 @@ export function PartyHandoff({ t, state, onReady }: PartyHandoffProps): ReactEle
   const player = currentPlayer(state);
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center gap-6 p-6 text-center">
-      <div
-        className="flex h-24 w-24 items-center justify-center rounded-full border-neo border-black text-4xl shadow-hard"
-        style={{ background: player.color }}
-        aria-hidden
-      >
-        {player.emoji}
-      </div>
+      <PartyAvatar player={player} size={96} />
       <Mascot variant="waiting" size="sm" animated={false} />
       <h1 className="font-neo-display text-3xl font-bold text-neo-lime">
         {t('passAndPlay.passTo', { name: player.name })}

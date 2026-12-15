@@ -32,7 +32,7 @@ import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
 import { isBlocked } from '../modules/blockListManager.js';
 import { resumeGameTimerIfMissing } from '../services/gameLifecycle/gameTimer.js';
-import { generateRandomAvatar } from '../utils/gameUtils.js';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { answerMissingRoom } from './classroomMissingRoom.js';
 import logger from '../utils/logger.js';
 import { getAuthUserId } from '../utils/socialHelpers.js';
@@ -261,7 +261,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     const seatCap = isClassroomRoom ? MAX_CLASSROOM_PLAYERS_PER_ROOM : MAX_PLAYERS_PER_ROOM;
     if (!existingSocketId && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
       // Add as spectator
-      const userAvatar = avatar || generateRandomAvatar();
+      const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
       addSpectatorToGame(gameCode, username, socket.id, {
         avatar: userAvatar,
         authUserId: authUserId || null,
@@ -308,7 +308,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     }
 
     // Add new user
-    const userAvatar = avatar || generateRandomAvatar();
+    const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
     logger.info('PLAYER_JOIN', `Adding user ${username} to game ${gameCode} with authUserId=${authUserId || 'NONE'}, guestHash=${guestTokenHash ? 'yes' : 'no'}`);
     addUserToGame(gameCode, username, socket.id, {
       avatar: userAvatar,

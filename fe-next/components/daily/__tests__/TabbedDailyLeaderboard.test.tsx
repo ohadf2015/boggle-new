@@ -40,37 +40,6 @@ vi.mock('framer-motion', () => ({
   useReducedMotion: () => false,
 }));
 
-// Mock Avatar component
-vi.mock('@/components/Avatar', () => ({
-  __esModule: true,
-  default: ({ avatarImage, ...props }: {
-    avatarImage?: string;
-    [key: string]: unknown;
-  }) => {
-    if (avatarImage) {
-      // eslint-disable-next-line @next/next/no-img-element
-      return <img src={`/avatars/${avatarImage}.png`} alt="avatar" data-testid="avatar-image" />;
-    }
-    return <div data-testid="avatar-emoji">avatar</div>;
-  },
-}));
-
-// Mock avatar config utilities
-vi.mock('@/utils/avatarConfig', () => ({
-  AVATARS: [
-    { id: 'broccoli-bob', name: 'Broccoli Bob', filename: 'broccoli-bob.png' },
-    { id: 'shroom-shelly', name: 'Shroom Shelly', filename: 'shroom-shelly.png' },
-    { id: 'pizza-pete', name: 'Pizza Pete', filename: 'pizza-pete.png' },
-  ],
-  getAvatarPath: (avatar: { id: string; filename: string } | string) => {
-    if (typeof avatar === 'string') {
-      return `/avatars/${avatar}.png`;
-    }
-    return `/avatars/${avatar.filename}`;
-  },
-  getRandomAvatar: () => ({ id: 'broccoli-bob', name: 'Broccoli Bob', filename: 'broccoli-bob.png' }),
-}));
-
 // Mock shared utils
 vi.mock('@/shared/utils', () => ({
   formatDistanceToNow: () => '5 minutes ago',
@@ -104,9 +73,6 @@ const createMockParticipant = (overrides: Partial<DailyParticipant> = {}): Daily
   player_id: 'user-123',
   guest_fingerprint: null,
   display_name: 'TestPlayer',
-  avatar_emoji: '🦊',
-  avatar_color: '#FF5733',
-  avatar_image: 'shroom-shelly',  // Custom avatar
 
   country_code: 'US',
   score: 100,
@@ -125,9 +91,6 @@ const createMockAllTimeParticipant = (overrides: Partial<AllTimeParticipant> = {
   guest_fingerprint: null,
   player_identifier: 'user-123',
   display_name: 'TestPlayer',
-  avatar_emoji: '🦊',
-  avatar_color: '#FF5733',
-  avatar_image: 'pizza-pete',  // Custom avatar
 
   country_code: 'US',
   total_efficiency_score: 500,
@@ -172,66 +135,11 @@ describe('TabbedDailyLeaderboard', () => {
     });
   });
 
-  describe('avatar_image support', () => {
-    it('should include avatar_image in DailyParticipant interface', () => {
-      // This test verifies the interface has avatar_image field
-      const participant: DailyParticipant = createMockParticipant();
-      expect(participant.avatar_image).toBe('shroom-shelly');
-    });
-
-    it('should include avatar_image in AllTimeParticipant interface', () => {
-      // This test verifies the interface has avatar_image field
-      const participant: AllTimeParticipant = createMockAllTimeParticipant();
-      expect(participant.avatar_image).toBe('pizza-pete');
-    });
-
-    it('should render custom avatar image when avatar_image is provided', async () => {
-      // Dynamically import after mocks are set up
-      const { default: TabbedDailyLeaderboard } = await import('../TabbedDailyLeaderboard');
-
-      render(
-        <TabbedDailyLeaderboard scope="word-hunt"
-          puzzleDate="2026-01-09"
-          language="en"
-          t={mockT}
-        />
-      );
-
-      // Wait for API call and render
-      await screen.findByText('TestPlayer');
-
-      // Should render the custom avatar image (shroom-shelly), NOT the emoji
-      const avatarImages = screen.getAllByTestId('avatar-image');
-      expect(avatarImages.length).toBeGreaterThan(0);
-
-      // The avatar should use the custom avatar path, not just show emoji
-      const hasCustomAvatar = avatarImages.some(
-        img => img.getAttribute('src')?.includes('/avatars/shroom-shelly')
-      );
-      expect(hasCustomAvatar).toBe(true);
-    });
-
-    it('should NOT show emoji when avatar_image is available', async () => {
-      const { default: TabbedDailyLeaderboard } = await import('../TabbedDailyLeaderboard');
-
-      render(
-        <TabbedDailyLeaderboard scope="word-hunt"
-          puzzleDate="2026-01-09"
-          language="en"
-          t={mockT}
-        />
-      );
-
-      await screen.findByText('TestPlayer');
-
-      // The emoji should NOT be visible as an avatar when avatar_image is available
-      // (emoji might appear elsewhere, but not as the main avatar)
-      const emojiAvatarDivs = document.querySelectorAll('[style*="background-color: rgb(255, 87, 51)"]');
-
-      // If avatar_image is properly used, there should be no emoji-based avatar div
-      // with the background color (which is how emoji avatars are rendered)
-      expect(emojiAvatarDivs.length).toBe(0);
-    });
+  it('draws a generated avatar for a player without a saved one', async () => {
+    const { default: TabbedDailyLeaderboard } = await import('../TabbedDailyLeaderboard');
+    render(<TabbedDailyLeaderboard scope="word-hunt" puzzleDate="2026-01-09" language="en" t={mockT} />);
+    await screen.findByText('TestPlayer');
+    expect(document.querySelector('[data-avatar-type="generated"]')).not.toBeNull();
   });
 
   describe('windowed pagination around current user', () => {

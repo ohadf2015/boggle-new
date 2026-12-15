@@ -36,7 +36,7 @@ describe('HqProjectorSheet on the sky page', () => {
     render(<HqProjectorSheet classroom={{ id: 'c1', name: '5B', join_code: 'AB12CD' }} onClose={vi.fn()} />);
     const dialog = screen.getByRole('dialog');
     expect(dialog.className).toContain('bg-edu-page');
-    expect(dialog.querySelector('img')).toBeNull();
+    expect(dialog.querySelector('img:not([src^="/api/avatar/"])')).toBeNull();
     expect(screen.getAllByTestId('hq-projector-code-tile').map((el) => el.textContent)).toEqual(['A', 'B', '1', '2', 'C', 'D']);
     expect(screen.getByTestId('hq-projector-code-card').className).toContain('edu-card');
   });

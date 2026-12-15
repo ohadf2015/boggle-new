@@ -18,7 +18,7 @@ import { gameModeLabel } from '@/lib/admin/gameLog/gameDisplay';
 // Types matching backend DetailedGame and DetailedGamePlayer
 interface LivePlayer {
   username: string;
-  avatar: { emoji?: string; color?: string; avatarImage?: string; customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig } | null;
+  avatar: { customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig } | null;
   isHost: boolean;
   isBot: boolean;
   presence: 'active' | 'idle' | 'afk' | 'disconnected';
@@ -31,7 +31,7 @@ interface LivePlayer {
 interface LiveSinglePlayerSession {
   sessionId: string;
   username: string;
-  avatar: { emoji?: string; color?: string; avatarImage?: string; customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig } | null;
+  avatar: { customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig } | null;
   language: string;
   mode: string;
   score: number;
@@ -801,7 +801,7 @@ function PlayerIdentityLink({
     <>
       <Avatar
         customAvatar={avatar?.customAvatar}
-        userId={avatar?.avatarImage || avatarSeed}
+        userId={avatarSeed}
         size="sm"
       />
       <span className={cn('text-sm text-neo-white', truncate && 'truncate max-w-[100px]')}>

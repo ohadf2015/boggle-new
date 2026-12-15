@@ -18,7 +18,7 @@ export const PUBLIC_PROFILES_TABLE = 'public_profiles';
 
 /** Every column the friends surfaces render for another player. */
 export const PUBLIC_PROFILE_COLUMNS =
-  'id, username, display_name, avatar_image, avatar_emoji, avatar_color, avatar_config, total_games, ranked_mmr, current_level, last_seen_at';
+  'id, username, display_name, avatar_config, total_games, ranked_mmr, current_level, last_seen_at';
 
 /**
  * Fetch public profiles by id, keyed for lookup. Returns an empty map (never

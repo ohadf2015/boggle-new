@@ -23,6 +23,7 @@ import { seatBg } from './seatColor';
 import { useTvParty } from './useArcadeParty';
 import styles from './party.module.css';
 import { PARTY_LOOK, partyBg } from './partyLook';
+import Avatar from '@/components/Avatar';
 
 const SCENES: Record<PartyGameId, { art: string[]; create: (ctx: KitCtx, feed: PartyFeed<never>) => Scene }> = {
   catch: { art: PARTY_CATCH_ART, create: createPartyCatchScene as never },
@@ -144,7 +145,7 @@ export default function PartyTv({ game, holiday, onExit }: { game: PartyGameId; 
             <ul data-testid="party-roster" className="grid min-h-0 flex-1 grid-cols-2 content-start gap-[1.6cqh]">
               {view.players.map((p) => (
                 <li key={p.id} className={cn(styles.chipIn, 'flex min-w-0 items-center gap-[0.4em] rounded-full border-[0.12em] border-black py-[0.2em] pe-[0.8em] ps-[0.2em] font-neo-display text-[5cqh] font-black text-neo-navy shadow-hard-lg', seatBg(p.color), !p.connected && 'opacity-50')}>
-                  <span className="grid size-[1.5em] shrink-0 place-items-center rounded-full border-[0.1em] border-black bg-neo-white">{p.name.slice(0, 1).toUpperCase()}</span>
+                  <span className="size-[1.5em] shrink-0 overflow-hidden rounded-full border-[0.1em] border-black bg-neo-white"><Avatar userId={p.id} size="xl" disableEffects className="!h-full !w-full" /></span>
                   <span className="truncate">{p.name}</span>
                 </li>
               ))}

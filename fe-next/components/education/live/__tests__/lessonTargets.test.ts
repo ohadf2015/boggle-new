@@ -88,7 +88,7 @@ describe('buildRaceSlots', () => {
     total: 3,
     claimedCount: 2,
     slots: [
-      { index: 0, first: 'S', length: 5, claim: { word: 'storm', username: 'Noa', avatar: { emoji: '🦊' }, teamId: null } },
+      { index: 0, first: 'S', length: 5, claim: { word: 'storm', username: 'Noa', avatar: {}, teamId: null } },
       { index: 1, first: 'S', length: 4, claim: { word: 'shad', username: 'Dana', avatar: null, teamId: 1 } },
       { index: 2, first: 'ש', length: 4, claim: null },
     ],

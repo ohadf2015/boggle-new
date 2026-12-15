@@ -3,6 +3,7 @@
 import type { ReactElement } from 'react';
 import { Mascot } from '@/components/ui/Mascot';
 import { rankPlayers, type PartyState } from '@/lib/party';
+import { PartyAvatar } from './PartyAvatar';
 
 interface PartyPodiumProps {
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -31,7 +32,7 @@ export function PartyPodium({ t, state, onPlayAgain, onNewGame }: PartyPodiumPro
           >
             <span className="flex items-center gap-2 font-bold">
               <span>{row.place}</span>
-              <span aria-hidden>{row.player.emoji}</span>
+              <PartyAvatar player={row.player} size={32} />
               {row.player.name}
             </span>
             <span>

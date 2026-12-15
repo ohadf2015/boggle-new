@@ -53,23 +53,9 @@ describe('Avatar - renders with customAvatar', () => {
     expect(await screen.findByTestId('custom-avatar')).toBeInTheDocument();
   });
 
-  it('should show generated avatar when avatarImage is a character ID', () => {
-    render(
-      <Avatar
-        avatarImage="broccoli-bob"
-        size="md"
-      />
-    );
-
-    const avatar = screen.getByTestId('header-avatar');
-    expect(avatar).toHaveAttribute('data-avatar-type', 'generated');
-    expect(screen.getByTestId('custom-avatar')).toBeInTheDocument();
-  });
-
   it('should show loading skeleton when no identity props provided', () => {
     render(
       <Avatar
-        avatarImage={undefined}
         size="md"
       />
     );

@@ -16,7 +16,6 @@ import { cn } from '@/lib/utils';
 interface Friend {
   id: string;
   username: string;
-  avatar_image: string | null;
   hasActivePact: boolean;
 }
 
@@ -59,7 +58,7 @@ export const PactFriendSelector: React.FC<PactFriendSelectorProps> = memo(
           // Get profiles (public view: leaderboard-safe columns only)
           const { data: profiles } = await supabase
             .from('public_profiles')
-            .select('id, username, avatar_image')
+            .select('id, username')
             .in('id', friendIds);
 
           // Get who already has active pacts
@@ -77,7 +76,6 @@ export const PactFriendSelector: React.FC<PactFriendSelectorProps> = memo(
           const mapped: Friend[] = (profiles ?? []).map((p) => ({
             id: p.id,
             username: p.username ?? 'Unknown',
-            avatar_image: p.avatar_image ?? null,
             hasActivePact: pactPlayerIds.has(p.id),
           }));
 

@@ -466,7 +466,7 @@ export function useSinglePlayerConfig({ searchParams }: UseSinglePlayerConfigOpt
   // chooses their own next step instead of being auto-funneled into practice.
   const handleTutorialComplete = useCallback(() => {
     markGuidanceShown('firstPlayTutorialCompleted');
-    markOnboardingComplete({ avatarId: '', displayName: getStoredUsername() || '', selectedMode: 'single' });
+    markOnboardingComplete({ displayName: getStoredUsername() || '', selectedMode: 'single' });
     router.push(`/${uiLanguage}/`);
   }, [router, uiLanguage]);
 

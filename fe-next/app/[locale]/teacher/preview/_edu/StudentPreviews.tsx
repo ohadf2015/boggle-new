@@ -19,6 +19,7 @@ import { CLASSROOM_ECONOMY_EVENTS as E } from '@/shared/constants/classroomEcono
 import { RIVAL_EVENTS } from '@/shared/types/rivalry';
 import { FakeSocket } from './fakeSocket';
 import { fixtureFor, gridOf, raceView, type PreviewFixture } from './fixtures';
+import Avatar from '@/components/Avatar';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 const GAME = 'PRV123';
@@ -85,12 +86,12 @@ export function DockPreview({ v }: { v?: string }) {
     window.__eduPreview = {
       claim: () => {
         const word = f.words[next];
-        ingestLessonClaim({ roundId: 7, index: next, word: word.toUpperCase(), username: f.rival, avatar: { emoji: '🦊' }, teamId: null, claimedCount: next + 1, total: 12, bonus: 3 });
+        ingestLessonClaim({ roundId: 7, index: next, word: word.toUpperCase(), username: f.rival, avatar: null, teamId: null, claimedCount: next + 1, total: 12, bonus: 3 });
         next += 1;
       },
       mine: () => {
         const word = f.words[next];
-        ingestLessonClaim({ roundId: 7, index: next, word: word.toUpperCase(), username: f.me, avatar: { emoji: '🐸' }, teamId: null, claimedCount: next + 1, total: 12, bonus: 3 });
+        ingestLessonClaim({ roundId: 7, index: next, word: word.toUpperCase(), username: f.me, avatar: null, teamId: null, claimedCount: next + 1, total: 12, bonus: 3 });
         next += 1;
       },
     };
@@ -156,7 +157,7 @@ export function LobbyHudPreview() {
       <div className="flex h-dvh flex-col" data-seeded={seeded}>
         <EduStudentLobby
           username={f.me}
-          avatar={<span className="grid size-full place-items-center text-5xl">🐸</span>}
+          avatar={<Avatar userId={f.me} size="xl" disableEffects className="!h-full !w-full" />}
           onEditAvatar={noop}
           nameSlot={<span dir="auto">{f.me}</span>}
           classmates={[f.me, f.rival, ...f.classmates].map((username) => ({ username }))}

@@ -18,9 +18,7 @@ vi.mock('@/utils/dailyChallenge/guestPlayer', () => ({
 const entry = (rank: number, name: string, extra: Record<string, unknown> = {}) => ({
   rank,
   name,
-  avatarEmoji: null,
   avatarColor: null,
-  avatarImage: null,
   customAvatar: null,
   total: 1686,
   byMode: { 'word-hunt': 780, 'word-wheel': 906, connections: 0 },

@@ -88,10 +88,6 @@ vi.mock('../../services/gameLifecycle/gameTimer', () => ({ startGameTimer: vi.fn
 
 vi.mock('../../modules/botManager', () => ({ cleanupGameBots: vi.fn() }));
 
-vi.mock('../../utils/gameUtils', () => ({
-  generateRandomAvatar: vi.fn().mockReturnValue({ color: 'blue', icon: 'cat' }),
-}));
-
 vi.mock('../../utils/logger', () => ({
   default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));

@@ -10,7 +10,6 @@ export interface HuntLeaderboardEntry {
   solved: boolean;
   playerId?: string;
   guestFingerprint?: string;
-  avatar_image?: string | null;
   custom_avatar?: CustomAvatarConfig | null;
 }
 
@@ -40,7 +39,6 @@ export function useHuntLeaderboard(puzzleDate: string | undefined, language: str
           solved: (row.solved as boolean) ?? false,
           playerId: row.player_id as string | undefined,
           guestFingerprint: row.guest_fingerprint as string | undefined,
-          avatar_image: row.avatar_image as string | null,
           custom_avatar: (row.custom_avatar as CustomAvatarConfig | null) ?? null,
         })));
         setTotalPlayers(data.totalPlayers || data.totalParticipants || 0);

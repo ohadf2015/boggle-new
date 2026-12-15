@@ -184,7 +184,7 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
   const language = lang.language;
   useOverlayQuietZoneClaim(true, 'classroom-host-results');
   const phone = useIsPhoneRecap();
-  const { podium, outcome, landed, stats } = buildTvRecap(summary, players, t);
+  const { podium, outcome, landed, stats, avatars } = buildTvRecap(summary, players, t);
   const bossStatus = useClassroomBossStore((s) => s.view?.status);
   const bossOver = bossStatus === 'defeated' || bossStatus === 'escaped';
   // A boss round's points can all be zero while the class dealt real damage: then the boss card is the story.
@@ -292,6 +292,7 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
                   winner={{ username: podium[0].username, score: podium[0].score }}
                   outcome={outcome.kind}
                   leaders={outcome.leaders}
+                  avatars={avatars}
                   active={isRevealed(1, stage)}
                   cue={!swept}
                   size={phone ? 'card' : 'projector'}

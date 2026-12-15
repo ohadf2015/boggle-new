@@ -55,7 +55,6 @@ export function gridOf(f: PreviewFixture): LetterGrid {
 
 /** 12 words, the first `claimed` taken: one by me, the rest by classmates. */
 export function raceView(f: PreviewFixture, claimed: number, mineIndex = 1): LessonClaimsView {
-  const emojis = ['🦊', '🐙', '🐸', '🦄', '🐯', '🐼'];
   const slots = f.words.map((word, index) => {
     const chars = Array.from(word);
     const taken = index < claimed;
@@ -64,7 +63,7 @@ export function raceView(f: PreviewFixture, claimed: number, mineIndex = 1): Les
       index,
       first: chars[0].toUpperCase(),
       length: chars.length,
-      claim: taken ? { word: word.toUpperCase(), username: by, avatar: { emoji: emojis[index % emojis.length] }, teamId: null } : null,
+      claim: taken ? { word: word.toUpperCase(), username: by, avatar: null, teamId: null } : null,
     };
   });
   return { roundId: 7, total: slots.length, claimedCount: slots.filter((s) => s.claim).length, slots };

@@ -16,6 +16,7 @@ export interface WordPack {
   play_count: number;
   upvote_count: number;
   tags?: string[] | null;
+  creator_id?: string | null;
   creator_display_name: string;
   creator_avatar?: Record<string, unknown> | null;
 }
@@ -114,7 +115,7 @@ const WordPackCard = memo(function WordPackCard({
       {/* Creator row */}
       <div className="flex items-center gap-2 px-4 pt-3">
         <Avatar
-          customAvatar={pack.creator_avatar as CustomAvatarConfig | null}
+          customAvatar={pack.creator_avatar as CustomAvatarConfig | null} userId={pack.creator_id ?? pack.creator_display_name}
           size="sm"
         />
         <span className="text-xs text-neo-white font-neo-body truncate">

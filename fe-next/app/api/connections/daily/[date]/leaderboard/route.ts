@@ -60,7 +60,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     const topQuery = admin
       .from('connections_daily_leaderboard')
       .select(
-        'rank_position, display_name, avatar_emoji, avatar_color, avatar_image, custom_avatar, score, time_taken_seconds, streak, puzzles_solved, language, created_at',
+        'rank_position, display_name, custom_avatar, score, time_taken_seconds, streak, puzzles_solved, language, created_at',
       )
       .eq('puzzle_date', date)
       .order('rank_position', { ascending: true })

@@ -67,8 +67,8 @@ function browserDb(lessonRows: unknown[] = lessons, rows: typeof progressRows = 
     public_profiles: (filters) =>
       filters.some(([m]) => m === 'in')
         ? ok([
-            { id: 'ana', display_name: 'Ana', avatar_config: null, avatar_emoji: null },
-            { id: 'ben', display_name: 'Ben', avatar_config: null, avatar_emoji: null },
+            { id: 'ana', display_name: 'Ana', avatar_config: null },
+            { id: 'ben', display_name: 'Ben', avatar_config: null },
           ])
         : ok({ display_name: 'Teacher T' }),
     student_lesson_progress: (filters) => {

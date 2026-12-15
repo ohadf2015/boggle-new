@@ -8,6 +8,7 @@ import type { Language } from '@/shared/types/game';
 import { currentPlayer, type PartyState } from '@/lib/party';
 import LetterBoard, { type BoardFeedback, type CellRef } from '@/components/board/LetterBoard';
 import { ModeCoach } from '@/components/tutorial/ModeCoach';
+import { PartyAvatar } from './PartyAvatar';
 
 const MIN_LEN = 3;
 
@@ -87,12 +88,7 @@ export function PartyPlay({ t, state, onSubmitWord, onTimesUp }: PartyPlayProps)
       <ModeCoach mode="party" />
       <header className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span
-            className="flex h-10 w-10 items-center justify-center rounded-full border-neo border-black text-lg"
-            style={{ background: player.color }}
-          >
-            {player.emoji}
-          </span>
+          <PartyAvatar player={player} size={40} />
           <div>
             <p className="font-neo-display font-bold">{t('passAndPlay.yourTurn', { name: player.name })}</p>
             <p className="text-xs text-neo-cream/70">

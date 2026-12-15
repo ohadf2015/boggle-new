@@ -55,13 +55,13 @@ const ROWS: LeaderboardResult = {
   ownRank: 2,
   leaderboard: [
     {
-      rank_position: 1, display_name: 'Speedy', avatar_emoji: '🦊', avatar_color: '#fff',
-      avatar_image: null, custom_avatar: null, score: 500, time_taken_seconds: 95,
+      rank_position: 1, display_name: 'Speedy', avatar_color: '#fff',
+      custom_avatar: null, score: 500, time_taken_seconds: 95,
       streak: 4, puzzles_solved: 5, language: 'en',
     },
     {
-      rank_position: 2, display_name: 'Me', avatar_emoji: '🐸', avatar_color: '#eee',
-      avatar_image: null, custom_avatar: null, score: 400, time_taken_seconds: 140,
+      rank_position: 2, display_name: 'Me', avatar_color: '#eee',
+      custom_avatar: null, score: 400, time_taken_seconds: 140,
       streak: 1, puzzles_solved: 4, language: 'he',
     },
   ],

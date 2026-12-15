@@ -170,7 +170,7 @@ function raceGame() {
     playerScores: {},
     users: {
       teacher: { isHost: true, socketId: 'teacher-socket' },
-      alice: { isHost: false, socketId: 'student-socket', authUserId: 'auth-alice', avatar: { emoji: '🦊', color: '#fff' } },
+      alice: { isHost: false, socketId: 'student-socket', authUserId: 'auth-alice', avatar: {} },
       bob: { isHost: false, socketId: 'bob-socket' },
     },
     lessonVocabulary: buildLessonVocabulary(['cat', 'dog'], 'en'),

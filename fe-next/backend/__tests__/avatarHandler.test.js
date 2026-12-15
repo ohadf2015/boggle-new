@@ -23,6 +23,10 @@ import { vi, describe, it, expect, beforeEach } from 'vitest';
 import { registerAvatarHandlers } from '../handlers/avatarHandler';
 import { getGame, getGameBySocketId, getUsernameBySocketId } from '../modules/gameStateManager';
 import { emitError, ErrorCodes } from '../utils/errorHandler';
+import { broadcastToRoom } from '../utils/socketHelpers';
+import { resolveAvatarConfig } from '../../shared/utils/resolveAvatarConfig';
+
+const FACE = resolveAvatarConfig(null, 'user-1');
 
 describe('Avatar Handler', () => {
   let mockIo;
@@ -66,5 +70,22 @@ describe('Avatar Handler', () => {
     getGame.mockReturnValue(null);
     eventHandlers['updateAvatar']({ avatarImage: 'cat', gameCode: 'ZZZZZZ' });
     expect(emitError).toHaveBeenCalledWith(mockSocket, ErrorCodes.GAME_NOT_FOUND);
+  });
+
+  it('ignores an old client that still picks a preset picture, without an error', () => {
+    const game = { users: { TestUser: { avatar: { customAvatar: FACE } } } };
+    getGame.mockReturnValue(game);
+    eventHandlers['updateAvatar']({ avatarImage: 'cat', customAvatar: null });
+    expect(emitError).not.toHaveBeenCalled();
+    expect(broadcastToRoom).not.toHaveBeenCalled();
+    expect(game.users.TestUser.avatar).toEqual({ customAvatar: FACE });
+  });
+
+  it('stores and broadcasts only the custom avatar', () => {
+    const game = { users: { TestUser: { avatar: {} } } };
+    getGame.mockReturnValue(game);
+    eventHandlers['updateAvatar']({ avatarImage: 'cat', emoji: 'x', customAvatar: FACE });
+    expect(game.users.TestUser.avatar).toEqual({ customAvatar: FACE });
+    expect(broadcastToRoom.mock.calls[0][3]).toEqual({ username: 'TestUser', customAvatar: FACE });
   });
 });

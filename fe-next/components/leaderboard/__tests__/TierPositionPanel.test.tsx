@@ -34,11 +34,11 @@ const goldPosition: TierPosition = {
   rank_in_tier: 12,
   tier_population: 487,
   neighbors: [
-    { player_id: 'p10', display_name: 'rivalA', total_score: 14200, avatar_image: null, avatar_config: null, rank_in_tier: 10 },
-    { player_id: 'p11', display_name: 'rivalB', total_score: 13950, avatar_image: null, avatar_config: null, rank_in_tier: 11 },
-    { player_id: 'me',  display_name: 'YOU',    total_score: 13420, avatar_image: null, avatar_config: null, rank_in_tier: 12 },
-    { player_id: 'p13', display_name: 'rivalC', total_score: 12880, avatar_image: null, avatar_config: null, rank_in_tier: 13 },
-    { player_id: 'p14', display_name: 'rivalD', total_score: 12510, avatar_image: null, avatar_config: null, rank_in_tier: 14 },
+    { player_id: 'p10', display_name: 'rivalA', total_score: 14200, avatar_config: null, rank_in_tier: 10 },
+    { player_id: 'p11', display_name: 'rivalB', total_score: 13950, avatar_config: null, rank_in_tier: 11 },
+    { player_id: 'me',  display_name: 'YOU',    total_score: 13420, avatar_config: null, rank_in_tier: 12 },
+    { player_id: 'p13', display_name: 'rivalC', total_score: 12880, avatar_config: null, rank_in_tier: 13 },
+    { player_id: 'p14', display_name: 'rivalD', total_score: 12510, avatar_config: null, rank_in_tier: 14 },
   ],
 };
 
@@ -103,7 +103,7 @@ const grandmasterPosition: TierPosition = {
   rank_in_tier: 7,
   tier_population: 42,
   neighbors: [
-    { player_id: 'gm1', display_name: 'topGM', total_score: 850000, avatar_image: null, avatar_config: null, rank_in_tier: 1 },
+    { player_id: 'gm1', display_name: 'topGM', total_score: 850000, avatar_config: null, rank_in_tier: 1 },
   ],
 };
 
@@ -124,9 +124,9 @@ const firstInGold: TierPosition = {
   rank_in_tier: 1,
   tier_population: 487,
   neighbors: [
-    { player_id: 'me',  display_name: 'YOU',    total_score: 29900, avatar_image: null, avatar_config: null, rank_in_tier: 1 },
-    { player_id: 'p2',  display_name: 'rivalA', total_score: 28000, avatar_image: null, avatar_config: null, rank_in_tier: 2 },
-    { player_id: 'p3',  display_name: 'rivalB', total_score: 27500, avatar_image: null, avatar_config: null, rank_in_tier: 3 },
+    { player_id: 'me',  display_name: 'YOU',    total_score: 29900, avatar_config: null, rank_in_tier: 1 },
+    { player_id: 'p2',  display_name: 'rivalA', total_score: 28000, avatar_config: null, rank_in_tier: 2 },
+    { player_id: 'p3',  display_name: 'rivalB', total_score: 27500, avatar_config: null, rank_in_tier: 3 },
   ],
 };
 

@@ -18,7 +18,7 @@ import '@testing-library/jest-dom';
  */
 
 const auth = {
-  profile: { display_name: 'Noa', username: 'noa', avatar_config: null } as Record<string, unknown> | null,
+  profile: { id: 'user-noa', display_name: 'Noa', username: 'noa', avatar_config: null } as Record<string, unknown> | null,
   needsProfileCustomization: true,
   updateProfile: vi.fn(async () => ({ error: null })),
 };

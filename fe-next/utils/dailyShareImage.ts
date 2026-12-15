@@ -36,8 +36,6 @@ export interface DailyShareImageOptions {
 
   // Player info (optional)
   displayName?: string;
-  avatarEmoji?: string;
-  avatarImage?: string | null;
 }
 
 // ==========================================
@@ -337,7 +335,6 @@ export async function generateDailyShareImage(
     score,
     wordCount,
     displayName,
-    avatarEmoji,
   } = options;
 
   // Image dimensions (OG standard)
@@ -474,7 +471,7 @@ export async function generateDailyShareImage(
   }
 
   // === Player Info (if available) ===
-  if (displayName || avatarEmoji) {
+  if (displayName) {
     const playerY = 430;
     const playerBoxWidth = 280;
     const playerBoxHeight = 50;
@@ -487,18 +484,10 @@ export async function generateDailyShareImage(
       radius: 8,
     });
 
-    const emoji = avatarEmoji || '🎮';
-    const name = displayName || 'Player';
-
-    ctx.font = "28px 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif";
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(emoji, width / 2 - 80, playerY + playerBoxHeight / 2);
-
-    drawText(ctx, name, width / 2 + 20, playerY + playerBoxHeight / 2, {
+    drawText(ctx, displayName, width / 2, playerY + playerBoxHeight / 2, {
       font: "bold 22px 'Rubik', sans-serif",
       fillColor: COLORS.white,
-      maxWidth: 180,
+      maxWidth: 250,
     });
   }
 

@@ -53,7 +53,6 @@ const friend = {
   odUserId: 'od1',
   username: 'anders',
   displayName: 'Anders',
-  avatarImage: null,
   customAvatar: null,
   isOnline: true,
   lastSeenAt: new Date().toISOString(),

@@ -69,17 +69,6 @@ describe('Avatar', () => {
       expect(screen.getByTestId('header-avatar')).toHaveAttribute('data-avatar-type', 'custom');
     });
 
-    it('prefers customAvatar over avatarImage', () => {
-      render(
-        <Avatar
-          customAvatar={SAMPLE_CUSTOM_AVATAR}
-          avatarImage="pizza-pete"
-        />
-      );
-
-      expect(screen.getByTestId('custom-avatar')).toBeInTheDocument();
-      expect(screen.queryByTestId('avatar-image')).not.toBeInTheDocument();
-    });
   });
 
   describe('profile frame cosmetic', () => {
@@ -111,30 +100,23 @@ describe('Avatar', () => {
       expect(screen.getByTestId('header-avatar')).toHaveAttribute('data-avatar-type', 'generated');
     });
 
-    it('renders generated avatar when only old avatarImage provided', () => {
-      render(<Avatar avatarImage="pizza-pete" />);
-
-      expect(screen.getByTestId('custom-avatar')).toBeInTheDocument();
-      expect(screen.getByTestId('header-avatar')).toHaveAttribute('data-avatar-type', 'generated');
-    });
-
-    it('generates deterministic avatar — same avatarImage always produces same result', () => {
-      const { unmount } = render(<Avatar avatarImage="pizza-pete" />);
+    it('generates deterministic avatar — same seed always produces same result', () => {
+      const { unmount } = render(<Avatar userId="pizza-pete" />);
       const avatar1 = screen.getByTestId('custom-avatar').getAttribute('data-base');
       unmount();
 
-      render(<Avatar avatarImage="pizza-pete" />);
+      render(<Avatar userId="pizza-pete" />);
       const avatar2 = screen.getByTestId('custom-avatar').getAttribute('data-base');
 
       expect(avatar1).toBe(avatar2);
     });
 
     it('generates different avatars for different seeds', () => {
-      const { unmount } = render(<Avatar avatarImage="pizza-pete" />);
+      const { unmount } = render(<Avatar userId="pizza-pete" />);
       const avatar1 = screen.getByTestId('custom-avatar').getAttribute('data-base');
       unmount();
 
-      render(<Avatar avatarImage="broccoli-bob" />);
+      render(<Avatar userId="broccoli-bob" />);
       const avatar2 = screen.getByTestId('custom-avatar').getAttribute('data-base');
 
       // Different seeds should (very likely) produce different avatars
@@ -143,16 +125,6 @@ describe('Avatar', () => {
       expect(screen.getByTestId('custom-avatar')).toBeInTheDocument();
     });
 
-    it('uses avatarImage as seed for generated avatar', () => {
-      render(
-        <Avatar
-          avatarImage="pizza-pete"
-        />
-      );
-
-      // Falls through to generated avatar seeded from avatarImage
-      expect(screen.getByTestId('custom-avatar')).toBeInTheDocument();
-    });
   });
 
   describe('sizes', () => {
@@ -199,7 +171,7 @@ describe('Avatar', () => {
       expect(() =>
         render(
           <Avatar
-            avatarImage={undefined}
+            userId={undefined}
             size={undefined}
           />
         )
@@ -259,28 +231,6 @@ describe('Avatar', () => {
       expect(avatar1).toBe(avatar2);
     });
 
-    it('prefers userId over legacy avatarImage as seed', () => {
-      const { unmount } = render(<Avatar avatarImage="pizza-pete" userId="user-123" />);
-      const withUserId = screen.getByTestId('custom-avatar').getAttribute('data-base');
-      unmount();
-
-      render(<Avatar userId="user-123" />);
-      const userIdOnly = screen.getByTestId('custom-avatar').getAttribute('data-base');
-
-      // userId wins over deprecated avatarImage — seeds match userId-only render
-      expect(withUserId).toBe(userIdOnly);
-    });
-
-    it('falls back to legacy avatarImage when userId is absent', () => {
-      const { unmount } = render(<Avatar avatarImage="pizza-pete" />);
-      const seedA = screen.getByTestId('custom-avatar').getAttribute('data-base');
-      unmount();
-
-      render(<Avatar avatarImage="pizza-pete" />);
-      const seedB = screen.getByTestId('custom-avatar').getAttribute('data-base');
-
-      expect(seedA).toBe(seedB);
-    });
   });
 
   describe('init loading state', () => {
@@ -298,12 +248,6 @@ describe('Avatar', () => {
 
     it('does NOT show skeleton when userId seed is provided', () => {
       render(<Avatar userId="user-123" />);
-      expect(screen.queryByTestId('avatar-skeleton')).not.toBeInTheDocument();
-      expect(screen.getByTestId('custom-avatar')).toBeInTheDocument();
-    });
-
-    it('does NOT show skeleton when avatarImage seed is provided', () => {
-      render(<Avatar avatarImage="pizza-pete" />);
       expect(screen.queryByTestId('avatar-skeleton')).not.toBeInTheDocument();
       expect(screen.getByTestId('custom-avatar')).toBeInTheDocument();
     });

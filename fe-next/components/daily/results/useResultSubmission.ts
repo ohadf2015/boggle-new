@@ -32,9 +32,6 @@ interface UseResultSubmissionProps {
     id: string;
     display_name?: string | null;
     username: string;
-    avatar_emoji?: string | null;
-    avatar_color?: string | null;
-    avatar_image?: string | null;
   } | null;
   guestPlayer: GuestDailyPlayer | null;
   countryCodeReady: boolean;
@@ -142,14 +139,6 @@ export function useResultSubmission({
             isAuthenticated && profile
               ? profile.display_name || profile.username
               : guestPlayer?.displayName || 'Guest Player';
-          const avatarEmoji =
-            isAuthenticated && profile
-              ? profile.avatar_emoji
-              : guestPlayer?.avatarEmoji || '🎯';
-          const avatarColor =
-            isAuthenticated && profile
-              ? profile.avatar_color
-              : guestPlayer?.avatarColor || '#6366f1';
 
           // Fetch country code from geolocation API
           let countryCode: string | null = null;
@@ -170,8 +159,6 @@ export function useResultSubmission({
             playerId: isAuthenticated && profile ? profile.id : null,
             guestFingerprint: !isAuthenticated ? guestFingerprint : null,
             displayName,
-            avatarEmoji,
-            avatarColor,
             countryCode: countryCode || null,
             isCatchup: result.isCatchup ?? false,
             solved: result.solved,
@@ -196,7 +183,6 @@ export function useResultSubmission({
               playerId: bodyData.playerId,
               guestFingerprint: bodyData.guestFingerprint,
               displayName: bodyData.displayName,
-              avatarEmoji: bodyData.avatarEmoji,
               countryCode: bodyData.countryCode,
               solved: bodyData.solved,
               attemptsUsed: bodyData.attemptsUsed,

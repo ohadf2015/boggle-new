@@ -67,7 +67,7 @@ const REQUIRED_COUNT = requiredDailyModes(DAILY_MODES).length;
 function DailyShareDecorations({ t }: { t: (key: string) => string }) {
   const searchParams = useSearchParams();
   const params: Record<string, string | undefined> = {};
-  for (const key of ['whName', 'whEmoji', 'whScore', 'whPuzzle']) {
+  for (const key of ['whName', 'whId', 'whScore', 'whPuzzle']) {
     params[key] = searchParams?.get(key) ?? undefined;
   }
   const rival = parseRivalFromParams(params, getPuzzleNumber());
@@ -77,7 +77,7 @@ function DailyShareDecorations({ t }: { t: (key: string) => string }) {
     <ScoreGauntletBanner
       challengerName={rival.name}
       challengerScore={rival.score}
-      challengerEmoji={rival.emoji}
+      challengerId={rival.playerId}
       t={t}
     />
   );

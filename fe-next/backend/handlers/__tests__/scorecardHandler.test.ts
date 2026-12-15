@@ -198,7 +198,7 @@ describe('generateScoreCardData', () => {
     gameCode: 'ABC123',
     language: 'en',
     users: {
-      Alice: { avatar: { emoji: '🦊', color: '#fff' } },
+      Alice: { avatar: {} },
       Bob: { avatar: {} },
     },
     playerScores: { Alice: 100, Bob: 60 },

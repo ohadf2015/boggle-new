@@ -3,23 +3,23 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { m, AnimatePresence } from 'framer-motion';
-import { Trophy, Sparkles, Check, AlertCircle } from 'lucide-react';
-import Image from 'next/image';
+import { Trophy, Sparkles, AlertCircle } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Loader } from '@/components/ui/Loader';
 import { Reveal } from '@/components/ui/Reveal';
 import { useTheme } from '../../utils/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { cn } from '../../lib/utils';
-import { AVATARS, getAvatarPath, type AvatarConfig } from '@/utils/avatarConfig';
+import AvatarSelectorButton from '@/components/join/AvatarSelectorButton';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { fireConfetti } from '@/utils/confettiUtils';
 
 
 interface WinnerOnboardingProps {
   isOpen: boolean;
-  onComplete: (displayName: string, avatarId: string) => void | Promise<void>;
+  onComplete: (displayName: string, avatar: CustomAvatarConfig) => void | Promise<void>;
   initialName?: string;
-  initialAvatarId?: string;
+  initialAvatar: CustomAvatarConfig;
   trigger?: 'firstCompletion' | 'streakAtRisk' | 'topPercentile' | 'quickSolve';
 }
 
@@ -27,7 +27,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
   isOpen,
   onComplete,
   initialName = '',
-  initialAvatarId,
+  initialAvatar,
   trigger = 'firstCompletion'
 }) => {
   const { theme } = useTheme();
@@ -36,9 +36,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
 
   const [displayName, setDisplayName] = useState(initialName);
 
-  const [selectedAvatar, setSelectedAvatar] = useState<AvatarConfig>(() => {
-    return AVATARS.find(a => a.id === initialAvatarId) || AVATARS[0];
-  });
+  const [selectedAvatar, setSelectedAvatar] = useState(initialAvatar);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -77,8 +75,7 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
     setError(null);
 
     try {
-      const avatarId = selectedAvatar.id;
-      await onComplete(trimmedName, avatarId);
+      await onComplete(trimmedName, selectedAvatar);
     } catch (err) {
       setError((err as Error).message || 'Failed to save profile');
       setIsSubmitting(false);
@@ -181,81 +178,20 @@ const WinnerOnboarding: React.FC<WinnerOnboardingProps> = ({
           >
             {/* Avatar Selection */}
             <div>
-              <label className={cn(
-                'block text-sm font-bold mb-3 uppercase tracking-wide',
+              <p className={cn(
+                'block text-center text-sm font-bold mb-3 uppercase tracking-wide',
                 isDarkMode ? 'text-gray-300' : 'text-gray-700'
               )}>
                 {t('auth.winnerOnboarding.chooseAvatar')}
-              </label>
+              </p>
 
-              {/* Preview */}
-              <div className="flex justify-center mb-4">
-                <Reveal
-                  key={selectedAvatar.id}
-                  noSlide
-                  className="relative"
-                >
-                  <div className={cn(
-                    'w-32 h-32 rounded-2xl overflow-hidden border-4 shadow-hard',
-                    isDarkMode ? 'border-amber-400' : 'border-amber-500'
-                  )}>
-                    <Image
-                      src={getAvatarPath(selectedAvatar)}
-                      alt={selectedAvatar.name}
-                      width={128}
-                      height={128}
-                      className="object-cover"
-                      priority
-                    />
-                  </div>
-                  <div className={cn(
-                    'absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full border-2 text-xs font-bold whitespace-nowrap',
-                    isDarkMode
-                      ? 'bg-neo-navy-light border-amber-400 text-amber-300'
-                      : 'bg-white border-amber-500 text-amber-700'
-                  )}>
-                    {selectedAvatar.name}
-                  </div>
-                </Reveal>
-              </div>
-
-              {/* Avatar Grid */}
-              <div className={cn(
-                'grid grid-cols-6 gap-3 p-4 rounded-xl border-2 max-h-64 overflow-y-auto',
-                isDarkMode ? 'bg-neo-navy-elevated/50 border-slate-600' : 'bg-white/50 border-gray-300'
-              )}>
-
-                {/* Regular Character Avatars */}
-                {AVATARS.map((avatar) => (
-                  <m.button
-                    key={avatar.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedAvatar(avatar);
-                    }}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={cn(
-                      'relative w-full aspect-square rounded-xl overflow-hidden border-3 transition',
-                      selectedAvatar.id === avatar.id
-                        ? 'border-amber-400 ring-4 ring-amber-400/50'
-                        : 'border-neo-black hover:border-gray-500'
-                    )}
-                  >
-                    <Image
-                      src={getAvatarPath(avatar)}
-                      alt={avatar.name}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                    {selectedAvatar.id === avatar.id && (
-                      <div className="absolute inset-0 bg-amber-400/20 flex items-center justify-center">
-                        <Check className="w-6 h-6 text-amber-600 drop-shadow-sm" />
-                      </div>
-                    )}
-                  </m.button>
-                ))}
+              <div className="flex justify-center">
+                <AvatarSelectorButton
+                  selectedAvatar={selectedAvatar}
+                  onAvatarSelect={setSelectedAvatar}
+                  t={t}
+                  size="lg"
+                />
               </div>
             </div>
 

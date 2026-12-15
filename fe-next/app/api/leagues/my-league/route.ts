@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
       async () => {
         const { data, error } = await supabase
           .from('league_members')
-          .select('user_id, weekly_xp, profiles!inner(username, display_name, avatar_image)')
+          .select('user_id, weekly_xp, profiles!inner(username, display_name)')
           .eq('league_id', leagueId)
           .order('weekly_xp', { ascending: false });
         if (error) throw error;

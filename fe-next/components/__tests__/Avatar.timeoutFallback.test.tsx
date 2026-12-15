@@ -1,12 +1,11 @@
 /**
  * Avatar slow-load recovery: if AvatarRenderer never commits (stale WebView
- * chunk, hung dynamic import), swap the pulsing placeholder for a letter disc
- * after ~8s.
+ * chunk, hung dynamic import), swap the pulsing placeholder for the
+ * server-drawn PNG after ~8s.
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, render, screen, cleanup } from '@testing-library/react';
-import { hashString } from '@/shared/types/customAvatar';
 import Avatar from '../Avatar';
 
 vi.mock('next/dynamic', () => ({
@@ -23,7 +22,7 @@ vi.mock('@/components/ui/skeleton', () => ({
   ),
 }));
 
-describe('Avatar renderer timeout → letter fallback', () => {
+describe('Avatar renderer timeout → server-drawn avatar', () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -33,22 +32,21 @@ describe('Avatar renderer timeout → letter fallback', () => {
     vi.useRealTimers();
   });
 
-  it('replaces the pulsing loader with a letter disc after 8 seconds', () => {
+  it('replaces the pulsing loader with the server-drawn avatar after 8 seconds', () => {
     render(<Avatar userId="maya" />);
 
-    expect(screen.queryByTestId('avatar-letter-fallback')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('avatar-server-fallback')).not.toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(7999);
     });
-    expect(screen.queryByTestId('avatar-letter-fallback')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('avatar-server-fallback')).not.toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
 
-    const disc = screen.getByTestId('avatar-letter-fallback');
-    expect(disc).toHaveTextContent('M');
-    expect(String(disc.getAttribute('style'))).toContain(String(hashString('maya') % 360));
+    const fallback = screen.getByTestId('avatar-server-fallback');
+    expect(fallback.querySelector('img')?.getAttribute('src')).toMatch(/^\/api\/avatar\/png\/maya\/v\//);
   });
 });

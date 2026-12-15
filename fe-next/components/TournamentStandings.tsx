@@ -6,12 +6,13 @@ import { Badge } from './ui/badge';
 import { useLanguage } from '../contexts/LanguageContext';
 import { cn } from '../lib/utils';
 import SessionStatsCard from './results/SessionStatsCard';
-import type { Avatar } from '@/types';
+import type { Avatar as AvatarData } from '@/types';
+import Avatar from '@/components/Avatar';
 
 interface TournamentPlayerStanding {
   playerId?: string;
   username: string;
-  avatar?: Avatar;
+  avatar?: AvatarData;
   placement?: number;
   rank?: number;
   totalScore: number;
@@ -129,14 +130,7 @@ const TournamentStandings: React.FC<TournamentStandingsProps> = ({
 
                       {/* Avatar & Name */}
                       <div className="flex items-center gap-2">
-                        {player.avatar?.emoji && (
-                          <div
-                            className="w-10 h-10 rounded-full flex items-center justify-center text-xl border-2 border-white dark:border-slate-700"
-                            style={{ backgroundColor: player.avatar.color }}
-                          >
-                            {player.avatar.emoji}
-                          </div>
-                        )}
+                        <Avatar customAvatar={player.avatar?.customAvatar} userId={player.username} pixelSize={40} />
                         <div>
                           <p className="font-bold text-slate-900 dark:text-white">
                             {player.username}

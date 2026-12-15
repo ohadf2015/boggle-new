@@ -23,10 +23,7 @@ export interface RivalMarker {
    *  shared <Avatar>. Falls back to the seeded face from `playerId` when absent.
    *  Replaces the old flat emoji+colour chip. */
   customAvatar?: CustomAvatarConfig | null;
-  avatarImage?: string | null;
   /** Legacy emoji+colour — kept as a last-resort fallback only. */
-  avatarEmoji?: string | null;
-  avatarColor?: string | null;
 }
 
 /** One leaderboard row as returned by `/api/word-tower/leaderboard`. */
@@ -38,9 +35,6 @@ export interface LeaderboardRivalRow {
   bestHeightM?: number;
   highestBiome?: string;
   avatarConfig?: CustomAvatarConfig | null;
-  avatarImage?: string | null;
-  avatarEmoji?: string | null;
-  avatarColor?: string | null;
 }
 
 const KNOWN_BIOMES = new Set(['city', 'sky', 'stratosphere', 'orbit', 'nebula', 'galaxy']);
@@ -61,9 +55,6 @@ export function rivalsFromLeaderboard(rows: ReadonlyArray<LeaderboardRivalRow>, 
       heightM: Number(r.bestHeightM),
       highestBiome: (KNOWN_BIOMES.has(String(r.highestBiome)) ? r.highestBiome : 'city') as WordTowerBiomeId,
       customAvatar: r.avatarConfig ?? null,
-      avatarImage: r.avatarImage ?? null,
-      avatarEmoji: r.avatarEmoji ?? null,
-      avatarColor: r.avatarColor ?? null,
     }));
 }
 

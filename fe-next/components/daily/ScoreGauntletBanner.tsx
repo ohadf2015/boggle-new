@@ -3,18 +3,19 @@
 import React from 'react';
 import { m } from 'framer-motion';
 import { Swords } from 'lucide-react';
+import Avatar from '@/components/Avatar';
 
 export interface ScoreGauntletBannerProps {
   challengerName: string | null;
   challengerScore: number | null;
-  challengerEmoji: string | null;
+  challengerId?: string | null;
   t: (key: string) => string;
 }
 
 export const ScoreGauntletBanner: React.FC<ScoreGauntletBannerProps> = ({
   challengerName,
   challengerScore,
-  challengerEmoji,
+  challengerId,
   t,
 }) => {
   if (!challengerName || challengerScore === null) return null;
@@ -27,7 +28,7 @@ export const ScoreGauntletBanner: React.FC<ScoreGauntletBannerProps> = ({
       className="bg-linear-to-r from-neo-pink/20 to-neo-orange/20 border-3 border-neo-pink rounded-neo shadow-hard p-3 mb-4"
     >
       <div className="flex items-center gap-3">
-        <span className="text-2xl">{challengerEmoji || '🎯'}</span>
+        <Avatar userId={challengerId || challengerName} size="md" disableEffects />
         <div className="flex-1 min-w-0">
           <div className="text-xs text-neo-pink font-black uppercase tracking-widest flex items-center gap-1">
             <Swords className="w-3 h-3" />

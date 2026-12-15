@@ -105,9 +105,6 @@ export async function checkPingAllowed(db: Db, senderId: string, targetId: strin
 export type IncomingPing = IncomingPingView;
 
 interface SenderRow extends ProfileRow {
-  avatar_emoji: string | null;
-  avatar_color: string | null;
-  avatar_image: string | null;
   avatar_config: unknown;
 }
 
@@ -136,7 +133,7 @@ export async function loadIncomingPings(db: Db, me: string, now = new Date()): P
   const [profiles, blocks] = await Promise.all([
     db
       .from('profiles')
-      .select('id, display_name, username, avatar_emoji, avatar_color, avatar_image, avatar_config')
+      .select('id, display_name, username, avatar_config')
       .in('id', senderIds),
     db
       .from('friends')
@@ -162,7 +159,7 @@ export async function loadIncomingPings(db: Db, me: string, now = new Date()): P
       sender: {
         id: sender.id,
         name,
-        avatar: { emoji: sender.avatar_emoji, color: sender.avatar_color, image: sender.avatar_image, config: sender.avatar_config },
+        avatar: { config: sender.avatar_config },
       },
     }];
   });

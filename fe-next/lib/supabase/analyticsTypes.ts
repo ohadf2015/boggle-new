@@ -49,7 +49,6 @@ export interface LessonEffectivenessData {
 export interface StudentProgressSummary {
   studentId: string;
   displayName: string;
-  avatarUrl: string | null;
   avatarConfig?: Record<string, unknown> | null;
   totalXp: number;
   currentLevel: number;
@@ -93,7 +92,6 @@ export type StudentRecommendation = 'low_accuracy_focus' | 'practice_frequency' 
 export interface StudentReportData {
   studentId: string;
   studentName: string;
-  avatarUrl: string | null;
   classroomName: string;
   dateRange: DateRange | null;
   metrics: {

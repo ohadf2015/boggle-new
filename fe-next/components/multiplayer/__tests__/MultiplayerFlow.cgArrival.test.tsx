@@ -33,10 +33,6 @@ vi.mock('@/hooks/useCrazyGamesInvite', () => ({
   }),
 }));
 
-vi.mock('@/utils/avatarConfig', () => ({
-  getAvatarEmojiAndColor: () => ({ emoji: '🎮', color: '#FF6B6B' }),
-}));
-
 let mockIsOnCrazyGamesPlatform = false;
 vi.mock('@/components/CrazyGamesSDK', () => ({
   useCrazyGames: () => ({ isOnCrazyGamesPlatform: mockIsOnCrazyGamesPlatform }),

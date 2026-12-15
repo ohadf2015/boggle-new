@@ -5,9 +5,6 @@ export interface DailyParticipant {
   player_id: string | null;
   guest_fingerprint: string | null;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
-  avatar_image?: string | null;
   profile_picture_url?: string | null;
   custom_avatar?: CustomAvatarConfig | null;
   country_code?: string | null;
@@ -45,9 +42,6 @@ export interface AllTimeParticipant {
   guest_fingerprint: string | null;
   player_identifier: string;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
-  avatar_image?: string | null;
   profile_picture_url?: string | null;
   custom_avatar?: CustomAvatarConfig | null;
   country_code?: string | null;
@@ -66,9 +60,6 @@ export interface SeasonParticipant {
   player_identifier: string;
   guest_fingerprint: null;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
-  avatar_image?: string | null;
   profile_picture_url?: string | null;
   custom_avatar?: CustomAvatarConfig | null;
   country_code?: string | null;

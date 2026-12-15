@@ -56,7 +56,6 @@ vi.mock('@/contexts/AuthContext', () => ({
     user: { id: 'test-user-id' },
     profile: {
       display_name: 'Test User',
-      avatar_image: '🎮|#FFE135',
       total_xp: 1000,
       coins: 500,
     },

@@ -53,9 +53,9 @@ describe('leaderboard backend', () => {
       ];
 
       const mockProfiles = [
-        { id: 'student-1', display_name: 'Alice', avatar_emoji: '😀', avatar_color: '#FF0000' },
-        { id: 'student-2', display_name: 'Bob', avatar_emoji: '😎', avatar_color: '#00FF00' },
-        { id: 'student-3', display_name: 'Charlie', avatar_emoji: '🤓', avatar_color: '#0000FF' },
+        { id: 'student-1', display_name: 'Alice', avatar_color: '#FF0000' },
+        { id: 'student-2', display_name: 'Bob', avatar_color: '#00FF00' },
+        { id: 'student-3', display_name: 'Charlie', avatar_color: '#0000FF' },
       ];
 
       const mockProgress = [
@@ -106,8 +106,8 @@ describe('leaderboard backend', () => {
     it('should filter by last 7 days for weekly scope', async () => {
       const mockMemberships = [{ student_id: 'student-1' }, { student_id: 'student-2' }];
       const mockProfiles = [
-        { id: 'student-1', display_name: 'Alice', avatar_emoji: '😀', avatar_color: '#FF0000' },
-        { id: 'student-2', display_name: 'Bob', avatar_emoji: '😎', avatar_color: '#00FF00' },
+        { id: 'student-1', display_name: 'Alice', avatar_color: '#FF0000' },
+        { id: 'student-2', display_name: 'Bob', avatar_color: '#00FF00' },
       ];
 
       const mockProgressWeekly = [
@@ -150,7 +150,7 @@ describe('leaderboard backend', () => {
 
     it('should filter by last 30 days for monthly scope', async () => {
       const mockMemberships = [{ student_id: 'student-1' }];
-      const mockProfiles = [{ id: 'student-1', display_name: 'Alice', avatar_emoji: '😀', avatar_color: '#FF0000' }];
+      const mockProfiles = [{ id: 'student-1', display_name: 'Alice', avatar_color: '#FF0000' }];
       const mockProgressMonthly = [
         { student_id: 'student-1', total_xp: 300, current_level: 2, current_streak: 1, last_practice_date: '2026-02-01' },
       ];
@@ -210,8 +210,8 @@ describe('leaderboard backend', () => {
             select: vi.fn().mockReturnValue({
               in: vi.fn().mockResolvedValue({
                 data: [
-                  { id: 'student-1', display_name: 'Alice', avatar_emoji: '😀', avatar_color: '#FF0000' },
-                  { id: 'student-2', display_name: 'Bob', avatar_emoji: '😎', avatar_color: '#00FF00' },
+                  { id: 'student-1', display_name: 'Alice', avatar_color: '#FF0000' },
+                  { id: 'student-2', display_name: 'Bob', avatar_color: '#00FF00' },
                 ],
                 error: null,
               }),
@@ -275,7 +275,7 @@ describe('leaderboard backend', () => {
           return {
             select: vi.fn().mockReturnValue({
               in: vi.fn().mockResolvedValue({
-                data: [{ id: 'student-1', display_name: 'Alice', avatar_emoji: '😀', avatar_color: '#FF0000' }],
+                data: [{ id: 'student-1', display_name: 'Alice', avatar_color: '#FF0000' }],
                 error: null,
               }),
             }),

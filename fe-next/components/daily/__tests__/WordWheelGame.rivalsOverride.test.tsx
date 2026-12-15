@@ -69,8 +69,8 @@ const puzzle: WordWheelPuzzle = {
 } as unknown as WordWheelPuzzle;
 
 const rivals = [
-  { name: 'Ada', score: 40, avatarImage: null, customAvatar: null, playerId: 'u1', guestFingerprint: null },
-  { name: 'Bo', score: 90, avatarImage: null, customAvatar: null, playerId: 'u2', guestFingerprint: null },
+  { name: 'Ada', score: 40, customAvatar: null, playerId: 'u1', guestFingerprint: null },
+  { name: 'Bo', score: 90, customAvatar: null, playerId: 'u2', guestFingerprint: null },
 ];
 
 const renderGame = (props: Partial<React.ComponentProps<typeof WordWheelGame>> = {}) =>

@@ -5,7 +5,7 @@ const NOW = Date.parse('2026-11-12T12:00:00Z');
 const recent = new Date(NOW - 3_600_000).toISOString();
 
 const profile = (id: string, username: string, extra: Partial<RivalProfileRow> = {}): RivalProfileRow => ({
-  id, username, display_name: null, chosen_title: null, current_level: null, avatar_config: null, avatar_image: null,
+  id, username, display_name: null, chosen_title: null, current_level: null, avatar_config: null,
   country_code: null, language: null, last_seen_at: recent, ...extra,
 });
 

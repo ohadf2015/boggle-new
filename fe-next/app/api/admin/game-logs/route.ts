@@ -258,8 +258,6 @@ export async function GET(request: NextRequest) {
           profiles:player_id (
             username,
             display_name,
-            avatar_emoji,
-            avatar_color
           )
         `, { count: 'exact' });
 
@@ -444,8 +442,6 @@ export async function GET(request: NextRequest) {
           profiles:player_id (
             username,
             display_name,
-            avatar_emoji,
-            avatar_color
           )
         `, { count: 'exact' });
 
@@ -534,8 +530,6 @@ export async function GET(request: NextRequest) {
           profiles:player_id (
             username,
             display_name,
-            avatar_emoji,
-            avatar_color
           )
         `, { count: 'exact' });
 
@@ -603,8 +597,6 @@ export async function GET(request: NextRequest) {
           profiles:user_id (
             username,
             display_name,
-            avatar_emoji,
-            avatar_color
           )
         `, { count: 'exact' });
 
@@ -678,8 +670,6 @@ export async function GET(request: NextRequest) {
           profiles:user_id (
             username,
             display_name,
-            avatar_emoji,
-            avatar_color
           )
         `, { count: 'exact' });
 
@@ -746,8 +736,6 @@ export async function GET(request: NextRequest) {
           profiles:player_id (
             username,
             display_name,
-            avatar_emoji,
-            avatar_color
           )
         `, { count: 'exact' });
 
@@ -819,8 +807,6 @@ export async function GET(request: NextRequest) {
           profiles:student_id (
             username,
             display_name,
-            avatar_emoji,
-            avatar_color
           )
         `, { count: 'exact' });
 
@@ -1028,7 +1014,7 @@ async function fetchFromAnalyticsEvents(opts: {
     const slice = playerIds.slice(i, i + FETCH_BATCH);
     const { data: profs } = await supabase
       .from('profiles')
-      .select('id, username, display_name, avatar_emoji, avatar_color, avatar_config')
+      .select('id, username, display_name, avatar_config')
       .in('id', slice);
     ((profs as unknown as Array<GameProfile & { id: string }>) || []).forEach((p) => {
       profileById[p.id] = p;

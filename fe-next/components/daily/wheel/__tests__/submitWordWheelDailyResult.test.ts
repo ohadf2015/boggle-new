@@ -5,7 +5,7 @@ const getSession = vi.fn();
 vi.mock('@/utils/supabase/client', () => ({ createClient: () => ({ auth: { getSession } }) }));
 vi.mock('@/utils/dailyChallenge/guestPlayer', () => ({
   getGuestFingerprint: async () => 'fp-1',
-  getGuestDailyPlayer: async () => ({ displayName: 'Guest', avatarEmoji: '🎯', avatarColor: '#000' }),
+  getGuestDailyPlayer: async () => ({ displayName: 'Guest', avatarColor: '#000' }),
 }));
 
 import { submitWordWheelDailyResult } from '../submitWordWheelDailyResult';

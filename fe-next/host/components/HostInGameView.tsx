@@ -317,6 +317,7 @@ const HostInGameView: React.FC<HostInGameViewProps> = ({
           socket={socket}
           joinCode={gameCode}
           playerCount={leaderboard?.length}
+          avatars={Object.fromEntries((leaderboard ?? []).map((p) => [p.username, p.avatar?.customAvatar]))}
           t={t}
         />
         {isReconnecting && <ReconnectingOverlay attempt={reconnectAttempt} maxAttempts={maxReconnectAttempts} onGiveUp={triggerAbort} isServerUpdating={isServerUpdating} />}

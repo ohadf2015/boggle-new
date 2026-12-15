@@ -6,10 +6,11 @@
  * Compact card for the landing page. Neo-brutalist style.
  */
 
-import Image from 'next/image';
+import Avatar from '@/components/Avatar';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLeagueRivals, type LeagueRival } from '@/hooks/useLeagueRivals';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 function interpolate(template: string, vars: Record<string, string | number>): string {
   let result = template;
@@ -36,21 +37,7 @@ function RivalRow({
       </span>
 
       {/* Avatar */}
-      <div className="w-8 h-8 rounded-full border-2 border-black bg-neo-navy/60 flex items-center justify-center overflow-hidden shrink-0">
-        {rival.avatar ? (
-          <Image
-            src={rival.avatar}
-            alt={rival.username}
-            width={32}
-            height={32}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <span className="text-sm font-bold text-neo-white">
-            {rival.username.charAt(0).toUpperCase()}
-          </span>
-        )}
-      </div>
+      <Avatar customAvatar={rival.customAvatar} userId={rival.userId} size="md" className="border-2 border-black" />
 
       {/* Name + gap label */}
       <div className="flex-1 min-w-0">
@@ -70,10 +57,12 @@ function PlayerRow({
   position,
   score,
   youLabel,
+  avatar,
 }: {
   position: number;
   score: number;
   youLabel: string;
+  avatar: { userId?: string; customAvatar?: CustomAvatarConfig | null };
 }) {
   return (
     <div className="flex items-center gap-3 px-3 py-2 bg-neo-yellow/15 border-y-2 border-neo-yellow/30">
@@ -82,12 +71,7 @@ function PlayerRow({
         #{position}
       </span>
 
-      {/* Highlighted marker */}
-      <div className="w-8 h-8 rounded-full border-2 border-neo-yellow bg-neo-yellow/20 flex items-center justify-center shrink-0">
-        <span className="text-sm font-bold text-neo-yellow">
-          {youLabel.charAt(0).toUpperCase()}
-        </span>
-      </div>
+      <Avatar {...avatar} size="md" className="border-2 border-neo-yellow" />
 
       {/* You label */}
       <div className="flex-1 min-w-0">
@@ -164,6 +148,7 @@ export function LeagueRivalsCard() {
             position={player.position}
             score={player.score}
             youLabel={youLabel}
+            avatar={{ userId: profile?.id, customAvatar: profile?.avatar_config }}
           />
           {below && (
             <RivalRow

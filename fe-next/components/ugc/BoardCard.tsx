@@ -19,6 +19,7 @@ export interface BoardCardBoard {
   rating_sum: number;
   rating_count: number;
   featured: boolean;
+  creator_id?: string | null;
   creator_display_name: string;
   creator_avatar?: Record<string, unknown> | null;
   cover_image_url?: string | null;
@@ -210,7 +211,7 @@ const BoardCard = memo<BoardCardProps>(({ board, personalBest, onPlay, variant =
       {/* Creator attribution */}
       <div className="flex items-center gap-2 px-3 pt-3 pb-1">
         <Avatar
-          customAvatar={(board.creator_avatar as CustomAvatarConfig | null) ?? null}
+          customAvatar={(board.creator_avatar as CustomAvatarConfig | null) ?? null} userId={board.creator_id ?? board.creator_display_name}
           size="sm"
         />
         <span className="text-neo-white text-xs font-neo-body truncate">

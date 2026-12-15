@@ -160,7 +160,6 @@ export interface ClassroomStudent {
 export interface LeaderboardEntry {
   userId: string;
   displayName: string;
-  avatarUrl: string | null;
   totalXp: number;
   currentLevel: number;
   rank: number;
@@ -278,5 +277,5 @@ export interface AssignmentCompletion {
   accuracy: number;
   time_spent_seconds: number;
   // Joined data (optional)
-  profiles?: { display_name: string; avatar_emoji: string | null };
+  profiles?: { display_name: string };
 }

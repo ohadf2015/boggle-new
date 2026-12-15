@@ -42,8 +42,7 @@ export const RequestRow: React.FC<RequestRowProps> = ({
       isDark ? 'bg-black/20' : 'bg-white/50'
     )}>
       <Avatar
-        avatarImage={request.fromAvatarImage}
-        customAvatar={request.fromCustomAvatar}
+        customAvatar={request.fromCustomAvatar} userId={request.fromUserId}
         size="sm"
       />
       <div className="flex-1 min-w-0">

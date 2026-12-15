@@ -45,7 +45,7 @@ describe('autoAddBotForDuo', () => {
     vi.clearAllMocks();
     mockBotManager.getGameBots.mockReturnValue([]);
     mockBotManager.addBot.mockImplementation((_gc: string, difficulty: string) => ({
-      id: 'b1', username: `Bot-${difficulty}`, difficulty, avatar: { emoji: '🤖' },
+      id: 'b1', username: `Bot-${difficulty}`, difficulty, avatar: {},
     }));
   });
 

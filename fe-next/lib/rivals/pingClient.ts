@@ -8,7 +8,7 @@ export interface IncomingPingView {
   sender: {
     id: string;
     name: string;
-    avatar: { emoji: string | null; color: string | null; image: string | null; config: unknown };
+    avatar: { config: unknown };
   };
 }
 

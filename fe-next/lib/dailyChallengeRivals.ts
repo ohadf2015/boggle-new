@@ -26,45 +26,27 @@ export type RivalMode = 'puzzle' | 'wordHunt' | 'both';
 
 export interface RivalCandidate {
   username: string;
-  /** HTTPS avatar URL, or null when leaderboard has no/non-https avatar.
-   *  Cron forwards this to FCM imageUrl only when non-null; otherwise the push
-   *  trigger falls back to the encouraging mascot. */
-  avatarImage: string | null;
+  /** Forwarded to FCM as imageUrl. */
+  avatarUrl: string;
   /** Which daily the rival cleared. `both` when they swept puzzle + word-hunt. */
   mode: RivalMode;
   /** Other same-language completers beyond the primary — "and {N} more" proof. */
   additionalCount: number;
 }
 
-/**
- * Resolve a rival's avatar to an HTTPS URL that FCM can fetch.
- *   1. `avatar_config` (JSONB) → server-rendered PNG via /api/avatar/png/[id].
- *   2. legacy `avatar_image` already an https URL.
- *   3. null → mascot fallback.
- */
-export function resolveRivalAvatarUrl(
-  rawAvatarImage: string | null | undefined,
-  avatarConfig: unknown,
-  playerId: string,
-  baseUrlOverride?: string
-): string | null {
+/** HTTPS PNG of the rival's avatar, saved or generated, that FCM can fetch. */
+export function rivalAvatarUrl(playerId: string, baseUrlOverride?: string): string {
   const baseUrl =
     baseUrlOverride ||
     process.env.NEXT_PUBLIC_APP_URL ||
     'https://lexiclash.live';
-  if (avatarConfig && typeof avatarConfig === 'object') {
-    return `${baseUrl.replace(/\/$/, '')}/api/avatar/png/${encodeURIComponent(playerId)}`;
-  }
-  if (rawAvatarImage && rawAvatarImage.startsWith('https://')) return rawAvatarImage;
-  return null;
+  return `${baseUrl.replace(/\/$/, '')}/api/avatar/png/${encodeURIComponent(playerId)}`;
 }
 
 interface LeaderboardRow {
   player_id: string;
   username: string | null;
   display_name: string | null;
-  avatar_image: string | null;
-  avatar_config: unknown;
   rank_position: number | null;
 }
 
@@ -101,7 +83,7 @@ interface PoolEntry {
   id: string;
   lang: string;
   username: string;
-  avatar: string | null;
+  avatar: string;
   rank: number | null;
   mode: RivalMode;
 }
@@ -174,12 +156,12 @@ export async function findDailyChallengeRivals(
   }
   const completers = new Set<string>(todayByPlayerLang.keys());
 
-  // Wave 2: leaderboard rows for metadata only (name/avatar/rank). Scoped to
+  // Wave 2: leaderboard rows for metadata only (name/rank). Scoped to
   // recipients ∪ completers to keep per-tick row count bounded.
   const lbIds = Array.from(new Set<string>([...recipientIds, ...completers]));
   const lbRes = await supabase
     .from('leaderboard')
-    .select('player_id, username, display_name, avatar_image, avatar_config, rank_position')
+    .select('player_id, username, display_name, rank_position')
     .in('player_id', lbIds);
 
   if (lbRes.error) {
@@ -206,7 +188,7 @@ export async function findDailyChallengeRivals(
         id,
         lang,
         username: bestRivalName(row.display_name, row.username),
-        avatar: resolveRivalAvatarUrl(row.avatar_image, row.avatar_config, id),
+        avatar: rivalAvatarUrl(id),
         rank: typeof row.rank_position === 'number' ? row.rank_position : null,
         mode,
       });
@@ -248,7 +230,7 @@ export async function findDailyChallengeRivals(
 
     out.set(userId, {
       username: primary.username,
-      avatarImage: primary.avatar,
+      avatarUrl: primary.avatar,
       mode: primary.mode,
       additionalCount: Math.max(0, candidates.length - 1),
     });

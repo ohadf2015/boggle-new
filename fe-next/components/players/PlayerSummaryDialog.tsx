@@ -123,7 +123,6 @@ export function PlayerSummaryDialog({ player, open, onOpenChange, surface }: Pla
             <div className="relative shrink-0">
               <div className="w-[72px] h-[72px] rounded-full overflow-hidden border-3 border-neo-black bg-neo-navy shadow-hard-sm">
                 <Avatar
-                  avatarImage={player.avatarImage ?? undefined}
                   customAvatar={player.customAvatar ?? profile?.customAvatar ?? undefined}
                   userId={id ?? player.boardKey ?? player.name}
                   size="xl"

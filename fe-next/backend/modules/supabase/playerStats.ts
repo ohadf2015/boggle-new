@@ -11,7 +11,7 @@ import { leaderboardPointsForGame } from '../leaderboardScoring';
 import logger from '../../utils/logger';
 
 // Lazy import to avoid circular dependency with botManager
-let _generateRandomPlayerName: ((existingUsernames: string[], language: string) => { name: string; avatar: { emoji: string; color: string } }) | null = null;
+let _generateRandomPlayerName: ((existingUsernames: string[], language: string) => { name: string }) | null = null;
 function getRandomPlayerNameGenerator() {
   if (!_generateRandomPlayerName) {
     _generateRandomPlayerName = require('../botManager').generateRandomPlayerName;
@@ -65,27 +65,13 @@ export async function ensureProfileExists(playerId: string): Promise<boolean> {
     // display_name is the human-visible name from OAuth provider or a fun random name.
     const username = `user_${playerId.replace(/-/g, '').slice(0, 12)}`;
     let displayName: string;
-    let avatarEmoji: string;
-    let avatarColor: string;
 
     if (oauthFirstName) {
       displayName = oauthFirstName;
-      const genericAvatars = [
-        { emoji: '😊', color: '#4F46E5' },
-        { emoji: '🎮', color: '#059669' },
-        { emoji: '⭐', color: '#D97706' },
-        { emoji: '🎯', color: '#DC2626' },
-        { emoji: '🏆', color: '#7C3AED' },
-      ];
-      const randomAvatar = genericAvatars[Math.floor(Math.random() * genericAvatars.length)];
-      avatarEmoji = randomAvatar.emoji;
-      avatarColor = randomAvatar.color;
     } else {
       const generateRandomPlayerName = getRandomPlayerNameGenerator();
       const randomPlayerData = generateRandomPlayerName!([], 'en');
       displayName = randomPlayerData.name;
-      avatarEmoji = randomPlayerData.avatar.emoji;
-      avatarColor = randomPlayerData.avatar.color;
     }
 
     const { error: createError } = await client
@@ -93,9 +79,7 @@ export async function ensureProfileExists(playerId: string): Promise<boolean> {
       .insert({
         id: playerId,
         username,
-        display_name: displayName,
-        avatar_emoji: avatarEmoji,
-        avatar_color: avatarColor
+        display_name: displayName
       });
 
     if (!createError) {
@@ -125,7 +109,7 @@ export async function updatePlayerStats(
   // First, get current profile (only fields needed for stats update)
   let { data: profile, error: fetchError } = await client
     .from('profiles')
-    .select('id, username, avatar_emoji, avatar_color, total_games, total_score, total_words, casual_games, ranked_games, ranked_wins, casual_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_time_played, total_xp, current_level, player_title, last_game_at, achievement_counts, unique_days_played, practice_graduated_at')
+    .select('id, username, total_games, total_score, total_words, casual_games, ranked_games, ranked_wins, casual_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_time_played, total_xp, current_level, player_title, last_game_at, achievement_counts, unique_days_played, practice_graduated_at')
     .eq('id', playerId)
     .single();
 
@@ -137,8 +121,6 @@ export async function updatePlayerStats(
       // Create a minimal profile so we can track stats
       let username: string;
       let displayName: string;
-      let avatarEmoji: string;
-      let avatarColor: string;
 
       // Fetch auth user metadata to get their name from OAuth provider
       const { data: authUser } = await client.auth.admin.getUserById(playerId);
@@ -160,24 +142,12 @@ export async function updatePlayerStats(
       if (oauthFirstName) {
         username = oauthFirstName;
         displayName = oauthFirstName;
-        const genericAvatars = [
-          { emoji: '😊', color: '#4F46E5' },
-          { emoji: '🎮', color: '#059669' },
-          { emoji: '⭐', color: '#D97706' },
-          { emoji: '🎯', color: '#DC2626' },
-          { emoji: '🏆', color: '#7C3AED' },
-        ];
-        const randomAvatar = genericAvatars[Math.floor(Math.random() * genericAvatars.length)];
-        avatarEmoji = randomAvatar.emoji;
-        avatarColor = randomAvatar.color;
         logger.info('SUPABASE', `Using OAuth first name for profile: ${oauthFirstName}`);
       } else {
         const generateRandomPlayerName = getRandomPlayerNameGenerator();
         const randomPlayerData = generateRandomPlayerName!([], 'en');
         username = randomPlayerData.name;
         displayName = randomPlayerData.name;
-        avatarEmoji = randomPlayerData.avatar.emoji;
-        avatarColor = randomPlayerData.avatar.color;
       }
 
       const { data: newProfile, error: createError } = await client
@@ -185,9 +155,7 @@ export async function updatePlayerStats(
         .insert({
           id: playerId,
           username,
-          display_name: displayName,
-          avatar_emoji: avatarEmoji,
-          avatar_color: avatarColor
+          display_name: displayName
         })
         .select()
         .single();

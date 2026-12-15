@@ -53,8 +53,7 @@ export const ChallengeRow: React.FC<ChallengeRowProps> = ({
       )}
     >
       <Avatar
-        avatarImage={challenge.challengerAvatarImage}
-        customAvatar={challenge.challengerCustomAvatar}
+        customAvatar={challenge.challengerCustomAvatar} userId={challenge.challengerId}
         size="sm"
       />
       <div className="flex-1 min-w-0">

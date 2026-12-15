@@ -29,7 +29,6 @@ function makePlayer(overrides: Partial<Player> = {}): Player {
     id: 'u1',
     username: 'wordy',
     display_name: 'Wordy',
-    avatar_emoji: '🦊',
     avatar_color: '#fff',
     total_games: 10,
     total_score: 12000,

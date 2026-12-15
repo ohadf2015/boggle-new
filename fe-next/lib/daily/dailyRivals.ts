@@ -3,9 +3,6 @@ import type { RankedBoardRow } from './mergeDailyLeaderboard';
 
 export interface DailyRivalPerson {
   name: string;
-  avatarEmoji: string | null;
-  avatarColor: string | null;
-  avatarImage: string | null;
   customAvatar: unknown;
   rank: number;
   total: number;
@@ -26,9 +23,6 @@ const MAX_PASSED = 3;
 function person(row: RankedBoardRow, rank: number, yourTotal: number): DailyRivalPerson {
   return {
     name: row.name,
-    avatarEmoji: row.avatarEmoji,
-    avatarColor: row.avatarColor,
-    avatarImage: row.avatarImage,
     customAvatar: row.customAvatar,
     rank,
     total: row.total,

@@ -30,7 +30,7 @@ function useReduce(): boolean {
   return Boolean(prefers) || reducedEffects;
 }
 
-/** The student's portrait: a big medallion sized from the arena (cq units). The initial sits underneath so the frame is never empty while the avatar loads. */
+/** The student's portrait: a big medallion sized from the arena (cq units). */
 function PlayerMedallion({ player, fallbackName }: { player?: AcademyPlayer; fallbackName: string }) {
   const name = player?.name ?? fallbackName;
   return (
@@ -39,9 +39,6 @@ function PlayerMedallion({ player, fallbackName }: { player?: AcademyPlayer; fal
         className="relative grid h-[min(40cqw,34cqh)] w-[min(40cqw,34cqh)] place-items-center overflow-hidden rounded-full border-[clamp(3px,1cqmin,6px)] border-neo-cyan bg-edu-surface"
         style={{ boxShadow: '6px 6px 0 rgb(var(--neo-black)), 0 0 36px rgba(0,255,255,0.55)' }}
       >
-        <span aria-hidden className="absolute font-neo-display text-[min(24cqw,20cqh)] font-black uppercase leading-none text-edu-cyan-ink/50">
-          {name.slice(0, 1)}
-        </span>
         <Avatar customAvatar={player?.avatarConfig ?? null} userId={player?.userId ?? name} pixelSize={256} disableEffects className="relative !h-full !w-full" />
       </div>
       <span

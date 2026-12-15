@@ -66,8 +66,6 @@ export function useLeaderboardSync({
             wordCount: validWords.length,
             longestWord,
             username: guestName,
-            avatarEmoji: '🎮',
-            avatarColor: '#6366f1',
           }),
         });
 

@@ -1,4 +1,5 @@
 import { localDateIn, type HolidayKey } from '@/lib/holidays/calendar';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 export const todayLocal = () => localDateIn(new Date());
 const pageLocale = () => (typeof document === 'undefined' ? '' : document.documentElement.lang);
@@ -35,7 +36,7 @@ export interface TableView {
   holiday: HolidayKey;
   isOwner: boolean;
   board: { goal: number; nights: Array<{ date: string; total: number; lit: boolean }>; today: { date: string; total: number } };
-  members: Array<{ userId: string; name: string | null; avatarEmoji: string | null; total: number; rank: number; playedToday: boolean; isYou: boolean }>;
+  members: Array<{ userId: string; name: string | null; avatarConfig?: CustomAvatarConfig | null; total: number; rank: number; playedToday: boolean; isYou: boolean }>;
 }
 
 export interface RescueView {

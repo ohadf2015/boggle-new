@@ -48,7 +48,7 @@ export default function OnboardingGoogleSignup({
 
   const persistPending = useCallback(() => {
     if (!nameValid) return;
-    savePendingOnboardingProfile({ displayName: name.trim(), avatarId: 'custom', nameEdited });
+    savePendingOnboardingProfile({ displayName: name.trim(), nameEdited });
     setStoredCustomAvatar(avatar);
   }, [name, avatar, nameValid, nameEdited]);
 

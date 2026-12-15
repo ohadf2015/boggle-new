@@ -12,7 +12,7 @@ const get = vi.hoisted(() => vi.fn());
 vi.mock('@/utils/authFetch', () => ({ getWithAuth: get }));
 
 const entry = (name: string, total: number, flags: Record<string, boolean>) => ({
-  rank: 1, key: name, name, total, avatarEmoji: null, avatarColor: null, avatarImage: null, customAvatar: null,
+  rank: 1, key: name, name, total, avatarColor: null, customAvatar: null,
   byMode: {}, towerHeightM: null, playedModes: [], ...flags,
 });
 

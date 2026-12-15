@@ -207,7 +207,7 @@ export async function GET(request: NextRequest) {
     // return zero rows with error:null for every other player.
     const { data: rows, error } = await supabase
       .from('daily_word_tower_leaderboard')
-      .select('player_id, guest_fingerprint, display_name, avatar_emoji, avatar_color, custom_avatar, best_height_m, floors, rank_position, tower_words')
+      .select('player_id, guest_fingerprint, display_name, custom_avatar, best_height_m, floors, rank_position, tower_words')
       .eq('puzzle_date', puzzleDate)
       .eq('language', language)
       .order('rank_position', { ascending: true })
@@ -231,8 +231,6 @@ export async function GET(request: NextRequest) {
         : Boolean(guestFingerprint) && r.guest_fingerprint === guestFingerprint,
       username: r.display_name || 'Player',
       avatarConfig: r.custom_avatar ?? null,
-      avatarEmoji: r.avatar_emoji ?? null,
-      avatarColor: r.avatar_color ?? null,
       bestHeightM: Number(r.best_height_m) || 0,
       floors: r.floors ?? 0,
       words: Array.isArray(r.tower_words) ? (r.tower_words as string[]) : [],

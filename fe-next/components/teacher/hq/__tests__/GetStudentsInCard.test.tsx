@@ -20,7 +20,6 @@ vi.mock('@/contexts/LanguageContext', () => ({
   }),
 }));
 vi.mock('../useClassRoster', () => ({ useClassRoster: () => roster() }));
-vi.mock('@/components/Avatar', () => ({ default: () => <span data-testid="avatar" /> }));
 vi.mock('react-hot-toast', () => ({ default: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/lib/education/telemetry', () => ({
   trackEduJoinCodeShown: (a: unknown) => trackShown(a),
@@ -182,11 +181,10 @@ describe('<GetStudentsInCard>', () => {
     expect(screen.getByTestId('hq-roster-seat')).toHaveAttribute('data-new', '1');
   });
 
-  it('Given a student with no avatar yet, Then the seat shows their initial, not a blank disc', () => {
+  it('Given a student with no avatar yet, Then each seat draws a face generated from their id', () => {
     render(<GetStudentsInCard classroom={CLASS} onOpenProjector={vi.fn()} />);
-    const initials = screen.getAllByTestId('hq-roster-initial');
-    expect(initials.map((el) => el.textContent)).toEqual(['A', 'N']);
-    expect(screen.queryAllByTestId('avatar')).toHaveLength(0);
+    const faces = screen.getAllByTestId('avatar-lite').map((el) => el.querySelector('img')?.getAttribute('src'));
+    expect(faces).toEqual([expect.stringContaining('/api/avatar/png/s1'), expect.stringContaining('/api/avatar/png/s2')]);
   });
 
   it('Given a student with an avatar, Then the seat shows the avatar', () => {
@@ -196,7 +194,7 @@ describe('<GetStudentsInCard>', () => {
       arrivals: [],
     });
     render(<GetStudentsInCard classroom={CLASS} onOpenProjector={vi.fn()} />);
-    expect(screen.getByTestId('avatar')).toBeInTheDocument();
+    expect(screen.getByTestId('avatar-lite')).toBeInTheDocument();
   });
 
   it('Given the roster is still loading, Then it claims neither "nobody yet" nor a count', () => {

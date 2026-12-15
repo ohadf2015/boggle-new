@@ -15,7 +15,7 @@ const fetchMock = vi.fn();
 
 beforeEach(() => {
   localStorage.clear();
-  localStorage.setItem(GUEST_DAILY_PLAYER_KEY, JSON.stringify({ displayName: 'Zigzag', avatarEmoji: '🎯', avatarColor: '#000' }));
+  localStorage.setItem(GUEST_DAILY_PLAYER_KEY, JSON.stringify({ displayName: 'Zigzag', avatarColor: '#000' }));
   localStorage.setItem(GUEST_FINGERPRINT_KEY, 'fp-daily');
   markGuestNameChosen();
   auth.isAuthenticated = false;

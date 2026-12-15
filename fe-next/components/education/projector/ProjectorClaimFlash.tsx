@@ -5,6 +5,7 @@ import { m } from 'framer-motion';
 import { Target } from 'lucide-react';
 import { useLastLessonClaim } from '@/components/education/live/useLessonClaims';
 import { useEduReducedMotion } from '@/lib/education/motion/useEduReducedMotion';
+import Avatar from '@/components/Avatar';
 
 export const CLAIM_FLASH_MS = 1400;
 
@@ -65,7 +66,7 @@ export function ProjectorClaimFlash({ t }: ProjectorClaimFlashProps) {
           ))}
         </span>
         <span className="flex max-w-[90cqw] items-center gap-[0.4em] font-neo-display font-black text-[clamp(22px,min(6cqh,5cqw),84px)] leading-tight">
-          {shown.avatar?.emoji && <span aria-hidden>{shown.avatar.emoji}</span>}
+          <Avatar customAvatar={shown.avatar?.customAvatar} userId={shown.username} pixelSize={64} disableEffects />
           <bdi className="text-center [overflow-wrap:anywhere]">{shown.username}</bdi>
         </span>
       </m.div>

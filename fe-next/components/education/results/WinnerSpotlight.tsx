@@ -31,6 +31,7 @@ import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { fireRankConfetti, cleanupConfetti } from '@/utils/confettiUtils';
 import { playRoundEndCue, ROUND_WIN_SOUND } from '@/lib/education/roundEndSound';
 import type { RoundOutcomeKind } from './roundOutcome';
+import type { AvatarsByName } from '@/shared/types/customAvatar';
 
 const TROPHY_STILL = '/mascot/teacher/badge-trophy.webp';
 
@@ -52,6 +53,7 @@ export interface WinnerSpotlightProps {
   outcome?: RoundOutcomeKind;
   /** Everyone sharing first place, for a tie. */
   leaders?: string[];
+  avatars?: AvatarsByName;
   /** Teacher wall: navy-light bar, a cream normal-case banner when nobody scored, smaller mascot. */
   tone?: 'default' | 'calm';
   /** A teacher rehearsal: a scoreless round is described, not read as the class coming up empty. */
@@ -84,6 +86,7 @@ export function WinnerSpotlight({
   size = 'card',
   outcome = 'winner',
   leaders,
+  avatars,
   tone = 'default',
   practice = false,
   t,
@@ -175,7 +178,7 @@ export function WinnerSpotlight({
         {lostBoss && winner ? (
           // The boss has its own card above; this bar is about the student who hit it hardest.
           <span data-testid="winner-hitter-avatar" data-username={winner.username} className="grid h-full w-full place-items-center bg-neo-yellow [&_svg]:h-full [&_svg]:w-full">
-            <Avatar userId={winner.username} size="xl" disableEffects className="!h-full !w-full" />
+            <Avatar customAvatar={avatars?.[winner.username]} userId={winner.username} size="xl" disableEffects className="!h-full !w-full" />
           </span>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
@@ -243,7 +246,7 @@ export function WinnerSpotlight({
                 i > 0 && '-ms-6'
               )}
             >
-              <Avatar userId={name} size="xl" disableEffects className="!h-full !w-full" />
+              <Avatar customAvatar={avatars?.[name]} userId={name} size="xl" disableEffects className="!h-full !w-full" />
             </m.span>
           ))}
         </span>

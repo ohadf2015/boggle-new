@@ -15,40 +15,57 @@ import {
   type ReactNode,
 } from 'react';
 import nextDynamic from 'next/dynamic';
-import { getSeededAvatarConfig, hashString, type CustomAvatarConfig } from '@/shared/types/customAvatar';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
+import { avatarPngSrc } from '@/components/AvatarLite';
 import type { AvatarMode } from '@/components/avatar/AvatarRenderer';
 import type { AvatarMood } from '@/lib/avatar/avatarMood';
 import type { AvatarOverlay } from '@/lib/avatar/avatarOverlay';
 import { cn } from '@/lib/utils';
 import { NeoSkeletonAvatar } from '@/components/ui/skeleton';
-import { FACE_CROP_MAX_PX } from '@/lib/avatar/faceCrop';
+import { FACE_CROP_MAX_PX, faceCropImageStyle } from '@/lib/avatar/faceCrop';
 
-/** If the lazy renderer never commits (stale WebView chunk), swap to a letter disc. */
+/** If the lazy renderer never commits (stale WebView chunk), swap to the server-drawn PNG. */
 const AVATAR_RENDERER_LOAD_TIMEOUT_MS = 8000;
 
 const AvatarCommitContext = createContext<() => void>(() => {});
 
-function InitialLetterDisc({ seed }: { seed: string }) {
-  const hash = hashString(seed);
-  const letter = (seed.trim().charAt(0) || '?').toUpperCase();
-  const backgroundColor = `hsl(${hash % 360}, 55%, 40%)`;
+const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const LOADING_TILE = 'w-full h-full bg-neo-navy-light animate-pulse';
+
+interface FallbackProps {
+  userId?: string;
+  customAvatar?: CustomAvatarConfig | null;
+  px: number;
+}
+
+/** The PNG route only knows a saved config by account id; for any other id it draws the seeded face. */
+function ServerDrawnAvatar({ userId, customAvatar, px }: FallbackProps) {
+  const knownToServer = !customAvatar || (!!userId && UUID_RE.test(userId));
+  const src = knownToServer ? avatarPngSrc(userId, customAvatar) : null;
   return (
-    <div
-      data-testid="avatar-letter-fallback"
-      className="flex h-full w-full items-center justify-center font-neo-display font-black leading-none text-white"
-      style={{ backgroundColor }}
-      aria-hidden
-    >
-      {letter}
+    <div data-testid="avatar-server-fallback" className={LOADING_TILE} aria-hidden>
+      {src && (
+        // eslint-disable-next-line @next/next/no-img-element -- already a sized PNG; the optimizer would re-encode it
+        <img
+          src={src}
+          alt=""
+          className="h-full w-full object-cover"
+          style={px <= FACE_CROP_MAX_PX ? faceCropImageStyle() : undefined}
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+        />
+      )}
     </div>
   );
 }
 
 class AvatarRendererErrorBoundary extends Component<
-  { seed: string; children: ReactNode },
+  { fallback: ReactNode; children: ReactNode },
   { hasError: boolean }
 > {
-  constructor(props: { seed: string; children: ReactNode }) {
+  constructor(props: { fallback: ReactNode; children: ReactNode }) {
     super(props);
     this.state = { hasError: false };
   }
@@ -58,12 +75,12 @@ class AvatarRendererErrorBoundary extends Component<
   }
 
   override render() {
-    if (this.state.hasError) return <InitialLetterDisc seed={this.props.seed} />;
+    if (this.state.hasError) return this.props.fallback;
     return this.props.children;
   }
 }
 
-function AvatarRendererGuard({ seed, children }: { seed: string; children: ReactNode }) {
+function AvatarRendererGuard({ fallback, children }: { fallback: ReactNode; children: ReactNode }) {
   const committedRef = useRef(false);
   const [timedOut, setTimedOut] = useState(false);
   const markCommitted = useCallback(() => {
@@ -77,11 +94,11 @@ function AvatarRendererGuard({ seed, children }: { seed: string; children: React
     return () => window.clearTimeout(id);
   }, []);
 
-  if (timedOut) return <InitialLetterDisc seed={seed} />;
+  if (timedOut) return <>{fallback}</>;
 
   return (
     <AvatarCommitContext.Provider value={markCommitted}>
-      <AvatarRendererErrorBoundary seed={seed}>{children}</AvatarRendererErrorBoundary>
+      <AvatarRendererErrorBoundary fallback={fallback}>{children}</AvatarRendererErrorBoundary>
     </AvatarCommitContext.Provider>
   );
 }
@@ -113,12 +130,9 @@ const AvatarRenderer = nextDynamic(
     }),
   {
     ssr: false,
-    loading: () => <div className="w-full h-full bg-neo-navy-light animate-pulse" />,
+    loading: () => <div className={LOADING_TILE} />,
   },
 );
-
-/** @deprecated No longer used — profile pictures removed in favor of custom avatars */
-export const PROFILE_AVATAR_ID = '__profile_avatar__';
 
 type AvatarSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
@@ -128,10 +142,6 @@ interface SizeConfig {
 }
 
 interface AvatarProps {
-  /** @deprecated Profile pictures removed — this prop is ignored */
-  profilePictureUrl?: string | null;
-  /** @deprecated Use customAvatar instead */
-  avatarImage?: string;
   customAvatar?: CustomAvatarConfig | null;
   /** Unique identifier for deterministic fallback avatar generation (e.g. user ID, username) */
   userId?: string;
@@ -193,7 +203,7 @@ const FILL_TILE = 'block w-full h-full';
 
 /**
  * Unified Avatar Component
- * Fallback chain: customAvatar (SVG) > deterministic random custom avatar.
+ * Draws the saved config, else the generated face seeded by `userId`.
  */
 const Avatar = memo<AvatarProps>((props) => {
   const {
@@ -210,9 +220,6 @@ const Avatar = memo<AvatarProps>((props) => {
     overlay,
     tierMarker,
   } = props;
-  // Back-compat: legacy callers still pass `avatarImage`. Read via prop access
-  // so this component does not surface its own deprecation diagnostic.
-  const legacySeed = (props as { avatarImage?: string }).avatarImage;
   const frameClass = frameWrapperClass(frame);
   const frameAttr = frameClass ? { 'data-frame': frame as string } : {};
   const baseConfig = SIZE_CONFIG[size] || SIZE_CONFIG.md;
@@ -226,54 +233,28 @@ const Avatar = memo<AvatarProps>((props) => {
     ? { width: pixelSize, height: pixelSize }
     : undefined;
 
-  // Pre-compute fallback avatar (must be before conditionals to satisfy hook rules)
-  const fallbackSeed = userId || legacySeed || 'default-avatar';
-  const fallbackConfig = useMemo(
-    () => getSeededAvatarConfig(hashString(fallbackSeed)),
-    [fallbackSeed]
-  );
+  const seed = userId || 'default-avatar';
+  const drawnConfig = useMemo(() => resolveAvatarConfig(customAvatar, seed), [customAvatar, seed]);
 
-  // Show skeleton only when explicitly loading or when no identity is available.
-  // The fallback config is deterministic from userId, so server and client
-  // renders match without a hydration gate.
-  const hasIdentity = !!(customAvatar || userId || legacySeed);
+  const hasIdentity = !!(customAvatar || userId);
   const shouldLoad = isLoading === true || (isLoading === undefined && !hasIdentity);
 
-  // 0. Loading state
   if (shouldLoad) {
     return (
       <NeoSkeletonAvatar size={config.px} className={className} />
     );
   }
 
-  // 1. Custom SVG avatar (highest priority)
-  if (customAvatar) {
-    return (
-      <div
-        className={cn('relative rounded-full overflow-hidden shrink-0', containerSizeClass, className, frameClass)}
-        style={containerStyle}
-        data-testid="header-avatar"
-        data-avatar-type="custom"
-        {...frameAttr}
-      >
-        <AvatarRendererGuard seed={fallbackSeed}>
-          <AvatarRenderer config={customAvatar} size={config.px} circular className={FILL_TILE} mode={mode} disableEffects={disableEffects} mood={mood} overlay={overlay} tierMarker={tierMarker} crop={crop} />
-        </AvatarRendererGuard>
-      </div>
-    );
-  }
-
-  // 2. Fallback: deterministic random custom avatar
   return (
     <div
       className={cn('relative rounded-full overflow-hidden shrink-0', containerSizeClass, className, frameClass)}
       style={containerStyle}
       data-testid="header-avatar"
-      data-avatar-type="generated"
+      data-avatar-type={customAvatar ? 'custom' : 'generated'}
       {...frameAttr}
     >
-      <AvatarRendererGuard seed={fallbackSeed}>
-        <AvatarRenderer config={fallbackConfig} size={config.px} circular className={FILL_TILE} mode={mode} disableEffects={disableEffects} mood={mood} overlay={overlay} tierMarker={tierMarker} crop={crop} />
+      <AvatarRendererGuard fallback={<ServerDrawnAvatar userId={userId} customAvatar={customAvatar} px={config.px} />}>
+        <AvatarRenderer config={drawnConfig} size={config.px} circular className={FILL_TILE} mode={mode} disableEffects={disableEffects} mood={mood} overlay={overlay} tierMarker={tierMarker} crop={crop} />
       </AvatarRendererGuard>
     </div>
   );

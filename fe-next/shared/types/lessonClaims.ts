@@ -1,18 +1,12 @@
 /** Lesson Word Race: the shared list of placed lesson words, and who claimed each first. */
 
-import type { Language } from '@/shared/types/game';
+import type { Avatar, Language } from '@/shared/types/game';
 import type { ClassroomTeam } from '@/shared/utils/teamBattle';
-
-export interface LessonClaimAvatar {
-  emoji?: string;
-  color?: string;
-  avatarImage?: string;
-}
 
 export interface LessonClaim {
   word: string;
   username: string;
-  avatar: LessonClaimAvatar | null;
+  avatar: Avatar | null;
   teamId: number | null;
 }
 

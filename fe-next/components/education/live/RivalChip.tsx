@@ -115,16 +115,13 @@ export default function RivalChip({ socket, className }: RivalChipProps) {
           />
         </span>
       </span>
-      <span data-testid="rival-chip-avatar" aria-hidden="true" className="grid size-7 [@container(min-height:300px)]:size-10 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-neo-cream/60 edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface text-base leading-none">
-        {avatar?.emoji && !avatar.avatarImage && !avatar.customAvatar ? avatar.emoji : (
-          <Avatar
-            userId={rival.rivalName}
-            avatarImage={avatar?.avatarImage}
-            customAvatar={(avatar?.customAvatar as CustomAvatarConfig | undefined) ?? undefined}
-            disableEffects
-            className="!h-full !w-full"
-          />
-        )}
+      <span data-testid="rival-chip-avatar" aria-hidden="true" className="grid size-7 [@container(min-height:300px)]:size-10 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-neo-cream/60 edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface">
+        <Avatar
+          userId={rival.rivalName}
+          customAvatar={avatar?.customAvatar as CustomAvatarConfig | undefined}
+          disableEffects
+          className="!h-full !w-full"
+        />
       </span>
       <bdi
         aria-hidden="true"

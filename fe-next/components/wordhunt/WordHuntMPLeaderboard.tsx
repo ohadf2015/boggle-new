@@ -5,11 +5,13 @@ import { Skull } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Avatar from '@/components/Avatar';
 import PlayerProfileTooltip from '@/components/ui/PlayerProfileTooltip';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 export interface LeaderboardPlayer {
   username: string;
   score: number;
   wordCount?: number;
+  avatar?: { customAvatar?: CustomAvatarConfig } | null;
 }
 
 export interface WordHuntMPLeaderboardProps {
@@ -110,7 +112,7 @@ export const WordHuntMPLeaderboard = memo<WordHuntMPLeaderboardProps>(({
               )}
               {/* Avatar */}
               <div className={cn("shrink-0", isEliminated && "grayscale")}>
-                <Avatar userId={player.username} size="sm" />
+                <Avatar customAvatar={player.avatar?.customAvatar} userId={player.username} size="sm" />
               </div>
 
               {/* Name + life bar stacked */}
@@ -193,7 +195,7 @@ export const WordHuntMPLeaderboard = memo<WordHuntMPLeaderboardProps>(({
                 {/* Avatar + Name + Score */}
                 <div className="flex items-center justify-between gap-2">
                   <div className={cn("shrink-0", isEliminated && "grayscale")}>
-                    <Avatar userId={player.username} size="sm" />
+                    <Avatar customAvatar={player.avatar?.customAvatar} userId={player.username} size="sm" />
                   </div>
                   <PlayerProfileTooltip
                     player={{ username: player.username, score: player.score }}

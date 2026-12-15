@@ -254,6 +254,11 @@ const TvBroadcastView = memo<TvBroadcastViewProps>(({
       });
   }, [playersReady, playerScores, playerWordCounts, username]);
 
+  const avatars = useMemo(
+    () => Object.fromEntries(playersReady.flatMap((p) => (typeof p === 'object' ? [[p.username, p.avatar?.customAvatar]] : []))),
+    [playersReady],
+  );
+
   const wheelPuzzle = useProjectorWheelPuzzle(socket, !!classroomLive && gameMode === 'wheel-rush');
 
   // Live Vocab Quiz — the classroom projector. A classroom teacher runs the room
@@ -274,6 +279,7 @@ const TvBroadcastView = memo<TvBroadcastViewProps>(({
           socket={socket}
           joinCode={gameCode}
           playerCount={leaderboardData.length}
+          avatars={avatars}
           onPlayAgain={onQuizPlayAgain}
           onBackToClass={onExitRoom}
           t={t}
@@ -286,6 +292,7 @@ const TvBroadcastView = memo<TvBroadcastViewProps>(({
   const hunt = wordHuntAlive(wordHuntPlayerLives, wordHuntEliminatedPlayers, leaderboardData.length);
   const activityPanel = (
     <TvActivityPanel
+      avatars={avatars}
       playerScores={playerScores}
       playerWordCounts={playerWordCounts}
       socket={socket}

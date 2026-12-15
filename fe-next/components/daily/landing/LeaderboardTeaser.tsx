@@ -31,7 +31,6 @@ const summarySeed = (entry: MergedLeaderboardEntry, boardDate: string, fallbackN
   boardKey: entry.member ? entry.key : undefined,
   boardDate,
   name: entry.name || fallbackName,
-  avatarImage: entry.avatarImage,
   customAvatar: entry.customAvatar as CustomAvatarConfig | null,
   countryCode: entry.countryCode ?? null,
   title: entry.title ?? null,

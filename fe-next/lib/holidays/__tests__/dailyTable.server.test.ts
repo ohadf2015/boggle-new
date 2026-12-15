@@ -79,8 +79,8 @@ describe('readHolidayTable', () => {
         { table_id: 't1', user_id: 'u2', event_key: 'hanukkah-2026' },
       ],
       profiles: [
-        { id: 'u1', display_name: 'Noa', username: null, avatar_emoji: '🦊' },
-        { id: 'u2', display_name: 'Player_ab12cd', username: null, avatar_emoji: null },
+        { id: 'u1', display_name: 'Noa', username: null },
+        { id: 'u2', display_name: 'Player_ab12cd', username: null },
       ],
       daily_word_hunt_attempts: [
         { player_id: 'u1', puzzle_date: '2026-12-05', efficiency_score: 500 },
@@ -93,8 +93,8 @@ describe('readHolidayTable', () => {
     expect(r?.isOwner).toBe(true);
     expect(r?.board.nights[1]).toMatchObject({ date: '2026-12-05', total: 900, lit: true });
     expect(r?.members).toEqual([
-      { userId: 'u1', name: 'Noa', avatarEmoji: '🦊', total: 500, rank: 1, playedToday: false, isYou: true },
-      { userId: 'u2', name: null, avatarEmoji: null, total: 500, rank: 2, playedToday: true, isYou: false },
+      { userId: 'u1', name: 'Noa', avatarConfig: null, total: 500, rank: 1, playedToday: false, isYou: true },
+      { userId: 'u2', name: null, avatarConfig: null, total: 500, rank: 2, playedToday: true, isYou: false },
     ]);
   });
 

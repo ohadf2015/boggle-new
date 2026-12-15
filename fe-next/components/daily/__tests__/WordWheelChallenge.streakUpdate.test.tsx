@@ -39,7 +39,7 @@ vi.mock('@/contexts/SoundEffectsContext', () => ({
 }));
 vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
-    profile: { id: 'player-77', display_name: 'P', avatar_emoji: '🎯', avatar_color: '#fff' },
+    profile: { id: 'player-77', display_name: 'P', avatar_color: '#fff' },
     isAuthenticated: true,
   }),
 }));

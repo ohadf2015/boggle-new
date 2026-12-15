@@ -491,7 +491,6 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
           posthog.capture('quick_play_challenge_accepted', { mode: r.mode, seed: r.seed });
           setRival({
             name: challenge.challengerName,
-            emoji: '🎯',
             theirValue: challenge.challengerScorePct,
             myValue: r.scorePct,
             type: 'challenge',
@@ -516,13 +515,12 @@ export function QuickPlayHub({ challengeId, seeded = null, backHref, startMode, 
                 const theirs = Number(rd.rival.score ?? 0);
                 setRival({
                   name: rd.rival.display_name || rd.rival.username || 'Rival',
-                  emoji: '👻',
                   theirValue: theirs,
                   myValue: mine,
                   type: 'weekly',
                   // Real player → seed a real avatar off their id.
                   avatarUserId: rd.rival.id ? String(rd.rival.id) : undefined,
-                  avatarConfig: rd.rival.custom_avatar ?? null,
+                  avatarConfig: rd.rival.customAvatar ?? null,
                 });
                 if (mine > theirs) {
                   posthog.capture('quick_play_rival_beaten', { mode: r.mode, rivalType: 'weekly' });

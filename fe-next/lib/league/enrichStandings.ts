@@ -16,13 +16,11 @@ export interface EnrichedStanding {
   weeklyXp: number;
   position: number;
   zone: LeagueZone;
-  avatar: string | null;
 }
 
 interface RawProfile {
   username?: string | null;
   display_name?: string | null;
-  avatar_image?: string | null;
 }
 
 export interface RawStandingRow {
@@ -70,7 +68,6 @@ export function enrichLeagueStandings(
       weeklyXp: row.weekly_xp ?? 0,
       position,
       zone,
-      avatar: profile.avatar_image ?? null,
     };
   });
 }

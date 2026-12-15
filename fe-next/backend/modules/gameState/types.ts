@@ -21,7 +21,7 @@ export interface RedisClient {
 export interface GameUser {
   socketId: string;
   username?: string; // Optional - typically the key in Record<string, GameUser>
-  avatar: { avatarImage?: string; customAvatar?: CustomAvatarConfig; emoji?: string; color?: string } | null;
+  avatar: { customAvatar?: CustomAvatarConfig; } | null;
   isHost: boolean;
   authUserId: string | null;
   guestTokenHash: string | null;
@@ -42,7 +42,7 @@ export interface GameUser {
 // Spectator interface
 export interface Spectator {
   socketId: string;
-  avatar: { avatarImage?: string; customAvatar?: CustomAvatarConfig; emoji?: string; color?: string } | null;
+  avatar: { customAvatar?: CustomAvatarConfig; } | null;
   authUserId: string | null;
   guestTokenHash: string | null;
   joinedAt: number;

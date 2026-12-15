@@ -181,8 +181,7 @@ export const MessageThread: React.FC<MessageThreadProps> = ({
               <div className="flex items-center gap-2">
                 <div className="relative">
                   <Avatar
-                    avatarImage={thread.friendAvatar.image}
-                    customAvatar={thread.friendAvatar.customAvatar}
+                    customAvatar={thread.friendAvatar.customAvatar} userId={thread.friendUserId}
                     size="sm"
                     className="border-2 border-neo-black"
                   />
@@ -260,8 +259,7 @@ export const MessageThread: React.FC<MessageThreadProps> = ({
                       {/* Avatar for received messages */}
                       {!isMine && showAvatar && (
                         <Avatar
-                          avatarImage={thread.friendAvatar.image}
-                    customAvatar={thread.friendAvatar.customAvatar}
+                    customAvatar={thread.friendAvatar.customAvatar} userId={thread.friendUserId}
                           size="sm"
                           className="border-2 border-neo-black shrink-0"
                         />
@@ -387,8 +385,7 @@ export const MessageThread: React.FC<MessageThreadProps> = ({
                     )}
                   >
                     <Avatar
-                      avatarImage={thread.friendAvatar.image}
-                    customAvatar={thread.friendAvatar.customAvatar}
+                    customAvatar={thread.friendAvatar.customAvatar} userId={thread.friendUserId}
                       size="sm"
                       className="border-2 border-neo-black shrink-0"
                     />

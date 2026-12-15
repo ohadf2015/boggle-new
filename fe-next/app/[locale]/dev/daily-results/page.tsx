@@ -23,7 +23,7 @@ const DATE = '2026-12-02';
 function FakeAuth({ on, children }: { on: boolean; children: ReactNode }) {
   const real = useAuth();
   if (!on) return <>{children}</>;
-  const profile = { ...(real.profile ?? {}), id: 'dev-user', display_name: 'Maya', username: 'maya', avatar_emoji: '🦊' };
+  const profile = { ...(real.profile ?? {}), id: 'dev-user', display_name: 'Maya', username: 'maya' };
   return (
     <AuthContext.Provider value={{ ...real, loading: false, isAuthenticated: true, user: { id: 'dev-user' } as never, profile: profile as never }}>
       {children}

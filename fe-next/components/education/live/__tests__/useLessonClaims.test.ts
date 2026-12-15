@@ -18,7 +18,7 @@ const view = (roundId = 4, over: Partial<LessonClaimsView> = {}): LessonClaimsVi
 });
 
 const event = (over: Partial<LessonWordClaimedEvent> = {}): LessonWordClaimedEvent => ({
-  roundId: 4, index: 0, word: 'storm', username: 'Noa', avatar: { emoji: '🦊' }, teamId: null,
+  roundId: 4, index: 0, word: 'storm', username: 'Noa', avatar: {}, teamId: null,
   claimedCount: 1, total: 2, bonus: 3, ...over,
 });
 

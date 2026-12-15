@@ -16,9 +16,8 @@ interface PageParams {
     whAttempts?: string;
     whPuzzle?: string;
     whName?: string;
-    whEmoji?: string;
     whStreak?: string;
-    whAvatar?: string; // Custom avatar image filename
+    whId?: string; // Sharer's user id, draws their avatar
     whScore?: string; // Rival score for "beat me" challenge
     from?: string; // "home": the home poster opened the hub, never the wheel shortcut
   }>;
@@ -65,7 +64,7 @@ function getWhPerformanceMessage(solved: boolean, attempts: number, locale: stri
 
 export async function generateMetadata({ params, searchParams }: PageParams): Promise<Metadata> {
   const { locale } = await params;
-  const { share, wh, whSolved, whAttempts, whPuzzle, whName, whEmoji, whStreak, whAvatar, whScore } = await searchParams;
+  const { share, wh, whSolved, whAttempts, whPuzzle, whName, whStreak, whId, whScore } = await searchParams;
   const validLocale = (locale as Locale) || 'en';
   const t = await loadTranslation(validLocale) as Record<string, any>;
   const enT = await loadTranslation('en') as Record<string, any>;
@@ -83,8 +82,7 @@ export async function generateMetadata({ params, searchParams }: PageParams): Pr
       let streak: number;
       let puzzleNumber: string | null;
       let displayName: string;
-      let avatarEmoji: string;
-      let avatarImage: string | null;
+      let playerId: string | null;
       let emojiGrid: string;
 
       // Check for new simple params first (WhatsApp-friendly)
@@ -94,8 +92,7 @@ export async function generateMetadata({ params, searchParams }: PageParams): Pr
         streak = parseInt(whStreak || '0');
         puzzleNumber = whPuzzle || null;
         displayName = whName || 'Player';
-        avatarEmoji = whEmoji || '🎯';
-        avatarImage = whAvatar || null;
+        playerId = whId || null;
         emojiGrid = '';
       } else {
         // Fall back to old wh param format
@@ -111,8 +108,7 @@ export async function generateMetadata({ params, searchParams }: PageParams): Pr
         streak = parseInt(whParams.get('streak') || '0');
         puzzleNumber = whParams.get('puzzleNumber');
         displayName = whParams.get('displayName') || 'Player';
-        avatarEmoji = whParams.get('avatarEmoji') || '🎯';
-        avatarImage = whParams.get('avatarImage') || null;
+        playerId = whParams.get('playerId');
         emojiGrid = whParams.get('emojiGrid') || '';
       }
 
@@ -124,10 +120,9 @@ export async function generateMetadata({ params, searchParams }: PageParams): Pr
           streak: String(streak),
           puzzleNumber,
           displayName,
-          avatarEmoji,
           locale: validLocale,
           ...(emojiGrid && { emojiGrid }),
-          ...(avatarImage && { avatarImage }),
+          ...(playerId && { playerId }),
         });
         const ogImageUrl = `${baseUrl}/api/og/word-hunt?${ogParams.toString()}`;
 
@@ -145,9 +140,8 @@ export async function generateMetadata({ params, searchParams }: PageParams): Pr
           whAttempts: String(attempts),
           whPuzzle: puzzleNumber,
           whName: displayName,
-          whEmoji: avatarEmoji,
           ...(streak > 0 && { whStreak: String(streak) }),
-          ...(avatarImage && { whAvatar: avatarImage }),
+          ...(playerId && { whId: playerId }),
         });
         const shareUrl = `${baseUrl}${localePath}/daily?${shareParams.toString()}`;
 

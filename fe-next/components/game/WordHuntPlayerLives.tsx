@@ -62,7 +62,6 @@ const PlayerLifeRow = memo<{
       <div className={`shrink-0 ${isEliminated ? 'grayscale' : ''}`}>
         <Avatar
           customAvatar={avatar?.customAvatar ?? undefined}
-          avatarImage={avatar?.avatarImage}
           userId={player}
           size="sm"
         />

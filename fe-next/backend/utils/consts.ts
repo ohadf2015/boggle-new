@@ -24,11 +24,6 @@ export {
   DEFAULT_MIN_WORD_LENGTH,
   MIN_WORD_LENGTH,
   MAX_WORD_LENGTH,
-  // Avatar constants
-  AVATAR_COLORS,
-  AVATAR_EMOJIS,
-  AVATAR_IMAGE_IDS,
-  generateRandomAvatar,
   // Room settings
   MAX_PLAYERS_PER_ROOM,
   MAX_CLASSROOM_PLAYERS_PER_ROOM,

@@ -127,8 +127,7 @@ export const MessageThreadList: React.FC<MessageThreadListProps> = ({
           {/* Avatar with online indicator */}
           <div className="relative shrink-0">
             <Avatar
-              avatarImage={thread.friendAvatar.image}
-              customAvatar={thread.friendAvatar.customAvatar}
+              customAvatar={thread.friendAvatar.customAvatar} userId={thread.friendUserId}
               size="md"
               className="border-2 border-neo-black"
             />

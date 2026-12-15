@@ -4,6 +4,8 @@ import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { getSupabaseAdmin } from '@/lib/email';
 import { captureApiError } from '@/utils/sentry';
 import { shownPlayerName } from '@/lib/friendlyPlayerName';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 
 export const runtime = 'nodejs';
 
@@ -33,11 +35,11 @@ export async function GET(request: NextRequest) {
     }
 
     const ids = (rows ?? []).map((r) => r.player_id);
-    const profileMap = new Map<string, { username?: string; display_name?: string; avatar_image?: string | null; avatar_config?: unknown; avatar_emoji?: string | null; avatar_color?: string | null }>();
+    const profileMap = new Map<string, { username?: string; display_name?: string; avatar_config?: CustomAvatarConfig | null }>();
     if (ids.length > 0) {
       const { data: profiles } = await supabase
         .from('profiles')
-        .select('id, username, display_name, avatar_image, avatar_config, avatar_emoji, avatar_color')
+        .select('id, username, display_name, avatar_config')
         .in('id', ids);
       for (const p of profiles ?? []) profileMap.set(p.id, p);
     }
@@ -51,10 +53,7 @@ export async function GET(request: NextRequest) {
         playerId: r.player_id,
         isYou: r.player_id === user.id,
         username: shownPlayerName({ id: r.player_id, display_name: p?.display_name, username: p?.username }, lang, taken),
-        avatarImage: p?.avatar_image ?? null,
-        avatarConfig: p?.avatar_config ?? null,
-        avatarEmoji: p?.avatar_emoji ?? null,
-        avatarColor: p?.avatar_color ?? null,
+        avatarConfig: resolveAvatarConfig(p?.avatar_config, r.player_id),
         bestHeightM: Number(r.best_height_m) || 0,
         bestFloors: r.best_floors ?? 0,
         highestBiome: r.highest_biome ?? 'city',

@@ -223,7 +223,7 @@ function Placing({ entry, place, stage, floor, muted }: { entry: PodiumEntry; pl
           style={{ width: winner ? '10cqw' : '8cqw', height: winner ? '10cqw' : '8cqw' }}
         >
           {revealed ? (
-            <Avatar userId={entry.username} size="xl" disableEffects className="!h-full !w-full" />
+            <Avatar customAvatar={entry.avatar} userId={entry.username} size="xl" disableEffects className="!h-full !w-full" />
           ) : (
             <span className="font-neo-display font-black text-edu-ink" style={{ fontSize: '4cqw' }}>?</span>
           )}

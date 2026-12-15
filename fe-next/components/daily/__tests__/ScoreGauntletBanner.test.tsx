@@ -8,7 +8,6 @@ describe('ScoreGauntletBanner', () => {
       <ScoreGauntletBanner
         challengerName="Ohad"
         challengerScore={847}
-        challengerEmoji="🎯"
         t={(k) => k}
       />
     );
@@ -16,16 +15,15 @@ describe('ScoreGauntletBanner', () => {
     expect(screen.getByText(/847/)).toBeInTheDocument();
   });
 
-  it('shows challenger emoji', () => {
+  it('draws the challenger avatar', () => {
     render(
       <ScoreGauntletBanner
         challengerName="Ohad"
         challengerScore={847}
-        challengerEmoji="🎯"
         t={(k) => k}
       />
     );
-    expect(screen.getByText('🎯')).toBeInTheDocument();
+    expect(screen.getByTestId('header-avatar')).toHaveAttribute('data-avatar-type', 'generated');
   });
 
   it('renders nothing when no challenge props', () => {
@@ -33,7 +31,6 @@ describe('ScoreGauntletBanner', () => {
       <ScoreGauntletBanner
         challengerName={null}
         challengerScore={null}
-        challengerEmoji={null}
         t={(k) => k}
       />
     );
@@ -45,24 +42,10 @@ describe('ScoreGauntletBanner', () => {
       <ScoreGauntletBanner
         challengerName="Ohad"
         challengerScore={0}
-        challengerEmoji="🎯"
         t={(k) => k}
       />
     );
     // Banner should render (score 0 is valid, not null)
     expect(screen.getByTestId('score-gauntlet-banner')).toBeInTheDocument();
-  });
-
-  it('shows fallback emoji when challengerEmoji is null', () => {
-    render(
-      <ScoreGauntletBanner
-        challengerName="Ohad"
-        challengerScore={847}
-        challengerEmoji={null}
-        t={(k) => k}
-      />
-    );
-    // Should show fallback 🎯
-    expect(screen.getByText('🎯')).toBeInTheDocument();
   });
 });

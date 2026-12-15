@@ -92,7 +92,7 @@ describe('processConnectionsCompletion', () => {
         idVal: 'player-1',
         userIdForRow: 'player-1',
         guestIdForRow: null,
-        profile: { avatar_emoji: '🎮', avatar_color: '#FF00FF', avatar_image: null },
+        profile: { avatar_color: '#FF00FF' },
         avatarOverrides: {},
         admin: ctx.supabase,
       },
@@ -139,7 +139,7 @@ describe('processConnectionsCompletion', () => {
         userIdForRow: null,
         guestIdForRow: 'guest-1',
         profile: null,
-        avatarOverrides: { avatarEmoji: '🎯' },
+        avatarOverrides: {},
         admin: ctx.supabase,
       },
     );

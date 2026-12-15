@@ -43,9 +43,7 @@ describe('getUserProfile — built avatar', () => {
       data: {
         username: 'milo',
         display_name: 'Milo',
-        avatar_emoji: '😊',
         avatar_color: '#4F46E5',
-        avatar_image: null,
         avatar_config: DEFAULT_AVATAR_CONFIG,
         last_seen_at: new Date().toISOString(),
       },
@@ -67,9 +65,7 @@ describe('getUserProfile — built avatar', () => {
       userId: 'user-milo',
       username: 'milo',
       displayName: 'Milo',
-      avatarEmoji: '😊',
       avatarColor: '#4F46E5',
-      avatarImage: null,
       avatarConfig: DEFAULT_AVATAR_CONFIG,
       lastSeenAt: new Date().toISOString(),
     });
@@ -84,18 +80,14 @@ describe('getUserProfile — built avatar', () => {
       userId: 'user-milo',
       username: 'milo',
       displayName: 'Milo',
-      avatarEmoji: '😊',
       avatarColor: '#4F46E5',
-      avatarImage: null,
       lastSeenAt: new Date().toISOString(),
     });
     single.mockResolvedValue({
       data: {
         username: 'milo',
         display_name: 'Milo',
-        avatar_emoji: '😊',
         avatar_color: '#4F46E5',
-        avatar_image: null,
         avatar_config: DEFAULT_AVATAR_CONFIG,
         last_seen_at: new Date().toISOString(),
       },

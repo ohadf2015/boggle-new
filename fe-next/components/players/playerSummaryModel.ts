@@ -13,7 +13,6 @@ export interface PlayerSummarySeed {
   /** The board's day, for resolving `boardKey` outside a FriendStatusProvider. */
   boardDate?: string | null;
   name: string;
-  avatarImage?: string | null;
   customAvatar?: CustomAvatarConfig | null;
   countryCode?: string | null;
   title?: string | null;

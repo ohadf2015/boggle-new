@@ -85,7 +85,7 @@ vi.mock('@supabase/supabase-js', () => ({
         return {
           select: () => ({
             eq: () => ({
-              single: () => Promise.resolve({ data: { avatar_emoji: '🎯', avatar_color: '#6366f1', avatar_image: null } }),
+              single: () => Promise.resolve({ data: { avatar_color: '#6366f1' } }),
             }),
           }),
         };

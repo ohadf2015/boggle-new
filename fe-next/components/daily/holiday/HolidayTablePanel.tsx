@@ -10,6 +10,7 @@ import HolidayGifts from './HolidayGifts';
 import { holidayApi, type TableView } from './holidayApi';
 import { shareNative, shareOnWhatsApp, tableUrl } from './holidayShare';
 import styles from './holidayDaily.module.css';
+import Avatar from '@/components/Avatar';
 
 type Load = { s: 'loading' } | { s: 'error' } | { s: 'ready'; table: TableView | null };
 
@@ -107,7 +108,7 @@ export default function HolidayTablePanel({ holiday }: { holiday: HolidayKey }) 
         {table.members.map((m) => (
           <li key={m.userId} className={cn('flex items-center gap-2 rounded-lg px-2 py-1 text-xs', m.isYou ? 'bg-neo-cream/15' : 'bg-neo-navy-light')}>
             <span className="w-4 font-neo-display font-bold tabular-nums">{m.rank}</span>
-            <span aria-hidden="true">{m.avatarEmoji ?? '🙂'}</span>
+            <Avatar customAvatar={m.avatarConfig} userId={m.userId} size="sm" disableEffects />
             <span className="flex-1 truncate font-bold">{m.isYou ? t('mp.rivals.you', 'You') : (m.name ?? t('holiday.table.player', 'Player'))}</span>
             {m.playedToday && <span className="text-neo-cream">{t('holiday.table.playedToday', 'played')}</span>}
             <span className="font-neo-display font-bold tabular-nums">{m.total}</span>

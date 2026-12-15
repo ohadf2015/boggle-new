@@ -34,8 +34,8 @@ vi.mock('@/utils/supabase/loadClient', () => ({
 import { searchUsers } from '../friendsHeadToHead';
 
 const profile = (id: string) => ({
-  id, username: id, display_name: id, avatar_emoji: null, avatar_color: null,
-  avatar_image: null, avatar_config: null, last_seen_at: null, total_games: 0, current_level: 1,
+  id, username: id, display_name: id, avatar_color: null,
+  avatar_config: null, last_seen_at: null, total_games: 0, current_level: 1,
 });
 
 describe('searchUsers', () => {

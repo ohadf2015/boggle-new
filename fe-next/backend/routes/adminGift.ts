@@ -42,8 +42,6 @@ interface GiftMessage {
   recipient?: {
     username: string;
     display_name: string | null;
-    avatar_emoji: string | null;
-    avatar_color: string | null;
   };
   sender?: {
     username: string;
@@ -205,7 +203,7 @@ router.get('/history', async (req: AdminRequest, res: Response): Promise<void> =
       .from('admin_gift_messages')
       .select(`
         *,
-        recipient:profiles!admin_gift_messages_recipient_id_fkey(username, display_name, avatar_emoji, avatar_color),
+        recipient:profiles!admin_gift_messages_recipient_id_fkey(username, display_name),
         sender:profiles!admin_gift_messages_sender_id_fkey(username, display_name)
       `, { count: 'exact' })
       .order('created_at', { ascending: false });

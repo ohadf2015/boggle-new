@@ -19,7 +19,6 @@ vi.mock('@/components/avatar/AvatarRenderer', () => ({
 const makeAvatars = (count: number): RoomPlayerAvatar[] =>
   Array.from({ length: count }, (_, i) => ({
     username: `player-${i}`,
-    avatarImage: `avatar-${i}`,
   }));
 
 const configOf = (el: HTMLElement) => JSON.parse(el.getAttribute('data-config') || 'null');

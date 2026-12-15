@@ -10,7 +10,6 @@ export interface TopPlayer {
   username: string;
   displayName: string | null;
   totalScore: number;
-  avatarImage: string | null;
   avatarConfig: CustomAvatarConfig | null;
   prestigeLevel: number;
 }
@@ -73,7 +72,7 @@ export function useTopPlayers(limit = 5, options: UseTopPlayersOptions = {}) {
       const seasonId = (seasonResp?.data as number | null) ?? 1;
       const { data, error } = await supabase!
         .from('leaderboard')
-        .select('player_id, username, display_name, total_score, avatar_image, avatar_config, profiles!leaderboard_player_id_fkey(prestige_level)')
+        .select('player_id, username, display_name, total_score, avatar_config, profiles!leaderboard_player_id_fkey(prestige_level)')
         .eq('season_id', seasonId)
         .gt('total_score', 0)
         .order('total_score', { ascending: false })
@@ -90,7 +89,6 @@ export function useTopPlayers(limit = 5, options: UseTopPlayersOptions = {}) {
             username: row.username,
             displayName: row.display_name,
             totalScore: row.total_score,
-            avatarImage: row.avatar_image,
             avatarConfig: row.avatar_config,
             prestigeLevel: profile?.prestige_level ?? 0,
           };

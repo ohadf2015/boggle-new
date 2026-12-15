@@ -42,6 +42,6 @@ describe('friendsHomeDeps', () => {
     const { db, calls } = fakeDb();
     await friendsHomeDeps(db).profiles(['a']);
     const select = calls[0].ops.find(([op]) => op === 'select')?.[1] as string;
-    for (const col of ['birth_year', 'social_features_override', 'created_at', 'is_test_account', 'avatar_image']) expect(select).toContain(col);
+    for (const col of ['birth_year', 'social_features_override', 'created_at', 'is_test_account', 'avatar_config']) expect(select).toContain(col);
   });
 });

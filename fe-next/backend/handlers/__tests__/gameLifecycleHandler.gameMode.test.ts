@@ -163,7 +163,6 @@ vi.mock('../../../backend/utils/metrics', () => ({
 }));
 
 vi.mock('../../../backend/utils/gameUtils', () => ({
-  generateRandomAvatar: vi.fn(),
   generateRandomTable: mockGenerateRandomTable,
 }));
 
@@ -218,11 +217,11 @@ vi.mock('../../../backend/modules/botManager', () => ({
   getGameBots: vi.fn(() => []),
   addBot: vi.fn(() => ({
     id: 'bot-1', username: 'TestBot', difficulty: 'medium',
-    avatar: { avatarImage: 'pizza' },
+    avatar: {},
   })),
   addBotWithAdaptiveDifficulty: vi.fn(async () => ({
     id: 'bot-1', username: 'TestBot', difficulty: 'medium',
-    avatar: { avatarImage: 'pizza' },
+    avatar: {},
   })),
 }));
 

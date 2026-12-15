@@ -134,7 +134,7 @@ describe('groupGames — host attribution', () => {
 describe('groupGames — display name & per-player fields', () => {
   it('prefers profile username, then guest_name, then a short guest id', () => {
     const rows = [
-      game({ id: 'a', is_multiplayer: true, game_code: 'R4', player_id: 'p1', profiles: { username: 'Ohad', display_name: null, avatar_emoji: null, avatar_color: null } }),
+      game({ id: 'a', is_multiplayer: true, game_code: 'R4', player_id: 'p1', profiles: { username: 'Ohad', display_name: null, avatar_color: null } }),
       game({ id: 'b', is_multiplayer: true, game_code: 'R4', guest_session_id: 'guest_1780164352053_09js4zd6s', guest_name: 'CleverFox' }),
       game({ id: 'c', is_multiplayer: true, game_code: 'R4', guest_session_id: 'guest_9999999999999_abcdef', guest_name: null }),
     ];
@@ -148,7 +148,7 @@ describe('groupGames — display name & per-player fields', () => {
     const rows = [
       game({
         id: 'a', is_multiplayer: false, player_id: 'p1', is_guest: false,
-        profiles: { username: 'RealName', display_name: null, avatar_emoji: null, avatar_color: null },
+        profiles: { username: 'RealName', display_name: null, avatar_color: null },
       }),
     ];
     const p = groupGames(rows)[0].players[0];
@@ -159,7 +159,7 @@ describe('groupGames — display name & per-player fields', () => {
   it('does NOT mislabel an authed player as guest even if metadata.isGuest was set true', () => {
     const rows = [
       game({ id: 'a', is_multiplayer: false, player_id: 'p1', is_guest: true,
-        profiles: { username: 'Authed', display_name: null, avatar_emoji: null, avatar_color: null } }),
+        profiles: { username: 'Authed', display_name: null, avatar_color: null } }),
     ];
     const p = groupGames(rows)[0].players[0];
     expect(p.isGuest).toBe(false);
@@ -208,7 +208,7 @@ describe('groupGames — robust identity resolution', () => {
     // Identity must be decoupled from the terminal-preferred stat row.
     const rows = [
       game({ id: 's', event_type: 'game_started', is_multiplayer: true, game_code: 'RID', player_id: 'p1',
-        profiles: { username: 'Sara', display_name: null, avatar_emoji: null, avatar_color: null } }),
+        profiles: { username: 'Sara', display_name: null, avatar_color: null } }),
       game({ id: 'c', event_type: 'game_completed', is_multiplayer: true, game_code: 'RID', player_id: 'p1',
         profiles: null, score: 30 }),
     ];
@@ -237,7 +237,7 @@ describe('groupGames — placeholder username never leaks (Player_<hex>)', () =>
     const rows = [
       game({
         id: 'a', is_multiplayer: false, player_id: '0e5fc437-aaaa', is_guest: false,
-        profiles: { username: 'Player_0e5fc437', display_name: 'Julian Hulsman', avatar_emoji: null, avatar_color: null },
+        profiles: { username: 'Player_0e5fc437', display_name: 'Julian Hulsman', avatar_color: null },
       }),
     ];
     const p = groupGames(rows)[0].players[0];
@@ -248,7 +248,7 @@ describe('groupGames — placeholder username never leaks (Player_<hex>)', () =>
   it('scans rows: picks the real display_name even if the stat row only has the placeholder', () => {
     const rows = [
       game({ id: 's', event_type: 'game_started', is_multiplayer: true, game_code: 'RPH', player_id: 'p9',
-        profiles: { username: 'Player_9662314e', display_name: 'Anja', avatar_emoji: null, avatar_color: null } }),
+        profiles: { username: 'Player_9662314e', display_name: 'Anja', avatar_color: null } }),
       game({ id: 'c', event_type: 'game_completed', is_multiplayer: true, game_code: 'RPH', player_id: 'p9',
         profiles: null, score: 40 }),
     ];
@@ -261,7 +261,7 @@ describe('groupGames — placeholder username never leaks (Player_<hex>)', () =>
     const rows = [
       game({
         id: 'a', is_multiplayer: false, player_id: '09e0d0a8-bbbb', is_guest: false,
-        profiles: { username: 'Player_09e0d0a8', display_name: null, avatar_emoji: null, avatar_color: null },
+        profiles: { username: 'Player_09e0d0a8', display_name: null, avatar_color: null },
       }),
     ];
     const p = groupGames(rows)[0].players[0];
@@ -284,7 +284,7 @@ describe('groupGames — invited-by (non-host MP players)', () => {
   it('sets invitedByName to the host display name for a non-host multiplayer player', () => {
     const rows = [
       game({ id: 'h', event_type: 'game_completed', is_multiplayer: true, game_code: 'INV', player_id: 'host1', role: 'host', score: 10,
-        profiles: { username: 'Maya', display_name: null, avatar_emoji: null, avatar_color: null } }),
+        profiles: { username: 'Maya', display_name: null, avatar_color: null } }),
       game({ id: 'g', event_type: 'game_completed', is_multiplayer: true, game_code: 'INV', guest_session_id: 's2', role: 'player', guest_name: 'Joiner', score: 5 }),
     ];
     const g = groupGames(rows)[0];

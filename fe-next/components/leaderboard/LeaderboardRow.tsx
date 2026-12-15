@@ -16,7 +16,6 @@ export interface LeaderboardRowEntry {
   player_id: string;
   display_name?: string;
   username?: string;
-  avatar_image?: string;
   avatar_config?: CustomAvatarConfig | null;
   total_score?: number;
   title?: string | null;
@@ -33,7 +32,6 @@ interface LeaderboardRowProps {
 const summarySeed = (entry: LeaderboardRowEntry): PlayerSummarySeed => ({
   id: entry.player_id,
   name: entry.display_name || entry.username || '',
-  avatarImage: entry.avatar_image,
   customAvatar: entry.avatar_config,
   title: entry.title,
 });

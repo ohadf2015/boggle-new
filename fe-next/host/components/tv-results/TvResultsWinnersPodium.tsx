@@ -211,8 +211,7 @@ const PodiumCard = memo<PodiumCardProps>(({ rank, player, t, isWinner, tall }) =
           transition={{ type: 'spring', stiffness: isWinner ? 500 : 400, damping: isWinner ? 8 : 18, delay: baseDelay + 0.35 }}
         >
           <Avatar
-            avatarImage={player.avatar?.avatarImage}
-            customAvatar={player.avatar?.customAvatar}
+            customAvatar={player.avatar?.customAvatar} userId={player.username}
             size={avatarSize}
             className="border-4 border-neo-black shadow-hard"
           />

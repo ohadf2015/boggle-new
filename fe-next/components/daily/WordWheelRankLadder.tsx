@@ -11,7 +11,6 @@ export interface LadderRival {
   score: number;
   playerId?: string | null;
   customAvatar?: CustomAvatarConfig | null;
-  avatarImage?: string | null;
 }
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -41,7 +40,6 @@ function RivalAvatar({ rival, size }: { rival: LadderRival; size: number }) {
       pixelSize={size}
       userId={rival.playerId ?? rival.name}
       customAvatar={rival.customAvatar ?? undefined}
-      avatarImage={rival.avatarImage ?? undefined}
       className="rounded-full"
     />
   );

@@ -70,20 +70,6 @@ export const ALLOWED_IMAGE_DOMAINS: string[] = [
 export const LanguageSchema = z.enum(['he', 'en', 'sv', 'ja', 'es', 'ru', 'fr', 'de']);
 
 export const AvatarSchema = z.object({
-  emoji: z.string()
-    .min(1)
-    .max(10)
-    // SECURITY: Prevent emoji bombs and excessive zero-width joiners
-    .refine((val) => {
-      // Count actual characters (emoji with modifiers can be multiple code points)
-      const chars = Array.from(val);
-      if (chars.length > 4) return false;
-      // Check for excessive zero-width joiners
-      const zwjCount = (val.match(/\u200D/g) || []).length;
-      return zwjCount <= 3;
-    }, 'Invalid emoji format'),
-  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
-  avatarImage: z.string().max(100).regex(/^[a-z0-9_\-\/]+$/i).optional().nullable(),
   customAvatar: customAvatarSchema.optional().nullable(),
 });
 

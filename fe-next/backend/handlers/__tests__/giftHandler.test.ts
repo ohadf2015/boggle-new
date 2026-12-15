@@ -10,7 +10,7 @@ vi.mock('../../utils/logger', () => {
 vi.mock('../../utils/socialHelpers', () => ({
   getAuthUserId: vi.fn(),
   broadcastToUser: vi.fn(),
-  getUserProfile: vi.fn().mockResolvedValue({ username: 'Alice', displayName: null, avatar: { emoji: '👤', color: '#808080' }, isOnline: true }),
+  getUserProfile: vi.fn().mockResolvedValue({ username: 'Alice', displayName: null, avatar: {}, isOnline: true }),
 }));
 
 vi.mock('../../modules/friendsManager', () => ({

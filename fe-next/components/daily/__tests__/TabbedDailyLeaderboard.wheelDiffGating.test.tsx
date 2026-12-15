@@ -32,7 +32,6 @@ vi.mock('@/components/ui/PlayerProfileTooltip', () => ({
 vi.mock('@/components/ui/TierBadge', () => ({ TierBadge: () => null }));
 vi.mock('@/hooks/useFriends', () => ({ useFriends: () => ({ friends: [] }) }));
 vi.mock('@/components/CrazyGamesSDK', () => ({ useCrazyGames: () => ({ submitLeaderboardScore: vi.fn() }) }));
-vi.mock('@/utils/avatarConfig', () => ({ AVATARS: [], getAvatarById: () => null }));
 vi.mock('../WordWheelWordsModal', () => ({ WordWheelWordsModal: () => null }));
 vi.mock('../WordHuntWordsModal', () => ({ WordHuntWordsModal: () => null }));
 vi.mock('@/shared/utils', () => ({
@@ -47,9 +46,7 @@ const opponentRow = {
   player_id: 'opp-1',
   guest_fingerprint: null,
   display_name: 'RON',
-  avatar_emoji: '🎯',
   avatar_color: '#ff0',
-  avatar_image: null,
   country_code: null,
   score: 1188,
   word_count: 24,

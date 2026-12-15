@@ -24,10 +24,9 @@ interface UseShareHandlersProps {
   puzzleDate: string;
   language: Language;
   displayName: string;
-  avatarEmoji: string;
   stats: WordHuntStats | null;
   isAuthenticated: boolean;
-  profile: { display_name?: string | null; username?: string; avatar_emoji?: string | null; avatar_image?: string | null } | null;
+  profile: { display_name?: string | null; username?: string; id?: string } | null;
   guestPlayer: GuestDailyPlayer | null;
   t: (key: string) => string;
 }
@@ -38,13 +37,13 @@ export function useShareHandlers({
   puzzleDate,
   language,
   displayName,
-  avatarEmoji,
   stats,
   isAuthenticated,
   profile,
   guestPlayer,
   t,
 }: UseShareHandlersProps) {
+  const playerId = isAuthenticated ? profile?.id : undefined;
   const [copied, setCopied] = useState(false);
   const [showSharePanel, setShowSharePanel] = useState(false);
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
@@ -57,10 +56,10 @@ export function useShareHandlers({
       whAttempts: String(result.attemptsUsed),
       whPuzzle: String(puzzleNumber),
       whName: displayName,
-      whEmoji: avatarEmoji,
+      ...(playerId && { whId: playerId }),
     });
     return `${origin}/${language}/daily?${params.toString()}`;
-  }, [result.solved, result.attemptsUsed, puzzleNumber, displayName, avatarEmoji, language]);
+  }, [result.solved, result.attemptsUsed, puzzleNumber, displayName, playerId, language]);
 
   // Build OG image URL for preview
   const ogImageUrl = useMemo(() => {
@@ -70,15 +69,11 @@ export function useShareHandlers({
       attempts: String(result.attemptsUsed),
       puzzleNumber: String(puzzleNumber),
       displayName,
-      avatarEmoji,
       locale: language,
+      ...(playerId && { playerId }),
     });
-    // Add custom avatar image if available (authenticated users)
-    if (isAuthenticated && profile?.avatar_image) {
-      params.set('avatarImage', profile.avatar_image);
-    }
     return `${origin}/api/og/word-hunt?${params.toString()}`;
-  }, [result.solved, result.attemptsUsed, puzzleNumber, displayName, avatarEmoji, language, isAuthenticated, profile?.avatar_image]);
+  }, [result.solved, result.attemptsUsed, puzzleNumber, displayName, playerId, language]);
 
   // Generate shareable text
   const shareText = useMemo(() => {
@@ -183,7 +178,7 @@ export function useShareHandlers({
     }
   }, [shareTextWithUrl, settleNativeShare]);
 
-  // Build challenge URL on the rival contract (whName/whEmoji/whScore/whPuzzle)
+  // Build challenge URL on the rival contract (whName/whScore/whPuzzle/whId)
   // that the receiver parses via parseRivalFromParams — same param names the
   // capture hook + head-to-head compare card read. Score axis = efficiencyScore
   // (the Word Hunt canonical score), so challenger and challenged compare like
@@ -192,11 +187,12 @@ export function useShareHandlers({
     return generateChallengeShareUrl(
       { ...result, puzzleNumber, language },
       displayName,
-      avatarEmoji,
       result.efficiencyScore ?? 0,
       result.streakDays || 0,
+      undefined,
+      playerId,
     );
-  }, [result, puzzleNumber, language, displayName, avatarEmoji]);
+  }, [result, puzzleNumber, language, displayName, playerId]);
 
   // Handle challenge (gauntlet) share via native share or panel fallback
   const handleChallengeShare = useCallback(async () => {
@@ -237,9 +233,6 @@ export function useShareHandlers({
         displayName: isAuthenticated && profile
           ? profile.display_name || profile.username
           : guestPlayer?.displayName,
-        avatarEmoji: isAuthenticated && profile
-          ? profile.avatar_emoji || undefined
-          : guestPlayer?.avatarEmoji,
       });
 
       downloadDailyShareImage(imageResult, 'wordHunt', puzzleNumber);

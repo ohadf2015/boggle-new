@@ -63,7 +63,7 @@ export function MpPodium({ rows, isRevealed, label, t, className }: MpPodiumProp
                   <Crown data-testid="mp-standing-crown" aria-hidden="true" className="absolute -top-4 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-6 h-6 fill-neo-yellow text-neo-black" />
                 )}
                 <span className={cn('block rounded-full border-[3px] bg-neo-navy-light', r.isMe ? 'border-neo-lime' : 'border-neo-black')}>
-                  <Avatar avatarImage={r.avatar?.avatarImage} customAvatar={r.avatar?.customAvatar ?? null} userId={r.username} pixelSize={slot.avatar} disableEffects />
+                  <Avatar customAvatar={r.avatar?.customAvatar ?? null} userId={r.username} pixelSize={slot.avatar} disableEffects />
                 </span>
               </span>
               <span dir="auto" className={cn('mt-1 max-w-full truncate font-neo-display font-bold text-[calc(12px*var(--mp-u,1))] leading-tight', r.isMe ? 'text-neo-lime' : 'text-neo-white')}>

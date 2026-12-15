@@ -22,7 +22,6 @@ import {
   GUEST_DAILY_PLAYER_KEY,
 } from './constants';
 import { getAllWordHuntResults } from './storage';
-import { getGuestDailyPlayer } from './guestPlayer';
 
 /**
  * Check if the signup modal has been dismissed recently
@@ -293,7 +292,7 @@ export function getAllGuestDailyResults(): Array<{
  */
 export async function syncGuestDailyResultsToAccount(
   userId: string,
-  userProfile: { display_name: string | null; username: string; avatar_emoji: string | null; avatar_color: string | null; avatar_image: string | null }
+  userProfile: { display_name: string | null; username: string }
 ): Promise<number> {
   if (typeof window === 'undefined') return 0;
 
@@ -305,8 +304,6 @@ export async function syncGuestDailyResultsToAccount(
       return 0;
     }
 
-    // Get guest player info for fallback
-    const guestPlayer = await getGuestDailyPlayer();
     let successCount = 0;
     const syncedKeys: Array<{ puzzleDate: string; language: Language }> = [];
 
@@ -329,9 +326,6 @@ export async function syncGuestDailyResultsToAccount(
           playerId: userId,
           guestFingerprint: null, // Now authenticated, use player ID
           displayName: userProfile.display_name || userProfile.username,
-          avatarEmoji: userProfile.avatar_emoji || guestPlayer?.avatarEmoji || '🎯',
-          avatarColor: userProfile.avatar_color || guestPlayer?.avatarColor || '#6366f1',
-          avatarImage: userProfile.avatar_image || undefined,
           solved: result.solved,
           attemptsUsed: result.attemptsUsed,
           targetWord: result.targetWord,

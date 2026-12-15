@@ -46,7 +46,6 @@ describe('TeacherProfilePageClient', () => {
     id: 'teacher-1',
     username: 'teacher_jane',
     display_name: 'Jane Smith',
-    avatar_emoji: '👩‍🏫',
     is_admin: true,
     user_role: 'teacher' as const,
   };

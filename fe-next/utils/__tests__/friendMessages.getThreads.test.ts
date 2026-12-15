@@ -35,9 +35,7 @@ describe('getThreads — single-RPC mapping', () => {
           friend_id: 'eden-1',
           username: 'Eden',
           display_name: 'Eden D',
-          avatar_emoji: '🦊',
           avatar_color: '#BFFF00',
-          avatar_image: null,
           avatar_config: null,
           last_seen_at: FRESH,
           last_message: 'hello',
@@ -49,9 +47,7 @@ describe('getThreads — single-RPC mapping', () => {
           friend_id: 'ron-2',
           username: 'Ron',
           display_name: null,
-          avatar_emoji: null,
           avatar_color: null,
-          avatar_image: null,
           avatar_config: null,
           last_seen_at: STALE,
           last_message: 'works?',
@@ -76,14 +72,11 @@ describe('getThreads — single-RPC mapping', () => {
     expect(result[0].conversationId).toBe(['me-123', 'eden-1'].sort().join('_'));
     expect(result[0].friendUsername).toBe('Eden');
     expect(result[0].friendDisplayName).toBe('Eden D');
-    expect(result[0].friendAvatar.emoji).toBe('🦊');
     expect(result[0].lastMessage).toBe('hello');
     expect(result[0].unreadCount).toBe(2);
     expect(result[0].isOnline).toBe(true); // seen 1 min ago
 
     // defaults applied when profile fields are null
-    expect(result[1].friendAvatar.emoji).toBe('👤');
-    expect(result[1].friendAvatar.color).toBe('#808080');
     expect(result[1].friendDisplayName).toBeUndefined();
     expect(result[1].isOnline).toBe(false); // seen 1h ago
   });

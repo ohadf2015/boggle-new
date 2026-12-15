@@ -85,7 +85,7 @@ export const MpStandingRowItem = forwardRef<HTMLLIElement, MpStandingRowItemProp
         style={{ width: 'calc(40px * var(--mp-u, 1))', height: 'calc(40px * var(--mp-u, 1))' }}
       >
         <span className="absolute top-0 left-0 block origin-top-left [transform:scale(var(--mp-u,1))]">
-          <Avatar avatarImage={r.avatar?.avatarImage} customAvatar={r.avatar?.customAvatar ?? null} userId={r.username} pixelSize={36} disableEffects />
+          <Avatar customAvatar={r.avatar?.customAvatar ?? null} userId={r.username} pixelSize={36} disableEffects />
         </span>
         {first && shown && (
           <span data-testid="mp-standing-crown" aria-hidden="true" className={cn('absolute -top-[calc(16px*var(--mp-u,1))] -start-[calc(8px*var(--mp-u,1))] block w-[calc(26px*var(--mp-u,1))] h-[calc(26px*var(--mp-u,1))]', anim && fx.crownDrop)}>

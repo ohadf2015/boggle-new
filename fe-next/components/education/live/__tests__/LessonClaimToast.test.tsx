@@ -24,7 +24,7 @@ const race = {
 };
 
 const claim = (username: string) => ({
-  roundId: 4, index: 0, word: 'photon', username, avatar: { emoji: '🦊' }, teamId: null, claimedCount: 1, total: 2, bonus: 3,
+  roundId: 4, index: 0, word: 'photon', username, avatar: {}, teamId: null, claimedCount: 1, total: 2, bonus: 3,
 });
 
 describe('LessonClaimToast', () => {

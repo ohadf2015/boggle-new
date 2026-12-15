@@ -91,7 +91,6 @@ vi.mock('@sentry/nextjs', () => ({ captureMessage: vi.fn(), addBreadcrumb: vi.fn
 vi.mock('../../../backend/handlers/gameStartHandler', () => ({ registerStartGameHandler: vi.fn() }));
 vi.mock('../../../backend/modules/botManager', () => ({ stopAllBots: vi.fn() }));
 vi.mock('../../../backend/modules/notificationService', () => ({ notifyRoomCreated: vi.fn().mockResolvedValue(undefined) }));
-vi.mock('../../../backend/utils/gameUtils', () => ({ generateRandomAvatar: vi.fn() }));
 vi.mock('../../../backend/dictionary', () => ({
   getRandomLongWordsWithTheme: vi.fn(), ensureLanguageLoaded: vi.fn().mockResolvedValue(undefined),
 }));

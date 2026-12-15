@@ -31,8 +31,6 @@ export interface LeaderboardEntry {
   player_id?: string;
   guest_fingerprint?: string;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
   score: number;
   word_count: number;
   longest_word?: string;
@@ -57,9 +55,6 @@ export interface SubmitRequest extends Request {
     playerId?: string;
     guestFingerprint?: string;
     displayName?: string;
-    avatarEmoji?: string;
-    avatarColor?: string;
-    avatarImage?: string;
     countryCode?: string;
     score?: number;
     wordCount?: number;
@@ -93,8 +88,6 @@ export interface AttemptData {
   longest_word_length: number | null;
   completed_at: string;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
   player_id?: string;
   guest_fingerprint?: string;
 }
@@ -111,9 +104,6 @@ export interface AttemptInsertData {
   longest_word_length: number | null;
   completed_at: string;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
-  avatar_image?: string;
   country_code?: string;
   player_id?: string;
   guest_fingerprint?: string;
@@ -150,8 +140,6 @@ export interface WordHuntSubmitRequest extends Request {
     playerId?: string;
     guestFingerprint?: string;
     displayName?: string;
-    avatarEmoji?: string;
-    avatarColor?: string;
     countryCode?: string;
     /** True when replaying a past daily within the catch-up window (last 3 days). */
     isCatchup?: boolean;
@@ -217,8 +205,6 @@ export interface WordHuntAttemptInsert {
   player_id?: string | null;
   guest_fingerprint?: string | null;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
   country_code?: string | null;
   solved: boolean;
   attempts_used: number;
@@ -239,8 +225,6 @@ export interface WordHuntLeaderboardEntry {
   player_id?: string;
   guest_fingerprint?: string;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
   attempts_used: number;
   solved: boolean;
   efficiency_score?: number | null;

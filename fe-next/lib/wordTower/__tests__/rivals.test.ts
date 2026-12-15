@@ -97,7 +97,7 @@ describe('nearestRivalAbove', () => {
 describe('rivalsFromLeaderboard', () => {
   const rows = [
     { playerId: 'me', isYou: true, username: 'Fish', bestHeightM: 583, highestBiome: 'nebula' },
-    { playerId: 'p1', isYou: false, username: 'Ann', bestHeightM: 400, highestBiome: 'orbit', avatarEmoji: '🐙', avatarColor: '#f0f' },
+    { playerId: 'p1', isYou: false, username: 'Ann', bestHeightM: 400, highestBiome: 'orbit', avatarColor: '#f0f' },
     { playerId: 'p2', username: 'Bo', bestHeightM: 120, highestBiome: 'sky' },
     { playerId: 'p3', username: 'Zed', bestHeightM: 0 }, // never climbed → dropped
   ];
@@ -113,10 +113,9 @@ describe('rivalsFromLeaderboard', () => {
     expect(rivalsFromLeaderboard(rows, 1)).toHaveLength(1);
   });
 
-  it('carries highestBiome + avatar so the ghost tower can be themed', () => {
+  it('carries highestBiome + player id so the ghost tower can be themed', () => {
     const ann = rivalsFromLeaderboard(rows).find((r) => r.name === 'Ann')!;
     expect(ann.highestBiome).toBe('orbit');
-    expect(ann.avatarEmoji).toBe('🐙');
     expect(ann.playerId).toBe('p1');
   });
 
@@ -127,13 +126,12 @@ describe('rivalsFromLeaderboard', () => {
     expect(noBiome[0]!.highestBiome).toBe('city');
   });
 
-  it('carries the generated avatar CONFIG (not just emoji) so the rail can render a real face', () => {
+  it('carries the generated avatar CONFIG so the rail can render a real face', () => {
     const cfg = { skin: 'tan', eyes: 'happy' } as unknown as NonNullable<RivalMarker['customAvatar']>;
     const out = rivalsFromLeaderboard([
-      { playerId: 'p9', username: 'Ivy', bestHeightM: 50, avatarConfig: cfg, avatarImage: 'img.png' },
+      { playerId: 'p9', username: 'Ivy', bestHeightM: 50, avatarConfig: cfg },
     ]);
     expect(out[0]!.customAvatar).toBe(cfg);
-    expect(out[0]!.avatarImage).toBe('img.png');
   });
 
   it('leaves customAvatar null when the rival has no custom avatar (Avatar falls back to the seeded face)', () => {

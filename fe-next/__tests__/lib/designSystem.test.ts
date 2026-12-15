@@ -11,16 +11,12 @@ import {
   getOAuthBrandColorVar,
   getShareBrandColor,
   getShareBrandColorVar,
-  getAvatarColor,
-  getAvatarColorVar,
-  getAvatarColorHex,
   getRankGradient,
   getStatGradient,
   getButtonTokenClass,
   getBadgeTokenClass,
   isHardcodedColor,
   suggestDesignToken,
-  type AvatarCharacter,
 } from '@/lib/designSystem';
 
 describe('OAuth Brand Colors', () => {
@@ -80,80 +76,6 @@ describe('Social Share Brand Colors', () => {
       expect(getShareBrandColorVar('facebook')).toBe('var(--brand-facebook)');
       expect(getShareBrandColorVar('twitter')).toBe('var(--brand-twitter)');
       expect(getShareBrandColorVar('linkedin')).toBe('var(--brand-linkedin)');
-    });
-  });
-});
-
-describe('Avatar Colors', () => {
-  describe('getAvatarColor', () => {
-    test('should return Tailwind class for avatar characters', () => {
-      expect(getAvatarColor('broccoli-bob')).toBe('bg-avatar-10');
-      expect(getAvatarColor('drippy-drop')).toBe('bg-avatar-2');
-      expect(getAvatarColor('sunny-steve')).toBe('bg-avatar-9');
-      expect(getAvatarColor('pizza-pete')).toBe('bg-avatar-1');
-    });
-
-    test('should handle all 17 avatar characters', () => {
-      const avatars: Array<Parameters<typeof getAvatarColor>[0]> = [
-        'broccoli-bob', 'drippy-drop', 'sunny-steve', 'cloudy-carl',
-        'octo-otto', 'pizza-pete', 'prickly-pat', 'melon-molly',
-        'avo-alex', 'frosty-frank', 'flaky-fred', 'eggy-ed',
-        'slimy-sam', 'starry-stella', 'shroom-shelly', 'donut-danny',
-        'jelly-jen',
-      ];
-
-      avatars.forEach(avatar => {
-        const result = getAvatarColor(avatar);
-        expect(result).toMatch(/^bg-avatar-\d+$/);
-      });
-    });
-
-    test('should return default fallback for unknown avatar', () => {
-      // @ts-expect-error Testing invalid input
-      expect(getAvatarColor('unknown-avatar')).toBe('bg-avatar-1');
-    });
-  });
-
-  describe('getAvatarColorVar', () => {
-    test('should return CSS variable for avatar characters', () => {
-      expect(getAvatarColorVar('broccoli-bob')).toBe('var(--avatar-10)');
-      expect(getAvatarColorVar('drippy-drop')).toBe('var(--avatar-2)');
-      expect(getAvatarColorVar('sunny-steve')).toBe('var(--avatar-9)');
-    });
-
-    test('should return CSS variable format for all avatars', () => {
-      const result = getAvatarColorVar('pizza-pete');
-      expect(result).toMatch(/^var\(--avatar-\d+\)$/);
-    });
-  });
-
-  describe('getAvatarColorHex', () => {
-    test('should return hex color for avatar characters', () => {
-      expect(getAvatarColorHex('broccoli-bob')).toBe('#52B788');
-      expect(getAvatarColorHex('drippy-drop')).toBe('#4ECDC4');
-      expect(getAvatarColorHex('sunny-steve')).toBe('#F8B739');
-      expect(getAvatarColorHex('pizza-pete')).toBe('#FF6B6B');
-    });
-
-    test('should return hex color format for all avatars', () => {
-      const avatars: AvatarCharacter[] = [
-        'broccoli-bob', 'drippy-drop', 'sunny-steve', 'cloudy-carl',
-        'octo-otto', 'pizza-pete', 'prickly-pat', 'melon-molly',
-        'avo-alex', 'frosty-frank', 'flaky-fred', 'eggy-ed',
-        'slimy-sam', 'starry-stella', 'shroom-shelly', 'donut-danny',
-        'jelly-jen',
-      ];
-
-      avatars.forEach(avatar => {
-        const result = getAvatarColorHex(avatar);
-        // Should be a valid hex color matching socket schema: /^#[0-9A-Fa-f]{6}$/
-        expect(result).toMatch(/^#[0-9A-Fa-f]{6}$/);
-      });
-    });
-
-    test('should return default hex fallback for unknown avatar', () => {
-      // @ts-expect-error Testing invalid input
-      expect(getAvatarColorHex('unknown-avatar')).toBe('#FF6B6B');
     });
   });
 });
@@ -292,14 +214,6 @@ describe('Integration Tests', () => {
 
     expect(className).toBe('brand-google');
     expect(cssVar).toBe('var(--brand-google)');
-  });
-
-  test('Avatar color functions should be consistent', () => {
-    const tailwindClass = getAvatarColor('broccoli-bob');
-    const cssVar = getAvatarColorVar('broccoli-bob');
-
-    expect(tailwindClass).toBe('bg-avatar-10');
-    expect(cssVar).toBe('var(--avatar-10)');
   });
 
   test('Hardcoded color should trigger token suggestion', () => {

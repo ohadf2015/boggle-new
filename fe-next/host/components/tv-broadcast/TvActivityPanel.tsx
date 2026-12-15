@@ -9,12 +9,14 @@ import { cn } from '@/lib/utils';
 import { useClassroomBoard } from '@/components/education/live/classroomBoard';
 import Image from 'next/image';
 import { TvWordDropFeed, FEED_ROWS, type WordDrop } from './TvWordDropFeed';
+import type { AvatarsByName } from '@/shared/types/customAvatar';
 
 // ==================== Types ====================
 
 interface TvActivityPanelProps {
   playerScores: Record<string, number>;
   playerWordCounts: Record<string, number>;
+  avatars?: AvatarsByName;
   socket: Socket | null;
   t: (path: string, params?: Record<string, string | number>) => string;
   fireRoundActive?: boolean;
@@ -215,6 +217,7 @@ TvWordHuntActivityPanel.displayName = 'TvWordHuntActivityPanel';
 const TvActivityPanel = memo<TvActivityPanelProps>(({
   playerScores: _playerScores,
   playerWordCounts,
+  avatars,
   socket,
   t,
   fireRoundActive = false,
@@ -363,7 +366,7 @@ const TvActivityPanel = memo<TvActivityPanelProps>(({
         />
       ) : (
         <div data-testid="tv-classic-panel" className="h-full">
-          <TvWordDropFeed drops={drops} totalWords={totalWords} avgLength={avgLength} longest={longest} t={t} />
+          <TvWordDropFeed drops={drops} avatars={avatars} totalWords={totalWords} avgLength={avgLength} longest={longest} t={t} />
         </div>
       )}
     </div>

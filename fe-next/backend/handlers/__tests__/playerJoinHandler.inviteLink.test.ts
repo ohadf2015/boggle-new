@@ -87,10 +87,6 @@ vi.mock('../../modules/tournamentManager', () => ({
   getTournamentStandings: vi.fn(),
 }));
 
-vi.mock('../../utils/gameUtils', () => ({
-  generateRandomAvatar: vi.fn().mockReturnValue({ color: 'blue', icon: 'cat' }),
-}));
-
 vi.mock('../../modules/achievementManager', () => ({
   ACHIEVEMENT_ICONS: {},
 }));

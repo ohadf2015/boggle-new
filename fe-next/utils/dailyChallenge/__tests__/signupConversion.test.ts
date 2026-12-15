@@ -109,9 +109,7 @@ describe('syncGuestDailyResultsToAccount', () => {
     const synced = await syncGuestDailyResultsToAccount('new-player-id', {
       display_name: 'New Player',
       username: 'newplayer',
-      avatar_emoji: null,
       avatar_color: null,
-      avatar_image: null,
     });
 
     expect(synced).toBe(1);
@@ -135,9 +133,7 @@ describe('syncGuestDailyResultsToAccount', () => {
     const synced = await syncGuestDailyResultsToAccount('new-player-id', {
       display_name: 'New Player',
       username: 'newplayer',
-      avatar_emoji: null,
       avatar_color: null,
-      avatar_image: null,
     });
 
     expect(synced).toBe(0);

@@ -35,12 +35,6 @@ export interface ProcessConnectionsArgs {
   idVal: string;
   userIdForRow: string | null;
   guestIdForRow: string | null;
-  profile: { avatar_emoji: string; avatar_color: string; avatar_image: string | null } | null;
-  avatarOverrides: {
-    avatarEmoji?: string;
-    avatarColor?: string;
-    avatarImage?: string | null;
-  };
   admin: SupabaseLike;
 }
 
@@ -68,7 +62,7 @@ export async function processConnectionsCompletion(
   rawSub: Record<string, unknown>,
   args: ProcessConnectionsArgs,
 ): Promise<ProcessConnectionsResult> {
-  const { sub, idCol, idVal, userIdForRow, guestIdForRow, profile, avatarOverrides, admin } = args;
+  const { sub, idCol, idVal, userIdForRow, guestIdForRow, admin } = args;
 
   try {
     // Server-authoritative streak: derived from the player's previous-day row.
@@ -96,15 +90,12 @@ export async function processConnectionsCompletion(
       incoming: { score: sub.score, timeTakenSeconds: sub.timeTakenSeconds, language: sub.language },
     });
 
-    // Build the row data with server-authoritative values and avatar fallbacks.
+    // Build the row data with server-authoritative values.
     const rowData = {
       puzzle_date: sub.puzzleDate,
       player_id: userIdForRow,
       guest_fingerprint: guestIdForRow,
       display_name: userIdForRow ? sub.displayName : (acceptGuestBoardName(sub.displayName) ?? GUEST_FALLBACK_NAME),
-      avatar_emoji: avatarOverrides.avatarEmoji || profile?.avatar_emoji || '🎯',
-      avatar_color: avatarOverrides.avatarColor || profile?.avatar_color || '#6366f1',
-      avatar_image: avatarOverrides.avatarImage ?? profile?.avatar_image ?? null,
       score: sub.score,
       time_taken_seconds: sub.timeTakenSeconds,
       streak,

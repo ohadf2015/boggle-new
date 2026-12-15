@@ -88,7 +88,6 @@ export const SurvivalLiveRanks: React.FC<SurvivalLiveRanksProps> = ({
               <div className="shrink-0">
                 <Avatar
                   customAvatar={entry.custom_avatar ?? undefined}
-                  avatarImage={entry.avatar_image ?? undefined}
                   userId={entry.playerId ?? entry.displayName}
                   size="sm"
                 />
@@ -100,7 +99,6 @@ export const SurvivalLiveRanks: React.FC<SurvivalLiveRanksProps> = ({
                   id: entry.playerId,
                   username: entry.displayName,
 
-                  avatarImage: entry.avatar_image ?? undefined,
                   customAvatar: entry.custom_avatar ?? undefined,
                   score: entry.score,
                 }}

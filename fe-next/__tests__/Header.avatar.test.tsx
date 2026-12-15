@@ -75,10 +75,9 @@ vi.mock('@/components/auth/AuthButton', () => ({
 }));
 vi.mock('@/components/Avatar', () => ({
   __esModule: true,
-  default: ({ avatarImage }: { avatarImage?: string }) => (
+  default: () => (
     <div
       data-testid="header-avatar"
-      data-avatar-image={avatarImage}
     >
       Avatar
     </div>
@@ -120,7 +119,6 @@ describe('Header - Avatar Display', () => {
         id: 'user-123',
         username: 'testuser',
         display_name: 'Test User',
-        avatar_image: 'broccoli-bob',
 
         total_coins: 100,
         total_xp: 500,
@@ -151,7 +149,6 @@ describe('Header - Avatar Display', () => {
         id: 'user-123',
         username: 'testuser',
         display_name: 'Test User',
-        avatar_image: 'broccoli-bob',
 
         total_coins: 100,
         total_xp: 500,
@@ -175,12 +172,10 @@ describe('Header - Avatar Display', () => {
     });
 
     it('should show avatar as profile link for any authenticated user', () => {
-      const selectedAvatarId = 'pizza-pete';
       const profile: ProfileData = {
         id: 'user-123',
         username: 'testuser',
         display_name: 'Test User',
-        avatar_image: selectedAvatarId,
 
         total_coins: 100,
         total_xp: 500,

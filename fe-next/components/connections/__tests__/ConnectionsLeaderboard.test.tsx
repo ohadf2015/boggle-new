@@ -18,8 +18,8 @@ vi.mock('@/components/Avatar', () => ({
 }));
 
 const rows: LeaderboardRow[] = [
-  { rank_position: 1, display_name: 'Bob', avatar_emoji: '🦊', avatar_color: '#f00', avatar_image: null, custom_avatar: { base: 'oval' } as never, score: 800, time_taken_seconds: 20, streak: 4, puzzles_solved: 5, language: 'he' },
-  { rank_position: 2, display_name: 'Alice', avatar_emoji: '🐼', avatar_color: '#0f0', avatar_image: null, custom_avatar: null, score: 700, time_taken_seconds: 30, streak: 2, puzzles_solved: 5, language: 'he' },
+  { rank_position: 1, display_name: 'Bob', avatar_color: '#f00', custom_avatar: { base: 'oval' } as never, score: 800, time_taken_seconds: 20, streak: 4, puzzles_solved: 5, language: 'he' },
+  { rank_position: 2, display_name: 'Alice', avatar_color: '#0f0', custom_avatar: null, score: 700, time_taken_seconds: 30, streak: 2, puzzles_solved: 5, language: 'he' },
 ];
 
 describe('ConnectionsLeaderboard', () => {
