@@ -43,13 +43,12 @@ function view(roster: InviteRoster, wordsAttention = false) {
 }
 
 describe('class-ready guide', () => {
-  it('GIVEN no students WHEN it opens THEN one lime step leads, Try it as a student is offered at once, and no game or code shows', () => {
+  it('GIVEN no students WHEN it opens THEN it asks one question with two equal answers, and nothing else competes', () => {
     render(view(empty));
     const ask = screen.getByTestId('setup-together');
-    expect(within(ask).getByTestId('setup-together-now')).toBeInTheDocument();
-    expect(within(ask).getByTestId('try-hero')).toBeInTheDocument();
-    expect(within(ask).getByTestId('setup-together-later')).toBeInTheDocument();
-    expect(screen.getByTestId('setup-together-now').compareDocumentPosition(screen.getByTestId('try-hero')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(ask).getAllByRole('button').map((b) => b.dataset.testid)).toEqual(['setup-together-now', 'setup-together-later']);
+    const [here, preparing] = within(ask).getAllByRole('button');
+    expect(preparing.className.replace(/bg-neo-\w+/, '')).toBe(here.className.replace(/bg-neo-\w+/, ''));
     expect(screen.queryByTestId('setup-guide-rail')).toBeNull();
     expect(screen.queryByTestId('play')).not.toBeInTheDocument();
     expect(screen.queryByTestId('invite-code')).not.toBeInTheDocument();
@@ -87,8 +86,9 @@ describe('class-ready guide', () => {
     fireEvent.click(screen.getByTestId('setup-together-later'));
     expect(onTogether).toHaveBeenCalledWith('later');
     expect(within(screen.getByTestId('setup-plan-lead')).getByTestId('plan')).toBeInTheDocument();
-    expect(screen.getByTestId('rehearse')).toBeInTheDocument();
-    expect(screen.queryByTestId('setup-guide-try')).toBeNull();
+    expect(within(screen.getByTestId('setup-try-hero')).getByTestId('try-hero')).toBeInTheDocument();
+    expect(screen.getByTestId('plan').compareDocumentPosition(screen.getByTestId('try-hero')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByTestId('rehearse')).toBeNull();
     expect(screen.queryByTestId('play')).not.toBeInTheDocument();
   });
 

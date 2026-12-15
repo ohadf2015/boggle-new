@@ -53,7 +53,6 @@ const fetchMock = vi.fn();
 const savedPlan = { current: null as string | null };
 
 const follows = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-const openCalendar = async () => fireEvent.click(await screen.findByTestId('setup-plan-calendar-toggle'));
 
 function render(ui: Parameters<typeof rtlRender>[0]) {
   const result = rtlRender(ui);
@@ -93,18 +92,17 @@ describe('ClassSetupInvite: what next with no students yet', () => {
     await waitFor(() => expect(track).toHaveBeenCalledWith('lesson_plan_prompt_shown', { source: 'class_setup' }));
   });
 
-  it('Given a teacher preparing alone, Then emailing the class link comes first, before the lesson reminder', async () => {
+  it('Given a teacher preparing alone, Then one card asks for the lesson day and holds the class link, with no second card beside it', async () => {
     render(<ClassSetupInvite classroomId="c1" />);
     const prompt = await screen.findByTestId('lesson-plan');
-    const card = screen.getByTestId('send-class-link');
-    expect(screen.getByTestId('setup-plan-lead')).toContainElement(card);
-    expect(follows(card, prompt)).toBe(true);
+    expect(prompt).toContainElement(screen.getByTestId('class-link-email'));
+    expect(screen.getByTestId('setup-plan-lead').querySelectorAll('section')).toHaveLength(1);
     await waitFor(() => expect(track).toHaveBeenCalledWith('class_link_nudge_shown', { classroom_id: 'c1', source: 'class_setup' }));
   });
 
   it('Given a class with no students, When the teacher saves tomorrow at 9, Then the plan is stored for this class with source class_setup', async () => {
     render(<ClassSetupInvite classroomId="c1" />);
-    fireEvent.click(await screen.findByTestId('lesson-plan-tomorrow'));
+    fireEvent.click(await screen.findByTestId('lesson-plan-day-0'));
     await waitFor(() => expect(screen.getByTestId('lesson-plan-saved')).toBeInTheDocument());
     const post = fetchMock.mock.calls.find(([, init]) => (init as RequestInit | undefined)?.method === 'POST')!;
     expect(post[0]).toBe('/api/education/lesson-plan');
@@ -116,7 +114,7 @@ describe('ClassSetupInvite: what next with no students yet', () => {
     savedPlan.current = new Date(Date.now() + 2 * 86_400_000).toISOString();
     render(<ClassSetupInvite classroomId="c1" />);
     expect(await screen.findByTestId('lesson-plan-saved')).toBeInTheDocument();
-    expect(screen.queryByTestId('lesson-plan-tomorrow')).toBeNull();
+    expect(screen.queryByTestId('lesson-plan-day-0')).toBeNull();
     expect(fetchMock).toHaveBeenCalledWith('/api/education/lesson-plan?classroomId=c1');
   });
 
@@ -124,7 +122,6 @@ describe('ClassSetupInvite: what next with no students yet', () => {
     roster.current = { students: [{ id: 's1', name: 'Noa', avatar: null }], loading: false, arrivals: [] };
     render(<ClassSetupInvite classroomId="c1" />);
     expect(screen.queryByTestId('setup-plan')).toBeNull();
-    expect(screen.queryByTestId('first-game-plan')).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -134,24 +131,11 @@ describe('ClassSetupInvite: what next with no students yet', () => {
     expect(screen.queryByTestId('setup-plan')).toBeNull();
   });
 
-  it('Given no students, Then the calendar export is a small link under the reminder, and opens the calendar card on tap', async () => {
-    render(<ClassSetupInvite classroomId="c1" />);
-    const prompt = await screen.findByTestId('lesson-plan');
-    expect(screen.queryByTestId('first-game-plan')).toBeNull();
-    const toggle = screen.getByTestId('setup-plan-calendar-toggle');
-    expect(follows(prompt, toggle)).toBe(true);
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await openCalendar();
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByTestId('first-game-plan')).toHaveTextContent('eduShell.setup.plan.title');
-  });
-
-  it('Given the saved lesson time is still loading, Then its space is held by a placeholder and the calendar link is already there', async () => {
+  it('Given the saved lesson time is still loading, Then its space is held by a placeholder', async () => {
     let answer: (v: unknown) => void = () => {};
     fetchMock.mockImplementation(() => new Promise((r) => { answer = r; }));
     render(<ClassSetupInvite classroomId="c1" />);
     expect(screen.getByTestId('lesson-plan-placeholder')).toBeInTheDocument();
-    expect(screen.getByTestId('setup-plan-calendar-toggle')).toBeInTheDocument();
     answer({ ok: true, status: 200, json: async () => ({ ok: true, lessonAt: null }) });
     expect(await screen.findByTestId('lesson-plan')).toBeInTheDocument();
     expect(screen.queryByTestId('lesson-plan-placeholder')).toBeNull();
@@ -160,6 +144,7 @@ describe('ClassSetupInvite: what next with no students yet', () => {
   it('Given the teacher is typing a lesson time, When the first student joins, Then the reminder stays with her typed time', async () => {
     const view = render(<ClassSetupInvite classroomId="c1" />);
     await screen.findByTestId('lesson-plan');
+    fireEvent.click(screen.getByTestId('lesson-plan-other'));
     const input = screen.getByLabelText(`${LP}.pickLabel`);
     fireEvent.change(input, { target: { value: '2030-01-15T10:30' } });
 
@@ -167,31 +152,5 @@ describe('ClassSetupInvite: what next with no students yet', () => {
     view.rerender(<ClassSetupInvite classroomId="c1" />);
     expect(screen.getByTestId('lesson-plan')).toBeInTheDocument();
     expect(screen.getByLabelText(`${LP}.pickLabel`)).toHaveValue('2030-01-15T10:30');
-  });
-
-  it('Given the class already has its word list, Then the calendar card also offers to send the link for practice at home, without asking the database', async () => {
-    render(<ClassSetupInvite classroomId="c1" lessonId="L1" />);
-    await openCalendar();
-    expect(screen.getByTestId('first-game-plan-home')).toBeInTheDocument();
-    expect(lessons.countAssigned).not.toHaveBeenCalled();
-  });
-
-  it('Given the teacher comes back from a reminder email (no lessonId) and the class has a word list, Then the home-practice offer shows', async () => {
-    lessons.countAssigned.mockResolvedValue(1);
-    render(<ClassSetupInvite classroomId="c1" />);
-    await waitFor(() => expect(lessons.countAssigned).toHaveBeenCalledWith(['c1']));
-    await openCalendar();
-    expect(await screen.findByTestId('first-game-plan-home')).toBeInTheDocument();
-  });
-
-  it.each([
-    ['no word list saved', 0],
-    ['the word-list check fails', null],
-  ])('Given %s, Then no home-practice offer shows', async (_label, count) => {
-    lessons.countAssigned.mockResolvedValue(count);
-    render(<ClassSetupInvite classroomId="c1" />);
-    await waitFor(() => expect(lessons.countAssigned).toHaveBeenCalled());
-    await openCalendar();
-    expect(screen.queryByTestId('first-game-plan-home')).toBeNull();
   });
 });

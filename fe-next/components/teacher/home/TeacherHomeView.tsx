@@ -33,15 +33,17 @@ export interface TeacherHomeViewProps {
   proCard: ReactNode | null;
   /** Below the ready-made games: per-class seat counts and other things a teacher checks now and then. */
   footer?: ReactNode;
-  /** The live Home, never previews: affiliate supply links and the class feedback ask. */
+  /** Affiliate supply links: the live Home, once the class has students. */
   supplies?: boolean;
+  /** "How did your recent class go?": the live Home only; it gates itself. */
+  feedback?: boolean;
   welcome?: ReactNode;
   children?: ReactNode;
 }
 
 export function TeacherHomeView({
   t, isRTL, revealRef, greeting, ready, error, onRetry, hasClasses, onboarding, desk,
-  sessions, accountBanner, alert = null, proCard, footer, supplies = false, welcome, children,
+  sessions, accountBanner, alert = null, proCard, footer, supplies = false, feedback = false, welcome, children,
 }: TeacherHomeViewProps) {
   const deskShown = ready && !error && hasClasses;
   return (
@@ -64,8 +66,7 @@ export function TeacherHomeView({
           {!ready ? <HomeSkeleton /> : error ? <HqLoadError onRetry={onRetry} /> : hasClasses ? desk : onboarding}
 
           {deskShown && proCard ? <div data-tm className="min-w-0">{proCard}</div> : null}
-          {/* "How did your recent class go?": self-gated, the live Home only (supplies marks it). */}
-          {deskShown && supplies ? <TeacherSessionFeedback /> : null}
+          {deskShown && feedback ? <TeacherSessionFeedback /> : null}
         </div>
 
         {sessions}

@@ -432,7 +432,7 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
               <HomeNextLesson classroomId={selectedClassroom.id} memberCount={selectedClassroom.member_count} />
             </div>
           ) : null}
-          {selectedClassroom ? (
+          {selectedClassroom && !noStudentsYet ? (
             <ClassroomWeekPanel
               classroomIds={classrooms.map((c) => c.id)}
               focusId={selectedClassroom.id}
@@ -441,7 +441,7 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
               t={t}
             />
           ) : null}
-          {workspaceProCard ? (
+          {workspaceProCard && !noStudentsYet ? (
             <div data-tm className="empty:hidden">
               {workspaceProCard}
             </div>
@@ -463,9 +463,10 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
         />
       ) : null}
       accountBanner={accountBanner}
-      proCard={proCard}
-      supplies
-      footer={selectedClassroom && !hasPro ? (
+      proCard={noStudentsYet ? null : proCard}
+      supplies={!noStudentsYet}
+      feedback
+      footer={selectedClassroom && !hasPro && !noStudentsYet ? (
         <>
           <div data-testid="dashboard-student-cap-meters">
             <StudentCapMeter key={selectedClassroom.id} classroomName={classrooms.length > 1 ? selectedClassroom.name : undefined} studentCount={selectedClassroom.member_count ?? 0} source="dashboard" />

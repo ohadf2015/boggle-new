@@ -1,7 +1,6 @@
 'use client';
 
 import { LessonPlanPrompt } from '@/components/education/LessonPlanPrompt';
-import { SendClassLinkCard } from '@/components/education/SendClassLinkCard';
 
 /**
  * A class with no students yet gets the ask ("when is your next lesson?"). A class with students shows only a
@@ -11,7 +10,7 @@ import { SendClassLinkCard } from '@/components/education/SendClassLinkCard';
  */
 export function HomeNextLesson({ classroomId, memberCount }: { classroomId: string; memberCount: number | undefined }) {
   if (memberCount === undefined) return null;
-  const prompt = (
+  return (
     <LessonPlanPrompt
       key={classroomId}
       classroomId={classroomId}
@@ -19,12 +18,5 @@ export function HomeNextLesson({ classroomId, memberCount }: { classroomId: stri
       bookedOnly={memberCount > 0}
       reserveSpace={memberCount === 0}
     />
-  );
-  if (memberCount > 0) return prompt;
-  return (
-    <div className="flex flex-col gap-4">
-      <SendClassLinkCard key={classroomId} classroomId={classroomId} source="teacher_home" />
-      {prompt}
-    </div>
   );
 }

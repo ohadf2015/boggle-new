@@ -1,16 +1,18 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { BellRing, CalendarClock, Check, Loader2, RotateCcw } from 'lucide-react';
+import { CalendarClock, Check, RotateCcw } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
-import { defaultLessonAt, formatLessonTime, validateLessonAt } from '@/lib/education/lessonPlan';
-import { fromDatetimeLocal, toDatetimeLocal } from '@/lib/education/firstGamePlan';
+import { formatLessonTime, validateLessonAt } from '@/lib/education/lessonPlan';
 import { cn } from '@/lib/utils';
 import { PRESS } from '@/components/education/live/eduLiveStyles';
-import { NB_BLOCK, NB_ICON_TILE, NB_INPUT, NB_PANEL_POP } from '@/components/teacher/nb/nbStyles';
+import { NB_BLOCK, NB_ICON_TILE, NB_PANEL_POP } from '@/components/teacher/nb/nbStyles';
 import { LessonPlanBooked } from '@/components/education/LessonPlanBooked';
+import { CelebrationBurst } from '@/components/education/motion';
+import { LessonDayPicker } from '@/components/education/LessonDayPicker';
+import { ClassLinkEmailRow } from '@/components/education/ClassLinkEmailRow';
 
 const K = 'eduLiveRoom.hostResults.lessonPlan';
 
@@ -21,16 +23,6 @@ const COPY: Record<LessonPlanSource, { title: string; body: string }> = {
   class_setup: { title: 'eduLiveRoom.hostResults.lessonPlan.setupTitle', body: 'eduLiveRoom.hostResults.lessonPlan.setupBody' },
   teacher_home: { title: 'eduLiveRoom.hostResults.lessonPlan.homeTitle', body: 'eduLiveRoom.hostResults.lessonPlan.homeBody' },
 };
-
-const BUTTON_BASE = cn(
-  PRESS,
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-neo-lg border-[3px] px-3 text-center font-neo-display text-sm font-black normal-case shadow-hard transition-[transform,box-shadow] duration-150 hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none motion-reduce:transition-none @5xl/results:text-base'
-);
-const PRIMARY = cn(BUTTON_BASE, 'min-h-12 w-full border-neo-black bg-neo-lime text-neo-black text-base');
-const QUIET = cn(BUTTON_BASE, 'min-h-[52px] shrink-0 border-neo-black bg-neo-cream text-neo-black');
-
-/** The class-ready screen has its own calendar card, so only the rehearsal end and Teacher Home carry the invite here. */
-const INVITE_SOURCES: ReadonlySet<LessonPlanSource> = new Set(['practice_results', 'teacher_home']);
 
 type PlanClassroom = { name: string; joinCode: string };
 
@@ -62,14 +54,13 @@ export function LessonPlanPrompt({
 }) {
   const { user } = useAuth();
   const { t, language } = useLanguage();
-  const inputId = useId();
   const titleId = useId();
-  const [when, setWhen] = useState(() => toDatetimeLocal(defaultLessonAt(new Date())));
   const [status, setStatus] = useState<Status>('loading');
   const [errorKey, setErrorKey] = useState<ErrorKey>('error');
   const [savedAt, setSavedAt] = useState<Date | null>(null);
   const [classroom, setClassroom] = useState<PlanClassroom | null>(null);
   const [origin, setOrigin] = useState('');
+  const [bookings, setBookings] = useState(0);
   const lastAttempt = useRef<Date | null>(null);
   const shown = useRef(false);
   const everBooked = useRef(false);
@@ -117,7 +108,7 @@ export function LessonPlanPrompt({
       <div
         data-testid="lesson-plan-placeholder"
         aria-hidden="true"
-        className={cn('min-h-[220px] rounded-neo-lg border-[3px] border-neo-cream/50 edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface', className)}
+        className={cn('min-h-[410px] sm:min-h-[370px] rounded-neo-lg border-[3px] border-neo-cream/50 edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface', className)}
       />
     ) : null;
   }
@@ -149,6 +140,7 @@ export function LessonPlanPrompt({
       const stored = new Date(body.lessonAt);
       setSavedAt(stored);
       setStatus('saved');
+      setBookings((n) => n + 1);
       trackGrowthEvent('lesson_planned', { hours_ahead: Math.round((stored.getTime() - Date.now()) / 3_600_000), source });
     } catch {
       setErrorKey('error');
@@ -157,17 +149,17 @@ export function LessonPlanPrompt({
   };
 
   const saving = status === 'saving';
-  const picked = fromDatetimeLocal(when);
 
-  const showInvite = INVITE_SOURCES.has(source) && !!classroom && !!origin;
+  const showInvite = !!classroom && !!origin;
 
   return (
     <section
       data-testid="lesson-plan"
       aria-labelledby={titleId}
       aria-busy={saving}
-      className={cn(NB_PANEL_POP.cyan, 'flex flex-col gap-3 p-4 @5xl/results:p-5', className)}
+      className={cn(NB_PANEL_POP.cyan, 'relative flex flex-col gap-3 p-4 @5xl/results:p-5', className)}
     >
+      {bookings > 0 && status === 'saved' ? <CelebrationBurst playing burstKey={bookings} variant="sparkle" /> : null}
       <div className="flex items-start gap-3">
         <span className={cn(NB_ICON_TILE, NB_BLOCK.cyan)} aria-hidden="true">
           <CalendarClock className="size-5" />
@@ -207,40 +199,7 @@ export function LessonPlanPrompt({
         </div>
       ) : (
         <>
-          <button
-            type="button"
-            data-testid="lesson-plan-tomorrow"
-            disabled={saving}
-            onClick={() => save(defaultLessonAt(new Date()))}
-            className={PRIMARY}
-          >
-            {saving ? <Loader2 className="size-4 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <BellRing className="size-4 shrink-0" aria-hidden="true" />}
-            {t(`${K}.tomorrow`)}
-          </button>
-
-          <div className="flex flex-col gap-1">
-            <label htmlFor={inputId} className="font-neo-body text-xs font-bold text-neo-cream/80 edu-sky:text-edu-ink/80">
-              {t(`${K}.pickLabel`)}
-            </label>
-            <div className="flex flex-wrap gap-2">
-              <input
-                id={inputId}
-                type="datetime-local"
-                value={when}
-                onChange={(e) => setWhen(e.target.value)}
-                className={cn(NB_INPUT, 'min-w-0 grow basis-48 text-sm shadow-hard [color-scheme:light] w-auto')}
-              />
-              <button
-                type="button"
-                data-testid="lesson-plan-remind"
-                disabled={saving || !picked}
-                onClick={() => picked && save(picked)}
-                className={QUIET}
-              >
-                {t(`${K}.remind`)}
-              </button>
-            </div>
-          </div>
+          <LessonDayPicker language={language} timezone={timezone} saving={saving} onPick={(at) => void save(at)} t={t} />
 
           {status === 'error' && (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -262,6 +221,8 @@ export function LessonPlanPrompt({
           )}
         </>
       )}
+
+      {source === 'practice_results' || bookedOnly || status === 'saved' ? null : <ClassLinkEmailRow classroomId={classroomId} source={source} t={t} />}
     </section>
   );
 }

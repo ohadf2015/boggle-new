@@ -11,6 +11,22 @@ export function defaultLessonAt(now: Date): Date {
   return defaultFirstGameStart(now);
 }
 
+const SUNDAY_WEEK_ZONES = new Set(['Asia/Jerusalem', 'Asia/Tel_Aviv']);
+
+/** The next school days at the lesson time, 9:00 until the teacher sets one. Israeli schools rest Friday and Saturday. */
+export function nextLessonDays(now: Date, { language, timezone, time = '', count = 3 }: { language: string; timezone?: string | null; time?: string; count?: number }): Date[] {
+  const rest = language === 'he' || (timezone && SUNDAY_WEEK_ZONES.has(timezone)) ? [5, 6] : [6, 0];
+  const typed = /^(\d{2}):(\d{2})$/.exec(time);
+  const days: Date[] = [];
+  for (let ahead = 1; days.length < count; ahead += 1) {
+    const day = defaultLessonAt(new Date(now.getFullYear(), now.getMonth(), now.getDate() + ahead - 1));
+    if (rest.includes(day.getDay())) continue;
+    if (typed) day.setHours(Number(typed[1]), Number(typed[2]));
+    days.push(day);
+  }
+  return days;
+}
+
 export type LessonAtCheck = { ok: true } | { ok: false; reason: 'invalid' | 'too_soon' | 'too_far' };
 
 export function validateLessonAt(lessonAt: Date, now: Date): LessonAtCheck {

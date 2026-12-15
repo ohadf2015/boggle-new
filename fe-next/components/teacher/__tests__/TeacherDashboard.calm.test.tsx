@@ -29,6 +29,7 @@ vi.mock('@/hooks/useClassStudentPreview', () => ({ useClassStudentPreview: () =>
 vi.mock('@/hooks/useStudentProgressMetrics', () => ({ useStudentProgressMetrics: () => ({ students: [], isLoading: true, error: null, refresh: vi.fn() }) }));
 vi.mock('@/hooks/useVocabularyLesson', () => ({ useLessons: () => ({ lessons: [], isLoading: false, error: null }) }));
 
+vi.mock('../home/HomeSupplyLinks', () => ({ HomeSupplyLinks: () => <div data-testid="home-supplies" /> }));
 import TeacherDashboard from '../TeacherDashboard';
 
 const CLASS_A = { id: 'c5b', name: '5B - English', member_count: 28, join_code: 'K7Q2', language: 'en' };
@@ -90,7 +91,7 @@ describe('Teacher Home: one primary, chunky blocks', () => {
     expect(within(screen.getByTestId('home-hero')).getByRole('button', { name: 'eduShell.home.switchClass' })).toBeInTheDocument();
     const rail = screen.getByTestId('home-session-rail');
     const after = Array.from(home.children).slice(Array.from(home.children).indexOf(rail) + 1);
-    expect(after.every((el) => ['home-footer'].includes(el.getAttribute('data-testid') ?? ''))).toBe(true);
+    expect(after.every((el) => ['home-footer', 'home-supplies'].includes(el.getAttribute('data-testid') ?? ''))).toBe(true);
     expect(limeFills(home)).toEqual([screen.getByTestId('home-start-live')]);
   });
 
@@ -135,5 +136,23 @@ describe('Teacher Home: one primary, chunky blocks', () => {
     expect(screen.getByTestId('home-weekly-reports').closest('.max-lg\\:hidden')).toBeNull();
     expect(screen.getByTestId('home-desk-board')).toContainElement(screen.getByTestId('home-weekly-reports'));
     expect(screen.getByTestId('dashboard-pro-offer').closest('.max-lg\\:hidden')).toBeNull();
+  });
+
+  it('Given a class nobody has joined, Then weekly numbers, seat meters, supplies and the Pro card wait until a student is in', () => {
+    classroomsState = { ...classroomsState, classrooms: [{ ...CLASS_A, member_count: 0 }] };
+    render(<TeacherDashboard />);
+    expect(screen.queryByTestId('classroom-week-section')).toBeNull();
+    expect(screen.queryByTestId('home-footer')).toBeNull();
+    expect(screen.queryByTestId('home-supplies')).toBeNull();
+    expect(screen.queryByTestId('dashboard-pro-offer')).toBeNull();
+    expect(screen.getByTestId('home-session-rail')).toBeInTheDocument();
+  });
+
+  it('Given a class with students, Then the weekly numbers, seat meters and the Pro card are there', () => {
+    render(<TeacherDashboard />);
+    expect(screen.getByTestId('classroom-week-section')).toBeInTheDocument();
+    expect(screen.getByTestId('home-supplies')).toBeInTheDocument();
+    expect(screen.getByTestId('home-footer')).toBeInTheDocument();
+    expect(screen.getByTestId('dashboard-pro-offer')).toBeInTheDocument();
   });
 });

@@ -33,7 +33,7 @@ export interface ClassSetupInviteViewProps {
   onOpenProjector: () => void;
   /** Quiet rehearse-with-bots door; shown only before anyone joins. */
   rehearse?: ReactNode;
-  /** The same private practice as a big button, offered on the first question. */
+  /** The same private practice as a big button, under the lesson day for a teacher preparing alone. */
   tryAsStudent?: ReactNode;
   words?: ReactNode;
   /** The word list needs the teacher (a paste error): its fold opens by itself. */
@@ -204,7 +204,7 @@ export function ClassSetupInviteView({ classroom, roster, joinUrl, displayHost, 
 
       {asking ? null : (
         <div data-testid="setup-quiet-links" className="flex flex-wrap items-center justify-center gap-2 lg:col-span-2">
-          {studentsIn ? null : rehearse}
+          {studentsIn || actionsHidden ? null : rehearse}
           {actionsHidden ? (
             <button type="button" data-testid="setup-together-back" onClick={() => chooseTogether('now')} className={QUIET_LINK}>
               {t('eduShell.setup.guide.back')}
