@@ -189,23 +189,10 @@ export async function registerAllCronJobs(): Promise<void> {
     await runDictionaryHealing();
   });
 
-  // Hourly tick: smart per-user scheduler picks recipients whose typical
-  // play-time + 30 min lands inside the current hour window. Each user
-  // sees at most one push per day (last_daily_push_sent_at dedup).
-  await registerCronJob('daily-challenge-reminder', '0 * * * *', async () => {
-    const { sendDailyChallengeReminders } = await import('../services/dailyChallengeReminder');
-    await sendDailyChallengeReminders();
-  });
-
-  // Hourly re-engagement email. Recipient query self-filters by local time
-  // (7–9 AM), so an hourly tick covers all timezones. MUST stay in parity with
-  // the node-cron path (cronScheduler.startReengagementEmailCron) — omitting it
-  // here silently disabled re-engagement email whenever USE_BULLMQ=true.
-  await registerCronJob('reengagement-email', '0 * * * *', async () => {
-    const { runReengagementEmailBatch } = await import('@/lib/reengagementEmail');
-    const result = await runReengagementEmailBatch();
-    logger.info('BULLMQ', 'Re-engagement email complete', result);
-  });
+  // pg_cron triggers these two over HTTP; a repeatable entry left in Redis would send them twice.
+  for (const name of ['daily-challenge-reminder', 'reengagement-email']) {
+    await cronQueue?.removeJobScheduler(name);
+  }
 }
 
 /**

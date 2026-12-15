@@ -570,41 +570,6 @@ export async function triggerSeasonReset(): Promise<{
 }
 
 /**
- * Start Re-engagement Email cron
- * Runs every hour to send "first letter hint" emails to inactive daily challenge players.
- * The recipient query filters by local time (7-9 AM), so hourly runs cover all timezones.
- */
-export function startReengagementEmailCron() {
-  const task = cron.schedule('0 * * * *', async () => {
-    await withCronLock('cron:reengagement-email', 5 * 60 * 1000, async () => {
-      logger.info('CRON', 'Starting re-engagement email send...');
-      const startTime = Date.now();
-
-      try {
-        const { runReengagementEmailBatch } = await import('@/lib/reengagementEmail');
-        const { sent, failed, total } = await runReengagementEmailBatch();
-
-        if (total === 0) {
-          logger.info('CRON', 'Re-engagement: no eligible recipients');
-          return;
-        }
-
-        const duration = Date.now() - startTime;
-        logger.info('CRON', `Re-engagement email complete in ${duration}ms`, { sent, failed, total });
-      } catch (error) {
-        const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-        logger.error('CRON', 'Re-engagement email failed', { error: errorMsg });
-      }
-    });
-  }, {
-    timezone: 'UTC',
-  });
-
-  logger.info('CRON', 'Re-engagement email cron started (runs hourly)');
-  return task;
-}
-
-/**
  * Start all cron jobs
  * Called from server startup
  */
@@ -684,9 +649,6 @@ export function startAllCronJobs(): ScheduledTask[] {
 
   // Dictionary healing sweep (03:30 UTC) — demotes any promoted slurs
   tasks.push(startDictionaryHealingCron());
-
-  // Re-engagement emails (hourly — filters by local time 7-9 AM)
-  tasks.push(startReengagementEmailCron());
 
   // Season reset (daily 00:05 UTC, no-op when no expired seasons)
   tasks.push(startSeasonResetCron());
