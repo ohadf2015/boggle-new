@@ -17,17 +17,12 @@ afterEach(() => {
 });
 
 describe('<HomeNextLesson>', () => {
-  it('Given a class with no students, When Home shows it, Then "send me my class link" leads, above the lesson ask', () => {
-    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
-    render(<HomeNextLesson classroomId="c1" memberCount={0} />);
-    const card = screen.getByTestId('send-class-link');
-    expect(card.compareDocumentPosition(screen.getByTestId('lesson-plan-placeholder')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it('Given a class with students, When Home shows it, Then there is no class-link ask', () => {
-    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
-    render(<HomeNextLesson classroomId="c1" memberCount={3} />);
-    expect(screen.queryByTestId('send-class-link')).toBeNull();
+  it('Given a class with no students, When Home shows it, Then there is one next-lesson card, with the class link inside it', async () => {
+    vi.stubGlobal('fetch', lessonAt(null));
+    const { container } = render(<HomeNextLesson classroomId="c1" memberCount={0} />);
+    const card = await screen.findByTestId('lesson-plan');
+    expect(container.querySelectorAll('section')).toHaveLength(1);
+    expect(card).toContainElement(screen.getByTestId('class-link-email'));
   });
 
   it('Given a class with no students, When it mounts before the saved plan arrives, Then it holds the card space so the desk under it does not jump', () => {
@@ -45,7 +40,7 @@ describe('<HomeNextLesson>', () => {
   it('Given a class with no students and no plan, When the plan resolves, Then the reminder prompt is offered', async () => {
     vi.stubGlobal('fetch', lessonAt(null));
     render(<HomeNextLesson classroomId="c1" memberCount={0} />);
-    expect(await screen.findByTestId('lesson-plan-tomorrow')).toBeInTheDocument();
+    expect(await screen.findByTestId('lesson-plan-day-0')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'eduLiveRoom.hostResults.lessonPlan.homeTitle' })).toBeInTheDocument();
   });
 
@@ -53,7 +48,7 @@ describe('<HomeNextLesson>', () => {
     vi.stubGlobal('fetch', lessonAt(new Date(Date.now() + 86_400_000).toISOString()));
     render(<HomeNextLesson classroomId="c1" memberCount={0} />);
     expect(await screen.findByTestId('lesson-plan-saved')).toBeInTheDocument();
-    expect(screen.queryByTestId('lesson-plan-tomorrow')).toBeNull();
+    expect(screen.queryByTestId('lesson-plan-day-0')).toBeNull();
   });
 
   it('Given a class with students and nothing booked, When the plan resolves, Then nothing renders (no ask for a running class)', async () => {
@@ -70,7 +65,7 @@ describe('<HomeNextLesson>', () => {
     render(<HomeNextLesson classroomId="c1" memberCount={12} />);
     expect(await screen.findByTestId('lesson-plan-saved')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'eduLiveRoom.hostResults.lessonPlan.nextTitle' })).toBeInTheDocument();
-    expect(screen.queryByTestId('lesson-plan-tomorrow')).toBeNull();
+    expect(screen.queryByTestId('lesson-plan-day-0')).toBeNull();
   });
 
   it('Given a member count that is not known yet, When it mounts, Then nothing renders', () => {

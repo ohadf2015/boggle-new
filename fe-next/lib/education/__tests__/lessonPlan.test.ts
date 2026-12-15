@@ -5,6 +5,7 @@ import {
   defaultLessonAt,
   formatLessonTime,
   isReminderDue,
+  nextLessonDays,
   validateLessonAt,
 } from '../lessonPlan';
 
@@ -96,5 +97,28 @@ describe('formatLessonTime', () => {
 
   it('given Hebrew, when formatted, then uses the Hebrew weekday', () => {
     expect(formatLessonTime(at, 'Asia/Jerusalem', 'he')).toMatch(/חמישי/);
+  });
+});
+
+describe('nextLessonDays', () => {
+  const days = (now: Date, opts: Parameters<typeof nextLessonDays>[1]) => nextLessonDays(now, opts).map((d) => [d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()]);
+
+  it('given a Friday, when a Monday-to-Friday teacher plans, then the weekend is never offered', () => {
+    expect(days(new Date(2026, 11, 18, 16, 0), { language: 'en' })).toEqual([[12, 21, 9, 0], [12, 22, 9, 0], [12, 23, 9, 0]]);
+  });
+
+  it.each([
+    ['Hebrew', { language: 'he' }],
+    ['an Israeli timezone', { language: 'en', timezone: 'Asia/Jerusalem' }],
+  ])('given a Thursday, when the teacher uses %s, then Friday and Saturday are skipped and Sunday is a school day', (_label, opts) => {
+    expect(days(new Date(2026, 11, 17, 20, 0), opts)[0]).toEqual([12, 20, 9, 0]);
+  });
+
+  it('given the teacher set the lesson time, when days are listed, then every day carries it', () => {
+    expect(days(new Date(2026, 11, 15, 20, 0), { language: 'en', time: '13:45' })).toEqual([[12, 16, 13, 45], [12, 17, 13, 45], [12, 18, 13, 45]]);
+  });
+
+  it('given a half-typed time, when days are listed, then they fall back to 9:00', () => {
+    expect(days(new Date(2026, 11, 15, 20, 0), { language: 'en', time: '' })[0]).toEqual([12, 16, 9, 0]);
   });
 });

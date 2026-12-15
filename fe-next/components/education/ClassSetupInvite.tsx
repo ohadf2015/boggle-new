@@ -12,7 +12,6 @@ import { useLessons } from '@/hooks/useVocabularyLesson';
 import { useClassrooms } from '@/hooks/useClassroom';
 import { getClassroom } from '@/lib/supabase/education/classrooms';
 import { getLesson } from '@/lib/supabase/education/lessons';
-import { countClassroomsLessonAssignments } from '@/lib/supabase/education/assignments';
 import { createdClassroom } from '@/lib/education/createdClassroomHandoff';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { useTeacherActivationProgress } from '@/hooks/useTeacherActivationProgress';
@@ -34,7 +33,7 @@ import { SavedListCard } from '@/components/teacher/setup/SavedListCard';
 import { useSavedList } from '@/components/teacher/setup/useSavedList';
 import { firstGameIntent, readPasted, sameWords, type FirstGameChoice } from '@/components/teacher/setup/firstGameLaunch';
 import { ClassCreatedAsk } from '@/components/education/ClassCreatedAsk';
-import { ClassSetupInvitePlan } from '@/components/education/ClassSetupInvitePlan';
+import { LessonPlanPrompt } from '@/components/education/LessonPlanPrompt';
 import { useInviteShare } from './useInviteShare';
 import { useDay0Start } from './ClassSetupInviteDay0';
 import { NB_BLOCK, NB_PRIMARY } from '@/components/teacher/nb/nbStyles';
@@ -178,7 +177,6 @@ function InviteReady({ classroom, packKey, lessonId, t, language }: InviteReadyP
   const startHref = `/${language}/education/classroom-game?flow=${QUICK_LAUNCH_FLOW}`;
   const day0 = useDay0Start({ language, teacherId: user?.id, classroomId: classroom.id });
   const firstGame = useFirstGame({ classroom, packKey, lessonId, t, language, onStarted: day0.onStart });
-  const hasWordList = useClassHasWordList(classroom.id, Boolean(lessonId));
 
   return (
     <>
@@ -198,24 +196,7 @@ function InviteReady({ classroom, packKey, lessonId, t, language }: InviteReadyP
         tryAsStudent={rehearse(TRY_HERO)}
         onTogetherChoice={(choice) => trackGrowthEvent('class_ready_together', { choice })}
         plan={
-          <ClassSetupInvitePlan
-            classroomId={classroom.id}
-            calendar={
-              origin && joinUrl
-                ? {
-                    classroom,
-                    joinUrl,
-                    origin,
-                    language,
-                    onSendHomeLink: hasWordList
-                      ? () => void share('native', { url: joinUrl, text: t('teacher.classroom.shareInviteText', { name: classroom.name, code: classroom.join_code }) })
-                      : undefined,
-                  }
-                : null
-            }
-            t={t}
-            className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-xl"
-          />
+          <LessonPlanPrompt classroomId={classroom.id} source="class_setup" reserveSpace className="lg:mx-auto lg:w-full lg:max-w-xl" />
         }
         footer={
           day0.bridge ? null : <ClassCreatedAsk
@@ -232,26 +213,6 @@ function InviteReady({ classroom, packKey, lessonId, t, language }: InviteReadyP
       {projectorOpen ? <HqProjectorSheet classroom={classroom} onClose={() => setProjectorOpen(false)} /> : null}
     </>
   );
-}
-
-/**
- * True when the class has a word list students can practise. Known at once right after
- * the class is made (lessonId in the URL); a return visit from the calendar Start link or
- * a reminder email carries only classroomId, so read it once. Unknown or failed: false.
- */
-function useClassHasWordList(classroomId: string, known: boolean): boolean {
-  const [found, setFound] = useState(false);
-  useEffect(() => {
-    if (known) return;
-    let live = true;
-    void countClassroomsLessonAssignments([classroomId]).then((count) => {
-      if (live) setFound((count ?? 0) > 0);
-    });
-    return () => {
-      live = false;
-    };
-  }, [classroomId, known]);
-  return known || found;
 }
 
 async function lessonExists(id: string): Promise<boolean> {

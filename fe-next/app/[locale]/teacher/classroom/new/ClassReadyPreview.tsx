@@ -14,7 +14,7 @@ import { MIN_PASTED_WORDS } from '@/components/teacher/dashboard/quickLaunchInte
 import { FirstGameWords, PlayNowButton } from '@/components/teacher/setup/FirstGameWords';
 import { readPasted } from '@/components/teacher/setup/firstGameLaunch';
 import { packsForLanguage } from '@/components/teacher/setup/starterPackPick';
-import { ClassSetupInvitePlan } from '@/components/education/ClassSetupInvitePlan';
+import { LessonPlanPrompt } from '@/components/education/LessonPlanPrompt';
 import { NB_BLOCK, NB_LINK, NB_PRIMARY } from '@/components/teacher/nb/nbStyles';
 import { cn } from '@/lib/utils';
 
@@ -48,14 +48,7 @@ export default function ClassReadyPreview() {
           reduced={false}
           onShare={() => toast('Preview: share')}
           onOpenProjector={() => toast('Preview: projector')}
-          plan={
-            <ClassSetupInvitePlan
-              classroomId="preview"
-              calendar={origin ? { classroom: { id: 'preview', ...CLASSROOM }, joinUrl: classroomJoinUrl(origin, language, CLASSROOM.join_code), origin, language } : null}
-              t={t}
-              className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-xl"
-            />
-          }
+          plan={<LessonPlanPrompt classroomId="preview" source="class_setup" reserveSpace className="lg:mx-auto lg:w-full lg:max-w-xl" />}
           words={
             <FirstGameWords
               text={text}

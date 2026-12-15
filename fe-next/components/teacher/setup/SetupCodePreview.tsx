@@ -14,7 +14,7 @@ export function SetupCodePreview({ name, t }: { name: string; t: T }) {
     <div
       data-testid="setup-code-preview"
       aria-hidden="true"
-      className="edu-card flex flex-wrap items-center justify-between gap-3 p-4 sm:gap-x-6 sm:p-5"
+      className="edu-card flex max-sm:hidden flex-wrap items-center justify-between gap-3 p-4 sm:gap-x-6 sm:p-5"
     >
       <div className="min-w-[12rem] flex-1">
         <p className="font-neo-body text-xs font-black uppercase tracking-wide text-edu-ink/75 sm:text-sm">{t('eduShell.setup.joinCode')}</p>
