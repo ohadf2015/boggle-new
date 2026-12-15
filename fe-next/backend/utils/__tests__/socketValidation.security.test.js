@@ -97,47 +97,28 @@ describe('Security - Input Validation', () => {
   });
 
   describe('Avatar Schema Validation', () => {
-    it('should reject emoji bombs (excessive emojis)', () => {
-      const emojiBomb = '😀'.repeat(10);
-      const result = avatarSchema.safeParse({
-        emoji: emojiBomb,
-        color: '#FF5733'
-      });
-      expect(result.success).toBe(false);
-    });
+    // Emoji avatars were removed (#2539). Old clients may still send emoji and
+    // color, so the schema must strip them: nothing from those fields, emoji
+    // bombs and zero-width-joiner floods included, can reach storage or peers.
+    const legacyPayloads = [
+      '\u{1F600}'.repeat(10),
+      '\u{1F468}' + '\u200D'.repeat(10) + '\u{1F469}',
+      '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}',
+      '\u{1F44D}\u{1F3FB}',
+    ];
 
-    it('should reject excessive zero-width joiners', () => {
-      const zwjBomb = '👨' + '\u200D'.repeat(10) + '👩';
-      const result = avatarSchema.safeParse({
-        emoji: zwjBomb,
-        color: '#FF5733'
-      });
-      expect(result.success).toBe(false);
-    });
-
-    it('should accept simple emojis and emojis with skin tone modifiers', () => {
-      // Only emojis with max 4 codepoints are accepted
-      // Complex family emojis (👨‍👩‍👧) have 5+ codepoints and are rejected to prevent emoji bombs
-      const validEmojis = ['😀', '👍', '👍🏻', '🎮'];
-      validEmojis.forEach(emoji => {
-        const result = avatarSchema.safeParse({
-          emoji,
-          color: '#FF5733'
-        });
+    legacyPayloads.forEach((emoji, i) => {
+      it(`should strip legacy emoji and color fields (payload ${i + 1})`, () => {
+        const result = avatarSchema.safeParse({ emoji, color: '#FF5733' });
         expect(result.success).toBe(true);
+        expect(result.data).not.toHaveProperty('emoji');
+        expect(result.data).not.toHaveProperty('color');
       });
     });
 
-    it('should reject complex ZWJ sequences to prevent emoji bombs', () => {
-      // These emojis have 5+ codepoints and are intentionally rejected
-      const complexEmojis = ['👨‍👩‍👧', '👨‍👩‍👧‍👦'];
-      complexEmojis.forEach(emoji => {
-        const result = avatarSchema.safeParse({
-          emoji,
-          color: '#FF5733'
-        });
-        expect(result.success).toBe(false);
-      });
+    it('should reject a malformed customAvatar', () => {
+      const result = avatarSchema.safeParse({ customAvatar: { base: '<script>' } });
+      expect(result.success).toBe(false);
     });
   });
 
