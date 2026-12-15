@@ -29,7 +29,7 @@ Turns out multiplayer word battles are a completely different sport from playing
       },
       {
         title: 'Understand what you are actually competing over',
-        content: `In a LexiClash multiplayer room, everyone plays the same grid, at the same time, against the same clock. Two to twenty players, one shared board, zero mercy.
+        content: `In a LexiClash multiplayer room, everyone plays the same grid, at the same time, against the same clock. From two players up to 50 players, one shared board, zero mercy.
 
 That single fact changes everything. You are not competing against the grid. You are competing against everyone else's speed on the grid. The words are a shared resource — the obvious ones get found by multiple people, and when two players submit the same word, both get credit but speed becomes the tiebreaker. Sitting on a word you found early is like leaving money on the table.
 
