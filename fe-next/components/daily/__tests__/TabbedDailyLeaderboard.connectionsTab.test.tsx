@@ -75,8 +75,8 @@ describe('TabbedDailyLeaderboard — Connections tab', () => {
             ownRank: 1,
             leaderboard: [
               {
-                rank_position: 1, display_name: 'BridgeBuilder', avatar_emoji: '🦊',
-                avatar_color: '#fff', avatar_image: null, custom_avatar: null,
+                rank_position: 1, display_name: 'BridgeBuilder',
+                avatar_color: '#fff', custom_avatar: null,
                 score: 500, time_taken_seconds: 95, streak: 4, puzzles_solved: 5,
                 language: 'en',
               },

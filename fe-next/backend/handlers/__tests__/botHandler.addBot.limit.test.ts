@@ -86,7 +86,7 @@ describe('botHandler.addBot - bot count cap', () => {
     mockCheckRateLimit.mockReturnValue(true);
     mockIsInProgress.mockReturnValue(false);
     mockGetGameBySocketId.mockReturnValue('GAME1');
-    mockAddBot.mockReturnValue({ id: 'bot-x', username: 'BotX', difficulty: 'medium', avatar: { emoji: '🤖' } });
+    mockAddBot.mockReturnValue({ id: 'bot-x', username: 'BotX', difficulty: 'medium', avatar: {} });
   });
 
   it(`allows adding a bot when the room has fewer than ${MAX_BOTS_PER_ROOM} bots`, () => {

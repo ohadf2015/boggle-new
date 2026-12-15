@@ -19,32 +19,30 @@ describe('savePendingOnboardingProfile', () => {
     vi.restoreAllMocks();
   });
 
-  it('persists displayName, avatarId and nameEdited into the onboarding blob', () => {
-    savePendingOnboardingProfile({ displayName: 'Zelda', avatarId: 'custom', nameEdited: true });
+  it('persists displayName and nameEdited into the onboarding blob', () => {
+    savePendingOnboardingProfile({ displayName: 'Zelda', nameEdited: true });
 
     const data = getOnboardingData();
     expect(data?.displayName).toBe('Zelda');
-    expect(data?.avatarId).toBe('custom');
     expect(data?.nameEdited).toBe(true);
   });
 
   it('does NOT mark onboarding complete (abandon-safe)', () => {
-    savePendingOnboardingProfile({ displayName: 'Link', avatarId: 'custom', nameEdited: false });
+    savePendingOnboardingProfile({ displayName: 'Link', nameEdited: false });
 
     expect(hasCompletedOnboarding()).toBe(false);
     expect(isFirstTimeUser()).toBe(true);
   });
 
   it('preserves an existing selectedMode/completedAt when re-saving', () => {
-    markOnboardingComplete({ avatarId: 'a1', displayName: 'Old', selectedMode: 'multi' });
+    markOnboardingComplete({ displayName: 'Old', selectedMode: 'multi' });
     const before = getOnboardingData();
     expect(before?.selectedMode).toBe('multi');
 
-    savePendingOnboardingProfile({ displayName: 'New', avatarId: 'custom', nameEdited: true });
+    savePendingOnboardingProfile({ displayName: 'New', nameEdited: true });
 
     const after = getOnboardingData();
     expect(after?.displayName).toBe('New');
-    expect(after?.avatarId).toBe('custom');
     expect(after?.nameEdited).toBe(true);
     expect(after?.selectedMode).toBe('multi'); // carried over, not clobbered
     expect(after?.completedAt).toBe(before?.completedAt);

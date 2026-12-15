@@ -8,7 +8,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import AvatarRenderer from '@/components/avatar/AvatarRenderer';
-import { DEFAULT_AVATAR_CONFIG, type CustomAvatarConfig } from '@/shared/types/customAvatar';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { getStoredCustomAvatar } from '@/utils/profileStorage';
 import { RARITY_TOKENS } from '@/lib/avatar/rarity';
 import { RarityChip } from '@/components/progression/RarityChip';
@@ -42,9 +43,9 @@ export default function ChestPartPrize({ drop, source, autoReveal = false }: Che
   const tracked = useRef(false);
 
   const config = useMemo<CustomAvatarConfig>(() => {
-    const own = (profile?.avatar_config as CustomAvatarConfig | null | undefined) ?? getStoredCustomAvatar() ?? DEFAULT_AVATAR_CONFIG;
+    const own = resolveAvatarConfig((profile?.avatar_config as CustomAvatarConfig | null | undefined) ?? getStoredCustomAvatar(), profile?.id ?? 'guest');
     return { ...own, [drop.category]: drop.partId } as CustomAvatarConfig;
-  }, [profile?.avatar_config, drop.category, drop.partId]);
+  }, [profile?.avatar_config, profile?.id, drop.category, drop.partId]);
 
   const name = t(`revealUnlock.parts.${drop.partId}`, t(chestPartNameKey(drop), t(`avatarBuilder.${drop.category === 'accessory' ? 'accessories' : drop.category}`)));
 

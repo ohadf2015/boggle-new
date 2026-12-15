@@ -77,7 +77,7 @@ export interface WordFeedback {
   /** Name of the player who found this word first (for foundByOther type) */
   foundBy?: string;
   /** Avatar of the first finder */
-  foundByAvatar?: { customAvatar?: CustomAvatarConfig; avatarImage?: string } | null;
+  foundByAvatar?: { customAvatar?: CustomAvatarConfig } | null;
   /** Whether this word is from lesson vocabulary (classroom games) */
   fromLesson?: boolean;
   /** Word rarity classification for bonus display */
@@ -322,7 +322,6 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
                   {visibleFeedback?.type === 'foundByOther' && (
                     <Avatar
                       customAvatar={visibleFeedback?.foundByAvatar?.customAvatar}
-                      avatarImage={visibleFeedback?.foundByAvatar?.avatarImage}
                       userId={visibleFeedback?.foundBy}
                       size="sm"
                     />

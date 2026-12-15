@@ -99,9 +99,9 @@ describe('EduStudentLobby', () => {
     expect(screen.queryByTestId('edu-student-seat')).toBeNull();
   });
 
-  it('given an avatar that has not loaded, then each classmate circle still shows their initial', () => {
+  it('given classmates without a saved avatar, then each circle draws a generated one', () => {
     render(<EduStudentLobby {...base} />);
-    expect(screen.getAllByTestId('edu-student-mate-initial').map((n) => n.textContent)).toEqual(['N', 'I']);
+    for (const mate of screen.getAllByTestId('edu-student-mate')) expect(mate.querySelector('[data-testid^="mate-avatar-"]')).not.toBeNull();
   });
 
   it('given a big class, then the wall shows eleven faces and folds the rest into +N', () => {

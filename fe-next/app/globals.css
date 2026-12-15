@@ -1942,23 +1942,6 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     --radius-md: 8px;
     --radius-lg: 12px;
 
-    /* Avatar Color Palette */
-    --avatar-1: #ff6b6b;
-    --avatar-2: #4ecdc4;
-    --avatar-3: #45b7d1;
-    --avatar-4: #ffa07a;
-    --avatar-5: #98d8c8;
-    --avatar-6: #f7dc6f;
-    --avatar-7: #bb8fce;
-    --avatar-8: #85c1e2;
-    --avatar-9: #f8b739;
-    --avatar-10: #52b788;
-    --avatar-11: #ff8fab;
-    --avatar-12: #6bcf7f;
-    --avatar-13: #ffb347;
-    --avatar-14: #9d84b7;
-    --avatar-15: #ff6f61;
-
     /* ========================================
      BRAND COLORS - Social OAuth & Sharing
      ======================================== */
@@ -1996,27 +1979,6 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     --brand-telegram: #0088cc;
     --brand-telegram-hover: #0077b5;
     --brand-telegram-dark: #006699;
-
-    /* ========================================
-     AVATAR COLORS - Character-Specific
-     ======================================== */
-
-    /* Semantic character names referencing numeric avatars */
-    --avatar-broccoli-bob: var(--avatar-10);
-    --avatar-drippy-drop: var(--avatar-2);
-    --avatar-sunny-steve: var(--avatar-9);
-    --avatar-cloudy-carl: var(--avatar-8);
-    --avatar-octo-otto: var(--avatar-7);
-    --avatar-pizza-pete: var(--avatar-1);
-    --avatar-prickly-pat: var(--avatar-12);
-    --avatar-melon-molly: var(--avatar-11);
-    --avatar-avo-alex: var(--avatar-10);
-    --avatar-frosty-frank: var(--avatar-3);
-    --avatar-flaky-fred: var(--avatar-8);
-    --avatar-eggy-ed: var(--avatar-6);
-    --avatar-slimy-sam: var(--avatar-12);
-    --avatar-starry-stella: var(--avatar-9);
-    --avatar-shroom-shelly: var(--avatar-15);
 
     /* ========================================
      GRADIENT PRESETS - Rank & Stats

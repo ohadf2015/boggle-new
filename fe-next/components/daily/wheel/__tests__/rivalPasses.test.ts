@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { newlyPassedRivals, rivalKey } from '../useWheelRivals';
 
 const rival = (name: string, score: number, playerId: string | null = null, guestFingerprint: string | null = null) => ({
-  name, score, avatarImage: null, customAvatar: null, playerId, guestFingerprint,
+  name, score, customAvatar: null, playerId, guestFingerprint,
 });
 
 describe('newlyPassedRivals', () => {

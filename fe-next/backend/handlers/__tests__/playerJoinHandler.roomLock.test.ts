@@ -79,10 +79,6 @@ vi.mock('../../services/gameLifecycle/gameTimer', () => ({ startGameTimer: vi.fn
 
 vi.mock('../../modules/botManager', () => ({ cleanupGameBots: vi.fn() }));
 
-vi.mock('../../utils/gameUtils', () => ({
-  generateRandomAvatar: vi.fn().mockReturnValue({ color: 'blue', icon: 'cat' }),
-}));
-
 vi.mock('../../utils/logger', () => ({
   default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));
@@ -145,6 +141,7 @@ function roomGame(overrides: Record<string, unknown> = {}) {
   };
 }
 
+import { resolveAvatarConfig } from '../../../shared/utils/resolveAvatarConfig';
 import { emitError } from '../../utils/errorHandler';
 import { lockSeatsOf } from '../../modules/classroomLobbyLock';
 import { addSpectatorToGame } from '../../modules/gameStateManager';
@@ -283,5 +280,33 @@ describe('PlayerJoinHandler — classroom seat cap', () => {
 
     expect(addSpectatorToGame).toHaveBeenCalled();
     expect(io.emit).not.toHaveBeenCalledWith('classroomSeatCapReached', expect.anything());
+  });
+});
+
+describe('PlayerJoinHandler — seat avatar', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGetGameUsers.mockReturnValue([]);
+    mockGetActiveRooms.mockReturnValue([]);
+    mockGetSocketIdByUsername.mockReturnValue(undefined);
+    mockShouldSendGameState.mockReturnValue(false);
+    mockIsInProgress.mockReturnValue(false);
+    mockGetGame.mockReturnValue(roomGame());
+    mockCheckSeat.mockResolvedValue({ game: null, refused: false });
+  });
+
+  const seatedAvatar = () => JSON.stringify(mockAddUserToGame.mock.calls[0]);
+
+  it('GIVEN no saved avatar WHEN a guest joins THEN the seat gets the face generated from their name', async () => {
+    const { join } = captureJoinHandler();
+    await join({ gameCode: 'ABC123', username: 'Friend' });
+    expect(seatedAvatar()).toContain(JSON.stringify(resolveAvatarConfig(null, 'Friend')));
+  });
+
+  it('GIVEN an old client that sends an emoji and a preset picture WHEN it joins THEN neither is stored', async () => {
+    const { join } = captureJoinHandler();
+    await join({ gameCode: 'ABC123', username: 'Friend', avatar: { emoji: 'OLD', color: '#111111', avatarImage: 'pizza-pete' } });
+    expect(seatedAvatar()).toContain('customAvatar');
+    expect(seatedAvatar()).not.toMatch(/OLD|pizza-pete|#111111/);
   });
 });

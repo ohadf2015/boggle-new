@@ -24,7 +24,7 @@ vi.mock('@/lib/supabase', () => ({ supabase: null }));
 import TabbedDailyLeaderboard from '../TabbedDailyLeaderboard';
 
 const entry = (rank: number, over: Record<string, unknown> = {}) => ({
-  rank, key: `k${rank}`, name: `P${rank}`, avatarEmoji: null, avatarColor: null, avatarImage: null, customAvatar: null,
+  rank, key: `k${rank}`, name: `P${rank}`, avatarColor: null, customAvatar: null,
   total: 100 - rank, byMode: { 'word-hunt': 100 - rank, 'word-wheel': 0, 'word-tower': 0, connections: 0 },
   towerHeightM: null, playedModes: ['word-hunt'], ...over,
 });

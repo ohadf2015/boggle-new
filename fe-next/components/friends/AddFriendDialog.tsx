@@ -165,8 +165,7 @@ export function AddFriendDialog({
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar
-                    avatarImage={searchUser.avatarImage}
-                    customAvatar={searchUser.customAvatar}
+                    customAvatar={searchUser.customAvatar} userId={searchUser.id}
                     size="md"
                   />
                   <div className="min-w-0">

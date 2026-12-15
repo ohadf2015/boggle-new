@@ -31,12 +31,12 @@ describe('ProjectorLessonClaims', () => {
   it('Given a student claims a word, When the event lands, Then its slot flips to the word with their avatar and name', () => {
     act(() => ingestLessonClaimsRound({ lessonClaims: { roundId: 4, total: 2, claimedCount: 0, slots: slots(2) } }));
     render(<ProjectorLessonClaims t={t} />);
-    act(() => ingestLessonClaim({ roundId: 4, index: 1, word: 'bloom', username: 'Maya', avatar: { emoji: '🐙' }, teamId: null, claimedCount: 1, total: 2, bonus: 3 }));
+    act(() => ingestLessonClaim({ roundId: 4, index: 1, word: 'bloom', username: 'Maya', avatar: {}, teamId: null, claimedCount: 1, total: 2, bonus: 3 }));
     const item = within(screen.getByTestId('projector-lesson-claims')).getAllByRole('listitem')[1];
     expect(item).toHaveAttribute('data-state', 'claimed');
     expect(item).toHaveTextContent('bloom');
     expect(item).toHaveTextContent('Maya');
-    expect(item).toHaveTextContent('🐙');
+    expect(item.querySelector('[data-testid="header-avatar"]')).not.toBeNull();
     expect(screen.getByTestId('projector-lesson-claims')).toHaveTextContent('education.race.claimedCount:{"claimed":1,"total":2}');
   });
 
@@ -51,7 +51,7 @@ describe('ProjectorLessonClaims', () => {
   it('Given a claimed word, When it lands, Then word and claimer share ONE line: the word never shrinks or truncates, only the name truncates', () => {
     act(() => ingestLessonClaimsRound({ lessonClaims: { roundId: 4, total: 1, claimedCount: 0, slots: [{ index: 0, first: 'T', length: 11, claim: null }] } }));
     render(<ProjectorLessonClaims t={t} />);
-    act(() => ingestLessonClaim({ roundId: 4, index: 0, word: 'THERMOMETER', username: 'Maximiliana-Josefina', avatar: { emoji: '🦊' }, teamId: null, claimedCount: 1, total: 1, bonus: 3 }));
+    act(() => ingestLessonClaim({ roundId: 4, index: 0, word: 'THERMOMETER', username: 'Maximiliana-Josefina', avatar: {}, teamId: null, claimedCount: 1, total: 1, bonus: 3 }));
     const face = screen.getByTestId('claim-tile-face');
     expect(face.className).toMatch(/\bflex-row\b/);
     expect(face.className).not.toMatch(/flex-col/);

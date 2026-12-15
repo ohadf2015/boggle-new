@@ -22,7 +22,6 @@ export interface LobbyUpdateData {
 export interface OpponentInfo {
   userId: string;
   displayName: string;
-  avatarUrl: string | null;
 }
 
 export interface DuelAcceptedData {

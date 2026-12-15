@@ -24,7 +24,7 @@ export const RAIDS = 'word_tower_raids';
 export const ESTATE_COLS =
   'player_id, coins, district, plots, shields, bricks, blueprints, raid_charges, last_tower, best_m, runs, updated_at';
 /** `avatar_config` is the profiles column (`custom_avatar` exists only on leaderboard views). */
-export const PROFILE_COLS = 'id, username, display_name, avatar_image, avatar_config, avatar_emoji, avatar_color';
+export const PROFILE_COLS = 'id, username, display_name, avatar_config';
 
 type Row = Record<string, unknown>;
 
@@ -177,7 +177,7 @@ export async function wreckedToday(db: Db, attackerId: string): Promise<Set<stri
 export interface PublicProfile {
   userId: string;
   displayName: string;
-  avatar: { avatarConfig: unknown; avatarEmoji: string | null; avatarColor: string | null; avatarImage: string | null };
+  avatar: { avatarConfig: unknown };
 }
 
 /**
@@ -205,9 +205,6 @@ export function profileView(id: string, p: Row | undefined): PublicProfile {
     displayName: humanName(p),
     avatar: {
       avatarConfig: p?.avatar_config ?? null,
-      avatarEmoji: (p?.avatar_emoji as string | null) ?? null,
-      avatarColor: (p?.avatar_color as string | null) ?? null,
-      avatarImage: (p?.avatar_image as string | null) ?? null,
     },
   };
 }

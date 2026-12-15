@@ -152,13 +152,6 @@ async function dispatchConnections({ sub, userId }: AwardHandlerArgs): Promise<R
     throw new AwardError('connections service unavailable', true);
   }
 
-  // Fetch the player's profile for avatar defaults.
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('avatar_emoji, avatar_color, avatar_image')
-    .eq('id', userId)
-    .single();
-
   // Delegate to the extracted persistence function. Sync is auth-only, so
   // always player_id; guests have no session and don't reach the sync endpoint.
   const result = await processConnectionsCompletion(payload, {
@@ -167,10 +160,6 @@ async function dispatchConnections({ sub, userId }: AwardHandlerArgs): Promise<R
     idVal: userId,
     userIdForRow: userId,
     guestIdForRow: null,
-    profile: profile
-      ? { avatar_emoji: profile.avatar_emoji, avatar_color: profile.avatar_color, avatar_image: profile.avatar_image }
-      : null,
-    avatarOverrides: {},
     admin: supabase,
   });
 

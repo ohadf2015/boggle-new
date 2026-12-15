@@ -17,8 +17,7 @@ import { customAvatarSchema } from '../../shared/types/customAvatar';
 
 const updateAvatarSchema = z.object({
   gameCode: z.string().min(1).max(20).optional(),
-  avatarImage: z.string().min(1).max(100).optional(),
-  customAvatar: customAvatarSchema.optional(),
+  customAvatar: customAvatarSchema.nullish(),
 });
 
 /**
@@ -39,7 +38,7 @@ function registerAvatarHandlers(io: Server, socket: Socket): void {
       return;
     }
 
-    const { avatarImage, customAvatar, gameCode: providedGameCode } = parsed.data;
+    const { customAvatar, gameCode: providedGameCode } = parsed.data;
     const gameCode = providedGameCode || getGameBySocketId(socket.id);
     const username = getUsernameBySocketId(socket.id);
 
@@ -54,21 +53,14 @@ function registerAvatarHandlers(io: Server, socket: Socket): void {
       return;
     }
 
-    // Update avatar in game state
+    if (!customAvatar) return;
+
     const player = game.users?.[username];
-    if (player && player.avatar) {
-      if (avatarImage) {
-        player.avatar.avatarImage = avatarImage;
-      }
-      if (customAvatar) {
-        player.avatar.customAvatar = customAvatar;
-      }
-    }
+    if (player) player.avatar = { customAvatar };
 
     // Broadcast to all room members
     broadcastToRoom(io, getGameRoom(gameCode), 'avatarUpdated', {
       username,
-      avatarImage,
       customAvatar,
     });
   });

@@ -24,10 +24,6 @@ export {
   // Word length settings
   MIN_WORD_LENGTH_OPTIONS,
   DEFAULT_MIN_WORD_LENGTH,
-  // Avatar constants
-  AVATAR_COLORS,
-  AVATAR_EMOJIS,
-  AVATAR_IMAGE_IDS,
   // Color mapping
   POINT_COLORS,
 } from '@/shared/constants/gameConstants';

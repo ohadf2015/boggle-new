@@ -78,7 +78,7 @@ describe('GhostRivalManager', () => {
           rival_id: 'rival-1',
           player_score: 100,
           rival_score: 120,
-          rival: { id: 'rival-1', username: 'RivalGuy', avatar_image: 'av.png', total_score: 500 },
+          rival: { id: 'rival-1', username: 'RivalGuy', total_score: 500 },
         },
         error: null,
       });
@@ -101,7 +101,7 @@ describe('GhostRivalManager', () => {
           rival_id: 'rival-1',
           player_score: 100,
           rival_score: 120,
-          rival: { id: 'rival-1', username: 'Player_0e5fc437', display_name: 'Julian Hulsman', avatar_image: 'av.png', total_score: 500 },
+          rival: { id: 'rival-1', username: 'Player_0e5fc437', display_name: 'Julian Hulsman', total_score: 500 },
         },
         error: null,
       });
@@ -114,7 +114,7 @@ describe('GhostRivalManager', () => {
       chain.single.mockResolvedValueOnce({
         data: {
           player_id: 'player-1', rival_id: 'rival-1', player_score: 0, rival_score: 0,
-          rival: { id: 'rival-1', username: 'Player_09e0d0a8', display_name: null, avatar_image: '', total_score: 0 },
+          rival: { id: 'rival-1', username: 'Player_09e0d0a8', display_name: null, total_score: 0 },
         },
         error: null,
       });
@@ -147,7 +147,7 @@ describe('GhostRivalManager', () => {
         .mockResolvedValueOnce({ data: null, error: null }) // no existing rivalry
         .mockResolvedValueOnce({ data: { total_score: 1000, language: 'he' }, error: null });
       chain.limit.mockResolvedValueOnce({
-        data: [{ id: 'r-he', username: 'HeRival', display_name: null, avatar_image: 'a.png', total_score: 1000, language: 'he' }],
+        data: [{ id: 'r-he', username: 'HeRival', display_name: null, total_score: 1000, language: 'he' }],
         error: null,
       });
 
@@ -163,7 +163,7 @@ describe('GhostRivalManager', () => {
       chain.limit
         .mockResolvedValueOnce({ data: [], error: null }) // no sv candidates
         .mockResolvedValueOnce({ // fallback: any language
-          data: [{ id: 'r-any', username: 'AnyRival', display_name: null, avatar_image: 'a.png', total_score: 1000, language: 'en' }],
+          data: [{ id: 'r-any', username: 'AnyRival', display_name: null, total_score: 1000, language: 'en' }],
           error: null,
         });
 
@@ -177,7 +177,7 @@ describe('GhostRivalManager', () => {
         .mockResolvedValueOnce({ data: null, error: null })
         .mockResolvedValueOnce({ data: { total_score: 1000, language: null }, error: null });
       chain.limit.mockResolvedValueOnce({
-        data: [{ id: 'r-any', username: 'AnyRival', display_name: null, avatar_image: 'a.png', total_score: 1000, language: 'en' }],
+        data: [{ id: 'r-any', username: 'AnyRival', display_name: null, total_score: 1000, language: 'en' }],
         error: null,
       });
 
@@ -240,7 +240,7 @@ describe('GhostRivalManager', () => {
         data: {
           player_score: 200,
           rival_score: 180,
-          rival: { id: 'r1', username: 'TestRival', avatar_image: 'img.png', total_score: 5000 },
+          rival: { id: 'r1', username: 'TestRival', total_score: 5000 },
         },
         error: null,
       });
@@ -257,7 +257,7 @@ describe('GhostRivalManager', () => {
       chain.single.mockResolvedValueOnce({
         data: {
           player_score: 200, rival_score: 180,
-          rival: { id: 'r1', username: 'Player_9662314e', display_name: 'Anja', avatar_image: 'img.png', total_score: 5000 },
+          rival: { id: 'r1', username: 'Player_9662314e', display_name: 'Anja', total_score: 5000 },
         },
         error: null,
       });

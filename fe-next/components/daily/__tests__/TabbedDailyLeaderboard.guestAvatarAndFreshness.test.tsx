@@ -44,12 +44,6 @@ vi.mock('framer-motion', () => {
   };
 });
 
-vi.mock('@/utils/avatarConfig', () => ({
-  AVATARS: [{ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }],
-  getAvatarPath: () => '/avatars/test.png',
-  getRandomAvatar: () => ({ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }),
-}));
-
 vi.mock('@/shared/utils', () => ({
   formatDistanceToNow: () => '5 minutes ago',
   getCountryFlag: (code: string | null | undefined) => (code ? `flag:${code.toUpperCase()}` : ''),
@@ -95,7 +89,6 @@ const participant = (over: Partial<DailyParticipant>): DailyParticipant => ({
   player_id: 'u1',
   guest_fingerprint: null,
   display_name: 'Player',
-  avatar_emoji: '🎯',
   avatar_color: '#FFE135',
   country_code: 'IL',
   language: 'he',
@@ -133,7 +126,6 @@ describe('TabbedDailyLeaderboard — guest avatars', () => {
             guest_fingerprint: 'fp-abc',
             display_name: 'Guest Player',
             custom_avatar: null,
-            avatar_image: null,
           })],
           totalPlayers: 1,
           totalSolved: 1,

@@ -28,7 +28,7 @@ vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: stri
 vi.mock('@/contexts/SoundEffectsContext', () => ({ useSoundEffects: () => ({ setGameActive: vi.fn() }) }));
 
 const authState = { isAuthenticated: true, hasProfile: true, loading: false };
-const profile = { id: 'player-123', display_name: 'P', avatar_emoji: '🎯', avatar_color: '#fff' };
+const profile = { id: 'player-123', display_name: 'P', avatar_color: '#fff' };
 vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
     profile: authState.isAuthenticated && authState.hasProfile ? profile : null,
@@ -59,7 +59,7 @@ vi.mock('@/utils/dailyChallenge/wordWheelGeneration', () => ({
 }));
 vi.mock('@/utils/dailyChallenge/guestPlayer', () => ({
   getGuestFingerprint: async () => 'guest-fp',
-  getGuestDailyPlayer: async () => ({ displayName: 'Guest', avatarEmoji: '🎯', avatarColor: '#fff' }),
+  getGuestDailyPlayer: async () => ({ displayName: 'Guest', avatarColor: '#fff' }),
 }));
 vi.mock('@/hooks/useInterstitialAd', () => ({ useInterstitialAd: () => ({ showInterstitial: () => Promise.resolve() }) }));
 vi.mock('@/hooks/useRewardedAd', () => ({

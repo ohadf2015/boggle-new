@@ -4,6 +4,7 @@ import React from 'react';
 import { useWinnerOnboarding } from '@/hooks/useWinnerOnboarding';
 import { useAuth } from '@/contexts/AuthContext';
 import WinnerOnboarding from '@/components/auth/WinnerOnboarding';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 
 /**
  * Wrapper component that manages winner onboarding modal
@@ -13,7 +14,7 @@ export default function WinnerOnboardingWrapper() {
   const { isOpen, onboardingData, isProcessing, completeOnboarding } = useWinnerOnboarding();
   const { profile } = useAuth();
 
-  if (!onboardingData) {
+  if (!onboardingData || !profile) {
     return null;
   }
 
@@ -22,8 +23,7 @@ export default function WinnerOnboardingWrapper() {
       isOpen={isOpen && !isProcessing}
       onComplete={completeOnboarding}
       initialName={onboardingData.initialName}
-      initialAvatarId={onboardingData.initialAvatarId}
-
+      initialAvatar={resolveAvatarConfig(profile.avatar_config, profile.id)}
       trigger={onboardingData.trigger}
     />
   );

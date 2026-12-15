@@ -19,7 +19,6 @@ function Face({ entry, slot, size, className = '' }: { entry: MergedLeaderboardE
       slotKey={`${slot}-${entry.key ?? entry.rank}`}
       userId={entry.key ?? entry.name}
       customAvatar={(entry.customAvatar as CustomAvatarConfig | null) ?? null}
-      avatarImage={entry.avatarImage}
       pixelSize={size}
       className={className}
     />

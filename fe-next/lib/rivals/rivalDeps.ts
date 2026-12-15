@@ -32,7 +32,7 @@ export function rivalDeps(db: SupabaseClient, onError?: RivalDeps['onError']): R
     async profiles(ids) {
       const { data, error } = await db
         .from('profiles')
-        .select('id, username, display_name, chosen_title, current_level, avatar_config, avatar_image, country_code, language, last_seen_at')
+        .select('id, username, display_name, chosen_title, current_level, avatar_config, country_code, language, last_seen_at')
         .in('id', ids.slice(0, PROFILE_LIMIT))
         .eq('is_test_account', false);
       if (error) throw new Error(error.message);

@@ -166,7 +166,7 @@ const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, entry }) =>
   // This counts as a completion (auth replaced the FTUE goal).
   useEffect(() => {
     if (isAuthenticated && step === 'returningUser') {
-      markOnboardingComplete({ avatarId: 'custom', displayName: '', selectedMode: null });
+      markOnboardingComplete({ displayName: '', selectedMode: null });
       emitCompleted({ via: 'auth_returning_user' });
       onComplete();
     }
@@ -331,7 +331,6 @@ const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, entry }) =>
     setIsNavigating(true);
     recordStep('style');
     markOnboardingComplete({
-      avatarId: 'custom',
       displayName: playerName || 'Player',
       selectedMode: 'home',
       nameEdited: playerNameEditedRef.current,
@@ -369,7 +368,6 @@ const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, entry }) =>
       playerNameEditedRef.current = nameEdited;
       recordStep('quickStart', { nameEdited });
       markOnboardingComplete({
-        avatarId: 'custom',
         displayName: name || 'Player',
         selectedMode: 'home',
         nameEdited,
@@ -438,7 +436,7 @@ const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete, entry }) =>
     (mode: CrazyGamesMode) => {
       if (isNavigating) return;
       setIsNavigating(true);
-      markOnboardingComplete({ avatarId: 'custom', displayName: 'Player', selectedMode: mode === 'multiplayer' ? 'multi' : mode === 'daily' ? 'daily' : 'single' });
+      markOnboardingComplete({ displayName: 'Player', selectedMode: mode === 'multiplayer' ? 'multi' : mode === 'daily' ? 'daily' : 'single' });
       const route =
         mode === 'daily'
           ? `/${language}/daily`

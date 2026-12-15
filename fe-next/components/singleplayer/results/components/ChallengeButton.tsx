@@ -71,8 +71,6 @@ const ChallengeButton: React.FC<ChallengeButtonProps> = ({
       const challengeData = {
         creator: {
           username: profile?.username || t('common.guest'),
-          avatarEmoji: profile?.avatar_emoji || '😊',
-          avatarColor: profile?.avatar_color || '#4F46E5',
           playerId: isAuthenticated ? user?.id : undefined,
           guestFingerprint: !isAuthenticated ? (getGuestSessionId() ?? undefined) : undefined,
         },

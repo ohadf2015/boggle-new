@@ -22,7 +22,6 @@ export function leaderboardToWheelRivals(
     .map(p => ({
       name: p.username,
       score: p.score,
-      avatarImage: p.avatar?.avatarImage ?? null,
       customAvatar: p.avatar?.customAvatar ?? null,
       playerId: p.username,
       guestFingerprint: null,

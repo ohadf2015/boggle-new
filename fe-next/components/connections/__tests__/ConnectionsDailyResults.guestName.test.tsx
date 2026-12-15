@@ -21,7 +21,7 @@ vi.mock('@/components/daily/results/DailyGuestNameSlot', () => ({
 }));
 
 const row = (rank: number, name: string) =>
-  ({ rank_position: rank, display_name: name, avatar_emoji: '😀', avatar_color: '#000', avatar_image: null, custom_avatar: null, score: 100, time_taken_seconds: 10, streak: 1, puzzles_solved: 3, language: 'en' }) as LeaderboardRow;
+  ({ rank_position: rank, display_name: name, avatar_color: '#000', custom_avatar: null, score: 100, time_taken_seconds: 10, streak: 1, puzzles_solved: 3, language: 'en' }) as LeaderboardRow;
 
 function renderResults(leaderboard?: { rows: LeaderboardRow[]; rank: number | null; totalPlayers: number; loading: boolean }) {
   return render(

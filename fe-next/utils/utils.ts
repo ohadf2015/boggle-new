@@ -1,6 +1,6 @@
-import { japaneseLetters, kanjiCompounds, DIFFICULTIES, DEFAULT_DIFFICULTY, AVATAR_COLORS, AVATAR_EMOJIS, AVATAR_IMAGE_IDS } from "./consts";
+import { japaneseLetters, kanjiCompounds, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./consts";
 import { JAPANESE_HIRAGANA_POOL, plantableJapaneseWords } from "@/shared/constants/japaneseLetters";
-import type { Language, LetterGrid, GridPosition, Avatar } from "@/types";
+import type { Language, LetterGrid, GridPosition } from "@/types";
 import { boardLetterPool, generateTableWithEmbeddedWords, isWordOnBoard, randomGrid } from '@/shared/utils/boardGeneration';
 
 // Import and re-export word normalization functions from shared module
@@ -63,17 +63,6 @@ export function generateRandomRoomName(): string {
   const noun = nouns[Math.floor(Math.random() * nouns.length)];
 
   return `${adjective} ${noun}`;
-}
-
-/**
- * Generate a random avatar with character image and legacy emoji/color
- */
-export function generateRandomAvatar(): Avatar {
-  return {
-    color: AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)] ?? '#FF6B6B',
-    emoji: AVATAR_EMOJIS[Math.floor(Math.random() * AVATAR_EMOJIS.length)] ?? '🎮',
-    avatarImage: AVATAR_IMAGE_IDS[Math.floor(Math.random() * AVATAR_IMAGE_IDS.length)]
-  };
 }
 
 // Hebrew normalization functions imported from @/shared/utils/wordNormalization

@@ -59,9 +59,7 @@ describe('Bug Fixes - Phase 10', () => {
     id: 'user-123-uuid',
     username: 'testuser',
     display_name: 'Test User',
-    avatar_emoji: '🏆',
     avatar_color: '#FFD700',
-    avatar_image: null,
   };
 
   const mockOnSubmitSuccess = vi.fn();

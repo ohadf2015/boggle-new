@@ -17,7 +17,7 @@ import { useTopPlayers, type TopPlayer } from '../useTopPlayers';
 
 const player: TopPlayer = {
   id: 'p1', username: 'maya', displayName: null, totalScore: 10,
-  avatarImage: null, avatarConfig: null, prestigeLevel: 0,
+  avatarConfig: null, prestigeLevel: 0,
 };
 
 function Probe({ initialData }: { initialData?: TopPlayer[] }) {

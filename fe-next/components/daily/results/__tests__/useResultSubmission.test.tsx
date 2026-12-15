@@ -101,14 +101,11 @@ describe('useResultSubmission', () => {
     id: 'user-123-uuid',
     username: 'testuser',
     display_name: 'Test User',
-    avatar_emoji: '🏆',
     avatar_color: '#FFD700',
-    avatar_image: null,
   };
 
   const mockGuestPlayer: GuestDailyPlayer = {
     displayName: 'Guest Player',
-    avatarEmoji: '🎯',
     avatarColor: '#6366f1',
   };
 

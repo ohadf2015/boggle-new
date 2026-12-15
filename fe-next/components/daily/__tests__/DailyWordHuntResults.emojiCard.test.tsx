@@ -49,7 +49,6 @@ vi.mock('@/utils/dailyChallenge', () => ({
   getGuestFingerprint: vi.fn().mockResolvedValue('test-fp'),
   getGuestDailyPlayer: vi.fn().mockResolvedValue({
     displayName: 'TestGuest',
-    avatarEmoji: '🎯',
     avatarColor: '#6366f1',
   }),
   getStreakMilestone: () => null,

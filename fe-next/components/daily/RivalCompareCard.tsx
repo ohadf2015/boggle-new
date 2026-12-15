@@ -12,12 +12,10 @@ interface RivalAvatar {
 
 interface RivalCompareCardProps {
   rivalName: string;
-  rivalEmoji: string;
   rivalScore: number;
   myScore: number;
-  /** Real avatar for the rival — falls back to `rivalEmoji` when omitted. */
+  /** Drawn from the rival's name when omitted. */
   rivalAvatar?: RivalAvatar;
-  /** Real avatar for the current player — falls back to a 👤 glyph when omitted. */
   myAvatar?: RivalAvatar;
   t: (key: string) => string;
   /** Overrides the default header, e.g. to say what the two numbers measure. */
@@ -41,7 +39,6 @@ export function rivalShare(myScore: number, rivalScore: number): number {
  */
 export default function RivalCompareCard({
   rivalName,
-  rivalEmoji,
   rivalScore,
   myScore,
   rivalAvatar,
@@ -73,7 +70,7 @@ export default function RivalCompareCard({
 
   const fighter = (side: 'me' | 'them') => {
     const isMe = side === 'me';
-    const avatar = isMe ? myAvatar : rivalAvatar;
+    const avatar: RivalAvatar = (isMe ? myAvatar : rivalAvatar) ?? { userId: isMe ? 'guest' : rivalName };
     const leading = isMe ? myScore > rivalScore : rivalScore > myScore;
     return (
       <div className="flex min-w-0 flex-1 flex-col items-center gap-1">
@@ -82,11 +79,7 @@ export default function RivalCompareCard({
             isMe ? 'bg-neo-lime' : 'bg-neo-pink'
           } ${leading && !reduceMotion ? 'animate-[qp-avatar-bob_1.8s_ease-in-out_infinite]' : ''}`}
         >
-          {avatar ? (
-            <Avatar userId={avatar.userId} customAvatar={avatar.customAvatar ?? undefined} size="lg" disableEffects />
-          ) : (
-            <div className="flex h-14 w-14 items-center justify-center text-3xl leading-none">{isMe ? '👤' : rivalEmoji}</div>
-          )}
+          <Avatar userId={avatar.userId} customAvatar={avatar.customAvatar ?? undefined} size="lg" disableEffects />
           {leading && (
             <span aria-hidden="true" className="absolute inset-x-0 -top-4 text-center text-lg">
               👑

@@ -79,7 +79,7 @@ vi.mock('@/utils/dailyChallenge', () => ({
 }));
 vi.mock('@/utils/dailyChallenge/guestPlayer', () => ({
   getGuestFingerprint: () => Promise.resolve('daily-fp'),
-  getGuestDailyPlayer: () => Promise.resolve({ displayName: 'Curious Otter', avatarEmoji: '🦦', avatarColor: '#123456' }),
+  getGuestDailyPlayer: () => Promise.resolve({ displayName: 'Curious Otter', avatarColor: '#123456' }),
 }));
 vi.mock('@/utils/dailyChallenge/wordWheelGeneration', () => ({
   generateWordWheelPuzzle: (date?: string) => ({

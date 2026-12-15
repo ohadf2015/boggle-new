@@ -125,7 +125,7 @@ function createMockBot(overrides: Partial<Bot> = {}): Bot {
     id: 'bot-1',
     gameCode: 'TEST1',
     username: 'BotPlayer',
-    avatar: { emoji: '🤖' },
+    avatar: {},
     difficulty: 'medium' as const,
     personality: 'friendly',
     isBot: true,

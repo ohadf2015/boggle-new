@@ -6,7 +6,7 @@ import { Gem, Lock, Pencil, Settings, Share2, Sparkles, Star, Shirt } from 'luci
 import AvatarRenderer from '@/components/avatar/AvatarRenderer';
 import { PartThumb, type ThumbCategory } from '@/lib/avatar/catalog';
 import { getConfigRarity, RARITY_TOKENS } from '@/lib/avatar/rarity';
-import { DEFAULT_AVATAR_CONFIG, type CustomAvatarConfig } from '@/shared/types/customAvatar';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { LevelRing } from '@/components/profile/LevelRing';
 import { RankTierChip } from '@/components/seasons/RankTierChip';
 import { getCountryFlag } from '@/shared/utils/countryUtils';
@@ -24,7 +24,7 @@ import {
 } from './profileShowcaseModel';
 
 export interface ShowcaseStageProps {
-  config: CustomAvatarConfig | null | undefined;
+  config: CustomAvatarConfig;
   /** Display name; '' when only an auto-generated username exists. */
   name: string;
   isPlaceholderName?: boolean;
@@ -141,13 +141,12 @@ function CollectionChip({ owned, total }: { owned: number; total: number }) {
  */
 export function ShowcaseStage(props: ShowcaseStageProps): React.ReactElement {
   const {
-    config: rawConfig, name, isPlaceholderName, handle, countryCode, countryNode, holidayNode, nameEditor,
+    config, name, isPlaceholderName, handle, countryCode, countryNode, holidayNode, nameEditor,
     level, levelPercent, isMaxLevel, xpToNext, rankTier, collection, stats, isOwn,
     onEditAvatar, onEditName, onShare, onSettings, avatarBadge, footer, frameId, ringColorHex, memberSince, className,
   } = props;
   const { t } = useLanguage();
   const reduced = useReducedMotion();
-  const config = (rawConfig ?? DEFAULT_AVATAR_CONFIG) as CustomAvatarConfig;
   const theme = useMemo(() => getStageTheme(getConfigRarity(config)), [config]);
   const titleId = getProfileTitleId(level);
   const shownName = isPlaceholderName || !name ? t('profile.showcase.unnamed') : name;

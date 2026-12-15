@@ -13,7 +13,6 @@ export interface RivalProfileRow {
   chosen_title: string | null;
   current_level: number | null;
   avatar_config: unknown;
-  avatar_image: string | null;
   country_code?: string | null;
   language?: string | null;
   last_seen_at?: string | null;
@@ -126,7 +125,7 @@ export async function resolveRival(deps: RivalDeps, ctx: RivalContext): Promise<
     profiles.set(p.id, {
       name,
       title: resolveDisplayTitle({ chosenTitle: p.chosen_title, level: p.current_level }),
-      avatar: p.avatar_config ?? p.avatar_image ?? null,
+      avatar: p.avatar_config ?? null,
       countryCode: p.country_code ?? null,
       language: p.language ?? null,
       lastSeenAt: p.last_seen_at ?? null,

@@ -15,11 +15,11 @@ import {
 
 /**
  * Get or generate guest daily player info
- * This is stored in localStorage so the same guest always appears with the same name/avatar
+ * This is stored in localStorage so the same guest always appears with the same name
  */
 export async function getGuestDailyPlayer(): Promise<GuestDailyPlayer> {
   if (typeof window === 'undefined') {
-    return { displayName: 'Guest', avatarEmoji: '🎯', avatarColor: '#6366f1' };
+    return { displayName: 'Guest' };
   }
 
   // Check if we already have stored guest player info
@@ -38,8 +38,6 @@ export async function getGuestDailyPlayer(): Promise<GuestDailyPlayer> {
       const data = await response.json();
       const guestPlayer: GuestDailyPlayer = {
         displayName: data.name,
-        avatarEmoji: data.avatar.emoji,
-        avatarColor: data.avatar.color,
       };
       saveJsonToLocalStorage(GUEST_DAILY_PLAYER_KEY, guestPlayer);
       return guestPlayer;
@@ -51,8 +49,6 @@ export async function getGuestDailyPlayer(): Promise<GuestDailyPlayer> {
   // Fallback
   const fallback: GuestDailyPlayer = {
     displayName: ['WordNinja', 'LetterWizard', 'VowelViking', 'SyllableStar', 'GrammarGhost', 'SpellingBee', 'AlphabetAce', 'LexiconLion'][Math.floor(Math.random() * 8)],
-    avatarEmoji: '🎯',
-    avatarColor: '#6366f1',
   };
   saveJsonToLocalStorage(GUEST_DAILY_PLAYER_KEY, fallback);
   return fallback;
@@ -71,8 +67,6 @@ export function updateGuestDailyPlayer(updates: Partial<GuestDailyPlayer>): Gues
     GUEST_DAILY_PLAYER_KEY,
     {
       displayName: 'Guest',
-      avatarEmoji: '🎯',
-      avatarColor: '#6366f1',
     }
   );
 

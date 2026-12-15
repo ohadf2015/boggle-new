@@ -46,8 +46,8 @@ const EMPTY_RESPONSE = { players: [], total: 0 };
 
 const PLAYERS_RESPONSE = {
   players: [
-    { id: 'p1', username: 'alice', display_name: 'Alice', avatar_emoji: '🦊', avatar_color: '#fff', total_games: 10, total_score: 5000, ranked_mmr: 1200, casual_games: 8, ranked_games: 2, last_game_at: '2026-06-01T00:00:00Z', created_at: '2026-05-01T00:00:00Z', blast_access: false },
-    { id: 'p2', username: 'bob', display_name: 'Bob', avatar_emoji: '🐻', avatar_color: '#000', total_games: 3, total_score: 900, ranked_mmr: 1000, casual_games: 3, ranked_games: 0, last_game_at: '2026-06-02T00:00:00Z', created_at: '2026-05-02T00:00:00Z', blast_access: false },
+    { id: 'p1', username: 'alice', display_name: 'Alice', avatar_color: '#fff', total_games: 10, total_score: 5000, ranked_mmr: 1200, casual_games: 8, ranked_games: 2, last_game_at: '2026-06-01T00:00:00Z', created_at: '2026-05-01T00:00:00Z', blast_access: false },
+    { id: 'p2', username: 'bob', display_name: 'Bob', avatar_color: '#000', total_games: 3, total_score: 900, ranked_mmr: 1000, casual_games: 3, ranked_games: 0, last_game_at: '2026-06-02T00:00:00Z', created_at: '2026-05-02T00:00:00Z', blast_access: false },
   ],
   total: 2,
 };

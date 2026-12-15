@@ -76,7 +76,7 @@ export function mapAnalyticsEventToGame(
   const resolvedProfile: GameProfile | null =
     profile ??
     (metaUsername
-      ? { username: metaUsername, display_name: null, avatar_emoji: null, avatar_color: null }
+      ? { username: metaUsername, display_name: null }
       : null);
 
   return {

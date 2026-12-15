@@ -40,9 +40,6 @@ const API = '/api/word-tower/estate';
 
 export interface AvatarFields {
   avatarConfig: unknown;
-  avatarEmoji: string | null;
-  avatarColor: string | null;
-  avatarImage: string | null;
 }
 
 export interface EstateRaid {

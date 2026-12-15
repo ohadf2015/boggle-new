@@ -140,7 +140,7 @@ describe('botHandler.removeBot - idempotency', () => {
   });
 
   it('removes bot via the normal botManager path', () => {
-    const bot = { id: 'bot-1', username: 'Bot1', difficulty: 'medium', avatar: { emoji: '🤖' } };
+    const bot = { id: 'bot-1', username: 'Bot1', difficulty: 'medium', avatar: {} };
     const game: any = {
       gameCode: 'GAME1',
       hostSocketId: 'socket-host',

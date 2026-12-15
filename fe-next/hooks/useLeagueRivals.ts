@@ -6,10 +6,12 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 export interface LeagueRival {
+  userId: string;
   username: string;
-  avatar: string;
+  customAvatar: CustomAvatarConfig | null;
   score: number;
   position: number;
 }

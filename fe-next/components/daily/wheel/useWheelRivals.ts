@@ -5,7 +5,6 @@ import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 export interface RivalScore {
   name: string;
   score: number;
-  avatarImage: string | null;
   customAvatar: CustomAvatarConfig | null;
   playerId: string | null;
   guestFingerprint: string | null;
@@ -31,7 +30,6 @@ export function newlyPassedRivals(rivals: readonly RivalScore[], score: number, 
 interface LeaderboardRow {
   score?: number;
   display_name?: string;
-  avatar_image?: string | null;
   custom_avatar?: CustomAvatarConfig | null;
   player_id?: string | null;
   guest_fingerprint?: string | null;
@@ -66,7 +64,6 @@ export function useWheelRivals({ enabled, language, puzzleDate, currentPlayerId,
           .map(r => ({
             name: r.display_name,
             score: r.score,
-            avatarImage: r.avatar_image ?? null,
             customAvatar: r.custom_avatar ?? null,
             playerId: r.player_id ?? null,
             guestFingerprint: r.guest_fingerprint ?? null,

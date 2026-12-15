@@ -27,9 +27,6 @@ interface WordDiscovered {
 
 interface SubmitAttemptRequest {
   displayName: string;
-  avatarEmoji?: string;
-  avatarColor?: string;
-  avatarImage?: string;
   countryCode?: string;
   guestFingerprint?: string;
   solved: boolean;
@@ -67,9 +64,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     const body: SubmitAttemptRequest = await request.json();
     const {
       displayName,
-      avatarEmoji,
-      avatarColor,
-      avatarImage,
       countryCode,
       guestFingerprint,
       solved,
@@ -119,9 +113,6 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     ]);
 
     const user = authResult.data?.user;
-    const { data: profileData } = user
-      ? await supabase.from('profiles').select('avatar_emoji, avatar_color, avatar_image').eq('id', user.id).single()
-      : { data: null };
 
     const { data: puzzle, error: puzzleError } = puzzleResult;
 
@@ -154,9 +145,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       player_id: user?.id || null,
       guest_fingerprint: user ? null : (guestFingerprint || null),
       display_name: displayName,
-      avatar_emoji: avatarEmoji || profileData?.avatar_emoji || '🎯',
-      avatar_color: avatarColor || profileData?.avatar_color || '#6366f1',
-      avatar_image: avatarImage || profileData?.avatar_image || undefined,
+      avatar_color: '#6366f1',
       country_code: countryCode || undefined,
       solved,
       attempts_used: attemptsUsed,

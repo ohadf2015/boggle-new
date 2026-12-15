@@ -67,7 +67,7 @@ describe('mapAnalyticsEventToGame', () => {
   it('treats player_id presence as registered (not guest)', () => {
     const g = mapAnalyticsEventToGame(
       row({ player_id: 'user-uuid', metadata: { gameMode: 'classic', isGuest: false } }),
-      { username: 'alice', display_name: 'Alice', avatar_emoji: null, avatar_color: null },
+      { username: 'alice', display_name: 'Alice', avatar_color: null },
     );
     expect(g.is_guest).toBe(false);
     expect(g.player_id).toBe('user-uuid');
@@ -137,7 +137,7 @@ describe('mapAnalyticsEventToGame', () => {
   it('prefers the joined profile over metadata.username', () => {
     const g = mapAnalyticsEventToGame(
       row({ player_id: 'user-9', metadata: { gameMode: 'classic', username: 'StaleName' } }),
-      { username: 'JoinedName', display_name: null, avatar_emoji: null, avatar_color: null },
+      { username: 'JoinedName', display_name: null, avatar_color: null },
     );
     expect(g.profiles?.username).toBe('JoinedName');
   });

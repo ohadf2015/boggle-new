@@ -113,7 +113,6 @@ export async function getStudentReportData(
     const reportData: StudentReportData = {
       studentId,
       studentName: student.display_name || 'Unknown Student',
-      avatarUrl: student.avatar_config || null,
       classroomName: classroom.name,
       dateRange: dateRange || null,
       metrics: {

@@ -72,14 +72,14 @@ function createTestHarness() {
 const PROFILE_A = {
   username: 'alice',
   displayName: 'Alice',
-  avatar: { emoji: '😀', color: '#ff0000' },
+  avatar: {},
   isOnline: true,
 };
 
 const PROFILE_B = {
   username: 'bob',
   displayName: 'Bob',
-  avatar: { emoji: '😎', color: '#0000ff' },
+  avatar: {},
   isOnline: false,
 };
 

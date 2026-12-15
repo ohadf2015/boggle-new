@@ -15,7 +15,7 @@ import {
   type WinnerOnboardingData,
 } from '@/utils/dailyChallenge';
 import { updateProfile } from '@/lib/supabase';
-import { getAvatarEmojiAndColor } from '@/utils/avatarConfig';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { bearerHeader } from '@/utils/supabase/bearerHeader';
 
 /**
@@ -64,7 +64,7 @@ export function useWinnerOnboarding() {
    * Complete the winner onboarding flow
    * Updates profile, submits pending result, and redirects to leaderboard
    */
-  const completeOnboarding = useCallback(async (displayName: string, avatarId: string) => {
+  const completeOnboarding = useCallback(async (displayName: string, avatar: CustomAvatarConfig) => {
     if (!user || !profile) {
       throw new Error('Not authenticated');
     }
@@ -72,17 +72,12 @@ export function useWinnerOnboarding() {
     setIsProcessing(true);
 
     try {
-      logger.info('Completing winner onboarding with:', { displayName, avatarId });
-
-      // Get emoji and color representation for the avatar
-      const { emoji, color } = getAvatarEmojiAndColor(avatarId);
+      logger.info('Completing winner onboarding with:', { displayName });
 
       // 1. Update the user's profile with chosen avatar and name
-      const { data: updatedProfile, error: updateError } = await updateProfile(user.id, {
+      const { error: updateError } = await updateProfile(user.id, {
         display_name: displayName,
-        avatar_image: avatarId,
-        avatar_emoji: emoji,
-        avatar_color: color,
+        avatar_config: avatar,
         has_customized_profile: true, // Mark as customized
       });
 
@@ -90,7 +85,7 @@ export function useWinnerOnboarding() {
         throw new Error(updateError.message);
       }
 
-      logger.info('Profile updated successfully with avatar:', { avatarId, emoji, color });
+      logger.info('Profile updated successfully');
 
       // 2. Submit the pending daily challenge result with the NEW avatar/name
       const pending = getPendingDailyResult();
@@ -102,8 +97,6 @@ export function useWinnerOnboarding() {
           playerId: user.id,
           guestFingerprint: null, // Now authenticated
           displayName: displayName, // Use the chosen name
-          avatarEmoji: emoji, // Use the emoji from avatar mapping
-          avatarColor: color, // Use the color from avatar mapping
           solved: pending.result.solved,
           attemptsUsed: pending.result.attemptsUsed,
           targetWord: pending.result.targetWord,

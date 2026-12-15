@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactElement } from 'react';
 import { locales } from '@/i18n/config';
-import { AVATAR_COLORS, AVATAR_EMOJIS } from '@/shared/constants/gameConstants';
+import { AVATAR_COLORS } from '@/shared/constants/gameConstants';
 import {
   defaultPartySetup,
   makePlayer,
@@ -17,6 +17,7 @@ import {
   type PartySetup as Setup,
   type SetupError,
 } from '@/lib/party';
+import { PartyAvatar } from './PartyAvatar';
 
 interface PartySetupProps {
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -113,16 +114,15 @@ export function PartySetupScreen({
             <button
               type="button"
               aria-label={t('passAndPlay.avatar')}
-              className="flex h-10 w-10 items-center justify-center rounded-full border-neo border-black text-xl"
-              style={{ background: player.color }}
+              className="shrink-0 rounded-full"
               onClick={() =>
                 updatePlayer(index, {
-                  emoji: AVATAR_EMOJIS[(AVATAR_EMOJIS.indexOf(player.emoji) + 1) % AVATAR_EMOJIS.length] ?? player.emoji,
+                  avatarSeed: `${player.avatarSeed ?? player.id}x`,
                   color: AVATAR_COLORS[(AVATAR_COLORS.indexOf(player.color) + 1) % AVATAR_COLORS.length] ?? player.color,
                 })
               }
             >
-              {player.emoji}
+              <PartyAvatar player={player} size={40} />
             </button>
             <input
               className="min-w-0 flex-1 rounded-neo border-neo border-black bg-neo-cream px-2 py-1 text-black"

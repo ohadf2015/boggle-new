@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { useAuth } from '@/contexts/AuthContext';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import logger from '@/utils/logger';
 import { useOverlayQuietZone } from '@/lib/overlayQuietZone';
 
@@ -91,7 +92,7 @@ export default function ProfileCustomizationWrapper() {
     <ProfileCustomizationModal
       isOpen={showModal}
       onClose={handleClose}
-      initialAvatar={profile.avatar_config}
+      initialAvatar={resolveAvatarConfig(profile.avatar_config, profile.id)}
       onSave={handleSave}
     />
   );

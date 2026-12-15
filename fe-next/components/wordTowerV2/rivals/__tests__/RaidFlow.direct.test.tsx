@@ -25,7 +25,7 @@ const t = (k: string, p?: Record<string, string | number>) => (p ? `${k}:${JSON.
 const rival = {
   userId: 'u2',
   displayName: 'Joker',
-  avatar: { avatarConfig: null, avatarEmoji: null, avatarColor: null, avatarImage: null },
+  avatar: { avatarConfig: null, avatarColor: null },
   district: 3,
   plots: [],
   shields: 2,

@@ -14,9 +14,6 @@ import type { Language } from '@/types';
 interface Profile {
   id: string;
   display_name?: string | null;
-  avatar_emoji?: string | null;
-  avatar_color?: string | null;
-  avatar_image?: string | null;
   country_code?: string | null;
 }
 

@@ -534,15 +534,6 @@ const nextConfig = {
       },
       // API caching headers for cacheable endpoints
       {
-        source: '/api/random-avatar',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, s-maxage=86400, stale-while-revalidate=604800',
-          },
-        ],
-      },
-      {
         source: '/api/random-name',
         headers: [
           {

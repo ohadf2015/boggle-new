@@ -7,7 +7,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Loader } from '@/components/ui/Loader';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogFooter } from '@/components/ui/dialog';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { getRandomAvatarConfig, type CustomAvatarConfig } from '@/shared/types/customAvatar';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import AvatarSelectorButton from '@/components/join/AvatarSelectorButton';
 import { useSocialCapabilities } from '@/hooks/useSocialCapabilities';
 import { cn } from '@/lib/utils';
@@ -17,7 +17,7 @@ import type { PublicNameIssue } from '@/lib/names/publicName';
 interface ProfileCustomizationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  initialAvatar?: CustomAvatarConfig | null;
+  initialAvatar: CustomAvatarConfig;
   onSave: (name: string, avatarConfig: CustomAvatarConfig) => Promise<void>;
 }
 
@@ -25,7 +25,7 @@ interface ProfileCustomizationModalProps {
  * ProfileCustomizationModal - Required modal for new users to set their name and avatar.
  * Name is mandatory (no skip) and starts EMPTY: a prefilled default (a sign-in
  * name or a generated one) got trimmed letter by letter into near-copies instead
- * of a name the player chose. Avatar defaults to random if not customized.
+ * of a name the player chose. Avatar starts from the one passed in.
  */
 const ProfileCustomizationModal: React.FC<ProfileCustomizationModalProps> = ({
   isOpen,
@@ -43,9 +43,7 @@ const ProfileCustomizationModal: React.FC<ProfileCustomizationModalProps> = ({
   const { tier, caps } = useSocialCapabilities();
   const lockName = tier === 'child' && !caps.customDisplayName;
 
-  const [selectedAvatar, setSelectedAvatar] = useState<CustomAvatarConfig>(
-    () => initialAvatar ?? getRandomAvatarConfig()
-  );
+  const [selectedAvatar, setSelectedAvatar] = useState(initialAvatar);
   const [displayName, setDisplayName] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -60,7 +58,7 @@ const ProfileCustomizationModal: React.FC<ProfileCustomizationModalProps> = ({
     prevOpenRef.current = isOpen;
     if (justOpened) {
       setDisplayName('');
-      setSelectedAvatar(initialAvatar ?? getRandomAvatarConfig());
+      setSelectedAvatar(initialAvatar);
       setNameTouched(false);
       // Auto-focus the name input after a brief delay
       setTimeout(() => inputRef.current?.focus(), 400);

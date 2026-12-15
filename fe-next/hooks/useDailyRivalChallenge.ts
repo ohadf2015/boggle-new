@@ -9,7 +9,7 @@ import { getPuzzleNumber } from '@/utils/dailyChallenge/dateUtils';
 /**
  * Hook for capturing and persisting daily challenge rival data
  *
- * Reads rival challenge params from URL (whName, whEmoji, whScore, whPuzzle, whStreak)
+ * Reads rival challenge params from URL (whName, whScore, whPuzzle, whStreak)
  * and persists them to sessionStorage if valid and from today's puzzle.
  *
  * Only runs once per mount (checked via ref).
@@ -27,20 +27,18 @@ export function useDailyRivalChallenge(todaysPuzzleNumber?: number): void {
     try {
       // Extract rival params from URL
       const whName = searchParams.get('whName');
-      const whEmoji = searchParams.get('whEmoji');
       const whScore = searchParams.get('whScore');
       const whPuzzle = searchParams.get('whPuzzle');
       const whStreak = searchParams.get('whStreak');
 
       // Skip if no rival params present
-      if (!whName || !whEmoji || !whScore || !whPuzzle) {
+      if (!whName || !whScore || !whPuzzle) {
         return;
       }
 
       // Parse and validate the params
       const params = {
         whName,
-        whEmoji,
         whScore,
         whPuzzle,
       };
@@ -59,7 +57,6 @@ export function useDailyRivalChallenge(todaysPuzzleNumber?: number): void {
         'daily_challenge_rival',
         JSON.stringify({
           name: rival.name,
-          emoji: rival.emoji,
           score: rival.score,
           puzzleNumber: rival.puzzleNumber,
         })

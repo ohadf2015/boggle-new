@@ -10,7 +10,6 @@ export const FRESH_USER = {};
 export const ONBOARDED_USER = {
   lexiclash_onboarding_completed: 'true',
   lexiclash_onboarding_data: JSON.stringify({
-    avatarId: 'pizza',
     displayName: 'TestPlayer',
     selectedMode: 'single',
     completedAt: new Date().toISOString(),
@@ -33,7 +32,6 @@ export const GUEST_WITH_PROFILE = {
   ...ONBOARDED_USER,
   lexiclash_profile: JSON.stringify({
     displayName: 'GuestPlayer',
-    avatarId: 'sushi',
     customAvatar: null,
   }),
 };

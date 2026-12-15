@@ -7,11 +7,8 @@ import type { Language, LetterGrid, DifficultyLevel, Avatar } from '@/shared/typ
 
 // Import shared constants
 import {
-  AVATAR_COLORS,
-  AVATAR_EMOJIS,
   DIFFICULTIES,
-  DEFAULT_DIFFICULTY,
-  generateRandomAvatar
+  DEFAULT_DIFFICULTY
 } from './consts';
 
 import { normalizeWord } from '@/shared/utils/wordNormalization';
@@ -145,9 +142,6 @@ export function generateJapaneseTable(rows: number, cols: number): LetterGrid {
 // ==========================================
 
 export {
-  generateRandomAvatar,
-  AVATAR_COLORS,
-  AVATAR_EMOJIS,
   DIFFICULTIES,
   DEFAULT_DIFFICULTY
 };

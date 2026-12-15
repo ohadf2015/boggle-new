@@ -15,9 +15,6 @@ export interface CachedUserProfile {
   userId: string;
   username: string;
   displayName?: string;
-  avatarEmoji: string;
-  avatarColor: string;
-  avatarImage?: string;
   /** Built avatar (avatar_config). Absent on caches written before this field existed. */
   avatarConfig?: import('@/shared/types/customAvatar').CustomAvatarConfig | null;
   lastSeenAt?: string;

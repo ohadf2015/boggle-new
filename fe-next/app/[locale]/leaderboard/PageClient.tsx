@@ -41,7 +41,6 @@ interface LeaderboardEntry {
   player_id: string;
   display_name?: string;
   username?: string;
-  avatar_image?: string;
   avatar_config?: CustomAvatarConfig | null;
   total_score?: number;
   games_played?: number;

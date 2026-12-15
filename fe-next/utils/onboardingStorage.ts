@@ -3,7 +3,7 @@
  * Tracks whether user has completed onboarding and stores their preferences
  */
 
-import { setStoredUsername, setStoredAvatarId } from '@/utils/profileStorage';
+import { setStoredUsername } from '@/utils/profileStorage';
 import {
   getFromLocalStorage,
   saveToLocalStorage,
@@ -24,7 +24,6 @@ const STORAGE_KEYS = {
 } as const;
 
 export interface OnboardingData {
-  avatarId: string;
   displayName: string;
   selectedMode: 'single' | 'multi' | 'daily' | 'home' | null;
   completedAt: string; // ISO timestamp
@@ -63,22 +62,20 @@ export const markOnboardingComplete = (data: Omit<OnboardingData, 'completedAt'>
 
   // Also save to keys used by multiplayer flow for profile persistence
   setStoredUsername(data.displayName);
-  setStoredAvatarId(data.avatarId);
 };
 
 /**
- * Persist in-progress FTUE identity (name + avatar id + edited flag) WITHOUT
+ * Persist in-progress FTUE identity (name + edited flag) WITHOUT
  * marking onboarding complete. Lets a mid-FTUE OAuth signup carry the crafted
- * name/avatar into createNewProfile, while a user who abandons mid-profile is
+ * name into createNewProfile, while a user who abandons mid-profile is
  * NOT wrongly treated as having finished onboarding (isFirstTimeUser stays true).
  * Merges over any existing blob so selectedMode/completedAt aren't clobbered.
  */
 export const savePendingOnboardingProfile = (
-  data: Pick<OnboardingData, 'displayName' | 'avatarId' | 'nameEdited'>
+  data: Pick<OnboardingData, 'displayName' | 'nameEdited'>
 ): void => {
   const existing = getOnboardingData();
   const merged: OnboardingData = {
-    avatarId: data.avatarId,
     displayName: data.displayName,
     selectedMode: existing?.selectedMode ?? null,
     completedAt: existing?.completedAt ?? '',

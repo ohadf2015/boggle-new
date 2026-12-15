@@ -6351,8 +6351,6 @@ const es = {
       "avatarLabel": "Look",
       "avatarHint": "Elige tu cara de batalla",
       "avatarRequired": "Primero elige tu look",
-      "usingProfileAvatar": "Avatar de perfil",
-      "usingGameAvatar": "Avatar del juego",
       "tapToChange": "Cambiar",
       "continueButton": "Siguiente",
       "selectAvatar": "Elige un avatar"
@@ -8391,8 +8389,7 @@ const es = {
       "displayName": "Tu nombre de usuario",
       "namePlaceholder": "Escribe tu nombre",
       "saving": "Guardando...",
-      "showMeLeaderboard": "¡Muéstrame en la tabla!",
-      "avatarAssigned": "Avatar asignado"
+      "showMeLeaderboard": "¡Muéstrame en la tabla!"
     },
     "inlineSignup": {
       "title": "¡Únete a los Guerreros de Palabras!",
@@ -8919,8 +8916,6 @@ const es = {
     "hallOfFameDescription": "Logros de élite para los más dedicados",
     "chooseAvatar": "Elige tu avatar",
     "selectAvatar": "Elegir",
-    "useProfileAvatar": "Usar tu foto de perfil",
-    "yourAvatar": "Tu avatar",
     "you": "TÚ",
     "uploadPhoto": "Subir foto",
     "removePhoto": "Eliminar foto",

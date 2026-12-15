@@ -21,8 +21,6 @@ export interface SeasonViewRow {
   season_id: number;
   player_id: string;
   username: string | null;
-  avatar_emoji: string | null;
-  avatar_color: string | null;
   language: string;
   /** bigint in the view → PostgREST may hand it over as a string. */
   season_score: number | string;
@@ -40,9 +38,6 @@ export interface SeasonBoardEntry {
   player_identifier: string;
   guest_fingerprint: null;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
-  avatar_image: string | null;
   profile_picture_url: string | null;
   custom_avatar: unknown | null;
   country_code: string | null;
@@ -98,9 +93,6 @@ export function aggregateSeasonRows(rows: SeasonViewRow[], language: Leaderboard
         player_identifier: r.player_id,
         guest_fingerprint: null,
         display_name: r.username || '',
-        avatar_emoji: r.avatar_emoji || '🎯',
-        avatar_color: r.avatar_color || '#6366f1',
-        avatar_image: null,
         profile_picture_url: null,
         custom_avatar: null,
         country_code: null,
@@ -139,9 +131,6 @@ interface ProfileRow {
   id: string;
   display_name: string | null;
   username: string | null;
-  avatar_emoji: string | null;
-  avatar_color: string | null;
-  avatar_image: string | null;
   profile_picture_url: string | null;
   avatar_config: unknown | null;
   country_code: string | null;
@@ -157,7 +146,7 @@ export async function enrichWithProfiles(
 
   const { data, error } = await supabase
     .from('profiles')
-    .select('id, display_name, username, avatar_emoji, avatar_color, avatar_image, profile_picture_url, avatar_config, country_code')
+    .select('id, display_name, username, profile_picture_url, avatar_config, country_code')
     .in('id', ids);
 
   if (error) {
@@ -174,9 +163,6 @@ export async function enrichWithProfiles(
     return {
       ...e,
       display_name: p.display_name || p.username || e.display_name,
-      avatar_emoji: p.avatar_emoji || e.avatar_emoji,
-      avatar_color: p.avatar_color || e.avatar_color,
-      avatar_image: p.avatar_image ?? null,
       profile_picture_url: p.profile_picture_url ?? null,
       custom_avatar: p.avatar_config ?? null,
       country_code: p.country_code ?? null,

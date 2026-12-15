@@ -284,15 +284,15 @@ type ProfileResult = { data: ProfileData | null; error: { message: string; code?
  */
 export const PROFILE_SELECTS = {
   // Minimal fields for display (avatars, cards, leaderboards)
-  minimal: 'id, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config',
+  minimal: 'id, display_name, avatar_config',
   // Overview fields for profile cards and summaries
-  overview: 'id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, total_games, total_score, current_level, player_title',
+  overview: 'id, username, display_name, avatar_config, total_games, total_score, current_level, player_title',
   // Game-related stats for results and stats pages
   stats: 'id, display_name, total_games, total_score, total_words, casual_games, casual_wins, ranked_games, ranked_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_xp, current_level, player_title, achievement_counts, total_time_played, prestige_level, prestige_multiplier, practice_graduated_at',
   // Auth and settings fields
-  settings: 'id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, avatar_customized, has_customized_profile, player_style, player_style_modal_shown_at, is_admin, is_test_account, country_code, daily_email_subscribed, timezone, birth_year, social_features_override, holiday_key',
+  settings: 'id, username, display_name, avatar_config, avatar_customized, has_customized_profile, player_style, player_style_modal_shown_at, is_admin, is_test_account, country_code, daily_email_subscribed, timezone, birth_year, social_features_override, holiday_key',
   // Full profile (use sparingly - only when all fields needed)
-  full: 'id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, avatar_customized, has_customized_profile, total_games, total_score, total_words, casual_games, casual_wins, ranked_games, ranked_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_xp, current_level, player_title, is_admin, is_test_account, total_hints_used, free_hints_available, country_code, created_at, updated_at, achievement_counts, total_time_played, total_coins, lifetime_coins_earned, daily_email_subscribed, timezone, gift_modal_dismissed_at, prestige_level, prestige_multiplier, prestige_unlocks, lifetime_xp, blast_access, is_beta_tester, practice_graduated_at, birth_year, social_features_override, player_style, player_style_modal_shown_at, user_role, holiday_key'
+  full: 'id, username, display_name, avatar_config, avatar_customized, has_customized_profile, total_games, total_score, total_words, casual_games, casual_wins, ranked_games, ranked_wins, ranked_mmr, peak_mmr, longest_word, longest_word_length, total_xp, current_level, player_title, is_admin, is_test_account, total_hints_used, free_hints_available, country_code, created_at, updated_at, achievement_counts, total_time_played, total_coins, lifetime_coins_earned, daily_email_subscribed, timezone, gift_modal_dismissed_at, prestige_level, prestige_multiplier, prestige_unlocks, lifetime_xp, blast_access, is_beta_tester, practice_graduated_at, birth_year, social_features_override, player_style, player_style_modal_shown_at, user_role, holiday_key'
 } as const;
 
 export type ProfileSelectType = keyof typeof PROFILE_SELECTS;
@@ -375,7 +375,7 @@ export async function getLeaderboard(limit = 100, offset = 0) {
   if (!supabase) return { data: [], error: { message: 'Supabase not configured' } };
   return supabase
     .from('leaderboard')
-    .select('id, player_id, username, display_name, avatar_emoji, avatar_color, total_score, games_played, games_won, ranked_mmr, rank_position, total_xp, current_level')
+    .select('id, player_id, username, display_name, total_score, games_played, games_won, ranked_mmr, rank_position, total_xp, current_level')
     .order('total_score', { ascending: false })
     .range(offset, offset + limit - 1);
 }

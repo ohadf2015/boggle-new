@@ -20,9 +20,6 @@ async function authHeader(): Promise<Record<string, string>> {
 interface SubmitProfile {
   id: string;
   display_name?: string | null;
-  avatar_emoji?: string | null;
-  avatar_color?: string | null;
-  avatar_image?: string | null;
   country_code?: string | null;
 }
 
@@ -58,9 +55,6 @@ export async function submitWordWheelDailyResult({
       playerId: isAuthenticated && profile ? profile.id : undefined,
       guestFingerprint: guestFp || undefined,
       displayName: profile?.display_name || guest?.displayName || 'Guest',
-      avatarEmoji: profile?.avatar_emoji || guest?.avatarEmoji || '🎯',
-      avatarColor: profile?.avatar_color || guest?.avatarColor || '#6366f1',
-      avatarImage: profile?.avatar_image || undefined,
       countryCode: profile?.country_code || undefined,
       score: result.score,
       wordCount: result.wordsFound.length,

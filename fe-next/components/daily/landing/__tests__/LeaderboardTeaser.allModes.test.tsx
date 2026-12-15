@@ -18,9 +18,7 @@ import { LanguageProvider } from '@/contexts/LanguageContext';
 const ENTRY = {
   rank: 1,
   name: 'Howard Barkin',
-  avatarEmoji: null,
   avatarColor: null,
-  avatarImage: null,
   customAvatar: null,
   total: 3156,
   byMode: { 'word-hunt': 942, 'word-wheel': 564, connections: 1650 },

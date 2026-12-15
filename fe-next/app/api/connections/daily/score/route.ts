@@ -58,17 +58,6 @@ export async function POST(request: NextRequest) {
     const idCol = user ? 'player_id' : 'guest_fingerprint';
     const idVal = user ? user.id : (guestId as string);
 
-    const { data: profile } = user
-      ? await admin.from('profiles').select('avatar_emoji, avatar_color, avatar_image').eq('id', user.id).single()
-      : { data: null };
-
-    // Avatar overrides from request body (if supplied).
-    const avatarOverrides = {
-      avatarEmoji: typeof body.avatarEmoji === 'string' ? body.avatarEmoji : undefined,
-      avatarColor: typeof body.avatarColor === 'string' ? body.avatarColor : undefined,
-      avatarImage: typeof body.avatarImage === 'string' ? body.avatarImage : undefined,
-    };
-
     // Delegate to the extracted persistence function.
     const result = await processConnectionsCompletion(body, {
       sub,
@@ -76,8 +65,6 @@ export async function POST(request: NextRequest) {
       idVal,
       userIdForRow: user?.id ?? null,
       guestIdForRow: user ? null : guestId,
-      profile,
-      avatarOverrides,
       admin,
     });
 

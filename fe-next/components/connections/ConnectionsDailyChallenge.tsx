@@ -296,9 +296,6 @@ function DailyRun({ today, paused, onTerminal }: { today: string; paused: boolea
       timeTakenSeconds,
       puzzlesSolved,
       puzzleIds,
-      avatarEmoji: profile?.avatar_emoji,
-      avatarColor: profile?.avatar_color,
-      avatarImage: profile?.avatar_image,
     };
     // Persist the terminal run so a same-day revisit opens on these results —
     // with the payload, so a save that fails is retried on the next visit.

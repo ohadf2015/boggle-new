@@ -36,7 +36,7 @@ import { checkSocketRateLimit } from '../middleware/rateLimiterRedis.js';
 import { clearGameTimer } from '../utils/timerManager.js';
 import { saveGameState } from '../redisClient.js';
 import { inc, ensureGame } from '../utils/metrics.js';
-import { generateRandomAvatar } from '../utils/gameUtils.js';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { ensureLanguageLoaded } from '../dictionary.js';
 import { classroomRoomLanguage } from '../modules/classroomRoomLanguage.js';
 import logger from '../utils/logger.js';
@@ -207,8 +207,8 @@ export function registerCreateGameHandler(io: Server, socket: Socket): void {
         logger.error('DICT', `Failed to preload language ${gameLang} for game ${gameCode}: ${error}`);
       }
 
-      const hostAvatar = avatar || generateRandomAvatar();
       const hostAuthUserId = isClassroom ? getAuthUserId(socket) : accountId || null;
+      const hostAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, hostAuthUserId || hostUsername || 'Host') };
       logger.info('HOST_JOIN', `Adding host ${hostUsername || 'Host'} to game ${gameCode} with authUserId=${hostAuthUserId || 'NONE'}, guestHash=${guestTokenHash ? 'yes' : 'no'}`);
       addUserToGame(gameCode, hostUsername || 'Host', socket.id, {
         avatar: hostAvatar,

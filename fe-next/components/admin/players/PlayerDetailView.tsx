@@ -21,9 +21,6 @@ export interface PlayerProfile {
   id: string;
   username: string | null;
   display_name: string | null;
-  avatar_emoji: string | null;
-  avatar_color: string | null;
-  avatar_image: string | null;
   avatar_config: unknown | null;
   total_score: number | null;
   total_games: number | null;

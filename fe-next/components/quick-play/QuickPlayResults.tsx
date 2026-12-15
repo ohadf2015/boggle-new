@@ -52,7 +52,6 @@ import type { WheelSelection } from './wheelGeometry';
 
 export interface QuickRival {
   name: string;
-  emoji: string;
   /** Rival's number on the compared axis (round % for challenges, weekly points for ghost rivals) */
   theirValue: number;
   /** Your number on the SAME axis */
@@ -60,7 +59,7 @@ export interface QuickRival {
   type: 'challenge' | 'weekly';
   /** The challenge sender's real user id — powers the add-friend moment. */
   userId?: string;
-  /** Seed for a real (custom or deterministic) avatar instead of a bare emoji */
+  /** Seed for a real (custom or deterministic) avatar */
   avatarUserId?: string;
   avatarConfig?: CustomAvatarConfig | null;
 }
@@ -442,11 +441,10 @@ export function QuickPlayResults({
                     : undefined
                 }
                 rivalName={rival.name}
-                rivalEmoji={rival.emoji}
                 rivalScore={rival.theirValue}
                 myScore={rival.myValue}
                 rivalAvatar={rival.avatarUserId ? { userId: rival.avatarUserId, customAvatar: rival.avatarConfig ?? undefined } : undefined}
-                myAvatar={user?.id ? { userId: user.id, customAvatar: profile?.avatar_config ?? undefined } : undefined}
+                myAvatar={{ userId: user?.id ?? 'guest', customAvatar: profile?.avatar_config ?? guestAvatar }}
                 t={t}
               />
             )}

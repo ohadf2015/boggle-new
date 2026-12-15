@@ -25,7 +25,6 @@ export interface CrewAvatarSlotState {
   el: HTMLElement;
   userId: string;
   customAvatar: CustomAvatarConfig | null;
-  avatarImage: string | null;
   pixelSize: number;
 }
 
@@ -42,7 +41,7 @@ function emit(partial: Partial<HeroAvatarBridgeState>): void {
 export function setCrewAvatarSlot(key: string, slot: CrewAvatarSlotState | null): void {
   const prev = current.crew[key];
   if (!slot && !prev) return;
-  if (slot && prev && prev.el === slot.el && prev.userId === slot.userId && prev.customAvatar === slot.customAvatar && prev.avatarImage === slot.avatarImage && prev.pixelSize === slot.pixelSize) return;
+  if (slot && prev && prev.el === slot.el && prev.userId === slot.userId && prev.customAvatar === slot.customAvatar && prev.pixelSize === slot.pixelSize) return;
   const crew = { ...current.crew };
   if (slot) crew[key] = slot;
   else delete crew[key];

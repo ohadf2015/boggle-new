@@ -168,8 +168,6 @@ export interface DailyStreak {
 
 export interface GuestDailyPlayer {
   displayName: string;
-  avatarEmoji: string;
-  avatarColor: string;
 }
 
 // ==========================================
@@ -204,7 +202,6 @@ export interface WinnerOnboardingData {
   needsOnboarding: boolean;
   trigger: ConversionTrigger;
   initialName: string;
-  initialAvatarId: string;
   savedAt: number;
 }
 

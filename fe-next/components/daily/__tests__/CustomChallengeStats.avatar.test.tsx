@@ -38,7 +38,6 @@ const apiRow = {
   rank_position: 1,
   player_id: 'abc-123',
   display_name: 'Tali',
-  avatar_emoji: '🦊',
   avatar_color: '#BFFF00',
   avatar_config: { base: 'diamond', eyes: 'dizzy' },
   solved: true,

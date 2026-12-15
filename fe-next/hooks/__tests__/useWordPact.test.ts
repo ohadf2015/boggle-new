@@ -63,7 +63,7 @@ describe('useWordPact', () => {
 
     mockSingle
       .mockResolvedValueOnce({ data: pactData, error: null })
-      .mockResolvedValueOnce({ data: { username: 'MyFriend', avatar_image: 'avi.png' }, error: null });
+      .mockResolvedValueOnce({ data: { username: 'MyFriend' }, error: null });
 
     const { result } = renderHook(() => useWordPact());
 
@@ -92,7 +92,7 @@ describe('useWordPact', () => {
 
     mockSingle
       .mockResolvedValueOnce({ data: pactData, error: null })
-      .mockResolvedValueOnce({ data: { username: 'Buddy', avatar_image: null }, error: null });
+      .mockResolvedValueOnce({ data: { username: 'Buddy' }, error: null });
 
     const { result } = renderHook(() => useWordPact());
 
@@ -130,7 +130,7 @@ describe('useWordPact', () => {
 
     mockSingle
       .mockResolvedValueOnce({ data: pactData, error: null })
-      .mockResolvedValueOnce({ data: { username: 'Pal', avatar_image: null }, error: null });
+      .mockResolvedValueOnce({ data: { username: 'Pal' }, error: null });
 
     const { result } = renderHook(() => useWordPact());
 

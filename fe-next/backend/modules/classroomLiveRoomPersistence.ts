@@ -39,9 +39,6 @@ function asAvatar(value: unknown): Avatar | null {
   if (!value || typeof value !== 'object') return null;
   const raw = value as Record<string, unknown>;
   const avatar: Avatar = {};
-  if (typeof raw.avatarImage === 'string') avatar.avatarImage = raw.avatarImage;
-  if (typeof raw.emoji === 'string') avatar.emoji = raw.emoji;
-  if (typeof raw.color === 'string') avatar.color = raw.color;
   if (raw.customAvatar && typeof raw.customAvatar === 'object') {
     avatar.customAvatar = raw.customAvatar as Avatar['customAvatar'];
   }

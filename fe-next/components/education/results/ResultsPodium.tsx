@@ -37,6 +37,7 @@
 import { Crown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { FINAL_STAGE, isRevealed, type RoundEndStage } from '@/lib/education/roundEndStage';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 export interface PodiumEntry {
   username: string;
@@ -45,6 +46,7 @@ export interface PodiumEntry {
   rank: number;
   /** Optional sub-line: "3 of 4 words", "9 correct". Omitted when unknown. */
   detail?: string;
+  avatar?: CustomAvatarConfig | null;
 }
 
 export interface ResultsPodiumProps {

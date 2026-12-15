@@ -19,7 +19,7 @@ function MiniAvatar({ avatar, userId, px = 22 }: { avatar?: AvatarData; userId: 
       style={{ width: `calc(${px + 4}px * var(--mp-u, 1))`, height: `calc(${px + 4}px * var(--mp-u, 1))` }}
     >
       <span className="absolute top-0 left-0 block origin-top-left [transform:scale(var(--mp-u,1))]">
-        <Avatar avatarImage={avatar?.avatarImage} customAvatar={avatar?.customAvatar ?? null} userId={userId} pixelSize={px} disableEffects />
+        <Avatar customAvatar={avatar?.customAvatar ?? null} userId={userId} pixelSize={px} disableEffects />
       </span>
     </span>
   );

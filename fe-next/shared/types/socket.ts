@@ -319,7 +319,7 @@ export interface ServerToClientEvents extends RoundBroadcastEvents {
   }) => void;
   wordSubmit: (data: { word: string; username: string }) => void;
   roomCreate: (data: { gameCode: string; roomName: string }) => void;
-  avatarUpdated: (data: { username: string; avatarImage?: unknown; customAvatar?: unknown }) => void;
+  avatarUpdated: (data: { username: string; customAvatar?: unknown }) => void;
 
   // Engagement — grand slam
   'engagement:grandSlamClaimed': (data: { claimed: boolean; [key: string]: unknown }) => void;

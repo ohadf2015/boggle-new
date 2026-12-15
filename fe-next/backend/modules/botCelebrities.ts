@@ -14,8 +14,6 @@ import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 export interface CelebrityBot {
   name: string;
-  emoji: string;
-  color: string;
   customAvatar: CustomAvatarConfig;
 }
 
@@ -24,7 +22,7 @@ export const CELEBRITY_CHANCE = 0.35;
 
 export const CELEBRITY_BOTS: CelebrityBot[] = [
   {
-    name: 'Trump', emoji: '🇺🇸', color: '#FF6B35',
+    name: 'Trump',
     customAvatar: {
       gender: 'male', base: 'round', skinColor: '#E3A164',
       hair: 'trumpSwoop', hairColor: '#E8C07A',
@@ -35,7 +33,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Bibi', emoji: '🇮🇱', color: '#4A90D9',
+    name: 'Bibi',
     customAvatar: {
       gender: 'male', base: 'square', skinColor: '#EDB98A',
       hair: 'recedingHair', hairColor: '#C0C0C0',
@@ -46,7 +44,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Obama', emoji: '🦅', color: '#3B82F6',
+    name: 'Obama',
     customAvatar: {
       gender: 'male', base: 'oblong', skinColor: '#8D5524',
       hair: 'buzz', hairColor: '#2C1B18',
@@ -57,7 +55,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Putin', emoji: '🐻', color: '#808080',
+    name: 'Putin',
     customAvatar: {
       gender: 'male', base: 'square', skinColor: '#FFDBB4',
       hair: 'recedingHair', hairColor: '#C0C0C0',
@@ -68,7 +66,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Kim', emoji: '🇰🇵', color: '#C62828',
+    name: 'Kim',
     customAvatar: {
       gender: 'male', base: 'pear', skinColor: '#FFE0BD',
       hair: 'highAndTight', hairColor: '#2C1B18',
@@ -79,7 +77,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Greta', emoji: '🌍', color: '#BFFF00',
+    name: 'Greta',
     customAvatar: {
       gender: 'female', base: 'round', skinColor: '#FFE0BD',
       hair: 'braids', hairColor: '#4A3728',
@@ -90,7 +88,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Elon', emoji: '🚀', color: '#00FFFF',
+    name: 'Elon',
     customAvatar: {
       gender: 'male', base: 'oval', skinColor: '#F8D5C2',
       hair: 'recedingHair', hairColor: '#4A3728',
@@ -101,7 +99,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Jobs', emoji: '🍎', color: '#C0C0C0',
+    name: 'Jobs',
     customAvatar: {
       gender: 'male', base: 'oval', skinColor: '#F8D5C2',
       hair: 'buzz', hairColor: '#808080',
@@ -112,7 +110,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Einstein', emoji: '🧠', color: '#C0C0C0',
+    name: 'Einstein',
     customAvatar: {
       gender: 'male', base: 'oval', skinColor: '#FFE0BD',
       hair: 'frizzle', hairColor: '#FFFFFF',
@@ -123,7 +121,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Brad', emoji: '😎', color: '#FFD700',
+    name: 'Brad',
     customAvatar: {
       gender: 'male', base: 'square', skinColor: '#F8D5C2',
       hair: 'sideSwept', hairColor: '#D4A574',
@@ -134,7 +132,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Keanu', emoji: '🕶️', color: '#2C1B18',
+    name: 'Keanu',
     customAvatar: {
       gender: 'male', base: 'oblong', skinColor: '#EDB98A',
       hair: 'long', hairColor: '#2C1B18',
@@ -145,7 +143,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Rock', emoji: '💪', color: '#8B6E4E',
+    name: 'Rock',
     customAvatar: {
       gender: 'male', base: 'square', skinColor: '#C68642',
       hair: 'none', hairColor: '#2C1B18',
@@ -156,7 +154,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Ramsay', emoji: '🔥', color: '#FF3366',
+    name: 'Ramsay',
     customAvatar: {
       gender: 'male', base: 'oblong', skinColor: '#F8D5C2',
       hair: 'shag', hairColor: '#C0C0C0',
@@ -167,7 +165,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Taylor', emoji: '🎤', color: '#FF1493',
+    name: 'Taylor',
     customAvatar: {
       gender: 'female', base: 'oval', skinColor: '#FFE0BD',
       hair: 'curtainBangs', hairColor: '#E8C07A',
@@ -178,7 +176,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Beyoncé', emoji: '👑', color: '#FFD700',
+    name: 'Beyoncé',
     customAvatar: {
       gender: 'female', base: 'oval', skinColor: '#C68642',
       hair: 'wavy', hairColor: '#D4A574',
@@ -189,7 +187,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Oprah', emoji: '📣', color: '#8B5CF6',
+    name: 'Oprah',
     customAvatar: {
       gender: 'female', base: 'round', skinColor: '#8D5524',
       hair: 'afro', hairColor: '#2C1B18',
@@ -200,7 +198,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Snoop', emoji: '🌿', color: '#BFFF00',
+    name: 'Snoop',
     customAvatar: {
       gender: 'male', base: 'oblong', skinColor: '#8D5524',
       hair: 'braids', hairColor: '#2C1B18',
@@ -211,7 +209,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Messi', emoji: '⚽', color: '#87CEEB',
+    name: 'Messi',
     customAvatar: {
       gender: 'male', base: 'round', skinColor: '#EDB98A',
       hair: 'fade', hairColor: '#2C1B18',
@@ -222,7 +220,7 @@ export const CELEBRITY_BOTS: CelebrityBot[] = [
     },
   },
   {
-    name: 'Ronaldo', emoji: '🐐', color: '#FFD700',
+    name: 'Ronaldo',
     customAvatar: {
       gender: 'male', base: 'square', skinColor: '#D08B5B',
       hair: 'quiff', hairColor: '#2C1B18',

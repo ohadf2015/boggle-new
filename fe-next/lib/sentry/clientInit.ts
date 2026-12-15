@@ -140,9 +140,6 @@ Sentry.init({
     // These are expected when users close tabs, lose network, or switch pages
     "Connection closed",
     /connection closed/i,
-    // Avatar color validation error - client sends invalid hex, server rejects (expected)
-    "avatar.color: Invalid string",
-    /avatar\.color.*must match pattern/i,
     // Word Hunt storage validation - skipping corrupt localStorage data (expected filtering)
     "[Storage] Skipping invalid result",
     /\[storage\].*skipping invalid.*attemptsUsed.*0/i,

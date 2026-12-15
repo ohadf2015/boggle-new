@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { EduMascot } from '@/components/education/EduMascot';
 import { cn } from '@/lib/utils';
+import AvatarLite from '@/components/AvatarLite';
 
 // Contains 0, 1, I and O, which the real room-code generator never emits.
 export const DEMO_JOIN_CODE = 'PLAY01';
@@ -22,13 +23,6 @@ const NAME_KEYS: Record<PlayerId, string> = {
   dani: 'eg6Land.projector.players.dani',
   noa: 'eg6Land.projector.players.noa',
   you: 'eg6Land.projector.you',
-};
-
-const CHIP_TONE: Record<PlayerId, string> = {
-  maya: 'bg-neo-lime text-neo-navy',
-  dani: 'bg-neo-cyan text-neo-navy',
-  noa: 'bg-neo-purple text-neo-black',
-  you: 'bg-neo-pink text-neo-black',
 };
 
 const ORDER: PlayerId[] = ['maya', 'dani', 'noa', 'you'];
@@ -94,9 +88,7 @@ export function EducationLandingProjector({ youScore, children }: { youScore: nu
               style={{ transitionDelay: popped ? `${rank * POP_STEP_MS}ms` : '0ms' }}
             >
               <div className="flex items-center gap-1.5">
-                <span className={cn('grid size-5 shrink-0 place-items-center rounded-full border-2 border-neo-black text-xs font-black', CHIP_TONE[p])}>
-                  {t(NAME_KEYS[p]).charAt(0)}
-                </span>
+                <AvatarLite userId={p} pixelSize={20} />
                 <span className="min-w-0 flex-1 truncate text-xs font-bold text-edu-ink">{t(NAME_KEYS[p])}</span>
                 <span className="font-neo-display text-sm font-black tabular-nums text-edu-ink">{scores[p]}</span>
               </div>

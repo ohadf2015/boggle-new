@@ -67,17 +67,15 @@ export async function GET(request: NextRequest) {
     const solved = searchParams.get('solved') === 'true';
     const attempts = parseInt(searchParams.get('attempts') || '0');
     const displayName = searchParams.get('displayName') || 'Player';
-    const avatarEmoji = searchParams.get('avatarEmoji') || '🎯';
-    const avatarImage = searchParams.get('avatarImage'); // Custom avatar image filename
-    const avatarUrl = searchParams.get('avatarUrl'); // Direct avatar URL (e.g., social login)
+    const playerId = searchParams.get('playerId') || '';
+    const avatarPlayerId = /^[0-9a-f-]{36}$/i.test(playerId) ? playerId : null;
     const puzzleNumber = searchParams.get('puzzleNumber') || '';
     const locale = searchParams.get('locale') || 'en';
 
-    // Construct avatar image URL - prioritize direct URL, then local avatar.
     // Use a fixed public origin — request.url resolves to container origin (localhost:$PORT)
     // behind Railway's proxy, and forwarded headers are user-controllable (SSRF risk).
     const origin = process.env.NEXT_PUBLIC_APP_URL || 'https://lexiclash.live';
-    const avatarImageUrl = avatarUrl || (avatarImage ? `${origin}/avatars/${avatarImage}` : null);
+    const playerAvatarUrl = avatarPlayerId ? `${origin}/api/avatar/png/${avatarPlayerId}` : null;
 
     const challenge = CHALLENGE[locale] || CHALLENGE.en;
     const performanceKey = getPerformanceKey(solved, attempts);
@@ -132,10 +130,10 @@ export async function GET(request: NextRequest) {
               marginBottom: '40px',
             }}
           >
-            {avatarImageUrl ? (
+            {playerAvatarUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={avatarImageUrl}
+                src={playerAvatarUrl}
                 alt="Avatar"
                 width={120}
                 height={120}
@@ -148,9 +146,7 @@ export async function GET(request: NextRequest) {
                   boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
                 }}
               />
-            ) : (
-              <span style={{ fontSize: '100px' }}>{avatarEmoji}</span>
-            )}
+                        )}
             <span style={{
               fontSize: '72px',
               fontWeight: 900,

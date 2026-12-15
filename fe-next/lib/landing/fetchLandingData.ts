@@ -99,7 +99,7 @@ async function fetchLandingDataUncached(language: string): Promise<LandingInitia
   const topPlayersResult = await supabase
     .from('leaderboard')
     .select(
-      'player_id, username, display_name, total_score, avatar_image, avatar_config, profiles!leaderboard_player_id_fkey(prestige_level)'
+      'player_id, username, display_name, total_score, avatar_config, profiles!leaderboard_player_id_fkey(prestige_level)'
     )
     .eq('season_id', seasonId)
     .gt('total_score', 0)
@@ -115,7 +115,6 @@ async function fetchLandingDataUncached(language: string): Promise<LandingInitia
       username: row.username,
       displayName: row.display_name,
       totalScore: row.total_score,
-      avatarImage: row.avatar_image,
       avatarConfig: row.avatar_config,
       prestigeLevel: profile?.prestige_level ?? 0,
     };

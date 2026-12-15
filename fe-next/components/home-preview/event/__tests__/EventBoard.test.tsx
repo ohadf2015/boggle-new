@@ -10,7 +10,7 @@ import type { MergedLeaderboardEntry } from '@/lib/daily/mergeDailyLeaderboard';
 
 const t = (key: string, params: Record<string, string | number> = {}) => `${key}${Object.keys(params).length ? JSON.stringify(params) : ''}`;
 const row = (rank: number, extra: Partial<MergedLeaderboardEntry> = {}) =>
-  ({ rank, key: `k${rank}`, name: `P${rank}`, total: 1000 - rank, avatarImage: null, customAvatar: null, ...extra }) as MergedLeaderboardEntry;
+  ({ rank, key: `k${rank}`, name: `P${rank}`, total: 1000 - rank, customAvatar: null, ...extra }) as MergedLeaderboardEntry;
 const ready = (n: number, you = 0, passed: { name: string }[] = []) => ({ status: 'ready' as const, board: boardPeek(Array.from({ length: n }, (_, i) => row(i + 1, { isYou: i + 1 === you })), n, passed) });
 
 describe('EventBoardPeek', () => {

@@ -47,7 +47,7 @@ beforeEach(() => {
   mockGetUserProfile.mockResolvedValue({
     username: 'maya',
     displayName: 'Maya',
-    avatar: { emoji: '🦊', color: '#fff', customAvatar: AVATAR },
+    avatar: { customAvatar: AVATAR },
     isOnline: true,
   });
 });

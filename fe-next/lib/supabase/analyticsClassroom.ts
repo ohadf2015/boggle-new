@@ -15,24 +15,6 @@ import type {
   LessonEffectivenessData,
 } from './analyticsTypes';
 
-/**
- * The avatar slot takes a string: an image URL or an emoji. `avatar_config` is
- * usually an object, which used to leak into the slot and break the teacher's
- * table, so anything that is not a non-empty string is dropped.
- */
-export function avatarForProgress(profile: {
-  avatar_config?: unknown;
-  avatar_emoji?: unknown;
-}): string | null {
-  if (typeof profile.avatar_config === 'string' && profile.avatar_config.trim()) {
-    return profile.avatar_config;
-  }
-  if (typeof profile.avatar_emoji === 'string' && profile.avatar_emoji.trim()) {
-    return profile.avatar_emoji;
-  }
-  return null;
-}
-
 /** The object form of `avatar_config`, for the shared avatar components. */
 export function avatarConfigForProgress(profile: { avatar_config?: unknown }): Record<string, unknown> | null {
   const c = profile.avatar_config;
@@ -69,7 +51,7 @@ export async function getStudentsProgressSummary(
 
     const { data: profiles, error: profileError } = await supabase
       .from('public_profiles')
-      .select('id, display_name, avatar_emoji, avatar_config')
+      .select('id, display_name, avatar_config')
       .in('id', studentIds);
 
     if (profileError) {
@@ -138,7 +120,7 @@ export async function getStudentsProgressSummary(
         // Placeholder display names ('Player_<hex>') are truthy, so the `|| 'Unknown'`
         // guard never fired and the teacher's progress table listed hex ids.
         displayName: teacherFacingName(rosterNames.get(studentId), { display_name: profile.display_name }, 'Unknown'),
-        avatarUrl: avatarForProgress(profile), avatarConfig: avatarConfigForProgress(profile), totalXp, currentLevel, vocabularyMastery,
+        avatarConfig: avatarConfigForProgress(profile), totalXp, currentLevel, vocabularyMastery,
         overallAccuracy, wordsAttempted, wordsMastered, lastPracticeDate,
         isStruggling, currentStreak,
       });

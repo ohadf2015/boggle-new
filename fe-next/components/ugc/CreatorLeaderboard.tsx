@@ -71,7 +71,7 @@ function ChampionSpotlight({ creator }: { creator: CreatorRow }) {
         {/* Crown + Avatar */}
         <div className="relative shrink-0">
           <Avatar
-            customAvatar={creator.avatar_config}
+            customAvatar={creator.avatar_config} userId={creator.creator_id}
             size="lg"
           />
           <span className="absolute -top-2 -inset-e-2 text-xl" aria-hidden>👑</span>
@@ -144,7 +144,7 @@ function CreatorRow_({ creator, rank }: { creator: CreatorRow; rank: number }) {
         {/* Avatar + name */}
         <div className="flex items-center gap-2.5 flex-1 min-w-0">
           <Avatar
-            customAvatar={creator.avatar_config}
+            customAvatar={creator.avatar_config} userId={creator.creator_id}
             size="sm"
           />
           <span className={cn(

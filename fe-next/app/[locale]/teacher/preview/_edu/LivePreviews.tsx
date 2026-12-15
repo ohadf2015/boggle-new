@@ -19,6 +19,7 @@ import { RIVAL_EVENTS } from '@/shared/types/rivalry';
 import { useStudyDeck } from '@/lib/education/studyDeckStore';
 import { FakeSocket } from './fakeSocket';
 import { fixtureFor, gridOf, raceView, type PreviewFixture } from './fixtures';
+import Avatar from '@/components/Avatar';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 const GAME = 'PRV123';
@@ -62,7 +63,7 @@ export function LobbyArrivalsPreview({ study = false, noDefinitions = false }: {
     <div className="flex h-dvh flex-col">
       <EduStudentLobby
         username={f.me}
-        avatar={<span className="grid size-full place-items-center text-5xl">🐸</span>}
+        avatar={<Avatar userId={f.me} size="xl" disableEffects className="!h-full !w-full" />}
         onEditAvatar={noop}
         nameSlot={<span dir="auto">{f.me}</span>}
         classmates={everyone.slice(0, count).map((username) => ({ username }))}
@@ -135,7 +136,7 @@ export function LiveRoundPreview({ state, v }: { state: string; v?: string }) {
     if (scene.claim) {
       timers.push(window.setTimeout(() => {
         const who = scene.claim === 'mine' ? f.me : f.shortRival;
-        ingestLessonClaim({ roundId: 7, index: 5, word: f.words[5].toUpperCase(), username: who, avatar: { emoji: scene.claim === 'mine' ? '🐸' : '🦊' }, teamId: null, claimedCount: 6, total: 12, bonus: 3 });
+        ingestLessonClaim({ roundId: 7, index: 5, word: f.words[5].toUpperCase(), username: who, avatar: null, teamId: null, claimedCount: 6, total: 12, bonus: 3 });
       }, 400));
     }
     return () => {

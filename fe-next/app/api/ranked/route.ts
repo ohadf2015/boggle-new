@@ -51,9 +51,9 @@ async function fetchEnrichedLeaderboard(serviceClient: ServiceClient) {
     userIds.length > 0
       ? await serviceClient
           .from('profiles')
-          .select('id, username, display_name, avatar_image, avatar_emoji, avatar_color')
+          .select('id, username, display_name')
           .in('id', userIds)
-      : { data: [] as Array<{ id: string; username: string; display_name: string; avatar_image: string; avatar_emoji: string; avatar_color: string }> };
+      : { data: [] as Array<{ id: string; username: string; display_name: string }> };
 
   const profileMap = new Map((profilesResult.data || []).map((p) => [p.id, p]));
 
@@ -65,9 +65,6 @@ async function fetchEnrichedLeaderboard(serviceClient: ServiceClient) {
       userId: entry.user_id,
       username: profile?.username || 'Unknown',
       displayName: shownPlayerName({ id: entry.user_id, display_name: profile?.display_name, username: profile?.username }),
-      avatarImage: profile?.avatar_image || null,
-      avatarEmoji: profile?.avatar_emoji || null,
-      avatarColor: profile?.avatar_color || null,
       rating: entry.rating,
       peakRating: entry.peak_rating,
       gamesPlayed: entry.games_played,

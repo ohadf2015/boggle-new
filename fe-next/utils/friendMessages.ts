@@ -299,9 +299,6 @@ export async function getThreads(userId?: string): Promise<MessageThread[]> {
         friendUsername: row.username,
         friendDisplayName: row.display_name || undefined,
         friendAvatar: {
-          emoji: row.avatar_emoji || '👤',
-          color: row.avatar_color || '#808080',
-          image: row.avatar_image || undefined,
           customAvatar: row.avatar_config || undefined,
         },
         lastMessage: row.last_message,
@@ -415,7 +412,7 @@ export async function sendChallenge(
     // Get challenger profile
     const { data: profile } = await supabase
       .from('profiles')
-      .select('username, display_name, avatar_emoji, avatar_color, avatar_image')
+      .select('username, display_name, avatar_config')
       .eq('id', user.id)
       .single();
 
@@ -424,11 +421,7 @@ export async function sendChallenge(
       fromUserId: data.challenger_id,
       fromUsername: profile?.username || '',
       fromDisplayName: profile?.display_name || undefined,
-      fromAvatar: {
-        emoji: profile?.avatar_emoji || '👤',
-        color: profile?.avatar_color || '#808080',
-        image: profile?.avatar_image || undefined,
-      },
+      fromAvatar: { customAvatar: profile?.avatar_config || undefined },
       toUserId: data.challenged_id,
       toUsername: '', // Will be populated by server
       challengeType: data.challenge_type as 'new_game' | 'join_room',
@@ -562,7 +555,7 @@ export async function getPendingChallenges(userId?: string): Promise<{ sent: Cha
       (Array.isArray(receivedData) ? receivedData : []).map(async (c) => {
         const { data: profile } = await supabase
           .from(PUBLIC_PROFILES_TABLE)
-          .select('username, display_name, avatar_emoji, avatar_color, avatar_image')
+          .select('username, display_name, avatar_config')
           .eq('id', c.challenger_id)
           .single();
 
@@ -571,11 +564,7 @@ export async function getPendingChallenges(userId?: string): Promise<{ sent: Cha
           fromUserId: c.challenger_id,
           fromUsername: profile?.username || '',
           fromDisplayName: profile?.display_name || undefined,
-          fromAvatar: {
-            emoji: profile?.avatar_emoji || '👤',
-            color: profile?.avatar_color || '#808080',
-            image: profile?.avatar_image || undefined,
-          },
+          fromAvatar: { customAvatar: profile?.avatar_config || undefined },
           toUserId: c.challenged_id,
           toUsername: '', // Current user
           challengeType: c.challenge_type as 'new_game' | 'join_room',
@@ -596,7 +585,7 @@ export async function getPendingChallenges(userId?: string): Promise<{ sent: Cha
       (Array.isArray(sentData) ? sentData : []).map(async (c) => {
         const { data: profile } = await supabase
           .from(PUBLIC_PROFILES_TABLE)
-          .select('username, display_name, avatar_emoji, avatar_color, avatar_image')
+          .select('username, display_name')
           .eq('id', c.challenged_id)
           .single();
 
@@ -605,10 +594,7 @@ export async function getPendingChallenges(userId?: string): Promise<{ sent: Cha
           fromUserId: c.challenger_id,
           fromUsername: '', // Current user
           fromDisplayName: undefined,
-          fromAvatar: {
-            emoji: '👤',
-            color: '#808080',
-          },
+          fromAvatar: {},
           toUserId: c.challenged_id,
           toUsername: profile?.username || '',
           challengeType: c.challenge_type as 'new_game' | 'join_room',

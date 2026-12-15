@@ -20,8 +20,8 @@ const router: Router = express.Router();
 const RARITY_ROW_CAP = 5000;
 
 const LOOKUP_CAP_MS = 1_000;
-const DAILY_COLUMNS: string = 'puzzle_date, puzzle_number, language, player_id, guest_fingerprint, display_name, avatar_emoji, avatar_color, avatar_image, profile_picture_url, custom_avatar, country_code, score, word_count, longest_word, time_seconds, center_letter, completed_at';
-const ALLTIME_COLUMNS: string = 'player_identifier, player_id, guest_fingerprint, language, display_name, avatar_emoji, avatar_color, avatar_image, profile_picture_url, custom_avatar, country_code, total_efficiency_score, total_games, games_won, avg_attempts, best_efficiency, last_played_at, rank_position';
+const DAILY_COLUMNS: string = 'puzzle_date, puzzle_number, language, player_id, guest_fingerprint, display_name, profile_picture_url, custom_avatar, country_code, score, word_count, longest_word, time_seconds, center_letter, completed_at';
+const ALLTIME_COLUMNS: string = 'player_identifier, player_id, guest_fingerprint, language, display_name, profile_picture_url, custom_avatar, country_code, total_efficiency_score, total_games, games_won, avg_attempts, best_efficiency, last_played_at, rank_position';
 const PUBLIC_DAILY_CACHE = 'public, max-age=20, s-maxage=20, stale-while-revalidate=60';
 const PUBLIC_ALLTIME_CACHE = 'public, max-age=60, s-maxage=60, stale-while-revalidate=180';
 const VIEWER_CACHE = 'private, no-store';

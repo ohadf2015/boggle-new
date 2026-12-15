@@ -5,7 +5,6 @@ export interface FriendsTodayRow {
   name: string;
   total: number;
   isYou: boolean;
-  avatarImage: string | null;
   customAvatar: unknown;
   /** Rank among the viewer and their friends, 1..N (ties share a rank). */
   rank: number;
@@ -35,7 +34,6 @@ export function buildFriendsToday(entries: MergedLeaderboardEntry[], friendCount
       name: e.name,
       total: e.total,
       isYou: !!e.isYou,
-      avatarImage: e.avatarImage,
       customAvatar: e.customAvatar,
       rank: prev && prev.total === e.total ? prev.rank : i + 1,
     });

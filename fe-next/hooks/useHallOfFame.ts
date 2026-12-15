@@ -4,10 +4,10 @@ import { useTopPlayers, type TopPlayer } from './useTopPlayers';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 export interface HallOfFameEntry {
+  playerId: string;
   username: string;
   displayName: string | null;
   totalScore: number;
-  avatarImage: string | null;
   avatarConfig: CustomAvatarConfig | null;
 }
 
@@ -26,10 +26,10 @@ export function useHallOfFame(limit = 5, options: UseHallOfFameOptions = {}) {
 
   // Map TopPlayer → HallOfFameEntry (same shape, just different type name)
   const champions: HallOfFameEntry[] = players.map((p: TopPlayer) => ({
+    playerId: p.id,
     username: p.username,
     displayName: p.displayName,
     totalScore: p.totalScore,
-    avatarImage: p.avatarImage,
     avatarConfig: p.avatarConfig,
   }));
 

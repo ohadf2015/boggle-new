@@ -25,7 +25,6 @@ export interface HomeProfileRow {
   username: string | null;
   display_name: string | null;
   avatar_config: unknown;
-  avatar_image: string | null;
   last_seen_at: string | null;
   is_test_account: boolean | null;
   birth_year: number | null;
@@ -63,7 +62,6 @@ function record(h2h: Map<string, H2HRow>, me: string, other: string): { wins: nu
 }
 
 const avatarOf = (p: HomeProfileRow) => ({
-  avatarImage: p.avatar_image ?? null,
   customAvatar: (p.avatar_config as CustomAvatarConfig | null) ?? null,
 });
 

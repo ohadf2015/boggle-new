@@ -27,7 +27,8 @@ import { RecordHolderCrown } from '@/components/records/RecordHolderCrown';
 import { useChosenTitle } from '@/components/progression/useChosenTitle';
 import { resolveDisplayTitle } from '@/lib/titles/playerTitles';
 import type { ProfileData } from '@/contexts/auth/authTypes';
-import { getRandomAvatarConfig, type CustomAvatarConfig } from '@/shared/types/customAvatar';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { ShowcaseStage } from '@/components/profile/showcase/ShowcaseStage';
 import { OwnHolidayBadge } from '@/components/holidays/HolidayProfileBadge';
 import { AvatarCollectionCard } from '@/components/profile/showcase/AvatarCollectionCard';
@@ -74,9 +75,10 @@ export function ProfileHeader({
   const [isEditingCountry, setIsEditingCountry] = useState(false);
   const [isSavingCountry, setIsSavingCountry] = useState(false);
   const [isAvatarBuilderOpen, setIsAvatarBuilderOpen] = useState(false);
-  // One random look per mount: a fresh one per render reads to the editor as
-  // "different avatar handed in" and wipes the draft (e.g. after a purchase).
-  const [fallbackAvatar] = useState(getRandomAvatarConfig);
+  const avatarConfig = useMemo(
+    () => resolveAvatarConfig(profile?.avatar_config, profile?.id ?? 'guest'),
+    [profile?.avatar_config, profile?.id]
+  );
   const avatarPremium = useAvatarPremium();
   const equippedFrame = useEquippedCosmetic('profileFrame');
   // Personal accent ring: only when the player picked a non-default style.
@@ -243,7 +245,7 @@ export function ProfileHeader({
   return (
     <>
       <ShowcaseStage
-        config={profile?.avatar_config}
+        config={avatarConfig}
         name={name}
         isPlaceholderName={isPlaceholder}
         countryNode={
@@ -293,7 +295,7 @@ export function ProfileHeader({
         isOpen={isAvatarBuilderOpen}
         onClose={() => setIsAvatarBuilderOpen(false)}
         onSave={handleAvatarSave}
-        initialConfig={profile?.avatar_config ?? fallbackAvatar}
+        initialConfig={avatarConfig}
         premium={avatarPremium}
         previousConfig={previousAvatar}
       />

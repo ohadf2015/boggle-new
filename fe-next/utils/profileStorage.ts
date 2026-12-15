@@ -3,7 +3,7 @@
  *
  * This module provides a single source of truth for guest profile data
  * stored in localStorage/sessionStorage. It handles:
- * - Username and avatar ID storage
+ * - Username and avatar storage
  * - Incognito mode fallback (localStorage → sessionStorage)
  * - Consistent key naming
  * - Type-safe get/set operations
@@ -23,13 +23,12 @@ import {
 import { GUEST_DAILY_PLAYER_KEY } from '@/utils/dailyChallenge/constants';
 import { GUEST_STORAGE_KEYS } from '@/utils/guestStorageKeys';
 import { type CustomAvatarConfig, isValidCustomAvatar, getRandomAvatarConfig } from '@/shared/types/customAvatar';
-import { getRandomDefaultNameWithAvatar } from '@/utils/defaultNames';
+import { getRandomDefaultName } from '@/utils/defaultNames';
 import { validateUsername } from '@/utils/validation';
 
 // Storage key constants - single source of truth
 export const PROFILE_STORAGE_KEYS = {
   USERNAME: 'boggle_username',
-  AVATAR_ID: 'boggle_avatar_id',
   CUSTOM_AVATAR: 'boggle_custom_avatar',
 } as const;
 
@@ -38,7 +37,6 @@ export const PROFILE_STORAGE_KEYS = {
  */
 export interface GuestProfileData {
   username: string | null;
-  avatarId: string | null;
   customAvatar: CustomAvatarConfig | null;
 }
 
@@ -85,7 +83,7 @@ export function getOrCreateStoredUsername(language: string = 'en'): string {
   const existing = getStoredUsername();
   if (existing?.trim()) return existing;
 
-  const { name } = getRandomDefaultNameWithAvatar(language);
+  const name = getRandomDefaultName(language);
   if (!validateUsername(name).isValid) return '';
 
   setStoredUsername(name);
@@ -94,30 +92,6 @@ export function getOrCreateStoredUsername(language: string = 'en'): string {
 
 export function clearStoredUsername(): void {
   removeFromStorage(PROFILE_STORAGE_KEYS.USERNAME);
-}
-
-/**
- * Get the stored avatar ID
- */
-export function getStoredAvatarId(): string | null {
-  return getFromStorage(PROFILE_STORAGE_KEYS.AVATAR_ID);
-}
-
-/**
- * Set the guest avatar ID in storage
- * @param avatarId - The avatar ID to store
- */
-export function setStoredAvatarId(avatarId: string): void {
-  if (avatarId) {
-    saveToStorage(PROFILE_STORAGE_KEYS.AVATAR_ID, avatarId);
-  }
-}
-
-/**
- * Clear the stored avatar ID
- */
-export function clearStoredAvatarId(): void {
-  removeFromStorage(PROFILE_STORAGE_KEYS.AVATAR_ID);
 }
 
 export function getStoredCustomAvatar(): CustomAvatarConfig | null {
@@ -162,7 +136,6 @@ export function clearStoredCustomAvatar(): void {
 export function getStoredProfile(): GuestProfileData {
   return {
     username: getStoredUsername(),
-    avatarId: getStoredAvatarId(),
     customAvatar: getStoredCustomAvatar(),
   };
 }
@@ -174,9 +147,6 @@ export function getStoredProfile(): GuestProfileData {
 export function saveStoredProfile(profile: Partial<GuestProfileData>): void {
   if (profile.username) {
     setStoredUsername(profile.username);
-  }
-  if (profile.avatarId) {
-    setStoredAvatarId(profile.avatarId);
   }
   if (profile.customAvatar) {
     setStoredCustomAvatar(profile.customAvatar);
@@ -191,7 +161,6 @@ function clearGuestStatsName(): void {
 /** ensureGuestDisplayName copies any surviving name copy back into the username on the next page load. */
 export function clearStoredProfile(): void {
   clearStoredUsername();
-  clearStoredAvatarId();
   clearStoredCustomAvatar();
   removeFromStorage(GUEST_STORAGE_KEYS.GUEST_NAME);
   removeFromLocalStorage(GUEST_STORAGE_KEYS.GUEST_NAME_CHOSEN);
@@ -201,18 +170,18 @@ export function clearStoredProfile(): void {
 
 /**
  * Check if a guest profile exists in storage
- * @returns true if either username or avatar ID is stored
+ * @returns true if a username or an avatar is stored
  */
 export function hasStoredProfile(): boolean {
   const profile = getStoredProfile();
-  return !!(profile.username || profile.avatarId);
+  return !!(profile.username || profile.customAvatar);
 }
 
 /**
  * Check if a complete guest profile exists (both username and avatar)
- * @returns true if both username and avatar ID are stored
+ * @returns true if both username and avatar are stored
  */
 export function hasCompleteStoredProfile(): boolean {
   const profile = getStoredProfile();
-  return !!(profile.username && profile.avatarId);
+  return !!(profile.username && profile.customAvatar);
 }

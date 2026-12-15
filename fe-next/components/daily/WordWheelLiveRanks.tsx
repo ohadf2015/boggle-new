@@ -42,7 +42,6 @@ export default function WordWheelLiveRanks({ t, score, rivals }: { t: T; score: 
                 pixelSize={22}
                 userId={row.rival.playerId ?? row.name}
                 customAvatar={row.rival.customAvatar ?? undefined}
-                avatarImage={row.rival.avatarImage ?? undefined}
                 className="shrink-0 rounded-full"
               />
             )}

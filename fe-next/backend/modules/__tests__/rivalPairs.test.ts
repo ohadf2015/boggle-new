@@ -17,7 +17,7 @@ function room(names: string[], extra: Record<string, Seat> = {}, sessionId = 1):
   const users: RivalRoom['users'] = {};
   const playerScores: Record<string, number> = {};
   for (const name of names) {
-    users[name] = { avatar: { emoji: name[0] }, isHost: false, ...(extra[name] ?? {}) };
+    users[name] = { avatar: { customAvatar: { base: name[0] } }, isHost: false, ...(extra[name] ?? {}) };
     playerScores[name] = 0;
   }
   return { users, playerScores, gameSessionId: sessionId, rivalry: null };
@@ -147,7 +147,7 @@ describe('resetRivalsForNewRound + rivalStartExtras', () => {
     const update = privateTo(events, 'ana')[0];
     expect(update.kind === 'private' && update.payload).toEqual({
       gameSessionId: 7,
-      rival: { rivalName: 'bo', rivalAvatar: { emoji: 'b' }, myScore: 0, rivalScore: 0 },
+      rival: { rivalName: 'bo', rivalAvatar: { customAvatar: { base: 'b' } }, myScore: 0, rivalScore: 0 },
     });
   });
 
@@ -216,7 +216,7 @@ describe('onScoreChanged', () => {
     start(r);
     score(r, 'ana', 5, 0);
     const events = score(r, 'bo', 6, 1_000);
-    expect(flips(events)).toEqual([{ kind: 'room', event: 'rivalFlip', payload: { gameSessionId: 1, winnerName: 'bo', winnerAvatar: { emoji: 'b' } } }]);
+    expect(flips(events)).toEqual([{ kind: 'room', event: 'rivalFlip', payload: { gameSessionId: 1, winnerName: 'bo', winnerAvatar: { customAvatar: { base: 'b' } } } }]);
     expect(JSON.stringify(flips(events))).not.toContain('ana');
   });
 
@@ -421,7 +421,7 @@ describe('teacher previewing with bots', () => {
   it('Given a bots-only preview, When a student joins mid-round, Then the student is placed among the bots', () => {
     const r = room(['teach', 'robo', 'zap'], { teach: { isHost: true }, ...bots });
     start(r);
-    r.users.ana = { avatar: { emoji: 'a' } };
+    r.users.ana = { avatar: {} };
     r.playerScores.ana = 0;
     seatRivalPlayer(r, 'ana');
     expect(['robo', 'zap']).toContain(rivalOf(r, 'ana'));
@@ -430,8 +430,8 @@ describe('teacher previewing with bots', () => {
   it('Given a bots-only preview round, When the next round starts with 2 real students, Then bots drop out of the pairs', () => {
     const r = room(['teach', 'robo', 'zap'], { teach: { isHost: true }, ...bots });
     start(r);
-    r.users.ana = { avatar: { emoji: 'a' } };
-    r.users.bo = { avatar: { emoji: 'b' } };
+    r.users.ana = { avatar: {} };
+    r.users.bo = { avatar: {} };
     r.playerScores.ana = 0;
     r.playerScores.bo = 0;
     start(r);

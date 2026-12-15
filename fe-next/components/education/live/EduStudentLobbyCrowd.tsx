@@ -68,9 +68,6 @@ export function EduStudentLobbyCrowd({ others, statusSlot, t }: { others: Waitin
               className="flex min-w-0 flex-col items-center gap-1 motion-safe:animate-[edu-live-pop_360ms_cubic-bezier(0.34,1.56,0.64,1)_both]"
             >
               <span className={cn(FACE, 'relative bg-neo-navy edu-sky:bg-edu-surface [&_svg]:h-full [&_svg]:w-full', isNew ? 'border-neo-lime edu-sky:border-neo-lime ring-4 ring-neo-lime/40' : 'border-neo-cream edu-sky:border-edu-line')}>
-                <span data-testid="edu-student-mate-initial" aria-hidden="true" className="absolute inset-0 grid place-items-center font-neo-display text-lg font-black uppercase text-neo-cream edu-sky:text-edu-ink">
-                  {Array.from(mate.username.trim())[0] ?? '?'}
-                </span>
                 <span className="relative size-full">
                   <Avatar userId={mate.username} customAvatar={mate.avatar?.customAvatar ?? undefined} size="lg" disableEffects className="!h-full !w-full" />
                 </span>

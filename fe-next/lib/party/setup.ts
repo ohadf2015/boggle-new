@@ -1,4 +1,4 @@
-import { AVATAR_COLORS, AVATAR_EMOJIS } from '@/shared/constants/gameConstants';
+import { AVATAR_COLORS } from '@/shared/constants/gameConstants';
 import {
   PARTY_BOARD_SIZES,
   PARTY_MAX_PLAYERS,
@@ -31,12 +31,10 @@ function playerId(index: number): string {
 
 export function makePlayer(index: number, name?: string): PartyPlayer {
   const color = AVATAR_COLORS[index % AVATAR_COLORS.length] ?? '#FF6B6B';
-  const emoji = AVATAR_EMOJIS[index % AVATAR_EMOJIS.length] ?? '🦊';
   return {
     id: playerId(index),
     name: (name ?? `Player ${index + 1}`).trim(),
     color,
-    emoji,
   };
 }
 

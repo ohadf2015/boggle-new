@@ -10,7 +10,6 @@ const profile = (id: string, over: Partial<ProfileRow> = {}): ProfileRow => ({
   username: id,
   display_name: id[0].toUpperCase() + id.slice(1),
   avatar_config: null,
-  avatar_image: null,
   last_seen_at: daysAgo(1),
   is_test_account: false,
   birth_year: 1990,

@@ -5,7 +5,6 @@ export interface CrewPerson {
   userId: string;
   /** Null when the player has no public name; shown as a generic label. */
   name: string | null;
-  avatarImage: string | null;
   customAvatar: CustomAvatarConfig | null;
   lastSeenAt: string | null;
   /** My wins against them. */
@@ -18,7 +17,6 @@ export interface CrewRequest {
   requestId: string;
   userId: string;
   name: string | null;
-  avatarImage: string | null;
   customAvatar: CustomAvatarConfig | null;
 }
 

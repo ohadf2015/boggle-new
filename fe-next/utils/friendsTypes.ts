@@ -18,9 +18,6 @@ export interface ProfileRow {
   id: string;
   username: string;
   display_name?: string;
-  avatar_image?: string;
-  avatar_emoji?: string;
-  avatar_color?: string;
   avatar_config?: Record<string, unknown>;
   total_games?: number;
   ranked_mmr?: number;
@@ -64,9 +61,6 @@ export interface Friend {
   odUserId: string;
   username: string;
   displayName?: string;
-  avatarImage?: string;
-  avatarEmoji: string;
-  avatarColor: string;
   customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig;
   status: FriendStatus;
   isOnline: boolean;
@@ -81,9 +75,6 @@ export interface FriendRequest {
   fromUserId: string;
   fromUsername: string;
   fromDisplayName?: string;
-  fromAvatarImage?: string;
-  fromAvatarEmoji: string;
-  fromAvatarColor: string;
   fromCustomAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig;
   createdAt: string;
 }
@@ -92,8 +83,6 @@ export interface HeadToHeadRecord {
   id: string;
   opponentId: string;
   opponentUsername: string;
-  opponentAvatarEmoji: string;
-  opponentAvatarColor: string;
   myWins: number;
   theirWins: number;
   draws: number;
@@ -108,9 +97,6 @@ export interface FriendChallenge {
   challengerId: string;
   challengerUsername: string;
   challengerDisplayName?: string;
-  challengerAvatarImage?: string;
-  challengerAvatarEmoji: string;
-  challengerAvatarColor: string;
   challengerCustomAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig;
   challengeId: string;
   challengeCode: string;

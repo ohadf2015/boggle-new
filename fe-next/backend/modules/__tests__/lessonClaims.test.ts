@@ -21,6 +21,9 @@ import {
   type LessonClaimsState,
 } from '../lessonClaims';
 import { LESSON_CLAIM_BONUS, LESSON_RACE_MAX_SLOTS, LIST_CLEARED_END_MS } from '@/shared/constants/lessonScoring';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
+
+const FACE = resolveAvatarConfig(null, 'student');
 
 const start = (over: Partial<Parameters<typeof startLessonClaims>[0]> = {}) =>
   startLessonClaims({
@@ -39,7 +42,7 @@ const claim = (state: LessonClaimsState, over: Partial<Parameters<typeof claimLe
     username: 'Noa',
     fromLesson: true,
     isBot: false,
-    avatar: { emoji: '🦊', color: '#ff0' },
+    avatar: { customAvatar: FACE },
     roundId: 4,
     inProgress: true,
     ...over,
@@ -98,13 +101,13 @@ describe('countPlayingHumans', () => {
 describe('claimLessonWord', () => {
   it('Given an open slot, When a student finds the word, Then they claim it with the bonus and a slim avatar', () => {
     const state = start()!;
-    const event = claim(state, { avatar: { emoji: '🦊', color: '#ff0', customAvatar: { big: 'config' } } as never });
+    const event = claim(state, { avatar: { emoji: '🦊', color: '#ff0', customAvatar: FACE } as never });
     expect(event).toEqual({
       roundId: 4,
       index: 0,
       word: 'storm',
       username: 'Noa',
-      avatar: { emoji: '🦊', color: '#ff0' },
+      avatar: { customAvatar: FACE },
       teamId: null,
       claimedCount: 1,
       total: 3,
@@ -205,7 +208,7 @@ describe('onLessonWordAccepted', () => {
     gameSessionId: 4,
     gameState: 'in-progress',
     language: 'en',
-    users: { Noa: { avatar: { emoji: '🦊' }, isBot: false } },
+    users: { Noa: { avatar: { customAvatar: FACE }, isBot: false } },
   });
 
   it('Given an open slot, When the handler reports the accepted word, Then the room hears the claim and the claimer is paid', () => {
@@ -234,7 +237,7 @@ describe('teacher previewing with bots', () => {
   const room = (state: LessonClaimsState | null, users: Record<string, Record<string, unknown>>) => ({
     lessonClaims: state, gameSessionId: 4, gameState: 'in-progress', users,
   });
-  const botsOnly = () => ({ Teacher: { isHost: true }, Bolt: { isBot: true, avatar: { emoji: '🤖' } }, Pip: { isBot: true } });
+  const botsOnly = () => ({ Teacher: { isHost: true }, Bolt: { isBot: true, avatar: { customAvatar: FACE } }, Pip: { isBot: true } });
   const botPlays = (g: ReturnType<typeof room>, username = 'Bolt', word = 'storm') =>
     onBotWordPlayed({} as never, 'ABCD', g as never, { word, username });
 
@@ -249,7 +252,7 @@ describe('teacher previewing with bots', () => {
   it('Given a bots-only preview, When a bot plays a lesson word, Then it claims the slot and the room hears it', () => {
     const g = room(armWith([teacher, ...bots]), botsOnly());
     expect(botPlays(g)).toBe(LESSON_CLAIM_BONUS);
-    expect(broadcastToRoom).toHaveBeenCalledWith({}, 'game:ABCD', 'lessonWordClaimed', expect.objectContaining({ word: 'storm', username: 'Bolt', avatar: { emoji: '🤖' } }));
+    expect(broadcastToRoom).toHaveBeenCalledWith({}, 'game:ABCD', 'lessonWordClaimed', expect.objectContaining({ word: 'storm', username: 'Bolt', avatar: { customAvatar: FACE } }));
   });
 
   it('Given a bots-only preview, When a bot plays a word that is not on the list, Then nothing is claimed', () => {

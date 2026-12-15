@@ -72,9 +72,6 @@ export function challengeFromSocket(data: ChallengeReceivedPayload): FriendChall
     challengerId: data.fromUserId,
     challengerUsername: data.fromUsername,
     challengerDisplayName: data.fromDisplayName ?? undefined,
-    challengerAvatarImage: data.fromAvatar?.image ?? undefined,
-    challengerAvatarEmoji: data.fromAvatar?.emoji || '',
-    challengerAvatarColor: data.fromAvatar?.color || '',
     challengerCustomAvatar: data.fromAvatar?.customAvatar,
     challengeId: data.roomCode,
     challengeCode: data.roomCode,
@@ -88,9 +85,6 @@ function senderOf(c: FriendChallenge): Partial<FriendChallenge> {
   return {
     challengerUsername: c.challengerUsername,
     challengerDisplayName: c.challengerDisplayName,
-    challengerAvatarImage: c.challengerAvatarImage,
-    challengerAvatarEmoji: c.challengerAvatarEmoji,
-    challengerAvatarColor: c.challengerAvatarColor,
     challengerCustomAvatar: c.challengerCustomAvatar,
   };
 }
@@ -250,7 +244,6 @@ function ChallengeCards({ me }: { me: string }) {
       closeLabel={t('friends.challenges.toast.close')}
       avatar={
         <Avatar
-          avatarImage={incoming.challengerAvatarImage}
           customAvatar={incoming.challengerCustomAvatar}
           userId={incoming.challengerId}
           size="sm"

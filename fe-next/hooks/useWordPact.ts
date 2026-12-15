@@ -22,7 +22,6 @@ export interface WordPactData {
 export interface UseWordPactReturn {
   pact: WordPactData | null;
   partnerName: string;
-  partnerAvatar: string | null;
   bothPlayed: boolean;
   youPlayed: boolean;
   partnerPlayed: boolean;
@@ -43,7 +42,6 @@ export function useWordPact(): UseWordPactReturn {
   const { user } = useAuth();
   const [pact, setPact] = useState<WordPactData | null>(null);
   const [partnerName, setPartnerName] = useState('');
-  const [partnerAvatar, setPartnerAvatar] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const fetchPact = useCallback(async () => {
@@ -73,12 +71,11 @@ export function useWordPact(): UseWordPactReturn {
       const friendId = data.player1_id === user.id ? data.player2_id : data.player1_id;
       const { data: profile } = await supabase
         .from('public_profiles')
-        .select('username, avatar_image')
+        .select('username')
         .eq('id', friendId)
         .single();
 
       setPartnerName(profile?.username ?? '');
-      setPartnerAvatar(profile?.avatar_image ?? null);
     } catch {
       setPact(null);
     } finally {
@@ -118,7 +115,6 @@ export function useWordPact(): UseWordPactReturn {
   return {
     pact,
     partnerName,
-    partnerAvatar,
     bothPlayed,
     youPlayed,
     partnerPlayed,

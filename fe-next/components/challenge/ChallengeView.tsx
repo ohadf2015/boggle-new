@@ -16,6 +16,8 @@ import { cn } from '@/lib/utils';
 import { PageLoader } from '@/components/ui/PageLoader';
 import type { SinglePlayerGameState, SinglePlayerResultsData, BotOpponent } from '@/components/singleplayer/SinglePlayerView';
 import type { LetterGrid, Language, DifficultyLevel } from '@/shared/types/game';
+import Avatar from '@/components/Avatar';
+import AvatarLite from '@/components/AvatarLite';
 
 type ChallengePhase = 'loading' | 'intro' | 'playing' | 'results' | 'error';
 
@@ -100,8 +102,6 @@ const ChallengeView: React.FC<ChallengeViewProps> = ({ challengeCode }) => {
     const attempt = await recordChallengeAttempt({
       challengeId: challenge.id,
       username,
-      avatarEmoji: profile?.avatar_emoji,
-      avatarColor: profile?.avatar_color,
       playerId: isAuthenticated ? user?.id : undefined,
       guestFingerprint: !isAuthenticated ? (getGuestSessionId() ?? undefined) : undefined,
       score: results.playerScore,
@@ -239,12 +239,11 @@ const ChallengeView: React.FC<ChallengeViewProps> = ({ challengeCode }) => {
               'flex items-center gap-3 p-4 rounded-neo border-2 mb-4',
               isDark ? 'bg-black/30 border-white/10' : 'bg-gray-50 border-gray-200'
             )}>
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center text-2xl border-2 border-neo-black"
-                style={{ backgroundColor: challenge.creatorAvatarColor }}
-              >
-                {challenge.creatorAvatarEmoji}
-              </div>
+              {challenge.creatorId ? (
+                <AvatarLite userId={challenge.creatorId} pixelSize={48} />
+              ) : (
+                <Avatar userId={challenge.creatorUsername} size="lg" />
+              )}
               <div className="flex-1">
                 <p className={cn(
                   'font-bold text-lg',

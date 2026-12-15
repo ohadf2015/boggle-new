@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import type { Socket } from 'socket.io-client';
 import { getSession, clearSession, saveSession } from '@/utils/session';
 import { getStoredUsername } from '@/utils/profileStorage';
-import { getAvatarForName, getRandomDefaultNameWithAvatar } from '@/utils/defaultNames';
+import { getRandomDefaultName } from '@/utils/defaultNames';
 import logger from '@/utils/logger';
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import { shouldLoadLessonData } from '@/lib/education/classroomGameHandoff';
@@ -41,7 +41,6 @@ interface UseMultiplayerSessionOptions {
   onSetGameCode: (code: string) => void;
   onSetUsername: (name: string) => void;
   onSetRoomName: (name: string) => void;
-  onSetGuestAvatar: (avatar: { emoji: string; color: string }) => void;
   onSetAttemptingReconnect: (value: boolean) => void;
   onSetRoomLanguage: (lang: Language | null) => void;
   onSetLessonData: (data: LessonData | null) => void;
@@ -75,7 +74,6 @@ export function useMultiplayerSession(
     onSetGameCode,
     onSetUsername,
     onSetRoomName,
-    onSetGuestAvatar,
     onSetAttemptingReconnect,
     onSetRoomLanguage,
     onSetLessonData,
@@ -230,25 +228,19 @@ export function useMultiplayerSession(
       }
 
       if (roomFromUrl && savedUsername) {
-        onSetGuestAvatar(getAvatarForName(savedUsername));
         usernameManuallySetRef.current = true;
       } else if (joiningNewRoomViaInvitation) {
         if (savedUsername) {
           onSetUsername(savedUsername);
-          onSetGuestAvatar(getAvatarForName(savedUsername));
           usernameManuallySetRef.current = true;
         } else {
-          const { name, avatar } = getRandomDefaultNameWithAvatar(language);
-          onSetUsername(name);
-          onSetGuestAvatar(avatar);
+          onSetUsername(getRandomDefaultName(language));
         }
       } else if (savedSession?.username) {
         onSetUsername(savedSession.username);
-        onSetGuestAvatar(getAvatarForName(savedSession.username));
         usernameManuallySetRef.current = true;
       } else if (savedUsername) {
         onSetUsername(savedUsername);
-        onSetGuestAvatar(getAvatarForName(savedUsername));
         usernameManuallySetRef.current = true;
       }
 
@@ -263,7 +255,6 @@ export function useMultiplayerSession(
     onSetGameCode,
     onSetUsername,
     onSetRoomName,
-    onSetGuestAvatar,
     onSetAttemptingReconnect,
     onSetRoomLanguage,
     usernameManuallySetRef,

@@ -146,10 +146,7 @@ export function useSinglePlayerEffects({
         const username = profile?.display_name || profile?.username || (typeof window !== 'undefined' ? ensureGuestDisplayName(language) || undefined : undefined);
         const avatar = profile
           ? {
-              avatarImage: profile.avatar_image,
               customAvatar: profile.avatar_config ?? undefined,
-              emoji: profile.avatar_emoji,
-              color: profile.avatar_color,
             }
           : null;
         await fetch('/api/single-player/heartbeat', {

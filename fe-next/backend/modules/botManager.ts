@@ -3,7 +3,7 @@
  * Manages AI bot players for Boggle games
  *
  * REFACTORED: Core functionality extracted into focused modules:
- * - botConfig.ts        - Configuration constants (TIMING, WORDS, AVATARS, NAMES, PERSONALITIES)
+ * - botConfig.ts        - Configuration constants (TIMING, WORDS, NAMES, PERSONALITIES)
  * - botBehavior.ts      - Word preparation, personality timing
  * - botCreation.ts      - Bot ID/name/avatar generation, bot object creation
  * - botLifecycle.ts     - Per-bot timers (setBotTimeout/stopBot)
@@ -47,7 +47,6 @@ export { BOT_CONFIG };
 // Re-export creation utilities
 export {
   generateRandomPlayerName,
-  getRandomGenericAvatar,
   type BotAvatar,
   type BotNameResult,
   type GameUser,

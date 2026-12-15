@@ -68,9 +68,6 @@ export function RivalCard({ rival, mode, onRematch }: RivalCardProps) {
     posthog.capture('rival_card_viewed', { mode, kind: rival.kind, why: rival.why?.kind ?? null });
   }, [mode, rival.kind, rival.why?.kind]);
 
-  const avatarProps = typeof rival.avatar === 'string'
-    ? { avatarImage: rival.avatar }
-    : { customAvatar: (rival.avatar as CustomAvatarConfig | undefined) ?? undefined };
   const canPing = !!rival.userId && mode !== 'edu';
   const why = whyLabel(rival, t as T, language);
   const name = rival.kind === 'self' ? t('rivals.yourBest') : rival.name;
@@ -86,7 +83,7 @@ export function RivalCard({ rival, mode, onRematch }: RivalCardProps) {
     >
       <div className="flex items-center gap-3 min-w-0">
         <div className="w-12 h-12 shrink-0 rounded-full overflow-hidden border-2 border-neo-black bg-neo-navy-elevated">
-          <Avatar {...avatarProps} userId={rival.userId ?? rival.name} size="lg" className="w-full h-full" />
+          <Avatar customAvatar={rival.avatar as CustomAvatarConfig | null | undefined} userId={rival.userId ?? rival.name} size="lg" className="w-full h-full" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 min-w-0">

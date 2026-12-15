@@ -15,7 +15,6 @@ const router: Router = express.Router();
 interface SessionAvatar {
   emoji?: string;
   color?: string;
-  avatarImage?: string;
   customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig;
 }
 

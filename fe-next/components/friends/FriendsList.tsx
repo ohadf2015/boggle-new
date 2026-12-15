@@ -224,9 +224,6 @@ const FriendsList: React.FC<FriendsListProps> = ({
         friendUsername: friend.username,
         friendDisplayName: friend.displayName,
         friendAvatar: {
-          emoji: '',
-          color: '',
-          image: friend.avatarImage,
           customAvatar: friend.customAvatar,
         },
         lastMessage: '',
@@ -672,7 +669,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
                       }}
                       className="flex items-center gap-3 p-2 rounded-neo cursor-pointer bg-neo-black/20 hover:bg-neo-black/40"
                     >
-                      <Avatar avatarImage={user.avatarImage} customAvatar={user.customAvatar} size="sm" />
+                      <Avatar customAvatar={user.customAvatar} userId={user.odUserId} size="sm" />
                       <span className="flex-1 font-bold text-sm truncate text-muted-foreground">
                         {user.displayName || user.username}
                       </span>
@@ -726,7 +723,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
                 <div className="space-y-2">
                   {outgoingRequests.map(req => (
                     <div key={req.id} className="flex items-center gap-2 text-sm">
-                      <Avatar avatarImage={req.fromAvatarImage} customAvatar={req.fromCustomAvatar} size="sm" />
+                      <Avatar customAvatar={req.fromCustomAvatar} userId={req.fromUserId} size="sm" />
                       <span className="flex-1 text-muted-foreground">{resolveDisplayName([req.fromDisplayName, req.fromUsername], t('friends.aPlayer', 'a player'))}</span>
                       <span className="text-xs text-muted-foreground/70">
                         ({t('friends.pending')})

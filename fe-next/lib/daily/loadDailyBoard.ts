@@ -3,6 +3,8 @@ import { attachTitles, type TitleMeta } from './attachTitles';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { scopeDailyBoard } from '@/lib/connections/dailyBoard';
 import { rankDailyBoard, type MergeInput, type RankedBoardRow } from './mergeDailyLeaderboard';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 
 /** Generous per-mode read: prod peaks at ~70 rows a day, and ordering keeps the cut honest. */
 export const PER_MODE_CAP = 500;
@@ -10,21 +12,22 @@ const CACHE_TTL_MS = 15_000;
 /** A caller missing from the board forces a re-read, at most this often (bounds guests who never played). */
 const MISSING_CALLER_REFRESH_MS = 2_000;
 
-const IDENTITY = 'player_id, guest_fingerprint, display_name, avatar_emoji, avatar_color, language';
+const IDENTITY = 'player_id, guest_fingerprint, display_name, language';
 
 /* Word Hunt and Word Wheel read their LEADERBOARD VIEW (keeps identity and joins custom_avatar
    off the profile). Connections reads its base table: its public view strips
    identity, so rows could not be attributed to a player. */
 const SOURCES: Array<{ mode: MergeInput['mode']; table: string; metric: string; columns: string; doneAt: string }> = [
-  { mode: 'word-hunt', table: 'daily_word_hunt_leaderboard', metric: 'efficiency_score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, avatar_image, country_code, completed_at, efficiency_score` },
-  { mode: 'word-wheel', table: 'daily_word_wheel_leaderboard', metric: 'score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, avatar_image, country_code, completed_at, score` },
-  { mode: 'connections', table: 'connections_daily_scores', metric: 'score', doneAt: 'updated_at', columns: `${IDENTITY}, avatar_image, updated_at, score` },
+  { mode: 'word-hunt', table: 'daily_word_hunt_leaderboard', metric: 'efficiency_score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, country_code, completed_at, efficiency_score` },
+  { mode: 'word-wheel', table: 'daily_word_wheel_leaderboard', metric: 'score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, country_code, completed_at, score` },
+  { mode: 'connections', table: 'connections_daily_scores', metric: 'score', doneAt: 'updated_at', columns: `${IDENTITY}, updated_at, score` },
 ];
 
 /** Side lookups (test accounts, friends) never hold the board: past this they fail open. */
 const SIDE_LOOKUP_TIMEOUT_MS = 1_000;
 
 type Row = Record<string, unknown>;
+type ProfileMeta = TitleMeta & { avatar_config?: CustomAvatarConfig | null };
 
 function failOpen<T>(work: PromiseLike<T>, fallback: T): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -83,21 +86,25 @@ export async function loadRankedDailyBoard(
   const meta = await profileMeta(admin, inputs);
   const ranked = rankDailyBoard(inputs, { excludePlayerIds: meta.testIds });
   attachTitles(ranked, meta.titles);
+  for (const r of ranked) {
+    const id = r.identity.slice(2);
+    r.customAvatar ??= resolveAvatarConfig(meta.titles.get(id)?.avatar_config, id);
+  }
   cache.set(cacheKey, { at: Date.now(), ranked });
   return ranked;
 }
 
 /** Test accounts to leave off the board, and every signed-in player's title, in one profiles read. */
-async function profileMeta(admin: SupabaseClient, inputs: MergeInput[]): Promise<{ testIds: Set<string>; titles: Map<string, TitleMeta> }> {
-  const empty = { testIds: new Set<string>(), titles: new Map<string, TitleMeta>() };
+async function profileMeta(admin: SupabaseClient, inputs: MergeInput[]): Promise<{ testIds: Set<string>; titles: Map<string, ProfileMeta> }> {
+  const empty = { testIds: new Set<string>(), titles: new Map<string, ProfileMeta>() };
   const ids = new Set<string>();
   for (const { rows } of inputs) for (const r of rows) if (r.player_id) ids.add(r.player_id);
   if (ids.size === 0) return empty;
-  type Meta = TitleMeta & { id: string; is_test_account: boolean | null };
+  type Meta = ProfileMeta & { id: string; is_test_account: boolean | null };
   return failOpen(
-    admin.from('profiles').select('id, is_test_account, chosen_title, current_level').in('id', Array.from(ids))
+    admin.from('profiles').select('id, is_test_account, chosen_title, current_level, avatar_config').in('id', Array.from(ids))
       .then(({ data }) => {
-        const out = { testIds: new Set<string>(), titles: new Map<string, TitleMeta>() };
+        const out = { testIds: new Set<string>(), titles: new Map<string, ProfileMeta>() };
         for (const p of (data ?? []) as Meta[]) {
           if (p.is_test_account) out.testIds.add(p.id);
           else out.titles.set(p.id, p);

@@ -19,7 +19,6 @@ export interface PlayerTooltipData {
   title?: string | null;
   username: string;
   displayName?: string;
-  avatarImage?: string;
   customAvatar?: CustomAvatarConfig | null;
   countryCode?: string | null;
   level?: number;
@@ -55,7 +54,6 @@ const PlayerProfileTooltipContent = memo<{
       {/* Header: Avatar + Name */}
       <div className="flex items-center gap-2">
         <Avatar
-          avatarImage={player.avatarImage}
           customAvatar={player.customAvatar}
           userId={player.id}
           size="lg"
@@ -124,7 +122,6 @@ const PlayerProfileTooltip = memo<PlayerProfileTooltipProps>(({
           id: player.id,
           boardKey: player.boardKey,
           name: player.displayName || player.username,
-          avatarImage: player.avatarImage,
           customAvatar: player.customAvatar,
           countryCode: player.countryCode,
           title: player.title,

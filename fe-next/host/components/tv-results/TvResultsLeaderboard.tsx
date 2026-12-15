@@ -109,8 +109,7 @@ const TvResultsLeaderboard = memo<TvResultsLeaderboardProps>(({
                     {player.rank}
                   </span>
                   <Avatar
-                    avatarImage={player.avatar?.avatarImage}
-                    customAvatar={player.avatar?.customAvatar}
+                    customAvatar={player.avatar?.customAvatar} userId={player.username}
                     size="md"
                     className="shrink-0 border-2 border-neo-black"
                   />

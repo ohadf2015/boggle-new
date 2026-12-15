@@ -21,7 +21,7 @@ export function RecentOpponents({ source }: { source: string }) {
     <RecentOpponentsList
       people={data.suggestions}
       t={tt}
-      renderAvatar={(p) => <Avatar userId={p.userId} customAvatar={p.customAvatar ?? undefined} avatarImage={p.avatarImage ?? undefined} size="sm" />}
+      renderAvatar={(p) => <Avatar userId={p.userId} customAvatar={p.customAvatar ?? undefined} size="sm" />}
       onAdd={(id) => void add(id)}
       sent={sent}
       busy={busy}

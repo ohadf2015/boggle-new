@@ -20,8 +20,6 @@ export interface ReferralEntry {
   gamesPlayed: number;
   username: string | null;
   displayName: string | null;
-  avatarEmoji: string | null;
-  avatarColor: string | null;
   status: 'active' | 'invited' | 'inactive';
 }
 

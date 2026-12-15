@@ -52,7 +52,6 @@ const row = (over: Partial<SeasonViewRow>): SeasonViewRow => ({
   season_id: 6,
   player_id: 'p1',
   username: 'p1',
-  avatar_emoji: '🎯',
   avatar_color: '#000',
   language: 'en',
   season_score: 0,
@@ -137,7 +136,7 @@ describe('season leaderboard routes', () => {
       error: null,
     };
     h.results['profiles'] = {
-      data: [{ id: 'p1', display_name: 'Fish', username: 'fish', avatar_emoji: '🐟', avatar_color: '#0ff', avatar_image: null, profile_picture_url: null, avatar_config: null, country_code: 'IL' }],
+      data: [{ id: 'p1', display_name: 'Fish', username: 'fish', avatar_color: '#0ff', profile_picture_url: null, avatar_config: null, country_code: 'IL' }],
       error: null,
     };
     const res = await get('/season-leaderboard/all?season=6', wordHuntRoutes);

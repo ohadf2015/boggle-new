@@ -34,7 +34,6 @@ export interface QueryGameBase {
 
 // Lightweight avatar for room list display (max 4 shown)
 export interface RoomPlayerAvatar {
-  avatarImage?: string;
   customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig;
   username?: string;
 }
@@ -56,9 +55,6 @@ export interface GameSummary {
 export interface DetailedGamePlayer {
   username: string;
   avatar: {
-    emoji?: string;
-    color?: string;
-    avatarImage?: string;
     customAvatar?: import('@/shared/types/customAvatar').CustomAvatarConfig;
   } | null;
   isHost: boolean;
@@ -98,7 +94,6 @@ export function getAllGames(games: Record<string, QueryGameBase>): GameSummary[]
     language: game.language,
     gameMode: game.gameMode || 'classic',
     playerAvatars: Object.values(game.users).slice(0, 4).map(user => ({
-      ...(user.avatar?.avatarImage ? { avatarImage: user.avatar.avatarImage } : {}),
       ...(user.avatar?.customAvatar ? { customAvatar: user.avatar.customAvatar } : {}),
       username: user.username,
     })),
@@ -173,7 +168,6 @@ export function getActiveRooms(games: Record<string, QueryGameBase>): GameSummar
       humanCount++;
       if (playerAvatars.length < 4) {
         playerAvatars.push({
-          ...(user.avatar?.avatarImage ? { avatarImage: user.avatar.avatarImage } : {}),
           ...(user.avatar?.customAvatar ? { customAvatar: user.avatar.customAvatar } : {}),
           username: user.username,
         });

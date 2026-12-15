@@ -3,6 +3,7 @@ import { isPlaceholderName } from '@/lib/displayName';
 import { eventKeyFor } from '@/lib/holidayEvent/rewards';
 import { windowFor, type HolidayKey, type HolidayWindow } from './calendar';
 import { TABLE_MAX_MEMBERS, bestPerMemberDay, isTableCode, newTableCode, tableBoard, type TableBoard } from './dailyTable';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 interface TableRow {
   id: string;
@@ -24,7 +25,6 @@ export interface HolidayTableView {
   members: Array<{
     userId: string;
     name: string | null;
-    avatarEmoji: string | null;
     total: number;
     rank: number;
     playedToday: boolean;
@@ -136,12 +136,12 @@ export async function readHolidayTable(i: {
   fail('members', error);
   const ids = ((m as Array<{ user_id: string }> | null) ?? []).map((r) => r.user_id);
   const [{ data: profiles, error: pErr }, scores] = await Promise.all([
-    i.supabase.from('profiles').select('id, display_name, username, avatar_emoji').in('id', ids),
+    i.supabase.from('profiles').select('id, display_name, username, avatar_config').in('id', ids),
     memberScores(i.supabase, ids, win),
   ]);
   fail('profiles', pErr);
   const byId = new Map(
-    ((profiles as Array<{ id: string; display_name: string | null; username: string | null; avatar_emoji: string | null }> | null) ?? []).map((p) => [p.id, p]),
+    ((profiles as Array<{ id: string; display_name: string | null; username: string | null; avatar_config: CustomAvatarConfig | null }> | null) ?? []).map((p) => [p.id, p]),
   );
   const board = tableBoard({ trackDays: win.trackDays, memberIds: ids, scores, today: i.localDate });
   const played = new Set(board.today.playedIds);
@@ -153,7 +153,7 @@ export async function readHolidayTable(i: {
     members: board.leaderboard.map((row) => {
       const p = byId.get(row.userId);
       const name = [p?.display_name, p?.username].find((n) => !isPlaceholderName(n))?.trim() ?? null;
-      return { ...row, name, avatarEmoji: p?.avatar_emoji ?? null, playedToday: played.has(row.userId), isYou: row.userId === i.userId };
+      return { ...row, name, avatarConfig: p?.avatar_config ?? null, playedToday: played.has(row.userId), isYou: row.userId === i.userId };
     }),
   };
 }

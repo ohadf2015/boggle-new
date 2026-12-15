@@ -41,12 +41,6 @@ vi.mock('framer-motion', () => {
   };
 });
 
-vi.mock('@/utils/avatarConfig', () => ({
-  AVATARS: [{ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }],
-  getAvatarPath: () => '/avatars/test.png',
-  getRandomAvatar: () => ({ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }),
-}));
-
 vi.mock('@/shared/utils', () => ({
   formatDistanceToNow: () => '5 minutes ago',
   getCountryFlag: (code: string | null | undefined) => (code ? `flag:${code.toUpperCase()}` : ''),
@@ -100,7 +94,6 @@ const participant = (over: Partial<DailyParticipant>): DailyParticipant => ({
   player_id: 'u1',
   guest_fingerprint: null,
   display_name: 'Player',
-  avatar_emoji: '🎯',
   avatar_color: '#000',
   country_code: 'IL',
   language: 'he',

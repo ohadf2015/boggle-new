@@ -5,10 +5,7 @@ export const RIVAL_EVENTS = {
 } as const;
 
 export type RivalAvatar = {
-  avatarImage?: string;
   customAvatar?: unknown;
-  emoji?: string;
-  color?: string;
 } | null;
 
 export interface RivalView {

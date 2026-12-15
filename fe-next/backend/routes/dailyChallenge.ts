@@ -281,7 +281,7 @@ router.post('/submit', async (req: SubmitRequest, res: Response): Promise<void> 
 
     const {
       puzzleDate, puzzleNumber, language, playerId, guestFingerprint,
-      displayName, avatarEmoji, avatarColor, avatarImage,
+      displayName,
       countryCode, score, wordCount, wordsByLength, timeSeconds, longestWord
     } = req.body;
 
@@ -336,9 +336,6 @@ router.post('/submit', async (req: SubmitRequest, res: Response): Promise<void> 
       longest_word_length: longestWord ? longestWord.length : null,
       completed_at: new Date().toISOString(),
       display_name: displayName || 'Anonymous',
-      avatar_emoji: avatarEmoji || '🎯',
-      avatar_color: avatarColor || '#6366f1',
-      avatar_image: avatarImage || undefined,
       country_code: countryCode || undefined
     };
 

@@ -35,8 +35,6 @@ interface LeaderboardEntry {
   /** `custom_puzzle_leaderboard` names this `player_id`; reading `user_id` left Avatar with no seed at all. */
   player_id?: string;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
   avatar_config?: import('@/shared/types/customAvatar').CustomAvatarConfig | null;
   solved: boolean;
   attempts_used: number;

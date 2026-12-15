@@ -1,3 +1,4 @@
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { describe, it, expect } from 'vitest';
 import { classStats, hostPodium, studentGap, studentPlacing } from '@/components/education/live/eduResultsModel';
 import type { ClassroomSummary } from '@/shared/types/classroom';
@@ -12,6 +13,8 @@ const players: PlayerResult[] = [
   { username: 'Ido', score: 10, allWords: [{ word: 'cat', score: 1 }, { word: 'dog', score: 1 }] as PlayerResult['allWords'] },
   { username: 'Maya', score: 20, wordsFoundCount: 4 },
 ];
+
+const FACE = resolveAvatarConfig(null, 'Maya');
 
 describe('classStats', () => {
   it('given a round, when summarised, then the teacher is not counted and numbers are class-wide', () => {
@@ -46,10 +49,10 @@ describe('hostPodium', () => {
   it('given the server podium, when shown, then it keeps the server ranks without the host and carries avatars', () => {
     const podium = hostPodium(
       summary({ podium: [{ username: 'Ms Cohen', score: 0, rank: 1 }, { username: 'Noa', score: 30, rank: 2 }, { username: 'Maya', score: 20, rank: 3 }] }),
-      [...players.slice(0, 3), { ...players[3], avatar: { emoji: 'x', color: 'y' } }],
+      [...players.slice(0, 3), { ...players[3], avatar: { customAvatar: FACE } }],
     );
     expect(podium.map((p) => [p.username, p.rank])).toEqual([['Noa', 1], ['Maya', 2]]);
-    expect(podium[1].avatar).toEqual({ emoji: 'x', color: 'y' });
+    expect(podium[1].avatar).toEqual({ customAvatar: FACE });
   });
 
   it('given no server podium, when shown, then the top three by score are used', () => {

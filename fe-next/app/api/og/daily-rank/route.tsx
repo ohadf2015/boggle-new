@@ -20,17 +20,16 @@ export async function GET(request: NextRequest) {
     // Extract query parameters
     const rank = parseInt(searchParams.get('rank') || '0');
     const displayName = searchParams.get('displayName') || 'Player';
-    const avatarEmoji = searchParams.get('avatarEmoji') || '🎯';
-    const avatarImage = searchParams.get('avatarImage'); // Custom avatar image filename
+    const playerId = searchParams.get('playerId') || '';
+    const avatarPlayerId = /^[0-9a-f-]{36}$/i.test(playerId) ? playerId : null;
     const score = parseInt(searchParams.get('score') || '0');
     const wordCount = parseInt(searchParams.get('wordCount') || '0');
     const puzzleNumber = parseInt(searchParams.get('puzzleNumber') || '0');
 
-    // Construct avatar image URL if provided.
     // Use a fixed public origin — request.url resolves to container origin (localhost:$PORT)
     // behind Railway's proxy, and forwarded headers are user-controllable (SSRF risk).
     const origin = process.env.NEXT_PUBLIC_APP_URL || 'https://lexiclash.live';
-    const avatarImageUrl = avatarImage ? `${origin}/avatars/${avatarImage}` : null;
+    const playerAvatarUrl = avatarPlayerId ? `${origin}/api/avatar/png/${avatarPlayerId}` : null;
 
     // Get rank display (medal for top 3, number otherwise)
     const getRankDisplay = (r: number): { emoji: string; text: string } => {
@@ -97,10 +96,10 @@ export async function GET(request: NextRequest) {
               marginBottom: '16px',
             }}
           >
-            {avatarImageUrl ? (
+            {playerAvatarUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={avatarImageUrl}
+                src={playerAvatarUrl}
                 alt="Avatar"
                 width={80}
                 height={80}
@@ -112,9 +111,7 @@ export async function GET(request: NextRequest) {
                   border: '4px solid #fff',
                 }}
               />
-            ) : (
-              <span style={{ fontSize: '72px' }}>{avatarEmoji}</span>
-            )}
+                        )}
             <span style={{
               fontSize: '56px',
               fontWeight: 900,

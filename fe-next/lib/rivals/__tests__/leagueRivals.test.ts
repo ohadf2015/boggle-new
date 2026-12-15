@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { pickLeagueNeighbors, type LeagueMemberRow } from '../leagueRivals';
 
 const m = (user_id: string, weekly_xp: number, username: string, joined_at = '2026-11-10T00:00:00Z'): LeagueMemberRow => ({
-  user_id, weekly_xp, joined_at, display_name: null, profiles: { username, avatar_image: '' },
+  user_id, weekly_xp, joined_at, display_name: null, profiles: { username },
 });
 
 describe('pickLeagueNeighbors', () => {

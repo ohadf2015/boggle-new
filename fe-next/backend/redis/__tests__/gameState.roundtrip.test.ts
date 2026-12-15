@@ -59,7 +59,7 @@ describe('Game state round-trip serialization', () => {
       users: {
         alice: {
           socketId: 'sock-alice',
-          avatar: { emoji: '🦊', color: '#ff0000' },
+          avatar: { customAvatar: { base: 'round' } },
           isHost: true,
           authUserId: 'auth-123',
           guestTokenHash: null,

@@ -194,7 +194,7 @@ export const profileOperations = {
   async update(userId: string, updates: Record<string, unknown>) {
     // Validate updates
     const allowedFields = [
-      'username', 'display_name', 'avatar_image', 'avatar_emoji', 'avatar_color',
+      'username', 'display_name', 'avatar_config',
     ];
 
     const sanitizedUpdates: Record<string, unknown> = {};

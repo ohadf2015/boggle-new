@@ -5,8 +5,6 @@ export interface Player {
   id: string;
   username: string;
   display_name: string;
-  avatar_emoji: string;
-  avatar_color: string;
   avatar_config?: CustomAvatarConfig | null;
   total_games: number;
   total_score: number;

@@ -54,7 +54,7 @@ export async function getClassroomLeaderboard(
     // Fetch profiles for all student_ids separately (profiles.id = auth.users.id = student_id)
     const { data: profiles, error: profilesError } = await supabase
       .from('public_profiles')
-      .select('id, display_name, avatar_emoji, avatar_color')
+      .select('id, display_name')
       .in('id', studentIds);
 
     if (profilesError) {
@@ -133,19 +133,11 @@ export async function getClassroomLeaderboard(
         isInactive = daysSince >= 7;
       }
 
-      // Avatar URL construction (using emoji + color)
-      const avatarUrl = profile?.avatar_emoji
-        ? `data:image/svg+xml,${encodeURIComponent(
-            `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="50" fill="${profile.avatar_color || '#4F46E5'}"/><text x="50" y="50" font-size="50" text-anchor="middle" dominant-baseline="central">${profile.avatar_emoji}</text></svg>`
-          )}`
-        : null;
-
       return {
         userId: m.student_id,
         // `|| 'Unknown Student'` never fires for a placeholder: 'Player_570b3674' is a
         // truthy string. A whole class saw each other as hex ids on the leaderboard.
         displayName: resolveDisplayName([profile?.display_name], 'Unknown Student'),
-        avatarUrl,
         totalXp,
         currentLevel,
         rank: 0, // Will be set below
@@ -236,7 +228,7 @@ export async function getFullClassroomLeaderboard(
     // Fetch profiles
     const { data: profiles, error: profilesError } = await supabase
       .from('public_profiles')
-      .select('id, display_name, avatar_emoji, avatar_color')
+      .select('id, display_name')
       .in('id', studentIds);
 
     if (profilesError) {
@@ -319,19 +311,11 @@ export async function getFullClassroomLeaderboard(
         isInactive = daysSince >= 7;
       }
 
-      // Avatar URL
-      const avatarUrl = profile?.avatar_emoji
-        ? `data:image/svg+xml,${encodeURIComponent(
-            `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="50" fill="${profile.avatar_color || '#4F46E5'}"/><text x="50" y="50" font-size="50" text-anchor="middle" dominant-baseline="central">${profile.avatar_emoji}</text></svg>`
-          )}`
-        : null;
-
       return {
         userId: m.student_id,
         // `|| 'Unknown Student'` never fires for a placeholder: 'Player_570b3674' is a
         // truthy string. A whole class saw each other as hex ids on the leaderboard.
         displayName: resolveDisplayName([profile?.display_name], 'Unknown Student'),
-        avatarUrl,
         totalXp,
         currentLevel,
         currentStreak,

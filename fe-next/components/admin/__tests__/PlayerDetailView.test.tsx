@@ -21,7 +21,7 @@ import { PlayerDetailView, type PlayerDetail } from '../players/PlayerDetailView
 const DETAIL: PlayerDetail = {
   profile: {
     id: 'p1', username: 'alice', display_name: 'Alice',
-    avatar_emoji: null, avatar_color: null, avatar_image: null, avatar_config: null,
+    avatar_color: null, avatar_config: null,
     total_score: 1234, total_games: 50, total_words: 600, total_time_played: 7200,
     total_xp: 9500, current_level: 12,
     casual_games: 30, ranked_games: 20, casual_wins: 18, ranked_wins: 11,

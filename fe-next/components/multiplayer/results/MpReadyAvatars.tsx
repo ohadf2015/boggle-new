@@ -65,7 +65,7 @@ function MpReadyAvatarsImpl({ players, ready, total, t, className }: MpReadyAvat
                 p.ready ? 'border-neo-lime' : 'border-neo-cream/40 opacity-45 grayscale',
               )}
             >
-              <Avatar avatarImage={p.avatar?.avatarImage} customAvatar={p.avatar?.customAvatar ?? null} userId={p.username} pixelSize={26} disableEffects />
+              <Avatar customAvatar={p.avatar?.customAvatar ?? null} userId={p.username} pixelSize={26} disableEffects />
             </AdaptiveMotion.span>
             {p.ready && (
               <Check aria-hidden="true" className="absolute -bottom-1 -end-1 w-3.5 h-3.5 rounded-full border border-neo-black bg-neo-lime text-neo-black p-px" />

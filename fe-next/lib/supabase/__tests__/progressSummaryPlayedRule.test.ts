@@ -38,7 +38,7 @@ describe('roster and class analytics share one "played" rule', () => {
     vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
     const db = fakeSupabase({
       classroom_memberships: ok(['mia', 'dana', 'tal'].map((student_id) => ({ student_id }))),
-      public_profiles: ok(['mia', 'dana', 'tal'].map((id) => ({ id, display_name: id, avatar_config: null, avatar_emoji: null }))),
+      public_profiles: ok(['mia', 'dana', 'tal'].map((id) => ({ id, display_name: id, avatar_config: null }))),
       student_lesson_progress: ok(rows),
       vocabulary_lessons: ok([{ id: 'l1', words: [{ word: 'cup' }] }]),
     });

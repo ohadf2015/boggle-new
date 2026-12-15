@@ -34,12 +34,14 @@ import { useClassroomPressure } from '@/hooks/gameState/classroomPressureStore';
 import { isLeaderboardHidden } from '@/shared/utils/classroomPressure';
 import { VocabQuizNextUp } from './VocabQuizNextUp';
 import { TreasureChestTicker } from './TreasureChestTicker';
+import type { AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 export interface VocabQuizHostViewProps {
   socket: Socket | null;
   /** Shown large so students can join or rejoin at any moment. */
   joinCode: string;
   playerCount?: number;
+  avatars?: AvatarsByName;
   /** Host restart (same room/code/quiz); renders the finale's one loud action. */
   onPlayAgain?: () => void;
   /** Classroom host's confirmed exit, offered on the finale. */
@@ -47,7 +49,7 @@ export interface VocabQuizHostViewProps {
   t: TranslateFn;
 }
 
-export function VocabQuizHostView({ socket, joinCode, playerCount, onPlayAgain, onBackToClass, t }: VocabQuizHostViewProps) {
+export function VocabQuizHostView({ socket, joinCode, playerCount, avatars, onPlayAgain, onBackToClass, t }: VocabQuizHostViewProps) {
   const quiz = useVocabQuiz(socket);
   const { question, reveal, phase } = quiz;
   const pressure = useClassroomPressure();
@@ -238,6 +240,7 @@ export function VocabQuizHostView({ socket, joinCode, playerCount, onPlayAgain, 
       {phase === 'ended' && (
         <VocabQuizFinale
           standings={quiz.standings}
+          avatars={avatars}
           totalQuestions={quiz.totalQuestions}
           onPlayAgain={onPlayAgain}
           onBackToClass={onBackToClass}

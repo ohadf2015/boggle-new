@@ -6,7 +6,7 @@ export interface PartyPlayer {
   id: string;
   name: string;
   color: string;
-  emoji: string;
+  avatarSeed?: string;
 }
 
 export interface PartySetup {

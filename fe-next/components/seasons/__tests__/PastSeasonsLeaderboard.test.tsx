@@ -58,7 +58,6 @@ describe('PastSeasonsLeaderboard', () => {
             ranked_mmr: 1000,
             rank_position: 1,
             peak_tier: 'Gold',
-            avatar_emoji: '🦊',
             avatar_color: '#BFFF00',
             avatar_config: { base: 'oval', eyes: 'robot' },
           }],

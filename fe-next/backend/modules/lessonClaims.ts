@@ -4,7 +4,7 @@
  */
 
 import type { Server } from 'socket.io';
-import type { Language } from '@/shared/types';
+import type { Avatar, Language } from '@/shared/types';
 import type { ClassroomTeam } from '@/shared/utils/teamBattle';
 import {
   LESSON_CLAIM_BONUS,
@@ -15,7 +15,6 @@ import {
 } from '@/shared/constants/lessonScoring';
 import {
   LESSON_WORD_CLAIMED_EVENT,
-  type LessonClaimAvatar,
   type LessonClaimsState,
   type LessonClaimsView,
   type LessonWordClaimedEvent,
@@ -81,16 +80,9 @@ export function armLessonClaims(game: { gameSessionId?: number; lessonClaims?: L
   });
 }
 
-interface AvatarLike { emoji?: unknown; color?: unknown; avatarImage?: unknown }
-
-/** Fifty phones hear every claim: send the three display fields, never a custom avatar config. */
-function slimAvatar(avatar: AvatarLike | null | undefined): LessonClaimAvatar | null {
-  if (!avatar) return null;
-  const out: LessonClaimAvatar = {};
-  if (typeof avatar.emoji === 'string') out.emoji = avatar.emoji;
-  if (typeof avatar.color === 'string') out.color = avatar.color;
-  if (typeof avatar.avatarImage === 'string') out.avatarImage = avatar.avatarImage;
-  return Object.keys(out).length > 0 ? out : null;
+/** Fifty phones hear every claim: send the drawn avatar and nothing else the seat carries. */
+function slimAvatar(avatar: Avatar | null | undefined): Avatar | null {
+  return avatar?.customAvatar ? { customAvatar: avatar.customAvatar } : null;
 }
 
 export interface ClaimInput {
@@ -99,7 +91,7 @@ export interface ClaimInput {
   fromLesson: boolean;
   isBot?: boolean;
   botsMayClaim?: boolean;
-  avatar?: AvatarLike | null;
+  avatar?: Avatar | null;
   roundId: number;
   inProgress: boolean;
 }
@@ -140,7 +132,7 @@ interface RaceGame {
   lessonClaims?: LessonClaimsState | null;
   gameSessionId?: number;
   gameState?: string;
-  users?: Record<string, { avatar?: AvatarLike | null; isBot?: boolean; isHost?: boolean; isPractice?: boolean } | undefined>;
+  users?: Record<string, { avatar?: Avatar | null; isBot?: boolean; isHost?: boolean; isPractice?: boolean } | undefined>;
 }
 
 function hasRealStudent(game: RaceGame): boolean {

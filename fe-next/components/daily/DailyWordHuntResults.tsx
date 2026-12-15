@@ -98,9 +98,6 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
   const displayName = isAuthenticated && profile
     ? profile.display_name || profile.username || t('common.player')
     : guestPlayer?.displayName || t('common.player');
-  const avatarEmoji = isAuthenticated && profile
-    ? profile.avatar_emoji || '🎯'
-    : guestPlayer?.avatarEmoji || '🎯';
 
   // Use extracted hooks
   const shareHandlers = useShareHandlers({
@@ -109,7 +106,6 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
     puzzleDate,
     language,
     displayName,
-    avatarEmoji,
     stats,
     isAuthenticated,
     profile,

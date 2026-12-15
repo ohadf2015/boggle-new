@@ -807,8 +807,8 @@ describe('analytics - getStudentsProgressSummary', () => {
     ];
 
     const mockProfiles = [
-      { id: 'student-1', display_name: 'Alice', avatar_url: null, avatar_config: 'avatar1.png', avatar_emoji: null },
-      { id: 'student-2', display_name: 'Bob', avatar_url: null, avatar_config: null, avatar_emoji: null },
+      { id: 'student-1', display_name: 'Alice', avatar_url: null, avatar_config: null },
+      { id: 'student-2', display_name: 'Bob', avatar_url: null, avatar_config: null },
     ];
 
     const mockLessons = [
@@ -871,7 +871,6 @@ describe('analytics - getStudentsProgressSummary', () => {
     expect(result.data?.[0]).toMatchObject({
       studentId: 'student-1',
       displayName: 'Alice',
-      avatarUrl: 'avatar1.png',
       totalXp: 250,
       currentLevel: 3,
       vocabularyMastery: 60, // 3/5 * 100

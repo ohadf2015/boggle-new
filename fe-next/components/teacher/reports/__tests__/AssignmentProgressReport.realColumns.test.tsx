@@ -122,7 +122,7 @@ vi.mock('@/lib/supabase/education/assignments', () => ({
         longest_streak: 3,
         last_practice_date: '2026-09-01',
         total_practice_sessions: 5,
-        profiles: { display_name: 'Ada', avatar_emoji: null },
+        profiles: { display_name: 'Ada' },
       },
     ],
     error: null,

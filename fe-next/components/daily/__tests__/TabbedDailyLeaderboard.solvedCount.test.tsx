@@ -31,14 +31,6 @@ vi.mock('framer-motion', () => ({
   useReducedMotion: () => false,
 }));
 
-// Mock avatar config utilities
-vi.mock('@/utils/avatarConfig', () => ({
-  AVATARS: [{ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }],
-  getAvatarPath: (avatar: { id: string; filename: string } | string) =>
-    typeof avatar === 'string' ? `/avatars/${avatar}.png` : `/avatars/${avatar.filename}`,
-  getRandomAvatar: () => ({ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }),
-}));
-
 // Mock shared utils
 vi.mock('@/shared/utils', () => ({
   formatDistanceToNow: () => '5 minutes ago',
@@ -62,9 +54,7 @@ const createMockSolvedParticipant = (id: number): DailyParticipant => ({
   player_id: `user-${id}`,
   guest_fingerprint: null,
   display_name: `Player${id}`,
-  avatar_emoji: '🎯',
   avatar_color: '#6366f1',
-  avatar_image: null,
 
   country_code: 'US',
   score: 100 - id * 10,
@@ -381,7 +371,7 @@ describe('TabbedDailyLeaderboard - Solved Count Display', () => {
         return Promise.resolve({
           ok: true,
           json: () => Promise.resolve({
-            data: [{ rank: 1, key: 'a', name: 'Ann', avatarEmoji: null, avatarColor: null, avatarImage: null, customAvatar: null, total: 900, byMode: { 'word-hunt': 500, 'word-wheel': 400, 'word-tower': 0, connections: 0 }, towerHeightM: null, playedModes: ['word-hunt', 'word-wheel'] }],
+            data: [{ rank: 1, key: 'a', name: 'Ann', avatarColor: null, customAvatar: null, total: 900, byMode: { 'word-hunt': 500, 'word-wheel': 400, 'word-tower': 0, connections: 0 }, towerHeightM: null, playedModes: ['word-hunt', 'word-wheel'] }],
             total: 6,
             countries: [],
           }),

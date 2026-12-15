@@ -19,7 +19,7 @@ vi.mock('@/components/Avatar', () => ({ default: ({ userId }: { userId?: string 
 
 import { RecentOpponents } from '../RecentOpponents';
 
-const opp = (userId: string, wins = 0, losses = 0) => ({ userId, name: userId.toUpperCase(), avatarImage: null, customAvatar: null, lastSeenAt: null, wins, losses });
+const opp = (userId: string, wins = 0, losses = 0) => ({ userId, name: userId.toUpperCase(), customAvatar: null, lastSeenAt: null, wins, losses });
 const data = (suggestions: unknown[], canAddFriends = true) => ({ friends: [], friendCount: 0, incoming: { count: 0, first: [] }, suggestions, canAddFriends, presence: [] });
 
 describe('RecentOpponents', () => {

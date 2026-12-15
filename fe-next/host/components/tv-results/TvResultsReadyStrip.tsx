@@ -48,8 +48,7 @@ const TvResultsReadyStrip = memo<TvResultsReadyStripProps>(({ players, t }) => {
             className={cn('relative shrink-0', i >= NARROW_FACES && 'hidden min-[1600px]:inline-block')}
           >
             <Avatar
-              avatarImage={p.avatar?.avatarImage}
-              customAvatar={p.avatar?.customAvatar}
+              customAvatar={p.avatar?.customAvatar} userId={p.username}
               size="lg"
               className={cn('border-3 border-neo-black', !isReady(p) && 'grayscale')}
             />

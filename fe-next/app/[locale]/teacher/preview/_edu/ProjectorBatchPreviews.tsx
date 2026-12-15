@@ -70,13 +70,13 @@ function ProjectorRoundPreview({ v }: { v: string }) {
     }
     if (v === 'claim') {
       timers.push(window.setTimeout(() => {
-        ingestLessonClaim({ roundId: 7, index: 5, word: f.words[5], username: f.rival, avatar: { emoji: '🦊' }, teamId: null, claimedCount: 6, total: 12, bonus: 3 });
+        ingestLessonClaim({ roundId: 7, index: 5, word: f.words[5], username: f.rival, avatar: null, teamId: null, claimedCount: 6, total: 12, bonus: 3 });
       }, 900));
     }
     return () => timers.forEach((id) => { window.clearInterval(id); window.clearTimeout(id); });
   }, [ready, socket, f, names, rivalry, v, language]);
 
-  const players = names.map((username, i) => ({ username, score: 64 - i * 2, wordCount: 14 - (i % 14), avatar: { emoji: '🦊', color: '#fff' }, isHost: false }));
+  const players = names.map((username, i) => ({ username, score: 64 - i * 2, wordCount: 14 - (i % 14), avatar: null, isHost: false }));
   const classroom = { round: 2, lessonName: f.className, playStyle: 'ffa' as const };
   const toast: TvNotificationData[] = [{
     id: 'preview-toast', type: 'comeback', tier: 'major', layout: 'mascot', mascotVariant: 'winner',

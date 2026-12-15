@@ -3,7 +3,7 @@
  * Shared types used across game timer, ending, scoring, and results services
  */
 
-import type { WordDetail } from '@/shared/types';
+import type { Avatar, WordDetail } from '@/shared/types';
 
 export interface BotSubmission {
   botId: string;
@@ -60,7 +60,7 @@ export interface GameResults {
 
 export interface UserData {
   socketId: string;
-  avatar?: { emoji: string; color: string };
+  avatar?: Avatar;
   authUserId?: string;
   guestTokenHash?: string;
   guestSessionId?: string;

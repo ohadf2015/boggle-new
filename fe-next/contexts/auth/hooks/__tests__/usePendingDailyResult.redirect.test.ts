@@ -37,10 +37,6 @@ vi.mock('@/lib/supabase', () => ({
   updateProfile: vi.fn(() => Promise.resolve({ error: null })),
 }));
 
-vi.mock('@/utils/avatarConfig', () => ({
-  getAvatarEmojiAndColor: vi.fn(() => ({ emoji: '🎯', color: '#000' })),
-}));
-
 vi.mock('@/utils/posthogEngagement', () => ({
   trackDailySignupRank: vi.fn(),
 }));
@@ -55,9 +51,7 @@ const makeProfile = (overrides = {}) => ({
   display_name: 'TestPlayer',
   username: 'testplayer',
   has_customized_profile: true,
-  avatar_emoji: '🎯',
   avatar_color: '#000',
-  avatar_image: null,
   ...overrides,
 });
 

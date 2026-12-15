@@ -4,7 +4,7 @@ import { enrichLeagueStandings } from './enrichStandings';
 const row = (user_id: string, weekly_xp: number, username = user_id) => ({
   user_id,
   weekly_xp,
-  profiles: { username, avatar_image: null },
+  profiles: { username },
 });
 
 describe('enrichLeagueStandings', () => {
@@ -37,10 +37,9 @@ describe('enrichLeagueStandings', () => {
 
   it('handles the Supabase array-shaped embedded profile', () => {
     const [s] = enrichLeagueStandings([
-      { user_id: 'x', weekly_xp: 50, profiles: [{ username: 'Bob', avatar_image: 'a.png' }] },
+      { user_id: 'x', weekly_xp: 50, profiles: [{ username: 'Bob' }] },
     ]);
     expect(s.displayName).toBe('Bob');
-    expect(s.avatar).toBe('a.png');
   });
 
   it('prefers display_name over username when present', () => {

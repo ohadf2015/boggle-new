@@ -150,7 +150,7 @@ export function useSocketFeedback(options: UseSocketFeedbackOptions): void {
     const handleWordAlreadyFoundByOther = (data: {
       word: string;
       foundBy: string;
-      foundByAvatar?: { customAvatar?: CustomAvatarConfig; avatarImage?: string } | null;
+      foundByAvatar?: { customAvatar?: CustomAvatarConfig } | null;
       confirmationScore?: number;
     }): void => {
       const hasPartialCredit = data.confirmationScore && data.confirmationScore > 0;

@@ -37,9 +37,11 @@ import { trackResultsAction } from '../results/trackResultsAction';
 import { SchoolGlyph } from '../results/resultsGlyphs';
 import { PodiumStage } from '../results/PodiumStage';
 import { useRoundEndReveal } from '../results/useRoundEndReveal';
+import type { AvatarsByName } from '@/shared/utils/resolveAvatarConfig';
 
 export interface VocabQuizFinaleProps {
   standings: VocabQuizStanding[];
+  avatars?: AvatarsByName;
   totalQuestions: number;
   /**
    * Same room, same code, same quiz — the host's `handleStartNewGame`, exactly
@@ -116,7 +118,7 @@ function RunnersUp({ players, hidden, t }: { players: VocabQuizStanding[]; hidde
   );
 }
 
-export function VocabQuizFinale({ standings, totalQuestions, onPlayAgain, onBackToClass, bossShown = false, t }: VocabQuizFinaleProps) {
+export function VocabQuizFinale({ standings, avatars, totalQuestions, onPlayAgain, onBackToClass, bossShown = false, t }: VocabQuizFinaleProps) {
   const stats = classFinaleStats(standings, totalQuestions);
   const celebrate = stats.correct > 0;
   const stage = useRoundEndReveal(celebrate);
@@ -125,6 +127,7 @@ export function VocabQuizFinale({ standings, totalQuestions, onPlayAgain, onBack
     username: player.username,
     score: player.score,
     rank: index + 1,
+    avatar: avatars?.[player.username],
     detail: t('education.results.podium.correct', { count: player.correctCount }),
   }));
   const runnersUp = standings.slice(3, 5);

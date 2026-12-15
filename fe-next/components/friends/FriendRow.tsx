@@ -122,8 +122,7 @@ export const FriendRow: React.FC<FriendRowProps> = ({
     >
       <div className="relative">
         <Avatar
-          avatarImage={friend.avatarImage}
-          customAvatar={friend.customAvatar}
+          customAvatar={friend.customAvatar} userId={friend.odUserId}
           size={compact ? 'sm' : 'md'}
         />
         <FriendStatusIndicator

@@ -23,7 +23,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k, language: 'en' }) }));
 vi.mock('@/contexts/SoundEffectsContext', () => ({ useSoundEffects: () => ({ setGameActive: vi.fn() }) }));
 vi.mock('@/contexts/AuthContext', () => ({
-  useAuth: () => ({ profile: { id: 'player-123', display_name: 'P', avatar_emoji: '🎯', avatar_color: '#fff' }, isAuthenticated: true }),
+  useAuth: () => ({ profile: { id: 'player-123', display_name: 'P', avatar_color: '#fff' }, isAuthenticated: true }),
 }));
 vi.mock('@/contexts/NavigationContext', () => ({ useHideNavigation: () => vi.fn() }));
 vi.mock('@/hooks/usePracticeFlag', () => ({ usePracticeFlag: () => false }));

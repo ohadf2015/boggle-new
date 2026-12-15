@@ -21,6 +21,7 @@ interface WordPack {
   play_count: number;
   upvote_count: number;
   tags?: string[] | null;
+  creator_id?: string | null;
   creator_display_name: string;
   creator_avatar?: Record<string, unknown> | null;
 }

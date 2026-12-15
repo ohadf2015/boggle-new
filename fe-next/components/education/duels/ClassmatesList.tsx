@@ -105,7 +105,6 @@ export function ClassmatesList({
             <ChallengeButton
               opponentId={classmate.student_id}
               opponentName={displayName}
-              opponentAvatar={null}
               classroomId={classroomId}
               lessons={lessons}
               variant="icon"

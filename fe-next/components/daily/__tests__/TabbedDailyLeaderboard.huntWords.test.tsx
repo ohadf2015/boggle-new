@@ -22,7 +22,6 @@ vi.mock('@/components/ui/PlayerProfileTooltip', () => ({
 vi.mock('@/components/TierBadge', () => ({ TierBadge: () => null }));
 vi.mock('@/hooks/useFriends', () => ({ useFriends: () => ({ friends: [] }) }));
 vi.mock('@/components/CrazyGamesSDK', () => ({ useCrazyGames: () => ({ submitLeaderboardScore: vi.fn() }) }));
-vi.mock('@/utils/avatarConfig', () => ({ AVATARS: [], getAvatarById: () => null }));
 vi.mock('./WordWheelWordsModal', () => ({ WordWheelWordsModal: () => null }));
 vi.mock('./WordHuntWordsModal', () => ({
   WordHuntWordsModal: ({ isOpen, playerName, myWordsDiscovered }: {
@@ -51,7 +50,6 @@ const makeHuntParticipant = (id: string, name: string): DailyParticipant => ({
   player_id: id,
   guest_fingerprint: null,
   display_name: name,
-  avatar_emoji: '🎯',
   avatar_color: '#ff0',
   score: 120,
   word_count: 5,

@@ -6,15 +6,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import logger from '@/utils/logger';
-import { getAvatarForName } from '@/utils/defaultNames';
 import { ensureGuestDisplayName } from '@/utils/guestManager';
 import type { Language } from '@/shared/types/game';
 
 interface UseMultiplayerAuthReturn {
   username: string;
   setUsername: (value: string) => void;
-  guestAvatar: { emoji: string; color: string } | null;
-  setGuestAvatar: (value: { emoji: string; color: string } | null) => void;
   authLoadingStartTime: number | null;
   setAuthLoadingStartTime: (value: number | null) => void;
   usernameManuallySetRef: React.MutableRefObject<boolean>;
@@ -22,11 +19,10 @@ interface UseMultiplayerAuthReturn {
 }
 
 /**
- * Manages authentication state and username/avatar for multiplayer
+ * Manages authentication state and username for multiplayer
  */
 export function useMultiplayerAuth(language: Language): UseMultiplayerAuthReturn {
   const [username, setUsername] = useState<string>('');
-  const [guestAvatar, setGuestAvatar] = useState<{ emoji: string; color: string } | null>(null);
   const [authLoadingStartTime, setAuthLoadingStartTime] = useState<number | null>(null);
 
   const { user, profile, loading, refreshProfile, isAuthenticated } = useAuth();
@@ -70,11 +66,9 @@ export function useMultiplayerAuth(language: Language): UseMultiplayerAuthReturn
       if (name && !username.trim()) {
         logger.log('[AUTH] Using guest default name:', name);
         setUsername(name);
-        setGuestAvatar(getAvatarForName(name));
         hasSetRandomNameRef.current = true;
       } else if (username.trim()) {
         logger.log('[AUTH] Preserving user-entered username:', username);
-        setGuestAvatar(getAvatarForName(username));
         hasSetRandomNameRef.current = true;
       }
     }
@@ -91,8 +85,6 @@ export function useMultiplayerAuth(language: Language): UseMultiplayerAuthReturn
   return {
     username,
     setUsername,
-    guestAvatar,
-    setGuestAvatar,
     authLoadingStartTime,
     setAuthLoadingStartTime,
     usernameManuallySetRef,

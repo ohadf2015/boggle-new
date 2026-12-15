@@ -64,7 +64,6 @@ export const LiveWordFeed = memo(function LiveWordFeed({ entries, avatars, reduc
               <span aria-hidden className="size-[clamp(28px,min(10cqw,6.5cqh),68px)] shrink-0 overflow-hidden rounded-full border-[3px] border-neo-cream edu-sky:border-edu-line bg-neo-navy edu-sky:bg-edu-surface">
                 <Avatar
                   userId={entry.username}
-                  avatarImage={avatar?.avatarImage}
                   customAvatar={(avatar?.customAvatar as CustomAvatarConfig | undefined) ?? undefined}
                   disableEffects
                   className="!h-full !w-full"

@@ -20,7 +20,7 @@ import { LobbyOnlineFriends } from '../LobbyOnlineFriends';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 
 const f = (id: string, isOnline: boolean): Friend => ({
-  id: `row-${id}`, odUserId: id, username: id, avatarEmoji: '', avatarColor: '', status: 'accepted' as Friend['status'], isOnline,
+  id: `row-${id}`, odUserId: id, username: id, avatarColor: '', status: 'accepted' as Friend['status'], isOnline,
 });
 
 beforeEach(() => {

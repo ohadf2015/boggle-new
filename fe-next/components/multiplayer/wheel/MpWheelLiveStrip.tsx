@@ -73,7 +73,7 @@ export function MpWheelLiveStrip({ leaderboard, username, fogActive, fogEndsAt, 
               )}
             >
               <span className={cn('relative shrink-0 rounded-full', away && 'opacity-50')}>
-                <Avatar pixelSize={22} userId={p.username} customAvatar={p.avatar?.customAvatar} avatarImage={p.avatar?.avatarImage} disableEffects className="rounded-full" />
+                <Avatar pixelSize={22} userId={p.username} customAvatar={p.avatar?.customAvatar} disableEffects className="rounded-full" />
               </span>
               {leader?.username === p.username && p.score > 0 && !fogActive && <Crown className="h-3 w-3 shrink-0 text-neo-yellow" aria-hidden />}
               <span dir="auto" translate="no" className="notranslate min-w-0 truncate font-neo-display text-xs font-bold">{p.username}</span>

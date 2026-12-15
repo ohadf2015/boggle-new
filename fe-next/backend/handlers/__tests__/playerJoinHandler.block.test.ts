@@ -75,9 +75,6 @@ vi.mock('../../utils/gameStartCoordinator', () => ({ default: { cancel: vi.fn(),
 vi.mock('../../services/gameLifecycle/gameTimer.js', () => ({ startGameTimer: vi.fn(), resumeGameTimerIfMissing: vi.fn() }));
 vi.mock('../../services/gameLifecycle/gameTimer', () => ({ startGameTimer: vi.fn(), resumeGameTimerIfMissing: vi.fn() }));
 vi.mock('../../modules/botManager', () => ({ cleanupGameBots: vi.fn() }));
-vi.mock('../../utils/gameUtils', () => ({
-  generateRandomAvatar: vi.fn().mockReturnValue({ color: 'blue', icon: 'cat' }),
-}));
 vi.mock('../../utils/socketValidation', () => ({
   validatePayload: mockValidatePayload,
   joinGameSchema: {},

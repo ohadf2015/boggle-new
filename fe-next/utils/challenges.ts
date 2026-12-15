@@ -14,8 +14,6 @@ import type { DifficultyLevel, Language, LetterGrid } from '@/shared/types/game'
 
 export interface ChallengeCreatorData {
   username: string;
-  avatarEmoji?: string;
-  avatarColor?: string;
   playerId?: string; // UUID if authenticated
   guestFingerprint?: string; // For guests
 }
@@ -46,9 +44,8 @@ export interface CreateChallengeInput {
 export interface ScoreChallenge {
   id: string;
   challengeCode: string;
+  creatorId: string | null;
   creatorUsername: string;
-  creatorAvatarEmoji: string;
-  creatorAvatarColor: string;
   gridSeed: string;
   language: Language;
   difficulty: DifficultyLevel;
@@ -69,8 +66,6 @@ export interface ScoreChallenge {
 export interface ChallengeAttemptInput {
   challengeId: string;
   username: string;
-  avatarEmoji?: string;
-  avatarColor?: string;
   playerId?: string;
   guestFingerprint?: string;
   score: number;
@@ -83,8 +78,6 @@ export interface ChallengeAttemptInput {
 export interface ChallengeAttempt {
   id: string;
   username: string;
-  avatarEmoji: string;
-  avatarColor: string;
   score: number;
   wordCount: number;
   longestWord?: string;
@@ -195,8 +188,7 @@ export async function createChallenge(input: CreateChallengeInput): Promise<Scor
       creator_id: input.creator.playerId || null,
       creator_guest_fingerprint: input.creator.guestFingerprint || null,
       creator_username: input.creator.username,
-      creator_avatar_emoji: input.creator.avatarEmoji || '😊',
-      creator_avatar_color: input.creator.avatarColor || '#4F46E5',
+      creator_avatar_color: '#4F46E5',
       grid_seed: input.gameConfig.gridSeed,
       language: input.gameConfig.language,
       difficulty: input.gameConfig.difficulty,
@@ -253,8 +245,7 @@ export async function recordChallengeAttempt(input: ChallengeAttemptInput): Prom
       player_id: input.playerId || null,
       guest_fingerprint: input.guestFingerprint || null,
       username: input.username,
-      avatar_emoji: input.avatarEmoji || '😊',
-      avatar_color: input.avatarColor || '#4F46E5',
+      avatar_color: '#4F46E5',
       score: input.score,
       word_count: input.wordCount,
       longest_word: input.longestWord || null,
@@ -272,8 +263,6 @@ export async function recordChallengeAttempt(input: ChallengeAttemptInput): Prom
   return {
     id: data.id,
     username: data.username,
-    avatarEmoji: data.avatar_emoji,
-    avatarColor: data.avatar_color,
     score: data.score,
     wordCount: data.word_count,
     longestWord: data.longest_word,
@@ -307,8 +296,6 @@ export async function getChallengeLeaderboard(
   return data.map(row => ({
     id: row.id,
     username: row.username,
-    avatarEmoji: row.avatar_emoji,
-    avatarColor: row.avatar_color,
     score: row.score,
     wordCount: row.word_count,
     longestWord: row.longest_word,
@@ -350,9 +337,8 @@ export function generateChallengeShareMessage(
 interface DbChallenge {
   id: string;
   challenge_code: string;
+  creator_id: string | null;
   creator_username: string;
-  creator_avatar_emoji: string;
-  creator_avatar_color: string;
   grid_seed: string;
   language: string;
   difficulty: string;
@@ -374,9 +360,8 @@ function mapDbChallengeToChallenge(data: DbChallenge): ScoreChallenge {
   return {
     id: data.id,
     challengeCode: data.challenge_code,
+    creatorId: data.creator_id,
     creatorUsername: data.creator_username,
-    creatorAvatarEmoji: data.creator_avatar_emoji,
-    creatorAvatarColor: data.creator_avatar_color,
     gridSeed: data.grid_seed,
     language: data.language as Language,
     difficulty: data.difficulty as DifficultyLevel,

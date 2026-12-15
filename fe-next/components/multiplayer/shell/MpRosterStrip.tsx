@@ -82,7 +82,6 @@ function MpRosterStripImpl({ players, meId, layout, max, showScores, seats, onSe
               style={{ width: `calc(${px}px * var(--mp-u, 1))`, height: `calc(${px}px * var(--mp-u, 1))` }}
             >
               <Avatar
-                avatarImage={p.avatar?.avatarImage}
                 customAvatar={p.avatar?.customAvatar ?? null}
                 userId={p.name}
                 pixelSize={px}

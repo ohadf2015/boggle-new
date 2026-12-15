@@ -1,5 +1,6 @@
 'use client';
 
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { useEffect, useMemo, useState } from 'react';
 import { BarChart3, Edit, Gem, LayoutDashboard, Trophy } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -40,7 +41,7 @@ export function ProfileView({ level }: { level: number }) {
 
   const stage = (
     <ShowcaseStage
-      config={profile.avatar_config}
+      config={resolveAvatarConfig(profile.avatar_config, profile.id)}
       name={name}
       isPlaceholderName={isPlaceholder}
       handle={knobs.isPublic && !isPlaceholder ? profile.username : null}

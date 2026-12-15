@@ -34,8 +34,6 @@ export interface ChallengeButtonProps {
   opponentId: string;
   /** Opponent display name */
   opponentName: string;
-  /** Opponent avatar URL (optional) */
-  opponentAvatar?: string | null;
   /** Classroom ID */
   classroomId: string;
   /** Available lessons for challenge */
@@ -53,7 +51,6 @@ export interface ChallengeButtonProps {
 export function ChallengeButton({
   opponentId,
   opponentName,
-  opponentAvatar,
   classroomId,
   lessons,
   variant = 'button',
@@ -88,7 +85,6 @@ export function ChallengeButton({
   const opponent: OpponentInfo = {
     userId: opponentId,
     displayName: opponentName,
-    avatarUrl: opponentAvatar || null,
   };
 
   // ============================================

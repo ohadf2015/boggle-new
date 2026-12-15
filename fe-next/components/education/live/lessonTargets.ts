@@ -1,7 +1,7 @@
 import { isWordOnBoard } from '@/utils/utils';
 import { normalizeWord } from '@/shared/utils/wordNormalization';
-import type { Language, LetterGrid } from '@/shared/types/game';
-import type { LessonClaimAvatar, LessonClaimsView } from '@/shared/types/lessonClaims';
+import type { Avatar, Language, LetterGrid } from '@/shared/types/game';
+import type { LessonClaimsView } from '@/shared/types/lessonClaims';
 
 export interface LessonTarget {
   word: string;
@@ -56,7 +56,7 @@ export interface StripSlot {
   state: StripSlotState;
   word?: string;
   by?: string;
-  avatar?: LessonClaimAvatar | null;
+  avatar?: Avatar | null;
 }
 
 export function targetsToSlots(targets: readonly LessonTarget[]): StripSlot[] {

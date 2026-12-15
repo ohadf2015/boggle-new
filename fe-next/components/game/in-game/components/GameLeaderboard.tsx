@@ -191,7 +191,6 @@ const LeaderboardRow = memo<LeaderboardRowProps>(function LeaderboardRow({
           renders a permanent skeleton instead of a face. */}
       <Avatar
         customAvatar={player.avatar?.customAvatar ?? undefined}
-        avatarImage={player.avatar?.avatarImage}
         userId={player.username}
         size="md"
         disableEffects tierMarker
@@ -210,7 +209,6 @@ const LeaderboardRow = memo<LeaderboardRowProps>(function LeaderboardRow({
         <PlayerProfileTooltip
           player={{
             username: player.username,
-            avatarImage: player.avatar?.avatarImage,
             customAvatar: player.avatar?.customAvatar,
             score: player.score,
           }}

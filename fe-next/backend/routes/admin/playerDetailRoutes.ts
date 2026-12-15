@@ -32,9 +32,6 @@ interface ProfileRow {
   id: string;
   username: string | null;
   display_name: string | null;
-  avatar_emoji: string | null;
-  avatar_color: string | null;
-  avatar_image: string | null;
   avatar_config: unknown | null;
   total_score: number | null;
   total_games: number | null;
@@ -105,7 +102,7 @@ export interface ModeBreakdownRow {
 const SESSION_LIMIT = 200;
 
 const PROFILE_COLS = `
-  id, username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config,
+  id, username, display_name, avatar_config,
   total_score, total_games, total_words, total_time_played, total_xp, current_level,
   casual_games, ranked_games, casual_wins, ranked_wins,
   ranked_mmr, peak_mmr, longest_word, longest_word_length,

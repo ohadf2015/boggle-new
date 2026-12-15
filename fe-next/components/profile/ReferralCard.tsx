@@ -36,8 +36,6 @@ interface ReferralData {
     id: string;
     username: string;
     display_name: string;
-    avatar_emoji: string;
-    avatar_color: string;
     avatar_config?: CustomAvatarConfig | null;
     created_at: string;
     referred_games_played: number;

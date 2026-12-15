@@ -10,6 +10,7 @@ import { useEduReducedMotion } from '@/lib/education/motion/useEduReducedMotion'
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { BURST_COLORS } from '@/components/education/economy/cashBurst';
 import { useLastLessonClaim, useLessonClaims } from './useLessonClaims';
+import Avatar from '@/components/Avatar';
 
 export const CLAIM_TOAST_MS = 3500;
 const LANE = 'pointer-events-none fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-50 flex justify-center px-2 lg:top-[5.5rem]';
@@ -124,7 +125,7 @@ export function LessonClaimToast({ socket, me, t, dir }: LessonClaimToastProps) 
           transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 480, damping: 22 }}
           className="flex min-w-0 max-w-md items-center gap-2 rounded-neo border-3 border-neo-cream/40 edu-sky:border-edu-line bg-neo-navy edu-sky:bg-edu-surface py-1 ps-3 pe-1 text-neo-cream edu-sky:text-edu-ink shadow-hard"
         >
-          {claim.avatar?.emoji && <span aria-hidden="true" className="text-xl">{claim.avatar.emoji}</span>}
+          <Avatar customAvatar={claim.avatar?.customAvatar} userId={claim.username} pixelSize={28} disableEffects />
           <span data-testid="lesson-claim-text" className="line-clamp-2 min-w-0 flex-1 font-neo-display text-sm font-black leading-tight [overflow-wrap:anywhere]">
             {t('education.race.claimedBy', { name: claim.username, word: claim.word })}
           </span>

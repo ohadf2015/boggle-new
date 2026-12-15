@@ -2,6 +2,7 @@
 
 import type { ReactElement } from 'react';
 import type { PartyState } from '@/lib/party';
+import { PartyAvatar } from './PartyAvatar';
 
 interface PartyRoundBreakdownProps {
   t: (key: string, params?: Record<string, string | number>) => string;
@@ -28,7 +29,7 @@ export function PartyRoundBreakdown({ t, state, onContinue }: PartyRoundBreakdow
             <li key={player.id} className="rounded-neo border-neo border-black bg-neo-navy-light p-3 shadow-hard">
               <div className="mb-1 flex items-center justify-between">
                 <span className="flex items-center gap-2 font-bold">
-                  <span aria-hidden>{player.emoji}</span>
+                  <PartyAvatar player={player} size={32} />
                   {player.name}
                 </span>
                 <span>

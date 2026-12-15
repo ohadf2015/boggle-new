@@ -55,9 +55,6 @@ export interface UserProfile {
   username: string;
   displayName: string | null;
   avatar: {
-    emoji: string;
-    color: string;
-    image?: string | null;
     customAvatar?: CustomAvatarConfig;
   };
   isOnline: boolean;
@@ -81,9 +78,6 @@ export async function getUserProfile(userId: string): Promise<UserProfile | null
         username: cached.username,
         displayName: cached.displayName ?? null,
         avatar: {
-          emoji: cached.avatarEmoji,
-          color: cached.avatarColor,
-          image: cached.avatarImage,
           customAvatar: asCustomAvatar(cached.avatarConfig),
         },
         isOnline,
@@ -98,7 +92,7 @@ export async function getUserProfile(userId: string): Promise<UserProfile | null
 
     const { data } = await supabase
       .from('profiles')
-      .select('username, display_name, avatar_emoji, avatar_color, avatar_image, avatar_config, last_seen_at')
+      .select('username, display_name, avatar_config, last_seen_at')
       .eq('id', userId)
       .single();
 
@@ -109,9 +103,6 @@ export async function getUserProfile(userId: string): Promise<UserProfile | null
       userId,
       username: data.username,
       displayName: data.display_name,
-      avatarEmoji: data.avatar_emoji || '👤',
-      avatarColor: data.avatar_color || '#808080',
-      avatarImage: data.avatar_image,
       avatarConfig: customAvatar ?? null,
       lastSeenAt: data.last_seen_at,
     };
@@ -126,9 +117,6 @@ export async function getUserProfile(userId: string): Promise<UserProfile | null
       username: data.username,
       displayName: data.display_name,
       avatar: {
-        emoji: data.avatar_emoji || '👤',
-        color: data.avatar_color || '#808080',
-        image: data.avatar_image,
         customAvatar,
       },
       isOnline,

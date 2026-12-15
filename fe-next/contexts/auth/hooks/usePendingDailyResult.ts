@@ -12,7 +12,6 @@ import toast from 'react-hot-toast';
 import {
   getPendingDailyResult,
   clearPendingDailyResult,
-  getGuestDailyPlayer,
   setWinnerOnboarding,
 } from '@/utils/dailyChallenge';
 import {
@@ -21,7 +20,7 @@ import {
   clearStoredProfile,
 } from '@/utils/profileStorage';
 import { updateProfile } from '@/lib/supabase';
-import { getAvatarEmojiAndColor } from '@/utils/avatarConfig';
+import { getOnboardingData } from '@/utils/onboardingStorage';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackDailySignupRank } from '@/utils/posthogEngagement';
 import logger from '@/utils/logger';
@@ -46,26 +45,20 @@ export function usePendingDailyResult(): PendingDailyResultSubmission {
         if (!pending) return;
 
         logger.info('Found pending daily result for user:', userId);
-        const guestPlayer = await getGuestDailyPlayer();
 
         // Check if this is a brand new user who hasn't customized their profile yet
         // If so, trigger the winner onboarding flow instead of immediate submission
         if (userProfile.has_customized_profile === false && pending.trigger) {
           // First check if the guest already chose a name and avatar before signing up
           // If they did, use those values directly instead of showing the onboarding modal
-          if (hasCompleteStoredProfile()) {
+          if (getOnboardingData()?.completedAt && hasCompleteStoredProfile()) {
             const guestProfile = getStoredProfile();
             logger.info('Guest already has stored profile, using those values:', guestProfile);
-
-            // Get emoji and color for the stored avatar
-            const { emoji, color } = getAvatarEmojiAndColor(guestProfile.avatarId || '');
 
             // Update the user's profile with the guest's chosen values
             const { error: updateError } = await updateProfile(userId, {
               display_name: guestProfile.username || userProfile.display_name || userProfile.username,
-              avatar_image: guestProfile.avatarId || userProfile.avatar_image,
-              avatar_emoji: emoji || userProfile.avatar_emoji,
-              avatar_color: color || userProfile.avatar_color,
+              ...(guestProfile.customAvatar ? { avatar_config: guestProfile.customAvatar } : {}),
               has_customized_profile: true,
             });
 
@@ -86,7 +79,6 @@ export function usePendingDailyResult(): PendingDailyResultSubmission {
               needsOnboarding: true,
               trigger: pending.trigger,
               initialName: userProfile.display_name || userProfile.username || '',
-              initialAvatarId: userProfile.avatar_image || '',
             });
             // DON'T clear the pending result yet - it will be submitted after onboarding
             return;
@@ -103,9 +95,6 @@ export function usePendingDailyResult(): PendingDailyResultSubmission {
           playerId: userId,
           guestFingerprint: null, // Now authenticated, use player ID
           displayName: userProfile.display_name || userProfile.username,
-          avatarEmoji: userProfile.avatar_emoji || guestPlayer?.avatarEmoji || '',
-          avatarColor: userProfile.avatar_color || guestPlayer?.avatarColor || '#6366f1',
-          avatarImage: userProfile.avatar_image || undefined,
           solved: pending.result.solved,
           attemptsUsed: pending.result.attemptsUsed,
           targetWord: pending.result.targetWord,

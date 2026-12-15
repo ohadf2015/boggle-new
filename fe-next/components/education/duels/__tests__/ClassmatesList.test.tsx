@@ -33,21 +33,20 @@ vi.mock('../ChallengeButton', () => ({
 // TEST DATA
 // ============================================
 
-const createMockClassmate = (id: string, username: string, avatarEmoji?: string): ClassroomStudent => ({
+const createMockClassmate = (id: string, username: string): ClassroomStudent => ({
   id: `membership-${id}`,
   student_id: id,
   classroom_id: 'classroom-123',
   joined_at: new Date().toISOString(),
   profiles: {
     username,
-    avatar_emoji: avatarEmoji || '👤',
   },
 });
 
 const mockClassmates: ClassroomStudent[] = [
-  createMockClassmate('user-1', 'Alice', '🦊'),
-  createMockClassmate('user-2', 'Bob', '🐻'),
-  createMockClassmate('user-3', 'Charlie', '🦁'),
+  createMockClassmate('user-1', 'Alice'),
+  createMockClassmate('user-2', 'Bob'),
+  createMockClassmate('user-3', 'Charlie'),
 ];
 
 const mockLessons = [
@@ -84,7 +83,7 @@ describe('ClassmatesList', () => {
   it('filters out the current user from the list', () => {
     const classmatesWithCurrentUser = [
       ...mockClassmates,
-      createMockClassmate('current-user', 'CurrentUser', '👑'),
+      createMockClassmate('current-user', 'CurrentUser'),
     ];
 
     render(

@@ -112,8 +112,7 @@ const TvResultsPlayerSpotlight = memo<TvResultsPlayerSpotlightProps>(({
                   </p>
                   <div className="mt-auto flex items-center gap-2 border-t-2 border-neo-black/20 pt-1.5">
                     <Avatar
-                      avatarImage={originalPlayer?.avatar?.avatarImage}
-                      customAvatar={originalPlayer?.avatar?.customAvatar}
+                      customAvatar={originalPlayer?.avatar?.customAvatar} userId={player.username}
                       size="md"
                       className="shrink-0 border-2 border-neo-black"
                     />

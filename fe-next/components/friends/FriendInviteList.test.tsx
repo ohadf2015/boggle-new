@@ -16,7 +16,7 @@ const send = vi.hoisted(() => vi.fn(async () => ({ ok: true, data: { challengeId
 vi.mock('@/lib/friends/sendChallengeWithAck', () => ({ sendChallengeWithAck: send }));
 
 const f = (id: string, isOnline: boolean, lastSeenAt?: string): Friend => ({
-  id: `row-${id}`, odUserId: id, username: id, avatarEmoji: '', avatarColor: '', status: 'accepted' as Friend['status'], isOnline, lastSeenAt,
+  id: `row-${id}`, odUserId: id, username: id, avatarColor: '', status: 'accepted' as Friend['status'], isOnline, lastSeenAt,
 });
 
 describe('orderForInvite', () => {

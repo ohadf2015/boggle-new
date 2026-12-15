@@ -1,6 +1,6 @@
 /**
  * pickSignupCustomAvatar — on new-account creation, prefer the avatar the user
- * crafted during FTUE (persisted to localStorage) over a fresh random one.
+ * crafted during FTUE (persisted to localStorage) over the generated one.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
@@ -9,6 +9,7 @@ vi.mock('@/utils/profileStorage', () => ({
 }));
 
 import { getStoredCustomAvatar } from '@/utils/profileStorage';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { pickSignupCustomAvatar } from '@/contexts/auth/signupAvatar';
 
 const mockGetStored = vi.mocked(getStoredCustomAvatar);
@@ -20,14 +21,12 @@ describe('pickSignupCustomAvatar', () => {
     const crafted = { face: 'craftedFace' } as never;
     mockGetStored.mockReturnValue(crafted);
 
-    expect(pickSignupCustomAvatar()).toBe(crafted);
+    expect(pickSignupCustomAvatar('user-1')).toBe(crafted);
   });
 
-  it('falls back to a generated random avatar when none stored', () => {
+  it('falls back to the face every screen generates for that user id when none stored', () => {
     mockGetStored.mockReturnValue(null);
 
-    const result = pickSignupCustomAvatar();
-    expect(result).toBeTruthy();
-    expect(typeof result).toBe('object');
+    expect(pickSignupCustomAvatar('user-1')).toEqual(resolveAvatarConfig(null, 'user-1'));
   });
 });

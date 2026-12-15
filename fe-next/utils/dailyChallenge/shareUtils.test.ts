@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, it, expect } from 'vitest';
 import { generateChallengeShareUrl } from './shareUtils';
+import { parseRivalFromParams } from './rivalChallenge';
 import type { WordHuntResult } from './types';
 
 describe('generateChallengeShareUrl', () => {
@@ -11,7 +12,6 @@ describe('generateChallengeShareUrl', () => {
     attemptsUsed: 5,
     score: 250,
     displayName: 'Alice',
-    avatarEmoji: '🎯',
     timeSeconds: 120,
   };
 
@@ -26,23 +26,19 @@ describe('generateChallengeShareUrl', () => {
   });
 
   it('should generate URL with sender score for challenge', () => {
-    const url = generateChallengeShareUrl(mockResult, mockResult.displayName, mockResult.avatarEmoji, mockResult.score);
+    const url = generateChallengeShareUrl(mockResult, mockResult.displayName, mockResult.score);
 
     expect(url).toContain('whName=Alice');
-    // Emoji gets URL-encoded
-    expect(url).toContain('whEmoji=');
     expect(url).toContain('whScore=250');
     expect(url).toContain('whPuzzle=42');
     expect(url).toContain('/en/daily');
-
-    // Verify decoded URL works
-    const decoded = decodeURIComponent(url);
-    expect(decoded).toContain('whEmoji=🎯');
+    expect(url).not.toContain('whId');
+    expect(url).not.toContain('whEmoji');
   });
 
   it('should encode URL params correctly', () => {
     const result = { ...mockResult, displayName: 'Alice & Bob' };
-    const url = generateChallengeShareUrl(result, result.displayName, result.avatarEmoji, result.score);
+    const url = generateChallengeShareUrl(result, result.displayName, result.score);
 
     // Should handle special characters
     expect(url).toContain('whName=');
@@ -50,13 +46,13 @@ describe('generateChallengeShareUrl', () => {
   });
 
   it('should include streak param if provided', () => {
-    const url = generateChallengeShareUrl(mockResult, mockResult.displayName, mockResult.avatarEmoji, mockResult.score, 7);
+    const url = generateChallengeShareUrl(mockResult, mockResult.displayName, mockResult.score, 7);
 
     expect(url).toContain('whStreak=7');
   });
 
   it('should handle zero score', () => {
-    const url = generateChallengeShareUrl(mockResult, mockResult.displayName, mockResult.avatarEmoji, 0);
+    const url = generateChallengeShareUrl(mockResult, mockResult.displayName, 0);
 
     expect(url).toContain('whScore=0');
   });
@@ -65,12 +61,17 @@ describe('generateChallengeShareUrl', () => {
     const url = generateChallengeShareUrl(
       mockResult,
       mockResult.displayName,
-      mockResult.avatarEmoji,
       mockResult.score,
       undefined,
       'https://example.com'
     );
 
     expect(url).toContain('https://example.com');
+  });
+
+  it('carries a signed-in sender id so the receiver sees their avatar', () => {
+    const url = generateChallengeShareUrl(mockResult, 'Alice', 250, undefined, undefined, 'user-1');
+    const params = Object.fromEntries(new URL(url).searchParams.entries());
+    expect(parseRivalFromParams(params, 42)).toEqual({ name: 'Alice', score: 250, puzzleNumber: 42, playerId: 'user-1' });
   });
 });

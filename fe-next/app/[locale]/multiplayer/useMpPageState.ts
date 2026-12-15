@@ -131,7 +131,7 @@ export function useMpPageState() {
   const showStartAnimation = useShowStartAnimation();
 
   const {
-    username, setUsername, guestAvatar, setGuestAvatar,
+    username, setUsername,
     authLoadingStartTime, usernameManuallySetRef, hasSetRandomNameRef,
   } = useMultiplayerAuth(language as Language);
 
@@ -159,7 +159,7 @@ export function useMpPageState() {
     isActive, attemptingReconnect: false, username, profile,
     usernameManuallySetRef, hasSetRandomNameRef,
     onSetGameCode: setGameCode, onSetUsername: setUsername, onSetRoomName: setRoomName,
-    onSetGuestAvatar: setGuestAvatar, onSetAttemptingReconnect: handleSetAttemptingReconnect,
+    onSetAttemptingReconnect: handleSetAttemptingReconnect,
     onSetRoomLanguage: setRoomLanguage, onSetLessonData: handleSetLessonData, t,
   });
 
@@ -359,7 +359,6 @@ export function useMpPageState() {
     socket, gameCode, username, roomName, hostUsername,
     language: language as Language, t, isSupabaseEnabled,
     user, profile, loading, authLoadingStartTime,
-    guestAvatar, setGuestAvatar,
     setUsername, setError, setIsJoining,
   });
   // The in-page Quick Start button hosts with options.quickPlay; the lobby must

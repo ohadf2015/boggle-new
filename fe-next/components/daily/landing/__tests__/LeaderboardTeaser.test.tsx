@@ -25,7 +25,7 @@ function entry(rank: number, name: string, byMode: Partial<typeof EMPTY_MODES>) 
   const modes = { ...EMPTY_MODES, ...byMode };
   return {
     rank, name,
-    avatarEmoji: null, avatarColor: null, avatarImage: null, customAvatar: null,
+    avatarColor: null, customAvatar: null,
     total: Object.values(modes).reduce((a, b) => a + b, 0),
     byMode: modes,
     towerHeightM: modes['word-tower'] ? modes['word-tower'] / 5 : null,

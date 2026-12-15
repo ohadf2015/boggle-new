@@ -75,9 +75,6 @@ export async function searchUsers(query: string, limit: number = 10): Promise<Fr
     odUserId: p.id,
     username: p.username,
     displayName: p.display_name,
-    avatarImage: p.avatar_image,
-    avatarEmoji: p.avatar_emoji || '😊',
-    avatarColor: p.avatar_color || '#4F46E5',
     customAvatar: p.avatar_config as Friend['customAvatar'],
     status: existingMap.get(p.id) || ('none' as FriendStatus),
     isOnline: isUserOnline(p.last_seen_at),
@@ -115,7 +112,7 @@ export async function getHeadToHead(opponentId: string): Promise<HeadToHeadRecor
 
   const { data: opponent } = await supabase
     .from(PUBLIC_PROFILES_TABLE)
-    .select('username, avatar_emoji, avatar_color')
+    .select('username')
     .eq('id', opponentId)
     .single();
 
@@ -123,8 +120,6 @@ export async function getHeadToHead(opponentId: string): Promise<HeadToHeadRecor
     id: h2h.id,
     opponentId,
     opponentUsername: opponent?.username || 'Unknown',
-    opponentAvatarEmoji: opponent?.avatar_emoji || '😊',
-    opponentAvatarColor: opponent?.avatar_color || '#4F46E5',
     myWins: isPlayer1 ? h2h.player1_wins : h2h.player2_wins,
     theirWins: isPlayer1 ? h2h.player2_wins : h2h.player1_wins,
     draws: h2h.draws,
@@ -170,8 +165,6 @@ export async function getAllHeadToHead(): Promise<HeadToHeadRecord[]> {
   interface OpponentProfile {
     id: string;
     username: string;
-    avatar_emoji?: string;
-    avatar_color?: string;
   }
 
   const typedRecords = records as H2HRecord[];
@@ -183,7 +176,7 @@ export async function getAllHeadToHead(): Promise<HeadToHeadRecord[]> {
 
   const { data: profiles } = await supabase
     .from(PUBLIC_PROFILES_TABLE)
-    .select('id, username, avatar_emoji, avatar_color')
+    .select('id, username')
     .in('id', opponentIds);
 
   const typedProfiles = (profiles || []) as OpponentProfile[];
@@ -198,8 +191,6 @@ export async function getAllHeadToHead(): Promise<HeadToHeadRecord[]> {
       id: r.id,
       opponentId: opId,
       opponentUsername: opponent?.username || 'Unknown',
-      opponentAvatarEmoji: opponent?.avatar_emoji || '😊',
-      opponentAvatarColor: opponent?.avatar_color || '#4F46E5',
       myWins: isPlayer1 ? r.player1_wins : r.player2_wins,
       theirWins: isPlayer1 ? r.player2_wins : r.player1_wins,
       draws: r.draws,
@@ -299,9 +290,6 @@ export async function getPendingChallenges(userId?: string): Promise<FriendChall
       challengerId: c.challenger_id,
       challengerUsername: challenger?.username ?? '',
       challengerDisplayName: challenger?.display_name ?? undefined,
-      challengerAvatarImage: challenger?.avatar_image ?? undefined,
-      challengerAvatarEmoji: challenger?.avatar_emoji || '😊',
-      challengerAvatarColor: challenger?.avatar_color || '#4F46E5',
       challengerCustomAvatar: isValidCustomAvatar(built) ? built : undefined,
       challengeId: c.challenge_id,
       challengeCode: c.challenge_id,
@@ -376,9 +364,6 @@ export async function getUserByUsername(username: string): Promise<Friend | null
     odUserId: profile.id,
     username: profile.username,
     displayName: profile.display_name,
-    avatarImage: profile.avatar_image,
-    avatarEmoji: profile.avatar_emoji || '😊',
-    avatarColor: profile.avatar_color || '#4F46E5',
     customAvatar: profile.avatar_config as Friend['customAvatar'],
     status: 'none' as FriendStatus,
     isOnline: isUserOnline(profile.last_seen_at),

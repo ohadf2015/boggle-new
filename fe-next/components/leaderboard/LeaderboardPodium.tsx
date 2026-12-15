@@ -14,7 +14,6 @@ export interface PodiumEntry {
   player_id: string;
   display_name?: string;
   username?: string;
-  avatar_image?: string;
   avatar_config?: CustomAvatarConfig | null;
   total_score?: number;
 }
@@ -47,7 +46,7 @@ function PodiumPlayer({ entry, name, children }: {
 }) {
   return (
     <PlayerSummaryTrigger
-      player={{ id: entry.player_id, name, avatarImage: entry.avatar_image, customAvatar: entry.avatar_config }}
+      player={{ id: entry.player_id, name, customAvatar: entry.avatar_config }}
       surface="global_leaderboard"
       labelled
     >
@@ -137,7 +136,6 @@ const LeaderboardPodium = memo<LeaderboardPodiumProps>(({ entries, language, cur
                 >
                   <Avatar
                     customAvatar={entry.avatar_config ?? undefined}
-                    avatarImage={entry.avatar_image ?? undefined}
                     userId={entry.player_id}
                     size={isChampion ? 'lg' : 'md'}
                     tierMarker

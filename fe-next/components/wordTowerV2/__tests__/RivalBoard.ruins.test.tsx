@@ -11,7 +11,7 @@ const tower = [{ word: 'tower', w: 200, x: 0, y: -60, angle: 0, color: 0xff00ff 
 const mk = (id: string, ruins?: { count: number; by: string[]; byYou: boolean }) => ({
   userId: id,
   displayName: `P-${id}`,
-  avatar: { avatarConfig: null, avatarEmoji: null, avatarColor: null, avatarImage: null },
+  avatar: { avatarConfig: null, avatarColor: null },
   district: 1,
   plots: [],
   shields: 0,

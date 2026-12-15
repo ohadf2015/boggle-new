@@ -96,7 +96,7 @@ import ResultsWinnerBanner from '../ResultsWinnerBanner';
 const createWinner = (username: string, score: number) => ({
   username,
   score,
-  avatar: { emoji: '😀', color: '#FF0000' },
+  avatar: {},
 });
 
 describe('ResultsWinnerBanner Interpolation', () => {

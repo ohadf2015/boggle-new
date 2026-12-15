@@ -20,6 +20,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import Avatar from '@/components/Avatar';
 import { neoErrorToast, neoSuccessToast } from '@/components/NeoToast';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 interface ChallengeView {
   id: string;
@@ -37,11 +38,11 @@ interface ChallengeView {
   durationSeconds: number;
   challengerId: string;
   challengerName: string;
-  challengerAvatar: string | null;
+  challengerAvatar: CustomAvatarConfig | null;
   challengerScore: number | null;
   challengedId: string;
   challengedName: string;
-  challengedAvatar: string | null;
+  challengedAvatar: CustomAvatarConfig | null;
   challengedScore: number | null;
   winnerUserId: string | null;
   message: string | null;
@@ -70,8 +71,8 @@ export default function FriendChallengeLandingClient({ locale, challenge, viewer
   const [acting, setActing] = useState<'accept' | 'decline' | null>(null);
 
   const opponent = viewerIsChallenger
-    ? { name: challenge.challengedName, avatar: challenge.challengedAvatar }
-    : { name: challenge.challengerName, avatar: challenge.challengerAvatar };
+    ? { id: challenge.challengedId, name: challenge.challengedName, avatar: challenge.challengedAvatar }
+    : { id: challenge.challengerId, name: challenge.challengerName, avatar: challenge.challengerAvatar };
 
   const onAccept = useCallback(async () => {
     setActing('accept');
@@ -146,7 +147,7 @@ export default function FriendChallengeLandingClient({ locale, challenge, viewer
         </header>
 
         <div className="flex items-center gap-3">
-          <Avatar avatarImage={opponent.avatar ?? undefined} customAvatar={undefined} size="md" />
+          <Avatar customAvatar={opponent.avatar} userId={opponent.id} size="md" />
           <div className="flex-1 min-w-0">
             <p className="font-bold truncate">{opponent.name}</p>
             <p className="text-xs text-neo-white">

@@ -75,7 +75,6 @@ export function useInviteOnboardingMode(
     if (isNavigating) return;
     setIsNavigating(true);
     markOnboardingComplete({
-      avatarId: 'custom',
       displayName: getPlayerName() || 'Player',
       selectedMode: 'multi',
       nameEdited: getNameEdited(),

@@ -15,8 +15,6 @@ interface SyncScoreRequest {
   wordCount: number;
   longestWord?: string;
   username?: string;
-  avatarEmoji?: string;
-  avatarColor?: string;
 }
 
 /**
@@ -36,8 +34,6 @@ router.post('/sync-score', async (req: Request, res: Response): Promise<void> =>
       wordCount,
       longestWord,
       username = 'Guest',
-      avatarEmoji = '🎮',
-      avatarColor = '#6366f1',
     }: SyncScoreRequest = req.body;
 
     // Validation
@@ -103,8 +99,6 @@ router.post('/sync-score', async (req: Request, res: Response): Promise<void> =>
         .insert({
           guest_fingerprint: guestFingerprint,
           username,
-          avatar_emoji: avatarEmoji,
-          avatar_color: avatarColor,
           total_score: updatedScore,
           games_played: updatedGames,
           best_score: bestScore,
@@ -162,7 +156,7 @@ router.get('/leaderboard', async (req: Request, res: Response): Promise<void> =>
 
     const { data: leaderboard, error } = await supabase
       .from('single_player_leaderboard')
-      .select('guest_fingerprint, username, avatar_emoji, avatar_color, total_score, games_played, best_score, longest_word, updated_at')
+      .select('guest_fingerprint, username, total_score, games_played, best_score, longest_word, updated_at')
       .gt('games_played', 0)
       .order('total_score', { ascending: false })
       .limit(limit);
@@ -175,8 +169,6 @@ router.get('/leaderboard', async (req: Request, res: Response): Promise<void> =>
     interface LeaderboardEntry {
       guest_fingerprint: string;
       username: string;
-      avatar_emoji: string;
-      avatar_color: string;
       total_score: number;
       games_played: number;
       best_score: number;
@@ -256,8 +248,6 @@ router.get('/stats/:fingerprint', async (req: Request, res: Response): Promise<v
       bestScore: stats.best_score,
       longestWord: stats.longest_word,
       username: stats.username,
-      avatarEmoji: stats.avatar_emoji,
-      avatarColor: stats.avatar_color,
       rank: (count || 0) + 1,
     });
   } catch (error) {

@@ -63,7 +63,6 @@ const baseProps = {
   puzzleDate: '2026-02-22',
   language: 'en' as const,
   displayName: 'TestPlayer',
-  avatarEmoji: '🌟',
   stats: null,
   isAuthenticated: false,
   profile: null,

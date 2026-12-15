@@ -62,7 +62,6 @@ vi.mock('../../utils/gameStartCoordinator', () => ({ default: { isStarting: vi.f
 vi.mock('../../utils/timerManager', () => ({ clearGameTimer: vi.fn() }));
 vi.mock('../../redisClient', () => ({ saveGameState: vi.fn() }));
 vi.mock('../../utils/metrics', () => ({ inc: vi.fn(), ensureGame: vi.fn() }));
-vi.mock('../../utils/gameUtils', () => ({ generateRandomAvatar: vi.fn() }));
 vi.mock('../../dictionary', () => ({ getRandomLongWordsWithTheme: vi.fn(), ensureLanguageLoaded: vi.fn() }));
 vi.mock('../../utils/logger', () => ({ default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock('../shared', () => ({ startGameTimer: vi.fn(), endGame: vi.fn() }));

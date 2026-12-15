@@ -45,7 +45,7 @@ function OnlineFriendsRow({ gameCode, onMore, className }: Props) {
           return (
             <li key={f.odUserId} className="flex min-w-0 shrink-0 items-center gap-1.5">
               <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-neo-black">
-                <Avatar avatarImage={f.avatarImage} customAvatar={f.customAvatar} userId={f.odUserId} size="sm" className="h-full w-full" />
+                <Avatar customAvatar={f.customAvatar} userId={f.odUserId} size="sm" className="h-full w-full" />
               </span>
               <span dir="auto" className="max-w-[7rem] truncate text-xs font-bold text-neo-white">
                 {name}

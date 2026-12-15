@@ -3,7 +3,7 @@
 import { memo } from "react";
 import { m } from "framer-motion";
 import { UserRound } from "lucide-react";
-import Avatar from "@/components/Avatar";
+import AvatarLite from "@/components/AvatarLite";
 import type { CustomAvatarConfig } from "@/shared/types/customAvatar";
 import { cn } from "@/lib/utils";
 import { seatPlan, type RosterStudent } from "./rosterModel";
@@ -19,21 +19,6 @@ export interface RosterSeatsProps {
   /** Caption each seat with the student's name (the desktop roster). */
   showNames?: boolean;
   className?: string;
-}
-
-const SEAT_BG = ["bg-neo-lime", "bg-neo-cyan", "bg-neo-pink", "bg-neo-yellow", "bg-neo-orange"] as const;
-
-/** Stable colour per student, so a seat keeps its colour across polls. */
-function seatColor(id: string): number {
-  let h = 0;
-  for (let i = 0; i < id.length; i += 1) h = (h * 31 + id.charCodeAt(i)) | 0;
-  return Math.abs(h) % SEAT_BG.length;
-}
-
-/** First grapheme of the name (works for Hebrew/Japanese names too). */
-function initialOf(name: string): string {
-  const first = Array.from(name.trim())[0];
-  return first ? first.toLocaleUpperCase() : "?";
 }
 
 /**
@@ -80,46 +65,12 @@ export const RosterSeats = memo(function RosterSeats({
               )}
               style={{ width: size, height: size }}
             >
-            {s.avatar ? (
-              // The avatar renderer is a lazy chunk whose loading placeholder
-              // is a dark pulsing disc — on navy that reads as an EMPTY seat.
-              // Paint the student's colour + initial underneath and make that
-              // placeholder transparent, so a loading seat is still a person.
-              <span className="relative block size-full">
-                <span
-                  data-testid="hq-roster-underlay"
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute inset-0 flex items-center justify-center font-neo-display font-black uppercase leading-none text-black",
-                    SEAT_BG[seatColor(s.id)],
-                  )}
-                  style={{ fontSize: Math.round(size * 0.45) }}
-                >
-                  {initialOf(s.name)}
-                </span>
-                <span className="absolute inset-0 [&_.animate-pulse]:opacity-0">
-                  <Avatar
-                    customAvatar={s.avatar as CustomAvatarConfig}
-                    userId={s.id}
-                    pixelSize={size - 4}
-                  />
-                </span>
-              </span>
-            ) : (
-              // No avatar yet (most new students): a bright initial, never the
-              // generated-avatar skeleton that paints as a dark empty disc.
-              <span
-                data-testid="hq-roster-initial"
-                aria-hidden="true"
-                className={cn(
-                  "flex size-full items-center justify-center font-neo-display font-black uppercase leading-none text-black",
-                  SEAT_BG[seatColor(s.id)],
-                )}
-                style={{ fontSize: Math.round(size * 0.45) }}
-              >
-                {initialOf(s.name)}
-              </span>
-            )}
+              <AvatarLite
+                userId={s.id}
+                customAvatar={s.avatar as CustomAvatarConfig | null}
+                pixelSize={size - 4}
+                className="border-0"
+              />
             </span>
             {showNames ? (
               <span className="w-full truncate text-center font-neo-body text-xs font-bold text-edu-ink">

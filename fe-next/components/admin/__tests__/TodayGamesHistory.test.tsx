@@ -148,7 +148,6 @@ describe('TodayGamesHistory', () => {
         profiles: {
           username: 'testuser',
           display_name: 'Test User',
-          avatar_emoji: '😀',
           avatar_color: '#6366f1',
         },
       },
@@ -192,7 +191,6 @@ describe('TodayGamesHistory', () => {
           profile: {
             username: 'testuser',
             display_name: 'Test User',
-            avatar_emoji: '😀',
             avatar_color: '#6366f1',
           },
           isHost: true,
@@ -223,7 +221,6 @@ describe('TodayGamesHistory', () => {
             profile: {
               username: 'testuser',
               display_name: 'Test User',
-              avatar_emoji: '😀',
               avatar_color: '#6366f1',
             },
             isHost: true,
@@ -529,7 +526,6 @@ describe('TodayGamesHistory', () => {
           profiles: {
             username: 'hunter',
             display_name: 'Word Hunter',
-            avatar_emoji: '🎯',
             avatar_color: '#22c55e',
           },
         },
@@ -556,7 +552,6 @@ describe('TodayGamesHistory', () => {
             profile: {
               username: 'hunter',
               display_name: 'Word Hunter',
-              avatar_emoji: '🎯',
               avatar_color: '#22c55e',
             },
             isHost: true,
@@ -587,7 +582,6 @@ describe('TodayGamesHistory', () => {
               profile: {
                 username: 'hunter',
                 display_name: 'Word Hunter',
-                avatar_emoji: '🎯',
                 avatar_color: '#22c55e',
               },
               isHost: true,

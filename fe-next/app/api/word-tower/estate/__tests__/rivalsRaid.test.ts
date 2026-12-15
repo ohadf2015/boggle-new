@@ -40,9 +40,7 @@ const profile = (id: string, name: string) => ({
   display_name: name,
   username: `Player_${id.slice(0, 4)}`,
   avatar_config: { hair: 'x' },
-  avatar_emoji: null,
   avatar_color: null,
-  avatar_image: null,
 });
 
 beforeEach(() => {

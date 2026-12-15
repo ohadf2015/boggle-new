@@ -48,7 +48,7 @@ export function LatestPlay({ play, avatar, language, t }: { play: FeedPlay; avat
         ))}
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-[2cqw] gap-y-2">
-        <Avatar avatarImage={avatar?.avatarImage} customAvatar={avatar?.customAvatar ?? undefined} userId={play.username} size="lg" className="border-2 border-neo-black" />
+        <Avatar customAvatar={avatar?.customAvatar ?? undefined} userId={play.username} size="lg" className="border-2 border-neo-black" />
         <bdi className="max-w-[40cqw] truncate font-neo-display text-[clamp(1.25rem,4.5cqw,3rem)] font-black">{play.username}</bdi>
         <span
           key={`score-${play.key}`}

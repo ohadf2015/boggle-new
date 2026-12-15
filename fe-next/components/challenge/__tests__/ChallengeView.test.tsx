@@ -21,7 +21,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
 vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
     user: { id: 'user-1' },
-    profile: { username: 'TestUser', avatar_emoji: '🎯', avatar_color: '#333' },
+    profile: { username: 'TestUser', avatar_color: '#333' },
     isAuthenticated: true,
   }),
 }));

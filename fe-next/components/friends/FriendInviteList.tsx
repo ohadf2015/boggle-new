@@ -68,7 +68,7 @@ export function FriendInviteList({ gameCode, className }: { gameCode: string; cl
           return (
             <li key={f.odUserId} className="flex items-center gap-2.5 rounded-neo border-2 border-neo-black bg-neo-navy px-2 py-1.5">
               <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-neo-black">
-                <Avatar avatarImage={f.avatarImage} customAvatar={f.customAvatar} userId={f.odUserId} size="sm" className="h-full w-full" />
+                <Avatar customAvatar={f.customAvatar} userId={f.odUserId} size="sm" className="h-full w-full" />
               </span>
               <span className="min-w-0 flex-1">
                 <span dir="auto" className="block truncate text-sm font-bold text-neo-white">{name}</span>

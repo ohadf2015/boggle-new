@@ -40,12 +40,6 @@ vi.mock('framer-motion', () => {
   };
 });
 
-vi.mock('@/utils/avatarConfig', () => ({
-  AVATARS: [{ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }],
-  getAvatarPath: () => '/avatars/test.png',
-  getRandomAvatar: () => ({ id: 'test-avatar', name: 'Test Avatar', filename: 'test-avatar.png' }),
-}));
-
 vi.mock('@/shared/utils', () => ({
   formatDistanceToNow: () => '5 minutes ago',
   getCountryFlag: (code: string | null | undefined) => (code ? `flag:${code.toUpperCase()}` : ''),
@@ -109,9 +103,7 @@ const seasonRow = (over: Record<string, unknown>) => ({
   player_identifier: 'p1',
   guest_fingerprint: null,
   display_name: 'Fish',
-  avatar_emoji: '🐟',
   avatar_color: '#0ff',
-  avatar_image: null,
   profile_picture_url: null,
   custom_avatar: null,
   country_code: 'IL',

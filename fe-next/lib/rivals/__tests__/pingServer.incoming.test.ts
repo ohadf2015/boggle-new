@@ -22,8 +22,8 @@ function db(over: Partial<Record<string, Handler>> = {}) {
     }),
     profiles: () => ({
       data: [
-        { id: A, display_name: 'Maya', username: 'maya', avatar_emoji: '🦊', avatar_color: '#fff', avatar_image: null, avatar_config: null },
-        { id: B, display_name: null, username: 'Player_0a1b2c3d', avatar_emoji: null, avatar_color: null, avatar_image: null, avatar_config: null },
+        { id: A, display_name: 'Maya', username: 'maya', avatar_color: '#fff', avatar_config: null },
+        { id: B, display_name: null, username: 'Player_0a1b2c3d', avatar_color: null, avatar_config: null },
       ],
       error: null,
     }),
@@ -41,7 +41,7 @@ describe('loadIncomingPings', () => {
         id: 'n1',
         pingId: 'gg',
         createdAt: '2026-11-11T11:00:00Z',
-        sender: { id: A, name: 'Maya', avatar: { emoji: '🦊', color: '#fff', image: null, config: null } },
+        sender: { id: A, name: 'Maya', avatar: { config: null } },
       },
     ]);
     const q = d.calls.find((c) => c.table === 'user_notifications')!.ops;

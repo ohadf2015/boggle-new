@@ -2,6 +2,7 @@ import { redirect, notFound } from 'next/navigation';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { createClient as createSupabaseServerClient } from '@/utils/supabase/server';
 import FriendChallengeLandingClient from './FriendChallengeLandingClient';
+import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 interface PageProps {
   params: Promise<{ locale: string; id: string }>;
@@ -38,13 +39,13 @@ export default async function FriendChallengePage({ params }: PageProps) {
   // Resolve display names for both sides
   const { data: profiles } = await admin
     .from('profiles')
-    .select('id, username, display_name, avatar_image')
+    .select('id, username, display_name, avatar_config')
     .in('id', [row.challenger_id, row.challenged_id]);
-  const byId = new Map<string, { name: string; avatar: string | null }>();
-  (profiles ?? []).forEach((p: { id: string; username: string | null; display_name: string | null; avatar_image: string | null }) => {
+  const byId = new Map<string, { name: string; avatar: CustomAvatarConfig | null }>();
+  (profiles ?? []).forEach((p: { id: string; username: string | null; display_name: string | null; avatar_config: CustomAvatarConfig | null }) => {
     byId.set(p.id, {
       name: p.display_name || p.username || 'Friend',
-      avatar: p.avatar_image,
+      avatar: p.avatar_config,
     });
   });
 

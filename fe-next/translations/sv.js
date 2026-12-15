@@ -6654,8 +6654,6 @@ const sv = {
       "avatarLabel": "Look",
       "avatarHint": "Välj ditt stridsansikte",
       "avatarRequired": "Välj din look först",
-      "usingProfileAvatar": "Profilavatar",
-      "usingGameAvatar": "Spelavatar",
       "tapToChange": "Tryck för att byta",
       "continueButton": "Nästa",
       "selectAvatar": "Välj avatar"
@@ -9114,8 +9112,7 @@ const sv = {
       "displayName": "Ditt visningsnamn",
       "namePlaceholder": "Ange ditt namn...",
       "saving": "Sparar...",
-      "showMeLeaderboard": "Visa mig på topplistan",
-      "avatarAssigned": "Avatar tilldelad"
+      "showMeLeaderboard": "Visa mig på topplistan"
     },
     "inlineSignup": {
       "title": "Gå med i ordkrigarna",
@@ -9260,8 +9257,6 @@ const sv = {
     "hallOfFameDescription": "Elitutmärkelser för de riktigt hängivna",
     "chooseAvatar": "Välj din avatar",
     "selectAvatar": "Välj",
-    "useProfileAvatar": "Använd din profilbild",
-    "yourAvatar": "Din avatar",
     "you": "DU",
     "uploadPhoto": "Ladda upp foto",
     "removePhoto": "Ta bort foto",
@@ -10103,7 +10098,7 @@ const sv = {
         "title": "1. Information vi samlar in",
         "content": "Vi samlar in följande typer av information:",
         "oauth": "Kontodata via Google/Discord OAuth: namn, e-postadress och profilbild",
-        "profile": "Spelarprofilinformation: visningsnamn, avatar-emoji/färg och anpassade profilbilder du laddar upp",
+        "profile": "Spelarprofilinformation: visningsnamn, avatar och anpassade profilbilder du laddar upp",
         "stats": "Spelstatistik: poäng, vinster, hittade ord, spelade spel, speltid, prestationer och topplisteplaceringar",
         "gameState": "Tillfälligt speltillstånd: rumsinformation, aktuell speldata (lagras tillfälligt i Redis med automatisk radering)",
         "analytics": "Analysdata via LogRocket: sessionsinspelningar, felloggar och användningsmönster för att hjälpa oss förbättra tjänsten"

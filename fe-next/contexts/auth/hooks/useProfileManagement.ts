@@ -21,8 +21,7 @@ import {
 import { getGuestSessionId, clearGuestData, hashToken } from '@/utils/guestManager';
 import { getUtmDataForProfile } from '@/utils/utmCapture';
 import { syncGuestDailyResultsToAccount } from '@/utils/dailyChallenge';
-import { getRandomAvatar, getAvatarEmojiAndColor } from '@/utils/avatarConfig';
-import { getRandomAvatarConfig } from '@/shared/types/customAvatar';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { pickSignupCustomAvatar } from '../signupAvatar';
 import { withAvatarCustomizedFlag } from '@/lib/avatar/avatarNudge';
 import { rememberAccountAvatar } from '@/utils/accountAvatarCache';
@@ -84,9 +83,7 @@ interface UseProfileManagementParams {
 interface ProfileManagementResult {
   fetchUserData: (userId: string, userMetadata?: Record<string, unknown>) => Promise<void>;
   setupProfile: (
-    username: string,
-    avatarEmoji?: string,
-    avatarColor?: string
+    username: string
   ) => Promise<{ data: ProfileData | null; error: { message: string } | null }>;
   updateUserProfile: (
     updates: Partial<ProfileData>
@@ -105,9 +102,6 @@ async function syncGuestResults(
     const syncedCount = await syncGuestDailyResultsToAccount(userId, {
       display_name: profileData.display_name ?? null,
       username: profileData.username,
-      avatar_emoji: profileData.avatar_emoji ?? null,
-      avatar_color: profileData.avatar_color ?? null,
-      avatar_image: profileData.avatar_image ?? null,
     });
     if (syncedCount > 0) {
       logger.info(`Synced ${syncedCount} guest daily results to account`);
@@ -164,7 +158,6 @@ async function createNewProfile(
   // FTUE-captured data (if user completed onboarding before signing up).
   const onboardingData = getOnboardingData();
   const ftueName = onboardingData?.displayName?.trim() ?? null;
-  const ftueAvatarId = onboardingData?.avatarId;
   const ftueNameEdited = onboardingData?.nameEdited === true;
 
   // Extract name from OAuth provider (Google, Discord, Apple)
@@ -174,9 +167,6 @@ async function createNewProfile(
   // honour the user's choice. Without this, fallback is 'en' for ~80% of users.
   const storedLanguage = getStoredLanguage();
   const lang = storedLanguage ?? 'en';
-
-  // Prefer FTUE avatar if present, else random character avatar.
-  const finalAvatarImage = ftueAvatarId || getRandomAvatar().id;
 
   // Always pre-fetch a localized random fallback so the precedence module
   // is pure + sync. Cheap (single API call) and only happens at signup.
@@ -194,21 +184,11 @@ async function createNewProfile(
   // UUID suffix guarantees the UNIQUE constraint without a collision-check round-trip.
   const username = buildUsernameSlug(displayName, userId);
 
-  // Get legacy emoji/color from the character avatar (for backward compatibility with DB)
-  const { emoji: avatarEmoji, color: avatarColor } = getAvatarEmojiAndColor(finalAvatarImage);
-
-  // Prefer the FTUE-crafted custom avatar (if the guest built one before
-  // signing up) over a fresh random one — keeps their character on the account.
-  const randomCustomAvatar = pickSignupCustomAvatar();
-
   const { data: newProfile, error: createError } = await createProfile({
     id: userId,
     username,
     display_name: displayName,
-    avatar_emoji: avatarEmoji,
-    avatar_color: avatarColor,
-    avatar_image: finalAvatarImage,
-    avatar_config: randomCustomAvatar,
+    avatar_config: pickSignupCustomAvatar(userId),
     // false → ProfileCustomizationModal forces a name change. true only when
     // the user actively picked a name (edited FTUE input or has OAuth name).
     has_customized_profile: decision.hasCustomized,
@@ -302,10 +282,9 @@ export function useProfileManagement({
           return profileData;
         });
 
-        // Auto-assign random custom avatar for existing users who don't have one
+        // Saves the face every other screen already generates for this user id.
         if (!profileData.avatar_config) {
-          const randomConfig = getRandomAvatarConfig();
-          updateProfile(userId, { avatar_config: randomConfig }).then(({ data }) => {
+          updateProfile(userId, { avatar_config: resolveAvatarConfig(null, userId) }).then(({ data }) => {
             if (data) setProfile(data);
           }).catch(() => {});
         }
@@ -335,7 +314,7 @@ export function useProfileManagement({
    * Create profile after OAuth sign up with optional guest data merge
    */
   const setupProfile = useCallback(
-    async (username: string, avatarEmoji?: string, avatarColor?: string) => {
+    async (username: string) => {
       if (!user) return { data: null, error: { message: 'Not authenticated' } };
 
       // Fetch geolocation data for analytics
@@ -348,8 +327,7 @@ export function useProfileManagement({
         id: user.id,
         username: buildUsernameSlug(username, user.id),
         display_name: username,
-        avatar_emoji: avatarEmoji || '',
-        avatar_color: avatarColor || '#4ECDC4',
+        avatar_config: pickSignupCustomAvatar(user.id),
         country_code: geoData.countryCode,
         utm_source: utmData.utm_source,
         utm_medium: utmData.utm_medium,

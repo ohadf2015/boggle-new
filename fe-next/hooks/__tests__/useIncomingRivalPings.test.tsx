@@ -20,7 +20,7 @@ const ping = (id: string, createdAt = '2026-11-11T10:00:00Z') => ({
   id,
   pingId: 'gg',
   createdAt,
-  sender: { id: `s-${id}`, name: 'Maya', avatar: { emoji: null, color: null, image: null, config: null } },
+  sender: { id: `s-${id}`, name: 'Maya', avatar: { config: null } },
 });
 
 beforeEach(() => {

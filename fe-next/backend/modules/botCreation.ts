@@ -16,10 +16,7 @@ import logger from '../utils/logger';
 // ==========================================
 
 export interface BotAvatar {
-  avatarImage?: string;
   customAvatar?: CustomAvatarConfig;
-  emoji?: string;
-  color?: string;
 }
 
 export interface BotNameResult {
@@ -77,7 +74,7 @@ export function generateBotName(difficulty: string, existingNames: string[] = []
 
   // Funny viral twist: sometimes the opponent is a celebrity/politician lookalike
   // (Trump Bot, Bibi Bot, Einstein Bot...) with a handcrafted avatar that caricatures them.
-  // Keeps the requested difficulty for timing — only name/avatar/emoji change.
+  // Keeps the requested difficulty for timing — only name/avatar change.
   const availableCelebs = !celebrities ? [] : CELEBRITY_BOTS.filter((celeb) =>
     !existingNames.some((existing) => existing.toLowerCase().includes(celeb.name.toLowerCase()))
   );
@@ -88,8 +85,6 @@ export function generateBotName(difficulty: string, existingNames: string[] = []
       name: botName,
       avatar: {
         customAvatar: celeb.customAvatar,
-        emoji: celeb.emoji,
-        color: celeb.color,
       },
     };
   }
@@ -113,8 +108,6 @@ export function generateBotName(difficulty: string, existingNames: string[] = []
     name: botName,
     avatar: {
       customAvatar,
-      emoji: entry.emoji,
-      color: entry.color,
     },
   };
 }
@@ -139,25 +132,7 @@ export function generateRandomPlayerName(existingNames: string[] = [], language:
     name: entry.name,
     avatar: {
       customAvatar,
-      emoji: entry.emoji,
-      color: entry.color,
     },
-  };
-}
-
-/**
- * Get a random generic avatar for OAuth users
- */
-export function getRandomGenericAvatar(): BotAvatar {
-  const avatars = BOT_CONFIG.GENERIC_AVATARS;
-  const legacyAvatar = avatars[Math.floor(Math.random() * avatars.length)];
-
-  const customAvatar = getSeededAvatarConfig(hashString(`generic-${Date.now()}-${Math.random()}`));
-
-  return {
-    customAvatar,
-    emoji: legacyAvatar.emoji,
-    color: legacyAvatar.color,
   };
 }
 

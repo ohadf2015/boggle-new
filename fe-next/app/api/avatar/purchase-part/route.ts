@@ -72,8 +72,6 @@ export async function POST(request: NextRequest) {
           id: user.id,
           username: oauthName,
           display_name: oauthName,
-          avatar_emoji: '😊',
-          avatar_color: '#4F46E5',
           total_coins: 0,
           premium_avatar_parts: [],
         });

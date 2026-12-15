@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { BOT_CONFIG } from '@/backend/modules/botConfig';
-import { getRandomAvatar } from '@/utils/avatarConfig';
+import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /**
  * GET /api/random-name
- * Returns a random player name with suited avatar for players who don't set their own name
+ * Returns a random player name and its generated avatar for players who don't set their own name
  */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -32,16 +32,8 @@ export async function GET(request: NextRequest) {
     ? availableEntries[Math.floor(Math.random() * availableEntries.length)]
     : namePool[Math.floor(Math.random() * namePool.length)];
 
-  // Get random avatar image
-  const avatarImage = getRandomAvatar();
-
   return NextResponse.json({
     name: entry.name,
-    avatar: {
-      avatarImage: avatarImage.id,
-      // Keep emoji/color for backward compatibility
-      emoji: entry.emoji,
-      color: entry.color,
-    },
+    avatar: { customAvatar: resolveAvatarConfig(null, entry.name) },
   });
 }

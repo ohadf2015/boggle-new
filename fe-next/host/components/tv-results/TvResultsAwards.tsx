@@ -97,8 +97,7 @@ const TvResultsAwards = memo<TvResultsAwardsProps>(({
                     className="shrink-0"
                   >
                     <Avatar
-                      avatarImage={award.recipient.avatar?.avatarImage}
-                      customAvatar={award.recipient.avatar?.customAvatar}
+                      customAvatar={award.recipient.avatar?.customAvatar} userId={award.recipient.username}
                       size="lg"
                       className="border-3 border-neo-black shadow-hard-sm"
                     />
