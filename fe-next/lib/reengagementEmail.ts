@@ -37,6 +37,8 @@ export {
 const INACTIVITY_DAYS = 14;
 const MIN_INTERVAL_DAYS = 30;
 const MAX_INACTIVITY_DAYS = 90;
+/** Shorter than MIN_INTERVAL_DAYS so an admin can still email someone on purpose. */
+const DUPLICATE_WINDOW_MS = 20 * 60 * 60 * 1000;
 
 /** Country code -> supported language mapping */
 export const COUNTRY_TO_LANGUAGE: Record<string, string> = {
@@ -334,16 +336,15 @@ export async function getReengagementRecipients(): Promise<ReengagementRecipient
 
 /**
  * Run one full re-engagement email batch: fetch eligible recipients, resolve
- * each one's language + today's first-letter hint, send. Shared by BOTH the
- * node-cron scheduler and the BullMQ worker so the two paths can never drift —
- * a job missing from one path is exactly what silently disabled sends before.
+ * each one's language + today's first-letter hint, send. pg_cron job
+ * `reengagement-email-hourly` is the only trigger, via /api/email/send-reengagement.
  */
 export async function runReengagementEmailBatch(): Promise<{
   sent: number;
   failed: number;
   total: number;
 }> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lexiclash.live';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.lexiclash.live';
 
   const recipients = await getReengagementRecipients();
   if (recipients.length === 0) return { sent: 0, failed: 0, total: 0 };
@@ -353,10 +354,14 @@ export async function runReengagementEmailBatch(): Promise<{
 
   // Sequential to respect Resend rate limits.
   for (const recipient of recipients) {
-    const language = await resolveUserLanguage(recipient.id, recipient.country_code);
+    let language = await resolveUserLanguage(recipient.id, recipient.country_code);
     let letterData = await getFirstLetterForLanguage(language);
-    if (!letterData) letterData = await getFirstLetterForLanguage('en');
     if (!letterData) {
+      language = 'en';
+      letterData = await getFirstLetterForLanguage(language);
+    }
+    if (!letterData) {
+      logger.error('EMAIL', 'Reengagement: no daily word found for today');
       failed++;
       continue;
     }
@@ -369,7 +374,7 @@ export async function runReengagementEmailBatch(): Promise<{
       letterData.word.length,
     );
     if (result.success) sent++;
-    else failed++;
+    else if (!result.alreadySent) failed++;
   }
 
   return { sent, failed, total: recipients.length };
@@ -427,6 +432,50 @@ async function getLastPlayedDate(playerId: string): Promise<string | null> {
   return recent?.puzzle_date ?? null;
 }
 
+type SendClaim =
+  | { status: 'claimed'; release: () => Promise<void> }
+  | { status: 'already-sent' }
+  | { status: 'error'; error: string };
+
+/** Stamps the send before it happens; of two overlapping runs only one UPDATE still matches the old stamp. */
+async function claimReengagementSend(supabase: DailySupabase, userId: string): Promise<SendClaim> {
+  const { data: current, error: readError } = await supabase
+    .from('profiles')
+    .select('last_reengagement_email_sent_at')
+    .eq('id', userId)
+    .single();
+  if (readError) return { status: 'error', error: readError.message };
+
+  const previous = (current?.last_reengagement_email_sent_at as string | null) ?? null;
+  if (previous && Date.now() - Date.parse(previous) < DUPLICATE_WINDOW_MS) {
+    return { status: 'already-sent' };
+  }
+
+  const update = supabase
+    .from('profiles')
+    .update({ last_reengagement_email_sent_at: new Date().toISOString() })
+    .eq('id', userId);
+  const { data: claimed, error } = await (previous
+    ? update.eq('last_reengagement_email_sent_at', previous)
+    : update.is('last_reengagement_email_sent_at', null)
+  ).select('id');
+  if (error) return { status: 'error', error: error.message };
+  if (!claimed?.length) return { status: 'already-sent' };
+
+  return {
+    status: 'claimed',
+    release: async () => {
+      const { error: releaseError } = await supabase
+        .from('profiles')
+        .update({ last_reengagement_email_sent_at: previous })
+        .eq('id', userId);
+      if (releaseError) {
+        logger.error('EMAIL', `Reengagement claim not released for ${userId}: ${releaseError.message}`);
+      }
+    },
+  };
+}
+
 /**
  * Send a re-engagement email to a single recipient
  */
@@ -436,7 +485,7 @@ export async function sendReengagementEmail(
   firstLetter: string,
   baseUrl: string,
   wordLength?: number
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; alreadySent?: boolean }> {
   if (!isEmailServiceConfigured()) {
     return { success: false, error: 'Email service not configured' };
   }
@@ -493,6 +542,16 @@ export async function sendReengagementEmail(
     'Email render timed out after 30 seconds'
   );
 
+  const claim = await claimReengagementSend(supabase, recipient.id);
+  if (claim.status === 'already-sent') {
+    logger.info('EMAIL', `Reengagement already sent to ${recipient.email}, skipping`);
+    return { success: false, alreadySent: true, error: 'Already sent in the last 20 hours' };
+  }
+  if (claim.status === 'error') {
+    logger.error('EMAIL', `Reengagement claim failed for ${recipient.email}: ${claim.error}`);
+    return { success: false, error: claim.error };
+  }
+
   try {
     const result = await withTimeout(
       resend.emails.send({
@@ -511,17 +570,14 @@ export async function sendReengagementEmail(
 
     if (result.error) {
       logger.error('EMAIL', `Failed to send to ${recipient.email}:`, result.error);
+      await claim.release();
       return { success: false, error: result.error.message };
     }
-
-    await supabase
-      .from('profiles')
-      .update({ last_reengagement_email_sent_at: new Date().toISOString() })
-      .eq('id', recipient.id);
 
     logger.info('EMAIL', `Reengagement sent to ${recipient.email}`);
     return { success: true };
   } catch (err) {
+    // A timeout keeps the claim: Resend may still have delivered it, and a retry would be a duplicate.
     const error = err as Error;
     logger.error('EMAIL', `Reengagement error sending to ${recipient.email}:`, error);
     return { success: false, error: error.message };
