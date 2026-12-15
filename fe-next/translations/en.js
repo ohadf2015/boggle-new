@@ -5893,8 +5893,6 @@ const en = {
       "avatarLabel": "Look",
       "avatarHint": "Pick your battle face",
       "avatarRequired": "Pick your look first",
-      "usingProfileAvatar": "Profile avatar",
-      "usingGameAvatar": "Game avatar",
       "tapToChange": "Tap to switch",
       "continueButton": "Next",
       "selectAvatar": "Pick avatar"
@@ -8291,8 +8289,7 @@ const en = {
       "displayName": "Your display name",
       "namePlaceholder": "Enter your name...",
       "saving": "Saving...",
-      "showMeLeaderboard": "Show me on the leaderboard",
-      "avatarAssigned": "Avatar assigned"
+      "showMeLeaderboard": "Show me on the leaderboard"
     },
     "inlineSignup": {
       "title": "Join the word warriors",
@@ -8454,7 +8451,7 @@ const en = {
         "title": "1. Information We Collect",
         "content": "We collect the following types of information:",
         "oauth": "Account data via Google/Discord OAuth: name, email address, and profile picture",
-        "profile": "Player profile information: display name, avatar emoji/color, and custom profile pictures you upload",
+        "profile": "Player profile information: display name, avatar, and custom profile pictures you upload",
         "stats": "Game statistics: scores, wins, words found, games played, time played, achievements, and leaderboard rankings",
         "gameState": "Temporary game state: room information, current game data (stored temporarily in Redis with automatic deletion)",
         "analytics": "Analytics data via LogRocket: session recordings, error logs, and usage patterns to help us improve the service"
@@ -8897,8 +8894,6 @@ const en = {
     "hallOfFameDescription": "Elite honors for the truly dedicated",
     "chooseAvatar": "Pick your look",
     "selectAvatar": "Select",
-    "useProfileAvatar": "Use your profile pic",
-    "yourAvatar": "Your look",
     "you": "YOU",
     "uploadPhoto": "Upload pic",
     "removePhoto": "Remove",

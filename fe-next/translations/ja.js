@@ -6292,8 +6292,6 @@ const ja = {
       "avatarLabel": "見た目",
       "avatarHint": "バトルの顔を選んで",
       "avatarRequired": "まず見た目を選んでね",
-      "usingProfileAvatar": "プロフィールアバター",
-      "usingGameAvatar": "ゲームアバター",
       "tapToChange": "タップで変更",
       "continueButton": "次へ",
       "selectAvatar": "アバター選択"
@@ -8753,8 +8751,7 @@ const ja = {
       "displayName": "表示名",
       "namePlaceholder": "名前を入力...",
       "saving": "保存中...",
-      "showMeLeaderboard": "リーダーボードに載せる",
-      "avatarAssigned": "アバター設定完了"
+      "showMeLeaderboard": "リーダーボードに載せる"
     },
     "inlineSignup": {
       "title": "言葉のバトルに参加しよう",
@@ -8976,8 +8973,6 @@ const ja = {
     "hallOfFameDescription": "卓越したスキルや献身が必要なエリート実績",
     "chooseAvatar": "アバターを選ぼう",
     "selectAvatar": "選択",
-    "useProfileAvatar": "プロフィール画像を使う",
-    "yourAvatar": "あなたのアバター",
     "you": "あなた",
     "uploadPhoto": "写真をアップロード",
     "removePhoto": "写真を削除",
@@ -9741,7 +9736,7 @@ const ja = {
         "title": "1. 収集する情報",
         "content": "以下の種類の情報を収集します：",
         "oauth": "Google/Discord OAuthによるアカウントデータ：名前、メールアドレス、プロフィール写真",
-        "profile": "プレイヤープロフィール情報：表示名、アバター絵文字/色、アップロードしたカスタムプロフィール写真",
+        "profile": "プレイヤープロフィール情報：表示名、アバター、アップロードしたカスタムプロフィール写真",
         "stats": "ゲーム統計：スコア、勝利数、見つけた単語、プレイしたゲーム、プレイ時間、実績、リーダーボードランキング",
         "gameState": "一時的なゲーム状態：ルーム情報、現在のゲームデータ（Redisに一時的に保存され、自動削除）",
         "analytics": "LogRocketによる分析データ：サービス改善のためのセッション録画、エラーログ、使用パターン"
