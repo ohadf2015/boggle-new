@@ -17,6 +17,7 @@ describe('word-solver en content (GR #25983 — "solver" queries)', () => {
     expect(questions.some((q) => q.includes('anagram solver'))).toBe(true);
     expect(questions.some((q) => q.includes('find words from letters'))).toBe(true);
     expect(questions.some((q) => q.includes('multiple words'))).toBe(true);
+    expect(questions.some((q) => q.includes('unscramble an anagram'))).toBe(true);
   });
 
   it('never claims a 500-word common list — the solver uses the full game dictionary', () => {

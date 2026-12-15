@@ -92,6 +92,11 @@ const content: Record<Locale, ToolContent> = {
           'Type the letters into the box above — the order does not matter — and hit Find Words. The solver checks every combination against the full LexiClash dictionary and returns each valid word, longest first. For a two-word anagram, solve the long word first, then run the leftover letters again.',
       },
       {
+        question: 'How do I unscramble an anagram?',
+        answer:
+          'Type the scrambled letters into the box above and press Find Words. If the puzzle is a single word, the answer is usually among the longest words at the top of the list: type "tinsel" and you get listen, silent and enlist. If the puzzle is a phrase, see the multiple-word question above.',
+      },
+      {
         question: 'How do I rearrange letters to form words?',
         answer:
           'Type the letters in any order and press Find Words. The solver tries every arrangement and lists each real word it makes, longest first, so "listen" turns into silent, enlist and tinsel along with 116 other words. It works as an anagram decoder too: paste the scrambled word and the answer is at the top of the list.',
