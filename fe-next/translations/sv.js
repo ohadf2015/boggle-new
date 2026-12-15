@@ -24304,7 +24304,8 @@ const sv = {
       "practice": {
         "title": "Testa själv först",
         "body": "Spela en runda som elev precis bredvid din tavla, med övningsspelare. Bara du ser det.",
-        "cta": "Testa som elev"
+        "cta": "Testa som elev",
+        "seeApp": "Se elevappen"
       },
       "loop": {
         "playAgain": "Spela igen",

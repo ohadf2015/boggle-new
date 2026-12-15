@@ -57,7 +57,7 @@ export async function loadClassroomWeekRows(
   const since = new Date(nowMs - CLASSROOM_WEEK_MS).toISOString();
   const start = since.slice(0, 10);
   const memberships = asRows(
-    await db.from('classroom_memberships').select('classroom_id, student_id').in('classroom_id', ids).limit(rowCap),
+    await db.from('classroom_memberships').select('classroom_id, student_id, joined_at').in('classroom_id', ids).limit(rowCap),
   );
   if (memberships.error) return { summary: NOT_QUIET, error: memberships.error };
   if (fullPage(memberships.rows.length, rowCap)) return { summary: NOT_QUIET, error: TRUNCATED };
@@ -105,7 +105,7 @@ export async function loadClassroomWeekRows(
     summary: summarizeTeacherClassrooms({
       roster: memberships.rows.flatMap((row) =>
         typeof row.classroom_id === 'string' && typeof row.student_id === 'string'
-          ? [{ classroomId: row.classroom_id, studentId: row.student_id }]
+          ? [{ classroomId: row.classroom_id, studentId: row.student_id, joinedAt: typeof row.joined_at === 'string' ? row.joined_at : null }]
           : [],
       ),
       progress: progress.rows.flatMap((row) =>

@@ -67,6 +67,15 @@ describe('ClassroomLobbyShell — the launch stage', () => {
     expect(screen.getByTestId('lobby-scroll').className).toContain('group-has-[[data-lobby-expanded]]/lobby:flex-1');
   });
 
+  it('Given a phone or a portrait tablet, When setup and panel do not both fit, Then the setup scrolls and the panel with Start keeps its full height', () => {
+    render(<ClassroomLobbyShell pinned={<div />} aside={<div />}>body</ClassroomLobbyShell>);
+    const aside = screen.getByTestId('lobby-aside').className.split(/\s+/);
+    expect(aside).toContain('flex-[1_0_auto]');
+    expect(aside).not.toContain('min-h-0');
+    expect(aside).not.toContain('flex-1');
+    expect(aside).toEqual(expect.arrayContaining(['@4xl/lobby:min-h-0', '@4xl/lobby:flex-1']));
+  });
+
   it('puts the ready panel beside the one scroller, outside it, and never scrolls it', () => {
     render(<ClassroomLobbyShell pinned={<div />} aside={<div data-testid="ready" />}>body</ClassroomLobbyShell>);
     expect(screen.getByTestId('lobby-scroll')).not.toContainElement(screen.getByTestId('ready'));

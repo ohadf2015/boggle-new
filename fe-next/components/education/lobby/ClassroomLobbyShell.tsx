@@ -2,6 +2,7 @@
  * The lobby's frame: the shell locks and exactly one region scrolls (`<body>` is `.screen-fit` app-wide).
  * One column: a short setup line on top, the ready panel filling the rest. Anything in the scroller that
  * marks itself `data-lobby-expanded` flips that: the scroller takes the height and the panel shrinks to its Start.
+ * When both don't fit (phones), only the scroller gives way: the panel is never squeezed, or Start gets clipped away.
  */
 
 'use client';
@@ -78,7 +79,7 @@ export function ClassroomLobbyShell({ pinned, children, footer, aside, mascot = 
           {aside ? (
             <div
               data-testid="lobby-aside"
-              className="flex min-h-0 flex-1 flex-col group-has-[[data-lobby-expanded]]/lobby:flex-none [&>*:first-child]:min-h-0 [&>*:first-child]:flex-1"
+              className="flex flex-[1_0_auto] flex-col @4xl/lobby:min-h-0 @4xl/lobby:flex-1 group-has-[[data-lobby-expanded]]/lobby:flex-none [&>*:first-child]:min-h-0 [&>*:first-child]:flex-1"
             >
               {aside}
             </div>

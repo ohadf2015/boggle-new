@@ -8,7 +8,7 @@ import { HERO_SECONDARY } from './homeStyles';
 
 type T = (key: string) => string;
 
-/** The student app for one class; its top bar starts a live round with bots, so this is the one "try it" entry. */
+/** The student app for one class. "Try it as a student" is the bot round (RehearseWithBotsButton), never this link. */
 export function TryAsStudentLink({ classroomId, language, t }: { classroomId: string; language: string; t: T }) {
   const press = usePress<HTMLAnchorElement>({}, false);
   return (
@@ -19,7 +19,7 @@ export function TryAsStudentLink({ classroomId, language, t }: { classroomId: st
       className={cn(HERO_SECONDARY, 'inline-flex items-center justify-center gap-2')}
     >
       <MonitorSmartphone className="size-5" strokeWidth={2.75} aria-hidden="true" />
-      {t('eduShell.home.practice.cta')}
+      {t('eduShell.home.practice.seeApp')}
     </Link>
   );
 }

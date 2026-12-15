@@ -106,4 +106,18 @@ describe('summarizeTeacherClassrooms', () => {
     });
     expect(summary.quietFor7Days).toBe(true);
   });
+
+  it('GIVEN a class nobody has joined WHEN summarized THEN there is no one to be quiet about', () => {
+    expect(summarizeTeacherClassrooms({ roster: [], progress: [], games: [], nowMs: NOW }).quietFor7Days).toBe(false);
+  });
+
+  it('GIVEN every student joined less than 7 days ago WHEN nothing was played yet THEN the class has not been quiet for 7 days', () => {
+    const fresh = roster.map((row) => ({ ...row, joinedAt: '2026-11-19T09:00:00.000Z' }));
+    expect(summarizeTeacherClassrooms({ roster: fresh, progress: [], games: [], nowMs: NOW }).quietFor7Days).toBe(false);
+  });
+
+  it('GIVEN one student who joined over 7 days ago WHEN nothing was played since THEN the nudge shows', () => {
+    const mixed = [{ ...roster[0], joinedAt: '2026-11-02T09:00:00.000Z' }, { ...roster[1], joinedAt: '2026-11-20T09:00:00.000Z' }];
+    expect(summarizeTeacherClassrooms({ roster: mixed, progress: [], games: [], nowMs: NOW }).quietFor7Days).toBe(true);
+  });
 });

@@ -70,4 +70,17 @@ describe('Teacher Home — rehearse with bots', () => {
     render(<TeacherDashboard />);
     expect(within(screen.getByTestId('home-onboarding')).getByTestId('rehearse-with-bots')).toBeInTheDocument();
   });
+
+  it('Given a class nobody has joined, Then "Try it as a student" starts the private bot round, the same thing the class-ready screen does', () => {
+    classroomsState = { ...classroomsState, classrooms: [{ ...CLASSES[0], member_count: 0 }] };
+    render(<TeacherDashboard />);
+    const hero = within(screen.getByTestId('home-hero'));
+    expect(hero.getByTestId('rehearse-with-bots')).toHaveTextContent('eduShell.home.practice.cta');
+    expect(hero.queryByTestId('try-as-student')).toBeNull();
+  });
+
+  it('Given a class with students, Then the student app link says what it opens, not "Try it as a student"', () => {
+    render(<TeacherDashboard />);
+    expect(within(screen.getByTestId('home-hero')).getByTestId('try-as-student')).toHaveTextContent('eduShell.home.practice.seeApp');
+  });
 });

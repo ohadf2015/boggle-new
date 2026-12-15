@@ -23333,7 +23333,8 @@ const en = {
       "practice": {
         "title": "Try it yourself first",
         "body": "Play a round as a student right next to your board, with practice players. Only you see it.",
-        "cta": "Try it as a student"
+        "cta": "Try it as a student",
+        "seeApp": "See the student app"
       },
       "loop": {
         "playAgain": "Play again",
