@@ -24316,7 +24316,8 @@ const es = {
       "practice": {
         "title": "Pruébalo tú primero",
         "body": "Juega una ronda como estudiante junto a tu tablero, con jugadores de práctica. Solo lo ves tú.",
-        "cta": "Pruébalo como estudiante"
+        "cta": "Pruébalo como estudiante",
+        "seeApp": "Ver la app del alumno"
       },
       "loop": {
         "playAgain": "Jugar otra vez",

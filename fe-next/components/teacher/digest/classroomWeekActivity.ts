@@ -15,6 +15,7 @@ export const CLASSROOM_WEEK_MS = 7 * 86_400_000;
 export interface RosterRow {
   classroomId: string;
   studentId: string;
+  joinedAt?: string | null;
 }
 
 export interface ProgressTotalRow {
@@ -141,9 +142,11 @@ export function summarizeTeacherClassrooms({
   for (const ids of studentsByClass.values()) for (const id of ids) rostered.add(id);
   const practiceThisWeek = [...activeStudents].some((id) => rostered.has(id));
 
+  const hadAWeekToPlay = roster.some((row) => !row.joinedAt || Date.parse(row.joinedAt) < gameCutoff);
+
   return {
     byClass,
-    quietFor7Days: !gameThisWeek && !practiceThisWeek,
+    quietFor7Days: hadAWeekToPlay && !gameThisWeek && !practiceThisWeek,
     lastGameAt,
   };
 }

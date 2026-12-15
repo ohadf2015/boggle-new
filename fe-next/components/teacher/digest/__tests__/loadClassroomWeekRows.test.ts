@@ -102,4 +102,16 @@ describe('loadClassroomWeekRows', () => {
     expect(loaded.error).toMatch(/truncated/);
     expect(loaded.summary.quietFor7Days).toBe(false);
   });
+
+  it('GIVEN students who joined yesterday and no activity WHEN loaded THEN the join date reaches the quiet check', async () => {
+    const db = {
+      from: (name: string) =>
+        table(name === 'classroom_memberships' ? [{ classroom_id: 'class-a', student_id: 'stu-1', joined_at: '2026-11-20T12:00:00.000Z' }] : []),
+    };
+
+    const loaded = await loadClassroomWeekRows(db, ['class-a'], NOW);
+
+    expect(loaded.error).toBeNull();
+    expect(loaded.summary.quietFor7Days).toBe(false);
+  });
 });

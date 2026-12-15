@@ -364,7 +364,7 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
               language={language}
               t={t}
               eyebrow={greeting}
-              rehearse={effectiveId ? <TryAsStudentLink classroomId={effectiveId} language={language} t={t} /> : <RehearseWithBotsButton classroomId={undefined} source="hq" language={language} t={t} withSeat label={t('eduShell.home.practice.cta')} className={HERO_SECONDARY_WRAP} buttonClassName={HERO_SECONDARY} />}
+              rehearse={effectiveId && !noStudentsYet ? <TryAsStudentLink classroomId={effectiveId} language={language} t={t} /> : <RehearseWithBotsButton classroomId={effectiveId || undefined} source="hq" language={language} t={t} withSeat label={t('eduShell.home.practice.cta')} className={HERO_SECONDARY_WRAP} buttonClassName={HERO_SECONDARY} />}
               newClassHref={newClassHref}
               classesHref={`/${language}/teacher/classroom`}
               capLabel={!proLoading && !hasPro ? t('eduShell.setup.capMeter', { count: classrooms.length, limit: FREE_TIER_LIMITS.classes }) : undefined}

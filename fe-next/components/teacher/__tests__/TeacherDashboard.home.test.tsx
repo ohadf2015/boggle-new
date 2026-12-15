@@ -120,7 +120,7 @@ describe('Teacher Home', () => {
     expect(screen.getByTestId('hq-projector-qr')).toBeInTheDocument();
   });
 
-  it('Then Home has one results entry, the row under the desk, and one Try it as a student link', () => {
+  it('Then Home has one results entry, the row under the desk, and one link to the student app', () => {
     render(<TeacherDashboard />);
     const hero = screen.getByTestId('home-hero');
     expect(screen.queryByTestId('home-see-results')).toBeNull();
@@ -128,7 +128,7 @@ describe('Teacher Home', () => {
     expect(hero).not.toContainElement(screen.getByTestId('home-weekly-reports'));
     expect(screen.getAllByTestId('try-as-student')).toHaveLength(1);
     const tryIt = within(hero).getByTestId('try-as-student');
-    expect(tryIt).toHaveTextContent('eduShell.home.practice.cta');
+    expect(tryIt).toHaveTextContent('eduShell.home.practice.seeApp');
     expect(tryIt).toHaveAttribute('href', '/en/teacher/classroom/c5b/student-view');
     expect(screen.queryByTestId('home-practice-card')).toBeNull();
   });

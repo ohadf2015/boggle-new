@@ -35,6 +35,14 @@ describe('<ClassroomModeSpotlight> cover art', () => {
     expect(art.className).not.toMatch(/(^|\s)min-h-24(\s|$)/);
   });
 
+  it('Given a phone-height screen, Then the art and then the description step aside for the setup, but the name and Start never do', () => {
+    setup();
+    expect(screen.getByTestId('spotlight-art').className).toContain('@max-4xl/lobby:[@media(max-height:860px)]:hidden');
+    expect(screen.getByTestId('spotlight-how').className).toContain('@max-4xl/lobby:[@media(max-height:740px)]:hidden');
+    expect(screen.getByTestId('lobby-go-live').className).not.toMatch(/(^|\s|:)hidden(\s|$)/);
+    expect(screen.getByRole('heading', { level: 2 }).className).not.toMatch(/(^|\s|:)hidden(\s|$)/);
+  });
+
   it('Given the name, Then minutes and where it plays sit right under it', () => {
     setup();
     const facts = screen.getByTestId('spotlight-facts');

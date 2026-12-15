@@ -29,6 +29,10 @@ export interface ClassroomModeSpotlightProps {
 const CHIP =
   'inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-full border border-neo-cream/35 edu-sky:border-edu-line px-2 py-0.5 font-neo-body text-xs font-bold text-neo-cream/80 edu-sky:text-edu-ink/80 @4xl/lobby:text-sm';
 const EXPANDED_HIDE = 'group-has-[[data-lobby-expanded]]/lobby:hidden';
+// The panel never shrinks, so on a short phone its art, then its words, make room for the setup above.
+const PHONE_HIDE = '@max-4xl/lobby:[@media(max-height:860px)]:hidden';
+const SHORT_PHONE_HIDE = '@max-4xl/lobby:[@media(max-height:740px)]:hidden';
+const LANDSCAPE_PHONE_HIDE = '@max-4xl/lobby:[@media(max-height:500px)]:hidden';
 
 function Spec({ testId, icon: Icon, label, value, className }: { testId: string; icon: typeof Clock; label: string; value: string; className?: string }) {
   return (
@@ -62,10 +66,11 @@ export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blocked
         data-testid="spotlight-art"
         data-accent-decor
         className={cn(
-          'relative aspect-[5/2] shrink-0 overflow-hidden rounded-neo-lg border-[3px] border-neo-black shadow-hard',
+          'relative aspect-[5/2] shrink-0 @max-4xl/lobby:max-h-44 overflow-hidden rounded-neo-lg border-[3px] border-neo-black shadow-hard',
           '@4xl/lobby:aspect-auto @4xl/lobby:min-h-0 @4xl/lobby:flex-1',
           ARCADE_BLOCK[modeArcadeAccent(mode.id)],
           EXPANDED_HIDE,
+          PHONE_HIDE,
         )}
       >
         <m.img
@@ -89,7 +94,7 @@ export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blocked
           transition={reduced ? { duration: 0 } : EDU_MOTION.spring.settle}
           className="flex min-h-0 min-w-0 flex-col gap-1.5 overflow-y-auto text-start @4xl/lobby:gap-2.5 group-has-[[data-lobby-expanded]]/lobby:@4xl/lobby:flex-1"
         >
-          <span data-testid="spotlight-category" className={cn('font-neo-body text-xs font-black uppercase tracking-[0.08em] text-neo-cream/60 edu-sky:text-edu-ink/60 @4xl/lobby:text-sm', EXPANDED_HIDE)}>{t(keys.category)}</span>
+          <span data-testid="spotlight-category" className={cn('font-neo-body text-xs font-black uppercase tracking-[0.08em] text-neo-cream/60 edu-sky:text-edu-ink/60 @4xl/lobby:text-sm', EXPANDED_HIDE, SHORT_PHONE_HIDE)}>{t(keys.category)}</span>
           <h2 className="font-neo-display text-2xl font-bold leading-tight text-neo-cream edu-sky:text-edu-ink @4xl/lobby:text-5xl">{name}</h2>
           <div data-testid="spotlight-facts" className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 font-neo-body text-sm font-bold text-neo-cream/80 edu-sky:text-edu-ink/80 @4xl/lobby:text-base', EXPANDED_HIDE)}>
             <span className="inline-flex items-center gap-1 whitespace-nowrap">
@@ -101,7 +106,7 @@ export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blocked
               {t(`eduShell.deliveryShort.${mode.delivery}`)}
             </span>
           </div>
-          <p data-testid="spotlight-how" className={cn('font-neo-body text-sm leading-snug text-neo-cream/80 edu-sky:text-edu-ink/80 @4xl/lobby:text-lg', EXPANDED_HIDE)}>
+          <p data-testid="spotlight-how" className={cn('font-neo-body text-sm leading-snug text-neo-cream/80 edu-sky:text-edu-ink/80 @4xl/lobby:text-lg', EXPANDED_HIDE, SHORT_PHONE_HIDE)}>
             <span className="line-clamp-2 @4xl/lobby:line-clamp-none">{t(keys.how)}</span>
           </p>
           <button
@@ -111,7 +116,7 @@ export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blocked
             aria-controls="how-it-plays-details"
             title={t(stepsOpen ? 'eg2Modes.hideHowItPlays' : 'eg2Modes.howItPlays')}
             onClick={() => setStepsOpen((v) => !v)}
-            className={cn('inline-flex min-h-11 items-center gap-1 self-start rounded-neo px-1 font-neo-body text-sm font-bold text-neo-cream/85 edu-sky:text-edu-ink/85 underline decoration-2 underline-offset-4 hover:text-neo-cream edu-sky:hover:text-edu-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cream edu-sky:focus-visible:ring-edu-line', EXPANDED_HIDE)}
+            className={cn('inline-flex min-h-11 items-center gap-1 self-start rounded-neo px-1 font-neo-body text-sm font-bold text-neo-cream/85 edu-sky:text-edu-ink/85 underline decoration-2 underline-offset-4 hover:text-neo-cream edu-sky:hover:text-edu-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cream edu-sky:focus-visible:ring-edu-line', EXPANDED_HIDE, LANDSCAPE_PHONE_HIDE)}
           >
             {t(stepsOpen ? 'eg2Modes.hideHowItPlays' : 'eg2Modes.howItPlays')}
             {stepsOpen ? <ChevronUp className="size-4" strokeWidth={3} aria-hidden="true" /> : <ChevronDown className="size-4" strokeWidth={3} aria-hidden="true" />}
