@@ -19,7 +19,7 @@ const metaTitles: Record<string, string> = {
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'A complete multiplayer word game strategy guide: pacing, combo management, room-size tactics, fire rounds, and the mental game. Learn how to win real-time word battles against 2-20 players on a shared grid.',
+  en: 'A complete multiplayer word game strategy guide: pacing, combo management, room-size tactics, fire rounds, and the mental game. Learn how to win real-time word battles against 2-50 players on a shared grid.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
