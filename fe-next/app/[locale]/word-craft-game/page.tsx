@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'What is WordCraft?',
-    a: 'WordCraft is a free online word-strategy game. You place letter tiles on a grid to build words — like Scrabble — but with a twist: the tiles you play claim territory, and crossing an opponent’s word captures their cells. Highest score when the bag runs out wins.',
+    a: 'WordCraft is a free online word-strategy game. You place letter tiles on a grid to build words — like Scrabble — but with a twist: the tiles you play claim territory, and crossing an opponent’s word captures their cells. Whoever holds the most squares at the end wins.',
   },
   {
     q: 'Is WordCraft free to play with no download?',
@@ -133,8 +133,8 @@ const modes = [
 
 const steps = [
   { n: '1', title: 'Open WordCraft', text: 'Tap Play — it loads instantly in your browser. No download, no signup.' },
-  { n: '2', title: 'Build a word', text: 'Drag tiles from your rack onto the grid to spell a word. Premium cells and rare letters multiply your score.' },
-  { n: '3', title: 'Claim & win', text: 'Your tiles claim territory; crossing a rival captures theirs. Outscore your opponent before the bag empties.' },
+  { n: '2', title: 'Build a word', text: 'Drag tiles from your rack onto the grid to spell a word. Rare letters are worth more points.' },
+  { n: '3', title: 'Claim & win', text: 'Your tiles claim territory; crossing a rival captures theirs. Hold the most squares when the game ends.' },
 ];
 
 export default async function WordCraftGameLandingPage({ params }: PageProps) {

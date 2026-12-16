@@ -136,6 +136,10 @@ export const FAQS = [
     a: 'Apalabrados y Words With Friends son por turnos (esperas horas). El Scrabble oficial es app + registro. Wordle es un puzzle diario en solitario. LexiClash es la partida multijugador en tiempo real: misma cuadrícula, 2–50 jugadores, rondas de 60 segundos, en el navegador.',
   },
   {
+    q: '¿Puedo jugar con fichas y atril contra el ordenador?',
+    a: 'Sí, en WordCraft, otro juego de LexiClash. Te tocan fichas en un atril, cruzas palabras en un tablero y juegas por turnos contra el bot o con otra persona en el mismo móvil. Está en español, es gratis y no pide registro. No es Scrabble: no hay casillas de doble o triple, y gana quien controla más casillas.',
+  },
+  {
     q: '¿Cuál es el objetivo de una partida multijugador?',
     a: 'Sumar más puntos que el resto de la sala en la misma ronda. Todos ven la misma cuadrícula a la vez: no hay turnos ni atril. Gana quien encadena más palabras válidas antes de que el reloj llegue a cero.',
   },
@@ -153,11 +157,11 @@ export const FAQS = [
   },
   {
     q: '¿Cómo se reparten las letras?',
-    a: 'No se reparten. En el Scrabble de tablero cada quien recibe 7 fichas al azar de una bolsa de 100. En LexiClash no hay bolsa ni atril: la sala comparte una cuadrícula y todos buscan a la vez. Si el tablero no te gusta, la ronda dura 60 segundos por defecto y la siguiente trae otra rejilla.',
+    a: 'En las salas multijugador no se reparten. En el Scrabble de tablero cada quien recibe 7 fichas al azar de una bolsa de 100. En las salas de LexiClash no hay bolsa ni atril: todos comparten una cuadrícula y buscan a la vez. Si el tablero no te gusta, la ronda dura 60 segundos por defecto y la siguiente trae otra rejilla.',
   },
   {
     q: '¿Puedo ver las letras del rival?',
-    a: 'No hay atril que esconder ni que espiar. Todo el mundo ve la misma cuadrícula y el marcador en vivo. No ves las palabras que el otro aún no ha enviado. En el Scrabble de club el atril del rival está tapado; aquí no existe ese atril.',
+    a: 'En las salas no hay atril que esconder ni que espiar. Todo el mundo ve la misma cuadrícula y el marcador en vivo. No ves las palabras que el otro aún no ha enviado. En el Scrabble de club el atril del rival está tapado; aquí no existe ese atril.',
   },
 ];
 

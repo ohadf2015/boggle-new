@@ -59,7 +59,7 @@ const EN: WordCraftLandingContent = {
   steps: [
     { n: '1', title: 'Drag your tiles', body: 'Pull letters from your rack onto the grid to spell a word. If it connects and it’s real, it scores. That’s the whole rule.' },
     { n: '2', title: 'Claim the territory', body: 'Words you build flip the colored squares under them to your side. Control the board, not just the dictionary.' },
-    { n: '3', title: 'Out-word your rival', body: 'Trade turns with a friendly bot (set it as easy as you like) or a friend on the same board. Highest score when the bag runs dry wins.' },
+    { n: '3', title: 'Out-word your rival', body: 'Trade turns with a friendly bot (set it as easy as you like) or a friend on the same board. Whoever holds the most squares at the end wins.' },
   ],
   featuresTitle: 'Why WordCraft is a good time',
   features: [

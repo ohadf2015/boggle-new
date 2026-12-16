@@ -26,7 +26,7 @@ export function SerpGapSections({ locale }: { locale: string }) {
         <Section title="Cómo jugar a Scrabble online en español multijugador">
           <Prose>
             <p>
-              No hay atril de 7 fichas ni turnos. En LexiClash todos ven la misma cuadrícula y buscan a la vez. Eso
+              En una sala de LexiClash no hay atril ni turnos: todos ven la misma cuadrícula y buscan a la vez. Eso
               es <strong>scrabble online español multijugador</strong> sin la espera: 2 a 50 jugadores, rondas de 60
               segundos, navegador.
             </p>
@@ -177,7 +177,7 @@ export function SerpGapSections({ locale }: { locale: string }) {
 
       <Section
         title="Fichas de letras"
-        intro="El Scrabble en español (FISE) paga por ficha: la Ñ vale 8, la Z vale 10, CH/LL/RR son fichas propias. LexiClash no tiene atril. La Ñ es una letra más; lo que paga es la longitud (tabla de arriba)."
+        intro="El Scrabble en español (FISE) paga por ficha: la Ñ vale 8, la Z vale 10, CH/LL/RR son fichas propias. En las salas multijugador de LexiClash no hay atril: la Ñ es una letra más y lo que paga es la longitud (tabla de arriba)."
       >
         <div className="grid items-start gap-8 lg:grid-cols-2">
           <div className="flex flex-col gap-3">
@@ -199,7 +199,7 @@ export function SerpGapSections({ locale }: { locale: string }) {
             <p className="leading-relaxed">
               Locura de Letras publica la bolsa del Scrabble de tablero. Esta es la edición castellana de 100 fichas
               (fuera de Norteamérica): la A sale 12 veces y vale 1; la Z sale una vez y vale 10; hay 2 comodines. No
-              es la bolsa de LexiClash — aquí no se reparten fichas. Sirve para comparar, no para jugar nuestra
+              es la bolsa de LexiClash: en las salas no se reparten fichas. Sirve para comparar, no para jugar nuestra
               ronda.
             </p>
             <CompareTable

@@ -180,6 +180,15 @@ export default async function WordSolverPage({ params }: PageParams) {
               </p>
             </Prose>
           )}
+          {locale === 'es' && (
+            <Prose>
+              <p>
+                ¿Ya tienes las palabras y quieres usarlas en una partida? Aquí puedes jugar a algo como el{' '}
+                <Link href="/es/juego-de-palabras-multijugador">Scrabble online en español</Link>, gratis y sin
+                registrarte.
+              </p>
+            </Prose>
+          )}
           <GuidesCalloutLink locale={locale} />
         </div>
       </WordSolverPageClient>

@@ -88,6 +88,9 @@ export function getEslWordGamesLanding(locale: string): EducationLandingContent 
     related: [
       { href: '/education/vocabulary-games-classroom', label: c.related.vocabulary, accent: 'lime' },
       { href: '/education/games-for-teachers', label: c.related.teachers, accent: 'cyan' },
+      ...(locale === 'es'
+        ? [{ href: '/juego-de-palabras-multijugador', label: '→ Alternativa al Scrabble online en español', accent: 'lime' as const }]
+        : []),
     ],
     footerCta: {
       heading: c.sections.ctaHeading,
