@@ -105,7 +105,7 @@ export default async function OhadFisherPage({ params }: PageProps) {
         knowsAbout: ['Word Games', 'Cognitive Science', 'Linguistics', 'Brain Training', 'Game Design', 'Multilingual Learning'],
         worksFor: {
             '@type': 'Organization',
-            name: 'LexiClash Ltd',
+            name: 'LexiClash',
             url: SITE_URL,
         },
     };

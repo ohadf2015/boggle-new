@@ -8,6 +8,7 @@ import { TopBackLink } from '@/components/navigation/TopBackLink';
 import { parseWordLength } from '../_utils/wordListData';
 import { nLetterWordsMetadata, NLetterWordsView } from '../_nletter/NLetterWordsView';
 import { jsonLdGraph } from '@/lib/seo/jsonLdGraph';
+import { isFamilySafeWord } from '@/lib/seo/familySafeWord';
 import { Stagger } from '@/components/motion/PopIn';
 import { PressGroup } from '../_components/PressGroup';
 import { HeroBand } from '../_components/HeroBand';
@@ -99,7 +100,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 
   const word = sanitizeWord(rawWord);
   // Invalid word param → noindex (AdSense/GSC: never let a not-found leak index,follow).
-  if (!word) return { title: 'Not Found', robots: { index: false, follow: false } };
+  if (!word || !isFamilySafeWord(word)) return { title: 'Not Found', robots: { index: false, follow: false } };
 
   const displayWord = word.toUpperCase();
   const points = getBasePoints(word);
@@ -155,7 +156,8 @@ export default async function WordExplorerPage({ params }: PageParams) {
 
   const word = sanitizeWord(rawWord);
 
-  if (!word) notFound();
+  // No page of its own for a slur or an adult word: children and classrooms use this site.
+  if (!word || !isFamilySafeWord(word)) notFound();
 
   const isValid = await isWordValid(word, validLocale);
   const displayWord = word.toUpperCase();

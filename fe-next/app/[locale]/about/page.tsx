@@ -78,7 +78,7 @@ export default async function AboutPage({ params }: PageProps) {
       '@type': 'Organization',
       '@id': 'https://www.lexiclash.live/#organization',
       name: 'LexiClash',
-      alternateName: ['LexiClash Ltd', 'לקסיקלאש'],
+      alternateName: ['לקסיקלאש'],
       url: 'https://www.lexiclash.live',
       logo: { '@type': 'ImageObject', url: 'https://www.lexiclash.live/icon-192.png', width: 192, height: 192 },
       image: 'https://www.lexiclash.live/og-image-en.webp',
