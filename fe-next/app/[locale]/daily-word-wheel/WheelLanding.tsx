@@ -57,6 +57,15 @@ export function WheelLanding({ locale, hero, steps, stepsHeading, faqHeading, fa
               </Link>
               : {tower.desc}
             </p>
+            {locale === 'es' && (
+              <p className="mt-3">
+                ¿Te apetece jugar con amigos? Prueba nuestra alternativa al{' '}
+                <Link href="/es/juego-de-palabras-multijugador" className="font-bold underline decoration-2 underline-offset-4">
+                  Scrabble online en español
+                </Link>
+                .
+              </p>
+            )}
           </>
         }
         actions={<LandingButton href={playHref}>{finalCta.button}</LandingButton>}

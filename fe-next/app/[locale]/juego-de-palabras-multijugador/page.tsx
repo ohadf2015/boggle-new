@@ -17,6 +17,7 @@ import { ComparisonTable } from './components/ComparisonTable';
 import { BoggleAppFreeLink } from '@/components/seo/BoggleAppFreeLink';
 import { SerpGapSections } from './components/SerpGapSections';
 import { SinDescargarSection } from './components/SinDescargarSection';
+import { FichasYAtrilSection } from './components/FichasYAtrilSection';
 import { DIRECT_ANSWER, FAQS, ES_DICT_FLOOR } from './data';
 import { CompareTable, LandingPage, Prose, Section, TileGrid } from '@/components/landing/kit';
 
@@ -161,6 +162,7 @@ export default async function SpanishWordGamePage({ params }: PageProps) {
         </Section>
       </div>
 
+      <FichasYAtrilSection locale={locale} />
       <SinDescargarSection locale={locale} />
       <div className="grid gap-14 lg:grid-cols-2 lg:gap-12">
         <MultijugadorIntent locale={locale} />
