@@ -11,6 +11,10 @@ describe('isFamilySafeWord', () => {
     for (const w of ['rape', 'RAPED', 'Nazi', 'nazis', 'porn', 'shit']) expect(isFamilySafeWord(w), w).toBe(false);
   });
 
+  it('Given an adult or crude word, Then it is not safe in any case', () => {
+    for (const w of ['sex', 'SEXY', 'Sexual', 'anal', 'anus', 'nude', 'XXX', 'horny', 'erotic', 'fetish', 'piss', 'crap', 'damn', 'arse']) expect(isFamilySafeWord(w), w).toBe(false);
+  });
+
   it('Given the public seed word lists, Then every word is family safe', () => {
     const all = [...Object.values(seedWords.byLength), ...Object.values(seedWords.byLetter)].flat() as string[];
     expect(all.filter((w) => !isFamilySafeWord(w))).toEqual([]);

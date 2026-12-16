@@ -10,6 +10,7 @@ import { parseLetters, findAnagramsFromLetters } from '../lib/anagramLogic';
 import { loadDictionaryWords } from '@/app/api/word-solver/dictionaryLoader';
 import { enOnlyAlternates } from '@/lib/seo/enOnlyAlternates';
 import { jsonLdGraph } from '@/lib/seo/jsonLdGraph';
+import { isFamilySafeWord } from '@/lib/seo/familySafeWord';
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
@@ -133,7 +134,8 @@ export default async function AnagramPage({ params }: PageParams) {
   let anagrams: string[] = [];
   try {
     const dictionary = await loadDictionaryWords('en');
-    anagrams = findAnagramsFromLetters(letters, dictionary);
+    // Adult or crude words get no word page, so never list or link them here.
+    anagrams = findAnagramsFromLetters(letters, dictionary).filter(isFamilySafeWord);
   } catch (error) {
     console.error('[anagram] Dictionary load error:', error);
     // Fail gracefully — still render empty page with helpful message

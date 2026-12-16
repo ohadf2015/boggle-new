@@ -17,6 +17,11 @@ const NOT_ON_A_FAMILY_SITE = new RegExp(
       'porn', 'porno', 'pornography', 'dildos?', 'orgasms?', 'cum', 'jizz', 'penis(es)?', 'vaginas?', 'cocks?', 'dicks?', 'puss(y|ies)', 'tits', 'boobs?',
       // swearing
       'fuck(s|ed|er|ers|ing)?', 'shit(s|ty)?', 'cunts?', 'bitch(es)?', 'bastards?', 'twats?', 'wankers?', 'arse(hole)?s?', 'assholes?',
+      // adult and crude words a child or classroom visitor should not land on
+      'sex(es|y|ier|iest|ual|ually|ed)?', 'an(al|us|uses)', 'nude[s]?', 'nudity', 'nudists?', 'xxx+', 'horny', 'hornier', 'horniest',
+      'erotic(a|ally|ism)?', 'fetish(es|ism)?', 'piss(es|ed|ing)?', 'crap(s|py|pier)?', 'damn(s|ed|ing|it)?',
+      'semen', 'condoms?', 'viagra', 'incest', 'molest(s|ed|er|ers)?', 'bondage', 'bdsm', 'hentai', 'milfs?',
+      'prostitut(e|es|ion)', 'brothels?', 'hookers?', 'strippers?', 'nymphos?', 'perverts?', 'voyeurs?',
     ].join('|') +
     ')$',
 );
