@@ -4,7 +4,7 @@ import { isFamilySafeWord } from '../familySafeWord';
 
 describe('isFamilySafeWord', () => {
   it('Given an everyday word, Then it is safe', () => {
-    for (const w of ['rabbit', 'race', 'grape', 'drapes', 'Nature']) expect(isFamilySafeWord(w), w).toBe(true);
+    for (const w of ['rabbit', 'race', 'grape', 'drapes', 'Nature', 'god', 'bloody', 'cocktail', 'scrape', 'dickens']) expect(isFamilySafeWord(w), w).toBe(true);
   });
 
   it('Given a word not fit for a family site, Then it is not safe in any case', () => {

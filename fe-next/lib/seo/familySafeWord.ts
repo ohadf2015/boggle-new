@@ -1,15 +1,27 @@
-import { isProfane } from '@/backend/utils/profanityFilter';
-
 /**
  * Words that are in the dictionary but should not get a page of their own on a
  * site children and classrooms use. Google's publisher policies read a word page
  * titled after one of these as adult or derogatory content on family content.
- * The profanity list covers swear words; this covers the rest.
+ *
+ * A short explicit list, not the chat profanity filter: that one also blocks
+ * everyday words like "god" and "bloody", which are fine word pages.
  */
-const NOT_ON_A_FAMILY_SITE = /^(rape[sd]?|rapists?|raping|nazis?|nazism|porn|porno|pornography|dildos?|orgasms?)$/;
+const NOT_ON_A_FAMILY_SITE = new RegExp(
+  '^(' +
+    [
+      // sexual violence and hate
+      'rape[sd]?', 'rapists?', 'raping', 'nazis?', 'nazism', 'kkk',
+      // slurs
+      'nigg(er|a|ers|as)', 'fag(s|got|gots)?', 'dykes?', 'kikes?', 'spics?', 'chinks?', 'retards?', 'trann(y|ies)', 'whores?', 'sluts?',
+      // sexual
+      'porn', 'porno', 'pornography', 'dildos?', 'orgasms?', 'cum', 'jizz', 'penis(es)?', 'vaginas?', 'cocks?', 'dicks?', 'puss(y|ies)', 'tits', 'boobs?',
+      // swearing
+      'fuck(s|ed|er|ers|ing)?', 'shit(s|ty)?', 'cunts?', 'bitch(es)?', 'bastards?', 'twats?', 'wankers?', 'arse(hole)?s?', 'assholes?',
+    ].join('|') +
+    ')$',
+);
 
 /** True when a word can have its own public page or appear in a public word list. */
 export function isFamilySafeWord(word: string): boolean {
-  const w = word.trim().toLowerCase();
-  return !isProfane(w) && !NOT_ON_A_FAMILY_SITE.test(w);
+  return !NOT_ON_A_FAMILY_SITE.test(word.trim().toLowerCase());
 }
