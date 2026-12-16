@@ -1,5 +1,6 @@
 import seedWords from './seed-words.json';
 import { calculateWordScore } from '@/shared/utils/scoring';
+import { isFamilySafeWord } from '@/lib/seo/familySafeWord';
 
 export type WordLength = 3 | 4 | 5 | 6 | 7 | 8;
 export const VALID_LENGTHS: WordLength[] = [3, 4, 5, 6, 7, 8];
@@ -17,13 +18,13 @@ export function getWordScore(word: string): number {
 /** Get words by exact length (max 100). */
 export function getWordsByLength(n: WordLength): string[] {
   const key = String(n) as keyof typeof seedWords.byLength;
-  return (seedWords.byLength[key] ?? []) as string[];
+  return ((seedWords.byLength[key] ?? []) as string[]).filter(isFamilySafeWord);
 }
 
 /** Get words starting with a letter (max 50), grouped by length. */
 export function getWordsByLetter(letter: Letter): string[] {
   const key = letter as keyof typeof seedWords.byLetter;
-  return (seedWords.byLetter[key] ?? []) as string[];
+  return ((seedWords.byLetter[key] ?? []) as string[]).filter(isFamilySafeWord);
 }
 
 /** Group an array of words by their first letter. */
