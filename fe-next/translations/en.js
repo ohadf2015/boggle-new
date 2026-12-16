@@ -20420,6 +20420,14 @@ const en = {
     },
     "zoomLabel": "Pinch to zoom into the board",
     "zoomReset": "Reset zoom",
+    "boardA11y": {
+      "board": "WordCraft board",
+      "cell": "Row {{row}}, column {{col}}: {{state}}",
+      "empty": "empty",
+      "pending": "{{letter}}, not submitted yet",
+      "yours": "{{letter}}, yours",
+      "rival": "{{letter}}, rival's"
+    },
     "live": {
       "placed": "{{letter}} placed at row {{row}} column {{col}}",
       "recalled": "{{letter}} returned to rack",

@@ -6,6 +6,7 @@ import type { PlacedTile } from '@/lib/word-craft/types';
 import { JOKER_GLYPH, isUnassignedBlank } from '@/lib/word-craft/blankAssign';
 import { Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export interface WordCraftBoardProps {
   board: Board;
@@ -62,6 +63,7 @@ function WordCraftBoardImpl({
   isGolden,
   starCells,
 }: WordCraftBoardProps) {
+  const { t } = useLanguage();
   const size = board.size;
   const centerIndex = Math.floor(size / 2);
   const pendingByCoord = new Map<string, PlacedTile>();
@@ -96,7 +98,7 @@ function WordCraftBoardImpl({
   return (
     <div
       role="grid"
-      aria-label="WordCraft board"
+      aria-label={t('wordcraft.boardA11y.board', 'WordCraft board')}
       data-tile-selected={hasSelectedTile ? 'true' : undefined}
       data-board-size={size}
       data-wc-board=""
@@ -127,12 +129,17 @@ function WordCraftBoardImpl({
           // Screen-reader label includes WHO owns the tile — territory is the
           // whole game, so a blind player needs to hear "your" vs "rival"
           // ground as they sweep the grid.
-          const occupant = pending
-            ? `pending ${pending.letter}`
-            : placedTile
-              ? `${owner === 'player' ? 'your' : owner === 'bot' ? 'rival' : ''} letter ${placedTile.letter}`.trim()
-              : 'empty';
-          const ariaLabel = `row ${r + 1} column ${c + 1} ${occupant}`;
+          const letter = pending?.letter ?? placedTile?.letter ?? '';
+          const state = pending
+            ? t('wordcraft.boardA11y.pending', { letter })
+            : owner === 'player'
+              ? t('wordcraft.boardA11y.yours', { letter })
+              : owner === 'bot'
+                ? t('wordcraft.boardA11y.rival', { letter })
+                : placedTile
+                  ? letter
+                  : t('wordcraft.boardA11y.empty');
+          const ariaLabel = t('wordcraft.boardA11y.cell', { row: r + 1, col: c + 1, state });
 
           return (
             <button

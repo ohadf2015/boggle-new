@@ -22222,6 +22222,14 @@ const es = {
     },
     "zoomLabel": "Pellizca para ampliar el tablero",
     "zoomReset": "Restablecer zoom",
+    "boardA11y": {
+      "board": "Tablero de WordCraft",
+      "cell": "Fila {{row}}, columna {{col}}: {{state}}",
+      "empty": "vacía",
+      "pending": "{{letter}}, sin enviar",
+      "yours": "{{letter}}, tuya",
+      "rival": "{{letter}}, del rival"
+    },
     "live": {
       "placed": "{{letter}} colocada en fila {{row}} columna {{col}}",
       "recalled": "{{letter}} devuelta al atril",

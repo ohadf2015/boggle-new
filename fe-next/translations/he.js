@@ -22390,6 +22390,14 @@ const he = {
     },
     "zoomLabel": "צבטו כדי להגדיל את הלוח",
     "zoomReset": "איפוס הזום",
+    "boardA11y": {
+      "board": "לוח WordCraft",
+      "cell": "שורה {{row}}, עמודה {{col}}: {{state}}",
+      "empty": "ריקה",
+      "pending": "{{letter}}, עוד לא נשלחה",
+      "yours": "{{letter}}, שלכם",
+      "rival": "{{letter}}, של היריב"
+    },
     "live": {
       "placed": "{{letter}} הונחה בשורה {{row}} עמודה {{col}}",
       "recalled": "{{letter}} חזרה למדף",
