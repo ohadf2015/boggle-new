@@ -22096,6 +22096,14 @@ const ja = {
     },
     "zoomLabel": "ピンチで盤を拡大",
     "zoomReset": "拡大をリセット",
+    "boardA11y": {
+      "board": "WordCraftの盤面",
+      "cell": "{{row}}行{{col}}列：{{state}}",
+      "empty": "空き",
+      "pending": "{{letter}}、未送信",
+      "yours": "{{letter}}、あなたのマス",
+      "rival": "{{letter}}、相手のマス"
+    },
     "live": {
       "placed": "{{letter}} を {{row}} 行 {{col}} 列に配置",
       "recalled": "{{letter}} をラックに戻しました",

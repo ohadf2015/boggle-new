@@ -22457,6 +22457,14 @@ const sv = {
     },
     "zoomLabel": "Nyp för att zooma in på brädet",
     "zoomReset": "Återställ zoom",
+    "boardA11y": {
+      "board": "WordCraft-brädet",
+      "cell": "Rad {{row}}, kolumn {{col}}: {{state}}",
+      "empty": "tom",
+      "pending": "{{letter}}, inte skickad än",
+      "yours": "{{letter}}, din",
+      "rival": "{{letter}}, motståndarens"
+    },
     "live": {
       "placed": "{{letter}} placerad på rad {{row}}, kolumn {{col}}",
       "recalled": "{{letter}} tillbaka till stället",

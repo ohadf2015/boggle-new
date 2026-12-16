@@ -912,7 +912,7 @@ export function WordCraftGameView({ seed, duel, hotseat, challengeIntent, daily,
             pick: t('wordcraft.place.step1', 'Tap a letter'),
             place: t('wordcraft.place.step2', 'Tap a square'),
             submit: t('wordcraft.place.step3', 'Submit'),
-            bot: t('wordcraft.botTurn', 'WordBot is thinking…'),
+            bot: hotseat ? t('wordcraft.player2Turn') : t('wordcraft.botTurn', 'WordBot is thinking…'),
             over: t('wordcraft.gameOver', 'Game over'),
           }}
         />

@@ -19718,6 +19718,14 @@ const ru = {
     },
     "zoomLabel": "Приблизь доску жестом",
     "zoomReset": "Сбросить масштаб",
+    "boardA11y": {
+      "board": "Поле WordCraft",
+      "cell": "Ряд {{row}}, столбец {{col}}: {{state}}",
+      "empty": "пусто",
+      "pending": "{{letter}}, ещё не отправлена",
+      "yours": "{{letter}}, твоя",
+      "rival": "{{letter}}, соперника"
+    },
     "live": {
       "placed": "{{letter}} размещена в ряду {{row}}, столбце {{col}}",
       "recalled": "{{letter}} возвращена в набор",
