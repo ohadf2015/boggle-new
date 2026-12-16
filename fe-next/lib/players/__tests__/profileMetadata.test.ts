@@ -24,7 +24,7 @@ describe('buildPlayerProfileMetadata', () => {
   it('Given no public name, Then it returns the generic profile metadata unchanged', async () => {
     const meta = await buildPlayerProfileMetadata({ locale: 'en', path: '/player/x', name: null });
     expect(meta).toEqual(base);
-    expect(generatePageMetadata).toHaveBeenCalledWith({ seoKey: 'playerProfile', path: '/player/x', locale: 'en' });
+    expect(generatePageMetadata).toHaveBeenCalledWith({ seoKey: 'playerProfile', path: '/player/x', locale: 'en', noIndex: true });
   });
 
   it('Given a public name, Then title, og and twitter titles name the player and robots stay as before', async () => {

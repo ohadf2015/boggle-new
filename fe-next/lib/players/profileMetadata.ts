@@ -15,9 +15,13 @@ async function titleTemplate(locale: string): Promise<string> {
   }
 }
 
-/** Profile page metadata; names the player in the title only when `name` is already vetted public. */
+/**
+ * Profile page metadata; names the player in the title only when `name` is already vetted public.
+ * Profiles stay out of the index: they are player-made pages, some of them children's, with
+ * little text of ours, which Google's search and AdSense reviews count against the site.
+ */
 export async function buildPlayerProfileMetadata({ locale, path, name }: { locale: string; path: string; name: string | null }): Promise<Metadata> {
-  const base = await generatePageMetadata({ seoKey: 'playerProfile', path, locale });
+  const base = await generatePageMetadata({ seoKey: 'playerProfile', path, locale, noIndex: true });
   if (!name) return base;
   const title = (await titleTemplate(locale)).replace('{name}', name);
   return {
