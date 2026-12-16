@@ -1,5 +1,16 @@
 // Ja translations
 const ja = {
+  "classroomPromo": {
+    "from": "Google Classroom から来ましたか？",
+    "title": "クラス全員で LexiClash をプレイ",
+    "b1": "生徒はコードで参加、アカウント不要",
+    "b2": "自分の単語リストを使える",
+    "b3": "クラスのゲームに広告なし",
+    "cta": "教室向け LexiClash を見る",
+    "keepPlaying": "プレイを続ける",
+    "footer": "先生は無料 · 生徒のみなさん：先生に見せてね。",
+    "dialogLabel": "教室向け LexiClash"
+  },
   "wordTree": {
     "title": "ことばの木",
     "growing": "{count}個の言葉が育っているよ",

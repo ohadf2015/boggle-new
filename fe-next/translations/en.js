@@ -1,5 +1,16 @@
 // EN translations
 const en = {
+  "classroomPromo": {
+    "from": "Here from Google Classroom?",
+    "title": "Play LexiClash with your whole class",
+    "b1": "Students join with a code, no accounts",
+    "b2": "Your own word lists",
+    "b3": "No ads in class games",
+    "cta": "See LexiClash for classrooms",
+    "keepPlaying": "Keep playing",
+    "footer": "Free for teachers · Student? Show this to your teacher.",
+    "dialogLabel": "LexiClash for classrooms"
+  },
   "wordTree": {
     "title": "Your word tree",
     "growing": "{count} words growing",
