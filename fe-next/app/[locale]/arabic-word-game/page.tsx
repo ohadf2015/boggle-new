@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: EN_CANONICAL,
       languages: { en: EN_CANONICAL, ar: AR_CANONICAL, 'x-default': EN_CANONICAL },
     },
-    robots: { index: locale === 'en', follow: true },
+    // A coming-soon waitlist, not a game yet: AdSense reads indexed "under construction" pages as low value.
+    robots: { index: false, follow: true },
   };
 }
 

@@ -18,6 +18,12 @@ export const APP_SCREEN_PATHS = [
   '/tools',
   '/word-of-the-day',
   '/words',
+  // Dec 2026 AdSense pass: near-empty in the first HTML (quick-play 8 words, a loader;
+  // friends 0), or a list of player-made puzzles.
+  '/quick-play',
+  '/friends',
+  '/community/create',
+  '/custom',
 ] as const;
 
 export const APP_SCREEN_ROBOTS: Metadata['robots'] = { index: false, follow: true };
