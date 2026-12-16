@@ -15,7 +15,7 @@
  * never saved: DONE always saves the committed draft.
  */
 import HolidayHideSpot from '@/components/holidays/hunt/HolidayHideSpot';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { Coins } from '@/components/ui/CoinsIcon';
@@ -68,7 +68,9 @@ interface AvatarBuilderModalProps {
   previousConfig?: CustomAvatarConfig | null;
 }
 
-export default function AvatarBuilderModal({ isOpen, onClose, onSave, initialConfig, premium, previousConfig }: AvatarBuilderModalProps) {
+export default function AvatarBuilderModal({ isOpen: openRequested, onClose, onSave, initialConfig, premium, previousConfig }: AvatarBuilderModalProps) {
+  // Mounting every part thumbnail inside the opening tap froze slow phones before the tap could paint.
+  const isOpen = useDeferredValue(openRequested, false) && openRequested;
   const { t, language } = useLanguage();
   const editor = useAvatarEditor(isOpen, initialConfig);
   const { committed, preview, state, set, setMany, tryOn: tryOnPart, replace, saved } = editor;
