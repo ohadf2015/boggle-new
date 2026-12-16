@@ -1,5 +1,16 @@
 // Es translations
 const es = {
+  "classroomPromo": {
+    "from": "¿Vienes de Google Classroom?",
+    "title": "Juega a LexiClash con toda tu clase",
+    "b1": "El alumnado entra con un código, sin cuentas",
+    "b2": "Tus propias listas de palabras",
+    "b3": "Sin anuncios en los juegos de clase",
+    "cta": "Ver LexiClash para el aula",
+    "keepPlaying": "Seguir jugando",
+    "footer": "Gratis para docentes · ¿Estudiante? Enséñaselo a tu docente.",
+    "dialogLabel": "LexiClash para el aula"
+  },
   "wordTree": {
     "title": "Tu árbol de palabras",
     "growing": "{count} palabras creciendo",

@@ -1,5 +1,16 @@
 // HE translations
 const he = {
+  "classroomPromo": {
+    "from": "הגעתם מ-Google Classroom?",
+    "title": "שחקו את LexiClash עם כל הכיתה",
+    "b1": "התלמידים נכנסים עם קוד, בלי חשבונות",
+    "b2": "רשימות מילים משלכם",
+    "b3": "בלי פרסומות במשחקי הכיתה",
+    "cta": "ל-LexiClash לכיתות",
+    "keepPlaying": "להמשיך לשחק",
+    "footer": "חינם למורים · תלמידים? הראו את זה למורה.",
+    "dialogLabel": "LexiClash לכיתות"
+  },
   "wordTree": {
     "title": "עץ המילים שלך",
     "growing": "{count} מילים צומחות",

@@ -1,5 +1,16 @@
 // Sv translations
 const sv = {
+  "classroomPromo": {
+    "from": "Kommer du från Google Classroom?",
+    "title": "Spela LexiClash med hela klassen",
+    "b1": "Eleverna går med via en kod, utan konton",
+    "b2": "Egna ordlistor",
+    "b3": "Ingen reklam i klasspel",
+    "cta": "Se LexiClash för klassrummet",
+    "keepPlaying": "Fortsätt spela",
+    "footer": "Gratis för lärare · Elev? Visa det här för din lärare.",
+    "dialogLabel": "LexiClash för klassrummet"
+  },
   "wordTree": {
     "title": "Ditt ordträd",
     "growing": "{count} ord växer",

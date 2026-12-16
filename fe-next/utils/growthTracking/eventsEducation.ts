@@ -113,4 +113,8 @@ export type EducationGrowthEvent =
   | 'edu_page_play_demo_completed'
   | 'esl_list_used'
   // Teacher Home supply links (affiliate). Props: { item, locale }.
-  | 'teacher_supply_click';
+  | 'teacher_supply_click'
+  // Google Classroom arrivals on the game side: the classroom offer sheet.
+  // Bare names captured in lib/education/classroomPromoTelemetry; NOT in CANONICAL_DUAL_EMIT.
+  | 'edu_classroom_promo_shown'
+  | 'edu_classroom_promo_tapped';

@@ -1,5 +1,16 @@
 // RU translations
 const ru = {
+  "classroomPromo": {
+    "from": "Пришли из Google Classroom?",
+    "title": "Играйте в LexiClash всем классом",
+    "b1": "Ученики входят по коду, без аккаунтов",
+    "b2": "Свои списки слов",
+    "b3": "Без рекламы в классных играх",
+    "cta": "Узнать о LexiClash для класса",
+    "keepPlaying": "Продолжить играть",
+    "footer": "Бесплатно для учителей · Ученик? Покажи это учителю.",
+    "dialogLabel": "LexiClash для класса"
+  },
   "wordTree": {
     "title": "Твоё дерево слов",
     "growing": "Растёт слов: {count}",
