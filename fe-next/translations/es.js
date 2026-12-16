@@ -14117,6 +14117,18 @@ const es = {
       "utmMedium": "Medio",
       "utmCampaign": "Campaña",
       "referrer": "Referente",
+      "social": {
+        "title": "Funciones sociales",
+        "open": "Las solicitudes de amistad, los mensajes, los toques, los retos y los regalos están abiertos.",
+        "block": "Bloquear funciones sociales",
+        "unblock": "Desbloquear",
+        "blocked": "Bloqueo activo hasta que lo quites",
+        "blockedUntil": "Bloqueo activo hasta el {date}",
+        "confirm": "{name} no podrá enviar solicitudes de amistad, mensajes, toques, retos ni regalos. Podrá seguir jugando y recibirá un aviso en la app.",
+        "duration": "Duración",
+        "untilLifted": "Hasta que lo quite",
+        "unknown": "No se pudo comprobar si hay un bloqueo. Recarga la página."
+      },
       "noAcquisitionData": "Sin datos de adquisición",
       "byLanguage": "Idiomas jugados",
       "byMode": "Por modo (últimas 200 sesiones)",

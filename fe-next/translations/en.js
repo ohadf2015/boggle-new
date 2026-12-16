@@ -21395,6 +21395,18 @@ const en = {
       "longestWord": "Longest Word",
       "mmr": "MMR",
       "mode": "Game Mode",
+      "social": {
+        "title": "Social features",
+        "open": "Friend requests, messages, pings, challenges and gifts are open.",
+        "block": "Block social features",
+        "unblock": "Unblock",
+        "blocked": "Blocked until you lift it",
+        "blockedUntil": "Blocked until {date}",
+        "confirm": "{name} won’t be able to send friend requests, messages, pings, challenges or gifts. They can still play, and they’ll get a notice in the app.",
+        "duration": "How long",
+        "untilLifted": "Until I lift it",
+        "unknown": "Couldn’t check if this player is blocked. Reload the page."
+      },
       "noAcquisitionData": "No acquisition data",
       "noGames": "No games played",
       "notFound": "Player not found",

@@ -11,6 +11,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
+import { socialRestriction } from '@/lib/moderation/restrictions';
 import {
   notifyAsyncChallengeReceived,
   notifyAsyncChallengeResult,
@@ -152,6 +153,9 @@ export async function POST(req: NextRequest) {
     if (scoreErr) return bad(scoreErr);
 
     const supabase = admin();
+
+    const { restriction } = await socialRestriction(supabase, user.id, friendUserId, 'challenge');
+    if (restriction) return bad('cannot challenge this user', 403);
 
     const { data: friendship } = await supabase
       .from('friends')

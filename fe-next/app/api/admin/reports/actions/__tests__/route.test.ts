@@ -99,6 +99,41 @@ describe('POST /api/admin/reports/actions', () => {
     expect(updated('profiles')[0]).toMatchObject({ is_banned: true });
   });
 
+  it('blocks social features with no report and no end date, and tells the player', async () => {
+    results = {
+      profiles: [{ data: { language: 'he' }, error: null }],
+      user_notifications: [{ data: { id: 'n2' }, error: null }],
+      moderation_actions: [{ data: { id: ACTION }, error: null }],
+    };
+    expect((await POST(post({ action: 'suspend', targetId: TARGET, reportIds: [], days: null }))).status).toBe(200);
+    expect(inserted('moderation_actions')).toMatchObject({ action_type: 'suspend', expires_at: null, report_ids: [], meta: { notification_id: 'n2' } });
+    const notice = inserted('user_notifications')!;
+    expect(notice).toMatchObject({ user_id: TARGET, notification_type: 'system', related_entity_type: 'moderation_suspend' });
+    expect(notice.body).toContain('נחסמו');
+    expect(updated('user_reports')).toEqual([]);
+  });
+
+  it('a timed block tells the player when it ends', async () => {
+    results = {
+      profiles: [{ data: { language: 'en' }, error: null }],
+      user_notifications: [{ data: { id: 'n3' }, error: null }],
+      moderation_actions: [{ data: { id: ACTION }, error: null }],
+    };
+    expect((await POST(post({ action: 'suspend', targetId: TARGET, reportIds: [R1], days: 7 }))).status).toBe(200);
+    const year = String(new Date(Date.now() + 7 * 86_400_000).getUTCFullYear());
+    expect(inserted('user_notifications')!.body).toContain(year);
+  });
+
+  it('takes the notice back when the block itself was not saved', async () => {
+    results = {
+      profiles: [{ data: { language: 'en' }, error: null }],
+      user_notifications: [{ data: { id: 'n4' }, error: null }],
+      moderation_actions: [{ data: null, error: { message: 'nope' } }],
+    };
+    expect((await POST(post({ action: 'suspend', targetId: TARGET, reportIds: [], days: null }))).status).toBe(500);
+    expect(calls.some((c) => c[0] === 'user_notifications' && c[1] === 'delete')).toBe(true);
+  });
+
   it('answers 500 with the reason when the write fails, and leaves the reports alone', async () => {
     results = { moderation_actions: [{ data: null, error: { message: 'check violation' } }] };
     const res = await POST(post({ action: 'suspend', targetId: TARGET, reportIds: [R1], days: 30 }));
@@ -120,6 +155,17 @@ describe('DELETE /api/admin/reports/actions', () => {
     expect((await DELETE(del(ACTION))).status).toBe(200);
     expect(updated('moderation_actions')[0]).toMatchObject({ is_active: false });
     expect(updated('user_reports')[0]).toEqual({ status: 'pending', reviewed_at: null });
+  });
+
+  it('undoing a block removes its unread notice', async () => {
+    results = {
+      moderation_actions: [
+        { data: { id: ACTION, target_player_id: TARGET, action_type: 'suspend', is_active: true, report_ids: [], meta: { notification_id: 'n2' } }, error: null },
+        { data: null, error: null },
+      ],
+    };
+    expect((await DELETE(del(ACTION))).status).toBe(200);
+    expect(calls).toContainEqual(['user_notifications', 'eq', ['id', 'n2']]);
   });
 
   it('clears the ban flag when no other ban is live', async () => {

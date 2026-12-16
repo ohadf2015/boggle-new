@@ -6,6 +6,7 @@ import { getUserProfile } from '../utils/socialHelpers';
 import { resolveUserSocialCapabilities } from '../utils/socialPolicyServer';
 import { actorAcceptedChallengeFrom } from './challengeInvite';
 import logger from '../utils/logger';
+import { flagSocialAbuse } from '@/lib/moderation/socialAbuse';
 
 export type FriendAction = 'request' | 'accept' | 'unfriend' | 'block' | 'unblock';
 export const FRIEND_ACTIONS: readonly FriendAction[] = ['request', 'accept', 'unfriend', 'block', 'unblock'];
@@ -104,6 +105,7 @@ export async function runFriendAction(
       emitToUser(target, 'friends:requestReceived', { ...ids, fromName: actorName });
       emitToUser(actorId, 'friends:requestSent', ids);
       notifyFriendRequest(target, actorName, actorId).catch(() => {});
+      void flagSocialAbuse(getSupabase(), actorId, 'friend_requests');
       // Plain request keeps the exact { success: true } shape (callers/tests rely on it).
       return { success: true };
     }

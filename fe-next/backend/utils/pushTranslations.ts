@@ -45,6 +45,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
   en: {
     'moderation.warn.title': 'A note from LexiClash',
     'moderation.warn.body': 'Another player reported how you reached out to them. Please keep pings and messages friendly.',
+    'moderation.suspend.body': 'Your social features are blocked because of misuse: friend requests, messages, pings, challenges and gifts. You can keep playing as usual.',
+    'moderation.suspend.bodyUntil': 'Your social features are blocked until {date} because of misuse: friend requests, messages, pings, challenges and gifts. You can keep playing as usual.',
     'friendRequest.title': 'New friend request',
     'friendRequest.body': '{sender} wants to be friends',
     'friendAccepted.title': 'You have a new friend',
@@ -127,6 +129,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
   he: {
     'moderation.warn.title': 'הודעה מלקסיקלאש',
     'moderation.warn.body': 'שחקן אחר דיווח על הפניות שקיבל ממך. כדאי לשמור על פינגים והודעות נעימים.',
+    'moderation.suspend.body': 'הפיצ׳רים החברתיים בחשבון שלך נחסמו בגלל שימוש לרעה: בקשות חברות, הודעות, פינגים, אתגרים ומתנות. אפשר להמשיך לשחק כרגיל.',
+    'moderation.suspend.bodyUntil': 'הפיצ׳רים החברתיים בחשבון שלך נחסמו עד {date} בגלל שימוש לרעה: בקשות חברות, הודעות, פינגים, אתגרים ומתנות. אפשר להמשיך לשחק כרגיל.',
     'friendRequest.title': 'בקשת חברות חדשה',
     'friendRequest.body': 'בקשת חברות מ-{sender}',
     'friendAccepted.title': 'בקשת החברות אושרה',
@@ -209,6 +213,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
   sv: {
     'moderation.warn.title': 'Ett meddelande från LexiClash',
     'moderation.warn.body': 'En annan spelare har rapporterat hur du kontaktade dem. Håll pingar och meddelanden vänliga.',
+    'moderation.suspend.body': 'Dina sociala funktioner är avstängda på grund av missbruk: vänförfrågningar, meddelanden, pingar, utmaningar och gåvor. Du kan fortsätta spela som vanligt.',
+    'moderation.suspend.bodyUntil': 'Dina sociala funktioner är avstängda till {date} på grund av missbruk: vänförfrågningar, meddelanden, pingar, utmaningar och gåvor. Du kan fortsätta spela som vanligt.',
     'friendRequest.title': 'Ny vänförfrågan',
     'friendRequest.body': '{sender} vill bli vän med dig',
     'friendAccepted.title': 'Du har en ny vän',
@@ -291,6 +297,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
   ja: {
     'moderation.warn.title': 'LexiClashからのお知らせ',
     'moderation.warn.body': 'ほかのプレイヤーから、あなたからの連絡について報告がありました。ピンやメッセージは気持ちよく送ってね。',
+    'moderation.suspend.body': '不適切な利用があったため、ソーシャル機能（フレンド申請、メッセージ、ピン、チャレンジ、ギフト）を停止しました。ゲームはこれまでどおり遊べます。',
+    'moderation.suspend.bodyUntil': '不適切な利用があったため、{date}までソーシャル機能（フレンド申請、メッセージ、ピン、チャレンジ、ギフト）を停止しました。ゲームはこれまでどおり遊べます。',
     'friendRequest.title': 'フレンド申請',
     'friendRequest.body': '{sender}さんからフレンド申請が届いたよ',
     'friendAccepted.title': 'フレンドになったよ',
@@ -373,6 +381,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
   es: {
     'moderation.warn.title': 'Un aviso de LexiClash',
     'moderation.warn.body': 'Otro jugador informó sobre cómo te pusiste en contacto. Mantén los toques y mensajes amables.',
+    'moderation.suspend.body': 'Tus funciones sociales están bloqueadas por uso indebido: solicitudes de amistad, mensajes, toques, retos y regalos. Puedes seguir jugando como siempre.',
+    'moderation.suspend.bodyUntil': 'Tus funciones sociales están bloqueadas hasta el {date} por uso indebido: solicitudes de amistad, mensajes, toques, retos y regalos. Puedes seguir jugando como siempre.',
     'friendRequest.title': 'Nueva solicitud de amistad',
     'friendRequest.body': '{sender} te envió una solicitud de amistad',
     'friendAccepted.title': 'Solicitud aceptada',
@@ -455,6 +465,8 @@ export const PUSH_STRINGS: Record<PushLocale, Dict> = {
   ru: {
     'moderation.warn.title': 'Сообщение от LexiClash',
     'moderation.warn.body': 'Другой игрок пожаловался на твои пинги или сообщения. Пожалуйста, пиши дружелюбно.',
+    'moderation.suspend.body': 'Общение для твоего аккаунта заблокировано из-за злоупотреблений: заявки в друзья, сообщения, пинги, вызовы и подарки. Играть можно как обычно.',
+    'moderation.suspend.bodyUntil': 'Общение для твоего аккаунта заблокировано до {date} из-за злоупотреблений: заявки в друзья, сообщения, пинги, вызовы и подарки. Играть можно как обычно.',
     'friendRequest.title': 'Заявка в друзья',
     'friendRequest.body': '{sender} хочет добавить тебя в друзья',
     'friendAccepted.title': 'Новый друг',

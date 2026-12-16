@@ -16,6 +16,8 @@ vi.mock('../supabaseServer', () => ({
 
 const { notifyAdminAlert } = vi.hoisted(() => ({ notifyAdminAlert: vi.fn(async () => undefined) }));
 vi.mock('../pushNotificationTriggers', () => ({ notifyAdminAlert }));
+const { flagSocialAbuse } = vi.hoisted(() => ({ flagSocialAbuse: vi.fn(async () => false) }));
+vi.mock('@/lib/moderation/socialAbuse', () => ({ flagSocialAbuse }));
 
 import { vi, describe, it, expect, beforeEach, type Mock } from 'vitest';
 import { reportUser, reportMessage } from '../reportManager';
@@ -39,6 +41,12 @@ function makeSupabase(result: { data: unknown; error: unknown } = { data: { id: 
 
 describe('reportManager.reportUser', () => {
   beforeEach(() => vi.clearAllMocks());
+
+  it('GIVEN a stored report THEN the reporter is checked for a report spree', async () => {
+    mockGetSupabase.mockReturnValue(makeSupabase());
+    await reportUser('reporter-1', 'target-9', 'spam');
+    expect(flagSocialAbuse).toHaveBeenCalledWith(expect.anything(), 'reporter-1', 'reports');
+  });
 
   it('GIVEN a valid reason WHEN reportUser THEN inserts a user-type report row', async () => {
     const supabase = makeSupabase();

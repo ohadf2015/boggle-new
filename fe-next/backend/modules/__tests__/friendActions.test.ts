@@ -13,6 +13,9 @@ const requestRow = vi.hoisted(() => ({ value: { user_id: 'sender', friend_id: 'm
 
 const invite = vi.hoisted(() => vi.fn(async () => false));
 
+const flag = vi.hoisted(() => vi.fn(async () => false));
+
+vi.mock('@/lib/moderation/socialAbuse', () => ({ flagSocialAbuse: flag }));
 vi.mock('../friendsManager', () => fm);
 vi.mock('../challengeInvite', () => ({ actorAcceptedChallengeFrom: (...a: unknown[]) => invite(...a) }));
 vi.mock('../../utils/socialPolicyServer', () => ({ resolveUserSocialCapabilities: (...a: unknown[]) => caps(...a) }));
@@ -53,6 +56,12 @@ describe('runFriendAction', () => {
     caps.mockResolvedValue({ friendManagement: false });
     expect((await runFriendAction('me', 'accept', 'req-1')).code).toBe('SOCIAL_RESTRICTED');
     expect(fm.acceptFriendRequest).not.toHaveBeenCalled();
+  });
+
+  it('Given a sent request, Then the sender is checked for a request burst', async () => {
+    fm.sendFriendRequest.mockResolvedValue({ success: true, request: { requestId: 'r1' } });
+    await runFriendAction('me', 'request', 'them');
+    expect(flag).toHaveBeenCalledWith(expect.anything(), 'me', 'friend_requests');
   });
 
   it('Given a request to yourself, Then it is rejected', async () => {

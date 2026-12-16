@@ -3,7 +3,8 @@
  * aggregates + season score for the admin drill-down page.
  */
 
-const { profileSingle, gamesLimit, seasonLimit, sessionsLimit, mockSupabase } = vi.hoisted(() => {
+const { blocksIn, profileSingle, gamesLimit, seasonLimit, sessionsLimit, mockSupabase } = vi.hoisted(() => {
+  const blocksIn = vi.fn();
   const profileSingle = vi.fn();
   const gamesLimit = vi.fn();
   const seasonLimit = vi.fn();
@@ -45,11 +46,14 @@ const { profileSingle, gamesLimit, seasonLimit, sessionsLimit, mockSupabase } = 
           }),
         };
       }
+      if (table === 'moderation_actions') {
+        return { select: () => ({ eq: () => ({ eq: () => ({ in: blocksIn }) }) }) };
+      }
       return {} as never;
     }),
   };
 
-  return { profileSingle, gamesLimit, seasonLimit, sessionsLimit, mockSupabase };
+  return { blocksIn, profileSingle, gamesLimit, seasonLimit, sessionsLimit, mockSupabase };
 });
 
 vi.mock('../../../modules/supabaseServer', () => ({
@@ -108,6 +112,19 @@ describe('fetchPlayerDetail', () => {
     ]);
 
     expect(result.season).toEqual({ id: 5, score: 880 });
+  });
+
+  it('lists live social blocks, and an unreadable lookup is not "no block"', async () => {
+    profileSingle.mockResolvedValue({ data: PROFILE_ROW, error: null });
+    for (const m of [gamesLimit, seasonLimit, sessionsLimit]) m.mockResolvedValue({ data: [], error: null });
+    blocksIn.mockResolvedValueOnce({
+      data: [{ id: 'a1', expires_at: null }, { id: 'a2', expires_at: '2020-01-01T00:00:00Z' }],
+      error: null,
+    });
+    expect((await fetchPlayerDetail(mockSupabase as never, 'p1')).socialBlocks).toEqual([{ id: 'a1', expiresAt: null }]);
+
+    blocksIn.mockResolvedValueOnce({ data: null, error: { message: 'down' } });
+    expect((await fetchPlayerDetail(mockSupabase as never, 'p1')).socialBlocks).toBeUndefined();
   });
 
   it('aggregates game_sessions into a per-mode breakdown', async () => {

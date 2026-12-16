@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Gift, Bomb, ExternalLink, Ban, FlaskConical, ShieldCheck, Languages, MoreVertical } from 'lucide-react';
+import { Gift, Bomb, ExternalLink, Ban, FlaskConical, ShieldCheck, Languages, MoreVertical, MessageSquareOff } from 'lucide-react';
 import Link from 'next/link';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { postHogPersonUrl } from '@/lib/admin/postHogLinks';
 import { cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -47,6 +48,7 @@ export function PlayerCard({
   onRevokeCurator,
   curatorBusyKey,
 }: PlayerCardProps) {
+  const { t } = useLanguage();
   const [curatorOpen, setCuratorOpen] = useState(false);
   const name = player.display_name || player.username || `Guest ${player.id.slice(0, 6)}`;
   const phUrl = postHogPersonUrl(player.id);
@@ -126,6 +128,11 @@ export function PlayerCard({
               </DropdownMenuItem>
             )}
             <DropdownMenuSeparator />
+            <DropdownMenuItem asChild className="text-neo-red">
+              <Link href={`/${language}/admin/players/${player.id}#social`} data-testid="player-social-link">
+                <MessageSquareOff className="h-4 w-4" />{t('admin.player.social.block')}
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => onBlock(player)} disabled={blockLoading} className="text-neo-red">
               <Ban className="h-4 w-4" />Block
             </DropdownMenuItem>

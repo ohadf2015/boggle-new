@@ -14472,6 +14472,18 @@ const sv = {
       "utmMedium": "Medium",
       "utmCampaign": "Kampanj",
       "referrer": "Refererare",
+      "social": {
+        "title": "Sociala funktioner",
+        "open": "Vänförfrågningar, meddelanden, pingar, utmaningar och gåvor är öppna.",
+        "block": "Blockera sociala funktioner",
+        "unblock": "Häv blockeringen",
+        "blocked": "Blockerad tills du häver det",
+        "blockedUntil": "Blockerad till {date}",
+        "confirm": "{name} kan inte skicka vänförfrågningar, meddelanden, pingar, utmaningar eller gåvor. Det går fortfarande att spela, och spelaren får ett meddelande i appen.",
+        "duration": "Hur länge",
+        "untilLifted": "Tills jag häver det",
+        "unknown": "Det gick inte att se om spelaren är blockerad. Ladda om sidan."
+      },
       "noAcquisitionData": "Inga förvärvsdata",
       "byLanguage": "Spelade språk",
       "byMode": "Per läge (senaste 200 sessioner)",

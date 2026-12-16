@@ -1,10 +1,10 @@
 /**
- * Admin restrictions on a player's social sends (pings, messages, friend asks, challenges).
+ * Admin restrictions on a player's social sends (pings, messages, friend asks, challenges, gifts).
  * Rows live in public.moderation_actions, written by the admin reports page.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export type SocialKind = 'ping' | 'message' | 'friend_request' | 'challenge';
+export type SocialKind = 'ping' | 'message' | 'friend_request' | 'challenge' | 'gift';
 export type Restriction = 'suspended' | 'muted' | 'contact_blocked';
 
 export interface ModerationRow {

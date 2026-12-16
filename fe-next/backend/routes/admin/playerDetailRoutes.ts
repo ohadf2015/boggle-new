@@ -10,6 +10,7 @@
  */
 
 import express, { Response, Router } from 'express';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AdminRequest } from './types';
 import { successResponse, errorResponse } from './responseHelpers';
 import logger from '../../utils/logger';
@@ -135,6 +136,30 @@ export interface PlayerDetailResult {
   };
   modeBreakdown: ModeBreakdownRow[];
   season: { id: number; score: number } | null;
+  /** Live social blocks; undefined when the lookup failed, so the page never reads an error as "not blocked". */
+  socialBlocks: SocialBlockRow[] | undefined;
+}
+
+export interface SocialBlockRow {
+  id: string;
+  expiresAt: string | null;
+}
+
+async function fetchSocialBlocks(supabase: SupabaseLike, playerId: string): Promise<SocialBlockRow[] | undefined> {
+  try {
+    const { data, error } = await (supabase as unknown as Pick<SupabaseClient, 'from'>)
+      .from('moderation_actions')
+      .select('id, expires_at')
+      .eq('target_player_id', playerId)
+      .eq('is_active', true)
+      .in('action_type', ['suspend', 'ban']);
+    if (error || !data) return undefined;
+    return (data as { id: string; expires_at: string | null }[])
+      .filter((r) => !r.expires_at || Date.parse(r.expires_at) > Date.now())
+      .map((r) => ({ id: r.id, expiresAt: r.expires_at }));
+  } catch {
+    return undefined;
+  }
 }
 
 export async function fetchPlayerDetail(
@@ -154,6 +179,7 @@ export async function fetchPlayerDetail(
     select: (cols: string) => { eq: (col: string, val: string) => { order: (col: string, opts: object) => { limit: (n: number) => Promise<SupabaseListResult<SessionRow>> } } };
   });
 
+  const socialBlocksPromise = fetchSocialBlocks(supabase, playerId);
   const [profileRes, gamesRes, seasonRes, sessionsRes] = await Promise.allSettled([
     profilesTable.select(PROFILE_COLS).eq('id', playerId).single(),
     gamesTable.select(GAME_COLS).eq('player_id', playerId).order('created_at', { ascending: false }).limit(RECENT_GAME_LIMIT),
@@ -221,6 +247,7 @@ export async function fetchPlayerDetail(
     aggregates: { games, totalScore, totalWords, avgScore, ranked, casual, byLanguage },
     modeBreakdown,
     season: seasonRow ? { id: seasonRow.season_id, score: seasonRow.season_score } : null,
+    socialBlocks: await socialBlocksPromise,
   };
 }
 
