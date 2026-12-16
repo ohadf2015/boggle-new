@@ -15,11 +15,11 @@ describe.each([
   ['arabic', arMeta, AR_CANONICAL, EN_CANONICAL],
   ['english', enMeta, EN_CANONICAL, AR_CANONICAL],
 ])('%s waitlist page metadata', (_n, meta, canonical, sibling) => {
-  it('is indexable only under /en and canonicalises there from every locale', async () => {
+  it('stays out of the index while it is a waitlist and canonicalises to /en from every locale', async () => {
     for (const locale of ['en', 'he', 'es', 'ru']) {
       const m = await meta(params(locale));
       expect(m.alternates?.canonical).toBe(canonical);
-      expect(m.robots).toEqual({ index: locale === 'en', follow: true });
+      expect(m.robots).toEqual({ index: false, follow: true });
     }
   });
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { defaultOgImages } from '@/lib/seo/defaultOgImage';
+import { APP_SCREEN_ROBOTS } from '@/lib/seo/appScreens';
 import { loadTranslation, type TranslationData } from '@/translations/loadTranslation';
 import PageClient from './PageClient';
 
@@ -29,6 +30,8 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
       description,
       type: 'website',
     },
+    // A list of player-made puzzles, rendered in the browser: no publisher content to index.
+    robots: APP_SCREEN_ROBOTS,
   };
 }
 

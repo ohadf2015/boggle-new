@@ -34,6 +34,10 @@ const cases: Array<{ name: string; load: () => Promise<any>; params: Record<stri
   { name: '/word-of-the-day', load: () => import('../[locale]/word-of-the-day/page'), params: { locale: 'en' } },
   { name: '/words', load: () => import('../[locale]/words/page'), params: { locale: 'en' } },
   { name: '/teacher/upgrade', load: () => import('../[locale]/teacher/upgrade/page'), params: { locale: 'en' } },
+  { name: '/quick-play', load: () => import('../[locale]/quick-play/page'), params: { locale: 'en' } },
+  { name: '/friends', load: () => import('../[locale]/friends/page'), params: { locale: 'en' } },
+  { name: '/community/create', load: () => import('../[locale]/community/create/page'), params: { locale: 'en' } },
+  { name: '/custom', load: () => import('../[locale]/custom/page'), params: { locale: 'en' } },
 ];
 
 describe('thin game-shell pages are noindexed (AdSense remediation)', () => {
