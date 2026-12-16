@@ -36,19 +36,20 @@ export const contentByLocale: Record<string, CookiesContent> = {
           'User preferences (localStorage) — remember your username and settings',
           'Theme settings — remember your dark/light mode choice',
           'Language preference — remember your chosen language',
+          'Your cookie choice — remembers what you picked in the cookie banner',
         ],
       },
       analytics: {
         title: 'Analytics Cookies',
         items: [
-          'LogRocket — helps us understand how players use the game so we can improve the experience',
+          'PostHog, Google Analytics and LogRocket — only if you accept analytics cookies; they help us understand how players use the game so we can improve it',
         ],
       },
       advertising: {
         title: 'Advertising Cookies',
         items: [
-          'Google AdMob — serves ads to help support the game. Under child-directed treatment (TFCD) mode, no personalized advertising cookies are set',
-          'Limited cookies may be used for ad frequency capping and aggregated ad reporting only — no cross-site tracking',
+          "Google advertising — only if you accept advertising cookies, and never on classroom or education pages. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.",
+          'Ad cookies may also be used for ad frequency capping and aggregated ad reporting',
         ],
       },
     },
@@ -56,27 +57,28 @@ export const contentByLocale: Record<string, CookiesContent> = {
       title: '3. Third-Party Cookies',
       intro: 'Some cookies are placed by third-party services we use:',
       items: [
-        "Google AdMob — for serving non-personalized ads. Google may use cookies for frequency capping and reporting. See Google's Privacy Policy for details.",
-        'LogRocket — for session replay and analytics to help us improve the game experience.',
+        "Google — for serving and measuring ads when you have accepted advertising cookies. See Google's advertising privacy practices at https://policies.google.com/technologies/ads for details.",
+        'PostHog, Google Analytics and LogRocket — for analytics and session replay, only when you have accepted analytics cookies.',
       ],
     },
     managingCookies: {
       title: '4. Managing Cookies',
       intro: 'You have several options to control cookies:',
       items: [
+        '"Manage cookies" — use the Manage cookies button in the footer or the menu to change your analytics and advertising choices at any time',
         'Browser settings — most browsers let you block or delete cookies through their settings menu',
-        'Our consent banner — when you first visit, our cookie consent banner lets you accept or decline non-essential cookies',
-        'Opt out of Google ad personalization at Google Ad Settings',
-        "Learn more about Google's data practices at Google Privacy Policy",
+        'Opt out of Google ad personalization at Google Ads Settings (https://adssettings.google.com)',
+        "Opt out of some other vendors' personalized-ad cookies at https://www.aboutads.info/choices",
+        "Learn more about Google's data practices at https://policies.google.com/privacy",
       ],
     },
     consent: {
       title: '5. Cookie Consent',
       intro: "When you first visit LexiClash, we show a cookie consent banner. Here's how it works:",
       items: [
-        'Accept — enables analytics and advertising cookies for the best experience',
+        'Accept — allows analytics and advertising cookies',
         'Decline — only essential cookies are used (authentication, preferences, language)',
-        "You can change your preference at any time by clearing your browser's localStorage for lexiclash.live",
+        'You can change your choice at any time with the "Manage cookies" button in the footer or the menu',
       ],
     },
     changes: {

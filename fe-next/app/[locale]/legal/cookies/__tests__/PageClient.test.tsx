@@ -83,12 +83,12 @@ describe('CookiePolicyPageClient', () => {
     render(<CookiePolicyPageClient />);
     expect(screen.getByText(/Authentication tokens/i)).toBeInTheDocument();
     expect(screen.getAllByText(/LogRocket/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Google AdMob/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Google/i).length).toBeGreaterThan(0);
   });
 
   it('renders managing cookies content with opt-out mention', () => {
     render(<CookiePolicyPageClient />);
-    expect(screen.getAllByText(/Google Ad Settings/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Google Ads Settings/i).length).toBeGreaterThan(0);
   });
 
   it('renders contact page link', () => {

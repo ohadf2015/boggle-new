@@ -21,7 +21,7 @@ export default function CookiePolicyPageClient(): React.ReactElement {
   const listClass = cn('list-disc ps-6 space-y-2', isDarkMode ? 'text-gray-300' : 'text-gray-600');
 
   return (
-    <LegalPageLayout title={c.title}>
+    <LegalPageLayout title={c.title} lastUpdated="2026-12-16">
       {/* Introduction */}
       <p className={cn('text-lg mb-6', isDarkMode ? 'text-gray-300' : 'text-gray-600')}>
         {c.intro}
