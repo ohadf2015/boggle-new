@@ -10,6 +10,7 @@
 import { getSupabase } from './supabaseServer';
 import logger from '../utils/logger';
 import { notifyAdminAlert } from './pushNotificationTriggers';
+import { flagSocialAbuse } from '@/lib/moderation/socialAbuse';
 
 export const REPORT_REASONS = ['harassment', 'spam', 'inappropriate', 'other'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
@@ -34,6 +35,7 @@ async function insertReport(row: Record<string, unknown>): Promise<ReportResult>
   }
   // The bell row comes from a DB trigger on user_reports; this is its phone push.
   void notifyAdminAlert({ title: 'New user report', body: `${row.reason} · ${row.target_type}`, link: '/admin/moderation' }).catch(() => undefined);
+  void flagSocialAbuse(supabase, String(row.reporter_id), 'reports');
   return { success: true };
 }
 

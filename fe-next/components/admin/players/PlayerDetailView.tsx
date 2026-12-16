@@ -16,6 +16,7 @@ import Avatar from '@/components/Avatar';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { postHogPersonUrl } from '@/lib/admin/postHogLinks';
+import { SocialAccessPanel, type SocialBlock } from './SocialAccessPanel';
 
 export interface PlayerProfile {
   id: string;
@@ -90,6 +91,7 @@ export interface PlayerDetail {
   };
   modeBreakdown: PlayerModeRow[];
   season: { id: number; score: number } | null;
+  socialBlocks?: SocialBlock[];
 }
 
 interface Props {
@@ -187,6 +189,13 @@ export function PlayerDetailView({ detail }: Props) {
           </a>
         )}
       </div>
+
+      <SocialAccessPanel
+        key={profile.id}
+        playerId={profile.id}
+        name={profile.display_name || profile.username || profile.id}
+        blocks={detail.socialBlocks}
+      />
 
       {/* Aggregate KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">

@@ -15,6 +15,7 @@ import {
 } from '@/shared/utils/giftingRules';
 import { getAuthUserId, broadcastToUser, getUserProfile } from '../utils/socialHelpers';
 import { areFriends, isBlocked } from '../modules/friendsManager';
+import { isAdminRestricted } from '../modules/socialRestrictionGate';
 import { getSupabase } from '../modules/supabaseServer';
 import { notifyGiftReceived } from '../modules/pushNotificationTriggers';
 import logger from '../utils/logger';
@@ -116,6 +117,10 @@ async function handleGiftSendInner(
   // Cannot gift yourself
   if (params.recipientId === senderId) {
     return { success: false, error: 'Cannot send gift to yourself' };
+  }
+
+  if (await isAdminRestricted(senderId, params.recipientId, 'gift')) {
+    return { success: false, error: 'Cannot send gift to this user' };
   }
 
   // Must be friends and not blocked

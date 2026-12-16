@@ -32,14 +32,16 @@ export function parseActionInput(body: unknown): ActionInput | null {
   if (!(CASE_ACTIONS as readonly string[]).includes(action as string)) return null;
   if (!isUuid(b.targetId)) return null;
   const reportIds = Array.isArray(b.reportIds) ? b.reportIds : [];
-  if (!reportIds.length || reportIds.length > MAX_REPORTS || !reportIds.every(isUuid)) return null;
+  // A block can also start from the player page, with no report behind it.
+  if ((!reportIds.length && action !== 'suspend') || reportIds.length > MAX_REPORTS || !reportIds.every(isUuid)) return null;
   const otherId = b.otherId === undefined || b.otherId === null ? null : b.otherId;
   if (action === 'contact_block' && (!isUuid(otherId) || otherId === b.targetId)) return null;
   let days: number | null = null;
   if (action === 'mute_pings' || action === 'suspend') {
     const d = b.days === undefined ? DEFAULT_DAYS[action] : b.days;
-    if (!(ACTION_DAYS as readonly number[]).includes(d as number)) return null;
-    days = d as number;
+    const openEnded = action === 'suspend' && d === null;
+    if (!openEnded && !(ACTION_DAYS as readonly number[]).includes(d as number)) return null;
+    days = d as number | null;
   }
   return { action, targetId: b.targetId as string, otherId: action === 'contact_block' ? (otherId as string) : null, reportIds: reportIds as string[], days };
 }
@@ -48,27 +50,41 @@ function fail(what: string, error: { message: string } | null): never {
   throw new Error(`${what}: ${error?.message ?? 'failed'}`);
 }
 
-/** Writes the action, its side effects (warning notice, ban flag) and marks the reports actioned. */
+/** In-app notice in the player's language. Returns its id so an undo can take it back. */
+async function sendNotice(db: Db, input: ActionInput, expiresAt: string | null): Promise<string> {
+  const { data: profile } = await db.from('profiles').select('language').eq('id', input.targetId).maybeSingle();
+  const lang = (profile as { language?: string } | null)?.language;
+  const locale = isPushLocale(lang) ? lang : 'en';
+  const body =
+    input.action === 'warn'
+      ? translatePush(locale, 'moderation.warn.body')
+      : expiresAt
+        ? translatePush(locale, 'moderation.suspend.bodyUntil', {
+            date: new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(expiresAt)),
+          })
+        : translatePush(locale, 'moderation.suspend.body');
+  const { data, error } = await db
+    .from('user_notifications')
+    .insert({
+      user_id: input.targetId,
+      notification_type: 'system',
+      title: translatePush(locale, 'moderation.warn.title'),
+      body,
+      related_entity_type: input.action === 'warn' ? 'moderation_warning' : 'moderation_suspend',
+    })
+    .select('id')
+    .maybeSingle();
+  if (error || !data) fail('notice', error);
+  return (data as { id: string }).id;
+}
+
+/** Writes the action, its side effects (player notice, ban flag) and marks the reports actioned. */
 export async function applyCaseAction(db: Db, adminId: string, input: ActionInput, now = new Date()): Promise<{ actionId: string }> {
   const meta: Record<string, string> = {};
 
-  if (input.action === 'warn') {
-    const { data: profile } = await db.from('profiles').select('language').eq('id', input.targetId).maybeSingle();
-    const lang = (profile as { language?: string } | null)?.language;
-    const locale = isPushLocale(lang) ? lang : 'en';
-    const { data, error } = await db
-      .from('user_notifications')
-      .insert({
-        user_id: input.targetId,
-        notification_type: 'system',
-        title: translatePush(locale, 'moderation.warn.title'),
-        body: translatePush(locale, 'moderation.warn.body'),
-        related_entity_type: 'moderation_warning',
-      })
-      .select('id')
-      .maybeSingle();
-    if (error || !data) fail('warning notice', error);
-    meta.notification_id = (data as { id: string }).id;
+  const expiresAt = input.days ? new Date(now.getTime() + input.days * DAY_MS).toISOString() : null;
+  if (input.action === 'warn' || input.action === 'suspend' || input.action === 'ban') {
+    meta.notification_id = await sendNotice(db, input, expiresAt);
   }
 
   const { data: action, error: actionError } = await db
@@ -78,7 +94,7 @@ export async function applyCaseAction(db: Db, adminId: string, input: ActionInpu
       admin_id: adminId,
       action_type: input.action,
       reason: REASON,
-      expires_at: input.days ? new Date(now.getTime() + input.days * DAY_MS).toISOString() : null,
+      expires_at: expiresAt,
       other_player_id: input.otherId,
       report_ids: input.reportIds,
       meta,
@@ -86,7 +102,10 @@ export async function applyCaseAction(db: Db, adminId: string, input: ActionInpu
     })
     .select('id')
     .maybeSingle();
-  if (actionError || !action) fail('action', actionError);
+  if (actionError || !action) {
+    if (meta.notification_id) await db.from('user_notifications').delete().eq('id', meta.notification_id);
+    fail('action', actionError);
+  }
   const actionId = (action as { id: string }).id;
 
   if (input.action === 'ban') {
@@ -94,11 +113,13 @@ export async function applyCaseAction(db: Db, adminId: string, input: ActionInpu
     if (error) fail('ban flag', error);
   }
 
-  const { error: reportsError } = await db
-    .from('user_reports')
-    .update({ status: 'actioned', reviewed_at: now.toISOString() })
-    .in('id', input.reportIds);
-  if (reportsError) fail('reports', reportsError);
+  if (input.reportIds.length) {
+    const { error: reportsError } = await db
+      .from('user_reports')
+      .update({ status: 'actioned', reviewed_at: now.toISOString() })
+      .in('id', input.reportIds);
+    if (reportsError) fail('reports', reportsError);
+  }
 
   await db.from('admin_audit_log').insert({
     admin_id: adminId,
@@ -119,7 +140,7 @@ interface StoredAction {
   meta: { notification_id?: string } | null;
 }
 
-/** Turns an action off. Unread warning notices are removed; reports with no other live action reopen. */
+/** Turns an action off. Unread notices are removed; reports with no other live action reopen. */
 export async function undoCaseAction(db: Db, adminId: string, actionId: string, now = new Date()): Promise<'undone' | 'not_found'> {
   const { data, error } = await db.from('moderation_actions').select('*').eq('id', actionId).maybeSingle();
   if (error) fail('action', error);
@@ -129,7 +150,7 @@ export async function undoCaseAction(db: Db, adminId: string, actionId: string, 
   const { error: offError } = await db.from('moderation_actions').update({ is_active: false, resolved_at: now.toISOString() }).eq('id', actionId);
   if (offError) fail('undo', offError);
 
-  if (action.action_type === 'warn' && action.meta?.notification_id) {
+  if (action.meta?.notification_id) {
     await db.from('user_notifications').delete().eq('id', action.meta.notification_id).eq('read', false);
   }
 

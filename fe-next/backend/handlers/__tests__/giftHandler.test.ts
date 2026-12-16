@@ -18,6 +18,8 @@ vi.mock('../../modules/friendsManager', () => ({
   isBlocked: vi.fn().mockResolvedValue(false),
 }));
 
+vi.mock('../../modules/socialRestrictionGate', () => ({ isAdminRestricted: vi.fn(async () => false) }));
+
 const mockSupabaseSelect = vi.fn();
 const mockSupabaseRpc = vi.fn();
 vi.mock('../../modules/supabaseServer', () => ({
@@ -38,6 +40,7 @@ vi.mock('../../modules/supabaseServer', () => ({
 
 import { getAuthUserId } from '../../utils/socialHelpers';
 import { areFriends } from '../../modules/friendsManager';
+import { isAdminRestricted } from '../../modules/socialRestrictionGate';
 
 describe('giftHandler', () => {
   const mockSocket = {
@@ -73,6 +76,14 @@ describe('giftHandler', () => {
   });
 
   describe('handleGiftSend', () => {
+    test('an admin-blocked sender cannot send a gift and is not charged', async () => {
+      (isAdminRestricted as Mock).mockResolvedValueOnce(true);
+      const result = await handleGiftSend(mockSocket as never, mockIo as never, { recipientId: 'user-2', giftType: 'hints' } as never);
+      expect(result.success).toBe(false);
+      expect(isAdminRestricted).toHaveBeenCalledWith('user-1', 'user-2', 'gift');
+      expect(mockSupabaseRpc).not.toHaveBeenCalled();
+    });
+
     test('should reject unauthenticated user', async () => {
       (getAuthUserId as Mock).mockReturnValue(null);
 
