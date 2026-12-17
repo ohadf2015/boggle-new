@@ -23709,6 +23709,15 @@ const en = {
       "codePending": "Your code appears when you create the class"
     },
     "host": {
+      "boardFit": {
+        "title": "About {fit} of your {total} words fit on one board",
+        "body": "Long words rarely fit on a letter board, so students may never see them.",
+        "longLabel": "Words that rarely fit",
+        "more": "+{count} more",
+        "quiz": "Play Vocab Quiz instead",
+        "bigBoard": "Use the big board",
+        "keep": "Keep this game"
+      },
       "roundGroup": "Round",
       "moreGames": "More games",
       "rivalsOff": "rivals off",

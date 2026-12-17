@@ -40,6 +40,7 @@ import { LobbyFlowStrip } from './lobby/LobbyFlowStrip';
 import { catalogueEntry } from './ClassroomModeCatalogueData';
 import { LobbyGameOptions } from './lobby/LobbyGameOptions';
 import { LobbyHostSetup } from './lobby/LobbyHostSetup';
+import { useLobbyBoardFit } from './lobby/useLobbyBoardFit';
 import { LobbyQuickSummary } from './lobby/LobbyQuickSummary';
 import { useLobbyRoundOptions } from './lobby/useLobbyRoundOptions';
 import { useTeacherLobbyData } from './lobby/useTeacherLobbyData';
@@ -180,6 +181,17 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
     },
     [suggestion]
   );
+
+  const fitNote = useLobbyBoardFit({
+    gameMode,
+    words: allPlayableWords,
+    lessonLanguage,
+    classroomLanguage: classroom?.language,
+    boardSize: opts.boardSize,
+    setBoardSize: opts.setBoardSize,
+    onQuiz: quizPlayable ? () => pickMode(VOCAB_QUIZ_MODE) : null,
+    t: tt,
+  });
 
   const startGame = useCallback(
     (mode: ClassroomGameMode, variant?: typeof vocabQuizVariant, boss?: Parameters<typeof launchOf>[1]) => {
@@ -354,6 +366,7 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
       ) : (
         <LobbyHostSetup
           flowStrip={sessionPack ? <LobbyFlowStrip warmup={warmup} modeName={t(catalogueEntry(pickedId)?.nameKey ?? '')} /> : null}
+          fitNote={fitNote}
           lessonStep={
             <div data-testid="lobby-setup-row">
             <LobbyLessonStep

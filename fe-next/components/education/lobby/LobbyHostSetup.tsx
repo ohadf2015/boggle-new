@@ -13,6 +13,8 @@ const COVERS = catalogueModes().slice(0, 5).map((m) => m.cover);
 export interface LobbyHostSetupProps {
   flowStrip?: ReactNode;
   lessonStep: ReactNode;
+  /** Shown under the list row when the picked board game can't hold most of the list's words. */
+  fitNote?: ReactNode;
   activePreset: ClassroomPresetId | null;
   onApplyPreset: (id: ClassroomPresetId) => void;
   /** The one Game options door with its summary line. */
@@ -24,7 +26,7 @@ export interface LobbyHostSetupProps {
 }
 
 /** The host lobby's setup: one class and list line, and the presets up front, and one More games fold holding Game options and every game. */
-export function LobbyHostSetup({ flowStrip, lessonStep, activePreset, onApplyPreset, options, gamesOpen, onGamesOpenChange, modeGrid }: LobbyHostSetupProps) {
+export function LobbyHostSetup({ flowStrip, lessonStep, fitNote, activePreset, onApplyPreset, options, gamesOpen, onGamesOpenChange, modeGrid }: LobbyHostSetupProps) {
   const { t } = useLanguage();
   const panelRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(gamesOpen);
@@ -76,6 +78,7 @@ export function LobbyHostSetup({ flowStrip, lessonStep, activePreset, onApplyPre
           <ChevronDown className={cn('size-5 shrink-0 transition-transform motion-reduce:transition-none', gamesOpen && 'rotate-180')} strokeWidth={3} aria-hidden="true" />
         </button>
       </div>
+      {fitNote}
       {gamesOpen ? (
         <div ref={panelRef} id="lobby-more-games-panel" data-testid="lobby-more-games-panel" className="flex scroll-mt-2 flex-col gap-3 @4xl/setup:gap-4 @4xl/setup:[@media(max-height:860px)]:gap-3">
           {options}

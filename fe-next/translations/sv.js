@@ -24680,6 +24680,15 @@ const sv = {
       "codePending": "Din kod dyker upp när du skapar klassen"
     },
     "host": {
+      "boardFit": {
+        "title": "Ungefär {fit} av dina {total} ord får plats på en bräda",
+        "body": "Långa ord får sällan plats på en bokstavsbräda, så eleverna kanske aldrig ser dem.",
+        "longLabel": "Ord som sällan får plats",
+        "more": "+{count} till",
+        "quiz": "Spela ordquiz i stället",
+        "bigBoard": "Använd den stora brädan",
+        "keep": "Behåll det här spelet"
+      },
       "roundGroup": "Omgång",
       "moreGames": "Fler spel",
       "rivalsOff": "utan dueller",
