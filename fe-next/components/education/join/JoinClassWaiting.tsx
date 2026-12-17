@@ -11,7 +11,7 @@ import { EDU_EVENTS } from '@/lib/analytics/eduEvents';
 import { cn } from '@/lib/utils';
 import { JoinNextAssignmentCta } from './JoinNextAssignmentCta';
 
-const K = 'education.student.join.flow';
+const K = 'education.student.join';
 
 interface Props {
   classroomId: string;
@@ -33,10 +33,12 @@ export function JoinClassWaiting({ classroomId, endedSession = false }: Props) {
   const router = useRouter();
   const { activeGame } = useActiveClassroomGame(classroomId);
   const gameCode = autoJoinableCode(activeGame);
-  const shownAt = useRef(Date.now());
+  /** Set on mount, not during render: Date.now() is impure. */
+  const shownAt = useRef<number | null>(null);
   const movedFor = useRef<string | null>(null);
 
   useEffect(() => {
+    shownAt.current ??= Date.now();
     safeCapture(EDU_EVENTS.classWaitShown, { classroom_id: classroomId, ended_session: endedSession });
   }, [classroomId, endedSession]);
 
@@ -46,7 +48,7 @@ export function JoinClassWaiting({ classroomId, endedSession = false }: Props) {
     safeCapture(EDU_EVENTS.classWaitGameFound, {
       classroom_id: classroomId,
       game_code: gameCode,
-      waited_ms: Date.now() - shownAt.current,
+      waited_ms: Date.now() - (shownAt.current ?? Date.now()),
     });
     router.replace(joinSuccessHref(language, gameCode));
   }, [gameCode, classroomId, language, router]);
@@ -57,7 +59,7 @@ export function JoinClassWaiting({ classroomId, endedSession = false }: Props) {
     <div className="flex flex-col gap-4" data-testid="join-class-waiting">
       {endedSession && (
         <p data-testid="join-class-waiting-ended" className="font-neo-body text-base font-bold text-edu-ink lg:text-lg">
-          {t(`${K}.waitEnded`)}
+          {t(`${K}.flow.waitEnded`)}
         </p>
       )}
       <div
@@ -83,18 +85,18 @@ export function JoinClassWaiting({ classroomId, endedSession = false }: Props) {
             ))}
           </span>
           <p className="font-neo-display text-2xl font-black uppercase leading-tight lg:text-3xl">
-            {t(starting ? `${K}.successGame` : `${K}.waitHeadline`)}
+            {t(starting ? `${K}.flow.successGame` : `${K}.flow.waitHeadline`)}
           </p>
         </div>
         {!starting && (
-          <p className="font-neo-body text-base font-bold lg:text-lg">{t(`${K}.waitSub`)}</p>
+          <p className="font-neo-body text-base font-bold lg:text-lg">{t(`${K}.flow.waitSub`)}</p>
         )}
       </div>
 
       {!starting && (
         <div className="flex flex-col gap-2">
           <p className="font-neo-display text-sm font-black uppercase tracking-wide text-edu-ink/70">
-            {t(`${K}.waitMeanwhile`)}
+            {t(`${K}.flow.waitMeanwhile`)}
           </p>
           <JoinNextAssignmentCta classroomId={classroomId} />
         </div>
