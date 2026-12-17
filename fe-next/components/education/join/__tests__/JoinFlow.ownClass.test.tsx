@@ -11,6 +11,8 @@ const { mockJoin, mockResolve, mockUseAuth, mockPush, mockSignOut } = vi.hoisted
   mockSignOut: vi.fn(),
 }));
 
+// The waiting panel listens on the class socket; no socket in jsdom.
+vi.mock('@/hooks/useActiveClassroomGame', () => ({ useActiveClassroomGame: () => ({ activeGame: null, socket: null, isConnected: false, error: null }) }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush }) }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({
@@ -57,7 +59,8 @@ describe('<JoinFlow> when a teacher opens their own class code', () => {
   it('Given a teacher joining someone else\'s class, When the join succeeds, Then the ordinary student path runs and no own-class screen shows', async () => {
     mockJoin.mockResolvedValue({ success: true, classroomId: 'c9' });
     render(<JoinFlow initialCode="P45KRT" />);
-    await waitFor(() => expect(mockPush).toHaveBeenCalled());
+    // No game open: the ordinary student path is the waiting card.
+    expect(await screen.findByTestId('join-class-waiting-card')).toBeInTheDocument();
     expect(screen.queryByTestId('join-own-class-panel')).not.toBeInTheDocument();
   });
 });

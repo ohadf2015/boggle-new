@@ -19623,6 +19623,10 @@ const es = {
           "successGame": "Entrando en la partida…",
           "yourClass": "Tu clase",
           "findingAssignment": "Buscando tu tarea…",
+          "waitHeadline": "Esperando a tu profe",
+          "waitSub": "Deja esta página abierta. Entrarás al juego en cuanto tu profe lo empiece.",
+          "waitMeanwhile": "Mientras esperas",
+          "waitEnded": "Ese juego acaba de terminar. Ya estás en la clase, así que entrarás en el siguiente.",
           "retypeCode": "Escribe el código otra vez"
         },
         "heroLine": "Pide a tu profe el código de la clase",

@@ -18,6 +18,8 @@ const { mockJoin, mockResolve, mockUseAuth, mockPush, mockToast } = vi.hoisted((
   mockToast: { success: vi.fn(), error: vi.fn() },
 }));
 
+// The waiting panel listens on the class socket; no socket in jsdom.
+vi.mock('@/hooks/useActiveClassroomGame', () => ({ useActiveClassroomGame: () => ({ activeGame: null, socket: null, isConnected: false, error: null }) }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush }) }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({
@@ -105,7 +107,7 @@ describe('<JoinFlow> — simplified for Blooket parity', () => {
     }, { timeout: 100 });
   });
 
-  it('navigates a roster joiner to the class view (?class=open), keeping the success panel as fallback', async () => {
+  it('keeps a class joiner with no game open on the waiting panel instead of leaving for the class view', async () => {
     mockJoin.mockResolvedValue({ success: true, classroomId: 'class-123' });
     mockResolve.mockResolvedValue({ verdict: 'classroom', label: 'Ms Levy' });
 
@@ -116,6 +118,7 @@ describe('<JoinFlow> — simplified for Blooket parity', () => {
     fireEvent.click(goButton()!);
 
     expect(await screen.findByTestId('join-success-panel')).toBeInTheDocument();
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/en/student?class=open'));
+    expect(await screen.findByTestId('join-class-waiting-card')).toBeInTheDocument();
+    expect(mockPush).not.toHaveBeenCalled();
   });
 });

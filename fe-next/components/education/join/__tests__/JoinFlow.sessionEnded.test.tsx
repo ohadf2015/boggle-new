@@ -11,6 +11,8 @@ const { mockJoin, mockResolve, mockUseAuth, mockPush, mockClassroom } = vi.hoist
   mockClassroom: vi.fn(),
 }));
 
+// The waiting panel listens on the class socket; no socket in jsdom.
+vi.mock('@/hooks/useActiveClassroomGame', () => ({ useActiveClassroomGame: () => ({ activeGame: null, socket: null, isConnected: false, error: null }) }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush }) }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({
@@ -61,7 +63,7 @@ describe('<JoinFlow> — a code whose game has ended', () => {
     expect(endedPanel()).toBeNull();
   });
 
-  it('GIVEN a late guest on an ended code WHEN they tap GO THEN they are enrolled and sent to the class page with a game-ended line', async () => {
+  it('GIVEN a late guest on an ended code WHEN they tap GO THEN they are enrolled and wait for the next game with a game-ended line', async () => {
     mockResolve.mockResolvedValue({ verdict: 'ended' });
     mockJoin.mockResolvedValue({ success: true, classroomId: 'c9', endedSessionCode: true });
     render(<JoinFlow initialCode="ABC123" />);
@@ -69,19 +71,21 @@ describe('<JoinFlow> — a code whose game has ended', () => {
 
     await goWithName();
 
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/en/student?class=open'));
+    expect(await screen.findByTestId('join-class-waiting-ended')).toHaveTextContent(`${K}.flow.waitEnded`);
+    expect(screen.getByTestId('join-class-waiting-card')).toBeInTheDocument();
     expect(mockJoin).toHaveBeenCalledWith('ABC123', expect.objectContaining({ guestName: 'Ada' }));
-    expect(mockToast).toHaveBeenCalledWith('education.student.gameEnded.nextGameToast', expect.anything());
+    expect(mockPush).not.toHaveBeenCalled();
     expect(endedPanel()).toBeNull();
   });
 
-  it('GIVEN a signed-in student opens an ended invite link THEN they are enrolled without a tap and land on the class page', async () => {
+  it('GIVEN a signed-in student opens an ended invite link THEN they are enrolled without a tap and wait for the next game', async () => {
     mockUseAuth.mockReturnValue({ user: { id: 'u1' }, loading: false });
     mockResolve.mockResolvedValue({ verdict: 'ended' });
     mockJoin.mockResolvedValue({ success: true, classroomId: 'c9', endedSessionCode: true });
     render(<JoinFlow initialCode="ABC123" />);
 
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/en/student?class=open'));
+    expect(await screen.findByTestId('join-class-waiting-ended')).toBeInTheDocument();
+    expect(mockPush).not.toHaveBeenCalled();
   });
 
   it('GIVEN the join itself answers SESSION_ENDED THEN the ended state shows', async () => {
@@ -95,13 +99,14 @@ describe('<JoinFlow> — a code whose game has ended', () => {
     expect(mockPush).not.toHaveBeenCalled();
   });
 
-  it('GIVEN the server enrolled them off a game code it only now knows ended THEN they go to the class page too', async () => {
+  it('GIVEN the server enrolled them off a game code it only now knows ended THEN they wait for the next game too', async () => {
     mockResolve.mockResolvedValue({ verdict: 'unverified' });
     mockJoin.mockResolvedValue({ success: true, classroomId: 'c9', endedSessionCode: true });
     render(<JoinFlow initialCode="ABC123" />);
     await goWithName();
 
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/en/student?class=open'));
+    expect(await screen.findByTestId('join-class-waiting-ended')).toBeInTheDocument();
+    expect(mockPush).not.toHaveBeenCalled();
   });
 
   it('GIVEN an ended code the server could not tie to a class THEN the ended state still offers practice', async () => {

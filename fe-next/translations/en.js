@@ -17835,6 +17835,10 @@ const en = {
           "successGame": "Taking you into the game…",
           "yourClass": "Your class",
           "findingAssignment": "Finding your assignment…",
+          "waitHeadline": "Waiting for your teacher",
+          "waitSub": "Keep this page open. You'll jump into the game the moment your teacher starts it.",
+          "waitMeanwhile": "While you wait",
+          "waitEnded": "That game just ended. You're in the class, so you'll join the next one.",
           "retypeCode": "Type the code again"
         },
         "heroLine": "Ask your teacher for the class code",

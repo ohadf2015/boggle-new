@@ -34,6 +34,8 @@ const { mockJoin, mockResolve, mockUseAuth, mockPush, mockToast } = vi.hoisted((
   mockToast: { success: vi.fn(), error: vi.fn() },
 }));
 
+// The waiting panel listens on the class socket; no socket in jsdom.
+vi.mock('@/hooks/useActiveClassroomGame', () => ({ useActiveClassroomGame: () => ({ activeGame: null, socket: null, isConnected: false, error: null }) }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush }) }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({

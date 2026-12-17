@@ -11,14 +11,18 @@ import { EDU_EVENTS } from '@/lib/analytics/eduEvents';
 import { useClassroomGameJoin } from './useClassroomGameJoin';
 import { autoJoinableCode } from './useClassroomAutoJoin';
 
+/** Where the banner sits, for the shown/join events. */
+export type LiveBannerSurface = 'quick_play' | 'lesson';
+
 interface LiveProps {
   classroomId: string;
   userId: string;
   username: string;
+  surface: LiveBannerSurface;
 }
 
 /** Opens the class socket only for a student who has a class. */
-function LiveBanner({ classroomId, userId, username }: LiveProps) {
+function LiveBanner({ classroomId, userId, username, surface }: LiveProps) {
   const { t } = useLanguage();
   const { activeGame, socket } = useActiveClassroomGame(classroomId);
   const { join, isJoining, joinError } = useClassroomGameJoin({ activeGame, socket, userId, username });
@@ -30,13 +34,13 @@ function LiveBanner({ classroomId, userId, username }: LiveProps) {
   useEffect(() => {
     if (!visible || !code || shownFor.current === code) return;
     shownFor.current = code;
-    safeCapture(EDU_EVENTS.studentLiveBannerShown, { classroom_id: classroomId, game_code: code, surface: 'quick_play' });
-  }, [visible, code, classroomId]);
+    safeCapture(EDU_EVENTS.studentLiveBannerShown, { classroom_id: classroomId, game_code: code, surface });
+  }, [visible, code, classroomId, surface]);
 
   if (!visible) return null;
 
   const onJoin = () => {
-    safeCapture(EDU_EVENTS.studentLiveBannerJoin, { classroom_id: classroomId, game_code: code, surface: 'quick_play' });
+    safeCapture(EDU_EVENTS.studentLiveBannerJoin, { classroom_id: classroomId, game_code: code, surface });
     join();
   };
 
@@ -89,15 +93,17 @@ function LiveBanner({ classroomId, userId, username }: LiveProps) {
  * opens the class game. Nov 9: a Hebrew class joined, tapped Solo within
  * seconds, and stayed in quick play for 15+ minutes, where nothing listened for
  * the class game. One tap joins (the same acked join as the class page); no
- * automatic pull out of a round the student is playing.
+ * automatic pull out of a round the student is playing. Dec 17: class code
+ * joiners who opened their homework lesson before the teacher started the game
+ * missed it the same way, so lesson pages mount it too (`surface: 'lesson'`).
  */
-export function ClassLiveGameBanner() {
+export function ClassLiveGameBanner({ surface = 'quick_play' }: { surface?: LiveBannerSurface } = {}) {
   const { user, profile } = useAuth();
   const { classroomId } = useStudentClassroom();
   const { t } = useLanguage();
   if (!user?.id || !classroomId) return null;
   const username = resolveStudentDisplayName(profile, user, t('student.dashboard.defaultName'));
-  return <LiveBanner classroomId={classroomId} userId={user.id} username={username} />;
+  return <LiveBanner classroomId={classroomId} userId={user.id} username={username} surface={surface} />;
 }
 
 export default ClassLiveGameBanner;

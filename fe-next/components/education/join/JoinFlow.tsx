@@ -193,6 +193,7 @@ export function JoinFlow({
               mode="class"
               classroomId={flow.joined.classroomId}
               alreadyMember={flow.joined.alreadyMember}
+              endedSession={flow.joined.endedSession}
               label={flow.target?.label}
             />
           ) : showSuccessCelebration ? (

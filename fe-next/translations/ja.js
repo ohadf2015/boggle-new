@@ -19551,6 +19551,10 @@ const ja = {
           "successGame": "ゲームに入ります…",
           "yourClass": "あなたのクラス",
           "findingAssignment": "課題を探しています…",
+          "waitHeadline": "先生を待っています",
+          "waitSub": "このページを開いたままにしてね。先生がゲームを始めたら、すぐに参加できます。",
+          "waitMeanwhile": "待っている間に",
+          "waitEnded": "そのゲームはちょうど終わりました。クラスに入れたので、次のゲームに参加できます。",
           "retypeCode": "もう一度コードを入力"
         },
         "heroLine": "先生にクラスコードを聞いてね",
