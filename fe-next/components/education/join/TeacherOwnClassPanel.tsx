@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Presentation, UserPlus } from 'lucide-react';
+import { MonitorSmartphone, Presentation } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { teacherHostHref } from '@/lib/education/teacherHostHref';
@@ -26,11 +26,19 @@ export function teacherClassHref(locale: string, classroomId: string): string {
   return `/${locale}/teacher/classroom/${encodeURIComponent(classroomId)}`;
 }
 
+/** The class's student screen, seen from the teacher account: no sign-out. */
+export function teacherStudentViewHref(locale: string, classroomId: string): string {
+  return `${teacherClassHref(locale, classroomId)}/student-view`;
+}
+
+const LINK = 'inline-flex min-h-11 items-center self-start font-neo-body text-base font-black text-edu-cyan-ink underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-neo-cyan';
+
 /** The teacher typed their own class code: they came to run the class, so show them how. */
 export function TeacherOwnClassPanel({ classroomId, liveGameCode, joinCode }: TeacherOwnClassPanelProps) {
   const { t, language } = useLanguage();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [leaving, setLeaving] = useState(false);
+  const [confirmHandOff, setConfirmHandOff] = useState(false);
   const [leaveFailed, setLeaveFailed] = useState(false);
   useEffect(() => {
     headingRef.current?.focus();
@@ -46,6 +54,9 @@ export function TeacherOwnClassPanel({ classroomId, liveGameCode, joinCode }: Te
       action: live ? 'open_board' : 'start_game',
       has_live_room: live,
     });
+
+  const onStudentView = () =>
+    safeCapture(EDU_EVENTS.teacherOwnClassAction, { classroom_id: classroomId, action: 'student_view', has_live_room: live });
 
   const joinAsStudent = async () => {
     if (leaving || !joinCode) return;
@@ -86,28 +97,49 @@ export function TeacherOwnClassPanel({ classroomId, liveGameCode, joinCode }: Te
         <Link href={primaryHref} data-testid="own-class-primary" onClick={onPrimary} className={cn(ACTION, 'bg-neo-lime shadow-edu-lip')}>
           {t(live ? 'education.student.join.ownClass.openBoard' : 'education.student.join.ownClass.startGame')}
         </Link>
+        <Link
+          href={teacherStudentViewHref(language, classroomId)}
+          data-testid="own-class-student-view"
+          onClick={onStudentView}
+          className={cn(ACTION, 'min-h-12 gap-2 bg-neo-cyan shadow-edu-lip-sm')}
+        >
+          <MonitorSmartphone aria-hidden="true" className="size-5 shrink-0" strokeWidth={2.75} />
+          {t('education.student.join.ownClass.seeStudentView', 'See what students see')}
+        </Link>
+        <p className="-mt-1 font-neo-body text-sm font-bold text-edu-ink/80">
+          {t('education.student.join.ownClass.seeStudentViewHint', 'Opens the student screen for this class. You stay signed in.')}
+        </p>
         <Link href={teacherClassHref(language, classroomId)} data-testid="own-class-secondary" className={cn(ACTION, 'min-h-12 bg-neo-cream shadow-edu-lip-sm')}>
           {t('education.student.join.ownClass.openClass')}
         </Link>
-        {joinCode ? (
-          <button
-            type="button"
-            data-testid="own-class-join-as-student"
-            onClick={() => { void joinAsStudent(); }}
-            disabled={leaving}
-            aria-busy={leaving || undefined}
-            className={cn(ACTION, 'min-h-12 bg-neo-cyan text-neo-navy shadow-edu-lip-sm disabled:cursor-wait disabled:opacity-60')}
-          >
-            <UserPlus aria-hidden="true" className="me-2 size-5" strokeWidth={2.75} />
-            {leaving
-              ? t('education.student.join.ownClass.joiningAsStudent', 'Signing the teacher out…')
-              : t('education.student.join.ownClass.joinAsStudent', 'Join as a student on this device')}
+        {joinCode && !confirmHandOff ? (
+          <button type="button" data-testid="own-class-join-as-student" onClick={() => setConfirmHandOff(true)} className={LINK}>
+            {t('education.student.join.ownClass.handOff', 'A student will use this phone')}
           </button>
         ) : null}
-        {joinCode ? (
-          <p className="font-neo-body text-sm font-bold text-edu-ink/80">
-            {t('education.student.join.ownClass.joinAsStudentHint', 'This signs the teacher out so a student can join from here.')}
-          </p>
+        {joinCode && confirmHandOff ? (
+          <div className="flex flex-col gap-2 rounded-neo border-3 border-neo-black bg-edu-surface p-3">
+            <p className="font-neo-body text-sm font-bold text-edu-ink">
+              {t('education.student.join.ownClass.handOffConfirm', 'Sign out of your teacher account so a student can join from this phone?')}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-testid="own-class-handoff-confirm"
+                onClick={() => { void joinAsStudent(); }}
+                disabled={leaving}
+                aria-busy={leaving || undefined}
+                className={cn(ACTION, 'min-h-11 w-auto grow bg-neo-cream text-base shadow-edu-lip-sm disabled:cursor-wait disabled:opacity-60')}
+              >
+                {leaving
+                  ? t('education.student.join.ownClass.joiningAsStudent', 'Signing the teacher out…')
+                  : t('education.student.join.ownClass.handOffYes', 'Sign out and hand over')}
+              </button>
+              <button type="button" data-testid="own-class-handoff-cancel" onClick={() => setConfirmHandOff(false)} disabled={leaving} className={LINK}>
+                {t('education.student.join.ownClass.handOffNo', 'Keep me signed in')}
+              </button>
+            </div>
+          </div>
         ) : null}
         {leaveFailed ? (
           <p role="alert" className="font-neo-body text-sm font-bold text-neo-red">
