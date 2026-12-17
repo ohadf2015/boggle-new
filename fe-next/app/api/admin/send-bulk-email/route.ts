@@ -26,6 +26,7 @@ import {
 } from '@/lib/gameModeAnnouncementEmail';
 import { sendAndroidReleaseLaunchToRecipient } from '@/lib/androidReleaseLaunchEmail';
 import { Resend } from 'resend';
+import { checkEmailDeliverable } from '@/lib/email/deliverability';
 import { captureApiError } from '@/utils/sentry';
 import logger from '@/backend/utils/logger';
 
@@ -144,8 +145,16 @@ export async function POST(request: NextRequest) {
 
     const holidayById = new Map(holidayPlan?.plan.map((p) => [p.recipient.id, p]) ?? []);
 
+    let undeliverable = 0;
+
     for (const player of eligible) {
       const playerEmail = player.email;
+
+      // Skip predictable bounces before any send (GR row 346134).
+      if (!(await checkEmailDeliverable(playerEmail, 'lifecycle')).ok) {
+        undeliverable++;
+        continue;
+      }
 
       try {
         if (emailType === 'holiday-greeting') {
@@ -205,7 +214,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    logger.info('BULK_EMAIL', `Bulk ${emailType} done: ${sent} sent, ${failed} failed out of ${eligible.length}`);
+    logger.info('BULK_EMAIL', `Bulk ${emailType} done: ${sent} sent, ${failed} failed, ${undeliverable} undeliverable out of ${eligible.length}`);
 
     // ── Subscriber campaign sends ────────────────────────────────
     let subscribersSent: number | undefined;
@@ -219,6 +228,10 @@ export async function POST(request: NextRequest) {
       subscribersSent = 0;
 
       for (const sub of subscribers) {
+        if (!(await checkEmailDeliverable(sub.email, 'lifecycle')).ok) {
+          undeliverable++;
+          continue;
+        }
         try {
           const language = sub.language || 'en';
           const locale = language === 'en' ? 'en' : language;
@@ -268,6 +281,7 @@ export async function POST(request: NextRequest) {
       success: true,
       total: eligible.length,
       sent,
+      undeliverable,
       failed,
       ...(subscribersSent !== undefined && { subscribersSent, subscribersFailed }),
       errors: errors.length > 0 ? errors.slice(0, 20) : undefined,

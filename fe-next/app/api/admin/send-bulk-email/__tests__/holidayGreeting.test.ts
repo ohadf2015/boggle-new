@@ -7,6 +7,9 @@ const h = vi.hoisted(() => ({
   tokenUpdates: [] as string[],
 }));
 
+vi.mock('@/lib/email/deliverability', () => ({
+  checkEmailDeliverable: vi.fn(async () => ({ ok: true })),
+}));
 vi.mock('@/utils/supabase/server', () => ({
   createClient: vi.fn(async () => ({
     auth: { getUser: async () => ({ data: { user: { id: 'admin' } }, error: null }) },

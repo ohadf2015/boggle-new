@@ -7,7 +7,10 @@ vi.mock('@/lib/email', () => ({
 
 import { loadCampaignRecipients } from '../campaignRecipients';
 
-function admin(profiles: Record<string, unknown>[], authUsers: { id: string; email?: string }[], neqSpy = vi.fn()) {
+type AuthUser = { id: string; email?: string; email_confirmed_at?: string | null };
+const C = '2026-01-01T00:00:00Z';
+
+function admin(profiles: Record<string, unknown>[], authUsers: AuthUser[], neqSpy = vi.fn()) {
   return {
     from: () => ({
       select: () => ({
@@ -30,7 +33,7 @@ function admin(profiles: Record<string, unknown>[], authUsers: { id: string; ema
 
 describe('loadCampaignRecipients', () => {
   it('given 120 auth users, it reads every page instead of the first 50', async () => {
-    const users = Array.from({ length: 120 }, (_, i) => ({ id: `u${i}`, email: `u${i}@x.io` }));
+    const users = Array.from({ length: 120 }, (_, i) => ({ id: `u${i}`, email: `u${i}@x.io`, email_confirmed_at: C }));
     const profiles = users.map((u) => ({ id: u.id, daily_email_subscribed: true }));
     const result = await loadCampaignRecipients(admin(profiles, users) as never);
     expect(result.ok && result.recipients.length).toBe(120);
@@ -45,7 +48,7 @@ describe('loadCampaignRecipients', () => {
           { id: 'b', daily_email_subscribed: false },
           { id: 'c', daily_email_subscribed: null },
         ],
-        [{ id: 'a', email: 'a@x.io' }, { id: 'b', email: 'b@x.io' }],
+        [{ id: 'a', email: 'a@x.io', email_confirmed_at: C }, { id: 'b', email: 'b@x.io', email_confirmed_at: C }],
         neq
       ) as never
     );
@@ -57,10 +60,21 @@ describe('loadCampaignRecipients', () => {
     const result = await loadCampaignRecipients(
       admin(
         [{ id: 'a' }, { id: 't', is_test_account: true }],
-        [{ id: 'a', email: 'a@x.io' }, { id: 't', email: 't@lexiclash.test' }]
+        [{ id: 'a', email: 'a@x.io', email_confirmed_at: C }, { id: 't', email: 't@lexiclash.test', email_confirmed_at: C }]
       ) as never
     );
     expect(result.ok && result.recipients.map((r) => r.id)).toEqual(['a']);
+  });
+
+  it('given an unconfirmed address, it leaves that player out but still counts the address as registered', async () => {
+    const result = await loadCampaignRecipients(
+      admin(
+        [{ id: 'a' }, { id: 'u' }],
+        [{ id: 'a', email: 'a@x.io', email_confirmed_at: C }, { id: 'u', email: 'typo@gmial.com', email_confirmed_at: null }]
+      ) as never
+    );
+    expect(result.ok && result.recipients.map((r) => r.id)).toEqual(['a']);
+    expect(result.ok && [...result.registeredEmails]).toContain('typo@gmial.com');
   });
 
   it('given the auth listing fails, it reports an error instead of an empty audience', async () => {

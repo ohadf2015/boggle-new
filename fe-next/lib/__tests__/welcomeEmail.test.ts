@@ -1,5 +1,9 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 
+vi.mock('@/lib/email/deliverability', () => ({
+  checkEmailDeliverable: vi.fn(async () => ({ ok: true })),
+}));
+
 // Mock Resend. NOTE: getResendClient() does `new Resend(...)`, so the mock impl
 // MUST be a regular function (arrow functions can't be used with `new`).
 vi.mock('resend', () => ({
@@ -211,6 +215,16 @@ describe('sendWelcomeEmailToUser', () => {
       await sendWelcomeEmailToUser('user-123', { email: 'custom@example.com' });
 
       expect(mockSupabase.auth.admin.getUserById).not.toHaveBeenCalled();
+    });
+
+    it('given an address that would bounce, it sends nothing and keeps the claim so it is not retried', async () => {
+      const { checkEmailDeliverable } = await import('@/lib/email/deliverability');
+      vi.mocked(checkEmailDeliverable).mockResolvedValueOnce({ ok: false, reason: 'typo_domain' });
+
+      const result = await sendWelcomeEmailToUser('user-123', { email: 'kid@gmial.com' });
+
+      expect(checkEmailDeliverable).toHaveBeenCalledWith('kid@gmial.com', 'lifecycle');
+      expect(result).toEqual({ sent: false, reason: 'undeliverable' });
     });
 
     it('fetches email from auth.getUser when opts.email not provided', async () => {

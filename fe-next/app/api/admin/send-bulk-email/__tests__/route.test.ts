@@ -19,6 +19,10 @@ const {
 }));
 
 // ── Module mocks ───────────────────────────────────────────────────
+const { mockDeliverable } = vi.hoisted(() => ({ mockDeliverable: vi.fn(async (_e: string, _s: string) => ({ ok: true })) }));
+vi.mock('@/lib/email/deliverability', () => ({
+  checkEmailDeliverable: mockDeliverable,
+}));
 vi.mock('resend', () => ({
   Resend: class MockResend {
     emails = { send: vi.fn().mockResolvedValue({ data: { id: 'mock-id' }, error: null }) };
@@ -120,7 +124,7 @@ function setupPlayers(
   });
 
   mockAdminListUsers.mockResolvedValue({
-    data: { users: players.map(p => ({ id: p.id, email: p.email })) },
+    data: { users: players.map(p => ({ id: p.id, email: p.email, email_confirmed_at: '2026-01-01T00:00:00Z' })) },
     error: null,
   });
 }
@@ -206,6 +210,25 @@ describe('POST /api/admin/send-bulk-email', () => {
     expect(mockSendToPlayer).toHaveBeenCalledTimes(1);
     expect(mockSendToPlayer).toHaveBeenCalledWith('subscribed@test.com', 'blast');
     expect(mockSendToPlayer).not.toHaveBeenCalledWith('unsubscribed@test.com', 'blast');
+  });
+
+  it('skips a player whose address would bounce and counts it as undeliverable', async () => {
+    setupAdminAuth();
+    setupPlayers([
+      { id: 'p-ok', email: 'ok@test.com' },
+      { id: 'p-typo', email: 'typo@gmial.com' },
+    ]);
+    mockDeliverable.mockImplementation(async (e: string) =>
+      e.endsWith('@gmial.com') ? ({ ok: false, reason: 'typo_domain' } as never) : { ok: true });
+
+    const res = await POST(makeRequest({ emailType: 'game-mode-announcement', mode: 'blast' }));
+    const json = await res.json();
+
+    expect(mockDeliverable).toHaveBeenCalledWith('typo@gmial.com', 'lifecycle');
+    expect(json.sent).toBe(1);
+    expect(json.undeliverable).toBe(1);
+    expect(mockSendToPlayer).not.toHaveBeenCalledWith('typo@gmial.com', 'blast');
+    mockDeliverable.mockImplementation(async () => ({ ok: true }));
   });
 
   it('dryRun includes subscriber count when includeSubscribers=true', async () => {

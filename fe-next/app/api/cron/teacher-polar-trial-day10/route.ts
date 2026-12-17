@@ -215,7 +215,7 @@ export async function POST(request: NextRequest) {
               trialExpiresAt: sub.current_period_end!,
               daysLeft,
             });
-        const result = await sendEmail({ to: access.email, subject: tpl.subject, html: tpl.html });
+        const result = await sendEmail({ to: access.email, subject: tpl.subject, html: tpl.html, stream: 'lifecycle' });
         if (!result.ok) {
           failed++;
           logger.error(`[Polar Day10] send failed for ${sub.user_id}: ${result.error}`);

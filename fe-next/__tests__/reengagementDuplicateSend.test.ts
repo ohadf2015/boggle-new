@@ -2,6 +2,9 @@ import { vi, describe, test, expect, beforeEach, type Mock } from 'vitest';
 
 const { send } = vi.hoisted(() => ({ send: vi.fn() }));
 
+vi.mock('@/lib/email/deliverability', () => ({
+  checkEmailDeliverable: vi.fn(async () => ({ ok: true })),
+}));
 vi.mock('@/lib/email', () => ({
   getSupabaseAdmin: vi.fn(),
   withTimeout: vi.fn((p: Promise<unknown>) => p),
@@ -83,7 +86,7 @@ function makeDb(stamp: string | null, opts: { updateError?: string } = {}) {
     from,
     auth: {
       admin: {
-        listUsers: async () => ({ data: { users: [{ id: 'user-1', email: 'a@example.com' }] }, error: null }),
+        listUsers: async () => ({ data: { users: [{ id: 'user-1', email: 'a@example.com', email_confirmed_at: '2026-01-01T00:00:00Z' }] }, error: null }),
       },
     },
   });

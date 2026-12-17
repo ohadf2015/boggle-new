@@ -68,7 +68,7 @@ async function main() {
       locale: row.locale,
       newExpiresAt,
     });
-    const result = await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html });
+    const result = await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html, stream: 'lifecycle' });
     if (!result.ok) {
       failed++;
       console.error(`  EMAIL FAILED ${row.email}: ${result.error} (extension stands)`);

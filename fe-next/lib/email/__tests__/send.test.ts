@@ -7,6 +7,9 @@ vi.mock('resend', () => ({
   },
 }));
 
+const { mockDeliverable } = vi.hoisted(() => ({ mockDeliverable: vi.fn() }));
+vi.mock('../deliverability', () => ({ deliverableRecipients: mockDeliverable }));
+
 import { sendEmail } from '../send';
 
 describe('sendEmail — Resend call cap', () => {
@@ -14,6 +17,8 @@ describe('sendEmail — Resend call cap', () => {
 
   beforeEach(() => {
     mockSend.mockReset();
+    mockDeliverable.mockReset();
+    mockDeliverable.mockImplementation(async (to: string | string[]) => (Array.isArray(to) ? to : [to]));
     process.env.RESEND_API_KEY = 'test_key';
   });
   afterEach(() => {
@@ -56,5 +61,26 @@ describe('sendEmail — Resend call cap', () => {
     const res = await resultPromise;
     expect(res.ok).toBe(false);
     expect(res.error).toMatch(/timed out/i);
+  });
+
+  it('given an undeliverable address, it makes no Resend call and reports a skip', async () => {
+    mockDeliverable.mockResolvedValue([]);
+    const res = await sendEmail({ to: 'a@nowhere.invalid', subject: 'hi', html: '<p>hi</p>' });
+    expect(mockSend).not.toHaveBeenCalled();
+    expect(res).toEqual({ ok: false, error: 'undeliverable address', skipped: true });
+  });
+
+  it('sends only to the deliverable recipients and checks the stream asked for', async () => {
+    mockSend.mockResolvedValue({ data: { id: 'em4' }, error: null });
+    mockDeliverable.mockResolvedValue(['a@b.org']);
+    await sendEmail({ to: ['a@b.org', 'x@gmial.com'], subject: 'hi', html: '<p>hi</p>', stream: 'lifecycle' });
+    expect(mockDeliverable).toHaveBeenCalledWith(['a@b.org', 'x@gmial.com'], 'lifecycle');
+    expect(mockSend.mock.calls[0][0].to).toEqual(['a@b.org']);
+  });
+
+  it('defaults to the transactional stream', async () => {
+    mockSend.mockResolvedValue({ data: { id: 'em5' }, error: null });
+    await sendEmail({ to: 'a@b.org', subject: 'hi', html: '<p>hi</p>' });
+    expect(mockDeliverable).toHaveBeenCalledWith('a@b.org', 'transactional');
   });
 });

@@ -3,6 +3,7 @@ import logger from '@/utils/logger';
 import { captureApiError } from '@/utils/sentry';
 import { getPostHogServer } from '@/lib/posthog';
 import { getSupabaseAdmin } from '@/lib/admin/server';
+import { checkEmailDeliverable } from '@/lib/email/deliverability';
 
 // Timeout for external email service calls (prevents indefinite hangs)
 const EMAIL_SERVICE_TIMEOUT_MS = 15_000; // 15 seconds
@@ -74,8 +75,14 @@ export async function POST(request: NextRequest) {
 
     // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email)) {
+    if (!email || typeof email !== 'string' || !emailRegex.test(email)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
+    }
+    // This list only gets campaign mail, so a typo domain or one that takes no
+    // mail is refused here instead of bouncing later (GR row 346134).
+    const deliverable = await checkEmailDeliverable(email, 'lifecycle');
+    if (!deliverable.ok) {
+      return NextResponse.json({ error: 'Invalid email address', reason: deliverable.reason }, { status: 400 });
     }
 
     // Option 1: Mailchimp Integration (if configured)

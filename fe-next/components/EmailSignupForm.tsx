@@ -64,6 +64,10 @@ export function EmailSignupForm({ className }: EmailSignupFormProps) {
           timestamp: Date.now(),
         }),
       });
+      if (response.status === 400) {
+        setError(t('validation.invalidEmail'));
+        return;
+      }
       if (!response.ok) throw new Error('Subscription failed');
       socialEvents.completeRegistration(email);
       setSubmitted(true);

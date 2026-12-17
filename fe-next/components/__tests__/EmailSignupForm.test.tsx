@@ -89,6 +89,21 @@ describe('EmailSignupForm', () => {
     });
   });
 
+  it('given the server refuses the address (typo domain, no mail server), it asks for a valid email instead of a generic failure', async () => {
+    (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({ ok: false, status: 400 });
+    const user = userEvent.setup();
+    render(<EmailSignupForm />);
+
+    await user.type(screen.getByPlaceholderText('email.placeholder'), 'kid@gmial.com');
+    await user.click(screen.getByRole('button', { name: 'email.submit' }));
+
+    await waitFor(() => {
+      expect(mockT).toHaveBeenCalledWith('validation.invalidEmail');
+    });
+    expect(mockT).not.toHaveBeenCalledWith('error.subscriptionFailed');
+    expect(screen.queryByText('email.successTitle')).not.toBeInTheDocument();
+  });
+
   it('returns null on CrazyGames platform', () => {
     mockIsCrazyGames.mockReturnValueOnce(true);
     const { container } = render(<EmailSignupForm />);
