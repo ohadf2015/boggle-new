@@ -35,6 +35,9 @@ export async function loadCampaignRecipients(
     return { ok: false, error: `Failed to fetch players: ${error.message}` };
 
   const emailById = new Map<string, string>();
+  // Campaigns go only to confirmed addresses: an unconfirmed one may never have
+  // taken mail, and each bounce counts toward Resend's pause limit (GR row 346134).
+  const confirmedIds = new Set<string>();
   for (let page = 1; page <= MAX_AUTH_PAGES; page++) {
     const { data, error: listError } = await admin.auth.admin.listUsers({
       page,
@@ -46,7 +49,11 @@ export async function loadCampaignRecipients(
         error: `Failed to list auth users: ${listError.message}`,
       };
     const users = data?.users ?? [];
-    for (const u of users) if (u.email) emailById.set(u.id, u.email);
+    for (const u of users) {
+      if (!u.email) continue;
+      emailById.set(u.id, u.email);
+      if (u.email_confirmed_at) confirmedIds.add(u.id);
+    }
     if (users.length < AUTH_PAGE_SIZE) break;
   }
 
@@ -61,6 +68,7 @@ export async function loadCampaignRecipients(
     .filter(
       (p) =>
         emailById.has(p.id) &&
+        confirmedIds.has(p.id) &&
         !p.is_test_account &&
         !isUnsubscribedFromCampaigns(p),
     )

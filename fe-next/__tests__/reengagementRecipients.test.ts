@@ -14,6 +14,9 @@
 
 import { vi, describe, test, expect, beforeEach, type Mock } from 'vitest';
 
+vi.mock('@/lib/email/deliverability', () => ({
+  checkEmailDeliverable: vi.fn(async () => ({ ok: true })),
+}));
 vi.mock('@/lib/email', () => ({
   getSupabaseAdmin: vi.fn(),
   withTimeout: vi.fn((p: Promise<unknown>) => p),
@@ -44,7 +47,7 @@ interface QueryStub {
  * is consumed (so a second `from('daily_word_hunt_attempts')` hits the next
  * stub for that table).
  */
-function makeSupabase(stubs: QueryStub[], authUsers: { id: string; email: string }[]) {
+function makeSupabase(stubs: QueryStub[], authUsers: { id: string; email: string; email_confirmed_at?: string | null }[]) {
   const queue = [...stubs];
 
   const buildChain = (table: string) => {
@@ -78,7 +81,7 @@ function makeSupabase(stubs: QueryStub[], authUsers: { id: string; email: string
     auth: {
       admin: {
         listUsers: vi.fn().mockResolvedValue({
-          data: { users: authUsers },
+          data: { users: authUsers.map((u) => ({ email_confirmed_at: '2026-01-01T00:00:00Z', ...u })) },
           error: null,
         }),
       },
@@ -145,6 +148,22 @@ describe('getReengagementRecipients — any-game gate', () => {
 
     expect(recipients).toHaveLength(1);
     expect(recipients[0].email).toBe('test@example.com');
+  });
+
+  test('leaves out an address that was never confirmed (GR row 346134)', async () => {
+    const supa = makeSupabase(
+      [
+        { table: 'profiles', data: [baseProfile] },
+        { table: 'daily_word_hunt_attempts', data: null },
+        { table: 'daily_word_wheel_attempts', data: null },
+        { table: 'player_engagement', data: null },
+        { table: 'daily_word_hunt_attempts', data: [{ player_id: 'user-1' }] },
+      ],
+      [{ id: 'user-1', email: 'typo@studnets.example.edu', email_confirmed_at: null }],
+    );
+    mockGetSupabaseAdmin.mockReturnValue(supa);
+
+    expect(await getReengagementRecipients()).toEqual([]);
   });
 
   test('includes users whose only daily play was Word Wheel (not Word Hunt)', async () => {

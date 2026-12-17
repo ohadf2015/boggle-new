@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
           locale: row.locale,
           newExpiresAt,
         });
-        const result = await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html });
+        const result = await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html, stream: 'lifecycle' });
         if (!result.ok) {
           failed++;
           // The extension stands either way — it is the part that helps them.

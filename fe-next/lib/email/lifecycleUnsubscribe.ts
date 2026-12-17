@@ -105,6 +105,7 @@ export function sendLifecycleEmail({ to, subject, html, locale, token, replyTo }
     subject,
     html: withUnsubscribeFooter(html, url, locale),
     replyTo,
+    stream: 'lifecycle',
     headers: {
       'List-Unsubscribe': `<${url}>`,
       'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

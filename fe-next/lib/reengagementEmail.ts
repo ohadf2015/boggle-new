@@ -23,6 +23,7 @@ import {
 } from './reengagementEnrichment';
 
 import logger from '@/backend/utils/logger';
+import { checkEmailDeliverable } from '@/lib/email/deliverability';
 
 // Re-export template functions for backward compatibility
 export {
@@ -264,8 +265,9 @@ export async function getReengagementRecipients(): Promise<ReengagementRecipient
     });
     if (authError) return [];
     const users = authUsers?.users ?? [];
-    for (const user of users as { id: string; email?: string }[]) {
-      if (user.email) emailMap.set(user.id, user.email);
+    // Only confirmed addresses: an unconfirmed one may never have taken mail (GR row 346134).
+    for (const user of users as { id: string; email?: string; email_confirmed_at?: string | null }[]) {
+      if (user.email && user.email_confirmed_at) emailMap.set(user.id, user.email);
     }
     if (users.length < AUTH_LIST_PAGE_SIZE) break;
   }
@@ -541,6 +543,12 @@ export async function sendReengagementEmail(
     30000,
     'Email render timed out after 30 seconds'
   );
+
+  const deliverable = await checkEmailDeliverable(recipient.email, 'lifecycle');
+  if (!deliverable.ok) {
+    logger.info('EMAIL', `Reengagement skipped for ${recipient.id}: undeliverable address (${deliverable.reason})`);
+    return { success: false, error: 'Undeliverable address' };
+  }
 
   const claim = await claimReengagementSend(supabase, recipient.id);
   if (claim.status === 'already-sent') {

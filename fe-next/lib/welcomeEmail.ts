@@ -17,6 +17,7 @@ import {
 } from '@/lib/email';
 import { playerWelcome } from '@/lib/email/templates/playerWelcome';
 import { getWelcomeEmailModes } from '@/lib/email/welcomeModes';
+import { checkEmailDeliverable } from '@/lib/email/deliverability';
 
 /**
  * Get or create Resend client. Lazy initialization to support testing.
@@ -123,6 +124,14 @@ export async function sendWelcomeEmailToUser(
         .update({ welcome_email_sent_at: null })
         .eq('id', userId);
       return { sent: false, reason: 'no_email' };
+    }
+
+    // A predictable bounce (bad domain, typo of a big mailbox) is not sent; the
+    // claim stays so a later sign-in does not retry it (GR row 346134).
+    const deliverable = await checkEmailDeliverable(email, 'lifecycle');
+    if (!deliverable.ok) {
+      logger.info('EMAIL', `Welcome email: undeliverable address for user ${userId} (${deliverable.reason})`);
+      return { sent: false, reason: 'undeliverable' };
     }
 
     // Step 5: Determine language

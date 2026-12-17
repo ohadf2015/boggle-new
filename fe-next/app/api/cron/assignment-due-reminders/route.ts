@@ -205,7 +205,7 @@ export async function POST(request: NextRequest) {
           hasPro: proUserIds.has(plan.teacherId),
           canOpenReport: proUserIds.has(plan.teacherId) || liveTrialIds.has(plan.teacherId),
         });
-        const result = await sendEmail({ to: teacher.email, subject: tpl.subject, html: tpl.html });
+        const result = await sendEmail({ to: teacher.email, subject: tpl.subject, html: tpl.html, stream: 'lifecycle' });
         if (!result.ok) {
           failed += 1;
           logger.error(`[Assignment Due] send failed for ${teacher.email}: ${result.error}`);
