@@ -24684,6 +24684,15 @@ const ja = {
       "codePending": "クラスを作るとコードが表示されます"
     },
     "host": {
+      "boardFit": {
+        "title": "{total}語のうち約{fit}語が1つの盤面に入ります",
+        "body": "長い単語は文字盤にほとんど入らないため、生徒が見つけられないことがあります。",
+        "longLabel": "ほとんど入らない単語",
+        "more": "ほか{count}語",
+        "quiz": "代わりに語彙クイズで遊ぶ",
+        "bigBoard": "大きい盤面を使う",
+        "keep": "このゲームのままにする"
+      },
       "roundGroup": "ラウンド",
       "moreGames": "ほかのゲーム",
       "rivalsOff": "ライバル対決なし",

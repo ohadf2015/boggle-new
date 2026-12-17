@@ -73,6 +73,9 @@ export type EducationGrowthEvent =
   | 'lesson_planned'
   | 'lesson_plan_invite_added'
   | 'lesson_plan_link_copied'
+  // Host lobby: the picked board game can't hold most of the list (components/education/lobby/LobbyBoardFitNote.tsx).
+  | 'lobby_board_fit_viewed'
+  | 'lobby_board_fit_completed'
   // Same class, same time (lib/education/repeatClassTelemetry.ts): Home nudge shown/clicked, email/home link landed.
   | 'repeat_class_nudge_shown'
   | 'repeat_class_nudge_clicked'

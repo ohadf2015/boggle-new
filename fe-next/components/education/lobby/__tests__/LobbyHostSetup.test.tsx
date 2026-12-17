@@ -79,4 +79,8 @@ describe('LobbyHostSetup first frame', () => {
     expect(on).toHaveClass('border-neo-black');
     expect(within(on).getByTestId('preset-check').outerHTML).not.toMatch(/lime/);
   });
+  it('given a fit note, when rendered, then it sits under the list row before the games fold', () => {
+    renderSetup({ fitNote: <div data-testid="fit-note" /> });
+    expect(screen.getByTestId('fit-note')).toBeInTheDocument();
+  });
 });

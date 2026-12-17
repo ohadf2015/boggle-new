@@ -24696,6 +24696,15 @@ const es = {
       "codePending": "Tu código aparece cuando creas la clase"
     },
     "host": {
+      "boardFit": {
+        "title": "Unas {fit} de tus {total} palabras caben en un tablero",
+        "body": "Las palabras largas casi nunca caben en un tablero de letras, así que puede que tus estudiantes no las vean.",
+        "longLabel": "Palabras que casi nunca caben",
+        "more": "+{count} más",
+        "quiz": "Jugar Quiz de vocabulario",
+        "bigBoard": "Usar el tablero grande",
+        "keep": "Mantener este juego"
+      },
       "roundGroup": "Ronda",
       "moreGames": "Más juegos",
       "rivalsOff": "sin duelos",
