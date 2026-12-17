@@ -143,6 +143,8 @@ export function isWordOnBoard(word: string, letterGrid: LetterGrid, language: La
 
 // Maximum number of board generation attempts
 const MAX_BOARD_GENERATION_ATTEMPTS = 5;
+// Rounds of both deal orders compared for lesson-word coverage before taking the best verified board.
+const COVERAGE_ROUNDS = 2;
 
 // ==========================================
 // Grid Generation
@@ -161,22 +163,32 @@ export function generateTableWithEmbeddedWords(
   const cleanedWords = wordsToEmbed.map(w => boardSeedWord(w, language)).filter(w => /^\p{L}{2,}$/u.test(w));
 
   const sortedWords = [...cleanedWords].sort((a, b) => b.length - a.length);
+  // Longest-first alone lets two or three long terms fill the board and crowd out the rest of the list.
+  const shortestFirst = [...sortedWords].reverse();
 
   const totalCells = rows * cols;
   const targetWords = Math.min(sortedWords.length, Math.max(4, Math.floor(totalCells / 3)));
   const lettersArray = typeof letters === 'string' ? letters.split('') : letters;
 
-  // Try multiple times to generate a valid board
+  // Try both orders a few times and keep the verified board that carries the most lesson words.
+  let best: { grid: LetterGrid; count: number } | null = null;
   for (let attempt = 0; attempt < MAX_BOARD_GENERATION_ATTEMPTS; attempt++) {
-    const result = attemptGenerateBoard(rows, cols, sortedWords, targetWords, lettersArray, language);
+    // Once a verified board is in hand, two rounds of both orders are enough; more only costs deal time.
+    if (best && attempt >= COVERAGE_ROUNDS) break;
+    for (const order of [sortedWords, shortestFirst]) {
+      const result = attemptGenerateBoard(rows, cols, order, targetWords, lettersArray, language);
 
-    // Verify that embedded words can actually be found on the board
-    const missingWords = result.embeddedWords.filter(word => !isWordOnBoard(word, result.grid, language));
+      // Verify that embedded words can actually be found on the board
+      const missingWords = result.embeddedWords.filter(word => !isWordOnBoard(word, result.grid, language));
+      if (missingWords.length > 0) continue;
 
-    if (missingWords.length === 0) {
-      return result.grid;
+      if (!best || result.embeddedWords.length > best.count) {
+        best = { grid: result.grid, count: result.embeddedWords.length };
+      }
+      if (best.count >= targetWords) return best.grid;
     }
   }
+  if (best) return best.grid;
 
   // Fallback: generate a verified board
   return generateVerifiedBoard(rows, cols, sortedWords, lettersArray, language);
