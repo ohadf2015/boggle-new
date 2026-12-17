@@ -24,6 +24,9 @@ export const EDU_EVENTS = {
   // A student away from the class page (solo play) was shown, or tapped, their class's live game.
   studentLiveBannerShown: 'edu_student_live_banner_shown',
   studentLiveBannerJoin: 'edu_student_live_banner_join',
+  // A class join with no game open: the student waited on the join screen, then was moved into the game.
+  classWaitShown: 'edu_class_wait_shown',
+  classWaitGameFound: 'edu_class_wait_game_found',
 } as const;
 
 export type EduEventName = (typeof EDU_EVENTS)[keyof typeof EDU_EVENTS];

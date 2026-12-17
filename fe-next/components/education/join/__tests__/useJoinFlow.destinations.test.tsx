@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+// The waiting panel listens on the class socket; no socket in jsdom.
+vi.mock('@/hooks/useActiveClassroomGame', () => ({ useActiveClassroomGame: () => ({ activeGame: null, socket: null, isConnected: false, error: null }) }));
 vi.mock('../endedJoinCode', () => ({ isEndedJoinCode: async () => false, endedJoinCodeStatus: async () => 'not_ended' }));
 import { renderHook, act } from '@testing-library/react';
 
@@ -54,10 +56,22 @@ describe('useJoinFlow destinations', () => {
     expect(pushMock).toHaveBeenCalledWith(`/en/education/live?room=${CODE}`);
   });
 
-  it('a join that resolves to no game leaves for the class view (?class=open) and keeps the fallback CTA state', async () => {
+  it('a join that resolves to no game stays on the join screen in the waiting state (no navigation)', async () => {
     const hook = await submitWith({ success: true, gameCode: null, classroomId: 'c1' });
-    expect(pushMock).toHaveBeenCalledWith('/en/student?class=open');
+    expect(pushMock).not.toHaveBeenCalled();
     expect(hook.result.current.joined).toEqual({ classroomId: 'c1', alreadyMember: false });
+  });
+
+  it('a join off a just-ended game waits for the next one, marked as ended', async () => {
+    const hook = await submitWith({ success: true, classroomId: 'c1', endedSessionCode: true });
+    expect(pushMock).not.toHaveBeenCalled();
+    expect(hook.result.current.joined).toEqual({ classroomId: 'c1', alreadyMember: false, endedSession: true });
+  });
+
+  it('an ended game that is not tied to a class shows the ended state', async () => {
+    const hook = await submitWith({ success: true, endedSessionCode: true });
+    expect(pushMock).not.toHaveBeenCalled();
+    expect(hook.result.current.ended).toBe(true);
   });
 
   it('a full classroom stays on the join form with an inline error and never navigates', async () => {

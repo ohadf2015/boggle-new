@@ -19968,6 +19968,10 @@ const sv = {
           "successGame": "Tar dig in i spelet…",
           "yourClass": "Din klass",
           "findingAssignment": "Letar upp din uppgift…",
+          "waitHeadline": "Väntar på din lärare",
+          "waitSub": "Håll sidan öppen. Du hoppar in i spelet så fort din lärare startar det.",
+          "waitMeanwhile": "Medan du väntar",
+          "waitEnded": "Det spelet tog precis slut. Du är med i klassen, så du är med i nästa.",
           "retypeCode": "Skriv koden igen"
         },
         "heroLine": "Fråga din lärare om klasskoden",

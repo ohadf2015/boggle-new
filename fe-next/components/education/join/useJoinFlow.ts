@@ -13,7 +13,6 @@ import { useJoinTargetLookup } from './useJoinTargetLookup';
 import { joinFailure } from './joinFailure';
 import { setStoredUsername } from '@/utils/profileStorage';
 import { joinSuccessHref } from '@/lib/navigation/eduExitTargets';
-import { joinClassHref } from './joinDestinations';
 import type { JoinFlowState, JoinStep, JoinedClassroom, OwnClassRefusal } from './joinFlowState';
 
 export type { JoinFlowState, JoinStep, JoinedClassroom } from './joinFlowState';
@@ -284,31 +283,16 @@ export function useJoinFlow(
               source,
               ...(result.seatReclaimed ? { seatReclaimed: true } : {}),
             });
-            if (result.endedSessionCode && !result.gameCode) {
-              // Enrolled off the ended game: the class page auto-joins them into the next room.
-              if (result.classroomId) {
-                toast(t('education.student.gameEnded.nextGameToast'), { duration: 6000 });
-                router.push(joinClassHref(language));
-                return;
-              }
+            if (result.endedSessionCode && !result.gameCode && !result.classroomId) {
               setEnded(true);
               return;
             }
             const keptName = result.displayName || trimmedName;
             if (keptName) setStoredUsername(keptName);
 
-            // A live game code walks straight into the room; a roster join leaves for the class
-            // view, with `joined` kept as the fallback panel if the push is skipped.
             const targetGameCode =
               result.gameCode ||
-              (target?.verdict === 'game' ? target.gameCode || trimmedCode : null);
-            if (!targetGameCode) toast.success(t('education.student.join.success'));
-            if (!targetGameCode && result.classroomId) {
-              setJoined({
-                classroomId: result.classroomId,
-                alreadyMember: !!result.alreadyMember,
-              });
-            }
+              (!result.endedSessionCode && target?.verdict === 'game' ? target.gameCode || trimmedCode : null);
 
             if (onSuccessBeforeNavigation) {
               try {
@@ -320,7 +304,24 @@ export function useJoinFlow(
               }
             }
 
-            router.push(joinSuccessHref(language, targetGameCode));
+            // A live game walks straight into the room.
+            if (targetGameCode) {
+              router.push(joinSuccessHref(language, targetGameCode));
+              return;
+            }
+            // No game open yet (or the one behind this code just ended): STAY on this screen and
+            // wait for the teacher's next game, which moves them in on its own. Dec 17: 21 of 23
+            // students sent to the class view instead never reached the game the teacher opened.
+            if (result.classroomId) {
+              setJoined({
+                classroomId: result.classroomId,
+                alreadyMember: !!result.alreadyMember,
+                ...(result.endedSessionCode ? { endedSession: true } : {}),
+              });
+              return;
+            }
+            toast.success(t('education.student.join.success'));
+            router.push(joinSuccessHref(language, null));
             return;
           }
 

@@ -25,6 +25,8 @@ const { mockJoin, mockResolve, mockUseAuth, mockPush, mockToast, mockSetStoredUs
   mockSetStoredUsername: vi.fn(),
 }));
 
+// The waiting panel listens on the class socket; no socket in jsdom.
+vi.mock('@/hooks/useActiveClassroomGame', () => ({ useActiveClassroomGame: () => ({ activeGame: null, socket: null, isConnected: false, error: null }) }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush }) }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({
@@ -225,11 +227,12 @@ describe('<JoinFlow> — submitting', () => {
     });
   });
 
-  it('sends a roster joiner to the class view, keeping the next-assignment Play CTA as fallback', async () => {
+  it('keeps a roster joiner with no game open on the waiting panel, with the next assignment below it', async () => {
     mockJoin.mockResolvedValue({ success: true, classroomId: 'c1' });
     await join();
     expect(await screen.findByTestId('join-success-panel')).toBeInTheDocument();
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/en/student?class=open'));
+    expect(await screen.findByTestId('join-class-waiting-card')).toHaveTextContent('education.student.join.flow.waitHeadline');
+    expect(mockPush).not.toHaveBeenCalled();
   });
 
   it('passes the guest nickname through', async () => {

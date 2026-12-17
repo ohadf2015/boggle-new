@@ -3,13 +3,13 @@
 import { useEffect, useRef } from 'react';
 import { PartyPopper } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { JoinNextAssignmentCta } from './JoinNextAssignmentCta';
+import { JoinClassWaiting } from './JoinClassWaiting';
 import { JoinWaitingCard } from './JoinWaitingCard';
 
 const K = 'education.student.join';
 
 type JoinSuccessPanelProps =
-  | { mode: 'class'; classroomId: string; alreadyMember: boolean; label?: string }
+  | { mode: 'class'; classroomId: string; alreadyMember: boolean; endedSession?: boolean; label?: string }
   | { mode: 'game'; label?: string; name?: string };
 
 /** Where the student landed and what happens next — focused on arrival. */
@@ -49,10 +49,7 @@ export function JoinSuccessPanel(props: JoinSuccessPanelProps) {
           </p>
         </>
       ) : (
-        <>
-          <p className="font-neo-body text-base font-bold text-edu-ink lg:text-lg">{t(`${K}.flow.joinedSub`)}</p>
-          <JoinNextAssignmentCta classroomId={props.classroomId} />
-        </>
+        <JoinClassWaiting classroomId={props.classroomId} endedSession={props.endedSession} />
       )}
     </div>
   );

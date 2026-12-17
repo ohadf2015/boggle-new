@@ -2,10 +2,12 @@ import type { JoinTarget } from './joinTarget';
 
 export type JoinStep = 'code' | 'name';
 
-/** A roster join that stayed on this screen instead of leaving for the hub. */
+/** A class join with no game open: the student stays on this screen and waits for the teacher's game. */
 export interface JoinedClassroom {
   classroomId: string;
   alreadyMember: boolean;
+  /** The game behind the code they used had just ended; they wait for the next one. */
+  endedSession?: boolean;
 }
 
 export interface OwnClassRefusal {
@@ -33,7 +35,7 @@ export interface JoinFlowState {
   formErrorKey: string | null;
   nameError: boolean;
   suggestedName: string | null;
-  /** After a roster join: the fallback success panel while the push to the class view is in flight. */
+  /** After a class join with no game open: the waiting panel that moves them in when the game starts. */
   joined: JoinedClassroom | null;
   /** The game behind this code is over: retrying it can only fail. */
   ended: boolean;
