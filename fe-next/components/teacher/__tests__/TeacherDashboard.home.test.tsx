@@ -281,17 +281,11 @@ describe('Teacher Home', () => {
     expect(screen.queryByTestId('dashboard-pro-offer')).not.toBeInTheDocument();
   });
 
-  it('Given no class game yet, Then the win-back waits and does not suppress other asks', () => {
+  it('Given a win-back passed in, Then it shows even when this month has no live game (the page decides when to offer it)', () => {
     week = { status: 'ready', summary: { gamesPlayed: 0, totalStudents: 0, activeClasses: 0, lastPlayedAt: {} } };
     render(<TeacherDashboard winback={winback} />);
-    expect(screen.queryByTestId('winback-alert')).not.toBeInTheDocument();
-    expect(screen.getByTestId('dashboard-pro-offer')).toBeInTheDocument();
-  });
-
-  it('Given game history still loading or unreadable, Then the win-back is not shown', () => {
-    week = { status: 'error', summary: null };
-    render(<TeacherDashboard winback={winback} />);
-    expect(screen.queryByTestId('winback-alert')).not.toBeInTheDocument();
+    expect(screen.getByTestId('winback-alert')).toBeInTheDocument();
+    expect(screen.queryByTestId('dashboard-pro-offer')).not.toBeInTheDocument();
   });
 
   it('Given a Pro teacher, Then there is no Pro entry', () => {

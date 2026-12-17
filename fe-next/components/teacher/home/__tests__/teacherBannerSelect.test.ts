@@ -21,6 +21,7 @@ const base: TeacherBannerInput = {
   trialExpiringDismissed: false,
   approved: false,
   winbackDismissed: false,
+  ranClassGame: true,
 };
 const pick = (over: Partial<TeacherBannerInput>) => selectTeacherBanner({ ...base, ...over });
 
@@ -95,6 +96,14 @@ describe('selectTeacherBanner', () => {
   it('given an approved teacher who never started a trial, when picking, then the win-back shows until dismissed', () => {
     expect(pick({ approved: true })).toEqual({ kind: 'show', banner: 'winback' });
     expect(pick({ approved: true, winbackDismissed: true })).toEqual({ kind: 'none' });
+  });
+
+  it('given an approved teacher who has not run a real class game yet, when picking, then the trial offer waits', () => {
+    expect(pick({ approved: true, ranClassGame: false })).toEqual({ kind: 'none' });
+  });
+
+  it('given the class-game history could not be read, when picking, then the trial offer stays hidden', () => {
+    expect(pick({ approved: true, ranClassGame: null })).toEqual({ kind: 'none' });
   });
 
   it('given someone who was not approved, when picking, then no win-back', () => {

@@ -52,6 +52,7 @@ export function useTeacherBanner() {
     trialExpiringDismissed: expiring.dismissed,
     approved: access.latestRequest?.status === 'approved',
     winbackDismissed: winback.dismissed,
+    ranClassGame: pro.ranClassGame,
   });
 
   return {

@@ -49,6 +49,8 @@ export interface TeacherBannerInput {
   approved: boolean;
   /** Dismissed the never-tried recall. Stays dismissed. */
   winbackDismissed: boolean;
+  /** Ran a real class game (2+ players) at any time; null when the read failed. The trial offer waits for it. */
+  ranClassGame: boolean | null;
 }
 
 const show = (banner: TeacherBillingBanner): TeacherBannerSelection => ({ kind: 'show', banner });
@@ -74,6 +76,7 @@ export function selectTeacherBanner(s: TeacherBannerInput): TeacherBannerSelecti
   const polarOnTrial = polar.showLifecycleBanner;
   if (
     !s.pendingCheckout &&
+    s.ranClassGame === true &&
     teacherWinbackEligible({
       approved: s.approved,
       hasPro: s.hasPro,
