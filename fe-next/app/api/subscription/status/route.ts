@@ -197,6 +197,9 @@ export async function GET(request: NextRequest) {
 
     // The access trial and the class-game lookup chain (the second only matters once the
     // first finds a window), but that chain runs alongside everything else.
+    // Free teachers only: Home holds the trial offer until their first real class game.
+    const ranClassGameP: Promise<boolean | null> = subscription.has_pro ? Promise.resolve(null) : teacherRanClassGame(user.id);
+
     const accessP = (async () => {
       const accessTrialEnd = subscription.has_pro ? null : await accessTrialExpiryAny(user.id);
       const accessTrialLiveNow = accessTrialEnd !== null && Date.parse(accessTrialEnd) > Date.now();
@@ -204,7 +207,7 @@ export async function GET(request: NextRequest) {
       // instead of a countdown or "your trial has ended". Checkout eligibility is unchanged.
       const accessTrialWaiting =
         accessTrialEnd !== null && !onPolarTrial
-          ? isWaitingForFirstClassGame({ hasAccessWindow: true, ranClassGame: await teacherRanClassGame(user.id), onCardTrial: onPolarTrial })
+          ? isWaitingForFirstClassGame({ hasAccessWindow: true, ranClassGame: await ranClassGameP, onCardTrial: onPolarTrial })
           : false;
       return {
         accessTrialExpires: accessTrialLiveNow ? accessTrialEnd : null,
@@ -216,8 +219,8 @@ export async function GET(request: NextRequest) {
 
     const pendingP = subscription.has_pro ? Promise.resolve(NO_PENDING) : resolvePendingCheckout(user.id);
 
-    const [portalUrl, grant, trialUsed, access, pending] = await Promise.all([
-      portalUrlP, grantP, trialUsedP, accessP, pendingP, recordActiveP,
+    const [portalUrl, grant, trialUsed, access, pending, ranClassGame] = await Promise.all([
+      portalUrlP, grantP, trialUsedP, accessP, pendingP, ranClassGameP, recordActiveP,
     ]);
     const { accessTrialExpires, accessTrialEnded, accessTrialWaiting } = access;
 
@@ -236,6 +239,7 @@ export async function GET(request: NextRequest) {
       access_trial_expires: accessTrialExpires,
       access_trial_ended: accessTrialEnded,
       access_trial_waiting: accessTrialWaiting,
+      ran_class_game: ranClassGame,
       pending_checkout: pending.pending,
       pending_checkout_mode: pending.mode,
       pending_checkout_started_at: pending.startedAt,

@@ -91,6 +91,17 @@ describe('useTeacherPro', () => {
     expect(result.current.hasPro).toBe(false);
   });
 
+  it('passes on whether the teacher ran a real class game, and unknown stays unknown', async () => {
+    mockStatus({ has_pro: false, tier: 'free', ran_class_game: true });
+    const first = renderHook(() => useTeacherPro());
+    await waitFor(() => expect(first.result.current.loading).toBe(false));
+    expect(first.result.current.ranClassGame).toBe(true);
+    first.unmount();
+    mockStatus({ has_pro: false, tier: 'free' });
+    const second = renderHook(() => useTeacherPro());
+    await waitFor(() => expect(second.result.current.ranClassGame).toBeNull());
+  });
+
   it('never unlocks Pro on a network failure and stays unresolved instead of painting the paywall', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     try {

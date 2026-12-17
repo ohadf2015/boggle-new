@@ -112,5 +112,21 @@ describe('GET /api/subscription/status — access trial', () => {
     realRounds = null;
     expect((await (await GET(req())).json()).access_trial_waiting).toBe(false);
   });
-});
 
+  it('ran_class_game: true once a real class game ran, false before, null when the read fails', async () => {
+    checkTeacherSubscription.mockResolvedValue(free);
+    realRounds = 1;
+    expect((await (await GET(req())).json()).ran_class_game).toBe(true);
+    realRounds = 0;
+    expect((await (await GET(req())).json()).ran_class_game).toBe(false);
+    realRounds = null;
+    expect((await (await GET(req())).json()).ran_class_game).toBeNull();
+  });
+
+  it('ran_class_game is read for a free teacher with no access window too', async () => {
+    checkTeacherSubscription.mockResolvedValue(free);
+    accessRow = null;
+    realRounds = 3;
+    expect((await (await GET(req())).json()).ran_class_game).toBe(true);
+  });
+});

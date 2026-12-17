@@ -39,6 +39,8 @@ export interface TeacherProState {
   accessTrialWaiting?: boolean;
   /** A Polar trial was started. Hides the free-trial CTA after it ends. */
   trialUsed: boolean;
+  /** Ran a real class game (2+ players) at any time; null when unknown. Gates the trial offer on Home. */
+  ranClassGame: boolean | null;
   /** True only after a successful status read. A failure must not look like "never trialed". */
   known: boolean;
   /** The complimentary grant record, when Pro is (or was) a gift. */
@@ -60,7 +62,7 @@ export interface TeacherProState {
 }
 
 const FREE: Omit<TeacherProState, 'loading' | 'refresh'> = {
-  hasPro: false, source: 'polar', status: 'active', periodEnd: null, trialExpires: null, cancelAtPeriodEnd: false, cancelReason: null, accessTrialExpires: null, accessTrialEnded: false, accessTrialWaiting: false, trialUsed: false, known: false, grant: null, grantExpired: false, portalUrl: null, pendingCheckout: false, pendingCheckoutMode: null, pendingCheckoutStartedAt: null, checkoutAbandonReason: null,
+  hasPro: false, source: 'polar', status: 'active', periodEnd: null, trialExpires: null, cancelAtPeriodEnd: false, cancelReason: null, accessTrialExpires: null, accessTrialEnded: false, accessTrialWaiting: false, trialUsed: false, ranClassGame: null, known: false, grant: null, grantExpired: false, portalUrl: null, pendingCheckout: false, pendingCheckoutMode: null, pendingCheckoutStartedAt: null, checkoutAbandonReason: null,
 };
 
 const RETRY_MS = 1500;
@@ -80,6 +82,7 @@ function stateFrom(data: StatusBody): Omit<TeacherProState, 'loading' | 'refresh
     accessTrialEnded: data?.has_pro === true ? false : data?.access_trial_ended === true,
     accessTrialWaiting: data?.has_pro === true ? false : data?.access_trial_waiting === true,
     trialUsed: data?.trial_used === true || status === 'trialing',
+    ranClassGame: typeof data?.ran_class_game === 'boolean' ? data.ran_class_game : null,
     known: true,
     grant: (data?.grant as TeacherProGrant | null) ?? null,
     grantExpired: data?.grant_expired === true,

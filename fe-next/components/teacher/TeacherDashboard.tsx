@@ -132,8 +132,8 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
     assignmentRefreshKey: assign.open ? 'open' : 'closed',
     onOpenAssignment: () => assign.openWith(),
   });
-  // The trial recall waits for a first class game; unread history counts as none.
-  const alert = accountAlert ?? (Object.keys(week.summary?.lastPlayedAt ?? {}).length > 0 ? winback : undefined);
+  // The trial recall's timing (after the first real class game) is decided by the banner selector.
+  const alert = accountAlert ?? winback;
   const [lessonsOpen, setLessonsOpen] = useState(() => deepLink.reviewWords.length > 0);
   const welcomeKind = useCheckoutReturn(searchParams?.get('checkout') === 'success', pro);
 
