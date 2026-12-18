@@ -11,7 +11,7 @@ export interface HolidayCampaign {
 
 export const HOLIDAY_CAMPAIGNS: readonly HolidayCampaign[] = [
   { id: 'hanukkah-2026', holiday: 'hanukkah', date: '2026-12-04', until: '2026-12-04' },
-  { id: 'christmas-2026', holiday: 'christmas', date: '2026-12-18', until: '2026-12-24' },
+  { id: 'christmas-2026', holiday: 'christmas', date: '2026-12-18', until: '2026-12-18' },
 ];
 
 const SEND_FROM_HOUR = 10;
