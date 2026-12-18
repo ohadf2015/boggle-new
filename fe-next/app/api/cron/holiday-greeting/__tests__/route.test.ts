@@ -177,7 +177,7 @@ describe('cron holiday-greeting', () => {
     expect(h.ledger.has('il|hanukkah-2026')).toBe(true);
   });
 
-  it('given the daily quota is refused, it stops at that person and sends to the rest the next day, nobody twice', async () => {
+  it('given the daily quota is refused, it stops at that person, frees their claim and never mails them the next day', async () => {
     h.recipients = ['a', 'b', 'c', 'd'].map((id) => person(id, { country_code: 'GB' }));
     at('2026-12-18T10:00:00');
     h.send.mockResolvedValueOnce({ success: true }).mockResolvedValueOnce({ success: false, stop: true, error: 'quota' } as never);
@@ -188,8 +188,8 @@ describe('cron holiday-greeting', () => {
     expect(h.errors).toEqual([]);
 
     at('2026-12-19T10:00:00');
-    expect((await run()).campaigns['christmas-2026']).toMatchObject({ sent: 3, waiting: 0 });
-    expect(sentTo().map((c) => c.email)).toEqual(['a@x.io', 'b@x.io', 'b@x.io', 'c@x.io', 'd@x.io']);
+    expect((await run()).skipped).toBe('no-campaign');
+    expect(sentTo().map((c) => c.email)).toEqual(['a@x.io', 'b@x.io']);
   });
 
   it('given Resend never answered, it keeps the claim so the person cannot get it twice', async () => {

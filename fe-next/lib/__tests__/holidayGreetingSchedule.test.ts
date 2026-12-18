@@ -37,13 +37,18 @@ describe('isDueNow', () => {
     expect(isDueNow(hanukkah, il, utc('2026-12-04T12:00:00'))).toBe(false);
   });
 
-  it('catches up people held back by the mail cap on their next days, through Dec 24', () => {
+  it('given a campaign with later catch-up days, it is due on them and not after', () => {
     const uk = { country_code: 'GB', timezone: 'Europe/London' };
-    expect(isDueNow(christmas, uk, utc('2026-12-19T10:00:00'))).toBe(true);
-    expect(isDueNow(christmas, uk, utc('2026-12-24T13:59:00'))).toBe(true);
-    expect(isDueNow(christmas, uk, utc('2026-12-25T10:00:00'))).toBe(false);
-    expect(activeCampaigns(utc('2026-12-24T12:00:00')).map((c) => c.id)).toEqual(['christmas-2026']);
-    expect(activeCampaigns(utc('2026-12-25T02:00:00'))).toEqual([]);
+    const longer = { ...christmas, until: '2026-12-24' };
+    expect(isDueNow(longer, uk, utc('2026-12-19T10:00:00'))).toBe(true);
+    expect(isDueNow(longer, uk, utc('2026-12-24T13:59:00'))).toBe(true);
+    expect(isDueNow(longer, uk, utc('2026-12-25T10:00:00'))).toBe(false);
+  });
+
+  it('sends no Christmas greeting after Dec 18, so people the mail cap held back are left alone', () => {
+    const uk = { country_code: 'GB', timezone: 'Europe/London' };
+    expect(isDueNow(christmas, uk, utc('2026-12-19T10:00:00'))).toBe(false);
+    expect(activeCampaigns(utc('2026-12-19T02:00:00'))).toEqual([]);
   });
 
   it('given an Israeli player, Christmas is never due', () => {
