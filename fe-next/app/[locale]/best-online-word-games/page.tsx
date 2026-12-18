@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     q: 'Which word games respect your time?',
-    a: 'Wordle has zero ads (it lives behind the NYT paywall). LexiClash keeps ads minimal — a small banner and optional rewarded videos for bonuses, never interstitial pop-ups mid-game. Scrabble GO and Wordscapes hit you with full-screen ads constantly, sometimes every 30 seconds.',
+    a: 'Wordle has zero ads (it lives behind the NYT paywall). LexiClash shows ads on menus and results screens and sometimes between games, but not during a multiplayer round. It also has optional videos you can watch for a bonus. Scrabble GO and Wordscapes hit you with full-screen ads constantly, sometimes every 30 seconds.',
   },
   {
     q: 'What word games work in the browser without downloading?',
@@ -180,7 +180,7 @@ const QUICK_PICKS = [
   { tag: 'MOST UNIQUE', title: 'Semantle / Contexto', sub: 'Guess by meaning, not letters. AI similarity scores. Brutal but addictive. Niche but special.', tone: 'purple' },
   { tag: 'ASYNC TURN-BASED', title: 'Words With Friends', sub: 'Best for keeping a slow game with one specific friend. Take turns over days. App required.', tone: 'cyan' },
   { tag: 'CLASSIC SCRABBLE', title: 'Scrabble GO', sub: 'Official rules, deep strategy, but ad-heavy. App required. The traditionalist pick.', tone: 'pink' },
-  { tag: 'NO ADS, EVER', title: 'Wordle + LexiClash', sub: 'The only two on this list with zero forced interstitial ads. Respect-your-time word games.', tone: 'lime' },
+  { tag: 'NO PAY-TO-WIN', title: 'Wordle + LexiClash', sub: 'Neither one sells boosts that help you win. LexiClash does have ads, but not during a multiplayer round.', tone: 'lime' },
 ] as const;
 
 const COMPARE_ROWS = [

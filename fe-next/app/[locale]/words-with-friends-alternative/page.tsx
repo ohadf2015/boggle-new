@@ -86,7 +86,11 @@ const faqs = [
   },
   {
     q: 'Is LexiClash free or pay-to-win?',
-    a: 'Completely free, zero pay-to-win. There are no paid boosts that buy wins. Skill decides the leaderboard. Optional rewarded videos let you earn in-game currency for cosmetics, never competitive advantage.',
+    a: 'Every game mode is free, and there are no paid boosts for sale. You can choose to watch a video for coins, a hint or another try in the solo and daily games.',
+  },
+  {
+    q: 'Is there a Words With Friends alternative without ads?',
+    a: "Internet Scrabble Club is one: it's live Scrabble, and its site promises no ads. LexiClash does have ads. They can show up on menus, articles and results screens, or between games, but they don't interrupt a multiplayer round. Games a teacher runs for a class have none.",
   },
   {
     q: 'What languages are supported?',
@@ -190,6 +194,7 @@ const compareRows: ReadonlyArray<readonly [string, string, string]> = [
   ['Avg match duration', '2-3 minutes', 'Days (asynchronous)'],
   ['Players per room', '2-50', '2 only'],
   ['Price', 'Free, no pay-to-win', 'Free with ads + paid boosts'],
+  ['Ads', 'Yes, but not during a multiplayer round. None in class games', 'Yes'],
   ['App download', 'No (browser)', 'Yes (app store install)'],
   ['Languages', '6 (EN · HE · SV · JA · ES · RU)', '6 (EN · ES · FR · DE · IT · PT)'],
   ['Daily challenges', 'Yes (Word Wheel + Word Hunt)', 'Daily goals for rewards'],
@@ -198,6 +203,12 @@ const compareRows: ReadonlyArray<readonly [string, string, string]> = [
   ['Brain training drills', 'Yes (5+ drill types)', 'No'],
   ['Sign-up required', 'No', 'Yes (account)'],
   ['Cross-device room links', 'Yes (link + QR)', 'Limited (in-app only)'],
+];
+
+const otherLiveGames = [
+  { title: 'Internet Scrabble Club', desc: 'The closest to the Words With Friends board. You play live Scrabble against friends, strangers or the computer. Free, with no ads and nothing to download.', href: 'https://www.isc.ro/' },
+  { title: 'Boggle With Friends', desc: 'From the same company as Words With Friends. You get two minutes to find words on a letter grid, and it runs live tournaments. Needs the app, which sells extras.', href: 'https://play.google.com/store/apps/details?id=com.zynga.boggle' },
+  { title: 'Word Blitz', desc: 'Quick duels where you swipe words on a grid against the clock. Play friends or random opponents in 16 languages. The app is free and shows ads.', href: 'https://play.google.com/store/apps/details?id=com.lotum.wordblitz' },
 ];
 
 const gameModes = [
@@ -271,7 +282,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
         art={LANDING_ART.friends('Two LexiClash mascots high-fiving over a pile of letter tiles')}
       >
         <p className="text-xs font-bold uppercase tracking-wide text-neo-white/70">
-          No download · No signup · 30 sec · 5 min · Streak rewards · <span className="text-neo-lime">● live now</span> · 8 game modes · 6 languages · up to 50 players/room
+          No download · No signup · 30 sec · 5 min · Streak rewards · 8 game modes · 6 languages · up to 50 players/room
         </p>
         <ul className="flex flex-wrap gap-2">
           {stickerBadges.map((b) => (
@@ -290,6 +301,11 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
       >
         <CompareTable columns={['Feature', 'LexiClash', 'Words With Friends']} rows={compareRows.map((r) => [...r])} />
       </Section>
+
+      <Section
+        title="Does LexiClash have ads?"
+        intro="Yes, that's how the games stay free. You may see one on a menu, an article or a results screen, or between games. Nothing cuts into a multiplayer round, and class games have no ads at all. There's no paid ad-free version yet."
+      />
 
       <Section
         title="8 modes, not 1."
@@ -366,6 +382,13 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
 
       <Section title="Quick questions.">
         <FaqList items={faqs} />
+      </Section>
+
+      <Section
+        title="Other games like Words With Friends"
+        intro="If LexiClash isn't what you're after, try one of these. All three let you play against friends for free."
+      >
+        <TileGrid variant="paper" items={otherLiveGames.map((g) => ({ href: g.href, title: g.title, body: g.desc }))} />
       </Section>
 
       <Section title="More word games to compare.">
