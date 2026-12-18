@@ -205,7 +205,7 @@ export function EntryIdentity(props: EntryIdentityInput) {
           />
         )}
       </div>
-      {!props.isAuthenticated && <LazyEntryKeepName name={id.name} />}
+      {id.isGuest && <LazyEntryKeepName name={id.name} />}
     </div>
   );
 }

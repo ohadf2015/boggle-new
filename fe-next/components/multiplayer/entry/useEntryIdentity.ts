@@ -33,7 +33,7 @@ const SAVED_STAMP_MS = 1400;
  * never randomised — it can hold purchased parts.
  */
 export function useEntryIdentity({ isAuthenticated, displayName, profileAvatar }: EntryIdentityInput) {
-  const { loading: authLoading, profile, updateProfile } = useAuth() as ReturnType<typeof useAuth> & { loading?: boolean };
+  const { loading: authLoading, user, profile, updateProfile } = useAuth() as ReturnType<typeof useAuth> & { loading?: boolean };
   const { language } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [name, setName] = useState('');
@@ -118,6 +118,8 @@ export function useEntryIdentity({ isAuthenticated, displayName, profileAvatar }
     saveAvatar,
     reroll,
     canReroll: !isAuthenticated,
+    /** No account at all; a signed-in player whose profile is still loading is not a guest. */
+    isGuest: !user,
     rating,
   };
 }
