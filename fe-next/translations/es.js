@@ -10968,6 +10968,12 @@ const es = {
     "loading": "Cargando desafío..."
   },
   "challengeResults": {
+    "challengeBack": "Devolver el reto",
+    "addFriendToChallenge": "Añadir amigo para devolver el reto",
+    "acceptFriendToChallenge": "Aceptar solicitud de amistad",
+    "friendRequestSent": "Solicitud de amistad enviada",
+    "challengeBackAfterFriends": "Cuando tú y {{name}} seáis amigos, podrás devolverle el reto.",
+    "challengeBackFailed": "No se pudo hacer. Inténtalo de nuevo.",
     "youWon": "¡Ganaste!",
     "soClose": "¡Casi!",
     "youBeat": "¡Venciste a {{name}}!",

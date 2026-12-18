@@ -10416,6 +10416,12 @@ const en = {
     "loading": "Loading challenge..."
   },
   "challengeResults": {
+    "challengeBack": "Challenge back",
+    "addFriendToChallenge": "Add friend to challenge back",
+    "acceptFriendToChallenge": "Accept friend request",
+    "friendRequestSent": "Friend request sent",
+    "challengeBackAfterFriends": "Once you and {{name}} are friends, you can challenge them back.",
+    "challengeBackFailed": "Couldn't do that. Try again.",
     "youWon": "You Won!",
     "soClose": "So Close!",
     "youBeat": "You beat {{name}}!",

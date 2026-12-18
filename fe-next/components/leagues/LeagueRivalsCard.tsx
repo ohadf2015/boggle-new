@@ -11,6 +11,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLeagueRivals, type LeagueRival } from '@/hooks/useLeagueRivals';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
+import { RivalPingButton } from '@/components/rivals/RivalPingButton';
 
 function interpolate(template: string, vars: Record<string, string | number>): string {
   let result = template;
@@ -24,13 +25,16 @@ function RivalRow({
   rival,
   label,
   labelColor,
+  showPing,
 }: {
   rival: LeagueRival;
   label: string;
   labelColor: string;
+  /** Ping the rival (existing rival ping, with its block/report menu). Off for the viewer's own row. */
+  showPing: boolean;
 }) {
   return (
-    <div className="flex items-center gap-3 px-3 py-2">
+    <div className="flex items-center gap-2 px-3 py-2 sm:gap-3">
       {/* Position */}
       <span className="font-mono text-xs font-bold text-neo-white w-6 text-center">
         #{rival.position}
@@ -49,6 +53,12 @@ function RivalRow({
       <span className="font-mono text-sm font-bold text-neo-white">
         {rival.score.toLocaleString()}
       </span>
+
+      {showPing && rival.userId && (
+        <div className="shrink-0" data-testid="league-rival-ping">
+          <RivalPingButton targetUserId={rival.userId} targetName={rival.username} context="single" />
+        </div>
+      )}
     </div>
   );
 }
@@ -142,6 +152,7 @@ export function LeagueRivalsCard() {
               rival={above}
               label={aheadLabel}
               labelColor="text-neo-pink"
+              showPing={above.userId !== profile?.id}
             />
           )}
           <PlayerRow
@@ -155,6 +166,7 @@ export function LeagueRivalsCard() {
               rival={below}
               label={behindLabel}
               labelColor="text-neo-cyan"
+              showPing={below.userId !== profile?.id}
             />
           )}
         </div>

@@ -17,6 +17,7 @@ export const FOR_SCHOOLS_PLACEMENTS = [
   'teacher_menu',
   'teacher_menu_mobile',
   'teacher_profile',
+  'classroom_lobby',
 ] as const;
 export type ForSchoolsPlacement = (typeof FOR_SCHOOLS_PLACEMENTS)[number];
 

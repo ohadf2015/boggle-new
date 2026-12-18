@@ -12,6 +12,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import { tr } from './eduText';
 import { EduMascot } from '@/components/education/EduMascot';
+import { ForSchoolsLink } from '@/components/education/ForSchoolsLink';
 
 export interface ClassroomLobbyShellProps {
   /** Pinned above the scroller — the class line and the mode picker. */
@@ -60,6 +61,14 @@ export function ClassroomLobbyShell({ pinned, children, footer, aside, mascot = 
               <EduMascot moment="gameStart" size={112} className="size-full" />
             </span>
           ) : null}
+          {/* Small, quiet text link (never a second button beside GO LIVE) into the schools page,
+              for teachers already running class games here. In normal flow at the end of the top
+              line, beside the subtitle (the far end is where the mascot hangs), so it is visible on first
+              paint and shifts nothing afterwards. On phones the subtitle is hidden and the link stands alone. */}
+          <ForSchoolsLink
+            placement="classroom_lobby"
+            className="relative z-10 inline-flex min-h-8 shrink-0 items-center ms-3 gap-1.5 rounded-neo px-1.5 font-neo-body text-xs font-bold text-edu-ink/80 underline decoration-edu-ink/40 underline-offset-2 transition-colors hover:text-edu-ink hover:decoration-edu-ink @4xl/lobby:text-sm"
+          />
         </header>
 
         <div data-testid="lobby-columns" className="flex min-h-0 flex-1 flex-col gap-3">

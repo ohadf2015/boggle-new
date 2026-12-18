@@ -5153,6 +5153,12 @@ const ru = {
     "playAllModes": "Сыграй все 3 режима, чтобы завершить квест"
   },
   "challengeResults": {
+    "challengeBack": "Бросить ответный вызов",
+    "addFriendToChallenge": "Добавить в друзья, чтобы ответить",
+    "acceptFriendToChallenge": "Принять заявку в друзья",
+    "friendRequestSent": "Заявка в друзья отправлена",
+    "challengeBackAfterFriends": "Когда вы с {{name}} станете друзьями, можно будет бросить ответный вызов.",
+    "challengeBackFailed": "Не получилось. Попробуйте ещё раз.",
     "youWon": "Победа за тобой!",
     "soClose": "Так близко!",
     "youBeat": "Ты побил {{name}}!",
