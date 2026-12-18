@@ -127,7 +127,7 @@ describe('plan page — free teacher', () => {
     expect(mascot).toHaveAttribute('aria-hidden', 'true');
     expect(mascot.className).toContain('max-lg:hidden');
     expect(mascot.querySelector('img')).toHaveAttribute('alt', '');
-    expect(mascot.parentElement).toContainElement(screen.getByRole('tablist'));
+    expect(mascot.parentElement).toContainElement(screen.getByRole('tablist', { name: 'eg2Pro.tabs.label' }));
   });
 
   it('sells the Free card by what it includes, with no struck-through rows', () => {
