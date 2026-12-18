@@ -16,6 +16,7 @@
  */
 
 import posthog from '@/lib/analytics/lazyPosthog';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 /** Minimal structural shape of a web-vitals INP metric with attribution. */
 export interface InpMetricLike {
@@ -116,7 +117,7 @@ export function buildInpAttributionPayload(
 export function installInpAttributionTracker(): () => void {
   if (typeof window === 'undefined') return () => {};
   let cancelled = false;
-  void import('web-vitals/attribution')
+  void importOptional(() => import('web-vitals/attribution'))
     .then(({ onINP }) => {
       if (cancelled) return;
       onINP((metric) => {

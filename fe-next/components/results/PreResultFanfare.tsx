@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { MascotCelebrationVideo, type MascotCelebrationKind } from '@/components/mascot/MascotCelebrationVideo';
 import { celebrationTitleFor } from '@/components/mascot/celebrationKind';
 import { prefersStaticFullscreenOverlay } from '@/lib/native/webViewLayerFlash';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 /**
  * Confetti palettes per kind — brand colours only. Pure white (#FFFFFF) was
@@ -86,7 +87,7 @@ export const PreResultFanfare = memo(function PreResultFanfare({
     let cancelled = false;
     let burstTimer = 0;
     const colors = CONFETTI_COLORS[kind];
-    void import('canvas-confetti').then(({ default: confetti }) => {
+    void importOptional(() => import('canvas-confetti')).then(({ default: confetti }) => {
       if (cancelled) return;
       // Lighter bursts + shorter ticks: the old 200-particle volley lingered and
       // janked the entrance on phones. Two corner cannons + one small centre pop.

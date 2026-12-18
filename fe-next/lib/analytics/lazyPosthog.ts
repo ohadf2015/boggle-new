@@ -22,6 +22,7 @@
  */
 
 import type { PostHog } from 'posthog-js';
+import { markOptionalChunkFailure } from '@/lib/deploy/optionalImport';
 
 type AnyArgs = unknown[];
 interface QueuedCall {
@@ -171,7 +172,10 @@ export function initLazyPostHog(
 
       return ph;
     })
-    .catch(() => null);
+    .catch((err) => {
+      markOptionalChunkFailure(err);
+      return null;
+    });
   return loadPromise;
 }
 

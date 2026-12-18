@@ -103,6 +103,7 @@ const HiddenAchievementListener = dynamic(() => import(/* webpackChunkName: "app
 
 import type { TranslationData } from '@/translations/loadTranslation';
 import type { Language } from '@/shared/types/game';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 interface EssentialProvidersProps {
   children: ReactNode;
@@ -175,7 +176,7 @@ const initLogRocket = () => {
     if (surfaceOf(window.location.pathname) === 'edu') return;
 
     logRocketInitialized = true;
-    import('logrocket').then(({ default: LogRocket }) => {
+    void importOptional(() => import('logrocket')).then(({ default: LogRocket }) => {
         LogRocket.init('ioiov9/lexiclash');
         // Link LogRocket session to Sentry for error replay correlation
         linkLogRocketSession();

@@ -11,6 +11,7 @@ import { solvedSlotIds } from '@/lib/crossword/stats';
 import type { GameState } from '@/lib/crossword/gameState';
 import type { Slot } from '@/lib/crossword/types';
 import { CROSSWORD_COMBO_WINDOW_MS, comboPunch, freshSolvedSlots, nextComboChain, type ComboPunch } from './crosswordJuice';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 /** `full` = solo (combo, burst); `small` = races and classrooms (pop, sound, buzz only). */
 export type JuiceIntensity = 'full' | 'small';
@@ -26,7 +27,7 @@ const cellSelector = (slot: Slot) =>
 
 // Wind-up, slam, overshoot, freeze-frame, settle: the slapstick beat, scaled by the combo.
 function popCells(root: HTMLElement, slots: Slot[], punch: ComboPunch) {
-  void import('gsap').then(({ default: gsap }) => {
+  void importOptional(() => import('gsap')).then(({ default: gsap }) => {
     for (const slot of slots) {
       const targets = root.querySelectorAll(cellSelector(slot));
       if (!targets.length) continue;

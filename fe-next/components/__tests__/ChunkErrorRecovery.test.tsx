@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import ChunkErrorRecovery from '../ChunkErrorRecovery';
 import { STALE_DEPLOY_UPDATE_EVENT } from '@/lib/deploy/staleDeployReload';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 // Cache-busting replace is the observable side effect — stub it so the test
 // environment survives. Bare reload is the fallback only.
@@ -164,5 +165,45 @@ describe('ChunkErrorRecovery on a live game page or offline', () => {
     await flush();
     expect(replaceSpy).not.toHaveBeenCalled();
     expect(sessionStorage.length).toBe(0);
+  });
+});
+
+describe('ChunkErrorRecovery and files the page works without', () => {
+  // Webpack's order: the <script> error event first, then the import rejects with the file it asked for.
+  function failScript(src: string): Promise<never> {
+    return new Promise((_, reject) => {
+      const script = document.createElement('script');
+      script.type = 'text/plain';
+      script.src = src;
+      document.head.appendChild(script);
+      script.dispatchEvent(new Event('error'));
+      script.remove();
+      reject(Object.assign(new Error('Loading chunk 7 failed.'), { name: 'ChunkLoadError', request: src }));
+    });
+  }
+
+  it('keeps the page when only an optional file fails', async () => {
+    mockVersion('SERVER_NEW');
+    render(<ChunkErrorRecovery />);
+    const used = vi.fn();
+    void importOptional(() => failScript('/_next/static/chunks/animation.js')).then(used, used);
+    await flush();
+    await flush();
+    expect(used).not.toHaveBeenCalled();
+    expect(replaceSpy).not.toHaveBeenCalled();
+  });
+
+  it('still reloads when a page file fails beside an optional one', async () => {
+    mockVersion('SERVER_NEW');
+    render(<ChunkErrorRecovery />);
+    void importOptional(() => failScript('/_next/static/chunks/animation.js'));
+    failScript('/_next/static/chunks/page.js').catch(() => {});
+    await flush();
+    await flush();
+    expect(replaceSpy).toHaveBeenCalledOnce();
+  });
+
+  it('passes on an error that is not a failed download', async () => {
+    await expect(importOptional(() => Promise.reject(new TypeError('boom')))).rejects.toThrow('boom');
   });
 });
