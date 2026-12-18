@@ -169,26 +169,40 @@ describe('ChunkErrorRecovery on a live game page or offline', () => {
 });
 
 describe('ChunkErrorRecovery and files the page works without', () => {
-  // Webpack's order: the <script> error event first, then the import rejects with the file it asked for.
-  function failScript(src: string): Promise<never> {
-    return new Promise((_, reject) => {
-      const script = document.createElement('script');
-      script.type = 'text/plain';
-      script.src = src;
-      document.head.appendChild(script);
-      script.dispatchEvent(new Event('error'));
-      script.remove();
-      reject(Object.assign(new Error('Loading chunk 7 failed.'), { name: 'ChunkLoadError', request: src }));
-    });
+  function failTag(src: string): void {
+    const script = document.createElement('script');
+    script.type = 'text/plain';
+    script.setAttribute('data-webpack', '_N_E:chunk-7');
+    script.src = src;
+    document.head.appendChild(script);
+    script.dispatchEvent(new Event('error'));
+    script.remove();
   }
+
+  // ChunkLoadRetryPlugin's order: first tag fails, the retry goes out later, then the import rejects with the retry's URL.
+  async function failScript(src: string): Promise<never> {
+    failTag(src);
+    await flush();
+    const retry = `${src}?lc_retry=1`;
+    failTag(retry);
+    throw Object.assign(new Error('Loading chunk 7 failed.'), { name: 'ChunkLoadError', request: retry });
+  }
+
+  it('leaves a first failure to the retry', async () => {
+    mockVersion('SERVER_NEW');
+    render(<ChunkErrorRecovery />);
+    failTag('/_next/static/chunks/page.js');
+    await flush();
+    await flush();
+    expect(replaceSpy).not.toHaveBeenCalled();
+  });
 
   it('keeps the page when only an optional file fails', async () => {
     mockVersion('SERVER_NEW');
     render(<ChunkErrorRecovery />);
     const used = vi.fn();
     void importOptional(() => failScript('/_next/static/chunks/animation.js')).then(used, used);
-    await flush();
-    await flush();
+    for (let i = 0; i < 5; i++) await flush();
     expect(used).not.toHaveBeenCalled();
     expect(replaceSpy).not.toHaveBeenCalled();
   });
@@ -198,8 +212,7 @@ describe('ChunkErrorRecovery and files the page works without', () => {
     render(<ChunkErrorRecovery />);
     void importOptional(() => failScript('/_next/static/chunks/animation.js'));
     failScript('/_next/static/chunks/page.js').catch(() => {});
-    await flush();
-    await flush();
+    for (let i = 0; i < 5; i++) await flush();
     expect(replaceSpy).toHaveBeenCalledOnce();
   });
 
