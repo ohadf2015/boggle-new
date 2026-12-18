@@ -19,7 +19,7 @@ export interface SolverExamples {
   outro: string;
 }
 
-export const SOLVER_EXAMPLES: Partial<Record<Locale, SolverExamples>> = {
+export const SOLVER_EXAMPLES: Record<Locale, SolverExamples> = {
   en: {
     heading: 'Anagram solver examples',
     lead: 'These are real searches on this page. The count is how many words those letters make in our English dictionary, which includes rare Scrabble-style words.',
@@ -36,6 +36,40 @@ export const SOLVER_EXAMPLES: Partial<Record<Locale, SolverExamples>> = {
       { letters: 'cat?', total: 140, picks: ['coat', 'cart', 'chat'], note: 'A question mark is a blank tile that can be any letter. You can use up to three.' },
     ],
     outro: 'Each search shows up to 500 words, longest first. Want to find them yourself against the clock? Play a round of LexiClash.',
+  },
+  he: {
+    heading: 'דוגמאות לאנגרמות בעברית',
+    lead: 'אלה תוצאות אמיתיות של הפותר. המספר הוא כמה מילים יש במילון שלנו שאפשר לכתוב באותיות האלה, כולל מילים קצרות, הטיות ומילים נדירות.',
+    lettersLabel: 'אותיות',
+    countLabel: 'כמה מילים',
+    picksLabel: 'חלק מהמילים',
+    countSuffix: '',
+    listSeparator: ', ',
+    rows: [
+      { letters: 'שלום', total: 25, picks: ['מושל', 'שולם', 'שלמו'], note: 'שלוש אנגרמות מלאות, כל אחת מארבע האותיות.' },
+      { letters: 'לחם', total: 10, picks: ['מלח', 'חלם', 'מחל'], note: 'גם משלוש אותיות יוצאות כמה אנגרמות.' },
+      { letters: 'אנגרמה', total: 195, picks: ['מארגנה', 'נגמרה', 'ארגמן'], note: 'גם למילה "אנגרמה" יש אנגרמה: "מארגנה".' },
+      { letters: 'מלך', total: 7, picks: ['לכם'], note: 'כ ו-ך נחשבות אותה אות, וכך גם שאר האותיות הסופיות.' },
+      { letters: 'ספר?', total: 264, picks: ['מספר', 'סופר', 'ספרד'], note: 'סימן שאלה מחליף כל אות. אפשר לשים עד שלושה.' },
+    ],
+    outro: 'בכל חיפוש מוצגות עד 500 מילים, מהארוכה לקצרה. רוצים למצוא אותן לבד, נגד השעון? שחקו סיבוב ב-LexiClash.',
+  },
+  es: {
+    heading: 'Ejemplos de anagramas en español',
+    lead: 'Son resultados reales de este buscador. El número indica cuántas palabras salen de esas letras en nuestro diccionario, que incluye formas verbales y palabras poco comunes.',
+    lettersLabel: 'Letras',
+    countLabel: 'Palabras',
+    picksLabel: 'Algunas de ellas',
+    countSuffix: '',
+    listSeparator: ', ',
+    rows: [
+      { letters: 'roma', total: 16, picks: ['amor', 'mora', 'ramo'], note: 'Las cuatro letras de «roma» también escriben «amor».' },
+      { letters: 'cosa', total: 23, picks: ['saco', 'caso', 'asco'], note: 'Cuatro letras comunes dan varias palabras de uso diario.' },
+      { letters: 'escuela', total: 123, picks: ['secuela', 'clase', 'suela'], note: 'Con las siete letras también se escribe «secuela».' },
+      { letters: 'niño', total: 7, picks: ['niño'], note: 'La ñ es una letra propia y no se cambia por una n.' },
+      { letters: 'gat?', total: 56, picks: ['gato', 'gata', 'gota'], note: 'El signo de interrogación vale por cualquier letra. Puedes usar hasta tres.' },
+    ],
+    outro: 'Cada búsqueda muestra hasta 500 palabras, primero las más largas. ¿Prefieres encontrarlas tú contra el reloj? Juega una ronda de LexiClash.',
   },
   ja: {
     heading: 'アナグラム検索の例',

@@ -6,9 +6,7 @@ import { getContent, type Locale } from './content';
 import { GuidesCalloutLink } from '@/components/seo/GuidesCalloutLink';
 import { SOLVER_EXAMPLES } from './examples';
 import { SolverExamplesSection } from './SolverExamplesSection';
-import { LinkPills, Prose, Section } from '@/components/landing/kit';
-
-const POPULAR_ANAGRAM_SEEDS = ['listen', 'stared', 'heart', 'stone', 'rates', 'learn', 'smart', 'great', 'earth', 'words'];
+import { Prose } from '@/components/landing/kit';
 
 export const dynamic = 'force-dynamic';
 
@@ -153,20 +151,7 @@ export default async function WordSolverPage({ params }: PageParams) {
         />
       ))}
       <WordSolverPageClient>
-        {examples && <SolverExamplesSection examples={examples} />}
-        {!examples && (
-          <Section
-            title="Popular Anagram Lookups"
-            intro="Shareable URLs for every anagram search — perfect for sending to friends or bookmarking."
-          >
-            <LinkPills
-              items={POPULAR_ANAGRAM_SEEDS.map((letters) => ({
-                href: `/${locale}/anagram/${letters}`,
-                label: <span className="uppercase">{letters}</span>,
-              }))}
-            />
-          </Section>
-        )}
+        <SolverExamplesSection examples={examples} />
         <div className="flex flex-col gap-2">
           {locale === 'en' && (
             <Prose>
