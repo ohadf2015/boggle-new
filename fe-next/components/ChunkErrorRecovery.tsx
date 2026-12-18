@@ -72,6 +72,8 @@ export default function ChunkErrorRecovery(): null {
       if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
         const src = target.src || target.href || '';
         if (src.includes('/_next/static')) {
+          // ChunkLoadRetryPlugin asks once more for a file webpack loaded; only that second failure is final.
+          if (target.hasAttribute('data-webpack') && !src.includes('lc_retry=')) return;
           // The import's own rejection lands after this event and says whether the file was optional.
           setTimeout(() => {
             if (!isOptionalChunkFailure(src)) attempt('ChunkLoadError', `failed to load chunk ${src}`);
