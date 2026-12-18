@@ -397,6 +397,19 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
   animation: earthquake-shake 0.6s ease-in-out;
 }
 
+@utility music-dot-pulse {
+  animation: music-dot-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes music-dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-dot-pulse { animation: none; }
+}
+
 @utility crane-near-miss-shake {
   /* Near-miss shudder — brief lateral tremor when tower lean exceeds 80% of tip angle */
   animation: crane-near-miss-shake 0.15s ease-in-out;
