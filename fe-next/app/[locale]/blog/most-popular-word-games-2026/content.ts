@@ -31,7 +31,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
   en: {
     title: 'The Most Popular Online Word Games of 2026 — and Why They Exploded',
     subtitle:
-      'From a puzzle one guy built for his girlfriend to a $3.36 billion industry. These are the best word games online in 2026 — the ones people actually play — and the surprisingly human reasons each one took off.',
+      'It started with a puzzle one guy built for his girlfriend. These are the best word games online in 2026, the ones people actually play, and the surprisingly human reasons each one took off.',
     category: 'Trends',
     readTime: '8 min read',
     authorName: 'Ohad Fisher',
@@ -39,9 +39,7 @@ export const contentByLocale: Record<string, LocaleContent> = {
       "I build word games for a living, which means I also play everyone else's word games \"for research\" until 2am. Bias fully acknowledged.",
     sections: [
       {
-        content: `$3.36 billion.
-
-That's the projected revenue of the word-games market in 2026 — up more than 50% since 2022, growing at roughly 9.6% a year. Five years ago, "word game" meant the crossword your grandparent does in pen. Now it's a multi-billion dollar industry, and the games making it happen are deceptively simple.
+        content: `Five years ago, "word game" meant the crossword your grandparent does in pen. Now millions of people open one every day, and the games they open are deceptively simple.
 
 I build word games for a living, so I get asked the same question at every family dinner: what is everyone actually playing? And behind it, the more interesting question — why did *those* games blow up? I went down the rabbit hole. Here's the honest field guide to the most popular word games of 2026, with the origin story behind each one.`,
         image: { src: '/images/blog/most-popular-word-games-2026.jpg', alt: 'Neo-brutalist illustration of word game letter tiles exploding upward like a rocket' },
@@ -106,7 +104,7 @@ That distinction matters, because it's the gap a lot of newer games are racing t
       {
         content: `The real story of 2026 isn't any single game. It's that "word game" stopped being a hobby and became *infrastructure* — the default way streaming services, news apps, and brain-training products earn a daily open.
 
-Five years ago that would have sounded ridiculous. Now there's a $3.36 billion industry, a Netflix tile, and a TikTok hashtag with billions of views all built on the simple pleasure of finding a word that wasn't obvious a second ago.
+Five years ago that would have sounded ridiculous. Now there's a Netflix tile and a TikTok hashtag with billions of views, all built on the simple pleasure of finding a word that wasn't obvious a second ago.
 
 Grandma was right all along. The pen was just optional.`,
       },
@@ -119,7 +117,7 @@ Grandma was right all along. The pen was just optional.`,
   he: {
     title: 'משחקי המילים הכי פופולריים אונליין ב-2026 — ולמה הם התפוצצו',
     subtitle:
-      'מחידה שבחור אחד בנה לחברה שלו ועד תעשייה של 3.36 מיליארד דולר. אלה משחקי המילים שכולם באמת משחקים ב-2026 — והסיבות האנושיות המפתיעות שכל אחד מהם המריא.',
+      'הכול התחיל בחידה שבחור אחד בנה לחברה שלו. אלה משחקי המילים שכולם באמת משחקים ב-2026, והסיבות האנושיות המפתיעות שכל אחד מהם המריא.',
     category: 'מגמות',
     readTime: '10 דקות קריאה',
     authorName: 'אוהד פישר',
@@ -127,9 +125,7 @@ Grandma was right all along. The pen was just optional.`,
       'אני בונה משחקי מילים למחייתי, מה שאומר שאני גם משחק את כל משחקי המילים של כולם "לצורכי מחקר" עד 2 לפנות בוקר. ההטיה מוצהרת.',
     sections: [
       {
-        content: `נתחיל ממספר אחד: 3.36 מיליארד דולר.
-
-זו ההכנסה החזויה של שוק משחקי המילים ב-2026 — עלייה של יותר מ-50% מאז 2022, צמיחה של בערך 9.6% בשנה. לז'אנר שלפני חמש שנים בעצם היה "התשבץ שסבתא פותרת בעט", זו קפיצת מדרגה מטורפת.
+        content: `לפני חמש שנים "משחק מילים" היה בעצם התשבץ שסבתא פותרת בעט. היום מיליוני אנשים פותחים משחק כזה כל יום.
 
 אז מה אנשים באמת משחקים? והשאלה המעניינת יותר — למה כל אחד מהמשחקים האלה התפוצץ דווקא ככה? נכנסתי לעומק. הנה מדריך שטח כן למשחקי המילים הכי פופולריים אונליין ב-2026, עם סיפור המקור של כל אחד.`,
         image: { src: HERO, alt: 'איור נאו-ברוטליסטי של אריחי אותיות מתפוצצים כלפי מעלה כמו טיל' },
@@ -222,7 +218,7 @@ Words With Friends — היום תחת Take-Two Interactive — עבר 200 מי�
       {
         content: `הסיפור האמיתי של 2026 הוא לא משחק בודד. הוא שמשחק מילים הפסיק להיות תחביב והפך ל*תשתית* — הדרך שבה שירותי סטרימינג, אפליקציות חדשות ומוצרי אימון מוחי מרוויחים פתיחה יומית.
 
-לפני חמש שנים זה היה נשמע מגוחך. עכשיו יש תעשייה של 3.36 מיליארד דולר, אריח בנטפליקס והאשטאג בטיק-טוק עם מיליארדי צפיות — הכול בנוי על העונג העתיק והפשוט של למצוא מילה שלא הייתה ברורה לפני שנייה.
+לפני חמש שנים זה היה נשמע מגוחך. עכשיו יש אריח בנטפליקס והאשטאג בטיק-טוק עם מיליארדי צפיות, והכול בנוי על העונג העתיק והפשוט של למצוא מילה שלא הייתה ברורה לפני שנייה.
 
 סבתא צדקה כל הזמן. העט פשוט היה אופציונלי.`,
       },
@@ -236,7 +232,7 @@ Words With Friends — היום תחת Take-Two Interactive — עבר 200 מי�
   sv: {
     title: 'De populäraste ordspelen online 2026 — och varför de exploderade',
     subtitle:
-      'Från ett pussel en kille byggde åt sin flickvän till en industri värd 3,36 miljarder dollar. Här är ordspelen alla faktiskt spelar 2026 — och de förvånansvärt mänskliga skälen till varför vart och ett tog fart.',
+      'Det började med ett pussel som en kille byggde åt sin flickvän. Här är ordspelen alla faktiskt spelar 2026, och de förvånansvärt mänskliga skälen till varför vart och ett tog fart.',
     category: 'Trender',
     readTime: '10 min läsning',
     authorName: 'Ohad Fisher',
@@ -244,9 +240,7 @@ Words With Friends — היום תחת Take-Two Interactive — עבר 200 מי�
       'Jag bygger ordspel för ett levebröd, vilket betyder att jag också spelar allas andras ordspel "i forskningssyfte" till klockan två på natten. Partiskhet noterad.',
     sections: [
       {
-        content: `Låt mig börja med ett tal: 3,36 miljarder dollar.
-
-Det är ordspelsmarknadens beräknade intäkter 2026 — upp mer än 50 % sedan 2022, med en tillväxt på runt 9,6 % per år. För en genre som för fem år sedan i princip betydde "korsordet din mormor löser med penna" är det en absurd uppgradering.
+        content: `För fem år sedan betydde "ordspel" i princip korsordet som din mormor löser med penna. I dag öppnar miljontals människor ett varje dag.
 
 Så vad spelar folk faktiskt? Och — den intressantare frågan — varför exploderade vart och ett av de här spelen just så? Jag grävde ner mig. Här är en ärlig fältguide till de populäraste ordspelen online 2026, med ursprungshistorien bakom varje.`,
         image: { src: HERO, alt: 'Neo-brutalistisk illustration av bokstavsbrickor som exploderar uppåt som en raket' },
@@ -339,7 +333,7 @@ Det är spåret vi bygger i: hastigheten och snacket från flerspelarläge, kom-
       {
         content: `Den verkliga historien om 2026 är inget enskilt spel. Det är att "ordspel" slutade vara en hobby och blev *infrastruktur* — standardsättet som streamingtjänster, nyhetsappar och hjärnträningsprodukter tjänar en daglig öppning.
 
-För fem år sedan hade det låtit löjligt. Nu finns en industri värd 3,36 miljarder dollar, en Netflix-ruta och en TikTok-hashtag med miljarder visningar — allt byggt på det enkla, uråldriga nöjet att hitta ett ord som inte var självklart för en sekund sedan.
+För fem år sedan hade det låtit löjligt. Nu finns en Netflix-ruta och en TikTok-hashtag med miljarder visningar, allt byggt på det enkla, uråldriga nöjet att hitta ett ord som inte var självklart för en sekund sedan.
 
 Mormor hade rätt hela tiden. Pennan var bara valfri.`,
       },
@@ -353,7 +347,7 @@ Mormor hade rätt hela tiden. Pennan var bara valfri.`,
   ja: {
     title: '2026年に最も人気のオンラインワードゲーム — そして、なぜ爆発したのか',
     subtitle:
-      'ある男性が恋人のために作ったパズルから、33.6億ドル規模の産業へ。2026年にみんなが実際に遊んでいるワードゲームと、それぞれが急成長した驚くほど人間的な理由。',
+      '始まりは、ある男性が恋人のために作ったパズルでした。2026年にみんなが実際に遊んでいるワードゲームと、それぞれが急成長した驚くほど人間的な理由。',
     category: 'トレンド',
     readTime: '10分で読めます',
     authorName: 'オハッド・フィッシャー',
@@ -361,9 +355,7 @@ Mormor hade rätt hela tiden. Pennan var bara valfri.`,
       '仕事でワードゲームを作っています。つまり「研究のため」に他人のワードゲームを午前2時まで遊んでいるということです。バイアスは認めます。',
     sections: [
       {
-        content: `まず一つの数字から始めましょう。33.6億ドル。
-
-これは2026年のワードゲーム市場の予測収益です。2022年から50%以上の増加、年率約9.6%の成長。5年前は基本的に「おじいちゃんがペンで解くクロスワード」を意味していたジャンルにとって、これはとんでもない大化けです。
+        content: `5年前、「ワードゲーム」といえば、おじいちゃんがペンで解くクロスワードのことでした。今では何百万もの人が毎日何かしらのワードゲームを開いています。
 
 では、人々は実際に何を遊んでいるのか? そしてもっと面白い問い — なぜこれらのゲームはそれぞれこういう形で爆発したのか? 深掘りしました。これが、2026年の最も人気のオンラインワードゲームへの正直なフィールドガイド。それぞれの誕生秘話付きです。`,
         image: { src: HERO, alt: 'ロケットのように上に爆発する文字タイルのネオブルータリズム風イラスト' },
@@ -456,7 +448,7 @@ Netflixがあなたのジャンルをコピーするとき、そのジャンル�
       {
         content: `2026年の本当の物語は、特定の一つのゲームではありません。「ワードゲーム」が趣味であることをやめ、*インフラ*になったということです — ストリーミングサービス、ニュースアプリ、脳トレ製品が毎日の起動を稼ぐ、デフォルトの方法に。
 
-5年前なら馬鹿げて聞こえたでしょう。今や33.6億ドルの産業、Netflixのタイル、数十億回再生のTikTokハッシュタグがあり、すべては「1秒前には自明でなかった単語を見つける」という、単純で古代からの喜びの上に築かれています。
+5年前なら馬鹿げて聞こえたでしょう。今やNetflixのタイルと、数十億回再生のTikTokハッシュタグがあり、すべては「1秒前には自明でなかった単語を見つける」という、単純で古代からの喜びの上に築かれています。
 
 おばあちゃんはずっと正しかった。ペンは、ただオプションだっただけです。`,
       },
@@ -470,7 +462,7 @@ Netflixがあなたのジャンルをコピーするとき、そのジャンル�
   es: {
     title: 'Los juegos de palabras online más populares de 2026 — y por qué explotaron',
     subtitle:
-      'De un puzzle que un chico creó para su novia a una industria de 3.360 millones de dólares. Estos son los juegos de palabras que todos juegan de verdad en 2026 — y las razones sorprendentemente humanas por las que cada uno despegó.',
+      'Todo empezó con un puzzle que un chico creó para su novia. Estos son los juegos de palabras que todos juegan de verdad en 2026, y las razones sorprendentemente humanas por las que cada uno despegó.',
     category: 'Tendencias',
     readTime: '10 min de lectura',
     authorName: 'Ohad Fisher',
@@ -478,9 +470,7 @@ Netflixがあなたのジャンルをコピーするとき、そのジャンル�
       'Hago juegos de palabras para ganarme la vida, lo que significa que también juego los juegos de palabras de todos los demás "por investigación" hasta las 2 de la madrugada. Sesgo reconocido.',
     sections: [
       {
-        content: `Déjame empezar con un número: 3.360 millones de dólares.
-
-Esos son los ingresos previstos del mercado de juegos de palabras en 2026 — más de un 50 % por encima de 2022, creciendo a un ritmo de alrededor del 9,6 % anual. Para un género que hace cinco años básicamente significaba "el crucigrama que tu abuela hace con bolígrafo", es una transformación absurda.
+        content: `Hace cinco años, "juego de palabras" significaba básicamente el crucigrama que tu abuela hace con bolígrafo. Hoy millones de personas abren uno cada día.
 
 Entonces, ¿a qué juega la gente realmente? Y — la pregunta más interesante — ¿por qué explotó cada uno de estos juegos de la forma en que lo hizo? Me metí de lleno. Esta es la guía de campo honesta de los juegos de palabras online más populares de 2026, con la historia de origen detrás de cada uno.`,
         image: { src: HERO, alt: 'Ilustración neobrutalista de fichas de letras explotando hacia arriba como un cohete' },
@@ -573,7 +563,7 @@ Ese es el carril en el que estamos construyendo: la velocidad y las pullas del m
       {
         content: `La verdadera historia de 2026 no es ningún juego concreto. Es que "juego de palabras" dejó de ser un pasatiempo y se convirtió en *infraestructura* — la forma por defecto en que los servicios de streaming, las apps de noticias y los productos de entrenamiento cerebral se ganan una apertura diaria.
 
-Hace cinco años habría sonado ridículo. Ahora hay una industria de 3.360 millones de dólares, un mosaico en Netflix y un hashtag de TikTok con miles de millones de visualizaciones, todo construido sobre el placer simple y antiguo de encontrar una palabra que no era obvia un segundo antes.
+Hace cinco años habría sonado ridículo. Ahora hay un mosaico en Netflix y un hashtag de TikTok con miles de millones de visualizaciones, todo construido sobre el placer simple y antiguo de encontrar una palabra que no era obvia un segundo antes.
 
 La abuela tenía razón todo el tiempo. El bolígrafo solo era opcional.`,
       },

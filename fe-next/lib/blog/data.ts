@@ -173,7 +173,7 @@ export const blogPostsContent: Record<string, PageContent> = {
       },
       'most-popular-word-games-2026': {
         title: 'The Most Popular Online Word Games of 2026 — and Why They Exploded',
-        excerpt: 'A field guide to the word games everyone is actually playing in 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — and the four forces behind a $3.36B boom.',
+        excerpt: 'A field guide to the word games everyone is actually playing in 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — and the four forces behind the boom.',
         readTime: '10 min read',
         category: 'Trends',
       },
@@ -324,7 +324,7 @@ export const blogPostsContent: Record<string, PageContent> = {
       },
       'most-popular-word-games-2026': {
         title: 'משחקי המילים הכי פופולריים אונליין ב-2026 — ולמה הם התפוצצו',
-        excerpt: 'מדריך שטח למשחקי המילים שכולם באמת משחקים ב-2026 — Wordle, Connections, Strands, Words With Friends, Scattergories של נטפליקס — וארבעת הכוחות מאחורי תעשייה של 3.36 מיליארד דולר.',
+        excerpt: 'מדריך שטח למשחקי המילים שכולם באמת משחקים ב-2026 — Wordle, Connections, Strands, Words With Friends, Scattergories של נטפליקס — וארבעת הכוחות מאחורי הפריצה שלהם.',
         readTime: '10 דקות קריאה',
         category: 'טרנדים',
       },
@@ -481,7 +481,7 @@ export const blogPostsContent: Record<string, PageContent> = {
       },
       'most-popular-word-games-2026': {
         title: 'De populäraste ordspelen online 2026 — och varför de exploderade',
-        excerpt: 'En fältguide till ordspelen alla faktiskt spelar 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — och de fyra krafterna bakom en boom på 3,36 miljarder dollar.',
+        excerpt: 'En fältguide till ordspelen alla faktiskt spelar 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — och de fyra krafterna bakom uppgången.',
         readTime: '10 min läsning',
         category: 'Trender',
       },
@@ -632,7 +632,7 @@ export const blogPostsContent: Record<string, PageContent> = {
       },
       'most-popular-word-games-2026': {
         title: '2026年に最も人気のオンラインワードゲーム — そして、なぜ爆発したのか',
-        excerpt: '2026年にみんなが実際に遊んでいるワードゲームへのフィールドガイド — Wordle、Connections、Strands、Words With Friends、Netflix Scattergories — そして33.6億ドルのブームを支える4つの力。',
+        excerpt: '2026年にみんなが実際に遊んでいるワードゲームへのフィールドガイド — Wordle、Connections、Strands、Words With Friends、Netflix Scattergories — そしてブームを支える4つの力。',
         readTime: '10分で読めます',
         category: 'トレンド',
       },
@@ -777,7 +777,7 @@ export const blogPostsContent: Record<string, PageContent> = {
       },
       'most-popular-word-games-2026': {
         title: 'Los juegos de palabras online más populares de 2026 — y por qué explotaron',
-        excerpt: 'Una guía de campo de los juegos de palabras que todos juegan de verdad en 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — y las cuatro fuerzas detrás de un boom de 3.360 millones de dólares.',
+        excerpt: 'Una guía de campo de los juegos de palabras que todos juegan de verdad en 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — y las cuatro fuerzas detrás del boom.',
         readTime: '10 min de lectura',
         category: 'Tendencias',
       },
@@ -916,7 +916,7 @@ export const blogPostsContent: Record<string, PageContent> = {
       },
       'most-popular-word-games-2026': {
         title: 'Самые популярные онлайн-игры в слова в 2026 году — и почему они взорвались',
-        excerpt: 'Путеводитель по словесным играм, в которые все реально играют в 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — и четыре силы, стоящие за 3,36-миллиардным бумом.',
+        excerpt: 'Путеводитель по словесным играм, в которые все реально играют в 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — и четыре силы, стоящие за этим бумом.',
         readTime: '10 мин чтения',
         category: 'Тренды',
       },

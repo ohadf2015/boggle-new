@@ -26,10 +26,10 @@ const metaTitles: Record<string, string> = {
 
 const metaDescriptions: Record<string, string> = {
   en: 'What people are playing in 2026: Wordle, Connections, Strands, Words With Friends and Scattergories on Netflix, plus the story of how each one caught on.',
-  he: 'מדריך שטח למשחקי המילים הכי פופולריים אונליין ב-2026 — Wordle, Connections, Strands, Words With Friends, Scattergories של נטפליקס — וארבעת הכוחות מאחורי תעשייה של 3.36 מיליארד דולר.',
-  sv: 'En fältguide till de populäraste ordspelen online 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — och de fyra krafterna bakom en boom på 3,36 miljarder dollar.',
-  ja: '2026年の最も人気のオンラインワードゲームへのフィールドガイド — Wordle、Connections、Strands、Words With Friends、Netflix Scattergories — そして33.6億ドルのブームを支える4つの力。',
-  es: 'Una guía de campo de los juegos de palabras online más populares de 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — y las cuatro fuerzas detrás de un boom de 3.360 millones de dólares.',
+  he: 'מדריך שטח למשחקי המילים הכי פופולריים אונליין ב-2026 — Wordle, Connections, Strands, Words With Friends, Scattergories של נטפליקס — וארבעת הכוחות מאחורי הפריצה שלהם.',
+  sv: 'En fältguide till de populäraste ordspelen online 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — och de fyra krafterna bakom uppgången.',
+  ja: '2026年の最も人気のオンラインワードゲームへのフィールドガイド — Wordle、Connections、Strands、Words With Friends、Netflix Scattergories — そしてブームを支える4つの力。',
+  es: 'Una guía de campo de los juegos de palabras online más populares de 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — y las cuatro fuerzas detrás del boom.',
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -92,11 +92,6 @@ export default async function MostPopularWordGamesPage({ params }: PageProps) {
             url: 'https://time.com/6143832/new-york-times-buys-wordle/',
             publisher: 'TIME',
             datePublished: '2022-02-01',
-          },
-          {
-            title: 'Word Game Statistics 2026',
-            url: 'https://www.a2zwords.com/en/word-game-stats/',
-            publisher: 'A2ZWords',
           },
         ]}
       />

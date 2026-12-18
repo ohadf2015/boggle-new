@@ -19,7 +19,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Why did word games become so popular?',
-      answer: 'Four forces drove the boom: the daily-habit loop (one puzzle a day builds a streak), guilt-free "brain-good" screen time, the share button turning every solve into free marketing, and word games finally going multilingual. The market is projected at $3.36 billion in revenue in 2026.',
+      answer: 'Four forces drove the boom: the daily-habit loop (one puzzle a day builds a streak), guilt-free "brain-good" screen time, the share button turning every solve into free marketing, and word games finally going multilingual.',
     },
     {
       question: 'Does Netflix have a word game?',
@@ -42,7 +42,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'למה משחקי מילים הפכו כל כך פופולריים?',
-      answer: 'ארבעה כוחות הניעו את הפריצה: לולאת ההרגל היומית (חידה אחת ביום בונה רצף), זמן מסך "טוב למוח" בלי אשמה, כפתור השיתוף שהופך כל פתרון לשיווק חינם, ומשחקי מילים שסוף-סוף הופכים רב-לשוניים. השוק חזוי להגיע להכנסה של 3.36 מיליארד דולר ב-2026.',
+      answer: 'ארבעה כוחות הניעו את הפריצה: לולאת ההרגל היומית (חידה אחת ביום בונה רצף), זמן מסך "טוב למוח" בלי אשמה, כפתור השיתוף שהופך כל פתרון לשיווק חינם, ומשחקי מילים שסוף-סוף הופכים רב-לשוניים.',
     },
     {
       question: 'יש לנטפליקס משחק מילים?',
@@ -65,7 +65,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'Varför blev ordspel så populära?',
-      answer: 'Fyra krafter drev uppgången: den dagliga vaneslingan (ett pussel om dagen bygger en svit), skuldfri "bra-för-hjärnan"-skärmtid, delningsknappen som gör varje lösning till gratis marknadsföring, och att ordspel äntligen blev flerspråkiga. Marknaden beräknas omsätta 3,36 miljarder dollar 2026.',
+      answer: 'Fyra krafter drev uppgången: den dagliga vaneslingan (ett pussel om dagen bygger en svit), skuldfri "bra-för-hjärnan"-skärmtid, delningsknappen som gör varje lösning till gratis marknadsföring, och att ordspel äntligen blev flerspråkiga.',
     },
     {
       question: 'Har Netflix ett ordspel?',
@@ -88,7 +88,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: 'なぜワードゲームはこんなに人気になったのですか?',
-      answer: '4つの力がブームを牽引しました。毎日の習慣ループ（1日1パズルが連続記録を作る）、罪悪感のない「脳に良い」スクリーンタイム、あらゆる正解を無料マーケティングに変えるシェアボタン、そしてワードゲームがついに多言語化したこと。市場は2026年に33.6億ドルの収益が予測されています。',
+      answer: '4つの力がブームを牽引しました。毎日の習慣ループ（1日1パズルが連続記録を作る）、罪悪感のない「脳に良い」スクリーンタイム、あらゆる正解を無料マーケティングに変えるシェアボタン、そしてワードゲームがついに多言語化したこと。',
     },
     {
       question: 'Netflixにワードゲームはありますか?',
@@ -111,7 +111,7 @@ export const faqByLocale: Record<string, FaqItem[]> = {
     },
     {
       question: '¿Por qué los juegos de palabras se volvieron tan populares?',
-      answer: 'Cuatro fuerzas impulsaron el boom: el bucle de hábito diario (un puzzle al día crea una racha), el tiempo de pantalla "bueno para el cerebro" sin culpa, el botón de compartir que convierte cada solución en marketing gratuito, y que los juegos de palabras por fin se volvieron multilingües. Se proyecta que el mercado alcance 3.360 millones de dólares en ingresos en 2026.',
+      answer: 'Cuatro fuerzas impulsaron el boom: el bucle de hábito diario (un puzzle al día crea una racha), el tiempo de pantalla "bueno para el cerebro" sin culpa, el botón de compartir que convierte cada solución en marketing gratuito, y que los juegos de palabras por fin se volvieron multilingües.',
     },
     {
       question: '¿Netflix tiene un juego de palabras?',
