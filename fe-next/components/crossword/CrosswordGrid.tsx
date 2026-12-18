@@ -7,6 +7,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { CrosswordCell } from './CrosswordCell';
 import { useBoardPanZoom, ZOOM_STEP } from './useBoardPanZoom';
 import { useCrosswordWordJuice, type JuiceIntensity } from './useCrosswordWordJuice';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 export interface CrosswordGridProps {
   state: GameState;
@@ -98,7 +99,7 @@ export function CrosswordGrid({ state, onSelect, t, solved = false, juice = 'sma
     if (!solved || reduced || !gridRef.current) return;
     let ctx: { revert: () => void } | null = null;
     (async () => {
-      const gsap = (await import('gsap')).default;
+      const gsap = (await importOptional(() => import('gsap'))).default;
       if (!gridRef.current) return;
       ctx = gsap.context(() => {
         gsap.fromTo(

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useEduReducedMotion } from '@/lib/education/motion/useEduReducedMotion';
 import { entranceOffset, pickRevealSignature } from '@/lib/education/motion/revealSignature';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 /**
  * Scroll-in for teacher pages: every `[data-tm]` descendant rises into place
@@ -36,7 +37,7 @@ export function useTeacherReveal<T extends HTMLElement>(rescan: string | number 
     let revert: (() => void) | undefined;
     const offs: Array<() => void> = [];
 
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+    void importOptional(() => Promise.all([import('gsap'), import('gsap/ScrollTrigger')])).then(([{ gsap }, { ScrollTrigger }]) => {
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
       const scroller = root.closest<HTMLElement>('.edu-shell-scroll') ?? undefined;

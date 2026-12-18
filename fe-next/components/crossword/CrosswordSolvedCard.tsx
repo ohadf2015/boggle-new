@@ -5,6 +5,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { SoloRewardCard } from '@/components/solo/SoloRewardCard';
 import type { Difficulty } from '@/lib/crossword/types';
 import { formatTime } from './CrosswordProgressRow';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 export interface CrosswordSolvedCardProps {
   t: (key: string, fallbackOrParams?: string | Record<string, string | number>) => string;
@@ -39,7 +40,7 @@ export function CrosswordSolvedCard({
     if (reduced || !overlayRef.current) return;
     let ctx: { revert: () => void } | null = null;
     (async () => {
-      const gsap = (await import('gsap')).default;
+      const gsap = (await importOptional(() => import('gsap'))).default;
       if (!overlayRef.current) return;
       ctx = gsap.context(() => {
         gsap.fromTo(

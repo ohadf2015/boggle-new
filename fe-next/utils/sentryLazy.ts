@@ -22,6 +22,8 @@
  * graph (Lighthouse chunk 78883: ~122KB transfer, 7.8s eval on mobile).
  */
 
+import { markOptionalChunkFailure } from '@/lib/deploy/optionalImport';
+
 type SentryModule = typeof import("@sentry/nextjs");
 
 let sentryPromise: Promise<SentryModule> | null = null;
@@ -33,6 +35,7 @@ export function loadSentry(): Promise<SentryModule> {
       try {
         await import("@/lib/sentry/clientInit"); // side effect: Sentry.init()
       } catch (err) {
+        markOptionalChunkFailure(err);
         // Init failure (or a partial test mock) must never break the app —
         // telemetry is best-effort; captures still flow once the SDK module
         // resolves below.
@@ -45,9 +48,9 @@ export function loadSentry(): Promise<SentryModule> {
         const mod = await import("@sentry/nextjs");
         // The Node server gets the CommonJS build, with every function under `default`.
         S = typeof mod.captureMessage === 'function' ? mod : (mod as unknown as { default: SentryModule }).default;
-      } catch {
-        // A tab left open across a deploy asks for an SDK chunk that no longer exists; ChunkErrorRecovery
-        // reloads on the failed <script>, so the fire-and-forget callers just skip telemetry.
+      } catch (err) {
+        // The fire-and-forget callers skip telemetry; a missing SDK never costs the visitor a reload.
+        markOptionalChunkFailure(err);
         return new Promise<SentryModule>(() => {});
       }
       resolvedModule = S;

@@ -13,11 +13,12 @@ import { CHEST_DROP_ODDS, weeklyChestSource } from '@/lib/avatar/chestDrops'
 import { RARITY_TOKENS } from '@/lib/avatar/rarity'
 import ChestItemPrize from '@/components/avatar/chest/ChestItemPrize'
 import motion from '@/components/home-preview/homeMotion.module.css'
+import { importOptional } from '@/lib/deploy/optionalImport'
 
 const WeeklyChestInfoModal = dynamic(() => import('./WeeklyChestInfoModal'), { ssr: false })
 
 type Gsap = typeof import('gsap').default
-const loadGsap = (): Promise<Gsap> => import('gsap').then((mod) => mod.default)
+const loadGsap = (): Promise<Gsap> => importOptional(() => import('gsap')).then((mod) => mod.default)
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 

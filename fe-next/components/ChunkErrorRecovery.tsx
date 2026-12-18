@@ -12,6 +12,7 @@ import {
   STALE_DEPLOY_UPDATE_EVENT,
   CHUNK_RECOVERY_READY_FLAG,
 } from '@/lib/deploy/staleDeployReload';
+import { isOptionalChunkFailure } from '@/lib/deploy/optionalImport';
 import { currentPathname, isLiveGamePath } from '@/lib/deploy/liveGamePaths';
 
 /**
@@ -71,7 +72,10 @@ export default function ChunkErrorRecovery(): null {
       if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) {
         const src = target.src || target.href || '';
         if (src.includes('/_next/static')) {
-          attempt('ChunkLoadError', `failed to load chunk ${src}`);
+          // The import's own rejection lands after this event and says whether the file was optional.
+          setTimeout(() => {
+            if (!isOptionalChunkFailure(src)) attempt('ChunkLoadError', `failed to load chunk ${src}`);
+          }, 0);
         }
         return;
       }
