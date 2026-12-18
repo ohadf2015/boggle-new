@@ -135,7 +135,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'most-popular-word-games-2026',
     image: '/images/blog/most-popular-word-games-2026.jpg',
     date: '2026-05-15',
-    dateModified: '2026-05-19',
+    dateModified: '2026-12-18',
   },
   {
     slug: 'free-word-games-online',
