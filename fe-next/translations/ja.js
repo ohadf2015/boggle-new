@@ -16673,10 +16673,10 @@ const ja = {
       "alreadySubscribed": "すでに Teacher Pro をご利用中なので、追加のお支払いは不要です。プランのページから管理・解約できます。",
       "notInApp": "Teacher Proはアプリ内では購入できません。",
       "featureOutcome1": "担当するクラスをすべて運営（上限なし）",
-      "featureOutcome2": "最初の3クラスだけでなく、担当するすべてのクラスを追加",
-      "featureOutcome3": "誰がどの単語でつまずいているかリアルタイムで把握",
-      "featureOutcome4": "すべてのクラスの進捗を比較",
-      "featureOutcome5": "不安な生徒のための落ち着いたモード。タイマー・リーダーボード・スピード採点を自由に調整",
+      "featureOutcome2": "3クラスまでではなく、全クラス",
+      "featureOutcome3": "つまずきをリアルタイムで確認",
+      "featureOutcome4": "クラス同士を比較",
+      "featureOutcome5": "不安な生徒のための落ち着いたモード",
       "priceTaxNote": "お支払い時に税が加算される場合があります。",
       "proHeroAlt": "生徒が席からプレイする中、教師が黒板のライブ順位表を見ている様子。",
       "valueHeadline": "毎日の復習と出口チケットに最適。1ラウンドでクラス全員を確認。",
@@ -23683,8 +23683,8 @@ const ja = {
       "lessonsHint": "クラスがいちばん覚えやすい単語リストがわかります。"
     },
     "upgrade": {
-      "featureMastery": "ミスの多い上位10語+生徒×単語ヒートマップ",
-      "featureMissedPractice": "ワンクリックでミスを間隔練習(1・3・7日後)",
+      "featureMastery": "単語ごとのヒートマップ",
+      "featureMissedPractice": "ミスした単語をワンタップで練習",
       "freeMastery": "単語の定着度ヒートマップ",
       "socialProof": "過去30日間に{{teachers}}人の教師が、クラスで{{games}}回のライブゲームを実施しました",
       "freePractice": "ミス単語の間隔練習"
@@ -23697,6 +23697,17 @@ const ja = {
     }
   },
   "eg2Pro": {
+    "stage": {
+      "tabSee": "発見",
+      "tabPractice": "練習",
+      "tabReport": "レポート"
+    },
+    "timeline": {
+      "today": "今日",
+      "free": "カード登録、$0",
+      "email": "メールでお知らせ",
+      "optOut": "{days}日目より前に解約すれば料金はかかりません"
+    },
     "sample": {
       "badge": "サンプル",
       "className": "4年B組",
@@ -23734,7 +23745,7 @@ const ja = {
       "trialCta": "{days}日間の無料体験を始める",
       "buyNowInstead": "今すぐ購入（月{price}）",
       "buyCta": "Teacher Proに登録（月{price}）",
-      "trialNote": "開始にはカードの登録が必要です。{days}日間は無料、その後は月{price}です。終了の前日にお知らせし、期間内に解約すれば料金はかかりません。",
+      "trialNote": "{days}日間無料、その後は月{price}です。",
       "proBestFor": "毎回のゲーム後に誰がつまずいたかを把握し、翌日にはフォローしたい方。",
       "schoolName": "学校・教科単位",
       "schoolTagline": "教員{min}名以上向け",
@@ -23745,14 +23756,33 @@ const ja = {
       "schoolF3": "生徒は無料で、広告も表示されません",
       "askSchool": "学校に費用を負担してもらいたい場合",
       "moreFeatures": "Proの機能をあと{count}つ見る",
-      "featureParentPack": "クラス全員分の保護者向けレポートリンクをワンクリックで作成"
+      "featureParentPack": "保護者向けレポートのリンク"
+    },
+    "year": {
+      "moreTeachers": "複数の先生の分や、請求書でのお支払いですか？",
+      "cta": "{price}の一括払いで1年間使う",
+      "note": "月払いより{percent}%お得です。自動更新はありません。",
+      "preLine": "本日{price}のお支払いで、Teacher Proを1年間ご利用いただけます。お支払いは1回のみで、自動更新はありません。",
+      "noRenew": "お支払いは1回、自動更新なし",
+      "status": "{date}までお支払い済みです。1回払いのため、自動更新はありません。",
+      "askLead": "リンクを送るだけ。学校が{price}をカードで支払うと、Proが有効になります。",
+      "askBody": "お疲れさまです。\n\n授業でLexiClashを使っています。Teacher Proでは、クラス数の上限がなくなり、単語ごとの習熟度レポートや間違えた単語の復習機能が使えます。費用は1年間で{price}、お支払いは1回のみで自動更新はありません。学校で費用を負担していただくことは可能でしょうか。\n\nこちらからカードでお支払いいただけます（アカウントは不要です）：\n{payLink}\n\n請求書払いや、複数の先生分をご希望の場合は、こちらから見積もりを依頼できます：\n{link}\n\nよろしくお願いいたします。\n{name}",
+      "payTitle": "{name}さんのTeacher Proを支払う",
+      "payTitleUnnamed": "先生のTeacher Proを支払う",
+      "payBody": "1回のお支払いで1年間。アカウントは不要です。",
+      "payCta": "カードで{price}を支払う",
+      "paidTitle": "お支払いを受け付けました。ありがとうございます。",
+      "paidBody": "先生のProを有効にしています。領収書はメールでお送りします。",
+      "errLink": "このお支払いリンクは期限切れか、不完全です。先生に新しいリンクを依頼してください。",
+      "errHasPro": "この先生はすでにTeacher Proをご利用中のため、お支払いは不要です。",
+      "errGeneric": "お支払いページを開けませんでした。料金は発生していません。もう一度お試しください。"
     },
     "preCheckout": {
       "title": "お支払いの前にひと目で確認",
       "includesTitle": "Teacher Pro に含まれるもの",
       "paidLine": "Teacher Pro は本日より {price}/月です。",
       "secure": "安全な決済 — カード情報は当方に表示されません",
-      "confirm": "安全なチェックアウトへ進む"
+      "confirm": "お支払いへ進む"
     },
     "faq": {
       "trialQ": "無料体験はどのような仕組みですか？",

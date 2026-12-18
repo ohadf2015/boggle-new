@@ -56,6 +56,7 @@ vi.mock('@/lib/teacher/resumeCheckout', () => ({
   clearResumeCheckoutIntent: vi.fn(),
   consumeResumeCheckoutIntent: () => consumeIntent(),
   consumeResumeTrialFlag: () => consumeTrial(),
+  consumeResumeYearFlag: () => false,
 }));
 
 import PageClient from '../PageClient';

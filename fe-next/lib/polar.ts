@@ -162,6 +162,7 @@ export class PolarClient {
     trialDays,
     analyticsDistinctId,
     attribution,
+    paidBySchool = false,
   }: {
     userId: string
     productId: string
@@ -182,6 +183,8 @@ export class PolarClient {
     /** The teacher's browser PostHog id, so webhook events can join the browser person. */
     analyticsDistinctId?: string
     attribution?: Record<string, string>
+    /** Someone else pays: their Polar customer must not become the teacher's, or they get the teacher's billing portal. */
+    paidBySchool?: boolean
   }): Promise<{ url: string; id: string | null }> {
     const trial = allowTrial === true
     const trialLength =
@@ -194,7 +197,7 @@ export class PolarClient {
       success_url:
         redirectUrl ||
         buildCheckoutSuccessUrl({ appUrl: process.env.NEXT_PUBLIC_APP_URL, locale: successLocale, returnPath }),
-      external_customer_id: userId,
+      ...(paidBySchool ? {} : { external_customer_id: userId }),
       metadata: {
         user_id: userId,
         teacher_id: userId,
@@ -204,6 +207,7 @@ export class PolarClient {
         ...(trial ? { trial_days: trialLength } : {}),
         ...(analyticsDistinctId ? { posthog_distinct_id: analyticsDistinctId } : {}),
         ...attribution,
+        ...(paidBySchool ? { paid_by: 'school' } : {}),
       },
       // Paid path must not inherit a trial configured on the Polar product.
       allow_trial: trial,
@@ -223,7 +227,7 @@ export class PolarClient {
 
     let response: { url: string; id?: string }
     try {
-      response = await post({ email, name })
+      response = await post(paidBySchool ? undefined : { email, name })
     } catch (err) {
       // Polar 422s an email whose domain does not resolve (and can reject a
       // prefill field it doesn't know after an API change); the prefill is

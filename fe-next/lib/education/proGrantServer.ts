@@ -217,7 +217,7 @@ export async function grantTeacherPro(args: GrantTeacherProArgs, deps?: Deps): P
  * Write the entitlement: the `subscriptions` row and the teacher role. Shared by
  * the immediate path (account exists) and the sign-in bridge (claimed later).
  */
-async function applyGrantToUser(
+export async function applyGrantToUser(
   admin: SupabaseClient,
   { grantId, userId, expiresAt }: { grantId: string; userId: string; expiresAt: string },
 ): Promise<{ error?: string }> {
@@ -310,7 +310,7 @@ export async function applyPendingProGrants(
 }
 
 export async function revokeProGrant(
-  { grantId, revokedBy, nowMs }: { grantId: string; revokedBy: string; nowMs?: number },
+  { grantId, revokedBy, nowMs }: { grantId: string; revokedBy: string | null; nowMs?: number },
   deps?: Deps,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const admin = resolveAdmin(deps);

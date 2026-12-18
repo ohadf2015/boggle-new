@@ -13,13 +13,16 @@
 
 const RESUME_CHECKOUT_KEY = 'lc_resume_checkout_after_auth';
 const RESUME_TRIAL_KEY = 'lc_resume_checkout_trial';
+const RESUME_YEAR_KEY = 'lc_resume_checkout_year';
 const RESUME_CHECKOUT_TTL_MS = 15 * 60 * 1000;
 
-export function markResumeCheckoutIntent(opts?: { trial?: boolean }): void {
+export function markResumeCheckoutIntent(opts?: { trial?: boolean; year?: boolean }): void {
   try {
     localStorage.setItem(RESUME_CHECKOUT_KEY, String(Date.now()));
     if (opts?.trial) localStorage.setItem(RESUME_TRIAL_KEY, '1');
     else localStorage.removeItem(RESUME_TRIAL_KEY);
+    if (opts?.year) localStorage.setItem(RESUME_YEAR_KEY, '1');
+    else localStorage.removeItem(RESUME_YEAR_KEY);
   } catch {
     // localStorage unavailable (private mode, etc.) — the teacher just clicks twice.
   }
@@ -36,10 +39,22 @@ export function consumeResumeTrialFlag(): boolean {
   }
 }
 
+/** Whether the remembered checkout was the one-time year. Call only after `consumeResumeCheckoutIntent` is true. */
+export function consumeResumeYearFlag(): boolean {
+  try {
+    const year = localStorage.getItem(RESUME_YEAR_KEY) === '1';
+    localStorage.removeItem(RESUME_YEAR_KEY);
+    return year;
+  } catch {
+    return false;
+  }
+}
+
 export function clearResumeCheckoutIntent(): void {
   try {
     localStorage.removeItem(RESUME_CHECKOUT_KEY);
     localStorage.removeItem(RESUME_TRIAL_KEY);
+    localStorage.removeItem(RESUME_YEAR_KEY);
   } catch {
     // no-op
   }

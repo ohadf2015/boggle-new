@@ -22,7 +22,7 @@ export const contentByLocale: Record<string, RefundContent> = {
       },
       {
         title: '2. Refunds',
-        content: 'Subscriptions are generally billed in advance and are non-refundable for periods already started, except where required by law or approved as a goodwill exception. Statutory rights are not affected. If you are a consumer in the EU/EEA, UK, Israel, or another jurisdiction with a cooling-off or cancellation right, you may be entitled to a refund within the legal window; those rights prevail over this policy. Duplicate charges, billing errors, or charges you did not authorize will be refunded.',
+        content: 'Subscriptions are generally billed in advance and are non-refundable for periods already started, except where required by law or approved as a goodwill exception. Statutory rights are not affected. If you are a consumer in the EU/EEA, UK, Israel, or another jurisdiction with a cooling-off or cancellation right, you may be entitled to a refund within the legal window; those rights prevail over this policy. Duplicate charges, billing errors, or charges you did not authorize will be refunded. Teacher Pro for one year is a single payment that does not renew: ask within 14 days of paying, whether you or your school paid, and you get a full refund. Teacher Pro ends when the refund is issued.',
       },
       {
         title: '3. How to request a refund',

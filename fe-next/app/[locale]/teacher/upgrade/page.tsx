@@ -49,7 +49,7 @@ export default async function UpgradePricingPage({ params }: { params: Promise<{
       {faqSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
-      <UpgradePricingPageClient hasSession={hasSession} />
+      <UpgradePricingPageClient hasSession={hasSession} yearAvailable={Boolean(process.env.POLAR_PRO_YEAR_PRODUCT_ID)} />
     </>
   );
 }

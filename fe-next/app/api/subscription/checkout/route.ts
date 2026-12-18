@@ -15,6 +15,8 @@ import { accessTrialExpiryAny } from '@/lib/education/accessTrialServer';
 import { buildCheckoutTrafficTags } from '@/lib/education/checkoutTrafficTags';
 import { resolveSharedCheckoutTrial, isAtCapCheckoutPlacement } from '@/lib/education/checkoutTrial';
 import { entrySourceTag } from '@/lib/education/pro/upgradeEntry';
+import { liveProviderSubscription } from '@/lib/education/pro/liveProviderSubscription';
+import { getYearProductId } from '@/lib/education/pro/yearWebhook';
 import {
   resolveCheckoutAnalyticsIdentity,
   withAnalyticsIdentity,
@@ -101,28 +103,6 @@ async function polarTrialBlocked(userId: string): Promise<boolean> {
   }
 }
 
-const LIVE_PROVIDER_STATUSES = new Set(['trialing', 'active', 'past_due'])
-
-// A second checkout on a live Polar subscription opens a second subscription: the teacher would be billed twice.
-async function liveProviderSubscription(userId: string): Promise<'live' | 'none' | 'error'> {
-  const admin = createAdminClient()
-  if (!admin) return 'none'
-  try {
-    const { data, error } = await admin
-      .from('subscriptions')
-      .select('status,source')
-      .eq('user_id', userId)
-      .maybeSingle()
-    if (error) return 'error'
-    const row = data as { status?: string; source?: string | null } | null
-    if (!row || row.source === 'admin_grant') return 'none'
-    return LIVE_PROVIDER_STATUSES.has(String(row.status)) ? 'live' : 'none'
-  } catch (err) {
-    logger.warn('Live subscription lookup failed:', err)
-    return 'error'
-  }
-}
-
 /**
  * `{ trial: true }` starts the 14-day Teacher Pro trial. Empty body, malformed
  * JSON, and any other value stay on the paid checkout — older clients post
@@ -131,13 +111,14 @@ async function liveProviderSubscription(userId: string): Promise<'live' | 'none'
  */
 async function parseCheckoutBody(
   request: NextRequest,
-): Promise<{ trial: boolean; locale: string; returnTo: string; source: string | null; placement: string | null; attribution: Record<string, string> }> {
+): Promise<{ trial: boolean; year: boolean; locale: string; returnTo: string; source: string | null; placement: string | null; attribution: Record<string, string> }> {
   const raw = await request.text();
-  if (!raw.trim()) return { trial: false, locale: '', returnTo: '', source: null, placement: null, attribution: {} };
+  if (!raw.trim()) return { trial: false, year: false, locale: '', returnTo: '', source: null, placement: null, attribution: {} };
   try {
-    const parsed = JSON.parse(raw) as { trial?: unknown; locale?: unknown; returnTo?: unknown; source?: unknown; placement?: unknown; attribution?: unknown };
+    const parsed = JSON.parse(raw) as { trial?: unknown; plan?: unknown; locale?: unknown; returnTo?: unknown; source?: unknown; placement?: unknown; attribution?: unknown };
     return {
       trial: parsed?.trial === true,
+      year: parsed?.plan === 'year',
       locale: typeof parsed?.locale === 'string' ? parsed.locale : '',
       returnTo: typeof parsed?.returnTo === 'string' ? parsed.returnTo : '',
       source: entrySourceTag(parsed?.source),
@@ -145,7 +126,7 @@ async function parseCheckoutBody(
       attribution: cleanAttribution(parsed?.attribution),
     };
   } catch {
-    return { trial: false, locale: '', returnTo: '', source: null, placement: null, attribution: {} };
+    return { trial: false, year: false, locale: '', returnTo: '', source: null, placement: null, attribution: {} };
   }
 }
 
@@ -170,7 +151,7 @@ function resolveCheckoutLocale(bodyLocale: string, cookieHeader: string | null):
  * Create a Polar checkout URL for the Pro subscription.
  * Body `{ trial: true }` opts into the free trial: 14 days, or the days left in the
  * teacher's free access window (polarTrialPlan) so billing starts when it ends.
- * No body = pay $9/mo.
+ * No body = pay $9/mo. Body `{ plan: 'year' }` = one payment for 365 days, never a trial.
  *
  * Response:
  * - 200: { url: string } — redirect to this URL
@@ -236,11 +217,16 @@ export async function POST(request: NextRequest) {
     // Cap walls always ask for a trial. A modal that still posts trial:false
     // must not open a paid checkout; polarTrialBlocked still refuses a second one.
     // An ended access window stays a paid checkout everywhere else.
-    const asksTrial = body.trial || body.placement !== null;
+    const asksTrial = !body.year && (body.trial || body.placement !== null);
+    const yearProductId = getYearProductId();
+    if (body.year && !yearProductId) {
+      emit(buildProCheckoutFailedEvent(user.id, 'polar_not_configured'));
+      return NextResponse.json({ error: 'The one-year plan is not available', missing: ['POLAR_PRO_YEAR_PRODUCT_ID'] }, { status: 503 });
+    }
     const trialPlanInput = asksTrial ? await accessTrialEnd(user.id) : null;
     const decided = resolveSharedCheckoutTrial({
-      placement: body.placement,
-      requestedTrial: body.trial,
+      placement: body.year ? null : body.placement,
+      requestedTrial: asksTrial && body.trial,
       accessTrialExpiresAt: trialPlanInput,
       polarTrialBlocked: asksTrial ? await polarTrialBlocked(user.id) : false,
       nowMs: Date.now(),
@@ -250,7 +236,7 @@ export async function POST(request: NextRequest) {
     const client = getPolarClient();
     const checkout = await client.createCheckout({
       userId: user.id,
-      productId: getProProductId(),
+      productId: body.year && yearProductId ? yearProductId : getProProductId(),
       email: user.email ?? undefined,
       name: profile.displayName ?? undefined,
       allowTrial: trial,
@@ -311,6 +297,7 @@ export async function POST(request: NextRequest) {
             clientKind: tags?.client_kind,
             email: user.email ?? null,
             checkoutId,
+            plan: body.year ? 'year' : undefined,
           }),
         }),
         CHECKOUT_START_RECORD_TIMEOUT_MS,
@@ -329,6 +316,7 @@ export async function POST(request: NextRequest) {
         ...tags,
         ...(checkoutId ? { checkout_id: checkoutId } : {}),
         ...(body.source ? { entry_source: body.source } : {}),
+        ...(body.year ? { plan: 'year' } : {}),
       };
       if (trial) {
         emit(buildProTrialStartedEvent(user.id, startTags));
