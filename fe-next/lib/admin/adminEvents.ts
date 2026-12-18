@@ -65,6 +65,25 @@ export function proNotice(p: { event: 'trial' | 'paid' | 'ended'; email?: string
   };
 }
 
+export function yearNotice(p: { event: 'paid' | 'conflict'; orderId: string; email?: string | null; paidBySchool?: boolean }): AdminNotice {
+  return p.event === 'paid'
+    ? {
+        ...PRO.paid,
+        title: p.paidBySchool ? 'Teacher Pro year paid for a teacher' : 'Teacher Pro year paid',
+        body: p.email || undefined,
+        link: '/admin/teacher-pro',
+        dedupeKey: `pro:year:${p.orderId}`,
+      }
+    : {
+        kind: 'pro_unmapped',
+        severity: 'high',
+        title: 'Teacher Pro year paid but not applied',
+        body: join([p.email, `order ${p.orderId}`, 'the teacher already has a monthly subscription: refund it, or end the monthly plan and resend the event from Polar']),
+        link: '/admin/teacher-pro',
+        dedupeKey: `pro:year-conflict:${p.orderId}`,
+      };
+}
+
 export function unmappedProNotice(p: { eventType: string; email?: string | null; subscriptionId?: string | null }): AdminNotice {
   return {
     kind: 'pro_unmapped',

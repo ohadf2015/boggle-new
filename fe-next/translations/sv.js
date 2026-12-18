@@ -16984,10 +16984,10 @@ const sv = {
       "alreadySubscribed": "Du har redan Teacher Pro, så du behöver inte betala igen. Du kan hantera eller avsluta det på din plansida.",
       "notInApp": "Teacher Pro går inte att köpa i appen.",
       "featureOutcome1": "Kör alla klasser du undervisar, utan tak",
-      "featureOutcome2": "Lägg till alla klasser du undervisar, inte bara de tre första",
-      "featureOutcome3": "Se vem som fastnar, ord för ord, i realtid",
-      "featureOutcome4": "Jämför framsteg över alla dina klasser",
-      "featureOutcome5": "Lugnt läge för ängsliga elever: timer, topplista och tempopoäng är dina att skruva på",
+      "featureOutcome2": "Alla dina klasser, inte bara 3",
+      "featureOutcome3": "Se vem som fastnar, live",
+      "featureOutcome4": "Jämför dina klasser",
+      "featureOutcome5": "Lugnt läge för ängsliga elever",
       "priceTaxNote": "Moms kan tillkomma i kassan.",
       "proHeroAlt": "En lärare tittar på klassens live-topplista på tavlan medan eleverna spelar från sina platser.",
       "valueHeadline": "Bäst för daglig repetition och exit tickets. Kolla hela klassen på en runda.",
@@ -23683,8 +23683,8 @@ const sv = {
       "lessonsHint": "Vilka ordlistor klassen lär sig bäst av."
     },
     "upgrade": {
-      "featureMastery": "Topp 10 missade ord + värmekarta elev × ord",
-      "featureMissedPractice": "Ett klick: utspridd övning på missarna (1, 3, 7 dagar)",
+      "featureMastery": "Värmekarta ord för ord",
+      "featureMissedPractice": "Öva missade ord med ett tryck",
       "freeMastery": "Värmekarta för ordbehärskning",
       "socialProof": "{{teachers}} lärare körde {{games}} livespel med sina klasser de senaste 30 dagarna",
       "freePractice": "Utspridd övning på missade ord"
@@ -23697,6 +23697,17 @@ const sv = {
     }
   },
   "eg2Pro": {
+    "stage": {
+      "tabSee": "Upptäck",
+      "tabPractice": "Öva",
+      "tabReport": "Rapport"
+    },
+    "timeline": {
+      "today": "I dag",
+      "free": "Lägg till kort, $0",
+      "email": "Vi mejlar dig",
+      "optOut": "Avsluta före dag {days} och betala ingenting"
+    },
     "sample": {
       "badge": "Exempel",
       "className": "Klass 4B",
@@ -23734,7 +23745,7 @@ const sv = {
       "trialCta": "Starta {days} dagars gratis provperiod",
       "buyNowInstead": "Eller köp direkt: {price}/månad",
       "buyCta": "Skaffa Teacher Pro: {price}/månad",
-      "trialNote": "Lägg till ett kort för att börja. Gratis i {days} dagar, sedan {price}/månad. Vi påminner dig dagen innan, och avslutar du innan perioden är slut betalar du ingenting.",
+      "trialNote": "Gratis i {days} dagar, sedan {price}/månad.",
       "proBestFor": "Att se vem som kör fast efter varje spel och fixa det dagen efter.",
       "schoolName": "Skolor och ämneslag",
       "schoolTagline": "För {min} lärare eller fler",
@@ -23745,14 +23756,33 @@ const sv = {
       "schoolF3": "Gratis för eleverna, aldrig reklam",
       "askSchool": "Vill du att skolan betalar?",
       "moreFeatures": "{count} till i Pro",
-      "featureParentPack": "Föräldrarapporter för hela klassen med ett klick"
+      "featureParentPack": "Rapportlänkar till föräldrar"
+    },
+    "year": {
+      "moreTeachers": "Betala för flera lärare, eller mot faktura?",
+      "cta": "Betala {price} en gång för ett helt år",
+      "note": "{percent} % billigare än att betala per månad. Förnyas inte.",
+      "preLine": "{price} idag för ett helt år med Teacher Pro. En betalning som inte förnyas.",
+      "noRenew": "En betalning, ingen förnyelse",
+      "status": "Betalt till {date}. Det var en engångsbetalning, så den förnyas inte.",
+      "askLead": "Skicka en länk. Skolan betalar {price} med kort och ditt Pro slås på.",
+      "askBody": "Hej!\n\nJag använder LexiClash med mina klasser. Teacher Pro ger obegränsade klasser, kunskapsrapporter per ord och träning på missade ord. Det kostar {price} för ett helt år, betalas en gång och förnyas inte. Kan skolan bekosta det?\n\nHär går det att betala med kort, utan konto:\n{payLink}\n\nOm ni hellre betalar mot faktura, eller för flera lärare, kan ni be om en offert här:\n{link}\n\nTack!\n{name}",
+      "payTitle": "Betala Teacher Pro för {name}",
+      "payTitleUnnamed": "Betala Teacher Pro för en lärare",
+      "payBody": "Ett helt år, betalas en gång. Inget konto behövs.",
+      "payCta": "Betala {price} med kort",
+      "paidTitle": "Betalningen är mottagen. Tack!",
+      "paidBody": "Lärarens Pro slås på nu. Kvittot kommer med e-post.",
+      "errLink": "Betalningslänken har gått ut eller är ofullständig. Be läraren skicka en ny.",
+      "errHasPro": "Läraren har redan Teacher Pro, så det finns inget att betala.",
+      "errGeneric": "Vi kunde inte öppna betalningssidan. Inget har debiterats. Försök igen."
     },
     "preCheckout": {
       "title": "En sista titt innan betalningen",
       "includesTitle": "Teacher Pro ingår",
       "paidLine": "Teacher Pro kostar {price}/månad, från och med idag.",
       "secure": "Säker betalning — vi ser aldrig ditt kort",
-      "confirm": "Fortsätt till säker betalning"
+      "confirm": "Fortsätt till kassan"
     },
     "faq": {
       "trialQ": "Hur fungerar den gratis provperioden?",

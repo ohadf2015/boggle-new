@@ -12,6 +12,8 @@ export interface TeacherProGrant {
   note: string | null;
   /** True once the one-time "you're on Pro" celebration has been shown. */
   welcomed: boolean;
+  /** A paid one-time year, not a gift. */
+  paid_year?: boolean;
 }
 
 export type TeacherProStatus = 'active' | 'past_due' | 'canceled' | 'paused' | 'trialing';

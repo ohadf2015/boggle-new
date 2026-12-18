@@ -9,6 +9,7 @@
  * Events handled: subscription.* (Teacher Pro product only), order.paid,
  *   order.refunded (full refund ends Pro and revokes the subscription),
  *   checkout.completed, checkout.updated (status succeeded/confirmed/complete).
+ * The one-time Teacher Pro year has its own handler (lib/education/pro/yearWebhook).
  */
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -33,6 +34,7 @@ import { shouldSkipQaMoneyCapture, teacherIsQa } from '@/lib/education/qaMoneyCa
 import { notifyAdmins } from '@/lib/admin/adminNotifications'
 import { proNotice, refundNotice, refundRevokeFailedNotice, unmappedProNotice } from '@/lib/admin/adminEvents'
 import { cleanAttribution } from '@/utils/eventContext'
+import { handleYearEvent, isYearProduct } from '@/lib/education/pro/yearWebhook'
 
 // Polar payloads are large; we only read a handful of fields.
 type WebhookPayload = any
@@ -207,6 +209,17 @@ export async function POST(request: NextRequest) {
     }
 
     console.log(`[Polar] Event: ${eventType}`, { userId })
+
+    if (isYearProduct(getProductId(payload))) {
+      await handleYearEvent({ eventType, data: payload.data, userId, capture: (event) => captureFunnel(payload, userId, event) })
+      await logSubscriptionEvent({
+        userId,
+        eventType,
+        subscriptionId: String(payload?.data?.id ?? ''),
+        payload: { event_type: eventType, user_id: userId, plan: 'year', ...polarRevenueProps(payload?.data) },
+      })
+      return NextResponse.json({ received: true })
+    }
 
     if (eventType.startsWith('subscription.') && isForeignProduct(payload)) {
       console.log(`[Polar] Ignoring ${eventType} for non-Teacher-Pro product ${getProductId(payload)}`, { userId })

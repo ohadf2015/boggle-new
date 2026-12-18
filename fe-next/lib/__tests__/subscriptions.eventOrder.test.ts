@@ -63,6 +63,30 @@ describe('upsertSubscription — an older provider event never overwrites a newe
     expect(upsert).not.toHaveBeenCalled();
   });
 
+  const year = {
+    source: 'admin_grant', status: 'active', tier: 'pro', provider_event_at: null, lemon_squeezy_subscription_id: null,
+    current_period_end: new Date(Date.now() + 300 * 86_400_000).toISOString(),
+  };
+
+  it.each([
+    ['revoked', { ...revoked, onlyForStoredSubscription: true }],
+    ['updated to canceled', { ...revoked, tier: 'pro' as const }],
+    ['updated to past_due', { ...revoked, tier: 'pro' as const, status: 'past_due' as const }],
+  ])('an old subscription %s never wipes a running grant or paid year', async (_n, event) => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { upsert, client } = admin({ data: year, error: null });
+    vi.mocked(createAdminClient).mockReturnValue(client as never);
+    await upsertSubscription({ ...event, eventAt: '2026-12-20T11:00:00Z' });
+    expect(upsert).not.toHaveBeenCalled();
+  });
+
+  it('a live subscription still replaces a gift', async () => {
+    const { upsert, client } = admin({ data: year, error: null });
+    vi.mocked(createAdminClient).mockReturnValue(client as never);
+    await upsertSubscription({ ...revoked, tier: 'pro', status: 'active', eventAt: '2026-12-20T11:00:00Z' });
+    expect(upsert).toHaveBeenCalledTimes(1);
+  });
+
   it('an ending event for the subscription on the row still ends it', async () => {
     const { upsert, client } = admin({
       data: { provider_event_at: '2026-10-09T10:00:00Z', status: 'active', lemon_squeezy_subscription_id: 'sub_1' },

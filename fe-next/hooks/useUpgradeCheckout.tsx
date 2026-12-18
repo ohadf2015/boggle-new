@@ -8,6 +8,7 @@ import {
   clearResumeCheckoutIntent,
   consumeResumeCheckoutIntent,
   consumeResumeTrialFlag,
+  consumeResumeYearFlag,
 } from '@/lib/teacher/resumeCheckout';
 import {
   trackTrialCtaTap,
@@ -20,6 +21,7 @@ import { resumeDecision } from '@/lib/education/pro/resumeDecision';
 import { sharedCheckoutTrialFlag, isAtCapCheckoutPlacement } from '@/lib/education/checkoutTrial';
 import { attributionBody } from '@/utils/eventContext';
 
+type Plan = 'trial' | 'paid' | 'year';
 type T = (key: string, params?: Record<string, string | number>) => string;
 
 interface Args {
@@ -43,13 +45,14 @@ interface Args {
  * Pro again).
  */
 export function useUpgradeCheckout({ t, language, user, authLoading, proLoading, known, hasPro, offerTrial, entrySource = null }: Args) {
-  const [pending, setPending] = useState<null | 'trial' | 'paid'>(null);
+  const [pending, setPending] = useState<null | Plan>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [explainerFor, setExplainerFor] = useState<null | 'trial' | 'paid'>(null);
+  const [explainerFor, setExplainerFor] = useState<null | Plan>(null);
 
-  const runCheckout = useCallback(async (trial: boolean) => {
-    const askTrial = sharedCheckoutTrialFlag({ trial, placement: entrySource });
-    setPending(askTrial ? 'trial' : 'paid');
+  const runCheckout = useCallback(async (plan: Plan) => {
+    const year = plan === 'year';
+    const askTrial = !year && sharedCheckoutTrialFlag({ trial: plan === 'trial', placement: entrySource });
+    setPending(year ? 'year' : askTrial ? 'trial' : 'paid');
     try {
       trackTeacherProUpgradeClick({
         page: typeof window !== 'undefined' ? window.location.pathname : `/${language}/teacher/upgrade`,
@@ -66,6 +69,7 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           trial: askTrial,
+          ...(year ? { plan: 'year' } : {}),
           locale: language,
           ...(entrySource ? { source: entrySource } : {}),
           ...(isAtCapCheckoutPlacement(entrySource) ? { placement: entrySource } : {}),
@@ -76,7 +80,7 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
         if (response.status === 401) {
           // Designed anon gate: open sign-in and resume. Not a failed checkout.
           toast.error(t('teacher.subscription.signInRequired'));
-          markResumeCheckoutIntent({ trial: askTrial });
+          markResumeCheckoutIntent({ trial: askTrial, ...(year ? { year } : {}) });
           setShowAuthModal(true);
           return;
         }
@@ -122,8 +126,8 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
   }, [t, language, user, entrySource]);
 
   // CTA opens the explainer, not the till. The confirm button runs the checkout.
-  const handleUpgrade = useCallback((trial: boolean, opts?: { auto?: boolean }) => {
-    const askTrial = sharedCheckoutTrialFlag({ trial, placement: entrySource });
+  const handleUpgrade = useCallback((trial: boolean, opts?: { auto?: boolean; year?: boolean }) => {
+    const askTrial = !opts?.year && sharedCheckoutTrialFlag({ trial, placement: entrySource });
     if (isCheckoutBlockedInApp()) {
       if (!opts?.auto) toast(t('teacher.subscription.notInApp'));
       return;
@@ -135,13 +139,13 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
         /* analytics must never block the till */
       }
     }
-    setExplainerFor(askTrial ? 'trial' : 'paid');
+    setExplainerFor(opts?.year ? 'year' : askTrial ? 'trial' : 'paid');
   }, [t, entrySource]);
 
   const confirmExplainer = useCallback(() => {
     const mode = explainerFor;
     setExplainerFor(null);
-    if (mode) void runCheckout(mode === 'trial');
+    if (mode) void runCheckout(mode);
   }, [explainerFor, runCheckout]);
 
   // Resume after sign-in only once the entitlement is read: the server turns an ineligible
@@ -151,10 +155,11 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
     if (authLoading || !user || proLoading || known !== true) return;
     if (!consumeResumeCheckoutIntent()) return;
     const trial = consumeResumeTrialFlag();
+    const year = consumeResumeYearFlag();
     setShowAuthModal(false);
     const decision = resumeDecision({ trial, proLoading, known: true, hasPro, offerTrial });
-    if (decision === 'checkout-trial') void runCheckout(true);
-    else if (decision === 'checkout-paid') void runCheckout(false);
+    if (decision === 'checkout-trial') void runCheckout('trial');
+    else if (decision === 'checkout-paid') void runCheckout(year ? 'year' : 'paid');
     else if (decision === 'trial-used') toast(t('eg2Pro.upgrade.trialUsed'));
     else if (decision === 'already-pro') toast.success(t('eg2Pro.upgrade.alreadyPro'));
   }, [user, authLoading, proLoading, known, hasPro, offerTrial, runCheckout, t]);

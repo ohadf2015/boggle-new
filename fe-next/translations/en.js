@@ -15824,10 +15824,10 @@ const en = {
       "alreadySubscribed": "You already have Teacher Pro, so there's nothing more to pay. You can manage or cancel it from your plan page.",
       "notInApp": "Teacher Pro can't be bought in the app.",
       "featureOutcome1": "Run every class you teach, no cap",
-      "featureOutcome2": "Add every section you teach, not just the first 3 classes",
-      "featureOutcome3": "See who is stuck, word by word, live",
-      "featureOutcome4": "Compare progress across all your classes",
-      "featureOutcome5": "Calm mode for anxious students: timer, leaderboard and speed-scoring are yours to dial",
+      "featureOutcome2": "All your classes, not just 3",
+      "featureOutcome3": "See who's stuck, live",
+      "featureOutcome4": "Compare your classes",
+      "featureOutcome5": "Calm mode for anxious students",
       "priceTaxNote": "Taxes may be added at checkout.",
       "proHeroAlt": "A teacher watching a live class leaderboard on the board while students play from their seats.",
       "valueHeadline": "Best for everyday review and exit tickets. Run a whole-class check in one round.",
@@ -22712,8 +22712,8 @@ const en = {
       "lessonsHint": "Which word lists your class learns best from."
     },
     "upgrade": {
-      "featureMastery": "Top 10 missed words + a student × word heatmap",
-      "featureMissedPractice": "One click: spaced practice of the misses (1, 3, 7 days)",
+      "featureMastery": "Word-by-word heatmap",
+      "featureMissedPractice": "One-tap practice of missed words",
       "freeMastery": "Word mastery heatmap",
       "socialProof": "{{teachers}} teachers ran {{games}} live games with their classes in the last 30 days",
       "freePractice": "Spaced missed-words practice"
@@ -22726,6 +22726,17 @@ const en = {
     }
   },
   "eg2Pro": {
+    "stage": {
+      "tabSee": "Spot",
+      "tabPractice": "Practice",
+      "tabReport": "Report"
+    },
+    "timeline": {
+      "today": "Today",
+      "free": "Add a card, $0",
+      "email": "We email you",
+      "optOut": "Cancel before day {days} and pay nothing"
+    },
     "sample": {
       "badge": "Sample",
       "className": "Class 4B",
@@ -22763,7 +22774,7 @@ const en = {
       "trialCta": "Start {days}-day free trial",
       "buyNowInstead": "Or buy now: {price}/month",
       "buyCta": "Get Teacher Pro: {price}/month",
-      "trialNote": "Add a card to start. Free for {days} days, then {price}/month. We remind you the day before, and if you cancel before it ends you pay nothing.",
+      "trialNote": "Free for {days} days, then {price}/month.",
       "proBestFor": "Seeing who's stuck after every game, and fixing it the next day.",
       "schoolName": "Schools & departments",
       "schoolTagline": "For {min} or more teachers",
@@ -22774,14 +22785,33 @@ const en = {
       "schoolF3": "Students always free, never see ads",
       "askSchool": "Want your school to pay?",
       "moreFeatures": "{count} more in Pro",
-      "featureParentPack": "Parent report links for a whole class in one click"
+      "featureParentPack": "Report links for parents"
+    },
+    "year": {
+      "moreTeachers": "Paying for several teachers, or by invoice?",
+      "cta": "Pay {price} once for a full year",
+      "note": "{percent}% less than paying monthly. It doesn't renew.",
+      "preLine": "{price} today for a full year of Teacher Pro. One payment, and it doesn't renew.",
+      "noRenew": "One payment, no renewal",
+      "status": "Paid until {date}. It was one payment, so it doesn't renew.",
+      "askLead": "Send a link. They pay {price} by card and your Pro turns on.",
+      "askBody": "Hi,\n\nI use LexiClash with my classes. Teacher Pro adds unlimited classes, per-word mastery reports and missed-word practice. It costs {price} for a full year, paid once, and it doesn't renew. Could the school cover it?\n\nYou can pay by card here, no account needed:\n{payLink}\n\nIf you'd rather pay by invoice, or for several teachers, ask for a quote here:\n{link}\n\nThank you,\n{name}",
+      "payTitle": "Pay for {name}'s Teacher Pro",
+      "payTitleUnnamed": "Pay for a teacher's Teacher Pro",
+      "payBody": "One full year, paid once. No account needed.",
+      "payCta": "Pay {price} by card",
+      "paidTitle": "Payment received. Thank you!",
+      "paidBody": "The teacher's Pro is turning on now. Your receipt is on its way by email.",
+      "errLink": "This payment link has expired or is incomplete. Ask the teacher to send a new one.",
+      "errHasPro": "This teacher already has a Teacher Pro plan, so there's nothing to pay.",
+      "errGeneric": "We couldn't open the payment page. Nothing was charged. Please try again."
     },
     "preCheckout": {
       "title": "One quick look before checkout",
       "includesTitle": "Teacher Pro includes",
       "paidLine": "Teacher Pro is {price}/month, starting today.",
       "secure": "Secure checkout. We never see your card.",
-      "confirm": "Continue to secure checkout"
+      "confirm": "Continue to checkout"
     },
     "faq": {
       "trialQ": "How does the free trial work?",

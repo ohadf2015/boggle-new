@@ -15,15 +15,16 @@ export interface ProPlanPanelProps {
   portalUrl?: string | null;
   cancelAtPeriodEnd?: boolean;
   onResumed?: () => void;
+  paidYear?: boolean;
   included: string[];
 }
 
 /** "You're on Pro": what the plan is, when it renews or ends, and where billing lives. No pitch. */
-export function ProPlanPanel({ status, source, trialExpires, periodEnd, portalUrl, cancelAtPeriodEnd, onResumed, included }: ProPlanPanelProps) {
+export function ProPlanPanel({ status, source, trialExpires, periodEnd, portalUrl, cancelAtPeriodEnd, onResumed, paidYear, included }: ProPlanPanelProps) {
   const { t, language } = useLanguage();
   const [nowMs] = useState(() => Date.now());
   const gifted = source === 'admin_grant';
-  const line = proPlanStatusLine({ t, language, nowMs, status, source, trialExpires, periodEnd, cancelAtPeriodEnd });
+  const line = proPlanStatusLine({ t, language, nowMs, status, source, trialExpires, periodEnd, cancelAtPeriodEnd, paidYear });
   // During the live trial the manage/cancel path is a quiet text link, never a
   // primary button — the trial converts on its own, so cancellation must not
   // out-shout the plan itself (UR 2026-11-26: trial cancelled 80s after start).
@@ -56,7 +57,7 @@ export function ProPlanPanel({ status, source, trialExpires, periodEnd, portalUr
           </TeacherProManageLink>
         ) : null}
       </div>
-      {gifted ? <p className="mt-2 text-xs font-bold text-neo-navy/75">{t('eduPlans.manage.giftedNote')}</p> : null}
+      {gifted && !paidYear ? <p className="mt-2 text-xs font-bold text-neo-navy/75">{t('eduPlans.manage.giftedNote')}</p> : null}
       <ul className="mt-4 grid gap-1.5 sm:grid-cols-2">
         {included.map((label) => (
           <li key={label} className="flex items-start gap-2 text-sm font-bold">

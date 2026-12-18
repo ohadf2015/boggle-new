@@ -25,7 +25,6 @@ import { PlanComparisonMatrix } from '@/components/teacher/PlanComparisonMatrix'
 import { UpgradePlanCards } from '@/components/teacher/pro/UpgradePlanCards';
 import { AskSchoolPanel } from '@/components/teacher/pro/AskSchoolPanel';
 import { SchoolPlanSection } from '@/components/teacher/pro/SchoolPlanSection';
-import { ProPreviewStrip } from '@/components/teacher/pro/ProPreviewStrip';
 import { TeacherProofLine } from '@/components/teacher/pro/TeacherProofLine';
 import { UpgradeFaq } from '@/components/teacher/pro/UpgradeFaq';
 import { ParentReportPack } from '@/components/teacher/pro/ParentReportPack';
@@ -33,6 +32,7 @@ import { ProPlanPanel, PlanCardsSkeleton } from '@/components/teacher/pro/ProPla
 import { UpgradeYourClasses } from '@/components/teacher/pro/UpgradeYourClasses';
 import { entrySourceTag, isProOfferEntry } from '@/lib/education/pro/upgradeEntry';
 import { sharedCheckoutTrialFlag } from '@/lib/education/checkoutTrial';
+import { accessTrialLive, keepAfterTrialCopy } from '@/lib/education/pro/keepAfterTrialCopy';
 import { showProCardAsk, trialCardAskTiming } from '@/lib/education/pro/accessTrialCheckout';
 import { PreCheckoutExplainer } from '@/components/teacher/pro/PreCheckoutExplainer';
 import { useClassrooms } from '@/hooks/useClassroom';
@@ -43,19 +43,19 @@ import { HeadingMascot } from '@/components/teacher/HeadingMascot';
 const AuthModal = nextDynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
 
 /** `hasSession`: the server saw a Supabase auth cookie, so first paint waits for the plan instead of pitching a trial. */
-export default function UpgradePricingPageClient({ hasSession = false }: { hasSession?: boolean } = {}) {
+export default function UpgradePricingPageClient({ hasSession = false, yearAvailable = false }: { hasSession?: boolean; yearAvailable?: boolean } = {}) {
   const { t, language } = useLanguage();
   const isRTL = language === 'he';
   const { user, profile, loading: authLoading } = useAuth();
   const searchParams = useSearchParams();
   const { classrooms } = useClassrooms();
-  const { tab: linkTab, requester } = readAskSchoolParams(new URLSearchParams(searchParams?.toString() ?? ''));
+  const { tab: linkTab, requester, payToken, paid } = readAskSchoolParams(new URLSearchParams(searchParams?.toString() ?? ''));
   const [tab, setTab] = useState<UpgradeTab>(linkTab);
   const [askOpen, setAskOpen] = useState(false);
   const [matrixOpen, setMatrixOpen] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
   const revealRef = useTeacherReveal<HTMLDivElement>(tab);
-  const { hasPro, loading: proLoading, status, source, trialUsed, known, portalUrl, refresh, trialExpires, periodEnd, cancelAtPeriodEnd, accessTrialExpires, accessTrialEnded } = useTeacherPro();
+  const { hasPro, loading: proLoading, status, source, trialUsed, known, portalUrl, refresh, trialExpires, periodEnd, cancelAtPeriodEnd, accessTrialExpires, accessTrialEnded, grant } = useTeacherPro();
 
   const offerTrial = known === true && !proLoading && polarTrialUx({
     hasPro,
@@ -111,6 +111,8 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
     handleUpgrade(sharedCheckoutTrialFlag({ trial: showTrial, placement: entrySource }), { auto: true });
   }, [entrySource, viewer, blockedInApp, showTrial, handleUpgrade, cardAskOpen]);
   // Signed in and waiting on the entitlement: a skeleton, not a trial offer that flips away.
+  // A payer who followed a teacher's link gets the payment, not the plan picker.
+  const payView = tab === 'school' && (Boolean(payToken) || paid);
   const resolvingPlan = viewer === 'loading' && (Boolean(user) || hasSession);
   // The teacher app nav only links to signed-in screens; a visitor gets the public header instead.
   const publicVisitor = !user && !hasSession;
@@ -186,7 +188,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
       aria-controls={`upgrade-panel-${value}`}
       onClick={() => setTab(value)}
       className={cn(
-        'min-h-12 flex-1 rounded-neo-lg border-[3px] px-4 font-neo-display text-base font-black shadow-edu-lip-sm transition-colors sm:flex-none sm:px-6',
+        'min-h-12 flex-1 rounded-neo-lg border-[3px] px-2 font-neo-display text-base font-black whitespace-nowrap shadow-edu-lip-sm transition-colors sm:flex-none sm:px-6',
         tab === value
           ? 'border-neo-black bg-neo-purple text-white'
           : 'border-edu-line bg-edu-surface text-edu-ink hover:bg-edu-tile',
@@ -227,6 +229,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
               portalUrl={portalUrl}
               cancelAtPeriodEnd={cancelAtPeriodEnd}
               onResumed={() => void refresh()}
+              paidYear={grant?.paid_year === true}
               included={proFeatures}
             />
             <section data-testid="pro-tools" className="mt-8">
@@ -237,7 +240,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
           </>
         ) : (
           <>
-            <div ref={tabsRef} className="mb-4 flex flex-col gap-3 scroll-mt-4 lg:flex-row lg:items-end lg:justify-between">
+            {payView ? null : <div ref={tabsRef} className="mb-6 flex flex-col gap-3 scroll-mt-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                   <p data-testid="upgrade-value-eyebrow" className="text-xs font-black uppercase tracking-widest text-edu-cyan-ink">
@@ -248,16 +251,13 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
                 <h1 className="font-neo-display text-3xl font-black leading-tight text-edu-ink [overflow-wrap:anywhere] md:text-4xl" style={{ textWrap: 'balance' }}>
                   {t('teacher.subscription.upgradePricingTitle')}
                 </h1>
-                <p data-testid="upgrade-value-prop" className="mt-1 text-base font-bold text-edu-ink/85">
-                  {t('teacher.subscription.valueHeadline')}
-                </p>
               </div>
               <HeadingMascot moment="pro" testId="upgrade-heading-mascot" className="lg:self-center" />
-              <div role="tablist" aria-label={t('eg2Pro.tabs.label')} className="flex gap-2">
+              <div role="tablist" aria-label={t('eg2Pro.tabs.label')} className="flex gap-2 lg:shrink-0">
                 {tabButton('teacher', t('eg2Pro.tabs.teacher'))}
                 {tabButton('school', t('eg2Pro.tabs.school'))}
               </div>
-            </div>
+            </div>}
 
             {tab === 'teacher' ? (
               <div id="upgrade-panel-teacher" role="tabpanel" aria-labelledby="upgrade-tab-teacher" data-testid="upgrade-hero-section">
@@ -274,6 +274,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
                   pending={pending}
                   onTrial={() => { void handleUpgrade(true); }}
                   onBuy={() => { void handleUpgrade(false); }}
+                  onYear={yearAvailable ? () => { void handleUpgrade(false, { year: true }); } : undefined}
                   onSchool={openSchool}
                   manageBillingHref={portalUrl}
                   accessTrialEndsAt={accessTrialExpires}
@@ -284,6 +285,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
                       <AskSchoolPanel
                         requesterName={String((profile as { display_name?: string } | null)?.display_name ?? '')}
                         origin={typeof window !== 'undefined' ? window.location.origin : ''}
+                        yearAvailable={yearAvailable && Boolean(user)}
                       />
                     ) : (
                       <button
@@ -321,7 +323,6 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
                     </div>
                   ))}
                 </div>
-                <div data-tm><ProPreviewStrip /></div>
                 <div data-tm className="mt-6">
                   <button
                     type="button"
@@ -338,11 +339,11 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
               </div>
             ) : (
               <div id="upgrade-panel-school" role="tabpanel" aria-labelledby="upgrade-tab-school">
-                <SchoolPlanSection requester={requester} />
+                <SchoolPlanSection requester={requester} payToken={payToken} paid={paid} />
               </div>
             )}
 
-            <div data-tm><UpgradeFaq /></div>
+            {payView ? null : <div data-tm><UpgradeFaq /></div>}
           </>
         )}
         {legalFooter}
@@ -353,6 +354,7 @@ export default function UpgradePricingPageClient({ hasSession = false }: { hasSe
       {explainerFor && (
         <PreCheckoutExplainer
           mode={explainerFor}
+          trialNote={accessTrialLive(accessTrialExpires) ? keepAfterTrialCopy(language, accessTrialExpires ?? '').note : undefined}
           pending={pending !== null}
           onConfirm={confirmExplainer}
           onBack={dismissExplainer}

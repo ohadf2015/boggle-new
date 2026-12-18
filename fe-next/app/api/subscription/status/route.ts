@@ -9,6 +9,7 @@ import { isWaitingForFirstClassGame } from '@/lib/education/classGameHistory';
 import { latestPendingCheckout, type PendingCheckoutEventRow } from '@/lib/education/pendingCheckout';
 import { latestAbandonReason } from '@/lib/education/checkoutBounce';
 import { withTimeout } from '@/lib/server/routeTimeout';
+import { isYearGrantReason } from '@/lib/education/pro/yearPlan';
 import logger from '@/utils/logger';
 import { isNativeAppUserAgent } from '@/lib/native/nativeHandoff';
 import { canUseBillingPortal } from '@/lib/education/billingPortal';
@@ -126,7 +127,7 @@ async function hasPolarTrialEvent(userId: string): Promise<boolean> {
  *          access_trial_waiting (never ran a class game: the 14 days start at the first one),
  *          pending_checkout, pending_checkout_mode ('trial'|'paid'|null),
  *          pending_checkout_started_at, checkout_abandon_reason,
- *          grant: { id, expires_at, days, note, welcomed } | null }
+ *          grant: { id, expires_at, days, note, welcomed, paid_year } | null }
  *   trial_expires is the ISO trial end while status is trialing, else null.
  *   trial_used is true once a Polar trial has started (no second free trial).
  * - 401: Unauthorized
@@ -182,14 +183,14 @@ export async function GET(request: NextRequest) {
       if (!admin) return null;
       const { data } = await admin
         .from('teacher_pro_grants')
-        .select('id, expires_at, days, note, welcomed_at')
+        .select('id, expires_at, days, note, reason, welcomed_at')
         .eq('user_id', user.id)
         .is('revoked_at', null)
         .order('expires_at', { ascending: false })
         .limit(1)
         .maybeSingle();
-      const g = data as { id: string; expires_at: string; days: number; note: string | null; welcomed_at: string | null } | null;
-      return g ? { id: g.id, expires_at: g.expires_at, days: g.days, note: g.note, welcomed: !!g.welcomed_at } : null;
+      const g = data as { id: string; expires_at: string; days: number; note: string | null; reason?: string | null; welcomed_at: string | null } | null;
+      return g ? { id: g.id, expires_at: g.expires_at, days: g.days, note: g.note, welcomed: !!g.welcomed_at, paid_year: isYearGrantReason(g.reason) } : null;
     })();
 
     const trialUsedP = onPolarTrial ? Promise.resolve(true) : hasPolarTrialEvent(user.id);

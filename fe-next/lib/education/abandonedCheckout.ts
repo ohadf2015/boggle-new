@@ -30,12 +30,14 @@ export function checkoutStartedPayload({
   clientKind,
   email,
   checkoutId,
+  plan,
 }: {
   trial: boolean;
   locale: string;
   clientKind?: 'browser' | 'script';
   email?: string | null;
   checkoutId?: string | null;
+  plan?: 'year';
 }) {
   return {
     mode: (trial ? 'trial' : 'paid') as CheckoutMode,
@@ -43,6 +45,7 @@ export function checkoutStartedPayload({
     ...(clientKind ? { client_kind: clientKind } : {}),
     ...(email ? { email } : {}),
     ...(checkoutId ? { checkout_id: checkoutId } : {}),
+    ...(plan ? { plan } : {}),
   };
 }
 

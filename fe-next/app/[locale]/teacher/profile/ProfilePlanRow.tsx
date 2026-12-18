@@ -25,7 +25,8 @@ export function ProfilePlanRow({ usage }: { usage?: string }) {
     );
   }
 
-  const gifted = pro.hasPro && pro.source === 'admin_grant';
+  const paidYear = pro.grant?.paid_year === true;
+  const gifted = pro.hasPro && pro.source === 'admin_grant' && !paidYear;
   const status = proPlanStatusLine({
     t,
     language,
@@ -35,6 +36,7 @@ export function ProfilePlanRow({ usage }: { usage?: string }) {
     trialExpires: pro.trialExpires,
     periodEnd: pro.grant?.expires_at ?? pro.periodEnd,
     cancelAtPeriodEnd: pro.cancelAtPeriodEnd,
+    paidYear,
   });
   const title = !pro.hasPro ? t('teacher.subscription.freePlanName') : gifted ? status : t('teacher.subscription.proPlanName');
   const detail = !pro.hasPro ? usage ?? t('teacher.subscription.freeForever') : gifted ? t('eduPlans.manage.giftedNote') : status;

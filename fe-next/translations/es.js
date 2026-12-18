@@ -16621,10 +16621,10 @@ const es = {
       "alreadySubscribed": "Ya tienes Teacher Pro, así que no hace falta pagar otra vez. Puedes gestionarlo o cancelarlo desde la página de tu plan.",
       "notInApp": "Teacher Pro no se puede comprar en la app.",
       "featureOutcome1": "Gestiona todas las clases que das, sin tope",
-      "featureOutcome2": "Añade todas tus secciones, no solo las primeras 3 clases",
-      "featureOutcome3": "Mira quién se atasca, palabra a palabra, en directo",
-      "featureOutcome4": "Compara el progreso de todas tus clases",
-      "featureOutcome5": "Modo tranquilo para alumnos con ansiedad: el temporizador, la clasificación y los puntos de velocidad son tuyos",
+      "featureOutcome2": "Todas tus clases, no solo 3",
+      "featureOutcome3": "Mira quién se atasca, en directo",
+      "featureOutcome4": "Compara tus clases",
+      "featureOutcome5": "Modo tranquilo para quien se agobia",
       "priceTaxNote": "Pueden añadirse impuestos al pagar.",
       "proHeroAlt": "Una profesora mira la clasificación de la clase en directo en la pizarra mientras el alumnado juega desde sus asientos.",
       "valueHeadline": "Ideal para el repaso diario y tickets de salida. Comprueba a toda la clase en una ronda.",
@@ -23695,8 +23695,8 @@ const es = {
       "lessonsHint": "Con qué listas de palabras aprende mejor tu clase."
     },
     "upgrade": {
-      "featureMastery": "Las 10 palabras más falladas + mapa alumno × palabra",
-      "featureMissedPractice": "Un clic: práctica espaciada de los fallos (1, 3, 7 días)",
+      "featureMastery": "Mapa de calor palabra a palabra",
+      "featureMissedPractice": "Practica los fallos con un toque",
       "freeMastery": "Mapa de dominio de palabras",
       "socialProof": "{{teachers}} profesores jugaron {{games}} partidas en vivo con sus clases en los últimos 30 días",
       "freePractice": "Práctica espaciada de palabras falladas"
@@ -23709,6 +23709,17 @@ const es = {
     }
   },
   "eg2Pro": {
+    "stage": {
+      "tabSee": "Detecta",
+      "tabPractice": "Practica",
+      "tabReport": "Informe"
+    },
+    "timeline": {
+      "today": "Hoy",
+      "free": "Añade tarjeta, $0",
+      "email": "Te escribimos",
+      "optOut": "Cancela antes del día {days} y no pagas nada"
+    },
     "sample": {
       "badge": "Ejemplo",
       "className": "Clase 4.º B",
@@ -23746,7 +23757,7 @@ const es = {
       "trialCta": "Prueba gratis {days} días",
       "buyNowInstead": "O cómpralo ya: {price}/mes",
       "buyCta": "Contrata Teacher Pro: {price}/mes",
-      "trialNote": "Agrega una tarjeta para empezar. Gratis durante {days} días; después, {price}/mes. Te avisamos el día antes y, si cancelas antes de que termine, no pagas nada.",
+      "trialNote": "Gratis durante {days} días; después, {price}/mes.",
       "proBestFor": "Ver quién se atasca después de cada partida y corregirlo al día siguiente.",
       "schoolName": "Centros y departamentos",
       "schoolTagline": "Para {min} docentes o más",
@@ -23757,14 +23768,33 @@ const es = {
       "schoolF3": "Gratis para el alumnado y sin anuncios",
       "askSchool": "¿Quieres que pague tu centro?",
       "moreFeatures": "{count} más en Pro",
-      "featureParentPack": "Enlaces de informe para las familias de toda la clase, con un clic"
+      "featureParentPack": "Enlaces de informe para familias"
+    },
+    "year": {
+      "moreTeachers": "¿Pagas por varios docentes o con factura?",
+      "cta": "Paga {price} una vez por un año entero",
+      "note": "Un {percent} % menos que pagando cada mes. No se renueva.",
+      "preLine": "{price} hoy por un año entero de Teacher Pro. Un solo pago que no se renueva.",
+      "noRenew": "Un solo pago, sin renovación",
+      "status": "Pagado hasta el {date}. Fue un solo pago, así que no se renueva.",
+      "askLead": "Envía un enlace. El centro paga {price} con tarjeta y tu Pro se activa.",
+      "askBody": "Hola:\n\nUso LexiClash con mis clases. Teacher Pro añade clases ilimitadas, informes de dominio por palabra y práctica de las palabras falladas. Cuesta {price} por un año entero, en un solo pago que no se renueva. ¿Podría pagarlo el centro?\n\nSe puede pagar aquí con tarjeta, sin crear una cuenta:\n{payLink}\n\nPara pagar con factura o para varios docentes, se puede pedir un presupuesto aquí:\n{link}\n\nGracias,\n{name}",
+      "payTitle": "Paga el Teacher Pro de {name}",
+      "payTitleUnnamed": "Paga el Teacher Pro de un docente",
+      "payBody": "Un año entero, en un solo pago. Sin cuenta.",
+      "payCta": "Pagar {price} con tarjeta",
+      "paidTitle": "Pago recibido. ¡Gracias!",
+      "paidBody": "El Pro del docente se está activando. Recibirás el comprobante por correo.",
+      "errLink": "Este enlace de pago ha caducado o está incompleto. Pide al docente que te envíe uno nuevo.",
+      "errHasPro": "Este docente ya tiene Teacher Pro, así que no hay nada que pagar.",
+      "errGeneric": "No hemos podido abrir la página de pago. No se ha cobrado nada. Inténtalo de nuevo."
     },
     "preCheckout": {
       "title": "Un último vistazo antes de pagar",
       "includesTitle": "Teacher Pro incluye",
       "paidLine": "Teacher Pro cuesta {price}/mes, a partir de hoy.",
       "secure": "Pago seguro — nunca vemos tu tarjeta",
-      "confirm": "Continuar al pago seguro"
+      "confirm": "Continuar al pago"
     },
     "faq": {
       "trialQ": "¿Cómo funciona la prueba gratis?",

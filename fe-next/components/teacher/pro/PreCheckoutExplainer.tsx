@@ -15,17 +15,21 @@ import { ShieldCheck, Lock, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
 import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
+import { TEACHER_PRO_YEAR_PRICE_USD } from '@/lib/education/pro/yearPlan';
 import { cn } from '@/lib/utils';
+import { TrialTimeline } from './TrialTimeline';
 import { NB_DIALOG_BODY, NB_DIALOG_FOOTER, NB_DIALOG_TITLE, NB_OVERLAY_LAYER, NB_OVERLAY_PANEL, nbDialogHeaderClass } from '@/components/teacher/nb/nbDialogStyles';
 import { NB_PRIMARY, NB_SECONDARY } from '@/components/teacher/nb/nbStyles';
 
 export interface PreCheckoutExplainerProps {
   /** Which checkout the teacher is about to start. */
-  mode: 'trial' | 'paid';
+  mode: 'trial' | 'paid' | 'year';
   /** True while the checkout POST is in flight (confirm stays disabled). */
   pending: boolean;
   onConfirm: () => void;
   onBack: () => void;
+  /** Set when the trial runs to the end of a live access window instead of the usual 14 days. */
+  trialNote?: string;
 }
 
 export const PRE_CHECKOUT_INCLUDED_KEYS = [
@@ -35,7 +39,7 @@ export const PRE_CHECKOUT_INCLUDED_KEYS = [
   'eduPro.upgrade.featureMissedPractice',
 ] as const;
 
-export function PreCheckoutExplainer({ mode, pending, onConfirm, onBack }: PreCheckoutExplainerProps) {
+export function PreCheckoutExplainer({ mode, pending, onConfirm, onBack, trialNote }: PreCheckoutExplainerProps) {
   const { t } = useLanguage();
   const price = `$${TEACHER_PRO_PRICE_USD}`;
 
@@ -54,15 +58,18 @@ export function PreCheckoutExplainer({ mode, pending, onConfirm, onBack }: PreCh
             <h2 className={NB_DIALOG_TITLE}>{t('eg2Pro.preCheckout.title')}</h2>
             <p data-testid="pre-checkout-price-line" className="mt-1 font-neo-body text-sm font-bold">
               {mode === 'trial'
-                ? t('eg2Pro.plans.trialNote', { days: TEACHER_PRO_TRIAL_DAYS, price })
-                : t('eg2Pro.preCheckout.paidLine', { price })}
+                ? trialNote ?? t('eg2Pro.plans.trialNote', { days: TEACHER_PRO_TRIAL_DAYS, price })
+                : mode === 'year'
+                  ? t('eg2Pro.year.preLine', { price: `$${TEACHER_PRO_YEAR_PRICE_USD}` })
+                  : t('eg2Pro.preCheckout.paidLine', { price })}
             </p>
           </div>
         </div>
 
         <div className={NB_DIALOG_BODY}>
+          {mode === 'trial' && !trialNote ? <TrialTimeline className="mb-4 rounded-neo border-2 border-neo-black bg-edu-tile p-3" /> : null}
           <p className="font-neo-display text-base font-black text-edu-ink">{t('eg2Pro.preCheckout.includesTitle')}</p>
-          <ul className="mt-2 space-y-2">
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {PRE_CHECKOUT_INCLUDED_KEYS.map((key) => (
               <li key={key} className="flex items-start gap-2">
                 <ShieldCheck className="mt-0.5 size-5 shrink-0 text-edu-lime-ink" strokeWidth={2.5} aria-hidden />
@@ -73,12 +80,13 @@ export function PreCheckoutExplainer({ mode, pending, onConfirm, onBack }: PreCh
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-neo-body text-xs font-bold text-edu-ink/75">
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="size-3.5 text-edu-lime-ink" strokeWidth={2.5} aria-hidden />
-              {t('teacher.subscription.trustCancel')}
+              {t(mode === 'year' ? 'eg2Pro.year.noRenew' : 'teacher.subscription.trustCancel')}
             </span>
             <span className="inline-flex items-center gap-1">
               <Lock className="size-3.5" strokeWidth={2.5} aria-hidden />
               {t('eg2Pro.preCheckout.secure')}
             </span>
+            <span>{t('teacher.subscription.priceTaxNote')}</span>
           </div>
         </div>
 

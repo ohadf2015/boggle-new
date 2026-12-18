@@ -11,18 +11,21 @@ export function sanitizeRequesterName(raw: unknown): string {
   return name.slice(0, MAX_NAME);
 }
 
-export function buildAskSchoolLink({ origin, locale, name }: { origin: string; locale: string; name?: string }): string {
+export function buildAskSchoolLink({ origin, locale, name, payToken }: { origin: string; locale: string; name?: string; payToken?: string }): string {
   const url = new URL(`/${locale}/teacher/upgrade`, origin);
   url.searchParams.set('plan', 'school');
   const clean = sanitizeRequesterName(name);
   if (clean) url.searchParams.set('for', clean);
+  if (payToken) url.searchParams.set('pay', payToken);
   return url.toString();
 }
 
-export function readAskSchoolParams(params: URLSearchParams): { tab: UpgradeTab; requester: string } {
+export function readAskSchoolParams(params: URLSearchParams): { tab: UpgradeTab; requester: string; payToken?: string; paid?: boolean } {
   return {
     tab: params.get('plan') === 'school' ? 'school' : 'teacher',
     requester: sanitizeRequesterName(params.get('for')),
+    payToken: params.get('pay') ?? undefined,
+    paid: params.get('paid') === '1' || undefined,
   };
 }
 

@@ -282,15 +282,20 @@ export async function upsertSubscription({
     // Webhooks arrive out of order; a delayed `updated` after a `revoked` must not resurrect Pro.
     const { data: current, error: readError } = await supabase
       .from('subscriptions')
-      .select(onlyForStoredSubscription ? 'provider_event_at,status,lemon_squeezy_subscription_id' : 'provider_event_at')
+      .select('provider_event_at,status,source,current_period_end,lemon_squeezy_subscription_id')
       .eq('user_id', userId)
       .maybeSingle()
     const row = !readError
-      ? (current as { provider_event_at?: string | null; status?: string | null; lemon_squeezy_subscription_id?: string | null } | null)
+      ? (current as { provider_event_at?: string | null; status?: string | null; source?: string | null; current_period_end?: string | null; lemon_squeezy_subscription_id?: string | null } | null)
       : null
     const lastAt = row?.provider_event_at
     if (eventAt && lastAt && Date.parse(lastAt) > Date.parse(eventAt)) {
       console.warn('[Subscription] Skipping out-of-order provider event', { userId, eventAt, lastAt })
+      return
+    }
+    const grantRunning = row?.source === 'admin_grant' && row.status === 'active' && Date.parse(row.current_period_end ?? '') > Date.now()
+    if (grantRunning && status !== 'active' && status !== 'trialing') {
+      console.warn('[Subscription] Skipping an ending subscription event on a row that holds a grant or a paid year', { userId, providerSubscriptionId })
       return
     }
     const storedId = row?.lemon_squeezy_subscription_id
