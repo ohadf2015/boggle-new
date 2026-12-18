@@ -10971,6 +10971,13 @@ const he = {
     "loading": "טוען אתגר..."
   },
   "challengeResults": {
+    "shareResult": "שתפו תוצאה",
+    "home": "בית",
+    "challengeShort": "אתגר",
+    "addFriendShort": "הוסיפו חבר",
+    "acceptShort": "אישור",
+    "sendNewChallenge": "שלחו להם אתגר חדש",
+    "addFriendToChallengeBack": "הוסיפו אותם כחברים כדי לאתגר בחזרה",
     "challengeBack": "אתגר נגדי",
     "addFriendToChallenge": "הוספה כחבר כדי לאתגר בחזרה",
     "acceptFriendToChallenge": "אישור בקשת החברות",

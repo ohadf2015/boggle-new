@@ -11342,6 +11342,13 @@ const sv = {
     "loading": "Laddar utmaning..."
   },
   "challengeResults": {
+    "shareResult": "Dela resultat",
+    "home": "Hem",
+    "challengeShort": "Utmana",
+    "addFriendShort": "Lägg till vän",
+    "acceptShort": "Acceptera",
+    "sendNewChallenge": "Skicka en ny utmaning",
+    "addFriendToChallengeBack": "Lägg till som vän för att utmana tillbaka",
     "challengeBack": "Utmana tillbaka",
     "addFriendToChallenge": "Lägg till vän för att utmana tillbaka",
     "acceptFriendToChallenge": "Acceptera vänförfrågan",

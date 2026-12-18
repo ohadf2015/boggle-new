@@ -10968,6 +10968,13 @@ const es = {
     "loading": "Cargando desafío..."
   },
   "challengeResults": {
+    "shareResult": "Compartir resultado",
+    "home": "Inicio",
+    "challengeShort": "Retar",
+    "addFriendShort": "Añadir amigo",
+    "acceptShort": "Aceptar",
+    "sendNewChallenge": "Envíale un nuevo reto",
+    "addFriendToChallengeBack": "Añádelo como amigo para devolver el reto",
     "challengeBack": "Devolver el reto",
     "addFriendToChallenge": "Añadir amigo para devolver el reto",
     "acceptFriendToChallenge": "Aceptar solicitud de amistad",

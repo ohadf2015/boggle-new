@@ -3,8 +3,8 @@
 import React, { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { Swords, UserPlus, Check, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Check, Loader2 } from 'lucide-react';
+import Avatar from '@/components/Avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { FriendStatusProvider, useFriendStatus } from '@/components/friends/FriendStatusContext';
@@ -17,6 +17,7 @@ export const CHALLENGE_BACK_SURFACE = 'shared_challenge_results';
 /**
  * "Challenge back" on the shared score-challenge results screen.
  *
+ * Shown as a quiet row about the creator: their avatar, name, a short line, and one small outlined button.
  * Friends: one tap stashes the existing async-challenge config for the creator
  * and opens a fresh solo board (`/singleplayer?autoStart=challenge`); the
  * producer hook on that game's results sends the challenge.
@@ -36,8 +37,37 @@ export function ChallengeBackButton({ challenge, className }: { challenge: Score
   );
 }
 
-const BTN =
-  'w-full flex items-center justify-center gap-2 p-4 font-black text-lg uppercase rounded-neo border-4 border-neo-black shadow-hard-lg hover:shadow-hard-xl hover:-translate-y-1 transition bg-neo-pink text-white whitespace-normal break-words leading-tight min-w-0';
+const SMALL_BTN =
+  'shrink-0 inline-flex items-center justify-center gap-1 h-9 px-3 rounded-[10px] bg-transparent text-neo-pink border-2 border-neo-pink font-black text-xs uppercase tracking-wide hover:bg-neo-pink/10 transition disabled:opacity-70 whitespace-nowrap leading-tight text-center';
+
+function OpponentRow({
+  challenge,
+  creatorId,
+  sub,
+  className,
+  children,
+}: {
+  challenge: ScoreChallenge;
+  creatorId: string;
+  sub: React.ReactNode;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      data-testid="challenge-back-row"
+      className={`flex items-center gap-3 rounded-neo border-2 border-[#2c2c48] bg-[#141428] py-3 ps-3.5 pe-3 ${className ?? ''}`}
+    >
+      {/* The creator's own avatar (seeded from their id, as on other social surfaces). The challenge payload has no saved avatar. */}
+      <Avatar userId={creatorId} pixelSize={40} className="shrink-0" />
+      <div className="flex-1 min-w-0 text-start">
+        <p className="font-extrabold text-[15px] text-white truncate">{challenge.creatorUsername}</p>
+        {sub && <p className="mt-0.5 text-xs font-semibold text-neo-white/75 leading-snug">{sub}</p>}
+      </div>
+      {children}
+    </div>
+  );
+}
 
 function ChallengeBackInner({ challenge, creatorId, className }: { challenge: ScoreChallenge; creatorId: string; className?: string }) {
   const router = useRouter();
@@ -72,17 +102,21 @@ function ChallengeBackInner({ challenge, creatorId, className }: { challenge: Sc
   if (tier === 'child') return null;
   if (isAuthenticated && user?.id === creatorId) return null;
 
+  const sendNew = t('challengeResults.sendNewChallenge');
+
   if (!isAuthenticated) {
     return (
       <>
-        <Button
-          data-testid="challenge-back-signin"
-          onClick={() => setAuthOpen(true)}
-          className={`${BTN} ${className ?? ''}`}
-        >
-          <Swords className="w-5 h-5 shrink-0" />
-          {t('challengeResults.challengeBack')}
-        </Button>
+        <OpponentRow challenge={challenge} creatorId={creatorId} sub={sendNew} className={className}>
+          <button
+            type="button"
+            data-testid="challenge-back-signin"
+            onClick={() => setAuthOpen(true)}
+            className={SMALL_BTN}
+          >
+            {t('challengeResults.challengeShort')}
+          </button>
+        </OpponentRow>
         {authOpen && <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} initialMode="signup" />}
       </>
     );
@@ -93,24 +127,27 @@ function ChallengeBackInner({ challenge, creatorId, className }: { challenge: Sc
 
   if (relation === 'friend') {
     return (
-      <Button data-testid="challenge-back" onClick={startChallenge} className={`${BTN} ${className ?? ''}`}>
-        <Swords className="w-5 h-5 shrink-0" />
-        {t('challengeResults.challengeBack')}
-      </Button>
+      <OpponentRow challenge={challenge} creatorId={creatorId} sub={sendNew} className={className}>
+        <button type="button" data-testid="challenge-back" onClick={startChallenge} className={SMALL_BTN}>
+          {t('challengeResults.challengeShort')}
+        </button>
+      </OpponentRow>
     );
   }
 
   if (relation === 'sent') {
     return (
-      <div className="space-y-1">
-        <Button data-testid="challenge-back-sent" disabled className={`${BTN} ${className ?? ''} opacity-70`}>
-          <Check className="w-5 h-5 shrink-0" />
+      <OpponentRow
+        challenge={challenge}
+        creatorId={creatorId}
+        sub={t('challengeResults.challengeBackAfterFriends', { name: challenge.creatorUsername })}
+        className={className}
+      >
+        <button type="button" data-testid="challenge-back-sent" disabled className={SMALL_BTN}>
+          <Check className="w-4 h-4 shrink-0" />
           {t('challengeResults.friendRequestSent')}
-        </Button>
-        <p className="text-center text-xs font-semibold text-neo-white/80">
-          {t('challengeResults.challengeBackAfterFriends', { name: challenge.creatorUsername })}
-        </p>
-      </div>
+        </button>
+      </OpponentRow>
     );
   }
 
@@ -132,15 +169,25 @@ function ChallengeBackInner({ challenge, creatorId, className }: { challenge: Sc
   };
 
   return (
-    <div className="space-y-1">
-      <Button data-testid="challenge-back-add-friend" disabled={busy} onClick={() => void addFriend()} className={`${BTN} ${className ?? ''}`}>
-        {busy ? <Loader2 className="w-5 h-5 shrink-0 animate-spin" /> : <UserPlus className="w-5 h-5 shrink-0" />}
-        {incoming ? t('challengeResults.acceptFriendToChallenge') : t('challengeResults.addFriendToChallenge')}
-      </Button>
-      <p className="text-center text-xs font-semibold text-neo-white/80">
-        {t('challengeResults.challengeBackAfterFriends', { name: challenge.creatorUsername })}
-      </p>
-    </div>
+    <OpponentRow
+      challenge={challenge}
+      creatorId={creatorId}
+      sub={incoming
+        ? t('challengeResults.challengeBackAfterFriends', { name: challenge.creatorUsername })
+        : t('challengeResults.addFriendToChallengeBack')}
+      className={className}
+    >
+      <button
+        type="button"
+        data-testid="challenge-back-add-friend"
+        disabled={busy}
+        onClick={() => void addFriend()}
+        className={SMALL_BTN}
+      >
+        {busy && <Loader2 className="w-4 h-4 shrink-0 animate-spin" />}
+        {incoming ? t('challengeResults.acceptShort') : t('challengeResults.addFriendShort')}
+      </button>
+    </OpponentRow>
   );
 }
 
