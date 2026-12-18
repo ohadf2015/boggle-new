@@ -8,6 +8,7 @@ import { holidayAccentBg } from '@/components/holidays/holidayAccent';
 import { giftHintIndex, type GiftReward } from '@/lib/holidays/gift';
 import { cn } from '@/lib/utils';
 import '../holidayFx.css';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 interface Props {
   holiday: HolidayKey;
@@ -30,7 +31,7 @@ function formatDay(date: string, locale: string): string {
 }
 
 function burst() {
-  void import('@/utils/confettiUtils').then(({ fireConfetti }) =>
+  void importOptional(() => import('@/utils/confettiUtils')).then(({ fireConfetti }) =>
     fireConfetti({ particleCount: 140, spread: 90, startVelocity: 42, origin: { y: 0.55 }, disableForReducedMotion: true }),
   );
 }

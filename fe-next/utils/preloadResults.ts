@@ -6,6 +6,8 @@
  * returns the cached module instantly (no duplicate network requests).
  */
 
+import { importOptional } from '@/lib/deploy/optionalImport';
+
 let preloaded = false;
 
 export function preloadResultsChunks(): void {
@@ -13,7 +15,7 @@ export function preloadResultsChunks(): void {
   preloaded = true;
 
   // Core results layout and content
-  void import('@/components/multiplayer/results/MpResultsDetails');
-  void import('@/components/results/ResultsModals');
-  void import('@/components/results/ResultsWinnerBanner');
+  void importOptional(() => import('@/components/multiplayer/results/MpResultsDetails'));
+  void importOptional(() => import('@/components/results/ResultsModals'));
+  void importOptional(() => import('@/components/results/ResultsWinnerBanner'));
 }
