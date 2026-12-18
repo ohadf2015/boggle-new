@@ -15,7 +15,7 @@ const CFG_B = { bgColor: '#222222', skinColor: '#bbbbbb' };
 const setStoredUsername = vi.fn();
 const setStoredCustomAvatar = vi.fn();
 const updateProfile = vi.fn(() => Promise.resolve());
-let authState: { loading: boolean; profile: Record<string, unknown> | null } = { loading: false, profile: null };
+let authState: { loading: boolean; profile: Record<string, unknown> | null; user?: { id: string } } = { loading: false, profile: null };
 let storedName = 'Guesty';
 
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -38,6 +38,10 @@ vi.mock('@/components/avatar/AvatarRenderer', () => ({
 vi.mock('@/components/multiplayer/EloRankBadge', () => ({
   EloRankBadge: ({ rating }: { rating: number }) => <div data-testid="rank-badge">{rating}</div>,
 }));
+vi.mock('../entryLazy', () => ({
+  LazyEntryAvatarBuilder: () => null,
+  LazyEntryKeepName: () => <div data-testid="keep-name" />,
+}));
 vi.mock('next/dynamic', () => ({ __esModule: true, default: () => () => null }));
 const playSound = vi.fn();
 vi.mock('@/contexts/SoundEffectsContext', () => ({ useSoundEffects: () => ({ playSound }) }));
@@ -55,6 +59,15 @@ describe('EntryIdentity', () => {
     render(<EntryIdentity isAuthenticated={false} displayName="" profileAvatar={null} />);
     expect((screen.getByLabelText('mpUi.entry.nameAria') as HTMLInputElement).value).toBe('Guesty');
     expect(screen.getByTestId('avatar-renderer').getAttribute('data-bg')).toBe(CFG_A.bgColor);
+  });
+
+  it('offers Google to a guest, never to a player whose profile is still loading', () => {
+    const { unmount } = render(<EntryIdentity isAuthenticated={false} displayName="" profileAvatar={null} />);
+    expect(screen.getByTestId('keep-name')).toBeInTheDocument();
+    unmount();
+    authState = { loading: false, profile: null, user: { id: 'u1' } };
+    render(<EntryIdentity isAuthenticated={false} displayName="" profileAvatar={null} />);
+    expect(screen.queryByTestId('keep-name')).toBeNull();
   });
 
   it('guest: the reroll badge rolls and stores a new avatar', () => {
