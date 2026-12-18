@@ -18,7 +18,7 @@ async function solve(letters: string, language: string) {
 }
 
 const rows = Object.entries(SOLVER_EXAMPLES).flatMap(([locale, examples]) =>
-  examples!.rows.map((row) => ({ locale, row }))
+  examples.rows.map((row) => ({ locale, row }))
 );
 
 describe('word-solver worked examples match the real solver', () => {
