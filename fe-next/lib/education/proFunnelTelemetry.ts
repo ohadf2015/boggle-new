@@ -578,7 +578,7 @@ export function trackTrialCancelOfferViewed(args: { status: string }): void {
 }
 
 /** One-click offer taken on the interstitial: `pause` (1 month) or `discount` (50% off 3 months). */
-export function trackTrialCancelOfferAccepted(args: { offer: 'pause' | 'discount'; status: string }): void {
+export function trackTrialCancelOfferAccepted(args: { offer: 'pause' | 'discount' | 'keep_pro'; status: string }): void {
   captureStep('trial_cancel_offer_accepted', {
     offer: args.offer,
     status: args.status,

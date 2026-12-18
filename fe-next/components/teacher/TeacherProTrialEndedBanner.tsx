@@ -6,6 +6,11 @@ import { ProBanner } from './pro/ProBanner';
 import { TeacherProCheckoutButton } from '@/components/teacher/TeacherProCheckoutButton';
 import { TrialRecapLine, type TrialRecap } from '@/components/education/TrialRecapLine';
 import { trackTrialExpiredShown } from '@/lib/education/proFunnelTelemetry';
+import { KeepClassesSchoolQuoteLink } from '@/components/education/KeepClassesSchoolQuoteLink';
+import {
+  DASHBOARD_TRIAL_ENDED_SCHOOL_QUOTE_PLACEMENT,
+  keepClassesOfferCopy,
+} from '@/lib/education/pro/keepClassesOfferCopy';
 
 /**
  * Polar Teacher Pro trial has ended. One pay CTA — POSTs the existing
@@ -13,7 +18,8 @@ import { trackTrialExpiredShown } from '@/lib/education/proFunnelTelemetry';
  * access-trial `TrialUrgencyBanner`. Dismiss is a week-long "not now".
  */
 export function TeacherProTrialEndedBanner({ onDismiss, recap }: { onDismiss?: () => void; recap?: TrialRecap | null }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const keep = keepClassesOfferCopy(language);
 
   useEffect(() => {
     try {
@@ -40,6 +46,10 @@ export function TeacherProTrialEndedBanner({ onDismiss, recap }: { onDismiss?: (
       }
     >
       <TrialRecapLine recap={recap} className="mt-1 font-neo-body text-sm font-black text-edu-ink" />
+      <div className="mt-2" data-testid="teacher-pro-trial-ended-keep-classes">
+        <p className="font-neo-body text-sm font-black text-edu-ink">{keep.title}</p>
+        <KeepClassesSchoolQuoteLink language={language} placement={DASHBOARD_TRIAL_ENDED_SCHOOL_QUOTE_PLACEMENT} />
+      </div>
     </ProBanner>
   );
 }

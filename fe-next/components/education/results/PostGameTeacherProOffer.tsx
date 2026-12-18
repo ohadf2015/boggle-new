@@ -27,6 +27,8 @@ import { reportProOfferClick, reportProOfferImpression } from '@/lib/education/r
 import { hasProAccess } from '@/lib/education/teacherPlanGate';
 import { useUpsellImpression } from '@/lib/education/useUpsellImpression';
 import { useFreeTierUsage } from '@/hooks/useFreeTierUsage';
+import { KeepClassesSchoolQuoteLink } from '@/components/education/KeepClassesSchoolQuoteLink';
+import { POST_GAME_SCHOOL_QUOTE_PLACEMENT } from '@/lib/education/pro/keepClassesOfferCopy';
 
 function dismissedThisSession(): boolean {
   try {
@@ -177,7 +179,16 @@ export function PostGameTeacherProOffer({
           }
           void start();
         }}
-      />
+      >
+        {/* Second way to keep the class: the existing school quote page. Inline under the
+            CTA on the host-only results wall, so it never reaches students or interrupts play. */}
+        <KeepClassesSchoolQuoteLink
+          language={language}
+          placement={POST_GAME_SCHOOL_QUOTE_PLACEMENT}
+          tone="dialog"
+          className="text-center"
+        />
+      </TeacherProEarlyOfferCard>
     </div>
   );
 }
