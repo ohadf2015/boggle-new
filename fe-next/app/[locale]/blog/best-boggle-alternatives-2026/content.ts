@@ -158,12 +158,9 @@ If you want the classic Boggle feel without pay-to-win mechanics, that's LexiCla
 
 If you want the actual Boggle part, a grid of letters where you trace words through neighbouring tiles, the list gets shorter. Boggle With Friends, Word Blitz and LexiClash all use a grid like that. Wordle is a guessing puzzle, Words With Friends 2 is a Scrabble-style board, and Wordscapes fills a crossword from a wheel of letters.
 
-LexiClash opens straight into a game in any browser, on a phone or a laptop, and the word lists come in six languages: English, Hebrew, Swedish, Japanese, Spanish and Russian.`,
-      },
-      {
-        slug: 'more-grid-games',
-        title: 'More letter-grid games like Boggle',
-        content: `These four aren't ranked. The notes below come from each game's own page. All of them have you find words on a grid of letters.
+LexiClash opens straight into a game in any browser, on a phone or a laptop, and the word lists come in six languages: English, Hebrew, Swedish, Japanese, Spanish and Russian.
+
+Four more letter-grid games like Boggle are worth knowing. They aren't ranked, and the notes come from each game's own page.
 
 Wordshake runs in a browser and says it was inspired by Boggle's 4x4 grid. There's one daily board, a mode with endless random boards, and a live game against other players.
 
