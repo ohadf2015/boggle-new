@@ -4,6 +4,7 @@ import PermanentEgg from '@/components/holidays/eggs/PermanentEgg';
 import HolidaySeasonLink from '@/components/holidays/landing/HolidaySeasonLink';
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
@@ -34,6 +35,9 @@ interface FooterProps {
 export default function Footer({ className }: FooterProps): React.ReactElement {
   const { t, language } = useLanguage();
   const { isOnCrazyGamesPlatform } = useCrazyGames();
+  // Asking someone who just unsubscribed to sign up again reads as ignoring them.
+  const pathname = usePathname();
+  const hideNewsletter = /\/unsubscribe\/?$/.test(pathname ?? '');
   const href = (path: string) => `/${language}${path}`;
   const copyright = t('legal.copyright', { year: new Date().getFullYear() });
 
@@ -106,12 +110,14 @@ export default function Footer({ className }: FooterProps): React.ReactElement {
           </div>
         ) : (
         <>
-        <div className="mb-8 grid gap-4 rounded-neo-lg border-3 border-neo-black bg-neo-navy-light p-4 shadow-hard-sm sm:p-5 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-8">
-          <h3 className="font-neo-display text-base font-black text-neo-white sm:text-lg">
-            {t('newsletter.title')}
-          </h3>
-          <EmailSignupForm />
-        </div>
+        {hideNewsletter ? null : (
+          <div className="mb-8 grid gap-4 rounded-neo-lg border-3 border-neo-black bg-neo-navy-light p-4 shadow-hard-sm sm:p-5 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:gap-8">
+            <h3 className="font-neo-display text-base font-black text-neo-white sm:text-lg">
+              {t('newsletter.title')}
+            </h3>
+            <EmailSignupForm />
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1fr_1.5fr]">
           <div className="col-span-2 flex flex-col gap-4 sm:col-span-3 lg:col-span-1">

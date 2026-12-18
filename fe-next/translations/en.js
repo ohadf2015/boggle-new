@@ -12065,7 +12065,10 @@ const en = {
     "errorTitle": "That didn't work",
     "errorMessage": "The link may be expired or already used. Try a fresh one from your inbox.",
     "backToGame": "Back to game",
-    "resubscribe": "Miss us?"
+    "resubscribe": "Miss us?",
+    "manageTitle": "Your email settings",
+    "manageMessage": "Every email we send has an unsubscribe link at the bottom. Signed in? Turn emails on or off in your profile.",
+    "manageButton": "Email settings"
   },
   "contact": {
     "title": "Hey there",

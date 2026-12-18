@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { unsubscribeByToken } from '@/lib/email';
+import { defaultLocale, locales } from '@/lib/i18n';
 
 /**
  * GET /api/email/unsubscribe?token=xxx
@@ -9,37 +10,28 @@ import { unsubscribeByToken } from '@/lib/email';
  *
  * Security: Uses secure random token stored in user's profile.
  */
+/** Locale for the confirmation page: the player's saved language, else English. */
+function pageLocale(request: NextRequest): string {
+  for (const name of ['boggle_language', 'NEXT_LOCALE']) {
+    const value = request.cookies.get(name)?.value;
+    if (value && locales.includes(value)) return value;
+  }
+  return defaultLocale;
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const token = searchParams.get('token');
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin;
+  const page = `${baseUrl}/${pageLocale(request)}/unsubscribe`;
 
-  if (!token) {
-    return NextResponse.json(
-      { error: 'Missing unsubscribe token' },
-      { status: 400 }
-    );
-  }
-
-  // Validate token format (should be 64 hex characters)
-  if (!/^[a-f0-9]{64}$/i.test(token)) {
-    return NextResponse.json(
-      { error: 'Invalid unsubscribe token format' },
-      { status: 400 }
-    );
+  // A person clicked this from an email: always land on the page, never raw JSON.
+  if (!token || !/^[a-f0-9]{64}$/i.test(token)) {
+    return NextResponse.redirect(`${page}?error=invalid`);
   }
 
   const result = await unsubscribeByToken(token);
-
-  if (!result.success) {
-    return NextResponse.json(
-      { error: result.error || 'Failed to unsubscribe' },
-      { status: 400 }
-    );
-  }
-
-  // Redirect to unsubscribe confirmation page
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin;
-  return NextResponse.redirect(`${baseUrl}/en/unsubscribe?success=true`);
+  return NextResponse.redirect(result.success ? `${page}?success=true` : `${page}?error=invalid`);
 }
 
 /**

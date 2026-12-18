@@ -76,7 +76,10 @@ export function buildDeepLinkRoute(
   const localeFromLink = isValidLocale(segments[0]) ? segments.shift() : undefined;
   // /room/CODE is the shareable shape; the real route is /join/CODE.
   if (segments[0] === 'room' && segments[1]) segments[0] = 'join';
-  const path = segments.join('/');
+  // Email unsubscribe links hit an API route, which has no page to render in
+  // the app; the page itself unsubscribes from ?token=.
+  const joined = segments.join('/');
+  const path = joined === 'api/email/unsubscribe' ? 'unsubscribe' : joined;
 
   const searchParams = new URLSearchParams(url.search);
   const explicitLocale = searchParams.get('locale');

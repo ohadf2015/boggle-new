@@ -24,6 +24,12 @@ vi.mock('@/contexts/LanguageContext', () => ({
   }),
 }));
 
+let mockPathname = '/en';
+vi.mock('next/navigation', async (orig) => ({
+  ...(await orig<typeof import('next/navigation')>()),
+  usePathname: () => mockPathname,
+}));
+
 vi.mock('@/components/CrazyGamesSDK', () => ({
   useCrazyGames: () => ({ isOnCrazyGamesPlatform: false }),
 }));
@@ -45,5 +51,13 @@ describe('Footer — newsletter signup (email capture)', () => {
     render(<Footer />);
     // t() mock returns the key; the translation file is exercised in build/e2e.
     expect(screen.getByText('newsletter.title')).toBeInTheDocument();
+  });
+
+  it('leaves the signup out on the unsubscribe page', () => {
+    mockPathname = '/he/unsubscribe';
+    render(<Footer />);
+    expect(screen.queryByPlaceholderText('email.placeholder')).not.toBeInTheDocument();
+    expect(screen.queryByText('newsletter.title')).not.toBeInTheDocument();
+    mockPathname = '/en';
   });
 });
