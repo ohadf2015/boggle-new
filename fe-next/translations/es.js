@@ -12622,7 +12622,10 @@ const es = {
     "errorTitle": "No funcionó",
     "errorMessage": "Puede que el enlace haya expirado o ya se usó. Prueba con uno de un correo reciente.",
     "backToGame": "Volver al juego",
-    "resubscribe": "¿Cambiaste de opinión?"
+    "resubscribe": "¿Cambiaste de opinión?",
+    "manageTitle": "Tus ajustes de correo",
+    "manageMessage": "Cada correo que enviamos tiene un enlace para darte de baja al final. ¿Iniciaste sesión? Activa o desactiva los correos en tu perfil.",
+    "manageButton": "Ajustes de correo"
   },
   "contact": {
     "title": "¡Hola!",

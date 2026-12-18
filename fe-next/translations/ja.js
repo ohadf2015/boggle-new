@@ -12666,7 +12666,10 @@ const ja = {
     "errorTitle": "おっと、エラーです",
     "errorMessage": "リンクが使えませんでした。期限切れか使用済みかも。最新のメールから試してみてね。",
     "backToGame": "ゲームに戻る",
-    "resubscribe": "やっぱり登録する？"
+    "resubscribe": "やっぱり登録する？",
+    "manageTitle": "メール設定",
+    "manageMessage": "お送りするメールの下部には、いつでも配信停止リンクがあります。ログイン中なら、プロフィールでメールのオン・オフを切り替えられます。",
+    "manageButton": "メール設定"
   },
   "contact": {
     "title": "こんにちは！",

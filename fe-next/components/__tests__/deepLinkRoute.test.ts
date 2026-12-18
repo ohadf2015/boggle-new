@@ -52,6 +52,20 @@ describe('buildDeepLinkRoute', () => {
     });
   });
 
+  describe('email unsubscribe links (App Links claim every path, /api included)', () => {
+    // An /api route has no page: client-routing to it lost the token and the
+    // ?success redirect, so the app showed the unsubscribe error state.
+    it('routes the unsubscribe API link to the unsubscribe page with its token', () => {
+      expect(buildDeepLinkRoute('https://www.lexiclash.live/api/email/unsubscribe?token=abc123', 'he')?.route)
+        .toBe('/he/unsubscribe?token=abc123');
+    });
+
+    it('also handles a locale-prefixed unsubscribe API link', () => {
+      expect(buildDeepLinkRoute('https://www.lexiclash.live/en/api/email/unsubscribe?token=abc', 'he')?.route)
+        .toBe('/en/unsubscribe?token=abc');
+    });
+  });
+
   describe('custom scheme links', () => {
     it('treats the hostname as the first path segment', () => {
       expect(buildDeepLinkRoute('lexiclash://daily', 'en')?.route).toBe('/en/daily');

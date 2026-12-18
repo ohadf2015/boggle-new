@@ -12977,7 +12977,10 @@ const sv = {
     "errorTitle": "Det funkade inte",
     "errorMessage": "Länken funkade inte. Den kan ha gått ut eller redan använts. Prova länken i ett nyare mail.",
     "backToGame": "Tillbaka till spelet",
-    "resubscribe": "Ångrat dig?"
+    "resubscribe": "Ångrat dig?",
+    "manageTitle": "Dina mejlinställningar",
+    "manageMessage": "Varje mejl vi skickar har en avregistreringslänk längst ner. Inloggad? Slå på eller av mejl i din profil.",
+    "manageButton": "Mejlinställningar"
   },
   "contact": {
     "title": "Hej!",

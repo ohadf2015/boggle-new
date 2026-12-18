@@ -65,6 +65,9 @@ export const LANDING_NAMESPACES = [
   'system',
   'pwa',
   'avatarBuilder',
+  // Email unsubscribe links open the Android app on the landing subset and route
+  // straight to /unsubscribe; its copy painted as raw keys (2026-12-18).
+  'unsubscribe',
 ] as const;
 
 export const LANDING_EXTRA_KEYS = [
