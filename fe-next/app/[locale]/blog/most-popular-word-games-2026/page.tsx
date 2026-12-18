@@ -17,7 +17,7 @@ const SLUG = 'most-popular-word-games-2026';
 const { datePublished: DATE_PUBLISHED, dateModified: DATE_MODIFIED } = getBlogPostDates(SLUG);
 
 const metaTitles: Record<string, string> = {
-  en: 'The Most Popular Online Word Games of 2026 — and Why They Exploded',
+  en: 'Most Popular Word Games of 2026, and Why They Took Off',
   he: 'משחקי המילים הכי פופולריים אונליין ב-2026 — ולמה הם התפוצצו',
   sv: 'De populäraste ordspelen online 2026 — och varför de exploderade',
   ja: '2026年に最も人気のオンラインワードゲーム — そして、なぜ爆発したのか',
@@ -25,7 +25,7 @@ const metaTitles: Record<string, string> = {
 };
 
 const metaDescriptions: Record<string, string> = {
-  en: 'A field guide to the most popular online word games of 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — and the four forces behind a $3.36 billion boom.',
+  en: 'What people are playing in 2026: Wordle, Connections, Strands, Words With Friends and Scattergories on Netflix, plus the story of how each one caught on.',
   he: 'מדריך שטח למשחקי המילים הכי פופולריים אונליין ב-2026 — Wordle, Connections, Strands, Words With Friends, Scattergories של נטפליקס — וארבעת הכוחות מאחורי תעשייה של 3.36 מיליארד דולר.',
   sv: 'En fältguide till de populäraste ordspelen online 2026 — Wordle, Connections, Strands, Words With Friends, Netflix Scattergories — och de fyra krafterna bakom en boom på 3,36 miljarder dollar.',
   ja: '2026年の最も人気のオンラインワードゲームへのフィールドガイド — Wordle、Connections、Strands、Words With Friends、Netflix Scattergories — そして33.6億ドルのブームを支える4つの力。',

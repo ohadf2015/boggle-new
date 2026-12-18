@@ -81,10 +81,10 @@ The lesson here is subtle but important: there is real, durable demand for *dept
         image: { src: '/images/blog/brain-training-words.jpg', alt: 'A dense letter grid puzzle illustration' },
       },
       {
-        title: 'Words With Friends: the 6-billion-download lane that never died',
+        title: 'Words With Friends: the lane that never died',
         content: `While the daily-puzzle world was exploding, the original word-game juggernaut just kept... going.
 
-Words With Friends — now under Take-Two Interactive — has crossed 6 billion lifetime downloads, and in late 2025 it shipped a whole suite of new single-player modes.
+Words With Friends — now under Take-Two Interactive — had passed 200 million downloads by its eighth birthday in 2017, and in late 2025 it shipped a whole suite of new single-player modes.
 
 It plays a completely different game from Wordle, literally and strategically. It's asynchronous, it's tile-based, and the whole point is *who* you're playing — your mum, your college roommate, that one friend who takes four days per turn. Wordle is a ritual. Words With Friends is a relationship.
 
@@ -182,7 +182,7 @@ Connections יצא ביוני 2023, מאת עורכת החידות וינה לי
         title: 'משחקי מילים מרובי משתתפים — המסלול החברתי שלא מת',
         content: `בזמן שעולם החידות היומיות התפוצץ, ענק משחקי המילים המקורי פשוט המשיך... להתקדם.
 
-Words With Friends — היום תחת Take-Two Interactive — חצה 6 מיליארד הורדות מצטברות, ובסוף 2025 שחרר חבילה שלמה של מצבי שחקן יחיד חדשים. אפילו עיבוד לתוכנית טלוויזיה בפיתוח.
+Words With Friends — היום תחת Take-Two Interactive — עבר 200 מיליון הורדות עוד ב-2017, ובסוף 2025 שחרר חבילה שלמה של מצבי שחקן יחיד חדשים. אפילו עיבוד לתוכנית טלוויזיה בפיתוח.
 
 הוא משחק משחק שונה לגמרי מ-Wordle, מילולית ואסטרטגית. הוא אסינכרוני, מבוסס אריחים, וכל הפואנטה היא *מי* אתם משחקים נגדו — אמא שלכם, השותף מהמכללה, החבר ההוא שלוקח לו ארבעה ימים לכל תור.
 
@@ -299,7 +299,7 @@ Lärdomen här är subtil men viktig: det finns en verklig, varaktig efterfråga
         title: 'Ordspel med flera spelare — det sociala spåret som aldrig dog',
         content: `Medan den dagliga pusselvärlden exploderade fortsatte ordspelens ursprungliga gigant bara... vidare.
 
-Words With Friends — nu under Take-Two Interactive — har passerat 6 miljarder nedladdningar totalt, och i slutet av 2025 släppte det en hel uppsättning nya enspelarlägen. Det finns till och med en TV-spelshowanpassning under utveckling.
+Words With Friends — nu under Take-Two Interactive — passerade 200 miljoner nedladdningar redan 2017, och i slutet av 2025 släppte det en hel uppsättning nya enspelarlägen. Det finns till och med en TV-spelshowanpassning under utveckling.
 
 Det spelar ett helt annat spel än Wordle, bokstavligen och strategiskt. Det är asynkront, brickbaserat, och hela poängen är *vem* du spelar mot — din mamma, din rumskamrat från college, den där vännen som tar fyra dagar per drag.
 
@@ -416,7 +416,7 @@ Connectionsは2023年6月に登場、NYTのパズル編集者ウィナ・リウ�
         title: 'マルチプレイヤーのワードゲーム — 決して死ななかったソーシャルの道',
         content: `毎日のパズルの世界が爆発する一方で、元祖ワードゲームの巨人はただ…進み続けました。
 
-Words With Friends — 今はTake-Two Interactive傘下 — は累計60億ダウンロードを超え、2025年後半には新しいシングルプレイヤーモード一式をリリースしました。テレビゲーム番組化まで開発中です。
+Words With Friends — 今はTake-Two Interactive傘下 — は2017年に累計2億ダウンロードを超え、2025年後半には新しいシングルプレイヤーモード一式をリリースしました。テレビゲーム番組化まで開発中です。
 
 Wordleとは文字通りにも戦略的にも全く違うゲームです。非同期、タイルベース、そして肝心なのは*誰と*遊ぶか — あなたの母親、大学のルームメイト、1手に4日かけるあの友人。
 
@@ -533,7 +533,7 @@ La lección aquí es sutil pero importante: hay una demanda real y duradera de *
         title: 'Juegos de palabras multijugador — el carril social que nunca murió',
         content: `Mientras el mundo de los puzzles diarios explotaba, el gigante original de los juegos de palabras simplemente siguió... avanzando.
 
-Words With Friends — ahora bajo Take-Two Interactive — ha superado los 6.000 millones de descargas acumuladas, y a finales de 2025 lanzó toda una serie de nuevos modos para un jugador. Hay incluso una adaptación a concurso de televisión en desarrollo.
+Words With Friends — ahora bajo Take-Two Interactive — superó los 200 millones de descargas ya en 2017, y a finales de 2025 lanzó toda una serie de nuevos modos para un jugador. Hay incluso una adaptación a concurso de televisión en desarrollo.
 
 Juega un juego completamente distinto a Wordle, literal y estratégicamente. Es asíncrono, basado en fichas, y todo el sentido es *con quién* juegas — tu madre, tu compañero de piso de la universidad, ese amigo que tarda cuatro días por turno.
 
