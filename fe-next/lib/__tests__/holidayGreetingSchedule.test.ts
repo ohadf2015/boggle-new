@@ -37,6 +37,15 @@ describe('isDueNow', () => {
     expect(isDueNow(hanukkah, il, utc('2026-12-04T12:00:00'))).toBe(false);
   });
 
+  it('catches up people held back by the mail cap on their next days, through Dec 24', () => {
+    const uk = { country_code: 'GB', timezone: 'Europe/London' };
+    expect(isDueNow(christmas, uk, utc('2026-12-19T10:00:00'))).toBe(true);
+    expect(isDueNow(christmas, uk, utc('2026-12-24T13:59:00'))).toBe(true);
+    expect(isDueNow(christmas, uk, utc('2026-12-25T10:00:00'))).toBe(false);
+    expect(activeCampaigns(utc('2026-12-24T12:00:00')).map((c) => c.id)).toEqual(['christmas-2026']);
+    expect(activeCampaigns(utc('2026-12-25T02:00:00'))).toEqual([]);
+  });
+
   it('given an Israeli player, Christmas is never due', () => {
     for (const h of ['08:00', '10:00', '11:30']) {
       expect(isDueNow(christmas, il, utc(`2026-12-18T${h}:00`))).toBe(false);
@@ -55,7 +64,7 @@ describe('isDueNow', () => {
     expect(isDueNow(christmas, tokyo, utc('2026-12-18T00:59:00'))).toBe(false);
     expect(isDueNow(christmas, tokyo, utc('2026-12-18T01:00:00'))).toBe(true);
     expect(isDueNow(christmas, tokyo, utc('2026-12-18T04:59:00'))).toBe(true);
-    expect(isDueNow(christmas, tokyo, utc('2026-12-19T01:00:00'))).toBe(false);
+    expect(isDueNow(christmas, tokyo, utc('2026-12-19T00:59:00'))).toBe(false);
   });
 
   it('given no time zone, it falls back to the country, then UTC', () => {

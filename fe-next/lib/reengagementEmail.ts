@@ -24,6 +24,7 @@ import {
 
 import logger from '@/backend/utils/logger';
 import { checkEmailDeliverable } from '@/lib/email/deliverability';
+import { sendBulkEmail, type BulkSendOutcome } from '@/lib/email/bulkGuard';
 
 // Re-export template functions for backward compatibility
 export {
@@ -375,6 +376,7 @@ export async function runReengagementEmailBatch(): Promise<{
       baseUrl,
       letterData.word.length,
     );
+    if (result.stop) break;
     if (result.success) sent++;
     else if (!result.alreadySent) failed++;
   }
@@ -487,7 +489,7 @@ export async function sendReengagementEmail(
   firstLetter: string,
   baseUrl: string,
   wordLength?: number
-): Promise<{ success: boolean; error?: string; alreadySent?: boolean }> {
+): Promise<BulkSendOutcome & { alreadySent?: boolean }> {
   if (!isEmailServiceConfigured()) {
     return { success: false, error: 'Email service not configured' };
   }
@@ -560,36 +562,26 @@ export async function sendReengagementEmail(
     return { success: false, error: claim.error };
   }
 
-  try {
-    const result = await withTimeout(
-      resend.emails.send({
-        from: fromEmail,
-        to: recipient.email,
-        subject,
-        html,
-        headers: {
-          'List-Unsubscribe': `<${unsubscribeUrl}>`,
-          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-        },
-      }),
-      20000,
-      'Resend API timed out after 20 seconds'
-    );
-
-    if (result.error) {
-      logger.error('EMAIL', `Failed to send to ${recipient.email}:`, result.error);
-      await claim.release();
-      return { success: false, error: result.error.message };
-    }
-
+  const outcome = await sendBulkEmail(() =>
+    resend.emails.send({
+      from: fromEmail,
+      to: recipient.email,
+      subject,
+      html,
+      headers: {
+        'List-Unsubscribe': `<${unsubscribeUrl}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    })
+  );
+  if (outcome.success) {
     logger.info('EMAIL', `Reengagement sent to ${recipient.email}`);
-    return { success: true };
-  } catch (err) {
-    // A timeout keeps the claim: Resend may still have delivered it, and a retry would be a duplicate.
-    const error = err as Error;
-    logger.error('EMAIL', `Reengagement error sending to ${recipient.email}:`, error);
-    return { success: false, error: error.message };
+    return outcome;
   }
+  if (!outcome.maybeSent) await claim.release();
+  if (outcome.stop) logger.info('EMAIL', `Reengagement held for ${recipient.id}: ${outcome.error}`);
+  else logger.error('EMAIL', `Failed to send to ${recipient.email}: ${outcome.error}`);
+  return outcome;
 }
 
 /**

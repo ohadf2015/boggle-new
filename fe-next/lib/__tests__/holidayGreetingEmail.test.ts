@@ -2,6 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({ send: vi.fn() }));
 
+vi.mock('@/backend/redis/connection', () => ({
+  getSharedRedisClient: () => ({
+    status: 'ready',
+    exists: async () => 0,
+    incr: async () => 1,
+    expire: async () => 1,
+    set: async () => 'OK',
+  }),
+}));
 vi.mock('resend', () => ({
   Resend: class {
     emails = { send: h.send };
@@ -57,6 +66,7 @@ describe('holiday greeting email', () => {
       language: 'en',
       recipientName: '<script>x</script>',
       unsubscribeUrl: UNSUB,
+      idempotencyKey: 'christmas-2026/p',
     });
     expect(html).not.toContain('<script>x</script>');
     expect(html).toContain('&lt;script&gt;');
@@ -75,6 +85,7 @@ describe('holiday greeting email', () => {
       language: 'he',
       holiday: 'hanukkah',
       unsubscribeUrl: UNSUB,
+      idempotencyKey: 'christmas-2026/p',
     });
     expect(result.success).toBe(true);
     const payload = h.send.mock.calls[0][0];
@@ -84,15 +95,16 @@ describe('holiday greeting email', () => {
   });
 
   it('given Resend returns an error, it reports failure', async () => {
-    h.send.mockResolvedValue({ data: null, error: { message: 'rate limited' } });
+    h.send.mockResolvedValue({ data: null, error: { name: 'validation_error', message: 'rejected', statusCode: 422 } });
     const result = await sendHolidayGreetingToRecipient({
       email: 'p@example.com',
       recipientName: 'P',
       language: 'en',
       holiday: 'christmas',
       unsubscribeUrl: UNSUB,
+      idempotencyKey: 'christmas-2026/p',
     });
-    expect(result).toEqual({ success: false, error: 'rate limited' });
+    expect(result).toEqual({ success: false, error: 'rejected' });
   });
 });
 

@@ -23,6 +23,7 @@ import {
   isEmailServiceConfigured,
 } from '@/lib/email';
 import logger from '@/backend/utils/logger';
+import { sendBulkEmail, type BulkSendOutcome } from '@/lib/email/bulkGuard';
 
 export type { GameModeKey } from '@/emails/gameModeAnnouncement';
 export { getGameModeAnnouncementSubject };
@@ -171,7 +172,7 @@ export async function sendTestGameModeAnnouncement(
 export async function sendGameModeAnnouncementToPlayer(
   playerIdentifier: string,
   mode: GameModeKey = 'blast'
-): Promise<{ success: boolean; error?: string; sentTo?: string }> {
+): Promise<BulkSendOutcome & { sentTo?: string }> {
   if (!isEmailServiceConfigured()) {
     return { success: false, error: 'Email service not configured' };
   }
@@ -279,32 +280,22 @@ export async function sendGameModeAnnouncementToPlayer(
     'Email render timed out after 30 seconds'
   );
 
-  try {
-    const result = await withTimeout(
-      resend.emails.send({
-        from: fromEmail,
-        to: resolvedEmail,
-        subject,
-        html,
-        headers: {
-          'List-Unsubscribe': `<${unsubscribeUrl}>`,
-          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-        },
-      }),
-      20000,
-      'Resend API timed out after 20 seconds'
-    );
-
-    if (result.error) {
-      logger.error('EMAIL', `Failed to send game mode announcement to ${resolvedEmail}:`, result.error);
-      return { success: false, error: result.error.message };
-    }
-
-    logger.info('EMAIL', `Game mode (${mode}) announcement sent to ${resolvedEmail}`);
-    return { success: true, sentTo: resolvedEmail };
-  } catch (err) {
-    const error = err as Error;
-    logger.error('EMAIL', `Game mode announcement error to ${resolvedEmail}:`, error);
-    return { success: false, error: error.message };
+  const outcome = await sendBulkEmail(() =>
+    resend.emails.send({
+      from: fromEmail,
+      to: resolvedEmail,
+      subject,
+      html,
+      headers: {
+        'List-Unsubscribe': `<${unsubscribeUrl}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    })
+  );
+  if (!outcome.success) {
+    logger.error('EMAIL', `Failed to send game mode announcement to ${resolvedEmail}: ${outcome.error}`);
+    return outcome;
   }
+  logger.info('EMAIL', `Game mode (${mode}) announcement sent to ${resolvedEmail}`);
+  return { success: true, sentTo: resolvedEmail };
 }

@@ -5,11 +5,13 @@ export interface HolidayCampaign {
   id: string;
   holiday: HolidayKey;
   date: string;
+  /** Last local day to catch up people the daily mail cap held back. */
+  until: string;
 }
 
 export const HOLIDAY_CAMPAIGNS: readonly HolidayCampaign[] = [
-  { id: 'hanukkah-2026', holiday: 'hanukkah', date: '2026-12-04' },
-  { id: 'christmas-2026', holiday: 'christmas', date: '2026-12-18' },
+  { id: 'hanukkah-2026', holiday: 'hanukkah', date: '2026-12-04', until: '2026-12-04' },
+  { id: 'christmas-2026', holiday: 'christmas', date: '2026-12-18', until: '2026-12-24' },
 ];
 
 const SEND_FROM_HOUR = 10;
@@ -70,14 +72,16 @@ function localDateHour(tz: string, now: Date): { date: string; hour: number } {
 
 export function activeCampaigns(now: Date): HolidayCampaign[] {
   return HOLIDAY_CAMPAIGNS.filter((c) => {
-    const dayStart = Date.parse(`${c.date}T00:00:00Z`);
     const t = now.getTime();
-    return t >= dayStart + EARLIEST_OFFSET_MS && t < dayStart + LATEST_OFFSET_MS;
+    return (
+      t >= Date.parse(`${c.date}T00:00:00Z`) + EARLIEST_OFFSET_MS &&
+      t < Date.parse(`${c.until}T00:00:00Z`) + LATEST_OFFSET_MS
+    );
   });
 }
 
 export function isDueNow(campaign: HolidayCampaign, p: HolidayAudienceProfile, now: Date): boolean {
   if (holidayForProfile(p) !== campaign.holiday) return false;
   const local = localDateHour(recipientTimeZone(p), now);
-  return local.date === campaign.date && local.hour >= SEND_FROM_HOUR && local.hour <= SEND_UNTIL_HOUR;
+  return local.date >= campaign.date && local.date <= campaign.until && local.hour >= SEND_FROM_HOUR && local.hour <= SEND_UNTIL_HOUR;
 }
