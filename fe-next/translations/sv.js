@@ -11342,6 +11342,12 @@ const sv = {
     "loading": "Laddar utmaning..."
   },
   "challengeResults": {
+    "challengeBack": "Utmana tillbaka",
+    "addFriendToChallenge": "Lägg till vän för att utmana tillbaka",
+    "acceptFriendToChallenge": "Acceptera vänförfrågan",
+    "friendRequestSent": "Vänförfrågan skickad",
+    "challengeBackAfterFriends": "När du och {{name}} är vänner kan du utmana tillbaka.",
+    "challengeBackFailed": "Det gick inte. Försök igen.",
     "youWon": "Du vann!",
     "soClose": "Nära!",
     "youBeat": "Du slog {{name}}!",

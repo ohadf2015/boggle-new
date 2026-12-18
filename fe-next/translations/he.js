@@ -10971,6 +10971,12 @@ const he = {
     "loading": "טוען אתגר..."
   },
   "challengeResults": {
+    "challengeBack": "אתגר נגדי",
+    "addFriendToChallenge": "הוספה כחבר כדי לאתגר בחזרה",
+    "acceptFriendToChallenge": "אישור בקשת החברות",
+    "friendRequestSent": "בקשת החברות נשלחה",
+    "challengeBackAfterFriends": "כשאתם ו{{name}} תהיו חברים, תוכלו לאתגר בחזרה.",
+    "challengeBackFailed": "לא הצלחנו. נסו שוב.",
     "youWon": "ניצחת!",
     "soClose": "כמעט!",
     "youBeat": "ניצחת את {{name}}!",

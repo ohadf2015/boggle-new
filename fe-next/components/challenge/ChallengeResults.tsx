@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { getChallengeUrl, generateChallengeShareMessage, type ScoreChallenge } from '@/utils/challenges';
 import { shareWithFallback } from '@/utils/shareWithFallback';
 import ResultsWinnerBanner from '@/components/results/ResultsWinnerBanner';
+import { ChallengeBackButton } from './ChallengeBackButton';
 import type { SinglePlayerResultsData } from '@/components/singleplayer/SinglePlayerView';
 
 const CrazyGamesBanner = dynamic(() => import('@/components/CrazyGamesBanner'), { ssr: false });
@@ -225,6 +226,8 @@ const ChallengeResults: React.FC<ChallengeResultsProps> = ({
             <RotateCw className="w-5 h-5" />
             {t('common.playAgain')}
           </Button>
+
+          <ChallengeBackButton challenge={challenge} />
 
           <div className="grid grid-cols-2 gap-3">
             <Button
