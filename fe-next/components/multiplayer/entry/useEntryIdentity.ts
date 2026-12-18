@@ -9,6 +9,7 @@ import {
   setStoredCustomAvatar,
   setStoredUsername,
 } from '@/utils/profileStorage';
+import { savePendingOnboardingProfile } from '@/utils/onboardingStorage';
 import { validateUsername } from '@/utils/validation';
 import { getRandomAvatarConfig, type CustomAvatarConfig } from '@/shared/types/customAvatar';
 
@@ -79,6 +80,7 @@ export function useEntryIdentity({ isAuthenticated, displayName, profileAvatar }
       updateProfile?.({ display_name: trimmed })?.catch?.(() => {});
     } else {
       setStoredUsername(trimmed);
+      savePendingOnboardingProfile({ displayName: trimmed, nameEdited: true });
     }
     setSavedAt(Date.now());
   }, [name, isAuthenticated, updateProfile]);

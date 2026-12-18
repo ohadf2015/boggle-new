@@ -23035,6 +23035,8 @@ const he = {
       "playingAs": "משחקים בתור",
       "namePlaceholder": "השם שלך",
       "nameAria": "שם השחקן שלך",
+      "keepName": "שמרו את השם הזה",
+      "keepNameSub": "בחשבון חינמי",
       "rerollAvatar": "הגרילו אווטאר חדש",
       "editAvatar": "עריכת אווטאר",
       "codeLabel": "יש לך קוד חדר?",

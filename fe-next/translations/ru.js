@@ -22806,6 +22806,8 @@ const ru = {
       "playingAs": "Играешь как",
       "namePlaceholder": "Твоё имя",
       "nameAria": "Имя игрока",
+      "keepName": "Сохрани это имя",
+      "keepNameSub": "в бесплатном аккаунте",
       "rerollAvatar": "Случайный аватар",
       "editAvatar": "Изменить аватар",
       "codeLabel": "Есть код комнаты?",

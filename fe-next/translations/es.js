@@ -23086,6 +23086,8 @@ const es = {
       "playingAs": "Juegas como",
       "namePlaceholder": "Tu nombre",
       "nameAria": "Tu nombre de jugador",
+      "keepName": "Conserva este nombre",
+      "keepNameSub": "con una cuenta gratis",
       "rerollAvatar": "Otro avatar al azar",
       "editAvatar": "Editar avatar",
       "codeLabel": "¿Tienes un código de sala?",

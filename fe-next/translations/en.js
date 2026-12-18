@@ -22103,6 +22103,8 @@ const en = {
       "playingAs": "Playing as",
       "namePlaceholder": "Your name",
       "nameAria": "Your player name",
+      "keepName": "Keep this name",
+      "keepNameSub": "with a free account",
       "rerollAvatar": "Roll a new avatar",
       "editAvatar": "Edit avatar",
       "codeLabel": "Got a room code?",

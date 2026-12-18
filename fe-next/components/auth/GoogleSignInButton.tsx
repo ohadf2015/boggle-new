@@ -29,6 +29,8 @@ interface GoogleSignInButtonProps {
    * stays wired for soft-sheet Google (t_c75cbe59).
    */
   analyticsSource?: string;
+  /** Runs on the tap itself, before Google opens, on every path (iframe, frame, redirect). */
+  onIntent?: () => void;
 }
 
 /**
@@ -49,7 +51,7 @@ interface GoogleSignInButtonProps {
  * Shares the single global GIS init with the One Tap initializer; success
  * propagates via Supabase `SIGNED_IN`. Web-only (native uses the SDK).
  */
-export default function GoogleSignInButton({ className, width, analyticsSource }: GoogleSignInButtonProps) {
+export default function GoogleSignInButton({ className, width, analyticsSource, onIntent }: GoogleSignInButtonProps) {
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID;
   const { language, t } = useLanguage();
   // Inert look-alike shown until GSI paints its own button, so the iframe swap
@@ -70,6 +72,8 @@ export default function GoogleSignInButton({ className, width, analyticsSource }
   // handler, deduped so a frame pointerdown + click_listener counts once.
   const sourceRef = useRef(analyticsSource);
   sourceRef.current = analyticsSource;
+  const onIntentRef = useRef(onIntent);
+  onIntentRef.current = onIntent;
   const lastIntentAtRef = useRef(0);
   const redirectStartedRef = useRef(false);
 
@@ -101,6 +105,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource }
   }, [t]);
 
   const handlePromptClickIntent = useCallback(() => {
+    onIntentRef.current?.();
     const source = sourceRef.current;
     try {
       if (source) {

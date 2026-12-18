@@ -114,6 +114,7 @@ describe("EntryScreen's chunk group (SSR'd next/dynamic entry)", () => {
     expect(src).toMatch(/import\(\s*['"]@\/components\/HowToPlay['"]\s*\)/);
     expect(src).toMatch(/import\(\s*['"]\.\/EntryAvatarBuilder['"]\s*\)/);
     expect(src).toMatch(/import\(\s*['"]@\/components\/auth\/AuthModal['"]\s*\)/);
-    expect(src.match(/ssr:\s*false/g)?.length).toBe(3);
+    expect(src).toMatch(/import\(\s*['"]\.\/EntryKeepName['"]\s*\)/);
+    expect(src.match(/ssr:\s*false/g)?.length).toBe(4);
   });
 });
