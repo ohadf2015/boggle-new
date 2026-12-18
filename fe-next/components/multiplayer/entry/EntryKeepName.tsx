@@ -34,7 +34,8 @@ export function EntryKeepName({ name }: { name: string }) {
   return (
     <div data-testid="entry-keep-name" className={KEEP_NAME_ROW}>
       <KeepNameText />
-      <GoogleSignInButton analyticsSource={SOURCE} onIntent={keepName} className="w-full" />
+      {/* Google stacks two boxes for a frame while it draws; a fixed height keeps the play buttons still. */}
+      <GoogleSignInButton analyticsSource={SOURCE} onIntent={keepName} className="h-[50px] w-full" />
     </div>
   );
 }
