@@ -2902,7 +2902,7 @@ const he = {
       "readMore": "חדשים כאן? תתחילו ב{howToPlay}, תשחקו {withFriends}, תלמדו טריקים מ{guides} או תקראו את {blog}.",
       "readMoreLinks": {
         "howToPlay": "חוקי המשחק",
-        "withFriends": "משחקי מילים עם חברים",
+        "withFriends": "משחקי מילים בעברית עם חברים",
         "guides": "מדריכי האסטרטגיה",
         "blog": "הבלוג"
       },

@@ -48,12 +48,23 @@ const READ_MORE_PATH: Record<ReadMoreKey, string> = {
   blog: 'blog',
 };
 
+// online-word-games-with-friends is English only and noindex elsewhere.
+const WITH_FRIENDS_PATH: Record<string, string> = {
+  he: 'hebrew-multiplayer-word-game',
+  sv: 'swedish-multiplayer-word-game',
+  es: 'juego-de-palabras-multijugador',
+  ja: 'japanese-word-game',
+  ru: 'igry-v-slova-onlayn',
+};
+
 const TOKEN = /\{(howToPlay|withFriends|guides|blog)\}/;
 
 export function FreshReadMore({ locale, className }: { locale: string; className?: string }) {
   const { t } = useLanguageSafe();
+  const path = (key: ReadMoreKey) =>
+    (key === 'withFriends' && WITH_FRIENDS_PATH[locale]) || READ_MORE_PATH[key];
   const link = (key: ReadMoreKey) => (
-    <Link prefetch={false} href={`/${locale}/${READ_MORE_PATH[key]}`} className={FINE_LINK}>
+    <Link prefetch={false} href={`/${locale}/${path(key)}`} className={FINE_LINK}>
       {t(`homeFresh.close.readMoreLinks.${key}`)}
     </Link>
   );

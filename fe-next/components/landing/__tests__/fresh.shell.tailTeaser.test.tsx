@@ -82,7 +82,7 @@ describe('HomepageContentSection: no duplicate link row', () => {
     const hrefs = [...line.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/he/how-to-play',
-      '/he/online-word-games-with-friends',
+      '/he/hebrew-multiplayer-word-game',
       '/he/guides',
       '/he/blog',
     ]);
