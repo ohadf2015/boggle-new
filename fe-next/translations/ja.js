@@ -10980,6 +10980,12 @@ const ja = {
     "loading": "チャレンジを読み込み中..."
   },
   "challengeResults": {
+    "challengeBack": "挑戦し返す",
+    "addFriendToChallenge": "友達に追加して挑戦し返す",
+    "acceptFriendToChallenge": "友達リクエストを承認",
+    "friendRequestSent": "友達リクエストを送信しました",
+    "challengeBackAfterFriends": "{{name}}と友達になると、挑戦し返せます。",
+    "challengeBackFailed": "できませんでした。もう一度お試しください。",
     "youWon": "勝利!",
     "soClose": "惜しい!",
     "youBeat": "{{name}}に勝った!",
