@@ -149,7 +149,7 @@ If you want real-time chaos with actual competition, LexiClash has that Boggle e
 
 If you want relaxing solo play, try Wordscapes.
 
-If you want the classic Boggle feel without pay-to-win mechanics, that's LexiClash again. I tried to find another option and couldn't.`,
+If you want the classic Boggle feel without pay-to-win mechanics, that's LexiClash again. Wordshake and Lexica, further down, are worth a look too.`,
       },
       {
         slug: 'games-like-boggle-online',
@@ -159,6 +159,19 @@ If you want the classic Boggle feel without pay-to-win mechanics, that's LexiCla
 If you want the actual Boggle part, a grid of letters where you trace words through neighbouring tiles, the list gets shorter. Boggle With Friends, Word Blitz and LexiClash all use a grid like that. Wordle is a guessing puzzle, Words With Friends 2 is a Scrabble-style board, and Wordscapes fills a crossword from a wheel of letters.
 
 LexiClash opens straight into a game in any browser, on a phone or a laptop, and the word lists come in six languages: English, Hebrew, Swedish, Japanese, Spanish and Russian.`,
+      },
+      {
+        slug: 'more-grid-games',
+        title: 'More letter-grid games like Boggle',
+        content: `These four aren't ranked. The notes below come from each game's own page. All of them have you find words on a grid of letters.
+
+Wordshake runs in a browser and says it was inspired by Boggle's 4x4 grid. There's one daily board, a mode with endless random boards, and a live game against other players.
+
+Squaredle is the slow one. You get a daily grid and a count of the words still missing, so it feels closer to a crossword than a race. It also runs in a browser.
+
+Word Shaker is an Android app with ads. Grids go from 4x4 to 8x8, timers run from 1 to 30 minutes, and you can switch the timer off.
+
+Lexica is an open source Android app with no ads, purchases or tracking. Boards are 4x4, 5x5 or 6x6, and you play friends by sending them a challenge instead of meeting live.`,
       },
       {
         slug: 'games-like-boggle-party',

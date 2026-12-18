@@ -4,6 +4,7 @@ import { EducationIntentCta } from '@/components/education/EducationIntentCta';
 import { ApalabradosSinDescargarLink } from '@/components/seo/ApalabradosSinDescargarLink';
 import { BoggleAppFreeLink } from '@/components/seo/BoggleAppFreeLink';
 import { AnagramSolverLink } from '@/components/seo/AnagramSolverLink';
+import { GamesLikeBoggleLink } from '@/components/seo/GamesLikeBoggleLink';
 import { DescargarScrabblePcLink } from '@/components/seo/DescargarScrabblePcLink';
 import {
   CtaBand,
@@ -210,6 +211,7 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
         <div className="flex flex-col gap-1">
           <BoggleAppFreeLink lead="The no-download page for a" className={LINK_LINE} />
           <AnagramSolverLink lead="Stuck mid-game? Unscramble any rack with the free" className={LINK_LINE} />
+          <GamesLikeBoggleLink lead="Still picking one for the group? Compare six free" className={LINK_LINE} />
           <ApalabradosSinDescargarLink className={LINK_LINE} />
           <DescargarScrabblePcLink lead="En español, para el PC sin instalar nada:" className={LINK_LINE} />
         </div>

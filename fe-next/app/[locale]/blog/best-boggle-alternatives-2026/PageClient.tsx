@@ -47,6 +47,15 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
     es: { game: 'Juego', realtime: 'Tiempo real', payToWin: 'Pay-to-Win', modes: 'Modos', free: 'Gratis' },
   };
 
+  const yesNoByLocale: Record<string, [string, string]> = {
+    en: ['Yes', 'No'],
+    he: ['כן', 'לא'],
+    sv: ['Ja', 'Nej'],
+    ja: ['あり', 'なし'],
+    es: ['Sí', 'No'],
+  };
+  const [yes, no] = yesNoByLocale[locale] || yesNoByLocale.en;
+
   const headers = comparisonHeaders[locale] || comparisonHeaders.en;
 
   const comparisonRows = [
@@ -192,7 +201,7 @@ export default function BoggleAlternativesPageClient(): React.ReactElement {
                         {row.name}
                       </td>
                       <td className="px-3 py-2 text-center">{row.realtime ? '\u2705' : '\u274c'}</td>
-                      <td className="px-3 py-2 text-center">{row.p2w ? '\u274c' : '\u2705'}</td>
+                      <td className="px-3 py-2 text-center">{row.p2w ? yes : no}</td>
                       <td className="px-3 py-2 text-center">{row.modes}</td>
                       <td className="px-3 py-2 text-center">{row.free ? '\u2705' : '\u274c'}</td>
                     </tr>

@@ -75,7 +75,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'best-boggle-alternatives-2026',
     image: '/images/blog/boggle-alternatives.jpg',
     date: '2025-12-01',
-    dateModified: '2026-11-04',
+    dateModified: '2026-12-18',
   },
   {
     slug: 'word-games-for-brain-training',
