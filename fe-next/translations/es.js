@@ -8716,7 +8716,7 @@ const es = {
       "title": "Acerca de LexiClash",
       "whoWeAre": {
         "title": "Quiénes Somos",
-        "content": "LexiClash es un juego de estrategia de palabras multijugador en tiempo real desarrollado por LexiClash Ltd, con sede en Israel. Creamos juegos de palabras atractivos, educativos y competitivos para jugadores de todas las edades — desde jóvenes aprendices hasta entusiastas veteranos de las palabras — en múltiples idiomas y culturas.",
+        "content": "LexiClash es un juego de estrategia de palabras multijugador en tiempo real desarrollado por Ohad Fisher, autónomo individual con sede en Israel. Creamos juegos de palabras atractivos, educativos y competitivos para jugadores de todas las edades — desde jóvenes aprendices hasta entusiastas veteranos de las palabras — en múltiples idiomas y culturas.",
         "content2": "Lo que comenzó como un pequeño proyecto de pasión ha crecido hasta convertirse en una plataforma que sirve a miles de jugadores en todo el mundo. Nuestro equipo combina una profunda experiencia en diseño de juegos, tecnología educativa y desarrollo de software multilingüe para ofrecer una experiencia de juego de palabras sin igual. Estamos comprometidos a hacer que cada sesión de juego sea divertida, justa y enriquecedora."
       },
       "story": {
@@ -8796,7 +8796,7 @@ const es = {
       "businessInfo": {
         "title": "Información Comercial",
         "companyLabel": "Nombre de la Empresa",
-        "company": "LexiClash Ltd",
+        "company": "Ohad Fisher, autónomo individual con sede en Israel",
         "founderLabel": "Fundador",
         "founder": "Ohad Fisher",
         "locationLabel": "Ubicación",

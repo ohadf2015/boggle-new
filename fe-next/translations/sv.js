@@ -10263,7 +10263,7 @@ const sv = {
       "title": "Om LexiClash",
       "whoWeAre": {
         "title": "Vilka vi är",
-        "content": "LexiClash är ett multiplayer-ordstrategispel i realtid utvecklat av LexiClash Ltd, baserat i Israel. Vi skapar engagerande, pedagogiska och tävlingsinriktade ordspel för spelare i alla åldrar — från unga elever till erfarna ordentusiaster — på flera språk och kulturer.",
+        "content": "LexiClash är ett multiplayer-ordstrategispel i realtid utvecklat av Ohad Fisher, en privat enskild näringsidkare baserad i Israel. Vi skapar engagerande, pedagogiska och tävlingsinriktade ordspel för spelare i alla åldrar — från unga elever till erfarna ordentusiaster — på flera språk och kulturer.",
         "content2": "Det som började som ett litet passionsprojekt har vuxit till en plattform som betjänar tusentals spelare världen över. Vårt team kombinerar djup expertis inom speldesign, utbildningsteknik och flerspråkig mjukvaruutveckling för att leverera en ordspelsupplevelse utan motsvarighet. Vi är engagerade i att göra varje spelsession rolig, rättvis och berikande."
       },
       "story": {
@@ -10343,7 +10343,7 @@ const sv = {
       "businessInfo": {
         "title": "Företagsinformation",
         "companyLabel": "Företagsnamn",
-        "company": "LexiClash Ltd",
+        "company": "Ohad Fisher, en privat enskild näringsidkare baserad i Israel",
         "founderLabel": "Grundare",
         "founder": "Ohad Fisher",
         "locationLabel": "Plats",

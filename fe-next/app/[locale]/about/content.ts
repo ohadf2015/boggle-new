@@ -42,10 +42,10 @@ export type AboutContent = {
 export const contentByLocale: Record<string, AboutContent> = {
   en: {
     title: 'About LexiClash',
-    lastUpdated: 'April 2026',
+    lastUpdated: 'December 2026',
     whoWeAre: {
       title: 'Who We Are',
-      content: 'LexiClash is a real-time multiplayer word strategy game made by Ohad Fisher, an independent developer based in Israel. You can play it in six languages (English, Hebrew, Swedish, Japanese, Spanish and Russian) with friends, against a bot, or as a whole class with a teacher running the game.',
+      content: 'LexiClash is a real-time multiplayer word strategy game made and operated by Ohad Fisher, an individual sole proprietor based in Israel. You can play it in six languages (English, Hebrew, Swedish, Japanese, Spanish and Russian) with friends, against a bot, or as a whole class with a teacher running the game.',
       content2: 'What started as a small passion project has grown into a platform that serves thousands of players worldwide. Our team combines deep expertise in game design, education technology, and multilingual software development to deliver a word gaming experience unlike any other. We are committed to making every game session fun, fair, and enriching.',
     },
     story: {
@@ -126,7 +126,7 @@ export const contentByLocale: Record<string, AboutContent> = {
     businessInfo: {
       title: 'Business Information',
       companyLabel: 'Operated by',
-      company: 'Ohad Fisher, sole proprietor',
+      company: 'Ohad Fisher, an individual sole proprietor based in Israel',
       founderLabel: 'Founder',
       founder: 'Ohad Fisher',
       locationLabel: 'Location',
