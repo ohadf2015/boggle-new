@@ -5,6 +5,7 @@ import { EducationIntentCta } from '@/components/education/EducationIntentCta';
 import { FRIENDS_ANSWER, PlayBoggleWithFriendsSection } from '@/components/seo/PlayBoggleWithFriendsSection';
 import { ApalabradosSinDescargarLink } from '@/components/seo/ApalabradosSinDescargarLink';
 import { AnagramSolverLink } from '@/components/seo/AnagramSolverLink';
+import { GamesLikeBoggleLink } from '@/components/seo/GamesLikeBoggleLink';
 import { DescargarScrabblePcLink } from '@/components/seo/DescargarScrabblePcLink';
 import { RoundSetupSection, TWO_PLAYER_FAQ } from './RoundSetupSection';
 import {
@@ -264,6 +265,7 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
           <ApalabradosSinDescargarLink className={LINK_LINE} />
           <DescargarScrabblePcLink lead="En español, para el PC sin instalar nada:" className={LINK_LINE} />
           <AnagramSolverLink lead="Can't find a word on the grid? Run your letters through the free" className={LINK_LINE} />
+          <GamesLikeBoggleLink lead="Want to see what else is out there? Compare six free" className={LINK_LINE} />
         </div>
       </div>
 
