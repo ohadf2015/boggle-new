@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: 'Are there ads or pay-to-win mechanics?',
-    a: 'A small banner sometimes appears outside of matches; that is it. No interstitial pop-ups mid-game and no paid power-ups that buy wins. Rewarded videos exist for cosmetic currency only, never competitive advantage.',
+    a: 'It has ads but nothing you can buy to win. An ad may appear on a menu, a results screen or between games, never in the middle of a multiplayer round. In the solo games you can also choose to watch a video for coins, a hint or another try.',
   },
 ];
 

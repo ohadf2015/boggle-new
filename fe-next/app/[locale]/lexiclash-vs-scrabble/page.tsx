@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: 'Does LexiClash have ads like Scrabble GO?',
-    a: 'Not even close. LexiClash has optional rewarded ads — you can choose to watch one to double your coins after a game. That\'s it. No forced ads between rounds, no pop-ups mid-game, no "watch this 30-second video to continue playing the game you already downloaded for free." You play when you want, uninterrupted.',
+    a: "Not in the middle of a multiplayer round. LexiClash is free and has ads, so you may see one on a menu, a results screen or between games. You can also choose to watch a video for extra coins, a hint or another try in the solo games.",
   },
   {
     q: 'Are there bots pretending to be real players?',
@@ -122,7 +122,7 @@ export default async function LexiClashVsScrabblePage({ params }: PageProps) {
         features={[
           { title: 'Ads every 30 seconds, sometimes mid-game', desc: 'Optional rewarded ads only. You choose. Zero interruptions, ever.' },
           { title: 'Bot opponents dressed up as real players', desc: 'Multiplayer is 100% real humans. Bots in solo mode are clearly labeled.' },
-          { title: 'Pay-to-win boosters (Word Radar, Swap+)', desc: 'Coins buy cosmetics only. Your brain is the only advantage here.' },
+          { title: 'Pay-to-win boosters (Word Radar, Swap+)', desc: 'No boosters for sale. You earn coins by playing, and they buy avatar looks plus hints and retries in the solo games.' },
           { title: 'A UI buried under gems, energy bars, and event popups', desc: 'Clean interface. You open the app, you play the game. That\'s it.' },
           { title: 'Games that drag on for hours or even days', desc: 'Fast 60-180 second rounds. Quick, intense, done.' },
           { title: 'Have to download a 300MB+ app', desc: 'Runs in your browser. Click and play, nothing to install.' },
