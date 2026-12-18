@@ -20,7 +20,7 @@ export function KeepNameText() {
 export function EntryKeepNameSkeleton() {
   if (!googleConfigured()) return null;
   return (
-    <div data-testid="entry-keep-name-skeleton" aria-hidden="true" className={cn(KEEP_NAME_ROW, 'invisible')}>
+    <div data-testid="entry-keep-name-skeleton" aria-hidden="true" className={cn(KEEP_NAME_ROW, 'invisible [.mp-signed-in_&]:hidden')}>
       <KeepNameText />
       <div className="h-[50px]" />
     </div>

@@ -4,6 +4,7 @@ import { getImageProps } from 'next/image';
 import { generatePageMetadata } from '@/lib/seo/generatePageMetadata';
 import { VideoGameJsonLd } from '@/components/seo/VideoGameJsonLd';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { SIGNED_IN_HINT_SCRIPT } from '@/components/multiplayer/entry/signedInHint';
 import MultiplayerPageClient from './PageClient';
 import { SUPPORTED_LOCALES } from '@/lib/localeResolution';
 
@@ -93,6 +94,7 @@ export default async function MultiplayerPage({ params }: { params: Promise<{ lo
           removed 2026-08-27 on the same report. `content` below still feeds JSON-LD, and
           the copy has visible homes on /multiplayer-word-game-online, /hebrew-multiplayer-
           word-game and /free-multiplayer-word-game. Pinned by __tests__/appShellSeoContent. */}
+      <script dangerouslySetInnerHTML={{ __html: SIGNED_IN_HINT_SCRIPT }} />
       <MultiplayerPageClient />
     </>
   );
