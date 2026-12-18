@@ -21,6 +21,11 @@ import { teacherHostHref } from '@/lib/education/teacherHostHref';
 import { reportProCtaClick, reportProOfferClick, reportProOfferImpression } from '@/lib/education/reportProCtaClick';
 import { useUpsellImpression } from '@/lib/education/useUpsellImpression';
 import { TrialUsageRecap } from '@/components/teacher/pro/TrialUsageRecap';
+import { KeepClassesSchoolQuoteLink } from '@/components/education/KeepClassesSchoolQuoteLink';
+import {
+  TRIAL_ENDED_SCHOOL_QUOTE_PLACEMENT,
+  keepClassesOfferCopy,
+} from '@/lib/education/pro/keepClassesOfferCopy';
 import { trackTeacherProUpgradeClick } from '@/lib/education/proFunnelTelemetry';
 import type { TrialStatus } from '@/lib/education/trial';
 
@@ -114,6 +119,12 @@ export function TeacherTrialEndingCard({ trial }: { trial?: TrialStatus | null }
             <span>{copy.body}</span>
             {copy.note ? <span className="mt-1 block font-semibold text-edu-ink/70">{copy.note}</span> : null}
             {!waiting ? <TrialUsageRecap trialExpires={expiresAt} /> : null}
+            {ended && !waiting ? (
+              <span className="mt-2 block" data-testid="teacher-trial-ending-keep-classes">
+                <span className="block font-black">{keepClassesOfferCopy(language).title}</span>
+                <KeepClassesSchoolQuoteLink language={language} placement={TRIAL_ENDED_SCHOOL_QUOTE_PLACEMENT} />
+              </span>
+            ) : null}
           </>
         }
         lead={

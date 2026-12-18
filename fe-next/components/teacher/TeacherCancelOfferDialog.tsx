@@ -34,6 +34,11 @@ import {
 } from '@/lib/education/proFunnelTelemetry';
 import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
 import { planEndDate } from './TeacherProTrialCanceledBanner';
+import { KeepClassesSchoolQuoteLink } from '@/components/education/KeepClassesSchoolQuoteLink';
+import {
+  CANCEL_STEP_SCHOOL_QUOTE_PLACEMENT,
+  keepClassesOfferCopy,
+} from '@/lib/education/pro/keepClassesOfferCopy';
 import { cn } from '@/lib/utils';
 import {
   NB_DIALOG_BODY,
@@ -51,7 +56,8 @@ export interface TeacherCancelOfferDialogProps {
   /** Where dismissal continues: the Polar portal (external) or the in-app plan page. */
   manageHref: string;
   external: boolean;
-  onClose: (reason: 'applied' | 'dismissed') => void;
+  /** 'kept' = the teacher chose to keep Teacher Pro and stays on the plan (dialog just closes). */
+  onClose: (reason: 'applied' | 'dismissed' | 'kept') => void;
 }
 
 type OfferKind = 'pause' | 'discount';
@@ -99,6 +105,19 @@ export function TeacherCancelOfferDialog({ status, manageHref, external, onClose
     } finally {
       setPending(null);
     }
+  };
+
+  const keep = keepClassesOfferCopy(language);
+  // The teacher already has Teacher Pro here, so "keep" never starts a checkout
+  // (that would be a second subscription). It only closes the dialog.
+  const keepPro = () => {
+    if (pending) return;
+    try {
+      trackTrialCancelOfferAccepted({ offer: 'keep_pro', status });
+    } catch {
+      /* analytics must never block */
+    }
+    onClose('kept');
   };
 
   const continueToCancel = () => {
@@ -183,6 +202,26 @@ export function TeacherCancelOfferDialog({ status, manageHref, external, onClose
         </div>
         <div className={NB_DIALOG_BODY}>
           <p className="font-neo-body text-sm font-bold text-edu-ink">{t('teacher.subscription.cancelOfferBody')}</p>
+          <div className="mt-4 rounded-neo border-2 border-edu-line/20 p-3" data-testid="cancel-offer-keep-classes">
+            <p dir={keep.dir} className="font-neo-body text-sm font-black text-edu-ink">
+              {keep.title}
+            </p>
+            <button
+              type="button"
+              data-testid="cancel-offer-keep-pro"
+              disabled={pending !== null}
+              onClick={keepPro}
+              className={cn(NB_SMALL, NB_BLOCK.lime, 'mt-2 w-full min-h-12')}
+            >
+              {keep.keepCta}
+            </button>
+            <KeepClassesSchoolQuoteLink
+              language={language}
+              placement={CANCEL_STEP_SCHOOL_QUOTE_PLACEMENT}
+              tone="dialog"
+              className="mt-2"
+            />
+          </div>
           <div className="mt-4 flex flex-col gap-2">
             {status === 'trialing'
               ? offerButton(
