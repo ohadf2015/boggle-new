@@ -20,6 +20,11 @@ export interface RivalPingButtonProps {
   /** Friend rows: no ... menu, and a refusal is shown by the parent instead of under the button. */
   compact?: boolean;
   onRefused?: (code: RivalPingErrorCode) => void;
+  /**
+   * League rival rows: one small round lightning icon instead of the pink Ping chip and the ... menu.
+   * The icon opens the ping choices, and Block and Report sit at the bottom of that same sheet.
+   */
+  iconOnly?: boolean;
 }
 
 type Status = { kind: 'idle' } | { kind: 'sent' } | { kind: 'refused'; code: RivalPingErrorCode };
@@ -27,7 +32,7 @@ type Status = { kind: 'idle' } | { kind: 'sent' } | { kind: 'refused'; code: Riv
 const chip =
   'inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border-2 border-neo-black px-3 font-black shadow-hard-sm transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60 disabled:active:translate-x-0 disabled:active:translate-y-0';
 
-export function RivalPingButton({ targetUserId, targetName, context, compact = false, onRefused }: RivalPingButtonProps) {
+export function RivalPingButton({ targetUserId, targetName, context, compact = false, onRefused, iconOnly = false }: RivalPingButtonProps) {
   const { t } = useLanguage();
   const { user, isAuthenticated } = useAuth();
   const isGuest = !isAuthenticated || !user || user.is_anonymous === true;
@@ -77,6 +82,9 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
   // Report asks what happened first: a one-tap report right after a ping was filed by mistake more than once.
   const openReport = () => {
     setMenuOpen(false);
+    setPickerOpen(false);
+    setPickerOpen(false);
+    setPickerOpen(false);
     setReportOpen(true);
     posthog.capture('rival_report_opened', { context });
   };
@@ -90,11 +98,32 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
   };
 
   const refusal = status.kind === 'refused' ? status.code : null;
+  // Icon mode stays tappable after a ping so Block and Report can still be reached from the same control.
+  const sent = status.kind === 'sent';
   const disabled = status.kind === 'sent' || (refusal !== null && refusal !== 'sign_in_required' && refusal !== 'unavailable');
 
   return (
     <div className="relative inline-flex flex-col items-start gap-1">
       <div className="flex items-center gap-2">
+        {iconOnly ? (
+          <button
+            type="button"
+            data-testid="rival-ping-icon"
+            aria-label={t('rivalPings.buttonLabel', { name: targetName })}
+            aria-haspopup="dialog"
+            aria-expanded={pickerOpen}
+            onClick={() => setPickerOpen((o) => !o)}
+            className={`inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border-[1.5px] text-base leading-none transition-transform active:scale-95 ${sent ? 'border-neo-lime bg-neo-lime/15' : 'border-[#3a3a58] bg-[#1e1e36] text-neo-pink'}`}
+          >
+            {sent ? (
+              <span aria-hidden="true">✅</span>
+            ) : (
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#ff6bb3">
+                <path d="M13 2 4 14h7l-1 8 10-14h-7l1-6z" />
+              </svg>
+            )}
+          </button>
+        ) : (
         <button
           type="button"
           aria-label={t('rivalPings.buttonLabel', { name: targetName })}
@@ -109,7 +138,8 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
           <span aria-hidden="true">{status.kind === 'sent' ? '✅' : '⚡'}</span>
           <span>{status.kind === 'sent' ? t('rivalPings.sent') : t('rivalPings.button')}</span>
         </button>
-        {!isGuest && !compact && (
+        )}
+        {!isGuest && !compact && !iconOnly && (
           <button
             type="button"
             aria-label={t('rivalPings.more')}
@@ -126,7 +156,7 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
         )}
       </div>
 
-      {refusal && !compact && (
+      {refusal && !compact && !iconOnly && (
         <p role="status" className="text-xs font-bold text-neo-yellow">
           {t(pingErrorKey(refusal))}
           {refusal === 'sign_in_required' && (
@@ -136,11 +166,61 @@ export function RivalPingButton({ targetUserId, targetName, context, compact = f
           )}
         </p>
       )}
-      {reported && <p role="status" className="text-xs font-bold text-neo-cyan">{t('rivalPings.reported')}</p>}
+      {reported && !iconOnly && <p role="status" className="text-xs font-bold text-neo-cyan">{t('rivalPings.reported')}</p>}
 
       {pickerOpen && (
         <PingSheet testId="rival-ping-sheet" label={t('rivalPings.pickerTitle', { name: targetName })} onClose={closeSheets}>
-          <RivalPingPicker ids={pingsFor(context)} onPick={send} title={t('rivalPings.pickerTitle', { name: targetName })} />
+          <RivalPingPicker
+            ids={pingsFor(context)}
+            onPick={send}
+            title={t('rivalPings.pickerTitle', { name: targetName })}
+            disabled={iconOnly && disabled}
+          />
+          {iconOnly && refusal && (
+            <p role="status" className="mt-2 text-sm font-bold text-neo-black">
+              {t(pingErrorKey(refusal))}
+              {refusal === 'sign_in_required' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPickerOpen(false);
+                    setAuthOpen(true);
+                  }}
+                  className="ms-2 min-h-[44px] underline"
+                >
+                  {t('rivalPings.signIn')}
+                </button>
+              )}
+            </p>
+          )}
+          {iconOnly && sent && (
+            <p role="status" className="mt-2 text-sm font-bold text-neo-black">{t('rivalPings.sent')}</p>
+          )}
+          {iconOnly && reported && (
+            <p role="status" className="mt-2 text-sm font-bold text-neo-black">{t('rivalPings.reported')}</p>
+          )}
+          {iconOnly && !isGuest && (
+            <div className="mt-3 flex flex-col overflow-hidden rounded-xl border-2 border-neo-black">
+              <button
+                type="button"
+                data-testid="rival-ping-icon-block"
+                onClick={block}
+                className="min-h-[44px] px-3 text-start font-bold text-neo-black hover:bg-neo-cream"
+              >
+                {t('rivalPings.block', { name: targetName })}
+              </button>
+              {!reported && (
+                <button
+                  type="button"
+                  data-testid="rival-ping-icon-report"
+                  onClick={openReport}
+                  className="min-h-[44px] border-t-2 border-neo-black px-3 text-start font-bold text-neo-red hover:bg-neo-cream"
+                >
+                  {t('rivalPings.report')}
+                </button>
+              )}
+            </div>
+          )}
         </PingSheet>
       )}
 

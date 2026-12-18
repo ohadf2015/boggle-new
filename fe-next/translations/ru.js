@@ -5153,6 +5153,13 @@ const ru = {
     "playAllModes": "Сыграй все 3 режима, чтобы завершить квест"
   },
   "challengeResults": {
+    "shareResult": "Поделиться результатом",
+    "home": "Главная",
+    "challengeShort": "Вызвать",
+    "addFriendShort": "В друзья",
+    "acceptShort": "Принять",
+    "sendNewChallenge": "Отправить новый вызов",
+    "addFriendToChallengeBack": "Добавьте в друзья, чтобы бросить ответный вызов",
     "challengeBack": "Бросить ответный вызов",
     "addFriendToChallenge": "Добавить в друзья, чтобы ответить",
     "acceptFriendToChallenge": "Принять заявку в друзья",

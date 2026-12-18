@@ -10980,6 +10980,13 @@ const ja = {
     "loading": "チャレンジを読み込み中..."
   },
   "challengeResults": {
+    "shareResult": "結果をシェア",
+    "home": "ホーム",
+    "challengeShort": "挑戦",
+    "addFriendShort": "友達に追加",
+    "acceptShort": "承認",
+    "sendNewChallenge": "新しい挑戦を送る",
+    "addFriendToChallengeBack": "友達に追加すると挑戦し返せます",
     "challengeBack": "挑戦し返す",
     "addFriendToChallenge": "友達に追加して挑戦し返す",
     "acceptFriendToChallenge": "友達リクエストを承認",

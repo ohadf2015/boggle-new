@@ -54,6 +54,8 @@ interface ResultsWinnerBannerProps {
   showConfetti?: boolean; // Control confetti independently (default: true for top 3)
   /** Compact mode - reduced height for mobile above-fold (default: false) */
   compact?: boolean;
+  /** Override the trophy celebration mascot image (challenge results uses the transparent cube mascot). */
+  trophyMascotSrc?: string;
 }
 
 // Styling configuration for each rank
@@ -128,6 +130,7 @@ const ResultsWinnerBanner = memo<ResultsWinnerBannerProps>(({
   customAnnouncement,
   showConfetti: showConfettiProp,
   compact = false,
+  trophyMascotSrc,
 }) => {
   const { t } = useLanguage();
   const reducedMotion = useReducedMotion();
@@ -457,6 +460,7 @@ const ResultsWinnerBanner = memo<ResultsWinnerBannerProps>(({
             {(rank <= 3 || variant === 'highScore' || variant === 'newRecord') && winner?.score !== 0 ? (
               <CelebrationMascotWithEntrance
                 variant="trophy"
+                src={trophyMascotSrc}
                 size="sm"
                 delay={0.6}
                 className="drop-shadow-lg"

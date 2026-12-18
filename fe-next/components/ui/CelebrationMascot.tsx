@@ -71,6 +71,8 @@ interface CelebrationMascotProps {
   clipBorder?: MascotBorderColor;
   /** Background behind the GIF inside the clip */
   clipBg?: string;
+  /** Use a different image than the variant's default (e.g. the transparent cube trophy mascot). */
+  src?: string;
 }
 
 /**
@@ -95,11 +97,12 @@ export const CelebrationMascot = memo(function CelebrationMascot({
   clipShape,
   clipBorder,
   clipBg,
+  src,
 }: CelebrationMascotProps) {
   const { prefersReducedMotion, enableComplexAnimations } = useDevicePerformance();
   const shouldAnimate = !prefersReducedMotion && enableComplexAnimations;
 
-  const imageSrc = VARIANT_PATHS[variant];
+  const imageSrc = src ?? VARIANT_PATHS[variant];
   const altText = alt || `Lexi mascot - ${variant}`;
 
   // celebration is the transparent party sticker, trophy a dark-bg GIF — auto-resolve styling

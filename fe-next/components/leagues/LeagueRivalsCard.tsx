@@ -34,30 +34,32 @@ function RivalRow({
   showPing: boolean;
 }) {
   return (
-    <div className="flex items-center gap-2 px-3 py-2 sm:gap-3">
+    <div className="flex items-center gap-2.5 px-3.5 py-2.5">
       {/* Position */}
-      <span className="font-mono text-xs font-bold text-neo-white w-6 text-center">
+      <span className="font-mono text-[13px] font-extrabold text-neo-white/80 w-[26px] shrink-0 text-center">
         #{rival.position}
       </span>
 
       {/* Avatar */}
-      <Avatar customAvatar={rival.customAvatar} userId={rival.userId} size="md" className="border-2 border-black" />
+      <Avatar customAvatar={rival.customAvatar} userId={rival.userId} pixelSize={40} className="shrink-0" />
 
       {/* Name + gap label */}
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold text-neo-white truncate">{rival.username}</p>
-        <p className={`text-xs ${labelColor}`}>{label}</p>
+        <p className="text-base font-extrabold text-white truncate">{rival.username}</p>
+        <p className={`text-xs font-bold truncate ${labelColor}`}>{label}</p>
       </div>
 
       {/* Score */}
-      <span className="font-mono text-sm font-bold text-neo-white">
+      <span className="shrink-0 text-base font-extrabold tabular-nums text-white me-1">
         {rival.score.toLocaleString()}
       </span>
 
-      {showPing && rival.userId && (
+      {showPing && rival.userId ? (
         <div className="shrink-0" data-testid="league-rival-ping">
-          <RivalPingButton targetUserId={rival.userId} targetName={rival.username} context="single" />
+          <RivalPingButton targetUserId={rival.userId} targetName={rival.username} context="single" iconOnly />
         </div>
+      ) : (
+        <span aria-hidden="true" className="w-[34px] shrink-0" />
       )}
     </div>
   );
@@ -75,23 +77,25 @@ function PlayerRow({
   avatar: { userId?: string; customAvatar?: CustomAvatarConfig | null };
 }) {
   return (
-    <div className="flex items-center gap-3 px-3 py-2 bg-neo-yellow/15 border-y-2 border-neo-yellow/30">
+    <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-neo-yellow/15 border-y-2 border-neo-yellow/30">
       {/* Position */}
-      <span className="font-mono text-xs font-bold text-neo-yellow w-6 text-center">
+      <span className="font-mono text-[13px] font-extrabold text-neo-yellow w-[26px] shrink-0 text-center">
         #{position}
       </span>
 
-      <Avatar {...avatar} size="md" className="border-2 border-neo-yellow" />
+      <Avatar {...avatar} pixelSize={40} className="shrink-0 rounded-full ring-2 ring-neo-yellow" />
 
       {/* You label */}
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold text-neo-yellow">{youLabel}</p>
+        <p className="text-base font-extrabold text-neo-yellow truncate">{youLabel}</p>
       </div>
 
       {/* Score */}
-      <span className="font-mono text-sm font-bold text-neo-yellow">
+      <span className="shrink-0 text-base font-extrabold tabular-nums text-neo-yellow me-1">
         {score.toLocaleString()}
       </span>
+      {/* Keeps the score aligned with the rival rows' scores, which sit before the ping icon. */}
+      <span aria-hidden="true" className="w-[34px] shrink-0" />
     </div>
   );
 }
@@ -139,8 +143,8 @@ export function LeagueRivalsCard() {
   return (
     <div className="border-3 border-black rounded-neo shadow-hard bg-neo-navy/80 overflow-hidden w-full max-w-md">
       {/* Header */}
-      <div className="px-3 py-2 border-b-2 border-black/30 bg-neo-navy/40">
-        <h3 className="font-neo-display text-sm font-bold text-neo-white">
+      <div className="px-4 pt-3 pb-2.5">
+        <h3 className="text-[15px] font-extrabold text-white">
           {title}
         </h3>
       </div>

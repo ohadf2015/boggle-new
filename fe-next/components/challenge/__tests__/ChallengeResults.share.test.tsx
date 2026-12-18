@@ -56,7 +56,7 @@ describe('ChallengeResults share button', () => {
     setNav(share, writeText);
     renderResults();
     await act(async () => {
-      fireEvent.click(screen.getByText('common.share'));
+      fireEvent.click(screen.getByText('challengeResults.shareResult'));
     });
     expect(share).toHaveBeenCalledOnce();
     expect(writeText).not.toHaveBeenCalled();
@@ -68,7 +68,7 @@ describe('ChallengeResults share button', () => {
     setNav(undefined, writeText);
     renderResults();
     await act(async () => {
-      fireEvent.click(screen.getByText('common.share'));
+      fireEvent.click(screen.getByText('challengeResults.shareResult'));
     });
     expect(writeText).toHaveBeenCalledWith('https://app.com/challenge/TESTCODE');
     expect(screen.getByText('common.copied')).toBeInTheDocument();

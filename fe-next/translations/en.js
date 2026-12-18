@@ -10416,6 +10416,13 @@ const en = {
     "loading": "Loading challenge..."
   },
   "challengeResults": {
+    "shareResult": "Share result",
+    "home": "Home",
+    "challengeShort": "Challenge",
+    "addFriendShort": "Add friend",
+    "acceptShort": "Accept",
+    "sendNewChallenge": "Send them a new challenge",
+    "addFriendToChallengeBack": "Add them as a friend to challenge back",
     "challengeBack": "Challenge back",
     "addFriendToChallenge": "Add friend to challenge back",
     "acceptFriendToChallenge": "Accept friend request",

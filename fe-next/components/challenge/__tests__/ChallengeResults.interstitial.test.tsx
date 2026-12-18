@@ -67,7 +67,7 @@ describe('ChallengeResults interstitial timing', () => {
 
   it('fires before back to home navigates', async () => {
     renderResults();
-    fireEvent.click(screen.getByText('common.backToHome'));
+    fireEvent.click(screen.getByText('challengeResults.home'));
     await waitFor(() => expect(onBackToHome).toHaveBeenCalledTimes(1));
     expect(showInterstitial).toHaveBeenCalledWith('challenge-complete');
   });

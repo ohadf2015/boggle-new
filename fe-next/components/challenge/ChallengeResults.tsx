@@ -3,14 +3,12 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { m } from 'framer-motion';
 import dynamic from 'next/dynamic';
-import { RotateCw, Home, Share2, TrendingUp, TrendingDown, Copy, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { NeoPanel } from '@/components/ui/panel';
 import { fireConfetti } from '@/utils/confettiUtils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useInterstitialAd } from '@/hooks/useInterstitialAd';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
-import { cn } from '@/lib/utils';
 import { getChallengeUrl, generateChallengeShareMessage, type ScoreChallenge } from '@/utils/challenges';
 import { shareWithFallback } from '@/utils/shareWithFallback';
 import ResultsWinnerBanner from '@/components/results/ResultsWinnerBanner';
@@ -19,6 +17,9 @@ import type { SinglePlayerResultsData } from '@/components/singleplayer/SinglePl
 
 const CrazyGamesBanner = dynamic(() => import('@/components/CrazyGamesBanner'), { ssr: false });
 import ResultsBannerSlot from '@/components/ads/ResultsBannerSlot';
+
+/** The cube character holding a gold trophy, transparent background (replaces the knight in the cup). */
+export const CHALLENGE_TROPHY_MASCOT_SRC = '/mascot/trophy-nobg.webp';
 
 interface ChallengeResultsProps {
   results: SinglePlayerResultsData;
@@ -114,19 +115,8 @@ const ChallengeResults: React.FC<ChallengeResultsProps> = ({
     }
   }, [beatCreator]);
 
-  // Copy challenge link
-  const handleCopyLink = useCallback(async () => {
-    const url = getChallengeUrl(challenge.challengeCode, 'results-share');
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback for older browsers
-    }
-  }, [challenge.challengeCode]);
-
-  // Share challenge
+  // Share challenge. Where the share sheet is unavailable, shareWithFallback copies the link instead,
+  // so the link can still be copied now that Copy is no longer its own button.
   const handleShare = useCallback(async () => {
     const message = generateChallengeShareMessage(challenge, language);
     const url = getChallengeUrl(challenge.challengeCode, 'results-share');
@@ -142,6 +132,9 @@ const ChallengeResults: React.FC<ChallengeResultsProps> = ({
       setTimeout(() => setCopied(false), 2000);
     }
   }, [challenge, language]);
+
+  const wordCount = results.playerWords.length;
+  const longest = Math.max(...results.playerWords.map(w => w.length), 0);
 
   return (
     <div className="flex-1 min-h-screen flex items-center justify-center bg-neo-navy p-4 overflow-y-auto scrollable-area">
@@ -162,98 +155,77 @@ const ChallengeResults: React.FC<ChallengeResultsProps> = ({
             customAnnouncement={beatCreator
               ? t('challengeResults.youBeat', { name: challenge.creatorUsername })
               : t('challengeResults.tryAgainMsg')}
+            trophyMascotSrc={CHALLENGE_TROPHY_MASCOT_SRC}
           />
 
-          {/* Score Comparison */}
-          <div className="grid grid-cols-3 gap-3 mt-4">
-            <NeoPanel tone="navy" className="text-center p-4">
-              <p className="text-[10px] font-black uppercase text-neo-white mb-1">{t('challengeResults.you')}</p>
-              <p className="text-3xl font-black text-neo-cyan">{results.playerScore}</p>
-            </NeoPanel>
-            <div className="flex items-center justify-center">
-              <span className="bg-neo-yellow text-neo-black border-2 border-neo-black rounded-neo font-black px-3 py-1 shadow-hard-sm text-xs uppercase">VS</span>
+          {/* One comparison: your score, VS, the creator's score */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 mt-5 px-1" data-testid="challenge-results-versus">
+            <div className="text-center min-w-0">
+              <p className="text-[11px] font-black uppercase tracking-widest text-neo-white/80 truncate">{t('challengeResults.you')}</p>
+              <p className="font-neo-display text-[42px] font-bold leading-none mt-0.5 text-neo-cyan">{results.playerScore}</p>
             </div>
-            <NeoPanel tone="navy" className="text-center p-4">
-              <p className="text-[10px] font-black uppercase text-neo-white mb-1">{challenge.creatorUsername}</p>
-              <p className="text-3xl font-black text-neo-yellow">{challenge.creatorScore}</p>
-            </NeoPanel>
+            <div className="flex items-center justify-center mb-1.5">
+              <span className="w-9 h-9 rounded-full bg-neo-yellow text-neo-black border-3 border-neo-black flex items-center justify-center font-black text-xs">VS</span>
+            </div>
+            <div className="text-center min-w-0">
+              <p className="text-[11px] font-black uppercase tracking-widest text-neo-white/80 truncate">{challenge.creatorUsername}</p>
+              <p className="font-neo-display text-[42px] font-bold leading-none mt-0.5 text-neo-yellow">{challenge.creatorScore}</p>
+            </div>
           </div>
 
-          {/* Score Difference */}
+          {/* One quiet stats line */}
           <m.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className={cn(
-              'flex items-center justify-center gap-2 p-3 border-3 border-neo-black rounded-neo shadow-hard mt-3',
-              beatCreator ? 'bg-neo-lime text-neo-black' : 'bg-neo-pink text-white'
-            )}
+            data-testid="challenge-results-stats"
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mt-3.5 mb-1 text-[13px] font-bold text-neo-white"
           >
-            {beatCreator ? (
-              <TrendingUp className="w-5 h-5" />
-            ) : (
-              <TrendingDown className="w-5 h-5" />
-            )}
-            <span className="text-lg font-black">
-              {scoreDiff > 0 ? '+' : '-'}{displayDiff} {t('challengeResults.pts')}
+            <span className={beatCreator ? 'text-neo-lime' : 'text-neo-pink'}>
+              {scoreDiff > 0 ? '+' : scoreDiff < 0 ? '-' : ''}{displayDiff} {t('challengeResults.pts')}
             </span>
+            <span aria-hidden="true" className="text-neo-white/40">·</span>
+            <span>{wordCount} {t('challengeResults.words')}</span>
+            <span aria-hidden="true" className="text-neo-white/40">·</span>
+            <span className="capitalize">{t('challengeResults.longest')} {longest}</span>
           </m.div>
-
-          {/* Stats Row */}
-          <div className="grid grid-cols-2 gap-3 mt-3">
-            <NeoPanel tone="navy" className="text-center p-3">
-              <p className="text-2xl font-black text-white">{results.playerWords.length}</p>
-              <p className="text-[10px] font-black uppercase text-neo-white">{t('challengeResults.words')}</p>
-            </NeoPanel>
-            <NeoPanel tone="navy" className="text-center p-3">
-              <p className="text-2xl font-black text-white">{Math.max(...results.playerWords.map(w => w.length), 0)}</p>
-              <p className="text-[10px] font-black uppercase text-neo-white">{t('challengeResults.longest')}</p>
-            </NeoPanel>
-          </div>
         </div>
 
-        {/* Action Buttons */}
+        {/* Actions */}
         <m.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="space-y-3 lg:self-center"
+          className="space-y-4 lg:self-center"
         >
           <Button
             onClick={handlePlayAgain}
-            className="w-full flex items-center justify-center gap-2 p-4 font-black text-lg uppercase rounded-neo border-4 border-neo-black shadow-hard-lg hover:shadow-hard-xl hover:-translate-y-1 transition bg-neo-lime text-neo-black"
+            className="w-full flex items-center justify-center gap-2 h-[58px] font-black text-lg uppercase tracking-wide rounded-neo border-3 border-neo-black shadow-hard-lg hover:shadow-hard-xl hover:-translate-y-1 transition bg-neo-lime text-neo-black"
           >
-            <RotateCw className="w-5 h-5" />
             {t('common.playAgain')}
           </Button>
 
           <ChallengeBackButton challenge={challenge} />
 
-          <div className="grid grid-cols-2 gap-3">
-            <Button
+          <div className="flex items-center justify-center gap-5 text-[13px] font-bold text-neo-white">
+            <button
+              type="button"
               onClick={handleShare}
-              className="flex items-center justify-center gap-2 p-3 font-bold uppercase rounded-neo border-2 border-neo-black shadow-hard-sm hover:shadow-hard hover:-translate-y-0.5 transition bg-neo-cyan text-neo-black"
+              data-testid="challenge-results-share"
+              className="min-h-[44px] px-1 inline-flex items-center gap-1 hover:text-white hover:underline underline-offset-4"
             >
-              <Share2 className="w-4 h-4" />
-              {t('common.share')}
-            </Button>
-            <Button
-              onClick={handleCopyLink}
-              className="flex items-center justify-center gap-2 p-3 font-bold uppercase rounded-neo border-2 border-neo-black shadow-hard-sm hover:shadow-hard hover:-translate-y-0.5 transition bg-neo-yellow text-neo-black"
+              {copied && <Check className="w-4 h-4 text-neo-lime" />}
+              {copied ? t('common.copied') : t('challengeResults.shareResult')}
+            </button>
+            <button
+              type="button"
+              onClick={handleBackToHome}
+              data-testid="challenge-results-home"
+              className="min-h-[44px] px-1 hover:text-white hover:underline underline-offset-4"
             >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              {copied ? t('common.copied') : t('common.copy')}
-            </Button>
+              {t('challengeResults.home')}
+            </button>
           </div>
-
-          <Button
-            onClick={handleBackToHome}
-            variant="ghost"
-            className="w-full flex items-center justify-center gap-2 p-3 font-bold uppercase rounded-neo text-neo-white hover:text-white hover:bg-neo-white/10"
-          >
-            <Home className="w-4 h-4" />
-            {t('common.backToHome')}
-          </Button>
 
           {/* Banner Ads — CrazyGamesBanner covers web iframe; ResultsBannerSlot covers native AdMob. */}
           <div className="hidden md:block">
