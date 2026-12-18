@@ -8,6 +8,7 @@ import type { HuntSlot } from '@/lib/holidays/hunt';
 import { holidayPost, holidayQuery, loadHunt, setHuntState, type HuntClientState } from '@/lib/holidays/holidayClient';
 import { cn } from '@/lib/utils';
 import '../holidayFx.css';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 type Phase = 'hidden' | 'peeking' | 'collecting' | 'done';
 
@@ -45,7 +46,7 @@ export default function HolidayHideSpot({ slot }: { slot: HuntSlot }) {
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setPhase('done');
       if (res.seekerJustEarned) {
         playAchievementSound();
-        void import('@/utils/confettiUtils').then(({ fireConfetti }) => fireConfetti({ particleCount: 160, spread: 100, disableForReducedMotion: true }));
+        void importOptional(() => import('@/utils/confettiUtils')).then(({ fireConfetti }) => fireConfetti({ particleCount: 160, spread: 100, disableForReducedMotion: true }));
         setMessage(t('holiday.hunt.seeker'));
       } else {
         setMessage(t('holiday.hunt.found', { count: res.count, goal: res.goal }));

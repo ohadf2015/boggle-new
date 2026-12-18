@@ -4,6 +4,7 @@ import { useCallback, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { useKonamiCode } from '@/hooks/useKonamiCode';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 /**
  * Global, render-free easter egg: the Konami code triggers a fireworks burst
@@ -23,7 +24,7 @@ export default function EasterEggListener(): null {
     // mounted from the GLOBAL provider stack, so a static import would pull
     // canvas-confetti + confettiUtils into first-load JS on every page for a
     // cosmetic easter egg almost no one triggers.
-    void import('@/utils/confettiUtils').then(({ fireFireworks }) => fireFireworks(4, 2600));
+    void importOptional(() => import('@/utils/confettiUtils')).then(({ fireFireworks }) => fireFireworks(4, 2600));
     toast(t('easterEgg.konami'), { icon: '🕹️', duration: 4000 });
   }, [t]);
 

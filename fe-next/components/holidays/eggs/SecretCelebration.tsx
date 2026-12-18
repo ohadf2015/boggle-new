@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { secretWordIds } from '@/lib/holidays/eggs';
 import { HOLIDAY_EGG_EVENT, holidayGet, holidayQuery } from '@/lib/holidays/holidayClient';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 const SHOW_MS = 4200;
 
@@ -38,7 +39,7 @@ export default function SecretCelebration({ holiday }: { holiday: HolidayKey }) 
       if (!egg.startsWith('word_')) return;
       setShown(egg);
       playRareWordSound();
-      void import('@/utils/confettiUtils').then(({ fireConfetti }) =>
+      void importOptional(() => import('@/utils/confettiUtils')).then(({ fireConfetti }) =>
         fireConfetti({ particleCount: 120, spread: 80, origin: { y: 0.3 }, disableForReducedMotion: true }),
       );
     };

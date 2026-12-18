@@ -6,6 +6,7 @@ import { useSoundEffects } from '@/contexts/SoundEffectsContext';
 import { celebrateHolidayEgg, holidayGet, holidayPost, holidayQuery } from '@/lib/holidays/holidayClient';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
 import { cn } from '@/lib/utils';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 const BELLS = 108;
 const BELL_KEY = 'lx_holiday_bells';
@@ -14,7 +15,7 @@ const WISH_WORDS = ['ЧУДО', 'ЁЛКА', 'СНЕГ', 'МЕЧТА', 'ПОДА�
 const POLL_MS = 60_000;
 
 function confetti() {
-  void import('@/utils/confettiUtils').then(({ fireConfetti }) => fireConfetti({ particleCount: 140, spread: 90, disableForReducedMotion: true }));
+  void importOptional(() => import('@/utils/confettiUtils')).then(({ fireConfetti }) => fireConfetti({ particleCount: 140, spread: 90, disableForReducedMotion: true }));
 }
 
 const btn = 'rounded-lg border-2 border-black px-3 py-1 font-neo-display text-xs font-bold shadow-hard-sm active:translate-x-0.5 active:translate-y-0.5 active:shadow-none';

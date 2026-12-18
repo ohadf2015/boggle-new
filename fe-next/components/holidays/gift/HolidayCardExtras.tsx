@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import MysteryGift from './MysteryGift';
 import '../holidayFx.css';
 import { holidayAccentBg } from '@/components/holidays/holidayAccent';
+import { importOptional } from '@/lib/deploy/optionalImport';
 
 const HolidayWrapped = dynamic(() => import('../wrapped/HolidayWrapped'), { ssr: false });
 
@@ -41,7 +42,7 @@ function ZotHanukkah() {
   const { playStreakMilestoneSound } = useSoundEffects();
   const cheer = () => {
     playStreakMilestoneSound();
-    void import('@/utils/confettiUtils').then(({ fireConfetti }) => fireConfetti({ particleCount: 160, spread: 110, disableForReducedMotion: true }));
+    void importOptional(() => import('@/utils/confettiUtils')).then(({ fireConfetti }) => fireConfetti({ particleCount: 160, spread: 110, disableForReducedMotion: true }));
   };
   return (
     <button
