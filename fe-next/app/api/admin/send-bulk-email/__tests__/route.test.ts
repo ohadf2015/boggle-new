@@ -29,6 +29,15 @@ vi.mock('resend', () => ({
   },
 }));
 
+const { mockSlots } = vi.hoisted(() => ({ mockSlots: vi.fn(async () => 30) }));
+vi.mock('@/lib/email/bulkGuard', () => ({
+  bulkSlotsLeft: mockSlots,
+  sendBulkEmail: async (send: () => Promise<{ error: { message: string } | null }>) => {
+    const { error } = await send();
+    return error ? { success: false, error: error.message } : { success: true };
+  },
+}));
+
 vi.mock('@/utils/supabase/server', () => ({
   createClient: vi.fn(async () => ({
     auth: { getUser: mockGetUser },
@@ -150,6 +159,15 @@ describe('POST /api/admin/send-bulk-email', () => {
     const json = await res.json();
     expect(res.status).toBe(400);
     expect(json.error).toMatch(/subscriber.*reengagement|not.*valid/i);
+  });
+
+  it('given more people than today allows, it refuses the whole send', async () => {
+    setupAdminAuth();
+    setupPlayers([{ id: 'p1', email: 'a@test.com' }, { id: 'p2', email: 'b@test.com' }]);
+    mockSlots.mockResolvedValueOnce(1);
+    const res = await POST(makeRequest({ emailType: 'game-mode-announcement', mode: 'blast' }));
+    expect(res.status).toBe(409);
+    expect(mockSendToPlayer).not.toHaveBeenCalled();
   });
 
   it('sends game-mode-announcement to subscribers when includeSubscribers=true', async () => {

@@ -5,6 +5,7 @@ import type { HolidayKey } from '@/lib/holidays/calendar';
 import { defaultHoliday, resolveRegion } from '@/lib/holidays/region';
 import { COUNTRY_TO_LANGUAGE } from '@/lib/reengagementEmail';
 import { withTimeout, isEmailServiceConfigured } from '@/lib/email';
+import { sendBulkEmail, type BulkSendOutcome } from '@/lib/email/bulkGuard';
 
 export { holidayCtaUrl, getHolidayGreetingSubject };
 
@@ -45,7 +46,8 @@ export async function sendHolidayGreetingToRecipient(params: {
   language: string;
   holiday: HolidayKey;
   unsubscribeUrl: string;
-}): Promise<{ success: boolean; error?: string }> {
+  idempotencyKey: string;
+}): Promise<BulkSendOutcome> {
   if (!isEmailServiceConfigured()) return { success: false, error: 'Email service not configured' };
   const resend = new Resend(process.env.RESEND_API_KEY);
   try {
@@ -54,22 +56,21 @@ export async function sendHolidayGreetingToRecipient(params: {
       8000,
       'Email render timed out after 8 seconds'
     );
-    const result = await withTimeout(
-      resend.emails.send({
-        from: process.env.RESEND_FROM_EMAIL!,
-        to: params.email,
-        subject,
-        html,
-        headers: {
-          'List-Unsubscribe': `<${params.unsubscribeUrl}>`,
-          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    return await sendBulkEmail(() =>
+      resend.emails.send(
+        {
+          from: process.env.RESEND_FROM_EMAIL!,
+          to: params.email,
+          subject,
+          html,
+          headers: {
+            'List-Unsubscribe': `<${params.unsubscribeUrl}>`,
+            'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+          },
         },
-      }),
-      15000,
-      'Resend API timed out after 15 seconds'
+        { idempotencyKey: params.idempotencyKey }
+      )
     );
-    if (result.error) return { success: false, error: result.error.message };
-    return { success: true };
   } catch (err) {
     return { success: false, error: (err as Error).message };
   }

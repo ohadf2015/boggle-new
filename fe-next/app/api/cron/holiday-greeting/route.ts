@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAuthorizedCronRequest } from '@/lib/cronAuth';
 import logger from '@/utils/logger';
-import { getSupabaseAdmin, generateUnsubscribeToken } from '@/lib/email';
-import { loadCampaignRecipients, ensureUnsubscribeToken } from '@/lib/campaignRecipients';
-import { planHolidayGreeting, sendHolidayGreetingToRecipient } from '@/lib/holidayGreetingEmail';
+import { getSupabaseAdmin } from '@/lib/email';
+import { loadCampaignRecipients } from '@/lib/campaignRecipients';
+import { planHolidayGreeting } from '@/lib/holidayGreetingEmail';
+import { greetOnce, loadGreeted } from '@/lib/holidayGreetingSend';
 import { activeCampaigns, isDueNow } from '@/lib/holidayGreetingSchedule';
 import { writeHeartbeat } from '@/lib/education/lifecycleLedger';
 import { captureApiError } from '@/utils/sentry';
@@ -12,7 +13,6 @@ import { withCronLock } from '@/backend/redis/locking';
 export const maxDuration = 120;
 
 const JOB = 'holiday-greeting';
-const LEDGER = 'holiday_greeting_sent';
 const BATCH_LIMIT = 200;
 const SEND_BUDGET_MS = 90_000;
 
@@ -23,6 +23,7 @@ interface CampaignSummary {
   failed: number;
   alreadySent: number;
   deferred: number;
+  waiting: number;
 }
 
 export async function POST(request: NextRequest) {
@@ -52,11 +53,12 @@ export async function POST(request: NextRequest) {
 
       const started = Date.now();
       let budget = BATCH_LIMIT;
+      let stopped: string | undefined;
       const summaries: Record<string, CampaignSummary> = {};
 
       for (const campaign of campaigns) {
         const { plan } = planHolidayGreeting(audience.recipients, campaign.holiday);
-        const summary: CampaignSummary = { audience: plan.length, due: 0, sent: 0, failed: 0, alreadySent: 0, deferred: 0 };
+        const summary: CampaignSummary = { audience: plan.length, due: 0, sent: 0, failed: 0, alreadySent: 0, deferred: 0, waiting: 0 };
         summaries[campaign.id] = summary;
 
         if (plan.length === 0) {
@@ -66,63 +68,35 @@ export async function POST(request: NextRequest) {
           continue;
         }
 
-        const { data: sentRows, error: ledgerError } = await supabase
-          .from(LEDGER)
-          .select('user_id')
-          .eq('campaign', campaign.id);
-        if (ledgerError) throw new Error(`${LEDGER} select failed: ${ledgerError.message}`);
-        const alreadySent = new Set((sentRows ?? []).map((r: { user_id: string }) => r.user_id));
-
-        const due = plan.filter(({ recipient }) => !alreadySent.has(recipient.id) && isDueNow(campaign, recipient, now));
+        const greeted = await loadGreeted(supabase, campaign);
+        summary.waiting = plan.filter(({ recipient }) => !greeted.has(recipient.id)).length;
+        const due = plan.filter(({ recipient }) => !greeted.has(recipient.id) && isDueNow(campaign, recipient, now));
         summary.due = due.length;
 
-        for (const { recipient, holiday, language } of due) {
-          if (budget <= 0 || Date.now() - started > SEND_BUDGET_MS) {
+        for (const person of due) {
+          if (stopped || budget <= 0 || Date.now() - started > SEND_BUDGET_MS) {
             summary.deferred++;
             continue;
           }
-          const { data: claimed, error: claimError } = await supabase
-            .from(LEDGER)
-            .upsert({ user_id: recipient.id, campaign: campaign.id }, { onConflict: 'user_id,campaign', ignoreDuplicates: true })
-            .select('user_id');
-          if (claimError) throw new Error(`${LEDGER} claim failed: ${claimError.message}`);
-          if (!claimed?.length) {
+          const outcome = await greetOnce(supabase, campaign, person);
+          if (outcome.alreadySent) {
             summary.alreadySent++;
-            continue;
-          }
-          budget--;
-
-          let outcome: { success: boolean; error?: string };
-          try {
-            const token = await ensureUnsubscribeToken(supabase, recipient, generateUnsubscribeToken);
-            const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.lexiclash.live';
-            outcome = await sendHolidayGreetingToRecipient({
-              email: recipient.email,
-              recipientName: recipient.display_name || recipient.username || 'Word Hunter',
-              language,
-              holiday,
-              unsubscribeUrl: `${baseUrl}/api/email/unsubscribe?token=${token}`,
-            });
-          } catch (err) {
-            outcome = { success: false, error: err instanceof Error ? err.message : String(err) };
-          }
-
-          if (outcome.success) {
+          } else if (outcome.stop) {
+            stopped = outcome.error ?? 'stopped';
+            summary.deferred++;
+          } else if (outcome.success) {
+            budget--;
             summary.sent++;
-            continue;
+          } else {
+            budget--;
+            summary.failed++;
+            logger.error(`[Holiday Greeting] send failed for ${person.recipient.id} (${campaign.id}): ${outcome.error}`);
           }
-          summary.failed++;
-          logger.error(`[Holiday Greeting] send failed for ${recipient.id} (${campaign.id}): ${outcome.error}`);
-          const { error: releaseError } = await supabase
-            .from(LEDGER)
-            .delete()
-            .eq('user_id', recipient.id)
-            .eq('campaign', campaign.id);
-          if (releaseError) logger.error(`[Holiday Greeting] could not release ${recipient.id}: ${releaseError.message}`);
         }
+        summary.waiting -= summary.sent + summary.alreadySent;
       }
 
-      const result = { campaigns: summaries };
+      const result = { campaigns: summaries, ...(stopped && { stopped }) };
       await writeHeartbeat(supabase, JOB, result, now);
       logger.log(`[Holiday Greeting] ${JSON.stringify(result)}`);
       return result;

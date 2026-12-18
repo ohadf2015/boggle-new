@@ -177,6 +177,29 @@ describe('cron holiday-greeting', () => {
     expect(h.ledger.has('il|hanukkah-2026')).toBe(true);
   });
 
+  it('given the daily quota is refused, it stops at that person and sends to the rest the next day, nobody twice', async () => {
+    h.recipients = ['a', 'b', 'c', 'd'].map((id) => person(id, { country_code: 'GB' }));
+    at('2026-12-18T10:00:00');
+    h.send.mockResolvedValueOnce({ success: true }).mockResolvedValueOnce({ success: false, stop: true, error: 'quota' } as never);
+    const json = await run();
+    expect(h.send).toHaveBeenCalledTimes(2);
+    expect(json.campaigns['christmas-2026']).toMatchObject({ sent: 1, failed: 0, deferred: 3, waiting: 3 });
+    expect([...h.ledger]).toEqual(['a|christmas-2026']);
+    expect(h.errors).toEqual([]);
+
+    at('2026-12-19T10:00:00');
+    expect((await run()).campaigns['christmas-2026']).toMatchObject({ sent: 3, waiting: 0 });
+    expect(sentTo().map((c) => c.email)).toEqual(['a@x.io', 'b@x.io', 'b@x.io', 'c@x.io', 'd@x.io']);
+  });
+
+  it('given Resend never answered, it keeps the claim so the person cannot get it twice', async () => {
+    at('2026-12-04T09:00:00');
+    h.send.mockResolvedValueOnce({ success: false, maybeSent: true, error: 'timed out' } as never);
+    await run();
+    await run();
+    expect(h.send).toHaveBeenCalledTimes(1);
+  });
+
   it('given an active campaign with nobody to send to, it raises an alert', async () => {
     h.recipients = [person('la', { country_code: 'US', timezone: 'America/Los_Angeles' })];
     at('2026-12-04T09:00:00');

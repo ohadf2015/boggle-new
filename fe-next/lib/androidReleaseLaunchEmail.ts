@@ -26,6 +26,7 @@ import {
   isEmailServiceConfigured,
 } from '@/lib/email';
 import logger from '@/backend/utils/logger';
+import { sendBulkEmail, type BulkSendOutcome } from '@/lib/email/bulkGuard';
 
 export { getAndroidReleaseLaunchSubject, HERO_IMAGE };
 
@@ -172,7 +173,7 @@ export async function sendAndroidReleaseLaunchToRecipient(params: {
   recipientName: string;
   language: string;
   unsubscribeUrl: string;
-}): Promise<{ success: boolean; error?: string }> {
+}): Promise<BulkSendOutcome> {
   if (!isEmailServiceConfigured()) {
     return { success: false, error: 'Email service not configured' };
   }
@@ -195,7 +196,7 @@ export async function sendAndroidReleaseLaunchToRecipient(params: {
       'Email render timed out after 8 seconds'
     );
 
-    const result = await withTimeout(
+    return await sendBulkEmail(() =>
       resend.emails.send({
         from: fromEmail,
         to: params.email,
@@ -205,15 +206,8 @@ export async function sendAndroidReleaseLaunchToRecipient(params: {
           'List-Unsubscribe': `<${params.unsubscribeUrl}>`,
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
         },
-      }),
-      15000,
-      'Resend API timed out after 15 seconds'
+      })
     );
-
-    if (result.error) {
-      return { success: false, error: result.error.message };
-    }
-    return { success: true };
   } catch (err) {
     return { success: false, error: (err as Error).message };
   }

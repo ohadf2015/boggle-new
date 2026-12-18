@@ -7,11 +7,10 @@ import {
   getSubscriberRecipients,
 } from '@/lib/email';
 import { loadCampaignRecipients, ensureUnsubscribeToken, type CampaignRecipient } from '@/lib/campaignRecipients';
-import {
-  planHolidayGreeting,
-  sendHolidayGreetingToRecipient,
-  HOLIDAY_KEYS_FOR_EMAIL,
-} from '@/lib/holidayGreetingEmail';
+import { planHolidayGreeting, HOLIDAY_KEYS_FOR_EMAIL } from '@/lib/holidayGreetingEmail';
+import { HOLIDAY_CAMPAIGNS } from '@/lib/holidayGreetingSchedule';
+import { greetOnce } from '@/lib/holidayGreetingSend';
+import { bulkSlotsLeft, sendBulkEmail } from '@/lib/email/bulkGuard';
 import type { HolidayKey } from '@/lib/holidays/calendar';
 import {
   resolveUserLanguage,
@@ -136,10 +135,27 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(dryRunResponse);
     }
 
+    const subscribers =
+      includeSubscribers && emailType === 'game-mode-announcement'
+        ? await getSubscriberRecipients(audience.registeredEmails)
+        : [];
+    // Only the holiday greeting records who got it; the rest must fit in one day or a second click repeats them.
+    if (!holidayPlan) {
+      const slots = await bulkSlotsLeft();
+      const total = eligible.length + subscribers.length;
+      if (total > slots) {
+        return NextResponse.json(
+          { error: `${total} people, but only ${slots} bulk emails can go out today. Nothing was sent.` },
+          { status: 409 }
+        );
+      }
+    }
+
     logger.info('BULK_EMAIL', `Starting bulk ${emailType} send to ${eligible.length} players`);
 
     let sent = 0;
     let failed = 0;
+    let stopped: string | undefined;
     const errors: string[] = [];
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://lexiclash.live';
 
@@ -158,15 +174,11 @@ export async function POST(request: NextRequest) {
 
       try {
         if (emailType === 'holiday-greeting') {
-          const { holiday, language } = holidayById.get(player.id)!;
-          const unsubToken = await ensureUnsubToken(player);
-          const result = await sendHolidayGreetingToRecipient({
-            email: playerEmail,
-            recipientName: player.display_name || player.username || 'Word Hunter',
-            language,
-            holiday,
-            unsubscribeUrl: `${baseUrl}/api/email/unsubscribe?token=${unsubToken}`,
-          });
+          const person = holidayById.get(player.id)!;
+          const campaign = HOLIDAY_CAMPAIGNS.find((c) => c.holiday === person.holiday)!;
+          const result = await greetOnce(adminSupabase, campaign, person);
+          if (result.alreadySent) continue;
+          if (result.stop) { stopped = result.error; break; }
           if (result.success) sent++;
           else { failed++; errors.push(`${playerEmail}: ${result.error}`); }
         } else if (emailType === 'reengagement') {
@@ -187,6 +199,7 @@ export async function POST(request: NextRequest) {
           };
 
           const result = await sendReengagementEmail(recipient, language, firstLetter, baseUrl);
+          if (result.stop) { stopped = result.error; break; }
           if (result.success) sent++;
           else { failed++; errors.push(`${playerEmail}: ${result.error}`); }
         } else if (emailType === 'android-release-launch') {
@@ -200,11 +213,13 @@ export async function POST(request: NextRequest) {
             language,
             unsubscribeUrl: `${baseUrl}/api/email/unsubscribe?token=${unsubToken}`,
           });
+          if (result.stop) { stopped = result.error; break; }
           if (result.success) sent++;
           else { failed++; errors.push(`${playerEmail}: ${result.error}`); }
         } else {
           // game-mode-announcement — use existing per-player function
           const result = await sendGameModeAnnouncementToPlayer(playerEmail, mode);
+          if (result.stop) { stopped = result.error; break; }
           if (result.success) sent++;
           else { failed++; errors.push(`${playerEmail}: ${result.error}`); }
         }
@@ -221,13 +236,12 @@ export async function POST(request: NextRequest) {
     let subscribersFailed = 0;
 
     if (includeSubscribers && emailType === 'game-mode-announcement') {
-      const subscribers = await getSubscriberRecipients(audience.registeredEmails);
-
       const resendClient = new Resend(process.env.RESEND_API_KEY);
       const fromEmail = process.env.RESEND_FROM_EMAIL!;
       subscribersSent = 0;
 
       for (const sub of subscribers) {
+        if (stopped) break;
         if (!(await checkEmailDeliverable(sub.email, 'lifecycle')).ok) {
           undeliverable++;
           continue;
@@ -246,20 +260,24 @@ export async function POST(request: NextRequest) {
             playUrl,
           });
 
-          const result = await resendClient.emails.send({
-            from: fromEmail,
-            to: sub.email,
-            subject,
-            html,
-            headers: {
-              'List-Unsubscribe': `<${unsubscribeUrl}>`,
-              'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-            },
-          });
+          const result = await sendBulkEmail(() =>
+            resendClient.emails.send({
+              from: fromEmail,
+              to: sub.email,
+              subject,
+              html,
+              headers: {
+                'List-Unsubscribe': `<${unsubscribeUrl}>`,
+                'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+              },
+            })
+          );
 
-          if (result.error) {
+          if (result.stop) {
+            stopped = result.error;
+          } else if (!result.success) {
             subscribersFailed++;
-            errors.push(`[sub] ${sub.email}: ${result.error.message}`);
+            errors.push(`[sub] ${sub.email}: ${result.error}`);
           } else {
             subscribersSent++;
             // Update anti-spam timestamp
@@ -283,6 +301,7 @@ export async function POST(request: NextRequest) {
       sent,
       undeliverable,
       failed,
+      ...(stopped && { stopped }),
       ...(subscribersSent !== undefined && { subscribersSent, subscribersFailed }),
       errors: errors.length > 0 ? errors.slice(0, 20) : undefined,
     });

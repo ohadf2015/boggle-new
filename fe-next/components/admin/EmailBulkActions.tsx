@@ -110,7 +110,7 @@ export function EmailBulkActions({
       } else {
         setBulkStatus('success');
         setBulkConfirmCount(null);
-        setBulkMessage(`Sent: ${data.sent} | Failed: ${data.failed} | Total: ${data.total}`);
+        setBulkMessage(`Sent: ${data.sent} | Failed: ${data.failed} | Total: ${data.total}${data.stopped ? ` | Stopped: ${data.stopped}` : ''}`);
       }
     } catch (err) {
       setBulkStatus('error');

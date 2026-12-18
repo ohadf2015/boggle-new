@@ -2,6 +2,15 @@ import { vi, describe, test, expect, beforeEach, type Mock } from 'vitest';
 
 const { send } = vi.hoisted(() => ({ send: vi.fn() }));
 
+vi.mock('@/backend/redis/connection', () => ({
+  getSharedRedisClient: () => ({
+    status: 'ready',
+    exists: async () => 0,
+    incr: async () => 1,
+    expire: async () => 1,
+    set: async () => 'OK',
+  }),
+}));
 vi.mock('@/lib/email/deliverability', () => ({
   checkEmailDeliverable: vi.fn(async () => ({ ok: true })),
 }));
@@ -127,7 +136,7 @@ describe('re-engagement email is sent once', () => {
 
   test('an email Resend rejected puts the previous date back so a later run retries', async () => {
     const profile = makeDb(OLD_STAMP);
-    send.mockResolvedValue({ data: null, error: { message: 'rate limited' } });
+    send.mockResolvedValue({ data: null, error: { name: 'validation_error', message: 'rejected', statusCode: 422 } });
 
     const result = await runReengagementEmailBatch();
 

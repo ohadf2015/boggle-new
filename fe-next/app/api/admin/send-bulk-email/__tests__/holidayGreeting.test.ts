@@ -5,6 +5,7 @@ const h = vi.hoisted(() => ({
   recipients: [] as Record<string, unknown>[],
   send: vi.fn(async () => ({ success: true })),
   tokenUpdates: [] as string[],
+  ledger: new Set<string>(),
 }));
 
 vi.mock('@/lib/email/deliverability', () => ({
@@ -20,6 +21,13 @@ vi.mock('@/utils/supabase/server', () => ({
 vi.mock('@/lib/email', () => ({
   getSupabaseAdmin: () => ({
     from: () => ({
+      upsert: (row: { user_id: string }) => ({
+        select: async () => {
+          if (h.ledger.has(row.user_id)) return { data: [], error: null };
+          h.ledger.add(row.user_id);
+          return { data: [row], error: null };
+        },
+      }),
       update: (v: { email_unsubscribe_token: string }) => ({
         eq: async (_c: string, id: string) => {
           h.tokenUpdates.push(`${id}:${v.email_unsubscribe_token}`);
@@ -80,6 +88,7 @@ describe('holiday-greeting bulk email', () => {
   beforeEach(() => {
     h.send.mockClear();
     h.tokenUpdates = [];
+    h.ledger = new Set();
     h.recipients = [
       person('il', { country_code: 'IL', language: 'he' }),
       person('se', { country_code: 'SE', language: 'sv' }),
@@ -112,6 +121,13 @@ describe('holiday-greeting bulk email', () => {
     expect(calls[0].unsubscribeUrl).toMatch(/\/api\/email\/unsubscribe\?token=tok$/);
     expect(calls[1].unsubscribeUrl).toMatch(/token=minted$/);
     expect(h.tokenUpdates).toEqual(['tz:minted']);
+  });
+
+  it('given someone the scheduled job already greeted, it does not send to them again', async () => {
+    h.ledger.add('se');
+    const json = await (await post({ holiday: 'christmas' })).json();
+    expect(json.sent).toBe(1);
+    expect((h.send.mock.calls[0] as unknown as [{ email: string }])[0].email).toBe('us@x.io');
   });
 
   it('rejects an unknown holiday', async () => {
