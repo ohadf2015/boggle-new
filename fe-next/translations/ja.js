@@ -23074,6 +23074,8 @@ const ja = {
       "playingAs": "プレイヤー名",
       "namePlaceholder": "あなたの名前",
       "nameAria": "プレイヤー名",
+      "keepName": "この名前をキープ",
+      "keepNameSub": "無料アカウントで保存",
       "rerollAvatar": "アバターをランダムに変更",
       "editAvatar": "アバターを編集",
       "codeLabel": "ルームコードある？",

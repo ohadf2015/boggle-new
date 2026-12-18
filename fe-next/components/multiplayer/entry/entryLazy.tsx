@@ -12,6 +12,7 @@
  * arrives. Pinned by entry/__tests__/entryChunkGroup.guard.test.ts.
  */
 import dynamic from 'next/dynamic';
+import { EntryKeepNameSkeleton } from './EntryKeepNameSkeleton';
 
 /** The help sheet's body: the full how-to-play, only fetched when the ? opens. */
 export const LazyHowToPlay = dynamic(() => import('@/components/HowToPlay'), { ssr: false });
@@ -21,3 +22,9 @@ export const LazyEntryAvatarBuilder = dynamic(() => import('./EntryAvatarBuilder
 
 /** Sign-in sheet for the ranked CTA, only fetched when a guest taps Ranked. */
 export const LazyAuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
+
+/** Google sign-in under the guest's name; the placeholder keeps its height until the chunk lands. */
+export const LazyEntryKeepName = dynamic(() => import('./EntryKeepName').then((m) => m.EntryKeepName), {
+  ssr: false,
+  loading: EntryKeepNameSkeleton,
+});

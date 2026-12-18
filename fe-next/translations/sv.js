@@ -23074,6 +23074,8 @@ const sv = {
       "playingAs": "Spelar som",
       "namePlaceholder": "Ditt namn",
       "nameAria": "Ditt spelarnamn",
+      "keepName": "Behåll namnet",
+      "keepNameSub": "med ett gratis konto",
       "rerollAvatar": "Slumpa en ny avatar",
       "editAvatar": "Redigera avatar",
       "codeLabel": "Har du en rumskod?",
