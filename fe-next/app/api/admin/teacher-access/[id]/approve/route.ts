@@ -6,6 +6,7 @@ import { teacherAccessConfirmation } from '@/lib/email/templates/teacherAccessCo
 import { approvalTrialExpiry } from '@/lib/education/trial';
 import { isQaEmail } from '@/backend/utils/educationRoundTelemetry';
 import { emitTeacherFunnelStep } from '@/lib/education/teacherFunnelStepServer';
+import logger from '@/utils/logger';
 
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
@@ -79,10 +80,10 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     const tpl = teacherAccessConfirmation({ full_name: row.full_name, locale: row.locale, message, trialExpiresAt });
     const sent = await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html });
     if (!sent.ok) {
-      console.error('[teacher-access approve] email send failed for', row.email, '-', sent.error);
+      logger.error('[teacher-access approve] email send failed for request', id, '-', sent.error);
     }
   } catch (e) {
-    console.error('[teacher-access approve] email send threw', e);
+    logger.error('[teacher-access approve] email send threw', e);
   }
 
   return NextResponse.json({ ok: true });

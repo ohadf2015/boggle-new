@@ -40,6 +40,8 @@ const mockAdminClient = (rows: any[] | null = [{ id: 'user-1' }], error: any = n
 
 vi.mock('@/utils/supabase/server', () => ({ createClient: vi.fn() }));
 vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: vi.fn() }));
+const { logError } = vi.hoisted(() => ({ logError: vi.fn() }));
+vi.mock('@/utils/logger', () => ({ default: { error: logError, warn: vi.fn(), log: vi.fn(), info: vi.fn(), debug: vi.fn() } }));
 vi.mock('@/lib/email/send', () => ({ sendEmail: vi.fn(async () => ({ ok: true })) }));
 
 import { POST as approve } from '../[id]/approve/route';
@@ -60,6 +62,17 @@ describe('admin teacher-access endpoints', () => {
     const res = await approve(req(), { params: Promise.resolve({ id: 'req-1' }) });
     expect(res.status).toBe(403);
   });
+
+  it.each([['approve', approve], ['decline', decline], ['resend', resend]] as const)(
+    '%s reports a refused email as an error',
+    async (_name, route) => {
+      const row = { id: 'req-1', user_id: null, status: 'approved', email: 'x@y.com', full_name: 'X', locale: 'en' };
+      (createClient as any).mockReturnValue(mockSupabase(adminProfile, row));
+      (sendEmail as any).mockResolvedValueOnce({ ok: false, error: 'daily quota reached' });
+      await route(req({}), { params: Promise.resolve({ id: 'req-1' }) });
+      expect(logError.mock.calls.flat()).toContain('daily quota reached');
+    },
+  );
 
   it('approve flips status and allowlists email when no user_id', async () => {
     const row = { id: 'req-1', user_id: null, email: 'x@y.com', full_name: 'X', locale: 'en' };
@@ -113,20 +126,6 @@ describe('admin teacher-access endpoints', () => {
     (sendEmail as any).mockRejectedValueOnce(new Error('smtp down'));
     const res = await approve(req(), { params: Promise.resolve({ id: 'req-1' }) });
     expect(res.status).toBe(200);
-  });
-
-  it('approve logs the reason when sendEmail reports failure via result.ok=false (no silent swallow)', async () => {
-    // Resend does NOT throw on a rejected send — it resolves { ok:false, error }.
-    // The route must notice that and log it, otherwise a failed trial email vanishes.
-    const row = { id: 'req-1', user_id: null, email: 'x@y.com', full_name: 'X', locale: 'en' };
-    (createClient as any).mockReturnValue(mockSupabase(adminProfile, row));
-    (sendEmail as any).mockResolvedValueOnce({ ok: false, error: 'domain not verified' });
-    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const res = await approve(req(), { params: Promise.resolve({ id: 'req-1' }) });
-    expect(res.status).toBe(200); // approval (DB state) still stands
-    expect(errSpy).toHaveBeenCalled();
-    expect(errSpy.mock.calls.flat().join(' ')).toContain('domain not verified');
-    errSpy.mockRestore();
   });
 
   it('decline writes admin_note and status', async () => {
