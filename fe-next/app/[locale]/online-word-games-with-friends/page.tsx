@@ -176,12 +176,28 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
         </Prose>
       </Section>
 
+      <Section title="Word Search and Guess-the-Word Games With Friends">
+        <Prose>
+          <p>
+            If you want a multiplayer word search, pick Classic Battle when you set up the room. There is no
+            list of words to tick off. Everyone gets the same letters, and any real word you can trace
+            through touching squares scores, diagonals included.
+          </p>
+          <p>
+            If you would rather guess the word with friends, pick Word Hunt. One secret word is hidden and
+            every player races to work it out. Words you find on the board keep your life bar up, and the
+            ones that share letters with the secret word light up green and yellow clues. A wrong guess costs
+            you life, so it pays to wait for a clue or two.
+          </p>
+        </Prose>
+      </Section>
+
       <Section title="Multiplayer Game Modes">
         <TileGrid
           columns={4}
           items={[
-            { title: 'Classic Battle', body: 'Find words on a grid. Highest score wins. The original word battle experience.' },
-            { title: 'Word Hunt', body: 'Find specific target words before your opponents. Strategy meets speed.' },
+            { title: 'Classic Battle', body: 'A live word search: link touching letters in any direction to make words. Highest score wins.' },
+            { title: 'Word Hunt', body: 'Guess the hidden word before your friends do. Green and yellow clues show how close you are.' },
             { title: 'Blast Mode', body: 'Chain words into combos for massive scores. Fast and furious word finding.' },
             { title: 'Daily Challenge', body: 'Everyone plays the same puzzle. Compare scores with friends and the world.' },
           ]}
@@ -199,6 +215,7 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
             { href: `/${locale}/daily-word-wheel`, title: 'Daily Word Wheel', body: 'Play the daily puzzle and compare scores with friends' },
             { href: `/${locale}/play-boggle-online-free`, title: 'Free Boggle Online', body: 'No download, no signup required' },
             { href: `/${locale}/best-online-word-games`, title: 'Best Word Games 2026', body: 'Complete comparison guide' },
+            { href: `/${locale}/competitive-word-games`, title: 'Competitive Word Games', body: 'How the daily, monthly and all-time leaderboards work' },
             { href: `/${locale}/free-multiplayer-word-game`, title: 'Multiplayer Word Game Online', body: 'Real-time Scrabble alternative — play live' },
             { href: `/${locale}/scrabble-alternative-online`, title: 'Online Multiplayer Scrabble Alternative', body: 'One live grid for the whole group, in the browser' },
             { href: `/${locale}/word-games-online-free`, title: 'Word Games Online Free', body: '7+ free modes — no download, no signup' },
