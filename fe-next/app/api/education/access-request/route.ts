@@ -16,6 +16,7 @@ import { notifyAdmins } from '@/lib/admin/adminNotifications';
 import { teacherRequestNotice } from '@/lib/admin/adminEvents';
 import { accessStanding, type HistoryRow } from '@/lib/education/accessStanding';
 import { teacherRanClassGame } from '@/lib/education/accessTrialServer';
+import logger from '@/utils/logger';
 
 const ROLES = ['teacher', 'tutor', 'admin', 'parent', 'researcher', 'other'] as const;
 const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
@@ -243,7 +244,7 @@ export async function POST(req: Request) {
   const tpl = teacherAccessAdminNotify(payload);
   const notified = await sendEmail({ to: 'lexiclash.game@gmail.com', subject: tpl.subject, html: tpl.html });
   if (!notified.ok) {
-    console.error('[access-request] admin notify email failed -', notified.error);
+    logger.error('[access-request] admin notify email failed -', notified.error);
   }
   await notifyAdmins(teacherRequestNotice({ full_name, role, school_or_org, country, autoApproved: true }));
 
@@ -255,10 +256,10 @@ export async function POST(req: Request) {
     const confirmTpl = teacherAccessConfirmation({ full_name, locale, trialExpiresAt });
     const sent = await sendEmail({ to: email, subject: confirmTpl.subject, html: confirmTpl.html });
     if (!sent.ok) {
-      console.error('[access-request] confirmation email failed for', email, '-', sent.error);
+      logger.error('[access-request] confirmation email failed for user', user.id, '-', sent.error);
     }
   } catch (e) {
-    console.error('[access-request] confirmation email threw', e);
+    logger.error('[access-request] confirmation email threw', e);
   }
 
   const paidDay0 = isPaidMedium(profile?.utm_medium);

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 import { sendEmail } from '@/lib/email/send';
 import { teacherAccessDecline } from '@/lib/email/templates/teacherAccessDecline';
+import logger from '@/utils/logger';
 
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
@@ -24,7 +25,8 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   if (upd.error) return NextResponse.json({ ok: false }, { status: 500 });
 
   const tpl = teacherAccessDecline({ full_name: row.full_name, locale: row.locale, reason });
-  await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html });
+  const sent = await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html });
+  if (!sent.ok) logger.error('[teacher-access decline] email send failed for request', id, '-', sent.error);
 
   return NextResponse.json({ ok: true });
 }

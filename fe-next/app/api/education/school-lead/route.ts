@@ -8,6 +8,7 @@ import { validateSchoolLeadPayload } from '@/lib/education/schoolLead';
 import { SCHOOL_LEAD_NOTIFY_TO } from '@/lib/education/schoolLeadNotify';
 import { notifyAdmins } from '@/lib/admin/adminNotifications';
 import { schoolLeadNotice } from '@/lib/admin/adminEvents';
+import logger from '@/utils/logger';
 
 function bad(msg: string, status = 400) {
   return NextResponse.json({ ok: false, error: msg }, { status });
@@ -58,9 +59,9 @@ export async function POST(req: Request) {
       html: tpl.html,
       replyTo: lead.email,
     });
-    if (!result.ok) console.error('[school-lead] notify failed:', result.error);
+    if (!result.ok) logger.error('[school-lead] notify failed:', result.error);
   } catch (e) {
-    console.error('[school-lead] notify threw:', e);
+    logger.error('[school-lead] notify threw:', e);
   }
 
   // Both keys on purpose: this route's error path answers { ok: false, error }, so a caller that
