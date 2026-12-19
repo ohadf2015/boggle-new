@@ -1,3 +1,4 @@
+import { RANK_TIERS } from '@/shared/utils/rankTiers';
 import type { Metadata } from 'next';
 import { BlogPostingJsonLd, generateBlogMetadata } from '@/components/seo/BlogJsonLd';
 import { getBlogPostDates } from '@/lib/blog/posts';
@@ -66,7 +67,7 @@ export default async function LeaderboardEloPage({ params }: PageProps) {
           },
           {
             question: 'What are the LexiClash rank tiers?',
-            answer: 'Bronze (800+), Silver (1000+), Gold (1200+), Platinum (1400+), Diamond (1600+), Master (1800+), and Grandmaster (2000+). The system also tracks your peak rating permanently.',
+            answer: `By rating: ${[...RANK_TIERS].reverse().map((tier) => `${tier.name} (${tier.minRating}+)`).join(', ')}. The system also tracks your peak rating permanently.`,
           },
         ]}
       />

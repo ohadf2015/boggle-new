@@ -183,7 +183,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'leaderboard-elo-explained',
     image: '/images/blog/top-player-secrets.jpg',
     date: '2026-08-03',
-    dateModified: '2026-08-03',
+    dateModified: '2026-12-19',
   },
   {
     slug: 'death-of-turn-based-word-games',

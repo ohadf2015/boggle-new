@@ -1,3 +1,9 @@
+import { tierById, type LeaderboardTierId } from '@/lib/ranked/leaderboardTiers';
+import { RANK_TIERS } from '@/shared/utils/rankTiers';
+
+const ratingFrom = (name: string) => RANK_TIERS.find((tier) => tier.name === name)!.minRating;
+const pointsFrom = (id: LeaderboardTierId) => tierById(id).minScore.toLocaleString('en-US');
+
 export type LocaleContent = {
   title: string;
   subtitle: string;
@@ -65,15 +71,19 @@ Practical takeaway: in big rooms, a consistent top-third finish climbs your rati
         title: 'The tier ladder, with real thresholds',
         content: `Your rating maps to a rank tier. These are the exact cutoffs, straight from the code:
 
-Bronze starts at 800. Silver at 1000 — which means everyone begins their career at Silver, and dropping below 1000 sends you to Bronze, which is a genuinely humbling experience I can personally confirm. Gold at 1200. Platinum at 1400. Diamond at 1600. Master at 1800. And Grandmaster at 2000, where the people who haunt my dreams live.
+Bronze starts at ${ratingFrom('Bronze')}. Silver at ${ratingFrom('Silver')} — which means everyone begins their career at Silver, and dropping below ${ratingFrom('Silver')} sends you to Bronze, which is a genuinely humbling experience I can personally confirm. Gold at ${ratingFrom('Gold')}. Platinum at ${ratingFrom('Platinum')}. Diamond at ${ratingFrom('Diamond')}. Master at ${ratingFrom('Master')}. And Grandmaster at ${ratingFrom('Grandmaster')}, where the people who haunt my dreams live.
 
-Two things worth knowing. First, the gaps are not cosmetic — remember the 400-point rule. A Gold player (1200) beats a Bronze player (800) about nine times out of ten. Each tier represents a real, measurable skill jump. Second, the system also records your peak rating separately, so a bad week cannot erase the fact that you once touched Diamond. Your peak is yours forever.`,
+Two things worth knowing. First, the gaps are not cosmetic — remember the 400-point rule. A Gold player (${ratingFrom('Gold')}) beats a Bronze player (${ratingFrom('Bronze')}) about nine times out of ten. Each tier represents a real, measurable skill jump. Second, the system also records your peak rating separately, so a bad week cannot erase the fact that you once touched Diamond. Your peak is yours forever.
+
+Do not mix these up with the tier badges on the public leaderboard page. That page ranks people by points, not rating, and its tiers are point totals: Bronze from ${pointsFrom('bronze')} points, Silver from ${pointsFrom('silver')}, Gold from ${pointsFrom('gold')}, and Grandmaster from ${pointsFrom('grandmaster')}.`,
       },
       {
         title: 'What seasons change (and what they do not)',
-        content: `Ranked play runs in seasons — themed competitive windows with their own rewards and bragging rights. Seasons give the ladder a rhythm: a reason to push now rather than someday, and a natural moment to celebrate the players who grinded hardest.
+        content: `A season lasts one calendar month, and what it resets is your points. When the month ends, the season leaderboard is saved and everyone starts the next one from zero. The all-time leaderboard keeps counting.
 
-What a season does not do is delete your skill. Your rating is an estimate built from your entire history, and the system keeps that memory. A new season is a new chapter, not a new identity — you will not wake up at 1000 again. (Your RD can loosen after a long break, though. Come back after two months away and your rating will swing more for a few games while the system re-calibrates. That is working as intended.)`,
+Your rating is separate, and a new season leaves it alone. You start the month with the same rating, the same RD and the same peak you finished the last one with.
+
+A long break does not change them either. Come back after two months away and your rating is where you left it.`,
       },
       {
         title: 'How to actually climb',
