@@ -12,6 +12,7 @@ import {
   TileGrid,
 } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { tierById, type LeaderboardTierId } from '@/lib/ranked/leaderboardTiers';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,14 +62,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+const tierStart = (id: LeaderboardTierId) => tierById(id).minScore.toLocaleString('en-US');
+
 const faqs = [
   {
     q: 'What are the best competitive word games with global leaderboards?',
-    a: 'LexiClash is a free, browser-based competitive word game with a worldwide leaderboard, real-time multiplayer battles for 2-20+ players, and ranked daily challenges where everyone solves the same puzzle. NYT Spelling Bee and Wordle have informal score-sharing, but LexiClash is built around live competition and persistent rankings — no download, no pay-to-win.',
+    a: 'LexiClash is a free, browser-based competitive word game with a worldwide leaderboard, real-time multiplayer battles for 2-50 players, and ranked daily challenges where everyone solves the same puzzle. NYT Spelling Bee and Wordle have informal score-sharing, but LexiClash is built around live competition and persistent rankings — no download, no pay-to-win.',
   },
   {
     q: 'Which online puzzle games have an active leaderboard or competitive element?',
-    a: "LexiClash does, and it is free in the browser with no download. Each daily puzzle gives everyone the same board and ranks them on its own leaderboard, and those scores feed a global ranking with a monthly season. In a multiplayer room you race other players on the same letter grid and watch the standings change live.",
+    a: "LexiClash does, and it is free in the browser with no download. Each daily puzzle gives everyone the same board and ranks them on its own leaderboard, and those scores feed a global ranking with a monthly season. In a multiplayer room you race other players on the same letter grid and watch the standings change live. All of it is word play: if you came for a gem or tile-matching game, the daily word boards are the nearest thing here.",
   },
   {
     q: 'Is there a free competitive word game I can play in the browser?',
@@ -76,7 +79,11 @@ const faqs = [
   },
   {
     q: 'How does the LexiClash global leaderboard work?',
-    a: 'Every ranked match and daily challenge feeds a worldwide leaderboard. Daily challenges give all players the identical puzzle so scores are directly comparable, and seasonal rankings reset to keep competition fresh. You can see where you stand globally and against friends.',
+    a: 'Points from your daily puzzles and your multiplayer games are added up, and the total sets your place. The season board goes back to zero on the first of every month and skips games played only against bots. The all-time board keeps counting.',
+  },
+  {
+    q: 'Do I need an account to appear on the leaderboard?',
+    a: 'You can play as a guest, and a guest score still shows on that day’s puzzle board. The season and all-time boards are for signed-in players, because your points have to be saved somewhere between visits. Signing up is free.',
   },
   {
     q: 'Can I compete against friends and strangers?',
@@ -84,7 +91,7 @@ const faqs = [
   },
   {
     q: 'What game modes are good for competitive play?',
-    a: 'Multiplayer Grid Battle (real-time head-to-head), the ranked Daily Word Wheel and Daily Word Hunt (same puzzle for everyone, leaderboard-scored), and Party mode for 20+ players. Each feeds into your global ranking.',
+    a: 'Multiplayer Grid Battle (real-time head-to-head), the ranked Daily Word Wheel and Daily Word Hunt (same puzzle for everyone, leaderboard-scored). All three add points to your global ranking.',
   },
   {
     q: 'Which browser word games are best for building vocabulary over time?',
@@ -157,7 +164,7 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
         <TileGrid
           columns={4}
           items={[
-            { title: 'Real-time, not turn-based', body: 'Everyone races the same grid at once. No four-day waits between turns — a match ends in 2-3 minutes.' },
+            { title: 'Real-time, not turn-based', body: 'Everyone races the same grid at once. No four-day waits between turns: a round lasts 1 minute unless the host picks a longer one.' },
             { title: 'A leaderboard that persists', body: 'Daily and seasonal global rankings. Your score is comparable because everyone solved the identical puzzle.' },
             { title: 'No pay-to-win', body: 'No bought power-ups freezing the clock or revealing words. Skill decides the match, not your wallet.' },
             { title: 'Same puzzle for everyone', body: 'Ranked daily challenges hand every player the exact same board, so the leaderboard reflects real skill.' },
@@ -170,7 +177,7 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
           variant="paper"
           columns={4}
           items={[
-            { href: `/${locale}/multiplayer`, title: 'Multiplayer Grid Battle', body: 'Real-time head-to-head for 2-20+ players on a shared grid. The core competitive mode.', tone: 'pink' },
+            { href: `/${locale}/multiplayer`, title: 'Multiplayer Grid Battle', body: 'Real-time play for 2-50 people on a shared grid. The core competitive mode.', tone: 'pink' },
             { href: `/${locale}/daily-word-wheel`, title: 'Daily Word Wheel', body: 'Same puzzle for everyone, every day. Leaderboard-scored — pure skill comparison.', tone: 'lime' },
             { href: `/${locale}/daily`, title: 'Daily Word Hunt', body: 'A daily target-word hunt on a Boggle-style grid. Ranked on the global board.', tone: 'cyan' },
             { href: `/${locale}/leaderboard`, title: 'Global Leaderboard', body: 'Where every ranked match and daily challenge lands. See your worldwide standing.', tone: 'yellow' },
@@ -182,9 +189,9 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
         <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
           <Prose>
             <p data-speakable="true">
-              LexiClash is a free online word game with four leaderboards you can climb from a browser,
-              no download: an all-time global board, a board for each daily puzzle, a friends board, and
-              the live standings inside every multiplayer room. The daily boards are the fairest test,
+              LexiClash is a free online word game with five leaderboards you can climb from a browser,
+              no download: an all-time global board, a monthly season board, a board for each daily
+              puzzle, a friends board, and the live standings inside every multiplayer room. The daily boards are the fairest test,
               because every player gets the identical puzzle, so a higher score means more words found,
               not an easier board.
             </p>
@@ -193,13 +200,56 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
             highlight={-1}
             columns={['Leaderboard', 'Who you are ranked against', 'What decides your rank']}
             rows={[
-              ['Global (all-time)', 'Every LexiClash player worldwide', 'Total points across your ranked games'],
+              ['Global (all-time)', 'Every signed-in player worldwide', 'All the points you have ever earned'],
+              ['Season (monthly)', 'Every signed-in player worldwide', 'Points earned since the first of the month'],
               ['Daily Word Wheel and Daily Word Hunt', 'Everyone who plays that day’s puzzle', 'Your score on the same board everyone got'],
               ['Friends', 'The friends you have added', 'Who scored most on today’s puzzle'],
-              ['Multiplayer room', 'The 2-20+ players in your room', 'Points per round; unique words score more'],
+              ['Multiplayer room', 'The 2-50 players in your room', 'Points per round; unique words score more'],
             ]}
           />
         </div>
+      </Section>
+
+      <Section title="How a Score Becomes a Rank">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
+          <Prose>
+            <p>
+              Daily puzzles and multiplayer games both earn points. On a daily puzzle only your first try
+              counts towards your rank, so replaying one won&apos;t lift it. For the monthly season, a
+              multiplayer game counts only if at least one other real person played.
+            </p>
+            <p>
+              Your total also puts you in a tier. Everyone starts in Stone. Bronze begins at{' '}
+              {tierStart('bronze')} points, Silver at {tierStart('silver')} and Gold at{' '}
+              {tierStart('gold')}, then come Platinum, Diamond and Grandmaster.
+            </p>
+            <p>
+              A season is one calendar month. When it ends, the season board is saved and everyone starts
+              the next one from zero, so you can join late and still reach the top of a board.
+            </p>
+          </Prose>
+          <CompareTable
+            highlight={-1}
+            columns={['What is saved', 'Guest', 'Signed in (free)']}
+            rows={[
+              ['Today’s daily score on that day’s board', 'Yes', 'Yes'],
+              ['Place on the season and all-time boards', 'No', 'Yes'],
+              ['Tier', 'No', 'Yes'],
+              ['Friends board', 'No', 'Yes'],
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section title="Head-to-Head or a Solo Daily Score?">
+        <TileGrid
+          variant="paper"
+          columns={2}
+          items={[
+            { href: `/${locale}/multiplayer`, title: 'You want to play against people', body: 'Open a multiplayer room or join one. Everyone gets the same letters for 1 minute and the standings move as you play. Send the link to friends, or play whoever is in the lobby.' },
+            { href: `/${locale}/daily`, title: 'You want one score a day', body: 'Play the daily puzzles on your own, whenever you like before midnight UTC. Your score goes up against everyone who got the same puzzle that day.' },
+          ]}
+        />
       </Section>
 
       <Section title="Frequently Asked Questions">

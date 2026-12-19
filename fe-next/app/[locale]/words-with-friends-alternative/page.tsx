@@ -400,6 +400,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
             { href: 'scrabble-alternative-online', tag: 'ALT', title: 'Scrabble Alternative Online', desc: 'Real-time, browser, 2-20 players' },
             { href: 'lexiclash-vs-wordle', tag: 'VS', title: 'LexiClash vs Wordle', desc: 'Unlimited play vs 1 puzzle/day' },
             { href: 'lexiclash-vs-scrabble', tag: 'VS', title: 'LexiClash vs Scrabble', desc: 'Real-time vs turn-based' },
+            { href: 'competitive-word-games', tag: 'GUIDE', title: 'Competitive Word Games', desc: 'Leaderboards, tiers and monthly seasons' },
             { href: 'play-boggle-online-free', tag: 'PLAY', title: 'Free Boggle Online', desc: 'No download, instant play' },
           ].map((c) => ({
             href: `/${locale}/${c.href}`,

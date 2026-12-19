@@ -366,6 +366,7 @@ export default async function BestOnlineWordGamesPage({ params }: PageProps) {
             { href: `/${locale}/lexiclash-vs-wordle`, title: 'LexiClash vs Wordle', body: 'Unlimited play vs 1 puzzle/day' },
             { href: `/${locale}/lexiclash-vs-scrabble`, title: 'LexiClash vs Scrabble GO', body: 'No pay-to-win, no bots, real players' },
             { href: `/${locale}/play-boggle-online-free`, title: 'Play Boggle Online Free', body: 'No download, instant play' },
+            { href: `/${locale}/competitive-word-games`, title: 'Competitive Word Games With Leaderboards', body: 'How daily, monthly and all-time rankings work' },
             { href: `/${locale}/blog/boggle-vs-scrabble`, title: 'Boggle vs Scrabble', body: '7 honest differences, verdict for 2026' },
           ]}
         />
