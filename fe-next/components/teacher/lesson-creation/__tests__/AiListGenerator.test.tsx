@@ -122,7 +122,7 @@ describe('AiListGenerator', () => {
     const link = await screen.findByTestId('ai-list-limit-cta');
     expect(link).toHaveAttribute('href', '/en/teacher/upgrade?source=ai_list_limit');
     expect(link).toHaveAttribute('target', '_blank');
-    expect(beaconShown).toHaveBeenCalledWith(expect.objectContaining({ placement: 'ai_list_limit', count: 3, limit: 3 }));
+    await waitFor(() => expect(beaconShown).toHaveBeenCalledWith(expect.objectContaining({ placement: 'ai_list_limit', count: 3, limit: 3 })));
     expect(screen.queryByTestId('ai-list-generate')).not.toBeInTheDocument();
     expect(track.mock.calls.filter((c) => c[0] === 'ai_list_limit_shown')).toHaveLength(1);
     fireEvent.click(link);
