@@ -40,9 +40,46 @@ describe('pickReclaimableSeat', () => {
     expect(pickReclaimableSeat('Kahlia', [seat()], { now: NOW, seatedIds: ['old-1'] })).toBeNull();
   });
 
-  it('Given two seats with that name, then nobody can tell whose it is, so neither is handed over', () => {
-    const twins = [seat(), seat({ studentId: 'old-2', displayName: 'kahlia' })];
-    expect(pickReclaimableSeat('Kahlia', twins, { now: NOW })).toBeNull();
+  it('Given two seats with that name, then the most-idle one is handed over: the name is never poisoned', () => {
+    // The 2026-12-07 audit path: a failed reclaim left a second row, after
+    // which "exactly one" blocked every later reclaim and the class grew by
+    // ~one row per student per lesson. The original seat (idle longest, so
+    // first) is reclaimed and the growth stops.
+    const twins = [
+      seat({ studentId: 'old-2', lastActiveAt: hoursAgo(20) }),
+      seat({ studentId: 'old-1', lastActiveAt: hoursAgo(48) }),
+    ];
+    expect(pickReclaimableSeat('Kahlia', twins, { now: NOW })).toBe('old-1');
+  });
+
+  it('Given a namesake in the room and an idle duplicate, then only the idle seat can move', () => {
+    const twins = [
+      seat({ studentId: 'active-1', lastActiveAt: minutesAgo(2) }),
+      seat({ studentId: 'old-1', lastActiveAt: hoursAgo(48) }),
+    ];
+    // The seat being played is never handed over, no matter who types the name.
+    expect(pickReclaimableSeat('Kahlia', twins, { now: NOW, seatedIds: ['active-1'] })).toBe('old-1');
+    expect(pickReclaimableSeat('Kahlia', twins, { now: NOW, seatedIds: ['active-1'] })).not.toBe('active-1');
+    // And when EVERY same-name seat is active, nobody can tell whose it is.
+    expect(pickReclaimableSeat('Kahlia', [seat({ lastActiveAt: minutesAgo(2) }), seat({ studentId: 'old-2', lastActiveAt: minutesAgo(5) })], { now: NOW })).toBeNull();
+  });
+
+  it('Given duplicate names, then a rehearsal or activity-less seat is still never handed over', () => {
+    const withRehearsal = [seat({ isRehearsal: true }), seat({ studentId: 'old-2', lastActiveAt: hoursAgo(20) })];
+    expect(pickReclaimableSeat('Kahlia', withRehearsal, { now: NOW })).toBe('old-2');
+    const noRecord = [seat({ lastActiveAt: null }), seat({ studentId: 'old-2', lastActiveAt: hoursAgo(20) })];
+    expect(pickReclaimableSeat('Kahlia', noRecord, { now: NOW })).toBe('old-2');
+    const onlyBadSeats = [seat({ isRehearsal: true }), seat({ studentId: 'old-2', lastActiveAt: null })];
+    expect(pickReclaimableSeat('Kahlia', onlyBadSeats, { now: NOW })).toBeNull();
+  });
+
+  it('is deterministic: equally-idle duplicates pick the same seat on both devices', () => {
+    const a = seat({ studentId: 'b-id', lastActiveAt: hoursAgo(48) });
+    const b = seat({ studentId: 'a-id', lastActiveAt: hoursAgo(48) });
+    const first = pickReclaimableSeat('Kahlia', [a, b], { now: NOW });
+    const second = pickReclaimableSeat('Kahlia', [b, a], { now: NOW });
+    expect(first).toBe('a-id');
+    expect(second).toBe(first);
   });
 
   it('never hands over a rehearsal seat, a seat with no activity record, or an empty name', () => {
@@ -95,6 +132,44 @@ describe('findReclaimableSeat', () => {
     const { admin, getUserById } = makeAdmin(roster);
     expect(await findReclaimableSeat(admin, 'c-1', 'Kahlia', { now: NOW })).toBe('old-1');
     expect(getUserById).toHaveBeenCalledWith('old-1');
+  });
+
+  it('Given a name already duplicated by a failed reclaim (the 12-07 audit roster), then it reclaims the original seat instead of null → new row', async () => {
+    // Two idle 'Kahlia' rows: lesson 1 and a lesson-2 duplicate. Before the
+    // fix this returned null, the join route minted a THIRD guest and inserted
+    // a third row — the per-lesson growth the audit counted. Now the most-idle
+    // (original) seat moves and the row count holds.
+    const duplicated: Rows = {
+      classroom_memberships: [
+        { student_id: 'old-1', is_rehearsal: false, joined_at: hoursAgo(72) },
+        { student_id: 'old-2', is_rehearsal: false, joined_at: hoursAgo(20) },
+        { student_id: 'other', is_rehearsal: false, joined_at: hoursAgo(48) },
+      ],
+      profiles: [
+        { id: 'old-1', display_name: 'Kahlia', last_seen_at: hoursAgo(70), last_game_at: hoursAgo(70) },
+        { id: 'old-2', display_name: 'Kahlia', last_seen_at: hoursAgo(20), last_game_at: hoursAgo(20) },
+        { id: 'other', display_name: 'Koby', last_seen_at: hoursAgo(48), last_game_at: null },
+      ],
+    };
+    const { admin, getUserById } = makeAdmin(duplicated);
+    expect(await findReclaimableSeat(admin, 'c-1', 'Kahlia', { now: NOW })).toBe('old-1');
+    expect(getUserById).toHaveBeenCalledWith('old-1');
+  });
+
+  it('Given every duplicate of that name played within the idle window, then no seat moves and the join stays an ordinary insert', async () => {
+    const allActive: Rows = {
+      classroom_memberships: [
+        { student_id: 'old-1', is_rehearsal: false, joined_at: minutesAgo(40) },
+        { student_id: 'old-2', is_rehearsal: false, joined_at: minutesAgo(10) },
+      ],
+      profiles: [
+        { id: 'old-1', display_name: 'Kahlia', last_seen_at: minutesAgo(20), last_game_at: minutesAgo(20) },
+        { id: 'old-2', display_name: 'Kahlia', last_seen_at: minutesAgo(10), last_game_at: minutesAgo(10) },
+      ],
+    };
+    const { admin, getUserById } = makeAdmin(allActive);
+    expect(await findReclaimableSeat(admin, 'c-1', 'Kahlia', { now: NOW })).toBeNull();
+    expect(getUserById).not.toHaveBeenCalled();
   });
 
   it("Given the seat belongs to a registered account, then it is not handed over: they sign in instead", async () => {
