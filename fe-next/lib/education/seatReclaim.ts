@@ -9,15 +9,23 @@
  * and the rest gave up. Dec 1-3: 27 name_taken refusals across 25 visits.
  *
  * The rule, and why each part is there:
- *   - exactly ONE member of the class carries the name, so there is no doubt
- *     whose seat it is;
- *   - that member is an anonymous guest. A registered student signs in, and a
- *     registered account's seat is never handed to anyone;
- *   - the seat is not a teacher's rehearsal seat;
- *   - the seat has been idle for SEAT_IDLE_MINUTES (no play, no presence, no
- *     join) and is not seated in the class's live game. This is what stops a
+ *   - the seat handed over is idle by SEAT_IDLE_MINUTES (no play, no presence,
+ *     no join) and is not seated in the class's live game. This is what stops a
  *     classmate typing someone else's name from taking over a student who is in
- *     the room: that student is refused exactly as before.
+ *     the room: that student is refused exactly as before;
+ *   - the seat is an anonymous guest. A registered student signs in, and a
+ *     registered account's seat is never handed to anyone (checked below and
+ *     again by the database);
+ *   - the seat is not a teacher's rehearsal seat;
+ *   - when SEVERAL members carry the name, the most-idle one is handed over.
+ *     The 2026-12-07 prod audit (card t_c6b3541f) showed classes at 45-59 rows
+ *     for 14-26 real students: one failed reclaim — a <30-min gap between
+ *     lessons, a live-lookup error, a "name 2" row from the 12-02 incident —
+ *     used to make the name unreclaimable FOREVER ("exactly one" could never
+ *     hold again), so every later lesson added a fresh row for the same child.
+ *     All but one of the duplicates are by definition absent (idle 30+ min,
+ *     not in the room), so the typer is re-claiming a stale identity of the
+ *     same name, never a present student's seat.
  *
  * `reclaim_classroom_seat` in the database re-checks all of this (and that the
  * new account is a fresh guest) before it moves anything, so this module only
@@ -59,8 +67,15 @@ function latest(...isoTimes: Array<string | null | undefined>): string | null {
 }
 
 /**
- * The one seat this name may reclaim, or null. Pure: anonymity is checked by
+ * The seat this name may reclaim, or null. Pure: anonymity is checked by
  * the caller (and again by the database).
+ *
+ * A seat qualifies only when its owner is demonstrably absent: known activity
+ * record, idle for SEAT_IDLE_MINUTES, not a rehearsal, not seated in the live
+ * game. With duplicate names every qualifying seat is one stale identity of the
+ * same name; the MOST idle one is the original seat and carries the most
+ * history. A seat that is active or seated is never returned, so a student in
+ * the room cannot be hijacked by a name-typer.
  */
 export function pickReclaimableSeat(
   name: string,
@@ -73,19 +88,26 @@ export function pickReclaimableSeat(
   const sameName = candidates.filter(
     (c) => typeof c.displayName === 'string' && normalizeSeatName(c.displayName) === wanted,
   );
-  if (sameName.length !== 1) return null;
+  if (sameName.length === 0) return null;
 
-  const seat = sameName[0];
-  if (seat.isRehearsal) return null;
-  if (opts.seatedIds?.includes(seat.studentId)) return null;
+  const qualifying = sameName.filter((c) => {
+    if (c.isRehearsal) return false;
+    if (opts.seatedIds?.includes(c.studentId)) return false;
+    // Unknown activity never counts as idle: no timestamp at all is a malformed
+    // row, and handing it over would be a guess.
+    if (!c.lastActiveAt) return false;
+    const idleMs = opts.now - Date.parse(c.lastActiveAt);
+    return Number.isFinite(idleMs) && idleMs >= SEAT_IDLE_MINUTES * 60_000;
+  });
+  if (qualifying.length === 0) return null;
 
-  // Unknown activity never counts as idle: no timestamp at all is a malformed
-  // row, and handing it over would be a guess.
-  if (!seat.lastActiveAt) return null;
-  const idleMs = opts.now - Date.parse(seat.lastActiveAt);
-  if (!Number.isFinite(idleMs) || idleMs < SEAT_IDLE_MINUTES * 60_000) return null;
-
-  return seat.studentId;
+  // Most idle first — that is the original seat. studentId breaks the tie so
+  // two devices reclaiming concurrently ask the database for the same seat,
+  // and its per-class advisory lock turns one of them down.
+  qualifying.sort(
+    (a, b) => Date.parse(a.lastActiveAt!) - Date.parse(b.lastActiveAt!) || a.studentId.localeCompare(b.studentId),
+  );
+  return qualifying[0].studentId;
 }
 
 /** Student ids seated in the class's live game right now (empty when none, or on any failure). */
