@@ -112,7 +112,17 @@ describe('ProGate', () => {
       render(<ProGate feature="reports"><div>paid surface</div></ProGate>);
       fireEvent.click(screen.getByTestId('pro-trial-preview-upgrade'));
       expect(mockPreviewUpgrade).toHaveBeenCalledWith({ feature: 'reports', days_left: 6 });
+      // Trial checkout: the server sets the Polar trial to the free days left, so nothing is charged today.
+      expect(mockStartTrial).toHaveBeenCalled();
+      expect(mockStartCheckout).not.toHaveBeenCalled();
+    });
+
+    it('a teacher who already used a Polar trial keeps the plain checkout from the strip', () => {
+      mockUseTeacherPro.mockReturnValue({ hasPro: false, loading: false, accessTrialExpires: inDays(6), trialUsed: true });
+      render(<ProGate feature="reports"><div>paid surface</div></ProGate>);
+      fireEvent.click(screen.getByTestId('pro-trial-preview-upgrade'));
       expect(mockStartCheckout).toHaveBeenCalled();
+      expect(mockStartTrial).not.toHaveBeenCalled();
     });
 
     it('a locked (non-trial) teacher still fires the original gate event', () => {
@@ -138,7 +148,7 @@ describe('ProGate', () => {
       mockUseTeacherPro.mockReturnValue({ hasPro: false, loading: false, accessTrialExpires: inDays(3) });
       render(<ProGate feature="analytics"><div>paid surface</div></ProGate>);
       fireEvent.click(screen.getByTestId('pro-trial-preview-upgrade'));
-      expect(mockStartCheckout).toHaveBeenCalled();
+      expect(mockStartTrial).toHaveBeenCalled();
     });
   });
 
@@ -323,6 +333,15 @@ describe('ProGate', () => {
       const cta = lock({ ...free, status: 'canceled', trialUsed: true, accessTrialExpires: new Date(Date.now() - 86_400_000).toISOString() });
       expect(cta).toHaveTextContent('teacher.proGate.reports.cta');
       expect(screen.queryByText('eduPlans.reports.trialCta')).not.toBeInTheDocument();
+    });
+
+    it('does not promise a free trial once the free access window has ended (checkout charges $9 that day)', () => {
+      const cta = lock({ ...free, trialUsed: false, accessTrialEnded: true, accessTrialExpires: new Date(Date.now() - 86_400_000).toISOString() });
+      expect(cta).toHaveTextContent('teacher.proGate.reports.cta');
+      expect(screen.queryByText('eduPlans.reports.trialFine')).not.toBeInTheDocument();
+      fireEvent.click(cta);
+      expect(mockStartCheckout).toHaveBeenCalledTimes(1);
+      expect(mockStartTrial).not.toHaveBeenCalled();
     });
 
     it('does not guess trial eligibility when the plan read is unknown', () => {

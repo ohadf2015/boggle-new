@@ -118,11 +118,18 @@ export function ProGate({ feature, children, active = true, whileChecking = null
   const checkoutSource = `pro_gate_${feature}` as ProUpgradeSource;
   const paid = useTeacherProCheckout(checkoutSource);
   const polarTrial = useStartTeacherProTrial(t, language, polarTrialPlacement ?? 'reports_teaser');
+  // An ended free access window is the teacher's free trial: the server opens a straight
+  // $9 checkout (polarTrialPlan days 0), so the lock must not promise "14 days free".
   const offerTrial =
     polarTrialPlacement !== undefined &&
     known === true &&
+    !trialOver &&
     polarTrialUx({ hasPro, status: status ?? 'active', source, trialUsed: trialUsed === true }).offerTrial;
-  const { pending, start } = paid;
+  // Inside the free window, "Keep it with Pro" asks for the trial checkout so the server sets
+  // the Polar trial to the days left: the first $9 lands when the free days end, not today.
+  // A teacher who already used a Polar trial gets the plain checkout (the server refuses a second).
+  const previewAction = trialUsed === true ? paid : polarTrial;
+  const { pending, start } = previewAction;
   const lockAction = offerTrial ? polarTrial : paid;
   const blockedInApp = useCheckoutBlockedInApp();
   const startFromHere = (begin: () => Promise<void> | void) => {

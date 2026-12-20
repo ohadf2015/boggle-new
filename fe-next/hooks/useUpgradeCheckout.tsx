@@ -34,6 +34,19 @@ interface Args {
   hasPro: boolean;
   offerTrial: boolean;
   entrySource?: string | null;
+  /** A Polar trial was already used: the server refuses a second, even from a cap wall. */
+  trialUsed?: boolean;
+}
+
+/**
+ * Whether this plan click is a trial checkout. A cap-wall entry asks for a trial,
+ * but not for a teacher who already used one: the server (polarTrialBlocked) opens
+ * a paid checkout then, so the explainer must say "$9 today", not "14 days free".
+ */
+export function upgradeAsksTrial(args: { trial: boolean; year: boolean; entrySource: string | null; trialUsed?: boolean }): boolean {
+  if (args.year) return false;
+  if (!sharedCheckoutTrialFlag({ trial: args.trial, placement: args.entrySource })) return false;
+  return !(isAtCapCheckoutPlacement(args.entrySource) && args.trialUsed === true);
 }
 
 /**
@@ -44,14 +57,14 @@ interface Args {
  * confirmed it before being sent to auth (a Pro account is never sent to buy
  * Pro again).
  */
-export function useUpgradeCheckout({ t, language, user, authLoading, proLoading, known, hasPro, offerTrial, entrySource = null }: Args) {
+export function useUpgradeCheckout({ t, language, user, authLoading, proLoading, known, hasPro, offerTrial, entrySource = null, trialUsed = false }: Args) {
   const [pending, setPending] = useState<null | Plan>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [explainerFor, setExplainerFor] = useState<null | Plan>(null);
 
   const runCheckout = useCallback(async (plan: Plan) => {
     const year = plan === 'year';
-    const askTrial = !year && sharedCheckoutTrialFlag({ trial: plan === 'trial', placement: entrySource });
+    const askTrial = upgradeAsksTrial({ trial: plan === 'trial', year, entrySource, trialUsed });
     setPending(year ? 'year' : askTrial ? 'trial' : 'paid');
     try {
       trackTeacherProUpgradeClick({
@@ -123,11 +136,11 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
     } finally {
       setPending(null);
     }
-  }, [t, language, user, entrySource]);
+  }, [t, language, user, entrySource, trialUsed]);
 
   // CTA opens the explainer, not the till. The confirm button runs the checkout.
   const handleUpgrade = useCallback((trial: boolean, opts?: { auto?: boolean; year?: boolean }) => {
-    const askTrial = !opts?.year && sharedCheckoutTrialFlag({ trial, placement: entrySource });
+    const askTrial = upgradeAsksTrial({ trial, year: opts?.year === true, entrySource, trialUsed });
     if (isCheckoutBlockedInApp()) {
       if (!opts?.auto) toast(t('teacher.subscription.notInApp'));
       return;
@@ -140,7 +153,7 @@ export function useUpgradeCheckout({ t, language, user, authLoading, proLoading,
       }
     }
     setExplainerFor(opts?.year ? 'year' : askTrial ? 'trial' : 'paid');
-  }, [t, entrySource]);
+  }, [t, entrySource, trialUsed]);
 
   const confirmExplainer = useCallback(() => {
     const mode = explainerFor;
