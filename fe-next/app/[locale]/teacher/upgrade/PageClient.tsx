@@ -97,7 +97,7 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
   const blockedInApp = useCheckoutBlockedInApp();
   const entrySource = entrySourceTag(searchParams?.get('source'));
   const { pending, handleUpgrade, showAuthModal, setShowAuthModal, explainerFor, confirmExplainer, dismissExplainer } = useUpgradeCheckout({
-    t, language, user, authLoading, proLoading, known, hasPro, offerTrial, entrySource,
+    t, language, user, authLoading, proLoading, known, hasPro, offerTrial, entrySource, trialUsed: trialUsed === true,
   });
   // A teacher who tapped an in-product offer already chose: skip the second tap on a plan card.
   const autoOpened = useRef(false);
