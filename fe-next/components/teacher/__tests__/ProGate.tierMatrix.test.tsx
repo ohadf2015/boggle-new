@@ -32,7 +32,8 @@ vi.mock('@/hooks/useTeacherTrialRecap', () => ({ useTeacherTrialRecap: () => nul
 vi.mock('@/hooks/useCheckoutBlockedInApp', () => ({ useCheckoutBlockedInApp: () => false }));
 const startCheckout = vi.fn();
 vi.mock('@/hooks/useTeacherProCheckout', () => ({ useTeacherProCheckout: () => ({ pending: false, start: startCheckout }) }));
-vi.mock('@/hooks/useStartTeacherProTrial', () => ({ useStartTeacherProTrial: () => ({ pending: false, start: vi.fn() }) }));
+const startTrial = vi.fn();
+vi.mock('@/hooks/useStartTeacherProTrial', () => ({ useStartTeacherProTrial: () => ({ pending: false, start: startTrial }) }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
 vi.mock('@/lib/education/proFunnelTelemetry', () => ({
   trackProGateViewed: vi.fn(),
@@ -57,6 +58,7 @@ describe('ProGate: every enforced feature, every teacher tier', () => {
   beforeEach(() => {
     sessionStorage.clear();
     startCheckout.mockReset();
+    startTrial.mockReset();
   });
 
   it.each(cases)('%s for a %s teacher', (feature, tier) => {
@@ -90,7 +92,8 @@ describe('ProGate: every enforced feature, every teacher tier', () => {
     window.history.pushState({}, '', '/he/teacher/reports?classroomId=c-1');
     render(<ProGate feature="reports"><div>the real feature</div></ProGate>);
     fireEvent.click(screen.getByRole('button'));
-    expect(startCheckout).toHaveBeenCalledTimes(1);
+    // Inside the free window the strip opens the trial checkout, so billing starts when the free days end.
+    expect(tier === 'trial' ? startTrial : startCheckout).toHaveBeenCalledTimes(1);
     expect(JSON.parse(sessionStorage.getItem(CHECKOUT_ORIGIN_KEY) ?? '{}').path).toBe('/he/teacher/reports?classroomId=c-1');
   });
 });
