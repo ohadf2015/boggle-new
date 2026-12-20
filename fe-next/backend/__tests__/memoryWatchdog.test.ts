@@ -126,6 +126,18 @@ describe('evaluateHeapCapVsContainer', () => {
     expect(r.heapPct).toBeCloseTo(0.64, 2);
   });
 
+  it('is SAFE at the 4GB container cap (2026-12-20)', () => {
+    // 2560 / 3815MiB (4,000,000,000-byte Railway limit) = 67%: same headroom ratio as 1536 on 2384MiB.
+    const r = evaluateHeapCapVsContainer(2560 * MB, 3815 * MB);
+    expect(r.safe).toBe(true);
+    expect(r.heapPct).toBeCloseTo(0.67, 2);
+  });
+
+  it('flags the 2560 cap UNSAFE if the container is still 2.5GB (merge order guard)', () => {
+    const r = evaluateHeapCapVsContainer(2560 * MB, 2384 * MB);
+    expect(r.safe).toBe(false);
+  });
+
   it('treats an unknown (0) container limit as safe — never false-alarm at boot', () => {
     const r = evaluateHeapCapVsContainer(2048 * MB, 0);
     expect(r.safe).toBe(true);

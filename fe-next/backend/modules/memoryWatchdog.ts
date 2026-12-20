@@ -133,8 +133,8 @@ export function evaluateDualMemoryAlert(
 
 /**
  * Best-effort container memory limit in bytes. Prefers the real cgroup limit
- * (what the kernel OOM-kills against), then MEMORY_LIMIT_MB, then a 2560MB
- * fallback (the observed Railway limit on 2026-07-19).
+ * (what the kernel OOM-kills against), then MEMORY_LIMIT_MB, then the Railway
+ * service limit (4GB since 2026-12-20).
  */
 export function getContainerMemoryLimitBytes(): number {
   const tryRead = (p: string): number | null => {
@@ -153,7 +153,7 @@ export function getContainerMemoryLimitBytes(): number {
   if (cg) return cg;
   const envMb = parseInt(process.env.MEMORY_LIMIT_MB || '', 10);
   if (Number.isFinite(envMb) && envMb > 0) return envMb * 1024 * 1024;
-  return 2384 * 1024 * 1024; // observed Railway cgroup limit (2026-07-29)
+  return 3815 * 1024 * 1024; // Railway limit 4,000,000,000 bytes (raised 2026-12-20 from 2.5GB)
 }
 
 /**
