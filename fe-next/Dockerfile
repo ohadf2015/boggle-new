@@ -171,18 +171,18 @@ USER nextjs
 EXPOSE 3001
 ENV PORT=3001
 ENV HOSTNAME="0.0.0.0"
-# Heap cap = 1536MB on the 2384MiB (2.5GB) Railway container. History: 1024 was
-# too tight (V8 fatal "Ineffective mark-compacts" ~every 100min); it was bumped to
-# 2048, but 2048 is 86% of the container — V8 defers major GC until near its cap,
-# so old_space rides to ~1.9GB and RSS to ~2.0GB (83% of cgroup), tripping the
-# memory watchdog and sitting one burst from a kernel SIGKILL (measured 2026-07-29:
-# heapUsed floor ~700MB after GC, so no true leak — the cap just let it balloon).
-# 1536 + ~280MB non-heap RSS ≈ 1836MB = 77% of container, under the 80% WARN, while
-# leaving ~800MB of live-set headroom for loaded games (old crashing 1024 had ~250MB).
-# The memoryWatchdog boot guard alerts if cap ever exceeds 80% of container again.
-# If loaded (many-game) heapUsed post-GC nears ~1.2GB, the fix is a BIGGER CONTAINER,
-# never a bigger cap (a cap >80% of RAM recreates this).
-ENV NODE_OPTIONS="--max-old-space-size=1536"
+# Heap cap = 2560MB on the 3815MiB (4GB) Railway container = 67%, the same ratio
+# as the old 1536 on 2384MiB. Railway's memory limit MUST be 4GB before this ships:
+# 2560 on the old 2.5GB container is 107% and the boot guard alerts.
+# Why 4GB (2026-12-20): the idle working set (word lists for 6 languages, solver
+# indexes, loaded page code) settled at heapUsed ~1.2-1.3GB / committed ~1.35GB
+# with 0 games after ~14h of crawler traffic: 85% of the 1584MB limit, the level
+# the 2026-10-09 crash died at, and the V8 heap watchdog warned every 10 min.
+# History: 1024 was too tight (V8 fatal "Ineffective mark-compacts" ~every 100min);
+# 2048 on 2.5GB was 86% of the container, so RSS rode toward the cgroup limit
+# (2026-07-29). Keep the cap <=80% of container RAM (memoryWatchdog boot guard);
+# when the idle heap outgrows it again, raise the container and the cap together.
+ENV NODE_OPTIONS="--max-old-space-size=2560"
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
   CMD curl -f http://localhost:3001/health/live || exit 1
