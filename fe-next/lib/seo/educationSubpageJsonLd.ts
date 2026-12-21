@@ -111,7 +111,7 @@ const CLASSROOM_CONTENT: Record<string, SubpageContent> = {
     steps: [
       { name: 'יצירת מפגש', text: 'לחצו "התחל משחק כיתה". בחרו רשימת מילים, מגבלת זמן ומצב משחק (לוח Boggle, ציד מילים או גלגל).' },
       { name: 'שיתוף קוד הצטרפות', text: 'הציגו את הקוד או QR על המקרן. תלמידים מצטרפים מכל דפדפן בנייד או מחשב — ללא התחברות.' },
-      { name: 'משחקו וסקרו', text: 'עד 30 תלמידים מתחרים בזמן אמת. לוח מובילים חי. בסוף, לוח המחוונים מראה דיוק כיתתי ואילו מילים הכשילו הכי הרבה תלמידים.' },
+      { name: 'משחקו וסקרו', text: 'עד 50 תלמידים מתחרים בזמן אמת. לוח מובילים חי. בסוף, לוח המחוונים מראה דיוק כיתתי ואילו מילים הכשילו הכי הרבה תלמידים.' },
     ],
     audience: 'כיתות יסודי-תיכון, תוכניות עברית כשפה שנייה, חוגי אחרי בית ספר, פעילויות מורה ממלא מקום.',
     educationalUse: ['בניית אוצר מילים', 'פעילות כיתתית', 'הערכה מעצבת', 'תרגול ESL', 'הפסקת מוח'],
@@ -122,7 +122,7 @@ const CLASSROOM_CONTENT: Record<string, SubpageContent> = {
     steps: [
       { name: 'Skapa en session', text: 'Klicka på "Starta klassrumsspel". Välj en ordlista, tidsgräns och spelläge (Boggle-bräda, Ordjakt eller Hjul).' },
       { name: 'Dela anslutningskoden', text: 'Visa koden på 6 tecken eller QR på projektorn. Elever ansluter från valfri telefon eller bärbar dator — ingen inloggning.' },
-      { name: 'Spela och granska', text: 'Upp till 30 elever tävlar i realtid. Livetopplista. Efter rundan visar panelen klassens noggrannhet och vilka ord som lurade flest elever.' },
+      { name: 'Spela och granska', text: 'Upp till 50 elever tävlar i realtid. Livetopplista. Efter rundan visar panelen klassens noggrannhet och vilka ord som lurade flest elever.' },
     ],
     audience: 'F-9-klasser, ESL/EFL-program, fritidsklubbar, vikarieaktiviteter.',
     educationalUse: ['Ordförrådsbyggande', 'Helklassaktivitet', 'Formativ bedömning', 'ESL-övning', 'Hjärnpaus'],
@@ -133,7 +133,7 @@ const CLASSROOM_CONTENT: Record<string, SubpageContent> = {
     steps: [
       { name: 'セッションを作成', text: '"教室ゲーム開始"をクリック。ワードリスト、制限時間、ゲームモード（Boggleグリッド、ワードハント、ホイール）を選択。' },
       { name: '参加コードを共有', text: 'プロジェクターに6文字コードまたはQRを表示。生徒は任意のスマホやノートパソコンのブラウザから参加 — ログイン不要。' },
-      { name: 'プレイしてレビュー', text: '最大30人の生徒がリアルタイムで競争。ライブリーダーボード。ラウンド終了後、ダッシュボードがクラスの正確性と最も多くの生徒を引っかけた単語を表示。' },
+      { name: 'プレイしてレビュー', text: '最大50人の生徒がリアルタイムで競争。ライブリーダーボード。ラウンド終了後、ダッシュボードがクラスの正確性と最も多くの生徒を引っかけた単語を表示。' },
     ],
     audience: '小中高の教室、ESL/EFLプログラム、放課後クラブ、代理教師活動。',
     educationalUse: ['語彙構築', 'クラス全体活動', '形成的評価', 'ESL練習', '頭の休憩'],
@@ -144,7 +144,7 @@ const CLASSROOM_CONTENT: Record<string, SubpageContent> = {
     steps: [
       { name: 'Crear una sesión', text: 'Haz clic en "Iniciar juego de aula". Elige una lista de palabras, límite de tiempo y modo de juego (cuadrícula Boggle, Búsqueda de Palabras o Rueda).' },
       { name: 'Comparte el código', text: 'Muestra el código de 6 caracteres o QR en el proyector. Los estudiantes se unen desde cualquier navegador móvil o portátil — sin inicio de sesión.' },
-      { name: 'Juega y revisa', text: 'Hasta 30 estudiantes compiten en tiempo real. Tabla de clasificación en vivo. Al final, el panel muestra la precisión de la clase y qué palabras hicieron tropezar a más estudiantes.' },
+      { name: 'Juega y revisa', text: 'Hasta 50 estudiantes compiten en tiempo real. Tabla de clasificación en vivo. Al final, el panel muestra la precisión de la clase y qué palabras hicieron tropezar a más estudiantes.' },
     ],
     audience: 'Aulas K-12, programas ESL/EFL, clubes extraescolares, actividades de profesor sustituto.',
     educationalUse: ['Construcción de Vocabulario', 'Actividad de Toda la Clase', 'Evaluación Formativa', 'Práctica ESL', 'Descanso Mental'],
@@ -155,7 +155,7 @@ const CLASSROOM_CONTENT: Record<string, SubpageContent> = {
     steps: [
       { name: 'Создай сеанс', text: 'Нажми "Начать игру в классе". Выбери список слов, лимит времени и режим игры (сетка Boggle, Охота на слова или Колесо).' },
       { name: 'Поделись кодом', text: 'Отобрази код из 6 символов или QR на проекторе. Ученики присоединяются из любого мобильного браузера или ноутбука — без входа.' },
-      { name: 'Играй и просмотри', text: 'До 30 учеников соревнуются в реальном времени. Живая таблица лидеров. После раунда панель показывает точность класса и какие слова сбили с толку большинство учеников.' },
+      { name: 'Играй и просмотри', text: 'До 50 учеников соревнуются в реальном времени. Живая таблица лидеров. После раунда панель показывает точность класса и какие слова сбили с толку большинство учеников.' },
     ],
     audience: 'Классы K-12, программы ESL/EFL, внешкольные клубы, деятельность учителя-замены.',
     educationalUse: ['Развитие словарного запаса', 'Деятельность всего класса', 'Формативное оценивание', 'Практика ESL', 'Перерыв для мозга'],

@@ -107,7 +107,7 @@ export function AccessRequestGate({ onApproved }: { onApproved?: (approval: Acce
           </span>
           <span className="text-balance">{t('education.access.auth_required_cta')}</span>
         </PressSurface>
-        <p className="text-center text-sm font-semibold text-edu-ink/60">{t('education.access.cta_micro')}</p>
+        <p className="text-center text-sm font-semibold text-edu-ink/90">{t('education.access.cta_micro')}</p>
         <button
           type="button"
           onClick={() => {

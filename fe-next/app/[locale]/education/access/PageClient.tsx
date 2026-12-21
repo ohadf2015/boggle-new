@@ -20,12 +20,13 @@ import { LandingHeader } from '@/components/education/landing/LandingHeader';
 import { EducationShell } from '@/components/education/shell/EducationShell';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { MascotRig } from '@/components/motion/MascotRig';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { accessHandoffHref, type AccessApproval } from '@/components/education/AccessRequestHandoff';
 
 const TRUST = [
   { key: 'education.access.trust_free', Icon: Gift, chip: 'bg-neo-cyan' },
   { key: 'education.access.trust_nologins', Icon: ShieldCheck, chip: 'bg-neo-pink' },
-  { key: 'teacher.classroom.wizard.subtitle', Icon: KeyRound, chip: 'bg-neo-lime' },
+  { key: 'education.access.trust_code', Icon: KeyRound, chip: 'bg-neo-lime' },
 ] as const;
 
 const STEPS = [
@@ -193,7 +194,7 @@ export function PageClient() {
           {showPitch && (
             <div aria-hidden="true" dir="ltr" data-testid="access-art" className="relative isolate mx-auto flex h-[176px] sm:h-[232px] w-full max-w-[19rem] items-end justify-center sm:max-w-[25rem]">
               <span data-testid="access-stage" className="absolute bottom-1 left-1/2 -z-10 h-9 w-44 -translate-x-1/2 rounded-[50%] border-[3px] border-neo-black bg-neo-cyan shadow-edu-lip sm:h-11 sm:w-60" />
-              <span className="edu-tile absolute left-1 top-5 size-16 -rotate-12 bg-neo-pink text-4xl sm:left-4 sm:top-6 sm:size-20 sm:text-5xl">A</span>
+              <span className="edu-tile absolute left-1 top-5 size-16 -rotate-12 bg-neo-pink text-4xl sm:left-4 sm:top-6 sm:size-20 sm:text-5xl">{t('education.access.tile_a')}</span>
               <MascotRig state="hop">
                 <Image
                   src="/mascot/teacher/teacher-hero.webp"
@@ -266,6 +267,7 @@ export function PageClient() {
           </div>
         </section>
       </main>
+      <EducationFooter />
     </EducationShell>
   );
 }

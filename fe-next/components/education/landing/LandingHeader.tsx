@@ -38,6 +38,20 @@ export function LandingHeader({ showStart = true, accessFrom }: { showStart?: bo
 
         <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
           <QuickLanguageSwitcher compact />
+          <Link
+            href={`/${language}`}
+            data-testid="landing-header-play"
+            className="hidden min-h-11 items-center px-1 font-neo-display text-sm font-bold text-edu-ink underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan md:inline-flex"
+          >
+            {t('education.access.nav_play')}
+          </Link>
+          <Link
+            href={`/${language}/teacher/upgrade`}
+            data-testid="landing-header-pricing"
+            className="hidden min-h-11 items-center px-1 font-neo-display text-sm font-bold text-edu-ink underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan md:inline-flex"
+          >
+            {t('education.access.nav_pricing')}
+          </Link>
           <ForSchoolsLink
             placement="education_header"
             className="hidden min-h-11 items-center gap-1.5 px-1 font-neo-display text-sm font-bold text-edu-ink underline-offset-4 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan md:inline-flex"

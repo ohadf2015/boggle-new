@@ -270,7 +270,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
           than the button (margin -10px), so a white strip stuck out of the dark
           frame on both sides. Matching schemes keeps the backdrop transparent.
         */}
-        <div ref={containerRef} data-testid="gsi-button-container" className="w-full shrink-0 min-h-[44px]" style={{ colorScheme: 'light' }} />
+        <div ref={containerRef} data-testid="gsi-button-container" className="flex w-full shrink-0 min-h-[44px] justify-center" style={{ colorScheme: 'light' }} />
       </div>
     </div>
   );
