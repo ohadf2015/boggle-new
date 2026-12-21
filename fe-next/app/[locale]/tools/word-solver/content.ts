@@ -39,12 +39,12 @@ export interface ToolContent {
 const content: Record<Locale, ToolContent> = {
   en: {
     title: 'Word Solver & Anagram Finder',
-    metaTitle: 'Anagram Solver: Unscramble Letters Into Words',
+    metaTitle: 'Anagram Solver: Rearrange Letters Into Words',
     subtitle: 'What words can you make with these letters? Type them in any order and the solver lists every one, longest first.',
     description:
       'Free online anagram solver and word unscrambler. Enter your letters and instantly find all possible words. Perfect for Scrabble, Boggle, Words With Friends, and LexiClash.',
     metaDescription:
-      'Enter up to 20 letters and see every word they spell, longest first. Free anagram and letter solver with a full dictionary, no signup.',
+      'Free anagram solver: type up to 20 letters and see every word they make, longest first. Unscramble anagrams or rearrange letters into words. No signup.',
     inputPlaceholder: 'Enter your letters (e.g. AELRST)',
     inputLabel: 'Your Letters',
     languageLabel: 'Dictionary Language',
