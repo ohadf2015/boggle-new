@@ -1,6 +1,6 @@
 {
-  "title": "Vocabulary Games for the Classroom — Free ESL | LexiClash",
-  "description": "Vocabulary games for the classroom. English learners join with a code — no student accounts. Free ESL rounds, and you set a level per student.",
+  "title": "Free Vocabulary Games Online for ESL Classrooms | LexiClash",
+  "description": "Free vocabulary games online for ESL classrooms. Students join with a code, no student accounts. 7 live class modes and 13 solo drills, level per student.",
   "keywords": "esl word games online, esl word games free, free esl games online, esl vocabulary games, english word games for esl students, free esl games for english learners, efl word games, esl spelling games, vocabulary games for english learners, juegos en ingles, juegos de ingles gratis, juegos para aprender ingles, juegos interactivos en ingles, juegos de palabras en ingles, juegos de vocabulario en ingles, juego de vocabulario en ingles, vocabulario en ingles juegos, juegos para aprender vocabulario en ingles",
   "robots": {
     "index": true,
