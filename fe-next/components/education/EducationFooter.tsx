@@ -13,7 +13,7 @@ export function EducationFooter() {
     <footer data-testid="education-footer" className="border-t-2 border-edu-line bg-edu-surface px-4 py-6 text-edu-ink">
       <div className="mx-auto flex max-w-lg flex-col items-center gap-2 text-center">
         <p className="text-sm text-edu-ink/85">{t('education.access.footer_note')}</p>
-        <nav aria-label={t('legal.title')} className="flex flex-wrap items-center justify-center gap-x-4">
+        <nav className="flex flex-wrap items-center justify-center gap-x-4">
           <Link prefetch={false} href={href('/legal/privacy')} className={linkClass}>{t('legal.privacyPolicy')}</Link>
           <Link prefetch={false} href={href('/legal/terms')} className={linkClass}>{t('legal.termsOfService')}</Link>
           <Link prefetch={false} href={href('/contact')} className={linkClass}>{t('footer.contact')}</Link>
