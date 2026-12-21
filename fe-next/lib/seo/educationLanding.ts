@@ -217,9 +217,9 @@ function heroImage(locale: string): string {
  * that query.
  */
 const EN_ESL_CTR = {
-  title: 'Vocabulary Games for the Classroom — Free ESL | LexiClash',
+  title: 'Free Vocabulary Games Online for ESL Classrooms | LexiClash',
   description:
-    'Vocabulary games for the classroom. English learners join with a code — no student accounts. Free ESL rounds, and you set a level per student.',
+    'Free vocabulary games online for ESL classrooms. Students join with a code, no student accounts. 7 live class modes and 13 solo drills, level per student.',
   ogTitle: 'Vocabulary Games for the Classroom',
   ogDescription:
     'Free vocabulary games for the classroom. English learners join with a code, no student accounts, board on the projector.',

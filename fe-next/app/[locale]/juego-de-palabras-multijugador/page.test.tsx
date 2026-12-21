@@ -8,10 +8,10 @@ describe('/es/juego-de-palabras-multijugador metadata', () => {
     // Title is kept under 60 chars so Google does not truncate it in the SERP.
     // Update BOTH this expectation and page.tsx together — a daily SEO edit
     // changed only page.tsx while CI was disabled and turned the suite red.
-    expect(meta.title).toBe('Scrabble Online en Español Gratis — Sin Registro | LexiClash');
+    expect(meta.title).toBe('Scrabble Online en Español Multijugador, Gratis | LexiClash');
     expect(meta.title.length).toBeLessThanOrEqual(60);
     expect(meta.description).toBe(
-      'Juega scrabble online gratis — sin registro ni descargas. Crea sala, invita amigos y compite en tiempo real. Hasta 50 jugadores. ¡Empieza ya! →',
+      'Juega scrabble online en español gratis y sin registrarte. Crea una sala multijugador, invita a tus amigos y compite en tiempo real. Hasta 50 jugadores.',
     );
     expect(meta.description.length).toBeLessThanOrEqual(155);
     expect(meta.robots).toEqual({ index: true, follow: true });

@@ -198,8 +198,8 @@ describe('query-grounded English ESL snippet', () => {
       path: '/education/esl-word-games',
       content: content(),
     });
-    expect(en.title).toBe('Vocabulary Games for the Classroom — Free ESL | LexiClash');
-    expect(String(en.description)).toContain('Vocabulary games for the classroom');
+    expect(en.title).toBe('Free Vocabulary Games Online for ESL Classrooms | LexiClash');
+    expect(String(en.description)).toContain('Free vocabulary games online for ESL classrooms');
     expect(en.openGraph?.title).toBe('Vocabulary Games for the Classroom');
 
     const es = buildEducationLandingMetadata({
@@ -214,9 +214,9 @@ describe('query-grounded English ESL snippet', () => {
       path: '/education/esl-word-games',
       content: content({ extraJsonLd: [{ '@type': 'Course', name: 'OLD', description: 'OLD' }] }),
     });
-    expect(ld[0].name).toBe('Vocabulary Games for the Classroom — Free ESL | LexiClash');
+    expect(ld[0].name).toBe('Free Vocabulary Games Online for ESL Classrooms | LexiClash');
     const course = ld.find((n) => n['@type'] === 'Course');
-    expect(course?.name).toBe('Vocabulary Games for the Classroom — Free ESL | LexiClash');
+    expect(course?.name).toBe('Free Vocabulary Games Online for ESL Classrooms | LexiClash');
   });
 });
 
