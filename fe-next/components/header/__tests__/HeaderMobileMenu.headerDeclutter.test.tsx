@@ -183,7 +183,7 @@ describe('HeaderMobileMenu — organized drawer', () => {
     fireEvent.click(await screen.findByLabelText(t('common.openMenu')));
     const tiles = await screen.findByTestId('drawer-quick-nav');
     const hrefs = Array.from(tiles.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/en/quests', '/en/friends', '/en/leaderboard', '/en/community']);
+    expect(hrefs).toEqual(['/en/quests', '/en/friends', '/en/leaderboard', '/en/community', '/en/play-boggle-online-free', '/en/online-word-games-with-friends']);
   });
 
   it('Given an admin, Then the drawer admin entry shows on desktop only (phones use the bottom tab)', async () => {

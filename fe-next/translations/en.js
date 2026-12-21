@@ -4911,6 +4911,8 @@ const en = {
     "community": "Community",
     "referrals": "Invite",
     "howToPlay": "How to Play",
+    "playBoggleFree": "Play Boggle Free",
+    "wordGamesWithFriends": "Words With Friends Online",
     "blog": "Blog",
     "faq": "FAQ",
     "aboutLexiClash": "About LexiClash",
