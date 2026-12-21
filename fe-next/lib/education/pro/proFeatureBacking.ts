@@ -179,6 +179,11 @@ export const PRO_FEATURES_GATED_ON_SOCKET: Record<string, { handler: string; gua
     guard: 'resolveProEntitlement',
     test: 'backend/services/classroomBoss/__tests__/bossTryEntitlement.test.ts',
   },
+  liveClassGamesPerMonth: {
+    handler: 'backend/handlers/classroomLiveGameCap.ts',
+    guard: 'teacherHasProAccess',
+    test: 'backend/handlers/__tests__/classroomLiveGameCap.test.ts',
+  },
 };
 
 export const PRO_FEATURES_GATED_IN_DATABASE: Record<string, { migration: string; guard: string; test: string }> = {

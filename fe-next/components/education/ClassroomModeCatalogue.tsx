@@ -1,7 +1,7 @@
 'use client';
 
 import { useAuth } from '@/contexts/AuthContext';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ChevronsRight, MonitorPlay, MonitorSmartphone, Smartphone } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { DirectionalIcon } from '@/components/ui/DirectionalIcon';
@@ -31,10 +31,12 @@ export interface ClassroomModeCatalogueProps {
   busy?: boolean;
   blockedKey: string | null;
   onGoLive: () => void;
+  goLiveAbove?: ReactNode;
+  goLiveReplacement?: ReactNode;
 }
 
 /** The ready panel: the selected mode's spotlight and the one GO LIVE. */
-export function ClassroomModeCatalogue({ selected, minutes, playStyle, busy, blockedKey, onGoLive }: ClassroomModeCatalogueProps) {
+export function ClassroomModeCatalogue({ selected, minutes, playStyle, busy, blockedKey, onGoLive, goLiveAbove, goLiveReplacement }: ClassroomModeCatalogueProps) {
   const { t, language, dir } = useLanguage();
   const live = catalogueEntry(selected) ?? catalogueModes()[0];
 
@@ -49,6 +51,8 @@ export function ClassroomModeCatalogue({ selected, minutes, playStyle, busy, blo
         busy={busy}
         blockedKey={blockedKey}
         onGoLive={onGoLive}
+        goLiveAbove={goLiveAbove}
+        goLiveReplacement={goLiveReplacement}
         t={t as T}
       />
     </div>

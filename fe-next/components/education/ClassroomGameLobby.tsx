@@ -45,6 +45,7 @@ import { LobbyQuickSummary } from './lobby/LobbyQuickSummary';
 import { useLobbyRoundOptions } from './lobby/useLobbyRoundOptions';
 import { useTeacherLobbyData } from './lobby/useTeacherLobbyData';
 import { useClassroomLaunchSocket } from './lobby/useClassroomLaunchSocket';
+import { useLiveGameCapSlots } from './lobby/LiveGameCap';
 import { buildClassroomLaunchPayload } from './lobby/classroomLaunchPayload';
 import { useRepeatLastSetup } from './lobby/useRepeatLastSetup';
 import { useSessionRun } from './lobby/useSessionRun';
@@ -99,7 +100,8 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
     else void createLessonFromPack(pack);
   }, [cefrLevel, isLoading, lessons, createLessonFromPack, setSelectedLessonIds]);
 
-  const { gameCode, isStarting, startError, setStartError, launch, roomCreatedGameCode, pressurePending } = useClassroomLaunchSocket(tt);
+  const { gameCode, isStarting, startError, setStartError, launch, roomCreatedGameCode, pressurePending, capHit } = useClassroomLaunchSocket(tt);
+  const capSlots = useLiveGameCapSlots(capHit);
 
   // Held while a pressure write awaits its ack, so a refusal is still shown.
   useEffect(() => {
@@ -333,6 +335,8 @@ export function ClassroomGameLobby({ initialLessonId, initialClassroomId, initia
             busy={isStarting}
             blockedKey={blockedKey}
             onGoLive={goLive}
+            goLiveAbove={capSlots.above}
+            goLiveReplacement={capSlots.replacement}
           />
         </div>
       }

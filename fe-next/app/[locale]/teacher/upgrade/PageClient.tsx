@@ -137,6 +137,12 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
       }),
       included: true,
     },
+    {
+      label: t('teacher.subscription.freeLiveGames', {
+        count: String(FREE_TIER_LIMITS.liveClassGamesPerMonth),
+      }),
+      included: true,
+    },
     { label: t('education.landing.pro.customLists'), included: true },
     { label: t('education.landing.pro.noAds'), included: true },
     { label: t('teacher.subscription.unlimitedClasses'), included: false },

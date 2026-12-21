@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { m } from 'framer-motion';
 import { ChevronDown, ChevronUp, Clock, Gamepad2, MonitorPlay, MonitorSmartphone, Play, Puzzle, Smartphone } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -23,6 +23,10 @@ export interface ClassroomModeSpotlightProps {
   busy?: boolean;
   blockedKey: string | null;
   onGoLive: () => void;
+  /** Shown just above GO LIVE (the free plan's class games meter). */
+  goLiveAbove?: ReactNode;
+  /** Takes GO LIVE's place (the free plan's monthly cap card). */
+  goLiveReplacement?: ReactNode;
   t: T;
 }
 
@@ -49,7 +53,7 @@ function Spec({ testId, icon: Icon, label, value, className }: { testId: string;
  * The mode's sticker on its colour panel beside the name from a wide lobby, a banner above it on a phone; specs and steps wait behind How it plays.
  * While the setup above it is expanded, the panel shrinks to the name and Start.
  */
-export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blockedKey, onGoLive, t }: ClassroomModeSpotlightProps) {
+export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blockedKey, onGoLive, goLiveAbove, goLiveReplacement, t }: ClassroomModeSpotlightProps) {
   const [stepsOpen, setStepsOpen] = useState(false);
   const reduced = useReducedMotionSafe();
   const name = t(keys.name);
@@ -151,6 +155,9 @@ export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blocked
         </m.div>
 
         <div className="flex shrink-0 flex-col gap-1.5 group-has-[[data-lobby-expanded]]/lobby:@4xl/lobby:w-[24rem]">
+          {goLiveAbove}
+          {goLiveReplacement ?? (
+            <>
           {blockedKey && (
             <p data-testid="go-live-blocked" role="status" className="text-center font-neo-body text-sm font-bold text-neo-cream/80 edu-sky:text-edu-ink/80">
               {t(blockedKey)}
@@ -182,6 +189,8 @@ export function ClassroomModeSpotlight({ mode, keys, minutes, dir, busy, blocked
               </span>
             </span>
           </m.button>
+            </>
+          )}
         </div>
       </div>
     </section>

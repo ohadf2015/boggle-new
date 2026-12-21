@@ -6,6 +6,7 @@ import { getPolarClient } from '@/lib/polar';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { accessTrialExpiryAny, teacherRanClassGame } from '@/lib/education/accessTrialServer';
 import { isWaitingForFirstClassGame } from '@/lib/education/classGameHistory';
+import { countClassGamesThisMonth } from '@/lib/education/liveGameCap';
 import { latestPendingCheckout, type PendingCheckoutEventRow } from '@/lib/education/pendingCheckout';
 import { latestAbandonReason } from '@/lib/education/checkoutBounce';
 import { withTimeout } from '@/lib/server/routeTimeout';
@@ -22,6 +23,16 @@ const PENDING_CHECKOUT_LOOKUP_TIMEOUT_MS = 800;
  * backs every Teacher surface). Written once per teacher, never blocks the
  * status answer, and skipped for QA accounts.
  */
+async function liveGamesThisMonth(userId: string): Promise<number | null> {
+  try {
+    const admin = createAdminClient();
+    return admin ? await countClassGamesThisMonth(admin, userId) : null;
+  } catch (error) {
+    logger.warn('Live class games count failed:', error instanceof Error ? error.message : String(error));
+    return null;
+  }
+}
+
 async function recordTrialActive(userId: string): Promise<void> {
   try {
     if (await profileIsTestAccount(userId)) return;
@@ -219,9 +230,11 @@ export async function GET(request: NextRequest) {
     })();
 
     const pendingP = subscription.has_pro ? Promise.resolve(NO_PENDING) : resolvePendingCheckout(user.id);
+    // Free plan's monthly class games, for the lobby meter and cap card. Unknown (null) shows nothing.
+    const liveGamesP: Promise<number | null> = subscription.has_pro ? Promise.resolve(null) : liveGamesThisMonth(user.id);
 
-    const [portalUrl, grant, trialUsed, access, pending, ranClassGame] = await Promise.all([
-      portalUrlP, grantP, trialUsedP, accessP, pendingP, ranClassGameP, recordActiveP,
+    const [portalUrl, grant, trialUsed, access, pending, ranClassGame, liveGamesUsed] = await Promise.all([
+      portalUrlP, grantP, trialUsedP, accessP, pendingP, ranClassGameP, liveGamesP, recordActiveP,
     ]);
     const { accessTrialExpires, accessTrialEnded, accessTrialWaiting } = access;
 
@@ -241,6 +254,7 @@ export async function GET(request: NextRequest) {
       access_trial_ended: accessTrialEnded,
       access_trial_waiting: accessTrialWaiting,
       ran_class_game: ranClassGame,
+      live_games_used_month: liveGamesUsed,
       pending_checkout: pending.pending,
       pending_checkout_mode: pending.mode,
       pending_checkout_started_at: pending.startedAt,
