@@ -20280,6 +20280,7 @@ const sv = {
       "tile_a": "A",
       "plans_compare": "Gratis: upp till 3 klasser med 50 elever, alla live-lägen och egna ordlistor. Pro: obegränsat antal klasser, PDF- och CSV-rapporter, läxverktyg.",
       "nav_play": "Spela",
+      "see_how": "Vill du se det först? Prova förhandsvisningen",
       "nav_pricing": "Priser",
       "footer_note": "Inga elevkonton och ingen personlig elevdata samlas in.",
       "hero_alt": "LexiClash-maskoten välkomnar ett klassrum fullt av bokstavskuber",

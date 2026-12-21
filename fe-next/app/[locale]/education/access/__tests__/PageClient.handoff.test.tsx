@@ -96,4 +96,9 @@ describe('access PageClient — the approved teacher goes straight to class setu
     expect(screen.queryByText(/education\.access\.next\.step2/)).toBeNull();
     expect(screen.getAllByText('education.access.trust_code').length).toBeGreaterThan(0);
   });
+
+  it('Given the pitch, Then a visitor can preview the product on the education home before signing up', () => {
+    render(<PageClient />);
+    expect(screen.getByText('education.access.see_how').closest('a')).toHaveAttribute('href', '/en/education');
+  });
 });
