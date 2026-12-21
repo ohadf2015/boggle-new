@@ -39,7 +39,7 @@ export function LiveGameMeter({ used }: { used: number }) {
         aria-valuemax={LIVE_GAME_CAP}
         aria-valuenow={Math.min(used, LIVE_GAME_CAP)}
         aria-label={copy.meter}
-        className="h-2.5 overflow-hidden rounded-full border-2 border-neo-black bg-neo-cream/20 edu-sky:bg-edu-line/15"
+        className="h-2.5 overflow-hidden rounded-full border-2 border-neo-cream bg-neo-navy-light edu-sky:border-edu-line edu-sky:bg-edu-surface"
       >
         <div className="h-full bg-neo-yellow" style={{ width: `${pct}%` }} />
       </div>
