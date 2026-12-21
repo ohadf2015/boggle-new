@@ -239,7 +239,7 @@ export default function CookieConsent() {
           : 'cookieConsent.oneLine.browsing';
   const choiceButton = cn(
     'min-h-[44px] flex-1 px-3 py-2 text-sm font-bold uppercase max-sm:whitespace-nowrap max-sm:normal-case sm:flex-none sm:px-4',
-    'border-3 border-neo-black rounded-neo shadow-hard-sm edu-sky:border-edu-line',
+    'border-3 border-neo-black rounded-neo shadow-hard-sm edu-sky:border-2 edu-sky:border-edu-line edu-sky:shadow-none',
     'hover:shadow-hard active:shadow-hard-pressed transition-all duration-100',
     dense && 'min-w-0 px-1 normal-case leading-tight sm:px-3 sm:uppercase',
   );
@@ -281,7 +281,7 @@ export default function CookieConsent() {
         // screen edge on a 411px phone (6px, RTL). An upward shadow stays
         // inside the viewport and still separates the bar.
         'bg-neo-navy border-t-4 border-s-4 border-e-4 border-neo-black rounded-t-2xl shadow-[0_-4px_0_0_#000]',
-        'edu-sky:bg-edu-surface edu-sky:border-edu-line',
+        'edu-sky:bg-edu-surface edu-sky:border-edu-line edu-sky:border-t-2 edu-sky:border-s-0 edu-sky:border-e-0 edu-sky:shadow-none',
         dense ? 'px-2.5 pt-1 sm:px-4 sm:pt-2' : 'px-3 pt-2 sm:px-4 sm:pt-3',
         'animate-slide-up pointer-events-auto'
       )}
@@ -340,7 +340,7 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={handleAcceptAll}
-            className={cn(choiceButton, 'bg-neo-cyan text-neo-black')}
+            className={cn(choiceButton, 'bg-neo-cyan text-neo-black edu-sky:bg-neo-cream')}
           >
             {t('cookieConsent.accept')}
           </button>

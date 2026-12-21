@@ -18,6 +18,9 @@ export function AccessTeacherProLink() {
       data-testid="access-teacher-pro-link"
       className="mt-6 rounded-neo border-2 border-edu-line bg-edu-surface/60 px-5 py-4 text-center"
     >
+      <p data-testid="access-plans-compare" className="mb-3 text-sm leading-relaxed text-edu-ink/85">
+        {t('education.access.plans_compare')}
+      </p>
       <p className="font-neo-display text-base font-bold text-edu-ink">
         {t('education.access.pro_title')}
       </p>

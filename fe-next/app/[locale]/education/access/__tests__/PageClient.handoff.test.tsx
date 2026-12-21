@@ -94,6 +94,6 @@ describe('access PageClient — the approved teacher goes straight to class setu
     render(<PageClient />);
     expect(screen.queryByText('education.access.trust_instant')).toBeNull();
     expect(screen.queryByText(/education\.access\.next\.step2/)).toBeNull();
-    expect(screen.getAllByText('teacher.classroom.wizard.subtitle').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('education.access.trust_code').length).toBeGreaterThan(0);
   });
 });
