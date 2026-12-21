@@ -52,7 +52,7 @@ const faqs = [
   { q: 'Do students need accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code shown by the teacher — no email or signup. Flocabulary student access is tied to class rosters and accounts.' },
   { q: 'Is LexiClash good for ESL / English language learners?', a: 'Yes. LexiClash has native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian with difficulty the teacher sets. Flocabulary is English-content-first (its songs and lessons are in English).' },
   { q: 'Can I use my own vocabulary words?', a: 'Yes — LexiClash teachers upload custom word lists from any unit and use them in duels, whole-class games, or practice. Flocabulary centers on its produced song-and-lesson library; custom word lists feed its activities differently.' },
-  { q: 'Does LexiClash have multiplayer?', a: 'Yes — real-time, free, whole-class multiplayer for up to 30 students, plus 1v1 vocabulary duels. Flocabulary has interactive activities but is not built around live head-to-head multiplayer.' },
+  { q: 'Does LexiClash have multiplayer?', a: 'Yes — real-time, free, whole-class multiplayer for up to 50 students, plus 1v1 vocabulary duels. Flocabulary has interactive activities but is not built around live head-to-head multiplayer.' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
@@ -60,10 +60,10 @@ const compareRows: ReadonlyArray<readonly [string, string, string]> = [
   ['No student signup', '✓ 6-character join code', '✗ Roster / account access'],
   ['Core format', 'Active word-formation games', 'Hip-hop videos + activities'],
   ['Student action', 'Produce & form words', 'Watch, then respond'],
-  ['Live whole-class multiplayer', '✓ Free, up to 30', '✗ (interactive lessons, not live PvP)'],
+  ['Live whole-class multiplayer', '✓ Free, up to 50', '✗ (interactive lessons, not live PvP)'],
   ['1v1 duels with student pairing', '✓', '✗'],
   ['Vocabulary / spelling focus', '✓ Word game core', '✓ Vocabulary-first content'],
-  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES', 'English content-first'],
+  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'English content-first'],
   ['Custom curriculum word lists', '✓', 'Within its activity model'],
   ['Class analytics dashboard', '✓ Free', '✓ (paid)'],
   ['Best for', 'Active recall + review games', 'Vocabulary introduction via video'],
