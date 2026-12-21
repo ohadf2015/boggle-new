@@ -65,7 +65,7 @@ const compareRows: ReadonlyArray<readonly [string, string, string]> = [
   ['Vocabulary / spelling focus', '✓ Purpose-built', 'Generic — depends on your questions'],
   ['Live whole-class multiplayer', '✓ Free, up to 50', 'Starter ≤60 · Plus ≤300'],
   ['1v1 duels with student pairing', '✓', '✗'],
-  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES', 'No built-in language validation'],
+  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'No built-in language validation'],
   ['Class analytics dashboard', '✓ Free', 'Reports (some gated on Plus)'],
   ['After-report reteach from misses', '✓ Auto miss-gap → Live deep-link (#1124)', 'Manual 「Gaps Set」 rebuild (Incorrect% / Opportunities for Growth)'],
   ['Best for', 'Word + vocabulary review games', 'Any-subject quiz review shows'],
@@ -149,7 +149,7 @@ export default async function Page({ params }: PageProps) {
             { title: 'Actually practices words', desc: 'Blooket gameplay rewards fast multiple-choice clicking. LexiClash makes students spell and form words under time pressure — the skill you are actually teaching.' },
             { title: 'Purpose-built for vocabulary', desc: 'Blooket is subject-agnostic trivia. LexiClash is a word game with real dictionaries, so every round reinforces spelling, recall, and letter patterns.' },
             { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash validates real words in EN/HE/ES/SV/JA/RU. Blooket only knows the answers you typed.' },
-            { title: 'Whole class free', desc: 'Blooket caps players and gates some modes/reports on Blooket Plus. LexiClash classroom features are free and full, up to 30 students.' },
+            { title: 'Whole class free', desc: 'Blooket caps players and gates some modes/reports on Blooket Plus. LexiClash classroom features are free and full, up to 50 students per class.' },
             { title: 'Faster to live', desc: 'Reuse-a-set still means finding the right Blooket set. LexiClash goes from idea to join code in under a minute.' },
             { title: 'Miss gaps → Live without a 「Gaps Set」', desc: 'Blooket’s Incorrect% / Opportunities for Growth path still asks you to rebuild a 「Gaps Set」 for homework. LexiClash deep-links the same class misses into reteach Live (#1124) — no Question Bank hop.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}

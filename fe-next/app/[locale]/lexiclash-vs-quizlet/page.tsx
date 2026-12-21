@@ -62,7 +62,7 @@ const compareRows: ReadonlyArray<readonly [string, string, string]> = [
   ['Game type', 'Word-formation (Boggle/Wheel/Anagram)', 'Flashcards + multiple-choice'],
   ['Live whole-class multiplayer', '✓ Free', '✓ Quizlet Plus'],
   ['1v1 duels with student pairing', '✓', '✗'],
-  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES', 'User-generated decks only'],
+  ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'User-generated decks only'],
   ['Custom curriculum word lists', '✓', '✓'],
   ['Class analytics dashboard', '✓ Free', 'Limited free; paid for full'],
   ['Ads in classroom mode', '✗ None', 'Free tier shows ads'],
@@ -140,8 +140,8 @@ export default async function Page({ params }: PageProps) {
           items={[
             { title: 'No student accounts required', desc: 'A teacher with 30 students who don’t have email addresses (or parental consent for under-13s) can’t use Quizlet without setup friction. LexiClash uses a 6-character join code — students play instantly.' },
             { title: 'Spelling + word-pattern practice', desc: 'Flashcards drill memorization. Word-formation games drill spelling, letter patterns, and recall under time pressure — different cognitive skills, both useful.' },
-            { title: 'Free whole-class multiplayer', desc: 'Quizlet Live full features need Quizlet Plus. LexiClash classroom multiplayer is free, full-featured, and supports up to 30 students.' },
-            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash has full dictionaries in EN/HE/ES/SV/JA. Quizlet relies on user-generated decks for non-English content.' },
+            { title: 'Free whole-class multiplayer', desc: 'Quizlet Live full features need Quizlet Plus. LexiClash classroom multiplayer is free, full-featured, and supports up to 50 students per class.' },
+            { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash has full dictionaries in EN/HE/ES/SV/JA/RU. Quizlet relies on user-generated decks for non-English content.' },
             { title: 'No ads in classroom', desc: 'Quizlet free tier shows ads to students during sessions. LexiClash classroom mode is ad-free.' },
             { title: 'Faster setup', desc: 'Quizlet decks take 5-10 minutes to create. LexiClash word lists upload in under a minute, and most teachers use one of the built-in lists for instant play.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
