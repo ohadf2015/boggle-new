@@ -225,6 +225,17 @@ export function PageClient() {
           )}
 
           <div className="mt-5 sm:mt-7">{statusCard}</div>
+          {showPitch && !handingOff && (
+            <p className="mt-4 text-center text-sm">
+              <Link
+                href={`/${language}/education`}
+                data-testid="access-see-how"
+                className="font-bold text-edu-ink underline underline-offset-4 hover:text-edu-lime-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+              >
+                {t('education.access.see_how')}
+              </Link>
+            </p>
+          )}
           {showPitch && !handingOff && <AccessTeacherProLink />}
         </section>
 

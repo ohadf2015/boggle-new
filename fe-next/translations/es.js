@@ -19891,6 +19891,7 @@ const es = {
       "tile_a": "A",
       "plans_compare": "Gratis: hasta 3 clases de 50 estudiantes, todos los modos en vivo y tus listas de palabras. Pro: clases ilimitadas, informes PDF y CSV, herramientas de tareas.",
       "nav_play": "Jugar",
+      "see_how": "¿Quieres verlo antes? Prueba la vista previa del juego",
       "nav_pricing": "Precios",
       "footer_note": "Sin cuentas de estudiantes y sin recopilar datos personales de ellos.",
       "hero_alt": "La mascota de LexiClash da la bienvenida a un aula de cubos de letras",

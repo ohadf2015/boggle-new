@@ -18126,6 +18126,7 @@ const en = {
       "tile_a": "A",
       "plans_compare": "Free: up to 3 classes of 50 students, every live mode, your own word lists. Pro: unlimited classes, PDF and CSV reports, homework tools.",
       "nav_play": "Play",
+      "see_how": "Want to see it first? Try the live game preview",
       "nav_pricing": "Pricing",
       "footer_note": "No student accounts and no personal student data collected.",
       "hero_alt": "The LexiClash mascot welcoming a classroom of letter cubes",
