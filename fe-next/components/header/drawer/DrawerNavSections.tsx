@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import {
     Settings, Trophy, ScrollText, Coffee, Accessibility, Info, HelpCircle, Mail, Cookie,
-    Users, UserPlus, Bug, GraduationCap, Languages, ShieldCheck, Scale,
+    Users, UserPlus, Grid3x3, MessagesSquare, Bug, GraduationCap, Languages, ShieldCheck, Scale,
 } from 'lucide-react';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { GiftNotificationBadge } from '../../gift/GiftNotificationBadge';
@@ -68,6 +68,25 @@ export function DrawerNavSections({
                 icon={<Users className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />}
                 label={t('nav.community')}
             />
+            {/* English-only landing pages: other locales serve noindex English copies. */}
+            {language === 'en' && (
+                <>
+                    <DrawerTile
+                        href="/en/play-boggle-online-free"
+                        onClick={closeMenu}
+                        accent="lime"
+                        icon={<Grid3x3 className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />}
+                        label={t('nav.playBoggleFree', 'Play Boggle Free')}
+                    />
+                    <DrawerTile
+                        href="/en/online-word-games-with-friends"
+                        onClick={closeMenu}
+                        accent="pink"
+                        icon={<MessagesSquare className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />}
+                        label={t('nav.wordGamesWithFriends', 'Words With Friends Online')}
+                    />
+                </>
+            )}
         </div>
 
         {isAuthenticated && missions.length > 0 && (

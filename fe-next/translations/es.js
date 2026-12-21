@@ -5294,6 +5294,8 @@ const es = {
     "community": "Comunidad",
     "referrals": "Invitar",
     "howToPlay": "Cómo jugar",
+    "playBoggleFree": "Jugar Boggle gratis",
+    "wordGamesWithFriends": "Juegos de palabras con amigos",
     "blog": "Blog",
     "faq": "Preguntas frecuentes",
     "aboutLexiClash": "Sobre LexiClash",

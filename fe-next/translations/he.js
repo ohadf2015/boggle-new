@@ -5307,6 +5307,8 @@ const he = {
     "community": "קהילה",
     "referrals": "הזמינו",
     "howToPlay": "איך לשחק",
+    "playBoggleFree": "שחקו בוגל בחינם",
+    "wordGamesWithFriends": "משחקי מילים עם חברים",
     "blog": "בלוג",
     "faq": "שאלות נפוצות",
     "aboutLexiClash": "על LexiClash",

@@ -5656,6 +5656,8 @@ const sv = {
     "community": "Gemenskap",
     "referrals": "Bjud in",
     "howToPlay": "Så spelar du",
+    "playBoggleFree": "Spela Boggle gratis",
+    "wordGamesWithFriends": "Ordspel med vänner",
     "blog": "Blogg",
     "faq": "Vanliga frågor",
     "aboutLexiClash": "Om LexiClash",

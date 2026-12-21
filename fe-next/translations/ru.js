@@ -9547,6 +9547,8 @@ const ru = {
     "community": "Сообщество",
     "referrals": "Пригласить",
     "howToPlay": "Как играть",
+    "playBoggleFree": "Играть в Богл бесплатно",
+    "wordGamesWithFriends": "Игры в слова с друзьями",
     "blog": "Блог",
     "faq": "FAQ",
     "aboutLexiClash": "О LexiClash",
