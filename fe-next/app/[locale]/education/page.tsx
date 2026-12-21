@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { generatePageMetadata } from '@/lib/seo/generatePageMetadata';
 import { EducationLandingFaq } from '@/components/education/EducationLandingFaq';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { EduSkyScope } from '@/components/education/EduSkyScope';
 import { EDU_SKY_VIEWPORT } from '@/lib/education/eduSkyViewport';
 import { DirectionalIcon } from '@/components/ui/DirectionalIcon';
@@ -68,6 +69,7 @@ export default async function EducationPage({ params }: { params: Promise<{ loca
         faq={<EducationLandingFaq locale={locale} items={content.faq} />}
       />
       <EducationResourceLinks locale={locale} />
+      <EducationFooter />
     </EduSkyScope>
   );
 }

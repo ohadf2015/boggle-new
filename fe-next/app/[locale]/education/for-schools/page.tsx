@@ -28,6 +28,7 @@ import { splitLead } from '@/components/landing/splitLead';
 import { EducationKitRelated } from '@/components/landing/education/EducationKitRelated';
 import { ForSchoolsLead } from '@/components/landing/education/ForSchoolsLead';
 import { NoAccountCard } from '@/components/landing/education/NoAccountCard';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { SendToPrincipal } from '@/components/education/SendToPrincipal';
 
 export const revalidate = 3600;
@@ -185,6 +186,7 @@ export default async function Page({ params }: PageProps) {
       />
 
       <EducationKitRelated locale={locale} slug={SLUG} />
+      <EducationFooter />
     </LandingPage>
   );
 }

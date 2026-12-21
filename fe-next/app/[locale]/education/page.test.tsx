@@ -66,4 +66,15 @@ describe('education main page', () => {
     const text = clone.textContent ?? '';
     expect(text.split('Do students need an account to play?').length - 1).toBe(1);
   });
+
+  describe('footer', () => {
+    it('ends with the education footer: legal, refund and contact links', async () => {
+      const { container } = render(await Page({ params: Promise.resolve({ locale: 'he' }) }));
+      const footer = container.querySelector('[data-testid="education-footer"]');
+      expect(footer).not.toBeNull();
+      const hrefs = [...(footer?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+      // The footer reads the locale from the client LanguageContext (no provider here), so match the path only.
+      expect(hrefs.map((h) => h?.replace(/^\/[a-z]{2}/, ''))).toEqual(['/legal/privacy', '/legal/terms', '/legal/refund', '/contact']);
+    });
+  });
 });

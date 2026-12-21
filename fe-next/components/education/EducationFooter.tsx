@@ -16,6 +16,7 @@ export function EducationFooter() {
         <nav className="flex flex-wrap items-center justify-center gap-x-4">
           <Link prefetch={false} href={href('/legal/privacy')} className={linkClass}>{t('legal.privacyPolicy')}</Link>
           <Link prefetch={false} href={href('/legal/terms')} className={linkClass}>{t('legal.termsOfService')}</Link>
+          <Link prefetch={false} href={href('/legal/refund')} className={linkClass}>{t('legal.refundPolicy')}</Link>
           <Link prefetch={false} href={href('/contact')} className={linkClass}>{t('footer.contact')}</Link>
         </nav>
       </div>
