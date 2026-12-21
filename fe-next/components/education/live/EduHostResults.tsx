@@ -43,6 +43,7 @@ import { ReportPdfExportButton } from '@/components/education/results/ReportPdfE
 import { ResultsMoreTools } from '@/components/education/results/ResultsMoreTools';
 import { ZeroRoundNote } from '@/components/education/results/ZeroRoundNote';
 import { PostGameTeacherProOffer } from '@/components/education/results/PostGameTeacherProOffer';
+import { PostGameKeepProStrip } from '@/components/education/results/PostGameKeepProStrip';
 import { TeacherInviteNudge, showTeacherInvite } from '@/components/education/results/TeacherInviteNudge';
 import { EmptyRoundCard } from '@/components/education/results/EmptyRoundCard';
 import { useRoundEndReveal } from '@/components/education/results/useRoundEndReveal';
@@ -408,6 +409,8 @@ export function EduHostResults({ summary, players, t, onRematch, onClose, onExit
                   missedWords={missed.filter((w) => !w.notOnBoard).map((w) => w.word)}
                 />
               )}
+              {/* Inside the free window the offer above stays hidden; this one line asks once the class has played. */}
+              {proCard && <PostGameKeepProStrip students={students} practice={practice} />}
             </div>
             {!proLoading && hasPro && summary.totalWords > 0 && (
               <div className={cn((shortWall || phone) && '[@container_results_(height<56.25rem)]:hidden')}>

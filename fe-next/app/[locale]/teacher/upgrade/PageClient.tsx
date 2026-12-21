@@ -33,7 +33,7 @@ import { UpgradeYourClasses } from '@/components/teacher/pro/UpgradeYourClasses'
 import { entrySourceTag, isProOfferEntry } from '@/lib/education/pro/upgradeEntry';
 import { sharedCheckoutTrialFlag } from '@/lib/education/checkoutTrial';
 import { accessTrialLive, keepAfterTrialCopy } from '@/lib/education/pro/keepAfterTrialCopy';
-import { showProCardAsk, trialCardAskTiming } from '@/lib/education/pro/accessTrialCheckout';
+import { cardAskAfterClassGame, showProCardAsk, trialCardAskTiming } from '@/lib/education/pro/accessTrialCheckout';
 import { PreCheckoutExplainer } from '@/components/teacher/pro/PreCheckoutExplainer';
 import { useClassrooms } from '@/hooks/useClassroom';
 import { useTeacherReveal } from '@/components/teacher/motion/useTeacherReveal';
@@ -55,7 +55,7 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
   const [matrixOpen, setMatrixOpen] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
   const revealRef = useTeacherReveal<HTMLDivElement>(tab);
-  const { hasPro, loading: proLoading, status, source, trialUsed, known, portalUrl, refresh, trialExpires, periodEnd, cancelAtPeriodEnd, accessTrialExpires, accessTrialEnded, grant } = useTeacherPro();
+  const { hasPro, loading: proLoading, status, source, trialUsed, known, portalUrl, refresh, trialExpires, periodEnd, cancelAtPeriodEnd, accessTrialExpires, accessTrialEnded, grant, ranClassGame } = useTeacherPro();
 
   const offerTrial = known === true && !proLoading && polarTrialUx({
     hasPro,
@@ -66,7 +66,7 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
   // The card ask waits for the free access window's last days: the only teachers
   // who ever met the card-required checkout minutes after approval bounced 2/2
   // (2026-10-24/26). 'too_early' swaps both CTAs for the free-window state.
-  const cardAskTiming = trialCardAskTiming(accessTrialExpires);
+  const cardAskTiming = cardAskAfterClassGame(trialCardAskTiming(accessTrialExpires), ranClassGame);
   const cardAskOpen = showProCardAsk(cardAskTiming);
   const viewer = upgradeViewer({ authLoading, signedIn: Boolean(user), proLoading, known: known === true, hasPro });
   const showTrial = showTrialOffer(viewer, offerTrial);

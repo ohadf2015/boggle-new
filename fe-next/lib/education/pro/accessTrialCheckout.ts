@@ -71,3 +71,14 @@ export function trialCardAskTiming(
 export function showProCardAsk(timing: TrialCardAskTiming): boolean {
   return timing !== 'too_early';
 }
+
+/**
+ * A teacher who already ran a real class game (2+ players) has seen the value, so the
+ * keep-Pro ask opens for them before the window's last days. Billing still starts the
+ * day the free window ends: the checkout's Polar trial is the days left (polarTrialPlan).
+ * Measured 2026-12-20: 10 teachers ran a class game inside the window, 0 of 122 after it
+ * ended, so an ask held for the last 3 days missed nearly every teacher who played.
+ */
+export function cardAskAfterClassGame(timing: TrialCardAskTiming, ranClassGame: boolean | null | undefined): TrialCardAskTiming {
+  return timing === 'too_early' && ranClassGame === true ? 'ending_soon' : timing;
+}
