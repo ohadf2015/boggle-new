@@ -19464,7 +19464,7 @@ const sv = {
       },
       "districtCta": {
         "title": "För skolor och distrikt",
-        "body": "Hanterar du 5+ klassrum? Kontakta oss för volympriser.",
+        "body": "Är ni 5+ lärare på skolan? Kontakta oss om skolpriser.",
         "button": "Kontakta oss för distriktspris"
       },
       "esl-word-games": {

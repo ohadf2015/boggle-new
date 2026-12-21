@@ -17327,7 +17327,7 @@ const en = {
       },
       "districtCta": {
         "title": "For schools & districts",
-        "body": "Running 5+ classrooms? Ask us about bulk & district pricing.",
+        "body": "Have 5+ teachers at your school? Ask us about school pricing.",
         "button": "Contact for district pricing"
       },
       "esl-word-games": {

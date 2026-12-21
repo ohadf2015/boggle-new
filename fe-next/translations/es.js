@@ -19101,7 +19101,7 @@ const es = {
       },
       "districtCta": {
         "title": "Para escuelas y distritos",
-        "body": "¿Gestionas 5 o más aulas? Pregúntanos sobre precios por volumen.",
+        "body": "¿Sois 5 o más docentes en el centro? Pregúntanos por los precios para centros.",
         "button": "Contactar para precios por distrito"
       },
       "esl-word-games": {
