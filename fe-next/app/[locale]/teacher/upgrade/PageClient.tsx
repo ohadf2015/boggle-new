@@ -9,6 +9,7 @@ import { ShieldCheck, Lock, Smile, ArrowRight, ChevronDown } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { EducationShell } from '@/components/education/shell/EducationShell';
 import { LandingHeader } from '@/components/education/landing/LandingHeader';
 import { cn } from '@/lib/utils';
@@ -366,6 +367,8 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
           onBack={dismissExplainer}
         />
       )}
+
+      {publicVisitor && <EducationFooter />}
 
       {/* onAuthSuccess re-reads the entitlement; the resume effect above then decides. */}
       {showAuthModal && (
