@@ -70,6 +70,16 @@ export const FREE_TIER_LIMITS = {
    * for every student; the whole-class set comes from a route behind requireTeacherPro.
    */
   certificates: 3,
+  /**
+   * Live class games (a classroom round with REAL_CLASS_MIN_PLAYERS+ players) per calendar
+   * month (UTC). Checked when a teacher opens a NEW live room, never on Play again inside an
+   * open one, so a lesson in progress is never cut. Pro or a live access trial lifts it.
+   *
+   * 2026-12-20: the old caps bound on 5 of 167 teachers ever, so the busiest teachers never
+   * needed Pro (the most active ran 27 class games over 11 days on free). 15 reaches the
+   * three busiest teachers and nobody who played on a single day. Owner's call.
+   */
+  liveClassGamesPerMonth: 15,
 } as const;
 
 /**
@@ -84,6 +94,7 @@ export const PRO_LIMITS = {
   studentsPerLiveGame: MAX_PLAYERS_PER_ROOM,
   aiListsPerMonth: null,
   certificates: null,
+  liveClassGamesPerMonth: null,
 } as const;
 
 /** Teacher Pro monthly price in USD. Used by client-side upgrade/landing pages. */

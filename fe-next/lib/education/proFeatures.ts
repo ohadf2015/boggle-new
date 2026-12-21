@@ -37,6 +37,7 @@ export const PLAN_TABLE_ROWS: readonly PlanTableRow[] = [
   { id: 'classes', labelKey: 'teacher.subscription.matrix.classes', fallback: 'Classrooms', free: FREE_TIER_LIMITS.classes, pro: PRO_LIMITS.classes },
   { id: 'students', labelKey: 'teacher.subscription.matrix.studentsPerClass', fallback: 'Students on each class roster', free: FREE_TIER_LIMITS.studentsPerClass, pro: PRO_LIMITS.studentsPerLiveGame },
   { id: 'assignments', labelKey: 'eduPro.table.assignments', fallbackKey: 'teacher.dashboard.assignments', fallback: 'Assignments per class', free: FREE_TIER_LIMITS.assignmentsPerClass, pro: PRO_LIMITS.assignmentsPerClass },
+  { id: 'liveGames', labelKey: 'teacher.subscription.matrix.liveClassGamesPerMonth', fallback: 'Live class games each month', free: FREE_TIER_LIMITS.liveClassGamesPerMonth, pro: PRO_LIMITS.liveClassGamesPerMonth },
   { id: 'aiLists', labelKey: 'teacher.subscription.matrix.aiListsPerMonth', fallback: 'AI word lists each month', free: FREE_TIER_LIMITS.aiListsPerMonth, pro: PRO_LIMITS.aiListsPerMonth },
   { id: 'certificates', labelKey: 'teacher.subscription.matrix.certificates', fallback: 'Award certificates after each class game', free: FREE_TIER_LIMITS.certificates, pro: PRO_LIMITS.certificates },
   { id: 'modes', labelKey: 'eduPro.table.modes', fallbackKey: 'landing.home.gameModes', fallback: 'Live game modes', free: CLASSROOM_MODE_COUNT, pro: CLASSROOM_MODE_COUNT },

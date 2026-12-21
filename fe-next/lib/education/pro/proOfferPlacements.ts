@@ -32,4 +32,8 @@ export const PRO_OFFER_PLACEMENTS: ReadonlySet<string> = new Set([
   'ai_list_limit',
   // Locked whole-class option on the printable certificates sheet (a teacher-only page).
   'certificates_full_class',
+  // Slim "keep Pro" strip on the host results after a real class game, inside the free window.
+  'post_game_keep_pro',
+  // The card that takes GO LIVE's place once the free plan's monthly class games are used.
+  'live_game_limit_card',
 ]);

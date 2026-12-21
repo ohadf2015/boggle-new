@@ -49,6 +49,8 @@ export function useClassroomLaunchSocket(t: Translate) {
   const [roomCreatedGameCode, setRoomCreatedGameCode] = useState<string | null>(null);
   // True while a pressure write awaits its ack; the caller holds navigation so a refusal is still shown.
   const [pressurePending, setPressurePending] = useState(false);
+  // The free plan's monthly class games are used up: the lobby swaps GO LIVE for the cap card.
+  const [capHit, setCapHit] = useState(false);
 
   const pendingRef = useRef<ReturnType<typeof splitLaunchPayload>['createPayload'] | null>(null);
   const inFlightRef = useRef<InFlight | null>(null);
@@ -127,6 +129,15 @@ export function useClassroomLaunchSocket(t: Translate) {
       // The server's text is internal English; it is logged, the teacher gets their language.
       socketInstance.on('classroomGameError', (data: { error: string; code?: string }) => {
         logger.error('Classroom game create rejected:', data?.error);
+        if (data?.code === 'LIVE_GAME_CAP') {
+          clearAckTimer();
+          inFlightRef.current = null;
+          pendingRef.current = null;
+          setPressurePending(false);
+          setIsStarting(false);
+          setCapHit(true);
+          return;
+        }
         if (data?.code === 'GAME_ENDED') {
           setGameCode(randomGameCode());
           setPressurePending(false);
@@ -197,5 +208,5 @@ export function useClassroomLaunchSocket(t: Translate) {
     [socket, fail]
   );
 
-  return { gameCode, isStarting, startError, setStartError, launch, socket, roomCreatedGameCode, pressurePending };
+  return { gameCode, isStarting, startError, setStartError, launch, socket, roomCreatedGameCode, pressurePending, capHit };
 }
