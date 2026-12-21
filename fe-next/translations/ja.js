@@ -5295,6 +5295,8 @@ const ja = {
     "community": "コミュニティ",
     "referrals": "招待",
     "howToPlay": "遊び方",
+    "playBoggleFree": "ボグルを無料で遊ぶ",
+    "wordGamesWithFriends": "友達と遊ぶ言葉ゲーム",
     "blog": "ブログ",
     "faq": "よくある質問",
     "aboutLexiClash": "LexiClashについて",
