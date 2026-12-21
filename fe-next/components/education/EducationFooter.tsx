@@ -10,7 +10,7 @@ export function EducationFooter() {
   const { t, language } = useLanguage();
   const href = (path: string) => `/${language}${path}`;
   return (
-    <footer data-testid="education-footer" className="border-t-2 border-neo-cream/20 bg-neo-navy px-4 py-6 text-neo-white edu-sky:border-edu-line edu-sky:bg-edu-surface edu-sky:text-edu-ink">
+    <footer data-testid="education-footer" className="border-t-2 border-neo-cream/60 bg-neo-navy px-4 py-6 text-neo-white edu-sky:border-edu-line edu-sky:bg-edu-surface edu-sky:text-edu-ink">
       <div className="mx-auto flex max-w-lg flex-col items-center gap-2 text-center">
         <p className="text-sm text-neo-white/85 edu-sky:text-edu-ink/85">{t('education.access.footer_note')}</p>
         <nav className="flex flex-wrap items-center justify-center gap-x-4">
