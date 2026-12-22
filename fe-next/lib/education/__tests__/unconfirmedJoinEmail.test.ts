@@ -59,10 +59,10 @@ describe('signedInNeedsRecovery', () => {
 describe('joinConfirmRedirect', () => {
   it('returns the student to the class code and refuses an off-site locale or code', () => {
     expect(joinConfirmRedirect('https://www.lexiclash.live/', 'he', 'AB12CD'))
-      .toBe('https://www.lexiclash.live/he/join/AB12CD');
+      .toBe('https://www.lexiclash.live/he/auth/callback?next=%2Fhe%2Fjoin%2FAB12CD');
     expect(joinConfirmRedirect('https://www.lexiclash.live', 'https://evil', 'AB12CD'))
-      .toBe('https://www.lexiclash.live/en/join/AB12CD');
+      .toBe('https://www.lexiclash.live/en/auth/callback?next=%2Fen%2Fjoin%2FAB12CD');
     expect(joinConfirmRedirect('https://www.lexiclash.live', 'en', '../admin'))
-      .toBe('https://www.lexiclash.live/en/auth/callback');
+      .toBe('https://www.lexiclash.live/en/auth/callback?next=%2F');
   });
 });

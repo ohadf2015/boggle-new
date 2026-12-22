@@ -14,15 +14,17 @@ vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth }));
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k }) }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: (...a: unknown[]) => trackGrowthEvent(...a) }));
 vi.mock('@/components/auth/AuthModal', () => ({
-  default: (p: { isOpen: boolean; notice?: string; audience?: string; preferCode?: boolean }) =>
-    p.isOpen ? <div data-testid="auth-modal" data-audience={p.audience} data-code={String(!!p.preferCode)}>{p.notice}</div> : null,
+  default: (p: { isOpen: boolean; notice?: string; audience?: string; preferCode?: boolean; initialEmail?: string }) =>
+    p.isOpen ? <div data-testid="auth-modal" data-audience={p.audience} data-code={String(!!p.preferCode)} data-email={p.initialEmail}>{p.notice}</div> : null,
 }));
 
 import { AuthLinkRecovery, linkFailureNoticeKey } from '../AuthLinkRecovery';
+import { recallSignInEmail, rememberSignInEmail } from '@/lib/auth/emailLinkMemory';
 
 describe('AuthLinkRecovery', () => {
   beforeEach(() => {
     trackGrowthEvent.mockClear();
+    localStorage.clear();
     auth.isAuthenticated = false;
     auth.loading = false;
     path = '/en/teacher';
@@ -38,10 +40,27 @@ describe('AuthLinkRecovery', () => {
     expect(trackGrowthEvent).toHaveBeenCalledWith('auth_link_recovery_shown', { reason: 'otp_expired' });
   });
 
-  it('a link opened in another browser lands on the code step, since a code works in any browser', async () => {
-    query = 'auth_error=true&reason=code_exchange_error';
+  it.each(['code_exchange_error', 'token_hash_error'])('a failed email link (%s) lands on the code step', async (reason) => {
+    query = `auth_error=true&reason=${reason}`;
     render(<AuthLinkRecovery />);
     expect(await screen.findByTestId('auth-modal')).toHaveAttribute('data-code', 'true');
+  });
+
+  it('fills in the address the link was sent to, so a new code is one tap away', async () => {
+    rememberSignInEmail('t@lexiclash.test');
+    query = 'auth_error=true&reason=otp_expired';
+    render(<AuthLinkRecovery />);
+    expect(await screen.findByTestId('auth-modal')).toHaveAttribute('data-email', 't@lexiclash.test');
+  });
+
+  it('forgets the address after an hour, and as soon as someone is signed in', () => {
+    rememberSignInEmail('t@lexiclash.test');
+    expect(recallSignInEmail(Date.now() + 61 * 60 * 1000)).toBe('');
+    rememberSignInEmail('t@lexiclash.test');
+    query = '';
+    auth.isAuthenticated = true;
+    render(<AuthLinkRecovery />);
+    expect(recallSignInEmail()).toBe('');
   });
 
   it('an unexplained failure keeps the normal sign-in form', async () => {

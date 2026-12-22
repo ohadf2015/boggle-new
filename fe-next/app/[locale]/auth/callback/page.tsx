@@ -4,7 +4,12 @@ export const metadata: Metadata = {
 };
 
 import AuthCallbackPageClient from './PageClient';
+import { EmailLinkGate } from './EmailLinkGate';
 
 export default function AuthCallbackPage() {
-  return <AuthCallbackPageClient />;
+  return (
+    <EmailLinkGate>
+      <AuthCallbackPageClient />
+    </EmailLinkGate>
+  );
 }

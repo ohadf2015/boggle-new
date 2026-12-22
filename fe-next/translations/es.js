@@ -8445,7 +8445,9 @@ const es = {
     "callback": {
       "completingSignIn": "Completando inicio de sesión...",
       "takingTooLong": "Esto está tardando más de lo esperado. ¿Intentar de nuevo?",
-      "tryAgain": "Intentar de nuevo"
+      "tryAgain": "Intentar de nuevo",
+      "continueTitle": "Un toque más y entras",
+      "continueCta": "Continuar"
     },
     "otp": {
       "sendCode": "Envíame un código",

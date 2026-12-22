@@ -8363,7 +8363,9 @@ const en = {
     "callback": {
       "completingSignIn": "Finishing up...",
       "takingTooLong": "Taking longer than usual. Try again?",
-      "tryAgain": "Try again"
+      "tryAgain": "Try again",
+      "continueTitle": "One tap and you're signed in",
+      "continueCta": "Continue"
     }
   },
   "legal": {

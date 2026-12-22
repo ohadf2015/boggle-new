@@ -85,12 +85,12 @@ describe('signInWithMagicLink', () => {
     );
   });
 
-  it('omits next param and falls back to en when path is callback itself', async () => {
+  it('still carries a query for the email template to append to when the path is the callback itself', async () => {
     mockLocation.pathname = '/auth/callback';
     mockAuth.signInWithOtp.mockResolvedValue({ data: {}, error: null });
     await signInWithMagicLink('user@example.com');
     expect(mockAuth.signInWithOtp).toHaveBeenCalledWith(
-      expect.objectContaining({ options: { emailRedirectTo: 'https://www.lexiclash.live/en/auth/callback' } })
+      expect.objectContaining({ options: { emailRedirectTo: 'https://www.lexiclash.live/en/auth/callback?next=%2F' } })
     );
   });
 

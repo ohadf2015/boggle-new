@@ -10504,7 +10504,9 @@ const ru = {
     "callback": {
       "completingSignIn": "Завершаем вход...",
       "takingTooLong": "Это занимает дольше обычного. Попробовать ещё раз?",
-      "tryAgain": "Повторить"
+      "tryAgain": "Повторить",
+      "continueTitle": "Ещё одно нажатие, и вы вошли",
+      "continueCta": "Продолжить"
     }
   },
   "errors": {

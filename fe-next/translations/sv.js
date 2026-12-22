@@ -9186,7 +9186,9 @@ const sv = {
     "callback": {
       "completingSignIn": "Slutför inloggning...",
       "takingTooLong": "Det tar längre tid än väntat. Försök igen?",
-      "tryAgain": "Försök igen"
+      "tryAgain": "Försök igen",
+      "continueTitle": "Ett tryck till så är du inloggad",
+      "continueCta": "Fortsätt"
     }
   },
   "profile": {

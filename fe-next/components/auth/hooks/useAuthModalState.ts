@@ -25,9 +25,10 @@ interface UseAuthModalStateArgs {
   isTeacher: boolean;
   /** Open on the 6-digit code step, e.g. after a sign-in link was already spent. */
   preferCode?: boolean;
+  initialEmail?: string;
 }
 
-export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode = false }: UseAuthModalStateArgs) {
+export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode = false, initialEmail = '' }: UseAuthModalStateArgs) {
   const { t, language } = useLanguage();
   const [isLoading, setIsLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -96,7 +97,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
       setAuthMode(initialMode);
       // A returning teacher signs in with a password — land on that form, not the magic link.
       setUsePassword(isTeacher && initialMode === 'signin' && !preferCode);
-      setEmail('');
+      setEmail(initialEmail);
       setPassword('');
       setEmailError(null);
       setPasswordError(null);
@@ -109,7 +110,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
       setOtpCode('');
       setOtpCooldown(0);
     }
-  }, [isOpen, initialMode, isTeacher, preferCode]);
+  }, [isOpen, initialMode, isTeacher, preferCode, initialEmail]);
 
   // Escape is handled by useFocusTrap — only handle Tab here
   const handleKeyDown = useCallback((e: KeyboardEvent) => {

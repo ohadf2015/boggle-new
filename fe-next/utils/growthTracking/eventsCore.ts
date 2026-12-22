@@ -205,6 +205,9 @@ export type CoreGrowthEvent =
   // Edge gsi_render_timeout and this loss must stay out of the silence funnel.
   | 'auth_callback_no_session'
   | 'auth_link_recovery_shown'
+  // An emailed link landed on our page, then the person tapped Continue. A gap between them is mail scanners.
+  | 'auth_email_link_opened'
+  | 'auth_email_link_continued'
   | 'first_win_signup_shown'
   | 'first_win_signup_completed'
   | 'first_win_signup_dismissed'

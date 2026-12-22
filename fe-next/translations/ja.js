@@ -8825,7 +8825,9 @@ const ja = {
     "callback": {
       "completingSignIn": "サインイン中...",
       "takingTooLong": "予想より時間がかかっています。もう一度試しますか？",
-      "tryAgain": "もう一度試す"
+      "tryAgain": "もう一度試す",
+      "continueTitle": "あと1回タップでログイン完了",
+      "continueCta": "続ける"
     }
   },
   "consent": {

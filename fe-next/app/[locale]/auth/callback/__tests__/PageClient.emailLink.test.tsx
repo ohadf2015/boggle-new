@@ -31,7 +31,7 @@ vi.mock('@/utils/crossTabAuthSync', () => ({
   initCrossTabAuthSync: vi.fn(),
 }));
 
-import AuthCallbackPageClient from '../PageClient';
+import AuthCallbackPage from '../page';
 
 describe('auth callback: email link opened in another browser', () => {
   beforeEach(() => {
@@ -41,18 +41,36 @@ describe('auth callback: email link opened in another browser', () => {
     sessionStorage.clear();
   });
 
+  it('a mail scanner opening the link does not use it up', async () => {
+    query = 'token_hash=pkce_abc&type=email&next=%2Fen%2Fteacher';
+    render(<AuthCallbackPage />);
+    await screen.findByRole('button', { name: 'auth.callback.continueCta' });
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    expect(verifyOtp).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it('a Google sign-in or an older link comes straight through with no extra tap', () => {
+    query = 'code=abc&next=%2Fen%2Fteacher';
+    render(<AuthCallbackPage />);
+    expect(screen.queryByRole('button', { name: 'auth.callback.continueCta' })).toBeNull();
+  });
+
   it('signs the teacher in from a token_hash link without the original browser', async () => {
     query = 'token_hash=pkce_abc&type=magiclink&next=%2Fen%2Fteacher';
     verifyOtp.mockResolvedValue({ data: { session: { user: { id: 't1' } } }, error: null });
-    render(<AuthCallbackPageClient />);
+    render(<AuthCallbackPage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'auth.callback.continueCta' }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/teacher'));
+    expect(verifyOtp).toHaveBeenCalledTimes(1);
     expect(verifyOtp).toHaveBeenCalledWith({ token_hash: 'pkce_abc', type: 'magiclink' });
   });
 
   it('an expired or already-used link returns with its reason so the page can explain it', async () => {
     query = 'token_hash=pkce_abc&type=magiclink&next=%2Fen%2Fteacher';
     verifyOtp.mockResolvedValue({ data: { session: null }, error: { code: 'otp_expired', message: 'Email link is invalid or has expired' } });
-    render(<AuthCallbackPageClient />);
+    render(<AuthCallbackPage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'auth.callback.continueCta' }));
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/teacher?auth_error=true&reason=otp_expired'));
   });
 });

@@ -8879,7 +8879,9 @@ const he = {
     "callback": {
       "completingSignIn": "משלים התחברות...",
       "takingTooLong": "זה לוקח יותר זמן מהצפוי. לנסות שוב?",
-      "tryAgain": "נסו שוב"
+      "tryAgain": "נסו שוב",
+      "continueTitle": "עוד לחיצה אחת ונכנסים",
+      "continueCta": "המשך"
     }
   },
   "legal": {
