@@ -63,6 +63,13 @@ describe('AuthLinkRecovery', () => {
     expect(recallSignInEmail()).toBe('');
   });
 
+  it('clears an old address on the next visit, without waiting for a failed link', () => {
+    localStorage.setItem('lexi_sign_in_email', JSON.stringify({ email: 't@lexiclash.test', at: Date.now() - 2 * 60 * 60 * 1000 }));
+    query = '';
+    render(<AuthLinkRecovery />);
+    expect(localStorage.getItem('lexi_sign_in_email')).toBeNull();
+  });
+
   it('an unexplained failure keeps the normal sign-in form', async () => {
     query = 'auth_error=true&reason=access_denied';
     render(<AuthLinkRecovery />);

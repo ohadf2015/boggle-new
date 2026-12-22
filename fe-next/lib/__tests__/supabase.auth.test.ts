@@ -94,6 +94,16 @@ describe('signInWithMagicLink', () => {
     );
   });
 
+  it('a new code asked for after a failed link does not carry the old failure along', async () => {
+    mockLocation.pathname = '/en/education/access';
+    mockLocation.search = '?from=%2Fen%2Feducation%2Fclassroom-game&auth_error=true&reason=otp_expired';
+    mockAuth.signInWithOtp.mockResolvedValue({ data: {}, error: null });
+    await signInWithMagicLink('t@lexiclash.test');
+    const { emailRedirectTo } = mockAuth.signInWithOtp.mock.calls[0][0].options;
+    expect(new URL(emailRedirectTo).searchParams.get('next')).toBe('/en/education/access?from=%2Fen%2Feducation%2Fclassroom-game');
+    expect(decodeURIComponent(document.cookie)).not.toContain('otp_expired');
+  });
+
   it('preserves query string in next param', async () => {
     mockLocation.pathname = '/en/game';
     mockLocation.search = '?mode=ranked';

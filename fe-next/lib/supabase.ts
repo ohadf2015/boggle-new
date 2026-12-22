@@ -66,7 +66,11 @@ function getAuthNextPath(): string | null {
   if (typeof window === 'undefined') return null;
   const { pathname, search } = window.location;
   if (!pathname || pathname.includes('/auth/callback')) return null;
-  return pathname + (search || '');
+  if (!search?.includes('auth_error=')) return pathname + (search || '');
+  const params = new URLSearchParams(search);
+  params.delete('auth_error');
+  params.delete('reason');
+  return pathname + (params.size ? `?${params}` : '');
 }
 
 function appendNextParam(url: URL): string {

@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { PageLoader } from '@/components/ui/PageLoader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { emailLinkToken } from './emailLinkToken';
@@ -36,7 +37,7 @@ function Gate({ children }: { children: ReactNode }) {
 /** Mail scanners open links before people do, and opening one spent it. The link is now used on a tap. */
 export function EmailLinkGate({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<div className="flex flex-1 items-center justify-center"><PageLoader size="lg" /></div>}>
       <Gate>{children}</Gate>
     </Suspense>
   );

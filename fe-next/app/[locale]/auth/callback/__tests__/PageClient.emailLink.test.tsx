@@ -16,8 +16,9 @@ vi.mock('next/navigation', () => ({
 }));
 const getSession = vi.fn();
 const verifyOtp = vi.fn();
+const setSession = vi.fn();
 vi.mock('@/lib/supabase', () => ({
-  supabase: { auth: { getSession: (...a: unknown[]) => getSession(...a), exchangeCodeForSession: vi.fn(), verifyOtp: (...a: unknown[]) => verifyOtp(...a) } },
+  supabase: { auth: { getSession: (...a: unknown[]) => getSession(...a), exchangeCodeForSession: vi.fn(), setSession: (...a: unknown[]) => setSession(...a), verifyOtp: (...a: unknown[]) => verifyOtp(...a) } },
 }));
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k }) }));
 vi.mock('@/components/ui/PageLoader', () => ({ PageLoader: () => null }));
@@ -50,10 +51,31 @@ describe('auth callback: email link opened in another browser', () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it('a Google sign-in or an older link comes straight through with no extra tap', () => {
+  it('a Google sign-in or an older link comes straight through with no extra tap', async () => {
     query = 'code=abc&next=%2Fen%2Fteacher';
+    getSession.mockResolvedValue({ data: { session: { user: { id: 't1' } } } });
     render(<AuthCallbackPage />);
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/teacher'));
     expect(screen.queryByRole('button', { name: 'auth.callback.continueCta' })).toBeNull();
+  });
+
+  describe('a student confirming a corrected email', () => {
+    afterEach(() => window.history.replaceState(null, '', '/'));
+
+    it('lands signed in on their class', async () => {
+      query = 'next=%2Fen%2Fjoin%2FAB12CD';
+      window.history.replaceState(null, '', '/en/auth/callback?next=%2Fen%2Fjoin%2FAB12CD#access_token=a&refresh_token=r');
+      setSession.mockResolvedValue({ data: { session: { user: { id: 's1' } } }, error: null });
+      render(<AuthCallbackPage />);
+      await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/join/AB12CD'), { timeout: 5000 });
+    });
+
+    it('still gets back to their class when the link has expired', async () => {
+      query = 'next=%2Fen%2Fjoin%2FAB12CD';
+      window.history.replaceState(null, '', '/en/auth/callback?next=%2Fen%2Fjoin%2FAB12CD#error=access_denied&error_code=otp_expired');
+      render(<AuthCallbackPage />);
+      await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/join/AB12CD?auth_error=true&reason=otp_expired'), { timeout: 6000 });
+    }, 10000);
   });
 
   it('signs the teacher in from a token_hash link without the original browser', async () => {

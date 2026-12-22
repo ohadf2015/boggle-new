@@ -49,6 +49,7 @@ export function AuthLinkRecovery() {
 
   useEffect(() => {
     if (isAuthenticated) forgetSignInEmail();
+    else recallSignInEmail(); // drops an address older than an hour
   }, [isAuthenticated]);
 
   if (!open || isAuthenticated) return null;
