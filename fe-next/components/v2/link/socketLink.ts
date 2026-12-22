@@ -1,4 +1,5 @@
 import { io } from 'socket.io-client';
+import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
 import { createClient } from '@/utils/supabase/client';
 import { getSocketURL } from '@/utils/SocketContext';
 import type { HelloReply, Result } from '@/shared/v2/types';
@@ -23,7 +24,7 @@ export const dialServer: Dial = (device, on) => {
   socket.on('connect', on.up);
   socket.on('disconnect', (reason) => {
     on.down();
-    if (reason === 'io server disconnect') socket.connect();
+    if (reason === 'io server disconnect') redialSocket(socket);
   });
   // The server's "no" arrives with a message of its own; anything else is the network, and it keeps trying.
   socket.on('connect_error', (err) => (err.message === 'not-found' ? on.refused() : on.down()));
@@ -33,7 +34,7 @@ export const dialServer: Dial = (device, on) => {
 
   // Phones freeze a page in a pocket. Coming back, dial at once instead of waiting out the pause.
   const wake = () => {
-    if (document.visibilityState === 'visible' && !socket.connected) socket.connect();
+    if (document.visibilityState === 'visible') redialSocketNow(socket);
   };
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('online', wake);
