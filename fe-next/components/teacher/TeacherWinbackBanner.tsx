@@ -45,7 +45,7 @@ export function TeacherWinbackBanner({
     try {
       trackTeacherWinbackShown();
       trackGrowthEvent('iap_viewed', { product: 'teacher_pro', source: TEACHER_WINBACK_PLACEMENT, event_type: 'impression' });
-      beaconBillingBanner({ banner: 'winback', action: 'shown', locale: language });
+      beaconBillingBanner({ banner: 'winback', action: 'shown', trialEligible: true, trialSent: true, locale: language });
     } catch {
       /* analytics must never block the till */
     }
@@ -55,7 +55,7 @@ export function TeacherWinbackBanner({
     if (pending || !approved) return;
     try {
       trackTeacherWinbackClicked();
-      beaconBillingBanner({ banner: 'winback', action: 'clicked', locale: language });
+      beaconBillingBanner({ banner: 'winback', action: 'clicked', trialEligible: true, trialSent: true, locale: language });
     } catch {
       /* analytics must never block the till */
     }

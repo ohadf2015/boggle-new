@@ -10,16 +10,19 @@
  */
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { CLASS_LINK_AUTO_SRC, CLASS_LINK_CAMPAIGN } from './classLink';
+import { beaconClassLinkNudge } from './capWallBeacon';
 
 export type ClassLinkSource = 'teacher_home' | 'class_setup' | 'practice_run';
 export type ClassLinkResult = 'sent' | 'already' | 'failed';
 
 export function trackClassLinkShown(a: { classroomId: string; source: ClassLinkSource }): void {
   trackGrowthEvent('class_link_nudge_shown', { classroom_id: a.classroomId, source: a.source });
+  beaconClassLinkNudge({ action: 'shown', classroomId: a.classroomId, source: a.source });
 }
 
 export function trackClassLinkClicked(a: { classroomId: string; source: ClassLinkSource }): void {
   trackGrowthEvent('class_link_send_clicked', { classroom_id: a.classroomId, source: a.source });
+  beaconClassLinkNudge({ action: 'clicked', classroomId: a.classroomId, source: a.source });
 }
 
 export function trackClassLinkResult(a: { classroomId: string; source: ClassLinkSource; result: ClassLinkResult }): void {

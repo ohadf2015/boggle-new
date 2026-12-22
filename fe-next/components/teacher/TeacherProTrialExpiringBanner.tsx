@@ -10,6 +10,7 @@ import { TEACHER_PRO_CHECKOUT_PATH } from '@/components/education/TeacherProChec
 import { PRO_BANNER_CTA, ProBanner, ProShine } from './pro/ProBanner';
 import { TeacherProManageLink } from './TeacherProManageLink';
 import { TrialUsageRecap } from './pro/TrialUsageRecap';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 type Capture = (event: string, props?: Record<string, unknown>) => void;
 
@@ -63,7 +64,9 @@ export function TeacherProTrialExpiringBanner({
     shownRef.current = true;
     safeCapture('teacher_trial_expiring_shown', { days_remaining: daysRemaining });
     trackTeacherTrialBannerShown({ days_remaining: daysRemaining ?? 0, urgent: (daysRemaining ?? 0) <= 3 });
-  }, [isExpiring, isDismissed, daysRemaining]);
+    // Already on a card trial: the CTA links to the plan page, no new trial.
+    beaconBillingBanner({ banner: 'trialExpiring', action: 'shown', trialEligible: false, trialSent: false, locale: language });
+  }, [isExpiring, isDismissed, daysRemaining, language]);
 
   const handleDismiss = useCallback(() => {
     setIsDismissed(true);
@@ -103,6 +106,7 @@ export function TeacherProTrialExpiringBanner({
               } catch {
                 /* analytics must never block the money path */
               }
+              beaconBillingBanner({ banner: 'trialExpiring', action: 'clicked', trialEligible: false, trialSent: false, locale: language });
             }}
             className={PRO_BANNER_CTA}
           >

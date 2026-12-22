@@ -1,9 +1,11 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ProBanner } from './pro/ProBanner';
 import { TeacherProManageLink } from './TeacherProManageLink';
 import { TrialUsageRecap } from './pro/TrialUsageRecap';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 const DATE_LOCALE: Record<string, string> = {
   en: 'en-US', he: 'he-IL', sv: 'sv-SE', ja: 'ja-JP', es: 'es-ES', ru: 'ru-RU',
@@ -22,6 +24,10 @@ export function TeacherProTrialChargeSoonBanner({
   portalUrl: string | null;
 }) {
   const { t, language } = useLanguage();
+  useEffect(() => {
+    // Already on a card trial: the only action is the manage link.
+    beaconBillingBanner({ banner: 'chargeSoon', action: 'shown', trialEligible: false, trialSent: false, locale: language });
+  }, [language]);
   const parsed = chargeAt ? new Date(chargeAt) : null;
   const date =
     parsed && Number.isFinite(parsed.getTime())
@@ -42,6 +48,12 @@ export function TeacherProTrialChargeSoonBanner({
         </>
       }
       action={
+        <span
+          className="contents"
+          onClickCapture={() =>
+            beaconBillingBanner({ banner: 'chargeSoon', action: 'clicked', trialEligible: false, trialSent: false, locale: language })
+          }
+        >
         <TeacherProManageLink
           portalUrl={portalUrl}
           testId="teacher-pro-trial-charge-soon-cta"
@@ -49,6 +61,7 @@ export function TeacherProTrialChargeSoonBanner({
         >
           {t('teacher.subscription.trialManageCta')}
         </TeacherProManageLink>
+        </span>
       }
     />
   );

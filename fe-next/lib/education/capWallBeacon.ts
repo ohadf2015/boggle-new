@@ -5,7 +5,30 @@
  */
 import { TEACHER_UPGRADE_EVENT_PATH } from '@/lib/education/teacherProUpgradeBeacon';
 
-export type BillingBanner = 'pending_checkout' | 'winback' | 'trial';
+/**
+ * Dashboard billing banners. pending_checkout, winback and trial are the names
+ * first shipped; the rest are the selectTeacherBanner states.
+ */
+export const BILLING_BANNERS = [
+  'pending_checkout',
+  'winback',
+  'trial',
+  'reactivate',
+  'trialExpired',
+  'trialEnding',
+  'trialReminder',
+  'trialing',
+  'trialExpiring',
+  'chargeSoon',
+  'trialCanceled',
+  'paymentFailed',
+] as const;
+
+export type BillingBanner = (typeof BILLING_BANNERS)[number];
+
+export function isBillingBanner(value: unknown): value is BillingBanner {
+  return typeof value === 'string' && (BILLING_BANNERS as readonly string[]).includes(value);
+}
 
 function send(body: Record<string, unknown>): void {
   try {
@@ -52,12 +75,32 @@ export function beaconClassLimitModal(args: {
 export function beaconBillingBanner(args: {
   banner: BillingBanner;
   action: 'shown' | 'clicked';
+  /** The teacher can still start the Polar trial. */
+  trialEligible: boolean;
+  /** This banner's main button asks checkout for the trial. */
+  trialSent: boolean;
   locale?: string | null;
 }): void {
   send({
     event: args.action === 'shown' ? 'billing_banner_shown' : 'billing_banner_clicked',
     banner: args.banner,
     placement: `dashboard_${args.banner}`,
+    trial_eligible: args.trialEligible,
+    trial_sent: args.trialSent,
     locale: args.locale,
+  });
+}
+
+/** Consent-free twin of the class-link nudge client events. Never sends the join code. */
+export function beaconClassLinkNudge(args: {
+  action: 'shown' | 'clicked';
+  classroomId: string;
+  source: string;
+}): void {
+  send({
+    event: args.action === 'shown' ? 'class_link_nudge_shown' : 'class_link_send_clicked',
+    placement: `class_link_${args.source}`,
+    classroom_id: args.classroomId,
+    source: args.source,
   });
 }

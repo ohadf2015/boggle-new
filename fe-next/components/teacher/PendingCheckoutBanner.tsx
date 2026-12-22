@@ -128,9 +128,12 @@ export function PendingCheckoutBanner({
     });
   }, [unpaidReturn, startedAt, mode]);
 
+  // Resume asks for the trial only when `trial`; a teacher who never used one can still get it.
+  const trialEligible = trialUsed !== true && accessTrialEnded !== true;
+
   useEffect(() => {
-    beaconBillingBanner({ banner: 'pending_checkout', action: 'shown' });
-  }, []);
+    beaconBillingBanner({ banner: 'pending_checkout', action: 'shown', trialEligible, trialSent: trial });
+  }, [trialEligible, trial]);
 
   const handleResume = useCallback(async () => {
     if (pending) return;
@@ -139,7 +142,7 @@ export function PendingCheckoutBanner({
       return;
     }
     trackGrowthEvent('pending_checkout_clicked', { mode, placement: PENDING_CHECKOUT_PLACEMENT });
-    beaconBillingBanner({ banner: 'pending_checkout', action: 'clicked', locale: language });
+    beaconBillingBanner({ banner: 'pending_checkout', action: 'clicked', trialEligible, trialSent: trial, locale: language });
     signal({ event: 'pending_checkout_clicked', mode, placement: PENDING_CHECKOUT_PLACEMENT });
     setPending(true);
     try {
@@ -162,7 +165,7 @@ export function PendingCheckoutBanner({
     } finally {
       setPending(false);
     }
-  }, [pending, language, t, trial, mode]);
+  }, [pending, language, t, trial, mode, trialEligible]);
 
   const pickReason = async (reason: CheckoutAbandonReason) => {
     if (reasonPending || answered) return;

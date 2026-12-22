@@ -1,10 +1,12 @@
 'use client';
 
+import { useEffect } from 'react';
 import { CreditCard, ExternalLink } from 'lucide-react';
 import { billingPortalPath, polarPaymentUpdateUrl } from '@/lib/education/billingPortal';
 import { trackRecoveryClicked } from '@/lib/education/proFunnelTelemetry';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { PRO_BANNER_CTA, ProBanner } from './pro/ProBanner';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 export interface PaymentFailedBannerProps {
   /** Polar customer portal (update card in one step). Null when the status read could not mint one. */
@@ -32,6 +34,10 @@ export function PaymentFailedBanner({ portalUrl, stillPro }: PaymentFailedBanner
   const deepLink = portalUrl ? polarPaymentUpdateUrl(portalUrl) : null;
   const href = deepLink || portalUrl || `${billingPortalPath(language)}&intent=update-card`;
   const external = Boolean(deepLink || portalUrl);
+  useEffect(() => {
+    // A paying teacher updating a card: no trial involved.
+    beaconBillingBanner({ banner: 'paymentFailed', action: 'shown', trialEligible: false, trialSent: false, locale: language });
+  }, [language]);
   return (
     <ProBanner
       testId="payment-failed-banner"
@@ -48,7 +54,10 @@ export function PaymentFailedBanner({ portalUrl, stillPro }: PaymentFailedBanner
           target={external ? '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
           className={PRO_BANNER_CTA}
-          onClick={() => trackRecoveryClicked({ surface: 'payment_failed_banner' })}
+          onClick={() => {
+            trackRecoveryClicked({ surface: 'payment_failed_banner' });
+            beaconBillingBanner({ banner: 'paymentFailed', action: 'clicked', trialEligible: false, trialSent: false, locale: language });
+          }}
         >
           {label}
           {external ? <ExternalLink className="size-4" aria-hidden="true" /> : null}

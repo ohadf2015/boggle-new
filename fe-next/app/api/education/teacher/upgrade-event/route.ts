@@ -9,6 +9,7 @@ import {
   recordTeacherTrialFunnelStep,
   TEACHER_TRIAL_PAYWALL_VIEWED_EVENT,
 } from '@/lib/education/teacherTrialFunnel';
+import { isBillingBanner } from '@/lib/education/capWallBeacon';
 
 /**
  * POST /api/education/teacher/upgrade-event
@@ -33,6 +34,8 @@ export async function POST(request: NextRequest) {
       trial_eligible?: unknown;
       trial_sent?: unknown;
       banner?: unknown;
+      classroom_id?: unknown;
+      source?: unknown;
     } = {};
 
     try {
@@ -50,7 +53,10 @@ export async function POST(request: NextRequest) {
     const locale = typeof body.locale === 'string' ? body.locale : null;
     const trialEligible = body.trial_eligible === true;
     const trialSent = body.trial_sent === true;
-    const banner = typeof body.banner === 'string' ? body.banner : null;
+    // Allowlist: an unknown banner name is stored as null rather than as free text.
+    const banner = isBillingBanner(body.banner) ? body.banner : null;
+    const classroomId = typeof body.classroom_id === 'string' ? body.classroom_id.slice(0, 64) : null;
+    const source = typeof body.source === 'string' ? body.source.slice(0, 64) : null;
 
     let isTestAccount = false;
     if (user) {
@@ -92,6 +98,27 @@ export async function POST(request: NextRequest) {
       }
     } else if (event === 'teacher_pro_upgrade_clicked') {
       emitTeacherProUpgradeClicked(payload);
+    } else if (event === 'class_link_nudge_shown' || event === 'class_link_send_clicked') {
+      const distinctId = user?.id || 'anonymous-teacher';
+      captureEduServerEvents([{
+        distinctId,
+        event,
+        properties: {
+          placement,
+          classroom_id: classroomId,
+          source,
+          is_test_account: isTestAccount,
+          teacher_id: user?.id ?? null,
+        },
+      }]);
+      const admin = createAdminClient();
+      if (admin && user && !isTestAccount) {
+        await admin.from('subscription_events').insert({
+          user_id: user.id,
+          event_type: event,
+          payload: { placement, classroom_id: classroomId, source },
+        });
+      }
     } else if (
       event === 'class_limit_modal_shown' ||
       event === 'class_limit_modal_clicked' ||
