@@ -23331,7 +23331,11 @@ const en = {
       "moreFromRound": "More from this round",
       "backToResults": "Back to results",
       "saveTitle": "Keep your place for next class",
-      "saveBody": "Sign in with Google. This score stays yours."
+      "saveBody": "Sign in with Google. This score stays yours.",
+      "existsTitle": "You already have an account",
+      "existsLive": "This Google account is already on LexiClash. Your score from today stays on your teacher's list under the name you used here. You can sign in when you leave the game.",
+      "laterLive": "Google opens on its own page and would take you out of the game. We'll ask again when you leave.",
+      "existsAfter": "Sign in with Google to open it. The score from this class stays on your teacher's list as {name} and won't move to your account."
     }
   }
   // @eduLiveRoom:end

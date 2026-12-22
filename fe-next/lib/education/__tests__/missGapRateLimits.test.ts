@@ -7,10 +7,8 @@
  * on `${ip}:${endpoint}` — which is the whole school behind one NAT, not one
  * student. A period where 30 students finish is 30 completions from ONE ip.
  *
- * Worse than the 429: `lib/apiRateLimit.ts` blocks an IP for five minutes once
- * a window goes past `maxRequests * 2`, and that block applies to every API
- * route. An honest class finishing its homework could lock the school out of
- * the app. So the budget is sized off a class, with room for the replay button.
+ * Worse than the 429: `lib/apiRateLimit.ts` blocks an IP from that endpoint for
+ * five minutes once a window goes past `maxRequests * 2`. So the budget is sized off a class, with room for the replay button.
  */
 import { describe, it, expect } from 'vitest';
 import {
@@ -39,11 +37,10 @@ describe('miss-gap rate limits', () => {
   });
 
   /**
-   * The five-minute IP block is the real hazard: it is app-wide, not endpoint
-   * scoped. Doubling the class-size budget keeps an honest class two full
+   * The five-minute IP block is the real hazard. Doubling the class-size budget keeps an honest class two full
    * classes away from the block threshold even if every student replays.
    */
-  it('keeps an honest class clear of the app-wide IP block', () => {
+  it('keeps an honest class clear of the five-minute IP block', () => {
     const blockAt = MISS_GAP_COMPLETE_RATE_LIMIT.maxRequests * IP_BLOCK_MULTIPLIER;
     const classWithReplays = MISS_GAP_MAX_CLASS_SIZE * 2;
     expect(classWithReplays).toBeLessThan(blockAt);

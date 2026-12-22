@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   generateOneTapNonce,
   exchangeGoogleOneTapCredential,
@@ -96,6 +96,46 @@ describe('exchangeGoogleOneTapCredential', () => {
     expect(result).toEqual({ success: false, error: 'Manual linking is disabled' });
   });
 
+  describe('when that Google account already has its own LexiClash account', () => {
+    const taken = { message: 'Identity is already linked to another user', code: 'identity_already_exists' };
+    const guestAuth = () => ({
+      getSession: vi.fn().mockResolvedValue({ data: { session: { user: { is_anonymous: true } } } }),
+      linkIdentity: vi.fn().mockResolvedValue({ data: { session: null }, error: taken }),
+      signInWithIdToken: vi.fn().mockResolvedValue({ data: { session: { access_token: 'own' } }, error: null }),
+    });
+    const at = (pathname: string, save: string | null = null) => {
+      vi.stubGlobal('window', { location: { pathname }, dispatchEvent: vi.fn() });
+      const store = new Map(save ? [['lc_class_save', save]] : []);
+      vi.stubGlobal('sessionStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
+      return store;
+    };
+    afterEach(() => vi.unstubAllGlobals());
+
+    it.each(['/en/education/live', '/he/multiplayer'])('keeps the guest in the room on %s and remembers to ask later', async (path) => {
+      const store = at(path);
+      const auth = guestAuth();
+      const result = await exchangeGoogleOneTapCredential('t', 'n', auth);
+      expect(result).toMatchObject({ success: false, accountExists: true });
+      expect(auth.signInWithIdToken).not.toHaveBeenCalled();
+      expect(store.get('lc_class_save')).toBe('exists');
+    });
+
+    it('says so before swapping accounts when the guest was told the score would come along', async () => {
+      const store = at('/en/student', 'later');
+      const auth = guestAuth();
+      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toMatchObject({ accountExists: true });
+      expect(auth.signInWithIdToken).not.toHaveBeenCalled();
+      expect(store.get('lc_class_save')).toBe('exists');
+    });
+
+    it('signs them in to that account once they are out of the room and know', async () => {
+      at('/en/student', 'exists');
+      const auth = guestAuth();
+      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toEqual({ success: true });
+      expect(auth.signInWithIdToken).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it('returns the error message when Supabase rejects the token', async () => {
     const signInWithIdToken = vi
       .fn()
@@ -135,7 +175,7 @@ describe('createOneTapCallback', () => {
     await cb({ credential: 'tok-1' });
 
     expect(onSuccess).not.toHaveBeenCalled();
-    expect(onError).toHaveBeenCalledWith('bad token');
+    expect(onError).toHaveBeenCalledWith('bad token', undefined);
   });
 
   it('ignores a response with no credential', async () => {

@@ -21,11 +21,13 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useStudentClassroom } from '@/hooks/useStudentClassroom';
 import { EducationShell } from '@/components/education/shell/EducationShell';
 import { StudentRouteLoader } from '@/components/student/StudentRouteLoader';
+import { ClassSaveSheet } from '@/components/student/ClassSaveSheet';
 import { AcademyHub } from '@/components/student/academy/AcademyHub';
 import { resolveStudentDisplayName } from '@/lib/education/studentDisplayName';
 import { isTeacherProfile } from '@/lib/education/teacherRole';
 import { endTeacherStudentMode, readTeacherStudentMode } from '@/lib/education/teacherStudentMode';
 import { StudentView as TeacherStudentHub } from '@/components/teacher/classroom/TeacherStudentView';
+import { clearClassSave } from '@/lib/education/classSave';
 import { signOut } from '@/lib/supabase';
 
 /**
@@ -143,24 +145,28 @@ export default function StudentPageClient() {
   // Dark-only game surface: the Academy owns the whole viewport (no shell
   // scroll region, no header) so nothing on it can scroll.
   return (
-    <AcademyHub
-      userId={user.id}
-      studentName={studentName}
-      classroomId={classroomId ?? null}
-      classroomName={classroom?.name ?? null}
-      classrooms={classrooms}
-      onSelectClassroom={selectClassroom}
-      level={level}
-      avatarConfig={(profileFields.avatar_config ?? null) as never}
-      profileXp={Number(profileFields.total_xp) || 0}
-      isGuest={!!user.is_anonymous}
-      classroomLoading={!!classroomLoading}
-      onSignOut={async () => {
-        // Shared-device escape: sign the device-bound guest out so the next
-        // student is not mistaken for this one.
-        await signOut();
-        router.push(`/${language}/student/join`);
-      }}
-    />
+    <>
+      <AcademyHub
+        userId={user.id}
+        studentName={studentName}
+        classroomId={classroomId ?? null}
+        classroomName={classroom?.name ?? null}
+        classrooms={classrooms}
+        onSelectClassroom={selectClassroom}
+        level={level}
+        avatarConfig={(profileFields.avatar_config ?? null) as never}
+        profileXp={Number(profileFields.total_xp) || 0}
+        isGuest={!!user.is_anonymous}
+        classroomLoading={!!classroomLoading}
+        onSignOut={async () => {
+          // Shared-device escape: sign the device-bound guest out so the next
+          // student is not mistaken for this one.
+          await signOut();
+          clearClassSave();
+          router.push(`/${language}/student/join`);
+        }}
+      />
+      <ClassSaveSheet isGuest={!!user.is_anonymous} studentName={studentName} />
+    </>
   );
 }

@@ -8,6 +8,7 @@ import { captureUserLoggedOut } from '@/utils/authAnalytics';
 import { locales } from './i18n';
 import { isNative } from '@/utils/platform';
 import { nativeOAuthNext, rememberAuthOrigin } from '@/lib/navigation/authReturnPath';
+import { readClassSave } from '@/lib/education/classSave';
 import { latchOAuthProvider } from '@/lib/auth/oauthProviderLatch';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -94,6 +95,14 @@ export async function signInWithGoogle() {
     ? nativeCallbackUrl(getCurrentLocale())
     : appendNextParam(new URL(`/${locale}/auth/callback`, window.location.origin));
   latchOAuthProvider('google');
+
+  // A class guest keeps their score only if Google is added to the user they already are.
+  if (!isNative() && readClassSave() !== 'exists') {
+    const { data } = await supabase.auth.getSession();
+    if (data.session?.user?.is_anonymous) {
+      return supabase.auth.linkIdentity({ provider: 'google', options: { redirectTo: redirectUrl } });
+    }
+  }
 
   return supabase.auth.signInWithOAuth({
     provider: 'google',

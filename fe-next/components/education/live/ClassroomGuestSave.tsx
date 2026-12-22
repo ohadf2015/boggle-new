@@ -7,13 +7,15 @@
  * this round" fold, so a student who just played never sees it. This card
  * sits on the results screen itself. The Google button links the identity
  * onto this same user (see exchangeGoogleOneTapCredential) — it does not
- * open a second account and drop the class.
+ * open a second account and drop the class. When it can't be done from inside
+ * the room, the card says why and ClassSaveSheet offers it after they leave.
  */
 import { useEffect, useRef, useState } from 'react';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { GOOGLE_AUTH_FAILED_EVENT } from '@/lib/auth/googleOneTap';
+import { noteClassSave, readClassSave, type ClassSave } from '@/lib/education/classSave';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 
 const SOURCE = 'classroom_results';
@@ -24,6 +26,7 @@ export function ClassroomGuestSave() {
   const anonymous = !loading && !!user && user.is_anonymous === true;
   const shown = useRef(false);
   const [failed, setFailed] = useState(false);
+  const [waiting, setWaiting] = useState<ClassSave | null>(null);
 
   useEffect(() => {
     if (!anonymous || shown.current) return;
@@ -31,9 +34,15 @@ export function ClassroomGuestSave() {
     trackGrowthEvent('signup_prompt_shown', { source: SOURCE, surface: SOURCE, trigger: SOURCE });
   }, [anonymous]);
 
+  useEffect(() => { setWaiting(readClassSave()); }, []);
+
   useEffect(() => {
     if (!anonymous) return;
-    const onFail = () => {
+    const onFail = (e: Event) => {
+      if ((e as CustomEvent<{ accountExists?: true }>).detail?.accountExists) {
+        setWaiting('exists');
+        return;
+      }
       setFailed(true);
       void import('@/components/NeoToast').then(({ neoErrorToast }) => {
         neoErrorToast(t('errors.signInFailedRetry'));
@@ -45,19 +54,31 @@ export function ClassroomGuestSave() {
 
   if (!anonymous) return null;
 
+  const title = t(waiting === 'exists' ? 'eduLiveRoom.studentResults.existsTitle' : 'eduLiveRoom.studentResults.saveTitle');
+  const body = waiting === 'exists' ? 'eduLiveRoom.studentResults.existsLive'
+    : waiting === 'later' ? 'eduLiveRoom.studentResults.laterLive'
+    : failed ? 'errors.signInFailedRetry'
+    : 'eduLiveRoom.studentResults.saveBody';
+
   return (
     <section
       data-testid="classroom-guest-save"
-      aria-label={t('eduLiveRoom.studentResults.saveTitle')}
+      aria-label={title}
       className="flex w-full max-w-xl flex-col gap-2 rounded-neo-lg border-[3px] border-edu-line bg-edu-surface p-3 shadow-hard"
     >
       <h2 className="font-neo-display text-lg font-black leading-tight text-edu-ink">
-        {t('eduLiveRoom.studentResults.saveTitle')}
+        {title}
       </h2>
-      <p className="font-neo-body text-sm font-bold leading-snug text-edu-ink/80">
-        {failed ? t('errors.signInFailedRetry') : t('eduLiveRoom.studentResults.saveBody')}
+      <p role="status" className="font-neo-body text-sm font-bold leading-snug text-edu-ink/80">
+        {t(body)}
       </p>
-      <GoogleSignInButton analyticsSource={SOURCE} className="w-full" />
+      {!waiting && (
+        <GoogleSignInButton
+          analyticsSource={SOURCE}
+          className="w-full"
+          onRedirect={() => { noteClassSave('later'); setWaiting('later'); }}
+        />
+      )}
     </section>
   );
 }

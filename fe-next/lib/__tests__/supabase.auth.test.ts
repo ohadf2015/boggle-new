@@ -19,7 +19,8 @@ const { mockAuth } = vi.hoisted(() => ({
     signInWithPassword: vi.fn(),
     signUp: vi.fn(),
     signOut: vi.fn(),
-    getSession: vi.fn(),
+    getSession: vi.fn(async () => ({ data: { session: null as unknown } })),
+    linkIdentity: vi.fn(),
     getUser: vi.fn(),
   },
 }));
@@ -174,6 +175,20 @@ describe('signInWithGoogle', () => {
       provider: 'google', options: { redirectTo: 'https://www.lexiclash.live/en/auth/callback?next=%2Fen%2Fmultiplayer' },
     });
     expect(sessionStorage.getItem('lexiclash_oauth_provider_pending')).toBe('google');
+  });
+
+  it('adds Google to a class guest so the score stays theirs, unless that account already exists', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user: { is_anonymous: true } } } });
+    mockAuth.linkIdentity.mockResolvedValue({ data: {}, error: null });
+    await signInWithGoogle();
+    expect(mockAuth.linkIdentity).toHaveBeenCalledTimes(1);
+    expect(mockAuth.signInWithOAuth).not.toHaveBeenCalled();
+
+    sessionStorage.setItem('lc_class_save', 'exists');
+    await signInWithGoogle();
+    expect(mockAuth.signInWithOAuth).toHaveBeenCalledTimes(1);
+    sessionStorage.removeItem('lc_class_save');
+    mockAuth.getSession.mockResolvedValue({ data: { session: null } });
   });
 });
 

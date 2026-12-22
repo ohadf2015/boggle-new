@@ -10,6 +10,6 @@ export const RATE_LIMITS = {
   lobbyEmote: { points: 2, duration: 1, description: 'Lobby face emotes per second' },
   roomCreate: { points: 1, duration: 10, description: 'Room creation per 10 seconds' },
   default: { points: 50, duration: 10, description: 'Default socket events per 10 seconds' },
-  http: { points: 600, duration: 60, description: 'HTTP API requests per minute (per IP, global). Raised from 100 — modern SPA fan-out (profile/stats/ranked/streak/chest/leaderboard polls) plus carrier-NAT shared IPs were tripping the old 100/min ceiling. Hot endpoints (leaderboard GETs) are skipped entirely in httpRateLimitMiddleware.' },
-  connection: { points: 20, duration: 60, description: 'Socket connections per IP per minute' },
+  http: { points: 2400, duration: 60, description: 'HTTP API requests per minute (per IP, global). One student going from the join page into a live room makes about 21, and two classes of 40 can share one school IP. Hot endpoints (leaderboard GETs) are skipped entirely in httpRateLimitMiddleware.' },
+  connection: { points: 300, duration: 60, description: 'Socket connections per IP per minute. A school is one IP: must stay above the 250 seats one address may hold (server/connectionGate.ts), so everyone it seats can come back after a deploy.' },
 } as const;

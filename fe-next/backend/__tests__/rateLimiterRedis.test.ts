@@ -1,5 +1,6 @@
 import { vi, type Mock, type MockInstance } from 'vitest';
 import { checkSocketRateLimit, checkConnectionRateLimit, httpRateLimitMiddleware } from '../middleware/rateLimiterRedis';
+import { RATE_LIMITS } from '../config/rateLimits';
 
 describe('rateLimiterRedis', () => {
   describe('checkSocketRateLimit', () => {
@@ -32,8 +33,7 @@ describe('rateLimiterRedis', () => {
 
     it('blocks excessive connections from same IP', async () => {
       const ip = '10.0.0.99';
-      // connection limit is 20/min per config
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < RATE_LIMITS.connection.points; i++) {
         await checkConnectionRateLimit(ip);
       }
       const result = await checkConnectionRateLimit(ip);
@@ -60,7 +60,7 @@ describe('rateLimiterRedis', () => {
 
       await middleware(req, res, next);
       expect(next).toHaveBeenCalled();
-      expect(headers['RateLimit-Limit']).toBe(600);
+      expect(headers['RateLimit-Limit']).toBe(RATE_LIMITS.http.points);
       expect(headers['RateLimit-Remaining']).toBeGreaterThanOrEqual(0);
     });
 
@@ -103,7 +103,7 @@ describe('rateLimiterRedis', () => {
       const next = vi.fn();
       await middleware(req, res, next);
       expect(next).toHaveBeenCalled();
-      expect(headers['RateLimit-Limit']).toBe(600);
+      expect(headers['RateLimit-Limit']).toBe(RATE_LIMITS.http.points);
     });
   });
 });

@@ -25,7 +25,7 @@ import { clearHostCreateRefusal, setHostCreateRefusal } from './hostCreateRefusa
 import { clearSession } from '@/utils/session';
 import { waitForSignedInUser } from './classroomHostSignIn';
 import type { Language, Avatar, RoomVisibility } from '@/shared/types/game';
-import { redialSocket } from '@/lib/multiplayer/redialSocket';
+import { isRefusedByServer, redialSocket } from '@/lib/multiplayer/redialSocket';
 import { accessToken } from '@/utils/supabase/bearerHeader';
 
 // How long to wait for a cold socket before giving up. Was 5s, which a phone
@@ -34,6 +34,8 @@ import { accessToken } from '@/utils/supabase/bearerHeader';
 // their first 24 hours. The wait is not idle time for the player: the pending
 // state is shown before it starts.
 const SOCKET_CONNECT_TIMEOUT_MS = 12_000;
+// A refused socket is redialled for us (lib/multiplayer/refusedRedial, 45s at most between tries), so the join waits for it.
+const REFUSED_SOCKET_TIMEOUT_MS = 50_000;
 
 function seatAvatar(
   profile: { avatar_config?: CustomAvatarConfig | null } | null,
@@ -179,10 +181,22 @@ export function useMultiplayerJoin({
         const connected = await new Promise<boolean>((resolve) => {
           // 5s was too short for a cold mobile radio: 50 dead-socket taps from
           // 27 people in 11 days, 26 of them in their first 24 hours.
-          const onConnect = (): void => { clearTimeout(timeout); resolve(true); };
-          const timeout = setTimeout(() => { socket.off('connect', onConnect); resolve(false); }, SOCKET_CONNECT_TIMEOUT_MS);
+          const settle = (ok: boolean): void => {
+            clearTimeout(timeout);
+            socket.off('connect', onConnect);
+            socket.off('connect_error', onConnectError);
+            resolve(ok);
+          };
+          const onConnect = (): void => settle(true);
+          const onConnectError = (): void => {
+            if (!isRefusedByServer(socket)) return;
+            clearTimeout(timeout);
+            timeout = setTimeout(() => settle(false), REFUSED_SOCKET_TIMEOUT_MS);
+          };
+          let timeout = setTimeout(() => settle(false), SOCKET_CONNECT_TIMEOUT_MS);
           socket.once('connect', onConnect);
-          if (socket.connected) { clearTimeout(timeout); socket.off('connect', onConnect); resolve(true); }
+          socket.on('connect_error', onConnectError);
+          if (socket.connected) settle(true);
         });
         if (!connected) {
           releaseInFlight();

@@ -27,6 +27,7 @@ import {
 import { LoadingUI } from './CallbackLoadingUI';
 import { clearSupabaseAuthData } from './clearSupabaseAuthData';
 import { isBareCallbackVisit } from './noSessionReport';
+import { isIdentityTaken, noteClassSave } from '@/lib/education/classSave';
 import { callbackFailureReason, emailLinkToken } from './emailLinkToken';
 import { reportCallbackNoSession } from './reportCallbackNoSession';
 import { clearOAuthProvider } from '@/lib/auth/oauthProviderLatch';
@@ -235,8 +236,12 @@ function AuthCallbackContent(): React.JSX.Element {
           });
           broadcastAuthFailed(errorMessage);
           reportCallbackNoSession();
-          safeRedirect(failureHref(callbackFailureReason(window.location.search, window.location.hash) ?? oauthError));
-          return;
+          const reason = callbackFailureReason(window.location.search, window.location.hash) ?? oauthError;
+          if (isIdentityTaken({ code: reason, message: errorMessage })) {
+            noteClassSave('exists');
+            return safeRedirect(`/${locale}/student`);
+          }
+          return safeRedirect(failureHref(reason));
         }
 
         const emailLink = emailLinkToken(searchParams);
@@ -258,12 +263,13 @@ function AuthCallbackContent(): React.JSX.Element {
           return;
         }
 
-        // IMPORTANT: Check for existing session FIRST with retry
-        // This handles the case where another tab already completed the auth
-        // Retry mechanism handles cookie sync timing issues across tabs
+        const code = searchParams.get('code');
+
+        // Check for an existing session FIRST, with retries: another tab may have completed the auth.
+        // A class guest's session is not that one: their code is still to be exchanged.
         for (let attempt = 0; attempt < 5; attempt++) {
           const { data: existingSession } = await supabase.auth.getSession();
-          if (existingSession?.session) {
+          if (existingSession?.session && !(code && existingSession.session.user.is_anonymous)) {
             logger.log(`Auth callback: Session already exists (attempt ${attempt + 1}), redirecting`);
             await redirectWithRole(existingSession.session.user.id, next, isDefault);
             return;
@@ -273,9 +279,6 @@ function AuthCallbackContent(): React.JSX.Element {
             await new Promise(resolve => setTimeout(resolve, 400));
           }
         }
-
-        // Check for PKCE code in query params (from server redirect)
-        const code = searchParams.get('code');
 
         if (code) {
           // CROSS-TAB COORDINATION: Check if another tab is handling this code

@@ -1,4 +1,4 @@
-import { redialSocket } from '@/lib/multiplayer/redialSocket';
+import { isRefusedByServer, redialSocket } from '@/lib/multiplayer/redialSocket';
 import { sendTeacherControl } from '@/lib/education/sendTeacherControl';
 /**
  * Socket.IO connection and event handling for multiplayer games
@@ -239,13 +239,11 @@ export function useMultiplayerSocket(
     const onDisconnect = (reason: string) => {
       logger.log('[SOCKET.IO] Disconnected:', reason);
       setIsConnected(false);
-
-      if (reason === 'io server disconnect') {
-        redialSocket(socketInstance);
-      }
     };
 
     const onConnectError = (error: Error) => {
+      // SocketProvider retries a refusal and reports it once, if it never gets in.
+      if (isRefusedByServer(socketInstance)) return;
       logger.error('[SOCKET.IO] Connection error:', error.message);
       captureSocketError(error, {
         event: 'connect_error',

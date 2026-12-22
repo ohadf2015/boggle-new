@@ -31,6 +31,8 @@ interface GoogleSignInButtonProps {
   analyticsSource?: string;
   /** Runs on the tap itself, before Google opens, on every path (iframe, frame, redirect). */
   onIntent?: () => void;
+  /** Runs instead of the full-page redirect, for a surface the person must not be taken away from. */
+  onRedirect?: () => void;
 }
 
 /**
@@ -51,7 +53,7 @@ interface GoogleSignInButtonProps {
  * Shares the single global GIS init with the One Tap initializer; success
  * propagates via Supabase `SIGNED_IN`. Web-only (native uses the SDK).
  */
-export default function GoogleSignInButton({ className, width, analyticsSource, onIntent }: GoogleSignInButtonProps) {
+export default function GoogleSignInButton({ className, width, analyticsSource, onIntent, onRedirect }: GoogleSignInButtonProps) {
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID;
   const { language, t } = useLanguage();
   // Inert look-alike shown until GSI paints its own button, so the iframe swap
@@ -74,6 +76,8 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
   sourceRef.current = analyticsSource;
   const onIntentRef = useRef(onIntent);
   onIntentRef.current = onIntent;
+  const onRedirectRef = useRef(onRedirect);
+  onRedirectRef.current = onRedirect;
   const lastIntentAtRef = useRef(0);
   const redirectStartedRef = useRef(false);
 
@@ -81,6 +85,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
   // Bound to click: a pointerdown also starts every scroll of the sheet.
   const startRedirectFallback = useCallback(() => {
     if (redirectStartedRef.current || renderedRef.current) return;
+    if (onRedirectRef.current) { onRedirectRef.current(); return; }
     redirectStartedRef.current = true;
     const fail = (message: string, showToast = true) => {
       redirectStartedRef.current = false;
@@ -200,6 +205,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
           data-testid="google-signin-edge-fallback"
           onClick={() => {
             handlePromptClickIntent();
+            if (onRedirect) { onRedirect(); return; }
             void loadAuthClient()
               .then(({ signInWithGoogle }) => signInWithGoogle())
               .then((res) => {

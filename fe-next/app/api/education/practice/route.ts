@@ -5,6 +5,7 @@ import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import logger from '@/utils/logger';
 import { calculatePracticeXp, type PracticeSessionXp } from '@/backend/modules/educationXpManager';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
+import { CLASS_ADDRESS_LIMIT } from '@/lib/education/classAddressLimit';
 import { canStudentPracticeLesson } from '@/lib/education/lessonAccess';
 import { WORDCRAFT_SESSION_MODE } from '@/lib/education/wordcraftAssignment';
 import { findSatisfiedAssignment, stampAssignmentCompletion, stampAssignmentStartForLesson } from '@/lib/education/assignmentCompletion';
@@ -167,10 +168,7 @@ export async function GET(request: NextRequest) {
  * Start a new practice session
  */
 export async function POST(request: NextRequest) {
-  const limit = checkApiRateLimit(request, 'education-practice', {
-    maxRequests: 60,
-    windowMs: 60_000,
-  });
+  const limit = checkApiRateLimit(request, 'education-practice', CLASS_ADDRESS_LIMIT);
   if (!limit.success) return tooManyRequests(limit.retryAfter);
 
   try {
@@ -258,10 +256,7 @@ export async function POST(request: NextRequest) {
  * Update a practice session (progress, completion)
  */
 export async function PATCH(request: NextRequest) {
-  const limit = checkApiRateLimit(request, 'education-practice', {
-    maxRequests: 60,
-    windowMs: 60_000,
-  });
+  const limit = checkApiRateLimit(request, 'education-practice', CLASS_ADDRESS_LIMIT);
   if (!limit.success) return tooManyRequests(limit.retryAfter);
 
   try {
