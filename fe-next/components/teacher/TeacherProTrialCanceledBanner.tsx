@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import toast from 'react-hot-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { PRO_BANNER_CTA, ProBanner, ProShine } from './pro/ProBanner';
 import { TrialUsageRecap } from './pro/TrialUsageRecap';
 import { EDU_FOCUS } from '@/components/education/eduNeoStyles';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 const DATE_LOCALE: Record<string, string> = {
   en: 'en-US', he: 'he-IL', sv: 'sv-SE', ja: 'ja-JP', es: 'es-ES', ru: 'ru-RU',
@@ -129,6 +130,10 @@ export function ResumeProButton({ onResumed, className }: { onResumed: () => voi
 /** A card trial the teacher cancelled: Pro runs to the end date, nothing is charged. */
 export function TeacherProTrialCanceledBanner({ endsAt, onResumed, cancelReason }: { endsAt: string | null; onResumed: () => void; cancelReason?: string | null }) {
   const { t, language } = useLanguage();
+  useEffect(() => {
+    // Cancelled card trial: the action resumes the same trial, no new trial.
+    beaconBillingBanner({ banner: 'trialCanceled', action: 'shown', trialEligible: false, trialSent: false, locale: language });
+  }, [language]);
   return (
     <ProBanner
       testId="teacher-pro-trial-canceled"
@@ -149,7 +154,16 @@ export function TeacherProTrialCanceledBanner({ endsAt, onResumed, cancelReason 
           <CancelReasonChips initialReason={cancelReason ?? null} />
         </>
       }
-      action={<ResumeProButton onResumed={onResumed} />}
+      action={
+        <span
+          className="contents"
+          onClickCapture={() =>
+            beaconBillingBanner({ banner: 'trialCanceled', action: 'clicked', trialEligible: false, trialSent: false, locale: language })
+          }
+        >
+          <ResumeProButton onResumed={onResumed} />
+        </span>
+      }
     />
   );
 }

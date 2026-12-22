@@ -34,8 +34,8 @@ import { accessToken } from '@/utils/supabase/bearerHeader';
 // their first 24 hours. The wait is not idle time for the player: the pending
 // state is shown before it starts.
 const SOCKET_CONNECT_TIMEOUT_MS = 12_000;
-// A refused socket is redialled for us (lib/multiplayer/refusedRedial, 45s at most between tries), so the join waits for it.
-const REFUSED_SOCKET_TIMEOUT_MS = 50_000;
+// A refused socket is redialled for us, 65s later at most (lib/multiplayer/refusedRetry), so the join waits for it.
+const REFUSED_SOCKET_TIMEOUT_MS = 70_000;
 
 function seatAvatar(
   profile: { avatar_config?: CustomAvatarConfig | null } | null,

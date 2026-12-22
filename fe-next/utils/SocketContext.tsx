@@ -1,7 +1,7 @@
 'use client';
 
-import { createRefusedRedial } from '@/lib/multiplayer/refusedRedial';
-import { isRefusedByServer, redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
+import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
+import { retryRefusedSocket, type RefusedRetry } from '@/lib/multiplayer/refusedRetry';
 import { createContext, useContext, useEffect, useState, useCallback, useRef, ReactNode, useMemo } from 'react';
 import { io, Socket } from 'socket.io-client';
 import logger from '@/utils/logger';
@@ -83,6 +83,7 @@ let sharedSocketRefCount: number =
 /** Did the last handshake carry a JWT? A later sign-in must re-handshake if not. */
 let handshakeHadToken = false;
 let stopAuthUpgrade: (() => void) | null = null;
+let refusedRetry: RefusedRetry | null = null;
 
 function syncHMR() {
   if (process.env.NODE_ENV === 'development' && typeof globalThis !== 'undefined') {
@@ -186,6 +187,8 @@ export function getSharedSocket(): Socket {
       },
     });
 
+    // Before the first dial, so its connect_error listener runs ahead of the provider's.
+    refusedRetry = retryRefusedSocket(sharedSocketInstance);
     redialSocket(sharedSocketInstance);
     stopAuthUpgrade = watchSocketAuthUpgrade(sharedSocketInstance, () => handshakeHadToken);
   }
@@ -204,6 +207,8 @@ export function releaseSharedSocket(): void {
     logger.log('[SOCKET.IO] Cleaning up shared socket (no more references)');
     stopAuthUpgrade?.();
     stopAuthUpgrade = null;
+    refusedRetry?.stop();
+    refusedRetry = null;
     sharedSocketInstance.removeAllListeners();
     sharedSocketInstance.disconnect();
     sharedSocketInstance = null;
@@ -246,7 +251,6 @@ export function SocketProvider({ children }: SocketProviderProps) {
   // Pending jittered reconnect scheduled by a serverShutdown (deploy) — tracked
   // so we can cancel it on unmount and never fire connect() on a released socket.
   const shutdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const refusedRedialRef = useRef<ReturnType<typeof createRefusedRedial> | null>(null);
   // False until the FIRST successful connect. Distinguishes the initial connect
   // (lobby join handles it) from a reconnect (where we must re-emit `join` to
   // rebuild the server's wiped socket→game mapping after a restart/deploy).
@@ -259,7 +263,6 @@ export function SocketProvider({ children }: SocketProviderProps) {
       logger.log('[SOCKET.IO] Manual reconnection triggered');
       reconnectAttemptRef.current = 0;
       setConnectionError(null);
-      refusedRedialRef.current?.reset();
       redialSocketNow(socketInstance);
     }
   }, []);
@@ -269,18 +272,9 @@ export function SocketProvider({ children }: SocketProviderProps) {
     const socketInstance = getSharedSocket();
     socketRef.current = socketInstance;
 
-    const refusedRedial = createRefusedRedial(() => redialSocket(socketInstance));
-    refusedRedialRef.current = refusedRedial;
-    const giveUp = (message: string) => {
-      logger.error('[SOCKET.IO] Still refused after every retry:', message);
-      setIsServerUpdating(false);
-      setConnectionError(message);
-    };
-
     // Connection event handlers
     const handleConnect = () => {
       logger.log('[SOCKET.IO] Connected:', socketInstance.id);
-      refusedRedial.connected();
       setIsConnected(true);
       setIsReconnecting(false);
       setIsServerUpdating(false);
@@ -311,20 +305,12 @@ export function SocketProvider({ children }: SocketProviderProps) {
       setIsConnected(false);
 
       if (reason === 'io server disconnect') {
-        if (!refusedRedial.dropped()) giveUp(reason);
+        // Server disconnected us, try to reconnect
+        redialSocket(socketInstance);
       }
     };
 
     const handleConnectError = (error: Error) => {
-      if (isRefusedByServer(socketInstance)) {
-        const willRetry = refusedRedial.schedule();
-        logger.log('[SOCKET.IO] Server refused the connection:', error.message);
-        setConnectionError(error.message);
-        setIsConnected(false);
-        setIsReconnecting(willRetry);
-        if (!willRetry) giveUp(error.message);
-        return;
-      }
       // Use log for transient WebSocket errors (they auto-recover via polling fallback)
       // These are common during mobile connections or network hiccups
       // Fixes JAVASCRIPT-NEXTJS-1B and JAVASCRIPT-NEXTJS-1R (transient errors shouldn't spam Sentry)
@@ -338,7 +324,8 @@ export function SocketProvider({ children }: SocketProviderProps) {
       }
       setConnectionError(error.message);
       setIsConnected(false);
-      setIsReconnecting(false);
+      // A refusal with a redial booked is still "reconnecting": the other copy tells people to refresh.
+      setIsReconnecting(refusedRetry?.isWaiting() ?? false);
     };
 
     const handleReconnect = (attemptNumber: number) => {
@@ -516,7 +503,6 @@ export function SocketProvider({ children }: SocketProviderProps) {
         clearTimeout(bgTimerRef.current);
         bgTimerRef.current = null;
       }
-      refusedRedial.reset();
       // Cancel any pending deploy-reconnect so it can't fire connect() on a
       // socket we're about to release.
       if (shutdownTimerRef.current) {

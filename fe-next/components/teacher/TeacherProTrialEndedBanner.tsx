@@ -6,6 +6,7 @@ import { ProBanner } from './pro/ProBanner';
 import { TeacherProCheckoutButton } from '@/components/teacher/TeacherProCheckoutButton';
 import { TrialRecapLine, type TrialRecap } from '@/components/education/TrialRecapLine';
 import { trackTrialExpiredShown } from '@/lib/education/proFunnelTelemetry';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 import { KeepClassesSchoolQuoteLink } from '@/components/education/KeepClassesSchoolQuoteLink';
 import {
   DASHBOARD_TRIAL_ENDED_SCHOOL_QUOTE_PLACEMENT,
@@ -27,7 +28,9 @@ export function TeacherProTrialEndedBanner({ onDismiss, recap }: { onDismiss?: (
     } catch {
       /* analytics must never block the till */
     }
-  }, []);
+    // The Polar trial was used and ended: paid checkout only.
+    beaconBillingBanner({ banner: 'reactivate', action: 'shown', trialEligible: false, trialSent: false, locale: language });
+  }, [language]);
 
   return (
     <ProBanner
@@ -40,9 +43,16 @@ export function TeacherProTrialEndedBanner({ onDismiss, recap }: { onDismiss?: (
       dismissLabel={t('common.close')}
       dismissTestId="teacher-pro-trial-ended-dismiss"
       action={
-        <TeacherProCheckoutButton source="dashboard_trial_ended" testId="teacher-pro-trial-ended-cta">
-          {t('teacher.subscription.trialReactivateCta')}
-        </TeacherProCheckoutButton>
+        <span
+          className="contents"
+          onClickCapture={() =>
+            beaconBillingBanner({ banner: 'reactivate', action: 'clicked', trialEligible: false, trialSent: false, locale: language })
+          }
+        >
+          <TeacherProCheckoutButton source="dashboard_trial_ended" testId="teacher-pro-trial-ended-cta">
+            {t('teacher.subscription.trialReactivateCta')}
+          </TeacherProCheckoutButton>
+        </span>
       }
     >
       <TrialRecapLine recap={recap} className="mt-1 font-neo-body text-sm font-black text-edu-ink" />

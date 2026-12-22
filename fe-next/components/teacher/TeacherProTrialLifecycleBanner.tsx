@@ -13,6 +13,7 @@ import {
   trackTeacherTrialUpgradeClicked,
 } from '@/lib/education/proFunnelTelemetry';
 import { TEACHER_PRO_CHECKOUT_PATH } from '@/components/education/TeacherProCheckoutCta';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 import { PRO_BANNER_CTA, ProBanner, ProCountdownTile, ProShine } from './pro/ProBanner';
 import { TeacherProManageLink } from './TeacherProManageLink';
 
@@ -52,7 +53,9 @@ export function TeacherProTrialLifecycleBanner({
     if (daysLeft === null || shownRef.current) return;
     shownRef.current = true;
     trackTeacherTrialBannerShown({ days_remaining: daysLeft, urgent });
-  }, [daysLeft, urgent]);
+    // Already on a card trial: the CTA links to the plan page, no new trial.
+    beaconBillingBanner({ banner: 'trialing', action: 'shown', trialEligible: false, trialSent: false, locale: language });
+  }, [daysLeft, urgent, language]);
 
   const countdown = polarTrialCountdown(trialExpires, nowMs, language);
   const upgradeHref = `/${language}${TEACHER_PRO_CHECKOUT_PATH}?source=dashboard_trial_lifecycle`;
@@ -81,6 +84,7 @@ export function TeacherProTrialLifecycleBanner({
               } catch {
                 /* analytics must never block the money path */
               }
+              beaconBillingBanner({ banner: 'trialing', action: 'clicked', trialEligible: false, trialSent: false, locale: language });
             }}
             className={PRO_BANNER_CTA}
           >

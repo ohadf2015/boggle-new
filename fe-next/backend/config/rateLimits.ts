@@ -11,5 +11,8 @@ export const RATE_LIMITS = {
   roomCreate: { points: 1, duration: 10, description: 'Room creation per 10 seconds' },
   default: { points: 50, duration: 10, description: 'Default socket events per 10 seconds' },
   http: { points: 2400, duration: 60, description: 'HTTP API requests per minute (per IP, global). One student going from the join page into a live room makes about 21, and two classes of 40 can share one school IP. Hot endpoints (leaderboard GETs) are skipped entirely in httpRateLimitMiddleware.' },
-  connection: { points: 300, duration: 60, description: 'Socket connections per IP per minute. A school is one IP: must stay above the 250 seats one address may hold (server/connectionGate.ts), so everyone it seats can come back after a deploy.' },
+  connection: { points: 300, duration: 60, description: 'Socket connections per IP per minute. Raised from 20: a class or office shares one IP, a room seats 50, and a deploy makes everyone reconnect at once.' },
 } as const;
+
+/** Open sockets one IP may hold: four full rooms, and under half of the 500 the server takes. */
+export const MAX_CONNECTIONS_PER_IP = 200;

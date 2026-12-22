@@ -12,7 +12,7 @@ import { cleanupStaleGames, cleanupEmptyRooms, getActiveRooms } from '../backend
 import { broadcastActiveRooms } from '../backend/utils/socketHelpers';
 import { purgeStaleSocketEntries, getSocketMapSizes } from '../backend/modules/userManager';
 import { registerDuelHandlers } from '../backend/handlers/duel';
-import { registerConnectionGate } from './connectionGate';
+import { limitConnectionsPerIp, limitTotalConnections } from './connectionLimits';
 import { pruneSolverCaches } from '../backend/modules/boggleSolver';
 
 import type { Server as HttpServer } from 'http';
@@ -65,7 +65,9 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
     }
   });
 
-  registerConnectionGate(io, MAX_CONNECTIONS);
+  // Per address first, then the whole server. Sizes and reasons: connectionLimits.ts.
+  io.use(limitConnectionsPerIp(io));
+  io.use(limitTotalConnections(io, MAX_CONNECTIONS));
 
   // Authentication middleware — verify Supabase JWT if provided.
   // Guests (no token) are allowed but get no verifiedUserId.
