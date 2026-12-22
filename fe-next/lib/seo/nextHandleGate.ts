@@ -150,6 +150,7 @@ export const KNOWN_APP_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'tools',
   'u',
   'unsubscribe',
+  'v2',
   'vocabulary-games-for-middle-school',
   'word-blast-game',
   'word-craft',

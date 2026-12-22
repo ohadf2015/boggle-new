@@ -1,0 +1,48 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+type Handler = (...a: unknown[]) => void;
+const fake = vi.hoisted(() => ({ handlers: new Map<string, (...a: unknown[]) => void>(), socket: null as unknown as Record<string, unknown> }));
+vi.mock('socket.io-client', () => ({ io: () => fake.socket }));
+vi.mock('@/utils/supabase/client', () => ({ createClient: () => ({ auth: { getSession: async () => ({ data: { session: null } }) } }) }));
+vi.mock('@/utils/SocketContext', () => ({ getSocketURL: () => '' }));
+
+import { dialServer } from '../link/socketLink';
+
+const events = () => ({ up: vi.fn(), down: vi.fn(), refused: vi.fn(), view: vi.fn(), fx: vi.fn(), moved: vi.fn() });
+const fire = (name: string, ...a: unknown[]) => (fake.handlers.get(name) as Handler)(...a);
+
+describe('the live line', () => {
+  beforeEach(() => {
+    fake.handlers.clear();
+    fake.socket = { connected: false, active: false, on: (n: string, f: Handler) => fake.handlers.set(n, f), connect: vi.fn(), disconnect: vi.fn(), emit: vi.fn() };
+  });
+  afterEach(() => vi.clearAllMocks());
+
+  it('tells a closed door from a bad network', () => {
+    const on = events();
+    const link = dialServer('device', on);
+    fire('connect_error', new Error('websocket error'));
+    expect(on.down).toHaveBeenCalledTimes(1);
+    expect(on.refused).not.toHaveBeenCalled();
+    fire('connect_error', new Error('not-found'));
+    expect(on.refused).toHaveBeenCalledTimes(1);
+    link.close();
+  });
+
+  it('dials again when the server hangs up and when the phone wakes, but not after closing', () => {
+    const link = dialServer('device', events());
+    fire('disconnect', 'io server disconnect');
+    expect(fake.socket.connect).toHaveBeenCalledTimes(1);
+    window.dispatchEvent(new Event('online'));
+    expect(fake.socket.connect).toHaveBeenCalledTimes(2);
+    link.close();
+    window.dispatchEvent(new Event('online'));
+    expect(fake.socket.connect).toHaveBeenCalledTimes(2);
+  });
+
+  it('answers at once when there is no connection', async () => {
+    const link = dialServer('device', events());
+    await expect(link.act({ t: 'ready', on: true })).resolves.toEqual({ ok: false, why: 'gone' });
+    link.close();
+  });
+});

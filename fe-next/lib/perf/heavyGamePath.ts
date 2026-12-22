@@ -12,6 +12,7 @@ const HEAVY_GAME_PREFIXES = [
   '/challenge',
   '/brain',
   '/custom',
+  '/v2',
 ] as const;
 
 export function stripLocalePrefix(pathname: string): string {

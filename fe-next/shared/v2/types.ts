@@ -1,0 +1,143 @@
+/**
+ * LexiClash v2 multiplayer: what the server and the screens say to each other.
+ *
+ * One rule keeps joining, reconnecting and playing on the same path: the server
+ * always sends the WHOLE room as one player may see it (`RoomView`). A screen
+ * draws whatever view it holds. `Fx` are short-lived extras (a hop, a wave) that
+ * nobody misses if they get lost.
+ */
+import type { RarestView } from './rarest/types';
+
+export type V2Lang = 'en' | 'he';
+
+/** Longer than any seat list we draw well on a phone. */
+export const MAX_SEATS = 8;
+export const NAME_MAX = 14;
+export const CODE_RE = /^[A-Z2-9]{4}$/;
+
+/** Everything about how a character looks, as indexes into the client's lists. */
+export interface Look {
+  color: number;
+  hat: number;
+}
+export const LOOK_COLORS = 8;
+export const LOOK_HATS = 8;
+
+export const EMOTES = ['wave', 'laugh', 'love', 'wow', 'grr', 'dance'] as const;
+export type Emote = (typeof EMOTES)[number];
+
+export type PhaseName =
+  | 'lobby'
+  | 'countdown'
+  | 'clue'
+  | 'answer'
+  | 'reveal'
+  | 'standings'
+  | 'finale';
+
+export interface PhaseView {
+  name: PhaseName;
+  /** Server clock, ms. */
+  startedAt: number;
+  /** Null when the phase waits for people, not for the clock. */
+  endsAt: number | null;
+  /** 1-based; 0 outside a game. */
+  round: number;
+  rounds: number;
+}
+
+export interface SeatView {
+  id: string;
+  name: string;
+  look: Look;
+  bot: boolean;
+  connected: boolean;
+  ready: boolean;
+  score: number;
+  /** Games won in this room, kept across rematches. */
+  wins: number;
+  /** Joined while a game was running: plays from the next round. */
+  waiting: boolean;
+  /** Letters typed so far this round, so others can feel the pressure. */
+  typing: number;
+  locked: boolean;
+  x: number;
+  z: number;
+}
+
+export interface WarmLetter {
+  id: number;
+  ch: string;
+  x: number;
+  z: number;
+}
+
+/** The lobby toy: everybody runs around and collects the letters of one word. */
+export interface WarmView {
+  word: string;
+  /** Slots already filled, in word order. */
+  got: boolean[];
+  letters: WarmLetter[];
+  /** Words this room has built together. */
+  built: number;
+}
+
+export interface RoomView {
+  code: string;
+  lang: V2Lang;
+  game: 'rarest';
+  you: string;
+  /** Server clock when this view was made; the client lines its own clock up with it. */
+  now: number;
+  phase: PhaseView;
+  seats: SeatView[];
+  bots: number;
+  /** Set once somebody is ready: the game starts then, even if others are not. */
+  startsAt: number | null;
+  warm: WarmView | null;
+  rarest: RarestView | null;
+}
+
+export type Action =
+  | { t: 'ready'; on: boolean }
+  | { t: 'bots'; n: number }
+  | { t: 'look'; look: Look }
+  | { t: 'name'; name: string }
+  | { t: 'move'; x: number; z: number }
+  | { t: 'grab'; id: number }
+  | { t: 'emote'; e: Emote }
+  | { t: 'typing'; n: number }
+  | { t: 'answer'; word: string };
+
+export type Refusal =
+  | 'bad-request'
+  | 'not-now'
+  | 'too-short'
+  | 'no-fit'
+  | 'unknown'
+  | 'is-clue'
+  | 'locked'
+  | 'full'
+  | 'forbidden'
+  | 'gone';
+
+export type Result = { ok: true } | { ok: false; why: Refusal };
+
+export type Fx =
+  | { k: 'move'; id: string; x: number; z: number }
+  | { k: 'emote'; id: string; e: Emote }
+  | { k: 'typing'; id: string; n: number }
+  | { k: 'grab'; id: string; ch: string; slot: number; x: number; z: number }
+  | { k: 'cheer'; word: string }
+  | { k: 'drop'; id: string };
+
+export interface HelloRequest {
+  /** Empty: open a room of my own. */
+  code?: string;
+  name: string;
+  look: Look;
+  lang: V2Lang;
+}
+export type HelloReply =
+  | { ok: true; view: RoomView; /** The code asked for had no room, so this one was opened under it. */ reopened: boolean }
+  | { ok: false; why: Refusal };
