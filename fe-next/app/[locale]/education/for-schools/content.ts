@@ -137,7 +137,7 @@ const RU: ForSchoolsContent = {
     `Бесплатный план для класса — без карты и без ограничения по времени: до ${P.classes} классов по ${P.students} учеников и ${LIVE} живых игр с классом в месяц. Без входа для учеников и без рекламы на уроках, никогда. Доступны все живые режимы (${P.modes}) и ${P.languages} языков, включая иврит с поддержкой RTL. Нужно больше? Попробуйте Teacher Pro бесплатно ${P.days} дней (нужна карта, затем ${P.price}/мес, отмена в любой момент) или запросите расчёт для школы или кафедры.`,
   freeForeverTitle: 'Начните бесплатно — Teacher Pro за $9/мес, для школ и кафедр от $49 за учителя в год',
   freeForeverBody:
-    `Каждый учитель может начать с бесплатного плана, без карты и без ограничения по времени: живая игра для всего класса, все ${P.modes} игровых режимов, собственные списки слов, без рекламы — до ${P.classes} классов по ${P.students} учеников в каждом и ${LIVE} живых игр с классом в месяц. Teacher Pro (${P.price}/мес, сначала ${P.days} дней бесплатно, нужна карта) добавляет аналитику по классу, отчёты о прогрессе в PDF/CSV и неограниченное количество классов. Разворачиваете на весь класс или школу? План для школ и кафедр (${P.schoolPrice} за учителя в год) охватывает целый класс со всеми функциями Teacher Pro, плюс серии побед класса и приоритетную поддержку. Панель администратора, аналитика между классами, библиотеки учебных материалов и SSO — в нашей дорожной карте. Расскажите нам, что вам нужно, в форме ниже.`,
+    `Каждый учитель может начать с бесплатного плана, без карты и без ограничения по времени: живая игра для всего класса, все ${P.modes} игровых режимов, собственные списки слов, без рекламы — до ${P.classes} классов по ${P.students} учеников в каждом и ${LIVE} живых игр с классом в месяц. Teacher Pro (${P.price}/мес, сначала ${P.days} дней бесплатно, нужна карта) добавляет аналитику по классу, отчёты о прогрессе в PDF/CSV и неограниченное количество классов. План для школ и кафедр стоит ${P.schoolPrice} за учителя в год при подключении от ${P.schoolMin} учителей, оплата по счёту или заказу на закупку — запросите расчёт цены ниже. Панель администратора, аналитика между классами, библиотеки учебных материалов и SSO — в нашей дорожной карте. Расскажите нам, что вам нужно, в форме ниже.`,
   whyTitle: 'Почему школы выбирают LexiClash',
   why: [
     { title: 'Без входа для учеников', body: 'Ученики присоединяются к командной игре по коду — не нужно создавать аккаунты, не нужна регистрация класса перед началом игры, не нужно управлять данными учеников.' },
@@ -166,25 +166,25 @@ const RU: ForSchoolsContent = {
     { title: 'Библиотеки учебных материалов', body: 'В дорожной карте: отобранные наборы слов на нескольких языках, соответствующие вашей программе, на всех шести языках.' },
     { title: 'Единый вход (SSO)', body: 'В дорожной карте: Clever, ClassLink и вход через Google для простого развёртывания на уровне района. Расскажите нам, какой из них использует ваша школа.' },
   ],
-  leadTitle: 'Расскажите нам о своей школе',
+  leadTitle: 'Запросить цену для школы',
   leadIntro:
-    `Уже используете LexiClash в классе или разворачиваете его на всю школу или район? Расскажите нам, что вам нужно — мы свяжемся с вами по поводу школьного расчёта (${P.schoolPrice} за учителя в год), расчёта стоимости для школы или района, или раннего доступа к функциям из дорожной карты выше.`,
+    `Уже играете в LexiClash с классом или хотите подключить всю школу или кафедру? Расскажите, что вам нужно, — мы пришлём расчёт цены для школы (${P.schoolPrice} за учителя в год, от ${P.schoolMin} учителей, оплата по счёту или заказу на закупку) или откроем ранний доступ к функциям из дорожной карты выше.`,
   faqTitle: 'Часто задаваемые вопросы школ и районов',
   faqs: [
     { q: 'LexiClash бесплатен для учителей?', a: `Да. Бесплатный план — без карты и без ограничения по времени: командные игры, все ${P.modes} игровых режимов, все шесть языков, без рекламы, без входа для учеников, до ${P.classes} классов по ${P.students} учеников в каждом и ${LIVE} живых игр с классом в месяц. Teacher Pro стоит ${P.price} в месяц и добавляет аналитику по классу, отчёты о прогрессе в PDF/CSV и неограниченное количество классов. Он начинается с бесплатного пробного периода на ${P.days} дней: нужна карта, затем ${P.price}/мес, если не отменить.` },
-    { q: 'Что включает школьный или районный план?', a: `План для школ и кафедр (${P.schoolPrice} за учителя в год, через форму на этой странице) охватывает целый класс со всеми функциями Teacher Pro — аналитикой, отчётами, инструментами для домашних заданий — плюс серии побед класса и приоритетную поддержку. Панель администратора, аналитика между классами, библиотеки учебных материалов и SSO для развёртывания на уровне школы или района — в нашей дорожной карте и пока не реализованы. Расскажите нам, что вам нужно, и мы свяжемся с вами; цена — по запросу.` },
+    { q: 'Что включает школьный или районный план?', a: `План для школ и кафедр стоит ${P.schoolPrice} за учителя в год при подключении от ${P.schoolMin} учителей. Оплата — по счёту или заказу на закупку, заявка — через форму на этой странице. Каждый учитель получает Teacher Pro: аналитику, отчёты и инструменты для домашних заданий. Панель администратора, аналитика между классами, библиотеки учебных материалов и SSO для развёртывания на уровне школы или района — в нашей дорожной карте и пока не реализованы. Расскажите нам, что вам нужно, и мы свяжемся с вами.` },
     { q: 'Нужны ли учащимся аккаунты или вход?', a: 'Нет. Ученики присоединяются к командной игре по коду — не нужно ничего настраивать, не нужно управлять данными учеников. Это делает развертывание по всей школе намного проще, чем инструменты, которые требуют регистрации или SSO перед игрой.' },
     { q: 'Какие языки поддерживаются?', a: 'Английский, иврит (с полной поддержкой справа налево), испанский, шведский, японский и русский, каждый со встроенным словарем — разработано для ESL, двуязычных и погруженных в языковую среду классов.' },
-    { q: 'Как начать пробный период или получить школьный план?', a: `Зарегистрируйтесь как учитель, чтобы начать собственный ${P.days}-дневный пробный период Teacher Pro. Разворачиваете на весь класс или школу? Заполните форму на этой странице, указав свою роль, школу и примерное количество учеников — мы свяжемся с вами по поводу плана для класса или расчёта стоимости для школы или района.` },
+    { q: 'Как начать пробный период или получить школьный план?', a: `Зарегистрируйтесь как учитель, чтобы начать собственный ${P.days}-дневный пробный период Teacher Pro. Подключаете школу или кафедру? Заполните форму на этой странице: укажите свою роль, школу и скольким учителям нужен Pro — мы пришлём расчёт цены (${P.schoolPrice} за учителя в год, от ${P.schoolMin} учителей, оплата по счёту или заказу на закупку).` },
     { q: 'Чем это отличается от Kahoot, Gimkit или Quizlet?', a: `Это инструменты викторин/карточек, ориентированные на английский язык. LexiClash — это игра в составление слов (не множественный выбор), поддерживает шесть языков, включая иврит с RTL, бесплатно вмещает весь класс до ${P.students} учеников и предлагает ${P.modes} живых режимов.` },
     { q: 'Можно ли использовать LexiClash для ESL или учеников, изучающих английский язык?', a: 'Да — LexiClash разработан с учетом изучающих языки. Поддерживает английский, иврит (RTL), испанский, шведский, японский и русский со встроенными словарями. Ученики могут соревноваться на своем языке или тренировать изучаемый язык, что делает его естественным выбором для ESL, двуязычных и погруженных в языковую среду классов. Игра в составление слов — где ученики находят, пишут и вводят настоящие слова против живого противника или класса — укрепляет словарный запас и орфографию органически, без пассивного множественного выбора.' },
     { q: 'Могут ли ученики использовать LexiClash как игру для тренировки орфографии?', a: 'Да. Формат LexiClash, где ученики находят, пишут и вводят настоящие слова против живого противника или класса, делает тренировку орфографии конкурентной и увлекательной, а не пассивной. Учители используют ее для словарных разминок, финальных обзоров и школьных турниров.' },
     { q: 'Работает ли LexiClash на Chromebook и школьных устройствах?', a: 'Да. LexiClash работает полностью в браузере — не нужно устанавливать приложение, не нужно создавать аккаунты для учеников. Это работает на Chromebook, iPad, ПК и телефонах. Ученики присоединяются по коду игры, а учителя могут делиться заданиями прямо в Google Classroom. SSO на уровне района (Clever, ClassLink) — в нашей дорожной карте.' },
   ],
   heroCta1: 'Запустить командную игру бесплатно',
-  heroCta2: 'Расскажите нам о своей школе',
+  heroCta2: 'Запросить цену для школы',
   closingTitle: 'Готовы принести LexiClash в свою школу?',
-  closingCta: 'Расскажите нам о своей школе',
+  closingCta: 'Запросить цену для школы',
 };
 
 const HE: ForSchoolsContent = {
@@ -265,7 +265,7 @@ const SV: ForSchoolsContent = {
     `Gratisplanen för klassrummet kräver inget kort och har ingen tidsgräns: upp till ${P.classes} klasser med ${P.students} elever och ${LIVE} liveklasspel i månaden. Ingen inloggning för elever och inga annonser i klassrummet, någonsin. Alla ${P.modes} livelägen ingår, på ${P.languages} språk inklusive hebreiska RTL. Behöver du mer? Prova Teacher Pro gratis i ${P.days} dagar (kort krävs, sedan ${P.price}/mån, avsluta när du vill) eller be om en offert för skolan eller avdelningen.`,
   freeForeverTitle: 'Börja gratis — Teacher Pro $9/mån, Skolor och avdelningar från $49 per lärare / år',
   freeForeverBody:
-    `Varje lärare kan börja med gratisplanen, inget kort och ingen tidsgräns: direktsänt klassomfattande spel, alla ${P.modes} spellägen, egna ordlistor och inga annonser, för upp till ${P.classes} klasser med ${P.students} elever vardera och ${LIVE} liveklasspel i månaden. Teacher Pro (${P.price}/mån efter ${P.days} dagars gratis provperiod, kort krävs) lägger till statistik per klass, PDF/CSV-rapporter och obegränsat antal klasser. Ska ni rulla ut till en hel klass eller skola? Skolor och avdelningar (${P.schoolPrice} per lärare / år) täcker en hel klass med alla Teacher Pro-funktioner, plus klasstreaks och prioriterad support. Administratörsöversikter, distriktsövergripande statistik, läroplansbibliotek och SSO finns på vår färdplan — berätta vad ni behöver nedan.`,
+    `Varje lärare kan börja med gratisplanen, inget kort och ingen tidsgräns: direktsänt klassomfattande spel, alla ${P.modes} spellägen, egna ordlistor och inga annonser, för upp till ${P.classes} klasser med ${P.students} elever vardera och ${LIVE} liveklasspel i månaden. Teacher Pro (${P.price}/mån efter ${P.days} dagars gratis provperiod, kort krävs) lägger till statistik per klass, PDF/CSV-rapporter och obegränsat antal klasser. Planen för skolor och avdelningar kostar ${P.schoolPrice} per lärare och år för minst ${P.schoolMin} lärare och betalas mot faktura eller inköpsorder — begär en offert nedan. Administratörsöversikter, distriktsövergripande statistik, läroplansbibliotek och SSO finns på vår färdplan — berätta vad ni behöver nedan.`,
   whyTitle: 'Varför skolor väljer LexiClash',
   why: [
     { title: 'Ingen inloggning för elever', body: 'Eleverna ansluter till ett klassrumsspel med en kod — inga konton att skapa, ingen klasslista innan ni kan spela, inga elevdata att hantera.' },
@@ -294,25 +294,25 @@ const SV: ForSchoolsContent = {
     { title: 'Läroplansbibliotek', body: 'Färdplan: kurerade flerspråkiga ordsamlingar mappade till din läroplan, över alla sex språken.' },
     { title: 'Enkel inloggning (SSO)', body: 'Färdplan: Clever, ClassLink och Google Sign-In för smidig distriktsutrullning. Berätta vilken av dem er skola använder.' },
   ],
-  leadTitle: 'Berätta om din skola',
+  leadTitle: 'Begär en offert för skolan',
   leadIntro:
-    `Använder du LexiClash med din klass, eller rullar ni ut till en hel skola eller ett distrikt? Berätta vad ni behöver — vi hör av oss om Skolor och avdelningar (${P.schoolPrice} per lärare / år), en offert för skola eller distrikt, eller tidig åtkomst till färdplansfunktionerna ovan.`,
+    `Använder du LexiClash med din klass, eller vill ni införa det på hela skolan eller avdelningen? Berätta vad ni behöver — vi hör av oss med en offert (${P.schoolPrice} per lärare och år för minst ${P.schoolMin} lärare, faktura eller inköpsorder) eller tidig tillgång till funktionerna på färdplanen ovan.`,
   faqTitle: 'Skolor och distrikt — vanliga frågor',
   faqs: [
     { q: 'Är LexiClash gratis för lärare?', a: `Ja. Gratisplanen kräver inget kort och har ingen tidsgräns: klassomfattande spel, alla ${P.modes} spellägen, alla sex språken, inga annonser och ingen inloggning för elever, för upp till ${P.classes} klasser med ${P.students} elever vardera och ${LIVE} liveklasspel i månaden. Teacher Pro kostar ${P.price}/månad och lägger till statistik per klass, PDF/CSV-rapporter och obegränsat antal klasser. Det börjar med ${P.days} dagars gratis provperiod: kort krävs, och sedan kostar det ${P.price}/mån om du inte avslutar.` },
-    { q: 'Vad ingår i en skol- eller distriktsplan?', a: `Skolor och avdelningar (${P.schoolPrice} per lärare / år, via formuläret på den här sidan) täcker en hel klass med alla Teacher Pro-funktioner — statistik, rapporter, läxverktyg — plus klasstreaks och prioriterad support. Administratörsöversikter, distriktsövergripande statistik, läroplansbibliotek och SSO för skol- eller distriktsutrullning finns på vår färdplan och är inte lanserade än — berätta vad ni behöver så hör vi av oss, med pris på begäran.` },
+    { q: 'Vad ingår i en skol- eller distriktsplan?', a: `Planen för skolor och avdelningar kostar ${P.schoolPrice} per lärare och år för minst ${P.schoolMin} lärare. Ni beställer via formuläret på den här sidan och betalar mot faktura eller inköpsorder. Varje lärare får Teacher Pro: statistik, rapporter och läxverktyg. Administratörsöversikter, distriktsövergripande statistik, läroplansbibliotek och SSO för skol- eller distriktsutrullning finns på vår färdplan och är inte lanserade än — berätta vad ni behöver så hör vi av oss.` },
     { q: 'Behöver eleverna konton eller inloggning?', a: 'Nej. Eleverna ansluter till ett klassrumsspel med en kod — inget att skapa, inga elevdata att hantera. Det gör en skolövergripande lansering mycket enklare än verktyg som kräver klasslistor eller SSO innan man kan spela.' },
     { q: 'Vilka språk stöds?', a: 'Engelska, hebreiska (fullt höger-till-vänster-stöd), spanska, svenska, japanska och ryska, var och en med en inbyggd ordbok — byggd för ESL, tvåspråkiga och immersionsklassrum.' },
-    { q: 'Hur börjar vi vår provperiod eller får en skolplan?', a: `Registrera dig som lärare för att starta din egen ${P.days}-dagars Teacher Pro-provperiod. Ska ni istället rulla ut till en hel klass eller skola? Fyll i formuläret på den här sidan med din roll, skola och ungefärligt antal elever, så hör vi av oss om Klassplanen eller en offert för skola/distrikt.` },
+    { q: 'Hur börjar vi vår provperiod eller får en skolplan?', a: `Registrera dig som lärare för att starta din egen ${P.days}-dagars Teacher Pro-provperiod. Gäller det en hel skola eller avdelning? Fyll i formuläret på den här sidan med din roll, skola och hur många lärare som behöver Pro, så hör vi av oss med en offert (${P.schoolPrice} per lärare och år, minst ${P.schoolMin} lärare, faktura eller inköpsorder).` },
     { q: 'Hur skiljer sig detta från Kahoot, Gimkit eller Quizlet?', a: `Det är quiz-/flashcardverktyg som är engelskfokuserade. LexiClash är ett ordbyggande spel (inte flervalsfrågor), stöder sex språk inklusive hebreiska RTL, får plats för en hel klass på upp till ${P.students} elever gratis, med ${P.modes} livelägen.` },
     { q: 'Kan jag använda LexiClash för ESL eller elever med engelska som andraspråk (ELL)?', a: 'Ja — LexiClash byggdes med språkinlärare i åtanke. Det stöder engelska, hebreiska (RTL), spanska, svenska, japanska och ryska med inbyggda ordböcker. Eleverna kan tävla på sitt eget språk eller öva det språk de lär sig, vilket gör det naturligt för ESL, tvåspråkiga och immersionsklassrum. Ordbyggande spel — där elever hittar, stavar och skickar in riktiga ord mot en levande motståndare eller hela klassen — stärker ordförråd och stavning organiskt, utan passiva flervalsfrågor.' },
     { q: 'Kan eleverna använda LexiClash som ett stavningsövningsspel?', a: 'Ja. LexiClashs ordbyggande format — där elever hittar, stavar och skickar in riktiga ord mot en levande motståndare eller hela klassen — gör stavningsövning konkurrenskraftig och engagerande i stället för passiv. Lärare använder det för stavningsuppvärmningar, repetitioner i slutet av ett avsnitt och klassrumsturneringar.' },
     { q: 'Fungerar LexiClash på Chromebooks och skolenheter?', a: 'Ja. LexiClash körs helt i webbläsaren — ingen app att installera, inga elevkonton att skapa. Det fungerar på Chromebooks, iPads, stationära datorer och telefoner. Eleverna ansluter med en spelkod, och lärare kan dela uppgifter direkt till Google Classroom. Distrikts-SSO (Clever, ClassLink) finns på vår färdplan.' },
   ],
   heroCta1: 'Spela ett klassrumsspel gratis',
-  heroCta2: 'Berätta om din skola',
+  heroCta2: 'Begär en offert för skolan',
   closingTitle: 'Redo att ta LexiClash till din skola?',
-  closingCta: 'Berätta om din skola',
+  closingCta: 'Begär en offert för skolan',
 };
 
 const JA: ForSchoolsContent = {
@@ -329,7 +329,7 @@ const JA: ForSchoolsContent = {
     `クラス向け無料プランはカード登録不要、期間も無制限：最大${P.classes}クラス（各${P.students}人）、ライブのクラスゲームは月${LIVE}回まで。学生ログインは不要で、授業内の広告は一切ありません。${P.modes}つのライブモードすべてを、ヘブライ語RTL対応を含む${P.languages}言語で使えます。さらに必要な場合は、Teacher Proを${P.days}日間無料でお試しいただくか（カード登録が必要、その後は月${P.price}、いつでも解約できます）、学校・学科向けのお見積もりをご依頼ください。`,
   freeForeverTitle: '無料でスタート — Teacher Pro 月額$9、学校・学科は教員1人あたり年$49から',
   freeForeverBody:
-    `すべての教師が無料プランで始められます。カード登録不要、期間は無制限で、ライブのクラス全体プレイ、${P.modes}つのゲームモードすべて、独自の単語リスト、広告なし。最大${P.classes}クラス（各${P.students}人）、ライブのクラスゲームは月${LIVE}回まで利用できます。Teacher Pro（月額${P.price}、最初の${P.days}日間は無料、カード登録が必要）はクラスごとの分析、PDF/CSVの進捗レポート、クラス数無制限を追加します。クラス全体や学校全体への導入をお考えですか？学校・学科プラン（教員1人あたり年${P.schoolPrice}）はすべてのTeacher Pro機能に加え、クラスの連続記録と優先サポートを含みます。管理者ダッシュボード、クラス間分析、カリキュラムライブラリ、SSOは今後の開発計画にあります — 下のフォームで必要な機能をお知らせください。`,
+    `すべての教師が無料プランで始められます。カード登録不要、期間は無制限で、ライブのクラス全体プレイ、${P.modes}つのゲームモードすべて、独自の単語リスト、広告なし。最大${P.classes}クラス（各${P.students}人）、ライブのクラスゲームは月${LIVE}回まで利用できます。Teacher Pro（月額${P.price}、最初の${P.days}日間は無料、カード登録が必要）はクラスごとの分析、PDF/CSVの進捗レポート、クラス数無制限を追加します。学校・学科プランは教員1人あたり年${P.schoolPrice}で、教員${P.schoolMin}人以上からお申し込みいただけます。お支払いは請求書または発注書に対応しています。お見積もりは下のフォームからご依頼ください。管理者ダッシュボード、クラス間分析、カリキュラムライブラリ、SSOは今後の開発計画にあります — 下のフォームで必要な機能をお知らせください。`,
   whyTitle: 'なぜ学校がLexiClashを選ぶのか',
   why: [
     { title: '学生ログイン不要', body: '学生はコードでクラスゲームに参加 — アカウント作成不要、プレイ前の名簿登録不要、学生データの管理も不要です。' },
@@ -358,25 +358,25 @@ const JA: ForSchoolsContent = {
     { title: 'カリキュラムコンテンツライブラリ', body: '開発計画中：あなたのカリキュラムにマッピングされた多言語の単語セットを、6言語すべてで提供します。' },
     { title: 'シングルサインオン（SSO）', body: '開発計画中：学区への簡単な導入のためのClever、ClassLink、Googleサインイン。学校でどれを使用しているか教えてください。' },
   ],
-  leadTitle: 'あなたの学校について教えてください',
+  leadTitle: '学校向けの見積もりを依頼',
   leadIntro:
-    `すでにクラスでLexiClashを使っていますか、それとも学校や学区全体への導入をお考えですか？必要なことを教えてください — 学校・学科プラン（教員1人あたり年${P.schoolPrice}）、学校・学区向けの見積もり、または上記の開発計画中の機能への早期アクセスについてご連絡します。`,
+    `すでにクラスでLexiClashをお使いですか？それとも学校や学科全体への導入をお考えですか？ご要望をお聞かせください。学校向けのお見積もり（教員1人あたり年${P.schoolPrice}、教員${P.schoolMin}人以上、請求書・発注書対応）、または上記の開発計画中の機能への早期アクセスについてご連絡します。`,
   faqTitle: '学校・学区 — よくある質問',
   faqs: [
     { q: 'LexiClashは教師にとって無料ですか？', a: `はい。無料プランはカード登録不要、期間も無制限です：クラス全体プレイ、${P.modes}つのゲームモードすべて、${P.languages}言語すべて、広告なし、学生ログイン不要。最大${P.classes}クラス（各${P.students}人）、ライブのクラスゲームは月${LIVE}回まで。Teacher Proは月額${P.price}で、クラスごとの分析、PDF/CSVの進捗レポート、クラス数無制限を追加します。最初の${P.days}日間は無料トライアルです。開始にはカード登録が必要で、解約しない限りその後は月${P.price}です。` },
-    { q: '学校または学区プランには何が含まれますか？', a: `学校・学科プラン（教員1人あたり年${P.schoolPrice}、このページのフォームから）は、クラス全体にすべてのTeacher Pro機能 — 分析、レポート、宿題ツール — に加え、クラスの連続記録と優先サポートを提供します。学校・学区への導入向けの管理者ダッシュボード、クラス間分析、カリキュラムライブラリ、SSOは今後の開発計画にあり、まだ提供されていません — 必要なことを教えていただければご連絡します。価格はご相談に応じます。` },
+    { q: '学校または学区プランには何が含まれますか？', a: `学校・学科プランは教員1人あたり年${P.schoolPrice}で、教員${P.schoolMin}人以上からご利用いただけます。このページのフォームからお申し込みいただき、請求書または発注書でお支払いください。教員全員がTeacher Pro（分析、レポート、宿題ツール）を使えます。学校・学区への導入向けの管理者ダッシュボード、クラス間分析、カリキュラムライブラリ、SSOは今後の開発計画にあり、まだ提供されていません — 必要なことを教えていただければご連絡します。` },
     { q: '学生にアカウントやログインは必要ですか？', a: 'いいえ。学生はコードでクラスゲームに参加します — 何も用意する必要がなく、学生データを管理する必要もありません。これにより、名簿登録やプレイ前のSSOを必要とするツールよりも、学校全体への展開がはるかに簡単になります。' },
     { q: 'どの言語に対応していますか？', a: '英語、ヘブライ語（完全なRTLサポート）、スペイン語、スウェーデン語、日本語、ロシア語 — それぞれネイティブ辞書を完備し、ESL、バイリンガル、イマージョンのクラスルーム向けです。' },
-    { q: 'トライアルを始める、または学校プランを取得するにはどうすればよいですか？', a: `教師として登録すると、ご自身の${P.days}日間Teacher Pro無料トライアルを開始できます。クラス全体や学校全体への導入をお考えの場合は、このページのフォームに役割、学校、およびおおよその学生数を入力してください。クラスプランまたは学校・学区向けの見積もりについてご連絡します。` },
+    { q: 'トライアルを始める、または学校プランを取得するにはどうすればよいですか？', a: `教師として登録すると、ご自身の${P.days}日間Teacher Pro無料トライアルを開始できます。学校や学科全体への導入をお考えの場合は、このページのフォームに役職、学校名、Proが必要な教員の人数をご記入ください。学校向けのお見積もり（教員1人あたり年${P.schoolPrice}、教員${P.schoolMin}人以上、請求書・発注書対応）をお送りします。` },
     { q: 'Kahoot、Gimkit、Quizletとどう違いますか？', a: `それらは英語優先のクイズ／フラッシュカードツールです。LexiClashは単語構築ゲーム（選択式ではありません）で、ヘブライ語RTLを含む${P.languages}言語に対応し、最大${P.students}人のクラス全体が無料で利用でき、${P.modes}つのライブモードを提供します。` },
     { q: 'ESLや英語学習者（ELL）の学生にLexiClashを使えますか？', a: 'はい — LexiClashは言語学習者を念頭に作られました。英語、ヘブライ語（RTL）、スペイン語、スウェーデン語、日本語、ロシア語にネイティブ辞書で対応しています。学生は自分の言語で競い合ったり、学んでいる言語を練習したりできるため、ESL、バイリンガル、イマージョンのクラスルームに自然にフィットします。単語構築ゲーム — 学生がライブの対戦相手やクラス全体を相手に本物の単語を見つけ、つづり、送信する — は、受動的な選択式なしで語彙とつづりを自然に強化します。' },
     { q: '学生はLexiClashをスペリング練習ゲームとして使えますか？', a: 'はい。LexiClashの単語構築フォーマット — 学生がライブの対戦相手やクラス全体を相手に本物の単語を見つけ、つづり、送信する — は、スペリング練習を受動的ではなく競争的で魅力的なものにします。教師は語彙のウォーミングアップ、単元末のレビュー、クラス内トーナメントに活用しています。' },
     { q: 'LexiClashはChromebookや学校の端末で動作しますか？', a: 'はい。LexiClashはブラウザで完全に動作します — アプリのインストール不要、学生アカウントの用意も不要です。Chromebook、iPad、デスクトップ、スマートフォンで動作します。学生はゲームコードで参加し、教師は課題をGoogle Classroomに直接共有できます。学区向けのSSO（Clever、ClassLink）は今後の開発計画にあります。' },
   ],
   heroCta1: 'クラスゲームを無料でプレイ',
-  heroCta2: 'あなたの学校について教えてください',
+  heroCta2: '学校向けの見積もりを依頼',
   closingTitle: 'LexiClashを学校に導入する準備はできましたか？',
-  closingCta: 'あなたの学校について教えてください',
+  closingCta: '学校向けの見積もりを依頼',
 };
 
 const ES: ForSchoolsContent = {
@@ -393,7 +393,7 @@ const ES: ForSchoolsContent = {
     `El plan gratuito para el aula es sin tarjeta y sin límite de tiempo: hasta ${P.classes} clases de ${P.students} estudiantes y ${LIVE} partidas en vivo con la clase al mes. Sin inicios de sesión de estudiantes y sin anuncios en clase, nunca. Incluye los ${P.modes} modos en vivo y ${P.languages} idiomas, incluido hebreo RTL. ¿Necesitas más? Prueba Teacher Pro gratis por ${P.days} días (se pide tarjeta, después ${P.price}/mes, cancela cuando quieras) o pide una cotización para tu escuela o departamento.`,
   freeForeverTitle: 'Empieza gratis — Teacher Pro $9/mes, escuelas y departamentos desde $49 por docente / año',
   freeForeverBody:
-    `Cada maestro puede empezar con el plan gratuito, sin tarjeta y sin límite de tiempo: juego en vivo con toda la clase, los ${P.modes} modos de juego, tus propias listas de palabras y sin anuncios, para hasta ${P.classes} clases de ${P.students} estudiantes cada una y ${LIVE} partidas en vivo con la clase al mes. Teacher Pro (${P.price}/mes tras una prueba gratuita de ${P.days} días, se pide tarjeta) agrega análisis por clase, informes de progreso en PDF/CSV y clases ilimitadas. ¿Vas a implementarlo en toda una clase o escuela? El escuelas y departamentos (${P.schoolPrice} por docente / año) cubre una clase completa con todas las funciones de Teacher Pro, más rachas de clase y soporte prioritario. Los paneles de administración, el análisis entre clases, las bibliotecas de currículo y el SSO están en nuestra hoja de ruta — cuéntanos qué necesitas más abajo.`,
+    `Cada maestro puede empezar con el plan gratuito, sin tarjeta y sin límite de tiempo: juego en vivo con toda la clase, los ${P.modes} modos de juego, tus propias listas de palabras y sin anuncios, para hasta ${P.classes} clases de ${P.students} estudiantes cada una y ${LIVE} partidas en vivo con la clase al mes. Teacher Pro (${P.price}/mes tras una prueba gratuita de ${P.days} días, se pide tarjeta) agrega análisis por clase, informes de progreso en PDF/CSV y clases ilimitadas. El plan para escuelas y departamentos cuesta ${P.schoolPrice} por docente al año a partir de ${P.schoolMin} docentes, y se paga con factura u orden de compra: pide una cotización más abajo. Los paneles de administración, el análisis entre clases, las bibliotecas de currículo y el SSO están en nuestra hoja de ruta — cuéntanos qué necesitas más abajo.`,
   whyTitle: 'Por qué las escuelas eligen LexiClash',
   why: [
     { title: 'Sin inicios de sesión de estudiantes', body: 'Los estudiantes se unen a un juego de clase con un código — sin cuentas que crear, sin registro de clase antes de jugar, sin datos de estudiantes que gestionar.' },
@@ -422,25 +422,25 @@ const ES: ForSchoolsContent = {
     { title: 'Bibliotecas de contenido de currículo', body: 'Hoja de ruta: conjuntos de palabras multilingües curados y asignados a tu currículo, en los seis idiomas.' },
     { title: 'Inicio de sesión único (SSO)', body: 'Hoja de ruta: Clever, ClassLink e inicio de sesión con Google para una implementación de distrito sencilla. Cuéntanos cuál usa tu escuela.' },
   ],
-  leadTitle: 'Cuéntanos sobre tu escuela',
+  leadTitle: 'Pide una cotización para tu escuela',
   leadIntro:
-    `¿Ya usas LexiClash con tu clase, o estás implementándolo en toda una escuela o distrito? Cuéntanos qué necesitas — te contactaremos sobre el escuelas y departamentos (${P.schoolPrice} por docente / año), una cotización para tu escuela o distrito, o acceso anticipado a las funciones de la hoja de ruta de arriba.`,
+    `¿Ya usas LexiClash con tu clase, o quieres llevarlo a toda la escuela o el departamento? Cuéntanos qué necesitas y te enviaremos una cotización (${P.schoolPrice} por docente al año a partir de ${P.schoolMin} docentes, con factura u orden de compra) o te daremos acceso anticipado a las funciones de la hoja de ruta de arriba.`,
   faqTitle: 'Escuelas y distritos — preguntas frecuentes',
   faqs: [
     { q: '¿Es LexiClash gratis para maestros?', a: `Sí. El plan gratuito es sin tarjeta y sin límite de tiempo: juego en clase, los ${P.modes} modos de juego, los seis idiomas, sin anuncios y sin inicios de sesión de estudiantes, para hasta ${P.classes} clases de ${P.students} estudiantes cada una y ${LIVE} partidas en vivo con la clase al mes. Teacher Pro cuesta ${P.price}/mes y agrega análisis por clase, informes de progreso en PDF/CSV y clases ilimitadas. Empieza con una prueba gratuita de ${P.days} días: se pide tarjeta, y después cuesta ${P.price}/mes si no cancelas.` },
-    { q: '¿Qué incluyen los planes escolares o de distrito?', a: `Escuelas y departamentos (${P.schoolPrice} por docente / año, a través del formulario de esta página) cubre una clase completa con todas las funciones de Teacher Pro — análisis, informes, herramientas de tareas — más rachas de clase y soporte prioritario. Los paneles de administración, el análisis entre clases, las bibliotecas de currículo y el SSO para implementación escolar o de distrito están en nuestra hoja de ruta y aún no están disponibles — cuéntanos qué necesitas y te contactaremos, con precio a solicitud.` },
+    { q: '¿Qué incluyen los planes escolares o de distrito?', a: `El plan para escuelas y departamentos cuesta ${P.schoolPrice} por docente al año a partir de ${P.schoolMin} docentes. Se solicita con el formulario de esta página y se paga con factura u orden de compra. Cada docente recibe Teacher Pro: análisis, informes y herramientas de tareas. Los paneles de administración, el análisis entre clases, las bibliotecas de currículo y el SSO para implementación escolar o de distrito están en nuestra hoja de ruta y aún no están disponibles — cuéntanos qué necesitas y te contactaremos.` },
     { q: '¿Los estudiantes necesitan cuentas o inicios de sesión?', a: 'No. Los estudiantes se unen a un juego de clase con un código — nada que crear, sin datos de estudiantes que gestionar. Eso hace que una implementación en toda la escuela sea mucho más simple que las herramientas que requieren registro o SSO antes de jugar.' },
     { q: '¿Qué idiomas son compatibles?', a: 'Inglés, hebreo (compatibilidad completa de derecha a izquierda), español, sueco, japonés y ruso, cada uno con un diccionario nativo — diseñado para aulas ESL, bilingües e inmersión de idiomas.' },
-    { q: '¿Cómo iniciamos nuestra prueba u obtenemos un plan escolar?', a: `Regístrate como maestro para iniciar tu propia prueba gratuita de Teacher Pro de ${P.days} días. ¿Vas a implementarlo en toda una clase o escuela? Completa el formulario en esta página con tu rol, escuela y número aproximado de estudiantes, y te contactaremos sobre el plan de clase o una cotización para tu escuela o distrito.` },
+    { q: '¿Cómo iniciamos nuestra prueba u obtenemos un plan escolar?', a: `Regístrate como maestro para iniciar tu propia prueba gratuita de Teacher Pro de ${P.days} días. ¿Es para toda una escuela o un departamento? Completa el formulario de esta página con tu rol, tu escuela y cuántos docentes necesitan Pro, y te enviaremos una cotización (${P.schoolPrice} por docente al año, a partir de ${P.schoolMin} docentes, con factura u orden de compra).` },
     { q: '¿En qué se diferencia de Kahoot, Gimkit o Quizlet?', a: `Esas son herramientas de cuestionarios/tarjetas que priorizan el inglés. LexiClash es un juego de construcción de palabras (no opción múltiple), admite seis idiomas incluido hebreo RTL, permite que una clase completa de hasta ${P.students} estudiantes juegue gratis, con ${P.modes} modos en vivo.` },
     { q: '¿Puedo usar LexiClash para estudiantes de ESL o aprendices de inglés (ELL)?', a: 'Sí — LexiClash fue diseñado pensando en los aprendices de idiomas. Admite inglés, hebreo (RTL), español, sueco, japonés y ruso con diccionarios nativos. Los estudiantes pueden competir en su propio idioma o practicar el idioma que están aprendiendo, lo que lo hace naturalmente adecuado para aulas ESL, bilingües e inmersión de idiomas. La mecánica de construcción de palabras — donde los estudiantes encuentran, deletrean y envían palabras reales contra un oponente en vivo o toda la clase — refuerza el vocabulario y la ortografía de forma orgánica, sin opción múltiple pasiva.' },
     { q: '¿Pueden los estudiantes usar LexiClash como un juego de práctica de ortografía?', a: 'Sí. El formato de construcción de palabras de LexiClash — donde los estudiantes encuentran, deletrean y envían palabras reales contra un oponente en vivo o toda la clase — hace que la práctica de ortografía sea competitiva y atractiva en lugar de pasiva. Los maestros lo usan para calentamientos de vocabulario, repasos de fin de unidad y torneos en clase.' },
     { q: '¿Funciona LexiClash en Chromebooks y dispositivos escolares?', a: 'Sí. LexiClash se ejecuta completamente en el navegador — sin aplicación que instalar, sin cuentas de estudiante que crear. Funciona en Chromebooks, iPads, computadoras de escritorio y teléfonos. Los estudiantes se unen con un código de juego, y los maestros pueden compartir tareas directamente en Google Classroom. El SSO de distrito (Clever, ClassLink) está en nuestra hoja de ruta.' },
   ],
   heroCta1: 'Juega un juego de clase gratis',
-  heroCta2: 'Cuéntanos sobre tu escuela',
+  heroCta2: 'Pide una cotización para tu escuela',
   closingTitle: '¿Listo para llevar LexiClash a tu escuela?',
-  closingCta: 'Cuéntanos sobre tu escuela',
+  closingCta: 'Pide una cotización para tu escuela',
 };
 
 export function getForSchoolsContent(locale: string): ForSchoolsContent {

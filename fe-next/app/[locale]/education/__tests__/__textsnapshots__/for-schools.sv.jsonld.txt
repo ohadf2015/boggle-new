@@ -17,7 +17,7 @@
       "name": "Vad ingår i en skol- eller distriktsplan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Skolor och avdelningar ($49 per lärare / år, via formuläret på den här sidan) täcker en hel klass med alla Teacher Pro-funktioner — statistik, rapporter, läxverktyg — plus klasstreaks och prioriterad support. Administratörsöversikter, distriktsövergripande statistik, läroplansbibliotek och SSO för skol- eller distriktsutrullning finns på vår färdplan och är inte lanserade än — berätta vad ni behöver så hör vi av oss, med pris på begäran."
+        "text": "Planen för skolor och avdelningar kostar $49 per lärare och år för minst 5 lärare. Ni beställer via formuläret på den här sidan och betalar mot faktura eller inköpsorder. Varje lärare får Teacher Pro: statistik, rapporter och läxverktyg. Administratörsöversikter, distriktsövergripande statistik, läroplansbibliotek och SSO för skol- eller distriktsutrullning finns på vår färdplan och är inte lanserade än — berätta vad ni behöver så hör vi av oss."
       }
     },
     {
@@ -41,7 +41,7 @@
       "name": "Hur börjar vi vår provperiod eller får en skolplan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Registrera dig som lärare för att starta din egen 14-dagars Teacher Pro-provperiod. Ska ni istället rulla ut till en hel klass eller skola? Fyll i formuläret på den här sidan med din roll, skola och ungefärligt antal elever, så hör vi av oss om Klassplanen eller en offert för skola/distrikt."
+        "text": "Registrera dig som lärare för att starta din egen 14-dagars Teacher Pro-provperiod. Gäller det en hel skola eller avdelning? Fyll i formuläret på den här sidan med din roll, skola och hur många lärare som behöver Pro, så hör vi av oss med en offert ($49 per lärare och år, minst 5 lärare, faktura eller inköpsorder)."
       }
     },
     {

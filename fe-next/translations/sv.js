@@ -1560,7 +1560,7 @@ const sv = {
     },
     "learner": {
       "heading": "Spel för engelskinlärare",
-      "subhead": "Åldersband och temaborr för spansk-engelska klassrum — samma lärarledda form som ESL-sidan som redan rankar."
+      "subhead": "Åldersband och temaborr för spansk-engelska klassrum — med samma lärarledda upplägg som våra ESL-spel."
     },
     "pro": {
       "rosterPro": "Obegränsat antal elever i din lista",

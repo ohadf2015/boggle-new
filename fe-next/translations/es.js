@@ -1560,7 +1560,7 @@ const es = {
     },
     "learner": {
       "heading": "Juegos para aprender inglés",
-      "subhead": "Por etapa y por tema, con la misma estructura de aula que la página de ESL que ya posiciona."
+      "subhead": "Por edad y por tema, para aulas de español e inglés, con la misma dinámica guiada por el docente que nuestros juegos de ESL."
     },
     "pro": {
       "rosterPro": "Alumnado ilimitado en tu lista",
