@@ -184,6 +184,12 @@ describe('signInWithGoogle', () => {
     expect(mockAuth.linkIdentity).toHaveBeenCalledTimes(1);
     expect(mockAuth.signInWithOAuth).not.toHaveBeenCalled();
 
+    // Linking can be switched off on the server: the button still has to sign them in.
+    mockAuth.linkIdentity.mockResolvedValueOnce({ data: {}, error: { message: 'Manual linking is disabled' } });
+    await signInWithGoogle();
+    expect(mockAuth.signInWithOAuth).toHaveBeenCalledTimes(1);
+    mockAuth.signInWithOAuth.mockClear();
+
     sessionStorage.setItem('lc_class_save', 'exists');
     await signInWithGoogle();
     expect(mockAuth.signInWithOAuth).toHaveBeenCalledTimes(1);

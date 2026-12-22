@@ -100,7 +100,8 @@ export async function signInWithGoogle() {
   if (!isNative() && readClassSave() !== 'exists') {
     const { data } = await supabase.auth.getSession();
     if (data.session?.user?.is_anonymous) {
-      return supabase.auth.linkIdentity({ provider: 'google', options: { redirectTo: redirectUrl } });
+      const linked = await supabase.auth.linkIdentity({ provider: 'google', options: { redirectTo: redirectUrl } });
+      if (!linked.error) return linked;
     }
   }
 
