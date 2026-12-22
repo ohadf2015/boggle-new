@@ -1,0 +1,38 @@
+/** Line icons drawn for v2, in one weight. */
+const P = {
+  back: 'M15 5l-7 7 7 7',
+  share: 'M12 15V4m-4 4l4-4 4 4M5 13v6h14v-6',
+  sound: 'M4 9v6h4l5 4V5L8 9zm12 0c1.6 1.8 1.6 4.2 0 6m2.5-9c3.4 3.6 3.4 8.4 0 12',
+  mute: 'M4 9v6h4l5 4V5L8 9zm12 0l5 6m0-6l-5 6',
+  check: 'M5 13l5 5 9-11',
+  del: 'M9 5h11v14H9l-6-7zM12 9l5 6m0-6l-5 6',
+  minus: 'M5 12h14',
+  plus: 'M5 12h14M12 5v14',
+  hat: 'M4 18h16M6 18c0-5 2-11 6-13 4 2 6 8 6 13',
+  close: 'M6 6l12 12M18 6L6 18',
+  save: 'M12 4v11m-4-4l4 4 4-4M5 17v3h14v-3',
+} as const;
+
+export function Icon({ name }: { name: keyof typeof P }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={P[name]} />
+    </svg>
+  );
+}
+
+const FACES: Record<string, string> = {
+  wave: 'M5 21c-1-4 0-8 2-10l3 4M8 12L6.500 6M10.500 11L9.500 4.500M13.500 11l0-6M16 12.500l1.500-5M16 12c2 4 1 8-3 9',
+  laugh: 'M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M8 10l1.500-1.200L11 10M13 10l1.500-1.200L16 10M7.500 13.500h9c-.5 3-2.500 4.200-4.500 4.200s-4-1.200-4.500-4.200z',
+  love: 'M12 20C5 15 3 11.500 4.500 8S10 5.500 12 8.500C14 5.500 18 4.500 19.500 8S19 15 12 20z',
+  wow: 'M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M9 10v.1M15 10v.1M10 15.500a2 2.300 0 1 0 4 0 2 2.300 0 1 0-4 0',
+  grr: 'M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M7.500 8.500l3 1.500M16.500 8.500l-3 1.500M8 16l1.500-1.500L11 16l1.500-1.500L14 16l1.500-1.500',
+  dance: 'M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 1 1 5 0M19 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 1 1 5 0',
+};
+export function Face({ name }: { name: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={FACES[name]} />
+    </svg>
+  );
+}
