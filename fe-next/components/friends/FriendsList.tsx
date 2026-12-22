@@ -30,6 +30,7 @@ import Avatar from '@/components/Avatar';
 import { FriendRow } from './FriendRow';
 import { RequestRow } from './RequestRow';
 import { ChallengeRow } from './ChallengeRow';
+import { useGoToRoom } from './useGoToRoom';
 import { MessageThreadList } from './messaging/MessageThreadList';
 import { MessageThread } from './messaging/MessageThread';
 import { ChallengeInviteDialog } from './ChallengeInviteDialog';
@@ -87,6 +88,7 @@ const FriendsList: React.FC<FriendsListProps> = ({
   }, [isAuthenticated, compact, refreshBlockedUsers]);
 
   const router = useRouter();
+  const goToRoom = useGoToRoom();
   const searchParams = useSearchParams();
 
   const initialTab: TabType = (() => {
@@ -340,9 +342,9 @@ const FriendsList: React.FC<FriendsListProps> = ({
     toast.success(t('friends.challenges.sent'));
     setChallengeFriend(null);
     if (result.data.roomCode) {
-      router.push(`/${language}/multiplayer?room=${result.data.roomCode}`);
+      goToRoom(result.data.roomCode);
     }
-  }, [giftSocket, isGiftSocketConnected, t, router, language, challengeFriend]);
+  }, [giftSocket, isGiftSocketConnected, t, goToRoom, router, language, challengeFriend]);
 
   // Gift sending via Socket.IO
   const handleSendGift = useCallback((gift: GiftPayload) => {
@@ -372,11 +374,11 @@ const FriendsList: React.FC<FriendsListProps> = ({
     const roomCode = await acceptChallenge(challengeId);
     if (roomCode) {
       toast.success(t('friends.challenges.accepted'));
-      router.push(`/${language}/multiplayer?room=${roomCode}`);
+      goToRoom(roomCode);
     } else {
       toast.error(t('friends.challenges.acceptFailed', 'Failed to accept challenge'));
     }
-  }, [acceptChallenge, router, language, t]);
+  }, [acceptChallenge, goToRoom, t]);
 
   const handleDeclineChallenge = useCallback(async (challengeId: string) => {
     await declineChallenge(challengeId);

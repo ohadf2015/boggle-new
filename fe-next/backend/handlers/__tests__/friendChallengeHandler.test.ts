@@ -83,6 +83,8 @@ const PROFILE_B = {
   isOnline: false,
 };
 
+process.env.BOOST_TOKEN_SECRET ||= 'test-only';
+
 describe('friendChallengeHandler', () => {
   beforeEach(() => {
     vi.clearAllMocks();

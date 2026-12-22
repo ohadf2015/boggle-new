@@ -9,6 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useGoToRoom } from '@/components/friends/useGoToRoom';
 import Avatar from '@/components/Avatar';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -112,6 +113,7 @@ export function InAppNotificationHost() {
 function Host({ me }: { me: string }) {
   const { t, language } = useLanguage();
   const router = useRouter();
+  const goToRoom = useGoToRoom();
   const socketContext = useSocketOptional();
   const socket = socketContext?.isConnected ? socketContext.socket : null;
   const [banner, setBanner] = useState<Banner | null>(null);
@@ -184,7 +186,7 @@ function Host({ me }: { me: string }) {
     }
     dismiss();
     toast.success(t('friends.challenges.sent'));
-    if (res.data.roomCode) router.push(`/${language}/multiplayer?room=${encodeURIComponent(res.data.roomCode)}`);
+    if (res.data.roomCode) goToRoom(res.data.roomCode);
   };
 
   const accept = async () => {

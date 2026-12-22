@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import toast from 'react-hot-toast';
 import Avatar from '@/components/Avatar';
 import { useAuth } from '@/contexts/AuthContext';
@@ -14,6 +14,7 @@ import type { FriendChallenge } from '@/utils/friendsTypes';
 import { getPendingChallenges } from '@/utils/friendsHeadToHead';
 import { acceptChallenge } from './challengeActions';
 import { useChallengeOutcomes } from './useChallengeOutcomes';
+import { useGoToRoom } from './useGoToRoom';
 
 /** A live invite is worth a pop-up only while the room is likely still open; older ones wait on /friends. */
 const LIVE_WINDOW_MS = 30 * 60 * 1000;
@@ -99,8 +100,7 @@ export function IncomingChallengeToast() {
 }
 
 function ChallengeCards({ me }: { me: string }) {
-  const { t, language } = useLanguage();
-  const router = useRouter();
+  const { t } = useLanguage();
   const pathname = usePathname() ?? '';
   const inGame = useInGameSurface();
   const [pendingChallenges, setPendingChallenges] = useState<FriendChallenge[]>([]);
@@ -109,10 +109,7 @@ function ChallengeCards({ me }: { me: string }) {
   const [dismissed, setDismissed] = useState(readDismissed);
   const [busy, setBusy] = useState(false);
 
-  const goToRoom = useCallback(
-    (roomCode: string) => router.push(`/${language}/multiplayer?room=${encodeURIComponent(roomCode)}`),
-    [router, language],
-  );
+  const goToRoom = useGoToRoom();
   const inMultiplayer = pathname.includes('/multiplayer');
   const { ready, clearReady } = useChallengeOutcomes({
     socket,

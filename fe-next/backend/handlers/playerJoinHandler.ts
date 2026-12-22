@@ -34,6 +34,7 @@ import { isBlocked } from '../modules/blockListManager.js';
 import { resumeGameTimerIfMissing } from '../services/gameLifecycle/gameTimer.js';
 import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { answerMissingRoom } from './classroomMissingRoom.js';
+import { settleChallengeSeat, takesChallengeHostSeat } from './friendChallengeRoom';
 import logger from '../utils/logger.js';
 import { getAuthUserId } from '../utils/socialHelpers.js';
 import { validatePayload, joinGameSchema } from '../utils/socketValidation.js';
@@ -310,15 +311,17 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Add new user
     const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
     logger.info('PLAYER_JOIN', `Adding user ${username} to game ${gameCode} with authUserId=${authUserId || 'NONE'}, guestHash=${guestTokenHash ? 'yes' : 'no'}`);
+    const hostSeat = takesChallengeHostSeat(socket, game);
     addUserToGame(gameCode, username, socket.id, {
       avatar: userAvatar,
-      isHost: false,
+      isHost: hostSeat,
       playerId,
       authUserId: authUserId || null,
       guestTokenHash: guestTokenHash || null,
       guestSessionId: guestSessionId || null,
       isPractice: practiceSeat,
     });
+    settleChallengeSeat(io, socket, game, username);
 
     joinRoom(socket, getGameRoom(gameCode));
     leaveRoom(socket, LOBBY_ROOM); // Stop receiving lobby broadcasts while in-game
@@ -331,7 +334,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     socket.emit('joined', {
       success: true,
       gameCode,
-      isHost: false,
+      isHost: hostSeat,
       username,
       roomName: game.roomName,
       language: game.language,
