@@ -1,0 +1,140 @@
+/**
+ * All open rooms, and the people connected to them. It knows nothing about
+ * sockets: a "line" is anything that can carry messages to one player. The
+ * server plugs sockets in; the offline test page plugs the screen in directly,
+ * so both run the very same rooms.
+ */
+import { Room } from './room';
+import type { AnswerTally } from './rarest/crowd';
+import type { ClueData } from './rarest/types';
+import { CODE_RE, type Action, type Fx, type HelloReply, type HelloRequest, type Result, type RoomView, type V2Lang } from './types';
+
+export interface Line {
+  view: (view: RoomView) => void;
+  fx: (fx: Fx[]) => void;
+  /** This player opened the room somewhere else; that screen has the seat now. */
+  moved: () => void;
+}
+
+export interface HubDeps {
+  clues: Record<V2Lang, ClueData[]>;
+  tally: AnswerTally;
+  isWord: (word: string, lang: V2Lang) => boolean;
+  rng: () => number;
+  now: () => number;
+  maxRooms?: number;
+  /** Tidy a name before others see it. */
+  niceName?: (name: string) => string;
+}
+
+interface Session {
+  key: string;
+  line: Line;
+  room: Room | null;
+  seat: string;
+}
+
+/** No O, I, 0 or 1: codes get read out loud and typed by hand. */
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const TICK_MS = 100;
+
+export class Hub {
+  private readonly rooms = new Map<string, Room>();
+  private readonly sessions = new Set<Session>();
+
+  constructor(private readonly deps: HubDeps) {}
+
+  get size(): number {
+    return this.rooms.size;
+  }
+
+  /** `key` is who this is, and stays the same when they come back. */
+  connect(key: string, line: Line) {
+    const me: Session = { key, line, room: null, seat: '' };
+    this.sessions.add(me);
+    return {
+      hello: (req: HelloRequest): HelloReply => this.hello(me, req),
+      act: (a: Action): Result => this.act(me, a),
+      leave: (): void => {
+        const { room, seat } = me;
+        me.room = null;
+        room?.leave(seat, this.deps.now());
+        if (room) this.flush(room);
+      },
+      /** The line broke; the seat waits. */
+      close: (): void => {
+        this.sessions.delete(me);
+        me.room?.gone(me.seat, this.deps.now());
+        if (me.room) this.flush(me.room);
+      },
+    };
+  }
+
+  tick(): void {
+    const now = this.deps.now();
+    for (const room of this.rooms.values()) {
+      room.tick(now);
+      if (room.isDead(now)) this.rooms.delete(room.code);
+      else this.flush(room);
+    }
+  }
+
+  private hello(me: Session, req: HelloRequest): HelloReply {
+    const now = this.deps.now();
+    const code = CODE_RE.test(req.code ?? '') ? req.code! : '';
+    let room = code ? this.rooms.get(code) : undefined;
+    const reopened = !!code && !room;
+    if (!room) {
+      if (this.rooms.size >= (this.deps.maxRooms ?? 500)) return { ok: false, why: 'full' };
+      // A code nobody is in any more opens again under the same code, so an old link always leads to a game.
+      room = new Room({ ...this.deps, code: code || this.freeCode(), lang: req.lang, clues: this.deps.clues[req.lang], now });
+      this.rooms.set(room.code, room);
+    }
+    const name = this.deps.niceName ? this.deps.niceName(req.name) : req.name;
+    const seat = room.join(me.key, { name, look: req.look }, now);
+    if (!seat) return { ok: false, why: 'full' };
+
+    if (me.room && me.room !== room) {
+      me.room.leave(me.seat, now);
+      this.flush(me.room);
+    }
+    for (const other of this.sessions) {
+      if (other !== me && other.key === me.key && other.room === room) {
+        other.room = null;
+        other.line.moved();
+      }
+    }
+    me.room = room;
+    me.seat = seat;
+    this.flush(room);
+    return { ok: true, view: room.view(seat, now), reopened };
+  }
+
+  private act(me: Session, a: Action): Result {
+    if (!me.room) return { ok: false, why: 'gone' };
+    const action = a.t === 'name' && this.deps.niceName ? { ...a, name: this.deps.niceName(a.name) } : a;
+    const result = me.room.act(me.seat, action, this.deps.now());
+    this.flush(me.room);
+    return result;
+  }
+
+  private flush(room: Room): void {
+    const changed = room.takeChanged();
+    const fx = room.takeFx();
+    if (!changed && !fx.length) return;
+    const now = this.deps.now();
+    for (const s of this.sessions) {
+      if (s.room !== room) continue;
+      if (changed) s.line.view(room.view(s.seat, now));
+      if (fx.length) s.line.fx(fx);
+    }
+  }
+
+  private freeCode(): string {
+    for (;;) {
+      let code = '';
+      for (let i = 0; i < 4; i++) code += LETTERS[Math.floor(this.deps.rng() * LETTERS.length)];
+      if (!this.rooms.has(code)) return code;
+    }
+  }
+}

@@ -12,6 +12,8 @@ import { cleanupStaleGames, cleanupEmptyRooms, getActiveRooms } from '../backend
 import { broadcastActiveRooms } from '../backend/utils/socketHelpers';
 import { purgeStaleSocketEntries, getSocketMapSizes } from '../backend/modules/userManager';
 import { registerDuelHandlers } from '../backend/handlers/duel';
+import { adminFromToken } from '../backend/v2/access';
+import { registerV2 } from '../backend/v2/namespace';
 import { limitConnectionsPerIp, limitTotalConnections } from './connectionLimits';
 import { pruneSolverCaches } from '../backend/modules/boggleSolver';
 
@@ -19,6 +21,7 @@ import type { Server as HttpServer } from 'http';
 
 // Track cleanup timers for graceful shutdown
 const cleanupTimers: Set<NodeJS.Timeout> = new Set();
+let stopV2: (() => void) | null = null;
 
 // Maximum concurrent connections allowed (prevents resource exhaustion).
 // Set to 500 to support 300+ concurrent players with headroom.
@@ -190,6 +193,12 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
     });
   });
 
+  // LexiClash v2 rooms. Admins only until it is approved for everybody.
+  stopV2 = registerV2(io, {
+    allow: (token) => adminFromToken(token, supabase),
+    log: (message, extra) => socketLogger.error(extra ?? {}, message),
+  }).stop;
+
   // Next API routes run in this process but get their own module graph; friendActions reads io from here.
   (globalThis as { __lcIo?: Server }).__lcIo = io;
   return io;
@@ -292,6 +301,7 @@ export function clearCleanupTimers(): void {
     clearInterval(timer);
   }
   cleanupTimers.clear();
+  stopV2?.();
 }
 
 /**
