@@ -32,11 +32,12 @@ describe('QuickLanguageSwitcher', () => {
     vi.clearAllMocks();
   });
 
-  it('should render current language flag', () => {
+  it('should render an svg globe (no flag emoji) in the trigger', () => {
     render(<QuickLanguageSwitcher />);
 
-    // Find the flag emoji in the trigger
-    expect(screen.getByRole('img', { name: 'English' })).toBeInTheDocument();
+    const trigger = screen.getByRole('combobox');
+    expect(trigger.querySelector('svg.lucide-globe')).not.toBeNull();
+    expect(trigger.textContent).not.toContain('🇺🇸');
   });
 
   it('should have correct aria-label for accessibility', () => {
@@ -69,10 +70,8 @@ describe('QuickLanguageSwitcher', () => {
 
     // The combobox should have the current language value
     const trigger = screen.getByRole('combobox');
-    // The current value is shown in the trigger (English flag and text via aria-label)
     expect(trigger).toBeInTheDocument();
-    // The mock returns 'en' as language, so English flag should be shown
-    expect(screen.getByRole('img', { name: 'English' })).toBeInTheDocument();
+    expect(trigger).toHaveAttribute('data-state', 'closed');
   });
 
   // Note: Testing Radix Select's onValueChange behavior is challenging in JSDOM
