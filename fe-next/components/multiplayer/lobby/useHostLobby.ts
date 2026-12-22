@@ -213,8 +213,8 @@ export function useHostLobby({
   const postFillStartRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The post-fill auto-start fires 20s after it is scheduled — re-read the live
   // signals at FIRE time, not schedule time.
-  const autoStartSignalsRef = useRef({ isQuickPlay, isPrivate: waitsForHost, humanGuestCount, gameState: LOBBY_GAME_STATE });
-  autoStartSignalsRef.current = { isQuickPlay, isPrivate: waitsForHost, humanGuestCount, gameState: LOBBY_GAME_STATE };
+  const autoStartSignalsRef = useRef({ isQuickPlay, humanGuestCount, gameState: LOBBY_GAME_STATE });
+  autoStartSignalsRef.current = { isQuickPlay, humanGuestCount, gameState: LOBBY_GAME_STATE };
 
   useEffect(() => {
     if (humanGuestCount === 0) {
