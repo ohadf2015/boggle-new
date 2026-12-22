@@ -13,6 +13,7 @@ import { render, screen, within } from '@testing-library/react';
 import { ProFramingSection } from '@/components/education/ProFramingSection';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { en } from '@/translations/en';
+import { TEACHER_PRO_YEAR_PRICE_USD, yearSavingPercent } from '@/lib/education/pro/yearPlan';
 import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
 
 describe('ProFramingSection', () => {
@@ -36,6 +37,14 @@ describe('ProFramingSection', () => {
   it('displays the correct Pro price sourced from constants', () => {
     renderComponent();
     expect(screen.getAllByText(`$${TEACHER_PRO_PRICE_USD}`).length).toBeGreaterThan(0);
+  });
+
+  it('mentions the one-time year with its price and saving', () => {
+    renderComponent();
+    const note = screen.getByTestId('pro-year-note');
+    expect(note).toHaveTextContent(`$${TEACHER_PRO_YEAR_PRICE_USD}`);
+    expect(note).toHaveTextContent(`${yearSavingPercent(TEACHER_PRO_PRICE_USD)}%`);
+    expect(note.textContent).not.toMatch(/[{}]/);
   });
 
   it('names the free limits in the Free column, from FREE_TIER_LIMITS', () => {

@@ -13,6 +13,7 @@ import {
 } from '@/lib/education/educationPackages';
 import { trackTeacherProUpgradeClick } from '@/lib/education/proFunnelTelemetry';
 import { SchoolLeadForm } from '@/components/education/SchoolLeadForm';
+import { TeacherProYearNote } from '@/components/education/TeacherProYearNote';
 
 const I18N: Record<EducationPackageId, string> = {
   teacher_pro: 'teacherPro',
@@ -117,6 +118,7 @@ function PackageCard({
           </>
         )}
       </p>
+      {pkg.id === 'teacher_pro' && <TeacherProYearNote className="mt-3" />}
       {pkg.id === 'school' && (
         <p className={`mt-1.5 text-xs font-bold ${highlighted ? 'text-neo-navy/70 edu-sky:text-neo-navy/70' : 'text-neo-white/70 edu-sky:text-edu-ink/70'}`}>
           {t('education.packages.school.priceTerms', { min: SCHOOL_PLAN_MIN_TEACHERS })}
