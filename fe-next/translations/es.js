@@ -1702,6 +1702,7 @@ const es = {
       "sub": "El alumnado entra desde cualquier navegador con un código de 6 caracteres: sin cuentas de estudiante, sin anuncios y sin instalar nada. Pensado desde cero para {count} idiomas, incluido el hebreo de derecha a izquierda.",
       "ctaPrimary": "Empieza gratis como docente",
       "ctaFinishSetup": "Termina tu registro docente",
+      "tiles": "EÑE",
       "note": "Plan gratuito sin límite de tiempo · Sin tarjeta"
     },
     "studentNote": "¿Eres estudiante?",
