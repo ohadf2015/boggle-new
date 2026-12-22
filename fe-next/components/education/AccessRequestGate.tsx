@@ -8,6 +8,7 @@ import { resendEmailVerification } from '@/lib/supabase';
 import { latchSignupSource, trackGrowthEvent, trackSignupFunnel } from '@/utils/growthTracking';
 import { AccessRequestForm } from './AccessRequestForm';
 import { AccessRequestGoogleButton } from './AccessRequestGoogleButton';
+import { ACCESS_CTA_SHAPE } from './accessCtaShape';
 import { PressSurface } from '@/components/motion/PressSurface';
 import type { AccessApproval } from './AccessRequestHandoff';
 
@@ -18,10 +19,7 @@ const CTA_CLASS =
   'font-bold text-neo-navy font-neo-display shadow-hard hover:shadow-hard-sm ' +
   'active:shadow-hard-pressed disabled:opacity-50 disabled:cursor-not-allowed transition';
 
-const EMAIL_CTA_CLASS =
-  'flex min-h-[52px] w-full items-center justify-center gap-2 rounded-neo border-[3px] border-neo-black bg-neo-cream ' +
-  'px-4 py-3 font-neo-display text-base font-bold text-neo-navy shadow-neo-black ' +
-  'focus:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cyan';
+const EMAIL_CTA_CLASS = `${ACCESS_CTA_SHAPE} bg-neo-cream text-neo-navy`;
 
 /**
  * Auth + email-verification gate in front of the teacher-access request form.

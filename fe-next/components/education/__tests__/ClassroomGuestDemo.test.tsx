@@ -190,4 +190,16 @@ describe('ClassroomGuestDemo', () => {
     expect(hrefs.some((h) => h.includes('quickPlay=true'))).toBe(false);
     expect(hrefs.some((h) => h.includes('/education/access'))).toBe(false);
   });
+
+  it('ends with the shared education footer, inside the scroll region and after the join form', () => {
+    render(<ClassroomGuestDemo />);
+    const footer = screen.getByTestId('education-footer');
+    const hrefs = [...footer.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/en/legal/privacy', '/en/legal/terms', '/en/legal/refund', '/en/contact']);
+    const stage = screen.getByTestId('guest-join-stage');
+    expect(stage.contains(footer)).toBe(false);
+    expect(footer.parentElement?.className).toContain('overflow-y-auto');
+    // The form never shrinks below its content, so a short phone scrolls instead of overlapping.
+    expect(stage.className).toContain('flex-[1_0_auto]');
+  });
 });

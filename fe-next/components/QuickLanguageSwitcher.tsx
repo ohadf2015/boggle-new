@@ -1,7 +1,7 @@
 'use client';
 
 import { memo } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Globe } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -58,7 +58,7 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
   showLabel = false,
   compact = false,
 }) => {
-  const { language, setLanguage, t, currentFlag, dir } = useLanguage();
+  const { language, setLanguage, t, dir } = useLanguage();
 
   const selectedOption = LANGUAGE_OPTIONS.find(opt => opt.code === language);
 
@@ -88,8 +88,8 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
       <SelectTrigger
         data-testid={compact ? 'header-language-switcher' : 'drawer-language-switcher'}
         className={cn(
-          "flex items-center justify-center gap-1",
-          compact ? "w-auto min-w-10 h-10 px-1.5" : showLabel ? "w-auto h-10 px-3" : "w-14 h-10 px-1.5",
+          "inline-flex items-center justify-center gap-1.5",
+          compact ? "w-auto min-w-10 h-10 px-2" : showLabel ? "w-auto h-10 px-3" : "w-14 h-10 px-1.5",
           // Neo-brutalist base styling
           "bg-neo-cream text-neo-black dark:bg-neo-navy-elevated dark:text-white",
           "border-3 border-neo-black dark:border-neo-cream",
@@ -109,24 +109,19 @@ export const QuickLanguageSwitcher = memo<QuickLanguageSwitcherProps>(({
           className
         )}
         aria-label={t('settings.changeLanguage')}
-        title={t('settings.changeLanguage')}
       >
         <SelectValue>
-          <div className="flex items-center justify-center gap-1">
-            <span className={cn("leading-none", compact ? "text-lg" : "text-xl")} role="img" aria-label={selectedOption?.endonym ?? ''}>
-              {currentFlag}
-            </span>
+          <div className="inline-flex items-center justify-center gap-1.5">
+            <Globe className={cn(compact ? "w-4 h-4" : "w-5 h-5", "shrink-0")} aria-hidden="true" />
             {compact && (
-              <span className="text-[10px] font-black leading-none tracking-wide" aria-hidden="true">
+              <span className="text-[11px] font-black leading-none tracking-wide" aria-hidden="true">
                 {language.toUpperCase()}
               </span>
             )}
             {showLabel && selectedOption && (
               <span className="font-bold text-sm">{selectedOption.endonym}</span>
             )}
-            {!compact && (
-              <ChevronDown className="w-4 h-4 text-neo-black/60 dark:text-white edu-sky:text-edu-ink" aria-hidden="true" />
-            )}
+            <ChevronDown className="w-3.5 h-3.5 shrink-0 text-neo-black/60 dark:text-white edu-sky:text-edu-ink" aria-hidden="true" />
           </div>
         </SelectValue>
       </SelectTrigger>
