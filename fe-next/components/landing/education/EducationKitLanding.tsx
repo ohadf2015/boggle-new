@@ -144,7 +144,7 @@ export function EducationKitLanding({
         }
       >
         {hero.facts.length > 0 && (
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-neo-white/70">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-edu-ink/70">
             {hero.facts.map((f) => (
               <li key={f}>{f}</li>
             ))}

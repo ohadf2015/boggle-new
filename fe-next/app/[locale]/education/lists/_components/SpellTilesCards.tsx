@@ -55,14 +55,14 @@ export function EndCard({ labels, locale, firstTry, total, stars, teacherCta, on
   return (
     <div className="m-auto grid w-full max-w-3xl gap-4 md:grid-cols-[3fr_2fr] md:items-stretch">
       <section className="rounded-neo-lg border-4 border-neo-black bg-neo-cream p-6 text-center text-neo-navy shadow-hard-lg">
-        <Trophy className="mx-auto h-12 w-12 text-neo-orange" strokeWidth={2.5} aria-hidden />
+        <Trophy className="mx-auto h-12 w-12 text-edu-orange-ink" strokeWidth={2.5} aria-hidden />
         <h2 className="mt-2 font-neo-display text-3xl font-black">{labels.endTitle}</h2>
         <p className="mt-1 font-neo-display text-6xl font-black leading-none" data-accuracy>
           {new Intl.NumberFormat(locale, { style: 'percent' }).format(pct / 100)}
         </p>
         <p className="mt-2 text-base font-bold">{fill(labels.endAccuracy, { correct: firstTry, total }, locale)}</p>
         <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-neo-navy/80">
-          <Star className="h-4 w-4 text-neo-orange" fill="currentColor" aria-hidden />
+          <Star className="h-4 w-4 text-edu-orange-ink" fill="currentColor" aria-hidden />
           {fill(labels.endStars, { stars }, locale)}
         </p>
         <p className="mt-3 font-neo-display text-lg font-black">{cheer}</p>
@@ -78,7 +78,7 @@ export function EndCard({ labels, locale, firstTry, total, stars, teacherCta, on
           <button
             type="button"
             onClick={onClose}
-            className="rounded-neo border-3 border-neo-black bg-neo-white px-5 py-3 font-neo-display font-black uppercase tracking-wider text-neo-navy shadow-hard focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+            className="rounded-neo border-3 border-neo-black bg-edu-paper px-5 py-3 font-neo-display font-black uppercase tracking-wider text-neo-navy shadow-hard focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
           >
             {labels.close}
           </button>
@@ -94,7 +94,7 @@ export function EndCard({ labels, locale, firstTry, total, stars, teacherCta, on
             teacherCta.onClick?.(e);
           }}
           data-cta="practice-end-teacher"
-          className="mt-4 rounded-neo border-3 border-neo-cream/40 bg-neo-navy px-4 py-3 text-center font-neo-display font-black uppercase tracking-wider text-neo-lime shadow-hard focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+          className="mt-4 rounded-neo border-3 border-edu-line bg-edu-surface px-4 py-3 text-center font-neo-display font-black uppercase tracking-wider text-edu-lime-ink shadow-hard focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
         >
           {labels.teacherCta}
         </a>

@@ -249,10 +249,10 @@ export function SpellTilesPractice({ locale, title, lang, words, labels, teacher
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-3">
       <div className="flex items-center gap-3">
-        <span className="shrink-0 font-neo-display text-sm font-black uppercase tracking-widest text-neo-white/80">
+        <span className="shrink-0 font-neo-display text-sm font-black uppercase tracking-widest text-edu-ink/80">
           {fill(labels.progress, { n: index + 1, total: words.length }, locale)}
         </span>
-        <span className="h-3 flex-1 overflow-hidden rounded-full border-2 border-neo-cream/40 bg-neo-navy-light" aria-hidden>
+        <span className="h-3 flex-1 overflow-hidden rounded-full border-2 border-edu-line bg-edu-surface" aria-hidden>
           <span className="block h-full bg-neo-lime" style={{ width: `${(index / words.length) * 100}%` }} />
         </span>
         <span className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-neo-black bg-neo-yellow px-3 py-1 font-neo-display text-sm font-black text-neo-navy" aria-label={labels.stars}>
@@ -277,7 +277,7 @@ export function SpellTilesPractice({ locale, title, lang, words, labels, teacher
             type="button"
             onClick={showWord}
             aria-label={labels.peek}
-            className="flex h-12 w-12 items-center justify-center rounded-full border-3 border-neo-black bg-neo-white shadow-hard-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-purple"
+            className="flex h-12 w-12 items-center justify-center rounded-full border-3 border-neo-black bg-edu-paper shadow-hard-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-purple"
           >
             <Eye className="h-5 w-5" aria-hidden />
           </button>
@@ -318,12 +318,12 @@ export function SpellTilesPractice({ locale, title, lang, words, labels, teacher
                 const s = puzzle.slots[i];
                 if (s.fixed)
                   return (
-                    <span key={i} data-fixed className="flex items-end justify-center font-neo-display font-black text-neo-white" style={slotStyle}>
+                    <span key={i} data-fixed className="flex items-end justify-center font-neo-display font-black text-edu-ink" style={slotStyle}>
                       {s.char}
                     </span>
                   );
                 const mark = marks ? (marks[i] ? 'right' : 'wrong') : undefined;
-                const tone = mark === 'right' ? 'bg-neo-lime' : mark === 'wrong' ? 'bg-neo-orange' : answer[i] != null ? 'bg-neo-white' : 'bg-neo-navy-light border-dashed border-neo-cream/60';
+                const tone = mark === 'right' ? 'bg-neo-lime' : mark === 'wrong' ? 'bg-neo-orange' : answer[i] != null ? 'bg-edu-paper' : 'bg-edu-surface border-dashed border-edu-line';
                 return (
                   <button
                     key={i}
@@ -346,7 +346,7 @@ export function SpellTilesPractice({ locale, title, lang, words, labels, teacher
           <span aria-hidden />
           <p
             aria-live="polite"
-            className={`mx-auto min-h-[2.25rem] rounded-neo px-4 py-1 text-center font-neo-display text-lg font-black ${feedback === 'correct' ? 'bg-neo-lime text-neo-navy' : feedback === 'wrong' ? 'bg-neo-orange text-neo-navy' : 'text-neo-white/80'}`}
+            className={`mx-auto min-h-[2.25rem] rounded-neo px-4 py-1 text-center font-neo-display text-lg font-black ${feedback === 'correct' ? 'bg-neo-lime text-neo-navy' : feedback === 'wrong' ? 'bg-neo-orange text-neo-navy' : 'text-edu-ink/80'}`}
           >
             {feedback === 'correct' ? (
               <>
@@ -375,7 +375,7 @@ export function SpellTilesPractice({ locale, title, lang, words, labels, teacher
         </div>
       </div>
 
-      <div className="rounded-neo-lg border-4 border-neo-cream/40 bg-neo-navy-light p-3 shadow-hard">
+      <div className="rounded-neo-lg border-4 border-edu-line bg-edu-surface p-3 shadow-hard">
         <div dir={dir} lang={lang} className={`flex flex-wrap items-center justify-center ${denseTiles ? 'gap-1.5' : 'gap-2'}`}>
           {puzzle.tiles.map((t) => {
             const used = answer.includes(t.id);
@@ -387,7 +387,7 @@ export function SpellTilesPractice({ locale, title, lang, words, labels, teacher
                 data-char={t.char}
                 disabled={used || locked}
                 onClick={() => commit(placeTile(puzzle, answer, t.id))}
-                className={`flex items-center justify-center rounded-neo border-3 px-2 font-neo-display font-black ${denseTiles ? 'h-12 min-w-12 text-2xl' : 'h-14 min-w-14 text-3xl sm:h-16 sm:min-w-16'} shadow-hard transition-transform duration-100 active:translate-y-0.5 motion-reduce:transition-none ${used ? 'border-neo-cream/40 bg-neo-navy text-transparent shadow-none' : 'border-neo-black bg-neo-white text-neo-navy'}`}
+                className={`flex items-center justify-center rounded-neo border-3 px-2 font-neo-display font-black ${denseTiles ? 'h-12 min-w-12 text-2xl' : 'h-14 min-w-14 text-3xl sm:h-16 sm:min-w-16'} shadow-hard transition-transform duration-100 active:translate-y-0.5 motion-reduce:transition-none ${used ? 'border-edu-line bg-edu-surface text-transparent shadow-none' : 'border-neo-black bg-edu-paper text-neo-navy'}`}
               >
                 {t.char}
               </button>
