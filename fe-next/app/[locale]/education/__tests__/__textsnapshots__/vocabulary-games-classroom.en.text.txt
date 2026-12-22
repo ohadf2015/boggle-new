@@ -3,9 +3,9 @@ LexiClash★ For Teachers ★ Free to Start ★Free VocabularyGames. Real Classr
 
 HREFS
 /en
-/en/daily/word-hunt
-/en/education/duels
 /en/education/classroom-game
+/en/education/duels
+/en/education/classroom-game?join=1
 /en/education/lists/topic/animals
 /en/education/lists/topic/food
 /en/education/lists/topic/school
@@ -16,7 +16,7 @@ HREFS
 /en/education/for-schools
 /en/education/spelling-bee-practice
 /en/education/sight-words-practice
-/en/daily/word-hunt
+/en/education/classroom-game
 /en/education
 /en/teacher/upgrade
 /en/education/access

@@ -6039,7 +6039,11 @@ const es = {
     "stepCode": "Código",
     "stepName": "Tu nombre",
     "stepPlay": "A jugar",
-    "waiting": "Busca el código en la pantalla de tu profe"
+    "waiting": "Busca el código en la pantalla de tu profe",
+    "teacherTitle": "Soy el profe o la profe",
+    "teacherNote": "Necesitas una cuenta gratis de docente. A tus alumnos les basta el código.",
+    "teacherStart": "Iniciar un juego de clase",
+    "codeTitle": "Tengo un código"
   },
   "validation": {
     "gameCodeRequired": "Introduce un código para entrar.",

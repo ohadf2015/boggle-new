@@ -5581,7 +5581,11 @@ const en = {
     "stepCode": "Code",
     "stepName": "Your name",
     "stepPlay": "Play",
-    "waiting": "Look for the code on your teacher's screen"
+    "waiting": "Look for the code on your teacher's screen",
+    "teacherTitle": "I'm the teacher",
+    "teacherNote": "You need a free teacher account. Your students only need the code.",
+    "teacherStart": "Start a class game",
+    "codeTitle": "I have a code"
   },
   "validation": {
     "gameCodeRequired": "Enter a game code to join.",

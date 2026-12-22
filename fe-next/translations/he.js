@@ -5992,7 +5992,11 @@ const he = {
     "stepCode": "קוד",
     "stepName": "השם שלך",
     "stepPlay": "משחקים",
-    "waiting": "הקוד מחכה לך על המסך של המורה"
+    "waiting": "הקוד מחכה לך על המסך של המורה",
+    "teacherTitle": "אני המורה",
+    "teacherNote": "צריך חשבון מורה חינמי. לתלמידים מספיק הקוד.",
+    "teacherStart": "פתיחת משחק כיתתי",
+    "codeTitle": "יש לי קוד"
   },
   "validation": {
     "gameCodeRequired": "הזינו קוד משחק כדי להצטרף.",

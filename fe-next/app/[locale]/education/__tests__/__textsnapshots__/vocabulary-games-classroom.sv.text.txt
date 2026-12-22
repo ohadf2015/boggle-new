@@ -3,9 +3,9 @@ LexiClash★ För Lärare ★ Gratis Att Börja ★Ordspel och glosträningför 
 
 HREFS
 /sv
-/sv/daily/word-hunt
-/sv/education/duels
 /sv/education/classroom-game
+/sv/education/duels
+/sv/education/classroom-game?join=1
 /sv/education/lists/topic/animals
 /sv/education/lists/topic/food
 /sv/education/lists/topic/school
@@ -17,7 +17,7 @@ HREFS
 /sv/education/for-schools
 /sv/education/spelling-bee-practice
 /sv/education/sight-words-practice
-/sv/daily/word-hunt
+/sv/education/classroom-game
 /sv/education
 /sv/teacher/upgrade
 /en/education/access

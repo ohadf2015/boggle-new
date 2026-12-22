@@ -15742,7 +15742,11 @@ const ru = {
     "stepCode": "Код",
     "stepName": "Имя",
     "stepPlay": "Играть",
-    "waiting": "Код на экране у учителя"
+    "waiting": "Код на экране у учителя",
+    "teacherTitle": "Я учитель",
+    "teacherNote": "Вам нужен бесплатный аккаунт учителя. Ученикам хватит кода.",
+    "teacherStart": "Начать игру для класса",
+    "codeTitle": "У меня есть код"
   },
   "validation": {
     "gameCodeRequired": "Введите код игры, чтобы войти.",

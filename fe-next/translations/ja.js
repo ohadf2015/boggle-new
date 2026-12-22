@@ -5981,7 +5981,11 @@ const ja = {
     "stepCode": "コード",
     "stepName": "なまえ",
     "stepPlay": "あそぶ",
-    "waiting": "コードは先生の画面に出ているよ"
+    "waiting": "コードは先生の画面に出ているよ",
+    "teacherTitle": "先生の方",
+    "teacherNote": "先生は無料アカウントが必要です。生徒はコードだけで参加できます。",
+    "teacherStart": "クラスゲームを始める",
+    "codeTitle": "コードを持っている"
   },
   "validation": {
     "gameCodeRequired": "ゲームコードを入力してください。",

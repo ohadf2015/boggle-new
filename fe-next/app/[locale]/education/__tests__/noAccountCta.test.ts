@@ -121,7 +121,7 @@ describe('the shared copy', () => {
   it('points at the guest route, locale-prefixed by the component', () => {
     // Education hub traffic belongs on the classroom game, not consumer MP.
     // TeacherGate's signup wall is the #1 edu URL already — do not dump here.
-    expect(QUICK_PLAY_PATH).toBe('/education/classroom-game');
+    expect(QUICK_PLAY_PATH).toBe('/education/classroom-game?join=1');
     expect(QUICK_PLAY_PATH).not.toMatch(/multiplayer|quickPlay|\/access/);
   });
 });

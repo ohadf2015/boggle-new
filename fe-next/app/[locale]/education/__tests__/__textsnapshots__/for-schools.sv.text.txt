@@ -8,7 +8,7 @@ HREFS
 /en/education/for-schools
 /sv/education/classroom-game
 #lead
-/sv/education/classroom-game
+/sv/education/classroom-game?join=1
 mailto:?subject=LexiClash%20f%C3%B6r%20v%C3%A5r%20skola%3A%20fr%C3%A5n%20%2449%20per%20l%C3%A4rare%20och%20%C3%A5r&body=Hej%2C%0A%0AJag%20anv%C3%A4nder%20LexiClash%20f%C3%B6r%20ordf%C3%B6rr%C3%A5dsspel%20i%20klassrummet.%20Den%20h%C3%A4r%20sidan%20beskriver%20skolplanen%20(fr%C3%A5n%20%2449%20per%20l%C3%A4rare%20och%20%C3%A5r%20f%C3%B6r%205%2B%20l%C3%A4rare%2C%20betalning%20mot%20faktura%20eller%20ink%C3%B6psorder)%20och%20har%20ett%20offertformul%C3%A4r%3A%0A%0Ahttps%3A%2F%2Fwww.lexiclash.live%2Fsv%2Feducation%2Ffor-schools%3Fsrc%3Dfor_schools%26utm_source%3Dteacher_share%26utm_medium%3Dlink%26utm_campaign%3Dsend_to_principal%0A%0ATack
 /sv/lexiclash-vs-kahoot
 /sv/teacher/upgrade

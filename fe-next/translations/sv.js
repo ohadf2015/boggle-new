@@ -6342,7 +6342,11 @@ const sv = {
     "stepCode": "Kod",
     "stepName": "Ditt namn",
     "stepPlay": "Spela",
-    "waiting": "Koden står på lärarens skärm"
+    "waiting": "Koden står på lärarens skärm",
+    "teacherTitle": "Jag är läraren",
+    "teacherNote": "Du behöver ett gratis lärarkonto. Eleverna behöver bara koden.",
+    "teacherStart": "Starta ett klasspel",
+    "codeTitle": "Jag har en kod"
   },
   "validation": {
     "gameCodeRequired": "Ange en spelkod för att gå med.",

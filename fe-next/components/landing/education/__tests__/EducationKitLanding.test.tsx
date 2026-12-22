@@ -21,7 +21,7 @@ describe('EducationKitLanding', () => {
     expect(container.querySelector('h1')?.textContent).toBe(`${part1} ${highlight}${part2}`);
     expect(container.querySelector('[data-hero-primary]')).toHaveAttribute('href', `/en${content.hero.primaryCta.href}`);
     expect(container.querySelector('[data-answer]')?.textContent).toContain(content.answer!.answer);
-    expect(container.querySelector('[data-testid="no-account-cta"] [data-lc-cta="play_now"]')).toHaveAttribute('href', '/en/education/classroom-game');
+    expect(container.querySelector('[data-testid="no-account-cta"] [data-lc-cta="play_now"]')).toHaveAttribute('href', '/en/education/classroom-game?join=1');
     expect(container.querySelector('[data-testid="teacher-pro-compare-checkout-strip"]')).not.toBeNull();
   });
 

@@ -5,7 +5,7 @@ HREFS
 /he
 /he/practice/wordHunt
 /he/education/duels
-/he/education/classroom-game
+/he/education/classroom-game?join=1
 /he/practice/wordHunt
 /he/practice/wheelRush
 /he/practice/classic

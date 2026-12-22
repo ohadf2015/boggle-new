@@ -18,8 +18,8 @@ export function getEnglishGamesAdultsLanding(locale: string) {
     classGames: getAdultsClassGames(locale),
     extraJsonLd: adultsExtraJsonLd(locale, c.metaTitle, c.metaDescription),
     ctas: {
-      primary: '/daily/word-hunt',
-      secondary: '/education/classroom-game',
+      primary: '/education/classroom-game',
+      secondary: '/daily/word-hunt',
       footerSecondary: '/education',
     },
     related: [
