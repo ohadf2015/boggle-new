@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Look up code by symbol instead of reading whole files. Run from anywhere in the repo:
+
+  .claude/code-graph find <text>      symbols and files by name (path:start-end)
+  .claude/code-graph callers <name>   every place a function or component is used
+  .claude/code-graph uses <file>      files that import this file
+  .claude/code-graph outline <file>   the symbols in a file, with line ranges
+  .claude/code-graph tests <name>     tests that cover a symbol
+
+Built by code-review-graph (MIT, https://github.com/tirth8205/code-review-graph), pinned below.
+The graph lives in ~/.cache, never in the repo, and is brought up to date before every lookup.
+"""
+import atexit, hashlib, os, shutil, signal, sqlite3, subprocess, sys, time
+from pathlib import Path
+
+VERSION = "2.4.0.1"
+FROZEN = "2026-12-20"  # dependencies published after this date are ignored
+CAP = 60
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True).stdout.strip()
+
+
+ROOT = Path(git("rev-parse", "--show-toplevel") or ".").resolve()
+HOME = Path(os.environ.get("CODE_GRAPH_HOME") or Path.home() / ".cache" / "code-graph")
+DATA = HOME / f"{ROOT.name}-{hashlib.sha1(str(ROOT).encode()).hexdigest()[:8]}"
+DB, READY = DATA / "graph.db", DATA / "ready"
+
+
+def tool():
+    """The pinned code-review-graph, installed once into its own environment."""
+    found = shutil.which("code-review-graph")
+    if found and VERSION in subprocess.run([found, "--version"], capture_output=True, text=True).stdout.split():
+        return [found]
+    env = HOME / f"tool-{VERSION}"
+    exe = env / "bin" / "python"
+    if exe.exists():
+        return [str(exe), "-m", "code_review_graph"]
+    print(f"code-graph: installing code-review-graph {VERSION} (once)", file=sys.stderr)
+    HOME.mkdir(parents=True, exist_ok=True)
+    pkg, tmp = f"code-review-graph=={VERSION}", HOME / f"tool-{VERSION}.{os.getpid()}"
+    quiet = {"check": True, "stdout": subprocess.DEVNULL}
+    atexit.register(shutil.rmtree, tmp, ignore_errors=True)
+    if shutil.which("uv"):
+        subprocess.run(["uv", "venv", "-q", "--python", ">=3.10", str(tmp)], **quiet)
+        subprocess.run(["uv", "pip", "install", "-q", "--python", str(tmp / "bin/python"), "--exclude-newer", FROZEN, pkg], **quiet)
+    else:
+        subprocess.run([sys.executable, "-m", "venv", str(tmp)], **quiet)
+        subprocess.run([str(tmp / "bin/python"), "-m", "pip", "install", "-q", "--disable-pip-version-check", pkg], **quiet)
+    try:
+        tmp.rename(env)
+    except OSError:
+        pass  # another session finished first
+    return [str(exe), "-m", "code_review_graph"]
+
+
+def run(*args):
+    done = subprocess.run([*tool(), *args, "--repo", str(ROOT), "--data-dir", str(DATA)],
+                          capture_output=True, text=True, env={**os.environ, "CRG_DATA_DIR": str(DATA)})
+    if done.returncode:
+        sys.exit("code-graph: " + (done.stderr or done.stdout).strip()[-600:])
+
+
+def prune():
+    """Drop graphs of checkouts and worktrees that are gone."""
+    for old in HOME.glob("*/graph.db"):
+        with sqlite3.connect(old) as c:
+            root = c.execute("select value from metadata where key = 'repo_root'").fetchone()
+        if root and not os.path.isdir(root[0]):
+            shutil.rmtree(old.parent, ignore_errors=True)
+
+
+def alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def build():
+    """Full build, run detached so a tool-call timeout can't kill it half way."""
+    lock = DATA / "building"
+    try:
+        prune()
+        run("build", "--skip-flows")
+        READY.touch()
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def refresh():
+    if not READY.exists():
+        DATA.mkdir(parents=True, exist_ok=True)
+        lock, log, job = DATA / "building", DATA / "build.log", None
+        pid = int(lock.read_text() or 0) if lock.exists() else 0
+        if not (pid and alive(pid)):
+            with open(log, "w") as f:
+                job = subprocess.Popen([sys.executable, __file__, "--build"], cwd=ROOT, stdout=f, stderr=f, start_new_session=True)
+            pid = job.pid
+            lock.write_text(str(pid))
+        print("code-graph: first build for this checkout", file=sys.stderr)
+        for _ in range(180):
+            over = not lock.exists() or (job and job.poll() is not None)
+            if READY.exists():
+                break
+            if over:
+                sys.exit("\n".join(log.read_text().strip().splitlines()[-2:]) or "code-graph: unavailable here. Use grep instead.")
+            time.sleep(0.5)
+        else:
+            sys.exit("code-graph: still building in the background. Use grep for now and ask again in a minute.")
+        return
+    with sqlite3.connect(DB) as c:
+        was = dict(c.execute("select key, value from metadata")).get("git_head_sha", "")
+    base = was if was and git("cat-file", "-t", was) == "commit" else ""
+    run("update", "--skip-flows", *(["--base", base] if base else []))
+
+
+def rel(path):
+    return os.path.relpath(path, ROOT) if os.path.isabs(path) else path
+
+
+def out(lines, what):
+    lines = list(dict.fromkeys(lines))
+    print("\n".join(lines[:CAP]) if lines else f"none: {what}. Fall back to grep before you conclude it is unused.")
+    if len(lines) > CAP:
+        print(f"... {len(lines) - CAP} more, narrow the name")
+
+
+def main():
+    if sys.argv[1:] == ["--build"]:
+        return build()
+    if len(sys.argv) != 3 or sys.argv[1] not in ("find", "callers", "uses", "outline", "tests"):
+        sys.exit(__doc__)
+    cmd, arg = sys.argv[1:]
+    refresh()
+    db = sqlite3.connect(DB)
+    where = lambda r: f"{rel(r[2])}:{r[3]}-{r[4]} {r[0]} {r[1]}"
+    cols = "select kind, name, file_path, line_start, line_end, qualified_name from nodes "
+    if cmd == "find":
+        rows = db.execute(cols + "where name like ? and kind not in ('File', 'Test', 'JsonPath') order by is_test, length(name), file_path", (f"%{arg}%",))
+        files = (rel(r[0]) for r in db.execute("select file_path from nodes where kind = 'File' order by 1"))
+        return out([where(r) for r in rows] + [f for f in files if arg.lower() in f.lower()], f"nothing named {arg}")
+    if cmd in ("uses", "outline"):
+        path = (Path.cwd() / arg).resolve()
+        path = str(path if path.exists() else ROOT / arg)
+        if cmd == "outline":
+            rows = db.execute(cols + "where file_path = ? and kind not in ('File', 'Test') order by line_start", (path,))
+            return out([f"{r[3]}-{r[4]} {r[0]} {r[1]}" for r in rows], f"no symbols in {arg}")
+        rows = db.execute("select distinct file_path from edges where kind = 'IMPORTS_FROM' and (target_qualified = ? or target_qualified like ?) order by 1", (path, path + "::%"))
+        return out([rel(r[0]) for r in rows if r[0] != path], f"nothing imports {arg}")
+    defs = db.execute(cols + "where name = ? and kind not in ('File', 'Test', 'JsonPath')", (arg,)).fetchall()
+    is_test = "file_path in (select file_path from nodes where is_test = 1)"
+    for d in defs or [(None,) * 5 + (arg,)]:
+        if d[0]:
+            print("defined", where(d))
+        rows = db.execute("select file_path, line, source_qualified from edges where kind in ('CALLS', 'REFERENCES', 'INHERITS') and target_qualified in (?, ?)"
+                          + (f" and {is_test}" if cmd == "tests" else "") + " order by 1, 2", (d[5], arg)).fetchall()
+        if cmd == "tests":
+            rows += db.execute("select file_path, line, target_qualified from edges where kind = 'TESTED_BY' and source_qualified in (?, ?) order by 1, 2", (d[5], arg)).fetchall()
+        lines = {}
+        for f, line, other in rows:
+            other = other.split("::")[-1]
+            other = "" if other.startswith("/") else other
+            lines.setdefault((rel(f), other), []).append(str(line))
+        out([f"{f}:{','.join(dict.fromkeys(n))} {o}".rstrip() for (f, o), n in lines.items()], f"no {cmd} recorded for {arg}")
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    try:
+        main()
+    except (OSError, subprocess.CalledProcessError, sqlite3.Error) as err:
+        sys.exit(f"code-graph: unavailable here ({err}). Use grep instead.")

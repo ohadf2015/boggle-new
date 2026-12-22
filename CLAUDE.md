@@ -18,3 +18,7 @@ The app is `fe-next/` (Next.js 16 App Router + an Express/Socket.IO server in th
 ## Environment
 - Redis: `brew install redis && redis-server`; copy `fe-next/.env.example` → `.env.local` and add Supabase keys.
 - `cd fe-next && npm install && npm run dev`
+
+## Finding code
+
+Ask the code graph before you grep or open whole files: `.claude/code-graph find|callers|uses|outline|tests <name or file>`. It answers with `path:line` hits, so read only those lines. Grep for strings, copy and config, or when it answers "none". It installs itself once and refreshes before every lookup, so there is no need to read the script.
