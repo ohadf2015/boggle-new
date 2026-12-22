@@ -19,6 +19,9 @@ export interface MpRoundTrayValue {
 
 export const MpRoundTrayContext = createContext<MpRoundTrayValue | null>(null);
 
+/** Desktop/TV: the foot of the "your words" rail, beside the board. */
+export const MpRoundRailContext = createContext<HTMLElement | null>(null);
+
 /** Default: the flex remainder under the board. A board that sizes itself from its own slot passes its position. */
 export function MpRoundTraySlot({ className, style }: { className?: string; style?: CSSProperties }) {
   const tray = useContext(MpRoundTrayContext);
@@ -28,11 +31,14 @@ export function MpRoundTraySlot({ className, style }: { className?: string; styl
 
 /**
  * A nudge card (e.g. the stuck-player coach): in the phone tray it stacks
- * inline under the board; without a tray it floats at the screen's foot.
+ * inline under the board, on desktop at the foot of my words rail; with
+ * neither it floats at the screen's foot.
  */
 export function MpTrayNudge({ children }: { children: ReactNode }) {
   const dockNode = useContext(MpRoundTrayContext)?.dockNode;
+  const railNode = useContext(MpRoundRailContext);
   if (dockNode) return createPortal(<div className="flex justify-center px-3 pb-1">{children}</div>, dockNode);
+  if (railNode) return createPortal(<div className="flex justify-center pt-2">{children}</div>, railNode);
   return <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-3">{children}</div>;
 }
 

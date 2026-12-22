@@ -190,10 +190,13 @@ export function trackMpStuckCoachShown(args: {
   mode: string;
   gamesPlayed?: number;
   isDesktop: boolean;
+  /** `start`: shown as a first round opens. `stuck`: the player had gone quiet. */
+  trigger: 'start' | 'stuck';
 }): void {
   safe(() =>
     (posthog.capture as PHFn)('mp_stuck_coach_shown', {
       stage: args.stage,
+      trigger: args.trigger,
       mode: args.mode,
       games_played: args.gamesPlayed,
       is_desktop: args.isDesktop,

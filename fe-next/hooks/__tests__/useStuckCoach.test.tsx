@@ -14,7 +14,7 @@ vi.mock('../../utils/posthogEngagement', () => ({
 let exampleWord: string | null = 'cat';
 vi.mock('../useCoachExampleWord', () => ({ useCoachExampleWord: () => exampleWord }));
 
-import { useStuckCoach, AUTO_HIDE_MS, TAP_NUDGE_MS, type UseStuckCoachArgs } from '../useStuckCoach';
+import { useStuckCoach, FIRST_ROUND_IDLE_MS, AUTO_HIDE_MS, TAP_NUDGE_MS, type UseStuckCoachArgs } from '../useStuckCoach';
 import { setCoachOnScreen } from '../../lib/tutorial/modeCoachStore';
 
 function args(overrides: Partial<UseStuckCoachArgs> = {}): UseStuckCoachArgs {
@@ -55,7 +55,31 @@ describe('useStuckCoach', () => {
     expect(result.current.visible).toBe(false);
     tick(2000);
     expect(result.current.stage).toBe('idle-nudge');
-    expect(shownSpy).toHaveBeenCalledWith(expect.objectContaining({ mode: 'blast' }));
+    expect(shownSpy).toHaveBeenCalledWith(expect.objectContaining({ mode: 'blast', trigger: 'stuck' }));
+  });
+
+  it('shows someone new a word as the round opens, not once they are stuck', () => {
+    const { result } = renderHook(() => useStuckCoach(args({ teachAtStart: true })));
+    tick(FIRST_ROUND_IDLE_MS + 1000);
+    expect(result.current.stage).toBe('idle-nudge');
+    expect(result.current.exampleWord).toBe('cat');
+    expect(shownSpy).toHaveBeenCalledWith(expect.objectContaining({ trigger: 'start' }));
+  });
+
+  it('once closed at the start, stays closed for the round', () => {
+    const { result } = renderHook(() => useStuckCoach(args({ teachAtStart: true })));
+    tick(FIRST_ROUND_IDLE_MS + 1000);
+    act(() => result.current.dismiss());
+    tick(30_000);
+    expect(result.current.visible).toBe(false);
+    expect(shownSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves someone who already found a word in this mode alone at the start', () => {
+    localStorage.setItem(stuckCoachKey('classic'), 'found');
+    const { result } = renderHook(() => useStuckCoach(args({ teachAtStart: true })));
+    tick(FIRST_ROUND_IDLE_MS + 1000);
+    expect(result.current.visible).toBe(false);
   });
 
   it('reports "helped" when the mode counts its first word while the card is up', () => {

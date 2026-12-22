@@ -315,6 +315,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
     active: gameActive && isPlaying && !showStartAnimation && !clientAuthoritative && gameMode === 'classic',
     wordsFound: acceptedCount,
     totalGamesPlayed: totalGamesPlayed ?? 0,
+    teachAtStart: !totalGamesPlayed,
     isDesktop,
     grid: letterGrid,
     language: gameLanguage || 'en',

@@ -14,6 +14,8 @@ vi.mock('@/components/motion/AdaptiveMotion', () => ({
   },
 }));
 
+vi.mock('@/contexts/AccessibilityContext', () => ({ useShouldReduceMotion: () => false }));
+
 // Mock RoundEventCanvas
 vi.mock('../RoundEventCanvas', () => ({
   RoundEventCanvas: () => <div data-testid="round-event-canvas" />,

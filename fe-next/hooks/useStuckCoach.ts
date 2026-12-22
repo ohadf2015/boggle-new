@@ -10,6 +10,8 @@ import type { LetterGrid } from '@/shared/types/game';
 /** How long a hint stays up before auto-hiding (counts as "ignored"). */
 export const AUTO_HIDE_MS = 10000;
 const TICK_MS = 1000;
+/** A first round: long enough to see the board, short enough to come before the first guess. */
+export const FIRST_ROUND_IDLE_MS = 900;
 /** How long the swipe demo plays after repeated taps. */
 export const TAP_NUDGE_MS = 4000;
 
@@ -29,6 +31,8 @@ export interface UseStuckCoachArgs {
   /** Mouse session — suppresses the touch-only tap hint. */
   isDesktop?: boolean;
   idleThresholdMs?: number;
+  /** Someone with no word in this mode yet is shown one as the round opens, not once they are stuck. */
+  teachAtStart?: boolean;
   /** Letter grid for the "Try: WORD" escalation; omit where the board isn't a grid. */
   grid?: LetterGrid | null;
   language?: string;
@@ -57,12 +61,15 @@ export interface StuckCoach {
  * escalation per mode, ever, and never for someone who has scored there.
  */
 export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
-  const { mode, active, sessionKey, wordsFound, totalGamesPlayed, isDesktop = false, idleThresholdMs, grid, language } = args;
+  const { mode, active, sessionKey, wordsFound, totalGamesPlayed, isDesktop = false, teachAtStart = false, grid, language } = args;
 
   const [stage, setStage] = useState<StuckStage>('none');
   const visible = stage !== 'none';
   const [tapNudge, setTapNudge] = useState(false);
-  const exampleWord = useCoachExampleWord({ stage, grid: grid ?? null, language: language || 'en' });
+  // The word is fetched as the board goes live, so it is ready when the first nudge shows.
+  const [firstRound, setFirstRound] = useState(false);
+  const idleThresholdMs = firstRound ? FIRST_ROUND_IDLE_MS : args.idleThresholdMs;
+  const exampleWord = useCoachExampleWord({ stage: firstRound && stage === 'none' ? 'idle-nudge' : stage, grid: grid ?? null, language: language || 'en' });
 
   const tapsRef = useRef(0);
   const dragsRef = useRef(0);
@@ -122,17 +129,18 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
         rememberedThisRoundRef.current = true;
         rememberMode(mode, 'shown');
       }
-      trackMpStuckCoachShown({ stage: next, mode, gamesPlayed: totalGamesPlayed, isDesktop });
+      trackMpStuckCoachShown({ stage: next, mode, gamesPlayed: totalGamesPlayed, isDesktop, trigger: firstRound && next === 'idle-nudge' ? 'start' : 'stuck' });
       callbacksRef.current.onShown?.(next);
       clearAutoHide();
       autoHideRef.current = setTimeout(() => resolve('ignored'), AUTO_HIDE_MS);
     },
-    [mode, totalGamesPlayed, isDesktop, clearAutoHide, resolve]
+    [mode, totalGamesPlayed, isDesktop, firstRound, clearAutoHide, resolve]
   );
 
   // A new episode per round; once-ever memory decides whether it can show at all.
   useEffect(() => {
     if (!active) {
+      setFirstRound(false);
       if (shownStageRef.current !== 'none') resolve('ignored');
       phaseRef.current = 'done';
       return;
@@ -150,7 +158,8 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
     clearAutoHide();
     setStage('none');
     phaseRef.current = isModeCoached(mode) || wordsRef.current > 0 ? 'done' : 'watching';
-  }, [active, sessionKey, mode, clearAutoHide, resolve]);
+    setFirstRound(teachAtStart && phaseRef.current === 'watching');
+  }, [active, sessionKey, mode, teachAtStart, clearAutoHide, resolve]);
 
   useEffect(() => {
     deadFiredRef.current = false;

@@ -137,6 +137,7 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
     mode: 'wordHunt',
     active: !!socket && gameActive && !bridge.isGameOver,
     wordsFound: validWordsFound,
+    teachAtStart: true,
     grid,
     language: gameLanguage || 'en',
     onShown: () => trackMpFtue({ event: 'shown', mode: 'word_hunt' }),

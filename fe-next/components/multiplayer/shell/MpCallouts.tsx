@@ -27,6 +27,8 @@ export interface MpCalloutsProps {
   banners: MpBanner[];
   /** Called when the head banner has shown for BANNER_MS — drop it from your queue. */
   onBannerDone(): void;
+  /** Desktop: a side rail beside the board. Smaller, wrapped, on its own card. */
+  rail?: boolean;
 }
 
 const COLOR: Record<NonNullable<MpCallout['color']>, string> = {
@@ -40,7 +42,7 @@ const COLOR: Record<NonNullable<MpCallout['color']>, string> = {
  * The WT2 two-lane rule, never a stack: one callout (newest wins) and one
  * banner (queue head). Non-interactive overlay; children animate transform only.
  */
-function MpCalloutsImpl({ callout, banners, onBannerDone }: MpCalloutsProps) {
+function MpCalloutsImpl({ callout, banners, onBannerDone, rail = false }: MpCalloutsProps) {
   const [visibleId, setVisibleId] = useState<string | null>(callout?.id ?? null);
   const [prevCalloutId, setPrevCalloutId] = useState<string | null>(callout?.id ?? null);
   if ((callout?.id ?? null) !== prevCalloutId) {
@@ -66,7 +68,7 @@ function MpCalloutsImpl({ callout, banners, onBannerDone }: MpCalloutsProps) {
   const showCallout = callout && visibleId === callout.id;
 
   return (
-    <div data-testid="mp-callouts" aria-live="polite" className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-col items-center gap-2 pt-2">
+    <div data-testid="mp-callouts" aria-live="polite" className={cn('pointer-events-none z-30 flex flex-col items-center gap-2', rail ? 'px-3 pb-3 text-center' : 'absolute inset-x-0 top-0 pt-2')}>
       {head && (
         <div
           key={head.id}
@@ -88,7 +90,13 @@ function MpCalloutsImpl({ callout, banners, onBannerDone }: MpCalloutsProps) {
             'font-neo-display font-bold uppercase',
             callout.tone === 'quiet'
               ? 'text-sm opacity-80 text-neo-white'
-              : cn('text-3xl lg:text-5xl drop-shadow-[3px_3px_0_#000] animate-mp-punch', COLOR[callout.color ?? 'lime']),
+              : cn(
+                rail
+                  ? 'w-full rounded-neo border-3 border-neo-black bg-neo-navy px-3 py-2 text-xl leading-tight tv:text-4xl text-balance [overflow-wrap:anywhere] shadow-hard'
+                  : 'text-3xl drop-shadow-[3px_3px_0_#000]',
+                'animate-mp-punch',
+                COLOR[callout.color ?? 'lime'],
+              ),
           )}
         >
           {callout.text}

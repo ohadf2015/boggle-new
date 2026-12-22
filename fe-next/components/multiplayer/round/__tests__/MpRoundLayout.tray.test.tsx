@@ -155,4 +155,13 @@ describe('MpRoundLayout phone tray', () => {
     expect(screen.getByTestId('economy-dock')).toBeTruthy();
     expect(screen.getByTestId('mp-round-canvas').compareDocumentPosition(screen.getByTestId('economy-dock')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
+
+  it('GIVEN a desktop round THEN the coach and the callouts sit in the words rail, not over the board', () => {
+    wide.value = true;
+    render(<MpRoundLayout {...props()} />);
+    const rail = screen.getByTestId('mp-rail-callouts').closest('aside')!;
+    expect(rail).toContainElement(screen.getByTestId('stuck-coach'));
+    expect(rail).toContainElement(screen.getByTestId('mp-callouts'));
+    expect(rail).not.toContainElement(screen.getByTestId('board'));
+  });
 });

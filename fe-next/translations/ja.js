@@ -1765,7 +1765,7 @@ const ja = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "ログインの維持と、先生に役立つ機能を知るためにCookieを使っています。先生・生徒向けのページに広告は出ません。「すべて承認」か、下から選んでください。",
-      "adFreeMessageDense": "ログインと先生向けツールの改善にクッキーを使います。これらのページに広告はありません。",
+      "adFreeMessageDense": "ログインと先生向けツールの改善にクッキーを使います。これらのページに広告はありません。"
     },
     "palette": {
       "glossary": "用語集",
@@ -2671,13 +2671,11 @@ const ja = {
     },
     "pop": {
       "firstWord": "{word}! 最初の単語!",
-      "clockStarts": "ここから時計スタート",
       "golden": "ゴールドタイル! ×2 +{points}",
       "rare": "レア単語: {word}!",
       "epic": "エピック単語: {word}!"
     },
     "coach": {
-      "intro": "どんな単語でもOK。最初の単語まで時計は止まっています。",
       "hint": "ヒント: {word} を試してみて"
     },
     "nearMiss": {
@@ -5530,7 +5528,6 @@ const ja = {
   },
   "earthquake": {
     "warning": "地震だ！",
-    "brace": "構えろ！",
     "photosensitivity": "点滅注意！設定で無効化できます",
     "fireRound": "🔥 ファイアラウンド",
     "multiplier": "全て2倍",
@@ -22930,9 +22927,6 @@ const ja = {
     "downloaded": "{size} MB · {count} 語",
     "notDownloaded": "未ダウンロード",
     "errorGeneric": "ダウンロードに失敗しました。もう一度お試しください。"
-  },
-  "boardCoach": {
-    "dragToConnect": "指でなぞって文字をつなげよう（どの向きでもOK）"
   },
   "directionsTutorial": {
     "badge": "ヒント",

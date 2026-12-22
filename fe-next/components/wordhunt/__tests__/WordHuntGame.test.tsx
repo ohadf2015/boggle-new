@@ -329,10 +329,10 @@ describe('WordHuntGame', () => {
       localStorage.clear();
     });
 
-    it('shows the shared stuck coach card to an idle MP player', () => {
+    it('shows the shared stuck coach card to a new MP player as the round opens', () => {
       render(<WordHuntGame {...defaultProps} />);
       expect(screen.queryByTestId('mp-stuck-coach-card')).toBeNull();
-      act(() => { vi.advanceTimersByTime(13_000); });
+      act(() => { vi.advanceTimersByTime(2_000); });
       expect(screen.getByTestId('mp-stuck-coach-card')).toBeTruthy();
     });
 
@@ -344,7 +344,7 @@ describe('WordHuntGame', () => {
 
     it('hides the coach and remembers the mode once the player finds a valid word', () => {
       const { rerender } = render(<WordHuntGame {...defaultProps} />);
-      act(() => { vi.advanceTimersByTime(13_000); });
+      act(() => { vi.advanceTimersByTime(2_000); });
       rerender(
         <WordHuntGame
           {...defaultProps}

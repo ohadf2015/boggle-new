@@ -1765,7 +1765,7 @@ const en = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "We use cookies for sign-in and to see which features help teachers most. No ads on teacher or student pages. Accept all, or pick below.",
-      "adFreeMessageDense": "Cookies for sign-in and to improve teacher tools. No ads on these pages.",
+      "adFreeMessageDense": "Cookies for sign-in and to improve teacher tools. No ads on these pages."
     },
     "palette": {
       "glossary": "Glossary",
@@ -2671,13 +2671,11 @@ const en = {
     },
     "pop": {
       "firstWord": "{word}! First word!",
-      "clockStarts": "The clock starts now",
       "golden": "Golden tile! ×2 +{points}",
       "rare": "Rare word: {word}!",
       "epic": "Epic word: {word}!"
     },
     "coach": {
-      "intro": "Find any word. The clock waits for your first one.",
       "hint": "Hint: try {word}"
     },
     "nearMiss": {
@@ -5131,7 +5129,6 @@ const en = {
   },
   "earthquake": {
     "warning": "EARTHQUAKE!",
-    "brace": "Brace yourself!",
     "photosensitivity": "Flashing lights coming. Disable in Settings",
     "fireRound": "🔥 FIRE ROUND",
     "multiplier": "2× EVERYTHING",
@@ -18896,9 +18893,6 @@ const en = {
     "cta": "Play Word Hunt",
     "dismiss": "Maybe later",
     "imageAlt": "Word Hunt multiplayer duel"
-  },
-  "boardCoach": {
-    "dragToConnect": "Drag to connect letters in any direction"
   },
   "directionsTutorial": {
     "badge": "Quick tip",
