@@ -34,6 +34,14 @@ export const EDU_SKY_ROOTS = [
   'app/[locale]/education/live',
   'app/[locale]/education/duels',
   'app/[locale]/education/help',
+  'app/[locale]/education/for-schools',
+  'app/[locale]/education/for-principals',
+  // Landing kit pieces those two pages render; twinned, so the dark SEO landings keep their look.
+  'components/landing/kit/index.tsx',
+  'components/landing/education/ForSchoolsLead.tsx',
+  'components/landing/education/NoAccountCard.tsx',
+  'components/landing/education/PrincipalPageClient.tsx',
+  'components/landing/education/EducationKitRelated.tsx',
   'app/[locale]/dev/boss',
   'app/[locale]/dev/reward-chest',
   // Main-game pieces a classroom student sees before and around the board; twinned, so the main game keeps its look.
@@ -63,6 +71,8 @@ export const EDU_SKY_LAYOUTS = [
   'app/[locale]/education/live/layout.tsx',
   'app/[locale]/education/duels/layout.tsx',
   'app/[locale]/education/help/layout.tsx',
+  'app/[locale]/education/for-schools/layout.tsx',
+  'app/[locale]/education/for-principals/layout.tsx',
   'app/[locale]/dev/boss/layout.tsx',
   'app/[locale]/dev/reward-chest/layout.tsx',
 ];
