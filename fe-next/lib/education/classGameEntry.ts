@@ -15,7 +15,9 @@ export interface ClassGameEntry {
 export function classGameEntry(previousPath: string | null, search: string): ClassGameEntry {
   const params = new URLSearchParams(search);
   const previousPage = previousPath?.split(/[?#]/)[0] || null;
-  const fromPage = previousPage && !THIS_PAGE.test(previousPage) ? previousPage : null;
+  const studentPage = previousPage?.match(STUDENT_PAGE)?.[0].replace(/\/$/, '');
+  // A join page has the class code in its path, so only its section is kept.
+  const fromPage = studentPage ?? (previousPage && !THIS_PAGE.test(previousPage) ? previousPage : null);
   const fromStartButton = !!fromPage && !STUDENT_PAGE.test(fromPage) && !params.has('join');
   return { lead: fromStartButton || TEACHER_PARAMS.some((p) => params.has(p)) ? 'teacher' : 'code', fromPage };
 }

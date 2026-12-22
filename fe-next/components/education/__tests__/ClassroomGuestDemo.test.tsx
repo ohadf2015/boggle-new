@@ -223,6 +223,7 @@ describe('ClassroomGuestDemo', () => {
     const screenParts = arriveFrom(from, search);
     expect(screenParts.h1).toBe('joinByCode.title');
     expect(teacherFirst(screenParts)).toBe(false);
+    expect(JSON.stringify(track.mock.calls)).not.toContain('ABC123');
   });
 
   it('counts a submitted code with the page it came from', async () => {
