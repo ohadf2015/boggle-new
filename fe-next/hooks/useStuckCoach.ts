@@ -67,7 +67,9 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
   const visible = stage !== 'none';
   const [tapNudge, setTapNudge] = useState(false);
   // The word is fetched as the board goes live, so it is ready when the first nudge shows.
-  const [firstRound, setFirstRound] = useState(false);
+  const [uncoached, setUncoached] = useState(false);
+  // Read live: a signed-in player's game count can load after the round starts, and must not restart the episode.
+  const firstRound = uncoached && teachAtStart;
   const idleThresholdMs = firstRound ? FIRST_ROUND_IDLE_MS : args.idleThresholdMs;
   const exampleWord = useCoachExampleWord({ stage: firstRound && stage === 'none' ? 'idle-nudge' : stage, grid: grid ?? null, language: language || 'en' });
 
@@ -140,7 +142,7 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
   // A new episode per round; once-ever memory decides whether it can show at all.
   useEffect(() => {
     if (!active) {
-      setFirstRound(false);
+      setUncoached(false);
       if (shownStageRef.current !== 'none') resolve('ignored');
       phaseRef.current = 'done';
       return;
@@ -158,8 +160,8 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
     clearAutoHide();
     setStage('none');
     phaseRef.current = isModeCoached(mode) || wordsRef.current > 0 ? 'done' : 'watching';
-    setFirstRound(teachAtStart && phaseRef.current === 'watching');
-  }, [active, sessionKey, mode, teachAtStart, clearAutoHide, resolve]);
+    setUncoached(phaseRef.current === 'watching');
+  }, [active, sessionKey, mode, clearAutoHide, resolve]);
 
   useEffect(() => {
     deadFiredRef.current = false;

@@ -75,6 +75,25 @@ describe('useStuckCoach', () => {
     expect(shownSpy).toHaveBeenCalledTimes(1);
   });
 
+  it('given the game count loads after the card is up, keeps that card and does not start over', () => {
+    const { result, rerender } = renderHook((p: UseStuckCoachArgs) => useStuckCoach(p), { initialProps: args({ teachAtStart: true }) });
+    tick(FIRST_ROUND_IDLE_MS + 1000);
+    rerender(args({ teachAtStart: false, totalGamesPlayed: 2 }));
+    expect(result.current.stage).toBe('idle-nudge');
+    act(() => result.current.dismiss());
+    tick(30_000);
+    expect(shownSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('given a veteran whose count loads as the round opens, never shows the lesson', () => {
+    const { result, rerender } = renderHook((p: UseStuckCoachArgs) => useStuckCoach(p), { initialProps: args({ teachAtStart: true }) });
+    tick(500);
+    rerender(args({ teachAtStart: false, totalGamesPlayed: 50 }));
+    tick(30_000);
+    expect(result.current.visible).toBe(false);
+    expect(shownSpy).not.toHaveBeenCalled();
+  });
+
   it('leaves someone who already found a word in this mode alone at the start', () => {
     localStorage.setItem(stuckCoachKey('classic'), 'found');
     const { result } = renderHook(() => useStuckCoach(args({ teachAtStart: true })));
