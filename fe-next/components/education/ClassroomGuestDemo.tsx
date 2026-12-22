@@ -9,6 +9,7 @@ import { validateGameCode } from '@/utils/validation';
 import { cn } from '@/lib/utils';
 import { TV_STAGE_ZOOM_CLASS } from '@/components/education/lobby/tvStageScale';
 import { m } from 'framer-motion';
+import { EducationFooter } from '@/components/education/EducationFooter';
 import { EduMascot } from '@/components/education/EduMascot';
 import { ClassroomGuestDemoNextSteps } from '@/components/education/ClassroomGuestDemoNextSteps';
 import { ClassroomGuestDemoCodeTiles } from '@/components/education/ClassroomGuestDemoCodeTiles';
@@ -53,10 +54,11 @@ export function ClassroomGuestDemo() {
   return (
     <div className={cn('flex h-dvh min-h-0 flex-col overflow-hidden bg-edu-page text-edu-ink', isRTL && 'rtl')}>
       <EducationHeader compact showBackButton title={t('education.classroomGame.title')} />
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <form
         onSubmit={submit}
         data-testid="guest-join-stage"
-        className="flex min-h-0 w-full flex-1 flex-col items-center justify-center overflow-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"
+        className="flex w-full flex-[1_0_auto] flex-col items-center justify-center px-4 pb-8 pt-4"
       >
         <div className={cn('flex w-full max-w-[37.5rem] flex-col items-center gap-4 sm:gap-5 lg:max-w-[46rem]', TV_STAGE_ZOOM_CLASS)}>
           <div
@@ -130,6 +132,8 @@ export function ClassroomGuestDemo() {
           </div>
         </div>
       </form>
+      <EducationFooter />
+      </div>
     </div>
   );
 }

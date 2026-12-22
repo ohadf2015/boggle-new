@@ -44,6 +44,12 @@ describe('<EducationPackages>', () => {
     expect(pro).toHaveAttribute('href', '/en/teacher/upgrade');
   });
 
+  it('mentions the one-time year inside the Teacher Pro card only', () => {
+    render(<EducationPackages locale="en" />);
+    const card = screen.getByRole('heading', { name: 'education.packages.teacherPro.name' }).closest('article');
+    expect(card).toContainElement(screen.getByTestId('pro-year-note'));
+  });
+
   it('Schools CTA is a lead button tagged school, never a checkout URL', () => {
     render(<EducationPackages locale="en" />);
     const school = screen.getByRole('button', { name: /education\.packages\.school\.cta/i });

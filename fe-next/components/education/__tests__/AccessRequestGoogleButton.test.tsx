@@ -20,6 +20,7 @@ vi.mock('@/components/auth/GoogleSignInButton', () => ({
 }));
 
 import { AccessRequestGoogleButton } from '../AccessRequestGoogleButton';
+import { ACCESS_CTA_SHAPE } from '../accessCtaShape';
 
 describe('<AccessRequestGoogleButton>', () => {
   beforeEach(() => {
@@ -39,11 +40,20 @@ describe('<AccessRequestGoogleButton>', () => {
     expect(screen.queryByTestId('gsi')).toBeNull();
   });
 
-  it('Given a Google web client on the web, Then Google’s own button renders with the edu attribution', () => {
+  it('Given a Google web client on the web, Then our own translated button renders, never Google’s iframe with its own wording', async () => {
     vi.stubEnv('NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID', 'client-id');
     render(<AccessRequestGoogleButton onTap={vi.fn()} />);
-    expect(screen.getByTestId('gsi')).toHaveAttribute('data-source', 'edu_access');
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByTestId('gsi')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'auth.continueWithGoogle' }));
+    expect(signIn).toHaveBeenCalledWith('google');
+    expect(hookOptions.value?.analyticsSource).toBe('edu_access');
+  });
+
+  it('is one dark box with the email button’s height, border and corners', () => {
+    render(<AccessRequestGoogleButton onTap={vi.fn()} />);
+    const cls = screen.getByRole('button', { name: 'auth.continueWithGoogle' }).className;
+    for (const c of ACCESS_CTA_SHAPE.split(' ')) expect(cls).toContain(c);
+    expect(cls).toContain('bg-[#131314]');
   });
 
   it('Given the native app, Then the SDK path is used even with a web client id', async () => {
