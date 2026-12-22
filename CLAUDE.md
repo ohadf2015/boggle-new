@@ -21,4 +21,4 @@ The app is `fe-next/` (Next.js 16 App Router + an Express/Socket.IO server in th
 
 ## Finding code
 
-Ask the code graph before you grep or open whole files: `.claude/code-graph find|callers|uses|outline|tests <name or file>`. It answers with `path:line` hits, so read only those lines. Grep for strings, copy and config, or when it answers "none". It installs itself once, stays out of the repo and refreshes before every lookup.
+Ask the code graph before you grep or open whole files: `.claude/code-graph find|callers|uses|outline|tests <name or file>`. It answers with `path:line` hits, so read only those lines. Grep for strings, copy and config, or when it answers "none". It installs itself once and refreshes before every lookup, so there is no need to read the script.
