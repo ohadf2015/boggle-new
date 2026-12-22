@@ -9,6 +9,7 @@ import { locales } from '@/lib/i18n';
 import { PRO_COPY_PARAMS } from '@/lib/education/proFeatures';
 import { LandingProPill } from './LandingProPill';
 import { TEACHER_PRO_CHECKOUT_PATH } from './TeacherProCheckoutCta';
+import { TeacherProofLine } from '@/components/teacher/pro/TeacherProofLine';
 import { Reveal } from './motion';
 import { PressSurface } from '@/components/motion/PressSurface';
 import { AmbientBackdrop } from '@/components/motion/AmbientBackdrop';
@@ -42,7 +43,7 @@ export function EducationHero({ setupPending = false }: { setupPending?: boolean
 
   return (
     <section data-testid="education-hero" className="relative isolate overflow-hidden border-b-3 border-edu-line bg-edu-page">
-      <AmbientBackdrop theme="student" className="max-lg:hidden" />
+      <AmbientBackdrop theme="student" letters={t('eg2Land.hero.tiles')} className="max-lg:hidden" />
       <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-start gap-6 px-4 pb-8 pt-5 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-x-12 xl:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] xl:gap-x-14 lg:gap-y-10 lg:px-8 lg:pb-12 lg:pt-12">
         <div className="text-center lg:max-w-[34rem] lg:pt-4 lg:text-start">
           <h1 className="text-balance font-neo-poster text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.015em] text-edu-ink [overflow-wrap:anywhere] sm:text-[2.6rem] xl:text-[2.9rem]">
@@ -97,6 +98,11 @@ export function EducationHero({ setupPending = false }: { setupPending?: boolean
                 {t('eduPlans.hero.proLink', { price: PRO_COPY_PARAMS.price })}
               </span>
             </Link>
+          </div>
+
+          {/* The count arrives after paint: its height is reserved so the board below never jumps. */}
+          <div data-testid="education-hero-proof" className="mt-1 min-h-10 sm:min-h-5">
+            <TeacherProofLine className="flex items-start justify-center gap-2 text-sm font-bold text-edu-ink/85 lg:justify-start" />
           </div>
         </div>
 

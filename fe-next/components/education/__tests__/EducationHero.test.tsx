@@ -1,6 +1,12 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EducationHero } from '../EducationHero';
+import { en } from '@/translations/en';
+import { es } from '@/translations/es';
+import { he } from '@/translations/he';
+import { ja } from '@/translations/ja';
+import { ru } from '@/translations/ru';
+import { sv } from '@/translations/sv';
 
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string, p?: Record<string, unknown>) => (p ? `${k}|${Object.values(p).join('|')}` : k), language: 'en' }),
@@ -146,5 +152,45 @@ describe('EducationHero', () => {
     const free = screen.getByTestId('education-hero-free-cta');
     expect(free).toHaveAttribute('href', '/en/education/access');
     expect(free).toHaveTextContent('eg2Land.hero.ctaFinishSetup');
+  });
+
+  it('shows the live teacher count under the CTAs, in space reserved before it loads', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ show: true, teachers: 15, games: 54 }) })));
+    render(<EducationHero />);
+    const slot = screen.getByTestId('education-hero-proof');
+    expect(slot.className).toMatch(/(^|\s)min-h-/);
+    expect(await screen.findByTestId('teacher-proof')).toHaveTextContent('eduPro.upgrade.socialProof|15|54');
+    expect(slot).toContainElement(screen.getByTestId('teacher-proof'));
+    expect(screen.getByRole('heading', { level: 1 }).parentElement).toContainElement(slot);
+    vi.unstubAllGlobals();
+  });
+
+  it('shows no count when the server holds it back', async () => {
+    const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ show: false }) }));
+    vi.stubGlobal('fetch', fetchMock);
+    render(<EducationHero />);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/education/social-proof'));
+    expect(screen.queryByTestId('teacher-proof')).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it('takes its background tile letters from the page language', () => {
+    const { container } = render(<EducationHero />);
+    const letters = [...container.querySelectorAll('[data-letter]')].map((n) => n.textContent).join('');
+    expect('eg2Land.hero.tiles'.startsWith(letters)).toBe(true);
+    expect(letters).toHaveLength(2);
+  });
+});
+
+describe('education hero tile letters', () => {
+  it.each([
+    ['en', en, /^[A-Z]{3}$/],
+    ['es', es, /^[A-ZÑ]{3}$/],
+    ['sv', sv, /^[A-ZÅÄÖ]{3}$/],
+    ['he', he, /^[א-ת]{3}$/],
+    ['ja', ja, /^[ぁ-ん]{3}$/],
+    ['ru', ru, /^[А-Я]{3}$/],
+  ])('%s uses its own alphabet', (_l, dict, script) => {
+    expect((dict as { eg2Land: { hero: { tiles?: string } } }).eg2Land.hero.tiles).toMatch(script);
   });
 });

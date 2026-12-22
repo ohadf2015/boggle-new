@@ -49,8 +49,9 @@ import Icebreakers, { generateMetadata as metaIcebreakers } from '../first-day-o
  * Metadata snapshots are unchanged, and `for-schools` does not use the template.
  * The for-schools hero and trial FAQ text/JSON-LD were regenerated when the
  * 14-day Teacher Pro trial became card-required (card needed, then $9/mo).
- * Its he/sv/ja/es/ru text and JSON-LD were regenerated again when those locales
+ * Its sv/ja/es/ru text and JSON-LD were regenerated again when those locales
  * dropped the retired per-class plan for the per-teacher school plan (5+ teachers).
+ * They were regenerated again when that copy started leading with the free no-card plan.
  * The visible-text snapshots were regenerated again when these pages moved onto the
  * landing kit: same copy and link targets, in kit order, plus the kit's logo link,
  * minus the Back button, decorative emoji and bullet glyphs, the class-game

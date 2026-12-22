@@ -1702,6 +1702,7 @@ const sv = {
       "sub": "Eleverna ansluter från valfri webbläsare med en kod på 6 tecken. Inga elevkonton, ingen reklam, inget att installera. Byggt från grunden för {count} språk, inklusive hebreiska från höger till vänster.",
       "ctaPrimary": "Kom igång gratis som lärare",
       "ctaFinishSetup": "Slutför lärarkontot",
+      "tiles": "ÅÄÖ",
       "note": "Gratisplan utan tidsgräns · Inget kort behövs"
     },
     "studentNote": "Är du elev?",

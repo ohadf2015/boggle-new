@@ -79,6 +79,11 @@ describe('AmbientBackdrop', () => {
     expect(letters()).toEqual(a);
   });
 
+  it('uses the letters it is given instead of the theme default', () => {
+    const { container } = render(<AmbientBackdrop theme="student" letters="אבג" />);
+    expect([...layer(container).querySelectorAll('[data-letter]')].map((n) => n.textContent)).toEqual(['א', 'ב']);
+  });
+
   it('draws the bottom hill unless hill is off', () => {
     const on = render(<AmbientBackdrop theme="home" />);
     expect(layer(on.container).querySelector('[data-hill]')).not.toBeNull();
