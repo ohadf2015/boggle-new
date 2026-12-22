@@ -293,3 +293,71 @@ describe('HostPreGameView solo "play vs bots" prompt visibility', () => {
     expect(baseProps.onStartGame).not.toHaveBeenCalled();
   });
 });
+
+describe('HostPreGameView room that is not public (the host is waiting for a friend)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    capturedStartProps = null;
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const host = { username: 'Host', isHost: true };
+  const waitSeconds = (seconds: number): void => {
+    for (let i = 0; i < seconds; i += 1) act(() => { vi.advanceTimersByTime(1000); });
+  };
+  const nothingStarted = (): void => {
+    expect(emitMock).not.toHaveBeenCalledWith('setAutoFill', expect.anything());
+    expect(baseProps.onAutoStartWithBots).not.toHaveBeenCalled();
+    expect(baseProps.onStartGame).not.toHaveBeenCalled();
+  };
+
+  it('a PUBLIC room still fills and then starts itself', () => {
+    render(<HostPreGameView {...baseProps} roomVisibility="public" hostPlaying playersReady={[host]} />);
+    waitSeconds(60);
+    expect(emitMock).toHaveBeenCalledWith('setAutoFill', { enabled: true, targetCount: 3 });
+    expect(baseProps.onAutoStartWithBots).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['private', 'friends'] as const)('a %s room never counts down, fills or starts by itself, and keeps its invite', (visibility) => {
+    render(<HostPreGameView {...baseProps} roomVisibility={visibility} hostPlaying playersReady={[host]} />);
+    for (let i = 0; i < 6; i += 1) {
+      waitSeconds(30);
+      expect(screen.getByTestId('host-status-lane')).not.toHaveTextContent('hostView.addingBots');
+    }
+    nothingStarted();
+    expect(screen.getByTestId('lobby-invite-button')).toBeInTheDocument();
+  });
+
+  it('bots the host removed stay out, also after a friend came and left', () => {
+    const view = (players: Array<{ username: string; isHost: boolean; isBot?: boolean }>) => (
+      <HostPreGameView {...baseProps} roomVisibility="private" hostPlaying playersReady={players} />
+    );
+    const { rerender } = render(view([host, { username: 'Bot', isHost: false, isBot: true }]));
+    waitSeconds(10);
+    rerender(view([host]));
+    waitSeconds(90);
+    rerender(view([host, { username: 'Ada', isHost: false }]));
+    waitSeconds(10);
+    rerender(view([host]));
+    waitSeconds(90);
+    nothingStarted();
+  });
+
+  it('one tap on "Start vs bots" is still all a lone host needs', () => {
+    render(<HostPreGameView {...baseProps} roomVisibility="private" hostPlaying playersReady={[host]} />);
+    expect(capturedStartProps!.labelKey).toBe('hostView.startVsBots');
+    act(() => { capturedStartProps!.onStartGame(); });
+    expect(baseProps.onAutoStartWithBots).toHaveBeenCalledTimes(1);
+  });
+
+  it('a friends room opened from a ?quickPlay=true page waits for the host too', () => {
+    render(<HostPreGameView {...baseProps} roomVisibility="private" isQuickPlay hostPlaying playersReady={[host]} />);
+    waitSeconds(60);
+    nothingStarted();
+    expect(capturedStartProps!.labelKey).toBe('hostView.startVsBots');
+  });
+});

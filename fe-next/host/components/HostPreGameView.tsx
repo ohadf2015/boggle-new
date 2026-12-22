@@ -139,7 +139,7 @@ function HostPreGameView(props: HostPreGameViewProps): React.ReactElement {
   const t = props.t as T;
   const lobby = useHostLobby({
     gameCode, username, hostPlaying, playersReady, timerValue, setTimerValue, setDifficulty, setMinWordLength,
-    tournamentCreating, lessonData, isPrivate, isQuickPlay, onStartGame: props.onStartGame, onAutoStartWithBots: props.onAutoStartWithBots,
+    tournamentCreating, lessonData, isPrivate, roomVisibility, isQuickPlay, onStartGame: props.onStartGame, onAutoStartWithBots: props.onAutoStartWithBots,
   });
   const { isAuthenticated, updateProfile } = useAuth();
   const { isOnCrazyGamesPlatform } = useCrazyGames();
