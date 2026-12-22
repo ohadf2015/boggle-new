@@ -9,6 +9,7 @@ import { PLAN_TABLE_ROWS, PRO_COPY_PARAMS } from '@/lib/education/proFeatures';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { ProFeaturePreview } from '@/components/teacher/pro/ProFeaturePreview';
 import { ProFramingSectionTable } from './ProFramingSectionTable';
+import { TeacherProYearNote } from './TeacherProYearNote';
 
 /**
  * The landing's one Pro section: what Pro shows after a game (sample data), Free vs Pro
@@ -62,6 +63,7 @@ export function ProFramingSection({ cta }: { cta?: ReactNode } = {}) {
                 className="w-20 shrink-0 rounded-neo-sm sm:w-24"
               />
             </div>
+            <TeacherProYearNote className="mt-3 text-edu-ink" />
             <p className="mt-3 text-sm font-bold text-edu-ink">
               {t('eduPro.trialLine', t('eduPlans.pro.trialLine', { days: PRO_COPY_PARAMS.days }), { days: PRO_COPY_PARAMS.days })}
             </p>
