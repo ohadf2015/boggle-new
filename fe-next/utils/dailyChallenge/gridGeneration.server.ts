@@ -9,7 +9,7 @@ import type { Language, LetterGrid } from '@/types';
 import type { DailyPuzzle } from './types';
 import { getPuzzleNumber, getDailyChallengeDate } from './dateUtils';
 import { generateDailyPuzzle, isWordOnGrid } from './gridGeneration';
-import { MAX_TARGET_WORD_LENGTH } from './constants';
+import { isPlayableDailyWord } from './dailyWordPool';
 import { loadNounList, createSafeReadFile } from '@/backend/dictionaryLoaders';
 import { normalizeHebrewWord } from '@/shared/utils/wordNormalization';
 import logger from '@/utils/logger';
@@ -186,21 +186,21 @@ export async function generateDailyPuzzleAsync(
   // Try to fetch puzzle data from database (includes stored grid)
   const puzzleData = await fetchDailyPuzzleData(dateString, language);
 
-  // Guard: reject stored target words that exceed the gameplay cap.
-  // Legacy DB rows (or admin imports from before the cap tightened) may hold
-  // words longer than MAX_TARGET_WORD_LENGTH — fall through to deterministic
-  // regeneration instead of serving an oversized target to players.
-  // Today and past days keep their word: people already played them.
-  const storedTargetTooLong =
-    !!puzzleData && dateString > getDailyChallengeDate() && puzzleData.targetWord.length > MAX_TARGET_WORD_LENGTH;
-  if (storedTargetTooLong) {
-    console.warn(
-      `[Daily Puzzle] Stored target "${puzzleData!.targetWord}" for ${dateString}/${language} exceeds ${MAX_TARGET_WORD_LENGTH} chars - regenerating deterministically`
+  // Last line of defence: never build a board around a stored word that can't be played (too long,
+  // or holding vowel marks the board can't show). Past days, and today once its board exists, keep
+  // their word: people already played them.
+  const today = getDailyChallengeDate();
+  const notPlayedYet = dateString > today || (dateString === today && !puzzleData?.grid?.length);
+  const storedWordUnplayable =
+    !!puzzleData && notPlayedYet && !isPlayableDailyWord(puzzleData.targetWord, language);
+  if (storedWordUnplayable) {
+    logger.warn(
+      `[Daily Puzzle] Stored word "${puzzleData!.targetWord}" for ${dateString}/${language} can't be played, replacing it`
     );
   }
 
   // If we have puzzle data with a valid grid, use it (unless force regenerate)
-  if (puzzleData && !forceRegenerate && !storedTargetTooLong) {
+  if (puzzleData && !forceRegenerate && !storedWordUnplayable) {
     const targetWord = puzzleData.targetWord;
 
     // Check if we have a stored grid
@@ -245,7 +245,7 @@ export async function generateDailyPuzzleAsync(
   const puzzle = generateDailyPuzzle(dateString, language, undefined, undefined, undefined, nounWords);
 
   // Try to save the generated grid
-  const saved = await saveGridToDatabase(dateString, language, puzzle.grid, puzzle.targetWord, storedTargetTooLong);
+  const saved = await saveGridToDatabase(dateString, language, puzzle.grid, puzzle.targetWord, storedWordUnplayable);
   if (saved) {
     logger.log(`[Daily Puzzle] Saved generated grid for ${dateString}/${language}`);
   }

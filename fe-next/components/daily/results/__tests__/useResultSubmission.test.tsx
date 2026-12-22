@@ -134,6 +134,16 @@ describe('useResultSubmission', () => {
     });
   });
 
+  it.each([true, false])('never sends a practice run, fresh or not (isNewCompletion: %s)', async (isNewCompletion) => {
+    renderHook(() => useResultSubmission({
+      result: mockResult, puzzleNumber: 100, puzzleDate: '2025-01-19', language: 'en', isNewCompletion,
+      isPractice: true, guestFingerprint: 'fp-1', isAuthenticated: false, profile: null,
+      guestPlayer: mockGuestPlayer, countryCodeReady: true, onSubmitSuccess: mockOnSubmitSuccess,
+    }));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
   describe('Authenticated user submission', () => {
     it('should submit score for authenticated user when guestFingerprint is NULL (BUG FIX)', async () => {
       // GIVEN: Authenticated user WITH profile, but guestFingerprint is NULL

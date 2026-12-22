@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const updates: Array<Record<string, unknown>> = [];
-const row = { target_word: 'GRAVITY', override_word: null, grid: [['G', 'R', 'A', 'V', 'I', 'T', 'Y']], grid_generated_at: null, meaning: 'pull' };
+const row: Record<string, unknown> = { target_word: 'GRAVITY', override_word: null, grid: [['G', 'R', 'A', 'V', 'I', 'T', 'Y']], grid_generated_at: null, meaning: 'pull' };
 
 vi.mock('@/backend/dictionaryLoaders', () => ({
   loadNounList: vi.fn().mockResolvedValue(new Set()),
@@ -42,5 +42,13 @@ describe('generateDailyPuzzleAsync with a stored target over the cap', () => {
     const puzzle = await generateDailyPuzzleAsync('2099-01-01', 'en');
     expect(puzzle.targetWord.length).toBeLessThanOrEqual(6);
     expect(updates.at(-1)).toMatchObject({ override_word: puzzle.targetWord, meaning: null });
+  });
+
+  it('replaces a word with vowel marks today while nobody has a board yet', async () => {
+    Object.assign(row, { target_word: 'מַסּוֹק', grid: null });
+    const today = new Date().toISOString().slice(0, 10);
+    const puzzle = await generateDailyPuzzleAsync(today, 'he');
+    expect(puzzle.targetWord).toMatch(/^[א-ת]{5,6}$/);
+    expect(updates.at(-1)).toMatchObject({ override_word: puzzle.targetWord });
   });
 });

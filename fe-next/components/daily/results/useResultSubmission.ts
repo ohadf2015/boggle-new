@@ -26,6 +26,8 @@ interface UseResultSubmissionProps {
   puzzleDate: string;
   language: Language;
   isNewCompletion: boolean;
+  /** Practice runs are never sent to the leaderboard. */
+  isPractice?: boolean;
   guestFingerprint: string | null;
   isAuthenticated: boolean;
   profile: {
@@ -63,6 +65,7 @@ export function useResultSubmission({
   puzzleDate,
   language,
   isNewCompletion,
+  isPractice = false,
   guestFingerprint,
   isAuthenticated,
   profile,
@@ -79,6 +82,8 @@ export function useResultSubmission({
 
   // Submit result to backend when completing a new challenge
   useEffect(() => {
+    if (isPractice) return;
+
     // Check if we need to retry submission for a previously saved but unsubmitted result
     const storedResult = getTodaysWordHuntResult(language);
     const needsRetrySubmission =
@@ -273,6 +278,7 @@ export function useResultSubmission({
     }
   }, [
     isNewCompletion,
+    isPractice,
     result,
     guestFingerprint,
     puzzleDate,

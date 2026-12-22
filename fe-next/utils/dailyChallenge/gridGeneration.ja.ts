@@ -134,9 +134,7 @@ export function generateJapaneseDailyPuzzle(
   if (preSelectedWord) {
     targetWord = preSelectedWord;
   } else {
-    const japaneseTargets = TARGET_WORD_LISTS['ja'] || [];
-    const twoCharWords = japaneseTargets.filter((w) => w.length === 2);
-    const shuffled = [...twoCharWords];
+    const shuffled = [...TARGET_WORD_LISTS['ja']];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -158,16 +156,18 @@ export function generateJapaneseDailyPuzzle(
   const otherBonusToEmbed = shuffledOtherBonus.slice(0, 4);
   const bonusWordsToEmbed = [...sameLengthToEmbed, ...otherBonusToEmbed];
 
-  // Build grid with target word placed adjacently
+  // The answer goes down first, on an empty board, so every start has room for all of it
   const grid: (string | null)[][] = Array(rows).fill(null).map(() => Array(cols).fill(null));
   const usedCells = new Set<string>();
 
-  const startRow = Math.floor(random() * rows);
-  const startCol = Math.floor(random() * (cols - 1));
-  grid[startRow][startCol] = targetWord[0];
-  grid[startRow][startCol + 1] = targetWord[1];
-  usedCells.add(`${startRow},${startCol}`);
-  usedCells.add(`${startRow},${startCol + 1}`);
+  const targetPath = findWordPathInPartialGrid(
+    targetWord, Math.floor(random() * rows), Math.floor(random() * cols),
+    rows, cols, random, EIGHT_DIRECTIONS, grid, usedCells
+  );
+  targetPath?.forEach(({ row, col }, i) => {
+    grid[row][col] = targetWord[i];
+    usedCells.add(`${row},${col}`);
+  });
 
   // Embed bonus words
   let embeddedCount = 0;
