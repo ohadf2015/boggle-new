@@ -50,7 +50,7 @@ export function getNextEligibleHost(
     .filter(([username, user]) => {
       if (excludeSet.has(username)) return false;
       if (user.isBot) return false;
-      if (user.disconnected) return false;
+      if (user.disconnected || user.heldUntil) return false;
       return true;
     })
     .map(([username]) => username);

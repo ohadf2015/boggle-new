@@ -59,6 +59,12 @@ interface GameWithHost extends PresenceGameBase {
 
 // A waiting-room seat outlives leaving the app this long: enough to invite friends from a chat app.
 export const AWAY_LIMIT_MS = parseInt(process.env.AUTO_KICK_AFK_MS || '600000');
+// A seat whose page was on screen when the connection went.
+export const DROP_GRACE_MS = parseInt(process.env.PLAYER_RECONNECTION_GRACE_PERIOD || '180000');
+// A student's locked phone or a switch to the camera app drops the socket for minutes.
+const CLASSROOM_DROP_GRACE_MS = parseInt(process.env.CLASSROOM_PLAYER_RECONNECTION_GRACE_PERIOD || '600000');
+// gameStateManager.cleanupEmptyRooms reads the same env var to stay in sync.
+export const HOST_GRACE_MS = parseInt(process.env.HOST_RECONNECTION_GRACE_PERIOD || '300000');
 // Closing a page also reports it hidden, in the same instant its connection goes.
 const APP_SWITCH_MIN_MS = 3000;
 
@@ -73,21 +79,44 @@ export function restartAwayClock(user: SeatPresence): void {
   user.lastHeartbeatAt = Date.now();
   delete user.hiddenSince;
   delete user.awayWarnedAt;
+  delete user.heldUntil;
 }
 
-/**
- * How long a connected player has been gone from a waiting room. Only a hidden tab counts, and only
- * for as long as it keeps reporting that; someone reading a visible lobby or marked Ready is waiting.
- */
-export function hiddenForMs(user: SeatPresence, isReady: boolean): number {
-  if (isReady || !user.hiddenSince || !user.lastHeartbeatAt) return 0;
+/** A round that ends must not count as time away. Dropped seats keep their clock, or rounds in a row would hold them for ever. */
+export function restartAwayClocksAfterRound(users: Record<string, DroppableSeat>): void {
+  for (const user of Object.values(users)) {
+    if (!user || user.heldUntil || !user.hiddenSince) continue;
+    user.hiddenSince = Date.now();
+    delete user.awayWarnedAt;
+  }
+}
+
+/** Nobody can tell after a crash who was away or since when, so every seat gets the full time again. */
+export function holdRestoredSeat(user: DroppableSeat): void {
+  restartAwayClock(user);
+  if (user.disconnected) user.disconnectedAt = Date.now();
+  user.heldUntil = Date.now() + AWAY_LIMIT_MS;
+}
+
+/** How long a connected player's tab has been hidden, by its own last report. */
+export function hiddenForMs(user: SeatPresence): number {
+  if (!user.hiddenSince || !user.lastHeartbeatAt) return 0;
   return user.lastHeartbeatAt - user.hiddenSince;
 }
 
-/** How much longer to hold a dropped waiting-room seat. Phones cut the connection when the player switches apps. */
-export function appSwitchHoldMs(user: SeatPresence & { disconnectedAt?: number }, now: number): number {
-  if (!user.hiddenSince || !user.disconnectedAt || user.disconnectedAt - user.hiddenSince < APP_SWITCH_MIN_MS) return 0;
-  return Math.max(0, user.hiddenSince + AWAY_LIMIT_MS - now);
+type DroppableSeat = SeatPresence & { disconnected?: boolean; disconnectedAt?: number };
+
+/** Mark a seat's connection as gone. Phones cut it when the player switches apps, so a hidden page gets the hidden-tab time. */
+export function holdDroppedSeat(user: DroppableSeat, isClassroom: boolean): void {
+  const now = Date.now();
+  user.disconnected = true;
+  user.disconnectedAt = now;
+  const leftApp = !!user.hiddenSince && now - user.hiddenSince >= APP_SWITCH_MIN_MS;
+  user.heldUntil = Math.max(now + (isClassroom ? CLASSROOM_DROP_GRACE_MS : DROP_GRACE_MS), leftApp ? user.hiddenSince! + AWAY_LIMIT_MS : 0);
+}
+
+export function seatHeldUntil(user: DroppableSeat, isClassroom: boolean): number {
+  return user.heldUntil ?? (user.lastHeartbeatAt ?? Date.now()) + (isClassroom ? CLASSROOM_DROP_GRACE_MS : DROP_GRACE_MS);
 }
 
 /**

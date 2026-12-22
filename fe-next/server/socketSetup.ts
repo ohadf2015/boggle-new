@@ -246,7 +246,7 @@ export function setupConnectionMonitoring(io: Server): void {
 export function setupCleanupTimers(io: Server): void {
   // Cleanup stale games every 5 minutes (reduced from 30min to 10min max age)
   const staleGamesTimer = setInterval(() => {
-    const cleaned = cleanupStaleGames(10 * 60 * 1000); // 10 min instead of 30
+    const cleaned = cleanupStaleGames(10 * 60 * 1000, (id) => io.sockets.sockets.has(id));
     if (cleaned > 0) {
       socketLogger.info({ count: cleaned }, 'Removed stale games');
     }

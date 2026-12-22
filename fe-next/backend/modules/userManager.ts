@@ -322,6 +322,9 @@ export function updateUserSocketId(
   if (oldSocketId) {
     socketToGame.delete(oldSocketId);
     socketToUsername.delete(oldSocketId);
+    if (oldSocketId !== newSocketId) {
+      game.users[username].olderSocketIds = [...(game.users[username].olderSocketIds ?? []), oldSocketId].slice(-5);
+    }
   }
 
   // Update user data
@@ -396,7 +399,7 @@ export function getGameUsers(game: GameBase | null): GameUserInfo[] {
       // Include bot information
       isBot: data.isBot || false,
       botDifficulty: data.botDifficulty || null,
-      disconnected: data.disconnected === true,
+      disconnected: data.disconnected === true || !!data.heldUntil,
       ...(data.isPractice ? { isPractice: true } : {}),
     }));
 }

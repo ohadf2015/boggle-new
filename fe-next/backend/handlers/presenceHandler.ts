@@ -18,6 +18,7 @@ import {
 import { volatileBroadcastToRoom, getGameRoom } from '../utils/socketHelpers.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import { removeAwayPlayers } from './kickHandler.js';
+import { releaseExpiredSeats } from './droppedSeats.js';
 import logger from '../utils/logger.js';
 import { validatePayload, presenceUpdateSchema } from '../utils/socketValidation.js';
 
@@ -142,6 +143,7 @@ function startConnectionHealthCheck(io: Server): void {
     });
 
     removeAwayPlayers(io, forEachGame);
+    releaseExpiredSeats(io, forEachGame);
   }, HEALTH_CHECK_INTERVAL);
 }
 

@@ -8,7 +8,7 @@ import type { GameState, GameUser, RedisClient, Spectator } from './types';
 import logger from '../../utils/logger';
 import * as redisClientModule from '../../redisClient';
 import { reviveBlastModeState } from './reviveBlastState';
-import { restartAwayClock } from '../presenceManager';
+import { holdRestoredSeat } from '../presenceManager';
 
 /**
  * Shape of a game state as read from Redis.
@@ -101,7 +101,7 @@ export async function restoreGameFromRedis(
     for (const user of Object.values(restoredUsers)) {
       if (user && typeof user === 'object') {
         user.socketId = null as unknown as string;
-        restartAwayClock(user);
+        if (!user.isBot) holdRestoredSeat(user);
       }
     }
 
@@ -145,7 +145,7 @@ export async function restoreGameFromRedis(
       peerValidationWord: null,
       peerValidationVotes: persisted.peerValidationVotes || {},
       createdAt: persisted.createdAt || Date.now(),
-      lastActivity: persisted.lastActivity || Date.now(),
+      lastActivity: Date.now(),
       restoredFromRedis: true,
       gameSessionId: 0,
       playersReadyForNextGame: {},

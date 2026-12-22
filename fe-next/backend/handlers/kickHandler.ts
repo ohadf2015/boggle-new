@@ -38,8 +38,6 @@ import { captureEduServerEvents } from '../utils/educationTelemetry.js';
 import type { GameState } from '../modules/gameState/types.js';
 
 const AFK_WARNING_BEFORE_KICK_MS = 60000;
-// A seat restored after a server restart that no socket came back for.
-const NO_CONNECTION_KICK_MS = 180000;
 
 interface KickPlayerPayload {
   targetUsername: string;
@@ -147,7 +145,7 @@ function registerKickHandler(io: Server, socket: Socket): void {
 }
 
 /**
- * Free the seats of players who are gone from a waiting room, warning connected ones first.
+ * Warn, then remove, connected players whose tab stays hidden in a waiting room. Ready ones too: they hold up the start.
  * Called from presenceHandler's health check interval.
  */
 function removeAwayPlayers(io: Server, forEachGame: (cb: (gameCode: string, game: GameState) => void) => void): void {
@@ -157,17 +155,14 @@ function removeAwayPlayers(io: Server, forEachGame: (cb: (gameCode: string, game
     if (game.gameState !== 'waiting' || game.isClassroom) return;
 
     for (const [username, user] of Object.entries(game.users || {})) {
-      // A dropped socket has its own reconnect grace in connectionHandler.
-      if (!user || user.isHost || user.isBot || user.disconnected) continue;
+      if (!user || user.isHost || user.isBot) continue;
 
       const socketId = getSocketIdByUsername(gameCode, username);
       const socket = socketId ? getSocketById(io, socketId) : null;
-      if (!socket) {
-        if (now - (user.lastHeartbeatAt ?? now) > NO_CONNECTION_KICK_MS) executeKick(io, gameCode, username, 'inactive');
-        continue;
-      }
+      // Seats without a connection belong to releaseExpiredSeats.
+      if (!socket) continue;
 
-      const awayMs = hiddenForMs(user, !!game.playersReadyForNextGame?.[username]);
+      const awayMs = hiddenForMs(user);
       if (awayMs < AWAY_LIMIT_MS - AFK_WARNING_BEFORE_KICK_MS) continue;
 
       if (!user.awayWarnedAt) {

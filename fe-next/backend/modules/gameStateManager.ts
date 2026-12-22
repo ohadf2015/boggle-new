@@ -337,6 +337,9 @@ function resetGameForNewRound(gameCode: string, opts: { abortLiveRound?: boolean
   peerValidationManager.resetPeerValidation(asBase<PeerValidationGameBase>(game));
   readyStateManager.clearPlayersReadyForNextGame(asBase<ReadyStateGameBase>(game));
 
+  game.leftMidRound = undefined;
+  if (currentState !== 'waiting') presenceManager.restartAwayClocksAfterRound(game.users);
+
   // Clear all player reconnection timeouts to prevent orphaned timeouts
   // from removing players from the NEW game after reset
   for (const [username] of Object.entries(game.users)) {
@@ -425,7 +428,8 @@ const EMPTY_ROOM_GRACE_MS = parseInt(process.env.HOST_RECONNECTION_GRACE_PERIOD 
 function cleanupEmptyRooms(): number {
   const emptyRooms = gameQueryManager.getEmptyRooms(
     games as unknown as Record<string, QueryGameBase>,
-    { gracePeriodMs: EMPTY_ROOM_GRACE_MS }
+    // After the host's own timer, which may still hand the room to someone watching.
+    { gracePeriodMs: EMPTY_ROOM_GRACE_MS + 30_000 }
   );
   for (const code of emptyRooms) {
     logger.info('CLEANUP', `Removing empty room: ${code}`);
@@ -442,8 +446,8 @@ function cleanupEmptyRooms(): number {
   return emptyRooms.length;
 }
 
-function cleanupStaleGames(maxAge = 30 * 60 * 1000): number {
-  const staleCodes = gameQueryManager.getStaleGameCodes(games as unknown as Record<string, QueryGameBase>, maxAge);
+function cleanupStaleGames(maxAge = 30 * 60 * 1000, isLiveSocket?: (socketId: string) => boolean): number {
+  const staleCodes = gameQueryManager.getStaleGameCodes(games as unknown as Record<string, QueryGameBase>, maxAge, isLiveSocket);
   for (const code of staleCodes) {
     logger.info('CLEANUP', `Removing stale game: ${code}`);
     deleteGame(code);
@@ -651,7 +655,11 @@ function upgradeSpectatorToPlayer(gameCode: string, username: string): boolean {
     return false;
   }
   const result = spectatorManager.upgradeSpectatorToPlayer(asBase<SpectatorGameBase>(game), username, MAX_PLAYERS_PER_ROOM);
-  if (result) persistGameState(gameCode);
+  if (result) {
+    // Without the socket mapping the new player's taps and disconnect reach no seat.
+    userManager.updateUserSocketId(asBase<GameBase>(game), gameCode, username, game.users[username].socketId);
+    persistGameState(gameCode);
+  }
   return result;
 }
 

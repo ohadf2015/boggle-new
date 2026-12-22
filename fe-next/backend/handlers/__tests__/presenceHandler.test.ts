@@ -30,6 +30,7 @@ vi.mock('../../utils/socketHelpers', () => ({
 vi.mock('./../../handlers/kickHandler', () => ({
   removeAwayPlayers: vi.fn(),
 }));
+vi.mock('../droppedSeats', () => ({ releaseExpiredSeats: vi.fn() }));
 
 vi.mock('../../utils/socketValidation', () => ({
   validatePayload: vi.fn().mockReturnValue({ success: true, data: {} }),

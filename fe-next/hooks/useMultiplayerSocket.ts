@@ -592,13 +592,8 @@ export function useMultiplayerSocket(
       opts.onHostLeftRoomClosing({ kicked: data.reason, message });
     });
 
-    listen('afkWarning', (data: { secondsRemaining: number }) => {
-      const opts = optionsRef.current;
-      toast(opts.t('hostView.afkWarning', { seconds: data.secondsRemaining }), {
-        icon: '⚠️',
-        duration: Math.min(data.secondsRemaining * 1000, 10000),
-        id: 'afk-warning',
-      });
+    listen('seatExpired', () => {
+      toast(optionsRef.current.t('hostView.seatExpired'), { duration: 8000, id: 'seat-expired' });
     });
 
     listen('playerKicked', (data: { username: string; reason: string }) => {

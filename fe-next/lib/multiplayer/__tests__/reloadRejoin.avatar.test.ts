@@ -6,7 +6,7 @@ import { clearStoredCustomAvatar, getOrCreateStoredCustomAvatar } from '@/utils/
 
 const session = { gameCode: 'AB12CD', username: 'Ana' };
 
-// A phone away for over two minutes loses its seat and is seated again by this payload.
+// A player away past the hold loses the seat and is seated again by this payload.
 describe('coming back to a room keeps the same face', () => {
   afterEach(() => { clearRejoinIntent(); clearStoredCustomAvatar(); });
 
@@ -26,5 +26,10 @@ describe('coming back to a room keeps the same face', () => {
   it('takes nothing from another room', () => {
     setRejoinIntent({ gameCode: 'OTHER1', username: 'Ana', avatar: { customAvatar: {} }, guestTokenHash: 'hash' });
     expect(buildRejoinPayload(session, 'tok')).toEqual({ ...session, authToken: 'tok' });
+  });
+
+  it('after a page reload only the name is left, so the server cannot ask for more before returning a seat', () => {
+    const { guestTokenHash } = buildRejoinPayload(session, undefined)!;
+    expect(guestTokenHash).toBeUndefined();
   });
 });

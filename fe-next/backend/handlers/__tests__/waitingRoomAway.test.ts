@@ -2,8 +2,9 @@
  * Who loses a seat in a waiting room. Real game state, presence handlers and health check; only the
  * wire is faked, and the fake client sends what hooks/usePresence.ts sends.
  */
+import { createHash } from 'crypto';
 import { vi } from 'vitest';
-import type { Server, Socket } from 'socket.io';
+import type { Socket } from 'socket.io';
 
 vi.mock('../../utils/logger', () => ({ default: { info: vi.fn(), debug: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock('../../modules/gameState/persistence', () => ({
@@ -19,61 +20,18 @@ const { capture } = vi.hoisted(() => ({ capture: vi.fn() }));
 vi.mock('@/lib/posthog', () => ({ getPostHogServer: () => ({ capture }) }));
 
 import gsm from '../../modules/gameStateManager';
-import { registerPresenceHandlers, startConnectionHealthCheck, stopConnectionHealthCheck } from '../presenceHandler';
-import { registerLobbyHandlers } from '../gameLobbyHandlers';
-import { registerConnectionHandlers } from '../connectionHandler';
+import { startConnectionHealthCheck, stopConnectionHealthCheck } from '../presenceHandler';
+import { createServer, openTab } from './helpers/waitingRoom';
 
 const ROOM = 'AWAY01';
 const MIN = 60_000;
 // The rate limiter outlives a test, so each one starts later than the last ended.
 let clock = Date.UTC(2026, 11, 22);
 
-function createServer() {
-  const sockets = new Map<string, Socket>();
-  const room = { emit: vi.fn() };
-  const io = { sockets: { sockets }, to: () => ({ ...room, volatile: room }) } as unknown as Server;
-  return { io, sockets };
-}
-
-/** A guest's tab. `hidden`/`focused`/`touching` are what the person is doing; tick() sends what the hook would. */
-function openTab(io: Server, sockets: Map<string, Socket>, id: string, { oldApp = false } = {}) {
-  const handlers: Record<string, (data?: unknown) => void> = {};
-  const received: Array<{ event: string; data: unknown }> = [];
-  const socket = {
-    id, connected: true, rooms: new Set<string>(),
-    on: (event: string, fn: (data?: unknown) => void) => { handlers[event] = fn; },
-    emit: (event: string, data: unknown) => { received.push({ event, data }); },
-    leave: vi.fn(),
-  };
-  sockets.set(id, socket as unknown as Socket);
-  registerPresenceHandlers(io, socket as unknown as Socket);
-  registerLobbyHandlers(io, socket as unknown as Socket);
-  registerConnectionHandlers(io, socket as unknown as Socket);
-
-  const tab = { hidden: false, focused: true, touching: true };
-  const send = (event: string, data?: unknown) => handlers[event]?.(data);
-  const beat = () => send('presenceHeartbeat', oldApp ? undefined : { hidden: tab.hidden });
-  const report = () => send('presenceUpdate', {
-    isWindowFocused: tab.focused, isActive: tab.touching && tab.focused, isIdle: !tab.touching || !tab.focused,
-  });
-  const timers = [setInterval(beat, 8_000), setInterval(() => { if (!tab.touching) report(); }, 5_000)];
-  beat();
-  return {
-    hide() { tab.hidden = true; tab.focused = false; tab.touching = false; report(); beat(); },
-    show() { tab.hidden = false; tab.focused = true; tab.touching = true; report(); beat(); },
-    blur() { tab.focused = false; tab.touching = false; report(); },
-    sitStill() { tab.touching = false; },
-    ready() { send('lobbyReady', { ready: true }); },
-    drop(reason: string) { this.close(); send('disconnect', reason); },
-    close() { timers.forEach(clearInterval); socket.connected = false; sockets.delete(id); },
-    warnings: () => received.filter((r) => r.event === 'afkWarning').length,
-    kicked: () => received.filter((r) => r.event === 'kicked').map((r) => r.data),
-  };
-}
-
 describe('waiting room: who is away', () => {
   let server: ReturnType<typeof createServer>;
   let guest: ReturnType<typeof openTab>;
+  let host: ReturnType<typeof openTab>;
   const seated = () => Object.keys(gsm.getGame(ROOM)?.users ?? {}).includes('Guest');
 
   beforeEach(() => {
@@ -83,13 +41,15 @@ describe('waiting room: who is away', () => {
     server = createServer();
     gsm.createGame(ROOM, { hostSocketId: 'host', hostUsername: 'Host', roomName: 'r', language: 'en' } as never);
     gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true });
-    gsm.addUserToGame(ROOM, 'Guest', 'guest', { guestSessionId: 'session-1' });
+    gsm.addUserToGame(ROOM, 'Guest', 'guest', { guestSessionId: 'session-1', guestTokenHash: createHash('sha256').update('session-1').digest('hex') });
     guest = openTab(server.io, server.sockets, 'guest');
+    host = openTab(server.io, server.sockets, 'host');
     startConnectionHealthCheck(server.io);
   });
 
   afterEach(() => {
     guest.close();
+    host.close();
     stopConnectionHealthCheck();
     gsm.deleteGame(ROOM);
     vi.useRealTimers();
@@ -124,19 +84,75 @@ describe('waiting room: who is away', () => {
     expect(guest.kicked()).toEqual([]);
   });
 
-  it('keeps a Ready player whose tab is hidden while they stay connected', () => {
+  it('warns and then removes a Ready player whose page stays hidden', () => {
     guest.ready();
     guest.hide();
-    vi.advanceTimersByTime(30 * MIN);
+    vi.advanceTimersByTime(9.5 * MIN);
+    expect(guest.warnings()).toBe(1);
     expect(seated()).toBe(true);
+    vi.advanceTimersByTime(2 * MIN);
+    expect(seated()).toBe(false);
   });
 
-  it('keeps everyone when the room returns to waiting after a long round', () => {
-    gsm.getGame(ROOM)!.gameState = 'in-progress';
-    vi.advanceTimersByTime(12 * MIN);
-    gsm.getGame(ROOM)!.gameState = 'waiting';
-    vi.advanceTimersByTime(MIN);
-    expect(seated()).toBe(true);
+  describe('a round', () => {
+    const play = (minutes: number) => {
+      gsm.getGame(ROOM)!.gameState = 'in-progress';
+      vi.advanceTimersByTime(minutes * MIN);
+      gsm.getGame(ROOM)!.gameState = 'finished';
+      gsm.resetGameForNewRound(ROOM);
+    };
+
+    it('nobody is warned or removed while it runs', () => {
+      guest.hide();
+      gsm.getGame(ROOM)!.gameState = 'in-progress';
+      vi.advanceTimersByTime(30 * MIN);
+      expect(guest.warnings()).toBe(0);
+      expect(seated()).toBe(true);
+    });
+
+    it('someone who played a long one is not warned or removed when the room waits again', () => {
+      play(12);
+      vi.advanceTimersByTime(17 * MIN);
+      expect(guest.warnings()).toBe(0);
+      expect(seated()).toBe(true);
+    });
+
+    it('time spent in another tab during it does not count; the ten minutes start when the room waits again', () => {
+      guest.hide();
+      play(12);
+      vi.advanceTimersByTime(8.5 * MIN);
+      expect(guest.warnings()).toBe(0);
+      expect(seated()).toBe(true);
+      vi.advanceTimersByTime(MIN);
+      expect(guest.warnings()).toBe(1);
+      expect(seated()).toBe(true);
+      vi.advanceTimersByTime(1.5 * MIN);
+      expect(seated()).toBe(false);
+    });
+
+    it('a warning from before it does not count after it', () => {
+      guest.hide();
+      vi.advanceTimersByTime(9.5 * MIN);
+      expect(guest.warnings()).toBe(1);
+      play(3);
+      vi.advanceTimersByTime(8 * MIN);
+      expect(guest.warnings()).toBe(1);
+      expect(seated()).toBe(true);
+    });
+  });
+
+  it('keeps thirty guests who joined at different times and leave the page open for 17 minutes', () => {
+    const tabs = Array.from({ length: 30 }, (_, i) => {
+      vi.advanceTimersByTime(20_000);
+      gsm.addUserToGame(ROOM, `G${i}`, `g${i}`);
+      const tab = openTab(server.io, server.sockets, `g${i}`);
+      if (i % 2) tab.sitStill();
+      return tab;
+    });
+    vi.advanceTimersByTime(17 * MIN);
+    expect(Object.keys(gsm.getGame(ROOM)!.users)).toHaveLength(32);
+    expect(tabs.reduce((n, t) => n + t.warnings(), 0)).toBe(0);
+    tabs.forEach((t) => t.close());
   });
 
   it('keeps a player on an app version that never says whether it is hidden', () => {
@@ -182,6 +198,42 @@ describe('waiting room: who is away', () => {
     expect(seated()).toBe(true);
   });
 
+  it('gives a full minute after the warning even when the check itself ran late', () => {
+    stopConnectionHealthCheck();
+    guest.hide();
+    vi.advanceTimersByTime(11 * MIN);
+    startConnectionHealthCheck(server.io);
+    vi.advanceTimersByTime(MIN);
+    expect(guest.warnings()).toBe(1);
+    expect(seated()).toBe(true);
+    vi.advanceTimersByTime(MIN);
+    expect(seated()).toBe(false);
+  });
+
+  it('a connection lost between the warning and the removal still gets its three minutes', () => {
+    guest.hide();
+    vi.advanceTimersByTime(10 * MIN - 10_000);
+    expect(guest.warnings()).toBe(1);
+    vi.advanceTimersByTime(15_000);
+    if (!seated()) throw new Error('removed before the drop');
+    guest.drop('ping timeout');
+    vi.advanceTimersByTime(2.5 * MIN);
+    expect(seated()).toBe(true);
+    vi.advanceTimersByTime(MIN);
+    expect(seated()).toBe(false);
+  });
+
+  it('a hidden tab that reconnects by itself gets the full ten minutes again', () => {
+    guest.hide();
+    vi.advanceTimersByTime(8 * MIN);
+    guest.close();
+    gsm.updateUserSocketId(ROOM, 'Guest', 'guest-2');
+    guest = openTab(server.io, server.sockets, 'guest-2', { hidden: true });
+    vi.advanceTimersByTime(8 * MIN);
+    expect(guest.warnings()).toBe(0);
+    expect(seated()).toBe(true);
+  });
+
   it('a reconnect starts the clock again', () => {
     guest.hide();
     vi.advanceTimersByTime(8 * MIN);
@@ -215,37 +267,41 @@ describe('waiting room: who is away', () => {
       expect(removed[0].properties.cause).toBe('tab_hidden');
     });
 
-    it('a round that starts meanwhile goes back to the two-minute reconnect time', () => {
+    it('a round that starts meanwhile does not shorten the hold', () => {
       switchApp();
       vi.advanceTimersByTime(3 * MIN);
       gsm.getGame(ROOM)!.gameState = 'in-progress';
+      vi.advanceTimersByTime(6 * MIN);
+      expect(seated()).toBe(true);
       vi.advanceTimersByTime(2 * MIN);
       expect(seated()).toBe(false);
     });
 
-    it('closing the page frees the seat after the usual two minutes', () => {
+    it('closing the page frees the seat after three minutes', () => {
       guest.hide();
       guest.drop('transport close');
-      vi.advanceTimersByTime(2 * MIN + 1_000);
+      vi.advanceTimersByTime(3 * MIN - 1_000);
+      expect(seated()).toBe(true);
+      vi.advanceTimersByTime(2_000);
       expect(seated()).toBe(false);
     });
 
-    it('a lost connection on a visible page keeps the usual two minutes', () => {
+    it('a lost connection on a visible page frees the seat after three minutes', () => {
       guest.drop('ping timeout');
-      vi.advanceTimersByTime(2 * MIN + 1_000);
+      vi.advanceTimersByTime(3 * MIN - 1_000);
+      expect(seated()).toBe(true);
+      vi.advanceTimersByTime(2_000);
       expect(seated()).toBe(false);
     });
   });
 
   it('never removes the host or a bot', () => {
     guest.close();
-    const host = openTab(server.io, server.sockets, 'host');
     host.hide();
     gsm.addUserToGame(ROOM, 'Bot', 'bot-1');
     Object.assign(gsm.getGame(ROOM)!.users.Bot, { isBot: true });
     vi.advanceTimersByTime(30 * MIN);
     expect(Object.keys(gsm.getGame(ROOM)!.users)).toEqual(['Host', 'Bot']);
-    host.close();
   });
 
   it('removes a seat restored after a server restart that nobody came back to', () => {
@@ -263,6 +319,6 @@ describe('waiting room: who is away', () => {
     expect(calls[0].properties).toMatchObject({ was_ready: false, $host: 'www.lexiclash.live' });
     expect(calls[0].properties.seconds_in_room).toBeGreaterThanOrEqual(600);
     const sent = JSON.stringify(calls);
-    for (const secret of ['Guest', 'session-1', ROOM]) expect(sent).not.toContain(secret);
+    for (const secret of ['Guest', 'session-1', createHash('sha256').update('session-1').digest('hex'), ROOM]) expect(sent).not.toContain(secret);
   });
 });

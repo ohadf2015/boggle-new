@@ -13,6 +13,7 @@ interface GameWithPlayerData {
   playerAchievements?: Record<string, unknown>;
   playerWordDetails?: Record<string, unknown>;
   playerCombos?: Record<string, unknown>;
+  playerWordsSet?: Record<string, unknown>;
 }
 
 // ==========================================
@@ -44,6 +45,10 @@ export function cleanupPlayerData(game: GameWithPlayerData | null | undefined, u
 
   if (game.playerCombos) {
     delete game.playerCombos[username];
+  }
+
+  if (game.playerWordsSet) {
+    delete game.playerWordsSet[username];
   }
 
   // Note: playerAvatars has been deprecated and removed

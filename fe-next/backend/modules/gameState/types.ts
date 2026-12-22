@@ -162,6 +162,8 @@ export interface GameState {
   /** Live classroom Wordcraft race (per-student boards), rebuilt every round. */
   wordcraftState?: WordcraftLiveSession | null;
   kickedPlayers?: Set<string>;
+  /** Scores of players whose seat was freed this round, given back if they return before it ends. Never saved or sent. */
+  leftMidRound?: Array<{ username: string; authUserId?: string | null; guestTokenHash?: string | null; records: Record<string, unknown> }>;
   /** O(1) duplicate-word lookup set, parallel to playerWords (not persisted to Redis) */
   playerWordsSet?: Record<string, Set<string>>;
   /** Cached validatedScores/validationComplete payload for reconnecting clients */

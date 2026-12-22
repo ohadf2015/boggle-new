@@ -42,6 +42,7 @@ import { broadcastRoomUsers } from './classroomUsersBroadcast.js';
 import { checkClassroomSeat } from './classroomSeatGate.js';
 import { MAX_PLAYERS_PER_ROOM, MAX_CLASSROOM_PLAYERS_PER_ROOM } from '../utils/consts.js';
 import { seatedPlayerCount } from '../modules/roomSeats.js';
+import { freeLongestAbsentSeat, reseatWithScore } from './droppedSeats.js';
 import { isInProgress, shouldSendGameState } from '../utils/gameStateMachine.js';
 import { notifyPlayerJoined } from '../modules/notificationService.js';
 import {
@@ -208,7 +209,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Block late joins for ranked games (use state machine helper)
     if (game.isRanked && isInProgress(game.gameState) && !game.allowLateJoin) {
       const existingSocketId = getSocketIdByUsername(gameCode, username);
-      if (!existingSocketId) {
+      if (!existingSocketId && !game.users[username]) {
         emitError(socket, ErrorCodes.GAME_CLOSED, { message: 'Cannot join ranked game in progress' });
         return;
       }
@@ -259,7 +260,9 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // the ordinary cap would push students 51+ into the spectator slot mid-lesson.
     const isClassroomRoom = game.isClassroom || !!seat.game;
     const seatCap = isClassroomRoom ? MAX_CLASSROOM_PLAYERS_PER_ROOM : MAX_PLAYERS_PER_ROOM;
-    if (!existingSocketId && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
+    const isFull = () => !existingSocketId && !game.users[username] && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap;
+    if (isFull()) freeLongestAbsentSeat(io, gameCode);
+    if (isFull()) {
       // Add as spectator
       const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
       addSpectatorToGame(gameCode, username, socket.id, {
@@ -300,6 +303,13 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Fire-and-forget: it must never delay or fail the join.
     void emitClassroomContext(socket, gameCode, authUserId, seat.unread ? undefined : seat);
     if (seat.game && authUserId) void recordClassroomRosterEntry(gameCode, seat.game, authUserId);
+
+    if (!game.users[username]) {
+      reseatWithScore(socket, game, gameCode, username, { authUserId: verifiedUserId, guestTokenHash }, {
+        avatar: { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) },
+        playerId, authUserId: authUserId || null, guestTokenHash: guestTokenHash || null, guestSessionId: guestSessionId || null, isPractice: practiceSeat,
+      });
+    }
 
     // Handle reconnection
     if (existingSocketId || game.users[username]) {

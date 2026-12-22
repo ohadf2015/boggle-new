@@ -22,7 +22,7 @@ function stripSocketRefs(obj: Record<string, unknown>): Record<string, unknown> 
   const cleaned: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(obj)) {
     if (typeof value === 'object' && value !== null) {
-      const { socketId, socket, ...rest } = value as Record<string, unknown>;
+      const { socketId, socket, olderSocketIds, ...rest } = value as Record<string, unknown>;
       cleaned[key] = rest;
     } else {
       cleaned[key] = value;

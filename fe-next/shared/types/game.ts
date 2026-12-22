@@ -92,6 +92,10 @@ export interface SeatPresence {
   /** When the player's tab was hidden; unset while it is on screen. */
   hiddenSince?: number;
   awayWarnedAt?: number;
+  /** Set while the connection is gone: when the seat may be freed. */
+  heldUntil?: number;
+  /** Sockets that held this seat before; one may be another open tab. */
+  olderSocketIds?: string[];
   connectionStatus?: 'stable' | 'weak' | 'timeout' | 'unknown';
   missedHeartbeats?: number;
   _staleLogged?: boolean;
