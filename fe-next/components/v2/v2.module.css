@@ -187,6 +187,7 @@
 .block .big { max-width: 340px; color: var(--ink); font-family: var(--v2-display); font-weight: 600; }
 
 @media (max-height: 700px) {
+  .number { inset-block-start: 52%; }
   .key, .keyDel, .keySpace, .keyGo { height: 42px; }
   .how { display: none; }
   .big { min-height: 52px; }

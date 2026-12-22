@@ -46,6 +46,8 @@ export class GlobeGame implements Game {
   readonly own: number[] = Array.from({ length: TILE_COUNT }, () => -1);
   readonly sides: Side[] = [];
   star: number | null = null;
+  /** When it landed, on the round's clock. */
+  starAt = 0;
   private nextStar = FIRST_STAR_MS;
   private readonly bots: GlobeBots;
   private ended: GlobeView['finale'] = null;
@@ -103,7 +105,7 @@ export class GlobeGame implements Game {
   tick(phase: PhaseView, now: number): void {
     if (phase.name !== 'grab') return;
     const t = now - phase.startedAt;
-    if (this.star === null && t >= this.nextStar && t < GRAB_MS - 8000) this.dropStar();
+    if (this.star === null && t >= this.nextStar && t < GRAB_MS - 8000) this.dropStar(t);
     this.bots.tick(t);
     for (const p of this.table.players()) {
       const s = this.sides[this.sideOf(p.id)];
@@ -117,7 +119,8 @@ export class GlobeGame implements Game {
     }
   }
 
-  private dropStar(): void {
+  private dropStar(t: number): void {
+    this.starAt = t;
     const free = TILES.map((_, i) => i).filter((i) => !this.isTouched(i, -1));
     this.star = free[Math.floor(this.table.rng() * free.length)] ?? null;
     this.table.touch();

@@ -7,6 +7,8 @@ import type { Lexicon } from './lexicon';
 
 /** Time a bot's finger spends on one tile. */
 const STEP_MS = 230;
+/** People get this long to reach a new star before any bot goes for it. */
+const STAR_HEADSTART_MS = 7000;
 
 interface Mind {
   /** When it starts on its next word. */
@@ -37,7 +39,7 @@ export class GlobeBots {
 
       if (!mind.path) {
         if (t < mind.nextAt) continue;
-        mind.path = this.look(player.bot, me);
+        mind.path = this.look(player.bot, me, t);
         mind.startedAt = t;
         if (!mind.path) mind.nextAt = t + 900;
         continue;
@@ -60,26 +62,28 @@ export class GlobeBots {
     }
   }
 
-  private look(p: Persona, me: number): number[] | null {
+  private look(p: Persona, me: number, t: number): number[] | null {
     const { game } = this;
     const { rng } = this.table;
     let most = 3 + (rng() < 0.25 + p.skill * 0.6 ? 1 : 0) + (rng() < p.skill * 0.35 ? 1 : 0);
-    const spots = this.targets(me);
+    // One star a bot: a bot with two of them owns half the globe, and that's no fun to play against.
+    const star = game.star !== null && !game.sides[me].stars && t - game.starAt > STAR_HEADSTART_MS;
+    const spots = this.targets(me, star);
     for (let n = 0; n < 16; n++) {
       if (n === 8) most = 4;
       const from = spots.length ? spots[Math.floor(rng() * spots.length)] : Math.floor(rng() * TILE_COUNT);
       const path = this.lexicon.find(from, game.letters, most, rng, (word, way) =>
-        !game.sides[me].used.has(word) && way.some((i) => game.own[i] !== me) && !way.some((i) => game.isTouched(i, me)));
+        !game.sides[me].used.has(word) && (star || !way.includes(game.star ?? -1)) && way.some((i) => game.own[i] !== me) && !way.some((i) => game.isTouched(i, me)));
       if (path) return path;
     }
     return null;
   }
 
   /** Mostly their own border; now and then the star, or whoever is ahead. */
-  private targets(me: number): number[] {
+  private targets(me: number, star: boolean): number[] {
     const { game } = this;
     const roll = this.table.rng();
-    if (game.star !== null && roll < 0.22) return [game.star, ...TILES[game.star].near];
+    if (star && game.star !== null && roll < 0.22) return [game.star, ...TILES[game.star].near];
     if (roll < 0.5) {
       const first = game.sides.reduce((a, s, i) => (i !== me && s.land > (game.sides[a]?.land ?? -1) ? i : a), -1);
       if (first >= 0 && game.sides[first].land > game.sides[me].land) return game.own.flatMap((o, i) => (o === first ? [i] : []));

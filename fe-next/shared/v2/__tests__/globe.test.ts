@@ -205,4 +205,25 @@ describe('bots on the globe', () => {
     }
     expect(firsts.size).toBeGreaterThan(1);
   });
+
+  it('leave a new star to people first, and never take two', () => {
+    for (let seed = 1; seed <= 6; seed++) {
+      const r = setup(seed * 77);
+      r.start(5);
+      const caught: Record<string, number> = {};
+      let up = -1;
+      for (let n = 0; r.view().phase.name === 'grab'; n++) {
+        const before = r.fx.length;
+        r.run(100);
+        for (const f of r.fx.slice(before)) {
+          if (f.k !== 'claim' || !f.star) continue;
+          expect(n - up).toBeGreaterThan(65);
+          caught[f.id] = (caught[f.id] ?? 0) + 1;
+        }
+        if (r.view().globe?.star == null) up = -1;
+        else if (up < 0) up = n;
+      }
+      expect(Math.max(0, ...Object.values(caught))).toBeLessThan(2);
+    }
+  });
 });
