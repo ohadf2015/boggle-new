@@ -28,6 +28,7 @@ import {
 } from '@/lib/education/pro/keepClassesOfferCopy';
 import { trackTeacherProUpgradeClick } from '@/lib/education/proFunnelTelemetry';
 import type { TrialStatus } from '@/lib/education/trial';
+import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
 /**
  * Teacher Home card for the free access trial: days left and keep class reports
@@ -37,7 +38,16 @@ import type { TrialStatus } from '@/lib/education/trial';
  *
  * The dashboard only mounts this for a live or ended access trial (PageClient).
  */
-export function TeacherTrialEndingCard({ trial }: { trial?: TrialStatus | null }) {
+export type TrialEndingCardBanner = 'trialEnding' | 'trialExpired' | 'trialReminder';
+
+export function TeacherTrialEndingCard({
+  trial,
+  banner,
+}: {
+  trial?: TrialStatus | null;
+  /** Which selectTeacherBanner state mounted this card. */
+  banner?: TrialEndingCardBanner;
+}) {
   const { language, t } = useLanguage();
   const { user } = useAuth();
   const { hasPro, loading, known, trialUsed, accessTrialExpires, accessTrialEnded, accessTrialWaiting } = useTeacherPro();
@@ -79,6 +89,21 @@ export function TeacherTrialEndingCard({ trial }: { trial?: TrialStatus | null }
     cta: proOffer.cta,
     offer: proOffer.offer,
   };
+  const beaconBanner: TrialEndingCardBanner = banner ?? (ended ? 'trialExpired' : 'trialEnding');
+  // While waiting for the first class game the button starts a game, not checkout.
+  const beaconTrialSent = !waiting && proOffer.checkoutTrial;
+  const beaconShownRef = useRef(false);
+  useEffect(() => {
+    if (!visible || beaconShownRef.current) return;
+    beaconShownRef.current = true;
+    beaconBillingBanner({
+      banner: beaconBanner,
+      action: 'shown',
+      trialEligible: proOffer.checkoutTrial,
+      trialSent: beaconTrialSent,
+      locale: language,
+    });
+  }, [visible, beaconBanner, proOffer.checkoutTrial, beaconTrialSent, language]);
   const renderedRef = useRef(false);
   useEffect(() => {
     if (!offerVisible || renderedRef.current) return;
@@ -141,6 +166,13 @@ export function TeacherTrialEndingCard({ trial }: { trial?: TrialStatus | null }
             data-waiting={waiting ? 'true' : undefined}
             onClick={() => {
               if (waiting) return;
+              beaconBillingBanner({
+                banner: beaconBanner,
+                action: 'clicked',
+                trialEligible: proOffer.checkoutTrial,
+                trialSent: beaconTrialSent,
+                locale: language,
+              });
               try {
                 trackTeacherProUpgradeClick({
                   page: typeof window !== 'undefined' ? window.location.pathname : `/${language}/teacher`,

@@ -50,13 +50,13 @@ export function TeacherTrialReminderBanner({
     if (shownRef.current) return;
     shownRef.current = true;
     trackEduTrialReminderShown({ days_remaining: trial.daysLeft });
-    beaconBillingBanner({ banner: 'trial', action: 'shown', locale: language });
+    beaconBillingBanner({ banner: 'trial', action: 'shown', trialEligible: true, trialSent: true, locale: language });
   }, [isEligible, isDismissed, trial, language]);
 
   const handleUpgrade = useCallback(async () => {
     if (pending || !trial) return;
     trackEduTrialReminderCtaClick({ days_remaining: trial.daysLeft });
-    beaconBillingBanner({ banner: 'trial', action: 'clicked', locale: language });
+    beaconBillingBanner({ banner: 'trial', action: 'clicked', trialEligible: true, trialSent: true, locale: language });
     setPending(true);
     try {
       const result = await postTeacherProCheckout(fetch, {
