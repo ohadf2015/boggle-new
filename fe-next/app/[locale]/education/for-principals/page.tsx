@@ -16,6 +16,7 @@ import {
   landingButtonClass,
 } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { LandingHeader } from '@/components/education/landing/LandingHeader';
 import { NoAccountCard } from '@/components/landing/education/NoAccountCard';
 import {
   PrincipalCtaLink,
@@ -69,79 +70,82 @@ export default async function Page({ params }: PageProps) {
   const breadcrumbJsonLd = educationBreadcrumbJsonLd({ locale, path: PAGE_PATH, current: c.breadcrumb });
 
   return (
-    <LandingPage locale={locale}>
-      <JsonLd data={faqJsonLd} />
-      <JsonLd data={breadcrumbJsonLd} />
+    <>
+      <LandingHeader showStart={false} />
+      <LandingPage locale={locale} topBar={false}>
+        <JsonLd data={faqJsonLd} />
+        <JsonLd data={breadcrumbJsonLd} />
 
-      <PrincipalViewTracker locale={locale} sharedBy={c.sharedBy} />
+        <PrincipalViewTracker locale={locale} sharedBy={c.sharedBy} />
 
-      <LandingHero
-        eyebrow={c.heroTag}
-        title={
-          <>
-            {c.heroH1} <Mark>{c.heroHighlight}</Mark>
-          </>
-        }
-        lead={c.heroLead}
-        actions={
-          <>
-            <PrincipalCtaLink href="#quote" cta="quote_form" locale={locale} className={landingButtonClass('primary')}>
-              {c.heroCta}
+        <LandingHero
+          eyebrow={c.heroTag}
+          title={
+            <>
+              {c.heroH1} <Mark>{c.heroHighlight}</Mark>
+            </>
+          }
+          lead={c.heroLead}
+          actions={
+            <>
+              <PrincipalCtaLink href="#quote" cta="quote_form" locale={locale} className={landingButtonClass('primary')}>
+                {c.heroCta}
+              </PrincipalCtaLink>
+              <a href="#what" className={landingButtonClass('secondary')}>
+                {c.heroCtaSecondary}
+              </a>
+            </>
+          }
+          art={LANDING_ART.trophy('')}
+          artTone="cyan"
+        />
+
+        <Section title={c.priceTitle} intro={c.priceIntro} id="price">
+          <TileGrid columns={3} headingLevel={3} items={c.priceTiles} />
+        </Section>
+
+        <Section title={c.whatTitle} id="what">
+          <TileGrid variant="paper" columns={2} items={c.what} />
+        </Section>
+
+        <NoAccountCard locale={locale} />
+
+        <Section title={c.stepsTitle}>
+          <Steps items={c.steps} />
+        </Section>
+
+        <Section title={c.roadmapTitle} intro={c.roadmapBody} />
+
+        <PrincipalQuote locale={locale} title={c.quoteTitle} intro={c.quoteIntro} />
+
+        <Section title={c.soloTitle} intro={c.soloBody}>
+          <div>
+            <PrincipalCtaLink
+              href={`/${locale}/teacher/upgrade`}
+              cta="teacher_pro"
+              locale={locale}
+              className={landingButtonClass('secondary')}
+            >
+              {c.soloCta}
             </PrincipalCtaLink>
-            <a href="#what" className={landingButtonClass('secondary')}>
-              {c.heroCtaSecondary}
-            </a>
-          </>
-        }
-        art={LANDING_ART.trophy('')}
-        artTone="cyan"
-      />
+          </div>
+        </Section>
 
-      <Section title={c.priceTitle} intro={c.priceIntro} id="price">
-        <TileGrid columns={3} headingLevel={3} items={c.priceTiles} />
-      </Section>
+        <Section title={c.faqTitle}>
+          <FaqList items={c.faqs} />
+        </Section>
 
-      <Section title={c.whatTitle} id="what">
-        <TileGrid variant="paper" columns={2} items={c.what} />
-      </Section>
-
-      <NoAccountCard locale={locale} />
-
-      <Section title={c.stepsTitle}>
-        <Steps items={c.steps} />
-      </Section>
-
-      <Section title={c.roadmapTitle} intro={c.roadmapBody} />
-
-      <PrincipalQuote locale={locale} title={c.quoteTitle} intro={c.quoteIntro} />
-
-      <Section title={c.soloTitle} intro={c.soloBody}>
-        <div>
-          <PrincipalCtaLink
-            href={`/${locale}/teacher/upgrade`}
-            cta="teacher_pro"
-            locale={locale}
-            className={landingButtonClass('secondary')}
-          >
-            {c.soloCta}
-          </PrincipalCtaLink>
-        </div>
-      </Section>
-
-      <Section title={c.faqTitle}>
-        <FaqList items={c.faqs} />
-      </Section>
-
-      <CtaBand
-        tone="pink"
-        title={c.closingTitle}
-        actions={
-          <PrincipalCtaLink href="#quote" cta="quote_form" locale={locale} className={landingButtonClass('primary')}>
-            {c.closingCta}
-          </PrincipalCtaLink>
-        }
-        art={LANDING_ART.trophy('')}
-      />
-    </LandingPage>
+        <CtaBand
+          tone="pink"
+          title={c.closingTitle}
+          actions={
+            <PrincipalCtaLink href="#quote" cta="quote_form" locale={locale} className={landingButtonClass('primary')}>
+              {c.closingCta}
+            </PrincipalCtaLink>
+          }
+          art={LANDING_ART.trophy('')}
+        />
+      </LandingPage>
+    </>
   );
 }
