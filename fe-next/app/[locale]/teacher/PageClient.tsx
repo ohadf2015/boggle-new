@@ -95,7 +95,7 @@ function accountBanner(
     case 'trialEnding':
     case 'trialExpired':
     case 'trialReminder':
-      return <TeacherTrialEndingCard trial={b.trial} />;
+      return <TeacherTrialEndingCard trial={b.trial} banner={banner} />;
     case 'reactivate':
       return <TrialEndedBannerWithRecap onDismiss={b.dismissEnded} />;
     case 'trialExpiring':

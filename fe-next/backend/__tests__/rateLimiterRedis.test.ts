@@ -1,4 +1,6 @@
 import { vi, type Mock, type MockInstance } from 'vitest';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+import { RATE_LIMITS } from '../config/rateLimits';
 import { checkSocketRateLimit, checkConnectionRateLimit, httpRateLimitMiddleware } from '../middleware/rateLimiterRedis';
 
 describe('rateLimiterRedis', () => {
@@ -27,17 +29,27 @@ describe('rateLimiterRedis', () => {
   describe('checkConnectionRateLimit', () => {
     it('allows connections within limit', async () => {
       const result = await checkConnectionRateLimit('192.168.1.1');
-      expect(result).toBe(true);
+      expect(result.allowed).toBe(true);
     });
 
     it('blocks excessive connections from same IP', async () => {
       const ip = '10.0.0.99';
-      // connection limit is 20/min per config
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < RATE_LIMITS.connection.points; i++) {
         await checkConnectionRateLimit(ip);
       }
       const result = await checkConnectionRateLimit(ip);
-      expect(result).toBe(false);
+      expect(result.allowed).toBe(false);
+      expect(result.retryAfterMs).toBeGreaterThan(0);
+      expect(result.retryAfterMs).toBeLessThanOrEqual(60_000);
+    });
+
+    it('lets four full rooms behind one address join, then one room reload', async () => {
+      const ip = '10.0.0.50';
+      const joins = MAX_PLAYERS_PER_ROOM * 4;
+      const results = await Promise.all(Array.from({ length: joins }, () => checkConnectionRateLimit(ip)));
+      expect(results.filter((r) => !r.allowed)).toHaveLength(0);
+      const reloads = await Promise.all(Array.from({ length: MAX_PLAYERS_PER_ROOM }, () => checkConnectionRateLimit(ip)));
+      expect(reloads.filter((r) => !r.allowed)).toHaveLength(0);
     });
   });
 
