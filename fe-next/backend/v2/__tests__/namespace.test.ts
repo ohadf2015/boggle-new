@@ -5,7 +5,11 @@ import { Server } from 'socket.io';
 import { io as dial, type Socket } from 'socket.io-client';
 import { registerV2, V2_NAMESPACE } from '../namespace';
 import { adminFromToken } from '../access';
-import type { Action, HelloReply, HelloRequest, Result, RoomView } from '../../../shared/v2/types';
+import words from '../../../shared/v2/globe/data/en.json';
+import { TILE_COUNT } from '../../../shared/v2/globe/grid';
+import { Lexicon } from '../../../shared/v2/globe/lexicon';
+import { sideAt } from '../../../shared/v2/globe/types';
+import type { Action, Fx, HelloReply, HelloRequest, Result, RoomView } from '../../../shared/v2/types';
 
 // The shared test setup fakes sockets; this file is about the real thing.
 vi.unmock('socket.io');
@@ -106,6 +110,32 @@ describe('playing over a real connection', () => {
     expect(tab.view!.you).toBe(you);
     expect(await again.act({ t: 'ready', on: true })).toEqual({ ok: false, why: 'gone' });
   });
+
+  it('plays World Clash: everybody sees the finger, the claim and the new land', async () => {
+    const a = player('admin-1');
+    await a.hello({ code: 'GLBE' });
+    const b = player('admin-2');
+    await b.hello({ code: 'GLBE', name: 'Dan' });
+    await a.act({ t: 'bots', n: 0 });
+    expect(await b.act({ t: 'game', game: 'globe' })).toEqual({ ok: true });
+    await a.act({ t: 'ready', on: true });
+    await b.act({ t: 'ready', on: true });
+    const { globe, you } = await a.until((v) => v.phase.name === 'grab');
+    const seen: Fx[] = [];
+    b.socket.on('fx', (f: Fx[]) => seen.push(...f));
+
+    const lex = new Lexicon(words.words);
+    let path: number[] | null = null;
+    for (let i = 0; i < TILE_COUNT && !path; i++) path = lex.find(i, [...globe!.letters], 3, () => 0, (_, p) => p.every((k) => globe!.own[k] === '.'));
+    expect(await a.act({ t: 'trace', path: path! })).toEqual({ ok: true, word: true });
+    expect(await a.act({ t: 'swipe', path: path! })).toEqual({ ok: true });
+    const after = await b.until((v) => path!.every((k) => v.globe!.sides[sideAt(v.globe!.own, k)] === you));
+    expect(after.seats.find((s) => s.id === you)!.score).toBeGreaterThan(8);
+    await vi.waitFor(() => expect(seen.map((f) => f.k)).toEqual(expect.arrayContaining(['trace', 'claim'])));
+    for (const bad of [{ t: 'swipe', path: [1.5] }, { t: 'trace', path: Array(50).fill(1) }, { t: 'swipe' }, { t: 'game', game: 'chess' }]) {
+      expect(await a.socket.emitWithAck('act', bad)).toEqual({ ok: false, why: 'bad-request' });
+    }
+  }, 15_000);
 
   it('survives nonsense', async () => {
     const a = player('admin-1');

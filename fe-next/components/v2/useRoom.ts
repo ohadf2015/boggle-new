@@ -115,6 +115,12 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
     };
   }, [dial, hello, names, take]);
 
+  // The same function for as long as the room is open, so listeners stay on between updates.
+  const onFx = useCallback((fn: (f: Fx[], me: string) => void) => {
+    listeners.current.add(fn);
+    return () => { listeners.current.delete(fn); };
+  }, []);
+
   return useMemo(() => ({
     view,
     status,
@@ -129,9 +135,6 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
       void link.current?.act({ t: 'look', look });
       void link.current?.act({ t: 'name', name: me.current.name });
     },
-    onFx: (fn) => {
-      listeners.current.add(fn);
-      return () => listeners.current.delete(fn);
-    },
-  }), [view, status, reopened, hello]);
+    onFx,
+  }), [view, status, reopened, hello, onFx]);
 }

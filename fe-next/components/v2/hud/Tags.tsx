@@ -27,7 +27,8 @@ export function Tags({ view, show }: Props) {
             )}
             {row && (me || called) && row.word && <span className={css.said} data-hit={called || undefined} dir="auto">{row.word}</span>}
             {row && called && <span className={css.gain} dir="ltr">+{row.points}</span>}
-            <span className={css.name}>
+            {/* On the globe my colour says it all, and my name would hide letters. */}
+            <span className={css.name} hidden={me && name === 'grab'}>
               {lounge && s.ready && <i className={css.dot}><Icon name="check" /></i>}
               <b dir="auto">{s.name}</b>
               {s.bot && <em>{t.bot}</em>}

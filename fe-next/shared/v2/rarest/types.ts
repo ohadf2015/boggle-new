@@ -1,4 +1,5 @@
 /** Rarest Word: one clue, one answer each, then a crowd of 1,000 empties out. */
+import type { Award } from '../types';
 
 export interface ClueRule {
   starts?: string;
@@ -53,15 +54,6 @@ export interface Reveal {
   rows: RoundRow[];
   /** Real answers mixed into this crowd so far; the rest is an estimate. */
   real: number;
-}
-
-export type AwardKind = 'rarest' | 'snap' | 'crowd' | 'climber' | 'quick';
-export interface Award {
-  kind: AwardKind;
-  seat: string;
-  word?: string;
-  n?: number;
-  with?: string;
 }
 
 export interface Finale {

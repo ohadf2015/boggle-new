@@ -82,6 +82,7 @@ export const note = (i: number) => 392 * 2 ** ((STEPS[((i % 5) + 5) % 5] + 12 * 
 
 export const sfx = {
   step: (i: number) => { tone(note(i), 0.13, { vol: 0.26 }); tone(note(i) * 2, 0.06, { vol: 0.08, type: 'sine' }); },
+  claim: (i: number) => { tone(note(i + 3), 0.16, { vol: 0.22, type: 'square' }); noise(0.05, 1800, { vol: 0.12 }); },
   key: () => { tone(620, 0.04, { vol: 0.1, type: 'sine' }); noise(0.03, 3200, { vol: 0.1 }); },
   del: () => tone(380, 0.05, { vol: 0.1, type: 'sine', to: 300 }),
   no: () => { tone(170, 0.13, { type: 'sawtooth', vol: 0.14, to: 120 }); tone(130, 0.18, { type: 'sawtooth', vol: 0.14, to: 90, at: 0.09 }); },

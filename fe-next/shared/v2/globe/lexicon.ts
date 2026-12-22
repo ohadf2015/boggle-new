@@ -1,0 +1,81 @@
+/** Finds words on a globe, and hides words in it. */
+import { TILES } from './grid';
+
+export class Lexicon {
+  readonly words: string[];
+  private readonly known: Set<string>;
+  private readonly starts = new Set<string>();
+  /** Every letter as often as everyday words use it, for the last few gaps. */
+  private readonly soup: string;
+
+  constructor(words: string) {
+    this.words = words.split(' ').filter((w) => w.length >= 3);
+    this.known = new Set(this.words);
+    for (const w of this.words) for (let i = 1; i <= w.length; i++) this.starts.add(w.slice(0, i));
+    this.soup = this.words.slice(0, 900).join('') || 'e';
+  }
+
+  has(word: string): boolean {
+    return this.known.has(word);
+  }
+
+  /** Common words turn up more often. */
+  private draw(rng: () => number, short: boolean): string {
+    for (let i = 0; i < 30; i++) {
+      const w = this.words[Math.floor(rng() ** 1.6 * this.words.length)];
+      if (w.length <= (short ? 4 : 6) && (short || w.length >= 4)) return w;
+    }
+    return this.words[0];
+  }
+
+  /**
+   * Fill the empty tiles by hiding whole words that run over them, so there is
+   * always something to find. Tiles that have a letter keep it.
+   */
+  fill(letters: string[], rng: () => number, tries = 4000): void {
+    const open = () => letters.flatMap((c, i) => (c ? [] : [i]));
+    let gaps = open();
+    for (let n = 0; n < tries && gaps.length; n++) {
+      const word = this.draw(rng, n > tries * 0.6);
+      const hole = gaps[Math.floor(rng() * gaps.length)];
+      // Half of the words start next to a gap, so new letters join up with old ones.
+      const start = rng() < 0.5 ? hole : TILES[hole].near[Math.floor(rng() * TILES[hole].near.length)];
+      const path: number[] = [];
+      let i = start;
+      for (const ch of word) {
+        if (path.includes(i) || (letters[i] && letters[i] !== ch)) break;
+        path.push(i);
+        if (path.length === word.length) break;
+        const next = word[path.length];
+        const ways = TILES[i].near.filter((k) => !path.includes(k) && (!letters[k] || letters[k] === next));
+        if (!ways.length) break;
+        i = ways[Math.floor(rng() * ways.length)];
+      }
+      if (path.length < word.length) continue;
+      path.forEach((k, at) => { letters[k] = word[at]; });
+      gaps = open();
+    }
+    for (const i of gaps) letters[i] = this.soup[Math.floor(rng() * this.soup.length)];
+  }
+
+  /** A word that starts on this tile: the longest one up to `most` letters, looked for in a random order. */
+  find(from: number, letters: readonly string[], most: number, rng: () => number, ok: (word: string, path: readonly number[]) => boolean): number[] | null {
+    let best: number[] | null = null;
+    const path = [from];
+    const dive = (s: string): void => {
+      if (s.length >= 3 && this.known.has(s) && (!best || path.length > best.length) && ok(s, path)) best = [...path];
+      if (s.length >= most || best?.length === most) return;
+      const near = TILES[path[path.length - 1]].near;
+      const turn = Math.floor(rng() * near.length);
+      for (let k = 0; k < near.length; k++) {
+        const i = near[(k + turn) % near.length];
+        if (path.includes(i) || !this.starts.has(s + letters[i])) continue;
+        path.push(i);
+        dive(s + letters[i]);
+        path.pop();
+      }
+    };
+    if (this.starts.has(letters[from])) dive(letters[from]);
+    return best;
+  }
+}

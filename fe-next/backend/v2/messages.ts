@@ -1,11 +1,13 @@
 /** Nothing a client sends reaches a room before it fits one of these. */
 import { z } from 'zod';
-import { EMOTES, LOOK_COLORS, LOOK_HATS, type Action, type HelloRequest } from '../../shared/v2/types';
+import { EMOTES, GAMES, LOOK_COLORS, LOOK_HATS, type Action, type HelloRequest } from '../../shared/v2/types';
 
 const look = z.object({
   color: z.number().int().min(0).max(LOOK_COLORS - 1),
   hat: z.number().int().min(0).max(LOOK_HATS - 1),
 });
+/** Tiles of the globe under one finger. */
+const path = z.array(z.number().int().min(0).max(400)).max(12);
 const spot = z.number().finite().min(-50).max(50);
 
 const hello = z.object({
@@ -25,6 +27,9 @@ const action = z.discriminatedUnion('t', [
   z.object({ t: z.literal('emote'), e: z.enum(EMOTES) }),
   z.object({ t: z.literal('typing'), n: z.number().int().min(0).max(40) }),
   z.object({ t: z.literal('answer'), word: z.string().max(40) }),
+  z.object({ t: z.literal('game'), game: z.enum(GAMES) }),
+  z.object({ t: z.literal('trace'), path }),
+  z.object({ t: z.literal('swipe'), path }),
 ]);
 
 export function readHello(raw: unknown): HelloRequest | null {

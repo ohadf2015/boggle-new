@@ -10,14 +10,16 @@ import type { Beat, Reveal } from '@/shared/v2/rarest/types';
 import type { Fx, PhaseName, RoomView } from '@/shared/v2/types';
 import { buzz, sfx } from '../sound';
 import { Character, bumpPeople } from './character';
-import { CrowdStand } from './crowd';
 import { Island, WordToy } from './island';
-import { Bits, Kit, PARTY, SKINS, calm, clamp, dropMaterials, ease, lerp, rand } from './kit';
+import { Bits, Kit, PARTY, calm, clamp, dropMaterials, ease, lerp, rand } from './kit';
+import { GlobeShow, type GlobeHooks } from './planet/GlobeShow';
 import { drawPortrait } from './portrait';
+import { RarestShow } from './rarestShow';
 import { Risers } from './risers';
-import { PODIUM, lineUp, pillarX, shotFor } from './shots';
+import type { Backstage, Show } from './show';
+import { PODIUM, SKY, type Shot } from './shots';
 
-export interface StageHooks {
+export interface StageHooks extends GlobeHooks {
   /** Somebody touched the floor here. */
   onFloor: (x: number, z: number) => void;
   /** My character reached this letter. */
@@ -25,9 +27,8 @@ export interface StageHooks {
 }
 
 const PODIUM_SECONDS = 5.5;
-/** The stand waits under the cake and rises when a game starts. */
-const STAND_UP = -0.9;
-const STAND_DOWN = -24;
+const TOUCHES = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const;
+const LOBBY: Shot = { at: [0, 0.4, -0.5], w: 5, h: 5, tilt: 44, sky: SKY.lobby };
 
 export class Stage {
   private readonly renderer: THREE.WebGLRenderer;
@@ -36,7 +37,6 @@ export class Stage {
   private readonly kit: Kit;
   private readonly bits: Bits;
   private readonly island: Island;
-  private readonly crowd: CrowdStand;
   private readonly toy: WordToy;
   private readonly people = new Map<string, Character>();
   private readonly risers: Risers;
@@ -45,8 +45,11 @@ export class Stage {
 
   private view: RoomView | null = null;
   private phase: PhaseName | null = null;
-  private winner: number | null = null;
-  private winnerSeats: string[] = [];
+  private readonly rarest: RarestShow;
+  private globe: GlobeShow | null = null;
+  /** The game on the table; the lobby has none. */
+  private show: Show | null = null;
+  private readonly back: Backstage;
   private podiumUntil = 0;
   private lastAsk = new Map<number, number>();
   private inset = { top: 0, bottom: 0 };
@@ -70,16 +73,16 @@ export class Stage {
     this.kit = new Kit(font);
     this.bits = new Bits(260, 0.13, this.quiet);
     this.island = new Island(this.kit);
-    this.crowd = new CrowdStand(this.kit);
     this.toy = new WordToy(this.kit, this.bits);
     this.risers = new Risers(this.kit);
-    this.crowd.root.position.set(0, STAND_DOWN, -6.4);
+    const { scene, camera, kit, bits, people } = this;
+    this.back = { scene, camera, canvas, kit, bits, people, quiet: this.quiet, shake: (p) => { this.shake = Math.max(this.shake, p); } };
+    this.rarest = new RarestShow(this.back, this.island, this.risers, (id, x, z, quick) => this.home(id, x, z, quick));
     this.scene.background = this.sky;
     const sun = new THREE.DirectionalLight('#fff4dc', 2.1);
     sun.position.set(3, 7, 5);
-    this.scene.add(new THREE.HemisphereLight('#ffffff', '#8f7fd0', 1.7), sun, stars(), this.island.root, this.crowd.root, this.toy.root, this.risers.root, this.bits.mesh);
-    canvas.addEventListener('pointerdown', this.onPointer);
-    canvas.addEventListener('pointermove', this.onPointer);
+    this.scene.add(new THREE.HemisphereLight('#ffffff', '#8f7fd0', 1.7), sun, stars(), this.island.root, this.toy.root, this.risers.root, this.bits.mesh);
+    for (const e of TOUCHES) canvas.addEventListener(e, this.onPointer);
     this.resize();
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -90,7 +93,8 @@ export class Stage {
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(this.w, this.h, false);
     this.camera.aspect = this.w / this.h;
-    this.crowd.layout(this.camera.aspect);
+    this.camera.updateProjectionMatrix();
+    this.rarest?.resize();
   }
 
   /** Pixels the panels cover at the top and bottom, so the action stays between them. */
@@ -109,13 +113,13 @@ export class Stage {
     for (const [id, c] of this.people) {
       if (view.seats.some((s) => s.id === id)) continue;
       this.bits.burst({ ...c.root.position, y: 0.8 }, '#ffffff', 16, 3);
-      this.scene.remove(c.root);
+      c.root.removeFromParent();
       dropMaterials(c.root, this.kit);
       this.people.delete(id);
       this.risers.drop(id);
     }
     const top = Math.max(0, ...view.seats.map((s) => s.wins));
-    const leader = view.rarest?.finale?.order[0];
+    const leader = this.results()?.order[0];
     for (const s of view.seats) {
       let c = this.people.get(s.id);
       const fresh = !c;
@@ -132,72 +136,51 @@ export class Stage {
     }
     this.toy.sync(this.podium ? null : view.warm, view.lang === 'he', this.t);
     if (before !== this.phase) this.enter(before, elapsed);
-    if (this.phase === 'standings') this.raisePillars();
+    else this.show?.sync(view);
+  }
+
+  /** People run about on the cake. */
+  private get lounge(): boolean {
+    return (this.phase === 'lobby' || this.phase === 'finale') && !this.podium;
   }
 
   private get podium(): boolean {
     return this.phase === 'finale' && this.t < this.podiumUntil;
   }
 
-  private playing() {
-    return this.view!.seats.filter((s) => !s.waiting);
+  private results(): { order: string[] } | null {
+    return this.view?.rarest?.finale ?? this.view?.globe?.finale ?? null;
+  }
+
+  /** The show that belongs to the room's game. The globe is only built once somebody plays it. */
+  private pickShow(): void {
+    const { view, phase } = this;
+    const next = phase === 'lobby' ? null : view!.game === 'globe' ? (this.globe ??= new GlobeShow(this.back, this.hooks)) : this.rarest;
+    if (next !== this.show) this.show?.leave();
+    this.show = next;
   }
 
   private enter(before: PhaseName | null, elapsed: number): void {
     const view = this.view!;
     const quick = before === null;
-    this.winner = null;
-    this.winnerSeats = [];
-    this.crowd.setHype(0.3);
     for (const c of this.people.values()) {
       c.dancing = false;
       c.facing = 0;
       c.mood('smile');
     }
     if (before === 'standings' || before === 'finale' || this.phase === 'standings' || this.phase === 'lobby') this.risers.clear();
-    if (this.phase !== 'lobby' && this.phase !== 'finale') this.toy.root.visible = false;
-
-    switch (this.phase) {
-      case 'lobby':
-        this.crowd.clear();
-        this.island.light(5);
-        for (const s of view.seats) this.home(s.id, s.x, s.z, quick);
-        break;
-      case 'countdown':
-        this.crowd.fill(quick);
-        this.island.light(5);
-        this.takeLine(quick);
-        sfx.whoosh();
-        break;
-      case 'clue':
-      case 'answer':
-        if (this.crowd.count < 1000) this.crowd.fill(quick);
-        this.island.light(6 - view.phase.round);
-        this.takeLine(quick);
-        break;
-      case 'reveal':
-        this.crowd.setHype(0.75);
-        if (quick) {
-          this.crowd.fill(true);
-          this.takeLine(true);
-        }
-        this.playing().forEach((s) => this.people.get(s.id)?.mood('oh'));
-        // No word, no place in the show.
-        view.rarest?.reveal?.rows.filter((r) => !r.word).forEach((r) => this.people.get(r.seat)?.fall());
-        break;
-      case 'standings':
-        this.island.light(5 - view.phase.round, this.bits);
-        this.crowd.fill(quick);
-        break;
-      case 'finale':
-        this.podiumUntil = this.t + Math.max(0, PODIUM_SECONDS - elapsed / 1000);
-        this.crowd.fill(quick);
-        this.crowd.setHype(1);
-        this.island.light(5);
-        this.toPodium(quick);
-        this.toy.root.visible = false;
-        break;
-      default:
+    if (this.phase !== 'lobby') this.toy.root.visible = false;
+    this.pickShow();
+    if (this.phase === 'countdown') sfx.whoosh();
+    this.show?.enter(view, before, elapsed, quick);
+    if (this.phase === 'lobby') {
+      this.island.light(5);
+      for (const s of view.seats) this.home(s.id, s.x, s.z, quick);
+    }
+    if (this.phase === 'finale') {
+      this.podiumUntil = this.t + Math.max(0, PODIUM_SECONDS - elapsed / 1000);
+      this.island.light(5);
+      this.toPodium(quick);
     }
   }
 
@@ -209,30 +192,10 @@ export class Stage {
     else c.walkTo(x, z);
   }
 
-  private takeLine(quick: boolean): void {
-    const line = this.playing();
-    line.forEach((s, i) => {
-      const p = lineUp(line.length, i);
-      if (!p.up) this.home(s.id, p.x, p.z, quick);
-      else if (this.risers.raise(s.id, '#ffc27a', p, p.up, 1.3, quick)) this.people.get(s.id)?.dropIn(p.x, p.z);
-    });
-    this.view!.seats.filter((s) => s.waiting).forEach((s, i) => this.home(s.id, 4.2, 0.6 - i * 1.3, quick));
-  }
-
-  /* ---------- pillars and the podium ---------- */
-
-  private raisePillars(): void {
-    const list = [...this.playing()].sort((a, b) => b.score - a.score);
-    const most = Math.max(1, list[0]?.score ?? 1);
-    list.forEach((s, i) => {
-      const x = pillarX(list.length, i);
-      if (this.risers.raise(s.id, SKINS[s.look.color], { x, z: 1.5 }, 0.25 + (s.score / most) * 3.1)) this.people.get(s.id)?.dropIn(x, 1.5);
-    });
-    this.view!.seats.filter((s) => s.waiting).forEach((s, i) => this.home(s.id, 4.3, -1 - i * 1.3, false));
-  }
+  /* ---------- the podium ---------- */
 
   private toPodium(quick: boolean): void {
-    const order = this.view!.rarest?.finale?.order ?? [];
+    const order = this.results()?.order ?? [];
     this.risers.clear();
     order.forEach((id, i) => {
       const c = this.people.get(id);
@@ -262,41 +225,19 @@ export class Stage {
       c.dancing = false;
       c.walkTo(s.x, s.z);
     }
-    this.crowd.setHype(0.45);
     this.toy.sync(this.view!.warm, this.view!.lang === 'he', this.t);
   }
 
   /* ---------- the reveal ---------- */
 
-  /** One beat of the show. `late` when we joined halfway: jump there without the drama. */
+  /** One beat of Rarest Word's reveal. */
   beat(b: Beat, reveal: Reveal, late: boolean): void {
-    this.crowd.leaveUntil(b.left, late);
-    if (b.k === 'call' || b.k === 'drain') {
-      if (!late) this.shake = Math.min(0.5, 0.12 + b.n / 500);
-      return;
-    }
-    if (b.k === 'out') {
-      for (const id of b.seats) {
-        const c = this.people.get(id);
-        if (!c) continue;
-        if (!late) this.bits.burst({ ...c.root.position, y: 0.4 }, '#ffffff', 16, 4);
-        c.fall();
-      }
-      if (!late) this.shake = 0.6;
-      return;
-    }
-    this.winnerSeats = b.seats;
-    const xs = b.seats.map((id) => this.people.get(id)?.root.position.x ?? 0);
-    this.winner = xs.reduce((a, x) => a + x, 0) / Math.max(1, xs.length);
-    this.crowd.setHype(1);
-    for (const id of b.seats) {
-      const c = this.people.get(id);
-      if (!c) continue;
-      c.mood('joy');
-      c.dancing = true;
-      if (!late) this.bits.burst({ ...c.root.position, y: 2 }, PARTY, 60, 7, -6, 1.8);
-    }
-    if (!late) this.shake = reveal.rows.some((r) => r.best) ? 0.8 : 0.4;
+    this.rarest.beat(b, reveal, late);
+  }
+
+  /** The globe, while it is being played. */
+  get planet(): GlobeShow | null {
+    return this.show === this.globe ? this.globe : null;
   }
 
   /* ---------- small moments ---------- */
@@ -309,9 +250,10 @@ export class Stage {
         for (const c of this.people.values()) c.emote('dance');
         continue;
       }
+      this.show?.fx?.(f, me);
       const c = this.people.get(f.id);
       if (!c) continue;
-      if (f.k === 'move' && !this.podium) c.walkTo(f.x, f.z);
+      if (f.k === 'move' && this.lounge) c.walkTo(f.x, f.z);
       else if (f.k === 'emote') {
         c.emote(f.e);
         if (f.e === 'love') this.bits.burst({ ...c.root.position, y: 1.9 }, '#ff5cab', 10, 2.4, 1);
@@ -329,14 +271,15 @@ export class Stage {
   /** My own steps show at once; everybody else hears of them from the server. */
   walkMe(x: number, z: number): void {
     const me = this.view && this.people.get(this.view.you);
-    if (me && !this.podium) me.walkTo(x, z);
+    if (me && this.lounge) me.walkTo(x, z);
   }
 
   private readonly ray = new THREE.Raycaster();
   private readonly floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   private lastTouch = 0;
   private readonly onPointer = (e: PointerEvent) => {
-    if (this.phase !== 'lobby' && this.phase !== 'finale') return;
+    if (this.phase !== 'lobby' && this.phase !== 'finale') return this.show?.pointer?.(e);
+    if (e.type !== 'pointerdown' && e.type !== 'pointermove') return;
     if (e.type === 'pointermove' && (e.buttons === 0 || e.timeStamp - this.lastTouch < 140)) return;
     this.lastTouch = e.timeStamp;
     const r = this.canvas.getBoundingClientRect();
@@ -369,8 +312,7 @@ export class Stage {
     if (this.podiumUntil && this.t >= this.podiumUntil && this.phase === 'finale') this.endPodium();
 
     this.risers.tick(dt, this.people);
-    const lounge = (this.phase === 'lobby' || this.phase === 'finale') && !this.podium;
-    if (lounge) {
+    if (this.lounge) {
       bumpPeople([...this.people.values()], sfx.boop);
       this.pickUp();
     }
@@ -381,14 +323,13 @@ export class Stage {
       }
       if (c.falling && c.root.position.y < -14) c.root.visible = false;
     }
-    if ((this.winnerSeats.length || this.podium) && Math.random() < dt * (this.quiet ? 1 : 6)) {
+    if (this.podium && Math.random() < dt * (this.quiet ? 1 : 6)) {
       this.bits.burst({ x: rand(-3, 3), y: rand(4, 6), z: rand(0, 2) }, PARTY, 6, 2, -3, 2);
     }
     this.island.tick(dt, this.t);
     this.toy.tick(dt, this.t);
-    const stand = this.crowd.root.position;
-    stand.y = lerp(stand.y, this.phase === 'lobby' ? STAND_DOWN : STAND_UP, ease(this.phase === 'lobby' ? 1.5 : 3.2, dt));
-    this.crowd.tick(this.t);
+    this.rarest.tick(dt, this.t);
+    this.globe?.tick(dt, this.t);
     this.bits.tick(dt);
     this.aim(dt);
     this.renderer.render(this.scene, this.camera);
@@ -396,10 +337,9 @@ export class Stage {
   };
 
   private aim(dt: number): void {
-    const s = shotFor(this.view!, this.crowd.size, { winner: this.winner, podium: this.podium });
-    const k = ease(this.phase === 'reveal' && this.winner !== null ? 4.5 : 3, dt);
-    // The big count reads fine over the crowd, so there the picture may run up behind it.
-    const top = this.phase === 'reveal' && this.winner === null ? Math.min(this.inset.top, 76) : this.inset.top;
+    const s = this.show?.shot(this.view!, this.podium) ?? LOBBY;
+    const k = ease(s.rate ?? 3, dt);
+    const top = Math.min(this.inset.top, s.maxTop ?? Infinity);
     const free = Math.max(120, this.h - top - this.inset.bottom);
     const half = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
     const want = Math.max(s.w / (half * this.camera.aspect), (s.h * this.h) / (half * free));
@@ -430,8 +370,15 @@ export class Stage {
         el.style.visibility = 'hidden';
         continue;
       }
-      this.probe.copy(c.root.position);
-      this.probe.y += 1.95;
+      if (this.planet && this.phase !== 'finale') {
+        if (!this.planet.head(el.dataset.seat!, this.probe)) {
+          el.style.visibility = 'hidden';
+          continue;
+        }
+      } else {
+        this.probe.copy(c.root.position);
+        this.probe.y += 1.95;
+      }
       this.probe.project(this.camera);
       const half = el.offsetWidth / 2 + 4;
       const x = clamp(((this.probe.x + 1) / 2) * this.w, half, this.w - half);
@@ -457,19 +404,24 @@ export class Stage {
 
   portrait(seat: string, size: number): HTMLCanvasElement | null {
     const s = this.view?.seats.find((x) => x.id === seat);
-    return s ? drawPortrait(this.renderer, this.kit, s.look, this.view?.rarest?.finale?.order[0] === seat, size) : null;
+    return s ? drawPortrait(this.renderer, this.kit, s.look, this.results()?.order[0] === seat, size) : null;
+  }
+
+  /** The globe with my land in front, for the picture people share. */
+  globePicture(seat: string, size: number): HTMLCanvasElement | null {
+    return this.globe?.picture(this.renderer, seat, size) ?? null;
   }
 
   dispose(): void {
     this.dead = true;
     cancelAnimationFrame(this.raf);
-    this.canvas.removeEventListener('pointerdown', this.onPointer);
-    this.canvas.removeEventListener('pointermove', this.onPointer);
+    for (const e of TOUCHES) this.canvas.removeEventListener(e, this.onPointer);
     this.scene.traverse((o) => {
       const m = (o as THREE.Mesh).material;
       for (const x of Array.isArray(m) ? m : m ? [m] : []) x.dispose();
     });
-    this.crowd.dispose();
+    this.rarest.dispose();
+    this.globe?.dispose();
     this.bits.dispose();
     this.kit.dispose();
     this.renderer.dispose();

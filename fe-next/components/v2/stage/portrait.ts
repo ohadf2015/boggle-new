@@ -20,6 +20,13 @@ export function drawPortrait(renderer: THREE.WebGLRenderer, kit: Kit, look: Look
   cam.position.set(0, 1.5, 6.2);
   cam.lookAt(0, 1.02, 0);
 
+  const cv = snapshot(renderer, scene, cam, size);
+  dropMaterials(who.root, kit);
+  return cv;
+}
+
+/** Draw a scene once, off the screen, on a see-through square. */
+export function snapshot(renderer: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.Camera, size: number): HTMLCanvasElement {
   const target = new THREE.WebGLRenderTarget(size, size, { samples: 4, colorSpace: THREE.SRGBColorSpace });
   const clear = renderer.getClearAlpha();
   renderer.setClearAlpha(0);
@@ -31,7 +38,6 @@ export function drawPortrait(renderer: THREE.WebGLRenderer, kit: Kit, look: Look
   renderer.setRenderTarget(null);
   renderer.setClearAlpha(clear);
   target.dispose();
-  dropMaterials(who.root, kit);
 
   const cv = document.createElement('canvas');
   cv.width = cv.height = size;

@@ -5,7 +5,8 @@ import { fill, useStrings, type V2Strings } from '../strings';
 import { SKINS } from '../stage/skins';
 import type { RoomApi } from '../useRoom';
 import css from '../v2.module.css';
-import { EmoteBar, ReadyButton } from './Lounge';
+import { percent } from './Globe';
+import { EmoteBar, GamePick, ReadyButton } from './Lounge';
 import { Icon } from './icons';
 import type { Show } from './useReveal';
 
@@ -71,13 +72,13 @@ export function Standings({ view }: { view: RoomView }) {
 
 export function FinaleHead({ view }: { view: RoomView }) {
   const t = useStrings();
-  const top = view.rarest?.finale?.order[0];
+  const top = (view.rarest?.finale ?? view.globe?.finale)?.order[0];
   const seat = view.seats.find((s) => s.id === top);
   if (!seat) return null;
   return (
     <div className={css.sign} data-big="">
       <h1 dir="auto">{seat.id === view.you ? t.youWin : fill(t.wins, { name: seat.name })}</h1>
-      <p>{fill(t.points, { n: seat.score })}</p>
+      <p>{view.globe ? fill(t.globe.ofWorld, { n: percent(seat.score) }) : fill(t.points, { n: seat.score })}</p>
     </div>
   );
 }
@@ -86,18 +87,22 @@ export function FinaleHead({ view }: { view: RoomView }) {
 export function FinalePanel({ view, room, onShare }: { view: RoomView; room: RoomApi; onShare: () => Promise<void> }) {
   const t = useStrings();
   const [busy, setBusy] = useState(false);
-  const f = view.rarest?.finale;
+  const awards = (view.rarest?.finale ?? view.globe?.finale)?.awards;
   const nameOf = (id?: string) => view.seats.find((s) => s.id === id)?.name ?? '';
-  const mine = f?.best[view.you];
+  const word = view.rarest?.finale?.best[view.you];
+  const land = view.globe?.finale?.best[view.you];
+  const mine = word
+    ? { title: t.yourBest, big: word.word, line: rarityLine(t, word.n) }
+    : land && { title: t.globe.yours, big: fill(t.globe.ofWorld, { n: percent(land.land) }), line: land.best ? fill(t.globe.yourLongest, { word: land.best }) : '' };
   return (
     <div className={css.panel}>
       <EmoteBar room={room} />
       {mine && (
         <div className={css.best}>
           <div>
-            <p>{t.yourBest}</p>
-            <b dir="auto">{mine.word}</b>
-            <p>{rarityLine(t, mine.n)}</p>
+            <p>{mine.title}</p>
+            <b dir="auto" data-plain={land ? true : undefined}>{mine.big}</b>
+            <p dir="auto">{mine.line}</p>
           </div>
           <button type="button" className={css.small} disabled={busy} onClick={() => { setBusy(true); void onShare().finally(() => setBusy(false)); }}>
             <Icon name="share" />{t.share}
@@ -105,14 +110,15 @@ export function FinalePanel({ view, room, onShare }: { view: RoomView; room: Roo
         </div>
       )}
       <ul className={css.awards}>
-        {f?.awards.map((a) => (
+        {awards?.map((a) => (
           <li key={a.kind} style={{ background: SKINS[view.seats.find((s) => s.id === a.seat)?.look.color ?? 7] }}>
             <p>{t.award[a.kind]}</p>
             <b dir="auto">{a.with ? `${nameOf(a.seat)} + ${nameOf(a.with)}` : nameOf(a.seat)}</b>
-            <span dir="auto">{a.word ? a.word : a.kind === 'climber' ? fill(t.climbed, { n: a.n ?? 0 }) : fill(t.seconds, { n: a.n ?? 0 })}</span>
+            <span dir="auto">{a.word ?? fill(t.awardLine[a.kind as keyof typeof t.awardLine] ?? '{n}', { n: a.n ?? 0 })}</span>
           </li>
         ))}
       </ul>
+      <GamePick view={view} room={room} />
       <ReadyButton view={view} room={room} again />
     </div>
   );

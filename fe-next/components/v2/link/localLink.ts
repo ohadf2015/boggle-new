@@ -5,7 +5,7 @@ import type { Dial } from './link';
  * A whole room inside the page, with the same rules the server runs. For trying
  * the game against bots with no server, and for tests.
  */
-export function dialLocal(deps: Pick<HubDeps, 'clues' | 'tally' | 'isWord'>): Dial {
+export function dialLocal(deps: Pick<HubDeps, 'clues' | 'globe' | 'tally' | 'isWord'>): Dial {
   const hub = new Hub({ rng: Math.random, now: Date.now, ...deps });
   return (device, on) => {
     const line = hub.connect(device, { view: on.view, fx: on.fx, moved: on.moved });
