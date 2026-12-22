@@ -410,6 +410,16 @@ export default function Showcase3DClient({ locale }: Showcase3DClientProps) {
               .filter((f) => f.q && f.a)
               .map((f) => ({ q: <h3>{f.q}</h3>, a: f.a }))}
           />
+          {/* The with-friends page is English only (noindex elsewhere) and owns "multiplayer word games" searches. */}
+          {locale === 'en' && (
+            <p className="mt-6 max-w-[60ch] font-neo-body text-lg text-neo-white/85">
+              Playing with people you know? See how a private room works in{' '}
+              <Link href={`/${locale}/online-word-games-with-friends`} className="underline underline-offset-4">
+                multiplayer word games with friends
+              </Link>
+              .
+            </p>
+          )}
         </Section>
 
         <section ref={ctaRef}>
