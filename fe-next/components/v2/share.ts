@@ -1,4 +1,5 @@
 /** The picture people send: their word, and the crowd of 1,000 with the few who agree lit up. */
+import { stripEmoji } from '@/lib/share/stripEmoji';
 import { fill, type V2Strings } from './strings';
 import { rarityLine } from './hud/Results';
 
@@ -106,7 +107,7 @@ export async function sharePicture(cv: HTMLCanvasElement, text: string, url: str
   const file = new File([blob], 'lexiclash-rarest-word.png', { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], text: `${text} ${url}` });
+      await navigator.share({ files: [file], text: `${stripEmoji(text)} ${url}` });
       return 'shared';
     } catch (err) {
       // Closing the share sheet is an answer too; anything else falls through to saving.

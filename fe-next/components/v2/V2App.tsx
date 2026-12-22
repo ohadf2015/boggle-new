@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
 import type { V2Lang } from '@/shared/v2/types';
 import { Dress } from './hud/Dress';
@@ -147,7 +148,7 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
   };
   const invite = async () => {
     try {
-      if (navigator.share) await navigator.share({ title: t.title, text: t.inviteText, url: link() });
+      if (navigator.share) await navigator.share({ title: stripEmoji(t.title), text: stripEmoji(t.inviteText), url: link() });
       else {
         await navigator.clipboard.writeText(link());
         setToast(t.copied);
