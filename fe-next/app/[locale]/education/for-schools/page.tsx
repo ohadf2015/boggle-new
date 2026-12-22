@@ -28,6 +28,7 @@ import { splitLead } from '@/components/landing/splitLead';
 import { EducationKitRelated } from '@/components/landing/education/EducationKitRelated';
 import { ForSchoolsLead } from '@/components/landing/education/ForSchoolsLead';
 import { NoAccountCard } from '@/components/landing/education/NoAccountCard';
+import { LandingHeader } from '@/components/education/landing/LandingHeader';
 import { EducationFooter } from '@/components/education/EducationFooter';
 import { SendToPrincipal } from '@/components/education/SendToPrincipal';
 
@@ -107,86 +108,89 @@ export default async function Page({ params }: PageProps) {
   const play = { href: `/${locale}/education/classroom-game`, label: c.heroCta1 };
 
   return (
-    <LandingPage locale={locale}>
-      <JsonLd data={faqJsonLd} />
-      <JsonLd data={orgJsonLd} />
-      <JsonLd data={breadcrumbJsonLd} />
+    <>
+      <LandingHeader showStart={false} />
+      <LandingPage locale={locale} topBar={false}>
+        <JsonLd data={faqJsonLd} />
+        <JsonLd data={orgJsonLd} />
+        <JsonLd data={breadcrumbJsonLd} />
 
-      <LandingHero
-        eyebrow={c.heroTag}
-        title={
-          <>
-            {c.heroH1} <Mark>{c.heroHighlight}</Mark>
-          </>
-        }
-        lead={lead}
-        actions={
-          <>
-            <LandingButton href={play.href} data-ph-capture-attribute-cta="hero_free_game">
-              {c.heroCta1}
-            </LandingButton>
-            <a href="#lead" data-ph-capture-attribute-cta="hero_tell_us" className={landingButtonClass('secondary')}>
-              {c.heroCta2}
-            </a>
-          </>
-        }
-        art={LANDING_ART.trophy('')}
-        artTone="cyan"
-        more={
-          <>
-            {rest && <p>{rest}</p>}
-            <h2>{c.freeForeverTitle}</h2>
-            <p>{c.freeForeverBody}</p>
-          </>
-        }
-      />
-
-      <NoAccountCard locale={locale} />
-
-      <SendToPrincipal locale={locale} surface="for_schools" />
-
-      <Section title={c.whyTitle}>
-        <TileGrid columns={2} items={c.why.map((w) => ({ title: w.title, body: w.body }))} />
-      </Section>
-
-      <Section title={c.compareTitle} intro={c.compareIntro}>
-        <CompareTable
-          columns={[c.compareHeaders.tool, c.compareHeaders.theirFreeTier, 'LexiClash']}
-          rows={c.compareRows.map((r) => [r.competitor, r.freeTierLimit, r.lexiclash])}
-          highlight={2}
+        <LandingHero
+          eyebrow={c.heroTag}
+          title={
+            <>
+              {c.heroH1} <Mark>{c.heroHighlight}</Mark>
+            </>
+          }
+          lead={lead}
+          actions={
+            <>
+              <LandingButton href={play.href} data-ph-capture-attribute-cta="hero_free_game">
+                {c.heroCta1}
+              </LandingButton>
+              <a href="#lead" data-ph-capture-attribute-cta="hero_tell_us" className={landingButtonClass('secondary')}>
+                {c.heroCta2}
+              </a>
+            </>
+          }
+          art={LANDING_ART.trophy('')}
+          artTone="cyan"
+          more={
+            <>
+              {rest && <p>{rest}</p>}
+              <h2>{c.freeForeverTitle}</h2>
+              <p>{c.freeForeverBody}</p>
+            </>
+          }
         />
-        <p className="text-sm text-neo-white/80">
-          {c.compareBreakdownPrompt}{' '}
-          <Link href={`/${locale}/lexiclash-vs-kahoot`} className="inline-flex items-center gap-1 font-bold text-neo-cyan underline underline-offset-2">
-            <span>{c.compareBreakdownCta}</span>
-            <DirectionalIcon icon={ArrowRight} className="inline size-4" />
-          </Link>
-        </p>
-      </Section>
 
-      <Section title={c.comingTitle} intro={c.comingIntro}>
-        <TileGrid variant="paper" columns={2} items={c.coming.map((w) => ({ title: w.title, body: w.body }))} />
-      </Section>
+        <NoAccountCard locale={locale} />
 
-      <ForSchoolsLead locale={locale} leadTitle={c.leadTitle} leadIntro={c.leadIntro} />
+        <SendToPrincipal locale={locale} surface="for_schools" />
 
-      <Section title={c.faqTitle}>
-        <FaqList items={c.faqs} />
-      </Section>
+        <Section title={c.whyTitle}>
+          <TileGrid columns={2} items={c.why.map((w) => ({ title: w.title, body: w.body }))} />
+        </Section>
 
-      <CtaBand
-        tone="pink"
-        title={c.closingTitle}
-        actions={
-          <a href="#lead" className={landingButtonClass('primary')}>
-            {c.closingCta}
-          </a>
-        }
-        art={LANDING_ART.trophy('')}
-      />
+        <Section title={c.compareTitle} intro={c.compareIntro}>
+          <CompareTable
+            columns={[c.compareHeaders.tool, c.compareHeaders.theirFreeTier, 'LexiClash']}
+            rows={c.compareRows.map((r) => [r.competitor, r.freeTierLimit, r.lexiclash])}
+            highlight={2}
+          />
+          <p className="text-sm text-neo-white/80">
+            {c.compareBreakdownPrompt}{' '}
+            <Link href={`/${locale}/lexiclash-vs-kahoot`} className="inline-flex items-center gap-1 font-bold text-neo-cyan underline underline-offset-2">
+              <span>{c.compareBreakdownCta}</span>
+              <DirectionalIcon icon={ArrowRight} className="inline size-4" />
+            </Link>
+          </p>
+        </Section>
 
-      <EducationKitRelated locale={locale} slug={SLUG} />
-      <EducationFooter />
-    </LandingPage>
+        <Section title={c.comingTitle} intro={c.comingIntro}>
+          <TileGrid variant="paper" columns={2} items={c.coming.map((w) => ({ title: w.title, body: w.body }))} />
+        </Section>
+
+        <ForSchoolsLead locale={locale} leadTitle={c.leadTitle} leadIntro={c.leadIntro} />
+
+        <Section title={c.faqTitle}>
+          <FaqList items={c.faqs} />
+        </Section>
+
+        <CtaBand
+          tone="pink"
+          title={c.closingTitle}
+          actions={
+            <a href="#lead" className={landingButtonClass('primary')}>
+              {c.closingCta}
+            </a>
+          }
+          art={LANDING_ART.trophy('')}
+        />
+
+        <EducationKitRelated locale={locale} slug={SLUG} />
+        <EducationFooter />
+      </LandingPage>
+    </>
   );
 }

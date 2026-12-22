@@ -8,7 +8,7 @@ const RETIRED_PLAN =
   /class plan|class (win )?streak|priority support|plan de clase|rachas de clase|soporte prioritario|a solicitud|klassplan|klasstreak|prioriterad support|på begäran|クラスプラン|連続記録|優先サポート|価格はご相談|плана для класса|серии побед|приоритетную поддержку|по запросу/i;
 const TEACHER_MINIMUM = new RegExp(`(?<!\\d)${P.schoolMin}(?!\\d)`);
 
-// Hebrew is rewritten separately (PR #2609), with its own wording and tests.
+// Hebrew was rewritten in PR #2609, with its own wording and tests.
 const LOCALES = EDUCATION_LOCALES.filter((locale) => locale !== 'he');
 
 describe('/education/for-schools: every locale sells the current school plan', () => {

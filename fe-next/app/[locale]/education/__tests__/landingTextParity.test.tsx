@@ -56,6 +56,8 @@ import Icebreakers, { generateMetadata as metaIcebreakers } from '../first-day-o
  * landing kit: same copy and link targets, in kit order, plus the kit's logo link,
  * minus the Back button, decorative emoji and bullet glyphs, the class-game
  * numbering, and the district line the teacher CTA used to repeat.
+ * for-schools text was refreshed when it took the education header (LandingHeader) and
+ * its Hebrew copy was rewritten for Israeli schools.
  *
  * Regenerate them only when the copy itself is meant to change:
  *
