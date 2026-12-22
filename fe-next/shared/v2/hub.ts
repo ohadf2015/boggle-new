@@ -125,8 +125,9 @@ export class Hub {
     const now = this.deps.now();
     for (const s of this.sessions) {
       if (s.room !== room) continue;
-      if (changed) s.line.view(room.view(s.seat, now));
+      // What happened first, then how things stand: a screen can start the hop before the letter is gone.
       if (fx.length) s.line.fx(fx);
+      if (changed) s.line.view(room.view(s.seat, now));
     }
   }
 
