@@ -34,14 +34,17 @@ export interface AmbientBackdropProps {
   theme: keyof typeof THEMES;
   density?: 'calm' | 'lively';
   hill?: boolean;
+  /** Tile letters in the page's own alphabet; defaults to the theme's Latin ones. */
+  letters?: string;
   className?: string;
 }
 
 /** Place inside a `relative isolate` parent; it sits behind that parent's content. */
-export function AmbientBackdrop({ theme, density = 'calm', hill = true, className }: AmbientBackdropProps) {
+export function AmbientBackdrop({ theme, density = 'calm', hill = true, letters, className }: AmbientBackdropProps) {
   const skip = useSkipAnimations();
   const [hidden, setHidden] = useState(false);
   const t = THEMES[theme];
+  const tileLetters = letters || t.letters;
 
   useEffect(() => {
     const sync = () => setHidden(document.visibilityState === 'hidden');
@@ -71,7 +74,7 @@ export function AmbientBackdrop({ theme, density = 'calm', hill = true, classNam
               style={{ animationDuration: `${s.dur}s`, animationDelay: `-${i * 2.3}s` }}
             >
               <span data-letter className="font-neo-display text-[60cqw] font-black leading-none">
-                {t.letters[tileIndex++ % t.letters.length]}
+                {tileLetters[tileIndex++ % tileLetters.length]}
               </span>
             </div>
           </div>

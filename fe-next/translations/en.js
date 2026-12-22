@@ -1702,6 +1702,7 @@ const en = {
       "sub": "Students join from any browser with a 6-character code. No student accounts, no ads, nothing to install. Built natively for {count} languages, Hebrew right-to-left included.",
       "ctaPrimary": "Start free as a teacher",
       "ctaFinishSetup": "Finish teacher setup",
+      "tiles": "QUO",
       "note": "Free plan, no time limit · No credit card"
     },
     "studentNote": "Here as a student?",
