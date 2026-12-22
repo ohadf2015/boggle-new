@@ -138,11 +138,11 @@ export async function checkSocketRateLimit(
 /**
  * Check connection rate limit by IP
  */
-export async function checkConnectionRateLimit(ip: string): Promise<boolean> {
+export async function checkConnectionRateLimit(ip: string): Promise<{ allowed: boolean; retryAfterMs?: number }> {
   try {
     await getConnectionRateLimiter().consume(ip);
-    return true;
-  } catch {
-    return false;
+    return { allowed: true };
+  } catch (rejRes: any) {
+    return { allowed: false, retryAfterMs: Math.ceil(rejRes?.msBeforeNext ?? 1000) };
   }
 }

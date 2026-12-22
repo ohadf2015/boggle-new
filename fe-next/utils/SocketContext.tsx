@@ -1,6 +1,7 @@
 'use client';
 
 import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
+import { retryRefusedSocket, type RefusedRetry } from '@/lib/multiplayer/refusedRetry';
 import { createContext, useContext, useEffect, useState, useCallback, useRef, ReactNode, useMemo } from 'react';
 import { io, Socket } from 'socket.io-client';
 import logger from '@/utils/logger';
@@ -82,6 +83,7 @@ let sharedSocketRefCount: number =
 /** Did the last handshake carry a JWT? A later sign-in must re-handshake if not. */
 let handshakeHadToken = false;
 let stopAuthUpgrade: (() => void) | null = null;
+let refusedRetry: RefusedRetry | null = null;
 
 function syncHMR() {
   if (process.env.NODE_ENV === 'development' && typeof globalThis !== 'undefined') {
@@ -185,6 +187,8 @@ export function getSharedSocket(): Socket {
       },
     });
 
+    // Before the first dial, so its connect_error listener runs ahead of the provider's.
+    refusedRetry = retryRefusedSocket(sharedSocketInstance);
     redialSocket(sharedSocketInstance);
     stopAuthUpgrade = watchSocketAuthUpgrade(sharedSocketInstance, () => handshakeHadToken);
   }
@@ -203,6 +207,8 @@ export function releaseSharedSocket(): void {
     logger.log('[SOCKET.IO] Cleaning up shared socket (no more references)');
     stopAuthUpgrade?.();
     stopAuthUpgrade = null;
+    refusedRetry?.stop();
+    refusedRetry = null;
     sharedSocketInstance.removeAllListeners();
     sharedSocketInstance.disconnect();
     sharedSocketInstance = null;
@@ -318,7 +324,8 @@ export function SocketProvider({ children }: SocketProviderProps) {
       }
       setConnectionError(error.message);
       setIsConnected(false);
-      setIsReconnecting(false);
+      // A refusal with a redial booked is still "reconnecting": the other copy tells people to refresh.
+      setIsReconnecting(refusedRetry?.isWaiting() ?? false);
     };
 
     const handleReconnect = (attemptNumber: number) => {

@@ -12,8 +12,7 @@ import { cleanupStaleGames, cleanupEmptyRooms, getActiveRooms } from '../backend
 import { broadcastActiveRooms } from '../backend/utils/socketHelpers';
 import { purgeStaleSocketEntries, getSocketMapSizes } from '../backend/modules/userManager';
 import { registerDuelHandlers } from '../backend/handlers/duel';
-import { checkConnectionRateLimit } from '../backend/middleware/rateLimiterRedis';
-import { clientIpFromHeaders } from '@/lib/clientIp';
+import { limitConnectionsPerIp, limitTotalConnections } from './connectionLimits';
 import { pruneSolverCaches } from '../backend/modules/boggleSolver';
 
 import type { Server as HttpServer } from 'http';
@@ -66,32 +65,9 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
     }
   });
 
-  // Connection rate limit middleware - prevents rapid reconnect abuse per IP
-  io.use(async (socket, next) => {
-    const ip = clientIpFromHeaders(socket.handshake.headers || {}, socket.handshake.address);
-    const allowed = await checkConnectionRateLimit(ip);
-    if (!allowed) {
-      socketLogger.warn({ ip }, 'Connection rejected: rate limit exceeded');
-      next(new Error('Too many connections'));
-      return;
-    }
-    next();
-  });
-
-  // Connection limit middleware with backpressure.
-  // Soft limit (80%): log warning. Hard limit (100%): reject with retry hint.
-  const SOFT_LIMIT = Math.floor(MAX_CONNECTIONS * 0.8);
-  io.use((_socket, next) => {
-    const currentConnections = io.sockets.sockets.size;
-    if (currentConnections >= MAX_CONNECTIONS) {
-      socketLogger.warn({ currentConnections, maxConnections: MAX_CONNECTIONS }, 'Connection rejected: hard limit reached');
-      return next(new Error('Server at capacity, please try again later'));
-    }
-    if (currentConnections >= SOFT_LIMIT) {
-      socketLogger.info({ currentConnections, softLimit: SOFT_LIMIT }, 'Connection accepted: approaching capacity');
-    }
-    next();
-  });
+  // Per address first, then the whole server. Sizes and reasons: connectionLimits.ts.
+  io.use(limitConnectionsPerIp(io));
+  io.use(limitTotalConnections(io, MAX_CONNECTIONS));
 
   // Authentication middleware — verify Supabase JWT if provided.
   // Guests (no token) are allowed but get no verifiedUserId.
