@@ -111,9 +111,9 @@ export function getDetailedGames(games: Record<string, QueryGameBase>): Detailed
       let presence: 'active' | 'idle' | 'afk' | 'disconnected' = 'active';
       if (user.disconnected) {
         presence = 'disconnected';
-      } else if (user.presence === 'afk') {
+      } else if (user.presenceStatus === 'afk') {
         presence = 'afk';
-      } else if (user.presence === 'idle') {
+      } else if (user.presenceStatus === 'idle') {
         presence = 'idle';
       }
 

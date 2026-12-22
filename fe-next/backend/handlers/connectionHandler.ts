@@ -34,7 +34,9 @@ import { cleanupPlayerData } from '../utils/playerCleanup.js';
 import { cleanupGameBots } from '../modules/botManager.js';
 import gameStartCoordinator from '../utils/gameStartCoordinator.js';
 import { startGameTimer } from '../services/gameLifecycle/gameTimer.js';
-import { buildMpDropEvent, buildHostLeftDropEvents } from '../utils/mpDropTelemetry.js';
+import { buildAutoRemovedEvent, buildMpDropEvent, buildHostLeftDropEvents } from '../utils/mpDropTelemetry.js';
+import { captureEduServerEvents } from '../utils/educationTelemetry.js';
+import { appSwitchHoldMs } from '../modules/presenceManager.js';
 import { wasRecentAdWatcher } from './lobbyAdGateHandler.js';
 import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
 import { getPostHogServer } from '@/lib/posthog';
@@ -402,13 +404,23 @@ function handlePlayerDisconnect(io: Server, _socket: Socket, game: Game, gameCod
 
     // Start player reconnection grace period
     const playerGraceMs = game.isClassroom ? CLASSROOM_PLAYER_RECONNECTION_GRACE_PERIOD : PLAYER_RECONNECTION_GRACE_PERIOD;
-    timerManager.setTimeout(`reconnect:${gameCode}:${username}`, () => {
+    const graceTimer = `reconnect:${gameCode}:${username}`;
+    const freeSeat = () => {
       try {
         const currentGame = getGame(gameCode);
         if (!currentGame) return;
 
         const currentUserData: GameUserWithTimeout | undefined = currentGame.users?.[username] as unknown as GameUserWithTimeout | undefined;
         if (currentUserData && currentUserData.disconnected) {
+          const inLobby = currentGame.gameState === 'waiting' && !currentGame.isClassroom;
+          // Re-checked every grace period, so a round that starts meanwhile falls back to the normal one.
+          const holdMs = inLobby ? appSwitchHoldMs(currentUserData, Date.now()) : 0;
+          if (holdMs > 0) {
+            timerManager.setTimeout(graceTimer, freeSeat, Math.min(holdMs, playerGraceMs));
+            return;
+          }
+          if (inLobby) captureEduServerEvents([buildAutoRemovedEvent(currentGame, username, Date.now())]);
+
           logger.info('SOCKET', `Player ${username} reconnection timeout - removing from game ${gameCode}`);
 
           // Instrument the mid-game leave BEFORE removal (player still counted in
@@ -460,7 +472,8 @@ function handlePlayerDisconnect(io: Server, _socket: Socket, game: Game, gameCod
         const err = error as Error;
         logger.error('SOCKET', `Error in player reconnection timeout for ${username} in ${gameCode}: ${err.message}`);
       }
-    }, playerGraceMs);
+    };
+    timerManager.setTimeout(graceTimer, freeSeat, playerGraceMs);
 
     logger.debug('SOCKET', `Started ${playerGraceMs}ms reconnection timer for ${username} in game ${gameCode}`);
   }

@@ -590,8 +590,8 @@ const getLeaderboardThrottled = (gameCode: string, broadcastFn: (lb: Leaderboard
 const updateUserPresence = (gameCode: string, username: string, presenceData: PresenceData | null) =>
   presenceManager.updateUserPresence(asBase<PresenceGameBase>(games[gameCode]), username, presenceData);
 
-const updateUserHeartbeat = (gameCode: string, username: string) =>
-  presenceManager.updateUserHeartbeat(asBase<PresenceGameBase>(games[gameCode]), username);
+const updateUserHeartbeat = (gameCode: string, username: string, hidden = false) =>
+  presenceManager.updateUserHeartbeat(asBase<PresenceGameBase>(games[gameCode]), username, hidden);
 
 const checkUserConnectionHealth = (gameCode: string, username: string) =>
   presenceManager.checkUserConnectionHealth(asBase<PresenceGameBase>(games[gameCode]), username);

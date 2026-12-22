@@ -32,11 +32,14 @@ import { removePlayerFromClassroomGame } from '../modules/classroomGameManager.j
 import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
 import logger from '../utils/logger.js';
 import { notifyRivalLeft } from '../modules/rivalSocket.js';
+import { AWAY_LIMIT_MS, hiddenForMs } from '../modules/presenceManager.js';
+import { buildAutoRemovedEvent } from '../utils/mpDropTelemetry.js';
+import { captureEduServerEvents } from '../utils/educationTelemetry.js';
+import type { GameState } from '../modules/gameState/types.js';
 
-// Auto-kick: players with AFK presence for this long in lobby get kicked
-const AUTO_KICK_AFK_MS = parseInt(process.env.AUTO_KICK_AFK_MS || '180000'); // 3 minutes
-// Warn players 30 seconds before auto-kick
-const AFK_WARNING_BEFORE_KICK_MS = 30000;
+const AFK_WARNING_BEFORE_KICK_MS = 60000;
+// A seat restored after a server restart that no socket came back for.
+const NO_CONNECTION_KICK_MS = 180000;
 
 interface KickPlayerPayload {
   targetUsername: string;
@@ -55,6 +58,10 @@ function executeKick(
   if (!game) return;
 
   const targetSocketId = getSocketIdByUsername(gameCode, targetUsername);
+
+  if (reason === 'inactive') {
+    captureEduServerEvents([buildAutoRemovedEvent(game, targetUsername, Date.now())]);
+  }
 
   // Notify target before removing
   if (targetSocketId) {
@@ -140,77 +147,37 @@ function registerKickHandler(io: Server, socket: Socket): void {
 }
 
 /**
- * Check all games for AFK players in lobby and auto-kick them.
- * Called periodically from presenceHandler's health check interval.
+ * Free the seats of players who are gone from a waiting room, warning connected ones first.
+ * Called from presenceHandler's health check interval.
  */
-function checkAutoKickInactive(io: Server, forEachGame: (cb: (gameCode: string, game: any) => void) => void): void {
+function removeAwayPlayers(io: Server, forEachGame: (cb: (gameCode: string, game: GameState) => void) => void): void {
   const now = Date.now();
 
-  forEachGame((gameCode: string, game: any) => {
-    // Only auto-kick in lobby (waiting state), not during active games
-    if (game.gameState !== 'waiting') return;
-    if (game.isClassroom) return;
+  forEachGame((gameCode, game) => {
+    if (game.gameState !== 'waiting' || game.isClassroom) return;
 
-    const usernames = Object.keys(game.users || {});
-    for (const username of usernames) {
-      const user = game.users[username];
+    for (const [username, user] of Object.entries(game.users || {})) {
+      // A dropped socket has its own reconnect grace in connectionHandler.
       if (!user || user.isHost || user.isBot || user.disconnected) continue;
 
-      // Check if player has been AFK long enough
-      const lastActivity = user.lastActivity || user.lastHeartbeat || 0;
-      if (lastActivity > 0 && (now - lastActivity) > AUTO_KICK_AFK_MS) {
-        logger.info('KICK', `Auto-kicking ${username} from ${gameCode} (AFK for ${Math.round((now - lastActivity) / 1000)}s)`);
+      const socketId = getSocketIdByUsername(gameCode, username);
+      const socket = socketId ? getSocketById(io, socketId) : null;
+      if (!socket) {
+        if (now - (user.lastHeartbeatAt ?? now) > NO_CONNECTION_KICK_MS) executeKick(io, gameCode, username, 'inactive');
+        continue;
+      }
+
+      const awayMs = hiddenForMs(user, !!game.playersReadyForNextGame?.[username]);
+      if (awayMs < AWAY_LIMIT_MS - AFK_WARNING_BEFORE_KICK_MS) continue;
+
+      if (!user.awayWarnedAt) {
+        user.awayWarnedAt = now;
+        safeEmit(socket, 'afkWarning', { secondsRemaining: AFK_WARNING_BEFORE_KICK_MS / 1000 });
+      } else if (awayMs >= AWAY_LIMIT_MS && now - user.awayWarnedAt >= AFK_WARNING_BEFORE_KICK_MS) {
         executeKick(io, gameCode, username, 'inactive');
       }
     }
   });
 }
 
-/**
- * Check all games for AFK players approaching kick threshold and warn them.
- * Called periodically from presenceHandler's health check interval.
- * Sends afkWarning event 30s before auto-kick so the player can act.
- */
-function checkAfkWarnings(io: Server, forEachGame: (cb: (gameCode: string, game: any) => void) => void): void {
-  const now = Date.now();
-  const warningThresholdMs = AUTO_KICK_AFK_MS - AFK_WARNING_BEFORE_KICK_MS;
-
-  forEachGame((gameCode: string, game: any) => {
-    if (game.gameState !== 'waiting' || game.isClassroom) return;
-
-    const usernames = Object.keys(game.users || {});
-    for (const username of usernames) {
-      const user = game.users[username];
-      if (!user || user.isHost || user.isBot || user.disconnected) continue;
-
-      const lastActivity = user.lastActivity || user.lastHeartbeat || 0;
-      if (lastActivity <= 0) continue;
-
-      const inactiveMs = now - lastActivity;
-
-      // Already past kick threshold — checkAutoKickInactive handles this
-      if (inactiveMs >= AUTO_KICK_AFK_MS) continue;
-
-      // In warning zone (between warning threshold and kick threshold)
-      if (inactiveMs >= warningThresholdMs && !user._afkWarned) {
-        const secondsRemaining = Math.round((AUTO_KICK_AFK_MS - inactiveMs) / 1000);
-        const targetSocketId = getSocketIdByUsername(gameCode, username);
-        if (targetSocketId) {
-          const targetSocket = getSocketById(io, targetSocketId);
-          if (targetSocket) {
-            safeEmit(targetSocket, 'afkWarning', { secondsRemaining });
-            user._afkWarned = true;
-            logger.info('KICK', `AFK warning sent to ${username} in ${gameCode} (${secondsRemaining}s remaining)`);
-          }
-        }
-      }
-
-      // Reset warning flag if player became active again
-      if (inactiveMs < warningThresholdMs && user._afkWarned) {
-        user._afkWarned = false;
-      }
-    }
-  });
-}
-
-export { registerKickHandler, executeKick, checkAutoKickInactive, checkAfkWarnings };
+export { registerKickHandler, executeKick, removeAwayPlayers };

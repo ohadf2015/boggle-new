@@ -28,8 +28,7 @@ vi.mock('../../utils/socketHelpers', () => ({
 }));
 
 vi.mock('./../../handlers/kickHandler', () => ({
-  checkAutoKickInactive: vi.fn(),
-  checkAfkWarnings: vi.fn(),
+  removeAwayPlayers: vi.fn(),
 }));
 
 vi.mock('../../utils/socketValidation', () => ({
@@ -169,7 +168,7 @@ describe('presenceHandler', () => {
       const { trigger } = createTestHarness();
       trigger('presenceHeartbeat');
 
-      expect(mockUpdateUserHeartbeat).toHaveBeenCalledWith('GAME01', 'TestUser');
+      expect(mockUpdateUserHeartbeat).toHaveBeenCalledWith('GAME01', 'TestUser', false);
     });
 
     it('should skip when not in a game', () => {
@@ -191,7 +190,7 @@ describe('presenceHandler', () => {
       const now = Date.now();
       const staleHeartbeat = now - 120_000; // 2 min ago (past 60s threshold)
       const gameUsers: Record<string, any> = {
-        Alice: { disconnected: false, isBot: false, lastHeartbeat: staleHeartbeat },
+        Alice: { disconnected: false, isBot: false, lastHeartbeatAt: staleHeartbeat },
       };
       (forEachGame as any).mockImplementation((cb: any) => {
         cb('GAME01', { users: gameUsers });
@@ -217,7 +216,7 @@ describe('presenceHandler', () => {
     it('re-logs after heartbeat recovers and goes stale again', () => {
       vi.useFakeTimers();
       const gameUsers: Record<string, any> = {
-        Alice: { disconnected: false, isBot: false, lastHeartbeat: Date.now() - 120_000 },
+        Alice: { disconnected: false, isBot: false, lastHeartbeatAt: Date.now() - 120_000 },
       };
       (forEachGame as any).mockImplementation((cb: any) => {
         cb('GAME01', { users: gameUsers });
@@ -231,10 +230,10 @@ describe('presenceHandler', () => {
 
       vi.advanceTimersByTime(30_000); // log #1
       // Recover
-      gameUsers.Alice.lastHeartbeat = Date.now();
+      gameUsers.Alice.lastHeartbeatAt = Date.now();
       vi.advanceTimersByTime(30_000); // no log, flag resets
       // Go stale again
-      gameUsers.Alice.lastHeartbeat = Date.now() - 120_000;
+      gameUsers.Alice.lastHeartbeatAt = Date.now() - 120_000;
       vi.advanceTimersByTime(30_000); // log #2
 
       const staleLogs = infoSpy.mock.calls.filter((c: any[]) =>

@@ -79,14 +79,29 @@ export interface BaseUser {
   isHost: boolean;
 }
 
-export interface GameUser extends BaseUser {
+/**
+ * Live state of one seat. Both GameUser types extend this, so every reader and writer
+ * (presence, kick check, saved games) shares one set of names.
+ */
+export interface SeatPresence {
+  joinedAt?: number;
+  presenceStatus?: PresenceStatus;
+  isWindowFocused?: boolean;
+  lastActivityAt?: number;
+  lastHeartbeatAt?: number;
+  /** When the player's tab was hidden; unset while it is on screen. */
+  hiddenSince?: number;
+  awayWarnedAt?: number;
+  connectionStatus?: 'stable' | 'weak' | 'timeout' | 'unknown';
+  missedHeartbeats?: number;
+  _staleLogged?: boolean;
+}
+
+export interface GameUser extends BaseUser, SeatPresence {
   socketId: string;
   authUserId?: string | null;
   guestTokenHash?: string | null;
   playerId?: string | null;
-  presence?: PresenceStatus;
-  lastActivity?: number;
-  lastHeartbeat?: number;
   disconnected?: boolean;
   disconnectedAt?: number;
   isBot?: boolean;

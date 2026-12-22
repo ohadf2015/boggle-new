@@ -12,7 +12,9 @@
  * + capture) stays in the caller (connectionHandler grace-expiry callback).
  */
 
+import { randomUUID } from 'crypto';
 import type { Game } from '@/shared/types';
+import type { GameState } from '../modules/gameState/types';
 
 /** Where the drop was observed. `grace_expiry` = silent disconnect-without-reconnect;
  *  `host_left` = kicked because the host abandoned and the room closed. */
@@ -127,4 +129,24 @@ export function buildHostLeftDropEvents(game: Game, now: number): MpDropEvent[] 
       const connectedAtClose = !u?.isHost && !u?.disconnected;
       return buildDrop(game, username, 'host_left', droppedAt, 'host_left', humanPlayers, connectedAtClose);
     });
+}
+
+/** `mp_player_auto_removed`: the server freed a waiting-room seat. Call before the player is removed. Carries no name. */
+export function buildAutoRemovedEvent(game: GameState, username: string, now: number) {
+  const user = game.users[username];
+  return {
+    // A guest's session id proves who owns the seat and a room code opens the room, so neither goes to analytics.
+    distinctId: user?.authUserId || `anonymous-${randomUUID()}`,
+    event: 'mp_player_auto_removed',
+    properties: {
+      cause: user?.hiddenSince ? 'tab_hidden' : 'no_connection',
+      seconds_in_room: user?.joinedAt ? Math.round((now - user.joinedAt) / 1000) : null,
+      seconds_hidden: user?.hiddenSince ? Math.round((now - user.hiddenSince) / 1000) : null,
+      was_ready: !!game.playersReadyForNextGame?.[username],
+      is_guest: !user?.authUserId,
+      ...(user?.authUserId ? {} : { $process_person_profile: false }),
+      human_players: Object.values(game.users).filter((u) => !u?.isBot).length,
+      game_mode: game.gameMode ?? 'classic',
+    },
+  };
 }

@@ -183,7 +183,7 @@ describe('spectatorManager', () => {
       expect(game.users['alice'].socketId).toBe('sock-1');
       expect(game.users['alice'].authUserId).toBe('auth-1');
       expect(game.users['alice'].isHost).toBe(false);
-      expect(game.users['alice'].presence).toBe('active');
+      expect(game.users['alice'].presenceStatus).toBe('active');
       expect(game.users['alice'].username).toBe('alice');
     });
 

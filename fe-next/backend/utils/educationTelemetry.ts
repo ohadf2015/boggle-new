@@ -208,6 +208,7 @@ const GROWTH_TWIN_EVENTS: ReadonlySet<string> = new Set([
   // Teacher Pro upgrade demonstrated-value CTAs.
   'teacher_pro_upgrade_shown',
   'teacher_pro_upgrade_clicked',
+  'mp_player_auto_removed',
 ]);
 
 /**

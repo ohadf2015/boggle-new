@@ -17,7 +17,7 @@ import {
 
 import { volatileBroadcastToRoom, getGameRoom } from '../utils/socketHelpers.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
-import { checkAutoKickInactive, checkAfkWarnings } from './kickHandler.js';
+import { removeAwayPlayers } from './kickHandler.js';
 import logger from '../utils/logger.js';
 import { validatePayload, presenceUpdateSchema } from '../utils/socketValidation.js';
 
@@ -94,7 +94,7 @@ function registerPresenceHandlers(io: Server, socket: Socket): void {
   });
 
   // Handle presence heartbeat
-  socket.on('presenceHeartbeat', () => {
+  socket.on('presenceHeartbeat', (data?: { hidden?: boolean }) => {
     if (!checkRateLimit(socket.id, 0.1)) return;
 
     const gameCode = getGameBySocketId(socket.id);
@@ -102,8 +102,8 @@ function registerPresenceHandlers(io: Server, socket: Socket): void {
 
     if (!gameCode || !username) return;
 
-    // Record heartbeat
-    updateUserHeartbeat(gameCode, username);
+    // Older app versions send no payload; they count as on screen.
+    updateUserHeartbeat(gameCode, username, data?.hidden === true);
   });
 }
 
@@ -130,7 +130,7 @@ function startConnectionHealthCheck(io: Server): void {
       for (const [username, userData] of Object.entries(game.users || {})) {
         if (userData.disconnected || userData.isBot) continue;
 
-        const lastHeartbeat = userData.lastHeartbeat || userData.lastActivity || 0;
+        const lastHeartbeat = userData.lastHeartbeatAt || 0;
         const isStale = Date.now() - lastHeartbeat > STALE_THRESHOLD;
         if (isStale && !userData._staleLogged) {
           userData._staleLogged = true;
@@ -141,9 +141,7 @@ function startConnectionHealthCheck(io: Server): void {
       }
     });
 
-    // Warn AFK players approaching kick threshold, then auto-kick
-    checkAfkWarnings(io, forEachGame);
-    checkAutoKickInactive(io, forEachGame);
+    removeAwayPlayers(io, forEachGame);
   }, HEALTH_CHECK_INTERVAL);
 }
 

@@ -79,7 +79,7 @@ function MultiplayerPageFrame(): React.JSX.Element {
     socket, isConnected, isSpectator, spectators, handleUpgradeToPlayer, signalIntentionalLeave,
     isPaused, pauseGame, resumeGame, extendTime, endRoundNow, skipTargetWord,
     classroomAccessibility, classroomLevel, classroomWordBank, teacherStrip, quizOwnsScreen,
-    socketContextValue, hostLeftState, setHostLeftState, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
+    socketContextValue, hostLeftState, setHostLeftState, rejoinAfterRemoval, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
     classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp,
     routerProps,
   } = useMpPageState();
@@ -195,6 +195,7 @@ function MultiplayerPageFrame(): React.JSX.Element {
             reason={hostLeftState?.reason}
             message={inClassroom && hostLeftState?.kicked === 'host' ? t('hostView.removedByTeacher') : hostLeftState?.message}
             kicked={!!hostLeftState?.kicked}
+            onRejoin={hostLeftState?.kicked === 'inactive' ? rejoinAfterRemoval : undefined}
             onExit={() => {
               // Same native-safe in-place reset as the results "Exit" button,
               // then clear the grace modal — except for a classroom student,
