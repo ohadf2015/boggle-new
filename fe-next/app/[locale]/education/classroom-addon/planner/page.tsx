@@ -60,7 +60,7 @@ export default async function ClassroomAddonPlannerPage(props: PageProps) {
   return (
     <main
       dir={dir}
-      className="min-h-dvh bg-neo-navy flex items-center justify-center px-4 py-10"
+      className="min-h-dvh bg-edu-page flex items-center justify-center px-4 py-10"
       data-testid="classroom-addon-planner-page"
     >
       <ClassroomAddonPlanner

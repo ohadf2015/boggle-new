@@ -75,9 +75,9 @@ export default function PracticeOverlay({ locale, title, listTitle, lang, words,
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[100] flex flex-col bg-neo-navy text-neo-white"
+      className="fixed inset-0 z-[100] flex flex-col bg-edu-page text-edu-ink"
     >
-      <div className="flex items-center justify-between gap-3 border-b-4 border-neo-cream/40 bg-neo-navy-light px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b-4 border-edu-line bg-edu-surface px-4 py-3">
         <p className="truncate font-neo-display text-base font-black sm:text-lg" dir="auto">
           {title}
         </p>
@@ -85,7 +85,7 @@ export default function PracticeOverlay({ locale, title, listTitle, lang, words,
           type="button"
           onClick={onClose}
           aria-label={labels.close}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-neo border-3 border-neo-black bg-neo-white text-neo-navy shadow-hard focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-neo border-3 border-neo-black bg-edu-paper text-neo-navy shadow-hard focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
         >
           <X className="h-5 w-5" aria-hidden />
         </button>

@@ -56,14 +56,14 @@ export default async function ClassWinPage(props: PageProps) {
   const { lang, payload, t } = await load(props);
   const cta = new URLSearchParams(CLASS_WIN_UTM).toString();
   return (
-    <main dir={lang === 'he' ? 'rtl' : 'ltr'} className="min-h-dvh bg-neo-navy flex items-center justify-center px-4 py-10" data-testid="class-win-page">
-      <article className="w-full max-w-xl p-6 rounded-neo border-neo border-neo-lime bg-neo-navy-light shadow-hard">
-        <p className="text-neo-lime font-bold text-xs uppercase tracking-widest mb-2">{readString(t, 'brag2.classWin.pageEyebrow', 'Class win')}</p>
-        <h1 className="text-neo-white font-neo-display font-bold text-3xl leading-tight">
+    <main dir={lang === 'he' ? 'rtl' : 'ltr'} className="min-h-dvh bg-edu-page flex items-center justify-center px-4 py-10" data-testid="class-win-page">
+      <article className="w-full max-w-xl p-6 rounded-neo border-neo border-edu-line bg-edu-surface shadow-hard">
+        <p className="text-edu-lime-ink font-bold text-xs uppercase tracking-widest mb-2">{readString(t, 'brag2.classWin.pageEyebrow', 'Class win')}</p>
+        <h1 className="text-edu-ink font-neo-display font-bold text-3xl leading-tight">
           {fill(readString(t, 'brag2.classWin.pageHeadline', 'A class found {words} words together'), payload)}
         </h1>
         {payload.total > 0 ? (
-          <p className="text-neo-cyan font-bold mt-3">{fill(readString(t, 'brag2.classWin.pageLesson', '{found} of {total} lesson words'), payload)}</p>
+          <p className="text-edu-cyan-ink font-bold mt-3">{fill(readString(t, 'brag2.classWin.pageLesson', '{found} of {total} lesson words'), payload)}</p>
         ) : null}
         <Link
           href={`/${lang}/education?${cta}`}

@@ -5,7 +5,7 @@ import type { EducationSection } from '@/lib/seo/educationLanding';
 import { cn } from '@/lib/utils';
 
 const PAPER = 'rounded-neo-lg border-3 border-neo-black bg-neo-cream text-neo-black shadow-hard-xl';
-const CHIP = 'rounded-md border-2 border-neo-black/20 bg-neo-white px-2 py-0.5 text-sm font-bold';
+const CHIP = 'rounded-md border-2 border-neo-black/20 bg-edu-paper px-2 py-0.5 text-sm font-bold';
 const LABEL = 'font-neo-display text-sm font-bold uppercase tracking-wide';
 
 function AnswerCard({ answer, points }: { answer: string; points?: readonly string[] }) {

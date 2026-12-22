@@ -78,22 +78,22 @@ export default async function ChatGptReteachPage(props: PageProps) {
   return (
     <main
       dir={dir}
-      className="min-h-dvh bg-neo-navy flex items-center justify-center px-4 py-10"
+      className="min-h-dvh bg-edu-page flex items-center justify-center px-4 py-10"
       data-testid="chatgpt-reteach-page"
     >
-      <article className="w-full max-w-xl p-6 rounded-neo border-neo border-neo-cream/40 bg-neo-navy-light shadow-hard">
-        <p className="text-neo-pink font-bold text-xs uppercase tracking-widest mb-2">{eyebrow}</p>
-        <h1 className="text-neo-white font-neo-display font-bold text-2xl leading-tight">{lesson}</h1>
-        <p className="text-neo-lime font-bold mt-4">{reteachBadge}</p>
+      <article className="w-full max-w-xl p-6 rounded-neo border-neo border-edu-line bg-edu-surface shadow-hard">
+        <p className="text-edu-pink-ink font-bold text-xs uppercase tracking-widest mb-2">{eyebrow}</p>
+        <h1 className="text-edu-ink font-neo-display font-bold text-2xl leading-tight">{lesson}</h1>
+        <p className="text-edu-lime-ink font-bold mt-4">{reteachBadge}</p>
 
         {payload.missedWords.length > 0 ? (
           <NeoNote tone="alert" className="mt-4">
-            <p className="text-neo-white font-bold text-sm mb-2">{practiceHome}</p>
+            <p className="text-edu-ink font-bold text-sm mb-2">{practiceHome}</p>
             <ul className="flex flex-wrap gap-2">
               {payload.missedWords.map((word) => (
                 <li
                   key={word}
-                  className="px-3 py-1.5 rounded-neo border-neo border-neo-cream/40 bg-neo-navy text-neo-white font-bold text-sm"
+                  className="px-3 py-1.5 rounded-neo border-neo border-edu-line bg-edu-surface text-edu-ink font-bold text-sm"
                 >
                   {word}
                 </li>
@@ -101,7 +101,7 @@ export default async function ChatGptReteachPage(props: PageProps) {
             </ul>
           </NeoNote>
         ) : (
-          <NeoNote tone="ok" className="mt-4 text-neo-white font-neo-body text-sm">
+          <NeoNote tone="ok" className="mt-4 text-edu-ink font-neo-body text-sm">
             Add missed words from ChatGPT materials to host a reteach Live.
           </NeoNote>
         )}

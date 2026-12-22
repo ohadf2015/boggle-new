@@ -77,7 +77,7 @@ export function LangHubView({ hub, locale }: { hub: LangHub; locale: string }) {
               {gh && (
                 <Link
                   href={`/${pickLocale(gh.locales, locale)}${gradeHubPath(hub.lang, gh.grade)}`}
-                  className="inline-flex min-h-11 items-center rounded-full border-3 border-neo-black bg-neo-cream px-4 py-1.5 text-sm font-bold text-neo-black shadow-hard-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white"
+                  className="inline-flex min-h-11 items-center rounded-full border-3 border-neo-black bg-neo-cream px-4 py-1.5 text-sm font-bold text-neo-black shadow-hard-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-edu-line"
                 >
                   {tr(locale, 'hub.viewAll', { count: gh.lists.length })}
                 </Link>

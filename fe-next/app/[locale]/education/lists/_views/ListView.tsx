@@ -102,11 +102,11 @@ export function ListView({ list, locale }: { list: WordList; locale: string }) {
                 <Tag tone={`${accent.fill} text-neo-navy`}>{tr(locale, `lang.${list.lang}`)}</Tag>
                 {c.grade && <Tag>{c.grade}</Tag>}
                 <Tag tone="bg-neo-purple text-neo-white">{topic}</Tag>
-                <Tag tone="border-neo-cream/40 bg-neo-navy-light text-neo-white">{tr(locale, 'count.words', { count: list.words.length })}</Tag>
+                <Tag tone="border-edu-line bg-edu-surface text-edu-ink">{tr(locale, 'count.words', { count: list.words.length })}</Tag>
               </>
             }
           />
-          <p className="mt-3 text-xs font-bold uppercase tracking-widest text-neo-white/50">
+          <p className="mt-3 text-xs font-bold uppercase tracking-widest text-edu-ink/75">
             {list.origin === 'teacher' && list.author
               ? tr(locale, 'detail.byAuthor', { author: list.author })
               : tr(locale, 'detail.curated')}

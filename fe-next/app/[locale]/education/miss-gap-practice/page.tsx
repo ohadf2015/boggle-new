@@ -104,7 +104,7 @@ export default async function MissGapPracticePage(props: PageProps) {
   return (
     <main
       dir={dir}
-      className="flex-1 min-h-0 max-h-dvh overflow-hidden bg-neo-navy flex flex-col"
+      className="flex-1 min-h-0 max-h-dvh overflow-hidden bg-edu-page flex flex-col"
       data-testid="miss-gap-practice-page"
     >
       {/* Two rules, both load-bearing.

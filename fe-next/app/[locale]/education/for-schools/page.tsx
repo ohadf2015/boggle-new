@@ -158,9 +158,9 @@ export default async function Page({ params }: PageProps) {
             rows={c.compareRows.map((r) => [r.competitor, r.freeTierLimit, r.lexiclash])}
             highlight={2}
           />
-          <p className="text-sm text-neo-white/80">
+          <p className="text-sm text-edu-ink/80">
             {c.compareBreakdownPrompt}{' '}
-            <Link href={`/${locale}/lexiclash-vs-kahoot`} className="inline-flex items-center gap-1 font-bold text-neo-cyan underline underline-offset-2">
+            <Link href={`/${locale}/lexiclash-vs-kahoot`} className="inline-flex items-center gap-1 font-bold text-edu-cyan-ink underline underline-offset-2">
               <span>{c.compareBreakdownCta}</span>
               <DirectionalIcon icon={ArrowRight} className="inline size-4" />
             </Link>

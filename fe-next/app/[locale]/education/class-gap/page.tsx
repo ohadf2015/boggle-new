@@ -141,26 +141,26 @@ export default async function ClassGapPage(props: PageProps) {
   return (
     <main
       dir={dir}
-      className="min-h-dvh bg-neo-navy flex items-center justify-center px-4 py-10"
+      className="min-h-dvh bg-edu-page flex items-center justify-center px-4 py-10"
       data-testid="class-gap-page"
       data-gap-kind={kind}
     >
-      <article className="w-full max-w-xl p-6 rounded-neo border-neo border-neo-cream/40 bg-neo-navy-light shadow-hard">
-        <p className="text-neo-pink font-bold text-xs uppercase tracking-widest mb-2">{eyebrow}</p>
-        <h1 className="text-neo-white font-neo-display font-bold text-2xl leading-tight">{lesson}</h1>
+      <article className="w-full max-w-xl p-6 rounded-neo border-neo border-edu-line bg-edu-surface shadow-hard">
+        <p className="text-edu-pink-ink font-bold text-xs uppercase tracking-widest mb-2">{eyebrow}</p>
+        <h1 className="text-edu-ink font-neo-display font-bold text-2xl leading-tight">{lesson}</h1>
         {payload.teacher ? (
-          <p className="text-neo-white/70 font-neo-body text-sm mt-1">{payload.teacher}</p>
+          <p className="text-edu-ink/70 font-neo-body text-sm mt-1">{payload.teacher}</p>
         ) : null}
-        {kind !== 'empty' ? <p className="text-neo-lime font-bold mt-4">{coverage}</p> : null}
+        {kind !== 'empty' ? <p className="text-edu-lime-ink font-bold mt-4">{coverage}</p> : null}
 
         {kind === 'missed' ? (
           <NeoNote tone="alert" className="mt-4">
-            <p className="text-neo-white font-bold text-sm mb-2">{practiceHome}</p>
+            <p className="text-edu-ink font-bold text-sm mb-2">{practiceHome}</p>
             <ul className="flex flex-wrap gap-2">
               {payload.missedWords.map((word) => (
                 <li
                   key={word}
-                  className="px-3 py-1.5 rounded-neo border-neo border-neo-cream/40 bg-neo-navy text-neo-white font-bold text-sm"
+                  className="px-3 py-1.5 rounded-neo border-neo border-edu-line bg-edu-surface text-edu-ink font-bold text-sm"
                 >
                   {word}
                 </li>
@@ -168,11 +168,11 @@ export default async function ClassGapPage(props: PageProps) {
             </ul>
           </NeoNote>
         ) : kind === 'sweep' ? (
-          <NeoNote tone="ok" className="mt-4 text-neo-white font-neo-body text-sm">
+          <NeoNote tone="ok" className="mt-4 text-edu-ink font-neo-body text-sm">
             {allFound}
           </NeoNote>
         ) : (
-          <NeoNote tone="ok" className="mt-4 text-neo-white font-neo-body text-sm" data-testid="class-gap-empty">
+          <NeoNote tone="ok" className="mt-4 text-edu-ink font-neo-body text-sm" data-testid="class-gap-empty">
             {emptyNote}
           </NeoNote>
         )}

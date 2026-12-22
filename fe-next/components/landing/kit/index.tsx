@@ -20,7 +20,7 @@ const toneAt = (i: number) => CYCLE[i % CYCLE.length];
 
 const PAPER = 'rounded-neo-lg border-3 border-neo-black bg-neo-cream text-neo-black shadow-hard-xl';
 const LIFT = 'motion-safe:transition-transform motion-safe:hover:-translate-y-1';
-const FOCUS = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white';
+const FOCUS = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white edu-sky:focus-visible:outline-edu-line';
 const H2 = 'font-neo-display text-2xl font-bold leading-tight text-balance sm:text-3xl';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'dark';
@@ -28,7 +28,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'dark';
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   primary: 'bg-neo-lime text-neo-black',
   secondary: 'bg-neo-cream text-neo-black',
-  dark: 'bg-neo-navy text-neo-white',
+  dark: 'bg-neo-navy edu-sky:bg-edu-surface text-neo-white edu-sky:text-edu-ink',
 };
 
 /** For tracked/client CTAs that render their own element but must look like the rest. */
@@ -62,7 +62,7 @@ export function LandingTopBar({ locale, play }: { locale: string; play?: { href:
   return (
     <nav className={cn(CONTAINER, 'flex items-center justify-between gap-3 py-3')}>
       <Link href={`/${locale}`} dir="ltr" aria-label="LexiClash" className={cn('font-neo-display text-2xl font-bold', FOCUS)}>
-        Lexi<span className="text-neo-lime">Clash</span>
+        Lexi<span className="text-neo-lime edu-sky:text-edu-lime-ink">Clash</span>
       </Link>
       {play && (
         <Link href={play.href} className={cn(landingButtonClass('primary'), 'min-h-11 px-4 py-1.5 text-base')}>
@@ -91,7 +91,7 @@ export function LandingPage({
   children: React.ReactNode;
 }) {
   return (
-    <main dir={dir} className="min-h-screen bg-neo-navy font-neo-body font-normal text-neo-white">
+    <main dir={dir} className="min-h-screen bg-neo-navy edu-sky:bg-edu-page font-neo-body font-normal text-neo-white edu-sky:text-edu-ink">
       {topBar && <LandingTopBar locale={locale} play={play} />}
       <div className={cn(CONTAINER, 'flex flex-col gap-9 pb-14 pt-2 sm:gap-20 sm:pb-20', className)}>{children}</div>
     </main>
@@ -141,7 +141,7 @@ export function LandingHero({
         <h1 className="font-neo-display text-[2rem] font-bold leading-[1.1] text-balance sm:text-5xl lg:text-[3.25rem]">
           {title}
         </h1>
-        {lead && <p className="max-w-xl text-base leading-relaxed text-neo-white/85 sm:text-lg">{lead}</p>}
+        {lead && <p className="max-w-xl text-base leading-relaxed text-neo-white/85 edu-sky:text-edu-ink/85 sm:text-lg">{lead}</p>}
         {actions && <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">{actions}</div>}
         {children}
       </div>
@@ -166,7 +166,7 @@ export function LandingHero({
         </div>
       )}
       {more && (
-        <div className="order-3 border-t-3 border-neo-white/15 pt-6 lg:col-span-full">
+        <div className="order-3 border-t-3 border-neo-white/15 edu-sky:border-edu-line/15 pt-6 lg:col-span-full">
           <Prose className="max-w-none lg:columns-2 lg:gap-12 lg:[&>*]:break-inside-avoid">{more}</Prose>
         </div>
       )}
@@ -192,7 +192,7 @@ export function Prose({
         '[&_h3]:font-neo-display [&_h3]:text-xl [&_h3]:font-bold [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:ps-5 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:ps-5',
         paper
           ? cn(PAPER, 'p-4 sm:p-8 [&_a]:decoration-neo-pink [&_a]:decoration-2')
-          : 'text-neo-white/85 [&_a]:text-neo-cyan [&_h2]:text-neo-white [&_h3]:text-neo-white [&_strong]:text-neo-white',
+          : 'text-neo-white/85 edu-sky:text-edu-ink/85 [&_a]:text-neo-cyan edu-sky:[&_a]:text-edu-cyan-ink [&_h2]:text-neo-white edu-sky:[&_h2]:text-edu-ink [&_h3]:text-neo-white edu-sky:[&_h3]:text-edu-ink [&_strong]:text-neo-white edu-sky:[&_strong]:text-edu-ink',
         className,
       )}
     >
@@ -219,7 +219,7 @@ export function Section({
       {(title || intro) && (
         <div className="flex flex-col gap-2">
           {title && <h2 className={H2}>{title}</h2>}
-          {intro && <div className="max-w-3xl leading-relaxed text-neo-white/80">{intro}</div>}
+          {intro && <div className="max-w-3xl leading-relaxed text-neo-white/80 edu-sky:text-edu-ink/80">{intro}</div>}
         </div>
       )}
       {children}
@@ -359,7 +359,7 @@ export function CompareTable({
           <thead className="bg-neo-black text-neo-white">
             <tr>
               {columns.map((col, i) => (
-                <th key={i} scope="col" className={cn('px-3 py-3 text-start font-neo-display font-bold sm:px-5', i === highlight && 'text-neo-lime')}>
+                <th key={i} scope="col" className={cn('px-3 py-3 text-start font-neo-display font-bold sm:px-5', i === highlight && 'text-neo-lime edu-sky:text-neo-lime')}>
                   {col}
                 </th>
               ))}

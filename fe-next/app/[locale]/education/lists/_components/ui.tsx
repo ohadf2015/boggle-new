@@ -7,11 +7,11 @@ import { displayTitle, gradeLabel, tr } from '@/lib/seo/wordLists/i18n';
 import { LandingPage } from '@/components/landing/kit';
 
 export const LANG_ACCENT: Record<ListLang, { fill: string; text: string }> = {
-  en: { fill: 'bg-neo-lime', text: 'text-neo-lime' },
-  he: { fill: 'bg-neo-cyan', text: 'text-neo-cyan' },
-  es: { fill: 'bg-neo-pink', text: 'text-neo-pink' },
-  sv: { fill: 'bg-neo-purple', text: 'text-neo-purple' },
-  ja: { fill: 'bg-neo-purple', text: 'text-neo-purple' },
+  en: { fill: 'bg-neo-lime', text: 'text-edu-lime-ink' },
+  he: { fill: 'bg-neo-cyan', text: 'text-edu-cyan-ink' },
+  es: { fill: 'bg-neo-pink', text: 'text-edu-pink-ink' },
+  sv: { fill: 'bg-neo-purple', text: 'text-edu-purple-ink' },
+  ja: { fill: 'bg-neo-purple', text: 'text-edu-purple-ink' },
 };
 
 export function ListsFrame({
@@ -40,7 +40,7 @@ function Breadcrumbs({ locale, crumbs }: { locale: string; crumbs: Crumb[] }) {
   return (
     <nav
       aria-label={tr(locale, 'nav.breadcrumb')}
-      className="mb-6 text-xs font-bold uppercase tracking-widest text-neo-white/60 sm:text-sm"
+      className="mb-6 text-xs font-bold uppercase tracking-widest text-edu-ink/75 sm:text-sm"
     >
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {crumbs.map((c, i) => {
@@ -48,15 +48,15 @@ function Breadcrumbs({ locale, crumbs }: { locale: string; crumbs: Crumb[] }) {
           return (
             <li key={c.path} className="flex items-center gap-2">
               {last ? (
-                <span aria-current="page" className="text-neo-white" dir="auto">
+                <span aria-current="page" className="text-edu-ink" dir="auto">
                   {c.name}
                 </span>
               ) : (
                 <>
-                  <Link href={`/${locale}${c.path}`} className="relative before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] underline-offset-4 hover:text-neo-white hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan">
+                  <Link href={`/${locale}${c.path}`} className="relative before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] underline-offset-4 hover:text-edu-ink hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan">
                     {c.name}
                   </Link>
-                  <span aria-hidden className="text-neo-white/30">
+                  <span aria-hidden className="text-edu-ink/30">
                     /
                   </span>
                 </>
@@ -84,7 +84,7 @@ export function ChipLink({ href, children, active = false }: { href: string; chi
       aria-current={active ? 'page' : undefined}
       className={`inline-flex min-h-11 items-center gap-2 rounded-full border-3 border-neo-black px-4 py-1.5 text-sm font-bold text-neo-black shadow-hard-lg motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 ${
         active ? 'bg-neo-lime' : 'bg-neo-cream'
-      } focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white`}
+      } focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-edu-line`}
     >
       {children}
     </Link>
@@ -99,7 +99,7 @@ function WordTiles({ word, lang, className = '' }: { word: string; lang: ListLan
       {letters.map((ch, i) => (
         <span
           key={`${ch}-${i}`}
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-neo border-2 border-neo-black bg-neo-white font-neo-display text-base font-black uppercase text-neo-navy shadow-hard-sm ${
+          className={`inline-flex h-8 w-8 items-center justify-center rounded-neo border-2 border-neo-black bg-edu-paper font-neo-display text-base font-black uppercase text-neo-navy shadow-hard-sm ${
             i % 2 ? 'rotate-2' : '-rotate-2'
           }`}
         >
@@ -119,7 +119,7 @@ export function ListCard({ list, locale, compact = false }: { list: WordList; lo
     <Link
       data-list-card
       href={`/${target}${listPath(list)}`}
-      className="group flex h-full flex-col rounded-neo-lg border-3 border-neo-black bg-neo-cream p-4 text-neo-black shadow-hard-xl motion-safe:transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white"
+      className="group flex h-full flex-col rounded-neo-lg border-3 border-neo-black bg-neo-cream p-4 text-neo-black shadow-hard-xl motion-safe:transition-transform motion-safe:hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-edu-line"
     >
       <WordTiles word={list.words[0].word} lang={list.lang} className={compact ? 'max-sm:hidden' : ''} />
       <h3 className={`font-neo-display text-lg font-bold leading-tight ${compact ? 'sm:mt-4' : 'mt-4'}`} dir="auto">
@@ -136,7 +136,7 @@ export function ListCard({ list, locale, compact = false }: { list: WordList; lo
           {tr(locale, `lang.${list.lang}`)}
         </span>
         {list.grade && (
-          <span className="rounded border-2 border-neo-black bg-neo-white px-2 py-0.5">{gradeLabel(locale, list.grade)}</span>
+          <span className="rounded border-2 border-neo-black bg-edu-paper px-2 py-0.5">{gradeLabel(locale, list.grade)}</span>
         )}
         <span className="text-neo-navy/60">{tr(locale, 'count.words', { count: list.words.length })}</span>
       </div>
@@ -186,16 +186,16 @@ export function PageHeader({
         </span>
       </h1>
       {subtitle && (
-        <p className="mt-3 font-neo-display text-xl font-bold text-neo-white/70">
+        <p className="mt-3 font-neo-display text-xl font-bold text-edu-ink/70">
           <bdi>{subtitle}</bdi>
         </p>
       )}
-      <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-neo-white/85 sm:text-lg">{intro}</p>
+      <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-edu-ink/85 sm:text-lg">{intro}</p>
     </header>
   );
 }
 
-export function Tag({ children, tone = 'bg-neo-white text-neo-navy' }: { children: ReactNode; tone?: string }) {
+export function Tag({ children, tone = 'bg-edu-paper text-neo-navy' }: { children: ReactNode; tone?: string }) {
   return (
     <span
       className={`inline-block rounded-neo border-3 ${tone.includes('border-') ? '' : 'border-neo-black'} px-3 py-1 font-neo-display text-xs font-black uppercase tracking-widest shadow-hard ${tone}`}

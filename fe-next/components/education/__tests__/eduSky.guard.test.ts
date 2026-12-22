@@ -62,6 +62,15 @@ describe('classroom sky skin', () => {
     }
   });
 
+  it('themes the whole education section from its one layout, so a new page cannot miss it', () => {
+    expect(EDU_SKY_LAYOUTS.filter((rel: string) => rel.includes('/education/'))).toEqual(['app/[locale]/education/layout.tsx']);
+    const dir = path.join(REPO, 'app/[locale]/education');
+    const strays = (fs.readdirSync(dir, { recursive: true }) as string[]).filter(
+      (rel) => /(page|layout|PageClient)\.tsx$/.test(rel) && rel !== 'layout.tsx' && /EduSkyScope|EDU_SKY_VIEWPORT|colorScheme: 'dark'/.test(fs.readFileSync(path.join(dir, rel), 'utf8')),
+    );
+    expect(strays).toEqual([]);
+  });
+
   it('keeps the academy on the sky theme now its map art is drawn for daylight', () => {
     for (const rel of ['components/student/academy/AcademyHubView.tsx', 'components/student/pages/AcademyPageFrame.tsx']) {
       expect(read(rel), rel).not.toMatch(/data-edu-theme="dark"/);
@@ -72,7 +81,6 @@ describe('classroom sky skin', () => {
     for (const rel of [
       'app/layout.tsx',
       'app/[locale]/layout.tsx',
-      'app/[locale]/education/layout.tsx',
       'components/teacher/TeacherEducationShell.tsx',
     ]) {
       expect(read(rel), rel).not.toMatch(/EduSkyScope|data-edu-theme/);
@@ -230,7 +238,7 @@ describe('files a dark page imports', () => {
   it('walks the real import graph (guard against a vacuous pass)', () => {
     expect(reachable.length).toBeGreaterThan(1000);
     expect(reachable).toContain('components/education/HomeEducationCard.tsx');
-    expect(reachable).toContain('components/landing/education/EducationKitRelated.tsx');
+    expect(reachable).toContain('components/landing/kit/index.tsx');
     expect(reachable).toContain('components/teacher/pro/ProBanner.tsx');
     expect(reachable).toContain('host/components/tv-broadcast/notifications/MinimalToastLayout.tsx');
     expect(reachable).not.toContain('app/[locale]/teacher/layout.tsx');

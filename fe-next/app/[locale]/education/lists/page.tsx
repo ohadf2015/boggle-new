@@ -131,7 +131,7 @@ export default async function WordListsHubPage({ params }: PageProps) {
                     <Link
                       key={pill.key}
                       href={pill.href}
-                      className="inline-flex min-h-11 items-center rounded-full border-2 border-neo-black bg-neo-white px-3 text-sm font-bold text-neo-black motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-black"
+                      className="inline-flex min-h-11 items-center rounded-full border-2 border-neo-black bg-edu-paper px-3 text-sm font-bold text-neo-black motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-black"
                     >
                       {gradeLabel(locale, pill.grade)}
                     </Link>
@@ -141,7 +141,7 @@ export default async function WordListsHubPage({ params }: PageProps) {
             );
           })}
         </div>
-        {locale !== 'en' && <p className="mt-5 max-w-2xl text-sm font-bold text-neo-white/70">{tr(locale, 'hub.eflNote')}</p>}
+        {locale !== 'en' && <p className="mt-5 max-w-2xl text-sm font-bold text-edu-ink/70">{tr(locale, 'hub.eflNote')}</p>}
       </section>
 
       <TopicChips locale={locale} title={tr(locale, 'hub.byTopic')} hubs={catalog.topicHubs} />

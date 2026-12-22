@@ -28,11 +28,11 @@ export function BoardPreview({ list, title, hiddenLabel }: { list: WordList; tit
 
   return (
     <figure className="rounded-neo border-4 border-neo-black bg-neo-purple p-4 shadow-hard-xl sm:p-5">
-      <figcaption className="font-neo-display text-xs font-black uppercase tracking-widest text-neo-white">{title}</figcaption>
+      <figcaption className="font-neo-display text-xs font-black uppercase tracking-widest text-edu-ink">{title}</figcaption>
       <div
         data-board
         dir={list.lang === 'he' ? 'rtl' : 'ltr'}
-        className="mt-3 grid grid-cols-5 gap-1.5 rounded-neo border-3 border-neo-cream/40 bg-neo-navy p-2"
+        className="mt-3 grid grid-cols-5 gap-1.5 rounded-neo border-3 border-edu-line bg-edu-surface p-2"
         aria-hidden
       >
         {board.grid.flatMap((row, r) =>
@@ -43,7 +43,7 @@ export function BoardPreview({ list, title, hiddenLabel }: { list: WordList; tit
                 key={`${r}-${c}`}
                 data-cell
                 className={`relative flex aspect-square items-center justify-center rounded-neo border-2 border-neo-black font-neo-display text-xl font-black uppercase shadow-hard-sm sm:text-2xl ${
-                  step === undefined ? 'bg-neo-white text-neo-navy' : 'bg-neo-lime text-neo-navy'
+                  step === undefined ? 'bg-edu-paper text-neo-navy' : 'bg-neo-lime text-neo-navy'
                 }`}
               >
                 {ch}
@@ -56,7 +56,7 @@ export function BoardPreview({ list, title, hiddenLabel }: { list: WordList; tit
         )}
       </div>
       {board.embedded.length > 0 && (
-        <p className="mt-3 text-sm font-bold text-neo-white">
+        <p className="mt-3 text-sm font-bold text-edu-ink">
           {hiddenLabel}{' '}
           <bdi>
             {board.embedded.map((w, i) => (

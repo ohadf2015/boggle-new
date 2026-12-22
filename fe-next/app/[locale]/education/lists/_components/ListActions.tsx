@@ -96,7 +96,7 @@ export function ListActions({ locale, signupHref, title, lang, words, playable, 
       </div>
 
       <section aria-labelledby="practice-modes" className="mt-10">
-        <h2 id="practice-modes" className="font-neo-display text-base font-bold text-neo-white/80">
+        <h2 id="practice-modes" className="font-neo-display text-base font-bold text-edu-ink/80">
           {labels.modesTitle}
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -106,7 +106,7 @@ export function ListActions({ locale, signupHref, title, lang, words, playable, 
               type="button"
               data-mode={m}
               onClick={() => openPractice(m)}
-              className="flex min-h-[64px] items-center gap-3 rounded-neo-lg border-3 border-neo-black bg-neo-cream p-4 text-start text-neo-black shadow-hard-lg motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-white"
+              className="flex min-h-[64px] items-center gap-3 rounded-neo-lg border-3 border-neo-black bg-neo-cream p-4 text-start text-neo-black shadow-hard-lg motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-edu-line"
             >
               <span aria-hidden className={`h-10 w-3 shrink-0 rounded-sm border-2 border-neo-black ${MODE_TINT[m]}`} />
               <span>

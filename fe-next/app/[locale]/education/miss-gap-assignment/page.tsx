@@ -114,7 +114,7 @@ export default async function MissGapAssignmentPage(props: PageProps) {
     // the homework game can take the viewport without fighting it.
     <main
       dir={dir}
-      className="flex-1 min-h-0 max-h-dvh overflow-hidden bg-neo-navy flex flex-col"
+      className="flex-1 min-h-0 max-h-dvh overflow-hidden bg-edu-page flex flex-col"
       data-testid="miss-gap-assignment-page"
     >
       {/* Two rules, both load-bearing.

@@ -71,9 +71,9 @@ export function PrincipalQuote({ locale, title, intro }: { locale: string; title
     <section id="quote" className="grid scroll-mt-20 gap-5 lg:grid-cols-12 lg:gap-10">
       <div className="flex flex-col gap-2 lg:col-span-5">
         <h2 className="font-neo-display text-2xl font-bold leading-tight text-balance sm:text-3xl">{title}</h2>
-        <p className="leading-relaxed text-neo-white/80">{intro}</p>
+        <p className="leading-relaxed text-edu-ink/80">{intro}</p>
       </div>
-      <div className="rounded-neo-lg border-3 border-neo-black bg-neo-navy-light p-5 shadow-hard-xl sm:p-7 lg:col-span-7">
+      <div className="rounded-neo-lg border-3 border-neo-black bg-edu-surface p-5 shadow-hard-xl sm:p-7 lg:col-span-7">
         <SchoolLeadForm plan="school" surface="for-principals" page={`/${locale}/education/for-principals`} />
       </div>
     </section>

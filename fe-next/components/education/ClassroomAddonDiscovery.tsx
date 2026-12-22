@@ -151,7 +151,7 @@ export function ClassroomAddonDiscovery({
         />
       </label>
 
-      <p className="text-neo-white/50 edu-sky:text-edu-ink/50 font-neo-body text-xs mt-2">
+      <p className="text-neo-white/50 edu-sky:text-edu-ink/70 font-neo-body text-xs mt-2">
         {t('education.classroomAddon.privacyNote')}
       </p>
 
