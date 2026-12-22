@@ -108,6 +108,7 @@ export async function registerAllCronJobs(): Promise<void> {
   // Dynamic imports to avoid pulling heavy deps into the module graph at import time
   const { populateWikipediaWords } = await import('../services/wikipediaWordPopulator');
   const { runDictionaryEnrichment } = await import('../modules/dictionaryEnrichment');
+  const { DAILY_WORD_FILL_CRON, DAILY_WORD_FILL_JOB, runDailyWordFill } = await import('../modules/dailyWordFiller');
 
   const LANGUAGES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
 
@@ -120,42 +121,19 @@ export async function registerAllCronJobs(): Promise<void> {
     });
   });
 
-  await registerCronJob('daily-word-selector', '0 1 * * *', async () => {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!supabaseUrl || !supabaseServiceKey) return;
-    await fetch(`${supabaseUrl}/functions/v1/daily-word-selector`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${supabaseServiceKey}` },
-    });
-  });
-
-  // Quality-gate the upcoming week of daily words (30 min after the selector):
-  // rejects proper nouns / loanwords / niche / inflected fragments, replaces them
-  // with vetted bank words, and stores a short meaning for the results page.
-  await registerCronJob('validate-upcoming-daily-words', '30 1 * * *', async () => {
-    const { runUpcomingWordValidation } = await import('../modules/dailyWordValidator');
-    const summary = await runUpcomingWordValidation();
-    logger.info('BULLMQ', 'Daily-word validation complete', summary ?? { skipped: 'no-client' });
+  await registerCronJob(DAILY_WORD_FILL_JOB, DAILY_WORD_FILL_CRON, async () => {
+    await runDailyWordFill();
   });
 
   // Proactively judge the WHOLE active word-bank pool (not just served words), so
-  // selection can serve only judge-approved words. Caps LLM spend per run; the
-  // unjudged backlog drains over a few nights. Runs after the validator (01:30).
+  // the admin word bank offers only judge-approved words. Caps LLM spend per run; the
+  // unjudged backlog drains over a few nights.
   await registerCronJob('sweep-daily-word-bank', '0 2 * * *', async () => {
     const { runWordBankSweep } = await import('../modules/wordBankSweep');
     // 800/lang/night drains the ~10k raw backlog in ~2-3 nights, then just keeps
     // up with new inserts. Concurrency 6 (the Vertex client serializes heavily).
     const summary = await runWordBankSweep({ maxPerLanguage: 800, concurrency: 6 });
     logger.info('BULLMQ', 'Word-bank sweep complete', summary ?? { skipped: 'no-client' });
-  });
-
-  // Weekly: extend the pre-assigned daily-word horizon to ~1 year ahead, drawing
-  // distinct judge-approved words from the bank (no repeats within the year).
-  await registerCronJob('year-ahead-daily-words', '0 5 * * 0', async () => {
-    const { runYearAheadAssignment } = await import('../modules/yearAheadAssigner');
-    const summary = await runYearAheadAssignment();
-    logger.info('BULLMQ', 'Year-ahead assignment complete', summary ?? { skipped: 'no-client' });
   });
 
   await registerCronJob('bot-difficulty', '0 3 * * 0', async () => {
@@ -190,7 +168,12 @@ export async function registerAllCronJobs(): Promise<void> {
   });
 
   // pg_cron triggers these two over HTTP; a repeatable entry left in Redis would send them twice.
-  for (const name of ['daily-challenge-reminder', 'reengagement-email']) {
+  // The other three picked daily words from the scraped bank and would fight the fill job.
+  const retired = [
+    'daily-challenge-reminder', 'reengagement-email',
+    'daily-word-selector', 'validate-upcoming-daily-words', 'year-ahead-daily-words',
+  ];
+  for (const name of retired) {
     await cronQueue?.removeJobScheduler(name);
   }
 }

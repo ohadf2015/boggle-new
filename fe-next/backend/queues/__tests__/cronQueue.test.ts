@@ -32,6 +32,7 @@ vi.mock('../../services/wikipediaWordPopulator', () => ({ populateWikipediaWords
 vi.mock('../../modules/dictionaryEnrichment', () => ({ runDictionaryEnrichment: vi.fn() }));
 
 import { initCronQueue, registerAllCronJobs } from '../cronQueue';
+import { DAILY_WORD_FILL_CRON } from '../../modules/dailyWordFiller';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -59,5 +60,28 @@ describe('jobs pg_cron already triggers', () => {
     const patterns = schedule.mock.calls.map((c) => c[0]);
     expect(patterns).toContain('0 */4 * * *');
     expect(patterns).not.toContain('0 * * * *');
+  });
+});
+
+describe('daily Word Hunt answers', () => {
+  // The quality check once ran only under BullMQ while production used node-cron, so it never ran.
+  it('are filled by the same job under both schedulers', async () => {
+    initCronQueue();
+    await registerAllCronJobs();
+    const { startAllCronJobs } = await import('../../services/cronScheduler');
+    startAllCronJobs();
+
+    expect(upsertJobScheduler.mock.calls.filter((c) => c[0] === 'fill-daily-words')).toHaveLength(1);
+    expect(schedule.mock.calls.map((c) => c[0])).toContain(DAILY_WORD_FILL_CRON);
+  });
+
+  it('are no longer picked by the old bank jobs', async () => {
+    initCronQueue();
+    await registerAllCronJobs();
+    const registered = upsertJobScheduler.mock.calls.map((c) => c[0]);
+    for (const name of ['daily-word-selector', 'validate-upcoming-daily-words', 'year-ahead-daily-words']) {
+      expect(registered).not.toContain(name);
+      expect(removeJobScheduler).toHaveBeenCalledWith(name);
+    }
   });
 });

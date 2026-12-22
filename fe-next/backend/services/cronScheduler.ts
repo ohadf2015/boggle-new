@@ -1,6 +1,7 @@
 import cron, { ScheduledTask } from 'node-cron';
 import { populateWikipediaWords } from './wikipediaWordPopulator';
 import { runDictionaryEnrichment } from '../modules/dictionaryEnrichment';
+import { DAILY_WORD_FILL_CRON, runDailyWordFill } from '../modules/dailyWordFiller';
 import { withCronLock } from '../utils/cronLock';
 import type { Language } from '@/shared/types/game';
 import {
@@ -16,7 +17,7 @@ import logger from '../utils/logger';
  *
  * Schedules:
  * - Wikipedia words: 23:55 UTC daily - populates word bank from Wikipedia
- * - Daily word selector: 01:00 UTC daily - pre-selects target words for daily challenges
+ * - Daily words: hourly at :20 UTC - keeps the next month of Word Hunt answers filled
  * - Bot difficulty calculator: 03:00 UTC weekly (Sunday) - adjusts bot behavior from player stats
  *
  * Works with Railway, Heroku, or any Node.js hosting
@@ -161,31 +162,17 @@ async function callEdgeFunction(
   }
 }
 
-/**
- * Start Daily Word Selector cron
- * Runs at 01:00 UTC daily to pre-generate target words for the next 7 days
- */
-export function startDailyWordSelectorCron() {
-  const task = cron.schedule('0 1 * * *', async () => {
-    await withCronLock('cron:daily-word', 5 * 60 * 1000, async () => {
-      logger.info('CRON', 'Starting daily word selection...');
-      const startTime = Date.now();
-
-      const result = await callEdgeFunction('daily-word-selector', '🎯 [CRON]');
-
-      const duration = Date.now() - startTime;
-      if (result.success) {
-        const data = result.data as { summary?: { created: number; skipped: number } };
-        logger.info('CRON', `Daily word selection complete in ${duration}ms`, { summary: data.summary });
-      } else {
-        logger.error('CRON', 'Daily word selection failed', { error: result.error });
-      }
+/** Keeps the next month of daily Word Hunt answers filled from the hand-picked pool (hourly). */
+export function startDailyWordFillCron() {
+  const task = cron.schedule(DAILY_WORD_FILL_CRON, async () => {
+    await withCronLock('cron:daily-word', 10 * 60 * 1000, async () => {
+      await runDailyWordFill();
     });
   }, {
     timezone: 'UTC',
   });
 
-  logger.info('CRON', 'Daily word selector cron started (runs daily at 01:00 UTC)');
+  logger.info('CRON', 'Daily word fill cron started (runs hourly at :20 UTC)');
   return task;
 }
 
@@ -217,27 +204,6 @@ export function startBotDifficultyCalculatorCron() {
 
   logger.info('CRON', 'Bot difficulty calculator cron started (runs weekly on Sunday at 03:00 UTC)');
   return task;
-}
-
-/**
- * Manual trigger for Daily Word Selector
- * Used by admin dashboard
- */
-export async function triggerDailyWordSelection(): Promise<{
-  success: boolean;
-  data?: unknown;
-  error?: string;
-  duration: number;
-}> {
-  logger.info('MANUAL', 'Starting manual daily word selection...');
-  const startTime = Date.now();
-
-  const result = await callEdgeFunction('daily-word-selector', '🎯 [MANUAL]');
-
-  const duration = Date.now() - startTime;
-  logger.info('MANUAL', `Daily word selection complete in ${duration}ms`);
-
-  return { ...result, duration };
 }
 
 /**
@@ -632,8 +598,8 @@ export function startAllCronJobs(): ScheduledTask[] {
   // Wikipedia word population (23:55 UTC)
   tasks.push(startWikipediaWordCron());
 
-  // Daily word selector (01:00 UTC)
-  tasks.push(startDailyWordSelectorCron());
+  // Daily Word Hunt answers (hourly at :20 UTC)
+  tasks.push(startDailyWordFillCron());
 
   // Bot difficulty calculator (03:00 UTC on Sundays)
   tasks.push(startBotDifficultyCalculatorCron());

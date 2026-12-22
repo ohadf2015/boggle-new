@@ -120,6 +120,16 @@ export function useWordHuntPuzzleInit({
         }
       }
 
+      // Practice gets its own board: today's would give away the real answer.
+      if (isPractice) {
+        const puzzle = generateDailyPuzzle(`practice-${Date.now()}`, gameLanguage);
+        setGrid(puzzle.grid);
+        setTargetWord(puzzle.targetWord);
+        setMeaning(null);
+        setPhase('ready');
+        return;
+      }
+
       if (!online) {
         const store = await getOfflineStore();
         const cached = await getCachedDailyPuzzle<{ grid: LetterGrid; targetWord: string; meaning?: string | null }>(

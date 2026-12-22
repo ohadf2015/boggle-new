@@ -67,7 +67,7 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
 
   // Leaderboard on mount (the interstitial runs before this screen, in DailyChallenge)
   useEffect(() => {
-    if (result.efficiencyScore != null && result.efficiencyScore > 0) {
+    if (!isPractice && result.efficiencyScore != null && result.efficiencyScore > 0) {
       submitLeaderboardScore(result.efficiencyScore);
     }
     trackGrowthEvent('results_viewed', { mode: 'word-hunt', score: result.efficiencyScore ?? 0 });
@@ -117,7 +117,7 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
     puzzleDate,
     puzzleNumber,
     language,
-    isNewCompletion,
+    isNewCompletion: isNewCompletion && !isPractice,
     solved: result.solved,
     efficiencyScore: result.efficiencyScore || 0,
     streakDays: result.streakDays || 0,
@@ -145,6 +145,7 @@ const DailyWordHuntResults: React.FC<DailyWordHuntResultsProps> = ({
     puzzleDate,
     language,
     isNewCompletion,
+    isPractice,
     guestFingerprint,
     isAuthenticated,
     profile,

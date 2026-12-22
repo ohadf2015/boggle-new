@@ -24,7 +24,6 @@ import {
   calculateLetterOverlapScore,
 } from './wordLists';
 import { getMinAnswerLength } from '@/shared/constants/gameConstants';
-import { isWordHuntQuality } from '@/shared/utils/wordQuality';
 import {
   embedMultipleWordsInGrid,
   isWordOnGrid,
@@ -267,24 +266,9 @@ export function generateDailyPuzzle(
   if (preSelectedWord) {
     targetWord = preSelectedWord.toUpperCase();
   } else {
-    const curatedWords = (TARGET_WORD_LISTS[language] || TARGET_WORD_LISTS['en'])
+    // Dictionary nouns fill the board but are never the answer: too many are unfamiliar.
+    const shuffled = (TARGET_WORD_LISTS[language] || TARGET_WORD_LISTS['en'])
       .filter(w => w.length >= minTargetLength && w.length <= MAX_TARGET_WORD_LENGTH);
-
-    // Enrich with quality nouns from dictionary (capped at 6 letters, quality-filtered)
-    const nounCandidates = (supplementalNounWords || [])
-      .map(w => w.toUpperCase())
-      .filter(w =>
-        w.length >= minTargetLength &&
-        w.length <= MAX_TARGET_WORD_LENGTH &&
-        isWordHuntQuality(w, language)
-      );
-
-    // Curated words first (higher quality), then noun candidates (deduplicated)
-    const curatedSet = new Set(curatedWords.map(w => w.toUpperCase()));
-    const uniqueNouns = nounCandidates.filter(w => !curatedSet.has(w));
-    const combined = [...curatedWords, ...uniqueNouns];
-
-    const shuffled = [...combined];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];

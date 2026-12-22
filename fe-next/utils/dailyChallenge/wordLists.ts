@@ -5,11 +5,7 @@
  */
 
 import type { Language } from '@/types';
-import enHuntTargets from '@/lib/practice/data/wordHuntTargets.en.json';
-import heHuntTargets from '@/lib/practice/data/wordHuntTargets.he.json';
-import svHuntTargets from '@/lib/practice/data/wordHuntTargets.sv.json';
-import esHuntTargets from '@/lib/practice/data/wordHuntTargets.es.json';
-import ruHuntTargets from '@/lib/practice/data/wordHuntTargets.ru.json';
+import { DAILY_WORD_POOL } from './dailyWordPool';
 
 /**
  * Bonus words to embed in the grid for survival mode playability
@@ -73,115 +69,11 @@ export const BONUS_WORD_LISTS: Record<Language, string[]> = {
 };
 
 /**
- * Curated lists of quality target words for Word Hunt mode.
- *
- * WORD SELECTION CRITERIA (all words must score well on):
- * 1. Imageability — player can instantly picture it
- * 2. Discovery satisfaction — finding it feels like a small victory
- * 3. Age-range familiarity — known to ages 10+
- * 4. Cultural safety — appropriate across all cultures
- * 5. Theme resonance — fits a vivid category (animals, nature, fantasy, etc.)
- *
- * BLACKLISTED categories: jargon (admin, usage), medical distress (acne),
- * violence-primary (abuse), purely functional (about, also, their).
- * See wordQuality.ts for the full blacklist.
+ * Answers for boards that have no stored daily word, and same-length decoys for all boards.
+ * The six live languages come from the hand-picked daily pool.
  */
-const CURATED_TARGET_WORD_LISTS: Record<Language, string[]> = {
-  en: [
-    // Window: 5-6 letters only (MIN_ANSWER_LENGTH=5, MAX_TARGET_WORD_LENGTH=6).
-    // ── Animals & Creatures ──
-    'OTTER', 'RAVEN', 'CRANE', 'BISON', 'SHARK', 'WHALE', 'EAGLE',
-    'TIGER', 'HORSE', 'SNAKE',
-    // ── Nature & Landscape ──
-    'CLOUD', 'RIVER', 'OCEAN', 'BEACH',
-    // ── Food & Flavor ──
-    'PEACH', 'GRAPE', 'LEMON', 'BREAD', 'OLIVE', 'CREAM',
-    'FEAST', 'SPICE', 'MANGO', 'COCOA',
-    // ── Magic & Fantasy ──
-    'FLAME', 'SPARK', 'CHARM', 'SPELL', 'GHOST', 'FAIRY', 'QUEST',
-    'REALM', 'CURSE', 'FORGE', 'DRAGON', 'KNIGHT', 'WIZARD', 'PIRATE',
-    'CASTLE',
-    // ── Colors & Materials ──
-    'PEARL', 'CORAL', 'AMBER', 'IVORY', 'SILVER', 'BRONZE',
-    // ── Actions & Movement ──
-    'DANCE', 'BLOOM', 'BLAZE', 'SURGE', 'SWOOP', 'GLIDE', 'SWIFT', 'BRAVE',
-    // ── Emotions & Character ──
-    'DREAM', 'PRIDE', 'HEART', 'PEACE', 'NOBLE', 'GRACE', 'GRAND',
-    // ── Objects & Tools ──
-    'CROWN', 'SWORD', 'TORCH', 'SHELL',
-    // ── Places & Structures ──
-    'TOWER', 'GROVE', 'TRAIL', 'SHORE', 'CLIFF', 'ARENA', 'GARDEN',
-    'FOREST', 'ISLAND', 'VALLEY',
-    // ── Weather & Sky ──
-    'FROST', 'STORM', 'SHADE', 'SUNSET', 'BREEZE', 'MEADOW', 'STREAM',
-    // ── Extra vivid words ──
-    'SCOUT', 'MEDAL',
-  ],
-  he: [
-    // Window: 5-6 letters only. AI-augmented 2026-05-05 — flag for native review.
-    // ── People & Story ──
-    'ציפור', 'סיפור', 'גיבור', 'תלמיד', 'ילדים', 'חברים', 'משפחה',
-    // ── Home & Objects ──
-    'שולחן', 'מנורה', 'מחברת', 'עפרון', 'עיתון', 'מילון', 'מברשת',
-    'שמיכה', 'בקבוק', 'חולצה', 'נעליים', 'מטריה', 'מצלמה',
-    // ── Places & Structures ──
-    'ארמון', 'מעלית', 'מסעדה', 'בריכה', 'אמבטיה', 'מקלחת', 'ספרייה',
-    'מדינה', 'עיירה',
-    // ── Vehicles ──
-    'אוניה', 'מכונית', 'אופנוע', 'מכונה',
-    // ── Food & Treats ──
-    'גלידה', 'שוקולד', 'עוגיה', 'תפריט', 'ארוחה',
-    // ── Activities & Events ──
-    'ריקוד', 'שחייה', 'שיעור', 'הפסקה', 'חופשה', 'מסיבה',
-    'חתונה', 'הרפתקה',
-    // ── Music & Sport ──
-    'פסנתר', 'מוזיקה', 'כדורגל', 'כדורסל',
-    // ── Health & Materials ──
-    'בריאות', 'נחושת', 'טלפון',
-  ],
-  sv: [
-    // Window: 5-6 letters only.
-    // ── Swedish 5-letter ──
-    'FÅGEL', 'SOLEN', 'KRAFT', 'PLATS', 'DRAKE', 'SVÄRD', 'SLOTT',
-    'NATUR', 'BJÖRN', 'FRUKT', 'FROST', 'HIMMEL', 'STRAND',
-    'BÄVER', 'HJÄLM', 'STRID', 'MÅNEN', 'RUNDA', 'VATTEN', 'VÄRLD',
-    'VALEN',
-    // ── Swedish 6-letter ──
-    'MORGON', 'KVÄLL', 'VINTER', 'SOMMAR', 'SKOGEN', 'FJÄRIL',
-    'KANIN', 'GNISTA', 'HONUNG', 'SILVER', 'BLOMMA', 'SJÖMAN',
-  ],
-  ja: [
-    // ── Japanese 2-character (common compounds) ──
-    '日本', '東京', '学校', '先生', '学生', '友達', '家族', '会社',
-    '仕事', '時間', '天気', '音楽', '映画', '料理', '旅行', '電車',
-    '新聞', '大学', '病院', '空港', '公園', '銀行', '地図', '切符',
-    '動物', '花火', '海岸', '山道', '夕日', '朝日', '温泉', '祭り',
-    '太鼓', '忍者', '武士', '宝石', '冒険', '勇気', '平和', '自然',
-    // ── Japanese 3-character ──
-    '日本語', '図書館', '郵便局', '美術館', '動物園', '水族館', '遊園地',
-    '新幹線', '富士山', '花見', '七夕', '風鈴', '折紙', '将棋',
-    '柔道', '空手', '弓道', '剣道', '紅葉',
-    // ── Japanese 4-character ──
-    'お正月', 'お花見', '運動会', '文化祭', '北海道',
-    '沖縄県', '東京都', '大阪府', '京都府', '回転寿司',
-    '味噌汁', 'お弁当', '花吹雪', '満開桜', '修学旅行',
-  ],
-  es: [
-    // Window: 5-6 letters only.
-    // ── Spanish 5-letter ──
-    'LIBRO', 'MUNDO', 'NOCHE', 'PLAYA', 'CAMPO', 'MONTE', 'LECHE', 'AMIGO',
-    'CIELO', 'ARBOL', 'TIGRE', 'PERRO', 'FUEGO', 'HIELO', 'NIEVE',
-    'BARCO', 'TORRE', 'REINA', 'BRUJA', 'MAGIA', 'PIEDRA', 'ARENA',
-    'SELVA', 'BOSQUE', 'CUEVA', 'GLOBO', 'DANZA', 'CANTO', 'FRESA',
-    'LIMON', 'MANGO', 'ABEJA', 'CORAL', 'CONCHA', 'ESPADA',
-    'VIENTO', 'CABRA', 'TIERRA',
-    // ── Spanish 6-letter ──
-    'FIESTA', 'COCINA', 'JARDIN', 'TIEMPO', 'PLANTA',
-    'DRAGON', 'PIRATA', 'TESORO', 'CORONA', 'ESCUDO', 'CAMINO',
-    'VOLCAN', 'OCEANO', 'DELFIN', 'CONEJO',
-    'HALCON', 'MADERA', 'CUERDA', 'MUSICA', 'FUENTE', 'MOLINO',
-    'REGALO',
-  ],
+export const TARGET_WORD_LISTS: Record<Language, string[]> = {
+  ...DAILY_WORD_POOL,
   fr: [
     // French 4-letter words
     'CHAT', 'PAIN', 'LUNE', 'JOUR', 'NUIT', 'ROSE', 'BLEU', 'NOIR',
@@ -206,66 +98,6 @@ const CURATED_TARGET_WORD_LISTS: Record<Language, string[]> = {
     'GARTEN', 'NATUR', 'HIMMEL', 'SOMMER', 'WINTER',
     'HERBST', 'SCHULE', 'KIRCHE', 'BRÜCKE', 'DRACHE', 'RITTER',
   ],
-  ru: [
-    // Window: 5-6 letters only (MIN_ANSWER_LENGTH=5, MAX_TARGET_WORD_LENGTH=6).
-    // ── Животные и существа ──
-    'ВЫДРА', 'ВОРОН', 'ЖУРАВЛЬ', 'БИЗОН', 'АКУЛА', 'КИТ', 'ОРЁЛ',
-    'ТИГР', 'КОНЬ', 'ЗМЕЯ',
-    // ── Природа и пейзаж ──
-    'ОБЛАКО', 'РЕКА', 'ОКЕАН', 'ПЛЯЖ',
-    // ── Еда и вкус ──
-    'ПЕРСИК', 'ВИНОГРАД', 'ЛИМОН', 'ХЛЕБ', 'МАСЛИНА', 'СЛИВКИ',
-    'ПИРШЕСТВО', 'СПЕЦИЯ', 'МАНГО', 'КАКАО',
-    // ── Магия и фантазия ──
-    'ПЛАМЯ', 'ИСКРА', 'ЧАРА', 'ЗАКЛЯТИЕ', 'ПРИЗРАК', 'ФЕЯ', 'МЕЧТА',
-    'КОРОЛЕВСТВО', 'ПРОКЛЯТИЕ', 'КУЗНИЦА', 'ДРАКОН', 'РЫЦАРЬ', 'ВОЛШЕБНИК', 'ПИРАТ',
-    'ЗАМОК',
-    // ── Цвета и материалы ──
-    'ЖЕМЧУГ', 'КОРАЛЛ', 'ЯНТАРЬ', 'СЛОНОВАЯ', 'СЕРЕБРО', 'БРОНЗА',
-    // ── Действия и движение ──
-    'ТАНЕЦ', 'ЦВЕТЕНИЕ', 'ПЛАМЯ', 'ВОЛНА', 'СТРЕМЛЕНИЕ', 'СКОЛЬЖЕНИЕ', 'БЫСТРО', 'МУЖЕСТВО',
-    // ── Эмоции и характер ──
-    'СНОВИДЕНИЕ', 'ГОРДОСТЬ', 'СЕРДЦЕ', 'МИР', 'БЛАГОРОДСТВО', 'ГРАЦИЯ', 'ВЕЛИЧИЕ',
-    // ── Объекты и инструменты ──
-    'КОРОНА', 'МЕЧ', 'ФАКЕЛ', 'РАКОВИНА',
-    // ── Места и структуры ──
-    'БАШНЯ', 'РОЩА', 'ТРОПА', 'БЕРЕГ', 'УТЁС', 'АРЕНА', 'САД',
-    'ЛЕС', 'ОСТРОВ', 'ДОЛИНА',
-    // ── Погода и небо ──
-    'МОРОЗ', 'БУРЯ', 'ТЕНЬ', 'ЗАКАТ', 'ВЕТЕРОК', 'ЛУГА', 'РУЧЕЙ',
-    // ── Дополнительные яркие слова ──
-    'РАЗВЕДЧИК', 'МЕДАЛЬ',
-  ],
-};
-
-/**
- * Daily target pools = the curated lists above + the validated 5-7 letter Word
- * Hunt pools (lib/practice/data/wordHuntTargets.*). This unifies the target
- * source across daily, practice, and MP onto one large, dictionary-validated,
- * fun-to-reveal set — which kills the small-pool target repetition ("recurring")
- * and the obscure-dictionary-noun problem. Curated words stay first (dedup keeps
- * the earlier occurrence). en/sv/es pools are uppercase, he is base-form; both
- * match the existing list conventions. JA keeps its curated list (no pool).
- */
-function mergeUnique(...lists: string[][]): string[] {
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const list of lists) {
-    for (const w of list) {
-      const k = w.toUpperCase();
-      if (!seen.has(k)) { seen.add(k); out.push(w); }
-    }
-  }
-  return out;
-}
-
-export const TARGET_WORD_LISTS: Record<Language, string[]> = {
-  ...CURATED_TARGET_WORD_LISTS,
-  en: mergeUnique(CURATED_TARGET_WORD_LISTS.en, enHuntTargets as string[]),
-  he: mergeUnique(CURATED_TARGET_WORD_LISTS.he, heHuntTargets as string[]),
-  sv: mergeUnique(CURATED_TARGET_WORD_LISTS.sv, svHuntTargets as string[]),
-  es: mergeUnique(CURATED_TARGET_WORD_LISTS.es, esHuntTargets as string[]),
-  ru: mergeUnique(CURATED_TARGET_WORD_LISTS.ru, ruHuntTargets as string[]),
 };
 
 /**
