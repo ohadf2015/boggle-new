@@ -31,6 +31,7 @@ export async function ensureHowl(): Promise<(typeof import('howler'))['Howl']> {
   if (!_howlPromise) {
     _howlPromise = import('howler').then((mod) => {
       _HowlCtor = mod.Howl;
+      patchHowlerUnloadWithoutClock(mod.Howler as unknown as HowlerRebuild);
       patchHowlerRemoveEventListenerRace();
       patchHowlerStaleSoundListeners(mod);
       patchHowlerLoadQueueRecursion(_HowlCtor);
@@ -40,6 +41,37 @@ export async function ensureHowl(): Promise<(typeof import('howler'))['Howl']> {
     });
   }
   return _howlPromise;
+}
+
+interface HowlerRebuild {
+  unload: () => unknown;
+  _setup: () => unknown;
+  _muted: boolean;
+  _volume: number;
+  ctx?: { destination: unknown } | null;
+  masterGain?: { gain: { value: number }; connect: (to: unknown) => unknown } | null;
+}
+
+/**
+ * On iPhone the first Howl rebuilds Howler's AudioContext. While iOS has no audio
+ * device to give (a call, another app holding it) the new context's currentTime is
+ * NaN, so Howler's setValueAtTime throws "The provided value is non-finite" and the
+ * Howl is never built. Finish the rebuild without the clock: same gain, connected.
+ * Exported for unit testing.
+ */
+export function patchHowlerUnloadWithoutClock(howler: HowlerRebuild): void {
+  const original = howler.unload;
+  howler.unload = function (this: HowlerRebuild) {
+    try {
+      return original.call(this);
+    } catch (err) {
+      if (!(err instanceof TypeError) || !this.ctx || !this.masterGain) throw err;
+      this.masterGain.gain.value = this._muted ? 0 : this._volume;
+      this.masterGain.connect(this.ctx.destination);
+      this._setup();
+      return this;
+    }
+  };
 }
 
 /**

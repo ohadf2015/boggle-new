@@ -161,7 +161,7 @@ const articleJsonLd = JSON.stringify({
   headline: '9 Best Online Word Games of 2026 (Free, No Download)',
   description: 'A hands-on ranking of the 9 best free online word games of 2026 — Wordle, NYT Connections, Strands, Spelling Bee, Words With Friends, Scrabble GO, Wordscapes, Semantle, and LexiClash.',
   datePublished: '2026-01-15',
-  dateModified: '2026-05-13',
+  dateModified: '2026-12-22',
   author: { '@type': 'Organization', name: 'LexiClash Editorial Team', url: 'https://www.lexiclash.live' },
   publisher: { '@type': 'Organization', name: 'LexiClash', url: 'https://www.lexiclash.live', logo: { '@type': 'ImageObject', url: 'https://www.lexiclash.live/icon-512.png' } },
   mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.lexiclash.live/en/best-online-word-games' },
@@ -237,7 +237,7 @@ export default async function BestOnlineWordGamesPage({ params }: PageProps) {
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
               <span>
                 <span className="font-bold uppercase tracking-wide text-neo-yellow">Last updated:</span>{' '}
-                <time dateTime="2026-05-13">May 13, 2026</time>
+                <time dateTime="2026-12-22">December 22, 2026</time>
               </span>
               <span aria-hidden>·</span>
               <span>By the LexiClash Editorial Team — word-game players since 2024</span>
@@ -339,6 +339,47 @@ export default async function BestOnlineWordGamesPage({ params }: PageProps) {
             </article>
           ))}
         </div>
+      </Section>
+
+      <Section title="Word games like Wordle">
+        <div className="space-y-3">
+          <p>
+            Like having one puzzle a day? These games keep that habit and change what you guess. LexiClash Word Hunt
+            is the closest: a target word of 4 to 6 letters, ten attempts, and green and yellow feedback laid over a
+            Boggle grid. The{' '}
+            <a className="underline" href={`/${locale}/daily-word-wheel`}>Daily Word Wheel</a> is our other daily.
+          </p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li><b>NYT Connections:</b> sort 16 words into four hidden groups instead of spelling one.</li>
+            <li><b>NYT Strands:</b> a word search where every answer fits the day&apos;s theme.</li>
+            <li><b>NYT Spelling Bee:</b> make as many words as you can from seven letters, always using the center one.</li>
+            <li><b>Semantle / Contexto:</b> guess by meaning, not letters. Some days it takes over 100 tries.</li>
+          </ul>
+        </div>
+      </Section>
+
+      <Section title="Word games like Scrabble">
+        <div className="space-y-3">
+          <p>
+            For tiles on a board, pick Scrabble GO for the official rules or Words With Friends for a slow game with
+            one friend. Both need an app and both show ads.
+          </p>
+          <p>
+            If you want to play in the browser, LexiClash is free with no download, but it isn&apos;t a tile game. You
+            race other players to find words in a shared letter grid. Our{' '}
+            <a className="underline" href={`/${locale}/words-with-friends-alternative`}>Words With Friends alternative</a> page
+            covers what changes when you switch.
+          </p>
+        </div>
+      </Section>
+
+      <Section title="Word games for two players or couples">
+        <p>
+          In the same room or on a call, open a LexiClash room and send the link. A round lasts one minute and nobody
+          has to sign up. If you play at different times of day, Words With Friends suits you better, because each of
+          you takes a turn when you can. Connections has no two-player mode, but it&apos;s good to solve together on one
+          screen.
+        </p>
       </Section>
 
       <Section

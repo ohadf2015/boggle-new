@@ -110,7 +110,9 @@ describe('GET /api/daily/leaderboard', () => {
     const { data } = await (await GET(req('date=2026-09-21&lang=all&limit=1&friends=1'))).json();
     expect(data.map((e: { rank: number }) => e.rank)).toEqual([1, 3, 4]);
     expect(data[1].isFriend).toBe(true);
-    expect(JSON.stringify(data)).not.toContain('p3');
+    // `key` is a random-looking digest that can contain "p3" by chance, so check it apart from the rest.
+    expect(data.some((e: { key?: string }) => e.key === 'p3')).toBe(false);
+    expect(JSON.stringify(data.map((e: object) => ({ ...e, key: '' })))).not.toContain('p3');
     expect(data.every((e: { key?: string }) => typeof e.key === 'string' && e.key.length > 0)).toBe(true);
   });
 
@@ -142,7 +144,7 @@ describe('GET /api/daily/leaderboard', () => {
     const body = await (await GET(req('date=2026-09-21&lang=all&limit=1&rivals=1'))).json();
     expect(body.rivals.you).toEqual({ rank: 4, total: 100 });
     expect(body.rivals.closest).toMatchObject({ name: 'Racer 700', gap: 600, above: true });
-    expect(JSON.stringify(body.rivals)).not.toMatch(/zz-me|p3|identity/);
+    expect(JSON.stringify(body.rivals, (k, v) => (k === 'key' ? undefined : v))).not.toMatch(/zz-me|p3|identity/);
   });
 
   it('without rivals=1, the payload is unchanged', async () => {
