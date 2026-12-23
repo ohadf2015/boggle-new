@@ -15,6 +15,7 @@ import {
 } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
 import BoggleWordShakeGameClient from './PageClient';
+import { EXAMPLE_BOARD, EXAMPLE_WORDS, pointsForLength } from './exampleBoard';
 
 export const dynamic = 'force-dynamic';
 
@@ -96,7 +97,7 @@ const faqs = [
   },
   {
     q: 'Is there a daily Boggle Word Shake challenge?',
-    a: 'Yes! The Daily Word Wheel gives everyone the same puzzle each day. Find all possible words and compare your score on the global leaderboard.',
+    a: 'Not on this page: the game here deals a new board every time you play. LexiClash has two daily puzzles instead, the Daily Word Wheel and Word Hunt. Everyone gets the same one, and a new one starts at midnight UTC.',
   },
 ];
 
@@ -185,6 +186,50 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
             { title: 'Open LexiClash', body: 'Visit lexiclash.live — works on any device. No download or signup.' },
             { title: 'Start a Game', body: 'Play solo vs AI bots, or create a room and invite up to 49 friends via link.' },
             { title: 'Shake & Find Words', body: 'Letters scramble on the grid. Connect adjacent letters to form words. Longer = more points!' },
+          ]}
+        />
+      </Section>
+
+      <Section title="Boggle Examples: Four Words on One Board">
+        <Prose>
+          <p>
+            All four words are on this board. Each letter has to touch the next one, on a side or at a
+            corner, and you can use a square only once per word.
+          </p>
+        </Prose>
+        <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr] lg:gap-10">
+          <div
+            role="img"
+            aria-label={`5 by 5 letter board. Rows: ${EXAMPLE_BOARD.map((row) => row.join(' ')).join(', ')}`}
+            className="grid w-full max-w-[280px] grid-cols-5 gap-1.5 rounded-neo border-3 border-neo-black bg-neo-navy-light p-2.5 shadow-hard"
+          >
+            {EXAMPLE_BOARD.flat().map((letter, i) => (
+              <span key={i} className="flex aspect-square items-center justify-center rounded-lg border-2 border-neo-black bg-neo-yellow font-neo-display text-xl font-black text-neo-black">
+                {letter}
+              </span>
+            ))}
+          </div>
+          <CompareTable
+            highlight={-1}
+            columns={['Word', 'How it links', 'Points']}
+            rows={EXAMPLE_WORDS.map(({ word, how }) => [word, how, String(pointsForLength(word.length))])}
+            caption={`LexiClash points, before combo bonuses. A 6-letter word is worth ${pointsForLength(6)}, 7 letters ${pointsForLength(7)}, and 8 or more ${pointsForLength(8)}. The classic Boggle table higher up is the 1973 board game's own scoring.`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Daily Word Shake, Solo Round or Live Room?">
+        <CompareTable
+          highlight={-1}
+          columns={['', 'Board', 'Time']}
+          rows={[
+            ['Solo round on this page', 'New 5×5 board every game', '1 minute'],
+            ['Live room with friends', 'Same new board for everyone in the room: 5×5, 6×6 or 7×7', '1 minute unless the host changes it'],
+            [
+              <Link key="daily" href={`/${locale}/daily`} className="underline underline-offset-4">Daily puzzles</Link>,
+              'Word Wheel and Word Hunt, the same for everyone that day',
+              'New at midnight UTC',
+            ],
           ]}
         />
       </Section>
