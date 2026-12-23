@@ -6267,6 +6267,7 @@ const sv = {
     "tooManyAttempts": "För snabbt. Vänta en sekund och försök igen",
     "roomCreateTooSoon": "Du öppnade precis ett rum. Försök igen om några sekunder",
     "gameCodeExists": "Den koden är upptagen. Välj en ny.",
+    "playerBlocked": "Du kan inte spela med andra: enheten eller kontot är blockerat. Kontakta oss om det är fel.",
     "somethingWentWrong": "Snabb paus",
     "unexpectedError": "Ett litet fel, men ditt spel är säkert",
     "errorDetails": "Detaljer",

@@ -240,6 +240,12 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
         setIsActive(false); setAttemptingReconnect(false); setShouldAutoJoin(false); clearSessionPreservingUsername();
         return;
       }
+      if (kind === 'blocked') {
+        setError(t('errors.playerBlocked'));
+        toast.error(t('errors.playerBlocked'), { duration: 6000, icon: '⛔', id: MP_TOAST_IDS.joinError });
+        setIsActive(false); setIsHost(false); setAttemptingReconnect(false); setShouldAutoJoin(false); clearSessionPreservingUsername();
+        return;
+      }
       if (kind === 'gone') {
         // A stored session re-joining a room this tab has since joined past: drop that record, keep the live room.
         const deadCode = (data as { details?: { gameCode?: unknown } } | undefined)?.details?.gameCode;

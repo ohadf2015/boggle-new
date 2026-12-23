@@ -142,8 +142,9 @@ export const CreateGameSchema = z.object({
   hostUsername: UsernameSchema.optional(),
   playerId: PlayerIdSchema,
   avatar: AvatarSchema.optional(),
-  authUserId: z.string().uuid().optional().nullable(),
+  authToken: z.string().max(4096).optional(),
   guestTokenHash: GuestTokenHashSchema,
+  guestSessionId: z.string().max(128).optional().nullable(),
   isRanked: z.boolean().optional().default(false),
   isPrivate: z.boolean().optional().default(false),
   // Audit T4 (2026-05-10): when true, host disconnect must NOT auto-promote a

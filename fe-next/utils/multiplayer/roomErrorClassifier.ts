@@ -8,7 +8,7 @@
  * (e.g. "Cannot join ranked game in progress").
  */
 
-export type RoomErrorKind = 'notOpen' | 'sessionWaiting' | 'locked' | 'gone' | 'codeExists' | 'usernameTaken' | 'rateLimited' | 'generic';
+export type RoomErrorKind = 'notOpen' | 'sessionWaiting' | 'locked' | 'blocked' | 'gone' | 'codeExists' | 'usernameTaken' | 'rateLimited' | 'generic';
 
 interface RoomErrorPayload {
   code?: string;
@@ -26,6 +26,8 @@ export function classifyRoomError(data: RoomErrorPayload | null | undefined): Ro
   if (code === 'CLASSROOM_SESSION_WAITING') return 'sessionWaiting';
   // The teacher's padlock: the room is alive, so never run the room-gone path.
   if (code === 'ROOM_LOCKED') return 'locked';
+  // Its message is the moderator's free text, so it must not reach the substring checks.
+  if (code === 'PLAYER_BLOCKED') return 'blocked';
 
   if (
     code === 'GAME_NOT_FOUND' ||

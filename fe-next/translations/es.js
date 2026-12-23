@@ -5963,6 +5963,7 @@ const es = {
     "tooManyAttempts": "Frena un poco. Espera un segundo y vuelve a intentarlo",
     "roomCreateTooSoon": "Acabas de abrir una sala. Prueba de nuevo en unos segundos",
     "gameCodeExists": "Ese código ya está en uso. Elige otro",
+    "playerBlocked": "No puedes jugar con otros: este dispositivo o cuenta está bloqueado. Si es un error, escríbenos.",
     "somethingWentWrong": "Pausa técnica",
     "unexpectedError": "Un pequeño fallo, pero tu juego está a salvo",
     "errorDetails": "Detalles",

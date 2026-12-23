@@ -370,12 +370,13 @@ export function useMultiplayerJoin({
         const finalHostUsername = liveUser ? effectiveUsername : hostUsername || effectiveUsername;
         const finalRoomName = sanitizeRoomName(overrideRoomName || roomName || `${finalHostUsername} Room`);
 
+        authToken ??= await accessToken();
         socket.emit('createGame', {
           gameCode: attemptCode,
           roomName: finalRoomName,
           hostUsername: finalHostUsername,
           language: roomLang || language,
-          authUserId,
+          ...(authToken ? { authToken } : {}),
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,
