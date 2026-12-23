@@ -9,7 +9,7 @@
  *   - Quick Play: 5s "filling bots…" countdown, then fill + start.
  *   - Public room alone: 15s alone-timer → 20s visible countdown → fill only,
  *     then a grace window before the auto-start.
- *   - Private/classroom: never force-fills.
+ *   - Not public (friends, private, classroom): never fills or starts by itself.
  *   - Start: in-flight lock (rage-click), never while a player is mid-ad.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react';
@@ -29,7 +29,7 @@ import {
 import { trackSoloPlayPrompt } from '@/utils/posthogEngagement';
 import { isTvTutorialComplete } from '@/host/components/tv-broadcast/TvTutorialOverlay';
 import type { GameModeOption } from '@/components/GameModeSelector';
-import type { Avatar as AvatarType, DifficultyLevel, Language, PresenceStatus } from '@/shared/types/game';
+import type { Avatar as AvatarType, DifficultyLevel, Language, PresenceStatus, RoomVisibility } from '@/shared/types/game';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { mpLobbyMode } from '@/lib/multiplayer/mpModes';
 
@@ -66,6 +66,7 @@ export interface UseHostLobbyArgs {
   tournamentCreating: boolean;
   lessonData?: HostLobbyLessonData | null;
   isPrivate: boolean;
+  roomVisibility?: RoomVisibility;
   isQuickPlay: boolean;
   onStartGame: () => void;
   onAutoStartWithBots?: () => void;
@@ -96,10 +97,17 @@ export function useHostLobby({
   tournamentCreating,
   lessonData,
   isPrivate,
-  isQuickPlay,
+  roomVisibility = 'public',
+  isQuickPlay: quickPlayIntent,
   onStartGame,
   onAutoStartWithBots,
 }: UseHostLobbyArgs) {
+  // A friends room carries `visibility`, not `isPrivate` (that one hides the invite).
+  // Its host is waiting for someone, so only a tap may bring bots or start.
+  const isPublic = roomVisibility === 'public';
+  const isQuickPlay = quickPlayIntent && isPublic;
+  const waitsForHost = isPrivate || !isPublic;
+
   const { socket } = useSocket();
   // Disable Start while any player (host or guest) is mid rewarded-ad — starting
   // would tear a watcher out of their ad and void the reward they're earning.
@@ -205,15 +213,15 @@ export function useHostLobby({
   const postFillStartRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The post-fill auto-start fires 20s after it is scheduled — re-read the live
   // signals at FIRE time, not schedule time.
-  const autoStartSignalsRef = useRef({ isQuickPlay, isPrivate, humanGuestCount, gameState: LOBBY_GAME_STATE });
-  autoStartSignalsRef.current = { isQuickPlay, isPrivate, humanGuestCount, gameState: LOBBY_GAME_STATE };
+  const autoStartSignalsRef = useRef({ isQuickPlay, humanGuestCount, gameState: LOBBY_GAME_STATE });
+  autoStartSignalsRef.current = { isQuickPlay, humanGuestCount, gameState: LOBBY_GAME_STATE };
 
   useEffect(() => {
     if (humanGuestCount === 0) {
       if (isQuickPlay) {
         // Quick Play: no alone-timer — abandoned hosts never click dialogs.
         setBotCountdown(QUICKPLAY_AUTO_FILL_SECONDS);
-      } else if (!isPrivate) {
+      } else if (!waitsForHost) {
         // Public room: 15s alone window, then a visible 20s countdown the host
         // can read and still invite a friend before bots fill in.
         aloneTimerRef.current = setTimeout(() => {
@@ -233,7 +241,7 @@ export function useHostLobby({
     return () => {
       if (aloneTimerRef.current) clearTimeout(aloneTimerRef.current);
     };
-  }, [humanGuestCount, isQuickPlay, isPrivate]);
+  }, [humanGuestCount, isQuickPlay, waitsForHost]);
 
   const lobbyOpenedAtRef = useRef<number | null>(null);
   useEffect(() => { lobbyOpenedAtRef.current = Date.now(); }, []);
@@ -272,7 +280,7 @@ export function useHostLobby({
     return () => {
       if (countdownIntervalRef.current) clearInterval(countdownIntervalRef.current);
     };
-  }, [botCountdown, socket, gameCode, isQuickPlay, isPrivate, humanGuestCount]);
+  }, [botCountdown, socket, gameCode, isQuickPlay, humanGuestCount]);
 
   const handleRoomLanguageChange = useCallback((newLang: Language) => {
     socket?.emit('changeRoomLanguage', { gameCode, language: newLang });
