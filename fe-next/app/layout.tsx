@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { LazyMotionRoot } from './LazyMotionRoot';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import GrowthRadarTags from '@/components/analytics/GrowthRadarTags';
+import RecordingMask from '@/components/analytics/RecordingMask';
 
 // Check if this is a preview/staging environment (explicitly set or PR preview)
 // Only block indexing when NEXT_PUBLIC_IS_PREVIEW is explicitly true or when it's a PR preview
@@ -126,6 +127,7 @@ export default function RootLayout({ children }: RootLayoutProps): ReactNode {
     return (
         <>
             <GrowthRadarTags />
+            <RecordingMask />
             <LazyMotionRoot>{children}</LazyMotionRoot>
         </>
     );

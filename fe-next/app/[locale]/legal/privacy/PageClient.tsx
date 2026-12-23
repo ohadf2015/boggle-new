@@ -45,7 +45,7 @@ export default function PrivacyPolicyPageClient(): React.ReactElement {
   const linkClass = cn('underline underline-offset-2 break-words', isDarkMode ? 'text-blue-300 hover:text-blue-200' : 'text-blue-700 hover:text-blue-900');
 
   return (
-    <LegalPageLayout title={c.title} lastUpdated="2026-12-16">
+    <LegalPageLayout title={c.title} lastUpdated="2026-12-23">
       {/* Introduction */}
       <p className={cn('text-lg mb-6', textClass)}><Linkified text={c.intro} linkClassName={linkClass} /></p>
 

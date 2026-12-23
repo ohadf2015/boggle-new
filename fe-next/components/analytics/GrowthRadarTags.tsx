@@ -16,6 +16,9 @@ function forgetVisitor(): void {
   }
 }
 
+// Report links and join codes are secrets in the address; gr.js and the recorder star the part after these.
+const PRIVATE_PATHS = ['', 'en/', 'he/', 'sv/', 'ja/', 'es/', 'ru/'].flatMap((l) => [`/${l}report/`, `/${l}join/`]).join(',');
+
 const persist = (): void => (window.gr as { persist?: () => void } | undefined)?.persist?.();
 
 /**
@@ -51,7 +54,7 @@ export default function GrowthRadarTags() {
   if (first === null) return null;
   return (
     <>
-      <Script src="https://growthradar.app/gr.js" data-key="grw_fb2d7c376b18ced8cfb4742219d40ffa" data-storage={first ? undefined : 'none'} data-replay="off" strategy="lazyOnload" onLoad={() => { if (mayStoreVisitorId()) persist(); }} />
+      <Script src="https://growthradar.app/gr.js" data-key="grw_fb2d7c376b18ced8cfb4742219d40ffa" data-storage={first ? undefined : 'none'} data-replay="off" data-private-paths={PRIVATE_PATHS} strategy="lazyOnload" onLoad={() => { if (mayStoreVisitorId()) persist(); }} />
       <Script src="https://growthradar.app/gr-extended.js" strategy="lazyOnload" />
       {allowed && <Script src="https://growthradar.app/gr-replay.js" data-key="grw_fb2d7c376b18ced8cfb4742219d40ffa" strategy="lazyOnload" />}
     </>
