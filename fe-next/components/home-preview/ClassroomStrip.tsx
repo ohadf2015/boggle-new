@@ -47,7 +47,7 @@ function StudentCard({ lang, t }: Props) {
 export function StudentClassView({ lang, t, name }: Props & { name: string | null }) {
   return (
     <Frame variant="student" lang={lang} t={t} mascot="edu-scanJoin">
-      {name ? <p className="mt-0.5 truncate font-neo-display text-xl font-bold leading-tight lg:text-3xl">{name}</p> : null}
+      {name ? <p data-gr-no-capture="" className="rr-mask mt-0.5 truncate font-neo-display text-xl font-bold leading-tight lg:text-3xl">{name}</p> : null}
       <Link
         href={`/${lang}/student`}
         onClick={() => trackLandingCtaClick('home_my_class_open', { role: 'student' })}

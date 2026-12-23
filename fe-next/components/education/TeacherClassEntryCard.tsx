@@ -71,12 +71,12 @@ export function TeacherClassEntryCard({ trial, previewClass }: TeacherClassEntry
           {t('education.nav.myClassroom')}
         </Link>
         {newest ? (
-          <p data-testid="home-teacher-class-name" className="truncate font-neo-display text-base font-bold leading-tight">{newest.name}</p>
+          <p data-testid="home-teacher-class-name" data-gr-no-capture="" className="rr-mask truncate font-neo-display text-base font-bold leading-tight">{newest.name}</p>
         ) : null}
       </div>
       {newest ? (
         // With a trial countdown on a phone, the countdown wins the room; the code is one tap away in the class.
-        <span className={cn('relative z-10 shrink-0', trial && 'max-sm:hidden')}>
+        <span data-gr-no-capture="" className={cn('rr-mask relative z-10 shrink-0', trial && 'max-sm:hidden')}>
           <CopyCode code={newest.join_code} t={t} compact />
         </span>
       ) : null}

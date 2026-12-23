@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import RecordingMask from '../RecordingMask';
@@ -20,5 +21,12 @@ describe('RecordingMask', () => {
       view.rerender(<RecordingMask />);
       expect(masked(), p).toBe(false);
     }
+  });
+
+  it('masks the class name and join code on the home cards, and hides secret addresses', () => {
+    const read = (f: string) => readFileSync(`${process.cwd()}/components/${f}`, 'utf8');
+    expect(read('education/TeacherClassEntryCard.tsx').match(/rr-mask/g)).toHaveLength(2);
+    expect(read('home-preview/ClassroomStrip.tsx')).toContain('rr-mask');
+    expect(read('analytics/GrowthRadarTags.tsx')).toContain('data-private-paths={PRIVATE_PATHS}');
   });
 });
