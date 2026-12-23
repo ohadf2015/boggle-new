@@ -16,6 +16,7 @@ import {
   initCrossTabAuthSync,
   type AuthSyncMessage,
 } from '@/utils/crossTabAuthSync';
+import { guestSaveFailed, isFullSession } from './guestSaveFailed';
 import { PageLoader } from '@/components/ui/PageLoader';
 import {
   authFailureHref,
@@ -27,7 +28,6 @@ import {
 import { LoadingUI } from './CallbackLoadingUI';
 import { clearSupabaseAuthData } from './clearSupabaseAuthData';
 import { isBareCallbackVisit } from './noSessionReport';
-import { guestSaveFailed, isFullSession } from './guestSaveFailed';
 import { callbackFailureReason, emailLinkToken } from './emailLinkToken';
 import { reportCallbackNoSession } from './reportCallbackNoSession';
 import { clearOAuthProvider } from '@/lib/auth/oauthProviderLatch';

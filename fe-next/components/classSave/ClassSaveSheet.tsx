@@ -54,19 +54,19 @@ export default function ClassSaveSheet({ guestId }: { guestId: string }) {
   return (
     <div className="fixed inset-0 z-[105] flex items-center justify-center" role="dialog" aria-modal="true" aria-label={title} data-testid="class-save-sheet">
       <button type="button" tabIndex={-1} aria-hidden="true" onClick={close} className="absolute inset-0 bg-neo-black/70" />
-      <div className="relative m-3 flex w-full max-w-md flex-col gap-3 rounded-neo border-3 border-edu-line bg-edu-surface p-4 shadow-edu-lip">
+      <div className="relative m-3 flex w-full max-w-md flex-col gap-3 rounded-neo border-3 border-neo-cream edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface p-4 shadow-hard edu-sky:shadow-edu-lip">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="font-neo-display text-xl font-black leading-tight text-edu-ink">{title}</h2>
+          <h2 className="font-neo-display text-xl font-black leading-tight text-neo-white edu-sky:text-edu-ink">{title}</h2>
           <button
             type="button"
             onClick={close}
             aria-label={t('common.close')}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-neo border-2 border-neo-black bg-edu-paper text-neo-black shadow-edu-lip-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-neo border-2 border-neo-black bg-neo-white edu-sky:bg-edu-paper text-neo-black shadow-hard-sm edu-sky:shadow-edu-lip-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
-        <p role={save === 'failed' ? 'alert' : undefined} className="font-neo-body text-base font-bold leading-snug text-edu-ink/85">
+        <p role={save === 'failed' ? 'alert' : undefined} className="font-neo-body text-base font-bold leading-snug text-neo-cream/85 edu-sky:text-edu-ink/85">
           {body}
         </p>
         {exists ? <OpenExistingAccount /> : <GoogleSignInButton analyticsSource={SOURCE} className="w-full" />}
@@ -96,11 +96,11 @@ function OpenExistingAccount() {
       <button
         type="button"
         onClick={() => void open()}
-        className="min-h-12 w-full rounded-neo border-3 border-neo-black bg-neo-lime px-4 py-2 font-neo-display text-lg font-black text-neo-black shadow-edu-lip-sm active:brightness-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
+        className="min-h-12 w-full rounded-neo border-3 border-neo-black bg-neo-lime px-4 py-2 font-neo-display text-lg font-black text-neo-black shadow-hard-sm edu-sky:shadow-edu-lip-sm active:brightness-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan"
       >
         {t('eduLiveRoom.studentResults.existsOpen')}
       </button>
-      {failed && <p role="alert" className="font-neo-body text-sm font-bold text-edu-ink">{t('errors.signInFailedRetry')}</p>}
+      {failed && <p role="alert" className="font-neo-body text-sm font-bold text-neo-white edu-sky:text-edu-ink">{t('errors.signInFailedRetry')}</p>}
     </>
   );
 }
