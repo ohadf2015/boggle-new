@@ -13,9 +13,9 @@ describe('coming back to a room proves whose seat it is', () => {
   beforeEach(() => localStorage.setItem('boggle_guest_session_id', 's1'));
   afterEach(() => { localStorage.clear(); sessionStorage.clear(); });
 
-  it('sends the token after a reload', async () => {
+  it('sends the token after a reload, and the id a block is checked against', async () => {
     await joinRoom();
-    expect(await (await reload())(session, undefined)).toEqual({ ...session, guestTokenHash: hashOf('s1') });
+    expect(await (await reload())(session, undefined)).toEqual({ ...session, guestTokenHash: hashOf('s1'), guestSessionId: 's1' });
   });
 
   it('still sends it after signing in, which replaces the id on the device', async () => {
@@ -25,7 +25,7 @@ describe('coming back to a room proves whose seat it is', () => {
   });
 
   it('makes it from the device id for a room joined before this release', async () => {
-    expect(await (await reload())(session, undefined)).toEqual({ ...session, guestTokenHash: hashOf('s1') });
+    expect(await (await reload())(session, undefined)).toEqual({ ...session, guestTokenHash: hashOf('s1'), guestSessionId: 's1' });
   });
 
   it('forgets it on leaving the room', async () => {

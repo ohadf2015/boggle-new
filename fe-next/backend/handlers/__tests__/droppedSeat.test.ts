@@ -28,6 +28,7 @@ import { createServer, openTab, type Proof } from './helpers/waitingRoom';
 const ROOM = 'DROP01';
 const MIN = 60_000;
 const hashOf = (guest: string) => createHash('sha256').update(guest).digest('hex');
+const hostProof = { guestTokenHash: hashOf('host') };
 const guestProof: Proof = { guestTokenHash: hashOf('guest') };
 let clock = Date.UTC(2027, 1, 1);
 
@@ -47,7 +48,7 @@ describe('a dropped connection', () => {
     vi.setSystemTime((clock += 24 * 60 * MIN));
     server = createServer();
     gsm.createGame(ROOM, { hostSocketId: 'host', hostUsername: 'Host', roomName: 'r', language: 'en', allowLateJoin: true } as never);
-    gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true });
+    gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, ...hostProof });
     gsm.addUserToGame(ROOM, 'Guest', 'guest', { guestTokenHash: hashOf('guest') });
     host = open('host');
     guest = open('guest');
@@ -228,6 +229,49 @@ describe('a dropped connection', () => {
       gsm.deleteGame('OTHER1');
     });
 
+    it('the host can remove a watcher who became a player, who is told', async () => {
+      gsm.addSpectatorToGame(ROOM, 'Sam', 'sam', {} as never);
+      const sam = open('sam');
+      sam.send('upgradeToPlayer', { gameCode: ROOM });
+      host.send('kickPlayer', { targetUsername: 'Sam' });
+      expect(names()).toEqual(['Host', 'Guest']);
+      expect(sam.kicked()).toEqual([{ reason: 'host' }]);
+    });
+
+    it('a blocked guest who reloads is refused', async () => {
+      vi.mocked(isBlocked).mockImplementation(async ({ guestSessionId }) => (guestSessionId === 'blocked' ? { blockType: 'guest_session' } as never : null));
+      guest.drop('transport close');
+      await expect(open('guest-2').join(ROOM, 'Guest', { ...guestProof, guestSessionId: 'blocked' })).rejects.toThrow('PLAYER_BLOCKED');
+      expect(room()!.users.Guest.disconnected).toBe(true);
+      vi.mocked(isBlocked).mockResolvedValue(null);
+    });
+
+    it('a seat without proof is not given to its name while its connection is alive', async () => {
+      room()!.users.Guest.guestTokenHash = null;
+      const other = open('x');
+      await other.join(ROOM, 'Guest');
+      expect(other.got('joined')[0].username).not.toBe('Guest');
+      expect(room()!.users.Guest.socketId).toBe('guest');
+    });
+
+    it('a seat without proof goes back to its name once the connection is gone', async () => {
+      room()!.users.Guest.guestTokenHash = null;
+      guest.drop('transport close');
+      await open('guest-2').join(ROOM, 'Guest');
+      expect(room()!.users.Guest.socketId).toBe('guest-2');
+    });
+
+    it('a host seat without proof is never given to its name', async () => {
+      room()!.users.Host.guestTokenHash = null;
+      room()!.isRanked = true;
+      host.drop('transport close');
+      room()!.isRanked = false;
+      const other = open('x');
+      await other.join(ROOM, 'Host');
+      expect(other.got('joined')[0]).toMatchObject({ isHost: false });
+      expect(room()).toMatchObject({ hostUsername: 'Host', hostSocketId: 'host' });
+    });
+
     it('someone watching under a name that was taken since does not get that seat', async () => {
       gsm.addSpectatorToGame(ROOM, 'Guest', 'watcher', {} as never);
       expect(gsm.upgradeSpectatorToPlayer(ROOM, 'Guest')).toBe(false);
@@ -322,7 +366,7 @@ describe('a dropped connection', () => {
       guest.drop('client namespace disconnect');
       await wait(9);
       await crash();
-      await open('host-2').join(ROOM, 'Host');
+      await open('host-2').join(ROOM, 'Host', hostProof);
       await wait(9);
       expect(names()).toEqual(['Host', 'Guest']);
       await wait(2);
@@ -331,7 +375,7 @@ describe('a dropped connection', () => {
 
     it('someone the save never saw leave gets the same', async () => {
       await crash();
-      await open('host-2').join(ROOM, 'Host');
+      await open('host-2').join(ROOM, 'Host', hostProof);
       await wait(9);
       expect(names()).toEqual(['Host', 'Guest']);
       await wait(2);
@@ -342,7 +386,7 @@ describe('a dropped connection', () => {
 
     it('shows people who are not back yet as gone, and does not wait for them to be ready', async () => {
       await crash();
-      await open('host-2').join(ROOM, 'Host');
+      await open('host-2').join(ROOM, 'Host', hostProof);
       expect(gsm.getGameUsers(ROOM).map((u) => [u.username, u.disconnected])).toEqual([['Host', false], ['Guest', true]]);
       expect(gsm.getPlayersReadyCount(ROOM)!.totalPlayers).toBe(0);
       await open('guest-2').join(ROOM, 'Guest', guestProof);
@@ -361,7 +405,7 @@ describe('a dropped connection', () => {
     it('people who come back are not timed out later', async () => {
       await wait(15);
       await crash();
-      await open('host-2').join(ROOM, 'Host');
+      await open('host-2').join(ROOM, 'Host', hostProof);
       await open('guest-2').join(ROOM, 'Guest', guestProof);
       await wait(40);
       expect(names()).toEqual(['Host', 'Guest']);
@@ -378,7 +422,7 @@ describe('a dropped connection', () => {
       gsm.addUserToGame(ROOM, 'Bot', 'bot-1', { isHost: false });
       Object.assign(room()!.users.Bot, { isBot: true });
       await crash();
-      await open('host-2').join(ROOM, 'Host');
+      await open('host-2').join(ROOM, 'Host', hostProof);
       expect(gsm.getGameUsers(ROOM).find((u) => u.username === 'Bot')?.disconnected).toBe(false);
       await wait(15);
       expect(names()).toEqual(['Host', 'Bot']);
@@ -406,7 +450,7 @@ describe('a dropped connection', () => {
           Object.assign(u, { lastActivity: 1, lastHeartbeat: 1 });
         }
       });
-      await open('host-2').join(ROOM, 'Host');
+      await open('host-2').join(ROOM, 'Host', hostProof);
       await wait(9);
       expect(names()).toEqual(['Host', 'Guest']);
       await wait(2);

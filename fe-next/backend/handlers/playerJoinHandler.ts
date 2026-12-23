@@ -27,6 +27,7 @@ import {
   LOBBY_ROOM
 } from '../utils/socketHelpers.js';
 
+import { isConnectedTo } from './droppedSeats.js';
 import { cancelAutoStartCountdown } from '../modules/lobbyAutoStart.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
@@ -219,7 +220,8 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // mismatch here is a second student typing a taken name, who would otherwise
     // inherit the first one's score and silence their words.
     // A seat goes back only to its account, its guest token or the connection already on it: a name
-    // alone would hand over the seat, host controls included. A seat with neither has nothing to check.
+    // alone would hand over the seat, host controls included. A seat with neither goes back by name only
+    // once its connection is gone, and never when it is the host's.
     const seated = game.users[username];
     const friendsRoom = !seat.game && !game.isClassroom;
     if (
@@ -227,7 +229,9 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
       seated.socketId !== socket.id &&
       (seated.authUserId
         ? seated.authUserId !== authUserId
-        : seated.guestTokenHash && seated.guestTokenHash !== guestTokenHash)
+        : seated.guestTokenHash
+          ? seated.guestTokenHash !== guestTokenHash
+          : username === game.hostUsername || isConnectedTo(io, gameCode, seated.socketId))
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });

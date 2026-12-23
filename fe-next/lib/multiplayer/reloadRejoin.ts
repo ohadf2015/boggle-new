@@ -23,6 +23,7 @@ export interface RejoinPayload {
   username: string;
   authToken?: string;
   guestTokenHash?: string;
+  guestSessionId?: string;
   practiceSeat?: true;
   hostSeat?: true;
 }
@@ -36,5 +37,7 @@ export async function buildRejoinPayload(session: RejoinSessionLike | null | und
   const deviceId = payload.authToken || !hasGuestSession() ? null : getGuestSessionId();
   const guestTokenHash = getSeatToken(session.gameCode) ?? (deviceId ? await hashToken(deviceId) : null);
   if (guestTokenHash) payload.guestTokenHash = guestTokenHash;
+  // The block list knows a guest by this id.
+  if (deviceId) payload.guestSessionId = deviceId;
   return { ...payload, ...practiceSeatJoinFlag(), ...classroomHostJoinFlag() };
 }

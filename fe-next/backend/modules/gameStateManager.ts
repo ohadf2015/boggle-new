@@ -656,7 +656,11 @@ function upgradeSpectatorToPlayer(gameCode: string, username: string): boolean {
     return false;
   }
   const result = spectatorManager.upgradeSpectatorToPlayer(asBase<SpectatorGameBase>(game), username, MAX_PLAYERS_PER_ROOM);
-  if (result) persistGameState(gameCode);
+  if (result) {
+    // Without the socket mapping the host cannot remove them, and their own taps reach no seat.
+    userManager.updateUserSocketId(asBase<GameBase>(game), gameCode, username, game.users[username].socketId);
+    persistGameState(gameCode);
+  }
   return result;
 }
 

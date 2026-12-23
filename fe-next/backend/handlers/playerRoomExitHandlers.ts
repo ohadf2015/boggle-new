@@ -55,15 +55,14 @@ interface UpgradeToPlayerPayload {
 
 export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void {
   // Handle leave room
-  socket.on('leaveRoom', ({ gameCode, username: claimed }: LeaveRoomPayload) => {
+  socket.on('leaveRoom', ({ gameCode }: LeaveRoomPayload) => {
     // Light RL: each leave does state mutation + broadcast. Spam → repeated
     // updateUsers fanouts to all lobby clients.
     if (!checkRateLimit(socket.id)) return;
     // Only the connection on a seat can give it up: naming someone else would remove them and pass on the host role.
     const game = getGame(gameCode);
     if (!game) return;
-    // A watcher who became a player has no socket mapping, only the seat itself.
-    const username = getGameBySocketId(socket.id) === gameCode ? getUsernameBySocketId(socket.id) : claimed;
+    const username = getGameBySocketId(socket.id) === gameCode ? getUsernameBySocketId(socket.id) : null;
     if (!username || game.users[username]?.socketId !== socket.id) return;
 
     // Check if leaving user is the host

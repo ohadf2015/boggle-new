@@ -4,11 +4,12 @@ import type { Server, Socket } from 'socket.io';
 import { registerPresenceHandlers } from '../../presenceHandler';
 import { registerLobbyHandlers } from '../../gameLobbyHandlers';
 import { registerConnectionHandlers } from '../../connectionHandler';
+import { registerKickHandler } from '../../kickHandler';
 import { registerPlayerJoinHandlers } from '../../playerJoinHandler';
 import { getGameBySocketId } from '../../../modules/gameStateManager';
 import { getGameRoom } from '../../../utils/socketHelpers';
 
-export interface Proof { guestTokenHash?: string; account?: string }
+export interface Proof { guestTokenHash?: string; guestSessionId?: string; account?: string }
 
 export function createServer() {
   const sockets = new Map<string, Socket>();
@@ -35,6 +36,7 @@ export function openTab(io: Server, sockets: Map<string, Socket>, id: string, { 
   registerLobbyHandlers(io, socket as unknown as Socket);
   registerConnectionHandlers(io, socket as unknown as Socket);
   registerPlayerJoinHandlers(io, socket as unknown as Socket);
+  registerKickHandler(io, socket as unknown as Socket);
 
   const tab = { hidden, focused: !hidden, touching: !hidden };
   const send = (event: string, data?: unknown) => handlers[event]?.(data);
