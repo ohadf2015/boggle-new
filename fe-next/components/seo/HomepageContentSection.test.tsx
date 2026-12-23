@@ -55,4 +55,12 @@ describe('HomepageContentSection', () => {
     expect(hrefs).toContain('/he/blog');
     expect(hrefs).toContain('/he/guides');
   });
+
+  it('tells teachers about class games and links the public education page in every locale', () => {
+    for (const locale of ['en', 'he', 'sv', 'ja', 'es', 'ru']) {
+      const { container, unmount } = render(<HomepageContentSection content={content} locale={locale} />);
+      expect(container.querySelector(`a[href="/${locale}/education"]`)).toBeInTheDocument();
+      unmount();
+    }
+  });
 });
