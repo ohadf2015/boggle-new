@@ -221,17 +221,17 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // inherit the first one's score and silence their words.
     // A seat goes back only to its account, its guest token or the connection already on it: a name
     // alone would hand over the seat, host controls included. A seat with neither goes back by name only
-    // once its connection is gone, and never when it is the host's.
+    // once its connection is gone, and never when it is the host's or a bot's.
     const seated = game.users[username];
     const friendsRoom = !seat.game && !game.isClassroom;
     if (
       seated &&
       seated.socketId !== socket.id &&
-      (seated.authUserId
+      (seated.isBot || (seated.authUserId
         ? seated.authUserId !== authUserId
         : seated.guestTokenHash
           ? seated.guestTokenHash !== guestTokenHash
-          : username === game.hostUsername || isConnectedTo(io, gameCode, seated.socketId))
+          : username === game.hostUsername || isConnectedTo(io, gameCode, seated.socketId)))
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });

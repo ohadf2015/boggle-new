@@ -272,6 +272,26 @@ describe('a dropped connection', () => {
       expect(room()).toMatchObject({ hostUsername: 'Host', hostSocketId: 'host' });
     });
 
+    it.each([['in the waiting room', false], ['in a running round', true]])('a bot keeps its seat and score when someone joins with its name %s', async (_, playing) => {
+      gsm.removeUserFromGame(ROOM, 'Guest');
+      gsm.addUserToGame(ROOM, 'Bot', 'bot-1');
+      Object.assign(room()!.users.Bot, { isBot: true });
+      if (playing) startRound();
+      room()!.playerScores.Bot = 42;
+      const person = open('x');
+      await person.join(ROOM, 'Bot', { guestTokenHash: hashOf('x') });
+      expect(person.got('joined')[0].username).toBe('Bot 2');
+      expect(room()!.users.Bot).toMatchObject({ isBot: true, socketId: 'bot-1' });
+      expect(room()!.playerScores).toMatchObject({ Bot: 42, 'Bot 2': 0 });
+    });
+
+    it('the name of a bot is taken in a class', async () => {
+      room()!.isClassroom = true;
+      gsm.addUserToGame(ROOM, 'Bot', 'bot-1');
+      Object.assign(room()!.users.Bot, { isBot: true });
+      await expect(open('x').join(ROOM, 'Bot', { guestTokenHash: hashOf('x') })).rejects.toThrow('PLAYER_USERNAME_TAKEN');
+    });
+
     it('someone watching under a name that was taken since does not get that seat', async () => {
       gsm.addSpectatorToGame(ROOM, 'Guest', 'watcher', {} as never);
       expect(gsm.upgradeSpectatorToPlayer(ROOM, 'Guest')).toBe(false);
