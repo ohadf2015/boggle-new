@@ -2,6 +2,7 @@
 
 /** Joins run through the shared entry state so auto-join, host room creation and name submit match /multiplayer. */
 import Link from 'next/link';
+import { SlowJoinNotice } from '@/components/multiplayer/entry/SlowJoinNotice';
 import ClassroomJoinNamePrompt from '@/components/multiplayer/ClassroomJoinNamePrompt';
 import { useMultiplayerFlowState } from '@/components/multiplayer/useMultiplayerFlowState';
 import type { MultiplayerFlowProps } from '@/components/multiplayer/MultiplayerFlow';
@@ -16,7 +17,7 @@ import { LIVE_KEYFRAMES, PRESS, PRIMARY_BUTTON, type Translate } from './eduLive
 import ClassroomWaitStalled from './ClassroomWaitStalled';
 
 interface EduLiveEntryProps {
-  entry: MultiplayerFlowProps;
+  entry: MultiplayerFlowProps & { onStopJoining: (() => void) | null };
   /** The room code straight off the URL — known on the first render, unlike session state. */
   urlRoom: string | null;
   isHost: boolean;
@@ -111,6 +112,7 @@ function ActiveEntry({ entry, isHost, language, t }: Omit<EduLiveEntryProps, 'ur
         <span className="h-10 w-full animate-pulse rounded-neo bg-edu-surface motion-reduce:animate-none" />
         <span className="mx-auto h-4 w-2/3 animate-pulse rounded-full bg-edu-surface motion-reduce:animate-none" />
       </div>
+      {entry.onStopJoining && <SlowJoinNotice onStop={entry.onStopJoining} />}
     </Frame>
   );
 }

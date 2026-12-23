@@ -56,6 +56,13 @@ describe('useMpRoomSocket — onJoined seeds the roster', () => {
     expect(c.setPlayersInRoom).toHaveBeenCalledWith(users);
   });
 
+  it('Given the pupil already pressed Stop, When the seat arrives late, Then they are not pulled into the room', () => {
+    const setIsActive = vi.fn();
+    renderHook(() => useMpRoomSocket(ctx({ setIsActive, leavingRef: { current: true } })));
+    captured!.onJoined({ gameCode: 'ABC123', isHost: false, username: 'me' });
+    expect(setIsActive).not.toHaveBeenCalled();
+  });
+
   it('keeps the current roster when the payload has no users', () => {
     const c = ctx();
     renderHook(() => useMpRoomSocket(c));

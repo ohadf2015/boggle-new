@@ -90,6 +90,8 @@ export interface MpRoomSocketContext {
   classroomContext: ClassroomContext;
   classroomDecisionRef: MutableRefObject<{ context: ClassroomContext; isHost: boolean }>;
   exitClassroomStudentToHub: () => void;
+  /** The visitor stopped a waiting join and the page is on its way out. */
+  leavingRef?: MutableRefObject<boolean>;
   /**
    * The arcade room this player tried to join is gone: hand the entry screen a
    * one-tap Quick Play offer (`lib/multiplayer/roomEndedRecovery`). Optional —
@@ -153,6 +155,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     language, gameCode, username, roomName,
     isActive, isHost, roomLanguage,
     onJoined: (data) => {
+      if (ctx.leavingRef?.current) return;
       // Capture BEFORE the reset below — this join completing while a
       // reconnect was in flight is what makes it a "rejoin".
       const rejoin = rejoinFeedback({ wasReconnecting: attemptingReconnect, roomCode: data.gameCode || gameCode });

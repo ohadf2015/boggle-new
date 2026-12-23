@@ -217,6 +217,15 @@ describe('useMultiplayerJoin — one clean attempt per tap', () => {
       expect(emitsOf(socket, 'join').map(([, p]) => (p as { gameCode: string }).gameCode)).toEqual(['BBBB']);
     });
 
+    it('once the visitor has stopped and is leaving, no later join starts on its own', async () => {
+      const socket = makeSocket(true);
+      const options = { ...makeOptions(socket), leavingRef: { current: true } };
+      const { result } = renderHook(() => useMultiplayerJoin(options));
+      await act(async () => { await result.current(false); });
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+      expect(options.setIsJoining).not.toHaveBeenCalled();
+    });
+
     it('stopping it frees the screen and sends nothing', async () => {
       const socket = makeSocket(false);
       const options = { ...makeOptions(socket), cancelJoinRef: { current: () => {} } };

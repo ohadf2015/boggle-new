@@ -20,7 +20,7 @@ import JoinFlow from '@/components/education/join/JoinFlow';
 export function JoinCodePageClient() {
   const searchParams = useSearchParams();
   const initialCode = searchParams?.get('code') ?? searchParams?.get('pin') ?? '';
-  return <JoinFlow initialCode={initialCode} />;
+  return <JoinFlow initialCode={initialCode} typedCode={searchParams?.get('room') ?? ''} />;
 }
 
 export default JoinCodePageClient;

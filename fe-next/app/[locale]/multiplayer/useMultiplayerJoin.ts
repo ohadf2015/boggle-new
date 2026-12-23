@@ -63,6 +63,8 @@ interface UseMultiplayerJoinOptions {
   setIsJoining: (isJoining: boolean) => void;
   /** Filled in here: gives up the join that is still waiting to be sent. */
   cancelJoinRef?: MutableRefObject<() => void>;
+  /** Set once the visitor stopped and the page is on its way out: nothing may join again. */
+  leavingRef?: MutableRefObject<boolean>;
 }
 
 export type HandleJoinFn = (
@@ -90,7 +92,7 @@ export function useMultiplayerJoin({
   setUsername,
   setError,
   setIsJoining,
-  cancelJoinRef,
+  cancelJoinRef, leavingRef,
 }: UseMultiplayerJoinOptions): HandleJoinFn {
   // Synchronous double-submit guard. React's `isJoining` state (used to disable
   // the button) updates asynchronously, so two rapid invocations — Enter key +
@@ -125,6 +127,7 @@ export function useMultiplayerJoin({
       overrideUsername?: string,
       options?: { isPrivate?: boolean; isClassroom?: boolean; quickPlay?: boolean; autoRetry?: boolean; isRanked?: boolean; visibility?: RoomVisibility },
     ) => {
+      if (leavingRef?.current) return;
       if (process.env.NODE_ENV === 'development') {
         console.log(`[JOIN] handleJoin called - mode: ${isHostMode ? 'HOST' : 'PLAYER'}, socket connected: ${socketFromProps?.connected}`);
       }
@@ -490,7 +493,7 @@ export function useMultiplayerJoin({
     [
       socketFromProps, gameCode, roomName, language, t,
       isSupabaseEnabled, authLoadingStartTime,
-      hostUsername, setUsername, setError, setIsJoining,
+      hostUsername, setUsername, setError, setIsJoining, leavingRef,
     ]
   );
 }
