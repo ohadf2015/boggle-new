@@ -3,10 +3,10 @@ LexiClash▶ クラスルームゲームを開始★ 先生向け ★ 無料で�
 
 HREFS
 /ja
-/ja/daily/word-hunt
-/ja/daily/word-hunt
-/ja/education/duels
 /ja/education/classroom-game
+/ja/education/classroom-game
+/ja/education/duels
+/ja/education/classroom-game?join=1
 /ja/education/lists/topic/animals
 /ja/education/lists/topic/food
 /ja/education/lists/topic/school
@@ -18,7 +18,7 @@ HREFS
 /ja/education/for-schools
 /ja/education/spelling-bee-practice
 /ja/education/sight-words-practice
-/ja/daily/word-hunt
+/ja/education/classroom-game
 /ja/education
 /ja/teacher/upgrade
 /en/education/access

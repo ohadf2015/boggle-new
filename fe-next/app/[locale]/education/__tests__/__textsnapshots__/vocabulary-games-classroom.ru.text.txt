@@ -3,15 +3,15 @@ LexiClash★ Для учителей ★ Бесплатный старт ★Бе
 
 HREFS
 /ru
-/ru/daily/word-hunt
-/ru/education/duels
 /ru/education/classroom-game
+/ru/education/duels
+/ru/education/classroom-game?join=1
 /ru/education/esl-word-games
 /ru/education/games-for-teachers
 /ru/education/for-schools
 /ru/education/spelling-bee-practice
 /ru/education/sight-words-practice
-/ru/daily/word-hunt
+/ru/education/classroom-game
 /ru/education
 /ru/teacher/upgrade
 /en/education/access

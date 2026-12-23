@@ -239,7 +239,7 @@ describe('useJoinClassroom — guest (account-less) path', () => {
     expect(res.success).toBe(false);
   });
 
-  it('surfaces the anonymous sign-in error (e.g. feature disabled) and does not join', async () => {
+  it('tags a refused anonymous sign-in without its raw message, and does not join', async () => {
     mockUseAuth.mockReturnValue({ user: null });
     mockSignInAsGuest.mockResolvedValue({ user: null, error: 'Anonymous sign-ins are disabled' });
     const { result } = renderHook(() => useJoinClassroom());
@@ -251,7 +251,8 @@ describe('useJoinClassroom — guest (account-less) path', () => {
     // student who has no identity.
     expect(routesCalled(fetchMock)).toEqual([RESOLVE_ROUTE, NAME_ROUTE]);
     expect(res.success).toBe(false);
-    expect(res.error).toContain('disabled');
+    expect(res.serverErrorDetail).toBe('guest_sign_in:other');
+    expect(JSON.stringify(res)).not.toContain('disabled');
   });
 
   it('surfaces the free-tier student cap (403) as a machine code, not English prose', async () => {

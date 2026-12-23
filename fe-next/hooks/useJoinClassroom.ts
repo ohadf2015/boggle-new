@@ -3,7 +3,8 @@
 import { useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { createClient } from '@/utils/supabase/client';
-import { signInAsGuestStudent, waitForProfile } from '@/lib/education/guestStudent';
+import { waitForProfile } from '@/lib/education/guestStudent';
+import { signInGuestWithRetry, type GuestSignInWait } from '@/lib/education/guestSignInRetry';
 import { runGuestJoinPreflight } from '@/lib/education/joinGuestPreflight';
 import logger from '@/utils/logger';
 
@@ -34,7 +35,8 @@ export interface JoinClassroomResult {
   displayName?: string;
   /**
    * Why the join 500'd, as a bounded machine tag from the route
-   * (`membership_insert:57014`, `guest_session_create:53300`, …) or
+   * (`membership_insert:57014`, `guest_session_create:53300`, …),
+   * `guest_sign_in:…` when this browser could not become a guest, or
    * `client_network` when the request never reached the server. Rides
    * `student_join_failed` as `server_error_detail` — never rendered.
    */
@@ -50,7 +52,8 @@ export function useJoinClassroom() {
 
   const joinClassroom = useCallback(async (
     joinCode: string,
-    options?: { guestName?: string; rehearsal?: boolean }
+    options?: { guestName?: string; rehearsal?: boolean },
+    wait?: GuestSignInWait
   ): Promise<JoinClassroomResult> => {
     try {
       // The token from the guest we just minted. Sent on the join so the route
@@ -75,9 +78,9 @@ export function useJoinClassroom() {
         if (refusal) return { success: false, ...refusal };
 
         const supabase = createClient();
-        const guest = await signInAsGuestStudent(supabase, guestName);
-        if (guest.error || !guest.user || !guest.accessToken) {
-          return { success: false, error: guest.error || 'Failed to start guest session' };
+        const guest = await signInGuestWithRetry(supabase, guestName, wait);
+        if ('detail' in guest) {
+          return { success: false, error: 'Failed to start guest session', serverErrorDetail: guest.detail };
         }
         await waitForProfile(supabase, guest.user.id);
         accessToken = guest.accessToken;

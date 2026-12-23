@@ -61,8 +61,8 @@ const COPY: Record<string, NoAccountCopy> = {
   },
 };
 
-/** The one route on the education surface that asks a teacher for nothing. */
-export const QUICK_PLAY_PATH = '/education/classroom-game';
+/** The one route on the education surface that asks a teacher for nothing. `join` puts the code box first. */
+export const QUICK_PLAY_PATH = '/education/classroom-game?join=1';
 
 export function noAccountCopy(locale: string): NoAccountCopy {
   return COPY[locale.toLowerCase().split('-')[0]] ?? COPY.en;

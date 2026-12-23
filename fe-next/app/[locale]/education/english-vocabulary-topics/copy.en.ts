@@ -14,10 +14,10 @@ export const en: LocaleContent = {
     'Playable English word lists for food, animals, travel and school. You paste the topic, the class joins from phones, and the projector shows the board. Six dictionaries, no student accounts, and a per-student tier so mixed ability still plays together.',
   ctaLabel: 'Create Free Classroom',
   heroCtas: {
-    primary: '🔍 Play a Topic Hunt',
-    primaryNote: 'Solo or class · 3 minutes',
-    secondary: '▶ Run it for the class',
-    secondaryNote: 'Whole class · 5 minutes',
+    primary: '▶ Run it for the class',
+    primaryNote: 'Whole class · 5 minutes',
+    secondary: '🔍 Play a Topic Hunt',
+    secondaryNote: 'Solo or class · 3 minutes',
   },
   related: {
     label: 'Related education resources',

@@ -5,7 +5,7 @@ HREFS
 /ru
 /ru/education/classroom-game
 /ru/education
-/ru/education/classroom-game
+/ru/education/classroom-game?join=1
 /ru/education/vocabulary-games-classroom
 /ru/education/esl-word-games
 /ru/education/end-of-year-classroom-activities

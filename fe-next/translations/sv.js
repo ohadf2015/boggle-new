@@ -6336,7 +6336,11 @@ const sv = {
     "stepCode": "Kod",
     "stepName": "Ditt namn",
     "stepPlay": "Spela",
-    "waiting": "Koden står på lärarens skärm"
+    "waiting": "Koden står på lärarens skärm",
+    "teacherTitle": "Jag är läraren",
+    "teacherNote": "Du behöver ett gratis lärarkonto. Eleverna behöver bara koden.",
+    "teacherStart": "Starta ett klasspel",
+    "codeTitle": "Jag har en kod"
   },
   "validation": {
     "gameCodeRequired": "Ange en spelkod för att gå med.",
@@ -19977,6 +19981,7 @@ const sv = {
           "readySub": "Ett tryck så är du inne.",
           "go": "Kör!",
           "entering": "Vi släpper in dig…",
+          "waiting": "Många elever går med just nu. Låt sidan vara öppen så släpper vi in dig. Det kan ta flera minuter.",
           "joinedHeadline": "Din nästa uppgift",
           "joinedSub": "Du är inne i klassen. Spela läxan som väntar.",
           "openAcademy": "Öppna min klass",

@@ -6,7 +6,7 @@ HREFS
 /sv/education/classroom-game
 /sv/education/classroom-game
 /sv/multiplayer
-/sv/education/classroom-game
+/sv/education/classroom-game?join=1
 /sv/education/lists/topic/animals
 /sv/education/lists/topic/food
 /sv/education/lists/topic/body

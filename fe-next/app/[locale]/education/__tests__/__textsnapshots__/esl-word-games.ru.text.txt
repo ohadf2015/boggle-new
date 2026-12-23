@@ -5,7 +5,7 @@ HREFS
 /ru
 /ru/education/classroom-game
 /ru/education/duels
-/ru/education/classroom-game
+/ru/education/classroom-game?join=1
 /ru/education/classroom-game?cefr=A1
 https://7esl.com/word-games/
 /ru/education/vocabulary-games-classroom

@@ -6,7 +6,7 @@ HREFS
 /es/education/classroom-game
 /es/education/classroom-game
 /es/multiplayer
-/es/education/classroom-game
+/es/education/classroom-game?join=1
 /es/education/lists/topic/weather-seasons
 /es/education/lists/topic/school
 /es/education/lists/topic/everyday-words

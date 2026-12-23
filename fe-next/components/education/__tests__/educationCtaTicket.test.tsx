@@ -48,7 +48,7 @@ describe('education CTA tickets', () => {
     expect(link.className).not.toMatch(/(^|\s)bg-neo-lime(\s|$)/);
     expect(link.className).not.toMatch(/shadow-hard/);
     expect(link.className).toContain('underline');
-    expect(link).toHaveAttribute('href', '/en/education/classroom-game');
+    expect(link).toHaveAttribute('href', '/en/education/classroom-game?join=1');
   });
 
   it('puts navy ink on the pink Teacher Pro button', () => {
