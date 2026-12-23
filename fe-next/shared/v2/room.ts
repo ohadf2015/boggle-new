@@ -176,7 +176,7 @@ export class Room {
   takeDaily(closing = false): (DailyEntry & { key: string }) | null {
     const over = this.phase.name === 'finale';
     const seat = this.seats[0];
-    if (!this.daily || this.counted || this.daily.mine || !seat || !(over || (closing && this.midGame() && seat.score > 0))) return null;
+    if (!this.daily || this.counted || this.daily.mine || !seat || !(over || (closing && this.midGame() && (seat.score > 0 || this.phase.round > 1)))) return null;
     this.counted = true;
     const wave = this.game?.view(seat.id, this.phase).blast?.run?.wave;
     this.daily = { ...this.daily, mine: { score: seat.score, wave, place: null } };

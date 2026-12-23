@@ -79,6 +79,16 @@ describe('the daily game', () => {
     expect(again.act({ t: 'ready', on: true }).ok).toBe(false);
   });
 
+  it('uses up the try of somebody who saw a second clue, even without a point', async () => {
+    const s = server();
+    const a = await s.join('aaaa', 'rarest');
+    a.start();
+    while (a.view.phase.round < 2) s.wait(1000);
+    a.leave();
+    await soon();
+    expect((await s.join('aaaa', 'rarest')).view.daily!.mine).toMatchObject({ score: 0 });
+  });
+
   it('lets somebody who lost the connection finish the same run', async () => {
     const s = server();
     const a = await s.join('aaaa');
