@@ -14,8 +14,6 @@ import {
   getAuthUserConnection,
   getGame,
   deleteGame,
-  removeUserFromGame,
-  isRoomEmpty,
 } from '../modules/gameStateManager.js';
 import {
   joinRoom,
@@ -30,7 +28,8 @@ import {
 } from '../utils/socketHelpers.js';
 import { announceClassroomRoomOpened } from './classroomMissingRoom.js';
 import { announceClassroomMove } from './classroomGameMove';
-import { someoneMayReturn } from './droppedSeats.js';
+import { accountSeat } from './droppedSeats.js';
+import { leaveSeat } from './leaveSeat.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
 import { isBlocked } from '../modules/blockListManager.js';
@@ -50,7 +49,6 @@ import { parkSameConnectionGhost } from './sameConnectionGhost';
 import { adoptSocketToken } from './adoptSocketToken';
 import { decideClassroomHost } from './classroomHostGate.js';
 import { validatePayload, createGameSchema } from '../utils/socketValidation.js';
-import { stopAllBots } from '../modules/botManager.js';
 import { notifyRoomCreated } from '../modules/notificationService.js';
 
 interface CreateGamePayload {
@@ -325,54 +323,25 @@ export async function handleExistingAuthConnection(
     }
   }
 
-  if (existingConnection.isHost) {
-    const oldGame = getGame(existingConnection.gameCode);
-    if (oldGame) {
-      if (oldGame.reconnectionTimeout) {
-        clearTimeout(oldGame.reconnectionTimeout);
-        oldGame.reconnectionTimeout = null;
-      }
-      // Same class, new game: the students follow the teacher (classroomGameMove.ts).
-      const classMoved = !!nextClassroom && await announceClassroomMove(io, {
-        fromCode: existingConnection.gameCode,
-        toCode: gameCode,
-        toClassroomId: nextClassroom.classroomId,
-        teacherId: nextClassroom.teacherId,
-        students: Math.max(0, getGameUsers(existingConnection.gameCode).filter((u) => !u.isHost).length),
-        exceptSocketIds: [socket.id, existingConnection.socketId],
-      });
-      if (!classMoved) {
-        broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'hostLeftRoomClosing', {
-          message: 'Host started a new game. Room is closing.',
-          i18nKey: 'multiplayerFlow.hostLeftReason.hostSwitchedRoom',
-          i18nParams: { host: existingConnection.username },
-          reason: 'host_switched_room'
-        });
-      }
-      clearGameTimer(existingConnection.gameCode);
-      deleteGame(existingConnection.gameCode);
-      broadcastActiveRooms(io, getActiveRooms());
-    }
-  } else {
-    removeUserFromGame(existingConnection.gameCode, existingConnection.username);
-
-    if (isRoomEmpty(existingConnection.gameCode) && !someoneMayReturn(getGame(existingConnection.gameCode), existingConnection.username)) {
-      logger.info('SOCKET', `Old room ${existingConnection.gameCode} is empty after player switch - closing immediately`);
-      clearGameTimer(existingConnection.gameCode);
-      stopAllBots(existingConnection.gameCode);
-      deleteGame(existingConnection.gameCode);
-      broadcastActiveRooms(io, getActiveRooms());
-    } else {
-      const oldGame = getGame(existingConnection.gameCode);
-      if (oldGame) {
-        broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'updateUsers', {
-          users: getGameUsers(existingConnection.gameCode)
-        });
-      }
-    }
-  }
-
-  if (isSameSocket) {
-    leaveRoom(socket, getGameRoom(existingConnection.gameCode));
+  const oldGame = getGame(existingConnection.gameCode);
+  const seat = accountSeat(oldGame, authUserId, existingConnection.username);
+  // Same class, new game: the students follow the teacher (classroomGameMove.ts).
+  const classMoved = !!oldGame && seat.isHost && !!nextClassroom && await announceClassroomMove(io, {
+    fromCode: existingConnection.gameCode,
+    toCode: gameCode,
+    toClassroomId: nextClassroom.classroomId,
+    teacherId: nextClassroom.teacherId,
+    students: Math.max(0, getGameUsers(existingConnection.gameCode).filter((u) => !u.isHost).length),
+    exceptSocketIds: [socket.id, existingConnection.socketId],
+  });
+  if (classMoved) {
+    clearGameTimer(existingConnection.gameCode);
+    deleteGame(existingConnection.gameCode);
+    broadcastActiveRooms(io, getActiveRooms());
+    if (isSameSocket) leaveRoom(socket, getGameRoom(existingConnection.gameCode));
+  } else if (oldGame) {
+    leaveSeat(io, existingConnection.gameCode, oldGame, seat.username, existingConnection.socketId, () => {
+      if (isSameSocket) leaveRoom(socket, getGameRoom(existingConnection.gameCode));
+    });
   }
 }

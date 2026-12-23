@@ -29,6 +29,8 @@ vi.mock('../../redisClient', async (original) => ({
 import gsm from '../../modules/gameStateManager';
 import { isBlocked } from '../../modules/blockListManager';
 import { registerCreateGameHandler } from '../gameCreateHandler';
+import { registerStartGameHandler } from '../gameStartHandler';
+import { tryAcquireGameStart, releaseGameStart } from '../gameStartMutex';
 import { registerBotHandlers } from '../botHandler';
 import { restoreLiveRoomFromDb } from '../../modules/classroomLiveRoomPersistence';
 import { renamePlayerInGame } from '../../modules/playerRename';
@@ -254,6 +256,72 @@ describe('a dropped connection', () => {
       guest.send('leaveRoom', { gameCode: ROOM });
       host.send('leaveRoom', { gameCode: ROOM });
       expect(room()).toBeFalsy();
+    });
+  });
+
+  describe.each(['join', 'createGame'])('an account that hosted a room goes to another one (%s)', (how) => {
+    const account = '22222222-2222-4222-8222-222222222222';
+    const goElsewhere = async (tab: ReturnType<typeof openTab>, id: string) => {
+      const socket = server.sockets.get(id)!;
+      socket.data.verifiedUserId = account;
+      registerCreateGameHandler(server.io, socket);
+      gsm.createGame('OTHER1', { hostSocketId: 'x', hostUsername: 'X', roomName: 'r', language: 'en' } as never);
+      const gameCode = how === 'join' ? 'OTHER1' : 'OTHER2';
+      await tab.send(how, { gameCode, username: 'Host', roomName: 'r', hostUsername: 'Host', authUserId: account, language: 'en' });
+      expect(gsm.getGame(gameCode)!.users.Host).toMatchObject({ authUserId: account });
+    };
+    beforeEach(() => { gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, authUserId: account }); });
+    afterEach(() => { for (const code of ['OTHER1', 'OTHER2']) if (gsm.getGame(code)) gsm.deleteGame(code); });
+
+    it('leaves the room to its new host, and people who are away keep their seats', async () => {
+      host.drop('transport close');
+      expect(room()!.hostUsername).toBe('Guest');
+      guest.drop('transport close');
+      await goElsewhere(open('host-2'), 'host-2');
+      expect(names()).toEqual(['Guest']);
+      expect(room()!.hostUsername).toBe('Guest');
+    });
+
+    it.each(['waiting', 'in-progress'])('having inherited the role, gives it back to the old host who is away (%s)', async (state) => {
+      Object.assign(room()!.users.Host, { guestTokenHash: null, authUserId: null });
+      gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, ...hostProof });
+      gsm.addUserToGame(ROOM, 'Guest', 'guest', { authUserId: account });
+      host.drop('transport close');
+      expect(room()!.hostUsername).toBe('Guest');
+      if (state === 'in-progress') startRound();
+      await goElsewhere(guest, 'guest');
+      expect(names()).toEqual(['Host']);
+      const back = open('host-2');
+      await back.join(ROOM, 'Host', hostProof);
+      expect(back.got('joined')[0]).toMatchObject({ isHost: true });
+      if (state === 'in-progress') return;
+      registerStartGameHandler(server.io, server.sockets.get('host-2')!);
+      // A start already in hand is answered right after the host check, so no round is dealt here.
+      tryAcquireGameStart(ROOM);
+      await back.send('startGame', { gameCode: ROOM, letterGrid: [['C', 'A'], ['T', 'S']], timerSeconds: 120, language: 'en' });
+      releaseGameStart(ROOM);
+      expect(back.got('error')).toMatchObject([{ code: 'GAME_ALREADY_STARTED' }]);
+    });
+
+    it('passes the role to a player who is there, even after a rename', async () => {
+      renamePlayerInGame(room()!, 'Host', 'Renamed');
+      await goElsewhere(host, 'host');
+      expect(names()).toEqual(['Guest']);
+      expect(room()!.hostUsername).toBe('Guest');
+    });
+
+    it.each([['nobody', false], ['only a bot', true]])('closes the room when %s is left', async (_, bot) => {
+      gsm.removeUserFromGame(ROOM, 'Guest');
+      if (bot) gsm.addUserToGame(ROOM, 'Robo', 'bot-1', { isBot: true } as never);
+      if (bot) room()!.users.Robo.isBot = true;
+      await goElsewhere(host, 'host');
+      expect(!!room()).toBe(false);
+    });
+
+    it('closes a ranked room, which is never handed over', async () => {
+      room()!.isRanked = true;
+      await goElsewhere(host, 'host');
+      expect(!!room()).toBe(false);
     });
   });
 

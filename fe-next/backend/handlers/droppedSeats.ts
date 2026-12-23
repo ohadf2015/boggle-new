@@ -42,6 +42,12 @@ export function someoneMayReturn(game: GameState | null | undefined, leaving: st
   return Object.entries(game?.users ?? {}).some(([name, user]) => name !== leaving && user && !user.isBot);
 }
 
+/** An account's seat as the room has it now: the remembered connection keeps the name and role it joined with. */
+export function accountSeat(game: GameState | null | undefined, authUserId: string, rememberedName: string): { username: string; isHost: boolean } {
+  const username = Object.keys(game?.users ?? {}).find((name) => game!.users[name]?.authUserId === authUserId) ?? rememberedName;
+  return { username, isHost: game?.hostUsername === username };
+}
+
 /** Whether the seat goes back to whoever asks for it. A name alone would hand over its score and host controls. */
 export function ownsSeat(io: Server, game: GameState, username: string, proof: { authUserId?: string; guestTokenHash?: string }): boolean {
   const seat = game.users[username];

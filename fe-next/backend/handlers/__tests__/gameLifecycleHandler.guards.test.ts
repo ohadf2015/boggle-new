@@ -49,6 +49,7 @@ vi.mock('../../../backend/modules/gameStateManager', () => ({
   resetGameForNewRound: vi.fn(),
   getAuthUserConnection: vi.fn(),
   isRoomEmpty: vi.fn(),
+  getNextEligibleHost: vi.fn(),
   markPlayerReadyForNextGame: vi.fn(),
   getPlayersReadyCount: vi.fn(),
   removeUserFromGame: vi.fn(),
@@ -90,7 +91,7 @@ vi.mock('../../../backend/utils/logger', () => ({
 }));
 vi.mock('@sentry/nextjs', () => ({ captureMessage: vi.fn(), addBreadcrumb: vi.fn() }));
 vi.mock('../../../backend/handlers/gameStartHandler', () => ({ registerStartGameHandler: vi.fn() }));
-vi.mock('../../../backend/modules/botManager', () => ({ stopAllBots: vi.fn() }));
+vi.mock('../../../backend/modules/botManager', () => ({ stopAllBots: vi.fn(), cleanupGameBots: vi.fn() }));
 vi.mock('../../../backend/modules/notificationService', () => ({ notifyRoomCreated: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../../backend/dictionary', () => ({
   getRandomLongWordsWithTheme: vi.fn(), ensureLanguageLoaded: vi.fn().mockResolvedValue(undefined),
@@ -319,7 +320,7 @@ describe('createGame while the same account hosts a live classroom game in anoth
   beforeEach(() => {
     mockGetClassroomGame.mockResolvedValue(null);
     vi.mocked(getAuthUserConnection).mockReturnValue({ gameCode: 'CLASS1', socketId: 'board-sock', username: 'Ms T', isHost: true, connectedAt: 0 });
-    mockGetGame.mockImplementation((code: string) => (code === 'CLASS1' ? { isClassroom: true, users: {} } : undefined));
+    mockGetGame.mockImplementation((code: string) => (code === 'CLASS1' ? { isClassroom: true, hostUsername: 'Ms T', users: {} } : undefined));
   });
 
   it('leaves the classroom board running and seats the new room without the account', async () => {
@@ -332,7 +333,7 @@ describe('createGame while the same account hosts a live classroom game in anoth
   });
 
   it('still closes an ordinary arcade room the host walks away from', async () => {
-    mockGetGame.mockImplementation((code: string) => (code === 'CLASS1' ? { isClassroom: false, users: {} } : undefined));
+    mockGetGame.mockImplementation((code: string) => (code === 'CLASS1' ? { isClassroom: false, hostUsername: 'Ms T', users: {} } : undefined));
 
     await create(createSocket('teacher-1'), { gameCode: 'QP1', authUserId: 'teacher-1' });
 
