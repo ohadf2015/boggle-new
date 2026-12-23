@@ -32,14 +32,15 @@ export default function GrowthRadarTags() {
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
-    let was = false;
+    // Stays true: "Manage cookies" resets the choice before the visitor answers again.
+    let stored = false;
     const apply = () => {
       const may = mayStoreVisitorId();
       if (may) persist();
       else forgetVisitor();
       // gr.js and the recorder have no off switch: only a fresh page stops them writing after a "no".
-      if (was && !may && hasConsentDecision()) window.location.reload();
-      was = may;
+      if (stored && !may && hasConsentDecision()) window.location.reload();
+      stored ||= may;
       setAllowed(may);
       return may;
     };

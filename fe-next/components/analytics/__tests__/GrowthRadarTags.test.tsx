@@ -3,7 +3,7 @@ import React from 'react';
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import GrowthRadarTags from '../GrowthRadarTags';
-import { acceptAll, declineAll } from '@/utils/cookieConsent';
+import { acceptAll, declineAll, resetConsent } from '@/utils/cookieConsent';
 import { waitForGrDistinctId } from '@/utils/growthRadarMirror';
 
 vi.mock('next/script', () => ({
@@ -48,6 +48,7 @@ describe('GrowthRadarTags', () => {
     localStorage.setItem('gr_did', 'mi7x2k3a-8f3k2l9q0zp1');
     localStorage.setItem('gr_slast', '1');
     const reload = vi.spyOn(window.location, 'reload').mockImplementation(() => {});
+    act(() => resetConsent());
     act(() => declineAll());
     expect(localStorage.getItem('gr_did')).toBeNull();
     expect(localStorage.getItem('gr_slast')).toBeNull();
