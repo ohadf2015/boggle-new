@@ -7,6 +7,7 @@ import {
   addSpectatorToGame,
   removeSpectatorFromGame,
   getGameSpectators,
+  getPublicSpectators,
   upgradeSpectatorToPlayer,
   isSpectator,
   getSpectatorCount,
@@ -24,6 +25,13 @@ function createGame(overrides: Partial<SpectatorGameBase> = {}): SpectatorGameBa
 }
 
 describe('spectatorManager', () => {
+  it('shows the room no identity of a spectator, only name, avatar and join time', () => {
+    const game = createGame();
+    addSpectatorToGame(game, 'alice', 'sock-1', { authUserId: 'user-1', guestTokenHash: 'hash-1' });
+    expect(getPublicSpectators(game)).toEqual([{ username: 'alice', avatar: null, joinedAt: expect.any(Number) }]);
+    expect(getPublicSpectators(null)).toEqual([]);
+  });
+
   // ── addSpectatorToGame ──────────────────────────────────────────
 
   describe('addSpectatorToGame', () => {

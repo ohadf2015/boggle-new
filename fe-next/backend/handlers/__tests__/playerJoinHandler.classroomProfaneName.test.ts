@@ -33,6 +33,7 @@ vi.mock('../../modules/gameStateManager', () => ({
   getLeaderboard: vi.fn().mockReturnValue([]),
   getTournamentIdFromGame: vi.fn(),
   getGameSpectators: vi.fn().mockReturnValue([]),
+  getPublicSpectators: vi.fn().mockReturnValue([]),
   addSpectatorToGame: vi.fn(),
   upgradeSpectatorToPlayer: vi.fn(),
   deleteGame: vi.fn(),

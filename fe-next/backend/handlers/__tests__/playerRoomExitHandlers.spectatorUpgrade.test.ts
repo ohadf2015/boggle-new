@@ -4,6 +4,7 @@ import type { Server, Socket } from 'socket.io';
 const h = vi.hoisted(() => ({
   getGame: vi.fn(),
   getGameSpectators: vi.fn(),
+  getPublicSpectators: vi.fn(),
   upgradeSpectatorToPlayer: vi.fn(),
   emitClassroomContext: vi.fn(),
 }));
@@ -17,6 +18,7 @@ vi.mock('../../modules/gameStateManager.js', () => ({
   getActiveRooms: vi.fn().mockReturnValue([]),
   isRoomEmpty: vi.fn(),
   getGameSpectators: h.getGameSpectators,
+  getPublicSpectators: h.getGameSpectators,
   upgradeSpectatorToPlayer: h.upgradeSpectatorToPlayer,
   getNextEligibleHost: vi.fn(),
   transferHost: vi.fn(),
