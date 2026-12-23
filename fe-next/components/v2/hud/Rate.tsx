@@ -9,7 +9,7 @@ import { Face } from './icons';
 
 const KEY = 'lexiclash-v2-rated';
 const AGAIN_MS = 7 * 86_400_000;
-const FACES = [['bad', 'grr', 1], ['ok', 'wave', 2], ['great', 'love', 3]] as const;
+const FACES = [['bad', 'grr', 1], ['ok', 'laugh', 2], ['great', 'love', 3]] as const;
 
 function rated(): Partial<Record<GameId, number>> {
   try {
