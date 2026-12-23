@@ -1,4 +1,5 @@
 import * as Sentry from "@sentry/nextjs";
+import { hideUrlSecretsDeep } from "@/lib/analytics/hideUrlSecrets";
 import { WASM_STREAMING_COMPILE_FAILED, THIRD_PARTY_SCRIPT_NOISE, THIRD_PARTY_SCRIPT_URLS, EXPECTED_CLIENT_NOISE, isStaleAssetLinkRejection } from "@/lib/sentry/benignErrorPatterns";
 
 const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -89,7 +90,7 @@ Sentry.init({
       return null;
     }
 
-    return event;
+    return hideUrlSecretsDeep(event, "sdkProcessingMetadata");
   },
 
   ignoreErrors: [

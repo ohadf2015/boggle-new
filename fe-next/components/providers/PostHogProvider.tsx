@@ -27,6 +27,7 @@ import {
   detectPlatform,
 } from '@/utils/posthogEngagement';
 import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 import { installAbandonOnPagehide } from '@/utils/abandonOnPagehide';
 import { installInpAttributionTracker } from '@/utils/inpAttribution';
 import { surfaceOf } from '@/lib/navigation/eduSections';
@@ -38,7 +39,7 @@ let lastPageviewPath: string | null = null;
 function pageviewUrl(path: string): string | null {
   if (path === lastPageviewPath) return null;
   lastPageviewPath = path;
-  return window.location.origin + path;
+  return hideUrlSecrets(window.location.origin + path);
 }
 
 /** Replay a first-game that happened before PostHog would keep the capture. */
@@ -114,6 +115,8 @@ function initPostHog() {
     // (the 2026-06-03 /en LCP spike had an unknown LCP element for exactly this).
     capture_performance: { web_vitals: true, web_vitals_attribution: true },
     before_send: posthogBeforeSend,
+    // The recorder runs every address it stores through this one, the page's own included.
+    session_recording: { maskCapturedNetworkRequestFn: (r) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
     persistence: 'localStorage+cookie',
     loaded: (ph: PostHog) => {
       // If the user has already granted analytics consent in a prior session,

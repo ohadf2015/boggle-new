@@ -9033,6 +9033,7 @@ const sv = {
     "showPassword": "Visa lösenord",
     "hidePassword": "Dölj lösenord",
     "linkFailed": {
+      "reloaded": "Sidan laddades om innan du hann loggas in. Öppna länken i mejlet igen, eller få en 6-siffrig kod nedan.",
       "expired": "Inloggningslänken har gått ut eller redan använts. Vissa skolors e-post öppnar länkar innan du gör det. Hämta en sexsiffrig kod nedan i stället, eller logga in med Google.",
       "otherBrowser": "Länken öppnades i en annan webbläsare än den där du bad om den. Få en 6-siffrig kod nedan i stället. Den fungerar i alla webbläsare.",
       "generic": "Inloggningen blev inte klar. Försök igen nedan."

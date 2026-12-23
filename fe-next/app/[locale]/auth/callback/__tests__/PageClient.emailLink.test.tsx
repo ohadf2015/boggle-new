@@ -88,6 +88,24 @@ describe('auth callback: email link opened in another browser', () => {
     expect(verifyOtp).toHaveBeenCalledWith({ token_hash: 'pkce_abc', type: 'magiclink' });
   });
 
+  it('uses the token held in memory once the address no longer has it', async () => {
+    query = 'email_link=1&next=%2Fen%2Fteacher';
+    (window as { __lcEmailLink?: unknown }).__lcEmailLink = { tokenHash: 'pkce_held', type: 'email' };
+    verifyOtp.mockResolvedValue({ data: { session: { user: { id: 't1' } } }, error: null });
+    render(<React.StrictMode><AuthCallbackPage /></React.StrictMode>);
+    fireEvent.click(await screen.findByRole('button', { name: 'auth.callback.continueCta' }));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/teacher'));
+    expect(verifyOtp).toHaveBeenCalledWith({ token_hash: 'pkce_held', type: 'email' });
+    expect((window as { __lcEmailLink?: unknown }).__lcEmailLink).toBeUndefined();
+  });
+
+  it('a reload while waiting goes back to sign-in with the reason', async () => {
+    query = 'email_link=1&next=%2Fen%2Fteacher';
+    render(<AuthCallbackPage />);
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/teacher?auth_error=true&reason=link_reloaded'));
+    expect(verifyOtp).not.toHaveBeenCalled();
+  });
+
   it('an expired or already-used link returns with its reason so the page can explain it', async () => {
     query = 'token_hash=pkce_abc&type=magiclink&next=%2Fen%2Fteacher';
     verifyOtp.mockResolvedValue({ data: { session: null }, error: { code: 'otp_expired', message: 'Email link is invalid or has expired' } });

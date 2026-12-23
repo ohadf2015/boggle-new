@@ -6,6 +6,7 @@ import { onCLS, onINP } from 'web-vitals/attribution';
 import { summarizeInpAttribution } from '@/lib/webVitals/inpAttribution';
 import { trackEvent } from './GoogleAnalytics';
 import { getPerfVariant } from '@/utils/perfVariant';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 
 // Backgrounded-tab tracker. A tab opened in the background does not paint until
 // it is first shown, so Chrome stamps LCP with the time since NAVIGATION — we
@@ -130,7 +131,7 @@ function sendToSupabase(
     metric_name: metric.name,
     metric_value: metric.value,
     metric_rating: metric.rating || 'poor',
-    page_url: window.location.href,
+    page_url: hideUrlSecrets(window.location.href),
     page_path: window.location.pathname,
     device_type: getDeviceType(),
     connection_type: getConnectionType(),
@@ -245,7 +246,7 @@ export function WebVitalsReporter() {
         rating: metric.rating,
         delta: metric.delta,
         id: metric.id,
-        url: window.location.href,
+        url: hideUrlSecrets(window.location.href),
         timestamp: Date.now(),
       });
 

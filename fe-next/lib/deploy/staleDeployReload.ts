@@ -26,6 +26,7 @@
  *    unregisters, then navigates with `_lc_chunk`. The SW itself treats that
  *    param as network-only (no stale shell fallback).
  */
+import { restoreEmailLink } from '@/lib/auth/emailLink';
 
 /** Shared sessionStorage guard (value = the build id that was reloaded) so every
  *  post-hydration recovery path cooperates on one reload per build per tab.
@@ -228,6 +229,7 @@ export function hardNavigateCacheBust(now: () => number = Date.now): void {
   try {
     const url = new URL(window.location.href);
     url.searchParams.set(CHUNK_RELOAD_PARAM, String(now()));
+    restoreEmailLink(url);
     window.location.replace(url.toString());
   } catch {
     window.location.reload();

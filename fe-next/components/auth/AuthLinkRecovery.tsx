@@ -11,11 +11,12 @@ import { trackGrowthEvent } from '@/utils/growthTracking';
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
 
 /** An email link failed, so the person has the inbox at hand: offer a code, not a password. */
-const EMAIL_LINK_FAILURES = ['otp_expired', 'code_exchange_error', 'token_hash_error'];
+const EMAIL_LINK_FAILURES = ['otp_expired', 'code_exchange_error', 'token_hash_error', 'link_reloaded'];
 
 export function linkFailureNoticeKey(reason: string | null): string {
   if (reason === 'otp_expired') return 'auth.linkFailed.expired';
   if (reason === 'code_exchange_error') return 'auth.linkFailed.otherBrowser';
+  if (reason === 'link_reloaded') return 'auth.linkFailed.reloaded';
   return 'auth.linkFailed.generic';
 }
 

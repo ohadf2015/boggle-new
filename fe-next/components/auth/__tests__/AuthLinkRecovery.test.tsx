@@ -40,7 +40,7 @@ describe('AuthLinkRecovery', () => {
     expect(trackGrowthEvent).toHaveBeenCalledWith('auth_link_recovery_shown', { reason: 'otp_expired' });
   });
 
-  it.each(['code_exchange_error', 'token_hash_error'])('a failed email link (%s) lands on the code step', async (reason) => {
+  it.each(['code_exchange_error', 'token_hash_error', 'link_reloaded'])('a failed email link (%s) lands on the code step', async (reason) => {
     query = `auth_error=true&reason=${reason}`;
     render(<AuthLinkRecovery />);
     expect(await screen.findByTestId('auth-modal')).toHaveAttribute('data-code', 'true');
