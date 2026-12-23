@@ -8445,6 +8445,8 @@ const es = {
       "continueCta": "Continuar"
     },
     "otp": {
+      "openLink": "Abre el enlace en este dispositivo. Iniciará tu sesión y te traerá de vuelta aquí.",
+      "orCode": "O escribe el código de 6 dígitos del correo:",
       "sendCode": "Envíame un código",
       "noPassword": "No se necesita contraseña",
       "codeSentTo": "Código enviado a",

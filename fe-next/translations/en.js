@@ -8345,7 +8345,9 @@ const en = {
       "enterCode": "Enter your code",
       "verify": "Verify code",
       "changeEmail": "Change email",
-      "resend": "Resend code"
+      "resend": "Resend code",
+      "openLink": "Open the link on this device. It signs you in and brings you back here.",
+      "orCode": "Or type the 6-digit code from the email:"
     },
     "emailHint": {
       "suggest": "Did you mean {email}?",

@@ -25,12 +25,14 @@ const {
   mockSignUpWithEmail,
   mockSignInWithEmail,
   mockSignInWithMagicLink,
+  mockVerifyOtpCode,
 } = vi.hoisted(() => ({
   mockSignInWithGoogle: vi.fn(),
   mockSignInWithDiscord: vi.fn(),
   mockSignUpWithEmail: vi.fn(),
   mockSignInWithEmail: vi.fn(),
   mockSignInWithMagicLink: vi.fn(),
+  mockVerifyOtpCode: vi.fn(),
 }));
 
 vi.mock('../../../lib/supabase', () => ({
@@ -39,6 +41,7 @@ vi.mock('../../../lib/supabase', () => ({
   signUpWithEmail: (...args: any[]) => mockSignUpWithEmail(...args),
   signInWithEmail: (...args: any[]) => mockSignInWithEmail(...args),
   signInWithMagicLink: (...args: any[]) => mockSignInWithMagicLink(...args),
+  verifyOtpCode: (...args: any[]) => mockVerifyOtpCode(...args),
   resendEmailVerification: vi.fn().mockResolvedValue({ error: null }),
 }));
 
@@ -764,5 +767,42 @@ describe('AuthModal', () => {
       render(<AuthModal isOpen onClose={vi.fn()} />);
       expect(field().value).toBe('');
     });
+  });
+});
+
+describe('AuthModal: after the sign-in email is sent', () => {
+  const sendLink = async () => {
+    mockSignInWithMagicLink.mockResolvedValue({ data: {}, error: null });
+    fireEvent.change(document.getElementById('magic-email-input')!, { target: { value: 'player@example.com' } });
+    fireEvent.submit(document.getElementById('magic-email-input')!.closest('form')!);
+    await waitFor(() => expect(document.getElementById('otp-code-input')).not.toBeNull());
+  };
+  const enterCode = (code: string) => {
+    fireEvent.change(document.getElementById('otp-code-input')!, { target: { value: code } });
+    fireEvent.submit(document.getElementById('otp-code-input')!.closest('form')!);
+  };
+
+  it('Given a player, Then the window does not speak of a teacher account and the emailed code signs them in', async () => {
+    const onClose = vi.fn();
+    const onAuthSuccess = vi.fn();
+    mockVerifyOtpCode.mockResolvedValue({ data: {}, error: null });
+    render(<AuthModal isOpen onClose={onClose} onAuthSuccess={onAuthSuccess} />);
+    await sendLink();
+    expect(screen.getByText('auth.otp.openLink')).toBeInTheDocument();
+    expect(screen.queryByText('eg2Land.checkEmail.next')).toBeNull();
+    enterCode('123456');
+    await waitFor(() => expect(onAuthSuccess).toHaveBeenCalled());
+    expect(mockVerifyOtpCode).toHaveBeenCalledWith('player@example.com', '123456');
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('Given a wrong code, Then the reason shows and the window stays', async () => {
+    const onClose = vi.fn();
+    mockVerifyOtpCode.mockResolvedValue({ data: null, error: { message: 'Token has expired or is invalid' } });
+    render(<AuthModal isOpen onClose={onClose} />);
+    await sendLink();
+    enterCode('000000');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Token has expired or is invalid');
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

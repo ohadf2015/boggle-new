@@ -11,7 +11,7 @@ import { AuthModalTeacherHeader } from './AuthModalTeacherHeader';
 import { TeacherCheckEmail } from '@/components/education/landing/TeacherCheckEmail';
 import { useAuthModalState } from './hooks/useAuthModalState';
 import { AuthModalProviderButtons } from './AuthModalProviderButtons';
-import { AuthModalEmailSection } from './AuthModalEmailSection';
+import { AuthCodeEntry, AuthModalEmailSection } from './AuthModalEmailSection';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -53,7 +53,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
   const state = useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode, initialEmail, keepEmail });
   const {
     t, language, modalRef, isOnCrazyGamesPlatform, error, errorShake,
-    teacherCheckEmail, setTeacherCheckEmail, authMode, setAuthMode, setUsePassword, setError,
+    teacherCheckEmail, setTeacherCheckEmail, authMode, setAuthMode, setUsePassword, setError, setOtpCode,
   } = state;
 
   const guestStats: GuestStats | null = showGuestStats ? getGuestStatsSummary() : null;
@@ -152,7 +152,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
             <TeacherCheckEmail
               email={teacherCheckEmail.email}
               onResend={teacherCheckEmail.magic ? async (address) => (await loadAuthClient()).signInWithMagicLink(address) : undefined}
-              onChangeEmail={() => setTeacherCheckEmail(null)}
+              onChangeEmail={() => { setTeacherCheckEmail(null); setOtpCode(''); setError(null); }}
+              isTeacher={isTeacher}
+              codeEntry={<AuthCodeEntry state={state} label={t('auth.otp.orCode')} />}
             />
           )}
 
@@ -163,25 +165,25 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
               {!isOnCrazyGamesPlatform && (
                 <AuthModalEmailSection state={state} isTeacher={isTeacher} signupHref={signupHref} />
               )}
-
-              {/* Error Message */}
-              <AnimatePresence>
-                {error && (
-                  <m.div
-                    initial={{ opacity: 0, y: -5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -5 }}
-                    className="mt-4 p-3 rounded-neo border-2 border-red-500/50 bg-red-500/10 text-sm text-red-300"
-                    role="alert"
-                  >
-                    <m.span className="flex items-center gap-2" animate={errorShake}>
-                      <AlertCircle className="w-4 h-4 shrink-0" />{error}
-                    </m.span>
-                  </m.div>
-                )}
-              </AnimatePresence>
             </>
           )}
+
+          {/* Error Message */}
+          <AnimatePresence>
+            {error && (
+              <m.div
+                initial={{ opacity: 0, y: -5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -5 }}
+                className="mt-4 p-3 rounded-neo border-2 border-red-500/50 bg-red-500/10 text-sm text-red-300"
+                role="alert"
+              >
+                <m.span className="flex items-center gap-2" animate={errorShake}>
+                  <AlertCircle className="w-4 h-4 shrink-0" />{error}
+                </m.span>
+              </m.div>
+            )}
+          </AnimatePresence>
 
           {/* Continue as Guest */}
           {isTeacher ? null : (
