@@ -58,26 +58,24 @@ import { classroomRoundModeMeta } from '../round/roundModes';
 import { StudentMissedWords } from '@/components/student/live/StudentMissedWords';
 import { MpResultsExitDialog } from './MpResultsExitDialog';
 import { MpRoundFeedback } from './MpRoundFeedback';
+import { MpSignupLine } from './MpSignupLine';
 import { myMissedWords } from '@/components/student/live/missedWords';
 import { resultsExitCopy } from '@/lib/multiplayer/resultsExitCopy';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { startSameRoomRematch } from '@/lib/quickPlay/seededChallengeLink';
 import { useMpExit } from '@/hooks/useMpExit';
+import { useTournamentData } from '@/hooks/gameState/store';
 import { BossOutcomeCard } from '@/components/education/boss/BossOutcomeCard';
 import { useClassroomBossStore } from '@/stores/classroomBossStore';
 import { useRevealHost } from '@/lib/levelUp/useRevealHost';
 
-const MultiplayerSignupSheet = dynamic(() => import('@/components/auth/MultiplayerSignupSheet'), { ssr: false });
-const SignupToast = dynamic(() => import('@/components/auth/SignupToast'), { ssr: false });
 const CrazyGamesBanner = dynamic(() => import('@/components/CrazyGamesBanner'), { ssr: false });
 const FloatingReaction = dynamic(() => import('@/components/game/QuickReactions').then((m) => m.FloatingReaction), { ssr: false });
 
 /** Podium (3) + up to 2 rows below it; in a bigger room I stay visible. */
 const MAX_ROWS = 5;
 const NO_CHAMPIONS: readonly string[] = [];
-/** Signup nudge lands this long after the reveal ends (never on the verdict). */
-const NUDGE_DELAY_MS = 4000;
 
 /**
  * The results show: TIME! → standings rise last → 1st (the verdict lands with
@@ -148,8 +146,10 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
   const [standingsOpen, setStandingsOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
 
+  const { isOnCrazyGamesPlatform } = useCrazyGames();
+  const inTournament = !!useTournamentData();
   // A guest's first MP game of the session ends on the replay countdown alone (guestAskPlan).
-  const asks = guestAskPlan({ isGuest: c.isGuest, isClassroom: c.isClassroom, sessionGame: c.mpSessionGame });
+  const asks = guestAskPlan({ isGuest: c.isGuest, isClassroom: c.isClassroom, sessionGame: c.mpSessionGame, noSignup: isOnCrazyGamesPlatform || inTournament });
   // Fired here, on the always-mounted reveal; DETAILS only mounts on open.
   useEffect(() => {
     if (data.sortedScores.length > 1) {
@@ -159,16 +159,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
   }, []);
 
   const { setShowShareModal } = c;
-  // The signup nudge waits a beat after the show, so it never lands on the verdict.
-  const [nudgeReady, setNudgeReady] = useState(false);
-  useEffect(() => {
-    if (!done) return undefined;
-    const id = setTimeout(() => setNudgeReady(true), NUDGE_DELAY_MS);
-    return () => clearTimeout(id);
-  }, [done]);
-  const nudgeSheetOpen = nudgeReady && c.nudge.activeNudge === 'sheet';
-  // ONE sign-up surface at a time: while a nudge is up, the guest save card below the fold holds.
-  const nudgeShown = nudgeReady && (c.nudge.activeNudge === 'sheet' || c.nudge.activeNudge === 'toast');
+  const [signupOpen, setSignupOpen] = useState(false);
 
   const tally = useMemo(() => readyTally(data.sortedScores, socketEvents.readyUsernames), [data.sortedScores, socketEvents.readyUsernames]);
   const roster = useMemo(() => {
@@ -176,7 +167,6 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
     return readyRoster(data.sortedScores.map((p) => ({ ...p, avatar: avatarOf.get(p.username) })), socketEvents.readyUsernames, username);
   }, [rows, data.sortedScores, socketEvents.readyUsernames, username]);
   const isReady = socketEvents.isCurrentPlayerReady;
-  const { isOnCrazyGamesPlatform } = useCrazyGames();
   const mpExit = useMpExit();
   const { handleStartGame } = c.nextRound;
   const { handleMarkReady } = socketEvents;
@@ -184,7 +174,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
   // exp-mp-auto-continue-v1 extends this ring (series final, one-screen cancel).
   const auto = useMpAutoContinue({
     branch, isClassroom: c.isClassroom, isHost, isReady, armed: footerShown,
-    paused: detailsOpen || standingsOpen || pickerOpen || nudgeSheetOpen || c.showExitConfirm || c.showShareModal || !!challengeFriend || socketEvents.showWordFeedback || c.adGate.anyAdActive,
+    paused: detailsOpen || standingsOpen || pickerOpen || signupOpen || c.showExitConfirm || c.showShareModal || !!challengeFriend || socketEvents.showWordFeedback || c.adGate.anyAdActive,
     persistCancel: !isOnCrazyGamesPlatform, onStartNext: handleStartGame, onNewSeries: handleNewSeries, onReady: handleMarkReady,
   });
   const startNext = useCallback(() => {
@@ -371,6 +361,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
           />
         </div>
       )}
+      {asks.signupLine && <MpSignupLine score={myScore} sessionGame={c.mpSessionGame} seen={seen('card')} onOpenChange={setSignupOpen} t={t} />}
       {!bossOutcome && podiumShown && visible.rows.length > 3 && (
         <MpStandingsSection
           allRows={boardRows}
@@ -410,7 +401,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
             xp={socketEvents.xpGainedData && { gained: socketEvents.xpGainedData.xpEarned, total: socketEvents.xpGainedData.newTotalXp }}
             opponentUserIds={boardRows.flatMap((r) => (!r.isMe && !r.isBot && r.userId ? [r.userId] : []))}
             holdNamePrompt={!asks.namePrompt}
-            holdGuestSave={!asks.saveCard || nudgeShown}
+            holdGuestSave={c.isGuest}
             {...(showH2hStrip ? { rival: mpH2hRival(rival, h2h), onRematch: rematch } : {})}
           /></div>
       )}
@@ -484,8 +475,6 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
             t={t}
             language={c.language}
           />
-          <MultiplayerSignupSheet isOpen={nudgeSheetOpen} onClose={c.nudge.dismissNudge} stats={c.nudge.stats} bottomOffset={0} />
-          <SignupToast isVisible={nudgeReady && c.nudge.activeNudge === 'toast'} onDismiss={c.nudge.dismissNudge} mpGamesThisSession={c.nudge.stats.mpGamesThisSession} />
           <PostRoundSummary />
         </>
       )}

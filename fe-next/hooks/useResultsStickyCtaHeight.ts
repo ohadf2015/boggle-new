@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 /**
  * Publishes `--results-sticky-cta-h` so the growth soft-sheet
  * (FirstWinSignupModal) can clear mobile sticky results CTAs
- * (t_da22db9a). Mirrors MultiplayerSignupSheet's bottomOffset pattern.
+ * (t_da22db9a).
  */
 export function useResultsStickyCtaHeight<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);

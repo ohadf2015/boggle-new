@@ -36,6 +36,7 @@ import { registerReactionHandlers } from './reactionHandler.js';
 import { registerArcadePartyHandlers } from './arcadePartyHandler.js';
 import { registerLobbyEmoteHandlers } from './lobbyEmoteHandler.js';
 import { registerLobbyAdGateHandlers } from './lobbyAdGateHandler.js';
+import { registerSignInHoldHandlers } from './signInHoldHandler.js';
 import { registerGiftHandlers } from './giftHandler.js';
 import { registerBoostHandlers } from './boostHandler.js';
 import { registerTeacherControlsHandlers } from './teacherControlsHandler.js';
@@ -86,6 +87,7 @@ function registerAllHandlers(io: Server, socket: Socket): void {
   registerRivalSync(io, socket);
   registerLobbyEmoteHandlers(io, socket);
   registerLobbyAdGateHandlers(io, socket);
+  registerSignInHoldHandlers(io, socket);
   registerGiftHandlers(io, socket);
   registerBoostHandlers(io, socket);
   registerTeacherControlsHandlers(io, socket);

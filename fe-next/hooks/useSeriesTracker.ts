@@ -32,6 +32,7 @@ interface RoundSnapshot {
 }
 
 const STORAGE_KEY = 'lexiclash:series-rounds';
+const ROOM_KEY = 'lexiclash:series-room';
 
 function loadRounds(): RoundSnapshot[] {
   if (typeof window === 'undefined') return [];
@@ -97,6 +98,15 @@ export function useSeriesTracker() {
     lastScoresRef.current = null;
     setRounds([]);
   }, []);
+
+  /** Rounds kept through a reload belong to one room; any other room starts from zero. */
+  const enterRoom = useCallback((gameCode: string) => {
+    try {
+      if (sessionStorage.getItem(ROOM_KEY) === gameCode) return;
+      sessionStorage.setItem(ROOM_KEY, gameCode);
+    } catch { /* storage blocked */ }
+    reset();
+  }, [reset]);
 
   const standings = useMemo((): SeriesStanding[] => {
     if (rounds.length === 0) return [];
@@ -216,6 +226,7 @@ export function useSeriesTracker() {
     sessionStandings,
     seriesLeader,
     recordRound,
+    enterRoom,
     reset,
   };
 }

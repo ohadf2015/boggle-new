@@ -6473,8 +6473,8 @@ const he = {
     "minutes": "דקות",
     "playerJoinedLate": "הצטרף באיחור",
     "gameStopped": "המשחק נעצר",
-    "confirmExit": "לצאת? החדר נשאר פתוח, מישהו אחר יהיה מארח.",
-    "exitWarning": "לצאת? החדר ייסגר לכולם.",
+    "exitHandsOver": "מישהו אחר יהיה המארח. החדר נשאר פתוח.",
+    "exitCloses": "החדר ייסגר כשתצאו.",
     "soloStartTitle": "אין עדיין שחקנים אחרים",
     "soloStartDescription": "הזמינו חברים או שחקו מול בוטים.",
     "soloStartCancel": "לחכות לשחקנים",
@@ -8755,14 +8755,6 @@ const he = {
       "subtitle": "הירשמו כדי לשמור התקדמות ולעקוב אחרי הישגים.",
       "subtitleUrgency": "הסטטיסטיקות שלכם ייעלמו אם לא תשמרו אותן.",
       "subtitleValueProp": "עלו בטבלת המובילים ושחקו עם חברים."
-    },
-    "mpSignup": {
-      "title": "שמרו על ההתקדמות",
-      "statsAtRisk": "{words} מילים ב-{games} משחקים. אל תאבדו אותן",
-      "statsSubtext": "הירשמו ב-10 שניות ושמרו הכל",
-      "benefitLeaderboard": "טבלת מובילים",
-      "benefitProgress": "מעקב התקדמות",
-      "toastStreakWarning": "רצף של {games} משחקים לא יישמר"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -23220,6 +23212,8 @@ const he = {
       "you": "אתם",
       "pts": "נק׳",
       "winner": "ניצחון!",
+      "signupLine": "צברתם {score} נקודות. עם חשבון, הסיבובים הבאים יעלו לכם את הרמה.",
+      "signupLineNoScore": "עם חשבון, הסיבובים הבאים יעלו לכם את הרמה.",
       "placeOf": "מתוך {total}",
       "behind": "{points} נק׳ מאחורי {name}",
       "ahead": "ניצחת את {name} ב־{points} נק׳",

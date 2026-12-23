@@ -22,6 +22,8 @@ interface AuthModalProps {
   notice?: string;
   preferCode?: boolean;
   initialEmail?: string;
+  /** Put back the email typed last time this visit. */
+  keepEmail?: boolean;
   /**
    * Fired whenever this modal establishes a session itself — OAuth, password
    * sign-in/sign-up with email confirmation off, or OTP verify. NOT fired for
@@ -46,9 +48,9 @@ interface GuestStats {
   totalScore: number;
 }
 
-const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats = false, initialMode = 'signin', onAuthSuccess, audience = 'player', signupHref, notice, preferCode, initialEmail }) => {
+const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats = false, initialMode = 'signin', onAuthSuccess, audience = 'player', signupHref, notice, preferCode, initialEmail, keepEmail }) => {
   const isTeacher = audience === 'teacher';
-  const state = useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode, initialEmail });
+  const state = useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode, initialEmail, keepEmail });
   const {
     t, language, modalRef, isOnCrazyGamesPlatform, error, errorShake,
     teacherCheckEmail, setTeacherCheckEmail, authMode, setAuthMode, setUsePassword, setError,

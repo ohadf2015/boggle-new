@@ -134,17 +134,17 @@ describe('classroomLobbyExitSkipsConfirm — an empty class lobby no longer leav
   });
 });
 
-describe('ExitConfirmDialog — arcade host is untouched', () => {
+describe('ExitConfirmDialog — arcade host', () => {
   afterEach(cleanup);
 
-  it('Given an arcade room, When the dialog opens, Then Cancel still comes first with the original copy and classes', () => {
+  it('Given an arcade room, When the dialog opens, Then Cancel comes first, readable, and Confirm is red', () => {
     render(<ExitConfirmDialog open onOpenChange={() => {}} onConfirm={() => {}} t={t} />);
     const [first, second] = dialogButtons();
     expect(first).toHaveTextContent('common.cancel');
-    expect(first.className).toContain('bg-neo-navy/30');
+    expect(first.className).toContain('text-neo-black');
     expect(second).toHaveTextContent('common.confirm');
     expect(second.className).toContain('bg-neo-red');
-    expect(screen.getByText('hostView.exitWarning')).toBeInTheDocument();
+    expect(screen.getByText('hostView.exitCloses')).toBeInTheDocument();
   });
 });
 

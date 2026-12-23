@@ -32,6 +32,7 @@ import { getGameRoom } from '../utils/socketHelpers';
 import { checkRateLimit } from '../utils/rateLimiter';
 import { inc } from '../utils/metrics';
 import { isSocketMigrating } from './shared';
+import { isSigningIn } from './signInHoldHandler';
 
 const AD_GATE_WEIGHT = 1;
 
@@ -57,10 +58,11 @@ export function __resetLobbyAdGateState(): void {
 
 /**
  * Did this socket disconnect while a fullscreen ad was on its screen (within
- * the grace TTL)? connectionHandler uses this to hold the host's seat.
+ * the grace TTL)? connectionHandler uses this to hold the host's seat. A host
+ * who is signing up is away for the same kind of reason and is held too.
  */
 export function wasRecentAdWatcher(socketId: string): boolean {
-  return adWatcherGraceTimers.has(socketId);
+  return adWatcherGraceTimers.has(socketId) || isSigningIn(socketId);
 }
 
 function armAdWatcherGrace(socketId: string): void {

@@ -26,9 +26,14 @@ interface UseAuthModalStateArgs {
   /** Open on the 6-digit code step, e.g. after a sign-in link was already spent. */
   preferCode?: boolean;
   initialEmail?: string;
+  /** Put back the email typed last time: for a box the game can close under the player. */
+  keepEmail?: boolean;
 }
 
-export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode = false, initialEmail = '' }: UseAuthModalStateArgs) {
+/** In memory only, so it ends with the visit and never reaches storage. */
+let typedEmail = '';
+
+export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode = false, initialEmail = '', keepEmail = false }: UseAuthModalStateArgs) {
   const { t, language } = useLanguage();
   const [isLoading, setIsLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -97,7 +102,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
       setAuthMode(initialMode);
       // A returning teacher signs in with a password — land on that form, not the magic link.
       setUsePassword(isTeacher && initialMode === 'signin' && !preferCode);
-      setEmail(initialEmail);
+      setEmail((keepEmail && typedEmail) || initialEmail);
       setPassword('');
       setEmailError(null);
       setPasswordError(null);
@@ -110,7 +115,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
       setOtpCode('');
       setOtpCooldown(0);
     }
-  }, [isOpen, initialMode, isTeacher, preferCode, initialEmail]);
+  }, [isOpen, initialMode, isTeacher, preferCode, initialEmail, keepEmail]);
 
   // Escape is handled by useFocusTrap — only handle Tab here
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
@@ -158,6 +163,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
 
   const handleEmailChange = (value: string) => {
     setEmail(value);
+    if (keepEmail) typedEmail = value;
     setHintAck(false);
     if (value) {
       const result = validateEmail(value);
