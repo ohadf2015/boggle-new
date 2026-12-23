@@ -4631,8 +4631,8 @@ const es = {
       "ogTitle": "Precios de LexiClash para docentes",
       "ogDescription": "Gratis para hasta 3 clases de 50 estudiantes. Teacher Pro: $9/mes, 14 días gratis."
     },
-    "title": "LexiClash — Scrabble en Español Online Gratis, 2-20 Jugadores, Sin Descarga",
-    "description": "Alternativa a Scrabble online en español: 2-20 jugadores en tiempo real, 8 modos de juego, 10.000+ palabras. Sin turnos lentos, sin descarga, sin registro. ¡Juega gratis en el navegador ya!",
+    "title": "LexiClash — Scrabble en Español Online Gratis, 2-50 Jugadores, Sin Descarga",
+    "description": "Alternativa a Scrabble online en español: 2-50 jugadores en tiempo real, 8 modos de juego, 10.000+ palabras. Sin turnos lentos, sin descarga, sin registro. ¡Juega gratis en el navegador ya!",
     "keywords": "juego de palabras multijugador, alternativa a scrabble en línea, alternativa multijugador a scrabble, juego como scrabble online, juego al estilo scrabble, jugar scrabble alternativa gratis, juegos de palabras online multijugador, scrabble alternativa multijugador español, alternativa gratis a scrabble go, jugar scrabble alternativa en español, juego de palabras en tiempo real, batalla de palabras online, juego de palabras para fiestas, juego de palabras competitivo, boggle online, juego de vocabulario, juego de aprendizaje de idiomas, juego online gratis, juego de letras gratis, wordle en español, boggle en español gratis, juego de palabras sin descargar, juego de palabras para grupos, juego de vocabulario online, juego de palabras con amigos, juego de palabras educativo, juego de palabras en navegador, reto de palabras diario, juego de palabras rápido, juego cerebral de palabras",
     "ogTitle": "LexiClash - Alternativa Multijugador a Scrabble | Juego de Palabras Online Gratis",
     "ogDescription": "🎮 La alternativa al estilo Scrabble pero en tiempo real ⚡ Batallas de palabras multijugador online gratis 🔥 Sin descargas — ¡juega en el navegador ya!",
@@ -4700,10 +4700,10 @@ const es = {
       "ogDescription": "Palabra del Día: Caza + Rueda de Palabras. Mismo puzzle mundial, comparte resultados, construye una racha diaria. Gratis, sin registro."
     },
     "multiplayer": {
-      "title": "Scrabble en Español Online — 2-20 Jugadores, 8 Modos, Gratis Sin Registro | LexiClash",
-      "description": "Alternativa a Scrabble en línea en español: 2-20 jugadores en tiempo real, 8 modos de juego, 10.000+ palabras, sin turnos lentos, sin descarga. Crea sala, comparte enlace. ¡Juega gratis ya!",
-      "ogTitle": "Alternativa a Scrabble — 2-20 Jugadores, 8 Modos, Gratis",
-      "ogDescription": "Alternativa al estilo Scrabble en tiempo real ⚡ 2-20 jugadores, 8 modos. Sin turnos, sin descarga. ¡Crea sala y juega gratis!"
+      "title": "Scrabble en Español Online — 2-50 Jugadores, 8 Modos, Gratis Sin Registro | LexiClash",
+      "description": "Alternativa a Scrabble en línea en español: 2-50 jugadores en tiempo real, 8 modos de juego, 10.000+ palabras, sin turnos lentos, sin descarga. Crea sala, comparte enlace. ¡Juega gratis ya!",
+      "ogTitle": "Alternativa a Scrabble — 2-50 Jugadores, 8 Modos, Gratis",
+      "ogDescription": "Alternativa al estilo Scrabble en tiempo real ⚡ 2-50 jugadores, 8 modos. Sin turnos, sin descarga. ¡Crea sala y juega gratis!"
     },
     "about": {
       "title": "Sobre LexiClash - Nuestra Historia, Mision y Equipo",
@@ -10441,7 +10441,7 @@ const es = {
       "whatIsShort": "Batallas de palabras multijugador gratis en tu navegador. Encuentra palabras, arma combos, aplasta a tus amigos. Sin descargas, sin registro.",
       "featuresTitle": "Por qué a los jugadores les encanta LexiClash",
       "feature1Title": "Multijugador en tiempo real",
-      "feature1Desc": "Compite contra 2-20 jugadores a la vez. Crea una sala, comparte el código y juega al instante.",
+      "feature1Desc": "Compite contra 2-50 jugadores a la vez. Crea una sala, comparte el código y juega al instante.",
       "feature2Title": "Desafíos diarios",
       "feature2Desc": "El mismo puzzle para todos en el mundo, cada día. Mantén tu racha y mándales tu resultado a tus amigos para ver quién lo hizo mejor.",
       "feature3Title": "Modo aventura",
@@ -10449,7 +10449,7 @@ const es = {
       "feature4Title": "6 idiomas",
       "feature4Desc": "Juega en inglés, hebreo, sueco, japonés, español o ruso. Cambia cuando quieras y desafía a amigos de otros idiomas.",
       "feature4TitleShort": "Modo Blast",
-      "modeTagMultiplayer": "2-20 jugadores",
+      "modeTagMultiplayer": "2-50 jugadores",
       "modeTagDaily": "Nuevo puzzle cada día",
       "modeTagAdventure": "70 niveles",
       "modeTagBlast": "Reacciones en cadena",
@@ -10469,7 +10469,7 @@ const es = {
       "whoCanPlayTitle": "¿Quién puede jugar?",
       "whoCanPlayContent": "LexiClash está pensado para todos, desde quien busca un rato de diversión hasta fans competitivos de los juegos de palabras que van por la gloria en la clasificación. Funciona en cualquier dispositivo con navegador: teléfonos, tabletas, laptops y computadoras. Sin descargas ni registro para empezar. Pueden jugar desde los 6 años, con funciones de seguridad infantil integradas. Seas estudiante que quiere ampliar su vocabulario, docente que organiza batallas de palabras en clase o grupo de amigos en busca de un juego para fiestas, LexiClash se adapta a tu ritmo.",
       "gameModesTitle": "Modos de juego explicados",
-      "gameModesMultiplayer": "Salas multijugador: crea una sala privada y comparte el código con hasta 20 amigos. Todos ven la misma cuadrícula y compiten por encontrar palabras antes de que se acabe el tiempo. Gana quien tenga más puntos. Ideal para fiestas, aulas y actividades de equipo a distancia.",
+      "gameModesMultiplayer": "Salas multijugador: crea una sala privada y comparte el código con hasta 50 amigos. Todos ven la misma cuadrícula y compiten por encontrar palabras antes de que se acabe el tiempo. Gana quien tenga más puntos. Ideal para fiestas, aulas y actividades de equipo a distancia.",
       "gameModesSingle": "Un jugador contra bots: practica tu búsqueda de palabras contra rivales de IA de distintas dificultades. Marca récords personales, consigue logros y afina tu estrategia sin la presión de jugar en vivo.",
       "gameModesDaily": "Desafío diario: un puzle nuevo cada día, igual para todos en el mundo. Complétalo para mantener tu racha y compara tu puntuación con la comunidad. Comparte tu resultado con tus amigos y rétalos a superarlo.",
       "gameModesAdventure": "Modo aventura: recorre 10 mundos temáticos con 70 niveles de dificultad creciente. Cada mundo añade una regla nueva, como una niebla que oculta el tablero o bombas que hay que desactivar. Derrota jefes con el poder de las palabras y desbloquea mundos nuevos a medida que avanzas.",

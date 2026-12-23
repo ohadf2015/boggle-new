@@ -11,6 +11,8 @@
  * data (confirmed live by curl). That file is gone; edit the FAQ here.
  */
 
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export interface HomepageSeoContent {
   title: string;
   description: string;
@@ -24,7 +26,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
     description:
       'LexiClash is a free online multiplayer word game that combines the grid-based word hunting of Boggle with real-time competitive gameplay. Find words on a shared letter grid, race against friends or strangers, and climb the leaderboard — all in your browser with no download or signup required. Play in English, Hebrew, Swedish, Japanese, Spanish, or Russian across multiple game modes including Classic, Word Hunt, Blast, and the daily Word Wheel challenge. LexiClash also features Adventure Mode with 100 progressive levels across 10 themed worlds, Brain Training drills for cognitive improvement, and a Party Mode designed for group play on a shared TV screen.',
     features: [
-      'Real-time multiplayer word battles — 2 to 20+ players on the same grid simultaneously',
+      `Real-time multiplayer word battles — 2 to ${MAX_PLAYERS_PER_ROOM} players on the same grid simultaneously`,
       'Six distinct game modes: Classic, Word Hunt, Blast, Wheel Rush, Adventure, and Brain Training',
       'Daily Word Wheel challenge with global leaderboards and streak tracking',
       'Adventure Mode with 70 levels across 10 themed worlds, boss fights, and progressive difficulty',
@@ -88,7 +90,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
     description:
       'LexiClash — это бесплатная многопользовательская игра в слова, которая соединяет поиск слов на буквенном поле в духе «Балды» и «Боггла» с соревновательным геймплеем в реальном времени. Составляйте слова из букв на общем поле, соревнуйтесь с друзьями или случайными соперниками и поднимайтесь в таблице лидеров — прямо в браузере, без скачивания и регистрации. Играйте на русском, английском, иврите, шведском, японском или испанском в нескольких режимах: «Классический», «Охота за словами», «Бласт» и ежедневное «Колесо слов». В LexiClash также есть режим приключений с 70 уровнями в 10 тематических мирах, тренировки для мозга и режим вечеринки для игры компанией на одном экране телевизора.',
     features: [
-      'Битвы в слова в реальном времени — от 2 до 20+ игроков на одном поле одновременно',
+      `Битвы в слова в реальном времени — от 2 до ${MAX_PLAYERS_PER_ROOM} игроков на одном поле одновременно`,
       'Шесть режимов: «Классический», «Охота за словами», «Бласт», «Колесо слов», «Приключение» и «Тренировка мозга»',
       'Ежедневное «Колесо слов» (слово дня) с мировыми таблицами лидеров и сериями',
       'Режим приключений: 70 уровней в 10 тематических мирах, боссы и растущая сложность',
@@ -147,7 +149,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
     description:
       'LexiClash הוא משחק מילים מרובה משתתפים חינמי בעברית שמשלב את חיפוש המילים על לוח אותיות בסגנון בוגל עם משחק תחרותי בזמן אמת בסגנון סקרבל. מצאו מילים על לוח משותף, התחרו ראש בראש מול חברים או יריבים אקראיים, וטפסו בטבלת המובילים — הכל ישירות בדפדפן, בלי הורדה ובלי הרשמה. שחקו בעברית, אנגלית, שוודית, יפנית, ספרדית או רוסית במגוון מצבי משחק: קלאסי, ציד מילים, בלאסט, גלגל מילים (מילת היום), מצב הרפתקה עם 50+ שלבים, ואימוני מוח לשיפור אוצר מילים, זיכרון ומהירות עיבוד. LexiClash כולל גם מצב מסיבה למשחק קבוצתי על מסך טלוויזיה משותף עם הטלפונים כשלטים.',
     features: [
-      'קרבות מילים מרובי משתתפים בזמן אמת — 2 עד 20+ שחקנים על אותו לוח בו-זמנית',
+      `קרבות מילים מרובי משתתפים בזמן אמת — 2 עד ${MAX_PLAYERS_PER_ROOM} שחקנים על אותו לוח בו-זמנית`,
       'שישה מצבי משחק: קלאסי, ציד מילים, בלאסט, גלגל מילים, הרפתקה ואימון מוח',
       'אתגר מילת היום בגלגל מילים יומי עם טבלאות מובילים גלובליות ומעקב רצפים',
       'מצב הרפתקה עם 50+ שלבים, קרבות בוסים ורמת קושי עולה',
@@ -206,7 +208,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
     description:
       'LexiClash är ett gratis online multiplayer-ordspel som kombinerar rutnätsbaserad ordjakt med tävlingsinriktad realtidsspelning. Hitta ord på ett delat bokstavsrutnät, tävla mot vänner eller främlingar och klättra på topplistan — allt i din webbläsare utan nedladdning eller registrering.',
     features: [
-      'Ordstrider i realtid — 2 till 20+ spelare på samma rutnät samtidigt',
+      `Ordstrider i realtid — 2 till ${MAX_PLAYERS_PER_ROOM} spelare på samma rutnät samtidigt`,
       'Sex spellägen: Klassiskt, Ordjakt, Blast, Ordhjul, Äventyr och Hjärnträning',
       'Daglig Ordhjulsutmaning med globala topplistor',
       'Äventyrsläge med 50+ nivåer och stigande svårighetsgrad',
@@ -246,7 +248,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
     description:
       'LexiClashは、グリッドベースのワードハンティングとリアルタイム対戦を組み合わせた無料オンラインマルチプレイヤーワードゲームです。共有レターグリッド上で単語を見つけ、友達や見知らぬ人と競い、リーダーボードを駆け上がりましょう。ダウンロードもサインアップも不要で、ブラウザですぐにプレイできます。',
     features: [
-      'リアルタイムマルチプレイヤーワードバトル — 同じグリッドで2〜20人以上が同時プレイ',
+      `リアルタイムマルチプレイヤーワードバトル — 同じグリッドで2〜${MAX_PLAYERS_PER_ROOM}人が同時プレイ`,
       '6つのゲームモード：クラシック、ワードハント、ブラスト、ワードホイール、アドベンチャー、脳トレ',
       'デイリーワードホイールチャレンジとグローバルリーダーボード',
       'アドベンチャーモード：50以上のレベルとプログレッシブ難易度',
@@ -286,7 +288,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
     description:
       'LexiClash es un juego de palabras multijugador, gratis y en línea: todos buscan palabras en el mismo tablero a la vez, contra amigos o contra gente de cualquier país, y suben en la clasificación sin descargar nada ni registrarse.',
     features: [
-      'Batallas de palabras en tiempo real — de 2 a 20+ jugadores en el mismo tablero simultáneamente',
+      `Batallas de palabras en tiempo real — de 2 a ${MAX_PLAYERS_PER_ROOM} jugadores en el mismo tablero simultáneamente`,
       'Seis modos de juego: Clásico, Caza de Palabras, Blast, Rueda de Palabras, Aventura y Entrenamiento Cerebral',
       'Desafío diario de Rueda de Palabras con tablas de clasificación globales',
       'Modo Aventura con más de 50 niveles y dificultad progresiva',

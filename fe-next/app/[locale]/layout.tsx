@@ -32,6 +32,7 @@ import { getRumBeaconScript } from '@/lib/analytics/rumBeaconScript';
 import { isBotUserAgent } from '@/lib/seo/botUa';
 import { jsonLdGraph } from '@/lib/seo/jsonLdGraph';
 import { LEXICLASH_SAME_AS } from '@/lib/seo/socialProfiles';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 // Synchronously primes CSS vars from localStorage before paint to prevent CLS
 // from AdMob SizeChanged async event and GlobalBottomNav ResizeObserver.
@@ -350,7 +351,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             numberOfPlayers: {
                 '@type': 'QuantitativeValue',
                 minValue: 1,
-                maxValue: 20,
+                maxValue: MAX_PLAYERS_PER_ROOM,
             },
             gamePlatform: [
                 'Web Browser',
@@ -477,7 +478,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             description: '8 distinct word game modes — multiplayer, daily, solo, adventure, blast, word hunt, word wheel, brain training.',
             numberOfItems: 8,
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Multiplayer Word Battle', url: `https://www.lexiclash.live${localePath}/multiplayer`, description: 'Real-time grid battles with 2-20 friends, free, no download.' },
+                { '@type': 'ListItem', position: 1, name: 'Multiplayer Word Battle', url: `https://www.lexiclash.live${localePath}/multiplayer`, description: `Real-time grid battles with 2-${MAX_PLAYERS_PER_ROOM} friends, free, no download.` },
                 { '@type': 'ListItem', position: 2, name: 'Daily Word Wheel', url: `https://www.lexiclash.live${localePath}/daily/word-wheel`, description: 'Spin the daily letter wheel, find every word, beat the timer.' },
                 { '@type': 'ListItem', position: 3, name: 'Daily Word Hunt', url: `https://www.lexiclash.live${localePath}/daily`, description: 'Wordle-style 10-attempt survival mode with global leaderboard.' },
                 { '@type': 'ListItem', position: 4, name: 'Adventure Mode', url: `https://www.lexiclash.live${localePath}/adventure`, description: 'Roguelike word-game adventure with bosses and loot.' },

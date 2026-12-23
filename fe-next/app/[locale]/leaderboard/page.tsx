@@ -4,6 +4,7 @@ import { buildLeaderboardFaqJsonLd, encodeJsonLd } from '@/lib/seo/leaderboardJs
 import { GamePageSeoContent } from '@/components/seo/GamePageSeoContent';
 import LeaderboardPageClient from './PageClientNoSsr';
 import { EsScrabbleCrossLink } from '@/components/seo/EsScrabbleCrossLink';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const revalidate = 300;
 
@@ -43,7 +44,7 @@ const seoContent: Record<string, {
       {
         question: 'What are the best free browser word games in 2025 and 2026?',
         answer:
-          'LexiClash, Wordle, Squardle, Spelltower (browser), and Quordle are the top free browser word games in 2025 and 2026 — all playable instantly, no signup, no install. LexiClash is the only one combining a global leaderboard, real-time multiplayer (2-20 players), and 6-language support in one browser package.',
+          `LexiClash, Wordle, Squardle, Spelltower (browser), and Quordle are the top free browser word games in 2025 and 2026 — all playable instantly, no signup, no install. LexiClash is the only one combining a global leaderboard, real-time multiplayer (2-${MAX_PLAYERS_PER_ROOM} players), and 6-language support in one browser package.`,
       },
       {
         question: 'How is the leaderboard score calculated?',

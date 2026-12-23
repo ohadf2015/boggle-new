@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ComparisonLanding } from '@/components/landing/comparison/ComparisonLanding';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const dynamic = 'force-dynamic';
 
@@ -103,7 +104,7 @@ export default async function LexiClashVsPuzzlyWordsPage({ params }: PageProps) 
     ['Game type', 'Grid word-finding, simultaneous', 'Rack word-building, simultaneous'],
     ['Round length', '60-180 sec (varies by mode)', '60 sec'],
     ['Game modes', '30+', '1 main mode'],
-    ['Multiplayer', 'Real-time, 2-20+ players', 'Real-time, 2-4 players'],
+    ['Multiplayer', `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, 'Real-time, 2-4 players'],
     ['Solo gameplay', 'Extensive (adventure, drills, daily)', 'Minimal'],
     ['Languages', '5 (EN, HE, SV, JA, ES)', '1 (English)'],
     ['RTL support', 'Yes (Hebrew)', 'No'],

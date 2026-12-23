@@ -9,6 +9,7 @@
  * The visible page and its JSON-LD both render from this one list, so they can't drift.
  */
 import { AI_INFO_PATH } from './paths';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const AI_INFO_SITE = 'https://www.lexiclash.live';
 export const AI_INFO_URL = `${AI_INFO_SITE}${AI_INFO_PATH}`;
@@ -71,8 +72,8 @@ export const AI_INFO_FACTS: readonly AiInfoFact[] = [
     id: 'players-per-room',
     group: 'product',
     label: 'Players per room',
-    value: '2 to 20+ players',
-    quote: 'LexiClash supports 2 to 20+ players in a single room.',
+    value: `2 to ${MAX_PLAYERS_PER_ROOM} players`,
+    quote: `LexiClash supports 2 to ${MAX_PLAYERS_PER_ROOM} players in a single room.`,
     source: page('/how-to-play'),
   },
   {

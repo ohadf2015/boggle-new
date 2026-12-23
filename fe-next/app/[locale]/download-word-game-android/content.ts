@@ -3,6 +3,8 @@
 // Claims are deliberately conservative (no offline/ratings overstatement) per project rules.
 // Native review pending for HE/SV/JA/ES — flagged in MEMORY for follow-up.
 
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export type Locale = 'en' | 'he' | 'sv' | 'ja' | 'es' | 'ru';
 
 export interface FeatureCopy {
@@ -76,16 +78,16 @@ export interface DownloadLandingCopy {
 const en: DownloadLandingCopy = {
   metaTitle: 'Download LexiClash — Free Word Game for Android | Get It on Google Play',
   metaDescription:
-    'Download LexiClash free for Android — a fast multiplayer word game with daily challenges, brain drills, and 2-20 player rooms. No paywall, no signup needed. Get it on Google Play.',
+    `Download LexiClash free for Android — a fast multiplayer word game with daily challenges, brain drills, and 2-${MAX_PLAYERS_PER_ROOM} player rooms. No paywall, no signup needed. Get it on Google Play.`,
   metaKeywords:
     'word game android, download word game, free word game app, multiplayer word game android, word puzzle app android, boggle android app, word game google play, free word puzzle download, android word games, word game app no ads',
   ogTitle: 'Download LexiClash — Free Word Game for Android',
   ogDescription:
-    'A fast multiplayer word game on your home screen. Daily challenges, brain drills, 2-20 player rooms. Free on Google Play — no paywall.',
+    `A fast multiplayer word game on your home screen. Daily challenges, brain drills, 2-${MAX_PLAYERS_PER_ROOM} player rooms. Free on Google Play — no paywall.`,
   twitterTitle: 'Download LexiClash for Android — Free Word Game',
   twitterDescription: 'Multiplayer word battles, daily challenges, brain drills. Free on Google Play.',
 
-  marqueeBadges: ['FREE TO PLAY', 'NO PAYWALL', '6 LANGUAGES', '2-20 PLAYERS', 'DAILY CHALLENGES', 'ON GOOGLE PLAY'],
+  marqueeBadges: ['FREE TO PLAY', 'NO PAYWALL', '6 LANGUAGES', `2-${MAX_PLAYERS_PER_ROOM} PLAYERS`, 'DAILY CHALLENGES', 'ON GOOGLE PLAY'],
   badge: '★ Free on Google Play ★',
   h1Pre: 'The word game,',
   h1Highlight: 'now on your home screen.',
@@ -141,7 +143,7 @@ const en: DownloadLandingCopy = {
 
   relatedHeading: 'Explore the game',
   related: [
-    { title: 'Multiplayer', sub: 'Real-time word battles, 2-20 players', hrefSuffix: '/multiplayer' },
+    { title: 'Multiplayer', sub: `Real-time word battles, 2-${MAX_PLAYERS_PER_ROOM} players`, hrefSuffix: '/multiplayer' },
     { title: 'Daily Challenge', sub: 'A fresh word puzzle every day', hrefSuffix: '/daily' },
     { title: 'Brain Training', sub: '5 quick cognitive drills', hrefSuffix: '/brain' },
     { title: 'How to Play', sub: 'Learn the rules in a minute', hrefSuffix: '/how-to-play' },
@@ -163,11 +165,11 @@ const he: DownloadLandingCopy = {
     'משחק מילים אנדרואיד, הורדת משחק מילים, אפליקציית מילים חינם, משחק מילים רב משתתפים, בוגל אנדרואיד, משחק מילים גוגל פליי, אפליקציית פאזל מילים, word game android',
   ogTitle: 'הורדת LexiClash — משחק מילים חינמי לאנדרואיד',
   ogDescription:
-    'משחק מילים מהיר ורב-משתתפים על מסך הבית. אתגרים יומיים, תרגולי מוח, חדרים ל-2 עד 20 שחקנים. חינם בגוגל פליי.',
+    `משחק מילים מהיר ורב-משתתפים על מסך הבית. אתגרים יומיים, תרגולי מוח, חדרים ל-2 עד ${MAX_PLAYERS_PER_ROOM} שחקנים. חינם בגוגל פליי.`,
   twitterTitle: 'הורידו את LexiClash לאנדרואיד — משחק מילים חינמי',
   twitterDescription: 'קרבות מילים רב-משתתפים, אתגרים יומיים ותרגולי מוח. חינם בגוגל פליי.',
 
-  marqueeBadges: ['חינם לחלוטין', 'בלי תשלום', '6 שפות', '2-20 שחקנים', 'אתגרים יומיים', 'בגוגל פליי'],
+  marqueeBadges: ['חינם לחלוטין', 'בלי תשלום', '6 שפות', `2-${MAX_PLAYERS_PER_ROOM} שחקנים`, 'אתגרים יומיים', 'בגוגל פליי'],
   badge: '★ חינם בגוגל פליי ★',
   h1Pre: 'משחק המילים,',
   h1Highlight: 'עכשיו על מסך הבית.',
@@ -223,7 +225,7 @@ const he: DownloadLandingCopy = {
 
   relatedHeading: 'לגלות את המשחק',
   related: [
-    { title: 'רב-משתתפים', sub: 'קרבות מילים בזמן אמת, 2-20 שחקנים', hrefSuffix: '/multiplayer' },
+    { title: 'רב-משתתפים', sub: `קרבות מילים בזמן אמת, 2-${MAX_PLAYERS_PER_ROOM} שחקנים`, hrefSuffix: '/multiplayer' },
     { title: 'אתגר יומי', sub: 'פאזל מילים חדש בכל יום', hrefSuffix: '/daily' },
     { title: 'אימון מוח', sub: '5 תרגולים קוגניטיביים קצרים', hrefSuffix: '/brain' },
     { title: 'איך משחקים', sub: 'לומדים את הכללים בדקה', hrefSuffix: '/how-to-play' },
@@ -240,16 +242,16 @@ const he: DownloadLandingCopy = {
 const sv: DownloadLandingCopy = {
   metaTitle: 'Ladda ner LexiClash — Gratis ordspel för Android | Hämta på Google Play',
   metaDescription:
-    'Ladda ner LexiClash gratis för Android — ett snabbt ordspel för flera spelare med dagliga utmaningar, hjärnträning och rum för 2-20 spelare. Ingen betalvägg, ingen registrering. Hämta på Google Play.',
+    `Ladda ner LexiClash gratis för Android — ett snabbt ordspel för flera spelare med dagliga utmaningar, hjärnträning och rum för 2-${MAX_PLAYERS_PER_ROOM} spelare. Ingen betalvägg, ingen registrering. Hämta på Google Play.`,
   metaKeywords:
     'ordspel android, ladda ner ordspel, gratis ordspel app, flerspelarordspel android, ordpussel app, boggle android, ordspel google play, gratis ordspel nedladdning, word game android',
   ogTitle: 'Ladda ner LexiClash — Gratis ordspel för Android',
   ogDescription:
-    'Ett snabbt ordspel för flera spelare på din hemskärm. Dagliga utmaningar, hjärnträning, rum för 2-20 spelare. Gratis på Google Play.',
+    `Ett snabbt ordspel för flera spelare på din hemskärm. Dagliga utmaningar, hjärnträning, rum för 2-${MAX_PLAYERS_PER_ROOM} spelare. Gratis på Google Play.`,
   twitterTitle: 'Ladda ner LexiClash för Android — Gratis ordspel',
   twitterDescription: 'Ordstrider för flera spelare, dagliga utmaningar och hjärnträning. Gratis på Google Play.',
 
-  marqueeBadges: ['GRATIS ATT SPELA', 'INGEN BETALVÄGG', '6 SPRÅK', '2-20 SPELARE', 'DAGLIGA UTMANINGAR', 'PÅ GOOGLE PLAY'],
+  marqueeBadges: ['GRATIS ATT SPELA', 'INGEN BETALVÄGG', '6 SPRÅK', `2-${MAX_PLAYERS_PER_ROOM} SPELARE`, 'DAGLIGA UTMANINGAR', 'PÅ GOOGLE PLAY'],
   badge: '★ Gratis på Google Play ★',
   h1Pre: 'Ordspelet,',
   h1Highlight: 'nu på din hemskärm.',
@@ -305,7 +307,7 @@ const sv: DownloadLandingCopy = {
 
   relatedHeading: 'Utforska spelet',
   related: [
-    { title: 'Flerspelarläge', sub: 'Ordstrider i realtid, 2-20 spelare', hrefSuffix: '/multiplayer' },
+    { title: 'Flerspelarläge', sub: `Ordstrider i realtid, 2-${MAX_PLAYERS_PER_ROOM} spelare`, hrefSuffix: '/multiplayer' },
     { title: 'Daglig utmaning', sub: 'Ett nytt ordpussel varje dag', hrefSuffix: '/daily' },
     { title: 'Hjärnträning', sub: '5 snabba kognitiva övningar', hrefSuffix: '/brain' },
     { title: 'Så spelar du', sub: 'Lär dig reglerna på en minut', hrefSuffix: '/how-to-play' },
@@ -322,16 +324,16 @@ const sv: DownloadLandingCopy = {
 const ja: DownloadLandingCopy = {
   metaTitle: 'LexiClash をダウンロード — Android 向け無料ワードゲーム | Google Play で入手',
   metaDescription:
-    'LexiClash を Android に無料でダウンロード。デイリーチャレンジ、脳トレ、2〜20人のマルチプレイができる高速ワードゲーム。課金の壁なし、登録不要。Google Play で入手。',
+    `LexiClash を Android に無料でダウンロード。デイリーチャレンジ、脳トレ、2〜${MAX_PLAYERS_PER_ROOM}人のマルチプレイができる高速ワードゲーム。課金の壁なし、登録不要。Google Play で入手。`,
   metaKeywords:
     'ワードゲーム android, 単語ゲーム ダウンロード, 無料 ワードゲーム アプリ, マルチプレイ 単語ゲーム, 単語パズル アプリ, ボグル android, ワードゲーム google play, word game android',
   ogTitle: 'LexiClash をダウンロード — Android 向け無料ワードゲーム',
   ogDescription:
-    'ホーム画面で遊べる高速マルチプレイのワードゲーム。デイリーチャレンジ、脳トレ、2〜20人のルーム。Google Play で無料。',
+    `ホーム画面で遊べる高速マルチプレイのワードゲーム。デイリーチャレンジ、脳トレ、2〜${MAX_PLAYERS_PER_ROOM}人のルーム。Google Play で無料。`,
   twitterTitle: 'LexiClash を Android でダウンロード — 無料ワードゲーム',
   twitterDescription: 'マルチプレイの単語バトル、デイリーチャレンジ、脳トレ。Google Play で無料。',
 
-  marqueeBadges: ['無料で遊べる', '課金の壁なし', '6言語', '2〜20人', 'デイリーチャレンジ', 'GOOGLE PLAY'],
+  marqueeBadges: ['無料で遊べる', '課金の壁なし', '6言語', `2〜${MAX_PLAYERS_PER_ROOM}人`, 'デイリーチャレンジ', 'GOOGLE PLAY'],
   badge: '★ Google Play で無料 ★',
   h1Pre: 'あのワードゲームが、',
   h1Highlight: 'ホーム画面に。',
@@ -387,7 +389,7 @@ const ja: DownloadLandingCopy = {
 
   relatedHeading: 'ゲームを見る',
   related: [
-    { title: 'マルチプレイ', sub: 'リアルタイムの単語バトル、2〜20人', hrefSuffix: '/multiplayer' },
+    { title: 'マルチプレイ', sub: `リアルタイムの単語バトル、2〜${MAX_PLAYERS_PER_ROOM}人`, hrefSuffix: '/multiplayer' },
     { title: 'デイリーチャレンジ', sub: '毎日新しい単語パズル', hrefSuffix: '/daily' },
     { title: '脳トレ', sub: '短時間の認知ドリル5種', hrefSuffix: '/brain' },
     { title: '遊び方', sub: '1分でルールを学ぶ', hrefSuffix: '/how-to-play' },
@@ -404,16 +406,16 @@ const ja: DownloadLandingCopy = {
 const es: DownloadLandingCopy = {
   metaTitle: 'Descarga LexiClash — Juego de palabras gratis para Android | En Google Play',
   metaDescription:
-    'Descarga LexiClash gratis para Android: un juego de palabras rápido y multijugador con retos diarios, entrenamiento mental y salas de 2 a 20 jugadores. Sin muro de pago, sin registro. Consíguelo en Google Play.',
+    `Descarga LexiClash gratis para Android: un juego de palabras rápido y multijugador con retos diarios, entrenamiento mental y salas de 2 a ${MAX_PLAYERS_PER_ROOM} jugadores. Sin muro de pago, sin registro. Consíguelo en Google Play.`,
   metaKeywords:
     'juego de palabras android, descargar juego de palabras, app de palabras gratis, juego de palabras multijugador android, app de puzzle de palabras, boggle android, juego de palabras google play, word game android',
   ogTitle: 'Descarga LexiClash — Juego de palabras gratis para Android',
   ogDescription:
-    'Un juego de palabras multijugador y rápido en tu pantalla de inicio. Retos diarios, entrenamiento mental, salas de 2 a 20 jugadores. Gratis en Google Play.',
+    `Un juego de palabras multijugador y rápido en tu pantalla de inicio. Retos diarios, entrenamiento mental, salas de 2 a ${MAX_PLAYERS_PER_ROOM} jugadores. Gratis en Google Play.`,
   twitterTitle: 'Descarga LexiClash para Android — Juego de palabras gratis',
   twitterDescription: 'Batallas de palabras multijugador, retos diarios y entrenamiento mental. Gratis en Google Play.',
 
-  marqueeBadges: ['GRATIS', 'SIN MURO DE PAGO', '6 IDIOMAS', '2-20 JUGADORES', 'RETOS DIARIOS', 'EN GOOGLE PLAY'],
+  marqueeBadges: ['GRATIS', 'SIN MURO DE PAGO', '6 IDIOMAS', `2-${MAX_PLAYERS_PER_ROOM} JUGADORES`, 'RETOS DIARIOS', 'EN GOOGLE PLAY'],
   badge: '★ Gratis en Google Play ★',
   h1Pre: 'El juego de palabras,',
   h1Highlight: 'ahora en tu pantalla de inicio.',
@@ -469,7 +471,7 @@ const es: DownloadLandingCopy = {
 
   relatedHeading: 'Explora el juego',
   related: [
-    { title: 'Multijugador', sub: 'Batallas de palabras en tiempo real, 2-20 jugadores', hrefSuffix: '/multiplayer' },
+    { title: 'Multijugador', sub: `Batallas de palabras en tiempo real, 2-${MAX_PLAYERS_PER_ROOM} jugadores`, hrefSuffix: '/multiplayer' },
     { title: 'Reto diario', sub: 'Un nuevo puzzle de palabras cada día', hrefSuffix: '/daily' },
     { title: 'Entrenamiento mental', sub: '5 ejercicios cognitivos rápidos', hrefSuffix: '/brain' },
     { title: 'Cómo se juega', sub: 'Aprende las reglas en un minuto', hrefSuffix: '/how-to-play' },
@@ -486,16 +488,16 @@ const es: DownloadLandingCopy = {
 const ru: DownloadLandingCopy = {
   metaTitle: 'Скачайте LexiClash — Бесплатная словесная игра для Android | Google Play',
   metaDescription:
-    'Скачайте LexiClash бесплатно для Android: быстрая многопользовательская словесная игра с ежедневными испытаниями, тренингом мозга и комнатами на 2-20 игроков. Без платных стен, без регистрации. Получите в Google Play.',
+    `Скачайте LexiClash бесплатно для Android: быстрая многопользовательская словесная игра с ежедневными испытаниями, тренингом мозга и комнатами на 2-${MAX_PLAYERS_PER_ROOM} игроков. Без платных стен, без регистрации. Получите в Google Play.`,
   metaKeywords:
     'игра в слова android, скачать игру в слова, приложение слова бесплатное, многопользовательская словесная игра android, головоломка со словами, богл android, словесная игра google play, word game android',
   ogTitle: 'Скачайте LexiClash — Бесплатная словесная игра для Android',
   ogDescription:
-    'Быстрая многопользовательская словесная игра на вашем рабочем столе. Ежедневные испытания, тренинг мозга, комнаты на 2-20 игроков. Бесплатно в Google Play.',
+    `Быстрая многопользовательская словесная игра на вашем рабочем столе. Ежедневные испытания, тренинг мозга, комнаты на 2-${MAX_PLAYERS_PER_ROOM} игроков. Бесплатно в Google Play.`,
   twitterTitle: 'Скачайте LexiClash для Android — Бесплатная словесная игра',
   twitterDescription: 'Многопользовательские словесные батальи, ежедневные испытания и тренинг мозга. Бесплатно в Google Play.',
 
-  marqueeBadges: ['БЕСПЛАТНО', 'БЕЗ ПЛАТНЫХ СТЕН', '6 ЯЗЫКОВ', '2-20 ИГРОКОВ', 'ЕЖЕДНЕВНЫЕ ИСПЫТАНИЯ', 'В GOOGLE PLAY'],
+  marqueeBadges: ['БЕСПЛАТНО', 'БЕЗ ПЛАТНЫХ СТЕН', '6 ЯЗЫКОВ', `2-${MAX_PLAYERS_PER_ROOM} ИГРОКОВ`, 'ЕЖЕДНЕВНЫЕ ИСПЫТАНИЯ', 'В GOOGLE PLAY'],
   badge: '★ Бесплатно в Google Play ★',
   h1Pre: 'Словесная игра,',
   h1Highlight: 'теперь на вашем рабочем столе.',
@@ -551,7 +553,7 @@ const ru: DownloadLandingCopy = {
 
   relatedHeading: 'Исследуйте игру',
   related: [
-    { title: 'Многопользовательский', sub: 'Словесные батальи в реальном времени, 2-20 игроков', hrefSuffix: '/multiplayer' },
+    { title: 'Многопользовательский', sub: `Словесные батальи в реальном времени, 2-${MAX_PLAYERS_PER_ROOM} игроков`, hrefSuffix: '/multiplayer' },
     { title: 'Ежедневный вызов', sub: 'Новая головоломка со словами каждый день', hrefSuffix: '/daily' },
     { title: 'Тренинг мозга', sub: '5 быстрых когнитивных упражнений', hrefSuffix: '/brain' },
     { title: 'Как играть', sub: 'Выучите правила за минуту', hrefSuffix: '/how-to-play' },

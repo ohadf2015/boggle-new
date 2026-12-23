@@ -4,6 +4,7 @@ import { generatePageMetadata } from '@/lib/seo/generatePageMetadata';
 import { VideoGameJsonLd } from '@/components/seo/VideoGameJsonLd';
 import { FaqJsonLd } from '@/components/showcase3d/FaqJsonLd';
 import { loadTranslation } from '@/translations/loadTranslation';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 const PATH = '/free-multiplayer-word-game';
 const BASE_URL = 'https://www.lexiclash.live';
@@ -66,7 +67,7 @@ export default async function FreeMultiplayerWordGamePage({ params }: PageProps)
     .filter((f) => f.question && f.answer);
   return (
     <>
-      <VideoGameJsonLd locale={locale} numberOfPlayers={{ minValue: 1, maxValue: 4 }} />
+      <VideoGameJsonLd locale={locale} numberOfPlayers={{ minValue: 1, maxValue: MAX_PLAYERS_PER_ROOM }} />
       <FaqJsonLd items={faq} locale={locale} path={PATH} />
       <Showcase3DClient locale={locale} />
     </>

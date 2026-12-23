@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckList, CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,7 +54,7 @@ const faqs = [
     },
     {
         q: 'Hur många kan spela LexiClash samtidigt?',
-        a: 'Mellan 2 och 20+ spelare i samma rum. Wordfeud är begränsat till 2 spelare per match. LexiClash är byggt för fester, klassrum, kollegor på distans och familjekvällar — alla på samma rutnät.',
+        a: `Mellan 2 och ${MAX_PLAYERS_PER_ROOM} spelare i samma rum. Wordfeud är begränsat till 2 spelare per match. LexiClash är byggt för fester, klassrum, kollegor på distans och familjekvällar — alla på samma rutnät.`,
     },
     {
         q: 'Behöver jag ladda ner en app?',
@@ -118,7 +119,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
         artTone="cyan"
         more={
           <p>
-            LexiClash är något annat: synkront i realtid, 2-20+ spelare på samma rutnät samtidigt, en full match på 60 sekunder. Båda är gratis. Båda är webbläsarvänliga. Men gameplay-känslan är helt olika. Här är den ärliga jämförelsen för svenska ordspelfans.
+            LexiClash är något annat: synkront i realtid, 2-{MAX_PLAYERS_PER_ROOM} spelare på samma rutnät samtidigt, en full match på 60 sekunder. Båda är gratis. Båda är webbläsarvänliga. Men gameplay-känslan är helt olika. Här är den ärliga jämförelsen för svenska ordspelfans.
           </p>
         }
       >
@@ -131,7 +132,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
           rows={[
             ['Speltakt', 'Realtid (synkront)', 'Turbaserat (dagar)'],
             ['Matchlängd', '~60 sekunder', 'Dagar till veckor'],
-            ['Antal spelare per rum', '2 till 20+', '2 (fast)'],
+            ['Antal spelare per rum', `2 till ${MAX_PLAYERS_PER_ROOM}`, '2 (fast)'],
             ['Spelmekanik', 'Hitta ord på delat rutnät', 'Lägg ord på Scrabble-bräda'],
             ['Ordlista', 'SAOL-anpassad', 'SAOL-baserad'],
             ['Konto krävs', 'Nej (valfritt)', 'Ja'],
@@ -171,7 +172,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
           variant="paper"
           items={[
             { title: 'Daglig utmaning i Wordle-stil', body: 'Word Hunt Survival och Daily Buzz — globala dagliga pussel med resultat att dela och streak-uppföljning. Wordfeud har inget motsvarande dagligt format.' },
-            { title: 'Multiplayer för 20+ spelare', body: 'Skapa ett rum, dela koden, få in hela klassen eller hela festen samtidigt på samma rutnät. Wordfeud är begränsat till 1 mot 1.' },
+            { title: `Multiplayer för upp till ${MAX_PLAYERS_PER_ROOM} spelare`, body: 'Skapa ett rum, dela koden, få in hela klassen eller hela festen samtidigt på samma rutnät. Wordfeud är begränsat till 1 mot 1.' },
             { title: 'Klassrumsläge för lärare', body: 'Egna ordlistor från läroplanen, vokabulärduells, lärardashboard med elevernas framsteg. Helt gratis utan elevregistrering. Saknas i Wordfeud.' },
             { title: 'Hjärnträning: 4 övningar på en minut', body: 'Snabbhet, minne, uppmärksamhet och ovanliga ord, i rundor på 60 sekunder. Något sådant finns inte i Wordfeud.' },
             { title: '6 språk i samma app', body: 'Engelska, hebreiska (RTL), svenska, japanska, spanska, ryska. Användbart för språkstudier eller flerspråkiga vänner. Wordfeud fokuserar på nordiska språk var för sig.' },
@@ -234,7 +235,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
               Wordfeud är ett briljant turbaserat ordspel — Sveriges ordspelsklassiker sedan 2010. Om du älskar långsam, taktisk Scrabble-stil mellan en specifik motståndare så finns det inget bättre. Den stora svenska spelarbasen och den välslipade matchningen är reella fördelar.
             </p>
             <p>
-              LexiClash är för dig som vill ha samma ordspelsglädje men i ett snabbare format: 60-sekunders synkrona matcher, 2-20+ spelare i samma rum, ingen nedladdning, klassrumsläge, daglig utmaning. Det är inte ett ersättning för Wordfeud — det är ett komplement för andra tillfällen. Wordfeud till morgonkaffet, LexiClash till festen.
+              LexiClash är för dig som vill ha samma ordspelsglädje men i ett snabbare format: 60-sekunders synkrona matcher, 2-{MAX_PLAYERS_PER_ROOM} spelare i samma rum, ingen nedladdning, klassrumsläge, daglig utmaning. Det är inte ett ersättning för Wordfeud — det är ett komplement för andra tillfällen. Wordfeud till morgonkaffet, LexiClash till festen.
             </p>
             <p>Båda är gratis. Båda fungerar i Sverige. Båda har svenska ordlistor. Skillnaden är vilken känsla du är ute efter.</p>
           </div>

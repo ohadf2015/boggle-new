@@ -5,8 +5,8 @@
  * string (`?room=X&classroom=true&host=true`). The exit path did not: it
  * stripped those params (see `stripExitParams.ts`) and left the user standing
  * on `/multiplayer`, which without them is the CONSUMER arcade lobby. A teacher
- * who tapped Back mid-lesson landed on "Free Multiplayer Word Game — 2-20
- * Players, 8 Modes, No Signup" with the education shell gone. That is the
+ * who tapped Back mid-lesson landed on the "Free Multiplayer Word
+ * Game" page with the education shell gone. That is the
  * asymmetry (pitfalls class 3): one direction carries the context, the other
  * discards it and then chooses nothing.
  *

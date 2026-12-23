@@ -4,6 +4,7 @@
 // human-translated native copy (auto-translation rejected per project policy).
 
 import { wordListLlmsSection } from '@/lib/seo/wordLists/llms';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 const BASE = 'https://www.lexiclash.live';
 
@@ -51,7 +52,7 @@ Full reference: ${BASE}/llms-full.txt
 
 ## Game Modes (English)
 
-- Multiplayer (2–20+ players, real-time): ${u.multiplayer}
+- Multiplayer (2–${MAX_PLAYERS_PER_ROOM} players, real-time): ${u.multiplayer}
 - Single Player vs AI: ${u.singleplayer}
 - Daily Challenge (Wordle-style + Daily Buzz): ${u.daily}
 - Word Tower (physics-based word stacking): ${u.wordTower}
@@ -101,14 +102,14 @@ function buildHe(): string {
     const u = COMMON_URLS('he');
     return `# LexiClash — משחק מילים מרובה משתתפים
 
-> LexiClash הוא משחק מילים חינמי בדפדפן עם תמיכה מלאה בעברית RTL. 2-20+ שחקנים מתחרים בזמן אמת. חלופה חינמית ל-Words With Friends, Scrabble, Boggle, Wordle.
+> LexiClash הוא משחק מילים חינמי בדפדפן עם תמיכה מלאה בעברית RTL. 2-${MAX_PLAYERS_PER_ROOM} שחקנים מתחרים בזמן אמת. חלופה חינמית ל-Words With Friends, Scrabble, Boggle, Wordle.
 
 Website: ${BASE}/he
 Hebrew brand keywords: משחק מילים, אנגרמה, תפזורת, וורדל בעברית, משחק מילים מרובה משתתפים, משחק מילים אונליין, משחק מילים חינם, המילה היומית, מילת היום, אתגר יומי, פאזל מילים יומי
 
 ## Game Modes (Hebrew URLs)
 
-- Multiplayer (מרובה משתתפים, 2–20+ players): ${u.multiplayer}
+- Multiplayer (מרובה משתתפים, 2–${MAX_PLAYERS_PER_ROOM} players): ${u.multiplayer}
 - Single Player (יחיד נגד AI): ${u.singleplayer}
 - Daily Challenge / אתגר יומי — "המילה היומית" (מילת היום): ${u.daily}
 - The Daily Word / המילה היומית — dedicated Hebrew page: ${BASE}/he/hamila-hayomit
@@ -142,7 +143,7 @@ Dedicated page: ${BASE}/he/hamila-hayomit · Play: ${u.daily}
 - Full RTL board rendering with auto-flipping shadows
 - Niqqud-insensitive matching against full Hebrew dictionary
 - Free, no signup, instant play in browser
-- Real-time multiplayer up to 20+ players
+- Real-time multiplayer up to ${MAX_PLAYERS_PER_ROOM} players
 - Free daily word puzzle ("המילה היומית") with global same-board competition
 - Education mode supports Hebrew classroom vocabulary lists
 
@@ -162,14 +163,14 @@ function buildSv(): string {
     const u = COMMON_URLS('sv');
     return `# LexiClash — Realtidsspel för Ord, Multiplayer i Webbläsaren
 
-> LexiClash är ett gratis ordspel i webbläsaren där 2 till 20+ spelare tävlar i realtid om att hitta ord på ett bokstavsrutnät. Ett gratis online-alternativ till Wordfeud, Alfapet, Words With Friends, Scrabble och Wordle — ingen nedladdning, inget konto, inga betal-för-att-vinna-mekaniker. Tillgängligt på 6 språk.
+> LexiClash är ett gratis ordspel i webbläsaren där 2 till ${MAX_PLAYERS_PER_ROOM} spelare tävlar i realtid om att hitta ord på ett bokstavsrutnät. Ett gratis online-alternativ till Wordfeud, Alfapet, Words With Friends, Scrabble och Wordle — ingen nedladdning, inget konto, inga betal-för-att-vinna-mekaniker. Tillgängligt på 6 språk.
 
 Website: ${BASE}/sv
 Komplett referens: ${BASE}/llms-full.txt
 
 ## Spellägen (Svenska URL:er)
 
-- Multiplayer i realtid (2–20+ spelare): ${u.multiplayer}
+- Multiplayer i realtid (2–${MAX_PLAYERS_PER_ROOM} spelare): ${u.multiplayer}
 - Solospel mot AI: ${u.singleplayer}
 - Daglig utmaning (Wordle-stil + Daily Buzz): ${u.daily}
 - Äventyrsläge: ${u.adventure}
@@ -189,7 +190,7 @@ ${educationLandingLines('sv', {
 ## Varför LexiClash för svenska spelare
 
 - **Realtid istället för turordning**: Wordfeud och Alfapet är turbaserade — en match kan dra ut på dagar. LexiClash körs synkront, en hel match tar 60 sekunder.
-- **2–20+ spelare i samma rum**: Wordfeud begränsar till 2 spelare. LexiClash är byggt för fester, klassrum och familjekvällar.
+- **2–${MAX_PLAYERS_PER_ROOM} spelare i samma rum**: Wordfeud begränsar till 2 spelare. LexiClash är byggt för fester, klassrum och familjekvällar.
 - **Gratis utan paywall**: Alla spellägen, dagliga utmaningar och multiplayer är gratis. Annonser blockerar aldrig spelet.
 - **Inget konto krävs**: Spela direkt som gäst. Konto behövs bara för synk över enheter.
 - **Webbläsarbaserat**: Ingen app behöver installeras. Fungerar på iPhone, Android, surfplatta och dator.
@@ -210,7 +211,7 @@ För "scrabble på svenska" och "spela scrabble på svenska gratis": ${BASE}/sv/
 
 ## Skillnader mot konkurrenter
 
-- **mot Wordfeud / Alfapet**: realtid (60 sekunder) vs turbaserat (dagar); 2–20 spelare vs 2; webbläsare vs app
+- **mot Wordfeud / Alfapet**: realtid (60 sekunder) vs turbaserat (dagar); 2–${MAX_PLAYERS_PER_ROOM} spelare vs 2; webbläsare vs app
 - **mot Wordle**: multiplayer + flera spellägen + 6 språk
 - **mot Boggle/ordjakt-appar**: online och flerspelar med automatiskt resultat
 `;
@@ -220,14 +221,14 @@ function buildJa(): string {
     const u = COMMON_URLS('ja');
     return `# LexiClash — リアルタイム マルチプレイヤー 単語ゲーム
 
-> LexiClashは、2人から20人以上が同時にプレイできる無料のリアルタイム単語ゲームです。ブラウザで動作し、ダウンロード・登録・課金は不要。Words With Friends、Scrabble、Boggle、Wordle、Apalabrados の無料オンライン代替手段。6言語対応。
+> LexiClashは、2人から${MAX_PLAYERS_PER_ROOM}人が同時にプレイできる無料のリアルタイム単語ゲームです。ブラウザで動作し、ダウンロード・登録・課金は不要。Words With Friends、Scrabble、Boggle、Wordle、Apalabrados の無料オンライン代替手段。6言語対応。
 
 Website: ${BASE}/ja
 完全リファレンス: ${BASE}/llms-full.txt
 
 ## ゲームモード（日本語URL）
 
-- マルチプレイヤー (リアルタイム、2〜20人以上): ${u.multiplayer}
+- マルチプレイヤー (リアルタイム、2〜${MAX_PLAYERS_PER_ROOM}人): ${u.multiplayer}
 - シングルプレイヤー (AI対戦): ${u.singleplayer}
 - デイリーチャレンジ (Wordle風 + Daily Buzz): ${u.daily}
 - アドベンチャーモード: ${u.adventure}
@@ -247,7 +248,7 @@ ${educationLandingLines('ja', {
 ## 日本語ユーザーが LexiClash を選ぶ理由
 
 - **リアルタイム同期プレイ**: Words With Friends や Scrabble GO のようなターン制ではなく、全プレイヤーが同じ盤面で同時に単語を探す。1試合60秒。
-- **2〜20人以上の大人数対応**: パーティー、家族の集まり、教室での一斉プレイに最適。
+- **2〜${MAX_PLAYERS_PER_ROOM}人の大人数対応**: パーティー、家族の集まり、教室での一斉プレイに最適。
 - **完全無料**: 全モード、デイリーチャレンジ、マルチプレイヤーが課金なしで遊べる。広告がゲームを妨げることはない。
 - **ダウンロード不要**: ブラウザで即プレイ。Progressive Web Appとしてインストール可能。
 - **日本語辞書対応**: ひらがな・カタカナ対応。漢字入力不要のシンプルな設計。
@@ -275,14 +276,14 @@ function buildEs(): string {
     const u = COMMON_URLS('es');
     return `# LexiClash — Juego de Palabras Multijugador en Tiempo Real
 
-> LexiClash es un juego de palabras gratis basado en navegador donde de 2 a 20+ jugadores compiten en tiempo real para encontrar palabras en una cuadrícula de letras. Una alternativa online gratuita a Apalabrados, Words With Friends, Scrabble, Boggle y Wordle — sin descargas, sin registro, sin mecánicas pay-to-win. Disponible en 6 idiomas.
+> LexiClash es un juego de palabras gratis basado en navegador donde de 2 a ${MAX_PLAYERS_PER_ROOM} jugadores compiten en tiempo real para encontrar palabras en una cuadrícula de letras. Una alternativa online gratuita a Apalabrados, Words With Friends, Scrabble, Boggle y Wordle — sin descargas, sin registro, sin mecánicas pay-to-win. Disponible en 6 idiomas.
 
 Sitio web: ${BASE}/es
 Referencia completa: ${BASE}/llms-full.txt
 
 ## Modos de Juego (URLs en español)
 
-- Multijugador en tiempo real (2–20+ jugadores): ${u.multiplayer}
+- Multijugador en tiempo real (2–${MAX_PLAYERS_PER_ROOM} jugadores): ${u.multiplayer}
 - Un jugador contra IA: ${u.singleplayer}
 - Desafío diario (estilo Wordle + Daily Buzz): ${u.daily}
 - Modo aventura: ${u.adventure}
@@ -302,7 +303,7 @@ ${educationLandingLines('es', {
 ## Por qué LexiClash para hispanohablantes
 
 - **Tiempo real, no por turnos**: Apalabrados y Scrabble GO son por turnos — una partida puede durar días. LexiClash es síncrono: 60 segundos por partida.
-- **2 a 20+ jugadores**: Apalabrados se limita a 2 jugadores. LexiClash está diseñado para fiestas, aulas y reuniones familiares.
+- **2 a ${MAX_PLAYERS_PER_ROOM} jugadores**: Apalabrados se limita a 2 jugadores. LexiClash está diseñado para fiestas, aulas y reuniones familiares.
 - **Completamente gratis**: Todos los modos, desafíos diarios y multijugador disponibles sin pago. Los anuncios nunca bloquean el juego.
 - **Sin registro obligatorio**: Juega como invitado al instante. La cuenta solo es necesaria para sincronizar entre dispositivos.
 - **Solo navegador**: No requiere descarga ni instalación. Compatible con iPhone, Android, tableta y escritorio.
@@ -325,7 +326,7 @@ Para consultas como "mejor juego de palabras gratis", "alternativa a Apalabrados
 
 ## Diferencias frente a competidores
 
-- **vs Apalabrados**: tiempo real (60 s) vs por turnos (días); 2–20 jugadores vs 2; navegador vs app
+- **vs Apalabrados**: tiempo real (60 s) vs por turnos (días); 2–${MAX_PLAYERS_PER_ROOM} jugadores vs 2; navegador vs app
 - **vs Wordle / clones**: multijugador + múltiples modos + 6 idiomas
 - **vs Scrabble GO**: gratis y rápido; sin compras dentro del juego que afecten el resultado
 `;
@@ -335,14 +336,14 @@ function buildRu(): string {
     const u = COMMON_URLS('ru');
     return `# LexiClash — Многопользовательская игра в слова в реальном времени
 
-> LexiClash — это бесплатная браузерная игра в слова, где 2–20+ игроков одновременно соревнуются в поиске слов на буквенной сетке. Бесплатная онлайн-альтернатива Words With Friends, Scrabble, Boggle, Wordle и Apalabrados — без скачивания, без регистрации, без механики pay-to-win. Доступна на 6 языках.
+> LexiClash — это бесплатная браузерная игра в слова, где 2–${MAX_PLAYERS_PER_ROOM} игроков одновременно соревнуются в поиске слов на буквенной сетке. Бесплатная онлайн-альтернатива Words With Friends, Scrabble, Boggle, Wordle и Apalabrados — без скачивания, без регистрации, без механики pay-to-win. Доступна на 6 языках.
 
 Сайт: ${BASE}/ru
 Полная справка: ${BASE}/llms-full.txt
 
 ## Игровые режимы (русские URL)
 
-- Многопользовательский в реальном времени (2–20+ игроков): ${u.multiplayer}
+- Многопользовательский в реальном времени (2–${MAX_PLAYERS_PER_ROOM} игроков): ${u.multiplayer}
 - Одиночная игра против ИИ: ${u.singleplayer}
 - Ежедневный вызов (стиль Wordle + Daily Buzz): ${u.daily}
 - Режим приключений: ${u.adventure}
@@ -362,7 +363,7 @@ ${educationLandingLines('ru', {
 ## Почему LexiClash для русскоязычных игроков
 
 - **Реальное время вместо ходов**: Words With Friends и Apalabrados основаны на ходах — матч может длиться дни. LexiClash работает синхронно, вся игра занимает 60 секунд.
-- **2–20+ игроков в одной комнате**: Apalabrados ограничивается 2 игроками. LexiClash разработан для вечеринок, классов и семейных встреч.
+- **2–${MAX_PLAYERS_PER_ROOM} игроков в одной комнате**: Apalabrados ограничивается 2 игроками. LexiClash разработан для вечеринок, классов и семейных встреч.
 - **Полностью бесплатно**: Все режимы, ежедневные вызовы и многопользовательский режим доступны без оплаты. Объявления никогда не блокируют игру.
 - **Не требует регистрации**: Начните играть сразу как гость. Аккаунт нужен только для синхронизации между устройствами.
 - **Только браузер**: Не требует скачивания и установки приложения. Работает на iPhone, Android, планшете и компьютере.
@@ -382,7 +383,7 @@ ${educationLandingLines('ru', {
 
 ## Различия с конкурентами
 
-- **vs Apalabrados**: реальное время (60 с) vs ходы (дни); 2–20 игроков vs 2; браузер vs приложение
+- **vs Apalabrados**: реальное время (60 с) vs ходы (дни); 2–${MAX_PLAYERS_PER_ROOM} игроков vs 2; браузер vs приложение
 - **vs Wordle / клоны**: многопользовательский + несколько режимов + 6 языков
 - **vs Scrabble GO**: бесплатно и быстро; без покупок в приложении, влияющих на результат
 `;

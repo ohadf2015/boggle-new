@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckList, CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const revalidate = 86400;
 
@@ -70,7 +71,7 @@ const faqs = [
   },
   {
     q: '¿Qué modos de juego tiene LexiClash?',
-    a: 'Tiene de todo: modo solo contra bots con IA, multijugador en tiempo real con hasta 20 jugadores, desafío diario donde todo el mundo juega el mismo tablero, modo aventura con jefes y upgrades, y entrenamientos para mejorar tu vocabulario. Mucho más que adivinar una palabra de 5 letras.',
+    a: `Tiene de todo: modo solo contra bots con IA, multijugador en tiempo real con hasta ${MAX_PLAYERS_PER_ROOM} jugadores, desafío diario donde todo el mundo juega el mismo tablero, modo aventura con jefes y upgrades, y entrenamientos para mejorar tu vocabulario. Mucho más que adivinar una palabra de 5 letras.`,
   },
   {
     q: '¿LexiClash es mejor que Wordle para practicar vocabulario?',
@@ -131,7 +132,7 @@ export default async function LexiClashContraWordlePage({ params }: PageProps) {
           columns={['Característica', 'LexiClash', 'Wordle']}
           rows={[
             ['Partidas por día', 'Ilimitadas', '1 por día'],
-            ['Multijugador', '✓ Tiempo real (2-20+ jugadores)', '✗ Solo individual'],
+            ['Multijugador', `✓ Tiempo real (2-${MAX_PLAYERS_PER_ROOM} jugadores)`, '✗ Solo individual'],
             ['Precio', 'Gratis, sin anuncios molestos', 'Gratis (con anuncios en NYT)'],
             ['Mecánica', 'Conectar letras en grilla', 'Adivinar palabra de 5 letras'],
             ['Desafío diario', '✓ Mismo tablero para todos', '✓ Misma palabra para todos'],

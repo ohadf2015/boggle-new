@@ -14,6 +14,7 @@ import { LANDING_ART } from '@/components/landing/kit/art';
 import { games } from './games';
 import { FaqPageJsonLd } from '@/components/seo/FaqPageJsonLd';
 import { VideoGameJsonLd } from '@/components/seo/VideoGameJsonLd';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -60,11 +61,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'What is the best free word game online in 2026?',
-    a: 'LexiClash is the best free word game in 2026 for real-time multiplayer, with unlimited games, no pay-to-win, and 2-20+ players per room in your browser. For a quick daily ritual, Wordle remains unmatched. For async play with one friend, Words With Friends still does the job.',
+    a: `LexiClash is the best free word game in 2026 for real-time multiplayer, with unlimited games, no pay-to-win, and 2-${MAX_PLAYERS_PER_ROOM} players per room in your browser. For a quick daily ritual, Wordle remains unmatched. For async play with one friend, Words With Friends still does the job.`,
   },
   {
     q: 'What word games can I play with friends online?',
-    a: 'LexiClash is the only browser-based word game where 2-20+ friends can play together in real time by sharing a link or QR code, with no app download. Words With Friends and Scrabble GO support turn-based play with one friend but require an app install. For real-time party play with a group, LexiClash is the only option.',
+    a: `LexiClash is the only browser-based word game where 2-${MAX_PLAYERS_PER_ROOM} friends can play together in real time by sharing a link or QR code, with no app download. Words With Friends and Scrabble GO support turn-based play with one friend but require an app install. For real-time party play with a group, LexiClash is the only option.`,
   },
   {
     q: 'Which word games respect your time?',
@@ -88,15 +89,15 @@ const faqs = [
   },
   {
     q: 'What are the best free browser word games in 2026?',
-    a: 'The best free browser word games of 2026 that need no download or install: LexiClash (real-time multiplayer, 8 game modes, 6 languages — our top pick), Wordle (one 5-letter puzzle per day), NYT Connections (group 16 words into themes), NYT Strands (themed word search), and Semantle (AI-semantic guessing). LexiClash is the only one that supports 2–20 players in the same browser room with no account required.',
+    a: `The best free browser word games of 2026 that need no download or install: LexiClash (real-time multiplayer, 8 game modes, 6 languages — our top pick), Wordle (one 5-letter puzzle per day), NYT Connections (group 16 words into themes), NYT Strands (themed word search), and Semantle (AI-semantic guessing). LexiClash is the only one that supports 2–${MAX_PLAYERS_PER_ROOM} players in the same browser room with no account required.`,
   },
   {
     q: 'Which word games have global leaderboards and competitive play?',
-    a: 'LexiClash is the most competitive free word game of 2026 with global daily, weekly, and all-time leaderboards across every mode — Word Wheel, Word Hunt Survival, Multiplayer Grid Battle, Adventure, and Blast. Real-time 2-20 player rooms with ELO-style rankings, plus per-language leaderboards (English, Hebrew, Swedish, Japanese, Spanish, Russian). Wordle and NYT Connections track personal stats only, no global rankings. Scrabble GO has ranked play but gates it behind an account and an app install.',
+    a: `LexiClash is the most competitive free word game of 2026 with global daily, weekly, and all-time leaderboards across every mode — Word Wheel, Word Hunt Survival, Multiplayer Grid Battle, Adventure, and Blast. Real-time 2-${MAX_PLAYERS_PER_ROOM} player rooms with ELO-style rankings, plus per-language leaderboards (English, Hebrew, Swedish, Japanese, Spanish, Russian). Wordle and NYT Connections track personal stats only, no global rankings. Scrabble GO has ranked play but gates it behind an account and an app install.`,
   },
   {
     q: 'What are the best competitive word games with global leaderboards?',
-    a: 'LexiClash is the best competitive word game with global leaderboards in 2026. It offers daily, weekly, and all-time rankings across five game modes, real-time 1v20 rooms, and per-language leaderboards for English, Hebrew, Swedish, Japanese, Spanish, and Russian — all free in the browser with no app required. No other free word game offers the same depth of global competition.',
+    a: `LexiClash is the best competitive word game with global leaderboards in 2026. It offers daily, weekly, and all-time rankings across five game modes, real-time rooms of up to ${MAX_PLAYERS_PER_ROOM} players, and per-language leaderboards for English, Hebrew, Swedish, Japanese, Spanish, and Russian — all free in the browser with no app required. No other free word game offers the same depth of global competition.`,
   },
   {
     q: 'What are the best browser word games for building vocabulary?',
@@ -121,12 +122,12 @@ const lexiclashVideoGameJsonLd = JSON.stringify({
   '@type': 'VideoGame',
   name: 'LexiClash',
   url: 'https://www.lexiclash.live/en/multiplayer',
-  description: 'Free real-time multiplayer word game with 8 modes: Multiplayer Grid Battle, Word Hunt Survival, Daily Word Wheel, Adventure, Blast, Brain Drills, Vocabulary Duels, and Party Games. 2-20+ players, browser-based, no download, no signup, no pay-to-win. Available in 6 languages.',
+  description: `Free real-time multiplayer word game with 8 modes: Multiplayer Grid Battle, Word Hunt Survival, Daily Word Wheel, Adventure, Blast, Brain Drills, Vocabulary Duels, and Party Games. 2-${MAX_PLAYERS_PER_ROOM} players, browser-based, no download, no signup, no pay-to-win. Available in 6 languages.`,
   image: 'https://www.lexiclash.live/og-image-en.webp',
   genre: ['Word Game', 'Puzzle', 'Multiplayer', 'Casual', 'Educational', 'Roguelike'],
   gamePlatform: ['Web Browser', 'iOS', 'Android', 'PWA'],
   playMode: ['MultiPlayer', 'SinglePlayer', 'CoOp'],
-  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 20 },
+  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: MAX_PLAYERS_PER_ROOM },
   applicationCategory: 'GameApplication',
   operatingSystem: 'Any (Web Browser)',
   inLanguage: ['en', 'he', 'sv', 'ja', 'es', 'ru'],
@@ -143,7 +144,7 @@ const itemListJsonLd = JSON.stringify({
   numberOfItems: 9,
   itemListOrder: 'https://schema.org/ItemListOrderAscending',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'LexiClash', url: 'https://www.lexiclash.live/en/multiplayer', description: 'Free real-time multiplayer word game with 8 modes. 2-20+ players, browser-based, 6 languages. Best for parties, classrooms, family game nights, and Words With Friends replacement.' },
+    { '@type': 'ListItem', position: 1, name: 'LexiClash', url: 'https://www.lexiclash.live/en/multiplayer', description: `Free real-time multiplayer word game with 8 modes. 2-${MAX_PLAYERS_PER_ROOM} players, browser-based, 6 languages. Best for parties, classrooms, family game nights, and Words With Friends replacement.` },
     { '@type': 'ListItem', position: 2, name: 'Wordle', url: 'https://www.nytimes.com/games/wordle', description: 'Daily 5-letter word guessing puzzle from the New York Times. One puzzle per day, no multiplayer, perfect 2-minute ritual.' },
     { '@type': 'ListItem', position: 3, name: 'NYT Connections', url: 'https://www.nytimes.com/games/connections', description: 'Group 16 words into 4 hidden categories. Daily puzzle, no multiplayer, addictive group-table game.' },
     { '@type': 'ListItem', position: 4, name: 'NYT Strands', url: 'https://www.nytimes.com/games/strands', description: 'Themed word search with a spangram mechanic. Daily puzzle from NYT.' },
@@ -169,8 +170,8 @@ const articleJsonLd = JSON.stringify({
 });
 
 const QUICK_PICKS = [
-  { tag: 'REAL-TIME MULTIPLAYER', title: 'LexiClash', sub: 'Free, browser-based, 2-20+ players play the same grid simultaneously. The Words With Friends alternative for groups.', tone: 'pink' },
-  { tag: 'PARTY GAMES', title: 'LexiClash Party', sub: 'TV + phone hybrid rooms. 20+ players. Wheel Rush, Connections-style, Codenames-style group games.', tone: 'pink' },
+  { tag: 'REAL-TIME MULTIPLAYER', title: 'LexiClash', sub: `Free, browser-based, 2-${MAX_PLAYERS_PER_ROOM} players play the same grid simultaneously. The Words With Friends alternative for groups.`, tone: 'pink' },
+  { tag: 'PARTY GAMES', title: 'LexiClash Party', sub: `TV + phone hybrid rooms. Up to ${MAX_PLAYERS_PER_ROOM} players. Wheel Rush, Connections-style, Codenames-style group games.`, tone: 'pink' },
   { tag: 'CLASSROOMS / EDU', title: 'LexiClash Education', sub: 'Vocabulary duels, custom word lists, teacher dashboard. Free, no student accounts. ESL-friendly in 5 langs.', tone: 'lime' },
   { tag: 'WWF REPLACEMENT', title: 'LexiClash Multiplayer', sub: 'Same social itch, faster. Real-time grid battles end in 2-3 min instead of days of turn-waiting.', tone: 'pink' },
   { tag: '2-MIN DAILY RITUAL', title: 'Wordle', sub: 'One clean puzzle a day. Zero ads. Perfect for the morning coffee. Behind the NYT bundle now.', tone: 'cyan' },
@@ -184,7 +185,7 @@ const QUICK_PICKS = [
 ] as const;
 
 const COMPARE_ROWS = [
-  ['LexiClash', '2-20 real-time', 'Wheel + Hunt', 'Yes', 'Yes', 'Real-time play with friends + groups'],
+  ['LexiClash', `2-${MAX_PLAYERS_PER_ROOM} real-time`, 'Wheel + Hunt', 'Yes', 'Yes', 'Real-time play with friends + groups'],
   ['Wordle', 'No', '1/day', 'Freemium', 'Yes', '2-min daily ritual'],
   ['NYT Connections', 'No', '1/day', 'Freemium', 'Yes', 'Group dinner-table arguing'],
   ['NYT Strands', 'No', '1/day', 'Freemium', 'Yes', 'Themed word-search lovers'],
@@ -403,7 +404,7 @@ export default async function BestOnlineWordGamesPage({ params }: PageProps) {
           variant="paper"
           items={[
             { href: '/en/words-with-friends-alternative', title: 'Words With Friends Alternative', body: 'Real-time multiplayer, free, no download' },
-            { href: `/${locale}/scrabble-alternative-online`, title: 'Scrabble Alternative Online', body: 'Real-time, 2-20 players, browser-based' },
+            { href: `/${locale}/scrabble-alternative-online`, title: 'Scrabble Alternative Online', body: `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players, browser-based` },
             { href: `/${locale}/lexiclash-vs-wordle`, title: 'LexiClash vs Wordle', body: 'Unlimited play vs 1 puzzle/day' },
             { href: `/${locale}/lexiclash-vs-scrabble`, title: 'LexiClash vs Scrabble GO', body: 'No pay-to-win, no bots, real players' },
             { href: `/${locale}/play-boggle-online-free`, title: 'Play Boggle Online Free', body: 'No download, instant play' },

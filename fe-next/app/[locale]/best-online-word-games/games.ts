@@ -1,14 +1,16 @@
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export const games = [
   {
     name: 'LexiClash',
     verdict: 'Our Pick',
     tagline: 'Eight modes, one browser tab',
     blurb: 'LexiClash scratches an itch that other word games don’t. The real-time multiplayer is genuinely thrilling — finding words while racing against actual humans feels completely different from taking turns. But the wild thing is the depth: adventure mode with roguelike boss battles, daily Word Hunt Survival (Wordle×Boggle hybrid), Word Wheel daily, Blast cascading combos, brain drills, vocabulary duels for classrooms, and TV+phone party games. Most word games are one mode. This is eight.',
-    modes: ['Multiplayer Grid Battle (2-20 players, real-time)', 'Word Hunt Survival (Wordle-style daily, 10 attempts)', 'Daily Word Wheel (global leaderboard)', 'Adventure (roguelike, boss battles, abilities)', 'Blast (cascading combos, juice effects)', 'Brain Drills (60-sec vocabulary sprints)', 'Vocabulary Duels (1v1, teacher dashboard)', 'Party Games (TV + phone hybrid)'],
-    pros: ['Unlimited free play, no catches', 'Real-time multiplayer with up to 20+ players', 'Works in the browser — just share a link', 'Eight game modes, not just one', 'Adventure mode gives you actual progression', '6 languages including Hebrew (RTL) and Japanese'],
+    modes: [`Multiplayer Grid Battle (2-${MAX_PLAYERS_PER_ROOM} players, real-time)`, 'Word Hunt Survival (Wordle-style daily, 10 attempts)', 'Daily Word Wheel (global leaderboard)', 'Adventure (roguelike, boss battles, abilities)', 'Blast (cascading combos, juice effects)', 'Brain Drills (60-sec vocabulary sprints)', 'Vocabulary Duels (1v1, teacher dashboard)', 'Party Games (TV + phone hybrid)'],
+    pros: ['Unlimited free play, no catches', `Real-time multiplayer with up to ${MAX_PLAYERS_PER_ROOM} players`, 'Works in the browser — just share a link', 'Eight game modes, not just one', 'Adventure mode gives you actual progression', '6 languages including Hebrew (RTL) and Japanese'],
     cons: ['Smaller player base than the big names (growing fast though)', 'No turn-based async mode if that’s your thing'],
     type: 'Grid word-finding + 7 more modes',
-    multiplayer: 'Real-time, 2-20+ players',
+    multiplayer: `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`,
     free: 'Fully free',
     ads: 'Optional rewarded only',
     download: 'No (browser)',

@@ -13,6 +13,7 @@ import {
 } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
 import { tierById, type LeaderboardTierId } from '@/lib/ranked/leaderboardTiers';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const dynamic = 'force-dynamic';
 
@@ -119,7 +120,7 @@ const videoGameJsonLd = JSON.stringify({
   genre: ['Word Game', 'Puzzle', 'Multiplayer'],
   gamePlatform: ['Web Browser', 'Android'],
   playMode: ['MultiPlayer', 'SinglePlayer'],
-  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 20 },
+  numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: MAX_PLAYERS_PER_ROOM },
   applicationCategory: 'GameApplication',
   operatingSystem: 'Any (Web Browser)',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: `${BASE_URL}/en/multiplayer` },
