@@ -45,6 +45,7 @@ import { isRankedMatchmakingEnabled, type RankedMatchTicket, isRankedMatchTicket
 import { tryReclaimClassroomHostSeat } from './classroomGameHostReclaim';
 import { inClassroomElsewhere } from './classroomHostElsewhere';
 import { parkSameConnectionGhost } from './sameConnectionGhost';
+import { someoneMayReturn } from './droppedSeats.js';
 import { decideClassroomHost } from './classroomHostGate.js';
 import { validatePayload, createGameSchema } from '../utils/socketValidation.js';
 import { stopAllBots } from '../modules/botManager.js';
@@ -338,7 +339,7 @@ export async function handleExistingAuthConnection(
   } else {
     removeUserFromGame(existingConnection.gameCode, existingConnection.username);
 
-    if (isRoomEmpty(existingConnection.gameCode)) {
+    if (isRoomEmpty(existingConnection.gameCode) && !someoneMayReturn(getGame(existingConnection.gameCode), existingConnection.username)) {
       logger.info('SOCKET', `Old room ${existingConnection.gameCode} is empty after player switch - closing immediately`);
       clearGameTimer(existingConnection.gameCode);
       stopAllBots(existingConnection.gameCode);

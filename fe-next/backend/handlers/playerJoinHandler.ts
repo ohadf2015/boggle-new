@@ -27,7 +27,7 @@ import {
   LOBBY_ROOM
 } from '../utils/socketHelpers.js';
 
-import { isConnectedTo } from './droppedSeats.js';
+import { dropOtherSeat, ownsSeat } from './droppedSeats.js';
 import { cancelAutoStartCountdown } from '../modules/lobbyAutoStart.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
@@ -219,19 +219,12 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // normalised above (auth id / guest-token hash map back to their own seat), so a
     // mismatch here is a second student typing a taken name, who would otherwise
     // inherit the first one's score and silence their words.
-    // A seat goes back only to its account, its guest token or the connection already on it: a name
-    // alone would hand over the seat, host controls included. A seat with neither goes back by name only
-    // once its connection is gone, and never when it is the host's or a bot's.
     const seated = game.users[username];
     const friendsRoom = !seat.game && !game.isClassroom;
     if (
       seated &&
       seated.socketId !== socket.id &&
-      (seated.isBot || (seated.authUserId
-        ? seated.authUserId !== authUserId
-        : seated.guestTokenHash
-          ? seated.guestTokenHash !== guestTokenHash
-          : username === game.hostUsername || isConnectedTo(io, gameCode, seated.socketId)))
+      !ownsSeat(io, game, username, { authUserId, guestTokenHash })
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });
@@ -308,6 +301,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
     // Handle reconnection
     if (existingSocketId || game.users[username]) {
+      dropOtherSeat(socket, game, gameCode, username);
       handleReconnection(io, socket, game, gameCode, username, authUserId, guestTokenHash);
       return;
     }
@@ -380,7 +374,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     }).catch(() => {}); // Swallow errors - never block game flow
   };
   // A throw used to leave the client waiting out its 10s join timeout with no answer.
-  // One at a time: a client sends two on a reconnect, and in open pages of the previous release only the first carries the guest token.
+  // One at a time: a client sends two on a reconnect.
   let previous: Promise<void> = Promise.resolve();
   socket.on('join', (data: JoinGamePayload) => {
     previous = previous.then(() => handlePlayerJoin(data)).catch((error: unknown) => {

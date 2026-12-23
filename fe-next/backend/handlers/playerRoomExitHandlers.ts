@@ -40,6 +40,7 @@ import { isInProgress } from '../utils/gameStateMachine.js';
 import { handleLateJoin } from './playerReconnectHandler';
 import { ensurePlayerState } from './playerDataInit';
 import { removeMidRoundLeaver } from './midRoundLeave.js';
+import { someoneMayReturn } from './droppedSeats.js';
 import { sessionEndedNotice } from './classroomSessionEndedNotice';
 import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
 import { emitClassroomContext } from '../modules/classroomGameContext.js';
@@ -106,7 +107,7 @@ export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void
     socket.emit('leftRoom', { success: true });
 
     // Check if room is now empty and close it immediately
-    if (isRoomEmpty(gameCode)) {
+    if (isRoomEmpty(gameCode) && !someoneMayReturn(game, username)) {
       logger.info('SOCKET', `Room ${gameCode} is empty after ${username} left - closing immediately`);
       clearGameTimer(gameCode);
       cleanupGameBots(gameCode);
@@ -120,9 +121,12 @@ export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void
     if (isLeavingUserHost) {
       // Same rule as a host disconnect: a classroom, ranked or tournament seat is never handed to another player.
       const skipTransfer = game.isClassroom || game.isRanked || !!game.tournamentId;
-      const nextHost = skipTransfer ? null : getNextEligibleHost(gameCode, username);
+      // With everyone else away, one of them gets the role; expireHost moves it on if somebody else is back first.
+      const nextHost = skipTransfer ? null : getNextEligibleHost(gameCode, username)
+        ?? Object.keys(game.users).find((name) => !game.users[name].isBot);
       if (nextHost) {
-        const transferResult = transferHost(gameCode, nextHost);
+        timerManager.clearTimer(`reconnect:${gameCode}:${nextHost}`);
+        const transferResult = transferHost(gameCode, nextHost, true);
         if (transferResult.success) {
           logger.info('SOCKET', `Host transferred in game ${gameCode}: ${username} -> ${nextHost} (explicit leave)`);
 

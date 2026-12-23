@@ -18,7 +18,8 @@ import {
 import { volatileBroadcastToRoom, getGameRoom } from '../utils/socketHelpers.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import { removeAwayPlayers } from './kickHandler.js';
-import { releaseExpiredSeats } from './droppedSeats.js';
+import { isConnectedTo, releaseExpiredSeats } from './droppedSeats.js';
+import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import logger from '../utils/logger.js';
 import { validatePayload, presenceUpdateSchema } from '../utils/socketValidation.js';
 
@@ -101,7 +102,13 @@ function registerPresenceHandlers(io: Server, socket: Socket): void {
     const gameCode = getGameBySocketId(socket.id);
     const username = getUsernameBySocketId(socket.id);
 
-    if (!gameCode || !username) return;
+    if (!gameCode || !username) {
+      const moved = socket.data?.movedSeat as { gameCode: string; username: string } | undefined;
+      const seat = moved && getGame(moved.gameCode)?.users[moved.username];
+      // The page answers this code by joining again with its proof.
+      if (seat && !isConnectedTo(io, moved.gameCode, seat.socketId)) emitError(socket, ErrorCodes.PLAYER_NOT_IN_GAME);
+      return;
+    }
 
     // Older app versions send no payload; they count as on screen.
     updateUserHeartbeat(gameCode, username, data?.hidden === true);

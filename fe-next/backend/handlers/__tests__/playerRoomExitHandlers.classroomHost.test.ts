@@ -82,7 +82,7 @@ describe('leaveRoom — host leaves a lobby with players in it', () => {
   it('Given an ordinary room, When the host leaves, Then host still passes to the next player', () => {
     leave(lobby());
 
-    expect(h.transferHost).toHaveBeenCalledWith('ABC123', 'Ava');
+    expect(h.transferHost).toHaveBeenCalledWith('ABC123', 'Ava', true);
     expect(h.deleteGame).not.toHaveBeenCalled();
   });
 });

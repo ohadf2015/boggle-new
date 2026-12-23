@@ -2,7 +2,7 @@
  * Seats whose connection is gone: how long they are held and who frees them.
  */
 
-import type { Server } from 'socket.io';
+import type { Server, Socket } from 'socket.io';
 import type { Game, GameUser, ActiveRoom } from '@/shared/types';
 import type { GameState } from '../modules/gameState/types.js';
 
@@ -37,6 +37,31 @@ export function isConnectedTo(io: Server, gameCode: string, socketId: string | n
   return (getGameBySocketId(socketId) ?? gameCode) === gameCode;
 }
 
+/** People whose seat is still held keep the room open. */
+export function someoneMayReturn(game: GameState | null | undefined, leaving: string): boolean {
+  return Object.entries(game?.users ?? {}).some(([name, user]) => name !== leaving && user && !user.isBot);
+}
+
+/** Whether the seat goes back to whoever asks for it. A name alone would hand over its score and host controls. */
+export function ownsSeat(io: Server, game: GameState, username: string, proof: { authUserId?: string; guestTokenHash?: string }): boolean {
+  const seat = game.users[username];
+  if (!seat || seat.isBot) return false;
+  if (seat.authUserId) return seat.authUserId === proof.authUserId;
+  if (seat.guestTokenHash && seat.guestTokenHash === proof.guestTokenHash) return true;
+  if (isConnectedTo(io, game.gameCode, seat.socketId)) return false;
+  // Taken before this release (no joinedAt): those pages rejoin with a bare name.
+  if (!seat.joinedAt) return !(seat.guestTokenHash && proof.guestTokenHash);
+  return !seat.guestTokenHash && username !== game.hostUsername;
+}
+
+/** One page has one seat: a page that first joined with only its name got a new one, which goes once it proves its own. */
+export function dropOtherSeat(socket: Socket, game: GameState, gameCode: string, username: string): void {
+  const other = Object.keys(game.users).find((name) => name !== username && game.users[name].socketId === socket.id);
+  if (!other || other === game.hostUsername) return;
+  cleanupPlayerData(game, other);
+  removeUserFromGame(gameCode, other);
+}
+
 function closeRoom(io: Server, gameCode: string): void {
   clearGameTimer(gameCode);
   cleanupGameBots(gameCode);
@@ -64,8 +89,7 @@ export function freeDroppedSeat(io: Server, gameCode: string, username: string, 
   removeUserFromGame(gameCode, username);
 
   // Other dropped players may still be inside their own hold; cleanupEmptyRooms closes a room nobody returns to.
-  const someoneMayReturn = Object.entries(game.users).some(([name, u]) => name !== username && u && !u.isBot);
-  if (isRoomEmpty(gameCode) && !someoneMayReturn) {
+  if (isRoomEmpty(gameCode) && !someoneMayReturn(game, username)) {
     logger.info('SOCKET', `Room ${gameCode} is empty after ${username} timeout - closing immediately`);
     closeRoom(io, gameCode);
     return;

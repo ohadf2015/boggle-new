@@ -541,8 +541,8 @@ const unbindSocketFromGame = userManager.unbindSocketFromGame;
 const getNextEligibleHost = (gameCode: string, exclude?: string | string[]): string | null =>
   hostManager.getNextEligibleHost(asBase<HostGameBase>(games[gameCode]), exclude);
 
-function transferHost(gameCode: string, newHostUsername: string): TransferHostResult {
-  const result = hostManager.transferHost(asBase<HostGameBase>(games[gameCode]), newHostUsername);
+function transferHost(gameCode: string, newHostUsername: string, mayBeAway = false): TransferHostResult {
+  const result = hostManager.transferHost(asBase<HostGameBase>(games[gameCode]), newHostUsername, mayBeAway);
   // Audit T10 (2026-05-10): use immediate-persist (not debounced 1s) so a
   // crash within the window doesn't leave Redis pointing at the old host.
   // Fire-and-forget — caller flow is sync; persistence error is logged
