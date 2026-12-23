@@ -17,7 +17,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 // first init() below, so its ~374KB stays out of the shared-commons chunk that
 // would otherwise ship on every route. See lib/analytics/lazyPosthog.ts.
 import posthog from '@/lib/analytics/lazyPosthog';
-import type { PostHog } from 'posthog-js';
+import type { CapturedNetworkRequest, PostHog } from 'posthog-js';
 import { onConsentChange, hasConsent } from '@/utils/cookieConsent';
 import { armActivationCapture, stashPendingActivation, takePendingActivation } from '@/utils/activationGate';
 import {
@@ -116,7 +116,7 @@ function initPostHog() {
     capture_performance: { web_vitals: true, web_vitals_attribution: true },
     before_send: posthogBeforeSend,
     // The recorder runs every address it stores through this one, the page's own included.
-    session_recording: { maskCapturedNetworkRequestFn: (r) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
+    session_recording: { maskCapturedNetworkRequestFn: (r: CapturedNetworkRequest) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
     persistence: 'localStorage+cookie',
     loaded: (ph: PostHog) => {
       // If the user has already granted analytics consent in a prior session,
