@@ -56,7 +56,7 @@ export function Party3dCard({ lang, t }: { lang: string; t: (key: string) => str
             </span>
             <span className="text-balance font-neo-display text-xl font-bold leading-tight">{t('homePlay.party3dTitle')}</span>
             <span className="text-sm font-medium leading-snug">{t('homePlay.party3dLine')}</span>
-            <span className="flex h-12 items-center justify-center rounded-2xl border-[3px] border-black bg-neo-yellow font-neo-display text-lg font-bold">{t('homePlay.party3dPlay')}</span>
+            <span className="flex h-12 items-center justify-center rounded-2xl border-[3px] border-black bg-neo-lime font-neo-display text-lg font-bold">{t('homePlay.party3dPlay')}</span>
           </Link>
         </PressSurface>
       ) : null}
