@@ -18,7 +18,7 @@
  * (pointer/key/touch). Do NOT listen for `scroll` — Lighthouse scrolls the
  * page while hunting LCP, which would pull widget.js back onto the PSI
  * graph. Real users tap Play immediately; Lighthouse does not, so the 3.6s
- * leaves the first-paint budget.
+ * leaves the first-paint budget. Phones wait longer: see runWhenPhoneIsQuiet.
  *
  * The data-token is the LexiClash project's PUBLIC ingest SDK token (scope:
  * ingest only, rate-limited upstream) — safe to ship client-side by design,
@@ -127,7 +127,7 @@ function injectFeedbackWidget(locale?: string): void {
     s.setAttribute('data-token', FEEDBACK_WIDGET_TOKEN);
     s.setAttribute('data-side', 'left');
     // Phones have no free corner: a floating launcher always covers content or a tab. Report a bug lives in the menu.
-    if (window.matchMedia?.('(max-width: 639px)').matches) s.setAttribute('data-hide-on-routes', '/');
+    if (window.matchMedia?.(PHONE_QUERY).matches) s.setAttribute('data-hide-on-routes', '/');
     s.setAttribute('data-theme', LEXICLASH_THEME);
     s.setAttribute('data-dir', 'auto');
     if (locale) s.setAttribute('data-locale', locale);
@@ -135,6 +135,41 @@ function injectFeedbackWidget(locale?: string): void {
     s.setAttribute('data-ignore-network', FEEDBACK_WIDGET_IGNORE_NETWORK);
     s.setAttribute('data-ignore-console', FEEDBACK_WIDGET_IGNORE_CONSOLE);
     document.body.appendChild(s);
+}
+
+const PHONE_QUERY = '(max-width: 639px)';
+export const PHONE_LOAD_AFTER_MS = 15_000;
+export const PHONE_QUIET_MS = 5_000;
+
+/**
+ * On a phone the widget's init is a ~350ms main-thread task, so loading it on the first
+ * tap made the following taps wait. Load it well after mount, once the visitor has
+ * stopped touching the screen. Reporting a bug from the menu does not need it.
+ */
+function runWhenPhoneIsQuiet(fn: () => void): () => void {
+    const start = Date.now();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let idle: number | undefined;
+    const stop = () => {
+        clearTimeout(timer);
+        if (idle !== undefined) window.cancelIdleCallback?.(idle);
+        for (const ev of FEEDBACK_WIDGET_INTENT_EVENTS) window.removeEventListener(ev, wait);
+    };
+    const run = () => {
+        stop();
+        fn();
+    };
+    function wait() {
+        clearTimeout(timer);
+        if (idle !== undefined) window.cancelIdleCallback?.(idle);
+        timer = setTimeout(() => {
+            if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(run);
+            else run();
+        }, Math.max(PHONE_QUIET_MS, PHONE_LOAD_AFTER_MS - (Date.now() - start)));
+    }
+    for (const ev of FEEDBACK_WIDGET_INTENT_EVENTS) window.addEventListener(ev, wait, { passive: true });
+    wait();
+    return stop;
 }
 
 /**
@@ -188,15 +223,17 @@ export default function FeedbackDevtoolsWidget({ lang }: { lang?: string } = {})
 
     useEffect(() => {
         if (!isFeedbackWidgetEnabled()) return;
+        const load = () => {
+            intentSeenRef.current = true;
+            if (!hiddenRef.current) injectFeedbackWidget(langRef.current);
+        };
+        if (window.matchMedia?.(PHONE_QUERY).matches) return runWhenPhoneIsQuiet(load);
         let cancelPending: (() => void) | undefined;
         const onIntent = () => {
             for (const ev of FEEDBACK_WIDGET_INTENT_EVENTS) {
                 window.removeEventListener(ev, onIntent);
             }
-            cancelPending = runWhenScrollSettles(() => {
-                intentSeenRef.current = true;
-                if (!hiddenRef.current) injectFeedbackWidget(langRef.current);
-            });
+            cancelPending = runWhenScrollSettles(load);
         };
         for (const ev of FEEDBACK_WIDGET_INTENT_EVENTS) {
             window.addEventListener(ev, onIntent, { once: true, passive: true });
