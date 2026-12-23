@@ -802,7 +802,7 @@ describe('AuthModal: after the sign-in email is sent', () => {
     render(<AuthModal isOpen onClose={onClose} />);
     await sendLink();
     enterCode('000000');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Token has expired or is invalid');
+    expect(await screen.findByRole('alert')).toHaveTextContent('auth.otp.wrongCode');
     expect(onClose).not.toHaveBeenCalled();
   });
 });

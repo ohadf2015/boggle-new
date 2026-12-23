@@ -8446,6 +8446,7 @@ const es = {
     },
     "otp": {
       "openLink": "Abre el enlace en este dispositivo. Iniciará tu sesión y te traerá de vuelta aquí.",
+      "wrongCode": "Ese código es incorrecto o ya caducó. Mira el correo más reciente o reenvíalo.",
       "orCode": "O escribe el código de 6 dígitos del correo:",
       "sendCode": "Envíame un código",
       "noPassword": "No se necesita contraseña",

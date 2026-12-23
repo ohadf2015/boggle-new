@@ -9159,6 +9159,7 @@ const sv = {
     },
     "otp": {
       "openLink": "Öppna länken på den här enheten. Den loggar in dig och tar dig tillbaka hit.",
+      "wrongCode": "Koden är fel eller för gammal. Kolla det senaste mejlet eller skicka igen.",
       "orCode": "Eller skriv in den 6-siffriga koden från mejlet:",
       "codeSent": "Kod skickad",
       "enterCode": "Ange din kod",

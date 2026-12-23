@@ -8347,6 +8347,7 @@ const en = {
       "changeEmail": "Change email",
       "resend": "Resend code",
       "openLink": "Open the link on this device. It signs you in and brings you back here.",
+      "wrongCode": "That code is wrong or too old. Check the newest email, or resend it.",
       "orCode": "Or type the 6-digit code from the email:"
     },
     "emailHint": {

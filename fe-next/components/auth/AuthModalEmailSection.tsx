@@ -46,7 +46,7 @@ function otpEmailForm(state: AuthModalState) {
 }
 
 export function AuthCodeEntry({ state, label }: { state: AuthModalState; label: React.ReactNode }) {
-  const { t, otpCode, setOtpCode, isLoading, isAnyLoading, handleOtpVerify } = state;
+  const { t, otpCode, setOtpCode, isLoading, isAnyLoading, handleOtpVerify, teacherCheckEmail, error } = state;
   return (
     <form onSubmit={handleOtpVerify} className="space-y-3">
       <label htmlFor="otp-code-input" className="block text-sm text-gray-300 edu-sky:text-edu-ink/85">{label}</label>
@@ -62,6 +62,7 @@ export function AuthCodeEntry({ state, label }: { state: AuthModalState; label: 
         className="w-full px-4 py-3 rounded-neo border-2 bg-neo-navy-light text-white placeholder-gray-500 text-center text-2xl tracking-[0.5em] font-mono focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-navy transition-colors border-slate-600 focus:border-neo-cyan"
         disabled={isAnyLoading}
       />
+      {teacherCheckEmail && error && <p role="alert" className="text-sm font-bold text-red-300 edu-sky:text-red-700">{error}</p>}
       <Button
         type="submit"
         disabled={isAnyLoading || otpCode.length !== 6}
