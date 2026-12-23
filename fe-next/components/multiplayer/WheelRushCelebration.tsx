@@ -27,6 +27,8 @@ interface Props {
   delay?: number;
   /** Replaces the default placement (a third of the way down the parent). */
   className?: string;
+  /** One line, no word (it just flew off this spot), so the banner fits the word line above the wheel. */
+  inline?: boolean;
 }
 
 /**
@@ -35,7 +37,7 @@ interface Props {
  * timer that clears `celebration` back to null. Pointer-events disabled so it
  * never blocks the wheel underneath.
  */
-export const WheelRushCelebration: React.FC<Props> = ({ celebration, t, prefersReduced, delay = 0, className }) => (
+export const WheelRushCelebration: React.FC<Props> = ({ celebration, t, prefersReduced, delay = 0, className, inline = false }) => (
   <div className={cn('pointer-events-none absolute z-50 flex justify-center', className ?? 'inset-x-0 top-1/3')}>
     <AnimatePresence mode="wait">
       {celebration && (
@@ -44,7 +46,8 @@ export const WheelRushCelebration: React.FC<Props> = ({ celebration, t, prefersR
           data-testid="wheel-celebration"
           data-tier={celebration.tier}
           className={cn(
-            'flex flex-col items-center gap-1 px-5 py-3 rounded-neo border-3 border-neo-black shadow-hard-lg',
+            'flex items-center rounded-neo border-3 border-neo-black shadow-hard-lg',
+            inline ? 'max-w-full gap-2 whitespace-nowrap px-3 py-1' : 'flex-col gap-1 px-5 py-3',
             celebration.tier === 'golden'
               ? 'bg-neo-yellow text-neo-black ring-4 ring-neo-orange'
               : celebration.tier === 'all'
@@ -77,9 +80,11 @@ export const WheelRushCelebration: React.FC<Props> = ({ celebration, t, prefersR
             {celebration.tier === 'golden' ? <Crown className="w-5 h-5" /> : celebration.tier === 'all' ? <Sparkles className="w-5 h-5" /> : <Zap className="w-5 h-5" />}
           </span>
           <span className="flex items-center gap-2">
-            <span dir="auto" className="font-neo-body font-bold text-sm uppercase tracking-widest opacity-80">
-              {celebration.word}
-            </span>
+            {!inline && (
+              <span dir="auto" className="font-neo-body font-bold text-sm uppercase tracking-widest opacity-80">
+                {celebration.word}
+              </span>
+            )}
             {celebration.tier === 'almost' && celebration.missingLetter && (
               <span className="font-neo-display font-black text-xs uppercase tracking-wide bg-neo-black text-neo-yellow px-2 py-0.5 rounded-neo">
                 {t('wordWheel.missingLetter', { letter: celebration.missingLetter })}

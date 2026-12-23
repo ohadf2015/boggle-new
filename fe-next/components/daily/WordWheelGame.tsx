@@ -40,6 +40,7 @@ import { useWheelMascotStages } from './wheel/useWheelMascotStages';
 import { useWheelLetterInput } from './wheel/useWheelLetterInput';
 import WordWheelFoundWords from './WordWheelFoundWords';
 import { useFirstWheelHint } from './WordWheelHintFlag';
+import { useRoundHint } from '@/components/game/roundHint';
 import WordWheelHud from './WordWheelHud';
 import WheelGameHud from './wheel/WheelGameHud';
 import WordWheelFrame from './wheel/WordWheelFrame';
@@ -70,6 +71,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
   const isGoldenWord = useWheelGoldenWord(puzzle.puzzleDate, puzzle.language, !practice);
   const { t } = useLanguage();
   const firstRoundHint = useFirstWheelHint();
+  const roundHint = useRoundHint();
   const inShell = useMediaQuery(SHELL_MEDIA) && !embedded;
   const prefersReducedMotion = useReducedMotion() ?? false;
   // Builder direction follows the wheel's letters, not the UI locale.
@@ -414,10 +416,11 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
         acceptedId={scoreFlyId}
         reducedMotion={prefersReducedMotion}
         hint={firstRoundHint && wordsFound.length === 0}
+        roundHint={wordsFound.length === 0 ? roundHint : null}
         live={liveVerdict(builtLetters.map(bl => bl.letter).join(''), puzzle.centerLetter, wordsFound, onQuickVerdict)}
         pending={pendingLetter}
         celebrating={celebration !== null}
-        banner={<WheelRushCelebration celebration={celebration} t={t} prefersReduced={prefersReducedMotion} delay={0.2} className="inset-0 items-center" />}
+        banner={<WheelRushCelebration celebration={celebration} t={t} prefersReduced={prefersReducedMotion} delay={0.2} className="inset-0 items-center" inline />}
         className="shrink-0"
         keyboardOnlySubmit={lessonHud}
       />

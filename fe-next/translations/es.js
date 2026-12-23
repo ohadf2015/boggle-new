@@ -1765,7 +1765,7 @@ const es = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "Usamos cookies para iniciar sesión y ver qué funciones ayudan más al profesorado. Sin anuncios en las páginas de docentes y alumnos. Acepta todas o elige abajo.",
-      "adFreeMessageDense": "Cookies para el acceso y para mejorar las herramientas docentes. No hay anuncios en estas páginas.",
+      "adFreeMessageDense": "Cookies para el acceso y para mejorar las herramientas docentes. No hay anuncios en estas páginas."
     },
     "palette": {
       "glossary": "Glosario",
@@ -2671,13 +2671,11 @@ const es = {
     },
     "pop": {
       "firstWord": "¡{word}! ¡Primera palabra!",
-      "clockStarts": "El reloj empieza ahora",
       "golden": "¡Casilla dorada! ×2 +{points}",
       "rare": "Palabra rara: ¡{word}!",
       "epic": "Palabra épica: ¡{word}!"
     },
     "coach": {
-      "intro": "Encuentra cualquier palabra. El reloj espera a tu primera.",
       "hint": "Pista: prueba {word}"
     },
     "nearMiss": {
@@ -5511,7 +5509,6 @@ const es = {
   },
   "earthquake": {
     "warning": "¡TERREMOTO!",
-    "brace": "¡Agárrate!",
     "photosensitivity": "Luces parpadeantes. Puedes desactivarlas en Ajustes",
     "fireRound": "🔥 RONDA DE FUEGO",
     "multiplier": "2× TODO",
@@ -20380,9 +20377,6 @@ const es = {
       "cta": "Añadir +{seconds}s",
       "earning": "Añadiendo tiempo..."
     }
-  },
-  "boardCoach": {
-    "dragToConnect": "Arrastra para unir letras, en cualquier dirección"
   },
   "directionsTutorial": {
     "badge": "Consejo",

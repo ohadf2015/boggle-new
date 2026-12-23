@@ -3,6 +3,7 @@
 import React from 'react';
 import type { LetterGrid } from '@/types';
 import type { WordDiscovery } from '../types';
+import { useRoundHint } from '@/components/game/roundHint';
 import { HuntBoard } from './HuntBoard';
 import { HuntWordStage } from './HuntWordStage';
 import stageStyles from './HuntWordStage.module.css';
@@ -61,6 +62,7 @@ function HuntPlayfieldInner({
   outcome = null,
   t,
 }: HuntPlayfieldProps) {
+  const roundHint = useRoundHint();
   const typing =
     typedWord.length > 0 &&
     (stage.phase === 'idle' || (stage.phase === 'pending' && typedWord.toUpperCase() !== stage.word.toUpperCase()));
@@ -88,7 +90,7 @@ function HuntPlayfieldInner({
           calm={calm}
           size={size}
           live={typing ? undefined : liveWord}
-          prompt={guide?.prompt}
+          prompt={guide?.prompt ?? (discoveredWords.length === 0 && roundHint ? roundHint : undefined)}
           combo={reward?.combo}
           lucky={reward?.lucky}
           t={t as (key: string, params?: Record<string, string | number>) => string}

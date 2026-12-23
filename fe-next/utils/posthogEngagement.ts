@@ -190,10 +190,13 @@ export function trackMpStuckCoachShown(args: {
   mode: string;
   gamesPlayed?: number;
   isDesktop: boolean;
+  /** `start`: shown as a first round opens. `stuck`: the player had gone quiet. */
+  trigger: 'start' | 'stuck';
 }): void {
   safe(() =>
     (posthog.capture as PHFn)('mp_stuck_coach_shown', {
       stage: args.stage,
+      trigger: args.trigger,
       mode: args.mode,
       games_played: args.gamesPlayed,
       is_desktop: args.isDesktop,
@@ -203,11 +206,12 @@ export function trackMpStuckCoachShown(args: {
 
 /** Stuck-player coach outcome — the real "how did the player react" signal.
  *  helped = a valid word landed within the show window; dismissed = manual close;
- *  ignored = auto-hidden with no valid word. ms_to_valid present only when helped. */
+ *  ignored = auto-hidden with no valid word. withdrawn = taken away because the player
+ *  turned out to be experienced. ms_to_valid present only when helped. */
 export function trackMpStuckCoachOutcome(args: {
   stage: string;
   mode: string;
-  outcome: 'helped' | 'dismissed' | 'ignored';
+  outcome: 'helped' | 'dismissed' | 'ignored' | 'withdrawn';
   msToValid?: number;
 }): void {
   safe(() =>

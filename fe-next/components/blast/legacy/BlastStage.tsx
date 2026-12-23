@@ -13,6 +13,7 @@ const BlastEffectsCanvas = dynamic(
   () => import('./BlastEffectsCanvas'),
   { ssr: false },
 );
+import { useRoundHint } from '@/components/game/roundHint';
 import WordFormingArea, { type WordFeedback } from '@/components/game/WordFormingArea';
 import { useDevicePerformance } from '@/hooks/useDevicePerformance';
 import { shouldMountBlastFxCanvas } from './utils/shouldMountBlastFxCanvas';
@@ -198,6 +199,7 @@ export const BlastStage = memo(function BlastStage({
   // MP Blast has timer props; SP Blast doesn't. Timer-era games hide the wave chip.
   const isMultiplayer = remainingTime !== null && remainingTime !== undefined;
   const skin = blastStageSkin(useClassroomBoard());
+  const roundHint = useRoundHint();
 
   // In real MP the local engine never scores (server-authoritative cascades), so
   // the engine's `score` stays 0. Read the player's live score from the broadcast
@@ -340,7 +342,7 @@ export const BlastStage = memo(function BlastStage({
       >
         <BlastBoardTray
           footer={(
-            <BlastBoardFooter teaching={firstUseTeaching ?? null} busy={Boolean(liveWord || currentFeedback)} onDismissTeaching={dismissFirstUse} isMultiplayer={isMultiplayer}>
+            <BlastBoardFooter teaching={firstUseTeaching ?? null} busy={Boolean(liveWord || currentFeedback || roundHint)} onDismissTeaching={dismissFirstUse} isMultiplayer={isMultiplayer}>
               <div className="relative z-40 flex min-h-[44px] w-full max-w-[360px] shrink-0 items-center justify-center gap-2 px-2 md:max-w-[480px]">
                 <WordFormingArea word={liveWord} letterCount={liveWord.length} feedback={currentFeedback} compact morphLayout={false} />
                 {liveWord && <span className={skin.wordLength}>{liveWord.length}</span>}

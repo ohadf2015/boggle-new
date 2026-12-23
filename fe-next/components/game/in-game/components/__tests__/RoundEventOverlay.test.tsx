@@ -3,6 +3,7 @@
  */
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { RoundNewsSlot } from '@/components/game/RoundNews';
 import { RoundEventOverlay, type RoundEventState } from '../RoundEventOverlay';
 
 // Mock motion
@@ -13,6 +14,8 @@ vi.mock('@/components/motion/AdaptiveMotion', () => ({
     span: ({ children, className }: any) => <span className={className}>{children}</span>,
   },
 }));
+
+vi.mock('@/contexts/AccessibilityContext', () => ({ useShouldReduceMotion: () => false }));
 
 // Mock RoundEventCanvas
 vi.mock('../RoundEventCanvas', () => ({
@@ -56,6 +59,11 @@ describe('RoundEventOverlay effect line (catalyst unification)', () => {
     expect(
       screen.getByText('New letters crash in — fresh words appear')
     ).toBeInTheDocument();
+  });
+
+  it.each(['blizzard', 'lightning', 'meteor'] as const)('puts the %s warning in the reserved news slot, not over the board', (type) => {
+    render(<><div data-testid="hud"><RoundNewsSlot shape="row" /></div><div data-testid="board"><RoundEventOverlay event={{ type, phase: 'warning' }} t={mockT} /></div></>);
+    expect(screen.getByTestId('hud')).toContainElement(screen.getByRole('alert'));
   });
 
   it('does not render warning when phase is idle', () => {

@@ -82,10 +82,10 @@ export function MPStuckCoachCard({ stage, onDismiss, exampleWord, mode, boardLet
           alt=""
           width={64}
           height={64}
-          className="h-16 w-16 shrink-0 object-contain"
+          className="h-auto w-16 max-w-[20vw] shrink-0 object-contain"
         />
         <div className="relative flex-1 rounded-neo border-neo-thick border-neo-black bg-neo-cream px-3 py-2 shadow-hard-lg">
-          <p role="status" aria-live="polite" className="font-neo-body text-sm font-semibold leading-snug">
+          <p role="status" aria-live="polite" className="font-neo-body text-[length:min(0.875rem,4vw)] font-semibold leading-snug">
             {t('mpCoach.tryOnBoard', 'Try {word}: slide from 1 to {n}, or tap the letters in order', {
               word: applyHebrewFinalLetters(exampleWord).toUpperCase(),
               n: String(boardLetters),
@@ -112,11 +112,11 @@ export function MPStuckCoachCard({ stage, onDismiss, exampleWord, mode, boardLet
       data-testid="mp-stuck-coach-card"
       role="status"
       aria-live="polite"
-      className="animate-neo-pop pointer-events-auto mx-auto flex w-full max-w-sm items-center gap-3 rounded-neo border-neo-thick border-neo-black bg-neo-cream px-3 py-2 text-neo-black shadow-hard-lg"
+      className="animate-neo-pop pointer-events-auto mx-auto flex w-full max-w-sm items-center gap-[min(0.75rem,2.5vw)] rounded-neo border-neo-thick border-neo-black bg-neo-cream px-[min(0.75rem,2.5vw)] py-[min(0.5rem,1.5vw)] text-neo-black shadow-hard-lg"
     >
       <DragHintDiagram word={showExample ? exampleWord : null} />
       <div className="flex-1">
-        {!showExample && <p className="font-neo-body text-sm leading-snug">{t(copy.key, copy.fallback)}</p>}
+        {!showExample && <p className="font-neo-body text-[length:min(0.875rem,3.75vw)] leading-tight">{t(copy.key, copy.fallback)}</p>}
         {showExample && (
           <p className="font-neo-display text-base font-black leading-snug">
             {t('mpCoach.tryWord', 'Try: {word}', {

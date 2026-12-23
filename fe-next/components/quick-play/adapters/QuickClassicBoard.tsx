@@ -17,7 +17,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { goldenMultiplierFor } from '@/shared/utils/goldenTile';
 import { COACH_IDLE_HINT_SEC, COACH_NO_WORD_FINISH_SEC, COACH_ROUND_SECONDS, popFor, type RoundPop } from '@/lib/quickPlay/roundPops';
-import { QuickCoachHint, QuickCoachIntro, QuickRoundPop } from './QuickRoundPops';
+import { RoundHintProvider } from '@/components/game/roundHint';
+import { QuickRoundPop } from './QuickRoundPops';
 import { useSinglePlayerCore } from '@/components/singleplayer/game/hooks/useSinglePlayerCore';
 import InGameScreen from '@/components/game/InGameScreen';
 import type { HintsState } from '@/components/game/in-game/types';
@@ -259,6 +260,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
         }
         right={<QuickClassicRightRail t={t} validWords={validWords} />}
       >
+      <RoundHintProvider value={showWordHint && config.hintWord ? t('quickLoop.coach.hint', { word: config.hintWord.toUpperCase() }) : null}>
       <InGameScreen
         inDesktopShell={inShell}
         username={selfUsername}
@@ -294,9 +296,8 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
         soloGoldenLetters={golden ? [golden] : undefined}
         coachHintPath={coachHintPath}
       />
+      </RoundHintProvider>
       </GameShell>
-      {coach && validCount === 0 && !showPlantedHint && <QuickCoachIntro t={t} />}
-      {showWordHint && config.hintWord && <QuickCoachHint word={config.hintWord} t={t} />}
       <QuickRoundPop pop={pop} t={t} />
     </div>
   );

@@ -30,6 +30,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProper
 import { Pause, Play } from 'lucide-react';
 import GridComponent from '@/components/GridComponent';
 import { WordFormingAreaConnected } from '@/components/game/in-game/components/WordFormingAreaConnected';
+import { RoundNewsSlot } from '@/components/game/RoundNews';
 import { GameOverlays } from '@/components/game/in-game/components/GameOverlays';
 import { GameHud, HUD_EXIT_BUTTON } from '@/components/game/hud/GameHud';
 import FloatingScoreAnimation from '@/components/game/FloatingScoreAnimation';
@@ -264,8 +265,9 @@ export const SoloGameLayout = memo(function SoloGameLayout(props: SoloGameLayout
           data-testid="solo-race"
           data-solo-slot="race"
           data-leader={leader}
-          className="mt-2 shell:hidden flex items-center gap-2.5 rounded-xl border-[3px] border-neo-black bg-black/55 px-3 py-1.5 font-neo-display font-bold leading-none shadow-[3px_3px_0_#000]"
+          className="relative mt-2 shell:hidden flex items-center gap-2.5 rounded-xl border-[3px] border-neo-black bg-black/55 px-3 py-1.5 font-neo-display font-bold leading-none shadow-[3px_3px_0_#000]"
         >
+          <RoundNewsSlot shape="row" className="-inset-1" />
           <span className="flex shrink-0 items-baseline gap-1.5">
             <span className="text-[11px] uppercase tracking-wider text-neo-lime">{t('common.you')}</span>
             <span dir="ltr" className="text-xl tabular-nums text-neo-cream">{score}</span>

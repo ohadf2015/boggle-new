@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { nextStuckStage, shouldEscalate, TAP_MIN, type StuckStage } from '../lib/ftue/mpStuckCoach';
+import { nextStuckStage, shouldEscalate, TAP_MIN, VETERAN_GAMES, type StuckStage } from '../lib/ftue/mpStuckCoach';
 import { hasFoundWordInMode, isModeCoached, rememberMode, type StuckCoachMode } from '../lib/ftue/stuckCoachMemory';
 import { trackMpStuckCoachShown, trackMpStuckCoachOutcome } from '../utils/posthogEngagement';
 import { isCoachOnScreen } from '@/lib/tutorial/modeCoachStore';
@@ -10,10 +10,12 @@ import type { LetterGrid } from '@/shared/types/game';
 /** How long a hint stays up before auto-hiding (counts as "ignored"). */
 export const AUTO_HIDE_MS = 10000;
 const TICK_MS = 1000;
+/** A first round: long enough to see the board, short enough to come before the first guess. */
+export const FIRST_ROUND_IDLE_MS = 900;
 /** How long the swipe demo plays after repeated taps. */
 export const TAP_NUDGE_MS = 4000;
 
-type Outcome = 'helped' | 'dismissed' | 'ignored';
+type Outcome = 'helped' | 'dismissed' | 'ignored' | 'withdrawn';
 type Phase = 'watching' | 'first' | 'escalate' | 'second' | 'done';
 
 export interface UseStuckCoachArgs {
@@ -24,14 +26,18 @@ export interface UseStuckCoachArgs {
   sessionKey?: string | number;
   /** Valid words this round, from the mode's own count. */
   wordsFound: number;
-  /** Lifetime games, only where the count is trustworthy (classic MP). */
+  /** Lifetime games, where the mode has them (multiplayer classic and word hunt). */
   totalGamesPlayed?: number;
   /** Mouse session — suppresses the touch-only tap hint. */
   isDesktop?: boolean;
   idleThresholdMs?: number;
+  /** Someone with no word in this mode yet is shown one as the round opens, not once they are stuck. */
+  teachAtStart?: boolean;
   /** Letter grid for the "Try: WORD" escalation; omit where the board isn't a grid. */
   grid?: LetterGrid | null;
   language?: string;
+  /** Word hunt: the hidden target's length, 0 until known. The coach never names a word of that length. */
+  hiddenLength?: number;
   onShown?: (stage: StuckStage) => void;
   onDismissed?: () => void;
   /** Ungated `dead_time_detected` telemetry: fires for everyone, once per session. */
@@ -57,13 +63,19 @@ export interface StuckCoach {
  * escalation per mode, ever, and never for someone who has scored there.
  */
 export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
-  const { mode, active, sessionKey, wordsFound, totalGamesPlayed, isDesktop = false, idleThresholdMs, grid, language } = args;
+  const { mode, active, sessionKey, wordsFound, totalGamesPlayed, isDesktop = false, teachAtStart = false, grid, language, hiddenLength } = args;
 
   const [stage, setStage] = useState<StuckStage>('none');
   const visible = stage !== 'none';
   const [tapNudge, setTapNudge] = useState(false);
-  const exampleWord = useCoachExampleWord({ stage, grid: grid ?? null, language: language || 'en' });
+  // The word is fetched as the board goes live, so it is ready when the first nudge shows.
+  const [uncoached, setUncoached] = useState(false);
+  // Read live: a signed-in player's game count can load after the round starts, and must not restart the episode.
+  const firstRound = uncoached && teachAtStart;
+  const idleThresholdMs = firstRound ? FIRST_ROUND_IDLE_MS : args.idleThresholdMs;
+  const exampleWord = useCoachExampleWord({ stage: firstRound && stage === 'none' ? 'idle-nudge' : stage, grid: grid ?? null, language: language || 'en', hiddenLength });
 
+  const pressedRef = useRef(false);
   const tapsRef = useRef(0);
   const dragsRef = useRef(0);
   const submitsRef = useRef(0);
@@ -122,17 +134,18 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
         rememberedThisRoundRef.current = true;
         rememberMode(mode, 'shown');
       }
-      trackMpStuckCoachShown({ stage: next, mode, gamesPlayed: totalGamesPlayed, isDesktop });
+      trackMpStuckCoachShown({ stage: next, mode, gamesPlayed: totalGamesPlayed, isDesktop, trigger: firstRound && next === 'idle-nudge' ? 'start' : 'stuck' });
       callbacksRef.current.onShown?.(next);
       clearAutoHide();
       autoHideRef.current = setTimeout(() => resolve('ignored'), AUTO_HIDE_MS);
     },
-    [mode, totalGamesPlayed, isDesktop, clearAutoHide, resolve]
+    [mode, totalGamesPlayed, isDesktop, firstRound, clearAutoHide, resolve]
   );
 
   // A new episode per round; once-ever memory decides whether it can show at all.
   useEffect(() => {
     if (!active) {
+      setUncoached(false);
       if (shownStageRef.current !== 'none') resolve('ignored');
       phaseRef.current = 'done';
       return;
@@ -150,6 +163,7 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
     clearAutoHide();
     setStage('none');
     phaseRef.current = isModeCoached(mode) || wordsRef.current > 0 ? 'done' : 'watching';
+    setUncoached(phaseRef.current === 'watching');
   }, [active, sessionKey, mode, clearAutoHide, resolve]);
 
   useEffect(() => {
@@ -163,6 +177,34 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
     if (shownStageRef.current !== 'none') resolve('helped', Date.now() - shownAtMsRef.current);
     phaseRef.current = 'done';
   }, [wordsFound, mode, resolve]);
+
+  // A signed-in player's count can load after the card is up: an experienced one gets their board back.
+  const veteran = (totalGamesPlayed ?? 0) > VETERAN_GAMES;
+  useEffect(() => {
+    if (!veteran) return;
+    resolve('withdrawn');
+    phaseRef.current = 'done';
+  }, [veteran, resolve]);
+
+  // A finger held still mid-word is not a stuck player.
+  useEffect(() => {
+    const press = () => { pressedRef.current = true; };
+    const release = () => {
+      if (pressedRef.current) lastActivityRef.current = Date.now();
+      pressedRef.current = false;
+    };
+    window.addEventListener('pointerdown', press, true);
+    window.addEventListener('pointerup', release, true);
+    window.addEventListener('pointercancel', release, true);
+    // Not captured: a button losing focus as the drag starts must not count as letting go.
+    window.addEventListener('blur', release);
+    return () => {
+      window.removeEventListener('pointerdown', press, true);
+      window.removeEventListener('pointerup', release, true);
+      window.removeEventListener('pointercancel', release, true);
+      window.removeEventListener('blur', release);
+    };
+  }, []);
 
   const deadEnabled = !!args.deadTime?.enabled;
   useEffect(() => {
@@ -186,7 +228,7 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
       if (!active) return;
       const phase = phaseRef.current;
       if (phase !== 'watching' && phase !== 'escalate') return;
-      if (isCoachOnScreen()) {
+      if (isCoachOnScreen() || pressedRef.current) {
         lastActivityRef.current = now;
         return;
       }

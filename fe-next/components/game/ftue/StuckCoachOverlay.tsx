@@ -6,7 +6,7 @@
  * Without an anchor it goes in the MP phone tray (or the screen's foot). With
  * anchors, it takes the first band of the mode's own layout that holds no
  * letters or controls and has room for it: `over` an empty words list (within
- * its width), or `below` the board. The wrapper is pointer-events-none so the
+ * its width), or `below` the board, else the very top. The wrapper is pointer-events-none so the
  * board stays playable while it is up.
  */
 
@@ -27,7 +27,7 @@ type Box = { top: number; left?: number; width?: number };
 const GAP_PX = 8;
 
 function placeAgainst(anchors: StuckCoachAnchor[], height: number): Box | null {
-  let fallback: Box | null = null;
+  let anchored = false;
   for (const anchor of anchors) {
     const r = document.querySelector(anchor.selector)?.getBoundingClientRect();
     if (!r || (!r.width && !r.height)) continue;
@@ -36,9 +36,10 @@ function placeAgainst(anchors: StuckCoachAnchor[], height: number): Box | null {
     // Over a band: stay inside it. Below a board: the whole width under it is free.
     const box = anchor.edge === 'over' ? { top, left: r.left, width: r.width } : { top };
     if (top === wanted) return box;
-    fallback ??= box;
+    anchored = true;
   }
-  return fallback;
+  // No band has room: over the HUD for a moment, never over the letters.
+  return anchored ? { top: GAP_PX } : null;
 }
 
 const sameBox = (a: Box | null, b: Box | null) =>
