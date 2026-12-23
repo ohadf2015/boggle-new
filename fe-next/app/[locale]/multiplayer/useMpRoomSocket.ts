@@ -73,7 +73,7 @@ export interface MpRoomSocketContext {
   setRoomName: Setter<string>;
   setActiveRooms: Setter<ActiveRoom[]>;
   setIsSpectator: GameFlowSetter<boolean>;
-  setSpectators: GameFlowSetter<Array<{ username: string; socketId: string; avatar: unknown }>>;
+  setSpectators: GameFlowSetter<Array<{ username: string; avatar: unknown }>>;
   setPlayersInRoom: Setter<MpRoomPlayer[]>;
   setPlayersInRoomThrottled: ((users: MpRoomPlayer[]) => void) & { cancel: () => void };
   setPendingGameStart: (v: any) => void;

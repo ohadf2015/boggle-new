@@ -13,7 +13,7 @@ import {
   getGameUsers,
   getActiveRooms,
   addSpectatorToGame,
-  getGameSpectators,
+  getPublicSpectators,
   restoreGameFromRedis,
   refreshRestoredGameFromRedis
 } from '../modules/gameStateManager.js';
@@ -283,7 +283,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
       // Broadcast spectator list update
       broadcastToRoom(io, getGameRoom(gameCode), 'spectatorList', {
-        spectators: getGameSpectators(gameCode)
+        spectators: getPublicSpectators(gameCode)
       });
 
       if ((game.isClassroom || seat.game) && game.hostSocketId) {

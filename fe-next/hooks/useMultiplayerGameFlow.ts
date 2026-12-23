@@ -53,8 +53,8 @@ interface UseMultiplayerGameFlowReturn {
   setResultsData: (data: ResultsData | null) => void;
   isSpectator: boolean;
   setIsSpectator: (value: boolean) => void;
-  spectators: Array<{ username: string; socketId: string; avatar: any }>;
-  setSpectators: (value: Array<{ username: string; socketId: string; avatar: any }>) => void;
+  spectators: Array<{ username: string; avatar: any }>;
+  setSpectators: (value: Array<{ username: string; avatar: any }>) => void;
   pendingGameStart: GameStartData | null;
   setPendingGameStart: (data: GameStartData | null) => void;
   gameStartTime: number | null;
@@ -83,7 +83,7 @@ export function useMultiplayerGameFlow(
   const [showResults, setShowResults] = useState<boolean>(false);
   const [resultsData, setResultsData] = useState<ResultsData | null>(null);
   const [isSpectator, setIsSpectator] = useState<boolean>(false);
-  const [spectators, setSpectators] = useState<Array<{ username: string; socketId: string; avatar: any }>>(
+  const [spectators, setSpectators] = useState<Array<{ username: string; avatar: any }>>(
     []
   );
   const [pendingGameStart, setPendingGameStartState] = useState<GameStartData | null>(null);

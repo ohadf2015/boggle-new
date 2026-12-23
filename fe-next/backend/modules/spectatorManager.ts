@@ -83,6 +83,11 @@ export function getGameSpectators(game: SpectatorGameBase | null): SpectatorInfo
   }));
 }
 
+/** What the room may see of its spectators: the stored record also holds what proves who they are. */
+export function getPublicSpectators(game: SpectatorGameBase | null): Array<Pick<SpectatorInfo, 'username' | 'avatar' | 'joinedAt'>> {
+  return getGameSpectators(game).map(({ username, avatar, joinedAt }) => ({ username, avatar, joinedAt }));
+}
+
 /**
  * Upgrade a spectator to active player
  */

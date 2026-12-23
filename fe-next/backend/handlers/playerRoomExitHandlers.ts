@@ -15,6 +15,7 @@ import {
   getActiveRooms,
   isRoomEmpty,
   getGameSpectators,
+  getPublicSpectators,
   upgradeSpectatorToPlayer,
   getNextEligibleHost,
   transferHost
@@ -87,7 +88,7 @@ export function registerPlayerRoomExitHandlers(io: Server, socket: Socket, cance
       });
 
       broadcastToRoom(io, getGameRoom(gameCode), 'spectatorList', {
-        spectators: getGameSpectators(gameCode)
+        spectators: getPublicSpectators(gameCode)
       });
     } else {
       // Game not started yet - fully remove user
@@ -240,7 +241,7 @@ export function registerPlayerRoomExitHandlers(io: Server, socket: Socket, cance
       users: getGameUsers(gameCode)
     });
     broadcastToRoom(io, getGameRoom(gameCode), 'spectatorList', {
-      spectators: getGameSpectators(gameCode)
+      spectators: getPublicSpectators(gameCode)
     });
   });
 }

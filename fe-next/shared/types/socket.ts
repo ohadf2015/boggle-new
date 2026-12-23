@@ -4,6 +4,7 @@
  */
 
 import type {
+  Spectator,
   Language,
   RoomVisibility,
   LetterGrid,
@@ -273,7 +274,7 @@ export interface ServerToClientEvents extends RoundBroadcastEvents {
 
   // Spectator events
   spectatorUpgraded: (data: SpectatorUpgradedPayload) => void;
-  spectatorList: (data: { spectators: GameUser[] }) => void;
+  spectatorList: (data: { spectators: Array<Pick<Spectator, 'avatar' | 'joinedAt'> & { username: string }> }) => void;
 
   // Kick events
   kicked: (data: { reason: 'host' | 'inactive' }) => void;
