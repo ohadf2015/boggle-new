@@ -345,7 +345,7 @@ export function useMpPageState() {
     setPlayersInRoom, setPlayersInRoomThrottled, setPendingGameStart, setGameStartTime, setShowResults,
     setResultsData, setHostLeftState, onMatchStart: mpSounds.onMatchStart, roomWaitHold: roomWait.hold,
     onSessionWaiting: (href) => router.push(href),
-    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone, leavingRef,
+    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone, leavingRef, socketRef,
   });
 
   // Sync ref bridge so hooks called before the room socket get the latest socket

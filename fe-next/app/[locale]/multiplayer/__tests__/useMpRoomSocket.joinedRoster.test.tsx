@@ -7,7 +7,7 @@
 import { renderHook } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-type Options = { onJoined: (d: Record<string, unknown>) => void; onUpdateUsers: (u: unknown[]) => void };
+type Options = { onJoined: (d: Record<string, unknown>) => void; onJoinedAsSpectator: (d: Record<string, unknown>) => void; onError: (d: Record<string, unknown>) => void; onUpdateUsers: (u: unknown[]) => void };
 let captured: Options | null = null;
 vi.mock('@/hooks/useMultiplayerSocket', () => ({
   useMultiplayerSocket: (opts: Options) => {
@@ -56,11 +56,33 @@ describe('useMpRoomSocket — onJoined seeds the roster', () => {
     expect(c.setPlayersInRoom).toHaveBeenCalledWith(users);
   });
 
-  it('Given the pupil already pressed Stop, When the seat arrives late, Then they are not pulled into the room', () => {
-    const setIsActive = vi.fn();
-    renderHook(() => useMpRoomSocket(ctx({ setIsActive, leavingRef: { current: true } })));
-    captured!.onJoined({ gameCode: 'ABC123', isHost: false, username: 'me' });
-    expect(setIsActive).not.toHaveBeenCalled();
+  describe('Given the pupil already pressed Stop', () => {
+    const late = () => {
+      const socket = { connected: true, active: true, emit: vi.fn(), connect: vi.fn() };
+      const c = ctx({
+        setIsActive: vi.fn(), setIsSpectator: vi.fn(), setError: vi.fn(), roomWaitHold: vi.fn(), onSessionWaiting: vi.fn(),
+        leavingRef: { current: true }, socketRef: { current: socket as never },
+      });
+      renderHook(() => useMpRoomSocket(c));
+      return { c, socket };
+    };
+    const seat = { gameCode: 'ABC123', isHost: false, username: 'me 2', roomName: '', language: 'en' };
+
+    it.each(['onJoined', 'onJoinedAsSpectator'] as const)('a late %s gives the seat back and shows no room', (answer) => {
+      const { c, socket } = late();
+      captured![answer](seat);
+      expect(c.setIsActive).not.toHaveBeenCalled();
+      expect(c.setIsSpectator).not.toHaveBeenCalled();
+      expect(socket.emit).toHaveBeenCalledWith('leaveRoom', { gameCode: 'ABC123', username: 'me 2' });
+    });
+
+    it.each(['CLASSROOM_NOT_OPEN', 'GAME_NOT_FOUND', 'SOMETHING_ELSE'])('a late %s refusal changes nothing', (code) => {
+      const { c } = late();
+      captured!.onError({ code, message: code });
+      expect(c.setError).not.toHaveBeenCalled();
+      expect(c.roomWaitHold).not.toHaveBeenCalled();
+      expect(c.onSessionWaiting).not.toHaveBeenCalled();
+    });
   });
 
   it('keeps the current roster when the payload has no users', () => {
