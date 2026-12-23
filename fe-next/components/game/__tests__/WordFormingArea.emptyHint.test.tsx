@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import WordFormingArea from '../WordFormingArea';
+import { RoundHintProvider } from '../roundHint';
 import { ClassroomBoardProvider } from '@/components/education/live/classroomBoard';
 
 vi.mock('framer-motion', () => ({
@@ -23,6 +24,13 @@ describe('WordFormingArea empty state', () => {
     const pill = screen.getByTestId('word-forming-empty');
     expect(pill).toHaveTextContent('game.wordChipEmpty');
     expect(pill.className).not.toContain('border-dashed');
+  });
+});
+
+describe('WordFormingArea round hint', () => {
+  it('given a hint, then it takes the word line instead of a card over the letters', () => {
+    render(<RoundHintProvider value="Try STORM"><WordFormingArea word="" letterCount={0} /></RoundHintProvider>);
+    expect(screen.getByTestId('word-forming-empty')).toHaveTextContent('Try STORM');
   });
 });
 

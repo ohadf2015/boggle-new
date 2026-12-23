@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { createPortal } from 'react-dom';
 
@@ -15,6 +15,8 @@ export interface MpRoundTrayValue {
   dockNode: HTMLElement | null;
   /** The tray's first row, right under the grid. */
   leadNode?: HTMLElement | null;
+  /** Told while a nudge card takes the callouts' space. */
+  onNudge?: (up: boolean) => void;
 }
 
 export const MpRoundTrayContext = createContext<MpRoundTrayValue | null>(null);
@@ -35,9 +37,15 @@ export function MpRoundTraySlot({ className, style }: { className?: string; styl
  * neither it floats at the screen's foot.
  */
 export function MpTrayNudge({ children }: { children: ReactNode }) {
-  const dockNode = useContext(MpRoundTrayContext)?.dockNode;
+  const tray = useContext(MpRoundTrayContext);
+  const dockNode = tray?.dockNode;
+  const onNudge = dockNode ? tray?.onNudge : undefined;
+  useEffect(() => {
+    onNudge?.(true);
+    return () => onNudge?.(false);
+  }, [onNudge]);
   const railNode = useContext(MpRoundRailContext);
-  if (dockNode) return createPortal(<div className="flex justify-center px-3 pb-1">{children}</div>, dockNode);
+  if (dockNode) return createPortal(<div className="flex justify-center px-[min(0.75rem,3vw)] pb-1">{children}</div>, dockNode);
   if (railNode) return createPortal(<div className="flex justify-center pt-2">{children}</div>, railNode);
   return <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-3">{children}</div>;
 }

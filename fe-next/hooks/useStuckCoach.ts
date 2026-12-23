@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { nextStuckStage, shouldEscalate, TAP_MIN, type StuckStage } from '../lib/ftue/mpStuckCoach';
+import { nextStuckStage, shouldEscalate, TAP_MIN, VETERAN_GAMES, type StuckStage } from '../lib/ftue/mpStuckCoach';
 import { hasFoundWordInMode, isModeCoached, rememberMode, type StuckCoachMode } from '../lib/ftue/stuckCoachMemory';
 import { trackMpStuckCoachShown, trackMpStuckCoachOutcome } from '../utils/posthogEngagement';
 import { isCoachOnScreen } from '@/lib/tutorial/modeCoachStore';
@@ -15,7 +15,7 @@ export const FIRST_ROUND_IDLE_MS = 900;
 /** How long the swipe demo plays after repeated taps. */
 export const TAP_NUDGE_MS = 4000;
 
-type Outcome = 'helped' | 'dismissed' | 'ignored';
+type Outcome = 'helped' | 'dismissed' | 'ignored' | 'withdrawn';
 type Phase = 'watching' | 'first' | 'escalate' | 'second' | 'done';
 
 export interface UseStuckCoachArgs {
@@ -36,6 +36,8 @@ export interface UseStuckCoachArgs {
   /** Letter grid for the "Try: WORD" escalation; omit where the board isn't a grid. */
   grid?: LetterGrid | null;
   language?: string;
+  /** Word hunt: the hidden target's length, 0 until known. The coach never names a word of that length. */
+  hiddenLength?: number;
   onShown?: (stage: StuckStage) => void;
   onDismissed?: () => void;
   /** Ungated `dead_time_detected` telemetry: fires for everyone, once per session. */
@@ -61,7 +63,7 @@ export interface StuckCoach {
  * escalation per mode, ever, and never for someone who has scored there.
  */
 export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
-  const { mode, active, sessionKey, wordsFound, totalGamesPlayed, isDesktop = false, teachAtStart = false, grid, language } = args;
+  const { mode, active, sessionKey, wordsFound, totalGamesPlayed, isDesktop = false, teachAtStart = false, grid, language, hiddenLength } = args;
 
   const [stage, setStage] = useState<StuckStage>('none');
   const visible = stage !== 'none';
@@ -71,8 +73,9 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
   // Read live: a signed-in player's game count can load after the round starts, and must not restart the episode.
   const firstRound = uncoached && teachAtStart;
   const idleThresholdMs = firstRound ? FIRST_ROUND_IDLE_MS : args.idleThresholdMs;
-  const exampleWord = useCoachExampleWord({ stage: firstRound && stage === 'none' ? 'idle-nudge' : stage, grid: grid ?? null, language: language || 'en' });
+  const exampleWord = useCoachExampleWord({ stage: firstRound && stage === 'none' ? 'idle-nudge' : stage, grid: grid ?? null, language: language || 'en', hiddenLength });
 
+  const pressedRef = useRef(false);
   const tapsRef = useRef(0);
   const dragsRef = useRef(0);
   const submitsRef = useRef(0);
@@ -175,6 +178,30 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
     phaseRef.current = 'done';
   }, [wordsFound, mode, resolve]);
 
+  // A signed-in player's count can load after the card is up: an experienced one gets their board back.
+  const veteran = (totalGamesPlayed ?? 0) > VETERAN_GAMES;
+  useEffect(() => {
+    if (!veteran) return;
+    resolve('withdrawn');
+    phaseRef.current = 'done';
+  }, [veteran, resolve]);
+
+  // A finger held still mid-word is not a stuck player.
+  useEffect(() => {
+    const press = () => { pressedRef.current = true; };
+    const release = () => {
+      if (pressedRef.current) lastActivityRef.current = Date.now();
+      pressedRef.current = false;
+    };
+    window.addEventListener('pointerdown', press, true);
+    const ends = ['pointerup', 'pointercancel', 'blur'] as const;
+    for (const type of ends) window.addEventListener(type, release, true);
+    return () => {
+      window.removeEventListener('pointerdown', press, true);
+      for (const type of ends) window.removeEventListener(type, release, true);
+    };
+  }, []);
+
   const deadEnabled = !!args.deadTime?.enabled;
   useEffect(() => {
     if (deadEnabled) deadLastActivityRef.current = Date.now();
@@ -197,7 +224,7 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
       if (!active) return;
       const phase = phaseRef.current;
       if (phase !== 'watching' && phase !== 'escalate') return;
-      if (isCoachOnScreen()) {
+      if (isCoachOnScreen() || pressedRef.current) {
         lastActivityRef.current = now;
         return;
       }

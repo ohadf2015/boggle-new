@@ -117,6 +117,15 @@ describe('MpRoundLayout phone tray', () => {
     expect(screen.getByTestId('stuck-coach').parentElement?.className).not.toContain('fixed');
   });
 
+  it('GIVEN a coach card under the board WHEN someone passes me THEN the shout takes the roster row, where the card cannot hide it', () => {
+    const { rerender } = render(<MpRoundLayout {...props()} />);
+    rerender(<MpRoundLayout {...props({ leaderboard: [{ username: 'amy', score: 15 }, { username: 'me', score: 4 }] })} />);
+    const shout = screen.getByTestId('mp-callouts');
+    expect(shout).toHaveTextContent('mpUi.round.passedYou');
+    expect(screen.getByTestId('mp-round-tray')).not.toContainElement(shout);
+    expect(screen.getAllByTestId('mp-callouts')).toHaveLength(1);
+  });
+
   it('GIVEN a class race row in the dock WHEN the phone tray renders THEN the row leads the tray, before my words and the economy', () => {
     const dock = (
       <>

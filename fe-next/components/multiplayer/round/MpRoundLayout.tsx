@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useClassroomBoard } from '@/components/education/live/classroomBoard';
@@ -150,11 +150,17 @@ function MpRoundLayoutImpl({
   const [dockNode, setDockNode] = useState<HTMLElement | null>(null);
   const [leadNode, setLeadNode] = useState<HTMLElement | null>(null);
   const [railNode, setRailNode] = useState<HTMLElement | null>(null);
-  const trayValue = useMemo<MpRoundTrayValue | null>(() => (wide ? null : { registerSlot: setSlotNode, dockNode, leadNode }), [wide, dockNode, leadNode]);
+  // While a coach card fills the tray, shouts move to the roster row; one already shown does not replay there.
+  const [nudge, setNudge] = useState<{ up: boolean; seen?: string }>({ up: false });
+  const calloutIdRef = useRef<string | undefined>(undefined);
+  calloutIdRef.current = juice.callout?.id;
+  const onNudge = useCallback((up: boolean) => setNudge({ up, seen: calloutIdRef.current }), []);
+  const trayValue = useMemo<MpRoundTrayValue | null>(() => (wide ? null : { registerSlot: setSlotNode, dockNode, leadNode, onNudge }), [wide, dockNode, leadNode, onNudge]);
   const inTray = !wide && slotNode !== null;
   /* Word-hunt's clue strip already teaches; its rule stays on the countdown. */
   const recentWords = <MpRecentWords words={ladder} label={inTray ? undefined : t('mpUi.round.yourWords')} emptyHint={mode.slug === 'wordHunt' ? undefined : t(mode.ruleKey)} />;
-  const callouts = <MpCallouts callout={juice.callout} banners={juice.banners} onBannerDone={juice.dropBanner} rail={wide} />;
+  const calloutsInRow = inTray && nudge.up;
+  const callouts = <MpCallouts callout={juice.callout?.id === nudge.seen ? null : juice.callout} banners={juice.banners} onBannerDone={juice.dropBanner} rail={wide} row={calloutsInRow} />;
 
   return (
     <MpRoundTrayContext.Provider value={trayValue}>
@@ -181,6 +187,7 @@ function MpRoundLayoutImpl({
             four seats a name only fits as "P…", so names go screen-reader-only and
             the avatars + scores carry the strip. */}
         <RoundNewsSlot shape="row" className="visible inset-x-2 -top-1 bottom-0" />
+        {calloutsInRow && <div className="pointer-events-none visible absolute inset-x-2 -top-1 bottom-0 z-10">{callouts}</div>}
         {bossStrip && !wide ? bossStrip : (
           <MpRosterStrip
             players={displayRoster}
@@ -324,7 +331,7 @@ function MpRoundLayoutImpl({
               <span className="tabular-nums">{t('mpUi.round.found', { count: ladder.length })}</span>
             </p>
             <div data-testid="mp-tray-words" className="[@container(max-height:44px)]:hidden">{recentWords}</div>
-            <div className="relative">{callouts}</div>
+            {!calloutsInRow && <div className="relative">{callouts}</div>}
           </div>
           <div ref={setDockNode} className="pointer-events-auto shrink-0">{dock}</div>
         </div>,

@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { fitLine } from '@/components/game/fitLine';
 
 /** Callout lane: newest wins, shown for 780ms. */
 export const CALLOUT_MS = 780;
@@ -29,6 +30,8 @@ export interface MpCalloutsProps {
   onBannerDone(): void;
   /** Desktop: a side rail beside the board. Smaller, wrapped, on its own card. */
   rail?: boolean;
+  /** Phone with a card under the board: one line in the roster row, the callout before the banner. */
+  row?: boolean;
 }
 
 const COLOR: Record<NonNullable<MpCallout['color']>, string> = {
@@ -42,7 +45,7 @@ const COLOR: Record<NonNullable<MpCallout['color']>, string> = {
  * The WT2 two-lane rule, never a stack: one callout (newest wins) and one
  * banner (queue head). Non-interactive overlay; children animate transform only.
  */
-function MpCalloutsImpl({ callout, banners, onBannerDone, rail = false }: MpCalloutsProps) {
+function MpCalloutsImpl({ callout, banners, onBannerDone, rail = false, row = false }: MpCalloutsProps) {
   const [visibleId, setVisibleId] = useState<string | null>(callout?.id ?? null);
   const [prevCalloutId, setPrevCalloutId] = useState<string | null>(callout?.id ?? null);
   if ((callout?.id ?? null) !== prevCalloutId) {
@@ -66,6 +69,24 @@ function MpCalloutsImpl({ callout, banners, onBannerDone, rail = false }: MpCall
   }, [head?.id]);
 
   const showCallout = callout && visibleId === callout.id;
+
+  if (row) {
+    const line = showCallout ? callout : head;
+    return (
+      <div data-testid="mp-callouts" aria-live="polite" className="pointer-events-none flex h-full w-full [container-type:size]">
+        {line && (
+          <div
+            key={line.id}
+            data-testid={showCallout ? 'mp-callout' : 'mp-banner'}
+            className={cn('flex w-full items-center justify-center whitespace-nowrap rounded-neo border-2 border-neo-black bg-neo-navy-light font-neo-display font-bold uppercase leading-none shadow-hard-sm animate-mp-drop', COLOR[line.color ?? 'lime'])}
+            style={{ fontSize: fitLine(line.text, '1.125rem') }}
+          >
+            {line.text}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div data-testid="mp-callouts" aria-live="polite" className={cn('pointer-events-none z-30 flex flex-col items-center gap-2', rail ? 'px-3 pb-3 text-center' : 'absolute inset-x-0 top-0 pt-2')}>

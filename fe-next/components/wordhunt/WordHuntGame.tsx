@@ -50,6 +50,10 @@ export interface WordHuntGameProps {
   isDesktopCanvas?: boolean;
   /** Live MP round frame owns HUD/roster/rule: render the compact strip + board only. */
   mpChrome?: boolean;
+  /** Lifetime games; undefined for guests and until the profile loads. */
+  totalGamesPlayed?: number;
+  /** False where scores are compared (class, tournament): nobody is handed a word as the round opens. */
+  teachFirstWord?: boolean;
 }
 
 export const WordHuntGame = memo<WordHuntGameProps>(({
@@ -67,6 +71,8 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
   foundWords,
   isDesktopCanvas = false,
   mpChrome = false,
+  totalGamesPlayed,
+  teachFirstWord = true,
 }) => {
   const { t, dir } = useLanguage();
   const { playWordAcceptedSound, playWordRejectedSound, setGameActive } = useSoundEffects();
@@ -137,7 +143,9 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
     mode: 'wordHunt',
     active: !!socket && gameActive && !bridge.isGameOver,
     wordsFound: validWordsFound,
-    teachAtStart: true,
+    totalGamesPlayed: totalGamesPlayed ?? 0,
+    teachAtStart: teachFirstWord,
+    hiddenLength: bridge.targetLength,
     grid,
     language: gameLanguage || 'en',
     onShown: () => trackMpFtue({ event: 'shown', mode: 'word_hunt' }),

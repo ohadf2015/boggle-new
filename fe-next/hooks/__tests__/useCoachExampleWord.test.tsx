@@ -20,6 +20,17 @@ describe('useCoachExampleWord', () => {
     await waitFor(() => expect(result.current).toBe('CAT'));
   });
 
+  it('drops the word once the letters it was found on are gone', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => okResponse()));
+    const { result, rerender } = renderHook(
+      ({ grid }) => useCoachExampleWord({ stage: 'idle-nudge', grid, language: 'en' }),
+      { initialProps: { grid: GRID } },
+    );
+    await waitFor(() => expect(result.current).toBe('CAT'));
+    rerender({ grid: [['X', 'Q'], ['Z', 'S']] });
+    expect(result.current).toBeNull();
+  });
+
   it('does not call the expensive solver for stages that do not want a word', () => {
     const fetchMock = vi.fn(async () => okResponse());
     vi.stubGlobal('fetch', fetchMock);

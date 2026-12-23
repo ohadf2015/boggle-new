@@ -85,6 +85,27 @@ describe('useStuckCoach', () => {
     expect(shownSpy).toHaveBeenCalledTimes(1);
   });
 
+  it.each([1_500, 5_000, 12_000])('given a veteran whose count loads %i ms in, takes the card away for good', (ms) => {
+    const { result, rerender } = renderHook((p: UseStuckCoachArgs) => useStuckCoach(p), { initialProps: args({ teachAtStart: true }) });
+    tick(ms);
+    expect(shownSpy).toHaveBeenCalledTimes(1);
+    rerender(args({ teachAtStart: false, totalGamesPlayed: 50 }));
+    expect(result.current.visible).toBe(false);
+    tick(40_000);
+    expect(result.current.visible).toBe(false);
+    expect(shownSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('given a finger held down mid-word, waits for it to lift before showing anything', () => {
+    const { result } = renderHook(() => useStuckCoach(args({ teachAtStart: true })));
+    act(() => { window.dispatchEvent(new Event('pointerdown')); });
+    tick(6_000);
+    expect(result.current.visible).toBe(false);
+    act(() => { window.dispatchEvent(new Event('pointerup')); });
+    tick(2_000);
+    expect(result.current.visible).toBe(true);
+  });
+
   it('given a veteran whose count loads as the round opens, never shows the lesson', () => {
     const { result, rerender } = renderHook((p: UseStuckCoachArgs) => useStuckCoach(p), { initialProps: args({ teachAtStart: true }) });
     tick(500);
