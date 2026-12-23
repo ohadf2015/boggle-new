@@ -130,7 +130,7 @@ export function MissGapTeacherCompose({
       ) : null}
 
       {googleClassroomHref ? (
-        <a
+        <a data-gr-block=""
           href={googleClassroomHref}
           target="_blank"
           rel="noopener noreferrer"

@@ -85,7 +85,7 @@ const RevealStage = forwardRef<HTMLDivElement, RevealStageProps>(function Reveal
       </svg>
 
       <div className="absolute inset-0" style={{ clipPath: ABOVE_RIM }}>
-        <div className="lcr-anim lcr-emerge absolute inset-0">
+        <div data-gr-block="" className="lcr-anim lcr-emerge absolute inset-0">
           <svg viewBox={VIEW} className={`${CUTOUT_CLASS} ${layer}`} aria-hidden="true">
             <defs>
               <filter id={`${uid}-lit`} x="-12%" y="-12%" width="124%" height="124%" colorInterpolationFilters="sRGB">

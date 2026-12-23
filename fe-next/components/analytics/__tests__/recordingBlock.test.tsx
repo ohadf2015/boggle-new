@@ -44,8 +44,21 @@ describe('parts left out of session recordings', () => {
     'teacher/hq/GetStudentsInCard',
     'teacher/joinSheet/JoinSheet',
     'modals/UnifiedShareModal',
+    'teacher/pro/ParentReportPack',
+    'education/missGap/MissGapTeacherCompose',
+    'profile/showcase/ShowcaseStage',
+    'avatar/editor/EditorStage',
+    'avatar/reveal/RevealStage',
+    'avatar/chest/ChestPartPrize',
+    'education/economy/chestChips',
   ])('%s keeps its block', (file) => {
     expect(readFileSync(`${process.cwd()}/components/${file}.tsx`, 'utf8')).toContain('data-gr-block=""');
+  });
+
+  it('blocks the Google Classroom menu link, which carries the join link', () => {
+    const read = (file: string) => readFileSync(`${process.cwd()}/components/teacher/${file}.tsx`, 'utf8');
+    expect(read('classroom/ClassCard')).toContain('href={googleHref} external unrecorded');
+    expect(read('CardOverflowMenu')).toContain("data-gr-block={unrecorded ? '' : undefined}");
   });
 
   it('keeps names in data attributes inside a blocked box', () => {

@@ -76,11 +76,11 @@ export function CardMenuAction({
   );
 }
 
-export function CardMenuLink({ icon, testId, href, external = false, children }: { icon: MenuIcon; testId?: string; href: string; external?: boolean; children: ReactNode }) {
+export function CardMenuLink({ icon, testId, href, external = false, unrecorded = false, children }: { icon: MenuIcon; testId?: string; href: string; external?: boolean; /** The address holds a class join link. */ unrecorded?: boolean; children: ReactNode }) {
   return (
     <DropdownMenuItem asChild className={ITEM}>
       {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" data-testid={testId}>
+        <a href={href} target="_blank" rel="noopener noreferrer" data-testid={testId} data-gr-block={unrecorded ? '' : undefined}>
           <ItemBody icon={icon}>{children}</ItemBody>
         </a>
       ) : (

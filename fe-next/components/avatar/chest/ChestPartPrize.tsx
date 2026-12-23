@@ -78,7 +78,7 @@ export default function ChestPartPrize({ drop, source, autoReveal = false }: Che
       className="relative w-full flex items-center gap-3 rounded-2xl border-3 border-neo-black bg-neo-navy p-2.5 pe-3 text-start shadow-[4px_4px_0_black]"
       style={{ boxShadow: `inset 0 0 0 2px ${token.hex}, 4px 4px 0 #000` }}
     >
-      <div className="relative shrink-0">
+      <div data-gr-block="" className="relative shrink-0">
         <AvatarRenderer config={config} size={76} />
         {!drop.duplicate && (
           <span className="absolute -top-2 -start-2 px-1.5 py-0.5 rounded-md border-2 border-black bg-neo-lime text-neo-black text-[10px] font-black uppercase tracking-wider -rotate-6">
