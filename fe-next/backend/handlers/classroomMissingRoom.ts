@@ -193,7 +193,7 @@ export async function answerMissingRoom(
       return;
     }
     try {
-      if (await openChallengeRoom(socket, gameCode)) return 'opened';
+      if (!persisted && (await openChallengeRoom(socket, gameCode))) return 'opened';
     } catch (err) {
       logger.error('CHALLENGE', `Could not open ${gameCode}: ${(err as Error)?.message ?? err}`);
       emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
