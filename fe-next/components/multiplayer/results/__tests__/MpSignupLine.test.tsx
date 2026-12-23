@@ -13,6 +13,7 @@ const line = (over = {}) => <MpSignupLine score={42} sessionGame={2} seen onOpen
 describe('MpSignupLine', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    sessionStorage.clear();
     vi.stubGlobal('IntersectionObserver', class {
       constructor(cb: (e: { isIntersecting: boolean }[]) => void) { h.intersect = (on) => cb([{ isIntersecting: on }]); }
       observe() {}
@@ -37,6 +38,16 @@ describe('MpSignupLine', () => {
     expect(h.track).toHaveBeenCalledWith('signup_prompt_shown', {
       source: 'mp_results_line', surface: 'mp_results_line', trigger: 'mp_results_line', mpSessionGame: 2,
     });
+  });
+
+  it('counts once per session, however many results screens show it', () => {
+    render(line()).unmount();
+    for (const sessionGame of [2, 3, 4]) {
+      const { unmount } = render(line({ sessionGame }));
+      act(() => h.intersect?.(true));
+      unmount();
+    }
+    expect(h.track).toHaveBeenCalledTimes(1);
   });
 
   it('keeps its place but stays hidden until the card is revealed', () => {

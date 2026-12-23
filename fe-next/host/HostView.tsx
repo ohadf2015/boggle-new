@@ -34,6 +34,7 @@ import { MpRoundScreen } from '@/components/multiplayer/round/MpRoundScreen';
 import { MpCountdown } from '@/components/multiplayer/round/MpCountdown';
 import { useHostPhase } from './hooks/useHostPhase';
 import { classroomExitPhase, emptyLobbyEndConfirm, hostSeatHandsOver } from './components/exitConfirmModel';
+import { isRankedRoom } from '@/lib/multiplayer/rankedRoom';
 import { useRosterReceived } from './hooks/useRosterReceived';
 import { useEndRoundRequest } from './hooks/useEndRoundRequest';
 import { useSocket } from '@/utils/SocketContext';
@@ -175,7 +176,7 @@ const HostView: React.FC<HostViewProps> = memo((props) => {
         endRound={endRound}
         emptyLobby={emptyLobby}
         gameCode={gameCode}
-        handsOver={hostSeatHandsOver({ players: players.playersReady, username, tournament: !!tournament.tournamentData })}
+        handsOver={hostSeatHandsOver({ players: players.playersReady, username, closesWithHost: !!tournament.tournamentData || isRankedRoom(gameCode) })}
       />
 
       <SoloStartConfirmDialog

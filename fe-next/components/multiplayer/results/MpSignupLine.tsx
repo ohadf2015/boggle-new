@@ -10,6 +10,16 @@ const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: fa
 type TFn = (key: string, params?: Record<string, string | number>) => string;
 
 const SURFACE = 'mp_results_line';
+const SHOWN_KEY = 'lexiclash_mp_signup_line_shown';
+
+/** True the first time in this tab session, so the count compares with the old sheet's. */
+function firstShowing(): boolean {
+  try {
+    if (sessionStorage.getItem(SHOWN_KEY)) return false;
+    sessionStorage.setItem(SHOWN_KEY, '1');
+  } catch { /* storage blocked */ }
+  return true;
+}
 
 export interface MpSignupLineProps {
   /** The score on my card, so the two never disagree. */
@@ -42,7 +52,7 @@ export function MpSignupLine({ score, sessionGame, seen, onOpenChange, t }: MpSi
       if (!entry?.isIntersecting || shown.current) return;
       shown.current = true;
       io.disconnect();
-      trackGrowthEvent('signup_prompt_shown', { source: SURFACE, surface: SURFACE, trigger: SURFACE, mpSessionGame: sessionGame });
+      if (firstShowing()) trackGrowthEvent('signup_prompt_shown', { source: SURFACE, surface: SURFACE, trigger: SURFACE, mpSessionGame: sessionGame });
     }, { threshold: 0.6 });
     io.observe(el);
     return () => io.disconnect();
@@ -68,7 +78,7 @@ export function MpSignupLine({ score, sessionGame, seen, onOpenChange, t }: MpSi
       >
         {t('auth.signUp')}
       </button>
-      {open && <AuthModal isOpen onClose={() => setAuth(false)} initialMode="signup" />}
+      {open && <AuthModal isOpen onClose={() => setAuth(false)} initialMode="signup" keepEmail />}
     </div>
   );
 }

@@ -25,6 +25,7 @@ import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import { useQuickPlay, generateGameCode } from './useQuickPlay';
 import { codeTicket, resolveJoinTarget } from './entry/joinTarget';
 import { useFriendsRoom } from './entry/useFriendsRoom';
+import { rememberRankedRoom } from '@/lib/multiplayer/rankedRoom';
 import type { MultiplayerFlowProps } from './MultiplayerFlow';
 
 export function useMultiplayerFlowState({
@@ -43,6 +44,7 @@ export function useMultiplayerFlowState({
     const delay = isHost ? 800 : 1800; // joiner waits for host create
     const timer = setTimeout(() => {
       setGameCode(code);
+      rememberRankedRoom(code);
       handleJoin(
         isHost,
         defaultLanguage,

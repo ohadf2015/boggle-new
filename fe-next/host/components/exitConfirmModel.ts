@@ -41,12 +41,12 @@ export function classroomExitPhase(args: { inLobby: boolean; roundRunning: boole
   return args.roundRunning ? 'round' : 'game';
 }
 
-/** The server's rule on an arcade host leaving (hostManager.getNextEligibleHost): a connected person takes the seat, else the room closes. */
-export function hostSeatHandsOver({ players, username, tournament }: {
+/** The server's rule on an arcade host leaving (hostManager.getNextEligibleHost): a connected person takes the seat, else the room closes. Tournament and ranked rooms always close. */
+export function hostSeatHandsOver({ players, username, closesWithHost }: {
   players: ReadonlyArray<RosterEntry> | undefined;
   username: string;
-  tournament: boolean;
+  closesWithHost: boolean;
 }): boolean {
-  if (tournament) return false;
+  if (closesWithHost) return false;
   return (players ?? []).some((p) => (typeof p === 'string' ? p !== username : p.username !== username && !p.isHost && !p.isBot && !p.disconnected));
 }
