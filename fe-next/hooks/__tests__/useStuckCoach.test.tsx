@@ -98,7 +98,9 @@ describe('useStuckCoach', () => {
 
   it('given a finger held down mid-word, waits for it to lift before showing anything', () => {
     const { result } = renderHook(() => useStuckCoach(args({ teachAtStart: true })));
-    act(() => { window.dispatchEvent(new Event('pointerdown')); });
+    const button = document.body.appendChild(document.createElement('button'));
+    button.focus();
+    act(() => { window.dispatchEvent(new Event('pointerdown')); button.blur(); });
     tick(6_000);
     expect(result.current.visible).toBe(false);
     act(() => { window.dispatchEvent(new Event('pointerup')); });

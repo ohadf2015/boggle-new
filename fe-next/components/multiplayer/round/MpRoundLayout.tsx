@@ -186,8 +186,8 @@ function MpRoundLayoutImpl({
         {/* At most four seats (the rest fold into "+N"; I always stay visible). From
             four seats a name only fits as "P…", so names go screen-reader-only and
             the avatars + scores carry the strip. */}
+        {calloutsInRow && <div className="pointer-events-none visible absolute inset-x-2 -top-1 bottom-0 z-20">{callouts}</div>}
         <RoundNewsSlot shape="row" className="visible inset-x-2 -top-1 bottom-0" />
-        {calloutsInRow && <div className="pointer-events-none visible absolute inset-x-2 -top-1 bottom-0 z-10">{callouts}</div>}
         {bossStrip && !wide ? bossStrip : (
           <MpRosterStrip
             players={displayRoster}

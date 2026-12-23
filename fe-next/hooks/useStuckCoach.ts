@@ -26,7 +26,7 @@ export interface UseStuckCoachArgs {
   sessionKey?: string | number;
   /** Valid words this round, from the mode's own count. */
   wordsFound: number;
-  /** Lifetime games, only where the count is trustworthy (classic MP). */
+  /** Lifetime games, where the mode has them (multiplayer classic and word hunt). */
   totalGamesPlayed?: number;
   /** Mouse session — suppresses the touch-only tap hint. */
   isDesktop?: boolean;
@@ -194,11 +194,15 @@ export function useStuckCoach(args: UseStuckCoachArgs): StuckCoach {
       pressedRef.current = false;
     };
     window.addEventListener('pointerdown', press, true);
-    const ends = ['pointerup', 'pointercancel', 'blur'] as const;
-    for (const type of ends) window.addEventListener(type, release, true);
+    window.addEventListener('pointerup', release, true);
+    window.addEventListener('pointercancel', release, true);
+    // Not captured: a button losing focus as the drag starts must not count as letting go.
+    window.addEventListener('blur', release);
     return () => {
       window.removeEventListener('pointerdown', press, true);
-      for (const type of ends) window.removeEventListener(type, release, true);
+      window.removeEventListener('pointerup', release, true);
+      window.removeEventListener('pointercancel', release, true);
+      window.removeEventListener('blur', release);
     };
   }, []);
 
