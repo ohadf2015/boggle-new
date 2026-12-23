@@ -76,7 +76,7 @@ interface UseMultiplayerSocketOptions {
     username?: string;
     language: Language;
   }) => void;
-  onSpectatorList: (spectators: Array<{ username: string; socketId: string; avatar: unknown }>) => void;
+  onSpectatorList: (spectators: Array<{ username: string; avatar: unknown }>) => void;
   onSpectatorUpgraded: (data: {
     success: boolean;
     username: string;

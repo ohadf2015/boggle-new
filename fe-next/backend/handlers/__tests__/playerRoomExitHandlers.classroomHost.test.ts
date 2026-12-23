@@ -22,6 +22,7 @@ vi.mock('../../modules/gameStateManager.js', () => ({
   getActiveRooms: vi.fn().mockReturnValue([]),
   isRoomEmpty: h.isRoomEmpty,
   getGameSpectators: vi.fn().mockReturnValue([]),
+  getPublicSpectators: vi.fn().mockReturnValue([]),
   upgradeSpectatorToPlayer: vi.fn(),
   getNextEligibleHost: h.getNextEligibleHost,
   transferHost: h.transferHost,

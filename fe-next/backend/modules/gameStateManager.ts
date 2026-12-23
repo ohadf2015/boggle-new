@@ -650,6 +650,9 @@ function removeSpectatorFromGame(gameCode: string, username: string): void {
 const getGameSpectators = (gameCode: string) =>
   spectatorManager.getGameSpectators(asBase<SpectatorGameBase>(games[gameCode]));
 
+const getPublicSpectators = (gameCode: string) =>
+  spectatorManager.getPublicSpectators(asBase<SpectatorGameBase>(games[gameCode]));
+
 function upgradeSpectatorToPlayer(gameCode: string, username: string): boolean {
   const game = games[gameCode];
   if (game && game.gameState !== 'waiting') {
@@ -729,7 +732,7 @@ export {
   addUserToGame, removeUserFromGame, removeUserBySocketId, getGameBySocketId, getUsernameBySocketId,
   getSocketIdByUsername, getUserBySocketId, updateUserSocketId, updateUsernameMapping, getGameUsers,
   bindSocketToGame, unbindSocketFromGame,
-  addSpectatorToGame, removeSpectatorFromGame, getGameSpectators, upgradeSpectatorToPlayer, isSpectator,
+  addSpectatorToGame, removeSpectatorFromGame, getGameSpectators, getPublicSpectators, upgradeSpectatorToPlayer, isSpectator,
   markPlayerReadyForNextGame, getPlayersReadyCount, isPlayerReadyForNextGame, clearPlayersReadyForNextGame, unmarkPlayerReady,
   getAllGames, getDetailedGames, getActiveRooms, getEmptyRooms, isRoomEmpty, cleanupEmptyRooms,
   isHost, updateHostSocketId, getNextEligibleHost, transferHost,
@@ -751,7 +754,7 @@ const gameStateManager = {
   addUserToGame, removeUserFromGame, removeUserBySocketId, getGameBySocketId, getUsernameBySocketId,
   getSocketIdByUsername, getUserBySocketId, updateUserSocketId, updateUsernameMapping, getGameUsers,
   bindSocketToGame, unbindSocketFromGame,
-  addSpectatorToGame, removeSpectatorFromGame, getGameSpectators, upgradeSpectatorToPlayer, isSpectator,
+  addSpectatorToGame, removeSpectatorFromGame, getGameSpectators, getPublicSpectators, upgradeSpectatorToPlayer, isSpectator,
   markPlayerReadyForNextGame, getPlayersReadyCount, isPlayerReadyForNextGame, clearPlayersReadyForNextGame, unmarkPlayerReady,
   getAllGames, getDetailedGames, getActiveRooms, getEmptyRooms, isRoomEmpty, cleanupEmptyRooms,
   isHost, updateHostSocketId, getNextEligibleHost, transferHost,
