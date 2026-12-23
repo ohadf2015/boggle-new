@@ -1,6 +1,8 @@
 'use client';
 
 /** Joins run through the shared entry state so auto-join, host room creation and name submit match /multiplayer. */
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { SlowJoinNotice } from '@/components/multiplayer/entry/SlowJoinNotice';
 import ClassroomJoinNamePrompt from '@/components/multiplayer/ClassroomJoinNamePrompt';
@@ -15,6 +17,15 @@ import { EDU_MASCOT } from '@/lib/education/mascotArt';
 import { MAX_CLASSROOM_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { LIVE_KEYFRAMES, PRESS, PRIMARY_BUTTON, type Translate } from './eduLiveStyles';
 import ClassroomWaitStalled from './ClassroomWaitStalled';
+import { useTeacherRoomTrouble, type TeacherRoomTrouble } from './useTeacherRoomTrouble';
+
+const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
+
+const TROUBLE_HINT: Record<TeacherRoomTrouble, string> = {
+  'signed-out': 'education.errors.signInRequired',
+  'sign-in-check': 'education.errors.signInCheckFailed',
+  'no-answer': 'errors.notConnected',
+};
 
 interface EduLiveEntryProps {
   entry: MultiplayerFlowProps & { onStopJoining: (() => void) | null };
@@ -40,10 +51,31 @@ function Frame({ testId, mascot, children }: { testId: string; mascot: string; c
   );
 }
 
-function ActiveEntry({ entry, isHost, language, t }: Omit<EduLiveEntryProps, 'urlRoom' | 'isSpectator'>) {
+/** Both ways out load this same address again: the socket only shows who the teacher is when it connects. */
+function TeacherRoomTroubleScreen({ trouble, t }: { trouble: TeacherRoomTrouble; t: Translate }) {
+  const [signInOpen, setSignInOpen] = useState(false);
+  const signedOut = trouble === 'signed-out';
+  const reload = () => window.location.reload();
+  return (
+    <Frame testId={`edu-live-host-${trouble}`} mascot={EDU_MASCOT.tip}>
+      <h1 role="alert" className="font-neo-display text-2xl font-black">{t('eduLiveRoom.entry.hostRefusedTitle')}</h1>
+      <p className="font-neo-body text-base font-bold text-edu-ink/80">{t(TROUBLE_HINT[trouble])}</p>
+      <button type="button" data-testid="edu-live-host-way-out" onClick={signedOut ? () => setSignInOpen(true) : reload} className={cn(PRIMARY_BUTTON, PRESS, 'min-h-12 w-full px-5 text-lg')}>
+        {t(signedOut ? 'teacher.checkoutReturn.signInCta' : 'eduLiveRoom.entry.hostRetry')}
+      </button>
+      {signInOpen && <AuthModal isOpen onClose={() => setSignInOpen(false)} initialMode="signin" audience="teacher" onAuthSuccess={reload} />}
+    </Frame>
+  );
+}
+
+function ActiveEntry({ entry, urlRoom, isHost, language, t }: Omit<EduLiveEntryProps, 'isSpectator'>) {
   const flow = useMultiplayerFlowState(entry);
-  const room = entry.prefilledRoom ?? '';
-  const refusal = useHostCreateRefusal();
+  const room = entry.prefilledRoom || urlRoom || '';
+  const lastRefusal = useHostCreateRefusal();
+  const refusal = isHost && !entry.isJoining && lastRefusal?.code.toUpperCase() === room.toUpperCase() ? lastRefusal : null;
+  const trouble = useTeacherRoomTrouble(isHost, refusal);
+
+  if (trouble && refusal?.reason !== 'GAME_ENDED') return <TeacherRoomTroubleScreen trouble={trouble} t={t} />;
 
   if (flow.entryView === 'classroom-name' && room) {
     return (
@@ -53,7 +85,7 @@ function ActiveEntry({ entry, isHost, language, t }: Omit<EduLiveEntryProps, 'ur
     );
   }
 
-  if (isHost && refusal && !entry.isJoining && refusal.code.toUpperCase() === room.toUpperCase()) {
+  if (refusal) {
     const ended = refusal.reason === 'GAME_ENDED';
     if (ended) {
       return (
@@ -140,5 +172,5 @@ export default function EduLiveEntry({ entry, urlRoom, isHost, isSpectator = fal
       </Frame>
     );
   }
-  return <ActiveEntry entry={entry} isHost={isHost} language={language} t={t} />;
+  return <ActiveEntry entry={entry} urlRoom={urlRoom} isHost={isHost} language={language} t={t} />;
 }

@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 type Options = { onError: (d: { code?: string; message?: string }) => void };
 let captured: Options | null = null;
@@ -20,7 +20,9 @@ vi.mock('@/utils/profileStorage', () => ({ setStoredUsername: vi.fn() }));
 vi.mock('@/utils/growthTracking', () => ({ trackInviteRoomDead: vi.fn(), trackInviteConsumed: vi.fn(), trackGrowthEvent: vi.fn() }));
 vi.mock('react-hot-toast', () => ({ default: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }) }));
 
+import toast from 'react-hot-toast';
 import { useMpRoomSocket, type MpRoomSocketContext } from '../useMpRoomSocket';
+import { clearHostCreateRefusal, getHostCreateRefusal } from '../hostCreateRefusal';
 
 function ctx(isHost: boolean, onSessionWaiting: (href: string) => void): MpRoomSocketContext {
   return {
@@ -55,5 +57,29 @@ describe('useMpRoomSocket — ended class code', () => {
     renderHook(() => useMpRoomSocket(ctx(true, onSessionWaiting)));
     act(() => captured!.onError({ code: 'CLASSROOM_SESSION_WAITING' }));
     expect(onSessionWaiting).toHaveBeenCalledWith('/he/teacher');
+  });
+});
+
+describe('useMpRoomSocket — the seat is refused because its name is in use', () => {
+  beforeEach(() => { captured = null; clearHostCreateRefusal(); vi.clearAllMocks(); });
+  afterEach(() => window.history.replaceState({}, '', '/'));
+
+  it('tells the teacher page why its own room did not open', () => {
+    window.history.replaceState({}, '', '/en/education/live/host?room=RS36UH');
+    renderHook(() => useMpRoomSocket(ctx(true, vi.fn())));
+    act(() => captured!.onError({ code: 'PLAYER_USERNAME_TAKEN' }));
+    expect(getHostCreateRefusal()).toEqual({ code: 'RS36UH', reason: 'PLAYER_USERNAME_TAKEN' });
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a student', false, '/en/education/live'],
+    ['a teacher who came in through the arcade', true, '/en/multiplayer'],
+  ] as const)('still tells %s the name is taken', (_who, isHost, path) => {
+    window.history.replaceState({}, '', `${path}?room=RS36UH`);
+    renderHook(() => useMpRoomSocket(ctx(isHost, vi.fn())));
+    act(() => captured!.onError({ code: 'PLAYER_USERNAME_TAKEN' }));
+    expect(getHostCreateRefusal()).toBeNull();
+    expect(toast.error).toHaveBeenCalledWith('errors.usernameTaken', expect.anything());
   });
 });

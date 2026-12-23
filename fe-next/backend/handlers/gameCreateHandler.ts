@@ -48,6 +48,7 @@ import { inClassroomElsewhere } from './classroomHostElsewhere';
 import { parkSameConnectionGhost } from './sameConnectionGhost';
 import { adoptSocketToken } from './adoptSocketToken';
 import { decideClassroomHost } from './classroomHostGate.js';
+import { refuseUnidentified } from './classroomSocketAuth.js';
 import { validatePayload, createGameSchema } from '../utils/socketValidation.js';
 import { notifyRoomCreated } from '../modules/notificationService.js';
 
@@ -177,6 +178,7 @@ export function registerCreateGameHandler(io: Server, socket: Socket): void {
           emitError(socket, ErrorCodes.GAME_ENDED, { message: 'This game has ended. Start a new game for a fresh code.' });
           return;
         }
+        if (!getAuthUserId(socket)) { refuseUnidentified(socket, 'createGame', {}, 'error'); return; }
         logger.warn('SOCKET', `Refused createGame on classroom code ${gameCode}: socket is not the classroom teacher`, { socketId: socket.id });
         emitError(socket, ErrorCodes.AUTH_FORBIDDEN, { message: 'Only the teacher can open this classroom game' });
         return;
