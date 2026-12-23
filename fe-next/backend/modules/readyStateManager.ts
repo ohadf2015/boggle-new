@@ -54,7 +54,7 @@ export function getPlayersReadyCount(game: ReadyStateGameBase | null): ReadyCoun
   // The ready list is filtered to the same set: marks of students who dropped or left stay
   // stored (a reconnect restores them) but must not count, or ready can reach total while a
   // connected student has not confirmed.
-  const isEligible = (u: GameUser | undefined): boolean => !!u && !u.isBot && !u.disconnected && !u.isHost;
+  const isEligible = (u: GameUser | undefined): boolean => !!u && !u.isBot && !u.disconnected && !u.heldUntil && !u.isHost;
   const readyUsernames = Object.keys(game.playersReadyForNextGame).filter((name) => isEligible(game.users[name]));
   const readyCount = readyUsernames.length;
   const totalPlayers = Object.values(game.users).filter(isEligible).length;

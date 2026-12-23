@@ -6391,7 +6391,7 @@ const ja = {
     "youWereKicked": "ルームから追放されました",
     "youWereKickedInactive": "非アクティブのため退出されました",
     "removedByTeacher": "先生がこのゲームからあなたを外しました。",
-    "afkWarning": "{{seconds}}秒後に非アクティブで退出になるよ。タップして残ろう",
+    "afkWarning": "{{seconds}}秒以内にこのタブに戻れば席を残せるよ",
     "shareCodeHint": "上のルームコードを共有して友達を招待しよう",
     "sendLinkToFriends": "このリンクを友達に送って一緒にプレイしよう",
     "waitingForFriendsHint": "まだ誰もいません。下のリンクを共有して招待しよう",

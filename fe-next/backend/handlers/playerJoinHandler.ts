@@ -27,6 +27,7 @@ import {
   LOBBY_ROOM
 } from '../utils/socketHelpers.js';
 
+import { dropOtherSeat, ownsSeat } from './droppedSeats.js';
 import { cancelAutoStartCountdown } from '../modules/lobbyAutoStart.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
@@ -208,7 +209,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Block late joins for ranked games (use state machine helper)
     if (game.isRanked && isInProgress(game.gameState) && !game.allowLateJoin) {
       const existingSocketId = getSocketIdByUsername(gameCode, username);
-      if (!existingSocketId) {
+      if (!existingSocketId && !game.users[username]) {
         emitError(socket, ErrorCodes.GAME_CLOSED, { message: 'Cannot join ranked game in progress' });
         return;
       }
@@ -218,15 +219,12 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // normalised above (auth id / guest-token hash map back to their own seat), so a
     // mismatch here is a second student typing a taken name, who would otherwise
     // inherit the first one's score and silence their words.
-    // A signed-in seat is never reclaimed without that account: a guest typing the
-    // teacher's name would otherwise reconnect into the host seat (and its controls).
     const seated = game.users[username];
     const friendsRoom = !seat.game && !game.isClassroom;
     if (
       seated &&
-      ((seated.authUserId && authUserId && seated.authUserId !== authUserId) ||
-        (seated.authUserId && !authUserId) ||
-        (seated.guestTokenHash && guestTokenHash && seated.guestTokenHash !== guestTokenHash))
+      seated.socketId !== socket.id &&
+      !ownsSeat(io, game, username, { authUserId, guestTokenHash })
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });
@@ -259,7 +257,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // the ordinary cap would push students 51+ into the spectator slot mid-lesson.
     const isClassroomRoom = game.isClassroom || !!seat.game;
     const seatCap = isClassroomRoom ? MAX_CLASSROOM_PLAYERS_PER_ROOM : MAX_PLAYERS_PER_ROOM;
-    if (!existingSocketId && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
+    if (!existingSocketId && !game.users[username] && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
       // Add as spectator
       const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
       addSpectatorToGame(gameCode, username, socket.id, {
@@ -303,6 +301,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
     // Handle reconnection
     if (existingSocketId || game.users[username]) {
+      dropOtherSeat(socket, game, gameCode, username);
       handleReconnection(io, socket, game, gameCode, username, authUserId, guestTokenHash);
       return;
     }
@@ -375,10 +374,15 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     }).catch(() => {}); // Swallow errors - never block game flow
   };
   // A throw used to leave the client waiting out its 10s join timeout with no answer.
-  socket.on('join', (data: JoinGamePayload) => handlePlayerJoin(data).catch((error: unknown) => {
-    logger.error('SOCKET', `Unhandled error in join handler: ${(error as Error)?.message ?? error}`, { socketId: socket.id });
-    emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
-  }));
+  // One at a time: a client sends two on a reconnect.
+  let previous: Promise<void> = Promise.resolve();
+  socket.on('join', (data: JoinGamePayload) => {
+    previous = previous.then(() => handlePlayerJoin(data)).catch((error: unknown) => {
+      logger.error('SOCKET', `Unhandled error in join handler: ${(error as Error)?.message ?? error}`, { socketId: socket.id });
+      emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
+    });
+    return previous;
+  });
 
   registerPlayerRoomExitHandlers(io, socket);
 

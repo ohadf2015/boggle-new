@@ -189,6 +189,7 @@ class MockIO extends EventEmitter {
   constructor() {
     super();
     this.sockets = new Map(); // socketId -> socket
+    this.sockets.sockets = this.sockets; // the real server keeps them at io.sockets.sockets
     this.rooms = new Map(); // roomName -> Set<socket>
     this._broadcastEvents = [];
   }

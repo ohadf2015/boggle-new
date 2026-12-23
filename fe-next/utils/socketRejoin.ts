@@ -24,6 +24,8 @@
  * (where the normal join flow runs again anyway).
  */
 
+import { getJsonFromStorage, removeFromStorage, saveJsonToStorage } from '@/utils/storageHelpers';
+
 export interface RejoinIntent {
   gameCode: string;
   username: string;
@@ -39,14 +41,25 @@ export interface RejoinIntent {
 
 let currentIntent: RejoinIntent | null = null;
 
+// Proves whose seat it is. Signing in clears the device's own guest id, so the room's token is kept here.
+const SEAT_TOKEN_KEY = 'lexiclash_seat_token';
+
+/** The guest token this device joined `gameCode` with; it outlives a page reload. */
+export function getSeatToken(gameCode: string): string | null {
+  const seat = getJsonFromStorage<{ gameCode?: string; hash?: string } | null>(SEAT_TOKEN_KEY, null);
+  return seat?.gameCode === gameCode ? seat.hash ?? null : null;
+}
+
 /** Remember how to rejoin the game the player just joined. */
 export function setRejoinIntent(intent: RejoinIntent): void {
   currentIntent = intent;
+  if (intent.guestTokenHash) saveJsonToStorage(SEAT_TOKEN_KEY, { gameCode: intent.gameCode, hash: intent.guestTokenHash });
 }
 
 /** Forget the rejoin intent — the player has left this game. */
 export function clearRejoinIntent(): void {
   currentIntent = null;
+  removeFromStorage(SEAT_TOKEN_KEY);
 }
 
 /** The current rejoin intent, or null if the player is not in a game. */

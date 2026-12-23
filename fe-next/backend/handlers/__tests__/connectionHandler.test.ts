@@ -278,13 +278,13 @@ describe('connectionHandler', () => {
       handlers['disconnect']('transport close');
 
       // After timeout fires, getGame returns game with user still disconnected
-      vi.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(180000);
 
       expect(mockCleanupPlayerData).toHaveBeenCalledWith(game, 'Player1');
       expect(mockRemoveUserFromGame).toHaveBeenCalledWith('GAME1', 'Player1');
     });
 
-    it('holds a classroom student\'s seat past the 2-minute multiplayer grace (a sleeping phone is not a leaver)', () => {
+    it('holds a classroom student\'s seat past the 3-minute multiplayer grace (a sleeping phone is not a leaver)', () => {
       const game = { ...makeGame(), isClassroom: true };
       const { socket, handlers } = createMockSocket('socket-p1');
       registerConnectionHandlers(mockIo, socket);
@@ -296,7 +296,7 @@ describe('connectionHandler', () => {
 
       handlers['disconnect']('transport close');
 
-      vi.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(180000);
       expect(mockRemoveUserFromGame).not.toHaveBeenCalled();
 
       vi.advanceTimersByTime(8 * 60 * 1000);
@@ -318,7 +318,7 @@ describe('connectionHandler', () => {
       // Simulate reconnect: clear disconnected flag
       game.users.Player1.disconnected = false;
 
-      vi.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(180000);
 
       // Should not remove because disconnected is false
       expect(mockRemoveUserFromGame).not.toHaveBeenCalled();
@@ -362,7 +362,7 @@ describe('connectionHandler', () => {
       expect(mockDeleteGame).not.toHaveBeenCalled();
 
       // Player never came back — grace timer fires, room is reaped.
-      vi.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(180000);
 
       expect(mockRemoveUserFromGame).toHaveBeenCalledWith('GAME1', 'Player1');
       expect(mockDeleteGame).toHaveBeenCalledWith('GAME1');
@@ -382,7 +382,7 @@ describe('connectionHandler', () => {
 
       // Reconnect before grace expiry clears the disconnected flag.
       game.users.Player1.disconnected = false;
-      vi.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(180000);
 
       expect(mockDeleteGame).not.toHaveBeenCalled();
       expect(mockRemoveUserFromGame).not.toHaveBeenCalled();
@@ -970,7 +970,7 @@ describe('connectionHandler', () => {
   // ─── Player timeout: room becomes empty ───
   describe('player timeout cleans up empty room', () => {
     it('deletes game when player timeout makes room empty', () => {
-      const game = makeGame();
+      const game = makeGame({ users: { Player1: { socketId: 'socket-p1', isHost: false, disconnected: false, isBot: false } } });
       const { socket, handlers } = createMockSocket('socket-p1');
       registerConnectionHandlers(mockIo, socket);
 
@@ -983,7 +983,7 @@ describe('connectionHandler', () => {
 
       mockIsRoomEmpty.mockReturnValue(true); // at timeout
 
-      vi.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(180000);
 
       expect(mockDeleteGame).toHaveBeenCalledWith('GAME1');
     });
@@ -1006,7 +1006,7 @@ describe('connectionHandler', () => {
       // Game deleted before timeout
       mockGetGame.mockReturnValue(null);
 
-      vi.advanceTimersByTime(120000);
+      vi.advanceTimersByTime(180000);
 
       expect(mockRemoveUserFromGame).not.toHaveBeenCalled();
     });
@@ -1107,7 +1107,7 @@ describe('mp_player_dropped telemetry', () => {
     mockIsRoomEmpty.mockReturnValue(false);
 
     handlers['disconnect']('transport close');
-    vi.advanceTimersByTime(120000); // grace expires
+    vi.advanceTimersByTime(180000); // grace expires
 
     const dropCall = mockCapture.mock.calls.find((c) => c[0]?.event === 'mp_player_dropped');
     expect(dropCall).toBeDefined();

@@ -377,6 +377,11 @@ export function useMpPageState() {
     handleJoin(false, null, code, undefined, username);
   }, [handleJoin, username]);
 
+  /** The banner closes when the server seats the player again (onJoined), so a failed try can be repeated. */
+  const rejoinAfterRemoval = useCallback(() => {
+    handleJoin(false, null, gameCode, undefined, username);
+  }, [handleJoin, gameCode, username]);
+
   // The teacher opened a new game for this class: re-join it in place (useClassroomGameMove).
   const followClassroomMove = useCallback((toCode: string, data: { fromCode?: string; reason?: string }) => {
     setHostLeftState(null);
@@ -461,7 +466,7 @@ export function useMpPageState() {
     socket, isConnected, isSpectator, spectators, handleUpgradeToPlayer, signalIntentionalLeave,
     isPaused, pauseGame, resumeGame, extendTime, endRoundNow, skipTargetWord,
     classroomAccessibility, classroomLevel, classroomWordBank, teacherStrip, quizOwnsScreen,
-    socketContextValue, hostLeftState, setHostLeftState, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
+    socketContextValue, hostLeftState, setHostLeftState, rejoinAfterRemoval, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
     classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp,
     routerProps,
   };

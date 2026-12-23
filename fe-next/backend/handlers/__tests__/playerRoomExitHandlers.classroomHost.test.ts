@@ -16,6 +16,7 @@ vi.mock('../../modules/gameStateManager.js', () => ({
   getGame: h.getGame,
   deleteGame: h.deleteGame,
   removeUserFromGame: h.removeUserFromGame,
+  getGameBySocketId: () => 'ABC123',
   getUsernameBySocketId: h.getUsernameBySocketId,
   getGameUsers: vi.fn().mockReturnValue([]),
   getActiveRooms: vi.fn().mockReturnValue([]),
@@ -58,7 +59,7 @@ function leave(game: Record<string, unknown>) {
 const lobby = (extra: Record<string, unknown> = {}) => ({
   gameState: 'waiting',
   hostUsername: 'Teacher',
-  users: { Teacher: { isHost: true }, Ava: {}, Ben: {} },
+  users: { Teacher: { isHost: true, socketId: 's-teacher' }, Ava: {}, Ben: {} },
   ...extra,
 });
 
@@ -81,7 +82,7 @@ describe('leaveRoom — host leaves a lobby with players in it', () => {
   it('Given an ordinary room, When the host leaves, Then host still passes to the next player', () => {
     leave(lobby());
 
-    expect(h.transferHost).toHaveBeenCalledWith('ABC123', 'Ava');
+    expect(h.transferHost).toHaveBeenCalledWith('ABC123', 'Ava', true);
     expect(h.deleteGame).not.toHaveBeenCalled();
   });
 });

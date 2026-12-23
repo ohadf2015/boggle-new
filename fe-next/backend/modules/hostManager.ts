@@ -50,7 +50,7 @@ export function getNextEligibleHost(
     .filter(([username, user]) => {
       if (excludeSet.has(username)) return false;
       if (user.isBot) return false;
-      if (user.disconnected) return false;
+      if (user.disconnected || user.heldUntil) return false;
       return true;
     })
     .map(([username]) => username);
@@ -63,7 +63,8 @@ export function getNextEligibleHost(
  */
 export function transferHost(
   game: HostGameBase | null,
-  newHostUsername: string
+  newHostUsername: string,
+  mayBeAway = false
 ): TransferHostResult {
   if (!game) {
     return { success: false, error: 'Game not found' };
@@ -78,7 +79,7 @@ export function transferHost(
     return { success: false, error: 'Cannot transfer host to a bot' };
   }
 
-  if (newHostUser.disconnected) {
+  if (newHostUser.disconnected && !mayBeAway) {
     return { success: false, error: 'Cannot transfer host to a disconnected player' };
   }
 

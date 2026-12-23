@@ -30,6 +30,7 @@ import {
 } from '../utils/socketHelpers.js';
 import { announceClassroomRoomOpened } from './classroomMissingRoom.js';
 import { announceClassroomMove } from './classroomGameMove';
+import { someoneMayReturn } from './droppedSeats.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import { checkSocketRateLimit } from '../middleware/rateLimiterRedis.js';
@@ -338,7 +339,7 @@ export async function handleExistingAuthConnection(
   } else {
     removeUserFromGame(existingConnection.gameCode, existingConnection.username);
 
-    if (isRoomEmpty(existingConnection.gameCode)) {
+    if (isRoomEmpty(existingConnection.gameCode) && !someoneMayReturn(getGame(existingConnection.gameCode), existingConnection.username)) {
       logger.info('SOCKET', `Old room ${existingConnection.gameCode} is empty after player switch - closing immediately`);
       clearGameTimer(existingConnection.gameCode);
       stopAllBots(existingConnection.gameCode);

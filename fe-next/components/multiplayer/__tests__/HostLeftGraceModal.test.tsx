@@ -45,6 +45,22 @@ describe('HostLeftGraceModal (UX audit 2026-05-04 #2)', () => {
     expect(text).not.toContain('mpUi.entry.hostLeftIn');
   });
 
+  it('a player removed while away finds the room waiting, one tap back in', () => {
+    const onExit = vi.fn();
+    const onRejoin = vi.fn();
+    render(<HostLeftGraceModal isOpen={true} onExit={onExit} onRejoin={onRejoin} kicked message="Kicked for going AFK!" />);
+    act(() => { vi.advanceTimersByTime(60_000); });
+    expect(onExit).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('host-left-countdown')).toBeNull();
+    screen.getByTestId('removed-rejoin').click();
+    expect(onRejoin).toHaveBeenCalledTimes(1);
+  });
+
+  it('a player the host removed gets no way back in', () => {
+    render(<HostLeftGraceModal isOpen={true} onExit={vi.fn()} kicked message="You got kicked!" />);
+    expect(screen.queryByTestId('removed-rejoin')).toBeNull();
+  });
+
   it('renders the resolved server message when there is no reason (class ended, kicked)', () => {
     render(<HostLeftGraceModal isOpen={true} onExit={vi.fn()} message="Your class game ended." />);
     expect(screen.getByTestId('host-left-banner').textContent).toContain('Your class game ended.');

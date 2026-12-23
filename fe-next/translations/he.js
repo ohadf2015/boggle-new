@@ -6445,7 +6445,7 @@ const he = {
     "youWereKicked": "הוסרת מהחדר",
     "youWereKickedInactive": "הוסרת בגלל חוסר פעילות",
     "removedByTeacher": "יצאת מהמשחק לבקשת המורה.",
-    "afkWarning": "תוסרו מהחדר בעוד {{seconds}} שניות בגלל חוסר פעילות. לחצו כדי להישאר",
+    "afkWarning": "חזרו ללשונית הזו תוך {{seconds}} שניות כדי לשמור על המקום",
     "shareCodeHint": "שתפו את קוד החדר למעלה כדי שחברים יצטרפו",
     "sendLinkToFriends": "שלחו את הלינק הזה לחברים כדי שיצטרפו למשחק",
     "waitingForFriendsHint": "עוד אף אחד פה. שתפו את הלינק למטה כדי להזמין שחקנים",

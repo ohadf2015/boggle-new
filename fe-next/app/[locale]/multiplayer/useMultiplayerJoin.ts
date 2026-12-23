@@ -17,7 +17,7 @@ import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { sanitizeRoomName, sanitizeUsername } from '@/utils/consts';
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import { getGuestSessionId, hashToken } from '@/utils/guestManager';
-import { setRejoinIntent } from '@/utils/socketRejoin';
+import { getSeatToken, setRejoinIntent } from '@/utils/socketRejoin';
 import { practiceSeatJoinFlag } from '@/utils/practiceSeatStorage';
 import { classroomHostJoinFlag } from '@/lib/education/classroomLivePath';
 import { getSharedSocketIfExists } from '@/utils/SocketContext';
@@ -354,16 +354,14 @@ export function useMultiplayerJoin({
       let guestTokenHash = null;
       let guestSessionId: string | null = null;
 
-      if (isSupabaseEnabled) {
-        if (liveUser?.id) {
-          authUserId = liveUser.id;
-          authToken = await accessToken();
-        } else {
-          guestSessionId = getGuestSessionId();
-          if (guestSessionId) {
-            guestTokenHash = await hashToken(guestSessionId);
-          }
-        }
+      if (isSupabaseEnabled && liveUser?.id) {
+        authUserId = liveUser.id;
+        authToken = await accessToken();
+        guestTokenHash = getSeatToken(attemptCode);
+      } else {
+        // Also while sign-in is still loading: a reloaded page joins before that, and a guest seat needs its token.
+        guestSessionId = getGuestSessionId();
+        if (guestSessionId) guestTokenHash = await hashToken(guestSessionId);
       }
 
       if (isHostMode) {

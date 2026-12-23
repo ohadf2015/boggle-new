@@ -8,6 +8,7 @@ import { socketLogger } from './logger';
 import { markSocketIdentity } from './socketAuth';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { initializeSocketHandlers } from '../backend/socketHandlers';
+import { isConnectedTo } from '../backend/handlers/droppedSeats';
 import { cleanupStaleGames, cleanupEmptyRooms, getActiveRooms } from '../backend/modules/gameStateManager';
 import { broadcastActiveRooms } from '../backend/utils/socketHelpers';
 import { purgeStaleSocketEntries, getSocketMapSizes } from '../backend/modules/userManager';
@@ -231,7 +232,7 @@ export function setupConnectionMonitoring(io: Server): void {
 export function setupCleanupTimers(io: Server): void {
   // Cleanup stale games every 5 minutes (reduced from 30min to 10min max age)
   const staleGamesTimer = setInterval(() => {
-    const cleaned = cleanupStaleGames(10 * 60 * 1000); // 10 min instead of 30
+    const cleaned = cleanupStaleGames(10 * 60 * 1000, (gameCode, socketId) => isConnectedTo(io, gameCode, socketId));
     if (cleaned > 0) {
       socketLogger.info({ count: cleaned }, 'Removed stale games');
     }

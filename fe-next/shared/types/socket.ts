@@ -81,7 +81,7 @@ export interface ClientToServerEvents {
   // Presence events
   ping: () => void;
   presenceUpdate: (data: { status: 'active' | 'idle' | 'afk' }) => void;
-  presenceHeartbeat: () => void;
+  presenceHeartbeat: (data?: { hidden?: boolean }) => void;
   // Reports the client's current route so the admin live monitor can break the
   // raw socket connection count down by page.
   pageView: (data: { path: string }) => void;

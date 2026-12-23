@@ -45,6 +45,7 @@ import { getGameModeModule } from '../modes/index.js';
 import { buildRoundPayload } from '../modes/roundPayload.js';
 import { resendFinishedResults } from './finishedResultsResend.js';
 import { broadcastRoomUsers } from './classroomUsersBroadcast.js';
+import { someoneMayReturn } from './droppedSeats.js';
 import { parkSameConnectionGhost } from './sameConnectionGhost.js';
 
 interface AuthConnectionResult {
@@ -153,7 +154,7 @@ async function handleExistingAuthConnectionJoin(io: Server, socket: Socket, auth
     removeUserFromGame(existingConnection.gameCode, existingConnection.username);
 
     // Check if the old room is now empty and close it immediately
-    if (isRoomEmpty(existingConnection.gameCode)) {
+    if (isRoomEmpty(existingConnection.gameCode) && !someoneMayReturn(getGame(existingConnection.gameCode), existingConnection.username)) {
       logger.info('SOCKET', `Room ${existingConnection.gameCode} is empty after ${existingConnection.username} left to join ${gameCode} - closing immediately`);
       clearGameTimer(existingConnection.gameCode);
       cleanupGameBots(existingConnection.gameCode);
@@ -206,6 +207,10 @@ function handleReconnection(io: Server, socket: Socket, game: GameState, gameCod
     // Log and continue — updateUserSocketId will re-register the socket mapping
     logger.warn('SOCKET', `Reconnection for ${username} in ${gameCode} but user entry missing in game.users`);
   }
+
+  // The same person's other tab: presenceHandler calls it back once this one is closed.
+  const olderTab = getSocketById(io, game.users[username]?.socketId ?? '');
+  if (olderTab && olderTab !== socket) (olderTab.data ??= {}).movedSeat = { gameCode, username };
 
   // Pass auth context - use undefined (not null) to preserve existing values
   // The updateUserSocketId function will only overwrite if new values are truthy

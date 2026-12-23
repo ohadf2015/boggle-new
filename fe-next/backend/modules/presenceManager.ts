@@ -4,7 +4,7 @@
  * Extracted from gameStateManager.js for better modularity
  */
 
-import type { PresenceStatus, GameUser } from '@/shared/types/game';
+import type { PresenceStatus, GameUser, SeatPresence } from '@/shared/types/game';
 
 // Base game interface for presenceManager - compatible with both Game and GameState
 export interface PresenceGameBase {
@@ -51,21 +51,74 @@ export interface UserPresenceInfo {
   connectionStatus: ConnectionStatus;
 }
 
-// Extended user type for presence tracking
-interface UserWithPresence {
-  presenceStatus?: PresenceStatus;
-  isWindowFocused?: boolean;
-  lastActivityAt?: number;
-  lastHeartbeatAt?: number;
-  connectionStatus?: ConnectionStatus;
-  missedHeartbeats?: number;
-  disconnected?: boolean;
-}
+type UserWithPresence = GameUser;
 
 // Extended game type for host tracking
 interface GameWithHost extends PresenceGameBase {
   hostLastActiveAt?: number;
   hostStatus?: 'active' | 'idle';
+}
+
+// A waiting-room seat outlives leaving the app this long: enough to invite friends from a chat app.
+export const AWAY_LIMIT_MS = parseInt(process.env.AUTO_KICK_AFK_MS || '600000');
+// A seat whose page was on screen when the connection went.
+export const DROP_GRACE_MS = parseInt(process.env.PLAYER_RECONNECTION_GRACE_PERIOD || '180000');
+// A student's locked phone or a switch to the camera app drops the socket for minutes.
+const CLASSROOM_DROP_GRACE_MS = parseInt(process.env.CLASSROOM_PLAYER_RECONNECTION_GRACE_PERIOD || '600000');
+// gameStateManager.cleanupEmptyRooms reads the same env var to stay in sync.
+export const HOST_GRACE_MS = parseInt(process.env.HOST_RECONNECTION_GRACE_PERIOD || '300000');
+// Closing a page also reports it hidden, in the same instant its connection goes.
+const APP_SWITCH_MIN_MS = 3000;
+
+/** Presence of a seat someone has just taken. */
+export function newSeatPresence(): SeatPresence {
+  const now = Date.now();
+  return { joinedAt: now, lastHeartbeatAt: now, presenceStatus: 'active' };
+}
+
+/** The player is here: a reconnect or a restored game must not inherit time spent away before it. */
+export function restartAwayClock(user: SeatPresence): void {
+  user.lastHeartbeatAt = Date.now();
+  delete user.hiddenSince;
+  delete user.awayWarnedAt;
+  delete user.heldUntil;
+}
+
+/** A round that ends must not count as time away. Dropped seats keep their clock, or rounds in a row would hold them for ever. */
+export function restartAwayClocksAfterRound(users: Record<string, DroppableSeat>): void {
+  for (const user of Object.values(users)) {
+    if (!user || user.heldUntil || !user.hiddenSince) continue;
+    user.hiddenSince = Date.now();
+    delete user.awayWarnedAt;
+  }
+}
+
+/** Nobody can tell after a crash who was away or since when, so every seat gets the full time again. */
+export function holdRestoredSeat(user: DroppableSeat): void {
+  restartAwayClock(user);
+  if (user.disconnected) user.disconnectedAt = Date.now();
+  user.heldUntil = Date.now() + AWAY_LIMIT_MS;
+}
+
+/** How long a connected player's tab has been hidden, by its own last report. */
+export function hiddenForMs(user: SeatPresence): number {
+  if (!user.hiddenSince || !user.lastHeartbeatAt) return 0;
+  return user.lastHeartbeatAt - user.hiddenSince;
+}
+
+type DroppableSeat = SeatPresence & { disconnected?: boolean; disconnectedAt?: number };
+
+/** Mark a seat's connection as gone. Phones cut it when the player switches apps, so a hidden page gets the hidden-tab time. */
+export function holdDroppedSeat(user: DroppableSeat, isClassroom: boolean): void {
+  const now = Date.now();
+  user.disconnected = true;
+  user.disconnectedAt = now;
+  const leftApp = !!user.hiddenSince && now - user.hiddenSince >= APP_SWITCH_MIN_MS;
+  user.heldUntil = Math.max(now + (isClassroom ? CLASSROOM_DROP_GRACE_MS : DROP_GRACE_MS), leftApp ? user.hiddenSince! + AWAY_LIMIT_MS : 0);
+}
+
+export function seatHeldUntil(user: DroppableSeat, isClassroom: boolean): number {
+  return user.heldUntil ?? (user.lastHeartbeatAt ?? Date.now()) + (isClassroom ? CLASSROOM_DROP_GRACE_MS : DROP_GRACE_MS);
 }
 
 /**
@@ -113,7 +166,8 @@ export function updateUserPresence(
  */
 export function updateUserHeartbeat(
   game: PresenceGameBase | null,
-  username: string
+  username: string,
+  hidden = false
 ): ConnectionStatusChange | null {
   if (!game || !game.users[username]) return null;
 
@@ -125,6 +179,13 @@ export function updateUserHeartbeat(
   user.lastHeartbeatAt = now;
   user.missedHeartbeats = 0;
   user.connectionStatus = 'stable';
+
+  if (hidden) {
+    user.hiddenSince ??= now;
+  } else {
+    delete user.hiddenSince;
+    delete user.awayWarnedAt;
+  }
 
   // Return status change if connection was previously weak
   if (wasWeakConnection) {
