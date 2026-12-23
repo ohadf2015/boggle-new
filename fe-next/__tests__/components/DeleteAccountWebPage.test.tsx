@@ -102,6 +102,15 @@ describe('DeleteAccountPageClient', () => {
       (useAuth as Mock).mockReturnValue({ user: { id: 'user-123' } });
     });
 
+    it('moves on to confirm when the sign-in is read only after the first render', () => {
+      (useAuth as Mock).mockReturnValue({ user: null });
+      const { rerender } = render(<DeleteAccountPageClient />);
+      (useAuth as Mock).mockReturnValue({ user: { id: 'user-123' } });
+      rerender(<DeleteAccountPageClient />);
+      expect(screen.getByPlaceholderText('DELETE')).toBeInTheDocument();
+      expect(screen.getByText('settings.deleteAccountConfirm')).toBeInTheDocument();
+    });
+
     it('skips to confirm step directly', () => {
       render(<DeleteAccountPageClient />);
       expect(screen.getByPlaceholderText('DELETE')).toBeInTheDocument();
