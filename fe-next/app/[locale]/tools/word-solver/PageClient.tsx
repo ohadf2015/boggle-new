@@ -39,7 +39,7 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
     LANGUAGES.some(l => l.code === locale) ? locale : 'en'
   );
 
-  const { regionRef, onSearch, onTyping, onAnswer } = useRevealResults();
+  const { regionRef, onSearch, onAnswer } = useRevealResults();
   const latestSearch = useRef(0);
 
   const handleSolve = useCallback(async () => {
@@ -140,7 +140,7 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
                   id="letter-input"
                   type="text"
                   value={letters}
-                  onChange={(e) => { setLetters(e.target.value); onTyping(); }}
+                  onChange={(e) => setLetters(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={content.inputPlaceholder}
                   maxLength={20}
@@ -152,7 +152,8 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
                   <button
                     type="button"
                     // Not `disabled` while searching: that would drop keyboard focus to the page.
-                    onClick={isLoading ? undefined : handleSolve}
+                    // A second press still asks for the answer, so it does not cancel the jump to it.
+                    onClick={isLoading ? onSearch : handleSolve}
                     disabled={letters.length < 2}
                     aria-disabled={isLoading || undefined}
                     className={SOLVE_BUTTON}
