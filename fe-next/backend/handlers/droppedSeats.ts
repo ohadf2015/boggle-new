@@ -49,7 +49,7 @@ export function ownsSeat(io: Server, game: GameState, username: string, proof: {
   if (seat.authUserId) return seat.authUserId === proof.authUserId;
   if (seat.guestTokenHash && seat.guestTokenHash === proof.guestTokenHash) return true;
   if (isConnectedTo(io, game.gameCode, seat.socketId)) return false;
-  // Taken before this release (no joinedAt): those pages rejoin with a bare name.
+  // No joinedAt: stored before this release, whose pages rejoin with a bare name. Remove once this release has run for a day.
   if (!seat.joinedAt) return !(seat.guestTokenHash && proof.guestTokenHash);
   return !seat.guestTokenHash && username !== game.hostUsername;
 }

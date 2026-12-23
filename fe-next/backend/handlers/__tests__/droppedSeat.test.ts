@@ -3,6 +3,8 @@
  * real save and restore; only the wire and the Redis client are faked.
  */
 import { createHash } from 'crypto';
+import { readdirSync, readFileSync } from 'fs';
+import path from 'path';
 import { vi } from 'vitest';
 
 vi.mock('../../utils/logger', () => ({ default: { info: vi.fn(), debug: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
@@ -10,6 +12,11 @@ vi.mock('@/lib/posthog', () => ({ getPostHogServer: () => ({ capture: vi.fn() })
 vi.mock('../../modules/blockListManager', () => ({ isBlocked: vi.fn().mockResolvedValue(null) }));
 vi.mock('../../modules/notificationService', () => ({ notifyPlayerJoined: vi.fn().mockResolvedValue(undefined), notifyRoomCreated: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../utils/consts', async (original) => ({ ...(await original<object>()), MAX_PLAYERS_PER_ROOM: 3 }));
+const db = vi.hoisted(() => ({ classRoom: null as Record<string, unknown> | null }));
+vi.mock('../../modules/supabase/client', async (original) => {
+  const query = { select: () => query, eq: () => query, maybeSingle: async () => ({ data: db.classRoom, error: null }) };
+  return { ...(await original<object>()), getSupabase: () => (db.classRoom ? { from: () => query } : null) };
+});
 const { saved } = vi.hoisted(() => ({ saved: new Map<string, string>() }));
 vi.mock('../../redisClient', async (original) => ({
   ...(await original<object>()),
@@ -22,6 +29,9 @@ vi.mock('../../redisClient', async (original) => ({
 import gsm from '../../modules/gameStateManager';
 import { isBlocked } from '../../modules/blockListManager';
 import { registerCreateGameHandler } from '../gameCreateHandler';
+import { registerBotHandlers } from '../botHandler';
+import { restoreLiveRoomFromDb } from '../../modules/classroomLiveRoomPersistence';
+import { renamePlayerInGame } from '../../modules/playerRename';
 import { startConnectionHealthCheck, stopConnectionHealthCheck } from '../presenceHandler';
 import { setupCleanupTimers, clearCleanupTimers } from '../../../server/socketSetup';
 import { createServer, openTab, type Proof } from './helpers/waitingRoom';
@@ -581,6 +591,78 @@ describe('a dropped connection', () => {
         const other = open('x');
         await other.join(ROOM, 'Host');
         expect(other.got('joined')[0]).toMatchObject({ username: 'Host 2', isHost: false });
+      });
+
+      it('only once: after a second drop the bare name gets a new seat, which goes when the proof follows', async () => {
+        await savedByOldServer();
+        const first = open('host-2');
+        await first.join(ROOM, 'Host');
+        await first.join(ROOM, 'Host', hostProof);
+        room()!.playerScores.Host = 42;
+        first.drop('transport close');
+
+        const second = open('host-3');
+        await second.join(ROOM, 'Host');
+        expect(second.got('joined').at(-1)).toMatchObject({ username: 'Host 2', isHost: false });
+        await second.join(ROOM, 'Host', hostProof);
+        expect(second.got('joined').at(-1)).toMatchObject({ username: 'Host', isHost: true });
+        expect(names()).toEqual(['Host', 'Guest']);
+        expect(room()!.playerScores.Host).toBe(42);
+      });
+
+      it('never a bot\'s', async () => {
+        await savedByOldServer();
+        room()!.users.Guest.isBot = true;
+        const other = open('x');
+        await other.join(ROOM, 'Guest');
+        expect(other.got('joined')[0].username).toBe('Guest 2');
+      });
+
+      it('an account\'s seat goes back to the account, whatever name it types', async () => {
+        await savedByOldServer({ account: 'account-1' });
+        const owner = open('host-2');
+        await owner.join(ROOM, 'Host', { account: 'account-1' });
+        expect(owner.got('joined')[0]).toMatchObject({ username: 'Host', isHost: true });
+      });
+
+      it('no seat made by this release is without the mark, whichever way it was made', async () => {
+        const unmarked = (code: string) => Object.entries(gsm.getGame(code)?.users ?? { missing: {} }).filter(([, u]) => !('joinedAt' in u && u.joinedAt)).map(([n]) => n);
+        for (const [code, kind] of [['MAKE01', {}], ['MAKE02', { isQuickPlay: true }], ['MAKE03', { isPrivate: true }]] as const) {
+          const maker = open(`maker-${code}`);
+          registerCreateGameHandler(server.io, server.sockets.get(`maker-${code}`)!);
+          registerBotHandlers(server.io, server.sockets.get(`maker-${code}`)!);
+          await maker.send('createGame', { gameCode: code, roomName: 'r', hostUsername: 'Maker', language: 'en', ...kind });
+          if (code === 'MAKE01') await maker.send('addBot', { difficulty: 'easy' });
+          const player = open(`player-${code}`);
+          if (code === 'MAKE03') gsm.setTournamentIdForGame(code, 't1');
+          await player.join(code, 'Player', guestProof);
+          if (code !== 'MAKE01') gsm.addSpectatorToGame(code, 'Watcher', `watcher-${code}`, {} as never);
+          expect(gsm.upgradeSpectatorToPlayer(code, 'Watcher')).toBe(code !== 'MAKE01');
+          renamePlayerInGame(gsm.getGame(code)!, 'Player', 'Renamed');
+          expect(Object.keys(gsm.getGame(code)!.users)).toEqual(expect.arrayContaining(['Maker', 'Renamed']));
+          expect(Object.keys(gsm.getGame(code)!.users)).toHaveLength(3);
+          expect(unmarked(code)).toEqual([]);
+        }
+        expect(Object.values(gsm.getGame('MAKE01')!.users).some((u) => u.isBot)).toBe(true);
+
+        db.classRoom = { room_code: 'CLASS1', teacher_id: 'teacher', host_identity: { userId: 'teacher', username: 'Teacher' }, roster: [{ userId: 's1', username: 'Pupil' }] };
+        expect(await restoreLiveRoomFromDb('CLASS1')).toBe(true);
+        db.classRoom = null;
+        await open('late').join('CLASS1', 'Late', { guestTokenHash: hashOf('late') });
+        expect(Object.keys(gsm.getGame('CLASS1')!.users)).toEqual(['Teacher', 'Pupil', 'Late']);
+        expect(unmarked('CLASS1')).toEqual([]);
+
+        await crash();
+        expect(unmarked(ROOM)).toEqual([]);
+        for (const code of ['MAKE01', 'MAKE02', 'MAKE03', 'CLASS1']) gsm.deleteGame(code);
+      });
+
+      it('seats are made in these places only; a new one must set the mark', () => {
+        const root = path.resolve(__dirname, '../..');
+        const makers = readdirSync(root, { recursive: true, encoding: 'utf8' })
+          .filter((f) => f.endsWith('.ts') && !/node_modules|dist\/|__tests__|\.test\./.test(f))
+          .filter((f) => /\.users\[[^\]]+\] = |\.users = \{/.test(readFileSync(path.join(root, f), 'utf8')));
+        expect(makers.sort()).toEqual(['modules/playerRename.ts', 'modules/spectatorManager.ts', 'modules/userManager.ts']);
       });
 
       it('a seat of this release needs its proof after a restart', async () => {

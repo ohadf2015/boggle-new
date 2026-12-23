@@ -326,6 +326,7 @@ export function updateUserSocketId(
   // Update user data
   game.users[username].socketId = newSocketId;
   restartAwayClock(game.users[username]);
+  game.users[username].joinedAt ??= Date.now(); // ownsSeat: a bare name reclaims an older seat only once
 
   // Update auth context if provided (for reconnection with new auth state)
   // IMPORTANT: Only overwrite if the new value is truthy (not null/undefined)
