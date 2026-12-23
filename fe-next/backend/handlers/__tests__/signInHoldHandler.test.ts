@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Server, Socket } from 'socket.io';
 import { addUserToGame, createGame, deleteGame, getGame, updateHostSocketId, updateUserSocketId } from '../../modules/gameStateManager';
 import { registerConnectionHandlers } from '../connectionHandler';
-import { SIGN_IN_HOLD_MS, registerSignInHoldHandlers } from '../signInHoldHandler';
+import { SIGN_IN_HOLD_MS, SIGN_UP_RETURN_MS, registerSignInHoldHandlers, signUpStartedFrom } from '../signInHoldHandler';
 
 const CODE = 'SIGNUP';
 const live = new Map<string, { connected: boolean; rooms: Set<string> }>();
@@ -41,7 +41,7 @@ describe('a host who signs up between rounds', () => {
     live.set('b1', { connected: true, rooms: new Set([`game:${CODE}`]) });
   });
   afterEach(() => {
-    vi.advanceTimersByTime(SIGN_IN_HOLD_MS);
+    vi.advanceTimersByTime(SIGN_UP_RETURN_MS);
     deleteGame(CODE);
     vi.useRealTimers();
   });
@@ -65,6 +65,23 @@ describe('a host who signs up between rounds', () => {
     vi.advanceTimersByTime(SIGN_IN_HOLD_MS);
     expect(getGame(CODE)?.hostUsername).toBe('Ben');
     expect(sent).toContain('hostTransferred');
+  });
+
+  it('marks only the seat that opened the box, for three minutes after it drops', () => {
+    const host = connect('a1');
+    host.say(true);
+    host.drop();
+    expect(signUpStartedFrom(CODE, 'Ben')).toBe(false);
+    vi.advanceTimersByTime(SIGN_UP_RETURN_MS - 1);
+    expect(signUpStartedFrom(CODE, 'Ann')).toBe(true);
+    vi.advanceTimersByTime(1);
+    expect(signUpStartedFrom(CODE, 'Ann')).toBe(false);
+  });
+
+  it('a socket without a seat starts nothing', () => {
+    connect('stranger').say(true);
+    connect('a1').drop();
+    expect(getGame(CODE)?.hostUsername).toBe('Ben');
   });
 
   it('leaves at once as before when the box was closed first', () => {

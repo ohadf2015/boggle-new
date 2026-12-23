@@ -12,6 +12,7 @@ import { handleExistingAuthConnectionJoin } from './playerReconnectHandler';
 import { inClassroomElsewhere } from './classroomHostElsewhere';
 import { classroomSeatName, cleanClassroomSeatName } from './classroomSeatName';
 import { practiceSeatToken } from './practiceSeat';
+import { signUpStartedFrom } from './signInHoldHandler.js';
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
 import type { ClassroomSeat } from './classroomSeatGate.js';
 
@@ -80,13 +81,14 @@ export async function resolveJoinIdentity(
     }
   }
   // A guest who signs up comes back under their account's name, still holding the token of their seat.
-  // Not in a class, where students share devices.
-  if (guestTokenHash && !accountHasSeat && (!authUserId || !seat.game)) {
+  // The next person on a shared device holds it too, so an account needs more proof, and never in a class.
+  const surelyNoClass = !seat.game && !seat.unread && !game.isClassroom;
+  if (guestTokenHash && !accountHasSeat && (!authUserId || surelyNoClass)) {
     // A returning guest who picks a different name would miss the username
     // lookup and lose their seat (and host status): match the token hash.
     for (const [existingName, user] of Object.entries(game.users)) {
-      const othersAccount = !!authUserId && !!user.authUserId && user.authUserId !== authUserId;
-      if (user.guestTokenHash && user.guestTokenHash === guestTokenHash && !othersAccount) {
+      const mayReturn = !authUserId || (user.authUserId ? user.authUserId === authUserId : signUpStartedFrom(gameCode, existingName));
+      if (user.guestTokenHash && user.guestTokenHash === guestTokenHash && mayReturn) {
         if (existingName !== username) {
           logger.info('SOCKET', `Guest reconnect by tokenHash: "${username}" → existing slot "${existingName}" in game ${gameCode}`);
           username = existingName;
