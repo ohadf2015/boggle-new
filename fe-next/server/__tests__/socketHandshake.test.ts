@@ -14,6 +14,7 @@ vi.mock('../../backend/modules/gameStateManager', () => ({}));
 vi.mock('../../backend/utils/socketHelpers', () => ({}));
 vi.mock('../../backend/modules/userManager', () => ({}));
 vi.mock('../../backend/modules/boggleSolver', () => ({}));
+vi.mock('../../backend/handlers/droppedSeats', () => ({ isConnectedTo: vi.fn() }));
 vi.mock('../../backend/handlers/duel', () => ({ registerDuelHandlers: vi.fn() }));
 vi.mock('../../backend/v2/namespace', () => ({ registerV2: () => ({ stop: vi.fn() }) }));
 vi.mock('../connectionLimits', () => {
