@@ -60,6 +60,7 @@ interface CreateGamePayload {
   playerId?: string;
   avatar?: Avatar;
   authToken?: string;
+  signedOut?: boolean;
   guestTokenHash?: string;
   guestSessionId?: string;
   isRanked?: boolean;
@@ -105,9 +106,9 @@ export function registerCreateGameHandler(io: Server, socket: Socket): void {
         return;
       }
 
-      const { gameCode, roomName, language, hostUsername, playerId, avatar, authToken, guestTokenHash, guestSessionId, isRanked, isPrivate: requestedPrivate, isQuickPlay, visibility: requestedVisibility } = validation.data as CreateGamePayload;
+      const { gameCode, roomName, language, hostUsername, playerId, avatar, authToken, signedOut, guestTokenHash, guestSessionId, isRanked, isPrivate: requestedPrivate, isQuickPlay, visibility: requestedVisibility } = validation.data as CreateGamePayload;
 
-      await adoptSocketToken(socket, authToken);
+      await adoptSocketToken(socket, { authToken, signedOut });
       const authUserId = getAuthUserId(socket) ?? undefined;
 
       const blockMatch = await isBlocked({

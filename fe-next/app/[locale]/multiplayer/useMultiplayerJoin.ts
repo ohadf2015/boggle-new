@@ -366,17 +366,20 @@ export function useMultiplayerJoin({
         }
       }
 
+      authToken ??= await accessToken();
+      // The open connection may still belong to whoever was signed in before.
+      const whoIsHere = authToken ? { authToken } : isSupabaseEnabled && !liveUser && !latestAuthRef.current.loading ? { signedOut: true } : {};
+
       if (isHostMode) {
         const finalHostUsername = liveUser ? effectiveUsername : hostUsername || effectiveUsername;
         const finalRoomName = sanitizeRoomName(overrideRoomName || roomName || `${finalHostUsername} Room`);
 
-        authToken ??= await accessToken();
         socket.emit('createGame', {
           gameCode: attemptCode,
           roomName: finalRoomName,
           hostUsername: finalHostUsername,
           language: roomLang || language,
-          ...(authToken ? { authToken } : {}),
+          ...whoIsHere,
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,
@@ -419,7 +422,7 @@ export function useMultiplayerJoin({
           gameCode: attemptCode,
           username: effectiveUsername,
           authUserId,
-          ...(authToken ? { authToken } : {}),
+          ...whoIsHere,
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,

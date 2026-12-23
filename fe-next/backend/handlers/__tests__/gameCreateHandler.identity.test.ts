@@ -71,6 +71,14 @@ describe('a new room belongs to the account the server verified', () => {
     expect(owner()).toBe(ANA);
   });
 
+  it('counts for the person who is signed in now, or for nobody after a sign-out', async () => {
+    await open('tab', { verifiedUserId: BEN }).create({ authToken: 'ana-token' });
+    expect(owner()).toBe(ANA);
+    deleteGame(ROOM);
+    await open('tab', { verifiedUserId: BEN }).create({ signedOut: true });
+    expect(owner()).toBeNull();
+  });
+
   it('opens as a guest room when the token cannot be verified', async () => {
     expect(await open('ana').create({ authUserId: ANA, authToken: 'expired' })).toEqual([]);
     expect(getGame(ROOM)?.users.Host).toBeTruthy();

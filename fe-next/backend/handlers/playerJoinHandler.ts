@@ -66,6 +66,7 @@ interface JoinGamePayload {
   avatar?: Avatar;
   authUserId?: string;
   authToken?: string;
+  signedOut?: boolean;
   guestTokenHash?: string;
   guestSessionId?: string;
   practiceSeat?: boolean;
@@ -98,7 +99,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     let { gameCode, username, playerId, avatar, authUserId: clientAuthUserId, guestTokenHash, guestSessionId } = validation.data as JoinGamePayload;
     const wantsPracticeSeat = (validation.data as JoinGamePayload).practiceSeat === true;
 
-    await adoptSocketToken(socket, (validation.data as JoinGamePayload).authToken);
+    await adoptSocketToken(socket, validation.data as JoinGamePayload);
 
     // Use server-verified user ID if available (from JWT middleware), ignore client-supplied value
     const verifiedUserId = (socket.data?.verifiedUserId as string | undefined) || undefined;

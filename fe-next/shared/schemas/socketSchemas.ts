@@ -143,6 +143,7 @@ export const CreateGameSchema = z.object({
   playerId: PlayerIdSchema,
   avatar: AvatarSchema.optional(),
   authToken: z.string().max(4096).optional(),
+  signedOut: z.boolean().optional(),
   guestTokenHash: GuestTokenHashSchema,
   guestSessionId: z.string().max(128).optional().nullable(),
   isRanked: z.boolean().optional().default(false),
@@ -168,6 +169,7 @@ export const JoinGameSchema = z.object({
   avatar: AvatarSchema.optional(),
   authUserId: z.string().uuid().optional().nullable(),
   authToken: z.string().max(4096).optional(),
+  signedOut: z.boolean().optional(),
   guestTokenHash: GuestTokenHashSchema,
   /** The teacher's practice seat in their own classroom room (honoured for classroom rooms only). */
   practiceSeat: z.boolean().optional(),

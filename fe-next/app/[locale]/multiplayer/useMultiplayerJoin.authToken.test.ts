@@ -40,11 +40,19 @@ describe('useMultiplayerJoin sends the login with the join', () => {
     expect(getRejoinIntent()).not.toHaveProperty('authToken');
   });
 
-  it('Given a guest, When they join, Then no token is read or sent', async () => {
+  it('Given nobody is signed in, When they join, Then the join says so and no token is sent', async () => {
+    getSession.mockResolvedValue({ data: { session: null } });
     const { socket, join } = setup(null);
     await act(async () => { await join(); });
+    expect(joinPayload(socket)).toMatchObject({ signedOut: true });
     expect(joinPayload(socket)).not.toHaveProperty('authToken');
-    expect(getSession).not.toHaveBeenCalled();
+  });
+
+  it('Given the page has not loaded the account yet, When they join, Then their token still goes along', async () => {
+    const { socket, join } = setup(null);
+    await act(async () => { await join(); });
+    expect(joinPayload(socket)).toMatchObject({ authToken: 'access-tok' });
+    expect(joinPayload(socket)).not.toHaveProperty('signedOut');
   });
 
   it('Given the session read fails, When a signed-in player joins, Then the join still goes out without a token', async () => {
@@ -53,5 +61,6 @@ describe('useMultiplayerJoin sends the login with the join', () => {
     await act(async () => { await join(); });
     expect(joinPayload(socket)).toEqual(expect.objectContaining({ authUserId: 'user-1' }));
     expect(joinPayload(socket)).not.toHaveProperty('authToken');
+    expect(joinPayload(socket)).not.toHaveProperty('signedOut');
   });
 });
