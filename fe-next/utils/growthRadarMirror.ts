@@ -21,6 +21,7 @@
 // fire-and-forget.
 // ---------------------------------------------------------------------------
 
+import { mayStoreVisitorId } from './cookieConsent';
 import { normalizeGrDistinctId } from '@/lib/auth/emailSignupMeta';
 import { SPECIFIC_GAME_EVENT } from '@/utils/eventContext';
 
@@ -118,6 +119,8 @@ function trackerIsLoading(): boolean {
 export async function waitForGrDistinctId(timeoutMs = GR_DISTINCT_ID_WAIT_MS): Promise<string | null> {
   const existing = grDistinctId();
   if (existing) return existing;
+  // Without consent gr.js keeps the id in memory only, so there is nothing to wait for.
+  if (!mayStoreVisitorId()) return null;
   if (timeoutMs <= 0 || !trackerIsLoading()) return null;
 
   const deadline = Date.now() + timeoutMs;
