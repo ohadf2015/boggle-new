@@ -56,6 +56,20 @@ describe('GrowthRadarTags', () => {
     expect(tag('gr-replay.js')).toBeNull();
   });
 
+  it('does not reload when the visitor accepts again after "Manage cookies", or declines the first time', () => {
+    inZone('Europe/Berlin');
+    const reload = vi.spyOn(window.location, 'reload').mockImplementation(() => {});
+    const first = render(<GrowthRadarTags />);
+    act(() => declineAll());
+    first.unmount();
+    localStorage.clear();
+    render(<GrowthRadarTags />);
+    act(() => acceptAll());
+    act(() => resetConsent());
+    act(() => acceptAll());
+    expect(reload).not.toHaveBeenCalled();
+  });
+
   it('leaves visitors outside the consent region as before', () => {
     inZone('Asia/Jerusalem');
     localStorage.setItem('gr_did', 'mi7x2k3a-8f3k2l9q0zp1');
