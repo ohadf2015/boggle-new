@@ -8,6 +8,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
+import { CLASS_ADDRESS_LIMIT } from '@/lib/education/classAddressLimit';
 import { createClient } from '@/utils/supabase/server';
 import { captureApiError } from '@/utils/sentry';
 import { claimOnce } from '@/lib/server/claimOnce';
@@ -22,10 +23,7 @@ interface RecordEducationXpRequest {
 }
 
 export async function POST(request: NextRequest) {
-  const rateLimitResult = checkApiRateLimit(request, 'education-record-xp', {
-    maxRequests: 30,
-    windowMs: 60_000,
-  });
+  const rateLimitResult = checkApiRateLimit(request, 'education-record-xp', CLASS_ADDRESS_LIMIT);
   if (!rateLimitResult.success) {
     return NextResponse.json(
       { success: false, error: 'Too many requests' },

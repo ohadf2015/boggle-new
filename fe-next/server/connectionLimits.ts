@@ -60,8 +60,11 @@ export function limitConnectionsPerIp(
 /** Soft limit (80%): log. Hard limit (100%): refuse with a retry hint. */
 export function limitTotalConnections(io: Pick<Server, 'sockets'>, maxConnections: number) {
   const softLimit = Math.floor(maxConnections * 0.8);
-  return (_socket: Socket, next: Next): void => {
-    const currentConnections = io.sockets.sockets.size;
+  // Let in here but still in the sign-in check, so not in io.sockets.sockets yet.
+  const entering = new Set<Socket>();
+  return (socket: Socket, next: Next): void => {
+    for (const s of entering) if (io.sockets.sockets.has(s.id)) entering.delete(s);
+    const currentConnections = io.sockets.sockets.size + entering.size;
     if (currentConnections >= maxConnections) {
       socketLogger.warn({ currentConnections, maxConnections }, 'Connection rejected: hard limit reached');
       return next(connectionRefusal('Server at capacity, please try again later', CAPACITY_RETRY_MS));
@@ -69,6 +72,10 @@ export function limitTotalConnections(io: Pick<Server, 'sockets'>, maxConnection
     if (currentConnections >= softLimit) {
       socketLogger.info({ currentConnections, softLimit }, 'Connection accepted: approaching capacity');
     }
+    // Dropped during the address check: its close event has already fired, so nothing would take it out again.
+    if (socket.conn.readyState !== 'open') return next();
+    entering.add(socket);
+    socket.conn.once('close', () => entering.delete(socket));
     next();
   };
 }

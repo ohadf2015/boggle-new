@@ -77,7 +77,8 @@ export interface MpPhaseRouterProps {
   gameDuration: number;
   seriesTracker: SeriesTracker;
   // entry
-  entry: EntryScreenProps;
+  /** `onStopJoining` gives up a join that is taking too long; null once the game has ended. */
+  entry: EntryScreenProps & { onStopJoining: (() => void) | null };
   // in-room
   playersInRoom: NonNullable<PlayerViewProps['initialPlayers']>;
   handleShowResults: (data: unknown) => void;

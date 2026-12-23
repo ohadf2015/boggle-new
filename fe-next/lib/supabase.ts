@@ -86,19 +86,22 @@ function nativeCallbackUrl(currentLocale: string | null): string {
 // Auth helper functions
 // NOTE: For mobile (Capacitor), use performMobileOAuth() from utils/mobileOAuth.ts
 // instead of these functions directly. The useOAuthSignIn hook handles this automatically.
-export async function signInWithGoogle() {
+export async function signInWithGoogle({ leaveGuest = false }: { leaveGuest?: boolean } = {}) {
   if (!supabase) return { error: { message: 'Supabase not configured' } };
 
   const locale = getCurrentLocale() || 'en';
-  const redirectUrl = isNative()
+  const redirectTo = isNative()
     ? nativeCallbackUrl(getCurrentLocale())
     : appendNextParam(new URL(`/${locale}/auth/callback`, window.location.origin));
   latchOAuthProvider('google');
 
-  return supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: redirectUrl }
-  });
+  const guest = !isNative() && (await supabase.auth.getSession()).data.session?.user?.is_anonymous === true;
+  if (!guest) return supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+
+  // A class device is shared: Google asks whose account it is instead of taking the one signed in last.
+  const credentials = { provider: 'google' as const, options: { redirectTo, queryParams: { prompt: 'select_account' } } };
+  // Google is added to the user they already are, which keeps their score. A link that fails changes nothing.
+  return leaveGuest ? supabase.auth.signInWithOAuth(credentials) : supabase.auth.linkIdentity(credentials);
 }
 
 export async function signInWithDiscord() {

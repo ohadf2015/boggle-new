@@ -113,6 +113,24 @@ describe('useMultiplayerJoin — cold socket recovery', () => {
     expect(outcomesOf()).toEqual([expect.objectContaining({ outcome: 'timeout' })]);
   });
 
+  it('given the server refused the socket, then the join waits for the retry instead of giving up at 12s', async () => {
+    vi.useFakeTimers();
+    const socket = { ...makeSocket(false), active: false };
+    const options = makeOptions(socket);
+    const { result } = renderHook(() => useMultiplayerJoin(options));
+
+    await act(async () => { void result.current(false); });
+    const listener = (evt: string) =>
+      [...socket.on.mock.calls, ...socket.once.mock.calls].find(([e]) => e === evt)?.[1] as (() => void) | undefined;
+    act(() => { listener('connect_error')?.(); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
+    expect(outcomesOf()).toEqual([]);
+
+    socket.connected = true;
+    await act(async () => { listener('connect')?.(); await vi.advanceTimersByTimeAsync(0); });
+    expect(socket.emit).toHaveBeenCalledWith('join', expect.anything());
+  });
+
   it('emits exactly one outcome even if an ack lands after the timeout', async () => {
     vi.useFakeTimers();
     const socket = makeSocket(true);

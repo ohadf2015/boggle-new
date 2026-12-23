@@ -1,15 +1,17 @@
 import React from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 const flow = vi.hoisted(() => ({ entryView: 'classroom-waiting' as string, handleClassroomNameSubmit: vi.fn() }));
 vi.mock('@/components/multiplayer/useMultiplayerFlowState', () => ({ useMultiplayerFlowState: () => flow }));
 vi.mock('@/components/multiplayer/ClassroomJoinNamePrompt', () => ({ default: ({ roomCode }: { roomCode: string }) => <form data-testid="name-prompt" data-room={roomCode} /> }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
+vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (key: string) => key }) }));
 vi.mock('@/utils/profileStorage', () => ({ getStoredUsername: () => '' }));
 
 import EduLiveEntry from '@/components/education/live/EduLiveEntry';
+import { SLOW_JOIN_MS } from '@/components/multiplayer/entry/SlowJoinNotice';
 
 const t = (key: string) => key;
 const entry = { prefilledRoom: 'AB12CD', isJoining: false, waitingForTeacher: false } as never;
@@ -63,6 +65,35 @@ describe('EduLiveEntry', () => {
     const full = screen.getByTestId('edu-live-room-full');
     expect(full).toHaveTextContent('eduLiveRoom.entry.roomFullTitle');
     expect(full).toHaveTextContent('eduLiveRoom.entry.roomFullHint{"max":100}');
+  });
+
+  describe('a join that takes too long', () => {
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    it('says so after 15 s and offers a way out, even once the join itself has given up', () => {
+      const onStopJoining = vi.fn();
+      const card = (isJoining: boolean) => <EduLiveEntry entry={{ ...(entry as object), isJoining, onStopJoining } as never} urlRoom="AB12CD" isHost={false} language="en" t={t} />;
+      const { rerender } = render(card(true));
+      act(() => { vi.advanceTimersByTime(12_000); });
+      rerender(card(false));
+      expect(screen.queryByTestId('slow-join-notice')).toBeNull();
+      act(() => { vi.advanceTimersByTime(SLOW_JOIN_MS - 12_000); });
+      fireEvent.click(screen.getByRole('button', { name: 'mpUi.entry.stopJoining' }));
+      expect(onStopJoining).toHaveBeenCalledTimes(1);
+    });
+
+    it('stays quiet once the game is known to have ended, which covers this card', () => {
+      render(<EduLiveEntry entry={{ ...(entry as object), onStopJoining: null } as never} urlRoom="AB12CD" isHost={false} language="en" t={t} />);
+      act(() => { vi.advanceTimersByTime(60_000); });
+      expect(screen.queryByTestId('slow-join-notice')).toBeNull();
+    });
+
+    it('stays quiet while the pupil waits for the teacher, which has its own way out', () => {
+      render(<EduLiveEntry entry={{ ...(entry as object), waitingForTeacher: true } as never} urlRoom="AB12CD" isHost={false} language="en" t={t} />);
+      act(() => { vi.advanceTimersByTime(60_000); });
+      expect(screen.queryByTestId('slow-join-notice')).toBeNull();
+    });
   });
 
   it('given no room in the URL, when a student lands, then they are sent to enter a code (never the arcade)', () => {

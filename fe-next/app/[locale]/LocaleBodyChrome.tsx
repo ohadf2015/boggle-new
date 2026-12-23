@@ -23,6 +23,7 @@ import { rendersSiteChrome } from '@/lib/perf/heavyGamePath';
 import { isStudentJoinPath } from '@/components/education/join/joinRoutes';
 import HeavyPathCookieConsent from '@/components/consent/HeavyPathCookieConsent';
 import ClassroomArrivalGate from '@/components/classroomArrival/ClassroomArrivalGate';
+import ClassSaveGate from '@/components/classSave/ClassSaveGate';
 import { ConditionalProviders } from '../conditional-providers';
 import type { Language } from '@/shared/types/game';
 
@@ -73,6 +74,7 @@ export default function LocaleBodyChrome({ lang, children, siteNav }: LocaleBody
       {/* Google Classroom visitors on the game side get the classroom offer, heavy paths (/multiplayer) included. */}
       <ChunkErrorBoundary>
         <ClassroomArrivalGate />
+        <ClassSaveGate />
       </ChunkErrorBoundary>
     </ConditionalProviders>
   );

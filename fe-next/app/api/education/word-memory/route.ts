@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
+import { CLASS_ADDRESS_LIMIT } from '@/lib/education/classAddressLimit';
 import { WORD_REVIEW_COLUMNS, type WordReviewRow } from '@/lib/education/recordWordReviews';
 import { shapeWordMemory } from '@/lib/education/wordMemoryRead';
 import { utcDay } from '@/lib/education/practiceStreak';
@@ -16,7 +17,7 @@ const MAX_ROWS = 5000;
  * session: RLS lets a student read only their rows.
  */
 export async function GET(request: NextRequest) {
-  const limit = checkApiRateLimit(request, 'education-word-memory', { maxRequests: 60, windowMs: 60_000 });
+  const limit = checkApiRateLimit(request, 'education-word-memory', CLASS_ADDRESS_LIMIT);
   if (!limit.success) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429, headers: { 'Retry-After': String(limit.retryAfter ?? 60) } });
   }

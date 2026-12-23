@@ -61,7 +61,8 @@ export function useJoinFlow(
   initialCode = '',
   onSuccessBeforeNavigation?: () => Promise<void> | void,
   /** The device may belong to the previous student: no join starts on its own until they answer. */
-  holdAutoJoin = false
+  holdAutoJoin = false,
+  typedCode = ''
 ): JoinFlowState {
   const router = useRouter();
   const { t, language } = useLanguage();
@@ -70,7 +71,7 @@ export function useJoinFlow(
 
   const seedTooLong = joinCodeOverflows(initialCode);
   const seedCode = seedTooLong ? '' : sanitizeJoinCode(initialCode);
-  const [code, setCodeState] = useState(seedCode);
+  const [code, setCodeState] = useState(seedCode || sanitizeJoinCode(typedCode));
   // The QR path lands here already: pre-filled code, straight to the nickname.
   // Computed in the initializer, not an effect, so there is no code-step frame
   // to flash (recurring pitfall class 5).

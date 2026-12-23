@@ -22,6 +22,7 @@ vi.mock('@/utils/posthogEngagement', () => ({
   trackMpRoomJoinBlocked: vi.fn(),
 }));
 
+import { SocketContext } from '@/utils/SocketContext';
 import { ArenaList, PHONE_ROW_CAP, DESKTOP_ROW_CAP } from '../ArenaList';
 
 const room = (i: number, over: Partial<ActiveRoom & { hostUsername: string }> = {}): ActiveRoom =>
@@ -120,6 +121,17 @@ describe('ArenaList', () => {
     expect(screen.getByTestId('room-join-spinner')).toBeInTheDocument();
     fireEvent.click(second);
     expect(onRoomClick).not.toHaveBeenCalled();
+  });
+
+  it('without a connection the tapped room has not been asked yet, so another one can be picked', () => {
+    const onRoomClick = vi.fn();
+    render(
+      <SocketContext.Provider value={{ socket: null, isConnected: false } as never}>
+        <ArenaList {...base} onRoomClick={onRoomClick} rooms={rooms(2)} joiningRoomCode="ROOM01" />
+      </SocketContext.Provider>,
+    );
+    fireEvent.click(within(screen.getByRole('list')).getAllByRole('button')[1]);
+    expect(onRoomClick).toHaveBeenCalledWith(expect.objectContaining({ gameCode: 'ROOM02' }));
   });
 
   it('arrow keys move between rows', () => {

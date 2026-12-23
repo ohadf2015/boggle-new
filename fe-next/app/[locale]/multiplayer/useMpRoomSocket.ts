@@ -8,6 +8,7 @@
  */
 import { useCallback, useEffect, useRef, type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
 import toast from 'react-hot-toast';
+import type { Socket } from 'socket.io-client';
 import { useMultiplayerSocket } from '@/hooks/useMultiplayerSocket';
 import { saveSession, clearSession, clearSessionPreservingUsername, forgetStoredRoom } from '@/utils/session';
 import { getRejoinIntent } from '@/utils/socketRejoin';
@@ -16,6 +17,7 @@ import { useGameStore } from '@/hooks/gameState';
 import { stripMultiplayerExitParams } from '@/lib/multiplayer/stripExitParams';
 import { roomGoneFeedback } from '@/lib/multiplayer/roomGoneFeedback';
 import { rejoinFeedback } from '@/lib/multiplayer/rejoinFeedback';
+import { sendLeaveRoom } from '@/lib/multiplayer/sendLeaveRoom';
 import { rosterSeedFromJoined } from '@/lib/multiplayer/roster';
 import { resetMpFeedback } from '@/lib/multiplayer/mpFeedback';
 import { hostTransferAction, roomGoneAction, type ClassroomContext } from '@/lib/education/classroomRoomGone';
@@ -90,6 +92,9 @@ export interface MpRoomSocketContext {
   classroomContext: ClassroomContext;
   classroomDecisionRef: MutableRefObject<{ context: ClassroomContext; isHost: boolean }>;
   exitClassroomStudentToHub: () => void;
+  /** The visitor stopped a waiting join and the page is on its way out. */
+  leavingRef?: MutableRefObject<boolean>;
+  socketRef?: MutableRefObject<Socket | null>;
   /**
    * The arcade room this player tried to join is gone: hand the entry screen a
    * one-tap Quick Play offer (`lib/multiplayer/roomEndedRecovery`). Optional —
@@ -131,6 +136,12 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     offerQuickPlayRecovery, onRoomGone,
   } = ctx;
   const roomWait = { hold: ctx.roomWaitHold };
+  // Stop already sent a leave, but the server may have handled it before it finished seating them.
+  const gaveSeatBack = (seat: { gameCode?: string; username?: string }) => {
+    if (!ctx.leavingRef?.current) return false;
+    sendLeaveRoom(ctx.socketRef?.current, seat.gameCode || gameCode, seat.username || username);
+    return true;
+  };
   const mpSounds = { onMatchStart: ctx.onMatchStart };
 
   // One-shot events that arrive while the classroom record is pending are
@@ -153,6 +164,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     language, gameCode, username, roomName,
     isActive, isHost, roomLanguage,
     onJoined: (data) => {
+      if (gaveSeatBack(data)) return;
       // Capture BEFORE the reset below — this join completing while a
       // reconnect was in flight is what makes it a "rejoin".
       const rejoin = rejoinFeedback({ wasReconnecting: attemptingReconnect, roomCode: data.gameCode || gameCode });
@@ -201,6 +213,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     onUpdateUsers: (users) => setPlayersInRoomThrottled(users),
     onActiveRooms: (rooms) => setActiveRooms(rooms),
     onJoinedAsSpectator: (data) => {
+      if (gaveSeatBack(data)) return;
       setIsSpectator(true);
       setHostLeftState(null);
       setGameCode(data.gameCode);
@@ -220,6 +233,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       }
     },
     onError: (data) => {
+      if (ctx.leavingRef?.current) return;
       setIsJoining(false);
       // Classify by structured error CODE first (message substrings as legacy
       // fallback). The old message-only matcher leaked raw English for the

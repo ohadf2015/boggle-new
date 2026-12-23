@@ -23094,6 +23094,8 @@ const es = {
       "backToArenas": "Volver a las arenas"
     },
     "entry": {
+      "stillJoining": "Seguimos intentando que entres. Puede tardar uno o dos minutos.",
+      "stopJoining": "Parar y volver",
       "defaultRoomName": "Sala de {{name}}",
       "tagline": "¿Te animas a la batalla?",
       "playingAs": "Juegas como",
@@ -24308,7 +24310,12 @@ const es = {
       "moreFromRound": "Más de esta ronda",
       "backToResults": "Volver a los resultados",
       "saveTitle": "Guarda tu puesto para la próxima clase",
-      "saveBody": "Entra con Google. Esta puntuación se queda contigo."
+      "saveBody": "Entra con Google. Esta puntuación se queda contigo.",
+      "existsTitle": "Ya tienes una cuenta",
+      "existsLive": "Esta cuenta de Google ya está en LexiClash. Tu puntuación de hoy se queda en la lista de tu profe con el nombre que usaste aquí. Puedes entrar cuando salgas del juego.",
+      "laterLive": "Google se abre en otra página y te sacaría del juego. Te lo volveremos a preguntar cuando salgas.",
+      "existsAfter": "Entra con Google para abrirla. La puntuación de esta clase se queda en la lista de tu profe como {name} y no pasa a tu cuenta.",
+      "existsOpen": "Entrar en esa cuenta"
     }
   }
   // @eduLiveRoom:end

@@ -31,6 +31,8 @@ interface GoogleSignInButtonProps {
   analyticsSource?: string;
   /** Runs on the tap itself, before Google opens, on every path (iframe, frame, redirect). */
   onIntent?: () => void;
+  /** Runs instead of the full-page redirect, for a surface the person must not be taken away from. */
+  onRedirect?: () => void;
 }
 
 /**
@@ -51,7 +53,7 @@ interface GoogleSignInButtonProps {
  * Shares the single global GIS init with the One Tap initializer; success
  * propagates via Supabase `SIGNED_IN`. Web-only (native uses the SDK).
  */
-export default function GoogleSignInButton({ className, width, analyticsSource, onIntent }: GoogleSignInButtonProps) {
+export default function GoogleSignInButton({ className, width, analyticsSource, onIntent, onRedirect }: GoogleSignInButtonProps) {
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID;
   const { language, t } = useLanguage();
   // Inert look-alike shown until GSI paints its own button, so the iframe swap
@@ -74,6 +76,8 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
   sourceRef.current = analyticsSource;
   const onIntentRef = useRef(onIntent);
   onIntentRef.current = onIntent;
+  const onRedirectRef = useRef(onRedirect);
+  onRedirectRef.current = onRedirect;
   const lastIntentAtRef = useRef(0);
   const redirectStartedRef = useRef(false);
 
@@ -81,6 +85,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
   // Bound to click: a pointerdown also starts every scroll of the sheet.
   const startRedirectFallback = useCallback(() => {
     if (redirectStartedRef.current || renderedRef.current) return;
+    if (onRedirectRef.current) { onRedirectRef.current(); return; }
     redirectStartedRef.current = true;
     const fail = (message: string, showToast = true) => {
       redirectStartedRef.current = false;
@@ -95,7 +100,8 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
         }
         const res = await signInWithGoogle();
         const err = (res as { error?: { message?: string } | null } | undefined)?.error;
-        if (err) fail(err.message ?? 'Google sign-in failed');
+        if (err) { fail(err.message ?? 'Google sign-in failed'); return; }
+        redirectStartedRef.current = false;
       })
       .catch((e: unknown) => {
         const loadFailed = e instanceof AuthClientLoadError;
@@ -200,19 +206,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
           data-testid="google-signin-edge-fallback"
           onClick={() => {
             handlePromptClickIntent();
-            void loadAuthClient()
-              .then(({ signInWithGoogle }) => signInWithGoogle())
-              .then((res) => {
-                const err = (res as { error?: { message?: string } | null } | undefined)?.error;
-                if (err) trackSignupFailed('oauth_redirect_error', { source: analyticsSource, message: err.message });
-              })
-              .catch((e: unknown) => {
-                if (e instanceof AuthClientLoadError) window.dispatchEvent(new Event(AUTH_CLIENT_LOAD_FAILED_EVENT));
-                trackSignupFailed('oauth_redirect_error', {
-                  source: analyticsSource,
-                  message: e instanceof Error ? e.message : String(e),
-                });
-              });
+            startRedirectFallback();
           }}
           className={cn(
             'w-full flex items-center justify-center gap-2 py-3 rounded-xl',
@@ -221,7 +215,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
           )}
         >
           <GoogleIcon className="w-5 h-5" />
-          <span>Continue with Google</span>
+          <span>{t('auth.continueWithGoogle', 'Continue with Google')}</span>
         </button>
       </div>
     );

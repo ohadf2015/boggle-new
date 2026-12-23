@@ -29,6 +29,9 @@ vi.mock('@/lib/auth/googleOneTap', () => ({
   ensureGoogleIdInitialized: vi.fn().mockResolvedValue(undefined),
 }));
 
+const neoErrorToast = vi.hoisted(() => vi.fn());
+vi.mock('@/components/NeoToast', () => ({ neoErrorToast }));
+
 import GoogleSignInButton from '../GoogleSignInButton';
 
 describe('GoogleSignInButton with a real Edge user agent', () => {
@@ -65,5 +68,19 @@ describe('GoogleSignInButton with a real Edge user agent', () => {
       await vi.advanceTimersByTimeAsync(0);
     });
     expect(signInWithGoogle).toHaveBeenCalledTimes(1);
+  });
+
+  it('says so when Google could not be opened, and the next tap tries again', async () => {
+    signInWithGoogle.mockResolvedValueOnce({ error: { message: 'linking is off' } });
+    render(<GoogleSignInButton analyticsSource="classroom_after" />);
+    const tap = async () => {
+      fireEvent.click(screen.getByTestId('google-signin-edge-fallback'));
+      await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    };
+    await tap();
+    expect(neoErrorToast).toHaveBeenCalledTimes(1);
+    expect(trackSignupFailed).toHaveBeenCalledWith('oauth_redirect_error', { source: 'classroom_after', message: 'linking is off' });
+    await tap();
+    expect(signInWithGoogle).toHaveBeenCalledTimes(2);
   });
 });

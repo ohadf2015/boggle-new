@@ -16,6 +16,7 @@ import {
   initCrossTabAuthSync,
   type AuthSyncMessage,
 } from '@/utils/crossTabAuthSync';
+import { guestSaveFailed, isFullSession } from './guestSaveFailed';
 import { PageLoader } from '@/components/ui/PageLoader';
 import {
   authFailureHref,
@@ -145,7 +146,7 @@ function AuthCallbackContent(): React.JSX.Element {
             if (resolved) return;
             if (!supabase) return;
             const { data } = await supabase.auth.getSession();
-            if (data?.session) {
+            if (isFullSession(data?.session)) {
               resolved = true;
               cleanup();
               safeRedirect(next);
@@ -172,7 +173,7 @@ function AuthCallbackContent(): React.JSX.Element {
         isCheckingRef = true;
         try {
           const { data } = await supabase.auth.getSession();
-          if (data?.session) {
+          if (isFullSession(data?.session)) {
             logger.log('Auth callback: Session detected from other tab via polling');
             resolved = true;
             cleanup();
@@ -213,6 +214,10 @@ function AuthCallbackContent(): React.JSX.Element {
 
     const handleCallback = async (): Promise<void> => {
       const { url: next, isDefault } = getRedirectUrl();
+      const fail = async (reason?: string, message?: string): Promise<void> => {
+        const guest = await guestSaveFailed(supabase?.auth, { code: reason, message });
+        safeRedirect(guest ? `/${locale}/student` : failureHref(reason));
+      };
 
       try {
         if (!supabase) {
@@ -235,8 +240,8 @@ function AuthCallbackContent(): React.JSX.Element {
           });
           broadcastAuthFailed(errorMessage);
           reportCallbackNoSession();
-          safeRedirect(failureHref(callbackFailureReason(window.location.search, window.location.hash) ?? oauthError));
-          return;
+          const reason = callbackFailureReason(window.location.search, window.location.hash) ?? oauthError;
+          return fail(reason, errorMessage);
         }
 
         const emailLink = emailLinkToken(searchParams);
@@ -258,12 +263,13 @@ function AuthCallbackContent(): React.JSX.Element {
           return;
         }
 
-        // IMPORTANT: Check for existing session FIRST with retry
-        // This handles the case where another tab already completed the auth
-        // Retry mechanism handles cookie sync timing issues across tabs
+        const code = searchParams.get('code');
+
+        // Check for an existing session FIRST, with retries: another tab may have completed the auth.
+        // A class guest's session is not that one: their code is still to be exchanged.
         for (let attempt = 0; attempt < 5; attempt++) {
           const { data: existingSession } = await supabase.auth.getSession();
-          if (existingSession?.session) {
+          if (existingSession?.session && !(code && existingSession.session.user.is_anonymous)) {
             logger.log(`Auth callback: Session already exists (attempt ${attempt + 1}), redirecting`);
             await redirectWithRole(existingSession.session.user.id, next, isDefault);
             return;
@@ -274,9 +280,6 @@ function AuthCallbackContent(): React.JSX.Element {
           }
         }
 
-        // Check for PKCE code in query params (from server redirect)
-        const code = searchParams.get('code');
-
         if (code) {
           // CROSS-TAB COORDINATION: Check if another tab is handling this code
           if (isCodeLockedByOther(code)) {
@@ -285,14 +288,14 @@ function AuthCallbackContent(): React.JSX.Element {
             if (!gotSession) {
               // Another tab had the lock but we never got a session - check one more time
               const { data: finalCheck } = await supabase.auth.getSession();
-              if (finalCheck?.session) {
+              if (isFullSession(finalCheck?.session)) {
                 logger.log('Auth callback: Session found after waiting for other tab');
                 await redirectWithRole(finalCheck.session.user.id, next, isDefault);
                 return;
               }
               logger.debug('Auth callback: Timed out waiting for session from other tab');
               reportCallbackNoSession('other_tab_timeout');
-              safeRedirect(failureHref());
+              await fail();
             }
             return;
           }
@@ -305,13 +308,13 @@ function AuthCallbackContent(): React.JSX.Element {
             const gotSession = await waitForSessionFromOtherTab(next);
             if (!gotSession) {
               const { data: finalCheck } = await supabase.auth.getSession();
-              if (finalCheck?.session) {
+              if (isFullSession(finalCheck?.session)) {
                 await redirectWithRole(finalCheck.session.user.id, next, isDefault);
                 return;
               }
               broadcastAuthFailed('Timed out waiting for other tab');
               reportCallbackNoSession('other_tab_timeout');
-              safeRedirect(failureHref());
+              await fail();
             }
             return;
           }
@@ -342,7 +345,7 @@ function AuthCallbackContent(): React.JSX.Element {
 
               // One final check
               const { data: retrySession } = await supabase.auth.getSession();
-              if (retrySession?.session) {
+              if (isFullSession(retrySession?.session)) {
                 logger.log('Auth callback: Found session after failed exchange');
                 // Broadcast success since we have a valid session
                 broadcastAuthSuccess(retrySession.session.user.id);
@@ -356,7 +359,7 @@ function AuthCallbackContent(): React.JSX.Element {
             logExchange.call(logger, 'Auth callback: Code exchange error:', authMessage);
             broadcastAuthFailed(authMessage);
             reportCallbackNoSession('code_exchange_error');
-            safeRedirect(failureHref('code_exchange_error'));
+            await fail('code_exchange_error');
             return;
           }
 
@@ -401,7 +404,7 @@ function AuthCallbackContent(): React.JSX.Element {
             logger.error('Auth callback: Error setting session from hash tokens:', getAuthErrorMessage(authError));
             broadcastAuthFailed(getAuthErrorMessage(authError));
             reportCallbackNoSession('hash_no_session');
-            safeRedirect(failureHref());
+            await fail();
             return;
           }
 
@@ -417,7 +420,7 @@ function AuthCallbackContent(): React.JSX.Element {
         // Use longer timeout for slow connections/mobile networks
         await new Promise(resolve => setTimeout(resolve, 1000));
         const { data: finalCheck } = await supabase.auth.getSession();
-        if (finalCheck?.session) {
+        if (isFullSession(finalCheck?.session)) {
           logger.log('Auth callback: Session found in final check');
           broadcastAuthSuccess(finalCheck.session.user.id);
           await redirectWithRole(finalCheck.session.user.id, next, isDefault);
@@ -436,7 +439,7 @@ function AuthCallbackContent(): React.JSX.Element {
         }
         broadcastAuthFailed('No session found');
         reportCallbackNoSession();
-        safeRedirect(failureHref(callbackFailureReason(window.location.search, window.location.hash) ?? 'no_session'));
+        await fail(callbackFailureReason(window.location.search, window.location.hash) ?? 'no_session');
       } catch (err) {
         logger.error('Auth callback exception:', err);
         releaseCodeLock();
@@ -444,7 +447,7 @@ function AuthCallbackContent(): React.JSX.Element {
         // Before giving up, check if another tab succeeded (timeout case)
         if (supabase) {
           const { data: recoverySession } = await supabase.auth.getSession();
-          if (recoverySession?.session) {
+          if (isFullSession(recoverySession?.session)) {
             logger.log('Auth callback: Found session after exception, redirecting');
             broadcastAuthSuccess(recoverySession.session.user.id);
             const { url: recoveryNext, isDefault: recoveryIsDefault } = getRedirectUrl();
@@ -455,7 +458,7 @@ function AuthCallbackContent(): React.JSX.Element {
 
         broadcastAuthFailed(err instanceof Error ? err.message : 'Unknown error');
         reportCallbackNoSession('callback_exception');
-        safeRedirect(failureHref());
+        await fail();
       }
     };
 

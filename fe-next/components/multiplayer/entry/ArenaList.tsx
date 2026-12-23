@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import ArenaEmptyState from '@/components/multiplayer/ArenaEmptyState';
 import { trackMpRoomJoinBlocked, trackMpRoomJoinClicked } from '@/utils/posthogEngagement';
 import { cn } from '@/lib/utils';
+import { useSocketOptional } from '@/utils/SocketContext';
 import type { Language } from '@/shared/types/game';
 import { LANGUAGE_FLAGS } from '@/lib/languageConfig';
 import { arenaLanguages, countByLanguage, languageDisplayName, roomsInLanguage } from './arenaLanguage';
@@ -67,7 +68,9 @@ export function ArenaList({
     }
     return best;
   }, [choices, counts, language]);
-  const locked = joiningRoomCode != null;
+  // With no connection the join has not gone out yet, so another room can still be picked instead.
+  const connected = useSocketOptional()?.isConnected !== false;
+  const locked = joiningRoomCode != null && connected;
 
   const pick = (room: ArenaRoom) => {
     if (locked) {

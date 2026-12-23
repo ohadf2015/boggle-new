@@ -51,6 +51,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
     t: (key: string, params?: Record<string, string>) => {
       const translations: Record<string, string> = {
         'auth.signIn': 'Sign In',
+        'errors.signInFailedRetry': 'Could not sign in, try again',
         'auth.signUp': 'Sign Up',
         'auth.upgradePrompt': 'Sign in to save progress!',
         'common.close': 'Close',
@@ -345,7 +346,7 @@ describe('AuthModal', () => {
       renderModal();
       fireEvent.click(screen.getByText('Sign in with Google'));
       await waitFor(() => {
-        expect(screen.getByText('OAuth error')).toBeInTheDocument();
+        expect(screen.getByText('Could not sign in, try again')).toBeInTheDocument();
       });
     });
   });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 const auth = vi.hoisted(() => ({
@@ -14,8 +14,8 @@ vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (key: string) => key, language: 'en' }),
 }));
 vi.mock('@/components/auth/GoogleSignInButton', () => ({
-  default: ({ analyticsSource }: { analyticsSource?: string }) => (
-    <button type="button" data-testid="google-btn" data-source={analyticsSource} />
+  default: ({ analyticsSource, onRedirect }: { analyticsSource?: string; onRedirect?: () => void }) => (
+    <button type="button" data-testid="google-btn" data-source={analyticsSource} onClick={onRedirect} />
   ),
 }));
 const tracking = vi.hoisted(() => ({ trackGrowthEvent: vi.fn() }));
@@ -29,6 +29,7 @@ describe('ClassroomGuestSave', () => {
   beforeEach(() => {
     auth.user = null;
     auth.loading = false;
+    sessionStorage.clear();
     tracking.trackGrowthEvent.mockClear();
   });
 
@@ -41,6 +42,22 @@ describe('ClassroomGuestSave', () => {
       'signup_prompt_shown',
       expect.objectContaining({ source: 'classroom_results' }),
     );
+  });
+
+  it('says the account already exists instead of offering a retry that cannot work', () => {
+    auth.user = { id: 'guest', is_anonymous: true };
+    render(<ClassroomGuestSave />);
+    act(() => { window.dispatchEvent(new CustomEvent('lc:google-auth-failed', { detail: { accountExists: true } })); });
+    expect(screen.getByText('eduLiveRoom.studentResults.existsLive')).toBeInTheDocument();
+    expect(screen.queryByTestId('google-btn')).not.toBeInTheDocument();
+  });
+
+  it('does not leave the room when Google needs the whole page: it waits for the end of class', () => {
+    auth.user = { id: 'guest', is_anonymous: true };
+    render(<ClassroomGuestSave />);
+    fireEvent.click(screen.getByTestId('google-btn'));
+    expect(screen.getByText('eduLiveRoom.studentResults.laterLive')).toBeInTheDocument();
+    expect(sessionStorage.getItem('lc_class_save')).toBe('later:guest');
   });
 
   it('stays hidden for a real account and for a signed-out visitor', () => {

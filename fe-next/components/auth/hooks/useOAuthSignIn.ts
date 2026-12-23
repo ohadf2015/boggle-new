@@ -208,10 +208,10 @@ export function useOAuthSignIn(options: UseOAuthSignInOptions = {}): UseOAuthSig
       }
 
       if (result?.error) {
-        const errorMessage = result.error.message || 'Sign in failed';
-        setError(errorMessage);
-        onError?.(errorMessage);
-        reportRedirectFailure(analyticsSource, errorMessage);
+        const sentence = t('errors.signInFailedRetry');
+        setError(sentence);
+        onError?.(sentence);
+        reportRedirectFailure(analyticsSource, result.error.message || 'Sign in failed');
       }
       // On success, Supabase will redirect to the callback URL
     } catch (err) {
