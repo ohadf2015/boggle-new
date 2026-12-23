@@ -19638,7 +19638,7 @@ const es = {
           "readySub": "Un toque y ya estás dentro.",
           "go": "¡Vamos!",
           "entering": "Te estamos metiendo…",
-          "waiting": "Muchos alumnos están entrando ahora mismo. Deja esta página abierta y te haremos entrar. Puede tardar unos minutos.",
+          "waiting": "Muchos alumnos están entrando ahora mismo. Deja esta página abierta y te haremos entrar. Puede tardar varios minutos.",
           "joinedHeadline": "Tu siguiente tarea",
           "joinedSub": "Ya estás en la clase. Juega la tarea que te espera.",
           "openAcademy": "Abrir mi clase",

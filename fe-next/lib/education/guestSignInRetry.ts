@@ -13,7 +13,7 @@ export interface GuestSignInWait {
 // A school shares one address, so a class can use up the sign-in allowance; it refills steadily.
 const FIRST_WAIT_MS = 4_000;
 const LONGEST_WAIT_MS = 30_000;
-const GIVE_UP_AFTER_MS = 5 * 60_000;
+const GIVE_UP_AFTER_MS = 15 * 60_000;
 
 function pause(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve) => {

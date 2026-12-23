@@ -41,10 +41,18 @@ describe('signInGuestWithRetry', () => {
     expect(late[0]).toBeGreaterThan(early[0] + 1000);
   });
 
+  it('outlasts a class of 40 on a used-up allowance of five sign-ins a minute', async () => {
+    const start = Date.now();
+    const signIn = vi.fn(async () => (Date.now() - start < 8 * 60_000 ? refused : ok));
+    const done = signInGuestWithRetry(clientWith(signIn), 'Dana');
+    await vi.advanceTimersByTimeAsync(20 * 60_000);
+    expect(await done).toMatchObject({ accessToken: 'tok' });
+  });
+
   it('gives up with a bounded tag, never the raw message', async () => {
     const signIn = vi.fn().mockResolvedValue(refused);
     const done = signInGuestWithRetry(clientWith(signIn), 'Dana');
-    await vi.advanceTimersByTimeAsync(10 * 60_000);
+    await vi.advanceTimersByTimeAsync(20 * 60_000);
     expect(await done).toEqual({ detail: 'guest_sign_in:rate_limited' });
     expect(vi.getTimerCount()).toBe(0);
   });

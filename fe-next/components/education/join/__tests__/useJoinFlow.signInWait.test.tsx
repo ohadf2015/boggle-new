@@ -95,8 +95,26 @@ describe('a class that uses up the guest sign-ins', () => {
     expect(JSON.parse(String(joinPosts()[0][1]?.body)).guestName).toBe('Noa');
   });
 
+  it('a full class is still said when the name was edited after sign-in got through', async () => {
+    signIn.mockResolvedValueOnce(refused).mockResolvedValue(ok);
+    let answer: (r: unknown) => void = () => {};
+    vi.mocked(fetch).mockImplementation((async (url: string) =>
+      String(url) === '/api/education/classroom/join'
+        ? new Promise((resolve) => { answer = resolve; })
+        : { ok: false, status: 503, json: async () => ({}) }) as never);
+    const hook = await submitAsGuest();
+    await act(async () => { await vi.advanceTimersByTimeAsync(10_000); });
+    expect(joinPosts()).toHaveLength(1);
+    await act(async () => {
+      hook.result.current.setName('Noa');
+      answer({ ok: false, status: 403, json: async () => ({ error: 'STUDENT_LIMIT_REACHED' }) });
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(hook.result.current.formErrorKey).toBe('education.student.join.classroomFull');
+  });
+
   it.each([
-    ['guest_sign_in:rate_limited', refused, 10 * 60_000],
+    ['guest_sign_in:rate_limited', refused, 20 * 60_000],
     ['guest_sign_in:other', { data: {}, error: { status: 500, message: 'Database error for Sam' } }, 0],
   ])('a sign-in that never works is reported as %s and shows an error', async (tag, answer, time) => {
     signIn.mockResolvedValue(answer);

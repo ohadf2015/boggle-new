@@ -347,7 +347,7 @@ export function useJoinFlow(
             ...(result.serverErrorDetail ? { serverErrorDetail: result.serverErrorDetail } : {}),
           });
 
-          if (wait.signal.aborted) return;
+          if (wait.signal.aborted && result.serverErrorDetail?.startsWith('guest_sign_in:')) return;
           if (failure.effect === 'name_taken') {
             // A problem the student can fix in a single tap should cost them a single tap.
             setSuggestedName(result.suggestedName ?? null);
