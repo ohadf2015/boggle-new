@@ -9,11 +9,11 @@
  *
  * Pure logic: no sockets, no timers, no clock of its own. `now` always comes in.
  */
-import { GlobeGame, type GlobeDeps } from './globe/game';
+import { OPEN_PHASES, START, type GameDeps } from './games';
 import { cleanLook, cleanName } from './people';
 import { PERSONAS, type Persona } from './personas';
+import { PRANKS, newPrank, type Prank, type PrankView } from './prank';
 import { RarestFlow } from './rarest/flow';
-import type { RarestDeps } from './rarest/game';
 import { no, type Game, type Table } from './rules';
 import { MAX_BOTS } from './timing';
 import { Warm, clampToFloor, spotFor, FLOOR } from './warm';
@@ -25,7 +25,7 @@ import {
 /** Once one person is ready, the others get this long before the game starts anyway. */
 export const NUDGE_MS = 15_000;
 const FINALE_MS = 75_000;
-const LOBBY_GONE_MS = 25_000;
+const LOUNGE_GONE_MS = 25_000;
 export const EMPTY_ROOM_MS = 3 * 60_000;
 export const DEFAULT_BOTS = 3;
 
@@ -50,7 +50,7 @@ interface Seat {
   nextWanderAt: number;
 }
 
-export interface RoomDeps extends RarestDeps, GlobeDeps {
+export interface RoomDeps extends GameDeps {
   code: string;
   now: number;
 }
@@ -67,6 +67,7 @@ export class Room {
   private game: Game | null = null;
   private playing: GameId = 'rarest';
   private chosen: GameId = 'rarest';
+  private prank: PrankView | null = null;
   private readonly table: Table;
   private recent = new Set<string>();
   private fx: Fx[] = [];
@@ -105,10 +106,10 @@ export class Room {
       this.touch();
       return old.id;
     }
-    if (this.seats.length >= MAX_SEATS && !this.dropBot()) return null;
+    if (this.seats.length >= MAX_SEATS && !this.dropBot(now)) return null;
     const seat = this.addSeat(key, cleanName(who.name), cleanLook(who.look), null, now);
     // Each person who joins makes room for one bot fewer, down to none in a full house.
-    if (this.isLounge()) this.trimBots();
+    if (this.isLounge()) this.trimBots(now);
     return seat.id;
   }
 
@@ -143,6 +144,11 @@ export class Room {
     return this.people === 0 && now - this.emptySince > EMPTY_ROOM_MS;
   }
 
+  /** Everybody left on purpose: nobody is coming back to a seat. */
+  isDeserted(): boolean {
+    return this.seats.every((s) => s.bot);
+  }
+
   /* ---------- what people do ---------- */
 
   act(id: string, a: Action, now: number): Result {
@@ -157,7 +163,7 @@ export class Room {
       case 'bots':
         if (!this.isLounge()) return no('not-now');
         this.bots = Math.max(0, Math.min(MAX_BOTS, Math.round(a.n)));
-        this.trimBots();
+        this.trimBots(now);
         this.nextBotAt = Math.min(this.nextBotAt, now + 250);
         return this.done();
       case 'look':
@@ -180,9 +186,18 @@ export class Room {
         if (!GAMES.includes(a.game)) return no('bad-request');
         this.chosen = a.game;
         return this.done();
+      case 'prank':
+        if (this.prank?.by !== id || this.prank.kind || !PRANKS.includes(a.kind)) return no('not-now');
+        return this.pull(a.kind);
       default:
         return this.midGame() && !seat.waiting ? this.game!.act(seat, a, this.phase, now) : no('not-now');
     }
+  }
+
+  private pull(kind: Prank): Result {
+    this.prank = { ...this.prank!, kind };
+    this.fx.push({ k: 'prank', id: this.prank.by, on: this.prank.on, kind });
+    return this.done();
   }
 
   private grab(seat: Seat, letter: number, now: number): Result {
@@ -215,6 +230,7 @@ export class Room {
     if (this.people > 0) this.emptySince = now;
     this.sweep(now);
     this.runBots(now);
+    if (this.prank && !this.prank.kind && now >= this.prank.until) this.pull(PRANKS[Math.floor(this.deps.rng() * PRANKS.length)]);
     if (this.isLounge()) {
       if (this.warm.tick(now)) this.touch();
       if (this.startsAt !== null && now >= this.startsAt) this.begin(now);
@@ -241,30 +257,27 @@ export class Room {
     this.startsAt = null;
     for (const s of this.seats) Object.assign(s, { score: 0, ready: false, typing: 0, waiting: false });
     this.playing = this.chosen;
-    if (this.chosen === 'globe') this.game = new GlobeGame(this.deps, this.table);
-    else {
-      const game = new RarestFlow(this.deps, this.table, this.recent);
-      this.recent = game.clueIds;
-      this.game = game;
-    }
+    this.game = START[this.chosen](this.deps, this.table, this.recent);
+    if (this.game instanceof RarestFlow) this.recent = this.game.clueIds;
     this.go('countdown', now, this.game.countdownMs);
   }
 
   private finish(now: number): void {
     const order = this.ranking();
     this.game!.finish(order);
-    const top = this.find(order[0]);
-    if (top && top.score > 0) top.wins++;
+    const best = this.find(order[0])?.score ?? 0;
+    if (best > 0) for (const s of this.seats) if (s.score === best) s.wins++;
+    this.prank = newPrank(order.map((id) => this.find(id)!), now);
     // Everybody lands back on the floor, ready to run about while they decide on a rematch.
     this.seats.forEach((s, i) => Object.assign(s, spotFor(i), { from: spotFor(i), ready: false, typing: 0, waiting: false }));
-    this.dropAbsent(now, 0);
-    this.trimBots();
+    this.trimBots(now);
     this.go('finale', now, FINALE_MS);
   }
 
   private go(name: PhaseName, now: number, ms: number | null, round = this.phase.round): void {
     const inGame = name !== 'lobby' && name !== 'finale' && name !== 'countdown';
     this.phase = { name, startedAt: now, endsAt: ms === null ? null : now + ms, round: inGame ? round : 0, rounds: this.game?.rounds ?? 0 };
+    if (name !== 'finale') this.prank = null;
     this.touch();
   }
 
@@ -282,20 +295,20 @@ export class Room {
     const here = this.seats.filter((s) => !s.bot && s.connected);
     const ready = here.filter((s) => s.ready).length;
     if (ready === 0) this.startsAt = null;
-    else if (ready === here.length) this.startsAt = now + 400;
+    else if (ready === here.length) this.startsAt = Math.min(this.startsAt ?? Infinity, now + 400);
     else this.startsAt = Math.min(this.startsAt ?? Infinity, now + NUDGE_MS);
   }
 
   private sweep(now: number): void {
-    if (this.phase.name === 'lobby') this.dropAbsent(now, LOBBY_GONE_MS);
+    if (this.isLounge()) this.dropAbsent(now);
   }
 
-  private dropAbsent(now: number, after: number): void {
+  private dropAbsent(now: number): void {
     // The last person keeps the seat until the room itself goes, so a phone that slept finds everything as it was.
     if (this.people === 0) return;
     for (let i = this.seats.length - 1; i >= 0; i--) {
       const s = this.seats[i];
-      if (!s.bot && !s.connected && now - s.goneAt >= after) {
+      if (!s.bot && !s.connected && now - s.goneAt >= LOUNGE_GONE_MS) {
         this.seats.splice(i, 1);
         this.touch();
       }
@@ -357,17 +370,16 @@ export class Room {
     seat.nextWanderAt = now + 1500 + this.deps.rng() * 1500;
   }
 
-  private dropBot(): boolean {
-    const bots = this.botSeats();
-    const last = bots[bots.length - 1];
-    if (!last || !this.isLounge()) return false;
-    this.seats.splice(this.seats.indexOf(last), 1);
-    this.touch();
+  /** The weakest bot goes, in the middle of a game too: a friend at the door matters more. */
+  private dropBot(now: number): boolean {
+    const [bot] = this.botSeats().reverse().sort((a, b) => a.score - b.score);
+    if (!bot) return false;
+    this.leave(bot.id, now);
     return true;
   }
 
-  private trimBots(): void {
-    while (this.botSeats().length > this.wantedBots() && this.dropBot());
+  private trimBots(now: number): void {
+    while (this.botSeats().length > this.wantedBots() && this.dropBot(now));
   }
 
   /* ---------- seats ---------- */
@@ -376,7 +388,7 @@ export class Room {
     const lounge = this.isLounge();
     const seat: Seat = {
       id: `s${++this.seatNo}`, key, name: '', look, bot, connected: true, goneAt: 0, ready: false,
-      score: 0, wins: 0, waiting: !lounge && this.phase.name !== 'countdown' && !(this.game?.dropIn && this.phase.name === 'grab'), typing: 0,
+      score: 0, wins: 0, waiting: !lounge && this.phase.name !== 'countdown' && !(this.game?.dropIn && OPEN_PHASES.has(this.phase.name)), typing: 0,
       ...spotFor(this.seats.length), from: spotFor(this.seats.length), nextWanderAt: now,
     };
     seat.name = this.freeName(name, seat);
@@ -456,6 +468,8 @@ export class Room {
       warm: lounge ? { ...this.warm.view, got: [...this.warm.view.got], letters: [...this.warm.view.letters] } : null,
       rarest: shown?.rarest ?? null,
       globe: shown?.globe ?? null,
+      blast: shown?.blast ?? null,
+      prank: this.prank,
     };
   }
 }

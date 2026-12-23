@@ -4,20 +4,28 @@ import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
 import type { V2Lang } from '@/shared/v2/types';
 import { Dress } from './hud/Dress';
-import { CountPanel, GlobeSign, LandBand, Shouts, SpellPad, percent } from './hud/Globe';
+import { BlastPad } from './hud/Blast';
+import { FinaleHead, FinalePanel } from './hud/Finale';
+import { Flash } from './hud/Prank';
+import { CountPanel, GameSign, LandBand, Shouts, SpellPad } from './hud/Globe';
 import { LobbyPanel } from './hud/Lounge';
-import { CrowdNote, FinaleHead, FinalePanel, RevealHud, Standings, rarityLine } from './hud/Results';
+import { CrowdNote, RevealHud, Standings } from './hud/Results';
 import { AnswerPanel, ClueSign, TimeBar } from './hud/Round';
+import { RunBar } from './hud/Run';
 import { Tags } from './hud/Tags';
 import { Icon } from './hud/icons';
+import { bestOf, percent, rarityLine } from './hud/summary';
 import { useReveal } from './hud/useReveal';
 import { useSecondsLeft } from './hud/useTimer';
 import type { Dial } from './link/link';
-import { drawCard, drawMap, sharePicture } from './share';
-import { closeSound, isMuted, setMuted, sfx, wakeSound } from './sound';
+import { drawCard, drawPhoto, drawMap, sharePicture } from './share';
+import { RUSH_MS } from '@/shared/v2/timing';
+import { playMusic, trackFor } from './music';
+import { closeSound, isMuted, restSound, setMuted, sfx, wakeSound } from './sound';
 import type { Spelling } from './stage/planet/Finger';
 import type { Stage } from './stage/Stage';
 import { StringsContext, fill, loadStrings, type V2Strings } from './strings';
+import { usePlayLog } from './playLog';
 import { useRoom } from './useRoom';
 import css from './v2.module.css';
 
@@ -46,6 +54,7 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
   const lang: V2Lang = locale === 'he' ? 'he' : 'en';
   const room = useRoom(dial, useMemo(() => ({ code, lang, names: t.names }), [code, lang, t]));
   const { view, status, clock, act, onFx } = room;
+  usePlayLog(view);
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const tags = useRef<HTMLDivElement>(null);
@@ -54,12 +63,16 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
   const [dressing, setDressing] = useState(false);
   const [quiet, setQuiet] = useState(isMuted);
   const [toast, setToast] = useState('');
+  const [photo, setPhoto] = useState<{ cv: HTMLCanvasElement; url: string } | null>(null);
+  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url); }, [photo]);
   const [spell, setSpell] = useState<Spelling>(NOTHING);
 
   /* ---------- the 3D island ---------- */
   useEffect(() => {
     let gone = false;
-    void import('./stage/Stage').then(({ Stage: Make }) => {
+    const load = () => import('./stage/Stage');
+    // One bad moment on a train should not cost the whole 3D world.
+    void load().catch(() => new Promise((ok) => setTimeout(ok, 1500)).then(load)).then(({ Stage: Make }) => {
       if (gone || !canvas.current || !tags.current || !root.current) return;
       const font = getComputedStyle(root.current).getPropertyValue('--v2-display').trim() || 'system-ui, sans-serif';
       stage.current = new Make(canvas.current, tags.current, font, {
@@ -67,7 +80,11 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
         onLetter: (id) => void act({ t: 'grab', id }),
         onTrace: (path) => act({ t: 'trace', path }).then((r) => r.ok && !!r.word),
         onSwipe: (path) => act({ t: 'swipe', path }).then((r) => (r.ok ? null : r.why)),
+        onFeel: (ids) => act({ t: 'feel', ids }).then((r) => r.ok && !!r.word),
+        onPop: (ids) => act({ t: 'pop', ids }).then((r) => (r.ok ? null : r.why)),
         onSpell: setSpell,
+        onAim: (seat) => { sfx.boop(); void act({ t: 'aim', seat }); },
+        onPhoto: (cv) => cv.toBlob((b) => b && setPhoto({ cv, url: URL.createObjectURL(b) }), 'image/jpeg', 0.86),
       });
       setStageState('on');
     }).catch(() => !gone && setStageState('off'));
@@ -106,15 +123,24 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
   useEffect(() => {
     window.addEventListener('pointerdown', wakeSound);
     window.addEventListener('keydown', wakeSound);
+    const rest = () => restSound(document.hidden);
+    document.addEventListener('visibilitychange', rest);
     return () => {
+      document.removeEventListener('visibilitychange', rest);
       window.removeEventListener('pointerdown', wakeSound);
       window.removeEventListener('keydown', wakeSound);
       closeSound();
     };
   }, []);
   const phase = view?.phase.name;
+  const racing = phase === 'grab' || phase === 'blast';
   const lounge = phase === 'lobby' || phase === 'finale';
   const me = view?.seats.find((s) => s.id === view.you);
+  const track = view && trackFor(view);
+  const rushAt = racing && view?.phase.endsAt && !view.blast?.run ? view.phase.endsAt - RUSH_MS : null;
+  useEffect(() => {
+    if (track) playMusic(track, rushAt === null ? undefined : rushAt - clock());
+  }, [track, rushAt, clock]);
   useEffect(() => {
     if (!lounge || !me) return;
     const walk = (e: KeyboardEvent) => {
@@ -133,6 +159,7 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
     if (phase === 'finale') sfx.cheer();
     if (phase !== 'lobby' && phase !== 'finale') setDressing(false);
     setSpell(NOTHING);
+    setPhoto(null);
   }, [phase]);
   useEffect(() => {
     if (spell.end === undefined) return;
@@ -149,7 +176,7 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
   const roomLang = view?.lang;
   useEffect(() => {
     if (room.reopened && view) setToast(fill(t.reopened, { code: view.code }));
-    else if (roomLang && roomLang !== lang) setToast(fill(t.otherLang, { lang: t.langs[roomLang] }));
+    else if (roomLang && roomLang !== locale) setToast(fill(t.otherLang, { lang: t.langs[roomLang] }));
     // Said once per room, not on every change in it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room.reopened, view?.code]);
@@ -163,10 +190,7 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
   const invite = async () => {
     try {
       if (navigator.share) await navigator.share({ title: stripEmoji(t.title), text: stripEmoji(t.inviteText), url: link() });
-      else {
-        await navigator.clipboard.writeText(link());
-        setToast(t.copied);
-      }
+      else await navigator.clipboard.writeText(link()).then(() => setToast(t.copied), () => setToast(link()));
     } catch {
       /* they closed the share sheet */
     }
@@ -180,13 +204,22 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
       return void (await sharePicture(map, fill(t.globe.shareText, { n: percent(land.land) }), link(), 'lexiclash-world-clash.png'));
     }
     const best = view.rarest?.finale?.best[view.you];
-    if (!best) return;
+    const pop = view.blast?.finale && bestOf(t, view, view.you);
+    if (!best && !pop) return;
     const card = drawCard({
-      ...best, t, rtl: view.lang === 'he',
+      ...(best ? { word: best.word, n: best.n, clue: best.clue, line: rarityLine(t, best.n) } : { word: pop!.word, clue: '', line: pop!.line }), t, rtl: view.lang === 'he',
       portrait: stage.current?.portrait(view.you, 720) ?? null,
       font,
     });
-    await sharePicture(card, fill(t.shareText, { word: best.word, rarity: rarityLine(t, best.n) }), link(), 'lexiclash-rarest-word.png');
+    await sharePicture(card, best ? fill(t.shareText, { word: best.word, rarity: rarityLine(t, best.n) }) : fill(t.blast.shareText, { word: pop!.word }), link(), best ? 'lexiclash-rarest-word.png' : 'lexiclash-blast-arena.png');
+  };
+
+  const sharePhoto = async () => {
+    if (!photo || !view?.prank || !root.current) return;
+    const name = (id: string) => view.seats.find((s) => s.id === id)?.name ?? '';
+    const font = getComputedStyle(root.current).getPropertyValue('--v2-display').trim() || 'system-ui, sans-serif';
+    const card = drawPhoto(photo.cv, { caption: fill(t.prank.caption, { name: name(view.prank.on), last: name(view.prank.by) }), font, rtl: view.lang === 'he', t });
+    await sharePicture(card, t.prank.shareText, link(), 'lexiclash-photo.png');
   };
 
   if (status === 'refused') return <Blocker title={t.closed} action={t.exit} onAction={onExit} />;
@@ -198,20 +231,20 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
       <div ref={head} className={css.head}>
         <div className={css.bar}>
           <button type="button" className={css.ico} aria-label={t.exit} onClick={() => { void sfx.del(); onExit(); }}><Icon name="back" /></button>
-          {view && (phase === 'answer' || phase === 'grab') ? <TimeBar view={view} room={room} /> : (
+          {view && phase === 'blast' && view.blast?.run ? <RunBar run={view.blast.run} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
             view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
           )}
           <button type="button" className={css.ico} aria-label={quiet ? t.soundOn : t.soundOff} aria-pressed={quiet} onClick={() => { setMuted(!quiet); setQuiet(!quiet); }}><Icon name={quiet ? 'mute' : 'sound'} /></button>
         </div>
         {view && (phase === 'clue' || phase === 'answer') && <ClueSign view={view} />}
-        {view && phase === 'countdown' && view.game === 'globe' && <GlobeSign />}
-        {view && phase === 'grab' && <LandBand view={view} />}
+        {view && phase === 'countdown' && <GameSign view={view} />}
+        {view && racing && <LandBand view={view} />}
         {view && phase === 'reveal' && <RevealHud view={view} show={show} />}
-        {view && phase === 'finale' && <FinaleHead view={view} />}
-        {stageState === 'off' && <p className={css.hint}>{view?.next === 'globe' ? t.globe.needs3d : t.noStage}</p>}
+        {view && phase === 'finale' && <FinaleHead view={view} room={room} />}
+        {stageState === 'off' && <p className={css.hint}>{view && view.next !== 'rarest' ? fill(t.needs3d, { game: t.games[view.next], other: t.games.rarest }) : t.noStage}</p>}
       </div>
 
-      {view && phase === 'grab' && <Shouts view={view} room={room} />}
+      {view && racing && <Shouts view={view} room={room} />}
       {view && phase === 'countdown' && <Countdown endsAt={view.phase.endsAt} clock={clock} />}
 
       <div ref={foot} className={css.foot}>
@@ -220,16 +253,20 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
         )}
         {view && !dressing && phase === 'lobby' && <LobbyPanel view={view} room={room} onDress={() => setDressing(true)} />}
         {view && phase === 'answer' && <AnswerPanel key={view.phase.startedAt} view={view} room={room} />}
-        {view && phase === 'grab' && <SpellPad view={view} spell={spell} onSpin={(dx, dy) => stage.current?.planet?.spin(dx, dy)} onStar={() => stage.current?.planet?.faceStar()} />}
+        {view && phase === 'grab' && <SpellPad view={view} spell={spell} onSteer={(x, y) => stage.current?.planet?.steer(x, y)} onKey={(k) => stage.current?.planet?.key(k)} onFace={(tile) => stage.current?.planet?.face(tile)} clock={clock} />}
+        {view && phase === 'blast' && <BlastPad view={view} room={room} spell={spell} onKey={(k) => stage.current?.tower?.key(k)} />}
         {view && phase === 'count' && <CountPanel view={view} clock={clock} />}
         {view && phase === 'reveal' && <CrowdNote view={view} />}
         {view && phase === 'standings' && <Standings view={view} />}
-        {view && !dressing && phase === 'finale' && <FinalePanel view={view} room={room} onShare={share} />}
+        {view && !dressing && phase === 'finale' && <FinalePanel view={view} room={room} onShare={share} photo={photo?.url ?? null} onSharePhoto={sharePhoto} />}
       </div>
 
+      {photo && <Flash on={photo.url} />}
       {toast && <p className={css.toast} role="status">{toast}</p>}
       {status === 'joining' && !view && <div className={css.wait} role="status">{t.loading}</div>}
       {status === 'lost' && <div className={css.wait} role="status"><b>{t.lost}</b>{t.lostHint}</div>}
+      {status === 'busy' && <Blocker title={t.busy} text={t.busyHint} action={t.retry} onAction={room.retry} />}
+      {status === 'stuck' && <Blocker title={t.stuck} text={t.stuckHint} action={t.retry} onAction={room.retry} />}
       {status === 'full' && <Blocker title={t.full} text={t.fullHint} action={t.newRoom} onAction={() => void room.goTo('')} />}
       {status === 'moved' && <Blocker title={t.moved} action={t.playHere} onAction={() => void room.goTo(view?.code ?? '')} />}
     </div>

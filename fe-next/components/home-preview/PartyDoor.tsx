@@ -8,7 +8,7 @@ import { loadStrings, type V2Strings } from '@/components/v2/strings';
 type T = (key: string) => string;
 
 /**
- * The way in to LexiClash v2 (Rarest Word and World Clash) while it is for admins
+ * The way in to LexiClash v2 while it is for admins
  * only. HomePreview loads this file for admins and nobody else; the page behind it
  * checks again by itself.
  */
@@ -32,7 +32,7 @@ export default function PartyDoor({ lang, t }: { lang: string; t: T }) {
         <span className="grid size-10 rotate-6 place-items-center rounded-xl border-[3px] border-black bg-neo-lime"><Globe2 className="size-5" /></span>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-balance font-neo-display text-lg font-bold leading-tight">{names ? `${names.rarest} · ${names.globe}` : ' '}</span>
+        <span className="block text-balance font-neo-display text-lg font-bold leading-tight">{names ? Object.values(names).join(' · ') : ' '}</span>
         <span className="mt-0.5 flex items-center gap-1 text-xs font-bold">
           <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
           {t('common.admin')}

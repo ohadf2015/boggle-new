@@ -1,10 +1,13 @@
 /** My finger on the globe: which tiles it crosses, what they spell, and when it turns the globe instead. */
 import * as THREE from 'three';
 import { TILES, tileNear } from '@/shared/v2/globe/grid';
+import { pathFor } from '@/shared/v2/globe/typed';
+import { normalizeAnswer } from '@/shared/v2/letters';
 import { buzz, sfx } from '../../sound';
 import type { Backstage } from '../show';
 import type { GlobeHooks } from './GlobeShow';
 import type { Planet } from './Planet';
+import type { BoardKey } from '../../hud/Keys';
 
 export interface Spelling {
   letters: string;
@@ -12,12 +15,16 @@ export interface Spelling {
   good: boolean;
   /** Set when the finger went up: 'ok', or the reason it did not count. */
   end?: string;
+  /** Letters picked one tap at a time: the word is not sent by lifting the finger. */
+  tap?: boolean;
 }
 
 const LONGEST = 9;
 /** Swiping diagonally, a finger clips the corner of a tile: only the middle counts. */
 const NEAR = Math.cos(0.112);
 const TRACE_GAP_MS = 70;
+/** Out here letters lie flat and are hard to read: a finger that starts on the rim grabs the globe. */
+const RIM = 0.52;
 
 interface Turning {
   /** The finger drags the globe, in pixels. */
@@ -25,6 +32,10 @@ interface Turning {
   /** The globe follows a swipe that runs over its edge, in radians. */
   roll: (yaw: number, pitch: number) => void;
   changed: () => void;
+  /** Bring this tile to the front. */
+  show: (tile: number) => void;
+  /** How much a typed word should prefer this tile. */
+  worth: (tile: number) => number;
 }
 
 export class Finger {
@@ -38,12 +49,15 @@ export class Finger {
   private letters = '';
   private asked = 0;
   private lastAsk = 0;
+  /** What the keyboard has so far. */
+  private typed = '';
   private late: ReturnType<typeof setTimeout> | null = null;
   private sending = false;
   private hint: number[] | null = null;
   private readonly ray = new THREE.Raycaster();
   private readonly ball = new THREE.Sphere();
   private readonly hit = new THREE.Vector3();
+  private readonly toEye = new THREE.Vector3();
   private readonly turnBack = new THREE.Quaternion();
 
   constructor(private readonly on: Backstage, private readonly planet: Planet, private readonly hooks: GlobeHooks, private readonly globe: Turning) {}
@@ -51,12 +65,14 @@ export class Finger {
   /* ---------- where is it ---------- */
 
   /** The tile under a point of the screen, or -1. */
-  private tileAt(px: number, py: number, middle: boolean): number {
+  private tileAt(px: number, py: number, middle: boolean, rim = false): number {
     const r = this.on.canvas.getBoundingClientRect();
     this.ray.setFromCamera(new THREE.Vector2(((px - r.left) / r.width) * 2 - 1, 1 - ((py - r.top) / r.height) * 2), this.on.camera);
     this.ball.set(this.planet.root.position, this.planet.root.scale.x * 1.04);
     if (!this.ray.ray.intersectSphere(this.ball, this.hit)) return -1;
-    this.hit.sub(this.planet.root.position).normalize().applyQuaternion(this.turnBack.copy(this.planet.ball.quaternion).invert());
+    this.hit.sub(this.planet.root.position).normalize();
+    if (rim && this.hit.dot(this.toEye.copy(this.on.camera.position).sub(this.planet.root.position).normalize()) < RIM) return -1;
+    this.hit.applyQuaternion(this.turnBack.copy(this.planet.ball.quaternion).invert());
     const i = tileNear(this.hit.toArray());
     return middle && this.planet.at[i].dot(this.hit) < NEAR ? -1 : i;
   }
@@ -73,7 +89,8 @@ export class Finger {
         this.turning = true;
         return;
       }
-      const i = this.tileAt(e.clientX, e.clientY, false);
+      const i = this.tileAt(e.clientX, e.clientY, false, true);
+      this.typed = '';
       this.turning = i < 0;
       this.spelling = i >= 0 && !this.sending;
       if (this.spelling) this.touch(i);
@@ -146,7 +163,12 @@ export class Finger {
     if (this.late) clearTimeout(this.late);
     this.late = null;
     this.asked++;
-    if (path.length < 2) return this.drop();
+    // A tap spells nothing: it asks to see that spot from the front.
+    if (path.length < 2) {
+      this.drop();
+      if (path.length) this.globe.show(path[0]);
+      return;
+    }
     this.sending = true;
     const why = await this.hooks.onSwipe([...path]);
     this.sending = false;
@@ -162,12 +184,45 @@ export class Finger {
     }
   }
 
+  /* ---------- typing it instead ---------- */
+
+  /** One key of a real keyboard. The globe shows the word as soon as it finds it. */
+  key(k: BoardKey): void {
+    if (this.down.size || this.sending || (typeof k === 'object' && 'step' in k)) return;
+    if (k === 'clear') {
+      this.drop();
+      return this.hooks.onSpell({ letters: '', good: false });
+    }
+    if (k === 'go') {
+      if (!this.typed) return;
+      const found = this.word() === normalizeAnswer(this.typed);
+      const letters = this.typed;
+      this.typed = '';
+      if (found) return void this.lift();
+      this.drop();
+      sfx.no();
+      return this.hooks.onSpell({ letters, good: false, end: 'apart' });
+    }
+    this.typed = k === 'del' ? this.typed.slice(0, -1) : (this.typed + k.letter.trim()).slice(0, LONGEST);
+    const word = normalizeAnswer(this.typed);
+    const path = pathFor(word, this.letters, this.globe.worth);
+    this.path = path ?? [];
+    this.good = false;
+    this.globe.changed();
+    this.hooks.onSpell({ letters: this.typed, good: false });
+    if (k !== 'del') sfx.step(this.typed.length - 1);
+    if (!path) return void this.hooks.onTrace([]);
+    this.globe.show(path[Math.floor(path.length / 2)]);
+    this.ask();
+  }
+
   /** Let go without a word. */
   drop(end?: string): void {
     if (this.late) clearTimeout(this.late);
     this.late = null;
     this.asked++;
     this.spelling = false;
+    this.typed = '';
     if (!this.path.length) return;
     const letters = this.word();
     this.path = [];
@@ -179,7 +234,7 @@ export class Finger {
 
   /** Somebody else took land; if my finger is on it, the letters are gone. */
   robbed(tiles: number[]): void {
-    if (!this.sending && this.path.some((i) => tiles.includes(i) )) this.drop('late');
+    if (!this.sending && this.path.some((i) => tiles.includes(i))) this.drop('late');
   }
 
   check(letters: string, hint: number[] | null): void {

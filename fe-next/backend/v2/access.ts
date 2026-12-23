@@ -1,8 +1,8 @@
 /**
- * Who may open the v2 socket. Admins only while v2 is being tested: a player who
- * finds the address gets the same answer as for a page that does not exist.
- * When v2 opens to everybody, this is the one place on the server to change.
+ * Who may play v2: everybody, guests too. Setting V2_CLOSED=1 on the server
+ * leaves it to admins at once, for the page and the live connection alike.
  */
+import { isV2Open } from '../../lib/v2/open';
 import { verifySocketToken } from '../../server/socketAuth';
 
 interface ProfilesLike {
@@ -10,7 +10,7 @@ interface ProfilesLike {
   from: (table: string) => any;
 }
 
-/** The user id when they may play, otherwise null. Fails closed. */
+/** The user id of an admin, otherwise null. Fails closed. */
 export async function adminFromToken(token: unknown, supabase: ProfilesLike | null): Promise<string | null> {
   if (typeof token !== 'string' || !token || !supabase) return null;
   try {
@@ -21,4 +21,8 @@ export async function adminFromToken(token: unknown, supabase: ProfilesLike | nu
   } catch {
     return null;
   }
+}
+
+export async function mayPlay(token: unknown, admin: (token: unknown) => Promise<string | null>): Promise<boolean> {
+  return isV2Open() || (await admin(token)) !== null;
 }

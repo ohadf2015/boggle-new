@@ -67,7 +67,10 @@ export class CrowdStand {
     this.geo.setAttribute('aSeed', seed);
 
     const mat = kit.toon('#ffffff', { vertexColors: true });
-    mat.onBeforeCompile = (s) => {
+    const glaze = mat.onBeforeCompile;
+    mat.customProgramCacheKey = () => 'crowd';
+    mat.onBeforeCompile = (s, r) => {
+      glaze.call(mat, s, r);
       s.uniforms.uTime = this.time;
       s.uniforms.uHype = this.hype;
       s.vertexShader = s.vertexShader
@@ -90,6 +93,7 @@ export class CrowdStand {
     for (let i = 0; i < CROWD_SIZE; i++) this.mesh.setColorAt(i, c.set(SKINS[Math.floor(Math.random() * SKINS.length)]));
     this.steps = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), kit.toon('#ffffff'), 64);
     this.steps.frustumCulled = false;
+    this.steps.receiveShadow = true;
     this.root.add(this.steps, this.mesh);
     this.order = Array.from({ length: CROWD_SIZE }, (_, i) => i);
     this.shuffle();

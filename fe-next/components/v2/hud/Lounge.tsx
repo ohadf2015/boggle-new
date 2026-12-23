@@ -5,7 +5,9 @@ import { MAX_BOTS } from '@/shared/v2/timing';
 import { fill, useStrings } from '../strings';
 import { sfx } from '../sound';
 import type { RoomApi } from '../useRoom';
+import { useKeys } from './useKeys';
 import css from '../v2.module.css';
+import { HowTo } from './HowTo';
 import { Face, Icon } from './icons';
 import { useSecondsLeft } from './useTimer';
 
@@ -18,6 +20,8 @@ export function ReadyButton({ view, room, again }: Props & { again: boolean }) {
   const left = useSecondsLeft(view.startsAt, room.clock);
   const slow = view.seats.filter((s) => !s.bot && s.connected && !s.ready);
   const ready = !!me?.ready;
+  const toggle = () => { (ready ? sfx.del : sfx.lock)(); void room.act({ t: 'ready', on: !ready }); };
+  useKeys((k) => { if (k !== 'Enter') return false; toggle(); return true; });
   return (
     <div className={css.go}>
       <button
@@ -25,9 +29,9 @@ export function ReadyButton({ view, room, again }: Props & { again: boolean }) {
         className={css.big}
         data-on={ready || undefined}
         aria-pressed={ready}
-        onClick={() => { (ready ? sfx.del : sfx.lock)(); void room.act({ t: 'ready', on: !ready }); }}
+        onClick={toggle}
       >
-        {ready ? t.notReady : again && view.next === view.game ? t.rematch : again ? fill(t.playNext, { game: t.games[view.next] }) : t.ready}
+        {ready ? t.notReady : again && view.next === view.game ? t.rematch : again ? fill(t.playNext, { game: t.games[view.next] }) : t.ready}<kbd aria-hidden="true">Enter</kbd>
       </button>
       <p className={css.status} role="status">
         {left !== null && (left <= 1 ? t.startsNow : fill(t.startsIn, { n: left }))}
@@ -57,11 +61,11 @@ export function LobbyPanel({ view, room, onDress }: Props & { onDress: () => voi
     if (view.warm && view.warm.built > 0) setHint(false);
   }, [view.warm]);
   return (
-    <div className={css.panel}>
+    <div className={css.panel} data-lobby>
       <EmoteBar room={room} />
       <p className={css.hint}>{hint ? t.floorHint : fill(t.built, { n: view.warm?.built ?? 0 })}</p>
       <GamePick view={view} room={room} />
-      <p className={css.how}>{view.next === 'globe' ? t.globe.how : t.howTo}</p>
+      <HowTo game={view.next} lang={view.lang} />
       <ReadyButton view={view} room={room} again={false} />
       <div className={css.rowOf}>
         <button type="button" className={css.small} onClick={onDress}><Icon name="hat" />{t.dress}</button>
@@ -75,11 +79,14 @@ export function LobbyPanel({ view, room, onDress }: Props & { onDress: () => voi
 /** Which game comes next. Anybody can switch it, and everybody sees it change. */
 export function GamePick({ view, room }: Props) {
   const t = useStrings();
+  const pick = (g: (typeof GAMES)[number]) => { sfx.boop(); void room.act({ t: 'game', game: g }); };
+  useKeys((k) => { const g = GAMES[Number(k) - 1]; if (g) pick(g); return !!g; });
   return (
     <div className={css.games} role="group" aria-label={t.pickGame}>
       {GAMES.map((g) => (
-        <button key={g} type="button" aria-pressed={view.next === g} data-game={g} onClick={() => { sfx.boop(); void room.act({ t: 'game', game: g }); }}>
-          <Icon name={g === 'globe' ? 'globe' : 'crowd'} />{t.games[g]}
+        <button key={g} type="button" aria-pressed={view.next === g} data-game={g} onClick={() => pick(g)}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- four tiny pictures, already the right size */}
+          <img src={`/v2/${g}.webp`} alt="" width={132} height={99} />{t.games[g]}<kbd aria-hidden="true">{GAMES.indexOf(g) + 1}</kbd>
         </button>
       ))}
     </div>
@@ -102,6 +109,7 @@ function JoinBox({ room }: { room: RoomApi }) {
   const t = useStrings();
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState('');
+  const [no, setNo] = useState('');
   if (!open) return <button type="button" className={css.link} onClick={() => setOpen(true)}>{t.join}</button>;
   const good = CODE_RE.test(code);
   return (
@@ -109,7 +117,7 @@ function JoinBox({ room }: { room: RoomApi }) {
       className={css.join}
       onSubmit={(e) => {
         e.preventDefault();
-        if (good) void room.goTo(code).then((r) => r.ok && setOpen(false));
+        if (good) void room.goTo(code).then((r) => (r.ok ? setOpen(false) : setNo(r.why === 'full' ? t.full : r.why === 'busy' ? t.busy : t.stuck)));
       }}
     >
       <input
@@ -122,9 +130,10 @@ function JoinBox({ room }: { room: RoomApi }) {
         autoCapitalize="characters"
         autoComplete="off"
         spellCheck={false}
-        onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z2-9]/g, ''))}
+        onChange={(e) => { setNo(''); setCode(e.target.value.toUpperCase().replace(/[^A-Z2-9]/g, '')); }}
       />
       <button type="submit" className={css.small} disabled={!good}>{t.joinGo}</button>
+      {no && <p className={css.hint} role="alert">{no}</p>}
     </form>
   );
 }

@@ -2,8 +2,10 @@
 import * as THREE from 'three';
 import { TILES, TILE_COUNT, type Vec } from '@/shared/v2/globe/grid';
 import { INK, clamp, ease, type Kit } from '../kit';
+import { Trail } from './Trail';
 
-export const FREE = '#bcc6d8';
+export const FREE = '#d3dcf2';
+const FAR = new THREE.Color('#33307a');
 const LIFT_OWNED = 0.03;
 
 interface Face {
@@ -59,8 +61,12 @@ export class Planet {
     this.geo.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
     this.geo.setAttribute('color', new THREE.BufferAttribute(this.col, 3));
     this.geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2);
-    const core = new THREE.Mesh(new THREE.SphereGeometry(0.955, 40, 28), new THREE.MeshBasicMaterial({ color: INK }));
-    const halo = new THREE.Mesh(new THREE.SphereGeometry(1.075, 40, 28), new THREE.MeshBasicMaterial({ color: '#4a86c5', side: THREE.BackSide }));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.955, 64, 48), new THREE.MeshBasicMaterial({ color: INK }));
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(1.2, 64, 48), new THREE.ShaderMaterial({
+      side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'varying vec3 n; varying vec3 v; void main() { vec4 p = modelViewMatrix * vec4(position, 1.); n = normalize(normalMatrix * normal); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }',
+      fragmentShader: 'varying vec3 n; varying vec3 v; void main() { float a = pow(clamp(-dot(normalize(n), normalize(v)), 0., 1.), 2.2); gl_FragColor = vec4(vec3(.3, .68, 1.) * a * 1.7, 1.); }',
+    }));
     this.root.add(this.ball, halo);
     this.ball.add(core, new THREE.Mesh(this.geo, kit.toon('#ffffff', { vertexColors: true })));
 
@@ -80,8 +86,8 @@ export class Planet {
 
     this.star = makeStar(kit);
     this.star.visible = false;
-    this.ball.add(this.star);
-    this.own.push(this.geo, core.geometry, halo.geometry, plane, this.letters);
+    this.ball.add(this.star, this.trail.root);
+    this.own.push(this.trail, this.geo, core.geometry, halo.geometry, plane, this.letters);
   }
 
   /* ---------- what the tiles show ---------- */
@@ -124,6 +130,18 @@ export class Planet {
     });
   }
 
+  /** While I spell, my tiles are framed and the ones I cannot go to next step back. */
+  focus(path: readonly number[]): void {
+    this.path = path;
+    const last = path[path.length - 1];
+    if (last === undefined && !this.near) return;
+    this.near = last === undefined ? null : new Set([last, ...TILES[last].near]);
+    for (const f of this.faces) f.awake = true;
+  }
+  private near: Set<number> | null = null;
+  private path: readonly number[] = [];
+  private readonly trail = new Trail();
+
   /** Height of the ground here, for people standing on it. */
   ground(i: number): number {
     return 1.035 + this.faces[i].h;
@@ -151,10 +169,14 @@ export class Planet {
       this.col[k * 3 + 2] = f.color.b * light;
       k++;
     };
-    const tri = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, light: number) => {
+    /** `dome`: the top of a tile is one soft pillow, not a fan of flat triangles. */
+    const tri = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, light: number, dome = false) => {
       if (normal) {
         this.n.copy(q).sub(p).cross(this.a.copy(r).sub(p)).normalize();
-        for (let c = 0; c < 3; c++) this.n.toArray(normal, (k + c) * 3);
+        [p, q, r].forEach((v, c) => {
+          if (dome) this.n.copy(v).addScaledVector(mid, -v.dot(mid)).multiplyScalar(2.6).add(mid).normalize();
+          this.n.toArray(normal, (k + c) * 3);
+        });
       }
       put(p, light);
       put(q, light);
@@ -171,7 +193,7 @@ export class Planet {
       inset(d, 0.93, side, D);
       inset(c, 0.93, 0.94, E);
       inset(d, 0.93, 0.94, F);
-      tri(m, A, B, 1);
+      tri(m, A, B, 1, true);
       tri(A, C, D, 0.82);
       tri(A, D, B, 0.82);
       tri(C, E, F, 0.5);
@@ -210,6 +232,7 @@ export class Planet {
         }
       }
       f.want.set(f.held?.color ?? f.owner ?? FREE);
+      if (this.near && !f.held && !this.near.has(i)) f.want.lerp(FAR, 0.55);
       const to = (f.held?.lift ?? (f.owner ? LIFT_OWNED : 0)) + f.extra;
       f.v += (to - f.h) * 420 * dt;
       f.v *= 0.0009 ** dt;
@@ -230,6 +253,7 @@ export class Planet {
       this.geo.attributes.color.needsUpdate = true;
     }
     if (cells) this.cells.needsUpdate = true;
+    this.trail.draw(this.path, (i) => this.ground(i));
     this.turnLetters();
     this.placeStar(dt, t);
   }

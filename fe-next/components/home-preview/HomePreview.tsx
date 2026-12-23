@@ -18,6 +18,7 @@ import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import { StreakSavedToast } from '@/components/streak/StreakSavedToast';
 import { StreakMilestoneCheer } from '@/components/streak/StreakMilestoneCheer';
 import { MoreGames } from './MoreGames';
+import { Party3dCard } from './Party3dCard';
 import { AllGames } from './AllGames';
 import { ClassroomStrip } from './ClassroomStrip';
 import { HolidayArcadeCard } from './HolidayArcadeCard';
@@ -111,6 +112,7 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
           <p className="mt-0.5 text-xs text-neo-white/60 lg:text-sm">{tt('homePlay.intro')}</p>
         </div>
         <ModeRail lang={language} t={tt} animate={animate} />
+        {ready && !isAdmin ? <Party3dCard lang={language} t={tt} /> : null}
       </div>
 
       {/* grid-cols-1, not an implicit column: an implicit `auto` track sizes itself

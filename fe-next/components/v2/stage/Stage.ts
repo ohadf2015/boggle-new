@@ -7,28 +7,35 @@
  */
 import * as THREE from 'three';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
-import type { Fx, PhaseName, RoomView } from '@/shared/v2/types';
+import type { Fx, GameId, PhaseName, RoomView } from '@/shared/v2/types';
 import { buzz, sfx } from '../sound';
 import { Character, bumpPeople } from './character';
+import { Sky, Sun, mirror, stars, surroundings } from './light';
 import { Island, WordToy } from './island';
 import { Bits, Kit, PARTY, calm, clamp, dropMaterials, ease, lerp, rand } from './kit';
-import { GlobeShow, type GlobeHooks } from './planet/GlobeShow';
-import { drawPortrait } from './portrait';
+import { GlobeShow, SKY_SPOT, type GlobeHooks } from './planet/GlobeShow';
+import { drawPortrait, groupPhoto } from './portrait';
 import { RarestShow } from './rarestShow';
 import { Risers } from './risers';
 import type { Backstage, Show } from './show';
-import { PODIUM, SKY, type Shot } from './shots';
+import { Podium } from './podium';
+import { Sets, type Place } from './sets';
+import { SKY, type Shot } from './shots';
+import { TowerShow } from './tower/TowerShow';
+import type { SwipeHooks } from './tower/Swipe';
+import { finaleOf } from '../hud/summary';
 
-export interface StageHooks extends GlobeHooks {
+export interface StageHooks extends GlobeHooks, SwipeHooks {
   /** Somebody touched the floor here. */
   onFloor: (x: number, z: number) => void;
   /** My character reached this letter. */
   onLetter: (id: number) => void;
+  /** Everybody on the podium, prank included. */
+  onPhoto: (photo: HTMLCanvasElement) => void;
 }
 
-const PODIUM_SECONDS = 5.5;
 const TOUCHES = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const;
-const LOBBY: Shot = { at: [0, 0.4, -0.5], w: 5, h: 5, tilt: 44, sky: SKY.lobby };
+const LOBBY: Shot = { at: [0, 0.8, -0.5], w: 5, h: 5, tilt: 34, sky: SKY.lobby };
 
 export class Stage {
   private readonly renderer: THREE.WebGLRenderer;
@@ -40,17 +47,21 @@ export class Stage {
   private readonly toy: WordToy;
   private readonly people = new Map<string, Character>();
   private readonly risers: Risers;
-  private readonly sky = new THREE.Color('#2b2359');
+  private readonly sky = new Sky();
+  private readonly sun = new Sun();
   private readonly quiet = calm();
+  private readonly sets: Sets;
+  private readonly room: THREE.WebGLRenderTarget;
 
   private view: RoomView | null = null;
   private phase: PhaseName | null = null;
   private readonly rarest: RarestShow;
   private globe: GlobeShow | null = null;
+  private blast: TowerShow | null = null;
+  private readonly podium: Podium;
   /** The game on the table; the lobby has none. */
   private show: Show | null = null;
   private readonly back: Backstage;
-  private podiumUntil = 0;
   private lastAsk = new Map<number, number>();
   private inset = { top: 0, bottom: 0 };
   private readonly look = new THREE.Vector3(0, 0.4, 0);
@@ -75,14 +86,19 @@ export class Stage {
     this.island = new Island(this.kit);
     this.toy = new WordToy(this.kit, this.bits);
     this.risers = new Risers(this.kit);
+    this.podium = new Podium(this.people, this.risers, this.bits, (p) => { this.shake = Math.max(this.shake, p); });
     const { scene, camera, kit, bits, people } = this;
     this.back = { scene, camera, canvas, kit, bits, people, quiet: this.quiet, shake: (p) => { this.shake = Math.max(this.shake, p); } };
     this.rarest = new RarestShow(this.back, this.island, this.risers, (id, x, z, quick) => this.home(id, x, z, quick));
-    this.scene.background = this.sky;
-    const sun = new THREE.DirectionalLight('#fff4dc', 2.1);
-    sun.position.set(3, 7, 5);
-    this.scene.add(new THREE.HemisphereLight('#ffffff', '#8f7fd0', 1.7), sun, stars(), this.island.root, this.toy.root, this.risers.root, this.bits.mesh);
+    this.renderer.shadowMap.enabled = true;
+    this.room = surroundings(this.renderer);
+    this.sets = new Sets(kit, SKY_SPOT, this.quiet);
+    this.kit.room = this.room.texture;
+    mirror(this.scene, this.kit);
+    this.scene.add(this.sets.root);
+    this.scene.add(this.sky.mesh, this.sun.sky, this.sun.light, this.sun.light.target, stars(), this.island.root, this.toy.root, this.risers.root, this.podium.rays.mesh, this.bits.mesh);
     for (const e of TOUCHES) canvas.addEventListener(e, this.onPointer);
+    canvas.addEventListener('wheel', this.onWheel, { passive: false });
     this.resize();
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -106,6 +122,7 @@ export class Stage {
 
   sync(view: RoomView, elapsed: number): void {
     const before = this.phase;
+    const waited = !!this.view?.prank && !this.view.prank.kind;
     this.view = view;
     this.phase = view.phase.name;
     const lounge = this.phase === 'lobby' || this.phase === 'finale';
@@ -129,38 +146,55 @@ export class Stage {
         this.scene.add(c.root);
       }
       c.wear(s.look, this.phase === 'finale' ? s.id === leader : top > 0 && s.wins === top);
-      c.root.visible = true;
+      c.root.visible = !this.podium.hides(s.id);
+      c.mess(view.prank?.on === s.id ? view.prank.kind : view.blast?.sooty === s.id ? 'soot' : null);
       c.locked = s.locked || (lounge && s.ready);
       if (fresh) c.dropIn(s.x, s.z);
-      else if (lounge && before === this.phase && !this.podium && !c.walking && Math.hypot(c.goal.x - s.x, c.goal.z - s.z) > 0.2) c.walkTo(s.x, s.z);
+      else if (lounge && before === this.phase && !this.prizes && !c.walking && Math.hypot(c.goal.x - s.x, c.goal.z - s.z) > 0.2) c.walkTo(s.x, s.z);
     }
-    this.toy.sync(this.podium ? null : view.warm, view.lang === 'he', this.t);
+    this.toy.sync(this.phase === 'lobby' ? view.warm : null, view.lang === 'he', this.t);
+    if (waited && view.prank?.kind) this.prank(view.prank.on, view.prank.by);
     if (before !== this.phase) this.enter(before, elapsed);
     else this.show?.sync(view);
   }
 
   /** People run about on the cake. */
   private get lounge(): boolean {
-    return (this.phase === 'lobby' || this.phase === 'finale') && !this.podium;
+    return (this.phase === 'lobby' || this.phase === 'finale') && !this.prizes;
   }
 
-  private get podium(): boolean {
-    return this.phase === 'finale' && this.t < this.podiumUntil;
+  private get prizes(): boolean {
+    return this.phase === 'finale' && this.podium.on;
+  }
+
+  private get place(): Place {
+    if (this.phase === 'finale' || !this.show) return 'party';
+    if (this.show === this.globe) return 'space';
+    return this.tower?.place ?? 'party';
   }
 
   private results(): { order: string[] } | null {
-    return this.view?.rarest?.finale ?? this.view?.globe?.finale ?? null;
+    return this.view && finaleOf(this.view);
   }
 
-  /** The show that belongs to the room's game. The globe is only built once somebody plays it. */
+  /** The show of each game. Globe and tower are only built once somebody plays them. */
+  private readonly shows: Record<GameId, () => Show> = {
+    rarest: () => this.rarest,
+    globe: () => (this.globe ??= new GlobeShow(this.back, this.hooks)),
+    blast: () => this.towers(),
+    run: () => this.towers(),
+  };
+  private towers(): TowerShow {
+    return (this.blast ??= new TowerShow(this.back, this.risers, this.island.root, this.hooks));
+  }
   private pickShow(): void {
-    const { view, phase } = this;
-    const next = phase === 'lobby' ? null : view!.game === 'globe' ? (this.globe ??= new GlobeShow(this.back, this.hooks)) : this.rarest;
+    const next = this.phase === 'lobby' ? null : this.shows[this.view!.game]();
     if (next !== this.show) this.show?.leave();
     this.show = next;
   }
 
   private enter(before: PhaseName | null, elapsed: number): void {
+    if (this.phase !== 'finale') this.podium.end();
     const view = this.view!;
     const quick = before === null;
     for (const c of this.people.values()) {
@@ -168,7 +202,7 @@ export class Stage {
       c.facing = 0;
       c.mood('smile');
     }
-    if (before === 'standings' || before === 'finale' || this.phase === 'standings' || this.phase === 'lobby') this.risers.clear();
+    if (before === 'standings' || before === 'blast' || before === 'finale' || this.phase === 'standings' || this.phase === 'lobby') this.risers.clear();
     if (this.phase !== 'lobby') this.toy.root.visible = false;
     this.pickShow();
     if (this.phase === 'countdown') sfx.whoosh();
@@ -178,9 +212,8 @@ export class Stage {
       for (const s of view.seats) this.home(s.id, s.x, s.z, quick);
     }
     if (this.phase === 'finale') {
-      this.podiumUntil = this.t + Math.max(0, PODIUM_SECONDS - elapsed / 1000);
       this.island.light(5);
-      this.toPodium(quick);
+      this.podium.start(this.results()?.order ?? [], elapsed / 1000, quick);
     }
   }
 
@@ -194,38 +227,33 @@ export class Stage {
 
   /* ---------- the podium ---------- */
 
-  private toPodium(quick: boolean): void {
-    const order = this.results()?.order ?? [];
-    this.risers.clear();
-    order.forEach((id, i) => {
-      const c = this.people.get(id);
-      if (!c) return;
-      if (i < 3) {
-        const spot = PODIUM[i];
-        this.risers.raise(id, ['#ffd84d', '#cfd6ea', '#ff9d5c'][i], spot, spot.h, 1.6, quick);
-        c.floor = 0;
-        c.dropIn(spot.x, spot.z);
-        c.dancing = i === 0;
-        c.mood('joy');
-      } else {
-        c.floor = 0;
-        c.dropIn((i - 3 - (order.length - 4) / 2) * 1.5, 2.3);
-        c.emote('wave');
-      }
-    });
+  private photoAt = 0;
+  private prank(on: string, by: string): void {
+    const c = this.people.get(on);
+    if (!c || !this.prizes) return;
+    c.dancing = false;
+    c.mood('oh');
+    c.hop(3);
+    this.bits.burst({ ...c.root.position, y: c.root.position.y + 1.2 }, '#ffffff', 40, 5);
+    for (const [id, other] of this.people) if (id !== on) other.emote(id === by ? 'dance' : 'laugh');
+    sfx.splat();
+    buzz([40, 30, 80]);
+    this.shake = 0.8;
+    this.podium.stay(3.4);
+    this.photoAt = this.t + 1.3;
   }
 
   private endPodium(): void {
-    this.podiumUntil = 0;
+    this.podium.end();
     this.risers.clear(this.bits);
     for (const s of this.view!.seats) {
       const c = this.people.get(s.id);
       if (!c) continue;
       c.floor = 0;
       c.dancing = false;
+      c.root.visible = true;
       c.walkTo(s.x, s.z);
     }
-    this.toy.sync(this.view!.warm, this.view!.lang === 'he', this.t);
   }
 
   /* ---------- the reveal ---------- */
@@ -238,6 +266,11 @@ export class Stage {
   /** The globe, while it is being played. */
   get planet(): GlobeShow | null {
     return this.show === this.globe ? this.globe : null;
+  }
+
+  /** The tower, while it is being played. */
+  get tower(): TowerShow | null {
+    return this.show === this.blast ? this.blast : null;
   }
 
   /* ---------- small moments ---------- */
@@ -288,6 +321,13 @@ export class Stage {
     if (p) this.hooks.onFloor(p.x, p.z);
   };
 
+  /** A trackpad or a wheel turns the globe. */
+  private readonly onWheel = (e: WheelEvent) => {
+    if (!this.planet || this.phase !== 'grab') return;
+    e.preventDefault();
+    this.planet.spin(-e.deltaX, -e.deltaY);
+  };
+
   private pickUp(): void {
     const me = this.view && this.people.get(this.view.you);
     if (!me || !this.toy.root.visible) return;
@@ -309,7 +349,13 @@ export class Stage {
     this.t += dt;
     this.pace(ms);
     if (!this.view) return;
-    if (this.podiumUntil && this.t >= this.podiumUntil && this.phase === 'finale') this.endPodium();
+    if (this.prizes && this.view.prank && !this.view.prank.kind) this.podium.stay(1);
+    if (this.photoAt && this.t >= this.photoAt) {
+      this.photoAt = 0;
+      if (this.prizes) this.hooks.onPhoto(groupPhoto(this.renderer, this.scene, this.people.size, 900));
+      sfx.shutter();
+    }
+    if (this.podium.tick(dt) && this.phase === 'finale') this.endPodium();
 
     this.risers.tick(dt, this.people);
     if (this.lounge) {
@@ -323,13 +369,16 @@ export class Stage {
       }
       if (c.falling && c.root.position.y < -14) c.root.visible = false;
     }
-    if (this.podium && Math.random() < dt * (this.quiet ? 1 : 6)) {
+    if (this.prizes && Math.random() < dt * (this.quiet ? 1 : 6)) {
       this.bits.burst({ x: rand(-3, 3), y: rand(4, 6), z: rand(0, 2) }, PARTY, 6, 2, -3, 2);
     }
+    this.sets.go(this.place);
+    this.sets.tick(dt, this.t);
     this.island.tick(dt, this.t);
     this.toy.tick(dt, this.t);
     this.rarest.tick(dt, this.t);
     this.globe?.tick(dt, this.t);
+    this.blast?.tick(dt, this.t);
     this.bits.tick(dt);
     this.aim(dt);
     this.renderer.render(this.scene, this.camera);
@@ -337,17 +386,17 @@ export class Stage {
   };
 
   private aim(dt: number): void {
-    const s = this.show?.shot(this.view!, this.podium) ?? LOBBY;
+    const s = this.show?.shot(this.view!, this.prizes) ?? LOBBY;
     const k = ease(s.rate ?? 3, dt);
     const top = Math.min(this.inset.top, s.maxTop ?? Infinity);
     const free = Math.max(120, this.h - top - this.inset.bottom);
     const half = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
     const want = Math.max(s.w / (half * this.camera.aspect), (s.h * this.h) / (half * free));
-    this.look.lerp(new THREE.Vector3(...s.at), k);
+    this.look.lerp(this.probe.set(...s.at), k);
     this.dist = lerp(this.dist, want, k);
     this.tilt = lerp(this.tilt, s.tilt, k);
     this.shift = lerp(this.shift, (this.inset.bottom - top) / 2, k);
-    this.sky.lerp(new THREE.Color(s.sky), ease(2.5, dt));
+    this.sky.color.lerp(this.skyTo.set(s.sky), ease(2.5, dt));
 
     this.shake = Math.max(0, this.shake - dt * 1.6);
     const j = this.quiet ? 0 : this.shake * this.shake * 0.5;
@@ -359,12 +408,17 @@ export class Stage {
       this.look.z + Math.cos(sway) * Math.cos(a) * this.dist,
     );
     this.camera.lookAt(this.look);
+    this.sun.follow(this.look, half * this.dist * Math.max(1, this.camera.aspect));
     this.camera.setViewOffset(this.w, this.h, 0, this.shift, this.w, this.h);
   }
 
   private readonly probe = new THREE.Vector3();
+  private readonly skyTo = new THREE.Color();
+  /** Tag widths, measured by the browser when they change: reading them in a frame forces a layout. */
+  private readonly wide = new WeakMap<Element, number>();
+  private readonly watching = new ResizeObserver((list) => { for (const e of list) this.wide.set(e.target, (e.target as HTMLElement).offsetWidth); });
   private moveTags(): void {
-    for (const el of Array.from(this.tags.children) as HTMLElement[]) {
+    for (const el of this.tags.children as HTMLCollectionOf<HTMLElement>) {
       const c = this.people.get(el.dataset.seat ?? '');
       if (!c || !c.root.visible) {
         el.style.visibility = 'hidden';
@@ -377,12 +431,16 @@ export class Stage {
         }
       } else {
         this.probe.copy(c.root.position);
-        this.probe.y += 1.95;
+        this.probe.y += 1.95 + c.tall;
       }
       this.probe.project(this.camera);
-      const half = el.offsetWidth / 2 + 4;
+      if (!this.wide.has(el)) {
+        this.wide.set(el, 90);
+        this.watching.observe(el);
+      }
+      const half = this.wide.get(el)! / 2 + 4;
       const x = clamp(((this.probe.x + 1) / 2) * this.w, half, this.w - half);
-      const y = ((1 - this.probe.y) / 2) * this.h;
+      const y = Math.max(((1 - this.probe.y) / 2) * this.h, this.phase === 'blast' ? this.inset.top + 26 : 0);
       el.style.visibility = y > this.h + 60 ? 'hidden' : 'visible';
       el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
       el.style.zIndex = String(Math.round((1 - this.probe.z) * 10000));
@@ -398,13 +456,13 @@ export class Stage {
     if (this.slow.late > 30 && this.dpr > 1) {
       this.dpr = Math.max(1, this.dpr - 0.35);
       this.resize();
-    }
+    } else if (this.slow.late > 30) this.sun.light.castShadow = false;
     this.slow = { seen: 0, late: 0 };
   }
 
   portrait(seat: string, size: number): HTMLCanvasElement | null {
     const s = this.view?.seats.find((x) => x.id === seat);
-    return s ? drawPortrait(this.renderer, this.kit, s.look, this.results()?.order[0] === seat, size) : null;
+    return s ? drawPortrait(this.renderer, this.kit, s.look, this.results()?.order[0] === seat, size, this.view!.prank?.on === seat ? this.view!.prank.kind : null) : null;
   }
 
   /** The globe with my land in front, for the picture people share. */
@@ -416,25 +474,21 @@ export class Stage {
     this.dead = true;
     cancelAnimationFrame(this.raf);
     for (const e of TOUCHES) this.canvas.removeEventListener(e, this.onPointer);
+    this.canvas.removeEventListener('wheel', this.onWheel);
+    this.watching.disconnect();
+    this.sun.light.dispose();
     this.scene.traverse((o) => {
       const m = (o as THREE.Mesh).material;
       for (const x of Array.isArray(m) ? m : m ? [m] : []) x.dispose();
     });
     this.rarest.dispose();
+    this.sets.dispose();
+    this.room.dispose();
     this.globe?.dispose();
+    this.blast?.dispose();
+    this.podium.rays.dispose();
     this.bits.dispose();
     this.kit.dispose();
     this.renderer.dispose();
   }
-}
-
-function stars(): THREE.Points {
-  const p: number[] = [];
-  for (let i = 0; i < 160; i++) {
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(90);
-    p.push(v.x, v.y, v.z);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-  return new THREE.Points(g, new THREE.PointsMaterial({ color: '#a7a1e0', size: 2.4, sizeAttenuation: false }));
 }

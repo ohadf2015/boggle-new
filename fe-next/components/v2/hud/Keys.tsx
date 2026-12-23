@@ -17,6 +17,8 @@ const HE_KEYS: Record<string, string> = {
 };
 
 export type KeyPress = { letter: string } | 'del' | 'go';
+/** Boards also know a cursor, and how to let go of everything. */
+export type BoardKey = KeyPress | 'clear' | { step: readonly [number, number] };
 
 /** What one press on a real keyboard means, or null for keys that are none of our business. */
 export function readKey(e: Pick<KeyboardEvent, 'key' | 'code' | 'ctrlKey' | 'metaKey' | 'altKey'>, lang: V2Lang): KeyPress | null {

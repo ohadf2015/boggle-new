@@ -52,6 +52,7 @@ const MIRRORED_EVENTS: ReadonlySet<string> = new Set([
   'first_game_won',
   'game_abandoned',
   'next_game_picked',
+  'game_feedback',
   // Growth Radar reads events_real, not PostHog.
   'account_first_game',
   // Cookie banner counts: PostHog cannot see a decline apart from an ignore.

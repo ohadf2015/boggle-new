@@ -1,5 +1,6 @@
 import { io } from 'socket.io-client';
 import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
+import { retryRefusedSocket } from '@/lib/multiplayer/refusedRetry';
 import { createClient } from '@/utils/supabase/client';
 import { getSocketURL } from '@/utils/SocketContext';
 import type { HelloReply, Result } from '@/shared/v2/types';
@@ -21,6 +22,7 @@ export const dialServer: Dial = (device, on) => {
       );
     },
   });
+  const again = retryRefusedSocket(socket);
   socket.on('connect', on.up);
   socket.on('disconnect', (reason) => {
     on.down();
@@ -49,6 +51,7 @@ export const dialServer: Dial = (device, on) => {
     close: () => {
       document.removeEventListener('visibilitychange', wake);
       window.removeEventListener('online', wake);
+      again.stop();
       socket.disconnect();
     },
   };

@@ -6,7 +6,9 @@
  * draws whatever view it holds. `Fx` are short-lived extras (a hop, a wave) that
  * nobody misses if they get lost.
  */
+import type { BlastPrize, BlastView } from './blast/types';
 import type { GlobeView } from './globe/types';
+import type { Prank, PrankView } from './prank';
 import type { RarestView } from './rarest/types';
 
 export type V2Lang = 'en' | 'he';
@@ -22,12 +24,12 @@ export interface Look {
   hat: number;
 }
 export const LOOK_COLORS = 8;
-export const LOOK_HATS = 8;
+export const LOOK_HATS = 10;
 
 export const EMOTES = ['wave', 'laugh', 'love', 'wow', 'grr', 'dance'] as const;
 export type Emote = (typeof EMOTES)[number];
 
-export const GAMES = ['rarest', 'globe'] as const;
+export const GAMES = ['rarest', 'globe', 'blast', 'run'] as const;
 export type GameId = (typeof GAMES)[number];
 
 export type PhaseName =
@@ -41,6 +43,8 @@ export type PhaseName =
   // World Clash
   | 'grab'
   | 'count'
+  // Blast Arena
+  | 'blast'
   | 'finale';
 
 export interface PhaseView {
@@ -108,6 +112,9 @@ export interface RoomView {
   warm: WarmView | null;
   rarest: RarestView | null;
   globe: GlobeView | null;
+  blast: BlastView | null;
+  /** Only in the finale. */
+  prank: PrankView | null;
 }
 
 export type Action =
@@ -123,9 +130,19 @@ export type Action =
   | { t: 'game'; game: GameId }
   /** World Clash: the tiles under my finger so far. The reply says whether they spell a word. */
   | { t: 'trace'; path: number[] }
-  | { t: 'swipe'; path: number[] };
+  | { t: 'swipe'; path: number[] }
+  /** Blast Arena, the same pair: blocks by id, because they move. */
+  | { t: 'feel'; ids: number[] }
+  | { t: 'pop'; ids: number[] }
+  /** Blast Arena, while I hold the bomb: throw it at this one. */
+  | { t: 'aim'; seat: string }
+  /** I came last: this one for the winner. */
+  | { t: 'prank'; kind: Prank }
+  /** Blast Run: take this one of the charms on offer. */
+  | { t: 'charm'; i: number };
 
 export type Refusal =
+  | 'busy'
   | 'bad-request'
   | 'not-now'
   | 'too-short'
@@ -134,6 +151,8 @@ export type Refusal =
   | 'is-clue'
   | 'locked'
   | 'used'
+  | 'late'
+  | 'longer'
   | 'full'
   | 'forbidden'
   | 'gone';
@@ -148,9 +167,13 @@ export type Fx =
   | { k: 'cheer'; word: string }
   | { k: 'drop'; id: string }
   | { k: 'trace'; id: string; path: number[] }
-  | { k: 'claim'; id: string; word: string; path: number[]; /** Land that came along: splashed or closed in. */ more: number[]; stole: number; gain: number; star: boolean };
+  | { k: 'claim'; id: string; word: string; path: number[]; /** Land that came along: splashed or closed in. */ more: number[]; stole: number; gain: number; star: boolean; /** What was in the star. */ prize?: 'boom' | 'comets' | 'gold'; /** They had taken my land moments before. */ payback?: string }
+  | { k: 'bomb'; what: 'land' | 'pass' | 'blow'; /** Who has it now, or had it. */ id: string; from?: string; gain?: number }
+  | { k: 'prank'; id: string; on: string; kind: Prank }
+  | { k: 'wave'; id: string; what: 'clear' | 'heart' | 'won' | 'lost'; wave: number }
+  | { k: 'pop'; id: string; word: string; ids: number[]; /** Blocks that went along. */ more: number[]; gain: number; streak: number; bomb: boolean; prize?: BlastPrize; /** Who got the stones. */ hit?: string; stones: number };
 
-export type AwardKind = 'rarest' | 'snap' | 'crowd' | 'climber' | 'quick' | 'longest' | 'thief' | 'stars' | 'busy';
+export type AwardKind = 'rarest' | 'snap' | 'crowd' | 'climber' | 'quick' | 'longest' | 'thief' | 'stars' | 'busy' | 'bigpop' | 'stones' | 'streak';
 export interface Award {
   kind: AwardKind;
   seat: string;

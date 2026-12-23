@@ -1,102 +1,34 @@
 /** The marshmallow people: body, hat, and everything they can do. */
 import * as THREE from 'three';
 import type { Emote, Look } from '@/shared/v2/types';
-import { INK, SKINS, clamp, ease, rand, type Kit } from './kit';
+import type { Mood } from './face';
+import { bow, crown, hat } from './hats';
+import { soften } from './light';
+import { INK, SKINS, clamp, dropMaterials, ease, growing, rand, type Kit, type Paint } from './kit';
+import { mess, type Mess } from './mess';
+import { WHITE } from './skins';
 
-type Mood = 'smile' | 'oh' | 'joy';
-
-/** Hats sit at y = 1.3 on the body. Index is `Look.hat`; 0 wears none. */
-function hat(kit: Kit, i: number): THREE.Group | null {
-  const g = new THREE.Group();
-  const add = (geo: THREE.BufferGeometry, color: string, x = 0, y = 0, z = 0, line = 0.04) => {
-    const m = new THREE.Mesh(geo, kit.toon(color));
-    m.position.set(x, y, z);
-    if (line) kit.outline(m, line);
-    g.add(m);
-    return m;
-  };
-  const ball = (r: number) => kit.geo(`ball${r}`, () => new THREE.SphereGeometry(r, 12, 10));
-  switch (i) {
-    case 1: { // party cone
-      add(kit.geo('cone', () => new THREE.ConeGeometry(0.34, 0.72, 16)), '#ff5cab', 0, 0.34).rotation.z = -0.12;
-      add(ball(0.12), '#ffd84d', 0.09, 0.74, 0, 0.03);
-      break;
-    }
-    case 2: { // woolly hat
-      add(kit.geo('dome', () => new THREE.SphereGeometry(0.5, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2)), '#3fe3f2', 0, 0.02).scale.set(1, 0.85, 0.9);
-      add(kit.geo('brim', () => new THREE.TorusGeometry(0.46, 0.1, 8, 20)), '#fff3da', 0, 0.02, 0, 0.03).rotation.x = Math.PI / 2;
-      add(ball(0.14), '#fff3da', 0, 0.5, 0, 0.03);
-      break;
-    }
-    case 3: { // propeller
-      add(kit.geo('cap', () => new THREE.SphereGeometry(0.42, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2)), '#ffd84d').scale.y = 0.7;
-      add(kit.geo('pin', () => new THREE.CylinderGeometry(0.03, 0.03, 0.22)), INK, 0, 0.38, 0, 0);
-      const blade = add(kit.box(0.9, 0.05, 0.16, 0.02), '#ff6b6b', 0, 0.5, 0, 0.03);
-      g.userData.spin = blade;
-      break;
-    }
-    case 4: { // sprout
-      add(kit.geo('stem', () => new THREE.CylinderGeometry(0.035, 0.045, 0.34)), '#7ad15a', 0, 0.15, 0, 0.025);
-      for (const s of [-1, 1]) {
-        const l = add(ball(0.2), '#a5ec5f', s * 0.2, 0.36, 0, 0.03);
-        l.scale.set(1.15, 0.36, 0.7);
-        l.rotation.z = s * 0.45;
-      }
-      break;
-    }
-    case 5: { // flower
-      for (let k = 0; k < 6; k++) {
-        const a = (k / 6) * Math.PI * 2;
-        add(ball(0.14), '#ff9ad0', 0.3 + Math.cos(a) * 0.19, 0.1 + Math.sin(a) * 0.19, 0.18, 0.03);
-      }
-      add(ball(0.13), '#ffd84d', 0.3, 0.1, 0.28, 0.03);
-      break;
-    }
-    case 6: { // headphones
-      const band = add(kit.geo('band', () => new THREE.TorusGeometry(0.62, 0.06, 8, 20, Math.PI)), INK, 0, -0.42, 0, 0);
-      band.scale.y = 0.95;
-      for (const s of [-1, 1]) add(kit.box(0.2, 0.42, 0.42, 0.09), '#ff8f3f', s * 0.62, -0.5, 0, 0.035);
-      break;
-    }
-    case 7: { // chef
-      add(kit.geo('chef', () => new THREE.CylinderGeometry(0.34, 0.3, 0.34, 16)), '#ffffff', 0, 0.14);
-      for (const [x, z] of [[-0.2, 0.06], [0.2, 0.06], [0, -0.16], [0, 0.18]]) add(ball(0.22), '#ffffff', x, 0.42, z, 0.035);
-      break;
-    }
-    default:
-      return null;
-  }
-  g.position.y = 1.3;
-  return g;
-}
-
-function crown(kit: Kit): THREE.Group {
-  const g = new THREE.Group();
-  const gold = kit.toon('#ffd84d');
-  const ring = new THREE.Mesh(kit.geo('ring', () => new THREE.CylinderGeometry(0.36, 0.33, 0.2, 14)), gold);
-  kit.outline(ring, 0.04);
-  g.add(ring);
-  for (let k = 0; k < 5; k++) {
-    const a = (k / 5) * Math.PI * 2 + 0.3;
-    const p = new THREE.Mesh(kit.geo('point', () => new THREE.ConeGeometry(0.12, 0.3, 6)), gold);
-    p.position.set(Math.sin(a) * 0.27, 0.2, Math.cos(a) * 0.27);
-    kit.outline(p, 0.03);
-    g.add(p);
-  }
-  g.position.y = 1.42;
-  return g;
-}
+/** What the face does while an emote plays. */
+const FACE: Partial<Record<Emote, Mood>> = { wave: 'joy', laugh: 'joy', love: 'love', wow: 'oh', grr: 'grr', dance: 'joy' };
 
 export class Character {
   readonly root = new THREE.Group();
   private readonly body = new THREE.Group();
-  private readonly skin: THREE.MeshToonMaterial;
-  private readonly eyes = new THREE.Group();
+  /** The seat's colour: hat, bow tie and the sticker edge. The body stays white. */
+  private readonly tint: Paint;
+  private readonly edge: THREE.MeshBasicMaterial;
+  private readonly face: THREE.Mesh;
+  private feeling: Mood = 'smile';
   private readonly arms: THREE.Group[];
-  private readonly smile: THREE.Mesh;
-  private readonly oh: THREE.Mesh;
+  private readonly legs: THREE.Group[];
   private hatMesh: THREE.Group | null = null;
   private readonly crownMesh: THREE.Group;
+  private readonly crownAt: number;
+  private spot: { kind: Mess; g: THREE.Group; age: number } | null = null;
+  /** Both arms round something. */
+  holding = false;
+  /** How much higher the name must float. */
+  tall = 0;
   private look: Look = { color: -1, hat: -1 };
   private blink = rand(1, 4);
   private readonly phase = rand(0, 6);
@@ -117,65 +49,73 @@ export class Character {
   /** Which way to look when standing still. */
   facing = 0;
 
-  constructor(private readonly kit: Kit) {
+  /** `coat`: only a boss is not white. */
+  constructor(private readonly kit: Kit, coat: string = WHITE) {
     const { root, body } = this;
     root.add(body);
-    this.skin = kit.toon('#ffffff');
-    const shadow = new THREE.Mesh(kit.geo('shadow', () => new THREE.CircleGeometry(0.6, 20)), new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.28, depthWrite: false }));
+    const white = kit.toon(coat);
+    this.tint = kit.toon('#ffffff');
+    this.edge = growing('#ffffff', 0.085, 1.25);
+    const shadow = new THREE.Mesh(kit.geo('shadow', () => new THREE.CircleGeometry(0.52, 32)), new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.16, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.y = 0.02;
     root.add(shadow);
     root.userData.shadow = shadow;
 
-    const torso = new THREE.Mesh(kit.box(1.1, 1.12, 0.96, 0.3, 4), this.skin);
-    torso.position.y = 0.74;
-    kit.outline(torso, 0.05);
-    body.add(torso, this.eyes);
-    this.eyes.position.set(0, 0.86, 0.47);
-    const white = kit.geo('hi', () => new THREE.SphereGeometry(0.045, 8, 6));
-    const whiteMat = new THREE.MeshBasicMaterial({ color: '#fff' });
-    const blush = new THREE.MeshBasicMaterial({ color: '#ff7fae', transparent: true, opacity: 0.8 });
-    for (const s of [-1, 1]) {
-      const eye = new THREE.Mesh(kit.geo('eye', () => new THREE.SphereGeometry(0.125, 12, 10)), kit.ink);
-      eye.scale.set(1, 1.2, 0.5);
-      eye.position.x = s * 0.23;
-      const hi = new THREE.Mesh(white, whiteMat);
-      hi.position.set(s * 0.23 + 0.035, 0.06, 0.055);
-      this.eyes.add(eye, hi);
-      const cheek = new THREE.Mesh(kit.geo('cheek', () => new THREE.CircleGeometry(0.09, 14)), blush);
-      cheek.scale.y = 0.65;
-      cheek.position.set(s * 0.39, 0.69, 0.492);
-      const foot = new THREE.Mesh(kit.geo('foot', () => new THREE.SphereGeometry(0.17, 10, 8)), this.skin);
-      foot.position.set(s * 0.26, 0.13, 0.06);
-      body.add(cheek, foot);
-    }
-    this.smile = new THREE.Mesh(kit.geo('smile', () => new THREE.TorusGeometry(0.1, 0.028, 6, 12, Math.PI)), kit.ink);
-    this.smile.rotation.z = Math.PI;
-    this.smile.position.set(0, 0.71, 0.485);
-    this.oh = new THREE.Mesh(kit.geo('oh', () => new THREE.SphereGeometry(0.1, 10, 8)), kit.ink);
-    this.oh.position.set(0, 0.63, 0.48);
-    this.oh.visible = false;
-    body.add(this.smile, this.oh);
-    this.arms = [-1, 1].map((s) => {
+    const torso = new THREE.Mesh(kit.box(1.2, 1.12, 1, 0.27, 6), white);
+    torso.position.y = 0.94;
+    kit.outline(torso, 0.055);
+    this.face = new THREE.Mesh(kit.face('smile'), kit.faceMat);
+    this.face.position.set(0, 1.03, 0.504);
+    this.face.renderOrder = 1;
+    body.add(torso, this.face, bow(kit, this.tint));
+    const limb = (x: number, y: number, r: number, len: number, hand: number) => {
       const p = new THREE.Group();
-      p.position.set(s * 0.56, 0.82, 0);
-      const a = new THREE.Mesh(kit.geo('arm', () => new THREE.CapsuleGeometry(0.1, 0.2, 3, 8)), this.skin);
-      a.position.y = -0.15;
+      p.position.set(x, y, 0);
+      const a = new THREE.Mesh(kit.geo(`limb${r}`, () => new THREE.CapsuleGeometry(r, len, 8, 20)), white);
+      a.position.y = -len / 2;
+      kit.outline(a, 0.045);
       p.add(a);
+      if (hand) {
+        const h = new THREE.Mesh(kit.geo('hand', () => new THREE.SphereGeometry(hand, 22, 16)), white);
+        h.position.y = -len - 0.03;
+        kit.outline(h, 0.045);
+        p.add(h);
+      }
       body.add(p);
       return p;
-    });
+    };
+    this.arms = [-1, 1].map((s) => limb(s * 0.6, 0.92, 0.075, 0.26, 0.125));
+    this.legs = [-1, 1].map((s) => limb(s * 0.27, 0.48, 0.13, 0.35, 0));
     this.crownMesh = crown(kit);
+    this.crownAt = this.crownMesh.position.y;
     this.crownMesh.visible = false;
     body.add(this.crownMesh);
+    this.stick(body);
+  }
+
+  /** Give every part the seat-coloured edge of a die-cut sticker. */
+  private stick(of: THREE.Object3D): void {
+    const solid: THREE.Mesh[] = [];
+    of.traverse((o) => {
+      if (o instanceof THREE.Mesh && o.material.userData.kit) solid.push(o);
+    });
+    for (const m of solid) soften(m.geometry);
+    for (const m of solid) m.add(new THREE.Mesh(m.geometry, this.edge));
   }
 
   wear(look: Look, champion: boolean): void {
-    if (look.color !== this.look.color) this.skin.color.set(SKINS[look.color] ?? SKINS[0]);
+    if (look.color !== this.look.color) {
+      this.tint.color.set(SKINS[look.color] ?? SKINS[0]);
+      this.edge.color.copy(this.tint.color);
+    }
     if (look.hat !== this.look.hat) {
       if (this.hatMesh) this.body.remove(this.hatMesh);
-      this.hatMesh = hat(this.kit, look.hat);
-      if (this.hatMesh) this.body.add(this.hatMesh);
+      this.hatMesh = hat(this.kit, look.hat, this.tint);
+      if (this.hatMesh) {
+        this.stick(this.hatMesh);
+        this.body.add(this.hatMesh);
+      }
       if (this.look.hat >= 0) this.squash = 0.35;
     }
     this.look = { ...look };
@@ -183,11 +123,30 @@ export class Character {
     if (this.hatMesh) this.hatMesh.visible = !champion;
   }
 
+  /** What somebody just did to them, or null to wash it off. */
+  mess(kind: Mess | null): void {
+    if (kind === (this.spot?.kind ?? null)) return;
+    if (this.spot) {
+      this.body.remove(this.spot.g);
+      dropMaterials(this.spot.g, this.kit);
+    }
+    this.spot = kind && { kind, g: mess(this.kit, kind), age: 0 };
+    if (this.spot) this.body.add(this.spot.g);
+    // The duck takes the crown.
+    this.crownMesh.scale.setScalar(kind === 'duck' ? 0.55 : 1);
+    this.crownMesh.position.y = this.crownAt + (kind === 'duck' ? 0.92 : 0);
+    this.tall = kind === 'duck' ? 0.95 : 0;
+    this.squash = 0.5;
+  }
+
+  /** A sticker edge that belongs to no seat. */
+  rim(color: string): void {
+    this.edge.color.set(color);
+    this.tint.color.set(color);
+  }
+
   mood(m: Mood): void {
-    this.smile.visible = m !== 'oh';
-    this.oh.visible = m === 'oh';
-    this.oh.scale.set(1, 1.35, 0.4);
-    this.smile.scale.setScalar(m === 'joy' ? 1.6 : 1);
+    this.feeling = m;
   }
 
   place(x: number, y: number, z: number): void {
@@ -262,8 +221,8 @@ export class Character {
     const k = t + this.phase;
     this.blink -= dt;
     if (this.blink < 0) this.blink = rand(1.5, 5);
-    this.eyes.scale.set(1, this.blink < 0.12 ? 0.12 : 1, 1);
-    if (this.oh.visible) this.eyes.scale.setScalar(1.25);
+    const mood = this.falling || this.holding ? 'oh' : (this.act && FACE[this.act.e]) || (this.locked ? 'joy' : this.feeling);
+    this.face.geometry = this.kit.face(mood === 'smile' && this.blink < 0.12 ? 'blink' : mood);
 
     let up = 0.5;
     let wave = 0;
@@ -288,6 +247,12 @@ export class Character {
     if (this.locked) up = 2.5 + Math.sin(k * 6) * 0.15;
     if (this.falling) up = 2.9 + Math.sin(k * 30) * 0.3;
 
+    if (this.spot) {
+      this.spot.age += dt;
+      const k = Math.min(1, this.spot.age / 0.26);
+      this.spot.g.scale.setScalar(1 + 0.5 * (1 - k) ** 2);
+      (this.spot.g.userData.tick as ((t: number) => void) | undefined)?.(t);
+    }
     this.squash = Math.max(0, this.squash - dt * 2.4);
     const sq = Math.sin(this.squash * 14) * this.squash;
     const breath = Math.sin(k * 3) * 0.02;
@@ -296,8 +261,11 @@ export class Character {
     this.body.rotation.z = lean;
     this.body.rotation.y = spin;
     const swing = this.walking ? Math.sin(k * 16) * 0.7 : 0;
+    this.legs[0].rotation.x = -swing;
+    this.legs[1].rotation.x = swing;
     this.arms[0].rotation.set(swing, 0, -up);
     this.arms[1].rotation.set(-swing, 0, wave ? 2.4 + Math.sin(k * 14) * 0.45 : up);
+    if (this.holding) this.arms.forEach((a, i) => a.rotation.set(-1.35, 0, i ? -0.35 : 0.35));
     const spinner = this.hatMesh?.userData.spin as THREE.Object3D | undefined;
     if (spinner) spinner.rotation.y += dt * (this.walking || this.vy !== 0 ? 22 : 5);
 

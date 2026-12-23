@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ANSWER_MS, GRAB_MS } from '@/shared/v2/timing';
+import { ANSWER_MS, BLAST_MS, GRAB_MS } from '@/shared/v2/timing';
 import type { RoomView } from '@/shared/v2/types';
 import { fill, useStrings } from '../strings';
 import { buzz, note, sfx, tone } from '../sound';
@@ -9,7 +9,7 @@ import css from '../v2.module.css';
 import { Keys, type KeyPress } from './Keys';
 import { useSecondsLeft } from './useTimer';
 
-const MAX_LETTERS = 16;
+const MAX_LETTERS = 28;
 interface Props { view: RoomView; room: RoomApi }
 
 /** The clue on its sign: big when it lands, small once people type. */
@@ -29,8 +29,8 @@ export function ClueSign({ view }: { view: RoomView }) {
 
 export function TimeBar({ view, room }: Props) {
   const { name, startedAt, endsAt } = view.phase;
-  const whole = name === 'grab' ? GRAB_MS : ANSWER_MS;
-  const hot = name === 'grab' ? 10 : 5;
+  const whole = name === 'grab' ? GRAB_MS : name === 'blast' ? BLAST_MS : ANSWER_MS;
+  const hot = name === 'answer' ? 5 : 10;
   const left = useSecondsLeft(endsAt, room.clock);
   const last = useRef<number | null>(null);
   useEffect(() => {

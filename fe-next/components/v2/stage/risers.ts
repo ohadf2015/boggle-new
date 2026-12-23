@@ -3,7 +3,10 @@ import * as THREE from 'three';
 import type { Character } from './character';
 import { dropMaterials, ease, type Bits, type Kit } from './kit';
 
-interface Riser { mesh: THREE.Mesh; height: number }
+interface Riser { mesh: THREE.Mesh; height: number; top: number }
+
+/** A pillar comes up out of the floor at full length. Stretching a short one would stretch its corners and its ink line too. */
+const LONG = 6;
 
 export class Risers {
   readonly root = new THREE.Group();
@@ -16,17 +19,16 @@ export class Risers {
     let r = this.all.get(id);
     const fresh = !r;
     if (!r) {
-      const mesh = new THREE.Mesh(this.kit.box(1, 1, 1, 0.08), this.kit.toon(color));
+      const mesh = new THREE.Mesh(this.kit.box(size, LONG, size, 0.09, 4), this.kit.toon(color));
       this.kit.outline(mesh, 0.05);
-      mesh.scale.set(size, 0.01, size);
       this.root.add(mesh);
-      this.all.set(id, (r = { mesh, height }));
+      this.all.set(id, (r = { mesh, height, top: 0 }));
     }
     const moved = fresh || Math.abs(r.mesh.position.x - at.x) > 0.01 || Math.abs(r.mesh.position.z - at.z) > 0.01;
     r.height = height;
     r.mesh.position.x = at.x;
     r.mesh.position.z = at.z;
-    if (now) r.mesh.scale.y = height;
+    if (now) r.top = height;
     return moved;
   }
 
@@ -45,11 +47,10 @@ export class Risers {
 
   tick(dt: number, people: ReadonlyMap<string, Character>): void {
     for (const [id, r] of this.all) {
-      const s = r.mesh.scale;
-      s.y = Math.max(0.01, s.y + (r.height - s.y) * ease(4, dt));
-      r.mesh.position.y = s.y / 2;
+      r.top += (r.height - r.top) * ease(4, dt);
+      r.mesh.position.y = r.top - LONG / 2;
       const c = people.get(id);
-      if (c) c.floor = s.y;
+      if (c) c.floor = r.top;
     }
   }
 }

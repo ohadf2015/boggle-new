@@ -40,6 +40,14 @@ describe('lobby', () => {
     expect(new Set(r.view(me).seats.map((s) => s.look.color)).size).toBe(DEFAULT_BOTS + 1);
   });
 
+  it('starts on time for somebody who keeps saying they are ready', () => {
+    const r = setup();
+    const me = id0(r);
+    r.run(3000);
+    for (let i = 0; i < 10; i++) { r.room.act(me, { t: 'ready', on: true }, r.time()); r.run(100); }
+    expect(r.view(me).phase.name).toBe('countdown');
+  });
+
   it('starts right away when the only person is ready', () => {
     const r = setup();
     const me = id0(r);
@@ -101,6 +109,48 @@ describe('a full room', () => {
     expect(r.view(me).seats).toHaveLength(8);
     expect(r.view(me).seats.some((s) => s.bot)).toBe(false);
     expect(r.room.join('k9', { name: 'Late', look: LOOK }, r.time())).toBeNull();
+  });
+
+  it.each(['rarest', 'globe', 'blast', 'run'] as const)('gives a bot seat to a friend who comes in the middle of %s', (game) => {
+    const words = 'cat dog tone stone rate tear late seat nest rose';
+    const r = setup({ lexicon: new Lexicon(words) });
+    const me = id0(r);
+    for (let i = 2; i <= 5; i++) r.room.join(`k${i}`, { name: `P${i}`, look: LOOK }, r.time());
+    r.run(12000);
+    expect(r.view(me).seats).toHaveLength(8);
+    r.room.act(me, { t: 'game', game }, r.time());
+    for (const s of r.view(me).seats) r.room.act(s.id, { t: 'ready', on: true }, r.time());
+    const phase = { rarest: 'answer', globe: 'grab', blast: 'blast', run: 'blast' }[game] as RoomView['phase']['name'];
+    r.until(phase, me);
+    const friend = r.room.join('k6', { name: 'Late', look: LOOK }, r.time());
+    expect(friend).not.toBeNull();
+    r.run(1000);
+    expect(r.view(friend!).seats).toHaveLength(8);
+    expect(r.view(friend!).seats.filter((s) => s.bot)).toHaveLength(2);
+    expect(r.view(friend!).phase.name).toBe(phase);
+    // The next two friends get the last two; then the room is really full.
+    for (const k of ['k7', 'k8']) expect(r.room.join(k, { name: k, look: LOOK }, r.time())).not.toBeNull();
+    expect(r.room.join('k9', { name: 'Ninth', look: LOOK }, r.time())).toBeNull();
+  });
+});
+
+describe('offline at the final whistle', () => {
+  it('finds the same seat and score a moment later, and is let go after a while', () => {
+    const r = setup({ lexicon: new Lexicon('cat dog tone stone rate tear late seat nest rose') });
+    const me = id0(r);
+    const dan = r.room.join('k2', { name: 'Dan', look: LOOK }, r.time())!;
+    r.room.act(me, { t: 'game', game: 'blast' }, r.time());
+    for (const id of [me, dan]) r.room.act(id, { t: 'ready', on: true }, r.time());
+    const v = r.until('blast', me);
+    r.run(v.phase.endsAt! - r.time() - 1000);
+    r.room.gone(dan, r.time());
+    r.run(3000);
+    expect(r.view(me).phase.name).toBe('finale');
+    expect(r.room.join('k2', { name: 'Dan', look: LOOK }, r.time())).toBe(dan);
+    r.room.gone(dan, r.time());
+    r.run(26_000);
+    expect(r.view(me).phase.name).toBe('finale');
+    expect(r.view(me).seats.some((s) => s.id === dan)).toBe(false);
   });
 });
 

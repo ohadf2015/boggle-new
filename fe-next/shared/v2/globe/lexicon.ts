@@ -1,6 +1,10 @@
 /** Finds words on a globe, and hides words in it. */
 import { TILES } from './grid';
 
+/** Which places touch each other. The globe, unless a game brings its own board. */
+type Near = readonly (readonly number[])[];
+const GLOBE: Near = TILES.map((t) => t.near);
+
 export class Lexicon {
   readonly words: string[];
   private readonly known: Set<string>;
@@ -32,14 +36,14 @@ export class Lexicon {
    * Fill the empty tiles by hiding whole words that run over them, so there is
    * always something to find. Tiles that have a letter keep it.
    */
-  fill(letters: string[], rng: () => number, tries = 4000): void {
+  fill(letters: string[], rng: () => number, tries = 4000, near: Near = GLOBE): void {
     const open = () => letters.flatMap((c, i) => (c ? [] : [i]));
     let gaps = open();
     for (let n = 0; n < tries && gaps.length; n++) {
       const word = this.draw(rng, n > tries * 0.6);
       const hole = gaps[Math.floor(rng() * gaps.length)];
       // Half of the words start next to a gap, so new letters join up with old ones.
-      const start = rng() < 0.5 ? hole : TILES[hole].near[Math.floor(rng() * TILES[hole].near.length)];
+      const start = rng() < 0.5 ? hole : near[hole][Math.floor(rng() * near[hole].length)];
       const path: number[] = [];
       let i = start;
       for (const ch of word) {
@@ -47,7 +51,7 @@ export class Lexicon {
         path.push(i);
         if (path.length === word.length) break;
         const next = word[path.length];
-        const ways = TILES[i].near.filter((k) => !path.includes(k) && (!letters[k] || letters[k] === next));
+        const ways = near[i].filter((k) => !path.includes(k) && (!letters[k] || letters[k] === next));
         if (!ways.length) break;
         i = ways[Math.floor(rng() * ways.length)];
       }
@@ -59,16 +63,16 @@ export class Lexicon {
   }
 
   /** A word that starts on this tile: the longest one up to `most` letters, looked for in a random order. */
-  find(from: number, letters: readonly string[], most: number, rng: () => number, ok: (word: string, path: readonly number[]) => boolean): number[] | null {
+  find(from: number, letters: readonly string[], most: number, rng: () => number, ok: (word: string, path: readonly number[]) => boolean, near: Near = GLOBE): number[] | null {
     let best: number[] | null = null;
     const path = [from];
     const dive = (s: string): void => {
       if (s.length >= 3 && this.known.has(s) && (!best || path.length > best.length) && ok(s, path)) best = [...path];
       if (s.length >= most || best?.length === most) return;
-      const near = TILES[path[path.length - 1]].near;
-      const turn = Math.floor(rng() * near.length);
-      for (let k = 0; k < near.length; k++) {
-        const i = near[(k + turn) % near.length];
+      const ways = near[path[path.length - 1]];
+      const turn = Math.floor(rng() * ways.length);
+      for (let k = 0; k < ways.length; k++) {
+        const i = ways[(k + turn) % ways.length];
         if (path.includes(i) || !this.starts.has(s + letters[i])) continue;
         path.push(i);
         dive(s + letters[i]);

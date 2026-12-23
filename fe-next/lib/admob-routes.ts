@@ -36,6 +36,7 @@ const GAME_ROUTES = [
   // dropped the player back to a fresh game. Both the 1v1 (`?mp=`) and solo
   // paths live under this one route.
   '/word-craft',
+  '/v2',
 ];
 
 // Hub landings that share a prefix with a GAME_ROUTES entry but are themselves

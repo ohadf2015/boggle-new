@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import PartyDoor from '../PartyDoor';
+import { he } from '@/components/v2/strings/he';
 import { HomePreview } from '../HomePreview';
 
 const auth = vi.hoisted(() => ({ isAdmin: false }));
@@ -30,9 +31,9 @@ function PartyDoorStub() { return <div data-testid="door" />; }
 describe('the way in to v2', () => {
   beforeEach(() => { auth.isAdmin = false; });
 
-  it('opens v2 in the page language and names both games', async () => {
+  it('opens v2 in the page language and names every game', async () => {
     render(<PartyDoor lang="he" t={(k) => k} />);
-    expect(await screen.findByText('המילה הנדירה · קרב על העולם')).toBeInTheDocument();
+    expect(await screen.findByText(Object.values(he.games).join(' · '))).toBeInTheDocument();
     expect(screen.getByTestId('hp-party-door')).toHaveAttribute('href', '/he/v2');
   });
 

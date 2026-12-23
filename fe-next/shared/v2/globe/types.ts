@@ -25,6 +25,8 @@ export interface GlobeView {
   star: number | null;
   /** Only for me, after a while without a word: one that is there to be found. */
   hint: number[] | null;
+  /** Who took my land just now: hitting them back before this moment takes more. */
+  grudge: { seat: string; until: number } | null;
   /** Least land first, the way the count is shown. */
   count: GlobeCount[] | null;
   finale: { order: string[]; awards: Award[]; best: Record<string, GlobeCount & { stolen: number }> } | null;
