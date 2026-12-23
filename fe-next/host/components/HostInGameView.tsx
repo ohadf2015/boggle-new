@@ -109,6 +109,8 @@ interface HostInGameViewProps {
 
   // Blast multiplayer: total game duration for CircularTimer progress ring
   totalTime?: number;
+  /** False in a class or tournament, where scores are compared. */
+  teachFirstWord?: boolean;
 }
 
 // ==================== Component ====================
@@ -157,6 +159,7 @@ const HostInGameView: React.FC<HostInGameViewProps> = ({
 
   // Blast multiplayer
   totalTime,
+  teachFirstWord = true,
 }): React.ReactElement | null => {
   const [showStopConfirm, setShowStopConfirm] = useState(false);
 
@@ -411,6 +414,7 @@ const HostInGameView: React.FC<HostInGameViewProps> = ({
     onWordHuntGuess: hostPlaying ? handleWordHuntGuess : undefined,
     // Player experience (for keyboard trail inactivity threshold)
     totalGamesPlayed: profile?.total_games,
+    teachFirstWord,
   };
 
   const roundTotal = totalTime ?? timerValue * 60;
@@ -443,6 +447,8 @@ const HostInGameView: React.FC<HostInGameViewProps> = ({
         socket={socket}
         foundWords={foundWords}
         mpChrome
+        totalGamesPlayed={profile?.total_games}
+        teachFirstWord={teachFirstWord}
       />
     ) : (
       <InGameScreen {...classicProps} mpChrome />

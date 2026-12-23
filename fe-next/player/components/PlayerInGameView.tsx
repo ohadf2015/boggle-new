@@ -374,6 +374,8 @@ const PlayerInGameView = memo<PlayerInGameViewProps>(({
             socket={socket}
             foundWords={foundWords}
             mpChrome
+            totalGamesPlayed={profile?.total_games}
+            teachFirstWord={!classroom && !tournamentData}
           />
       ) : (
         <RoundClock>{(remainingTime) => (
@@ -431,6 +433,7 @@ const PlayerInGameView = memo<PlayerInGameViewProps>(({
 
           // Player experience (for keyboard trail inactivity threshold)
           totalGamesPlayed={profile?.total_games}
+          teachFirstWord={!classroom && !tournamentData}
 
           // Tutorial callback
           onShowTutorial={onShowTutorial}

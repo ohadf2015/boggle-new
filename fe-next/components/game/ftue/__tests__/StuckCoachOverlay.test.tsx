@@ -96,6 +96,12 @@ describe('StuckCoachOverlay', () => {
     expect(wrap.style.left).toBe('1000px');
   });
 
+  it('given no band with room, sits over the HUD instead of on the last letters', () => {
+    anchorAt({ top: 160, bottom: window.innerHeight - 4 });
+    render(<StuckCoachOverlay coach={coach()} anchor={{ selector: '[data-coach-anchor]', edge: 'below' }} />);
+    expect(screen.getByTestId('stuck-coach-overlay').style.top).toBe('8px');
+  });
+
   it('falls back to the screen foot when the anchor is missing', () => {
     render(<StuckCoachOverlay coach={coach()} anchor={{ selector: '[data-coach-anchor]', edge: 'below' }} />);
     expect(screen.getByTestId('stuck-coach-overlay').className).toContain('bottom-4');

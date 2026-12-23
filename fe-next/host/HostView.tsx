@@ -292,6 +292,7 @@ const HostView: React.FC<HostViewProps> = memo((props) => {
           fireRoundRemaining={fireRoundRemaining}
           boardTheme={state.boardTheme}
           totalTime={settings.timerValue * 60}
+          teachFirstWord={!classroomLive && !tournament.tournamentData}
         />
         </MpRoundScreen>
       )}

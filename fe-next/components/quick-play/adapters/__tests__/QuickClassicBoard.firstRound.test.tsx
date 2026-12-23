@@ -4,6 +4,7 @@
  */
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
+import { useRoundHint } from '@/components/game/roundHint';
 import { QuickClassicBoard } from '../QuickClassicBoard';
 import type { QuickRoundConfig } from '../../types';
 
@@ -37,9 +38,9 @@ vi.mock('@/components/singleplayer/game/hooks/useSinglePlayerCore', () => ({
 
 vi.mock('@/components/game/InGameScreen', () => ({
   __esModule: true,
-  default: (props: { coachHintPath?: Array<{ row: number; col: number }> }) => {
+  default: function InGameScreenMock(props: { coachHintPath?: Array<{ row: number; col: number }> }) {
     boardProps.push(props);
-    return <div data-testid="in-game-screen" />;
+    return <div data-testid="in-game-screen">{useRoundHint()}</div>;
   },
 }));
 
@@ -62,7 +63,7 @@ describe('QuickClassicBoard — uncoached first round shows the move', () => {
 
   it('names the starter word on the first paint', () => {
     render(<QuickClassicBoard config={config} onDone={vi.fn()} onQuit={vi.fn()} />);
-    expect(screen.getByTestId('quick-coach-hint')).toBeInTheDocument();
+    expect(screen.getByTestId('in-game-screen')).toHaveTextContent('quickLoop.coach.hint');
   });
 
   it('highlights that word so the swipe is the next move', () => {
@@ -85,6 +86,5 @@ describe('QuickClassicBoard — uncoached first round shows the move', () => {
   it('does not take the coach clock path', () => {
     render(<QuickClassicBoard config={config} onDone={vi.fn()} onQuit={vi.fn()} />);
     expect(coreOptions[0].settings?.coachHoldCapSec).toBeUndefined();
-    expect(screen.queryByTestId('quick-coach-intro')).not.toBeInTheDocument();
   });
 });

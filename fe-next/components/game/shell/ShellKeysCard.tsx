@@ -3,6 +3,7 @@
 import { memo, useEffect, useState, type Ref } from 'react';
 import { Keyboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { RoundNewsSlot } from '@/components/game/RoundNews';
 import type { ShellT } from './ShellPanel';
 import styles from './gameShell.module.css';
 
@@ -32,6 +33,7 @@ function ShellKeysCardImpl({ t, showClear = true, mascotStageRef, compact = fals
   const firstGame = useFirstGame();
   return (
     <>
+      <div className="relative flex min-h-0 flex-1">
       <div
         ref={mascotStageRef}
         data-testid="shell-mascot"
@@ -40,6 +42,8 @@ function ShellKeysCardImpl({ t, showClear = true, mascotStageRef, compact = fals
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative sprite, sized by the rail's leftover height */}
         <img src="/mascot/hello-nobg.webp" alt="" draggable={false} className={cn('h-full max-h-52 w-auto min-h-0 object-contain', styles.mascotBob)} />
+      </div>
+      <RoundNewsSlot shape="card" className="top-auto min-h-20" />
       </div>
       {compact ? firstGame && (
         <p data-testid="shell-keys-hint" className="mt-auto flex items-center justify-center gap-2 rounded-full bg-neo-black/30 px-3 py-1.5 font-neo-display text-xs font-bold uppercase tracking-wider text-neo-cream/70 tv:text-lg">

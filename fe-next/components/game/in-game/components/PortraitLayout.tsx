@@ -4,6 +4,7 @@ import { GameMascotReactions } from '@/components/mascot/GameMascotReactions';
 import { memo, useState, useEffect, useCallback, useRef, useMemo, type ReactNode, type RefObject, type AnimationEvent } from 'react';
 import { AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
 import { MobileRankIndicator } from './MobileRankIndicator';
+import { RoundNewsSlot } from '@/components/game/RoundNews';
 import { HUD_FIRE_SLOT } from '@/components/earthquake/FireRoundIndicator';
 import { GameHud, HUD_EXIT_BUTTON } from '@/components/game/hud/GameHud';
 import { StudentRankRail } from '@/components/education/StudentRankRail';
@@ -541,7 +542,8 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
                 )}
               />
               {isPlaying && (
-                <div data-testid="combo-row-mobile" className="flex lg:hidden min-h-9 items-center justify-center gap-2">
+                <div data-testid="combo-row-mobile" className="relative flex lg:hidden min-h-9 items-center justify-center gap-2">
+                  <RoundNewsSlot shape="row" />
                   {rankRail}
                   <ComboDisplayConnected comboLevel={comboLevel} lastWordTime={lastWordTime} compact />
                 </div>
@@ -554,6 +556,7 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
                 className={cn(inDesktopShell ? 'hidden' : 'hidden lg:grid', "w-full items-center justify-center lg:grid-cols-[1fr_auto_1fr] relative min-h-[88px] md:min-h-[108px] medium-short:min-h-[88px] medium-short:md:min-h-[108px] lg:min-h-[clamp(72px,10dvh,128px)] desktop-short:lg:min-h-[88px] desktop-medium-short:lg:min-h-[100px] short:min-h-[84px] short:md:min-h-[88px] gap-2")}
                 data-testid="stats-row"
               >
+                <RoundNewsSlot shape="card" className="inset-y-1 end-auto w-[calc(50%-5rem)]" />
                 {/* Desktop header */}
                 <GameHeader
                   onExitRoom={onExitRoom}
@@ -733,12 +736,14 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
               </div>
             )}
 
-            {/* Desktop keyboard input hint - appears below grid */}
-            {isPlaying && isDesktop && (
-              <KeyboardInlineHint
-                t={t}
-                isActive={gameActive && !showStartAnimation}
-              />
+            {/* Desktop keyboard input hint, below the grid. Its row is always there, so the board never moves when it shows. */}
+            {isPlaying && (
+              <div className="hidden min-h-8 shrink-0 items-center justify-center pointer-fine:flex">
+                <KeyboardInlineHint
+                  t={t}
+                  isActive={gameActive && !showStartAnimation}
+                />
+              </div>
             )}
           </div>
           {mpChrome && <MpRoundTraySlot />}

@@ -14,3 +14,10 @@
     display: none;
   }
 }
+
+/* The TV HUD is taller, so the word chip needs that height back or its foot is cut off. */
+@media (min-width: 1800px) and (min-height: 1000px) {
+  .stage :global([data-testid='grid-frame']) {
+    width: min(100cqi, calc(100cqb - 9rem)) !important;
+  }
+}

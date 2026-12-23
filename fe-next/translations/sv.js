@@ -1765,7 +1765,7 @@ const sv = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "Vi använder cookies för inloggning och för att se vilka funktioner som hjälper lärare mest. Inga annonser på lärar- eller elevsidor. Godkänn alla eller välj nedan.",
-      "adFreeMessageDense": "Cookies för inloggning och för att förbättra lärarverktygen. Inga annonser på de här sidorna.",
+      "adFreeMessageDense": "Cookies för inloggning och för att förbättra lärarverktygen. Inga annonser på de här sidorna."
     },
     "palette": {
       "glossary": "Ordlista",
@@ -2671,13 +2671,11 @@ const sv = {
     },
     "pop": {
       "firstWord": "{word}! Första ordet!",
-      "clockStarts": "Klockan startar nu",
       "golden": "Guldruta! ×2 +{points}",
       "rare": "Sällsynt ord: {word}!",
       "epic": "Episkt ord: {word}!"
     },
     "coach": {
-      "intro": "Hitta vilket ord som helst. Klockan väntar på ditt första.",
       "hint": "Tips: prova {word}"
     },
     "nearMiss": {
@@ -3721,9 +3719,6 @@ const sv = {
     "validityHint": "Bokstäverna måste sitta ihop. Stava ett riktigt ord, minst 2 bokstäver",
     "dismiss": "Okej",
     "sampleWord": "SOL"
-  },
-  "boardCoach": {
-    "dragToConnect": "Dra för att koppla ihop bokstäver – åt vilket håll som helst"
   },
   "directionsTutorial": {
     "badge": "Snabbtips",
@@ -5891,7 +5886,6 @@ const sv = {
   },
   "earthquake": {
     "warning": "JORDBÄVNING!",
-    "brace": "Håll i dig!",
     "photosensitivity": "Blinkande ljus! Inaktivera i inställningar",
     "fireRound": "🔥 ELDRUNDA",
     "multiplier": "2× ALLT",

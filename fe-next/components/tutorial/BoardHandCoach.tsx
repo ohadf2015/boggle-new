@@ -96,7 +96,7 @@ export default function BoardHandCoach({
   enabled = true,
   once = true,
 }: BoardHandCoachProps) {
-  const { t, dir } = useLanguage();
+  const { dir } = useLanguage();
   const reduced = usePrefersReducedMotion();
   const [visible, setVisible] = useState(false);
   // The cells to trace, frozen at show time. `path` is live-bound to the board's
@@ -261,16 +261,6 @@ export default function BoardHandCoach({
       >
         <HandGlyph />
       </m.div>
-
-      {/* One line of instruction. Not a lesson, a label.
-          Kept INSIDE the board box: this is the coach's only words, and a
-          negative offset would put it at the mercy of whatever the parent
-          layout does with overflow. */}
-      <div className="absolute inset-x-0 bottom-1 flex justify-center">
-        <span className="rounded-neo border-2 border-black bg-neo-navy/90 px-3 py-1 font-neo-body text-xs font-bold text-neo-white shadow-hard-sm">
-          {t('boardCoach.dragToConnect')}
-        </span>
-      </div>
     </div>
   );
 }

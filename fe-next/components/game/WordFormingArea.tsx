@@ -8,6 +8,7 @@ import Avatar from '@/components/Avatar';
 import { useLanguageSafe } from '@/contexts/LanguageContext';
 import { useCosyMode } from '@/contexts/AccessibilityContext';
 import { useClassroomBoard } from '@/components/education/live/classroomBoard';
+import { useRoundHint } from './roundHint';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
 // How long the ✓/✗ note stays on screen after it arrives (ms).
@@ -114,6 +115,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
 }) => {
   const { t } = useLanguageSafe();
   const classroom = useClassroomBoard();
+  const roundHint = useRoundHint();
   // Cozy / Calm Mode swaps the energetic accept burst for one soft warm settle.
   const cosyMode = useCosyMode();
   const [visibleFeedback, setVisibleFeedback] = useState<WordFeedback | null>(null);
@@ -258,6 +260,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
           <m.div
             key="empty"
             data-testid="word-forming-empty"
+            data-round-hint={roundHint ? '' : undefined}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -265,10 +268,11 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
               classroom
                 ? 'flex items-center justify-center rounded-full border-2 border-edu-line/30 bg-edu-surface font-neo-display font-bold text-edu-ink/70'
                 : 'flex items-center justify-center rounded-full border-2 border-neo-cream/15 bg-neo-cream/5 font-neo-display font-bold text-neo-cream/55 edu-sky:border-edu-line/30 edu-sky:bg-edu-surface edu-sky:text-edu-ink/70',
-              compact ? 'h-8 px-3 text-xs' : 'h-10 px-5 text-sm'
+              compact ? 'h-8 px-3 text-xs' : 'h-10 px-5 text-sm',
+              roundHint && 'whitespace-nowrap border-neo-lime text-sm text-neo-lime',
             )}
           >
-            {t('game.wordChipEmpty')}
+            {roundHint ?? t('game.wordChipEmpty')}
           </m.div>
         ) : (
           /* Main content - morphs between forming and feedback states */

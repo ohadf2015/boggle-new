@@ -35,6 +35,8 @@ interface WordWheelWordLineProps {
   reducedMotion?: boolean;
   /** How-to line beside the caret; only before the player's first word. */
   hint?: boolean;
+  /** Names a word to try; replaces the how-to line. */
+  roundHint?: string | null;
   /** Letter under a finger that has not joined the word yet. */
   pending?: string | null;
   /** A coverage banner is carrying the praise for this word. */
@@ -67,7 +69,7 @@ function PendingLetter({ letter, reducedMotion }: { letter: string; reducedMotio
 
 export default function WordWheelWordLine({
   t, letters, centerLetter, allLetters, dir, onRemove, onSubmit, isValidating, pendingWord = null, shake, feedback,
-  acceptedWord, acceptedPoints, acceptedMultiplier = null, acceptedGold = false, acceptedId, reducedMotion = false, hint = false, pending = null,
+  acceptedWord, acceptedPoints, acceptedMultiplier = null, acceptedGold = false, acceptedId, reducedMotion = false, hint = false, roundHint = null, pending = null,
   celebrating = false, banner, live = null, className, keyboardOnlySubmit = false,
 }: WordWheelWordLineProps) {
   const word = letters.map(l => l.letter).join('');
@@ -196,7 +198,9 @@ export default function WordWheelWordLine({
               animate={reducedMotion ? undefined : { opacity: [1, 0, 1] }}
               transition={{ duration: 1.05, repeat: Infinity, ease: 'linear' }}
             />
-            {hint && !accepted && !rejected && t(typingDesktop ? 'wordWheel.firstHintTyped' : 'wordWheel.firstHint', { letter: centerLetter })}
+            {!accepted && !rejected && (roundHint
+              ? <span data-round-hint="" className="text-neo-lime">{roundHint}</span>
+              : hint && t(typingDesktop ? 'wordWheel.firstHintTyped' : 'wordWheel.firstHint', { letter: centerLetter }))}
           </span>
         ) : (
           <>
