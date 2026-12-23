@@ -42,7 +42,6 @@ export const PUBLIC_ROOM_BOT_START_GRACE_SECONDS = 20;
 export interface AutoStartAfterBotFillInput {
   /** Quick Play already starts the instant bots land — it must not fire twice. */
   isQuickPlay: boolean;
-  isPrivate: boolean;
   humanGuestCount: number;
   gameState: string;
 }
@@ -53,15 +52,14 @@ export interface AutoStartAfterBotFillInput {
  * Filling a lobby with bots and then waiting for a Start button the host does
  * not know is theirs stranded 35% of the sessions that got that far. Adding the
  * bots was already the decision that this host is playing alone; not starting is
- * the incoherent half of it. Private rooms keep the old behaviour — that host is
- * waiting on specific humans.
+ * the incoherent half of it. Private rooms never get here: their lobby never
+ * starts the bot-fill countdown.
  */
 export function shouldAutoStartAfterBotFill({
   isQuickPlay,
-  isPrivate,
   humanGuestCount,
   gameState,
 }: AutoStartAfterBotFillInput): boolean {
-  if (isQuickPlay || isPrivate) return false;
+  if (isQuickPlay) return false;
   return humanGuestCount === 0 && gameState === 'waiting';
 }

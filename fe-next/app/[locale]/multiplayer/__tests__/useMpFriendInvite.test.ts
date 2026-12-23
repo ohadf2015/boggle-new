@@ -42,7 +42,7 @@ describe('useMpFriendInvite (?invite=<friendUserId>)', () => {
     const { rerender } = renderHook((p: MpFriendInviteArgs) => useMpFriendInvite(p), { initialProps: args });
     rerender({ ...args });
     expect(args.handleJoin).toHaveBeenCalledTimes(1);
-    expect(args.handleJoin).toHaveBeenCalledWith(true, 'he', 'ROOM', 'Ohad Room', 'Ohad');
+    expect(args.handleJoin).toHaveBeenCalledWith(true, 'he', 'ROOM', 'Ohad Room', 'Ohad', { visibility: 'private' });
     expect(args.setGameCode).toHaveBeenCalledWith('ROOM');
   });
 
