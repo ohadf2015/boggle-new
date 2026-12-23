@@ -38,6 +38,13 @@ import { expireHost, freeDroppedSeat } from './droppedSeats.js';
 import { wasRecentAdWatcher } from './lobbyAdGateHandler.js';
 import logger from '../utils/logger.js';
 
+let serverStopping = false;
+
+/** Every page drops at once on a planned restart. Handing over a room for each of them leaves the host role with whoever dropped last. */
+export function keepRoomsThroughRestart(): void {
+  serverStopping = true;
+}
+
 /**
  * Register connection-related socket event handlers
  * @param io - Socket.IO server instance
@@ -47,6 +54,8 @@ function registerConnectionHandlers(io: Server, socket: Socket): void {
 
   // Handle disconnect
   socket.on('disconnect', (reason: string) => {
+    if (serverStopping) return;
+
     // Clean up migration timeout if set (prevents timer accumulation)
     if (socket.data?.migrationTimeout) {
       clearTimeout(socket.data.migrationTimeout);
