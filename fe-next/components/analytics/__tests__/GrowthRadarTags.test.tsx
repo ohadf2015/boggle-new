@@ -1,0 +1,61 @@
+// @vitest-environment happy-dom
+import React from 'react';
+import { act, render } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import GrowthRadarTags from '../GrowthRadarTags';
+import { acceptAll, declineAll } from '@/utils/cookieConsent';
+import { waitForGrDistinctId } from '@/utils/growthRadarMirror';
+
+vi.mock('next/script', () => ({
+  default: ({ src, 'data-storage': storage }: { src: string; 'data-storage'?: string }) => (
+    <i data-src={src} data-storage={storage} />
+  ),
+}));
+
+const tag = (name: string) => document.querySelector(`[data-src$="/${name}"]`);
+const inZone = (timeZone: string) =>
+  vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
+
+beforeEach(() => {
+  localStorage.clear();
+  window.gr = { capture: vi.fn(), persist: vi.fn() } as never;
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  localStorage.clear();
+  delete window.gr;
+  document.body.innerHTML = '';
+});
+
+describe('GrowthRadarTags', () => {
+  it('asks first in the EU: no stored id, no replay, old id forgotten', async () => {
+    inZone('Europe/Berlin');
+    localStorage.setItem('gr_did', 'mi7x2k3a-8f3k2l9q0zp1');
+    render(<GrowthRadarTags />);
+    expect(tag('gr.js')?.getAttribute('data-storage')).toBe('none');
+    expect(tag('gr-replay.js')).toBeNull();
+    expect(localStorage.getItem('gr_did')).toBeNull();
+    await expect(waitForGrDistinctId(5000)).resolves.toBeNull();
+  });
+
+  it('persists and starts replay once the visitor agrees, and forgets on decline', () => {
+    inZone('Europe/Berlin');
+    render(<GrowthRadarTags />);
+    act(() => acceptAll());
+    expect((window.gr as unknown as { persist: () => void }).persist).toHaveBeenCalled();
+    expect(tag('gr-replay.js')).not.toBeNull();
+    localStorage.setItem('gr_did', 'mi7x2k3a-8f3k2l9q0zp1');
+    act(() => declineAll());
+    expect(localStorage.getItem('gr_did')).toBeNull();
+    expect(tag('gr-replay.js')).toBeNull();
+  });
+
+  it('leaves visitors outside the consent region as before', () => {
+    inZone('Asia/Jerusalem');
+    localStorage.setItem('gr_did', 'mi7x2k3a-8f3k2l9q0zp1');
+    render(<GrowthRadarTags />);
+    expect(tag('gr.js')?.hasAttribute('data-storage')).toBe(false);
+    expect(tag('gr-replay.js')).not.toBeNull();
+    expect(localStorage.getItem('gr_did')).not.toBeNull();
+  });
+});

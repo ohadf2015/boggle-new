@@ -1,7 +1,7 @@
 /**
  * Session-replay tag on the root layout — the hydration-discipline half of
- * headScriptsHydration.test.ts, applied to app/layout.tsx (the root shell the
- * [locale] layout nests inside). Same bug class: a third-party <head> script
+ * headScriptsHydration.test.ts, applied to the tags the root layout mounts
+ * (GrowthRadarTags). Same bug class: a third-party <head> script
  * that lands before hydration shifts React's unkeyed head children and fires
  * #418s. The growthradar.app origin is in that test's THIRD_PARTY_HOSTS list,
  * and gr-replay.js loads a second script + POSTs chunks — the lazyOnload rule
@@ -14,12 +14,12 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SOURCE = readFileSync(join(__dirname, '..', 'layout.tsx'), 'utf8');
+const SOURCE = readFileSync(join(__dirname, '../../components/analytics/GrowthRadarTags.tsx'), 'utf8');
 
 const scriptTags: string[] = SOURCE.match(/<[Ss]cript\b[^>]*>/g) ?? [];
 const replayTags = scriptTags.filter((t) => t.includes('gr-replay.js'));
 
-describe('root-layout replay tag', () => {
+describe('root replay tag', () => {
   it('loads gr-replay.js through next/script with lazyOnload', () => {
     expect(replayTags).toHaveLength(1);
     expect(replayTags[0]).toContain('<Script');

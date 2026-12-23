@@ -113,6 +113,20 @@ export function hasConsent(category: ConsentCategory): boolean {
   return getConsentState()[category];
 }
 
+// Over-inclusive on purpose (all of Europe but the large non-EEA zones); an unknown zone asks first.
+const OUTSIDE_CONSENT_LAW = /^Europe\/(Moscow|Istanbul|Minsk|Kyiv|Kiev|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Kaliningrad|Simferopol)$/;
+const CONSENT_ZONE = /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/)/;
+
+function inConsentRegion(): boolean {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return !zone || (CONSENT_ZONE.test(zone) && !OUTSIDE_CONSENT_LAW.test(zone));
+}
+
+/** May we write a visitor id now? A recorded choice wins; before one, only outside the EU/EEA/UK/CH. */
+export function mayStoreVisitorId(): boolean {
+  return hasConsentDecision() ? hasConsent('analytics') : !inConsentRegion();
+}
+
 /** Save consent state and notify listeners */
 export function setConsentState(state: Partial<Omit<ConsentState, 'essential' | 'timestamp'>>): void {
   if (typeof window === 'undefined') return;
