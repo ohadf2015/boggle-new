@@ -4,6 +4,7 @@ import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
 import type { V2Lang } from '@/shared/v2/types';
 import { Dress } from './hud/Dress';
+import { CountPanel, GlobeSign, LandBand, Shouts, SpellPad, percent } from './hud/Globe';
 import { LobbyPanel } from './hud/Lounge';
 import { CrowdNote, FinaleHead, FinalePanel, RevealHud, Standings, rarityLine } from './hud/Results';
 import { AnswerPanel, ClueSign, TimeBar } from './hud/Round';
@@ -12,8 +13,9 @@ import { Icon } from './hud/icons';
 import { useReveal } from './hud/useReveal';
 import { useSecondsLeft } from './hud/useTimer';
 import type { Dial } from './link/link';
-import { drawCard, sharePicture } from './share';
+import { drawCard, drawMap, sharePicture } from './share';
 import { closeSound, isMuted, setMuted, sfx, wakeSound } from './sound';
+import type { Spelling } from './stage/planet/Finger';
 import type { Stage } from './stage/Stage';
 import { StringsContext, fill, loadStrings, type V2Strings } from './strings';
 import { useRoom } from './useRoom';
@@ -26,6 +28,8 @@ export interface V2AppProps {
   dial: Dial;
   onExit: () => void;
 }
+
+const NOTHING: Spelling = { letters: '', good: false };
 
 export default function V2App(props: V2AppProps) {
   const [t, setT] = useState<V2Strings | null>(null);
@@ -50,6 +54,7 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
   const [dressing, setDressing] = useState(false);
   const [quiet, setQuiet] = useState(isMuted);
   const [toast, setToast] = useState('');
+  const [spell, setSpell] = useState<Spelling>(NOTHING);
 
   /* ---------- the 3D island ---------- */
   useEffect(() => {
@@ -60,6 +65,9 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
       stage.current = new Make(canvas.current, tags.current, font, {
         onFloor: (x, z) => { stage.current?.walkMe(x, z); void act({ t: 'move', x, z }); },
         onLetter: (id) => void act({ t: 'grab', id }),
+        onTrace: (path) => act({ t: 'trace', path }).then((r) => r.ok && !!r.word),
+        onSwipe: (path) => act({ t: 'swipe', path }).then((r) => (r.ok ? null : r.why)),
+        onSpell: setSpell,
       });
       setStageState('on');
     }).catch(() => !gone && setStageState('off'));
@@ -124,7 +132,13 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
     if (phase === 'clue') sfx.win();
     if (phase === 'finale') sfx.cheer();
     if (phase !== 'lobby' && phase !== 'finale') setDressing(false);
+    setSpell(NOTHING);
   }, [phase]);
+  useEffect(() => {
+    if (spell.end === undefined) return;
+    const id = setTimeout(() => setSpell(NOTHING), 1300);
+    return () => clearTimeout(id);
+  }, [spell]);
 
   /* ---------- small messages ---------- */
   useEffect(() => {
@@ -158,14 +172,21 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
     }
   };
   const share = async () => {
-    const best = view?.rarest?.finale?.best[view.you];
-    if (!view || !best || !root.current) return;
+    if (!view || !root.current) return;
+    const font = getComputedStyle(root.current).getPropertyValue('--v2-display').trim() || 'system-ui, sans-serif';
+    const land = view.globe?.finale?.best[view.you];
+    if (land) {
+      const map = drawMap({ n: percent(land.land), word: land.best, planet: stage.current?.globePicture(view.you, 900) ?? null, font, rtl: view.lang === 'he', t });
+      return void (await sharePicture(map, fill(t.globe.shareText, { n: percent(land.land) }), link(), 'lexiclash-world-clash.png'));
+    }
+    const best = view.rarest?.finale?.best[view.you];
+    if (!best) return;
     const card = drawCard({
       ...best, t, rtl: view.lang === 'he',
       portrait: stage.current?.portrait(view.you, 720) ?? null,
-      font: getComputedStyle(root.current).getPropertyValue('--v2-display').trim() || 'system-ui, sans-serif',
+      font,
     });
-    await sharePicture(card, fill(t.shareText, { word: best.word, rarity: rarityLine(t, best.n) }), link());
+    await sharePicture(card, fill(t.shareText, { word: best.word, rarity: rarityLine(t, best.n) }), link(), 'lexiclash-rarest-word.png');
   };
 
   if (status === 'refused') return <Blocker title={t.closed} action={t.exit} onAction={onExit} />;
@@ -177,17 +198,20 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
       <div ref={head} className={css.head}>
         <div className={css.bar}>
           <button type="button" className={css.ico} aria-label={t.exit} onClick={() => { void sfx.del(); onExit(); }}><Icon name="back" /></button>
-          {view && phase === 'answer' ? <TimeBar view={view} room={room} /> : (
+          {view && (phase === 'answer' || phase === 'grab') ? <TimeBar view={view} room={room} /> : (
             view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
           )}
           <button type="button" className={css.ico} aria-label={quiet ? t.soundOn : t.soundOff} aria-pressed={quiet} onClick={() => { setMuted(!quiet); setQuiet(!quiet); }}><Icon name={quiet ? 'mute' : 'sound'} /></button>
         </div>
         {view && (phase === 'clue' || phase === 'answer') && <ClueSign view={view} />}
+        {view && phase === 'countdown' && view.game === 'globe' && <GlobeSign />}
+        {view && phase === 'grab' && <LandBand view={view} />}
         {view && phase === 'reveal' && <RevealHud view={view} show={show} />}
         {view && phase === 'finale' && <FinaleHead view={view} />}
-        {stageState === 'off' && <p className={css.hint}>{t.noStage}</p>}
+        {stageState === 'off' && <p className={css.hint}>{view?.next === 'globe' ? t.globe.needs3d : t.noStage}</p>}
       </div>
 
+      {view && phase === 'grab' && <Shouts view={view} room={room} />}
       {view && phase === 'countdown' && <Countdown endsAt={view.phase.endsAt} clock={clock} />}
 
       <div ref={foot} className={css.foot}>
@@ -196,6 +220,8 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
         )}
         {view && !dressing && phase === 'lobby' && <LobbyPanel view={view} room={room} onDress={() => setDressing(true)} />}
         {view && phase === 'answer' && <AnswerPanel key={view.phase.startedAt} view={view} room={room} />}
+        {view && phase === 'grab' && <SpellPad view={view} spell={spell} onSpin={(dx, dy) => stage.current?.planet?.spin(dx, dy)} onStar={() => stage.current?.planet?.faceStar()} />}
+        {view && phase === 'count' && <CountPanel view={view} clock={clock} />}
         {view && phase === 'reveal' && <CrowdNote view={view} />}
         {view && phase === 'standings' && <Standings view={view} />}
         {view && !dressing && phase === 'finale' && <FinalePanel view={view} room={room} onShare={share} />}

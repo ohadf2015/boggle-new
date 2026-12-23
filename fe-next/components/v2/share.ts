@@ -47,16 +47,31 @@ function bold(x: CanvasRenderingContext2D, text: string, cx: number, y: number, 
   x.fillText(text, cx, y);
 }
 
-export function drawCard(c: ShareCard): HTMLCanvasElement {
+function blank(color: string, rtl: boolean): { cv: HTMLCanvasElement; x: CanvasRenderingContext2D } {
   const cv = document.createElement('canvas');
   cv.width = W;
   cv.height = H;
   const x = cv.getContext('2d')!;
-  x.fillStyle = '#2b2359';
+  x.fillStyle = color;
   x.fillRect(0, 0, W, H);
   x.textAlign = 'center';
   x.textBaseline = 'middle';
-  x.direction = c.rtl ? 'rtl' : 'ltr';
+  x.direction = rtl ? 'rtl' : 'ltr';
+  return { cv, x };
+}
+function foot(x: CanvasRenderingContext2D, font: string, line: string): void {
+  x.fillStyle = INK;
+  x.fillRect(0, H - 120, W, 120);
+  x.font = `700 58px ${font}`;
+  x.fillStyle = '#bfff00';
+  x.fillText('LexiClash', W / 2, H - 76);
+  x.font = `500 28px ${font}`;
+  x.fillStyle = '#d9d3f2';
+  x.fillText(line, W / 2, H - 28);
+}
+
+export function drawCard(c: ShareCard): HTMLCanvasElement {
+  const { cv, x } = blank('#2b2359', c.rtl);
 
   // 40 by 25 people: the lit ones say the same word.
   const cols = 40;
@@ -89,22 +104,45 @@ export function drawCard(c: ShareCard): HTMLCanvasElement {
   x.fillStyle = '#fff6e0';
   wrap(x, fill(c.t.shareLine, { clue: c.clue }), W - 160).slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, 500 + i * 56));
 
-  x.fillStyle = INK;
-  x.fillRect(0, H - 120, W, 120);
-  x.font = `700 58px ${c.font}`;
-  x.fillStyle = '#bfff00';
-  x.fillText('LexiClash', W / 2, H - 76);
-  x.font = `500 28px ${c.font}`;
-  x.fillStyle = '#d9d3f2';
-  x.fillText(c.t.shareCrowd, W / 2, H - 28);
+  foot(x, c.font, c.t.shareCrowd);
+  return cv;
+}
+
+export interface MapCard {
+  /** Percent of the globe. */
+  n: number;
+  /** Longest word; empty when there was none. */
+  word: string;
+  planet: HTMLCanvasElement | null;
+  font: string;
+  rtl: boolean;
+  t: V2Strings;
+}
+
+/** My globe at the last second, in everybody's colours. */
+export function drawMap(c: MapCard): HTMLCanvasElement {
+  const { cv, x } = blank('#123a5c', c.rtl);
+  // A few stars, always in the same places.
+  x.fillStyle = '#7fb2dd';
+  for (let i = 0; i < 70; i++) x.fillRect((i * 397) % W, (i * 613) % (H - 130), 5, 5);
+  if (c.planet) x.drawImage(c.planet, W / 2 - 470, 300, 940, 940);
+  const line = fill(c.t.globe.shareTitle, { n: c.n });
+  const size = fit(x, line, c.font, 96, W - 110);
+  bold(x, line, W / 2, 130, '#bfff00', size * 0.2);
+  if (c.word) {
+    const word = fill(c.t.globe.yourLongest, { word: c.word.toUpperCase() });
+    const s = fit(x, word, c.font, 52, W - 160);
+    bold(x, word, W / 2, 235, '#fff6e0', s * 0.2);
+  }
+  foot(x, c.font, c.t.globe.shareLine);
   return cv;
 }
 
 /** Hand the picture to the phone's own share sheet, or save it where there is none. */
-export async function sharePicture(cv: HTMLCanvasElement, text: string, url: string): Promise<'shared' | 'saved' | 'closed'> {
+export async function sharePicture(cv: HTMLCanvasElement, text: string, url: string, name: string): Promise<'shared' | 'saved' | 'closed'> {
   const blob = await new Promise<Blob | null>((ok) => cv.toBlob(ok, 'image/png'));
   if (!blob) return 'closed';
-  const file = new File([blob], 'lexiclash-rarest-word.png', { type: 'image/png' });
+  const file = new File([blob], name, { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], text: `${stripEmoji(text)} ${url}` });

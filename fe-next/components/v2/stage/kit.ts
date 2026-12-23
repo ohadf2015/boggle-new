@@ -84,6 +84,12 @@ export class Kit {
     }, () => {});
   }
 
+  /** The sheet of all letters, and where on it a letter sits: left and bottom, in parts of the sheet. */
+  letterSheet(): { map: THREE.Texture; size: [number, number]; cell: (ch: string) => [number, number] } {
+    if (!this.sheet) this.drawLetters();
+    return { map: this.sheet!, size: [1 / 8, 1 / 7], cell: (ch) => this.cells.get(ch.toUpperCase()) ?? [7 / 8, 0] };
+  }
+
   /** A rounded cube with its letter on every side. */
   block(ch: string, color: THREE.ColorRepresentation): THREE.Group {
     if (!this.sheet) this.drawLetters();

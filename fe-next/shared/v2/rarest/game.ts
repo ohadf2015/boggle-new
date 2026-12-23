@@ -1,8 +1,9 @@
-import type { Refusal, V2Lang } from '../types';
+import type { Award, Refusal, V2Lang } from '../types';
+import type { IsWord } from '../letters';
 import { crowdFor, type AnswerTally, type Crowd } from './crowd';
 import { buildReveal } from './reveal';
 import { judge, spelled } from './words';
-import type { Award, ClueData, Finale, RarestView, Reveal } from './types';
+import type { ClueData, Finale, RarestView, Reveal } from './types';
 
 export const ROUNDS = 5;
 export const CLUE_MS = 3400;
@@ -12,7 +13,7 @@ export interface RarestDeps {
   lang: V2Lang;
   clues: ClueData[];
   tally: AnswerTally;
-  isWord: (word: string, lang: V2Lang) => boolean;
+  isWord: IsWord;
   rng: () => number;
 }
 

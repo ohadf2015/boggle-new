@@ -4,6 +4,9 @@
  * server plugs sockets in; the offline test page plugs the screen in directly,
  * so both run the very same rooms.
  */
+import { Lexicon } from './globe/lexicon';
+import type { GlobeWords } from './globe/types';
+import type { IsWord } from './letters';
 import { Room } from './room';
 import type { AnswerTally } from './rarest/crowd';
 import type { ClueData } from './rarest/types';
@@ -18,8 +21,9 @@ export interface Line {
 
 export interface HubDeps {
   clues: Record<V2Lang, ClueData[]>;
+  globe: Record<V2Lang, GlobeWords>;
   tally: AnswerTally;
-  isWord: (word: string, lang: V2Lang) => boolean;
+  isWord: IsWord;
   rng: () => number;
   now: () => number;
   maxRooms?: number;
@@ -41,6 +45,8 @@ export const TICK_MS = 100;
 export class Hub {
   private readonly rooms = new Map<string, Room>();
   private readonly sessions = new Set<Session>();
+  /** One per language, made when the first room needs it. */
+  private readonly lexicons = new Map<V2Lang, Lexicon>();
 
   constructor(private readonly deps: HubDeps) {}
 
@@ -87,7 +93,7 @@ export class Hub {
     if (!room) {
       if (this.rooms.size >= (this.deps.maxRooms ?? 500)) return { ok: false, why: 'full' };
       // A code nobody is in any more opens again under the same code, so an old link always leads to a game.
-      room = new Room({ ...this.deps, code: code || this.freeCode(), lang: req.lang, clues: this.deps.clues[req.lang], now });
+      room = new Room({ ...this.deps, code: code || this.freeCode(), lang: req.lang, clues: this.deps.clues[req.lang], lexicon: this.lexicon(req.lang), now });
       this.rooms.set(room.code, room);
     }
     const name = this.deps.niceName ? this.deps.niceName(req.name) : req.name;
@@ -129,6 +135,12 @@ export class Hub {
       if (fx.length) s.line.fx(fx);
       if (changed) s.line.view(room.view(s.seat, now));
     }
+  }
+
+  private lexicon(lang: V2Lang): Lexicon {
+    let l = this.lexicons.get(lang);
+    if (!l) this.lexicons.set(lang, (l = new Lexicon(this.deps.globe[lang].words)));
+    return l;
   }
 
   private freeCode(): string {
