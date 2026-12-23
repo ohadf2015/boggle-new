@@ -45,31 +45,24 @@ function otpEmailForm(state: AuthModalState) {
   );
 }
 
-function otpCodeForm(state: AuthModalState) {
-  const {
-    t, email, otpCode, setOtpCode, otpCooldown, setOtpStep, setError,
-    isLoading, isAnyLoading, handleOtpSend, handleOtpVerify,
-  } = state;
+export function AuthCodeEntry({ state, label }: { state: AuthModalState; label: React.ReactNode }) {
+  const { t, otpCode, setOtpCode, isLoading, isAnyLoading, handleOtpVerify, teacherCheckEmail, error } = state;
   return (
     <form onSubmit={handleOtpVerify} className="space-y-3">
-      <p className="text-sm text-gray-300 mb-2">
-        {t('auth.otp.codeSentTo')} <span className="font-bold text-white">{email}</span>
-      </p>
-      <div>
-        <label htmlFor="otp-code-input" className="sr-only">{t('auth.otp.codeSentTo')}</label>
-        <input
-          id="otp-code-input"
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={6}
-          value={otpCode}
-          onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-          placeholder="000000"
-          className="w-full px-4 py-3 rounded-neo border-2 bg-neo-navy-light text-white placeholder-gray-500 text-center text-2xl tracking-[0.5em] font-mono focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-navy transition-colors border-slate-600 focus:border-neo-cyan"
-          disabled={isAnyLoading}
-        />
-      </div>
+      <label htmlFor="otp-code-input" className="block text-sm text-gray-300 edu-sky:text-edu-ink/85">{label}</label>
+      <input
+        id="otp-code-input"
+        type="text"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={6}
+        value={otpCode}
+        onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+        placeholder="000000"
+        className="w-full px-4 py-3 rounded-neo border-2 bg-neo-navy-light text-white placeholder-gray-500 text-center text-2xl tracking-[0.5em] font-mono focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-navy transition-colors border-slate-600 focus:border-neo-cyan"
+        disabled={isAnyLoading}
+      />
+      {teacherCheckEmail && error && <p role="alert" className="text-sm font-bold text-red-300 edu-sky:text-red-700">{error}</p>}
       <Button
         type="submit"
         disabled={isAnyLoading || otpCode.length !== 6}
@@ -78,6 +71,15 @@ function otpCodeForm(state: AuthModalState) {
       >
         {isLoading === 'otp-verify' ? <Loader size="sm" /> : t('auth.otp.verify')}
       </Button>
+    </form>
+  );
+}
+
+function otpCodeForm(state: AuthModalState) {
+  const { t, email, setOtpCode, otpCooldown, setOtpStep, setError, handleOtpSend } = state;
+  return (
+    <div className="space-y-3">
+      <AuthCodeEntry state={state} label={<>{t('auth.otp.codeSentTo')} <span className="font-bold text-white">{email}</span></>} />
       <div className="flex items-center justify-between">
         <button
           type="button"
@@ -95,7 +97,7 @@ function otpCodeForm(state: AuthModalState) {
           {otpCooldown > 0 ? `${t('auth.otp.resend')} (${otpCooldown}s)` : t('auth.otp.resend')}
         </button>
       </div>
-    </form>
+    </div>
   );
 }
 

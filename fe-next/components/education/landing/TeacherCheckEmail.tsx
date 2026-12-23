@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { MailCheck, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { loadAuthClient } from '@/lib/auth/loadAuthClient';
@@ -20,11 +20,15 @@ export function TeacherCheckEmail({
   email,
   onChangeEmail,
   onResend: resendFn = resendConfirmation,
+  isTeacher = true,
+  codeEntry,
 }: {
   email: string;
   onChangeEmail: () => void;
   /** Magic-link signups re-send the link, not a signup confirmation. */
   onResend?: (email: string) => Promise<ResendResult>;
+  isTeacher?: boolean;
+  codeEntry?: ReactNode;
 }) {
   const { t } = useLanguage();
   const [resend, setResend] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -51,7 +55,7 @@ export function TeacherCheckEmail({
         <p dir="ltr" className="mt-1 break-all font-mono text-base font-black">{email}</p>
       </div>
 
-      <p className="mt-4 text-sm text-neo-white/85 edu-sky:text-edu-ink/85">{t('eg2Land.checkEmail.next')}</p>
+      <p className="mt-4 text-sm text-neo-white/85 edu-sky:text-edu-ink/85">{t(isTeacher ? 'eg2Land.checkEmail.next' : 'auth.otp.openLink')}</p>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
         {INBOXES.map((box) => (
@@ -68,6 +72,8 @@ export function TeacherCheckEmail({
           </a>
         ))}
       </div>
+
+      {codeEntry && <div className="mt-5">{codeEntry}</div>}
 
       <p className="mt-4 text-xs text-neo-white/65 edu-sky:text-edu-ink/65">{t('eg2Land.checkEmail.spam')}</p>
 

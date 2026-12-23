@@ -11,7 +11,7 @@ import { AuthModalTeacherHeader } from './AuthModalTeacherHeader';
 import { TeacherCheckEmail } from '@/components/education/landing/TeacherCheckEmail';
 import { useAuthModalState } from './hooks/useAuthModalState';
 import { AuthModalProviderButtons } from './AuthModalProviderButtons';
-import { AuthModalEmailSection } from './AuthModalEmailSection';
+import { AuthCodeEntry, AuthModalEmailSection } from './AuthModalEmailSection';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -53,7 +53,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
   const state = useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess, isTeacher, preferCode, initialEmail, keepEmail });
   const {
     t, language, modalRef, isOnCrazyGamesPlatform, error, errorShake,
-    teacherCheckEmail, setTeacherCheckEmail, authMode, setAuthMode, setUsePassword, setError,
+    teacherCheckEmail, setTeacherCheckEmail, authMode, setAuthMode, setUsePassword, setError, setOtpCode,
   } = state;
 
   const guestStats: GuestStats | null = showGuestStats ? getGuestStatsSummary() : null;
@@ -152,7 +152,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, showGuestStats =
             <TeacherCheckEmail
               email={teacherCheckEmail.email}
               onResend={teacherCheckEmail.magic ? async (address) => (await loadAuthClient()).signInWithMagicLink(address) : undefined}
-              onChangeEmail={() => setTeacherCheckEmail(null)}
+              onChangeEmail={() => { setTeacherCheckEmail(null); setOtpCode(''); setError(null); }}
+              isTeacher={isTeacher}
+              codeEntry={<AuthCodeEntry state={state} label={t('auth.otp.orCode')} />}
             />
           )}
 

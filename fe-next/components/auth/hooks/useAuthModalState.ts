@@ -361,7 +361,7 @@ export function useAuthModalState({ isOpen, onClose, initialMode, onAuthSuccess,
       const { verifyOtpCode } = await loadAuthClient();
       const result = await verifyOtpCode(email, otpCode);
       if (result.error) {
-        setError(result.error.message);
+        setError(/expired or is invalid/i.test(result.error.message) ? t('auth.otp.wrongCode') : result.error.message);
       } else {
         onClose();
         onAuthSuccess?.();
