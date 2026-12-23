@@ -88,56 +88,7 @@ describe('verifySocketToken', () => {
   });
 });
 
-describe('verifySocketToken, the answer that comes after the player is in', () => {
-  const later = () => new Promise((resolve) => setTimeout(resolve, 20));
-  const answering = (error: unknown) => stubSupabase(async () => ({ data: { user: null }, error }));
-
-  it.each([
-    ['a deleted account', { code: 'user_not_found' }],
-    ['a banned account', { code: 'user_banned' }],
-    ['a signed-out session', { name: 'AuthSessionMissingError' }],
-  ])('%s is let in, then refused, and stays refused on the redial and on join', async (who, error) => {
-    const { verifySocketToken } = await import('../socketAuth');
-    const token = await makeToken(TEST_SECRET, { sub: who });
-    const onRefused = vi.fn();
-    expect(await verifySocketToken(token, answering(error) as never, 50, onRefused)).toMatchObject({ userId: who });
-    await vi.waitFor(() => expect(onRefused).toHaveBeenCalledTimes(1));
-    expect(await verifySocketToken(token, answering(error) as never)).toBeNull();
-  });
-
-  it.each([
-    ['a rate limit', async () => ({ data: { user: null }, error: { status: 429, code: 'over_request_rate_limit' } })],
-    ['an outage', async () => ({ data: { user: null }, error: { status: 503, name: 'AuthRetryableFetchError' } })],
-    ['a wrong service key', async () => ({ data: { user: null }, error: { status: 401 } })],
-    ['a lost connection', async () => { throw new Error('fetch failed'); }],
-  ])('%s says nothing about the account, so nobody is dropped', async (what, getUser) => {
-    const { verifySocketToken } = await import('../socketAuth');
-    const token = await makeToken(TEST_SECRET, { sub: what });
-    const onRefused = vi.fn();
-    const supabase = stubSupabase(getUser);
-    await verifySocketToken(token, supabase as never, 50, onRefused);
-    await later();
-    expect(supabase.auth.getUser).toHaveBeenCalledTimes(1);
-    expect(onRefused).not.toHaveBeenCalled();
-    expect(await verifySocketToken(token, supabase as never)).toMatchObject({ userId: what });
-  });
-
-  it('asks five at a time, and asks about everybody', async () => {
-    const { verifySocketToken } = await import('../socketAuth');
-    let open = 0;
-    let most = 0;
-    const supabase = stubSupabase(async () => {
-      most = Math.max(most, ++open);
-      await new Promise((resolve) => setTimeout(resolve, 2));
-      open--;
-      return { data: { user: { id: 'x' } }, error: null };
-    });
-    const tokens = await Promise.all(Array.from({ length: 30 }, (_, i) => makeToken(TEST_SECRET, { sub: `crowd-${i}` })));
-    await Promise.all(tokens.map((token) => verifySocketToken(token, supabase as never, 50, () => {})));
-    await vi.waitFor(() => expect(supabase.auth.getUser).toHaveBeenCalledTimes(30));
-    expect(most).toBe(5);
-  });
-
+describe('verifySocketToken, on a slow service and on nonsense', () => {
   it('a join after a check that ran out of time takes the answer on its way, and asks once', async () => {
     const { verifySocketToken } = await import('../socketAuth');
     const foreign = await makeToken('signed-with-some-other-key-32-characters', { sub: 'slow-ana' });

@@ -5,10 +5,10 @@ import { SignJWT } from 'jose';
 import { io as connect, type Socket } from 'socket.io-client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const { getUser, info } = vi.hoisted(() => ({ getUser: vi.fn(), info: vi.fn() }));
+const { getUser, info, warn } = vi.hoisted(() => ({ getUser: vi.fn(), info: vi.fn(), warn: vi.fn() }));
 vi.unmock('socket.io-client');
 vi.mock('@supabase/supabase-js', () => ({ createClient: () => ({ auth: { getUser } }) }));
-vi.mock('../logger', () => ({ socketLogger: { info, warn: vi.fn(), error: vi.fn(), fatal: vi.fn(), debug: vi.fn() } }));
+vi.mock('../logger', () => ({ socketLogger: { info, warn, error: vi.fn(), fatal: vi.fn(), debug: vi.fn() } }));
 vi.mock('../../backend/socketHandlers', () => ({ initializeSocketHandlers: vi.fn() }));
 vi.mock('../../backend/modules/gameStateManager', () => ({}));
 vi.mock('../../backend/utils/socketHelpers', () => ({}));
@@ -44,11 +44,11 @@ async function server(secret: string | undefined) {
     client.on('connect', () => resolve(io.of(namespace || '/').sockets.get(client.id!)!.data));
     client.on('connect_error', (error) => resolve(error.message));
   });
-  return { open, clients };
+  return { open };
 }
 
 describe('who a new connection belongs to', () => {
-  afterEach(() => { stop(); vi.unstubAllEnvs(); getUser.mockReset(); info.mockReset(); });
+  afterEach(() => { stop(); vi.unstubAllEnvs(); getUser.mockReset(); info.mockReset(); warn.mockReset(); });
 
   it.each(['', '/duel'])('with the secret set, %s does not wait for Supabase', async (namespace) => {
     getUser.mockReturnValue(new Promise(() => {}));
@@ -74,13 +74,12 @@ describe('who a new connection belongs to', () => {
     expect(await open(await token(), '/duel')).toBe('Invalid authentication token');
   });
 
-  it('a deleted account is dropped, and comes back as nobody', async () => {
-    getUser.mockImplementation(() => new Promise((resolve) => setTimeout(resolve, 20, { data: { user: null }, error: { status: 403, code: 'user_not_found' } })));
-    const { open, clients } = await server(SECRET);
-    const token = await tokenFor('gone');
-    await open(token);
-    await vi.waitFor(() => expect(clients[0].connected).toBe(false));
-    expect(await open(token)).toMatchObject({ verifiedUserId: null, authUnverified: true });
+  it('says once, without the token, that the secret is not the one Supabase signs with', async () => {
+    getUser.mockResolvedValue({ data: { user: { id: 'cat' } }, error: null });
+    const { open } = await server(SECRET);
+    const tokens = [await tokenFor('cat', 'another-made-up-secret-of-32-characters'), await tokenFor('dan', 'another-made-up-secret-of-32-characters')];
+    for (const token of tokens) await open(token);
+    expect(warn.mock.calls).toEqual([['Supabase accepts a token that SUPABASE_JWT_SECRET does not: sign-in checks are remote']]);
   });
 
   it.each([[SECRET, 'local'], [undefined, 'remote']])('the start log names the kind of check, never the secret', async (secret, kind) => {

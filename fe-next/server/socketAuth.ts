@@ -16,11 +16,10 @@
  * outage), and is time-boxed so a hung Auth service degrades to "no user" rather
  * than blocking the handshake forever.
  *
- * Local verify cannot see a deleted account, an auth-level ban or a signed-out
- * session, so the handshake passes `onRefused`: Supabase is still asked, but after
- * the player is let in, and a clear refusal closes the connection.
+ * Tradeoff: local verify cannot detect a token revoked before its expiry.
+ * Signature/spoof protection is intact (wrong-secret tokens fail to verify);
+ * only revocation-detection is traded away, which is acceptable for a game socket.
  */
-import { createHash } from 'node:crypto';
 import { canVerifyLocally, verifyJwtLocal } from '../lib/auth/verifyJwt';
 import { socketLogger } from './logger';
 
@@ -41,74 +40,20 @@ interface SupabaseAuthLike {
 
 const DEFAULT_AUTH_TIMEOUT_MS = 5000;
 
-const REFUSAL_CODES = ['user_not_found', 'user_banned', 'session_not_found', 'bad_jwt'];
-const MAX_CONFIRMING = 5;
-const CONFIRM_TIMEOUT_MS = 30_000;
-const MAX_REFUSED = 1000;
-
-/** Tokens Supabase refused although their signature is good, as hashes. Without it the redial would pass again. */
-const refusedTokens = new Set<string>();
-const waiting: Array<() => Promise<void>> = [];
-let confirming = 0;
 let warnedOtherKey = false;
-
-const tokenHash = (token: string): string => createHash('sha256').update(token).digest('base64');
-
-/** A timeout, a rate limit or an outage says nothing about the account, so only these count. */
-function isRefusal(error: unknown): boolean {
-  const { name, code } = (error ?? {}) as { name?: string; code?: string };
-  return name === 'AuthSessionMissingError' || (!!code && REFUSAL_CODES.includes(code));
-}
 
 const REUSE_MS = 15_000;
 const asking = new Map<string, { since: number; answer: ReturnType<SupabaseAuthLike['auth']['getUser']> }>();
 
 /** The join right after a connect that gave up waiting takes the answer already on its way, instead of queueing again. */
 function getUserOnce(token: string, supabase: SupabaseAuthLike) {
-  const key = tokenHash(token);
-  const running = asking.get(key);
+  const running = asking.get(token);
   if (running && Date.now() - running.since < REUSE_MS) return running.answer;
   const entry = { since: Date.now(), answer: supabase.auth.getUser(token) };
-  asking.set(key, entry);
-  const forget = () => { if (asking.get(key) === entry) asking.delete(key); };
+  asking.set(token, entry);
+  const forget = () => { if (asking.get(token) === entry) asking.delete(token); };
   entry.answer.then(forget, forget);
   return entry.answer;
-}
-
-async function askSupabase(token: string, supabase: SupabaseAuthLike, timeoutMs: number) {
-  let timer: NodeJS.Timeout | undefined;
-  try {
-    return await Promise.race([
-      getUserOnce(token, supabase),
-      new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('Auth verification timed out')), timeoutMs);
-      }),
-    ]);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/** A few at a time: after a restart every open page asks at once. */
-async function confirmNext(): Promise<void> {
-  if (confirming >= MAX_CONFIRMING) return;
-  const task = waiting.shift();
-  if (!task) return;
-  confirming++;
-  await task().catch(() => {});
-  confirming--;
-  void confirmNext();
-}
-
-function confirmLater(token: string, supabase: SupabaseAuthLike, onRefused: () => void): void {
-  waiting.push(async () => {
-    const { error } = await askSupabase(token, supabase, CONFIRM_TIMEOUT_MS);
-    if (!isRefusal(error)) return;
-    if (refusedTokens.size >= MAX_REFUSED) refusedTokens.delete(refusedTokens.values().next().value!);
-    refusedTokens.add(tokenHash(token));
-    onRefused();
-  });
-  void confirmNext();
 }
 
 /**
@@ -120,21 +65,24 @@ export async function verifySocketToken(
   token: string | undefined,
   supabase: SupabaseAuthLike | null,
   timeoutMs: number = DEFAULT_AUTH_TIMEOUT_MS,
-  onRefused?: () => void,
 ): Promise<VerifiedSocketUser | null> {
-  if (typeof token !== 'string' || !token || refusedTokens.has(tokenHash(token))) return null;
+  if (typeof token !== 'string' || !token) return null;
 
   // Fast path: local verify, no network.
   const local = await verifyJwtLocal(token);
   if (local) {
-    if (supabase && onRefused) confirmLater(token, supabase, onRefused);
     return { userId: local.id, email: local.email };
   }
 
   // Fallback: remote verify (secret unset, or token signed elsewhere).
   if (!supabase) return null;
   try {
-    const { data, error } = await askSupabase(token, supabase, timeoutMs);
+    const { data, error } = await Promise.race([
+      getUserOnce(token, supabase),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Auth verification timed out')), timeoutMs),
+      ),
+    ]);
     const user = data?.user;
     if (!user) {
       socketLogger.warn({ err: (error as Error | null)?.message || 'no user' }, 'Invalid auth token');

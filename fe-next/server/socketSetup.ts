@@ -96,7 +96,7 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
       socketLogger.warn('Auth middleware: Supabase not configured, skipping verification');
     }
     const verifiedUser = supabase
-      ? await verifySocketToken(token, supabase, AUTH_TIMEOUT_MS, () => socket.disconnect(true))
+      ? await verifySocketToken(token, supabase, AUTH_TIMEOUT_MS)
       : null;
     markSocketIdentity(socket.data as Record<string, unknown>, token, verifiedUser);
 
@@ -139,7 +139,7 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
       return next(new Error('Authentication service unavailable'));
     }
 
-    const user = await verifySocketToken(token, supabase, AUTH_TIMEOUT_MS, () => socket.disconnect(true));
+    const user = await verifySocketToken(token, supabase, AUTH_TIMEOUT_MS);
     if (!user) return next(new Error('Invalid authentication token'));
 
     // Use verified userId — never trust client-supplied userId
