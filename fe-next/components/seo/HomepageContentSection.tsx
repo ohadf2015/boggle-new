@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { FreshClose } from '@/components/landing/fresh/FreshClose';
 import { FreshFaqMore } from '@/components/landing/fresh/FreshFaqMore';
+import { FINE_BODY, FINE_LINK } from '@/components/landing/fresh/FreshFinePrint';
 import { FreshFaqAll, FreshReadMore } from '@/components/landing/fresh/FreshFaqLinks';
 import { FAQ_ANSWER, FAQ_ROW, FAQ_SUMMARY, FAQ_TOGGLE } from '@/components/landing/fresh/FreshFaqRow';
 import s from '@/components/landing/fresh/FreshMotion.module.css';
@@ -44,36 +45,50 @@ const labels: Record<string, {
   about: string;
   features: string;
   faq: string;
+  teachers: string;
+  teachersLink: string;
 }> = {
   en: {
     about: 'About LexiClash',
     features: 'What you can play',
     faq: 'Frequently asked questions',
+    teachers: 'Teachers can run word battles for the whole class, and students join without logins.',
+    teachersLink: 'Word games for the classroom',
   },
   he: {
     about: 'אודות LexiClash',
     features: 'מה אפשר לשחק',
     faq: 'שאלות נפוצות',
+    teachers: 'מורים יכולים להריץ קרב מילים לכל הכיתה, והתלמידים מצטרפים בלי להירשם.',
+    teachersLink: 'משחקי מילים לכיתה',
   },
   sv: {
     about: 'Om LexiClash',
     features: 'Vad du kan spela',
     faq: 'Vanliga frågor',
+    teachers: 'Lärare kan köra ordstrider med hela klassen, och eleverna går med utan inloggning.',
+    teachersLink: 'Ordspel för klassrummet',
   },
   ja: {
     about: 'LexiClashについて',
     features: '遊べるモード',
     faq: 'よくある質問',
+    teachers: '先生はクラス全員で単語バトルを開けます。生徒はログインなしで参加できます。',
+    teachersLink: '教室で使うワードゲーム',
   },
   es: {
     about: 'Acerca de LexiClash',
     features: 'A qué puedes jugar',
     faq: 'Preguntas frecuentes',
+    teachers: 'Los profesores pueden organizar batallas de palabras para toda la clase, y los alumnos entran sin crear una cuenta.',
+    teachersLink: 'Juegos de palabras para el aula',
   },
   ru: {
     about: 'О LexiClash',
     features: 'Во что можно играть',
     faq: 'Частые вопросы',
+    teachers: 'Учителя могут проводить словесные битвы всем классом, а ученики подключаются без регистрации.',
+    teachersLink: 'Игры в слова для уроков',
   },
 };
 
@@ -182,6 +197,12 @@ export function HomepageContentSection({ content, locale }: HomepageContentSecti
             </div>
             <div className="mt-4 flex flex-col items-start gap-1 md:mt-6">
               <FreshFaqAll locale={locale} />
+              <p className={cn('max-w-[60ch]', FINE_BODY)}>
+                {l.teachers}{' '}
+                <Link prefetch={false} href={`/${locale}/education`} className={FINE_LINK}>
+                  {l.teachersLink}
+                </Link>
+              </p>
               <FreshReadMore locale={locale} />
             </div>
           </div>
