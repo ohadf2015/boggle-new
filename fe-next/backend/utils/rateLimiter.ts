@@ -73,7 +73,7 @@ export function getIpFromSocket(socket: Socket): string {
 
 /**
  * Extract client IP from an Express request.
- * Same rules as the shared helper: Vercel header, x-real-ip, last XFF hop.
+ * Same rules as the shared helper: x-real-ip, then the last XFF hop.
  */
 export function getIpFromRequest(req: Request): string {
   return clientIpFromExpress(req);

@@ -32,16 +32,17 @@ describe('normalizeClientIp', () => {
 });
 
 describe('clientIpFromHeaders', () => {
-  it('prefers x-vercel-forwarded-for over x-real-ip and x-forwarded-for', () => {
-    const headers = new Headers({
-      'x-forwarded-for': '9.9.9.9, 198.51.100.1',
-      'x-real-ip': '198.51.100.2',
-      'x-vercel-forwarded-for': '203.0.113.8',
-    });
-    expect(clientIpFromHeaders(headers)).toBe('203.0.113.8');
+  it('a caller changing the headers they can write stays one address', () => {
+    const seen = new Set(Array.from({ length: 1000 }, (_, i) => clientIpFromHeaders(new Headers({
+      'x-vercel-forwarded-for': `9.9.${i >> 8}.${i & 255}`,
+      'cf-connecting-ip': `9.9.${i >> 8}.${i & 255}`,
+      'x-forwarded-for': `9.9.${i >> 8}.${i & 255}`,
+      'x-real-ip': '203.0.113.8',
+    }))));
+    expect([...seen]).toEqual(['203.0.113.8']);
   });
 
-  it('uses x-real-ip when the Vercel header is absent', () => {
+  it('uses x-real-ip before X-Forwarded-For', () => {
     const headers = new Headers({
       'x-forwarded-for': '9.9.9.9, 198.51.100.1',
       'x-real-ip': '203.0.113.8',
@@ -59,7 +60,7 @@ describe('clientIpFromHeaders', () => {
   it('does not trust a client-supplied cf-connecting-ip over platform headers', () => {
     const headers = new Headers({
       'cf-connecting-ip': '9.9.9.9',
-      'x-vercel-forwarded-for': '203.0.113.8',
+      'x-real-ip': '203.0.113.8',
     });
     expect(clientIpFromHeaders(headers)).toBe('203.0.113.8');
   });
