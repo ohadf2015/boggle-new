@@ -31,7 +31,8 @@ import {
 import { announceClassroomRoomOpened } from './classroomMissingRoom.js';
 import { announceClassroomMove } from './classroomGameMove';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
-import { checkRateLimit } from '../utils/rateLimiter.js';
+import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
+import { isBlocked } from '../modules/blockListManager.js';
 import { checkSocketRateLimit } from '../middleware/rateLimiterRedis.js';
 import { clearGameTimer } from '../utils/timerManager.js';
 import { saveGameState } from '../redisClient.js';
@@ -104,6 +105,19 @@ export function registerCreateGameHandler(io: Server, socket: Socket): void {
       }
 
       const { gameCode, roomName, language, hostUsername, playerId, avatar, authUserId, guestTokenHash, guestSessionId, isRanked, isPrivate: requestedPrivate, isQuickPlay, visibility: requestedVisibility } = validation.data as CreateGamePayload;
+
+      const blockMatch = await isBlocked({
+        authUserId: getAuthUserId(socket) ?? authUserId,
+        guestSessionId,
+        ip: getIpFromSocket(socket),
+      });
+      if (blockMatch) {
+        logger.warn('SOCKET', `Blocked ${blockMatch.blockType} attempted to create ${gameCode}`);
+        emitError(socket, ErrorCodes.PLAYER_BLOCKED, {
+          message: blockMatch.reason || 'You have been blocked from playing.',
+        });
+        return;
+      }
 
       // Ranked rooms: never trust client isRanked alone. Require explicit
       // server opt-in + a short-lived match ticket stamped by matchmaking

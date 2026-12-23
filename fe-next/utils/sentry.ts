@@ -259,6 +259,7 @@ const EXPECTED_SOCKET_ERROR_CODES = new Set([
   "PLAYER_NOT_HOST",
   "VALIDATION_INVALID_PAYLOAD",
   "CLASSROOM_SESSION_WAITING",
+  "PLAYER_BLOCKED",
 ]);
 
 /** Locale-independent expectedness check for a typed socket error code. */

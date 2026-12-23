@@ -28,6 +28,7 @@ const {
 
 vi.mock('../../../backend/utils/rateLimiter', () => ({
   checkRateLimit: vi.fn().mockReturnValue(true),
+  getIpFromSocket: vi.fn().mockReturnValue('203.0.113.9'),
   default: { checkRateLimit: vi.fn().mockReturnValue(true) },
 }));
 vi.mock('../../../backend/middleware/rateLimiterRedis', () => ({
