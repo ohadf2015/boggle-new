@@ -17,6 +17,7 @@ import { useEffect } from 'react';
 import type { Socket } from 'socket.io-client';
 import { getSession } from '@/utils/session';
 import { buildRejoinPayload } from '@/lib/multiplayer/reloadRejoin';
+import { getHandshakeToken } from '@/utils/socketRejoin';
 import logger from '@/utils/logger';
 
 export interface UseReloadRejoinInput {
@@ -36,7 +37,7 @@ export function useReloadRejoin({ pending, socket, isConnected, isActive, onSett
   useEffect(() => {
     if (!pending || isActive || !socket || !isConnected) return;
     let cancelled = false;
-    void buildRejoinPayload(getSession(), (socket.auth as Record<string, unknown> | undefined)?.token).then((payload) => {
+    void buildRejoinPayload(getSession(), getHandshakeToken()).then((payload) => {
       if (cancelled) return;
       if (payload) {
         logger.log('[RELOAD] Rejoining saved room after reload:', payload.gameCode);
