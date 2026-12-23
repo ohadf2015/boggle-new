@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import type { Socket } from 'socket.io-client';
 import { resolveDisplayName } from '@/lib/displayName';
+import { getRejoinIntent } from '@/utils/socketRejoin';
 
 type T = (key: string, fallbackOrParams?: string | Record<string, string | number>, params?: Record<string, string | number>) => string;
 
@@ -52,7 +53,8 @@ export function useChallengeOutcomes({ socket, me, t, where, goToRoom }: Options
       const { t: tr, where: at, goToRoom: go } = latest.current;
       const name = nameOf([data.toDisplayName, data.toUsername]);
       const { inGame, inMultiplayer } = at();
-      if (data.challengeType === 'join_room' && inMultiplayer && !inGame) {
+      const alreadyThere = inMultiplayer && getRejoinIntent()?.gameCode === data.roomCode;
+      if (alreadyThere || (data.challengeType === 'join_room' && inMultiplayer && !inGame)) {
         toast.success(tr('friends.challenges.friendAccepted', { name }));
         return;
       }

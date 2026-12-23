@@ -47,6 +47,7 @@ let hasSocket = true;
 vi.mock('@/utils/SocketContext', () => ({ useSocketOptional: () => (hasSocket ? { socket, isConnected: true } : null) }));
 
 import IncomingChallengeToast, { challengeFromSocket } from '../IncomingChallengeToast';
+import { clearRejoinIntent, setRejoinIntent } from '@/utils/socketRejoin';
 
 async function renderToast() {
   const r = render(<IncomingChallengeToast />);
@@ -330,5 +331,34 @@ describe('IncomingChallengeToast — built avatar face', () => {
     expect(face.getAttribute('data-has-custom')).toBe('yes');
     expect(face.getAttribute('data-hair')).toBe('spiky');
     expect(face.getAttribute('data-userid')).toBe('milo-1');
+  });
+});
+
+describe('IncomingChallengeToast — challenger already in the challenge room', () => {
+  it('Given I wait in that room, When my friend accepts, Then I get a line and no Join card back to where I am', async () => {
+    nav.pathname = '/he/multiplayer';
+    setRejoinIntent({ gameCode: 'ROOM1', username: 'me' });
+    try {
+      await renderToast();
+      act(() => socket.fire('friends:challengeAccepted', { challengeId: 'ch-1', roomCode: 'ROOM1', challengeType: 'new_game', fromUserId: 'me', toUsername: 'maya' }));
+      expect(toastMock.success).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole('button', { name: 'friends.challenges.toast.join' })).toBeNull();
+      expect(nav.push).not.toHaveBeenCalled();
+    } finally {
+      clearRejoinIntent();
+    }
+  });
+
+  it('Given I am in another room, When my friend accepts and I tap Join, Then I go to that room', async () => {
+    nav.pathname = '/he/multiplayer';
+    setRejoinIntent({ gameCode: 'OTHER', username: 'me' });
+    try {
+      await renderToast();
+      act(() => socket.fire('friends:challengeAccepted', { challengeId: 'ch-1', roomCode: 'ROOM1', challengeType: 'new_game', fromUserId: 'me', toUsername: 'maya' }));
+      fireEvent.click(screen.getByRole('button', { name: 'friends.challenges.toast.join' }));
+      expect(nav.push).toHaveBeenCalledWith('/he/multiplayer?room=ROOM1');
+    } finally {
+      clearRejoinIntent();
+    }
   });
 });

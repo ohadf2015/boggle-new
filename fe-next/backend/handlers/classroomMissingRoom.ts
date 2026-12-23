@@ -37,6 +37,7 @@ import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { captureClassroomGameMoved, emitClassroomGameMoved, findNewerClassroomGame } from './classroomGameMove';
 import { restoreLiveRoomFromDb, getPersistedLiveRoomState } from '../modules/classroomLiveRoomPersistence.js';
 import { getGameRoom } from '../utils/socketHelpers.js';
+import { openChallengeRoom } from './friendChallengeRoom';
 import logger from '../utils/logger.js';
 
 interface WaitingStudent {
@@ -189,6 +190,13 @@ export async function answerMissingRoom(
     if (persisted?.classroomId && persisted.currentPhase === 'ended') {
       void socket.join(`classroom:${persisted.classroomId}`);
       emitError(socket, ErrorCodes.CLASSROOM_SESSION_WAITING, { details: { classroomId: persisted.classroomId } });
+      return;
+    }
+    try {
+      if (!persisted && (await openChallengeRoom(socket, gameCode))) return 'opened';
+    } catch (err) {
+      logger.error('CHALLENGE', `Could not open ${gameCode}: ${(err as Error)?.message ?? err}`);
+      emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
       return;
     }
     emitError(socket, ErrorCodes.GAME_NOT_FOUND, { details: { gameCode } });
