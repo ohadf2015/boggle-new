@@ -18,7 +18,7 @@ import {
 } from '@/utils/SocketContext';
 import { saveSession, clearSessionPreservingUsername, getSession } from '@/utils/session';
 import { buildRejoinPayload } from '@/lib/multiplayer/reloadRejoin';
-import { getRejoinIntent, planNotSeatedRejoin } from '@/utils/socketRejoin';
+import { getHandshakeToken, getRejoinIntent, planNotSeatedRejoin } from '@/utils/socketRejoin';
 import { autoFillRefusalRejoinCode } from '@/components/education/lobby/practiceBotsRefusal';
 import { setGuestName } from '@/utils/guestManager';
 import { resolveHostLeftMessage } from '@/lib/multiplayer/resolveHostLeftMessage';
@@ -227,7 +227,7 @@ export function useMultiplayerSocket(
         // payload (gameCode + username + handshake authToken — a missing token
         // lost the authenticated mapping) is the SAME one a page reload sends
         // (useReloadRejoin): one payload through both doors.
-        const joinPayload = buildRejoinPayload(getSession(), (socketInstance.auth as Record<string, unknown> | undefined)?.token);
+        const joinPayload = buildRejoinPayload(getSession(), getHandshakeToken());
         if (joinPayload) {
           logger.log('[SOCKET.IO] Reconnecting to game:', joinPayload.gameCode);
           socketInstance.emit('join', joinPayload);

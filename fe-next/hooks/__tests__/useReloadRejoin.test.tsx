@@ -20,10 +20,13 @@ let session: { gameCode?: string; username?: string } | null = null;
 vi.mock('@/utils/session', () => ({ getSession: () => session }));
 
 import { useReloadRejoin } from '../useReloadRejoin';
+import { setHandshake } from '@/utils/socketRejoin';
 import { buildRejoinPayload } from '@/lib/multiplayer/reloadRejoin';
 
+// The real socket's `auth` is a function, so a token can never be read off it.
 function fakeSocket(token?: string) {
-  return { emit: vi.fn(), auth: token ? { token } : {} } as unknown as Socket & { emit: ReturnType<typeof vi.fn> };
+  setHandshake(token ? { token, userId: 'ana' } : null);
+  return { emit: vi.fn(), auth: () => {} } as unknown as Socket & { emit: ReturnType<typeof vi.fn> };
 }
 
 describe('buildRejoinPayload — one join payload for reload and reconnect', () => {

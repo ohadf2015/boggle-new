@@ -37,7 +37,19 @@ export interface RejoinIntent {
   hostSeat?: true;
 }
 
+type RejoinJoin = RejoinIntent & { authToken?: string };
+
 let currentIntent: RejoinIntent | null = null;
+
+/** Who the last handshake was opened as. Kept out of the intent, so the token cannot travel with it into a log or an error report. */
+let handshake: { token: string; userId: string } | null = null;
+
+export function setHandshake(next: { token: string; userId: string } | null): void {
+  handshake = next;
+}
+
+/** Read at once, never awaited: a second `join` without a token would otherwise get there first. */
+export const getHandshakeToken = (): string | undefined => handshake?.token;
 
 /** Remember how to rejoin the game the player just joined. */
 export function setRejoinIntent(intent: RejoinIntent): void {
@@ -64,9 +76,9 @@ export function getRejoinIntent(): RejoinIntent | null {
 export function planReconnectRejoin(opts: {
   isReconnect: boolean;
   intent: RejoinIntent | null;
-}): RejoinIntent | null {
-  if (!opts.isReconnect) return null;
-  return opts.intent;
+}): RejoinJoin | null {
+  if (!opts.isReconnect || !opts.intent) return null;
+  return handshake ? { ...opts.intent, authToken: handshake.token } : opts.intent;
 }
 
 const NOT_SEATED_REJOIN_THROTTLE_MS = 5000;
@@ -77,8 +89,10 @@ export function planNotSeatedRejoin(opts: {
   intent: RejoinIntent | null;
   lastAttemptAt: number;
   now: number;
-}): RejoinIntent | null {
+}): RejoinJoin | null {
   if (opts.errorCode !== 'PLAYER_NOT_IN_GAME' || !opts.intent) return null;
   if (opts.now - opts.lastAttemptAt < NOT_SEATED_REJOIN_THROTTLE_MS) return null;
-  return opts.intent;
+  // The connection may be older than the seat, and then belong to someone else.
+  const same = handshake && handshake.userId === opts.intent.authUserId;
+  return same ? { ...opts.intent, authToken: handshake!.token } : opts.intent;
 }

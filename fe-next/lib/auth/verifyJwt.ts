@@ -24,6 +24,10 @@ export type LocalUser = {
   role?: string;
 };
 
+/** Both settings are needed, or every token goes to Supabase Auth. */
+export const canVerifyLocally = (): boolean =>
+  !!process.env.SUPABASE_JWT_SECRET && !!process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+
 /** Returns the verified user, or null if invalid/expired/secret-missing. */
 export async function verifyJwtLocal(token: string): Promise<LocalUser | null> {
   const rawSecret = process.env.SUPABASE_JWT_SECRET;
