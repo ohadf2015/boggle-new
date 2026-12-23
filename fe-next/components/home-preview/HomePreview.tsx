@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { hasCrosswordPuzzles } from '@/lib/crossword/locales';
@@ -25,6 +26,9 @@ import { FreshAdSlot } from '@/components/landing/fresh/FreshAdSlot';
 import { pickHeroAvatar, type HeroAvatar } from './heroAvatar';
 import { readLastAccountAvatar } from '@/utils/accountAvatarCache';
 
+// Admins only, so nobody else downloads it.
+const PartyDoor = dynamic(() => import('./PartyDoor'), { ssr: false });
+
 interface HomePreviewProps {
   onPlay?: () => void;
   /** Today's puzzle day as the server rendered it, so the poster's colour and costume are in the first paint. */
@@ -39,7 +43,7 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
   const hydrating = useSyncExternalStore(noopSubscribe, () => false, () => true);
   const [serverPainted] = useState(hydrating);
   const { t, language } = useLanguage();
-  const { user, profile, loading: authLoading, canSeeInWorkModes } = useAuth();
+  const { user, profile, loading: authLoading, canSeeInWorkModes, isAdmin } = useAuth();
   const reduced = useReducedMotion();
   const streakView = useStreakView();
   const { current: streak, loading: streakLoading } = streakView;
@@ -87,6 +91,12 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         // Teachers: their class rides the top of the poster, so the slide to play stays on the first screen.
         top={<HomeEducationCardConnected slot="top" />}
       />
+
+      {mounted && isAdmin ? (
+        <div className="mx-auto w-full max-w-[480px] px-4 pt-6 lg:max-w-[560px] lg:pt-10">
+          <PartyDoor lang={language} t={tt} />
+        </div>
+      ) : null}
 
       {/* The holiday arcade, right under the poster while a holiday is on or announced. Held from first paint by the page class. */}
       <div data-testid="hp-holiday-arcade-slot" className="mx-auto hidden w-full max-w-[480px] px-4 pt-6 lg:max-w-[560px] lg:pt-10 [html.holiday-live_&]:block [html.holiday-preview_&]:block">
