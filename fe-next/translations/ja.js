@@ -23088,6 +23088,8 @@ const ja = {
       "backToArenas": "アリーナに戻る"
     },
     "entry": {
+      "stillJoining": "まだ接続を試しています。1〜2分かかることがあります。",
+      "stopJoining": "やめて戻る",
       "defaultRoomName": "{{name}}のルーム",
       "tagline": "バトルの準備はいい？",
       "playingAs": "プレイヤー名",
@@ -24306,7 +24308,8 @@ const ja = {
       "existsTitle": "アカウントはもうあります",
       "existsLive": "このGoogleアカウントはLexiClashに登録済みです。今日の得点は、ここで使った名前で先生のリストに残ります。ゲームを出たあとにログインできます。",
       "laterLive": "Googleは別のページで開くため、ゲームから抜けてしまいます。ゲームを出たときにもう一度お知らせします。",
-      "existsAfter": "Googleでログインすると開けます。この授業の得点は「{name}」として先生のリストに残り、アカウントには移りません。"
+      "existsAfter": "Googleでログインすると開けます。この授業の得点は「{name}」として先生のリストに残り、アカウントには移りません。",
+      "existsOpen": "そのアカウントでログイン"
     }
   }
   // @eduLiveRoom:end

@@ -355,11 +355,12 @@ export function useMpPageState() {
   // The record is fetched once; a teacher who changes game in the same room changes the mode.
   const liveClassroomGame = useFollowedClassroomGame(socket, gameCode || prefilledRoomCode, liveClassroomRecord);
 
+  const cancelJoinRef = useRef<() => void>(() => {});
   const handleJoin = useMultiplayerJoin({
     socket, gameCode, username, roomName, hostUsername,
     language: language as Language, t, isSupabaseEnabled,
     user, profile, loading, authLoadingStartTime,
-    setUsername, setError, setIsJoining,
+    setUsername, setError, setIsJoining, cancelJoinRef,
   });
   // The in-page Quick Start button hosts with options.quickPlay; the lobby must
   // see that too, not only ?quickPlay=true (PostHog inbox 01a0ed1f-f749).
@@ -370,6 +371,13 @@ export function useMpPageState() {
     hostName: profile?.display_name || username, language: language as Language, t, handleJoin,
     setGameCode, setRoomName, setHostUsername, setUsername,
   });
+
+  // A class visitor goes back to their class page; anyone else is already in the lobby.
+  const stopJoining = useCallback(() => {
+    cancelJoinRef.current();
+    roomWait.release();
+    if (classroomContext === 'classroom') handleExitToLobby();
+  }, [roomWait, classroomContext, handleExitToLobby]);
 
   const retryClassroomRoom = useCallback((code: string) => {
     setClassroomEnded(null);
@@ -462,7 +470,7 @@ export function useMpPageState() {
     isPaused, pauseGame, resumeGame, extendTime, endRoundNow, skipTargetWord,
     classroomAccessibility, classroomLevel, classroomWordBank, teacherStrip, quizOwnsScreen,
     socketContextValue, hostLeftState, setHostLeftState, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
-    classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp,
+    classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp, isJoining, stopJoining,
     routerProps,
   };
 }

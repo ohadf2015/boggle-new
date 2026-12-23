@@ -22117,6 +22117,8 @@ const en = {
       "backToArenas": "Back to arenas"
     },
     "entry": {
+      "stillJoining": "Still trying to get you in. This can take a minute or two.",
+      "stopJoining": "Stop and go back",
       "defaultRoomName": "{{name}}ʼs Room",
       "tagline": "Let's clash.",
       "playingAs": "Playing as",
@@ -23335,7 +23337,8 @@ const en = {
       "existsTitle": "You already have an account",
       "existsLive": "This Google account is already on LexiClash. Your score from today stays on your teacher's list under the name you used here. You can sign in when you leave the game.",
       "laterLive": "Google opens on its own page and would take you out of the game. We'll ask again when you leave.",
-      "existsAfter": "Sign in with Google to open it. The score from this class stays on your teacher's list as {name} and won't move to your account."
+      "existsAfter": "Sign in with Google to open it. The score from this class stays on your teacher's list as {name} and won't move to your account.",
+      "existsOpen": "Sign in to that account"
     }
   }
   // @eduLiveRoom:end

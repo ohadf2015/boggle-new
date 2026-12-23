@@ -179,4 +179,53 @@ describe('useMultiplayerJoin — one clean attempt per tap', () => {
 
     expect(outcomes()).toEqual([expect.objectContaining({ outcome: 'joined' })]);
   });
+
+  describe('while the join is still waiting for the connection', () => {
+    const connect = async (socket: FakeSocket) => {
+      socket.connected = true;
+      await act(async () => { socket.fire('connect'); await vi.advanceTimersByTimeAsync(0); });
+    };
+
+    it('leaving the page gives it up: nobody is put into a room they walked away from', async () => {
+      const socket = makeSocket(false);
+      const { result, unmount } = renderHook(() => useMultiplayerJoin(makeOptions(socket)));
+      await act(async () => { void result.current(false); });
+      unmount();
+      await connect(socket);
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+      expect(outcomes()).toEqual([expect.objectContaining({ outcome: 'cancelled' })]);
+    });
+
+    it('a tap on another room replaces the first one', async () => {
+      const socket = makeSocket(false);
+      const { result } = renderHook(() => useMultiplayerJoin(makeOptions(socket)));
+      await act(async () => { void result.current(false, null, 'AAAA'); void result.current(false, null, 'BBBB'); });
+      await connect(socket);
+      expect(emitsOf(socket, 'join').map(([, p]) => (p as { gameCode: string }).gameCode)).toEqual(['BBBB']);
+      await act(async () => { socket.fire('joined'); });
+      expect(outcomes().map((o) => o.outcome).sort()).toEqual(['cancelled', 'joined']);
+    });
+
+    it('an automatic re-ask never replaces what the person tapped', async () => {
+      const socket = makeSocket(false);
+      const { result } = renderHook(() => useMultiplayerJoin(makeOptions(socket)));
+      await act(async () => {
+        void result.current(false, null, 'BBBB');
+        void result.current(false, null, 'AAAA', undefined, undefined, { autoRetry: true });
+      });
+      await connect(socket);
+      expect(emitsOf(socket, 'join').map(([, p]) => (p as { gameCode: string }).gameCode)).toEqual(['BBBB']);
+    });
+
+    it('stopping it frees the screen and sends nothing', async () => {
+      const socket = makeSocket(false);
+      const options = { ...makeOptions(socket), cancelJoinRef: { current: () => {} } };
+      const { result } = renderHook(() => useMultiplayerJoin(options));
+      await act(async () => { void result.current(false); });
+      act(() => options.cancelJoinRef.current());
+      expect(options.setIsJoining).toHaveBeenLastCalledWith(false);
+      await connect(socket);
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+    });
+  });
 });
