@@ -8311,6 +8311,7 @@ const es = {
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
     "linkFailed": {
+      "reloaded": "La página se recargó antes de que entraras. Abre otra vez el enlace del correo o pide abajo un código de 6 dígitos.",
       "expired": "Ese enlace de acceso caducó o ya se usó. Algunos correos escolares abren los enlaces antes que tú. Pide abajo un código de 6 dígitos o entra con Google.",
       "otherBrowser": "Ese enlace se abrió en un navegador distinto al que usaste para pedirlo. Pide abajo un código de 6 dígitos: funciona en cualquier navegador.",
       "generic": "El inicio de sesión no terminó. Inténtalo de nuevo abajo."
@@ -8446,7 +8447,9 @@ const es = {
     "callback": {
       "completingSignIn": "Completando inicio de sesión...",
       "takingTooLong": "Esto está tardando más de lo esperado. ¿Intentar de nuevo?",
-      "tryAgain": "Intentar de nuevo"
+      "tryAgain": "Intentar de nuevo",
+      "continueTitle": "Un toque más y entras",
+      "continueCta": "Continuar"
     },
     "otp": {
       "sendCode": "Envíame un código",

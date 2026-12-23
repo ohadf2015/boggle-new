@@ -21,6 +21,7 @@
  * throwaway distinct_id, and writes nothing to storage — no person id, no cookie.
  */
 
+import { HIDE_URL_SECRETS_JS } from './hideUrlSecrets';
 import { EDUCATION_LANDER_RE_SOURCE } from './landerCta';
 
 export function getRumBeaconScript(countryCode: string, postHogKey: string): string {
@@ -100,7 +101,7 @@ export function getRumBeaconScript(countryCode: string, postHogKey: string): str
         path: typeof location !== 'undefined' ? location.pathname : '',
         country: ${JSON.stringify(countryCode)},
         $host: typeof location !== 'undefined' ? location.hostname : '',
-        $current_url: typeof location !== 'undefined' ? location.href : '',
+        $current_url: typeof location !== 'undefined' ? location.href${HIDE_URL_SECRETS_JS} : '',
         $lib: 'rum-inline',
         $lib_version: '1.1.0'
       }

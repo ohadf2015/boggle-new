@@ -26,6 +26,11 @@ const fakeReq = {
 };
 
 describe('httpLogSerializers.req', () => {
+  it('keeps a working sign-in token out of the log', () => {
+    expect(httpLogSerializers.req({ id: 1, method: 'GET', url: '/en/auth/callback?token_hash=SECRET&type=email' }).url)
+      .toBe('/en/auth/callback?token_hash=hidden&type=email');
+  });
+
   it('keeps only id, method and url', () => {
     expect(httpLogSerializers.req(fakeReq)).toEqual({
       id: 'req-1',

@@ -54,7 +54,7 @@ describe('posthogBeforeSend — exception filtering still applies', () => {
 
   it('keeps a real exception', () => {
     const event = { event: '$exception', properties: { $exception_list: [{ type: 'TypeError', value: 'x' }] } };
-    expect(posthogBeforeSend(event)).toBe(event);
+    expect(posthogBeforeSend(event)).toEqual(event);
   });
 
   it('passes null through', () => {

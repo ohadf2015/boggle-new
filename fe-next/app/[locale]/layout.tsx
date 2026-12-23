@@ -12,6 +12,7 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration';
 import { STORAGE_SHIM_SCRIPT } from '@/utils/storageShim';
 import { PRACTICE_SEAT_SCRIPT } from '@/utils/practiceSeatStorage';
+import { EMAIL_LINK_SCRIPT } from '@/lib/auth/emailLink';
 import { CHUNK_BOOT_GUARD_SCRIPT } from '@/utils/chunkBootGuard';
 import { HOLIDAY_PREPAINT_SCRIPT } from '@/lib/holidays/prepaintScript';
 import HolidayClassKeeper from '@/components/holidays/HolidayClassKeeper';
@@ -527,6 +528,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <html lang={validLocale} dir={dir} className={`dark ${fontClasses}`} suppressHydrationWarning>
             <head>
                 <meta charSet="utf-8" />
+                {/* Before the beacon below, which sends the address. */}
+                <script dangerouslySetInnerHTML={{ __html: EMAIL_LINK_SCRIPT }} />
                 {rumBeaconScript && (
                     <script
                         dangerouslySetInnerHTML={{

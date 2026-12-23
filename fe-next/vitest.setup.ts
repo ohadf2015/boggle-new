@@ -201,6 +201,8 @@ afterEach(async () => {
   mod.resetScrollSettlesForTests?.();
 });
 afterAll(() => mswServer.close());
+// A module still loading when the file ends fails the whole run, with every test green.
+afterAll(() => vi.dynamicImportSettled());
 
 // ==========================================
 // Mock Next.js Router

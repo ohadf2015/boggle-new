@@ -86,5 +86,6 @@ export function joinConfirmRedirect(origin: string, locale: string | undefined, 
   const loc = (JOIN_LOCALES as readonly string[]).includes(locale ?? '') ? locale : 'en';
   const base = origin.replace(/\/+$/, '');
   const code = joinCode && /^[A-Z0-9]{6}$/.test(joinCode) ? joinCode : '';
-  return code ? `${base}/${loc}/join/${code}` : `${base}/${loc}/auth/callback`;
+  const next = code ? `/${loc}/join/${code}` : '/';
+  return `${base}/${loc}/auth/callback?next=${encodeURIComponent(next)}`;
 }

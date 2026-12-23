@@ -4,6 +4,7 @@
  */
 
 import pino from 'pino';
+import { hideUrlSecrets } from '../lib/analytics/hideUrlSecrets';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -24,7 +25,7 @@ export const httpLogSerializers = {
   req: (req: { id?: unknown; method?: string; url?: string }) => ({
     id: req.id,
     method: req.method,
-    url: req.url,
+    url: req.url && hideUrlSecrets(req.url),
   }),
   res: (res: { statusCode?: number }) => ({ statusCode: res.statusCode }),
 };

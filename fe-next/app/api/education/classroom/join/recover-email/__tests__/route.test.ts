@@ -77,7 +77,7 @@ describe('POST /api/education/classroom/join/recover-email', () => {
     expect(resend).toHaveBeenCalledWith(expect.objectContaining({
       type: 'signup',
       email: 'a@students.mpac.nsw.edu.au',
-      options: { emailRedirectTo: 'https://www.lexiclash.live/en/join/AB12CD' },
+      options: { emailRedirectTo: 'https://www.lexiclash.live/en/auth/callback?next=%2Fen%2Fjoin%2FAB12CD' },
     }));
   });
 
