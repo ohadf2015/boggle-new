@@ -21,6 +21,7 @@ vi.mock('../../backend/utils/metrics', () => ({ setEventLoopLag: vi.fn() }));
 vi.mock('../redisAdapter', () => ({ setupRedisAdapter: vi.fn(), cleanupRedisAdapter: vi.fn(async () => {}) }));
 vi.mock('../shutdownSingletons', () => ({ shutdownInMemorySingletons: vi.fn() }));
 vi.mock('../socketSetup', () => ({ clearCleanupTimers: vi.fn() }));
+vi.mock('../../backend/handlers/connectionHandler', () => ({ keepRoomsThroughRestart: vi.fn() }));
 vi.mock('../../backend/handlers/presenceHandler', () => ({ stopConnectionHealthCheck: vi.fn() }));
 vi.mock('../../backend/modules/notificationService', () => ({ sendOpsAlert: vi.fn() }));
 vi.mock('../../backend/socketHandlers', () => ({ stopEmptyRoomCleanup: vi.fn() }));
