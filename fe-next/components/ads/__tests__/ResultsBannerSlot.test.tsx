@@ -3,6 +3,9 @@ import { render, screen } from '@testing-library/react';
 import ResultsBannerSlot from '../ResultsBannerSlot';
 
 const inlineBannerMock = vi.fn();
+const native = vi.hoisted(() => ({ value: true }));
+
+vi.mock('@/hooks/useIsNativeApp', () => ({ useIsNativeApp: () => native.value }));
 
 vi.mock('../InlineBannerAd', () => ({
   default: (props: Record<string, unknown>) => {
@@ -14,6 +17,13 @@ vi.mock('../InlineBannerAd', () => ({
 describe('ResultsBannerSlot', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    native.value = true;
+  });
+
+  it('leaves no wrapper on the web, where its margins would show as a gap', () => {
+    native.value = false;
+    const { container } = render(<ResultsBannerSlot placement="daily-complete" className="my-3" />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('renders InlineBannerAd with content variant + post-game zone', () => {

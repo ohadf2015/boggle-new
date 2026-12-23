@@ -414,11 +414,10 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
             {...(showH2hStrip ? { rival: mpH2hRival(rival, h2h), onRematch: rematch } : {})}
           /></div>
       )}
-    {/* Native AdMob banner / CrazyGames banner, below the fold (never above the CTA). The web dev
-        placeholder ([data-ad-zone], null in production) is hidden so dev matches prod.
+    {/* Native AdMob banner / CrazyGames banner, below the fold (never above the CTA).
         Classroom rounds are ad-free (for-schools pricing promise). */}
     {!c.isClassroom && (
-      <div className="w-full max-w-xl mx-auto shrink-0 empty:hidden flex flex-col items-center pb-4 [&_[data-ad-zone]]:hidden">
+      <div className="w-full max-w-xl mx-auto shrink-0 empty:hidden flex flex-col items-center pb-4">
         <ResultsBannerSlot placement="multiplayer-round-complete" />
         <CrazyGamesBanner size="320x50" />
       </div>

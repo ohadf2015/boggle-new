@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -10,6 +10,7 @@ import { CtaBand, FaqList, LandingButton, LandingPage, Prose, Section, TileGrid 
 import { LANDING_ART } from '@/components/landing/kit/art';
 import { getContent } from './content';
 import { findWordsApi, groupByLength } from './wordList';
+import { useRevealResults } from './useRevealResults';
 import { CLEAR_BUTTON, ERROR_BOX, PAPER, SOLVE_BUTTON, TEXT_INPUT, WORD_CHIP } from './solverStyles';
 
 const LANGUAGES = [
@@ -38,25 +39,34 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
     LANGUAGES.some(l => l.code === locale) ? locale : 'en'
   );
 
+  const { regionRef, onSearch, onTyping, onAnswer } = useRevealResults();
+  const latestSearch = useRef(0);
+
   const handleSolve = useCallback(async () => {
     if (letters.length < 2) return;
+    const search = ++latestSearch.current;
+    onSearch();
     setIsLoading(true);
     setError(null);
     try {
       const data = await findWordsApi(letters, solverLang);
+      if (search !== latestSearch.current) return;
       setResults(data.words);
       setTotalCount(data.total);
       setWasCapped(data.capped);
       setHasSearched(true);
     } catch (e) {
+      if (search !== latestSearch.current) return;
       setError(e instanceof Error ? e.message : 'Failed to search');
       setResults([]);
-    } finally {
-      setIsLoading(false);
     }
-  }, [letters, solverLang]);
+    setIsLoading(false);
+    onAnswer();
+  }, [letters, solverLang, onSearch, onAnswer]);
 
   const handleClear = useCallback(() => {
+    latestSearch.current++;
+    setIsLoading(false);
     setLetters('');
     setResults([]);
     setHasSearched(false);
@@ -67,7 +77,8 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      if (e.key === 'Enter') handleSolve();
+      // Enter that confirms a Japanese conversion is still typing (Safari reports it as 229).
+      if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) handleSolve();
     },
     [handleSolve]
   );
@@ -129,7 +140,7 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
                   id="letter-input"
                   type="text"
                   value={letters}
-                  onChange={(e) => setLetters(e.target.value)}
+                  onChange={(e) => { setLetters(e.target.value); onTyping(); }}
                   onKeyDown={handleKeyDown}
                   placeholder={content.inputPlaceholder}
                   maxLength={20}
@@ -140,8 +151,10 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
                 <div className="flex gap-3">
                   <button
                     type="button"
-                    onClick={handleSolve}
-                    disabled={letters.length < 2 || isLoading}
+                    // Not `disabled` while searching: that would drop keyboard focus to the page.
+                    onClick={isLoading ? undefined : handleSolve}
+                    disabled={letters.length < 2}
+                    aria-disabled={isLoading || undefined}
                     className={SOLVE_BUTTON}
                   >
                     {isLoading ? content.searchingText : content.solveButton}
@@ -161,12 +174,22 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
 
         <InlineBannerAd webZone="content-page" />
 
+        <p role="status" className="sr-only">
+          {isLoading ? '' : error || (hasSearched && (totalCount > 0 ? `${totalCount} ${content.wordsFound}` : content.noResults))}
+        </p>
+
         {/* Fixed height from the tap onward: the region never grows or collapses after the
             answer lands, which would count as layout shift outside the input window. */}
         {(isLoading || hasSearched || error) && (
-          <section className="h-[50dvh] overflow-y-auto" aria-live="polite" data-testid="solver-results">
+          <section
+            ref={regionRef}
+            tabIndex={0}
+            aria-label={content.resultsTitle}
+            className="h-[50dvh] scroll-mb-[calc(max(var(--bottom-stack-height),var(--cookie-consent-height,0px))+12px)] overflow-y-auto"
+            data-testid="solver-results"
+          >
             {error && (
-              <div className={cn(ERROR_BOX, 'mb-6')}>
+              <div data-result-block className={cn(ERROR_BOX, 'mb-6')}>
                 {error}
               </div>
             )}
@@ -183,12 +206,12 @@ export default function WordSolverPageClient({ children }: { children?: React.Re
                 </div>
 
                 {totalCount === 0 ? (
-                  <p className={cn(PAPER, 'p-6 text-center text-lg')}>{content.noResults}</p>
+                  <p data-result-block className={cn(PAPER, 'p-6 text-center text-lg')}>{content.noResults}</p>
                 ) : (
                   <>
                     <div className="space-y-4">
                       {grouped.map(([len, words]) => (
-                        <div key={len} className={cn(PAPER, 'p-4 shadow-hard-lg')}>
+                        <div key={len} data-result-block className={cn(PAPER, 'p-4 shadow-hard-lg')}>
                           <h3 className="mb-3 font-neo-display font-bold">
                             {len}{content.letterWords} ({words.length})
                           </h3>

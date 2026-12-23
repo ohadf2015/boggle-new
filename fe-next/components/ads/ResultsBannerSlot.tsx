@@ -1,5 +1,6 @@
 'use client';
 
+import { useIsNativeApp } from '@/hooks/useIsNativeApp';
 import InlineBannerAd from './InlineBannerAd';
 
 export type ResultsPlacement =
@@ -43,7 +44,9 @@ export default function ResultsBannerSlot({
   disabled = false,
   className,
 }: ResultsBannerSlotProps) {
-  if (disabled) return null;
+  const isNative = useIsNativeApp();
+  // The web has no banner here, and an empty wrapper would still add its margins.
+  if (disabled || !isNative) return null;
 
   return (
     <div data-results-banner={placement} className={className}>
