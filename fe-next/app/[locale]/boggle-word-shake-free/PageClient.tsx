@@ -2,6 +2,7 @@
 
 import React, { Suspense } from 'react';
 import nextDynamic from 'next/dynamic';
+import { useLanguage } from '@/contexts/LanguageContext';
 import StaticGameShell from './StaticGameShell';
 
 const SinglePlayerView = nextDynamic(() => import('@/components/singleplayer/SinglePlayerView'), {
@@ -10,9 +11,13 @@ const SinglePlayerView = nextDynamic(() => import('@/components/singleplayer/Sin
 });
 
 export default function BoggleWordShakeGameClient(): React.JSX.Element {
+  const { dir } = useLanguage();
   return (
     <Suspense fallback={<StaticGameShell />}>
-      <SinglePlayerView />
+      {/* The game speaks the visitor's language; the page around it is English. */}
+      <div dir={dir} className="contents">
+        <SinglePlayerView />
+      </div>
     </Suspense>
   );
 }
