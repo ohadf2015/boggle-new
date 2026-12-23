@@ -37,6 +37,8 @@ vi.mock('../WordHuntGameLayout', () => ({
   },
 }));
 
+const auth = vi.hoisted(() => ({ isAuthenticated: false }));
+vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, language: 'en', dir: 'ltr' }),
 }));
@@ -325,6 +327,7 @@ describe('WordHuntGame', () => {
       localStorage.clear();
     });
     afterEach(() => {
+      auth.isAuthenticated = false;
       vi.useRealTimers();
       localStorage.clear();
     });
@@ -332,6 +335,24 @@ describe('WordHuntGame', () => {
     it('shows the shared stuck coach card to a new MP player as the round opens', () => {
       render(<WordHuntGame {...defaultProps} />);
       expect(screen.queryByTestId('mp-stuck-coach-card')).toBeNull();
+      act(() => { vi.advanceTimersByTime(2_000); });
+      expect(screen.getByTestId('mp-stuck-coach-card')).toBeTruthy();
+    });
+
+    it('given 10 lifetime games and no word yet: no card as the round opens, the card once they are stuck', () => {
+      render(<WordHuntGame {...defaultProps} totalGamesPlayed={10} />);
+      act(() => { vi.advanceTimersByTime(8_000); });
+      expect(screen.queryByTestId('mp-stuck-coach-card')).toBeNull();
+      act(() => { vi.advanceTimersByTime(5_000); });
+      expect(screen.getByTestId('mp-stuck-coach-card')).toBeTruthy();
+    });
+
+    it('given a signed-in player whose game count is still loading, waits for it before the opening card', () => {
+      auth.isAuthenticated = true;
+      const { rerender } = render(<WordHuntGame {...defaultProps} />);
+      act(() => { vi.advanceTimersByTime(3_000); });
+      expect(screen.queryByTestId('mp-stuck-coach-card')).toBeNull();
+      rerender(<WordHuntGame {...defaultProps} totalGamesPlayed={1} />);
       act(() => { vi.advanceTimersByTime(2_000); });
       expect(screen.getByTestId('mp-stuck-coach-card')).toBeTruthy();
     });
