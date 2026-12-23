@@ -7,8 +7,8 @@ import { acceptAll, declineAll } from '@/utils/cookieConsent';
 import { waitForGrDistinctId } from '@/utils/growthRadarMirror';
 
 vi.mock('next/script', () => ({
-  default: ({ src, 'data-storage': storage }: { src: string; 'data-storage'?: string }) => (
-    <i data-src={src} data-storage={storage} />
+  default: ({ src, ...rest }: { src: string; 'data-storage'?: string; 'data-replay'?: string }) => (
+    <i data-src={src} data-storage={rest['data-storage']} data-replay={rest['data-replay']} />
   ),
 }));
 
@@ -34,6 +34,7 @@ describe('GrowthRadarTags', () => {
     render(<GrowthRadarTags />);
     expect(tag('gr.js')?.getAttribute('data-storage')).toBe('none');
     expect(tag('gr-replay.js')).toBeNull();
+    expect(tag('gr.js')?.getAttribute('data-replay')).toBe('off');
     expect(localStorage.getItem('gr_did')).toBeNull();
     await expect(waitForGrDistinctId(5000)).resolves.toBeNull();
   });
@@ -45,8 +46,12 @@ describe('GrowthRadarTags', () => {
     expect((window.gr as unknown as { persist: () => void }).persist).toHaveBeenCalled();
     expect(tag('gr-replay.js')).not.toBeNull();
     localStorage.setItem('gr_did', 'mi7x2k3a-8f3k2l9q0zp1');
+    localStorage.setItem('gr_slast', '1');
+    const reload = vi.spyOn(window.location, 'reload').mockImplementation(() => {});
     act(() => declineAll());
     expect(localStorage.getItem('gr_did')).toBeNull();
+    expect(localStorage.getItem('gr_slast')).toBeNull();
+    expect(reload).toHaveBeenCalledTimes(1);
     expect(tag('gr-replay.js')).toBeNull();
   });
 
