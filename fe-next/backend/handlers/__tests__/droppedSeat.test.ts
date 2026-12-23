@@ -29,6 +29,8 @@ vi.mock('../../redisClient', async (original) => ({
 import gsm from '../../modules/gameStateManager';
 import { isBlocked } from '../../modules/blockListManager';
 import { registerCreateGameHandler } from '../gameCreateHandler';
+import { registerStartGameHandler } from '../gameStartHandler';
+import { tryAcquireGameStart, releaseGameStart } from '../gameStartMutex';
 import { registerBotHandlers } from '../botHandler';
 import { restoreLiveRoomFromDb } from '../../modules/classroomLiveRoomPersistence';
 import { renamePlayerInGame } from '../../modules/playerRename';
@@ -280,14 +282,44 @@ describe('a dropped connection', () => {
       expect(room()!.hostUsername).toBe('Guest');
     });
 
-    it.each(['Host', 'Renamed'])('closes the room when it is still the host, named %s', async (name) => {
-      renamePlayerInGame(room()!, 'Host', name);
+    it.each(['waiting', 'in-progress'])('having inherited the role, gives it back to the old host who is away (%s)', async (state) => {
+      Object.assign(room()!.users.Host, { guestTokenHash: null, authUserId: null });
+      gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, ...hostProof });
+      gsm.addUserToGame(ROOM, 'Guest', 'guest', { authUserId: account });
+      host.drop('transport close');
+      expect(room()!.hostUsername).toBe('Guest');
+      if (state === 'in-progress') startRound();
+      await goElsewhere(guest, 'guest');
+      expect(names()).toEqual(['Host']);
+      const back = open('host-2');
+      await back.join(ROOM, 'Host', hostProof);
+      expect(back.got('joined')[0]).toMatchObject({ isHost: true });
+      if (state === 'in-progress') return;
+      registerStartGameHandler(server.io, server.sockets.get('host-2')!);
+      // A start already in hand is answered right after the host check, so no round is dealt here.
+      tryAcquireGameStart(ROOM);
+      await back.send('startGame', { gameCode: ROOM, letterGrid: [['C', 'A'], ['T', 'S']], timerSeconds: 120, language: 'en' });
+      releaseGameStart(ROOM);
+      expect(back.got('error')).toMatchObject([{ code: 'GAME_ALREADY_STARTED' }]);
+    });
+
+    it('passes the role to a player who is there, even after a rename', async () => {
+      renamePlayerInGame(room()!, 'Host', 'Renamed');
+      await goElsewhere(host, 'host');
+      expect(names()).toEqual(['Guest']);
+      expect(room()!.hostUsername).toBe('Guest');
+    });
+
+    it.each([['nobody', false], ['only a bot', true]])('closes the room when %s is left', async (_, bot) => {
+      gsm.removeUserFromGame(ROOM, 'Guest');
+      if (bot) gsm.addUserToGame(ROOM, 'Robo', 'bot-1', { isBot: true } as never);
+      if (bot) room()!.users.Robo.isBot = true;
       await goElsewhere(host, 'host');
       expect(!!room()).toBe(false);
     });
 
-    it('closes the room when it became the host later', async () => {
-      gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: false, authUserId: account });
+    it('closes a ranked room, which is never handed over', async () => {
+      room()!.isRanked = true;
       await goElsewhere(host, 'host');
       expect(!!room()).toBe(false);
     });

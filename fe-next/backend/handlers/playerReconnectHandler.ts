@@ -9,22 +9,17 @@ import type { GameState } from '../modules/gameState/types.js';
 
 import {
   getGame,
-  deleteGame,
-  removeUserFromGame,
   getGameUsers,
-  getActiveRooms,
   updateHostSocketId,
   updateUserSocketId,
   getLeaderboard,
   getTournamentIdFromGame,
   getAuthUserConnection,
-  isRoomEmpty,
 } from '../modules/gameStateManager.js';
 
 import {
   broadcastToRoom,
   broadcastToRoomExceptSender,
-  broadcastActiveRooms,
   getGameRoom,
   joinRoom,
   leaveRoom,
@@ -34,8 +29,7 @@ import {
   LOBBY_ROOM
 } from '../utils/socketHelpers.js';
 
-import timerManager, { clearGameTimer } from '../utils/timerManager.js';
-import { cleanupGameBots } from '../modules/botManager.js';
+import timerManager from '../utils/timerManager.js';
 import { addPlayerMidTournament, getTournament, getTournamentStandings } from '../modules/tournamentManager.js';
 import { ACHIEVEMENT_ICONS } from '../modules/achievementManager.js';
 import logger from '../utils/logger.js';
@@ -45,7 +39,8 @@ import { getGameModeModule } from '../modes/index.js';
 import { buildRoundPayload } from '../modes/roundPayload.js';
 import { resendFinishedResults } from './finishedResultsResend.js';
 import { broadcastRoomUsers } from './classroomUsersBroadcast.js';
-import { accountSeat, someoneMayReturn } from './droppedSeats.js';
+import { accountSeat } from './droppedSeats.js';
+import { leaveSeat } from './leaveSeat.js';
 import { parkSameConnectionGhost } from './sameConnectionGhost.js';
 
 interface AuthConnectionResult {
@@ -134,42 +129,11 @@ async function handleExistingAuthConnectionJoin(io: Server, socket: Socket, auth
   }
 
   const oldGame = getGame(existingConnection.gameCode);
-  const seat = accountSeat(oldGame, authUserId, existingConnection.username);
-  if (seat.isHost) {
-    if (oldGame) {
-      if (oldGame.reconnectionTimeout) {
-        clearTimeout(oldGame.reconnectionTimeout);
-        oldGame.reconnectionTimeout = null;
-      }
-      broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'hostLeftRoomClosing', {
-        message: 'Host joined a different game. Room is closing.',
-        i18nKey: 'multiplayerFlow.hostLeftReason.hostSwitchedRoom',
-        i18nParams: { host: seat.username },
-        reason: 'host_switched_room'
-      });
-      clearGameTimer(existingConnection.gameCode);
-      deleteGame(existingConnection.gameCode);
-      broadcastActiveRooms(io, getActiveRooms());
-    }
-  } else {
-    removeUserFromGame(existingConnection.gameCode, seat.username);
-
-    // Check if the old room is now empty and close it immediately
-    if (isRoomEmpty(existingConnection.gameCode) && !someoneMayReturn(oldGame, seat.username)) {
-      logger.info('SOCKET', `Room ${existingConnection.gameCode} is empty after ${seat.username} left to join ${gameCode} - closing immediately`);
-      clearGameTimer(existingConnection.gameCode);
-      cleanupGameBots(existingConnection.gameCode);
-      deleteGame(existingConnection.gameCode);
-      broadcastActiveRooms(io, getActiveRooms());
-    } else if (oldGame) {
-      broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'updateUsers', {
-        users: getGameUsers(existingConnection.gameCode)
-      });
-    }
-  }
-
-  if (isSameSocket) {
-    leaveRoom(socket, getGameRoom(existingConnection.gameCode));
+  if (oldGame) {
+    const seat = accountSeat(oldGame, authUserId, existingConnection.username);
+    leaveSeat(io, existingConnection.gameCode, oldGame, seat.username, existingConnection.socketId, () => {
+      if (isSameSocket) leaveRoom(socket, getGameRoom(existingConnection.gameCode));
+    });
   }
 
   return { handled: false };
