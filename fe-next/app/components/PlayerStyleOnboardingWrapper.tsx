@@ -11,6 +11,7 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { isLandingRoute } from '@/lib/onboarding/allowedRoutes';
+import { isInviteArrival } from '@/lib/navigation/inviteLinks';
 import { isGameplayPath } from '@/lib/gameplayRoutes';
 import { useGameActive, useWaitingForResults } from '@/hooks/gameState/store';
 import { useUserStats } from '@/hooks/useUserStats';
@@ -35,6 +36,7 @@ const PlayerStyleModal = dynamic(
 export default function PlayerStyleOnboardingWrapper() {
   const { isAuthenticated, profile, needsProfileCustomization, updateProfile, loading } = useAuth();
   const pathname = usePathname();
+  const heldBack = isLandingRoute(pathname) || isInviteArrival(pathname);
   const [isMounted, setIsMounted] = useState(false);
   const [show, setShow] = useState(false);
   // Session latch: once we've decided to show the popup, never let the effect
@@ -85,7 +87,8 @@ export default function PlayerStyleOnboardingWrapper() {
   const overlayQuietZone = useOverlayQuietZone();
 
   useEffect(() => {
-    if (!isMounted) return;
+    // Deciding on a held-back page would open the popup the moment the visitor leaves it, a lobby included.
+    if (!isMounted || heldBack) return;
     // Don't fight the profile-customization modal; small settle delay.
     const timer = setTimeout(() => {
       const next = shouldShowStylePopup({
@@ -153,6 +156,7 @@ export default function PlayerStyleOnboardingWrapper() {
     // the popup DEFERRED rather than dropped.
     overlayQuietZone,
     pathname,
+    heldBack,
   ]);
 
   const markShown = useCallback(async () => {
@@ -177,11 +181,11 @@ export default function PlayerStyleOnboardingWrapper() {
   // renders null) does not burn the one-shot for a user who never saw it.
   const markedThisShowRef = useRef(false);
   useEffect(() => {
-    if (!show || isLandingRoute(pathname)) return;
+    if (!show || heldBack) return;
     if (markedThisShowRef.current) return;
     markedThisShowRef.current = true;
     void markShown();
-  }, [show, pathname, markShown]);
+  }, [show, heldBack, markShown]);
 
   // Cross-device sync: a guest can only write the localStorage flag, so on login
   // backfill the account column from it. Without this, device A (where the popup
@@ -211,9 +215,9 @@ export default function PlayerStyleOnboardingWrapper() {
   );
 
   if (!isMounted || !show) return null;
-  // Never auto-open over the marketing landing page — it buries the hero and
-  // hurts CWV/SEO. The popup will surface on the user's next in-app navigation.
-  if (isLandingRoute(pathname)) return null;
+  // Never over the marketing landing page (it buries the hero and hurts CWV/SEO)
+  // or an invitation. The popup will surface on the user's next in-app navigation.
+  if (heldBack) return null;
 
   return <PlayerStyleModal isOpen onDismiss={handleDismiss} />;
 }
