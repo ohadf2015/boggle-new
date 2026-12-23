@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import logger from '@/utils/logger';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
+import { CLASS_ADDRESS_LIMIT } from '@/lib/education/classAddressLimit';
 import { lookupLiveClassroomGame } from '@/lib/education/classroomGameLookup';
 import { readClassroomPressure } from '@/shared/utils/classroomPressure';
 import { createAdminClient } from '@/utils/supabase/admin';
@@ -40,10 +41,7 @@ export async function GET(request: NextRequest) {
     // Same reasoning and same budget as `classroom/preview`: a whole class shares
     // one school IP and 30 students joining at once is the normal case, so the cap
     // has to clear a real burst while remaining useless against a 36^6 space.
-    const rateLimitResult = checkApiRateLimit(request, 'classroom-live-game', {
-      maxRequests: 60,
-      windowMs: 60_000,
-    });
+    const rateLimitResult = checkApiRateLimit(request, 'classroom-live-game', CLASS_ADDRESS_LIMIT);
     if (!rateLimitResult.success) {
       return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
     }

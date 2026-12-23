@@ -23043,6 +23043,8 @@ const he = {
       "backToArenas": "חזרה לזירות"
     },
     "entry": {
+      "stillJoining": "עדיין מנסים להכניס אתכם. זה יכול לקחת דקה או שתיים.",
+      "stopJoining": "להפסיק ולחזור",
       "defaultRoomName": "החדר של {{name}}",
       "tagline": "מוכנים לקרב?",
       "playingAs": "משחקים בתור",
@@ -24257,7 +24259,12 @@ const he = {
       "moreFromRound": "עוד מהסבב הזה",
       "backToResults": "חזרה לתוצאות",
       "saveTitle": "שמרו את המקום לשיעור הבא",
-      "saveBody": "היכנסו עם Google. הציון נשאר שלכם."
+      "saveBody": "היכנסו עם Google. הציון נשאר שלכם.",
+      "existsTitle": "כבר יש לכם חשבון",
+      "existsLive": "חשבון ה-Google הזה כבר רשום ב-LexiClash. הציון מהיום נשאר ברשימה של המורה, בשם שבו נכנסתם. אפשר להתחבר אחרי שיוצאים מהמשחק.",
+      "laterLive": "Google נפתח בדף נפרד ויוציא אתכם מהמשחק. נציע שוב כשתצאו.",
+      "existsAfter": "התחברו עם Google כדי להיכנס אליו. הציון מהשיעור נשאר ברשימה של המורה בשם {name} ולא עובר לחשבון שלכם.",
+      "existsOpen": "להתחבר לחשבון הזה"
     }
   }
   // @eduLiveRoom:end

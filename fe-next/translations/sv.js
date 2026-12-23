@@ -23082,6 +23082,8 @@ const sv = {
       "backToArenas": "Tillbaka till arenorna"
     },
     "entry": {
+      "stillJoining": "Vi försöker fortfarande släppa in dig. Det kan ta någon minut.",
+      "stopJoining": "Avbryt och gå tillbaka",
       "defaultRoomName": "{{name}}s rum",
       "tagline": "Dags att drabba samman?",
       "playingAs": "Spelar som",
@@ -24296,7 +24298,12 @@ const sv = {
       "moreFromRound": "Mer från den här rundan",
       "backToResults": "Tillbaka till resultaten",
       "saveTitle": "Spara din plats till nästa lektion",
-      "saveBody": "Logga in med Google. Poängen är din."
+      "saveBody": "Logga in med Google. Poängen är din.",
+      "existsTitle": "Du har redan ett konto",
+      "existsLive": "Det här Google-kontot finns redan på LexiClash. Dagens poäng står kvar på lärarens lista under namnet du använde här. Du kan logga in när du lämnar spelet.",
+      "laterLive": "Google öppnas på en egen sida och skulle ta dig ut ur spelet. Vi frågar igen när du lämnar.",
+      "existsAfter": "Logga in med Google för att öppna det. Poängen från lektionen står kvar på lärarens lista som {name} och flyttas inte till ditt konto.",
+      "existsOpen": "Logga in på det kontot"
     }
   }
   // @eduLiveRoom:end

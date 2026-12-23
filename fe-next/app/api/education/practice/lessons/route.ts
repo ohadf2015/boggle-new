@@ -33,6 +33,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { checkApiRateLimit } from '@/lib/apiRateLimit';
+import { CLASS_ADDRESS_LIMIT } from '@/lib/education/classAddressLimit';
 import { getStudentClassroomIds } from '@/lib/education/lessonAccess';
 import logger from '@/utils/logger';
 
@@ -74,10 +75,7 @@ function shapeLesson(row: LessonRow) {
 }
 
 export async function GET(request: NextRequest) {
-  const limit = checkApiRateLimit(request, 'education-practice-lessons', {
-    windowMs: 60_000,
-    maxRequests: 60,
-  });
+  const limit = checkApiRateLimit(request, 'education-practice-lessons', CLASS_ADDRESS_LIMIT);
   if (!limit.success) {
     return NextResponse.json(
       { error: 'Too many requests' },

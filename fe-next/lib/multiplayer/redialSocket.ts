@@ -13,6 +13,12 @@ export function redialSocket(socket: RedialSocket): void {
   socket.connect();
 }
 
+// After connect_error, a lost transport keeps the socket active and socket.io retries it;
+// a refusal by the server does not.
+export function isRefusedByServer(socket: { active?: boolean }): boolean {
+  return socket.active === false;
+}
+
 type ManagerInternals = { _readyState?: string; _reconnecting?: boolean; backoff?: { reset: () => void } };
 
 // For a person asking to reconnect now: while a retry waits out its backoff (up to 45s)

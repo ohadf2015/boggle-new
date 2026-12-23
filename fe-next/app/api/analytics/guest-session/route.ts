@@ -52,9 +52,9 @@ async function getTrackers() {
   };
 }
 
-// Rate limit: 30 requests per minute per IP
+// Every guest page load posts here, and a school is one IP: two classes of 40, a few pages each.
 const RATE_LIMIT_CONFIG = {
-  maxRequests: 30,
+  maxRequests: 300,
   windowMs: 60000,
   blockDurationMs: 300000,
 };

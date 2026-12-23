@@ -39,6 +39,8 @@ import { QuickLanguageSwitcher } from '@/components/QuickLanguageSwitcher';
 interface JoinFlowProps {
   /** From `/join/[code]` or `/join?code=` — the QR lands here pre-filled. */
   initialCode?: string;
+  /** Fills the code box and waits there for the student. */
+  typedCode?: string;
   /** Called on successful join, before navigation. May return a Promise to delay it. */
   onSuccessBeforeNavigation?: () => Promise<void> | void;
 }
@@ -48,6 +50,7 @@ const STEPS = ['code', 'name'] as const;
 
 export function JoinFlow({
   initialCode = '',
+  typedCode = '',
   onSuccessBeforeNavigation: externalCallback,
 }: JoinFlowProps) {
   const { t, dir, language } = useLanguage();
@@ -64,7 +67,7 @@ export function JoinFlow({
     }
   }, [externalCallback]);
 
-  const flow = useJoinFlow(initialCode, handleSuccessBeforeNavigation, returning.holdJoin);
+  const flow = useJoinFlow(initialCode, handleSuccessBeforeNavigation, returning.holdJoin, typedCode);
   const asking = returning.askName !== null && flow.step === 'name' && !flow.joined && !flow.ended;
 
   const confirmReturning = () => {

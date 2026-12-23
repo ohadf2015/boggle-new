@@ -75,6 +75,11 @@ export function studentPracticeHref(locale: string, from?: 'late_join'): string 
   return `/${locale}/student/quick-play${from ? `?from=${from}` : ''}`;
 }
 
+/** The code box with the code still in it. Unlike `?code=`, `?room=` never joins on its own. */
+export function joinCodeBoxHref(locale: string, code: string): string {
+  return `/${locale}/join${code ? `?room=${encodeURIComponent(code)}` : ''}`;
+}
+
 /** A late joiner has no class hub yet, so back returns to the code entry. */
 export function studentPracticeBackHref(locale: string, from: string | null): string {
   return from === 'late_join' ? `/${locale}/join` : `/${locale}/student`;
