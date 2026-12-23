@@ -57,7 +57,7 @@ export function MpWheelLiveStrip({ leaderboard, username, fogActive, fogEndsAt, 
 
   return (
     <div data-testid="mp-wheel-live" className="relative w-full shrink-0">
-      <div className="flex h-9 items-center justify-center gap-1.5">
+      <div data-gr-block="" className="flex h-9 items-center justify-center gap-1.5">
         {rows.map(p => {
           const me = p.username === username;
           const away = p.presenceStatus ? p.presenceStatus !== 'active' : false;

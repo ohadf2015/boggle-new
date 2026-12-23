@@ -59,7 +59,7 @@ export function ClassRosterSheet({ rows, statusOf, onRemove, t }: ClassRosterShe
   );
 
   return (
-    <div
+    <div data-gr-block=""
       data-testid="teacher-class-roster"
       className={cn(
         // Same width as the bar it hangs off, so the sheet and the strip read as

@@ -94,7 +94,7 @@ export default function AvatarLite({
     || seedColor(userId);
   const src = avatarPngSrc(userId, customAvatar, AVATAR_RENDER_VERSION, revision);
   return (
-    <div
+    <div data-gr-block=""
       data-testid="avatar-lite"
       data-user-id={userId ?? ''}
       data-has-custom={customAvatar ? 'true' : 'false'}

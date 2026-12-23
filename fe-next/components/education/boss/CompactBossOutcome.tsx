@@ -88,7 +88,7 @@ export function CompactBossOutcome({ view, name, left, hitters, reduce, classNam
       {hitters.length > 0 && (
         <div className="flex min-w-0 basis-full items-center gap-2 @5xl/results:shrink-0 @5xl/results:basis-auto">
           <p className="shrink-0 font-neo-body text-sm font-bold text-neo-cream/80 edu-sky:text-edu-ink/80 @[96rem]/results:text-base">{t('classroomBoss.topHitters')}</p>
-          <ol className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 @5xl/results:flex-nowrap">
+          <ol data-gr-block="" className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 @5xl/results:flex-nowrap">
             {hitters.map((h, i) => (
               <li key={h.username} data-testid="boss-top-hitter" data-username={h.username} className="flex min-w-0 items-center gap-1.5">
                 <span className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-neo-cream/60 edu-sky:border-edu-line font-neo-display text-xs font-black @[96rem]/results:size-6 @[96rem]/results:text-sm">

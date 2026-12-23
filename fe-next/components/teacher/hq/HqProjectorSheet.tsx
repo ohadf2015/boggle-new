@@ -115,7 +115,7 @@ export function HqProjectorSheet({
             </p>
           </div>
           {origin ? (
-            <div
+            <div data-gr-block=""
               data-testid="hq-projector-qr"
               className="shrink-0 rounded-neo-lg border-[3px] border-neo-black bg-edu-paper p-3 shadow-edu-lip-sm"
             >

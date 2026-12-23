@@ -163,7 +163,7 @@ function PhoneStrip({
   const view = rows.slice(Math.max(0, myIndex - 1), myIndex + 2);
 
   return (
-    <div dir={dir} className={cn('flex items-stretch justify-center gap-1.5', className)}>
+    <div data-gr-block="" dir={dir} className={cn('flex items-stretch justify-center gap-1.5', className)}>
       {view.map((row) => {
         const isMe = row.username === me;
         const above = rows.indexOf(row) < myIndex;
@@ -239,7 +239,7 @@ function ProjectorBoard({
   const [lead, setLead] = useState<{ name: string | undefined; crowned: string | null }>({ name: leader, crowned: null });
   if (lead.name !== leader) setLead({ name: leader, crowned: lead.name === undefined ? null : (leader ?? null) });
   return (
-    <div dir={dir} className={cn('@container', className)}>
+    <div data-gr-block="" dir={dir} className={cn('@container', className)}>
       <LeaderboardRowReorder
         rows={reorderRows}
         className="flex flex-col gap-0 @[52rem]:grid @[52rem]:auto-cols-fr @[52rem]:grid-flow-col @[52rem]:gap-x-4 @[52rem]:[grid-template-rows:repeat(var(--board-rows),auto)]"

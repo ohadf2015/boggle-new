@@ -41,7 +41,7 @@ export const LiveWordFeed = memo(function LiveWordFeed({ entries, avatars, reduc
   }
 
   return (
-    <ul data-testid="live-word-feed" aria-live="off" className="flex min-h-0 flex-1 flex-col flex-wrap content-start gap-[clamp(4px,1cqh,12px)] overflow-hidden">
+    <ul data-gr-block="" data-testid="live-word-feed" aria-live="off" className="flex min-h-0 flex-1 flex-col flex-wrap content-start gap-[clamp(4px,1cqh,12px)] overflow-hidden">
       <AnimatePresence initial={false}>
         {entries.map((entry, i) => {
           const avatar = avatars?.get(entry.username);

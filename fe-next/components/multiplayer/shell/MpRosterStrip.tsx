@@ -47,7 +47,7 @@ function MpRosterStripImpl({ players, meId, layout, max, showScores, seats, onSe
   const Seat = onSeatAction ? 'button' : 'div';
 
   return (
-    <div
+    <div data-gr-block=""
       data-testid="mp-roster-strip"
       data-layout={layout}
       className={cn(

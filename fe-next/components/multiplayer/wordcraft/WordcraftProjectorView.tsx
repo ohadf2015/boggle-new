@@ -185,7 +185,7 @@ export function WordcraftProjectorView({
               {t('education.classroomGame.pressure.revealAtEnd')}
             </p>
           ) : (
-            <ol className="space-y-2">
+            <ol data-gr-block="" className="space-y-2">
               {standings.map((row, i) => {
                 const leads = i === 0 && row.score > 0;
                 return (

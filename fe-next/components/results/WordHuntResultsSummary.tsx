@@ -113,7 +113,7 @@ export default function WordHuntResultsSummary({
             </h3>
           </div>
 
-          <div className="flex flex-wrap gap-2 px-2">
+          <div data-gr-block="" className="flex flex-wrap gap-2 px-2">
             {eliminated.map((player, idx) => {
               const isCurrentUser = player.username === currentUsername;
               const eliminationOrder = eliminated.length - idx;

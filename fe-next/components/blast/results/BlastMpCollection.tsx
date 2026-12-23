@@ -12,7 +12,7 @@ export function collectionBonusOf(b: BlastScoreBreakdown | undefined): number {
 export function CollectionCounts({ player, className }: { player: BlastMpPlayerResult; className?: string }) {
   if (player.coinsCollected == null && player.diamondsCollected == null) return null;
   return (
-    <span className={cn('inline-flex items-center gap-2 tabular-nums', className)} dir="ltr">
+    <span data-gr-block="" className={cn('inline-flex items-center gap-2 tabular-nums', className)} dir="ltr">
       {player.coinsCollected != null && (
         <span data-testid={`blast-mp-coins-${player.username}`} className="inline-flex items-center gap-0.5 font-black text-neo-yellow">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,7 +35,7 @@ export function BonusChip({ player, t }: { player: BlastMpPlayerResult; t: Blast
   const bonus = collectionBonusOf(player.scoreBreakdown);
   if (bonus <= 0) return null;
   return (
-    <span
+    <span data-gr-block=""
       data-bonus
       data-points={bonus}
       data-testid={`blast-mp-bonus-${player.username}`}
@@ -62,7 +62,7 @@ export function CategoryAwards({
   const shown = AWARDS.filter((a) => winners[a.id]);
   if (shown.length === 0) return null;
   return (
-    <div className="relative z-10 flex flex-wrap justify-center gap-2 px-3 pb-3">
+    <div data-gr-block="" className="relative z-10 flex flex-wrap justify-center gap-2 px-3 pb-3">
       {shown.map((a) => (
         <div
           key={a.id}

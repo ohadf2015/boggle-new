@@ -44,7 +44,7 @@ function ShellStandingsImpl({ rows, t, title, accent, fill }: ShellStandingsProp
 
   return (
     <ShellPanel title={title ?? t('gameShell.rivals')} accent={accent} fill={fill} testId="shell-standings">
-      <ol className="flex min-h-0 flex-col gap-1.5 overflow-y-auto px-3 pb-3">
+      <ol data-gr-block="" className="flex min-h-0 flex-col gap-1.5 overflow-y-auto px-3 pb-3">
         {sorted.map((r, i) => (
           <m.li
             key={r.id}

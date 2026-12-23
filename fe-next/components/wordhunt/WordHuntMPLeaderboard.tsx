@@ -84,7 +84,7 @@ export const WordHuntMPLeaderboard = memo<WordHuntMPLeaderboardProps>(({
   }, [leaderboard, currentUsername, playerLives, eliminatedPlayers]);
 
   return (
-    <div className="px-2 py-1.5 [@media(max-height:560px)]:py-0.5">
+    <div data-gr-block="" className="px-2 py-1.5 [@media(max-height:560px)]:py-0.5">
       {/* Mobile: horizontal compact strip — top 2 opponents only, no self */}
       <div className="flex gap-1.5 min-[720px]:hidden overflow-x-auto scrollbar-hide">
         {mobileOpponents.map((player) => {

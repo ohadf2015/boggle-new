@@ -98,7 +98,7 @@ export function JoinSheet({ code, className, origin, language, t }: JoinSheetPro
             data-testid="join-slip"
             className="flex break-inside-avoid items-center gap-3 border border-dashed border-neutral-500 p-3 text-black print:min-h-[62mm] print:gap-4 print:p-5"
           >
-            <div className="shrink-0 bg-white p-1" aria-hidden="true">
+            <div data-gr-block="" className="shrink-0 bg-white p-1" aria-hidden="true">
               {joinUrl ? <QRCodeSVG value={joinUrl} size={104} level="M" /> : <div className="size-[104px]" />}
             </div>
             <div className="min-w-0 flex-1 font-neo-body">
