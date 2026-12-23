@@ -83,10 +83,15 @@ export async function loadHebrewDictionary(
     safeReadFile(path.join(BACKEND_DIR, 'hebrew_words_approved.txt')),
   ]);
 
-  let dict = new Set<string>();
+  const dict = new Set<string>();
   if (hebrewContent) {
-    const words = hebrewContent.split('\n').map(w => w.trim()).filter(w => w.length > 0).map(w => normalizeHebrewWord(w));
-    dict = new Set(words);
+    // Games run on this thread: half a million words in one go would freeze every room.
+    const lines = hebrewContent.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const word = lines[i].trim();
+      if (word) dict.add(normalizeHebrewWord(word));
+      if (i % 10_000 === 9_999) await new Promise((resolve) => setImmediate(resolve));
+    }
     logger.debug('DICT', `Loaded ${dict.size} Hebrew words from main dictionary`);
   }
 

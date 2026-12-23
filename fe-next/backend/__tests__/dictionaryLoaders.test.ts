@@ -1,4 +1,5 @@
 import * as path from 'path';
+import { clearSharedWordSets } from '@/shared/utils/wordSetRegistry';
 import { loadNounList, loadSpanishDictionary, loadHebrewDictionary, SafeReadFile } from '../dictionaryLoaders';
 
 describe('loadNounList', () => {
@@ -104,5 +105,27 @@ describe('approved-word overlays', () => {
     const dict = await loadSpanishDictionary(read);
     expect(dict.has('zarpazo')).toBe(true);
     expect([...dict].some((w) => w.startsWith('#'))).toBe(false);
+  });
+});
+
+describe('loadHebrewDictionary while games are running', () => {
+  it('lets the games go on between batches, and still loads every word', async () => {
+    clearSharedWordSets();
+    const letters = 'אבגדהוזחטי';
+    const words = Array.from({ length: 60_000 }, (_, i) => [...String(i).padStart(5, '0')].map((d) => letters[+d]).join(''));
+    let turns = 0;
+    let on = true;
+    const spin = () => { turns++; if (on) setImmediate(spin); };
+    const file = words.join('\n');
+    const read: SafeReadFile = async (f) => {
+      if (f.includes('approved')) return '';
+      setImmediate(spin);
+      return file;
+    };
+    const set = await loadHebrewDictionary(read);
+    on = false;
+    clearSharedWordSets();
+    expect(set.size).toBe(60_000);
+    expect(turns).toBeGreaterThanOrEqual(5);
   });
 });
