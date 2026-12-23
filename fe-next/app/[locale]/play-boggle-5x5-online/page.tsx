@@ -157,7 +157,7 @@ export default async function PlayBoggle5x5OnlinePage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Start a 5×5 Room' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/multiplayer`, label: 'Start a 5×5 Room' }}>
       <script id="ld-faq-boggle-5x5" type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script id="ld-article-boggle-5x5" type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJsonLd }} />
 

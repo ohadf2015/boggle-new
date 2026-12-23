@@ -116,7 +116,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <div dir="rtl">
-      <LandingPage locale={locale} play={{ href: `/${locale}/education/classroom-game`, label: '▶ התחילו משחק כיתתי' }}>
+      <LandingPage locale={locale} lang="he" play={{ href: `/${locale}/education/classroom-game`, label: '▶ התחילו משחק כיתתי' }}>
         <script id="ld-he-vs-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <script id="ld-he-vs-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 

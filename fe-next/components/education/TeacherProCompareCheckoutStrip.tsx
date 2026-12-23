@@ -133,6 +133,7 @@ export function TeacherProCompareCheckoutStrip({
   const c = teacherProCompareCheckoutCopy(locale);
   return (
     <aside
+      dir={langOf(locale) === 'he' ? 'rtl' : 'ltr'}
       data-testid="teacher-pro-compare-checkout-strip"
       className={`relative mb-12 mt-3 rounded-neo-xl border-[3px] border-neo-cream/50 edu-sky:border-edu-line bg-neo-navy-light edu-sky:bg-edu-surface p-5 pt-7 shadow-hard-xl sm:p-6 sm:pt-8 ${className}`}
     >

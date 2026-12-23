@@ -87,7 +87,7 @@ export default async function WordGamesOnlineFreePage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/quick-play`, label: 'Play Free — Solo Mode' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/quick-play`, label: 'Play Free — Solo Mode' }}>
       {/* JSON-LD structured data for FAQ rich results — static content only, no user input */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
 

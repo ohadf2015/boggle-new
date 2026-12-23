@@ -95,7 +95,7 @@ export default async function SpanishWordGamePage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Jugar ahora' }}>
+    <LandingPage locale={locale} lang="es" play={{ href: `/${locale}/multiplayer`, label: 'Jugar ahora' }}>
       <BreadcrumbJsonLd
         items={[
           { name: 'Inicio', url: `${BASE_URL}/${locale}` },

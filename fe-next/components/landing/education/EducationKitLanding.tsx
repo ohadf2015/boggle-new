@@ -16,6 +16,7 @@ import {
 import { LANDING_ART } from '@/components/landing/kit/art';
 import { splitLead } from '@/components/landing/splitLead';
 import { buildEducationLandingJsonLd, type EducationCta, type EducationLandingContent } from '@/lib/seo/educationLanding';
+import { untranslatedBodyLang } from '@/lib/seo/bodyLocales';
 import { EducationKitSection } from './EducationKitSections';
 import { EducationKitRelated } from './EducationKitRelated';
 import { EducationTeacherCtas } from './EducationTeacherCtas';
@@ -97,7 +98,7 @@ export function EducationKitLanding({
   ) : null;
 
   return (
-    <LandingPage locale={locale} play={primary.label.length <= TOP_BAR_MAX ? primary : undefined}>
+    <LandingPage locale={locale} lang={untranslatedBodyLang(path, locale)} play={primary.label.length <= TOP_BAR_MAX ? primary : undefined}>
       {buildEducationLandingJsonLd({ locale, path, content }).map((node) => (
         <JsonLd key={node['@id']} data={node} />
       ))}

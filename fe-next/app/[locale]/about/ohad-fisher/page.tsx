@@ -129,7 +129,7 @@ export default async function OhadFisherPage({ params }: PageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: jsonLd }}
             />
-            <LandingPage locale={locale} className="max-w-4xl">
+            <LandingPage locale={locale} lang="en" className="max-w-4xl">
                     <header className="flex flex-col items-center gap-6 rounded-neo-lg border-3 border-neo-black bg-neo-yellow p-6 text-neo-black shadow-hard-xl sm:flex-row sm:items-center sm:p-8 lg:mt-6">
                         <Image
                             src="/images/author-ohad.png"

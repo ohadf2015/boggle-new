@@ -74,7 +74,7 @@ export default function WordFinderPageClient({ children }: { children?: React.Re
   return (
     <div dir="ltr" className="min-h-dvh bg-neo-navy">
       <AutoHideHeader />
-      <LandingPage locale="en" topBar={false}>
+      <LandingPage locale="en" lang="en" topBar={false}>
         <div className="flex flex-col gap-6">
         <header className="flex max-w-3xl flex-col gap-4 lg:pt-6">
           <h1 className="font-neo-display text-[2rem] font-bold leading-[1.1] text-balance sm:text-5xl" data-speakable="true">

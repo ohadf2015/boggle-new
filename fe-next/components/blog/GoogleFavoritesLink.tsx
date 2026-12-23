@@ -33,7 +33,7 @@ export function GoogleFavoritesLink({ slug, locale }: { slug: string; locale: st
       onClick={() => trackGrowthEvent('blog_favorites_click', { slug, locale })}
     >
       <GoogleGMark />
-      {t('blog.addToGoogleFavorites')}
+      <span dir="auto">{t('blog.addToGoogleFavorites')}</span>
       <span className="sr-only"> ({t('common.opensInNewTab')})</span>
     </a>
   );

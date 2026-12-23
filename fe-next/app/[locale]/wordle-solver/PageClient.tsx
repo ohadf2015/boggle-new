@@ -53,7 +53,7 @@ export default function WordleSolverPageClient({ children }: { children?: React.
   return (
     <div dir="ltr" className="min-h-dvh bg-neo-navy">
       <AutoHideHeader />
-      <LandingPage locale="en" topBar={false}>
+      <LandingPage locale="en" lang="en" topBar={false}>
         <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-x-12 lg:pt-6">
         <header className="flex flex-col gap-4">
           <h1 className="font-neo-display text-[2rem] font-bold leading-[1.1] text-balance sm:text-5xl" data-speakable="true">

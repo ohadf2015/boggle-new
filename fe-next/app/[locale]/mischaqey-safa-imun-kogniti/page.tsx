@@ -61,7 +61,7 @@ export default async function LanguageGamesCognitivePage({ params }: PageProps) 
 
   return (
     <div dir="rtl" lang="he">
-      <LandingPage locale="he" play={{ href: '/he/brain', label: 'למרכז המוח ▶' }}>
+      <LandingPage locale="he" lang="he" play={{ href: '/he/brain', label: 'למרכז המוח ▶' }}>
         <script type="application/ld+json">{jsonLd}</script>
 
         <LandingHero

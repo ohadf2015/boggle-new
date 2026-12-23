@@ -96,7 +96,7 @@ export default async function LexiClashContraWordlePage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/quick-play`, label: 'Jugar Solo — Gratis' }}>
+    <LandingPage locale={locale} lang="es" play={{ href: `/${locale}/quick-play`, label: 'Jugar Solo — Gratis' }}>
       {/* JSON-LD structured data for FAQ rich results — static content only, no user input */}
       <script
         type="application/ld+json"

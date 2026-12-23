@@ -210,7 +210,7 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/quick-play`, label: 'Play Free Now' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/quick-play`, label: 'Play Free Now' }}>
       <script id="ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script id="ld-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: howToJsonLd }} />
       <script id="ld-app" type="application/ld+json" dangerouslySetInnerHTML={{ __html: softwareAppJsonLd }} />

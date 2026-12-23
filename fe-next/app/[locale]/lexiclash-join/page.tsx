@@ -54,7 +54,7 @@ export default async function Page({ params }: PageProps) {
   };
 
   return (
-    <LandingPage locale={locale} play={{ href: joinHref, label: 'Enter game code' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: joinHref, label: 'Enter game code' }}>
       <script id="ld-lexiclash-join-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <LandingHero

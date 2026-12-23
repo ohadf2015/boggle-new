@@ -82,8 +82,9 @@ export default async function WordsHubPage({ params }: PageParams) {
   const { locale } = await params;
 
   return (
-    <PressGroup className="min-h-screen bg-neo-navy text-neo-white">
+    <div className="min-h-screen bg-neo-navy text-neo-white">
       <Header />
+      <PressGroup>
       <HeroBand className="grid max-w-6xl items-center gap-6 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-x-12">
         <div>
         <nav className="mb-6 text-sm text-neo-cream/60">
@@ -208,6 +209,7 @@ export default async function WordsHubPage({ params }: PageParams) {
           </p>
         </div>
       </div>
-    </PressGroup>
+      </PressGroup>
+    </div>
   );
 }

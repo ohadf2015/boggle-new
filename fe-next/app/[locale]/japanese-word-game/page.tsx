@@ -111,7 +111,7 @@ export default async function JapaneseWordGamePage({ params }: PageProps) {
   ];
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'マルチプレイを始める' }}>
+    <LandingPage locale={locale} lang="ja" play={{ href: `/${locale}/multiplayer`, label: 'マルチプレイを始める' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

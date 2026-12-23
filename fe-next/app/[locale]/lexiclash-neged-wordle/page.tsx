@@ -108,7 +108,7 @@ export default async function LexiClashVsWordlePage({ params }: PageProps) {
 
   return (
     <div dir="rtl">
-      <LandingPage locale={locale} play={{ href: `/${locale}/quick-play`, label: 'שחקו עכשיו - בחינם!' }}>
+      <LandingPage locale={locale} lang="he" play={{ href: `/${locale}/quick-play`, label: 'שחקו עכשיו - בחינם!' }}>
         {/* Static JSON-LD content — all hardcoded strings, safe for dangerouslySetInnerHTML */}
         <script
           type="application/ld+json"

@@ -201,7 +201,7 @@ export default async function BestOnlineWordGamesPage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/quick-play`, label: 'Play LexiClash Free' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/quick-play`, label: 'Play LexiClash Free' }}>
       <FaqPageJsonLd faqs={faqs} />
       <VideoGameJsonLd />
       <script id="ld-itemlist" type="application/ld+json" dangerouslySetInnerHTML={{ __html: itemListJsonLd }} />
