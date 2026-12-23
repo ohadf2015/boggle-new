@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import vm from 'node:vm';
 import { SW_SOURCE, SW_CACHE_NAME } from '../swSource';
 import { offlineCapableRoutes } from '@/lib/offline/offlineCapableModes';
@@ -31,6 +31,25 @@ describe('swSource', () => {
     expect(SW_SOURCE).toContain("addEventListener('install'");
     expect(SW_SOURCE).toContain("addEventListener('activate'");
     expect(SW_SOURCE).toContain("addEventListener('fetch'");
+  });
+
+  it.each([
+    ['/en/auth/callback?code=0b7f1c52-6f0e-4c1c-9a53-3f1f7c1c2d11&next=%2Fen', 0],
+    ['/en/auth/callback?token_hash=pkce_SECRET&type=email', 0],
+    ['/en/join?code=ABC234', 1],
+    ['/en/education', 1],
+  ])('keeping %s for offline use: %i copies', async (path, copies) => {
+    const on: Record<string, (e: unknown) => void> = {};
+    const put = vi.fn(async () => {});
+    const response = { status: 200, type: 'basic', clone: () => response };
+    vm.runInNewContext(SW_SOURCE, {
+      URL, Promise, console, fetch: async () => response, caches: { open: async () => ({ put }) },
+      self: { location: { origin: 'https://x.test' }, addEventListener: (n: string, f: (e: unknown) => void) => { on[n] = f; } },
+    });
+    let answer: unknown;
+    on.fetch({ request: { url: `https://x.test${path}`, method: 'GET', mode: 'navigate', headers: { get: () => null } }, respondWith: (r: unknown) => { answer = r; } });
+    await answer; await Promise.resolve(); await Promise.resolve();
+    expect(put).toHaveBeenCalledTimes(copies);
   });
 
   it('includes the offline navigation fallback', () => {

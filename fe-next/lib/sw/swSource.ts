@@ -16,6 +16,7 @@
 import { offlineCapableRoutes, offlineCapableRoutesFor } from '@/lib/offline/offlineCapableModes';
 import { locales } from '@/i18n/config';
 import { SW_WARM_SHELLS_MESSAGE_TYPE } from '@/lib/sw/messages';
+import { SIGN_IN_ADDRESS } from '@/lib/analytics/hideUrlSecrets';
 
 /**
  * Cache name. The `v{MAJOR}` prefix is bumped manually on a behavior/precache
@@ -75,6 +76,7 @@ export const SW_SOURCE = `// LexiClash Service Worker — generated from lib/sw/
 // payloads (cache only when offline), stale-while-revalidate for everything else.
 // Every lookup reads this build's cache only.
 const CACHE_NAME = '${SW_CACHE_NAME}';
+const SIGN_IN_ADDRESS = ${SIGN_IN_ADDRESS};
 const OFFLINE_SHELL_ROUTES = ${JSON.stringify(OFFLINE_SHELL_ROUTES)};
 const SHELLS_BY_LOCALE = ${JSON.stringify(SHELLS_BY_LOCALE)};
 
@@ -286,7 +288,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (isCacheable(response)) {
+          if (isCacheable(response) && !SIGN_IN_ADDRESS.test(request.url)) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => safeCachePut(cache, request, clone));
           }

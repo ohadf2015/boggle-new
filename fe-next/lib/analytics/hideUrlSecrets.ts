@@ -4,6 +4,9 @@ const SECRET_PARAM = String.raw`((?:^|[?&#]|%3F|%26|%23)(?:token_hash|code|acces
 /** The same rule for the inline scripts that run before any module does. */
 export const HIDE_URL_SECRETS_JS = `.replace(new RegExp(${JSON.stringify(SECRET_PARAM)},'gi'),'$1hidden')`;
 
+/** An address that can still sign someone in. A class or room code is far shorter than a sign-in code, so its links do not count. */
+export const SIGN_IN_ADDRESS = /[?&#](?:code=[^&#]{20,}|(?:token_hash|access_token|refresh_token)=(?!hidden))/i;
+
 // `code` is left out here: as a field name it is an error code far more often than a sign-in one.
 const SECRET_FIELD = /^(token_hash|access_token|refresh_token)$/;
 
