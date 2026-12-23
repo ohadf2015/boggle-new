@@ -151,7 +151,7 @@ describe('SignupPromptHost', () => {
     expect(screen.getByTestId('first-win-signup-modal')).toHaveAttribute('data-variant', 'multiGames');
   });
 
-  it('disables hook on multiplayer routes (delegated to useMultiplayerSignupNudge)', () => {
+  it('disables hook on multiplayer routes (MpSignupLine asks there)', () => {
     mockUsePathname.mockReturnValue('/he/multiplayer');
     render(<SignupPromptHost />);
     const args = mockUseSignupPrompt.mock.calls[0]?.[0] as { disabled?: boolean };

@@ -744,4 +744,25 @@ describe('AuthModal', () => {
       expect(screen.getByText('Sign in with Google')).toBeTruthy();
     });
   });
+
+  describe('typed email', () => {
+    const field = () => screen.getByPlaceholderText('Email address') as HTMLInputElement;
+
+    it('given the round closed the box mid-typing, the email is back when it opens again', () => {
+      const first = render(<AuthModal isOpen onClose={vi.fn()} keepEmail />);
+      fireEvent.change(field(), { target: { value: 'ann@exam' } });
+      first.unmount();
+      render(<AuthModal isOpen onClose={vi.fn()} keepEmail />);
+      expect(field().value).toBe('ann@exam');
+      expect(JSON.stringify({ ...localStorage, ...sessionStorage })).not.toContain('ann@exam');
+    });
+
+    it('every other sign-in box still opens empty', () => {
+      const first = render(<AuthModal isOpen onClose={vi.fn()} keepEmail />);
+      fireEvent.change(field(), { target: { value: 'ann@example.com' } });
+      first.unmount();
+      render(<AuthModal isOpen onClose={vi.fn()} />);
+      expect(field().value).toBe('');
+    });
+  });
 });

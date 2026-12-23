@@ -9,8 +9,7 @@
  * Mounting at provider level fires the prompt regardless of which surface
  * delivered the win — the hook gates on localStorage stats.
  *
- * MP routes are excluded; useMultiplayerSignupNudge owns that flow with its
- * own bottom-sheet UX.
+ * MP routes are excluded: their results carry one line (MpSignupLine).
  *
  * t_4833c3cd: honor frictionVariant so soft-sheet vs blocking Dialog is
  * driven by signup-prompt-friction-v1 (default soft-sheet).

@@ -10378,14 +10378,6 @@ const ru = {
       "subtitleUrgency": "Твоя статистика исчезнет, если ты её не сохранишь.",
       "subtitleValueProp": "Поднимайся в рейтинге и играй с друзьями."
     },
-    "mpSignup": {
-      "title": "Сохрани прогресс",
-      "statsAtRisk": "{words} слов в {games} играх. Не потеряй их",
-      "statsSubtext": "Зарегистрируйся за 10 секунд и сохрани всё",
-      "benefitLeaderboard": "Рейтинг",
-      "benefitProgress": "Отслеживай прогресс",
-      "toastStreakWarning": "Твоя серия из {games} игр не будет сохранена"
-    },
     "dailyChallenge": {
       "streakAtRisk": {
         "title": "Защити свою серию из {days} дней",
@@ -13257,8 +13249,8 @@ const ru = {
     "minutes": "минут",
     "playerJoinedLate": "зашёл с опозданием",
     "gameStopped": "Игра остановлена",
-    "confirmExit": "Выйти? Хостом станет другой игрок.",
-    "exitWarning": "Выйти? Комната закроется для всех.",
+    "exitHandsOver": "Хостом станет другой игрок. Комната останется открытой.",
+    "exitCloses": "Комната закроется, когда ты выйдешь.",
     "soloStartTitle": "Других игроков пока нет",
     "soloStartDescription": "Пригласи друзей, или играй с ботами.",
     "soloStartCancel": "Подождать игроков",
@@ -22991,6 +22983,8 @@ const ru = {
       "you": "Ты",
       "pts": "очк.",
       "winner": "Победа!",
+      "signupLine": "Твой счёт: {score}. С аккаунтом следующие раунды поднимают твой уровень.",
+      "signupLineNoScore": "С аккаунтом следующие раунды поднимают твой уровень.",
       "placeOf": "из {total}",
       "behind": "{points} очк. до {name}",
       "ahead": "Победа над {name} с отрывом {points}",

@@ -327,7 +327,7 @@ export function EssentialProviders({ children, lang, initialTranslations }: Esse
                                                     <SeasonClaimContainer />
                                                     <SeasonAnnouncementModal />
                                                 </HomeOnlySeasonGate>
-                                                {/* Global guest signup prompt — fires on first win or 5+ games regardless of mode. MP routes delegate to useMultiplayerSignupNudge. */}
+                                                {/* Global guest signup prompt — fires on first win or 5+ games regardless of mode. MP routes have their own line (MpSignupLine). */}
                                                 {gameSurface && <SignupPromptHost />}
                                                 <Suspense fallback={null}><AuthLinkRecovery /></Suspense>
                                                 {/* One-time "pick your music/theme style" popup for existing users.

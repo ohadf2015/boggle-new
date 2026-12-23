@@ -60,9 +60,6 @@ vi.mock('@/components/results/useResultsSocketEvents', () => ({
 vi.mock('@/hooks/useResultsSideEffects', () => ({
   useResultsSideEffects: () => ({ winStreakData: null, showAuthModal: false, setShowAuthModal: vi.fn(), showFirstWinModal: false, setShowFirstWinModal: vi.fn(), coinReward: null }),
 }));
-vi.mock('@/hooks/useMultiplayerSignupNudge', () => ({
-  useMultiplayerSignupNudge: () => ({ activeNudge: null, stats: { mpGamesThisSession: 1 }, dismissNudge: vi.fn(), recordMpGame: vi.fn() }),
-}));
 vi.mock('@/hooks/useQuickReactions', () => ({ useQuickReactions: () => ({ floatingReactions: [], sendReaction: h.sendReaction, dismissReaction: vi.fn() }) }));
 vi.mock('@/hooks/useFirstWinCelebration', () => ({ useFirstWinCelebration: vi.fn() }));
 vi.mock('@/hooks/useCrazyGamesLifecycle', () => ({ useCrazyGamesLifecycle: vi.fn() }));

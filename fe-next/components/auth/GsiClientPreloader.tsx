@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Eagerly loads the Google Identity Services client so soft-sheet / mp_sheet
+ * Eagerly loads the Google Identity Services client so soft-sheet
  * Google CTAs are not an empty frame when the sheet opens.
  *
  * Heavy game paths skip GoogleOneTapInitializer (PSI unused-JS), so GSI was

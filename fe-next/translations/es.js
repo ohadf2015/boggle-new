@@ -6478,8 +6478,8 @@ const es = {
     "minutes": "min",
     "playerJoinedLate": "entró tarde",
     "gameStopped": "Detenido",
-    "confirmExit": "¿Salir? Otro jugador será anfitrión.",
-    "exitWarning": "Esto cerrará la sala. ¿Continuar?",
+    "exitHandsOver": "Otro jugador será el anfitrión. La sala sigue abierta.",
+    "exitCloses": "La sala se cierra cuando te vas.",
     "soloStartTitle": "Aún no hay otros jugadores",
     "soloStartDescription": "Invita amigos o juega contra bots.",
     "soloStartCancel": "Esperar jugadores",
@@ -8339,14 +8339,6 @@ const es = {
       "subtitle": "Regístrate para guardar tu progreso y seguir tus logros",
       "subtitleUrgency": "Tus estadísticas desaparecerán si no las guardas.",
       "subtitleValueProp": "Sube en la clasificación y juega con amigos."
-    },
-    "mpSignup": {
-      "title": "Guarda tu progreso",
-      "statsAtRisk": "{words} palabras en {games} partidas: no las pierdas",
-      "statsSubtext": "Regístrate en 10 segundos para guardarlo todo",
-      "benefitLeaderboard": "Clasificaciones",
-      "benefitProgress": "Seguir progreso",
-      "toastStreakWarning": "Tu racha de {games} partidas no se guardará"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -23271,6 +23263,8 @@ const es = {
       "you": "Tú",
       "pts": "pts",
       "winner": "¡Ganaste!",
+      "signupLine": "Has hecho {score} puntos. Con una cuenta, tus próximas rondas suben tu nivel.",
+      "signupLineNoScore": "Con una cuenta, tus próximas rondas suben tu nivel.",
       "placeOf": "de {total}",
       "behind": "A {points} pts de {name}",
       "ahead": "Ganaste a {name} por {points}",

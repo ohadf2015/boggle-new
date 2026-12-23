@@ -391,4 +391,18 @@ describe('useSeriesTracker', () => {
       expect(result.current.isSeriesComplete).toBe(true);
     });
   });
+
+  it('keeps the rounds through a reload of the same room, and starts another room from zero', () => {
+    sessionStorage.clear();
+    const before = renderHook(() => useSeriesTracker());
+    act(() => before.result.current.enterRoom('ABC123'));
+    act(() => before.result.current.recordRound([makePlayer('Alice', 100)], 1));
+    before.unmount();
+
+    const after = renderHook(() => useSeriesTracker());
+    act(() => after.result.current.enterRoom('ABC123'));
+    expect(after.result.current.roundNumber).toBe(1);
+    act(() => after.result.current.enterRoom('XYZ789'));
+    expect(after.result.current.roundNumber).toBe(0);
+  });
 });
