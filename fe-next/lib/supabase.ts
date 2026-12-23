@@ -8,7 +8,6 @@ import { captureUserLoggedOut } from '@/utils/authAnalytics';
 import { locales } from './i18n';
 import { isNative } from '@/utils/platform';
 import { nativeOAuthNext, rememberAuthOrigin } from '@/lib/navigation/authReturnPath';
-import { readClassSave } from '@/lib/education/classSave';
 import { latchOAuthProvider } from '@/lib/auth/oauthProviderLatch';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -87,28 +86,22 @@ function nativeCallbackUrl(currentLocale: string | null): string {
 // Auth helper functions
 // NOTE: For mobile (Capacitor), use performMobileOAuth() from utils/mobileOAuth.ts
 // instead of these functions directly. The useOAuthSignIn hook handles this automatically.
-export async function signInWithGoogle() {
+export async function signInWithGoogle({ leaveGuest = false }: { leaveGuest?: boolean } = {}) {
   if (!supabase) return { error: { message: 'Supabase not configured' } };
 
   const locale = getCurrentLocale() || 'en';
-  const redirectUrl = isNative()
+  const redirectTo = isNative()
     ? nativeCallbackUrl(getCurrentLocale())
     : appendNextParam(new URL(`/${locale}/auth/callback`, window.location.origin));
   latchOAuthProvider('google');
 
-  // A class guest keeps their score only if Google is added to the user they already are.
-  if (!isNative() && readClassSave() !== 'exists') {
-    const { data } = await supabase.auth.getSession();
-    if (data.session?.user?.is_anonymous) {
-      const linked = await supabase.auth.linkIdentity({ provider: 'google', options: { redirectTo: redirectUrl } });
-      if (!linked.error) return linked;
-    }
-  }
+  const guest = !isNative() && (await supabase.auth.getSession()).data.session?.user?.is_anonymous === true;
+  if (!guest) return supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
 
-  return supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: redirectUrl }
-  });
+  // A class device is shared: Google asks whose account it is instead of taking the one signed in last.
+  const credentials = { provider: 'google' as const, options: { redirectTo, queryParams: { prompt: 'select_account' } } };
+  // Google is added to the user they already are, which keeps their score. A link that fails changes nothing.
+  return leaveGuest ? supabase.auth.signInWithOAuth(credentials) : supabase.auth.linkIdentity(credentials);
 }
 
 export async function signInWithDiscord() {

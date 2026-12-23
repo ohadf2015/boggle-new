@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { vi } from 'vitest';
+import { vi, afterEach } from 'vitest';
 
 /**
  * Supabase Auth Functions Tests
@@ -177,24 +177,40 @@ describe('signInWithGoogle', () => {
     expect(sessionStorage.getItem('lexiclash_oauth_provider_pending')).toBe('google');
   });
 
-  it('adds Google to a class guest so the score stays theirs, unless that account already exists', async () => {
-    mockAuth.getSession.mockResolvedValue({ data: { session: { user: { is_anonymous: true } } } });
-    mockAuth.linkIdentity.mockResolvedValue({ data: {}, error: null });
-    await signInWithGoogle();
-    expect(mockAuth.linkIdentity).toHaveBeenCalledTimes(1);
-    expect(mockAuth.signInWithOAuth).not.toHaveBeenCalled();
+  describe('for a class guest', () => {
+    const redirectTo = expect.stringContaining('/auth/callback');
+    const guest = { id: 'guest-1', is_anonymous: true };
+    beforeEach(() => mockAuth.getSession.mockResolvedValue({ data: { session: { user: guest } } }));
+    afterEach(() => mockAuth.getSession.mockResolvedValue({ data: { session: null } }));
 
-    // Linking can be switched off on the server: the button still has to sign them in.
-    mockAuth.linkIdentity.mockResolvedValueOnce({ data: {}, error: { message: 'Manual linking is disabled' } });
-    await signInWithGoogle();
-    expect(mockAuth.signInWithOAuth).toHaveBeenCalledTimes(1);
-    mockAuth.signInWithOAuth.mockClear();
+    it('adds Google to the user they already are, and asks whose account it is', async () => {
+      mockAuth.linkIdentity.mockResolvedValue({ data: {}, error: null });
+      await signInWithGoogle();
+      expect(mockAuth.linkIdentity).toHaveBeenCalledWith({
+        provider: 'google', options: { redirectTo, queryParams: { prompt: 'select_account' } },
+      });
+      expect(mockAuth.signInWithOAuth).not.toHaveBeenCalled();
+    });
 
-    sessionStorage.setItem('lc_class_save', 'exists');
-    await signInWithGoogle();
-    expect(mockAuth.signInWithOAuth).toHaveBeenCalledTimes(1);
-    sessionStorage.removeItem('lc_class_save');
-    mockAuth.getSession.mockResolvedValue({ data: { session: null } });
+    it.each([
+      ['the account is taken', { message: 'Identity is already linked to another user', code: 'identity_already_exists' }],
+      ['linking fails for another reason', { message: 'Manual linking is disabled' }],
+    ])('when %s, hands the error back and leaves the guest signed in', async (_, error) => {
+      mockAuth.linkIdentity.mockResolvedValue({ data: {}, error });
+      expect((await signInWithGoogle()).error).toEqual(error);
+      expect(mockAuth.signInWithOAuth).not.toHaveBeenCalled();
+      expect(mockAuth.signOut).not.toHaveBeenCalled();
+      expect((await mockAuth.getSession()).data.session).toEqual({ user: guest });
+    });
+
+    it('opens the other account only when asked to leave the guest, and still asks which one', async () => {
+      mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+      await signInWithGoogle({ leaveGuest: true });
+      expect(mockAuth.linkIdentity).not.toHaveBeenCalled();
+      expect(mockAuth.signInWithOAuth).toHaveBeenCalledWith({
+        provider: 'google', options: { redirectTo, queryParams: { prompt: 'select_account' } },
+      });
+    });
   });
 });
 

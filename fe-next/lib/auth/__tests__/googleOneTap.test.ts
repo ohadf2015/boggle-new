@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   generateOneTapNonce,
   exchangeGoogleOneTapCredential,
@@ -93,46 +93,34 @@ describe('exchangeGoogleOneTapCredential', () => {
     });
 
     expect(signInWithIdToken).not.toHaveBeenCalled();
-    expect(result).toEqual({ success: false, error: 'Manual linking is disabled' });
+    expect(result).toEqual({ success: false, error: 'link_failed' });
   });
 
-  describe('when that Google account already has its own LexiClash account', () => {
-    const taken = { message: 'Identity is already linked to another user', code: 'identity_already_exists' };
-    const guestAuth = () => ({
-      getSession: vi.fn().mockResolvedValue({ data: { session: { user: { is_anonymous: true } } } }),
-      linkIdentity: vi.fn().mockResolvedValue({ data: { session: null }, error: taken }),
-      signInWithIdToken: vi.fn().mockResolvedValue({ data: { session: { access_token: 'own' } }, error: null }),
+  describe('when a class guest cannot get that Google account added', () => {
+    const guestAuth = (error: { message: string; code?: string }) => ({
+      getSession: vi.fn().mockResolvedValue({ data: { session: { user: { id: 'guest-1', is_anonymous: true } } } }),
+      linkIdentity: vi.fn().mockResolvedValue({ data: { session: null }, error }),
+      signInWithIdToken: vi.fn(),
     });
-    const at = (pathname: string, save: string | null = null) => {
-      vi.stubGlobal('window', { location: { pathname }, dispatchEvent: vi.fn() });
-      const store = new Map(save ? [['lc_class_save', save]] : []);
-      vi.stubGlobal('sessionStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
-      return store;
-    };
-    afterEach(() => vi.unstubAllGlobals());
+    beforeEach(() => sessionStorage.clear());
 
-    it.each(['/en/education/live', '/he/multiplayer'])('keeps the guest in the room on %s and remembers to ask later', async (path) => {
-      const store = at(path);
-      const auth = guestAuth();
-      const result = await exchangeGoogleOneTapCredential('t', 'n', auth);
-      expect(result).toMatchObject({ success: false, accountExists: true });
+    it.each(['/en/education/live', '/he/multiplayer', '/en/student', '/en'])('an account that already exists is said, never opened by itself, on %s', async (path) => {
+      window.history.replaceState({}, '', path);
+      const auth = guestAuth({ message: 'Identity is already linked to another user', code: 'identity_already_exists' });
+      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toEqual({
+        success: false, error: 'identity_already_exists', accountExists: true,
+      });
+      expect(sessionStorage.getItem('lc_class_save')).toBe('exists:guest-1');
       expect(auth.signInWithIdToken).not.toHaveBeenCalled();
-      expect(store.get('lc_class_save')).toBe('exists');
+      expect((await auth.getSession()).data.session.user.id).toBe('guest-1');
     });
 
-    it('says so before swapping accounts when the guest was told the score would come along', async () => {
-      const store = at('/en/student', 'later');
-      const auth = guestAuth();
-      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toMatchObject({ accountExists: true });
+    it('any other refusal is a plain failure without the raw message, and they stay the same guest', async () => {
+      const auth = guestAuth({ message: 'pq: internal detail' });
+      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toEqual({ success: false, error: 'link_failed' });
       expect(auth.signInWithIdToken).not.toHaveBeenCalled();
-      expect(store.get('lc_class_save')).toBe('exists');
-    });
-
-    it('signs them in to that account once they are out of the room and know', async () => {
-      at('/en/student', 'exists');
-      const auth = guestAuth();
-      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toEqual({ success: true });
-      expect(auth.signInWithIdToken).toHaveBeenCalledTimes(1);
+      expect((await auth.getSession()).data.session.user.id).toBe('guest-1');
+      expect(sessionStorage.getItem('lc_class_save')).toBeNull();
     });
   });
 

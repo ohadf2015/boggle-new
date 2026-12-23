@@ -100,7 +100,8 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
         }
         const res = await signInWithGoogle();
         const err = (res as { error?: { message?: string } | null } | undefined)?.error;
-        if (err) fail(err.message ?? 'Google sign-in failed');
+        if (err) { fail(err.message ?? 'Google sign-in failed'); return; }
+        redirectStartedRef.current = false;
       })
       .catch((e: unknown) => {
         const loadFailed = e instanceof AuthClientLoadError;
@@ -205,20 +206,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
           data-testid="google-signin-edge-fallback"
           onClick={() => {
             handlePromptClickIntent();
-            if (onRedirect) { onRedirect(); return; }
-            void loadAuthClient()
-              .then(({ signInWithGoogle }) => signInWithGoogle())
-              .then((res) => {
-                const err = (res as { error?: { message?: string } | null } | undefined)?.error;
-                if (err) trackSignupFailed('oauth_redirect_error', { source: analyticsSource, message: err.message });
-              })
-              .catch((e: unknown) => {
-                if (e instanceof AuthClientLoadError) window.dispatchEvent(new Event(AUTH_CLIENT_LOAD_FAILED_EVENT));
-                trackSignupFailed('oauth_redirect_error', {
-                  source: analyticsSource,
-                  message: e instanceof Error ? e.message : String(e),
-                });
-              });
+            startRedirectFallback();
           }}
           className={cn(
             'w-full flex items-center justify-center gap-2 py-3 rounded-xl',
@@ -227,7 +215,7 @@ export default function GoogleSignInButton({ className, width, analyticsSource, 
           )}
         >
           <GoogleIcon className="w-5 h-5" />
-          <span>Continue with Google</span>
+          <span>{t('auth.continueWithGoogle', 'Continue with Google')}</span>
         </button>
       </div>
     );

@@ -57,7 +57,7 @@ describe('ClassroomGuestSave', () => {
     render(<ClassroomGuestSave />);
     fireEvent.click(screen.getByTestId('google-btn'));
     expect(screen.getByText('eduLiveRoom.studentResults.laterLive')).toBeInTheDocument();
-    expect(sessionStorage.getItem('lc_class_save')).toBe('later');
+    expect(sessionStorage.getItem('lc_class_save')).toBe('later:guest');
   });
 
   it('stays hidden for a real account and for a signed-out visitor', () => {

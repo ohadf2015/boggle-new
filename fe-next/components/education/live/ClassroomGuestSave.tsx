@@ -26,7 +26,8 @@ export function ClassroomGuestSave() {
   const anonymous = !loading && !!user && user.is_anonymous === true;
   const shown = useRef(false);
   const [failed, setFailed] = useState(false);
-  const [waiting, setWaiting] = useState<ClassSave | null>(null);
+  const [save, setWaiting] = useState<ClassSave | null>(null);
+  const waiting = save === 'failed' ? null : save;
 
   useEffect(() => {
     if (!anonymous || shown.current) return;
@@ -34,11 +35,15 @@ export function ClassroomGuestSave() {
     trackGrowthEvent('signup_prompt_shown', { source: SOURCE, surface: SOURCE, trigger: SOURCE });
   }, [anonymous]);
 
-  useEffect(() => { setWaiting(readClassSave()); }, []);
+  const guestId = user?.id;
+  useEffect(() => {
+    if (guestId) setWaiting(readClassSave(guestId));
+  }, [guestId]);
 
   useEffect(() => {
     if (!anonymous) return;
     const onFail = (e: Event) => {
+      e.preventDefault();
       if ((e as CustomEvent<{ accountExists?: true }>).detail?.accountExists) {
         setWaiting('exists');
         return;
@@ -76,7 +81,7 @@ export function ClassroomGuestSave() {
         <GoogleSignInButton
           analyticsSource={SOURCE}
           className="w-full"
-          onRedirect={() => { noteClassSave('later'); setWaiting('later'); }}
+          onRedirect={() => { noteClassSave('later', user.id); setWaiting('later'); }}
         />
       )}
     </section>

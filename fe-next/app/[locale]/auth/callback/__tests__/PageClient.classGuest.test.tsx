@@ -53,6 +53,24 @@ describe('auth callback: a class guest coming back from Google', () => {
     query = 'error=server_error&error_code=identity_already_exists&error_description=Identity+is+already+linked+to+another+user';
     render(<AuthCallbackPageClient />);
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/student'));
-    expect(sessionStorage.getItem('lc_class_save')).toBe('exists');
+    expect(sessionStorage.getItem('lc_class_save')).toBe('exists:guest');
+  });
+
+  it.each([
+    ['they pressed Cancel at Google', 'error=access_denied&error_description=The+user+denied'],
+    ['Google answered with an error', 'error=server_error&error_description=Something'],
+  ])('when %s, keeps the guest and lets them try again from the student page', async (_, q) => {
+    query = q;
+    render(<AuthCallbackPageClient />);
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/student'));
+    expect(sessionStorage.getItem('lc_class_save')).toBe('failed:guest');
+  });
+
+  it('does not take the guest session for success when the code is refused', async () => {
+    query = 'code=abc&next=%2Fen%2Fprofile';
+    exchange.mockResolvedValue({ data: { session: null }, error: { message: 'bad code', code: 'validation_failed' } });
+    render(<AuthCallbackPageClient />);
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/en/student'), { timeout: 4000 });
+    expect(sessionStorage.getItem('lc_class_save')).toBe('failed:guest');
   });
 });
