@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QUICK_PLAY_PATH } from '@/components/education/NoAccountCta';
 import { recordInAppPath, resetInAppPathHistory } from '@/lib/navigation/previousInAppPath';
@@ -39,6 +39,7 @@ describe('ClassroomGuestDemo', () => {
     mockPush.mockReset();
     track.mockReset();
     resetInAppPathHistory();
+    sessionStorage.clear();
     window.history.replaceState(null, '', '/en/education/classroom-game');
   });
 
@@ -224,6 +225,17 @@ describe('ClassroomGuestDemo', () => {
     expect(screenParts.h1).toBe('joinByCode.title');
     expect(teacherFirst(screenParts)).toBe(false);
     expect(JSON.stringify(track.mock.calls)).not.toContain('ABC123');
+  });
+
+  it.each([
+    ['/en/education/esl-word-games', true],
+    ['/en/join/ABC123', false],
+  ])('keeps the card order of someone from %s when they change the language', (from, teacherLeads) => {
+    expect(teacherFirst(arriveFrom(from))).toBe(teacherLeads);
+    cleanup();
+    window.history.replaceState(null, '', '/he/education/classroom-game');
+    render(<ClassroomGuestDemo />);
+    expect(teacherFirst({ start: screen.getByTestId('class-game-teacher-start') })).toBe(teacherLeads);
   });
 
   it('counts a submitted code with the page it came from', async () => {

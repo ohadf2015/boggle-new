@@ -72,16 +72,16 @@ export function ClassroomGuestDemo() {
       <EducationHeader compact showBackButton title={t('education.classroomGame.title')} />
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-[var(--cookie-consent-height,0px)]">
       <div data-testid="guest-join-stage" className="flex w-full flex-[1_0_auto] flex-col items-center justify-center px-4 py-3 sm:pb-8 sm:pt-4">
-        <div className={cn('grid w-full max-w-[37.5rem] gap-4 lg:max-w-[68rem] lg:grid-cols-2 lg:gap-8 sm:pt-[clamp(3rem,11dvh,7.5rem)]', TV_STAGE_ZOOM_CLASS)}>
+        <div className={cn('grid w-full max-w-[37.5rem] gap-4 lg:max-w-[68rem] lg:grid-cols-2 lg:gap-8', teacherLeads ? 'lg:pt-[clamp(3rem,11dvh,7.5rem)]' : 'sm:pt-[clamp(3rem,11dvh,7.5rem)]', TV_STAGE_ZOOM_CLASS)}>
           {teacherLeads && teacherChoice}
-          <form onSubmit={submit} className="flex w-full">
+          <form onSubmit={submit} className={cn('flex w-full', teacherLeads && 'sm:max-lg:mt-[clamp(4.5rem,12.5dvh,8.75rem)]')}>
             <div
               data-testid="guest-join-column"
               className="relative flex w-full flex-col justify-end gap-3 rounded-neo-xl border-[3px] border-edu-line bg-edu-surface p-4 shadow-[0_8px_0_0] shadow-neo-purple sm:gap-5 sm:px-8 sm:pb-7 sm:pt-[clamp(2.75rem,8dvh,5.5rem)]"
             >
               <m.div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 mx-auto w-fit -translate-y-[62%] max-sm:hidden"
+                className="pointer-events-none absolute inset-x-0 top-0 mx-auto w-fit -translate-y-[62%] max-sm:hidden"
                 initial={reduced ? false : { scale: 0.8, rotate: -6 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={reduced ? { duration: 0 } : EDU_MOTION.spring.pop}
