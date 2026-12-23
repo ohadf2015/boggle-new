@@ -69,7 +69,7 @@ export default async function HamilaHayomitPage({ params }: PageProps) {
 
   return (
     <div dir="rtl">
-      <LandingPage locale="he" play={{ href: '/he/daily', label: 'שחקו עכשיו ▶' }}>
+      <LandingPage locale="he" lang="he" play={{ href: '/he/daily', label: 'שחקו עכשיו ▶' }}>
         <script type="application/ld+json">{jsonLd}</script>
 
         <LandingHero

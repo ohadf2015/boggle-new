@@ -11,6 +11,8 @@ import { BLOG_PILL_LINK_CLASS, GoogleFavoritesLink } from '@/components/blog/Goo
 import { LandingButton, LandingPage, Prose, type LandingTone } from '@/components/landing/kit';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { BLOG_AUTHOR, getBlogPost } from '@/lib/blog/manifest';
+import { isRTL } from '@/i18n/config';
+import { untranslatedBodyLang } from '@/lib/seo/bodyLocales';
 import { cn } from '@/lib/utils';
 import { safeToLocaleDateString } from '@/utils/bcp47Locale';
 
@@ -62,7 +64,9 @@ export function BlogPostLayout({
   const { language, t } = useLanguage();
   // A /blog/<slug> page takes its dates and byline from the manifest that also feeds the
   // JSON-LD, sitemaps and RSS, so what readers see matches what Google is told.
-  const post = getBlogPost(usePathname()?.match(/\/blog\/([^/]+)\/?$/)?.[1] ?? '');
+  const path = (usePathname() ?? '').replace(/^\/[a-z]{2}(?=\/)|\/$/g, '');
+  const post = getBlogPost(path.match(/\/blog\/([^/]+)$/)?.[1] ?? '');
+  const bodyLang = untranslatedBodyLang(path, locale);
   const published = post?.date ?? date;
   const updated = post && post.dateModified !== post.date ? post.dateModified : undefined;
   const formatDate = (d: string) =>
@@ -71,14 +75,14 @@ export function BlogPostLayout({
   return (
     <div className="flex min-h-screen flex-col bg-neo-navy">
       <AutoHideHeader />
-      <LandingPage locale={locale} topBar={false} className="max-w-3xl gap-5 sm:gap-10">
+      <LandingPage locale={locale} lang={bodyLang} topBar={false} className="max-w-3xl gap-5 sm:gap-10">
         <article className="flex flex-col gap-5 sm:gap-10">
           <header className="flex flex-col items-start gap-4 pt-2 lg:pt-6">
             <Link
               href={backHref ?? `/${locale}/blog`}
               className={BLOG_PILL_LINK_CLASS}
             >
-              <ArrowLeft aria-hidden className="h-4 w-4 rtl:rotate-180" />
+              <ArrowLeft aria-hidden className={cn('h-4 w-4', (!bodyLang || isRTL(bodyLang)) && 'rtl:rotate-180')} />
               {typeof backLabel === 'string' ? backLabel.replace(/^[←→\s]+/, '') : backLabel}
             </Link>
             <span
@@ -104,11 +108,11 @@ export function BlogPostLayout({
               {published && (
                 <span className="flex items-center gap-1.5">
                   <Calendar aria-hidden className="h-4 w-4" />
-                  <time dateTime={published}>{formatDate(published)}</time>
+                  <time dir="auto" dateTime={published}>{formatDate(published)}</time>
                 </span>
               )}
               {updated && (
-                <span>
+                <span dir="auto">
                   {t('legal.lastUpdated')}: <time dateTime={updated}>{formatDate(updated)}</time>
                 </span>
               )}

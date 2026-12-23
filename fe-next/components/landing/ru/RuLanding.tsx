@@ -42,7 +42,7 @@ const TOP_BAR_MAX = 20;
 /** Shell shared by the Russian keyword pages: hero, page sections, FAQ, cluster links, final CTA. */
 export function RuLanding({ locale, slug, jsonLd, hero, faqs, final, children }: RuLandingProps) {
   return (
-    <LandingPage locale={locale} play={hero.cta.label.length <= TOP_BAR_MAX ? hero.cta : undefined}>
+    <LandingPage locale={locale} lang="ru" play={hero.cta.label.length <= TOP_BAR_MAX ? hero.cta : undefined}>
       {jsonLd.map((s) => (
         <script key={s.id} id={s.id} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s.data) }} />
       ))}

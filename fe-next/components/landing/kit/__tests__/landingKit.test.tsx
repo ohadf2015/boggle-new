@@ -110,9 +110,18 @@ describe('landing kit', () => {
     expect(second).toHaveAttribute('name', 'faq');
   });
 
-  it('page can force a reading direction', () => {
-    render(<LandingPage locale="en" dir="rtl">x</LandingPage>);
-    expect(screen.getByRole('main')).toHaveAttribute('dir', 'rtl');
+  it.each([
+    ['he', 'en', 'ltr'],
+    ['en', 'he', 'rtl'],
+  ] as const)('an untranslated page under /%s reads in its own language, %s (%s)', (locale, lang, dir) => {
+    render(<LandingPage locale={locale} lang={lang}>x</LandingPage>);
+    expect(screen.getByRole('main')).toHaveAttribute('dir', dir);
+    expect(screen.getByRole('main')).toHaveAttribute('lang', lang);
+  });
+
+  it('a translated page follows the direction the URL set on the document', () => {
+    render(<LandingPage locale="he">x</LandingPage>);
+    expect(screen.getByRole('main')).not.toHaveAttribute('dir');
   });
 
   it('cta band renders its heading and actions', () => {

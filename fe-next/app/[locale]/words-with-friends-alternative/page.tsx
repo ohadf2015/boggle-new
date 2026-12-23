@@ -246,7 +246,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Play Multiplayer Free' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/multiplayer`, label: 'Play Multiplayer Free' }}>
       <script id="ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script id="ld-videogame" type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoGameJsonLd }} />
       <script id="ld-software" type="application/ld+json" dangerouslySetInnerHTML={{ __html: softwareAppJsonLd }} />

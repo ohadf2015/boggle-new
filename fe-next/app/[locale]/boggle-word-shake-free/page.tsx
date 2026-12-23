@@ -129,7 +129,7 @@ export default async function BoggleWordShakeFreePage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/quick-play`, label: 'Play Word Shake Solo — Free' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/quick-play`, label: 'Play Word Shake Solo — Free' }}>
       {/* JSON-LD: static hardcoded content only, no user input — safe for inline serialization */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: howToJsonLd }} />

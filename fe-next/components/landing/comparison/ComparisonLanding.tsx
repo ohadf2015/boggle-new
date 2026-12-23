@@ -108,7 +108,7 @@ export function ComparisonLanding(props: ComparisonLandingProps) {
   const pain = featuresStyle === 'pain';
 
   return (
-    <LandingPage locale={locale} play={primary ? { href: primary.href, label: primary.label } : undefined}>
+    <LandingPage locale={locale} lang="en" play={primary ? { href: primary.href, label: primary.label } : undefined}>
       <LandingHero
         eyebrow={`LexiClash vs ${competitorName}`}
         title={h1}

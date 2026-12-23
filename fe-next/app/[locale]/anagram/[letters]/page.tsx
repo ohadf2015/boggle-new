@@ -158,7 +158,7 @@ export default async function AnagramPage({ params }: PageParams) {
       {/* JSON-LD is static server data — no user input involved */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson }} />
 
-      <LandingPage locale={locale} play={{ href: `/${locale}/quick-play`, label: 'Play Free →' }}>
+      <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/quick-play`, label: 'Play Free →' }}>
         <nav aria-label="Breadcrumb" className="-mb-8 flex items-center gap-2 text-sm text-neo-white/70 sm:-mb-14">
           <Link href={`/${locale}`} className="hover:text-neo-white">Home</Link>
           <span aria-hidden="true">/</span>

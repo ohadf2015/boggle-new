@@ -166,7 +166,7 @@ const ANSWER_H2 = 'font-neo-display text-2xl font-bold leading-tight';
 export default async function ScrabbleAlternativeOnlinePage({ params }: PageProps) {
   const { locale } = await params;
   return (
-    <LandingPage locale={locale} play={{ href: '/en/multiplayer', label: 'Play free now' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: '/en/multiplayer', label: 'Play free now' }}>
       <script id="ld-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script id="ld-videogame" type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoGameJsonLd }} />
       <script id="ld-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: howToJsonLd }} />

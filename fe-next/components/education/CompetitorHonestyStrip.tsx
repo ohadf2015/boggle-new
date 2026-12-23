@@ -22,6 +22,7 @@ export function CompetitorHonestyStrip({ strip, locale, className }: CompetitorH
 
   return (
     <section
+      dir={loc === 'he' ? 'rtl' : 'ltr'}
       data-testid={c.testId}
       aria-labelledby={c.headingId}
       className={cn(

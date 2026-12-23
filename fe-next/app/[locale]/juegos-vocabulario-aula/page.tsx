@@ -119,7 +119,7 @@ export default async function Page({ params }: PageProps) {
   };
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/education/classroom-game`, label: '▶ Iniciar Juego de Aula' }}>
+    <LandingPage locale={locale} lang="es" play={{ href: `/${locale}/education/classroom-game`, label: '▶ Iniciar Juego de Aula' }}>
       <script id="ld-es-jva-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script id="ld-es-jva-resource" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceJsonLd) }} />
       <script id="ld-es-jva-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />

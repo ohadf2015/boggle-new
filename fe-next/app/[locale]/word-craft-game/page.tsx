@@ -183,7 +183,7 @@ export default async function WordCraftGameLandingPage({ params }: PageProps) {
   });
 
   return (
-    <LandingPage locale={locale} play={{ href: play('word-craft'), label: 'Play free' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: play('word-craft'), label: 'Play free' }}>
       <script id="ld-wc-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script id="ld-wc-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: howToJsonLd }} />
       <script id="ld-wc-game" type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd }} />

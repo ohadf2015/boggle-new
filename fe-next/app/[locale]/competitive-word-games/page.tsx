@@ -130,7 +130,7 @@ export default async function CompetitiveWordGamesPage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Play a Ranked Match' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/multiplayer`, label: 'Play a Ranked Match' }}>
       <script id="ld-faq-competitive" type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script id="ld-videogame-competitive" type="application/ld+json" dangerouslySetInnerHTML={{ __html: videoGameJsonLd }} />
 

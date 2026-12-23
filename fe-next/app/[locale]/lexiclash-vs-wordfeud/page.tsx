@@ -101,7 +101,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
     const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Spela LexiClash Gratis' }}>
+    <LandingPage locale={locale} lang="sv" play={{ href: `/${locale}/multiplayer`, label: 'Spela LexiClash Gratis' }}>
       <script type="application/ld+json">{faqJsonLd}</script>
 
       <LandingHero

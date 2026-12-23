@@ -19,7 +19,7 @@ export function EducationIntentCta({ locale, variant }: { locale: string; varian
 
   if (variant === 'esl') {
     return (
-      <section className="mb-12 rounded-neo border-3 border-neo-yellow/60 bg-neo-navy-light edu-sky:bg-edu-surface p-5 shadow-hard sm:p-6">
+      <section dir={locale === 'he' ? 'rtl' : 'ltr'} className="mb-12 rounded-neo border-3 border-neo-yellow/60 bg-neo-navy-light edu-sky:bg-edu-surface p-5 shadow-hard sm:p-6">
         <h2 className="font-neo-display text-xl font-black uppercase text-neo-yellow edu-sky:text-edu-yellow-ink sm:text-2xl">
           {t('education.intentCta.forTeachers')}
         </h2>
@@ -37,7 +37,7 @@ export function EducationIntentCta({ locale, variant }: { locale: string; varian
   }
 
   return (
-    <section className="mb-12 rounded-neo border-3 border-neo-cyan/60 bg-neo-navy-light edu-sky:bg-edu-surface p-5 shadow-hard sm:p-6">
+    <section dir={locale === 'he' ? 'rtl' : 'ltr'} className="mb-12 rounded-neo border-3 border-neo-cyan/60 bg-neo-navy-light edu-sky:bg-edu-surface p-5 shadow-hard sm:p-6">
       <h2 className="font-neo-display text-xl font-black uppercase text-neo-cyan edu-sky:text-edu-cyan-ink sm:text-2xl">
         {t('education.intentCta.forTeachers')}
       </h2>

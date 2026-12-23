@@ -1,12 +1,14 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import Header from '@/components/Header';
 import { LandingPage } from '@/components/landing/kit';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBackOneLevel } from '@/hooks/useBackOneLevel';
+import { untranslatedBodyLang } from '@/lib/seo/bodyLocales';
 import { cn } from '@/lib/utils';
 
 interface LegalPageLayoutProps {
@@ -25,6 +27,7 @@ export default function LegalPageLayout({
 }: LegalPageLayoutProps): React.ReactElement {
   const { t, language } = useLanguage();
   const goBack = useBackOneLevel();
+  const bodyLang = untranslatedBodyLang((usePathname() ?? '').replace(/^\/[a-z]{2}(?=\/)|\/$/g, ''), language);
 
   const links = [
     { href: `/${language}/about`, label: t('legal.about.title') },
@@ -40,7 +43,7 @@ export default function LegalPageLayout({
     <div className="flex flex-1 flex-col bg-neo-navy">
       <Header />
 
-      <LandingPage locale={language} topBar={false} className="gap-10 sm:gap-12">
+      <LandingPage locale={language} lang={bodyLang} topBar={false} className="gap-10 sm:gap-12">
         <header className="flex flex-col items-start gap-4 lg:pt-4">
           <Breadcrumbs
             items={breadcrumbs || [
@@ -49,7 +52,7 @@ export default function LegalPageLayout({
             ]}
           />
           <h1 className="font-neo-display text-[2rem] font-bold leading-[1.1] text-balance sm:text-5xl">{title}</h1>
-          <p className="rounded-full border-2 border-neo-black bg-neo-yellow px-3 py-1 text-xs font-bold text-neo-black shadow-hard-sm">
+          <p dir="auto" className="rounded-full border-2 border-neo-black bg-neo-yellow px-3 py-1 text-xs font-bold text-neo-black shadow-hard-sm">
             {t('legal.lastUpdated')}: {lastUpdated}
           </p>
         </header>
@@ -86,7 +89,7 @@ export default function LegalPageLayout({
               onClick={goBack}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-neo border-2 border-neo-white/25 px-4 text-sm font-bold text-neo-white/85 hover:border-neo-white/60 hover:text-neo-white"
             >
-              <ArrowLeft aria-hidden className="h-4 w-4 rtl:rotate-180" />
+              <ArrowLeft aria-hidden className={cn('h-4 w-4', !bodyLang && 'rtl:rotate-180')} />
               {t('legal.backToGame')}
             </button>
           </aside>

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-
-type BodyLocale = 'en' | 'he' | 'sv' | 'ja' | 'es' | 'ru';
+import type { Locale } from '@/i18n/config';
+import { ENGLISH_ONLY_BODY_PATHS } from './englishOnlyBodyPages';
 
 /**
  * Locales each page has a real body in. A page absent from this map is written
  * in every locale. Translating a page? Add the locale here.
  */
-export const BODY_LOCALES: Record<string, readonly BodyLocale[]> = {
+export const BODY_LOCALES: Record<string, readonly Locale[]> = {
   '/about/ohad-fisher': ['en'],
   '/community': ['en', 'he', 'sv', 'ja', 'es'],
   '/editorial-policy': ['en'],
@@ -58,18 +58,26 @@ const urlLocale = (url: string) => url.match(/^https?:\/\/[^/]+\/([a-z]{2})(?:\/
 
 export function hasBodyInLocale(path: string, locale: string): boolean {
   const locales = BODY_LOCALES[path];
-  return !locales || locales.includes(locale as BodyLocale);
+  return !locales || locales.includes(locale as Locale);
+}
+
+const homeLocale = (locales: readonly Locale[]) => (locales.includes('en') ? 'en' : locales[0]);
+
+/** Language a page's body is written in, when it is not translated into the URL's. */
+export function untranslatedBodyLang(path: string, locale: string): Locale | undefined {
+  if ((ENGLISH_ONLY_BODY_PATHS as readonly string[]).includes(path)) return 'en';
+  return hasBodyInLocale(path, locale) ? undefined : homeLocale(BODY_LOCALES[path]);
 }
 
 /** Keeps hreflang on locales with a real body; any other copy is noindexed and canonicalised to one that has it. */
 export function withBodyLocales(meta: Metadata, path: string, locale: string): Metadata {
   const locales = BODY_LOCALES[path];
   if (!locales) return meta;
-  const home = locales.includes('en') ? 'en' : locales[0];
+  const home = homeLocale(locales);
   const base = 'https://www.lexiclash.live';
   const languages = Object.fromEntries(
     Object.entries(meta.alternates?.languages ?? {}).filter(
-      ([code, url]) => code !== 'x-default' && locales.includes(urlLocale(String(url)) as BodyLocale),
+      ([code, url]) => code !== 'x-default' && locales.includes(urlLocale(String(url)) as Locale),
     ),
   );
   const homeUrl = `${base}/${home}${path}`;

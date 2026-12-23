@@ -105,7 +105,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
     const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Jugar LexiClash Gratis' }}>
+    <LandingPage locale={locale} lang="es" play={{ href: `/${locale}/multiplayer`, label: 'Jugar LexiClash Gratis' }}>
       <script type="application/ld+json">{faqJsonLd}</script>
 
       <LandingHero

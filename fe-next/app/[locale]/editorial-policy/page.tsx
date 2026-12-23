@@ -37,7 +37,7 @@ export default async function EditorialPolicyPage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} className="max-w-3xl gap-8 sm:gap-10">
+    <LandingPage locale={locale} lang="en" className="max-w-3xl gap-8 sm:gap-10">
       <header className="flex flex-col items-start gap-4 lg:pt-6">
         <h1 className="font-neo-display text-[2rem] font-bold leading-[1.1] text-balance sm:text-5xl">
           Editorial Policy &amp; Standards

@@ -155,7 +155,7 @@ export default async function WordBlastGameLandingPage({ params }: PageProps) {
   });
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/blast`, label: 'Play free' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/blast`, label: 'Play free' }}>
       <script id="ld-wb-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <script id="ld-wb-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: howToJsonLd }} />
       <script id="ld-wb-game" type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd }} />

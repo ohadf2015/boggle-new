@@ -90,7 +90,7 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Try LexiClash Free' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/multiplayer`, label: 'Try LexiClash Free' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: faqJsonLd }}

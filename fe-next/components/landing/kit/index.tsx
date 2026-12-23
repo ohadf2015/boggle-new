@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { isRTL, type Locale } from '@/i18n/config';
 
 export type LandingTone = 'lime' | 'pink' | 'cyan' | 'purple' | 'yellow' | 'orange' | 'paper';
 
@@ -77,12 +78,12 @@ export function LandingPage({
   locale,
   play,
   topBar = true,
-  dir,
+  lang,
   className,
   children,
 }: {
-  /** only for pages written in one language whatever the URL locale */
-  dir?: 'rtl';
+  /** Language the body is written in, when the page is not translated into the URL's. */
+  lang?: Locale;
   locale: string;
   play?: { href: string; label: string };
   /** false when the route already renders the app header */
@@ -91,7 +92,7 @@ export function LandingPage({
   children: React.ReactNode;
 }) {
   return (
-    <main dir={dir} className="min-h-screen bg-neo-navy edu-sky:bg-edu-page font-neo-body font-normal text-neo-white edu-sky:text-edu-ink">
+    <main lang={lang} dir={lang && (isRTL(lang) ? 'rtl' : 'ltr')} className="min-h-screen bg-neo-navy edu-sky:bg-edu-page font-neo-body font-normal text-neo-white edu-sky:text-edu-ink">
       {topBar && <LandingTopBar locale={locale} play={play} />}
       <div className={cn(CONTAINER, 'flex flex-col gap-9 pb-14 pt-2 sm:gap-20 sm:pb-20', className)}>{children}</div>
     </main>

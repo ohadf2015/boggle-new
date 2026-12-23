@@ -69,7 +69,7 @@ export default async function Page({ params }: PageProps) {
   const jsonLd = buildWordCraftLandingJsonLd(locale, BASE_URL);
 
   return (
-    <LandingPage locale={locale} play={{ href: playHref, label: c.playCta }}>
+    <LandingPage locale={locale} lang="en" play={{ href: playHref, label: c.playCta }}>
       <script id="ld-wc-game" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.game) }} />
       <script id="ld-wc-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.faq) }} />
       <script id="ld-wc-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.breadcrumb) }} />

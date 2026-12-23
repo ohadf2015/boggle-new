@@ -108,7 +108,7 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
   const { locale } = await params;
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Play free' }}>
+    <LandingPage locale={locale} lang="en" play={{ href: `/${locale}/multiplayer`, label: 'Play free' }}>
       {/* JSON-LD structured data for FAQ rich results — static content only, no user input */}
       <script
         type="application/ld+json"

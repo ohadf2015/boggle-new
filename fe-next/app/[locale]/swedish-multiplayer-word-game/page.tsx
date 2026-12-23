@@ -132,7 +132,7 @@ export default async function SwedishMultiplayerWordGamePage({ params }: PagePro
   ];
 
   return (
-    <LandingPage locale={locale} play={{ href: `/${locale}/multiplayer`, label: 'Spela gratis nu' }}>
+    <LandingPage locale={locale} lang="sv" play={{ href: `/${locale}/multiplayer`, label: 'Spela gratis nu' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
