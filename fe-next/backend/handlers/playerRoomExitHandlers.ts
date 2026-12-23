@@ -54,9 +54,11 @@ interface UpgradeToPlayerPayload {
   gameCode: string;
 }
 
-export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void {
+export function registerPlayerRoomExitHandlers(io: Server, socket: Socket, cancelJoin?: (gameCode: string) => void): void {
   // Handle leave room
   socket.on('leaveRoom', ({ gameCode }: LeaveRoomPayload) => {
+    // Stop can arrive while a slow join is still running; its seat would belong to nobody.
+    cancelJoin?.(gameCode);
     // Light RL: each leave does state mutation + broadcast. Spam → repeated
     // updateUsers fanouts to all lobby clients.
     if (!checkRateLimit(socket.id)) return;
