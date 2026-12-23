@@ -32,6 +32,29 @@ export type Emote = (typeof EMOTES)[number];
 export const GAMES = ['rarest', 'globe', 'blast', 'run'] as const;
 export type GameId = (typeof GAMES)[number];
 
+/** The games that work alone against everybody else's score. The other two need rivals at the table. */
+export const DAILY_GAMES = ['run', 'rarest'] as const satisfies readonly GameId[];
+export type DailyGame = (typeof DAILY_GAMES)[number];
+
+export interface DailyRow {
+  name: string;
+  look: Look;
+  score: number;
+  wave?: number;
+  place: number;
+  me: boolean;
+}
+export interface DailyView {
+  day: string;
+  game: DailyGame;
+  /** 'off': the scores cannot be reached. Playing still works. */
+  state: 'loading' | 'ok' | 'off';
+  /** My one try, once it is in. */
+  mine: { score: number; wave?: number; /** Null while the scores cannot be reached. */ place: number | null } | null;
+  of: number;
+  top: DailyRow[];
+}
+
 export type PhaseName =
   | 'lobby'
   | 'countdown'
@@ -115,6 +138,8 @@ export interface RoomView {
   blast: BlastView | null;
   /** Only in the finale. */
   prank: PrankView | null;
+  /** Set when this is today's daily game. */
+  daily: DailyView | null;
 }
 
 export type Action =
@@ -185,6 +210,8 @@ export interface Award {
 export interface HelloRequest {
   /** Empty: open a room of my own. */
   code?: string;
+  /** Today's daily game, alone, instead of a room. */
+  daily?: DailyGame;
   name: string;
   look: Look;
   lang: V2Lang;

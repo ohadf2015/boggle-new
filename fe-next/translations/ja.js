@@ -2762,6 +2762,7 @@ const ja = {
     "party3dTitle": "新登場：友だちと遊ぶ3Dワードゲーム",
     "party3dLine": "短いゲームが4つ。開いてリンクを送れば一緒に遊べます。登録は不要です。",
     "party3dPlay": "今すぐ遊ぶ",
+    "party3dBeta": "ベータ版",
     "towerDailyTitle": "デイリーワードタワー",
     "weeklyTitle": "今週のボード",
     "weeklyLine": "今週限定のひねりが加わる",
@@ -11521,6 +11522,7 @@ const ja = {
 "noTimer": "時間制限なし",
 "progressLabel": "今日の進み具合",
 "requiredDone": "今日の2つをクリア！ボーナスパズルはおまけです。",
+"beta3d": { "tag": "ベータ版", "title": "おまけ：今日の3Dゲーム", "line": "全員が同じ条件でスタート、挑戦は1回ずつ。今日のクリアには必要ありません。", "run": "ブラストラン", "rarest": "いちばんレアな言葉", "play": "遊ぶ", "done": "順位を見る" },
 "pastPuzzles": "遊び逃した日は？過去のパズル"
 },
 "archivePage": { "backToHub": "今日のパズルに戻る",

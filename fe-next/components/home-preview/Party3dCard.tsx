@@ -54,7 +54,7 @@ export function Party3dCard({ lang, t }: { lang: string; t: (key: string) => str
                 <img key={g} src={`/v2/${g}.webp`} alt="" width={132} height={99} loading="lazy" decoding="async" className={`h-auto w-full rounded-xl border-[3px] border-black ${i % 2 ? 'rotate-2' : '-rotate-2'}`} />
               ))}
             </span>
-            <span className="text-balance font-neo-display text-xl font-bold leading-tight">{t('homePlay.party3dTitle')}</span>
+            <span className="text-balance font-neo-display text-xl font-bold leading-tight">{t('homePlay.party3dTitle')} <span className="inline-block rounded-md bg-black px-2 align-middle text-sm text-neo-cyan">{t('homePlay.party3dBeta')}</span></span>
             <span className="text-sm font-medium leading-snug">{t('homePlay.party3dLine')}</span>
             <span className="flex h-12 items-center justify-center rounded-2xl border-[3px] border-black bg-neo-lime font-neo-display text-lg font-bold">{t('homePlay.party3dPlay')}</span>
           </Link>

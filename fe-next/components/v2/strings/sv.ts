@@ -10,6 +10,12 @@ export const sv: V2Strings = {
   player: 'Spelare',
   names: ['Kexet', 'Gurkan', 'Våfflan', 'Nudeln', 'Puddingen', 'Kringlan', 'Bullen', 'Popcornet'],
   loading: 'Bakar din ö',
+  beta: 'Beta',
+  betaHint: 'Nytt och ändras fortfarande. Berätta hur det var efter spelet.',
+  daily: {
+    title: 'Dagens {game}', same: { run: 'Alla börjar med samma torn i dag.', rarest: 'Alla får samma fem ledtrådar i dag.' }, once: 'Bara ett försök räknas.', start: 'Börja', done: 'Klart för i dag', tomorrow: 'Nästa kommer i morgon',
+    first: 'Ingen har poäng i dag än. Bli först', board: 'Dagens resultat', off: 'Vi kan inte hämta dagens resultat just nu. Du kan spela ändå.', friends: 'Spela med vänner',
+  },
   room: 'Rum {code}',
   invite: 'Bjud in',
   inviteText: 'Kom och spela LexiClash med mig',

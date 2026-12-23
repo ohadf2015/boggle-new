@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { loadTranslation } from '@/translations/loadTranslation';
 import DailyRedirect from '@/components/daily/DailyRedirect';
+import { isV2Open } from '@/lib/v2/open';
 
 
 type Locale = 'en' | 'he' | 'sv' | 'ja' | 'es' | 'ru';
@@ -298,5 +299,5 @@ export default async function DailyChallengePage({ searchParams }: PageParams): 
   // /multiplayer and /brain: "not show the faq in any game related screen". The copy is
   // untouched in dailySeo.data.ts and still feeds <meta> + JSON-LD via layout.tsx.
   // Pinned by app/[locale]/__tests__/appShellSeoContent.test.tsx.
-  return <DailyRedirect fromHome={from === 'home'} />;
+  return <DailyRedirect fromHome={from === 'home'} party3d={isV2Open()} />;
 }

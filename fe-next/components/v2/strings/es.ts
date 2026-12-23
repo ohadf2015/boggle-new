@@ -10,6 +10,12 @@ export const es: V2Strings = {
   player: 'Jugador',
   names: ['Galleta', 'Pepinillo', 'Gofre', 'Fideo', 'Flan', 'Rosquilla', 'Churrito', 'Palomita'],
   loading: 'Horneando tu isla',
+  beta: 'Beta',
+  betaHint: 'Es nuevo y aún está cambiando. Cuéntanos qué tal después de jugar.',
+  daily: {
+    title: '{game} del día', same: { run: 'Hoy todos empiezan con la misma torre.', rarest: 'Hoy todos reciben las mismas cinco pistas.' }, once: 'Solo cuenta un intento.', start: 'Empezar', done: 'Listo por hoy', tomorrow: 'El próximo, mañana',
+    first: 'Hoy aún no hay puntuaciones. Sé el primero', board: 'Puntuaciones de hoy', off: 'No podemos cargar las puntuaciones de hoy. Aun así puedes jugar.', friends: 'Jugar con amigos',
+  },
   room: 'Sala {code}',
   invite: 'Invitar',
   inviteText: 'Ven a jugar conmigo a LexiClash',

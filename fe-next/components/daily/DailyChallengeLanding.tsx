@@ -37,6 +37,7 @@ import { DailyAllClearCard } from './landing/DailyAllClearCard';
 import { TodayChestCard } from './prize/TodayChestCard';
 import { useTodayChestOpened } from './prize/useTodayChestOpened';
 import { openTodayChest } from './prize/dayPrizeStore';
+import { DailyBeta3d } from './landing/DailyBeta3d';
 import { LeaderboardTeaser } from './landing/LeaderboardTeaser';
 import { DailyBoardSheet } from './landing/DailyBoardSheet';
 import { useUtcDay } from '@/hooks/useUtcDay';
@@ -55,6 +56,7 @@ interface DailyChallengeLandingProps {
   onSelectWordHunt: () => void;
   onSelectWordWheel: () => void;
   currentLanguage: Language;
+  party3d?: boolean;
 }
 
 const REQUIRED_COUNT = requiredDailyModes(DAILY_MODES).length;
@@ -87,6 +89,7 @@ export function DailyChallengeLanding({
   onSelectWordHunt,
   onSelectWordWheel,
   currentLanguage,
+  party3d = false,
 }: DailyChallengeLandingProps) {
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -306,6 +309,8 @@ export function DailyChallengeLanding({
       )}
 
       <DailyHubIntro />
+
+      {party3d && <DailyBeta3d lang={currentLanguage} day={day} t={t} />}
 
       <LeaderboardTeaser
         key={day}

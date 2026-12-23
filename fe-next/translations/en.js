@@ -2762,6 +2762,7 @@ const en = {
     "party3dTitle": "New: 3D word games with friends",
     "party3dLine": "Four quick games. Open one, send the link, play together. No sign-up.",
     "party3dPlay": "Play now",
+    "party3dBeta": "Beta",
     "towerDailyTitle": "Daily Word Tower",
     "weeklyTitle": "Weekly board",
     "weeklyLine": "This week's twist on the board",
@@ -10906,6 +10907,7 @@ const en = {
 "noTimer": "No timer",
 "progressLabel": "Today's progress",
 "requiredDone": "Today's two are done! The bonus puzzle is extra.",
+"beta3d": { "tag": "Beta", "title": "Extra: today's 3D games", "line": "Same start for everyone, one try each. You don't need them to clear the day.", "run": "Blast Run", "rarest": "Rarest Word", "play": "Play", "done": "See your place" },
 "pastPuzzles": "Missed a day? Past puzzles"
 },
 "archivePage": { "backToHub": "Back to today's puzzles",

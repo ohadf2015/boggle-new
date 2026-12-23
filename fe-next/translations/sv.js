@@ -2762,6 +2762,7 @@ const sv = {
     "party3dTitle": "Nytt: ordspel i 3D med vänner",
     "party3dLine": "Fyra snabba spel. Öppna ett, skicka länken och spela ihop. Ingen registrering.",
     "party3dPlay": "Spela nu",
+    "party3dBeta": "Beta",
     "towerDailyTitle": "Dagens ordtorn",
     "weeklyTitle": "Veckans bräde",
     "weeklyLine": "Veckans twist på brädet",
@@ -11829,6 +11830,7 @@ const sv = {
 "noTimer": "Ingen tidsgräns",
 "progressLabel": "Dagens framsteg",
 "requiredDone": "Dagens två är klara! Bonuspusslet är extra.",
+"beta3d": { "tag": "Beta", "title": "Extra: dagens 3D-spel", "line": "Samma start för alla, ett försök per spel. Du behöver dem inte för att klara dagen.", "run": "Blastresan", "rarest": "Ovanligaste ordet", "play": "Spela", "done": "Se din placering" },
 "pastPuzzles": "Missat en dag? Tidigare pussel"
 },
 "archivePage": { "backToHub": "Tillbaka till dagens pussel",

@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LOOK_COLORS, LOOK_HATS, type Action, type Fx, type HelloReply, type Look, type Result, type RoomView, type V2Lang } from '@/shared/v2/types';
+import { LOOK_COLORS, LOOK_HATS, type Action, type DailyGame, type Fx, type HelloReply, type Look, type Result, type RoomView, type V2Lang } from '@/shared/v2/types';
 import { RARE_HATS } from './hud/gifts';
 import type { Dial, Link } from './link/link';
 
@@ -52,7 +52,7 @@ export interface RoomApi {
   onFx: (fn: (f: Fx[], me: string) => void) => () => void;
 }
 
-export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: readonly string[] }): RoomApi {
+export function useRoom(dial: Dial, start: { code: string; daily?: DailyGame; lang: V2Lang; names: readonly string[] }): RoomApi {
   const [view, setView] = useState<RoomView | null>(null);
   const [status, setStatus] = useState<RoomStatus>('joining');
   const [reopened, setReopened] = useState(false);
@@ -63,14 +63,14 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
   const you = useRef('');
   const ahead = useRef<number | null>(null);
   const listeners = useRef(new Set<(f: Fx[], me: string) => void>());
-  const { lang, names } = start;
+  const { lang, names, daily } = start;
 
   const take = useCallback((v: RoomView) => {
     // The message with the least delay gives the best idea of the server's clock.
     const seen = v.now - Date.now();
     ahead.current = ahead.current === null ? seen : Math.max(seen, ahead.current - 2);
     you.current = v.you;
-    if (code.current !== v.code) {
+    if (!v.daily && code.current !== v.code) {
       code.current = v.code;
       try {
         const url = new URL(window.location.href);
@@ -86,7 +86,7 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
   const hello = useCallback(async (to: string, seated = false): Promise<HelloReply> => {
     const l = link.current;
     if (!l || !me.current) return { ok: false, why: 'gone' };
-    const r = await l.hello({ code: to || undefined, name: me.current.name, look: me.current.look, lang });
+    const r = await l.hello({ code: to || undefined, daily, name: me.current.name, look: me.current.look, lang });
     if (l !== link.current) return r;
     if (r.ok) {
       take(r.view);
@@ -94,7 +94,7 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
       setStatus('in');
     } else if (!seated) setStatus(r.why === 'full' || r.why === 'busy' ? r.why : 'stuck');
     return r;
-  }, [lang, take]);
+  }, [lang, take, daily]);
 
   useEffect(() => {
     me.current ??= readMe(names);

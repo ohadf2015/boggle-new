@@ -1,7 +1,7 @@
 /** Nothing a client sends reaches a room before it fits one of these. */
 import { z } from 'zod';
 import { PRANKS } from '../../shared/v2/prank';
-import { EMOTES, GAMES, LOOK_COLORS, LOOK_HATS, type Action, type HelloRequest } from '../../shared/v2/types';
+import { DAILY_GAMES, EMOTES, GAMES, LOOK_COLORS, LOOK_HATS, type Action, type HelloRequest } from '../../shared/v2/types';
 
 const look = z.object({
   color: z.number().int().min(0).max(LOOK_COLORS - 1),
@@ -15,6 +15,7 @@ const spot = z.number().finite().min(-50).max(50);
 
 const hello = z.object({
   code: z.string().max(8).optional(),
+  daily: z.enum(DAILY_GAMES).optional(),
   name: z.string().max(60),
   look,
   lang: z.enum(['en', 'he']),

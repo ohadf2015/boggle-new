@@ -48,10 +48,12 @@ function DailyRivalChallengeCapture() {
 interface DailyRedirectProps {
   /** Arrived from home (`?from=home`, read on the server): always the hub, never the wheel shortcut. */
   fromHome?: boolean;
+  /** Offer the 3D beta games (off when v2 is closed on the server). */
+  party3d?: boolean;
 }
 
 /** The /daily hub. Returning players who come from anywhere but home skip it once per session and land in today's Word Wheel. */
-export default function DailyRedirect({ fromHome = false }: DailyRedirectProps = {}) {
+export default function DailyRedirect({ fromHome = false, party3d = false }: DailyRedirectProps = {}) {
   const { language } = useLanguage();
   const router = useRouter();
   // False only while hydrating, so client navigations decide before the hub ever mounts.
@@ -89,6 +91,7 @@ export default function DailyRedirect({ fromHome = false }: DailyRedirectProps =
         onSelectWordHunt={() => router.push(`/${language}/daily/word-hunt`)}
         onSelectWordWheel={() => router.push(`/${language}/daily/word-wheel`)}
         currentLanguage={language as Language}
+        party3d={party3d}
       />
       <Suspense fallback={null}>
         <DailyRivalChallengeCapture />

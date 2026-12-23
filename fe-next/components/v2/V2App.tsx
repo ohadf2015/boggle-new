@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
-import type { V2Lang } from '@/shared/v2/types';
+import type { DailyGame, V2Lang } from '@/shared/v2/types';
+import { DailyFinale, DailyHead, DailyPanel } from './hud/Daily';
 import { Dress } from './hud/Dress';
 import { BlastPad } from './hud/Blast';
 import { FinaleHead, FinalePanel } from './hud/Finale';
@@ -33,6 +34,8 @@ export interface V2AppProps {
   locale: string;
   /** Room code from the link, if any. */
   code: string;
+  /** Play today's daily game instead of opening a room. */
+  daily?: DailyGame;
   dial: Dial;
   onExit: () => void;
 }
@@ -50,9 +53,9 @@ export default function V2App(props: V2AppProps) {
   return <StringsContext.Provider value={t}><Game {...props} t={t} /></StringsContext.Provider>;
 }
 
-function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) {
+function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Strings }) {
   const lang: V2Lang = locale === 'he' ? 'he' : 'en';
-  const room = useRoom(dial, useMemo(() => ({ code, lang, names: t.names }), [code, lang, t]));
+  const room = useRoom(dial, useMemo(() => ({ code, daily, lang, names: t.names }), [code, daily, lang, t]));
   const { view, status, clock, act, onFx } = room;
   usePlayLog(view);
   const root = useRef<HTMLDivElement>(null);
@@ -183,7 +186,7 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
 
   const link = () => {
     const url = new URL(window.location.href);
-    url.search = view ? `?r=${view.code}` : '';
+    url.search = view?.daily ? `?daily=${view.daily.game}` : view ? `?r=${view.code}` : '';
     url.hash = '';
     return url.toString();
   };
@@ -232,15 +235,16 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
         <div className={css.bar}>
           <button type="button" className={css.ico} aria-label={t.exit} onClick={() => { void sfx.del(); onExit(); }}><Icon name="back" /></button>
           {view && phase === 'blast' && view.blast?.run ? <RunBar run={view.blast.run} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
-            view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
+            view?.daily ? <span className={css.dayName}>{phase !== 'finale' && fill(t.daily.title, { game: t.games[view.daily.game] })}</span> : view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
           )}
           <button type="button" className={css.ico} aria-label={quiet ? t.soundOn : t.soundOff} aria-pressed={quiet} onClick={() => { setMuted(!quiet); setQuiet(!quiet); }}><Icon name={quiet ? 'mute' : 'sound'} /></button>
         </div>
+        {view && phase === 'lobby' && <p className={css.beta}><b>{t.beta}</b>{t.betaHint}</p>}
         {view && (phase === 'clue' || phase === 'answer') && <ClueSign view={view} />}
         {view && phase === 'countdown' && <GameSign view={view} />}
         {view && racing && <LandBand view={view} />}
         {view && phase === 'reveal' && <RevealHud view={view} show={show} />}
-        {view && phase === 'finale' && <FinaleHead view={view} room={room} />}
+        {view && phase === 'finale' && (view.daily ? <DailyHead view={view} /> : <FinaleHead view={view} room={room} />)}
         {stageState === 'off' && <p className={css.hint}>{view && view.next !== 'rarest' ? fill(t.needs3d, { game: t.games[view.next], other: t.games.rarest }) : t.noStage}</p>}
       </div>
 
@@ -251,14 +255,16 @@ function Game({ locale, code, dial, onExit, t }: V2AppProps & { t: V2Strings }) 
         {view && me && dressing && lounge && (
           <Dress me={me} taken={new Set(view.seats.filter((s) => s.id !== me.id).map((s) => s.look.color))} onWear={room.dress} onClose={() => setDressing(false)} />
         )}
-        {view && !dressing && phase === 'lobby' && <LobbyPanel view={view} room={room} onDress={() => setDressing(true)} />}
+        {view?.daily && !dressing && phase === 'lobby' && <DailyPanel view={view} room={room} locale={locale} onDress={() => setDressing(true)} />}
+        {view && !view.daily && !dressing && phase === 'lobby' && <LobbyPanel view={view} room={room} onDress={() => setDressing(true)} />}
         {view && phase === 'answer' && <AnswerPanel key={view.phase.startedAt} view={view} room={room} />}
         {view && phase === 'grab' && <SpellPad view={view} spell={spell} onSteer={(x, y) => stage.current?.planet?.steer(x, y)} onKey={(k) => stage.current?.planet?.key(k)} onFace={(tile) => stage.current?.planet?.face(tile)} clock={clock} />}
         {view && phase === 'blast' && <BlastPad view={view} room={room} spell={spell} onKey={(k) => stage.current?.tower?.key(k)} />}
         {view && phase === 'count' && <CountPanel view={view} clock={clock} />}
         {view && phase === 'reveal' && <CrowdNote view={view} />}
         {view && phase === 'standings' && <Standings view={view} />}
-        {view && !dressing && phase === 'finale' && <FinalePanel view={view} room={room} onShare={share} photo={photo?.url ?? null} onSharePhoto={sharePhoto} />}
+        {view?.daily && phase === 'finale' && <DailyFinale view={view} locale={locale} onShare={share} />}
+        {view && !view.daily && !dressing && phase === 'finale' && <FinalePanel view={view} room={room} onShare={share} photo={photo?.url ?? null} onSharePhoto={sharePhoto} />}
       </div>
 
       {photo && <Flash on={photo.url} />}

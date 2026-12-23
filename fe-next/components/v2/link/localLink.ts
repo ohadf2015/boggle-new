@@ -1,4 +1,5 @@
 import { Hub, TICK_MS, type HubDeps } from '@/shared/v2/hub';
+import { MemoryBoard } from '@/shared/v2/daily';
 import type { Dial } from './link';
 
 /**
@@ -6,7 +7,7 @@ import type { Dial } from './link';
  * the game against bots with no server, and for tests.
  */
 export function dialLocal(deps: Pick<HubDeps, 'clues' | 'globe' | 'tally' | 'isWord'>): Dial {
-  const hub = new Hub({ rng: Math.random, now: Date.now, ...deps });
+  const hub = new Hub({ rng: Math.random, now: Date.now, daily: new MemoryBoard(), ...deps });
   return (device, on) => {
     const line = hub.connect(device, { view: on.view, fx: on.fx, moved: on.moved });
     const timer = setInterval(() => hub.tick(), TICK_MS);
