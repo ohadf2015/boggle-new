@@ -125,6 +125,8 @@ describe('real keyboards', () => {
 
 describe('people whose language has no word list yet', () => {
   it('hear in which language the room plays', async () => {
+    // Texts load on demand; the fake clock does not wait for the file.
+    await import('../strings/es');
     render(<V2App locale="es" code="" dial={dialLocal({ clues, globe, tally: new MemoryTally(), isWord: () => false })} onExit={() => {}} />);
     await until(/se juega en inglés/);
   });

@@ -32,7 +32,7 @@ export function Party3dCard({ lang, t }: { lang: string; t: (key: string) => str
         if (!on || el.getBoundingClientRect().top < window.innerHeight) return;
         setShow(gr?.getFlag?.(PARTY3D_TEST) === 'card');
       });
-    }, { rootMargin: '0px 0px 600px 0px' });
+    }, { rootMargin: '0px 0px 200px 0px' });
     seen.observe(el);
     return () => { on = false; seen.disconnect(); };
   }, [speaks]);
