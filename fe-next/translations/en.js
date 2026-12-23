@@ -2756,7 +2756,7 @@ const en = {
     },
     "dailyHeroLine": "A fresh word puzzle every day",
     "quickRound": "Quick round",
-    "intro": "LexiClash is a free browser word game in six languages.",
+    "intro": "LexiClash is a free browser word game in six languages. Play live with friends in the same room, or run a game with your class.",
     "pickMode": "Or pick a solo mode",
     "newLook": "New look! All games are below",
     "party3dTitle": "New: 3D word games with friends",

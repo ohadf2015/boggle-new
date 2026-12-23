@@ -35,6 +35,10 @@ describe('homepage seoContent.faq', () => {
     },
   );
 
+  it.each(locales)('%s asks about the brand, never the hostname', (locale) => {
+    for (const item of seoContent[locale].faq) expect(item.question).not.toMatch(/lexiclash\.live/i);
+  });
+
   it.each(locales)('%s has no empty question or answer', (locale) => {
     for (const item of seoContent[locale].faq) {
       expect(item.question.trim().length).toBeGreaterThan(0);

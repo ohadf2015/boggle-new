@@ -7,6 +7,7 @@ import { FreshFaqAll, FreshReadMore } from '@/components/landing/fresh/FreshFaqL
 import { FAQ_ANSWER, FAQ_ROW, FAQ_SUMMARY, FAQ_TOGGLE } from '@/components/landing/fresh/FreshFaqRow';
 import s from '@/components/landing/fresh/FreshMotion.module.css';
 import { cn } from '@/lib/utils';
+import { WHAT_IS_QUESTION } from '@/app/[locale]/(home)/seoContent';
 
 /**
  * Visible homepage content section (AdSense low-value-content remediation, 2026-06-04).
@@ -113,7 +114,7 @@ function FaqCard({ question, answer }: { question: string; answer: string }) {
 
 export function HomepageContentSection({ content, locale }: HomepageContentSectionProps) {
   const l = labels[locale] ?? labels.en;
-  const siteAnswer = content.faq.find((item) => item.question === 'What is www.lexiclash.live?');
+  const siteAnswer = content.faq.find((item) => item.question === WHAT_IS_QUESTION);
   const shown = content.faq.slice(0, FAQ_VISIBLE);
   const folded = content.faq.slice(FAQ_VISIBLE);
 
@@ -137,9 +138,9 @@ export function HomepageContentSection({ content, locale }: HomepageContentSecti
         className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 pb-12 pt-16 font-neo-body text-neo-cream sm:px-6 md:grid-cols-12 md:gap-5 md:pb-16 md:pt-20 lg:px-8"
       >
         {siteAnswer && (
-          <section aria-labelledby="what-is-lexiclash-live" className="md:col-span-4 md:self-start md:pe-4 md:pt-20">
+          <section aria-labelledby="what-is-lexiclash" className="md:col-span-4 md:self-start md:pe-4 md:pt-20">
             <h2
-              id="what-is-lexiclash-live"
+              id="what-is-lexiclash"
               className="font-neo-poster text-xl font-bold leading-tight tracking-[-0.01em] text-neo-cream text-balance [overflow-wrap:anywhere]"
             >
               {siteAnswer.question}
