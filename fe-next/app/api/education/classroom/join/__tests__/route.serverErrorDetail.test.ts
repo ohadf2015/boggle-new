@@ -64,6 +64,12 @@ describe('join route 500s carry a machine-readable detail', () => {
     expect(body.detail).toBe('guest_session_create:53300');
   });
 
+  it('guest sign-in refused for too many sign-ins → guest_session_create:rate_limited', async () => {
+    setupClient(vi.fn(async () => ({ data: { user: null }, error: { status: 429, code: 'over_request_rate_limit', message: 'Request rate limit reached' } })));
+    const res = await POST(req({ joinCode: 'ABC123', guestName: 'Dana' }));
+    expect((await res.json()).detail).toBe('guest_session_create:rate_limited');
+  });
+
   it('missing service role key → service_role_missing', async () => {
     setupClient(vi.fn(async () => ({ data: { user: { id: 'g1' } }, error: null })));
     mocked(createAdminClient).mockReturnValue(null);

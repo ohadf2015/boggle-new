@@ -73,7 +73,7 @@ describe('<JoinFlow> — a code whose game has ended', () => {
 
     expect(await screen.findByTestId('join-class-waiting-ended')).toHaveTextContent(`${K}.flow.waitEnded`);
     expect(screen.getByTestId('join-class-waiting-card')).toBeInTheDocument();
-    expect(mockJoin).toHaveBeenCalledWith('ABC123', expect.objectContaining({ guestName: 'Ada' }));
+    expect(mockJoin).toHaveBeenCalledWith('ABC123', expect.objectContaining({ guestName: 'Ada' }), expect.anything());
     expect(mockPush).not.toHaveBeenCalled();
     expect(endedPanel()).toBeNull();
   });

@@ -17850,6 +17850,7 @@ const en = {
           "readySub": "One tap and you're in the room.",
           "go": "Let's go",
           "entering": "Getting you in…",
+          "waiting": "Many students are joining right now. Keep this page open and we'll let you in. It can take a few minutes.",
           "joinedHeadline": "Your next assignment",
           "joinedSub": "You're in the class. Play the homework that's waiting.",
           "openAcademy": "Open my class",

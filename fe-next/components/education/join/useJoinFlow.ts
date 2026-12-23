@@ -108,6 +108,10 @@ export function useJoinFlow(
   const [ownClass, setOwnClass] = useState<OwnClassRefusal | null>(null);
   /** Synchronous: two taps in one frame must not send two joins. */
   const inFlight = useRef(false);
+  const [isWaiting, setIsWaiting] = useState(false);
+  /** Set only while guest sign-in is waiting to try again. */
+  const waitRef = useRef<AbortController | null>(null);
+  useEffect(() => () => waitRef.current?.abort(), []);
   /** Any real POST is the one automatic attempt: a failed or game-code join must not auto-retry. */
   const autoJoinStarted = useRef(false);
 
@@ -153,6 +157,7 @@ export function useJoinFlow(
   }, []);
 
   const setName = useCallback((next: string) => {
+    waitRef.current?.abort();
     setNameState(next);
     setNameError(false);
     // The suggestion was about the OLD name. Leaving it up over a name it was
@@ -195,6 +200,7 @@ export function useJoinFlow(
   }, []);
 
   const backToCode = useCallback(() => {
+    waitRef.current?.abort();
     setStep('code');
     setFormErrorKey(null);
     setNameError(false);
@@ -264,11 +270,19 @@ export function useJoinFlow(
         // validation above already refused bad codes and empty names. The
         // completed/failed twin fires below on the join result.
         trackStudentJoinStarted({ source });
+        const wait = new AbortController();
         try {
           const rehearsal = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('rehearsal') === '1';
           const result = await joinClassroom(
             trimmedCode,
-            { ...(isGuest ? { guestName: trimmedName } : {}), ...(rehearsal ? { rehearsal: true } : {}) }
+            { ...(isGuest ? { guestName: trimmedName } : {}), ...(rehearsal ? { rehearsal: true } : {}) },
+            {
+              signal: wait.signal,
+              onWait: () => {
+                waitRef.current = wait;
+                setIsWaiting(true);
+              },
+            }
           );
 
           if (result.success) {
@@ -333,6 +347,7 @@ export function useJoinFlow(
             ...(result.serverErrorDetail ? { serverErrorDetail: result.serverErrorDetail } : {}),
           });
 
+          if (wait.signal.aborted) return;
           if (failure.effect === 'name_taken') {
             // A problem the student can fix in a single tap should cost them a single tap.
             setSuggestedName(result.suggestedName ?? null);
@@ -358,6 +373,8 @@ export function useJoinFlow(
           });
           setFormErrorKey('common.error');
         } finally {
+          waitRef.current = null;
+          setIsWaiting(false);
           inFlight.current = false;
           setIsSubmitting(false);
         }
@@ -444,6 +461,7 @@ export function useJoinFlow(
     target,
     isChecking,
     isSubmitting,
+    isWaiting,
     isHolding: queued && isAuthResolving,
     showNameField,
     codeRejected: target?.verdict === 'invalid',

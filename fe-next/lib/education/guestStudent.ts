@@ -25,6 +25,12 @@ export interface GuestSignInResult {
   /** The session this browser must keep. The join route binds the membership to it. */
   accessToken: string | null;
   error: string | null;
+  /** Too many sign-ins from this address just now; worth trying again later. */
+  rateLimited?: boolean;
+}
+
+export function isAuthRateLimit(error: { status?: number; code?: string } | null | undefined): boolean {
+  return error?.status === 429 || error?.code === 'over_request_rate_limit';
 }
 
 /** Random suffix length. 6 base36 chars ≈ 2 billion values per name. */
@@ -92,7 +98,9 @@ export async function signInAsGuestStudent(
   if (username) data.username = username;
 
   const { data: res, error } = await supabase.auth.signInAnonymously({ options: { data } });
-  if (error) return { user: null, accessToken: null, error: error.message };
+  if (error) {
+    return { user: null, accessToken: null, error: error.message, ...(isAuthRateLimit(error) ? { rateLimited: true } : {}) };
+  }
   return {
     user: res?.user ?? null,
     accessToken: res?.session?.access_token ?? null,

@@ -19987,6 +19987,7 @@ const sv = {
           "readySub": "Ett tryck så är du inne.",
           "go": "Kör!",
           "entering": "Vi släpper in dig…",
+          "waiting": "Många elever går med just nu. Låt sidan vara öppen så släpper vi in dig. Det kan ta några minuter.",
           "joinedHeadline": "Din nästa uppgift",
           "joinedSub": "Du är inne i klassen. Spela läxan som väntar.",
           "openAcademy": "Öppna min klass",
