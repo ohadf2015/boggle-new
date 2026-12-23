@@ -29,7 +29,7 @@ export const es: PrivacyContent = {
           `hacer funcionar el juego —emparejamiento, puntuación y clasificaciones— y mostrar tu perfil y estadísticas a otros jugadores`,
           `operar las funciones de aula: permitir que los docentes creen aulas y lecciones, hagan seguimiento del progreso del alumnado, generen informes y (opcionalmente) sincronicen calificaciones con Google Classroom`,
           `enviarte correos relacionados con el servicio a través de Resend: mensajes de cuenta y bienvenida, respuestas a tus mensajes de contacto o comentarios y, salvo que canceles esa opción, correos ocasionales de reenganche; los recibos de pago los envía Polar, nuestro procesador de pagos`,
-          `medir y mejorar LexiClash mediante analítica, solo si has aceptado las cookies de analítica`,
+          `medir y mejorar LexiClash mediante analítica, solo si has aceptado las cookies de analítica (la grabación de visitas de Growth Radar sigue la regla indicada en la sección sobre la información que recopilamos)`,
           `detectar y corregir errores automáticamente mediante informes de fallos/errores`,
           `mostrar publicidad fuera de las páginas de aula y educación, solo si has aceptado las cookies de publicidad (o, en apps nativas, de forma acorde con las políticas de anuncios de las tiendas de aplicaciones)`,
           `mantener el juego limpio y hacer cumplir nuestras Condiciones de Servicio`,
@@ -83,7 +83,7 @@ export const es: PrivacyContent = {
       },
       {
         title: '5. Cookies y almacenamiento local',
-        content: `Usamos cookies y almacenamiento local en tres categorías, mostradas en nuestro banner de cookies: Esenciales, siempre activas, necesarias para iniciar sesión, la seguridad y recordar preferencias básicas como el tema y el idioma; puede que el sitio no funcione sin ellas. Analítica, usada solo si la aceptas, que activa PostHog, Google Analytics y LogRocket, como se describe arriba. Publicidad, usada solo si la aceptas, que permite a Google mostrar y medir anuncios fuera de las páginas de aula/educación, como se describe arriba. Puedes cambiar tu elección en cualquier momento desde el banner de cookies o la configuración de tu navegador.`,
+        content: `Usamos cookies y almacenamiento local en tres categorías, mostradas en nuestro banner de cookies: Esenciales, siempre activas, necesarias para iniciar sesión, la seguridad y recordar preferencias básicas como el tema y el idioma; puede que el sitio no funcione sin ellas. Analítica, usada solo si la aceptas, que activa PostHog, Google Analytics y LogRocket, como se describe arriba. La grabación de visitas de Growth Radar también sigue tu elección sobre analítica, pero fuera de la UE, el EEE, el Reino Unido y Suiza funciona hasta que desactives las cookies de analítica. Publicidad, usada solo si la aceptas, que permite a Google mostrar y medir anuncios fuera de las páginas de aula/educación, como se describe arriba. Puedes cambiar tu elección en cualquier momento desde el banner de cookies o la configuración de tu navegador.`,
       },
       {
         title: '6. Datos de usuario de Google',

@@ -29,7 +29,7 @@ export const sv: PrivacyContent = {
           `driva spelet – matchning, poängsättning och topplistor – och visa din profil och statistik för andra spelare`,
           `driva klassrumsfunktionerna: låta lärare skapa klassrum och lektioner, följa elevers framsteg, generera rapporter och (valfritt) synkronisera betyg till Google Classroom`,
           `skicka tjänsterelaterad e-post via Resend: konto- och välkomstmeddelanden, svar på dina kontakt-/feedbackmeddelanden och (om du inte har valt bort det) enstaka återengagemangs-e-post; betalningskvitton skickas av Polar, vår betalningsleverantör`,
-          `mäta och förbättra LexiClash med hjälp av analys, endast om du har godkänt analys-cookies`,
+          `mäta och förbättra LexiClash med hjälp av analys, endast om du har godkänt analys-cookies (Growth Radars besöksinspelning följer regeln i avsnittet om vilken information vi samlar in)`,
           `automatiskt hitta och åtgärda buggar genom krasch-/felrapportering`,
           `visa annonser utanför klassrums- och utbildningssidor, endast om du har godkänt annons-cookies (eller, i native-appar, på ett sätt som följer app-butikernas annonspolicyer)`,
           `hålla spelet rättvist och upprätthålla våra användarvillkor`,
@@ -83,7 +83,7 @@ export const sv: PrivacyContent = {
       },
       {
         title: '5. Cookies och lokal lagring',
-        content: `Vi använder cookies och lokal lagring i tre kategorier, som visas i vår cookie-banner: Nödvändiga – alltid aktiva, krävs för inloggning, säkerhet och att komma ihåg grundläggande inställningar som tema och språk; webbplatsen kanske inte fungerar utan dem. Analys – används endast om du godkänner dem; driver PostHog, Google Analytics och LogRocket, enligt ovan. Annonsering – används endast om du godkänner dem; låter Google visa och mäta annonser utanför klassrums-/utbildningssidor, enligt ovan. Du kan ändra ditt val när som helst från cookie-bannern eller din webbläsares inställningar.`,
+        content: `Vi använder cookies och lokal lagring i tre kategorier, som visas i vår cookie-banner: Nödvändiga – alltid aktiva, krävs för inloggning, säkerhet och att komma ihåg grundläggande inställningar som tema och språk; webbplatsen kanske inte fungerar utan dem. Analys – används endast om du godkänner dem; driver PostHog, Google Analytics och LogRocket, enligt ovan. Growth Radars besöksinspelning följer också ditt analysval, men utanför EU, EES, Storbritannien och Schweiz pågår den tills du stänger av analyscookies. Annonsering – används endast om du godkänner dem; låter Google visa och mäta annonser utanför klassrums-/utbildningssidor, enligt ovan. Du kan ändra ditt val när som helst från cookie-bannern eller din webbläsares inställningar.`,
       },
       {
         title: '6. Google-användardata',

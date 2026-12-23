@@ -29,7 +29,7 @@ export const en: PrivacyContent = {
           `run gameplay — matchmaking, scoring, and leaderboards — and display your profile and stats to other players`,
           `operate classroom features: let teachers create classrooms and lessons, track student progress, generate reports, and (optionally) sync grades to Google Classroom`,
           `send you service email through Resend: account and welcome messages, replies to your contact/feedback messages, and (unless you opt out) occasional re-engagement emails; payment receipts are sent by Polar, our payment processor`,
-          `measure and improve LexiClash using analytics, only if you've accepted analytics cookies`,
+          `measure and improve LexiClash using analytics, only if you've accepted analytics cookies (Growth Radar visit recording follows the rule in "Information We Collect")`,
           `automatically find and fix bugs through crash/error reporting`,
           `show advertising outside of classroom and education pages, only if you've accepted advertising cookies (or, in native apps, in a way that complies with app-store ad policies)`,
           `keep the game fair and enforce our Terms of Service`,
@@ -83,7 +83,7 @@ export const en: PrivacyContent = {
       },
       {
         title: '5. Cookies and Local Storage',
-        content: `We use cookies and local storage in three categories, shown in our cookie banner: Essential — always on, needed for sign-in, security, and remembering basic preferences like theme and language; the site may not work properly without them. Analytics — used only if you accept them; powers PostHog, Google Analytics, and LogRocket, as described above. Advertising — used only if you accept them; lets Google serve and measure ads outside classroom/education pages, as described above. You can change your choice at any time from the cookie banner or your browser settings.`,
+        content: `We use cookies and local storage in three categories, shown in our cookie banner: Essential — always on, needed for sign-in, security, and remembering basic preferences like theme and language; the site may not work properly without them. Analytics — used only if you accept them; powers PostHog, Google Analytics, and LogRocket, as described above. Growth Radar visit recording also follows your analytics choice, but outside the EU, EEA, UK and Switzerland it runs until you turn analytics cookies off. Advertising — used only if you accept them; lets Google serve and measure ads outside classroom/education pages, as described above. You can change your choice at any time from the cookie banner or your browser settings.`,
       },
       {
         title: '6. Google User Data',
