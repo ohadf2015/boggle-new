@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ANSWER_MS } from '@/shared/v2/timing';
+import { ANSWER_MS, GRAB_MS } from '@/shared/v2/timing';
 import type { RoomView } from '@/shared/v2/types';
 import { fill, useStrings } from '../strings';
 import { buzz, note, sfx, tone } from '../sound';
@@ -28,22 +28,24 @@ export function ClueSign({ view }: { view: RoomView }) {
 }
 
 export function TimeBar({ view, room }: Props) {
-  const { startedAt, endsAt } = view.phase;
+  const { name, startedAt, endsAt } = view.phase;
+  const whole = name === 'grab' ? GRAB_MS : ANSWER_MS;
+  const hot = name === 'grab' ? 10 : 5;
   const left = useSecondsLeft(endsAt, room.clock);
   const last = useRef<number | null>(null);
   useEffect(() => {
-    if (left !== null && left !== last.current && left > 0 && left <= 5) sfx.tick(left <= 2);
+    if (left !== null && left !== last.current && left > 0 && left <= hot) sfx.tick(left <= 3);
     last.current = left;
-  }, [left]);
+  }, [left, hot]);
   // Worked out once per ending: the browser runs the bar by itself and must not be told again every second.
   const run = useMemo(() => {
     const ms = Math.max(0, (endsAt ?? 0) - room.clock());
-    return { ['--from' as string]: Math.min(1, ms / ANSWER_MS), animationDuration: `${ms}ms` };
+    return { ['--from' as string]: Math.min(1, ms / whole), animationDuration: `${ms}ms` };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startedAt, endsAt]);
   if (endsAt === null) return null;
   return (
-    <div className={css.time} data-low={(left ?? 99) <= 5 || undefined} role="timer" aria-label={String(left ?? '')}>
+    <div className={css.time} data-low={(left ?? 99) <= hot || undefined} role="timer" aria-label={String(left ?? '')}>
       <i key={`${startedAt}-${endsAt}`} style={run} />
       <b>{left}</b>
     </div>

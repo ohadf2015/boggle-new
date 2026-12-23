@@ -9,6 +9,8 @@
 import type { Namespace, Server, Socket } from 'socket.io';
 import { Hub, TICK_MS, type HubDeps } from '../../shared/v2/hub';
 import { MemoryTally } from '../../shared/v2/rarest/crowd';
+import enGlobe from '../../shared/v2/globe/data/en.json';
+import heGlobe from '../../shared/v2/globe/data/he.json';
 import type { ClueFile } from '../../shared/v2/rarest/types';
 import type { V2Lang } from '../../shared/v2/types';
 import enData from '../../shared/v2/rarest/data/en.json';
@@ -38,6 +40,7 @@ const niceName = (name: string) => (name.split(/\s+/).some(isProfaneToken) ? '' 
 export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () => void } {
   const hub = new Hub({
     clues: { en: (enData as unknown as ClueFile).clues, he: (heData as unknown as ClueFile).clues },
+    globe: { en: enGlobe, he: heGlobe },
     tally: new MemoryTally(),
     isWord: isPlayableWord,
     rng: Math.random,

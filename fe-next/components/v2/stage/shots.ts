@@ -10,6 +10,10 @@ export interface Shot {
   /** Degrees above the horizon. */
   tilt: number;
   sky: string;
+  /** How fast the camera gets there; 3 when left out. */
+  rate?: number;
+  /** The panel on top may cover the picture below this many pixels. */
+  maxTop?: number;
 }
 
 export const SKY: Record<PhaseName, string> = {
@@ -19,6 +23,8 @@ export const SKY: Record<PhaseName, string> = {
   answer: '#0f5459',
   reveal: '#201848',
   standings: '#3b2a7c',
+  grab: '#123a5c',
+  count: '#2a1f66',
   finale: '#57235f',
 };
 

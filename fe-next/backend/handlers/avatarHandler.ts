@@ -16,7 +16,6 @@ const AVATAR_WEIGHT = parseInt(process.env.RATE_WEIGHT_AVATAR || '2');
 import { customAvatarSchema } from '../../shared/types/customAvatar';
 
 const updateAvatarSchema = z.object({
-  gameCode: z.string().min(1).max(20).optional(),
   customAvatar: customAvatarSchema.nullish(),
 });
 
@@ -38,8 +37,8 @@ function registerAvatarHandlers(io: Server, socket: Socket): void {
       return;
     }
 
-    const { customAvatar, gameCode: providedGameCode } = parsed.data;
-    const gameCode = providedGameCode || getGameBySocketId(socket.id);
+    const { customAvatar } = parsed.data;
+    const gameCode = getGameBySocketId(socket.id);
     const username = getUsernameBySocketId(socket.id);
 
     if (!gameCode || !username) {

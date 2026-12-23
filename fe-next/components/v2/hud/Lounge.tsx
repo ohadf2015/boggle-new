@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { CODE_RE, EMOTES, type RoomView } from '@/shared/v2/types';
+import { CODE_RE, EMOTES, GAMES, type RoomView } from '@/shared/v2/types';
 import { MAX_BOTS } from '@/shared/v2/timing';
 import { fill, useStrings } from '../strings';
 import { sfx } from '../sound';
@@ -27,7 +27,7 @@ export function ReadyButton({ view, room, again }: Props & { again: boolean }) {
         aria-pressed={ready}
         onClick={() => { (ready ? sfx.del : sfx.lock)(); void room.act({ t: 'ready', on: !ready }); }}
       >
-        {ready ? t.notReady : again ? t.rematch : t.ready}
+        {ready ? t.notReady : again && view.next === view.game ? t.rematch : again ? fill(t.playNext, { game: t.games[view.next] }) : t.ready}
       </button>
       <p className={css.status} role="status">
         {left !== null && (left <= 1 ? t.startsNow : fill(t.startsIn, { n: left }))}
@@ -60,14 +60,28 @@ export function LobbyPanel({ view, room, onDress }: Props & { onDress: () => voi
     <div className={css.panel}>
       <EmoteBar room={room} />
       <p className={css.hint}>{hint ? t.floorHint : fill(t.built, { n: view.warm?.built ?? 0 })}</p>
-      <h1 className={css.gameName}>{t.gameName}</h1>
-      <p className={css.how}>{t.howTo}</p>
+      <GamePick view={view} room={room} />
+      <p className={css.how}>{view.next === 'globe' ? t.globe.how : t.howTo}</p>
       <ReadyButton view={view} room={room} again={false} />
       <div className={css.rowOf}>
         <button type="button" className={css.small} onClick={onDress}><Icon name="hat" />{t.dress}</button>
         <BotCount view={view} room={room} />
         <JoinBox room={room} />
       </div>
+    </div>
+  );
+}
+
+/** Which game comes next. Anybody can switch it, and everybody sees it change. */
+export function GamePick({ view, room }: Props) {
+  const t = useStrings();
+  return (
+    <div className={css.games} role="group" aria-label={t.pickGame}>
+      {GAMES.map((g) => (
+        <button key={g} type="button" aria-pressed={view.next === g} data-game={g} onClick={() => { sfx.boop(); void room.act({ t: 'game', game: g }); }}>
+          <Icon name={g === 'globe' ? 'globe' : 'crowd'} />{t.games[g]}
+        </button>
+      ))}
     </div>
   );
 }

@@ -1,15 +1,8 @@
 import type { V2Lang } from '../types';
+import { normalizeAnswer, restoreFinal } from '../letters';
 import type { ClueData, ClueRule } from './types';
 
-const HEBREW_FINALS: Record<string, string> = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
-
-/** Letters only, lower case, Hebrew final letters as their ordinary form. */
-export function normalizeAnswer(word: string): string {
-  return word
-    .toLowerCase()
-    .replace(/[ךםןףץ]/g, (c) => HEBREW_FINALS[c])
-    .replace(/[^a-zא-ת]/g, '');
-}
+export { normalizeAnswer };
 
 export function fitsRule(word: string, rule: ClueRule): boolean {
   const starts = normalizeAnswer(rule.starts ?? '');
@@ -64,9 +57,3 @@ export function judge(
 }
 
 export const spelled = (word: string, clue: ClueData): string => clue.show[word] ?? restoreFinal(word);
-
-const TO_FINAL: Record<string, string> = { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' };
-function restoreFinal(word: string): string {
-  const last = word[word.length - 1];
-  return TO_FINAL[last] ? word.slice(0, -1) + TO_FINAL[last] : word;
-}

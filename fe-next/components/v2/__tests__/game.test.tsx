@@ -11,6 +11,8 @@ import type { Dial, LinkEvents } from '../link/link';
 vi.mock('../stage/Stage', () => ({ Stage: class { constructor() { throw new Error('no WebGL'); } } }));
 
 const clue = (id: string, kind: 'list' | 'rule' = 'list'): ClueData => ({ id, text: `Clue ${id}`, kind, rule: { contains: 'a' }, show: {}, crowd: { cat: 300, bat: 40, yak: 1 } });
+const words = { source: '', words: 'cat dog sun tea ten net rat tar art ear eat ate sea toe one nose rose' };
+const globe = { en: words, he: words };
 const clues = { en: [clue('a'), clue('b'), clue('c'), clue('d', 'rule'), clue('e', 'rule')], he: [] };
 
 beforeEach(() => {
@@ -29,7 +31,7 @@ const until = async (text: string | RegExp, max = 60_000) => {
   for (let ms = 0; ms < max && !screen.queryByText(text); ms += 250) await pass(250);
   expect(screen.getByText(text)).toBeTruthy();
 };
-const open = (dial: Dial = dialLocal({ clues, tally: new MemoryTally(), isWord: () => false })) =>
+const open = (dial: Dial = dialLocal({ clues, globe, tally: new MemoryTally(), isWord: () => false })) =>
   render(<V2App locale="en" code="" dial={dial} onExit={() => {}} />);
 
 describe('a game on screen', () => {
@@ -48,6 +50,23 @@ describe('a game on screen', () => {
     await until(/our estimate/);
     await until('So far');
   }, 40_000);
+
+  it('plays World Clash from the same lobby, counts the land and offers either game again', async () => {
+    open();
+    await waitFor(() => screen.getByRole('button', { name: 'World Clash' }));
+    fireEvent.click(screen.getByRole('button', { name: 'World Clash' }));
+    await until(/needs 3D/);
+    for (let i = 0; i < 40 && screen.queryAllByText('bot').length < 3; i++) await pass(250);
+    fireEvent.click(screen.getByRole('button', { name: "I'm ready" }));
+    await until('Drag to turn');
+    // Four people, four strips of land.
+    expect(screen.getAllByRole('listitem')).toHaveLength(4);
+    await until('Counting the land', 130_000);
+    await until('Rematch');
+    expect(screen.getByText('Your land')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Rarest Word' }));
+    await until('Play Rarest Word');
+  }, 60_000);
 });
 
 describe('trouble', () => {

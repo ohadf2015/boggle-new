@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Lexicon } from '../globe/lexicon';
 import { cleanName } from '../people';
 import { Room, DEFAULT_BOTS, EMPTY_ROOM_MS, NUDGE_MS } from '../room';
 import { MemoryTally } from '../rarest/crowd';
@@ -16,7 +17,7 @@ function setup(over: Partial<ConstructorParameters<typeof Room>[0]> = {}) {
   let seed = 7;
   const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   const tally = new MemoryTally();
-  const room = new Room({ code: 'ABCD', now: 0, lang: 'en', clues: CLUES, tally, isWord: (w) => w === 'scatter', rng, ...over });
+  const room = new Room({ code: 'ABCD', now: 0, lang: 'en', clues: CLUES, tally, lexicon: new Lexicon('cat dog'), isWord: (w) => w === 'scatter', rng, ...over });
   let now = 0;
   const run = (ms: number) => { for (const end = now + ms; now < end; ) room.tick((now += 100)); };
   /** Tick until the room reaches a phase. */

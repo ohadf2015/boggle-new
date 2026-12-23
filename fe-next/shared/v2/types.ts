@@ -6,6 +6,7 @@
  * draws whatever view it holds. `Fx` are short-lived extras (a hop, a wave) that
  * nobody misses if they get lost.
  */
+import type { GlobeView } from './globe/types';
 import type { RarestView } from './rarest/types';
 
 export type V2Lang = 'en' | 'he';
@@ -26,13 +27,20 @@ export const LOOK_HATS = 8;
 export const EMOTES = ['wave', 'laugh', 'love', 'wow', 'grr', 'dance'] as const;
 export type Emote = (typeof EMOTES)[number];
 
+export const GAMES = ['rarest', 'globe'] as const;
+export type GameId = (typeof GAMES)[number];
+
 export type PhaseName =
   | 'lobby'
   | 'countdown'
+  // Rarest Word
   | 'clue'
   | 'answer'
   | 'reveal'
   | 'standings'
+  // World Clash
+  | 'grab'
+  | 'count'
   | 'finale';
 
 export interface PhaseView {
@@ -85,7 +93,10 @@ export interface WarmView {
 export interface RoomView {
   code: string;
   lang: V2Lang;
-  game: 'rarest';
+  /** The game on the table: being played, or just finished. */
+  game: GameId;
+  /** The one that starts when everybody is ready. */
+  next: GameId;
   you: string;
   /** Server clock when this view was made; the client lines its own clock up with it. */
   now: number;
@@ -96,6 +107,7 @@ export interface RoomView {
   startsAt: number | null;
   warm: WarmView | null;
   rarest: RarestView | null;
+  globe: GlobeView | null;
 }
 
 export type Action =
@@ -107,7 +119,11 @@ export type Action =
   | { t: 'grab'; id: number }
   | { t: 'emote'; e: Emote }
   | { t: 'typing'; n: number }
-  | { t: 'answer'; word: string };
+  | { t: 'answer'; word: string }
+  | { t: 'game'; game: GameId }
+  /** World Clash: the tiles under my finger so far. The reply says whether they spell a word. */
+  | { t: 'trace'; path: number[] }
+  | { t: 'swipe'; path: number[] };
 
 export type Refusal =
   | 'bad-request'
@@ -117,11 +133,12 @@ export type Refusal =
   | 'unknown'
   | 'is-clue'
   | 'locked'
+  | 'used'
   | 'full'
   | 'forbidden'
   | 'gone';
 
-export type Result = { ok: true } | { ok: false; why: Refusal };
+export type Result = { ok: true; word?: boolean } | { ok: false; why: Refusal };
 
 export type Fx =
   | { k: 'move'; id: string; x: number; z: number }
@@ -129,7 +146,18 @@ export type Fx =
   | { k: 'typing'; id: string; n: number }
   | { k: 'grab'; id: string; ch: string; slot: number; x: number; z: number }
   | { k: 'cheer'; word: string }
-  | { k: 'drop'; id: string };
+  | { k: 'drop'; id: string }
+  | { k: 'trace'; id: string; path: number[] }
+  | { k: 'claim'; id: string; word: string; path: number[]; /** Land that came along: splashed or closed in. */ more: number[]; stole: number; gain: number; star: boolean };
+
+export type AwardKind = 'rarest' | 'snap' | 'crowd' | 'climber' | 'quick' | 'longest' | 'thief' | 'stars' | 'busy';
+export interface Award {
+  kind: AwardKind;
+  seat: string;
+  word?: string;
+  n?: number;
+  with?: string;
+}
 
 export interface HelloRequest {
   /** Empty: open a room of my own. */

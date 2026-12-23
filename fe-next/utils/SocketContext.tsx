@@ -80,8 +80,8 @@ let sharedSocketInstance: Socket | null =
   (typeof globalThis !== 'undefined' && (globalThis as any)[HMR_KEY]) || null;
 let sharedSocketRefCount: number =
   (typeof globalThis !== 'undefined' && (globalThis as any)[HMR_RC_KEY]) || 0;
-/** Did the last handshake carry a JWT? A later sign-in must re-handshake if not. */
-let handshakeHadToken = false;
+/** Whose token the last handshake carried; another account, or none, needs a new handshake. */
+let handshakeUserId: string | null = null;
 let stopAuthUpgrade: (() => void) | null = null;
 let refusedRetry: RefusedRetry | null = null;
 
@@ -117,16 +117,16 @@ export const getSocketURL = (): string => {
 };
 
 /**
- * Get the current Supabase access token (if authenticated)
+ * Get the current Supabase session (if authenticated)
  */
-async function getAuthToken(): Promise<string | undefined> {
+async function getAuthSession() {
   try {
     const { createClient } = await import('@/utils/supabase/client');
     const supabase = createClient();
     const { data: { session } } = await supabase.auth.getSession();
-    return session?.access_token;
+    return session;
   } catch {
-    return undefined;
+    return null;
   }
 }
 
@@ -170,8 +170,9 @@ export function getSharedSocket(): Socket {
       // taken once at creation. A guest who sets their age mid-session and
       // reconnects is re-resolved correctly.
       auth: (cb: (data: Record<string, string>) => void) => {
-        Promise.all([getAuthToken(), getCrazyGamesToken()]).then(([token, cgToken]) => {
-          handshakeHadToken = !!token;
+        Promise.all([getAuthSession(), getCrazyGamesToken()]).then(([session, cgToken]) => {
+          const token = session?.access_token;
+          handshakeUserId = session?.user?.id ?? null;
           const declaredBirthYear = !token ? readGuestBirthYear() : null;
           // Grandfather claim (2026-07-13): pre-existing guest installs are
           // adults without a declaration. Same trust level as declaredBirthYear.
@@ -190,7 +191,7 @@ export function getSharedSocket(): Socket {
     // Before the first dial, so its connect_error listener runs ahead of the provider's.
     refusedRetry = retryRefusedSocket(sharedSocketInstance);
     redialSocket(sharedSocketInstance);
-    stopAuthUpgrade = watchSocketAuthUpgrade(sharedSocketInstance, () => handshakeHadToken);
+    stopAuthUpgrade = watchSocketAuthUpgrade(sharedSocketInstance, () => handshakeUserId);
   }
   sharedSocketRefCount++;
   syncHMR();

@@ -4,7 +4,8 @@ import he from '../rarest/data/he.json';
 import { buildReveal } from '../rarest/reveal';
 import { crowdFor, rarityPoints, ESTIMATE_WEIGHT, MemoryTally } from '../rarest/crowd';
 import { judge, normalizeAnswer, spelled } from '../rarest/words';
-import { planBot, PERSONAS } from '../rarest/bots';
+import { PERSONAS } from '../personas';
+import { planBot } from '../rarest/bots';
 import { pickClues } from '../rarest/game';
 import type { ClueData, ClueFile } from '../rarest/types';
 

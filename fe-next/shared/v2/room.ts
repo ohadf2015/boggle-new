@@ -9,22 +9,21 @@
  *
  * Pure logic: no sockets, no timers, no clock of its own. `now` always comes in.
  */
-import { ANSWER_MS, MAX_BOTS } from './timing';
-import { RarestGame, CLUE_MS, ROUNDS, STANDINGS_MS, type RarestDeps } from './rarest/game';
-import { PERSONAS, planBot, type BotPlan, type Persona } from './rarest/bots';
+import { GlobeGame, type GlobeDeps } from './globe/game';
 import { cleanLook, cleanName } from './people';
+import { PERSONAS, type Persona } from './personas';
+import { RarestFlow } from './rarest/flow';
+import type { RarestDeps } from './rarest/game';
+import { no, type Game, type Table } from './rules';
+import { MAX_BOTS } from './timing';
 import { Warm, clampToFloor, spotFor, FLOOR } from './warm';
 import {
-  EMOTES, LOOK_COLORS, MAX_SEATS,
-  type Action, type Fx, type Look, type PhaseName, type PhaseView, type Result, type RoomView, type SeatView, type V2Lang,
+  EMOTES, GAMES, LOOK_COLORS, MAX_SEATS,
+  type Action, type Fx, type GameId, type Look, type PhaseName, type PhaseView, type Result, type RoomView, type SeatView, type V2Lang,
 } from './types';
 
-export const COUNTDOWN_MS = 3200;
 /** Once one person is ready, the others get this long before the game starts anyway. */
 export const NUDGE_MS = 15_000;
-/** All answers in: a breath before the reveal. */
-const HURRY_MS = 900;
-const REVEAL_TAIL_MS = 1600;
 const FINALE_MS = 75_000;
 const LOBBY_GONE_MS = 25_000;
 export const EMPTY_ROOM_MS = 3 * 60_000;
@@ -48,11 +47,10 @@ interface Seat {
   z: number;
   /** Where the last walk began. */
   from: { x: number; z: number };
-  plan: BotPlan | null;
   nextWanderAt: number;
 }
 
-export interface RoomDeps extends RarestDeps {
+export interface RoomDeps extends RarestDeps, GlobeDeps {
   code: string;
   now: number;
 }
@@ -66,7 +64,10 @@ export class Room {
   private nextBotAt: number;
   private startsAt: number | null = null;
   private readonly warm: Warm;
-  private game: RarestGame | null = null;
+  private game: Game | null = null;
+  private playing: GameId = 'rarest';
+  private chosen: GameId = 'rarest';
+  private readonly table: Table;
   private recent = new Set<string>();
   private fx: Fx[] = [];
   private changed = true;
@@ -77,7 +78,18 @@ export class Room {
     this.code = deps.code;
     this.lang = deps.lang;
     this.warm = new Warm(deps.lang, deps.rng);
-    this.phase = { name: 'lobby', startedAt: deps.now, endsAt: null, round: 0, rounds: ROUNDS };
+    this.phase = { name: 'lobby', startedAt: deps.now, endsAt: null, round: 0, rounds: 0 };
+    this.table = {
+      lang: deps.lang,
+      rng: deps.rng,
+      players: () => this.seats.filter((s) => !s.waiting),
+      fx: (f) => this.fx.push(f),
+      typing: (id, n) => this.setTyping(id, n),
+      touch: () => this.touch(),
+      endBy: (at) => {
+        if (this.phase.endsAt !== null) this.phase = { ...this.phase, endsAt: Math.min(this.phase.endsAt, at) };
+      },
+    };
     this.nextBotAt = deps.now + 700;
     this.emptySince = deps.now;
   }
@@ -109,7 +121,7 @@ export class Room {
     seat.ready = false;
     seat.typing = 0;
     this.checkStart(now);
-    if (this.phase.name === 'answer') this.hurry(now);
+    if (this.midGame()) this.game!.missing(seat, false, this.phase, now);
     this.touch();
   }
 
@@ -117,9 +129,9 @@ export class Room {
   leave(id: string, now: number): void {
     const i = this.seats.findIndex((s) => s.id === id);
     if (i < 0) return;
-    this.seats.splice(i, 1);
+    const [seat] = this.seats.splice(i, 1);
     this.checkStart(now);
-    if (this.phase.name === 'answer') this.hurry(now);
+    if (this.midGame()) this.game!.missing(seat, true, this.phase, now);
     this.touch();
   }
 
@@ -135,15 +147,15 @@ export class Room {
 
   act(id: string, a: Action, now: number): Result {
     const seat = this.find(id);
-    if (!seat) return { ok: false, why: 'gone' };
+    if (!seat) return no('gone');
     switch (a.t) {
       case 'ready':
-        if (!this.isLounge()) return { ok: false, why: 'not-now' };
+        if (!this.isLounge()) return no('not-now');
         seat.ready = a.on;
         this.checkStart(now);
         return this.done();
       case 'bots':
-        if (!this.isLounge()) return { ok: false, why: 'not-now' };
+        if (!this.isLounge()) return no('not-now');
         this.bots = Math.max(0, Math.min(MAX_BOTS, Math.round(a.n)));
         this.trimBots();
         this.nextBotAt = Math.min(this.nextBotAt, now + 250);
@@ -160,30 +172,23 @@ export class Room {
       case 'grab':
         return this.grab(seat, a.id, now);
       case 'emote':
-        if (!EMOTES.includes(a.e)) return { ok: false, why: 'bad-request' };
+        if (!EMOTES.includes(a.e)) return no('bad-request');
         this.fx.push({ k: 'emote', id: seat.id, e: a.e });
         return { ok: true };
-      case 'typing':
-        if (this.phase.name !== 'answer' || seat.waiting || this.game?.hasAnswered(seat.id)) return { ok: false, why: 'not-now' };
-        this.setTyping(seat, Math.max(0, Math.min(20, Math.round(a.n))));
-        return { ok: true };
-      case 'answer': {
-        if (this.phase.name !== 'answer' || seat.waiting || !this.game) return { ok: false, why: 'not-now' };
-        const verdict = this.game.answer(seat.id, a.word, now - this.phase.startedAt);
-        if (!verdict.ok) return verdict;
-        seat.typing = Math.min(20, a.word.length);
-        this.hurry(now);
+      case 'game':
+        if (!this.isLounge()) return no('not-now');
+        if (!GAMES.includes(a.game)) return no('bad-request');
+        this.chosen = a.game;
         return this.done();
-      }
       default:
-        return { ok: false, why: 'bad-request' };
+        return this.midGame() && !seat.waiting ? this.game!.act(seat, a, this.phase, now) : no('not-now');
     }
   }
 
   private grab(seat: Seat, letter: number, now: number): Result {
-    if (!this.isLounge()) return { ok: false, why: 'not-now' };
+    if (!this.isLounge()) return no('not-now');
     const got = this.warm.grab(letter, seat.from, seat, now);
-    if (!got) return { ok: false, why: 'not-now' };
+    if (!got) return no('not-now');
     this.fx.push({ k: 'grab', id: seat.id, ch: got.ch, slot: got.slot, x: got.x, z: got.z });
     if (got.done) this.fx.push({ k: 'cheer', word: this.warm.view.word });
     return this.done();
@@ -197,8 +202,9 @@ export class Room {
     this.fx.push({ k: 'move', id: seat.id, x: p.x, z: p.z });
   }
 
-  private setTyping(seat: Seat, n: number): void {
-    if (seat.typing === n) return;
+  private setTyping(id: string, n: number): void {
+    const seat = this.find(id);
+    if (!seat || seat.typing === n) return;
     seat.typing = n;
     this.fx.push({ k: 'typing', id: seat.id, n });
   }
@@ -218,59 +224,30 @@ export class Room {
   }
 
   private advance(now: number): void {
-    const game = this.game;
-    switch (this.phase.name) {
-      case 'countdown':
-        return this.startRound(now);
-      case 'clue':
-        for (const s of this.seats) {
-          s.plan = s.bot && !s.waiting ? planBot(s.bot, game!.roundCrowd, ANSWER_MS, this.deps.rng) : null;
-        }
-        return this.go('answer', now, ANSWER_MS);
-      case 'answer': {
-        const playing = this.seats.filter((s) => !s.waiting);
-        const reveal = game!.closeRound(playing.map((s) => s.id), new Set(playing.filter((s) => !s.bot).map((s) => s.id)));
-        for (const row of reveal.rows) {
-          const seat = this.find(row.seat);
-          if (seat) seat.score += row.points;
-        }
-        game!.noteRanks(this.ranking());
-        return this.go('reveal', now, reveal.length + REVEAL_TAIL_MS);
-      }
-      case 'reveal':
-        return game!.isLastRound ? this.finish(now) : this.go('standings', now, STANDINGS_MS);
-      case 'standings':
-        return this.startRound(now);
-      case 'finale':
-        for (const s of this.seats) s.score = 0;
-        this.game = null;
-        return this.go('lobby', now, null);
-      default:
+    if (this.phase.name === 'finale') {
+      for (const s of this.seats) s.score = 0;
+      this.game = null;
+      return this.go('lobby', now, null);
     }
+    // A game that seats people only between rounds has room for them now.
+    if (this.phase.name === 'countdown' || this.phase.name === 'standings') for (const s of this.seats) s.waiting = false;
+    const step = this.game!.next(this.phase, now);
+    if (!step) return this.finish(now);
+    for (const s of this.seats) if (step.round !== this.phase.round) s.typing = 0;
+    this.go(step.name, now, step.ms, step.round);
   }
 
   private begin(now: number): void {
     this.startsAt = null;
-    for (const s of this.seats) {
-      s.score = 0;
-      s.ready = false;
-      s.typing = 0;
-      s.waiting = false;
+    for (const s of this.seats) Object.assign(s, { score: 0, ready: false, typing: 0, waiting: false });
+    this.playing = this.chosen;
+    if (this.chosen === 'globe') this.game = new GlobeGame(this.deps, this.table);
+    else {
+      const game = new RarestFlow(this.deps, this.table, this.recent);
+      this.recent = game.clueIds;
+      this.game = game;
     }
-    this.game = new RarestGame(this.deps, this.recent);
-    this.recent = new Set(this.game.rounds.map((c) => c.id));
-    this.go('countdown', now, COUNTDOWN_MS);
-  }
-
-  private startRound(now: number): void {
-    this.game!.nextRound();
-    for (const s of this.seats) {
-      s.waiting = false;
-      s.typing = 0;
-      s.plan = null;
-    }
-    const round = this.phase.name === 'countdown' ? 1 : this.phase.round + 1;
-    this.go('clue', now, CLUE_MS, round);
+    this.go('countdown', now, this.game.countdownMs);
   }
 
   private finish(now: number): void {
@@ -287,20 +264,17 @@ export class Room {
 
   private go(name: PhaseName, now: number, ms: number | null, round = this.phase.round): void {
     const inGame = name !== 'lobby' && name !== 'finale' && name !== 'countdown';
-    this.phase = { name, startedAt: now, endsAt: ms === null ? null : now + ms, round: inGame ? round : 0, rounds: ROUNDS };
+    this.phase = { name, startedAt: now, endsAt: ms === null ? null : now + ms, round: inGame ? round : 0, rounds: this.game?.rounds ?? 0 };
     this.touch();
-  }
-
-  /** Everybody who can answer has: do not make them watch the clock. */
-  private hurry(now: number): void {
-    const game = this.game!;
-    const open = this.seats.some((s) => !s.waiting && !game.hasAnswered(s.id) && (s.bot ? s.plan !== null && s.plan.word !== '' : s.connected));
-    if (!open && this.phase.endsAt !== null) this.phase = { ...this.phase, endsAt: Math.min(this.phase.endsAt, now + HURRY_MS) };
   }
 
   /** The lobby and the finale work alike: people wander, get ready and start. */
   private isLounge(): boolean {
     return this.phase.name === 'lobby' || this.phase.name === 'finale';
+  }
+
+  private midGame(): boolean {
+    return this.game !== null && !this.isLounge();
   }
 
   private checkStart(now: number): void {
@@ -339,19 +313,7 @@ export class Room {
       for (const s of this.botSeats()) if (now >= s.nextWanderAt) this.wander(s, now);
       return;
     }
-    if (this.phase.name !== 'answer') return;
-    const t = now - this.phase.startedAt;
-    for (const s of this.botSeats()) {
-      const plan = s.plan;
-      if (!plan || this.game!.hasAnswered(s.id)) continue;
-      const typed = plan.typing.filter((e) => e.at <= t);
-      if (typed.length) this.setTyping(s, typed[typed.length - 1].n);
-      if (t >= plan.lockAt && this.game!.answer(s.id, plan.word, plan.lockAt).ok) {
-        s.typing = plan.word.length;
-        this.hurry(now);
-        this.touch();
-      }
-    }
+    this.game!.tick(this.phase, now);
   }
 
   private wander(s: Seat, now: number): void {
@@ -414,12 +376,13 @@ export class Room {
     const lounge = this.isLounge();
     const seat: Seat = {
       id: `s${++this.seatNo}`, key, name: '', look, bot, connected: true, goneAt: 0, ready: false,
-      score: 0, wins: 0, waiting: !lounge && this.phase.name !== 'countdown', typing: 0,
-      ...spotFor(this.seats.length), from: spotFor(this.seats.length), plan: null, nextWanderAt: now,
+      score: 0, wins: 0, waiting: !lounge && this.phase.name !== 'countdown' && !(this.game?.dropIn && this.phase.name === 'grab'), typing: 0,
+      ...spotFor(this.seats.length), from: spotFor(this.seats.length), nextWanderAt: now,
     };
     seat.name = this.freeName(name, seat);
     seat.look = this.freeColor(look, seat);
     this.seats.push(seat);
+    if (this.midGame() && !seat.waiting) this.game!.joined?.(seat);
     this.fx.push({ k: 'drop', id: seat.id });
     if (!bot) this.checkStart(now);
     this.touch();
@@ -474,24 +437,25 @@ export class Room {
   }
 
   view(id: string, now: number): RoomView {
-    const { name } = this.phase;
     const lounge = this.isLounge();
-    const show = name === 'countdown' || name === 'lobby' ? null : name;
+    const shown = this.game?.view(id, this.phase);
     return {
       code: this.code,
       lang: this.lang,
-      game: 'rarest',
+      game: this.game ? this.playing : this.chosen,
+      next: this.chosen,
       you: id,
       now,
       phase: this.phase,
       seats: this.seats.map((s): SeatView => ({
         id: s.id, name: s.name, look: s.look, bot: !!s.bot, connected: s.connected, ready: s.ready, score: s.score, wins: s.wins,
-        waiting: s.waiting, typing: s.typing, locked: name === 'answer' && !!this.game?.hasAnswered(s.id), x: s.x, z: s.z,
+        waiting: s.waiting, typing: s.typing, locked: !!this.game?.locked(s.id, this.phase), x: s.x, z: s.z,
       })),
       bots: this.bots,
       startsAt: lounge ? this.startsAt : null,
       warm: lounge ? { ...this.warm.view, got: [...this.warm.view.got], letters: [...this.warm.view.letters] } : null,
-      rarest: this.game && show ? this.game.view(id, show) : null,
+      rarest: shown?.rarest ?? null,
+      globe: shown?.globe ?? null,
     };
   }
 }
