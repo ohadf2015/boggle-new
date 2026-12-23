@@ -150,6 +150,43 @@ describe('a dropped connection', () => {
     });
   });
 
+  describe('leaving while the join is still running', () => {
+    const slowly = () => vi.mocked(isBlocked).mockImplementationOnce(() => new Promise((done) => setTimeout(() => done(null), 50)));
+    const settle = async (...joins: Promise<void>[]) => { await vi.advanceTimersByTimeAsync(100); await Promise.all(joins); };
+
+    it.each<[string, string, Proof]>([['a new player', 'Late', {}], ['somebody coming back', 'Guest', guestProof]])('seats %s no more', async (_, name, proof) => {
+      if (name === 'Guest') guest.drop('transport close');
+      const page = open('page');
+      slowly();
+      const joining = page.join(ROOM, name, proof);
+      await vi.advanceTimersByTimeAsync(10);
+      page.send('leaveRoom', { gameCode: ROOM.toLowerCase() });
+      await settle(joining);
+      expect(page.got('joined')).toEqual([]);
+      expect(Object.values(room()!.users).map((u) => u.socketId)).toEqual(['host', 'guest']);
+    });
+
+    it('a join sent after leaving counts', async () => {
+      const page = open('page');
+      slowly();
+      const first = page.join(ROOM, 'Late');
+      await vi.advanceTimersByTimeAsync(10);
+      page.send('leaveRoom', { gameCode: ROOM });
+      await settle(first, page.join(ROOM, 'Later'));
+      expect(names()).toEqual(['Host', 'Guest', 'Later']);
+    });
+
+    it('leaving another room does not stop it', async () => {
+      const page = open('page');
+      slowly();
+      const joining = page.join(ROOM, 'Late');
+      await vi.advanceTimersByTimeAsync(10);
+      page.send('leaveRoom', { gameCode: 'OTHER1' });
+      await settle(joining);
+      expect(names()).toContain('Late');
+    });
+  });
+
   describe('two tabs of one person', () => {
     it('closing the newer one starts the normal hold, and the older one comes back with the same proof', async () => {
       const second = open('guest-2');

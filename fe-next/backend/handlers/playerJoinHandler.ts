@@ -91,7 +91,7 @@ async function adoptJoinToken(socket: Socket, token: string | undefined): Promis
 function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
   // Handle player joining
-  const handlePlayerJoin = async (data: JoinGamePayload): Promise<void> => {
+  const handlePlayerJoin = async (data: JoinGamePayload, attempt: { left: boolean }): Promise<void> => {
     if (!checkRateLimit(socket.id)) {
       socket.emit('rateLimited');
       return;
@@ -193,6 +193,9 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
       });
       return;
     }
+
+    // After the last await: nothing below lets a leaveRoom in before the seat is taken.
+    if (attempt.left) return;
 
     // Ranked rooms only admit the two matched auth ids from the ticket.
     if (game.isRanked && game.rankedAllowedUserIds && game.rankedAllowedUserIds.length > 0) {
@@ -376,15 +379,20 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
   // A throw used to leave the client waiting out its 10s join timeout with no answer.
   // One at a time: a client sends two on a reconnect.
   let previous: Promise<void> = Promise.resolve();
+  const running = new Set<{ gameCode: string; left: boolean }>();
   socket.on('join', (data: JoinGamePayload) => {
-    previous = previous.then(() => handlePlayerJoin(data)).catch((error: unknown) => {
+    const attempt = { gameCode: String(data?.gameCode).toUpperCase(), left: false };
+    running.add(attempt);
+    previous = previous.then(() => handlePlayerJoin(data, attempt)).catch((error: unknown) => {
       logger.error('SOCKET', `Unhandled error in join handler: ${(error as Error)?.message ?? error}`, { socketId: socket.id });
       emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
-    });
+    }).finally(() => { running.delete(attempt); });
     return previous;
   });
 
-  registerPlayerRoomExitHandlers(io, socket);
+  registerPlayerRoomExitHandlers(io, socket, (gameCode) => {
+    for (const attempt of running) if (attempt.gameCode === String(gameCode).toUpperCase()) attempt.left = true;
+  });
 
 }
 
