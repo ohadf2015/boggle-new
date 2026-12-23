@@ -87,3 +87,21 @@ describe('verifySocketToken', () => {
     expect(result).toBeNull();
   });
 });
+
+describe('verifySocketToken, on a slow service and on nonsense', () => {
+  it('a join after a check that ran out of time takes the answer on its way, and asks once', async () => {
+    const { verifySocketToken } = await import('../socketAuth');
+    const foreign = await makeToken('signed-with-some-other-key-32-characters', { sub: 'slow-ana' });
+    const supabase = stubSupabase(() => new Promise((resolve) => setTimeout(resolve, 60, { data: { user: { id: 'slow-ana' } }, error: null })));
+    expect(await verifySocketToken(foreign, supabase as never, 20)).toBeNull();
+    expect(await verifySocketToken(foreign, supabase as never, 500)).toMatchObject({ userId: 'slow-ana' });
+    expect(supabase.auth.getUser).toHaveBeenCalledTimes(1);
+    await verifySocketToken(foreign, supabase as never, 500);
+    expect(supabase.auth.getUser).toHaveBeenCalledTimes(2);
+  });
+
+  it('a token that is not text is refused, not thrown on', async () => {
+    const { verifySocketToken } = await import('../socketAuth');
+    expect(await verifySocketToken({ a: 1 } as never, null)).toBeNull();
+  });
+});

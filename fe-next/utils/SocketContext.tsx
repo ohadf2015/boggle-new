@@ -8,7 +8,7 @@ import logger from '@/utils/logger';
 import { sanitizeRoomName } from '@/utils/consts';
 import { computeReconnectDelay } from '@/utils/reconnectDelay';
 import { isExpectedSocketErrorCode } from '@/utils/sentry';
-import { getRejoinIntent, planReconnectRejoin } from '@/utils/socketRejoin';
+import { getRejoinIntent, planReconnectRejoin, setHandshake } from '@/utils/socketRejoin';
 import { shouldArmBackgroundDisconnect } from '@/utils/socketBackgroundDisconnect';
 import { isClassroomLivePathname } from '@/lib/education/classroomLivePath';
 import { isFullscreenAdActive } from '@/hooks/useRewardAdPause';
@@ -173,6 +173,7 @@ export function getSharedSocket(): Socket {
         Promise.all([getAuthSession(), getCrazyGamesToken()]).then(([session, cgToken]) => {
           const token = session?.access_token;
           handshakeUserId = session?.user?.id ?? null;
+          setHandshake(token && handshakeUserId ? { token, userId: handshakeUserId } : null);
           const declaredBirthYear = !token ? readGuestBirthYear() : null;
           // Grandfather claim (2026-07-13): pre-existing guest installs are
           // adults without a declaration. Same trust level as declaredBirthYear.
@@ -210,6 +211,7 @@ export function releaseSharedSocket(): void {
     stopAuthUpgrade = null;
     refusedRetry?.stop();
     refusedRetry = null;
+    setHandshake(null);
     sharedSocketInstance.removeAllListeners();
     sharedSocketInstance.disconnect();
     sharedSocketInstance = null;
