@@ -12,7 +12,7 @@
 // content/<locale>.ts (one per shipped locale) to stay under the 500-line
 // file limit — this module just re-exports the combined map so every
 // existing `from './content'` import keeps working unchanged.
-// Effective date: 2026-09-25.
+// Effective date: 2026-12-23.
 
 export type { PrivacySection, PrivacyContent } from './content/shared';
 import type { PrivacyContent } from './content/shared';
