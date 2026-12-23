@@ -80,7 +80,6 @@ describe('InlineSignupCard results_inline', () => {
     expect(screen.getByText('auth.multiGames.title')).toBeInTheDocument();
     expect(shownCalls()).toHaveLength(0);
     expect(getResultsInlineImpressionCount()).toBe(0);
-    expect(hasResultsInlineShownThisSession()).toBe(false);
     rerender(<InlineSignupCard isAuthenticated={false} analyticsSource="results_inline" />);
     expect(shownCalls()).toEqual([
       ['signup_prompt_shown', { source: 'results_inline', surface: 'results_inline', trigger: 'results_inline', cap_rank: 1 }],

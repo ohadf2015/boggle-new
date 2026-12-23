@@ -401,7 +401,7 @@ export function MpResultsStage({ c }: { c: MpResultsController }) {
             xp={socketEvents.xpGainedData && { gained: socketEvents.xpGainedData.xpEarned, total: socketEvents.xpGainedData.newTotalXp }}
             opponentUserIds={boardRows.flatMap((r) => (!r.isMe && !r.isBot && r.userId ? [r.userId] : []))}
             holdNamePrompt={!asks.namePrompt}
-            holdGuestSave
+            holdGuestSave={c.isGuest}
             {...(showH2hStrip ? { rival: mpH2hRival(rival, h2h), onRematch: rematch } : {})}
           /></div>
       )}
