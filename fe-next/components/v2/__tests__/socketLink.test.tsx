@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 type Handler = (...a: unknown[]) => void;
-const fake = vi.hoisted(() => ({ handlers: new Map<string, (...a: unknown[]) => void>(), socket: null as unknown as Record<string, unknown> }));
-vi.mock('socket.io-client', () => ({ io: () => fake.socket }));
+const fake = vi.hoisted(() => ({ handlers: new Map<string, (...a: unknown[]) => void>(), dialled: null as unknown, socket: null as unknown as Record<string, unknown> }));
+vi.mock('socket.io-client', () => ({ io: (url: string, options: object) => { fake.dialled = { url, options }; return fake.socket; } }));
 vi.mock('@/utils/supabase/client', () => ({ createClient: () => ({ auth: { getSession: async () => ({ data: { session: null } }) } }) }));
 vi.mock('@/utils/SocketContext', () => ({ getSocketURL: () => '' }));
 
@@ -17,6 +17,11 @@ describe('the live line', () => {
     fake.socket = { connected: false, active: false, on: (n: string, f: Handler) => { const old = fake.handlers.get(n); fake.handlers.set(n, (...a) => { old?.(...a); f(...a); }); }, off: () => {}, connect: vi.fn(), disconnect: vi.fn(), emit: vi.fn() };
   });
   afterEach(() => vi.clearAllMocks());
+
+  it('opens a line of its own, not the one the page before left open', () => {
+    dialServer('device', events()).close();
+    expect(fake.dialled).toMatchObject({ options: { forceNew: true } });
+  });
 
   it('tells a closed door from a bad network', () => {
     const on = events();

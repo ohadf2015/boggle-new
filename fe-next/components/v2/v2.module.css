@@ -345,3 +345,16 @@ button.gift svg { animation: wiggle 2.4s infinite; }
   /* Its last frame is empty, and the count must be seen. */
   .root .number { animation: none; }
 }
+
+.dayName { flex: 1; font: 700 20px/1.15 var(--v2-display); color: var(--cream); text-align: center; text-wrap: balance; }
+.beta { width: fit-content; max-width: 30em; margin: 8px auto 0; padding: 4px 10px; border-radius: 9px; background: var(--veil); color: var(--cream); font: 500 13px/1.3 var(--v2-text); text-align: center; text-wrap: balance; }
+.beta b { margin-inline-end: 6px; padding: 1px 6px; border-radius: 5px; background: var(--cyan); color: var(--ink); font-weight: 700; }
+.dayBoard { width: 100%; max-height: 172px; margin: 0; padding: 0; overflow-y: auto; list-style: none; border: 3px solid var(--ink); border-radius: 12px; background: var(--cream); color: var(--ink); position: relative; }
+.dayBoard li { display: grid; grid-template-columns: 2em 1fr auto; gap: 8px; padding: 7px 12px; font: 500 15px/1.2 var(--v2-text); text-align: start; }
+.dayBoard li + li { border-top: 2px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.dayBoard li[data-me] { background: var(--yellow); }
+.dayBoard b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dayNext { display: grid; justify-items: center; gap: 6px; width: 100%; }
+.dayNext a { font-family: var(--v2-display); font-weight: 600; text-align: center; text-decoration: none; }
+.dayNext a:last-child { text-decoration: underline; }
+

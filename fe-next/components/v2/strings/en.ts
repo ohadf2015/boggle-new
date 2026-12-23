@@ -10,6 +10,12 @@ export const en = {
   names: ['Biscuit', 'Pickle', 'Waffle', 'Noodle', 'Pudding', 'Pretzel', 'Dumpling', 'Popcorn'],
   loading: 'Baking your island',
   // Lobby
+  beta: 'Beta',
+  betaHint: 'New and still changing. Tell us how it was after a game.',
+  daily: {
+    title: 'Daily {game}', same: { run: 'Everyone starts with the same tower today.', rarest: 'Everyone gets the same five clues today.' }, once: 'One try counts.', start: 'Start', done: 'Done for today', tomorrow: 'Next one tomorrow',
+    first: 'Nobody has a score yet today. Be the first', board: 'Today\'s scores', off: 'We can\'t load today\'s scores right now. You can still play.', friends: 'Play with friends',
+  },
   room: 'Room {code}',
   invite: 'Invite',
   inviteText: 'Come play with me on LexiClash',

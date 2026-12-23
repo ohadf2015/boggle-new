@@ -11,6 +11,7 @@ const REPLY_MS = 8000;
 /** The live server. Its own connection, separate from the one today's games use. */
 export const dialServer: Dial = (device, on) => {
   const socket = io(`${getSocketURL()}/v2`, {
+    forceNew: true,
     transports: ['websocket', 'polling'],
     reconnectionDelay: 400,
     reconnectionDelayMax: 4000,

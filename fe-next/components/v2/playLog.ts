@@ -11,7 +11,8 @@ const facts = (v: RoomView) => ({
   people: v.seats.filter((s) => !s.bot).length,
   bots: v.seats.filter((s) => s.bot).length,
   play_language: v.lang,
-  isMultiplayer: true,
+  isMultiplayer: !v.daily,
+  daily: v.daily?.day,
   gameCode: v.code,
 });
 
@@ -34,7 +35,7 @@ export function usePlayLog(view: RoomView | null): void {
     const mine = view.seats.find((s) => s.id === view.you)?.score ?? 0;
     const place = 1 + view.seats.filter((s) => s.score > mine).length;
     const done = view.phase.name === 'finale' && view.code === game.last.code;
-    trackGameEnd(MODE, mine, 0, done, Math.round((view.phase.startedAt - game.at) / 1000), { ...facts(done ? view : game.last), roundId: game.id, place, isWinner: done && place === 1 && mine > 0 });
+    trackGameEnd(MODE, mine, 0, done, Math.round((view.phase.startedAt - game.at) / 1000), { ...facts(done ? view : game.last), roundId: game.id, place, isWinner: done && place === 1 && mine > 0 && !view.daily });
   }, [view]);
   useEffect(() => () => {
     const game = on.current;

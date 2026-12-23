@@ -106,7 +106,7 @@ export class BlastGame implements Game {
       if (s.bot) this.play(s, s.bot, t);
       else if (!s.hint && t >= s.nextAt && t - s.lastAt > (s.words ? HINT_AFTER_MS : FIRST_HINT_MS)) {
         s.nextAt = t + 1000;
-        s.hint = s.tower.find(4, this.table.rng, (w) => !s.used.has(w) && !this.refuses(s, w))?.map((i) => s.tower.cells[i].id) ?? null;
+        s.hint = s.tower.find(4, Math.random, (w) => !s.used.has(w) && !this.refuses(s, w))?.map((i) => s.tower.cells[i].id) ?? null;
         this.table.touch();
       }
     }

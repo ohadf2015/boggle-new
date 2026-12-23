@@ -1,0 +1,103 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { DAILY_GAMES, type DailyView, type RoomView } from '@/shared/v2/types';
+import { fill, useStrings } from '../strings';
+import { sfx } from '../sound';
+import type { RoomApi } from '../useRoom';
+import { markDaily } from '../dailyMark';
+import css from '../v2.module.css';
+import { HowTo } from './HowTo';
+import { Icon } from './icons';
+import { Rate } from './Rate';
+import { bestOf } from './summary';
+import { useKeys } from './useKeys';
+
+interface Props { view: RoomView; locale: string }
+
+/** Before the one try that counts, and what is left of the day after it. */
+export function DailyPanel({ view, room, locale, onDress }: Props & { room: RoomApi; onDress: () => void }) {
+  const t = useStrings();
+  const daily = view.daily!;
+  const waiting = daily.state === 'loading';
+  const start = () => { if (waiting || daily.mine) return; sfx.lock(); void room.act({ t: 'ready', on: true }); };
+  useKeys((k) => { if (k !== 'Enter' || daily.mine) return false; start(); return true; });
+  if (daily.mine) return <div className={css.panel}><Mine daily={daily} /><Board daily={daily} /><Next daily={daily} locale={locale} /></div>;
+  return (
+    <div className={css.panel}>
+      <p className={css.hint}>{t.daily.same[daily.game]} {t.daily.once}</p>
+      <HowTo game={daily.game} lang={view.lang} />
+      <div className={css.go}>
+        <button type="button" className={css.big} disabled={waiting} onClick={start}>{t.daily.start}<kbd aria-hidden="true">Enter</kbd></button>
+      </div>
+      <button type="button" className={css.small} onClick={onDress}><Icon name="hat" />{t.dress}</button>
+      <Board daily={daily} />
+    </div>
+  );
+}
+
+export function DailyHead({ view }: { view: RoomView }) {
+  const t = useStrings();
+  const score = view.seats.find((s) => s.id === view.you)?.score ?? 0;
+  return <div className={css.sign} data-win=""><h1>{fill(t.points, { n: score })}</h1><p>{t.daily.done}</p></div>;
+}
+
+export function DailyFinale({ view, locale, onShare }: Props & { onShare: () => Promise<void> }) {
+  const t = useStrings();
+  const [busy, setBusy] = useState(false);
+  const daily = view.daily!;
+  const best = bestOf(t, view, view.you);
+  return (
+    <div className={css.panel} data-finale="">
+      <Mine daily={daily} />
+      <Board daily={daily} />
+      {best && (
+        <div className={css.best}>
+          <div><p>{best.title}</p><b dir="auto">{best.word}</b><p dir="auto">{best.line}</p></div>
+          <button type="button" className={css.small} disabled={busy} onClick={() => { setBusy(true); void onShare().finally(() => setBusy(false)); }}><Icon name="share" />{t.share}</button>
+        </div>
+      )}
+      <Rate game={daily.game} />
+      <Next daily={daily} locale={locale} />
+    </div>
+  );
+}
+
+function Mine({ daily }: { daily: DailyView }) {
+  const t = useStrings();
+  const { mine, day, game } = daily;
+  useEffect(() => { if (mine) markDaily(day, game); }, [mine, day, game]);
+  if (!mine) return null;
+  return (
+    <div className={css.place}>
+      {mine.place !== null && <b dir="ltr" style={{ ['--c' as string]: 'var(--yellow)' }}>{mine.place}<small>/{daily.of}</small></b>}
+      <div>
+        <strong>{fill(t.points, { n: mine.score })}</strong>
+        <p>{mine.wave ? `${fill(t.run.wave, { n: mine.wave, total: 9 })}. ` : ''}{t.daily.tomorrow}</p>
+      </div>
+    </div>
+  );
+}
+
+function Board({ daily }: { daily: DailyView }) {
+  const t = useStrings();
+  if (daily.state === 'loading') return null;
+  if (daily.state === 'off') return <p className={css.hint} role="status">{t.daily.off}</p>;
+  if (!daily.top.length) return <p className={css.hint}>{t.daily.first}</p>;
+  return (
+    <ol className={css.dayBoard} aria-label={t.daily.board}>
+      {daily.top.map((r, i) => <li key={i} data-me={r.me || undefined}><span dir="ltr">{r.place}</span><b dir="auto">{r.name}</b><strong dir="ltr">{r.score}</strong></li>)}
+    </ol>
+  );
+}
+
+/** Plain links: the next page starts clean, with a room of its own. */
+function Next({ daily, locale }: { daily: DailyView; locale: string }) {
+  const t = useStrings();
+  const other = DAILY_GAMES.find((g) => g !== daily.game)!;
+  return (
+    <div className={css.dayNext}>
+      <a className={css.big} href={`/${locale}/v2?daily=${other}`}>{fill(t.daily.title, { game: t.games[other] })}</a>
+      <a className={css.link} href={`/${locale}/v2`}>{t.daily.friends}</a>
+    </div>
+  );
+}

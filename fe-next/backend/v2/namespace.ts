@@ -8,6 +8,7 @@
  */
 import type { Namespace, Server, Socket } from 'socket.io';
 import { Adapter } from 'socket.io-adapter';
+import { getSharedRedisClient } from '../redis/connection';
 import { limitConnectionsPerIp, limitTotalConnections } from '../../server/connectionLimits';
 import { Hub, TICK_MS, type HubDeps } from '../../shared/v2/hub';
 import { MemoryTally } from '../../shared/v2/rarest/crowd';
@@ -18,6 +19,7 @@ import type { V2Lang } from '../../shared/v2/types';
 import enData from '../../shared/v2/rarest/data/en.json';
 import heData from '../../shared/v2/rarest/data/he.json';
 import { cleanClues, cleanWords, isRudeName } from './clean';
+import { RedisBoard } from './dailyBoard';
 import { readAction, readHello } from './messages';
 import { isPlayableWord, loadWords } from './words';
 
@@ -49,11 +51,12 @@ export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () =>
     clues: { en: cleanClues((enData as unknown as ClueFile).clues), he: cleanClues((heData as unknown as ClueFile).clues) },
     globe: { en: cleanWords(enGlobe), he: cleanWords(heGlobe) },
     tally: new MemoryTally(),
+    daily: new RedisBoard(getSharedRedisClient),
     isWord: isPlayableWord,
     rng: Math.random,
     now: Date.now,
     niceName,
-    onBroken: (code, err) => opts.log?.('v2 room closed after an error', { code, err: String(err) }),
+    onBroken: (code, err) => opts.log?.('v2 room trouble', { code, err: String(err) }),
     ...opts.hub,
   });
   const load = opts.loadWords ?? loadWords;

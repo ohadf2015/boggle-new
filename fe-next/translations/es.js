@@ -2762,6 +2762,7 @@ const es = {
     "party3dTitle": "Nuevo: juegos de palabras en 3D con amigos",
     "party3dLine": "Cuatro juegos rápidos. Abre uno, envía el enlace y jugad juntos. Sin registro.",
     "party3dPlay": "Jugar ahora",
+    "party3dBeta": "Beta",
     "towerDailyTitle": "Torre de palabras del día",
     "weeklyTitle": "Tablero semanal",
     "weeklyLine": "El giro de esta semana",
@@ -11481,6 +11482,7 @@ const es = {
 "noTimer": "Sin reloj",
 "progressLabel": "Progreso de hoy",
 "requiredDone": "¡Listos los dos de hoy! El acertijo extra es opcional.",
+"beta3d": { "tag": "Beta", "title": "Extra: los juegos 3D de hoy", "line": "Todos empiezan igual y hay un intento por juego. No hacen falta para completar el día.", "run": "Ruta explosiva", "rarest": "La palabra más rara", "play": "Jugar", "done": "Ver tu puesto" },
 "pastPuzzles": "¿Te perdiste un día? Acertijos anteriores"
 },
 "archivePage": { "backToHub": "Volver a los puzzles de hoy",

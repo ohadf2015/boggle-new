@@ -9,8 +9,9 @@
  *
  * Pure logic: no sockets, no timers, no clock of its own. `now` always comes in.
  */
+import { DAILY_GONE_MS, seeded, slotKey, type DailyEntry, type DailySlot, type DailyStanding } from './daily';
 import { OPEN_PHASES, START, type GameDeps } from './games';
-import { cleanLook, cleanName } from './people';
+import { cleanLook, cleanName, freeColor, freeName } from './people';
 import { PERSONAS, type Persona } from './personas';
 import { PRANKS, newPrank, type Prank, type PrankView } from './prank';
 import { RarestFlow } from './rarest/flow';
@@ -18,8 +19,8 @@ import { no, type Game, type Table } from './rules';
 import { MAX_BOTS } from './timing';
 import { Warm, clampToFloor, spotFor, FLOOR } from './warm';
 import {
-  EMOTES, GAMES, LOOK_COLORS, MAX_SEATS,
-  type Action, type Fx, type GameId, type Look, type PhaseName, type PhaseView, type Result, type RoomView, type SeatView, type V2Lang,
+  EMOTES, GAMES, MAX_SEATS,
+  type Action, type DailyView, type Fx, type GameId, type Look, type PhaseName, type PhaseView, type Result, type RoomView, type SeatView, type V2Lang,
 } from './types';
 
 /** Once one person is ready, the others get this long before the game starts anyway. */
@@ -52,6 +53,7 @@ interface Seat {
 
 export interface RoomDeps extends GameDeps {
   code: string;
+  daily?: DailySlot;
   now: number;
 }
 
@@ -74,15 +76,28 @@ export class Room {
   private changed = true;
   private seatNo = 0;
   private emptySince: number;
+  private readonly play: GameDeps;
+  private daily: DailyView | null = null;
+  private counted = false;
 
   constructor(private readonly deps: RoomDeps) {
     this.code = deps.code;
     this.lang = deps.lang;
+    this.play = deps;
+    if (deps.daily) {
+      const { day, game } = deps.daily;
+      // The numbers behind the rarity stay put for the day, so early and late players are scored alike.
+      const tally = { get: () => new Map<string, number>(), add: (k: string, w: string) => deps.tally.add(k, w) };
+      this.play = { ...deps, rng: seeded(slotKey(deps.daily)), tally };
+      this.daily = { day, game, state: 'loading', mine: null, of: 0, top: [] };
+      this.chosen = game;
+      this.bots = 0;
+    }
     this.warm = new Warm(deps.lang, deps.rng);
     this.phase = { name: 'lobby', startedAt: deps.now, endsAt: null, round: 0, rounds: 0 };
     this.table = {
       lang: deps.lang,
-      rng: deps.rng,
+      rng: this.play.rng,
       players: () => this.seats.filter((s) => !s.waiting),
       fx: (f) => this.fx.push(f),
       typing: (id, n) => this.setTyping(id, n),
@@ -101,6 +116,7 @@ export class Room {
   join(key: string, who: { name: string; look: Look }, now: number): string | null {
     const old = this.seats.find((s) => s.key === key);
     if (old) {
+      if (this.daily && old.goneAt) this.resume(now - old.goneAt);
       old.connected = true;
       old.goneAt = 0;
       this.touch();
@@ -122,8 +138,13 @@ export class Room {
     seat.ready = false;
     seat.typing = 0;
     this.checkStart(now);
-    if (this.midGame()) this.game!.missing(seat, false, this.phase, now);
+    if (this.midGame() && !this.daily) this.game!.missing(seat, false, this.phase, now);
     this.touch();
+  }
+
+  private resume(away: number): void {
+    const { startedAt, endsAt } = this.phase;
+    if (this.midGame()) this.phase = { ...this.phase, startedAt: startedAt + away, endsAt: endsAt === null ? null : endsAt + away };
   }
 
   /** Left on purpose. */
@@ -136,17 +157,31 @@ export class Room {
     this.touch();
   }
 
-  get people(): number {
-    return this.seats.filter((s) => !s.bot && s.connected).length;
-  }
+  get people(): number { return this.seats.filter((s) => !s.bot && s.connected).length; }
 
-  isDead(now: number): boolean {
-    return this.people === 0 && now - this.emptySince > EMPTY_ROOM_MS;
-  }
+  isDead = (now: number): boolean => this.people === 0 && now - this.emptySince > (this.daily ? DAILY_GONE_MS : EMPTY_ROOM_MS);
 
   /** Everybody left on purpose: nobody is coming back to a seat. */
-  isDeserted(): boolean {
-    return this.seats.every((s) => s.bot);
+  isDeserted = (): boolean => this.seats.every((s) => s.bot);
+
+  /* ---------- the daily ---------- */
+
+  setDaily(s: DailyStanding | null): void {
+    if (!this.daily) return;
+    this.daily = s ? { ...this.daily, ...s, state: 'ok' } : { ...this.daily, state: 'off' };
+    this.touch();
+  }
+
+  /** The score to write down, once: at the end, or with `closing` whatever they had when they went. */
+  takeDaily(closing = false): (DailyEntry & { key: string }) | null {
+    const over = this.phase.name === 'finale';
+    const seat = this.seats[0];
+    if (!this.daily || this.counted || this.daily.mine || !seat || !(over || (closing && this.midGame() && (seat.score > 0 || this.phase.round > 1)))) return null;
+    this.counted = true;
+    const wave = this.game?.view(seat.id, this.phase).blast?.run?.wave;
+    this.daily = { ...this.daily, mine: { score: seat.score, wave, place: null } };
+    this.touch();
+    return { key: seat.key, name: seat.name, look: seat.look, score: seat.score, wave };
   }
 
   /* ---------- what people do ---------- */
@@ -156,12 +191,12 @@ export class Room {
     if (!seat) return no('gone');
     switch (a.t) {
       case 'ready':
-        if (!this.isLounge()) return no('not-now');
+        if (!this.isLounge() || (this.daily && (this.counted || this.daily.mine || this.daily.state === 'loading'))) return no('not-now');
         seat.ready = a.on;
         this.checkStart(now);
         return this.done();
       case 'bots':
-        if (!this.isLounge()) return no('not-now');
+        if (!this.isLounge() || this.daily) return no('not-now');
         this.bots = Math.max(0, Math.min(MAX_BOTS, Math.round(a.n)));
         this.trimBots(now);
         this.nextBotAt = Math.min(this.nextBotAt, now + 250);
@@ -182,7 +217,7 @@ export class Room {
         this.fx.push({ k: 'emote', id: seat.id, e: a.e });
         return { ok: true };
       case 'game':
-        if (!this.isLounge()) return no('not-now');
+        if (!this.isLounge() || this.daily) return no('not-now');
         if (!GAMES.includes(a.game)) return no('bad-request');
         this.chosen = a.game;
         return this.done();
@@ -228,6 +263,8 @@ export class Room {
 
   tick(now: number): void {
     if (this.people > 0) this.emptySince = now;
+    // One player, one try: the clock waits for them.
+    else if (this.daily && this.midGame()) return;
     this.sweep(now);
     this.runBots(now);
     if (this.prank && !this.prank.kind && now >= this.prank.until) this.pull(PRANKS[Math.floor(this.deps.rng() * PRANKS.length)]);
@@ -257,7 +294,7 @@ export class Room {
     this.startsAt = null;
     for (const s of this.seats) Object.assign(s, { score: 0, ready: false, typing: 0, waiting: false });
     this.playing = this.chosen;
-    this.game = START[this.chosen](this.deps, this.table, this.recent);
+    this.game = START[this.chosen](this.play, this.table, this.recent);
     if (this.game instanceof RarestFlow) this.recent = this.game.clueIds;
     this.go('countdown', now, this.game.countdownMs);
   }
@@ -286,7 +323,7 @@ export class Room {
     return this.phase.name === 'lobby' || this.phase.name === 'finale';
   }
 
-  private midGame(): boolean {
+  midGame(): boolean {
     return this.game !== null && !this.isLounge();
   }
 
@@ -401,22 +438,8 @@ export class Room {
     return seat;
   }
 
-  /** Two people called Noa become Noa and Noa 2, so nobody mixes them up on the board. */
-  private freeName(name: string, me: Seat): string {
-    const taken = new Set(this.seats.filter((s) => s !== me).map((s) => s.name));
-    if (!taken.has(name)) return name;
-    for (let i = 2; ; i++) if (!taken.has(`${name} ${i}`)) return `${name} ${i}`;
-  }
-
-  /** Eight colours, eight seats: a newcomer gets a free one if theirs is taken. */
-  private freeColor(look: Look, me: Seat): Look {
-    const taken = new Set(this.seats.filter((s) => s !== me).map((s) => s.look.color));
-    for (let i = 0; i < LOOK_COLORS; i++) {
-      const color = (look.color + i) % LOOK_COLORS;
-      if (!taken.has(color)) return { ...look, color };
-    }
-    return look;
-  }
+  private freeName = (name: string, me: Seat) => freeName(name, this.seats.filter((s) => s !== me));
+  private freeColor = (look: Look, me: Seat) => freeColor(look, this.seats.filter((s) => s !== me));
 
   private find(id: string): Seat | undefined {
     return this.seats.find((s) => s.id === id);
@@ -470,6 +493,7 @@ export class Room {
       globe: shown?.globe ?? null,
       blast: shown?.blast ?? null,
       prank: this.prank,
+      daily: this.daily,
     };
   }
 }

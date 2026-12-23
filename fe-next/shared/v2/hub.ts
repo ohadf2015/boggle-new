@@ -4,6 +4,7 @@
  * server plugs sockets in; the offline test page plugs the screen in directly,
  * so both run the very same rooms.
  */
+import { dayOf, type DailyBoard, type DailySlot } from './daily';
 import { Lexicon } from './globe/lexicon';
 import type { GlobeWords } from './globe/types';
 import type { IsWord } from './letters';
@@ -23,6 +24,8 @@ export interface HubDeps {
   clues: Record<V2Lang, ClueData[]>;
   globe: Record<V2Lang, GlobeWords>;
   tally: AnswerTally;
+  /** Without one there is no daily game. */
+  daily?: DailyBoard;
   isWord: IsWord;
   rng: () => number;
   now: () => number;
@@ -47,9 +50,17 @@ export const TICK_MS = 100;
 /** Changes closer together than this travel in one message. */
 const FLUSH_MS = 40;
 
+interface Unsaved { room: Room; tries: number; at: number; write: () => ReturnType<DailyBoard['record']> }
+const SAVE_AGAIN_MS = 10_000;
+const SAVE_TRIES = 60;
+
 export class Hub {
   private readonly rooms = new Map<string, Room>();
   private readonly sessions = new Set<Session>();
+  /** Whose daily run is in which room. */
+  private readonly dailies = new Map<string, string>();
+  private readonly slots = new Map<Room, DailySlot>();
+  private unsaved: Unsaved[] = [];
   private readonly flushed = new WeakMap<Room, number>();
   /** One per language, made when the first room needs it. */
   private readonly lexicons = new Map<V2Lang, Lexicon>();
@@ -86,38 +97,106 @@ export class Hub {
     for (const room of this.rooms.values()) {
       try {
         room.tick(now);
-        if (room.isDead(now)) this.rooms.delete(room.code);
+        if (this.slots.has(room)) this.count(room);
+        if (room.isDead(now)) this.drop(room);
         else this.flush(room);
       } catch (err) {
-        this.rooms.delete(room.code);
         this.deps.onBroken?.(room.code, err);
+        this.drop(room);
       }
     }
+    this.saveAgain(now);
   }
 
   private leave(room: Room, seat: string): void {
+    if (this.slots.has(room)) this.count(room, true);
     room.leave(seat, this.deps.now());
-    if (room.isDeserted()) this.rooms.delete(room.code);
+    if (room.isDeserted()) this.drop(room);
     else this.flush(room);
+  }
+
+  private drop(room: Room): void {
+    this.rooms.delete(room.code);
+    if (!this.slots.has(room)) return;
+    try {
+      this.count(room, true);
+    } catch (err) {
+      this.deps.onBroken?.(room.code, err);
+    }
+    for (const [who, code] of this.dailies) if (code === room.code) this.dailies.delete(who);
+    this.slots.delete(room);
+  }
+
+  /** Write a finished daily down and show where it landed. */
+  private count(room: Room, closing = false): void {
+    const slot = this.slots.get(room)!;
+    const done = room.takeDaily(closing);
+    if (!done) return;
+    const { key, ...entry } = done;
+    this.save({ room, tries: 0, at: 0, write: () => this.deps.daily!.record(slot, key, entry) });
+  }
+
+  private save(s: Unsaved): void {
+    const saved = s.write();
+    saved.catch(() => { if (s.tries < SAVE_TRIES) this.unsaved.push({ ...s, tries: s.tries + 1, at: this.deps.now() + SAVE_AGAIN_MS }); });
+    this.standing(s.room, saved);
+  }
+
+  /** A score is somebody's only try of the day: keep trying while the board is away. */
+  private saveAgain(now: number): void {
+    const due = this.unsaved.filter((s) => s.at <= now);
+    if (!due.length) return;
+    this.unsaved = this.unsaved.filter((s) => s.at > now);
+    for (const s of due) this.save(s);
+  }
+
+  private standing(room: Room, asked: ReturnType<DailyBoard['load']>): void {
+    asked.then((s) => room.setDaily(s), (err) => {
+      room.setDaily(null);
+      this.deps.onBroken?.(room.code, err);
+    }).then(() => { if (this.rooms.has(room.code)) this.flush(room); }).catch((err) => this.deps.onBroken?.(room.code, err));
+  }
+
+  private openDaily(me: Session, req: HelloRequest, now: number): Room | null {
+    const slot: DailySlot = { day: dayOf(now), lang: req.lang, game: req.daily! };
+    const who = `${slot.lang}:${slot.game}:${me.key}`;
+    const mine = this.rooms.get(this.dailies.get(who) ?? '');
+    // A run that began before midnight is finished as that day's.
+    if (mine && (mine.midGame() || this.slots.get(mine)?.day === slot.day)) return mine;
+    if (!this.deps.daily || !me.mayOpen() || !this.makeRoom()) return null;
+    // Not a code anybody can type, so nobody walks in.
+    const room = this.open(`~${this.freeCode()}`, req.lang, now, slot);
+    this.dailies.set(who, room.code);
+    this.slots.set(room, slot);
+    this.standing(room, this.deps.daily.load(slot, me.key));
+    return room;
+  }
+
+  private open(code: string, lang: V2Lang, now: number, daily?: DailySlot): Room {
+    const room = new Room({ ...this.deps, code, lang, clues: this.deps.clues[lang], lexicon: this.lexicon(lang), now, daily });
+    this.rooms.set(code, room);
+    return room;
   }
 
   /** Is there room for one more? At the limit, one that nobody is in makes way. */
   private makeRoom(): boolean {
     if (this.rooms.size < (this.deps.maxRooms ?? 500)) return true;
-    for (const r of this.rooms.values()) if (r.people === 0) return this.rooms.delete(r.code);
-    return false;
+    const empty = [...this.rooms.values()].filter((r) => r.people === 0);
+    // Somebody may be coming back to a paused daily, so those go last.
+    const out = empty.find((r) => !this.slots.has(r) || !r.midGame()) ?? empty[0];
+    if (out) this.drop(out);
+    return !!out;
   }
 
   private hello(me: Session, req: HelloRequest): HelloReply {
     const now = this.deps.now();
-    const code = CODE_RE.test(req.code ?? '') ? req.code! : '';
-    let room = code ? this.rooms.get(code) : undefined;
+    const code = !req.daily && CODE_RE.test(req.code ?? '') ? req.code! : '';
+    let room = req.daily ? this.openDaily(me, req, now) ?? undefined : code ? this.rooms.get(code) : undefined;
     const reopened = !!code && !room;
     if (!room) {
-      if (!me.mayOpen() || !this.makeRoom()) return { ok: false, why: 'busy' };
+      if (req.daily || !me.mayOpen() || !this.makeRoom()) return { ok: false, why: 'busy' };
       // A code nobody is in any more opens again under the same code, so an old link always leads to a game.
-      room = new Room({ ...this.deps, code: code || this.freeCode(), lang: req.lang, clues: this.deps.clues[req.lang], lexicon: this.lexicon(req.lang), now });
-      this.rooms.set(room.code, room);
+      room = this.open(code || this.freeCode(), req.lang, now);
     }
     const name = this.deps.niceName ? this.deps.niceName(req.name) : req.name;
     const seat = room.join(me.key, { name, look: req.look }, now);
