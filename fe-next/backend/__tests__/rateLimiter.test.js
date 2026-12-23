@@ -57,13 +57,13 @@ describe('RateLimiter', () => {
       expect(RateLimiter.getClientIp(socket)).toBe('127.0.0.1');
     });
 
-    it('should prefer x-vercel-forwarded-for over x-real-ip and x-forwarded-for', () => {
+    it('should ignore x-vercel-forwarded-for, which any client can send', () => {
       const socket = {
         handshake: {
           headers: {
             'x-forwarded-for': '9.9.9.9, 10.0.0.1',
-            'x-real-ip': '10.0.0.2',
-            'x-vercel-forwarded-for': '203.0.113.8',
+            'x-real-ip': '203.0.113.8',
+            'x-vercel-forwarded-for': '10.0.0.2',
           },
           address: '127.0.0.1'
         }

@@ -2,6 +2,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 
+vi.mock('@/utils/supabase/bearerHeader', () => ({ accessToken: async () => 'teacher-token' }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: vi.fn() }));
 vi.mock('react-hot-toast', () => ({ default: { error: vi.fn(), success: vi.fn() } }));
 // Under fake timers waitFor gives up after a few real ms; a real crypto digest on a busy runner can take longer.
@@ -61,7 +62,7 @@ describe('classroom host reload: no create before sign-in resolves, and a refusa
   });
   afterEach(() => vi.useRealTimers());
 
-  it('waits for the signed-in user before creating, then sends their id', async () => {
+  it('waits for the signed-in user before creating, then sends their sign-in token', async () => {
     const socket = makeSocket();
     const { result, rerender } = renderHook(({ user }) => useMultiplayerJoin(makeOptions(socket, user) as never), {
       initialProps: { user: null as { id: string } | null },
@@ -75,7 +76,7 @@ describe('classroom host reload: no create before sign-in resolves, and a refusa
     await act(async () => { await vi.advanceTimersByTimeAsync(200); });
 
     expect(creates(socket)).toHaveLength(1);
-    expect(creates(socket)[0][1]).toMatchObject({ gameCode: 'CLS123', authUserId: 'teacher-1', isClassroom: true });
+    expect(creates(socket)[0][1]).toMatchObject({ gameCode: 'CLS123', authToken: 'teacher-token', isClassroom: true });
   });
 
   it('never creates a classroom room signed out, and leaves a refusal the entry can retry from', async () => {

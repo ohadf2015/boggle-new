@@ -9,22 +9,17 @@ import type { GameState } from '../modules/gameState/types.js';
 
 import {
   getGame,
-  deleteGame,
-  removeUserFromGame,
   getGameUsers,
-  getActiveRooms,
   updateHostSocketId,
   updateUserSocketId,
   getLeaderboard,
   getTournamentIdFromGame,
   getAuthUserConnection,
-  isRoomEmpty,
 } from '../modules/gameStateManager.js';
 
 import {
   broadcastToRoom,
   broadcastToRoomExceptSender,
-  broadcastActiveRooms,
   getGameRoom,
   joinRoom,
   leaveRoom,
@@ -34,8 +29,7 @@ import {
   LOBBY_ROOM
 } from '../utils/socketHelpers.js';
 
-import timerManager, { clearGameTimer } from '../utils/timerManager.js';
-import { cleanupGameBots } from '../modules/botManager.js';
+import timerManager from '../utils/timerManager.js';
 import { addPlayerMidTournament, getTournament, getTournamentStandings } from '../modules/tournamentManager.js';
 import { ACHIEVEMENT_ICONS } from '../modules/achievementManager.js';
 import logger from '../utils/logger.js';
@@ -45,6 +39,8 @@ import { getGameModeModule } from '../modes/index.js';
 import { buildRoundPayload } from '../modes/roundPayload.js';
 import { resendFinishedResults } from './finishedResultsResend.js';
 import { broadcastRoomUsers } from './classroomUsersBroadcast.js';
+import { accountSeat } from './droppedSeats.js';
+import { leaveSeat } from './leaveSeat.js';
 import { parkSameConnectionGhost } from './sameConnectionGhost.js';
 
 interface AuthConnectionResult {
@@ -132,45 +128,12 @@ async function handleExistingAuthConnectionJoin(io: Server, socket: Socket, auth
     }
   }
 
-  if (existingConnection.isHost) {
-    const oldGame = getGame(existingConnection.gameCode);
-    if (oldGame) {
-      if (oldGame.reconnectionTimeout) {
-        clearTimeout(oldGame.reconnectionTimeout);
-        oldGame.reconnectionTimeout = null;
-      }
-      broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'hostLeftRoomClosing', {
-        message: 'Host joined a different game. Room is closing.',
-        i18nKey: 'multiplayerFlow.hostLeftReason.hostSwitchedRoom',
-        i18nParams: { host: existingConnection.username },
-        reason: 'host_switched_room'
-      });
-      clearGameTimer(existingConnection.gameCode);
-      deleteGame(existingConnection.gameCode);
-      broadcastActiveRooms(io, getActiveRooms());
-    }
-  } else {
-    removeUserFromGame(existingConnection.gameCode, existingConnection.username);
-
-    // Check if the old room is now empty and close it immediately
-    if (isRoomEmpty(existingConnection.gameCode)) {
-      logger.info('SOCKET', `Room ${existingConnection.gameCode} is empty after ${existingConnection.username} left to join ${gameCode} - closing immediately`);
-      clearGameTimer(existingConnection.gameCode);
-      cleanupGameBots(existingConnection.gameCode);
-      deleteGame(existingConnection.gameCode);
-      broadcastActiveRooms(io, getActiveRooms());
-    } else {
-      const oldGame = getGame(existingConnection.gameCode);
-      if (oldGame) {
-        broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'updateUsers', {
-          users: getGameUsers(existingConnection.gameCode)
-        });
-      }
-    }
-  }
-
-  if (isSameSocket) {
-    leaveRoom(socket, getGameRoom(existingConnection.gameCode));
+  const oldGame = getGame(existingConnection.gameCode);
+  if (oldGame) {
+    const seat = accountSeat(oldGame, authUserId, existingConnection.username);
+    leaveSeat(io, existingConnection.gameCode, oldGame, seat.username, existingConnection.socketId, () => {
+      if (isSameSocket) leaveRoom(socket, getGameRoom(existingConnection.gameCode));
+    });
   }
 
   return { handled: false };
@@ -206,6 +169,10 @@ function handleReconnection(io: Server, socket: Socket, game: GameState, gameCod
     // Log and continue — updateUserSocketId will re-register the socket mapping
     logger.warn('SOCKET', `Reconnection for ${username} in ${gameCode} but user entry missing in game.users`);
   }
+
+  // The same person's other tab: presenceHandler calls it back once this one is closed.
+  const olderTab = getSocketById(io, game.users[username]?.socketId ?? '');
+  if (olderTab && olderTab !== socket) (olderTab.data ??= {}).movedSeat = { gameCode, username };
 
   // Pass auth context - use undefined (not null) to preserve existing values
   // The updateUserSocketId function will only overwrite if new values are truthy

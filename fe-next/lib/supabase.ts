@@ -9,6 +9,7 @@ import { locales } from './i18n';
 import { isNative } from '@/utils/platform';
 import { nativeOAuthNext, rememberAuthOrigin } from '@/lib/navigation/authReturnPath';
 import { latchOAuthProvider } from '@/lib/auth/oauthProviderLatch';
+import { rememberSignInEmail } from '@/lib/auth/emailLinkMemory';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -65,13 +66,27 @@ function getAuthNextPath(): string | null {
   if (typeof window === 'undefined') return null;
   const { pathname, search } = window.location;
   if (!pathname || pathname.includes('/auth/callback')) return null;
-  return pathname + (search || '');
+  if (!search?.includes('auth_error=')) return pathname + (search || '');
+  const params = new URLSearchParams(search);
+  params.delete('auth_error');
+  params.delete('reason');
+  return pathname + (params.size ? `?${params}` : '');
 }
 
 function appendNextParam(url: URL): string {
   const next = getAuthNextPath();
   rememberAuthOrigin(next);
   if (next) url.searchParams.set('next', next);
+  return url.toString();
+}
+
+/** Always carries a query: the email template appends the token to it with "&". */
+function emailCallbackUrl(email: string): string {
+  rememberSignInEmail(email);
+  const origin = isNative() ? 'https://www.lexiclash.live' : window.location.origin;
+  const url = new URL(`/${getCurrentLocale() || 'en'}/auth/callback`, origin);
+  appendNextParam(url);
+  if (!url.search) url.searchParams.set('next', '/');
   return url.toString();
 }
 
@@ -86,19 +101,22 @@ function nativeCallbackUrl(currentLocale: string | null): string {
 // Auth helper functions
 // NOTE: For mobile (Capacitor), use performMobileOAuth() from utils/mobileOAuth.ts
 // instead of these functions directly. The useOAuthSignIn hook handles this automatically.
-export async function signInWithGoogle() {
+export async function signInWithGoogle({ leaveGuest = false }: { leaveGuest?: boolean } = {}) {
   if (!supabase) return { error: { message: 'Supabase not configured' } };
 
   const locale = getCurrentLocale() || 'en';
-  const redirectUrl = isNative()
+  const redirectTo = isNative()
     ? nativeCallbackUrl(getCurrentLocale())
     : appendNextParam(new URL(`/${locale}/auth/callback`, window.location.origin));
   latchOAuthProvider('google');
 
-  return supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: redirectUrl }
-  });
+  const guest = !isNative() && (await supabase.auth.getSession()).data.session?.user?.is_anonymous === true;
+  if (!guest) return supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+
+  // A class device is shared: Google asks whose account it is instead of taking the one signed in last.
+  const credentials = { provider: 'google' as const, options: { redirectTo, queryParams: { prompt: 'select_account' } } };
+  // Google is added to the user they already are, which keeps their score. A link that fails changes nothing.
+  return leaveGuest ? supabase.auth.signInWithOAuth(credentials) : supabase.auth.linkIdentity(credentials);
 }
 
 export async function signInWithDiscord() {
@@ -134,10 +152,8 @@ export async function signUpWithEmail(
 ) {
   if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
 
-  // Include current locale in the URL path so proxy.ts preserves it (not as query param)
   const currentLocale = getCurrentLocale();
-  const locale = currentLocale || 'en';
-  const redirectUrl = appendNextParam(new URL(`/${locale}/auth/callback`, window.location.origin));
+  const redirectUrl = emailCallbackUrl(email);
 
   // t_a80f937b / t_9eb9ad5f: stash first-touch + surface + language + role in
   // user metadata so handle_new_user() stamps the profile at insert. The
@@ -188,11 +204,8 @@ export async function signInWithMagicLink(email: string) {
     return sendOtpCode(email);
   }
 
-  // Include current locale in the URL path so proxy.ts preserves it (not as query param)
-  const currentLocale = getCurrentLocale();
-  const locale = currentLocale || 'en';
   latchOAuthProvider('email');
-  const redirectUrl = appendNextParam(new URL(`/${locale}/auth/callback`, window.location.origin));
+  const redirectUrl = emailCallbackUrl(email);
 
   return supabase.auth.signInWithOtp({
     email,
@@ -204,7 +217,7 @@ export async function signInWithMagicLink(email: string) {
 
 /**
  * Send OTP code to email (mobile-friendly alternative to magic link)
- * No emailRedirectTo — user enters the 6-digit code in-app
+ * The user types the 6-digit code in-app; the link in the same email still needs somewhere to land
  */
 export async function sendOtpCode(email: string) {
   if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
@@ -213,6 +226,7 @@ export async function sendOtpCode(email: string) {
     email,
     options: {
       shouldCreateUser: true,
+      emailRedirectTo: emailCallbackUrl(email),
     },
   });
 }
@@ -238,9 +252,7 @@ export async function verifyOtpCode(email: string, token: string) {
 export async function resendEmailVerification(email: string) {
   if (!supabase) return { data: null, error: { message: 'Supabase not configured' } };
 
-  const currentLocale = getCurrentLocale();
-  const locale = currentLocale || 'en';
-  const redirectUrl = appendNextParam(new URL(`/${locale}/auth/callback`, window.location.origin));
+  const redirectUrl = emailCallbackUrl(email);
 
   return supabase.auth.resend({
     type: 'signup',

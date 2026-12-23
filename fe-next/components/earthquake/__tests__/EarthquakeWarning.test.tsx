@@ -5,20 +5,11 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EarthquakeWarning } from '../EarthquakeWarning';
 
-// Mock motion
-vi.mock('framer-motion', () => ({
-  m: {
-    div: ({ children, className }: any) => <div className={className}>{children}</div>,
-  },
-  AnimatePresence: ({ children }: any) => <>{children}</>,
-}));
-
 // Mock contexts
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({
     t: (key: string) => {
       if (key === 'earthquake.warning') return 'EARTHQUAKE';
-      if (key === 'earthquake.brace') return 'Brace for impact';
       if (key === 'earthquake.effect') return 'The whole board is replaced — score fast for 2× points';
       return key;
     },
@@ -50,17 +41,10 @@ describe('EarthquakeWarning effect line (catalyst unification)', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('renders the effect line after the brace text', () => {
+  it('names the earthquake and says what it does in one strip, not a card over the board', () => {
     render(<EarthquakeWarning isVisible={true} />);
-    const braceText = screen.getByText('Brace for impact');
-    const effectText = screen.getByText('The whole board is replaced — score fast for 2× points');
-
-    expect(braceText).toBeInTheDocument();
-    expect(effectText).toBeInTheDocument();
-
-    // Verify effect comes after brace in the DOM
-    const braceParent = braceText.parentElement;
-    const effectParent = effectText.parentElement;
-    expect(braceParent?.parentElement).toBe(effectParent?.parentElement);
+    const alert = screen.getByRole('alert');
+    expect(alert).toHaveTextContent('EARTHQUAKE');
+    expect(alert).toHaveAttribute('data-testid', 'round-event-strip');
   });
 });

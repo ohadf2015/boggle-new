@@ -133,7 +133,7 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         </div>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8 empty:hidden">
         <FreshAdSlot />
       </div>
 

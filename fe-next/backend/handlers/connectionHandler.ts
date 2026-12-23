@@ -30,36 +30,19 @@ import {
 import { cancelAutoStartCountdown } from '../modules/lobbyAutoStart.js';
 import timerManager, { clearGameTimer } from '../utils/timerManager.js';
 import { resetRateLimit } from '../utils/rateLimiter.js';
-import { cleanupPlayerData } from '../utils/playerCleanup.js';
 import { cleanupGameBots } from '../modules/botManager.js';
 import gameStartCoordinator from '../utils/gameStartCoordinator.js';
 import { startGameTimer } from '../services/gameLifecycle/gameTimer.js';
-import { buildMpDropEvent, buildHostLeftDropEvents } from '../utils/mpDropTelemetry.js';
+import { HOST_GRACE_MS, holdDroppedSeat, seatHeldUntil } from '../modules/presenceManager.js';
+import { expireHost, freeDroppedSeat } from './droppedSeats.js';
 import { wasRecentAdWatcher } from './lobbyAdGateHandler.js';
-import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
-import { getPostHogServer } from '@/lib/posthog';
 import logger from '../utils/logger.js';
-import { notifyRivalLeft } from '../modules/rivalSocket.js';
 
-// Configuration
-// Host grace defaults to 5 minutes so a backgrounded Chrome tab / locked phone
-// does not tear down the host's room. Periodic empty-room sweep
-// (gameStateManager.cleanupEmptyRooms) reads the same env var to stay in sync.
-const HOST_RECONNECTION_GRACE_PERIOD = parseInt(process.env.HOST_RECONNECTION_GRACE_PERIOD || '300000');
-// Player grace stays at 2 min for now. Extending it (to reduce permanent drops on
-// a mid-game network switch) is deliberately HELD until `mp_player_dropped`
-// telemetry establishes a baseline — changing removal behavior and measuring it in
-// the same release would contaminate the very signal we're adding. Env-overridable.
-const PLAYER_RECONNECTION_GRACE_PERIOD = parseInt(process.env.PLAYER_RECONNECTION_GRACE_PERIOD || '120000');
+let serverStopping = false;
 
-// Classroom rooms get their own, longer seat hold: a student's locked phone or a switch to
-// the camera app drops the socket for minutes, and 2 min loses their whole round. A separate
-// cohort, so the multiplayer baseline above stays clean.
-const CLASSROOM_PLAYER_RECONNECTION_GRACE_PERIOD = parseInt(process.env.CLASSROOM_PLAYER_RECONNECTION_GRACE_PERIOD || '600000');
-
-// Extended GameUser type with reconnection timeout
-interface GameUserWithTimeout extends GameUser {
-  reconnectionTimeout?: ReturnType<typeof setTimeout>;
+/** Every page drops at once on a planned restart. Handing over a room for each of them leaves the host role with whoever dropped last. */
+export function keepRoomsThroughRestart(): void {
+  serverStopping = true;
 }
 
 /**
@@ -71,6 +54,8 @@ function registerConnectionHandlers(io: Server, socket: Socket): void {
 
   // Handle disconnect
   socket.on('disconnect', (reason: string) => {
+    if (serverStopping) return;
+
     // Clean up migration timeout if set (prevents timer accumulation)
     if (socket.data?.migrationTimeout) {
       clearTimeout(socket.data.migrationTimeout);
@@ -134,10 +119,7 @@ function handleHostDisconnect(io: Server, socket: Socket, game: Game, gameCode: 
 
   // Mark host as disconnected BEFORE checking if room is empty
   // This ensures isRoomEmpty correctly counts the disconnecting host as inactive
-  if (game.users[username]) {
-    game.users[username].disconnected = true;
-    game.users[username].disconnectedAt = Date.now();
-  }
+  if (game.users[username]) holdDroppedSeat(game.users[username], game.isClassroom === true);
 
   // NOTE: previously we deleted the room immediately when the host was the
   // last active user (`isRoomEmpty(gameCode)`). That made backgrounding Chrome
@@ -145,7 +127,7 @@ function handleHostDisconnect(io: Server, socket: Socket, game: Game, gameCode: 
   // never explicitly closed it. Now we always fall through to the grace-period
   // path: getNextEligibleHost will return null for solo rooms, so the existing
   // grace-timer block schedules a delayed close, giving the host a chance to
-  // reconnect within HOST_RECONNECTION_GRACE_PERIOD.
+  // reconnect within HOST_GRACE_MS.
 
   // Audit T4/T5/T6 (2026-05-10): three modes must NOT auto-transfer host —
   //   - classroom: prevents student silent-promotion to teacher authority
@@ -241,7 +223,7 @@ function handleHostDisconnect(io: Server, socket: Socket, game: Game, gameCode: 
   // Notify players that host disconnected
   broadcastToRoom(io, getGameRoom(gameCode), 'hostDisconnected', {
     message: 'Host disconnected. Waiting for reconnection...',
-    gracePeriodMs: HOST_RECONNECTION_GRACE_PERIOD,
+    gracePeriodMs: HOST_GRACE_MS,
     i18nKey: 'playerView.hostDisconnected',
     i18nParams: { host: username }
   });
@@ -249,73 +231,14 @@ function handleHostDisconnect(io: Server, socket: Socket, game: Game, gameCode: 
   // Start grace period for host reconnection
   timerManager.setTimeout(`hostReconnect:${gameCode}`, () => {
     try {
-      const currentGame = getGame(gameCode);
-      if (!currentGame) return;
-
-      // Check if host is still disconnected (socket hasn't changed)
-      if (currentGame.hostSocketId === socket.id) {
-        // Audit T4/T5/T6 (2026-05-10): skip the final transfer attempt for
-        // classroom / ranked / tournament rooms — close the room instead of
-        // promoting a different player into a host-bound role.
-        const skipTransfer = currentGame.isClassroom || currentGame.isRanked || !!currentGame.tournamentId;
-        const finalNextHost = skipTransfer ? null : getNextEligibleHost(gameCode, username);
-
-        if (finalNextHost) {
-          const finalTransferResult = transferHost(gameCode, finalNextHost);
-          if (finalTransferResult.success) {
-            broadcastToRoom(io, getGameRoom(gameCode), 'hostTransferred', {
-              previousHost: username,
-              newHost: finalNextHost,
-              message: `${username} did not reconnect. ${finalNextHost} is now the host.`,
-              i18nKey: 'multiplayerFlow.hostTransferredAfterGrace',
-              i18nParams: { previousHost: username, newHost: finalNextHost }
-            });
-            broadcastToRoom(io, getGameRoom(gameCode), 'updateUsers', {
-              users: getGameUsers(gameCode) as GameUser[]
-            });
-            broadcastActiveRooms(io, getActiveRooms() as unknown as ActiveRoom[]);
-            return;
-          }
-        }
-
-        logger.info('SOCKET', `Host reconnection timeout for game ${gameCode} - closing room`);
-
-        // Instrument the host-drop cascade BEFORE deleteGame: every remaining
-        // human is kicked here and their own disconnect will find no game, so
-        // this is the ONLY place this "many players leave at once" path is
-        // visible. source='host_left' keeps it in the same funnel as solo drops.
-        // Best-effort: telemetry must never block room teardown.
-        try {
-          const hostLeftDrops = buildHostLeftDropEvents(currentGame as unknown as Game, Date.now());
-          const ph = getPostHogServer();
-          if (ph) for (const drop of hostLeftDrops) ph.capture(drop);
-        } catch (telemetryErr) {
-          logger.warn('SOCKET', `host_left telemetry failed for ${gameCode}: ${(telemetryErr as Error).message}`);
-        }
-
-        // Stop timer and bots
-        clearGameTimer(gameCode);
-        cleanupGameBots(gameCode);
-
-        // Notify all players
-        broadcastToRoom(io, getGameRoom(gameCode), 'hostLeftRoomClosing', {
-          message: 'Host did not reconnect. Room is closing.',
-          i18nKey: 'multiplayerFlow.hostLeftReason.graceExpired',
-          i18nParams: { host: username },
-          reason: 'grace_expired'
-        });
-
-        // Clean up game
-        deleteGame(gameCode);
-        broadcastActiveRooms(io, getActiveRooms() as unknown as ActiveRoom[]);
-      }
+      // Only if the host is still gone (socket hasn't changed)
+      if (getGame(gameCode)?.hostSocketId === socket.id) expireHost(io, gameCode);
     } catch (error: unknown) {
-      const err = error as Error;
-      logger.error('SOCKET', `Error in host reconnection timeout for ${gameCode}: ${err.message}`);
+      logger.error('SOCKET', `Error in host reconnection timeout for ${gameCode}: ${(error as Error).message}`);
     }
-  }, HOST_RECONNECTION_GRACE_PERIOD);
+  }, HOST_GRACE_MS);
 
-  logger.debug('SOCKET', `Started ${HOST_RECONNECTION_GRACE_PERIOD}ms reconnection timer for host in game ${gameCode}`);
+  logger.debug('SOCKET', `Started ${HOST_GRACE_MS}ms reconnection timer for host in game ${gameCode}`);
 }
 
 /**
@@ -341,7 +264,7 @@ function handlePlayerDisconnect(io: Server, _socket: Socket, game: Game, gameCod
   }
 
   // Check if user is a bot (bots don't have reconnection handling)
-  const userData: GameUserWithTimeout | undefined = game.users?.[username];
+  const userData = game.users?.[username];
   if (userData?.isBot) {
     // Remove bot immediately
     removeUserFromGame(gameCode, username);
@@ -369,9 +292,8 @@ function handlePlayerDisconnect(io: Server, _socket: Socket, game: Game, gameCod
   }
 
   // Mark user as disconnected but don't remove yet (allow reconnection)
-  if (game.users[username]) {
-    game.users[username].disconnected = true;
-    game.users[username].disconnectedAt = Date.now();
+  if (userData) {
+    holdDroppedSeat(userData, game.isClassroom === true);
 
     // NOTE: previously we deleted the room immediately when this was the last
     // active player (`isRoomEmpty(gameCode)`). That defeated the reconnection
@@ -400,69 +322,17 @@ function handlePlayerDisconnect(io: Server, _socket: Socket, game: Game, gameCod
       }
     }
 
-    // Start player reconnection grace period
-    const playerGraceMs = game.isClassroom ? CLASSROOM_PLAYER_RECONNECTION_GRACE_PERIOD : PLAYER_RECONNECTION_GRACE_PERIOD;
+    // The health check frees the seat if this timer is lost (round reset, server restart).
+    const holdMs = seatHeldUntil(userData, game.isClassroom === true) - Date.now();
     timerManager.setTimeout(`reconnect:${gameCode}:${username}`, () => {
       try {
-        const currentGame = getGame(gameCode);
-        if (!currentGame) return;
-
-        const currentUserData: GameUserWithTimeout | undefined = currentGame.users?.[username] as unknown as GameUserWithTimeout | undefined;
-        if (currentUserData && currentUserData.disconnected) {
-          logger.info('SOCKET', `Player ${username} reconnection timeout - removing from game ${gameCode}`);
-
-          // Instrument the mid-game leave BEFORE removal (player still counted in
-          // human seats). This is the only place MP dropout is measurable —
-          // PostHog never fired game_abandoned for MP and server logs are
-          // ephemeral. `reason` (ping timeout / transport close / io client
-          // disconnect) separates a connectivity bug from an intentional leave.
-          // Best-effort: never let telemetry throw into the cleanup path.
-          // Use disconnectedAt — the moment the player actually dropped — NOT now:
-          // this callback fires a full grace period (~2min) later, which would
-          // otherwise inflate every durationSec past the grace and hide rage-quits.
-          try {
-            const droppedAt = currentUserData.disconnectedAt ?? Date.now();
-            const drop = buildMpDropEvent(currentGame as unknown as Game, username, reason, droppedAt);
-            getPostHogServer()?.capture(drop);
-          } catch (telemetryErr) {
-            logger.warn('SOCKET', `mp_player_dropped telemetry failed for ${username} in ${gameCode}: ${(telemetryErr as Error).message}`);
-          }
-
-          // Clean up player data
-          notifyRivalLeft(gameCode, currentGame, username);
-          cleanupPlayerData(currentGame, username);
-          removeUserFromGame(gameCode, username);
-
-          // Check if room is now empty and close it immediately
-          if (isRoomEmpty(gameCode)) {
-            logger.info('SOCKET', `Room ${gameCode} is empty after ${username} timeout - closing immediately`);
-            clearGameTimer(gameCode);
-            cleanupGameBots(gameCode);
-            deleteGame(gameCode);
-            broadcastActiveRooms(io, getActiveRooms() as unknown as ActiveRoom[]);
-            return;
-          }
-
-          // Notify remaining players
-          broadcastToRoom(io, getGameRoom(gameCode), 'playerLeft', {
-            username,
-            message: `${username} did not reconnect and was removed.`
-          });
-
-          broadcastToRoom(io, getGameRoom(gameCode), 'updateUsers', {
-            users: getGameUsers(gameCode) as GameUser[]
-          });
-          if (currentGame.isClassroom) broadcastClassroomRoster(io, gameCode);
-
-          broadcastActiveRooms(io, getActiveRooms() as unknown as ActiveRoom[]);
-        }
+        if (getGame(gameCode)?.users?.[username]?.disconnected) freeDroppedSeat(io, gameCode, username, reason);
       } catch (error: unknown) {
-        const err = error as Error;
-        logger.error('SOCKET', `Error in player reconnection timeout for ${username} in ${gameCode}: ${err.message}`);
+        logger.error('SOCKET', `Error in player reconnection timeout for ${username} in ${gameCode}: ${(error as Error).message}`);
       }
-    }, playerGraceMs);
+    }, holdMs);
 
-    logger.debug('SOCKET', `Started ${playerGraceMs}ms reconnection timer for ${username} in game ${gameCode}`);
+    logger.debug('SOCKET', `Started ${holdMs}ms reconnection timer for ${username} in game ${gameCode}`);
   }
 }
 

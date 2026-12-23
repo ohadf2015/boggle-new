@@ -44,6 +44,7 @@ vi.mock('../../modules/gameStateManager', () => ({
   getLeaderboard: vi.fn().mockReturnValue([]),
   getTournamentIdFromGame: vi.fn(),
   getGameSpectators: vi.fn().mockReturnValue([]),
+  getPublicSpectators: vi.fn().mockReturnValue([]),
   addSpectatorToGame: vi.fn(),
   upgradeSpectatorToPlayer: vi.fn(),
   deleteGame: vi.fn(),
@@ -136,7 +137,7 @@ function captureJoinHandler() {
     data: {},
     on: vi.fn((event: string, cb: (...args: unknown[]) => unknown) => { listeners[event] = cb; }),
   } as unknown as Socket;
-  const io = { emit: vi.fn(), to: vi.fn().mockReturnThis() } as unknown as Server;
+  const io = { sockets: { sockets: new Map() }, emit: vi.fn(), to: vi.fn().mockReturnThis() } as unknown as Server;
   registerPlayerJoinHandlers(io, socket);
   return { socket, io, join: listeners['join'] };
 }
@@ -155,7 +156,8 @@ function inProgressGame(overrides: Record<string, unknown> = {}) {
 }
 
 import { emitError } from '../../utils/errorHandler';
-import { addSpectatorToGame } from '../../modules/gameStateManager';
+import { broadcastToRoom } from '../../utils/socketHelpers';
+import { addSpectatorToGame, getGameSpectators, getPublicSpectators } from '../../modules/gameStateManager';
 
 describe('PlayerJoinHandler — classroom late join switch', () => {
   beforeEach(() => {
@@ -483,5 +485,16 @@ describe('PlayerJoinHandler — seats in a full room (caps mocked: 8 ordinary, 1
     await join({ gameCode: 'ABC123', username: 'Late' });
     expect(addSpectatorToGame).toHaveBeenCalled();
     expect(mockAddUserToGame).not.toHaveBeenCalled();
+  });
+
+  it('the room gets the public list only when somebody starts to watch', async () => {
+    const watching = [{ username: 'Late', avatar: null, joinedAt: 1 }];
+    vi.mocked(getGameSpectators).mockReturnValueOnce([{ ...watching[0], socketId: 's-1', authUserId: 'u-1', guestTokenHash: 'hash' }] as never);
+    vi.mocked(getPublicSpectators).mockReturnValueOnce(watching as never);
+    mockGetGame.mockReturnValue(inProgressGame({ users: crowd(7, true) }));
+    mockCheckSeat.mockResolvedValue({ game: null, refused: false });
+    const { join, io } = captureJoinHandler();
+    await join({ gameCode: 'ABC123', username: 'Late' });
+    expect(broadcastToRoom).toHaveBeenCalledWith(io, 'game:ABC123', 'spectatorList', { spectators: watching });
   });
 });

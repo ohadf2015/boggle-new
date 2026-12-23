@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { SlowJoinNotice } from '@/components/multiplayer/entry/SlowJoinNotice';
 import ClassroomJoinNamePrompt from '@/components/multiplayer/ClassroomJoinNamePrompt';
 import { useMultiplayerFlowState } from '@/components/multiplayer/useMultiplayerFlowState';
 import type { MultiplayerFlowProps } from '@/components/multiplayer/MultiplayerFlow';
@@ -27,7 +28,7 @@ const TROUBLE_HINT: Record<TeacherRoomTrouble, string> = {
 };
 
 interface EduLiveEntryProps {
-  entry: MultiplayerFlowProps;
+  entry: MultiplayerFlowProps & { onStopJoining: (() => void) | null };
   /** The room code straight off the URL — known on the first render, unlike session state. */
   urlRoom: string | null;
   isHost: boolean;
@@ -143,6 +144,7 @@ function ActiveEntry({ entry, urlRoom, isHost, language, t }: Omit<EduLiveEntryP
         <span className="h-10 w-full animate-pulse rounded-neo bg-edu-surface motion-reduce:animate-none" />
         <span className="mx-auto h-4 w-2/3 animate-pulse rounded-full bg-edu-surface motion-reduce:animate-none" />
       </div>
+      {entry.onStopJoining && <SlowJoinNotice onStop={entry.onStopJoining} />}
     </Frame>
   );
 }

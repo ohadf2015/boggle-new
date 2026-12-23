@@ -24,6 +24,7 @@ import { trackGameEnd } from '@/utils/growthTracking';
 import { updateActiveGameExtras } from '@/utils/abandonOnPagehide';
 import { hashString } from '@/utils/dailyChallenge/prng';
 import { calculateWordScore } from '@/shared/utils/scoring';
+import { RoundHintProvider, useRoundHint } from '@/components/game/roundHint';
 import { fromBlast } from './normalizeResult';
 import { buildGhostRows } from '@/lib/quickPlay/ghostRivals';
 import { roundTarget, type QuickRoundConfig, type QuickRoundResult } from '../types';
@@ -49,6 +50,7 @@ export function BlastQuickRound({ config, onDone, onQuit }: BlastQuickRoundProps
   const [foundWords, setFoundWords] = useState<string[]>([]);
   const wordsRef = useRef<string[]>([]);
   const doneRef = useRef(false);
+  const roundHint = useRoundHint();
 
   const liveScore = useMemo(
     () => foundWords.reduce((sum, w) => sum + calculateWordScore(w, 0), 0),
@@ -109,7 +111,9 @@ export function BlastQuickRound({ config, onDone, onQuit }: BlastQuickRoundProps
   };
   finishRef.current = finish;
 
+  // Once a word is cleared the named one may be off the board.
   return (
+    <RoundHintProvider value={foundWords.length > 0 ? null : roundHint}>
     <BlastGame
       config={{
         gridSize: config.grid.length || 6,
@@ -140,5 +144,6 @@ export function BlastQuickRound({ config, onDone, onQuit }: BlastQuickRoundProps
       onGameEnd={() => finishRef.current()}
       onQuit={onQuit}
     />
+    </RoundHintProvider>
   );
 }

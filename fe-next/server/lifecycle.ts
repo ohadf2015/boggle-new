@@ -15,6 +15,7 @@ import { setEventLoopLag } from '../backend/utils/metrics';
 import { setupRedisAdapter, cleanupRedisAdapter, type ExtendedSocketServer } from './redisAdapter';
 import { shutdownInMemorySingletons } from './shutdownSingletons';
 import { clearCleanupTimers } from './socketSetup';
+import { keepRoomsThroughRestart } from '../backend/handlers/connectionHandler';
 import { stopConnectionHealthCheck } from '../backend/handlers/presenceHandler';
 import { sendOpsAlert } from '../backend/modules/notificationService';
 import { stopEmptyRoomCleanup } from '../backend/socketHandlers';
@@ -210,6 +211,7 @@ export function createShutdownHandler(httpServer: HttpServer, io: Server): Shutd
   return async (): Promise<void> => {
     if (isShuttingDown) return;
     isShuttingDown = true;
+    keepRoomsThroughRestart();
 
     lifecycleLogger.info('Starting graceful shutdown');
 

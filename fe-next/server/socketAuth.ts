@@ -20,7 +20,8 @@
  * Signature/spoof protection is intact (wrong-secret tokens fail to verify);
  * only revocation-detection is traded away, which is acceptable for a game socket.
  */
-import { verifyJwtLocal } from '../lib/auth/verifyJwt';
+import { canVerifyLocally, verifyJwtLocal } from '../lib/auth/verifyJwt';
+import { socketLogger } from './logger';
 
 export interface VerifiedSocketUser {
   userId: string;
@@ -39,6 +40,22 @@ interface SupabaseAuthLike {
 
 const DEFAULT_AUTH_TIMEOUT_MS = 5000;
 
+let warnedOtherKey = false;
+
+const REUSE_MS = 15_000;
+const asking = new Map<string, { since: number; answer: ReturnType<SupabaseAuthLike['auth']['getUser']> }>();
+
+/** The join right after a connect that gave up waiting takes the answer already on its way, instead of queueing again. */
+function getUserOnce(token: string, supabase: SupabaseAuthLike) {
+  const running = asking.get(token);
+  if (running && Date.now() - running.since < REUSE_MS) return running.answer;
+  const entry = { since: Date.now(), answer: supabase.auth.getUser(token) };
+  asking.set(token, entry);
+  const forget = () => { if (asking.get(token) === entry) asking.delete(token); };
+  entry.answer.then(forget, forget);
+  return entry.answer;
+}
+
 /**
  * Resolve a verified user from a handshake token, or null if the token is
  * missing/invalid. Callers decide the namespace policy (main = guest fallthrough
@@ -49,7 +66,7 @@ export async function verifySocketToken(
   supabase: SupabaseAuthLike | null,
   timeoutMs: number = DEFAULT_AUTH_TIMEOUT_MS,
 ): Promise<VerifiedSocketUser | null> {
-  if (!token) return null;
+  if (typeof token !== 'string' || !token) return null;
 
   // Fast path: local verify, no network.
   const local = await verifyJwtLocal(token);
@@ -60,16 +77,24 @@ export async function verifySocketToken(
   // Fallback: remote verify (secret unset, or token signed elsewhere).
   if (!supabase) return null;
   try {
-    const result = await Promise.race([
-      supabase.auth.getUser(token),
+    const { data, error } = await Promise.race([
+      getUserOnce(token, supabase),
       new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('Auth verification timed out')), timeoutMs),
       ),
     ]);
-    const user = result?.data?.user;
-    if (!user) return null;
+    const user = data?.user;
+    if (!user) {
+      socketLogger.warn({ err: (error as Error | null)?.message || 'no user' }, 'Invalid auth token');
+      return null;
+    }
+    if (canVerifyLocally() && !warnedOtherKey) {
+      warnedOtherKey = true;
+      socketLogger.warn('Supabase accepts a token that SUPABASE_JWT_SECRET does not: sign-in checks are remote');
+    }
     return { userId: user.id, email: user.email ?? undefined };
-  } catch {
+  } catch (err) {
+    socketLogger.error({ err: (err as Error).message }, 'Auth verification error');
     return null;
   }
 }

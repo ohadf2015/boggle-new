@@ -13,7 +13,7 @@ import {
   getGameUsers,
   getActiveRooms,
   addSpectatorToGame,
-  getGameSpectators,
+  getPublicSpectators,
   restoreGameFromRedis,
   refreshRestoredGameFromRedis
 } from '../modules/gameStateManager.js';
@@ -27,6 +27,7 @@ import {
   LOBBY_ROOM
 } from '../utils/socketHelpers.js';
 
+import { dropOtherSeat, ownsSeat } from './droppedSeats.js';
 import { cancelAutoStartCountdown } from '../modules/lobbyAutoStart.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
@@ -34,6 +35,7 @@ import { isBlocked } from '../modules/blockListManager.js';
 import { resumeGameTimerIfMissing } from '../services/gameLifecycle/gameTimer.js';
 import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { answerMissingRoom } from './classroomMissingRoom.js';
+import { settleChallengeSeat, takesChallengeHostSeat } from './friendChallengeRoom';
 import logger from '../utils/logger.js';
 import { getAuthUserId } from '../utils/socialHelpers.js';
 import { validatePayload, joinGameSchema } from '../utils/socketValidation.js';
@@ -56,8 +58,7 @@ import { isGameStarting, waitForGameStart } from './gameStartMutex.js';
 import { resolveJoinIdentity } from './playerJoinIdentity.js';
 import { registerPlayerRoomExitHandlers } from './playerRoomExitHandlers.js';
 import { suggestAvailableGuestName } from '@/lib/education/guestNameCollision';
-import { verifySocketToken, markSocketIdentity } from '@/server/socketAuth';
-import { getSupabase } from '../modules/supabase/client.js';
+import { adoptSocketToken } from './adoptSocketToken';
 
 // Types for payloads
 interface JoinGamePayload {
@@ -67,19 +68,11 @@ interface JoinGamePayload {
   avatar?: Avatar;
   authUserId?: string;
   authToken?: string;
+  signedOut?: boolean;
   guestTokenHash?: string;
   guestSessionId?: string;
   practiceSeat?: boolean;
   hostSeat?: boolean;
-}
-
-// A socket can connect before the login loads; the token sent with `join` then verifies it the way connect auth would.
-async function adoptJoinToken(socket: Socket, token: string | undefined): Promise<void> {
-  if (!token || socket.data?.verifiedUserId) return;
-  const user = await verifySocketToken(token, getSupabase());
-  if (!user) return;
-  markSocketIdentity(socket.data as Record<string, unknown>, token, user);
-  socket.join(`user:${user.userId}`);
 }
 
 /**
@@ -90,7 +83,7 @@ async function adoptJoinToken(socket: Socket, token: string | undefined): Promis
 function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
   // Handle player joining
-  const handlePlayerJoin = async (data: JoinGamePayload): Promise<void> => {
+  const handlePlayerJoin = async (data: JoinGamePayload, attempt: { left: boolean }): Promise<void> => {
     if (!checkRateLimit(socket.id)) {
       socket.emit('rateLimited');
       return;
@@ -108,7 +101,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     let { gameCode, username, playerId, avatar, authUserId: clientAuthUserId, guestTokenHash, guestSessionId } = validation.data as JoinGamePayload;
     const wantsPracticeSeat = (validation.data as JoinGamePayload).practiceSeat === true;
 
-    await adoptJoinToken(socket, (validation.data as JoinGamePayload).authToken);
+    await adoptSocketToken(socket, validation.data as JoinGamePayload);
 
     // Use server-verified user ID if available (from JWT middleware), ignore client-supplied value
     const verifiedUserId = (socket.data?.verifiedUserId as string | undefined) || undefined;
@@ -186,12 +179,13 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
       ip: getIpFromSocket(socket),
     });
     if (blockMatch) {
-      logger.warn('SOCKET', `Blocked ${blockMatch.blockType} attempted to join ${gameCode} as ${username}`);
-      emitError(socket, ErrorCodes.PLAYER_BLOCKED, {
-        message: blockMatch.reason || 'You have been blocked from playing.',
-      });
+      logger.warn('SOCKET', `Blocked ${blockMatch.blockType} attempted to join ${gameCode} as ${username}: ${blockMatch.reason ?? 'no reason noted'}`);
+      emitError(socket, ErrorCodes.PLAYER_BLOCKED);
       return;
     }
+
+    // After the last await: nothing below lets a leaveRoom in before the seat is taken.
+    if (attempt.left) return;
 
     // Ranked rooms only admit the two matched auth ids from the ticket.
     if (game.isRanked && game.rankedAllowedUserIds && game.rankedAllowedUserIds.length > 0) {
@@ -208,7 +202,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Block late joins for ranked games (use state machine helper)
     if (game.isRanked && isInProgress(game.gameState) && !game.allowLateJoin) {
       const existingSocketId = getSocketIdByUsername(gameCode, username);
-      if (!existingSocketId) {
+      if (!existingSocketId && !game.users[username]) {
         emitError(socket, ErrorCodes.GAME_CLOSED, { message: 'Cannot join ranked game in progress' });
         return;
       }
@@ -218,15 +212,12 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // normalised above (auth id / guest-token hash map back to their own seat), so a
     // mismatch here is a second student typing a taken name, who would otherwise
     // inherit the first one's score and silence their words.
-    // A signed-in seat is never reclaimed without that account: a guest typing the
-    // teacher's name would otherwise reconnect into the host seat (and its controls).
     const seated = game.users[username];
     const friendsRoom = !seat.game && !game.isClassroom;
     if (
       seated &&
-      ((seated.authUserId && authUserId && seated.authUserId !== authUserId) ||
-        (seated.authUserId && !authUserId) ||
-        (seated.guestTokenHash && guestTokenHash && seated.guestTokenHash !== guestTokenHash))
+      seated.socketId !== socket.id &&
+      !ownsSeat(io, game, username, { authUserId, guestTokenHash })
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });
@@ -259,7 +250,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // the ordinary cap would push students 51+ into the spectator slot mid-lesson.
     const isClassroomRoom = game.isClassroom || !!seat.game;
     const seatCap = isClassroomRoom ? MAX_CLASSROOM_PLAYERS_PER_ROOM : MAX_PLAYERS_PER_ROOM;
-    if (!existingSocketId && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
+    if (!existingSocketId && !game.users[username] && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
       // Add as spectator
       const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
       addSpectatorToGame(gameCode, username, socket.id, {
@@ -282,7 +273,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
       // Broadcast spectator list update
       broadcastToRoom(io, getGameRoom(gameCode), 'spectatorList', {
-        spectators: getGameSpectators(gameCode)
+        spectators: getPublicSpectators(gameCode)
       });
 
       if ((game.isClassroom || seat.game) && game.hostSocketId) {
@@ -303,6 +294,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
 
     // Handle reconnection
     if (existingSocketId || game.users[username]) {
+      dropOtherSeat(socket, game, gameCode, username);
       handleReconnection(io, socket, game, gameCode, username, authUserId, guestTokenHash);
       return;
     }
@@ -310,15 +302,17 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Add new user
     const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
     logger.info('PLAYER_JOIN', `Adding user ${username} to game ${gameCode} with authUserId=${authUserId || 'NONE'}, guestHash=${guestTokenHash ? 'yes' : 'no'}`);
+    const hostSeat = takesChallengeHostSeat(socket, game);
     addUserToGame(gameCode, username, socket.id, {
       avatar: userAvatar,
-      isHost: false,
+      isHost: hostSeat,
       playerId,
       authUserId: authUserId || null,
       guestTokenHash: guestTokenHash || null,
       guestSessionId: guestSessionId || null,
       isPractice: practiceSeat,
     });
+    settleChallengeSeat(io, socket, game, username);
 
     joinRoom(socket, getGameRoom(gameCode));
     leaveRoom(socket, LOBBY_ROOM); // Stop receiving lobby broadcasts while in-game
@@ -331,7 +325,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     socket.emit('joined', {
       success: true,
       gameCode,
-      isHost: false,
+      isHost: hostSeat,
       username,
       roomName: game.roomName,
       language: game.language,
@@ -375,12 +369,22 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     }).catch(() => {}); // Swallow errors - never block game flow
   };
   // A throw used to leave the client waiting out its 10s join timeout with no answer.
-  socket.on('join', (data: JoinGamePayload) => handlePlayerJoin(data).catch((error: unknown) => {
-    logger.error('SOCKET', `Unhandled error in join handler: ${(error as Error)?.message ?? error}`, { socketId: socket.id });
-    emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
-  }));
+  // One at a time: a client sends two on a reconnect.
+  let previous: Promise<void> = Promise.resolve();
+  const running = new Set<{ gameCode: string; left: boolean }>();
+  socket.on('join', (data: JoinGamePayload) => {
+    const attempt = { gameCode: String(data?.gameCode).toUpperCase(), left: false };
+    running.add(attempt);
+    previous = previous.then(() => handlePlayerJoin(data, attempt)).catch((error: unknown) => {
+      logger.error('SOCKET', `Unhandled error in join handler: ${(error as Error)?.message ?? error}`, { socketId: socket.id });
+      emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
+    }).finally(() => { running.delete(attempt); });
+    return previous;
+  });
 
-  registerPlayerRoomExitHandlers(io, socket);
+  registerPlayerRoomExitHandlers(io, socket, (gameCode) => {
+    for (const attempt of running) if (attempt.gameCode === String(gameCode).toUpperCase()) attempt.left = true;
+  });
 
 }
 

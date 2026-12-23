@@ -18,7 +18,7 @@ import {
 } from '@/utils/SocketContext';
 import { saveSession, clearSessionPreservingUsername, getSession } from '@/utils/session';
 import { buildRejoinPayload } from '@/lib/multiplayer/reloadRejoin';
-import { getRejoinIntent, planNotSeatedRejoin } from '@/utils/socketRejoin';
+import { getHandshakeToken, getRejoinIntent, planNotSeatedRejoin } from '@/utils/socketRejoin';
 import { autoFillRefusalRejoinCode } from '@/components/education/lobby/practiceBotsRefusal';
 import { setGuestName } from '@/utils/guestManager';
 import { resolveHostLeftMessage } from '@/lib/multiplayer/resolveHostLeftMessage';
@@ -76,7 +76,7 @@ interface UseMultiplayerSocketOptions {
     username?: string;
     language: Language;
   }) => void;
-  onSpectatorList: (spectators: Array<{ username: string; socketId: string; avatar: unknown }>) => void;
+  onSpectatorList: (spectators: Array<{ username: string; avatar: unknown }>) => void;
   onSpectatorUpgraded: (data: {
     success: boolean;
     username: string;
@@ -227,11 +227,11 @@ export function useMultiplayerSocket(
         // payload (gameCode + username + handshake authToken — a missing token
         // lost the authenticated mapping) is the SAME one a page reload sends
         // (useReloadRejoin): one payload through both doors.
-        const joinPayload = buildRejoinPayload(getSession(), (socketInstance.auth as Record<string, unknown> | undefined)?.token);
-        if (joinPayload) {
+        void buildRejoinPayload(getSession(), getHandshakeToken()).then((joinPayload) => {
+          if (!joinPayload || intentionalLeaveRef.current) return;
           logger.log('[SOCKET.IO] Reconnecting to game:', joinPayload.gameCode);
           socketInstance.emit('join', joinPayload);
-        }
+        });
       }
       wasConnectedRef.current = true;
     };
@@ -590,15 +590,6 @@ export function useMultiplayerSocket(
         : opts.t('hostView.youWereKicked');
       clearSessionPreservingUsername(opts.username);
       opts.onHostLeftRoomClosing({ kicked: data.reason, message });
-    });
-
-    listen('afkWarning', (data: { secondsRemaining: number }) => {
-      const opts = optionsRef.current;
-      toast(opts.t('hostView.afkWarning', { seconds: data.secondsRemaining }), {
-        icon: '⚠️',
-        duration: Math.min(data.secondsRemaining * 1000, 10000),
-        id: 'afk-warning',
-      });
     });
 
     listen('playerKicked', (data: { username: string; reason: string }) => {

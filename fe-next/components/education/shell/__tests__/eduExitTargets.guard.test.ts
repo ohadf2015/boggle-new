@@ -120,7 +120,7 @@ describe('edu exit targets: every in-product link stays in /teacher, /education,
     expect(CONSTANTS).toMatchObject({
       TEACHER_PRO_CHECKOUT_PATH: '/teacher/upgrade',
       TEACHER_PRO_COMPARE_CHECKOUT_PATH: '/teacher/upgrade',
-      QUICK_PLAY_PATH: '/education/classroom-game',
+      QUICK_PLAY_PATH: '/education/classroom-game?join=1',
       HELP_PATH: '/education/help',
     });
   });

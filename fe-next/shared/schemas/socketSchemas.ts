@@ -142,8 +142,10 @@ export const CreateGameSchema = z.object({
   hostUsername: UsernameSchema.optional(),
   playerId: PlayerIdSchema,
   avatar: AvatarSchema.optional(),
-  authUserId: z.string().uuid().optional().nullable(),
+  authToken: z.string().max(4096).optional(),
+  signedOut: z.boolean().optional(),
   guestTokenHash: GuestTokenHashSchema,
+  guestSessionId: z.string().max(128).optional().nullable(),
   isRanked: z.boolean().optional().default(false),
   isPrivate: z.boolean().optional().default(false),
   // Audit T4 (2026-05-10): when true, host disconnect must NOT auto-promote a
@@ -167,7 +169,10 @@ export const JoinGameSchema = z.object({
   avatar: AvatarSchema.optional(),
   authUserId: z.string().uuid().optional().nullable(),
   authToken: z.string().max(4096).optional(),
+  signedOut: z.boolean().optional(),
   guestTokenHash: GuestTokenHashSchema,
+  /** Checked against the block list. */
+  guestSessionId: z.string().max(128).optional().nullable(),
   /** The teacher's practice seat in their own classroom room (honoured for classroom rooms only). */
   practiceSeat: z.boolean().optional(),
   /** Sent only by the classroom host board, so its own rejoin is never seated as a practice seat. */

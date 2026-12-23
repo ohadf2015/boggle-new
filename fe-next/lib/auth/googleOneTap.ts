@@ -1,6 +1,7 @@
 import { AUTH_CLIENT_LOAD_FAILED_EVENT, AuthClientLoadError, loadAuthClient } from '@/lib/auth/loadAuthClient';
 import logger from '@/utils/logger';
 import { trackSignupFailed } from '@/utils/growthTracking';
+import { isIdentityTaken, noteClassSave } from '@/lib/education/classSave';
 import { stripLocalePrefix } from '@/lib/perf/heavyGamePath';
 
 /**
@@ -22,13 +23,13 @@ type AuthClientLike = {
     nonce?: string;
   }) => Promise<{ data: { session: unknown } | null; error: { message: string } | null }>;
   getSession?: () => Promise<{
-    data: { session: { user?: { is_anonymous?: boolean } } | null };
+    data: { session: { user?: { id: string; is_anonymous?: boolean } } | null };
   }>;
   linkIdentity?: (args: {
     provider: 'google';
     token: string;
     nonce?: string;
-  }) => Promise<{ data: { session: unknown } | null; error: { message: string } | null }>;
+  }) => Promise<{ data: { session: unknown } | null; error: { message: string; code?: string } | null }>;
   refreshSession?: () => Promise<unknown>;
 };
 
@@ -42,6 +43,8 @@ export interface OneTapNonce {
 export interface OneTapExchangeResult {
   success: boolean;
   error?: string;
+  /** This Google account already has its own LexiClash account, so it cannot be added to the class guest. */
+  accountExists?: true;
 }
 
 /**
@@ -73,8 +76,9 @@ export const GOOGLE_AUTH_FAILED_EVENT = 'lc:google-auth-failed';
  *
  * An anonymous classroom session must be linked, not replaced. `signInWithIdToken`
  * drops the class user and opens a different account. `linkIdentity` keeps the
- * same user id, so the live room and the score stay theirs. A failed link does
- * not fall through to sign-in: that would yank them out of the class.
+ * same user id, so the live room and the score stay theirs. A link that fails
+ * never signs them in to something else: they stay the guest and are told why.
+ * Opening an account that already exists is its own button (ClassSaveSheet).
  */
 export async function exchangeGoogleOneTapCredential(
   credential: string,
@@ -89,7 +93,8 @@ export async function exchangeGoogleOneTapCredential(
 
     if (auth.getSession && auth.linkIdentity) {
       const { data: sessionData } = await auth.getSession();
-      if (sessionData.session?.user?.is_anonymous === true) {
+      const user = sessionData.session?.user;
+      if (user?.is_anonymous === true) {
         const linked = await auth.linkIdentity({
           provider: 'google',
           token: credential,
@@ -98,8 +103,12 @@ export async function exchangeGoogleOneTapCredential(
         // linkIdentity's overloads return either an OAuth redirect or a session.
         // The id-token call is the session one; narrow before reading it.
         const linkedSession = (linked.data as { session?: unknown } | null)?.session;
+        if (isIdentityTaken(linked.error)) {
+          noteClassSave('exists', user.id);
+          return { success: false, error: 'identity_already_exists', accountExists: true };
+        }
         if (linked.error || !linkedSession) {
-          return { success: false, error: linked.error?.message ?? 'Could not save this class account' };
+          return { success: false, error: linked.error?.code ?? 'link_failed' };
         }
         await auth.refreshSession?.();
         return { success: true };
@@ -135,7 +144,7 @@ export interface GoogleCredentialResponse {
 interface OneTapCallbackDeps {
   rawNonce: string;
   onSuccess: () => void;
-  onError: (message: string) => void;
+  onError: (message: string, accountExists?: true) => void;
   /** GIS invoked the callback without a credential (user cancelled / closed). */
   onCancel?: () => void;
   exchange?: (credential: string, rawNonce: string) => Promise<OneTapExchangeResult>;
@@ -161,7 +170,7 @@ export function createOneTapCallback({
     if (result.success) {
       onSuccess();
     } else {
-      onError(result.error ?? 'Sign in failed');
+      onError(result.error ?? 'Sign in failed', result.accountExists);
     }
   };
 }
@@ -200,11 +209,11 @@ export async function ensureGoogleIdInitialized(
   const callback = createOneTapCallback({
     rawNonce,
     onSuccess: () => logger.log('[GoogleAuth] sign-in successful'),
-    onError: (message) => {
+    onError: (message, accountExists) => {
       logger.debug('[GoogleAuth] sign-in failed:', message);
       trackSignupFailed('gsi_exchange_error', { message });
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent(GOOGLE_AUTH_FAILED_EVENT, { detail: { message } }));
+        window.dispatchEvent(new CustomEvent(GOOGLE_AUTH_FAILED_EVENT, { cancelable: true, detail: { message, accountExists } }));
       }
     },
     onCancel: () => trackSignupFailed('gsi_cancel'),

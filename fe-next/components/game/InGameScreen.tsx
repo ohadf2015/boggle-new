@@ -100,6 +100,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
   onWordSubmit,
   onResetCombo,
 
+  teachFirstWord = true,
   // Tournament
   tournamentData = null,
 
@@ -315,6 +316,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
     active: gameActive && isPlaying && !showStartAnimation && !clientAuthoritative && gameMode === 'classic',
     wordsFound: acceptedCount,
     totalGamesPlayed: totalGamesPlayed ?? 0,
+    teachAtStart: teachFirstWord && !totalGamesPlayed,
     isDesktop,
     grid: letterGrid,
     language: gameLanguage || 'en',

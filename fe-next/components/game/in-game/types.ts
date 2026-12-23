@@ -114,6 +114,8 @@ export interface InGameScreenProps {
 
   // Player experience - used to determine inactivity threshold for keyboard trails
   totalGamesPlayed?: number;
+  /** False where scores are compared (class, tournament): nobody is handed a word as the round opens. */
+  teachFirstWord?: boolean;
 
   // Tutorial callback - opens onboarding tutorial
   onShowTutorial?: () => void;

@@ -32,8 +32,7 @@ interface UseOAuthSignInOptions {
    */
   forceBrowserOAuth?: boolean;
   /**
-   * Signup-prompt surface that served this tap (e.g. 'first_win_sheet',
-   * 'mp_sheet'). Emits `signup_prompt_clicked` { source } at tap time —
+   * Signup-prompt surface that served this tap (e.g. 'first_win_sheet'). Emits `signup_prompt_clicked` { source } at tap time —
    * closes the mid-funnel blind spot between prompt_shown and
    * signup_completed (t_da22db9a).
    */
@@ -208,10 +207,10 @@ export function useOAuthSignIn(options: UseOAuthSignInOptions = {}): UseOAuthSig
       }
 
       if (result?.error) {
-        const errorMessage = result.error.message || 'Sign in failed';
-        setError(errorMessage);
-        onError?.(errorMessage);
-        reportRedirectFailure(analyticsSource, errorMessage);
+        const sentence = t('errors.signInFailedRetry');
+        setError(sentence);
+        onError?.(sentence);
+        reportRedirectFailure(analyticsSource, result.error.message || 'Sign in failed');
       }
       // On success, Supabase will redirect to the callback URL
     } catch (err) {

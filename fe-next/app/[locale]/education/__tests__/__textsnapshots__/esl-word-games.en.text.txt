@@ -6,7 +6,7 @@ HREFS
 /en/education/classroom-game
 /en/education/classroom-game
 /en/education/duels
-/en/education/classroom-game
+/en/education/classroom-game?join=1
 /en/education/classroom-game?cefr=A1
 https://7esl.com/word-games/
 /en/education/lists/english/grade-1

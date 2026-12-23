@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
+import { EmailLinkGate } from './EmailLinkGate';
+
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-import AuthCallbackPageClient from './PageClient';
-
 export default function AuthCallbackPage() {
-  return <AuthCallbackPageClient />;
+  return <EmailLinkGate />;
 }

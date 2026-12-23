@@ -8,6 +8,7 @@
  */
 import { useCallback, useEffect, useRef, type Dispatch, type MutableRefObject, type SetStateAction } from 'react';
 import toast from 'react-hot-toast';
+import type { Socket } from 'socket.io-client';
 import { useMultiplayerSocket } from '@/hooks/useMultiplayerSocket';
 import { saveSession, clearSession, clearSessionPreservingUsername, forgetStoredRoom } from '@/utils/session';
 import { getRejoinIntent } from '@/utils/socketRejoin';
@@ -16,6 +17,7 @@ import { useGameStore } from '@/hooks/gameState';
 import { stripMultiplayerExitParams } from '@/lib/multiplayer/stripExitParams';
 import { roomGoneFeedback } from '@/lib/multiplayer/roomGoneFeedback';
 import { rejoinFeedback } from '@/lib/multiplayer/rejoinFeedback';
+import { sendLeaveRoom } from '@/lib/multiplayer/sendLeaveRoom';
 import { rosterSeedFromJoined } from '@/lib/multiplayer/roster';
 import { resetMpFeedback } from '@/lib/multiplayer/mpFeedback';
 import { hostTransferAction, roomGoneAction, type ClassroomContext } from '@/lib/education/classroomRoomGone';
@@ -75,7 +77,7 @@ export interface MpRoomSocketContext {
   setRoomName: Setter<string>;
   setActiveRooms: Setter<ActiveRoom[]>;
   setIsSpectator: GameFlowSetter<boolean>;
-  setSpectators: GameFlowSetter<Array<{ username: string; socketId: string; avatar: unknown }>>;
+  setSpectators: GameFlowSetter<Array<{ username: string; avatar: unknown }>>;
   setPlayersInRoom: Setter<MpRoomPlayer[]>;
   setPlayersInRoomThrottled: ((users: MpRoomPlayer[]) => void) & { cancel: () => void };
   setPendingGameStart: (v: any) => void;
@@ -92,6 +94,9 @@ export interface MpRoomSocketContext {
   classroomContext: ClassroomContext;
   classroomDecisionRef: MutableRefObject<{ context: ClassroomContext; isHost: boolean }>;
   exitClassroomStudentToHub: () => void;
+  /** The visitor stopped a waiting join and the page is on its way out. */
+  leavingRef?: MutableRefObject<boolean>;
+  socketRef?: MutableRefObject<Socket | null>;
   /**
    * The arcade room this player tried to join is gone: hand the entry screen a
    * one-tap Quick Play offer (`lib/multiplayer/roomEndedRecovery`). Optional —
@@ -133,6 +138,12 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     offerQuickPlayRecovery, onRoomGone,
   } = ctx;
   const roomWait = { hold: ctx.roomWaitHold };
+  // Stop already sent a leave, but the server may have handled it before it finished seating them.
+  const gaveSeatBack = (seat: { gameCode?: string; username?: string }) => {
+    if (!ctx.leavingRef?.current) return false;
+    sendLeaveRoom(ctx.socketRef?.current, seat.gameCode || gameCode, seat.username || username);
+    return true;
+  };
   const mpSounds = { onMatchStart: ctx.onMatchStart };
 
   // One-shot events that arrive while the classroom record is pending are
@@ -155,6 +166,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     language, gameCode, username, roomName,
     isActive, isHost, roomLanguage,
     onJoined: (data) => {
+      if (gaveSeatBack(data)) return;
       // Capture BEFORE the reset below — this join completing while a
       // reconnect was in flight is what makes it a "rejoin".
       const rejoin = rejoinFeedback({ wasReconnecting: attemptingReconnect, roomCode: data.gameCode || gameCode });
@@ -168,6 +180,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       }
       setIsHost(data.isHost);
       setIsActive(true);
+      setHostLeftState(null);
       setIsPrivate(!!data.isPrivate);
       setRoomVisibility(data.visibility ?? 'public');
       setError('');
@@ -202,7 +215,9 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     onUpdateUsers: (users) => setPlayersInRoomThrottled(users),
     onActiveRooms: (rooms) => setActiveRooms(rooms),
     onJoinedAsSpectator: (data) => {
+      if (gaveSeatBack(data)) return;
       setIsSpectator(true);
+      setHostLeftState(null);
       setGameCode(data.gameCode);
       setRoomName(data.roomName);
       setRoomLanguage(data.language);
@@ -220,6 +235,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       }
     },
     onError: (data) => {
+      if (ctx.leavingRef?.current) return;
       setIsJoining(false);
       // Classify by structured error CODE first (message substrings as legacy
       // fallback). The old message-only matcher leaked raw English for the
@@ -240,6 +256,12 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
         setError(t('education.student.join.roomLocked.title'));
         toast.error(`${t('education.student.join.roomLocked.title')}\n${t('education.student.join.roomLocked.hint')}`, { duration: 5000, icon: '🔒', id: MP_TOAST_IDS.joinError });
         setIsActive(false); setAttemptingReconnect(false); setShouldAutoJoin(false); clearSessionPreservingUsername();
+        return;
+      }
+      if (kind === 'blocked') {
+        setError(t('errors.playerBlocked'));
+        toast.error(t('errors.playerBlocked'), { duration: 6000, icon: '⛔', id: MP_TOAST_IDS.joinError });
+        setIsActive(false); setIsHost(false); setAttemptingReconnect(false); setShouldAutoJoin(false); clearSessionPreservingUsername();
         return;
       }
       if (kind === 'gone') {
@@ -383,6 +405,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       trackInviteRoomDead({ roomCode: goneCode || 'unknown' });
     }
     setError('');
+    setHostLeftState(null);
     setGameCode(''); setPrefilledRoomCode(''); setIsActive(false); setIsHost(false); setIsPrivate(false);
     setAttemptingReconnect(false); setShouldAutoJoin(false); clearSession();
     socket?.emit('getActiveRooms');
@@ -392,7 +415,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       window.history.replaceState({}, '', stripMultiplayerExitParams(window.location.href));
     }
   }, [gameCode, isActive, t, socket, classroomDecisionRef, exitClassroomStudentToHub, setActiveRooms, setError,
-      setPrefilledRoomCode, setAttemptingReconnect, setShouldAutoJoin, setGameCode, setIsActive, setIsHost, setIsPrivate,
+      setPrefilledRoomCode, setAttemptingReconnect, setHostLeftState, setShouldAutoJoin, setGameCode, setIsActive, setIsHost, setIsPrivate,
       offerQuickPlayRecovery, onRoomGone]);
   handleRoomGoneRef.current = handleRoomGone;
 

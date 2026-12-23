@@ -27,6 +27,8 @@ interface ExitConfirmDialogProps {
   /** Lobby with a known empty roster: confirm, and tell the teacher to share the code. */
   emptyLobby?: boolean;
   gameCode?: string;
+  /** Arcade: another player takes the host seat. False when the room closes instead. */
+  handsOver?: boolean;
 }
 
 const CLASSROOM_KEYS = {
@@ -49,17 +51,18 @@ export const ExitConfirmDialog: React.FC<ExitConfirmDialogProps> = memo(function
   endRound,
   emptyLobby = false,
   gameCode = '',
+  handsOver = false,
 }) {
   if (!classroom) {
     return (
       <AlertDialog open={open} onOpenChange={onOpenChange}>
         <AlertDialogContent className="bg-white text-neo-black dark:bg-neo-navy dark:text-white border-red-500/30">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-slate-900 dark:text-white">{t('hostView.confirmExit')}</AlertDialogTitle>
-            <AlertDialogDescription className="text-slate-600 dark:text-gray-300">{t('hostView.exitWarning')}</AlertDialogDescription>
+            <AlertDialogTitle className="text-slate-900 dark:text-white">{t('playerView.exitConfirmation')}</AlertDialogTitle>
+            <AlertDialogDescription className="text-slate-600 dark:text-gray-300">{t(handsOver ? 'hostView.exitHandsOver' : 'hostView.exitCloses')}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="bg-neo-navy/30 dark:bg-neo-navy text-slate-900 dark:text-white border-neo-white/30 dark:border-neo-black/50">
+            <AlertDialogCancel className="bg-neo-cream hover:bg-neo-white text-neo-black border-neo-black">
               {t('common.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction onClick={onConfirm} className={DESTRUCTIVE}>

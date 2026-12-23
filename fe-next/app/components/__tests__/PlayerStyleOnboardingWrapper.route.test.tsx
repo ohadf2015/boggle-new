@@ -36,11 +36,13 @@ let pathname = '/en/practice';
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }));
 
 import PlayerStyleOnboardingWrapper from '../PlayerStyleOnboardingWrapper';
+import { markPlayerStyleModalShown } from '@/lib/playerStyle/playerStyleStorage';
 import { useGameStore } from '@/hooks/gameState/store';
 
 describe('PlayerStyleOnboardingWrapper route gate', () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    vi.mocked(markPlayerStyleModalShown).mockClear();
     useGameStore.getState().resetAll();
   });
   afterEach(() => {
@@ -68,6 +70,31 @@ describe('PlayerStyleOnboardingWrapper route gate', () => {
     // visitors. Education is an SEO doorway, not an in-app route.
     pathname = '/en/education/esl-word-games';
     renderAndSettle();
+    expect(screen.queryByTestId('style-popup')).not.toBeInTheDocument();
+  });
+
+  it.each(['/en/friend-challenge/abc', '/en/challenge/ABC123', '/en/join/ABC123', '/he/auth/callback'])(
+    'holds back on the invitation or sign-in link %s, unmarked, and opens on a later normal page',
+    (link) => {
+      pathname = link;
+      const { rerender } = render(<PlayerStyleOnboardingWrapper />);
+      act(() => vi.advanceTimersByTime(900));
+      expect(screen.queryByTestId('style-popup')).not.toBeInTheDocument();
+      expect(markPlayerStyleModalShown).not.toHaveBeenCalled();
+      pathname = '/en/leaderboard';
+      rerender(<PlayerStyleOnboardingWrapper />);
+      act(() => vi.advanceTimersByTime(900));
+      expect(screen.getByTestId('style-popup')).toBeInTheDocument();
+    },
+  );
+
+  it('does NOT open over the lobby for someone who types a room code on the home page', () => {
+    pathname = '/en';
+    const { rerender } = render(<PlayerStyleOnboardingWrapper />);
+    act(() => vi.advanceTimersByTime(900));
+    pathname = '/en/multiplayer';
+    rerender(<PlayerStyleOnboardingWrapper />);
+    act(() => vi.advanceTimersByTime(900));
     expect(screen.queryByTestId('style-popup')).not.toBeInTheDocument();
   });
 

@@ -12,8 +12,7 @@ import { useResultsSideEffects } from '@/hooks/useResultsSideEffects';
 import { useQuickReactions } from '@/hooks/useQuickReactions';
 import { useCrazyGamesLifecycle } from '@/hooks/useCrazyGamesLifecycle';
 import { useCrazyGames } from '@/components/CrazyGamesSDK';
-import { useMultiplayerSignupNudge } from '@/hooks/useMultiplayerSignupNudge';
-import { readMpSessionGames } from '@/lib/multiplayer/mpSessionGames';
+import { readMpSessionGames, recordMpGame } from '@/lib/multiplayer/mpSessionGames';
 import { useFirstWinCelebration } from '@/hooks/useFirstWinCelebration';
 import { useGameKeyboardShortcuts } from '@/hooks/useGameKeyboardShortcuts';
 import { useMpExit } from '@/hooks/useMpExit';
@@ -149,7 +148,6 @@ export function useMpResultsController(props: MpResultsProps) {
 
   // Read before this screen records its game: 1 = the first MP game of the tab session.
   const [mpSessionGame] = useState(() => readMpSessionGames() + 1);
-  const nudge = useMultiplayerSignupNudge({ isAuthenticated, isResultsVisible: true });
   // Record once BOTH the room and the played mode are known (mount-only fired
   // before the mode hydrated → PostHog got 'multiplayer' for ~65% of games).
   // Also emit the canonical completion path here: HostView/PlayerView unmount
@@ -159,7 +157,6 @@ export function useMpResultsController(props: MpResultsProps) {
   // game_completed (t_d96d8d58). Results is the chokepoint every participant hits.
   const mpGameRecordedRef = useRef(false);
   const mpGameEndTrackedRef = useRef(false);
-  const { recordMpGame } = nudge;
   useEffect(() => {
     if (!gameCode || !resolvedGameMode) return;
     if (!mpGameRecordedRef.current) {
@@ -191,7 +188,6 @@ export function useMpResultsController(props: MpResultsProps) {
   }, [
     gameCode,
     resolvedGameMode,
-    recordMpGame,
     currentPlayerData,
     currentPlayerValidWords,
     gameDuration,
@@ -284,7 +280,6 @@ export function useMpResultsController(props: MpResultsProps) {
     data,
     marginToNext,
     sideEffects,
-    nudge,
     mpSessionGame,
     showExitConfirm,
     setShowExitConfirm,

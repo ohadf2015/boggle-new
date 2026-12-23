@@ -1765,7 +1765,7 @@ const en = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "We use cookies for sign-in and to see which features help teachers most. No ads on teacher or student pages. Accept all, or pick below.",
-      "adFreeMessageDense": "Cookies for sign-in and to improve teacher tools. No ads on these pages.",
+      "adFreeMessageDense": "Cookies for sign-in and to improve teacher tools. No ads on these pages."
     },
     "palette": {
       "glossary": "Glossary",
@@ -2671,13 +2671,11 @@ const en = {
     },
     "pop": {
       "firstWord": "{word}! First word!",
-      "clockStarts": "The clock starts now",
       "golden": "Golden tile! ×2 +{points}",
       "rare": "Rare word: {word}!",
       "epic": "Epic word: {word}!"
     },
     "coach": {
-      "intro": "Find any word. The clock waits for your first one.",
       "hint": "Hint: try {word}"
     },
     "nearMiss": {
@@ -5131,7 +5129,6 @@ const en = {
   },
   "earthquake": {
     "warning": "EARTHQUAKE!",
-    "brace": "Brace yourself!",
     "photosensitivity": "Flashing lights coming. Disable in Settings",
     "fireRound": "🔥 FIRE ROUND",
     "multiplier": "2× EVERYTHING",
@@ -5505,6 +5502,7 @@ const en = {
     "tooManyAttempts": "Too fast. Wait a second, then tap again",
     "roomCreateTooSoon": "You just opened a room. Try again in a few seconds",
     "gameCodeExists": "That code's taken. Pick another.",
+    "playerBlocked": "You can't play with others: this device or account is blocked. If that's a mistake, contact us.",
     "somethingWentWrong": "Quick timeout",
     "unexpectedError": "Tiny hiccup. Your game is safe.",
     "errorDetails": "Details",
@@ -5581,7 +5579,11 @@ const en = {
     "stepCode": "Code",
     "stepName": "Your name",
     "stepPlay": "Play",
-    "waiting": "Look for the code on your teacher's screen"
+    "waiting": "Look for the code on your teacher's screen",
+    "teacherTitle": "I'm the teacher",
+    "teacherNote": "You need a free teacher account. Your students only need the code.",
+    "teacherStart": "Start a class game",
+    "codeTitle": "I have a code"
   },
   "validation": {
     "gameCodeRequired": "Enter a game code to join.",
@@ -5991,7 +5993,7 @@ const en = {
     "youWereKicked": "You got kicked!",
     "youWereKickedInactive": "Kicked for going AFK!",
     "removedByTeacher": "Your teacher took you out of this game.",
-    "afkWarning": "You'll be removed in {{seconds}}s for inactivity. Tap anywhere to stay.",
+    "afkWarning": "Come back to this tab within {{seconds}}s to keep your seat",
     "shareCodeHint": "Share the room code above so friends can join.",
     "battleMode": "Battle mode",
     "preset": "Preset",
@@ -6014,8 +6016,8 @@ const en = {
     "minutes": "minutes",
     "playerJoinedLate": "joined late",
     "gameStopped": "Game stopped",
-    "confirmExit": "Exit? Someone else will become host.",
-    "exitWarning": "Exit? Room closes for everyone.",
+    "exitHandsOver": "Someone else becomes host. The room stays open.",
+    "exitCloses": "The room closes when you leave.",
     "soloStartTitle": "No other players yet",
     "soloStartDescription": "Invite friends, or play with bots.",
     "soloStartCancel": "Wait for players",
@@ -8210,6 +8212,7 @@ const en = {
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "linkFailed": {
+      "reloaded": "The page reloaded before you were signed in. Open the link in your email again, or get a 6-digit code below.",
       "expired": "That sign-in link expired or was already used. Some school email systems open links before you do. Get a 6-digit code below instead, or use Google.",
       "otherBrowser": "That link opened in a different browser from the one you asked in. Get a 6-digit code below instead. It works in any browser.",
       "generic": "Sign-in didn't finish. Try again below."
@@ -8236,14 +8239,6 @@ const en = {
       "subtitle": "Save your score, streak, and progress.",
       "subtitleUrgency": "Your stats vanish if you don't save them.",
       "subtitleValueProp": "Climb the leaderboard and play with friends."
-    },
-    "mpSignup": {
-      "title": "Save your score",
-      "statsAtRisk": "{words} words across {games} games. Don't lose them.",
-      "statsSubtext": "Save your score and streak in 10 seconds",
-      "benefitLeaderboard": "Leaderboards",
-      "benefitProgress": "Track progress",
-      "toastStreakWarning": "Your {games}-game streak won't be saved"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -8363,7 +8358,9 @@ const en = {
     "callback": {
       "completingSignIn": "Finishing up...",
       "takingTooLong": "Taking longer than usual. Try again?",
-      "tryAgain": "Try again"
+      "tryAgain": "Try again",
+      "continueTitle": "One tap and you're signed in",
+      "continueCta": "Continue"
     }
   },
   "legal": {
@@ -17846,6 +17843,7 @@ const en = {
           "readySub": "One tap and you're in the room.",
           "go": "Let's go",
           "entering": "Getting you in…",
+          "waiting": "Many students are joining right now. Keep this page open and we'll let you in. It can take several minutes.",
           "joinedHeadline": "Your next assignment",
           "joinedSub": "You're in the class. Play the homework that's waiting.",
           "openAcademy": "Open my class",
@@ -18896,9 +18894,6 @@ const en = {
     "cta": "Play Word Hunt",
     "dismiss": "Maybe later",
     "imageAlt": "Word Hunt multiplayer duel"
-  },
-  "boardCoach": {
-    "dragToConnect": "Drag to connect letters in any direction"
   },
   "directionsTutorial": {
     "badge": "Quick tip",
@@ -22117,6 +22112,8 @@ const en = {
       "backToArenas": "Back to arenas"
     },
     "entry": {
+      "stillJoining": "Still trying to get you in. This can take a minute or two.",
+      "stopJoining": "Stop and go back",
       "defaultRoomName": "{{name}}ʼs Room",
       "tagline": "Let's clash.",
       "playingAs": "Playing as",
@@ -22283,6 +22280,8 @@ const en = {
       "you": "You",
       "pts": "pts",
       "winner": "Winner!",
+      "signupLine": "You scored {score}. With an account, your next rounds build your level.",
+      "signupLineNoScore": "With an account, your next rounds build your level.",
       "placeOf": "of {total}",
       "behind": "{points} pts behind {name}",
       "ahead": "Won by {points} over {name}",
@@ -23331,7 +23330,12 @@ const en = {
       "moreFromRound": "More from this round",
       "backToResults": "Back to results",
       "saveTitle": "Keep your place for next class",
-      "saveBody": "Sign in with Google. This score stays yours."
+      "saveBody": "Sign in with Google. This score stays yours.",
+      "existsTitle": "You already have an account",
+      "existsLive": "This Google account is already on LexiClash. Your score from today stays on your teacher's list under the name you used here. You can sign in when you leave the game.",
+      "laterLive": "Google opens on its own page and would take you out of the game. We'll ask again when you leave.",
+      "existsAfter": "Sign in with Google to open it. The score from this class stays on your teacher's list as {name} and won't move to your account.",
+      "existsOpen": "Sign in to that account"
     }
   }
   // @eduLiveRoom:end

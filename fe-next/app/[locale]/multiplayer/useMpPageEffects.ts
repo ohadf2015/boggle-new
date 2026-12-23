@@ -95,9 +95,14 @@ export function useMpPageEffects({
   }, [showResults, resultsData?.scores]);
 
   // Only reset series when user truly leaves the room (gameCode cleared),
-  // not on transient isActive=false from reconnectable disconnects
+  // not on transient isActive=false from reconnectable disconnects, nor on a
+  // reload, where the room code arrives a moment after the first render.
+  const wasInRoom = useRef(false);
   useEffect(() => {
-    if (!isActive && !gameCode) seriesTracker.reset();
+    if (gameCode) {
+      wasInRoom.current = true;
+      seriesTracker.enterRoom(gameCode);
+    } else if (!isActive && wasInRoom.current) seriesTracker.reset();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isActive, gameCode]);
 

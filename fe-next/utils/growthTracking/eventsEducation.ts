@@ -120,4 +120,9 @@ export type EducationGrowthEvent =
   // Google Classroom arrivals on the game side: the classroom offer sheet.
   // Bare names captured in lib/education/classroomPromoTelemetry; NOT in CANONICAL_DUAL_EMIT.
   | 'edu_classroom_promo_shown'
-  | 'edu_classroom_promo_tapped';
+  | 'edu_classroom_promo_tapped'
+  // The signed-out class game screen: a teacher start or a class code.
+  // Props: { from_page: string | null, lead: 'teacher' | 'code' }, plus { valid } on the code.
+  | 'class_game_choice_viewed'
+  | 'class_game_teacher_start_clicked'
+  | 'class_game_code_submitted';

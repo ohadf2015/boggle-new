@@ -4,6 +4,7 @@
  */
 
 import type {
+  Spectator,
   Language,
   RoomVisibility,
   LetterGrid,
@@ -81,7 +82,7 @@ export interface ClientToServerEvents {
   // Presence events
   ping: () => void;
   presenceUpdate: (data: { status: 'active' | 'idle' | 'afk' }) => void;
-  presenceHeartbeat: () => void;
+  presenceHeartbeat: (data?: { hidden?: boolean }) => void;
   // Reports the client's current route so the admin live monitor can break the
   // raw socket connection count down by page.
   pageView: (data: { path: string }) => void;
@@ -273,7 +274,7 @@ export interface ServerToClientEvents extends RoundBroadcastEvents {
 
   // Spectator events
   spectatorUpgraded: (data: SpectatorUpgradedPayload) => void;
-  spectatorList: (data: { spectators: GameUser[] }) => void;
+  spectatorList: (data: { spectators: Array<Pick<Spectator, 'avatar' | 'joinedAt'> & { username: string }> }) => void;
 
   // Kick events
   kicked: (data: { reason: 'host' | 'inactive' }) => void;

@@ -6,7 +6,7 @@ HREFS
 /ja/practice/wordHunt
 /ja/practice/wordHunt
 /ja/education/duels
-/ja/education/classroom-game
+/ja/education/classroom-game?join=1
 /ja/practice/wordHunt
 /ja/practice/wheelRush
 /ja/practice/classic

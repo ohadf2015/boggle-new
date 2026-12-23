@@ -20,15 +20,6 @@ describe('signup CTA reachability (t_375bffc3)', () => {
     expect(src).not.toMatch(/data-testid="gsi-frame"[^>]*overflow-hidden/);
   });
 
-  it('MultiplayerSignupSheet sits above Dialog z-90 and clears transform after settle', () => {
-    const src = read('MultiplayerSignupSheet.tsx');
-    expect(src).toMatch(/z-\[120\]/);
-    expect(src).toMatch(/overflow-visible/);
-    expect(src).toMatch(/transform:\s*['"]none['"]/);
-    expect(src).toMatch(/GsiClientPreloader/);
-    expect(src).not.toMatch(/fixed inset-x-0 z-50/);
-  });
-
   it('FirstWin soft-sheet clears transform and keeps overflow-visible', () => {
     const src = read('FirstWinSignupModal.tsx');
     expect(src).toMatch(/z-\[120\]/);

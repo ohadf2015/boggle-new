@@ -22,9 +22,9 @@ import { readMpPageSource } from './mpPageSource';
  */
 const source = readMpPageSource();
 
-/** Body of `handleExitToLobby`, from its declaration to the closing `}, [`. */
+/** Body of `leaveRoom`, which `handleExitToLobby` calls, from its declaration to the closing `}, [`. */
 function exitHandlerBody(): string {
-  const start = source.indexOf('const handleExitToLobby');
+  const start = source.indexOf('const leaveRoom = useCallback');
   if (start < 0) return '';
   const end = source.indexOf('}, [', start);
   return end < 0 ? source.slice(start) : source.slice(start, end);
@@ -78,6 +78,7 @@ describe('PageClient — EVERY exit from a classroom room chooses a destination'
 
   it('the in-lobby Back path goes through handleExitToLobby, which chooses the destination', () => {
     expect(leaveGameHandlerBody()).toMatch(/handleExitToLobby\(\)/);
+    expect(source).toMatch(/const handleExitToLobby = useCallback\(\(\) => leaveRoom\(\), \[leaveRoom\]\)/);
     expect(exitHandlerBody()).toMatch(/multiplayerExitDestination\(/);
   });
 });

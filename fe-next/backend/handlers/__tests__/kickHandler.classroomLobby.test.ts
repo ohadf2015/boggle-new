@@ -55,21 +55,21 @@ vi.mock('../../utils/playerCleanup.js', () => ({
   cleanupPlayerData: vi.fn(),
 }));
 
-import { checkAfkWarnings, checkAutoKickInactive } from '../kickHandler';
+import { removeAwayPlayers } from '../kickHandler';
 
 function createMockIO(): Server {
   return { sockets: { sockets: new Map() }, to: vi.fn().mockReturnThis(), emit: vi.fn() } as unknown as Server;
 }
 
-function classroomLobby(idleMs: number) {
+function classroomLobby(hiddenMs: number, warned = false) {
   const now = Date.now();
   return {
     gameState: 'waiting',
     isClassroom: true,
     hostUsername: 'Ms K',
     users: {
-      'Ms K': { username: 'Ms K', isHost: true, lastActivity: now },
-      Noa: { username: 'Noa', isHost: false, isBot: false, disconnected: false, lastActivity: now - idleMs },
+      'Ms K': { username: 'Ms K', isHost: true },
+      Noa: { username: 'Noa', isHost: false, isBot: false, disconnected: false, lastHeartbeatAt: now, hiddenSince: now - hiddenMs, awayWarnedAt: warned ? now - 60_000 : undefined },
     },
   };
 }
@@ -82,29 +82,29 @@ describe('classroom lobby: students wait for the teacher, they are not AFK', () 
     mockGetSocketById.mockReturnValue({ id: 'noa-socket', connected: true });
   });
 
-  it('given a student has waited 3+ minutes for the teacher to start, then she is not kicked', () => {
-    const game = classroomLobby(190_000);
+  it('given a student has been away 11 minutes waiting for the teacher to start, then she is not kicked', () => {
+    const game = classroomLobby(660_000, true);
     mockGetGame.mockReturnValue(game);
 
-    checkAutoKickInactive(createMockIO(), (cb) => cb('MSQ6M6', game));
+    removeAwayPlayers(createMockIO(), (cb) => cb('MSQ6M6', game));
 
     expect(mockRemoveUserFromGame).not.toHaveBeenCalled();
     expect(game.users.Noa).toBeDefined();
   });
 
-  it('given a student has waited 2.5 minutes, then she gets no AFK warning', () => {
-    const game = classroomLobby(155_000);
+  it('given a student has been away 9.5 minutes, then she gets no away warning', () => {
+    const game = classroomLobby(570_000);
 
-    checkAfkWarnings(createMockIO(), (cb) => cb('MSQ6M6', game));
+    removeAwayPlayers(createMockIO(), (cb) => cb('MSQ6M6', game));
 
     expect(mockSafeEmit).not.toHaveBeenCalled();
   });
 
-  it('given an ordinary multiplayer lobby, then an idle player is still kicked', () => {
-    const game = { ...classroomLobby(190_000), isClassroom: false };
+  it('given an ordinary multiplayer lobby, then a player gone that long is still removed', () => {
+    const game = { ...classroomLobby(660_000, true), isClassroom: false };
     mockGetGame.mockReturnValue(game);
 
-    checkAutoKickInactive(createMockIO(), (cb) => cb('ARCADE', game));
+    removeAwayPlayers(createMockIO(), (cb) => cb('ARCADE', game));
 
     expect(mockRemoveUserFromGame).toHaveBeenCalled();
   });

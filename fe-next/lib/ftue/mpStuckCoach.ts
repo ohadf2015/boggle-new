@@ -110,13 +110,15 @@ export interface SolvedGridWords {
 
 /**
  * Pick one demonstrable word from a solved grid — easiest bucket first, since
- * the reader is by definition failing at this.
+ * the reader is by definition failing at this. In word hunt the client knows only
+ * the target's length, so no word of `hiddenLength` is offered; 0 means the length
+ * is not known yet, and nothing is.
  */
-export function pickCoachExampleWord(words: SolvedGridWords | null | undefined): string | null {
-  if (!words) return null;
+export function pickCoachExampleWord(words: SolvedGridWords | null | undefined, hiddenLength?: number): string | null {
+  if (!words || hiddenLength === 0) return null;
   for (const bucket of [words.common, words.easy, words.medium, words.hard]) {
     const usable = (bucket ?? []).filter(
-      (w) => w.length >= EXAMPLE_MIN_LEN && w.length <= EXAMPLE_MAX_LEN,
+      (w) => w.length >= EXAMPLE_MIN_LEN && w.length <= EXAMPLE_MAX_LEN && w.length !== hiddenLength,
     );
     // Shortest first: the drag diagram only traces three tiles, so a 3-letter
     // word makes the picture and the "Try: X" caption show the same thing.

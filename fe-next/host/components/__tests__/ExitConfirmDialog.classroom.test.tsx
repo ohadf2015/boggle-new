@@ -13,7 +13,7 @@ describe('ExitConfirmDialog — classroom host', () => {
     render(<ExitConfirmDialog open onOpenChange={() => {}} onConfirm={() => {}} t={t} classroom />);
     expect(screen.getByText('eduLive.exit.title')).toBeInTheDocument();
     expect(screen.getByText('eduLive.exit.body')).toBeInTheDocument();
-    expect(screen.queryByText('hostView.confirmExit')).toBeNull();
+    expect(screen.queryByText('hostView.exitCloses')).toBeNull();
   });
 
   it('Given a classroom room, Then confirming ends the game and cancelling keeps it', () => {
@@ -24,8 +24,12 @@ describe('ExitConfirmDialog — classroom host', () => {
     expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
-  it('Given an arcade room, Then the original copy is unchanged', () => {
-    render(<ExitConfirmDialog open onOpenChange={() => {}} onConfirm={() => {}} t={t} />);
-    expect(screen.getByText('hostView.confirmExit')).toBeInTheDocument();
+  it('Given an arcade room, Then it says only what will happen to the room', () => {
+    const { rerender } = render(<ExitConfirmDialog open onOpenChange={() => {}} onConfirm={() => {}} t={t} handsOver />);
+    expect(screen.getByText('hostView.exitHandsOver')).toBeInTheDocument();
+    expect(screen.queryByText('hostView.exitCloses')).toBeNull();
+    rerender(<ExitConfirmDialog open onOpenChange={() => {}} onConfirm={() => {}} t={t} />);
+    expect(screen.getByText('hostView.exitCloses')).toBeInTheDocument();
+    expect(screen.queryByText('hostView.exitHandsOver')).toBeNull();
   });
 });

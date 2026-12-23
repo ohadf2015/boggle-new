@@ -6,7 +6,6 @@ import {
 
 const base = {
   isQuickPlay: false,
-  isPrivate: false,
   humanGuestCount: 0,
   gameState: 'waiting',
 };
@@ -18,12 +17,6 @@ describe('shouldAutoStartAfterBotFill', () => {
     // bots and then waiting for a Start the host does not know is theirs is the
     // incoherent half — if we already decided to add bots, play the game.
     expect(shouldAutoStartAfterBotFill(base)).toBe(true);
-  });
-
-  it('leaves private invite/classroom rooms alone', () => {
-    // A teacher gathering a class is waiting on SPECIFIC humans; starting a bot
-    // game under them is worse than the dead air.
-    expect(shouldAutoStartAfterBotFill({ ...base, isPrivate: true })).toBe(false);
   });
 
   it('does not double-fire for Quick Play, which already auto-starts immediately', () => {

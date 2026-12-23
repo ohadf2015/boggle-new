@@ -55,4 +55,10 @@ describe('a kicked player gets the page banner and its exit, never a hard reload
     expect(vi.getTimerCount()).toBe(timersBefore);
     expect(toastMock.error).not.toHaveBeenCalled();
   });
+
+  it('leaves the away warning to the tab title: a toast would still ask someone who is back to come back', () => {
+    renderHook(() => useMultiplayerSocket(options));
+    fire('afkWarning', { secondsRemaining: 60 });
+    expect(toastMock).not.toHaveBeenCalled();
+  });
 });

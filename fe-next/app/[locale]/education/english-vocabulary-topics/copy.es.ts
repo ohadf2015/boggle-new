@@ -14,10 +14,10 @@ export const es: LocaleContent = {
     'Listas jugables de inglés: comida, animales, viaje y escuela. Pegas el tema, la clase entra desde el móvil y el proyector muestra el tablero. Seis diccionarios, sin cuentas de estudiante y un nivel por alumno para que el grupo mixto siga junto.',
   ctaLabel: 'Crear aula gratis',
   heroCtas: {
-    primary: '🔍 Jugar una caza por tema',
-    primaryNote: 'Solo o en clase · 3 minutos',
-    secondary: '▶ Lanzarlo para la clase',
-    secondaryNote: 'Toda la clase · 5 minutos',
+    primary: '▶ Lanzarlo para la clase',
+    primaryNote: 'Toda la clase · 5 minutos',
+    secondary: '🔍 Jugar una caza por tema',
+    secondaryNote: 'Solo o en clase · 3 minutos',
   },
   related: {
     label: 'Recursos educativos relacionados',

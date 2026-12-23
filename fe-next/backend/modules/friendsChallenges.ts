@@ -9,6 +9,7 @@ import { getSupabase } from './supabaseServer';
 import logger from '../utils/logger';
 import type { Challenge } from '@/shared/types/friends';
 import { areFriends } from './friendsRelations';
+import { challengeRoomCode } from './challengeRoomCode';
 import { isAdminRestricted } from './socialRestrictionGate';
 import { broadcastToUser } from '../utils/socialHelpers';
 import { notifyChallengeResult } from './pushNotificationTriggers';
@@ -40,6 +41,7 @@ export async function sendChallenge(
   challengerId: string,
   challengedId: string,
   challengeData: {
+    rowId: string;
     challengeId: string;
     challengeType: 'new_game' | 'join_room';
     gameSettings?: { language?: string; timerSeconds?: number; mode?: string };
@@ -84,6 +86,7 @@ export async function sendChallenge(
     const { data, error } = await supabase
       .from('friend_challenges')
       .insert({
+        id: challengeData.rowId,
         challenger_id: challengerId,
         challenged_id: challengedId,
         challenge_id: challengeData.challengeId,
@@ -125,13 +128,27 @@ export async function sendChallenge(
   }
 }
 
+interface ChallengeOrigin {
+  id: string;
+  challenger_id: string;
+  challenged_id: string;
+  challenge_id: string;
+  challenge_type: string;
+}
+
+/** Any signed-in player can insert a row, so a row counts only if we sent it, or the two are friends. */
+async function isGenuineChallenge(row: ChallengeOrigin): Promise<boolean> {
+  if (row.challenge_type === 'new_game') return challengeRoomCode(row.id, row.challenger_id, row.challenged_id) === row.challenge_id;
+  return areFriends(row.challenger_id, row.challenged_id);
+}
+
 /**
  * Accept a challenge
  */
 export async function acceptChallenge(
   challengeId: string,
   userId: string
-): Promise<{ success: boolean; challenge?: Challenge; roomCode?: string; errorCode?: string }> {
+): Promise<{ success: boolean; challenge?: Challenge; roomCode?: string; alreadyAccepted?: boolean; errorCode?: string }> {
   try {
     const supabase = getSupabase();
     if (!supabase) {
@@ -144,31 +161,37 @@ export async function acceptChallenge(
       .select('*')
       .eq('id', challengeId)
       .eq('challenged_id', userId)
-      .eq('status', 'pending')
+      .in('status', ['pending', 'accepted'])
       .single();
 
-    if (!challenge) {
+    if (!challenge || !(await isGenuineChallenge(challenge))) {
       return { success: false, errorCode: 'CHALLENGE_NOT_FOUND' };
+    }
+
+    if (challenge.status === 'accepted') {
+      return { success: true, roomCode: challenge.challenge_id, alreadyAccepted: true };
     }
 
     if (new Date(challenge.expires_at) < new Date()) {
       return { success: false, errorCode: 'CHALLENGE_EXPIRED' };
     }
 
-    const { error } = await supabase
+    const { data: updated, error } = await supabase
       .from('friend_challenges')
       .update({
         status: 'accepted',
         accepted_at: new Date().toISOString(),
       })
-      .eq('id', challengeId);
+      .eq('id', challengeId)
+      .eq('status', 'pending')
+      .select('id');
 
     if (error) {
       logger.error('FRIENDS_MANAGER', `Error accepting challenge: ${error.message}`);
       return { success: false, errorCode: 'SERVER_ERROR' };
     }
 
-    return { success: true, roomCode: challenge.challenge_id };
+    return { success: true, roomCode: challenge.challenge_id, alreadyAccepted: !updated?.length };
   } catch (error) {
     logger.error('FRIENDS_MANAGER', `Exception accepting challenge: ${(error as Error).message}`);
     return { success: false, errorCode: 'SERVER_ERROR' };
@@ -268,13 +291,16 @@ export async function processFriendChallengeCompletion(
     const supabase = getSupabase();
     if (!supabase) return;
 
-    const { data: row } = await supabase
+    const { data: rows } = await supabase
       .from('friend_challenges')
-      .select('id, challenger_id, challenged_id, status')
+      .select('id, challenger_id, challenged_id, challenge_id, challenge_type')
       .eq('challenge_id', gameCode)
-      .eq('status', 'accepted')
-      .single();
+      .eq('status', 'accepted');
 
+    let row: ChallengeOrigin | undefined;
+    for (const candidate of (rows ?? []) as ChallengeOrigin[]) {
+      if (await isGenuineChallenge(candidate)) { row = candidate; break; }
+    }
     if (!row) return;
 
     // Build authUserId-keyed scores, skipping bots and unauthenticated guests.
@@ -283,7 +309,7 @@ export async function processFriendChallengeCompletion(
     for (const [username, user] of Object.entries(game.users ?? {})) {
       if (user?.isBot) continue;
       const authUserId = user?.authUserId;
-      if (!authUserId) continue;
+      if (authUserId !== row.challenger_id && authUserId !== row.challenged_id) continue;
       scores[authUserId] = game.playerScores?.[username] ?? 0;
       usernameByUserId[authUserId] = user?.username ?? username;
     }

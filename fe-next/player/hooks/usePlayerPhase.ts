@@ -18,6 +18,7 @@ import { usePlayerExit } from './usePlayerExit';
 import { usePlayerLobby } from './usePlayerLobby';
 import { useAchievementQueue } from '@/components/achievements';
 import { usePresence } from '@/hooks/usePresence';
+import { useAwayTitle } from '@/hooks/useAwayTitle';
 import { useHints } from '@/hooks/useHints';
 import { useStore } from 'zustand';
 import { useRoundClock } from '../roundClock';
@@ -64,6 +65,7 @@ export function usePlayerPhase({
   const intentionalExitRef = useRef<boolean>(false);
   // Enable presence tracking
   usePresence({ enabled: !!gameCode });
+  useAwayTitle();
 
   // Use game state from Zustand store (selective subscriptions for performance)
   // CRITICAL: letterGrid, shufflingGrid, and leaderboard MUST come from store, not local state

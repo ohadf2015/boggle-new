@@ -63,7 +63,7 @@ describe('<JoinFlow> before hydration', () => {
     await act(async () => {
       fireEvent.click(goIn(host));
     });
-    expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' });
+    expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' }, expect.anything());
     host.remove();
   });
 });

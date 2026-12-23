@@ -5,9 +5,11 @@
 
 import { Server } from 'socket.io';
 import { socketLogger } from './logger';
-import { markSocketIdentity } from './socketAuth';
+import { markSocketIdentity, verifySocketToken } from './socketAuth';
+import { canVerifyLocally } from '../lib/auth/verifyJwt';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { initializeSocketHandlers } from '../backend/socketHandlers';
+import { isConnectedTo } from '../backend/handlers/droppedSeats';
 import { cleanupStaleGames, cleanupEmptyRooms, getActiveRooms } from '../backend/modules/gameStateManager';
 import { broadcastActiveRooms } from '../backend/utils/socketHelpers';
 import { purgeStaleSocketEntries, getSocketMapSizes } from '../backend/modules/userManager';
@@ -85,35 +87,18 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
     : null;
 
   const AUTH_TIMEOUT_MS = 5000;
+  socketLogger.info(`Sign-in checks on connect: ${canVerifyLocally() ? 'local' : 'remote'}`);
 
   io.use(async (socket, next) => {
     const token = socket.handshake.auth?.token as string | undefined;
     const crazyGamesToken = socket.handshake.auth?.crazyGamesToken as string | undefined;
 
-    // Verify Supabase auth token
-    let verifiedUser: { userId: string; email?: string } | null = null;
     if (token && !supabase) {
       socketLogger.warn('Auth middleware: Supabase not configured, skipping verification');
-    } else if (token && supabase) {
-      try {
-        const authResult = await Promise.race([
-          supabase.auth.getUser(token),
-          new Promise<never>((_, reject) =>
-            setTimeout(() => reject(new Error('Auth verification timed out')), AUTH_TIMEOUT_MS)
-          ),
-        ]);
-
-        const { data: { user }, error } = authResult;
-
-        if (error || !user) {
-          socketLogger.warn({ socketId: socket.id, err: error?.message || 'no user' }, 'Invalid auth token');
-        } else {
-          verifiedUser = { userId: user.id, email: user.email ?? undefined };
-        }
-      } catch (err) {
-        socketLogger.error({ err }, 'Auth verification error');
-      }
     }
+    const verifiedUser = supabase
+      ? await verifySocketToken(token, supabase, AUTH_TIMEOUT_MS)
+      : null;
     markSocketIdentity(socket.data as Record<string, unknown>, token, verifiedUser);
 
     // Store CrazyGames token for downstream handlers (verified lazily on demand).
@@ -155,30 +140,15 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
       return next(new Error('Authentication service unavailable'));
     }
 
-    try {
-      const authResult = await Promise.race([
-        supabase.auth.getUser(token),
-        new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error('Duel auth timed out')), AUTH_TIMEOUT_MS)
-        ),
-      ]);
-      const { data: { user }, error } = authResult;
+    const user = await verifySocketToken(token, supabase, AUTH_TIMEOUT_MS);
+    if (!user) return next(new Error('Invalid authentication token'));
 
-      if (error || !user) {
-        socketLogger.warn({ socketId: socket.id, err: error?.message || 'no user' }, 'Duel invalid auth token');
-        return next(new Error('Invalid authentication token'));
-      }
-
-      // Use verified userId — never trust client-supplied userId
-      socket.data.userId = user.id;
-      socket.data.verifiedUserId = user.id;
-      socket.data.displayName = displayName;
-      socket.data.classroomIds = [];
-      next();
-    } catch (err) {
-      socketLogger.error({ err }, 'Duel auth verification error');
-      return next(new Error('Authentication error'));
-    }
+    // Use verified userId — never trust client-supplied userId
+    socket.data.userId = user.userId;
+    socket.data.verifiedUserId = user.userId;
+    socket.data.displayName = displayName;
+    socket.data.classroomIds = [];
+    next();
   });
 
   // Register duel namespace connection handler
@@ -231,7 +201,7 @@ export function setupConnectionMonitoring(io: Server): void {
 export function setupCleanupTimers(io: Server): void {
   // Cleanup stale games every 5 minutes (reduced from 30min to 10min max age)
   const staleGamesTimer = setInterval(() => {
-    const cleaned = cleanupStaleGames(10 * 60 * 1000); // 10 min instead of 30
+    const cleaned = cleanupStaleGames(10 * 60 * 1000, (gameCode, socketId) => isConnectedTo(io, gameCode, socketId));
     if (cleaned > 0) {
       socketLogger.info({ count: cleaned }, 'Removed stale games');
     }

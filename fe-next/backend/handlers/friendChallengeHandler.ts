@@ -3,11 +3,13 @@
  * Handles game challenge invites between friends
  */
 
+import { randomUUID } from 'crypto';
 import type { Server, Socket } from 'socket.io';
 import { checkRateLimit } from '../utils/rateLimiter';
 import { emitError, ErrorCodes } from '../utils/errorHandler';
 import logger from '../utils/logger';
 import * as friendsManager from '../modules/friendsManager';
+import { challengeRoomCode } from '../modules/challengeRoomCode';
 import { notifyGameInvite, notifyChallengeAccepted, notifyChallengeDeclined } from '../modules/pushNotificationTriggers';
 import { getSupabase } from '../modules/supabaseServer';
 import { getAuthUserId, broadcastToUser, getUserProfile } from '../utils/socialHelpers';
@@ -22,16 +24,92 @@ const RATE_WEIGHTS = {
   CANCEL_CHALLENGE: 1,
 };
 
-/**
- * Generate a unique game room code
- */
-function generateRoomCode(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = '';
-  for (let i = 0; i < 6; i++) {
-    code += chars.charAt(Math.floor(Math.random() * chars.length));
+/** Marks the challenge accepted and tells both players; a repeat tells only the one who asked. */
+export async function acceptAndAnnounce(io: Server, socket: Socket, challengeId: string, authUserId: string): Promise<void> {
+  try {
+    const result = await friendsManager.acceptChallenge(challengeId, authUserId);
+
+    if (!result.success) {
+      socket.emit('friends:error', {
+        code: result.errorCode || 'SERVER_ERROR',
+        message: 'Failed to accept challenge',
+      });
+      return;
+    }
+
+    // Get challenge details to notify challenger
+    const supabase = getSupabase();
+    if (!supabase) {
+      socket.emit('friends:error', {
+        code: 'SERVER_ERROR',
+        message: 'Database unavailable',
+      });
+      return;
+    }
+
+    const { data: challenge } = await supabase
+      .from('friend_challenges')
+      .select('*')
+      .eq('id', challengeId)
+      .single();
+
+    if (!challenge) {
+      socket.emit('friends:error', {
+        code: 'CHALLENGE_NOT_FOUND',
+        message: 'Challenge not found',
+      });
+      return;
+    }
+
+    // Get profiles
+    const challengerProfile = await getUserProfile(challenge.challenger_id);
+    const challengedProfile = await getUserProfile(challenge.challenged_id);
+
+    if (!challengerProfile || !challengedProfile) {
+      socket.emit('friends:error', {
+        code: 'USER_NOT_FOUND',
+        message: 'User profile not found',
+      });
+      return;
+    }
+
+    const acceptedData = {
+      challengeId,
+      fromUserId: challenge.challenger_id,
+      fromUsername: challengerProfile.username,
+      fromDisplayName: challengerProfile.displayName,
+      fromAvatar: challengerProfile.avatar,
+      toUserId: challenge.challenged_id,
+      toUsername: challengedProfile.username,
+      challengeType: challenge.challenge_type as 'new_game' | 'join_room',
+      roomCode: result.roomCode!,
+      status: 'accepted' as const,
+      createdAt: new Date(challenge.created_at).getTime(),
+      expiresAt: new Date(challenge.expires_at).getTime(),
+    };
+
+    // Notify challenger via Socket.IO + push (N-3)
+    if (!result.alreadyAccepted) {
+      broadcastToUser(io, challenge.challenger_id, 'friends:challengeAccepted', acceptedData);
+      notifyChallengeAccepted(
+        challenge.challenger_id,
+        challengedProfile.displayName || challengedProfile.username,
+        result.roomCode!,
+        authUserId
+      ).catch(() => {});
+    }
+
+    // Confirm to challenged user with room code
+    socket.emit('friends:challengeAccepted', acceptedData);
+
+    logger.info('CHALLENGE', `Challenge accepted: ${challengeId} by ${authUserId}`);
+  } catch (error) {
+    logger.error('CHALLENGE_HANDLER', `Error accepting challenge: ${(error as Error).message}`);
+    socket.emit('friends:error', {
+      code: 'SERVER_ERROR',
+      message: 'Failed to accept challenge',
+    });
   }
-  return code;
 }
 
 /**
@@ -80,8 +158,9 @@ export function registerFriendChallengeHandlers(io: Server, socket: Socket): voi
 
     try {
       // Generate or use provided room code
+      const rowId = randomUUID();
       const roomCode = data.challengeType === 'new_game'
-        ? generateRoomCode()
+        ? challengeRoomCode(rowId, authUserId, data.friendUserId)
         : data.roomCode!;
 
       // Send challenge via manager
@@ -89,6 +168,7 @@ export function registerFriendChallengeHandlers(io: Server, socket: Socket): voi
         authUserId,
         data.friendUserId,
         {
+          rowId,
           challengeId: roomCode,
           challengeType: data.challengeType,
           gameSettings: data.gameSettings,
@@ -180,88 +260,7 @@ export function registerFriendChallengeHandlers(io: Server, socket: Socket): voi
       return;
     }
 
-    try {
-      const result = await friendsManager.acceptChallenge(data.challengeId, authUserId);
-
-      if (!result.success) {
-        socket.emit('friends:error', {
-          code: result.errorCode || 'SERVER_ERROR',
-          message: 'Failed to accept challenge',
-        });
-        return;
-      }
-
-      // Get challenge details to notify challenger
-      const supabase = getSupabase();
-      if (!supabase) {
-        socket.emit('friends:error', {
-          code: 'SERVER_ERROR',
-          message: 'Database unavailable',
-        });
-        return;
-      }
-
-      const { data: challenge } = await supabase
-        .from('friend_challenges')
-        .select('*')
-        .eq('id', data.challengeId)
-        .single();
-
-      if (!challenge) {
-        socket.emit('friends:error', {
-          code: 'CHALLENGE_NOT_FOUND',
-          message: 'Challenge not found',
-        });
-        return;
-      }
-
-      // Get profiles
-      const challengerProfile = await getUserProfile(challenge.challenger_id);
-      const challengedProfile = await getUserProfile(challenge.challenged_id);
-
-      if (!challengerProfile || !challengedProfile) {
-        socket.emit('friends:error', {
-          code: 'USER_NOT_FOUND',
-          message: 'User profile not found',
-        });
-        return;
-      }
-
-      const acceptedData = {
-        challengeId: data.challengeId,
-        fromUserId: challenge.challenger_id,
-        fromUsername: challengerProfile.username,
-        fromDisplayName: challengerProfile.displayName,
-        fromAvatar: challengerProfile.avatar,
-        toUserId: challenge.challenged_id,
-        toUsername: challengedProfile.username,
-        challengeType: challenge.challenge_type as 'new_game' | 'join_room',
-        roomCode: result.roomCode!,
-        status: 'accepted' as const,
-        createdAt: new Date(challenge.created_at).getTime(),
-        expiresAt: new Date(challenge.expires_at).getTime(),
-      };
-
-      // Notify challenger via Socket.IO + push (N-3)
-      broadcastToUser(io, challenge.challenger_id, 'friends:challengeAccepted', acceptedData);
-      notifyChallengeAccepted(
-        challenge.challenger_id,
-        challengedProfile.displayName || challengedProfile.username,
-        result.roomCode!,
-        authUserId
-      ).catch(() => {});
-
-      // Confirm to challenged user with room code
-      socket.emit('friends:challengeAccepted', acceptedData);
-
-      logger.info('CHALLENGE', `Challenge accepted: ${data.challengeId} by ${authUserId}`);
-    } catch (error) {
-      logger.error('CHALLENGE_HANDLER', `Error accepting challenge: ${(error as Error).message}`);
-      socket.emit('friends:error', {
-        code: 'SERVER_ERROR',
-        message: 'Failed to accept challenge',
-      });
-    }
+    await acceptAndAnnounce(io, socket, data.challengeId, authUserId);
   });
 
   // ==================== Decline Challenge ====================

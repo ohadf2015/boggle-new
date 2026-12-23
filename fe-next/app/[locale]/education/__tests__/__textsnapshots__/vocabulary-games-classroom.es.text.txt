@@ -3,9 +3,9 @@ LexiClash★ Para Maestros ★ Gratis Siempre ★Juegos de vocabularioen vivo, c
 
 HREFS
 /es
-/es/daily/word-hunt
-/es/education/duels
 /es/education/classroom-game
+/es/education/duels
+/es/education/classroom-game?join=1
 /es/education/lists/topic/animals
 /es/education/lists/topic/food
 /es/education/lists/topic/school
@@ -17,7 +17,7 @@ HREFS
 /es/education/for-schools
 /es/education/spelling-bee-practice
 /es/education/sight-words-practice
-/es/daily/word-hunt
+/es/education/classroom-game
 /es/education
 /es/teacher/upgrade
 /en/education/access

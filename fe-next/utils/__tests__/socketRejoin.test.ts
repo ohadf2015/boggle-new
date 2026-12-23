@@ -5,13 +5,14 @@
  * legitimately leave. SocketContext re-emits `join` with it on reconnect so the
  * server can rebuild the in-memory socket→game mapping it lost on restart.
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   setRejoinIntent,
   getRejoinIntent,
   clearRejoinIntent,
   planReconnectRejoin,
   planNotSeatedRejoin,
+  setHandshake,
   type RejoinIntent,
 } from '../socketRejoin';
 
@@ -81,5 +82,30 @@ describe('planNotSeatedRejoin — server says this socket is not seated', () => 
 
   it('throttles repeat attempts within 5s so a failing join cannot loop', () => {
     expect(planNotSeatedRejoin({ errorCode: 'PLAYER_NOT_IN_GAME', intent: sampleIntent, lastAttemptAt: 8_000, now: 10_000 })).toBeNull();
+  });
+});
+
+describe('the rejoin says who is here, so a failed check on connect can be repaired', () => {
+  const intent: RejoinIntent = { ...sampleIntent, authUserId: 'ana' };
+  const notSeated = { errorCode: 'PLAYER_NOT_IN_GAME', lastAttemptAt: 0, now: 10_000 };
+  afterEach(() => { setHandshake(null); clearRejoinIntent(); });
+
+  it('sends the token of the connection that was just opened', () => {
+    setHandshake({ token: 'ana-token', userId: 'ana' });
+    expect(planReconnectRejoin({ isReconnect: true, intent })).toEqual({ ...intent, authToken: 'ana-token' });
+    expect(planNotSeatedRejoin({ ...notSeated, intent })).toEqual({ ...intent, authToken: 'ana-token' });
+  });
+
+  it('never puts the token of an older connection on somebody else\'s seat', () => {
+    setHandshake({ token: 'ben-token', userId: 'ben' });
+    expect(planNotSeatedRejoin({ ...notSeated, intent })).toEqual(intent);
+  });
+
+  it('sends none for a guest, and never keeps it in the remembered seat', () => {
+    expect(planReconnectRejoin({ isReconnect: true, intent })).toEqual(intent);
+    setRejoinIntent(intent);
+    setHandshake({ token: 'ana-token', userId: 'ana' });
+    planReconnectRejoin({ isReconnect: true, intent: getRejoinIntent() });
+    expect(JSON.stringify(getRejoinIntent())).not.toContain('ana-token');
   });
 });

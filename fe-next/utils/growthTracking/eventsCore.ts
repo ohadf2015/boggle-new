@@ -66,8 +66,8 @@ export type CoreGrowthEvent =
   | 'holiday_arcade_round_begun'
   | 'holiday_arcade_round_ended'
   | 'holiday_arcade_again'
-  // MP signup-nudge session counter. Distinct from `game_completed` so it never
-  // pollutes the game-log lifecycle query (see useMultiplayerSignupNudge).
+  // MP session counter. Distinct from `game_completed` so it never
+  // pollutes the game-log lifecycle query (see recordMpGame).
   | 'mp_session_game'
   // Retention
   | 'return_visit'
@@ -205,6 +205,9 @@ export type CoreGrowthEvent =
   // Edge gsi_render_timeout and this loss must stay out of the silence funnel.
   | 'auth_callback_no_session'
   | 'auth_link_recovery_shown'
+  // An emailed link landed on our page, then the person tapped Continue. A gap between them is mail scanners.
+  | 'auth_email_link_opened'
+  | 'auth_email_link_continued'
   | 'first_win_signup_shown'
   | 'first_win_signup_completed'
   | 'first_win_signup_dismissed'

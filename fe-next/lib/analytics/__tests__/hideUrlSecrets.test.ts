@@ -1,0 +1,69 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
+import { getRumBeaconScript } from '../rumBeaconScript';
+import { hideUrlSecrets, hideUrlSecretsDeep } from '../hideUrlSecrets';
+
+describe('hideUrlSecrets', () => {
+  it('hides sign-in values wherever they sit in an address and keeps the rest', () => {
+    expect(hideUrlSecrets('https://x.test/en?code=SECRET&next=%2Fen%3Fcode%3DSECRET%26a%3D1&utm_source=mail#access_token=SECRET&refresh_token=SECRET'))
+      .toBe('https://x.test/en?code=hidden&next=%2Fen%3Fcode%3Dhidden%26a%3D1&utm_source=mail#access_token=hidden&refresh_token=hidden');
+    expect(hideUrlSecrets('https://x.test/en?error_code=otp_expired&zipcode=1')).toBe('https://x.test/en?error_code=otp_expired&zipcode=1');
+  });
+
+  it('cleans the query a server error report carries', () => {
+    expect(hideUrlSecretsDeep({ request: { query_string: 'token_hash=SECRET&type=email' }, query: { token_hash: 'SECRET' }, code: 'E1' }))
+      .toEqual({ request: { query_string: 'token_hash=hidden&type=email' }, query: { token_hash: 'hidden' }, code: 'E1' });
+  });
+
+  it('reaches nested values and keys, and leaves dates alone', () => {
+    const at = new Date(0);
+    expect(hideUrlSecretsDeep({ at, $set_once: { u: '/a?code=SECRET' }, $heatmap_data: { '/a?token_hash=SECRET': [{ x: 1 }] } }))
+      .toEqual({ at, $set_once: { u: '/a?code=hidden' }, $heatmap_data: { '/a?token_hash=hidden': [{ x: 1 }] } });
+  });
+});
+
+describe('what leaves the browser', () => {
+  const SECRETS = '?token_hash=SECRETA&type=email&code=SECRETB#access_token=SECRETC&refresh_token=SECRETD';
+  let sent: string[];
+
+  beforeEach(() => {
+    sent = [];
+    localStorage.clear();
+    sessionStorage.clear();
+    window.history.replaceState(null, '', `/en/auth/callback${SECRETS}`);
+    vi.stubGlobal('fetch', vi.fn(async (url: unknown, init?: { body?: unknown }) => {
+      sent.push(String(url), String(init?.body ?? ''));
+      return new Response('{}', { status: 200 });
+    }));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('posthog-js sends no sign-in value in any event', async () => {
+    vi.resetModules();
+    const { default: posthog } = await import('posthog-js'); // keeps the fetch it finds at load
+    const ph = posthog.init('phc_test', {
+      api_host: 'https://ph.test', api_transport: 'fetch', disable_compression: true, request_batching: false,
+      advanced_disable_flags: true, disable_external_dependency_loading: true, capture_pageview: false,
+      opt_out_useragent_filter: true, before_send: posthogBeforeSend,
+    }, 'secrets')!;
+    ph.capture('$pageview', { $current_url: window.location.href });
+    ph.capture('auth_email_link_opened', { $set: { last: window.location.href }, $heatmap_data: { [window.location.href]: [] } });
+    ph.identify('user-1');
+    await vi.waitFor(() => expect(sent.join()).toContain('$identify'));
+    const all = decodeURIComponent(sent.join('\n'));
+    expect(all).toContain('auth_email_link_opened');
+    expect(all).toContain('code=hidden');
+    expect(all).not.toMatch(/SECRET/);
+  });
+
+  it('the beacon in the head sends none either', () => {
+    vi.stubGlobal('navigator', { ...window.navigator, sendBeacon: undefined });
+    new Function(getRumBeaconScript('IL', 'phc_test'))();
+    expect(sent.join()).toContain('page_cold_start');
+    expect(sent.join()).not.toMatch(/SECRET/);
+  });
+});

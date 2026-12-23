@@ -2,6 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { pickCoachExampleWord, stageWantsExampleWord } from '../mpStuckCoach';
 
 describe('pickCoachExampleWord', () => {
+  // The hidden target is 5 letters or more in most languages, but 3 to 5 in Japanese.
+  it.each([
+    ['ja', ['さくら', 'にほん', 'ともだち'], 3, 'ともだち'],
+    ['en', ['cat', 'storm'], 5, 'cat'],
+    ['en, only target-length words', ['storm', 'bread'], 5, null],
+    ['length not known yet', ['cat', 'storm'], 0, null],
+  ])('never offers a word that could be the hidden target: %s', (_name, easy, hiddenLength, expected) => {
+    expect(pickCoachExampleWord({ easy, medium: [], hard: [] }, hiddenLength)).toBe(expected);
+  });
+
   it('prefers a short easy word — the point is a word they can actually trace', () => {
     expect(pickCoachExampleWord({ easy: ['CAT', 'ELEPHANT'], medium: [], hard: [] })).toBe('CAT');
   });

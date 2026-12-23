@@ -1,16 +1,21 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   pickCoachExampleWord,
   stageWantsExampleWord,
+  type SolvedGridWords,
   type StuckStage,
 } from '@/lib/ftue/mpStuckCoach';
+import { findWordPath } from '@/utils/wordPathFinder';
+import type { Language } from '@/types';
 
 interface Args {
   stage: StuckStage;
   grid: string[][] | null | undefined;
   language: string;
+  /** Word hunt: the hidden target's length (0 = not known yet), so the target is never the example. */
+  hiddenLength?: number;
 }
 
 /**
@@ -23,8 +28,8 @@ interface Args {
  * Failure is silent by design: the card falls back to its generic copy, which is
  * exactly what shipped before.
  */
-export function useCoachExampleWord({ stage, grid, language }: Args): string | null {
-  const [word, setWord] = useState<string | null>(null);
+export function useCoachExampleWord({ stage, grid, language, hiddenLength }: Args): string | null {
+  const [words, setWords] = useState<SolvedGridWords | null>(null);
   /** In flight right now — stops parallel duplicates without latching failures off. */
   const inFlightRef = useRef(false);
   /** Resolved a word — the real one-shot. Only set on success. */
@@ -57,10 +62,9 @@ export function useCoachExampleWord({ stage, grid, language }: Args): string | n
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
-        const picked = pickCoachExampleWord(j?.words);
-        if (!picked) return;
+        if (!pickCoachExampleWord(j?.words)) return;
         settledRef.current = true;
-        if (mountedRef.current) setWord(picked);
+        if (mountedRef.current) setWords(j.words);
       })
       .catch(() => {
         /* generic copy is a fine fallback — never surface this to the player */
@@ -70,5 +74,9 @@ export function useCoachExampleWord({ stage, grid, language }: Args): string | n
       });
   }, [stage, grid, language]);
 
-  return word;
+  return useMemo(() => {
+    const word = pickCoachExampleWord(words, hiddenLength);
+    // An earthquake or a new round replaces the letters after the solve.
+    return word && grid?.length && findWordPath(word, grid, language as Language) ? word : null;
+  }, [words, hiddenLength, grid, language]);
 }

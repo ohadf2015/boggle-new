@@ -111,7 +111,7 @@ const FirstWinSignupModal: React.FC<FirstWinSignupModalProps> = ({
     return undefined;
   }, [isOpen, isMultiGamesVariant, useSheet]);
 
-  // Escape dismiss for the non-modal sheet (matches MultiplayerSignupSheet).
+  // Escape dismiss for the non-modal sheet.
   useEffect(() => {
     if (!isOpen || !useSheet || isOnCrazyGamesPlatform) return;
     const handleKeyDown = (e: KeyboardEvent) => {

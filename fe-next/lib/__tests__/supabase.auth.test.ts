@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { vi } from 'vitest';
+import { vi, afterEach } from 'vitest';
 
 /**
  * Supabase Auth Functions Tests
@@ -19,7 +19,8 @@ const { mockAuth } = vi.hoisted(() => ({
     signInWithPassword: vi.fn(),
     signUp: vi.fn(),
     signOut: vi.fn(),
-    getSession: vi.fn(),
+    getSession: vi.fn(async () => ({ data: { session: null as unknown } })),
+    linkIdentity: vi.fn(),
     getUser: vi.fn(),
   },
 }));
@@ -85,13 +86,23 @@ describe('signInWithMagicLink', () => {
     );
   });
 
-  it('omits next param and falls back to en when path is callback itself', async () => {
+  it('still carries a query for the email template to append to when the path is the callback itself', async () => {
     mockLocation.pathname = '/auth/callback';
     mockAuth.signInWithOtp.mockResolvedValue({ data: {}, error: null });
     await signInWithMagicLink('user@example.com');
     expect(mockAuth.signInWithOtp).toHaveBeenCalledWith(
-      expect.objectContaining({ options: { emailRedirectTo: 'https://www.lexiclash.live/en/auth/callback' } })
+      expect.objectContaining({ options: { emailRedirectTo: 'https://www.lexiclash.live/en/auth/callback?next=%2F' } })
     );
+  });
+
+  it('a new code asked for after a failed link does not carry the old failure along', async () => {
+    mockLocation.pathname = '/en/education/access';
+    mockLocation.search = '?from=%2Fen%2Feducation%2Fclassroom-game&auth_error=true&reason=otp_expired';
+    mockAuth.signInWithOtp.mockResolvedValue({ data: {}, error: null });
+    await signInWithMagicLink('t@lexiclash.test');
+    const { emailRedirectTo } = mockAuth.signInWithOtp.mock.calls[0][0].options;
+    expect(new URL(emailRedirectTo).searchParams.get('next')).toBe('/en/education/access?from=%2Fen%2Feducation%2Fclassroom-game');
+    expect(decodeURIComponent(document.cookie)).not.toContain('otp_expired');
   });
 
   it('preserves query string in next param', async () => {
@@ -174,6 +185,42 @@ describe('signInWithGoogle', () => {
       provider: 'google', options: { redirectTo: 'https://www.lexiclash.live/en/auth/callback?next=%2Fen%2Fmultiplayer' },
     });
     expect(sessionStorage.getItem('lexiclash_oauth_provider_pending')).toBe('google');
+  });
+
+  describe('for a class guest', () => {
+    const redirectTo = expect.stringContaining('/auth/callback');
+    const guest = { id: 'guest-1', is_anonymous: true };
+    beforeEach(() => mockAuth.getSession.mockResolvedValue({ data: { session: { user: guest } } }));
+    afterEach(() => mockAuth.getSession.mockResolvedValue({ data: { session: null } }));
+
+    it('adds Google to the user they already are, and asks whose account it is', async () => {
+      mockAuth.linkIdentity.mockResolvedValue({ data: {}, error: null });
+      await signInWithGoogle();
+      expect(mockAuth.linkIdentity).toHaveBeenCalledWith({
+        provider: 'google', options: { redirectTo, queryParams: { prompt: 'select_account' } },
+      });
+      expect(mockAuth.signInWithOAuth).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['the account is taken', { message: 'Identity is already linked to another user', code: 'identity_already_exists' }],
+      ['linking fails for another reason', { message: 'Manual linking is disabled' }],
+    ])('when %s, hands the error back and leaves the guest signed in', async (_, error) => {
+      mockAuth.linkIdentity.mockResolvedValue({ data: {}, error });
+      expect((await signInWithGoogle()).error).toEqual(error);
+      expect(mockAuth.signInWithOAuth).not.toHaveBeenCalled();
+      expect(mockAuth.signOut).not.toHaveBeenCalled();
+      expect((await mockAuth.getSession()).data.session).toEqual({ user: guest });
+    });
+
+    it('opens the other account only when asked to leave the guest, and still asks which one', async () => {
+      mockAuth.signInWithOAuth.mockResolvedValue({ data: {}, error: null });
+      await signInWithGoogle({ leaveGuest: true });
+      expect(mockAuth.linkIdentity).not.toHaveBeenCalled();
+      expect(mockAuth.signInWithOAuth).toHaveBeenCalledWith({
+        provider: 'google', options: { redirectTo, queryParams: { prompt: 'select_account' } },
+      });
+    });
   });
 });
 

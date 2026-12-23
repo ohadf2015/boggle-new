@@ -25,6 +25,7 @@ import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import { useQuickPlay, generateGameCode } from './useQuickPlay';
 import { codeTicket, resolveJoinTarget } from './entry/joinTarget';
 import { useFriendsRoom } from './entry/useFriendsRoom';
+import { rememberRankedRoom } from '@/lib/multiplayer/rankedRoom';
 import type { MultiplayerFlowProps } from './MultiplayerFlow';
 
 export function useMultiplayerFlowState({
@@ -43,6 +44,7 @@ export function useMultiplayerFlowState({
     const delay = isHost ? 800 : 1800; // joiner waits for host create
     const timer = setTimeout(() => {
       setGameCode(code);
+      rememberRankedRoom(code);
       handleJoin(
         isHost,
         defaultLanguage,
@@ -239,7 +241,8 @@ export function useMultiplayerFlowState({
       if (hasProfile() || guestName) {
         const username = guestName || getProfileData().username;
         if (!isAuthenticated) trackGuestJoin(username, code, defaultLanguage);
-        typedJoinPendingRef.current = true;
+        // A code typed over a join that is still waiting starts no new isJoining edge to clear this.
+        typedJoinPendingRef.current = !isJoining;
         typedCodeRef.current = true;
         setGameCode(code);
         setUsername(username);
@@ -248,7 +251,7 @@ export function useMultiplayerFlowState({
       }
       dispatchFlow({ type: 'OPEN_JOIN', room: codeTicket(code, defaultLanguage) });
     },
-    [hasProfile, getProfileData, isAuthenticated, defaultLanguage, setGameCode, setUsername, handleJoin],
+    [hasProfile, getProfileData, isAuthenticated, defaultLanguage, setGameCode, setUsername, handleJoin, isJoining],
   );
 
   // NOTE: CrazyGames invite is handled via the onInviteJoin callback above.
@@ -263,6 +266,7 @@ export function useMultiplayerFlowState({
 
   // Room click from the list. Auth users / guests with a profile fast-join.
   const handleRoomClick = useCallback((room: ActiveRoom) => {
+    typedCodeRef.current = false;
     if (isAuthenticated && displayName) {
       setJoiningRoomCode(room.gameCode);
       setGameCode(room.gameCode);

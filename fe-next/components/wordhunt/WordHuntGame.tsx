@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useState, useCallback, useRef, useMemo, useEffect } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useKeyboardWordInput } from '@/hooks/useKeyboardWordInput';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
@@ -15,6 +16,7 @@ import { WordHuntFirstTimeNudges } from './WordHuntFirstTimeNudges';
 import { WordHuntQuickRules } from './WordHuntQuickRules';
 import { useWordHuntDangerAlerts } from '@/hooks/useWordHuntDangerAlerts';
 import { useStuckCoach } from '@/hooks/useStuckCoach';
+import { VETERAN_GAMES } from '@/lib/ftue/mpStuckCoach';
 import { StuckCoachOverlay } from '@/components/game/ftue/StuckCoachOverlay';
 import { useStuckCoachBoardPath } from '@/hooks/useStuckCoachBoardPath';
 import { trackMpFtue } from '@/utils/posthogEngagement';
@@ -50,6 +52,10 @@ export interface WordHuntGameProps {
   isDesktopCanvas?: boolean;
   /** Live MP round frame owns HUD/roster/rule: render the compact strip + board only. */
   mpChrome?: boolean;
+  /** Lifetime games; undefined for guests and until the profile loads. */
+  totalGamesPlayed?: number;
+  /** False where scores are compared (class, tournament): nobody is handed a word as the round opens. */
+  teachFirstWord?: boolean;
 }
 
 export const WordHuntGame = memo<WordHuntGameProps>(({
@@ -67,8 +73,11 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
   foundWords,
   isDesktopCanvas = false,
   mpChrome = false,
+  totalGamesPlayed,
+  teachFirstWord = true,
 }) => {
   const { t, dir } = useLanguage();
+  const { isAuthenticated } = useAuth();
   const { playWordAcceptedSound, playWordRejectedSound, setGameActive } = useSoundEffects();
 
   // Enable sound gate on mount
@@ -133,10 +142,14 @@ export const WordHuntGame = memo<WordHuntGameProps>(({
 
   // Gated on socket presence: solo Survival has its own coach owner.
   const validWordsFound = foundWords.filter(w => w.isValid !== false && !w.duplicate).length;
+  // The count covers every mode, so it only holds back the opening card: anyone stuck here still gets help.
+  const countLoading = isAuthenticated && totalGamesPlayed === undefined;
   const stuckCoach = useStuckCoach({
     mode: 'wordHunt',
     active: !!socket && gameActive && !bridge.isGameOver,
     wordsFound: validWordsFound,
+    teachAtStart: teachFirstWord && !countLoading && (totalGamesPlayed ?? 0) <= VETERAN_GAMES,
+    hiddenLength: bridge.targetLength,
     grid,
     language: gameLanguage || 'en',
     onShown: () => trackMpFtue({ event: 'shown', mode: 'word_hunt' }),

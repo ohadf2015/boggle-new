@@ -2,6 +2,8 @@
 
 import { memo, useEffect, useState } from 'react';
 import { AdaptiveAnimatePresence, AdaptiveMotion } from '@/components/motion/AdaptiveMotion';
+import { Flame, Snowflake, Zap, type LucideIcon } from 'lucide-react';
+import { RoundEventStrip } from '@/components/game/RoundNews';
 import { RoundEventCanvas } from './RoundEventCanvas';
 import type { TranslationFn, RoundEventState, RoundEventType } from '../types';
 
@@ -19,34 +21,10 @@ const EDGE_GLOW: Record<RoundEventType, { color: string; rgb: string }> = {
   meteor:    { color: 'orange', rgb: '251,146,60' },
 };
 
-const EVENT_CONFIG: Record<RoundEventType, {
-  warningText: string;
-  effectText: string;
-  icon: string;
-  warningBg: string;
-  warningGlow: string;
-}> = {
-  blizzard: {
-    warningText: 'roundEvent.blizzardWarning',
-    effectText: 'roundEvent.blizzardEffect',
-    icon: '❄️',
-    warningBg: 'bg-linear-to-r from-blue-900/95 via-cyan-900/95 to-blue-900/95 border-cyan-300',
-    warningGlow: 'shadow-[0_0_60px_rgba(96,165,250,0.8),0_0_120px_rgba(96,165,250,0.3)]',
-  },
-  lightning: {
-    warningText: 'roundEvent.lightningWarning',
-    effectText: 'roundEvent.lightningEffect',
-    icon: '⚡',
-    warningBg: 'bg-linear-to-r from-indigo-900/95 via-purple-900/95 to-indigo-900/95 border-yellow-300',
-    warningGlow: 'shadow-[0_0_60px_rgba(250,204,21,0.8),0_0_120px_rgba(250,204,21,0.3)]',
-  },
-  meteor: {
-    warningText: 'roundEvent.meteorWarning',
-    effectText: 'roundEvent.meteorEffect',
-    icon: '☄️',
-    warningBg: 'bg-linear-to-r from-red-900/95 via-orange-900/95 to-red-900/95 border-orange-300',
-    warningGlow: 'shadow-[0_0_60px_rgba(251,146,60,0.8),0_0_120px_rgba(251,146,60,0.3)]',
-  },
+const EVENT_CONFIG: Record<RoundEventType, { warningText: string; effectText: string; icon: LucideIcon }> = {
+  blizzard: { warningText: 'roundEvent.blizzardWarning', effectText: 'roundEvent.blizzardEffect', icon: Snowflake },
+  lightning: { warningText: 'roundEvent.lightningWarning', effectText: 'roundEvent.lightningEffect', icon: Zap },
+  meteor: { warningText: 'roundEvent.meteorWarning', effectText: 'roundEvent.meteorEffect', icon: Flame },
 };
 
 /**
@@ -126,9 +104,9 @@ const EdgeGlow = memo<{ eventType: RoundEventType }>(function EdgeGlow({ eventTy
 });
 
 /**
- * RoundEventOverlay — Dramatic warning banners + canvas particle effects for round events.
- * Warning: fullscreen cinematic announcement with screen flash + spring animation.
- * Active: canvas-driven particles (snow/meteors/lightning) + atmospheric edge glow strips.
+ * RoundEventOverlay — warning strip + canvas particle effects for round events.
+ * Warning: screen flash, edge glow, and a strip in the round's news slot; the letters stay playable.
+ * Active: canvas-driven particles (snow/meteors/lightning) + edge glow.
  */
 export const RoundEventOverlay = memo<RoundEventOverlayProps>(function RoundEventOverlay({
   event,
@@ -167,100 +145,13 @@ export const RoundEventOverlay = memo<RoundEventOverlayProps>(function RoundEven
         )}
       </AdaptiveAnimatePresence>
 
-      {/* Warning Banner — cinematic fullscreen announcement */}
+      {event.phase === 'warning' && (
+        <RoundEventStrip key={event.type} tone={event.type} icon={config.icon} title={t(config.warningText)} effect={t(config.effectText)} />
+      )}
+
+      {/* Edge glow frames the board from the warning until the event ends */}
       <AdaptiveAnimatePresence>
-        {event.phase === 'warning' && (
-          <AdaptiveMotion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="absolute inset-0 z-50 pointer-events-none flex items-center justify-center"
-            aria-live="assertive"
-            role="alert"
-          >
-            {/* Dark cinematic backdrop with vignette */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%)',
-              }}
-            />
-
-            {/* Warning card — slam in with overshoot */}
-            <AdaptiveMotion.div
-              initial={{ scale: 0.1, y: -30, rotateX: 50 }}
-              animate={{ scale: 1, y: 0, rotateX: 0 }}
-              exit={{ scale: 1.5, opacity: 0, y: -20 }}
-              transition={{
-                type: 'spring',
-                stiffness: 500,
-                damping: 20,
-                mass: 0.7,
-              }}
-              className={`
-                relative z-10 flex flex-col items-center gap-2
-                px-10 py-5 rounded-2xl
-                border-3 ${config.warningBg}
-                ${config.warningGlow}
-                font-neo-display
-              `}
-            >
-              {/* Icon — big slam-in with overshoot bounce */}
-              <AdaptiveMotion.span
-                initial={{ scale: 0, rotate: -30, y: -20 }}
-                animate={{ scale: 1, rotate: 0, y: 0 }}
-                transition={{
-                  delay: 0.08,
-                  type: 'spring',
-                  stiffness: 700,
-                  damping: 12,
-                }}
-                className="text-5xl sm:text-6xl drop-shadow-lg"
-                aria-hidden="true"
-              >
-                {config.icon}
-              </AdaptiveMotion.span>
-
-              {/* Text — slide up with slight delay */}
-              <AdaptiveMotion.span
-                initial={{ opacity: 0, y: 15, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ delay: 0.12, duration: 0.25, ease: 'easeOut' }}
-                className="text-xl sm:text-2xl uppercase tracking-[0.2em] font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
-              >
-                {t(config.warningText)}
-              </AdaptiveMotion.span>
-
-              {/* Effect description — explains what the catalyst does */}
-              <AdaptiveMotion.span
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.18, duration: 0.25, ease: 'easeOut' }}
-                className="text-sm sm:text-base font-medium text-white text-center max-w-xs drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
-              >
-                {t(config.effectText)}
-              </AdaptiveMotion.span>
-
-              {/* Decorative line under text */}
-              <AdaptiveMotion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: 0.25, duration: 0.3, ease: 'easeOut' }}
-                className="h-[2px] w-32 rounded-full"
-                style={{
-                  background: `linear-gradient(to right, transparent, rgba(${EDGE_GLOW[event.type].rgb},0.8), transparent)`,
-                }}
-                aria-hidden="true"
-              />
-            </AdaptiveMotion.div>
-          </AdaptiveMotion.div>
-        )}
-      </AdaptiveAnimatePresence>
-
-      {/* Active phase — atmospheric edge glow (replaces old border) */}
-      <AdaptiveAnimatePresence>
-        {event.phase === 'active' && <EdgeGlow eventType={event.type} />}
+        {(event.phase === 'warning' || event.phase === 'active') && <EdgeGlow eventType={event.type} />}
       </AdaptiveAnimatePresence>
 
       {/* Canvas particle effects */}

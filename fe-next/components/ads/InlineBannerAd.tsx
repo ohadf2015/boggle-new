@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { Capacitor } from '@capacitor/core';
+import { useIsNativeApp } from '@/hooks/useIsNativeApp';
 import { useSafeArea } from '@/hooks/useSafeArea';
 import { AdPlaceholder } from './AdPlaceholder';
 import { bannerController, BANNER_OWNER } from '@/lib/native/bannerController';
@@ -32,9 +33,10 @@ export default function InlineBannerAd({
 }: InlineBannerAdProps) {
   const slotRef = useRef<HTMLDivElement>(null);
   const safeArea = useSafeArea();
+  const isNative = useIsNativeApp();
 
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!isNative) return;
     // Shared results/lobby screens also mount inside classroom games — no ads there.
     if (isAdFreeRoute(window.location.pathname, new URLSearchParams(window.location.search))) return;
     const el = slotRef.current;
@@ -92,7 +94,7 @@ export default function InlineBannerAd({
       // the banner) instead of leaving the screen blank.
       void bannerController.clearRequest(BANNER_OWNER.slot.key);
     };
-  }, [safeArea.bottom, variant, reservedHeight]);
+  }, [isNative, safeArea.bottom, variant, reservedHeight]);
 
   // Native: reserved slot (banner overlays this div's footprint).
   // Slot gets neo-navy bg so the gap stays brand-themed when:
@@ -101,7 +103,7 @@ export default function InlineBannerAd({
   //   2. AdMob fails to fill (no-fill / network / mediation miss) — slot
   //      remains visible with no overlay. Without bg, OS chrome can leak
   //      white through the bottom safe-area band.
-  if (Capacitor.isNativePlatform()) {
+  if (isNative) {
     return (
       <div
         ref={slotRef}

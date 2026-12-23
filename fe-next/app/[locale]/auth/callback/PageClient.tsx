@@ -16,6 +16,7 @@ import {
   initCrossTabAuthSync,
   type AuthSyncMessage,
 } from '@/utils/crossTabAuthSync';
+import { guestSaveFailed, isFullSession } from './guestSaveFailed';
 import { PageLoader } from '@/components/ui/PageLoader';
 import {
   authFailureHref,
@@ -27,9 +28,11 @@ import {
 import { LoadingUI } from './CallbackLoadingUI';
 import { clearSupabaseAuthData } from './clearSupabaseAuthData';
 import { isBareCallbackVisit } from './noSessionReport';
-import { callbackFailureReason, emailLinkToken } from './emailLinkToken';
+import { callbackFailureReason } from './emailLinkToken';
+import type { EmailLink } from '@/lib/auth/emailLink';
 import { reportCallbackNoSession } from './reportCallbackNoSession';
 import { clearOAuthProvider } from '@/lib/auth/oauthProviderLatch';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 
 // Timeout constants
 const CODE_EXCHANGE_TIMEOUT = 15000; // 15 seconds timeout for code exchange
@@ -44,7 +47,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, errorMessage: string): 
 }
 
 // Inner component that uses useSearchParams - must be wrapped in Suspense
-function AuthCallbackContent(): React.JSX.Element {
+function AuthCallbackContent({ emailLink }: { emailLink?: EmailLink }): React.JSX.Element {
   const router = useRouter();
   const searchParams = useSearchParams();
   const params = useParams();
@@ -145,7 +148,7 @@ function AuthCallbackContent(): React.JSX.Element {
             if (resolved) return;
             if (!supabase) return;
             const { data } = await supabase.auth.getSession();
-            if (data?.session) {
+            if (isFullSession(data?.session)) {
               resolved = true;
               cleanup();
               safeRedirect(next);
@@ -172,7 +175,7 @@ function AuthCallbackContent(): React.JSX.Element {
         isCheckingRef = true;
         try {
           const { data } = await supabase.auth.getSession();
-          if (data?.session) {
+          if (isFullSession(data?.session)) {
             logger.log('Auth callback: Session detected from other tab via polling');
             resolved = true;
             cleanup();
@@ -213,6 +216,10 @@ function AuthCallbackContent(): React.JSX.Element {
 
     const handleCallback = async (): Promise<void> => {
       const { url: next, isDefault } = getRedirectUrl();
+      const fail = async (reason?: string, message?: string): Promise<void> => {
+        const guest = await guestSaveFailed(supabase?.auth, { code: reason, message });
+        safeRedirect(guest ? `/${locale}/student` : failureHref(reason));
+      };
 
       try {
         if (!supabase) {
@@ -235,11 +242,10 @@ function AuthCallbackContent(): React.JSX.Element {
           });
           broadcastAuthFailed(errorMessage);
           reportCallbackNoSession();
-          safeRedirect(failureHref(callbackFailureReason(window.location.search, window.location.hash) ?? oauthError));
-          return;
+          const reason = callbackFailureReason(window.location.search, window.location.hash) ?? oauthError;
+          return fail(reason, errorMessage);
         }
 
-        const emailLink = emailLinkToken(searchParams);
         if (emailLink) {
           const { data, error } = await withTimeout(
             supabase.auth.verifyOtp({ token_hash: emailLink.tokenHash, type: emailLink.type }),
@@ -258,12 +264,13 @@ function AuthCallbackContent(): React.JSX.Element {
           return;
         }
 
-        // IMPORTANT: Check for existing session FIRST with retry
-        // This handles the case where another tab already completed the auth
-        // Retry mechanism handles cookie sync timing issues across tabs
+        const code = searchParams.get('code');
+
+        // Check for an existing session FIRST, with retries: another tab may have completed the auth.
+        // A class guest's session is not that one: their code is still to be exchanged.
         for (let attempt = 0; attempt < 5; attempt++) {
           const { data: existingSession } = await supabase.auth.getSession();
-          if (existingSession?.session) {
+          if (existingSession?.session && !(code && existingSession.session.user.is_anonymous)) {
             logger.log(`Auth callback: Session already exists (attempt ${attempt + 1}), redirecting`);
             await redirectWithRole(existingSession.session.user.id, next, isDefault);
             return;
@@ -274,9 +281,6 @@ function AuthCallbackContent(): React.JSX.Element {
           }
         }
 
-        // Check for PKCE code in query params (from server redirect)
-        const code = searchParams.get('code');
-
         if (code) {
           // CROSS-TAB COORDINATION: Check if another tab is handling this code
           if (isCodeLockedByOther(code)) {
@@ -285,14 +289,14 @@ function AuthCallbackContent(): React.JSX.Element {
             if (!gotSession) {
               // Another tab had the lock but we never got a session - check one more time
               const { data: finalCheck } = await supabase.auth.getSession();
-              if (finalCheck?.session) {
+              if (isFullSession(finalCheck?.session)) {
                 logger.log('Auth callback: Session found after waiting for other tab');
                 await redirectWithRole(finalCheck.session.user.id, next, isDefault);
                 return;
               }
               logger.debug('Auth callback: Timed out waiting for session from other tab');
               reportCallbackNoSession('other_tab_timeout');
-              safeRedirect(failureHref());
+              await fail();
             }
             return;
           }
@@ -305,13 +309,13 @@ function AuthCallbackContent(): React.JSX.Element {
             const gotSession = await waitForSessionFromOtherTab(next);
             if (!gotSession) {
               const { data: finalCheck } = await supabase.auth.getSession();
-              if (finalCheck?.session) {
+              if (isFullSession(finalCheck?.session)) {
                 await redirectWithRole(finalCheck.session.user.id, next, isDefault);
                 return;
               }
               broadcastAuthFailed('Timed out waiting for other tab');
               reportCallbackNoSession('other_tab_timeout');
-              safeRedirect(failureHref());
+              await fail();
             }
             return;
           }
@@ -342,7 +346,7 @@ function AuthCallbackContent(): React.JSX.Element {
 
               // One final check
               const { data: retrySession } = await supabase.auth.getSession();
-              if (retrySession?.session) {
+              if (isFullSession(retrySession?.session)) {
                 logger.log('Auth callback: Found session after failed exchange');
                 // Broadcast success since we have a valid session
                 broadcastAuthSuccess(retrySession.session.user.id);
@@ -356,7 +360,7 @@ function AuthCallbackContent(): React.JSX.Element {
             logExchange.call(logger, 'Auth callback: Code exchange error:', authMessage);
             broadcastAuthFailed(authMessage);
             reportCallbackNoSession('code_exchange_error');
-            safeRedirect(failureHref('code_exchange_error'));
+            await fail('code_exchange_error');
             return;
           }
 
@@ -401,7 +405,7 @@ function AuthCallbackContent(): React.JSX.Element {
             logger.error('Auth callback: Error setting session from hash tokens:', getAuthErrorMessage(authError));
             broadcastAuthFailed(getAuthErrorMessage(authError));
             reportCallbackNoSession('hash_no_session');
-            safeRedirect(failureHref());
+            await fail();
             return;
           }
 
@@ -417,7 +421,7 @@ function AuthCallbackContent(): React.JSX.Element {
         // Use longer timeout for slow connections/mobile networks
         await new Promise(resolve => setTimeout(resolve, 1000));
         const { data: finalCheck } = await supabase.auth.getSession();
-        if (finalCheck?.session) {
+        if (isFullSession(finalCheck?.session)) {
           logger.log('Auth callback: Session found in final check');
           broadcastAuthSuccess(finalCheck.session.user.id);
           await redirectWithRole(finalCheck.session.user.id, next, isDefault);
@@ -427,7 +431,7 @@ function AuthCallbackContent(): React.JSX.Element {
         const noSessionDiag = {
           hadCode: !!code,
           hadHashTokens: !!accessToken,
-          url: window.location.href.replace(/code=[^&]+/, 'code=REDACTED')
+          url: hideUrlSecrets(window.location.href)
         };
         if (isBareCallbackVisit({ search: window.location.search, hash: window.location.hash })) {
           logger.log('Auth callback: opened without an OAuth result, redirecting home', noSessionDiag);
@@ -436,7 +440,7 @@ function AuthCallbackContent(): React.JSX.Element {
         }
         broadcastAuthFailed('No session found');
         reportCallbackNoSession();
-        safeRedirect(failureHref(callbackFailureReason(window.location.search, window.location.hash) ?? 'no_session'));
+        await fail(callbackFailureReason(window.location.search, window.location.hash) ?? 'no_session');
       } catch (err) {
         logger.error('Auth callback exception:', err);
         releaseCodeLock();
@@ -444,7 +448,7 @@ function AuthCallbackContent(): React.JSX.Element {
         // Before giving up, check if another tab succeeded (timeout case)
         if (supabase) {
           const { data: recoverySession } = await supabase.auth.getSession();
-          if (recoverySession?.session) {
+          if (isFullSession(recoverySession?.session)) {
             logger.log('Auth callback: Found session after exception, redirecting');
             broadcastAuthSuccess(recoverySession.session.user.id);
             const { url: recoveryNext, isDefault: recoveryIsDefault } = getRedirectUrl();
@@ -455,7 +459,7 @@ function AuthCallbackContent(): React.JSX.Element {
 
         broadcastAuthFailed(err instanceof Error ? err.message : 'Unknown error');
         reportCallbackNoSession('callback_exception');
-        safeRedirect(failureHref());
+        await fail();
       }
     };
 
@@ -466,7 +470,7 @@ function AuthCallbackContent(): React.JSX.Element {
       cleanupFunctions.current.forEach(fn => fn());
       cleanupFunctions.current = [];
     };
-  }, [router, searchParams, locale, getRedirectUrl, failureHref, safeRedirect, waitForSessionFromOtherTab, redirectWithRole]);
+  }, [router, searchParams, locale, getRedirectUrl, failureHref, safeRedirect, waitForSessionFromOtherTab, redirectWithRole, emailLink]);
 
   return (
     <LoadingUI
@@ -488,10 +492,10 @@ function SuspenseFallback(): React.JSX.Element {
 }
 
 // Main export with Suspense boundary - required for useSearchParams in Next.js App Router
-export default function AuthCallbackPageClient(): React.JSX.Element {
+export default function AuthCallbackPageClient({ emailLink }: { emailLink?: EmailLink }): React.JSX.Element {
   return (
     <Suspense fallback={<SuspenseFallback />}>
-      <AuthCallbackContent />
+      <AuthCallbackContent emailLink={emailLink} />
     </Suspense>
   );
 }

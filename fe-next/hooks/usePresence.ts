@@ -109,7 +109,7 @@ export function usePresence({ enabled = true }: PresenceOptions = {}): UsePresen
     // Helper to emit heartbeat
     const emitHeartbeat = () => {
       if (socketRef.current && isConnectedRef.current && enabledRef.current) {
-        socketRef.current.emit('presenceHeartbeat');
+        socketRef.current.emit('presenceHeartbeat', { hidden: document.visibilityState === 'hidden' });
       }
     };
 
@@ -129,6 +129,7 @@ export function usePresence({ enabled = true }: PresenceOptions = {}): UsePresen
         // User left the tab - force idle
         emitPresenceUpdate(false, false, true);
       }
+      emitHeartbeat();
     };
 
     // Handle window focus/blur

@@ -41,12 +41,12 @@ describe('OTP auth functions', () => {
   beforeEach(() => vi.clearAllMocks());
 
   describe('sendOtpCode', () => {
-    it('should call signInWithOtp without emailRedirectTo', async () => {
+    it('asks for a code, and gives the link in the same email a page to land on', async () => {
       mockSignInWithOtp.mockResolvedValue({ data: {}, error: null });
       const result = await sendOtpCode('test@example.com');
       expect(mockSignInWithOtp).toHaveBeenCalledWith({
         email: 'test@example.com',
-        options: { shouldCreateUser: true },
+        options: { shouldCreateUser: true, emailRedirectTo: expect.stringMatching(/^https:\/\/www\.lexiclash\.live\/en\/auth\/callback\?next=/) },
       });
       expect(result.error).toBeNull();
     });

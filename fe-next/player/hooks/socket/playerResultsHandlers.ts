@@ -107,6 +107,7 @@ export function createPlayerResultsHandlers(ctx: PlayerResultsContext) {
         isRanked: data.isRanked,
         mmrChanges: data.mmrChanges,
         gameMode: data.gameMode,
+        gameSessionId: data.gameSessionId,
       });
     }
   };

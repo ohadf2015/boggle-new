@@ -1,5 +1,7 @@
 'use client';
 
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
+import { stashEmailLink } from '@/lib/auth/emailLink';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
@@ -163,14 +165,15 @@ export default function DeepLinkHandler() {
 
     const handleAppUrlOpen = async (event: { url: string }) => {
       try {
-        logger.log('Deep link received:', event.url);
+        logger.log('Deep link received:', hideUrlSecrets(event.url));
 
         const target = buildDeepLinkRoute(event.url, resolvePreferredLocale(null));
         if (!target) {
-          logger.error('Deep link URL could not be parsed:', event.url);
+          logger.error('Deep link URL could not be parsed:', hideUrlSecrets(event.url));
           return;
         }
-        const { route: finalRoute, isAuthCallback } = target;
+        const { isAuthCallback } = target;
+        const finalRoute = isAuthCallback ? stashEmailLink(target.route) : target.route;
 
         if (isAuthCallback) {
           const BrowserPlugin = getSyncBrowserPlugin() ?? await getBrowserPlugin();
@@ -184,7 +187,7 @@ export default function DeepLinkHandler() {
           }
         }
 
-        logger.log('Deep link routing to:', finalRoute);
+        logger.log('Deep link routing to:', hideUrlSecrets(finalRoute));
         router.replace(finalRoute);
       } catch (error) {
         logger.error('Error handling deep link:', error);

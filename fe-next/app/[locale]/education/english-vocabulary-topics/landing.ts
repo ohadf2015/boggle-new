@@ -18,8 +18,8 @@ export function getEnglishVocabularyTopicsLanding(locale: string) {
     classGames: getVocabTopicsClassGames(locale),
     extraJsonLd: vocabTopicsExtraJsonLd(locale, c.metaTitle, c.metaDescription),
     ctas: {
-      primary: '/daily/word-hunt',
-      secondary: '/education/classroom-game',
+      primary: '/education/classroom-game',
+      secondary: '/daily/word-hunt',
       footerSecondary: '/education',
     },
     related: [

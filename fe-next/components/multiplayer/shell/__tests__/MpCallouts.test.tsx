@@ -45,4 +45,10 @@ describe('MpCallouts — two lanes, never a stack', () => {
     render(<MpCallouts callout={{ id: 'a', text: 'x' }} banners={[]} onBannerDone={() => {}} />);
     expect(screen.getByTestId('mp-callouts').className).toContain('pointer-events-none');
   });
+
+  it('in a side rail it takes its own row and wraps instead of floating over the board', () => {
+    render(<MpCallouts rail callout={{ id: 'a', text: 'YOU PASSED MAYA' }} banners={[]} onBannerDone={() => {}} />);
+    expect(screen.getByTestId('mp-callouts').className).not.toContain('absolute');
+    expect(screen.getByTestId('mp-callout').className).toContain('[overflow-wrap:anywhere]');
+  });
 });

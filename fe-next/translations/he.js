@@ -1765,7 +1765,7 @@ const he = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "אנחנו משתמשים בעוגיות לכניסה לחשבון וכדי להבין אילו כלים הכי עוזרים למורים. אין פרסומות בעמודי מורים ותלמידים. אשרו הכול, או בחרו למטה.",
-      "adFreeMessageDense": "עוגיות להתחברות ולשיפור כלי המורים. אין פרסומות בדפים האלה.",
+      "adFreeMessageDense": "עוגיות להתחברות ולשיפור כלי המורים. אין פרסומות בדפים האלה."
     },
     "palette": {
       "glossary": "מילון מונחים",
@@ -2671,13 +2671,11 @@ const he = {
     },
     "pop": {
       "firstWord": "{word}! מילה ראשונה!",
-      "clockStarts": "השעון מתחיל עכשיו",
       "golden": "אריח זהב! ×2 +{points}",
       "rare": "מילה נדירה: {word}!",
       "epic": "מילה אפית: {word}!"
     },
     "coach": {
-      "intro": "מצאו מילה כלשהי. השעון מחכה למילה הראשונה שלכם.",
       "hint": "רמז: נסו {word}"
     },
     "nearMiss": {
@@ -5542,7 +5540,6 @@ const he = {
   },
   "earthquake": {
     "warning": "רעידת אדמה!",
-    "brace": "תתכוננו!",
     "photosensitivity": "אורות מהבהבים. אפשר לכבות בהגדרות",
     "fireRound": "🔥 סיבוב אש",
     "multiplier": "×2 על הכל",
@@ -5916,6 +5913,7 @@ const he = {
     "tooManyAttempts": "לאט לאט. חכו שנייה ונסו שוב",
     "roomCreateTooSoon": "הרגע פתחתם חדר. נסו שוב בעוד כמה שניות",
     "gameCodeExists": "הקוד תפוס. בחרו קוד אחר",
+    "playerBlocked": "אי אפשר לשחק עם אחרים: המכשיר או החשבון חסומים. אם זו טעות, כתבו לנו.",
     "somethingWentWrong": "פסק זמן קצר",
     "unexpectedError": "תקלה קטנה, אבל המשחק שלך בטוח",
     "errorDetails": "פרטים",
@@ -5992,7 +5990,11 @@ const he = {
     "stepCode": "קוד",
     "stepName": "השם שלך",
     "stepPlay": "משחקים",
-    "waiting": "הקוד מחכה לך על המסך של המורה"
+    "waiting": "הקוד מחכה לך על המסך של המורה",
+    "teacherTitle": "אני המורה",
+    "teacherNote": "צריך חשבון מורה חינמי. לתלמידים מספיק הקוד.",
+    "teacherStart": "פתיחת משחק כיתתי",
+    "codeTitle": "יש לי קוד"
   },
   "validation": {
     "gameCodeRequired": "הזינו קוד משחק כדי להצטרף.",
@@ -6445,7 +6447,7 @@ const he = {
     "youWereKicked": "הוסרת מהחדר",
     "youWereKickedInactive": "הוסרת בגלל חוסר פעילות",
     "removedByTeacher": "יצאת מהמשחק לבקשת המורה.",
-    "afkWarning": "תוסרו מהחדר בעוד {{seconds}} שניות בגלל חוסר פעילות. לחצו כדי להישאר",
+    "afkWarning": "חזרו ללשונית הזו תוך {{seconds}} שניות כדי לשמור על המקום",
     "shareCodeHint": "שתפו את קוד החדר למעלה כדי שחברים יצטרפו",
     "sendLinkToFriends": "שלחו את הלינק הזה לחברים כדי שיצטרפו למשחק",
     "waitingForFriendsHint": "עוד אף אחד פה. שתפו את הלינק למטה כדי להזמין שחקנים",
@@ -6471,8 +6473,8 @@ const he = {
     "minutes": "דקות",
     "playerJoinedLate": "הצטרף באיחור",
     "gameStopped": "המשחק נעצר",
-    "confirmExit": "לצאת? החדר נשאר פתוח, מישהו אחר יהיה מארח.",
-    "exitWarning": "לצאת? החדר ייסגר לכולם.",
+    "exitHandsOver": "מישהו אחר יהיה המארח. החדר נשאר פתוח.",
+    "exitCloses": "החדר ייסגר כשתצאו.",
     "soloStartTitle": "אין עדיין שחקנים אחרים",
     "soloStartDescription": "הזמינו חברים או שחקו מול בוטים.",
     "soloStartCancel": "לחכות לשחקנים",
@@ -8726,6 +8728,7 @@ const he = {
     "showPassword": "הצגת סיסמה",
     "hidePassword": "הסתרת סיסמה",
     "linkFailed": {
+      "reloaded": "העמוד נטען מחדש לפני שהכניסה הושלמה. פתחו שוב את הקישור מהמייל, או קבלו למטה קוד בן 6 ספרות.",
       "expired": "קישור הכניסה פג או שכבר נעשה בו שימוש. יש מערכות דואר של בתי ספר שפותחות קישורים לפניכם. קבלו למטה קוד בן 6 ספרות במקום, או התחברו עם Google.",
       "otherBrowser": "הקישור נפתח בדפדפן אחר מזה שבו ביקשתם אותו. קבלו למטה קוד בן 6 ספרות במקום. הוא עובד בכל דפדפן.",
       "generic": "הכניסה לא הושלמה. נסו שוב למטה."
@@ -8752,14 +8755,6 @@ const he = {
       "subtitle": "הירשמו כדי לשמור התקדמות ולעקוב אחרי הישגים.",
       "subtitleUrgency": "הסטטיסטיקות שלכם ייעלמו אם לא תשמרו אותן.",
       "subtitleValueProp": "עלו בטבלת המובילים ושחקו עם חברים."
-    },
-    "mpSignup": {
-      "title": "שמרו על ההתקדמות",
-      "statsAtRisk": "{words} מילים ב-{games} משחקים. אל תאבדו אותן",
-      "statsSubtext": "הירשמו ב-10 שניות ושמרו הכל",
-      "benefitLeaderboard": "טבלת מובילים",
-      "benefitProgress": "מעקב התקדמות",
-      "toastStreakWarning": "רצף של {games} משחקים לא יישמר"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -8879,7 +8874,9 @@ const he = {
     "callback": {
       "completingSignIn": "משלים התחברות...",
       "takingTooLong": "זה לוקח יותר זמן מהצפוי. לנסות שוב?",
-      "tryAgain": "נסו שוב"
+      "tryAgain": "נסו שוב",
+      "continueTitle": "עוד לחיצה אחת ונכנסים",
+      "continueCta": "המשך"
     }
   },
   "legal": {
@@ -19556,6 +19553,7 @@ const he = {
           "readySub": "לחיצה אחת ואתם בפנים.",
           "go": "יאללה, נכנסים",
           "entering": "מכניסים אתכם…",
+          "waiting": "הרבה תלמידים נכנסים עכשיו. השאירו את הדף פתוח ונכניס אתכם. זה יכול לקחת כמה דקות.",
           "joinedHeadline": "המטלה הבאה שלך",
           "joinedSub": "נכנסת לכיתה. שחקו את המטלה שמחכה.",
           "openAcademy": "לכיתה שלי",
@@ -20678,9 +20676,6 @@ const he = {
     "cta": "שחקו ציד מילים",
     "dismiss": "אולי אחר כך",
     "imageAlt": "דו-קרב ציד מילים במולטיפלייר"
-  },
-  "boardCoach": {
-    "dragToConnect": "גררו כדי לחבר אותיות, לכל כיוון"
   },
   "directionsTutorial": {
     "badge": "טיפ מהיר",
@@ -23049,6 +23044,8 @@ const he = {
       "backToArenas": "חזרה לזירות"
     },
     "entry": {
+      "stillJoining": "עדיין מנסים להכניס אתכם. זה יכול לקחת דקה או שתיים.",
+      "stopJoining": "להפסיק ולחזור",
       "defaultRoomName": "החדר של {{name}}",
       "tagline": "מוכנים לקרב?",
       "playingAs": "משחקים בתור",
@@ -23215,6 +23212,8 @@ const he = {
       "you": "אתם",
       "pts": "נק׳",
       "winner": "ניצחון!",
+      "signupLine": "צברתם {score} נקודות. עם חשבון, הסיבובים הבאים יעלו לכם את הרמה.",
+      "signupLineNoScore": "עם חשבון, הסיבובים הבאים יעלו לכם את הרמה.",
       "placeOf": "מתוך {total}",
       "behind": "{points} נק׳ מאחורי {name}",
       "ahead": "ניצחת את {name} ב־{points} נק׳",
@@ -24263,7 +24262,12 @@ const he = {
       "moreFromRound": "עוד מהסבב הזה",
       "backToResults": "חזרה לתוצאות",
       "saveTitle": "שמרו את המקום לשיעור הבא",
-      "saveBody": "היכנסו עם Google. הציון נשאר שלכם."
+      "saveBody": "היכנסו עם Google. הציון נשאר שלכם.",
+      "existsTitle": "כבר יש לכם חשבון",
+      "existsLive": "חשבון ה-Google הזה כבר רשום ב-LexiClash. הציון מהיום נשאר ברשימה של המורה, בשם שבו נכנסתם. אפשר להתחבר אחרי שיוצאים מהמשחק.",
+      "laterLive": "Google נפתח בדף נפרד ויוציא אתכם מהמשחק. נציע שוב כשתצאו.",
+      "existsAfter": "התחברו עם Google כדי להיכנס אליו. הציון מהשיעור נשאר ברשימה של המורה בשם {name} ולא עובר לחשבון שלכם.",
+      "existsOpen": "להתחבר לחשבון הזה"
     }
   }
   // @eduLiveRoom:end

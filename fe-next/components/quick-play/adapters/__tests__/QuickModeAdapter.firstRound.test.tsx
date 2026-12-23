@@ -5,6 +5,7 @@
  */
 import { render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
+import { useRoundHint } from '@/components/game/roundHint';
 import { QuickModeAdapter } from '../QuickModeAdapter';
 import type { QuickRoundConfig } from '../../types';
 
@@ -38,9 +39,9 @@ vi.mock('@/components/daily/DailyWordHuntSurvival', () => ({
 }));
 vi.mock('@/components/daily/WordWheelGame', () => ({
   __esModule: true,
-  default: (props: Record<string, unknown>) => {
+  default: function WheelMock(props: Record<string, unknown>) {
     wheelProps.push(props);
-    return <div data-testid="mock-wheel" />;
+    return <div data-testid="mock-wheel">{useRoundHint()}</div>;
   },
 }));
 vi.mock('../BlastQuickRound', () => ({
@@ -83,7 +84,7 @@ describe('QuickModeAdapter — uncoached first round can finish', () => {
     render(<QuickModeAdapter config={config('wheel-rush', { hintWord: 'cab', words: ['cab'] })} onDone={vi.fn()} onQuit={vi.fn()} />);
     await screen.findByTestId('mock-wheel');
     expect(wheelProps[0].duration).toBe(30);
-    expect(screen.getByTestId('quick-coach-hint')).toHaveTextContent('CAB');
+    expect(screen.getByTestId('mock-wheel')).toHaveTextContent('CAB');
   });
 
   it('gives blast a 30s clock', async () => {

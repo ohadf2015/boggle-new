@@ -6,6 +6,8 @@ const trackGrowthEvent = vi.fn();
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: (...a: unknown[]) => trackGrowthEvent(...a) }));
 const toastError = vi.fn();
 vi.mock('react-hot-toast', () => ({ default: { error: (...a: unknown[]) => toastError(...a), success: vi.fn() } }));
+const accessToken = vi.fn(async (): Promise<string | undefined> => undefined);
+vi.mock('@/utils/supabase/bearerHeader', () => ({ accessToken: () => accessToken() }));
 let sharedSocket: FakeSocket | null = null;
 vi.mock('@/utils/SocketContext', () => ({ getSharedSocketIfExists: () => sharedSocket }));
 
@@ -178,5 +180,76 @@ describe('useMultiplayerJoin — one clean attempt per tap', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(11_000); });
 
     expect(outcomes()).toEqual([expect.objectContaining({ outcome: 'joined' })]);
+  });
+
+  describe('while the join is still waiting for the connection', () => {
+    const connect = async (socket: FakeSocket) => {
+      socket.connected = true;
+      await act(async () => { socket.fire('connect'); await vi.advanceTimersByTimeAsync(0); });
+    };
+
+    it('leaving the page gives it up: nobody is put into a room they walked away from', async () => {
+      const socket = makeSocket(false);
+      const { result, unmount } = renderHook(() => useMultiplayerJoin(makeOptions(socket)));
+      await act(async () => { void result.current(false); });
+      unmount();
+      await connect(socket);
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+      expect(outcomes()).toEqual([expect.objectContaining({ outcome: 'cancelled' })]);
+    });
+
+    it('a tap on another room replaces the first one', async () => {
+      const socket = makeSocket(false);
+      const { result } = renderHook(() => useMultiplayerJoin(makeOptions(socket)));
+      await act(async () => { void result.current(false, null, 'AAAA'); void result.current(false, null, 'BBBB'); });
+      await connect(socket);
+      expect(emitsOf(socket, 'join').map(([, p]) => (p as { gameCode: string }).gameCode)).toEqual(['BBBB']);
+      await act(async () => { socket.fire('joined'); });
+      expect(outcomes().map((o) => o.outcome).sort()).toEqual(['cancelled', 'joined']);
+    });
+
+    it('an automatic re-ask never replaces what the person tapped', async () => {
+      const socket = makeSocket(false);
+      const { result } = renderHook(() => useMultiplayerJoin(makeOptions(socket)));
+      await act(async () => {
+        void result.current(false, null, 'BBBB');
+        void result.current(false, null, 'AAAA', undefined, undefined, { autoRetry: true });
+      });
+      await connect(socket);
+      expect(emitsOf(socket, 'join').map(([, p]) => (p as { gameCode: string }).gameCode)).toEqual(['BBBB']);
+    });
+
+    it('once the visitor has stopped and is leaving, no later join starts on its own', async () => {
+      const socket = makeSocket(true);
+      const options = { ...makeOptions(socket), leavingRef: { current: true } };
+      const { result } = renderHook(() => useMultiplayerJoin(options));
+      await act(async () => { await result.current(false); });
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+      expect(options.setIsJoining).not.toHaveBeenCalled();
+    });
+
+    it('stopping it frees the screen and sends nothing', async () => {
+      const socket = makeSocket(false);
+      const options = { ...makeOptions(socket), cancelJoinRef: { current: () => {} } };
+      const { result } = renderHook(() => useMultiplayerJoin(options));
+      await act(async () => { void result.current(false); });
+      act(() => options.cancelJoinRef.current());
+      expect(options.setIsJoining).toHaveBeenLastCalledWith(false);
+      await connect(socket);
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+    });
+
+    it('stopping it while the sign-in is read sends nothing either', async () => {
+      const socket = makeSocket(true);
+      const options = { ...makeOptions(socket), user: null, cancelJoinRef: { current: () => {} } };
+      const { result } = renderHook(() => useMultiplayerJoin(options));
+      let signInRead = (_token?: string) => {};
+      accessToken.mockImplementationOnce(() => new Promise((resolve) => { signInRead = resolve; }));
+      await act(async () => { void result.current(false); });
+      await vi.waitFor(() => expect(accessToken).toHaveBeenCalled());
+      act(() => options.cancelJoinRef.current());
+      await act(async () => { signInRead(); await vi.advanceTimersByTimeAsync(0); });
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+    });
   });
 });

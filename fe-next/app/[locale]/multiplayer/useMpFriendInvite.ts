@@ -49,7 +49,7 @@ export function useMpFriendInvite(args: MpFriendInviteArgs) {
     a.setRoomName(roomName);
     a.setHostUsername(hostName);
     a.setUsername(hostName);
-    a.handleJoin(true, a.language, code, roomName, hostName);
+    a.handleJoin(true, a.language, code, roomName, hostName, { visibility: 'private' });
   }, [inviteUserId, isAuthenticated, isConnected, isActive, hostName]);
 
   useEffect(() => {

@@ -43,6 +43,7 @@ vi.mock('../../modules/gameStateManager', () => ({
   getLeaderboard: mockGetLeaderboard,
   getTournamentIdFromGame: mockGetTournamentIdFromGame,
   getGameSpectators: mockGetGameSpectators,
+  getPublicSpectators: mockGetGameSpectators,
   addSpectatorToGame: mockAddSpectatorToGame,
   upgradeSpectatorToPlayer: vi.fn(),
   deleteGame: vi.fn(),

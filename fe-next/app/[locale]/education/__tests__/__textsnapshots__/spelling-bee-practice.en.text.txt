@@ -5,7 +5,7 @@ HREFS
 /en
 /en/practice/wordHunt
 /en/education/duels
-/en/education/classroom-game
+/en/education/classroom-game?join=1
 /en/practice/wordHunt
 /en/practice/wheelRush
 /en/practice/classic

@@ -1,7 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 
-const { coachArgs } = vi.hoisted(() => ({ coachArgs: [] as Array<{ active: boolean }> }));
+const { coachArgs } = vi.hoisted(() => ({ coachArgs: [] as Array<{ active: boolean; teachAtStart?: boolean }> }));
 
 vi.mock('@/hooks/useStuckCoach', () => ({
   useStuckCoach: (args: { active: boolean }) => {
@@ -54,6 +54,15 @@ describe('InGameScreen stuck coach owner', () => {
   it('arms the stuck coach in a real multiplayer round', () => {
     render(<InGameScreen {...props()} />);
     expect(coachArgs.at(-1)?.active).toBe(true);
+  });
+
+  it.each([
+    ['a guest or first game', {}, true],
+    ['someone who has played', { totalGamesPlayed: 2 }, false],
+    ['a class or tournament round, where scores are compared', { teachFirstWord: false }, false],
+  ])('shows a word as the round opens: %s', (_who, over, expected) => {
+    render(<InGameScreen {...props(over)} />);
+    expect(coachArgs.at(-1)?.teachAtStart).toBe(expected);
   });
 
   it('stays off outside the classic mode', () => {

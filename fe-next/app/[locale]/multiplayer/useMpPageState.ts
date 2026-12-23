@@ -38,6 +38,7 @@ import { useHideNavigation } from '@/contexts/NavigationContext';
 import { useCrazyGamesAuth } from '@/hooks/useCrazyGamesAuth';
 import { useGameActions, useGameStore, useGameActive, useShowStartAnimation } from '@/hooks/gameState';
 import { stripMultiplayerExitParams } from '@/lib/multiplayer/stripExitParams';
+import { joinCodeBoxHref } from '@/lib/navigation/eduExitTargets';
 import { multiplayerExitDestination, mpExit, type MpExitReason } from '@/lib/multiplayer/exitDestination';
 import { readPreviousInAppPath, useHeldMpExit } from '@/hooks/useMpExit';
 import { resolveMpPagePhase } from '@/lib/multiplayer/mpPhase';
@@ -203,6 +204,7 @@ export function useMpPageState() {
   // call sites (host migration + room-gone in useMpRoomSocket, host-left modal
   // in PageClient) read them through a ref so socket handlers see the current
   // context rather than the one captured when the listener was registered.
+  const leavingRef = useRef(false);
   const classroomDecisionRef = useRef<{ context: ClassroomContext; isHost: boolean }>({ context: 'pending', isHost: false });
   classroomDecisionRef.current = { context: classroomContext, isHost: isHost || isClassroomHost };
 
@@ -252,7 +254,7 @@ export function useMpPageState() {
   // reload). Shared by the results "Exit" button and the host-left grace modal.
   // A hard `window.location.href` nav blanks the Capacitor static-export WebView;
   // flipping showResults/isActive off renders the lobby instantly instead.
-  const handleExitToLobby = useCallback(() => {
+  const leaveRoom = useCallback((studentHref?: string) => {
     // Tell the server we left BEFORE resetting local state, so the room drops us
     // from its roster (and migrates host if we were it) instead of keeping a
     // ghost player around for the next round. Mirrors the ConnectionBanner
@@ -274,7 +276,7 @@ export function useMpPageState() {
     // 2026-09-15). The strip stays (it closes the 2026-05-04 reload-re-entry
     // trap) and the destination is chosen here with a real router navigation —
     // `replaceState` alone never re-runs route guards or the layout.
-    const destination = multiplayerExitDestination({
+    const destination = studentHref ?? multiplayerExitDestination({
       isClassroomMode: classroomContext === 'classroom',
       isHost: isHost || isClassroomHost,
       locale: language,
@@ -288,6 +290,7 @@ export function useMpPageState() {
     return Boolean(destination);
   }, [gameCode, username, setIsActive, setIsHost, setIsPrivate, setGameCode, setShowResults, setResultsData,
       classroomContext, isHost, isClassroomHost, language, router, pathname]);
+  const handleExitToLobby = useCallback(() => leaveRoom(), [leaveRoom]);
 
   // The page's `useMpExit()` target: every MP screen exits through here.
   // In-room reasons take the one in-place reset above (leaveRoom emit, session
@@ -342,7 +345,7 @@ export function useMpPageState() {
     setPlayersInRoom, setPlayersInRoomThrottled, setPendingGameStart, setGameStartTime, setShowResults,
     setResultsData, setHostLeftState, onMatchStart: mpSounds.onMatchStart, roomWaitHold: roomWait.hold,
     onSessionWaiting: (href) => router.push(href),
-    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone,
+    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone, leavingRef, socketRef,
   });
 
   // Sync ref bridge so hooks called before the room socket get the latest socket
@@ -355,11 +358,12 @@ export function useMpPageState() {
   // The record is fetched once; a teacher who changes game in the same room changes the mode.
   const liveClassroomGame = useFollowedClassroomGame(socket, gameCode || prefilledRoomCode, liveClassroomRecord);
 
+  const cancelJoinRef = useRef<() => void>(() => {});
   const handleJoin = useMultiplayerJoin({
     socket, gameCode, username, roomName, hostUsername,
     language: language as Language, t, isSupabaseEnabled,
     user, profile, loading, authLoadingStartTime,
-    setUsername, setError, setIsJoining,
+    setUsername, setError, setIsJoining, cancelJoinRef, leavingRef,
   });
   // The in-page Quick Start button hosts with options.quickPlay; the lobby must
   // see that too, not only ?quickPlay=true (PostHog inbox 01a0ed1f-f749).
@@ -371,11 +375,25 @@ export function useMpPageState() {
     setGameCode, setRoomName, setHostUsername, setUsername,
   });
 
+  // A pupil goes back to the code box, a teacher to their own page; anyone else is already in the lobby.
+  const stopJoining = useCallback(() => {
+    cancelJoinRef.current();
+    roomWait.release();
+    if (classroomContext !== 'classroom') return;
+    leavingRef.current = true;
+    leaveRoom(isHost || isClassroomHost ? undefined : joinCodeBoxHref(language, gameCode || prefilledRoomCode));
+  }, [roomWait, classroomContext, leaveRoom, isHost, isClassroomHost, language, gameCode, prefilledRoomCode]);
+
   const retryClassroomRoom = useCallback((code: string) => {
     setClassroomEnded(null);
     try { sessionStorage.removeItem('boggle_intentional_exit'); } catch { /* storage blocked */ }
     handleJoin(false, null, code, undefined, username);
   }, [handleJoin, username]);
+
+  /** The banner closes when the server seats the player again (onJoined), so a failed try can be repeated. */
+  const rejoinAfterRemoval = useCallback(() => {
+    handleJoin(false, null, gameCode, undefined, username);
+  }, [handleJoin, gameCode, username]);
 
   // The teacher opened a new game for this class: re-join it in place (useClassroomGameMove).
   const followClassroomMove = useCallback((toCode: string, data: { fromCode?: string; reason?: string }) => {
@@ -446,7 +464,7 @@ export function useMpPageState() {
       onCrazyGamesLogin: isCrazyGames && !cgUser ? loginCrazyGames : undefined,
       prefilledRoom: practiceSeat && !practiceSeatName ? '' : prefilledRoomCode, defaultLanguage: language as Language,
       host: isClassroomHost,
-      isClassroomMode, waitingForTeacher: !!roomWait.waitingCode && !isClassroomHost,
+      isClassroomMode, onStopJoining: classroomEnded === null ? stopJoining : null, waitingForTeacher: !!roomWait.waitingCode && !isClassroomHost,
       waitStalled: roomWait.stalled && !isClassroomHost, onWaitRetry: roomWait.retryNow,
       roomEndedOffer, onRoomEndedOfferShown: clearRoomEndedOffer, joinRoomGone,
       setGameCode, setUsername, setRoomName, setHostUsername,
@@ -461,8 +479,8 @@ export function useMpPageState() {
     socket, isConnected, isSpectator, spectators, handleUpgradeToPlayer, signalIntentionalLeave,
     isPaused, pauseGame, resumeGame, extendTime, endRoundNow, skipTargetWord,
     classroomAccessibility, classroomLevel, classroomWordBank, teacherStrip, quizOwnsScreen,
-    socketContextValue, hostLeftState, setHostLeftState, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
-    classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp,
+    socketContextValue, hostLeftState, setHostLeftState, rejoinAfterRemoval, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
+    classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp, isJoining, stopJoining,
     routerProps,
   };
 }

@@ -117,6 +117,15 @@ describe('MpRoundLayout phone tray', () => {
     expect(screen.getByTestId('stuck-coach').parentElement?.className).not.toContain('fixed');
   });
 
+  it('GIVEN a coach card under the board WHEN someone passes me THEN the shout takes the roster row, where the card cannot hide it', () => {
+    const { rerender } = render(<MpRoundLayout {...props()} />);
+    rerender(<MpRoundLayout {...props({ leaderboard: [{ username: 'amy', score: 15 }, { username: 'me', score: 4 }] })} />);
+    const shout = screen.getByTestId('mp-callouts');
+    expect(shout).toHaveTextContent('mpUi.round.passedYou');
+    expect(screen.getByTestId('mp-round-tray')).not.toContainElement(shout);
+    expect(screen.getAllByTestId('mp-callouts')).toHaveLength(1);
+  });
+
   it('GIVEN a class race row in the dock WHEN the phone tray renders THEN the row leads the tray, before my words and the economy', () => {
     const dock = (
       <>
@@ -154,5 +163,14 @@ describe('MpRoundLayout phone tray', () => {
     expect(screen.queryByTestId('mp-round-tray')).toBeNull();
     expect(screen.getByTestId('economy-dock')).toBeTruthy();
     expect(screen.getByTestId('mp-round-canvas').compareDocumentPosition(screen.getByTestId('economy-dock')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('GIVEN a desktop round THEN the coach and the callouts sit in the words rail, not over the board', () => {
+    wide.value = true;
+    render(<MpRoundLayout {...props()} />);
+    const rail = screen.getByTestId('mp-rail-callouts').closest('aside')!;
+    expect(rail).toContainElement(screen.getByTestId('stuck-coach'));
+    expect(rail).toContainElement(screen.getByTestId('mp-callouts'));
+    expect(rail).not.toContainElement(screen.getByTestId('board'));
   });
 });

@@ -32,6 +32,7 @@ vi.mock('../../modules/gameStateManager', () => ({
   getLeaderboard: vi.fn().mockReturnValue([]),
   getTournamentIdFromGame: vi.fn(),
   getGameSpectators: vi.fn().mockReturnValue([]),
+  getPublicSpectators: vi.fn().mockReturnValue([]),
   addSpectatorToGame: vi.fn(),
   upgradeSpectatorToPlayer: vi.fn(),
   deleteGame: vi.fn(),
@@ -128,14 +129,15 @@ describe('PlayerJoinHandler — moderation blocklist', () => {
   });
 
   it('refuses a blocked join with PLAYER_BLOCKED and does not add the user', async () => {
-    mockIsBlocked.mockResolvedValue({ blockType: 'ip', value: '203.0.113.7', reason: 'abuse' });
+    mockIsBlocked.mockResolvedValue({ blockType: 'ip', value: '203.0.113.7', reason: 'private note' });
 
     const { socket, join } = captureJoinHandler();
     await join({ gameCode: 'ABC123', username: 'Eve' });
 
     const errorCall = (socket.emit as ReturnType<typeof vi.fn>).mock.calls.find((c) => c[0] === 'error');
     expect(errorCall).toBeDefined();
-    expect(errorCall![1]).toMatchObject({ code: ErrorCodes.PLAYER_BLOCKED, message: 'abuse' });
+    expect(errorCall![1]).toMatchObject({ code: ErrorCodes.PLAYER_BLOCKED });
+    expect(JSON.stringify(errorCall![1])).not.toContain('private note');
     expect(mockAddUserToGame).not.toHaveBeenCalled();
   });
 

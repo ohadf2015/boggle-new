@@ -20,50 +20,55 @@ let session: { gameCode?: string; username?: string } | null = null;
 vi.mock('@/utils/session', () => ({ getSession: () => session }));
 
 import { useReloadRejoin } from '../useReloadRejoin';
+import { setHandshake } from '@/utils/socketRejoin';
 import { buildRejoinPayload } from '@/lib/multiplayer/reloadRejoin';
 
+// The real socket's `auth` is a function, so a token can never be read off it.
 function fakeSocket(token?: string) {
-  return { emit: vi.fn(), auth: token ? { token } : {} } as unknown as Socket & { emit: ReturnType<typeof vi.fn> };
+  setHandshake(token ? { token, userId: 'ana' } : null);
+  return { emit: vi.fn(), auth: () => {} } as unknown as Socket & { emit: ReturnType<typeof vi.fn> };
 }
 
 describe('buildRejoinPayload — one join payload for reload and reconnect', () => {
-  it('carries gameCode + username, and the auth token when the handshake has one', () => {
-    expect(buildRejoinPayload({ gameCode: 'AB12CD', username: 'Ana' }, undefined)).toEqual({ gameCode: 'AB12CD', username: 'Ana' });
-    expect(buildRejoinPayload({ gameCode: 'AB12CD', username: 'Ana' }, 'tok')).toEqual({ gameCode: 'AB12CD', username: 'Ana', authToken: 'tok' });
+  it('carries gameCode + username, and the auth token when the handshake has one', async () => {
+    expect(await buildRejoinPayload({ gameCode: 'AB12CD', username: 'Ana' }, undefined)).toEqual({ gameCode: 'AB12CD', username: 'Ana' });
+    expect(await buildRejoinPayload({ gameCode: 'AB12CD', username: 'Ana' }, 'tok')).toEqual({ gameCode: 'AB12CD', username: 'Ana', authToken: 'tok' });
   });
 
-  it('returns null without a seated session (left the room / never joined)', () => {
-    expect(buildRejoinPayload(null, 'tok')).toBeNull();
-    expect(buildRejoinPayload({ username: 'Ana' }, undefined)).toBeNull();
-    expect(buildRejoinPayload({ gameCode: 'AB12CD' }, undefined)).toBeNull();
+  it('returns null without a seated session (left the room / never joined)', async () => {
+    expect(await buildRejoinPayload(null, 'tok')).toBeNull();
+    expect(await buildRejoinPayload({ username: 'Ana' }, undefined)).toBeNull();
+    expect(await buildRejoinPayload({ gameCode: 'AB12CD' }, undefined)).toBeNull();
   });
 });
 
 describe('useReloadRejoin', () => {
   beforeEach(() => { session = null; });
 
-  it('reload while seated: re-emits join for the saved room once connected', () => {
+  it('reload while seated: re-emits join for the saved room once connected', async () => {
     session = { gameCode: 'AB12CD', username: 'Ana' };
     const socket = fakeSocket('tok');
     const done = vi.fn();
     const onRejoining = vi.fn();
     renderHook(() => useReloadRejoin({ pending: true, socket, isConnected: true, isActive: false, onSettled: done, onRejoining }));
+    await vi.waitFor(() => expect(done).toHaveBeenCalled());
     expect(socket.emit).toHaveBeenCalledTimes(1);
     expect(socket.emit).toHaveBeenCalledWith('join', { gameCode: 'AB12CD', username: 'Ana', authToken: 'tok' });
     expect(onRejoining).toHaveBeenCalled();
     expect(done).toHaveBeenCalled();
   });
 
-  it('reload after leaving: the session was cleared, so it stays on the entry', () => {
+  it('reload after leaving: the session was cleared, so it stays on the entry', async () => {
     session = { username: 'Ana' }; // clearSessionPreservingUsername kept only the name
     const socket = fakeSocket();
     const done = vi.fn();
     renderHook(() => useReloadRejoin({ pending: true, socket, isConnected: true, isActive: false, onSettled: done }));
+    await vi.waitFor(() => expect(done).toHaveBeenCalled());
     expect(socket.emit).not.toHaveBeenCalled();
     expect(done).toHaveBeenCalled();
   });
 
-  it('waits for the socket to connect before emitting', () => {
+  it('waits for the socket to connect before emitting', async () => {
     session = { gameCode: 'AB12CD', username: 'Ana' };
     const socket = fakeSocket();
     const { rerender } = renderHook(
@@ -72,14 +77,15 @@ describe('useReloadRejoin', () => {
     );
     expect(socket.emit).not.toHaveBeenCalled();
     rerender({ connected: true });
-    expect(socket.emit).toHaveBeenCalledWith('join', { gameCode: 'AB12CD', username: 'Ana' });
+    await vi.waitFor(() => expect(socket.emit).toHaveBeenCalledWith('join', { gameCode: 'AB12CD', username: 'Ana' }));
   });
 
-  it('does nothing when not pending or already in the room', () => {
+  it('does nothing when not pending or already in the room', async () => {
     session = { gameCode: 'AB12CD', username: 'Ana' };
     const socket = fakeSocket();
     renderHook(() => useReloadRejoin({ pending: false, socket, isConnected: true, isActive: false, onSettled: vi.fn() }));
     renderHook(() => useReloadRejoin({ pending: true, socket, isConnected: true, isActive: true, onSettled: vi.fn() }));
+    await Promise.resolve();
     expect(socket.emit).not.toHaveBeenCalled();
   });
 });

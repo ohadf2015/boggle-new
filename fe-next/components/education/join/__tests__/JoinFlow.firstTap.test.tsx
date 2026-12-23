@@ -75,7 +75,7 @@ describe('<JoinFlow> — the first tap counts', () => {
     fireEvent.click(goButton());
 
     await waitFor(() => expect(mockJoin).toHaveBeenCalledTimes(1));
-    expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' });
+    expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' }, expect.anything());
     await waitFor(() =>
       expect(mockPush).toHaveBeenCalledWith('/en/education/live?room=P45KRT')
     );

@@ -22,11 +22,9 @@ describe('AdPlaceholder', () => {
     expect(screen.getByText('Safe Zone: Content Page')).toBeInTheDocument();
   });
 
-  it('renders a reserved-height spacer when showPlaceholder is false', () => {
+  it('takes no space outside development: nothing fills it on the web', () => {
     const { container } = render(<AdPlaceholder zone="post-game" showPlaceholder={false} />);
-    const spacer = container.firstChild;
-    expect(spacer).not.toBeNull();
-    expect(spacer).toHaveClass('min-h-[100px]');
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('passes className through to wrapper when visible', () => {

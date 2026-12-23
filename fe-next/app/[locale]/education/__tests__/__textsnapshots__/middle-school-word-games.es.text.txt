@@ -5,7 +5,7 @@ HREFS
 /es
 /es/education/classroom-game
 /es/education
-/es/education/classroom-game
+/es/education/classroom-game?join=1
 /es/education/lists/english/grade-6
 /es/education/lists/english/grade-7
 /es/education/lists/english/grade-8

@@ -8,6 +8,7 @@
  */
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
+import { useRoundHint } from '@/components/game/roundHint';
 import { QuickClassicBoard } from '../QuickClassicBoard';
 import type { QuickRoundConfig } from '../../types';
 
@@ -41,9 +42,9 @@ vi.mock('@/components/singleplayer/game/hooks/useSinglePlayerCore', () => ({
 
 vi.mock('@/components/game/InGameScreen', () => ({
   __esModule: true,
-  default: (props: { coachHintPath?: Array<{ row: number; col: number }> }) => {
+  default: function InGameScreenMock(props: { coachHintPath?: Array<{ row: number; col: number }> }) {
     boardProps.push(props);
-    return <div data-testid="in-game-screen" />;
+    return <div data-testid="in-game-screen">{useRoundHint()}</div>;
   },
 }));
 
@@ -67,7 +68,7 @@ describe('QuickClassicBoard — coached first round can finish', () => {
 
   it('names the planted word on the first paint, not after the player has left', () => {
     render(<QuickClassicBoard config={config} onDone={vi.fn()} onQuit={vi.fn()} />);
-    expect(screen.getByTestId('quick-coach-hint')).toBeInTheDocument();
+    expect(screen.getByTestId('in-game-screen')).toHaveTextContent('quickLoop.coach.hint');
   });
 
   it('highlights that word on the board so the swipe is the next move', () => {

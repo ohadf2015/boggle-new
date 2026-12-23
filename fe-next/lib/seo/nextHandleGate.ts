@@ -1,4 +1,5 @@
 import { isPastDailyDate } from '../../utils/dailyChallenge/constants';
+import { INVITE_LINK_RE } from '../navigation/inviteLinks';
 
 /**
  * Decide whether a request should reach Next's App Router.
@@ -258,8 +259,7 @@ const SOCIAL_UNFURL_RE =
   /whatsapp|facebookexternalhit|facebot|twitterbot|linkedinbot|slackbot|telegrambot|discordbot|pinterest|redditbot/i;
 
 /** noindex room/code URLs — unique per invite, not for SEO crawlers. Social unfurlers still pass. */
-const HIGH_CARDINALITY_NOINDEX_RE =
-  /^\/(?:en|he|sv|ja|es|ru)\/(?:join|challenge|brag|friend-challenge|custom)\/[^/]+\/?$/i;
+const HIGH_CARDINALITY_NOINDEX_RE = INVITE_LINK_RE;
 
 export type NextHandleDropReason = 'probe' | 'unknown-segment' | 'cardinality' | 'too-long' | 'dotted-misroute';
 

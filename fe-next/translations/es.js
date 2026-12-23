@@ -1765,7 +1765,7 @@ const es = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "Usamos cookies para iniciar sesión y ver qué funciones ayudan más al profesorado. Sin anuncios en las páginas de docentes y alumnos. Acepta todas o elige abajo.",
-      "adFreeMessageDense": "Cookies para el acceso y para mejorar las herramientas docentes. No hay anuncios en estas páginas.",
+      "adFreeMessageDense": "Cookies para el acceso y para mejorar las herramientas docentes. No hay anuncios en estas páginas."
     },
     "palette": {
       "glossary": "Glosario",
@@ -2671,13 +2671,11 @@ const es = {
     },
     "pop": {
       "firstWord": "¡{word}! ¡Primera palabra!",
-      "clockStarts": "El reloj empieza ahora",
       "golden": "¡Casilla dorada! ×2 +{points}",
       "rare": "Palabra rara: ¡{word}!",
       "epic": "Palabra épica: ¡{word}!"
     },
     "coach": {
-      "intro": "Encuentra cualquier palabra. El reloj espera a tu primera.",
       "hint": "Pista: prueba {word}"
     },
     "nearMiss": {
@@ -5511,7 +5509,6 @@ const es = {
   },
   "earthquake": {
     "warning": "¡TERREMOTO!",
-    "brace": "¡Agárrate!",
     "photosensitivity": "Luces parpadeantes. Puedes desactivarlas en Ajustes",
     "fireRound": "🔥 RONDA DE FUEGO",
     "multiplier": "2× TODO",
@@ -5963,6 +5960,7 @@ const es = {
     "tooManyAttempts": "Frena un poco. Espera un segundo y vuelve a intentarlo",
     "roomCreateTooSoon": "Acabas de abrir una sala. Prueba de nuevo en unos segundos",
     "gameCodeExists": "Ese código ya está en uso. Elige otro",
+    "playerBlocked": "No puedes jugar con otros: este dispositivo o cuenta está bloqueado. Si es un error, escríbenos.",
     "somethingWentWrong": "Pausa técnica",
     "unexpectedError": "Un pequeño fallo, pero tu juego está a salvo",
     "errorDetails": "Detalles",
@@ -6039,7 +6037,11 @@ const es = {
     "stepCode": "Código",
     "stepName": "Tu nombre",
     "stepPlay": "A jugar",
-    "waiting": "Busca el código en la pantalla de tu profe"
+    "waiting": "Busca el código en la pantalla de tu profe",
+    "teacherTitle": "Soy el profe o la profe",
+    "teacherNote": "Necesitas una cuenta gratis de docente. A tus alumnos les basta el código.",
+    "teacherStart": "Iniciar un juego de clase",
+    "codeTitle": "Tengo un código"
   },
   "validation": {
     "gameCodeRequired": "Introduce un código para entrar.",
@@ -6449,7 +6451,7 @@ const es = {
     "youWereKicked": "Fuiste expulsado de la sala",
     "youWereKickedInactive": "Fuiste removido por inactividad",
     "removedByTeacher": "Tu profe te sacó de este juego.",
-    "afkWarning": "Te sacaremos en {{seconds}}s por inactividad. Toca la pantalla para quedarte.",
+    "afkWarning": "Vuelve a esta pestaña en menos de {{seconds}} s para conservar tu sitio",
     "shareCodeHint": "Comparte el código de arriba para que tus amigos se unan",
     "sendLinkToFriends": "Envía este enlace a tus amigos para que se unan a tu partida",
     "waitingForFriendsHint": "Aún no hay nadie. Comparte el enlace de abajo para invitar jugadores.",
@@ -6476,8 +6478,8 @@ const es = {
     "minutes": "min",
     "playerJoinedLate": "entró tarde",
     "gameStopped": "Detenido",
-    "confirmExit": "¿Salir? Otro jugador será anfitrión.",
-    "exitWarning": "Esto cerrará la sala. ¿Continuar?",
+    "exitHandsOver": "Otro jugador será el anfitrión. La sala sigue abierta.",
+    "exitCloses": "La sala se cierra cuando te vas.",
     "soloStartTitle": "Aún no hay otros jugadores",
     "soloStartDescription": "Invita amigos o juega contra bots.",
     "soloStartCancel": "Esperar jugadores",
@@ -8310,6 +8312,7 @@ const es = {
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
     "linkFailed": {
+      "reloaded": "La página se recargó antes de que entraras. Abre otra vez el enlace del correo o pide abajo un código de 6 dígitos.",
       "expired": "Ese enlace de acceso caducó o ya se usó. Algunos correos escolares abren los enlaces antes que tú. Pide abajo un código de 6 dígitos o entra con Google.",
       "otherBrowser": "Ese enlace se abrió en un navegador distinto al que usaste para pedirlo. Pide abajo un código de 6 dígitos: funciona en cualquier navegador.",
       "generic": "El inicio de sesión no terminó. Inténtalo de nuevo abajo."
@@ -8336,14 +8339,6 @@ const es = {
       "subtitle": "Regístrate para guardar tu progreso y seguir tus logros",
       "subtitleUrgency": "Tus estadísticas desaparecerán si no las guardas.",
       "subtitleValueProp": "Sube en la clasificación y juega con amigos."
-    },
-    "mpSignup": {
-      "title": "Guarda tu progreso",
-      "statsAtRisk": "{words} palabras en {games} partidas: no las pierdas",
-      "statsSubtext": "Regístrate en 10 segundos para guardarlo todo",
-      "benefitLeaderboard": "Clasificaciones",
-      "benefitProgress": "Seguir progreso",
-      "toastStreakWarning": "Tu racha de {games} partidas no se guardará"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -8445,7 +8440,9 @@ const es = {
     "callback": {
       "completingSignIn": "Completando inicio de sesión...",
       "takingTooLong": "Esto está tardando más de lo esperado. ¿Intentar de nuevo?",
-      "tryAgain": "Intentar de nuevo"
+      "tryAgain": "Intentar de nuevo",
+      "continueTitle": "Un toque más y entras",
+      "continueCta": "Continuar"
     },
     "otp": {
       "sendCode": "Envíame un código",
@@ -19634,6 +19631,7 @@ const es = {
           "readySub": "Un toque y ya estás dentro.",
           "go": "¡Vamos!",
           "entering": "Te estamos metiendo…",
+          "waiting": "Muchos alumnos están entrando ahora mismo. Deja esta página abierta y te haremos entrar. Puede tardar varios minutos.",
           "joinedHeadline": "Tu siguiente tarea",
           "joinedSub": "Ya estás en la clase. Juega la tarea que te espera.",
           "openAcademy": "Abrir mi clase",
@@ -20380,9 +20378,6 @@ const es = {
       "cta": "Añadir +{seconds}s",
       "earning": "Añadiendo tiempo..."
     }
-  },
-  "boardCoach": {
-    "dragToConnect": "Arrastra para unir letras, en cualquier dirección"
   },
   "directionsTutorial": {
     "badge": "Consejo",
@@ -23100,6 +23095,8 @@ const es = {
       "backToArenas": "Volver a las arenas"
     },
     "entry": {
+      "stillJoining": "Seguimos intentando que entres. Puede tardar uno o dos minutos.",
+      "stopJoining": "Parar y volver",
       "defaultRoomName": "Sala de {{name}}",
       "tagline": "¿Te animas a la batalla?",
       "playingAs": "Juegas como",
@@ -23266,6 +23263,8 @@ const es = {
       "you": "Tú",
       "pts": "pts",
       "winner": "¡Ganaste!",
+      "signupLine": "Has hecho {score} puntos. Con una cuenta, tus próximas rondas suben tu nivel.",
+      "signupLineNoScore": "Con una cuenta, tus próximas rondas suben tu nivel.",
       "placeOf": "de {total}",
       "behind": "A {points} pts de {name}",
       "ahead": "Ganaste a {name} por {points}",
@@ -24314,7 +24313,12 @@ const es = {
       "moreFromRound": "Más de esta ronda",
       "backToResults": "Volver a los resultados",
       "saveTitle": "Guarda tu puesto para la próxima clase",
-      "saveBody": "Entra con Google. Esta puntuación se queda contigo."
+      "saveBody": "Entra con Google. Esta puntuación se queda contigo.",
+      "existsTitle": "Ya tienes una cuenta",
+      "existsLive": "Esta cuenta de Google ya está en LexiClash. Tu puntuación de hoy se queda en la lista de tu profe con el nombre que usaste aquí. Puedes entrar cuando salgas del juego.",
+      "laterLive": "Google se abre en otra página y te sacaría del juego. Te lo volveremos a preguntar cuando salgas.",
+      "existsAfter": "Entra con Google para abrirla. La puntuación de esta clase se queda en la lista de tu profe como {name} y no pasa a tu cuenta.",
+      "existsOpen": "Entrar en esa cuenta"
     }
   }
   // @eduLiveRoom:end

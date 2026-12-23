@@ -1765,7 +1765,7 @@ const sv = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "Vi använder cookies för inloggning och för att se vilka funktioner som hjälper lärare mest. Inga annonser på lärar- eller elevsidor. Godkänn alla eller välj nedan.",
-      "adFreeMessageDense": "Cookies för inloggning och för att förbättra lärarverktygen. Inga annonser på de här sidorna.",
+      "adFreeMessageDense": "Cookies för inloggning och för att förbättra lärarverktygen. Inga annonser på de här sidorna."
     },
     "palette": {
       "glossary": "Ordlista",
@@ -2671,13 +2671,11 @@ const sv = {
     },
     "pop": {
       "firstWord": "{word}! Första ordet!",
-      "clockStarts": "Klockan startar nu",
       "golden": "Guldruta! ×2 +{points}",
       "rare": "Sällsynt ord: {word}!",
       "epic": "Episkt ord: {word}!"
     },
     "coach": {
-      "intro": "Hitta vilket ord som helst. Klockan väntar på ditt första.",
       "hint": "Tips: prova {word}"
     },
     "nearMiss": {
@@ -3721,9 +3719,6 @@ const sv = {
     "validityHint": "Bokstäverna måste sitta ihop. Stava ett riktigt ord, minst 2 bokstäver",
     "dismiss": "Okej",
     "sampleWord": "SOL"
-  },
-  "boardCoach": {
-    "dragToConnect": "Dra för att koppla ihop bokstäver – åt vilket håll som helst"
   },
   "directionsTutorial": {
     "badge": "Snabbtips",
@@ -5891,7 +5886,6 @@ const sv = {
   },
   "earthquake": {
     "warning": "JORDBÄVNING!",
-    "brace": "Håll i dig!",
     "photosensitivity": "Blinkande ljus! Inaktivera i inställningar",
     "fireRound": "🔥 ELDRUNDA",
     "multiplier": "2× ALLT",
@@ -6267,6 +6261,7 @@ const sv = {
     "tooManyAttempts": "För snabbt. Vänta en sekund och försök igen",
     "roomCreateTooSoon": "Du öppnade precis ett rum. Försök igen om några sekunder",
     "gameCodeExists": "Den koden är upptagen. Välj en ny.",
+    "playerBlocked": "Du kan inte spela med andra: enheten eller kontot är blockerat. Kontakta oss om det är fel.",
     "somethingWentWrong": "Snabb paus",
     "unexpectedError": "Ett litet fel, men ditt spel är säkert",
     "errorDetails": "Detaljer",
@@ -6342,7 +6337,11 @@ const sv = {
     "stepCode": "Kod",
     "stepName": "Ditt namn",
     "stepPlay": "Spela",
-    "waiting": "Koden står på lärarens skärm"
+    "waiting": "Koden står på lärarens skärm",
+    "teacherTitle": "Jag är läraren",
+    "teacherNote": "Du behöver ett gratis lärarkonto. Eleverna behöver bara koden.",
+    "teacherStart": "Starta ett klasspel",
+    "codeTitle": "Jag har en kod"
   },
   "validation": {
     "gameCodeRequired": "Ange en spelkod för att gå med.",
@@ -6752,7 +6751,7 @@ const sv = {
     "youWereKicked": "Du sparkades från rummet",
     "youWereKickedInactive": "Du togs bort på grund av inaktivitet",
     "removedByTeacher": "Din lärare tog bort dig från det här spelet.",
-    "afkWarning": "Du tas bort om {{seconds}}s på grund av inaktivitet. Tryck var som helst för att stanna.",
+    "afkWarning": "Kom tillbaka till fliken inom {{seconds}}s för att behålla din plats",
     "shareCodeHint": "Dela rumskoden ovan så att vännerna kan gå med.",
     "sendLinkToFriends": "Skicka den här länken till vänner så de kan gå med i ditt spel",
     "waitingForFriendsHint": "Ingen här ännu. Dela länken nedan för att bjuda in spelare.",
@@ -6779,8 +6778,8 @@ const sv = {
     "minutes": "minuter",
     "playerJoinedLate": "gick med sent",
     "gameStopped": "Spelet stoppat",
-    "confirmExit": "Lämna? Någon annan tar över som värd.",
-    "exitWarning": "Lämna? Rummet stängs för alla.",
+    "exitHandsOver": "Någon annan blir värd. Rummet är kvar.",
+    "exitCloses": "Rummet stängs när du går.",
     "soloStartTitle": "Inga andra spelare ännu!",
     "soloStartDescription": "Bjud in vänner, eller spela mot bottar.",
     "soloStartCancel": "Vänta på spelare",
@@ -9033,6 +9032,7 @@ const sv = {
     "showPassword": "Visa lösenord",
     "hidePassword": "Dölj lösenord",
     "linkFailed": {
+      "reloaded": "Sidan laddades om innan du hann loggas in. Öppna länken i mejlet igen, eller få en 6-siffrig kod nedan.",
       "expired": "Inloggningslänken har gått ut eller redan använts. Vissa skolors e-post öppnar länkar innan du gör det. Hämta en sexsiffrig kod nedan i stället, eller logga in med Google.",
       "otherBrowser": "Länken öppnades i en annan webbläsare än den där du bad om den. Få en 6-siffrig kod nedan i stället. Den fungerar i alla webbläsare.",
       "generic": "Inloggningen blev inte klar. Försök igen nedan."
@@ -9059,14 +9059,6 @@ const sv = {
       "subtitle": "Registrera dig för att spara framsteg och följa prestationer.",
       "subtitleUrgency": "Din statistik försvinner om du inte sparar den.",
       "subtitleValueProp": "Klättra på topplistan och spela med vänner."
-    },
-    "mpSignup": {
-      "title": "Behåll dina framsteg",
-      "statsAtRisk": "{words} ord i {games} spel. Förlora dem inte",
-      "statsSubtext": "Registrera dig på 10 sekunder för att spara allt",
-      "benefitLeaderboard": "Topplistor",
-      "benefitProgress": "Följ framsteg",
-      "toastStreakWarning": "Din {games}-spelssvit sparas inte"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -9186,7 +9178,9 @@ const sv = {
     "callback": {
       "completingSignIn": "Slutför inloggning...",
       "takingTooLong": "Det tar längre tid än väntat. Försök igen?",
-      "tryAgain": "Försök igen"
+      "tryAgain": "Försök igen",
+      "continueTitle": "Ett tryck till så är du inloggad",
+      "continueCta": "Fortsätt"
     }
   },
   "profile": {
@@ -19983,6 +19977,7 @@ const sv = {
           "readySub": "Ett tryck så är du inne.",
           "go": "Kör!",
           "entering": "Vi släpper in dig…",
+          "waiting": "Många elever går med just nu. Låt sidan vara öppen så släpper vi in dig. Det kan ta flera minuter.",
           "joinedHeadline": "Din nästa uppgift",
           "joinedSub": "Du är inne i klassen. Spela läxan som väntar.",
           "openAcademy": "Öppna min klass",
@@ -23088,6 +23083,8 @@ const sv = {
       "backToArenas": "Tillbaka till arenorna"
     },
     "entry": {
+      "stillJoining": "Vi försöker fortfarande släppa in dig. Det kan ta någon minut.",
+      "stopJoining": "Avbryt och gå tillbaka",
       "defaultRoomName": "{{name}}s rum",
       "tagline": "Dags att drabba samman?",
       "playingAs": "Spelar som",
@@ -23254,6 +23251,8 @@ const sv = {
       "you": "Du",
       "pts": "p",
       "winner": "Vinnare!",
+      "signupLine": "Du fick {score} poäng. Med ett konto höjer dina kommande rundor din nivå.",
+      "signupLineNoScore": "Med ett konto höjer dina kommande rundor din nivå.",
       "placeOf": "av {total}",
       "behind": "{points} p efter {name}",
       "ahead": "Vann med {points} över {name}",
@@ -24302,7 +24301,12 @@ const sv = {
       "moreFromRound": "Mer från den här rundan",
       "backToResults": "Tillbaka till resultaten",
       "saveTitle": "Spara din plats till nästa lektion",
-      "saveBody": "Logga in med Google. Poängen är din."
+      "saveBody": "Logga in med Google. Poängen är din.",
+      "existsTitle": "Du har redan ett konto",
+      "existsLive": "Det här Google-kontot finns redan på LexiClash. Dagens poäng står kvar på lärarens lista under namnet du använde här. Du kan logga in när du lämnar spelet.",
+      "laterLive": "Google öppnas på en egen sida och skulle ta dig ut ur spelet. Vi frågar igen när du lämnar.",
+      "existsAfter": "Logga in med Google för att öppna det. Poängen från lektionen står kvar på lärarens lista som {name} och flyttas inte till ditt konto.",
+      "existsOpen": "Logga in på det kontot"
     }
   }
   // @eduLiveRoom:end

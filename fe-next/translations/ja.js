@@ -1765,7 +1765,7 @@ const ja = {
   "eg2Fix": {
     "cookie": {
       "adFreeMessage": "ログインの維持と、先生に役立つ機能を知るためにCookieを使っています。先生・生徒向けのページに広告は出ません。「すべて承認」か、下から選んでください。",
-      "adFreeMessageDense": "ログインと先生向けツールの改善にクッキーを使います。これらのページに広告はありません。",
+      "adFreeMessageDense": "ログインと先生向けツールの改善にクッキーを使います。これらのページに広告はありません。"
     },
     "palette": {
       "glossary": "用語集",
@@ -2671,13 +2671,11 @@ const ja = {
     },
     "pop": {
       "firstWord": "{word}! 最初の単語!",
-      "clockStarts": "ここから時計スタート",
       "golden": "ゴールドタイル! ×2 +{points}",
       "rare": "レア単語: {word}!",
       "epic": "エピック単語: {word}!"
     },
     "coach": {
-      "intro": "どんな単語でもOK。最初の単語まで時計は止まっています。",
       "hint": "ヒント: {word} を試してみて"
     },
     "nearMiss": {
@@ -5530,7 +5528,6 @@ const ja = {
   },
   "earthquake": {
     "warning": "地震だ！",
-    "brace": "構えろ！",
     "photosensitivity": "点滅注意！設定で無効化できます",
     "fireRound": "🔥 ファイアラウンド",
     "multiplier": "全て2倍",
@@ -5905,6 +5902,7 @@ const ja = {
     "tooManyAttempts": "連打しすぎ。少し待ってからもう一度どうぞ",
     "roomCreateTooSoon": "ルームを作ったばかりです。数秒後にもう一度どうぞ",
     "gameCodeExists": "そのコードは使用中。新しいのを選んでね",
+    "playerBlocked": "この端末またはアカウントはブロックされているため、対戦できません。間違いの場合はお問い合わせください。",
     "somethingWentWrong": "ちょっと休憩！",
     "unexpectedError": "ちょっとしたトラブル。でもゲームは無事だよ",
     "errorDetails": "詳細",
@@ -5981,7 +5979,11 @@ const ja = {
     "stepCode": "コード",
     "stepName": "なまえ",
     "stepPlay": "あそぶ",
-    "waiting": "コードは先生の画面に出ているよ"
+    "waiting": "コードは先生の画面に出ているよ",
+    "teacherTitle": "先生の方",
+    "teacherNote": "先生は無料アカウントが必要です。生徒はコードだけで参加できます。",
+    "teacherStart": "クラスゲームを始める",
+    "codeTitle": "コードを持っている"
   },
   "validation": {
     "gameCodeRequired": "ゲームコードを入力してください。",
@@ -6391,7 +6393,7 @@ const ja = {
     "youWereKicked": "ルームから追放されました",
     "youWereKickedInactive": "非アクティブのため退出されました",
     "removedByTeacher": "先生がこのゲームからあなたを外しました。",
-    "afkWarning": "{{seconds}}秒後に非アクティブで退出になるよ。タップして残ろう",
+    "afkWarning": "{{seconds}}秒以内にこのタブに戻れば席を残せるよ",
     "shareCodeHint": "上のルームコードを共有して友達を招待しよう",
     "sendLinkToFriends": "このリンクを友達に送って一緒にプレイしよう",
     "waitingForFriendsHint": "まだ誰もいません。下のリンクを共有して招待しよう",
@@ -6418,8 +6420,8 @@ const ja = {
     "minutes": "分",
     "playerJoinedLate": "途中参加しました",
     "gameStopped": "ゲーム停止",
-    "confirmExit": "退出する？別のプレイヤーがホストになるよ。",
-    "exitWarning": "退出するとルームが閉じるよ。本当にいい？",
+    "exitHandsOver": "別のプレイヤーがホストになるよ。ルームはそのまま残るよ。",
+    "exitCloses": "あなたが退出するとルームは閉じるよ。",
     "soloStartTitle": "まだ他のプレイヤーがいないよ",
     "soloStartDescription": "友達を招待する？それともボットと対戦？",
     "soloStartCancel": "プレイヤーを待つ",
@@ -8672,6 +8674,7 @@ const ja = {
     "showPassword": "パスワードを表示",
     "hidePassword": "パスワードを隠す",
     "linkFailed": {
+      "reloaded": "ログインが終わる前にページが再読み込みされました。メールのリンクをもう一度開くか、下で6桁のコードを受け取ってください。",
       "expired": "このログインリンクは期限切れか、すでに使用されています。学校のメールシステムが先にリンクを開くことがあります。下で6桁のコードを受け取るか、Googleでログインしてください。",
       "otherBrowser": "リンクを依頼したブラウザとは別のブラウザで開かれました。代わりに下から6桁のコードを受け取ってください。どのブラウザでも使えます。",
       "generic": "ログインが完了しませんでした。下からもう一度お試しください。"
@@ -8698,14 +8701,6 @@ const ja = {
       "subtitle": "登録して進捗を保存し、実績を追跡しましょう。",
       "subtitleUrgency": "保存しないと統計が消えてしまいます。",
       "subtitleValueProp": "ランキングを駆け上がり、友達と遊ぼう。"
-    },
-    "mpSignup": {
-      "title": "進捗を保存しよう",
-      "statsAtRisk": "{games}試合で{words}語。失わないで",
-      "statsSubtext": "10秒で登録してすべてを保存",
-      "benefitLeaderboard": "ランキング",
-      "benefitProgress": "進捗追跡",
-      "toastStreakWarning": "{games}試合の連勝記録は保存されません"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -8825,7 +8820,9 @@ const ja = {
     "callback": {
       "completingSignIn": "サインイン中...",
       "takingTooLong": "予想より時間がかかっています。もう一度試しますか？",
-      "tryAgain": "もう一度試す"
+      "tryAgain": "もう一度試す",
+      "continueTitle": "あと1回タップでログイン完了",
+      "continueCta": "続ける"
     }
   },
   "consent": {
@@ -19562,6 +19559,7 @@ const ja = {
           "readySub": "タップひとつで参加できます。",
           "go": "スタート！",
           "entering": "入室しています…",
+          "waiting": "いま、たくさんの生徒が参加しています。このページを開いたまま待っていてね。順番に入れます。しばらくかかることがあります。",
           "joinedHeadline": "次の課題",
           "joinedSub": "クラスに入れました。待っている課題をプレイしよう。",
           "openAcademy": "クラスを開く",
@@ -22931,9 +22929,6 @@ const ja = {
     "notDownloaded": "未ダウンロード",
     "errorGeneric": "ダウンロードに失敗しました。もう一度お試しください。"
   },
-  "boardCoach": {
-    "dragToConnect": "指でなぞって文字をつなげよう（どの向きでもOK）"
-  },
   "directionsTutorial": {
     "badge": "ヒント",
     "title": "どの向きでもOK",
@@ -23088,6 +23083,8 @@ const ja = {
       "backToArenas": "アリーナに戻る"
     },
     "entry": {
+      "stillJoining": "まだ接続を試しています。1〜2分かかることがあります。",
+      "stopJoining": "やめて戻る",
       "defaultRoomName": "{{name}}のルーム",
       "tagline": "バトルの準備はいい？",
       "playingAs": "プレイヤー名",
@@ -23254,6 +23251,8 @@ const ja = {
       "you": "あなた",
       "pts": "点",
       "winner": "優勝！",
+      "signupLine": "スコアは{score}点。アカウントがあれば、次のラウンドからレベルが上がるよ。",
+      "signupLineNoScore": "アカウントがあれば、次のラウンドからレベルが上がるよ。",
       "placeOf": "{total}人中",
       "behind": "{name}まであと{points}点",
       "ahead": "{name}に{points}点差で勝利",
@@ -24302,7 +24301,12 @@ const ja = {
       "moreFromRound": "このラウンドの詳細",
       "backToResults": "結果に戻る",
       "saveTitle": "次の授業のために順位を保存",
-      "saveBody": "Googleでログイン。この得点はあなたのものです。"
+      "saveBody": "Googleでログイン。この得点はあなたのものです。",
+      "existsTitle": "アカウントはもうあります",
+      "existsLive": "このGoogleアカウントはLexiClashに登録済みです。今日の得点は、ここで使った名前で先生のリストに残ります。ゲームを出たあとにログインできます。",
+      "laterLive": "Googleは別のページで開くため、ゲームから抜けてしまいます。ゲームを出たときにもう一度お知らせします。",
+      "existsAfter": "Googleでログインすると開けます。この授業の得点は「{name}」として先生のリストに残り、アカウントには移りません。",
+      "existsOpen": "そのアカウントでログイン"
     }
   }
   // @eduLiveRoom:end

@@ -19,7 +19,7 @@ export function getEnglishGamesMiddleSchoolLanding(locale: string) {
     extraJsonLd: middleSchoolExtraJsonLd(locale, c.metaTitle, c.metaDescription),
     ctas: {
       primary: '/education/classroom-game',
-      secondary: '/education/duels',
+      secondary: c.heroCtas.secondary.startsWith('⚔') ? '/education/duels' : '/daily/word-hunt',
       footerSecondary: '/education',
     },
     related: [

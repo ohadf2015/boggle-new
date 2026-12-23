@@ -5,7 +5,7 @@
  * Extracted from PageClient.tsx for maintainability.
  */
 
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef, type MutableRefObject } from 'react';
 import type { Socket } from 'socket.io-client';
 import toast from 'react-hot-toast';
 import logger from '@/utils/logger';
@@ -17,7 +17,7 @@ import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { sanitizeRoomName, sanitizeUsername } from '@/utils/consts';
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
 import { getGuestSessionId, hashToken } from '@/utils/guestManager';
-import { setRejoinIntent } from '@/utils/socketRejoin';
+import { getSeatToken, setRejoinIntent } from '@/utils/socketRejoin';
 import { practiceSeatJoinFlag } from '@/utils/practiceSeatStorage';
 import { classroomHostJoinFlag } from '@/lib/education/classroomLivePath';
 import { getSharedSocketIfExists } from '@/utils/SocketContext';
@@ -25,7 +25,7 @@ import { clearHostCreateRefusal, setHostCreateRefusal } from './hostCreateRefusa
 import { clearSession } from '@/utils/session';
 import { waitForSignedInUser } from './classroomHostSignIn';
 import type { Language, Avatar, RoomVisibility } from '@/shared/types/game';
-import { redialSocket } from '@/lib/multiplayer/redialSocket';
+import { isRefusedByServer, redialSocket } from '@/lib/multiplayer/redialSocket';
 import { accessToken } from '@/utils/supabase/bearerHeader';
 
 // How long to wait for a cold socket before giving up. Was 5s, which a phone
@@ -34,6 +34,8 @@ import { accessToken } from '@/utils/supabase/bearerHeader';
 // their first 24 hours. The wait is not idle time for the player: the pending
 // state is shown before it starts.
 const SOCKET_CONNECT_TIMEOUT_MS = 12_000;
+// A refused socket is redialled for us, 65s later at most (lib/multiplayer/refusedRetry), so the join waits for it.
+const REFUSED_SOCKET_TIMEOUT_MS = 70_000;
 
 function seatAvatar(
   profile: { avatar_config?: CustomAvatarConfig | null } | null,
@@ -59,6 +61,10 @@ interface UseMultiplayerJoinOptions {
   setUsername: (username: string) => void;
   setError: (error: string) => void;
   setIsJoining: (isJoining: boolean) => void;
+  /** Filled in here: gives up the join that is still waiting to be sent. */
+  cancelJoinRef?: MutableRefObject<() => void>;
+  /** Set once the visitor stopped and the page is on its way out: nothing may join again. */
+  leavingRef?: MutableRefObject<boolean>;
 }
 
 export type HandleJoinFn = (
@@ -86,12 +92,25 @@ export function useMultiplayerJoin({
   setUsername,
   setError,
   setIsJoining,
+  cancelJoinRef, leavingRef,
 }: UseMultiplayerJoinOptions): HandleJoinFn {
   // Synchronous double-submit guard. React's `isJoining` state (used to disable
   // the button) updates asynchronously, so two rapid invocations — Enter key +
   // button click, or auto-join racing a manual tap — can both pass the disabled
   // check and double-emit. Holds the live attempt so only that attempt can clear it.
-  const attemptRef = useRef<object | null>(null);
+  const attemptRef = useRef<{ target: string; sent: boolean } | null>(null);
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => { mountedRef.current = false; };
+  }, []);
+  if (cancelJoinRef) {
+    cancelJoinRef.current = () => {
+      if (!attemptRef.current || attemptRef.current.sent) return;
+      attemptRef.current = null;
+      setIsJoining(false);
+    };
+  }
 
   // Auth-sensitive values, re-read AFTER the await in the join body. The
   // callback's closure copies go stale the instant we yield, and picking up the
@@ -108,24 +127,29 @@ export function useMultiplayerJoin({
       overrideUsername?: string,
       options?: { isPrivate?: boolean; isClassroom?: boolean; quickPlay?: boolean; autoRetry?: boolean; isRanked?: boolean; visibility?: RoomVisibility },
     ) => {
+      if (leavingRef?.current) return;
       if (process.env.NODE_ENV === 'development') {
         console.log(`[JOIN] handleJoin called - mode: ${isHostMode ? 'HOST' : 'PLAYER'}, socket connected: ${socketFromProps?.connected}`);
       }
 
-      if (attemptRef.current) {
+      // Every entry path (typed, pasted, ?room=, auto-join) meets the backend's alphanumeric-only GameCodeSchema.
+      const attemptCode = sanitizeGameCode(overrideGameCode || gameCode);
+      const target = `${isHostMode}:${attemptCode}`;
+      const current = attemptRef.current;
+      // While a join is still waiting for the connection, a tap on another room replaces it.
+      if (current && (current.sent || current.target === target || options?.autoRetry)) {
         logger.debug('[JOIN] Ignoring duplicate join — a join is already in flight');
         return;
       }
-      const attempt = {};
+      const attempt = { target, sent: false };
       attemptRef.current = attempt;
+      const isDropped = (): boolean => !mountedRef.current || attemptRef.current !== attempt;
       const releaseInFlight = (): void => { if (attemptRef.current === attempt) attemptRef.current = null; };
       // The page hands over its socket only after the first connect; an early tap must still reach the connect wait.
       const socket = socketFromProps ?? getSharedSocketIfExists();
 
       const joinStartedAt = Date.now();
       const isClassroomHost = isHostMode && !!options?.isClassroom;
-      // Every entry path (typed, pasted, ?room=, auto-join) meets the backend's alphanumeric-only GameCodeSchema.
-      const attemptCode = sanitizeGameCode(overrideGameCode || gameCode);
       if (isClassroomHost) clearHostCreateRefusal();
 
       // One terminal outcome per attempt, emitted from the points where the
@@ -143,7 +167,7 @@ export function useMultiplayerJoin({
         isFirstOutcome = !joinOutcomeEmitted;
         if (joinOutcomeEmitted) return;
         joinOutcomeEmitted = true;
-        if (isClassroomHost && outcome !== 'joined') {
+        if (isClassroomHost && outcome !== 'joined' && outcome !== 'cancelled') {
           const refusalReason = reason || outcome;
           setHostCreateRefusal({ code: attemptCode, reason: refusalReason });
           if (refusalReason === 'GAME_ENDED') clearSession();
@@ -179,11 +203,24 @@ export function useMultiplayerJoin({
         const connected = await new Promise<boolean>((resolve) => {
           // 5s was too short for a cold mobile radio: 50 dead-socket taps from
           // 27 people in 11 days, 26 of them in their first 24 hours.
-          const onConnect = (): void => { clearTimeout(timeout); resolve(true); };
-          const timeout = setTimeout(() => { socket.off('connect', onConnect); resolve(false); }, SOCKET_CONNECT_TIMEOUT_MS);
+          const settle = (ok: boolean): void => {
+            clearTimeout(timeout);
+            socket.off('connect', onConnect);
+            socket.off('connect_error', onConnectError);
+            resolve(ok);
+          };
+          const onConnect = (): void => settle(true);
+          const onConnectError = (): void => {
+            if (!isRefusedByServer(socket)) return;
+            clearTimeout(timeout);
+            timeout = setTimeout(() => settle(false), REFUSED_SOCKET_TIMEOUT_MS);
+          };
+          let timeout = setTimeout(() => settle(false), SOCKET_CONNECT_TIMEOUT_MS);
           socket.once('connect', onConnect);
-          if (socket.connected) { clearTimeout(timeout); socket.off('connect', onConnect); resolve(true); }
+          socket.on('connect_error', onConnectError);
+          if (socket.connected) settle(true);
         });
+        if (isDropped()) { emitJoinOutcome('cancelled'); return; }
         if (!connected) {
           releaseInFlight();
           setIsJoining(false);
@@ -225,7 +262,9 @@ export function useMultiplayerJoin({
       if (latestAuthRef.current.loading) {
         logger.info('[AUTH] Auth still loading after timeout, proceeding without profile');
       }
-      if (isClassroomHost && !(await waitForSignedInUser(() => latestAuthRef.current.user))) {
+      const signedIn = !isClassroomHost || !!(await waitForSignedInUser(() => latestAuthRef.current.user));
+      if (isDropped()) { emitJoinOutcome('cancelled'); return; }
+      if (!signedIn) {
         releaseInFlight(); setIsJoining(false);
         emitJoinOutcome('error', 'AUTH_REQUIRED');
         return;
@@ -354,17 +393,27 @@ export function useMultiplayerJoin({
       let guestTokenHash = null;
       let guestSessionId: string | null = null;
 
-      if (isSupabaseEnabled) {
-        if (liveUser?.id) {
-          authUserId = liveUser.id;
-          authToken = await accessToken();
-        } else {
-          guestSessionId = getGuestSessionId();
-          if (guestSessionId) {
-            guestTokenHash = await hashToken(guestSessionId);
-          }
-        }
+      if (isSupabaseEnabled && liveUser?.id) {
+        authUserId = liveUser.id;
+        authToken = await accessToken();
+        guestTokenHash = getSeatToken(attemptCode);
+      } else {
+        // Also while sign-in is still loading: a reloaded page joins before that, and a guest seat needs its token.
+        guestSessionId = getGuestSessionId();
+        if (guestSessionId) guestTokenHash = await hashToken(guestSessionId);
       }
+
+      authToken ??= await accessToken();
+      // The open connection may still belong to whoever was signed in before.
+      const whoIsHere = authToken ? { authToken } : isSupabaseEnabled && !liveUser && !latestAuthRef.current.loading ? { signedOut: true } : {};
+
+      if (isDropped()) {
+        clearTimeout(safetyTimeout);
+        detachListeners();
+        emitJoinOutcome('cancelled');
+        return;
+      }
+      attempt.sent = true;
 
       if (isHostMode) {
         const finalHostUsername = liveUser ? effectiveUsername : hostUsername || effectiveUsername;
@@ -375,7 +424,7 @@ export function useMultiplayerJoin({
           roomName: finalRoomName,
           hostUsername: finalHostUsername,
           language: roomLang || language,
-          authUserId,
+          ...whoIsHere,
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,
@@ -418,7 +467,7 @@ export function useMultiplayerJoin({
           gameCode: attemptCode,
           username: effectiveUsername,
           authUserId,
-          ...(authToken ? { authToken } : {}),
+          ...whoIsHere,
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,
@@ -446,7 +495,7 @@ export function useMultiplayerJoin({
     [
       socketFromProps, gameCode, roomName, language, t,
       isSupabaseEnabled, authLoadingStartTime,
-      hostUsername, setUsername, setError, setIsJoining,
+      hostUsername, setUsername, setError, setIsJoining, leavingRef,
     ]
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useClassroomBoard } from '@/components/education/live/classroomBoard';
@@ -10,6 +10,7 @@ import { useClassroomPressure } from '@/hooks/gameState/classroomPressureStore';
 import { isLeaderboardHidden } from '@/shared/utils/classroomPressure';
 import { cn } from '@/lib/utils';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { RoundNewsSlot } from '@/components/game/RoundNews';
 import { MpCallouts, MpRosterStrip } from '../shell';
 import { WordsLadder, type LadderWord } from '../desktop/WordsLadder';
 import { MpRoundHud } from './MpRoundHud';
@@ -19,7 +20,7 @@ import { MODE_TEXT, FALLBACK_MODE_ICON, MODE_ICONS, roundModeMeta } from './roun
 import { useRoundJuice, type RoundSocket } from './useRoundJuice';
 import { mergeServerWords, useServerAcceptedWords } from './useServerAcceptedWords';
 import { useRoundFrameToastLane } from './useRoundToastLane';
-import { MpRoundTrayContext, type MpRoundTrayValue } from './MpRoundTray';
+import { MpRoundRailContext, MpRoundTrayContext, type MpRoundTrayValue } from './MpRoundTray';
 import styles from './round.module.css';
 
 interface FoundWordLike {
@@ -148,19 +149,22 @@ function MpRoundLayoutImpl({
   const [slotNode, setSlotNode] = useState<HTMLElement | null>(null);
   const [dockNode, setDockNode] = useState<HTMLElement | null>(null);
   const [leadNode, setLeadNode] = useState<HTMLElement | null>(null);
-  const trayValue = useMemo<MpRoundTrayValue | null>(() => (wide ? null : { registerSlot: setSlotNode, dockNode, leadNode }), [wide, dockNode, leadNode]);
+  const [railNode, setRailNode] = useState<HTMLElement | null>(null);
+  // While a coach card fills the tray, shouts move to the roster row; one already shown does not replay there.
+  const [nudge, setNudge] = useState<{ up: boolean; seen?: string }>({ up: false });
+  const calloutIdRef = useRef<string | undefined>(undefined);
+  calloutIdRef.current = juice.callout?.id;
+  const onNudge = useCallback((up: boolean) => setNudge({ up, seen: calloutIdRef.current }), []);
+  const trayValue = useMemo<MpRoundTrayValue | null>(() => (wide ? null : { registerSlot: setSlotNode, dockNode, leadNode, onNudge }), [wide, dockNode, leadNode, onNudge]);
   const inTray = !wide && slotNode !== null;
   /* Word-hunt's clue strip already teaches; its rule stays on the countdown. */
   const recentWords = <MpRecentWords words={ladder} label={inTray ? undefined : t('mpUi.round.yourWords')} emptyHint={mode.slug === 'wordHunt' ? undefined : t(mode.ruleKey)} />;
-  const callouts = (
-    <div className="relative">
-      <MpCallouts callout={juice.callout} banners={juice.banners} onBannerDone={juice.dropBanner} />
-    </div>
-  );
-  const lanes = <>{recentWords}{callouts}</>;
+  const calloutsInRow = inTray && nudge.up;
+  const callouts = <MpCallouts callout={juice.callout?.id === nudge.seen ? null : juice.callout} banners={juice.banners} onBannerDone={juice.dropBanner} rail={wide} row={calloutsInRow} />;
 
   return (
     <MpRoundTrayContext.Provider value={trayValue}>
+    <MpRoundRailContext.Provider value={wide ? railNode : null}>
     <div data-testid="mp-round-layout" data-mode={mode.slug} className={cn(styles.layout, (classroom ? 'relative flex-1 min-h-0 w-full h-full bg-edu-page' : 'relative flex-1 min-h-0 w-full h-full bg-neo-navy'))}>
       <div className={cn(styles.areaHud, 'relative z-20 min-w-0')}>
         <MpRoundHud
@@ -178,10 +182,12 @@ function MpRoundLayoutImpl({
       </div>
 
       {/* Phone: live roster strip under the HUD */}
-      <div className={cn(styles.areaRoster, 'min-w-0 px-3 pb-1 [body:has([data-covers-roster])_&]:invisible')}>
+      <div className={cn(styles.areaRoster, 'relative min-w-0 px-3 pb-1 [body:has([data-covers-roster])_&]:invisible')}>
         {/* At most four seats (the rest fold into "+N"; I always stay visible). From
             four seats a name only fits as "P…", so names go screen-reader-only and
             the avatars + scores carry the strip. */}
+        {calloutsInRow && <div className="pointer-events-none visible absolute inset-x-2 -top-1 bottom-0 z-20">{callouts}</div>}
+        <RoundNewsSlot shape="row" className="visible inset-x-2 -top-1 bottom-0" />
         {bossStrip && !wide ? bossStrip : (
           <MpRosterStrip
             players={displayRoster}
@@ -218,8 +224,9 @@ function MpRoundLayoutImpl({
         {/* The mode, anchoring the column's foot: what everyone is playing, for the room. */}
         <div
           data-testid="mp-rail-mode"
-          className={classroom ? 'mt-auto shrink-0 rounded-neo border-3 border-neo-black bg-edu-surface shadow-hard p-3 tv:p-5' : 'mt-auto shrink-0 rounded-neo border-3 border-neo-black bg-neo-navy-light shadow-hard p-3 tv:p-5'}
+          className={classroom ? 'relative mt-auto shrink-0 rounded-neo border-3 border-neo-black bg-edu-surface shadow-hard p-3 tv:p-5' : 'relative mt-auto shrink-0 rounded-neo border-3 border-neo-black bg-neo-navy-light shadow-hard p-3 tv:p-5'}
         >
+          <RoundNewsSlot shape="card" className="-inset-[3px] top-auto min-h-[calc(100%+6px)]" />
           <p className={cn('flex items-center gap-2 font-neo-display font-bold uppercase tracking-wide text-base tv:text-3xl', MODE_TEXT[mode.color])}>
             <ModeIcon aria-hidden="true" className="shrink-0 w-5 h-5 tv:w-8 tv:h-8" />
             <span dir="auto">{t(mode.nameKey)}</span>
@@ -263,7 +270,7 @@ function MpRoundLayoutImpl({
           {t('mpUi.round.yourWords')}
           <span data-testid="mp-words-count" className="rounded-full bg-neo-lime px-2 text-neo-black tabular-nums">{ladder.length}</span>
         </h2>
-        <div className={classroom ? 'flex-1 min-h-0 overflow-hidden rounded-neo border-3 border-neo-black bg-edu-surface shadow-hard flex flex-col' : 'flex-1 min-h-0 overflow-hidden rounded-neo border-3 border-neo-black bg-neo-navy-light shadow-hard flex flex-col'}>
+        <div className={classroom ? 'relative flex-1 min-h-0 overflow-hidden rounded-neo border-3 border-neo-black bg-edu-surface shadow-hard flex flex-col' : 'relative flex-1 min-h-0 overflow-hidden rounded-neo border-3 border-neo-black bg-neo-navy-light shadow-hard flex flex-col'}>
           {ladder.length > 0 ? (
             <WordsLadder words={ladder} meId={meId} />
           ) : (
@@ -277,10 +284,13 @@ function MpRoundLayoutImpl({
               <p dir="auto" className={classroom ? 'max-w-[16rem] tv:max-w-[22rem] text-sm tv:text-xl font-bold leading-snug text-edu-ink/60 text-balance' : 'max-w-[16rem] tv:max-w-[22rem] text-sm tv:text-xl font-bold leading-snug text-neo-white/60 text-balance'}>{t('mpUi.round.wordsEmpty.body')}</p>
             </div>
           )}
+          {/* Rank and combo shouts land beside the board, at the foot of my words. */}
+          {wide && <div data-testid="mp-rail-callouts" className="absolute inset-x-0 bottom-0">{callouts}</div>}
         </div>
+        <div ref={setRailNode} className="shrink-0 empty:hidden" />
       </aside>
 
-      {/* Juice lanes: callouts/banners over the board, floaters toward the score */}
+      {/* Juice lanes: my words on a trayless phone board, floaters toward the score */}
       <div className={cn(styles.areaBoard, 'pointer-events-none relative z-30')}>
         {/* The callout stage sits in the board area's free band: above the pill
             for classic, below the clue strip + life bar for word-hunt, below
@@ -290,7 +300,8 @@ function MpRoundLayoutImpl({
             data-testid="mp-callout-stage"
             className={cn('absolute inset-x-0 top-0 px-3', mode.slug === 'wordHunt' && 'top-[calc(132px*var(--mp-u,1))]', isBlast && 'top-[52px]')}
           >
-            {lanes}
+            {recentWords}
+            {!wide && <div className="relative">{callouts}</div>}
           </div>
         )}
         <span data-testid="mp-reject-sr" aria-live="polite" className="sr-only">{juice.rejectText ?? ''}</span>
@@ -320,13 +331,14 @@ function MpRoundLayoutImpl({
               <span className="tabular-nums">{t('mpUi.round.found', { count: ladder.length })}</span>
             </p>
             <div data-testid="mp-tray-words" className="[@container(max-height:44px)]:hidden">{recentWords}</div>
-            {callouts}
+            {!calloutsInRow && <div className="relative">{callouts}</div>}
           </div>
           <div ref={setDockNode} className="pointer-events-auto shrink-0">{dock}</div>
         </div>,
         slotNode,
       )}
     </div>
+    </MpRoundRailContext.Provider>
     </MpRoundTrayContext.Provider>
   );
 }

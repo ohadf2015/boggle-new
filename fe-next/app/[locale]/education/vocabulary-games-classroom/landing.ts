@@ -46,7 +46,7 @@ export function getVocabClassroomLanding(locale: string): EducationLandingConten
       tag: c.heroTag,
       h1: { part1: c.heroH1.line1, highlight: c.heroH1.highlight, part2: `${c.heroH1.line2}${c.heroH1.line3}` },
       subtitle: c.heroSubtitle,
-      primaryCta: { label: c.ctaPrimaryButtonLabel, sublabel: c.ctaSubLabel, href: '/daily/word-hunt' },
+      primaryCta: { label: c.ctaPrimaryButtonLabel, sublabel: c.ctaSubLabel, href: '/education/classroom-game' },
       secondaryCta: { label: c.duelCta.label, sublabel: c.duelCta.note, href: '/education/duels' },
     },
     heroBanner: {
@@ -100,7 +100,7 @@ export function getVocabClassroomLanding(locale: string): EducationLandingConten
       heading: c.ctaHeading,
       highlight: c.ctaSubtitle,
       ctas: [
-        { label: c.ctaPrimaryButtonLabel, href: '/daily/word-hunt' },
+        { label: c.ctaPrimaryButtonLabel, href: '/education/classroom-game' },
         { label: c.ctaSecondaryButtonLabel, href: '/education' },
       ],
     },

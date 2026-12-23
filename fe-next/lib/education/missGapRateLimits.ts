@@ -11,8 +11,8 @@
  * class streak already on screen. The budget was 20/60s.
  *
  * The sharper edge is the abuse guard: once a window exceeds
- * `maxRequests * IP_BLOCK_MULTIPLIER`, that IP is blocked for five minutes
- * across EVERY api route, not just this one. An honest class doing its homework
+ * `maxRequests * IP_BLOCK_MULTIPLIER`, that IP is blocked from this endpoint for
+ * five minutes. An honest class doing its homework
  * must never come near it, replays included — hence the ×2 headroom below.
  *
  * These stay real limits: a minute-long window and a ceiling a scripted flood

@@ -93,7 +93,35 @@ describe('exchangeGoogleOneTapCredential', () => {
     });
 
     expect(signInWithIdToken).not.toHaveBeenCalled();
-    expect(result).toEqual({ success: false, error: 'Manual linking is disabled' });
+    expect(result).toEqual({ success: false, error: 'link_failed' });
+  });
+
+  describe('when a class guest cannot get that Google account added', () => {
+    const guestAuth = (error: { message: string; code?: string }) => ({
+      getSession: vi.fn().mockResolvedValue({ data: { session: { user: { id: 'guest-1', is_anonymous: true } } } }),
+      linkIdentity: vi.fn().mockResolvedValue({ data: { session: null }, error }),
+      signInWithIdToken: vi.fn(),
+    });
+    beforeEach(() => sessionStorage.clear());
+
+    it.each(['/en/education/live', '/he/multiplayer', '/en/student', '/en'])('an account that already exists is said, never opened by itself, on %s', async (path) => {
+      window.history.replaceState({}, '', path);
+      const auth = guestAuth({ message: 'Identity is already linked to another user', code: 'identity_already_exists' });
+      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toEqual({
+        success: false, error: 'identity_already_exists', accountExists: true,
+      });
+      expect(sessionStorage.getItem('lc_class_save')).toBe('exists:guest-1');
+      expect(auth.signInWithIdToken).not.toHaveBeenCalled();
+      expect((await auth.getSession()).data.session.user.id).toBe('guest-1');
+    });
+
+    it('any other refusal is a plain failure without the raw message, and they stay the same guest', async () => {
+      const auth = guestAuth({ message: 'pq: internal detail' });
+      expect(await exchangeGoogleOneTapCredential('t', 'n', auth)).toEqual({ success: false, error: 'link_failed' });
+      expect(auth.signInWithIdToken).not.toHaveBeenCalled();
+      expect((await auth.getSession()).data.session.user.id).toBe('guest-1');
+      expect(sessionStorage.getItem('lc_class_save')).toBeNull();
+    });
   });
 
   it('returns the error message when Supabase rejects the token', async () => {
@@ -135,7 +163,7 @@ describe('createOneTapCallback', () => {
     await cb({ credential: 'tok-1' });
 
     expect(onSuccess).not.toHaveBeenCalled();
-    expect(onError).toHaveBeenCalledWith('bad token');
+    expect(onError).toHaveBeenCalledWith('bad token', undefined);
   });
 
   it('ignores a response with no credential', async () => {

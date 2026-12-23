@@ -21,7 +21,7 @@ function makeSocket(id: string, conn: object) {
 describe('handleExistingAuthConnection (createGame): two sockets on one connection', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    (getGame as Mock).mockReturnValue({ gameCode: 'OLD123', users: {} });
+    (getGame as Mock).mockReturnValue({ gameCode: 'OLD123', hostUsername: 'Host', users: {} });
   });
 
   it('given a ghost socket on the creating socket\'s own connection, when a host opens a new room, then the connection stays and the old room still closes', async () => {

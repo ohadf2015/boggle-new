@@ -46,6 +46,7 @@ vi.mock('../../modules/gameStateManager', () => ({
   getLeaderboard: vi.fn().mockReturnValue([]),
   getTournamentIdFromGame: vi.fn(),
   getGameSpectators: vi.fn().mockReturnValue([]),
+  getPublicSpectators: vi.fn().mockReturnValue([]),
   addSpectatorToGame: vi.fn(),
   upgradeSpectatorToPlayer: vi.fn(),
   deleteGame: vi.fn(),
@@ -120,7 +121,7 @@ function captureJoinHandler(verifiedUserId?: string) {
     data: verifiedUserId ? { verifiedUserId } : {},
     on: vi.fn((event: string, cb: (...args: unknown[]) => unknown) => { listeners[event] = cb; }),
   } as unknown as Socket;
-  const io = { emit: vi.fn(), to: vi.fn().mockReturnThis() } as unknown as Server;
+  const io = { sockets: { sockets: new Map() }, emit: vi.fn(), to: vi.fn().mockReturnThis() } as unknown as Server;
   registerPlayerJoinHandlers(io, socket);
   return { socket, io, join: listeners['join'] };
 }

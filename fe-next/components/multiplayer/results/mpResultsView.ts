@@ -168,17 +168,6 @@ export function nextModeForViewer<M extends string>({ isHost, hostPick, relayed 
   return isHost ? hostPick : relayed;
 }
 
-export function showInlineSignup(_input: {
-  isGuest: boolean;
-  isClassroom: boolean;
-  footerShown: boolean;
-  branch: 'intermission' | 'final' | null;
-}): boolean {
-  // t_39705c3f: results_inline converted 0 of 39 guests in 14d. The post-game
-  // ask is the soft sheet (non-MP) or mp_sheet — not a second inline card.
-  return false;
-}
-
 export interface VerdictInput {
   rank: number;
   total: number;
@@ -209,27 +198,26 @@ export function mpVerdict({ rank, total, score, tied, allZero, series = false, c
 export interface GuestAskPlan {
   /** "Pick a name for the board" (PublicNamePrompt). */
   namePrompt: boolean;
-  /** "Sign in to keep your XP" (GuestSaveCard, signup trigger results_card). */
-  saveCard: boolean;
+  /** The one sign-up ask here (MpSignupLine, surface mp_results_line). */
+  signupLine: boolean;
   /** Something a guest would have seen here was held back (tracked on mp_results_viewed). */
   deferred: boolean;
 }
 
 /**
  * Which asks a guest gets on the MP results screen, by MP game of the session.
- * Nov 23-26: of 30 guests who left after game 1, 21 saw the name prompt and 18
- * the save card stacked on the replay countdown. results_card: 175 shown, 0
- * signups in 14d. So game 1 shows only the countdown; game 2 adds the name
- * (the mp_sheet signup ask lands on game 2 too); the save card waits for game 3.
+ * Game 1 shows only the replay countdown: most guests who left after it had two
+ * asks stacked on it. From game 2 they get the name prompt and the sign-up line.
  */
-export function guestAskPlan({ isGuest, isClassroom, sessionGame }: {
+export function guestAskPlan({ isGuest, isClassroom, sessionGame, noSignup }: {
   isGuest: boolean;
   isClassroom: boolean;
   /** 1 = this results screen is the guest's first MP game this session. */
   sessionGame: number;
+  /** Tournament round, or a platform with its own accounts. */
+  noSignup: boolean;
 }): GuestAskPlan {
-  if (!isGuest || isClassroom) return { namePrompt: true, saveCard: true, deferred: false };
-  const namePrompt = sessionGame >= 2;
-  const saveCard = sessionGame >= 3;
-  return { namePrompt, saveCard, deferred: !namePrompt || !saveCard };
+  if (!isGuest || isClassroom) return { namePrompt: true, signupLine: false, deferred: false };
+  const settled = sessionGame >= 2;
+  return { namePrompt: settled, signupLine: settled && !noSignup, deferred: !settled };
 }

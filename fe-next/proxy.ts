@@ -206,7 +206,8 @@ export async function proxy(request: NextRequest) {
   // Add security headers
   response.headers.set('X-DNS-Prefetch-Control', 'on');
   response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // A sign-in link's address works until it is used. Origin only, because Google's button on the next page needs one.
+  response.headers.set('Referrer-Policy', pathWithoutLocale === '/auth/callback' ? 'strict-origin' : 'strict-origin-when-cross-origin');
   // X-Frame-Options removed — using CSP frame-ancestors instead (modern approach)
   // This allows CrazyGames and other game portals to embed our game in iframes
 

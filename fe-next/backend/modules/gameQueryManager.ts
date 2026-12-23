@@ -22,6 +22,7 @@ export interface QueryGameBase {
   isClassroom?: boolean;
   visibility?: RoomVisibility;
   createdAt: number;
+  waitingSince?: number;
   timerSeconds: number;
   lastActivity: number;
   users: Record<string, GameUser>;
@@ -111,9 +112,9 @@ export function getDetailedGames(games: Record<string, QueryGameBase>): Detailed
       let presence: 'active' | 'idle' | 'afk' | 'disconnected' = 'active';
       if (user.disconnected) {
         presence = 'disconnected';
-      } else if (user.presence === 'afk') {
+      } else if (user.presenceStatus === 'afk') {
         presence = 'afk';
-      } else if (user.presence === 'idle') {
+      } else if (user.presenceStatus === 'idle') {
         presence = 'idle';
       }
 
@@ -230,16 +231,26 @@ export function getEmptyRooms(games: Record<string, QueryGameBase>, opts: RoomEm
     .map(game => game.gameCode);
 }
 
+// However many tabs are left open in it.
+const MAX_WAITING_MS = 6 * 60 * 60 * 1000;
+
 /**
  * Get stale game codes (games older than maxAge)
  */
 export function getStaleGameCodes(
   games: Record<string, QueryGameBase>,
-  maxAge: number = 30 * 60 * 1000
+  maxAge: number = 30 * 60 * 1000,
+  isConnected: (gameCode: string, socketId: string) => boolean = () => false
 ): string[] {
   const now = Date.now();
+  for (const game of Object.values(games)) {
+    // Refreshed, not just skipped: a room that has waited long must survive its last player's brief drop.
+    const people = [...Object.values(game.users), ...Object.values(game.spectators ?? {})] as Array<{ socketId?: string | null }>;
+    if (people.some((p) => p?.socketId && isConnected(game.gameCode, p.socketId))) game.lastActivity = now;
+  }
   return Object.values(games)
-    .filter(game => now - game.lastActivity > maxAge)
+    .filter(game => now - game.lastActivity > maxAge ||
+      (game.gameState === 'waiting' && now - (game.waitingSince ?? game.createdAt) > MAX_WAITING_MS))
     .map(game => game.gameCode);
 }
 

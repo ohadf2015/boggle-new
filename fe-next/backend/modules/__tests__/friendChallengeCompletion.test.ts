@@ -28,6 +28,10 @@ vi.mock('../pushNotificationTriggers', () => ({
 }));
 vi.mock('../../utils/logger', () => ({ default: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } }));
 
+const areFriends = vi.hoisted(() => vi.fn(async () => true));
+vi.mock('../friendsRelations', () => ({ areFriends }));
+process.env.BOOST_TOKEN_SECRET ||= 'test-only';
+
 import { processFriendChallengeCompletion } from '../friendsChallenges';
 
 type Row = { id: string; challenger_id: string; challenged_id: string; status: string };
@@ -36,7 +40,7 @@ function buildSelectChain(row: Row | null) {
   return {
     select: vi.fn().mockReturnThis(),
     eq: vi.fn().mockReturnThis(),
-    single: vi.fn().mockResolvedValue({ data: row, error: null }),
+    then: (ok: (r: unknown) => unknown) => Promise.resolve({ data: row ? [row] : [], error: null }).then(ok),
     update: vi.fn().mockReturnThis(),
   };
 }
@@ -46,6 +50,7 @@ describe('processFriendChallengeCompletion', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    areFriends.mockResolvedValue(true);
   });
 
   it('does nothing when no accepted challenge matches gameCode', async () => {
@@ -168,5 +173,26 @@ describe('processFriendChallengeCompletion', () => {
     const payload = broadcastToUserMock.mock.calls[0][3];
     expect(payload.scores).toEqual({ 'u-a': 70, 'u-b': 60 });
     expect(payload.winnerUserId).toBe('u-a');
+  });
+
+  it.each([['new_game', true], ['join_room', false]])('gives no scores for a forged %s row on somebody else\'s room', async (challenge_type, friends) => {
+    areFriends.mockResolvedValue(friends);
+    const forged = { id: 'f', challenger_id: 'u-eve', challenged_id: 'u-mallory', status: 'accepted', challenge_type, challenge_id: 'GAME-9' };
+    supabaseMock.from.mockImplementation(() => buildSelectChain(forged));
+    const game = { users: { alice: { authUserId: 'u-a', username: 'alice' } }, playerScores: { alice: 100 } };
+    await processFriendChallengeCompletion(fakeIo, 'GAME-9', game as never);
+    expect(broadcastToUserMock).not.toHaveBeenCalled();
+    expect(notifyChallengeResultMock).not.toHaveBeenCalled();
+  });
+
+  it('sends only the two players\' scores, even when others were in the room', async () => {
+    const row = { id: 'c', challenger_id: 'u-a', challenged_id: 'u-b', status: 'accepted' };
+    supabaseMock.from.mockImplementation(() => buildSelectChain(row));
+    const game = {
+      users: { alice: { authUserId: 'u-a' }, bob: { authUserId: 'u-b' }, carol: { authUserId: 'u-c' } },
+      playerScores: { alice: 70, bob: 60, carol: 90 },
+    };
+    await processFriendChallengeCompletion(fakeIo, 'GAME-10', game as never);
+    expect(broadcastToUserMock.mock.calls[0][3].scores).toEqual({ 'u-a': 70, 'u-b': 60 });
   });
 });

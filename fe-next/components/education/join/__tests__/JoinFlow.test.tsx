@@ -239,7 +239,7 @@ describe('<JoinFlow> — submitting', () => {
     mockJoin.mockResolvedValue({ success: true, classroomId: 'c1' });
     await join('Maya');
     await waitFor(() =>
-      expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' })
+      expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' }, expect.anything())
     );
   });
 
@@ -288,7 +288,7 @@ describe('<JoinFlow> — failures the student can act on', () => {
 
     // setState is async; retrying off state would resend "Priya" and loop.
     await waitFor(() =>
-      expect(mockJoin).toHaveBeenLastCalledWith('P45KRT', { guestName: 'Priya 2' })
+      expect(mockJoin).toHaveBeenLastCalledWith('P45KRT', { guestName: 'Priya 2' }, expect.anything())
     );
   });
 
@@ -383,7 +383,7 @@ describe('<JoinFlow> — a student who already has an account', () => {
     render(<JoinFlow initialCode="P45KRT" />);
     // Signed-in joins pass an options object so rehearsal can be spread in.
     // {} is not a guest name — joinClassroom only reads guestName when logged out.
-    await waitFor(() => expect(mockJoin).toHaveBeenCalledWith('P45KRT', {}));
+    await waitFor(() => expect(mockJoin).toHaveBeenCalledWith('P45KRT', {}, expect.anything()));
   });
 
   it('still shows the nickname row after the first tap mints an anon user mid-flow', async () => {
@@ -461,7 +461,7 @@ describe('<JoinFlow> — the hold can never become the dead end', () => {
       });
 
       expect(mockJoin).toHaveBeenCalledTimes(1);
-      expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' });
+      expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' }, expect.anything());
     } finally {
       vi.useRealTimers();
     }

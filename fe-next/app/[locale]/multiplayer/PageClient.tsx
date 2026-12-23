@@ -28,6 +28,10 @@ export { VALID_MODES, applyMpPreselectMode } from './preselectMode';
 
 // Grace modal only appears on a rare host-left socket event, never at lobby first
 // paint — lazy-load to keep it out of the multiplayer route's initial parse.
+const SlowJoinNotice = nextDynamic(
+  () => import('@/components/multiplayer/entry/SlowJoinNotice').then((m) => m.SlowJoinNotice),
+  { ssr: false },
+);
 const HostLeftGraceModal = nextDynamic(
   () => import('@/components/multiplayer/HostLeftGraceModal').then((m) => m.HostLeftGraceModal),
   { ssr: false },
@@ -79,8 +83,8 @@ function MultiplayerPageFrame(): React.JSX.Element {
     socket, isConnected, isSpectator, spectators, handleUpgradeToPlayer, signalIntentionalLeave,
     isPaused, pauseGame, resumeGame, extendTime, endRoundNow, skipTargetWord,
     classroomAccessibility, classroomLevel, classroomWordBank, teacherStrip, quizOwnsScreen,
-    socketContextValue, hostLeftState, setHostLeftState, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
-    classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp,
+    socketContextValue, hostLeftState, setHostLeftState, rejoinAfterRemoval, classroomContext, classroomDecisionRef, exitClassroomStudentToHub,
+    classroomEnded, retryClassroomRoom, handleExitToLobby, exitMp, isJoining, stopJoining,
     routerProps,
   } = useMpPageState();
   // A classroom host's header Back closes the room for every student, so it asks first.
@@ -190,11 +194,13 @@ function MultiplayerPageFrame(): React.JSX.Element {
               classroom
             />
           )}
+          {!isActive && isJoining && <SlowJoinNotice onStop={stopJoining} />}
           <HostLeftGraceModal
             isOpen={!!hostLeftState}
             reason={hostLeftState?.reason}
             message={inClassroom && hostLeftState?.kicked === 'host' ? t('hostView.removedByTeacher') : hostLeftState?.message}
             kicked={!!hostLeftState?.kicked}
+            onRejoin={hostLeftState?.kicked === 'inactive' ? rejoinAfterRemoval : undefined}
             onExit={() => {
               // Same native-safe in-place reset as the results "Exit" button,
               // then clear the grace modal — except for a classroom student,

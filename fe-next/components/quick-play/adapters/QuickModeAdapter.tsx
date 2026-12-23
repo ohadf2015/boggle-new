@@ -21,7 +21,7 @@ import { fromWordWheel, fromSurvival } from './normalizeResult';
 import { ghostsToWheelRivals } from '@/lib/quickPlay/ghostRivals';
 import { useHideNavigation } from '@/contexts/NavigationContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { QuickCoachHint } from './QuickRoundPops';
+import { RoundHintProvider } from '@/components/game/roundHint';
 import { isFirstRoundAssist, withFirstRoundAssist } from '@/lib/quickPlay/firstRoundAssist';
 
 // Classic runs the multiplayer board (InGameScreen) solo for everyone.
@@ -59,7 +59,18 @@ interface QuickModeAdapterProps {
   onQuit: () => void;
 }
 
-export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterProps) {
+export function QuickModeAdapter(props: QuickModeAdapterProps) {
+  const { t } = useLanguage();
+  const { config } = props;
+  const hintWord = isFirstRoundAssist(config) ? config.hintWord : undefined;
+  return (
+    <RoundHintProvider value={hintWord ? t('quickLoop.coach.hint', { word: hintWord.toUpperCase() }) : null}>
+      <QuickStage {...props} />
+    </RoundHintProvider>
+  );
+}
+
+function QuickStage({ config, onDone, onQuit }: QuickModeAdapterProps) {
   const { t } = useLanguage();
   const doneRef = useRef(false);
   const wordSet = useRef<Set<string> | null>(null);
@@ -139,7 +150,6 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
             }
             onExit={onQuit}
           />
-          {assist && playConfig.hintWord ? <QuickCoachHint word={playConfig.hintWord} t={t} /> : null}
         </div>
       );
     }
@@ -166,7 +176,6 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
           {/* The blocking lesson is what word-hunt first-timers leave during
               (bail median 10.5s, before the board). The named word replaces it. */}
           {assist ? hunt : <QuickHuntLessonGate language={config.language as never}>{hunt}</QuickHuntLessonGate>}
-          {assist && playConfig.hintWord ? <QuickCoachHint word={playConfig.hintWord} t={t} /> : null}
         </div>
       );
     }
@@ -176,7 +185,6 @@ export function QuickModeAdapter({ config, onDone, onQuit }: QuickModeAdapterPro
           <div className="relative flex h-full min-h-0 w-full flex-1 flex-col">
             <BlastQuickRound config={playConfig} onDone={finish} onQuit={onQuit} hideModeCoach />
           </div>
-          {assist && playConfig.hintWord ? <QuickCoachHint word={playConfig.hintWord} t={t} /> : null}
         </div>
       );
     case 'classic':

@@ -3,7 +3,7 @@
  * Centralized type definitions for game state management
  */
 
-import type { LetterGrid, Language, GameMode, RoomVisibility, BlastModeState as SharedBlastModeState, WordHuntModeState as SharedWordHuntModeState, WheelRushModeState as SharedWheelRushModeState, CrosswordMpModeState as SharedCrosswordMpModeState } from '@/shared/types/game';
+import type { SeatPresence, LetterGrid, Language, GameMode, RoomVisibility, BlastModeState as SharedBlastModeState, WordHuntModeState as SharedWordHuntModeState, WheelRushModeState as SharedWheelRushModeState, CrosswordMpModeState as SharedCrosswordMpModeState } from '@/shared/types/game';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import type { VersusMatchState } from '@/lib/wordTower/versusMatch';
 import type { WordcraftLiveSession } from '../wordcraftClassroomManager';
@@ -18,7 +18,7 @@ export interface RedisClient {
 }
 
 // Game user interface
-export interface GameUser {
+export interface GameUser extends SeatPresence {
   socketId: string;
   username?: string; // Optional - typically the key in Record<string, GameUser>
   avatar: { customAvatar?: CustomAvatarConfig; } | null;
@@ -32,11 +32,6 @@ export interface GameUser {
   disconnectedAt?: number;
   /** Teacher's own practice seat. Never a student on the classroom wall. */
   isPractice?: boolean;
-  presence?: 'active' | 'idle' | 'afk';
-  lastActivity?: number;
-  lastHeartbeat?: number;
-  _staleLogged?: boolean;
-  _afkWarned?: boolean;
 }
 
 // Spectator interface
@@ -167,6 +162,8 @@ export interface GameState {
   /** Live classroom Wordcraft race (per-student boards), rebuilt every round. */
   wordcraftState?: WordcraftLiveSession | null;
   kickedPlayers?: Set<string>;
+  /** When the room last went back to waiting; unset before its first round. */
+  waitingSince?: number;
   /** O(1) duplicate-word lookup set, parallel to playerWords (not persisted to Redis) */
   playerWordsSet?: Record<string, Set<string>>;
   /** Cached validatedScores/validationComplete payload for reconnecting clients */
