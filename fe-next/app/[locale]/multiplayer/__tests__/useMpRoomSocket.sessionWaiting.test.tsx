@@ -20,7 +20,9 @@ vi.mock('@/utils/profileStorage', () => ({ setStoredUsername: vi.fn() }));
 vi.mock('@/utils/growthTracking', () => ({ trackInviteRoomDead: vi.fn(), trackInviteConsumed: vi.fn(), trackGrowthEvent: vi.fn() }));
 vi.mock('react-hot-toast', () => ({ default: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }) }));
 
+import toast from 'react-hot-toast';
 import { useMpRoomSocket, type MpRoomSocketContext } from '../useMpRoomSocket';
+import { clearHostCreateRefusal, getHostCreateRefusal } from '../hostCreateRefusal';
 
 function ctx(isHost: boolean, onSessionWaiting: (href: string) => void): MpRoomSocketContext {
   return {
@@ -55,5 +57,25 @@ describe('useMpRoomSocket — ended class code', () => {
     renderHook(() => useMpRoomSocket(ctx(true, onSessionWaiting)));
     act(() => captured!.onError({ code: 'CLASSROOM_SESSION_WAITING' }));
     expect(onSessionWaiting).toHaveBeenCalledWith('/he/teacher');
+  });
+});
+
+describe('useMpRoomSocket — the seat is refused because its name is in use', () => {
+  beforeEach(() => { captured = null; clearHostCreateRefusal(); vi.clearAllMocks(); });
+
+  it('tells the teacher page why its own room did not open', () => {
+    renderHook(() => useMpRoomSocket(ctx(true, vi.fn())));
+    act(() => captured!.onError({ code: 'PLAYER_USERNAME_TAKEN' }));
+    expect(getHostCreateRefusal()).toEqual({ code: 'RS36UH', reason: 'PLAYER_USERNAME_TAKEN' });
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it.each([['a student', false, 'classroom'], ['an arcade host', true, 'arcade']] as const)('still tells %s the name is taken', (_who, isHost, context) => {
+    const c = ctx(isHost, vi.fn());
+    c.classroomDecisionRef.current.context = context;
+    renderHook(() => useMpRoomSocket(c));
+    act(() => captured!.onError({ code: 'PLAYER_USERNAME_TAKEN' }));
+    expect(getHostCreateRefusal()).toBeNull();
+    expect(toast.error).toHaveBeenCalledWith('errors.usernameTaken', expect.anything());
   });
 });

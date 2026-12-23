@@ -157,6 +157,18 @@ describe('createGame on a classroom code', () => {
     await create(socket, { isClassroom: true, authUserId: 'teacher-1' });
 
     expect(mockCreateGame).not.toHaveBeenCalled();
+    expect(socket.emit).toHaveBeenCalledWith('error', expect.objectContaining({ code: 'AUTH_REQUIRED' }));
+  });
+
+  it('says the check failed, not that the teacher is signed out, when their token could not be verified', async () => {
+    mockGetClassroomGame.mockResolvedValue({ gameCode: 'CLS123', teacherId: 'teacher-1' });
+    const socket = createSocket();
+    Object.assign(socket.data, { authUnverified: true });
+
+    await create(socket, { isClassroom: true, authUserId: 'teacher-1' });
+
+    expect(mockCreateGame).not.toHaveBeenCalled();
+    expect(socket.emit).toHaveBeenCalledWith('error', expect.objectContaining({ code: 'AUTH_UNVERIFIED' }));
   });
 
   it('refuses a classroom code even when the client omits isClassroom', async () => {

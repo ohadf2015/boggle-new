@@ -23,6 +23,7 @@ import { sessionWaitingHref } from '@/lib/education/sessionWaiting';
 import { trackInviteRoomDead, trackInviteConsumed, trackGrowthEvent } from '@/utils/growthTracking';
 import { shouldOfferQuickPlayRecovery, consumeRoomEndedRecoveryAccepted, claimRoomEndedOffer } from '@/lib/multiplayer/roomEndedRecovery';
 import { classifyRoomError } from '@/utils/multiplayer/roomErrorClassifier';
+import { setHostCreateRefusal } from './hostCreateRefusal';
 import { MP_TOAST_IDS } from '@/utils/multiplayer/mpToastIds';
 import type { Language, ActiveRoom, Avatar, RoomVisibility } from '@/shared/types/game';
 
@@ -261,8 +262,14 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
         toast.error(t('errors.gameCodeExists'), { duration: 4000, icon: '❌', id: MP_TOAST_IDS.codeExists });
         setIsActive(false); setIsHost(false); setAttemptingReconnect(false);
       } else if (kind === 'usernameTaken') {
-        setError(t('errors.usernameTaken'));
-        toast.error(t('errors.usernameTaken'), { duration: 4000, icon: '❌', id: MP_TOAST_IDS.usernameTaken });
+        // The teacher's own seat, asked for on a connection that does not say who they are.
+        const { context, isHost: hosting } = classroomDecisionRef.current;
+        if (hosting && context === 'classroom' && waitingCode) {
+          setHostCreateRefusal({ code: waitingCode, reason: 'PLAYER_USERNAME_TAKEN' });
+        } else {
+          setError(t('errors.usernameTaken'));
+          toast.error(t('errors.usernameTaken'), { duration: 4000, icon: '❌', id: MP_TOAST_IDS.usernameTaken });
+        }
         setIsActive(false); setAttemptingReconnect(false); setShouldAutoJoin(false); clearSession();
       } else if (kind === 'rateLimited') {
         // Rage-clicking Join is how a player trips the 50 msg/10s limiter, so
