@@ -120,7 +120,7 @@ function InfoPanel(): React.JSX.Element {
 
 export default function StaticGameShell(): React.JSX.Element {
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-neo-navy">
+    <div dir="ltr" className="relative flex h-full w-full flex-col overflow-hidden bg-neo-navy">
       {/* Subtle background pattern so the shell does not look blank */}
       <div
         aria-hidden="true"
