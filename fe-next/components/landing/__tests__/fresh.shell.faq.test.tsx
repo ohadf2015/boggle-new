@@ -28,7 +28,7 @@ const content = {
   description: 'LexiClash is a free online multiplayer word game.',
   features: ['Real-time multiplayer battles'],
   faq: [
-    { question: 'What is LexiClash?', answer: 'A free multiplayer word game.' },
+    { question: 'How do I play LexiClash?', answer: 'Find words on a letter grid.' },
     { question: 'Is it free?', answer: 'Yes, completely free.' },
     { question: 'Can I play on my phone?', answer: 'Yes, in any browser.' },
   ],

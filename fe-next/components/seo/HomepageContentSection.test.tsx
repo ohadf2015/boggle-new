@@ -2,6 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
+import { seoContent } from '@/app/[locale]/(home)/seoContent';
 import { HomepageContentSection } from './HomepageContentSection';
 
 // AdSense low-value-content remediation (2026-06-04):
@@ -16,7 +17,7 @@ const content = {
   description: 'LexiClash is a free online multiplayer word game that combines grid hunting with real-time play.',
   features: ['Real-time multiplayer battles', 'Six game modes', 'Five language support'],
   faq: [
-    { question: 'What is LexiClash?', answer: 'A free multiplayer word game.' },
+    { question: 'How do I play LexiClash?', answer: 'Find words on a letter grid.' },
     { question: 'Is it free?', answer: 'Yes, completely free.' },
   ],
 };
@@ -45,6 +46,12 @@ describe('HomepageContentSection', () => {
       expect(screen.getByText(item.question), `q: ${item.question}`).toBeTruthy();
       expect(screen.getByText(item.answer), `a: ${item.answer}`).toBeTruthy();
     }
+  });
+
+  it('heads the "what is" block with the brand name, not the hostname', () => {
+    render(<HomepageContentSection content={seoContent.en} locale="en" />);
+    expect(screen.getByRole('heading', { name: 'What is LexiClash?' })).toBeTruthy();
+    expect(screen.queryByText(/www\.lexiclash\.live/)).toBeNull();
   });
 
   it('links into the editorial surface with locale-prefixed hrefs', () => {

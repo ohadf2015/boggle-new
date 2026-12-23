@@ -2756,7 +2756,7 @@ const sv = {
     },
     "dailyHeroLine": "Ett nytt ordpussel varje dag",
     "quickRound": "Snabb runda",
-    "intro": "LexiClash är ett gratis ordspel i webbläsaren, på sex språk.",
+    "intro": "LexiClash är ett gratis ordspel i webbläsaren, på sex språk. Spela live med vänner i samma rum eller med hela klassen.",
     "pickMode": "Eller välj ett sololäge",
     "newLook": "Ny design! Alla spel finns nedanför",
     "party3dTitle": "Nytt: ordspel i 3D med vänner",

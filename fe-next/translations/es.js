@@ -2756,7 +2756,7 @@ const es = {
     },
     "dailyHeroLine": "Un reto de palabras nuevo cada día",
     "quickRound": "Partida rápida",
-    "intro": "LexiClash es un juego de palabras gratis en el navegador, en seis idiomas.",
+    "intro": "LexiClash es un juego de palabras gratis en el navegador, en seis idiomas. Juega en vivo con amigos o con toda tu clase.",
     "pickMode": "O elige un modo en solitario",
     "newLook": "¡Nuevo diseño! Todos los juegos abajo",
     "party3dTitle": "Nuevo: juegos de palabras en 3D con amigos",
