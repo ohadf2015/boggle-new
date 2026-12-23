@@ -72,6 +72,8 @@ export function limitTotalConnections(io: Pick<Server, 'sockets'>, maxConnection
     if (currentConnections >= softLimit) {
       socketLogger.info({ currentConnections, softLimit }, 'Connection accepted: approaching capacity');
     }
+    // Dropped during the address check: its close event has already fired, so nothing would take it out again.
+    if (socket.conn.readyState !== 'open') return next();
     entering.add(socket);
     socket.conn.once('close', () => entering.delete(socket));
     next();

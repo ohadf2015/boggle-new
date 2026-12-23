@@ -76,6 +76,17 @@ describe('rateLimiterRedis', () => {
       expect(headers['RateLimit-Remaining']).toBeGreaterThanOrEqual(0);
     });
 
+    it('lets two classes of 40 behind one address go from the join page into a room, and stops a flood', async () => {
+      const middleware = httpRateLimitMiddleware();
+      let refused = 0;
+      const res = { setHeader: () => {}, status: (code: number) => { if (code === 429) refused++; return res; }, json: () => {} };
+      const ask = () => middleware({ ip: '10.0.0.60', method: 'GET', path: '/api/education/classroom/preview', headers: {} }, res, vi.fn());
+      for (let i = 0; i < 80 * 21; i++) await ask();
+      expect(refused).toBe(0);
+      for (let i = 0; i < 80 * 21; i++) await ask();
+      expect(refused).toBeGreaterThan(0);
+    });
+
     it('skips limiter on idempotent leaderboard GETs', async () => {
       const middleware = httpRateLimitMiddleware();
       const paths = [
