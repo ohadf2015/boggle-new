@@ -6036,7 +6036,11 @@ const es = {
     "stepCode": "Código",
     "stepName": "Tu nombre",
     "stepPlay": "A jugar",
-    "waiting": "Busca el código en la pantalla de tu profe"
+    "waiting": "Busca el código en la pantalla de tu profe",
+    "teacherTitle": "Soy el profe o la profe",
+    "teacherNote": "Necesitas una cuenta gratis de docente. A tus alumnos les basta el código.",
+    "teacherStart": "Iniciar un juego de clase",
+    "codeTitle": "Tengo un código"
   },
   "validation": {
     "gameCodeRequired": "Introduce un código para entrar.",
@@ -19631,6 +19635,7 @@ const es = {
           "readySub": "Un toque y ya estás dentro.",
           "go": "¡Vamos!",
           "entering": "Te estamos metiendo…",
+          "waiting": "Muchos alumnos están entrando ahora mismo. Deja esta página abierta y te haremos entrar. Puede tardar varios minutos.",
           "joinedHeadline": "Tu siguiente tarea",
           "joinedSub": "Ya estás en la clase. Juega la tarea que te espera.",
           "openAcademy": "Abrir mi clase",

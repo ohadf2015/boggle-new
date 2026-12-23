@@ -6,7 +6,7 @@ HREFS
 /ru/education/classroom-game
 /ru/education/classroom-game
 /ru/education
-/ru/education/classroom-game
+/ru/education/classroom-game?join=1
 /ru/education/games-for-teachers
 /ru/education/indoor-recess-games
 /ru/education/early-finishers-activities

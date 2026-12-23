@@ -5578,7 +5578,11 @@ const en = {
     "stepCode": "Code",
     "stepName": "Your name",
     "stepPlay": "Play",
-    "waiting": "Look for the code on your teacher's screen"
+    "waiting": "Look for the code on your teacher's screen",
+    "teacherTitle": "I'm the teacher",
+    "teacherNote": "You need a free teacher account. Your students only need the code.",
+    "teacherStart": "Start a class game",
+    "codeTitle": "I have a code"
   },
   "validation": {
     "gameCodeRequired": "Enter a game code to join.",
@@ -17843,6 +17847,7 @@ const en = {
           "readySub": "One tap and you're in the room.",
           "go": "Let's go",
           "entering": "Getting you in…",
+          "waiting": "Many students are joining right now. Keep this page open and we'll let you in. It can take several minutes.",
           "joinedHeadline": "Your next assignment",
           "joinedSub": "You're in the class. Play the homework that's waiting.",
           "openAcademy": "Open my class",

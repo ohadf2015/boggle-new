@@ -6,7 +6,7 @@ HREFS
 /ru/education
 /ru/education
 /ru/education/games-for-teachers
-/ru/education/classroom-game
+/ru/education/classroom-game?join=1
 /ru/education/games-for-teachers
 /ru/education/esl-word-games
 /ru/education/brain-breaks-word-games

@@ -6,7 +6,7 @@ HREFS
 /he/education
 /he/education
 /he/education/games-for-teachers
-/he/education/classroom-game
+/he/education/classroom-game?join=1
 /he/education/lists/topic/school
 /he/education/lists/topic/family
 /he/education/lists/topic/emotions

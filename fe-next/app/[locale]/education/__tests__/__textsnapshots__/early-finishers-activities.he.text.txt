@@ -6,7 +6,7 @@ HREFS
 /he/education/classroom-game
 /he/education/classroom-game
 /he/education
-/he/education/classroom-game
+/he/education/classroom-game?join=1
 /he/education/lists/topic/academic
 /he/education/lists/topic/science
 /he/education/lists/english/grade-4

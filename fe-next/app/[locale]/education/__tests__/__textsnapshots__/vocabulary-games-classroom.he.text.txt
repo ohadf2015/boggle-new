@@ -3,10 +3,10 @@ LexiClash▶ התחילו משחק כיתה★ למורים ★ חינם להת�
 
 HREFS
 /he
-/he/daily/word-hunt
-/he/daily/word-hunt
-/he/education/duels
 /he/education/classroom-game
+/he/education/classroom-game
+/he/education/duels
+/he/education/classroom-game?join=1
 /he/education/lists/topic/animals
 /he/education/lists/topic/food
 /he/education/lists/topic/school
@@ -18,7 +18,7 @@ HREFS
 /he/education/for-schools
 /he/education/spelling-bee-practice
 /he/education/sight-words-practice
-/he/daily/word-hunt
+/he/education/classroom-game
 /he/education
 /he/teacher/upgrade
 /en/education/access

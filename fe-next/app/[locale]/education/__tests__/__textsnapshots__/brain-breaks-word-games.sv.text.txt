@@ -5,7 +5,7 @@ HREFS
 /sv
 /sv/education/classroom-game
 /sv/education
-/sv/education/classroom-game
+/sv/education/classroom-game?join=1
 /sv/education/lists/topic/animals
 /sv/education/lists/topic/emotions
 /sv/education/lists/topic/food

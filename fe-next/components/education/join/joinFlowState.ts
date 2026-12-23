@@ -23,6 +23,8 @@ export interface JoinFlowState {
   target: JoinTarget | null;
   isChecking: boolean;
   isSubmitting: boolean;
+  /** Guest sign-in is busy and is tried again on its own. */
+  isWaiting: boolean;
   /** Held tap waiting on an unresolved session. */
   isHolding: boolean;
   /** Guests type a nickname; so does anyone who already typed one. */

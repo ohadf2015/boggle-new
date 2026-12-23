@@ -5,7 +5,7 @@ HREFS
 /sv
 /sv/daily/word-hunt
 /sv/education/duels
-/sv/education/classroom-game
+/sv/education/classroom-game?join=1
 /sv/daily/word-hunt
 /sv/daily/word-wheel
 /sv/quick-play

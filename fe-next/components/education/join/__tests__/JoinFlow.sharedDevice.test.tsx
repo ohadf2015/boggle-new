@@ -62,7 +62,7 @@ describe('<JoinFlow> on a shared device', () => {
     await waitFor(() => confirmTitle('Dana'));
     fireEvent.click(yes());
     await waitFor(() => expect(mockJoin).toHaveBeenCalledTimes(1));
-    expect(mockJoin).toHaveBeenCalledWith('P45KRT', {});
+    expect(mockJoin).toHaveBeenCalledWith('P45KRT', {}, expect.anything());
   });
 
   it.each([
@@ -102,7 +102,7 @@ describe('<JoinFlow> on a shared device', () => {
     render(<JoinFlow initialCode="P45KRT" />);
     await waitFor(() => confirmTitle('Maya'));
     fireEvent.click(yes());
-    await waitFor(() => expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' }));
+    await waitFor(() => expect(mockJoin).toHaveBeenCalledWith('P45KRT', { guestName: 'Maya' }, expect.anything()));
   });
 
   it('Given a fresh device, Then there is no prompt: the 1-tap name step opens', async () => {

@@ -186,7 +186,7 @@ export function JoinNameStep({ flow, nameRef, goRef }: JoinNameStepProps) {
 
         {(flow.isHolding || flow.isSubmitting) && (
           <p role="status" className="text-center font-neo-body text-sm font-bold text-edu-lime-ink">
-            {t(flow.isSubmitting ? `${K}.flow.entering` : `${K}.preparing`)}
+            {t(flow.isWaiting ? `${K}.flow.waiting` : flow.isSubmitting ? `${K}.flow.entering` : `${K}.preparing`)}
           </p>
         )}
       </div>

@@ -5978,7 +5978,11 @@ const ja = {
     "stepCode": "コード",
     "stepName": "なまえ",
     "stepPlay": "あそぶ",
-    "waiting": "コードは先生の画面に出ているよ"
+    "waiting": "コードは先生の画面に出ているよ",
+    "teacherTitle": "先生の方",
+    "teacherNote": "先生は無料アカウントが必要です。生徒はコードだけで参加できます。",
+    "teacherStart": "クラスゲームを始める",
+    "codeTitle": "コードを持っている"
   },
   "validation": {
     "gameCodeRequired": "ゲームコードを入力してください。",
@@ -19559,6 +19563,7 @@ const ja = {
           "readySub": "タップひとつで参加できます。",
           "go": "スタート！",
           "entering": "入室しています…",
+          "waiting": "いま、たくさんの生徒が参加しています。このページを開いたまま待っていてね。順番に入れます。しばらくかかることがあります。",
           "joinedHeadline": "次の課題",
           "joinedSub": "クラスに入れました。待っている課題をプレイしよう。",
           "openAcademy": "クラスを開く",

@@ -54,7 +54,7 @@ describe('<JoinFlow> a name that cannot go on the class screen', () => {
     expect(alert).toHaveTextContent('education.student.join.nameNotAllowed');
     expect(alert).not.toHaveTextContent('education.student.join.nameTaken');
     fireEvent.click(screen.getByText(/education\.student\.join\.useSuggestedName/));
-    await waitFor(() => expect(mockJoin).toHaveBeenLastCalledWith('P45KRT', expect.objectContaining({ guestName: 'Turbo Toast' })));
+    await waitFor(() => expect(mockJoin).toHaveBeenLastCalledWith('P45KRT', expect.objectContaining({ guestName: 'Turbo Toast' }), expect.anything()));
   });
 
   it('Given the name is refused, Then GO is disabled and the suggested name is the one primary, until the student types a new name', async () => {

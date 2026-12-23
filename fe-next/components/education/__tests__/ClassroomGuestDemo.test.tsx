@@ -1,9 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { QUICK_PLAY_PATH } from '@/components/education/NoAccountCta';
+import { recordInAppPath, resetInAppPathHistory } from '@/lib/navigation/previousInAppPath';
 import { ClassroomGuestDemo } from '@/components/education/ClassroomGuestDemo';
 
 const mockPush = vi.fn();
+const track = vi.hoisted(() => vi.fn());
+vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: track }));
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush }),
@@ -33,6 +37,10 @@ vi.mock('@/components/education/EducationHeader', () => ({
 describe('ClassroomGuestDemo', () => {
   beforeEach(() => {
     mockPush.mockReset();
+    track.mockReset();
+    resetInAppPathHistory();
+    sessionStorage.clear();
+    window.history.replaceState(null, '', '/en/education/classroom-game');
   });
 
   it('lets a guest join with a class code and never asks for email', async () => {
@@ -143,12 +151,11 @@ describe('ClassroomGuestDemo', () => {
     expect(join.className).not.toContain('text-edu-ink/60');
   });
 
-  it('centres the card vertically at every size and sets a big headline', () => {
+  it('centres the card vertically at every size', () => {
     render(<ClassroomGuestDemo />);
     const stage = screen.getByTestId('guest-join-stage');
     expect(stage.className).toContain('justify-center');
     expect(stage.className).not.toContain('sm:justify-center');
-    expect(screen.getByRole('heading', { level: 1 }).className).toContain('text-[2rem]');
   });
 
   it('sets JOIN directly under the code field in one centred column', () => {
@@ -158,8 +165,6 @@ describe('ClassroomGuestDemo', () => {
     const join = screen.getByTestId('guest-join-submit');
     expect(column.contains(input)).toBe(true);
     expect(column.contains(join)).toBe(true);
-    expect(column.parentElement?.className).toContain('max-w-[37.5rem]');
-    expect(column.parentElement?.className).toContain('lg:max-w-[46rem]');
     expect(input.compareDocumentPosition(join) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByTestId('guest-join-footer')).toBeNull();
   });
@@ -184,11 +189,63 @@ describe('ClassroomGuestDemo', () => {
     expect(fill.getAttribute('data-progress')).toBe('1');
   });
 
-  it('does not link to consumer multiplayer or the access signup wall', () => {
-    const { container } = render(<ClassroomGuestDemo />);
-    const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href') || '');
-    expect(hrefs.some((h) => h.includes('quickPlay=true'))).toBe(false);
-    expect(hrefs.some((h) => h.includes('/education/access'))).toBe(false);
+  const arriveFrom = (path: string, search = '') => {
+    recordInAppPath(path);
+    window.history.replaceState(null, '', `/en/education/classroom-game${search}`);
+    render(<ClassroomGuestDemo />);
+    return {
+      start: screen.getByTestId('class-game-teacher-start'),
+      input: screen.getByRole('textbox'),
+      h1: screen.getByRole('heading', { level: 1 }).textContent,
+    };
+  };
+  const teacherFirst = ({ start }: { start: HTMLElement }) =>
+    document.querySelector('[data-testid="class-game-teacher-start"], input') === start;
+
+  it('puts the teacher first after a start button, and takes them to an account that returns here', async () => {
+    const screenParts = arriveFrom('/en/education/boggle-for-the-classroom?utm=x', '?lessonId=7');
+    expect(screenParts.h1).toBe('joinByCode.teacherTitle');
+    expect(teacherFirst(screenParts)).toBe(true);
+    expect(screenParts.start.getAttribute('href')).toBe(
+      `/en/education/access?from=${encodeURIComponent('/en/education/classroom-game?lessonId=7')}`,
+    );
+    screenParts.start.addEventListener('click', (e) => e.preventDefault());
+    await userEvent.click(screenParts.start);
+    expect(track).toHaveBeenCalledWith('class_game_teacher_start_clicked', {
+      from_page: '/en/education/boggle-for-the-classroom', lead: 'teacher',
+    });
+  });
+
+  it.each([
+    ['a "no sign-up" link', '/en/education/esl-word-games', new URL(QUICK_PLAY_PATH, 'http://x').search],
+    ['a student page', '/en/join/ABC123', ''],
+    ['a language switch on this screen', '/es/education/classroom-game', ''],
+  ])('puts the code box first after %s, with the teacher start still there', (_name, from, search) => {
+    const screenParts = arriveFrom(from, search);
+    expect(screenParts.h1).toBe('joinByCode.title');
+    expect(teacherFirst(screenParts)).toBe(false);
+    expect(JSON.stringify(track.mock.calls)).not.toContain('ABC123');
+  });
+
+  it.each([
+    ['/en/education/esl-word-games', true],
+    ['/en/join/ABC123', false],
+  ])('keeps the card order of someone from %s when they change the language', (from, teacherLeads) => {
+    expect(teacherFirst(arriveFrom(from))).toBe(teacherLeads);
+    cleanup();
+    window.history.replaceState(null, '', '/he/education/classroom-game');
+    render(<ClassroomGuestDemo />);
+    expect(teacherFirst({ start: screen.getByTestId('class-game-teacher-start') })).toBe(teacherLeads);
+  });
+
+  it('counts a submitted code with the page it came from', async () => {
+    const { input } = arriveFrom('/es/education/irregular-verbs-games');
+    await userEvent.type(input, 'abc123');
+    await userEvent.click(screen.getByTestId('guest-join-submit'));
+    expect(track).toHaveBeenCalledWith('class_game_code_submitted', {
+      from_page: '/es/education/irregular-verbs-games', lead: 'teacher', valid: true,
+    });
+    expect(mockPush).toHaveBeenCalledWith('/en/join/ABC123');
   });
 
   it('ends with the shared education footer, inside the scroll region and after the join form', () => {

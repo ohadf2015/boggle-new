@@ -6,7 +6,7 @@ HREFS
 /ja/education/classroom-game
 /ja/education/classroom-game
 /ja/education
-/ja/education/classroom-game
+/ja/education/classroom-game?join=1
 /ja/education/lists/topic/animals
 /ja/education/lists/topic/science
 /ja/education/lists/topic/math

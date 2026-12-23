@@ -11,6 +11,8 @@
  * the error's constructor name.
  */
 
+import { isAuthRateLimit } from '@/lib/education/guestStudent';
+
 export type JoinServerErrorStage =
   | 'guest_session_create'
   | 'service_role_missing'
@@ -26,6 +28,7 @@ export function classifyJoinServerError(stage: JoinServerErrorStage, err?: unkno
 
 function hintOf(err: unknown): string {
   if (err && typeof err === 'object') {
+    if (isAuthRateLimit(err)) return 'rate_limited';
     // PostgREST/pg errors are plain objects: { code: '57014', message, … }.
     const code = (err as { code?: unknown }).code;
     if (typeof code === 'string' && /^[0-9A-Za-z]{3,8}$/.test(code)) return code;
