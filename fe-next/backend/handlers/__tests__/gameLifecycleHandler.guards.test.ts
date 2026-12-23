@@ -28,6 +28,7 @@ const {
 
 vi.mock('../../../backend/utils/rateLimiter', () => ({
   checkRateLimit: vi.fn().mockReturnValue(true),
+  getIpFromSocket: vi.fn().mockReturnValue('203.0.113.9'),
   default: { checkRateLimit: vi.fn().mockReturnValue(true) },
 }));
 vi.mock('../../../backend/middleware/rateLimiterRedis', () => ({
@@ -218,11 +219,11 @@ describe('createGame on a non-classroom code', () => {
     expect(mockEmitError).not.toHaveBeenCalled();
   });
 
-  it('keeps seating a public host under the payload id, as before', async () => {
+  it('seats a signed-in public host under the verified account', async () => {
     mockGetClassroomGame.mockResolvedValue(null);
     const socket = createSocket('user-1');
 
-    await create(socket, { authUserId: 'user-1' });
+    await create(socket, { authUserId: 'someone-else' });
 
     expect(mockAddUserToGame).toHaveBeenCalledWith('CLS123', 'Host', 'sock-1', expect.objectContaining({ authUserId: 'user-1' }));
   });

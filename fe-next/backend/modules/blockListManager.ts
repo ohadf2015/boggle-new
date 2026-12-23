@@ -44,6 +44,7 @@ interface CacheEntry {
 
 const TABLE = 'blocked_entities';
 const REFRESH_TTL_MS = 30_000;
+const MAX_WAIT_MS = 1_000;
 
 const cache: Record<BlockType, Map<string, CacheEntry>> = {
   auth_user: new Map(),
@@ -140,7 +141,13 @@ export async function isBlocked(input: BlockCheckInput): Promise<BlockMatch | nu
   // Skip the (possibly DB-touching) freshness check entirely when there is
   // nothing to look up.
   if (!input.authUserId && !input.guestSessionId && !input.ip) return null;
-  await ensureFresh();
+  // A failing or hanging database never keeps a normal player out: the last known list decides.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([
+    ensureFresh().catch((err) => logger.warn('BLOCKLIST', `Failed to refresh blocklist: ${err}`)),
+    new Promise<void>((resolve) => { timer = setTimeout(resolve, MAX_WAIT_MS); }),
+  ]);
+  clearTimeout(timer);
   return isBlockedSync(input);
 }
 

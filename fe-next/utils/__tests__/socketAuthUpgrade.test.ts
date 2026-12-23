@@ -6,12 +6,12 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const listeners: Array<(event: string, session: { access_token?: string } | null) => void> = [];
+const listeners: Array<(event: string, session: { access_token?: string; user?: { id: string } } | null) => void> = [];
 const unsubscribe = vi.fn();
 vi.mock('@/utils/supabase/client', () => ({
   createClient: () => ({
     auth: {
-      onAuthStateChange: (fn: (event: string, session: { access_token?: string } | null) => void) => {
+      onAuthStateChange: (fn: (event: string, session: { access_token?: string; user?: { id: string } } | null) => void) => {
         listeners.push(fn);
         return { data: { subscription: { unsubscribe } } };
       },
@@ -23,32 +23,21 @@ import { shouldUpgradeSocketAuth, watchSocketAuthUpgrade } from '../socketAuthUp
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
+const connected = { socketConnected: true, handshakeUserId: 'ana', seated: false };
+
 describe('shouldUpgradeSocketAuth', () => {
-  it('re-handshakes a tokenless connected socket when a session is signed in', () => {
-    expect(
-      shouldUpgradeSocketAuth({ event: 'SIGNED_IN', token: 'jwt', socketConnected: true, handshakeHadToken: false })
-    ).toBe(true);
-  });
-
-  it('leaves a socket alone that already carried a token (token refreshes, refocus)', () => {
-    expect(
-      shouldUpgradeSocketAuth({ event: 'SIGNED_IN', token: 'jwt', socketConnected: true, handshakeHadToken: true })
-    ).toBe(false);
-  });
-
-  it('ignores events without a token and non sign-in events', () => {
-    expect(
-      shouldUpgradeSocketAuth({ event: 'SIGNED_IN', token: null, socketConnected: true, handshakeHadToken: false })
-    ).toBe(false);
-    expect(
-      shouldUpgradeSocketAuth({ event: 'TOKEN_REFRESHED', token: 'jwt', socketConnected: true, handshakeHadToken: false })
-    ).toBe(false);
-  });
-
-  it('does nothing for a socket that is not connected (its next handshake reads the token itself)', () => {
-    expect(
-      shouldUpgradeSocketAuth({ event: 'SIGNED_IN', token: 'jwt', socketConnected: false, handshakeHadToken: false })
-    ).toBe(false);
+  it.each([
+    ['a guest signs in', { event: 'SIGNED_IN', userId: 'ana', handshakeUserId: null }, true],
+    ['a guest in a room signs in', { event: 'SIGNED_IN', userId: 'ana', handshakeUserId: null, seated: true }, true],
+    ['somebody else signs in', { event: 'SIGNED_IN', userId: 'ben' }, true],
+    ['the person signs out', { event: 'SIGNED_OUT', userId: null }, true],
+    ['the same person comes back to the tab', { event: 'SIGNED_IN', userId: 'ana' }, false],
+    ['the same person gets a fresh token in a round', { event: 'TOKEN_REFRESHED', userId: 'ana', seated: true }, false],
+    ['a guest gets a sign-out event', { event: 'SIGNED_OUT', userId: null, handshakeUserId: null }, false],
+    ['the person signs out in a round', { event: 'SIGNED_OUT', userId: null, seated: true }, false],
+    ['the socket is down anyway', { event: 'SIGNED_IN', userId: 'ben', socketConnected: false }, false],
+  ])('when %s', (_, input, redials) => {
+    expect(shouldUpgradeSocketAuth({ ...connected, ...input })).toBe(redials);
   });
 });
 
@@ -65,24 +54,24 @@ describe('watchSocketAuthUpgrade', () => {
 
   it('given a guest socket, when the anonymous sign-in lands, then it reconnects so the server re-reads the handshake', async () => {
     const socket = liveSocket();
-    watchSocketAuthUpgrade(socket, () => false);
+    watchSocketAuthUpgrade(socket, () => null);
     await flush();
-    listeners[0]('SIGNED_IN', { access_token: 'anon-jwt' });
+    listeners[0]('SIGNED_IN', { access_token: 'anon-jwt', user: { id: 'ana' } });
     expect(socket.disconnect).toHaveBeenCalledTimes(1);
     expect(socket.connect).toHaveBeenCalledTimes(1);
   });
 
   it('does not bounce a socket that already verified', async () => {
     const socket = liveSocket();
-    watchSocketAuthUpgrade(socket, () => true);
+    watchSocketAuthUpgrade(socket, () => 'ana');
     await flush();
-    listeners[0]('SIGNED_IN', { access_token: 'jwt' });
+    listeners[0]('SIGNED_IN', { access_token: 'jwt', user: { id: 'ana' } });
     expect(socket.disconnect).not.toHaveBeenCalled();
   });
 
   it('stop() unsubscribes, even when called before the subscription resolved', async () => {
     const socket = liveSocket();
-    const stop = watchSocketAuthUpgrade(socket, () => false);
+    const stop = watchSocketAuthUpgrade(socket, () => null);
     stop();
     await flush();
     expect(unsubscribe).toHaveBeenCalledTimes(1);

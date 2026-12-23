@@ -5902,6 +5902,7 @@ const ja = {
     "tooManyAttempts": "連打しすぎ。少し待ってからもう一度どうぞ",
     "roomCreateTooSoon": "ルームを作ったばかりです。数秒後にもう一度どうぞ",
     "gameCodeExists": "そのコードは使用中。新しいのを選んでね",
+    "playerBlocked": "この端末またはアカウントはブロックされているため、対戦できません。間違いの場合はお問い合わせください。",
     "somethingWentWrong": "ちょっと休憩！",
     "unexpectedError": "ちょっとしたトラブル。でもゲームは無事だよ",
     "errorDetails": "詳細",

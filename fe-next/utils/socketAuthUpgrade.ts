@@ -1,6 +1,6 @@
 import { redialSocket } from '@/lib/multiplayer/redialSocket';
 /**
- * Re-handshake the shared socket when a session appears AFTER it connected.
+ * Re-handshake the shared socket when the signed-in account changes AFTER it connected.
  *
  * The server verifies the Supabase JWT once, at connect time
  * (`server/socketSetup.ts` → `socket.data.verifiedUserId`), and never again.
@@ -19,22 +19,27 @@ import { redialSocket } from '@/lib/multiplayer/redialSocket';
  */
 
 import logger from '@/utils/logger';
+import { getRejoinIntent } from '@/utils/socketRejoin';
 
 export interface SocketAuthUpgradeInput {
   event: string;
-  token?: string | null;
+  userId: string | null;
   socketConnected: boolean;
-  /** Whether the handshake the server holds for this socket carried a JWT. */
-  handshakeHadToken: boolean;
+  /** The account whose token this connection was opened with. */
+  handshakeUserId: string | null;
+  /** In a room: a seat already held by an account is finished as that account. */
+  seated: boolean;
 }
 
 export function shouldUpgradeSocketAuth({
   event,
-  token,
+  userId,
   socketConnected,
-  handshakeHadToken,
+  handshakeUserId,
+  seated,
 }: SocketAuthUpgradeInput): boolean {
-  return event === 'SIGNED_IN' && !!token && socketConnected && !handshakeHadToken;
+  if (!socketConnected || userId === handshakeUserId || (handshakeUserId && seated)) return false;
+  return event === 'SIGNED_IN' ? !!userId : event === 'SIGNED_OUT';
 }
 
 type UpgradableSocket = { connected: boolean; disconnect: () => unknown; connect: () => unknown };
@@ -42,7 +47,7 @@ type UpgradableSocket = { connected: boolean; disconnect: () => unknown; connect
 /** Subscribe to auth changes; returns a stop function. */
 export function watchSocketAuthUpgrade(
   socket: UpgradableSocket,
-  handshakeHadToken: () => boolean
+  handshakeUserId: () => string | null
 ): () => void {
   let stopped = false;
   let unsubscribe: (() => void) | undefined;
@@ -50,18 +55,19 @@ export function watchSocketAuthUpgrade(
   void import('@/utils/supabase/client')
     .then(({ createClient }) => {
       const { data } = createClient().auth.onAuthStateChange((event, session) => {
-        const token = (session as { access_token?: string } | null)?.access_token;
+        const userId = (session as { user?: { id?: string } } | null)?.user?.id ?? null;
         if (
           !shouldUpgradeSocketAuth({
             event,
-            token,
+            userId,
             socketConnected: socket.connected,
-            handshakeHadToken: handshakeHadToken(),
+            handshakeUserId: handshakeUserId(),
+            seated: !!getRejoinIntent(),
           })
         ) {
           return;
         }
-        logger.log('[SOCKET.IO] Session appeared on a guest socket — re-handshaking');
+        logger.log('[SOCKET.IO] The signed-in account changed — re-handshaking');
         socket.disconnect();
         redialSocket(socket);
       });

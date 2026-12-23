@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { classifyRoomError } from './roomErrorClassifier';
 
 describe('classifyRoomError', () => {
+  it('GIVEN a blocked player THEN blocked, whatever the moderator wrote as the reason', () => {
+    expect(classifyRoomError({ code: 'PLAYER_BLOCKED', message: 'offensive username' })).toBe('blocked');
+  });
+
   describe('classroom room not open yet (early joiner — wait, never bounce)', () => {
     it('classifies CLASSROOM_NOT_OPEN as notOpen, not gone', () => {
       expect(classifyRoomError({ code: 'CLASSROOM_NOT_OPEN', message: 'Your teacher has not opened the game yet' })).toBe('notOpen');
