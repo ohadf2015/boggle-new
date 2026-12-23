@@ -41,7 +41,7 @@ export function Party3dCard({ lang, t }: { lang: string; t: (key: string) => str
   return (
     <div ref={slot} data-testid="hp-party3d" className={show ? undefined : '-mt-5'}>
       {show ? (
-        <PressSurface asChild lip={5}>
+        <PressSurface asChild lip={4}>
           <Link
             href={`/${lang}/v2`}
             prefetch={false}
