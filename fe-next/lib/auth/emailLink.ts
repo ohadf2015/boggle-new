@@ -28,14 +28,6 @@ export function stashEmailLink(route: string): string {
   return `${path}?${params}`;
 }
 
-/** For the site's own one-time reload after a deploy, which must not cost the visitor their link. */
-export function restoreEmailLink(url: URL): void {
-  const held = (window as LinkWindow).__lcEmailLink;
-  if (!held) return;
-  url.searchParams.set('token_hash', held.tokenHash);
-  url.searchParams.set('type', held.type);
-}
-
 /** The server renders from the address; the browser has it in memory by then. */
 export function readEmailLink(search: URLSearchParams): EmailLink | null {
   const held = typeof window !== 'undefined' && search.has(EMAIL_LINK_MARK) ? (window as LinkWindow).__lcEmailLink : undefined;

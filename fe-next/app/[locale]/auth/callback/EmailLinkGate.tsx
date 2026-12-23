@@ -30,6 +30,8 @@ function Gate() {
     router.replace(authFailureHref((params?.locale as string) || defaultLocale, next, 'link_reloaded'));
   }, [lost, params, router, searchParams]);
 
+  useEffect(() => forgetEmailLink, []);
+
   useEffect(() => {
     if (waiting) trackGrowthEvent('auth_email_link_opened');
   }, [waiting]);

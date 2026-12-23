@@ -197,11 +197,11 @@ describe('hardNavigateCacheBust / stripChunkReloadParam', () => {
     expect(window.location.reload).not.toHaveBeenCalled();
   });
 
-  it('takes an unused sign-in link along', () => {
+  it('never puts an unused sign-in token back in the address', () => {
     (window as { __lcEmailLink?: unknown }).__lcEmailLink = { tokenHash: 'pkce_abc', type: 'email' };
     hardNavigateCacheBust(() => 1);
     delete (window as { __lcEmailLink?: unknown }).__lcEmailLink;
-    expect(String((window.location.replace as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0])).toContain('token_hash=pkce_abc&type=email');
+    expect(String((window.location.replace as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0])).not.toContain('pkce_abc');
   });
 
   it('strips the recovery param from the address bar after a clean boot', () => {

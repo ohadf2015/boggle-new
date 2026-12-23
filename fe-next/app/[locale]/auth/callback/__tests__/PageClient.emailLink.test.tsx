@@ -99,6 +99,15 @@ describe('auth callback: email link opened in another browser', () => {
     expect((window as { __lcEmailLink?: unknown }).__lcEmailLink).toBeUndefined();
   });
 
+  it('leaving without tapping Continue forgets the token', async () => {
+    query = 'email_link=1&next=%2Fen%2Fteacher';
+    (window as { __lcEmailLink?: unknown }).__lcEmailLink = { tokenHash: 'pkce_held', type: 'email' };
+    const page = render(<AuthCallbackPage />);
+    await screen.findByRole('button', { name: 'auth.callback.continueCta' });
+    page.unmount();
+    expect((window as { __lcEmailLink?: unknown }).__lcEmailLink).toBeUndefined();
+  });
+
   it('a reload while waiting goes back to sign-in with the reason', async () => {
     query = 'email_link=1&next=%2Fen%2Fteacher';
     render(<AuthCallbackPage />);
