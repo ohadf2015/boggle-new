@@ -10,6 +10,7 @@ import { HeScrabbleCrossLink } from '@/components/seo/HeScrabbleCrossLink';
 import { EnBoggleCrossLink } from '@/components/seo/EnBoggleCrossLink';
 import BoggleVsScrabblePageClient from './PageClient';
 import { contentByLocale } from './content';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const revalidate = 86400;
 
@@ -76,7 +77,7 @@ export default async function BoggleVsScrabblePage({ params }: PageProps) {
               <h3 className="font-neo-display text-lg font-black text-neo-lime underline decoration-2 underline-offset-4 group-hover:text-neo-white transition-colors">
                 Want online multiplayer Scrabble without waiting for turns?
               </h3>
-              <p className="mt-2 text-sm text-slate-300">LexiClash is the browser-based, real-time Scrabble alternative: 2-20 players, no download, no signup. See the full comparison →</p>
+              <p className="mt-2 text-sm text-slate-300">LexiClash is the browser-based, real-time Scrabble alternative: 2-{MAX_PLAYERS_PER_ROOM} players, no download, no signup. See the full comparison →</p>
             </Link>
           </aside>
           <EnBoggleCrossLink locale={locale} anchorVariant="blog" />

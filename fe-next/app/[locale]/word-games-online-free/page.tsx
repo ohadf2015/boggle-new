@@ -11,6 +11,7 @@ import {
   TileGrid,
 } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 
 interface PageProps {
@@ -56,11 +57,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 const faqs = [
   {
     q: 'What free word games can I play online without downloading?',
-    a: 'LexiClash offers 7+ word games you can play free in your browser: Classic mode (find words on a grid), Multiplayer battles (2-20+ players), Daily Word Wheel (daily puzzle everyone plays), Word Hunt (find target words), Blast mode (chain combos for high scores), Adventure mode (boss fights and upgrades), and Brain Training drills. All free, no download.',
+    a: `LexiClash offers 7+ word games you can play free in your browser: Classic mode (find words on a grid), Multiplayer battles (2-${MAX_PLAYERS_PER_ROOM} players), Daily Word Wheel (daily puzzle everyone plays), Word Hunt (find target words), Blast mode (chain combos for high scores), Adventure mode (boss fights and upgrades), and Brain Training drills. All free, no download.`,
   },
   {
     q: 'What are the best online word games for groups?',
-    a: 'LexiClash is ideal for groups — up to 20+ players can join a room via link or QR code. Everyone plays the same grid simultaneously in real-time. Perfect for parties, family game nights, classrooms, and team building. No accounts needed.',
+    a: `LexiClash is ideal for groups — up to ${MAX_PLAYERS_PER_ROOM} players can join a room via link or QR code. Everyone plays the same grid simultaneously in real-time. Perfect for parties, family game nights, classrooms, and team building. No accounts needed.`,
   },
   {
     q: 'Are these word games good for learning vocabulary?',

@@ -1,3 +1,5 @@
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export type ComparisonRowDef = {
   featureKey: string;
   lexi: string;
@@ -18,7 +20,7 @@ export function buildComparisonRows(
 // Wordle row defs (featureKey only identifiers; display values for en target)
 export const WORDLE_ROW_DEFS: readonly ComparisonRowDef[] = [
   { featureKey: 'gamesPerDay', lexi: 'Unlimited', competitor: '1' },
-  { featureKey: 'multiplayer', lexi: 'Real-time, 2-20+ players', competitor: 'None' },
+  { featureKey: 'multiplayer', lexi: `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, competitor: 'None' },
   { featureKey: 'gameType', lexi: 'Word-finding on grid', competitor: 'Letter guessing' },
   { featureKey: 'freeToPlay', lexi: 'Yes, fully free', competitor: 'Yes (part of NYT)' },
   { featureKey: 'noDownload', lexi: 'Yes', competitor: 'Yes' },

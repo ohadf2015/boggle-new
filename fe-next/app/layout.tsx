@@ -5,6 +5,7 @@ import { getAdSenseAccountMeta } from '@/lib/ads/adSensePolicy';
 import type { ReactNode } from 'react';
 import Script from 'next/script';
 import { LazyMotionRoot } from './LazyMotionRoot';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 // Check if this is a preview/staging environment (explicitly set or PR preview)
 // Only block indexing when NEXT_PUBLIC_IS_PREVIEW is explicitly true or when it's a PR preview
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
         default: 'Free Boggle Online — No Download | LexiClash',
         template: '%s | LexiClash',
     },
-    description: 'Play boggle online free — no download, no signup. Real-time word battles for 2–20+ players. Adventure mode, daily challenges, 6 languages. Start now →',
+    description: `Play boggle online free — no download, no signup. Real-time word battles for 2–${MAX_PLAYERS_PER_ROOM} players. Adventure mode, daily challenges, 6 languages. Start now →`,
     // Open Graph meta tags for social sharing (WhatsApp, Facebook, Discord, etc.)
     // These are essential for link previews when sharing root URLs like lexiclash.live?room=1234
     openGraph: {
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
         locale: 'en_US',
         url: 'https://www.lexiclash.live',
         title: 'Free Boggle Online — No Download | LexiClash',
-        description: 'Play boggle online free — no download, no signup. Real-time word battles for 2–20+ players. Adventure mode, daily challenges, 6 languages. Start now →',
+        description: `Play boggle online free — no download, no signup. Real-time word battles for 2–${MAX_PLAYERS_PER_ROOM} players. Adventure mode, daily challenges, 6 languages. Start now →`,
         siteName: 'LexiClash',
         images: [
             {

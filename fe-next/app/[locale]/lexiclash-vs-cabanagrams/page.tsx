@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckList, CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const revalidate = 86400;
 
@@ -123,7 +124,7 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
             ['Game mechanic', 'Shared grid, connect letters', 'Personal grid, build words'],
             ['Game modes', '30+', '1 main mode (Bananagrams-style)'],
             ['Solo vs AI', 'Yes, extensive solo + adventure', 'Yes, 3 difficulty tiers'],
-            ['Multiplayer', 'Real-time, 2-20+ players', 'Real-time, up to 4 players'],
+            ['Multiplayer', `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, 'Real-time, up to 4 players'],
             ['Languages', '5 (EN, HE, SV, JA, ES)', '11 (broad multilingual support)'],
             ['RTL support', 'Yes (Hebrew)', 'No'],
             ['Platforms', 'Web + Android app', 'Web-only'],

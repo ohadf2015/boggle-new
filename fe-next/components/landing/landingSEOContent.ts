@@ -6,6 +6,8 @@
  * which only resolves on the client.
  */
 
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export interface LandingSEOContent {
   whatIsTitle: string;
   whatIsContent: string;
@@ -43,9 +45,9 @@ const en: LandingSEOContent = {
   gameModes: [
     {
       title: 'Real-Time Multiplayer',
-      tag: '2-20 players',
+      tag: `2-${MAX_PLAYERS_PER_ROOM} players`,
       description:
-        'Compete head-to-head with 2-20 players simultaneously. Create a room, share the code, and play instantly.',
+        `Compete head-to-head with 2-${MAX_PLAYERS_PER_ROOM} players simultaneously. Create a room, share the code, and play instantly.`,
     },
     {
       title: 'Daily Challenges',
@@ -90,14 +92,14 @@ const en: LandingSEOContent = {
     { label: 'Any Device', detail: 'Phones, tablets, laptops, desktops — any modern browser, no app download needed.' },
     { label: 'Ages 6+', detail: 'Child-safety features built in. COPPA compliant with non-personalized ads for younger players.' },
     { label: 'Classrooms', detail: 'Teachers run multiplayer word battles as vocabulary drills. Used in schools across three continents.' },
-    { label: 'Friend Groups', detail: 'Host a party game with up to 20 players. Share a room code and compete in real-time.' },
+    { label: 'Friend Groups', detail: `Host a party game with up to ${MAX_PLAYERS_PER_ROOM} players. Share a room code and compete in real-time.` },
   ],
   gameModesTitle: 'Game Modes Explained',
   gameModesDetails: [
     {
       title: 'Multiplayer Rooms',
       content:
-        'Create a private room and share the code with up to 20 friends. Everyone sees the same letter grid and races to find words before time runs out. The player with the highest score wins. Perfect for parties, classrooms, and remote team-building.',
+        `Create a private room and share the code with up to ${MAX_PLAYERS_PER_ROOM} friends. Everyone sees the same letter grid and races to find words before time runs out. The player with the highest score wins. Perfect for parties, classrooms, and remote team-building.`,
     },
     {
       title: 'Single Player vs. Bots',
@@ -176,9 +178,9 @@ const he: LandingSEOContent = {
   gameModes: [
     {
       title: 'ריבוי משתתפים בזמן אמת',
-      tag: '2-20 שחקנים',
+      tag: `2-${MAX_PLAYERS_PER_ROOM} שחקנים`,
       description:
-        'התחרו פנים אל פנים עם 2-20 שחקנים בו-זמנית. צרו חדר, שתפו את הקוד ושחקו מיד.',
+        `התחרו פנים אל פנים עם 2-${MAX_PLAYERS_PER_ROOM} שחקנים בו-זמנית. צרו חדר, שתפו את הקוד ושחקו מיד.`,
     },
     {
       title: 'אתגרים יומיים',
@@ -229,7 +231,7 @@ const he: LandingSEOContent = {
     },
     {
       label: 'קבוצות חברים',
-      detail: 'ארגנו משחק מסיבה עם עד 20 שחקנים. שתפו קוד חדר והתחרו בזמן אמת.',
+      detail: `ארגנו משחק מסיבה עם עד ${MAX_PLAYERS_PER_ROOM} שחקנים. שתפו קוד חדר והתחרו בזמן אמת.`,
     },
   ],
   gameModesTitle: 'מצבי המשחק בהרחבה',
@@ -237,7 +239,7 @@ const he: LandingSEOContent = {
     {
       title: 'חדרי ריבוי משתתפים',
       content:
-        'צרו חדר פרטי ושתפו את הקוד עם עד 20 חברים. כולם רואים את אותה רשת אותיות ומתחרים למצוא מילים לפני שהזמן נגמר. השחקן עם הניקוד הגבוה ביותר מנצח. מושלם למסיבות, כיתות ובנייה משותפת מרחוק.',
+        `צרו חדר פרטי ושתפו את הקוד עם עד ${MAX_PLAYERS_PER_ROOM} חברים. כולם רואים את אותה רשת אותיות ומתחרים למצוא מילים לפני שהזמן נגמר. השחקן עם הניקוד הגבוה ביותר מנצח. מושלם למסיבות, כיתות ובנייה משותפת מרחוק.`,
     },
     {
       title: 'שחקן יחיד נגד בוטים',
@@ -316,9 +318,9 @@ const sv: LandingSEOContent = {
   gameModes: [
     {
       title: 'Multiplayer i realtid',
-      tag: '2-20 spelare',
+      tag: `2-${MAX_PLAYERS_PER_ROOM} spelare`,
       description:
-        'Tävla mot 2-20 spelare samtidigt. Skapa ett rum, dela koden och spela direkt.',
+        `Tävla mot 2-${MAX_PLAYERS_PER_ROOM} spelare samtidigt. Skapa ett rum, dela koden och spela direkt.`,
     },
     {
       title: 'Dagliga utmaningar',
@@ -369,7 +371,7 @@ const sv: LandingSEOContent = {
     },
     {
       label: 'Kompisgäng',
-      detail: 'Håll ett sällskapsspel med upp till 20 spelare. Dela en rumskod och tävla i realtid.',
+      detail: `Håll ett sällskapsspel med upp till ${MAX_PLAYERS_PER_ROOM} spelare. Dela en rumskod och tävla i realtid.`,
     },
   ],
   gameModesTitle: 'Spellägena förklarade',
@@ -377,7 +379,7 @@ const sv: LandingSEOContent = {
     {
       title: 'Multiplayerrum',
       content:
-        'Skapa ett privat rum och dela koden med upp till 20 vänner. Alla ser samma bokstavsnät och tävlar om att hitta ord innan tiden tar slut. Spelaren med högst poäng vinner. Perfekt för fester, klassrum och teambuilding på distans.',
+        `Skapa ett privat rum och dela koden med upp till ${MAX_PLAYERS_PER_ROOM} vänner. Alla ser samma bokstavsnät och tävlar om att hitta ord innan tiden tar slut. Spelaren med högst poäng vinner. Perfekt för fester, klassrum och teambuilding på distans.`,
     },
     {
       title: 'Enspelarläge mot bottar',
@@ -456,9 +458,9 @@ const ja: LandingSEOContent = {
   gameModes: [
     {
       title: 'リアルタイムマルチプレイ',
-      tag: '2〜20人',
+      tag: `2〜${MAX_PLAYERS_PER_ROOM}人`,
       description:
-        '2〜20人で同時に対戦。ルームを作ってコードをシェアすれば、すぐに始められる。',
+        `2〜${MAX_PLAYERS_PER_ROOM}人で同時に対戦。ルームを作ってコードをシェアすれば、すぐに始められる。`,
     },
     {
       title: 'デイリーチャレンジ',
@@ -509,7 +511,7 @@ const ja: LandingSEOContent = {
     },
     {
       label: '友達グループで',
-      detail: '最大20人でパーティーゲーム。ルームコードをシェアしてリアルタイム対戦。',
+      detail: `最大${MAX_PLAYERS_PER_ROOM}人でパーティーゲーム。ルームコードをシェアしてリアルタイム対戦。`,
     },
   ],
   gameModesTitle: 'ゲームモード解説',
@@ -517,7 +519,7 @@ const ja: LandingSEOContent = {
     {
       title: 'マルチプレイヤールーム',
       content:
-        'プライベートルームを作って最大20人の友達とコードをシェア。全員が同じレターグリッドを見て、時間内に単語を探す競争。最高得点のプレイヤーが勝利。パーティー、教室、リモートチームビルディングに最適。',
+        `プライベートルームを作って最大${MAX_PLAYERS_PER_ROOM}人の友達とコードをシェア。全員が同じレターグリッドを見て、時間内に単語を探す競争。最高得点のプレイヤーが勝利。パーティー、教室、リモートチームビルディングに最適。`,
     },
     {
       title: 'ソロ対Bot',
@@ -596,9 +598,9 @@ const es: LandingSEOContent = {
   gameModes: [
     {
       title: 'Multijugador en tiempo real',
-      tag: '2-20 jugadores',
+      tag: `2-${MAX_PLAYERS_PER_ROOM} jugadores`,
       description:
-        'Compite cara a cara con 2-20 jugadores simultáneamente. Crea una sala, comparte el código y juega al instante.',
+        `Compite cara a cara con 2-${MAX_PLAYERS_PER_ROOM} jugadores simultáneamente. Crea una sala, comparte el código y juega al instante.`,
     },
     {
       title: 'Desafíos diarios',
@@ -649,7 +651,7 @@ const es: LandingSEOContent = {
     },
     {
       label: 'Grupos de amigos',
-      detail: 'Organiza un juego de fiesta con hasta 20 jugadores. Comparte un código de sala y compite en tiempo real.',
+      detail: `Organiza un juego de fiesta con hasta ${MAX_PLAYERS_PER_ROOM} jugadores. Comparte un código de sala y compite en tiempo real.`,
     },
   ],
   gameModesTitle: 'Los modos de juego explicados',
@@ -657,7 +659,7 @@ const es: LandingSEOContent = {
     {
       title: 'Salas multijugador',
       content:
-        'Crea una sala privada y comparte el código con hasta 20 amigos. Todos ven la misma cuadrícula de letras y compiten por encontrar palabras antes de que se acabe el tiempo. El jugador con más puntos gana. Perfecto para fiestas, aulas y team building remoto.',
+        `Crea una sala privada y comparte el código con hasta ${MAX_PLAYERS_PER_ROOM} amigos. Todos ven la misma cuadrícula de letras y compiten por encontrar palabras antes de que se acabe el tiempo. El jugador con más puntos gana. Perfecto para fiestas, aulas y team building remoto.`,
     },
     {
       title: 'Un jugador contra bots',
@@ -736,9 +738,9 @@ const ru: LandingSEOContent = {
   gameModes: [
     {
       title: 'Многопользовательская игра в реальном времени',
-      tag: '2-20 игроков',
+      tag: `2-${MAX_PLAYERS_PER_ROOM} игроков`,
       description:
-        'Соревнуйтесь с 2-20 игроками одновременно. Создайте комнату, поделитесь кодом и начните игру мгновенно.',
+        `Соревнуйтесь с 2-${MAX_PLAYERS_PER_ROOM} игроками одновременно. Создайте комнату, поделитесь кодом и начните игру мгновенно.`,
     },
     {
       title: 'Ежедневные испытания',
@@ -789,7 +791,7 @@ const ru: LandingSEOContent = {
     },
     {
       label: 'Группы друзей',
-      detail: 'Организуйте игру для вечеринки с до 20 игроками. Поделитесь кодом комнаты и соревнуйтесь в реальном времени.',
+      detail: `Организуйте игру для вечеринки с до ${MAX_PLAYERS_PER_ROOM} игроками. Поделитесь кодом комнаты и соревнуйтесь в реальном времени.`,
     },
   ],
   gameModesTitle: 'Описание режимов игры',
@@ -797,7 +799,7 @@ const ru: LandingSEOContent = {
     {
       title: 'Многопользовательские комнаты',
       content:
-        'Создайте приватную комнату и поделитесь кодом с до 20 друзьями. Все видят одну и ту же сетку букв и гонят найти слова до конца времени. Игрок с наибольшим количеством очков побеждает. Идеально для вечеринок, школ и командного строительства на расстоянии.',
+        `Создайте приватную комнату и поделитесь кодом с до ${MAX_PLAYERS_PER_ROOM} друзьями. Все видят одну и ту же сетку букв и гонят найти слова до конца времени. Игрок с наибольшим количеством очков побеждает. Идеально для вечеринок, школ и командного строительства на расстоянии.`,
     },
     {
       title: 'Одиночная игра против ботов',

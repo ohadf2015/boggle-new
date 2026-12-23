@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 const SUPPORTED_LOCALES = new Set(['en', 'he', 'sv', 'ja', 'es']);
 const SITE_ORIGIN = 'https://www.lexiclash.live';
@@ -46,7 +47,7 @@ export function VideoGameJsonLd(props: VideoGameJsonLdProps = {}): ReactNode {
         numberOfPlayers: {
             '@type': 'QuantitativeValue',
             minValue: numberOfPlayers?.minValue ?? 1,
-            maxValue: numberOfPlayers?.maxValue ?? 20,
+            maxValue: numberOfPlayers?.maxValue ?? MAX_PLAYERS_PER_ROOM,
         },
         playMode: playMode ?? ['SinglePlayer', 'MultiPlayer', 'CoOp'],
         inLanguage: isModeScoped ? lang : ['en', 'he', 'sv', 'ja', 'es', 'ru'],

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Prose, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const dynamic = 'force-dynamic';
 
@@ -126,7 +127,7 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
             ['Core mechanic', 'Find unlimited words per round', 'Swipe words, rack combos & multipliers'],
             ['Attack system', 'No (pure word-finding)', 'Yes (fog, tornado, freeze, mirror)'],
             ['Game modes', '30+', '1 main mode + daily'],
-            ['Multiplayer', 'Real-time, 2-20+ players', 'Real-time, 1v1 or teams'],
+            ['Multiplayer', `Real-time, 2-${MAX_PLAYERS_PER_ROOM} players`, 'Real-time, 1v1 or teams'],
             ['Solo gameplay', 'Extensive (adventure, drills, daily)', 'Minimal (daily streak only)'],
             ['Languages', '5 (EN, HE, SV, JA, ES)', '1 (English)'],
             ['RTL support', 'Yes (Hebrew)', 'No'],

@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { SIGNED_IN_HINT_SCRIPT } from '@/components/multiplayer/entry/signedInHint';
 import MultiplayerPageClient from './PageClient';
 import { SUPPORTED_LOCALES } from '@/lib/localeResolution';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const revalidate = 3600;
 
@@ -79,7 +80,7 @@ export default async function MultiplayerPage({ params }: { params: Promise<{ lo
         name={content.title}
         description={content.description}
         playMode="MultiPlayer"
-        numberOfPlayers={{ minValue: 2, maxValue: 8 }}
+        numberOfPlayers={{ minValue: 2, maxValue: MAX_PLAYERS_PER_ROOM }}
       />
       <BreadcrumbJsonLd
         items={[

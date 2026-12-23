@@ -4,6 +4,7 @@ import { ComparisonLanding } from '@/components/landing/comparison/ComparisonLan
 import { englishComparisonRedirect } from '@/lib/comparison/enOnlyRedirect';
 import { loadTranslation } from '@/translations/loadTranslation';
 import { buildComparisonRows, WORDLE_ROW_DEFS } from '@/lib/comparison/comparisonTable';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,7 +65,7 @@ const faqs = [
   },
   {
     q: 'Does LexiClash have multiplayer?',
-    a: `Yep — real-time, same board, same timer, 2 to 20+ players. You make a room, share a link, and everyone races to find words simultaneously. It gets loud. Wordle is strictly a solo experience (sharing your colored squares on Twitter doesn't count).`,
+    a: `Yep — real-time, same board, same timer, 2 to ${MAX_PLAYERS_PER_ROOM} players. You make a room, share a link, and everyone races to find words simultaneously. It gets loud. Wordle is strictly a solo experience (sharing your colored squares on Twitter doesn't count).`,
   },
   {
     q: 'Is LexiClash actually free?',

@@ -14,6 +14,7 @@ import {
   TileGrid,
 } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -223,7 +224,7 @@ const gameModes = [
 ] as const;
 
 const bestForBuckets = [
-  { tag: 'PARTIES', title: 'Best for parties & groups', desc: '20+ players in one room. Share a QR, everyone plays at once. No app, no setup.', cta: 'Start a party room', href: 'multiplayer', color: 'pink' },
+  { tag: 'PARTIES', title: 'Best for parties & groups', desc: `Up to ${MAX_PLAYERS_PER_ROOM} players in one room. Share a QR, everyone plays at once. No app, no setup.`, cta: 'Start a party room', href: 'multiplayer', color: 'pink' },
   { tag: 'CLASSROOMS', title: 'Best for classrooms', desc: 'Vocabulary duels, custom word lists, teacher dashboard. Free, no student accounts needed.', cta: 'Open Education', href: 'education', color: 'lime' },
   { tag: 'FAMILY', title: 'Best for family game night', desc: 'Phone + tablet + TV — same game everywhere. Works for ages 6+, all skill levels.', cta: 'Play with family', href: 'multiplayer', color: 'cyan' },
   { tag: 'ASYNC', title: 'Best as a Words With Friends replacement', desc: 'Daily challenges keep the streak alive. Fast 2-min sessions instead of days of waiting.', cta: 'Try Daily', href: 'daily', color: 'lime' },
@@ -233,7 +234,7 @@ const bestForBuckets = [
 
 const whySwitch = [
   { title: 'No more waiting', desc: 'Everyone plays the grid simultaneously. Match takes 2-3 minutes, not 3 days.' },
-  { title: '20+ players, not 2', desc: 'Built for groups: parties, classrooms, family nights, team building.' },
+  { title: `Up to ${MAX_PLAYERS_PER_ROOM} players, not 2`, desc: 'Built for groups: parties, classrooms, family nights, team building.' },
   { title: 'Zero downloads', desc: 'Open a browser. Send a link. Friends join instantly. No app store.' },
   { title: '6 languages', desc: 'English, Hebrew (RTL), Swedish, Japanese, Spanish, Russian — full dictionaries.' },
   { title: 'No pay-to-win', desc: 'Skill wins, not wallet. Optional cosmetics never affect competitive play.' },
@@ -397,7 +398,7 @@ export default async function WordsWithFriendsAlternativePage({ params }: PagePr
           columns={4}
           items={[
             { href: 'best-online-word-games', tag: 'GUIDE', title: 'Best Word Games 2026', desc: '9 games ranked, honest pros & cons' },
-            { href: 'scrabble-alternative-online', tag: 'ALT', title: 'Scrabble Alternative Online', desc: 'Real-time, browser, 2-20 players' },
+            { href: 'scrabble-alternative-online', tag: 'ALT', title: 'Scrabble Alternative Online', desc: `Real-time, browser, 2-${MAX_PLAYERS_PER_ROOM} players` },
             { href: 'lexiclash-vs-wordle', tag: 'VS', title: 'LexiClash vs Wordle', desc: 'Unlimited play vs 1 puzzle/day' },
             { href: 'lexiclash-vs-scrabble', tag: 'VS', title: 'LexiClash vs Scrabble', desc: 'Real-time vs turn-based' },
             { href: 'competitive-word-games', tag: 'GUIDE', title: 'Competitive Word Games', desc: 'Leaderboards, tiers and monthly seasons' },

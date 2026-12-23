@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 type AnchorVariant = 'words' | 'anagram' | 'leaderboard' | 'home';
 
@@ -18,7 +19,7 @@ const ANCHORS: Record<AnchorVariant, { text: string; tagline: string }> = {
   },
   leaderboard: {
     text: 'Tävla i Scrabble online på svenska — globala topplistor',
-    tagline: 'Dagliga, veckovisa och alltime-rankningar. Gratis multiplayer för 2-20 spelare.',
+    tagline: `Dagliga, veckovisa och alltime-rankningar. Gratis multiplayer för 2-${MAX_PLAYERS_PER_ROOM} spelare.`,
   },
   home: {
     text: 'Spela Scrabble Online Svenska Gratis',

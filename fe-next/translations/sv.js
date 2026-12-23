@@ -4990,8 +4990,8 @@ const sv = {
       "ogTitle": "LexiClash priser för lärare",
       "ogDescription": "Gratis för upp till 3 klasser med 50 elever. Teacher Pro: 9 $/månad, 14 dagar gratis."
     },
-    "title": "LexiClash — Scrabble-Alternativ på Svenska, 2-20 Spelare, Gratis Online",
-    "description": "Scrabble-alternativ på svenska: 2-20 spelare i realtid, 8 spellägen, 10 000+ svenska ord, ingen nedladdning. Skapa rum, dela länken med vänner, tävla direkt i webbläsaren. Gratis!",
+    "title": "LexiClash — Scrabble-Alternativ på Svenska, 2-50 Spelare, Gratis Online",
+    "description": "Scrabble-alternativ på svenska: 2-50 spelare i realtid, 8 spellägen, 10 000+ svenska ord, ingen nedladdning. Skapa rum, dela länken med vänner, tävla direkt i webbläsaren. Gratis!",
     "keywords": "multiplayer ordspel, realtids ordspel, online ordstrid, festspel, tävlings ordspel, snabbt ordspel, ordpussel multiplayer, alias spel, kahoot alternativ, familjespelkväll, festspel, teambuilding, ordtävling, live ordspel, ordrace, ordförrådsspel, gratis onlinespel, alfapet online gratis, ordspel utan nedladdning, ordspel för fester, dagligt ordpussel, ordlek med vänner, ordäventyr spel",
     "ogTitle": "LexiClash - Snabbt Multiplayer Ordspel | Tävla i Realtid",
     "ogDescription": "🎮 Tävla mot vänner i spännande ordstrider i realtid! ⚡ Hitta ord snabbt, överträffa motståndarna, klättra på topplistan 🔥 Perfekt för fester och spelkvällar. Spela gratis!",
@@ -5053,10 +5053,10 @@ const sv = {
       "ogDescription": "Gissa dagens ord på svenska — 10 försök, gratis utan konto. Samma bräde för alla!"
     },
     "multiplayer": {
-      "title": "Scrabble Online på Svenska — 2-20 Spelare, 8 Spellägen, Gratis | LexiClash",
-      "description": "Scrabble-alternativ på svenska: 2-20 spelare i realtid, 8 spellägen, 10 000+ svenska ord, ingen nedladdning. Skapa rum, dela länken, tävla direkt i webbläsaren. Gratis!",
-      "ogTitle": "Scrabble Online på Svenska — 2-20 Spelare, Gratis",
-      "ogDescription": "Scrabble-alternativ i realtid ⚡ 2-20 spelare, 8 lägen. Skapa rum, dela länken, tävla. Gratis i webbläsaren!"
+      "title": "Scrabble Online på Svenska — 2-50 Spelare, 8 Spellägen, Gratis | LexiClash",
+      "description": "Scrabble-alternativ på svenska: 2-50 spelare i realtid, 8 spellägen, 10 000+ svenska ord, ingen nedladdning. Skapa rum, dela länken, tävla direkt i webbläsaren. Gratis!",
+      "ogTitle": "Scrabble Online på Svenska — 2-50 Spelare, Gratis",
+      "ogDescription": "Scrabble-alternativ i realtid ⚡ 2-50 spelare, 8 lägen. Skapa rum, dela länken, tävla. Gratis i webbläsaren!"
     },
     "about": {
       "title": "Om LexiClash - Vårt Uppdrag, Berättelse & Team",
@@ -10818,7 +10818,7 @@ const sv = {
       "whatIsShort": "Gratis multiplayer-ordstrider i din webbläsare. Hitta ord, bygg kombos, krossa dina vänner. Inga nedladdningar, ingen registrering.",
       "featuresTitle": "Därför älskar spelare LexiClash",
       "feature1Title": "Multiplayer i realtid",
-      "feature1Desc": "Tävla mot 2-20 spelare samtidigt. Skapa ett rum, dela koden och börja spela direkt.",
+      "feature1Desc": "Tävla mot 2-50 spelare samtidigt. Skapa ett rum, dela koden och börja spela direkt.",
       "feature2Title": "Dagliga utmaningar",
       "feature2Desc": "Samma pussel för alla världen över, varje dag. Håll igång din svit och skicka resultatet till kompisarna för att se vem som klarade sig bäst.",
       "feature3Title": "Äventyrsläge",
@@ -10826,7 +10826,7 @@ const sv = {
       "feature4Title": "6 språk",
       "feature4Desc": "Spela på engelska, hebreiska, svenska, japanska, spanska eller ryska. Byt när som helst och utmana vänner på olika språk.",
       "feature4TitleShort": "Blast-läge",
-      "modeTagMultiplayer": "2-20 spelare",
+      "modeTagMultiplayer": "2-50 spelare",
       "modeTagDaily": "Nytt pussel varje dag",
       "modeTagAdventure": "70 nivåer",
       "modeTagBlast": "Kedjereaktioner",
@@ -10846,7 +10846,7 @@ const sv = {
       "whoCanPlayTitle": "Vem kan spela?",
       "whoCanPlayContent": "LexiClash är gjort för alla, från vardagsspelare som söker en rolig paus till tävlingsinriktade ordspelsentusiaster som jagar topplaceringar. Spelet fungerar på alla enheter med webbläsare: mobiler, surfplattor, laptops och stationära datorer. Inga nedladdningar, ingen registrering krävs för att börja spela. Spelare från 6 år kan njuta av spelet, med inbyggda barnsäkerhetsfunktioner. Oavsett om du är en elev som förbättrar ordförrådet, en lärare som kör ordstrider i klassrummet, eller en grupp vänner som söker ett partyspel, anpassar sig LexiClash efter din takt.",
       "gameModesTitle": "Spellägen förklarade",
-      "gameModesMultiplayer": "Multiplayerrum: skapa ett privat rum och dela koden med upp till 20 vänner. Alla ser samma bokstavsrutnät och tävlar om att hitta ord innan tiden tar slut. Spelaren med högst poäng vinner. Perfekt för fester, klassrum och teambuilding på distans.",
+      "gameModesMultiplayer": "Multiplayerrum: skapa ett privat rum och dela koden med upp till 50 vänner. Alla ser samma bokstavsrutnät och tävlar om att hitta ord innan tiden tar slut. Spelaren med högst poäng vinner. Perfekt för fester, klassrum och teambuilding på distans.",
       "gameModesSingle": "Enspelare mot bottar: öva på att hitta ord mot AI-motståndare med varierande svårighetsgrad. Slå personliga rekord, samla prestationer och skärp din strategi utan pressen av live-tävling.",
       "gameModesDaily": "Daglig utmaning: ett nytt pussel varje dag, identiskt för alla spelare världen över. Slutför det för att hålla din svit igång och jämför ditt resultat med det globala communityt. Dela ditt resultat med kompisarna och utmana dem att slå det.",
       "gameModesAdventure": "Äventyrsläge: res genom 10 temavärldar med 70 nivåer som blir allt svårare. Varje värld lägger till en ny regel, som dimma som döljer brädet eller bomber som måste desarmeras. Besegra bossar med ordkraft och lås upp nya världar allt eftersom du avancerar.",

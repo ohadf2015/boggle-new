@@ -1,3 +1,5 @@
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export const layoutTranslations: Record<string, any> = {
   "en": {
     "direction": "ltr",
@@ -61,9 +63,9 @@ export const layoutTranslations: Record<string, any> = {
       },
       "multiplayer": {
         "title": "Free Multiplayer Word Game Online With Friends — No Download",
-        "description": "Free multiplayer word game — no download, no signup. Like Words With Friends but everyone plays at once. Host real-time rooms for 2–20+ players. Play now!",
+        "description": `Free multiplayer word game — no download, no signup. Like Words With Friends but everyone plays at once. Host real-time rooms for 2–${MAX_PLAYERS_PER_ROOM} players. Play now!`,
         "ogTitle": "Free Multiplayer Word Game Online — Play With Friends | LexiClash",
-        "ogDescription": "Words With Friends alternative — everyone plays at once! Host rooms, invite 2-20+ friends, compete in live word battles. Free, no download!"
+        "ogDescription": `Words With Friends alternative — everyone plays at once! Host rooms, invite 2-${MAX_PLAYERS_PER_ROOM} friends, compete in live word battles. Free, no download!`
       },
       "about": {
         "title": "About LexiClash — Free Word Game Story & Mission",
@@ -172,9 +174,9 @@ export const layoutTranslations: Record<string, any> = {
       },
       "multiplayer": {
         "title": "משחק מילים עם חברים — מרובה משתתפים חינם בעברית",
-        "description": "משחקי מילים עם חברים בזמן אמת! לקסיקלאש הוא משחק מילים מרובה משתתפים בעברית — כמו בוגל וסקראבל אבל כולם משחקים ביחד. צרו חדר, שלחו לינק, 2-20+ שחקנים. 10,000+ מילים בעברית, ללא הורדה, מושלם למסיבות וערבי משפחה.",
+        "description": `משחקי מילים עם חברים בזמן אמת! לקסיקלאש הוא משחק מילים מרובה משתתפים בעברית — כמו בוגל וסקראבל אבל כולם משחקים ביחד. צרו חדר, שלחו לינק, 2-${MAX_PLAYERS_PER_ROOM} שחקנים. 10,000+ מילים בעברית, ללא הורדה, מושלם למסיבות וערבי משפחה.`,
         "ogTitle": "משחקי מילים עם חברים — מרובה משתתפים בעברית | לקסיקלאש",
-        "ogDescription": "משחק מילים עם חברים בזמן אמת! צרו חדר ← שלחו לינק ← התחרו ב-2 עד 20+ שחקנים. חינם, ללא הורדה! 🇮🇱"
+        "ogDescription": `משחק מילים עם חברים בזמן אמת! צרו חדר ← שלחו לינק ← התחרו ב-2 עד ${MAX_PLAYERS_PER_ROOM} שחקנים. חינם, ללא הורדה! 🇮🇱`
       },
       "about": {
         "title": "אודות - הסיפור והמשימה שלנו",
@@ -616,9 +618,9 @@ export const layoutTranslations: Record<string, any> = {
       },
       "multiplayer": {
         "title": "Бесплатная многопользовательская словесная игра онлайн с друзьями — без скачивания",
-        "description": "Играй в лучшую бесплатную многопользовательскую словесную игру онлайн с друзьями! Как Words With Friends, но все играют одновременно. Создай комнаты реального времени для 2-20+ игроков, соревнуйся живо, покорай рейтинг лидеров. Без скачивания, без регистрации — идеально для вечеринок, вечеров настольных игр и словесных боев онлайн с друзьями.",
+        "description": `Играй в лучшую бесплатную многопользовательскую словесную игру онлайн с друзьями! Как Words With Friends, но все играют одновременно. Создай комнаты реального времени для 2-${MAX_PLAYERS_PER_ROOM} игроков, соревнуйся живо, покорай рейтинг лидеров. Без скачивания, без регистрации — идеально для вечеринок, вечеров настольных игр и словесных боев онлайн с друзьями.`,
         "ogTitle": "Бесплатная многопользовательская словесная игра онлайн — играй с друзьями | LexiClash",
-        "ogDescription": "Альтернатива Words With Friends — все играют одновременно! Создавай комнаты, приглашай 2-20+ друзей, соревнуйся в реальных словесных боях. Бесплатно, без скачивания!"
+        "ogDescription": `Альтернатива Words With Friends — все играют одновременно! Создавай комнаты, приглашай 2-${MAX_PLAYERS_PER_ROOM} друзей, соревнуйся в реальных словесных боях. Бесплатно, без скачивания!`
       },
       "about": {
         "title": "О нас — наша история и миссия",

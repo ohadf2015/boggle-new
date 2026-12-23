@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ComparisonLanding } from '@/components/landing/comparison/ComparisonLanding';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const dynamic = 'force-dynamic';
 
@@ -111,7 +112,7 @@ export default async function LexiClashVsScrabblePage({ params }: PageProps) {
           ['Pay-to-win', 'No', 'Yes (Word Radar, Swap+)'],
           ['Game speed', '60-180 sec rounds', 'Hours or days per game'],
           ['Multiplayer type', 'Real-time simultaneous', 'Turn-based'],
-          ['Players per game', '2-20+', '2'],
+          ['Players per game', `2-${MAX_PLAYERS_PER_ROOM}`, '2'],
           ['No download needed', 'Yes (runs in browser)', 'No (app required)'],
           ['Languages', '5', '1'],
           ['Adventure mode', 'Yes, 100+ levels', 'No'],

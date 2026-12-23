@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckList, CompareTable, CtaBand, FaqList, LandingButton, LandingHero, LandingPage, LinkPills, Section, TileGrid } from '@/components/landing/kit';
 import { LANDING_ART } from '@/components/landing/kit/art';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,7 +58,7 @@ const faqs = [
     },
     {
         q: '¿Cuántos jugadores pueden jugar a LexiClash a la vez?',
-        a: 'De 2 a 20+ jugadores en la misma sala. Apalabrados está limitado a 2 jugadores por partida. LexiClash está pensado para fiestas, aulas, equipos remotos y reuniones familiares — todos en la misma cuadrícula al mismo tiempo.',
+        a: `De 2 a ${MAX_PLAYERS_PER_ROOM} jugadores en la misma sala. Apalabrados está limitado a 2 jugadores por partida. LexiClash está pensado para fiestas, aulas, equipos remotos y reuniones familiares — todos en la misma cuadrícula al mismo tiempo.`,
     },
     {
         q: '¿Necesito descargar una aplicación?',
@@ -122,7 +123,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
         artTone="yellow"
         more={
           <p>
-            LexiClash es algo distinto: sincronizado en tiempo real, 2-20+ jugadores en la misma cuadrícula al mismo tiempo, una partida completa en 60 segundos. Ambos son gratis. Ambos son aptos para navegador. Pero la sensación de juego es completamente diferente. Aquí está la comparación honesta para fans hispanohablantes.
+            LexiClash es algo distinto: sincronizado en tiempo real, 2-{MAX_PLAYERS_PER_ROOM} jugadores en la misma cuadrícula al mismo tiempo, una partida completa en 60 segundos. Ambos son gratis. Ambos son aptos para navegador. Pero la sensación de juego es completamente diferente. Aquí está la comparación honesta para fans hispanohablantes.
           </p>
         }
       >
@@ -135,7 +136,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
           rows={[
             ['Ritmo de juego', 'Tiempo real (sincrónico)', 'Por turnos (días)'],
             ['Duración por partida', '~60 segundos', 'Días o semanas'],
-            ['Jugadores por sala', '2 a 20+', '2 (fijo)'],
+            ['Jugadores por sala', `2 a ${MAX_PLAYERS_PER_ROOM}`, '2 (fijo)'],
             ['Mecánica de juego', 'Cuadrícula compartida, conectar letras', 'Tablero estilo Scrabble por turnos'],
             ['Diccionario español', 'Alineado con RAE', 'RAE'],
             ['Cuenta requerida', 'No (opcional)', 'Sí'],
@@ -175,7 +176,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
           variant="paper"
           items={[
             { title: 'Desafío Diario Estilo Wordle', body: 'Word Hunt Survival y Daily Buzz — puzles diarios globales con resultados para compartir y seguimiento de rachas. Apalabrados no tiene formato diario equivalente.' },
-            { title: 'Multijugador Para 20+ Personas', body: 'Crea una sala, comparte el código, mete a toda la clase o toda la fiesta a la vez en la misma cuadrícula. Apalabrados se limita a 1 contra 1.' },
+            { title: `Multijugador Para Hasta ${MAX_PLAYERS_PER_ROOM} Personas`, body: 'Crea una sala, comparte el código, mete a toda la clase o toda la fiesta a la vez en la misma cuadrícula. Apalabrados se limita a 1 contra 1.' },
             { title: 'Modo Aula Para Profesores', body: 'Listas de vocabulario propias del programa, duelos léxicos, panel docente con progreso. Completamente gratis sin registro de alumnos. No existe en Apalabrados.' },
             { title: 'Gimnasio Mental: 4 ejercicios de un minuto', body: 'Velocidad, memoria, atención y vocabulario raro, en rondas de 60 segundos. Apalabrados no tiene nada parecido.' },
             { title: 'Cobertura Hispanoamericana', body: 'Hreflang configurado para España, México, Argentina, Colombia y EE. UU. hispanohablante. El diccionario acepta variantes ibéricas y latinoamericanas.' },
@@ -238,7 +239,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
               Apalabrados es un excelente juego por turnos — el clásico hispanohablante desde 2012. Si te gusta el estilo Scrabble pausado y táctico contra un rival concreto, no hay mejor opción. La gran base de jugadores y el matchmaking pulido son ventajas reales.
             </p>
             <p>
-              LexiClash es para quien quiere la misma diversión léxica pero en formato más rápido: partidas síncronas de 60 segundos, 2-20+ jugadores en la misma sala, sin descargas, modo aula, desafío diario. No es un reemplazo de Apalabrados — es un complemento para otros momentos. Apalabrados con el café de la mañana, LexiClash en la fiesta.
+              LexiClash es para quien quiere la misma diversión léxica pero en formato más rápido: partidas síncronas de 60 segundos, 2-{MAX_PLAYERS_PER_ROOM} jugadores en la misma sala, sin descargas, modo aula, desafío diario. No es un reemplazo de Apalabrados — es un complemento para otros momentos. Apalabrados con el café de la mañana, LexiClash en la fiesta.
             </p>
             <p>Ambos son gratis. Ambos funcionan en español. Ambos tienen diccionarios sólidos. La diferencia está en qué sensación buscas.</p>
           </div>

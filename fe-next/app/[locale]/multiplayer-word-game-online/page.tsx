@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 
 type Locale = 'en' | 'he' | 'sv' | 'ja' | 'es' | 'ru';
@@ -16,11 +17,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: 'Scrabble Online Free — Multiplayer Word Game | LexiClash',
-    description: 'Free multiplayer word game online — no signup, no download. Everyone plays the same grid at once. Create a room, invite 2–20+ friends. Start now →',
+    description: `Free multiplayer word game online — no signup, no download. Everyone plays the same grid at once. Create a room, invite 2–${MAX_PLAYERS_PER_ROOM} friends. Start now →`,
     keywords: 'multiplayer word game, word games multiplayer, word game online free, multiplayer word game online, scrabble alternative online, scrabble online multiplayer, online scrabble alternative free, online multiplayer word games like hanging with friends, word game with friends, free word games, online word battles, word games multiplayer online free, word battle game, word game for groups, word games for parties, competitive word game, word race online, real-time word battle, word games live with people, online multiplayer word find, word multiplayer',
     openGraph: {
       title: 'Free Multiplayer Word Game Online With Friends | LexiClash',
-      description: 'Words With Friends alternative — everyone plays at once! Create a room, invite 2-20+ friends, compete in real-time word battles. Free, no download.',
+      description: `Words With Friends alternative — everyone plays at once! Create a room, invite 2-${MAX_PLAYERS_PER_ROOM} friends, compete in real-time word battles. Free, no download.`,
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -163,7 +164,7 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
             <h3 className="font-neo-display text-lg font-black text-neo-lime underline decoration-2 underline-offset-4 group-hover:text-neo-white transition-colors">
               Looking for a free Scrabble alternative online?
             </h3>
-            <p className="mt-2 text-sm text-slate-300">Real-time multiplayer, 2-20 players in one browser room, no download — see LexiClash vs Scrabble GO →</p>
+            <p className="mt-2 text-sm text-slate-300">Real-time multiplayer, 2-{MAX_PLAYERS_PER_ROOM} players in one browser room, no download — see LexiClash vs Scrabble GO →</p>
           </Link>
         </section>
 

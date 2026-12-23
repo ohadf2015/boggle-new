@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 type AnchorVariant = 'words' | 'anagram' | 'leaderboard';
 
@@ -18,7 +19,7 @@ const ANCHORS: Record<AnchorVariant, { text: string; tagline: string }> = {
   },
   leaderboard: {
     text: 'התחרו בסקראבל בעברית אונליין — טבלאות מובילים עולמיות',
-    tagline: 'דירוגים יומיים, שבועיים וכלליים. רב משתתפים חינם לעד 20 שחקנים.',
+    tagline: `דירוגים יומיים, שבועיים וכלליים. רב משתתפים חינם לעד ${MAX_PLAYERS_PER_ROOM} שחקנים.`,
   },
 };
 

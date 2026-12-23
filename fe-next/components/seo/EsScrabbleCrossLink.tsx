@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 type AnchorVariant = 'words' | 'anagram' | 'daily' | 'leaderboard' | 'blog' | 'home' | 'query';
 
@@ -12,7 +13,7 @@ interface Props {
 const ANCHORS: Record<AnchorVariant, { text: string; tagline: string }> = {
   words: {
     text: 'Juega Scrabble en español multijugador online',
-    tagline: 'Alternativa gratuita — sin descargas, hasta 20 jugadores en tiempo real',
+    tagline: `Alternativa gratuita — sin descargas, hasta ${MAX_PLAYERS_PER_ROOM} jugadores en tiempo real`,
   },
   anagram: {
     text: 'Alternativa a Scrabble en línea — gratis y sin app',
@@ -20,11 +21,11 @@ const ANCHORS: Record<AnchorVariant, { text: string; tagline: string }> = {
   },
   daily: {
     text: 'Scrabble online en español — multijugador en tiempo real',
-    tagline: 'Partidas rápidas con 2-20 jugadores. Gratis. Sin descarga ni registro',
+    tagline: `Partidas rápidas con 2-${MAX_PLAYERS_PER_ROOM} jugadores. Gratis. Sin descarga ni registro`,
   },
   leaderboard: {
     text: 'Scrabble competitivo online: sube en el ranking en tiempo real',
-    tagline: 'Compite con 2-20 jugadores en español. Rankings diarios, semanales y de todos los tiempos.',
+    tagline: `Compite con 2-${MAX_PLAYERS_PER_ROOM} jugadores en español. Rankings diarios, semanales y de todos los tiempos.`,
   },
   blog: {
     text: 'Prueba la alternativa a Scrabble multijugador en español',

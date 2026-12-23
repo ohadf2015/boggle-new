@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { getMascotBgTypeForSrc } from '@/components/ui/mascotData';
 import { CtaBand, LandingButton, Section, TileGrid, type LandingTone } from '@/components/landing/kit';
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 type SupportedLocale = 'en' | 'he' | 'sv' | 'ja' | 'es';
 
@@ -45,7 +46,7 @@ const en: LocaleStrings = {
   ctaPrimary: 'Play Multiplayer Free',
   ctaSecondary: 'Daily Challenge',
   modes: [
-    { mode: 'Multiplayer Grid Battle', tag: 'CORE', desc: 'Real-time word brawl — 2-20+ players race the same grid for 2-3 min.', href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
+    { mode: 'Multiplayer Grid Battle', tag: 'CORE', desc: `Real-time word brawl — 2-${MAX_PLAYERS_PER_ROOM} players race the same grid for 2-3 min.`, href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
     { mode: 'Word Hunt Survival', tag: 'DAILY', desc: 'Wordle-meets-Boggle. Find a hidden 4-6 letter target in 10 attempts.', href: 'daily/word-hunt', mascot: '/mascot/explorer.webp', accent: 'cyan' },
     { mode: 'Daily Word Wheel', tag: 'DAILY', desc: 'One letter wheel, the whole world plays it. Use the center letter, climb the leaderboard.', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
     { mode: 'Adventure', tag: 'STORY', desc: 'Roguelike word-crawler. Boss battles, abilities, loot. 5-8 rooms per run.', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
@@ -55,7 +56,7 @@ const en: LocaleStrings = {
     { mode: 'Party Games', tag: 'PARTY', desc: 'TV + phone hybrid. Wheel Rush, Connections, Codenames-style group games.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
-    { tag: 'PARTIES', title: 'Best for parties & groups', desc: '20+ players in one room. Share a QR, everyone plays at once. No app, no setup.', cta: 'Start a party room', href: 'multiplayer', color: 'pink' },
+    { tag: 'PARTIES', title: 'Best for parties & groups', desc: `Up to ${MAX_PLAYERS_PER_ROOM} players in one room. Share a QR, everyone plays at once. No app, no setup.`, cta: 'Start a party room', href: 'multiplayer', color: 'pink' },
     { tag: 'CLASSROOMS', title: 'Best for classrooms', desc: 'Vocabulary duels, custom word lists, teacher dashboard. Free, no student accounts needed.', cta: 'Open Education', href: 'education', color: 'lime' },
     { tag: 'FAMILY', title: 'Best for family game night', desc: 'Phone + tablet + TV. Same game everywhere. Ages 6+, all skill levels.', cta: 'Play with family', href: 'multiplayer', color: 'cyan' },
     { tag: 'ASYNC', title: 'Best as a Words With Friends replacement', desc: 'Daily challenges keep the streak alive. Fast 2-min sessions instead of days of waiting.', cta: 'Try Daily', href: 'daily', color: 'lime' },
@@ -74,7 +75,7 @@ const he: LocaleStrings = {
   ctaPrimary: 'שחקו בריבוי משתתפים — חינם',
   ctaSecondary: 'אתגר יומי',
   modes: [
-    { mode: 'קרב מילים מרובה משתתפים', tag: 'ליבה', desc: 'קרב מילים בזמן אמת — 2-20 שחקנים מתחרים על אותו לוח במשך 2-3 דקות.', href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
+    { mode: 'קרב מילים מרובה משתתפים', tag: 'ליבה', desc: `קרב מילים בזמן אמת — 2-${MAX_PLAYERS_PER_ROOM} שחקנים מתחרים על אותו לוח במשך 2-3 דקות.`, href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
     { mode: 'ציד מילים יומי', tag: 'יומי', desc: 'מילון פוגש בוגל. מצאו מילה נסתרת בת 4-6 אותיות תוך 10 ניסיונות.', href: 'daily/word-hunt', mascot: '/mascot/explorer.webp', accent: 'cyan' },
     { mode: 'גלגל מילים יומי', tag: 'יומי', desc: 'גלגל אותיות אחד, כל העולם משחק. השתמשו באות המרכזית, טפסו בטבלה.', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
     { mode: 'הרפתקה', tag: 'סיפור', desc: 'מסע רוגלייק עם מילים. קרבות בוסים, יכולות, שלל. 5-8 חדרים בריצה.', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
@@ -84,7 +85,7 @@ const he: LocaleStrings = {
     { mode: 'משחקי מסיבה', tag: 'מסיבה', desc: 'היברידי טלוויזיה+טלפון. וויל ראש, קונקשנס, משחקי קבוצה בסגנון קודנמס.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
-    { tag: 'מסיבות', title: 'הכי מתאים למסיבות וקבוצות', desc: '20+ שחקנים בחדר אחד. שתפו QR, כולם משחקים יחד. בלי אפליקציה, בלי הגדרות.', cta: 'פתחו חדר מסיבה', href: 'multiplayer', color: 'pink' },
+    { tag: 'מסיבות', title: 'הכי מתאים למסיבות וקבוצות', desc: `עד ${MAX_PLAYERS_PER_ROOM} שחקנים בחדר אחד. שתפו QR, כולם משחקים יחד. בלי אפליקציה, בלי הגדרות.`, cta: 'פתחו חדר מסיבה', href: 'multiplayer', color: 'pink' },
     { tag: 'כיתות', title: 'הכי מתאים לכיתות', desc: 'דו-קרבות אוצר מילים, רשימות מותאמות, לוח בקרה למורה. חינם, ללא חשבונות תלמיד.', cta: 'פתחו את החינוך', href: 'education', color: 'lime' },
     { tag: 'משפחה', title: 'הכי מתאים לערב משפחתי', desc: 'טלפון + טאבלט + טלוויזיה. אותו משחק בכל מקום. גיל 6+, כל רמות המיומנות.', cta: 'שחקו עם המשפחה', href: 'multiplayer', color: 'cyan' },
     { tag: 'אסינק', title: 'תחליף ל-Words With Friends', desc: 'אתגרים יומיים שומרים על הרצף. מפגשים של 2 דקות במקום ימים של המתנה.', cta: 'נסו את היומי', href: 'daily', color: 'lime' },
@@ -103,7 +104,7 @@ const sv: LocaleStrings = {
   ctaPrimary: 'Spela multiplayer gratis',
   ctaSecondary: 'Daglig utmaning',
   modes: [
-    { mode: 'Ordstrid i realtid', tag: 'KÄRNA', desc: 'Realtidsordkamp — 2-20+ spelare tävlar på samma rutnät i 2-3 minuter.', href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
+    { mode: 'Ordstrid i realtid', tag: 'KÄRNA', desc: `Realtidsordkamp — 2-${MAX_PLAYERS_PER_ROOM} spelare tävlar på samma rutnät i 2-3 minuter.`, href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
     { mode: 'Ordjakt', tag: 'DAGLIG', desc: 'Wordle möter Boggle. Hitta ett dolt 4-6 bokstäver långt målord på 10 försök.', href: 'daily/word-hunt', mascot: '/mascot/explorer.webp', accent: 'cyan' },
     { mode: 'Dagligt Ordhjul', tag: 'DAGLIG', desc: 'Ett bokstavshjul, hela världen spelar. Använd mittbokstaven, klättra på topplistan.', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
     { mode: 'Äventyr', tag: 'BERÄTTELSE', desc: 'Roguelike-ordresa. Bossstrider, förmågor, byte. 5-8 rum per körning.', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
@@ -113,7 +114,7 @@ const sv: LocaleStrings = {
     { mode: 'Festspel', tag: 'FEST', desc: 'TV + telefonhybrid. Wheel Rush, Connections, Codenames-stilade gruppspel.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
-    { tag: 'FESTER', title: 'Bäst för fester & grupper', desc: '20+ spelare i ett rum. Dela en QR, alla spelar samtidigt. Ingen app, ingen installation.', cta: 'Starta ett festrum', href: 'multiplayer', color: 'pink' },
+    { tag: 'FESTER', title: 'Bäst för fester & grupper', desc: `Upp till ${MAX_PLAYERS_PER_ROOM} spelare i ett rum. Dela en QR, alla spelar samtidigt. Ingen app, ingen installation.`, cta: 'Starta ett festrum', href: 'multiplayer', color: 'pink' },
     { tag: 'KLASSRUM', title: 'Bäst för klassrum', desc: 'Ordduell, anpassade ordlistor, lärarpanel. Gratis, inga elevkonton behövs.', cta: 'Öppna utbildning', href: 'education', color: 'lime' },
     { tag: 'FAMILJ', title: 'Bäst för familjekvällen', desc: 'Telefon + surfplatta + TV. Samma spel överallt. Åldrar 6+, alla nivåer.', cta: 'Spela med familjen', href: 'multiplayer', color: 'cyan' },
     { tag: 'ASYNK', title: 'Bäst som Words With Friends-ersättare', desc: 'Dagliga utmaningar håller sviten vid liv. Snabba 2-min sessioner istället för dagars väntan.', cta: 'Prova Dagligt', href: 'daily', color: 'lime' },
@@ -132,7 +133,7 @@ const ja: LocaleStrings = {
   ctaPrimary: 'マルチプレイヤーを無料で',
   ctaSecondary: 'デイリーチャレンジ',
   modes: [
-    { mode: 'マルチプレイヤーグリッド対戦', tag: 'コア', desc: 'リアルタイム単語バトル — 2-20+人が同じグリッドで2-3分間競う。', href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
+    { mode: 'マルチプレイヤーグリッド対戦', tag: 'コア', desc: `リアルタイム単語バトル — 2-${MAX_PLAYERS_PER_ROOM}人が同じグリッドで2-3分間競う。`, href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
     { mode: 'ワードハント・サバイバル', tag: 'デイリー', desc: 'WordleとBoggleの融合。隠された4-6文字のターゲット語を10回で見つける。', href: 'daily/word-hunt', mascot: '/mascot/explorer.webp', accent: 'cyan' },
     { mode: 'デイリー・ワードホイール', tag: 'デイリー', desc: '1つの文字ホイール、世界中がプレイ。中央の文字を使ってリーダーボードを登る。', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
     { mode: 'アドベンチャー', tag: 'ストーリー', desc: 'ローグライク単語クロウラー。ボス戦、アビリティ、戦利品。1ランあたり5-8部屋。', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
@@ -142,7 +143,7 @@ const ja: LocaleStrings = {
     { mode: 'パーティーゲーム', tag: 'パーティー', desc: 'TV + 電話ハイブリッド。Wheel Rush、Connections、Codenamesスタイルのグループゲーム。', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
-    { tag: 'パーティー', title: 'パーティーやグループに最適', desc: '1部屋に20+人。QRを共有、全員同時プレイ。アプリ不要、セットアップ不要。', cta: 'パーティールーム開始', href: 'multiplayer', color: 'pink' },
+    { tag: 'パーティー', title: 'パーティーやグループに最適', desc: `1部屋に最大${MAX_PLAYERS_PER_ROOM}人。QRを共有、全員同時プレイ。アプリ不要、セットアップ不要。`, cta: 'パーティールーム開始', href: 'multiplayer', color: 'pink' },
     { tag: '教室', title: '教室に最適', desc: '語彙デュエル、カスタム単語リスト、教師ダッシュボード。無料、生徒アカウント不要。', cta: '教育を開く', href: 'education', color: 'lime' },
     { tag: '家族', title: '家族のゲームナイトに最適', desc: '電話 + タブレット + TV。どこでも同じゲーム。6歳以上、全レベル対応。', cta: '家族で遊ぶ', href: 'multiplayer', color: 'cyan' },
     { tag: '非同期', title: 'Words With Friendsの代替に最適', desc: 'デイリーチャレンジでストリークを維持。何日も待つ代わりに2分の高速セッション。', cta: 'デイリーを試す', href: 'daily', color: 'lime' },
@@ -161,7 +162,7 @@ const es: LocaleStrings = {
   ctaPrimary: 'Jugar Multijugador Gratis',
   ctaSecondary: 'Desafío Diario',
   modes: [
-    { mode: 'Batalla de Cuadrícula Multijugador', tag: 'PRINCIPAL', desc: 'Pelea de palabras en tiempo real — 2-20+ jugadores compiten en la misma cuadrícula durante 2-3 min.', href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
+    { mode: 'Batalla de Cuadrícula Multijugador', tag: 'PRINCIPAL', desc: `Pelea de palabras en tiempo real — 2-${MAX_PLAYERS_PER_ROOM} jugadores compiten en la misma cuadrícula durante 2-3 min.`, href: 'multiplayer', mascot: '/mascot/dj.webp', accent: 'pink' },
     { mode: 'Caza de Palabras Diaria', tag: 'DIARIO', desc: 'Wordle se encuentra con Boggle. Encuentra una palabra objetivo oculta de 4-6 letras en 10 intentos.', href: 'daily/word-hunt', mascot: '/mascot/explorer.webp', accent: 'cyan' },
     { mode: 'Rueda de Palabras Diaria', tag: 'DIARIO', desc: 'Una rueda de letras, todo el mundo juega. Usa la letra central, sube en la clasificación global.', href: 'daily/word-wheel', mascot: '/mascot/scholar.webp', accent: 'lime' },
     { mode: 'Aventura', tag: 'HISTORIA', desc: 'Roguelike de palabras. Batallas de jefes, habilidades, botín. 5-8 salas por partida.', href: 'adventure', mascot: '/mascot/knight.webp', accent: 'purple' },
@@ -171,7 +172,7 @@ const es: LocaleStrings = {
     { mode: 'Juegos de Fiesta', tag: 'FIESTA', desc: 'Híbrido TV + teléfono. Wheel Rush, Connections, juegos grupales estilo Codenames.', href: 'multiplayer', mascot: '/mascot/event/party.webp', accent: 'cyan' },
   ],
   bestFor: [
-    { tag: 'FIESTAS', title: 'Mejor para fiestas y grupos', desc: '20+ jugadores en una sala. Comparte un QR, todos juegan a la vez. Sin app, sin configuración.', cta: 'Iniciar sala de fiesta', href: 'multiplayer', color: 'pink' },
+    { tag: 'FIESTAS', title: 'Mejor para fiestas y grupos', desc: `Hasta ${MAX_PLAYERS_PER_ROOM} jugadores en una sala. Comparte un QR, todos juegan a la vez. Sin app, sin configuración.`, cta: 'Iniciar sala de fiesta', href: 'multiplayer', color: 'pink' },
     { tag: 'AULAS', title: 'Mejor para aulas', desc: 'Duelos de vocabulario, listas personalizadas, panel del profesor. Gratis, sin cuentas de estudiantes.', cta: 'Abrir Educación', href: 'education', color: 'lime' },
     { tag: 'FAMILIA', title: 'Mejor para noche familiar', desc: 'Teléfono + tableta + TV. Mismo juego en todas partes. Edades 6+, todos los niveles.', cta: 'Jugar en familia', href: 'multiplayer', color: 'cyan' },
     { tag: 'ASÍNCRONO', title: 'Mejor reemplazo de Words With Friends', desc: 'Desafíos diarios mantienen viva la racha. Sesiones rápidas de 2 min en lugar de días de espera.', cta: 'Probar Diario', href: 'daily', color: 'lime' },

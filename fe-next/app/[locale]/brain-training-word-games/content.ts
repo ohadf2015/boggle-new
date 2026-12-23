@@ -1,6 +1,8 @@
 // Locale-aware copy for the Brain Training Word Games landing page.
 // Native review pending for HE/SV/JA/ES — flagged in MEMORY for follow-up.
 
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export type Locale = 'en' | 'he' | 'sv' | 'ja' | 'es' | 'ru';
 
 export interface DrillCopy {
@@ -160,7 +162,7 @@ const en: BrainLandingCopy = {
   relatedWotdTitle: 'Word of the Day',
   relatedWotdSub: 'Vocabulary depth, daily ritual',
   relatedMpTitle: 'Multiplayer',
-  relatedMpSub: 'Real-time word-finding, 2-20+ players',
+  relatedMpSub: `Real-time word-finding, 2-${MAX_PLAYERS_PER_ROOM} players`,
 
   finalCtaHeading: 'Ready for a 60-second workout?',
   finalCtaBody: 'Pick a drill. Spend a minute. Come back tomorrow for another. Run a Brain Check once a day if you want an honest read on your trend — no score, no tiers, just your own numbers over time.',
@@ -263,7 +265,7 @@ const he: BrainLandingCopy = {
   relatedWotdTitle: 'מילת היום',
   relatedWotdSub: 'עומק אוצר מילים, טקס יומי',
   relatedMpTitle: 'מולטיפלייר',
-  relatedMpSub: 'מציאת מילים בזמן אמת, 2-20+ שחקנים',
+  relatedMpSub: `מציאת מילים בזמן אמת, 2-${MAX_PLAYERS_PER_ROOM} שחקנים`,
 
   finalCtaHeading: 'מוכנים לאימון של 60 שניות?',
   finalCtaBody: 'בחרו תרגיל. השקיעו דקה. חזרו מחר לעוד אחד. הריצו בדיקת מוח פעם ביום אם אתם רוצים תשובה כנה על המגמה שלכם — בלי ציון, בלי דרגות, רק המספרים שלכם לאורך זמן.',
@@ -366,7 +368,7 @@ const sv: BrainLandingCopy = {
   relatedWotdTitle: 'Dagens ord',
   relatedWotdSub: 'Ordförrådsdjup, dagligt ritual',
   relatedMpTitle: 'Multiplayer',
-  relatedMpSub: 'Realtidsordsökning, 2-20+ spelare',
+  relatedMpSub: `Realtidsordsökning, 2-${MAX_PLAYERS_PER_ROOM} spelare`,
 
   finalCtaHeading: 'Redo för en 60-sekunders träning?',
   finalCtaBody: 'Välj en övning. Spendera en minut. Kom tillbaka imorgon för en till. Kör en Hjärnkoll en gång om dagen om du vill ha ett ärligt besked om din trend — ingen poäng, inga nivåmärken, bara dina egna siffror över tid.',
@@ -469,7 +471,7 @@ const ja: BrainLandingCopy = {
   relatedWotdTitle: '今日の単語',
   relatedWotdSub: '語彙の深さ、毎日の儀式',
   relatedMpTitle: 'マルチプレイヤー',
-  relatedMpSub: 'リアルタイム単語検索、2-20+プレイヤー',
+  relatedMpSub: `リアルタイム単語検索、2-${MAX_PLAYERS_PER_ROOM}プレイヤー`,
 
   finalCtaHeading: '60秒のワークアウトの準備はできましたか?',
   finalCtaBody: 'ドリルを選ぶ。1分かける。また明日戻ってきてもう一度。傾向について正直な答えが欲しければ、1日1回ブレインチェックを実行しましょう — スコアもティアもなく、時間とともに変化する自分自身の数値だけです。',
@@ -572,7 +574,7 @@ const es: BrainLandingCopy = {
   relatedWotdTitle: 'Palabra del día',
   relatedWotdSub: 'Profundidad de vocabulario, ritual diario',
   relatedMpTitle: 'Multijugador',
-  relatedMpSub: 'Búsqueda de palabras en tiempo real, 2-20+ jugadores',
+  relatedMpSub: `Búsqueda de palabras en tiempo real, 2-${MAX_PLAYERS_PER_ROOM} jugadores`,
 
   finalCtaHeading: '¿Listo para un entrenamiento de 60 segundos?',
   finalCtaBody: 'Elige un ejercicio. Pasa un minuto. Vuelve mañana por otro. Haz un Chequeo mental una vez al día si quieres una lectura honesta de tu tendencia — sin puntaje, sin insignias, solo tus propios números a lo largo del tiempo.',
@@ -675,7 +677,7 @@ const ru: BrainLandingCopy = {
   relatedWotdTitle: 'Слово дня',
   relatedWotdSub: 'Глубина словарного запаса, ежедневный ритуал',
   relatedMpTitle: 'Многопользовательский',
-  relatedMpSub: 'Поиск слов в реальном времени, 2-20+ игроков',
+  relatedMpSub: `Поиск слов в реальном времени, 2-${MAX_PLAYERS_PER_ROOM} игроков`,
 
   finalCtaHeading: 'Готов к 60-секундной тренировке?',
   finalCtaBody: 'Выбери упражнение. Потрать минуту. Возвращайся завтра ещё раз. Проходи Проверку мозга раз в день, если хочешь честно узнать свою динамику — без баллов, без значков, только твои собственные цифры во времени.',

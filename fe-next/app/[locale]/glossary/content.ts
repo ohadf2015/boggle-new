@@ -1,3 +1,5 @@
+import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+
 export type GlossaryTerm = {
   term: string;
   definition: string;
@@ -30,7 +32,7 @@ const enTerms: GlossaryTerm[] = [
   { term: 'Lightning Tile', definition: 'A special tile in Blast mode (yellow spark) that clears its entire column when used in a word.', related: ['Blast Mode', 'Tile'] },
   { term: 'Lobby', definition: 'The multiplayer waiting room where players gather before a game starts. The host can configure game settings and start the match.', related: ['Multiplayer', 'Room'] },
   { term: 'MMR', definition: 'Matchmaking Rating. A hidden skill rating used to match players of similar ability in ranked multiplayer games.', related: ['Ranked Mode', 'Multiplayer'] },
-  { term: 'Multiplayer', definition: 'Game mode where 2-8 players compete in real-time on the same board via WebSocket connections. Supports Classic, Blast, and Word Hunt modes.', related: ['Lobby', 'Room'] },
+  { term: 'Multiplayer', definition: `Game mode where 2-${MAX_PLAYERS_PER_ROOM} players compete in real-time on the same board via WebSocket connections. Supports Classic, Blast, and Word Hunt modes.`, related: ['Lobby', 'Room'] },
   { term: 'Neo-Brutalist', definition: 'The visual design style of LexiClash, characterized by bold borders, hard shadows (no blur), chunky typography, and high-contrast colors.', related: [] },
   { term: 'Ranked Mode', definition: 'Competitive multiplayer where wins and losses affect your MMR. Players are matched based on skill level.', related: ['MMR', 'Multiplayer'] },
   { term: 'Rarity Multiplier', definition: 'A bonus scoring factor applied to uncommon or rare words. Less frequently used valid words earn higher multipliers.', related: ['Score'] },
@@ -78,7 +80,7 @@ export const contentByLocale: Record<string, GlossaryContent> = {
       { term: 'אריח ברק', definition: 'אריח מיוחד במצב בלאסט (ניצוץ צהוב) שמנקה את כל העמודה כשמשתמשים בו.', related: ['מצב בלאסט'] },
       { term: 'לובי', definition: 'חדר המתנה מרובה משתתפים שבו שחקנים מתאספים לפני תחילת משחק.', related: ['מרובה משתתפים', 'חדר'] },
       { term: 'MMR', definition: 'דירוג התאמה. דירוג מיומנות נסתר המשמש להתאמת שחקנים ברמה דומה.', related: ['מצב מדורג', 'מרובה משתתפים'] },
-      { term: 'מרובה משתתפים', definition: 'מצב משחק שבו 2-8 שחקנים מתחרים בזמן אמת על אותו לוח.', related: ['לובי', 'חדר'] },
+      { term: 'מרובה משתתפים', definition: `מצב משחק שבו 2-${MAX_PLAYERS_PER_ROOM} שחקנים מתחרים בזמן אמת על אותו לוח.`, related: ['לובי', 'חדר'] },
       { term: 'ניאו-ברוטליסט', definition: 'סגנון העיצוב החזותי של לקסיקלאש, המאופיין בגבולות בולטים, צללים קשיחים, טיפוגרפיה שמנה וצבעים בניגודיות גבוהה.', related: [] },
       { term: 'מצב מדורג', definition: 'מרובה משתתפים תחרותי שבו ניצחונות והפסדים משפיעים על ה-MMR.', related: ['MMR'] },
       { term: 'מכפיל נדירות', definition: 'בונוס ניקוד המוחל על מילים לא שכיחות או נדירות.', related: ['ניקוד'] },

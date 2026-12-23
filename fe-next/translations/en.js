@@ -4223,8 +4223,8 @@ const en = {
     "clash": "Clash"
   },
   "seo": {
-    "title": "LexiClash — Free Multiplayer Word Game, 2-20 Players, 8 Modes (No Download)",
-    "description": "Free multiplayer word game — 2-20 players, 8 modes, 6 languages. Real-time word battles like Boggle meets Wordle, no download, no signup. Daily Word Wheel + Word Hunt + Adventure mode. Play instantly →",
+    "title": "LexiClash — Free Multiplayer Word Game, 2-50 Players, 8 Modes (No Download)",
+    "description": "Free multiplayer word game — 2-50 players, 8 modes, 6 languages. Real-time word battles like Boggle meets Wordle, no download, no signup. Daily Word Wheel + Word Hunt + Adventure mode. Play instantly →",
     "keywords": "free word game online, multiplayer word game, boggle online free, wordle multiplayer, scrabble alternative online, word game with friends, real-time word battle, party word game, ruzzle alternative, word hunt game, competitive word game, best word game app, online boggle with friends, word puzzle multiplayer, family word game, team building word game, kahoot alternative word game, ESL word game, vocabulary builder game, brain training word game, word race game online, free browser game no download, free boggle online no download, word game you type in words, games like boggle online free, word making games, boggle game free no download, word game like boggle free, word game no download needed, word battle game online, daily word puzzle free, word game for groups, word game for parties online, games like wordle multiplayer, word RPG game, adventure word game, word game on phone free, competitive word puzzle",
     "ogTitle": "LexiClash - Free Multiplayer Word Game | Boggle Meets Wordle",
     "ogDescription": "🎮 A free word game for groups! Race friends in real-time word battles ⚡ Like Boggle meets Wordle - but multiplayer 🔥 No download, play instantly. Perfect for parties!",
@@ -4234,7 +4234,7 @@ const en = {
     "language": "English",
     "showcase3d": {
       "title": "Free Online Word Game | LexiClash - Real-Time Multiplayer",
-      "description": "Play LexiClash free — real-time multiplayer word game, 2–20 players. Build combos, climb the global leaderboard. No download, no signup. Start now →"
+      "description": "Play LexiClash free — real-time multiplayer word game, 2–50 players. Build combos, climb the global leaderboard. No download, no signup. Start now →"
     },
     "leaderboard": {
       "title": "Word Game Leaderboard — Live Global Rankings | LexiClash",
@@ -4287,9 +4287,9 @@ const en = {
     },
     "multiplayer": {
       "title": "Free Multiplayer Word Game — 8 Modes, No Signup | LexiClash",
-      "description": "Real-time word battles, 2-20 players, no signup. Host a room, share the link, compete live in 8 modes across 6 languages. Daily leaderboard. Play free →",
-      "ogTitle": "Real-Time Word Battles, 2-20 Players — Play Free",
-      "ogDescription": "Host a room, share the link, race for words with up to 20 friends. 8 modes, 6 languages. Free in your browser."
+      "description": "Real-time word battles, 2-50 players, no signup. Host a room, share the link, compete live in 8 modes across 6 languages. Daily leaderboard. Play free →",
+      "ogTitle": "Real-Time Word Battles, 2-50 Players — Play Free",
+      "ogDescription": "Host a room, share the link, race for words with up to 50 friends. 8 modes, 6 languages. Free in your browser."
     },
     "about": {
       "title": "About LexiClash - Our Story, Mission & Team",
@@ -9962,7 +9962,7 @@ const en = {
       "whatIsShort": "Free multiplayer word battles in your browser. Find words, build combos, crush your friends. No downloads, no signup.",
       "featuresTitle": "Why players love LexiClash",
       "feature1Title": "Real-time multiplayer",
-      "feature1Desc": "Go head-to-head with 2-20 players at once. Create a room, share the code, and play instantly.",
+      "feature1Desc": "Go head-to-head with 2-50 players at once. Create a room, share the code, and play instantly.",
       "feature2Title": "Daily Challenges",
       "feature2Desc": "Same puzzle for everyone worldwide, every day. Keep your streak going and send your score to friends to see who did better.",
       "feature3Title": "Adventure Mode",
@@ -9970,7 +9970,7 @@ const en = {
       "feature4Title": "6 languages",
       "feature4TitleShort": "Blast Mode",
       "feature4Desc": "Play in English, Hebrew, Swedish, Japanese, Spanish, or Russian. Switch anytime and challenge friends across languages.",
-      "modeTagMultiplayer": "2-20 players",
+      "modeTagMultiplayer": "2-50 players",
       "modeTagDaily": "New puzzle daily",
       "modeTagAdventure": "70 levels",
       "modeTagBlast": "Chain reactions",
@@ -9990,7 +9990,7 @@ const en = {
       "whoCanPlayTitle": "Who can play?",
       "whoCanPlayContent": "LexiClash is for everyone, from casual players after a fun break to competitive word game fans chasing the leaderboard. The game works on any device with a web browser: phones, tablets, laptops, and desktops. No app downloads, no sign-ups required to start playing. Players as young as 6 can enjoy the game, with child-safety features built in. Students building vocabulary, teachers running classroom word battles, and friends after a party game can all play at their own pace.",
       "gameModesTitle": "Game modes explained",
-      "gameModesMultiplayer": "Multiplayer Rooms: create a private room and share the code with up to 20 friends. Everyone sees the same letter grid and races to find words before time runs out. The player with the highest score wins. Perfect for parties, classrooms, and remote team-building.",
+      "gameModesMultiplayer": "Multiplayer Rooms: create a private room and share the code with up to 50 friends. Everyone sees the same letter grid and races to find words before time runs out. The player with the highest score wins. Perfect for parties, classrooms, and remote team-building.",
       "gameModesSingle": "Single Player vs. Bots: practice your word-finding skills against AI opponents of varying difficulty. Set personal records, earn achievements, and sharpen your strategy without the pressure of live competition.",
       "gameModesDaily": "Daily Challenge: a fresh puzzle every day, identical for all players worldwide. Complete it to maintain your streak and compare your score with the global community. Share your result with friends and dare them to beat it.",
       "gameModesAdventure": "Adventure Mode: play through 10 themed worlds with 70 levels of increasing difficulty. Each world adds a new rule, like fog that hides the board or bombs you have to defuse. Defeat bosses using word power and unlock new worlds as you progress.",
