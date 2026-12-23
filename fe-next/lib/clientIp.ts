@@ -4,13 +4,11 @@
  * X-Forwarded-For is a chain: the client can put anything in the left-most
  * entries, and the platform appends the connecting address on the right.
  * Using the first hop lets an attacker rotate identities and bypass a per-IP
- * limit. This helper prefers headers the platform sets itself, and otherwise
- * takes the last X-Forwarded-For hop.
+ * limit. So does any header our host does not set, such as another platform's.
  *
  * Order:
- *   1. x-vercel-forwarded-for (Vercel, not client-controlled)
- *   2. x-real-ip (Vercel / Railway)
- *   3. last x-forwarded-for hop (the one the platform appended)
+ *   1. x-real-ip (set by Railway's edge)
+ *   2. last x-forwarded-for hop, for where that edge is not in front (local, tests)
  *
  * Express on Railway should also `app.set('trust proxy', 1)` so req.ip is the
  * same last hop. Socket.IO does not inherit that setting, so socket handlers
@@ -61,9 +59,6 @@ export function clientIpFromHeaders(
   headers: HeaderReader | NodeHeaderBag,
   fallback?: string | null,
 ): string {
-  const vercel = lastForwardedHop(readHeader(headers, 'x-vercel-forwarded-for'));
-  if (vercel) return vercel;
-
   const realIp = lastForwardedHop(readHeader(headers, 'x-real-ip'));
   if (realIp) return realIp;
 
