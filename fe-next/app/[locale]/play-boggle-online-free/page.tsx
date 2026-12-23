@@ -442,7 +442,18 @@ export default async function PlayBoggleOnlineFreePage({ params }: PageProps) {
         <FaqList items={faqs} />
       </Section>
 
-      <Section title="More word fights.">
+      <Section
+        title="More word fights."
+        intro={
+          <>
+            Searching for the shake-the-tray game? Our{' '}
+            <Link href={`/${locale}/boggle-word-shake-free`} className="font-bold text-neo-lime underline underline-offset-4">
+              Boggle Word Shake
+            </Link>{' '}
+            page has the classic rules, a worked example board and a solo round.
+          </>
+        }
+      >
         <TileGrid
           variant="paper"
           columns={4}

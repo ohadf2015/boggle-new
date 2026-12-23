@@ -1,27 +1,21 @@
 import React from 'react';
+import { EXAMPLE_BOARD, pointsForLength } from './exampleBoard';
 
 /**
  * Server-rendered playable shell for /en/boggle-word-shake-free.
  *
  * SinglePlayerView is loaded client-side (it depends on useSearchParams,
  * localStorage, etc.), but this shell renders the actual game chrome — header,
- * score/timer badges, word-forming area, and a static 4x4 letter grid — in the
+ * score/timer badges, word-forming area, and a static 5x5 letter grid — in the
  * initial HTML. Crawlers and no-JS visitors see a real Boggle board instead of a
  * spinner, and the interactive game hydrates on top without a jarring swap.
  */
 
-const DEMO_GRID: string[][] = [
-  ['T', 'R', 'A', 'P'],
-  ['E', 'S', 'T', 'N'],
-  ['O', 'L', 'I', 'A'],
-  ['P', 'M', 'A', 'D'],
-];
-
 const SCORING_RULES = [
-  { len: '3 letters', pts: '1 pt' },
-  { len: '4 letters', pts: '2 pts' },
-  { len: '5 letters', pts: '3 pts' },
-  { len: '6+ letters', pts: '5 pts' },
+  { len: '3 letters', pts: `${pointsForLength(3)} pts` },
+  { len: '4 letters', pts: `${pointsForLength(4)} pts` },
+  { len: '5 letters', pts: `${pointsForLength(5)} pts` },
+  { len: '6 letters', pts: `${pointsForLength(6)} pts` },
 ];
 
 function HeaderButton({
@@ -86,7 +80,7 @@ function CircularTimerShell(): React.JSX.Element {
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center font-black text-neo-black text-lg">
-        2:00
+        1:00
       </div>
     </div>
   );
@@ -96,13 +90,13 @@ function InfoPanel(): React.JSX.Element {
   return (
     <div className="relative z-10 mx-auto w-full max-w-[440px] px-4 pb-2">
       <div className="grid grid-cols-2 gap-3">
-        {/* Daily puzzle card */}
+        {/* Round card */}
         <div className="rounded-xl border-3 border-neo-black bg-neo-cyan/20 p-3 shadow-hard-sm">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-neo-cyan">
-            Daily Wordshake
+            Solo round
           </div>
-          <div className="text-sm font-black text-neo-white">Daily Puzzle</div>
-          <div className="mt-1 text-[10px] text-neo-white/70">Same board for everyone today</div>
+          <div className="text-sm font-black text-neo-white">1 minute</div>
+          <div className="mt-1 text-[10px] text-neo-white/70">A new board every game</div>
         </div>
 
         {/* Scoring rules card */}
@@ -152,7 +146,7 @@ export default function StaticGameShell(): React.JSX.Element {
         role="status"
         aria-label="Game status"
       >
-        <ScoreBadge label="Coins" value={0} align="left" />
+        <ScoreBadge label="Found" value={0} align="left" />
         <ScoreBadge label="Your Score" value={0} align="right" />
       </div>
 
@@ -181,11 +175,11 @@ export default function StaticGameShell(): React.JSX.Element {
       {/* Static letter grid */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-4">
         <div
-          className="grid aspect-square w-full max-w-[360px] grid-cols-4 gap-2 rounded-xl border-4 border-neo-black bg-neo-navy-elevated/50 p-3 shadow-hard"
+          className="grid aspect-square w-full max-w-[360px] grid-cols-5 gap-2 rounded-xl border-4 border-neo-black bg-neo-navy-elevated/50 p-3 shadow-hard"
           role="grid"
           aria-label="Boggle letter grid"
         >
-          {DEMO_GRID.flatMap((row, rowIndex) =>
+          {EXAMPLE_BOARD.flatMap((row, rowIndex) =>
             row.map((letter, colIndex) => (
               <div
                 key={`${rowIndex}-${colIndex}`}
