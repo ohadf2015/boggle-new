@@ -33,16 +33,7 @@ export const AdPlaceholder: React.FC<AdPlaceholderProps> = ({
 }) => {
   if (Capacitor.isNativePlatform()) return null;
   if (showPlaceholder) return <DevPlaceholder zone={zone} className={className} />;
-  // Production web: reserve a stable min-height so AdSense anchor/auto-ads
-  // slots cannot collapse to zero and then expand, causing CLS. The spacer
-  // is invisible and lightweight; the real ad overlays it when filled.
-  return (
-    <div
-      data-ad-zone={zone}
-      aria-hidden="true"
-      className={cn('ad-placeholder min-h-[100px] w-full', className)}
-    />
-  );
+  return null;
 };
 
 const DevPlaceholder: React.FC<{ zone: AdZoneType; className?: string }> = ({ zone, className }) => {
