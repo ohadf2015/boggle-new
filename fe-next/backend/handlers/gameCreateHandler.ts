@@ -30,6 +30,7 @@ import {
 } from '../utils/socketHelpers.js';
 import { announceClassroomRoomOpened } from './classroomMissingRoom.js';
 import { announceClassroomMove } from './classroomGameMove';
+import { someoneMayReturn } from './droppedSeats.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import { checkSocketRateLimit } from '../middleware/rateLimiterRedis.js';
@@ -45,7 +46,6 @@ import { isRankedMatchmakingEnabled, type RankedMatchTicket, isRankedMatchTicket
 import { tryReclaimClassroomHostSeat } from './classroomGameHostReclaim';
 import { inClassroomElsewhere } from './classroomHostElsewhere';
 import { parkSameConnectionGhost } from './sameConnectionGhost';
-import { someoneMayReturn } from './droppedSeats.js';
 import { decideClassroomHost } from './classroomHostGate.js';
 import { validatePayload, createGameSchema } from '../utils/socketValidation.js';
 import { stopAllBots } from '../modules/botManager.js';

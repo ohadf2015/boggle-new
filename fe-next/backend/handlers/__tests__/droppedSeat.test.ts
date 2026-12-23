@@ -8,7 +8,7 @@ import { vi } from 'vitest';
 vi.mock('../../utils/logger', () => ({ default: { info: vi.fn(), debug: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock('@/lib/posthog', () => ({ getPostHogServer: () => ({ capture: vi.fn() }) }));
 vi.mock('../../modules/blockListManager', () => ({ isBlocked: vi.fn().mockResolvedValue(null) }));
-vi.mock('../../modules/notificationService', () => ({ notifyPlayerJoined: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('../../modules/notificationService', () => ({ notifyPlayerJoined: vi.fn().mockResolvedValue(undefined), notifyRoomCreated: vi.fn().mockResolvedValue(undefined) }));
 vi.mock('../../utils/consts', async (original) => ({ ...(await original<object>()), MAX_PLAYERS_PER_ROOM: 3 }));
 const { saved } = vi.hoisted(() => ({ saved: new Map<string, string>() }));
 vi.mock('../../redisClient', async (original) => ({
@@ -21,6 +21,7 @@ vi.mock('../../redisClient', async (original) => ({
 
 import gsm from '../../modules/gameStateManager';
 import { isBlocked } from '../../modules/blockListManager';
+import { registerCreateGameHandler } from '../gameCreateHandler';
 import { startConnectionHealthCheck, stopConnectionHealthCheck } from '../presenceHandler';
 import { setupCleanupTimers, clearCleanupTimers } from '../../../server/socketSetup';
 import { createServer, openTab, type Proof } from './helpers/waitingRoom';
@@ -185,6 +186,21 @@ describe('a dropped connection', () => {
       await open('third-2').join(ROOM, 'Third', { guestTokenHash: hashOf('third') });
       await wait(6);
       expect(room()).toMatchObject({ hostUsername: 'Third', hostSocketId: 'third-2' });
+    });
+
+    it.each(['join', 'createGame'])('going to another room (%s) leaves them too', async (how) => {
+      const mover = open('mover');
+      const account = '11111111-1111-4111-8111-111111111111';
+      await mover.join(ROOM, 'Mover', { account });
+      host.send('leaveRoom', { gameCode: ROOM });
+      room()!.isRanked = true;
+      guest.drop('transport close');
+      expect(names()).toEqual(['Guest', 'Mover']);
+      gsm.createGame('OTHER1', { hostSocketId: 'x', hostUsername: 'Host', roomName: 'r', language: 'en' } as never);
+      registerCreateGameHandler(server.io, server.sockets.get('mover')!);
+      await mover.send(how, { gameCode: how === 'join' ? 'OTHER1' : 'OTHER2', username: 'Mover', roomName: 'r', hostUsername: 'Mover', authUserId: account, language: 'en' });
+      expect(names()).toEqual(['Guest']);
+      for (const code of ['OTHER1', 'OTHER2']) gsm.deleteGame(code);
     });
 
     it('closes the room when nobody is left to come back', async () => {
