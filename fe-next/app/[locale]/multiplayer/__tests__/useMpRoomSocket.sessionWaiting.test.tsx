@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 type Options = { onError: (d: { code?: string; message?: string }) => void };
 let captured: Options | null = null;
@@ -62,18 +62,22 @@ describe('useMpRoomSocket — ended class code', () => {
 
 describe('useMpRoomSocket — the seat is refused because its name is in use', () => {
   beforeEach(() => { captured = null; clearHostCreateRefusal(); vi.clearAllMocks(); });
+  afterEach(() => window.history.replaceState({}, '', '/'));
 
   it('tells the teacher page why its own room did not open', () => {
+    window.history.replaceState({}, '', '/en/education/live/host?room=RS36UH');
     renderHook(() => useMpRoomSocket(ctx(true, vi.fn())));
     act(() => captured!.onError({ code: 'PLAYER_USERNAME_TAKEN' }));
     expect(getHostCreateRefusal()).toEqual({ code: 'RS36UH', reason: 'PLAYER_USERNAME_TAKEN' });
     expect(toast.error).not.toHaveBeenCalled();
   });
 
-  it.each([['a student', false, 'classroom'], ['an arcade host', true, 'arcade']] as const)('still tells %s the name is taken', (_who, isHost, context) => {
-    const c = ctx(isHost, vi.fn());
-    c.classroomDecisionRef.current.context = context;
-    renderHook(() => useMpRoomSocket(c));
+  it.each([
+    ['a student', false, '/en/education/live'],
+    ['a teacher who came in through the arcade', true, '/en/multiplayer'],
+  ] as const)('still tells %s the name is taken', (_who, isHost, path) => {
+    window.history.replaceState({}, '', `${path}?room=RS36UH`);
+    renderHook(() => useMpRoomSocket(ctx(isHost, vi.fn())));
     act(() => captured!.onError({ code: 'PLAYER_USERNAME_TAKEN' }));
     expect(getHostCreateRefusal()).toBeNull();
     expect(toast.error).toHaveBeenCalledWith('errors.usernameTaken', expect.anything());

@@ -23,6 +23,7 @@ import { sessionWaitingHref } from '@/lib/education/sessionWaiting';
 import { trackInviteRoomDead, trackInviteConsumed, trackGrowthEvent } from '@/utils/growthTracking';
 import { shouldOfferQuickPlayRecovery, consumeRoomEndedRecoveryAccepted, claimRoomEndedOffer } from '@/lib/multiplayer/roomEndedRecovery';
 import { classifyRoomError } from '@/utils/multiplayer/roomErrorClassifier';
+import { classroomHostJoinFlag } from '@/lib/education/classroomLivePath';
 import { setHostCreateRefusal } from './hostCreateRefusal';
 import { MP_TOAST_IDS } from '@/utils/multiplayer/mpToastIds';
 import type { Language, ActiveRoom, Avatar, RoomVisibility } from '@/shared/types/game';
@@ -263,8 +264,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
         setIsActive(false); setIsHost(false); setAttemptingReconnect(false);
       } else if (kind === 'usernameTaken') {
         // The teacher's own seat, asked for on a connection that does not say who they are.
-        const { context, isHost: hosting } = classroomDecisionRef.current;
-        if (hosting && context === 'classroom' && waitingCode) {
+        if (classroomHostJoinFlag().hostSeat && waitingCode) {
           setHostCreateRefusal({ code: waitingCode, reason: 'PLAYER_USERNAME_TAKEN' });
         } else {
           setError(t('errors.usernameTaken'));
