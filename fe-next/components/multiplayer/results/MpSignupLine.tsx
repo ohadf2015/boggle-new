@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { cn } from '@/lib/utils';
 import { trackGrowthEvent, trackSignupPromptClicked } from '@/utils/growthTracking';
+import { useSocketOptional } from '@/utils/SocketContext';
+import { getSession } from '@/utils/session';
+import { rememberSignInRoom } from '@/lib/multiplayer/signInReturn';
 
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
 
@@ -38,11 +41,23 @@ export function MpSignupLine({ score, sessionGame, seen, onOpenChange, t }: MpSi
   const ref = useRef<HTMLDivElement>(null);
   const shown = useRef(false);
   const [open, setOpen] = useState(false);
+  const socket = useSocketOptional()?.socket;
 
   const setAuth = useCallback((next: boolean) => {
     setOpen(next);
     onOpenChange(next);
   }, [onOpenChange]);
+
+  // Signing up drops the connection: the room keeps this player's seat and host role meanwhile.
+  useEffect(() => {
+    if (!open || !socket) return undefined;
+    socket.emit('signingIn', { active: true });
+    rememberSignInRoom(getSession()?.gameCode);
+    return () => {
+      if (socket.connected) socket.emit('signingIn', { active: false });
+      rememberSignInRoom(null);
+    };
+  }, [open, socket]);
 
   useEffect(() => {
     const el = ref.current;

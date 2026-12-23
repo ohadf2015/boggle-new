@@ -1,10 +1,14 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const h = vi.hoisted(() => ({ track: vi.fn(), tapped: vi.fn(), intersect: null as null | ((on: boolean) => void) }));
+const h = vi.hoisted(() => ({ track: vi.fn(), tapped: vi.fn(), intersect: null as null | ((on: boolean) => void), socket: { connected: true, emit: vi.fn() } }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: h.track, trackSignupPromptClicked: h.tapped }));
 vi.mock('@/components/auth/AuthModal', () => ({ default: ({ onClose }: { onClose: () => void }) => <button onClick={onClose}>close-auth</button> }));
 
+vi.mock('@/utils/SocketContext', () => ({ useSocketOptional: () => ({ socket: h.socket }) }));
+vi.mock('@/utils/session', () => ({ getSession: () => ({ gameCode: 'ABC123' }) }));
+
+import { takeSignInReturn } from '@/lib/multiplayer/signInReturn';
 import { MpSignupLine } from '../MpSignupLine';
 
 const t = (k: string, p?: Record<string, string | number>) => (p ? `${k}:${JSON.stringify(p)}` : k);
@@ -63,5 +67,16 @@ describe('MpSignupLine', () => {
     expect(onOpenChange).toHaveBeenLastCalledWith(true);
     fireEvent.click(await screen.findByText('close-auth'));
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it('tells the room while the box is open, and remembers the way back', async () => {
+    render(line());
+    expect(h.socket.emit).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('auth.signUp'));
+    expect(h.socket.emit).toHaveBeenLastCalledWith('signingIn', { active: true });
+    expect(takeSignInReturn('ABC123')).toBe(true);
+    expect(takeSignInReturn('ABC123')).toBe(false);
+    fireEvent.click(await screen.findByText('close-auth'));
+    expect(h.socket.emit).toHaveBeenLastCalledWith('signingIn', { active: false });
   });
 });
