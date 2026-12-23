@@ -11,7 +11,7 @@ import { getStoredUsername } from '@/utils/profileStorage';
 import { getRandomDefaultName } from '@/utils/defaultNames';
 import logger from '@/utils/logger';
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
-import { takeSignInReturn } from '@/lib/multiplayer/signInReturn';
+import { isSignInReturn } from '@/lib/multiplayer/signInReturn';
 import { shouldLoadLessonData } from '@/lib/education/classroomGameHandoff';
 import type { Language, GameMode } from '@/shared/types/game';
 
@@ -210,7 +210,7 @@ export function useMultiplayerSession(
           : Number.POSITIVE_INFINITY;
         const isFresh = sessionAgeMs < FRESH_REJOIN_WINDOW_MS;
 
-        const backFromSignIn = takeSignInReturn(savedSession.gameCode);
+        const backFromSignIn = isSignInReturn(savedSession.gameCode);
         if ((isPageRefresh || backFromSignIn) && isFresh) {
           onSetGameCode(savedSession.gameCode);
           onSetAttemptingReconnect(true);

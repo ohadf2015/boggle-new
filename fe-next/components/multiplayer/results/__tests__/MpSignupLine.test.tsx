@@ -8,7 +8,6 @@ vi.mock('@/components/auth/AuthModal', () => ({ default: ({ onClose }: { onClose
 vi.mock('@/utils/SocketContext', () => ({ useSocketOptional: () => ({ socket: h.socket }) }));
 vi.mock('@/utils/session', () => ({ getSession: () => ({ gameCode: 'ABC123' }) }));
 
-import { takeSignInReturn } from '@/lib/multiplayer/signInReturn';
 import { MpSignupLine } from '../MpSignupLine';
 
 const t = (k: string, p?: Record<string, string | number>) => (p ? `${k}:${JSON.stringify(p)}` : k);
@@ -74,9 +73,9 @@ describe('MpSignupLine', () => {
     expect(h.socket.emit).not.toHaveBeenCalled();
     fireEvent.click(screen.getByText('auth.signUp'));
     expect(h.socket.emit).toHaveBeenLastCalledWith('signingIn', { active: true });
-    expect(takeSignInReturn('ABC123')).toBe(true);
-    expect(takeSignInReturn('ABC123')).toBe(false);
+    expect(sessionStorage.getItem('lexiclash_signin_from_room')).toBe('ABC123');
     fireEvent.click(await screen.findByText('close-auth'));
     expect(h.socket.emit).toHaveBeenLastCalledWith('signingIn', { active: false });
+    expect(sessionStorage.getItem('lexiclash_signin_from_room')).toBeNull();
   });
 });
