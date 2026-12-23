@@ -72,6 +72,12 @@ def lists(lang):
         weights = {w: 1 / (i + 2.4) ** 1.5 for i, w in enumerate(order)}
         yield {'id': m[1], 'text': m[2], 'kind': 'list', 'crowd': to_crowd(weights, .12), 'show': show}
 
+def phrases(lang):
+    """Every phrase we know, by its joined form: those of the lists and the general ones."""
+    here = os.path.join(os.path.dirname(__file__), 'lists')
+    text = ' '.join(l for f in (f'{lang}.txt', f'phrases-{lang}.txt') for l in open(os.path.join(here, f), encoding='utf8') if l[0] not in '#[')
+    return {norm(w, lang): w.replace('_', ' ') for w in text.split() if '_' in w}
+
 def dictionary(lang):
     names = {'en': ['english_words_approved.txt', 'en_nouns.txt'], 'he': ['hebrew_words.txt', 'he_nouns.txt']}[lang]
     read = lambda f: {w.strip().lower() for w in open(os.path.join(ROOT, 'backend', f), encoding='utf8') if w.strip()}
@@ -100,8 +106,12 @@ def letters(lang):
             if v > w8.get(n, 0): w8[n] = v
             if n != w: show[n] = w
         crowd = {w: c for w, c in to_crowd(w8, .14).items() if c > 0}
+        # Phrases fit too. Next to nobody thinks of one, so they start at zero people.
+        for n, spelled in PHRASES[lang].items():
+            if fits(n, rule) and n not in crowd: crowd[n], show[n] = 0, spelled
         yield {'id': cid, 'text': text, 'kind': 'rule', 'rule': rule, 'crowd': crowd, 'show': {k: v for k, v in show.items() if k in crowd}}
 
+PHRASES = {lang: phrases(lang) for lang in ('en', 'he')}
 os.makedirs(OUT, exist_ok=True)
 for lang in ('en', 'he'):
     clues = [*lists(lang), *letters(lang)]

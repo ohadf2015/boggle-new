@@ -240,6 +240,7 @@ export const PUBLIC_DIRS: ReadonlySet<string> = new Set([
   'sql',
   'textures',
   'themes',
+  'v2',
   'vendor',
   'videos',
   'word-craft',

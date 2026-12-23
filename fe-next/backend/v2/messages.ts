@@ -1,5 +1,6 @@
 /** Nothing a client sends reaches a room before it fits one of these. */
 import { z } from 'zod';
+import { PRANKS } from '../../shared/v2/prank';
 import { EMOTES, GAMES, LOOK_COLORS, LOOK_HATS, type Action, type HelloRequest } from '../../shared/v2/types';
 
 const look = z.object({
@@ -8,6 +9,8 @@ const look = z.object({
 });
 /** Tiles of the globe under one finger. */
 const path = z.array(z.number().int().min(0).max(400)).max(12);
+/** Blocks of a tower. Ids count up through a game. */
+const ids = z.array(z.number().int().min(0).max(100_000)).max(12);
 const spot = z.number().finite().min(-50).max(50);
 
 const hello = z.object({
@@ -30,6 +33,11 @@ const action = z.discriminatedUnion('t', [
   z.object({ t: z.literal('game'), game: z.enum(GAMES) }),
   z.object({ t: z.literal('trace'), path }),
   z.object({ t: z.literal('swipe'), path }),
+  z.object({ t: z.literal('feel'), ids }),
+  z.object({ t: z.literal('pop'), ids }),
+  z.object({ t: z.literal('aim'), seat: z.string().max(12) }),
+  z.object({ t: z.literal('prank'), kind: z.enum(PRANKS) }),
+  z.object({ t: z.literal('charm'), i: z.number().int().min(0).max(2) }),
 ]);
 
 export function readHello(raw: unknown): HelloRequest | null {

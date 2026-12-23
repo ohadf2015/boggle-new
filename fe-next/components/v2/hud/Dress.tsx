@@ -5,6 +5,7 @@ import { fill, useStrings } from '../strings';
 import { sfx } from '../sound';
 import { SKINS } from '../stage/skins';
 import css from '../v2.module.css';
+import { foundHats, mayWear } from './gifts';
 import { Icon } from './icons';
 
 interface Props { me: SeatView; taken: ReadonlySet<number>; onWear: (name: string, look: Look) => void; onClose: () => void }
@@ -13,6 +14,7 @@ interface Props { me: SeatView; taken: ReadonlySet<number>; onWear: (name: strin
 export function Dress({ me, taken, onWear, onClose }: Props) {
   const t = useStrings();
   const [name, setName] = useState(me.name);
+  const [found] = useState(foundHats);
   const wear = (look: Look) => { sfx.boop(); onWear(name, look); };
   return (
     <div className={css.panel} role="dialog" aria-label={t.dress}>
@@ -27,7 +29,7 @@ export function Dress({ me, taken, onWear, onClose }: Props) {
       </div>
       <div className={css.hats}>
         {Array.from({ length: LOOK_HATS }, (_, i) => (
-          <button key={i} type="button" className={css.pick} aria-pressed={me.look.hat === i} onClick={() => wear({ ...me.look, hat: i })}>{t.hats[i]}</button>
+          <button key={i} type="button" className={css.pick} aria-pressed={me.look.hat === i} disabled={!mayWear(i, found) && me.look.hat !== i} onClick={() => wear({ ...me.look, hat: i })}>{t.hats[i]}{!mayWear(i, found) && <small>{t.gift.locked}</small>}</button>
         ))}
       </div>
     </div>

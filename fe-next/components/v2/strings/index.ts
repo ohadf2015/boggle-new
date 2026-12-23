@@ -18,5 +18,8 @@ export const StringsContext = createContext<V2Strings>(en);
 export const useStrings = () => useContext(StringsContext);
 
 /** Fill the {gaps} in a line. */
-export const fill = (line: string, gaps: Record<string, string | number>): string =>
-  line.replace(/\{(\w+)\}/g, (all, k: string) => (k in gaps ? String(gaps[k]) : all));
+/** "{n} point|{n} points": the first form is for exactly one. */
+export const fill = (line: string, gaps: Record<string, string | number>): string => {
+  const [one, many = one] = line.split('|');
+  return (gaps.n === 1 ? one : many).replace(/\{(\w+)\}/g, (all, k: string) => (k in gaps ? String(gaps[k]) : all));
+};

@@ -45,7 +45,7 @@ export interface Game {
   locked(id: string, phase: PhaseView): boolean;
   /** Seat ids, best first. */
   finish(order: string[]): void;
-  view(id: string, phase: PhaseView): Partial<Pick<RoomView, 'rarest' | 'globe'>>;
+  view(id: string, phase: PhaseView): Partial<Pick<RoomView, 'rarest' | 'globe' | 'blast'>>;
 }
 
 export const no = (why: Extract<Result, { ok: false }>['why']): Result => ({ ok: false, why });

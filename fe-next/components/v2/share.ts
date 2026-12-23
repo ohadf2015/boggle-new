@@ -1,7 +1,6 @@
 /** The picture people send: their word, and the crowd of 1,000 with the few who agree lit up. */
 import { stripEmoji } from '@/lib/share/stripEmoji';
 import { fill, type V2Strings } from './strings';
-import { rarityLine } from './hud/Results';
 
 const W = 1080;
 const H = 1350;
@@ -9,7 +8,10 @@ const INK = '#12121f';
 
 export interface ShareCard {
   word: string;
-  n: number;
+  /** Why it was good. */
+  line: string;
+  /** Rarest Word only: how many in the crowd of 1,000 say it too, and to which clue. */
+  n?: number;
   clue: string;
   portrait: HTMLCanvasElement | null;
   font: string;
@@ -70,14 +72,12 @@ function foot(x: CanvasRenderingContext2D, font: string, line: string): void {
   x.fillText(line, W / 2, H - 28);
 }
 
-export function drawCard(c: ShareCard): HTMLCanvasElement {
-  const { cv, x } = blank('#2b2359', c.rtl);
-
+function crowd(x: CanvasRenderingContext2D, n: number): void {
   // 40 by 25 people: the lit ones say the same word.
   const cols = 40;
   const gap = 25.4;
   const lit = new Set<number>();
-  for (let k = 0, i = 517; k < Math.min(1000, c.n); k++, i = (i + 389) % 1000) lit.add(i);
+  for (let k = 0, i = 517; k < Math.min(1000, n); k++, i = (i + 389) % 1000) lit.add(i);
   const left = (W - (cols - 1) * gap) / 2;
   for (let i = 0; i < 1000; i++) {
     const px = left + (i % cols) * gap;
@@ -88,23 +88,28 @@ export function drawCard(c: ShareCard): HTMLCanvasElement {
     x.arc(px, py, on ? 11 : 8, 0, 7);
     x.fill();
   }
+}
 
+export function drawCard(c: ShareCard): HTMLCanvasElement {
+  const { cv, x } = blank('#2b2359', c.rtl);
+
+  if (c.n !== undefined) crowd(x, c.n);
   if (c.portrait) x.drawImage(c.portrait, W / 2 - 330, 560, 660, 660);
 
   x.font = `600 46px ${c.font}`;
   x.fillStyle = '#d9d3f2';
-  x.fillText(c.t.shareTitle, W / 2, 110);
+  x.fillText(c.n === undefined ? c.t.award.bigpop : c.t.shareTitle, W / 2, 110);
   const word = c.word.toUpperCase();
   const size = fit(x, word, c.font, 190, W - 130);
   bold(x, word, W / 2, 270, '#fff6e0', size * 0.16);
-  fit(x, rarityLine(c.t, c.n), c.font, 58, W - 160);
+  fit(x, c.line, c.font, 58, W - 160);
   x.fillStyle = '#bfff00';
-  x.fillText(rarityLine(c.t, c.n), W / 2, 415);
+  x.fillText(c.line, W / 2, 415);
   x.font = `600 44px ${c.font}`;
   x.fillStyle = '#fff6e0';
-  wrap(x, fill(c.t.shareLine, { clue: c.clue }), W - 160).slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, 500 + i * 56));
+  if (c.clue) wrap(x, fill(c.t.shareLine, { clue: c.clue }), W - 160).slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, 500 + i * 56));
 
-  foot(x, c.font, c.t.shareCrowd);
+  foot(x, c.font, c.n === undefined ? c.t.games.blast : c.t.shareCrowd);
   return cv;
 }
 
@@ -135,6 +140,29 @@ export function drawMap(c: MapCard): HTMLCanvasElement {
     bold(x, word, W / 2, 235, '#fff6e0', s * 0.2);
   }
   foot(x, c.font, c.t.globe.shareLine);
+  return cv;
+}
+
+/** The group photo, stuck on a card like one from a photo booth. */
+export function drawPhoto(photo: HTMLCanvasElement, c: { caption: string; font: string; rtl: boolean; t: V2Strings }): HTMLCanvasElement {
+  const { cv, x } = blank('#ff5cab', c.rtl);
+  x.save();
+  x.translate(W / 2, 590);
+  x.rotate(-0.025);
+  x.fillStyle = INK;
+  x.fillRect(-470 + 14, -520 + 16, 940, 1080);
+  x.fillStyle = '#fff6e0';
+  x.fillRect(-470, -520, 940, 1080);
+  x.drawImage(photo, -430, -480, 860, 860);
+  x.lineWidth = 10;
+  x.strokeStyle = INK;
+  x.strokeRect(-430, -480, 860, 860);
+  x.strokeRect(-470, -520, 940, 1080);
+  fit(x, c.caption, c.font, 60, 840);
+  x.fillStyle = INK;
+  x.fillText(c.caption, 0, 470);
+  x.restore();
+  foot(x, c.font, c.t.title);
   return cv;
 }
 

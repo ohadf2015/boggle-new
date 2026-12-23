@@ -5,7 +5,7 @@ import { fill, loadStrings } from '../strings';
 type Tree = Record<string, unknown>;
 const flat = (o: Tree, path = ''): [string, string][] =>
   Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' && v ? flat(v as Tree, `${path}${k}.`) : [[path + k, String(v)] as [string, string]]));
-const gaps = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+const gaps = (s: string) => [...new Set(s.match(/\{\w+\}/g))].sort().join();
 
 describe('v2 words in every language', () => {
   const base = new Map(flat(en));

@@ -227,3 +227,15 @@ describe('bots on the globe', () => {
     }
   });
 });
+
+describe('coming in late', () => {
+  it('gets free land only, so leaving and coming back takes nothing from the others', () => {
+    const g = setup();
+    g.start();
+    const land = () => g.view().seats.find((s) => s.id === g.me)!.score;
+    const mine = land();
+    expect(mine).toBe(7);
+    for (let i = 0; i < 60; i++) g.room.leave(g.room.join(`x${i}`, { name: 'X', look: LOOK }, g.time())!, g.time());
+    expect(land()).toBe(mine);
+  });
+});

@@ -11,7 +11,7 @@ import type { Dial, LinkEvents } from '../link/link';
 vi.mock('../stage/Stage', () => ({ Stage: class { constructor() { throw new Error('no WebGL'); } } }));
 
 const clue = (id: string, kind: 'list' | 'rule' = 'list'): ClueData => ({ id, text: `Clue ${id}`, kind, rule: { contains: 'a' }, show: {}, crowd: { cat: 300, bat: 40, yak: 1 } });
-const words = { source: '', words: 'cat dog sun tea ten net rat tar art ear eat ate sea toe one nose rose' };
+const words = { source: '', words: 'cat dog sun tea ten net rat tar art ear eat ate sea toe one nose rose tone note tear rate near earn seat east tire rite aeon' };
 const globe = { en: words, he: words };
 const clues = { en: [clue('a'), clue('b'), clue('c'), clue('d', 'rule'), clue('e', 'rule')], he: [] };
 
@@ -58,14 +58,32 @@ describe('a game on screen', () => {
     await until(/needs 3D/);
     for (let i = 0; i < 40 && screen.queryAllByText('bot').length < 3; i++) await pass(250);
     fireEvent.click(screen.getByRole('button', { name: "I'm ready" }));
-    await until('Drag to turn');
+    await until(/Drag the edge to turn/);
     // Four people, four strips of land.
     expect(screen.getAllByRole('listitem')).toHaveLength(4);
     await until('Counting the land', 130_000);
     await until('Rematch');
-    expect(screen.getByText('Your land')).toBeTruthy();
+    // The podium comes first, then my own page, with the rematch there all along.
+    await until('A gift for you');
+    fireEvent.click(screen.getByRole('button', { name: /A gift for you/ }));
+    expect(screen.queryByRole('button', { name: /A gift for you/ })).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'Everyone' }));
+    expect(screen.getAllByText(/% of the world/).length).toBeGreaterThanOrEqual(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Play something else' }));
     fireEvent.click(screen.getByRole('button', { name: 'Rarest Word' }));
     await until('Play Rarest Word');
+  }, 60_000);
+  it('plays Blast Arena to the end, even where the tower cannot be drawn', async () => {
+    open();
+    await waitFor(() => screen.getByRole('button', { name: 'Blast Arena' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Blast Arena' }));
+    await until(/Blast Arena needs 3D/);
+    for (let i = 0; i < 40 && screen.queryAllByText('bot').length < 3; i++) await pass(250);
+    fireEvent.click(screen.getByRole('button', { name: "I'm ready" }));
+    await until('Swipe a word, any direction');
+    await until('Awards', 130_000);
+    fireEvent.click(screen.getByRole('tab', { name: 'Awards' }));
+    expect(screen.getByText('Biggest blast')).toBeTruthy();
   }, 60_000);
 });
 
@@ -102,5 +120,14 @@ describe('real keyboards', () => {
     expect(readKey(k('a', 'KeyA'), 'en')).toEqual({ letter: 'A' });
     expect(readKey(k('r', 'KeyR', { ctrlKey: true }), 'en')).toBeNull();
     expect(readKey(k('F5'), 'en')).toBeNull();
+  });
+});
+
+describe('people whose language has no word list yet', () => {
+  it('hear in which language the room plays', async () => {
+    // Texts load on demand; the fake clock does not wait for the file.
+    await import('../strings/es');
+    render(<V2App locale="es" code="" dial={dialLocal({ clues, globe, tally: new MemoryTally(), isWord: () => false })} onExit={() => {}} />);
+    await until(/se juega en inglés/);
   });
 });

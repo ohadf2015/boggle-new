@@ -2,9 +2,11 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { drawFaces, faceShape, type Mood } from './face';
+import { soften, sugar } from './light';
+import { INK } from './skins';
 
-export const INK = '#12121f';
-export { SKINS } from './skins';
+export { INK, SKINS } from './skins';
 export const PARTY = ['#bfff00', '#ff5cab', '#3fe3f2', '#ffd84d', '#a78bff', '#ff8f3f'];
 
 export const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -16,30 +18,56 @@ export const backOut = (t: number) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 
 
 export const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/**
+ * A shape blown up by `t` and drawn inside out, which leaves only its edge. `behind` pushes it back by that
+ * many units, so it shows around the whole figure and never between two parts of it.
+ */
+export function growing(color: THREE.ColorRepresentation, t: number, behind = 0): THREE.MeshBasicMaterial {
+  const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec3 soft;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += soft * ${t.toFixed(4)};`)
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        vec4 back = projectionMatrix * (mvPosition - vec4(0., 0., ${behind.toFixed(4)} * length(modelMatrix[1].xyz), 0.));
+        gl_Position.z = back.z / back.w * gl_Position.w;`);
+  };
+  m.customProgramCacheKey = () => `grow${t},${behind}`;
+  return m;
+}
+
+export type Paint = THREE.MeshStandardMaterial;
+
 /** What one stage draws with. Made per stage, so leaving the page frees all of it. */
 export class Kit {
-  readonly ramp: THREE.DataTexture;
+  /** What shiny things mirror, for scenes drawn on the side such as share pictures. */
+  room: THREE.Texture | null = null;
   readonly ink = new THREE.MeshBasicMaterial({ color: INK });
-  private readonly outlineMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+  private readonly lines = new Map<string, THREE.MeshBasicMaterial>();
   private readonly geos = new Map<string, THREE.BufferGeometry>();
+  private faces: THREE.MeshBasicMaterial | null = null;
   private sheet: THREE.CanvasTexture | null = null;
   private letterMat: THREE.MeshBasicMaterial | null = null;
   private readonly cells = new Map<string, [number, number]>();
 
-  constructor(private readonly font: string) {
-    this.ramp = new THREE.DataTexture(new Uint8Array([150, 205, 255]), 3, 1, THREE.RedFormat);
-    this.ramp.minFilter = this.ramp.magFilter = THREE.NearestFilter;
-    this.ramp.needsUpdate = true;
-  }
+  constructor(private readonly font: string) {}
 
-  toon(color: THREE.ColorRepresentation, o: THREE.MeshToonMaterialParameters = {}): THREE.MeshToonMaterial {
-    return new THREE.MeshToonMaterial({ color, gradientMap: this.ramp, ...o });
+  /** What everything solid is made of: glazed sugar that picks up the light of the room round it. */
+  toon(color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}): Paint {
+    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0, ...o });
+    m.onBeforeCompile = sugar;
+    m.customProgramCacheKey = () => 'sugar';
+    m.userData.kit = this;
+    return m;
   }
 
   /** Build a shape once, use it everywhere. */
   geo<T extends THREE.BufferGeometry>(key: string, make: () => T): T {
     let g = this.geos.get(key);
-    if (!g) this.geos.set(key, (g = make()));
+    if (!g) {
+      this.geos.set(key, (g = make()));
+      soften(g);
+    }
     return g as T;
   }
 
@@ -47,29 +75,46 @@ export class Kit {
     return this.geo(`box${w},${h},${d},${r}`, () => new RoundedBoxGeometry(w, h, d, s, r));
   }
 
-  outline(mesh: THREE.Mesh, t = 0.05): THREE.Mesh {
-    const m = new THREE.Mesh(mesh.geometry, this.outlineMat);
-    if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
-    const s = mesh.geometry.boundingBox!.getSize(new THREE.Vector3());
-    m.scale.set(1 + (2 * t) / s.x, 1 + (2 * t) / s.y, 1 + (2 * t) / s.z);
+  /** A thick ink line, as wide on a thin arm as on the body. What has one is solid, so it also throws a shadow.
+   * `behind` keeps the line of a hat from cutting through the head it sits on. */
+  outline(mesh: THREE.Mesh, t = 0.05, behind = 0): THREE.Mesh {
+    soften(mesh.geometry);
+    mesh.castShadow = mesh.receiveShadow = true;
+    const m = new THREE.Mesh(mesh.geometry, this.grown(t, behind));
     mesh.add(m);
     return m;
+  }
+  private grown(t: number, behind: number): THREE.MeshBasicMaterial {
+    const key = `${t},${behind}`;
+    const old = this.lines.get(key);
+    if (old) return old;
+    const m = growing(INK, t, behind);
+    this.lines.set(key, m);
+    return m;
+  }
+
+  /** The mascot's face, one size for everybody. */
+  face(mood: Mood): THREE.PlaneGeometry {
+    return this.geo(`face-${mood}`, () => faceShape(mood, 1.1, 1.1));
+  }
+  get faceMat(): THREE.MeshBasicMaterial {
+    return (this.faces ??= new THREE.MeshBasicMaterial({ map: drawFaces(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   }
 
   /** All letters of both alphabets on one sheet. Redrawn once the web font arrives. */
   private drawLetters(): void {
     const chars = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ...'אבגדהוזחטיכלמנסעפצקרשתםןץףך'];
     const cv = document.createElement('canvas');
-    cv.width = 1024;
-    cv.height = 896;
+    cv.width = 1536;
+    cv.height = 1344;
     const x = cv.getContext('2d')!;
     const paint = () => {
       x.clearRect(0, 0, cv.width, cv.height);
       x.fillStyle = '#fff';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
-      x.font = `700 100px ${this.font}`;
-      chars.forEach((c, i) => x.fillText(c, (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 70));
+      x.font = `700 150px ${this.font}`;
+      chars.forEach((c, i) => x.fillText(c, (i % 8) * 192 + 96, Math.floor(i / 8) * 192 + 105));
     };
     chars.forEach((c, i) => this.cells.set(c, [(i % 8) / 8, 1 - (Math.floor(i / 8) + 1) / 7]));
     paint();
@@ -77,7 +122,7 @@ export class Kit {
     this.sheet.colorSpace = THREE.SRGBColorSpace;
     this.sheet.anisotropy = 4;
     this.letterMat = new THREE.MeshBasicMaterial({ map: this.sheet, color: INK, transparent: true, depthWrite: false });
-    document.fonts?.load?.(`700 100px ${this.font}`, 'Aא').then(() => {
+    document.fonts?.load?.(`700 150px ${this.font}`, 'Aא').then(() => {
       if (!this.sheet) return;
       paint();
       this.sheet.needsUpdate = true;
@@ -121,9 +166,10 @@ export class Kit {
   dispose(): void {
     for (const g of this.geos.values()) g.dispose();
     this.geos.clear();
-    this.ramp.dispose();
     this.ink.dispose();
-    this.outlineMat.dispose();
+    for (const m of this.lines.values()) m.dispose();
+    this.faces?.map?.dispose();
+    this.faces?.dispose();
     this.letterMat?.dispose();
     this.sheet?.dispose();
     this.sheet = null;
@@ -134,7 +180,7 @@ export class Kit {
 export function dropMaterials(root: THREE.Object3D, keep: Kit): void {
   root.traverse((o) => {
     const m = (o as THREE.Mesh).material as THREE.Material | undefined;
-    if (m && 'gradientMap' in m && (m as THREE.MeshToonMaterial).gradientMap === keep.ramp) m.dispose();
+    if (m?.userData.kit === keep) m.dispose();
   });
 }
 

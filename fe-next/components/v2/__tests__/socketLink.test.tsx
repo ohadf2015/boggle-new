@@ -14,7 +14,7 @@ const fire = (name: string, ...a: unknown[]) => (fake.handlers.get(name) as Hand
 describe('the live line', () => {
   beforeEach(() => {
     fake.handlers.clear();
-    fake.socket = { connected: false, active: false, on: (n: string, f: Handler) => fake.handlers.set(n, f), connect: vi.fn(), disconnect: vi.fn(), emit: vi.fn() };
+    fake.socket = { connected: false, active: false, on: (n: string, f: Handler) => { const old = fake.handlers.get(n); fake.handlers.set(n, (...a) => { old?.(...a); f(...a); }); }, off: () => {}, connect: vi.fn(), disconnect: vi.fn(), emit: vi.fn() };
   });
   afterEach(() => vi.clearAllMocks());
 
@@ -38,6 +38,16 @@ describe('the live line', () => {
     link.close();
     window.dispatchEvent(new Event('online'));
     expect(fake.socket.connect).toHaveBeenCalledTimes(2);
+  });
+
+  it('dials again after the server turned it away for a while', () => {
+    vi.useFakeTimers();
+    const link = dialServer('device', events());
+    fire('connect_error', Object.assign(new Error('Too many connections'), { data: { retryAfterMs: 1000 } }));
+    vi.advanceTimersByTime(7000);
+    expect(fake.socket.connect).toHaveBeenCalledTimes(1);
+    link.close();
+    vi.useRealTimers();
   });
 
   it('answers at once when there is no connection', async () => {

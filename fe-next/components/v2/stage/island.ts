@@ -13,9 +13,10 @@ export class Island {
 
   constructor(kit: Kit) {
     const disc = (r: number, r2: number, h: number, y: number, color: string, line = 0.07) => {
-      const m = new THREE.Mesh(kit.geo(`disc${r},${r2},${h}`, () => new THREE.CylinderGeometry(r, r2, h, 48)), kit.toon(color));
+      const m = new THREE.Mesh(kit.geo(`disc${r},${r2},${h}`, () => new THREE.CylinderGeometry(r, r2, h, 96)), kit.toon(color));
       m.position.y = y;
       if (line) kit.outline(m, line);
+      m.receiveShadow = true;
       this.root.add(m);
     };
     disc(EDGE, EDGE, 0.5, -0.25, '#86ead2', 0);
@@ -25,7 +26,7 @@ export class Island {
     disc(EDGE + 0.75, EDGE + 0.2, 0.26, -2.5, '#a78bff', 0.07);
 
     // Icing running down the side.
-    const drip = kit.geo('drip', () => new THREE.CapsuleGeometry(0.34, 1, 4, 10));
+    const drip = kit.geo('drip', () => new THREE.CapsuleGeometry(0.34, 1, 8, 20));
     const drips = new THREE.InstancedMesh(drip, kit.toon('#86ead2'), 30);
     const o = new THREE.Object3D();
     for (let i = 0; i < 30; i++) {
@@ -37,10 +38,11 @@ export class Island {
       o.updateMatrix();
       drips.setMatrixAt(i, o.matrix);
     }
+    drips.castShadow = drips.receiveShadow = true;
     this.root.add(drips);
 
-    const sprinkle = kit.geo('sprinkle', () => new THREE.CapsuleGeometry(0.05, 0.2, 2, 6));
-    const sprinkles = new THREE.InstancedMesh(sprinkle, new THREE.MeshBasicMaterial(), 90);
+    const sprinkle = kit.geo('sprinkle', () => new THREE.CapsuleGeometry(0.05, 0.2, 4, 10));
+    const sprinkles = new THREE.InstancedMesh(sprinkle, kit.toon('#ffffff'), 90);
     const c = new THREE.Color();
     for (let i = 0; i < 90; i++) {
       const a = rand(0, Math.PI * 2);
@@ -52,16 +54,17 @@ export class Island {
       sprinkles.setMatrixAt(i, o.matrix);
       sprinkles.setColorAt(i, c.set(PARTY[i % PARTY.length]));
     }
+    sprinkles.castShadow = true;
     this.root.add(sprinkles);
 
     for (let i = 0; i < CANDLES; i++) {
       const a = Math.PI + (i - 2) * 0.3;
       const g = new THREE.Group();
       g.position.set(Math.sin(a) * (EDGE - 0.45), 0, Math.cos(a) * (EDGE - 0.45));
-      const wax = new THREE.Mesh(kit.geo('wax', () => new THREE.CylinderGeometry(0.13, 0.13, 1, 12)), kit.toon(PARTY[i]));
+      const wax = new THREE.Mesh(kit.geo('wax', () => new THREE.CylinderGeometry(0.13, 0.13, 1, 24)), kit.toon(PARTY[i]));
       wax.position.y = 0.5;
       kit.outline(wax, 0.045);
-      const flame = new THREE.Mesh(kit.geo('flame', () => new THREE.SphereGeometry(0.16, 10, 10)), new THREE.MeshBasicMaterial({ color: '#ffd84d' }));
+      const flame = new THREE.Mesh(kit.geo('flame', () => new THREE.SphereGeometry(0.16, 18, 16)), new THREE.MeshBasicMaterial({ color: '#ffd84d' }));
       flame.position.y = 1.24;
       g.add(wax, flame);
       this.flames.push(flame);
@@ -223,6 +226,6 @@ export class WordToy {
   private remove(o: THREE.Object3D): void {
     this.root.remove(o);
     dropMaterials(o, this.kit);
-    if (o instanceof THREE.Mesh && !('gradientMap' in (o.material as THREE.Material))) (o.material as THREE.Material).dispose();
+    if (o instanceof THREE.Mesh && !(o.material as THREE.Material).userData.kit) (o.material as THREE.Material).dispose();
   }
 }

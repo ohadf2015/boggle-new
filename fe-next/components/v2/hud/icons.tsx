@@ -15,10 +15,21 @@ const P = {
   star: 'M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z',
   globe: 'M3.500 12a8.500 8.500 0 1 0 17 0 8.500 8.500 0 1 0-17 0M3.500 12h17M12 3.500c-5 5-5 12 0 17M12 3.500c5 5 5 12 0 17',
   crowd: 'M8.500 8.500a2.600 2.600 0 1 0-5.200 0 2.600 2.600 0 1 0 5.200 0M20.700 8.500a2.600 2.600 0 1 0-5.200 0 2.600 2.600 0 1 0 5.200 0M14.800 6a2.800 2.800 0 1 0-5.600 0 2.800 2.800 0 1 0 5.600 0M2 18c0-5 7-5 7-1M22 18c0-5-7-5-7-1M7.500 20c0-9 9-9 9 0',
+  blast: 'M4 13h7v7H4zM13 13h7v7h-7zM4 4h7v7H4zM16.500 3v3M21 7.500h-3M20 3.500l-2 2M14 10l1.500-1.500',
+  heart: 'M12 20C5 15 3 11.500 4.500 8S10 5.500 12 8.500C14 5.500 18 4.500 19.500 8S19 15 12 20z',
+  vowels: 'M4 18L9 5l5 13M6 13.500h6M20 18v-6m0 3a2.700 2.700 0 1 1-5 0 2.700 2.700 0 1 1 5 0',
+  long: 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4',
+  short: 'M3 12h6M15 12h6M6 9l3 3-3 3M18 9l-3 3 3 3',
+  bomb: 'M17 15a6.500 6.500 0 1 1-13 0 6.500 6.500 0 1 1 13 0M15 10l3-3M18 7c1-2 2-2 3-1',
+  moves: 'M12 4v16M4 12h16M12 4l-2.500 2.500M12 4l2.500 2.500M20 12l-2.500-2.500M20 12l-2.500 2.500',
+  pick: 'M5 20L15 9M8 5c5-1 10 2 12 8',
+  echo: 'M5 9v6M9 6v12M14 9v6M18 6v12',
+  gem: 'M7 5h10l4 5-9 10L3 10zM3 10h18M9 10l3 10 3-10',
   save: 'M12 4v11m-4-4l4 4 4-4M5 17v3h14v-3',
 } as const;
 
-export function Icon({ name }: { name: keyof typeof P }) {
+export type IconName = keyof typeof P;
+export function Icon({ name }: { name: IconName }) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={P[name]} />

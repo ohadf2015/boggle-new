@@ -1,5 +1,5 @@
 /** The rules of World Clash. Everybody plays at once on one globe; whoever holds the most land at the end wins. */
-import { COUNT_BEAT_MS, COUNT_LEAD_MS, COUNT_TAIL_MS, GRAB_MS } from '../timing';
+import { COUNT_BEAT_MS, COUNT_LEAD_MS, COUNT_TAIL_MS, GRAB_MS, RUSH_MS } from '../timing';
 import { restoreFinal, type IsWord } from '../letters';
 import { no, type Game, type Player, type Step, type Table } from '../rules';
 import type { Action, Award, PhaseView, Result } from '../types';
@@ -15,7 +15,17 @@ export const SPLASH_AT = 5;
 const POCKET = 5;
 const FIRST_STAR_MS = 12_000;
 const NEXT_STAR_MS = 17_000;
+const GOLD_MS = 15_000;
+const COMETS = 8;
+/** What a star can hold. The first one is always the big splash, so people learn that stars are worth it. */
+export const PRIZES = ['boom', 'comets', 'gold'] as const;
+export type Prize = (typeof PRIZES)[number];
+/** Losing this much land at once hurts enough for a payback. */
+const GRUDGE_AT = 3;
+export const GRUDGE_MS = 12_000;
 const HINT_AFTER_MS = 11_000;
+/** Somebody without a word yet is shown one almost at once. */
+const FIRST_HINT_MS = 1200;
 
 export interface GlobeDeps {
   lexicon: Lexicon;
@@ -36,6 +46,10 @@ interface Side {
   used: Set<string>;
   trace: number[];
   hint: number[] | null;
+  /** Until then every word of theirs splashes. */
+  goldUntil: number;
+  /** Whom they may pay back, and until when. */
+  grudge: { side: number; until: number } | null;
 }
 
 export class GlobeGame implements Game {
@@ -49,6 +63,8 @@ export class GlobeGame implements Game {
   /** When it landed, on the round's clock. */
   starAt = 0;
   private nextStar = FIRST_STAR_MS;
+  private caught = 0;
+  private startedAt = 0;
   private readonly bots: GlobeBots;
   private ended: GlobeView['finale'] = null;
 
@@ -61,12 +77,12 @@ export class GlobeGame implements Game {
 
   /* ---------- people ---------- */
 
-  /** Give somebody a first patch of land, as far from the others as it gets. */
+  /** Give somebody a first patch of free land, as far from the others as it gets. */
   private settle(p: Player): Side {
     const home = farthest(this.sides.map((s) => s.at), this.table.rng, (i) => i !== this.star);
-    const side: Side = { id: p.id, land: 0, words: [], best: '', stolen: 0, stars: 0, at: home, since: 0, used: new Set(), trace: [], hint: null };
+    const side: Side = { id: p.id, land: 0, words: [], best: '', stolen: 0, stars: 0, at: home, since: 0, used: new Set(), trace: [], hint: null, goldUntil: 0, grudge: null };
     const me = this.sides.push(side) - 1;
-    for (const i of [home, ...TILES[home].near]) this.own[i] = me;
+    for (const i of [home, ...TILES[home].near]) if (this.own[i] < 0) this.own[i] = me;
     return side;
   }
 
@@ -105,13 +121,15 @@ export class GlobeGame implements Game {
   tick(phase: PhaseView, now: number): void {
     if (phase.name !== 'grab') return;
     const t = now - phase.startedAt;
+    this.startedAt = phase.startedAt;
+    for (const s of this.sides) if (s.grudge && t >= s.grudge.until) { s.grudge = null; this.table.touch(); }
     if (this.star === null && t >= this.nextStar && t < GRAB_MS - 8000) this.dropStar(t);
     this.bots.tick(t);
     for (const p of this.table.players()) {
       const s = this.sides[this.sideOf(p.id)];
       if (p.bot || !s) continue;
       const stale = s.hint && !this.deps.lexicon.has(this.spell(s.hint));
-      if (stale || (!s.hint && t - s.since > HINT_AFTER_MS)) {
+      if (stale || (!s.hint && t - s.since > (s.words.length ? HINT_AFTER_MS : FIRST_HINT_MS))) {
         s.hint = this.hintFor(s);
         s.since = t;
         this.table.touch();
@@ -129,7 +147,9 @@ export class GlobeGame implements Game {
   private hintFor(s: Side): number[] | null {
     const { rng } = this.table;
     const me = this.sides.indexOf(s);
-    const around = [s.at, ...TILES[s.at].near, ...TILES[s.at].near.flatMap((i) => TILES[i].near)];
+    const close = [s.at, ...TILES[s.at].near];
+    // The first one starts at home, where a newcomer is looking.
+    const around = s.words.length ? [...close, ...close.flatMap((i) => TILES[i].near)] : close;
     for (let n = 0; n < 25; n++) {
       const path = this.deps.lexicon.find(around[Math.floor(rng() * around.length)], this.letters, 4, rng, (w, p) => !s.used.has(w) && p.some((i) => this.own[i] !== me));
       if (path) return path;
@@ -180,8 +200,13 @@ export class GlobeGame implements Game {
     const me = this.sides.indexOf(side);
     const star = this.star !== null && path.includes(this.star);
     const more = new Set<number>();
-    if (star) for (const i of TILES[this.star!].near) for (const k of [i, ...TILES[i].near]) more.add(k);
-    if (path.length >= SPLASH_AT) for (const i of path) for (const k of TILES[i].near) if (TILES[k].near.filter((n) => path.includes(n)).length > 1) more.add(k);
+    const prize = star ? this.openStar() : undefined;
+    if (prize === 'boom') for (const i of TILES[this.star!].near) for (const k of [i, ...TILES[i].near]) more.add(k);
+    if (prize === 'comets') for (const i of this.comets(me, path)) more.add(i);
+    if (prize === 'gold') side.goldUntil = t + GOLD_MS;
+    const paid = side.grudge && t < side.grudge.until && path.some((i) => this.own[i] === side.grudge!.side) ? side.grudge.side : null;
+    if (paid !== null) side.grudge = null;
+    if (paid !== null || path.length >= SPLASH_AT || t < side.goldUntil || t >= GRAB_MS - RUSH_MS) for (const i of path) for (const k of TILES[i].near) if (TILES[k].near.filter((n) => path.includes(n)).length > 1) more.add(k);
     const before = this.own.map((o) => o);
     for (const i of [...path, ...more]) this.own[i] = me;
     for (const i of this.pockets(me)) {
@@ -190,6 +215,9 @@ export class GlobeGame implements Game {
     }
     const got = before.flatMap((o, i) => (o !== me && this.own[i] === me ? [i] : []));
     const stole = got.filter((i) => before[i] >= 0).length;
+
+    // Payback is one hit back, not an endless feud.
+    if (paid === null) this.sides.forEach((s, o) => { if (o !== me && got.filter((i) => before[i] === o).length >= GRUDGE_AT) s.grudge = { side: me, until: t + GRUDGE_MS }; });
 
     // The letters of the word are used up: new ones flip in, so nobody can take it back with the same word.
     for (const i of path) this.letters[i] = '';
@@ -208,8 +236,20 @@ export class GlobeGame implements Game {
     side.since = t;
     side.hint = null;
     this.tally();
-    this.table.fx({ k: 'claim', id: side.id, word: spoken, path, more: got.filter((i) => !path.includes(i)), stole, gain: got.length, star });
+    this.table.fx({ k: 'claim', id: side.id, word: spoken, path, more: got.filter((i) => !path.includes(i)), stole, gain: got.length, star, prize, payback: paid === null ? undefined : this.sides[paid].id });
     return { ok: true };
+  }
+
+  private openStar(): Prize {
+    return this.caught++ === 0 ? 'boom' : PRIZES[Math.floor(this.table.rng() * PRIZES.length)];
+  }
+
+  /** Where comets fall: on whoever else holds the most, or on free land. */
+  private comets(me: number, path: number[]): number[] {
+    const rival = this.sides.map((_, i) => ({ i, land: i === me ? -1 : this.own.filter((o) => o === i).length })).sort((a, b) => b.land - a.land)[0];
+    const spots = (of: number) => this.own.flatMap((o, i) => (o === of && !path.includes(i) ? [i] : []));
+    const pool = rival && rival.land > COMETS ? spots(rival.i) : spots(-1);
+    return Array.from({ length: Math.min(COMETS, pool.length) }, () => pool.splice(Math.floor(this.table.rng() * pool.length), 1)[0]);
   }
 
   /** Small spots of other land with mine all around. */
@@ -280,6 +320,7 @@ export class GlobeGame implements Game {
         sides: this.sides.map((s) => s.id),
         star: this.star,
         hint: name === 'grab' ? side?.hint ?? null : null,
+        grudge: name === 'grab' && side?.grudge ? { seat: this.sides[side.grudge.side].id, until: this.startedAt + side.grudge.until } : null,
         count: name === 'count' ? this.count() : null,
         finale: name === 'finale' ? this.ended : null,
       },

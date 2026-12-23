@@ -7,17 +7,19 @@ import type { Fx, PhaseName, RoomView } from '@/shared/v2/types';
 import { buzz, sfx } from '../../sound';
 import type { Character } from '../character';
 import { PARTY, SKINS, clamp, ease, lerp } from '../kit';
+import { Sun, mirror } from '../light';
 import { snapshot } from '../portrait';
-import { SKY, type Shot } from '../shots';
+import { SKY, finaleShot, type Shot } from '../shots';
 import type { Backstage, Show } from '../show';
+import { Hand } from '../hand';
 import { Finger, type Spelling } from './Finger';
 import { Planet } from './Planet';
 
 /** Size of the globe on the stage, and of the people on it. */
 const R = 3.2;
-const PERSON = 0.085;
+const PERSON = 0.125;
 /** High above the cake while people play; behind the podium when they celebrate. */
-const SKY_SPOT = new THREE.Vector3(0, 30, 0);
+export const SKY_SPOT = new THREE.Vector3(0, 30, 0);
 const PODIUM_SPOT = new THREE.Vector3(0, 3.4, -8.5);
 const AWAY_SPOT = new THREE.Vector3(0, 26, -22);
 /** The wave runs this fast over the tiles of a word. */
@@ -54,18 +56,24 @@ export class GlobeShow implements Show {
   private pitch = 0.1;
   private spinYaw = 0;
   private spinPitch = 0;
+  private steerX = 0;
+  private steerY = 0;
   private goal: THREE.Vector3 | null = null;
   private counted = -1;
   private podium = true;
   private readonly delay = new Map<number, number>();
   private readonly traces = new Map<string, number[]>();
 
+  private readonly hand = new Hand(0.62);
+  private readonly spot = new THREE.Vector3();
+  private readonly eye = new THREE.Vector3();
+
   constructor(private readonly on: Backstage, hooks: GlobeHooks) {
     this.planet = new Planet(on.kit);
     this.planet.root.scale.setScalar(R);
     this.planet.root.position.copy(SKY_SPOT);
     this.planet.root.visible = false;
-    on.scene.add(this.planet.root);
+    on.scene.add(this.planet.root, this.hand.sprite);
     this.finger = new Finger(on, this.planet, hooks, {
       turn: (dx, dy) => this.spin(dx, dy),
       roll: (dx, dy) => {
@@ -73,6 +81,8 @@ export class GlobeShow implements Show {
         this.pitch = clamp(this.pitch + dy, -1.15, 1.15);
       },
       changed: () => this.paint(),
+      show: (i) => this.lookAt(this.planet.at[i]),
+      worth: (i) => this.worth(i),
     });
   }
 
@@ -163,7 +173,8 @@ export class GlobeShow implements Show {
       const seat = view.seats.find((s) => s.id === id);
       if (seat) for (const i of path) held.set(i, { color: SKINS[seat.look.color], lift: 0.07 });
     }
-    for (const i of this.finger.path) held.set(i, { color: this.finger.good ? '#fff000' : '#ffffff', lift: 0.1 });
+    for (const i of this.finger.path) held.set(i, { color: this.finger.good ? '#bfff00' : '#2fe0f5', lift: 0.15 });
+    this.planet.focus([...this.finger.path]);
     for (let i = 0; i < TILES.length; i++) this.planet.hold(i, held.get(i) ?? null);
   }
 
@@ -275,13 +286,34 @@ export class GlobeShow implements Show {
 
   /** Pixels a finger moved outside the letters. */
   spin(dx: number, dy: number): void {
-    const { clientWidth: w, clientHeight: h } = this.on.canvas;
-    const k = 2.4 / Math.max(1, Math.min(w, h * 0.66));
+    // One to one: the spot under the finger stays under it.
+    const k = 1 / Math.max(1, this.radius());
     this.goal = null;
     this.spinYaw = dx * k;
     this.spinPitch = dy * k;
     this.yaw += this.spinYaw;
     this.pitch = clamp(this.pitch + this.spinPitch, -1.15, 1.15);
+  }
+
+  /** The globe's radius on the screen, in pixels. */
+  private radius(): number {
+    const { camera, canvas } = this.on;
+    return (R / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.distanceTo(this.planet.root.position))) * (canvas.clientHeight / 2);
+  }
+
+  /** Held arrows, on the screen or on a keyboard: -1, 0 or 1 each way. */
+  steer(x: number, y: number): void {
+    this.steerX = x;
+    this.steerY = y;
+    if (x || y) this.goal = null;
+  }
+  key(k: Parameters<Finger['key']>[0]): void {
+    if (this.playing) this.finger.key(k);
+  }
+  /** A typed word goes where it wins land, and close to what we see. */
+  private worth(i: number): number {
+    const g = this.view!.globe!;
+    return (g.sides[sideAt(g.own, i)] === this.view!.you ? 0 : 1) + (i === g.star ? 3 : 0) + this.x.copy(this.planet.at[i]).applyQuaternion(this.planet.ball.quaternion).z * 0.6;
   }
 
   /** Turn until this point faces us. */
@@ -292,8 +324,8 @@ export class GlobeShow implements Show {
     const w = this.view && this.walkers.get(this.view.you);
     if (w) this.lookAt(w.at);
   }
-  faceStar(): void {
-    if (this.planet.starAt !== null) this.lookAt(this.planet.at[this.planet.starAt]);
+  face(tile: number): void {
+    this.lookAt(this.planet.at[tile]);
   }
   /** Is the star somewhere on the side we see? */
   get starInSight(): boolean {
@@ -302,6 +334,11 @@ export class GlobeShow implements Show {
   }
 
   private turn(dt: number): void {
+    if (this.steerX || this.steerY) {
+      // Speeds up over a moment and coasts out once the key goes up.
+      this.spinYaw = lerp(this.spinYaw, -this.steerX * 1.9 * dt, ease(9, dt));
+      this.spinPitch = lerp(this.spinPitch, this.steerY * 1.5 * dt, ease(9, dt));
+    }
     if (this.goal) {
       const yaw = -Math.atan2(this.goal.x, this.goal.z);
       const pitch = clamp(Math.asin(this.goal.y), -1.15, 1.15);
@@ -362,7 +399,25 @@ export class GlobeShow implements Show {
 
   /* ---------- every frame ---------- */
 
+  private where(tile: number, out: THREE.Vector3): void {
+    out.set(...(TILES[tile].at as [number, number, number])).multiplyScalar(1.05);
+    this.planet.root.localToWorld(out);
+  }
+
+  /** Shows a first word on tiles that face the player; it gives way to a finger. */
+  private guide(t: number): void {
+    const hint = this.playing && !this.finger.path.length ? this.view?.globe?.hint : null;
+    const faces = (i: number) => {
+      this.where(i, this.spot);
+      this.eye.copy(this.on.camera.position).sub(this.planet.root.position).normalize();
+      return this.spot.sub(this.planet.root.position).normalize().dot(this.eye) > 0.3;
+    };
+    if (!hint?.every(faces)) return this.hand.hide();
+    this.hand.show(hint.length, t, (i, out) => this.where(hint[i], out));
+  }
+
   tick(dt: number, t: number): void {
+    this.guide(t);
     this.t = t;
     const { root } = this.planet;
     if (!root.visible) return;
@@ -388,9 +443,7 @@ export class GlobeShow implements Show {
     this.podium = podium;
     const { name } = view.phase;
     if (name === 'finale') {
-      return podium
-        ? { at: [0, 2.3, -0.4], w: 3.5, h: 3.4, tilt: 7, sky: SKY.finale }
-        : { at: [0, 0.4, -0.3], w: 5, h: 4.6, tilt: 42, sky: SKY.finale };
+      return finaleShot(podium);
     }
     const size = R * (name === 'grab' ? 1.09 : 1.22);
     return { at: SKY_SPOT.toArray(), w: size, h: size * 1.04, tilt: 0, sky: SKY[name], rate: name === 'countdown' ? 2.4 : 3.5 };
@@ -410,14 +463,15 @@ export class GlobeShow implements Show {
       ball.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.asin(mid.y)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.atan2(mid.x, mid.z)));
     }
     const scene = new THREE.Scene();
-    const sun = new THREE.DirectionalLight('#fff4dc', 2.1);
-    sun.position.set(3, 7, 5);
-    scene.add(new THREE.HemisphereLight('#ffffff', '#8f7fd0', 1.7), sun, root);
+    mirror(scene, this.on.kit);
+    const sun = new Sun();
+    scene.add(sun.sky, sun.light, sun.light.target, root);
     root.position.set(0, 0, 0);
     this.planet.tick(0.016, this.t, () => {});
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     cam.position.set(0, 0, (R * 1.19) / Math.sin(THREE.MathUtils.degToRad(15)));
     const cv = snapshot(renderer, scene, cam, size);
+    sun.light.dispose();
     root.position.copy(place);
     ball.quaternion.copy(turned);
     parent?.add(root);
@@ -431,6 +485,7 @@ export class GlobeShow implements Show {
   }
 
   leave(): void {
+    this.hand.hide();
     this.getOff();
     this.finger.drop();
     this.planet.root.visible = false;
@@ -438,6 +493,7 @@ export class GlobeShow implements Show {
   }
 
   dispose(): void {
+    this.hand.dispose();
     this.planet.dispose();
   }
 }

@@ -1,11 +1,14 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LOOK_COLORS, LOOK_HATS, type Action, type Fx, type HelloReply, type Look, type Result, type RoomView, type V2Lang } from '@/shared/v2/types';
+import { RARE_HATS } from './hud/gifts';
 import type { Dial, Link } from './link/link';
 
-export type RoomStatus = 'joining' | 'in' | 'lost' | 'full' | 'moved' | 'refused';
+export type RoomStatus = 'joining' | 'in' | 'lost' | 'full' | 'busy' | 'stuck' | 'moved' | 'refused';
 
 const ME = 'lexiclash-v2-me';
+/** After this long with no room, say so instead of "loading". */
+const STUCK_MS = 12_000;
 interface Me { device: string; name: string; look: Look }
 
 const pickOne = (n: number) => Math.floor(Math.random() * n);
@@ -21,7 +24,7 @@ function readMe(names: readonly string[]): Me {
   const me = {
     device: Array.from({ length: 20 }, () => pickOne(36).toString(36)).join(''),
     name: names[pickOne(names.length)],
-    look: { color: pickOne(LOOK_COLORS), hat: 1 + pickOne(LOOK_HATS - 1) },
+    look: { color: pickOne(LOOK_COLORS), hat: 1 + pickOne(LOOK_HATS - 1 - RARE_HATS.length) },
   };
   saveMe(me);
   return me;
@@ -43,6 +46,8 @@ export interface RoomApi {
   clock: () => number;
   act: (a: Action) => Promise<Result>;
   goTo: (code: string) => Promise<HelloReply>;
+  /** Dial again from the start. */
+  retry: () => void;
   dress: (name: string, look: Look) => void;
   onFx: (fn: (f: Fx[], me: string) => void) => () => void;
 }
@@ -51,6 +56,7 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
   const [view, setView] = useState<RoomView | null>(null);
   const [status, setStatus] = useState<RoomStatus>('joining');
   const [reopened, setReopened] = useState(false);
+  const [tries, setTries] = useState(0);
   const link = useRef<Link | null>(null);
   const me = useRef<Me | null>(null);
   const code = useRef(start.code);
@@ -77,7 +83,7 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
     setView(v);
   }, []);
 
-  const hello = useCallback(async (to: string): Promise<HelloReply> => {
+  const hello = useCallback(async (to: string, seated = false): Promise<HelloReply> => {
     const l = link.current;
     if (!l || !me.current) return { ok: false, why: 'gone' };
     const r = await l.hello({ code: to || undefined, name: me.current.name, look: me.current.look, lang });
@@ -86,7 +92,7 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
       take(r.view);
       setReopened(r.reopened);
       setStatus('in');
-    } else if (r.why === 'full') setStatus('full');
+    } else if (!seated) setStatus(r.why === 'full' || r.why === 'busy' ? r.why : 'stuck');
     return r;
   }, [lang, take]);
 
@@ -109,13 +115,16 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
       moved: () => setStatus('moved'),
     });
     link.current = l;
+    const slow = setTimeout(() => setStatus((s) => (s === 'joining' ? 'stuck' : s)), STUCK_MS);
     return () => {
+      clearTimeout(slow);
       link.current = null;
       l.close();
     };
-  }, [dial, hello, names, take]);
+  }, [dial, hello, names, take, tries]);
 
   // The same function for as long as the room is open, so listeners stay on between updates.
+  const clock = useCallback(() => Date.now() + (ahead.current ?? 0), []);
   const onFx = useCallback((fn: (f: Fx[], me: string) => void) => {
     listeners.current.add(fn);
     return () => { listeners.current.delete(fn); };
@@ -125,9 +134,14 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
     view,
     status,
     reopened,
-    clock: () => Date.now() + (ahead.current ?? 0),
+    clock,
     act: (a) => link.current?.act(a) ?? Promise.resolve({ ok: false, why: 'gone' }),
-    goTo: hello,
+    // In a room already: a code that does not work leaves me where I am.
+    goTo: (to) => hello(to, status === 'in'),
+    retry: () => {
+      setStatus('joining');
+      setTries((n) => n + 1);
+    },
     dress: (name, look) => {
       if (!me.current) return;
       me.current = { ...me.current, name: name.trim() || me.current.name, look };
@@ -136,5 +150,5 @@ export function useRoom(dial: Dial, start: { code: string; lang: V2Lang; names: 
       void link.current?.act({ t: 'name', name: me.current.name });
     },
     onFx,
-  }), [view, status, reopened, hello, onFx]);
+  }), [view, status, reopened, hello, onFx, clock]);
 }

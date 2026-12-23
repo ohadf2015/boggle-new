@@ -25,6 +25,7 @@ export const SKY: Record<PhaseName, string> = {
   standings: '#3b2a7c',
   grab: '#123a5c',
   count: '#2a1f66',
+  blast: '#1d2a63',
   finale: '#57235f',
 };
 
@@ -49,6 +50,11 @@ export const PODIUM = [
   { x: 1.75, z: -0.3, h: 0.8 },
 ] as const;
 
+/** The podium from close by, then the whole floor again. */
+export const finaleShot = (podium: boolean): Shot => (podium
+  ? { at: [0, 2.15, -0.4], w: 3.55, h: 3.3, tilt: 7, sky: SKY.finale, rate: 2.4 }
+  : { at: [0, 0.4, -0.3], w: 5, h: 4.6, tilt: 42, sky: SKY.finale });
+
 export interface CrowdBox { w: number; h: number; d: number }
 
 export function shotFor(view: RoomView, crowd: CrowdBox, moment: { winner: number | null; podium: boolean }): Shot {
@@ -67,7 +73,7 @@ export function shotFor(view: RoomView, crowd: CrowdBox, moment: { winner: numbe
     case 'standings':
       return { at: [0, 2.1, 1.5], w: Math.max(3.6, Math.abs(pillarX(n, 0)) + 1), h: 3.4, tilt: 10, sky };
     case 'finale':
-      return moment.podium ? { at: [0, 1.9, -0.4], w: 3.5, h: 3.1, tilt: 9, sky } : { at: [0, 0.4, -0.3], w: 5, h: 4.6, tilt: 42, sky };
+      return finaleShot(moment.podium);
     default:
       return { at: [0, 0.4, -0.5], w: 5, h: 5, tilt: 44, sky };
   }

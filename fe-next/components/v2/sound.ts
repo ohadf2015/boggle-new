@@ -1,4 +1,4 @@
-/** Every sound is made here in code: no files to download, nothing to license. */
+/** Every effect is made here in code: no files to download, nothing to license. The music is in music.ts. */
 let ac: AudioContext | null = null;
 let out: GainNode | null = null;
 let hiss: AudioBuffer | null = null;
@@ -11,6 +11,11 @@ try {
   /* storage is off: start with sound */
 }
 
+/** Music plays through the same way out, so one button silences everything. */
+let tell: (state: 'on' | 'closed') => void = () => {};
+export const onSound = (f: typeof tell): void => { tell = f; };
+export const soundOut = () => (ac && out ? { ac, out } : null);
+
 export const isMuted = () => muted;
 export function setMuted(on: boolean): void {
   muted = on;
@@ -20,6 +25,7 @@ export function setMuted(on: boolean): void {
   } catch {
     /* the choice lasts until the page closes */
   }
+  if (!on) tell('on');
 }
 
 /** Phones allow sound only after a touch, so call this from one. */
@@ -37,10 +43,16 @@ export function wakeSound(): void {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
   if (ac.state === 'suspended') void ac.resume().catch(() => {});
+  tell('on');
+}
+/** Nobody wants music from a page they are not looking at. */
+export function restSound(hidden: boolean): void {
+  void (hidden ? ac?.suspend() : ac?.resume())?.catch(() => {});
 }
 export function closeSound(): void {
   void ac?.close().catch(() => {});
   ac = out = hiss = null;
+  tell('closed');
 }
 
 interface ToneOptions { at?: number; type?: OscillatorType; to?: number; vol?: number }
@@ -98,6 +110,8 @@ export const sfx = {
   call: (i: number) => { noise(0.3, 900 - i * 90, { to: 240, vol: 0.26 }); tone(note(6 - i), 0.16, { vol: 0.2, type: 'square' }); },
   out: () => { tone(110, 0.4, { to: 40, vol: 0.5, type: 'sine' }); noise(0.3, 1200, { to: 200, vol: 0.4, type: 'lowpass' }); tone(900, 0.7, { to: 150, vol: 0.16, type: 'sine', at: 0.12 }); },
   roll: (sec: number) => { for (let t = 0; t < sec; t += 0.055) noise(0.05, 260 + t * 260, { at: t, vol: 0.1 + t * 0.09, type: 'lowpass' }); },
+  splat: () => { noise(0.28, 1500, { to: 160, vol: 0.5, type: 'lowpass' }); tone(260, 0.2, { to: 70, vol: 0.3, type: 'sine' }); },
+  shutter: () => { noise(0.04, 4200, { vol: 0.3 }); noise(0.05, 2600, { vol: 0.26, at: 0.09 }); },
   boom: () => { tone(110, 0.6, { to: 30, vol: 0.6, type: 'sine' }); noise(0.5, 1400, { to: 200, vol: 0.5, type: 'lowpass' }); },
   win: () => [0, 2, 4, 5, 7, 9].forEach((n, i) => tone(note(n), 0.36, { at: i * 0.085, vol: 0.28, type: 'square' })),
   points: (i: number) => tone(note(i) * 1.5, 0.08, { vol: 0.12, type: 'sine' }),

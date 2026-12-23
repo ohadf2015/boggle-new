@@ -1,6 +1,8 @@
 /** Rarest Word on the stage: the row on the cake, the crowd of 1,000, the falls, and score pillars between rounds. */
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
 import type { PhaseName, RoomView } from '@/shared/v2/types';
+import { sfx } from '../sound';
+import type { Character } from './character';
 import { CrowdStand } from './crowd';
 import type { Island } from './island';
 import { PARTY, SKINS, ease, lerp, rand } from './kit';
@@ -110,6 +112,7 @@ export class RarestShow implements Show {
       return;
     }
     if (b.k === 'out') {
+      if (b.seats.length > 1 && !late) return this.snap(b.seats);
       for (const id of b.seats) {
         const c = people.get(id);
         if (!c) continue;
@@ -133,7 +136,27 @@ export class RarestShow implements Show {
     if (!late) this.on.shake(reveal.rows.some((r) => r.best) ? 0.8 : 0.4);
   }
 
+  /** The same word twice: they stare at each other, then go down together. */
+  private snap(seats: readonly string[]): void {
+    const all = seats.flatMap((id) => this.on.people.get(id) ?? []);
+    const mid = all.reduce((a, c) => a + c.root.position.x, 0) / Math.max(1, all.length);
+    for (const c of all) {
+      c.facing = c.root.position.x < mid ? 1.15 : -1.15;
+      c.emote('wow');
+      this.on.bits.burst({ x: (c.root.position.x + mid) / 2, y: 2.1, z: c.root.position.z }, ['#fff000', '#ff5cab'], 18, 4);
+    }
+    sfx.lock();
+    this.on.shake(0.4);
+    this.pair = { all, left: 0.75 };
+  }
+  private pair: { all: Character[]; left: number } | null = null;
+
   tick(dt: number, t: number): void {
+    if (this.pair && (this.pair.left -= dt) <= 0) {
+      for (const c of this.pair.all) c.fall();
+      this.pair = null;
+      this.on.shake(0.6);
+    }
     if (this.winnerSeats.length && Math.random() < dt * (this.on.quiet ? 1 : 6)) {
       this.on.bits.burst({ x: rand(-3, 3), y: rand(4, 6), z: rand(0, 2) }, PARTY, 6, 2, -3, 2);
     }
@@ -150,6 +173,7 @@ export class RarestShow implements Show {
   }
 
   leave(): void {
+    this.pair = null;
     this.up = false;
     this.winner = null;
     this.winnerSeats = [];

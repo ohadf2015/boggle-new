@@ -7,6 +7,8 @@
  * in a fresh room.
  */
 import type { Namespace, Server, Socket } from 'socket.io';
+import { Adapter } from 'socket.io-adapter';
+import { limitConnectionsPerIp, limitTotalConnections } from '../../server/connectionLimits';
 import { Hub, TICK_MS, type HubDeps } from '../../shared/v2/hub';
 import { MemoryTally } from '../../shared/v2/rarest/crowd';
 import enGlobe from '../../shared/v2/globe/data/en.json';
@@ -15,7 +17,7 @@ import type { ClueFile } from '../../shared/v2/rarest/types';
 import type { V2Lang } from '../../shared/v2/types';
 import enData from '../../shared/v2/rarest/data/en.json';
 import heData from '../../shared/v2/rarest/data/he.json';
-import { isProfaneToken } from '../utils/chatProfanity';
+import { cleanClues, cleanWords, isRudeName } from './clean';
 import { readAction, readHello } from './messages';
 import { isPlayableWord, loadWords } from './words';
 
@@ -27,35 +29,53 @@ const BURST = 40;
 const PER_SECOND = 20;
 
 export interface V2Options {
-  /** Returns the user id for people who may play, null for everybody else. */
-  allow: (token: unknown) => Promise<string | null>;
+  /** May they play at all? */
+  allow: (token: unknown) => Promise<boolean>;
+  /** New rooms from one address. A class shares one. */
+  roomsPerMinute?: number;
   /** For tests. */
   hub?: Partial<HubDeps>;
   loadWords?: (lang: V2Lang) => Promise<void>;
   log?: (message: string, extra?: Record<string, unknown>) => void;
 }
 
-const niceName = (name: string) => (name.split(/\s+/).some(isProfaneToken) ? '' : name);
+/** Of the 500 connections the server takes for the games people play today. */
+const MAX_V2_CONNECTIONS = 300;
+
+const niceName = (name: string) => (isRudeName(name) ? '' : name);
 
 export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () => void } {
   const hub = new Hub({
-    clues: { en: (enData as unknown as ClueFile).clues, he: (heData as unknown as ClueFile).clues },
-    globe: { en: enGlobe, he: heGlobe },
+    clues: { en: cleanClues((enData as unknown as ClueFile).clues), he: cleanClues((heData as unknown as ClueFile).clues) },
+    globe: { en: cleanWords(enGlobe), he: cleanWords(heGlobe) },
     tally: new MemoryTally(),
     isWord: isPlayableWord,
     rng: Math.random,
     now: Date.now,
     niceName,
+    onBroken: (code, err) => opts.log?.('v2 room closed after an error', { code, err: String(err) }),
     ...opts.hub,
   });
   const load = opts.loadWords ?? loadWords;
   const ns: Namespace = io.of(V2_NAMESPACE);
+  // Rooms live here only. The shared adapter would send every view through Redis, or keep it for minutes to replay.
+  const own = ns as unknown as { _initAdapter: () => void; adapter: Adapter };
+  own._initAdapter = () => { own.adapter = new Adapter(ns); };
+  own._initAdapter();
+
+  const opened = new Map<string, number>();
+  const everyMinute = setInterval(() => opened.clear(), 60_000);
+  everyMinute.unref();
 
   // The clock runs only while somebody has a room open.
   let timer: NodeJS.Timeout | null = null;
   const stop = () => {
     if (timer) clearInterval(timer);
     timer = null;
+  };
+  const close = () => {
+    stop();
+    clearInterval(everyMinute);
   };
   const wake = () => {
     timer ??= setInterval(() => {
@@ -68,23 +88,28 @@ export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () =>
     }, TICK_MS);
   };
 
+  // The limits on the main connection do not see this one.
+  ns.use(limitConnectionsPerIp({ sockets: ns }));
+  ns.use(limitTotalConnections({ sockets: ns }, MAX_V2_CONNECTIONS));
   ns.use((socket, next) => {
-    void opts.allow(socket.handshake.auth?.token).then((userId) => {
-      if (!userId) return next(new Error('not-found'));
-      socket.data.v2User = userId;
-      next();
-    }, () => next(new Error('not-found')));
+    void opts.allow(socket.handshake.auth?.token).then((ok) => next(ok ? undefined : new Error('not-found')), () => next(new Error('not-found')));
   });
 
   ns.on('connection', (socket: Socket) => {
-    const device = String(socket.handshake.auth?.device ?? '');
-    // One person on two phones is two players; the same phone coming back is the same player.
-    const key = `${socket.data.v2User}:${DEVICE_RE.test(device) ? device : socket.id}`;
+    const device: unknown = socket.handshake.auth?.device;
+    // The phone is the player, signed in or not, so a sign-in that starts or ends mid-game costs nobody a seat.
+    const key = typeof device === 'string' && DEVICE_RE.test(device) ? device : socket.id;
+    const ip = String(socket.data.clientIp);
+    const mayOpen = () => {
+      const n = (opened.get(ip) ?? 0) + 1;
+      opened.set(ip, n);
+      return n <= (opts.roomsPerMinute ?? 60);
+    };
     const line = hub.connect(key, {
       view: (v) => socket.emit('view', v),
       fx: (f) => socket.emit('fx', f),
       moved: () => socket.emit('moved'),
-    });
+    }, mayOpen);
 
     let tokens = BURST;
     let last = Date.now();
@@ -97,8 +122,18 @@ export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () =>
     const answer = (reply: unknown, value: unknown) => {
       if (typeof reply === 'function') reply(value);
     };
+    /** An error in here would otherwise end the process, with everybody's games in it. */
+    const safely = (event: string, run: (raw: unknown, reply: unknown) => void) =>
+      socket.on(event, (raw: unknown, reply: unknown) => {
+        try {
+          run(raw, reply);
+        } catch (err) {
+          opts.log?.('v2 message failed', { event, err: String(err) });
+          answer(reply, { ok: false, why: 'bad-request' });
+        }
+      });
 
-    socket.on('hello', (raw: unknown, reply: unknown) => {
+    safely('hello', (raw, reply) => {
       const req = allowed() ? readHello(raw) : null;
       if (!req) return answer(reply, { ok: false, why: 'bad-request' });
       void load(req.lang).catch((err) => opts.log?.('v2 words did not load', { lang: req.lang, err: String(err) }));
@@ -106,13 +141,13 @@ export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () =>
       if (res.ok) wake();
       answer(reply, res);
     });
-    socket.on('act', (raw: unknown, reply: unknown) => {
+    safely('act', (raw, reply) => {
       const action = allowed() ? readAction(raw) : null;
       answer(reply, action ? line.act(action) : { ok: false, why: 'bad-request' });
     });
-    socket.on('leave', () => line.leave());
-    socket.on('disconnect', () => line.close());
+    safely('leave', () => line.leave());
+    safely('disconnect', () => line.close());
   });
 
-  return { hub, stop };
+  return { hub, stop: close };
 }
