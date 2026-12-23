@@ -25,6 +25,8 @@ export default function DeleteAccountPageClient() {
   const isDarkMode = theme === 'dark';
 
   const [step, setStep] = useState<Step>(user ? 'confirm' : 'email');
+  // The sign-in is read after the first render, also for someone who just came from the emailed link.
+  if (user && (step === 'email' || step === 'check-email')) setStep('confirm');
   const [email, setEmail] = useState('');
   const [confirmText, setConfirmText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
