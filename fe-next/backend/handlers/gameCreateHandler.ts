@@ -30,7 +30,7 @@ import {
 } from '../utils/socketHelpers.js';
 import { announceClassroomRoomOpened } from './classroomMissingRoom.js';
 import { announceClassroomMove } from './classroomGameMove';
-import { someoneMayReturn } from './droppedSeats.js';
+import { accountSeat, someoneMayReturn } from './droppedSeats.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
 import { isBlocked } from '../modules/blockListManager.js';
@@ -325,8 +325,9 @@ export async function handleExistingAuthConnection(
     }
   }
 
-  if (existingConnection.isHost) {
-    const oldGame = getGame(existingConnection.gameCode);
+  const oldGame = getGame(existingConnection.gameCode);
+  const seat = accountSeat(oldGame, authUserId, existingConnection.username);
+  if (seat.isHost) {
     if (oldGame) {
       if (oldGame.reconnectionTimeout) {
         clearTimeout(oldGame.reconnectionTimeout);
@@ -345,7 +346,7 @@ export async function handleExistingAuthConnection(
         broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'hostLeftRoomClosing', {
           message: 'Host started a new game. Room is closing.',
           i18nKey: 'multiplayerFlow.hostLeftReason.hostSwitchedRoom',
-          i18nParams: { host: existingConnection.username },
+          i18nParams: { host: seat.username },
           reason: 'host_switched_room'
         });
       }
@@ -354,21 +355,18 @@ export async function handleExistingAuthConnection(
       broadcastActiveRooms(io, getActiveRooms());
     }
   } else {
-    removeUserFromGame(existingConnection.gameCode, existingConnection.username);
+    removeUserFromGame(existingConnection.gameCode, seat.username);
 
-    if (isRoomEmpty(existingConnection.gameCode) && !someoneMayReturn(getGame(existingConnection.gameCode), existingConnection.username)) {
+    if (isRoomEmpty(existingConnection.gameCode) && !someoneMayReturn(oldGame, seat.username)) {
       logger.info('SOCKET', `Old room ${existingConnection.gameCode} is empty after player switch - closing immediately`);
       clearGameTimer(existingConnection.gameCode);
       stopAllBots(existingConnection.gameCode);
       deleteGame(existingConnection.gameCode);
       broadcastActiveRooms(io, getActiveRooms());
-    } else {
-      const oldGame = getGame(existingConnection.gameCode);
-      if (oldGame) {
-        broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'updateUsers', {
-          users: getGameUsers(existingConnection.gameCode)
-        });
-      }
+    } else if (oldGame) {
+      broadcastToRoom(io, getGameRoom(existingConnection.gameCode), 'updateUsers', {
+        users: getGameUsers(existingConnection.gameCode)
+      });
     }
   }
 

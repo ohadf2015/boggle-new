@@ -257,6 +257,42 @@ describe('a dropped connection', () => {
     });
   });
 
+  describe.each(['join', 'createGame'])('an account that hosted a room goes to another one (%s)', (how) => {
+    const account = '22222222-2222-4222-8222-222222222222';
+    const goElsewhere = async (tab: ReturnType<typeof openTab>, id: string) => {
+      const socket = server.sockets.get(id)!;
+      socket.data.verifiedUserId = account;
+      registerCreateGameHandler(server.io, socket);
+      gsm.createGame('OTHER1', { hostSocketId: 'x', hostUsername: 'X', roomName: 'r', language: 'en' } as never);
+      const gameCode = how === 'join' ? 'OTHER1' : 'OTHER2';
+      await tab.send(how, { gameCode, username: 'Host', roomName: 'r', hostUsername: 'Host', authUserId: account, language: 'en' });
+      expect(gsm.getGame(gameCode)!.users.Host).toMatchObject({ authUserId: account });
+    };
+    beforeEach(() => { gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true, authUserId: account }); });
+    afterEach(() => { for (const code of ['OTHER1', 'OTHER2']) if (gsm.getGame(code)) gsm.deleteGame(code); });
+
+    it('leaves the room to its new host, and people who are away keep their seats', async () => {
+      host.drop('transport close');
+      expect(room()!.hostUsername).toBe('Guest');
+      guest.drop('transport close');
+      await goElsewhere(open('host-2'), 'host-2');
+      expect(names()).toEqual(['Guest']);
+      expect(room()!.hostUsername).toBe('Guest');
+    });
+
+    it.each(['Host', 'Renamed'])('closes the room when it is still the host, named %s', async (name) => {
+      renamePlayerInGame(room()!, 'Host', name);
+      await goElsewhere(host, 'host');
+      expect(!!room()).toBe(false);
+    });
+
+    it('closes the room when it became the host later', async () => {
+      gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: false, authUserId: account });
+      await goElsewhere(host, 'host');
+      expect(!!room()).toBe(false);
+    });
+  });
+
   describe('whose seat it is', () => {
     const strangers: Array<[string, Proof]> = [
       ['another account', { account: 'account-x' }],
