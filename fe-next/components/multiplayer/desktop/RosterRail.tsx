@@ -40,7 +40,7 @@ function RosterRailImpl({ players }: { players: RosterPlayer[] }) {
     : ({ type: 'spring', stiffness: 600, damping: 44 } as const);
 
   return (
-    <ul className="flex flex-col gap-2" data-component="roster-rail" aria-label="Players">
+    <ul data-gr-block="" className="flex flex-col gap-2" data-component="roster-rail" aria-label="Players">
       {rows.map((p) => (
         <m.li
           key={p.userId}

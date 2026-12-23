@@ -246,7 +246,7 @@ const Avatar = memo<AvatarProps>((props) => {
   }
 
   return (
-    <div
+    <div data-gr-block=""
       className={cn('relative rounded-full overflow-hidden shrink-0', containerSizeClass, className, frameClass)}
       style={containerStyle}
       data-testid="header-avatar"

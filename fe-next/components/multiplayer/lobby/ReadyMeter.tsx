@@ -12,7 +12,7 @@ export function ReadyMeter({ seats, meId, className }: { seats: readonly LobbySe
   const guests = seats.filter((s) => !s.isHost && !s.isBot);
   if (guests.length === 0) return null;
   return (
-    <div data-testid="lobby-ready-meter" aria-hidden="true" className={cn('flex items-center justify-center flex-wrap gap-2', className)}>
+    <div data-gr-block="" data-testid="lobby-ready-meter" aria-hidden="true" className={cn('flex items-center justify-center flex-wrap gap-2', className)}>
       {guests.map((s) => (
         <span
           key={s.id}

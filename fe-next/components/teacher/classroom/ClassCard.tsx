@@ -214,7 +214,7 @@ export function ClassCard({
             </CardMenuAction>
           ) : null}
           {googleHref ? (
-            <CardMenuLink icon={GraduationCap} testId="share-to-google-classroom" href={googleHref} external>
+            <CardMenuLink icon={GraduationCap} testId="share-to-google-classroom" href={googleHref} external unrecorded>
               {t('teacher.classroom.googleClassroom', 'Post to Google Classroom')}
             </CardMenuLink>
           ) : null}

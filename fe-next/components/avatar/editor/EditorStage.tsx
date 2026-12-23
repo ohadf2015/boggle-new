@@ -66,7 +66,7 @@ const EditorStage = forwardRef<HTMLDivElement, EditorStageProps>(function Editor
           <div aria-hidden="true" className="absolute inset-x-[12%] -bottom-[7%] h-[6%] rounded-[50%] bg-black/35" />
           <div className="avatar-editor-idle h-full w-full">
             <div ref={popRef} className="h-full w-full origin-bottom">
-              <div className="h-full w-full rounded-neo-xl border-[3px] border-black shadow-hard-xl overflow-hidden">
+              <div data-gr-block="" className="h-full w-full rounded-neo-xl border-[3px] border-black shadow-hard-xl overflow-hidden">
                 <AvatarTierEffects config={config} className="w-full h-full">
                   {/* ref sits directly on the renderer so download / glow-up grab ITS svg, not an effect svg */}
                   <div ref={ref} className="w-full h-full">

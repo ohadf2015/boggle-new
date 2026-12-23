@@ -99,7 +99,7 @@ export function BossOutcomeCard({ size, density, className }: { size: 'tv' | 'ph
           <p className={cn('font-neo-display font-black uppercase tracking-widest', tv ? 'mb-2 text-base 2xl:text-lg' : 'mb-1 text-xs', won ? 'text-neo-black/75 edu-sky:text-neo-black/75' : 'text-neo-cream/80 edu-sky:text-edu-ink/80')}>
             {t('classroomBoss.topHitters')}
           </p>
-          <ol className={cn('flex', tv ? 'flex-col gap-1.5' : 'flex-wrap gap-x-3 gap-y-1')}>
+          <ol data-gr-block="" className={cn('flex', tv ? 'flex-col gap-1.5' : 'flex-wrap gap-x-3 gap-y-1')}>
             {hitters.map((h, i) => (
               <li key={h.username} data-testid="boss-top-hitter" data-username={h.username} className="flex min-w-0 items-center gap-2">
                 <span className={cn('grid shrink-0 place-items-center rounded-full border-[2px] border-neo-black font-neo-display font-black text-neo-black', HITTER_DISC[i], tv ? 'size-8 text-base' : 'size-5 text-xs')}>

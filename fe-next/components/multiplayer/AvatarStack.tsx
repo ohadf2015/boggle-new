@@ -75,7 +75,7 @@ const AvatarStack = memo<AvatarStackProps>(({
       data-testid="avatar-stack"
     >
       {visible.map((av, i) => (
-        <div
+        <div data-gr-block=""
           key={av.username || `avatar-${i}`}
           className={cn(
             'relative rounded-full overflow-hidden shrink-0',

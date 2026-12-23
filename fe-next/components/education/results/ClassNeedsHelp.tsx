@@ -78,7 +78,7 @@ export function ClassNeedsHelp({ masteryByPlayer, t }: ClassNeedsHelpProps) {
   }
 
   return (
-    <section
+    <section data-gr-block=""
       data-testid="class-needs-help"
       className="mb-4 p-3 rounded-neo border-[2px] border-neo-cream edu-sky:border-edu-line bg-neo-navy-elevated edu-sky:bg-edu-surface shadow-hard-sm"
     >

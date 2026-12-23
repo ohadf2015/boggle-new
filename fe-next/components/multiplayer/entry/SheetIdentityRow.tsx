@@ -25,7 +25,7 @@ export function SheetIdentityRow({ id, onEnter }: {
 
   return (
     <div className="flex items-center gap-3 tv:gap-4 rounded-neo border-2 border-neo-cream/40 bg-neo-navy p-2.5 tv:p-4">
-      <span className="h-12 w-12 tv:h-[72px] tv:w-[72px] shrink-0 overflow-hidden rounded-full border-2 border-neo-cream/40 bg-neo-navy-light">
+      <span data-gr-block="" className="h-12 w-12 tv:h-[72px] tv:w-[72px] shrink-0 overflow-hidden rounded-full border-2 border-neo-cream/40 bg-neo-navy-light">
         {id.avatar && (
           <AvatarRenderer config={id.avatar} size={72} mode="multiplayer" circular disableEffects className="h-full w-full" />
         )}

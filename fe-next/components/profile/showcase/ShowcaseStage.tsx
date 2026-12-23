@@ -183,7 +183,7 @@ export function ShowcaseStage(props: ShowcaseStageProps): React.ReactElement {
             animate={reduced ? undefined : { y: [0, -5, 0] }}
             transition={reduced ? undefined : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <div
+            <div data-gr-block=""
               className={cn(
                 'rounded-full border-4 border-neo-black shadow-hard-lg bg-neo-black w-[156px] h-[156px] md:w-[188px] md:h-[188px] overflow-hidden',
                 frameId && frameId !== 'frame-none' && `avatar-${frameId}`,

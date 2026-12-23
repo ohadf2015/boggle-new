@@ -395,7 +395,7 @@ const UnifiedShareModal: React.FC<UnifiedShareModalProps> = ({
             <p className="text-xs font-bold text-white uppercase tracking-wide mb-2">
               {t('share.scanToJoin')}
             </p>
-            <div
+            <div data-gr-block=""
               className="bg-white text-neo-black p-5 rounded-neo border-3 border-neo-black shadow-hard-md"
               role="img"
               aria-label={`QR code to join game ${gameCode}`}

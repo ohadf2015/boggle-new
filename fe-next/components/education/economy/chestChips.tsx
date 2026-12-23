@@ -38,7 +38,7 @@ export function useChestChips(reveal: ClassroomChestReveal, wearing: CustomAvata
     unlock
       ? {
           id: 'item',
-          icon: <AvatarRenderer config={applyUnlockToConfig(wearing, unlock)} size={56} />,
+          icon: <span data-gr-block="" className="block"><AvatarRenderer config={applyUnlockToConfig(wearing, unlock)} size={56} /></span>,
           value: <span className="text-base">{t(revealPartNameKey(unlock))}</span>,
           label: t(REVEAL_CATEGORY_KEY[unlock.category]),
           badge: t(RARITY_TOKENS[unlock.rarity].labelKey),

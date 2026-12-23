@@ -94,7 +94,7 @@ export const ProjectorJoinPanel = memo<ProjectorJoinPanelProps>(function Project
       </div>
       </div>
 
-      <div
+      <div data-gr-block=""
         data-testid="projector-qr"
         data-waiting={waiting ? 'true' : 'false'}
         data-join-url={joinUrl}

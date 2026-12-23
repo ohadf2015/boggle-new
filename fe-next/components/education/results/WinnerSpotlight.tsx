@@ -177,7 +177,7 @@ export function WinnerSpotlight({
         )}
         {lostBoss && winner ? (
           // The boss has its own card above; this bar is about the student who hit it hardest.
-          <span data-testid="winner-hitter-avatar" data-username={winner.username} className="grid h-full w-full place-items-center bg-neo-yellow [&_svg]:h-full [&_svg]:w-full">
+          <span data-gr-block="" data-testid="winner-hitter-avatar" data-username={winner.username} className="grid h-full w-full place-items-center bg-neo-yellow [&_svg]:h-full [&_svg]:w-full">
             <Avatar customAvatar={avatars?.[winner.username]} userId={winner.username} size="xl" disableEffects className="!h-full !w-full" />
           </span>
         ) : (

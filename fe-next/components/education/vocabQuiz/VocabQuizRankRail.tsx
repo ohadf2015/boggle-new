@@ -60,7 +60,7 @@ export function VocabQuizRankRail({ previous, standings, t, className }: VocabQu
   const close = swapped && closeRace(standings);
 
   return (
-    <section
+    <section data-gr-block=""
       data-testid="vq-rank-rail"
       aria-label={t('results.standings')}
       className={cn('flex min-h-0 flex-col gap-2 rounded-neo border-[3px] border-neo-cream/50 edu-sky:border-edu-line bg-neo-navy-elevated edu-sky:bg-edu-surface p-3 shadow-hard md:gap-3 md:p-4', className)}

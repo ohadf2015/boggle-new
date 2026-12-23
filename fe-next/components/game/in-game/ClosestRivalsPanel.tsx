@@ -56,7 +56,7 @@ function ClosestRivalsPanelImpl({
     : ({ type: 'spring', stiffness: 600, damping: 44 } as const);
 
   return (
-    <section
+    <section data-gr-block=""
       data-testid="closest-rivals-panel"
       data-component="closest-rivals"
       aria-label={t('mp.rivals.aria')}

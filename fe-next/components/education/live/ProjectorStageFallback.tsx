@@ -50,7 +50,7 @@ export function ProjectorStageFallback({ mode, players, t }: { mode?: string; pl
             <Trophy className="size-[1.1em] text-neo-yellow edu-sky:text-edu-yellow-ink" aria-hidden="true" />
             {t('partyScreen.liveLeaderboard')}
           </p>
-          <ol data-testid="projector-stage-leaders" className="flex flex-col gap-[2cqw]">
+          <ol data-gr-block="" data-testid="projector-stage-leaders" className="flex flex-col gap-[2cqw]">
             {leaders.map((p, i) => (
               <li
                 key={p.username}

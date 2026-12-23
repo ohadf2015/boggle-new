@@ -95,7 +95,7 @@ export function EntryIdentity(props: EntryIdentityInput) {
             aria-label={t('mpUi.entry.editAvatar')}
             className="group block rounded-full focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-lime"
           >
-            <span
+            <span data-gr-block=""
               key={avatarKey}
               className={cn(AVATAR_BOX, 'bg-neo-navy shadow-hard-sm transition-transform duration-150 group-hover:-rotate-3 group-active:scale-95 animate-mp-stamp')}
             >

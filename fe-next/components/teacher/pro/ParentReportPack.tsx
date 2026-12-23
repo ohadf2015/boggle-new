@@ -208,7 +208,7 @@ export function ParentReportPack({ classroomId: fixedClassId }: ParentReportPack
               <Download className="h-4 w-4" aria-hidden /> {t('eg2Pro.pack.csv')}
             </button>
           </div>
-          <ul className="max-h-64 space-y-1 overflow-y-auto rounded-neo border-2 border-neo-black bg-edu-paper p-2">
+          <ul data-gr-block="" className="max-h-64 space-y-1 overflow-y-auto rounded-neo border-2 border-neo-black bg-edu-paper p-2">
             {named.map((l) => (
               <li key={l.studentId} data-testid="parent-pack-row" className="flex items-center gap-2 text-sm font-bold">
                 <bdi className="min-w-0 flex-1 truncate" title={l.name}>{l.name}</bdi>

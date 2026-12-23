@@ -88,7 +88,7 @@ export function ClassSetupInviteCode({ code, className, joinUrl, displayHost, on
   );
 
   return (
-    <div
+    <div data-gr-block=""
       data-testid="invite-code-card"
       className="edu-card flex flex-col gap-3 p-3 sm:p-4 lg:p-5"
     >
