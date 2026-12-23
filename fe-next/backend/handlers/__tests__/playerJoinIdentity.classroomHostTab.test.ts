@@ -27,7 +27,7 @@ describe('joining another room while hosting a live classroom game', () => {
   });
 
   it('keeps the board and its students, and seats the new tab without the account', async () => {
-    vi.mocked(getGame).mockImplementation(((code: string) => (code === 'CLASS1' ? { isClassroom: true, users: {} } : quickPlayRoom)) as never);
+    vi.mocked(getGame).mockImplementation(((code: string) => (code === 'CLASS1' ? { isClassroom: true, hostUsername: 'Ms T', users: {} } : quickPlayRoom)) as never);
 
     const identity = await resolveJoinIdentity(io, socket, quickPlayRoom, 'QP1', noClassroom, input);
 
@@ -37,8 +37,19 @@ describe('joining another room while hosting a live classroom game', () => {
     expect(safeEmit).not.toHaveBeenCalledWith(expect.anything(), 'sessionMigrated', expect.anything());
   });
 
+  it('keeps the class of a teacher whose board is gone and whose name changed since', async () => {
+    vi.mocked(getSocketById).mockReturnValue(undefined as never);
+    const renamed = { isClassroom: true, hostUsername: 'Ms Tal', users: { 'Ms Tal': { authUserId: 'teacher-1' } } };
+    vi.mocked(getGame).mockImplementation(((code: string) => (code === 'CLASS1' ? renamed : quickPlayRoom)) as never);
+
+    const identity = await resolveJoinIdentity(io, socket, quickPlayRoom, 'QP1', noClassroom, input);
+
+    expect(identity.authUserId).toBeUndefined();
+    expect(deleteGame).not.toHaveBeenCalled();
+  });
+
   it('still closes an arcade room its host leaves for another game', async () => {
-    vi.mocked(getGame).mockImplementation(((code: string) => (code === 'CLASS1' ? { isClassroom: false, users: {} } : quickPlayRoom)) as never);
+    vi.mocked(getGame).mockImplementation(((code: string) => (code === 'CLASS1' ? { isClassroom: false, hostUsername: 'Ms T', users: {} } : quickPlayRoom)) as never);
 
     const identity = await resolveJoinIdentity(io, socket, quickPlayRoom, 'QP1', noClassroom, input);
 
