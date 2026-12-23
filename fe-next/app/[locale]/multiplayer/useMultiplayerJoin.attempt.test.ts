@@ -6,6 +6,8 @@ const trackGrowthEvent = vi.fn();
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: (...a: unknown[]) => trackGrowthEvent(...a) }));
 const toastError = vi.fn();
 vi.mock('react-hot-toast', () => ({ default: { error: (...a: unknown[]) => toastError(...a), success: vi.fn() } }));
+const accessToken = vi.fn(async (): Promise<string | undefined> => undefined);
+vi.mock('@/utils/supabase/bearerHeader', () => ({ accessToken: () => accessToken() }));
 let sharedSocket: FakeSocket | null = null;
 vi.mock('@/utils/SocketContext', () => ({ getSharedSocketIfExists: () => sharedSocket }));
 
@@ -234,6 +236,19 @@ describe('useMultiplayerJoin — one clean attempt per tap', () => {
       act(() => options.cancelJoinRef.current());
       expect(options.setIsJoining).toHaveBeenLastCalledWith(false);
       await connect(socket);
+      expect(emitsOf(socket, 'join')).toHaveLength(0);
+    });
+
+    it('stopping it while the sign-in is read sends nothing either', async () => {
+      const socket = makeSocket(true);
+      const options = { ...makeOptions(socket), user: null, cancelJoinRef: { current: () => {} } };
+      const { result } = renderHook(() => useMultiplayerJoin(options));
+      let signInRead = (_token?: string) => {};
+      accessToken.mockImplementationOnce(() => new Promise((resolve) => { signInRead = resolve; }));
+      await act(async () => { void result.current(false); });
+      await vi.waitFor(() => expect(accessToken).toHaveBeenCalled());
+      act(() => options.cancelJoinRef.current());
+      await act(async () => { signInRead(); await vi.advanceTimersByTimeAsync(0); });
       expect(emitsOf(socket, 'join')).toHaveLength(0);
     });
   });

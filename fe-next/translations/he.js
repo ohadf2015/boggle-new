@@ -5913,6 +5913,7 @@ const he = {
     "tooManyAttempts": "לאט לאט. חכו שנייה ונסו שוב",
     "roomCreateTooSoon": "הרגע פתחתם חדר. נסו שוב בעוד כמה שניות",
     "gameCodeExists": "הקוד תפוס. בחרו קוד אחר",
+    "playerBlocked": "אי אפשר לשחק עם אחרים: המכשיר או החשבון חסומים. אם זו טעות, כתבו לנו.",
     "somethingWentWrong": "פסק זמן קצר",
     "unexpectedError": "תקלה קטנה, אבל המשחק שלך בטוח",
     "errorDetails": "פרטים",

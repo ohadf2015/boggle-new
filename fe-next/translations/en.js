@@ -5502,6 +5502,7 @@ const en = {
     "tooManyAttempts": "Too fast. Wait a second, then tap again",
     "roomCreateTooSoon": "You just opened a room. Try again in a few seconds",
     "gameCodeExists": "That code's taken. Pick another.",
+    "playerBlocked": "You can't play with others: this device or account is blocked. If that's a mistake, contact us.",
     "somethingWentWrong": "Quick timeout",
     "unexpectedError": "Tiny hiccup. Your game is safe.",
     "errorDetails": "Details",

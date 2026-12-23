@@ -403,6 +403,10 @@ export function useMultiplayerJoin({
         if (guestSessionId) guestTokenHash = await hashToken(guestSessionId);
       }
 
+      authToken ??= await accessToken();
+      // The open connection may still belong to whoever was signed in before.
+      const whoIsHere = authToken ? { authToken } : isSupabaseEnabled && !liveUser && !latestAuthRef.current.loading ? { signedOut: true } : {};
+
       if (isDropped()) {
         clearTimeout(safetyTimeout);
         detachListeners();
@@ -420,7 +424,7 @@ export function useMultiplayerJoin({
           roomName: finalRoomName,
           hostUsername: finalHostUsername,
           language: roomLang || language,
-          authUserId,
+          ...whoIsHere,
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,
@@ -463,7 +467,7 @@ export function useMultiplayerJoin({
           gameCode: attemptCode,
           username: effectiveUsername,
           authUserId,
-          ...(authToken ? { authToken } : {}),
+          ...whoIsHere,
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,

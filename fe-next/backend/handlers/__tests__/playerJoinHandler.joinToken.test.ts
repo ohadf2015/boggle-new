@@ -211,10 +211,18 @@ describe('PlayerJoinHandler — access token sent with join', () => {
     expect(emitError).not.toHaveBeenCalledWith(expect.anything(), 'PLAYER_USERNAME_TAKEN', expect.anything());
   });
 
-  it('keeps the account the socket verified at connect, whatever token the join carries', async () => {
+  it('seats the person who signed in on this page after somebody else', async () => {
     const { join, socket } = captureJoinHandler();
     (socket.data as Record<string, unknown>).verifiedUserId = OTHER;
     await join({ gameCode: 'ABC123', username: 'Dana', authToken: await accessToken(HOST) });
+    expect(handleReconnection).toHaveBeenCalledWith(expect.anything(), socket, expect.anything(), 'ABC123', 'Dana', HOST, undefined);
+    expect(socket.leave).toHaveBeenCalledWith(`user:${OTHER}`);
+  });
+
+  it('keeps the account the socket verified when the token is signed with another secret', async () => {
+    const { join, socket } = captureJoinHandler();
+    (socket.data as Record<string, unknown>).verifiedUserId = OTHER;
+    await join({ gameCode: 'ABC123', username: 'Dana', authToken: await accessToken(HOST, 'some-other-secret-that-is-32-chars-long') });
     expect(handleReconnection).not.toHaveBeenCalled();
     expect((socket.data as Record<string, unknown>).verifiedUserId).toBe(OTHER);
   });
