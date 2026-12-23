@@ -1,5 +1,7 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import InlineBannerAd from '../InlineBannerAd';
 import { bannerController } from '@/lib/native/bannerController';
 
@@ -151,5 +153,20 @@ describe('InlineBannerAd', () => {
     await Promise.resolve();
     unmount();
     expect(clearRequest).toHaveBeenCalledWith('slot');
+  });
+
+  it('hydrates the website HTML inside the app without a mismatch, then takes its slot', async () => {
+    const host = document.createElement('div');
+    host.innerHTML = renderToString(<InlineBannerAd />);
+    isNativeMock.mockReturnValue(true);
+    getPlatformMock.mockReturnValue('android');
+    setSlotRect(400);
+
+    const onRecoverableError = vi.fn();
+    const root = await act(async () => hydrateRoot(host, <InlineBannerAd />, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(host.querySelector('[data-ad-slot="inline-banner"]')).not.toBeNull();
+    expect(setRequest).toHaveBeenCalled();
+    act(() => root.unmount());
   });
 });
