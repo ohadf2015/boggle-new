@@ -28,9 +28,11 @@ import {
 import { LoadingUI } from './CallbackLoadingUI';
 import { clearSupabaseAuthData } from './clearSupabaseAuthData';
 import { isBareCallbackVisit } from './noSessionReport';
-import { callbackFailureReason, emailLinkToken } from './emailLinkToken';
+import { callbackFailureReason } from './emailLinkToken';
+import type { EmailLink } from '@/lib/auth/emailLink';
 import { reportCallbackNoSession } from './reportCallbackNoSession';
 import { clearOAuthProvider } from '@/lib/auth/oauthProviderLatch';
+import { hideUrlSecrets } from '@/lib/analytics/hideUrlSecrets';
 
 // Timeout constants
 const CODE_EXCHANGE_TIMEOUT = 15000; // 15 seconds timeout for code exchange
@@ -45,7 +47,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, errorMessage: string): 
 }
 
 // Inner component that uses useSearchParams - must be wrapped in Suspense
-function AuthCallbackContent(): React.JSX.Element {
+function AuthCallbackContent({ emailLink }: { emailLink?: EmailLink }): React.JSX.Element {
   const router = useRouter();
   const searchParams = useSearchParams();
   const params = useParams();
@@ -244,7 +246,6 @@ function AuthCallbackContent(): React.JSX.Element {
           return fail(reason, errorMessage);
         }
 
-        const emailLink = emailLinkToken(searchParams);
         if (emailLink) {
           const { data, error } = await withTimeout(
             supabase.auth.verifyOtp({ token_hash: emailLink.tokenHash, type: emailLink.type }),
@@ -430,7 +431,7 @@ function AuthCallbackContent(): React.JSX.Element {
         const noSessionDiag = {
           hadCode: !!code,
           hadHashTokens: !!accessToken,
-          url: window.location.href.replace(/code=[^&]+/, 'code=REDACTED')
+          url: hideUrlSecrets(window.location.href)
         };
         if (isBareCallbackVisit({ search: window.location.search, hash: window.location.hash })) {
           logger.log('Auth callback: opened without an OAuth result, redirecting home', noSessionDiag);
@@ -469,7 +470,7 @@ function AuthCallbackContent(): React.JSX.Element {
       cleanupFunctions.current.forEach(fn => fn());
       cleanupFunctions.current = [];
     };
-  }, [router, searchParams, locale, getRedirectUrl, failureHref, safeRedirect, waitForSessionFromOtherTab, redirectWithRole]);
+  }, [router, searchParams, locale, getRedirectUrl, failureHref, safeRedirect, waitForSessionFromOtherTab, redirectWithRole, emailLink]);
 
   return (
     <LoadingUI
@@ -491,10 +492,10 @@ function SuspenseFallback(): React.JSX.Element {
 }
 
 // Main export with Suspense boundary - required for useSearchParams in Next.js App Router
-export default function AuthCallbackPageClient(): React.JSX.Element {
+export default function AuthCallbackPageClient({ emailLink }: { emailLink?: EmailLink }): React.JSX.Element {
   return (
     <Suspense fallback={<SuspenseFallback />}>
-      <AuthCallbackContent />
+      <AuthCallbackContent emailLink={emailLink} />
     </Suspense>
   );
 }

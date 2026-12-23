@@ -60,6 +60,13 @@ const link404 = { target: { tagName: 'LINK', href: 'https://lexiclash.live/_next
 const chunkMessage = { message: 'Loading chunk 14850 failed.' };
 
 describe('CHUNK_BOOT_GUARD_SCRIPT', () => {
+  it('never puts an unused sign-in token back in the address on its one reload', () => {
+    const w = makeWindow();
+    runGuard({ ...w.win, __lcEmailLink: { tokenHash: 'pkce_abc', type: 'email' } } as Record<string, unknown>);
+    fire(w, 'error', script404);
+    expect(String(w.win.location.replace.mock.calls[0][0])).not.toContain('pkce_abc');
+  });
+
   it('parses and runs without throwing, even with blocked storage', () => {
     const { win } = makeWindow(true);
     expect(() => runGuard(win as unknown as Record<string, unknown>)).not.toThrow();

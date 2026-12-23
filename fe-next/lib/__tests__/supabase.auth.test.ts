@@ -86,13 +86,23 @@ describe('signInWithMagicLink', () => {
     );
   });
 
-  it('omits next param and falls back to en when path is callback itself', async () => {
+  it('still carries a query for the email template to append to when the path is the callback itself', async () => {
     mockLocation.pathname = '/auth/callback';
     mockAuth.signInWithOtp.mockResolvedValue({ data: {}, error: null });
     await signInWithMagicLink('user@example.com');
     expect(mockAuth.signInWithOtp).toHaveBeenCalledWith(
-      expect.objectContaining({ options: { emailRedirectTo: 'https://www.lexiclash.live/en/auth/callback' } })
+      expect.objectContaining({ options: { emailRedirectTo: 'https://www.lexiclash.live/en/auth/callback?next=%2F' } })
     );
+  });
+
+  it('a new code asked for after a failed link does not carry the old failure along', async () => {
+    mockLocation.pathname = '/en/education/access';
+    mockLocation.search = '?from=%2Fen%2Feducation%2Fclassroom-game&auth_error=true&reason=otp_expired';
+    mockAuth.signInWithOtp.mockResolvedValue({ data: {}, error: null });
+    await signInWithMagicLink('t@lexiclash.test');
+    const { emailRedirectTo } = mockAuth.signInWithOtp.mock.calls[0][0].options;
+    expect(new URL(emailRedirectTo).searchParams.get('next')).toBe('/en/education/access?from=%2Fen%2Feducation%2Fclassroom-game');
+    expect(decodeURIComponent(document.cookie)).not.toContain('otp_expired');
   });
 
   it('preserves query string in next param', async () => {

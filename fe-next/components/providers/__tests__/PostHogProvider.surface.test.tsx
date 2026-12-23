@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import posthog from '@/lib/analytics/lazyPosthog';
 
 vi.mock('@/lib/analytics/lazyPosthog', () => ({
@@ -47,6 +47,43 @@ describe('PostHog surface super-property', () => {
     mockPath = p;
     render(<PostHogProvider><div /></PostHogProvider>);
     expect(ph.register).toHaveBeenCalledWith({ surface });
+  });
+
+  describe('on a page a sign-in returns to', () => {
+    const mount = (address: string) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      window.history.replaceState(null, '', address);
+      return render(<PostHogProvider><div /></PostHogProvider>);
+    };
+    afterEach(() => { vi.useRealTimers(); window.history.replaceState(null, '', '/'); });
+
+    it.each([
+      '/en/auth/callback?code=0b7f1c52-6f0e-4c1c-9a53-3f1f7c1c2d11&next=%2Fen',
+      '/en/teacher?code=0b7f1c52-6f0e-4c1c-9a53-3f1f7c1c2d11',
+      '/en/auth/callback#access_token=SECRET&refresh_token=SECRET',
+    ])('starts once %s has lost its sign-in value', (address) => {
+      mount(address);
+      vi.advanceTimersByTime(12_000);
+      expect(ph.init).not.toHaveBeenCalled();
+      window.history.replaceState(null, '', '/en/education');
+      vi.advanceTimersByTime(500);
+      expect(ph.init).toHaveBeenCalledTimes(1);
+    });
+
+    it('starts with a cleaned address when the sign-in never finishes', () => {
+      let seen = '';
+      ph.init.mockImplementationOnce(() => { seen = window.location.href; });
+      mount('/en/auth/callback?code=0b7f1c52-6f0e-4c1c-9a53-3f1f7c1c2d11#access_token=SECRET&refresh_token=SECRET');
+      vi.advanceTimersByTime(30_000);
+      expect(ph.init).toHaveBeenCalledTimes(1);
+      expect(seen).toMatch(/code=hidden#access_token=hidden&refresh_token=hidden$/);
+    });
+
+    it.each(['/en/join?code=ABC234', '/en/multiplayer?room=ABC234', '/en/auth/callback?error=access_denied&error_code=otp_expired'])('starts at once on %s and leaves the address alone', (address) => {
+      mount(address);
+      expect(ph.init).toHaveBeenCalledTimes(1);
+      expect(window.location.pathname + window.location.search).toBe(address);
+    });
   });
 
   it('switches the label when the visitor moves between products', () => {

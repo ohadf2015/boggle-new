@@ -3,6 +3,7 @@
  * Global error handler that captures all Express errors to Sentry
  */
 
+import { hideUrlSecrets } from '../lib/analytics/hideUrlSecrets';
 import type { Request, Response, NextFunction } from 'express';
 import * as Sentry from '@sentry/nextjs';
 import { AppError } from '../backend/utils/errorHandler';
@@ -33,11 +34,12 @@ export function errorHandler(
   res: Response,
   _next: NextFunction
 ): void {
+  const url = hideUrlSecrets(req.url);
   const clientStatus = clientErrorStatus(error);
   if (clientStatus !== null) {
     httpLogger.warn(
-      { url: req.url, method: req.method, status: clientStatus, type: (error as { type?: unknown }).type },
-      `Express client error ${clientStatus} ${req.method} ${req.url}`
+      { url, method: req.method, status: clientStatus, type: (error as { type?: unknown }).type },
+      `Express client error ${clientStatus} ${req.method} ${url}`
     );
     if (res.headersSent) {
       return _next(error);
@@ -55,8 +57,8 @@ export function errorHandler(
   // unattributed 'Express error' line cannot be traced to a surface from the
   // deploy console (78 such lines in the 2026-09-07→14 window, t_dc4e8fe6).
   httpLogger.error(
-    { err: error, url: req.url, method: req.method },
-    `Express error ${req.method} ${req.url}`
+    { err: error, url, method: req.method },
+    `Express error ${req.method} ${url}`
   );
 
   // Capture to Sentry (only in production)
@@ -64,7 +66,7 @@ export function errorHandler(
     Sentry.withScope((scope) => {
       // Add request context
       scope.setContext('request', {
-        url: req.url,
+        url,
         method: req.method,
         headers: req.headers,
         query: req.query,
@@ -74,7 +76,7 @@ export function errorHandler(
       // Add error type tag
       scope.setTag('error.type', 'express_error');
       scope.setTag('http.method', req.method);
-      scope.setTag('http.url', req.url);
+      scope.setTag('http.url', url);
 
       // If it's an AppError, add custom context
       if (error instanceof AppError) {

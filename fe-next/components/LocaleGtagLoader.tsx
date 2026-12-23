@@ -24,6 +24,8 @@ const GAME_ENGAGEMENT_EVENTS = ['pointerdown', 'keydown', 'touchstart'] as const
  */
 export function LocaleGtagLoader() {
   const pathname = usePathname();
+  // The address holds a sign-in value here; the tag loads on the next page.
+  if (/\/auth\/callback\/?$/.test(pathname ?? '')) return null;
   const deferForPsi = isHeavyGamePath(pathname) || isLandingPath(pathname);
   return (
     <EngagementScript

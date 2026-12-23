@@ -56,6 +56,19 @@ describe('LocaleGtagLoader landing PSI gate', () => {
     expect(scriptsFor()[0].async).toBe(true);
   });
 
+  it('waits for the next page while a sign-in returns, whose address holds a sign-in value', () => {
+    pathnameRef.current = '/en/auth/callback';
+    const { rerender } = render(<LocaleGtagLoader />);
+    act(() => { window.dispatchEvent(new Event('pointerdown')); vi.advanceTimersByTime(10_000); });
+    settle();
+    expect(scriptsFor()).toHaveLength(0);
+    pathnameRef.current = '/en/education';
+    rerender(<LocaleGtagLoader />);
+    act(() => { vi.advanceTimersByTime(3_000); });
+    settle();
+    expect(scriptsFor()).toHaveLength(1);
+  });
+
   it('still uses the 3s bounce fallback on a non-landing content route', () => {
     pathnameRef.current = '/en/blog';
     render(<LocaleGtagLoader />);

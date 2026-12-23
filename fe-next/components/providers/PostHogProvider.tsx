@@ -17,7 +17,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 // first init() below, so its ~374KB stays out of the shared-commons chunk that
 // would otherwise ship on every route. See lib/analytics/lazyPosthog.ts.
 import posthog from '@/lib/analytics/lazyPosthog';
-import type { PostHog } from 'posthog-js';
+import type { CapturedNetworkRequest, PostHog } from 'posthog-js';
 import { onConsentChange, hasConsent } from '@/utils/cookieConsent';
 import { armActivationCapture, stashPendingActivation, takePendingActivation } from '@/utils/activationGate';
 import {
@@ -27,9 +27,13 @@ import {
   detectPlatform,
 } from '@/utils/posthogEngagement';
 import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
+import { hideUrlSecrets, SIGN_IN_ADDRESS } from '@/lib/analytics/hideUrlSecrets';
 import { installAbandonOnPagehide } from '@/utils/abandonOnPagehide';
 import { installInpAttributionTracker } from '@/utils/inpAttribution';
 import { surfaceOf } from '@/lib/navigation/eduSections';
+
+// PostHog keeps the address it starts on. The sign-in itself gives up after 15 s.
+const ADDRESS_WAIT_MS = 20_000;
 
 let posthogInitialized = false;
 let lastPageviewPath: string | null = null;
@@ -38,7 +42,7 @@ let lastPageviewPath: string | null = null;
 function pageviewUrl(path: string): string | null {
   if (path === lastPageviewPath) return null;
   lastPageviewPath = path;
-  return window.location.origin + path;
+  return hideUrlSecrets(window.location.origin + path);
 }
 
 /** Replay a first-game that happened before PostHog would keep the capture. */
@@ -114,6 +118,8 @@ function initPostHog() {
     // (the 2026-06-03 /en LCP spike had an unknown LCP element for exactly this).
     capture_performance: { web_vitals: true, web_vitals_attribution: true },
     before_send: posthogBeforeSend,
+    // The recorder runs every address it stores through this one, the page's own included.
+    session_recording: { maskCapturedNetworkRequestFn: (r: CapturedNetworkRequest) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
     persistence: 'localStorage+cookie',
     loaded: (ph: PostHog) => {
       // If the user has already granted analytics consent in a prior session,
@@ -168,7 +174,15 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     // covers engines without rIC (older Safari).
     let idleId: number | undefined;
     let bootTimer: ReturnType<typeof setTimeout> | undefined;
-    const boot = () => initPostHog();
+    const waitUntil = Date.now() + ADDRESS_WAIT_MS;
+    const boot = () => {
+      if (SIGN_IN_ADDRESS.test(window.location.href)) {
+        if (Date.now() < waitUntil) { bootTimer = setTimeout(boot, 500); return; }
+        // The prototype's own method: Next patches window.history and would re-run the page on a new query.
+        History.prototype.replaceState.call(window.history, window.history.state, '', hideUrlSecrets(window.location.href));
+      }
+      initPostHog();
+    };
     if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
       idleId = window.requestIdleCallback(boot, { timeout: 4000 });
     } else {
