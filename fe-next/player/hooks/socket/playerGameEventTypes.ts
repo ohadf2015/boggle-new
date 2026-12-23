@@ -31,7 +31,7 @@ export interface ValidatedScoresPayload {
   letterGrid: LetterGrid | null;
   duplicateRuleDisabled?: boolean;
   playerCount?: number;
-  gameMode?: string;
+  gameMode?: string; gameSessionId?: number;
   wordHuntSummary?: WordHuntSummary;
   blastSummary?: BlastSummary;
   wheelRushSummary?: WheelRushSummary;
@@ -90,6 +90,7 @@ export interface OnShowResultsData {
   isRanked?: boolean;
   mmrChanges?: Record<string, { oldMmr: number; newMmr: number; delta: number }>;
   gameMode?: string;
+  gameSessionId?: number;
 }
 
 export interface UsePlayerGameEventsProps {

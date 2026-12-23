@@ -68,6 +68,7 @@ export async function resolveJoinIdentity(
     authUserId = undefined;
   }
 
+  let accountHasSeat = false;
   // Handle multi-tab detection and existing auth connection
   if (authUserId) {
     const authResult = await handleExistingAuthConnectionJoin(io, socket, authUserId, gameCode, username);
@@ -75,12 +76,17 @@ export async function resolveJoinIdentity(
     if (authResult.handled && authResult.existingUsername) {
       logger.info('SOCKET', `Using existing username "${authResult.existingUsername}" instead of "${username}" for auth user reconnection`);
       username = authResult.existingUsername;
+      accountHasSeat = true;
     }
-  } else if (guestTokenHash) {
+  }
+  // A guest who signs up comes back under their account's name, still holding the token of their seat.
+  // Not in a class, where students share devices.
+  if (guestTokenHash && !accountHasSeat && (!authUserId || !seat.game)) {
     // A returning guest who picks a different name would miss the username
     // lookup and lose their seat (and host status): match the token hash.
     for (const [existingName, user] of Object.entries(game.users)) {
-      if (user.guestTokenHash && user.guestTokenHash === guestTokenHash) {
+      const othersAccount = !!authUserId && !!user.authUserId && user.authUserId !== authUserId;
+      if (user.guestTokenHash && user.guestTokenHash === guestTokenHash && !othersAccount) {
         if (existingName !== username) {
           logger.info('SOCKET', `Guest reconnect by tokenHash: "${username}" → existing slot "${existingName}" in game ${gameCode}`);
           username = existingName;
