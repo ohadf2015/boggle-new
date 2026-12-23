@@ -42,7 +42,6 @@ import { broadcastRoomUsers } from './classroomUsersBroadcast.js';
 import { checkClassroomSeat } from './classroomSeatGate.js';
 import { MAX_PLAYERS_PER_ROOM, MAX_CLASSROOM_PLAYERS_PER_ROOM } from '../utils/consts.js';
 import { seatedPlayerCount } from '../modules/roomSeats.js';
-import { freeLongestAbsentSeat, reseatWithScore } from './droppedSeats.js';
 import { isInProgress, shouldSendGameState } from '../utils/gameStateMachine.js';
 import { notifyPlayerJoined } from '../modules/notificationService.js';
 import {
@@ -219,15 +218,16 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // normalised above (auth id / guest-token hash map back to their own seat), so a
     // mismatch here is a second student typing a taken name, who would otherwise
     // inherit the first one's score and silence their words.
-    // A signed-in seat is never reclaimed without that account: a guest typing the
-    // teacher's name would otherwise reconnect into the host seat (and its controls).
+    // A seat goes back only to its account, its guest token or the connection already on it: a name
+    // alone would hand over the seat, host controls included. A seat with neither has nothing to check.
     const seated = game.users[username];
     const friendsRoom = !seat.game && !game.isClassroom;
     if (
       seated &&
-      ((seated.authUserId && authUserId && seated.authUserId !== authUserId) ||
-        (seated.authUserId && !authUserId) ||
-        (seated.guestTokenHash && guestTokenHash && seated.guestTokenHash !== guestTokenHash))
+      seated.socketId !== socket.id &&
+      (seated.authUserId
+        ? seated.authUserId !== authUserId
+        : seated.guestTokenHash && seated.guestTokenHash !== guestTokenHash)
     ) {
       if (!friendsRoom) {
         emitError(socket, ErrorCodes.PLAYER_USERNAME_TAKEN, { message: 'That name is already taken' });
@@ -260,9 +260,7 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // the ordinary cap would push students 51+ into the spectator slot mid-lesson.
     const isClassroomRoom = game.isClassroom || !!seat.game;
     const seatCap = isClassroomRoom ? MAX_CLASSROOM_PLAYERS_PER_ROOM : MAX_PLAYERS_PER_ROOM;
-    const isFull = () => !existingSocketId && !game.users[username] && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap;
-    if (isFull()) freeLongestAbsentSeat(io, gameCode);
-    if (isFull()) {
+    if (!existingSocketId && !game.users[username] && seatedPlayerCount({ users: game.users, isClassroom: isClassroomRoom }) >= seatCap) {
       // Add as spectator
       const userAvatar = { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) };
       addSpectatorToGame(gameCode, username, socket.id, {
@@ -303,13 +301,6 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // Fire-and-forget: it must never delay or fail the join.
     void emitClassroomContext(socket, gameCode, authUserId, seat.unread ? undefined : seat);
     if (seat.game && authUserId) void recordClassroomRosterEntry(gameCode, seat.game, authUserId);
-
-    if (!game.users[username]) {
-      reseatWithScore(socket, game, gameCode, username, { authUserId: verifiedUserId, guestTokenHash }, {
-        avatar: { customAvatar: resolveAvatarConfig(avatar?.customAvatar, authUserId || username) },
-        playerId, authUserId: authUserId || null, guestTokenHash: guestTokenHash || null, guestSessionId: guestSessionId || null, isPractice: practiceSeat,
-      });
-    }
 
     // Handle reconnection
     if (existingSocketId || game.users[username]) {
@@ -385,10 +376,15 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     }).catch(() => {}); // Swallow errors - never block game flow
   };
   // A throw used to leave the client waiting out its 10s join timeout with no answer.
-  socket.on('join', (data: JoinGamePayload) => handlePlayerJoin(data).catch((error: unknown) => {
-    logger.error('SOCKET', `Unhandled error in join handler: ${(error as Error)?.message ?? error}`, { socketId: socket.id });
-    emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
-  }));
+  // One at a time: a client sends two on a reconnect, and in open pages of the previous release only the first carries the guest token.
+  let previous: Promise<void> = Promise.resolve();
+  socket.on('join', (data: JoinGamePayload) => {
+    previous = previous.then(() => handlePlayerJoin(data)).catch((error: unknown) => {
+      logger.error('SOCKET', `Unhandled error in join handler: ${(error as Error)?.message ?? error}`, { socketId: socket.id });
+      emitError(socket, ErrorCodes.INTERNAL_ERROR, { message: 'Failed to join game' });
+    });
+    return previous;
+  });
 
   registerPlayerRoomExitHandlers(io, socket);
 

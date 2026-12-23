@@ -146,6 +146,7 @@ export async function restoreGameFromRedis(
       peerValidationVotes: persisted.peerValidationVotes || {},
       createdAt: persisted.createdAt || Date.now(),
       lastActivity: Date.now(),
+      waitingSince: Date.now(),
       restoredFromRedis: true,
       gameSessionId: 0,
       playersReadyForNextGame: {},

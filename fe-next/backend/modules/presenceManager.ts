@@ -21,7 +21,7 @@ export const PRESENCE_CONFIG = {
   MISSED_HEARTBEATS_FOR_WEAK: 2,    // Number of consecutive missed heartbeats before weak connection
 } as const;
 
-export type ConnectionStatus = NonNullable<SeatPresence['connectionStatus']>;
+export type ConnectionStatus = 'stable' | 'weak' | 'timeout' | 'unknown';
 
 export interface PresenceData {
   isWindowFocused?: boolean;
@@ -50,6 +50,8 @@ export interface UserPresenceInfo {
   lastHeartbeatAt?: number;
   connectionStatus: ConnectionStatus;
 }
+
+type UserWithPresence = GameUser;
 
 // Extended game type for host tracking
 interface GameWithHost extends PresenceGameBase {
@@ -130,7 +132,7 @@ export function updateUserPresence(
   if (!game || !game.users[username]) return null;
   if (!presenceData) return null;
 
-  const user = game.users[username];
+  const user = game.users[username] as UserWithPresence;
   const now = Date.now();
 
   // Update presence data
@@ -169,7 +171,7 @@ export function updateUserHeartbeat(
 ): ConnectionStatusChange | null {
   if (!game || !game.users[username]) return null;
 
-  const user = game.users[username];
+  const user = game.users[username] as UserWithPresence;
   const now = Date.now();
   const wasWeakConnection = user.connectionStatus === 'weak';
 
@@ -207,7 +209,7 @@ export function checkUserConnectionHealth(
     return { status: 'unknown', healthy: false };
   }
 
-  const user = game.users[username];
+  const user = game.users[username] as UserWithPresence;
   const now = Date.now();
   const timeSinceHeartbeat = now - (user.lastHeartbeatAt || now);
 
@@ -260,7 +262,7 @@ export function markUserActivity(game: PresenceGameBase | null, username: string
   if (!game || !game.users[username]) return;
 
   const now = Date.now();
-  const user = game.users[username];
+  const user = game.users[username] as UserWithPresence;
   user.lastActivityAt = now;
   user.lastHeartbeatAt = now;
 
@@ -286,7 +288,7 @@ export function getUsersWithPresence(game: PresenceGameBase | null): UserPresenc
   return Object.entries(game.users)
     .filter(([, user]) => user != null)
     .map(([username, user]) => {
-      const userData = user;
+      const userData = user as UserWithPresence;
       return {
         username,
         presenceStatus: userData.presenceStatus || 'active',
@@ -304,7 +306,7 @@ export function getUsersWithPresence(game: PresenceGameBase | null): UserPresenc
 export function isUserDisconnected(game: PresenceGameBase | null, username: string): boolean {
   if (!game || !game.users[username]) return true;
 
-  const user = game.users[username];
+  const user = game.users[username] as UserWithPresence;
   if (user.disconnected) return true;
 
   const health = checkUserConnectionHealth(game, username);

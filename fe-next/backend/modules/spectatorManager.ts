@@ -91,7 +91,8 @@ export function upgradeSpectatorToPlayer(
   username: string,
   maxPlayers: number
 ): boolean {
-  if (!game || !game.spectators[username]) {
+  // Someone else may have taken the name while this one watched.
+  if (!game || !game.spectators[username] || game.users[username]) {
     return false;
   }
 
@@ -104,13 +105,13 @@ export function upgradeSpectatorToPlayer(
   const spectatorData = game.spectators[username];
   game.users[username] = {
     socketId: spectatorData.socketId,
-    avatar: spectatorData.avatar ?? {},
+    avatar: spectatorData.avatar,
     isHost: false,
     authUserId: spectatorData.authUserId,
     guestTokenHash: spectatorData.guestTokenHash,
     username,
     ...newSeatPresence(),
-  };
+  } as GameUser;
 
   // Remove from spectators
   delete game.spectators[username];

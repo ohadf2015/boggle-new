@@ -33,8 +33,6 @@ import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
 import logger from '../utils/logger.js';
 import { notifyRivalLeft } from '../modules/rivalSocket.js';
 import { AWAY_LIMIT_MS, hiddenForMs } from '../modules/presenceManager.js';
-import { buildAutoRemovedEvent } from '../utils/mpDropTelemetry.js';
-import { captureEduServerEvents } from '../utils/educationTelemetry.js';
 import type { GameState } from '../modules/gameState/types.js';
 
 const AFK_WARNING_BEFORE_KICK_MS = 60000;
@@ -56,10 +54,6 @@ function executeKick(
   if (!game) return;
 
   const targetSocketId = getSocketIdByUsername(gameCode, targetUsername);
-
-  if (reason === 'inactive') {
-    captureEduServerEvents([buildAutoRemovedEvent(game, targetUsername, Date.now())]);
-  }
 
   // Notify target before removing
   if (targetSocketId) {

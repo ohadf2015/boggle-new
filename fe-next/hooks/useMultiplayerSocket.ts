@@ -227,11 +227,11 @@ export function useMultiplayerSocket(
         // payload (gameCode + username + handshake authToken — a missing token
         // lost the authenticated mapping) is the SAME one a page reload sends
         // (useReloadRejoin): one payload through both doors.
-        const joinPayload = buildRejoinPayload(getSession(), (socketInstance.auth as Record<string, unknown> | undefined)?.token);
-        if (joinPayload) {
+        void buildRejoinPayload(getSession(), (socketInstance.auth as Record<string, unknown> | undefined)?.token).then((joinPayload) => {
+          if (!joinPayload || intentionalLeaveRef.current) return;
           logger.log('[SOCKET.IO] Reconnecting to game:', joinPayload.gameCode);
           socketInstance.emit('join', joinPayload);
-        }
+        });
       }
       wasConnectedRef.current = true;
     };
@@ -590,10 +590,6 @@ export function useMultiplayerSocket(
         : opts.t('hostView.youWereKicked');
       clearSessionPreservingUsername(opts.username);
       opts.onHostLeftRoomClosing({ kicked: data.reason, message });
-    });
-
-    listen('seatExpired', () => {
-      toast(optionsRef.current.t('hostView.seatExpired'), { duration: 8000, id: 'seat-expired' });
     });
 
     listen('playerKicked', (data: { username: string; reason: string }) => {

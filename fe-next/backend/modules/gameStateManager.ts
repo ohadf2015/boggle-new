@@ -337,8 +337,10 @@ function resetGameForNewRound(gameCode: string, opts: { abortLiveRound?: boolean
   peerValidationManager.resetPeerValidation(asBase<PeerValidationGameBase>(game));
   readyStateManager.clearPlayersReadyForNextGame(asBase<ReadyStateGameBase>(game));
 
-  game.leftMidRound = undefined;
-  if (currentState !== 'waiting') presenceManager.restartAwayClocksAfterRound(game.users);
+  if (currentState !== 'waiting') {
+    presenceManager.restartAwayClocksAfterRound(game.users);
+    game.waitingSince = Date.now();
+  }
 
   // Clear all player reconnection timeouts to prevent orphaned timeouts
   // from removing players from the NEW game after reset
@@ -428,8 +430,7 @@ const EMPTY_ROOM_GRACE_MS = parseInt(process.env.HOST_RECONNECTION_GRACE_PERIOD 
 function cleanupEmptyRooms(): number {
   const emptyRooms = gameQueryManager.getEmptyRooms(
     games as unknown as Record<string, QueryGameBase>,
-    // After the host's own timer, which may still hand the room to someone watching.
-    { gracePeriodMs: EMPTY_ROOM_GRACE_MS + 30_000 }
+    { gracePeriodMs: EMPTY_ROOM_GRACE_MS }
   );
   for (const code of emptyRooms) {
     logger.info('CLEANUP', `Removing empty room: ${code}`);
@@ -446,8 +447,8 @@ function cleanupEmptyRooms(): number {
   return emptyRooms.length;
 }
 
-function cleanupStaleGames(maxAge = 30 * 60 * 1000, isLiveSocket?: (socketId: string) => boolean): number {
-  const staleCodes = gameQueryManager.getStaleGameCodes(games as unknown as Record<string, QueryGameBase>, maxAge, isLiveSocket);
+function cleanupStaleGames(maxAge = 30 * 60 * 1000, isConnected?: (gameCode: string, socketId: string) => boolean): number {
+  const staleCodes = gameQueryManager.getStaleGameCodes(games as unknown as Record<string, QueryGameBase>, maxAge, isConnected);
   for (const code of staleCodes) {
     logger.info('CLEANUP', `Removing stale game: ${code}`);
     deleteGame(code);
@@ -655,11 +656,7 @@ function upgradeSpectatorToPlayer(gameCode: string, username: string): boolean {
     return false;
   }
   const result = spectatorManager.upgradeSpectatorToPlayer(asBase<SpectatorGameBase>(game), username, MAX_PLAYERS_PER_ROOM);
-  if (result) {
-    // Without the socket mapping the new player's taps and disconnect reach no seat.
-    userManager.updateUserSocketId(asBase<GameBase>(game), gameCode, username, game.users[username].socketId);
-    persistGameState(gameCode);
-  }
+  if (result) persistGameState(gameCode);
   return result;
 }
 

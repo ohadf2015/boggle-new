@@ -9,6 +9,7 @@ import {
   getGame,
   deleteGame,
   removeUserFromGame,
+  getGameBySocketId,
   getUsernameBySocketId,
   getGameUsers,
   getActiveRooms,
@@ -54,23 +55,16 @@ interface UpgradeToPlayerPayload {
 
 export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void {
   // Handle leave room
-  // Derive username from server-side mapping to prevent impersonation
-  socket.on('leaveRoom', ({ gameCode, username: payloadUsername }: LeaveRoomPayload) => {
+  socket.on('leaveRoom', ({ gameCode, username: claimed }: LeaveRoomPayload) => {
     // Light RL: each leave does state mutation + broadcast. Spam → repeated
     // updateUsers fanouts to all lobby clients.
     if (!checkRateLimit(socket.id)) return;
-    // Prefer socket-mapped username (auth source of truth) but fall back to
-    // the payload when the socket reconnected mid-session and lost its
-    // mapping. Without this fallback an explicit Exit silently no-ops and
-    // the user keeps showing as a "ghost" room member in the lobby.
-    const username = getUsernameBySocketId(socket.id) || payloadUsername;
-    if (!gameCode || !username) return;
-
+    // Only the connection on a seat can give it up: naming someone else would remove them and pass on the host role.
     const game = getGame(gameCode);
     if (!game) return;
-    // Verify the user is actually a member of this game — guards against a
-    // malicious payload trying to evict someone else after a socket reconnect.
-    if (!game.users[username]) return;
+    // A watcher who became a player has no socket mapping, only the seat itself.
+    const username = getGameBySocketId(socket.id) === gameCode ? getUsernameBySocketId(socket.id) : claimed;
+    if (!username || game.users[username]?.socketId !== socket.id) return;
 
     // Check if leaving user is the host
     const isLeavingUserHost = game.hostUsername === username;

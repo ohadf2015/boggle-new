@@ -6450,7 +6450,6 @@ const es = {
     "youWereKickedInactive": "Fuiste removido por inactividad",
     "removedByTeacher": "Tu profe te sacó de este juego.",
     "afkWarning": "Vuelve a esta pestaña en menos de {{seconds}} s para conservar tu sitio",
-    "seatExpired": "Estuviste fuera demasiado tiempo y perdiste tu sitio. Empiezas de nuevo con 0 puntos.",
     "shareCodeHint": "Comparte el código de arriba para que tus amigos se unan",
     "sendLinkToFriends": "Envía este enlace a tus amigos para que se unan a tu partida",
     "waitingForFriendsHint": "Aún no hay nadie. Comparte el enlace de abajo para invitar jugadores.",

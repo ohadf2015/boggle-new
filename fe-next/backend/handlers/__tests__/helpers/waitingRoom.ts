@@ -5,6 +5,10 @@ import { registerPresenceHandlers } from '../../presenceHandler';
 import { registerLobbyHandlers } from '../../gameLobbyHandlers';
 import { registerConnectionHandlers } from '../../connectionHandler';
 import { registerPlayerJoinHandlers } from '../../playerJoinHandler';
+import { getGameBySocketId } from '../../../modules/gameStateManager';
+import { getGameRoom } from '../../../utils/socketHelpers';
+
+export interface Proof { guestTokenHash?: string; account?: string }
 
 export function createServer() {
   const sockets = new Map<string, Socket>();
@@ -24,6 +28,8 @@ export function openTab(io: Server, sockets: Map<string, Socket>, id: string, { 
     join: (name: string) => { socket.rooms.add(name); },
     leave: (name: string) => { socket.rooms.delete(name); },
   };
+  const seatedIn = getGameBySocketId(id);
+  if (seatedIn) socket.join(getGameRoom(seatedIn));
   sockets.set(id, socket as unknown as Socket);
   registerPresenceHandlers(io, socket as unknown as Socket);
   registerLobbyHandlers(io, socket as unknown as Socket);
@@ -43,11 +49,13 @@ export function openTab(io: Server, sockets: Map<string, Socket>, id: string, { 
     show() { tab.hidden = false; tab.focused = true; tab.touching = true; report(); beat(); },
     blur() { tab.focused = false; tab.touching = false; report(); },
     sitStill() { tab.touching = false; },
-    async join(gameCode: string, username: string, guestTokenHash?: string) {
-      await send('join', { gameCode, username, ...(guestTokenHash ? { guestTokenHash } : {}) });
+    async join(gameCode: string, username: string, { account, ...guest }: Proof = {}) {
+      if (account) socket.data.verifiedUserId = account;
+      await send('join', { gameCode, username, ...guest });
       const refused = received.find((r) => r.event === 'error');
       if (refused) throw new Error(`join refused: ${JSON.stringify(refused.data)}`);
     },
+    send,
     got: (event: string) => received.filter((r) => r.event === event).map((r) => r.data as Record<string, unknown>),
     ready() { send('lobbyReady', { ready: true }); },
     drop(reason: string) { this.close(); send('disconnect', reason); },

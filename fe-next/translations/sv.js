@@ -6753,7 +6753,6 @@ const sv = {
     "youWereKickedInactive": "Du togs bort på grund av inaktivitet",
     "removedByTeacher": "Din lärare tog bort dig från det här spelet.",
     "afkWarning": "Kom tillbaka till fliken inom {{seconds}}s för att behålla din plats",
-    "seatExpired": "Du var borta för länge, så din plats släpptes. Dina poäng börjar om från 0.",
     "shareCodeHint": "Dela rumskoden ovan så att vännerna kan gå med.",
     "sendLinkToFriends": "Skicka den här länken till vänner så de kan gå med i ditt spel",
     "waitingForFriendsHint": "Ingen här ännu. Dela länken nedan för att bjuda in spelare.",

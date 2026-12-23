@@ -6392,7 +6392,6 @@ const ja = {
     "youWereKickedInactive": "非アクティブのため退出されました",
     "removedByTeacher": "先生がこのゲームからあなたを外しました。",
     "afkWarning": "{{seconds}}秒以内にこのタブに戻れば席を残せるよ",
-    "seatExpired": "しばらく離れていたので席が空いたよ。スコアは0からスタートだよ",
     "shareCodeHint": "上のルームコードを共有して友達を招待しよう",
     "sendLinkToFriends": "このリンクを友達に送って一緒にプレイしよう",
     "waitingForFriendsHint": "まだ誰もいません。下のリンクを共有して招待しよう",

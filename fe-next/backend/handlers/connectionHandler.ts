@@ -34,7 +34,7 @@ import { cleanupGameBots } from '../modules/botManager.js';
 import gameStartCoordinator from '../utils/gameStartCoordinator.js';
 import { startGameTimer } from '../services/gameLifecycle/gameTimer.js';
 import { HOST_GRACE_MS, holdDroppedSeat, seatHeldUntil } from '../modules/presenceManager.js';
-import { expireHost, freeDroppedSeat, moveSeatToOlderTab } from './droppedSeats.js';
+import { expireHost, freeDroppedSeat } from './droppedSeats.js';
 import { wasRecentAdWatcher } from './lobbyAdGateHandler.js';
 import logger from '../utils/logger.js';
 
@@ -77,8 +77,6 @@ function registerConnectionHandlers(io: Server, socket: Socket): void {
 
     const game = getGame(gameCode);
     if (!game) return;
-
-    if (username && moveSeatToOlderTab(io, socket, game, gameCode, username)) return;
 
     // Check if this is the host disconnecting
     // Type assertion needed: GameState and Game have slightly different type definitions

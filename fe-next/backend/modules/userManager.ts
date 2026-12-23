@@ -147,9 +147,9 @@ export function addUserToGame(
   const { avatar = null, isHost = false, playerId = null, authUserId = null, guestTokenHash = null, guestSessionId = null, isPractice = false } = options;
 
   // Store user data with auth context and presence tracking
-  const user: GameUser & { guestSessionId: string | null } = {
+  game.users[username] = {
     socketId,
-    avatar: avatar || {},
+    avatar: avatar || { emoji: '', color: '' },
     isHost,
     playerId,
     authUserId,        // Supabase user ID for authenticated users
@@ -158,8 +158,7 @@ export function addUserToGame(
     ...(isPractice ? { isPractice: true } : {}),
     username,
     ...newSeatPresence(),
-  };
-  game.users[username] = user;
+  } as GameUser;
 
   // Initialize player tracking
   if (!game.playerScores[username]) {
@@ -322,9 +321,6 @@ export function updateUserSocketId(
   if (oldSocketId) {
     socketToGame.delete(oldSocketId);
     socketToUsername.delete(oldSocketId);
-    if (oldSocketId !== newSocketId) {
-      game.users[username].olderSocketIds = [...(game.users[username].olderSocketIds ?? []), oldSocketId].slice(-5);
-    }
   }
 
   // Update user data

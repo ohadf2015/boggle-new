@@ -2,7 +2,6 @@
  * Who loses a seat in a waiting room. Real game state, presence handlers and health check; only the
  * wire is faked, and the fake client sends what hooks/usePresence.ts sends.
  */
-import { createHash } from 'crypto';
 import { vi } from 'vitest';
 import type { Socket } from 'socket.io';
 
@@ -16,8 +15,7 @@ vi.mock('../../modules/gameState/persistence', () => ({
   deleteGameFromRedis: vi.fn(),
   clearPersistTimer: vi.fn(),
 }));
-const { capture } = vi.hoisted(() => ({ capture: vi.fn() }));
-vi.mock('@/lib/posthog', () => ({ getPostHogServer: () => ({ capture }) }));
+vi.mock('@/lib/posthog', () => ({ getPostHogServer: () => ({ capture: vi.fn() }) }));
 
 import gsm from '../../modules/gameStateManager';
 import { startConnectionHealthCheck, stopConnectionHealthCheck } from '../presenceHandler';
@@ -36,12 +34,11 @@ describe('waiting room: who is away', () => {
 
   beforeEach(() => {
     vi.useFakeTimers();
-    capture.mockClear();
     vi.setSystemTime((clock += 120 * MIN));
     server = createServer();
     gsm.createGame(ROOM, { hostSocketId: 'host', hostUsername: 'Host', roomName: 'r', language: 'en' } as never);
     gsm.addUserToGame(ROOM, 'Host', 'host', { isHost: true });
-    gsm.addUserToGame(ROOM, 'Guest', 'guest', { guestSessionId: 'session-1', guestTokenHash: createHash('sha256').update('session-1').digest('hex') });
+    gsm.addUserToGame(ROOM, 'Guest', 'guest');
     guest = openTab(server.io, server.sockets, 'guest');
     host = openTab(server.io, server.sockets, 'host');
     startConnectionHealthCheck(server.io);
@@ -53,20 +50,6 @@ describe('waiting room: who is away', () => {
     stopConnectionHealthCheck();
     gsm.deleteGame(ROOM);
     vi.useRealTimers();
-  });
-
-  it('keeps a player who is tapping around', () => {
-    vi.advanceTimersByTime(30 * MIN);
-    expect(guest.kicked()).toEqual([]);
-    expect(seated()).toBe(true);
-    expect(guest.warnings()).toBe(0);
-  });
-
-  it('keeps a player who sits still and reads', () => {
-    guest.sitStill();
-    vi.advanceTimersByTime(30 * MIN);
-    expect(seated()).toBe(true);
-    expect(guest.warnings()).toBe(0);
   });
 
   it('keeps a visible tab that lost focus to another window', () => {
@@ -193,7 +176,7 @@ describe('waiting room: who is away', () => {
     guest.hide();
     vi.advanceTimersByTime(2 * MIN);
     guest.close();
-    server.sockets.set('guest', { id: 'guest', connected: true, emit: vi.fn(), leave: vi.fn() } as unknown as Socket);
+    server.sockets.set('guest', { id: 'guest', connected: true, rooms: new Set([`game:${ROOM}`]), emit: vi.fn(), leave: vi.fn() } as unknown as Socket);
     vi.advanceTimersByTime(30 * MIN);
     expect(seated()).toBe(true);
   });
@@ -234,17 +217,6 @@ describe('waiting room: who is away', () => {
     expect(seated()).toBe(true);
   });
 
-  it('a reconnect starts the clock again', () => {
-    guest.hide();
-    vi.advanceTimersByTime(8 * MIN);
-    guest.close();
-    gsm.updateUserSocketId(ROOM, 'Guest', 'guest-2');
-    guest = openTab(server.io, server.sockets, 'guest-2');
-    vi.advanceTimersByTime(5 * MIN);
-    expect(seated()).toBe(true);
-    expect(guest.warnings()).toBe(0);
-  });
-
   describe('a phone, which drops its connection a few seconds after the app is left', () => {
     const switchApp = () => {
       guest.hide();
@@ -258,13 +230,10 @@ describe('waiting room: who is away', () => {
       expect(seated()).toBe(true);
     });
 
-    it('frees the seat, and records it, when nobody comes back', () => {
+    it('frees the seat when nobody comes back', () => {
       switchApp();
       vi.advanceTimersByTime(11 * MIN);
       expect(seated()).toBe(false);
-      const removed = capture.mock.calls.map(([c]) => c).filter((c) => c.event === 'mp_player_auto_removed');
-      expect(removed).toHaveLength(1);
-      expect(removed[0].properties.cause).toBe('tab_hidden');
     });
 
     it('a round that starts meanwhile does not shorten the hold', () => {
@@ -308,17 +277,5 @@ describe('waiting room: who is away', () => {
     guest.close();
     vi.advanceTimersByTime(12 * MIN);
     expect(seated()).toBe(false);
-  });
-
-  it('records the removal with time in the room and Ready, and no name, room code or guest id', () => {
-    guest.hide();
-    vi.advanceTimersByTime(12 * MIN);
-    const calls = capture.mock.calls.map(([c]) => c);
-    expect(calls.map((c) => c.event)).toEqual(['mp_player_auto_removed', 'growth:mp_player_auto_removed']);
-    expect(calls[0].distinctId).toMatch(/^anonymous-/);
-    expect(calls[0].properties).toMatchObject({ was_ready: false, $host: 'www.lexiclash.live' });
-    expect(calls[0].properties.seconds_in_room).toBeGreaterThanOrEqual(600);
-    const sent = JSON.stringify(calls);
-    for (const secret of ['Guest', 'session-1', createHash('sha256').update('session-1').digest('hex'), ROOM]) expect(sent).not.toContain(secret);
   });
 });

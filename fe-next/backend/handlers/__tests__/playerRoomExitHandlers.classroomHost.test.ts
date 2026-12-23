@@ -16,6 +16,7 @@ vi.mock('../../modules/gameStateManager.js', () => ({
   getGame: h.getGame,
   deleteGame: h.deleteGame,
   removeUserFromGame: h.removeUserFromGame,
+  getGameBySocketId: () => 'ABC123',
   getUsernameBySocketId: h.getUsernameBySocketId,
   getGameUsers: vi.fn().mockReturnValue([]),
   getActiveRooms: vi.fn().mockReturnValue([]),
@@ -58,7 +59,7 @@ function leave(game: Record<string, unknown>) {
 const lobby = (extra: Record<string, unknown> = {}) => ({
   gameState: 'waiting',
   hostUsername: 'Teacher',
-  users: { Teacher: { isHost: true }, Ava: {}, Ben: {} },
+  users: { Teacher: { isHost: true, socketId: 's-teacher' }, Ava: {}, Ben: {} },
   ...extra,
 });
 
