@@ -32,8 +32,7 @@ interface UseOAuthSignInOptions {
    */
   forceBrowserOAuth?: boolean;
   /**
-   * Signup-prompt surface that served this tap (e.g. 'first_win_sheet',
-   * 'mp_sheet'). Emits `signup_prompt_clicked` { source } at tap time —
+   * Signup-prompt surface that served this tap (e.g. 'first_win_sheet'). Emits `signup_prompt_clicked` { source } at tap time —
    * closes the mid-funnel blind spot between prompt_shown and
    * signup_completed (t_da22db9a).
    */

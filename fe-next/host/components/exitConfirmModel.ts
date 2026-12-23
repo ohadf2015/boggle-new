@@ -1,6 +1,6 @@
 type RosterEntry =
   | string
-  | { username: string; isHost?: boolean; isBot?: boolean; isPractice?: boolean; playerId?: string | null; socketId?: string | null };
+  | { username: string; isHost?: boolean; isBot?: boolean; isPractice?: boolean; disconnected?: boolean; playerId?: string | null; socketId?: string | null };
 
 /** Real students in the room, by stable id: the teacher, bots and the teacher's practice seat do not count. */
 export function countClassStudents(players: ReadonlyArray<RosterEntry> | undefined): number {
@@ -39,4 +39,14 @@ export type ClassroomExitPhase = 'lobby' | 'round' | 'game';
 export function classroomExitPhase(args: { inLobby: boolean; roundRunning: boolean }): ClassroomExitPhase {
   if (args.inLobby) return 'lobby';
   return args.roundRunning ? 'round' : 'game';
+}
+
+/** The server's rule on an arcade host leaving (hostManager.getNextEligibleHost): a connected person takes the seat, else the room closes. */
+export function hostSeatHandsOver({ players, username, tournament }: {
+  players: ReadonlyArray<RosterEntry> | undefined;
+  username: string;
+  tournament: boolean;
+}): boolean {
+  if (tournament) return false;
+  return (players ?? []).some((p) => (typeof p === 'string' ? p !== username : p.username !== username && !p.isHost && !p.isBot && !p.disconnected));
 }

@@ -6779,8 +6779,8 @@ const sv = {
     "minutes": "minuter",
     "playerJoinedLate": "gick med sent",
     "gameStopped": "Spelet stoppat",
-    "confirmExit": "Lämna? Någon annan tar över som värd.",
-    "exitWarning": "Lämna? Rummet stängs för alla.",
+    "exitHandsOver": "Någon annan blir värd. Rummet är kvar.",
+    "exitCloses": "Rummet stängs när du går.",
     "soloStartTitle": "Inga andra spelare ännu!",
     "soloStartDescription": "Bjud in vänner, eller spela mot bottar.",
     "soloStartCancel": "Vänta på spelare",
@@ -9059,14 +9059,6 @@ const sv = {
       "subtitle": "Registrera dig för att spara framsteg och följa prestationer.",
       "subtitleUrgency": "Din statistik försvinner om du inte sparar den.",
       "subtitleValueProp": "Klättra på topplistan och spela med vänner."
-    },
-    "mpSignup": {
-      "title": "Behåll dina framsteg",
-      "statsAtRisk": "{words} ord i {games} spel. Förlora dem inte",
-      "statsSubtext": "Registrera dig på 10 sekunder för att spara allt",
-      "benefitLeaderboard": "Topplistor",
-      "benefitProgress": "Följ framsteg",
-      "toastStreakWarning": "Din {games}-spelssvit sparas inte"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -23254,6 +23246,8 @@ const sv = {
       "you": "Du",
       "pts": "p",
       "winner": "Vinnare!",
+      "signupLine": "Du fick {score} poäng. Med ett konto höjer nästa rundor din nivå.",
+      "signupLineNoScore": "Med ett konto höjer nästa rundor din nivå.",
       "placeOf": "av {total}",
       "behind": "{points} p efter {name}",
       "ahead": "Vann med {points} över {name}",

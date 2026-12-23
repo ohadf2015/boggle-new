@@ -26,6 +26,7 @@ const ALIASES: Record<string, string> = {
   multi_games_dialog: 'control',
   first_win_dialog: 'control',
   mp_sheet: 'mp_sheet',
+  mp_results_line: 'mp_results_line',
   edu_access: 'edu_access',
   header_or_menu: 'header_or_menu',
   results_card: 'results_card',

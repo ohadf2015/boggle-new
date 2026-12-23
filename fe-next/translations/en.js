@@ -6014,8 +6014,8 @@ const en = {
     "minutes": "minutes",
     "playerJoinedLate": "joined late",
     "gameStopped": "Game stopped",
-    "confirmExit": "Exit? Someone else will become host.",
-    "exitWarning": "Exit? Room closes for everyone.",
+    "exitHandsOver": "Someone else becomes host. The room stays open.",
+    "exitCloses": "The room closes when you leave.",
     "soloStartTitle": "No other players yet",
     "soloStartDescription": "Invite friends, or play with bots.",
     "soloStartCancel": "Wait for players",
@@ -8236,14 +8236,6 @@ const en = {
       "subtitle": "Save your score, streak, and progress.",
       "subtitleUrgency": "Your stats vanish if you don't save them.",
       "subtitleValueProp": "Climb the leaderboard and play with friends."
-    },
-    "mpSignup": {
-      "title": "Save your score",
-      "statsAtRisk": "{words} words across {games} games. Don't lose them.",
-      "statsSubtext": "Save your score and streak in 10 seconds",
-      "benefitLeaderboard": "Leaderboards",
-      "benefitProgress": "Track progress",
-      "toastStreakWarning": "Your {games}-game streak won't be saved"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -22283,6 +22275,8 @@ const en = {
       "you": "You",
       "pts": "pts",
       "winner": "Winner!",
+      "signupLine": "You scored {score}. With an account, your next rounds build your level.",
+      "signupLineNoScore": "With an account, your next rounds build your level.",
       "placeOf": "of {total}",
       "behind": "{points} pts behind {name}",
       "ahead": "Won by {points} over {name}",

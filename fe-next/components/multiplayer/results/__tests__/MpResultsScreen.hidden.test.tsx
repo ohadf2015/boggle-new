@@ -54,7 +54,6 @@ vi.mock('@/hooks/useWinShare', () => ({ useWinShare: () => ({ showShareModal: fa
 vi.mock('@/hooks/useCoinReward', () => ({ useCoinReward: () => ({ coinReward: null }) }));
 vi.mock('@/hooks/useResultsAdGate', () => ({ useResultsAdGate: () => ({ anyAdActive: false }) }));
 vi.mock('@/hooks/useShareOpenGuard', () => ({ useShareOpenGuard: () => ({ shouldFireShareOpen: () => false }) }));
-vi.mock('@/hooks/useMultiplayerSignupNudge', () => ({ useMultiplayerSignupNudge: () => ({ activeNudge: null, dismissNudge: vi.fn(), stats: {} }) }));
 vi.mock('@/components/CrazyGamesSDK', () => ({
   useCrazyGames: () => ({ isOnCrazyGamesPlatform: false, submitLeaderboardScore: vi.fn() }),
 }));

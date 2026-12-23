@@ -6418,8 +6418,8 @@ const ja = {
     "minutes": "分",
     "playerJoinedLate": "途中参加しました",
     "gameStopped": "ゲーム停止",
-    "confirmExit": "退出する？別のプレイヤーがホストになるよ。",
-    "exitWarning": "退出するとルームが閉じるよ。本当にいい？",
+    "exitHandsOver": "別のプレイヤーがホストになるよ。ルームはそのまま残るよ。",
+    "exitCloses": "あなたが退出するとルームは閉じるよ。",
     "soloStartTitle": "まだ他のプレイヤーがいないよ",
     "soloStartDescription": "友達を招待する？それともボットと対戦？",
     "soloStartCancel": "プレイヤーを待つ",
@@ -8698,14 +8698,6 @@ const ja = {
       "subtitle": "登録して進捗を保存し、実績を追跡しましょう。",
       "subtitleUrgency": "保存しないと統計が消えてしまいます。",
       "subtitleValueProp": "ランキングを駆け上がり、友達と遊ぼう。"
-    },
-    "mpSignup": {
-      "title": "進捗を保存しよう",
-      "statsAtRisk": "{games}試合で{words}語。失わないで",
-      "statsSubtext": "10秒で登録してすべてを保存",
-      "benefitLeaderboard": "ランキング",
-      "benefitProgress": "進捗追跡",
-      "toastStreakWarning": "{games}試合の連勝記録は保存されません"
     },
     "dailyChallenge": {
       "streakAtRisk": {
@@ -23254,6 +23246,8 @@ const ja = {
       "you": "あなた",
       "pts": "点",
       "winner": "優勝！",
+      "signupLine": "スコアは{score}点。アカウントがあれば、次のラウンドからレベルが上がるよ。",
+      "signupLineNoScore": "アカウントがあれば、次のラウンドからレベルが上がるよ。",
       "placeOf": "{total}人中",
       "behind": "{name}まであと{points}点",
       "ahead": "{name}に{points}点差で勝利",

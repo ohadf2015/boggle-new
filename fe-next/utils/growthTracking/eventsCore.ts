@@ -66,8 +66,8 @@ export type CoreGrowthEvent =
   | 'holiday_arcade_round_begun'
   | 'holiday_arcade_round_ended'
   | 'holiday_arcade_again'
-  // MP signup-nudge session counter. Distinct from `game_completed` so it never
-  // pollutes the game-log lifecycle query (see useMultiplayerSignupNudge).
+  // MP session counter. Distinct from `game_completed` so it never
+  // pollutes the game-log lifecycle query (see recordMpGame).
   | 'mp_session_game'
   // Retention
   | 'return_visit'

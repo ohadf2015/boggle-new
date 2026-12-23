@@ -68,7 +68,7 @@ export function PlayerRoundDialogs({
             <AlertDialogDescription className="text-neo-white/70">{t('playerView.exitWarning')}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="bg-neo-navy text-neo-white border-2 border-neo-black">{t('common.cancel')}</AlertDialogCancel>
+            <AlertDialogCancel className="bg-neo-cream hover:bg-neo-white text-neo-black border-2 border-neo-black">{t('common.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={onConfirmExit}
               className="bg-neo-red text-neo-cream font-bold border-3 border-neo-black shadow-hard hover:shadow-hard-lg active:shadow-hard-pressed"

@@ -10,14 +10,9 @@ vi.mock('@/utils/growthTracking', () => ({
   trackGameEnd: (...args: unknown[]) => trackGameEnd(...args),
 }));
 
-vi.mock('@/hooks/useMultiplayerSignupNudge', () => ({
-  useMultiplayerSignupNudge: () => ({
-    activeNudge: null,
-    stats: { mpGamesThisSession: 0, totalWords: 0, totalScore: 0, totalGames: 0 },
-    dismissNudge: vi.fn(),
-    recordMpGame: (...args: unknown[]) => recordMpGame(...args),
-    shouldPulseCoins: false,
-  }),
+vi.mock('@/lib/multiplayer/mpSessionGames', () => ({
+  readMpSessionGames: () => 0,
+  recordMpGame: (...args: unknown[]) => recordMpGame(...args),
 }));
 
 vi.mock('@/contexts/LanguageContext', () => ({
