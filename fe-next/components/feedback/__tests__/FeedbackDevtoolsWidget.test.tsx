@@ -7,6 +7,8 @@ import FeedbackDevtoolsWidget, {
     FEEDBACK_WIDGET_SCRIPT_ID,
     FEEDBACK_WIDGET_SRC,
     FEEDBACK_WIDGET_TOKEN,
+    PHONE_LOAD_AFTER_MS,
+    PHONE_QUIET_MS,
 } from '../FeedbackDevtoolsWidget';
 
 /**
@@ -96,12 +98,11 @@ describe('<FeedbackDevtoolsWidget>', () => {
     it('Given a phone, Then the floating launcher is hidden so it covers nothing (Report a bug stays in the menu)', async () => {
         const original = window.matchMedia;
         window.matchMedia = ((q: string) => ({ matches: q.includes('max-width'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as typeof window.matchMedia;
+        vi.stubGlobal('requestIdleCallback', undefined);
         render(<FeedbackDevtoolsWidget />);
         await flushEffects();
-        await act(async () => {
-            window.dispatchEvent(new Event('pointerdown'));
-        });
-        settle();
+        act(() => { vi.advanceTimersByTime(PHONE_LOAD_AFTER_MS + 50); });
+        vi.unstubAllGlobals();
         expect(widgetScript()?.getAttribute('data-hide-on-routes')).toBe('/');
         window.matchMedia = original;
     });
@@ -218,4 +219,32 @@ describe('<FeedbackDevtoolsWidget> production gate', () => {
             expect(widgetScript()).toBeNull();
         },
     );
+});
+
+describe('<FeedbackDevtoolsWidget> on a phone', () => {
+    const tap = () => window.dispatchEvent(new Event('pointerdown'));
+    const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
+
+    beforeEach(() => {
+        vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+        vi.stubGlobal('requestIdleCallback', undefined);
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    it('does not load on a tap, only well after mount once the screen is quiet', async () => {
+        render(<FeedbackDevtoolsWidget />);
+        await flushEffects();
+        tap();
+        wait(SCROLL_QUIET_MS + 50);
+        expect(widgetScript()).toBeNull();
+        wait(PHONE_LOAD_AFTER_MS - PHONE_QUIET_MS);
+        tap();
+        wait(PHONE_QUIET_MS - 100);
+        expect(widgetScript()).toBeNull();
+        wait(200);
+        expect(widgetScript()).not.toBeNull();
+    });
 });
