@@ -21,6 +21,8 @@ interface HostLeftGraceModalProps {
   /** Already-translated server notice; shown when there is no reason (class ended, kicked). */
   message?: string;
   kicked?: boolean;
+  /** Offers the way back in. The player is away when this opens, so the banner waits for them instead of counting down. */
+  onRejoin?: () => void;
 }
 
 const REASON_TO_KEY: Record<NonNullable<HostLeftGraceModalProps['reason']>, string> = {
@@ -28,6 +30,8 @@ const REASON_TO_KEY: Record<NonNullable<HostLeftGraceModalProps['reason']>, stri
   grace_expired: 'multiplayerFlow.hostLeftReason.graceExpired',
   host_switched_room: 'multiplayerFlow.hostLeftReason.hostSwitchedRoom',
 };
+
+const BUTTON = 'shrink-0 min-h-11 rounded-neo border-3 border-neo-black px-3 font-neo-display text-sm font-bold uppercase tracking-wide text-neo-black shadow-hard-sm active:translate-y-0.5 active:shadow-hard-pressed focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cyan';
 
 /**
  * HostLeftGraceModal — the soft cushion between server-side `hostLeftRoomClosing`
@@ -40,10 +44,11 @@ const REASON_TO_KEY: Record<NonNullable<HostLeftGraceModalProps['reason']>, stri
  * classroom hub). The server only emits the room-CLOSING case today; there is
  * no "you're the host now" event wired, so this banner has one variant.
  */
-export const HostLeftGraceModal: React.FC<HostLeftGraceModalProps> = ({ isOpen, onExit, seconds = 10, reason, message, kicked = false }) => {
+export const HostLeftGraceModal: React.FC<HostLeftGraceModalProps> = ({ isOpen, onExit, seconds = 10, reason, message, kicked = false, onRejoin }) => {
   const { t, dir } = useLanguage();
   const [remaining, setRemaining] = useState<number>(seconds);
   const firedRef = useRef<boolean>(false);
+  const waits = !!onRejoin;
 
   // Keep the freshest onExit without putting it in the interval effect's deps —
   // an inline onExit from the parent changes identity every render, which would
@@ -57,6 +62,7 @@ export const HostLeftGraceModal: React.FC<HostLeftGraceModalProps> = ({ isOpen, 
     if (!isOpen) return;
     setRemaining(seconds);
     firedRef.current = false;
+    if (waits) return;
     const interval = setInterval(() => {
       setRemaining((prev) => {
         const next = prev - 1;
@@ -72,7 +78,7 @@ export const HostLeftGraceModal: React.FC<HostLeftGraceModalProps> = ({ isOpen, 
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [isOpen, seconds]);
+  }, [isOpen, seconds, waits]);
 
   const handleExitNow = () => {
     if (firedRef.current) return;
@@ -92,28 +98,35 @@ export const HostLeftGraceModal: React.FC<HostLeftGraceModalProps> = ({ isOpen, 
       dir={dir}
       className="fixed inset-x-0 top-0 z-[70] px-2 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)] pointer-events-none"
     >
-      <div className="pointer-events-auto mx-auto flex w-full max-w-[calc(640px*var(--mp-u,1))] items-center gap-3 rounded-neo border-3 border-neo-black bg-neo-pink px-3 py-2.5 text-neo-black shadow-hard animate-mp-drop">
-        <span
-          data-testid="host-left-countdown"
-          role="status"
-          aria-live="polite"
-          className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-3 border-neo-black bg-neo-navy font-neo-display text-xl font-bold tabular-nums text-neo-lime"
-        >
-          <span key={remaining} className="animate-mp-punch">{remaining}</span>
-        </span>
-        <div role="alert" className="min-w-0 flex-1">
+      <div className="pointer-events-auto mx-auto flex w-full max-w-[calc(640px*var(--mp-u,1))] flex-wrap items-center gap-3 sm:flex-nowrap rounded-neo border-3 border-neo-black bg-neo-pink px-3 py-2.5 text-neo-black shadow-hard animate-mp-drop">
+        {!waits && (
+          <span
+            data-testid="host-left-countdown"
+            role="status"
+            aria-live="polite"
+            className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-3 border-neo-black bg-neo-navy font-neo-display text-xl font-bold tabular-nums text-neo-lime"
+          >
+            <span key={remaining} className="animate-mp-punch">{remaining}</span>
+          </span>
+        )}
+        <div role="alert" className={`min-w-0 flex-1 ${waits ? 'basis-full sm:basis-0' : ''}`}>
           <p className="flex items-center gap-1.5 font-neo-display text-base font-bold uppercase leading-tight tracking-tight">
             <DoorOpen aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span className="truncate">{t(kicked ? 'multiplayerFlow.kickedModal.title' : 'multiplayerFlow.hostLeftModal.title')}</span>
           </p>
           <p className="text-xs font-bold leading-snug line-clamp-2">{body}</p>
-          <p className="text-[11px] font-neo-body opacity-80">{t(kicked ? 'multiplayerFlow.kickedModal.leavingIn' : 'mpUi.entry.hostLeftIn', { seconds: remaining })}</p>
+          {!waits && <p className="text-[11px] font-neo-body opacity-80">{t(kicked ? 'multiplayerFlow.kickedModal.leavingIn' : 'mpUi.entry.hostLeftIn', { seconds: remaining })}</p>}
         </div>
+        {onRejoin && (
+          <button data-testid="removed-rejoin" type="button" onClick={onRejoin} className={`${BUTTON} bg-neo-lime`}>
+            {t('results.rejoinNow')}
+          </button>
+        )}
         <button
           data-testid="host-left-exit-now"
           type="button"
           onClick={handleExitNow}
-          className="shrink-0 min-h-11 rounded-neo border-3 border-neo-black bg-neo-lime px-3 font-neo-display text-sm font-bold uppercase tracking-wide text-neo-black shadow-hard-sm active:translate-y-0.5 active:shadow-hard-pressed focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cyan"
+          className={`${BUTTON} ${onRejoin ? 'bg-neo-white' : 'bg-neo-lime'}`}
         >
           {t('multiplayerFlow.hostLeftModal.exitNow')}
         </button>

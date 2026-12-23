@@ -1,5 +1,7 @@
 import { practiceSeatJoinFlag } from '@/utils/practiceSeatStorage';
 import { classroomHostJoinFlag } from '@/lib/education/classroomLivePath';
+import { getGuestSessionId, hasGuestSession, hashToken } from '@/utils/guestManager';
+import { getSeatToken } from '@/utils/socketRejoin';
 
 /**
  * The `join` payload that puts a seated player back in their room — used by
@@ -20,13 +22,22 @@ export interface RejoinPayload {
   gameCode: string;
   username: string;
   authToken?: string;
+  guestTokenHash?: string;
+  guestSessionId?: string;
   practiceSeat?: true;
   hostSeat?: true;
 }
 
-export function buildRejoinPayload(session: RejoinSessionLike | null | undefined, authToken: unknown): RejoinPayload | null {
+export async function buildRejoinPayload(session: RejoinSessionLike | null | undefined, authToken: unknown): Promise<RejoinPayload | null> {
   if (!session?.gameCode || !session.username) return null;
   const payload: RejoinPayload = { gameCode: session.gameCode, username: session.username };
   if (typeof authToken === 'string' && authToken) payload.authToken = authToken;
+
+  // The server returns a guest's seat only for its token. Rooms joined before tokens were kept fall back to the device's id.
+  const deviceId = payload.authToken || !hasGuestSession() ? null : getGuestSessionId();
+  const guestTokenHash = getSeatToken(session.gameCode) ?? (deviceId ? await hashToken(deviceId) : null);
+  if (guestTokenHash) payload.guestTokenHash = guestTokenHash;
+  // The block list knows a guest by this id.
+  if (deviceId) payload.guestSessionId = deviceId;
   return { ...payload, ...practiceSeatJoinFlag(), ...classroomHostJoinFlag() };
 }

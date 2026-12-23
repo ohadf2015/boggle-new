@@ -337,6 +337,11 @@ function resetGameForNewRound(gameCode: string, opts: { abortLiveRound?: boolean
   peerValidationManager.resetPeerValidation(asBase<PeerValidationGameBase>(game));
   readyStateManager.clearPlayersReadyForNextGame(asBase<ReadyStateGameBase>(game));
 
+  if (currentState !== 'waiting') {
+    presenceManager.restartAwayClocksAfterRound(game.users);
+    game.waitingSince = Date.now();
+  }
+
   // Clear all player reconnection timeouts to prevent orphaned timeouts
   // from removing players from the NEW game after reset
   for (const [username] of Object.entries(game.users)) {
@@ -442,8 +447,8 @@ function cleanupEmptyRooms(): number {
   return emptyRooms.length;
 }
 
-function cleanupStaleGames(maxAge = 30 * 60 * 1000): number {
-  const staleCodes = gameQueryManager.getStaleGameCodes(games as unknown as Record<string, QueryGameBase>, maxAge);
+function cleanupStaleGames(maxAge = 30 * 60 * 1000, isConnected?: (gameCode: string, socketId: string) => boolean): number {
+  const staleCodes = gameQueryManager.getStaleGameCodes(games as unknown as Record<string, QueryGameBase>, maxAge, isConnected);
   for (const code of staleCodes) {
     logger.info('CLEANUP', `Removing stale game: ${code}`);
     deleteGame(code);
@@ -536,8 +541,8 @@ const unbindSocketFromGame = userManager.unbindSocketFromGame;
 const getNextEligibleHost = (gameCode: string, exclude?: string | string[]): string | null =>
   hostManager.getNextEligibleHost(asBase<HostGameBase>(games[gameCode]), exclude);
 
-function transferHost(gameCode: string, newHostUsername: string): TransferHostResult {
-  const result = hostManager.transferHost(asBase<HostGameBase>(games[gameCode]), newHostUsername);
+function transferHost(gameCode: string, newHostUsername: string, mayBeAway = false): TransferHostResult {
+  const result = hostManager.transferHost(asBase<HostGameBase>(games[gameCode]), newHostUsername, mayBeAway);
   // Audit T10 (2026-05-10): use immediate-persist (not debounced 1s) so a
   // crash within the window doesn't leave Redis pointing at the old host.
   // Fire-and-forget — caller flow is sync; persistence error is logged
@@ -590,8 +595,8 @@ const getLeaderboardThrottled = (gameCode: string, broadcastFn: (lb: Leaderboard
 const updateUserPresence = (gameCode: string, username: string, presenceData: PresenceData | null) =>
   presenceManager.updateUserPresence(asBase<PresenceGameBase>(games[gameCode]), username, presenceData);
 
-const updateUserHeartbeat = (gameCode: string, username: string) =>
-  presenceManager.updateUserHeartbeat(asBase<PresenceGameBase>(games[gameCode]), username);
+const updateUserHeartbeat = (gameCode: string, username: string, hidden = false) =>
+  presenceManager.updateUserHeartbeat(asBase<PresenceGameBase>(games[gameCode]), username, hidden);
 
 const checkUserConnectionHealth = (gameCode: string, username: string) =>
   presenceManager.checkUserConnectionHealth(asBase<PresenceGameBase>(games[gameCode]), username);
@@ -651,7 +656,11 @@ function upgradeSpectatorToPlayer(gameCode: string, username: string): boolean {
     return false;
   }
   const result = spectatorManager.upgradeSpectatorToPlayer(asBase<SpectatorGameBase>(game), username, MAX_PLAYERS_PER_ROOM);
-  if (result) persistGameState(gameCode);
+  if (result) {
+    // Without the socket mapping the host cannot remove them, and their own taps reach no seat.
+    userManager.updateUserSocketId(asBase<GameBase>(game), gameCode, username, game.users[username].socketId);
+    persistGameState(gameCode);
+  }
   return result;
 }
 

@@ -166,6 +166,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       }
       setIsHost(data.isHost);
       setIsActive(true);
+      setHostLeftState(null);
       setIsPrivate(!!data.isPrivate);
       setRoomVisibility(data.visibility ?? 'public');
       setError('');
@@ -201,6 +202,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
     onActiveRooms: (rooms) => setActiveRooms(rooms),
     onJoinedAsSpectator: (data) => {
       setIsSpectator(true);
+      setHostLeftState(null);
       setGameCode(data.gameCode);
       setRoomName(data.roomName);
       setRoomLanguage(data.language);
@@ -376,6 +378,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       trackInviteRoomDead({ roomCode: goneCode || 'unknown' });
     }
     setError('');
+    setHostLeftState(null);
     setGameCode(''); setPrefilledRoomCode(''); setIsActive(false); setIsHost(false); setIsPrivate(false);
     setAttemptingReconnect(false); setShouldAutoJoin(false); clearSession();
     socket?.emit('getActiveRooms');
@@ -385,7 +388,7 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
       window.history.replaceState({}, '', stripMultiplayerExitParams(window.location.href));
     }
   }, [gameCode, isActive, t, socket, classroomDecisionRef, exitClassroomStudentToHub, setActiveRooms, setError,
-      setPrefilledRoomCode, setAttemptingReconnect, setShouldAutoJoin, setGameCode, setIsActive, setIsHost, setIsPrivate,
+      setPrefilledRoomCode, setAttemptingReconnect, setHostLeftState, setShouldAutoJoin, setGameCode, setIsActive, setIsHost, setIsPrivate,
       offerQuickPlayRecovery, onRoomGone]);
   handleRoomGoneRef.current = handleRoomGone;
 

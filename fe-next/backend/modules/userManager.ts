@@ -5,6 +5,7 @@
  */
 
 import type { GameUser, Avatar, PresenceStatus } from '@/shared/types/game';
+import { newSeatPresence, restartAwayClock } from './presenceManager';
 
 // Base game interface that covers what userManager needs
 // This is compatible with both Game (shared) and GameState (gameStateManager)
@@ -156,10 +157,7 @@ export function addUserToGame(
     guestSessionId,    // Session ID for guest game logging
     ...(isPractice ? { isPractice: true } : {}),
     username,
-    // Presence tracking
-    lastActivity: Date.now(),
-    lastHeartbeat: Date.now(),
-    presence: 'active',
+    ...newSeatPresence(),
   } as GameUser;
 
   // Initialize player tracking
@@ -298,8 +296,8 @@ export function getUserBySocketId(games: GamesMap, socketId: string): GameUserIn
     playerId: userData.playerId,
     authUserId: userData.authUserId,
     guestTokenHash: userData.guestTokenHash,
-    presenceStatus: userData.presence,
-    lastActivityAt: userData.lastActivity,
+    presenceStatus: userData.presenceStatus,
+    lastActivityAt: userData.lastActivityAt,
     isBot: userData.isBot,
     botDifficulty: userData.botDifficulty,
   };
@@ -327,6 +325,8 @@ export function updateUserSocketId(
 
   // Update user data
   game.users[username].socketId = newSocketId;
+  restartAwayClock(game.users[username]);
+  game.users[username].joinedAt ??= Date.now(); // ownsSeat: a bare name reclaims an older seat only once
 
   // Update auth context if provided (for reconnection with new auth state)
   // IMPORTANT: Only overwrite if the new value is truthy (not null/undefined)
@@ -389,14 +389,14 @@ export function getGameUsers(game: GameBase | null): GameUserInfo[] {
       socketId: data.socketId,
       isHost: data.isHost,
       avatar: data.avatar,
-      // Include presence information
-      presenceStatus: data.presence || 'active',
+      // Always 'active': the roster is only re-sent on joins and leaves, so an "away" here would go stale on screen.
+      presenceStatus: 'active' as const,
       isWindowFocused: true,
-      lastActivityAt: data.lastActivity || Date.now(),
+      lastActivityAt: data.lastActivityAt || Date.now(),
       // Include bot information
       isBot: data.isBot || false,
       botDifficulty: data.botDifficulty || null,
-      disconnected: data.disconnected === true,
+      disconnected: data.disconnected === true || !!data.heldUntil,
       ...(data.isPractice ? { isPractice: true } : {}),
     }));
 }

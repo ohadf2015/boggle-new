@@ -35,12 +35,16 @@ export interface UseReloadRejoinInput {
 export function useReloadRejoin({ pending, socket, isConnected, isActive, onSettled, onRejoining }: UseReloadRejoinInput): void {
   useEffect(() => {
     if (!pending || isActive || !socket || !isConnected) return;
-    const payload = buildRejoinPayload(getSession(), (socket.auth as Record<string, unknown> | undefined)?.token);
-    if (payload) {
-      logger.log('[RELOAD] Rejoining saved room after reload:', payload.gameCode);
-      onRejoining?.();
-      socket.emit('join', payload);
-    }
-    onSettled();
+    let cancelled = false;
+    void buildRejoinPayload(getSession(), (socket.auth as Record<string, unknown> | undefined)?.token).then((payload) => {
+      if (cancelled) return;
+      if (payload) {
+        logger.log('[RELOAD] Rejoining saved room after reload:', payload.gameCode);
+        onRejoining?.();
+        socket.emit('join', payload);
+      }
+      onSettled();
+    });
+    return () => { cancelled = true; };
   }, [pending, isActive, socket, isConnected, onSettled, onRejoining]);
 }

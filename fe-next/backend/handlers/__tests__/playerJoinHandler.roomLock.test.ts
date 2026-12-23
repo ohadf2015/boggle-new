@@ -123,7 +123,7 @@ function captureJoinHandler() {
     data: {},
     on: vi.fn((event: string, cb: (...args: unknown[]) => unknown) => { listeners[event] = cb; }),
   } as unknown as Socket;
-  const io = { emit: vi.fn(), to: vi.fn().mockReturnThis() } as unknown as Server;
+  const io = { sockets: { sockets: new Map() }, emit: vi.fn(), to: vi.fn().mockReturnThis() } as unknown as Server;
   registerPlayerJoinHandlers(io, socket);
   return { socket, io, join: listeners['join'] };
 }

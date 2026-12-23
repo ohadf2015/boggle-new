@@ -168,6 +168,8 @@ export const JoinGameSchema = z.object({
   authUserId: z.string().uuid().optional().nullable(),
   authToken: z.string().max(4096).optional(),
   guestTokenHash: GuestTokenHashSchema,
+  /** Checked against the block list. */
+  guestSessionId: z.string().max(128).optional().nullable(),
   /** The teacher's practice seat in their own classroom room (honoured for classroom rooms only). */
   practiceSeat: z.boolean().optional(),
   /** Sent only by the classroom host board, so its own rejoin is never seated as a practice seat. */

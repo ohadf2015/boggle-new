@@ -5991,7 +5991,7 @@ const en = {
     "youWereKicked": "You got kicked!",
     "youWereKickedInactive": "Kicked for going AFK!",
     "removedByTeacher": "Your teacher took you out of this game.",
-    "afkWarning": "You'll be removed in {{seconds}}s for inactivity. Tap anywhere to stay.",
+    "afkWarning": "Come back to this tab within {{seconds}}s to keep your seat",
     "shareCodeHint": "Share the room code above so friends can join.",
     "battleMode": "Battle mode",
     "preset": "Preset",

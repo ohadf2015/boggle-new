@@ -9,6 +9,7 @@ import {
   getGame,
   deleteGame,
   removeUserFromGame,
+  getGameBySocketId,
   getUsernameBySocketId,
   getGameUsers,
   getActiveRooms,
@@ -39,6 +40,7 @@ import { isInProgress } from '../utils/gameStateMachine.js';
 import { handleLateJoin } from './playerReconnectHandler';
 import { ensurePlayerState } from './playerDataInit';
 import { removeMidRoundLeaver } from './midRoundLeave.js';
+import { someoneMayReturn } from './droppedSeats.js';
 import { sessionEndedNotice } from './classroomSessionEndedNotice';
 import { broadcastClassroomRoster } from './classroomRosterBroadcast.js';
 import { emitClassroomContext } from '../modules/classroomGameContext.js';
@@ -54,23 +56,15 @@ interface UpgradeToPlayerPayload {
 
 export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void {
   // Handle leave room
-  // Derive username from server-side mapping to prevent impersonation
-  socket.on('leaveRoom', ({ gameCode, username: payloadUsername }: LeaveRoomPayload) => {
+  socket.on('leaveRoom', ({ gameCode }: LeaveRoomPayload) => {
     // Light RL: each leave does state mutation + broadcast. Spam → repeated
     // updateUsers fanouts to all lobby clients.
     if (!checkRateLimit(socket.id)) return;
-    // Prefer socket-mapped username (auth source of truth) but fall back to
-    // the payload when the socket reconnected mid-session and lost its
-    // mapping. Without this fallback an explicit Exit silently no-ops and
-    // the user keeps showing as a "ghost" room member in the lobby.
-    const username = getUsernameBySocketId(socket.id) || payloadUsername;
-    if (!gameCode || !username) return;
-
+    // Only the connection on a seat can give it up: naming someone else would remove them and pass on the host role.
     const game = getGame(gameCode);
     if (!game) return;
-    // Verify the user is actually a member of this game — guards against a
-    // malicious payload trying to evict someone else after a socket reconnect.
-    if (!game.users[username]) return;
+    const username = getGameBySocketId(socket.id) === gameCode ? getUsernameBySocketId(socket.id) : null;
+    if (!username || game.users[username]?.socketId !== socket.id) return;
 
     // Check if leaving user is the host
     const isLeavingUserHost = game.hostUsername === username;
@@ -113,7 +107,7 @@ export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void
     socket.emit('leftRoom', { success: true });
 
     // Check if room is now empty and close it immediately
-    if (isRoomEmpty(gameCode)) {
+    if (isRoomEmpty(gameCode) && !someoneMayReturn(game, username)) {
       logger.info('SOCKET', `Room ${gameCode} is empty after ${username} left - closing immediately`);
       clearGameTimer(gameCode);
       cleanupGameBots(gameCode);
@@ -127,9 +121,12 @@ export function registerPlayerRoomExitHandlers(io: Server, socket: Socket): void
     if (isLeavingUserHost) {
       // Same rule as a host disconnect: a classroom, ranked or tournament seat is never handed to another player.
       const skipTransfer = game.isClassroom || game.isRanked || !!game.tournamentId;
-      const nextHost = skipTransfer ? null : getNextEligibleHost(gameCode, username);
+      // With everyone else away, one of them gets the role; expireHost moves it on if somebody else is back first.
+      const nextHost = skipTransfer ? null : getNextEligibleHost(gameCode, username)
+        ?? Object.keys(game.users).find((name) => !game.users[name].isBot);
       if (nextHost) {
-        const transferResult = transferHost(gameCode, nextHost);
+        timerManager.clearTimer(`reconnect:${gameCode}:${nextHost}`);
+        const transferResult = transferHost(gameCode, nextHost, true);
         if (transferResult.success) {
           logger.info('SOCKET', `Host transferred in game ${gameCode}: ${username} -> ${nextHost} (explicit leave)`);
 
