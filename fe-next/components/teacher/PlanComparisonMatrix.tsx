@@ -4,7 +4,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { PLAN_MATRIX_ROWS, type PlanMatrixCell } from '@/lib/education/planMatrix';
 
 /**
- * Free vs Teacher Pro, with the rows aligned.
+ * What Teacher Pro includes; beside the free plan, rows aligned, for a teacher who still has one
+ * (`keepsFreePlan`, from before the card trial). Everyone else has no free plan to compare with.
  *
  * The upgrade page's two cards each describe a tier in its own words and its own order, so
  * a teacher cannot read across them — the Free card's "Unlimited classes ✗" and the Pro
@@ -17,7 +18,7 @@ import { PLAN_MATRIX_ROWS, type PlanMatrixCell } from '@/lib/education/planMatri
  * arbitrary and the paid one thin. The three shared ticks that ARE here do real work: a
  * column of nothing but crosses reads as a crippled free tier, and ours genuinely is not.
  */
-export function PlanComparisonMatrix({ compact = false }: { compact?: boolean } = {}) {
+export function PlanComparisonMatrix({ compact = false, keepsFreePlan = false }: { compact?: boolean; keepsFreePlan?: boolean } = {}) {
   const { t } = useLanguage();
 
   /**
@@ -83,12 +84,14 @@ export function PlanComparisonMatrix({ compact = false }: { compact?: boolean } 
               >
                 {t('teacher.subscription.matrix.featureColumn')}
               </th>
-              <th
-                scope="col"
-                className={`${pad} text-center font-neo-display font-black text-edu-ink text-sm sm:text-base`}
-              >
-                {t('teacher.subscription.freePlanName')}
-              </th>
+              {keepsFreePlan ? (
+                <th
+                  scope="col"
+                  className={`${pad} text-center font-neo-display font-black text-edu-ink text-sm sm:text-base`}
+                >
+                  {t('teacher.subscription.freePlanName')}
+                </th>
+              ) : null}
               {/* The paid column is the gold one everywhere else on this page; carrying that
                   through means the eye lands on it without the table needing a badge. */}
               <th
@@ -108,9 +111,11 @@ export function PlanComparisonMatrix({ compact = false }: { compact?: boolean } 
                 >
                   {t(`teacher.subscription.matrix.${row.key}`)}
                 </th>
-                <td className={`${pad} text-center text-edu-ink`}>
-                  <Cell value={row.free} />
-                </td>
+                {keepsFreePlan ? (
+                  <td className={`${pad} text-center text-edu-ink`}>
+                    <Cell value={row.free} />
+                  </td>
+                ) : null}
                 <td className={`${pad} text-center text-edu-ink bg-neo-yellow/10`}>
                   <Cell value={row.pro} />
                 </td>

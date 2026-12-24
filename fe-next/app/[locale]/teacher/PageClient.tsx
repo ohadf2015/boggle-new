@@ -103,7 +103,7 @@ function accountBanner(
     case 'trialing':
       return <TeacherProTrialLifecycleBanner trialExpires={b.trialExpires} portalUrl={b.portalUrl} />;
     case 'chargeSoon':
-      return <TeacherProTrialChargeSoonBanner chargeAt={b.trialExpires} portalUrl={b.portalUrl} />;
+      return <TeacherProTrialChargeSoonBanner chargeAt={b.trialExpires} />;
     case 'trialCanceled':
       return <TeacherProTrialCanceledBanner endsAt={b.trialExpires} onResumed={() => void b.refreshPro()} cancelReason={b.cancelReason} />;
   }
@@ -111,5 +111,5 @@ function accountBanner(
 
 export default function TeacherPage() {
   // The gate's wait shows the same shell-and-skeleton as the route fallback, so access resolving never swaps the chrome for a bare loader.
-  return <TeacherGate loadingFallback={<TeacherRouteLoading />}><TeacherDashboardInner /></TeacherGate>;
+  return <TeacherGate plan="teaser" loadingFallback={<TeacherRouteLoading />}><TeacherDashboardInner /></TeacherGate>;
 }

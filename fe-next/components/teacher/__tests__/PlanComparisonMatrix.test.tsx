@@ -20,8 +20,17 @@ describe('PlanComparisonMatrix', () => {
     expect(screen.getAllByRole('row')).toHaveLength(PLAN_MATRIX_ROWS.length + 1);
   });
 
-  it('names both plans as column headers', () => {
+  it('shows Teacher Pro alone by default: a new teacher has no free plan', () => {
     render(<PlanComparisonMatrix />);
+    expect(screen.queryByText('teacher.subscription.freePlanName')).toBeNull();
+    expect(screen.getByText('teacher.subscription.proPlanName')).toBeInTheDocument();
+    const row = screen.getByRole('row', { name: new RegExp(`${K}\\.classes`) });
+    expect(within(row).getAllByRole('cell')).toHaveLength(1);
+    expect(within(row).getByRole('cell')).toHaveTextContent(`${K}.unlimited`);
+  });
+
+  it('names both plans as column headers for a teacher who keeps the free plan', () => {
+    render(<PlanComparisonMatrix keepsFreePlan />);
     const header = screen.getAllByRole('row')[0];
     expect(within(header).getByText(`${K}.featureColumn`)).toBeInTheDocument();
     expect(within(header).getByText('teacher.subscription.freePlanName')).toBeInTheDocument();
@@ -29,7 +38,7 @@ describe('PlanComparisonMatrix', () => {
   });
 
   it('prints the enforced cap for Free and the word "unlimited" for Pro', () => {
-    render(<PlanComparisonMatrix />);
+    render(<PlanComparisonMatrix keepsFreePlan />);
     const row = screen.getByRole('row', { name: new RegExp(`${K}\\.classes`) });
     const cells = within(row).getAllByRole('cell');
     expect(cells[0]).toHaveTextContent(String(FREE_TIER_LIMITS.classes));
@@ -39,7 +48,7 @@ describe('PlanComparisonMatrix', () => {
   it('states inclusion in words, not only as a glyph', () => {
     // A ✓/✗ column is unreadable to a screen reader and to anyone whose font drops the
     // glyph. The mark is decorative; the meaning has to be text.
-    render(<PlanComparisonMatrix />);
+    render(<PlanComparisonMatrix keepsFreePlan />);
     const row = screen.getByRole('row', { name: new RegExp(`${K}\\.analytics`) });
     const cells = within(row).getAllByRole('cell');
     expect(cells[0]).toHaveTextContent(`${K}.notIncluded`);

@@ -53,8 +53,8 @@ describe('proCopyLines', () => {
     expect(proCopyLines('en', 'a', offerFor('en', ENDED)).title).toBe('Get your class reports back — $9/mo');
   });
 
-  it('variant b leads with the 14-day trial only for teachers who never had one', () => {
-    expect(proCopyLines('en', 'b', offerFor('en', NEVER)).title).toBe('Try Teacher Pro free for 14 days');
+  it('variant b leads with the 7-day trial only for teachers who never had one', () => {
+    expect(proCopyLines('en', 'b', offerFor('en', NEVER)).title).toBe('Try Teacher Pro free for 7 days');
     expect(proCopyLines('en', 'b', offerFor('en', NEVER), { placement: 'class_created' }).title).toBe('Try Teacher Pro free with your new class');
   });
 
@@ -63,7 +63,7 @@ describe('proCopyLines', () => {
     for (const v of ['a', 'b'] as ProCopyVariant[]) {
       const c = proCopyLines('en', v, offerFor('en', live), { accessTrialExpires: live.accessTrialExpires });
       expect(c.title).toMatch(/Keep Teacher Pro after your free access ends/i);
-      expect(`${c.title} ${c.body}`).not.toMatch(/14[- ]?day|Try Teacher Pro free|Start your/);
+      expect(`${c.title} ${c.body}`).not.toMatch(/7[- ]?day|Try Teacher Pro free|Start your/);
       expect(c.body).not.toMatch(/\{date\}/);
     }
   });
@@ -72,7 +72,7 @@ describe('proCopyLines', () => {
     for (const state of [ENDED, USED]) {
       for (const v of ['a', 'b'] as ProCopyVariant[]) {
         const c = proCopyLines('en', v, offerFor('en', state));
-        expect(`${c.title} ${c.body}`).not.toMatch(/14|Try Teacher Pro free|Start your|free for/);
+        expect(`${c.title} ${c.body}`).not.toMatch(/7|Try Teacher Pro free|Start your|free for/);
       }
     }
   });
@@ -90,12 +90,12 @@ describe('proCopyLines', () => {
         }
         // Trial length only appears for a never-trialed teacher in variant b.
         const ended = proCopyLines(l, v, offerFor(l, ENDED));
-        expect(`${ended.title}${ended.body}`).not.toContain('14');
+        expect(`${ended.title}${ended.body}`).not.toContain('7');
         const a = proCopyLines(l, 'a', offerFor(l, NEVER));
         expect(a.title).toContain('$9');
         expect(a.body).toContain('CSV');
       }
-      expect(proCopyLines(l, 'b', offerFor(l, NEVER)).title).toContain('14');
+      expect(proCopyLines(l, 'b', offerFor(l, NEVER)).title).toContain('7');
     }
   });
 

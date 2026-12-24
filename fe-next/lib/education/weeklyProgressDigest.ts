@@ -7,15 +7,16 @@
  * assignment completion, week-over-week delta. Pure — callers fetch.
  */
 
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import type { WindowRosterStudent, WindowSession } from './windowedClassroomProgress';
 
 export const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-/** Polar 14-day trial: day 7 = 7 whole days remaining. */
-export const POLAR_TRIAL_DAY7_DAYS_LEFT = 7;
+/** Day 7 of the 7-day Polar trial is its last: 1 day remaining (rounded up). */
+export const POLAR_TRIAL_DAY7_DAYS_LEFT = TEACHER_PRO_TRIAL_DAYS - 6;
 
 /**
- * In-app HQ card: exact mid-trial day. Teachers open HQ across the week,
+ * In-app HQ card: exactly day 7. Teachers open HQ across the week,
  * so a one-day window is the conversion beat the card is for.
  */
 export function isPolarTrialDay7(daysLeft: number | null | undefined): boolean {
@@ -23,12 +24,11 @@ export function isPolarTrialDay7(daysLeft: number | null | undefined): boolean {
 }
 
 /**
- * Weekly Monday email catch-up: remaining days 5–7 still count as the
- * day-7 beat so a trial that started mid-week is not skipped. Day 10
- * (≤4 days left) owns the later nudge.
+ * Weekly Monday email: the last-day line only when it is the last day. Any other
+ * day of the 7-day trial says how many days are left.
  */
 export function isPolarTrialDay7EmailWindow(daysLeft: number | null | undefined): boolean {
-  return typeof daysLeft === 'number' && daysLeft >= 5 && daysLeft <= POLAR_TRIAL_DAY7_DAYS_LEFT;
+  return isPolarTrialDay7(daysLeft);
 }
 
 export interface WeeklyAssignmentCompletion {

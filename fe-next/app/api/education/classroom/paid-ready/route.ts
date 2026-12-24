@@ -13,6 +13,7 @@ import {
   resolveTeacherActivationPlan,
 } from '@/lib/education/teacherActivationFunnelServer';
 import { emitTeacherFunnelStep } from '@/lib/education/teacherFunnelStepServer';
+import { TEACHER_CARD_REQUIRED } from '@/lib/education/teacherPlanRule';
 import logger from '@/utils/logger';
 
 /**
@@ -55,7 +56,9 @@ export async function POST(request: NextRequest) {
     .limit(1);
   if (existingError) return NextResponse.json({ error: existingError.message }, { status: 500 });
 
-  const classroom = existing?.[0] ?? await createFirstClass(admin, user.id, user.email, locale);
+  const first = existing?.[0] as ClassroomRow | undefined;
+  const classroom = first ?? await createFirstClass(admin, user.id, user.email, locale);
+  if (classroom === 'needs_card') return NextResponse.json({ error: TEACHER_CARD_REQUIRED }, { status: 403 });
   if (!classroom) return NextResponse.json({ error: 'Failed to create classroom' }, { status: 500 });
 
   if (user.email) {
@@ -74,13 +77,16 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({ data: classroom, created: !existing?.[0] });
 }
 
+type ClassroomRow = { id: string; name: string; join_code: string; language: string };
+
 async function createFirstClass(
   admin: NonNullable<ReturnType<typeof createAdminClient>>,
   teacherId: string,
   email: string | undefined,
   locale: string,
-) {
+): Promise<ClassroomRow | 'needs_card' | null> {
   const cap = await canCreateClass(teacherId);
+  if (cap.needsCard) return 'needs_card' as const;
   if (!cap.allowed) return null;
   const language = (EDUCATION_LANGUAGES as readonly string[]).includes(locale) ? locale : 'en';
   const { data, error } = await admin

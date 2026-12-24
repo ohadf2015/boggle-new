@@ -15,6 +15,7 @@ import {
 import { emitTeacherFunnelStep } from '@/lib/education/teacherFunnelStepServer';
 import { EDUCATION_LANGUAGES } from '@/lib/supabase/education/types';
 import { parseCapDetail } from '@/lib/education/capDetail';
+import { TEACHER_CARD_REQUIRED } from '@/lib/education/teacherPlanRule';
 import { classCreatedWhileAtStudentCap } from '@/lib/education/atCapWorkaround';
 import { autoSendClassLink } from '@/lib/education/classLinkAutoSend';
 
@@ -33,7 +34,7 @@ const createClassroomSchema = z.object({
  * - 201: Classroom created
  * - 400: Invalid input
  * - 401: Unauthorized
- * - 403: Limit reached (error code: CLASS_LIMIT_REACHED)
+ * - 403: Limit reached (CLASS_LIMIT_REACHED), or no card trial yet (TEACHER_CARD_REQUIRED)
  * - 500: Server error
  */
 export async function POST(request: NextRequest) {
@@ -67,7 +68,7 @@ export async function POST(request: NextRequest) {
     if (!capCheck.allowed) {
       return NextResponse.json(
         {
-          error: 'CLASS_LIMIT_REACHED',
+          error: capCheck.needsCard ? TEACHER_CARD_REQUIRED : 'CLASS_LIMIT_REACHED',
           message: capCheck.reason,
           currentCount: capCheck.currentCount,
           limit: capCheck.limit,
@@ -108,6 +109,7 @@ export async function POST(request: NextRequest) {
     if (createError) {
       if (createError.message?.includes('CLASS_LIMIT_REACHED')) {
         const cap = parseCapDetail(createError.details);
+        if (cap.cardRequired) return NextResponse.json({ error: TEACHER_CARD_REQUIRED }, { status: 403 });
         return NextResponse.json(
           {
             error: 'CLASS_LIMIT_REACHED',

@@ -1,6 +1,8 @@
 import type { TeacherLocale } from '@/lib/education/types';
 import { day2ReportUrl, day2UpgradeUrl, type Day2CheckoutOffer } from '@/lib/education/day2ValueEmail';
 import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
+import { TEACHER_PRO_TRIAL_DAYS as D } from '@/lib/education/pro/trialDays';
+import { TEACHER_PRO_PRICE_USD as P } from '@/lib/education/freeTierLimits';
 import { renderNeoEmail } from '@/lib/email/kit/neoEmail';
 import { TEACHER_EMAIL_REPLY_TO, firstName } from './teacherEmailLayout';
 
@@ -9,7 +11,7 @@ interface Args {
   locale: TeacherLocale;
   studentsJoined: number;
   gamesPlayed: number;
-  /** Defaults to the trial button: the typical free teacher two days after a first class. */
+  /** Defaults to the trial button: the typical teacher without Pro two days after a first class. */
   offer?: Day2CheckoutOffer;
 }
 
@@ -27,8 +29,13 @@ interface Copy {
   report: string;
   /** Quiet secondary link to Teacher Pro, never a second button and never carrying the price. */
   pro: string;
-  /** Softened free-plan claim. Never the hard line "no card required, nothing renews automatically". */
+  /**
+   * True both for a teacher who keeps the old free plan and for one whose card trial ended:
+   * no plan is named. Never the hard line "no card required, nothing renews automatically".
+   */
   reassurance: string;
+  /** Under the trial button: length, card, price after, cancel. */
+  trialPrice: string;
   price: string;
   signoff: string;
   dir: 'ltr' | 'rtl';
@@ -47,7 +54,8 @@ const COPY: Record<TeacherLocale, Copy> = {
     reportWhy: 'The progress report shows how each student is doing, so you can see who is keeping up before the next lesson.',
     report: 'Open the progress report',
     pro: 'See what Teacher Pro adds',
-    reassurance: 'The free plan stays free. No card is needed to keep using it, and you will not be charged unless you choose to upgrade.',
+    reassurance: 'Your class, students and results stay saved. You will not be charged unless you choose Teacher Pro.',
+    trialPrice: `Teacher Pro is free for ${D} days with a card, then $${P}/month until you cancel: unlimited classes and the full progress report. We email you the day before the first charge.`,
     price: 'Teacher Pro is $9/month: unlimited classes and the full progress report. Cancel any time.',
     signoff: 'Ohad, who built LexiClash. If something got stuck or you have a question, just reply. I read every one.',
     dir: 'ltr',
@@ -64,7 +72,8 @@ const COPY: Record<TeacherLocale, Copy> = {
     reportWhy: 'בדוח ההתקדמות רואים איך כל תלמיד מתקדם, וככה יודעים מי עומד בקצב עוד לפני השיעור הבא.',
     report: 'לפתוח את דוח ההתקדמות',
     pro: 'מה יש ב-Teacher Pro',
-    reassurance: 'התוכנית החינמית נשארת חינמית. לא צריך כרטיס אשראי כדי להמשיך להשתמש בה, ואין שום חיוב אלא אם בוחרים לשדרג.',
+    reassurance: 'הכיתה, התלמידים והתוצאות שלך נשמרים. אין שום חיוב אלא אם בוחרים ב-Teacher Pro.',
+    trialPrice: `Teacher Pro חינם ל-${D} ימים עם כרטיס, ואחר כך ${P}$ לחודש עד שמבטלים: כיתות ללא הגבלה ודוח התקדמות מלא. יום לפני החיוב הראשון נשלח מייל.`,
     price: 'Teacher Pro עולה 9$ לחודש: כיתות ללא הגבלה ודוח התקדמות מלא. אפשר לבטל בכל רגע.',
     signoff: 'אוהד, שבנה את LexiClash. נתקעתם או שיש שאלה? פשוט עונים למייל, אני קורא כל תשובה.',
     dir: 'rtl',
@@ -81,7 +90,8 @@ const COPY: Record<TeacherLocale, Copy> = {
     reportWhy: 'I framstegsrapporten ser du hur det går för varje elev, så du vet vem som hänger med före nästa lektion.',
     report: 'Öppna framstegsrapporten',
     pro: 'Se vad Teacher Pro ger',
-    reassurance: 'Den kostnadsfria planen förblir gratis. Du behöver inget kort för att fortsätta använda den, och vi debiterar dig inte om du inte själv väljer att uppgradera.',
+    reassurance: 'Din klass, dina elever och resultaten finns sparade. Vi debiterar dig inte om du inte själv väljer Teacher Pro.',
+    trialPrice: `Teacher Pro är gratis i ${D} dagar med kort, därefter $${P}/månad tills du avslutar: obegränsade klasser och hela framstegsrapporten. Vi mejlar dig dagen före första debiteringen.`,
     price: 'Teacher Pro kostar $9/månad: obegränsade klasser och hela framstegsrapporten. Avsluta när du vill.',
     signoff: 'Ohad, som byggde LexiClash. Har du fastnat eller undrar något? Svara bara på mejlet, jag läser alla.',
     dir: 'ltr',
@@ -98,7 +108,8 @@ const COPY: Record<TeacherLocale, Copy> = {
     reportWhy: '進捗レポートでは生徒一人ひとりの様子が分かるので、次の授業の前に誰がついてきているか確認できます。',
     report: '進捗レポートを開く',
     pro: 'Teacher Proでできること',
-    reassurance: '無料プランはそのまま無料です。使い続けるのにカードは不要で、アップグレードを選ばない限り請求されることはありません。',
+    reassurance: 'クラス、生徒、結果はそのまま保存されます。Teacher Proを選ばない限り、請求されることはありません。',
+    trialPrice: `Teacher Proはカード登録で${D}日間無料、その後は解約するまで月額$${P}です。クラス数無制限と完全な進捗レポートが使えます。最初の請求の前日にメールでお知らせします。`,
     price: 'Teacher Proは月額$9です。クラス数無制限と完全な進捗レポート。いつでも解約できます。',
     signoff: 'LexiClash作者のOhadより。困ったことや質問があれば、このメールに返信してください。すべて読んでいます。',
     dir: 'ltr',
@@ -115,7 +126,8 @@ const COPY: Record<TeacherLocale, Copy> = {
     reportWhy: 'En el informe de progreso ves cómo va cada estudiante, así sabes quién sigue el ritmo antes de la próxima clase.',
     report: 'Abrir el informe de progreso',
     pro: 'Ver qué añade Teacher Pro',
-    reassurance: 'El plan gratuito sigue siendo gratis. No necesitas tarjeta para seguir usándolo, y no te cobraremos a menos que decidas mejorar a Pro.',
+    reassurance: 'Tu clase, tus estudiantes y sus resultados quedan guardados. No te cobraremos a menos que elijas Teacher Pro.',
+    trialPrice: `Teacher Pro es gratis durante ${D} días con tarjeta y después cuesta $${P} al mes hasta que canceles: clases ilimitadas y el informe de progreso completo. Te avisamos por correo el día antes del primer cobro.`,
     price: 'Teacher Pro cuesta $9 al mes: clases ilimitadas y el informe de progreso completo. Cancela cuando quieras.',
     signoff: 'Ohad, creador de LexiClash. Si algo se atascó o tienes una pregunta, responde a este correo. Los leo todos.',
     dir: 'ltr',
@@ -132,7 +144,8 @@ const COPY: Record<TeacherLocale, Copy> = {
     reportWhy: 'В отчёте о прогрессе видно, как идут дела у каждого ученика, и можно понять, кто успевает, ещё до следующего урока.',
     report: 'Открыть отчёт о прогрессе',
     pro: 'Что даёт Teacher Pro',
-    reassurance: 'Бесплатный план остаётся бесплатным. Карта не нужна, чтобы продолжать им пользоваться, и мы не спишем деньги, пока вы сами не решите перейти на Pro.',
+    reassurance: 'Ваш класс, ученики и результаты сохраняются. Мы не спишем деньги, пока вы сами не выберете Teacher Pro.',
+    trialPrice: `Teacher Pro бесплатно ${D} дней с привязанной картой, затем $${P} в месяц, пока вы не отмените: неограниченные классы и полный отчёт о прогрессе. За день до первого списания мы пришлём письмо.`,
     price: 'Teacher Pro стоит $9 в месяц: неограниченные классы и полный отчёт о прогрессе. Отмена в любой момент.',
     signoff: 'Охад, автор LexiClash. Если что-то не получилось или есть вопрос, просто ответьте на письмо. Я читаю каждое.',
     dir: 'ltr',
@@ -168,7 +181,7 @@ export function teacherDay2Value({ fullName, locale, studentsJoined, gamesPlayed
     cta: showCheckout ? checkout : report,
     secondary: showCheckout ? report : undefined,
     signoff: c.signoff,
-    footnote: showCheckout ? `${c.reassurance} ${c.price}` : c.reassurance,
+    footnote: showCheckout ? `${c.reassurance} ${offer === 'trial' ? c.trialPrice : c.price}` : c.reassurance,
   });
   return { subject: c.subject(n, m), html, replyTo: TEACHER_EMAIL_REPLY_TO };
 }

@@ -1,9 +1,9 @@
 /** createClassroomGame: a NEW room past the free plan's monthly class games is refused out loud. */
 import { vi, type Mock } from 'vitest';
 
-const { mockCapBlocked, mockResolveBoss } = vi.hoisted(() => ({ mockCapBlocked: vi.fn(), mockResolveBoss: vi.fn() }));
-vi.mock('../classroomLiveGameCap', () => ({ liveGameCapBlocked: mockCapBlocked }));
-vi.mock('../classroomLiveGameCap.js', () => ({ liveGameCapBlocked: mockCapBlocked }));
+const { mockRefusal, mockResolveBoss } = vi.hoisted(() => ({ mockRefusal: vi.fn(), mockResolveBoss: vi.fn() }));
+vi.mock('../classroomLiveGameCap', () => ({ liveGameRefusal: mockRefusal }));
+vi.mock('../classroomLiveGameCap.js', () => ({ liveGameRefusal: mockRefusal }));
 vi.mock('../../services/classroomBoss/bossEntitlement', () => ({
   resolveBossForTeacher: mockResolveBoss,
   resolveBossGrant: async () => ({ bossId: undefined, freeTry: false }),
@@ -70,18 +70,18 @@ describe('createClassroomGame — free plan monthly class games', () => {
     (classroomMembership.resolveClassroomTeacher as Mock).mockResolvedValue('yes');
     (classroomGameManager.getClassroomGame as Mock).mockResolvedValue(null);
     (classroomGameManager.createClassroomGame as Mock).mockResolvedValue(undefined);
-    mockCapBlocked.mockResolvedValue(true);
+    mockRefusal.mockResolvedValue('monthly_cap');
   });
 
   it('refuses a free teacher at the cap: no room is made and the lobby gets LIVE_GAME_CAP', async () => {
     const socket = await create();
     expect(capRefusal(socket)).toBeTruthy();
     expect(classroomGameManager.createClassroomGame).not.toHaveBeenCalled();
-    expect(mockCapBlocked).toHaveBeenCalledWith(TEACHER);
+    expect(mockRefusal).toHaveBeenCalledWith(TEACHER);
   });
 
   it('opens the room when the teacher is under the cap', async () => {
-    mockCapBlocked.mockResolvedValue(false);
+    mockRefusal.mockResolvedValue(null);
     const socket = await create();
     expect(capRefusal(socket)).toBeFalsy();
     expect(classroomGameManager.createClassroomGame).toHaveBeenCalled();
@@ -90,11 +90,21 @@ describe('createClassroomGame — free plan monthly class games', () => {
   it('never checks a room that already exists, so a lesson in progress is never cut', async () => {
     (classroomGameManager.getClassroomGame as Mock).mockResolvedValue({ gameCode: 'CAP123', status: 'waiting', players: [] });
     await create();
-    expect(mockCapBlocked).not.toHaveBeenCalled();
+    expect(mockRefusal).not.toHaveBeenCalled();
   });
 
-  it('never checks a solo rehearsal', async () => {
-    await create({ ...base, settings: { gameMode: 'classic', rehearsal: true } });
-    expect(mockCapBlocked).not.toHaveBeenCalled();
+  it('never counts a solo rehearsal against the monthly games', async () => {
+    const socket = await create({ ...base, settings: { gameMode: 'classic', rehearsal: true } });
+    expect(capRefusal(socket)).toBeFalsy();
+    expect(classroomGameManager.createClassroomGame).toHaveBeenCalled();
+  });
+
+  it('asks a teacher with no plan to start the free days, for a rehearsal too', async () => {
+    mockRefusal.mockResolvedValue('needs_card');
+    for (const rehearsal of [false, true]) {
+      const socket = await create({ ...base, settings: { gameMode: 'classic', rehearsal } });
+      expect(socket.emit).toHaveBeenCalledWith('classroomGameError', { error: 'education.classroomGame.cardRequired', code: 'TEACHER_CARD_REQUIRED' });
+    }
+    expect(classroomGameManager.createClassroomGame).not.toHaveBeenCalled();
   });
 });

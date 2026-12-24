@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/es/education/esl-word-games#page",
   "name": "Juegos de palabras en inglés para el aula | LexiClash",
-  "description": "Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. Gratis.",
+  "description": "Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. 7 días gratis, después $9/mes.",
   "url": "https://www.lexiclash.live/es/education/esl-word-games",
   "inLanguage": "es",
   "isPartOf": {
@@ -43,7 +43,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/es/education/esl-word-games#resource",
   "name": "Juegos de palabras en inglés para el aula | LexiClash",
-  "description": "Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. Gratis.",
+  "description": "Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. 7 días gratis, después $9/mes.",
   "url": "https://www.lexiclash.live/es/education/esl-word-games",
   "inLanguage": "es",
   "learningResourceType": "Game",
@@ -134,7 +134,7 @@
       "name": "¿Cuáles son los mejores juegos de vocabulario en inglés?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Word Wheel y Boggle son los juegos de vocabulario en inglés más completos de LexiClash: cada palabra hallada suma al conteo de aciertos, y el panel de maestro marca los términos que más cuestan a la clase — ideal para repasar vocabulario jugando, gratis y sin descargas."
+        "text": "Word Wheel y Boggle son los juegos de vocabulario en inglés más completos de LexiClash: cada palabra hallada suma al conteo de aciertos, y el panel de maestro marca los términos que más cuestan a la clase — ideal para repasar vocabulario jugando y sin descargas."
       }
     },
     {
@@ -142,7 +142,7 @@
       "name": "¿Son gratis estos juegos de palabras en inglés?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. La cuenta de docente, hasta 3 clases y las rondas con tus propias listas son gratis, sin tarjeta y sin anuncios para los estudiantes. Teacher Pro ($9/mes) solo añade clases ilimitadas e informes imprimibles — una clase completa cabe en el nivel gratuito."
+        "text": "Jugar, sí. El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles."
       }
     },
     {
@@ -177,7 +177,7 @@
   "@type": "Course",
   "@id": "https://www.lexiclash.live/es/education/esl-word-games#course",
   "name": "Juegos de palabras en inglés para el aula | LexiClash",
-  "description": "Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. Gratis.",
+  "description": "Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. 7 días gratis, después $9/mes.",
   "url": "https://www.lexiclash.live/es/education/esl-word-games",
   "provider": {
     "@type": "Organization",
@@ -188,7 +188,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

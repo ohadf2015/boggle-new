@@ -5,11 +5,11 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { PRO_COPY_PARAMS, type PlanCell, type PlanTableRow } from '@/lib/education/proFeatures';
 import { LandingProPill } from './LandingProPill';
 
-/** Free vs Pro, row by row: a number is a named limit, a check is included, a dash is not. */
+/** What Teacher Pro includes, row by row: a number is a named limit, a check is included, a dash is not. */
 export function ProFramingSectionTable({ rows }: { rows: readonly PlanTableRow[] }) {
   const { t } = useLanguage();
 
-  const cell = (value: PlanCell, pro: boolean) => {
+  const cell = (value: PlanCell) => {
     if (value === null) {
       return <span className="font-black text-edu-yellow-ink">{t('teacher.subscription.matrix.unlimited', 'Unlimited')}</span>;
     }
@@ -19,7 +19,7 @@ export function ProFramingSectionTable({ rows }: { rows: readonly PlanTableRow[]
     if (value) {
       return (
         <>
-          <Check className={`mx-auto size-5 ${pro ? 'text-edu-yellow-ink' : 'text-edu-lime-ink'}`} strokeWidth={3} aria-hidden="true" />
+          <Check className="mx-auto size-5 text-edu-yellow-ink" strokeWidth={3} aria-hidden="true" />
           <span className="sr-only">{t('teacher.subscription.matrix.included', 'Included')}</span>
         </>
       );
@@ -38,19 +38,12 @@ export function ProFramingSectionTable({ rows }: { rows: readonly PlanTableRow[]
         <caption className="sr-only">{t('teacher.subscription.matrix.title', 'Compare plans')}</caption>
         <colgroup>
           <col />
-          <col className="w-16 sm:w-24" />
-          <col className="w-[4.75rem] sm:w-28" />
+          <col className="w-28 sm:w-36" />
         </colgroup>
         <thead>
           <tr className="border-b-2 border-edu-line">
             <th scope="col" className="pb-2 text-start text-xs font-bold text-edu-ink/70">
               {t('teacher.subscription.matrix.featureColumn', 'Feature')}
-            </th>
-            <th scope="col" className="pb-2 text-center align-bottom font-neo-display font-black text-edu-ink">
-              {t('education.landing.pro.freeTier')}
-              <span className="block text-xs font-bold text-edu-ink/70">
-                <bdi dir="ltr">$0</bdi>
-              </span>
             </th>
             <th scope="col" className="rounded-t-neo-sm bg-neo-yellow/10 px-1 pb-2 pt-1 text-center align-bottom">
               <LandingProPill label={t('eduPro.pill', 'Pro')} />
@@ -66,8 +59,7 @@ export function ProFramingSectionTable({ rows }: { rows: readonly PlanTableRow[]
               <th scope="row" className="py-2 pe-2 text-start font-bold leading-snug text-edu-ink [overflow-wrap:anywhere]">
                 {t(row.labelKey, row.fallbackKey ? t(row.fallbackKey, row.fallback) : row.fallback)}
               </th>
-              <td className="py-2 text-center text-edu-ink">{cell(row.free, false)}</td>
-              <td className="bg-neo-yellow/10 py-2 text-center text-edu-ink">{cell(row.pro, true)}</td>
+              <td className="bg-neo-yellow/10 py-2 text-center text-edu-ink">{cell(row.pro)}</td>
             </tr>
           ))}
         </tbody>

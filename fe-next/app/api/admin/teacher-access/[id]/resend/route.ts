@@ -1,3 +1,4 @@
+import { freePlanKeepers } from '@/lib/education/teacherPlanAccessServer';
 import { NextResponse } from 'next/server';
 import { getAdminCookieSession } from '@/lib/auth/adminAuth';
 import { sendEmail } from '@/lib/email/send';
@@ -28,7 +29,11 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   // result (it only throws on unexpected errors), so we handle BOTH: a false
   // result and a thrown exception.
   try {
-    const tpl = teacherAccessConfirmation({ full_name: row.full_name, locale: row.locale, message, trialExpiresAt: row.trial_expires_at });
+    const keepers = row.user_id ? await freePlanKeepers(sb, [row.user_id]) : null;
+    const tpl = teacherAccessConfirmation({
+      full_name: row.full_name, locale: row.locale, message, trialExpiresAt: row.trial_expires_at,
+      keepsFreePlan: keepers?.has(row.user_id) === true,
+    });
     const sent = await sendEmail({ to: row.email, subject: tpl.subject, html: tpl.html });
     if (!sent.ok) {
       logger.error('[teacher-access resend] email send failed for request', id, '-', sent.error);

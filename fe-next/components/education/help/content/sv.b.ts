@@ -20,7 +20,7 @@ export const svB: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Fem sekunder innan det ringer: öppna rapporten, titta på eleverna som har fastnat och de svåraste orden, så vet du exakt vad morgondagens uppvärmning blir.' },
-      { t: 'pro', text: 'Med gratisplanen får du delarna om uppgifter, elever och senaste spelet. Ordbehärskning och den fullständiga utskrivbara rapporten ingår i Teacher Pro, som du kan testa gratis i {trialDays} dagar.' },
+      { t: 'pro', text: 'Rapporter, ordbehärskning och den fullständiga utskrivbara rapporten ingår i Teacher Pro, som är gratis de första {trialDays} dagarna med kort.' },
     ],
   },
   'after-the-game': {
@@ -132,24 +132,25 @@ export const svB: HelpLocaleContent = {
   },
   'teacher-pro-and-trial': {
     title: 'Vad Teacher Pro ger (och provperioden)',
-    summary: 'Gratis räcker för riktiga klasser. Pro är för fler grupper och djupare rapporter. {price}/månad, med {trialDays} dagars gratis provperiod.',
+    summary: 'Det här får klassen med Teacher Pro. {trialDays} dagar gratis med kort, sedan {price}/månad. Säg upp när du vill.',
     keywords: 'pro, pris, kostnad, uppgradera, provperiod, gratisplan, gränser, betalt, prenumeration, vad kostar',
     blocks: [
-      { t: 'p', text: 'De flesta lärare börjar gratis och fortsätter så i veckor. Pro behövs först när gratisgränserna börjar skava, eller när du vill se exakt vem som har fastnat på vilket ord.' },
+      { t: 'p', text: 'Du kan spela ett klasspel på prov utan kort. När du vill spela med din egen klass är Teacher Pro gratis i {trialDays} dagar och kostar sedan {price} i månaden. Du lägger till ett kort när du börjar, och vi mejlar dig dagen före första debiteringen.' },
       {
         t: 'list',
         items: [
-          '**Gratis, för alltid**: {classes} klasser med upp till {students} elever, livespel med upp till {players} spelare, ordlistor, läxor ({assignments} per klass) och den grundläggande klassrapporten.',
-          '**Teacher Pro**: obegränsat med klasser, elever och läxor, ordbehärskningsrapporter, den fullständiga utskrivbara rapporten, repetition av missade ord med mellanrum, lugnt läge och rapportlänkar till föräldrar.',
-          '**Eleverna**: alltid gratis, på båda planerna, utan reklam.',
+          '**Utan kort**: ett klasspel på prov, så att du ser hur en runda känns, och alla vanliga ordspel.',
+          '**Teacher Pro**: obegränsat med klasser, elever och läxor, livespel med upp till {players} spelare, egna ordlistor, ordbehärskningsrapporter, den fullständiga utskrivbara rapporten, repetition av missade ord med mellanrum, lugnt läge och rapportlänkar till föräldrar.',
+          '**Eleverna**: alltid gratis, utan kort och utan reklam.',
+          '**Har du redan den äldre gratisplanen?** Då behåller du den: {classes} klasser med upp till {students} elever, {assignments} läxor per klass och den grundläggande klassrapporten.',
         ],
       },
       {
         t: 'steps',
         items: [
           { title: 'Öppna sidan med planer', body: 'Tryck på knappen [[academy.hq.proChip]] i Lärarbasen, eller öppna [Teacher Pro](app:/teacher/upgrade).' },
-          { title: 'Starta provperioden', body: 'Tryck på **Starta {trialDays} dagars gratis provperiod**. Alla Pro-funktioner låses upp direkt.' },
-          { title: 'Bestäm dig innan den tar slut', body: 'Behåller du den blir det {price}/månad. Säger du upp före dag {trialDays} debiteras du inget. En provperiod per konto.' },
+          { title: 'Starta provperioden', body: 'Tryck på **Starta {trialDays} dagars gratis provperiod** och lägg till ditt kort. Alla Pro-funktioner låses upp direkt.' },
+          { title: 'Bestäm dig innan den tar slut', body: 'Behåller du den dras {price} från kortet varje månad. Säger du upp innan de {trialDays} dagarna är slut betalar du inget. En provperiod per konto.' },
         ],
       },
       { t: 'tip', text: 'Priserna anges i amerikanska dollar. Beroende på var du bor kan skatt tillkomma i kassan.' },
@@ -169,8 +170,8 @@ export const svB: HelpLocaleContent = {
         ],
       },
       { t: 'h2', text: 'Vad händer med mina klasser?' },
-      { t: 'p', text: 'Inget raderas. Klasser, ordlistor och elevhistorik finns kvar. Gratisgränserna gäller igen ({classes} klasser, {students} elever per klass) och Pro-rapporterna låses tills du kommer tillbaka.' },
-      { t: 'tip', text: 'Du får ett påminnelsemejl före varje debitering, så en förnyelse kommer aldrig som en överraskning. Detaljerna finns i [villkoren för återbetalning och uppsägning](app:/legal/refund).' },
+      { t: 'p', text: 'Inget raderas. Klasser, ordlistor, elever och rapporter finns sparade, men är stängda tills du startar Teacher Pro igen. Har du den äldre gratisplanen går du tillbaka till dess gränser ({classes} klasser, {students} elever per klass).' },
+      { t: 'tip', text: 'Du får ett mejl dagen före den första debiteringen, med datum och belopp. Sedan förnyas planen varje månad tills du avslutar. Detaljerna finns i [villkoren för återbetalning och uppsägning](app:/legal/refund).' },
     ],
   },
   'school-pays': {

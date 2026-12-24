@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: 'LexiClash vs Wooclap Starter — 5 Active Questions / 30d Honesty (2026) | LexiClash',
     description:
-      'LexiClash vs Wooclap Starter: Help (June 2, 2026) publishes free up to 5 active questions; >5 active in 30 days → upgrade. Active = 3+ responses from unique participants. Pricing: 5 questions per month + Unlimited participants (up to 1000). LexiClash free classroom play without an active-question meter.',
+      'LexiClash vs Wooclap Starter: Help (June 2, 2026) publishes free up to 5 active questions; >5 active in 30 days → upgrade. Active = 3+ responses from unique participants. Pricing: 5 questions per month + Unlimited participants (up to 1000). LexiClash: no active-question meter, 7 days free, then $9/mo.',
     keywords:
       'lexiclash vs wooclap, wooclap starter 5 active questions, wooclap free alternative, classroom vocabulary game, active question meter',
     openGraph: {
       title: 'LexiClash vs Wooclap Starter — 5 active / 30d honesty',
       description:
-        'Wooclap Starter: 5 active questions / 30 days (Help). LexiClash: free classroom vocab without an active-question meter.',
+        'Wooclap Starter: 5 active questions / 30 days (Help). LexiClash: no active-question meter, 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Wooclap Starter — 5 active / 30d honesty',
-      description: 'Wooclap Starter: 5 active questions / 30d. LexiClash: free classroom, no active-question meter.',
+      description: 'Wooclap Starter: 5 active questions / 30d. LexiClash: no active-question meter, 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

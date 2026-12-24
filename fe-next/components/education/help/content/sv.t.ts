@@ -56,7 +56,7 @@ export const svT: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Elever som har gått med i din klass hittar läxan på sin klassida. Nya elever kan gå med när som helst med klasskoden.' },
-      { t: 'pro', text: 'Gratisplanen: {assignments} uppgifter per klass. Behöver du fler? Med Teacher Pro är läxorna obegränsade.' },
+      { t: 'pro', text: 'Läxor ingår i Teacher Pro, och du kan dela ut hur många du vill.' },
     ],
   },
   'reteach-missed-words': {
@@ -81,9 +81,9 @@ export const svT: HelpLocaleContent = {
 
 export const svQuick: HelpQuickAnswer[] = [
   { q: 'Behöver eleverna ett konto?', a: 'Nej. Eleverna går med med en sexteckenskod, en länk eller en QR-kod och väljer ett namn. Ingen mejl, inget lösenord, ingen app.', slug: 'how-students-join' },
-  { q: 'Är LexiClash gratis för lärare?', a: 'Ja. Gratisplanen har inget slutdatum och räcker till {classes} klasser med upp till {students} elever, livespel, ordlistor och läxor. Teacher Pro är frivilligt.', slug: 'teacher-pro-and-trial' },
-  { q: 'Hur många elever kan spela ett livespel?', a: 'Upp till {players} elever i ett livespel, både med gratisplanen och med Pro.', slug: 'start-a-live-game' },
+  { q: 'Är LexiClash gratis för lärare?', a: 'Du kan spela ett klasspel på prov utan kort. För din egen klass är Teacher Pro gratis i {trialDays} dagar med kort, sedan {price} i månaden tills du säger upp. Eleverna spelar alltid gratis.', slug: 'teacher-pro-and-trial' },
+  { q: 'Hur många elever kan spela ett livespel?', a: 'Upp till {players} elever i ett livespel.', slug: 'start-a-live-game' },
   { q: 'Vilka enheter fungerar?', a: 'Alla mobiler, surfplattor, Chromebooks och datorer med en modern webbläsare. Eleverna öppnar en webbsida; inget behöver installeras.', slug: 'how-students-join' },
   { q: 'Kan jag använda mina egna glosor?', a: 'Ja. Klistra in orden, lägg till betydelser om du vill ha quizlägen och använd listan till livespel och läxor.', slug: 'make-a-word-list' },
-  { q: 'Vad kostar Teacher Pro?', a: '{price} i månaden efter {trialDays} dagars gratis provperiod. Säger du upp innan provperioden är slut betalar du inget. Eleverna är alltid gratis.', slug: 'teacher-pro-and-trial' },
+  { q: 'Vad kostar Teacher Pro?', a: '{price} i månaden efter {trialDays} dagars gratis provperiod. Du lägger till ett kort för att börja. Säger du upp innan provperioden är slut betalar du inget. Eleverna är alltid gratis.', slug: 'teacher-pro-and-trial' },
 ];

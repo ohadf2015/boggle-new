@@ -181,14 +181,14 @@ export const PRO_FEATURES_GATED_ON_SOCKET: Record<string, { handler: string; gua
   },
   liveClassGamesPerMonth: {
     handler: 'backend/handlers/classroomLiveGameCap.ts',
-    guard: 'teacherHasProAccess',
+    guard: 'teacherPlanAccess',
     test: 'backend/handlers/__tests__/classroomLiveGameCap.test.ts',
   },
 };
 
 export const PRO_FEATURES_GATED_IN_DATABASE: Record<string, { migration: string; guard: string; test: string }> = {
   assignmentsPerClass: {
-    migration: 'supabase/migrations/20261026170100_enforce_free_assignment_cap.sql',
+    migration: 'supabase/migrations/20261224120000_teacher_card_trial_gate.sql',
     guard: 'ASSIGNMENT_LIMIT_REACHED',
     test: 'lib/supabase/education/__tests__/assignments.capLimit.test.ts',
   },

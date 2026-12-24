@@ -5,7 +5,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { teacherProCompareCheckoutCopy } from '@/components/education/TeacherProCompareCheckoutStrip';
 
 const ROOT = join(__dirname, '..', '..', '..');
@@ -56,27 +57,33 @@ const NOT_EDUCATION = [
 describe('Teacher Pro checkout strip on classroom compare pages', () => {
   const strip = readFileSync(STRIP, 'utf8');
 
-  it('is a server component that links /teacher/upgrade at the real $9 caps', () => {
+  it('is a server component that links /teacher/upgrade with the real price and trial length', () => {
     expect(strip).not.toMatch(/^['"]use client['"]/m);
     expect(strip).not.toMatch(/useLanguage/);
     expect(strip).toContain("'/teacher/upgrade'");
     expect(strip).toContain('TEACHER_PRO_PRICE_USD');
-    expect(strip).toContain('FREE_TIER_LIMITS');
+    expect(strip).toContain('TEACHER_PRO_TRIAL_DAYS');
+    expect(strip).not.toContain('FREE_TIER_LIMITS');
     expect(strip).not.toMatch(/lexiclash\.com/);
     expect(strip).not.toMatch(/\b39\b/);
     expect(strip).not.toMatch(/classroom-plan|plan=classroom/);
   });
 
-  it('fills $9, 3 classes, and 50 students without a forever-free claim', () => {
+  it('states 7 days, the card, $9 after and cancelling, and offers no free plan', () => {
     const copy = teacherProCompareCheckoutCopy('en');
     expect(copy.heading).toContain(`$${TEACHER_PRO_PRICE_USD}`);
-    expect(copy.body).toContain(String(FREE_TIER_LIMITS.classes));
-    expect(copy.body).toContain(String(FREE_TIER_LIMITS.studentsPerClass));
-    expect(copy.cta).toContain(`$${TEACHER_PRO_PRICE_USD}`);
-    expect(`${copy.heading} ${copy.body} ${copy.cta} ${copy.note}`).not.toMatch(/free forever|forever free|\$0 forever/i);
+    expect(copy.body).toContain(`${TEACHER_PRO_TRIAL_DAYS} days free, then $${TEACHER_PRO_PRICE_USD} a month`);
+    expect(copy.cta).toContain(`${TEACHER_PRO_TRIAL_DAYS} days`);
+    expect(copy.note).toMatch(/Card needed/);
+    expect(copy.note).toMatch(/Cancel anytime/);
     expect(TEACHER_PRO_PRICE_USD).toBe(9);
-    expect(FREE_TIER_LIMITS.classes).toBe(3);
-    expect(FREE_TIER_LIMITS.studentsPerClass).toBe(50);
+    expect(TEACHER_PRO_TRIAL_DAYS).toBe(7);
+    for (const locale of ['en', 'he', 'es', 'sv', 'ja', 'ru']) {
+      const c = teacherProCompareCheckoutCopy(locale);
+      const all = `${c.heading} ${c.body} ${c.cta} ${c.note}`;
+      expect(all, locale).not.toMatch(/free plan|free stays free|free forever|plan gratis|gratisplan|無料プラン|бесплатный план|התוכנית החינמית/i);
+      expect(all, locale).not.toMatch(/[{}]/);
+    }
   });
 
   it('names the plan in the page language, eyebrow included', () => {
@@ -110,11 +117,12 @@ describe('Teacher Pro checkout strip on classroom compare pages', () => {
     expect(kahoot).not.toMatch(/no upgrade screen/i);
     expect(kahoot).toMatch(/Teacher Pro \(\$9\/mo\)/);
     expect(kahoot).toMatch(/calm-mode pressure dials/);
-    expect(kahoot).toMatch(/3 classes × 50 students/);
+    expect(kahoot).toMatch(/free for 7 days with a card, then Teacher Pro is \$9 a month/);
+    expect(kahoot).not.toMatch(/3 classes × 50 students/);
     expect(wordwall).not.toMatch(/never gates features behind a paywall/);
     expect(wordwall).not.toMatch(/\$0 forever/);
     expect(wordwall).toMatch(/Teacher Pro \(\$9\/mo\)/);
-    expect(wordwall).toMatch(/calm-mode pressure dials/);
+    expect(wordwall).toMatch(/free for 7 days with a card, then Teacher Pro is \$9 a month/);
   });
 });
 

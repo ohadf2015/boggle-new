@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const mockCheckSub = vi.fn();
-const mockHasPro = vi.fn();
+const mockAccess = vi.fn();
 const mockAdmin = vi.fn();
 vi.mock('@/lib/subscriptions', () => ({ checkTeacherSubscription: (...a: unknown[]) => mockCheckSub(...a) }));
-vi.mock('@/lib/education/accessTrialServer', () => ({ teacherHasProAccess: (...a: unknown[]) => mockHasPro(...a) }));
+vi.mock('@/lib/education/teacherPlanAccessServer', () => ({ teacherPlanAccess: (...a: unknown[]) => mockAccess(...a) }));
 vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: () => mockAdmin() }));
 vi.mock('@/utils/logger', () => ({ default: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), log: vi.fn(), debug: vi.fn() } }));
 
@@ -35,7 +35,7 @@ describe('readAiListAllowance', () => {
   });
 
   it('Given a free teacher with 2 lists this month, When read, Then 2 of 3 are used and generation is allowed', async () => {
-    mockHasPro.mockResolvedValue(false);
+    mockAccess.mockResolvedValue('kept_free');
     const { client, eq, gte } = countClient({ count: 2, error: null });
     mockAdmin.mockReturnValue(client);
     expect(await readAiListAllowance(TEACHER, NOW)).toEqual({ allowed: true, unlimited: false, used: 2, limit: 3 });
@@ -44,13 +44,20 @@ describe('readAiListAllowance', () => {
   });
 
   it('Given a free teacher at 3 lists, When read, Then generation is refused', async () => {
-    mockHasPro.mockResolvedValue(false);
+    mockAccess.mockResolvedValue('kept_free');
     mockAdmin.mockReturnValue(countClient({ count: 3, error: null }).client);
     expect(await readAiListAllowance(TEACHER, NOW)).toMatchObject({ allowed: false, used: 3 });
   });
 
+  it('Given a teacher with no plan yet, When read or reserved, Then there are no lists and no model call is paid for', async () => {
+    mockAccess.mockResolvedValue('needs_card');
+    expect(await readAiListAllowance(TEACHER, NOW)).toEqual({ allowed: false, unlimited: false, used: 0, limit: 0 });
+    expect(await reserveAiListGeneration(TEACHER, 'en')).toMatchObject({ status: 'limit' });
+    expect(mockAdmin).not.toHaveBeenCalled();
+  });
+
   it('Given a Pro teacher, When read, Then it is unlimited without counting', async () => {
-    mockHasPro.mockResolvedValue(true);
+    mockAccess.mockResolvedValue('pro');
     expect(await readAiListAllowance(TEACHER, NOW)).toMatchObject({ allowed: true, unlimited: true });
     expect(mockAdmin).not.toHaveBeenCalled();
   });
@@ -61,13 +68,13 @@ describe('readAiListAllowance', () => {
   });
 
   it('Given the usage count errors, When read, Then generation is allowed and the meter is unknown', async () => {
-    mockHasPro.mockResolvedValue(false);
+    mockAccess.mockResolvedValue('kept_free');
     mockAdmin.mockReturnValue(countClient({ count: null, error: { message: 'boom' } }).client);
     expect(await readAiListAllowance(TEACHER, NOW)).toMatchObject({ allowed: true, unlimited: false, unknown: true });
   });
 
   it('Given no service client, When read, Then generation is allowed (fail open)', async () => {
-    mockHasPro.mockResolvedValue(false);
+    mockAccess.mockResolvedValue('kept_free');
     mockAdmin.mockReturnValue(null);
     expect(await readAiListAllowance(TEACHER, NOW)).toMatchObject({ allowed: true });
   });
@@ -83,7 +90,7 @@ describe('reserveAiListGeneration', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockCheckSub.mockResolvedValue({ has_pro: false });
-    mockHasPro.mockResolvedValue(false);
+    mockAccess.mockResolvedValue('kept_free');
   });
 
   it('Given a free teacher, When reserving, Then the RPC gets the free limit and the daily cap', async () => {
@@ -94,7 +101,7 @@ describe('reserveAiListGeneration', () => {
   });
 
   it('Given a Pro teacher, When reserving, Then no monthly limit is sent and the meter is unlimited', async () => {
-    mockHasPro.mockResolvedValue(true);
+    mockAccess.mockResolvedValue('pro');
     const rpc = rpcClient({ data: { ok: true, id: 'g2', used: 40, today: 3 }, error: null });
     const res = await reserveAiListGeneration(TEACHER, 'en');
     expect(rpc).toHaveBeenCalledWith('reserve_ai_list_generation', expect.objectContaining({ p_limit: null, p_daily_cap: 100 }));

@@ -28,13 +28,13 @@ export interface LocaleContent {
 
 const en: LocaleContent = {
   metaTitle: 'Word Games for the Classroom — Free, No Login, No Download (2026) | LexiClash',
-  metaDescription: 'Free word games for the classroom with no login and no download. Students join live multiplayer games with a 6-character code in seconds. Use your own word lists, 6 languages, works on any device. Zero prep for teachers.',
+  metaDescription: 'Word games for the classroom, free for students, with no login and no download. Students join live multiplayer games with a 6-character code in seconds. Use your own word lists, 6 languages, works on any device. Zero prep for teachers.',
   ogTitle: 'Word Games for the Classroom — Free, No Login',
-  ogDescription: 'Live multiplayer word games students join with a code. No download, no signup. Any device. Free to start.',
+  ogDescription: 'Live multiplayer word games students join with a code. No download, no signup. Any device. 7 days free.',
   twitterTitle: 'Word Games for the Classroom — Free',
-  twitterDescription: 'Live multiplayer word games. No login, no download. Free.',
+  twitterDescription: 'Live multiplayer word games. No login, no download. 7 days free.',
   heroTitle: 'Word games for the classroom — no login, no download, no prep.',
-  intro: 'Most classroom games want student accounts, an app install, or both. LexiClash wants a 6-character code. Project it, students type it on any device, and the whole class is playing a live word game in seconds — free, browser-based, nothing to install. Word-formation gameplay (find and spell real words on Boggle-style grids, anagrams, and wheels) makes it perfect for vocabulary review, spelling, and brain breaks. Bring your own word list or use a built-in one for true zero prep.',
+  intro: 'Most classroom games want student accounts, an app install, or both. LexiClash wants a 6-character code. Project it, students type it on any device, and the whole class is playing a live word game in seconds — browser-based, nothing to install. Word-formation gameplay (find and spell real words on Boggle-style grids, anagrams, and wheels) makes it perfect for vocabulary review, spelling, and brain breaks. Bring your own word list or use a built-in one for true zero prep. Students always play free. Teachers: 7 days free with a card, then $9 a month.',
   geoQuestion: 'How do teachers run word games for the classroom with no student login?',
   spellingListAnswer: {
     question: 'How do I turn this week\'s spelling list into a game the whole class plays together?',
@@ -44,7 +44,7 @@ const en: LocaleContent = {
       'When the round ends, the results screen lists the words the class missed, so you know which ones to go over again. You can also send the same list home as homework, where each student practises it alone with a spelling drill that says the word and has them type it.',
     ],
   },
-  ctaStart: 'Start a Class Game Free',
+  ctaStart: 'Try a Class Game',
   ctaCduel: 'Run a 1v1 Duel',
   ctaMiddleSchool: 'Middle School Games',
   fitsTitle: 'Built for real classrooms',
@@ -109,7 +109,7 @@ const en: LocaleContent = {
     },
     {
       q: 'How much does it cost?',
-      a: 'Free to start — no ads and no login wall. Basic classroom play stays free for individual teachers; Teacher Pro ($9/mo) adds unlimited classes.'
+      a: 'Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel.'
     },
     {
       q: 'Will it work on our school WiFi?',
@@ -132,22 +132,22 @@ const en: LocaleContent = {
     }
   ],
   finalTitle: 'Start one right now',
-  finalBody: 'No account to create, nothing to install, no credit card. Pick a word list, project the join code, and the room is playing in under a minute.',
-  finalCta: 'Start a Classroom Game Free'
+  finalBody: 'You can play a sample game before adding a card, and your first 7 days with the class are free. Then it is $9 a month until you cancel. Pick a word list, project the join code, and the room is playing in under a minute.',
+  finalCta: 'Try a Class Game'
 };
 
 // Swedish - native translation
 const sv: LocaleContent = {
   metaTitle: 'Ordspel för klassrummet — Gratis, ingen inloggning, ingen nedladdning | LexiClash',
-  metaDescription: 'Gratis ordspel för klassrummet utan inloggning och nedladdning. Eleverna går med i ett livespel med en kod på sex tecken. Använd egna ordlistor, 6 språk och vilken enhet som helst. Ingen förberedelse för läraren.',
+  metaDescription: 'Ordspel för klassrummet, gratis för eleverna, utan inloggning och nedladdning. Eleverna går med i ett livespel med en kod på sex tecken. Använd egna ordlistor, 6 språk och vilken enhet som helst. Ingen förberedelse för läraren.',
   ogTitle: 'Ordspel för klassrummet — Gratis, ingen inloggning',
-  ogDescription: 'Ordspel i realtid som eleverna går med i med en kod. Ingen nedladdning, ingen registrering, vilken enhet som helst. Gratis att börja.',
+  ogDescription: 'Ordspel i realtid som eleverna går med i med en kod. Ingen nedladdning, ingen registrering, vilken enhet som helst. 7 dagar gratis.',
   twitterTitle: 'Ordspel för klassrummet — Gratis',
-  twitterDescription: 'Ordspel i realtid. Ingen inloggning, ingen nedladdning. Gratis att börja.',
+  twitterDescription: 'Ordspel i realtid. Ingen inloggning, ingen nedladdning. 7 dagar gratis.',
   heroTitle: 'Ordspel för klassrummet — ingen inloggning, ingen nedladdning, ingen förberedelse.',
-  intro: 'De flesta klassrumsspel kräver elevkonton, en app eller både och. LexiClash behöver bara en kod på sex tecken. Visa den på projektorn, eleverna skriver in den på sin enhet och hela klassen spelar samma ordspel inom en minut, gratis i webbläsaren och utan installation. Eleverna hittar och stavar riktiga ord på bokstavsbräden, i anagram och på bokstavshjul, så spelet passar för ordförråd, stavning och korta pauser. Använd en egen ordlista eller en av de inbyggda.',
+  intro: 'De flesta klassrumsspel kräver elevkonton, en app eller både och. LexiClash behöver bara en kod på sex tecken. Visa den på projektorn, eleverna skriver in den på sin enhet och hela klassen spelar samma ordspel inom en minut, i webbläsaren och utan installation. Eleverna hittar och stavar riktiga ord på bokstavsbräden, i anagram och på bokstavshjul, så spelet passar för ordförråd, stavning och korta pauser. Använd en egen ordlista eller en av de inbyggda. Eleverna spelar alltid gratis. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
   geoQuestion: 'Hur kör lärare ordspel i klassrummet utan elevinloggning?',
-  ctaStart: 'Starta ett klassrumsspel gratis',
+  ctaStart: 'Prova ett klasspel',
   ctaCduel: 'Kör en duell 1 mot 1',
   ctaMiddleSchool: 'Spel för högstadiet',
   fitsTitle: 'Byggt för riktiga klassrum',
@@ -212,7 +212,7 @@ const sv: LocaleContent = {
     },
     {
       q: 'Vad kostar det?',
-      a: 'Det är gratis att börja, utan annonser och utan avgift per elev. Gratisplanen räcker till 3 klasser med upp till 50 elever, och Teacher Pro ($9/mån) lägger till obegränsat antal klasser.'
+      a: 'Eleverna spelar alltid gratis, och ett vanligt flerspelarrum för upp till 50 spelare är gratis, utan konto och utan kort. Klassverktygen (klasspel med egna listor, läxor, rapporter) är gratis i 7 dagar med kort, sedan kostar Teacher Pro $9 i månaden tills du avslutar.'
     },
     {
       q: 'Fungerar det på skolans wifi?',
@@ -235,22 +235,22 @@ const sv: LocaleContent = {
     }
   ],
   finalTitle: 'Starta ett spel nu',
-  finalBody: 'Inget konto, inget att installera och inget kreditkort. Välj en ordlista, visa rumskoden, så spelar klassen inom en minut.',
-  finalCta: 'Starta ett klassrumsspel gratis'
+  finalBody: 'Du kan spela ett provspel innan du lägger till ett kort, och de första 7 dagarna med klassen är gratis. Sedan kostar det $9 i månaden tills du avslutar. Välj en ordlista, visa rumskoden, så spelar klassen inom en minut.',
+  finalCta: 'Prova ett klasspel'
 };
 
 // Japanese - native translation
 const ja: LocaleContent = {
   metaTitle: 'クラスルーム向けワードゲーム — 無料、ログイン不要、ダウンロード不要 | LexiClash',
-  metaDescription: '教室向けの無料ワードゲーム。ログインなし、ダウンロードなし。学生は6文字のコードで数秒でライブマルチプレイヤーゲームに参加できます。独自の単語リストを使用、6言語対応、すべてのデバイスで動作。教師向けゼロ準備。',
+  metaDescription: '教室向けのワードゲーム。生徒は無料、ログインなし、ダウンロードなし。学生は6文字のコードで数秒でライブマルチプレイヤーゲームに参加できます。独自の単語リストを使用、6言語対応、すべてのデバイスで動作。教師向けゼロ準備。',
   ogTitle: 'クラスルーム向けワードゲーム — 無料、ログイン不要',
-  ogDescription: 'コードで参加するライブマルチプレイヤーワードゲーム。ダウンロード不要、サインアップ不要。どのデバイスでも。無料で始められます。',
+  ogDescription: 'コードで参加するライブマルチプレイヤーワードゲーム。ダウンロード不要、サインアップ不要。どのデバイスでも。7日間無料。',
   twitterTitle: 'クラスルーム向けワードゲーム — 無料',
-  twitterDescription: 'ライブマルチプレイヤーワードゲーム。ログイン不要、ダウンロード不要。無料。',
+  twitterDescription: 'ライブマルチプレイヤーワードゲーム。ログイン不要、ダウンロード不要。7日間無料。',
   heroTitle: 'クラスルーム向けワードゲーム — ログイン不要、ダウンロード不要、準備不要。',
-  intro: 'ほとんどの教室ゲームには学生アカウント、アプリのインストール、またはその両方が必要です。LexiClashが必要なのは6文字のコードだけです。それを投影し、学生がどのデバイスからでも入力すると、クラス全体が数秒でライブワードゲームをプレイしています — 無料、ブラウザベース、何もインストールする必要がありません。単語形成ゲームプレイ（ボグル風グリッド、アナグラム、ホイール上の実在する単語を見つけて綴る）は、語彙復習、綴り、そして脳トレに最適です。独自の単語リストを持参するか、組み込みのリストを使用して真のゼロ準備を実現できます。',
+  intro: 'ほとんどの教室ゲームには学生アカウント、アプリのインストール、またはその両方が必要です。LexiClashが必要なのは6文字のコードだけです。それを投影し、学生がどのデバイスからでも入力すると、クラス全体が数秒でライブワードゲームをプレイしています — ブラウザベース、何もインストールする必要がありません。単語形成ゲームプレイ（ボグル風グリッド、アナグラム、ホイール上の実在する単語を見つけて綴る）は、語彙復習、綴り、そして脳トレに最適です。独自の単語リストを持参するか、組み込みのリストを使用して真のゼロ準備を実現できます。生徒はいつでも無料。先生はカード登録で7日間無料、その後は月$9。',
   geoQuestion: '生徒アカウントなしで教室向けワードゲームを始めるには？',
-  ctaStart: '無料でクラスゲームを開始',
+  ctaStart: 'クラスゲームを試す',
   ctaCduel: '1対1デュエルを実行',
   ctaMiddleSchool: '中学校ゲーム',
   fitsTitle: '実際の教室向けに設計',
@@ -315,7 +315,7 @@ const ja: LocaleContent = {
     },
     {
       q: 'それはいくらですか？',
-      a: '無料で開始 — 広告なし、ログイン壁なし、生徒ごとの料金なし。基本的なクラスルームプレイは個人の先生向けに無料のまま。Teacher Pro（月$9）でクラスが無制限になります。'
+      a: '生徒はいつでも無料で遊べ、通常のマルチプレイルーム（最大50人）もアカウントやカードなしで無料です。クラス向けの機能（自分の単語リストでのクラスゲーム、宿題、レポート）はカード登録で7日間無料、その後は解約するまでTeacher Proが月$9です。'
     },
     {
       q: '学校のWiFiで動作しますか？',
@@ -338,22 +338,22 @@ const ja: LocaleContent = {
     }
   ],
   finalTitle: '今すぐ開始しましょう',
-  finalBody: 'アカウントを作成する必要なし、インストール不要、クレジットカード不要。単語リストを選択し、ルームコードを投影すると、ルームは1分以内でプレイしています。',
-  finalCta: '無料でクラスルームゲームを開始'
+  finalBody: 'カードを登録する前にサンプルゲームを遊べ、クラスでの最初の7日間は無料です。その後は解約するまで月$9です。単語リストを選択し、ルームコードを投影すると、ルームは1分以内でプレイしています。',
+  finalCta: 'クラスゲームを試す'
 };
 
 // Spanish - native translation
 const es: LocaleContent = {
   metaTitle: 'Juegos de palabras para el aula — Gratis, Sin inicio de sesion, Sin descargas | LexiClash',
-  metaDescription: 'Juegos de palabras gratuitos para el aula sin inicio de sesion y sin descargas. Los estudiantes se unen a juegos multijugador en vivo con un codigo de 6-characteros en segundos. Utilice sus propias listas de palabras, 6 idiomas, funciona en cualquier dispositivo. Cero preparacion para los maestros.',
+  metaDescription: 'Juegos de palabras para el aula, gratis para los estudiantes, sin inicio de sesion y sin descargas. Los estudiantes se unen a juegos multijugador en vivo con un codigo de 6-characteros en segundos. Utilice sus propias listas de palabras, 6 idiomas, funciona en cualquier dispositivo. Cero preparacion para los maestros.',
   ogTitle: 'Juegos de palabras para el aula — Gratis, Sin inicio de sesion',
-  ogDescription: 'Juegos de palabras multijugador en vivo a los que se unen con un codigo. Sin descarga, sin registro. Cualquier dispositivo. Gratis para empezar.',
+  ogDescription: 'Juegos de palabras multijugador en vivo a los que se unen con un codigo. Sin descarga, sin registro. Cualquier dispositivo. 7 días gratis.',
   twitterTitle: 'Juegos de palabras para el aula — Gratis',
-  twitterDescription: 'Juegos de palabras multijugador en vivo. Sin inicio de sesion, sin descargas. Gratis.',
+  twitterDescription: 'Juegos de palabras multijugador en vivo. Sin inicio de sesion, sin descargas. 7 días gratis.',
   heroTitle: 'Juegos de palabras para el aula — sin inicio de sesion, sin descargas, sin preparacion.',
-  intro: 'La mayoria de los juegos de aula requieren cuentas de estudiantes, una instalacion de aplicacion, o ambos. LexiClash solo necesita un codigo de 6-characteros. Proyectalo, los estudiantes lo escriben en cualquier dispositivo, y toda la clase esta jugando un juego de palabras en vivo en segundos — gratuito, basado en navegador, nada que instalar. La mecanica de juego de formacion de palabras (encontrar y deletrear palabras reales en cuadrículas estilo Boggle, anagramas y ruedas) lo hace perfecto para repaso de vocabulario, ortografia y descansos cerebrales. Trae tu propia lista de palabras o usa una integrada para preparacion realmente cero.',
+  intro: 'La mayoria de los juegos de aula requieren cuentas de estudiantes, una instalacion de aplicacion, o ambos. LexiClash solo necesita un codigo de 6-characteros. Proyectalo, los estudiantes lo escriben en cualquier dispositivo, y toda la clase esta jugando un juego de palabras en vivo en segundos — basado en navegador, nada que instalar. La mecanica de juego de formacion de palabras (encontrar y deletrear palabras reales en cuadrículas estilo Boggle, anagramas y ruedas) lo hace perfecto para repaso de vocabulario, ortografia y descansos cerebrales. Trae tu propia lista de palabras o usa una integrada para preparacion realmente cero. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
   geoQuestion: 'Como se juegan juegos de palabras en el aula sin cuentas de estudiantes?',
-  ctaStart: 'Iniciar un juego de clase gratis',
+  ctaStart: 'Prueba una partida de clase',
   ctaCduel: 'Ejecutar un duelo 1v1',
   ctaMiddleSchool: 'Juegos de escuela secundaria',
   fitsTitle: 'Disenado para aulas reales',
@@ -418,7 +418,7 @@ const es: LocaleContent = {
     },
     {
       q: 'Cuanto cuesta?',
-      a: 'Gratis para empezar — sin anuncios, sin muro de inicio de sesión, sin cargos por alumno. El juego básico de aula es gratis para docentes individuales; Teacher Pro ($9/mes) agrega clases ilimitadas.'
+      a: 'El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles.'
     },
     {
       q: 'Funcionara en nuestro WiFi escolar?',
@@ -441,22 +441,22 @@ const es: LocaleContent = {
     }
   ],
   finalTitle: 'Comienza uno ahora',
-  finalBody: 'Sin cuenta que crear, nada que instalar, sin tarjeta de credito. Elige una lista de palabras, proyecta el codigo de sala, y la sala esta jugando en menos de un minuto.',
-  finalCta: 'Inicia un juego de aula gratis'
+  finalBody: 'Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles. Elige una lista de palabras, proyecta el codigo de sala, y la sala esta jugando en menos de un minuto.',
+  finalCta: 'Prueba una partida de clase'
 };
 
 // Hebrew - native translation
 const he: LocaleContent = {
   metaTitle: 'משחקי מילים לכיתה — חינם, ללא התחברות, ללא הורדה | LexiClash',
-  metaDescription: 'משחקי מילים חינמיים לכיתה ללא התחברות וללא הורדה. תלמידים מצטרפים למשחקים מולטיפלייר בחיים עם קוד בן 6 תווים בשניות. השתמש ברשימות מילים שלך, 6 שפות, עובד בכל מכשיר. אפס הכנה למורים.',
+  metaDescription: 'משחקי מילים לכיתה, חינם לתלמידים, ללא התחברות וללא הורדה. תלמידים מצטרפים למשחקים מולטיפלייר בחיים עם קוד בן 6 תווים בשניות. השתמש ברשימות מילים שלך, 6 שפות, עובד בכל מכשיר. אפס הכנה למורים.',
   ogTitle: 'משחקי מילים לכיתה — חינם, ללא התחברות',
-  ogDescription: 'משחקי מילים מולטיפלייר בחיים שתלמידים מצטרפים אליהם עם קוד. ללא הורדה, ללא הרשמה. כל מכשיר. חינם לעד.',
+  ogDescription: 'משחקי מילים מולטיפלייר בחיים שתלמידים מצטרפים אליהם עם קוד. ללא הורדה, ללא הרשמה. כל מכשיר. 7 ימים חינם, ואז $9 לחודש.',
   twitterTitle: 'משחקי מילים לכיתה — חינם',
-  twitterDescription: 'משחקי מילים מולטיפלייר בחיים. ללא התחברות, ללא הורדה. חינם.',
+  twitterDescription: 'משחקי מילים מולטיפלייר בחיים. ללא התחברות, ללא הורדה. 7 ימים חינם.',
   heroTitle: 'משחקי מילים לכיתה — ללא התחברות, ללא הורדה, ללא הכנה.',
-  intro: 'רוב משחקי הכיתה דורשים חשבונות תלמידים, התקנת אפליקציה, או שניהם. LexiClash צריך רק קוד בן 6 תווים. הקרן אותו, תלמידים מקלידים אותו בכל מכשיר, וכל הכיתה משחקת משחק מילים חי בשניות — חינם, מבוסס דפדפן, אין צורך להתקין. מכניקת משחק יצירת מילים (מצא ואיית מילים אמיתיות ברשתות בסגנון בוגל, אנגרמות וגלגלים) הופכת אותו למושלם לחזרה על אוצר מילים, איות והפסקות למוח. הביא את רשימת המילים שלך או השתמש באחת מובנית לאפס הכנה אמיתי.',
+  intro: 'רוב משחקי הכיתה דורשים חשבונות תלמידים, התקנת אפליקציה, או שניהם. LexiClash צריך רק קוד בן 6 תווים. הקרן אותו, תלמידים מקלידים אותו בכל מכשיר, וכל הכיתה משחקת משחק מילים חי בשניות — מבוסס דפדפן, אין צורך להתקין. מכניקת משחק יצירת מילים (מצא ואיית מילים אמיתיות ברשתות בסגנון בוגל, אנגרמות וגלגלים) הופכת אותו למושלם לחזרה על אוצר מילים, איות והפסקות למוח. הביא את רשימת המילים שלך או השתמש באחת מובנית לאפס הכנה אמיתי. תלמידים תמיד משחקים בחינם. מורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
   geoQuestion: 'איך מריצים משחקי מילים בכיתה בלי חשבונות לתלמידים?',
-  ctaStart: 'התחל משחק כיתה חינם',
+  ctaStart: 'נסו משחק כיתתי',
   ctaCduel: 'הפעל דו-קרב 1 על 1',
   ctaMiddleSchool: 'משחקי חטיבת ביניים',
   fitsTitle: 'בנוי לכיתות אמיתיות',
@@ -521,7 +521,7 @@ const he: LocaleContent = {
     },
     {
       q: 'כמה זה עולה?',
-      a: 'חינם להתחלה — בלי מודעות, בלי קיר התחברות, בלי עלות לכל תלמיד. המשחק הכיתתי הבסיסי נשאר חינם למורים בודדים; מסלול Teacher Pro ($9 לחודש) מוסיף כיתות ללא הגבלה.'
+      a: 'תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים.'
     },
     {
       q: 'האם זה יעבוד ב-WiFi של בית הספר שלנו?',
@@ -544,22 +544,22 @@ const he: LocaleContent = {
     }
   ],
   finalTitle: 'התחל אחד עכשיו',
-  finalBody: 'אין חשבון ליצור, אין להתקין, אין כרטיס אשראי. בחר רשימת מילים, הקרן את קוד החדר, וחדר משחק בפחות מדקה.',
-  finalCta: 'התחל משחק כיתה חינם'
+  finalBody: 'אפשר לשחק משחק לדוגמה עוד לפני שמוסיפים כרטיס, ו-7 הימים הראשונים עם הכיתה חינם. אחר כך $9 לחודש עד שמבטלים. בחר רשימת מילים, הקרן את קוד החדר, וחדר משחק בפחות מדקה.',
+  finalCta: 'נסו משחק כיתתי'
 };
 
 // Russian - native translation
 const ru: LocaleContent = {
   metaTitle: 'Словесные игры для класса — Бесплатно, без входа, без загрузки | LexiClash',
-  metaDescription: 'Бесплатные словесные игры для класса без входа и загрузки. Ученики присоединяются к живым многопользовательским играм с кодом из 6 символов за считанные секунды. Используйте собственные списки слов, 6 языков, работает на любом устройстве. Нулевая подготовка для учителей.',
+  metaDescription: 'Словесные игры для класса: бесплатно для учеников, без входа и загрузки. Ученики присоединяются к живым многопользовательским играм с кодом из 6 символов за считанные секунды. Используйте собственные списки слов, 6 языков, работает на любом устройстве. Нулевая подготовка для учителей.',
   ogTitle: 'Словесные игры для класса — Бесплатно, без входа',
-  ogDescription: 'Живые многопользовательские словесные игры, к которым присоединяются по коду. Без загрузки, без регистрации. Любое устройство. Бесплатный старт.',
+  ogDescription: 'Живые многопользовательские словесные игры, к которым присоединяются по коду. Без загрузки, без регистрации. Любое устройство. 7 дней бесплатно.',
   twitterTitle: 'Словесные игры для класса — Бесплатно',
-  twitterDescription: 'Живые многопользовательские словесные игры. Без входа, без загрузки. Бесплатно.',
+  twitterDescription: 'Живые многопользовательские словесные игры. Без входа, без загрузки. 7 дней бесплатно.',
   heroTitle: 'Словесные игры для класса — без входа, без загрузки, без подготовки.',
-  intro: 'Большинство классных игр требуют учетные записи учеников, установку приложения или оба варианта. LexiClash требует только код из 6 символов. Проецируйте его, ученики вводят его на любом устройстве, и весь класс играет в живую словесную игру за считанные секунды — бесплатно, в браузере, ничего не надо устанавливать. Механика словообразования (ищите и пишите реальные слова на сетках в стиле Богла, анаграммы и колеса) идеальны для повторения словарного запаса, орфографии и пауз в мозгу. Принесите свой собственный список слов или используйте встроенный для истинной нулевой подготовки.',
+  intro: 'Большинство классных игр требуют учетные записи учеников, установку приложения или оба варианта. LexiClash требует только код из 6 символов. Проецируйте его, ученики вводят его на любом устройстве, и весь класс играет в живую словесную игру за считанные секунды — в браузере, ничего не надо устанавливать. Механика словообразования (ищите и пишите реальные слова на сетках в стиле Богла, анаграммы и колеса) идеальны для повторения словарного запаса, орфографии и пауз в мозгу. Принесите свой собственный список слов или используйте встроенный для истинной нулевой подготовки. Ученики всегда играют бесплатно. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
   geoQuestion: 'Как провести словесные игры в классе без аккаунтов учеников?',
-  ctaStart: 'Начать классную игру бесплатно',
+  ctaStart: 'Попробовать игру для класса',
   ctaCduel: 'Запустить поединок 1v1',
   ctaMiddleSchool: 'Игры для средней школы',
   fitsTitle: 'Разработано для реальных классов',
@@ -624,7 +624,7 @@ const ru: LocaleContent = {
     },
     {
       q: 'Сколько это стоит?',
-      a: 'Бесплатно начать — без рекламы, без стены входа, без платы за ученика. Базовая классная игра бесплатна для отдельных учителей; Teacher Pro ($9 в месяц) добавляет неограниченные классы.'
+      a: 'Ученики всегда играют бесплатно, и обычная многопользовательская комната до 50 игроков тоже бесплатна: без аккаунта и без карты. Инструменты для класса (игры со своими списками, домашние задания, отчёты) бесплатны 7 дней с картой, затем Teacher Pro стоит $9 в месяц, пока вы его не отмените.'
     },
     {
       q: 'Будет ли работать на школьном WiFi?',
@@ -647,8 +647,8 @@ const ru: LocaleContent = {
     }
   ],
   finalTitle: 'Начните прямо сейчас',
-  finalBody: 'Нет учетной записи для создания, ничего не нужно устанавливать, кредитная карта не требуется. Выберите список слов, проецируйте код комнаты, и комната играет менее чем за минуту.',
-  finalCta: 'Начать классную игру бесплатно'
+  finalBody: 'Пробную игру можно сыграть до добавления карты, а первые 7 дней с классом бесплатны. Затем $9 в месяц, пока вы не отмените. Выберите список слов, проецируйте код комнаты, и комната играет менее чем за минуту.',
+  finalCta: 'Попробовать игру для класса'
 };
 
 export const CLASSROOM_LOCALES = ['en', 'sv', 'ja', 'es', 'he', 'ru'];

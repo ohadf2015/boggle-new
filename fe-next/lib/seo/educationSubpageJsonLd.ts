@@ -27,7 +27,7 @@ interface SubpageContent {
 const DUELS_CONTENT: Record<string, SubpageContent> = {
   en: {
     name: 'How to Run a 1v1 Vocabulary Duel',
-    description: 'Pair students for head-to-head vocabulary duels. Free, no signup, runs in any browser.',
+    description: 'Pair students for head-to-head vocabulary duels. No student signup, runs in any browser.',
     steps: [
       { name: 'Open vocabulary duels', text: 'Go to /education/duels and pick a word list — your curriculum, an ESL pack, or a quick warm-up set.' },
       { name: 'Pair students', text: 'Two students search the same letter grid simultaneously. First to the target score wins.' },
@@ -38,7 +38,7 @@ const DUELS_CONTENT: Record<string, SubpageContent> = {
   },
   he: {
     name: 'איך מריצים דואל אוצר מילים 1v1',
-    description: 'צרו דו-קרבות אוצר מילים בין תלמידים. בחינם, ללא הרשמה, פועל בכל דפדפן.',
+    description: 'צרו דו-קרבות אוצר מילים בין תלמידים. בלי הרשמת תלמידים, פועל בכל דפדפן.',
     steps: [
       { name: 'פתחו דואל אוצר מילים', text: 'גשו ל-/education/duels ובחרו רשימת מילים — מתכנית הלימודים, חבילת ESL או סט חימום מהיר.' },
       { name: 'התאימו תלמידים', text: 'שני תלמידים מחפשים על אותו לוח אותיות בו-זמנית. הראשון שמגיע לניקוד היעד מנצח.' },
@@ -49,7 +49,7 @@ const DUELS_CONTENT: Record<string, SubpageContent> = {
   },
   sv: {
     name: 'Så kör du en ordförrådsduell 1 mot 1',
-    description: 'Para ihop elever för ordförrådsdueller mot varandra. Gratis, ingen registrering, fungerar i alla webbläsare.',
+    description: 'Para ihop elever för ordförrådsdueller mot varandra. Ingen elevregistrering, fungerar i alla webbläsare.',
     steps: [
       { name: 'Öppna ordförrådsdueller', text: 'Gå till /education/duels och välj en ordlista — från din läroplan, ett ESL-paket eller en snabb uppvärmning.' },
       { name: 'Para ihop elever', text: 'Två elever söker samtidigt på samma bokstavsbräda. Den första som når målpoängen vinner.' },
@@ -60,7 +60,7 @@ const DUELS_CONTENT: Record<string, SubpageContent> = {
   },
   ja: {
     name: '1対1の語彙デュエルの実施方法',
-    description: '生徒を1対1の語彙デュエルにペアリング。無料、登録不要、ブラウザで動作。',
+    description: '生徒を1対1の語彙デュエルにペアリング。生徒の登録は不要、ブラウザで動作。',
     steps: [
       { name: '語彙デュエルを開く', text: '/education/duels にアクセスし、ワードリストを選択 — カリキュラム、ESLパック、またはウォームアップセット。' },
       { name: '生徒をペアリング', text: '2人の生徒が同じ文字グリッドを同時に探します。目標スコアに最初に到達した方が勝ち。' },
@@ -71,7 +71,7 @@ const DUELS_CONTENT: Record<string, SubpageContent> = {
   },
   es: {
     name: 'Cómo organizar un duelo de vocabulario 1v1',
-    description: 'Empareja estudiantes para duelos de vocabulario cara a cara. Gratis, sin registro, funciona en cualquier navegador.',
+    description: 'Empareja estudiantes para duelos de vocabulario cara a cara. Sin registro de estudiantes, funciona en cualquier navegador.',
     steps: [
       { name: 'Abrir duelos de vocabulario', text: 'Ve a /education/duels y elige una lista de palabras — tu currículo, un paquete ESL o un calentamiento rápido.' },
       { name: 'Emparejar estudiantes', text: 'Dos estudiantes buscan en la misma cuadrícula de letras simultáneamente. El primero en llegar a la puntuación objetivo gana.' },
@@ -82,7 +82,7 @@ const DUELS_CONTENT: Record<string, SubpageContent> = {
   },
   ru: {
     name: 'Как организовать дуэль словарного запаса 1v1',
-    description: 'Объедини учеников для дуэлей словарного запаса. Бесплатно, без регистрации, работает в любом браузере.',
+    description: 'Объедини учеников для дуэлей словарного запаса. Без регистрации учеников, работает в любом браузере.',
     steps: [
       { name: 'Открой дуэли словарного запаса', text: 'Перейди на /education/duels и выбери список слов — из своей программы, пакет ESL или быстрый разогрев.' },
       { name: 'Объедини учеников', text: 'Двое учеников одновременно ищут слова на одной доске букв. Первый, кто достигнет целевого результата, побеждает.' },
@@ -197,7 +197,6 @@ function buildLearningResource(key: SubpageKey, locale: string, urlPath: string)
     educationalUse: content.educationalUse,
     educationalLevel: ['Primary', 'Secondary', 'Adult Education'],
     typicalAgeRange: '8-99',
-    isAccessibleForFree: true,
     teaches: 'Vocabulary, spelling, word recognition, contextual word usage',
     audience: {
       '@type': 'EducationalAudience',

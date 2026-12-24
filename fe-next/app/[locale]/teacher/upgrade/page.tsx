@@ -8,6 +8,8 @@ import {
   buildTeacherUpgradeFaqJsonLd,
 } from '@/lib/seo/teacherUpgradeJsonLd';
 import { buildUpgradeFaqEntries } from '@/lib/education/pro/upgradeFaq';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
+import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
 import UpgradePricingPageClient from './PageClient';
 
 export const dynamic = 'force-dynamic';
@@ -37,7 +39,7 @@ export default async function UpgradePricingPage({ params }: { params: Promise<{
     name: sub.proPlanName || 'Teacher Pro',
     description:
       seo.description ||
-      'See who understood — before the bell. Teacher Pro is $9/month after a 14-day free trial. Cancel anytime.',
+      `See who understood — before the bell. Teacher Pro is $${TEACHER_PRO_PRICE_USD}/month after a ${TEACHER_PRO_TRIAL_DAYS}-day free trial. A card is needed to start. Cancel anytime.`,
   });
   const faqSchema = buildTeacherUpgradeFaqJsonLd(validLocale, faq);
 

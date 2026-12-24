@@ -4,15 +4,15 @@ import type { LocaleContent } from '../_englishLearner/types';
 export const en: LocaleContent = {
   metaTitle: 'Irregular Verb Games — Go, Went, Gone | LexiClash',
   metaDescription:
-    'Irregular verb games for an ESL class: paste go/went/gone, eat/ate/eaten and see/saw/seen, students join with a six-character code, and the board goes on the projector. Support, Core or Challenge per student, six languages, free for 3 classes of 50.',
+    'Irregular verb games for an ESL class: paste go/went/gone, eat/ate/eaten and see/saw/seen, students join with a six-character code, and the board goes on the projector. Support, Core or Challenge per student, six languages, 7 days free, then $9/mo.',
   ogTitle: 'Irregular Verb Games',
   ogDescription: 'Teacher-led irregular-verb drills. Go/went/gone on a shared board, six dictionaries, no student accounts.',
-  twitterDescription: 'Free irregular verb games. Live class, go/went/gone, 6 languages, no student accounts.',
-  heroTag: '★ Irregular Verbs ★ Free To Start ★',
+  twitterDescription: 'Irregular verb games. Live class, go/went/gone, 6 languages, no student accounts.',
+  heroTag: '★ Irregular Verbs ★ 7 Days Free ★',
   heroH1: { highlight: 'Irregular Verb Games', rest1: 'for', rest2: 'the classroom.' },
   heroSubtitle:
     'Teacher-led irregular-verb drills. You paste go, went, gone and the rest of this week’s stems, the class joins from tablets, and the projector shows the board. Six dictionaries, no student accounts, and a per-student tier so mixed tenses still play together.',
-  ctaLabel: 'Create Free Classroom',
+  ctaLabel: 'Start 7 Free Days',
   heroCtas: {
     primary: '▶ Run an Irregular-Verb Round',
     primaryNote: 'Whole class · 5 minutes',
@@ -42,7 +42,7 @@ export const en: LocaleContent = {
       points: [
         'A round defaults to the 6x6 board and a three-letter minimum, which still scores go, ate and saw.',
         'Round length is set in minutes by the teacher and defaults to three minutes.',
-        'The free tier covers 3 classes of 50 students each; Teacher Pro is $9/month for unlimited classes and reports.',
+        'Students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const en: LocaleContent = {
     { icon: 'users', text: 'Whole-class live play; students join with a six-character code' },
     { icon: 'zap', text: 'Present, past and participle on one shared board, not three worksheets' },
     { icon: 'monitor', text: 'Works on tablets, Chromebooks and the classroom projector' },
-    { icon: 'lock', text: 'No student accounts. Free tier covers 3 classes of 50' },
+    { icon: 'lock', text: 'No student accounts. 7 days free with a card, then $9 a month' },
   ],
   proficiencyLevels: [
     { tag: 'Support', title: 'The base form', desc: 'Shorter stems, a longer timer, and a visible word bank so go and eat still score while went is still new.' },
@@ -100,7 +100,7 @@ export const en: LocaleContent = {
     },
     {
       q: 'Do students need an account?',
-      a: 'No. They join with a six-character code from a tablet or Chromebook. Accounts stay with the teacher. The free tier covers 3 classes of 50.',
+      a: 'No. They join with a six-character code from a tablet or Chromebook. Accounts stay with the teacher. Teachers get 7 days free with a card, then $9 a month.',
     },
     {
       q: 'Can I paste go/went/gone lists?',

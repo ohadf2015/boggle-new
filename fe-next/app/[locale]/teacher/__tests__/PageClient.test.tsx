@@ -126,11 +126,11 @@ describe('TeacherPage: Home carries billing banners only', () => {
     expect(mockTrackGrowthEvent).toHaveBeenCalledWith('iap_viewed', { product: 'teacher_pro', source: 'dashboard_trial_lifecycle', event_type: 'impression' });
   });
 
-  it('given a Polar trial with 4 days left, when Home renders, then the expiring banner shows instead', () => {
-    const trialExpires = new Date(Date.now() + 4 * 86400000).toISOString();
+  it('given a Polar trial with 2 days left, when Home renders, then the expiring banner shows instead', () => {
+    const trialExpires = new Date(Date.now() + 2 * 86400000).toISOString();
     proState = { ...FREE_PRO, hasPro: true, status: 'trialing', trialUsed: true, trialExpires, periodEnd: trialExpires };
     render(<TeacherPage />);
-    expect(screen.getByTestId('teacher-pro-trial-expiring')).toHaveAttribute('data-days', '4');
+    expect(screen.getByTestId('teacher-pro-trial-expiring')).toHaveAttribute('data-days', '2');
     expect(screen.queryByTestId('teacher-pro-trial-lifecycle')).toBeNull();
   });
 

@@ -7,6 +7,7 @@
 
 'use client';
 
+import { TEACHER_CARD_REQUIRED } from '@/lib/education/teacherPlanRule';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import toast from 'react-hot-toast';
@@ -136,6 +137,11 @@ export function useClassroomLaunchSocket(t: Translate) {
           setPressurePending(false);
           setIsStarting(false);
           setCapHit(true);
+          return;
+        }
+        if (data?.code === TEACHER_CARD_REQUIRED) {
+          setPressurePending(false);
+          fail('education.classroomGame.cardRequired');
           return;
         }
         if (data?.code === 'GAME_ENDED') {

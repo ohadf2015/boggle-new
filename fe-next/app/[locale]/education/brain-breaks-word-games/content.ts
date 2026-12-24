@@ -1146,7 +1146,7 @@ const JA: EducationLandingContent = {
 const RU: EducationLandingContent = {
   accent: 'lime',
   meta: {
-    title: 'Физминутки словесные игры | Бесплатный класс LexiClash',
+    title: 'Физминутки словесные игры | LexiClash',
     description:
       'Быстрые словесные игры для восстановления внимания за 1–5 минут. Без подготовки, на любом устройстве, весь класс одновременно.',
     keywords: [

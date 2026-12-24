@@ -139,6 +139,18 @@ export function retentionRequestNotice(p: {
   };
 }
 
+/** What a teacher wrote in the trial page's feedback box. */
+export function trialFeedbackNotice(p: { text: string; email?: string | null; cancelled: boolean; userId: string }): AdminNotice {
+  return {
+    kind: 'pro_trial_feedback',
+    severity: 'high',
+    title: p.cancelled ? 'A teacher cancelled the trial and left feedback' : 'A teacher on the trial left feedback',
+    body: join([p.email, p.text]),
+    link: '/admin/teacher-pro',
+    dedupeKey: `pro:trial-feedback:${p.userId}:${new Date().toISOString().slice(0, 16)}`,
+  };
+}
+
 export interface DayCounts {
   games: number;
   signups: number;

@@ -34,7 +34,7 @@ const COPY: Record<string, Raw> = {
     body: 'Pro runs unlimited class games. Your free games come back on {date}.',
     ctaTrial: 'Try Pro free for {days} days',
     ctaPaid: 'Get Pro for {price} a month',
-    trialNote: 'Card needed. Nothing is charged for {days} days, and you can cancel anytime.',
+    trialNote: 'Card needed. Nothing is charged for {days} days, then {price} a month. Cancel anytime.',
     school: 'Ask your school to pay',
   },
   he: {
@@ -43,7 +43,7 @@ const COPY: Record<string, Raw> = {
     body: 'עם פרו משחקי הכיתה ללא הגבלה. המשחקים החינמיים חוזרים ב־{date}.',
     ctaTrial: 'לנסות פרו בחינם ל־{days} ימים',
     ctaPaid: 'לקבל פרו ב־{price} לחודש',
-    trialNote: 'צריך כרטיס. אין חיוב במשך {days} ימים, ואפשר לבטל בכל עת.',
+    trialNote: 'צריך כרטיס. אין חיוב במשך {days} ימים, ואחר כך {price} לחודש. אפשר לבטל בכל עת.',
     school: 'לבקש מבית הספר לשלם',
   },
   es: {
@@ -52,7 +52,7 @@ const COPY: Record<string, Raw> = {
     body: 'Con Pro las partidas de clase son ilimitadas. Tus partidas gratis vuelven el {date}.',
     ctaTrial: 'Prueba Pro gratis {days} días',
     ctaPaid: 'Pro por {price} al mes',
-    trialNote: 'Se pide tarjeta. No se cobra nada durante {days} días y puedes cancelar cuando quieras.',
+    trialNote: 'Se pide tarjeta. No se cobra nada durante {days} días y después son {price} al mes. Cancela cuando quieras.',
     school: 'Pide a tu escuela que lo pague',
   },
   sv: {
@@ -61,7 +61,7 @@ const COPY: Record<string, Raw> = {
     body: 'Med Pro är klassmatcherna obegränsade. Dina gratis matcher kommer tillbaka {date}.',
     ctaTrial: 'Testa Pro gratis i {days} dagar',
     ctaPaid: 'Skaffa Pro för {price} i månaden',
-    trialNote: 'Kort krävs. Inget dras på {days} dagar, och du kan avsluta när som helst.',
+    trialNote: 'Kort krävs. Inget dras på {days} dagar, sedan {price} i månaden. Avsluta när du vill.',
     school: 'Be din skola att betala',
   },
   ja: {
@@ -70,7 +70,7 @@ const COPY: Record<string, Raw> = {
     body: 'Proならクラスゲームは無制限です。無料ゲームは{date}に戻ります。',
     ctaTrial: 'Proを{days}日間無料で試す',
     ctaPaid: '月{price}でProにする',
-    trialNote: 'カードが必要です。{days}日間は請求されず、いつでも解約できます。',
+    trialNote: 'カードが必要です。{days}日間は請求されず、その後は月{price}です。いつでも解約できます。',
     school: '学校に支払いを頼む',
   },
   ru: {
@@ -79,7 +79,7 @@ const COPY: Record<string, Raw> = {
     body: 'С Pro игры с классом без ограничений. Бесплатные игры вернутся {date}.',
     ctaTrial: 'Попробовать Pro бесплатно {days} дней',
     ctaPaid: 'Pro за {price} в месяц',
-    trialNote: 'Нужна карта. {days} дней ничего не списывается, отменить можно в любой момент.',
+    trialNote: 'Нужна карта. {days} дней ничего не списывается, затем {price} в месяц. Отменить можно в любой момент.',
     school: 'Попросить школу оплатить',
   },
 };

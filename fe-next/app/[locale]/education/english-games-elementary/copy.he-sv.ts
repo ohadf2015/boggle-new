@@ -7,10 +7,10 @@ export const he: LocaleContent = {
   ogTitle: 'משחקי אנגלית לכיתות יסוד',
   ogDescription: 'משחקי אנגלית בהובלת המורה לכיתות יסוד. מילים קצרות, לוח משותף, שישה מילונים.',
   twitterDescription: 'משחקי אנגלית לכיתות יסוד. כיתה חיה, 6 שפות, בלי חשבונות תלמידים.',
-  heroTag: '★ אנגלית ביסוד ★ חינם להתחלה ★',
+  heroTag: '★ אנגלית ביסוד ★ 7 ימים חינם ★',
   heroH1: { highlight: 'משחקי אנגלית', rest1: 'לכיתות', rest2: 'יסוד.' },
   heroSubtitle: 'משחקי אנגלית בהובלת המורה לכיתות יסוד. בוחרים רשימה קצרה, הכיתה מצטרפת מהמחשבים הניידים, והמקרן מציג את הלוח. שישה מילונים, בלי חשבונות תלמידים, ורמה לכל ילד.',
-  ctaLabel: 'פתחו כיתה בחינם',
+  ctaLabel: 'התחילו 7 ימים חינם',
   heroCtas: { primary: '▶ הפעילו משחק יסוד', primaryNote: 'כל הכיתה · 5 דקות', secondary: '🔍 ציד מילים יומי', secondaryNote: 'תרגול שקט' },
   related: { label: 'משאבי הוראה נוספים', vocabulary: '→ משחקי אנגלית כשפה זרה', teachers: '→ משחקים למורים', hub: '→ מרכז ההוראה' },
   depth: [
@@ -22,7 +22,7 @@ export const he: LocaleContent = {
     {
       heading: 'איך קובעים רמה לכיתה מעורבת ביסוד',
       answer: 'ללוח שלושה גדלים — 5x5, 6x6 ו-7x7 — ואתם קובעים את אורך הסיבוב ואת אורך המילה המינימלי. לכל ילד יש תמיכה, ליבה או אתגר, כך שאותו לוח משותף דורש דברים שונים.',
-      points: ['ברירת המחדל היא לוח 6x6 ומינימום שלוש אותיות.', 'אורך הסיבוב נקבע בדקות, וברירת המחדל שלוש דקות.', 'המסלול החינמי כולל 3 כיתות של 50; Teacher Pro עולה 9 דולר לחודש ומוסיף כיתות בלי הגבלה ודוחות.'],
+      points: ['ברירת המחדל היא לוח 6x6 ומינימום שלוש אותיות.', 'אורך הסיבוב נקבע בדקות, וברירת המחדל שלוש דקות.', 'תלמידים תמיד משחקים בחינם. מורים מקבלים 7 ימים חינם עם הכיתה, ואחר כך Teacher Pro עולה $9 לחודש. כדי להתחיל נדרש כרטיס, ואפשר לבטל בכל עת.'],
     },
   ],
   playFormats: {
@@ -50,7 +50,7 @@ export const he: LocaleContent = {
     { icon: 'timer', text: 'סיבובים של שתיים ושלוש דקות שנכנסים בשיעור פוניקה' },
     { icon: 'book', text: 'מדביקים CVC, צבעים, חיות או רשימת הקריאה של השבוע' },
     { icon: 'monitor', text: 'מחשבים ניידים, כרומבוקים והמקרן בכיתה' },
-    { icon: 'lock', text: 'בלי חשבונות תלמידים. המסלול החינמי כולל 3 כיתות של 50' },
+    { icon: 'lock', text: 'בלי חשבונות תלמידים. 7 ימים חינם עם כרטיס, ואז $9 לחודש' },
   ],
   proficiencyLevels: [
     { tag: 'תמיכה', title: 'מתחילים', desc: 'מילים בנות 3 אותיות, טיימר ארוך ובנק מילים גלוי.' },
@@ -60,7 +60,7 @@ export const he: LocaleContent = {
   sections: { builtFor: 'בנוי ללומדי אנגלית צעירים.', setLevelPerClass: 'קובעים את הרמה לכל כיתה.', ctaHeading: 'נשארו חמש דקות?', ctaSubtitle: 'הפעילו סיבוב מילים קצרות.', ctaPrimaryButtonLabel: '▶ התחילו משחק יסוד', ctaSecondaryButtonLabel: 'חזרה להוראה' },
   faqs: [
     { q: 'אילו משחקי אנגלית עובדים ביסוד?', a: 'משחקי לוח אותיות קצרים ומתוזמנים. הילדים מוצאים מילות CVC, צבעים וחפצי כיתה על לוח משותף בזמן שאתם שולטים באורך הסיבוב. שלבו חימום בלי מכשיר כדי לא לנעול את מי שעדיין קורא לאט.' },
-    { q: 'האם הילדים צריכים חשבון?', a: 'לא. מצטרפים עם קוד בן שישה תווים. החשבונות נשארים אצל המורה. המסלול החינמי כולל 3 כיתות של 50.' },
+    { q: 'האם הילדים צריכים חשבון?', a: 'לא. מצטרפים עם קוד בן שישה תווים. החשבונות נשארים אצל המורה. מורים מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש.' },
     { q: 'אפשר להשתמש ברשימת הפוניקה?', a: 'כן. מדביקים את הגרפמות או את מילות הקריאה של השבוע. הסיבוב החי עדיין מזכה על כל מילה אנגלית אמיתית שהמילון מכיר.' },
     { q: 'איך שומרים על כיתה ג׳ מעורבת ביחד?', a: 'לוח אחד משותף, שלוש רמות. תמיכה רואה בנק מילים; אתגר מחפש מילים ארוכות יותר על אותה רשת. אף אחד לא יוצא לחדר אחר.' },
     { q: 'זה רק באנגלית?', a: 'הממשק יכול להישאר בעברית, ספרדית, שוודית, יפנית או רוסית בזמן שהסיבוב נשפט באנגלית. העברית מימין לשמאל, כולל הלוח.' },
@@ -74,10 +74,10 @@ export const sv: LocaleContent = {
   ogTitle: 'Engelsklekar för lågstadiet',
   ogDescription: 'Lärarledda engelsklekar för lågstadiet. Korta ord, delad plan, sex ordböcker.',
   twitterDescription: 'Engelsklekar för lågstadiet. Liveklass, 6 språk, inga elevkonton.',
-  heroTag: '★ Engelska i lågstadiet ★ Gratis att börja ★',
+  heroTag: '★ Engelska i lågstadiet ★ 7 Dagar Gratis ★',
   heroH1: { highlight: 'Engelsklekar', rest1: 'för', rest2: 'lågstadiet.' },
   heroSubtitle: 'Lärarledda engelsklekar för lågstadiet. Du väljer en kort lista, klassen går med från surfplattor och projektorn visar planen. Sex ordböcker, inga elevkonton, och en nivå per barn.',
-  ctaLabel: 'Skapa gratis klassrum',
+  ctaLabel: 'Starta 7 gratisdagar',
   heroCtas: { primary: '▶ Kör en lågstadielek', primaryNote: 'Hela klassen · 5 minuter', secondary: '🔍 Daglig ordjakt', secondaryNote: 'Tyst övning' },
   related: { label: 'Relaterade utbildningsresurser', vocabulary: '→ ESL-ordlekar', teachers: '→ Spel för lärare', hub: '→ Utbildningshubb' },
   depth: [
@@ -89,7 +89,7 @@ export const sv: LocaleContent = {
     {
       heading: 'Svårighet i ett blandat lågstadierum',
       answer: 'Planen har tre storlekar — 5x5, 6x6 och 7x7 — och du sätter rundans längd och minsta ordlängd. Varje barn bär Stöd, Kärna eller Utmaning, så samma delade plan frågar olika saker.',
-      points: ['En runda defaultar till 6x6 och minst tre bokstäver.', 'Rundans längd sätts i minuter av läraren och defaultar till tre.', 'Gratisskiktet täcker 3 klasser à 50; Teacher Pro kostar 9 $/månad och lägger till obegränsade klasser och rapporter.'],
+      points: ['En runda defaultar till 6x6 och minst tre bokstäver.', 'Rundans längd sätts i minuter av läraren och defaultar till tre.', 'Eleverna spelar alltid gratis. Lärare får 7 dagar gratis med sin klass, sedan kostar Teacher Pro $9 i månaden. Kort krävs för att börja och du kan avsluta när du vill.'],
     },
   ],
   playFormats: {
@@ -117,7 +117,7 @@ export const sv: LocaleContent = {
     { icon: 'timer', text: 'Två- och treminutersrundor som ryms i ett fonikpass' },
     { icon: 'book', text: 'Klistra CVC, färger, djur eller veckans läslista' },
     { icon: 'monitor', text: 'Surfplattor, Chromebooks och klassrumsprojektorn' },
-    { icon: 'lock', text: 'Inga elevkonton. Gratisskiktet täcker 3 klasser à 50' },
+    { icon: 'lock', text: 'Inga elevkonton. 7 dagar gratis med kort, sedan $9 i månaden' },
   ],
   proficiencyLevels: [
     { tag: 'Stöd', title: 'Nybörjare', desc: '3-bokstavsord, längre timer, synlig ordbank.' },
@@ -127,7 +127,7 @@ export const sv: LocaleContent = {
   sections: { builtFor: 'Byggd för unga engelskinlärare.', setLevelPerClass: 'Sätt nivån per klass.', ctaHeading: 'Fem minuter kvar?', ctaSubtitle: 'Kör en runda med korta ord.', ctaPrimaryButtonLabel: '▶ Starta lågstadielek', ctaSecondaryButtonLabel: 'Tillbaka till utbildning' },
   faqs: [
     { q: 'Vilka engelsklekar funkar i lågstadiet?', a: 'Korta, tidsatta bokstavsplaner. Barnen hittar CVC-ord, färger och klassrumsföremål på en delad plan medan du håller rundans längd. Para med en uppvärmning utan enhet så att den som fortfarande läser långsamt inte låses till skärmen.' },
-    { q: 'Behöver barnen ett konto?', a: 'Nej. De går med med en sexteckenskod. Kontona stannar hos läraren. Gratisskiktet täcker 3 klasser à 50.' },
+    { q: 'Behöver barnen ett konto?', a: 'Nej. De går med med en sexteckenskod. Kontona stannar hos läraren. Lärare får 7 dagar gratis med kort, sedan $9 i månaden.' },
     { q: 'Kan jag använda min foniklista?', a: 'Ja. Klistra veckans grafem eller läsord. Liverundor ger fortfarande poäng för varje riktigt engelskt ord ordboken känner.' },
     { q: 'Hur håller jag ett blandat år 3 tillsammans?', a: 'En delad plan, tre nivåer. Stöd ser en ordbank; Utmaning jagar längre ord på samma rutnät. Ingen skickas till ett annat rum.' },
     { q: 'Är det bara på engelska?', a: 'Gränssnittet kan stanna på svenska, spanska, hebreiska, japanska eller ryska medan rundan bedöms på engelska. Hebreiska är höger-till-vänster, inklusive planen.' },

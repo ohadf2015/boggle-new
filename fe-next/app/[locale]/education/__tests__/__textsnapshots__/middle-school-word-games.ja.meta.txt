@@ -1,6 +1,6 @@
 {
   "title": "中学生向けの言葉ゲーム | 語彙学習",
-  "description": "中学校(中1-中3)の教室向け無料言葉ゲーム。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。",
+  "description": "中学校(中1-中3)の教室向け言葉ゲーム。生徒は無料。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。",
   "keywords": [
     "中学生向けの言葉ゲーム",
     "語彙学習ゲーム",
@@ -43,7 +43,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/middle-school-word-games"
   },
   "ogTitle": "中学生向けの言葉ゲーム | 語彙学習",
-  "ogDescription": "中学校(中1-中3)の教室向け無料言葉ゲーム。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。",
+  "ogDescription": "中学校(中1-中3)の教室向け言葉ゲーム。生徒は無料。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。",
   "ogLocale": "ja_JP",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/ja/education/middle-school-word-games",
@@ -57,7 +57,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "中学生向けの言葉ゲーム | 語彙学習",
-  "twDescription": "中学校(中1-中3)の教室向け無料言葉ゲーム。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。",
+  "twDescription": "中学校(中1-中3)の教室向け言葉ゲーム。生徒は無料。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-ja.webp"
   ]

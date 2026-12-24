@@ -1,6 +1,6 @@
 {
   "title": "Aktiviteter sista veckan — Ordspel",
-  "description": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. Gratis att börja.",
+  "description": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. 7 dagar gratis, sedan $9/mån.",
   "keywords": [
     "aktiviteter sista veckan",
     "skolavslutning spel",
@@ -41,7 +41,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/end-of-year-classroom-activities"
   },
   "ogTitle": "Aktiviteter sista veckan — Ordspel",
-  "ogDescription": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. Gratis att börja.",
+  "ogDescription": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. 7 dagar gratis, sedan $9/mån.",
   "ogLocale": "sv_SE",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/sv/education/end-of-year-classroom-activities",
@@ -55,7 +55,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Aktiviteter sista veckan — Ordspel",
-  "twDescription": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. Gratis att börja.",
+  "twDescription": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. 7 dagar gratis, sedan $9/mån.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-sv.webp"
   ]

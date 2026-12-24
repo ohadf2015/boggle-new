@@ -94,9 +94,9 @@ describe('ReportPdfExportButton', () => {
     );
   });
 
-  it('never trialed: the 14-day trial, straight to checkout in a new tab', async () => {
+  it('never trialed: the 7-day trial, straight to checkout in a new tab', async () => {
     render(<ReportPdfExportButton language="en" summary={summary} players={players} />);
-    expect(screen.getByTestId('report-pdf-offer')).toHaveTextContent(/14-day/);
+    expect(screen.getByTestId('report-pdf-offer')).toHaveTextContent(/7-day/);
     fireEvent.click(screen.getByTestId('report-pdf-export'));
     expect(reports.reportProOfferClick).toHaveBeenCalledWith(expect.objectContaining({ placement: 'results_report_pdf', offer: 'trial', format: 'report_button' }));
     await waitFor(() => expect(tab.location.href).toBe('https://polar.example/checkout'));
@@ -111,7 +111,7 @@ describe('ReportPdfExportButton', () => {
     expect(screen.getByTestId('report-pdf-locked')).toHaveAttribute('data-offer', 'keep_after_trial');
     const offer = screen.getByTestId('report-pdf-offer');
     expect(offer).toHaveTextContent(/Keep Teacher Pro after/i);
-    expect(offer).not.toHaveTextContent(/14-day|Start your/);
+    expect(offer).not.toHaveTextContent(/7-day|Start your/);
     fireEvent.click(screen.getByTestId('report-pdf-export'));
     await waitFor(() => expect(checkout.postTeacherProCheckout).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ trial: true })));
   });
@@ -122,7 +122,7 @@ describe('ReportPdfExportButton', () => {
     expect(screen.getByTestId('report-pdf-locked')).toHaveAttribute('data-offer', 'paid');
     const offer = screen.getByTestId('report-pdf-offer');
     expect(offer).toHaveTextContent('$9');
-    expect(offer).not.toHaveTextContent(/14-day|free trial/i);
+    expect(offer).not.toHaveTextContent(/7-day|free trial/i);
     fireEvent.click(screen.getByTestId('report-pdf-export'));
     await waitFor(() => expect(checkout.postTeacherProCheckout).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ trial: false })));
   });

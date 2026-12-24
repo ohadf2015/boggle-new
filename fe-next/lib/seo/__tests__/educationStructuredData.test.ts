@@ -50,6 +50,7 @@ describe('educationStructuredData — canonical domain', () => {
     expect(schema.isAccessibleForFree).toBe(true);
     expect(schema.offers).toMatchObject({
       '@type': 'Offer',
+      category: 'Partially Free',
       price: '0',
       priceCurrency: 'USD',
     });

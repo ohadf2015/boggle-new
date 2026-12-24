@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/en/education/indoor-recess-games#resource",
   "name": "Indoor Recess Games for Classrooms | LexiClash",
-  "description": "LexiClash runs free word games on any browser—projector, tablet, or phone—with whole-class multiplayer, no student emails, and a structured 20-minute play block. Teachers control the room in real time and can teach right alongside students, perfect for indoors with a full class.",
+  "description": "LexiClash runs word games on any browser—projector, tablet, or phone—with whole-class multiplayer, no student emails, and a structured 20-minute play block. Teachers control the room in real time and can teach right alongside students, perfect for indoors with a full class. Students play free; teachers get 7 days free with a card, then $9 a month.",
   "url": "https://www.lexiclash.live/en/education/indoor-recess-games",
   "inLanguage": "en",
   "learningResourceType": "Activity",

@@ -9,7 +9,8 @@ const VARIANTS = {
     trialExpiresAt: new Date(Date.now() + 14 * DAY).toISOString(),
     message: 'Great to have your school on board.\nShout if the projector view gives you any trouble.',
   }),
-  noTrial: () => ({ trialExpiresAt: null, message: undefined }),
+  newTeacher: () => ({ trialExpiresAt: null, message: undefined }),
+  keepsFreePlan: () => ({ trialExpiresAt: null, message: undefined, keepsFreePlan: true }),
   trialEnded: () => ({ trialExpiresAt: new Date(Date.now() - DAY).toISOString(), message: undefined }),
 } as const;
 

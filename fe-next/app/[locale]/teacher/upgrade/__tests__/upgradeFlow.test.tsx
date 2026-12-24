@@ -70,7 +70,7 @@ beforeEach(() => {
   search = '';
   auth.user = null;
   auth.loading = false;
-  Object.assign(pro, { hasPro: false, loading: false, trialUsed: false, known: false });
+  Object.assign(pro, { hasPro: false, loading: false, trialUsed: false, known: false, planAccess: null });
   fetchMock.mockReset();
   toastError.mockReset();
   toastPlain.mockReset();
@@ -135,7 +135,7 @@ describe('upgrade page — logged-out visitor', () => {
 });
 
 describe('upgrade page — before auth resolves (server render / first paint)', () => {
-  it('leads with the 14-day trial badge and CTA, like a logged-out visitor, without claiming a plan', () => {
+  it('leads with the trial badge and CTA, like a logged-out visitor, without claiming a plan', () => {
     auth.loading = true;
     render(<PageClient />);
     expect(screen.getByTestId('pricing-trial-cta')).toBeInTheDocument();
@@ -160,7 +160,7 @@ describe('upgrade page — before auth resolves (server render / first paint)', 
     expect(screen.getByTestId('pricing-trial-cta')).toBeInTheDocument();
     auth.loading = false;
     auth.user = { id: 't1' };
-    Object.assign(pro, { known: true, trialUsed: true });
+    Object.assign(pro, { known: true, trialUsed: true, planAccess: 'kept_free' });
     rerender(<PageClient />);
     expect(screen.queryByTestId('pricing-trial-cta')).not.toBeInTheDocument();
     expect(screen.getByText('eg2Pro.plans.recommended')).toBeInTheDocument();
@@ -188,7 +188,7 @@ describe('upgrade page — signed-in teachers', () => {
 
   it('hides the trial from a teacher who already used it', () => {
     auth.user = { id: 't1' };
-    Object.assign(pro, { known: true, trialUsed: true });
+    Object.assign(pro, { known: true, trialUsed: true, planAccess: 'kept_free' });
     render(<PageClient />);
     expect(screen.getByTestId('pricing-free-current')).toBeInTheDocument();
     expect(screen.queryByTestId('pricing-trial-cta')).not.toBeInTheDocument();
@@ -196,7 +196,7 @@ describe('upgrade page — signed-in teachers', () => {
 
   it('does not resume a trial checkout for an account whose trial is used up', async () => {
     auth.user = { id: 't1' };
-    Object.assign(pro, { known: true, trialUsed: true });
+    Object.assign(pro, { known: true, trialUsed: true, planAccess: 'kept_free' });
     consumeIntent.mockReturnValue(true);
     consumeTrial.mockReturnValue(true);
     await act(async () => { render(<PageClient />); });

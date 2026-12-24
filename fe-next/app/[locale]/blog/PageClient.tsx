@@ -17,11 +17,11 @@ import { blogPostsContent, getSortedBlogPosts, type BlogPost } from '@/lib/blog/
 // posts are a natural audience for the classroom tools, and this page had no
 // internal link to /education at all.
 const educationCta: Record<string, string> = {
-  en: 'Teaching a class? Try our free classroom word games',
-  he: 'מלמדים כיתה? נסו את משחקי המילים החינמיים לכיתה',
-  sv: 'Undervisar du en klass? Prova våra gratis ordspel för klassrummet',
-  ja: '授業で使いたい先生へ — 無料のクラス向けワードゲームはこちら',
-  es: '¿Enseñas en un aula? Prueba nuestros juegos de palabras gratuitos para la clase',
+  en: 'Teaching a class? Try our classroom word games',
+  he: 'מלמדים כיתה? נסו את משחקי המילים שלנו לכיתה',
+  sv: 'Undervisar du en klass? Prova våra ordspel för klassrummet',
+  ja: '授業で使いたい先生へ。クラス向けワードゲームはこちら',
+  es: '¿Enseñas en un aula? Prueba nuestros juegos de palabras para la clase',
 };
 
 const CARD =

@@ -104,13 +104,13 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   en: {
     metaTitle: 'Vocabulary Games Online Free for Classrooms | LexiClash',
     metaDescription:
-      'Vocabulary games online free. Run a live multiplayer round on your own word lists, or a 1v1 duel. Six languages, any browser, students never create an account.',
+      'Vocabulary games online free for students. Run a live multiplayer round on your own word lists, or a 1v1 duel. Six languages, any browser, students never create an account.',
     ogTitle: 'Vocabulary Games Online Free',
     ogDescription:
-      'Vocabulary games online free for classrooms. Live multiplayer on your word lists, or a 1v1 duel. No student account.',
+      'Vocabulary games online free for students, built for classrooms. Live multiplayer on your word lists, or a 1v1 duel. No student account.',
     twitterDescription:
-      'Vocabulary games online free for classrooms. Live multiplayer, your word lists, six languages — no student account.',
-    heroTag: '★ For Teachers ★ Free to Start ★',
+      'Vocabulary games online free for students, built for classrooms. Live multiplayer, your word lists, six languages — no student account.',
+    heroTag: `★ For Teachers ★ ${P.days} Days Free ★`,
     heroH1: {
       line1: 'Free',
       highlight: 'Vocabulary',
@@ -119,7 +119,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       'The classroom vocabulary game teachers actually use. Live multiplayer, your word lists, six languages — students join with a code, no sign-up.',
-    ctaSubLabel: 'Free · No student sign-up',
+    ctaSubLabel: `${P.days} days free with a card, then ${P.price}/mo · No student sign-up`,
     duelCta: { label: '⚔ Run a 1v1 Duel', note: 'Pair students head-to-head' },
     related: {
       label: 'Related education resources',
@@ -132,7 +132,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       'No student sign-up. Students join with a 6-character code, no email needed.',
       'Word-formation, not flashcards. Beats Quizlet for spelling + recall.',
       'Six languages with full dictionaries. ESL, Hebrew immersion, Spanish bilingual — all native.',
-      `Free: ${P.classes} classes of up to ${P.students} students. No ads in the classroom.`,
+      `Students always play free. Teachers: ${P.days} days free with a card, then ${P.price} a month. No ads in the classroom.`,
     ],
     depth: [
       {
@@ -151,8 +151,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
         answer:
           'One word list drives both halves of the lesson. The class plays a shared live board together, then each student drills the same words alone across seven practice modes. Three tiers — support, core, and challenge — decide which words each child sees in that solo practice.',
         points: [
-          `The free tier covers ${P.classes} classes of ${P.students} students each, and Teacher Pro at ${P.price}/month adds unlimited classes and the progress reports.`,
-          `${P.students} students is the technical ceiling for one live room, so the free cap and the engine agree rather than the paywall arriving first.`,
+          `Students always play free. The teacher side is ${P.days} days free with a card, then ${P.price} a month, with unlimited classes and the progress reports.`,
+          `One live game seats up to ${P.students} students, so a whole class fits.`,
           'Live controls during a round: pause and resume, plus thirty seconds, skip a word, and end the round.',
           'After the round the results screen shows the words the class missed, and the shareable summary stays class-level.',
         ],
@@ -203,10 +203,10 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '📚', text: 'Upload your own curriculum word lists — any unit, any subject' },
       { icon: '🌍', text: 'Six languages: English, Hebrew (RTL), Spanish, Swedish, Japanese, Russian' },
       { icon: '📊', text: 'Teacher dashboard: per-student accuracy + missed-word patterns' },
-      { icon: '💸', text: `Free: ${P.classes} classes of up to ${P.students} students — Pro (${P.price}/mo) adds printable reports` },
+      { icon: '💸', text: `Students always play free. Teachers: ${P.days} days free with a card, then ${P.price} a month` },
     ],
     compareRows: [
-      ['Free tier (full features)', '✓', 'Limited', '✓ basic', 'Limited'],
+      ['Free plan for teachers', `${P.days} days free, then ${P.price}/mo`, 'Limited', '✓ basic', 'Limited'],
       ['Word-formation gameplay', '✓ Boggle/Wheel/Anagram', '✗ flashcards', '✗ templates', '✗ quizzes'],
       ['Live whole-class multiplayer', '✓', '✓ paid', '✗', '✓'],
       ['6 languages incl. RTL', '✓', '✗', '✗', '✗'],
@@ -279,13 +279,13 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   he: {
     metaTitle: 'משחקי אוצר מילים חינמיים בכיתה — ריבוי משתתפים חי, 6 שפות | LexiClash',
     metaDescription:
-      'משחקי אוצר מילים חינמיים לכיתה. ריבוי משתתפים חי בכיתה שלמה, דו־קרבות אוצר מילים 1v1, ורשימות מילים מהתוכנית. 6 שפות כולל עברית. כל דפדפן. חינם להתחלה.',
+      'משחקי אוצר מילים חינמיים לכיתה. ריבוי משתתפים חי בכיתה שלמה, דו־קרבות אוצר מילים 1v1, ורשימות מילים מהתוכנית. 6 שפות כולל עברית. כל דפדפן. למורים: 7 ימים חינם, ואז $9 לחודש.',
     ogTitle: 'משחקי אוצר מילים חינמיים לכיתה',
     ogDescription:
       'משחקי ריבוי משתתפים חיים למורים. אתגרים לכיתה שלמה, דו־קרבות 1v1, רשימות מילים משלכם, 6 שפות. חשבונות תלמידים תמיד חינמיים.',
     twitterDescription:
       'משחק אוצר המילים שמורים באמת משתמשים בו. ריבוי משתתפים חי, דו־קרבות, הרשימות שלכם, 6 שפות — חשבונות תלמידים חינמיים תמיד.',
-    heroTag: '★ למורים ★ חינם להתחלה ★',
+    heroTag: `★ למורים ★ ${P.days} ימים חינם ★`,
     heroH1: {
       line1: 'חינם',
       highlight: 'אוצר מילים',
@@ -294,7 +294,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       `משחק אוצר המילים שמורים באמת משתמשים בו. משחק חי לכל הכיתה, הרשימות שלכם, ${P.languages} שפות — התלמידים נכנסים עם קוד, בלי הרשמה.`,
-    ctaSubLabel: 'חינם · בלי הרשמה לתלמידים',
+    ctaSubLabel: `${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש · בלי הרשמה לתלמידים`,
     duelCta: { label: '⚔ הפעילו דו-קרב 1 על 1', note: 'שבצו תלמידים זה מול זה' },
     related: {
       label: 'משאבי הוראה נוספים',
@@ -307,7 +307,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       'בלי הרשמה לתלמידים. נכנסים עם קוד בן 6 תווים, בלי מייל.',
       'משחקי בניית מילים, לא כרטיסיות. עדיף מ־Quizlet לאיות ולזיכרון.',
       `${P.languages} שפות עם מילונים מלאים. ESL, הטמעת עברית, ספרדית דו־לשונית — הכל בשפת אם.`,
-      `כל הכיתה בחינם: ${P.classes} כיתות של עד ${P.students} תלמידים. Teacher Pro (${P.price}/חודש) מוסיף כיתות ללא הגבלה ודוחות.`,
+      `תלמידים תמיד משחקים בחינם. מורים: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש.`,
     ],
     depth: [
       {
@@ -326,8 +326,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
         answer:
           'רשימת מילים אחת מזינה את שני חלקי השיעור. הכיתה משחקת יחד על לוח חי משותף, ואז כל תלמיד מתרגל את אותן מילים לבד בשבעה מצבי תרגול. שלוש רמות — תמיכה, ליבה ואתגר — קובעות אילו מילים כל ילד רואה בתרגול העצמאי.',
         points: [
-          `המסלול החינמי כולל ${P.classes} כיתות עם ${P.students} תלמידים בכל אחת, ו-Teacher Pro ב-${P.price} לחודש מוסיף כיתות ללא הגבלה ואת דוחות ההתקדמות.`,
-          `${P.students} תלמידים הם התקרה הטכנית של חדר חי אחד, כך שהמגבלה החינמית והמנוע מסכימים.`,
+          `תלמידים תמיד משחקים בחינם. בצד של המורה: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש, עם כיתות ללא הגבלה ודוחות התקדמות.`,
+          `במשחק חי אחד יש מקום לעד ${P.students} תלמידים, כך שכיתה שלמה נכנסת.`,
           'שליטה חיה במהלך סיבוב: השהיה והמשך, תוספת שלושים שניות, דילוג על מילה וסיום הסיבוב.',
           'בתום הסיבוב מסך התוצאות מציג את המילים שהכיתה פספסה, והסיכום לשיתוף נשאר ברמת הכיתה.',
         ],
@@ -378,10 +378,10 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '📚', text: 'העלו את רשימות המילים שלכם — כל יחידה, כל מקצוע' },
       { icon: '🌍', text: `${P.languages} שפות: אנגלית, עברית (RTL), ספרדית, שוודית, יפנית, רוסית` },
       { icon: '📊', text: 'לוח מורה: דיוק לכל תלמיד + אנליטיקה של מילים קשות' },
-      { icon: '💸', text: `חינם: ${P.classes} כיתות של עד ${P.students} תלמידים. Teacher Pro (${P.price}/חודש) מוסיף דוחות` },
+      { icon: '💸', text: `תלמידים תמיד משחקים בחינם. מורים: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש` },
     ],
     compareRows: [
-      ['כל התכונות בחינם', '✓', 'מוגבל', '✓ בסיסי', 'מוגבל'],
+      ['תוכנית חינמית למורים', `${P.days} ימים חינם, ואז ${P.price} לחודש`, 'מוגבל', '✓ בסיסי', 'מוגבל'],
       ['משחקי יצירת מילים', '✓ Boggle/Wheel/Anagram', '✗ כרטיסיות', '✗ תבניות', '✗ חידונים'],
       ['ריבוי משתתפים חי', '✓', '✓ בתשלום', '✗', '✓'],
       ['6 שפות + RTL', '✓', '✗', '✗', '✗'],
@@ -454,13 +454,13 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   es: {
     metaTitle: 'Juegos de vocabulario gratis para el aula — Multijugador en vivo, 6 idiomas | LexiClash',
     metaDescription:
-      'Juegos de vocabulario gratis para la clase. Multijugador en vivo, duelos de vocabulario 1v1, tus listas de palabras. 6 idiomas incl. hebreo y ruso. Cualquier navegador. Gratis para empezar.',
+      'Juegos de vocabulario gratis para la clase. Multijugador en vivo, duelos de vocabulario 1v1, tus listas de palabras. 6 idiomas incl. hebreo y ruso. Cualquier navegador. Docentes: 7 días gratis, después $9/mes.',
     ogTitle: 'Juegos de vocabulario gratis para el aula',
     ogDescription:
       'Juegos de vocabulario en vivo para maestros. Desafíos para toda la clase, duelos 1v1, tus listas, 6 idiomas. Cuentas de estudiantes gratis para empezar.',
     twitterDescription:
       'El juego de vocabulario que los maestros usan. Multijugador en vivo, duelos, tus listas, 6 idiomas — cuentas de estudiantes gratis para empezar.',
-    heroTag: '★ Para Maestros ★ Gratis Siempre ★',
+    heroTag: `★ Para Maestros ★ ${P.days} Días Gratis ★`,
     heroH1: {
       line1: 'Juegos de',
       highlight: 'vocabulario',
@@ -469,7 +469,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       `El juego de vocabulario que los maestros usan. Multijugador en vivo, tus listas, ${P.languages} idiomas — el alumnado entra con un código, sin registro.`,
-    ctaSubLabel: 'Gratis · Sin registro de estudiantes',
+    ctaSubLabel: `${P.days} días gratis con tarjeta, después ${P.price}/mes · Sin registro de estudiantes`,
     duelCta: { label: '⚔ Iniciar un duelo 1 vs 1', note: 'Enfrenta a los estudiantes de a dos' },
     related: {
       label: 'Recursos educativos relacionados',
@@ -482,7 +482,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       'Sin registro de estudiantes. Entran con un código de 6 caracteres, sin correo.',
       'Formar palabras, no tarjetas. Mejor que Quizlet para ortografía y memoria.',
       `${P.languages} idiomas con diccionarios completos. ESL, inmersión hebraica, bilingüe español — todo nativo.`,
-      `Toda tu clase gratis: ${P.classes} clases de hasta ${P.students}. Pro (${P.price}/mes) añade informes.`,
+      `El alumnado siempre juega gratis. Docentes: ${P.days} días gratis con tarjeta y después ${P.price} al mes.`,
     ],
     depth: [
       {
@@ -501,8 +501,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
         answer:
           'Una sola lista alimenta las dos mitades de la clase. El grupo juega junto en un tablero en vivo y después cada estudiante practica esas mismas palabras a solas en siete modos. Tres niveles — apoyo, base y desafío — deciden qué palabras ve cada niño en esa práctica individual.',
         points: [
-          `El plan gratuito cubre ${P.classes} clases de ${P.students} estudiantes cada una, y Teacher Pro por ${P.price}/mes añade clases ilimitadas y los informes de progreso.`,
-          `${P.students} estudiantes es el techo técnico de una sala en vivo, así que el límite gratuito y el motor coinciden.`,
+          `El alumnado siempre juega gratis. Para el docente: ${P.days} días gratis con tarjeta y después ${P.price} al mes, con clases ilimitadas y los informes de progreso.`,
+          `En una partida en vivo caben hasta ${P.students} estudiantes, así que entra una clase entera.`,
           'Controles en vivo durante la ronda: pausar y reanudar, treinta segundos más, saltar una palabra y terminar la ronda.',
           'Al terminar, la pantalla de resultados muestra las palabras que la clase falló, y el resumen para compartir se queda a nivel de clase.',
         ],
@@ -553,10 +553,10 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '📚', text: 'Carga tus listas — cualquier unidad, cualquier materia' },
       { icon: '🌍', text: `${P.languages} idiomas: inglés, hebreo (RTL), español, sueco, japonés, ruso` },
       { icon: '📊', text: 'Panel de maestro: precisión por alumno + palabras difíciles' },
-      { icon: '💸', text: `Gratis: ${P.classes} clases de hasta ${P.students} alumnos. Pro (${P.price}/mes) añade informes` },
+      { icon: '💸', text: `El alumnado siempre juega gratis. Docentes: ${P.days} días gratis con tarjeta y después ${P.price} al mes` },
     ],
     compareRows: [
-      ['Todo gratis', '✓', 'Limitado', '✓ básico', 'Limitado'],
+      ['Plan gratuito para docentes', `${P.days} días gratis, después ${P.price}/mes`, 'Limitado', '✓ básico', 'Limitado'],
       ['Juegos de palabras', '✓ Boggle/Wheel/Anagrama', '✗ tarjetas', '✗ plantillas', '✗ cuestionarios'],
       ['Multijugador', '✓', '✓ pago', '✗', '✓'],
       ['6 idiomas + RTL', '✓', '✗', '✗', '✗'],
@@ -629,13 +629,13 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   sv: {
     metaTitle: 'Gratis ordförråd spel för klassrummet — Live multiplayer, 6 språk | LexiClash',
     metaDescription:
-      'Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Gratis att börja.',
+      'Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Lärare: 7 dagar gratis, sedan $9/mån.',
     ogTitle: 'Gratis ordförråd spel för klassrummet',
     ogDescription:
       'Live multiplayer ordförråd spel för lärare. Helklassutmaningar, 1v1 dueller, dina ordlistor, 6 språk. Studentkonton alltid gratis.',
     twitterDescription:
       'Ordförråds spelet som lärare faktiskt använder. Live multiplayer, dueller, dina ordlistor, 6 språk — studentkonton alltid gratis.',
-    heroTag: '★ För Lärare ★ Gratis Att Börja ★',
+    heroTag: `★ För Lärare ★ ${P.days} Dagar Gratis ★`,
     heroH1: {
       line1: 'Ordspel och',
       highlight: 'glosträning',
@@ -644,7 +644,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       `Ordförrådsspelet som lärare använder. Live multiplayer, dina ordlistor, ${P.languages} språk — eleverna ansluter med en kod, utan registrering.`,
-    ctaSubLabel: 'Gratis · Ingen elevregistrering',
+    ctaSubLabel: `${P.days} dagar gratis med kort, sedan ${P.price}/mån · Ingen elevregistrering`,
     duelCta: { label: '⚔ Kör en 1-mot-1-duell', note: 'Ställ elever mot varandra' },
     related: {
       label: 'Relaterade lärarresurser',
@@ -657,7 +657,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       'Ingen elevregistrering. Eleverna ansluter med en kod på 6 tecken, utan mejl.',
       'Ordbildning, inte flashkort. Bättre än Quizlet för stavning och minne.',
       `${P.languages} språk med kompletta ordböcker. ESL, hebreisk nedsänkning, spansk tvåspråkig — allt modersmål.`,
-      `Hela klassen gratis: ${P.classes} klasser med upp till ${P.students} elever. Teacher Pro (${P.price}/månad) lägger till obegränsade klasser och rapporter.`,
+      `Eleverna spelar alltid gratis. Lärare: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden.`,
     ],
     depth: [
       {
@@ -676,8 +676,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
         answer:
           'En enda ordlista driver lektionens båda halvor. Klassen spelar tillsammans på ett delat direktbräde, och sedan övar varje elev samma ord på egen hand i sju övningslägen. Tre nivåer — stöd, bas och utmaning — avgör vilka ord varje barn möter i den egna övningen.',
         points: [
-          `Gratisplanen täcker ${P.classes} klasser med ${P.students} elever vardera, och Teacher Pro för ${P.price}/månad lägger till obegränsade klasser och rapporterna.`,
-          `${P.students} elever är det tekniska taket för ett direktrum, så gratisgränsen och motorn är överens.`,
+          `Eleverna spelar alltid gratis. För läraren: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden, med obegränsat antal klasser och framstegsrapporter.`,
+          `Ett livespel rymmer upp till ${P.students} elever, så hela klassen får plats.`,
           'Direktkontroller under rundan: pausa och återuppta, trettio sekunder till, hoppa över ett ord och avsluta rundan.',
           'Efter rundan visar resultatskärmen orden klassen missade, och sammanfattningen som delas stannar på klassnivå.',
         ],
@@ -728,10 +728,10 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '📚', text: 'Dina ordlistor — vilken enhet, vilket ämne som helst' },
       { icon: '🌍', text: `${P.languages} språk: engelska, hebreiska (RTL), spanska, svenska, japanska, ryska` },
       { icon: '📊', text: 'Lärarpanel: precision per elev + vilka ord som är svåra' },
-      { icon: '💸', text: `Gratis: ${P.classes} klasser med upp till ${P.students} elever — Pro (${P.price}/mån) ger utskrivbara rapporter` },
+      { icon: '💸', text: `Eleverna spelar alltid gratis. Lärare: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden` },
     ],
     compareRows: [
-      ['Gratisplan (fulla funktioner)', '✓', 'Begränsad', '✓ grund', 'Begränsad'],
+      ['Gratisplan för lärare', `${P.days} dagar gratis, sedan ${P.price}/mån`, 'Begränsad', '✓ grund', 'Begränsad'],
       ['Ordbildningsspel', '✓ Boggle/Wheel/Anagram', '✗ kort', '✗ mallar', '✗ quiz'],
       ['Live multiplayer', '✓', '✓ betald', '✗', '✓'],
       ['6 språk + RTL', '✓', '✗', '✗', '✗'],
@@ -804,13 +804,13 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   ja: {
     metaTitle: '無料の教室向け語彙ゲーム — ライブマルチプレイヤー、6言語 | LexiClash',
     metaDescription:
-      '無料で使える教室向けの語彙ゲーム。ライブマルチプレイヤー、1v1デュエル、自分の単語リスト。英語、スペイン語、ヘブライ語、スウェーデン語、日本語、ロシア語の6言語に対応。どのブラウザでも動作。無料で始められます。',
+      '無料で使える教室向けの語彙ゲーム。ライブマルチプレイヤー、1v1デュエル、自分の単語リスト。英語、スペイン語、ヘブライ語、スウェーデン語、日本語、ロシア語の6言語に対応。どのブラウザでも動作。先生は7日間無料、その後は月$9。',
     ogTitle: '無料の教室向け語彙ゲーム',
     ogDescription:
       '先生向けのライブ語彙ゲーム。クラス全体チャレンジ、1v1デュエル、自分の単語リスト、6言語。学生アカウントはいつも無料。',
     twitterDescription:
       '先生が実際に使う教室向け語彙ゲーム。ライブマルチプレイヤー、デュエル、あなたのリスト、6言語 — 学生アカウントはいつも無料。',
-    heroTag: '★ 先生向け ★ 無料で開始 ★',
+    heroTag: `★ 先生向け ★ ${P.days}日間無料 ★`,
     heroH1: {
       line1: '無料の',
       highlight: '語彙',
@@ -818,8 +818,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       line3: '生徒の登録は不要。',
     },
     heroSubtitle:
-      `クラスルームでそのまま使える、先生のための無料の語彙ゲームです。ライブマルチプレイヤーで自分の単語リストを使え、${P.languages}言語に対応。生徒はコードで参加でき、登録はいりません。参加リンクは Google Classroom にも貼れます。`,
-    ctaSubLabel: '無料 · 生徒の登録不要',
+      `クラスルームでそのまま使える、先生のための語彙ゲームです。生徒はいつも無料。ライブマルチプレイヤーで自分の単語リストを使え、${P.languages}言語に対応。生徒はコードで参加でき、登録はいりません。参加リンクは Google Classroom にも貼れます。`,
+    ctaSubLabel: `カード登録で${P.days}日間無料、その後は月${P.price} · 生徒の登録不要`,
     duelCta: { label: '⚔ 1対1のデュエルを開始', note: '生徒どうしを対戦させる' },
     related: {
       label: '関連する教育リソース',
@@ -832,7 +832,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       '生徒の登録は不要。6文字のコードで参加でき、メールもいりません。',
       '単語を作るゲーム。フラッシュカードじゃない。スペリングと記憶で Quizlet より優れている。',
       `${P.languages}言語、完全な辞書付き。ESL、ヘブライ語コース、スペイン語バイリンガル — すべてネイティブ。`,
-      `無料プランは${P.classes}クラス・各${P.students}人まで。クラス全員が参加できます。授業中に広告は出ません。`,
+      `生徒はいつでも無料。先生はカード登録で${P.days}日間無料、その後は月${P.price}。授業中に広告は出ません。`,
     ],
     depth: [
       {
@@ -851,8 +851,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
         answer:
           '1つの単語リストが授業の両方の場面を動かします。クラスは共有のライブ盤で一緒に遊び、そのあと各生徒が同じ単語を7つの練習モードで一人で練習します。サポート・コア・チャレンジの3段階が、その生徒が個人練習で出会う単語を決めます。',
         points: [
-          `無料プランは${P.classes}クラス・各クラス${P.students}人まで。Teacher Pro（月${P.price}）でクラス数が無制限になり、進捗レポートが加わります。`,
-          `1つのライブルームの技術的な上限が${P.students}人で、無料プランの上限はそれに合わせてあります。`,
+          `生徒はいつでも無料です。先生はカード登録で${P.days}日間無料、その後は月${P.price}で、クラス数無制限と進捗レポートが使えます。`,
+          `1つのライブゲームに最大${P.students}人が入れるので、クラス全員で遊べます。`,
           'ラウンド中の操作は4つ：一時停止と再開、30秒追加、単語をスキップ、ラウンド終了。',
           'ラウンド後、結果画面にクラスが取りこぼした単語が表示されます。共有用のまとめはクラス単位で、生徒名は含みません。',
         ],
@@ -903,10 +903,10 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '📚', text: 'あなたの単語リスト — どの単元、どの科目でも' },
       { icon: '🌍', text: `${P.languages}言語：英語、ヘブライ語（RTL）、スペイン語、スウェーデン語、日本語、ロシア語` },
       { icon: '📊', text: '先生用ダッシュボード：生徒ごとの成績 + 苦手な単語がわかる' },
-      { icon: '💸', text: `無料プランは${P.classes}クラス・各${P.students}人 — Teacher Pro（月${P.price}）でレポート追加` },
+      { icon: '💸', text: `生徒はいつでも無料。先生はカード登録で${P.days}日間無料、その後は月${P.price}` },
     ],
     compareRows: [
-      ['無料プランあり', '✓', '限定的', '✓ 基本', '限定的'],
+      ['先生向け無料プラン', `${P.days}日間無料、その後は月${P.price}`, '限定的', '✓ 基本', '限定的'],
       ['単語ゲーム', '✓ Boggle/Wheel/Anagram', '✗ カード', '✗ テンプレート', '✗ クイズ'],
       ['ライブマルチプレイヤー', '✓', '✓ 有料', '✗', '✓'],
       [`${P.languages}言語 + RTL`, '✓', '✗', '✗', '✗'],
@@ -979,13 +979,13 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
   ru: {
     metaTitle: 'Бесплатные словарные игры для класса — Живой мультиплеер, 6 языков | LexiClash',
     metaDescription:
-      'Бесплатные словарные игры для класса. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Бесплатный старт.',
+      'Бесплатные словарные игры для класса. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Учителю: 7 дней бесплатно, затем $9/мес.',
     ogTitle: 'Бесплатные словарные игры для класса',
     ogDescription:
       'Живые словарные игры для учителей. Конкурсы для целого класса, дуэли 1v1, ваши списки, 6 языков. Ученические аккаунты бесплатны.',
     twitterDescription:
       'Словарная игра, которую действительно используют учителя. Живой мультиплеер, дуэли, ваши списки, 6 языков — ученические аккаунты бесплатны.',
-    heroTag: '★ Для учителей ★ Бесплатный старт ★',
+    heroTag: `★ Для учителей ★ ${P.days} дней бесплатно ★`,
     heroH1: {
       line1: 'Бесплатные',
       highlight: 'словарные',
@@ -994,7 +994,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       `Словарная игра, которую действительно используют учителя. Живой мультиплеер, ваши списки, ${P.languages} языков — ученики входят по коду, без регистрации.`,
-    ctaSubLabel: 'Бесплатно · Без регистрации учеников',
+    ctaSubLabel: `${P.days} дней бесплатно с картой, затем ${P.price}/мес. · Без регистрации учеников`,
     duelCta: { label: '⚔ Запустить дуэль 1 на 1', note: 'Ставьте учеников друг против друга' },
     related: {
       label: 'Похожие материалы для учителей',
@@ -1007,7 +1007,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       'Без регистрации учеников. Вход по коду из 6 символов, без почты.',
       'Словообразование, не карточки. Лучше Quizlet для орфографии и запоминания.',
       `${P.languages} языков со скомплектованными словарями. ESL, иврит погружение, испанский билингвизм — всё на родном языке.`,
-      `Бесплатно: ${P.classes} класса по ${P.students} учеников. Без рекламы на уроке.`,
+      `Ученики всегда играют бесплатно. Учителю: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц. Без рекламы на уроке.`,
     ],
     depth: [
       {
@@ -1026,8 +1026,8 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
         answer:
           'Один список слов питает обе половины урока. Класс играет вместе на общей живой доске, а затем каждый ученик отрабатывает те же слова один в семи режимах практики. Три уровня — поддержка, база и вызов — решают, какие слова видит каждый ребёнок в этой практике.',
         points: [
-          `Бесплатный план — ${P.classes} класса по ${P.students} учеников в каждом, а Teacher Pro за ${P.price} в месяц добавляет неограниченные классы и отчёты о прогрессе.`,
-          `${P.students} учеников — технический потолок одной живой комнаты, поэтому бесплатный лимит и движок совпадают.`,
+          `Ученики всегда играют бесплатно. Для учителя: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц, с неограниченным числом классов и отчётами о прогрессе.`,
+          `В одной живой игре помещается до ${P.students} учеников, так что играет весь класс.`,
           'Управление во время раунда: пауза и продолжение, плюс тридцать секунд, пропуск слова и завершение раунда.',
           'После раунда экран результатов показывает слова, которые класс не нашёл, а сводка для обмена остаётся на уровне класса.',
         ],
@@ -1078,10 +1078,10 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       { icon: '📚', text: 'Загружайте свои списки — любая тема, любой предмет' },
       { icon: '🌍', text: `${P.languages} языков: английский, иврит (RTL), испанский, шведский, японский, русский` },
       { icon: '📊', text: 'Панель учителя: точность каждого ученика + анализ пропущенных слов' },
-      { icon: '💸', text: `Бесплатно: ${P.classes} класса до ${P.students} учеников — Pro (${P.price}/мес) добавляет печатные отчёты` },
+      { icon: '💸', text: `Ученики всегда играют бесплатно. Учителю: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц` },
     ],
     compareRows: [
-      ['Бесплатный план (полные функции)', '✓', 'Ограничено', '✓ базовое', 'Ограничено'],
+      ['Бесплатный план для учителя', `${P.days} дней бесплатно, затем ${P.price}/мес.`, 'Ограничено', '✓ базовое', 'Ограничено'],
       ['Словообразующие игры', '✓ Boggle/Wheel/Anagram', '✗ карточки', '✗ шаблоны', '✗ викторины'],
       ['Живой мультиплеер', '✓', '✓ платно', '✗', '✓'],
       ['6 языков + RTL', '✓', '✗', '✗', '✗'],

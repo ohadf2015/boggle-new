@@ -15,6 +15,7 @@
 
 import { createHmac, timingSafeEqual } from 'crypto'
 import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays'
+import { TEACHER_TRIAL_DAYS } from '@/lib/education/trial'
 import { buildCheckoutSuccessUrl } from '@/lib/education/checkoutReturn'
 
 // ---- Environment ----
@@ -143,7 +144,7 @@ export class PolarClient {
    *
    * `allowTrial` defaults off. A paid checkout must send `allow_trial: false`
    * so it does not inherit a product-level Polar trial. The trial path sends
-   * a 14-day day-interval and `metadata.trial: true`.
+   * a day-interval of TEACHER_PRO_TRIAL_DAYS and `metadata.trial: true`.
    *
    * The fallback success_url carries `checkout_id={CHECKOUT_ID}` — Polar
    * substitutes the real id on redirect, so the return beacon can attribute
@@ -176,8 +177,8 @@ export class PolarClient {
     returnPath?: string
     allowTrial?: boolean
     /**
-     * Polar trial length in days when `allowTrial`. Defaults to the standard 14; a teacher
-     * inside the free access window passes the days left in it (see polarTrialPlan).
+     * Polar trial length in days when `allowTrial`. Defaults to TEACHER_PRO_TRIAL_DAYS; a teacher
+     * inside an old free access window passes the days left in it, so the cap is that window's length (see polarTrialPlan).
      */
     trialDays?: number
     /** The teacher's browser PostHog id, so webhook events can join the browser person. */
@@ -189,7 +190,7 @@ export class PolarClient {
     const trial = allowTrial === true
     const trialLength =
       typeof trialDays === 'number' && Number.isFinite(trialDays)
-        ? Math.min(POLAR_PRO_TRIAL_DAYS, Math.max(1, Math.ceil(trialDays)))
+        ? Math.min(TEACHER_TRIAL_DAYS, Math.max(1, Math.ceil(trialDays)))
         : POLAR_PRO_TRIAL_DAYS
     const successLocale = locale ?? 'en'
     const payload = {
@@ -294,9 +295,8 @@ export class PolarClient {
   }
 
   /**
-   * Move a live Polar trial's end (PATCH /v1/subscriptions/{id} `trial_end`). Used once,
-   * when a trial teacher runs their first class game: the trial restarts as 14 days from
-   * then. Polar charges at the new end; no charge happens here.
+   * Move a live Polar trial's end (PATCH /v1/subscriptions/{id} `trial_end`), for the "one
+   * more month" offer. Polar charges at the new end; no charge happens here.
    */
   async setTrialEnd(subscriptionId: string, trialEndIso: string): Promise<void> {
     await this.request(`/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, {
@@ -308,6 +308,14 @@ export class PolarClient {
   /** Ends a subscription now (no renewal). A refund alone leaves it running in Polar. */
   async revokeSubscription(subscriptionId: string): Promise<void> {
     await this.request(`/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, { method: 'DELETE' })
+  }
+
+  /** Stops the next charge: the plan (or trial) runs to its end date and then ends. */
+  async cancelAtPeriodEnd(subscriptionId: string): Promise<void> {
+    await this.request(`/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ cancel_at_period_end: true }),
+    })
   }
 
   async resumeSubscription(subscriptionId: string): Promise<void> {

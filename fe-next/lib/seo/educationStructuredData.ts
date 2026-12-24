@@ -44,10 +44,10 @@ export function educationCourseJsonLd(args: { name: string; description: string;
     inLanguage: args.locale,
     isAccessibleForFree: true,
     // Google Course rich results flag a missing offers/hasCourseInstance pair
-    // as an error. The classroom games are free; Teacher Pro is a separate product.
+    // as an error. Self-paced play is free for anyone; a teacher-led class needs Teacher Pro.
     offers: {
       '@type': 'Offer',
-      category: 'Free',
+      category: 'Partially Free',
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',

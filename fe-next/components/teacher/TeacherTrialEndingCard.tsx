@@ -34,7 +34,7 @@ import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
  * Teacher Home card for the free access trial: days left and keep class reports
  * for $9/mo, linking to the Teacher Pro checkout. Placement `trial_ending_card`.
  * In-trial wording never offers a second trial; an ended trial goes straight
- * to $9/mo; a teacher who never had a trial gets the 14-day trial.
+ * to $9/mo; a teacher who never had a trial gets the card trial.
  *
  * The dashboard only mounts this for a live or ended access trial (PageClient).
  */

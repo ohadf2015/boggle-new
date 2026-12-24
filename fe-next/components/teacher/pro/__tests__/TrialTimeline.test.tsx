@@ -15,13 +15,13 @@ describe('TrialTimeline', () => {
     render(<TrialTimeline />);
     const steps = screen.getAllByRole('listitem').map((el) => el.textContent);
     expect(steps[0]).toContain('eg2Pro.timeline.today');
-    expect(steps[1]).toContain('eg2Pro.sample.inDays|13');
-    expect(steps[2]).toContain('eg2Pro.sample.inDays|14');
+    expect(steps[1]).toContain('eg2Pro.sample.inDays|6');
+    expect(steps[2]).toContain('eg2Pro.sample.inDays|7');
     expect(steps[2]).toContain('$9');
   });
 
   it('says how to opt out without paying', () => {
     render(<TrialTimeline />);
-    expect(screen.getByTestId('trial-opt-out')).toHaveTextContent('eg2Pro.timeline.optOut|14');
+    expect(screen.getByTestId('trial-opt-out')).toHaveTextContent('eg2Pro.timeline.optOut|7');
   });
 });

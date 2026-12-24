@@ -12,7 +12,8 @@ describe('english-games-elementary page', () => {
       const text = container.textContent || '';
 
       expect(text).toContain('Juegos de inglés para primaria');
-      expect(text).toContain('Gratis para empezar');
+      expect(text).toContain('Los docentes tienen 7 días gratis con tarjeta y después $9 al mes');
+      expect(text).not.toContain('Gratis para empezar');
       expect(text).not.toContain('English word games for elementary');
       expect(text).not.toContain('Built for young English learners');
     });

@@ -9,7 +9,7 @@
       "name": "Är LexiClash gratis för lärare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Gratisplanen kräver inget kort och har ingen tidsgräns: klassomfattande spel, alla 8 spellägen, alla sex språken, inga annonser och ingen inloggning för elever, för upp till 3 klasser med 50 elever vardera och 15 liveklasspel i månaden. Teacher Pro kostar $9/månad och lägger till statistik per klass, PDF/CSV-rapporter och obegränsat antal klasser. Det börjar med 14 dagars gratis provperiod: kort krävs, och sedan kostar det $9/mån om du inte avslutar."
+        "text": "De första 7 dagarna är gratis. Kort krävs för att börja, inget dras under gratisdagarna och vi mejlar dig dagen före den första betalningen. Sedan kostar Teacher Pro $9/månad tills du avslutar. Då ingår klassomfattande spel, alla 8 spellägen, alla sex språken, obegränsat antal klasser, läxor, statistik per klass och PDF/CSV-rapporter, utan annonser och utan inloggning för elever. Eleverna spelar alltid gratis, och du kan spela ett provspel innan du lägger till ett kort."
       }
     },
     {
@@ -41,7 +41,7 @@
       "name": "Hur börjar vi vår provperiod eller får en skolplan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Registrera dig som lärare för att starta din egen 14-dagars Teacher Pro-provperiod. Gäller det en hel skola eller avdelning? Fyll i formuläret på den här sidan med din roll, skola och hur många lärare som behöver Pro, så hör vi av oss med en offert ($49 per lärare och år, minst 5 lärare, faktura eller inköpsorder)."
+        "text": "Registrera dig som lärare och lägg till ett kort för att starta dina 7 gratisdagar av Teacher Pro (sedan $9/mån, avsluta när du vill). Gäller det en hel skola eller avdelning? Fyll i formuläret på den här sidan med din roll, skola och hur många lärare som behöver Pro, så hör vi av oss med en offert ($49 per lärare och år, minst 5 lärare, faktura eller inköpsorder)."
       }
     },
     {
@@ -49,7 +49,7 @@
       "name": "Hur skiljer sig detta från Kahoot, Gimkit eller Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Det är quiz-/flashcardverktyg som är engelskfokuserade. LexiClash är ett ordbyggande spel (inte flervalsfrågor), stöder sex språk inklusive hebreiska RTL, får plats för en hel klass på upp till 50 elever gratis, med 8 livelägen."
+        "text": "Det är quiz-/flashcardverktyg som är engelskfokuserade. LexiClash är ett ordbyggande spel (inte flervalsfrågor), stöder sex språk inklusive hebreiska RTL, rymmer en hel klass på upp till 50 elever, med 8 livelägen."
       }
     },
     {
@@ -85,7 +85,7 @@
   "@id": "https://www.lexiclash.live/sv/education#org",
   "name": "LexiClash Education",
   "url": "https://www.lexiclash.live/sv/education",
-  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Free tier for teachers: 3 classes of up to 50 students. Teacher Pro $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
+  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Students play free. Teachers get 7 days free with a card, then Teacher Pro is $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
   "audience": {
     "@type": "EducationalAudience",
     "educationalRole": "teacher"
@@ -100,15 +100,6 @@
   "offers": [
     {
       "@type": "Offer",
-      "name": "Teacher Free",
-      "price": 0,
-      "priceCurrency": "USD",
-      "category": "free",
-      "description": "Free tier for individual teachers, with no expiry: 3 classrooms of up to 50 students, custom word lists, live classroom games",
-      "availability": "https://schema.org/InStock"
-    },
-    {
-      "@type": "Offer",
       "name": "Teacher Pro",
       "price": 9,
       "priceCurrency": "USD",
@@ -119,7 +110,7 @@
         "unitText": "month"
       },
       "category": "paid",
-      "description": "Unlimited classrooms plus progress analytics, miss-gap homework and reteach tools",
+      "description": "Free for the first 7 days (card required), then $9/month until cancelled. Unlimited classrooms, live class games, progress analytics, miss-gap homework and reteach tools",
       "availability": "https://schema.org/InStock"
     },
     {
@@ -165,7 +156,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Gratis ordförråds- och ESL-ordspel för skolor",
+      "name": "Ordförråds- och ESL-ordspel för skolor",
       "item": "https://www.lexiclash.live/sv/education/for-schools"
     }
   ]

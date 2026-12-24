@@ -1,6 +1,6 @@
 {
   "title": "Ordspel för högstadiet | Ordförråd",
-  "description": "Gratis ordspel för högstadieklassrum (åk 7–9). Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
+  "description": "Ordspel för högstadieklassrum (åk 7–9), gratis för eleverna. Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
   "keywords": [
     "ordspel för högstadiet",
     "ordförrådsövningar högstadiet",
@@ -43,7 +43,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/middle-school-word-games"
   },
   "ogTitle": "Ordspel för högstadiet | Ordförråd",
-  "ogDescription": "Gratis ordspel för högstadieklassrum (åk 7–9). Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
+  "ogDescription": "Ordspel för högstadieklassrum (åk 7–9), gratis för eleverna. Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
   "ogLocale": "sv_SE",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/sv/education/middle-school-word-games",
@@ -57,7 +57,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Ordspel för högstadiet | Ordförråd",
-  "twDescription": "Gratis ordspel för högstadieklassrum (åk 7–9). Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
+  "twDescription": "Ordspel för högstadieklassrum (åk 7–9), gratis för eleverna. Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-sv.webp"
   ]

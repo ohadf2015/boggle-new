@@ -1,6 +1,6 @@
 {
   "title": "無料単語ゲーム — 先生向け、準備なし | LexiClash",
-  "description": "教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。無料で始められる。",
+  "description": "教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。7日間無料、その後は月$9。",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "無料単語ゲーム",
-  "twDescription": "無料ゲーム。リスト選んで、生徒がプレイ。ダッシュボード追跡。準備なし。",
+  "twDescription": "教室向けゲーム。リスト選んで、生徒がプレイ。ダッシュボード追跡。準備なし。",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-ja.webp"
   ]

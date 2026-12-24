@@ -5,6 +5,7 @@ import { polarTrialExpires } from '@/lib/education/polarTrial';
 import { getPolarClient } from '@/lib/polar';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { accessTrialExpiryAny, teacherRanClassGame } from '@/lib/education/accessTrialServer';
+import { teacherPlanAccess } from '@/lib/education/teacherPlanAccessServer';
 import { isWaitingForFirstClassGame } from '@/lib/education/classGameHistory';
 import { countClassGamesThisMonth } from '@/lib/education/liveGameCap';
 import { latestPendingCheckout, type PendingCheckoutEventRow } from '@/lib/education/pendingCheckout';
@@ -133,7 +134,7 @@ async function hasPolarTrialEvent(userId: string): Promise<boolean> {
  * Get the current subscription status and portal URL for the authenticated teacher
  *
  * Response:
- * - 200: { has_pro, tier, status, source, grant_expired, portal_url, current_period_end,
+ * - 200: { has_pro, plan_access ('pro' | 'kept_free' | 'needs_card' | null, see teacherPlanRule.ts), tier, status, source, grant_expired, portal_url, current_period_end,
  *          cancel_at_period_end, trial_expires, trial_used, access_trial_expires, access_trial_ended,
  *          access_trial_waiting (never ran a class game: the 14 days start at the first one),
  *          pending_checkout, pending_checkout_mode ('trial'|'paid'|null),
@@ -233,13 +234,16 @@ export async function GET(request: NextRequest) {
     // Free plan's monthly class games, for the lobby meter and cap card. Unknown (null) shows nothing.
     const liveGamesP: Promise<number | null> = subscription.has_pro ? Promise.resolve(null) : liveGamesThisMonth(user.id);
 
-    const [portalUrl, grant, trialUsed, access, pending, ranClassGame, liveGamesUsed] = await Promise.all([
-      portalUrlP, grantP, trialUsedP, accessP, pendingP, ranClassGameP, liveGamesP, recordActiveP,
+    const planAccessP = teacherPlanAccess(user.id, subscription);
+
+    const [portalUrl, grant, trialUsed, access, pending, ranClassGame, liveGamesUsed, planAccess] = await Promise.all([
+      portalUrlP, grantP, trialUsedP, accessP, pendingP, ranClassGameP, liveGamesP, planAccessP, recordActiveP,
     ]);
     const { accessTrialExpires, accessTrialEnded, accessTrialWaiting } = access;
 
     return NextResponse.json({
       has_pro: subscription.has_pro,
+      plan_access: planAccess,
       tier: subscription.tier,
       status: subscription.status,
       source: subscription.source,

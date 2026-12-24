@@ -78,7 +78,7 @@ const faqs = [
     },
     {
         q: 'Finns det ett klassrumsläge för lärare?',
-        a: 'Ja. LexiClash Education är gratis för lärare, ingen elevregistrering krävs. Bygg egna ordlistor från läroplanen, kör vokabulärduells, följ elevernas framsteg på en lärardashboard. Detta finns inte i Wordfeud. Lämpligt för svensktalande klassrum, ESL/SFI och språkundervisning.',
+        a: 'Ja. LexiClash Education kräver ingen elevregistrering och eleverna spelar alltid gratis. För lärare är det 7 dagar gratis med kort, sedan $9 i månaden. Bygg egna ordlistor från läroplanen, kör vokabulärduells, följ elevernas framsteg på en lärardashboard. Detta finns inte i Wordfeud. Lämpligt för svensktalande klassrum, ESL/SFI och språkundervisning.',
     },
     {
         q: 'Vad är skillnaden mellan Wordfeud, Alfapet och LexiClash?',
@@ -142,7 +142,7 @@ export default async function LexiClashVsWordfeudPage({ params }: PageProps) {
             ['Pris', 'Gratis (annonser)', 'Gratis (annonser)'],
             ['Pay-to-win', 'Nej', 'Powerups via köp finns'],
             ['Daglig utmaning', 'Ja (Wordle-stil + Daily Buzz)', 'Inte primärt'],
-            ['Klassrumsläge', 'Ja, gratis lärardashboard', 'Nej'],
+            ['Klassrumsläge', 'Ja, lärardashboard (7 dagar gratis, sedan $9/mån)', 'Nej'],
             ['Antal språk', '5 (EN, HE, SV, JA, ES)', 'Främst nordiska'],
             ['Hebrew RTL-stöd', 'Ja', 'Nej'],
           ]}

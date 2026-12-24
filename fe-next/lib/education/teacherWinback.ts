@@ -2,7 +2,7 @@
  * In-product recall for approved teachers who never started Teacher Pro.
  *
  * Since Nov 2026 approval does not stamp a cardless access window. The Polar
- * 14-day trial is the only trial, and these teachers had no dashboard ask
+ * card trial is the only trial, and these teachers had no dashboard ask
  * until they dismissed this one. A live trial, a used trial, or Pro already
  * paid is someone else's banner — never a second one.
  */

@@ -56,7 +56,7 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
   const [matrixOpen, setMatrixOpen] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
   const revealRef = useTeacherReveal<HTMLDivElement>(tab);
-  const { hasPro, loading: proLoading, status, source, trialUsed, known, portalUrl, refresh, trialExpires, periodEnd, cancelAtPeriodEnd, accessTrialExpires, accessTrialEnded, grant, ranClassGame } = useTeacherPro();
+  const { hasPro, loading: proLoading, status, source, trialUsed, known, portalUrl, refresh, trialExpires, periodEnd, cancelAtPeriodEnd, accessTrialExpires, accessTrialEnded, grant, ranClassGame, planAccess } = useTeacherPro();
 
   const offerTrial = known === true && !proLoading && polarTrialUx({
     hasPro,
@@ -274,6 +274,7 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
                   </p>
                 ) : (
                 <UpgradePlanCards
+                  keepsFreePlan={planAccess === 'kept_free'}
                   viewer={viewer}
                   freeFeatures={freeFeatures}
                   proFeatures={proFeatures}
@@ -341,7 +342,7 @@ export default function UpgradePricingPageClient({ hasSession = false, yearAvail
                     {t('eg2Pro.compareAll')}
                     <ChevronDown className={cn('size-5 shrink-0 transition-transform motion-reduce:transition-none', matrixOpen && 'rotate-180')} aria-hidden="true" />
                   </button>
-                  {matrixOpen ? <div className="mt-3"><PlanComparisonMatrix compact /></div> : null}
+                  {matrixOpen ? <div className="mt-3"><PlanComparisonMatrix compact keepsFreePlan={planAccess === 'kept_free'} /></div> : null}
                 </div>
               </div>
             ) : (

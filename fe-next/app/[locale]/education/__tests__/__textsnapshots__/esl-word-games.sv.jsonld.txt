@@ -148,7 +148,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

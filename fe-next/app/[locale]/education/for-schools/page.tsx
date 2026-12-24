@@ -10,6 +10,7 @@ import {
   educationFaqJsonLd,
   educationProviderNode,
 } from '@/lib/seo/educationLanding';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { educationPageLabel } from '@/lib/seo/educationPageLinks';
 import {
   CompareTable,
@@ -85,15 +86,13 @@ export default async function Page({ params }: PageProps) {
     // Locale-aware @id/url — this node used to name the English org on every build.
     ...educationProviderNode(locale),
     description:
-      'Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Free tier for teachers: 3 classes of up to 50 students. Teacher Pro $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).',
+      `Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Students play free. Teachers get ${TEACHER_PRO_TRIAL_DAYS} days free with a card, then Teacher Pro is $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).`,
     audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' },
     areaServed: ['US', 'IL', 'SE', 'JP', 'ES'],
     offers: [
-      // The free tier is a tier, not a trial: lib/education/freeTierLimits.ts enforces
-      // 3 classes of 50 students with no expiry. Advertising a 30-day trial in schema
-      // understated the free plan and contradicted every other surface.
-      { '@type': 'Offer', name: 'Teacher Free', price: 0, priceCurrency: 'USD', category: 'free', description: 'Free tier for individual teachers, with no expiry: 3 classrooms of up to 50 students, custom word lists, live classroom games', availability: 'https://schema.org/InStock' },
-      { '@type': 'Offer', name: 'Teacher Pro', price: 9, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: 9, priceCurrency: 'USD', unitText: 'month' }, category: 'paid', description: 'Unlimited classrooms plus progress analytics, miss-gap homework and reteach tools', availability: 'https://schema.org/InStock' },
+      // New teachers have no free plan, so schema must not offer one: Teacher Pro starts
+      // with a card and TEACHER_PRO_TRIAL_DAYS free days (lib/education/pro/trialDays.ts).
+      { '@type': 'Offer', name: 'Teacher Pro', price: 9, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: 9, priceCurrency: 'USD', unitText: 'month' }, category: 'paid', description: `Free for the first ${TEACHER_PRO_TRIAL_DAYS} days (card required), then $9/month until cancelled. Unlimited classrooms, live class games, progress analytics, miss-gap homework and reteach tools`, availability: 'https://schema.org/InStock' },
       { '@type': 'Offer', name: 'Schools & departments', price: 49, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: 49, priceCurrency: 'USD', unitText: 'year', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitText: 'teacher' } }, category: 'paid', description: 'Teacher Pro for every teacher on the team. From $49 per teacher / year for 5+ teachers, paid by invoice or purchase order. Lead capture via Get a school quote — no public checkout.', availability: 'https://schema.org/InStock' },
     ],
   };

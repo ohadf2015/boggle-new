@@ -4,15 +4,15 @@ import type { LocaleContent } from '../_englishLearner/types';
 export const he: LocaleContent = {
   metaTitle: 'משחקי אנגלית למבוגרים — אוצר מילים לעבודה, משלב | LexiClash',
   metaDescription:
-    'משחקי אנגלית לכיתת מבוגרים: הלומדים נכנסים מהטלפון עם קוד בן שישה תווים, הלוח עולה למקרן, ואתם קובעים תמיכה, ליבה או אתגר לכל אדם. פעלים מהעבודה, משלב, פתיחות לשיחה, שש שפות, חינם ל־3 כיתות של 50.',
+    'משחקי אנגלית לכיתת מבוגרים: הלומדים נכנסים מהטלפון עם קוד בן שישה תווים, הלוח עולה למקרן, ואתם קובעים תמיכה, ליבה או אתגר לכל אדם. פעלים מהעבודה, משלב, פתיחות לשיחה, שש שפות, 7 ימים חינם, ואז $9 לחודש.',
   ogTitle: 'משחקי אנגלית למבוגרים',
   ogDescription: 'משחקי אנגלית בהובלת המורה לכיתת מבוגרים. צירופים מהעבודה, לוח משותף, שישה מילונים.',
-  twitterDescription: 'משחקי אנגלית חינם למבוגרים. כיתה בזמן אמת, אוצר מילים לעבודה, 6 שפות, בלי חשבונות תלמידים.',
-  heroTag: '★ אנגלית למבוגרים ★ חינם להתחלה ★',
+  twitterDescription: 'משחקי אנגלית למבוגרים. כיתה בזמן אמת, אוצר מילים לעבודה, 6 שפות, בלי חשבונות תלמידים.',
+  heroTag: '★ אנגלית למבוגרים ★ 7 ימים חינם ★',
   heroH1: { highlight: 'משחקי אנגלית למבוגרים', rest1: 'בכיתה', rest2: 'של מקום העבודה.' },
   heroSubtitle:
     'משחקי אנגלית בהובלת המורה לכיתת מבוגרים. מדביקים פעלים וצירופים מהעבודה, הקבוצה נכנסת מהטלפונים, והמקרן מציג את הלוח. שישה מילונים, בלי חשבונות תלמידים, ורמה לכל לומד כדי שקבוצת ערב מעורבת עדיין תשחק יחד.',
-  ctaLabel: 'פתחו כיתה בחינם',
+  ctaLabel: 'התחילו 7 ימים חינם',
   heroCtas: {
     primary: '▶ הפעילו משחק למבוגרים',
     primaryNote: 'כל הקבוצה · 5 דקות',
@@ -42,7 +42,7 @@ export const he: LocaleContent = {
       points: [
         'ברירת המחדל היא לוח 6x6 ומינימום של שלוש אותיות; מעלים אותו כשהרשימה מביאה גזעים ארוכים יותר מהעבודה.',
         'אורך הסיבוב נקבע בדקות בידי המורה, וברירת המחדל היא שלוש דקות.',
-        'המסלול החינמי כולל 3 כיתות של 50 תלמידים; Teacher Pro עולה $9 לחודש ומוסיף כיתות ללא הגבלה ודוחות.',
+        'תלמידים תמיד משחקים בחינם. מורים מקבלים 7 ימים חינם עם הכיתה, ואחר כך Teacher Pro עולה $9 לחודש. כדי להתחיל נדרש כרטיס, ואפשר לבטל בכל עת.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const he: LocaleContent = {
     { icon: 'timer', text: 'סיבובים של שלוש דקות שנכנסים בסוף שיעור ערב' },
     { icon: 'book', text: 'מדביקים פעלים מהעבודה, צירופים, משפטי מייל או פתיחות לשיחה' },
     { icon: 'monitor', text: 'עובד על טלפונים, מחשבים ניידים והמקרן בכיתה' },
-    { icon: 'lock', text: 'בלי חשבונות תלמידים. המסלול החינמי כולל 3 כיתות של 50' },
+    { icon: 'lock', text: 'בלי חשבונות תלמידים. 7 ימים חינם עם כרטיס, ואז $9 לחודש' },
   ],
   proficiencyLevels: [
     { tag: 'תמיכה', title: 'למצוא את הביטוי', desc: 'מילים קצרות יותר מהעבודה, טיימר ארוך ובנק מילים גלוי כדי שגם מי שהגיע חדש יצבור נקודות.' },
@@ -100,7 +100,7 @@ export const he: LocaleContent = {
     },
     {
       q: 'האם מבוגרים צריכים חשבון?',
-      a: 'לא. הם נכנסים עם קוד בן שישה תווים מהטלפון או מהמחשב הנייד. החשבונות נשארים אצל המורה. המסלול החינמי כולל 3 כיתות של 50.',
+      a: 'לא. הם נכנסים עם קוד בן שישה תווים מהטלפון או מהמחשב הנייד. החשבונות נשארים אצל המורה. מורים מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
     },
     {
       q: 'אפשר לתרגל אנגלית של מקום העבודה ומשלב?',
@@ -124,15 +124,15 @@ export const he: LocaleContent = {
 export const sv: LocaleContent = {
   metaTitle: 'Engelskaspel för vuxna — arbetsplatsens ordförråd, register | LexiClash',
   metaDescription:
-    'Engelskaspel för en vuxenklass: deltagarna ansluter från mobilen med en kod på sex tecken, brädet visas på projektorn och du sätter Stöd, Bas eller Utmaning per person. Arbetsplatsverb, register, samtalsöppningar, sex språk, gratis för 3 klasser med 50.',
+    'Engelskaspel för en vuxenklass: deltagarna ansluter från mobilen med en kod på sex tecken, brädet visas på projektorn och du sätter Stöd, Bas eller Utmaning per person. Arbetsplatsverb, register, samtalsöppningar, sex språk, 7 dagar gratis, sedan $9/mån.',
   ogTitle: 'Engelskaspel för vuxna',
   ogDescription: 'Lärarledda engelskaspel för vuxengrupper. Arbetsplatskollokationer, ett delat bräde, sex ordlistor.',
-  twitterDescription: 'Gratis engelskaspel för vuxna. Liveklass, arbetsplatsens ordförråd, 6 språk, inga elevkonton.',
-  heroTag: '★ Engelska för vuxna ★ Gratis att börja ★',
+  twitterDescription: 'Engelskaspel för vuxna. Liveklass, arbetsplatsens ordförråd, 6 språk, inga elevkonton.',
+  heroTag: '★ Engelska för vuxna ★ 7 Dagar Gratis ★',
   heroH1: { highlight: 'Engelskaspel för vuxna', rest1: 'i', rest2: 'arbetsplatsklassen.' },
   heroSubtitle:
     'Lärarledda engelskaspel för vuxenrum. Du klistrar in arbetsplatsverb och kollokationer, gruppen ansluter från mobilen och projektorn visar brädet. Sex ordlistor, inga elevkonton och en nivå per deltagare så att en blandad kvällsklass fortfarande spelar tillsammans.',
-  ctaLabel: 'Skapa gratis klassrum',
+  ctaLabel: 'Starta 7 gratisdagar',
   heroCtas: {
     primary: '▶ Starta ett vuxenspel',
     primaryNote: 'Hela gruppen · 5 minuter',
@@ -162,7 +162,7 @@ export const sv: LocaleContent = {
       points: [
         'En runda använder 6x6-brädet och ett minimum på tre bokstäver som standard; höj det när listan har längre arbetsplatsstammar.',
         'Rundans längd ställs in i minuter av läraren och är som standard tre minuter.',
-        'Gratisplanen täcker 3 klasser med 50 elever vardera; Teacher Pro kostar $9/månad och lägger till obegränsade klasser och rapporter.',
+        'Eleverna spelar alltid gratis. Lärare får 7 dagar gratis med sin klass, sedan kostar Teacher Pro $9 i månaden. Kort krävs för att börja och du kan avsluta när du vill.',
       ],
     },
   ],
@@ -198,7 +198,7 @@ export const sv: LocaleContent = {
     { icon: 'timer', text: 'Treminutersrundor som ryms i slutet av en kvällslektion' },
     { icon: 'book', text: 'Klistra in arbetsplatsverb, kollokationer, mejlfraser eller samtalsöppningar' },
     { icon: 'monitor', text: 'Fungerar på mobiler, laptops och klassrummets projektor' },
-    { icon: 'lock', text: 'Inga elevkonton. Gratisplanen täcker 3 klasser med 50' },
+    { icon: 'lock', text: 'Inga elevkonton. 7 dagar gratis med kort, sedan $9 i månaden' },
   ],
   proficiencyLevels: [
     { tag: 'Stöd', title: 'Hitta frasen', desc: 'Kortare arbetsplatsord, längre timer och en synlig ordbank så att den som just kommit in också får poäng.' },
@@ -220,7 +220,7 @@ export const sv: LocaleContent = {
     },
     {
       q: 'Behöver vuxna ett konto?',
-      a: 'Nej. De ansluter med en kod på sex tecken från mobilen eller laptopen. Kontona stannar hos läraren. Gratisplanen täcker 3 klasser med 50.',
+      a: 'Nej. De ansluter med en kod på sex tecken från mobilen eller laptopen. Kontona stannar hos läraren. Lärare får 7 dagar gratis med kort, sedan $9 i månaden.',
     },
     {
       q: 'Kan jag öva arbetsplatsengelska och register?',

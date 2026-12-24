@@ -46,7 +46,7 @@ const EN: EducationLandingContent = {
   answer: {
     question: 'How do you play Boggle online with a whole class?',
     answer:
-      'Project a LexiClash board on your classroom screen, share the 6-character join code, and every student plays the same letter grid at once from their own device — no accounts, no downloads, no app installs. A round runs 60–90 seconds and scores tally live on the projected screen. The free plan covers up to 50 students in a class, and you can load your own vocabulary list to turn the game into targeted spelling or vocabulary practice.',
+      `Project a LexiClash board on your classroom screen, share the 6-character join code, and every student plays the same letter grid at once from their own device — no accounts, no downloads, no app installs. A round runs 60–90 seconds and scores tally live on the projected screen. A regular multiplayer room for up to ${P.students} players is free, with no account or card. With Teacher Pro (${P.days} days free with a card, then ${P.price} a month) you can also load your own vocabulary list to turn the game into targeted spelling or vocabulary practice.`,
   },
   sections: [
     {
@@ -117,7 +117,7 @@ const EN: EducationLandingContent = {
       title: 'Why teachers use LexiClash for classroom Boggle',
       items: [
         { icon: 'lock', text: 'No student accounts or emails — students join with a code and play. Nothing to set up before class.' },
-        { icon: 'users', text: 'The free plan covers up to 50 students per class and 3 classes. Teacher Pro ($9/mo) adds unlimited classes, analytics and printable reports.' },
+        { icon: 'users', text: `A regular multiplayer room for up to ${P.students} players is free. Teacher Pro adds your own lists, unlimited classes, analytics and printable reports: ${P.days} days free with a card, then ${P.price} a month.` },
         { icon: 'globe', text: 'Six languages — English, Hebrew, Spanish, Swedish, Japanese and Russian — so the same game works in ESL, world-language and Hebrew classrooms.' },
         { icon: 'upload', text: 'Upload your own word list and the board becomes this week’s spelling or vocabulary unit, not random letters.' },
         { icon: 'timer', text: 'Rounds run 60–90 seconds, so Boggle fits a warm-up, a brain break or a full review block.' },
@@ -163,7 +163,7 @@ const EN: EducationLandingContent = {
   faqs: [
     {
       q: 'Is Boggle online free for classroom use?',
-      a: 'Yes. The core game is free: up to 50 students per class and 3 classes on the free plan. Teacher Pro ($9/mo) adds unlimited classes, class analytics and printable reports — the game itself never gets locked.',
+      a: `Yes, to play. Students always play free, and a regular multiplayer room for up to ${P.students} players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for ${P.days} days with a card, then Teacher Pro is ${P.price} a month until you cancel.`,
     },
     {
       q: 'Do my students need accounts or email addresses?',
@@ -220,7 +220,7 @@ const HE: EducationLandingContent = {
   answer: {
     question: 'איך משחקים בוגל אונליין עם כיתה שלמה?',
     answer:
-      'מקרינים לוח LexiClash על מסך הכיתה, משתפים את קוד ההצטרפות בן 6 התווים, וכל תלמיד משחק על אותו לוח אותיות בו-זמנית מהמכשיר שלו — בלי חשבונות, בלי הורדות, בלי התקנת אפליקציה. סבב נמשך 60–90 שניות והניקוד מצטבר בשידור חי על המסך. התוכנית החינמית מכסה עד 50 תלמידים בכיתה, ואפשר לטעון רשימת אוצר מילים משלכם כדי להפוך את המשחק לתרגול איות ממוקד.',
+      `מקרינים לוח LexiClash על מסך הכיתה, משתפים את קוד ההצטרפות בן 6 התווים, וכל תלמיד משחק על אותו לוח אותיות בו-זמנית מהמכשיר שלו — בלי חשבונות, בלי הורדות, בלי התקנת אפליקציה. סבב נמשך 60–90 שניות והניקוד מצטבר בשידור חי על המסך. חדר מרובה משתתפים רגיל, עד ${P.students} שחקנים, פתוח בחינם, בלי חשבון ובלי כרטיס. עם פרו למורים (${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש) אפשר גם לטעון רשימת אוצר מילים משלכם כדי להפוך את המשחק לתרגול איות ממוקד.`,
   },
   sections: [
     {
@@ -291,7 +291,7 @@ const HE: EducationLandingContent = {
       title: 'למה מורים בוחרים ב-LexiClash לבוגל כיתתי',
       items: [
         { icon: 'lock', text: 'בלי חשבונות או מיילים לתלמידים — התלמידים מצטרפים עם קוד ומשחקים. אין מה להכין לפני השיעור.' },
-        { icon: 'users', text: 'התוכנית החינמית מכסה עד 50 תלמידים בכיתה ו-3 כיתות. פרו למורים ($9 לחודש) מוסיף כיתות ללא הגבלה, ניתוחי נתונים ודוחות להדפסה.' },
+        { icon: 'users', text: `חדר מרובה משתתפים רגיל לעד ${P.students} שחקנים פתוח בחינם. Teacher Pro מוסיף רשימות משלכם, כיתות ללא הגבלה, ניתוח נתונים ודוחות להדפסה: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש.` },
         { icon: 'globe', text: 'שש שפות — עברית, אנגלית, ספרדית, שוודית, יפנית ורוסית — כך שאותו משחק עובד בכיתות אנגלית, שפות זרות ועברית.' },
         { icon: 'upload', text: 'מעלים רשימת מילים משלכם והלוח הופך ליחידת האיות או אוצר המילים של השבוע, לא אותיות אקראיות.' },
         { icon: 'timer', text: 'סבבים של 60–90 שניות, כך שבוגל נכנס לחימום, להפסקת קשב או לבלוק חזרה מלא.' },
@@ -337,7 +337,7 @@ const HE: EducationLandingContent = {
   faqs: [
     {
       q: 'האם בוגל אונליין חינם לשימוש כיתתי?',
-      a: 'כן. משחק הליבה חינם: עד 50 תלמידים בכיתה ו-3 כיתות בתוכנית החינמית. פרו למורים ($9 לחודש) מוסיף כיתות ללא הגבלה, ניתוחי נתונים לכיתה ודוחות להדפסה — המשחק עצמו לעולם לא ננעל.',
+      a: `לשחק, כן. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד ${P.students} שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-${P.days} ימים עם כרטיס, ואחר כך Teacher Pro עולה ${P.price} לחודש עד שמבטלים.`,
     },
     {
       q: 'האם התלמידים צריכים חשבונות או כתובות מייל?',
@@ -393,7 +393,7 @@ const ES: EducationLandingContent = {
   answer: {
     question: '¿Cómo se juega Boggle online con toda la clase?',
     answer:
-      'Proyecta un tablero de LexiClash en la pantalla del aula, comparte el código de unión de 6 caracteres y cada alumno juega en la misma cuadrícula de letras a la vez desde su propio dispositivo — sin cuentas, sin descargas, sin instalar apps. Una ronda dura 60–90 segundos y los puntos se acumulan en vivo en la pantalla proyectada. El plan gratuito cubre hasta 50 alumnos por clase, y puedes cargar tu propia lista de vocabulario para convertir el juego en práctica dirigida de ortografía o vocabulario.',
+      `Proyecta un tablero de LexiClash en la pantalla del aula, comparte el código de unión de 6 caracteres y cada alumno juega en la misma cuadrícula de letras a la vez desde su propio dispositivo — sin cuentas, sin descargas, sin instalar apps. Una ronda dura 60–90 segundos y los puntos se acumulan en vivo en la pantalla proyectada. Una sala multijugador normal, para hasta ${P.students} jugadores, es gratis, sin cuenta ni tarjeta. Con Teacher Pro (${P.days} días gratis con tarjeta y después ${P.price} al mes) también puedes cargar tu propia lista de vocabulario para convertir el juego en práctica dirigida de ortografía o vocabulario.`,
   },
   sections: [
     {
@@ -464,7 +464,7 @@ const ES: EducationLandingContent = {
       title: 'Por qué los docentes eligen LexiClash para Boggle en el aula',
       items: [
         { icon: 'lock', text: 'Sin cuentas ni correos de alumnos — los alumnos se unen con un código y juegan. Nada que configurar antes de clase.' },
-        { icon: 'users', text: 'El plan gratuito cubre hasta 50 alumnos por clase y 3 clases. Teacher Pro ($9/mes) añade clases ilimitadas, analíticas e informes imprimibles.' },
+        { icon: 'users', text: `Una sala multijugador normal para hasta ${P.students} jugadores es gratis. Teacher Pro añade tus propias listas, clases ilimitadas, analíticas e informes imprimibles: ${P.days} días gratis con tarjeta y después ${P.price} al mes.` },
         { icon: 'globe', text: 'Seis idiomas — inglés, hebreo, español, sueco, japonés y ruso — así que el mismo juego funciona en clases de inglés, idiomas y aulas bilingües.' },
         { icon: 'upload', text: 'Sube tu propia lista de palabras y el tablero se convierte en la unidad de ortografía o vocabulario de la semana, no en letras al azar.' },
         { icon: 'timer', text: 'Las rondas duran 60–90 segundos, así que Boggle cabe en un calentamiento, una pausa activa o un bloque de repaso completo.' },
@@ -510,7 +510,7 @@ const ES: EducationLandingContent = {
   faqs: [
     {
       q: '¿Es gratis jugar Boggle online en el aula?',
-      a: 'Sí. El juego principal es gratis: hasta 50 alumnos por clase y 3 clases en el plan gratuito. Teacher Pro ($9/mes) añade clases ilimitadas, analíticas de clase e informes imprimibles — el juego en sí nunca se bloquea.',
+      a: `Jugar, sí. El alumnado siempre juega gratis, y una sala multijugador normal para hasta ${P.students} jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis ${P.days} días con tarjeta y después Teacher Pro cuesta ${P.price} al mes hasta que canceles.`,
     },
     {
       q: '¿Mis alumnos necesitan cuentas o correos electrónicos?',
@@ -566,7 +566,7 @@ const SV: EducationLandingContent = {
   answer: {
     question: 'Hur spelar man Boggle online med en hel klass?',
     answer:
-      'Projektera en LexiClash-tavla på klassrumsskärmen, dela den 6 tecken långa anslutningskoden, och varje elev spelar på samma bokstavsrutnät samtidigt från sin egen enhet — inga konton, inga nedladdningar, inga appinstallationer. En runda tar 60–90 sekunder och poängen räknas live på den projekterade skärmen. Gratisplanen täcker upp till 50 elever per klass, och du kan ladda upp din egen ordlista för att förvandla spelet till riktad stavnings- eller ordförrådsträning.',
+      `Projektera en LexiClash-tavla på klassrumsskärmen, dela den 6 tecken långa anslutningskoden, och varje elev spelar på samma bokstavsrutnät samtidigt från sin egen enhet — inga konton, inga nedladdningar, inga appinstallationer. En runda tar 60–90 sekunder och poängen räknas live på den projekterade skärmen. Ett vanligt flerspelarrum för upp till ${P.students} spelare är gratis, utan konto och utan kort. Med Teacher Pro (${P.days} dagar gratis med kort, sedan ${P.price} i månaden) kan du också ladda upp din egen ordlista för att förvandla spelet till riktad stavnings- eller ordförrådsträning.`,
   },
   sections: [
     {
@@ -637,7 +637,7 @@ const SV: EducationLandingContent = {
       title: 'Därför väljer lärare LexiClash för Boggle i klassrummet',
       items: [
         { icon: 'lock', text: 'Inga elevkonton eller e-postadresser — eleverna ansluter med en kod och spelar. Inget att förbereda före lektionen.' },
-        { icon: 'users', text: 'Gratisplanen täcker upp till 50 elever per klass och 3 klasser. Teacher Pro ($9/mån) lägger till obegränsat med klasser, analyser och utskrivbara rapporter.' },
+        { icon: 'users', text: `Ett vanligt flerspelarrum för upp till ${P.students} spelare är gratis. Teacher Pro ger egna listor, obegränsat antal klasser, analyser och utskrivbara rapporter: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden.` },
         { icon: 'globe', text: 'Sex språk — engelska, hebreiska, spanska, svenska, japanska och ryska — så samma spel fungerar i engelsk-, språk- och hebreiskalektioner.' },
         { icon: 'upload', text: 'Ladda upp din egen ordlista så blir tavlan veckans stavnings- eller ordförrådsenhet, inte slumpmässiga bokstäver.' },
         { icon: 'timer', text: 'Rundorna tar 60–90 sekunder, så Boggle får plats i en uppvärmning, en hjärnpaus eller ett helt repetitionsblock.' },
@@ -683,7 +683,7 @@ const SV: EducationLandingContent = {
   faqs: [
     {
       q: 'Är Boggle online gratis att använda i klassrummet?',
-      a: 'Ja. Grundspelet är gratis: upp till 50 elever per klass och 3 klasser på gratisplanen. Teacher Pro ($9/mån) lägger till obegränsat med klasser, klassanalyser och utskrivbara rapporter — själva spelet låses aldrig.',
+      a: `Ja, att spela. Eleverna spelar alltid gratis, och ett vanligt flerspelarrum för upp till ${P.students} spelare är gratis, utan konto och utan kort. Klassverktygen (klasspel med egna listor, läxor, rapporter) är gratis i ${P.days} dagar med kort, sedan kostar Teacher Pro ${P.price} i månaden tills du avslutar.`,
     },
     {
       q: 'Behöver mina elever konton eller e-postadresser?',
@@ -739,7 +739,7 @@ const JA: EducationLandingContent = {
   answer: {
     question: 'クラス全員でオンラインBoggleを遊ぶには？',
     answer:
-      '教室のスクリーンにLexiClashのボードを投影し、6文字の参加コードを共有すれば、生徒全員が自分のデバイスから同じ文字グリッドで同時にプレイできます — アカウント不要、ダウンロード不要、アプリのインストールも不要。1ラウンドは60〜90秒で、スコアは投影画面にライブ表示されます。無料プランは1クラス50人まで対応。自分の語彙リストを読み込めば、ゲームがそのままスペリングや語彙の練習になります。',
+      `教室のスクリーンにLexiClashのボードを投影し、6文字の参加コードを共有すれば、生徒全員が自分のデバイスから同じ文字グリッドで同時にプレイできます — アカウント不要、ダウンロード不要、アプリのインストールも不要。1ラウンドは60〜90秒で、スコアは投影画面にライブ表示されます。通常のマルチプレイルーム（最大${P.students}人）は、アカウントもカードも不要で無料です。Teacher Pro（カード登録で${P.days}日間無料、その後は月${P.price}）なら自分の語彙リストも読み込めて、ゲームがそのままスペリングや語彙の練習になります。`,
   },
   sections: [
     {
@@ -810,7 +810,7 @@ const JA: EducationLandingContent = {
       title: '先生が教室のBoggleにLexiClashを選ぶ理由',
       items: [
         { icon: 'lock', text: '生徒のアカウントもメールも不要 — コードで参加してすぐプレイ。授業前の準備はありません。' },
-        { icon: 'users', text: '無料プランは1クラス50人・3クラスまで。Teacher Pro（月額$9）でクラス無制限、分析、印刷用レポートが追加されます。' },
+        { icon: 'users', text: `通常のマルチプレイルーム（最大${P.students}人）は無料です。Teacher Proでは自分の単語リスト、クラス数無制限、分析、印刷用レポートが使えます。カード登録で${P.days}日間無料、その後は月${P.price}です。` },
         { icon: 'globe', text: '6言語対応 — 英語・ヘブライ語・スペイン語・スウェーデン語・日本語・ロシア語。英語の授業にも外国語の授業にも使えます。' },
         { icon: 'upload', text: '自分の単語リストをアップロードすれば、ボードが今週のスペリングや語彙の単元に。ランダムな文字ではありません。' },
         { icon: 'timer', text: '1ラウンド60〜90秒だから、ウォームアップにも、リフレッシュ休憩にも、本格復習にもはまります。' },
@@ -856,7 +856,7 @@ const JA: EducationLandingContent = {
   faqs: [
     {
       q: '教室で使うBoggleは無料ですか？',
-      a: 'はい。基本のゲームは無料で、無料プランは1クラス50人・3クラスまで使えます。Teacher Pro（月額$9）でクラス無制限・クラス分析・印刷用レポートが追加されますが、ゲーム自体がロックされることはありません。',
+      a: `遊ぶだけなら無料です。生徒はいつでも無料で遊べ、通常のマルチプレイルーム（最大${P.students}人）もアカウントやカードなしで無料です。クラス向けの機能（自分の単語リストでのクラスゲーム、宿題、レポート）はカード登録で${P.days}日間無料、その後は解約するまでTeacher Proが月${P.price}です。`,
     },
     {
       q: '生徒はアカウントやメールアドレスが必要ですか？',
@@ -912,7 +912,7 @@ const RU: EducationLandingContent = {
   answer: {
     question: 'Как играть в Боггл онлайн со всем классом?',
     answer:
-      'Спроецируйте поле LexiClash на экран класса, поделитесь кодом из 6 символов — и каждый ученик играет на той же сетке букв одновременно со своего устройства: без аккаунтов, без скачиваний, без установки приложений. Раунд длится 60–90 секунд, очки подсчитываются на экране в реальном времени. Бесплатный тариф покрывает до 50 учеников в классе, а свой список слов превращает игру в точечную практику орфографии и словарного запаса.',
+      `Спроецируйте поле LexiClash на экран класса, поделитесь кодом из 6 символов — и каждый ученик играет на той же сетке букв одновременно со своего устройства: без аккаунтов, без скачиваний, без установки приложений. Раунд длится 60–90 секунд, очки подсчитываются на экране в реальном времени. Обычная многопользовательская комната до ${P.students} игроков бесплатна: без аккаунта и без карты. С Teacher Pro (${P.days} дней бесплатно с картой, затем ${P.price} в месяц) можно загрузить и свой список слов: он превращает игру в точечную практику орфографии и словарного запаса.`,
   },
   sections: [
     {
@@ -983,7 +983,7 @@ const RU: EducationLandingContent = {
       title: 'Почему учителя выбирают LexiClash для Боггла в классе',
       items: [
         { icon: 'lock', text: 'Без аккаунтов и почты для учеников — заходят по коду и играют. Ничего не нужно настраивать до урока.' },
-        { icon: 'users', text: 'Бесплатный тариф покрывает до 50 учеников в классе и 3 класса. Teacher Pro ($9/мес) добавляет неограниченные классы, аналитику и печатные отчёты.' },
+        { icon: 'users', text: `Обычная многопользовательская комната до ${P.students} игроков бесплатна. Teacher Pro добавляет свои списки, неограниченное число классов, аналитику и отчёты для печати: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц.` },
         { icon: 'globe', text: 'Шесть языков — английский, иврит, испанский, шведский, японский и русский — одна игра работает на уроках английского, иностранных языков и в двуязычных классах.' },
         { icon: 'upload', text: 'Загрузите свой список слов — и поле становится орфографической или лексической темой недели, а не случайными буквами.' },
         { icon: 'timer', text: 'Раунды по 60–90 секунд: Боггл помещается в разминку, разминку-перезагрузку или полный блок повторения.' },
@@ -1029,7 +1029,7 @@ const RU: EducationLandingContent = {
   faqs: [
     {
       q: 'Бесплатен ли Боггл онлайн для класса?',
-      a: 'Да. Основная игра бесплатна: до 50 учеников в классе и 3 класса на бесплатном тарифе. Teacher Pro ($9/мес) добавляет неограниченные классы, аналитику класса и печатные отчёты — сама игра никогда не блокируется.',
+      a: `Играть можно бесплатно. Ученики всегда играют бесплатно, и обычная многопользовательская комната до ${P.students} игроков тоже бесплатна: без аккаунта и без карты. Инструменты для класса (игры со своими списками, домашние задания, отчёты) бесплатны ${P.days} дней с картой, затем Teacher Pro стоит ${P.price} в месяц, пока вы его не отмените.`,
     },
     {
       q: 'Нужны ли ученикам аккаунты или электронная почта?',

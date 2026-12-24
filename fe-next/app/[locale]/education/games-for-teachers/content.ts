@@ -45,11 +45,11 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
   en: {
     metaTitle: 'Free Word Games for Teachers — Zero Prep, Class Analytics | LexiClash',
     metaDescription:
-      'Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. Free to start.',
+      'Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. 7 days free, then $9/mo.',
     ogTitle: 'Free Word Games for Teachers',
     ogDescription: 'Built for the teacher with 5 minutes left in class. Pick a list, students log in, play.',
     twitterDescription:
-      'Free word games for classrooms. Pick a list, students log in, play. Dashboard tracks progress. Zero prep.',
+      'Word games for classrooms. Pick a list, students log in, play. Dashboard tracks progress. Zero prep.',
     heroTag: '★ For Teachers ★ Zero Prep ★',
     heroH1: {
       part1: 'Word Games.',
@@ -58,7 +58,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       'Built for the teacher who has 5 minutes left in class. Pick a list, students log in, play. The dashboard does the rest.',
-    ctaSubLabel: 'Free teacher account • No credit card',
+    ctaSubLabel: `${P.days} days free with a card, then ${P.price}/mo · No student sign-up`,
     faqTitle: 'Questions about classroom word games?',
     useCases: [
       { tag: '5-MIN', title: 'Lesson warm-up', desc: 'Open class with a quick Word Wheel from yesterday\'s vocab — wakes the room up.' },
@@ -75,7 +75,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { icon: '📊', text: 'Per-student accuracy + class-wide missed-word patterns' },
       { icon: '👥', text: `Live multiplayer for the whole class, up to ${P.students} students` },
       { icon: '🌍', text: 'Six languages: English, Hebrew (RTL), Spanish, Swedish, Japanese, Russian' },
-      { icon: '💸', text: `Your whole class free — ${P.classes} classes of up to ${P.students}. Pro (${P.price}/mo) adds reports` },
+      { icon: '💸', text: `Students always play free. Teachers: ${P.days} days free with a card, then ${P.price} a month` },
       { icon: '🔒', text: 'Student-safe: no chat, no DMs, no external links during play' },
     ],
     sections: {
@@ -92,7 +92,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'How much prep time is required?',
-        a: 'Zero. Create a free account, pick or upload a vocabulary list, share a link or code with students, and start playing. No lesson plans, worksheets, or material prep needed. Games work on Chromebooks, tablets, and phones.',
+        a: 'Zero. Create an account, start your 7 free days, pick or upload a vocabulary list, share a link or code with students, and start playing. No lesson plans, worksheets, or material prep needed. Games work on Chromebooks, tablets, and phones.',
       },
       {
         q: 'Can I use my own vocabulary lists?',
@@ -124,11 +124,11 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
   he: {
     metaTitle: 'משחקי מילים חינמיים למורים — בלי הכנה, עם אנליטיקה | LexiClash',
     metaDescription:
-      'משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. חינם להתחלה.',
+      'משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. 7 ימים חינם, ואז $9 לחודש.',
     ogTitle: 'משחקי מילים חינמיים למורים',
     ogDescription: 'למורה שנשארו לו 5 דקות בשיעור. בוחרים רשימה, התלמידים משחקים, לוח המורה עוקב.',
     twitterDescription:
-      'משחקי מילים חינמיים. בוחרים רשימה, התלמידים משחקים, לוח המורה עוקב. בלי הכנה.',
+      'משחקי מילים לכיתה. בוחרים רשימה, התלמידים משחקים, לוח המורה עוקב. בלי הכנה.',
     heroTag: '★ למורים ★ בלי הכנה ★',
     heroH1: {
       part1: 'משחקי מילים.',
@@ -137,7 +137,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       'למורה שנשארו לו 5 דקות בשיעור. בוחרים רשימה, התלמידים משחקים, ולוח המורה עושה את כל השאר.',
-    ctaSubLabel: 'חשבון חינם • בלי כרטיס אשראי',
+    ctaSubLabel: `${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש · בלי הרשמה לתלמידים`,
     faqTitle: 'שאלות על משחקי מילים בכיתה?',
     useCases: [
       { tag: '5 דקות', title: 'חימום', desc: 'Word Wheel מהיר על מילות אתמול — מעיר את הכיתה.' },
@@ -154,7 +154,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { icon: '📊', text: 'דיוק לכל תלמיד + מילים קשות לכיתה' },
       { icon: '👥', text: `משחק חי לכל הכיתה, עד ${P.students} תלמידים` },
       { icon: '🌍', text: `${P.languages} שפות: אנגלית, עברית (RTL), ספרדית, שוודית, יפנית, רוסית` },
-      { icon: '💸', text: `כל הכיתה בחינם — ${P.classes} כיתות עד ${P.students} תלמידים. Pro (${P.price} לחודש) מוסיף דוחות` },
+      { icon: '💸', text: `תלמידים תמיד משחקים בחינם. מורים: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש` },
       { icon: '🔒', text: 'בטוח: בלי צ\'אט, בלי הודעות פרטיות ובלי קישורים חיצוניים בזמן המשחק' },
     ],
     sections: {
@@ -171,7 +171,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'כמה הכנה צריך?',
-        a: 'אפס. פותחים חשבון חינם, בוחרים או מעלים רשימה, משתפים קוד ומשחקים. בלי תוכנית שיעור ובלי דפי עבודה. עובד על כל מכשיר.',
+        a: 'אפס. פותחים חשבון, מתחילים 7 ימים חינם, בוחרים או מעלים רשימה, משתפים קוד ומשחקים. בלי תוכנית שיעור ובלי דפי עבודה. עובד על כל מכשיר.',
       },
       {
         q: 'אפשר להשתמש ברשימות שלי?',
@@ -203,11 +203,11 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
   es: {
     metaTitle: 'Juegos gratis para maestros — Sin preparación, análisis | LexiClash',
     metaDescription:
-      'Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. Gratis para empezar.',
+      'Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.',
     ogTitle: 'Juegos de palabras gratis para maestros',
     ogDescription: 'Para el maestro con 5 minutos. Elige una lista, los estudiantes juegan, el panel hace el resto.',
     twitterDescription:
-      'Juegos gratis. Elige lista, estudiantes juegan. Panel rastrea. Sin preparación.',
+      'Juegos para el aula. Elige lista, estudiantes juegan. Panel rastrea. Sin preparación.',
     heroTag: '★ Para Maestros ★ Sin Preparación ★',
     heroH1: {
       part1: 'Juegos de palabras.',
@@ -216,7 +216,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       'Para el maestro con 5 minutos. Elige una lista, estudiantes juegan. El panel hace el resto.',
-    ctaSubLabel: 'Cuenta gratis • Sin tarjeta de crédito',
+    ctaSubLabel: `${P.days} días gratis con tarjeta, después ${P.price}/mes · Sin registro de estudiantes`,
     faqTitle: '¿Preguntas sobre juegos?',
     useCases: [
       { tag: '5-MIN', title: 'Calentamiento de lección', desc: 'Abre la clase con un rápido Word Wheel del vocabulario de ayer - despierta la sala.' },
@@ -233,7 +233,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { icon: '📊', text: 'Precisión por alumno + palabras difíciles' },
       { icon: '👥', text: `Multijugador en vivo para toda la clase, hasta ${P.students} estudiantes` },
       { icon: '🌍', text: `${P.languages} idiomas: inglés, hebreo (RTL), español, sueco, japonés, ruso` },
-      { icon: '💸', text: `Toda tu clase gratis: ${P.classes} clases de hasta ${P.students}. Pro (${P.price}/mes) añade informes` },
+      { icon: '💸', text: `El alumnado siempre juega gratis. Docentes: ${P.days} días gratis con tarjeta y después ${P.price} al mes` },
       { icon: '🔒', text: 'Seguro: sin chat, sin DM, sin enlaces externos' },
     ],
     sections: {
@@ -250,7 +250,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '¿Cuánta preparación?',
-        a: 'Cero. Cuenta gratis, elige o carga lista, comparte código, juega. Sin planes ni hojas. Funciona en todo.',
+        a: 'Cero. Crea tu cuenta, empieza tus 7 días gratis, elige o carga lista, comparte código, juega. Sin planes ni hojas. Funciona en todo.',
       },
       {
         q: '¿Mis listas?',
@@ -282,11 +282,11 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
   sv: {
     metaTitle: 'Gratis ordspel för lärare — Ingen förberedelse, analys | LexiClash',
     metaDescription:
-      'Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. Gratis att börja.',
+      'Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.',
     ogTitle: 'Gratis ordspel för lärare',
     ogDescription: 'För läraren med 5 minuter. Välj lista, elever spelar, panelen gör resten.',
     twitterDescription:
-      'Gratis ordspel. Välj lista, elever spelar. Panel spårar. Ingen förberedelse.',
+      'Ordspel för klassrummet. Välj lista, elever spelar. Panel spårar. Ingen förberedelse.',
     heroTag: '★ För Lärare ★ Ingen Förberedelse ★',
     heroH1: {
       part1: 'Ordspel.',
@@ -295,7 +295,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       'För läraren med 5 minuter. Välj lista, elever spelar. Panelen gör resten.',
-    ctaSubLabel: 'Gratis konto • Inget kreditkort',
+    ctaSubLabel: `${P.days} dagar gratis med kort, sedan ${P.price}/mån · Ingen elevregistrering`,
     faqTitle: 'Frågor om ordspel?',
     useCases: [
       { tag: '5-MIN', title: 'Lektionsuppvärmning', desc: 'Öppna lektionen med ett snabbt Word Wheel från gårdagens vokabulär - väcker upp klassrummet.' },
@@ -312,7 +312,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { icon: '📊', text: 'Noggrannhet per elev + klassomfattande mönster för förlorade ord' },
       { icon: '👥', text: `Live multiplayer för hela klassen, upp till ${P.students} elever` },
       { icon: '🌍', text: 'Sex språk: engelska, hebreiska (RTL), spanska, svenska, japanska, ryska' },
-      { icon: '💸', text: `Hela klassen gratis — ${P.classes} klasser med upp till ${P.students} elever. Pro (${P.price}/mån) lägger till rapporter` },
+      { icon: '💸', text: `Eleverna spelar alltid gratis. Lärare: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden` },
       { icon: '🔒', text: 'Elevssäker: ingen chatt, inga DM, inga externa länkar under spel' },
     ],
     sections: {
@@ -329,7 +329,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Hur mycket förberedelsetid krävs?',
-        a: 'Noll. Skapa ett gratis konto, välj eller ladda upp en vokabulärlista, dela en länk eller kod med eleverna och börja spela. Inga lektionsplaner, arbetsblad eller materialförberedelse krävs. Spelen fungerar på Chromebooks, surfplattor och telefoner.',
+        a: 'Noll. Skapa ett konto, starta dina 7 gratisdagar, välj eller ladda upp en vokabulärlista, dela en länk eller kod med eleverna och börja spela. Inga lektionsplaner, arbetsblad eller materialförberedelse krävs. Spelen fungerar på Chromebooks, surfplattor och telefoner.',
       },
       {
         q: 'Kan jag använda mina egna vokabulärlistor?',
@@ -361,11 +361,11 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
   ja: {
     metaTitle: '無料単語ゲーム — 先生向け、準備なし | LexiClash',
     metaDescription:
-      '教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。無料で始められる。',
+      '教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。7日間無料、その後は月$9。',
     ogTitle: '無料単語ゲーム',
     ogDescription: '5分残った先生向け。リスト選んで、生徒がプレイ、ダッシュボードが残りをやる。',
     twitterDescription:
-      '無料ゲーム。リスト選んで、生徒がプレイ。ダッシュボード追跡。準備なし。',
+      '教室向けゲーム。リスト選んで、生徒がプレイ。ダッシュボード追跡。準備なし。',
     heroTag: '★先生向け ★ 準備なし ★',
     heroH1: {
       part1: '単語ゲーム。',
@@ -374,7 +374,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       '5分残った先生向け。リスト選んで、生徒がプレイ。ダッシュボードが残りをやる。',
-    ctaSubLabel: '無料アカウント • クレジットカード不要',
+    ctaSubLabel: `カード登録で${P.days}日間無料、その後は月${P.price} · 生徒の登録不要`,
     faqTitle: 'ゲームについて？',
     useCases: [
       { tag: '5-MIN', title: 'レッスン開始', desc: '昨日の語彙から素早いワードホイールでクラスを開きます — 教室を起こしてくれます。' },
@@ -391,7 +391,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { icon: '📊', text: '学生ごとの精度 + クラス全体の単語ミスパターン' },
       { icon: '👥', text: `クラス全員でライブ対戦、最大${P.students}人` },
       { icon: '🌍', text: '6つの言語：英語、ヘブライ語（RTL）、スペイン語、スウェーデン語、日本語、ロシア語' },
-      { icon: '💸', text: `クラス全員が無料 — ${P.classes}クラス・各クラス${P.students}人まで。Pro（月${P.price}）でレポートが加わります` },
+      { icon: '💸', text: `生徒はいつでも無料。先生はカード登録で${P.days}日間無料、その後は月${P.price}` },
       { icon: '🔒', text: '生徒向け安全：チャットなし、DM なし、プレイ中の外部リンクなし' },
     ],
     sections: {
@@ -408,7 +408,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '準備時間はどのくらい必要ですか？',
-        a: 'ゼロです。無料アカウントを作成し、語彙リストを選択またはアップロードし、生徒とリンクまたはコードを共有してプレイを開始します。レッスン計画、ワークシート、または教材の準備は不要です。ゲームはChromebook、タブレット、携帯電話で動作します。',
+        a: 'ゼロです。アカウントを作成して7日間の無料期間を始め、語彙リストを選択またはアップロードし、生徒とリンクまたはコードを共有してプレイを開始します。レッスン計画、ワークシート、または教材の準備は不要です。ゲームはChromebook、タブレット、携帯電話で動作します。',
       },
       {
         q: '自分の語彙リストを使用できますか？',
@@ -440,11 +440,11 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
   ru: {
     metaTitle: 'Бесплатные словесные игры для учителей — Без подготовки, аналитика | LexiClash',
     metaDescription:
-      'Словесные игры для класса. Без подготовки, ваши списки, отслеживание успеха. 5 минут, перерыв или день замены. Бесплатный старт.',
+      'Словесные игры для класса. Без подготовки, ваши списки, отслеживание успеха. 5 минут, перерыв или день замены. 7 дней бесплатно, затем $9/мес.',
     ogTitle: 'Бесплатные словесные игры для учителей',
     ogDescription: 'Для учителя с 5 минутами в классе и 30 учениками, которых нужно развлечь.',
     twitterDescription:
-      'Бесплатные игры. Выбери список, ученики играют. Панель отслеживает. Без подготовки.',
+      'Игры для класса. Выбери список, ученики играют. Панель отслеживает. Без подготовки.',
     heroTag: '★ Для Учителей ★ Без Подготовки ★',
     heroH1: {
       part1: 'Словесные игры.',
@@ -453,7 +453,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
     },
     heroSubtitle:
       'Для учителя с 5 минутами в классе и 30 учениками, которых нужно развлечь. Выбираешь список, ученики играют, панель делает остальное.',
-    ctaSubLabel: 'Бесплатный аккаунт • Без кредитной карты',
+    ctaSubLabel: `${P.days} дней бесплатно с картой, затем ${P.price}/мес. · Без регистрации учеников`,
     faqTitle: 'Вопросы об играх в классе?',
     useCases: [
       { tag: '5 МИНУТ', title: 'Разминка', desc: 'Откройте урок быстрой игрой Word Wheel на вчерашних словах — пробудит класс.' },
@@ -470,7 +470,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       { icon: '📊', text: 'Точность по каждому ученику + общие пробелы по словам для класса' },
       { icon: '👥', text: `Живая игра для всего класса, до ${P.students} учеников` },
       { icon: '🌍', text: 'Шесть языков: английский, иврит (RTL), испанский, шведский, японский, русский' },
-      { icon: '💸', text: `Весь класс бесплатно: ${P.classes} класса по ${P.students} учеников — Teacher Pro (${P.price}/мес) добавляет отчёты` },
+      { icon: '💸', text: `Ученики всегда играют бесплатно. Учителю: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц` },
       { icon: '🔒', text: 'Безопасно: без чата, без личных сообщений, без внешних ссылок во время игры' },
     ],
     sections: {
@@ -487,7 +487,7 @@ const contentMap: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Сколько требуется подготовки?',
-        a: 'Никакой. Создай бесплатный аккаунт, выбери или загрузи список слов, поделись ссылкой или кодом с учениками и начни играть. Не нужны планы уроков, рабочие листы или подготовка материалов. Игры работают на Chromebook, планшетах и телефонах.',
+        a: 'Никакой. Создай аккаунт, начни 7 бесплатных дней, выбери или загрузи список слов, поделись ссылкой или кодом с учениками и начни играть. Не нужны планы уроков, рабочие листы или подготовка материалов. Игры работают на Chromebook, планшетах и телефонах.',
       },
       {
         q: 'Можно использовать свои списки слов?',

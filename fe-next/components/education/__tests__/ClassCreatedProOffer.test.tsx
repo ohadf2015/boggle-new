@@ -81,7 +81,7 @@ describe('ClassCreatedProOffer', () => {
     expect(PRO_OFFER_PLACEMENTS.has(CLASS_CREATED_OFFER_PLACEMENT)).toBe(true);
   });
 
-  it('shows a free teacher the light Education card with the classroom hero and the 14-day trial', () => {
+  it('shows a free teacher the light Education card with the classroom hero and the 7-day trial', () => {
     render(<ClassCreatedProOffer />);
     const card = screen.getByTestId('class-created-pro-offer');
     expect(card).toHaveAttribute('data-edu-theme', 'sky');
@@ -163,7 +163,7 @@ describe('ClassCreatedProOffer', () => {
       const keep = keepAfterTrialCopy('en', pro.accessTrialExpires);
       expect(screen.getByTestId('class-created-pro-offer-cta')).toHaveTextContent(keep.cta);
       expect(screen.getByTestId('class-created-pro-offer-note')).toHaveTextContent('$9/mo');
-      expect(card.textContent).not.toMatch(/14-day|Try Teacher Pro free/);
+      expect(card.textContent).not.toMatch(/7-day|Try Teacher Pro free/);
       fireEvent.click(screen.getByTestId('class-created-pro-offer-cta'));
       await vi.waitFor(() => expect(postTeacherProCheckout).toHaveBeenCalledTimes(1));
       expect(postTeacherProCheckout).toHaveBeenCalledWith(fetch, {

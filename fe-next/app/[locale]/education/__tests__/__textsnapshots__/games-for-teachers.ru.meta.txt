@@ -1,6 +1,6 @@
 {
   "title": "Бесплатные словесные игры для учителей — Без подготовки, аналитика | LexiClash",
-  "description": "Словесные игры для класса. Без подготовки, ваши списки, отслеживание успеха. 5 минут, перерыв или день замены. Бесплатный старт.",
+  "description": "Словесные игры для класса. Без подготовки, ваши списки, отслеживание успеха. 5 минут, перерыв или день замены. 7 дней бесплатно, затем $9/мес.",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Бесплатные словесные игры для учителей",
-  "twDescription": "Бесплатные игры. Выбери список, ученики играют. Панель отслеживает. Без подготовки.",
+  "twDescription": "Игры для класса. Выбери список, ученики играют. Панель отслеживает. Без подготовки.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-en.webp"
   ]

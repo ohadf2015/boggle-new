@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Kahoot — Free Alternative',
-      description: 'Vocabulary word games. Free class play (3 classes × 50). Teacher Pro is $9/mo for teacher tools.',
+      description: 'Vocabulary word games. Students play free. Teachers get 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

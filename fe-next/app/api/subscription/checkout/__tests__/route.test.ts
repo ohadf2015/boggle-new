@@ -456,7 +456,7 @@ describe('POST /api/subscription/checkout', () => {
       headers: { 'Content-Type': 'application/json' },
     }))
     expect(res.status).toBe(200)
-    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 7 }))
 
     createCheckout.mockClear()
     await POST(new Request('http://localhost/api/subscription/checkout', {
@@ -500,7 +500,7 @@ describe('POST /api/subscription/checkout', () => {
       body: JSON.stringify({ trial: true }),
       headers: { 'Content-Type': 'application/json' },
     }))
-    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 7 }))
   })
 
   it('inside the free access window, the Polar trial ends when the free trial ends (no second 14 days)', async () => {
@@ -532,7 +532,7 @@ describe('POST /api/subscription/checkout', () => {
       headers: { 'Content-Type': 'application/json' },
     }))
     expect(res.status).toBe(200)
-    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 7 }))
   })
 
   it('at-cap checkout still offers a trial after the free access window ended', async () => {
@@ -544,7 +544,7 @@ describe('POST /api/subscription/checkout', () => {
       body: JSON.stringify({ trial: false, placement: 'class_cap_meter' }),
       headers: { 'Content-Type': 'application/json' },
     }))
-    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 7 }))
   })
 
   it('at-cap checkout still refuses a second Polar trial', async () => {
@@ -583,6 +583,6 @@ describe('POST /api/subscription/checkout', () => {
       headers: { 'Content-Type': 'application/json' },
     }))
     expect(res.status).toBe(200)
-    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 14 }))
+    expect(createCheckout).toHaveBeenCalledWith(expect.objectContaining({ allowTrial: true, trialDays: 7 }))
   })
 })

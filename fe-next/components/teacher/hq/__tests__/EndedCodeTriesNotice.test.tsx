@@ -40,7 +40,7 @@ describe('<EndedCodeTriesNotice> — students who tried to join after the game e
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('Given 3 late students and a teacher who never trialed, Then the note counts them and the Pro line offers the 14-day trial', async () => {
+  it('Given 3 late students and a teacher who never trialed, Then the note counts them and the Pro line offers the 7-day trial', async () => {
     tries(3);
     render(<EndedCodeTriesNotice classroomId="c1" pro={free()} />);
     expect(await screen.findByTestId('hq-ended-code-tries-text')).toHaveTextContent('academy.hq.endedCodeTries:{"count":3}');
@@ -48,7 +48,7 @@ describe('<EndedCodeTriesNotice> — students who tried to join after the game e
     expect(screen.getByTestId('hq-late-join-pro')).toHaveAttribute('data-offer', 'trial');
     const link = screen.getByTestId('teacher-pro-offer-compact');
     expect(link).toHaveAttribute('href', '/en/teacher/upgrade?source=late_join_notice');
-    expect(link.textContent).toMatch(/14/);
+    expect(link.textContent).toMatch(/7/);
   });
 
   it('Given a teacher inside the free access trial, Then the Pro line says keep Teacher Pro after the free access ends (no second trial)', async () => {

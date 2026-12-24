@@ -2,22 +2,22 @@ import type { HelpLocaleContent } from '../helpTypes';
 
 export const jaA: HelpLocaleContent = {
   'create-teacher-account': {
-    title: '無料の先生アカウントを作る',
-    summary: 'Googleかメールのワンタイムリンクで登録すると、その場で承認されて先生HQに入れます。所要時間は約1分、カード登録は不要です。',
+    title: '先生アカウントを作る',
+    summary: 'Googleかメールのワンタイムリンクで登録すると、その場で承認されて、お試しのクラスゲームで遊べます。所要時間は約1分、登録にカードは要りません。',
     keywords: '登録, サインアップ, ログイン, サインイン, アカウント, 先生アクセス, 承認, パスワード, google, マジックリンク',
     blocks: [
-      { t: 'p', text: '生徒にはアカウントは必要ありません。先生はアカウントを作ることで、クラス・単語リスト・結果を一か所にまとめて保存できます。無料で、無料プランに期限はありません。' },
+      { t: 'p', text: '生徒にはアカウントは必要ありません。先生はアカウントを作ることで、クラス・単語リスト・結果を一か所にまとめて保存できます。アカウントは無料です。ご自分のクラスは、Teacher Proの{trialDays}日間無料で始まります。' },
       {
         t: 'steps',
         items: [
           { title: '先生用の登録画面を開く', body: '[先生HQ](app:/teacher)を開き、[[education.access.auth_required_cta]]を選びます。すでにLexiClashのアカウントがある場合は[[education.access.auth_signin_cta]]を選んでください。' },
           { title: 'ログイン方法を選ぶ', body: 'いちばん早いのは[[auth.continueWithGoogle]]です。メールがよければ学校のアドレスを入力すると、ワンタイムのログインリンクが届くので、パスワードを覚える必要はありません。[[auth.magicLink.usePassword]]も選べます。', shot: 'teacher-signup' },
           { title: '承認を受ける', body: '先生アクセスはすぐに承認されます。順番待ちも、確認の電話もありません。' },
-          { title: '先生HQを見てみる', body: 'すぐに始められるゲームが用意された[[teacher.nav.play]]画面が開きます。横のメニュー（スマホでは画面下）に[[teacher.nav.classes]]、[[teacher.nav.lessons]]、[[teacher.nav.reports]]、[[teacher.nav.me]]があります。', shot: 'hq-overview' },
+          { title: '先生HQを見てみる', body: 'まずはお試しのクラスゲームで遊べます。無料期間が始まると、すぐに始められるゲームが用意された[[teacher.nav.play]]画面が開きます。横のメニュー（スマホでは画面下）に[[teacher.nav.classes]]、[[teacher.nav.lessons]]、[[teacher.nav.reports]]、[[teacher.nav.me]]があります。', shot: 'hq-overview' },
         ],
       },
       { t: 'tip', text: '最初のゲームの前に準備は要りません。[[teacher.playNow.goLive]]を押せば、参加コードが黒板に映るあいだにLexiClashがクラスを作ってくれます。' },
-      { t: 'pro', text: '無料プランでは、最大{students}人のクラスを{classes}つまで使えます。Teacher Proは任意で、担当クラスが増えたときや、より詳しいレポートが欲しくなったときに検討すれば十分です。' },
+      { t: 'pro', text: 'ご自分のクラスで使うにはTeacher Proを始めます。カードを登録すると{trialDays}日間無料、その後は解約するまで月{price}です。最初の請求の前日にメールでお知らせします。生徒はいつでも無料です。' },
     ],
   },
   'create-a-class': {
@@ -36,7 +36,7 @@ export const jaA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'クラスの言語は大切です。それがクラスでプレイする言語になります。スペイン語のクラスは、先生の画面が日本語でもスペイン語の単語でプレイします。' },
-      { t: 'pro', text: '無料プラン：クラスは{classes}つまで、1クラスの生徒は{students}人まで。Teacher Proならどちらの上限もなくなります。' },
+      { t: 'pro', text: 'Teacher Proなら、クラス数にも生徒数にも上限がありません。カード登録で最初の{trialDays}日間は無料、その後は月{price}です。' },
     ],
   },
   'start-a-live-game': {
@@ -136,7 +136,7 @@ export const jaA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: '誰が終えたかを見るには、[[teacher.dashboard.tools]]を開いて[[eduHq.tools.assignments]]へ。課題は進行中・期限切れ・完了に分けて表示されます。' },
-      { t: 'pro', text: '無料プランでは1クラスにつき課題は{assignments}件まで。Teacher Proなら無制限です。' },
+      { t: 'pro', text: '宿題はTeacher Proの機能で、課題の数に上限はありません。' },
     ],
   },
 };

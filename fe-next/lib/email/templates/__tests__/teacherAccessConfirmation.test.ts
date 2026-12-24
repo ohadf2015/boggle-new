@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { teacherAccessConfirmation } from '../teacherAccessConfirmation';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 
 const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
 
@@ -95,6 +96,33 @@ describe('teacherAccessConfirmation email', () => {
     expect(html).toMatch(/[֐-׿]/);
   });
 
+  describe('a new teacher (no access window)', () => {
+    it.each(LOCALES)('%s: says the free days, the card, the price after and the sample game', (locale) => {
+      const { subject, html } = teacherAccessConfirmation({ full_name: 'Jane', locale });
+      expect(TEACHER_PRO_TRIAL_DAYS).toBe(7);
+      expect(html).toMatch(/7 (days|ימים|dagar|días|дней)|7日間/);
+      expect(html).toMatch(/card|כרטיס|kort|カード|tarjeta|карт/);
+      expect(html).toMatch(/\$9|9\$/);
+      expect(`${subject}${html}`).not.toMatch(/14[- ]?(day|dag|día|дн|日|ימ|יו)|—/);
+      expect(subject).not.toBe(teacherAccessConfirmation({ full_name: 'Jane', locale, keepsFreePlan: true }).subject);
+    });
+
+    it('offers the sample game first and promises the notice and the cancel', () => {
+      const { subject, html } = teacherAccessConfirmation({ full_name: 'Jane', locale: 'en' });
+      expect(subject).toBe('Your LexiClash teacher account is ready');
+      expect(html).toContain('Play a sample class game');
+      expect(html).toContain('the day before the charge');
+      expect(html).toContain('cancel in one tap and pay nothing');
+      expect(html).not.toContain('try it with a class today');
+    });
+
+    it('a teacher from before the change is told the class is open, with no card terms', () => {
+      const { html } = teacherAccessConfirmation({ full_name: 'Jane', locale: 'en', keepsFreePlan: true });
+      expect(html).toContain('try it with a class today');
+      expect(html).not.toContain('To use LexiClash with your class, add a card');
+    });
+  });
+
   describe('trial window line', () => {
     const trialExpiresAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000 - 60_000).toISOString();
 
@@ -154,11 +182,11 @@ describe('teacherAccessConfirmation email', () => {
       expect(html).toContain('href="https://www.lexiclash.live/en/teacher?utm_source=email&amp;utm_medium=lifecycle&amp;utm_campaign=access_approved"');
     });
 
-    it('an ended trial goes straight to $9/mo; no date falls back to the 14-day trial', () => {
+    it('an ended trial goes straight to $9/mo; no date is offered the 7-day card trial', () => {
       const ended = teacherAccessConfirmation({ full_name: 'Jane', locale: 'en', trialExpiresAt: new Date(Date.now() - 86400000).toISOString() }).html;
       expect(ended).toContain('Continue with Teacher Pro');
       const none = teacherAccessConfirmation({ full_name: 'Jane', locale: 'en' }).html;
-      expect(none).toContain('Start your 14-day Teacher Pro trial');
+      expect(none).toContain('Start your 7-day Teacher Pro trial');
     });
   });
 });

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: 'LexiClash vs Pear Deck Teacher Free — Named-Response Honesty (2026) | LexiClash',
     description:
-      'LexiClash vs Pear Deck Teacher Free: unlimited sessions/participants, but named student responses only via spreadsheet export or Flashcard Factory hover. Premium Teacher Dashboard shows names, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash classroom roster + named feedback on free.',
+      'LexiClash vs Pear Deck Teacher Free: unlimited sessions/participants, but named student responses only via spreadsheet export or Flashcard Factory hover. Premium Teacher Dashboard shows names, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash classroom roster + named feedback, 7 days free, then $9/mo.',
     keywords:
       'lexiclash vs pear deck, peardeck teacher free named responses, pear deck free alternative, pear deck teacher dashboard premium, whole class vocabulary game',
     openGraph: {

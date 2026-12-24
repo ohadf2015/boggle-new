@@ -83,7 +83,7 @@ const TEACHER_COPY = {
   en: {
     summary: '1 class, 19 students, 15 rounds and their reports will be permanently deleted.',
     stop: 'Just stop the emails',
-    free: 'The free plan stays free',
+    free: 'Keep your account, pay nothing',
     oneClass: 'Delete your class instead',
     reasonTitle: "What's the main reason? (optional)",
     reason: 'Too expensive',
@@ -92,7 +92,7 @@ const TEACHER_COPY = {
   es: {
     summary: '1 clase, 19 estudiantes, 15 partidas y sus reportes se eliminarán permanentemente.',
     stop: 'Solo dejar de recibir correos',
-    free: 'El plan gratis sigue siendo gratis',
+    free: 'Conserva tu cuenta sin pagar',
     oneClass: 'Eliminar tu clase en su lugar',
     reasonTitle: '¿Cuál es el motivo principal? (opcional)',
     reason: 'Demasiado caro',
@@ -101,7 +101,7 @@ const TEACHER_COPY = {
   he: {
     summary: '1 כיתה, 19 תלמידים, 15 משחקים והדוחות שלהם יימחקו לצמיתות.',
     stop: 'רק להפסיק את המיילים',
-    free: 'התוכנית החינמית נשארת חינמית',
+    free: 'להשאיר את החשבון בלי לשלם',
     oneClass: 'למחוק את הכיתה במקום',
     reasonTitle: 'מה הסיבה העיקרית? (אופציונלי)',
     reason: 'יקר מדי',

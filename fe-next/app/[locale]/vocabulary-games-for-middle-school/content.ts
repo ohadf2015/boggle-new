@@ -35,16 +35,16 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
   en: {
     metaTitle: 'Vocabulary Games for Middle School — Free, No-Login Multiplayer (2026) | LexiClash',
     metaDescription:
-      'Free vocabulary games for middle school. Live whole-class multiplayer and 1v1 duels students join with a 6-character code — no logins, no signup. Use your own word lists, levelled per student for ESL, ready in under a minute.',
+      'Vocabulary games for middle school, free for students. Live whole-class multiplayer and 1v1 duels students join with a 6-character code — no logins, no signup. Use your own word lists, levelled per student for ESL, ready in under a minute.',
     ogTitle: 'Vocabulary Games for Middle School — Free & No-Login',
     ogDescription:
-      'Live multiplayer vocabulary games for grades 6–8. Join with a code, no signup. Your word lists. Free to start.',
+      'Live multiplayer vocabulary games for grades 6–8. Join with a code, no signup. Your word lists. 7 days free.',
     twitterTitle: 'Vocabulary Games for Middle School — Free',
-    twitterDescription: 'Live multiplayer vocabulary games, grades 6–8. No login. Free.',
+    twitterDescription: 'Live multiplayer vocabulary games, grades 6–8. No login. 7 days free.',
     heroTitle: 'Vocabulary games middle schoolers actually want to play.',
     intro:
-      'Middle school vocabulary review dies when it\'s a worksheet and stalls when it needs 30 logins. LexiClash is the fix: free, live word games your students join with a 6-character code — no accounts, no signup. Drop in this week\'s word list, project the code, and the whole class plays at once. Word-formation gameplay drills spelling and recall (not lucky guessing), difficulty is set per student across support, core and challenge for ESL and advanced readers, and you get a teacher dashboard for instant formative data. Ready in under a minute.',
-    ctaStart: 'Start a Class Game Free',
+      'Middle school vocabulary review dies when it\'s a worksheet and stalls when it needs 30 logins. LexiClash is the fix: live word games your students join with a 6-character code — no accounts, no signup. Drop in this week\'s word list, project the code, and the whole class plays at once. Word-formation gameplay drills spelling and recall (not lucky guessing), difficulty is set per student across support, core and challenge for ESL and advanced readers, and you get a teacher dashboard for instant formative data. Ready in under a minute. Students always play free. Teachers: 7 days free with a card, then $9 a month.',
+    ctaStart: 'Try a Class Game',
     ctaDuels: 'Run a 1v1 Duel',
     ctaMore: 'All Classroom Games',
     fitsTitle: 'Why it works for grades 6–8',
@@ -93,7 +93,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     faqs: [
       {
         q: 'Are these vocabulary games really free for middle school?',
-        a: 'Yes — whole-class multiplayer, 1v1 duels, custom word lists and the teacher dashboard are all free, for up to 3 classes of 50 students. Teacher Pro ($9/month) adds unlimited classes and the progress reports; a live game holds 50 players.'
+        a: 'Yes, to play. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel.'
       },
       {
         q: 'Do my middle schoolers need accounts or logins?',
@@ -124,22 +124,22 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     ],
     finalTitle: 'Try it before next class',
     finalBody:
-      'Take this week\'s vocabulary list, project a join code, and watch the whole class compete. No signup, no credit card, no email capture — if it isn\'t a fit, you\'ve lost five minutes.',
-    finalCta: 'Start a Classroom Game Free',
+      'Take this week\'s vocabulary list, project a join code, and watch the whole class compete. You can play a sample game before adding a card, and your first 7 days with the class are free. Then it is $9 a month until you cancel.',
+    finalCta: 'Try a Class Game',
   },
   he: {
     metaTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם, ללא התחברות, מולטיפלייר (2026) | LexiClash',
     metaDescription:
-      'משחקי אוצר מילים חינם לחטיבת ביניים. מולטיפלייר כיתתי חי ודיואלים 1v1 שהתלמידים מצטרפים אליהם עם קוד בן 6 תווים — ללא התחברות, ללא הרשמה. השתמש ברשימות המילים שלך, מדורג לכל תלמיד לאנגלית כשפה זרה, מוכן בפחות מדקה.',
+      'משחקי אוצר מילים לחטיבת ביניים, חינם לתלמידים. מולטיפלייר כיתתי חי ודיואלים 1v1 שהתלמידים מצטרפים אליהם עם קוד בן 6 תווים — ללא התחברות, ללא הרשמה. השתמש ברשימות המילים שלך, מדורג לכל תלמיד לאנגלית כשפה זרה, מוכן בפחות מדקה.',
     ogTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם וללא התחברות',
     ogDescription:
-      'משחקי אוצר מילים מולטיפלייר חיים לכיתות 6–8. הצטרף עם קוד, ללא הרשמה. רשימות המילים שלך. מתחילים בחינם.',
+      'משחקי אוצר מילים מולטיפלייר חיים לכיתות 6–8. הצטרף עם קוד, ללא הרשמה. רשימות המילים שלך. 7 ימים חינם.',
     twitterTitle: 'משחקי אוצר מילים לחטיבת ביניים — חינם',
-    twitterDescription: 'משחקי אוצר מילים מולטיפלייר חיים, כיתות 6–8. ללא התחברות. חינם.',
+    twitterDescription: 'משחקי אוצר מילים מולטיפלייר חיים, כיתות 6–8. ללא התחברות. 7 ימים חינם.',
     heroTitle: 'משחקי אוצר מילים שתלמידי חטיבת ביניים באמת רוצים לשחק.',
     intro:
-      'חזרה על אוצר מילים בחטיבת ביניים מתה כשזה דף עבודה ונתקעת כשצריך 30 התחברויות. LexiClash היא הפתרון: משחקי מילים חיים וחינם שהתלמידים שלך מצטרפים אליהם עם קוד בן 6 תווים — ללא חשבונות, ללא הרשמה. הוסף את רשימת המילים של השבוע, הקרן את הקוד, וכל הכיתה משחקת בו-זמנית. משחקיית היווצרות מילים מתרגלת איות ושליפה (לא ניחוש מזל), רמות קושי לכל תלמיד — תמיכה, ליבה ואתגר — לתלמידי אנגלית כשפה זרה ולקוראים מתקדמים, ואתה מקבל לוח קבלות למורה עם נתונים פורמטיביים מיידיים. מוכן בפחות מדקה.',
-    ctaStart: 'התחל משחק כיתתי חינם',
+      'חזרה על אוצר מילים בחטיבת ביניים מתה כשזה דף עבודה ונתקעת כשצריך 30 התחברויות. LexiClash היא הפתרון: משחקי מילים חיים שהתלמידים שלך מצטרפים אליהם עם קוד בן 6 תווים — ללא חשבונות, ללא הרשמה. הוסף את רשימת המילים של השבוע, הקרן את הקוד, וכל הכיתה משחקת בו-זמנית. משחקיית היווצרות מילים מתרגלת איות ושליפה (לא ניחוש מזל), רמות קושי לכל תלמיד — תמיכה, ליבה ואתגר — לתלמידי אנגלית כשפה זרה ולקוראים מתקדמים, ואתה מקבל לוח קבלות למורה עם נתונים פורמטיביים מיידיים. מוכן בפחות מדקה. תלמידים תמיד משחקים בחינם. מורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
+    ctaStart: 'נסו משחק כיתתי',
     ctaDuels: 'השחק דואל 1v1',
     ctaMore: 'כל משחקי הכיתה',
     fitsTitle: 'למה זה עובד לכיתות 6–8',
@@ -188,7 +188,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     faqs: [
       {
         q: 'משחקי אוצר מילים אלה באמת חינם לחטיבת ביניים?',
-        a: 'כן — LexiClash חינם לחלוטין ללא שכבה פרמיום. מולטיפלייר כיתתי, דו-קרבות אחד על אחד, רשימות מילים מותאמות ולוח הבקרה למורה הם כולם חינם, ללא מגבלה לתלמיד או לכיתה מעבר ל-30 תלמידים למשחק חי.'
+        a: 'לשחק, כן. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים.'
       },
       {
         q: 'האם תלמידי חטיבת ביניים שלי צריכים חשבונות או התחברויות?',
@@ -219,22 +219,22 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     ],
     finalTitle: 'נסה את זה לפני הכיתה הבאה',
     finalBody:
-      'קח את רשימת אוצר המילים של השבוע, הקרן קוד הצטרפות וצפה בכל הכיתה מתחרה. ללא הרשמה, ללא כרטיס אשראי, ללא לכידת דוא״ל — אם זה לא התאמה, הפסדת חמש דקות.',
-    finalCta: 'התחל משחק כיתתי חינם',
+      'קח את רשימת אוצר המילים של השבוע, הקרן קוד הצטרפות וצפה בכל הכיתה מתחרה. אפשר לשחק משחק לדוגמה עוד לפני שמוסיפים כרטיס, ו-7 הימים הראשונים עם הכיתה חינם. אחר כך $9 לחודש עד שמבטלים.',
+    finalCta: 'נסו משחק כיתתי',
   },
   sv: {
     metaTitle: 'Ordförrådslekar för mellanstadiet — gratis, ingen inloggning, multiplayer (2026) | LexiClash',
     metaDescription:
-      'Gratis ordförrådslekar för mellanstadiet. Live hel-klass-multiplayer och 1v1-dueller som elever ansluter till med en kod på sex tecken — ingen inloggning, ingen registrering. Använd dina egna ordlistor, nivåanpassad per elev för ESL, klara på under en minut.',
+      'Ordförrådslekar för mellanstadiet, gratis för eleverna. Live hel-klass-multiplayer och 1v1-dueller som elever ansluter till med en kod på sex tecken — ingen inloggning, ingen registrering. Använd dina egna ordlistor, nivåanpassad per elev för ESL, klara på under en minut.',
     ogTitle: 'Ordförrådslekar för mellanstadiet — gratis & ingen inloggning',
     ogDescription:
-      'Live multiplayer-ordförrådslekar för årskurs 6–8. Gå med med en kod, ingen registrering. Dina ordlistor. Gratis att komma igång.',
+      'Live multiplayer-ordförrådslekar för årskurs 6–8. Gå med med en kod, ingen registrering. Dina ordlistor. 7 dagar gratis.',
     twitterTitle: 'Ordförrådslekar för mellanstadiet — gratis',
-    twitterDescription: 'Live multiplayer ordförrådslekar, årskurs 6–8. Ingen inloggning. Gratis.',
+    twitterDescription: 'Live multiplayer ordförrådslekar, årskurs 6–8. Ingen inloggning. 7 dagar gratis.',
     heroTitle: 'Ordförrådslekar som mellanstadieelever faktiskt vill spela.',
     intro:
-      'Ordförrådsrepetition i mellanstadiet dör när det är ett arbetsblad och stannar när det behövs 30 inloggningar. LexiClash är lösningen: gratis, live ordlekar som dina elever ansluter till med en kod på sex tecken — inga konton, ingen registrering. Släpp in denna veckas ordlista, projicera koden, och hela klassen spelar tillsammans. Ordbildningsspelmekaniken tränar stavning och återkallelse (inte slumpmässig gissning), svårighetsnivån sätts per elev — stöd, kärna och utmaning — för ESL och avancerade läsare, och du får en lärardashboard för omedelbar formativ data. Klara på under en minut.',
-    ctaStart: 'Starta ett klassrum-spel gratis',
+      'Ordförrådsrepetition i mellanstadiet dör när det är ett arbetsblad och stannar när det behövs 30 inloggningar. LexiClash är lösningen: live ordlekar som dina elever ansluter till med en kod på sex tecken — inga konton, ingen registrering. Släpp in denna veckas ordlista, projicera koden, och hela klassen spelar tillsammans. Ordbildningsspelmekaniken tränar stavning och återkallelse (inte slumpmässig gissning), svårighetsnivån sätts per elev — stöd, kärna och utmaning — för ESL och avancerade läsare, och du får en lärardashboard för omedelbar formativ data. Klara på under en minut. Eleverna spelar alltid gratis. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
+    ctaStart: 'Prova ett klasspel',
     ctaDuels: 'Kör en 1v1-duell',
     ctaMore: 'Alla klassrumsspel',
     fitsTitle: 'Varför det fungerar för årskurs 6–8',
@@ -283,7 +283,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     faqs: [
       {
         q: 'Är dessa ordförrådslekar verkligen gratis för mellanstadiet?',
-        a: 'Ja — hel-klass-multiplayer, 1v1-dueller, anpassade ordlistor och lärardashboarden är alla gratis, för upp till 3 klasser med 50 elever. Teacher Pro ($9/månad) ger obegränsade klasser och progressrapporter; ett live-spel rymmer 50 spelare.'
+        a: 'Ja, att spela. Eleverna spelar alltid gratis, och ett vanligt flerspelarrum för upp till 50 spelare är gratis, utan konto och utan kort. Klassverktygen (klasspel med egna listor, läxor, rapporter) är gratis i 7 dagar med kort, sedan kostar Teacher Pro $9 i månaden tills du avslutar.'
       },
       {
         q: 'Behöver mina mellanstadieelever konton eller inloggningar?',
@@ -314,22 +314,22 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     ],
     finalTitle: 'Prova det före nästa lektion',
     finalBody:
-      'Ta denna veckas ordlista, projicera en anslutningskod och se hur hela klassen tävlar. Ingen registrering, inget kreditkort, ingen e-postfångst — om det inte passar, har du förlorat fem minuter.',
-    finalCta: 'Starta ett klassrum-spel gratis',
+      'Ta denna veckas ordlista, projicera en anslutningskod och se hur hela klassen tävlar. Du kan spela ett provspel innan du lägger till ett kort, och de första 7 dagarna med klassen är gratis. Sedan kostar det $9 i månaden tills du avslutar.',
+    finalCta: 'Prova ett klasspel',
   },
   ja: {
     metaTitle: 'Vocabulary Games for Middle School — Free, No-Login Multiplayer (2026) | LexiClash',
     metaDescription:
-      'Free vocabulary games for middle school. Live whole-class multiplayer and 1v1 duels students join with a 6-character code — no logins, no signup. Use your own word lists, levelled per student for ESL, ready in under a minute.',
+      'Vocabulary games for middle school, free for students. Live whole-class multiplayer and 1v1 duels students join with a 6-character code — no logins, no signup. Use your own word lists, levelled per student for ESL, ready in under a minute.',
     ogTitle: 'Vocabulary Games for Middle School — Free & No-Login',
     ogDescription:
-      'Live multiplayer vocabulary games for grades 6–8. Join with a code, no signup. Your word lists. Free to start.',
+      'Live multiplayer vocabulary games for grades 6–8. Join with a code, no signup. Your word lists. 7 days free.',
     twitterTitle: 'Vocabulary Games for Middle School — Free',
-    twitterDescription: 'Live multiplayer vocabulary games, grades 6–8. No login. Free.',
+    twitterDescription: 'Live multiplayer vocabulary games, grades 6–8. No login. 7 days free.',
     heroTitle: '中学生が本当にやりたい語彙ゲーム。',
     intro:
-      'Middle school vocabulary review dies when it\'s a worksheet and stalls when it needs 30 logins. LexiClash is the fix: free, live word games your students join with a 6-character code — no accounts, no signup. Drop in this week\'s word list, project the code, and the whole class plays at once. Word-formation gameplay drills spelling and recall (not lucky guessing), difficulty is set per student across support, core and challenge for ESL and advanced readers, and you get a teacher dashboard for instant formative data. Ready in under a minute.',
-    ctaStart: 'クラスゲームを無料で開始',
+      'Middle school vocabulary review dies when it\'s a worksheet and stalls when it needs 30 logins. LexiClash is the fix: live word games your students join with a 6-character code — no accounts, no signup. Drop in this week\'s word list, project the code, and the whole class plays at once. Word-formation gameplay drills spelling and recall (not lucky guessing), difficulty is set per student across support, core and challenge for ESL and advanced readers, and you get a teacher dashboard for instant formative data. Ready in under a minute. Students always play free. Teachers: 7 days free with a card, then $9 a month.',
+    ctaStart: 'クラスゲームを試す',
     ctaDuels: '1v1デュエルを実行',
     ctaMore: 'すべてのクラスルームゲーム',
     fitsTitle: '6～8年生に最適な理由',
@@ -378,7 +378,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     faqs: [
       {
         q: 'これらの語彙ゲームは本当に中学生向けに無料ですか？',
-        a: 'Yes — whole-class multiplayer, 1v1 duels, custom word lists and the teacher dashboard are all free, for up to 3 classes of 50 students. Teacher Pro ($9/month) adds unlimited classes and the progress reports; a live game holds 50 players.'
+        a: 'Yes, to play. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel.'
       },
       {
         q: '中学生はアカウントまたはログインが必要ですか？',
@@ -409,22 +409,22 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     ],
     finalTitle: '次のクラスの前に試してください',
     finalBody:
-      'Take this week\'s vocabulary list, project a join code, and watch the whole class compete. No signup, no credit card, no email capture — if it isn\'t a fit, you\'ve lost five minutes.',
-    finalCta: 'クラスゲームを無料で開始',
+      'Take this week\'s vocabulary list, project a join code, and watch the whole class compete. You can play a sample game before adding a card, and your first 7 days with the class are free. Then it is $9 a month until you cancel.',
+    finalCta: 'クラスゲームを試す',
   },
   es: {
     metaTitle: 'Juegos de Vocabulario para Secundaria — Gratis, Sin Inicio de Sesión, Multijugador (2026) | LexiClash',
     metaDescription:
-      'Juegos de vocabulario gratuitos para la secundaria. Multijugador en directo de toda la clase y duelos 1v1 a los que los estudiantes se unen con un código de 6 caracteres — sin inicio de sesión, sin registro. Usa tus propias listas de palabras, nivelada por estudiante para ESL, lista en menos de un minuto.',
+      'Juegos de vocabulario para la secundaria, gratis para los estudiantes. Multijugador en directo de toda la clase y duelos 1v1 a los que los estudiantes se unen con un código de 6 caracteres — sin inicio de sesión, sin registro. Usa tus propias listas de palabras, nivelada por estudiante para ESL, lista en menos de un minuto.',
     ogTitle: 'Juegos de Vocabulario para Secundaria — Gratis y Sin Inicio de Sesión',
     ogDescription:
-      'Juegos de vocabulario multijugador en directo para los grados 6–8. Únete con un código, sin registro. Tus listas de palabras. Empieza gratis.',
+      'Juegos de vocabulario multijugador en directo para los grados 6–8. Únete con un código, sin registro. Tus listas de palabras. 7 días gratis.',
     twitterTitle: 'Juegos de Vocabulario para Secundaria — Gratis',
-    twitterDescription: 'Juegos de vocabulario multijugador en directo, grados 6–8. Sin inicio de sesión. Gratis.',
+    twitterDescription: 'Juegos de vocabulario multijugador en directo, grados 6–8. Sin inicio de sesión. 7 días gratis.',
     heroTitle: 'Juegos de vocabulario que los estudiantes de secundaria realmente quieren jugar.',
     intro:
-      'La revisión de vocabulario de secundaria muere cuando es una hoja de trabajo y se detiene cuando necesita 30 inicios de sesión. LexiClash es la solución: juegos de palabras en directo y gratuitos a los que tus estudiantes se unen con un código de 6 caracteres — sin cuentas, sin registro. Agrega la lista de palabras de esta semana, proyecta el código, y toda la clase juega a la vez. La mecánica de juego de formación de palabras practica la ortografía y el recuerdo (no adivinanzas de suerte), la dificultad se fija por estudiante entre apoyo, base y desafío para ESL y lectores avanzados, y obtienes un panel de control de maestro para datos formativos instantáneos. Listo en menos de un minuto.',
-    ctaStart: 'Inicia un Juego de Clase Gratis',
+      'La revisión de vocabulario de secundaria muere cuando es una hoja de trabajo y se detiene cuando necesita 30 inicios de sesión. LexiClash es la solución: juegos de palabras en directo a los que tus estudiantes se unen con un código de 6 caracteres — sin cuentas, sin registro. Agrega la lista de palabras de esta semana, proyecta el código, y toda la clase juega a la vez. La mecánica de juego de formación de palabras practica la ortografía y el recuerdo (no adivinanzas de suerte), la dificultad se fija por estudiante entre apoyo, base y desafío para ESL y lectores avanzados, y obtienes un panel de control de maestro para datos formativos instantáneos. Listo en menos de un minuto. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
+    ctaStart: 'Try a Class Game',
     ctaDuels: 'Ejecutar un Duelo 1v1',
     ctaMore: 'Todos los Juegos de Aula',
     fitsTitle: 'Por qué funciona para los grados 6–8',
@@ -473,7 +473,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     faqs: [
       {
         q: '¿Estos juegos de vocabulario son realmente gratuitos para la secundaria?',
-        a: 'Sí — LexiClash es completamente gratis sin nivel premium. Multijugador de toda la clase, duelos 1v1, listas de palabras personalizadas y el panel de control del maestro son todos gratuitos, sin límite por estudiante o por clase más allá de 30 estudiantes por juego en directo.'
+        a: 'Jugar, sí. El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles.'
       },
       {
         q: '¿Mis estudiantes de secundaria necesitan cuentas o inicios de sesión?',
@@ -504,22 +504,22 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     ],
     finalTitle: 'Pruébalo antes de la próxima clase',
     finalBody:
-      'Toma la lista de vocabulario de esta semana, proyecta un código de unión y mira cómo compite toda la clase. Sin registro, sin tarjeta de crédito, sin captura de correo electrónico — si no es un ajuste, has perdido cinco minutos.',
-    finalCta: 'Inicia un Juego de Clase Gratis',
+      'Toma la lista de vocabulario de esta semana, proyecta un código de unión y mira cómo compite toda la clase. Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles.',
+    finalCta: 'Try a Class Game',
   },
   ru: {
     metaTitle: 'Словарные игры для средней школы — бесплатно, без входа, мультиплеер (2026) | LexiClash',
     metaDescription:
-      'Бесплатные словарные игры для средней школы. Живой мультиплеер для целого класса и дуэли 1v1, к которым ученики присоединяются по коду из 6 символов — без входа, без регистрации. Используйте свои списки слов, с уровнем для каждого ученика для ESL, готово менее чем за минуту.',
+      'Словарные игры для средней школы, бесплатно для учеников. Живой мультиплеер для целого класса и дуэли 1v1, к которым ученики присоединяются по коду из 6 символов — без входа, без регистрации. Используйте свои списки слов, с уровнем для каждого ученика для ESL, готово менее чем за минуту.',
     ogTitle: 'Словарные игры для средней школы — бесплатно и без входа',
     ogDescription:
-      'Живые многопользовательские словарные игры для 6–8 классов. Присоединитесь по коду, без регистрации. Ваши списки слов. Бесплатно навсегда.',
+      'Живые многопользовательские словарные игры для 6–8 классов. Присоединитесь по коду, без регистрации. Ваши списки слов. 7 дней бесплатно, затем $9/мес.',
     twitterTitle: 'Словарные игры для средней школы — бесплатно',
-    twitterDescription: 'Живые многопользовательские словарные игры, 6–8 классы. Без входа. Бесплатно.',
+    twitterDescription: 'Живые многопользовательские словарные игры, 6–8 классы. Без входа. 7 дней бесплатно.',
     heroTitle: 'Словарные игры, которые учащиеся средней школы действительно хотят играть.',
     intro:
-      'Повторение словарного запаса в средней школе умирает, когда это рабочий лист, и застревает, когда требуется 30 входов. LexiClash — решение: бесплатные живые словесные игры, к которым ваши ученики присоединяются по коду из 6 символов — без учетных записей, без регистрации. Загрузите список слов этой недели, проецируйте код, и весь класс играет одновременно. Геймплей образования слов тренирует орфографию и извлечение из памяти (не удачное угадывание), уровень сложности задаётся для каждого ученика — поддержка, база и вызов — для ESL и продвинутых читателей, и вы получаете панель инструментов учителя для мгновенных формирующих данных. Готово менее чем за минуту.',
-    ctaStart: 'Начать классную игру бесплатно',
+      'Повторение словарного запаса в средней школе умирает, когда это рабочий лист, и застревает, когда требуется 30 входов. LexiClash — решение: живые словесные игры, к которым ваши ученики присоединяются по коду из 6 символов — без учетных записей, без регистрации. Загрузите список слов этой недели, проецируйте код, и весь класс играет одновременно. Геймплей образования слов тренирует орфографию и извлечение из памяти (не удачное угадывание), уровень сложности задаётся для каждого ученика — поддержка, база и вызов — для ESL и продвинутых читателей, и вы получаете панель инструментов учителя для мгновенных формирующих данных. Готово менее чем за минуту. Ученики всегда играют бесплатно. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
+    ctaStart: 'Попробовать игру для класса',
     ctaDuels: 'Провести дуэль 1v1',
     ctaMore: 'Все игры класса',
     fitsTitle: 'Почему это работает для 6–8 классов',
@@ -568,7 +568,7 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     faqs: [
       {
         q: 'Эти словарные игры действительно бесплатны для средней школы?',
-        a: 'Да — мультиплеер для всего класса, дуэли 1v1, свои списки слов и панель учителя бесплатны до 3 классов по 50 учеников. Teacher Pro ($9/месяц) добавляет безлимитные классы и отчёты о прогрессе; живая игра вмещает 50 игроков.'
+        a: 'Играть можно бесплатно. Ученики всегда играют бесплатно, и обычная многопользовательская комната до 50 игроков тоже бесплатна: без аккаунта и без карты. Инструменты для класса (игры со своими списками, домашние задания, отчёты) бесплатны 7 дней с картой, затем Teacher Pro стоит $9 в месяц, пока вы его не отмените.'
       },
       {
         q: 'Нужны ли учащимся средней школы учетные записи или входы?',
@@ -599,8 +599,8 @@ const contentMap: Record<MiddleSchoolLocale, LocaleContent> = {
     ],
     finalTitle: 'Попробуйте перед следующим классом',
     finalBody:
-      'Возьмите список словарного запаса этой недели, проецируйте код присоединения и смотрите, как весь класс конкурирует. Без регистрации, без кредитной карты, без перехвата электронной почты — если это не подходит, вы потеряли пять минут.',
-    finalCta: 'Начать классную игру бесплатно',
+      'Возьмите список словарного запаса этой недели, проецируйте код присоединения и смотрите, как весь класс конкурирует. Пробную игру можно сыграть до добавления карты, а первые 7 дней с классом бесплатны. Затем $9 в месяц, пока вы не отмените.',
+    finalCta: 'Попробовать игру для класса',
   },
 };
 

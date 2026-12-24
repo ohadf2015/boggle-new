@@ -1,4 +1,6 @@
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
+import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 
 export type ComparisonRowDef = {
   featureKey: string;
@@ -35,10 +37,10 @@ export const WORDLE_ROW_DEFS: readonly ComparisonRowDef[] = [
 
 // Freerice row defs (featureKey camelCase identifiers only; no English feature strings here)
 export const FREERICE_ROW_DEFS: readonly ComparisonRowDef[] = [
-  { featureKey: 'free', lexi: '✓', competitor: '✓' },
+  { featureKey: 'free', lexi: `Students ✓, teachers ${TEACHER_PRO_TRIAL_DAYS} days, then $${TEACHER_PRO_PRICE_USD}/mo`, competitor: '✓' },
   { featureKey: 'noStudentLogin', lexi: '✓ 6-character join code', competitor: '✓ Anonymous play' },
   { featureKey: 'coreFormat', lexi: 'Live word-formation games', competitor: 'Solo multiple-choice quiz' },
-  { featureKey: 'liveWholeClassMultiplayer', lexi: '✓ Free, up to 50', competitor: '✗ Solo (group totals only)' },
+  { featureKey: 'liveWholeClassMultiplayer', lexi: `✓ Up to ${MAX_PLAYERS_PER_ROOM}`, competitor: '✗ Solo (group totals only)' },
   { featureKey: 'oneVOneDuels', lexi: '✓', competitor: '✗' },
   { featureKey: 'teacherDashboard', lexi: '✓ Per-student + class-wide', competitor: '✗ Anonymous' },
   { featureKey: 'customWordLists', lexi: '✓', competitor: '✗ Fixed question banks' },

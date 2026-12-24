@@ -8,7 +8,7 @@
  *                   inside the free access trial -> "Keep Teacher Pro after your free trial" (the charge
  *                                                   starts at the trial's end, server-capped)
  *                   access trial ended           -> straight $9/mo, no new trial
- *                   never trialed                -> the 14-day trial
+ *                   never trialed                -> the card trial
  *                 Checkout opens in a new tab so the projector keeps the live room.
  *
  * Analytics (cookie-free server twins, placement `results_report_pdf`, format `report_button`):

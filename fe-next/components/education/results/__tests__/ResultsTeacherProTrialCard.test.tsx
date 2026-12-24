@@ -45,10 +45,10 @@ describe('ResultsTeacherProTrialCard', () => {
     funnel.trackTeacherProUpgradeClick.mockClear();
   });
 
-  it('offers the 14-day trial and a school quote link to a free teacher', () => {
+  it('offers the 7-day trial and a school quote link to a free teacher', () => {
     render(<ResultsTeacherProTrialCard language="en" />);
     const cta = screen.getByTestId('results-teacher-pro-trial-cta');
-    expect(cta).toHaveTextContent('Start your 14-day Teacher Pro trial');
+    expect(cta).toHaveTextContent('Start your 7-day Teacher Pro trial');
     expect(cta.getAttribute('href')).toMatch(/^\/en\/teacher\/upgrade/);
     expect(screen.getByTestId('results-teacher-pro-trial-card')).toHaveTextContent('$9/mo');
     const quote = screen.getByTestId('results-school-quote-link');
@@ -81,7 +81,7 @@ describe('ResultsTeacherProTrialCard', () => {
     expect(screen.getByTestId('results-teacher-pro-trial-card')).toHaveAttribute('dir', 'rtl');
   });
 
-  it('inside the free access trial asks to keep Pro when it ends, not for a second 14-day trial', () => {
+  it('inside the free access trial asks to keep Pro when it ends, not for a second 7-day trial', () => {
     pro.accessTrialExpires = new Date(Date.now() + 6 * 24 * 60 * 60 * 1000).toISOString();
     render(<ResultsTeacherProTrialCard language="en" />);
     const card = screen.getByTestId('results-teacher-pro-trial-card');
@@ -89,13 +89,13 @@ describe('ResultsTeacherProTrialCard', () => {
     expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Keep Teacher Pro after my free access ends');
     expect(card).toHaveTextContent('$9/mo starts when your free access ends');
     expect(card).toHaveTextContent('Cancel anytime');
-    expect(card).not.toHaveTextContent('14-day');
+    expect(card).not.toHaveTextContent('7-day');
   });
 
   it('an access trial that already ended gets the normal trial offer', () => {
     pro.accessTrialExpires = new Date(Date.now() - 60_000).toISOString();
     render(<ResultsTeacherProTrialCard language="en" />);
-    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Start your 14-day Teacher Pro trial');
+    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Start your 7-day Teacher Pro trial');
   });
 
   it('free access trial ended: continue with Teacher Pro, no trial wording (results and class-ready)', () => {
@@ -106,7 +106,7 @@ describe('ResultsTeacherProTrialCard', () => {
       expect(card).toHaveTextContent('Your free trial has ended: continue with Teacher Pro');
       expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Continue with Teacher Pro');
       expect(card).toHaveTextContent('$9/mo · Cancel anytime');
-      expect(card).not.toHaveTextContent(/14-day|Start your|Try Teacher Pro free/);
+      expect(card).not.toHaveTextContent(/7-day|Start your|Try Teacher Pro free/);
       unmount();
       resetProOfferSession(); // a new browser session: the full card again
     }
@@ -142,7 +142,7 @@ describe('ResultsTeacherProTrialCard', () => {
         expect(v).not.toMatch(/\{\w+\}/);
         expect(v.length).toBeGreaterThan(0);
       }
-      expect(c.trialCta).toContain('14');
+      expect(c.trialCta).toContain('7');
     }
   });
 });
@@ -304,14 +304,14 @@ describe('ResultsTeacherProTrialCard copy A/B (edu_pro_copy_v1)', () => {
     auth.user = null;
   });
 
-  it('variant a leads with class reports, keeps the 14-day trial button for a never-trialed teacher', async () => {
+  it('variant a leads with class reports, keeps the 7-day trial button for a never-trialed teacher', async () => {
     auth.user = { id: await idFor('a') };
     render(<ResultsTeacherProTrialCard language="en" />);
     const card = screen.getByTestId('results-teacher-pro-trial-card');
     expect(card).toHaveAttribute('data-variant', 'a');
     expect(card).toHaveTextContent('Keep your class reports — $9/mo');
     expect(card).toHaveTextContent(/CSV export/);
-    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Start your 14-day Teacher Pro trial');
+    expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Start your 7-day Teacher Pro trial');
   });
 
   it('variant b leads with the trial', async () => {
@@ -319,7 +319,7 @@ describe('ResultsTeacherProTrialCard copy A/B (edu_pro_copy_v1)', () => {
     render(<ResultsTeacherProTrialCard language="en" />);
     const card = screen.getByTestId('results-teacher-pro-trial-card');
     expect(card).toHaveAttribute('data-variant', 'b');
-    expect(card).toHaveTextContent('Try Teacher Pro free for 14 days');
+    expect(card).toHaveTextContent('Try Teacher Pro free for 7 days');
   });
 
   it('variant a inside the access trial still says keep Teacher Pro after the free access ends, no new trial', async () => {
@@ -329,7 +329,7 @@ describe('ResultsTeacherProTrialCard copy A/B (edu_pro_copy_v1)', () => {
     const card = screen.getByTestId('results-teacher-pro-trial-card');
     expect(card).toHaveTextContent('keep Teacher Pro after your free access ends');
     expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Keep Teacher Pro after my free access ends');
-    expect(card).not.toHaveTextContent(/14-day|Start your/);
+    expect(card).not.toHaveTextContent(/7-day|Start your/);
   });
 
   it('variant a after the access trial ended: straight $9/mo, no trial', async () => {
@@ -339,6 +339,6 @@ describe('ResultsTeacherProTrialCard copy A/B (edu_pro_copy_v1)', () => {
     const card = screen.getByTestId('results-teacher-pro-trial-card');
     expect(card).toHaveTextContent('Get your class reports back — $9/mo');
     expect(screen.getByTestId('results-teacher-pro-trial-cta')).toHaveTextContent('Continue with Teacher Pro');
-    expect(card).not.toHaveTextContent(/14-day|Start your|Try Teacher Pro free/);
+    expect(card).not.toHaveTextContent(/7-day|Start your|Try Teacher Pro free/);
   });
 });

@@ -9,7 +9,7 @@
       "name": "Is LexiClash free for teachers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The free plan needs no card and has no time limit: whole-class play, all 8 game modes, all six languages, no ads and no student logins, for up to 3 classes of 50 students each and 15 live class games a month. Teacher Pro is $9/month and adds per-class analytics, PDF/CSV progress reports and unlimited classes. It starts with a 14-day free trial: a card is needed, and it becomes $9/month unless you cancel."
+        "text": "Free for the first 7 days. You add a card to start, nothing is charged during the free days, and we email you the day before the first charge. After that Teacher Pro is $9/month until you cancel. It includes whole-class play, all 8 game modes, all six languages, unlimited classes, homework, per-class analytics and PDF/CSV progress reports, with no ads and no student logins. Students always play free, and you can play a sample class game before adding a card."
       }
     },
     {
@@ -41,7 +41,7 @@
       "name": "How do we start our trial or get a school plan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sign up as a teacher to start your own 14-day Teacher Pro trial. Rolling out to a school or department instead? Fill in the form on this page with your role, school and how many teachers need Pro, and we'll follow up with a school quote ($49 per teacher / year, 5+ teachers, invoice/PO)."
+        "text": "Sign up as a teacher and add a card to start your own 7-day free trial of Teacher Pro (then $9/month, cancel anytime). Rolling out to a school or department instead? Fill in the form on this page with your role, school and how many teachers need Pro, and we'll follow up with a school quote ($49 per teacher / year, 5+ teachers, invoice/PO)."
       }
     },
     {
@@ -49,7 +49,7 @@
       "name": "How is this different from Kahoot, Gimkit or Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Those are quiz/flashcard tools that are English-first. LexiClash is a word-building game (not multiple-choice), supports six languages including Hebrew RTL, fits a whole class of up to 50 students for free, with 8 live game modes."
+        "text": "Those are quiz/flashcard tools that are English-first. LexiClash is a word-building game (not multiple-choice), supports six languages including Hebrew RTL, fits a whole class of up to 50 students, and has 8 live game modes."
       }
     },
     {
@@ -85,7 +85,7 @@
   "@id": "https://www.lexiclash.live/en/education#org",
   "name": "LexiClash Education",
   "url": "https://www.lexiclash.live/en/education",
-  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Free tier for teachers: 3 classes of up to 50 students. Teacher Pro $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
+  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Students play free. Teachers get 7 days free with a card, then Teacher Pro is $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
   "audience": {
     "@type": "EducationalAudience",
     "educationalRole": "teacher"
@@ -100,15 +100,6 @@
   "offers": [
     {
       "@type": "Offer",
-      "name": "Teacher Free",
-      "price": 0,
-      "priceCurrency": "USD",
-      "category": "free",
-      "description": "Free tier for individual teachers, with no expiry: 3 classrooms of up to 50 students, custom word lists, live classroom games",
-      "availability": "https://schema.org/InStock"
-    },
-    {
-      "@type": "Offer",
       "name": "Teacher Pro",
       "price": 9,
       "priceCurrency": "USD",
@@ -119,7 +110,7 @@
         "unitText": "month"
       },
       "category": "paid",
-      "description": "Unlimited classrooms plus progress analytics, miss-gap homework and reteach tools",
+      "description": "Free for the first 7 days (card required), then $9/month until cancelled. Unlimited classrooms, live class games, progress analytics, miss-gap homework and reteach tools",
       "availability": "https://schema.org/InStock"
     },
     {
@@ -165,7 +156,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Free Vocabulary & ESL Word Games for Schools",
+      "name": "Vocabulary & ESL Word Games for Schools",
       "item": "https://www.lexiclash.live/en/education/for-schools"
     }
   ]

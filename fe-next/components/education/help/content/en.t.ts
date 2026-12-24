@@ -56,7 +56,7 @@ export const enT: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Students who have joined your class find the homework on their class page. New students can join any time with the class code.' },
-      { t: 'pro', text: 'Free plan: {assignments} assignments per class. Need more? Teacher Pro makes homework unlimited.' },
+      { t: 'pro', text: 'Homework is part of Teacher Pro, and you can set as much as you like.' },
     ],
   },
   'reteach-missed-words': {
@@ -81,9 +81,9 @@ export const enT: HelpLocaleContent = {
 
 export const enQuick: HelpQuickAnswer[] = [
   { q: 'Do students need an account?', a: 'No. Students join with a six-character code, a link or a QR code and pick a name. No email, no password, no app.', slug: 'how-students-join' },
-  { q: 'Is LexiClash free for teachers?', a: 'Yes. The free plan has no expiry and covers {classes} classes of up to {students} students, live games, word lists and homework. Teacher Pro is optional.', slug: 'teacher-pro-and-trial' },
-  { q: 'How many students can play one live game?', a: 'Up to {players} students in one live game, on the free plan and on Pro.', slug: 'start-a-live-game' },
+  { q: 'Is LexiClash free for teachers?', a: 'You can play a sample class game without a card. For your own class, Teacher Pro is free for {trialDays} days with a card, then {price} a month until you cancel. Students always play free.', slug: 'teacher-pro-and-trial' },
+  { q: 'How many students can play one live game?', a: 'Up to {players} students in one live game.', slug: 'start-a-live-game' },
   { q: 'Which devices work?', a: 'Any phone, tablet, Chromebook or laptop with a modern browser. Students open a web page; there is nothing to install.', slug: 'how-students-join' },
   { q: 'Can I use my own vocabulary words?', a: 'Yes. Paste your words, add meanings if you want quiz modes, and use the list for live games and homework.', slug: 'make-a-word-list' },
-  { q: 'How much does Teacher Pro cost?', a: '{price} a month after a {trialDays}-day free trial. Cancel before the trial ends and you pay nothing. Students are always free.', slug: 'teacher-pro-and-trial' },
+  { q: 'How much does Teacher Pro cost?', a: '{price} a month after a {trialDays}-day free trial. You add a card to start, and if you cancel before the trial ends you pay nothing. Students are always free.', slug: 'teacher-pro-and-trial' },
 ];

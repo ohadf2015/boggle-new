@@ -2,6 +2,8 @@ import type { TeacherLocale } from '@/lib/education/types';
 import { teacherTrialStatus } from '@/lib/education/trial';
 import { resolveProOffer } from '@/lib/education/pro/proOfferCopy';
 import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
+import { TEACHER_PRO_TRIAL_DAYS as D } from '@/lib/education/pro/trialDays';
+import { TEACHER_PRO_PRICE_USD as P } from '@/lib/education/freeTierLimits';
 import { EMAIL_SITE, NEO_ACCENTS, NEO_COLORS, escapeHtml, renderNeoEmail, type NeoBlock } from '@/lib/email/kit/neoEmail';
 import { firstName, teacherEmailUrl } from './teacherEmailLayout';
 
@@ -11,6 +13,12 @@ interface Args {
   message?: string;
   /** ISO trial deadline — when present the email mentions the trial window in one line. */
   trialExpiresAt?: string | null;
+  /**
+   * A teacher from before the card trial (teacher_free_plan_keepers), who can open a class today.
+   * Everyone else hears the terms first: sample game, card, free days, price. A row with an
+   * access window is always from before.
+   */
+  keepsFreePlan?: boolean;
 }
 
 const SITE = EMAIL_SITE;
@@ -45,6 +53,15 @@ interface Copy {
   ask: string;
   signoff: string;
   messageLabel: string;
+  /** A new teacher: the account is ready, the class needs the card trial first. */
+  start: {
+    subject: string;
+    preheader: string;
+    intro: string;
+    termsTitle: string;
+    terms: string;
+    cta: string;
+  };
   dir: 'ltr' | 'rtl';
 }
 
@@ -52,7 +69,7 @@ const DATE_LOCALE: Record<TeacherLocale, string> = {
   en: 'en-US', he: 'he-IL', sv: 'sv-SE', ja: 'ja-JP', es: 'es-ES', ru: 'ru-RU',
 };
 
-// From Ohad, not "the team". Approval is instant on form submit, so the copy says "it's live", never "we'll review".
+// From Ohad, not "the team". Approval is instant on form submit, so the copy says it's ready, never "we'll review".
 const COPY: Record<TeacherLocale, Copy> = {
   en: {
     subject: 'Your LexiClash teacher access is live',
@@ -72,6 +89,14 @@ const COPY: Record<TeacherLocale, Copy> = {
     ask: `Got feedback or a feature request? Write to me at ${CONTACT}. I read everything, and teachers' ideas are what I build next.`,
     signoff: 'Ohad, who built LexiClash',
     messageLabel: 'A note from me',
+    start: {
+      subject: 'Your LexiClash teacher account is ready',
+      preheader: `Play a sample class game now. Your class gets ${D} free days when you add a card.`,
+      intro: "I'm Ohad, the creator of LexiClash. Thanks for joining as a teacher. Your account is ready, and you can play a sample class game right now, no card needed.",
+      termsTitle: `${D} days free with your class`,
+      terms: `To use LexiClash with your class, add a card and start your ${D} free days. Nothing is charged before they end. After that it's $${P} a month until you cancel. I email you the day before the charge, and if it isn't for you, cancel in one tap and pay nothing. Students always play free.`,
+      cta: 'Play a sample class game',
+    },
     dir: 'ltr',
   },
   he: {
@@ -92,6 +117,14 @@ const COPY: Record<TeacherLocale, Copy> = {
     ask: `יש משוב או רעיון לפיצ׳ר? אפשר לכתוב לי ל-${CONTACT}. אני קורא הכול, ומה שמורים מבקשים זה מה שאני בונה בהמשך.`,
     signoff: 'אוהד, שבנה את LexiClash',
     messageLabel: 'כמה מילים ממני',
+    start: {
+      subject: 'חשבון המורה שלכם ב-LexiClash מוכן',
+      preheader: `אפשר לשחק עכשיו משחק כיתה לדוגמה. מוסיפים כרטיס, ולכיתה יש ${D} ימים חינם.`,
+      intro: 'אני אוהד, שבנה את LexiClash. תודה שהצטרפתם כמורים. החשבון שלכם מוכן, ואפשר לשחק כבר עכשיו משחק כיתה לדוגמה, בלי כרטיס.',
+      termsTitle: `${D} ימים חינם עם הכיתה שלכם`,
+      terms: `כדי להשתמש ב-LexiClash עם הכיתה, מוסיפים כרטיס ומתחילים ${D} ימים חינם. אין שום חיוב לפני שהם נגמרים. אחר כך זה ${P}$ לחודש עד שמבטלים. יום לפני החיוב אשלח לכם מייל, ואם זה לא מתאים, מבטלים בהקשה אחת ולא משלמים כלום. התלמידים תמיד משחקים בחינם.`,
+      cta: 'לשחק משחק כיתה לדוגמה',
+    },
     dir: 'rtl',
   },
   sv: {
@@ -112,6 +145,14 @@ const COPY: Record<TeacherLocale, Copy> = {
     ask: `Har du feedback eller en idé på en funktion? Skriv till mig på ${CONTACT}. Jag läser allt, och lärarnas idéer är det jag bygger härnäst.`,
     signoff: 'Ohad, som byggde LexiClash',
     messageLabel: 'Några ord från mig',
+    start: {
+      subject: 'Ditt lärarkonto på LexiClash är klart',
+      preheader: `Spela en provmatch nu. Klassen får ${D} gratisdagar när du lägger till ett kort.`,
+      intro: 'Jag heter Ohad och har byggt LexiClash. Tack för att du gick med som lärare. Ditt konto är klart, och du kan spela ett klasspel på prov redan nu, utan kort.',
+      termsTitle: `${D} dagar gratis med din klass`,
+      terms: `För att använda LexiClash med klassen lägger du till ett kort och startar dina ${D} gratisdagar. Inget dras innan de är slut. Därefter kostar det $${P} i månaden tills du avslutar. Jag mejlar dig dagen innan pengarna dras, och passar det inte avslutar du med ett tryck och betalar ingenting. Eleverna spelar alltid gratis.`,
+      cta: 'Spela ett klasspel på prov',
+    },
     dir: 'ltr',
   },
   ja: {
@@ -132,6 +173,14 @@ const COPY: Record<TeacherLocale, Copy> = {
     ask: `ご意見や欲しい機能があれば、${CONTACT} まで直接お送りください。すべて読んでいますし、先生方のアイデアを次の開発に活かしています。`,
     signoff: 'LexiClash作者 Ohad',
     messageLabel: '私からのひとこと',
+    start: {
+      subject: 'LexiClashの教師アカウントの準備ができました',
+      preheader: `まずはお試しのクラスゲームをどうぞ。カードを登録すると、クラスで${D}日間無料で使えます。`,
+      intro: 'LexiClashを作っているOhadです。教師としてご参加いただきありがとうございます。アカウントの準備ができました。お試しのクラスゲームは、カードなしで今すぐ遊べます。',
+      termsTitle: `クラスで${D}日間無料`,
+      terms: `ご自分のクラスで使うには、カードを登録して${D}日間の無料期間を始めてください。無料期間が終わるまで請求はありません。その後は解約するまで月$${P}です。請求の前日にメールでお知らせします。合わないと感じたらワンタップで解約でき、料金はかかりません。生徒はいつでも無料です。`,
+      cta: 'お試しのクラスゲームで遊ぶ',
+    },
     dir: 'ltr',
   },
   es: {
@@ -152,6 +201,14 @@ const COPY: Record<TeacherLocale, Copy> = {
     ask: `¿Tienes comentarios o una función que te gustaría? Escríbeme a ${CONTACT}. Lo leo todo, y las ideas de los docentes son lo próximo que construyo.`,
     signoff: 'Ohad, creador de LexiClash',
     messageLabel: 'Unas palabras mías',
+    start: {
+      subject: 'Tu cuenta docente de LexiClash está lista',
+      preheader: `Juega ya una partida de muestra. Tu clase tiene ${D} días gratis al añadir una tarjeta.`,
+      intro: 'Soy Ohad, el creador de LexiClash. Gracias por unirte como docente. Tu cuenta está lista y puedes jugar ahora mismo una partida de clase de muestra, sin tarjeta.',
+      termsTitle: `${D} días gratis con tu clase`,
+      terms: `Para usar LexiClash con tu clase, añade una tarjeta y empieza tus ${D} días gratis. No se cobra nada antes de que terminen. Después son $${P} al mes hasta que canceles. Te escribo el día antes del cobro y, si no te convence, cancelas con un toque y no pagas nada. Tus estudiantes siempre juegan gratis.`,
+      cta: 'Jugar una partida de muestra',
+    },
     dir: 'ltr',
   },
   ru: {
@@ -172,6 +229,14 @@ const COPY: Record<TeacherLocale, Copy> = {
     ask: `Есть отзыв или идея для новой функции? Напишите мне на ${CONTACT}. Я читаю всё, и именно идеи учителей я делаю дальше.`,
     signoff: 'Охад, автор LexiClash',
     messageLabel: 'Пара слов от меня',
+    start: {
+      subject: 'Ваш аккаунт учителя в LexiClash готов',
+      preheader: `Сыграйте пробную игру прямо сейчас. Привяжете карту, и у класса будет ${D} бесплатных дней.`,
+      intro: 'Меня зовут Охад, я создатель LexiClash. Спасибо, что присоединились как учитель. Ваш аккаунт готов, и пробную игру для класса можно сыграть прямо сейчас, без карты.',
+      termsTitle: `${D} дней бесплатно с вашим классом`,
+      terms: `Чтобы заниматься в LexiClash со своим классом, привяжите карту и начните ${D} бесплатных дней. До их окончания ничего не спишется. Дальше $${P} в месяц, пока вы не отмените. За день до списания я пришлю письмо, а если не подойдёт, отмените в одно касание и ничего не платите. Ученики всегда играют бесплатно.`,
+      cta: 'Сыграть пробную игру',
+    },
     dir: 'ltr',
   },
 };
@@ -184,13 +249,14 @@ function adminMessage(label: string, message: string, dir: 'ltr' | 'rtl'): strin
 <tr><td id="admin-message" dir="${dir}" align="${align}" style="padding:14px 18px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:${NEO_COLORS.ink};text-align:${align};"><div style="font-weight:700;margin:0 0 6px 0;color:${NEO_COLORS.ink};"><span style="background:${NEO_ACCENTS.purple};padding:2px 6px;">${escapeHtml(label)}</span></div>${text}</td></tr></table>`;
 }
 
-export function teacherAccessConfirmation({ full_name, locale, message, trialExpiresAt }: Args) {
+export function teacherAccessConfirmation({ full_name, locale, message, trialExpiresAt, keepsFreePlan = false }: Args) {
   const c = COPY[locale] || COPY.en;
   const trimmed = (message || '').trim();
   const trial = teacherTrialStatus(trialExpiresAt, Date.now());
+  const start = trial || keepsFreePlan ? null : c.start;
 
-  // An approved teacher is inside the free access trial, so the Pro line asks to keep Pro after it (with the date);
-  // an ended trial goes straight to paid; no date known falls back to the standard trial wording.
+  // Inside an old access trial the Pro line asks to keep Pro after it (with the date); an ended one
+  // goes straight to paid; no window (every new teacher) is offered the card trial.
   const accessEnd = trial ? new Date(trial.expiresAt).toISOString() : null;
   const offer = resolveProOffer(
     locale,
@@ -198,7 +264,8 @@ export function teacherAccessConfirmation({ full_name, locale, message, trialExp
     resultsTrialCopy(locale),
   );
 
-  const blocks: NeoBlock[] = [{ type: 'p', text: c.intro, strong: true }];
+  const blocks: NeoBlock[] = [{ type: 'p', text: start?.intro ?? c.intro, strong: true }];
+  if (start) blocks.push({ type: 'callout', title: start.termsTitle, text: start.terms });
   if (trial && !trial.isExpired) {
     const date = new Date(trial.expiresAt).toLocaleDateString(DATE_LOCALE[locale] || 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     blocks.push({ type: 'callout', text: c.trialLine(date) });
@@ -210,18 +277,18 @@ export function teacherAccessConfirmation({ full_name, locale, message, trialExp
   const html = renderNeoEmail({
     lang: locale,
     dir: c.dir,
-    preheader: c.preheader,
+    preheader: start?.preheader ?? c.preheader,
     accent: 'lime',
     art: 'welcome',
     kicker: c.kicker,
     headline: c.headline,
     greeting: c.greeting(firstName(full_name) || full_name),
     blocks,
-    cta: { label: c.cta, href: teacherEmailUrl(locale, '/teacher', 'access_approved') },
+    cta: { label: start?.cta ?? c.cta, href: teacherEmailUrl(locale, '/teacher', 'access_approved') },
     secondary: { label: offer.label, href: approvalEmailProHref(locale) },
     signoff: c.signoff,
     footnote: offer.note,
   });
 
-  return { subject: c.subject, html };
+  return { subject: start?.subject ?? c.subject, html };
 }

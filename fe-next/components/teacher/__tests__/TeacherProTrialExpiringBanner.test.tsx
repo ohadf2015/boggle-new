@@ -34,18 +34,19 @@ describe('TeacherProTrialExpiringBanner', () => {
     postTeacherProCheckout.mockReset();
   });
 
-  it('Given 3 days left, Then it is the urgent variant and fires both shown events with days_remaining', () => {
-    render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(3)} portalUrl={PORTAL} />);
+  it('Given 2 days left, Then it is the urgent variant and fires both shown events with days_remaining', () => {
+    render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(2)} portalUrl={PORTAL} />);
     expect(screen.getByText('teacher.subscription.trialAutoRenewBody')).toBeInTheDocument();
     expect(screen.getByTestId('teacher-pro-trial-expiring')).toHaveAttribute('data-tone', 'urgent');
-    expect(capture).toHaveBeenCalledWith('teacher_trial_expiring_shown', { days_remaining: 3 });
+    expect(capture).toHaveBeenCalledWith('teacher_trial_expiring_shown', { days_remaining: 2 });
     expect(trackTeacherTrialBannerShown).toHaveBeenCalledTimes(1);
-    expect(trackTeacherTrialBannerShown).toHaveBeenCalledWith({ days_remaining: 3, urgent: true });
+    expect(trackTeacherTrialBannerShown).toHaveBeenCalledWith({ days_remaining: 2, urgent: true });
   });
 
-  it('Given 4 days left, Then the shown event is not marked urgent', () => {
-    render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(4)} portalUrl={PORTAL} />);
-    expect(trackTeacherTrialBannerShown).toHaveBeenCalledWith({ days_remaining: 4, urgent: false });
+  it('Given 3 days left of the 7, Then it stays quiet and fires no shown event', () => {
+    const { container } = render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(3)} portalUrl={PORTAL} />);
+    expect(container).toBeEmptyDOMElement();
+    expect(trackTeacherTrialBannerShown).not.toHaveBeenCalled();
   });
 
   it('Given the upgrade CTA, Then it links to the existing checkout path and tracks days_remaining', () => {
@@ -75,8 +76,8 @@ describe('TeacherProTrialExpiringBanner', () => {
     expect(cta).not.toHaveAttribute('target');
   });
 
-  it('Given more than 4 days left, Then it renders nothing', () => {
-    const { container } = render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(8)} portalUrl={PORTAL} />);
+  it('Given a trial that just started, Then it renders nothing', () => {
+    const { container } = render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(7)} portalUrl={PORTAL} />);
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -93,14 +94,14 @@ describe('TeacherProTrialExpiringBanner', () => {
       ok: true,
       json: async () => ({ ok: true, usage: { games: 7, students: 42, practice: 90 } }),
     } as Response);
-    render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(3)} portalUrl={PORTAL} />);
+    render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(2)} portalUrl={PORTAL} />);
     expect(await screen.findByTestId('trial-usage-recap')).toHaveTextContent('teacher.trialUsage.lead');
     spy.mockRestore();
   });
 
   it('Given the usage read fails, When the banner shows, Then the banner stays without the recap', async () => {
     const spy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
-    render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(3)} portalUrl={PORTAL} />);
+    render(<TeacherProTrialExpiringBanner trialExpires={expiresIn(2)} portalUrl={PORTAL} />);
     await vi.waitFor(() => expect(spy).toHaveBeenCalled());
     expect(screen.getByTestId('teacher-pro-trial-expiring')).toBeInTheDocument();
     expect(screen.queryByTestId('trial-usage-recap')).toBeNull();

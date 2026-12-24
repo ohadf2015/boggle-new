@@ -15,6 +15,8 @@ const h = vi.hoisted(() => ({
   sendEmailSpy: vi.fn(async () => ({ ok: true })),
   tables: {} as Record<string, { data: unknown; error: { message: string } | null }>,
   inserts: [] as Array<{ table: string; values: any }>,
+  deletes: [] as string[],
+  claimError: null as { message: string } | null,
   authUsers: {} as Record<string, { email: string; user_metadata?: Record<string, string> }>,
 }));
 
@@ -31,6 +33,11 @@ function chainFor(name: string) {
   chain.insert = (values: unknown) => {
     inserting = true;
     h.inserts.push({ table: name, values });
+    return chain;
+  };
+  chain.single = async () => (h.claimError ? { data: null, error: h.claimError } : { data: { id: 'evt-1' }, error: null });
+  chain.delete = () => {
+    h.deletes.push(name);
     return chain;
   };
   chain.then = (resolve: unknown, reject: unknown) =>
@@ -104,23 +111,30 @@ describe('/api/cron/teacher-polar-trial-day10 day-before notice', () => {
     vi.clearAllMocks();
     process.env.CRON_SECRET = CRON_SECRET;
     h.inserts = [];
+    h.deletes = [];
+    h.claimError = null;
     h.tables = {
       subscriptions: { data: [sub()], error: null },
       subscription_events: { data: [], error: null },
       teacher_access_requests: { data: [access], error: null },
+      teacher_free_plan_keepers: { data: [], error: null },
     };
   });
 
-  it('emails the charge date, $9 and a way to cancel inside the last 36 hours, and records it', async () => {
+  it('emails the charge date, $9 and a way to cancel inside the last 24 hours, and records it', async () => {
     const body = await (await POST(authed())).json();
     expect(body).toMatchObject({ sent: 1 });
     const mail = h.sendEmailSpy.mock.calls[0][0];
     expect(mail.to).toBe('ada@school.edu');
     expect(mail.subject).toBe('Your Teacher Pro trial ends tomorrow');
     expect(mail.html).toContain('$9');
-    expect(mail.html).toContain('Manage or cancel');
+    expect(mail.html).toContain('Cancel or give feedback');
+    expect(mail.html).toContain('/en/teacher/trial?');
     expect(mail.html).toContain('utm_campaign=polar_trial_day_before');
-    expect(h.inserts[0].values).toMatchObject({ event_type: 'polar_trial_day_before_sent', payload: { bucket: 'day-before' } });
+    // A charge notice is account mail: a teacher who turned off nudges still gets it.
+    expect(mail.stream).toBe('transactional');
+    const charge = h.tables.subscriptions.data[0].current_period_end;
+    expect(h.inserts[0].values).toMatchObject({ event_type: 'polar_trial_day_before_sent', payload: { bucket: 'day-before', charge_at: charge } });
   });
 
   it('still warns a trialist with no approved access request, at their account email', async () => {
@@ -146,7 +160,8 @@ describe('/api/cron/teacher-polar-trial-day10 day-before notice', () => {
     const mail = h.sendEmailSpy.mock.calls[0][0];
     expect(mail.subject).toMatch(/^Your Teacher Pro ends on /);
     expect(mail.html).toMatch(/won(&#39;|&#x27;|')t be charged/);
-    expect(mail.html).not.toContain('Manage or cancel');
+    expect(mail.html).not.toContain('Cancel or give feedback');
+    expect(mail.html).toContain('stay closed until you start Teacher Pro again');
     expect(mail.html).toContain('utm_campaign=polar_trial_canceled_ending');
     expect(h.inserts[0].values).toMatchObject({ event_type: 'polar_trial_day10_sent', payload: { bucket: 'canceled-ending' } });
 
@@ -163,11 +178,42 @@ describe('/api/cron/teacher-polar-trial-day10 day-before notice', () => {
     expect(h.sendEmailSpy).not.toHaveBeenCalled();
   });
 
-  it('sends the day-10 email, not the day-before one, 3 days out', async () => {
-    h.tables.subscriptions = { data: [sub({ current_period_end: inHours(72) })], error: null };
+  it('tells a cancelled teacher who keeps the old free plan that the classes move there', async () => {
+    h.tables.subscriptions = { data: [sub({ cancel_at_period_end: true, current_period_end: inHours(72) })], error: null };
+    h.tables.teacher_free_plan_keepers = { data: [{ user_id: 'u1', ends_at: null }], error: null };
+    await POST(authed());
+    expect(h.sendEmailSpy.mock.calls[0][0].html).toContain('move to the free plan');
+  });
+
+  it('sends a teacher who has not cancelled nothing before the last 24 hours', async () => {
+    for (const hours of [25, 72, 160]) {
+      h.tables.subscriptions = { data: [sub({ current_period_end: inHours(hours) })], error: null };
+      await POST(authed());
+    }
+    expect(h.sendEmailSpy).not.toHaveBeenCalled();
+  });
+
+  it('warns again when the charge moved to a later date', async () => {
+    h.tables.subscription_events = {
+      data: [{ user_id: 'u1', event_type: 'polar_trial_day_before_sent', payload: { charge_at: inHours(-24 * 30) } }],
+      error: null,
+    };
     await POST(authed());
     expect(h.sendEmailSpy).toHaveBeenCalledTimes(1);
-    expect(h.inserts[0].values.event_type).toBe('polar_trial_day10_sent');
+  });
+
+  it('sends nothing it cannot record, so an hourly run never repeats itself', async () => {
+    h.claimError = { message: 'db down' };
+    const body = await (await POST(authed())).json();
+    expect(body).toMatchObject({ sent: 0, failed: 1 });
+    expect(h.sendEmailSpy).not.toHaveBeenCalled();
+  });
+
+  it('gives the slot back when the send fails, so the next run tries again', async () => {
+    h.sendEmailSpy.mockResolvedValueOnce({ ok: false, error: 'provider down' });
+    const body = await (await POST(authed())).json();
+    expect(body).toMatchObject({ sent: 0, failed: 1 });
+    expect(h.deletes).toEqual(['subscription_events']);
   });
 
   it('records the durable teacher_trial_expiring funnel step alongside the notice ledger', async () => {
@@ -179,7 +225,7 @@ describe('/api/cron/teacher-polar-trial-day10 day-before notice', () => {
     expect(step.values.payload).toMatchObject({ bucket: 'day-before', days_left: expect.any(Number) });
   });
 
-  it('sends only the day-before email when day-10 was missed', async () => {
+  it('sends one email per run', async () => {
     await POST(authed());
     expect(h.sendEmailSpy).toHaveBeenCalledTimes(1);
     expect(h.inserts.map((i) => i.values.event_type)).toEqual(['polar_trial_day_before_sent', 'teacher_trial_expiring']);

@@ -19,7 +19,7 @@ describe('buildUpgradeFaqEntries — FAQ JSON-LD matches the visible FAQ', () =>
     };
     const entries = buildUpgradeFaqEntries(dict);
     expect(entries).toEqual([
-      { question: 'Trial?', answer: '14 days free' },
+      { question: 'Trial?', answer: '7 days free' },
       { question: 'Cancel?', answer: 'Yes' },
     ]);
     expect(UPGRADE_FAQ_KEYS[0]).toBe('trial');

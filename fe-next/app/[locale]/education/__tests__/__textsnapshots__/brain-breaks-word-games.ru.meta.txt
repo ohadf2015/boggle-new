@@ -1,5 +1,5 @@
 {
-  "title": "Физминутки словесные игры | Бесплатный класс LexiClash",
+  "title": "Физминутки словесные игры | LexiClash",
   "description": "Быстрые словесные игры для восстановления внимания за 1–5 минут. Без подготовки, на любом устройстве, весь класс одновременно.",
   "keywords": [
     "физминутки в классе",
@@ -42,7 +42,7 @@
     "es-CO": "https://www.lexiclash.live/es/education/brain-breaks-word-games",
     "ru-RU": "https://www.lexiclash.live/ru/education/brain-breaks-word-games"
   },
-  "ogTitle": "Физминутки словесные игры | Бесплатный класс LexiClash",
+  "ogTitle": "Физминутки словесные игры | LexiClash",
   "ogDescription": "Быстрые словесные игры для восстановления внимания за 1–5 минут. Без подготовки, на любом устройстве, весь класс одновременно.",
   "ogLocale": "ru_RU",
   "ogType": "website",
@@ -52,11 +52,11 @@
       "url": "https://www.lexiclash.live/images/education-hero-en.webp",
       "width": 1200,
       "height": 675,
-      "alt": "Физминутки словесные игры | Бесплатный класс LexiClash"
+      "alt": "Физминутки словесные игры | LexiClash"
     }
   ],
   "twCard": "summary_large_image",
-  "twTitle": "Физминутки словесные игры | Бесплатный класс LexiClash",
+  "twTitle": "Физминутки словесные игры | LexiClash",
   "twDescription": "Быстрые словесные игры для восстановления внимания за 1–5 минут. Без подготовки, на любом устройстве, весь класс одновременно.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-en.webp"

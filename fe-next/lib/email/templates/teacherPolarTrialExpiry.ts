@@ -76,7 +76,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: () => 'Your Teacher Pro trial ends today',
         preheader: 'Last day of the trial. Here is what happens next.',
         headline: 'Last day of your trial',
-        lead: (date) => `Your 14-day Teacher Pro trial ends today, ${date}.`,
+        lead: (date) => `Your Teacher Pro trial ends today, ${date}.`,
         cta: 'Keep Teacher Pro',
       },
       't+3': {
@@ -123,7 +123,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: () => 'תקופת הניסיון של Teacher Pro מסתיימת היום',
         preheader: 'היום האחרון של הניסיון. ככה זה ממשיך.',
         headline: 'היום האחרון של הניסיון',
-        lead: (date) => `תקופת הניסיון של 14 יום ל-Teacher Pro מסתיימת היום, ${date}.`,
+        lead: (date) => `תקופת הניסיון של Teacher Pro מסתיימת היום, ${date}.`,
         cta: 'להמשיך עם Teacher Pro',
       },
       't+3': {
@@ -170,7 +170,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: () => 'Din provperiod med Teacher Pro tar slut i dag',
         preheader: 'Sista dagen av provperioden. Så här fortsätter det.',
         headline: 'Sista dagen av din provperiod',
-        lead: (date) => `Din provperiod på 14 dagar med Teacher Pro tar slut i dag, ${date}.`,
+        lead: (date) => `Din provperiod med Teacher Pro tar slut i dag, ${date}.`,
         cta: 'Behåll Teacher Pro',
       },
       't+3': {
@@ -217,7 +217,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: () => 'Teacher Pro の無料体験は本日で終了します',
         preheader: '無料体験の最終日です。このあとの流れをご案内します。',
         headline: '無料体験は本日が最終日です',
-        lead: (date) => `14日間の Teacher Pro 無料体験は本日 ${date} で終了します。`,
+        lead: (date) => `Teacher Pro の無料体験は本日 ${date} で終了します。`,
         cta: 'Teacher Pro を続ける',
       },
       't+3': {
@@ -261,7 +261,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: () => 'Tu prueba de Teacher Pro termina hoy',
         preheader: 'Es el último día de la prueba. Te cuento qué pasa ahora.',
         headline: 'Último día de tu prueba',
-        lead: (date) => `Tu prueba de 14 días de Teacher Pro termina hoy, ${date}.`,
+        lead: (date) => `Tu prueba de Teacher Pro termina hoy, ${date}.`,
         cta: 'Seguir con Teacher Pro',
       },
       't+3': {
@@ -308,7 +308,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: () => 'Пробный период Teacher Pro заканчивается сегодня',
         preheader: 'Сегодня последний день пробного периода. Рассказываю, что будет дальше.',
         headline: 'Последний день пробного периода',
-        lead: (date) => `Ваш 14-дневный пробный период Teacher Pro заканчивается сегодня, ${date}.`,
+        lead: (date) => `Ваш пробный период Teacher Pro заканчивается сегодня, ${date}.`,
         cta: 'Оставить Teacher Pro',
       },
       't+3': {

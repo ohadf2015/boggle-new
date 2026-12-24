@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   POLAR_TRIAL_DAY_BEFORE_BUCKET,
   isPolarTrialChargeSoon,
+  noticeCoversCharge,
   pickPolarTrialDayBefore,
   polarTrialManageUrl,
 } from '../polarTrialDayBefore';
@@ -21,14 +22,14 @@ const live = {
 };
 
 describe('isPolarTrialChargeSoon', () => {
-  it('is true inside the last 36 hours of a live trial', () => {
-    expect(isPolarTrialChargeSoon({ ...live, nowMs: at(36) })).toBe(true);
+  it('is true inside the last 24 hours of a live trial', () => {
+    expect(isPolarTrialChargeSoon({ ...live, nowMs: at(24) })).toBe(true);
     expect(isPolarTrialChargeSoon({ ...live, nowMs: at(12) })).toBe(true);
     expect(isPolarTrialChargeSoon({ ...live, nowMs: at(0.5) })).toBe(true);
   });
 
-  it('is false earlier than 36 hours out, and once the trial ended', () => {
-    expect(isPolarTrialChargeSoon({ ...live, nowMs: at(37) })).toBe(false);
+  it('is false earlier than 24 hours out, and once the trial ended', () => {
+    expect(isPolarTrialChargeSoon({ ...live, nowMs: at(25) })).toBe(false);
     expect(isPolarTrialChargeSoon({ ...live, nowMs: at(0) })).toBe(false);
     expect(isPolarTrialChargeSoon({ ...live, nowMs: at(-2) })).toBe(false);
   });
@@ -52,17 +53,30 @@ describe('pickPolarTrialDayBefore', () => {
     expect(pickPolarTrialDayBefore({ ...live, alreadySent: [POLAR_TRIAL_DAY_BEFORE_BUCKET] })).toBeNull();
   });
 
-  it('a daily run always lands in the window once', () => {
-    // Runs 24h apart: whatever the offset, one run falls 12-36h before the end.
-    for (let offset = 0; offset < 24; offset += 1) {
-      const runs = [offset + 48, offset + 24, offset].map((h) => isPolarTrialChargeSoon({ ...live, nowMs: at(h) }));
-      expect(runs.filter(Boolean).length).toBeGreaterThanOrEqual(1);
+  it('an hourly run sends it 23 to 24 hours before the charge, whatever the minute', () => {
+    for (let minute = 0; minute < 60; minute += 5) {
+      const runs = Array.from({ length: 60 }, (_, h) => 59 - h + minute / 60);
+      const first = runs.find((h) => isPolarTrialChargeSoon({ ...live, nowMs: at(h) }));
+      expect(first).toBeGreaterThan(23 - 1e-9);
+      expect(first).toBeLessThanOrEqual(24);
     }
   });
 
-  it('links to the plan page in their language', () => {
+  it('links to the trial page, where cancelling is one tap, in their language', () => {
     expect(polarTrialManageUrl('he')).toBe(
-      'https://www.lexiclash.live/he/teacher/upgrade?utm_source=email&utm_campaign=polar_trial_day_before',
+      'https://www.lexiclash.live/he/teacher/trial?utm_source=email&utm_campaign=polar_trial_day_before',
     );
+  });
+});
+
+describe('noticeCoversCharge', () => {
+  it('counts a notice about this charge date, however the date is written', () => {
+    expect(noticeCoversCharge({ charge_at: '2026-10-15T09:00:00+00:00' }, END)).toBe(true);
+    expect(noticeCoversCharge({}, END)).toBe(true);
+    expect(noticeCoversCharge(null, END)).toBe(true);
+  });
+
+  it('does not count one about an earlier date: a moved charge is owed a new notice', () => {
+    expect(noticeCoversCharge({ charge_at: '2026-09-15T09:00:00.000Z' }, END)).toBe(false);
   });
 });

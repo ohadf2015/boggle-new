@@ -81,13 +81,17 @@ describe('educationJsonLd', () => {
       });
     });
 
-    it('marks the organization as free to use', () => {
-      expect(buildEducationOrgJsonLd('en').isAccessibleForFree).toBe(true);
+    it('says students play free and what a teacher pays, without marking the organization free', () => {
+      expect(buildEducationOrgJsonLd('en')).not.toHaveProperty('isAccessibleForFree');
+      for (const loc of ['en', 'he', 'sv', 'ja', 'es', 'ru']) {
+        expect(buildEducationOrgJsonLd(loc).description, loc).toMatch(/\$9|9\$/);
+        expect(buildEducationOrgJsonLd(loc).description, loc).toMatch(/\b7\b|7日/);
+      }
     });
   });
 
   describe('buildEducationWebApplicationJsonLd', () => {
-    it('returns a free EducationalApplication WebApplication', () => {
+    it('returns an EducationalApplication WebApplication without calling the class product free', () => {
       const schema = buildEducationWebApplicationJsonLd('en');
       expect(schema['@context']).toBe('https://schema.org');
       expect(schema['@type']).toBe('WebApplication');
@@ -95,13 +99,14 @@ describe('educationJsonLd', () => {
       expect(schema.applicationCategory).toBe('EducationalApplication');
       expect(schema.url).toBe('https://www.lexiclash.live/en/education');
       expect(schema.operatingSystem).toMatch(/web|browser/i);
-      expect(schema.isAccessibleForFree).toBe(true);
+      expect(schema).not.toHaveProperty('isAccessibleForFree');
     });
 
-    it('declares a zero-price Offer first (the GEO signal for "free" / "no paywall" queries)', () => {
+    it('declares the sample class game as the zero-price Offer first, never a free plan', () => {
       const schema = buildEducationWebApplicationJsonLd('en');
       expect(schema.offers[0]).toMatchObject({
         '@type': 'Offer',
+        name: 'Sample class game, no card',
         price: '0',
         priceCurrency: 'USD',
       });
@@ -113,6 +118,7 @@ describe('educationJsonLd', () => {
       expect(schema.offers[1]).toMatchObject({
         '@type': 'Offer',
         name: 'Teacher Pro',
+        description: 'First 7 days free with a card, then $9 a month until cancelled. Students always play free.',
         url: `https://www.lexiclash.live/${loc}/teacher/upgrade`,
         price: '9',
         priceCurrency: 'USD',

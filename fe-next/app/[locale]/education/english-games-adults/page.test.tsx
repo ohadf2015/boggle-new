@@ -12,7 +12,8 @@ describe('english-games-adults page', () => {
       const text = container.textContent || '';
 
       expect(text).toContain('Aprender inglés jugando para adultos');
-      expect(text).toContain('Gratis para empezar');
+      expect(text).toContain('Los docentes tienen 7 días gratis con tarjeta y después $9 al mes');
+      expect(text).not.toContain('Gratis para empezar');
       expect(text).not.toContain('Learn English by playing — for adults');
       expect(text).not.toContain('Built for adult English learners');
     });

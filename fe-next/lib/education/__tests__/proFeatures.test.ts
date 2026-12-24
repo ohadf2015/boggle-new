@@ -85,7 +85,8 @@ describe('compare-page strip table', () => {
       const { rows, copy } = teacherProCompareTable(locale);
       for (const row of rows) {
         const source = PLAN_TABLE_ROWS.find((r) => r.id === row.id)!;
-        expect([row.free, row.pro]).toEqual([source.free, source.pro]);
+        expect(row.pro).toEqual(source.pro);
+        expect(row, 'no free plan column: a new teacher has none').not.toHaveProperty('free');
         expect(row.label.length, `${locale} ${row.id} has no label`).toBeGreaterThan(0);
       }
       expect(copy.pill.length).toBeGreaterThan(0);

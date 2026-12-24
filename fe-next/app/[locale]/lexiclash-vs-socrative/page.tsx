@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: 'LexiClash vs Socrative Free — 5 Quizzes / 1 Room / 50 Honesty (2026) | LexiClash',
     description:
-      'LexiClash vs Socrative Free: pricing publishes 5 Quizzes, 1 Room, 50 students per activity. Distinct from Wayground Basic 20 max storage. LexiClash whole-class free (50) + miss→reteach Live.',
+      'LexiClash vs Socrative Free: pricing publishes 5 Quizzes, 1 Room, 50 students per activity. Distinct from Wayground Basic 20 max storage. LexiClash: up to 50 per class game + miss→reteach Live, 7 days free, then $9/mo.',
     keywords:
       'lexiclash vs socrative, socrative free 5 quizzes, socrative free alternative, classroom quiz alternative, whole class vocabulary game',
     openGraph: {
       title: 'LexiClash vs Socrative Free — 5 Quizzes / 1 Room / 50 honesty',
       description:
-        'Socrative Free: 5 Quizzes · 1 Room · 50 students. LexiClash: whole-class free vocab (50) + miss→Live.',
+        'Socrative Free: 5 Quizzes · 1 Room · 50 students. LexiClash: up to 50 per class game, 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Socrative Free — 5 / 1 / 50 honesty',
-      description: 'Socrative Free: 5 Quizzes · 1 Room · 50 students. LexiClash: whole-class free vocab.',
+      description: 'Socrative Free: 5 Quizzes · 1 Room · 50 students. LexiClash: 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

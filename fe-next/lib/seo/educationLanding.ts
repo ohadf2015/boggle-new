@@ -107,7 +107,7 @@ export type EducationLandingContent = {
   };
   hero: {
     /**
-     * Short factual claims rendered as chips under the CTAs — "Free forever",
+     * Short factual claims rendered as chips under the CTAs — "Students play free",
      * "No student email", "60-second setup". Deliberately not an eyebrow label
      * above the heading; the heading carries its own weight.
      */

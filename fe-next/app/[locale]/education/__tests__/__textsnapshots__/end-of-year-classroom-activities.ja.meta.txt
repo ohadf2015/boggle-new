@@ -1,6 +1,6 @@
 {
   "title": "学年末活動 — 単語ゲーム",
-  "description": "学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。無料で始められます。",
+  "description": "学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。7日間無料、その後は月$9。",
   "keywords": [
     "学年末活動",
     "修了式ゲーム",
@@ -41,7 +41,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/end-of-year-classroom-activities"
   },
   "ogTitle": "学年末活動 — 単語ゲーム",
-  "ogDescription": "学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。無料で始められます。",
+  "ogDescription": "学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。7日間無料、その後は月$9。",
   "ogLocale": "ja_JP",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/ja/education/end-of-year-classroom-activities",
@@ -55,7 +55,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "学年末活動 — 単語ゲーム",
-  "twDescription": "学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。無料で始められます。",
+  "twDescription": "学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。7日間無料、その後は月$9。",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-ja.webp"
   ]

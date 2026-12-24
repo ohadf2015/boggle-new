@@ -1,6 +1,6 @@
 {
   "title": "משחקי מילים חינמיים למורים — בלי הכנה, עם אנליטיקה | LexiClash",
-  "description": "משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. חינם להתחלה.",
+  "description": "משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. 7 ימים חינם, ואז $9 לחודש.",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "משחקי מילים חינמיים למורים",
-  "twDescription": "משחקי מילים חינמיים. בוחרים רשימה, התלמידים משחקים, לוח המורה עוקב. בלי הכנה.",
+  "twDescription": "משחקי מילים לכיתה. בוחרים רשימה, התלמידים משחקים, לוח המורה עוקב. בלי הכנה.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-he.webp"
   ]

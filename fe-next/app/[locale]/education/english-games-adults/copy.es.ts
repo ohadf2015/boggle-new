@@ -8,11 +8,11 @@ export const es: LocaleContent = {
   ogTitle: 'Aprender inglés jugando para adultos',
   ogDescription: 'Juegos de inglés dirigidos por la docente para aulas de adultos. Colocaciones laborales, tablero compartido, seis diccionarios.',
   twitterDescription: 'Juegos de inglés para adultos. Clase en vivo, vocabulario laboral, 6 idiomas, sin cuentas de estudiante.',
-  heroTag: '★ Inglés para adultos ★ Gratis para empezar ★',
+  heroTag: '★ Inglés para adultos ★ 7 Días Gratis ★',
   heroH1: { highlight: 'Aprender inglés jugando para adultos', rest1: 'en el', rest2: 'aula laboral.' },
   heroSubtitle:
     'Juegos de inglés para un aula de adultos, dirigidos por la docente. Pegas verbos y colocaciones del trabajo, el grupo entra desde el móvil y el proyector muestra el tablero. Seis diccionarios, sin cuentas de estudiante y un nivel por persona para que un grupo mixto de tarde siga jugando junto.',
-  ctaLabel: 'Crear aula gratis',
+  ctaLabel: 'Empezar 7 días gratis',
   heroCtas: {
     primary: '▶ Empezar juego para adultos',
     primaryNote: 'Todo el grupo · 5 minutos',
@@ -42,7 +42,7 @@ export const es: LocaleContent = {
       points: [
         'Un turno usa por defecto el tablero 6x6 y un mínimo de tres letras; súbelo cuando la lista traiga raíces laborales más largas.',
         'La duración la fijas tú en minutos; por defecto son tres.',
-        'El plan gratis cubre 3 clases de 50; Teacher Pro cuesta 9 $/mes y añade clases ilimitadas e informes.',
+        'El alumnado siempre juega gratis. Los docentes tienen 7 días gratis con su clase y después Teacher Pro cuesta $9 al mes. Se pide tarjeta para empezar y puedes cancelar cuando quieras.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const es: LocaleContent = {
     { icon: 'timer', text: 'Rondas de tres minutos que caben al final de una clase de tarde' },
     { icon: 'book', text: 'Pega verbos del trabajo, colocaciones, frases de correo o arranques de conversación' },
     { icon: 'monitor', text: 'Móviles, portátiles y el proyector del aula' },
-    { icon: 'lock', text: 'Sin cuentas de estudiante. El plan gratis cubre 3 clases de 50' },
+    { icon: 'lock', text: 'Sin cuentas de estudiante. 7 días gratis con tarjeta y después $9 al mes' },
   ],
   proficiencyLevels: [
     { tag: 'Apoyo', title: 'Encontrar la frase', desc: 'Palabras laborales más cortas, temporizador largo y banco visible para que quien acaba de llegar también sume.' },
@@ -100,7 +100,7 @@ export const es: LocaleContent = {
     },
     {
       q: '¿Necesitan cuenta?',
-      a: 'No. Entran con un código de seis caracteres desde el móvil o el portátil. Las cuentas quedan en la docente. El plan gratis cubre 3 clases de 50.',
+      a: 'No. Entran con un código de seis caracteres desde el móvil o el portátil. Las cuentas quedan en la docente. Los docentes tienen 7 días gratis con tarjeta y después $9 al mes.',
     },
     {
       q: '¿Puedo trabajar el inglés laboral y el registro?',

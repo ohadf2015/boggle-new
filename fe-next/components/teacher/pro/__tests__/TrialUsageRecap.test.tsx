@@ -44,7 +44,7 @@ describe('TrialUsageRecap', () => {
     expect(line).toHaveTextContent('teacher.trialUsage.games_other:{"count":7}');
     expect(line).toHaveTextContent('teacher.trialUsage.students_other:{"count":42}');
     expect(line).not.toHaveTextContent('practice');
-    expect(String(spy.mock.calls[0][0])).toBe(`/api/teacher/trial-usage?since=${encodeURIComponent('2026-11-22T00:00:00.000Z')}`);
+    expect(String(spy.mock.calls[0][0])).toBe(`/api/teacher/trial-usage?since=${encodeURIComponent('2026-11-29T00:00:00.000Z')}`);
   });
 
   it('Given one game, When loaded, Then it uses the singular key', async () => {

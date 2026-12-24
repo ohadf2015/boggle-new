@@ -2,16 +2,19 @@
 
 import { isCheckoutRedirectPending } from '@/lib/education/checkoutReturn';
 import { useState } from 'react';
+import { m } from 'framer-motion';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { polarTrialDaysLeft } from '@/lib/education/polarTrial';
 import { cn } from '@/lib/utils';
 import { NB_DIALOG_BODY, NB_DIALOG_FOOTER, NB_DIALOG_TITLE, NB_OVERLAY_LAYER, NB_OVERLAY_PANEL, nbDialogHeaderClass } from '@/components/teacher/nb/nbDialogStyles';
 import { NB_BLOCK, NB_PRIMARY, NB_STICKER } from '@/components/teacher/nb/nbStyles';
+import { EduMascot } from '@/components/education/EduMascot';
+import { CelebrationBurst, EDU_MOTION, useReducedMotionSafe } from '@/components/education/motion';
 import { planEndDate } from '@/components/teacher/TeacherProTrialCanceledBanner';
 
 /**
- * HQ welcome after Polar opens the 14-day Teacher Pro trial.
+ * HQ welcome after Polar opens the Teacher Pro card trial.
  *
  * Distinct from `ProWelcomeCelebration` (paid / grant). The trial was started
  * with a card and converts on its own, so there is nothing to buy here: a
@@ -41,6 +44,7 @@ export function TeacherTrialWelcome({
   const [nowMs] = useState(() => Date.now());
   const days = polarTrialDaysLeft(trialExpires, nowMs);
   const isRTL = language === 'he';
+  const still = useReducedMotionSafe();
 
   const close = (abandoned: boolean) => {
     setOpen(false);
@@ -78,14 +82,30 @@ export function TeacherTrialWelcome({
         dir={isRTL ? 'rtl' : 'ltr'}
         className={cn(NB_OVERLAY_PANEL, 'sm:max-w-md', isRTL && 'rtl')}
       >
-        <div className={nbDialogHeaderClass('lime')}>
+        <div className={cn(nbDialogHeaderClass('lime'), 'relative')}>
+          <CelebrationBurst playing count={16} />
+          <m.span
+            aria-hidden="true"
+            className="shrink-0"
+            initial={still ? false : { y: 56, rotate: -18, scale: 0.5 }}
+            animate={{ y: 0, rotate: 0, scale: 1 }}
+            transition={EDU_MOTION.spring.pop}
+          >
+            <EduMascot moment="success" size={88} className="size-20" />
+          </m.span>
           <div className="min-w-0 flex-1">
             <h2 id="teacher-trial-welcome-title" className={NB_DIALOG_TITLE}>
               {t('teacher.proWelcome.title')}
             </h2>
-            <p data-testid="teacher-trial-welcome-days" className={cn(NB_STICKER, NB_BLOCK.cream, 'mt-2 text-sm')}>
+            <m.p
+              data-testid="teacher-trial-welcome-days"
+              className={cn(NB_STICKER, NB_BLOCK.cream, 'mt-2 text-sm')}
+              initial={still ? false : { scale: 0.4, rotate: 10 }}
+              animate={{ scale: 1, rotate: -2 }}
+              transition={{ ...EDU_MOTION.spring.pop, delay: 0.18 }}
+            >
               {daysLabel}
-            </p>
+            </m.p>
           </div>
         </div>
         <div className={NB_DIALOG_BODY}>

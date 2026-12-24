@@ -5,13 +5,14 @@
  * and throw during compare boot if the language provider is missing. This strip
  * takes `locale` and does not call that hook, so mounting it cannot crash boot.
  *
- * Price and caps come from freeTierLimits — the same numbers as
+ * Price and trial length come from the shared constants, as in
  * TeacherProCheckoutCta. Schools ($49/teacher/year) stay lead-capture
  * (educationPackages.ts). This strip only links /teacher/upgrade.
  */
 import { Check, Crown } from 'lucide-react';
 import { PRO_BANNER_CTA, ProShine } from '@/components/teacher/pro/ProBanner';
-import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { PLAN_TABLE_ROWS, type PlanCell } from '@/lib/education/proFeatures';
 import { TeacherProUpgradeLink } from '@/components/education/TeacherProUpgradeLink';
 import { LandingProPill } from '@/components/education/LandingProPill';
@@ -20,18 +21,18 @@ export const TEACHER_PRO_COMPARE_CHECKOUT_PATH = '/teacher/upgrade' as const;
 
 type Copy = { eyebrow: string; heading: string; body: string; cta: string; note: string };
 
-/** The named limits a teacher hits first, then what Pro adds. Values come from PLAN_TABLE_ROWS. */
+/** What Teacher Pro includes, limits first. Values come from PLAN_TABLE_ROWS. */
 const TABLE_ROWS = ['classes', 'students', 'assignments', 'analytics', 'reports'] as const;
 type TableRowId = (typeof TABLE_ROWS)[number];
-type TableCopy = { pill: string; free: string; unlimited: string; included: string; notIncluded: string; rows: Record<TableRowId, string> };
+type TableCopy = { pill: string; unlimited: string; included: string; notIncluded: string; rows: Record<TableRowId, string> };
 
 const TABLE: Record<string, TableCopy> = {
-  en: { pill: 'Pro', free: 'Free', unlimited: 'Unlimited', included: 'Included', notIncluded: 'Not included', rows: { classes: 'Classes', students: 'Students per class', assignments: 'Assignments per class', analytics: 'Per-student analytics', reports: 'Printable class reports' } },
-  he: { pill: 'פרו', free: 'חינם', unlimited: 'ללא הגבלה', included: 'כלול', notIncluded: 'לא כלול', rows: { classes: 'כיתות', students: 'תלמידים בכל כיתה', assignments: 'מטלות בכל כיתה', analytics: 'מעקב התקדמות לכל תלמיד', reports: 'דוחות כיתה להדפסה' } },
-  es: { pill: 'Pro', free: 'Gratis', unlimited: 'Ilimitado', included: 'Incluido', notIncluded: 'No incluido', rows: { classes: 'Clases', students: 'Estudiantes por clase', assignments: 'Tareas por clase', analytics: 'Analíticas por estudiante', reports: 'Informes de clase imprimibles' } },
-  sv: { pill: 'Pro', free: 'Gratis', unlimited: 'Obegränsat', included: 'Ingår', notIncluded: 'Ingår inte', rows: { classes: 'Klasser', students: 'Elever per klass', assignments: 'Uppgifter per klass', analytics: 'Statistik per elev', reports: 'Utskrivbara klassrapporter' } },
-  ja: { pill: 'Pro', free: '無料', unlimited: '無制限', included: '含む', notIncluded: '含まない', rows: { classes: 'クラス数', students: '1クラスの生徒数', assignments: '1クラスの課題数', analytics: '生徒ごとの分析', reports: '印刷できるクラスレポート' } },
-  ru: { pill: 'Pro', free: 'Бесплатно', unlimited: 'Без ограничений', included: 'Включено', notIncluded: 'Не включено', rows: { classes: 'Классы', students: 'Учеников в классе', assignments: 'Заданий на класс', analytics: 'Аналитика по ученикам', reports: 'Отчёты по классу для печати' } },
+  en: { pill: 'Pro', unlimited: 'Unlimited', included: 'Included', notIncluded: 'Not included', rows: { classes: 'Classes', students: 'Students per class', assignments: 'Assignments per class', analytics: 'Per-student analytics', reports: 'Printable class reports' } },
+  he: { pill: 'פרו', unlimited: 'ללא הגבלה', included: 'כלול', notIncluded: 'לא כלול', rows: { classes: 'כיתות', students: 'תלמידים בכל כיתה', assignments: 'מטלות בכל כיתה', analytics: 'מעקב התקדמות לכל תלמיד', reports: 'דוחות כיתה להדפסה' } },
+  es: { pill: 'Pro', unlimited: 'Ilimitado', included: 'Incluido', notIncluded: 'No incluido', rows: { classes: 'Clases', students: 'Estudiantes por clase', assignments: 'Tareas por clase', analytics: 'Analíticas por estudiante', reports: 'Informes de clase imprimibles' } },
+  sv: { pill: 'Pro', unlimited: 'Obegränsat', included: 'Ingår', notIncluded: 'Ingår inte', rows: { classes: 'Klasser', students: 'Elever per klass', assignments: 'Uppgifter per klass', analytics: 'Statistik per elev', reports: 'Utskrivbara klassrapporter' } },
+  ja: { pill: 'Pro', unlimited: '無制限', included: '含む', notIncluded: '含まない', rows: { classes: 'クラス数', students: '1クラスの生徒数', assignments: '1クラスの課題数', analytics: '生徒ごとの分析', reports: '印刷できるクラスレポート' } },
+  ru: { pill: 'Pro', unlimited: 'Без ограничений', included: 'Включено', notIncluded: 'Не включено', rows: { classes: 'Классы', students: 'Учеников в классе', assignments: 'Заданий на класс', analytics: 'Аналитика по ученикам', reports: 'Отчёты по классу для печати' } },
 };
 
 const LRI = '⁦';
@@ -43,44 +44,44 @@ const COPY: Record<string, Copy> = {
   en: {
     eyebrow: 'Teacher Pro',
     heading: 'Teacher Pro — {price}/mo',
-    body: 'Unlimited classes, analytics, and printable reports. Free stays free: {classes} classes × {students} students.',
-    cta: 'Start Teacher Pro — {price}/mo',
-    note: 'Cancel anytime · Free plan stays free',
+    body: 'Unlimited classes, analytics, and printable reports. {days} days free, then {price} a month.',
+    cta: 'Try Teacher Pro free for {days} days',
+    note: 'Card needed · Cancel anytime · Students always free',
   },
   he: {
     eyebrow: PRO_HE,
     heading: `${PRO_HE} — {price} לחודש`,
-    body: 'כיתות ללא הגבלה, אנליטיקה ודוחות להדפסה. התוכנית החינמית נשארת: {classes} כיתות × {students} תלמידים.',
-    cta: `התחלת ${PRO_HE} — {price} לחודש`,
-    note: 'ביטול בכל עת · התוכנית החינמית נשארת חינמית',
+    body: 'כיתות ללא הגבלה, אנליטיקה ודוחות להדפסה. {days} ימים חינם, ואחר כך {price} לחודש.',
+    cta: `לנסות את ${PRO_HE} בחינם ל־{days} ימים`,
+    note: 'נדרש כרטיס · ביטול בכל עת · לתלמידים תמיד חינם',
   },
   es: {
     eyebrow: 'Teacher Pro',
     heading: 'Teacher Pro — {price}/mes',
-    body: 'Clases ilimitadas, analíticas e informes imprimibles. El plan gratis sigue: {classes} clases × {students} estudiantes.',
-    cta: 'Empezar Teacher Pro — {price}/mes',
-    note: 'Cancela cuando quieras · El plan gratis sigue gratis',
+    body: 'Clases ilimitadas, analíticas e informes imprimibles. {days} días gratis y después {price} al mes.',
+    cta: 'Probar Teacher Pro gratis {days} días',
+    note: 'Se pide tarjeta · Cancela cuando quieras · Gratis siempre para alumnos',
   },
   sv: {
     eyebrow: 'Teacher Pro',
     heading: 'Teacher Pro — {price}/mån',
-    body: 'Obegränsade klasser, analys och utskrivbara rapporter. Gratisplanen finns kvar: {classes} klasser × {students} elever.',
-    cta: 'Starta Teacher Pro — {price}/mån',
-    note: 'Avsluta när du vill · Gratisplanen förblir gratis',
+    body: 'Obegränsade klasser, analys och utskrivbara rapporter. {days} dagar gratis, sedan {price} i månaden.',
+    cta: 'Testa Teacher Pro gratis i {days} dagar',
+    note: 'Kort krävs · Avsluta när du vill · Alltid gratis för elever',
   },
   ja: {
     eyebrow: 'Teacher Pro',
     heading: 'Teacher Pro — 月{price}',
-    body: 'クラス無制限、分析、印刷できるレポート。無料プランはそのまま：{classes}クラス × {students}人。',
-    cta: 'Teacher Proを始める — 月{price}',
-    note: 'いつでも解約できます · 無料プランはそのまま',
+    body: 'クラス無制限、分析、印刷できるレポート。{days}日間無料、その後は月{price}です。',
+    cta: 'Teacher Proを{days}日間無料で試す',
+    note: 'カード登録が必要 · いつでも解約できます · 生徒は無料',
   },
   ru: {
     eyebrow: 'Teacher Pro',
     heading: 'Teacher Pro — {price}/мес',
-    body: 'Безлимитные классы, аналитика и печатные отчёты. Бесплатный план остаётся: {classes} класса × {students} учеников.',
-    cta: 'Подключить Teacher Pro — {price}/мес',
-    note: 'Отмена в любой момент · Бесплатный план остаётся бесплатным',
+    body: 'Безлимитные классы, аналитика и печатные отчёты. {days} дней бесплатно, затем {price} в месяц.',
+    cta: 'Попробовать Teacher Pro бесплатно {days} дней',
+    note: 'Нужна карта · Отмена в любой момент · Для учеников бесплатно',
   },
 };
 
@@ -100,7 +101,7 @@ export function teacherProCompareTable(locale: string) {
     copy,
     rows: TABLE_ROWS.map((id) => {
       const row = PLAN_TABLE_ROWS.find((r) => r.id === id)!;
-      return { id, label: copy.rows[id], free: row.free, pro: row.pro };
+      return { id, label: copy.rows[id], pro: row.pro };
     }),
   };
 }
@@ -111,8 +112,7 @@ export function teacherProCompareCheckoutCopy(locale: string): Copy {
   const price = `$${TEACHER_PRO_PRICE_USD}`;
   const params = {
     price: RTL.has(lang) ? ltr(price) : price,
-    classes: String(FREE_TIER_LIMITS.classes),
-    students: String(FREE_TIER_LIMITS.studentsPerClass),
+    days: String(TEACHER_PRO_TRIAL_DAYS),
   };
   return {
     eyebrow: raw.eyebrow,
@@ -188,13 +188,11 @@ function PlanMiniTable({ locale }: { locale: string }) {
       <table data-testid="teacher-pro-compare-table" className="w-full min-w-[18rem] table-fixed border-collapse text-sm text-neo-white edu-sky:text-edu-ink">
         <colgroup>
           <col />
-          <col className="w-20" />
-          <col className="w-24" />
+          <col className="w-32" />
         </colgroup>
         <thead>
           <tr className="border-b-2 border-neo-cream/40 edu-sky:border-edu-line">
             <th scope="col" className="pb-2" />
-            <th scope="col" className="pb-2 text-center font-neo-display font-black">{copy.free}</th>
             <th scope="col" className="bg-neo-yellow/10 pb-2 pt-1 text-center">
               <LandingProPill label={copy.pill} />
             </th>
@@ -204,7 +202,6 @@ function PlanMiniTable({ locale }: { locale: string }) {
           {rows.map((row) => (
             <tr key={row.id} className="border-b border-neo-cream/15 edu-sky:border-edu-line/15 last:border-b-0">
               <th scope="row" className="py-1.5 pe-2 text-start font-bold leading-snug">{row.label}</th>
-              <td className="py-1.5 text-center"><MiniCell value={row.free} copy={copy} /></td>
               <td className="bg-neo-yellow/10 py-1.5 text-center"><MiniCell value={row.pro} copy={copy} /></td>
             </tr>
           ))}

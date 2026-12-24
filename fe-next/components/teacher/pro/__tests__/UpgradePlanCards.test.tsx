@@ -75,13 +75,21 @@ describe('UpgradePlanCards school price', () => {
 });
 
 describe('UpgradePlanCards', () => {
-  it('never tells a logged-out visitor they are on a plan; offers Start free instead', () => {
+  it('never tells a logged-out visitor they are on a plan; offers the sample game instead of a free plan', () => {
     setup('anon');
     expect(screen.queryByTestId('pricing-free-current')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'eg2Pro.plans.startFree' })).toHaveAttribute(
-      'href',
-      '/en/education/access?from=%2Fen%2Fteacher%2Fupgrade',
-    );
+    expect(screen.getByTestId('pricing-sample-cta')).toHaveAttribute('href', '/en/education/access?from=%2Fen%2Fteacher');
+    const card = screen.getByTestId('plan-card-free');
+    expect(card).toHaveTextContent('Sample game');
+    expect(card).toHaveTextContent('no card');
+    expect(card).not.toHaveTextContent('teacher.subscription.freePlanName');
+    expect(card).not.toHaveTextContent('free-a');
+  });
+
+  it('sends a signed-in teacher without a plan to the sample game, and claims no current plan', () => {
+    setup('free');
+    expect(screen.getByTestId('pricing-sample-cta')).toHaveAttribute('href', '/en/teacher');
+    expect(screen.queryByTestId('pricing-free-current')).not.toBeInTheDocument();
   });
 
   it('offers a teacher signup path back to upgrade for a signed-out visitor', () => {
@@ -96,9 +104,9 @@ describe('UpgradePlanCards', () => {
     expect(screen.queryByTestId('pricing-teacher-signup')).toBeNull();
   });
 
-  it.each(['anon', 'free', 'pro', 'loading'] as UpgradeViewer[])('gives the Free card a price note for %s, like the Pro card has', (viewer) => {
+  it.each(['anon', 'free', 'pro', 'loading'] as UpgradeViewer[])('gives the $0 card a price note for %s, like the Pro card has', (viewer) => {
     setup(viewer);
-    expect(screen.getByTestId('plan-free-note')).toHaveTextContent('eg2Polish.plans.freeNote');
+    expect(screen.getByTestId('plan-free-note')).toHaveTextContent('Your own class needs Teacher Pro');
   });
 
   it('fills the Free card action slot for a Pro teacher instead of leaving it blank', () => {
@@ -106,8 +114,10 @@ describe('UpgradePlanCards', () => {
     expect(screen.getByTestId('plan-free-included')).toHaveTextContent('eg2Polish.plans.freeIncluded');
   });
 
-  it('marks Free as current only for a signed-in free teacher', () => {
-    setup('free');
+  it('marks Free as current only for a signed-in teacher who keeps the free plan', () => {
+    setup('free', { keepsFreePlan: true });
+    expect(screen.getByTestId('plan-free-note')).toHaveTextContent('eg2Polish.plans.freeNote');
+    expect(screen.getByTestId('plan-card-free')).toHaveTextContent('free-a');
     expect(screen.getByTestId('pricing-free-current')).toBeDisabled();
   });
 
@@ -170,7 +180,7 @@ describe('UpgradePlanCards', () => {
 describe('UpgradePlanCards inside the free access trial', () => {
   const soon = () => new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString();
 
-  it('asks to keep Pro after the free trial instead of a second 14-day trial', () => {
+  it('asks to keep Pro after the free trial instead of a second trial', () => {
     setup('free', { showTrial: true, accessTrialEndsAt: soon() });
     expect(screen.getByTestId('pricing-trial-cta')).toHaveTextContent('Keep Teacher Pro after my free access ends');
     const card = screen.getByTestId('plan-card-pro');
@@ -187,7 +197,7 @@ describe('UpgradePlanCards inside the free access trial', () => {
     const card = screen.getByTestId('plan-card-pro');
     expect(card).toHaveTextContent('Free trial ended');
     expect(card).toHaveTextContent('$9/mo · Cancel anytime');
-    expect(card).not.toHaveTextContent(/eg2Pro\.plans\.trial|14/);
+    expect(card).not.toHaveTextContent(/eg2Pro\.plans\.trial|7/);
   });
 
   it('a Pro teacher never sees the trial-ended copy', () => {
@@ -197,7 +207,7 @@ describe('UpgradePlanCards inside the free access trial', () => {
 
   it('keeps the normal trial offer without a live access trial', () => {
     setup('free', { showTrial: true, accessTrialEndsAt: new Date(Date.now() - 1000).toISOString() });
-    expect(screen.getByTestId('pricing-trial-cta')).toHaveTextContent('eg2Pro.plans.trialCta|14');
+    expect(screen.getByTestId('pricing-trial-cta')).toHaveTextContent('eg2Pro.plans.trialCta|7');
   });
 });
 describe('UpgradePlanCards on one screen', () => {

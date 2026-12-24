@@ -8,7 +8,7 @@
  *   (checkout trial runs only to the end of the access window, server-side)
  * - access trial already ended    -> straight $9/mo, no trial wording
  * - Polar trial already used      -> plain upgrade
- * - never trialed / unknown read  -> the 14-day trial
+ * - never trialed / unknown read  -> the card trial (TEACHER_PRO_TRIAL_DAYS)
  */
 import { accessTrialLive, keepAfterTrialCopy } from '@/lib/education/pro/keepAfterTrialCopy';
 import { trialEndedCopy } from '@/lib/education/pro/trialEndedCopy';

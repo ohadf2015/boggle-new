@@ -2,22 +2,22 @@ import type { HelpLocaleContent } from '../helpTypes';
 
 export const enA: HelpLocaleContent = {
   'create-teacher-account': {
-    title: 'Create your free teacher account',
-    summary: 'Sign up with Google or a one-time email link, get approved on the spot, and land in Teacher HQ. About a minute, no card.',
+    title: 'Create your teacher account',
+    summary: 'Sign up with Google or a one-time email link, get approved on the spot, and play a sample class game. About a minute, and no card to sign up.',
     keywords: 'sign up, register, login, sign in, account, teacher access, approval, password, google, magic link',
     blocks: [
-      { t: 'p', text: 'Your students never need an account. You do, so your classes, word lists and results are saved in one place. It is free, and there is no expiry on the free plan.' },
+      { t: 'p', text: 'Your students never need an account. You do, so your classes, word lists and results are saved in one place. The account is free. Your own class opens with {trialDays} free days of Teacher Pro.' },
       {
         t: 'steps',
         items: [
           { title: 'Open the teacher sign-up', body: 'Go to [Teacher HQ](app:/teacher) and choose [[education.access.auth_required_cta]]. If you already have a LexiClash account, choose [[education.access.auth_signin_cta]] instead.' },
           { title: 'Pick how you sign in', body: '[[auth.continueWithGoogle]] is the fastest. Prefer email? Type your school address and we send a one-time sign-in link, so there is no password to remember. You can still choose [[auth.magicLink.usePassword]].', shot: 'teacher-signup' },
           { title: 'Get approved', body: 'Teacher access is approved straight away. There is no waiting list and nobody calls you.' },
-          { title: 'Meet Teacher HQ', body: 'You land on [[teacher.nav.play]] with a game ready to launch. The menu on the side (or along the bottom on a phone) holds [[teacher.nav.classes]], [[teacher.nav.lessons]], [[teacher.nav.reports]] and [[teacher.nav.me]].', shot: 'hq-overview' },
+          { title: 'Meet Teacher HQ', body: 'First you get a sample class game to play. Once your free days are on, you land on [[teacher.nav.play]] with a game ready to launch. The menu on the side (or along the bottom on a phone) holds [[teacher.nav.classes]], [[teacher.nav.lessons]], [[teacher.nav.reports]] and [[teacher.nav.me]].', shot: 'hq-overview' },
         ],
       },
       { t: 'tip', text: 'You do not have to set anything up before your first game. Press [[teacher.playNow.goLive]] and LexiClash creates a class for you while the join code goes up on the board.' },
-      { t: 'pro', text: 'The free plan covers {classes} classes of up to {students} students each. Teacher Pro is optional and only matters once you teach more sections or want the deeper reports.' },
+      { t: 'pro', text: 'To play with your own class you start Teacher Pro: add a card, get {trialDays} days free, then pay {price} a month until you cancel. We email you the day before the first charge. Students always play free.' },
     ],
   },
   'create-a-class': {
@@ -36,7 +36,7 @@ export const enA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'The class language matters: it is the language the class plays in. A Spanish class plays with Spanish words even if your own screen is set to English.' },
-      { t: 'pro', text: 'Free plan: up to {classes} classes, each with up to {students} students. Teacher Pro removes both limits.' },
+      { t: 'pro', text: 'Teacher Pro covers as many classes and students as you teach. The first {trialDays} days are free with a card, then it is {price} a month.' },
     ],
   },
   'start-a-live-game': {
@@ -136,7 +136,7 @@ export const enA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'To see who has finished, open [[teacher.dashboard.tools]] and then [[eduHq.tools.assignments]]. Assignments are sorted into active, overdue and completed.' },
-      { t: 'pro', text: 'Free plan: {assignments} assignments per class. Teacher Pro makes it unlimited.' },
+      { t: 'pro', text: 'Homework is part of Teacher Pro, with no limit on assignments.' },
     ],
   },
 };

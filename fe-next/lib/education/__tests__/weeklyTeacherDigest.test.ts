@@ -107,17 +107,17 @@ describe('buildWeeklyTeacherDigest', () => {
     expect(trialing.polarTrialDaysLeft).toBe(6);
     expect(trialing.polarTrialActiveLineKey).toBe('teacher.digest.polarTrialActiveLine');
     expect(trialing.polarTrialExpiredLineKey).toBeNull();
-    expect(trialing.polarTrialDay7).toBe(true);
+    expect(trialing.polarTrialDay7).toBe(false);
   });
 
-  it('flags Polar trial day 7 when 7 days remain', () => {
+  it('flags Polar trial day 7 when 1 day remains', () => {
     const day7 = buildWeeklyTeacherDigest({
       teacherId: 't1',
       email: 'ada@school.edu',
       fullName: 'Ada',
       locale: 'en',
       hasPro: true,
-      polarTrialDaysLeft: 7,
+      polarTrialDaysLeft: 1,
       classrooms: [
         {
           classroomId: 'c1',

@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/sv/education/end-of-year-classroom-activities#page",
   "name": "Aktiviteter sista veckan — Ordspel",
-  "description": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. Gratis att börja.",
+  "description": "Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. 7 dagar gratis, sedan $9/mån.",
   "url": "https://www.lexiclash.live/sv/education/end-of-year-classroom-activities",
   "inLanguage": "sv",
   "isPartOf": {
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/sv/education/end-of-year-classroom-activities#resource",
   "name": "Aktiviteter sista veckan — Ordspel",
-  "description": "Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, Connections-pussel eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. Gratis att komma igång.",
+  "description": "Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, Connections-pussel eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. För lärare: 7 dagar gratis med kort, sedan $9 i månaden.",
   "url": "https://www.lexiclash.live/sv/education/end-of-year-classroom-activities",
   "inLanguage": "sv",
   "learningResourceType": "Activity",

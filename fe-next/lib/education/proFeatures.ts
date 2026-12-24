@@ -6,7 +6,8 @@ import { locales } from '@/lib/i18n';
 import { CLASSROOM_BOSS_IDS } from '@/shared/types/classroomBoss';
 
 /**
- * What Free and Teacher Pro each include, for every public surface that describes the plans
+ * What Teacher Pro includes, and the old free plan's limits (`free`, kept by teachers from before
+ * the card trial; public surfaces show `pro` only), for every surface that describes the plans
  * (landing Pro card, compare-page strip, FAQ, for-schools copy). Server-safe: no hooks.
  *
  * Must equal `PRO_FEATURES` in components/teacher/ProGate.tsx; a client module cannot be

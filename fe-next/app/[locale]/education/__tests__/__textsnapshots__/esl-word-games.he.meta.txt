@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "משחקי מילים באנגלית לכיתה",
-  "twDescription": "משחקי אנגלית מרובי משתתפים לכיתה, בחינם.",
+  "twDescription": "משחקי אנגלית מרובי משתתפים לכיתה, חינם לתלמידים.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-he.webp"
   ]

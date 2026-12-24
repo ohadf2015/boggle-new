@@ -158,7 +158,7 @@ describe('/api/cron/teacher-day2-value', () => {
     expect(sent.html).toContain('1 students joined, 2 games played');
     expect(sent.html).toContain('/en/teacher/reports');
     expect(sent.html).toContain('/en/teacher/upgrade?source=day2_value_email');
-    expect(sent.html).toContain('Start your 14-day Teacher Pro trial');
+    expect(sent.html).toContain('Start your 7-day Teacher Pro trial');
     expect(sent.headers['List-Unsubscribe']).toContain('/api/email/unsubscribe');
     expect(h.claimed.has('u1|day2_value|once')).toBe(true);
     expect(h.heartbeats).toEqual(['teacher-day2-value']);
@@ -247,7 +247,7 @@ describe('/api/cron/teacher-day2-value', () => {
     let html = h.sendEmailSpy.mock.calls[0][0].html;
     expect(html).toContain('/en/teacher/reports');
     expect(html).not.toContain('/en/teacher/upgrade');
-    expect(html).not.toContain('Start your 14-day Teacher Pro trial');
+    expect(html).not.toContain('Start your 7-day Teacher Pro trial');
 
     h.sendEmailSpy.mockClear();
     h.claimed = new Set();

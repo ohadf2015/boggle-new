@@ -13,21 +13,21 @@ const NOW = Date.parse('2026-10-13T12:00:00.000Z');
 const day = (n: number) => new Date(NOW - n * 86400000).toISOString();
 
 describe('isPolarTrialDay7', () => {
-  it('is exact day 7 of a 14-day Polar trial (7 days left)', () => {
-    expect(isPolarTrialDay7(7)).toBe(true);
-    expect(isPolarTrialDay7(6)).toBe(false);
-    expect(isPolarTrialDay7(8)).toBe(false);
+  it('is exactly day 7 of the 7-day Polar trial (1 day left)', () => {
+    expect(isPolarTrialDay7(1)).toBe(true);
+    expect(isPolarTrialDay7(2)).toBe(false);
+    expect(isPolarTrialDay7(7)).toBe(false);
     expect(isPolarTrialDay7(null)).toBe(false);
     expect(isPolarTrialDay7(undefined)).toBe(false);
   });
 });
 
 describe('isPolarTrialDay7EmailWindow', () => {
-  it('catches a Monday send around mid-trial without stealing day 10', () => {
-    expect(isPolarTrialDay7EmailWindow(7)).toBe(true);
-    expect(isPolarTrialDay7EmailWindow(5)).toBe(true);
-    expect(isPolarTrialDay7EmailWindow(4)).toBe(false);
-    expect(isPolarTrialDay7EmailWindow(8)).toBe(false);
+  it('is the last day only, never the day the 7-day trial starts', () => {
+    expect(isPolarTrialDay7EmailWindow(1)).toBe(true);
+    expect(isPolarTrialDay7EmailWindow(2)).toBe(false);
+    expect(isPolarTrialDay7EmailWindow(0)).toBe(false);
+    expect(isPolarTrialDay7EmailWindow(7)).toBe(false);
   });
 });
 

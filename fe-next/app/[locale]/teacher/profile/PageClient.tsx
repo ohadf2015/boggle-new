@@ -148,7 +148,7 @@ import Avatar from '@/components/Avatar';
 export default function TeacherProfilePage() {
   return (
     <ProfileShell>
-      <TeacherGate>
+      <TeacherGate plan="open">
         <TeacherProfileInner />
       </TeacherGate>
     </ProfileShell>

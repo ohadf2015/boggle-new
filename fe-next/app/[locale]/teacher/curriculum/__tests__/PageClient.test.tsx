@@ -12,6 +12,9 @@ import CurriculumPageClient from '../PageClient';
 // The page now mounts the shared education header — a compact bar with a way
 // back, which these screens used to lack entirely. It pulls MusicContext in,
 // which this suite has no provider for and no interest in.
+// The role gate and the plan inside it are settled here; TeacherPlanGate.test.tsx covers the plan.
+vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => ({ planAccess: 'pro', hasPro: true, loading: false, known: true }) }));
+
 vi.mock('@/components/education/EducationHeader', () => ({
   EducationHeader: () => <div data-testid="education-header" />,
 }));

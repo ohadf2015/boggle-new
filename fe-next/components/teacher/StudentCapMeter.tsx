@@ -18,6 +18,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
 import { hasProAccess, isFreePlanUsageBlocked, capCheckoutRequestsTrial } from '@/lib/education/teacherPlanGate';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { TEACHER_PRO_MILESTONE_MIN_STUDENTS } from '@/lib/education/teacherProMilestone';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import {
@@ -96,7 +97,7 @@ export function StudentCapMeter({
   const ctaClass = 'inline-flex min-h-11 items-center text-start font-neo-body text-sm font-bold text-edu-ink underline decoration-2 underline-offset-4 hover:text-edu-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-edu-line';
   const ctaLabel = atCap
     ? trialEligible
-      ? t('teacher.classroom.capTrialCta', 'Try Pro free for 14 days')
+      ? t('teacher.classroom.capTrialCta', `Try Pro free for ${TEACHER_PRO_TRIAL_DAYS} days`)
       : t('academy.classes.proCta', 'Get Pro: {{price}}/mo', { price: `$${TEACHER_PRO_PRICE_USD}` })
     : t('academy.classes.proUnlocks', 'Pro adds class analytics + printable reports');
 

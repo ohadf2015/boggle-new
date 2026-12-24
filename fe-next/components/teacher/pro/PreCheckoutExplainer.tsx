@@ -28,7 +28,7 @@ export interface PreCheckoutExplainerProps {
   pending: boolean;
   onConfirm: () => void;
   onBack: () => void;
-  /** Set when the trial runs to the end of a live access window instead of the usual 14 days. */
+  /** Set when the trial runs to the end of a live access window instead of the usual TEACHER_PRO_TRIAL_DAYS. */
   trialNote?: string;
 }
 

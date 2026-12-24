@@ -3,7 +3,7 @@
  *
  * In the free access trial: days left + keep class reports for $9/mo, and
  * "Keep Teacher Pro after your free trial" (no second trial). Trial already
- * ended: straight $9/mo. Never had a trial: the 14-day trial. Never ran a class game:
+ * ended: straight $9/mo. Never had a trial: the card trial. Never ran a class game:
  * the 14 days start at the first class game (trialEndingWaitingCopy). Self-contained
  * per locale, same pattern as keepAfterTrialCopy.
  */
@@ -138,7 +138,7 @@ export function trialEndingEndedCopy(locale: string): TrialEndingCardCopy {
   };
 }
 
-/** Never had a trial: the 14-day Teacher Pro trial. */
+/** Never had a trial: the Teacher Pro card trial (TEACHER_PRO_TRIAL_DAYS). */
 export function trialEndingNeverCopy(locale: string): TrialEndingCardCopy {
   const base = resultsTrialCopy(locale);
   return {

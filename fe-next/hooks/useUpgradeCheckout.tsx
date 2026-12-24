@@ -41,7 +41,7 @@ interface Args {
 /**
  * Whether this plan click is a trial checkout. A cap-wall entry asks for a trial,
  * but not for a teacher who already used one: the server (polarTrialBlocked) opens
- * a paid checkout then, so the explainer must say "$9 today", not "14 days free".
+ * a paid checkout then, so the explainer must say "$9 today", not free days.
  */
 export function upgradeAsksTrial(args: { trial: boolean; year: boolean; entrySource: string | null; trialUsed?: boolean }): boolean {
   if (args.year) return false;

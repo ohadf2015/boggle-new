@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: 'LexiClash vs Nearpod Silver — 40 Joins / 300 MB Free Foil (2026) | LexiClash',
     description:
-      'LexiClash vs Nearpod Silver free: 40 joins per lesson + 300 MB storage (Gold 75 / Platinum 90 / School 250). LexiClash whole-class free (50) + miss→reteach Live. Cite nearpod.com/pricing.',
+      'LexiClash vs Nearpod Silver free: 40 joins per lesson + 300 MB storage (Gold 75 / Platinum 90 / School 250). LexiClash: up to 50 per class game + miss→reteach Live, 7 days free, then $9/mo. Cite nearpod.com/pricing.',
     keywords:
       'lexiclash vs nearpod, nearpod silver alternative, nearpod 40 students, nearpod 300 MB, free nearpod alternative, whole class vocabulary game',
     openGraph: {
       title: 'LexiClash vs Nearpod Silver — 40 joins / 300 MB free foil',
       description:
-        'Nearpod Silver free: 40 joins per lesson + 300 MB. LexiClash: whole-class free vocab (50) + miss→Live.',
+        'Nearpod Silver free: 40 joins per lesson + 300 MB. LexiClash: up to 50 per class game, 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Nearpod Silver — 40 / 300 MB free foil',
-      description: 'Nearpod Silver: 40 joins + 300 MB. LexiClash: whole-class free vocab.',
+      description: 'Nearpod Silver: 40 joins + 300 MB. LexiClash: 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

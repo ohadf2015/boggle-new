@@ -2,7 +2,7 @@
  * Teacher Pro funnel — the client-side steps.
  *
  * Full funnel (all `$host`-visible):
- *   trial_cta_view                 client  — Polar 14-day trial CTA rendered
+ *   trial_cta_view                 client  — Polar trial CTA rendered
  *   trial_cta_tap                  client  — trial CTA tap (HQ banner or upgrade page)
  *   checkout_started               server  — Polar checkout session created (paid or trial)
  *   checkout_url_reachable         server  — Polar checkout URL probed 2xx right after creation
@@ -93,6 +93,7 @@ export type TrialCtaSource =
   | 'upgrade_page'
   | 'activation_checklist'
   | 'reports_teaser'
+  | 'teacher_teaser'
   | 'access_success';
 
 export function trackTrialCtaView(args: { source: TrialCtaSource }): void {
@@ -127,7 +128,7 @@ export function trackEduTrialReminderCtaClick(args: { days_remaining: number }):
 }
 
 /**
- * Polar 14-day trial lifecycle banner on Teacher HQ — impression.
+ * Polar card trial lifecycle banner on Teacher HQ — impression.
  * `urgent` marks the <=3-days variant (the day-10 expiring banner). Fires at
  * most once per display (ref guard in the banner components).
  */

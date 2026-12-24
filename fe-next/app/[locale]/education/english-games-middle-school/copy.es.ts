@@ -8,11 +8,11 @@ export const es: LocaleContent = {
   ogTitle: 'Juegos de inglés para secundaria',
   ogDescription: 'Juegos de inglés dirigidos por la docente para adolescentes. Vocabulario académico, tablero compartido, duelos, seis diccionarios.',
   twitterDescription: 'Juegos de inglés para secundaria. Clase en vivo, duelos, 6 idiomas, sin cuentas de estudiante.',
-  heroTag: '★ Inglés en secundaria ★ Gratis para empezar ★',
+  heroTag: '★ Inglés en secundaria ★ 7 Días Gratis ★',
   heroH1: { highlight: 'Juegos de inglés para secundaria', rest1: 'en el', rest2: 'aula.' },
   heroSubtitle:
     'Juegos de inglés para secundaria dirigidos por la docente. Pegas vocabulario académico, la clase entra desde el móvil y el proyector muestra el tablero. Duelos en vivo, seis diccionarios, sin cuentas de estudiante y un nivel por estudiante para que un primero mixto siga jugando junto.',
-  ctaLabel: 'Crear aula gratis',
+  ctaLabel: 'Empezar 7 días gratis',
   heroCtas: {
     primary: '▶ Empezar juego de secundaria',
     primaryNote: 'Toda la clase · 5 minutos',
@@ -42,7 +42,7 @@ export const es: LocaleContent = {
       points: [
         'Un turno usa por defecto el tablero 6x6 y un mínimo de tres letras; súbelo cuando la unidad traiga raíces más largas.',
         'La duración la fijas tú en minutos; por defecto son tres.',
-        'El plan gratis cubre 3 clases de 50; Teacher Pro cuesta 9 $/mes y añade clases ilimitadas e informes.',
+        'El alumnado siempre juega gratis. Los docentes tienen 7 días gratis con su clase y después Teacher Pro cuesta $9 al mes. Se pide tarjeta para empezar y puedes cancelar cuando quieras.',
       ],
     },
   ],
@@ -100,7 +100,7 @@ export const es: LocaleContent = {
     },
     {
       q: '¿Necesitan cuenta?',
-      a: 'No. Entran con un código de seis caracteres desde el móvil o el Chromebook. Las cuentas quedan en la docente. El plan gratis cubre 3 clases de 50.',
+      a: 'No. Entran con un código de seis caracteres desde el móvil o el Chromebook. Las cuentas quedan en la docente. Los docentes tienen 7 días gratis con tarjeta y después $9 al mes.',
     },
     {
       q: '¿Puedo pegar vocabulario académico y prefijos?',

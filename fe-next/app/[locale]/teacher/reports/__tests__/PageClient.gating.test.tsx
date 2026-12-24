@@ -344,6 +344,8 @@ describe('ReportsPageClient', () => {
 
     it('shows neither reports nor the lock while the entitlement resolves', () => {
       proState.loading = true;
+      // A teacher this device already knows: the plan gate does not hold the page back for the read.
+      window.localStorage.setItem('lexiclash.teacher_plan:user-123', 'kept_free');
       mockSearchParams.set('classroomId', '11111111-1111-4111-8111-111111111111');
       const { container } = render(<ReportsPageClient />);
 

@@ -58,6 +58,9 @@ import Icebreakers, { generateMetadata as metaIcebreakers } from '../first-day-o
  * numbering, and the district line the teacher CTA used to repeat.
  * for-schools text was refreshed when it took the education header (LandingHeader) and
  * its Hebrew copy was rewritten for Israeli schools.
+ * Text, JSON-LD and metadata were regenerated when the free teacher plan closed to new
+ * teachers: the copy now says 7 days free with a card, then $9/mo, and the Free column,
+ * the Teacher Free offer and the free-plan caps are gone.
  *
  * Regenerate them only when the copy itself is meant to change:
  *

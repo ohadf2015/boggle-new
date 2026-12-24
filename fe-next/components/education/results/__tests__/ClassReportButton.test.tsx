@@ -132,10 +132,10 @@ describe('ClassReportButton (round results, free teacher)', () => {
     expect(cta.className).toMatch(/focus-visible:ring/);
   });
 
-  it('never trialed: the 14-day trial, straight into /teacher/upgrade', () => {
+  it('never trialed: the 7-day trial, straight into /teacher/upgrade', () => {
     render(<ClassReportButton language="en" underHalf={0} bars={[]} />);
     const cta = screen.getByTestId('class-report-teaser-cta');
-    expect(cta).toHaveTextContent('Start your 14-day Teacher Pro trial');
+    expect(cta).toHaveTextContent('Start your 7-day Teacher Pro trial');
     expect(cta).toHaveAttribute('href', '/en/teacher/upgrade?source=class_report_button');
     expect(screen.getByTestId('class-report-teaser-note')).toHaveTextContent('$9/mo');
     fireEvent.click(cta);
@@ -148,7 +148,7 @@ describe('ClassReportButton (round results, free teacher)', () => {
     const teaser = screen.getByTestId('class-report-teaser');
     expect(teaser).toHaveAttribute('data-offer', 'keep_after_trial');
     expect(teaser).toHaveTextContent(/Keep Teacher Pro after your free access ends/i);
-    expect(teaser).not.toHaveTextContent(/14-day|Start your/);
+    expect(teaser).not.toHaveTextContent(/7-day|Start your/);
     // The access trial opens the report right now, so the teaser links to it instead of calling it locked.
     expect(teaser).toHaveTextContent('Your class report is open during your free access');
     expect(screen.getByTestId('class-report-teaser-open')).toHaveAttribute('href', '/en/teacher/reports');
@@ -163,7 +163,7 @@ describe('ClassReportButton (round results, free teacher)', () => {
     expect(teaser).toHaveAttribute('data-offer', 'paid');
     expect(screen.getByTestId('class-report-teaser-cta')).toHaveTextContent('Continue with Teacher Pro');
     expect(teaser).toHaveTextContent('$9/mo');
-    expect(teaser).not.toHaveTextContent(/14-day|Start your|Try Teacher Pro free/);
+    expect(teaser).not.toHaveTextContent(/7-day|Start your|Try Teacher Pro free/);
     expect(screen.queryByTestId('class-report-teaser-open')).toBeNull();
   });
 

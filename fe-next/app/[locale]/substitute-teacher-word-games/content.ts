@@ -45,8 +45,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     twitterDescription: 'Zero-prep, no-login word games for sub days. Project a code, students play. Free.',
     heroTitle: 'The sub-day plan that needs nothing from you.',
     intro:
-      'Sub plans fail when they assume prep, logins, or knowing the class. LexiClash assumes none of it. A substitute projects a 6-character code, students join on any device with no account, and a live word game runs from a built-in list — zero prep, zero login, zero roster. It holds a class better than a worksheet, keeps things academic (real spelling and vocabulary practice), and scales from a five-minute filler to most of a period when plans fall through. Free, browser-based, and reliable in a room the sub has never seen.',
-    ctaStart: 'Start a Game Free',
+      'Sub plans fail when they assume prep, logins, or knowing the class. LexiClash assumes none of it. A substitute projects a 6-character code, students join on any device with no account, and a live word game runs from a built-in list — zero prep, zero login, zero roster. It holds a class better than a worksheet, keeps things academic (real spelling and vocabulary practice), and scales from a five-minute filler to most of a period when plans fall through. Browser-based and reliable in a room the sub has never seen. Students always play free. Teachers: 7 days free with a card, then $9 a month.',
+    ctaStart: 'Try a Class Game',
     ctaClassroom: 'Classroom Word Games',
     ctaDuels: '1v1 Duels',
     fitsTitle: 'Why subs reach for it',
@@ -72,7 +72,7 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
       { q: 'Why is this good for substitute teachers?', a: 'Because it needs nothing from you. There’s no login, no account setup, no materials to prep, and no class roster to know. A sub projects a 6-character code, students join on any device, and a live word game runs — even with no prior knowledge of the class or subject.' },
       { q: 'Do students or the sub need accounts?', a: 'No. Students join with a 6-character code, and a sub can start a game from a built-in word list without any account at all. Zero friction is the whole point for an unfamiliar room.' },
       { q: 'Is any prep required?', a: 'None. Built-in word lists mean a sub can start a full game with no preparation — ideal for emergency sub plans dropped in that morning. If the regular teacher wants it tied to the unit, they can leave a custom word list ready to play.' },
-      { q: 'Is it free?', a: 'Free to start. The free tier covers 3 classes of up to 50 students, so a real class fits. Teacher Pro ($9/mo) adds unlimited classes and printable reports.' },
+      { q: 'Is it free?', a: 'Yes, to play. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel.' },
       { q: 'What grades does it suit?', a: 'Strongest for upper-elementary through high school and adult ESL. Board size and minimum word length let a sub pick a level that fits whatever class they walk into.' },
       { q: 'How long can it fill?', a: 'Rounds run about 5–10 minutes each and you can run several back-to-back, so it scales from a quick filler to most of a period when plans fall through.' },
     ],
@@ -84,8 +84,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     ],
     finalTitle: 'Keep the link in your sub kit',
     finalBody:
-      'Bookmark it now and it’s ready for any sub day — yours or someone else’s. No signup, no install, no credit card. Project a code and the room is playing in under a minute.',
-    finalCta: 'Start a Classroom Game Free',
+      'Bookmark it now and it’s ready for any sub day — yours or someone else’s. You can play a sample game before adding a card, and your first 7 days with the class are free. Then it is $9 a month until you cancel. Project a code and the room is playing in under a minute.',
+    finalCta: 'Try a Class Game',
   },
   he: {
     metaTitle: 'משחקי מילים למורים מחליפים — חינם, בלי הכנה, בלי התחברות | LexiClash',
@@ -98,8 +98,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     twitterDescription: 'משחקי מילים בלי הכנה ובלי התחברות לימי חילופין. מקרינים קוד, התלמידים משחקים. חינם.',
     heroTitle: 'תוכנית החילופין שלא דורשת ממך כלום.',
     intro:
-      'תוכניות חילופין נופלות כשהן מניחות הכנה מראש, התחברות או היכרות עם הכיתה. LexiClash לא מניח כלום מזה. מקרינים קוד בן 6 תווים, התלמידים מצטרפים מכל מכשיר בלי חשבון, ומשחק מילים חי מתחיל מרשימה מובנית — בלי הכנה, בלי התחברות, בלי רשימת שמות. זה מחזיק כיתה טוב יותר מדף עבודה, נשאר לימודי (תרגול אמיתי של איות ואוצר מילים), ומתאים גם למילוי של חמש דקות וגם לכמעט שיעור שלם כשהתוכנית מתפרקת. חינם, רץ בדפדפן, ואמין גם בכיתה שהמורה המחליף לא הכיר עד היום.',
-    ctaStart: 'התחילו משחק בחינם',
+      'תוכניות חילופין נופלות כשהן מניחות הכנה מראש, התחברות או היכרות עם הכיתה. LexiClash לא מניח כלום מזה. מקרינים קוד בן 6 תווים, התלמידים מצטרפים מכל מכשיר בלי חשבון, ומשחק מילים חי מתחיל מרשימה מובנית — בלי הכנה, בלי התחברות, בלי רשימת שמות. זה מחזיק כיתה טוב יותר מדף עבודה, נשאר לימודי (תרגול אמיתי של איות ואוצר מילים), ומתאים גם למילוי של חמש דקות וגם לכמעט שיעור שלם כשהתוכנית מתפרקת. רץ בדפדפן, ואמין גם בכיתה שהמורה המחליף לא הכיר עד היום. תלמידים תמיד משחקים בחינם. מורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
+    ctaStart: 'נסו משחק כיתתי',
     ctaClassroom: 'משחקי מילים לכיתה',
     ctaDuels: 'דו-קרב 1 על 1',
     fitsTitle: 'למה מורים מחליפים בוחרים בזה',
@@ -125,7 +125,7 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
       { q: 'למה זה טוב למורים מחליפים?', a: 'כי זה לא דורש מכם כלום. אין התחברות, אין הגדרת חשבון, אין חומרים להכין ואין צורך להכיר את רשימת הכיתה. המחליף מקרין קוד בן 6 תווים, התלמידים מצטרפים מכל מכשיר, ומשחק מילים חי רץ — גם בלי היכרות מוקדמת עם הכיתה או המקצוע.' },
       { q: 'התלמידים או המחליף צריכים חשבון?', a: 'לא. התלמידים מצטרפים עם קוד בן 6 תווים, והמחליף יכול להתחיל משחק מרשימת מילים מובנית בלי שום חשבון. אפס חיכוך זו כל המטרה בכיתה לא מוכרת.' },
       { q: 'צריך הכנה כלשהי?', a: 'שום דבר. רשימות מילים מובנות מאפשרות למחליף להתחיל משחק מלא בלי הכנה — מושלם לתוכניות חילופין שנחתו באותו בוקר. אם המורה הקבוע רוצה לקשור את זה ליחידה, אפשר להשאיר רשימת מילים מותאמת מוכנה למשחק.' },
-      { q: 'זה בחינם?', a: 'כן — לגמרי חינם, בלי מסלול פרימיום. כל הכיתה במשחק חי אחד.' },
+      { q: 'זה בחינם?', a: 'לשחק, כן. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים.' },
       { q: 'לאילו כיתות זה מתאים?', a: 'הכי חזק מכיתות ד׳–ו׳ ועד תיכון, וגם לאנגלית כשפה שנייה למבוגרים. גודל הלוח ואורך המילה המינימלי מאפשרים למחליף לבחור רמה שמתאימה לכל כיתה שנכנסים אליה.' },
       { q: 'כמה זמן זה ממלא?', a: 'כל סבב בערך 5–10 דקות ואפשר להריץ כמה ברצף, אז זה מתאים גם למילוי קצר וגם לכמעט שיעור שלם כשהתוכנית מתפרקת.' },
     ],
@@ -137,8 +137,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     ],
     finalTitle: 'שמרו את הקישור בערכת החילופין',
     finalBody:
-      'סמנו אותו עכשיו והוא מוכן לכל יום חילופין — שלכם או של מישהו אחר. בלי הרשמה, בלי התקנה, בלי כרטיס אשראי. מקרינים קוד והכיתה משחקת תוך פחות מדקה.',
-    finalCta: 'התחילו משחק כיתתי בחינם',
+      'סמנו אותו עכשיו והוא מוכן לכל יום חילופין — שלכם או של מישהו אחר. אפשר לשחק משחק לדוגמה עוד לפני שמוסיפים כרטיס, ו-7 הימים הראשונים עם הכיתה חינם. אחר כך $9 לחודש עד שמבטלים. מקרינים קוד והכיתה משחקת תוך פחות מדקה.',
+    finalCta: 'נסו משחק כיתתי',
   },
   sv: {
     metaTitle: 'Ordspel för vikarier — gratis, noll förberedelse, ingen inloggning | LexiClash',
@@ -151,8 +151,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     twitterDescription: 'Ordspel utan förberedelse och utan inloggning för vikariedagar. Visa en kod, eleverna spelar. Gratis.',
     heroTitle: 'Vikarieplanen som inte kräver något av dig.',
     intro:
-      'Vikarieplaner faller när de förutsätter förberedelser, inloggningar eller att man känner klassen. LexiClash förutsätter inget av det. Vikarien visar en kod på sex tecken, eleverna går med från vilken enhet som helst utan konto, och ett live-ordspel drar igång från en färdig lista — noll förberedelse, ingen inloggning, ingen klasslista. Det håller en klass bättre än ett arbetsblad, håller sig akademiskt (riktig stavnings- och ordträning) och räcker från fem minuters utfyllnad till större delen av lektionen när planeringen spricker. Gratis, körs i webbläsaren och funkar i ett klassrum vikarien aldrig sett förut.',
-    ctaStart: 'Starta ett spel gratis',
+      'Vikarieplaner faller när de förutsätter förberedelser, inloggningar eller att man känner klassen. LexiClash förutsätter inget av det. Vikarien visar en kod på sex tecken, eleverna går med från vilken enhet som helst utan konto, och ett live-ordspel drar igång från en färdig lista — noll förberedelse, ingen inloggning, ingen klasslista. Det håller en klass bättre än ett arbetsblad, håller sig akademiskt (riktig stavnings- och ordträning) och räcker från fem minuters utfyllnad till större delen av lektionen när planeringen spricker. Körs i webbläsaren och funkar i ett klassrum vikarien aldrig sett förut. Eleverna spelar alltid gratis. Lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
+    ctaStart: 'Prova ett klasspel',
     ctaClassroom: 'Ordspel för klassrummet',
     ctaDuels: 'Dueller 1 mot 1',
     fitsTitle: 'Därför tar vikarier till det',
@@ -178,7 +178,7 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
       { q: 'Varför passar det vikarier?', a: 'För att det inte kräver något av dig. Ingen inloggning, ingen kontoregistrering, inget material att förbereda och ingen klasslista att kunna. Vikarien visar en kod på sex tecken, eleverna går med från valfri enhet, och ett live-ordspel körs — även utan någon förkunskap om klassen eller ämnet.' },
       { q: 'Behöver elever eller vikarie konton?', a: 'Nej. Eleverna går med med en kod på sex tecken, och en vikarie kan starta ett spel från en färdig ordlista utan något konto alls. Noll friktion är hela poängen i ett obekant rum.' },
       { q: 'Krävs någon förberedelse?', a: 'Ingen. Färdiga ordlistor gör att en vikarie kan starta ett helt spel utan förberedelse — perfekt för nödplaner som dyker upp samma morgon. Vill ordinarie lärare koppla det till kapitlet kan hen lämna en egen ordlista redo att spela.' },
-      { q: 'Är det gratis?', a: 'Gratis att börja. Gratisplanen täcker 3 klasser med upp till 50 elever, så en riktig klass får plats. Teacher Pro ($9/mån) ger obegränsade klasser och utskrivbara rapporter.' },
+      { q: 'Är det gratis?', a: 'Ja, att spela. Eleverna spelar alltid gratis, och ett vanligt flerspelarrum för upp till 50 spelare är gratis, utan konto och utan kort. Klassverktygen (klasspel med egna listor, läxor, rapporter) är gratis i 7 dagar med kort, sedan kostar Teacher Pro $9 i månaden tills du avslutar.' },
       { q: 'Vilka årskurser passar det?', a: 'Starkast från mellanstadiet upp till gymnasiet och vuxen-ESL. Brädstorlek och minsta ordlängd gör att vikarien kan välja en nivå som passar vilken klass som helst.' },
       { q: 'Hur länge räcker det?', a: 'Varje omgång tar ungefär 5–10 minuter och du kan köra flera i rad, så det räcker från snabb utfyllnad till större delen av en lektion när planeringen spricker.' },
     ],
@@ -190,8 +190,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     ],
     finalTitle: 'Ha länken i vikariekitet',
     finalBody:
-      'Bokmärk den nu så är den redo för vilken vikariedag som helst — din eller någon annans. Ingen registrering, ingen installation, inget kreditkort. Visa en kod så spelar klassen på under en minut.',
-    finalCta: 'Starta ett klassrumsspel gratis',
+      'Bokmärk den nu så är den redo för vilken vikariedag som helst — din eller någon annans. Du kan spela ett provspel innan du lägger till ett kort, och de första 7 dagarna med klassen är gratis. Sedan kostar det $9 i månaden tills du avslutar. Visa en kod så spelar klassen på under en minut.',
+    finalCta: 'Prova ett klasspel',
   },
   ja: {
     metaTitle: '代理の先生向け単語ゲーム — 無料・準備ゼロ・ログイン不要 | LexiClash',
@@ -204,8 +204,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     twitterDescription: '準備なし・ログインなしの単語ゲーム。コードを映すだけで生徒が遊べます。無料。',
     heroTitle: 'あなたに何も求めない、代理授業プラン。',
     intro:
-      '代理授業のプランは、準備やログイン、クラスを知っていることを前提にすると崩れます。LexiClashはそのどれも前提にしません。6文字のコードを映すと、生徒はアカウントなしでどの端末からでも参加し、組み込みリストからライブの単語ゲームが始まります——準備ゼロ、ログインなし、名簿なし。プリントよりクラスをしっかり引きつけ、学習の中身（本物のスペルと語彙の練習）を保ち、5分のすき間から、プランが崩れたときの授業のほとんどまでカバーします。無料でブラウザだけ、初めて入る教室でも安心です。',
-    ctaStart: '無料でゲームを始める',
+      '代理授業のプランは、準備やログイン、クラスを知っていることを前提にすると崩れます。LexiClashはそのどれも前提にしません。6文字のコードを映すと、生徒はアカウントなしでどの端末からでも参加し、組み込みリストからライブの単語ゲームが始まります——準備ゼロ、ログインなし、名簿なし。プリントよりクラスをしっかり引きつけ、学習の中身（本物のスペルと語彙の練習）を保ち、5分のすき間から、プランが崩れたときの授業のほとんどまでカバーします。だけ、初めて入る教室でも安心です。生徒はいつでも無料。先生はカード登録で7日間無料、その後は月$9。',
+    ctaStart: 'クラスゲームを試す',
     ctaClassroom: '教室向け単語ゲーム',
     ctaDuels: '1対1の対戦',
     fitsTitle: '代理の先生が選ぶ理由',
@@ -231,7 +231,7 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
       { q: 'なぜ代理の先生に向いているの？', a: 'あなたに何も求めないからです。ログインもアカウント作成も、準備する教材も、覚えるべき名簿もありません。代理の先生が6文字のコードを映し、生徒はどの端末からでも参加し、ライブの単語ゲームが動きます——クラスや教科の予備知識がなくても。' },
       { q: '生徒や代理の先生にアカウントは必要？', a: 'いいえ。生徒は6文字のコードで参加し、代理の先生はアカウントなしで組み込みリストからゲームを始められます。慣れない教室では、この摩擦ゼロがすべてです。' },
       { q: '準備は必要？', a: 'まったく不要です。組み込みの単語リストで、代理の先生は準備なしで丸ごとゲームを始められます——その朝に渡される急な代理プランに最適。担任が単元に合わせたいなら、カスタムの単語リストを用意しておけます。' },
-      { q: '無料ですか？', a: '無料で始められます。無料プランは3クラス・各クラス50人までなので、実際のクラスがそのまま入ります。Teacher Pro（月$9）でクラス数無制限と印刷可能なレポートが加わります。' },
+      { q: '無料ですか？', a: '遊ぶだけなら無料です。生徒はいつでも無料で遊べ、通常のマルチプレイルーム（最大50人）もアカウントやカードなしで無料です。クラス向けの機能（自分の単語リストでのクラスゲーム、宿題、レポート）はカード登録で7日間無料、その後は解約するまでTeacher Proが月$9です。' },
       { q: 'どの学年に合う？', a: '小学校高学年から高校、そして大人のESLに最も向いています。盤のサイズと最小の単語の長さで、入った教室に合わせてレベルを選べます。' },
       { q: 'どのくらい時間を埋められる？', a: '1ラウンドは約5〜10分で、連続して数ラウンド回せます。だからちょっとしたすき間から、プランが崩れたときの授業のほとんどまで対応できます。' },
     ],
@@ -243,8 +243,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     ],
     finalTitle: '代理キットにリンクを入れておこう',
     finalBody:
-      '今ブックマークしておけば、あなたのぶんも誰かのぶんも、どんな代理授業の日にもすぐ使えます。登録なし、インストールなし、クレジットカードなし。コードを映せば、1分もかからずクラスが遊び始めます。',
-    finalCta: '無料で教室ゲームを始める',
+      '今ブックマークしておけば、あなたのぶんも誰かのぶんも、どんな代理授業の日にもすぐ使えます。カードを登録する前にサンプルゲームを遊べ、クラスでの最初の7日間は無料です。その後は解約するまで月$9です。コードを映せば、1分もかからずクラスが遊び始めます。',
+    finalCta: 'クラスゲームを試す',
   },
   es: {
     metaTitle: 'Juegos de palabras para profesores suplentes — gratis, sin preparación, sin registro | LexiClash',
@@ -257,8 +257,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     twitterDescription: 'Juegos de palabras sin preparación ni registro para días de suplencia. Proyecta un código y juegan. Gratis.',
     heroTitle: 'El plan de suplencia que no te pide nada.',
     intro:
-      'Los planes de suplencia fallan cuando dan por hecho que hay preparación, cuentas o que conoces a la clase. LexiClash no da por hecho nada de eso. El suplente proyecta un código de 6 caracteres, los alumnos entran desde cualquier dispositivo sin cuenta, y arranca una partida de palabras en vivo desde una lista incluida: sin preparación, sin registro, sin lista de nombres. Mantiene a la clase mejor que una ficha, sigue siendo académico (práctica real de ortografía y vocabulario) y sirve desde un relleno de cinco minutos hasta casi toda la hora cuando el plan se cae. Gratis, en el navegador y fiable en un aula que el suplente nunca ha visto.',
-    ctaStart: 'Empieza una partida gratis',
+      'Los planes de suplencia fallan cuando dan por hecho que hay preparación, cuentas o que conoces a la clase. LexiClash no da por hecho nada de eso. El suplente proyecta un código de 6 caracteres, los alumnos entran desde cualquier dispositivo sin cuenta, y arranca una partida de palabras en vivo desde una lista incluida: sin preparación, sin registro, sin lista de nombres. Mantiene a la clase mejor que una ficha, sigue siendo académico (práctica real de ortografía y vocabulario) y sirve desde un relleno de cinco minutos hasta casi toda la hora cuando el plan se cae. En el navegador y fiable en un aula que el suplente nunca ha visto. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.',
+    ctaStart: 'Prueba una partida de clase',
     ctaClassroom: 'Juegos de palabras para el aula',
     ctaDuels: 'Duelos 1 contra 1',
     fitsTitle: 'Por qué los suplentes recurren a esto',
@@ -284,7 +284,7 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
       { q: '¿Por qué es bueno para profesores suplentes?', a: 'Porque no te pide nada. No hay registro, ni cuentas que crear, ni materiales que preparar, ni lista de la clase que conocer. El suplente proyecta un código de 6 caracteres, los alumnos entran desde cualquier dispositivo y arranca una partida de palabras en vivo, incluso sin conocer de antemano la clase o la materia.' },
       { q: '¿Los alumnos o el suplente necesitan cuenta?', a: 'No. Los alumnos entran con un código de 6 caracteres, y el suplente puede empezar una partida desde una lista incluida sin ninguna cuenta. La fricción cero es justo el objetivo en un aula desconocida.' },
       { q: '¿Hace falta preparación?', a: 'Ninguna. Las listas incluidas permiten que un suplente empiece una partida completa sin preparación, ideal para planes de emergencia que llegan esa misma mañana. Si el titular quiere ligarlo a la unidad, puede dejar una lista de palabras personalizada lista para jugar.' },
-      { q: '¿Es gratis?', a: 'Gratis para empezar. El plan gratuito cubre 3 clases de hasta 50 alumnos, así que cabe una clase real. Teacher Pro ($9/mes) añade clases ilimitadas e informes.' },
+      { q: '¿Es gratis?', a: 'Jugar, sí. El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles.' },
       { q: '¿Para qué cursos sirve?', a: 'Funciona mejor desde el último ciclo de primaria hasta secundaria y ESL para adultos. La dificultad la fijas tú: tamaño del tablero y longitud mínima de palabra, así el suplente elige un nivel que encaje con la clase que le toque.' },
       { q: '¿Cuánto tiempo llena?', a: 'Cada ronda dura unos 5–10 minutos y puedes encadenar varias, así que sirve desde un relleno rápido hasta casi toda una hora cuando el plan se cae.' },
     ],
@@ -296,8 +296,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     ],
     finalTitle: 'Guarda el enlace en tu kit de suplencia',
     finalBody:
-      'Guárdalo ahora y estará listo para cualquier día de suplencia, tuyo o de otra persona. Sin registro, sin instalación, sin tarjeta. Proyecta un código y el aula está jugando en menos de un minuto.',
-    finalCta: 'Empieza una partida de aula gratis',
+      'Guárdalo ahora y estará listo para cualquier día de suplencia, tuyo o de otra persona. Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles. Proyecta un código y el aula está jugando en menos de un minuto.',
+    finalCta: 'Prueba una partida de clase',
   },
   ru: {
     metaTitle: 'Словесные игры для учителей на замене — бесплатно, без подготовки и регистрации | LexiClash',
@@ -310,8 +310,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     twitterDescription: 'Словесные игры без подготовки и без входа для дней замены. Показали код — ученики играют. Бесплатно.',
     heroTitle: 'План замены, которому от вас ничего не нужно.',
     intro:
-      'Планы замены рушатся, когда рассчитывают на подготовку, вход в аккаунт или знание класса. LexiClash не рассчитывает ни на что из этого. Учитель на замене показывает код из 6 символов, ученики заходят с любого устройства без аккаунта, и живая словесная игра запускается из встроенного списка — без подготовки, без входа, без списка класса. Она держит класс лучше рабочего листа, остаётся учебной (настоящая практика орфографии и словарного запаса) и растягивается от пятиминутной паузы до почти всего урока, когда план сорвался. Бесплатно, прямо в браузере и надёжно даже в классе, который учитель видит впервые.',
-    ctaStart: 'Начать игру бесплатно',
+      'Планы замены рушатся, когда рассчитывают на подготовку, вход в аккаунт или знание класса. LexiClash не рассчитывает ни на что из этого. Учитель на замене показывает код из 6 символов, ученики заходят с любого устройства без аккаунта, и живая словесная игра запускается из встроенного списка — без подготовки, без входа, без списка класса. Она держит класс лучше рабочего листа, остаётся учебной (настоящая практика орфографии и словарного запаса) и растягивается от пятиминутной паузы до почти всего урока, когда план сорвался. Прямо в браузере и надёжно даже в классе, который учитель видит впервые. Ученики всегда играют бесплатно. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
+    ctaStart: 'Попробовать игру для класса',
     ctaClassroom: 'Словесные игры для класса',
     ctaDuels: 'Дуэли 1 на 1',
     fitsTitle: 'Почему учителя на замене берут именно это',
@@ -337,7 +337,7 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
       { q: 'Чем это хорошо для учителей на замене?', a: 'Тем, что от вас ничего не нужно. Нет входа, нет создания аккаунта, нет материалов для подготовки и нет списка класса, который надо знать. Заменяющий показывает код из 6 символов, ученики заходят с любого устройства, и живая словесная игра запускается — даже без предварительного знания класса или предмета.' },
       { q: 'Нужны ли аккаунты ученикам или заменяющему?', a: 'Нет. Ученики заходят по коду из 6 символов, а заменяющий может начать игру из встроенного списка слов вообще без аккаунта. Нулевое трение — весь смысл в незнакомом классе.' },
       { q: 'Нужна ли подготовка?', a: 'Никакой. Встроенные списки слов позволяют заменяющему начать полноценную игру без подготовки — идеально для срочных планов замены, которые дают тем же утром. Если постоянный учитель хочет привязать это к теме, он может оставить готовый список слов.' },
-      { q: 'Это бесплатно?', a: 'Бесплатно для старта. Бесплатный план — 3 класса до 50 учеников, так что реальный класс помещается. Teacher Pro ($9/мес) добавляет безлимитные классы и печатные отчёты.' },
+      { q: 'Это бесплатно?', a: 'Играть можно бесплатно. Ученики всегда играют бесплатно, и обычная многопользовательская комната до 50 игроков тоже бесплатна: без аккаунта и без карты. Инструменты для класса (игры со своими списками, домашние задания, отчёты) бесплатны 7 дней с картой, затем Teacher Pro стоит $9 в месяц, пока вы его не отмените.' },
       { q: 'Для каких классов подходит?', a: 'Сильнее всего от старших классов начальной школы до старшей школы и взрослого ESL. Размер доски и минимальная длина слова позволяют заменяющему выбрать уровень под любой класс, в который он попадает.' },
       { q: 'Сколько времени можно закрыть?', a: 'Каждый раунд около 5–10 минут, и их можно запускать несколько подряд, так что это растягивается от быстрой паузы до почти всего урока, когда план сорвался.' },
     ],
@@ -349,8 +349,8 @@ const contentMap: Record<SubstituteLocale, LocaleContent> = {
     ],
     finalTitle: 'Держите ссылку в наборе для замены',
     finalBody:
-      'Добавьте её в закладки сейчас — и она готова к любому дню замены, вашему или чужому. Без регистрации, без установки, без карты. Показали код — и класс играет меньше чем через минуту.',
-    finalCta: 'Начать игру для класса бесплатно',
+      'Добавьте её в закладки сейчас — и она готова к любому дню замены, вашему или чужому. Пробную игру можно сыграть до добавления карты, а первые 7 дней с классом бесплатны. Затем $9 в месяц, пока вы не отмените. Показали код — и класс играет меньше чем через минуту.',
+    finalCta: 'Попробовать игру для класса',
   },
 };
 

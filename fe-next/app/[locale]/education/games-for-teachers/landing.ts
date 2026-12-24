@@ -8,34 +8,34 @@ const BASE = 'https://www.lexiclash.live';
 
 const GEO_ANSWER: Record<string, { question: string; answer: string }> = {
   en: {
-    question: 'How do teachers start a free classroom word game with no student logins?',
+    question: 'How do teachers start a classroom word game with no student logins?',
     answer:
-      'Create a class in LexiClash Education and share a 6-character join code. Students play in any browser — Chromebook, phone, or tablet — with no app or student account. Use your own vocabulary list. A round takes 2–10 minutes for a warm-up, brain break, or sub day. The free plan fits 3 classes of up to 50 students.',
+      'Create a class in LexiClash Education and share a 6-character join code. Students play in any browser — Chromebook, phone, or tablet — with no app or student account. Use your own vocabulary list. A round takes 2–10 minutes for a warm-up, brain break, or sub day. Teachers get 7 days free with a card, then it is $9 a month.',
   },
   he: {
-    question: 'איך מורה מתחיל משחק מילים חינמי בכיתה בלי חשבונות לתלמידים?',
+    question: 'איך מורה מתחיל משחק מילים בכיתה בלי חשבונות לתלמידים?',
     answer:
-      'יוצרים כיתה ב-LexiClash Education ומשתפים קוד בן 6 תווים. התלמידים משחקים בכל דפדפן — Chromebook, טלפון או טאבלט — בלי אפליקציה ובלי חשבון. משתמשים ברשימת המילים שלכם. סבב נמשך 2–10 דקות לחימום, להפסקה או ליום מילוי מקום. המסלול החינמי מכסה 3 כיתות עד 50 תלמידים.',
+      'יוצרים כיתה ב-LexiClash Education ומשתפים קוד בן 6 תווים. התלמידים משחקים בכל דפדפן — Chromebook, טלפון או טאבלט — בלי אפליקציה ובלי חשבון. משתמשים ברשימת המילים שלכם. סבב נמשך 2–10 דקות לחימום, להפסקה או ליום מילוי מקום. מורים מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
   },
   es: {
-    question: '¿Cómo empieza un docente un juego de palabras gratis sin cuentas de estudiantes?',
+    question: '¿Cómo empieza un docente un juego de palabras sin cuentas de estudiantes?',
     answer:
-      'Crea una clase en LexiClash Education y comparte un código de 6 caracteres. El alumnado juega en cualquier navegador — Chromebook, teléfono o tablet — sin app ni cuenta. Usa tu propia lista. Una ronda dura 2–10 minutos: calentamiento, pausa o día de suplencia. El plan gratis cubre 3 clases de hasta 50 estudiantes.',
+      'Crea una clase en LexiClash Education y comparte un código de 6 caracteres. El alumnado juega en cualquier navegador — Chromebook, teléfono o tablet — sin app ni cuenta. Usa tu propia lista. Una ronda dura 2–10 minutos: calentamiento, pausa o día de suplencia. Los docentes tienen 7 días gratis con tarjeta y después cuesta $9 al mes.',
   },
   sv: {
-    question: 'Hur startar en lärare ett gratis klassrumsordspel utan elevkonton?',
+    question: 'Hur startar en lärare ett klassrumsordspel utan elevkonton?',
     answer:
-      'Skapa en klass i LexiClash Education och dela en kod på sex tecken. Eleverna spelar i valfri webbläsare — Chromebook, telefon eller surfplatta — utan app eller elevkonto. Använd din egen ordlista. En runda tar 2–10 minuter som uppvärmning, hjärnpaus eller vikariedag. Gratisplanen täcker 3 klasser med upp till 50 elever.',
+      'Skapa en klass i LexiClash Education och dela en kod på sex tecken. Eleverna spelar i valfri webbläsare — Chromebook, telefon eller surfplatta — utan app eller elevkonto. Använd din egen ordlista. En runda tar 2–10 minuter som uppvärmning, hjärnpaus eller vikariedag. Lärare får 7 dagar gratis med kort, sedan $9 i månaden.',
   },
   ja: {
-    question: '生徒アカウントなしで、教師が無料の授業用ワードゲームを始めるには？',
+    question: '生徒アカウントなしで、教師が授業用ワードゲームを始めるには？',
     answer:
-      'LexiClash Educationでクラスを作り、6文字の参加コードを共有します。生徒はChromebook、スマホ、タブレットのブラウザで遊べます。アプリも生徒アカウントも不要です。自分の単語リストを使えます。1ラウンドは2〜10分で、ウォームアップ、休憩、代授業に向きます。無料プランは3クラス・各50人までです。',
+      'LexiClash Educationでクラスを作り、6文字の参加コードを共有します。生徒はChromebook、スマホ、タブレットのブラウザで遊べます。アプリも生徒アカウントも不要です。自分の単語リストを使えます。1ラウンドは2〜10分で、ウォームアップ、休憩、代授業に向きます。先生はカード登録で7日間無料、その後は月$9です。',
   },
   ru: {
-    question: 'Как учителю запустить бесплатную словесную игру без аккаунтов учеников?',
+    question: 'Как учителю запустить словесную игру без аккаунтов учеников?',
     answer:
-      'Создайте класс в LexiClash Education и поделитесь кодом из 6 символов. Ученики играют в любом браузере — Chromebook, телефон или планшет — без приложения и аккаунта. Используйте свой список слов. Раунд занимает 2–10 минут: разминка, пауза или день замены. Бесплатный план покрывает 3 класса до 50 учеников.',
+      'Создайте класс в LexiClash Education и поделитесь кодом из 6 символов. Ученики играют в любом браузере — Chromebook, телефон или планшет — без приложения и аккаунта. Используйте свой список слов. Раунд занимает 2–10 минут: разминка, пауза или день замены. Учитель получает 7 дней бесплатно с картой, затем $9 в месяц.',
   },
 };
 

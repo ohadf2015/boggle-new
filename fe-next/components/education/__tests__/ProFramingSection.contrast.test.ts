@@ -69,8 +69,8 @@ function contrast(fg: string, bg: string): number {
  * an honest failure.
  */
 const CARDS: Array<[label: string, endsAt: string]> = [
-  ['Free Tier', 'Pro Tier'],
-  ['Pro Tier', 'Why now'],
+  ['What is included', 'Pro Tier'],
+  ['Pro Tier', 'The one limit Pro does not lift'],
 ];
 
 function cardBlock(src: string, label: string, endsAt: string): string {

@@ -98,7 +98,7 @@ const EN: EducationLandingContent = {
         { icon: 'timer', text: '60–90 second rounds match young attention spans. Boredom never gets a foothold.' },
         { icon: 'book', text: 'Every round is stealth practice: spelling, vocabulary and reading speed wrapped in a game kids ask to replay.' },
         { icon: 'globe', text: 'Six languages — English, Hebrew, Spanish, Swedish, Japanese and Russian — for bilingual homes and language classes.' },
-        { icon: 'coins', text: 'The core game is free. A Teacher Pro plan ($9/mo) exists for classrooms that want analytics and unlimited classes — kids never see a paywall mid-game.' },
+        { icon: 'coins', text: 'The core game is free. Teacher Pro (7 days free with a card, then $9/mo) is for teachers who want class tools: their own lists, homework and reports. Kids never see a paywall mid-game.' },
       ],
     },
     {
@@ -144,7 +144,7 @@ const EN: EducationLandingContent = {
     },
     {
       q: 'Is Boggle online free for kids?',
-      a: 'Yes. The core game is free — a hosted round, the shared board and the scoreboard all cost nothing. A Teacher Pro plan ($9/mo) exists for teachers who want unlimited classes, analytics and printable reports.',
+      a: 'Yes. The core game is free — a hosted round, the shared board and the scoreboard all cost nothing. Teacher Pro (7 days free with a card, then $9/mo) is for teachers who want class tools: their own lists, homework and reports.',
     },
     {
       q: 'What age is online Boggle good for?',
@@ -251,7 +251,7 @@ const HE: EducationLandingContent = {
         { icon: 'timer', text: 'סבבים של 60–90 שניות מתאימים לטווח הקשב של ילדים. לשעמום אין סיכוי.' },
         { icon: 'book', text: 'כל סבב הוא תרגול במסווה: איות, אוצר מילים ומהירות קריאה עטופים במשחק שילדים מבקשים לשחק שוב.' },
         { icon: 'globe', text: 'שש שפות — עברית, אנגלית, ספרדית, שוודית, יפנית ורוסית — לבתים דו-לשוניים ולשיעורי שפה.' },
-        { icon: 'coins', text: 'משחק הליבה חינם. קיימת תוכנית פרו למורים ($9 לחודש) לכיתות שרוצות ניתוחי נתונים וכיתות ללא הגבלה — ילדים אף פעם לא פוגשים דרישת תשלום באמצע משחק.' },
+        { icon: 'coins', text: 'משחק הליבה חינם. תוכנית פרו למורים (7 ימים חינם עם כרטיס, ואז $9 לחודש) מיועדת למורים שרוצים כלי כיתה: רשימות משלהם, שיעורי בית ודוחות. ילדים אף פעם לא פוגשים דרישת תשלום באמצע משחק.' },
       ],
     },
     {
@@ -297,7 +297,7 @@ const HE: EducationLandingContent = {
     },
     {
       q: 'האם בוגל אונליין חינם לילדים?',
-      a: 'כן. משחק הליבה חינם — סבב מאורח, הלוח המשותף וטבלת התוצאות לא עולים כלום. קיימת תוכנית פרו למורים ($9 לחודש) למורים שרוצים כיתות ללא הגבלה, ניתוחי נתונים ודוחות להדפסה.',
+      a: 'כן. משחק הליבה חינם — סבב מאורח, הלוח המשותף וטבלת התוצאות לא עולים כלום. תוכנית פרו למורים (7 ימים חינם עם כרטיס, ואז $9 לחודש) מיועדת למורים שרוצים כלי כיתה: רשימות משלהם, שיעורי בית ודוחות.',
     },
     {
       q: 'לאיזה גיל מתאים בוגל אונליין?',
@@ -404,7 +404,7 @@ const ES: EducationLandingContent = {
         { icon: 'timer', text: 'Las rondas de 60–90 segundos se ajustan a la atención infantil. El aburrimiento nunca llega.' },
         { icon: 'book', text: 'Cada ronda es práctica disfrazada: ortografía, vocabulario y velocidad lectora envueltos en un juego que los niños piden repetir.' },
         { icon: 'globe', text: 'Seis idiomas — inglés, hebreo, español, sueco, japonés y ruso — para hogares bilingües y clases de idiomas.' },
-        { icon: 'coins', text: 'El juego principal es gratis. Existe un plan Teacher Pro ($9/mes) para aulas que quieren analíticas y clases ilimitadas — los niños nunca ven un muro de pago a mitad del juego.' },
+        { icon: 'coins', text: 'El juego principal es gratis. Teacher Pro (7 días gratis con tarjeta, después $9/mes) es para docentes que quieren herramientas de clase: sus propias listas, tareas e informes. Los niños nunca ven un muro de pago a mitad del juego.' },
       ],
     },
     {
@@ -450,7 +450,7 @@ const ES: EducationLandingContent = {
     },
     {
       q: '¿Es gratis el Boggle online para niños?',
-      a: 'Sí. El juego principal es gratis — una ronda organizada, el tablero compartido y el marcador no cuestan nada. Existe un plan Teacher Pro ($9/mes) para docentes que quieren clases ilimitadas, analíticas e informes imprimibles.',
+      a: 'Sí. El juego principal es gratis — una ronda organizada, el tablero compartido y el marcador no cuestan nada. Teacher Pro (7 días gratis con tarjeta, después $9/mes) es para docentes que quieren herramientas de clase: sus propias listas, tareas e informes.',
     },
     {
       q: '¿Para qué edad es bueno el Boggle online?',
@@ -557,7 +557,7 @@ const SV: EducationLandingContent = {
         { icon: 'timer', text: 'Rundor på 60–90 sekunder matchar barns koncentrationsspann. Tristessen får aldrig fäste.' },
         { icon: 'book', text: 'Varje runda är förklädd träning: stavning, ordförråd och läshastighet insvepta i ett spel barn ber att få spela igen.' },
         { icon: 'globe', text: 'Sex språk — engelska, hebreiska, spanska, svenska, japanska och ryska — för tvåspråkiga hem och språklektioner.' },
-        { icon: 'coins', text: 'Grundspelet är gratis. En Teacher Pro-plan ($9/mån) finns för klassrum som vill ha analyser och obegränsat med klasser — barn möter aldrig en betalvägg mitt i spelet.' },
+        { icon: 'coins', text: 'Grundspelet är gratis. Teacher Pro (7 dagar gratis med kort, sedan $9/mån) är för lärare som vill ha klassverktyg: egna listor, läxor och rapporter. Barn möter aldrig en betalvägg mitt i spelet.' },
       ],
     },
     {
@@ -603,7 +603,7 @@ const SV: EducationLandingContent = {
     },
     {
       q: 'Är Boggle online gratis för barn?',
-      a: 'Ja. Grundspelet är gratis — en värdledd runda, den delade tavlan och resultattavlan kostar ingenting. En Teacher Pro-plan ($9/mån) finns för lärare som vill ha obegränsat med klasser, analyser och utskrivbara rapporter.',
+      a: 'Ja. Grundspelet är gratis — en värdledd runda, den delade tavlan och resultattavlan kostar ingenting. Teacher Pro (7 dagar gratis med kort, sedan $9/mån) är för lärare som vill ha klassverktyg: egna listor, läxor och rapporter.',
     },
     {
       q: 'Vilken ålder passar Boggle online för?',
@@ -709,7 +709,7 @@ const JA: EducationLandingContent = {
         { icon: 'timer', text: '60〜90秒のラウンドは子どもの集中力にぴったり。退屈する暇がありません。' },
         { icon: 'book', text: '毎ラウンドがこっそり練習：スペリング・語彙・読む速さが、子どもが「もう一回」とねだるゲームに包まれています。' },
         { icon: 'globe', text: '6言語対応 — 英語・ヘブライ語・スペイン語・スウェーデン語・日本語・ロシア語。バイリンガルの家庭や語学の授業に。' },
-        { icon: 'coins', text: '基本のゲームは無料。分析や無制限クラスが欲しい教室向けにTeacher Pro（月額$9）がありますが、子どもがゲーム中にペイウォールに出会うことはありません。' },
+        { icon: 'coins', text: '基本のゲームは無料。自分の単語リスト、宿題、レポートなどクラス向けの機能を使いたい先生にはTeacher Pro（カード登録で7日間無料、その後は月$9）がありますが、子どもがゲーム中にペイウォールに出会うことはありません。' },
       ],
     },
     {
@@ -755,7 +755,7 @@ const JA: EducationLandingContent = {
     },
     {
       q: '子ども向けのオンラインBoggleは無料ですか？',
-      a: 'はい。基本のゲームは無料です — ホスト型ラウンド、共有ボード、スコアボードにお金はかかりません。クラス無制限・分析・印刷レポートが欲しい先生向けにTeacher Pro（月額$9）があります。',
+      a: 'はい。基本のゲームは無料です — ホスト型ラウンド、共有ボード、スコアボードにお金はかかりません。自分の単語リスト、宿題、レポートなどクラス向けの機能を使いたい先生にはTeacher Pro（カード登録で7日間無料、その後は月$9）があります。',
     },
     {
       q: 'オンラインBoggleは何歳向けですか？',
@@ -861,7 +861,7 @@ const RU: EducationLandingContent = {
         { icon: 'timer', text: 'Раунды по 60–90 секунд подходят детскому вниманию. Скука не успевает начаться.' },
         { icon: 'book', text: 'Каждый раунд — замаскированная практика: орфография, словарный запас и скорость чтения в игре, в которую дети просят сыграть снова.' },
         { icon: 'globe', text: 'Шесть языков — английский, иврит, испанский, шведский, японский и русский — для двуязычных семей и уроков языка.' },
-        { icon: 'coins', text: 'Основная игра бесплатна. Тариф Teacher Pro ($9/мес) существует для классов с аналитикой и неограниченным числом классов — дети никогда не встречают оплату посреди игры.' },
+        { icon: 'coins', text: 'Основная игра бесплатна. Teacher Pro (7 дней бесплатно с картой, затем $9/мес.) нужен учителям, которым важны инструменты для класса: свои списки, домашние задания и отчёты. Дети никогда не встречают оплату посреди игры.' },
       ],
     },
     {
@@ -907,7 +907,7 @@ const RU: EducationLandingContent = {
     },
     {
       q: 'Бесплатен ли онлайн-Боггл для детей?',
-      a: 'Да. Основная игра бесплатна — раунд с ведущим, общее поле и таблица результатов ничего не стоят. Тариф Teacher Pro ($9/мес) существует для учителей, которым нужны неограниченные классы, аналитика и печатные отчёты.',
+      a: 'Да. Основная игра бесплатна — раунд с ведущим, общее поле и таблица результатов ничего не стоят. Teacher Pro (7 дней бесплатно с картой, затем $9/мес.) нужен учителям, которым важны инструменты для класса: свои списки, домашние задания и отчёты.',
     },
     {
       q: 'Для какого возраста подходит онлайн-Боггл?',

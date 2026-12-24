@@ -18,7 +18,7 @@ export const contentByLocale: Record<string, RefundContent> = {
     sections: [
       {
         title: '1. Cancelling your subscription',
-        content: 'You can cancel any time from the billing/customer portal linked in your account and in your order confirmation email. Cancellation stops future automatic renewals. Your Pro access continues until the end of the current paid period — you are not cut off immediately. After the period ends, your account reverts to the free plan. Grandfathered content you created before enforcement is retained; you simply cannot exceed free-plan limits going forward.',
+        content: 'You can cancel any time from the billing/customer portal linked in your account and in your order confirmation email. Cancellation stops future automatic renewals. Your Pro access continues until the end of the current paid period — you are not cut off immediately. After the period ends, a teacher account that had the free plan before Teacher Pro required a card returns to that plan and its limits. For every other teacher account, classes, students and reports are kept but stay closed until Teacher Pro is started again.',
       },
       {
         title: '2. Refunds',

@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/sv/education/games-for-teachers#page",
   "name": "Gratis ordspel för lärare — Ingen förberedelse, analys | LexiClash",
-  "description": "Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. Gratis att börja.",
+  "description": "Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.",
   "url": "https://www.lexiclash.live/sv/education/games-for-teachers",
   "inLanguage": "sv",
   "isPartOf": {
@@ -38,7 +38,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Gratis ordspel för lärare",
+      "name": "Ordspel för lärare",
       "item": "https://www.lexiclash.live/sv/education/games-for-teachers"
     }
   ]
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/sv/education/games-for-teachers#resource",
   "name": "Gratis ordspel för lärare — Ingen förberedelse, analys | LexiClash",
-  "description": "Skapa en klass i LexiClash Education och dela en kod på sex tecken. Eleverna spelar i valfri webbläsare — Chromebook, telefon eller surfplatta — utan app eller elevkonto. Använd din egen ordlista. En runda tar 2–10 minuter som uppvärmning, hjärnpaus eller vikariedag. Gratisplanen täcker 3 klasser med upp till 50 elever.",
+  "description": "Skapa en klass i LexiClash Education och dela en kod på sex tecken. Eleverna spelar i valfri webbläsare — Chromebook, telefon eller surfplatta — utan app eller elevkonto. Använd din egen ordlista. En runda tar 2–10 minuter som uppvärmning, hjärnpaus eller vikariedag. Lärare får 7 dagar gratis med kort, sedan $9 i månaden.",
   "url": "https://www.lexiclash.live/sv/education/games-for-teachers",
   "inLanguage": "sv",
   "learningResourceType": "Activity",
@@ -99,7 +99,7 @@
       "name": "Hur mycket förberedelsetid krävs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Noll. Skapa ett gratis konto, välj eller ladda upp en vokabulärlista, dela en länk eller kod med eleverna och börja spela. Inga lektionsplaner, arbetsblad eller materialförberedelse krävs. Spelen fungerar på Chromebooks, surfplattor och telefoner."
+        "text": "Noll. Skapa ett konto, starta dina 7 gratisdagar, välj eller ladda upp en vokabulärlista, dela en länk eller kod med eleverna och börja spela. Inga lektionsplaner, arbetsblad eller materialförberedelse krävs. Spelen fungerar på Chromebooks, surfplattor och telefoner."
       }
     },
     {
@@ -142,7 +142,7 @@
   "@type": "Course",
   "@id": "https://www.lexiclash.live/sv/education/games-for-teachers#course",
   "name": "Gratis ordspel för lärare — Ingen förberedelse, analys | LexiClash",
-  "description": "Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. Gratis att börja.",
+  "description": "Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.",
   "url": "https://www.lexiclash.live/sv/education/games-for-teachers",
   "provider": {
     "@type": "Organization",
@@ -153,7 +153,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

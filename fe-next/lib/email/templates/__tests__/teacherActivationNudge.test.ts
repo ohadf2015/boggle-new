@@ -57,6 +57,16 @@ describe('teacherActivationNudge', () => {
     }
   });
 
+  it.each(LOCALES)('%s: says what a new account needs to open a class, and drops it for a teacher known to be older', (locale) => {
+    for (const bucket of ['d1', 'd3', 'd7'] as const) {
+      const { html } = teacherActivationNudge({ full_name: 'Ada', locale, bucket });
+      expect(html).toMatch(/\$9|9\$/);
+      expect(html).toMatch(/7 (free|ימים|gratisdagar|días|бесплатными)|7日間/);
+      const kept = teacherActivationNudge({ full_name: 'Ada', locale, bucket, keepsFreePlan: true }).html;
+      expect(kept).not.toMatch(/\$9|9\$/);
+    }
+  });
+
   it('renders Hebrew right-to-left', () => {
     const { html } = teacherActivationNudge({ full_name: 'מורה', locale: 'he', bucket: 'd1' });
     expect(html).toContain('dir="rtl"');

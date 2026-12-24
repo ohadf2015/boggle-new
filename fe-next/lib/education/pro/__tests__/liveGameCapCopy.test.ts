@@ -23,7 +23,8 @@ describe('live class games cap copy', () => {
     const copy = liveGameCapCopy('en', args);
     expect(copy.title).toContain('15');
     expect(copy.ctaPaid).toContain('$9');
-    expect(copy.ctaTrial).toContain('14');
+    expect(copy.ctaTrial).toContain('7 days');
+    expect(copy.trialNote).toBe('Card needed. Nothing is charged for 7 days, then $9 a month. Cancel anytime.');
     expect(copy.body).toMatch(/Jan/);
     expect(copy.dir).toBeUndefined();
   });
@@ -38,7 +39,7 @@ describe('live class games cap copy', () => {
     expect(liveGameCapCopy('en', { used: 22, limit: 15, resetsAt: args.resetsAt }).meter).toMatch(/^15 of 15/);
   });
 
-  it('asks for the 14-day trial at checkout and reports to the offer twins', () => {
+  it('asks for the card trial at checkout and reports to the offer twins', () => {
     expect(AT_CAP_CHECKOUT_PLACEMENTS).toContain(LIVE_GAME_CAP_PLACEMENT);
     expect(PRO_OFFER_PLACEMENTS.has(LIVE_GAME_CAP_PLACEMENT)).toBe(true);
     expect(PRO_OFFER_PLACEMENTS.has('post_game_keep_pro')).toBe(true);

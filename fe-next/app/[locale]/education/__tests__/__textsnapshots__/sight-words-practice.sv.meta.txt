@@ -1,6 +1,6 @@
 {
   "title": "Sight Words Practice Online — Free Dolch & Fry Word Games | LexiClash",
-  "description": "Free sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts, no downloads — just a browser.",
+  "description": "Sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts. Teachers get 7 days free, then $9/mo.",
   "keywords": "sight words practice, dolch sight words, fry sight words, sight word games, sight word activities, high frequency words practice, dolch word list games, fry first 100 words, sight word flashcards online, kindergarten sight words games",
   "robots": {
     "index": false,
@@ -12,7 +12,7 @@
     "en": "https://www.lexiclash.live/en/education/sight-words-practice"
   },
   "ogTitle": "Sight Words Practice Online — Free Dolch & Fry Word Games | LexiClash",
-  "ogDescription": "Free sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts, no downloads — just a browser.",
+  "ogDescription": "Sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts. Teachers get 7 days free, then $9/mo.",
   "ogLocale": "sv_SE",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/sv/education/sight-words-practice",
@@ -26,7 +26,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Sight Words Practice Online — Free Dolch & Fry Word Games | LexiClash",
-  "twDescription": "Free sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts, no downloads — just a browser.",
+  "twDescription": "Sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts. Teachers get 7 days free, then $9/mo.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-sv.webp"
   ]

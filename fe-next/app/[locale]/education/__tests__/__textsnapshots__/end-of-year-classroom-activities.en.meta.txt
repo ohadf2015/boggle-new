@@ -1,6 +1,6 @@
 {
   "title": "End of Year Classroom Activities — Word Games",
-  "description": "Keep students engaged in the final week of term with LexiClash word games. No marking required. Free to start.",
+  "description": "Keep students engaged in the final week of term with LexiClash word games. No marking required. 7 days free, then $9/mo.",
   "keywords": [
     "end of year classroom activities",
     "last day of school games",
@@ -42,7 +42,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/end-of-year-classroom-activities"
   },
   "ogTitle": "End of Year Classroom Activities — Word Games",
-  "ogDescription": "Keep students engaged in the final week of term with LexiClash word games. No marking required. Free to start.",
+  "ogDescription": "Keep students engaged in the final week of term with LexiClash word games. No marking required. 7 days free, then $9/mo.",
   "ogLocale": "en_US",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/en/education/end-of-year-classroom-activities",
@@ -56,7 +56,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "End of Year Classroom Activities — Word Games",
-  "twDescription": "Keep students engaged in the final week of term with LexiClash word games. No marking required. Free to start.",
+  "twDescription": "Keep students engaged in the final week of term with LexiClash word games. No marking required. 7 days free, then $9/mo.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-en.webp"
   ]

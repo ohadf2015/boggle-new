@@ -1,7 +1,7 @@
 /**
  * Teacher Pro ask for a teacher who is INSIDE the free 14-day access trial.
  *
- * They already have the trial, so offering "Start your 14-day Teacher Pro trial"
+ * They already have the free window, so offering "Start your Teacher Pro trial"
  * read as a second, unrelated trial behind a card form. This asks once: keep Pro
  * when the free trial ends, $9/mo from that day, cancel anytime. The checkout it
  * leads to runs its Polar trial only to the end of the access window

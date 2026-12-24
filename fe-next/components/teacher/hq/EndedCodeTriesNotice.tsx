@@ -30,7 +30,7 @@ export interface LateJoinProState extends ProOfferState {
  * A free teacher also gets one soft Teacher Pro line: assignments students can
  * play on their own time. Its button label comes from resolveProOffer, so the
  * single-trial rules hold: inside the free access trial -> keep Pro after it;
- * access trial ended -> straight $9/mo; never trialed -> the 14-day trial.
+ * access trial ended -> straight $9/mo; never trialed -> the card trial.
  * In-app only; nothing here sends email.
  */
 export function EndedCodeTriesNotice({ classroomId, pro }: { classroomId: string; pro?: LateJoinProState }) {

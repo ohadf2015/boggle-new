@@ -13,6 +13,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 import { BASE_PRACTICE_MODES } from '@/lib/education/practicePicker';
 import { LEVEL_ORDER } from '@/lib/education/differentiation';
@@ -61,9 +62,12 @@ describe('the numbers match their source of truth', () => {
     ss.flatMap((s) => [s.answer, ...s.points]),
   ).join('\n');
 
-  it('quotes the enforced free-tier caps, not remembered ones', () => {
-    expect(text).toContain(`${FREE_TIER_LIMITS.studentsPerClass} students`);
-    expect(text).toContain(`${FREE_TIER_LIMITS.classes} classes`);
+  it('quotes the real free days and no free plan with class caps', () => {
+    expect(text).toContain(`${TEACHER_PRO_TRIAL_DAYS} days free`);
+    expect(text).toMatch(/with a card/);
+    // New teachers have no free plan, so its class cap must not come back.
+    expect(text).not.toContain(`${FREE_TIER_LIMITS.classes} classes`);
+    expect(text).not.toMatch(/free (plan|tier)/i);
   });
 
   it('quotes the real Teacher Pro price', () => {

@@ -45,6 +45,7 @@ export const REASON_BY_CODE: Record<ClassroomGameErrorCode | 'GAME_FULL' | 'PLAY
   PRESSURE_FAILED: 'teacherOnly',
   PRESSURE_NEEDS_PRO: 'teacherOnly',
   LIVE_GAME_CAP: 'teacherOnly',
+  TEACHER_CARD_REQUIRED: 'teacherOnly',
   LOBBY_LOCK_FAILED: 'teacherOnly',
   NO_QUIZ_QUESTIONS: 'noQuestions',
   GAME_FULL: 'full',

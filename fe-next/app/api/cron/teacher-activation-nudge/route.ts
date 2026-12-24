@@ -1,3 +1,4 @@
+import { freePlanKeepers } from '@/lib/education/teacherPlanAccessServer';
 import { NextRequest, NextResponse } from 'next/server';
 import { isAuthorizedCronRequest } from '@/lib/cronAuth';
 import logger from '@/utils/logger';
@@ -113,10 +114,12 @@ export async function POST(request: NextRequest) {
 
       let sent = 0;
       let failed = 0;
+      const keepers = await freePlanKeepers(supabase, [...new Set(due.flatMap((d) => d.userIds))]);
       for (const d of due) {
+        const keepsFreePlan = d.userIds.some((id) => keepers?.has(id));
         const tpl = d.bucket === 'reactivate'
-          ? teacherLifecycleNudge({ fullName: d.full_name, locale: d.locale, stage: 'reactivate' })
-          : teacherActivationNudge({ full_name: d.full_name, locale: d.locale, bucket: d.bucket });
+          ? teacherLifecycleNudge({ fullName: d.full_name, locale: d.locale, stage: 'reactivate', keepsFreePlan })
+          : teacherActivationNudge({ full_name: d.full_name, locale: d.locale, bucket: d.bucket, keepsFreePlan });
         const result = await sendLifecycleEmail({
           to: d.email,
           subject: tpl.subject,

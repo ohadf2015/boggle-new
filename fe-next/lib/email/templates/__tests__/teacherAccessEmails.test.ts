@@ -28,9 +28,9 @@ describe('teacher access email templates', () => {
     expect(out.html).toContain('<blockquote>—</blockquote>');
   });
 
-  it('confirmation greets applicant + says access is live, from Ohad personally', () => {
+  it('confirmation greets applicant + says the account is ready, from Ohad personally', () => {
     const out = teacherAccessConfirmation({ full_name: 'Jane', locale: 'en' });
-    expect(out.subject.toLowerCase()).toContain('live');
+    expect(out.subject.toLowerCase()).toContain('ready');
     expect(out.html).toContain('Jane');
     expect(out.html).toContain('/teacher');
     expect(out.html).toContain('lexiclash.game@gmail.com');

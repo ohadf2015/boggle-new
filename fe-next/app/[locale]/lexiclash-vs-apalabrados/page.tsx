@@ -82,7 +82,7 @@ const faqs = [
     },
     {
         q: '¿Hay un modo aula para profesores?',
-        a: 'Sí. LexiClash Education es gratuito para profesores, sin registro de alumnos. Crea listas de vocabulario propias, ejecuta duelos de vocabulario, sigue el progreso de los estudiantes en un panel docente. No existe en Apalabrados. Ideal para aulas hispanohablantes, ESL/ELE y enseñanza de idiomas.',
+        a: 'Sí. LexiClash Education no pide registro a los alumnos, que siempre juegan gratis; para profesores son 7 días gratis con tarjeta y después $9 al mes. Crea listas de vocabulario propias, ejecuta duelos de vocabulario, sigue el progreso de los estudiantes en un panel docente. No existe en Apalabrados. Ideal para aulas hispanohablantes, ESL/ELE y enseñanza de idiomas.',
     },
     {
         q: '¿Se puede jugar a Apalabrados online gratis sin descargar nada?',
@@ -146,7 +146,7 @@ export default async function LexiClashVsApalabradosPage({ params }: PageProps) 
             ['Precio', 'Gratis (con anuncios)', 'Gratis (con anuncios)'],
             ['Pay-to-win', 'No', 'Existen potenciadores de pago'],
             ['Desafío diario', 'Sí (estilo Wordle + Daily Buzz)', 'No es el foco'],
-            ['Modo aula', 'Sí, panel docente gratuito', 'No'],
+            ['Modo aula', 'Sí, panel docente (7 días gratis, después $9/mes)', 'No'],
             ['Idiomas disponibles', '5 (EN, HE, SV, JA, ES)', 'Principalmente español'],
             ['Soporte hreflang regional', 'es-ES, es-MX, es-AR, es-CO, es-US', 'Variable'],
           ]}

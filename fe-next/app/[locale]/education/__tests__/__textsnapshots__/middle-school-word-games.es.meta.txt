@@ -1,6 +1,6 @@
 {
   "title": "Juegos de Palabras para Secundaria | Vocabulario",
-  "description": "Juegos de palabras gratis para aulas de secundaria. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
+  "description": "Juegos de palabras para aulas de secundaria, gratis para los estudiantes. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
   "keywords": [
     "juegos de palabras para secundaria",
     "juegos de vocabulario para secundaria",
@@ -43,7 +43,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/middle-school-word-games"
   },
   "ogTitle": "Juegos de Palabras para Secundaria | Vocabulario",
-  "ogDescription": "Juegos de palabras gratis para aulas de secundaria. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
+  "ogDescription": "Juegos de palabras para aulas de secundaria, gratis para los estudiantes. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
   "ogLocale": "es_ES",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/es/education/middle-school-word-games",
@@ -57,7 +57,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Juegos de Palabras para Secundaria | Vocabulario",
-  "twDescription": "Juegos de palabras gratis para aulas de secundaria. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
+  "twDescription": "Juegos de palabras para aulas de secundaria, gratis para los estudiantes. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-es.webp"
   ]

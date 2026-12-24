@@ -21,7 +21,7 @@ describe('trialEndingCardCopy', () => {
     expect(en.body).toBe('Keep class reports for $9/mo.');
     expect(en.cta).toBe('Keep Teacher Pro after your free access ends');
     expect(en.note).toContain('$9');
-    expect(en.cta + en.title + en.body).not.toMatch(/14-day/);
+    expect(en.cta + en.title + en.body).not.toMatch(/7-day/);
     expect(trialEndingLiveCopy('en', 1, END).title).toBe('Your trial ends today');
     expect(trialEndingLiveCopy('en', 2, END).title).toBe('Your trial ends tomorrow');
   });
@@ -31,12 +31,12 @@ describe('trialEndingCardCopy', () => {
     expect(en.title).toBe('Your free trial has ended, continue with Teacher Pro for $9/mo');
     expect(en.cta).toBe('Continue with Teacher Pro');
     expect(en.note).toContain('$9');
-    expect(`${en.title} ${en.body} ${en.cta} ${en.note}`).not.toMatch(/14-day|Start your|free trial after/i);
+    expect(`${en.title} ${en.body} ${en.cta} ${en.note}`).not.toMatch(/7-day|Start your|free trial after/i);
   });
 
-  it('never had a trial: the 14-day Teacher Pro trial', () => {
+  it('never had a trial: the 7-day Teacher Pro trial', () => {
     const en = trialEndingNeverCopy('en');
-    expect(en.cta).toContain('14-day');
+    expect(en.cta).toContain('7-day');
     expect(en.note).toContain('$9');
   });
 
@@ -51,9 +51,9 @@ describe('trialEndingCardCopy', () => {
           expect(v.trim().length).toBeGreaterThan(0);
         }
       }
-      expect(live.cta + live.title + live.body).not.toMatch(/14/);
-      expect(ended.cta + ended.title + ended.body + ended.note).not.toMatch(/14/);
-      expect(never.cta).toMatch(/14/);
+      expect(live.cta + live.title + live.body).not.toMatch(/7/);
+      expect(ended.cta + ended.title + ended.body + ended.note).not.toMatch(/7/);
+      expect(never.cta).toMatch(/7/);
     }
   });
 });

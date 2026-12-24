@@ -1,12 +1,14 @@
 import type { TeacherLocale } from '@/lib/education/types';
 import type { ActivationNudgeBucket } from '@/lib/education/activationNudge';
 import { renderNeoEmail, type NeoAccent, type NeoArt, type NeoBlock } from '@/lib/email/kit/neoEmail';
-import { firstName, TEACHER_EMAIL_REPLY_TO, teacherEmailUrl } from './teacherEmailLayout';
+import { firstName, newTeacherTerms, TEACHER_EMAIL_REPLY_TO, teacherEmailUrl } from './teacherEmailLayout';
 
 interface Args {
   full_name: string;
   locale: TeacherLocale;
   bucket: ActivationNudgeBucket;
+  /** Known to be from before the card trial: a class opens without a card, so the terms are left out. */
+  keepsFreePlan?: boolean;
 }
 
 interface BucketCopy {
@@ -64,7 +66,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: 'Your LexiClash class is still empty',
         preheader: 'One class and one join code, and they can play today.',
         headline: 'Your first class is still empty',
-        lead: 'Your teacher access is still open. One class and one join code is all your students need to play today.',
+        lead: 'Your teacher account is still open. Once you have a class, one join code is all your students need to play.',
         blocks: [{ type: 'p', text: "If something got in the way, hit reply and tell me what it was. I read every answer and I'll fix what I can." }],
         cta: 'Set up my class',
       },
@@ -102,7 +104,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: 'הכיתה שלך ב-LexiClash עדיין ריקה',
         preheader: 'כיתה אחת וקוד אחד, והם משחקים כבר היום.',
         headline: 'הכיתה הראשונה עדיין ריקה',
-        lead: 'גישת המורה שלך עדיין פתוחה. כיתה אחת וקוד הצטרפות אחד, וזה כל מה שהתלמידים צריכים כדי לשחק היום.',
+        lead: 'חשבון המורה שלך עדיין פתוח. כשיש כיתה, קוד הצטרפות אחד הוא כל מה שהתלמידים צריכים כדי לשחק.',
         blocks: [{ type: 'p', text: 'אם משהו עצר אותך, אפשר פשוט להשיב למייל ולספר לי מה. אני קורא כל תשובה ומתקן מה שאפשר.' }],
         cta: 'להקים את הכיתה',
       },
@@ -140,7 +142,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: 'Din LexiClash-klass är fortfarande tom',
         preheader: 'En klass och en kod, så kan de spela i dag.',
         headline: 'Din första klass är fortfarande tom',
-        lead: 'Din lärarbehörighet är fortfarande öppen. En klass och en anslutningskod är allt eleverna behöver för att spela i dag.',
+        lead: 'Ditt lärarkonto är fortfarande öppet. När du har en klass är en anslutningskod allt eleverna behöver för att spela.',
         blocks: [{ type: 'p', text: 'Om något kom emellan, svara på mejlet och berätta vad. Jag läser varje svar och fixar det jag kan.' }],
         cta: 'Skapa min klass',
       },
@@ -178,7 +180,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: 'LexiClashのクラスはまだ空のままです',
         preheader: 'クラスと参加コードがひとつあれば、今日から遊べます。',
         headline: '最初のクラスがまだ空です',
-        lead: '教師アクセスはまだ有効です。クラスと参加コードがひとつあれば、生徒は今日から遊べます。',
+        lead: '教師アカウントはまだ有効です。クラスを作れば、生徒は参加コードひとつで遊べます。',
         blocks: [{ type: 'p', text: '何かつまずいたことがあれば、このメールに返信して教えてください。返信はすべて読み、直せるところは直します。' }],
         cta: 'クラスを設定する',
       },
@@ -216,7 +218,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: 'Tu clase de LexiClash sigue vacía',
         preheader: 'Una clase y un código, y pueden jugar hoy mismo.',
         headline: 'Tu primera clase sigue vacía',
-        lead: 'Tu acceso de profesor sigue abierto. Una clase y un código de acceso es todo lo que tus estudiantes necesitan para jugar hoy.',
+        lead: 'Tu cuenta de profesor sigue abierta. En cuanto tengas una clase, un código de acceso es todo lo que tus estudiantes necesitan para jugar.',
         blocks: [{ type: 'p', text: 'Si algo te frenó, responde a este correo y cuéntame qué fue. Leo todas las respuestas y arreglo lo que puedo.' }],
         cta: 'Configurar mi clase',
       },
@@ -254,7 +256,7 @@ const COPY: Record<TeacherLocale, Copy> = {
         subject: 'Ваш класс в LexiClash всё ещё пуст',
         preheader: 'Один класс и один код, и ученики играют уже сегодня.',
         headline: 'Первый класс всё ещё пуст',
-        lead: 'Ваш доступ учителя всё ещё открыт. Одного класса и одного кода достаточно, чтобы ученики сыграли уже сегодня.',
+        lead: 'Ваш аккаунт учителя всё ещё открыт. Когда есть класс, ученикам для игры нужен только код.',
         blocks: [{ type: 'p', text: 'Если что-то помешало, ответьте на это письмо и расскажите, что именно. Я читаю каждый ответ и исправляю, что могу.' }],
         cta: 'Настроить мой класс',
       },
@@ -265,7 +267,7 @@ const COPY: Record<TeacherLocale, Copy> = {
   },
 };
 
-export function teacherActivationNudge({ full_name, locale, bucket }: Args) {
+export function teacherActivationNudge({ full_name, locale, bucket, keepsFreePlan = false }: Args) {
   const c = COPY[locale] || COPY.en;
   const b = c.buckets[bucket];
   const html = renderNeoEmail({
@@ -276,7 +278,7 @@ export function teacherActivationNudge({ full_name, locale, bucket }: Args) {
     kicker: c.kicker,
     headline: b.headline,
     greeting: c.greeting(firstName(full_name) || full_name),
-    blocks: [{ type: 'p', text: b.lead, strong: true }, ...b.blocks],
+    blocks: [{ type: 'p', text: b.lead, strong: true }, ...b.blocks, ...(keepsFreePlan ? [] : [{ type: 'p' as const, text: newTeacherTerms(locale) }])],
     cta: { label: b.cta, href: teacherEmailUrl(locale, '/teacher/classroom/new', `edu_activation_${bucket}`) },
     signoff: c.signoff,
     footnote: c.footnote,

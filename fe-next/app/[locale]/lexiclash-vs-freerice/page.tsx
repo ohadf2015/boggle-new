@@ -23,11 +23,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: 'LexiClash vs Freerice — Free Multiplayer Word Game for Classrooms (2026) | LexiClash',
-    description: 'LexiClash vs Freerice compared: live whole-class multiplayer word games with a teacher dashboard vs solo vocabulary quiz. Both free, no login — LexiClash adds real-time competition, custom word lists, and 6-language word formation.',
+    description: 'LexiClash vs Freerice compared: live whole-class multiplayer word games with a teacher dashboard vs solo vocabulary quiz. Students play both free, no login. LexiClash adds real-time competition, custom word lists, and 6-language word formation.',
     keywords: 'lexiclash vs freerice, freerice alternative, free vocabulary game classroom, freerice for teachers, multiplayer vocabulary game, no login word game, free word game classroom, freerice vs lexiclash, vocabulary game like freerice',
     openGraph: {
       title: 'LexiClash vs Freerice — Free, No-Login Word Games',
-      description: 'Both free, both no-login — LexiClash adds live multiplayer, duels, custom lists, and word formation. Whole class free.',
+      description: 'Students play both free, no login. LexiClash adds live multiplayer, duels, custom lists, and word formation. Teachers: 7 days free, then $9 a month.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Freerice — Free Word Games',
-      description: 'Live multiplayer vocabulary games. No login. 6 languages. Free.',
+      description: 'Live multiplayer vocabulary games. No login. 6 languages. Free for students.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {
@@ -51,12 +51,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash free and no-login like Freerice?', a: 'Yes — LexiClash is free for a whole class of up to 50, and students join classroom games with a 6-character code, no signup. Freerice is also free and no-login. The difference is what happens after you join: Freerice is a solo multiple-choice vocabulary quiz, while LexiClash is live word-formation multiplayer with a teacher dashboard.' },
+  { q: 'Is LexiClash free and no-login like Freerice?', a: 'For students, yes: they always play free and join classroom games with a 6-character code, no signup. For the teacher, Freerice is free, while LexiClash class tools are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. The other difference is what happens after you join: Freerice is a solo multiple-choice vocabulary quiz, while LexiClash is live word-formation multiplayer with a teacher dashboard.' },
   { q: 'What is the main difference between LexiClash and Freerice?', a: 'Freerice is a solo game — you answer multiple-choice vocabulary questions, and the World Food Programme donates rice for correct answers. LexiClash is a real-time classroom game: students form and spell words on Boggle-style grids and wheels, competing live against the whole class or 1v1. Freerice is great for solo practice with a charitable hook; LexiClash is built for whole-class engagement and teacher visibility.' },
   { q: 'Can teachers track progress on LexiClash?', a: 'Yes — LexiClash has a teacher dashboard showing per-student accuracy, missed words, and class-wide patterns. Freerice is anonymous and solo by design, with no class roster or per-student reporting.' },
   { q: 'Can I use my own vocabulary words?', a: 'Yes — LexiClash teachers upload custom word lists from any unit. Freerice draws from its own fixed question banks; you choose a category, not your own list.' },
   { q: 'Does LexiClash support multiple languages?', a: 'Yes — native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian with difficulty the teacher sets. Freerice also offers several language and subject categories, but as solo quizzes rather than multiplayer word games.' },
-  { q: 'Should I use both Freerice and LexiClash?', a: 'They serve different moments. Freerice is a calm, solo, do-good activity — good for early finishers or independent practice. LexiClash is the loud, competitive, whole-class review game. Using both gives you a solo option and a multiplayer option, both free and login-free.' },
+  { q: 'Should I use both Freerice and LexiClash?', a: 'They serve different moments. Freerice is a calm, solo, do-good activity — good for early finishers or independent practice. LexiClash is the loud, competitive, whole-class review game. Using both gives you a solo option and a multiplayer option, both free and login-free for students.' },
 ];
 
 export default async function Page({ params }: PageProps) {
@@ -114,8 +114,8 @@ export default async function Page({ params }: PageProps) {
         artTone="lime"
         more={
           <p>
-            But it&apos;s a <strong>solo, multiple-choice</strong> quiz with no teacher view. LexiClash keeps the free,
-            no-login part and adds what a classroom needs: live whole-class multiplayer and 1v1 duels, word-formation gameplay
+            But it&apos;s a <strong>solo, multiple-choice</strong> quiz with no teacher view. LexiClash keeps it free
+            and login-free for students and adds what a classroom needs: live whole-class multiplayer and 1v1 duels, word-formation gameplay
             (spell and build real words, not pick a definition), custom word lists, a teacher dashboard, and six languages.
             Different jobs — keep Freerice for solo do-good practice, run LexiClash for the live review game.
           </p>
@@ -146,7 +146,7 @@ export default async function Page({ params }: PageProps) {
             { title: 'Your own word lists', desc: 'Freerice uses fixed question banks. LexiClash plays this week’s unit vocabulary — upload it in under a minute.' },
             { title: 'Word formation, not multiple choice', desc: 'Freerice asks you to pick a definition. LexiClash makes students spell and build real words — active production, not recognition.' },
             { title: '6 native-dictionary languages', desc: 'EN/HE/ES/SV/JA/RU word validation with difficulty the teacher sets for ESL and bilingual classes.' },
-            { title: 'Still free, still no login', desc: 'You keep everything that makes Freerice easy to start — and add classroom structure on top.' },
+            { title: 'Still free for students, still no login', desc: 'Students start as easily as on Freerice, and you add classroom structure on top: 7 days free with a card, then $9 a month.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
         />
       </Section>
@@ -171,7 +171,7 @@ export default async function Page({ params }: PageProps) {
           variant="paper"
           items={[
             { href: `/${locale}/lexiclash-vs-blooket`, title: 'LexiClash vs Blooket', body: 'Pre-built word games vs build-a-quiz' },
-            { href: `/${locale}/lexiclash-vs-quizlet`, title: 'LexiClash vs Quizlet', body: 'Word games vs flashcards. Free.' },
+            { href: `/${locale}/lexiclash-vs-quizlet`, title: 'LexiClash vs Quizlet', body: 'Word games vs flashcards.' },
             { href: `/${locale}/education`, title: 'Education Hub', body: 'All classroom word games' },
           ]}
         />
@@ -180,8 +180,8 @@ export default async function Page({ params }: PageProps) {
       <CtaBand
         tone="yellow"
         title="Try it before next class"
-        body="Keep Freerice for quiet practice. When you want the whole room competing on your vocabulary list, project a LexiClash join code and go. Free, no login, no email capture — five minutes to see the difference live makes."
-        actions={<LandingButton href={`/${locale}/education/classroom-game`}>Start a Classroom Game Free</LandingButton>}
+        body="Keep Freerice for quiet practice. When you want the whole room competing on your vocabulary list, project a LexiClash join code and go. Students need no login. Try a sample game without a card, then use it with your class: 7 days free with a card, then $9 a month until you cancel."
+        actions={<LandingButton href={`/${locale}/education/classroom-game`}>Try a Classroom Game</LandingButton>}
         art={LANDING_ART.trophy('')}
       />
     </LandingPage>

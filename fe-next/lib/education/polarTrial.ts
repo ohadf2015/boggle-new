@@ -2,13 +2,13 @@
  * Polar Teacher Pro trial — not the access trial in `trial.ts`.
  *
  * Access (`TEACHER_TRIAL_DAYS`, `trial_expires_at`) is "you may use the teacher
- * product". This module is "you are on the paid Pro plan for 14 days before
+ * product". This module is "you are on the paid Pro plan for TEACHER_PRO_TRIAL_DAYS before
  * the $9 charge". The two clocks must not share a banner.
  *
  * `trial_expires` on GET /api/subscription/status is the live Polar trial end
  * (`status === 'trialing'` + `current_period_end`). There is no trial column.
  * "Already used a trial" is a separate flag from subscription events, so a
- * second checkout cannot start another free 14 days.
+ * second checkout cannot start another free trial.
  */
 
 import { pluralKey } from '@/lib/i18n/pluralKey';
@@ -97,12 +97,11 @@ export function polarTrialChipUpgrade(daysLeft: number | null): boolean {
 }
 
 /**
- * HQ day-10 expiring banner. Day 10 of a 14-day Polar trial = 4 days left.
- * Inclusive catch-up: 4 down through 0 (ends today). Distinct from the
- * chip (`polarTrialChipUpgrade`, last 3 days) and from the email nudge
- * (skips 0).
+ * HQ expiring banner (named after day 10 of the old 14-day trial): the last 2 days
+ * of the 7-day Polar trial, down through 0 (ends today). Distinct from the
+ * chip (`polarTrialChipUpgrade`, last 3 days) and from the day-before notice.
  */
-export const POLAR_TRIAL_HQ_DAY10_DAYS_LEFT = 4;
+export const POLAR_TRIAL_HQ_DAY10_DAYS_LEFT = 2;
 
 export function isPolarTrialDay10Expiring(daysLeft: number | null): boolean {
   return daysLeft !== null && daysLeft <= POLAR_TRIAL_HQ_DAY10_DAYS_LEFT;

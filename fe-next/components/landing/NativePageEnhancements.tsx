@@ -57,7 +57,7 @@ const en: LocaleStrings = {
   ],
   bestFor: [
     { tag: 'PARTIES', title: 'Best for parties & groups', desc: `Up to ${MAX_PLAYERS_PER_ROOM} players in one room. Share a QR, everyone plays at once. No app, no setup.`, cta: 'Start a party room', href: 'multiplayer', color: 'pink' },
-    { tag: 'CLASSROOMS', title: 'Best for classrooms', desc: 'Vocabulary duels, custom word lists, teacher dashboard. Free, no student accounts needed.', cta: 'Open Education', href: 'education', color: 'lime' },
+    { tag: 'CLASSROOMS', title: 'Best for classrooms', desc: 'Vocabulary duels, custom word lists, teacher dashboard. Students play free, no accounts needed.', cta: 'Open Education', href: 'education', color: 'lime' },
     { tag: 'FAMILY', title: 'Best for family game night', desc: 'Phone + tablet + TV. Same game everywhere. Ages 6+, all skill levels.', cta: 'Play with family', href: 'multiplayer', color: 'cyan' },
     { tag: 'ASYNC', title: 'Best as a Words With Friends replacement', desc: 'Daily challenges keep the streak alive. Fast 2-min sessions instead of days of waiting.', cta: 'Try Daily', href: 'daily', color: 'lime' },
     { tag: 'TEAMS', title: 'Best for remote team building', desc: 'Send a Slack link. 5-min icebreaker. No download, no IT approval, no friction.', cta: 'Spin up a room', href: 'multiplayer', color: 'pink' },
@@ -86,7 +86,7 @@ const he: LocaleStrings = {
   ],
   bestFor: [
     { tag: 'מסיבות', title: 'הכי מתאים למסיבות וקבוצות', desc: `עד ${MAX_PLAYERS_PER_ROOM} שחקנים בחדר אחד. שתפו QR, כולם משחקים יחד. בלי אפליקציה, בלי הגדרות.`, cta: 'פתחו חדר מסיבה', href: 'multiplayer', color: 'pink' },
-    { tag: 'כיתות', title: 'הכי מתאים לכיתות', desc: 'דו-קרבות אוצר מילים, רשימות מותאמות, לוח בקרה למורה. חינם, ללא חשבונות תלמיד.', cta: 'פתחו את החינוך', href: 'education', color: 'lime' },
+    { tag: 'כיתות', title: 'הכי מתאים לכיתות', desc: 'דו-קרבות אוצר מילים, רשימות מותאמות, לוח בקרה למורה. התלמידים משחקים בחינם, בלי חשבונות.', cta: 'פתחו את החינוך', href: 'education', color: 'lime' },
     { tag: 'משפחה', title: 'הכי מתאים לערב משפחתי', desc: 'טלפון + טאבלט + טלוויזיה. אותו משחק בכל מקום. גיל 6+, כל רמות המיומנות.', cta: 'שחקו עם המשפחה', href: 'multiplayer', color: 'cyan' },
     { tag: 'אסינק', title: 'תחליף ל-Words With Friends', desc: 'אתגרים יומיים שומרים על הרצף. מפגשים של 2 דקות במקום ימים של המתנה.', cta: 'נסו את היומי', href: 'daily', color: 'lime' },
     { tag: 'צוותים', title: 'בניית צוות מרחוק', desc: 'שלחו לינק לסלאק. שובר קרח של 5 דקות. בלי הורדה, בלי אישור IT, בלי חיכוך.', cta: 'פתחו חדר', href: 'multiplayer', color: 'pink' },
@@ -115,7 +115,7 @@ const sv: LocaleStrings = {
   ],
   bestFor: [
     { tag: 'FESTER', title: 'Bäst för fester & grupper', desc: `Upp till ${MAX_PLAYERS_PER_ROOM} spelare i ett rum. Dela en QR, alla spelar samtidigt. Ingen app, ingen installation.`, cta: 'Starta ett festrum', href: 'multiplayer', color: 'pink' },
-    { tag: 'KLASSRUM', title: 'Bäst för klassrum', desc: 'Ordduell, anpassade ordlistor, lärarpanel. Gratis, inga elevkonton behövs.', cta: 'Öppna utbildning', href: 'education', color: 'lime' },
+    { tag: 'KLASSRUM', title: 'Bäst för klassrum', desc: 'Ordduell, anpassade ordlistor, lärarpanel. Eleverna spelar gratis, utan konton.', cta: 'Öppna utbildning', href: 'education', color: 'lime' },
     { tag: 'FAMILJ', title: 'Bäst för familjekvällen', desc: 'Telefon + surfplatta + TV. Samma spel överallt. Åldrar 6+, alla nivåer.', cta: 'Spela med familjen', href: 'multiplayer', color: 'cyan' },
     { tag: 'ASYNK', title: 'Bäst som Words With Friends-ersättare', desc: 'Dagliga utmaningar håller sviten vid liv. Snabba 2-min sessioner istället för dagars väntan.', cta: 'Prova Dagligt', href: 'daily', color: 'lime' },
     { tag: 'TEAM', title: 'Bäst för fjärrteambuilding', desc: 'Skicka en Slack-länk. 5-min isbrytare. Ingen nedladdning, inget IT-godkännande, ingen friktion.', cta: 'Starta ett rum', href: 'multiplayer', color: 'pink' },
@@ -144,7 +144,7 @@ const ja: LocaleStrings = {
   ],
   bestFor: [
     { tag: 'パーティー', title: 'パーティーやグループに最適', desc: `1部屋に最大${MAX_PLAYERS_PER_ROOM}人。QRを共有、全員同時プレイ。アプリ不要、セットアップ不要。`, cta: 'パーティールーム開始', href: 'multiplayer', color: 'pink' },
-    { tag: '教室', title: '教室に最適', desc: '語彙デュエル、カスタム単語リスト、教師ダッシュボード。無料、生徒アカウント不要。', cta: '教育を開く', href: 'education', color: 'lime' },
+    { tag: '教室', title: '教室に最適', desc: '語彙デュエル、カスタム単語リスト、教師ダッシュボード。生徒は無料、アカウント不要。', cta: '教育を開く', href: 'education', color: 'lime' },
     { tag: '家族', title: '家族のゲームナイトに最適', desc: '電話 + タブレット + TV。どこでも同じゲーム。6歳以上、全レベル対応。', cta: '家族で遊ぶ', href: 'multiplayer', color: 'cyan' },
     { tag: '非同期', title: 'Words With Friendsの代替に最適', desc: 'デイリーチャレンジでストリークを維持。何日も待つ代わりに2分の高速セッション。', cta: 'デイリーを試す', href: 'daily', color: 'lime' },
     { tag: 'チーム', title: 'リモートチームビルディングに最適', desc: 'Slackリンクを送信。5分のアイスブレイク。ダウンロード不要、IT承認不要、摩擦なし。', cta: 'ルームを起動', href: 'multiplayer', color: 'pink' },
@@ -173,7 +173,7 @@ const es: LocaleStrings = {
   ],
   bestFor: [
     { tag: 'FIESTAS', title: 'Mejor para fiestas y grupos', desc: `Hasta ${MAX_PLAYERS_PER_ROOM} jugadores en una sala. Comparte un QR, todos juegan a la vez. Sin app, sin configuración.`, cta: 'Iniciar sala de fiesta', href: 'multiplayer', color: 'pink' },
-    { tag: 'AULAS', title: 'Mejor para aulas', desc: 'Duelos de vocabulario, listas personalizadas, panel del profesor. Gratis, sin cuentas de estudiantes.', cta: 'Abrir Educación', href: 'education', color: 'lime' },
+    { tag: 'AULAS', title: 'Mejor para aulas', desc: 'Duelos de vocabulario, listas personalizadas, panel del profesor. Los estudiantes juegan gratis y sin cuenta.', cta: 'Abrir Educación', href: 'education', color: 'lime' },
     { tag: 'FAMILIA', title: 'Mejor para noche familiar', desc: 'Teléfono + tableta + TV. Mismo juego en todas partes. Edades 6+, todos los niveles.', cta: 'Jugar en familia', href: 'multiplayer', color: 'cyan' },
     { tag: 'ASÍNCRONO', title: 'Mejor reemplazo de Words With Friends', desc: 'Desafíos diarios mantienen viva la racha. Sesiones rápidas de 2 min en lugar de días de espera.', cta: 'Probar Diario', href: 'daily', color: 'lime' },
     { tag: 'EQUIPOS', title: 'Mejor para team building remoto', desc: 'Envía un enlace de Slack. Rompehielos de 5 min. Sin descarga, sin aprobación de TI, sin fricción.', cta: 'Iniciar sala', href: 'multiplayer', color: 'pink' },

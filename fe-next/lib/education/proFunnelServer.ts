@@ -146,7 +146,7 @@ export function buildProTrialSucceededEvent(userId: string, subscriptionId: stri
   };
 }
 
-/** Measurable trial funnel step 4 — Polar actually opened the 14-day trial. */
+/** Measurable trial funnel step 4 — Polar actually opened the card trial. */
 export function buildTrialActivatedEvent(userId: string, subscriptionId: string): EduServerEvent {
   return {
     distinctId: userId,
@@ -155,7 +155,7 @@ export function buildTrialActivatedEvent(userId: string, subscriptionId: string)
   };
 }
 
-/** Conversion funnel step 1 — Polar opened the 14-day Teacher Pro trial. */
+/** Conversion funnel step 1 — Polar opened the Teacher Pro card trial. */
 export function buildTrialStartEvent(userId: string, subscriptionId: string): EduServerEvent {
   return {
     distinctId: userId,
@@ -164,7 +164,7 @@ export function buildTrialStartEvent(userId: string, subscriptionId: string): Ed
   };
 }
 
-/** Canonical HQ funnel name — Polar granted the 14-day Teacher Pro trial. */
+/** Canonical HQ funnel name — Polar granted the Teacher Pro card trial. */
 export function buildTeacherTrialStartedEvent(userId: string, subscriptionId: string): EduServerEvent {
   return {
     distinctId: userId,
@@ -248,6 +248,15 @@ export function buildTeacherTrialConvertedEvent(userId: string, subscriptionId: 
     distinctId: userId,
     event: 'teacher_trial_converted',
     properties: { ...BASE, subscription_id: subscriptionId },
+  };
+}
+
+/** The teacher cancelled from LexiClash in one tap; Polar's own webhook event follows. */
+export function buildProCancelRequestedEvent(userId: string, status: string): EduServerEvent {
+  return {
+    distinctId: userId,
+    event: 'teacher_pro_cancel_requested',
+    properties: { ...BASE, status, teacher_id: userId },
   };
 }
 

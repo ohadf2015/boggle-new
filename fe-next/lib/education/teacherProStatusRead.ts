@@ -25,10 +25,11 @@ export function prefetchTeacherProStatus(): void {
   prefetched = { read: fetchStatus(true), at: Date.now() };
 }
 
-export function fetchStatus(force: boolean): Promise<StatusRead> {
+/** `peek` leaves the early read in place: the plan gate looks first, and the page below it still gets it for free. */
+export function fetchStatus(force: boolean, peek = false): Promise<StatusRead> {
   if (!force && prefetched) {
     const { read, at } = prefetched;
-    prefetched = null;
+    if (!peek) prefetched = null;
     if (Date.now() - at < PREFETCH_TTL_MS) return read;
   }
   if (force || !inflight) {

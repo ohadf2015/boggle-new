@@ -15,7 +15,7 @@ const EN: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'End of Year Classroom Activities — Word Games',
-    description: 'Keep students engaged in the final week of term with LexiClash word games. No marking required. Free to start.',
+    description: 'Keep students engaged in the final week of term with LexiClash word games. No marking required. 7 days free, then $9/mo.',
     keywords: [
       'end of year classroom activities',
       'last day of school games',
@@ -27,7 +27,7 @@ const EN: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Free to start', 'No grading needed', 'Works on any device', 'Five-day ready plan'],
+    facts: ['7 days free, then $9/mo', 'No grading needed', 'Works on any device', 'Five-day ready plan'],
     h1: { part1: 'Five days left, thirty kids who', highlight: 'will not sit down', part2: '.' },
     subtitle: 'A real plan for the final week of term. Academic but no marking. Students play together; you monitor.',
     primaryCta: { label: 'Create a classroom', href: '/education/classroom-game' },
@@ -35,7 +35,7 @@ const EN: EducationLandingContent = {
   },
   answer: {
     question: 'What can I do with my class on the last days of school?',
-    answer: 'Use LexiClash word games—no prep, no grading. Create a classroom, give students a join code, and run your choice of live Boggle, Word Wheel, Connections puzzles, or 1v1 vocabulary duels. Grades are done; students play together while you watch their progress. Free to start.',
+    answer: 'Use LexiClash word games—no prep, no grading. Create a classroom, give students a join code, and run your choice of live Boggle, Word Wheel, Connections puzzles, or 1v1 vocabulary duels. Grades are done; students play together while you watch their progress. For teachers it is 7 days free with a card, then $9 a month.',
   },
   sections: [
     {
@@ -175,7 +175,7 @@ const HE: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'פעילויות סוף שנה בכיתה — משחקי מילים',
-    description: 'שמור על תלמידים מעורבים בימים האחרונים של שנת הלימודים. משחקי מילים לא דורשים בדיקה. בחינם להתחיל.',
+    description: 'שמור על תלמידים מעורבים בימים האחרונים של שנת הלימודים. משחקי מילים לא דורשים בדיקה. 7 ימים חינם, ואז $9 לחודש.',
     keywords: [
       'פעילויות סוף שנה',
       'משחקי כיתה לסוף השנה',
@@ -186,7 +186,7 @@ const HE: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['בחינם להתחיל', 'בלי בדיקות', 'עובד בכל מכשיר', 'תוכנית לחמישה ימים'],
+    facts: ['7 ימים חינם, ואז $9 לחודש', 'בלי בדיקות', 'עובד בכל מכשיר', 'תוכנית לחמישה ימים'],
     h1: { part1: 'חמישה ימים נשארו, שלושים תלמידים', highlight: 'שלא יכולים להישאר שקטים', part2: '.' },
     subtitle: 'תוכנית אמיתית לשבוע האחרון של שנת הלימודים. אקדמי אך ללא בדיקות. התלמידים משחקים ביחד; אתה צופה.',
     primaryCta: { label: 'צור כיתה', href: '/education/classroom-game' },
@@ -194,7 +194,7 @@ const HE: EducationLandingContent = {
   },
   answer: {
     question: 'מה אני יכול לעשות עם הכיתה שלי בימים האחרונים של בית הספר?',
-    answer: 'השתמש במשחקי מילים של LexiClash—בלי הכנה, בלי בדיקות. צור כיתה, תן לתלמידים קוד הצטרפות, והפעל Boggle, Word Wheel, משחקי Connections או דו-קרבות. בחינם להתחיל.',
+    answer: 'השתמש במשחקי מילים של LexiClash—בלי הכנה, בלי בדיקות. צור כיתה, תן לתלמידים קוד הצטרפות, והפעל Boggle, Word Wheel, משחקי Connections או דו-קרבות. למורים: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
   },
   sections: [
     {
@@ -334,7 +334,7 @@ const SV: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'Aktiviteter sista veckan — Ordspel',
-    description: 'Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. Gratis att börja.',
+    description: 'Håll eleverna engagerade under skolavslutningen. Ordspel utan rättning. 7 dagar gratis, sedan $9/mån.',
     keywords: [
       'aktiviteter sista veckan',
       'skolavslutning spel',
@@ -345,7 +345,7 @@ const SV: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Gratis att börja', 'Ingen rättning', 'Fungerar på alla enheter', 'Fem-dagarsplan klar'],
+    facts: ['7 dagar gratis, sedan $9/mån', 'Ingen rättning', 'Fungerar på alla enheter', 'Fem-dagarsplan klar'],
     h1: { part1: 'Fem dagar kvar och trettio elever som', highlight: 'inte orkar sitta stilla', part2: '.' },
     subtitle: 'En helt verklig veckoplan för de sista dagarna. Akademisk men utan rättning. Eleverna spelar tillsammans; du övervakar.',
     primaryCta: { label: 'Skapa ett klassrum', href: '/education/classroom-game' },
@@ -353,7 +353,7 @@ const SV: EducationLandingContent = {
   },
   answer: {
     question: 'Vad kan jag göra med min klass under slutet av skolåret?',
-    answer: 'Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, Connections-pussel eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. Gratis att komma igång.',
+    answer: 'Använd ordspel som varken kräver förberedelse eller rättning. Skapa ett klassrum i LexiClash, dela klasskoden på tavlan och kör Boggle, Ordhjul, Connections-pussel eller orddueller. Eleverna tävlar, du hinner andas, och terminens sista dagar räknas fortfarande som undervisning. För lärare: 7 dagar gratis med kort, sedan $9 i månaden.',
   },
   sections: [
     {
@@ -493,7 +493,7 @@ const JA: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: '学年末活動 — 単語ゲーム',
-    description: '学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。無料で始められます。',
+    description: '学年末の授業で生徒を楽しませましょう。採点不要の単語ゲーム。7日間無料、その後は月$9。',
     keywords: [
       '学年末活動',
       '修了式ゲーム',
@@ -504,7 +504,7 @@ const JA: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['無料で始める', '採点不要', 'どのデバイスでも動作', '5日間の計画'],
+    facts: ['7日間無料、その後は月$9', '採点不要', 'どのデバイスでも動作', '5日間の計画'],
     h1: { part1: 'あと5日間、クラス全員が', highlight: '座っていられない。', part2: '' },
     subtitle: '学年末の本当の計画。学習的だが、採点なし。生徒が一緒に遊ぶ。あなたは監督するだけ。',
     primaryCta: { label: 'クラスを作成', href: '/education/classroom-game' },
@@ -512,7 +512,7 @@ const JA: EducationLandingContent = {
   },
   answer: {
     question: '学年末の授業で生徒と何をできますか？',
-    answer: 'LexiClashの単語ゲームを使用してください。準備なし、採点なし。クラスを作成し、生徒に参加コードを与え、Boggle、Word Wheel、Connections、または単語の決闘をプレイしてください。無料で始められます。',
+    answer: 'LexiClashの単語ゲームを使用してください。準備なし、採点なし。クラスを作成し、生徒に参加コードを与え、Boggle、Word Wheel、Connections、または単語の決闘をプレイしてください。先生はカード登録で7日間無料、その後は月$9です。',
   },
   sections: [
     {
@@ -652,7 +652,7 @@ const ES: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'Actividades de fin de año — Juegos de Palabras',
-    description: 'Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. Gratis para empezar.',
+    description: 'Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. 7 días gratis, después $9/mes.',
     keywords: [
       'actividades fin de año',
       'juegos últimos días escuela',
@@ -663,7 +663,7 @@ const ES: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Gratis para empezar', 'Sin calificación', 'Funciona en cualquier dispositivo', 'Plan de cinco días'],
+    facts: ['7 días gratis, después $9/mes', 'Sin calificación', 'Funciona en cualquier dispositivo', 'Plan de cinco días'],
     h1: { part1: 'Cinco días quedan, treinta estudiantes que', highlight: 'no pueden estar sentados', part2: '.' },
     subtitle: 'Un plan real para la última semana de clases. Académico pero sin calificación. Los estudiantes juegan juntos; tú supervísas.',
     primaryCta: { label: 'Crear un aula', href: '/education/classroom-game' },
@@ -671,7 +671,7 @@ const ES: EducationLandingContent = {
   },
   answer: {
     question: '¿Qué puedo hacer con mi clase en los últimos días del año escolar?',
-    answer: 'Usa juegos de palabras que no requieren preparación ni corrección. Crea un aula en LexiClash, proyecta el código de clase y juega una ronda de Boggle, Word Wheel, Connections o duelos de vocabulario. El grupo compite, tú recuperas el aliento, y los últimos días del curso siguen contando como aprendizaje. Gratis para empezar.',
+    answer: 'Usa juegos de palabras que no requieren preparación ni corrección. Crea un aula en LexiClash, proyecta el código de clase y juega una ronda de Boggle, Word Wheel, Connections o duelos de vocabulario. El grupo compite, tú recuperas el aliento, y los últimos días del curso siguen contando como aprendizaje. Para docentes: 7 días gratis con tarjeta y después $9 al mes.',
   },
   sections: [
     {
@@ -811,7 +811,7 @@ const RU: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'Мероприятия конца года — Словесные игры',
-    description: 'Поддержите интерес учащихся в последние дни учебного года. Словесные игры без проверки. Бесплатно начать.',
+    description: 'Поддержите интерес учащихся в последние дни учебного года. Словесные игры без проверки. 7 дней бесплатно, затем $9/мес.',
     keywords: [
       'мероприятия конца года',
       'игры конца учебного года',
@@ -822,7 +822,7 @@ const RU: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Бесплатно начать', 'Без проверки', 'Работает на всех устройствах', 'План на пять дней'],
+    facts: ['7 дней бесплатно, затем $9/мес.', 'Без проверки', 'Работает на всех устройствах', 'План на пять дней'],
     h1: { part1: 'Осталось пять дней, тридцать учеников которые', highlight: 'не могут сидеть на месте', part2: '.' },
     subtitle: 'Реальный план на последнюю неделю учебного года. Образовательный, но без проверки. Учащиеся играют вместе; вы наблюдаете.',
     primaryCta: { label: 'Создать класс', href: '/education/classroom-game' },
@@ -830,7 +830,7 @@ const RU: EducationLandingContent = {
   },
   answer: {
     question: 'Что я могу делать с классом в последние дни учебного года?',
-    answer: 'Возьмите словесные игры, которые не требуют ни подготовки, ни проверки. Создайте класс в LexiClash, покажите код на доске и запустите раунд Boggle, «Колеса слов», Connections или словарных дуэлей. Класс соревнуется, вы переводите дух, а последние дни учебного года всё ещё считаются учёбой. Начать можно бесплатно.',
+    answer: 'Возьмите словесные игры, которые не требуют ни подготовки, ни проверки. Создайте класс в LexiClash, покажите код на доске и запустите раунд Boggle, «Колеса слов», Connections или словарных дуэлей. Класс соревнуется, вы переводите дух, а последние дни учебного года всё ещё считаются учёбой. Учителю: 7 дней бесплатно с картой, затем $9 в месяц.',
   },
   sections: [
     {

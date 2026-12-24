@@ -25,14 +25,14 @@ describe('sharedCheckoutTrialFlag', () => {
 describe('resolveSharedCheckoutTrial', () => {
   const now = Date.parse('2026-12-09T00:00:00Z');
 
-  it('gives the class wall a 14-day trial after the free access window ended', () => {
+  it('gives the class wall a 7-day trial after the free access window ended', () => {
     expect(resolveSharedCheckoutTrial({
       placement: 'class_limit_modal',
       requestedTrial: false,
       accessTrialExpiresAt: '2026-12-01T00:00:00Z',
       polarTrialBlocked: false,
       nowMs: now,
-    })).toEqual({ allowTrial: true, trialDays: 14 });
+    })).toEqual({ allowTrial: true, trialDays: 7 });
   });
 
   it('does not hand a second Polar trial to a teacher who already used one', () => {

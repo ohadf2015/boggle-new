@@ -23,6 +23,7 @@ import { teacherProUpgradeCtaLabel } from '@/components/education/TeacherProChec
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { capCheckoutRequestsTrial } from '@/lib/education/teacherPlanGate';
 import { beaconClassLimitModal } from '@/lib/education/capWallBeacon';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { TEACHER_PRO_UPSELL_HERO } from '@/lib/education/pro/teacherProUpsellHero';
 import Image from 'next/image';
 import { Dialog } from '@/components/ui/dialog';
@@ -181,16 +182,16 @@ export default function ClassLimitUpsellModal({
     studentTotal != null && classCount != null
       ? t(
           'teacher.subscription.capTrialOffer',
-          'Start your free 14-day trial: $0 today, cancel anytime. Your classes: {{students}} students across {{classes}} classes.',
+          `Start your free ${TEACHER_PRO_TRIAL_DAYS}-day trial: $0 today, cancel anytime. Your classes: {{students}} students across {{classes}} classes.`,
           { students: studentTotal, classes: classCount },
         )
       : t(
           'teacher.subscription.capTrialOfferShort',
-          'Start your free 14-day trial: $0 today, cancel anytime.',
+          `Start your free ${TEACHER_PRO_TRIAL_DAYS}-day trial: $0 today, cancel anytime.`,
         );
   const message = trialEligible ? trialOffer : limitMessage;
   const ctaLabel = trialEligible
-    ? t('teacher.classroom.capTrialCta', 'Try Pro free for 14 days')
+    ? t('teacher.classroom.capTrialCta', `Try Pro free for ${TEACHER_PRO_TRIAL_DAYS} days`)
     : teacherProUpgradeCtaLabel(language);
 
   const upgradeClass = cn(NB_PRIMARY, 'cursor-pointer');

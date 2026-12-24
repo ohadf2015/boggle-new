@@ -23,7 +23,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string, vars?: Record<string, string>) => (vars ? `${k}:${JSON.stringify(vars)}` : k), language: 'en' }),
 }));
 
-let daysLeftMock: number | null = 7;
+let daysLeftMock: number | null = 1;
 vi.mock('@/lib/education/polarTrial', () => ({
   polarTrialDaysLeft: () => daysLeftMock,
 }));
@@ -102,7 +102,7 @@ describe('WeeklyProgressDigestCard', () => {
     proState.trialUsed = false;
     proState.status = 'trialing';
     proState.trialExpires = '2026-10-20T12:00:00.000Z';
-    daysLeftMock = 7;
+    daysLeftMock = 1;
     metricsMock.mockReturnValue({
       metrics: week(),
       isLoading: false,
