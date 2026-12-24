@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { LINK_PENDING } from './linkPending';
+import { LinkPendingMark } from './LinkPendingMark';
 import { isRTL, type Locale } from '@/i18n/config';
 
 export type LandingTone = 'lime' | 'pink' | 'cyan' | 'purple' | 'yellow' | 'orange' | 'paper';
@@ -46,9 +48,15 @@ export function landingButtonClass(variant: ButtonVariant = 'primary') {
 export function LandingButton({
   variant = 'primary',
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof Link> & { variant?: ButtonVariant }) {
-  return <Link className={cn(landingButtonClass(variant), className)} {...props} />;
+  return (
+    <Link className={cn(landingButtonClass(variant), LINK_PENDING, className)} {...props}>
+      {children}
+      <LinkPendingMark />
+    </Link>
+  );
 }
 
 export function Mark({ tone = 'lime', children }: { tone?: LandingTone; children: React.ReactNode }) {
@@ -66,9 +74,9 @@ export function LandingTopBar({ locale, play }: { locale: string; play?: { href:
         Lexi<span className="text-neo-lime edu-sky:text-edu-lime-ink">Clash</span>
       </Link>
       {play && (
-        <Link href={play.href} className={cn(landingButtonClass('primary'), 'min-h-11 px-4 py-1.5 text-base')}>
+        <LandingButton href={play.href} className="min-h-11 px-4 py-1.5 text-base">
           {play.label}
-        </Link>
+        </LandingButton>
       )}
     </nav>
   );
@@ -271,8 +279,9 @@ export function TileGrid({
           </>
         );
         return item.href ? (
-          <Link key={i} href={item.href} className={cn(cls, LIFT, FOCUS)}>
+          <Link key={i} href={item.href} className={cn(cls, LIFT, FOCUS, LINK_PENDING)}>
             {inner}
+            <LinkPendingMark />
           </Link>
         ) : (
           <div key={i} className={cls}>
@@ -441,9 +450,10 @@ export function LinkPills({ items }: { items: { href: string; label: React.React
         <li key={item.href}>
           <Link
             href={item.href}
-            className={cn('inline-flex min-h-11 items-center rounded-full border-3 border-neo-black bg-neo-cream px-4 py-1.5 text-sm font-bold text-neo-black shadow-hard-lg', LIFT, FOCUS)}
+            className={cn('inline-flex min-h-11 items-center rounded-full border-3 border-neo-black bg-neo-cream px-4 py-1.5 text-sm font-bold text-neo-black shadow-hard-lg', LIFT, FOCUS, LINK_PENDING)}
           >
             {item.label}
+            <LinkPendingMark />
           </Link>
         </li>
       ))}

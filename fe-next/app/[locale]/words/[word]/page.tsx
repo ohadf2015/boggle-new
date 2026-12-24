@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { defaultOgImages } from '@/lib/seo/defaultOgImage';
 import Link from 'next/link';
+import { LINK_PENDING } from '@/components/landing/kit/linkPending';
+import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
 import { notFound } from 'next/navigation';
 import { calculateWordScore, getComboBonus } from '@/shared/utils/scoring';
 import { InlineBannerAd } from '@/components/ads';
@@ -234,8 +236,9 @@ export default async function WordExplorerPage({ params }: PageParams) {
           )}
 
           <div className="mt-6">
-            <Link href={`/${locale}/quick-play`} data-press data-primary-cta className={PRIMARY_CTA}>
+            <Link href={`/${locale}/quick-play`} data-press data-primary-cta className={`${PRIMARY_CTA} ${LINK_PENDING}`}>
               Play Now →
+              <LinkPendingMark />
             </Link>
             <p className="mt-3 text-sm text-neo-white/70">
               Can you find this word on the grid?

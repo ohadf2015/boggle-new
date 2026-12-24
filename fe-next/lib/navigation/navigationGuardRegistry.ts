@@ -31,6 +31,11 @@ export function isNavigationGuardActive(): boolean {
   return activeGuardCount > 0;
 }
 
+/** True when the current history entry is the same-page one useNavigationGuard pushed. */
+export function isGuardPhantomEntry(): boolean {
+  return typeof window !== 'undefined' && window.history.state?.gameGuard === true;
+}
+
 /** Test-only: reset the counter between cases. */
 export function __resetNavigationGuardsForTest(): void {
   activeGuardCount = 0;

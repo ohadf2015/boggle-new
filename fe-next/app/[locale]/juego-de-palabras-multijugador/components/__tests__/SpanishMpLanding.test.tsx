@@ -25,6 +25,7 @@ vi.mock('framer-motion', () => {
 });
 
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href, ...rest }: any) => (
     <a href={href} {...rest}>
       {children}

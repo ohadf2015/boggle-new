@@ -107,6 +107,7 @@ vi.mock('framer-motion', () => {
   };
 });
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href }: { children: React.ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
 vi.mock('next/image', () => ({

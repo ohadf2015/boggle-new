@@ -41,6 +41,16 @@ describe('HiddenAchievementListener', () => {
     expect(screen.getByText('hiddenAchievement.unlockedBanner')).toBeInTheDocument();
   });
 
+  it('leaves the top slot on a results screen, where the score is', () => {
+    render(<HiddenAchievementListener />);
+    fire('palindrome');
+
+    const card = screen.getByRole('status');
+    expect(card.className).toContain('[data-results-primary])_&]:top-auto');
+    expect(card.className).toContain('[data-results-primary])_&]:bottom-');
+    expect(card.className).toContain('[data-results-next-bar])_&]:bottom-');
+  });
+
   it('ignores an unknown achievement id', () => {
     render(<HiddenAchievementListener />);
     fire('not_a_real_achievement');

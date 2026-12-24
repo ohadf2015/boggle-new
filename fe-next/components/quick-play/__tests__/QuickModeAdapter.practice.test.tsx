@@ -28,7 +28,6 @@ vi.mock('next/dynamic', () => ({
       <div
         data-testid="dynamic-game"
         data-practice={String(props.practice)}
-        data-quit-stays={String(props.quitStaysOnPage)}
       />
     );
     return Stub;
@@ -75,14 +74,5 @@ describe('QuickModeAdapter — daily behaviour must not leak into Quick Play', (
     // Explicitly 'true' — an unthreaded prop stringifies to 'undefined' here,
     // which is precisely the regression this guards.
     expect(screen.getByTestId('dynamic-game')).toHaveAttribute('data-practice', 'true');
-  });
-
-  it('GIVEN word-hunt WHEN mounted THEN quitting stays on the page', () => {
-    render(
-      <QuickModeAdapter config={configFor('word-hunt')} onDone={vi.fn()} onQuit={vi.fn()} />
-    );
-
-    // Quick Play quits back to the hub rather than routing to /daily.
-    expect(screen.getByTestId('dynamic-game')).toHaveAttribute('data-quit-stays', 'true');
   });
 });

@@ -1,5 +1,7 @@
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
+import { LINK_PENDING } from '@/components/landing/kit/linkPending';
+import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
 import { FreshClose } from '@/components/landing/fresh/FreshClose';
 import { FreshFaqMore } from '@/components/landing/fresh/FreshFaqMore';
 import { FINE_BODY, FINE_LINK } from '@/components/landing/fresh/FreshFinePrint';
@@ -153,9 +155,10 @@ export function HomepageContentSection({ content, locale }: HomepageContentSecti
             </p>
             <Link
               href={`/${locale}/multiplayer`}
-              className="mt-5 inline-flex min-h-11 items-center rounded-neo border-3 border-neo-black bg-neo-lime px-5 py-2.5 font-neo-display text-base font-bold text-neo-black shadow-hard-lg active:translate-y-[2px] active:shadow-hard-pressed motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-cream"
+              className={`${LINK_PENDING} mt-5 inline-flex min-h-11 items-center rounded-neo border-3 border-neo-black bg-neo-lime px-5 py-2.5 font-neo-display text-base font-bold text-neo-black shadow-hard-lg active:translate-y-[2px] active:shadow-hard-pressed motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-neo-cream`}
             >
               Play LexiClash free
+              <LinkPendingMark />
             </Link>
           </section>
         )}

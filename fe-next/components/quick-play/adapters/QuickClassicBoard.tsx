@@ -20,6 +20,7 @@ import { COACH_IDLE_HINT_SEC, COACH_NO_WORD_FINISH_SEC, COACH_ROUND_SECONDS, pop
 import { RoundHintProvider } from '@/components/game/roundHint';
 import { QuickRoundPop } from './QuickRoundPops';
 import { useSinglePlayerCore } from '@/components/singleplayer/game/hooks/useSinglePlayerCore';
+import { SoloQuitDialog } from '@/components/singleplayer/SoloQuitDialog';
 import InGameScreen from '@/components/game/InGameScreen';
 import type { HintsState } from '@/components/game/in-game/types';
 import type { SinglePlayerResultsData } from '@/components/singleplayer/SinglePlayerView';
@@ -139,7 +140,6 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
     onGameEnd: (r: SinglePlayerResultsData) =>
       onDone(fromSinglePlayer({ score: r.playerScore, wordsFound: r.playerWords }, config)),
     onQuit,
-    quitStaysOnPage: true,
     // InGameScreen below types and submits on its own keyboard handler.
     externalInput: true,
   });
@@ -292,13 +292,14 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
         hints={DISABLED_HINTS}
         gameMode="classic"
         onWordSubmit={core.handleWordSubmit}
-        onExitRoom={onQuit}
+        onExitRoom={core.confirmQuit}
         soloGoldenLetters={golden ? [golden] : undefined}
         coachHintPath={coachHintPath}
       />
       </RoundHintProvider>
       </GameShell>
       <QuickRoundPop pop={pop} t={t} />
+      <SoloQuitDialog core={core} />
     </div>
   );
 }

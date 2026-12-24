@@ -4,6 +4,7 @@ import '@testing-library/jest-dom';
 import { LatamSection } from '../LatamSection';
 
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
     <a href={href} {...rest}>
       {children}

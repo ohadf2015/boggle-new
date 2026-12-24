@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { LINK_PENDING } from '@/components/landing/kit/linkPending';
+import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 
 interface ModeLandingPlayButtonProps {
@@ -29,9 +31,10 @@ export function ModeLandingPlayButton({ mode, href, label = 'Play' }: ModeLandin
       href={href}
       onClick={handleClick}
       data-mode-landing-cta={mode}
-      className="inline-block rounded-neo bg-neo-lime px-6 py-3 font-bold text-neo-navy shadow-hard transition-transform hover:scale-105 active:scale-95"
+      className={`${LINK_PENDING} inline-block rounded-neo bg-neo-lime px-6 py-3 font-bold text-neo-navy shadow-hard transition-transform hover:scale-105 active:scale-95`}
     >
       {label}
+      <LinkPendingMark />
     </Link>
   );
 }

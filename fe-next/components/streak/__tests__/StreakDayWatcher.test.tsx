@@ -54,6 +54,10 @@ describe('StreakDayWatcher', () => {
     const moment = screen.getByTestId('streak-day-moment');
     expect(moment).toHaveTextContent('dailyStreak.dayMoment.extended:3');
     expect(moment).toHaveTextContent('dailyStreak.dayMoment.tomorrow:4');
+    // The top of a results screen is the score and rank the player just earned.
+    expect(moment.style.top).toBe('');
+    expect(moment.className).toMatch(/(^| )bottom-\[/);
+    expect(moment).toHaveClass('[body:has([data-results-next-bar])_&]:bottom-[calc(var(--admob-banner-height,0px)+216px)]');
     expect(trackGrowthEvent).toHaveBeenCalledWith('streak_day_moment_shown', { streak: 3, guest: true });
 
     act(() => vi.advanceTimersByTime(STREAK_DAY_MOMENT_MS));

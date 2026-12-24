@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { ComparisonLanding, type ComparisonLandingProps } from '../ComparisonLanding';
 
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href, className }: { children: React.ReactNode; href: string; className?: string }) => (
     <a href={href} className={className}>{children}</a>
   ),

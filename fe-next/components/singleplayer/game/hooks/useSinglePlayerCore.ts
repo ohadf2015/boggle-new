@@ -82,15 +82,6 @@ interface UseSinglePlayerCoreOptions {
   targetHighScore: number | null;
   onGameEnd: (results: SinglePlayerResultsData) => void;
   onQuit: () => void;
-  /**
-   * True when `onQuit` resets in-app state and stays on the same URL (e.g.
-   * Quick Play's arcade loop) rather than navigating away. Callers that
-   * navigate (the default) must skip the guard's phantom history.go(-1) on
-   * teardown — it would race the in-flight router.push and blank a Capacitor
-   * WebView. Callers that stay on the page need the opposite: the phantom
-   * MUST be popped, or every quit strands an extra same-URL history entry.
-   */
-  quitStaysOnPage?: boolean;
   /** Freeze the clock while a full-screen lesson moment is on screen. */
   clockHold?: boolean;
   /**
@@ -125,7 +116,7 @@ const MIN_TRACKED_WORD_LENGTH = 5;
  * Consolidates all state management, effects, and handlers
  */
 export function useSinglePlayerCore({
-  settings, targetHighScore, onGameEnd, onQuit, quitStaysOnPage = false, clockHold = false,
+  settings, targetHighScore, onGameEnd, onQuit, clockHold = false,
   externalInput = false, wordMultiplier, onWordAccepted, winScore,
 }: UseSinglePlayerCoreOptions) {
   const { t } = useLanguage();
@@ -300,10 +291,7 @@ export function useSinglePlayerCore({
 
   useNavigationGuard({
     enabled: !!grid && !isGameOver && score > 0 && !quitting,
-    // Only skip the phantom pop when quitting actually navigates away — a
-    // caller that stays on the page (quitStaysOnPage) must have it popped,
-    // or every confirmed quit strands an extra same-URL history entry.
-    leaving: quitting && !quitStaysOnPage,
+    leaving: quitting,
     message: quitConfirmMessage,
     onNavigationAttempt: () => {
       quitConfirmExperiment.trackExposure();
@@ -705,7 +693,7 @@ export function useSinglePlayerCore({
     showHintPrompt, setShowHintPrompt,
     directionGuidance: directionGuidanceState,
     training: trainingState, progressBarExpanded, handleToggleProgressBar,
-    showQuitConfirm, setShowQuitConfirm,
+    showQuitConfirm, setShowQuitConfirm, quitConfirmMessage,
     showLandscapeTutorial: effects.showLandscapeTutorial,
     dismissLandscapeTutorial: effects.dismissLandscapeTutorial,
     totalBoardWords, targetHighScore, liveAchievements,

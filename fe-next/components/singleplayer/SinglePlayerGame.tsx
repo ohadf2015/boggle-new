@@ -34,6 +34,7 @@ import { useSelectionStore } from '@/hooks/useSelectionStore';
 import { fireVictoryConfetti } from '@/utils/confettiUtils';
 import { evaluateSelectionAchievements } from '@/lib/achievements/hiddenAchievementBus';
 import { useExperiment } from '@/hooks/useExperiment';
+import { SoloQuitDialog } from './SoloQuitDialog';
 
 const PRACTICE_CONTINUE_THRESHOLD = 100;
 const WORD_GOAL_TARGET = 10;
@@ -49,8 +50,6 @@ interface SinglePlayerGameProps {
    * so every round starts immediately without coach stacking.
    */
   hideModeCoach?: boolean;
-  /** True when `onQuit` resets state and stays on this page (Quick Play). See useSinglePlayerCore. */
-  quitStaysOnPage?: boolean;
 }
 
 /**
@@ -63,7 +62,6 @@ function SinglePlayerGame({
   onGameEnd,
   onQuit,
   hideModeCoach = false,
-  quitStaysOnPage = false,
 }: SinglePlayerGameProps): React.ReactElement {
   // The lesson reads the core, so its clock hold comes back through state.
   const [lessonHold, setLessonHold] = useState(false);
@@ -72,7 +70,6 @@ function SinglePlayerGame({
     targetHighScore,
     onGameEnd,
     onQuit,
-    quitStaysOnPage,
     clockHold: lessonHold,
   });
   usePauseWhileHidden({
@@ -408,6 +405,7 @@ function SinglePlayerGame({
   return (
     <div className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-neo-navy" translate="no">
       {practicePromptElement}
+      <SoloQuitDialog core={core} />
       {lesson.overlay}
       {wordGoalBadgeElement}
       <SinglePlayerShell

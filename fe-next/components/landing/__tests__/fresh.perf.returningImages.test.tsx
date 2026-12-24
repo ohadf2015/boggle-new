@@ -22,6 +22,7 @@ vi.mock('next/image', () => ({
   },
 }));
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href }: { children: React.ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
 vi.mock('@/contexts/LanguageContext', () => ({

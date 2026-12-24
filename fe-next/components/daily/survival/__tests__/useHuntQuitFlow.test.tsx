@@ -30,7 +30,7 @@ function Harness(props: Omit<UseHuntQuitFlowArgs, 't' | 'setShowQuitConfirm'> & 
   );
 }
 
-const base = { practice: false, language: 'en' as const, isGameOver: false, showQuitConfirm: true, quitStaysOnPage: false };
+const base = { practice: false, language: 'en' as const, isGameOver: false, showQuitConfirm: true };
 
 describe('useHuntQuitFlow', () => {
   beforeEach(() => {
@@ -48,12 +48,6 @@ describe('useHuntQuitFlow', () => {
     expect(setShowQuitConfirm).toHaveBeenCalledWith(false);
     expect(onQuit).toHaveBeenCalledTimes(1);
     expect(guardCalls.at(-1)).toMatchObject({ enabled: false, leaving: true });
-  });
-
-  it('Given Quick Play stays on the page, When the player quits, Then the guard pops its phantom entry', () => {
-    render(<Harness {...base} quitStaysOnPage onQuit={vi.fn()} />);
-    fireEvent.click(screen.getByTestId('confirm-quit'));
-    expect(guardCalls.at(-1)).toMatchObject({ enabled: false, leaving: false });
   });
 
   it('Given onQuit throws, When the player confirms, Then it hard-navigates to the daily hub', () => {

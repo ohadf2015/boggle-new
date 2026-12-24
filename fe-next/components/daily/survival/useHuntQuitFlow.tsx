@@ -15,7 +15,6 @@ export interface UseHuntQuitFlowArgs {
   showQuitConfirm: boolean;
   setShowQuitConfirm: (open: boolean) => void;
   onQuit: () => void;
-  quitStaysOnPage: boolean;
 }
 
 /** The Word Hunt quit path: back-navigation guard, confirm dialog and the exit itself. */
@@ -27,7 +26,6 @@ export function useHuntQuitFlow({
   showQuitConfirm,
   setShowQuitConfirm,
   onQuit,
-  quitStaysOnPage,
 }: UseHuntQuitFlowArgs) {
   // Disarm the navigation guard the instant the player confirms a quit, so its
   // beforeunload/popstate handlers don't fire during the exit nav (black-screen race).
@@ -36,11 +34,9 @@ export function useHuntQuitFlow({
   useNavigationGuard({
     enabled: !isGameOver && !quitting,
     // `leaving` tells the guard's teardown NOT to pop its phantom history entry:
-    // confirming quit fires router.push('/daily') in the same handler, and a
-    // go(-1) cleanup would race-cancel that push — black screen on native exit.
-    // Quick Play's onQuit stays on this page instead, so it needs the phantom
-    // popped (leaving=false) or every quit strands an extra history entry.
-    leaving: quitting && !quitStaysOnPage,
+    // confirming quit navigates away in the same handler, and a go(-1) cleanup
+    // would race-cancel that navigation — black screen on native exit.
+    leaving: quitting,
     message: t('wordHunt.quitConfirmMessage'),
     onNavigationAttempt: () => {
       setShowQuitConfirm(true);

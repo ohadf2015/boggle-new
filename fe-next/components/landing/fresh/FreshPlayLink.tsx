@@ -4,6 +4,9 @@ import Link from 'next/link';
 import type { MouseEvent, ReactNode } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackLandingCtaClick } from '@/utils/growthTracking';
+import { cn } from '@/lib/utils';
+import { LINK_PENDING } from '@/components/landing/kit/linkPending';
+import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
 
 interface FreshPlayLinkProps {
   /** Opens OnboardingFlow. Absent (server HTML, no JS) → the link just navigates. */
@@ -42,8 +45,9 @@ export function FreshPlayLink({ onPlay, cta, locale, href, className, children }
   };
 
   return (
-    <Link href={href ?? `/${locale ?? language}/multiplayer`} onClick={handleClick} className={className}>
+    <Link href={href ?? `/${locale ?? language}/multiplayer`} onClick={handleClick} className={cn(className, LINK_PENDING)}>
       {children}
+      <LinkPendingMark />
     </Link>
   );
 }

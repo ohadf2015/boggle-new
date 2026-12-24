@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { defaultOgImages } from '@/lib/seo/defaultOgImage';
 import Link from 'next/link';
+import { LINK_PENDING } from '@/components/landing/kit/linkPending';
+import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
 import { notFound } from 'next/navigation';
 import { InlineBannerAd } from '@/components/ads';
 import {
@@ -186,8 +188,9 @@ export default async function StartingWithLetterPage({ params }: PageParams) {
           </p>
 
           <div className="mt-6">
-            <Link href={`/${locale}/quick-play`} data-press data-primary-cta className={PRIMARY_CTA}>
+            <Link href={`/${locale}/quick-play`} data-press data-primary-cta className={`${PRIMARY_CTA} ${LINK_PENDING}`}>
               Play Free Now →
+              <LinkPendingMark />
             </Link>
             <p className="mt-3 text-sm text-neo-white/70">
               Free, no signup required — play instantly.
@@ -254,8 +257,9 @@ export default async function StartingWithLetterPage({ params }: PageParams) {
                         <span className="text-neo-lime font-bold">{getWordScore(words[words.length - 1])}pt</span>.
                       </p>
                     </div>
-                    <Link href={`/${locale}/quick-play`} data-press className={SECONDARY_CTA}>
+                    <Link href={`/${locale}/quick-play`} data-press className={`${SECONDARY_CTA} ${LINK_PENDING}`}>
                       Try It Free →
+                      <LinkPendingMark />
                     </Link>
                   </div>
                 )}
@@ -270,8 +274,9 @@ export default async function StartingWithLetterPage({ params }: PageParams) {
                         Real-time 1v1 word battle — same grid, who finds more?
                       </p>
                     </div>
-                    <Link href={`/${locale}/multiplayer`} data-press className={SECONDARY_CTA}>
+                    <Link href={`/${locale}/multiplayer`} data-press className={`${SECONDARY_CTA} ${LINK_PENDING}`}>
                       Play Multiplayer →
+                      <LinkPendingMark />
                     </Link>
                   </div>
                 )}
@@ -365,11 +370,13 @@ export default async function StartingWithLetterPage({ params }: PageParams) {
               Free word game — no download, no signup. Find words on a grid against the clock.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href={`/${locale}/quick-play`} data-press className={PRIMARY_CTA}>
+              <Link href={`/${locale}/quick-play`} data-press className={`${PRIMARY_CTA} ${LINK_PENDING}`}>
                 Play Solo →
+                <LinkPendingMark />
               </Link>
-              <Link href={`/${locale}/multiplayer`} data-press className={SECONDARY_CTA}>
+              <Link href={`/${locale}/multiplayer`} data-press className={`${SECONDARY_CTA} ${LINK_PENDING}`}>
                 Challenge a Friend →
+                <LinkPendingMark />
               </Link>
             </div>
           </div>
