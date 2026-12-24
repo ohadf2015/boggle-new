@@ -85,7 +85,7 @@ export default async function Page({ params }: PageProps) {
           actions={
             <>
               <Link href={quote} className={landingButtonClass('primary')}>{c.heroCta}</Link>
-              <Link href={`/${locale}/legal/privacy`} className={landingButtonClass('secondary')}>{c.policyLink}</Link>
+              <Link href={`/${locale}/legal/privacy`} target="_blank" rel="noopener" className={landingButtonClass('secondary')}>{c.policyLink}</Link>
             </>
           }
         />
