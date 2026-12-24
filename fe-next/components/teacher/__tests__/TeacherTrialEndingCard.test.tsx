@@ -91,7 +91,7 @@ describe('TeacherTrialEndingCard', () => {
     expect(card).toHaveAttribute('data-offer', 'keep_after_trial');
     expect(card).toHaveTextContent('Your trial ends in 10 days');
     expect(card).toHaveTextContent('Keep class reports for $9/mo.');
-    expect(card).not.toHaveTextContent('14-day');
+    expect(card).not.toHaveTextContent('7-day');
     const cta = screen.getByTestId('teacher-trial-ending-cta');
     expect(cta).toHaveTextContent('Keep Teacher Pro after your free access ends');
     expect(cta.getAttribute('href')).toBe('/en/teacher/upgrade?source=trial_ending_card');
@@ -105,7 +105,7 @@ describe('TeacherTrialEndingCard', () => {
     expect(card).toHaveAttribute('data-offer', 'paid');
     expect(card).toHaveTextContent('Your free trial has ended, continue with Teacher Pro for $9/mo');
     expect(screen.getByTestId('teacher-trial-ending-cta')).toHaveTextContent('Continue with Teacher Pro');
-    expect(card).not.toHaveTextContent('14-day');
+    expect(card).not.toHaveTextContent('7-day');
   });
 
   it('stays hidden for Pro teachers and while the plan is loading', () => {

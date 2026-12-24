@@ -57,7 +57,7 @@ const rows: { label: string; marks: Record<Tool, boolean> }[] = [
   { label: 'ללא חשבון לתלמיד — מצטרפים בקוד', marks: { lexi: true, wordwall: true, kahoot: true, quizlet: false } },
   { label: 'ללא פרסומות לתלמידים', marks: { lexi: true, wordwall: false, kahoot: false, quizlet: false } },
   { label: 'אימוני מוח וקוגניציה', marks: { lexi: true, wordwall: false, kahoot: false, quizlet: false } },
-  { label: 'חינם מלא למורים', marks: { lexi: true, wordwall: false, kahoot: false, quizlet: false } },
+  { label: 'תוכנית חינמית למורים', marks: { lexi: false, wordwall: true, kahoot: true, quizlet: true } },
   { label: 'מגוון רחב של תבניות פעילות', marks: { lexi: false, wordwall: true, kahoot: false, quizlet: false } },
   { label: 'דפי עבודה להדפסה', marks: { lexi: false, wordwall: true, kahoot: false, quizlet: false } },
   { label: 'ספריית תוכן קהילתית ענקית', marks: { lexi: false, wordwall: true, kahoot: true, quizlet: true } },
@@ -79,11 +79,11 @@ const verdicts: { name: string; tone: LandingTone; when: string }[] = [
 
 const faqs = [
   { q: 'מה ההבדל בין LexiClash ל-Wordwall?', a: 'Wordwall הוא בונה-פעילויות: המורה בונה משחק מתבנית (התאמה, גרירה, חיפוש מילים) ומשתף אותו. LexiClash הוא משחק אוצר מילים מוכן לשחק: מעלים רשימת מילים וכל הכיתה משחקת יחד בזמן אמת, בלי הכנה. Wordwall מנצח במגוון התבניות ובדפי העבודה להדפסה; LexiClash מנצח במשחק התחרותי החי, בעברית מלאה ובלי חשבונות לתלמידים.' },
-  { q: 'LexiClash או Kahoot — מה עדיף לאוצר מילים?', a: 'Kahoot מצוין לחזרה מהירה בשאלות רב-ברירה ולאנרגיית שעשועון, אבל הוא חידון — לא משחק בניית מילים. LexiClash בנוי סביב אוצר מילים: התלמידים מרכיבים מילים על לוח אותיות, גלגל או אנגרמה, וכך מתאמנים על איות, שליפה וזיהוי דפוסים — לא רק על בחירת תשובה מוכנה. שניהם חינמיים לפתיחה ושניהם בלי חשבון לתלמיד.' },
+  { q: 'LexiClash או Kahoot — מה עדיף לאוצר מילים?', a: 'Kahoot מצוין לחזרה מהירה בשאלות רב-ברירה ולאנרגיית שעשועון, אבל הוא חידון — לא משחק בניית מילים. LexiClash בנוי סביב אוצר מילים: התלמידים מרכיבים מילים על לוח אותיות, גלגל או אנגרמה, וכך מתאמנים על איות, שליפה וזיהוי דפוסים — לא רק על בחירת תשובה מוכנה. שניהם בלי חשבון לתלמיד. ל-Kahoot יש תוכנית חינמית; ב-LexiClash מורים מקבלים 7 ימים חינם, ואז $9 לחודש.' },
   { q: 'יש חלופה ל-Quizlet בעברית בלי חשבונות לתלמידים?', a: 'כן. Quizlet Live דורש שהתלמידים יפתחו חשבונות, והגרסה החינמית כוללת פרסומות. ב-LexiClash התלמידים מצטרפים בקוד בן 6 תווים בלי הרשמה ובלי פרסומות, ומשחקים משחק אוצר מילים חי במקום כרטיסיות. רשימת מילים קיימת אפשר פשוט להדביק לייבוא מהיר.' },
   { q: 'מה הכלי הכי טוב למשחקי אוצר מילים לכיתה בעברית?', a: 'אין כלי אחד שמנצח בהכול. ל-LexiClash היתרון כשרוצים משחק אוצר מילים תחרותי וחי לכל הכיתה בעברית מלאה (RTL), בלי חשבונות לתלמידים ובלי פרסומות. Wordwall עדיף למגוון תבניות ולדפי עבודה להדפסה, Kahoot לחזרה בשאלות רב-ברירה, ו-Quizlet לשינון עצמי עם ספריית כרטיסיות גדולה.' },
-  { q: 'האם LexiClash בחינם?', a: 'כן. המשחק הכיתתי, הדו-קרבות ולוח הבקרה למורה חינמיים למורים, בלי פרסומות לתלמידים. מעלים רשימת מילים משלכם ומתחילים — בלי הורדה ובלי כרטיס אשראי.' },
-  { q: 'צריך להתקין אפליקציה או לפתוח חשבונות?', a: 'לא. LexiClash עובד בכל דפדפן — מחשב, טאבלט או טלפון. המורה פותח חשבון חינם; התלמידים מצטרפים בקוד בלי הרשמה ובלי הורדה.' },
+  { q: 'האם LexiClash בחינם?', a: 'חלקית. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים. אפשר לשחק משחק כיתה לדוגמה עוד לפני שמוסיפים כרטיס.' },
+  { q: 'צריך להתקין אפליקציה או לפתוח חשבונות?', a: 'לא. LexiClash עובד בכל דפדפן — מחשב, טאבלט או טלפון. המורה פותח חשבון; התלמידים מצטרפים בקוד בלי הרשמה ובלי הורדה.' },
 ];
 
 export default async function Page({ params }: PageProps) {
@@ -132,7 +132,7 @@ export default async function Page({ params }: PageProps) {
             <>
               <LandingButton href={`/${locale}/education/classroom-game`} className="flex-col gap-0">
                 <span className="block">▶ התחילו משחק כיתתי</span>
-                <span className="block text-xs font-bold opacity-70">חינם · ללא הרשמה לתלמידים</span>
+                <span className="block text-xs font-bold opacity-70">7 ימים חינם · ללא הרשמה לתלמידים</span>
               </LandingButton>
               <LandingButton href={`/${locale}/hebrew-classroom-vocabulary-games`} variant="secondary">
                 מדריך משחקי המילים לכיתה →

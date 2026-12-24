@@ -130,9 +130,17 @@ describe('plan page — free teacher', () => {
     expect(mascot.parentElement).toContainElement(screen.getByRole('tablist', { name: 'eg2Pro.tabs.label' }));
   });
 
-  it('sells the Free card by what it includes, with no struck-through rows', () => {
+  it('shows a new teacher the sample game beside Pro, not a free plan', () => {
     auth.user = { id: 't1' };
-    Object.assign(pro, { known: true });
+    Object.assign(pro, { known: true, planAccess: 'needs_card' });
+    render(<PageClient />);
+    expect(screen.queryByTestId('pricing-free-current')).toBeNull();
+    expect(screen.queryByText('education.landing.pro.customLists')).toBeNull();
+  });
+
+  it('shows a teacher who keeps the free plan what it includes, with no struck-through rows', () => {
+    auth.user = { id: 't1' };
+    Object.assign(pro, { known: true, planAccess: 'kept_free' });
     render(<PageClient />);
     const free = screen.getByTestId('plan-card-free');
     expect(free.querySelector('.line-through')).toBeNull();

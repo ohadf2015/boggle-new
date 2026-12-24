@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/he/education/games-for-teachers#page",
   "name": "משחקי מילים חינמיים למורים — בלי הכנה, עם אנליטיקה | LexiClash",
-  "description": "משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. חינם להתחלה.",
+  "description": "משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. 7 ימים חינם, ואז $9 לחודש.",
   "url": "https://www.lexiclash.live/he/education/games-for-teachers",
   "inLanguage": "he",
   "isPartOf": {
@@ -38,7 +38,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "משחקי מילים חינמיים למורים",
+      "name": "משחקי מילים למורים",
       "item": "https://www.lexiclash.live/he/education/games-for-teachers"
     }
   ]
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/he/education/games-for-teachers#resource",
   "name": "משחקי מילים חינמיים למורים — בלי הכנה, עם אנליטיקה | LexiClash",
-  "description": "יוצרים כיתה ב-LexiClash Education ומשתפים קוד בן 6 תווים. התלמידים משחקים בכל דפדפן — Chromebook, טלפון או טאבלט — בלי אפליקציה ובלי חשבון. משתמשים ברשימת המילים שלכם. סבב נמשך 2–10 דקות לחימום, להפסקה או ליום מילוי מקום. המסלול החינמי מכסה 3 כיתות עד 50 תלמידים.",
+  "description": "יוצרים כיתה ב-LexiClash Education ומשתפים קוד בן 6 תווים. התלמידים משחקים בכל דפדפן — Chromebook, טלפון או טאבלט — בלי אפליקציה ובלי חשבון. משתמשים ברשימת המילים שלכם. סבב נמשך 2–10 דקות לחימום, להפסקה או ליום מילוי מקום. מורים מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש.",
   "url": "https://www.lexiclash.live/he/education/games-for-teachers",
   "inLanguage": "he",
   "learningResourceType": "Activity",
@@ -99,7 +99,7 @@
       "name": "כמה הכנה צריך?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "אפס. פותחים חשבון חינם, בוחרים או מעלים רשימה, משתפים קוד ומשחקים. בלי תוכנית שיעור ובלי דפי עבודה. עובד על כל מכשיר."
+        "text": "אפס. פותחים חשבון, מתחילים 7 ימים חינם, בוחרים או מעלים רשימה, משתפים קוד ומשחקים. בלי תוכנית שיעור ובלי דפי עבודה. עובד על כל מכשיר."
       }
     },
     {
@@ -142,7 +142,7 @@
   "@type": "Course",
   "@id": "https://www.lexiclash.live/he/education/games-for-teachers#course",
   "name": "משחקי מילים חינמיים למורים — בלי הכנה, עם אנליטיקה | LexiClash",
-  "description": "משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. חינם להתחלה.",
+  "description": "משחקי מילים בחינם לכיתה. בלי הכנה, עם הרשימות שלכם ומעקב התקדמות. ל-5 דקות, להפסקה או ליום מילוי מקום. 7 ימים חינם, ואז $9 לחודש.",
   "url": "https://www.lexiclash.live/he/education/games-for-teachers",
   "provider": {
     "@type": "Organization",
@@ -153,7 +153,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

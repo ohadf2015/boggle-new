@@ -38,15 +38,15 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
   en: {
     metaTitle: 'LexiClash vs VocabularySpellingCity — Free Multiplayer Alternative (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs VocabularySpellingCity compared: live whole-class multiplayer word games vs individual spelling drills. No student login, free, 6 languages, custom word lists. The free SpellingCity alternative for spelling and vocabulary.',
+      'LexiClash vs VocabularySpellingCity compared: live whole-class multiplayer word games vs individual spelling drills. No student login, 6 languages, custom word lists. Students play free; teachers get 7 days free, then $9/mo.',
     ogTitle: 'LexiClash vs VocabularySpellingCity — The Free Alternative',
     ogDescription:
-      'Live multiplayer word games beat solo spelling drills for engagement. No login. 6 languages. Whole class free.',
+      'Live multiplayer word games beat solo spelling drills for engagement. No login. 6 languages. Teachers get 7 days free, then $9/mo.',
     twitterTitle: 'LexiClash vs SpellingCity — Free Alternative',
-    twitterDescription: 'Multiplayer spelling + vocabulary games. No login. 6 languages. Free.',
+    twitterDescription: 'Multiplayer spelling + vocabulary games. No login. 6 languages. 7 days free, then $9/mo.',
     heroTitle: 'SpellingCity drills alone. LexiClash plays the whole class.',
     intro:
-      'VocabularySpellingCity built a deep library of spelling and vocabulary games students work through one device at a time. It works — but it\'s a solo, log-in, mostly-Premium model. LexiClash takes the same custom word lists and turns them into live, no-login multiplayer: whole-class games and 1v1 duels on Boggle-style grids, anagrams, and wheels, free, in six languages. Practice the same words; replace solo drilling with competitive review.',
+      'VocabularySpellingCity built a deep library of spelling and vocabulary games students work through one device at a time. It works — but it\'s a solo, log-in, mostly-Premium model. LexiClash takes the same custom word lists and turns them into live, no-login multiplayer: whole-class games and 1v1 duels on Boggle-style grids, anagrams, and wheels, in six languages. Practice the same words; replace solo drilling with competitive review.',
     ctaStart: 'Try LexiClash Free',
     ctaSpelling: 'Spelling Practice',
     ctaDuels: 'Vocabulary Duels',
@@ -54,15 +54,15 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     compareFootnote:
       'VocabularySpellingCity tier features and pricing as of 2026 — check the vendor for current Premium plans.',
     compareRows: [
-      ['Free tier (full features)', '✓ Whole class free (50)', '✗ Premium for most games'],
+      ['Price for class use', '7 days free, then $9/mo', 'Free tier; Premium for most games'],
       ['No student login', '✓ 6-character join code', '✗ Student accounts'],
       ['Core format', 'Live multiplayer word games', 'Individual self-paced games'],
-      ['Live whole-class multiplayer', '✓ Free, up to 50', '✗ Solo practice model'],
+      ['Live whole-class multiplayer', '✓ Up to 50', '✗ Solo practice model'],
       ['1v1 duels with student pairing', '✓', '✗'],
       ['Spelling + vocabulary focus', '✓ Word game core', '✓ Spelling-first'],
       ['Custom curriculum word lists', '✓', '✓'],
       ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'English spelling-first'],
-      ['Class analytics dashboard', '✓ Free', '✓ (Premium)'],
+      ['Class analytics dashboard', '✓ Teacher Pro', '✓ (Premium)'],
       ['Best grade band', 'Upper-elem → adult ESL', 'K-5 heavy'],
       ['Best for', 'Engaging review games', 'Individual spelling practice'],
       ['Setup time', 'Under 60 seconds', 'Build list + assign'],
@@ -78,8 +78,8 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
         desc: 'A 6-character join code means no account provisioning. Every student plays in seconds, including those without rostered logins.',
       },
       {
-        title: 'Free, full features',
-        desc: 'Most SpellingCity games sit behind Premium. LexiClash runs 3 classes of up to 50 students free, and Teacher Pro adds unlimited classes.',
+        title: 'One plan, everything in it',
+        desc: 'Most SpellingCity games sit behind Premium. LexiClash is one teacher plan with every game mode and unlimited classes: 7 days free with a card, then $9 a month.',
       },
       {
         title: '1v1 duels',
@@ -101,7 +101,7 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     faqs: [
       {
         q: 'Is LexiClash a free alternative to VocabularySpellingCity?',
-        a: 'Yes — LexiClash runs a whole class of up to 50 students free, on 3 classes. Teacher Pro ($9/mo) adds unlimited classes and printable reports. VocabularySpellingCity (part of the Learning A-Z / Vocabulary A-Z family) has a free tier but locks most games, recordkeeping, and class management behind a paid Premium membership. LexiClash never gates classroom features.',
+        a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. VocabularySpellingCity (part of the Learning A-Z / Vocabulary A-Z family) has a free tier and puts most games, recordkeeping, and class management behind a paid Premium membership.',
       },
       {
         q: 'What is the main difference?',
@@ -126,27 +126,27 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     ],
     moreTitle: 'More comparisons',
     moreCards: [
-      { title: 'LexiClash vs Quizlet', sub: 'Word games vs flashcards. Free.' },
+      { title: 'LexiClash vs Quizlet', sub: 'Word games vs flashcards.' },
       { title: 'LexiClash vs Flocabulary', sub: 'Play words vs watch videos' },
       { title: 'Education Hub', sub: 'All classroom word games' },
     ],
     finalTitle: 'Try it before next class',
     finalBody:
-      'Upload this week\'s spelling list, project the join code, and let the whole class play it at once. No logins to provision, no credit card, and the free tier holds 3 classes of up to 50 — five minutes to see if live beats solo for your students.',
-    finalCta: 'Start a Classroom Game Free',
+      'Upload this week\'s spelling list, project the join code, and let the whole class play it at once. No student logins to provision. You can play a sample game before adding a card, and your first 7 days with the class are free. Then it is $9 a month until you cancel.',
+    finalCta: 'Try a Class Game',
   },
   he: {
     metaTitle: 'LexiClash מול VocabularySpellingCity — חלופה ללא תשלום מרובה שחקנים (2026) | LexiClash',
     metaDescription:
-      'השוואה בין LexiClash ו-VocabularySpellingCity: משחקי מילים בחיים ולכל הכיתה מול תרגול כתיב אישי. ללא התחברות תלמיד, בחינם, 6 שפות, רשימות מילים מותאמות. החלופה החינמית של SpellingCity לכתיב ולאוצר מילים.',
+      'השוואה בין LexiClash ו-VocabularySpellingCity: משחקי מילים בחיים ולכל הכיתה מול תרגול כתיב אישי. ללא התחברות תלמיד, 6 שפות, רשימות מילים מותאמות. תלמידים משחקים בחינם; מורים מקבלים 7 ימים חינם, ואז $9 לחודש.',
     ogTitle: 'LexiClash מול VocabularySpellingCity — החלופה החינמית',
     ogDescription:
-      'משחקי מילים בחיים מרובי שחקנים עוקפים תרגול כתיב בודד בהתאמה. ללא התחברות. 6 שפות. כל הכיתה בחינם.',
+      'משחקי מילים בחיים מרובי שחקנים עוקפים תרגול כתיב בודד בהתאמה. ללא התחברות. 6 שפות. 7 ימים חינם, ואז $9 לחודש.',
     twitterTitle: 'LexiClash מול SpellingCity — חלופה חינמית',
-    twitterDescription: 'משחקי כתיב + אוצר מילים מרובי שחקנים. ללא התחברות. 6 שפות. בחינם.',
+    twitterDescription: 'משחקי כתיב + אוצר מילים מרובי שחקנים. ללא התחברות. 6 שפות. 7 ימים חינם, ואז $9 לחודש.',
     heroTitle: 'SpellingCity תורגל לבד. LexiClash משחק כל כיתה.',
     intro:
-      'VocabularySpellingCity בנתה ספריה עמוקה של משחקי כתיב ואוצר מילים שתלמידים עובדים דרכם הכשב אחד. זה עובד — אבל זה מודל בודד, כניסה לחשבון, בעיקר Premium. LexiClash לוקח את אותן רשימות מילים מותאמות והופכן למשחקי מרובי שחקנים בחיים ללא התחברות: משחקי כיתה שלמה ודו-קרבות 1v1 בגרידים דמויי Boggle, אנגרמות וגלגלים, בחינם, ב-6 שפות. תרגול של אותן מילים; החליפו תרגול בודד בביקורת תחרותית.',
+      'VocabularySpellingCity בנתה ספריה עמוקה של משחקי כתיב ואוצר מילים שתלמידים עובדים דרכם הכשב אחד. זה עובד — אבל זה מודל בודד, כניסה לחשבון, בעיקר Premium. LexiClash לוקח את אותן רשימות מילים מותאמות והופכן למשחקי מרובי שחקנים בחיים ללא התחברות: משחקי כיתה שלמה ודו-קרבות 1v1 בגרידים דמויי Boggle, אנגרמות וגלגלים, ב-6 שפות. תרגול של אותן מילים; החליפו תרגול בודד בביקורת תחרותית.',
     ctaStart: 'נסו את LexiClash בחינם',
     ctaSpelling: 'תרגול כתיב',
     ctaDuels: 'דו-קרבות אוצר מילים',
@@ -154,15 +154,15 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     compareFootnote:
       'תכונות רמה וקביעת מחיר של VocabularySpellingCity עד 2026 — בדוקו אצל הספק לתוכניות Premium נוכחיות.',
     compareRows: [
-      ['רמה חינמית (כל התכונות)', '✓ הכל בחינם', '✗ Premium לרוב המשחקים'],
+      ['מחיר לשימוש בכיתה', '7 ימים חינם, ואז $9 לחודש', 'רמה חינמית; Premium לרוב המשחקים'],
       ['ללא התחברות תלמיד', '✓ קוד הצטרפות ל-6 תווים', '✗ חשבונות תלמידים'],
       ['פורמט ליבה', 'משחקי מילים בחיים מרובי שחקנים', 'משחקים אישיים בקצב עצמי'],
-      ['מרובה שחקנים בחיים לכל הכיתה', '✓ בחינם, עד 50', '✗ מודל תרגול בודד'],
+      ['מרובה שחקנים בחיים לכל הכיתה', '✓ עד 50', '✗ מודל תרגול בודד'],
       ['דו-קרבות 1v1 עם זיווג תלמידים', '✓', '✗'],
       ['מיקוד כתיב + אוצר מילים', '✓ ליבת משחק מילים', '✓ כתיב ראשון'],
       ['רשימות מילים של תכנית לימודים מותאמות', '✓', '✓'],
       ['6 שפות עם מילונים מקוריים', '✓ EN/HE/SV/JA/ES/RU', 'כתיב אנגלית ראשון'],
-      ['לוח בקרה עם ניתוח נתוני הכיתה', '✓ בחינם', '✓ (Premium)'],
+      ['לוח בקרה עם ניתוח נתוני הכיתה', '✓ Teacher Pro', '✓ (Premium)'],
       ['רצועת כיתה הטובה ביותר', 'חטיבה עליונה → ESL למבוגרים', 'כיתות א-ה כבדות'],
       ['הטוב ביותר עבור', 'משחקי ביקורת משכנעים', 'תרגול כתיב אישי'],
       ['זמן הגדרה', 'פחות מ-60 שניות', 'בנייה + הקצאה'],
@@ -178,8 +178,8 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
         desc: 'קוד הצטרפות ל-6 תווים פירושו ללא הספקת חשבון. כל תלמיד משחק תוך שניות, כולל אלה ללא התחברות רשומה.',
       },
       {
-        title: 'בחינם, כל התכונות',
-        desc: 'רוב משחקי SpellingCity יושבים מאחורי Premium. ב-LexiClash מריצים בחינם 3 כיתות של עד 50 תלמידים, ו-Teacher Pro מוסיף כיתות ללא הגבלה.',
+        title: 'תוכנית אחת, הכול בפנים',
+        desc: 'רוב משחקי SpellingCity יושבים מאחורי Premium. ב-LexiClash יש תוכנית מורים אחת עם כל מצבי המשחק וכיתות ללא הגבלה: 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
       },
       {
         title: 'דו-קרבות 1v1',
@@ -201,7 +201,7 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     faqs: [
       {
         q: 'האם LexiClash היא חלופה חינמית ל-VocabularySpellingCity?',
-        a: 'כן — LexiClash בחינם לחלוטין ללא רמה Premium. VocabularySpellingCity (חלק מ-Learning A-Z / Vocabulary A-Z) יש רמה חינמית אבל נועלת רוב המשחקים, ניהול רשומות וניהול כיתה מאחורי חברות Premium בתשלום. LexiClash לעולם לא נועלת תכונות כיתה.',
+        a: 'חלקית. תלמידים תמיד משחקים בחינם, וחדר מרובה משתתפים רגיל לעד 50 שחקנים פתוח בחינם, בלי חשבון ובלי כרטיס. כלי הכיתה (משחקי כיתה עם רשימות משלכם, שיעורי בית ודוחות) חינם ל-7 ימים עם כרטיס, ואחר כך Teacher Pro עולה $9 לחודש עד שמבטלים. ל-VocabularySpellingCity (חלק מ-Learning A-Z / Vocabulary A-Z) יש רמה חינמית, ורוב המשחקים, ניהול הרשומות וניהול הכיתה נמצאים במנוי Premium בתשלום.',
       },
       {
         q: 'מה ההבדל העיקרי?',
@@ -226,27 +226,27 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     ],
     moreTitle: 'עוד השוואות',
     moreCards: [
-      { title: 'LexiClash מול Quizlet', sub: 'משחקי מילים מול כרטיסי פלאש. בחינם.' },
+      { title: 'LexiClash מול Quizlet', sub: 'משחקי מילים מול כרטיסי פלאש.' },
       { title: 'LexiClash מול Flocabulary', sub: 'נגן מילים מול צפיה בסרטונים' },
       { title: 'מרכז חינוך', sub: 'כל משחקי מילים בכיתה' },
     ],
     finalTitle: 'נסו זאת לפני השיעור הבא',
     finalBody:
-      'העלו את רשימת הכתיב של השבוע הזה, הקרינו את קוד ההצטרפות, והשאירו את כל הכיתה למשחק בבת אחת. ללא התחברויות לספקו, ללא מכירה Premium, ללא כרטיס אשראי — חמש דקות כדי לראות אם ישיר מנצח בודד לתלמידים שלכם.',
-    finalCta: 'התחל משחק כיתה בחינם',
+      'העלו את רשימת הכתיב של השבוע הזה, הקרינו את קוד ההצטרפות, והשאירו את כל הכיתה למשחק בבת אחת. בלי חשבונות תלמידים. אפשר לשחק משחק לדוגמה עוד לפני שמוסיפים כרטיס, ו-7 הימים הראשונים עם הכיתה חינם. אחר כך $9 לחודש עד שמבטלים.',
+    finalCta: 'נסו משחק כיתתי',
   },
   es: {
     metaTitle: 'LexiClash vs VocabularySpellingCity — Alternativa gratuita multijugador (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs VocabularySpellingCity comparacion: juegos de palabras multijugador en vivo de toda la clase versus ejercicios de ortografia individual. Sin inicio de sesion de estudiante, gratis, 6 idiomas, listas de palabras personalizadas. La alternativa gratuita de SpellingCity para ortografia y vocabulario.',
+      'LexiClash vs VocabularySpellingCity comparacion: juegos de palabras multijugador en vivo de toda la clase versus ejercicios de ortografia individual. Sin inicio de sesion de estudiante, 6 idiomas, listas de palabras personalizadas. El alumnado juega gratis; docentes, 7 días gratis y después $9/mes.',
     ogTitle: 'LexiClash vs VocabularySpellingCity — La alternativa gratuita',
     ogDescription:
-      'Los juegos de palabras multijugador en vivo vencen los ejercicios de ortografia en solitario para el compromiso. Sin inicio de sesion. 6 idiomas. Toda la clase gratis.',
+      'Los juegos de palabras multijugador en vivo vencen los ejercicios de ortografia en solitario para el compromiso. Sin inicio de sesion. 6 idiomas. 7 días gratis, después $9/mes.',
     twitterTitle: 'LexiClash vs SpellingCity — Alternativa gratuita',
-    twitterDescription: 'Juegos de ortografia + vocabulario multijugador. Sin inicio de sesion. 6 idiomas. Gratis.',
+    twitterDescription: 'Juegos de ortografia + vocabulario multijugador. Sin inicio de sesion. 6 idiomas. 7 días gratis, después $9/mes.',
     heroTitle: 'SpellingCity practica solo. LexiClash juega toda la clase.',
     intro:
-      'VocabularySpellingCity construyo una biblioteca profunda de juegos de ortografia y vocabulario por los que los estudiantes trabajan de uno en uno en sus dispositivos. Funciona — pero es un modelo solo, inicio de sesion, principalmente Premium. LexiClash toma las mismas listas de palabras personalizadas y las convierte en multijugador en vivo, sin inicio de sesion: juegos de clase completa y duelos 1v1 en cuadriculas de estilo Boggle, anagramas y ruedas, gratis, en seis idiomas. Practica las mismas palabras; reemplaza la practica solo con revision competitiva.',
+      'VocabularySpellingCity construyo una biblioteca profunda de juegos de ortografia y vocabulario por los que los estudiantes trabajan de uno en uno en sus dispositivos. Funciona — pero es un modelo solo, inicio de sesion, principalmente Premium. LexiClash toma las mismas listas de palabras personalizadas y las convierte en multijugador en vivo, sin inicio de sesion: juegos de clase completa y duelos 1v1 en cuadriculas de estilo Boggle, anagramas y ruedas, en seis idiomas. Practica las mismas palabras; reemplaza la practica solo con revision competitiva.',
     ctaStart: 'Prueba LexiClash gratis',
     ctaSpelling: 'Practica de ortografia',
     ctaDuels: 'Duelos de vocabulario',
@@ -254,15 +254,15 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     compareFootnote:
       'Caracteristicas de nivel de VocabularySpellingCity y precios a partir de 2026 — verifique con el proveedor los planes Premium actuales.',
     compareRows: [
-      ['Nivel gratuito (todas las caracteristicas)', 'Todo gratis', 'Premium para la mayoria de juegos'],
+      ['Precio para usarlo en clase', '7 días gratis, después $9/mes', 'Nivel gratuito; Premium para la mayoria de juegos'],
       ['Sin inicio de sesion de estudiante', 'Codigo de union de 6-characteros', 'Cuentas de estudiante'],
       ['Formato central', 'Juegos de palabras multijugador en vivo', 'Juegos individuales a su propio ritmo'],
-      ['Multijugador de clase completa en vivo', 'Gratis, hasta 50', 'Modelo de practica solo'],
+      ['Multijugador de clase completa en vivo', 'Hasta 50', 'Modelo de practica solo'],
       ['Duelos 1v1 con emparejamiento de estudiantes', 'ok', 'x'],
       ['Foco de ortografia + vocabulario', 'Nucleo de juego de palabras', 'Ortografia primero'],
       ['Listas de palabras curriculares personalizadas', 'ok', 'ok'],
       ['6 idiomas con diccionarios nativos', 'EN/HE/SV/JA/ES/RU', 'Ortografia inglesa primero'],
-      ['Panel de analisis de clase', 'Gratis', 'Premium'],
+      ['Panel de analisis de clase', 'Teacher Pro', 'Premium'],
       ['Mejor banda de grado', 'Primaria superior → ESL adulto', 'Primaria pesada'],
       ['Mejor para', 'Juegos de revision atractivos', 'Practica de ortografia individual'],
       ['Tiempo de instalacion', 'Menos de 60 segundos', 'Generar lista + asignar'],
@@ -278,8 +278,8 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
         desc: 'Un codigo de union de 6-characteros significa sin aprovisionamiento de cuentas. Todos los estudiantes juegan en segundos, incluidos los sin inicios de sesion registrados.',
       },
       {
-        title: 'Gratis, todas las caracteristicas',
-        desc: 'La mayoria de los juegos de SpellingCity estan detras de Premium. LexiClash permite 3 clases gratis de hasta 50 estudiantes, y Teacher Pro añade clases ilimitadas.',
+        title: 'Un solo plan con todo',
+        desc: 'La mayoria de los juegos de SpellingCity estan detras de Premium. LexiClash tiene un único plan docente con todos los modos de juego y clases ilimitadas: 7 días gratis con tarjeta y después $9 al mes.',
       },
       {
         title: 'Duelos 1v1',
@@ -300,8 +300,8 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     faqTitle: 'Preguntas frecuentes',
     faqs: [
       {
-        q: 'Zs LexiClash una alternativa gratuita a VocabularySpellingCity?',
-        a: 'Si — LexiClash es completamente gratuito sin nivel premium. VocabularySpellingCity (parte de la familia Learning A-Z / Vocabulary A-Z) tiene un nivel gratuito pero bloquea la mayoria de juegos, mantenimiento de registros y gestion de clases detras de una membresia Premium paga. LexiClash nunca bloquea las caracteristicas del aula.',
+        q: '¿Es LexiClash una alternativa gratuita a VocabularySpellingCity?',
+        a: 'En parte. El alumnado siempre juega gratis, y una sala multijugador normal para hasta 50 jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis 7 días con tarjeta y después Teacher Pro cuesta $9 al mes hasta que canceles. VocabularySpellingCity (parte de la familia Learning A-Z / Vocabulary A-Z) tiene un nivel gratuito y deja la mayoría de los juegos, el registro y la gestión de clases en la membresía Premium de pago.',
       },
       {
         q: 'Cual es la principal diferencia?',
@@ -326,27 +326,27 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     ],
     moreTitle: 'Mas comparaciones',
     moreCards: [
-      { title: 'LexiClash vs Quizlet', sub: 'Juegos de palabras vs tarjetas. Gratis.' },
+      { title: 'LexiClash vs Quizlet', sub: 'Juegos de palabras vs tarjetas.' },
       { title: 'LexiClash vs Flocabulary', sub: 'Juega palabras vs mira videos' },
       { title: 'Centro educativo', sub: 'Todos los juegos de palabras de aula' },
     ],
     finalTitle: 'Pruebalo antes de la proxima clase',
     finalBody:
-      'Carga la lista de ortografia de esta semana, proyecta el codigo de union y deja que toda la clase juegue a la vez. Sin inicios de sesion para aprovisionar, sin venta premium, sin tarjeta de credito — cinco minutos para ver si en vivo vence al solo para tus estudiantes.',
-    finalCta: 'Inicia un juego de aula gratis',
+      'Carga la lista de ortografia de esta semana, proyecta el codigo de union y deja que toda la clase juegue a la vez. Sin cuentas de estudiantes. Puedes jugar una partida de muestra antes de añadir una tarjeta, y los primeros 7 días con tu clase son gratis. Después cuesta $9 al mes hasta que canceles.',
+    finalCta: 'Prueba una partida de clase',
   },
   ru: {
     metaTitle: 'LexiClash vs VocabularySpellingCity — бесплатная альтернатива для многопользовательской игры (2026) | LexiClash',
     metaDescription:
-      'LexiClash vs VocabularySpellingCity сравнение: живые многопользовательские словесные игры всего класса против индивидуальных упражнений по орфографии. Без входа учащегося, бесплатно, 6 языков, пользовательские списки слов. Бесплатная альтернатива SpellingCity для орфографии и словарного запаса.',
+      'LexiClash vs VocabularySpellingCity сравнение: живые многопользовательские словесные игры всего класса против индивидуальных упражнений по орфографии. Без входа учащегося, 6 языков, пользовательские списки слов. Ученики играют бесплатно; учителю 7 дней бесплатно, затем $9/мес.',
     ogTitle: 'LexiClash vs VocabularySpellingCity — бесплатная альтернатива',
     ogDescription:
-      'Живые многопользовательские словесные игры превосходят отдельные упражнения по орфографии в плане вовлечения. Без входа. 6 языков. Бесплатно навсегда.',
+      'Живые многопользовательские словесные игры превосходят отдельные упражнения по орфографии в плане вовлечения. Без входа. 6 языков. 7 дней бесплатно, затем $9/мес.',
     twitterTitle: 'LexiClash vs SpellingCity — бесплатная альтернатива',
-    twitterDescription: 'Многопользовательские игры орфографии + словарного запаса. Без входа. 6 языков. Бесплатно.',
+    twitterDescription: 'Многопользовательские игры орфографии + словарного запаса. Без входа. 6 языков. 7 дней бесплатно, затем $9/мес.',
     heroTitle: 'SpellingCity тренируется в одиночку. LexiClash играет весь класс.',
     intro:
-      'VocabularySpellingCity создала обширную библиотеку игр по орфографии и словарному запасу, через которые учащиеся работают один за другим на своих устройствах. Это работает — но это модель для одного пользователя, с входом, в основном платный. LexiClash берет те же пользовательские списки слов и превращает их в живую многопользовательскую игру без входа: игры для всего класса и дуэли 1v1 на сетках в стиле Boggle, анаграммы и колеса, бесплатно, на пяти языках. Практикуйте одни и те же слова; замените отдельные упражнения на конкурентный обзор.',
+      'VocabularySpellingCity создала обширную библиотеку игр по орфографии и словарному запасу, через которые учащиеся работают один за другим на своих устройствах. Это работает — но это модель для одного пользователя, с входом, в основном платный. LexiClash берет те же пользовательские списки слов и превращает их в живую многопользовательскую игру без входа: игры для всего класса и дуэли 1v1 на сетках в стиле Boggle, анаграммы и колеса, на шести языках. Практикуйте одни и те же слова; замените отдельные упражнения на конкурентный обзор.',
     ctaStart: 'Попробуйте LexiClash бесплатно',
     ctaSpelling: 'Тренировка орфографии',
     ctaDuels: 'Дуэли словарного запаса',
@@ -354,15 +354,15 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     compareFootnote:
       'Функции уровня VocabularySpellingCity и цены по состоянию на 2026 — проверьте у поставщика текущие планы Premium.',
     compareRows: [
-      ['Бесплатный уровень (все функции)', '✓ Всё бесплатно', '✗ Premium для большинства игр'],
+      ['Цена для класса', '7 дней бесплатно, затем $9/мес.', 'Бесплатный уровень; Premium для большинства игр'],
       ['Без входа учащегося', '✓ код из 6 символов присоединения', '✗ Учетные записи учащихся'],
       ['Основной формат', 'Живые многопользовательские словесные игры', 'Индивидуальные игры с собственным темпом'],
-      ['Живая многопользовательская игра для всего класса', '✓ Бесплатно, до 50', '✗ Модель отдельных упражнений'],
+      ['Живая многопользовательская игра для всего класса', '✓ До 50', '✗ Модель отдельных упражнений'],
       ['Дуэли 1v1 с парованием учащихся', '✓', '✗'],
       ['Фокус на орфографию + словарный запас', '✓ Суть словесной игры', '✓ Орфография в первую очередь'],
       ['Пользовательские списки слов программы', '✓', '✓'],
       ['6 языков с собственными словарями', '✓ EN/HE/SV/JA/ES/RU', 'Английская орфография в первую очередь'],
-      ['Панель аналитики класса', '✓ Бесплатно', '✓ (Premium)'],
+      ['Панель аналитики класса', '✓ Teacher Pro', '✓ (Premium)'],
       ['Лучший диапазон классов', 'Старшие классы начальной школы → ESL для взрослых', 'Начальные классы, основной акцент'],
       ['Лучше всего для', 'Увлекательные игры на повторение', 'Отдельные упражнения по орфографии'],
       ['Время настройки', 'Менее 60 секунд', 'Создание списка + назначение'],
@@ -378,8 +378,8 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
         desc: 'код из 6 символов присоединения означает отсутствие необходимости в подготовке учетной записи. Каждый ученик может начать играть за секунды, включая тех, кто не зарегистрирован в системе.',
       },
       {
-        title: 'Бесплатно, все функции',
-        desc: 'Большинство игр SpellingCity находятся за платным планом. В LexiClash бесплатно доступны 3 класса до 50 учащихся, а Teacher Pro добавляет неограниченное число классов.',
+        title: 'Один план, и в нём всё',
+        desc: 'Большинство игр SpellingCity находятся за платным планом. У LexiClash один план для учителя со всеми режимами и неограниченным числом классов: 7 дней бесплатно с картой, затем $9 в месяц.',
       },
       {
         title: 'Дуэли 1v1',
@@ -401,7 +401,7 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     faqs: [
       {
         q: 'LexiClash это бесплатная альтернатива VocabularySpellingCity?',
-        a: 'Да — LexiClash полностью бесплатна без платного уровня. VocabularySpellingCity (часть семейства Learning A-Z / Vocabulary A-Z) имеет бесплатный уровень, но большинство игр, ведение записей и управление классом находятся за платной подпиской Premium. LexiClash никогда не запирает функции класса.',
+        a: 'Частично. Ученики всегда играют бесплатно, и обычная многопользовательская комната до 50 игроков тоже бесплатна: без аккаунта и без карты. Инструменты для класса (игры со своими списками, домашние задания, отчёты) бесплатны 7 дней с картой, затем Teacher Pro стоит $9 в месяц, пока вы его не отмените. У VocabularySpellingCity (часть семейства Learning A-Z / Vocabulary A-Z) есть бесплатный уровень, а большинство игр, ведение записей и управление классом входят в платную подписку Premium.',
       },
       {
         q: 'В чем главное отличие?',
@@ -426,14 +426,14 @@ const contentMap: Partial<Record<ComparisonLocale, LocaleContent>> & { en: Local
     ],
     moreTitle: 'Еще сравнения',
     moreCards: [
-      { title: 'LexiClash vs Quizlet', sub: 'Словесные игры vs флешкарты. Бесплатно.' },
+      { title: 'LexiClash vs Quizlet', sub: 'Словесные игры vs флешкарты.' },
       { title: 'LexiClash vs Flocabulary', sub: 'Игра со словами vs просмотр видео' },
       { title: 'Образовательный центр', sub: 'Все словесные игры класса' },
     ],
     finalTitle: 'Попробуйте это перед следующим уроком',
     finalBody:
-      'Загрузите список орфографии на эту неделю, проецируйте код присоединения и дайте всему классу играть одновременно. Никаких входов для подготовки, никакого платного плана Premium, никакой кредитной карты — пять минут чтобы увидеть, будут ли ваши ученики предпочитать живую игру отдельным упражнениям.',
-    finalCta: 'Начать игру класса бесплатно',
+      'Загрузите список орфографии на эту неделю, проецируйте код присоединения и дайте всему классу играть одновременно. Ученикам не нужны аккаунты. Пробную игру можно сыграть до добавления карты, а первые 7 дней с классом бесплатны. Затем $9 в месяц, пока вы не отмените.',
+    finalCta: 'Попробовать игру для класса',
   },
 };
 

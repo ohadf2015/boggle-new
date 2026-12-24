@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Английские словесные игры для класса",
-  "twDescription": "Бесплатные игры английского языка ESL/EFL для класса. Многопользовательские, 6 языков, панель учителя.",
+  "twDescription": "Игры английского языка ESL/EFL для класса, бесплатно для учеников. Многопользовательские, 6 языков, панель учителя.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-en.webp"
   ]

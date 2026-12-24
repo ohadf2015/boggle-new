@@ -119,7 +119,7 @@ export function ProGate({ feature, children, active = true, whileChecking = null
   const paid = useTeacherProCheckout(checkoutSource);
   const polarTrial = useStartTeacherProTrial(t, language, polarTrialPlacement ?? 'reports_teaser');
   // An ended free access window is the teacher's free trial: the server opens a straight
-  // $9 checkout (polarTrialPlan days 0), so the lock must not promise "14 days free".
+  // $9 checkout (polarTrialPlan days 0), so the lock must not promise free days.
   const offerTrial =
     polarTrialPlacement !== undefined &&
     known === true &&

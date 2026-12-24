@@ -33,7 +33,7 @@ interface TeacherProTrialExpiringBannerProps {
 
 /**
  * URGENT variant of the trial-status banner: the last days of a card trial on
- * Teacher HQ (4 or fewer days left, day 10 of 14), pink-toned and dismissible.
+ * Teacher HQ (2 or fewer days left), pink-toned and dismissible.
  *
  * The trial converts to $9/mo on the card they added, so the banner says when,
  * leads with an upgrade CTA to the Pro checkout path, and keeps the Polar

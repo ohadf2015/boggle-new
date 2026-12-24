@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/sv/education/middle-school-word-games#page",
   "name": "Ordspel för högstadiet | Ordförråd",
-  "description": "Gratis ordspel för högstadieklassrum (åk 7–9). Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
+  "description": "Ordspel för högstadieklassrum (åk 7–9), gratis för eleverna. Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.",
   "url": "https://www.lexiclash.live/sv/education/middle-school-word-games",
   "inLanguage": "sv",
   "isPartOf": {
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/sv/education/middle-school-word-games#resource",
   "name": "Ordspel för högstadiet | Ordförråd",
-  "description": "LexiClash är ett gratis webbläsarbaserat ordspel där elever går med i direktsända klassrum med en kod för att tävla i ordletning, ordförrådsutmaningar och realtids multiplayer-spel. Lärare får framstegsspårning och kan ladda upp anpassade ordlistor för alla ämnen. Ingen e-post krävs.",
+  "description": "LexiClash är ett webbläsarbaserat ordspel där elever går med i direktsända klassrum med en kod för att tävla i ordletning, ordförrådsutmaningar och realtids multiplayer-spel. Lärare får framstegsspårning och kan ladda upp anpassade ordlistor för alla ämnen. Eleverna spelar gratis och utan e-post; lärare får 7 dagar gratis med kort, sedan $9 i månaden.",
   "url": "https://www.lexiclash.live/sv/education/middle-school-word-games",
   "inLanguage": "sv",
   "learningResourceType": "Activity",

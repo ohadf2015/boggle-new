@@ -34,7 +34,7 @@ export const TEACHER_ONBOARDING_FUNNEL_EVENTS = {
   assignmentCreated: 'assignment_created',
   /** First student joined (teacher HQ roster 0 → 1). */
   studentJoined: 'student_joined',
-  /** Server-only: Polar granted the 14-day Teacher Pro trial. */
+  /** Server-only: Polar granted the Teacher Pro card trial. */
   trialStarted: 'trial_started',
   /** Server-only: Polar activated the paid Teacher Pro subscription. */
   teacherProUpgraded: 'teacher_pro_upgraded',

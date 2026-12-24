@@ -9,7 +9,7 @@
       "name": "האם LexiClash חינם למורים?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "כן. התוכנית החינמית היא בלי כרטיס אשראי ובלי הגבלת זמן: משחק כיתתי, כל 8 מצבי המשחק, כל שש השפות, בלי פרסומות ובלי חשבונות תלמידים, עד 3 כיתות של 50 תלמידים כל אחת ו-15 משחקי כיתה חיים בחודש. Teacher Pro עולה $9 לחודש ומוסיף ניתוח נתונים לכל כיתה, דוחות התקדמות ל-PDF/CSV וכיתות ללא הגבלה. מתחילים בניסיון חינם של 14 יום: נדרש כרטיס, ואחר כך $9 לחודש אם לא מבטלים."
+        "text": "7 הימים הראשונים חינם. כדי להתחיל נדרש כרטיס, אין חיוב בימי הניסיון, ויום לפני החיוב הראשון נשלח לכם מייל. אחר כך Teacher Pro עולה $9 לחודש עד שמבטלים. הוא כולל משחק כיתתי, את כל 8 מצבי המשחק, את כל שש השפות, כיתות ללא הגבלה, שיעורי בית, ניתוח נתונים לכל כיתה ודוחות התקדמות ל-PDF/CSV, בלי פרסומות ובלי חשבונות תלמידים. תלמידים תמיד משחקים בחינם, ואפשר לשחק משחק כיתה לדוגמה עוד לפני שמוסיפים כרטיס."
       }
     },
     {
@@ -41,7 +41,7 @@
       "name": "איך מתחילים את הניסיון או מקבלים תוכנית בית ספר?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "הירשמו כמורה כדי להתחיל ניסיון Teacher Pro של 14 יום משלכם. רוצים את LexiClash לכל בית הספר או לצוות המקצוע? מלאו בטופס שבעמוד הזה את התפקיד שלכם, את שם בית הספר וכמה מורים צריכים Pro, ונחזור אליכם עם הצעת מחיר ($49 למורה לשנה, מ-5 מורים ומעלה, בחשבונית או בהזמנת רכש)."
+        "text": "הירשמו כמורים והוסיפו כרטיס כדי להתחיל 7 ימים חינם של Teacher Pro (אחר כך $9 לחודש, ביטול בכל עת). רוצים את LexiClash לכל בית הספר או לצוות המקצוע? מלאו בטופס שבעמוד הזה את התפקיד שלכם, את שם בית הספר וכמה מורים צריכים Pro, ונחזור אליכם עם הצעת מחיר ($49 למורה לשנה, מ-5 מורים ומעלה, בחשבונית או בהזמנת רכש)."
       }
     },
     {
@@ -49,7 +49,7 @@
       "name": "במה זה שונה מ-Kahoot, Gimkit או Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "אלה כלי חידונים/כרטיסיות שמתמקדים באנגלית. LexiClash הוא משחק בניית מילים (לא שאלות סגורות), תומך בשש שפות כולל עברית מימין לשמאל, מתאים לכיתה שלמה של עד 50 תלמידים בחינם, עם 8 מצבי משחק חיים."
+        "text": "אלה כלי חידונים/כרטיסיות שמתמקדים באנגלית. LexiClash הוא משחק בניית מילים (לא שאלות סגורות), תומך בשש שפות כולל עברית מימין לשמאל, מתאים לכיתה שלמה של עד 50 תלמידים, עם 8 מצבי משחק חיים."
       }
     },
     {
@@ -85,7 +85,7 @@
   "@id": "https://www.lexiclash.live/he/education#org",
   "name": "LexiClash Education",
   "url": "https://www.lexiclash.live/he/education",
-  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Free tier for teachers: 3 classes of up to 50 students. Teacher Pro $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
+  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Students play free. Teachers get 7 days free with a card, then Teacher Pro is $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
   "audience": {
     "@type": "EducationalAudience",
     "educationalRole": "teacher"
@@ -100,15 +100,6 @@
   "offers": [
     {
       "@type": "Offer",
-      "name": "Teacher Free",
-      "price": 0,
-      "priceCurrency": "USD",
-      "category": "free",
-      "description": "Free tier for individual teachers, with no expiry: 3 classrooms of up to 50 students, custom word lists, live classroom games",
-      "availability": "https://schema.org/InStock"
-    },
-    {
-      "@type": "Offer",
       "name": "Teacher Pro",
       "price": 9,
       "priceCurrency": "USD",
@@ -119,7 +110,7 @@
         "unitText": "month"
       },
       "category": "paid",
-      "description": "Unlimited classrooms plus progress analytics, miss-gap homework and reteach tools",
+      "description": "Free for the first 7 days (card required), then $9/month until cancelled. Unlimited classrooms, live class games, progress analytics, miss-gap homework and reteach tools",
       "availability": "https://schema.org/InStock"
     },
     {

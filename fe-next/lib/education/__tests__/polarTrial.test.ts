@@ -79,10 +79,10 @@ describe('polarTrialChipUpgrade', () => {
 });
 
 describe('isPolarTrialDay10Expiring', () => {
-  it('is true from day 10 (4 days left) through today, false before and when unknown', () => {
-    expect(isPolarTrialDay10Expiring(4)).toBe(true);
+  it('is true from 2 days left through today, false before and when unknown', () => {
+    expect(isPolarTrialDay10Expiring(2)).toBe(true);
     expect(isPolarTrialDay10Expiring(0)).toBe(true);
-    expect(isPolarTrialDay10Expiring(5)).toBe(false);
+    expect(isPolarTrialDay10Expiring(3)).toBe(false);
     expect(isPolarTrialDay10Expiring(null)).toBe(false);
   });
 });

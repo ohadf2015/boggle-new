@@ -30,7 +30,7 @@ const contactSeoContent: Record<string, {
       'Feature suggestions reviewed weekly — popular requests make it onto the public roadmap',
       'Partnership inquiries welcome — game portals, education platforms, language-learning apps, content creators',
       'Press and media contact for interviews, reviews, screenshots, and brand assets',
-      'School and classroom inquiries — we offer free educator accounts and bulk word-list customization',
+      'School and classroom inquiries — ask us about a school quote or help with bulk word lists',
       'Available in English, Hebrew, Swedish, Japanese, Spanish, and Russian — write in any language we support',
       'Privacy and data deletion requests handled within 30 days per GDPR and CCPA requirements',
     ],
@@ -58,7 +58,7 @@ const contactSeoContent: Record<string, {
       {
         question: 'Can teachers, schools, or libraries use LexiClash for classroom programs?',
         answer:
-          'Yes. LexiClash is used in classrooms for vocabulary expansion, ESL practice, and friendly competitive learning. We offer free educator accounts with custom word lists, no ads, and a quiet leaderboard for student groups. Contact us with your school or program name and we will set you up — there is no paid tier required.',
+          'Yes. LexiClash is used in classrooms for vocabulary expansion, ESL practice, and friendly competitive learning. Students play free. Teachers get custom word lists, class games and reports with no ads: 7 days free with a card, then Teacher Pro is $9 a month, cancel anytime. Contact us with your school or program name for a school quote.',
       },
       {
         question: 'How do I delete my LexiClash account and all associated data?',
@@ -108,7 +108,7 @@ const contactSeoContent: Record<string, {
       'Предложения о функциях рассматриваются еженедельно — популярные запросы попадают на общественную дорожную карту',
       'Запросы партнерства приветствуются — игровые порталы, образовательные платформы, приложения для изучения языков, создатели контента',
       'Контакт для прессы и СМИ для интервью, рецензий, скриншотов и материалов бренда',
-      'Запросы школ и классов — мы предлагаем бесплатные учетные записи преподавателей и настройку списков слов',
+      'Запросы школ и классов — спросите нас о цене для школы или о помощи со списками слов',
       'Доступно на английском, иврите, шведском, японском, испанском и русском языках — напишите на любом поддерживаемом языке',
       'Запросы на удаление данных обрабатываются в течение 30 дней в соответствии с требованиями GDPR и CCPA',
     ],
@@ -131,7 +131,7 @@ const contactSeoContent: Record<string, {
       },
       {
         question: 'Могут ли учителя, школы или библиотеки использовать LexiClash для школьных программ?',
-        answer: 'Да. LexiClash используется в классах для расширения словарного запаса, практики английского как иностранного и дружеского конкурентного обучения. Мы предлагаем бесплатные учетные записи преподавателей с собственными списками слов и без рекламы.',
+        answer: 'Да. LexiClash используется в классах для расширения словарного запаса, практики английского как иностранного и дружеского конкурентного обучения. Ученики играют бесплатно. Учитель получает свои списки слов, игры с классом и отчёты без рекламы: 7 дней бесплатно с картой, затем Teacher Pro стоит $9 в месяц, отменить можно в любой момент.',
       },
       {
         question: 'Как удалить свою учетную запись LexiClash и все связанные данные?',

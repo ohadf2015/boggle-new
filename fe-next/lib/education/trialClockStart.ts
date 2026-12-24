@@ -39,9 +39,3 @@ export function planTrialClockStart(row: TrialClockRow, nowMs: number): TrialClo
     ],
   };
 }
-
-/** Just the once-only marker, for a teacher whose restart went to the card trial instead. */
-export function markFirstGameRestart(row: TrialClockRow): Pick<TrialClockRow, 'trial_reminders_sent'> | null {
-  if (hasFirstGameRestart(row)) return null;
-  return { trial_reminders_sent: [...(row.trial_reminders_sent ?? []), FIRST_GAME_RESTART_MARK] };
-}

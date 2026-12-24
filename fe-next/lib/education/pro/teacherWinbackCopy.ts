@@ -1,3 +1,4 @@
+import { TEACHER_PRO_TRIAL_DAYS as D } from '@/lib/education/pro/trialDays';
 import { TRIAL_COPY_RTL, resultsTrialCopy, trialCopyBase } from '@/lib/education/pro/trialCtaCopy';
 
 export type TeacherWinbackCopy = {
@@ -11,12 +12,12 @@ export type TeacherWinbackCopy = {
 };
 
 const COPY: Record<string, Pick<TeacherWinbackCopy, 'cta' | 'dismiss'>> = {
-  en: { cta: 'Start 14-day free trial', dismiss: 'Not now' },
-  he: { cta: 'התחילו 14 יום בחינם', dismiss: 'לא עכשיו' },
-  es: { cta: 'Empieza 14 días gratis', dismiss: 'Ahora no' },
-  sv: { cta: 'Starta 14 dagars gratis provperiod', dismiss: 'Inte nu' },
-  ja: { cta: '14日間の無料トライアルを開始', dismiss: '今はしない' },
-  ru: { cta: 'Начать 14 дней бесплатно', dismiss: 'Не сейчас' },
+  en: { cta: `Start ${D}-day free trial`, dismiss: 'Not now' },
+  he: { cta: `התחילו ${D} ימים בחינם`, dismiss: 'לא עכשיו' },
+  es: { cta: `Empieza ${D} días gratis`, dismiss: 'Ahora no' },
+  sv: { cta: `Starta ${D} dagars gratis provperiod`, dismiss: 'Inte nu' },
+  ja: { cta: `${D}日間の無料トライアルを開始`, dismiss: '今はしない' },
+  ru: { cta: `Начать ${D} дней бесплатно`, dismiss: 'Не сейчас' },
 };
 
 export function teacherWinbackCopy(locale: string): TeacherWinbackCopy {

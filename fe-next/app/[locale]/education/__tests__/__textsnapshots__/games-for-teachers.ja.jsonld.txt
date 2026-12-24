@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/ja/education/games-for-teachers#page",
   "name": "無料単語ゲーム — 先生向け、準備なし | LexiClash",
-  "description": "教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。無料で始められる。",
+  "description": "教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。7日間無料、その後は月$9。",
   "url": "https://www.lexiclash.live/ja/education/games-for-teachers",
   "inLanguage": "ja",
   "isPartOf": {
@@ -38,7 +38,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "無料単語ゲーム",
+      "name": "先生向け単語ゲーム",
       "item": "https://www.lexiclash.live/ja/education/games-for-teachers"
     }
   ]
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/ja/education/games-for-teachers#resource",
   "name": "無料単語ゲーム — 先生向け、準備なし | LexiClash",
-  "description": "LexiClash Educationでクラスを作り、6文字の参加コードを共有します。生徒はChromebook、スマホ、タブレットのブラウザで遊べます。アプリも生徒アカウントも不要です。自分の単語リストを使えます。1ラウンドは2〜10分で、ウォームアップ、休憩、代授業に向きます。無料プランは3クラス・各50人までです。",
+  "description": "LexiClash Educationでクラスを作り、6文字の参加コードを共有します。生徒はChromebook、スマホ、タブレットのブラウザで遊べます。アプリも生徒アカウントも不要です。自分の単語リストを使えます。1ラウンドは2〜10分で、ウォームアップ、休憩、代授業に向きます。先生はカード登録で7日間無料、その後は月$9です。",
   "url": "https://www.lexiclash.live/ja/education/games-for-teachers",
   "inLanguage": "ja",
   "learningResourceType": "Activity",
@@ -99,7 +99,7 @@
       "name": "準備時間はどのくらい必要ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ゼロです。無料アカウントを作成し、語彙リストを選択またはアップロードし、生徒とリンクまたはコードを共有してプレイを開始します。レッスン計画、ワークシート、または教材の準備は不要です。ゲームはChromebook、タブレット、携帯電話で動作します。"
+        "text": "ゼロです。アカウントを作成して7日間の無料期間を始め、語彙リストを選択またはアップロードし、生徒とリンクまたはコードを共有してプレイを開始します。レッスン計画、ワークシート、または教材の準備は不要です。ゲームはChromebook、タブレット、携帯電話で動作します。"
       }
     },
     {
@@ -142,7 +142,7 @@
   "@type": "Course",
   "@id": "https://www.lexiclash.live/ja/education/games-for-teachers#course",
   "name": "無料単語ゲーム — 先生向け、準備なし | LexiClash",
-  "description": "教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。無料で始められる。",
+  "description": "教室向けの無料ゲーム。準備なし、あなたのリスト、進度追跡。5分、休憩、代講。7日間無料、その後は月$9。",
   "url": "https://www.lexiclash.live/ja/education/games-for-teachers",
   "provider": {
     "@type": "Organization",
@@ -153,7 +153,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

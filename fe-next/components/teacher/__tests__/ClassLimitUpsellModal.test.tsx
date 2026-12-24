@@ -143,7 +143,7 @@ describe('ClassLimitUpsellModal', () => {
     expect(goToPolarCheckout).toHaveBeenCalledWith('https://polar.example/checkout');
   });
 
-  it('still offers the 14-day trial after the free access window ended', async () => {
+  it('still offers the 7-day trial after the free access window ended', async () => {
     mockUseTeacherPro.mockReturnValue({
       hasPro: false,
       loading: false,

@@ -13,6 +13,11 @@ export function isCancelReason(value: unknown): value is CancelReason {
   return typeof value === 'string' && (CANCEL_REASONS as readonly string[]).includes(value);
 }
 
+/** subscription_events.event_type of a message from the trial page's feedback box. */
+export const TRIAL_FEEDBACK_EVENT = 'teacher_trial_feedback';
+export const TRIAL_FEEDBACK_MAX = 1000;
+export const TRIAL_FEEDBACK_PER_DAY = 5;
+
 export type RetentionOfferKind = 'pause' | 'discount';
 
 /** `iso` + `months` in the UTC calendar, clamping day-of-month overflow (Jan 31 + 1mo → Feb 28). */

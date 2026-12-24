@@ -4,7 +4,7 @@
  *
  * The test ensures:
  * - Price is sourced from TEACHER_PRO_PRICE_USD, never hardcoded
- * - Free tier limits match FREE_TIER_LIMITS constants
+ * - The table has one Pro column: no free plan is sold, so no FREE_TIER_LIMITS cap shows
  * - All text uses t() for i18n
  * - Link to /teacher/upgrade (Polar checkout) is present
  */
@@ -47,20 +47,25 @@ describe('ProFramingSection', () => {
     expect(note.textContent).not.toMatch(/[{}]/);
   });
 
-  it('names the free limits in the Free column, from FREE_TIER_LIMITS', () => {
+  it('sells no free plan: one Pro column, without the old free caps', () => {
     renderComponent();
-    // Built from the constants, not typed here: if the caps move and the table stops
-    // reading them, this fails instead of quietly advertising the old numbers.
-    const free = (id: string) => within(screen.getByTestId(`plan-row-${id}`)).getAllByRole('cell')[0];
-    expect(free('classes').textContent).toBe(String(FREE_TIER_LIMITS.classes));
-    expect(free('students').textContent).toBe(String(FREE_TIER_LIMITS.studentsPerClass));
-    expect(free('assignments').textContent).toBe(String(FREE_TIER_LIMITS.assignmentsPerClass));
+    // New teachers have no free plan, so the table shows only what Teacher Pro includes.
+    for (const [id, oldCap] of [
+      ['classes', FREE_TIER_LIMITS.classes],
+      ['students', FREE_TIER_LIMITS.studentsPerClass],
+      ['assignments', FREE_TIER_LIMITS.assignmentsPerClass],
+    ] as const) {
+      const cells = within(screen.getByTestId(`plan-row-${id}`)).getAllByRole('cell');
+      expect(cells).toHaveLength(1);
+      expect(cells[0].textContent).toBe(en.teacher.subscription.matrix.unlimited);
+      expect(cells[0].textContent).not.toBe(String(oldCap));
+    }
+    expect(within(screen.getByTestId('plan-table')).queryByText('$0')).toBeNull();
   });
 
   it('Pro lifts the class roster cap, while the live game cap note stays on the page', () => {
     renderComponent();
-    const [freeCell, pro] = within(screen.getByTestId('plan-row-students')).getAllByRole('cell');
-    expect(freeCell.textContent).toBe(String(FREE_TIER_LIMITS.studentsPerClass));
+    const [pro] = within(screen.getByTestId('plan-row-students')).getAllByRole('cell');
     expect(pro.textContent).toBe(en.teacher.subscription.matrix.unlimited);
     expect(screen.queryByText(en.eg6Land.pro.rosterPro)).toBeNull();
   });
@@ -71,10 +76,9 @@ describe('ProFramingSection', () => {
     expect(analytics).toHaveLength(1);
   });
 
-  it('marks analytics as Pro-only: a dash for Free, a check for Pro', () => {
+  it('marks analytics as included in Pro', () => {
     renderComponent();
-    const [free, pro] = within(screen.getByTestId('plan-row-analytics')).getAllByRole('cell');
-    expect(free.textContent).toContain(en.teacher.subscription.matrix.notIncluded);
+    const [pro] = within(screen.getByTestId('plan-row-analytics')).getAllByRole('cell');
     expect(pro.textContent).toContain(en.teacher.subscription.matrix.included);
   });
 

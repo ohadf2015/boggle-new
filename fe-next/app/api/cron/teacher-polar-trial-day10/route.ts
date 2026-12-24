@@ -1,19 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { noticesStillCounted, POLAR_FIRST_GAME_RESTART_EVENT } from '@/lib/education/polarTrialFirstGame';
 import { isAuthorizedCronRequest } from '@/lib/cronAuth';
 import logger from '@/utils/logger';
 import { getSupabaseAdmin } from '@/lib/email';
 import { sendEmail } from '@/lib/email/send';
-import { teacherPolarTrialDay10 } from '@/lib/email/templates/teacherPolarTrialDay10';
 import { teacherPolarTrialDayBefore } from '@/lib/email/templates/teacherPolarTrialDayBefore';
 import { teacherPolarTrialCanceledEnding } from '@/lib/email/templates/teacherPolarTrialCanceledEnding';
 import {
   POLAR_TRIAL_DAY_BEFORE_BUCKET,
+  noticeCoversCharge,
   pickPolarTrialDayBefore,
 } from '@/lib/education/polarTrialDayBefore';
 import {
   POLAR_TRIAL_DAY10_BUCKET,
-  pickPolarTrialDay10Nudge,
+  pickPolarTrialCanceledNote,
 } from '@/lib/education/polarTrialDay10';
 import { polarTrialDaysLeft } from '@/lib/education/polarTrial';
 import type { TeacherLocale } from '@/lib/education/types';
@@ -25,21 +24,21 @@ import {
   recordTeacherTrialFunnelStep,
   TEACHER_TRIAL_EXPIRING_EVENT,
 } from '@/lib/education/teacherTrialFunnel';
+import { freePlanKeepers } from '@/lib/education/teacherPlanAccessServer';
 import { captureApiError } from '@/utils/sentry';
 import { withCronLock } from '@/backend/redis/locking';
 
 /**
  * POST /api/cron/teacher-polar-trial-day10
  *
- * Daily: email teachers on a live Polar 14-day Teacher Pro trial once they
- * hit day 10 (4 days remaining), linking at /teacher/upgrade (Polar checkout).
- * The same run sends the day-before notice: the trial converts to $9/mo on the
- * card they added, so in the last 36 hours they hear when, how much, and how to
- * cancel. That notice wins over a not-yet-sent day-10 email (one email a run).
- * Distinct from /api/cron/teacher-trial-reminders (access-trial clock).
+ * Hourly: the emails about the end of a live card trial of Teacher Pro.
+ *   Not cancelled: one notice in the last 24 hours before the charge, with the date, the
+ *   amount and a link that cancels in one tap.
+ *   Cancelled: one note that nothing will be charged and when Pro ends.
+ * Distinct from /api/cron/teacher-trial-reminders (the old no-card access window).
  *
- * Idempotency: subscription_events.event_type = 'polar_trial_day10_sent'
- * (day-10) and 'polar_trial_day_before_sent' (day-before).
+ * Idempotency: subscription_events.event_type = 'polar_trial_day_before_sent' (once per
+ * charge date) and 'polar_trial_day10_sent' (the cancelled note, once).
  * `?dry=1` plans and sends nothing.
  */
 
@@ -97,25 +96,18 @@ export async function POST(request: NextRequest) {
 
       const { data: sentRows, error: sentError } = await supabase
         .from('subscription_events')
-        .select('user_id, event_type, created_at')
-        .in('event_type', [DAY10_EVENT, DAY_BEFORE_EVENT, POLAR_FIRST_GAME_RESTART_EVENT])
+        .select('user_id, event_type, payload')
+        .in('event_type', [DAY10_EVENT, DAY_BEFORE_EVENT])
         .in('user_id', userIds);
       if (sentError) throw new Error(`subscription_events select failed: ${sentError.message}`);
-      type SentRow = { user_id: string | null; event_type: string; created_at?: string | null };
-      const allRows = (sentRows ?? []) as SentRow[];
-      // A trial that restarted at the first class game has a new charge date: notices sent
-      // for the old date do not count, so the day-before notice always precedes the charge.
-      const restartAtByUser = new Map<string, string>();
-      for (const r of allRows) {
-        if (r.event_type !== POLAR_FIRST_GAME_RESTART_EVENT || !r.user_id || !r.created_at) continue;
-        const prev = restartAtByUser.get(r.user_id);
-        if (!prev || r.created_at > prev) restartAtByUser.set(r.user_id, r.created_at);
-      }
-      const sentDay10 = new Set<string>();
+      type SentRow = { user_id: string | null; event_type: string; payload?: { charge_at?: unknown } | null };
+      const chargeAtByUser = new Map(subs.map((s) => [s.user_id, s.current_period_end]));
+      const sentCanceledNote = new Set<string>();
       const sentDayBefore = new Set<string>();
-      for (const r of noticesStillCounted(allRows.filter((x) => x.event_type !== POLAR_FIRST_GAME_RESTART_EVENT), restartAtByUser)) {
+      for (const r of (sentRows ?? []) as SentRow[]) {
         if (!r.user_id) continue;
-        (r.event_type === DAY_BEFORE_EVENT ? sentDayBefore : sentDay10).add(r.user_id);
+        if (r.event_type !== DAY_BEFORE_EVENT) sentCanceledNote.add(r.user_id);
+        else if (noticeCoversCharge(r.payload, chargeAtByUser.get(r.user_id) ?? null)) sentDayBefore.add(r.user_id);
       }
 
       const { data: accessData, error: accessError } = await supabase
@@ -149,7 +141,7 @@ export async function POST(request: NextRequest) {
         const emailKey = access.email.trim().toLowerCase();
         if (seenEmail.has(emailKey)) continue;
         const alreadySent = [
-          ...(sentDay10.has(sub.user_id) ? [POLAR_TRIAL_DAY10_BUCKET] : []),
+          ...(sentCanceledNote.has(sub.user_id) ? [POLAR_TRIAL_DAY10_BUCKET] : []),
           ...(sentDayBefore.has(sub.user_id) ? [POLAR_TRIAL_DAY_BEFORE_BUCKET] : []),
         ];
         const signals = {
@@ -161,11 +153,8 @@ export async function POST(request: NextRequest) {
           alreadySent,
           nowMs: now,
         };
-        const dayBefore = pickPolarTrialDayBefore(signals);
-        // Inside the last 36 hours the day-before notice is the one email; a late day-10 would repeat it.
-        const inFinalWindow = dayBefore !== null || alreadySent.includes(POLAR_TRIAL_DAY_BEFORE_BUCKET);
-        // A teacher who cancelled gets the day-10 slot as a no-charge "Pro ends on" note, never a charge notice.
-        const bucket: Bucket | null = dayBefore ?? (inFinalWindow ? null : pickPolarTrialDay10Nudge(signals));
+        // Never both: the charge notice skips a cancelled trial, the note needs one.
+        const bucket: Bucket | null = pickPolarTrialDayBefore(signals) ?? pickPolarTrialCanceledNote(signals);
         if (!bucket) {
           if (alreadySent.length) seenEmail.add(emailKey);
           continue;
@@ -177,7 +166,7 @@ export async function POST(request: NextRequest) {
       }
 
       logger.log(
-        `[Polar Day10] ${due.length} teachers due a Polar trial day-10 nudge${dry ? ' (dry run)' : ''}`,
+        `[Polar Day10] ${due.length} teachers due an email about the end of their trial${dry ? ' (dry run)' : ''}`,
       );
 
       if (dry) {
@@ -195,40 +184,46 @@ export async function POST(request: NextRequest) {
         };
       }
 
+      const keepers = await freePlanKeepers(supabase, due.map((d) => d.sub.user_id));
       let sent = 0;
       let failed = 0;
       for (const { sub, access, daysLeft, bucket } of due) {
         const locale = asLocale(access.locale);
         const isDayBefore = bucket === POLAR_TRIAL_DAY_BEFORE_BUCKET;
-        const cancelled = sub.cancel_at_period_end === true;
-        const tpl = cancelled
-          ? teacherPolarTrialCanceledEnding({ full_name: access.full_name || 'Teacher', locale, endsAt: sub.current_period_end! })
-          : isDayBefore
-          ? teacherPolarTrialDayBefore({
+        const tpl = isDayBefore
+          ? teacherPolarTrialDayBefore({ full_name: access.full_name || 'Teacher', locale, chargeAt: sub.current_period_end! })
+          : teacherPolarTrialCanceledEnding({
               full_name: access.full_name || 'Teacher',
               locale,
-              chargeAt: sub.current_period_end!,
-            })
-          : teacherPolarTrialDay10({
-              full_name: access.full_name || 'Teacher',
-              locale,
-              trialExpiresAt: sub.current_period_end!,
-              daysLeft,
+              endsAt: sub.current_period_end!,
+              keepsFreePlan: keepers === null || keepers.has(sub.user_id),
             });
-        const result = await sendEmail({ to: access.email, subject: tpl.subject, html: tpl.html, stream: 'lifecycle' });
+        // The ledger row goes in first: this runs every hour, so an email that was sent but
+        // not recorded would be sent again every hour until the charge.
+        const { data: claim, error: markError } = await supabase
+          .from('subscription_events')
+          .insert({
+            user_id: sub.user_id,
+            event_type: isDayBefore ? DAY_BEFORE_EVENT : DAY10_EVENT,
+            subscription_id: null,
+            payload: { bucket: isDayBefore ? bucket : 'canceled-ending', days_left: daysLeft, charge_at: isDayBefore ? sub.current_period_end : null },
+          })
+          .select('id')
+          .single();
+        if (markError || !claim) {
+          failed++;
+          logger.error(`[Polar Day10] could not record the email for ${sub.user_id}, not sending yet: ${markError?.message ?? 'no row'}`);
+          continue;
+        }
+        // A charge is about money on their card, so it goes out as account mail, not as a nudge.
+        const result = await sendEmail({ to: access.email, subject: tpl.subject, html: tpl.html, stream: isDayBefore ? 'transactional' : 'lifecycle' });
         if (!result.ok) {
           failed++;
           logger.error(`[Polar Day10] send failed for ${sub.user_id}: ${result.error}`);
+          // Give the slot back so the next hourly run tries again.
+          const { error: releaseError } = await supabase.from('subscription_events').delete().eq('id', (claim as { id: string }).id);
+          if (releaseError) logger.error(`[Polar Day10] could not release the slot for ${sub.user_id}: ${releaseError.message}`);
           continue;
-        }
-        const { error: markError } = await supabase.from('subscription_events').insert({
-          user_id: sub.user_id,
-          event_type: isDayBefore ? DAY_BEFORE_EVENT : DAY10_EVENT,
-          subscription_id: null,
-          payload: { bucket: cancelled ? 'canceled-ending' : bucket, days_left: daysLeft },
-        });
-        if (markError) {
-          logger.error(`[Polar Day10] sent to ${sub.user_id} but could not mark it: ${markError.message}`);
         }
         // Durable funnel step: the trial entered its expiring window (the notice
         // above is the proof). Deduped per teacher per day — the send ledger
@@ -240,7 +235,7 @@ export async function POST(request: NextRequest) {
           dedupe: { withinMs: 24 * 60 * 60 * 1000 },
         });
         try {
-          if (!isDayBefore) captureProFunnelServerEvent(buildPolarTrialDay10SentEvent(sub.user_id, daysLeft, cancelled ? 'canceled-ending' : 'day10'));
+          if (!isDayBefore) captureProFunnelServerEvent(buildPolarTrialDay10SentEvent(sub.user_id, daysLeft, 'canceled-ending'));
         } catch {
           /* analytics must never block the send ledger */
         }
@@ -263,7 +258,7 @@ export async function POST(request: NextRequest) {
       '/api/cron/teacher-polar-trial-day10',
       { method: 'POST', statusCode: 500 },
     );
-    return NextResponse.json({ error: 'Failed to send Polar trial day-10 nudges' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to send the end-of-trial emails' }, { status: 500 });
   }
 }
 

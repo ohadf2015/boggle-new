@@ -2,22 +2,22 @@ import type { HelpLocaleContent } from '../helpTypes';
 
 export const svA: HelpLocaleContent = {
   'create-teacher-account': {
-    title: 'Skapa ditt gratis lärarkonto',
-    summary: 'Registrera dig med Google eller en engångslänk via mejl, bli godkänd direkt och hamna i Lärarbasen. Ungefär en minut, inget kort.',
+    title: 'Skapa ditt lärarkonto',
+    summary: 'Registrera dig med Google eller en engångslänk via mejl, bli godkänd direkt och spela ett klasspel på prov. Ungefär en minut, och inget kort för att registrera dig.',
     keywords: 'registrera, skapa konto, logga in, konto, lärarbehörighet, godkännande, lösenord, google, inloggningslänk',
     blocks: [
-      { t: 'p', text: 'Eleverna behöver aldrig ett konto. Det gör du, så att dina klasser, ordlistor och resultat sparas på ett ställe. Det är gratis, och gratisplanen har inget slutdatum.' },
+      { t: 'p', text: 'Eleverna behöver aldrig ett konto. Det gör du, så att dina klasser, ordlistor och resultat sparas på ett ställe. Kontot är gratis. Din egen klass öppnas med {trialDays} gratisdagar av Teacher Pro.' },
       {
         t: 'steps',
         items: [
           { title: 'Öppna lärarregistreringen', body: 'Gå till [Lärarbasen](app:/teacher) och välj [[education.access.auth_required_cta]]. Har du redan ett LexiClash-konto väljer du [[education.access.auth_signin_cta]] i stället.' },
           { title: 'Välj hur du loggar in', body: '[[auth.continueWithGoogle]] går snabbast. Föredrar du mejl? Skriv din skoladress så skickar vi en engångslänk, så du slipper komma ihåg ett lösenord. Du kan fortfarande välja [[auth.magicLink.usePassword]].', shot: 'teacher-signup' },
           { title: 'Bli godkänd', body: 'Lärarbehörigheten godkänns direkt. Ingen kö, och ingen ringer upp dig.' },
-          { title: 'Möt Lärarbasen', body: 'Du hamnar på [[teacher.nav.play]] med ett spel redo att starta. Menyn vid sidan (eller längst ner på mobilen) innehåller [[teacher.nav.classes]], [[teacher.nav.lessons]], [[teacher.nav.reports]] och [[teacher.nav.me]].', shot: 'hq-overview' },
+          { title: 'Möt Lärarbasen', body: 'Först får du ett klasspel att prova. När gratisdagarna är igång hamnar du på [[teacher.nav.play]] med ett spel redo att starta. Menyn vid sidan (eller längst ner på mobilen) innehåller [[teacher.nav.classes]], [[teacher.nav.lessons]], [[teacher.nav.reports]] och [[teacher.nav.me]].', shot: 'hq-overview' },
         ],
       },
       { t: 'tip', text: 'Du behöver inte förbereda något inför ditt första spel. Tryck på [[teacher.playNow.goLive]] så skapar LexiClash en klass åt dig medan koden dyker upp på tavlan.' },
-      { t: 'pro', text: 'Gratisplanen räcker till {classes} klasser med upp till {students} elever i varje. Teacher Pro är frivilligt och blir aktuellt först när du har fler grupper eller vill ha mer detaljerade rapporter.' },
+      { t: 'pro', text: 'För att spela med din egen klass startar du Teacher Pro: lägg till ett kort, få {trialDays} dagar gratis och betala sedan {price} i månaden tills du säger upp. Vi mejlar dig dagen före första debiteringen. Eleverna spelar alltid gratis.' },
     ],
   },
   'create-a-class': {
@@ -36,7 +36,7 @@ export const svA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Klassens språk spelar roll: det är språket klassen spelar på. En spanskklass spelar med spanska ord även om din egen skärm är på svenska.' },
-      { t: 'pro', text: 'Gratisplanen: upp till {classes} klasser med upp till {students} elever i varje. Teacher Pro tar bort båda gränserna.' },
+      { t: 'pro', text: 'Teacher Pro räcker till alla dina klasser och elever, utan gräns. De första {trialDays} dagarna är gratis med kort, sedan kostar det {price} i månaden.' },
     ],
   },
   'start-a-live-game': {
@@ -136,7 +136,7 @@ export const svA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'För att se vem som är klar öppnar du [[teacher.dashboard.tools]] och sedan [[eduHq.tools.assignments]]. Uppgifterna sorteras i aktiva, försenade och klara.' },
-      { t: 'pro', text: 'Gratisplanen: {assignments} uppgifter per klass. Med Teacher Pro är det obegränsat.' },
+      { t: 'pro', text: 'Läxor ingår i Teacher Pro, utan gräns för antalet uppgifter.' },
     ],
   },
 };

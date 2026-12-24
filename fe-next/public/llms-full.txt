@@ -98,7 +98,7 @@ Hebrew is a unique differentiator — very few word games support Hebrew nativel
 ## Frequently Asked Questions
 
 **Q: Is LexiClash free?**
-A: Yes — all game modes (singleplayer, multiplayer, daily challenges, adventure mode) are free, with no ads shown to students. LexiClash Education has a free tier for teachers (up to 3 classrooms of 50 students each, no credit card) and an optional Teacher Pro plan at $9/month for unlimited classrooms, class-wide analytics, and printable reports.
+A: Yes — all game modes (singleplayer, multiplayer, daily challenges, adventure mode) are free, with no ads shown to students. To use LexiClash with a class, a teacher adds a card and gets 7 free days, then Teacher Pro is $9/month until cancelled (unlimited classrooms, class-wide analytics, printable reports). Teachers can play a sample class game without a card, and students always play free.
 
 **Q: Do I need to create an account?**
 A: No. You can play as a guest. Creating an account (via Google Sign-In or magic link) lets you save progress, track statistics, appear on leaderboards, and sync across devices.
@@ -161,7 +161,7 @@ A: Real-time simultaneous play (not turn-based like Scrabble), no download neede
 - Education Hub: https://www.lexiclash.live/en/education
 - Vocabulary Duels (1v1 student battles): https://www.lexiclash.live/en/education/duels
 - Live Classroom Game (whole-class multiplayer): https://www.lexiclash.live/en/education/classroom-game
-- Free Classroom Vocabulary Games: https://www.lexiclash.live/en/education/vocabulary-games-classroom
+- Classroom Vocabulary Games: https://www.lexiclash.live/en/education/vocabulary-games-classroom
 - ESL Word Games (English learners): https://www.lexiclash.live/en/education/esl-word-games
 - English Games for Elementary: https://www.lexiclash.live/en/education/english-games-elementary
 - English Games for Middle School: https://www.lexiclash.live/en/education/english-games-middle-school
@@ -179,10 +179,10 @@ A: Real-time simultaneous play (not turn-based like Scrabble), no download neede
 - First-Day-of-School Icebreakers: https://www.lexiclash.live/en/education/first-day-of-school-icebreakers
 - Early Finishers Activities: https://www.lexiclash.live/en/education/early-finishers-activities
 - Word Games for Middle School: https://www.lexiclash.live/en/education/middle-school-word-games
-- Boggle for the Classroom (whole-class Boggle round, projector + join code, up to 50 students per class on the free plan): https://www.lexiclash.live/en/education/boggle-for-the-classroom
+- Boggle for the Classroom (whole-class Boggle round, projector + join code, up to 50 students in one live game): https://www.lexiclash.live/en/education/boggle-for-the-classroom
 - Boggle for Kids (ages 6+, grown-up-hosted games, kids join with a code — no kid accounts): https://www.lexiclash.live/en/education/boggle-for-kids
 
-LexiClash Education turns word games into a classroom learning tool. Free, browser-based, no downloads, students don't need accounts. Designed for vocabulary review, ESL/EFL practice, spelling competitions, and end-of-lesson brain breaks.
+LexiClash Education turns word games into a classroom learning tool. Browser-based, no downloads, students don't need accounts and always play free. Teachers get 7 free days with a card, then Teacher Pro is $9/month. Designed for vocabulary review, ESL/EFL practice, spelling competitions, and end-of-lesson brain breaks.
 
 Teacher features:
 - Build custom word lists from your curriculum or import pre-built lists
@@ -262,7 +262,7 @@ LexiClash is a family-friendly word game suitable for all ages (6+). Consider re
 | **Scrabble alternative** | Real-time simultaneous play, not turn-based |
 | **Language learning** | Practice vocabulary in 6 languages |
 | **Brain training** | Cognitive benefits: vocabulary, processing speed, pattern recognition |
-| **Classroom activities** | Free, no accounts needed, dedicated /education hub with teacher dashboard, vocabulary duels, and curriculum-aligned word lists |
+| **Classroom activities** | Students join free with no accounts, dedicated /education hub with teacher dashboard, vocabulary duels, and curriculum-aligned word lists |
 | **ESL / EFL teaching** | Vocabulary practice in target language across 6 languages with full dictionaries; no signup for students |
 | **Vocabulary teachers** | Build custom word lists from lessons, assign duels, monitor class progress, export grades |
 | **Hebrew word games** | One of very few games with native Hebrew + RTL support |
@@ -272,7 +272,7 @@ LexiClash is a family-friendly word game suitable for all ages (6+). Consider re
 - No download or app install needed — plays in any browser
 - 5 language support including Hebrew RTL
 - 2-50 players per room
-- Completely free with no paywalls
+- The word games are completely free with no paywalls
 - Daily challenge archive with historical stats and leaderboards
 - Adventure mode with RPG elements (upgrades, bosses, progression)
 

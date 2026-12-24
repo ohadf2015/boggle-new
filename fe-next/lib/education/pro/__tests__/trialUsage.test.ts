@@ -41,7 +41,7 @@ describe('readTrialUsage', () => {
     expect(practice.ops).toContainEqual(['in', ['classroom_id', ['c1', 'c2']]]);
     expect(practice.ops).toContainEqual(['gte', ['completed_at', SINCE]]);
     expect(practice.ops).toContainEqual(['is', ['results->>gameCode', null]]);
-    const trialEnd = new Date(Date.parse(SINCE) + 14 * 24 * 60 * 60 * 1000).toISOString();
+    const trialEnd = new Date(Date.parse(SINCE) + 7 * 24 * 60 * 60 * 1000).toISOString();
     expect(rounds.ops).toContainEqual(['lt', ['completed_at', trialEnd]]);
     expect(practice.ops).toContainEqual(['lt', ['completed_at', trialEnd]]);
     expect(calls.find((c) => c.table === 'classrooms')!.ops).toContainEqual(['eq', ['teacher_id', 't1']]);
@@ -64,8 +64,8 @@ describe('readTrialUsage', () => {
 
 describe('trial window', () => {
   const now = Date.parse('2026-11-30T00:00:00Z');
-  it('Given a trial ending 12-06, When the start is derived, Then it is 14 days earlier', () => {
-    expect(trialStartFromExpiry('2026-12-06T00:00:00Z')).toBe('2026-11-22T00:00:00.000Z');
+  it('Given a trial ending 12-06, When the start is derived, Then it is 7 days earlier', () => {
+    expect(trialStartFromExpiry('2026-12-06T00:00:00Z')).toBe('2026-11-29T00:00:00.000Z');
     expect(trialStartFromExpiry('nope')).toBeNull();
   });
   it('Given a since far in the past or future or invalid, When clamped, Then it stays within the last 31 days', () => {

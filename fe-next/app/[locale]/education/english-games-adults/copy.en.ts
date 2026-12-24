@@ -4,15 +4,15 @@ import type { LocaleContent } from '../_englishLearner/types';
 export const en: LocaleContent = {
   metaTitle: 'English Games for Adults — Workplace Vocab, Register | LexiClash',
   metaDescription:
-    'English games for an adult ESL class: learners join from phones with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per person. Workplace verbs, register, conversation starters, six languages, free for 3 classes of 50.',
+    'English games for an adult ESL class: learners join from phones with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per person. Workplace verbs, register, conversation starters, six languages, 7 days free, then $9/mo.',
   ogTitle: 'English Games for Adults',
   ogDescription: 'Teacher-led English games for adult classrooms. Workplace collocations, a shared board, six dictionaries.',
-  twitterDescription: 'Free English games for adult ESL. Live class, workplace vocab, 6 languages, no student accounts.',
-  heroTag: '★ Adult ESL ★ Free To Start ★',
+  twitterDescription: 'English games for adult ESL. Live class, workplace vocab, 6 languages, no student accounts.',
+  heroTag: '★ Adult ESL ★ 7 Days Free ★',
   heroH1: { highlight: 'English Games for Adults', rest1: 'in the', rest2: 'workplace class.' },
   heroSubtitle:
     'Teacher-led English games for adult rooms. You paste workplace verbs and collocations, the group joins from phones, and the projector shows the board. Six dictionaries, no student accounts, and a per-learner tier so a mixed evening class still plays together.',
-  ctaLabel: 'Create Free Classroom',
+  ctaLabel: 'Start 7 Free Days',
   heroCtas: {
     primary: '▶ Run an Adult Class Game',
     primaryNote: 'Whole group · 5 minutes',
@@ -42,7 +42,7 @@ export const en: LocaleContent = {
       points: [
         'A round defaults to the 6x6 board and a three-letter minimum; raise it when the list is longer workplace stems.',
         'Round length is set in minutes by the teacher and defaults to three minutes.',
-        'The free tier covers 3 classes of 50 students each; Teacher Pro is $9/month for unlimited classes and reports.',
+        'Students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const en: LocaleContent = {
     { icon: 'timer', text: 'Three-minute rounds that fit the end of an evening class' },
     { icon: 'book', text: 'Paste workplace verbs, collocations, email phrases, or conversation starters' },
     { icon: 'monitor', text: 'Works on phones, laptops and the classroom projector' },
-    { icon: 'lock', text: 'No student accounts. Free tier covers 3 classes of 50' },
+    { icon: 'lock', text: 'No student accounts. 7 days free with a card, then $9 a month' },
   ],
   proficiencyLevels: [
     { tag: 'Support', title: 'Finding the phrase', desc: 'Shorter workplace words, a longer timer, and a visible word bank so a new arrival still scores.' },
@@ -100,7 +100,7 @@ export const en: LocaleContent = {
     },
     {
       q: 'Do adults need an account?',
-      a: 'No. They join with a six-character code from a phone or laptop. Accounts stay with the teacher. The free tier covers 3 classes of 50.',
+      a: 'No. They join with a six-character code from a phone or laptop. Accounts stay with the teacher. Teachers get 7 days free with a card, then $9 a month.',
     },
     {
       q: 'Can I drill workplace English and register?',

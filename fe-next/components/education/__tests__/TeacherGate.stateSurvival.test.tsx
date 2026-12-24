@@ -28,6 +28,8 @@ import '@testing-library/jest-dom';
  */
 
 const mockUseTeacherAccess = vi.fn();
+// The role gate is the subject here; the plan inside it is settled (TeacherPlanGate.test.tsx covers it).
+vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => ({ planAccess: 'pro', loading: false, known: true }) }));
 vi.mock('@/lib/education/useTeacherAccess', () => ({
   useTeacherAccess: () => mockUseTeacherAccess(),
 }));

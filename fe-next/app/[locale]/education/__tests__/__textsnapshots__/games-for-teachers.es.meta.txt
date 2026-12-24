@@ -1,6 +1,6 @@
 {
   "title": "Juegos gratis para maestros — Sin preparación, análisis | LexiClash",
-  "description": "Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. Gratis para empezar.",
+  "description": "Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Juegos de palabras gratis para maestros",
-  "twDescription": "Juegos gratis. Elige lista, estudiantes juegan. Panel rastrea. Sin preparación.",
+  "twDescription": "Juegos para el aula. Elige lista, estudiantes juegan. Panel rastrea. Sin preparación.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-es.webp"
   ]

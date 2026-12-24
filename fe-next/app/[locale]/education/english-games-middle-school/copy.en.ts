@@ -4,15 +4,15 @@ import type { LocaleContent } from '../_englishLearner/types';
 export const en: LocaleContent = {
   metaTitle: 'English Games for Middle School — Academic Vocab, Duels | LexiClash',
   metaDescription:
-    'English games for a middle-school ESL class: teens join from phones with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per student. Academic vocabulary, live duels, six languages, free for 3 classes of 50.',
+    'English games for a middle-school ESL class: teens join from phones with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per student. Academic vocabulary, live duels, six languages, 7 days free, then $9/mo.',
   ogTitle: 'English Games for Middle School',
   ogDescription: 'Teacher-led English games for teen classrooms. Academic vocab, a shared board, live duels, six dictionaries.',
-  twitterDescription: 'Free English games for middle-school ESL. Live class, duels, 6 languages, no student accounts.',
-  heroTag: '★ Middle School ESL ★ Free To Start ★',
+  twitterDescription: 'English games for middle-school ESL. Live class, duels, 6 languages, no student accounts.',
+  heroTag: '★ Middle School ESL ★ 7 Days Free ★',
   heroH1: { highlight: 'English Games', rest1: 'for', rest2: 'Middle School.' },
   heroSubtitle:
     'Teacher-led English games for teen classrooms. You paste academic vocabulary, the class joins from phones, and the projector shows the board. Live duels, six dictionaries, no student accounts, and a per-student tier so a mixed Year 7 still plays together.',
-  ctaLabel: 'Create Free Classroom',
+  ctaLabel: 'Start 7 Free Days',
   heroCtas: {
     primary: '▶ Run a Middle-School Game',
     primaryNote: 'Whole class · 5 minutes',
@@ -42,7 +42,7 @@ export const en: LocaleContent = {
       points: [
         'A round defaults to the 6x6 board and a three-letter minimum; raise the minimum when the unit is longer stems.',
         'Round length is set in minutes by the teacher and defaults to three minutes.',
-        'The free tier covers 3 classes of 50 students each; Teacher Pro is $9/month for unlimited classes and reports.',
+        'Students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime.',
       ],
     },
   ],
@@ -100,7 +100,7 @@ export const en: LocaleContent = {
     },
     {
       q: 'Do teens need an account?',
-      a: 'No. They join with a six-character code from a phone or Chromebook. Accounts stay with the teacher. The free tier covers 3 classes of 50.',
+      a: 'No. They join with a six-character code from a phone or Chromebook. Accounts stay with the teacher. Teachers get 7 days free with a card, then $9 a month.',
     },
     {
       q: 'Can I paste academic vocabulary and prefixes?',

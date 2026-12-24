@@ -76,9 +76,9 @@ describe('locale copy', () => {
     expect(settings(en).teacherDeleteImpactSummaryV2).toContain('and their reports will be permanently deleted.');
     expect(settings(es).teacherDeleteImpactSummaryV2).toContain('y sus reportes se eliminarán permanentemente.');
     expect(settings(he).teacherDeleteImpactSummaryV2).toContain('והדוחות שלהם יימחקו לצמיתות.');
-    expect(settings(en).teacherDeleteKeepFree).toBe('The free plan stays free');
-    expect(settings(es).teacherDeleteKeepFree).toBe('El plan gratis sigue siendo gratis');
-    expect(settings(he).teacherDeleteKeepFree).toBe('התוכנית החינמית נשארת חינמית');
+    expect(settings(en).teacherDeleteKeepFree).toBe('Keep your account, pay nothing');
+    expect(settings(es).teacherDeleteKeepFree).toBe('Conserva tu cuenta sin pagar');
+    expect(settings(he).teacherDeleteKeepFree).toBe('להשאיר את החשבון בלי לשלם');
   });
 });
 describe('formatTeacherDeleteImpactSummary', () => {

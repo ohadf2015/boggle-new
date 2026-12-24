@@ -55,7 +55,7 @@ describe('education main page', () => {
   it('ships the GEO answer visible and each FAQ answer once in the server HTML', async () => {
     const { container } = render(await Page({ params: Promise.resolve({ locale: 'en' }) }));
     const how = container.querySelector('section#how-it-works');
-    expect(how?.querySelector('h2')?.textContent).toContain('How do I run a free vocabulary game in class');
+    expect(how?.querySelector('h2')?.textContent).toContain('How do I run a vocabulary game in class');
     expect(how?.closest('details')).toBeNull();
     const faqs = container.querySelectorAll('section#faq');
     expect(faqs).toHaveLength(1);

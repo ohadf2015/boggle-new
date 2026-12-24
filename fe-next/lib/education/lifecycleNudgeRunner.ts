@@ -8,6 +8,8 @@ import { claimSend, loadLedger, releaseSend } from './lifecycleLedger';
 import { planLifecycleNudges, stageLedgerKind, type StageTeacher } from './lifecycleNudges';
 import type { ActivationNudgeRow } from './activationNudge';
 import type { TeacherLocale } from './types';
+import { proUserIdsFrom, type SubscriptionRowLike } from './proGrant';
+import { freePlanKeepers } from './teacherPlanAccessServer';
 
 const LOCALES: readonly TeacherLocale[] = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
 const ONCE = 'once';
@@ -28,11 +30,29 @@ function stageTeachers(rows: readonly ActivationNudgeRow[]): StageTeacher[] {
     }));
 }
 
+/**
+ * These emails say "share your code" and "start a game". A teacher whose card trial ended has
+ * closed classes, so only teachers on Pro or on the kept free plan get them.
+ */
+async function withoutClosedClasses(sb: SupabaseClient, teachers: StageTeacher[], nowMs: number): Promise<StageTeacher[]> {
+  const ids = [...new Set(teachers.map((t) => t.userId))];
+  const keepers = await freePlanKeepers(sb, ids);
+  if (keepers === null) return teachers;
+  const rest = ids.filter((id) => !keepers.has(id));
+  if (rest.length === 0) return teachers;
+  const subs = must('subscriptions', await fetchInChunks<SubscriptionRowLike & { user_id: string }>(
+    sb, 'subscriptions', 'id, user_id, tier, status, source, current_period_end, provider_event_at', 'user_id', rest,
+  ));
+  const pro = proUserIdsFrom(subs, nowMs);
+  return teachers.filter((t) => keepers.has(t.userId) || pro.has(t.userId));
+}
+
 export async function runLifecycleStageNudges(
   sb: SupabaseClient,
   args: { rows: readonly ActivationNudgeRow[]; dry: boolean; nowMs: number },
 ) {
-  const teachers = stageTeachers(args.rows);
+  const everyone = stageTeachers(args.rows);
+  const teachers = await withoutClosedClasses(sb, everyone, args.nowMs);
   const userIds = [...new Set(teachers.map((t) => t.userId))];
   if (userIds.length === 0) return { due: 0, sent: 0, failed: 0, skipped: { testAccount: 0, cooldown: 0 } };
 

@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: 'LexiClash vs Flocabulary — Free Vocabulary-Game Alternative (2026) | LexiClash',
-    description: 'LexiClash vs Flocabulary compared: active word-formation gameplay vs hip-hop vocabulary videos. No subscription, no student signup, live multiplayer, 6 languages. The free Flocabulary alternative for vocabulary practice.',
+    description: 'LexiClash vs Flocabulary compared: active word-formation gameplay vs hip-hop vocabulary videos. No student signup, live multiplayer, 6 languages. Students play free; teachers get 7 days free, then $9/mo.',
     keywords: 'lexiclash vs flocabulary, flocabulary alternative, free flocabulary alternative, flocabulary alternative free, flocabulary vs lexiclash, alternatives to flocabulary, vocabulary game alternative, classroom vocabulary game, free vocabulary practice',
     openGraph: {
       title: 'LexiClash vs Flocabulary — The Free Vocabulary Alternative',
-      description: 'Active word games beat watching vocabulary videos for recall. No subscription. 6 languages. Whole class free.',
+      description: 'Active word games beat watching vocabulary videos for recall. 6 languages. Teachers get 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Flocabulary — Free Alternative',
-      description: 'Play vocabulary, don’t just watch it. No signup. 6 languages. Free.',
+      description: 'Play vocabulary, don’t just watch it. No signup. 6 languages. 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {
@@ -47,25 +47,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash a free alternative to Flocabulary?', a: 'Yes — LexiClash is free for a whole class of up to 50 with no subscription. Flocabulary is a paid product (individual and school plans, billed annually). LexiClash never gates classroom features behind a paywall.' },
+  { q: 'Is LexiClash a free alternative to Flocabulary?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Flocabulary is also a paid product (individual and school plans, billed annually).' },
   { q: 'How is LexiClash different from Flocabulary?', a: 'Flocabulary teaches vocabulary through hip-hop videos plus follow-up activities like vocab cards and Lyric Lab — students mostly watch and respond. LexiClash is an active word game: students find and form words on Boggle-style grids, anagrams, and wheels in live rounds. Different cognitive load — production and recall under time pressure rather than reception.' },
   { q: 'Do students need accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code shown by the teacher — no email or signup. Flocabulary student access is tied to class rosters and accounts.' },
   { q: 'Is LexiClash good for ESL / English language learners?', a: 'Yes. LexiClash has native dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese, and Russian with difficulty the teacher sets. Flocabulary is English-content-first (its songs and lessons are in English).' },
   { q: 'Can I use my own vocabulary words?', a: 'Yes — LexiClash teachers upload custom word lists from any unit and use them in duels, whole-class games, or practice. Flocabulary centers on its produced song-and-lesson library; custom word lists feed its activities differently.' },
-  { q: 'Does LexiClash have multiplayer?', a: 'Yes — real-time, free, whole-class multiplayer for up to 50 students, plus 1v1 vocabulary duels. Flocabulary has interactive activities but is not built around live head-to-head multiplayer.' },
+  { q: 'Does LexiClash have multiplayer?', a: 'Yes — real-time, whole-class multiplayer for up to 50 students, plus 1v1 vocabulary duels. Flocabulary has interactive activities but is not built around live head-to-head multiplayer.' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
-  ['Free tier (full features)', '✓ Whole class free (50)', '✗ Paid subscription'],
+  ['Price for class use', '7 days free, then $9/mo', 'Paid annual subscription'],
   ['No student signup', '✓ 6-character join code', '✗ Roster / account access'],
   ['Core format', 'Active word-formation games', 'Hip-hop videos + activities'],
   ['Student action', 'Produce & form words', 'Watch, then respond'],
-  ['Live whole-class multiplayer', '✓ Free, up to 50', '✗ (interactive lessons, not live PvP)'],
+  ['Live whole-class multiplayer', '✓ Up to 50', '✗ (interactive lessons, not live PvP)'],
   ['1v1 duels with student pairing', '✓', '✗'],
   ['Vocabulary / spelling focus', '✓ Word game core', '✓ Vocabulary-first content'],
   ['6 languages with native dictionaries', '✓ EN/HE/SV/JA/ES/RU', 'English content-first'],
   ['Custom curriculum word lists', '✓', 'Within its activity model'],
-  ['Class analytics dashboard', '✓ Free', '✓ (paid)'],
+  ['Class analytics dashboard', '✓ Teacher Pro', '✓ (paid)'],
   ['Best for', 'Active recall + review games', 'Vocabulary introduction via video'],
   ['Setup time', 'Under 60 seconds', 'Pick a lesson / assign'],
 ];
@@ -136,7 +136,7 @@ export default async function Page({ params }: PageProps) {
       <Section title="When LexiClash beats Flocabulary">
         <TileGrid
           items={[
-            { title: 'Free, no subscription', desc: 'Flocabulary is a paid annual plan. LexiClash classroom features are free and full — useful when there is no budget line for another license.' },
+            { title: 'Pay by the month', desc: 'Flocabulary is a paid annual plan. LexiClash is 7 days free with a card, then $9 a month, and you can cancel anytime. Students always play free.' },
             { title: 'Active recall, not reception', desc: 'Watching a song builds recognition. Forming and spelling words under time pressure builds production and retrieval — the harder, stickier skill.' },
             { title: 'No student accounts', desc: 'A 6-character join code means any class plays instantly, including students without emails or rostered logins.' },
             { title: 'Live multiplayer + duels', desc: 'Whole-class real-time games and 1v1 vocabulary duels add competitive energy Flocabulary’s lesson model doesn’t.' },
@@ -165,7 +165,7 @@ export default async function Page({ params }: PageProps) {
         <TileGrid
           variant="paper"
           items={[
-            { href: `/${locale}/lexiclash-vs-quizlet`, title: 'LexiClash vs Quizlet', body: 'Word games vs flashcards. Free.' },
+            { href: `/${locale}/lexiclash-vs-quizlet`, title: 'LexiClash vs Quizlet', body: 'Word games vs flashcards.' },
             { href: `/${locale}/lexiclash-vs-vocabularyspellingcity`, title: 'LexiClash vs SpellingCity', body: 'Multiplayer vs individual drills' },
             { href: `/${locale}/education`, title: 'Education Hub', body: 'All classroom word games' },
           ]}
@@ -175,8 +175,8 @@ export default async function Page({ params }: PageProps) {
       <CtaBand
         tone="purple"
         title="Try it before next class"
-        body="Take this week's vocabulary list, drop it in, project the join code. Students play the words instead of watching them. No subscription, no signup, no email capture — five minutes to find out if it fits your class."
-        actions={<LandingButton href={`/${locale}/education/classroom-game`}>Start a Classroom Game Free</LandingButton>}
+        body="Take this week's vocabulary list, drop it in, project the join code. Students play the words instead of watching them. The sample game needs no card, so it takes five minutes to find out if it fits. With your class it is 7 days free with a card, then $9 a month until you cancel."
+        actions={<LandingButton href={`/${locale}/education/classroom-game`}>Try a Classroom Game</LandingButton>}
         art={LANDING_ART.trophy('')}
       />
     </LandingPage>

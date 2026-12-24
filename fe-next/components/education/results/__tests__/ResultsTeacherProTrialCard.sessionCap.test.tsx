@@ -49,7 +49,7 @@ describe('Teacher Pro offer: once per browser session per teacher', () => {
     render(<ResultsTeacherProTrialCard language="en" />);
     expect(screen.queryByTestId('results-teacher-pro-trial-card')).toBeNull();
     const link = screen.getByTestId('teacher-pro-offer-compact');
-    expect(link).toHaveTextContent('Start your 14-day Teacher Pro trial');
+    expect(link).toHaveTextContent('Start your 7-day Teacher Pro trial');
     expect(link).toHaveAttribute('href', '/en/teacher/upgrade?source=classroom_results');
     const rendered = posts('/api/education/pro-offer-impression').filter((p) => p.stage === 'rendered');
     expect(rendered).toEqual([
@@ -70,7 +70,7 @@ describe('Teacher Pro offer: once per browser session per teacher', () => {
     render(<ResultsTeacherProTrialCard language="en" />);
     const link = screen.getByTestId('teacher-pro-offer-compact');
     expect(link).toHaveTextContent('Continue with Teacher Pro');
-    expect(link).not.toHaveTextContent(/14-day|trial/i);
+    expect(link).not.toHaveTextContent(/7-day|trial/i);
     expect(link).toHaveAttribute('data-variant', proCopyVariant('teacher-7'));
     fireEvent.click(link);
     expect(posts('/api/education/pro-offer-click')).toEqual([

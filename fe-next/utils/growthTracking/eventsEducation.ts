@@ -125,4 +125,13 @@ export type EducationGrowthEvent =
   // Props: { from_page: string | null, lead: 'teacher' | 'code' }, plus { valid } on the code.
   | 'class_game_choice_viewed'
   | 'class_game_teacher_start_clicked'
-  | 'class_game_code_submitted';
+  | 'class_game_code_submitted'
+  // The teaser a teacher sees before the card trial (components/teacher/teaser).
+  // Props: { lapsed } on viewed; { language, wordCount, won } on round_completed.
+  | 'teacher_teaser_viewed'
+  | 'teacher_teaser_round_started'
+  | 'teacher_teaser_round_completed'
+  // The trial page the day-before email opens. Props: { state } on viewed.
+  | 'teacher_trial_page_viewed'
+  | 'teacher_trial_cancel_completed'
+  | 'teacher_trial_feedback_completed';

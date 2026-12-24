@@ -28,7 +28,7 @@ const EN: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Free to start', 'No sign-up for students', 'Works on any device'],
+    facts: ['7 days free, then $9/mo', 'No sign-up for students', 'Works on any device'],
     h1: { part1: 'First Day of School', highlight: 'Icebreakers', part2: 'That Actually Work' },
     subtitle: 'A 15-minute word-game plan: quiet room → whole class talking, names known.',
     primaryCta: { label: 'Create a Classroom', href: '/education' },
@@ -218,7 +218,7 @@ const HE: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['בחינם להתחלה', 'ללא הרשמה לתלמידים', 'עובד בכל מכשיר'],
+    facts: ['7 ימים חינם, ואז $9 לחודש', 'ללא הרשמה לתלמידים', 'עובד בכל מכשיר'],
     h1: { part1: 'יום ראשון', highlight: 'שובר קרח', part2: 'שבעצם עובד' },
     subtitle: 'תכנית משחק מילים של 15 דקות: כיתה שקטה → כיתה שמדברת. שמות ידועים.',
     primaryCta: { label: 'צור כיתה', href: '/education' },
@@ -395,7 +395,7 @@ const ES: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Gratis para empezar', 'Sin registro para estudiantes', 'Funciona en cualquier dispositivo'],
+    facts: ['7 días gratis, después $9/mes', 'Sin registro para estudiantes', 'Funciona en cualquier dispositivo'],
     h1: { part1: 'Primer Día', highlight: 'Rompehielos', part2: 'Que En Realidad Funcionan' },
     subtitle:
       'Un plan de 15 minutos: aula silenciosa → toda la clase hablando y con nombres conocidos.',
@@ -591,7 +591,7 @@ const SV: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Gratis att börja', 'Ingen registrering för elever', 'Fungerar på alla enheter'],
+    facts: ['7 dagar gratis, sedan $9/mån', 'Ingen registrering för elever', 'Fungerar på alla enheter'],
     h1: { part1: 'Första Skoldagen', highlight: 'Isbrytare', part2: 'Som Faktiskt Fungerar' },
     subtitle: 'En 15-minutersplan: tyst klassrum → hela klassen pratar. Namn kända.',
     primaryCta: { label: 'Skapa ett Klassrum', href: '/education' },
@@ -781,7 +781,7 @@ const JA: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['無料で開始', '学生の登録不要', 'どのデバイスでも利用可能'],
+    facts: ['7日間無料、その後は月$9', '学生の登録不要', 'どのデバイスでも利用可能'],
     h1: { part1: '学年始め', highlight: 'アイスブレーカー', part2: 'で、その場が活気づく' },
     subtitle: '15 分計画：静かな教室 → みんなが話す。名前が知られている。',
     primaryCta: { label: 'クラスを作成する', href: '/education' },
@@ -971,7 +971,7 @@ const RU: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Бесплатно начать', 'Без регистрации учеников', 'Работает на любом устройстве'],
+    facts: ['7 дней бесплатно, затем $9/мес.', 'Без регистрации учеников', 'Работает на любом устройстве'],
     h1: { part1: 'День Знаний', highlight: 'Ледокол', part2: 'Который На Самом Деле Работает' },
     subtitle: 'План 15 минут: молчаливый класс → весь класс говорит. Имена известны.',
     primaryCta: { label: 'Создайте Класс', href: '/education' },

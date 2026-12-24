@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/es/education/games-for-teachers#page",
   "name": "Juegos gratis para maestros — Sin preparación, análisis | LexiClash",
-  "description": "Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. Gratis para empezar.",
+  "description": "Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.",
   "url": "https://www.lexiclash.live/es/education/games-for-teachers",
   "inLanguage": "es",
   "isPartOf": {
@@ -38,7 +38,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Juegos gratis para maestros",
+      "name": "Juegos de palabras para maestros",
       "item": "https://www.lexiclash.live/es/education/games-for-teachers"
     }
   ]
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/es/education/games-for-teachers#resource",
   "name": "Juegos gratis para maestros — Sin preparación, análisis | LexiClash",
-  "description": "Crea una clase en LexiClash Education y comparte un código de 6 caracteres. El alumnado juega en cualquier navegador — Chromebook, teléfono o tablet — sin app ni cuenta. Usa tu propia lista. Una ronda dura 2–10 minutos: calentamiento, pausa o día de suplencia. El plan gratis cubre 3 clases de hasta 50 estudiantes.",
+  "description": "Crea una clase en LexiClash Education y comparte un código de 6 caracteres. El alumnado juega en cualquier navegador — Chromebook, teléfono o tablet — sin app ni cuenta. Usa tu propia lista. Una ronda dura 2–10 minutos: calentamiento, pausa o día de suplencia. Los docentes tienen 7 días gratis con tarjeta y después cuesta $9 al mes.",
   "url": "https://www.lexiclash.live/es/education/games-for-teachers",
   "inLanguage": "es",
   "learningResourceType": "Activity",
@@ -99,7 +99,7 @@
       "name": "¿Cuánta preparación?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cero. Cuenta gratis, elige o carga lista, comparte código, juega. Sin planes ni hojas. Funciona en todo."
+        "text": "Cero. Crea tu cuenta, empieza tus 7 días gratis, elige o carga lista, comparte código, juega. Sin planes ni hojas. Funciona en todo."
       }
     },
     {
@@ -142,7 +142,7 @@
   "@type": "Course",
   "@id": "https://www.lexiclash.live/es/education/games-for-teachers#course",
   "name": "Juegos gratis para maestros — Sin preparación, análisis | LexiClash",
-  "description": "Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. Gratis para empezar.",
+  "description": "Juegos de palabras gratis para aulas. Sin preparación, tus listas, sigue el progreso. 5 minutos, descanso o día de sustituto. 7 días gratis, después $9/mes.",
   "url": "https://www.lexiclash.live/es/education/games-for-teachers",
   "provider": {
     "@type": "Organization",
@@ -153,7 +153,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

@@ -49,7 +49,7 @@ export function LiveGameMeter({ used }: { used: number }) {
 
 /**
  * Takes GO LIVE's place once the free plan's class games for the month are used. The
- * button opens the Pro checkout (a 14-day card trial when they have not had one), the
+ * button opens the Pro checkout (the card trial when they have not had one), the
  * date says when free games come back, and the school link opens the school plan.
  */
 export function LiveGameCapCard({ used }: { used: number }) {

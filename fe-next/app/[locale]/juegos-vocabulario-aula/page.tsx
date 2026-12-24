@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/es${PAGE_PATH}`;
   return {
     title: 'Juegos de Vocabulario para el Aula - Gratis, Sin Registro | LexiClash',
-    description: 'Juegos de palabras educativos gratis para el aula. Duelos de vocabulario 1v1, juego de aula en vivo, sin registro de estudiantes. Soporta 6 idiomas, alineado con el currículo, funciona en cualquier navegador.',
+    description: 'Juegos de palabras educativos para el aula: 7 días gratis, después $9/mes. Duelos de vocabulario 1v1, juego de aula en vivo, sin registro de estudiantes. Soporta 6 idiomas, alineado con el currículo, funciona en cualquier navegador.',
     keywords: 'juegos de vocabulario para el aula, juegos de palabras educativos, juegos de vocabulario gratis, juegos de palabras para el aula, juegos de vocabulario online, juegos de palabras para profesores, juegos de palabras para estudiantes, vocabulario para el aula, juegos educativos sin registro, actividades de vocabulario',
     openGraph: {
       title: 'Juegos de Vocabulario para el Aula - Gratis | LexiClash',
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'Juegos de Vocabulario para el Aula | LexiClash',
-      description: 'Gratis, sin registro, juego instantáneo.',
+      description: 'Los estudiantes juegan gratis y sin registro.',
       images: [`${BASE_URL}/og-image-es.webp?v=2`],
     },
     alternates: {
@@ -47,10 +47,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: '¿Cuáles son los mejores juegos de vocabulario gratis para el aula?', a: 'LexiClash está diseñado específicamente para aulas: los estudiantes se unen con un código de 6 caracteres (sin registro), el profesor elige una lista de palabras, y toda la clase juega multijugador en vivo durante 5-10 minutos. Funciona en cualquier navegador y soporta español, inglés, hebreo, sueco, japonés y ruso — útil para clases ESL e inmersión bilingüe.' },
-  { q: '¿Necesitan los estudiantes crear cuentas?', a: 'No. Los estudiantes introducen un código de 6 caracteres que el profesor muestra y juegan al instante. Solo los profesores crean cuentas (gratis) para guardar listas de palabras y ver paneles de progreso.' },
+  { q: '¿Cuáles son los mejores juegos de vocabulario para el aula?', a: 'LexiClash está diseñado específicamente para aulas: los estudiantes se unen con un código de 6 caracteres (sin registro), el profesor elige una lista de palabras, y toda la clase juega multijugador en vivo durante 5-10 minutos. Funciona en cualquier navegador y soporta español, inglés, hebreo, sueco, japonés y ruso — útil para clases ESL e inmersión bilingüe.' },
+  { q: '¿Necesitan los estudiantes crear cuentas?', a: 'No. Los estudiantes introducen un código de 6 caracteres que el profesor muestra y juegan al instante. Solo los profesores crean una cuenta para guardar listas de palabras y ver paneles de progreso.' },
   { q: '¿Puedo importar mi propia lista de vocabulario?', a: 'Sí. Los profesores pueden subir listas personalizadas de cualquier unidad, libro de texto o currículo. Úsalas en duelos 1v1, juegos de palabras para toda la clase o práctica asignada.' },
-  { q: '¿En qué se diferencia de Quizlet, Kahoot o Wordwall?', a: 'Esas herramientas se basan en tarjetas didácticas o cuestionarios. LexiClash es un juego de formación de palabras: los estudiantes buscan palabras en una cuadrícula estilo Boggle, rueda de letras desordenadas o tablero de anagramas. Mejor para ortografía, recuerdo y reconocimiento de patrones que los cuestionarios de opción múltiple. Además, sin cuentas de estudiante y nivel gratuito completo.' },
+  { q: '¿En qué se diferencia de Quizlet, Kahoot o Wordwall?', a: 'Esas herramientas se basan en tarjetas didácticas o cuestionarios. LexiClash es un juego de formación de palabras: los estudiantes buscan palabras en una cuadrícula estilo Boggle, rueda de letras desordenadas o tablero de anagramas. Mejor para ortografía, recuerdo y reconocimiento de patrones que los cuestionarios de opción múltiple. Además, sin cuentas de estudiante. El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes.' },
   { q: '¿Cuánto dura una sesión de aula?', a: 'Un duelo de vocabulario 1v1 dura 2-3 minutos. Una ronda multijugador para toda la clase dura 5-10 minutos. La mayoría de los profesores lo usan como calentamiento de 5 minutos, descanso mental a mitad de lección o repaso al final de la clase.' },
   { q: '¿Es adecuado para primaria, secundaria o bachillerato?', a: 'Para los tres. La dificultad, el límite de tiempo y la lista de palabras se configuran por sesión. Los estudiantes más jóvenes juegan con palabras más cortas y listas más fáciles; los de bachillerato pueden ejecutar duelos de vocabulario avanzado cronometrados.' },
   { q: '¿Funciona para clases ESL o programas bilingües?', a: 'Sí — seis diccionarios integrados (español, inglés, hebreo con RTL, sueco, japonés) hacen de LexiClash una opción sólida para ESL/EFL, programas bilingües español-inglés, ruso y aulas multilingües. Los estudiantes practican ortografía y recuerdo en su idioma objetivo.' },
@@ -65,7 +65,7 @@ const features = [
   { icon: '📚', text: 'Sube tus propias listas de vocabulario del currículo — cualquier unidad, materia' },
   { icon: '🌍', text: 'Seis idiomas: español, inglés, hebreo (RTL), sueco, japonés, ruso' },
   { icon: '📊', text: 'Panel del profesor: precisión por estudiante + patrones de palabras perdidas' },
-  { icon: '💸', text: 'Nivel gratuito cubre todo — sin venta adicional premium' },
+  { icon: '💸', text: 'El alumnado siempre juega gratis. Docentes: 7 días gratis con tarjeta y después $9 al mes' },
 ];
 
 const useCases = [
@@ -125,11 +125,11 @@ export default async function Page({ params }: PageProps) {
       <script id="ld-es-jva-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       <LandingHero
-        eyebrow="★ Para Profesores ★ Empieza Gratis ★"
+        eyebrow="★ Para Profesores ★ 7 Días Gratis ★"
         title={
           <>
             Juegos de <Mark>Vocabulario</Mark>
-            <br />para el Aula. <span className="text-neo-pink">Gratis.</span>
+            <br />para el Aula. <span className="text-neo-pink">Sin cuentas.</span>
           </>
         }
         lead="El juego de vocabulario que los profesores realmente usan. Multijugador en vivo, duelos 1v1, tus listas de palabras, seis idiomas — y los estudiantes nunca necesitan una cuenta."
@@ -137,7 +137,7 @@ export default async function Page({ params }: PageProps) {
           <>
             <LandingButton href={`/${locale}/education/classroom-game`} className="flex-col gap-0">
               <span className="block">▶ Iniciar Juego de Aula</span>
-              <span className="block text-xs font-bold opacity-70">Gratis · Sin registro de estudiantes</span>
+              <span className="block text-xs font-bold opacity-70">7 días gratis con tarjeta, después $9/mes · Sin registro de estudiantes</span>
             </LandingButton>
             <LandingButton href={`/${locale}/education/duels`} variant="secondary" className="flex-col gap-0">
               <span className="block">⚔ Duelo 1v1</span>

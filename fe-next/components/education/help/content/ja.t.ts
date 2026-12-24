@@ -56,7 +56,7 @@ export const jaT: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'クラスに参加している生徒は、クラスページで宿題を見つけられます。新しい生徒もクラスコードでいつでも参加できます。' },
-      { t: 'pro', text: '無料プランでは1クラスにつき課題は{assignments}件まで。もっと必要なら、Teacher Proで宿題が無制限になります。' },
+      { t: 'pro', text: '宿題はTeacher Proの機能で、いくつでも出せます。' },
     ],
   },
   'reteach-missed-words': {
@@ -81,9 +81,9 @@ export const jaT: HelpLocaleContent = {
 
 export const jaQuick: HelpQuickAnswer[] = [
   { q: '生徒にアカウントは必要ですか？', a: 'いいえ。生徒は6文字のコード、リンク、QRコードのいずれかで参加し、名前を決めるだけです。メールもパスワードもアプリも不要です。', slug: 'how-students-join' },
-  { q: 'LexiClashは先生なら無料ですか？', a: 'はい。無料プランに期限はなく、最大{students}人のクラスを{classes}つ、ライブゲーム、単語リスト、宿題が使えます。Teacher Proは任意です。', slug: 'teacher-pro-and-trial' },
-  { q: '1つのライブゲームに何人参加できますか？', a: '無料プランでもProでも、1つのライブゲームに最大{players}人まで参加できます。', slug: 'start-a-live-game' },
+  { q: 'LexiClashは先生なら無料ですか？', a: 'お試しのクラスゲームはカードなしで遊べます。ご自分のクラスで使う場合、Teacher Proはカード登録で{trialDays}日間無料、その後は解約するまで月{price}です。生徒はいつでも無料です。', slug: 'teacher-pro-and-trial' },
+  { q: '1つのライブゲームに何人参加できますか？', a: '1つのライブゲームに最大{players}人まで参加できます。', slug: 'start-a-live-game' },
   { q: 'どの端末で使えますか？', a: '最新のブラウザがあれば、スマホ、タブレット、Chromebook、ノートパソコンのどれでも使えます。生徒はWebページを開くだけで、インストールは不要です。', slug: 'how-students-join' },
   { q: '自分で選んだ単語を使えますか？', a: 'はい。単語を貼り付け、クイズで使うなら意味を加えれば、ライブゲームにも宿題にも使えます。', slug: 'make-a-word-list' },
-  { q: 'Teacher Proの料金は？', a: '{trialDays}日間の無料体験のあと、月{price}です。体験期間中に解約すれば料金はかかりません。生徒はずっと無料です。', slug: 'teacher-pro-and-trial' },
+  { q: 'Teacher Proの料金は？', a: '{trialDays}日間の無料体験のあと、月{price}です。始めるときにカードを登録し、体験期間中に解約すれば料金はかかりません。生徒はずっと無料です。', slug: 'teacher-pro-and-trial' },
 ];

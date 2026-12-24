@@ -83,18 +83,18 @@ export type EducationLocale = typeof EDUCATION_LOCALES[number];
 const content: Record<EducationLocale, LocaleContent> = {
   en: {
     metaTitle: 'ESL Word Games for the Classroom — Teacher-Led, 6 Languages | LexiClash',
-    metaDescription: 'ESL word games you run for a whole class of English learners: students join from their phones with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per student. Six languages, no student accounts, free for 3 classes of 50.',
+    metaDescription: 'ESL word games you run for a whole class of English learners: students join from their phones with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per student. Six languages, no student accounts. 7 days free, then $9/mo.',
     ogTitle: 'ESL Word Games for the Classroom',
     ogDescription: 'Live multiplayer word games for the classroom. Free student accounts, 6 dictionaries, teacher dashboard.',
-    twitterDescription: 'Free ESL/EFL word games for the classroom. Live multiplayer, 6 languages, teacher dashboard.',
-    heroTag: '★ ESL / EFL ★ Free To Start ★',
+    twitterDescription: 'ESL/EFL word games for the classroom, free for students. Live multiplayer, 6 languages, teacher dashboard.',
+    heroTag: `★ ESL / EFL ★ ${P.days} Days Free ★`,
     heroH1: {
       highlight: 'Vocabulary Games',
       rest1: 'for the',
       rest2: 'Classroom.',
     },
     heroSubtitle: 'Teacher-led word games for English learners. You pick the list and the mode, the class joins from their phones, and the projector shows the board. Six dictionaries, no student accounts, and a per-student tier for a mixed-ability room.',
-    ctaLabel: 'Create Free Classroom',
+    ctaLabel: `Start ${P.days} Free Days`,
     heroCtas: {
       primary: '▶ Run an ESL Game',
       primaryNote: 'Whole-class · 5 minutes',
@@ -128,7 +128,7 @@ const content: Record<EducationLocale, LocaleContent> = {
           'Nothing is machine-translated at play time: the board, the dictionary, and the interface language are three separate things.',
           'Hebrew is genuinely right-to-left, down to the direction the hard shadows fall and the way back arrows flip.',
           'Students join with a six-character code and no account, which matters most where school email addresses do not exist.',
-          `The free tier covers ${P.classes} classes of ${P.students} students each; Teacher Pro is ${P.price}/month and adds unlimited classes and reports.`,
+          `Students always play free. Teachers get ${P.days} days free with their class, then Teacher Pro is ${P.price} a month. A card is needed to start, and you can cancel anytime.`,
         ],
       },
       {
@@ -169,7 +169,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       heading: 'Vocabulary games you can play free in the browser',
       paragraphs: [
         'A vocabulary game gets students using new words instead of only reading them. They find the words on a letter board, spell them against a clock, match each one to its meaning or solve a crossword built from them. LexiClash has 20 of these, all built from a word list you choose: 7 you run live for the whole class and 13 a student can play alone.',
-        'To play together, you put a six-character code on the projector and the class joins from phones, tablets or Chromebooks, with no student accounts. To practise at home, a student opens any free word list from Grade 1 to Grade 12 and presses Practice solo. The free plan covers 3 classes of 50 students.',
+        `To play together, you put a six-character code on the projector and the class joins from phones, tablets or Chromebooks, with no student accounts. To practise at home, a student opens any free word list from Grade 1 to Grade 12 and presses Practice solo. Live class games are ${P.days} days free with a card, then ${P.price} a month.`,
       ],
     },
     arcadeNote: {
@@ -188,7 +188,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       { icon: '🎯', text: `${P.modes} live class modes, from Vocab Quiz and Boss Battle to Word Hunt and Wheel Rush` },
       { icon: '📱', text: 'Works on any phone, tablet, Chromebook, or laptop browser' },
       { icon: '⏱️', text: '5-minute warm-up format fits any lesson plan' },
-      { icon: '💸', text: `Free to start — no student logins; free tier covers ${P.classes} classes of ${P.students}` },
+      { icon: '💸', text: `No student logins. Students always play free. Teachers: ${P.days} days free with a card, then ${P.price} a month` },
     ],
     proficiencyLevels: [
       { tag: 'Support', title: 'Beginner', desc: '3-4 letter words, longer timer, sight-word focus. Use the Word Wheel mode for guided practice.' },
@@ -243,15 +243,15 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaDescription: 'משחקי מילים באנגלית שמריצים לכל הכיתה: התלמידים מצטרפים מהטלפון עם קוד בן שישה תווים, הלוח עולה על המקרן, ואתם קובעים תמיכה, ליבה או אתגר לכל תלמיד. שש שפות, בלי חשבונות תלמידים.',
     ogTitle: 'משחקי מילים באנגלית לכיתה',
     ogDescription: 'משחקי אנגלית בזמן אמת. חשבונות חינמיים, 6 מילונים, לוח מורה.',
-    twitterDescription: 'משחקי אנגלית מרובי משתתפים לכיתה, בחינם.',
-    heroTag: '★ אנגלית כשפה זרה ★ חינם להתחלה ★',
+    twitterDescription: 'משחקי אנגלית מרובי משתתפים לכיתה, חינם לתלמידים.',
+    heroTag: `★ אנגלית כשפה זרה ★ ${P.days} ימים חינם ★`,
     heroH1: {
       highlight: 'משחקי מילים באנגלית',
       rest1: 'לכיתה',
       rest2: 'בהובלת המורה.',
     },
     heroSubtitle: 'משחקי מילים באנגלית בהובלת המורה. אתם בוחרים את הרשימה ואת המצב, הכיתה מצטרפת מהטלפונים, והמקרן מציג את הלוח. שישה מילונים, בלי חשבונות תלמידים, ורמה לכל תלמיד לכיתה מעורבת.',
-    ctaLabel: 'פתחו כיתה בחינם',
+    ctaLabel: `התחילו ${P.days} ימים חינם`,
     heroCtas: {
       primary: '▶ הפעילו משחק אנגלית',
       primaryNote: 'כל הכיתה · 5 דקות',
@@ -285,7 +285,7 @@ const content: Record<EducationLocale, LocaleContent> = {
           'שום דבר לא מתורגם אוטומטית בזמן המשחק: הלוח, המילון ושפת הממשק הם שלושה דברים נפרדים.',
           'העברית היא באמת מימין לשמאל, עד לכיוון שבו נופלות הצללים החדים ולאופן שבו חיצי החזרה מתהפכים.',
           'תלמידים מצטרפים עם קוד בן שישה תווים ובלי חשבון — קריטי במקומות שבהם אין כתובות מייל בית-ספריות.',
-          `המסלול החינמי כולל ${P.classes} כיתות עם ${P.students} תלמידים בכל אחת; Teacher Pro עולה ${P.price} לחודש ומוסיף כיתות ללא הגבלה ודוחות.`,
+          `תלמידים תמיד משחקים בחינם. מורים מקבלים ${P.days} ימים חינם עם הכיתה, ואחר כך Teacher Pro עולה ${P.price} לחודש. כדי להתחיל נדרש כרטיס, ואפשר לבטל בכל עת.`,
         ],
       },
       {
@@ -338,7 +338,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       { icon: '🎯', text: `${P.modes} מצבי משחק חיים לכיתה, מחידון אוצר מילים וקרב בוס ועד Word Hunt ו-Wheel Rush` },
       { icon: '📱', text: 'טלפון, טאבלט, Chromebook, כל דפדפן' },
       { icon: '⏱️', text: 'חימום של 5 דקות — לכל תוכנית שיעור' },
-      { icon: '💸', text: 'חינם לשחק — בלי עלות לכל תלמיד, בלי חשבונות' },
+      { icon: '💸', text: `תלמידים תמיד משחקים בחינם. מורים: ${P.days} ימים חינם עם כרטיס, ואז ${P.price} לחודש` },
     ],
     proficiencyLevels: [
       { tag: 'תמיכה', title: 'מתחילים', desc: 'מילים קצרות, טיימר ארוך, מילים נפוצות. Word Wheel לתרגול מודרך.' },
@@ -382,18 +382,18 @@ const content: Record<EducationLocale, LocaleContent> = {
   },
   es: {
     metaTitle: 'Juegos de palabras en inglés para el aula | LexiClash',
-    metaDescription: 'Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. Gratis.',
+    metaDescription: 'Juegos de vocabulario en inglés para toda la clase: los alumnos entran con un código desde el móvil, sin cuenta, y el tablero va al proyector. 7 días gratis, después $9/mes.',
     ogTitle: 'Juegos de palabras en inglés para el aula',
-    ogDescription: 'Juegos de vocabulario en inglés para toda la clase: código al móvil, tablero en el proyector, nivel por alumno. Gratis.',
-    twitterDescription: 'Juegos de palabras en inglés para el aula: código, proyector, nivel por alumno. Gratis.',
-    heroTag: '★ Inglés ESL/EFL ★ Gratis Siempre ★',
+    ogDescription: 'Juegos de vocabulario en inglés para toda la clase: código al móvil, tablero en el proyector, nivel por alumno. 7 días gratis, después $9/mes.',
+    twitterDescription: 'Juegos de palabras en inglés para el aula: código, proyector, nivel por alumno. 7 días gratis, después $9/mes.',
+    heroTag: `★ Inglés ESL/EFL ★ ${P.days} Días Gratis ★`,
     heroH1: {
       highlight: 'Juegos de palabras en inglés',
       rest1: 'para el',
       rest2: 'aula.',
     },
     heroSubtitle: 'Juegos de palabras en inglés dirigidos por la docente. Tú eliges la lista y el modo, la clase entra desde el móvil y el proyector muestra el tablero. Seis diccionarios, sin cuentas de estudiante y un nivel por estudiante para un aula de niveles mixtos. Para empezar, pulsa «Iniciar juego de inglés» y proyecta el código: una ronda para toda la clase dura 5 minutos.',
-    ctaLabel: 'Crear Aula Gratis',
+    ctaLabel: `Empezar ${P.days} Días Gratis`,
     heroCtas: {
       primary: '▶ Iniciar juego de inglés',
       primaryNote: 'Toda la clase · 5 minutos',
@@ -427,7 +427,7 @@ const content: Record<EducationLocale, LocaleContent> = {
           'Nada se traduce automáticamente durante la partida: el tablero, el diccionario y el idioma de la interfaz son tres cosas distintas.',
           'El hebreo es de derecha a izquierda de verdad, hasta la dirección de las sombras duras y el giro de las flechas de volver.',
           'Los estudiantes entran con un código de seis caracteres y sin cuenta, lo que importa más donde no hay correos escolares.',
-          `El plan gratuito cubre ${P.classes} clases de ${P.students} estudiantes cada una; Teacher Pro cuesta ${P.price}/mes y añade clases ilimitadas e informes.`,
+          `El alumnado siempre juega gratis. Los docentes tienen ${P.days} días gratis con su clase y después Teacher Pro cuesta ${P.price} al mes. Se pide tarjeta para empezar y puedes cancelar cuando quieras.`,
         ],
       },
       {
@@ -480,7 +480,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       { icon: '🎯', text: `${P.modes} modos en vivo para la clase, del quiz de vocabulario y la batalla contra el jefe a Word Hunt y Wheel Rush` },
       { icon: '📱', text: 'Teléfono, tableta, Chromebook, cualquier navegador' },
       { icon: '⏱️', text: 'Calentamiento de 5 minutos — cualquier plan' },
-      { icon: '💸', text: `Sin cuentas de alumnado; ${P.classes} clases de hasta ${P.students} alumnos en el plan gratuito` },
+      { icon: '💸', text: `Sin cuentas de alumnado. El alumnado siempre juega gratis. Docentes: ${P.days} días gratis con tarjeta y después ${P.price} al mes` },
     ],
     proficiencyLevels: [
       { tag: 'Apoyo', title: 'Principiante', desc: 'Palabras cortas, tiempo largo, palabras de vista. Word Wheel para práctica guiada.' },
@@ -522,13 +522,13 @@ const content: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '¿Cuáles son los mejores juegos de vocabulario en inglés?',
-        a: 'Word Wheel y Boggle son los juegos de vocabulario en inglés más completos de LexiClash: cada palabra hallada suma al conteo de aciertos, y el panel de maestro marca los términos que más cuestan a la clase — ideal para repasar vocabulario jugando, gratis y sin descargas.',
+        a: 'Word Wheel y Boggle son los juegos de vocabulario en inglés más completos de LexiClash: cada palabra hallada suma al conteo de aciertos, y el panel de maestro marca los términos que más cuestan a la clase — ideal para repasar vocabulario jugando y sin descargas.',
       },
       {
         // GSC 28d (2026-09-13): "juegos para aprender inglés gratis",
         // "juego de inglés gratis" — ~40 impr at pos 8-21, near-zero CTR.
         q: '¿Son gratis estos juegos de palabras en inglés?',
-        a: `Sí. La cuenta de docente, hasta ${P.classes} clases y las rondas con tus propias listas son gratis, sin tarjeta y sin anuncios para los estudiantes. Teacher Pro (${P.price}/mes) solo añade clases ilimitadas e informes imprimibles — una clase completa cabe en el nivel gratuito.`,
+        a: `Jugar, sí. El alumnado siempre juega gratis, y una sala multijugador normal para hasta ${P.students} jugadores es gratis, sin cuenta ni tarjeta. Las herramientas de clase (partidas con tus propias listas, tareas e informes) son gratis ${P.days} días con tarjeta y después Teacher Pro cuesta ${P.price} al mes hasta que canceles.`,
       },
       {
         // GSC: "juegos para aprender vocabulario en ingles" pos 20.9,
@@ -554,15 +554,15 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaDescription: 'Engelska ordspel för hela klassen: eleverna ansluter från mobilen med en kod på sex tecken, brädet visas på projektorn och du sätter Stöd, Bas eller Utmaning per elev. Sex språk, inga elevkonton.',
     ogTitle: 'Engelska ordspel för klassrummet',
     ogDescription: 'Flerspelarordspel i realtid för elever. Gratis konton, 6 ordböcker, lärarpanel.',
-    twitterDescription: 'Gratis flerspelarengelskaspel för klassrummet.',
-    heroTag: '★ Engelska som Andraspråk ★ Gratis Alltid ★',
+    twitterDescription: 'Flerspelarengelskaspel för klassrummet, gratis för eleverna.',
+    heroTag: `★ Engelska som Andraspråk ★ ${P.days} Dagar Gratis ★`,
     heroH1: {
       highlight: 'Engelska ordspel',
       rest1: 'för',
       rest2: 'klassrummet.',
     },
     heroSubtitle: 'Lärarledda engelska ordspel. Du väljer listan och läget, klassen ansluter från mobilen och projektorn visar brädet. Sex ordlistor, inga elevkonton och en nivå per elev för en blandad klass.',
-    ctaLabel: 'Skapa Gratis Klassrum',
+    ctaLabel: `Starta ${P.days} Gratisdagar`,
     heroCtas: {
       primary: '▶ Starta ett engelskaspel',
       primaryNote: 'Hela klassen · 5 minuter',
@@ -596,7 +596,7 @@ const content: Record<EducationLocale, LocaleContent> = {
           'Inget maskinöversätts under spelets gång: brädet, ordlistan och gränssnittsspråket är tre skilda saker.',
           'Hebreiskan är på riktigt från höger till vänster, ända ner till åt vilket håll de hårda skuggorna faller.',
           'Elever ansluter med en kod på sex tecken och utan konto, vilket betyder mest där skolmejladresser inte finns.',
-          `Gratisplanen täcker ${P.classes} klasser med ${P.students} elever vardera; Teacher Pro kostar ${P.price}/månad och lägger till obegränsade klasser och rapporter.`,
+          `Eleverna spelar alltid gratis. Lärare får ${P.days} dagar gratis med sin klass, sedan kostar Teacher Pro ${P.price} i månaden. Kort krävs för att börja och du kan avsluta när du vill.`,
         ],
       },
       {
@@ -649,7 +649,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       { icon: '🎯', text: `${P.modes} livelägen för klassen, från ordförrådsquiz och bosstrid till Word Hunt och Wheel Rush` },
       { icon: '📱', text: 'Telefon, surfplatta, Chromebook, vilken webbläsare som helst' },
       { icon: '⏱️', text: 'Uppvärmning på 5 minuter — vilken lektion som helst' },
-      { icon: '💸', text: `Inga elevkonton; ${P.classes} klasser med upp till ${P.students} elever i gratisnivån` },
+      { icon: '💸', text: `Inga elevkonton. Eleverna spelar alltid gratis. Lärare: ${P.days} dagar gratis med kort, sedan ${P.price} i månaden` },
     ],
     proficiencyLevels: [
       { tag: 'Stöd', title: 'Nybörjare', desc: 'Korta ord, längre timer, sight-ord. Word Wheel för guidad övning.' },
@@ -695,16 +695,16 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaTitle: '教室向け英語単語ゲーム — 先生主導、6言語 | LexiClash',
     metaDescription: 'クラス全体で走らせる英語の単語ゲーム。生徒は6文字のコードでスマホから参加し、盤はプロジェクターに映り、先生が生徒ごとにサポート・コア・チャレンジを設定します。6言語、生徒アカウント不要。',
     ogTitle: '教室向け英語単語ゲーム',
-    ogDescription: '英語学習者向けマルチプレイヤーゲーム。無料、6つの辞書、先生用ダッシュボード。',
-    twitterDescription: '教室向け無料マルチプレイヤー英語ゲーム。',
-    heroTag: '★ 英語学習 ★ 無料で開始 ★',
+    ogDescription: '英語学習者向けマルチプレイヤーゲーム。6つの辞書、先生用ダッシュボード。',
+    twitterDescription: '教室向けマルチプレイヤー英語ゲーム。生徒は無料。',
+    heroTag: `★ 英語学習 ★ ${P.days}日間無料 ★`,
     heroH1: {
       highlight: '英語の単語ゲーム',
       rest1: '教室で',
       rest2: '先生主導。',
     },
     heroSubtitle: '先生主導の英語単語ゲーム。リストとモードを先生が選び、クラスはスマホから参加、盤はプロジェクターに映ります。6つの辞書、生徒アカウント不要、習熟度がばらつく教室のための生徒ごとの段階。',
-    ctaLabel: '無料クラスルームを作成',
+    ctaLabel: `${P.days}日間無料で始める`,
     heroCtas: {
       primary: '▶ 英語ゲームを始める',
       primaryNote: 'クラス全体 · 5分',
@@ -738,7 +738,7 @@ const content: Record<EducationLocale, LocaleContent> = {
           'プレイ中に機械翻訳されるものはありません。盤、辞書、インターフェースの言語は別々のものです。',
           'ヘブライ語は本当に右から左で、影の落ちる向きや戻る矢印の反転まで含みます。',
           '生徒は6文字のコードで、アカウントなしで参加できます。学校のメールアドレスがない場所ほど効きます。',
-          `無料プランは${P.classes}クラス・各クラス${P.students}人まで。Teacher Pro は月${P.price}で、クラス数無制限とレポートが加わります。`,
+          `生徒はいつでも無料で遊べます。先生はクラスで${P.days}日間無料、その後はTeacher Proが月${P.price}です。開始にはカード登録が必要で、いつでも解約できます。`,
         ],
       },
       {
@@ -791,7 +791,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       { icon: '🎯', text: `クラス向けライブモード${P.modes}種類：語彙クイズやボスバトルからWord Hunt、Wheel Rushまで` },
       { icon: '📱', text: 'スマホ、タブレット、Chromebook、どのブラウザでも' },
       { icon: '⏱️', text: '5分ウォームアップ — どの授業でも合う' },
-      { icon: '💸', text: '無料でプレイ — 生徒ごとの料金なし、アカウント不要' },
+      { icon: '💸', text: `生徒はいつでも無料。先生はカード登録で${P.days}日間無料、その後は月${P.price}` },
     ],
     proficiencyLevels: [
       { tag: 'サポート', title: '初級', desc: '短い単語、長いタイマー、sight-word。Word Wheel でガイド付き。' },
@@ -838,15 +838,15 @@ const content: Record<EducationLocale, LocaleContent> = {
     metaDescription: 'Английские словесные игры для всего класса: ученики входят с телефона по коду из шести символов, доска идёт на проектор, а вы задаёте Поддержку, Базу или Вызов каждому ученику. Шесть языков, без ученических аккаунтов.',
     ogTitle: 'Английские словесные игры для класса',
     ogDescription: 'Живые многопользовательские игры для класса. Бесплатные учетные записи ученика, 6 словарей, панель учителя.',
-    twitterDescription: 'Бесплатные игры английского языка ESL/EFL для класса. Многопользовательские, 6 языков, панель учителя.',
-    heroTag: '★ ESL / EFL ★ Бесплатно Навсегда ★',
+    twitterDescription: 'Игры английского языка ESL/EFL для класса, бесплатно для учеников. Многопользовательские, 6 языков, панель учителя.',
+    heroTag: `★ ESL / EFL ★ ${P.days} дней бесплатно ★`,
     heroH1: {
       highlight: 'Английские словесные игры',
       rest1: 'для',
       rest2: 'класса.',
     },
     heroSubtitle: 'Словесные игры на английском под руководством учителя. Вы выбираете список и режим, класс входит с телефонов, доска — на проекторе. Шесть словарей, без ученических аккаунтов и свой уровень для каждого ученика.',
-    ctaLabel: 'Создать бесплатный класс',
+    ctaLabel: `Начать ${P.days} бесплатных дней`,
     heroCtas: {
       primary: '▶ Запустить игру по английскому',
       primaryNote: 'Весь класс · 5 минут',
@@ -880,7 +880,7 @@ const content: Record<EducationLocale, LocaleContent> = {
           'Во время игры ничего не переводится машинно: доска, словарь и язык интерфейса — три разные вещи.',
           'Иврит по-настоящему справа налево — вплоть до того, куда падают жёсткие тени и как разворачиваются стрелки назад.',
           'Ученики входят по коду из шести символов и без аккаунта — это важнее всего там, где школьной почты не существует.',
-          `Бесплатный план — ${P.classes} класса по ${P.students} учеников; Teacher Pro стоит ${P.price} в месяц и добавляет неограниченные классы и отчёты.`,
+          `Ученики всегда играют бесплатно. Учитель получает ${P.days} бесплатных дней с классом, затем Teacher Pro стоит ${P.price} в месяц. Для начала нужна карта, отменить можно в любой момент.`,
         ],
       },
       {
@@ -933,7 +933,7 @@ const content: Record<EducationLocale, LocaleContent> = {
       { icon: '🎯', text: `${P.modes} живых режимов для класса: от словарной викторины и битвы с боссом до Word Hunt и Wheel Rush` },
       { icon: '📱', text: 'Работает на любом телефоне, планшете, Chromebook или веб-браузере' },
       { icon: '⏱️', text: 'Формат 5 минут подходит для любого плана урока' },
-      { icon: '💸', text: `Без аккаунтов учеников; ${P.classes} класса по ${P.students} учеников в бесплатном тарифе` },
+      { icon: '💸', text: `Без аккаунтов учеников. Ученики всегда играют бесплатно. Учителю: ${P.days} дней бесплатно с картой, затем ${P.price} в месяц` },
     ],
     proficiencyLevels: [
       { tag: 'Поддержка', title: 'Начинающий', desc: 'Слова из 3–4 букв, более длительный таймер, обычные слова. Word Wheel для направленной практики.' },

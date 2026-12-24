@@ -20,7 +20,7 @@ export const esB: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Cinco segundos antes del timbre: abre el informe, mira quién está atascado y las palabras más difíciles, y ya sabes cuál será el calentamiento de mañana.' },
-      { t: 'pro', text: 'Con el plan gratuito tienes las secciones de tareas, alumnado y último juego. El dominio de palabras y el informe imprimible completo son de Teacher Pro, que puedes probar gratis durante {trialDays} días.' },
+      { t: 'pro', text: 'Los informes, el dominio de palabras y el informe imprimible completo son de Teacher Pro, gratis los primeros {trialDays} días con tarjeta.' },
     ],
   },
   'after-the-game': {
@@ -132,24 +132,25 @@ export const esB: HelpLocaleContent = {
   },
   'teacher-pro-and-trial': {
     title: 'Qué añade Teacher Pro (y la prueba gratis)',
-    summary: 'El plan gratuito sirve para clases reales. Pro es para más grupos e informes más profundos. {price}/mes, con {trialDays} días de prueba gratis.',
+    summary: 'Lo que recibe tu clase con Teacher Pro. {trialDays} días gratis con tarjeta y después {price}/mes. Cancela cuando quieras.',
     keywords: 'pro, precio, coste, mejorar plan, prueba, plan gratuito, límites, de pago, suscripción, cuánto cuesta',
     blocks: [
-      { t: 'p', text: 'La mayoría de docentes empieza gratis y sigue así semanas. Solo necesitas Pro cuando los límites gratuitos se quedan cortos o cuando quieres ver exactamente quién se atasca en qué palabra.' },
+      { t: 'p', text: 'Puedes jugar una partida de clase de muestra sin tarjeta. Cuando quieras jugar con tu propia clase, Teacher Pro es gratis durante {trialDays} días y después cuesta {price} al mes. Añades la tarjeta al empezar y te avisamos por email el día antes del primer cobro.' },
       {
         t: 'list',
         items: [
-          '**Gratis, para siempre**: {classes} clases de hasta {students} alumnos, juegos en directo con hasta {players} jugadores, listas de palabras, deberes ({assignments} por clase) y el informe básico de clase.',
-          '**Teacher Pro**: clases, alumnado y deberes ilimitados, informes de dominio de palabras, el informe imprimible completo, repaso espaciado de palabras falladas, modo calma y enlaces de informe para las familias.',
-          '**Alumnado**: siempre gratis, en los dos planes y sin anuncios.',
+          '**Sin tarjeta**: una partida de clase de muestra, para ver cómo es una ronda, y todos los juegos de palabras normales.',
+          '**Teacher Pro**: clases, alumnado y deberes ilimitados, juegos en directo con hasta {players} jugadores, tus propias listas de palabras, informes de dominio de palabras, el informe imprimible completo, repaso espaciado de palabras falladas, modo calma y enlaces de informe para las familias.',
+          '**Alumnado**: siempre gratis, sin tarjeta y sin anuncios.',
+          '**¿Ya tienes el plan gratuito anterior?** Lo conservas: {classes} clases de hasta {students} alumnos, {assignments} tareas por clase y el informe básico de clase.',
         ],
       },
       {
         t: 'steps',
         items: [
           { title: 'Abre la página de planes', body: 'Pulsa el botón [[academy.hq.proChip]] en la Central del profe, o abre [Teacher Pro](app:/teacher/upgrade).' },
-          { title: 'Empieza la prueba', body: 'Pulsa **Prueba gratis {trialDays} días**. Tienes todas las funciones Pro al momento.' },
-          { title: 'Decide antes de que acabe', body: 'Si sigues, pasa a {price}/mes. Si cancelas antes del día {trialDays}, no se te cobra nada. Una prueba gratis por cuenta.' },
+          { title: 'Empieza la prueba', body: 'Pulsa **Prueba gratis {trialDays} días** y añade tu tarjeta. Tienes todas las funciones Pro al momento.' },
+          { title: 'Decide antes de que acabe', body: 'Si sigues, se cobran {price} al mes en tu tarjeta. Si cancelas antes de que pasen los {trialDays} días, no pagas nada. Una prueba gratis por cuenta.' },
         ],
       },
       { t: 'tip', text: 'Los precios están en dólares estadounidenses. Según dónde vivas, pueden añadirse impuestos al pagar.' },
@@ -169,8 +170,8 @@ export const esB: HelpLocaleContent = {
         ],
       },
       { t: 'h2', text: '¿Qué pasa con mis clases?' },
-      { t: 'p', text: 'No se borra nada. Tus clases, listas e historial del alumnado se quedan. Vuelven los límites gratuitos ({classes} clases, {students} alumnos por clase) y los informes Pro se bloquean hasta que vuelvas.' },
-      { t: 'tip', text: 'Recibes un email de aviso antes de cada cobro, así que una renovación nunca te pilla por sorpresa. Los detalles están en la [política de reembolso y cancelación](app:/legal/refund).' },
+      { t: 'p', text: 'No se borra nada. Tus clases, listas, alumnado e informes quedan guardados, pero cerrados hasta que vuelvas a empezar Teacher Pro. Si tienes el plan gratuito anterior, vuelves a sus límites ({classes} clases, {students} alumnos por clase).' },
+      { t: 'tip', text: 'Recibes un email el día antes del primer cobro, con la fecha y el importe. Después el plan se renueva cada mes hasta que lo canceles. Los detalles están en la [política de reembolso y cancelación](app:/legal/refund).' },
     ],
   },
   'school-pays': {

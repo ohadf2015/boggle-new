@@ -12,7 +12,8 @@ describe('irregular-verbs-games page', () => {
       const text = container.textContent || '';
 
       expect(text).toContain('Juegos de verbos irregulares');
-      expect(text).toContain('Gratis para empezar');
+      expect(text).toContain('Los docentes tienen 7 días gratis con tarjeta y después $9 al mes');
+      expect(text).not.toContain('Gratis para empezar');
       expect(text).not.toContain('Irregular verb games');
       expect(text).not.toContain('Built for irregular-verb drills');
     });

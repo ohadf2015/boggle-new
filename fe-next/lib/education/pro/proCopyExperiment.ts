@@ -11,7 +11,7 @@
  * single-trial rules:
  *   inside the free access trial -> "Keep Teacher Pro after your free trial"
  *   access trial ended           -> straight $9/mo, no trial wording, no new trial
- *   never trialed                -> the 14-day trial
+ *   never trialed                -> the card trial (TEACHER_PRO_TRIAL_DAYS)
  *
  * The bucket is a deterministic hash of the teacher's user id, computed the same
  * way in the browser (which copy to show) and on the server (the `copy_variant`

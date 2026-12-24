@@ -29,7 +29,7 @@ const EN: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Free to start', 'No devices required', 'Works in any room', '20 minutes flat'],
+    facts: ['7 days free, then $9/mo', 'No devices required', 'Works in any room', '20 minutes flat'],
     h1: { part1: 'When it rains, recess goes', highlight: 'inside', part2: 'Structure chaos into play' },
     subtitle:
       'A real 20-minute indoor recess plan that holds a full class, no tech setup, no prizes, no chaos.',
@@ -39,7 +39,7 @@ const EN: EducationLandingContent = {
   answer: {
     question: 'What are good indoor recess games for a classroom with no equipment?',
     answer:
-      "LexiClash runs free word games on any browser—projector, tablet, or phone—with whole-class multiplayer, no student emails, and a structured 20-minute play block. Teachers control the room in real time and can teach right alongside students, perfect for indoors with a full class.",
+      "LexiClash runs word games on any browser—projector, tablet, or phone—with whole-class multiplayer, no student emails, and a structured 20-minute play block. Teachers control the room in real time and can teach right alongside students, perfect for indoors with a full class. Students play free; teachers get 7 days free with a card, then $9 a month.",
   },
   sections: [
     {
@@ -233,7 +233,7 @@ const HE: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['חינמי להתחיל', 'בלי התקנות', 'בחדר כלשהו', '20 דקות בדיוק'],
+    facts: ['7 ימים חינם, ואז $9 לחודש', 'בלי התקנות', 'בחדר כלשהו', '20 דקות בדיוק'],
     h1: {
       part1: 'כשיורד גשם, ההפסקה',
       highlight: 'נכנסת לתוך הכיתה',
@@ -247,7 +247,7 @@ const HE: EducationLandingContent = {
   answer: {
     question: 'מה משחקי הפסקה טובים לכיתה ללא ציוד?',
     answer:
-      'LexiClash מריץ משחקי מילים חינמיים בכל דפדפן—מקרן, טאבלט או טלפון—עם משחק של כל הכיתה בו־זמנית, בלי דוא״ל, ותוכנית מובנית של 20 דקות. מורים שולטים בחדר בזמן אמת ויכולים ללמד לצד התלמידים.',
+      'LexiClash מריץ משחקי מילים בכל דפדפן—מקרן, טאבלט או טלפון—עם משחק של כל הכיתה בו־זמנית, בלי דוא״ל, ותוכנית מובנית של 20 דקות. מורים שולטים בחדר בזמן אמת ויכולים ללמד לצד התלמידים. תלמידים משחקים בחינם; מורים מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
   },
   sections: [
     {
@@ -441,7 +441,7 @@ const ES: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Gratis para empezar', 'Sin instalación', 'En cualquier aula', '20 minutos exactos'],
+    facts: ['7 días gratis, después $9/mes', 'Sin instalación', 'En cualquier aula', '20 minutos exactos'],
     h1: {
       part1: 'Cuando llueve, el recreo se va',
       highlight: 'adentro',
@@ -455,7 +455,7 @@ const ES: EducationLandingContent = {
   answer: {
     question: '¿Qué juegos para recreo cubierto funcionan sin equipo?',
     answer:
-      'LexiClash ofrece juegos de palabras gratuitos en cualquier navegador—proyector, tablet o teléfono—con juego multijugador de toda la clase, sin correos del alumnado, y un plan estructurado de 20 minutos. Los docentes controlan el aula en tiempo real y pueden enseñar junto al alumnado.',
+      'LexiClash ofrece juegos de palabras en cualquier navegador—proyector, tablet o teléfono—con juego multijugador de toda la clase, sin correos del alumnado, y un plan estructurado de 20 minutos. Los docentes controlan el aula en tiempo real y pueden enseñar junto al alumnado. El alumnado juega gratis; los docentes tienen 7 días gratis con tarjeta y después $9 al mes.',
   },
   sections: [
     {
@@ -654,7 +654,7 @@ const SV: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Gratis att börja', 'Ingen installation', 'I valfritt klassrum', 'Exakt 20 minuter'],
+    facts: ['7 dagar gratis, sedan $9/mån', 'Ingen installation', 'I valfritt klassrum', 'Exakt 20 minuter'],
     h1: {
       part1: 'När det regnar, går rasten',
       highlight: 'inomhus',
@@ -668,7 +668,7 @@ const SV: EducationLandingContent = {
   answer: {
     question: 'Vilka inomhusspel för rast fungerar bäst i klassrummet?',
     answer:
-      'LexiClash är ett kostnadsfritt ordspel som fungerar i alla webbläsare—projektor, surfplatta eller telefon—med hela klassens multiplayer, ingen e-post krävd, och en strukturerad 20-minutersplan. Lärare styr klassrummet i realtid och kan instruera samtidigt som eleverna spelar.',
+      'LexiClash är ett ordspel som fungerar i alla webbläsare—projektor, surfplatta eller telefon—med hela klassens multiplayer, ingen e-post krävd, och en strukturerad 20-minutersplan. Lärare styr klassrummet i realtid och kan instruera samtidigt som eleverna spelar. Eleverna spelar gratis; lärare får 7 dagar gratis med kort, sedan $9 i månaden.',
   },
   sections: [
     {
@@ -867,7 +867,7 @@ const JA: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['無料で開始', 'セットアップ不要', 'どの教室でも', 'ちょうど20分'],
+    facts: ['7日間無料、その後は月$9', 'セットアップ不要', 'どの教室でも', 'ちょうど20分'],
     h1: { part1: '雨の日は', highlight: '室内で休み時間', part2: 'グチャグチャを楽しいゲームに' },
     subtitle:
       'クラス全体を楽しませる実際の20分室内休み時間プラン。派手さなし、景品なし、騒乱なし。',
@@ -877,7 +877,7 @@ const JA: EducationLandingContent = {
   answer: {
     question: '教室で使える道具なしの室内休み時間ゲームは？',
     answer:
-      'LexiClashは、プロジェクター・タブレット・スマートフォンなどどのブラウザでも動く無料の単語ゲーム。クラス全体でマルチプレイでき、生徒のメールアドレスは不要。構造化された20分プランで、先生がリアルタイムに授業をコントロールできます。',
+      'LexiClashは、プロジェクター・タブレット・スマートフォンなどどのブラウザでも動く単語ゲーム。クラス全体でマルチプレイでき、生徒のメールアドレスは不要。構造化された20分プランで、先生がリアルタイムに授業をコントロールできます。生徒は無料、先生はカード登録で7日間無料、その後は月$9です。',
   },
   sections: [
     {
@@ -1076,7 +1076,7 @@ const RU: EducationLandingContent = {
     ],
   },
   hero: {
-    facts: ['Бесплатно начать', 'Без установки', 'В любом классе', 'Ровно 20 минут'],
+    facts: ['7 дней бесплатно, затем $9/мес.', 'Без установки', 'В любом классе', 'Ровно 20 минут'],
     h1: {
       part1: 'Когда идёт дождь, переменка идёт',
       highlight: 'в помещение',
@@ -1090,7 +1090,7 @@ const RU: EducationLandingContent = {
   answer: {
     question: 'Какие игры для переменки в помещении хорошо работают без оборудования?',
     answer:
-      'LexiClash предлагает бесплатные словесные игры в любом браузере—проектор, планшет или телефон—с игрой всего класса, без email студентов и структурированным 20-минутным планом. Учителя контролируют класс в режиме реального времени и могут преподавать вместе со студентами.',
+      'LexiClash предлагает словесные игры в любом браузере—проектор, планшет или телефон—с игрой всего класса, без email студентов и структурированным 20-минутным планом. Учителя контролируют класс в режиме реального времени и могут преподавать вместе со студентами. Ученики играют бесплатно; учителю 7 дней бесплатно с картой, затем $9 в месяц.',
   },
   sections: [
     {

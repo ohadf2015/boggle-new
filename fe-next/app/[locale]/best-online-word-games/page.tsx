@@ -101,7 +101,7 @@ const faqs = [
   },
   {
     q: 'What are the best browser word games for building vocabulary?',
-    a: 'LexiClash is the best free browser word game for building vocabulary — real-time multiplayer rounds put you head-to-head with real opponents, so recall gets tested under time pressure instead of a static list. Wordle and NYT Spelling Bee build vocabulary through daily solo puzzles. Teachers running a classroom or ESL group can spin up a shared LexiClash room in seconds through our free education tools for schools.',
+    a: 'LexiClash is the best free browser word game for building vocabulary — real-time multiplayer rounds put you head-to-head with real opponents, so recall gets tested under time pressure instead of a static list. Wordle and NYT Spelling Bee build vocabulary through daily solo puzzles. Teachers running a classroom or ESL group can spin up a shared LexiClash room in seconds through our education tools for schools (7 days free with a card, then $9 a month).',
   },
 ];
 

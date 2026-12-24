@@ -1,3 +1,5 @@
+import { PRO_COPY_PARAMS as P } from '@/lib/education/proFeatures';
+
 export type PracticeMode = {
   title: string;
   desc: string;
@@ -66,7 +68,7 @@ export type EducationLocale = (typeof EDUCATION_LOCALES)[number];
 const content: LocaleContent = {
   metaTitle: 'Sight Words Practice Online — Free Dolch & Fry Word Games | LexiClash',
   metaDescription:
-    'Free sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts, no downloads — just a browser.',
+    'Sight words practice with real games. Paste any Dolch or Fry list into a custom word list, then drill it with flashcards, word matching, spelling challenges, and whole-class word games. No student accounts. Teachers get 7 days free, then $9/mo.',
   heroTitle: 'Sight Words Practice Online. Free.',
   heroSubtitle:
     'Turn any Dolch or Fry sight-word list into games kids actually want to play — flashcards, word matching, spelling challenges, and live classroom word hunts. No student accounts, no app, no prep.',
@@ -138,7 +140,7 @@ const content: LocaleContent = {
     },
     {
       q: 'How do I practice Dolch or Fry sight words with LexiClash?',
-      a: 'Create a free teacher account, open the word-list editor in the teacher dashboard, and paste or bulk-import your sight-word list — Dolch pre-primer, Fry first 100, or your own. Assign it to your class, and students practice it through flashcards, word matching, spelling challenges, warm-up rounds, and timed blitz drills. Parents can do the same at home for one child.',
+      a: 'Create a teacher account, start your 7 free days, open the word-list editor in the teacher dashboard, and paste or bulk-import your sight-word list — Dolch pre-primer, Fry first 100, or your own. Assign it to your class, and students practice it through flashcards, word matching, spelling challenges, warm-up rounds, and timed blitz drills. Parents can do the same at home for one child.',
     },
     {
       q: 'Do students need accounts or downloads to play?',
@@ -150,7 +152,7 @@ const content: LocaleContent = {
     },
     {
       q: 'Is LexiClash free for sight-word practice?',
-      a: 'The word games are free to play — open the browser and start, with no per-student cost. The free teacher tier is not a trial: it covers 3 classes of 50 students each, with custom word lists, the classroom dashboard, and assignments. Teacher Pro is $9/month and adds unlimited classes plus progress analytics and printable reports.',
+      a: `The word games are free to play: open the browser and start, with no per-student cost. Practising your own list with a class needs Teacher Pro: ${P.days} days free with a card, then ${P.price} a month until you cancel. It includes unlimited classes, custom word lists, assignments, progress analytics and printable reports.`,
     },
     {
       q: 'What ages and grades is sight-word practice for?',
@@ -180,11 +182,11 @@ const content: LocaleContent = {
     {
       heading: 'Running sight words with the whole class',
       answer:
-        "Students join a live round with a six-character code and no account at all. While it runs the teacher can pause, add thirty seconds, skip a word, or end the round. A room holds 50 students, which is also the free tier's per-class cap.",
+        "Students join a live round with a six-character code and no account at all. While it runs the teacher can pause, add thirty seconds, skip a word, or end the round. One live game holds 50 students, so the whole class plays together.",
       points: [
         'Four live controls sit on the teacher screen: pause and resume, plus thirty seconds, skip word, and end round.',
-        'The free tier covers 3 classes of 50 students each. Teacher Pro is $9/month and adds unlimited classes and the progress reports.',
-        'Fifty is the engine ceiling for one room, and the free per-class cap was set to match it rather than to bind before a class finishes its first lesson.',
+        `Teachers get ${P.days} days free with a card, then ${P.price}/month, with unlimited classes and the progress reports. Students always play free.`,
+        'A room of 50 fits a whole class in one game, so nobody has to sit out.',
         "A class can be handed to Google Classroom through Google's own share dialog — no OAuth, and no access to student rosters.",
         'After a round the results screen shows the words the class missed; the shareable version is class-level and leaves student names out.',
       ],

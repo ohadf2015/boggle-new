@@ -8,11 +8,11 @@ export const es: LocaleContent = {
   ogTitle: 'Juegos de verbos irregulares',
   ogDescription: 'Ejercicios de verbos irregulares dirigidos por la docente. Go/went/gone en un tablero compartido, seis diccionarios.',
   twitterDescription: 'Juegos de verbos irregulares. Clase en vivo, go/went/gone, 6 idiomas, sin cuentas de estudiante.',
-  heroTag: '★ Verbos irregulares ★ Gratis para empezar ★',
+  heroTag: '★ Verbos irregulares ★ 7 Días Gratis ★',
   heroH1: { highlight: 'Juegos de verbos irregulares', rest1: 'en el', rest2: 'aula.' },
   heroSubtitle:
     'Ejercicios de verbos irregulares dirigidos por la docente. Pegas go, went, gone y el resto de raíces de la semana, la clase entra desde la tableta y el proyector muestra el tablero. Seis diccionarios, sin cuentas de estudiante y un nivel por estudiante para que los tres tiempos sigan jugando juntos.',
-  ctaLabel: 'Crear aula gratis',
+  ctaLabel: 'Empezar 7 días gratis',
   heroCtas: {
     primary: '▶ Empezar ronda de irregulares',
     primaryNote: 'Toda la clase · 5 minutos',
@@ -42,7 +42,7 @@ export const es: LocaleContent = {
       points: [
         'Un turno usa por defecto el tablero 6x6 y un mínimo de tres letras, que sigue puntuando go, ate y saw.',
         'La duración la fijas tú en minutos; por defecto son tres.',
-        'El plan gratis cubre 3 clases de 50; Teacher Pro cuesta 9 $/mes y añade clases ilimitadas e informes.',
+        'El alumnado siempre juega gratis. Los docentes tienen 7 días gratis con su clase y después Teacher Pro cuesta $9 al mes. Se pide tarjeta para empezar y puedes cancelar cuando quieras.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const es: LocaleContent = {
     { icon: 'users', text: 'Juego en vivo para toda la clase; entran con un código de seis caracteres' },
     { icon: 'zap', text: 'Presente, pasado y participio en un tablero compartido, no en tres fichas' },
     { icon: 'monitor', text: 'Tabletas, Chromebooks y el proyector del aula' },
-    { icon: 'lock', text: 'Sin cuentas de estudiante. El plan gratis cubre 3 clases de 50' },
+    { icon: 'lock', text: 'Sin cuentas de estudiante. 7 días gratis con tarjeta y después $9 al mes' },
   ],
   proficiencyLevels: [
     { tag: 'Apoyo', title: 'La forma base', desc: 'Raíces más cortas, temporizador largo y banco visible para que go y eat sumen mientras went aún es nuevo.' },
@@ -100,7 +100,7 @@ export const es: LocaleContent = {
     },
     {
       q: '¿Necesitan cuenta?',
-      a: 'No. Entran con un código de seis caracteres desde la tableta o el Chromebook. Las cuentas quedan en la docente. El plan gratis cubre 3 clases de 50.',
+      a: 'No. Entran con un código de seis caracteres desde la tableta o el Chromebook. Las cuentas quedan en la docente. Los docentes tienen 7 días gratis con tarjeta y después $9 al mes.',
     },
     {
       q: '¿Puedo pegar listas de go/went/gone?',

@@ -2,22 +2,22 @@ import type { HelpLocaleContent } from '../helpTypes';
 
 export const esA: HelpLocaleContent = {
   'create-teacher-account': {
-    title: 'Crea tu cuenta docente gratis',
-    summary: 'Regístrate con Google o con un enlace de un solo uso por email, recibe la aprobación al momento y entra en la Central del profe. Un minuto, sin tarjeta.',
+    title: 'Crea tu cuenta docente',
+    summary: 'Regístrate con Google o con un enlace de un solo uso por email, recibe la aprobación al momento y juega una partida de clase de muestra. Un minuto, y sin tarjeta para registrarte.',
     keywords: 'registro, crear cuenta, iniciar sesión, entrar, cuenta, acceso docente, aprobación, contraseña, google, enlace mágico',
     blocks: [
-      { t: 'p', text: 'Tu alumnado nunca necesita cuenta. Tú sí, para que tus clases, listas de palabras y resultados queden guardados en un solo sitio. Es gratis, y el plan gratuito no caduca.' },
+      { t: 'p', text: 'Tu alumnado nunca necesita cuenta. Tú sí, para que tus clases, listas de palabras y resultados queden guardados en un solo sitio. La cuenta es gratis. Tu propia clase se abre con {trialDays} días gratis de Teacher Pro.' },
       {
         t: 'steps',
         items: [
           { title: 'Abre el registro docente', body: 'Entra en la [Central del profe](app:/teacher) y elige [[education.access.auth_required_cta]]. Si ya tienes una cuenta de LexiClash, elige [[education.access.auth_signin_cta]].' },
           { title: 'Elige cómo entrar', body: '[[auth.continueWithGoogle]] es lo más rápido. ¿Prefieres el email? Escribe tu dirección del centro y te enviamos un enlace de un solo uso, sin contraseña que recordar. También puedes elegir [[auth.magicLink.usePassword]].', shot: 'teacher-signup' },
           { title: 'Recibe la aprobación', body: 'El acceso docente se aprueba al instante. Sin lista de espera y sin llamadas.' },
-          { title: 'Conoce la Central del profe', body: 'Aterrizas en [[teacher.nav.play]] con un juego listo para lanzar. El menú lateral (o la barra inferior en el móvil) tiene [[teacher.nav.classes]], [[teacher.nav.lessons]], [[teacher.nav.reports]] y [[teacher.nav.me]].', shot: 'hq-overview' },
+          { title: 'Conoce la Central del profe', body: 'Primero tienes una partida de clase de muestra. Cuando empiezan tus días gratis, aterrizas en [[teacher.nav.play]] con un juego listo para lanzar. El menú lateral (o la barra inferior en el móvil) tiene [[teacher.nav.classes]], [[teacher.nav.lessons]], [[teacher.nav.reports]] y [[teacher.nav.me]].', shot: 'hq-overview' },
         ],
       },
       { t: 'tip', text: 'No tienes que preparar nada antes de tu primer juego. Pulsa [[teacher.playNow.goLive]] y LexiClash crea una clase por ti mientras el código aparece en la pizarra.' },
-      { t: 'pro', text: 'El plan gratuito incluye {classes} clases de hasta {students} alumnos cada una. Teacher Pro es opcional y solo importa cuando das clase a más grupos o quieres informes más detallados.' },
+      { t: 'pro', text: 'Para jugar con tu propia clase empiezas Teacher Pro: añades una tarjeta, tienes {trialDays} días gratis y después pagas {price} al mes hasta que canceles. Te avisamos por email el día antes del primer cobro. El alumnado siempre juega gratis.' },
     ],
   },
   'create-a-class': {
@@ -36,7 +36,7 @@ export const esA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'El idioma de la clase importa: es el idioma en el que juega. Una clase de inglés juega con palabras en inglés aunque tu pantalla esté en español.' },
-      { t: 'pro', text: 'Plan gratuito: hasta {classes} clases, cada una con hasta {students} alumnos. Teacher Pro elimina los dos límites.' },
+      { t: 'pro', text: 'Teacher Pro cubre todas tus clases y todo tu alumnado, sin límite. Los primeros {trialDays} días son gratis con tarjeta y después cuesta {price} al mes.' },
     ],
   },
   'start-a-live-game': {
@@ -136,7 +136,7 @@ export const esA: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Para ver quién ha terminado, abre [[teacher.dashboard.tools]] y luego [[eduHq.tools.assignments]]. Las tareas aparecen como activas, atrasadas y completadas.' },
-      { t: 'pro', text: 'Plan gratuito: {assignments} tareas por clase. Con Teacher Pro son ilimitadas.' },
+      { t: 'pro', text: 'Los deberes forman parte de Teacher Pro, sin límite de tareas.' },
     ],
   },
 };

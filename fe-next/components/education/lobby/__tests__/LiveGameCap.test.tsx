@@ -37,12 +37,12 @@ beforeEach(() => {
 });
 
 describe('LiveGameCapCard', () => {
-  it('tells a free teacher the month is used up and offers the 14-day trial', () => {
+  it('tells a free teacher the month is used up and offers the 7-day trial', () => {
     render(<LiveGameCapCard used={15} />);
     const card = screen.getByTestId('live-game-cap-card');
     expect(card).toHaveTextContent('You used all 15 free class games this month');
     expect(card).toHaveTextContent('come back on');
-    expect(screen.getByTestId('live-game-cap-cta')).toHaveTextContent('Try Pro free for 14 days');
+    expect(screen.getByTestId('live-game-cap-cta')).toHaveTextContent('Try Pro free for 7 days');
     expect(screen.getByTestId('live-game-cap-school')).toHaveAttribute('href', '/en/teacher/upgrade?plan=school&source=live_game_limit_school');
   });
 

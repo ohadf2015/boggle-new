@@ -2,18 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { teacherDay2Value } from '../teacherDay2Value';
 import { DAY2_CHECKOUT_SOURCE, day2ReportUrl, day2UpgradeUrl } from '@/lib/education/day2ValueEmail';
 import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { isProOfferEntry } from '@/lib/education/pro/upgradeEntry';
 
 const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
 
-/** Softened claim only. Hard line is forbidden — a Polar trial can leave a card on file. */
+/** Names no plan: a teacher whose card trial ended has none. The hard line is forbidden too, a trial can leave a card on file. */
 const REASSURANCE: Record<(typeof LOCALES)[number], string> = {
-  en: 'The free plan stays free. No card is needed to keep using it, and you will not be charged unless you choose to upgrade.',
-  es: 'El plan gratuito sigue siendo gratis. No necesitas tarjeta para seguir usándolo, y no te cobraremos a menos que decidas mejorar a Pro.',
-  he: 'התוכנית החינמית נשארת חינמית. לא צריך כרטיס אשראי כדי להמשיך להשתמש בה, ואין שום חיוב אלא אם בוחרים לשדרג.',
-  sv: 'Den kostnadsfria planen förblir gratis. Du behöver inget kort för att fortsätta använda den, och vi debiterar dig inte om du inte själv väljer att uppgradera.',
-  ja: '無料プランはそのまま無料です。使い続けるのにカードは不要で、アップグレードを選ばない限り請求されることはありません。',
-  ru: 'Бесплатный план остаётся бесплатным. Карта не нужна, чтобы продолжать им пользоваться, и мы не спишем деньги, пока вы сами не решите перейти на Pro.',
+  en: 'Your class, students and results stay saved. You will not be charged unless you choose Teacher Pro.',
+  es: 'Tu clase, tus estudiantes y sus resultados quedan guardados. No te cobraremos a menos que elijas Teacher Pro.',
+  he: 'הכיתה, התלמידים והתוצאות שלך נשמרים. אין שום חיוב אלא אם בוחרים ב-Teacher Pro.',
+  sv: 'Din klass, dina elever och resultaten finns sparade. Vi debiterar dig inte om du inte själv väljer Teacher Pro.',
+  ja: 'クラス、生徒、結果はそのまま保存されます。Teacher Proを選ばない限り、請求されることはありません。',
+  ru: 'Ваш класс, ученики и результаты сохраняются. Мы не спишем деньги, пока вы сами не выберете Teacher Pro.',
 };
 
 const FORBIDDEN_HARD_CLAIM = 'no card required, nothing renews automatically';
@@ -67,7 +68,7 @@ describe('teacherDay2Value', () => {
     }
   });
 
-  it.each(LOCALES)('%s: the trial is the button, the report is the secondary link, and the free-plan reassurance precedes the price', (locale) => {
+  it.each(LOCALES)('%s: the trial is the button, the report is the secondary link, and the nothing-is-charged line precedes the price', (locale) => {
     const { html } = teacherDay2Value({ fullName: 'Ada', locale, studentsJoined: 4, gamesPlayed: 7, offer: 'trial' });
     const report = html.indexOf(esc(day2ReportUrl(locale)));
     const reassurance = html.indexOf(REASSURANCE[locale]);
@@ -81,6 +82,8 @@ describe('teacherDay2Value', () => {
     expect(html).toContain(trialLabel);
     expect(html.toLowerCase()).not.toContain(FORBIDDEN_HARD_CLAIM);
     expect(html).not.toContain('/י');
+    expect(html).toContain(String(TEACHER_PRO_TRIAL_DAYS));
+    expect(html).not.toMatch(/free plan|plan gratuito|תוכנית החינמית|kostnadsfria planen|無料プラン|бесплатный план/i);
     expect(day2UpgradeUrl(locale)).toContain(`source=${DAY2_CHECKOUT_SOURCE}`);
     expect(isProOfferEntry(DAY2_CHECKOUT_SOURCE)).toBe(true);
 

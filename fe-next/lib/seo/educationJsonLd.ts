@@ -4,7 +4,8 @@
 // EducationalOrganization signals the educational use case to AI crawlers.
 // BreadcrumbList mirrors the /guides pattern for consistent site navigation.
 
-import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_PRICE_USD, TEACHER_PRO_PRICE_USD as P } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_TRIAL_DAYS as D } from '@/lib/education/pro/trialDays';
 import { LEXICLASH_SAME_AS } from './socialProfiles';
 
 const BASE_URL = 'https://www.lexiclash.live';
@@ -60,12 +61,12 @@ export function buildEducationFaqJsonLd(locale: string, faq: FaqItem[]) {
 }
 
 const ORG_DESCRIPTION: Record<string, string> = {
-  en: 'LexiClash Education provides classroom-ready word games, vocabulary duels, and a teacher dashboard for assigning curriculum-aligned exercises and tracking student progress. Free to use, browser-based, no downloads required.',
-  he: 'LexiClash Education מספק משחקי מילים מוכנים לכיתה, דו-קרבות אוצר מילים ולוח בקרה למורים להקצאת תרגילים מותאמי תכנית לימודים ומעקב אחר התקדמות תלמידים. שימוש חינם, מבוסס דפדפן, ללא הורדות.',
-  sv: 'LexiClash Education erbjuder klassrumsfärdiga ordspel, ordförrådsdueller och en lärarpanel för att tilldela läroplansanpassade övningar och följa elevernas framsteg. Gratis att använda, webbläsarbaserad, inga nedladdningar krävs.',
-  ja: 'LexiClash Educationは、教室向けのワードゲーム、語彙デュエル、カリキュラムに沿った課題の割り当てと生徒の進捗追跡のための教師ダッシュボードを提供します。無料、ブラウザベース、ダウンロード不要。',
-  es: 'LexiClash Education ofrece juegos de palabras listos para el aula, duelos de vocabulario y un panel del profesor para asignar ejercicios alineados con el currículo y monitorear el progreso de los estudiantes. Gratis, basado en navegador, sin descargas.',
-  ru: 'LexiClash Education предоставляет готовые к использованию словесные игры, дуэли словарного запаса и панель для учителя для назначения упражнений, соответствующих учебной программе, и отслеживания прогресса учащихся. Бесплатно, в браузере, без скачивания.',
+  en: `LexiClash Education provides classroom-ready word games, vocabulary duels, and a teacher dashboard for assigning curriculum-aligned exercises and tracking student progress. Browser-based, no downloads. Students always play free; teachers get ${D} free days, then $${P} a month.`,
+  he: `LexiClash Education מספק משחקי מילים מוכנים לכיתה, דו-קרבות אוצר מילים ולוח בקרה למורים להקצאת תרגילים מותאמי תכנית לימודים ומעקב אחר התקדמות תלמידים. מבוסס דפדפן, ללא הורדות. התלמידים תמיד משחקים בחינם; למורים ${D} ימים חינם, ואחר כך ${P}$ לחודש.`,
+  sv: `LexiClash Education erbjuder klassrumsfärdiga ordspel, ordförrådsdueller och en lärarpanel för att tilldela läroplansanpassade övningar och följa elevernas framsteg. Webbläsarbaserad, inga nedladdningar. Eleverna spelar alltid gratis; lärare får ${D} dagar gratis, sedan $${P} i månaden.`,
+  ja: `LexiClash Educationは、教室向けのワードゲーム、語彙デュエル、カリキュラムに沿った課題の割り当てと生徒の進捗追跡のための教師ダッシュボードを提供します。ブラウザベース、ダウンロード不要。生徒はいつでも無料、先生は${D}日間無料でその後は月$${P}です。`,
+  es: `LexiClash Education ofrece juegos de palabras listos para el aula, duelos de vocabulario y un panel del profesor para asignar ejercicios alineados con el currículo y monitorear el progreso de los estudiantes. En el navegador, sin descargas. Los estudiantes siempre juegan gratis; los docentes tienen ${D} días gratis y después $${P} al mes.`,
+  ru: `LexiClash Education предоставляет готовые к использованию словесные игры, дуэли словарного запаса и панель для учителя для назначения упражнений, соответствующих учебной программе, и отслеживания прогресса учащихся. В браузере, без скачивания. Ученики всегда играют бесплатно; учителям ${D} дней бесплатно, затем $${P} в месяц.`,
 };
 
 export function buildEducationOrgJsonLd(locale: string) {
@@ -90,7 +91,6 @@ export function buildEducationOrgJsonLd(locale: string) {
       educationalRole: 'teacher',
     },
     educationalUse: ['Vocabulary Building', 'Classroom Activity', 'Language Learning'],
-    isAccessibleForFree: true,
   };
 }
 
@@ -125,7 +125,8 @@ export function buildEducationCourseJsonLd(locale: string) {
     isAccessibleForFree: true,
     offers: {
       '@type': 'Offer' as const,
-      category: 'Free',
+      // Self-paced play is free for anyone; a teacher-led class needs Teacher Pro.
+      category: 'Partially Free',
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
@@ -171,7 +172,7 @@ export function buildEducationBreadcrumbJsonLd(locale: string) {
 // WebApplication is the schema type AI engines (ChatGPT, Perplexity, Google AI
 // Overviews) match for product-comparison queries like "free word games for
 // classroom", "Quizlet alternative no signup", "vocabulary game online free".
-// The zero-price Offer + isAccessibleForFree is the decisive "free" signal.
+// The offers say what is open without a card and what a class costs after the free days.
 // provider references the canonical EducationalOrganization @id so crawlers
 // resolve one entity, not a parallel org node.
 const WEBAPP_FEATURES: Record<string, string[]> = {
@@ -181,7 +182,7 @@ const WEBAPP_FEATURES: Record<string, string[]> = {
     'Teacher dashboard: custom word lists, progress tracking, class analytics',
     `${LANGUAGE_COUNT} languages including Hebrew (RTL) and Japanese, each with its own dictionary`,
     'Curriculum-aligned difficulty for primary, secondary, and ESL/EFL learners',
-    'Runs in any browser — no downloads and no ads in class; Teacher Pro is optional',
+    `Runs in any browser, no downloads and no ads in class; ${D} free days, then Teacher Pro at $${P} a month`,
   ],
   he: [
     `בלי הרשמת תלמידים — הצטרפות לכיתה עם קוד בן ${JOIN_CODE_LENGTH} תווים`,
@@ -189,7 +190,7 @@ const WEBAPP_FEATURES: Record<string, string[]> = {
     'לוח בקרה למורה: רשימות מילים מותאמות, מעקב התקדמות, אנליטיקת כיתה',
     `${LANGUAGE_COUNT} שפות כולל עברית (RTL) ויפנית, לכל אחת מילון משלה`,
     'רמת קושי מותאמת תכנית לימודים ליסודי, על-יסודי ולומדי אנגלית כשפה שנייה',
-    'פועל בכל דפדפן — בלי הורדות ובלי פרסומות בשיעור; מסלול Teacher Pro הוא אופציונלי',
+    `פועל בכל דפדפן, בלי הורדות ובלי פרסומות בשיעור; ${D} ימים חינם, ואחר כך Teacher Pro ב-${P}$ לחודש`,
   ],
   sv: [
     `Ingen elevregistrering — gå med i en klass med en kod på ${JOIN_CODE_LENGTH} tecken`,
@@ -197,7 +198,7 @@ const WEBAPP_FEATURES: Record<string, string[]> = {
     'Lärarpanel: anpassade ordlistor, framstegsspårning, klassanalys',
     `${LANGUAGE_COUNT} språk inklusive hebreiska (RTL) och japanska, var och en med egen ordbok`,
     'Läroplansanpassad svårighetsgrad för grundskola, gymnasium och ESL/EFL',
-    'Körs i valfri webbläsare — inga nedladdningar och ingen reklam i klassrummet; Teacher Pro är valfritt',
+    `Körs i valfri webbläsare, inga nedladdningar och ingen reklam i klassrummet; ${D} dagar gratis, sedan Teacher Pro för $${P} i månaden`,
   ],
   ja: [
     `生徒の登録不要 — ${JOIN_CODE_LENGTH}文字のコードでクラスに参加`,
@@ -205,7 +206,7 @@ const WEBAPP_FEATURES: Record<string, string[]> = {
     '教師ダッシュボード：カスタム単語リスト、進捗追跡、クラス分析',
     `ヘブライ語（RTL）と日本語を含む${LANGUAGE_COUNT}言語、それぞれ独自の辞書`,
     '小学校・中等教育・ESL/EFL学習者向けのカリキュラム準拠の難易度',
-    'あらゆるブラウザで動作 — ダウンロード不要、授業中の広告なし。Teacher Pro は任意です',
+    `あらゆるブラウザで動作。ダウンロード不要、授業中の広告なし。${D}日間無料、その後はTeacher Pro（月$${P}）`,
   ],
   es: [
     `Sin registro de estudiantes — únete a una clase con un código de ${JOIN_CODE_LENGTH} caracteres`,
@@ -213,7 +214,7 @@ const WEBAPP_FEATURES: Record<string, string[]> = {
     'Panel del profesor: listas personalizadas, seguimiento de progreso, análisis de clase',
     `${LANGUAGE_COUNT} idiomas incluyendo hebreo (RTL) y japonés, cada uno con su propio diccionario`,
     'Dificultad alineada al currículo para primaria, secundaria y ESL/EFL',
-    'Funciona en cualquier navegador — sin descargas y sin anuncios en clase; Teacher Pro es opcional',
+    `Funciona en cualquier navegador, sin descargas y sin anuncios en clase; ${D} días gratis y después Teacher Pro por $${P} al mes`,
   ],
   ru: [
     `Без регистрации учеников — присоединись к классу с кодом из ${JOIN_CODE_LENGTH} символов`,
@@ -221,7 +222,7 @@ const WEBAPP_FEATURES: Record<string, string[]> = {
     'Панель учителя: пользовательские списки слов, отслеживание прогресса, аналитика класса',
     `${LANGUAGE_COUNT} языков включая иврит (RTL) и японский, каждый с собственным словарем`,
     'Уровень сложности, соответствующий учебной программе для начальной, средней и старшей школы, ESL/EFL',
-    'Работает в любом браузере — без скачивания и без рекламы на уроке; Teacher Pro не обязателен',
+    `Работает в любом браузере, без скачивания и без рекламы на уроке; ${D} дней бесплатно, затем Teacher Pro за $${P} в месяц`,
   ],
 };
 
@@ -238,14 +239,13 @@ export function buildEducationWebApplicationJsonLd(locale: string) {
     operatingSystem: 'Web browser (Chrome, Safari, Firefox, Edge)',
     browserRequirements: 'Requires JavaScript. Works on phone, tablet, and desktop.',
     inLanguage: LOCALES,
-    isAccessibleForFree: true,
-    // Free plan first (the decisive "free" signal), then the live Teacher Pro price so AI
+    // What is open without a card first, then the live Teacher Pro price and its trial so AI
     // answers to "how much is LexiClash for teachers" quote $9/month from the source, not a
     // guess. Same price as the Product schema on /teacher/upgrade (teacherUpgradeJsonLd).
     offers: [
       {
         '@type': 'Offer' as const,
-        name: 'Free',
+        name: 'Sample class game, no card',
         price: '0',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
@@ -253,6 +253,7 @@ export function buildEducationWebApplicationJsonLd(locale: string) {
       {
         '@type': 'Offer' as const,
         name: 'Teacher Pro',
+        description: `First ${D} days free with a card, then $${P} a month until cancelled. Students always play free.`,
         url: `${BASE_URL}/${lang}/teacher/upgrade`,
         price: String(TEACHER_PRO_PRICE_USD),
         priceCurrency: 'USD',

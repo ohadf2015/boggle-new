@@ -1,6 +1,6 @@
 {
   "title": "Actividades de fin de año — Juegos de Palabras",
-  "description": "Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. Gratis para empezar.",
+  "description": "Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. 7 días gratis, después $9/mes.",
   "keywords": [
     "actividades fin de año",
     "juegos últimos días escuela",
@@ -41,7 +41,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/end-of-year-classroom-activities"
   },
   "ogTitle": "Actividades de fin de año — Juegos de Palabras",
-  "ogDescription": "Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. Gratis para empezar.",
+  "ogDescription": "Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. 7 días gratis, después $9/mes.",
   "ogLocale": "es_ES",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/es/education/end-of-year-classroom-activities",
@@ -55,7 +55,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Actividades de fin de año — Juegos de Palabras",
-  "twDescription": "Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. Gratis para empezar.",
+  "twDescription": "Mantén a los estudiantes comprometidos en los últimos días. Juegos de palabras sin calificación. 7 días gratis, después $9/mes.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-es.webp"
   ]

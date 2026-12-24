@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: 'LexiClash vs Wordwall — Free Wordwall Alternative for Word Games (2026) | LexiClash',
-    description: 'LexiClash vs Wordwall compared: dedicated word-formation gameplay vs templated activities. Whole class free, no Wordwall subscription, no student signup, 6 native dictionaries. The free Wordwall alternative for vocabulary teachers.',
+    description: 'LexiClash vs Wordwall compared: dedicated word-formation gameplay vs templated activities. No student signup, 6 native dictionaries. Students play free; teachers get 7 days free, then $9/mo.',
     keywords: 'lexiclash vs wordwall, wordwall alternative, free wordwall alternative, wordwall vs lexiclash, alternatives to wordwall, free wordwall replacement, wordwall for free, classroom word game wordwall, vocabulary tool wordwall, wordwall classroom multiplayer',
     openGraph: {
       title: 'LexiClash vs Wordwall — The Free Alternative',
-      description: 'Dedicated word games beat templated activities. No subscription. 6 languages. Whole class free.',
+      description: 'Dedicated word games beat templated activities. 6 languages. Teachers get 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -47,22 +47,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const faqs = [
-  { q: 'Is LexiClash a free alternative to Wordwall?', a: 'Yes — LexiClash runs a whole class of up to 50 students free, on 3 classes. Class play stays free. Teacher Pro ($9/mo) is the paid upgrade for teacher tools: class analytics, printable reports, and calm-mode pressure dials. Wordwall has a free tier (limited to 5 active activities, basic templates) and paid plans starting at £4-9/month for unlimited activities and advanced templates.' },
+  { q: 'Is LexiClash a free alternative to Wordwall?', a: 'Partly. Students always play free, and a regular multiplayer room for up to 50 players is free, with no account or card. Class tools (class games with your own lists, homework, reports) are free for 7 days with a card, then Teacher Pro is $9 a month until you cancel. Wordwall has a free tier (limited to 5 active activities, basic templates) and paid plans starting at £4-9/month for unlimited activities and advanced templates.' },
   { q: 'How is LexiClash different from Wordwall?', a: 'Wordwall is a templated activity platform — teachers fill in word lists and get pre-built activities (match-up, anagram, balloon pop, quiz). LexiClash is a dedicated word-formation game — students play actual Boggle-style grids, anagrams, and word wheels with real multiplayer mechanics. Wordwall favors variety of templates; LexiClash favors depth of word-game experience.' },
   { q: 'Do students need accounts on LexiClash?', a: 'No. Students join a classroom session with a 6-character code. Wordwall activities are typically student-account-free too (just a link), but Wordwall gates leaderboards, time limits, and tracking behind teacher accounts and paid tiers.' },
   { q: 'Can teachers upload their own word lists?', a: 'Yes on both. LexiClash word lists upload as plain CSV or paste-in. Wordwall has a similar workflow but requires you to pick a template + redo for each new activity type.' },
   { q: 'Which is better for ESL or language classes?', a: 'LexiClash has built-in dictionaries for English, Hebrew (RTL), Spanish, Swedish, Japanese and Russian — vocabulary games run natively in each language. Wordwall supports any language for activity text but doesn’t have native word-game mechanics tied to language dictionaries.' },
-  { q: 'Does LexiClash have whole-class multiplayer?', a: 'Yes — real-time, up to 50 students per class, all free. Wordwall’s "Race The Clock" and similar live modes are mostly Wordwall Pro/Plus features.' },
+  { q: 'Does LexiClash have whole-class multiplayer?', a: 'Yes — real-time, up to 50 students per class game. Wordwall’s "Race The Clock" and similar live modes are mostly Wordwall Pro/Plus features.' },
   { q: 'How long is a typical session?', a: '5-10 minutes for whole-class multiplayer; 2-3 minutes for 1v1 vocabulary duels. Same 5-minute warm-up window Wordwall is used for, but with deeper word-game mechanics.' },
 ];
 
 const compareRows: ReadonlyArray<readonly [string, string, string]> = [
-  ['Free class play', '✓ 3 classes × 50 students', '✗ 5 activity limit free'],
-  ['Pricing', 'Free play; Teacher Pro $9/mo', 'Pro £4-9/mo, Plus £15/mo'],
+  ['Before you pay', '7 days free, card needed', 'Free account with 5 activities'],
+  ['Pricing', 'Teacher Pro $9/mo; students free', 'Pro £4-9/mo, Plus £15/mo'],
   ['No student signup', '✓ 6-character join code', '✓ link-based'],
   ['Game type', 'Dedicated word-formation games', 'Templated activities (match/quiz/spin)'],
   ['Word-game depth (Boggle/Wheel/Anagram)', '✓ Native mechanics', 'Anagram template only'],
-  ['Live whole-class multiplayer', '✓ Free', '✓ Pro tier'],
+  ['Live whole-class multiplayer', '✓', '✓ Pro tier'],
   ['1v1 student duels', '✓ Built-in', '✗'],
   ['6 native-dictionary languages', '✓ EN/HE/SV/JA/ES/RU', 'Activity text any language; no dictionaries'],
   ['Custom curriculum word lists', '✓', '✓'],
@@ -124,7 +124,7 @@ export default async function Page({ params }: PageProps) {
             Great breadth. But for vocabulary teachers who specifically want word-formation gameplay (find words on a grid,
             build anagrams, spin word wheels), Wordwall&apos;s anagram template is shallow compared to a purpose-built
             word-game platform. LexiClash trades template variety for depth in the one category teachers reach for most: word
-            games. Whole class free, no Wordwall subscription, no student signup, six languages with native dictionaries.
+            games. No student signup, no limit on activities, six languages with native dictionaries.
           </p>
         }
       >
@@ -152,12 +152,12 @@ export default async function Page({ params }: PageProps) {
             today&apos;s prices.
           </p>
           <p>
-            With LexiClash, class play is free for 3 classes of up to 50 students each, and there is no cap on word
-            lists. Teacher Pro ($9 a month) adds class analytics and printable reports.
+            LexiClash has no free teacher account. Teachers get 7 days free with a card, then Teacher Pro is $9 a month, with no
+            cap on word lists, plus class analytics and printable reports. Students always play free.
           </p>
           <p>
             If you mostly use Wordwall&apos;s anagram or word-search style activities and keep hitting the 5-activity
-            cap, LexiClash covers that for free. If you need quizzes, balloon pops or image matching, Wordwall&apos;s
+            cap, LexiClash covers that for $9 a month. If you need quizzes, balloon pops or image matching, Wordwall&apos;s
             paid plan is the better fit.
           </p>
         </Prose>
@@ -168,10 +168,10 @@ export default async function Page({ params }: PageProps) {
           variant="paper"
           items={[
             { title: 'Word-formation depth', desc: 'Wordwall\'s anagram template scrambles letters; that\'s it. LexiClash has Boggle-style grids, multi-letter word wheels with center-letter rules, and proper anagram puzzles — actual word-game mechanics.' },
-            { title: 'Real-time multiplayer in free tier', desc: 'Wordwall\'s live multiplayer modes are mostly Pro features. LexiClash classroom multiplayer is free, full-featured, and supports up to 50 students per class.' },
+            { title: 'Real-time multiplayer', desc: 'Wordwall\'s live multiplayer modes are mostly Pro features. LexiClash class games are live by default and support up to 50 students.' },
             { title: '6 native-dictionary languages', desc: 'For ESL, Hebrew immersion, Spanish bilingual — LexiClash has full dictionaries in EN/HE/SV/JA/ES/RU. Wordwall is text-only multilingual, no language-game depth.' },
             { title: '1v1 vocabulary duels', desc: 'Pair students for head-to-head 2-3 minute word battles. Wordwall doesn\'t have a paired-student game format.' },
-            { title: 'No 5-activity limit', desc: 'Wordwall\'s free tier caps you at 5 active activities. LexiClash has no activity cap — make as many word lists as you want, at no cost — custom lists are a free-tier feature.' },
+            { title: 'No 5-activity limit', desc: 'Wordwall\'s free tier caps you at 5 active activities. LexiClash has no activity cap — make as many word lists as you want.' },
             { title: 'Faster setup for word games', desc: 'Wordwall: pick template, paste words, configure. LexiClash: pick a list, share the code. Under 60 seconds vs 2-5 minutes per activity.' },
           ].map((item) => ({ title: item.title, body: item.desc }))}
         />
@@ -217,8 +217,8 @@ export default async function Page({ params }: PageProps) {
       <CtaBand
         tone="pink"
         title="Try it before next class"
-        body="5-minute slot, vocabulary list ready, code on the projector. If word-game depth matters more than template variety for your classroom, LexiClash is built for that. Class play stays free with no student signup. Teacher Pro ($9/mo) is optional and only unlocks teacher tools: class analytics, printable reports, and calm-mode pressure dials."
-        actions={<LandingButton href={`/${locale}/education/classroom-game`}>Start a Classroom Game Free</LandingButton>}
+        body="5-minute slot, vocabulary list ready, code on the projector. If word-game depth matters more than template variety for your classroom, LexiClash is built for that. No student signup, and students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime."
+        actions={<LandingButton href={`/${locale}/education/classroom-game`}>Try a Classroom Game</LandingButton>}
         art={LANDING_ART.trophy('')}
       />
     </LandingPage>

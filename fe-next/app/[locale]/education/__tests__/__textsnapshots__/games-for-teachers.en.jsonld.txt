@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/en/education/games-for-teachers#page",
   "name": "Free Word Games for Teachers — Zero Prep, Class Analytics | LexiClash",
-  "description": "Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. Free to start.",
+  "description": "Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. 7 days free, then $9/mo.",
   "url": "https://www.lexiclash.live/en/education/games-for-teachers",
   "inLanguage": "en",
   "isPartOf": {
@@ -38,7 +38,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Free Word Games for Teachers",
+      "name": "Word Games for Teachers",
       "item": "https://www.lexiclash.live/en/education/games-for-teachers"
     }
   ]
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/en/education/games-for-teachers#resource",
   "name": "Free Word Games for Teachers — Zero Prep, Class Analytics | LexiClash",
-  "description": "Create a class in LexiClash Education and share a 6-character join code. Students play in any browser — Chromebook, phone, or tablet — with no app or student account. Use your own vocabulary list. A round takes 2–10 minutes for a warm-up, brain break, or sub day. The free plan fits 3 classes of up to 50 students.",
+  "description": "Create a class in LexiClash Education and share a 6-character join code. Students play in any browser — Chromebook, phone, or tablet — with no app or student account. Use your own vocabulary list. A round takes 2–10 minutes for a warm-up, brain break, or sub day. Teachers get 7 days free with a card, then it is $9 a month.",
   "url": "https://www.lexiclash.live/en/education/games-for-teachers",
   "inLanguage": "en",
   "learningResourceType": "Activity",
@@ -99,7 +99,7 @@
       "name": "How much prep time is required?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Zero. Create a free account, pick or upload a vocabulary list, share a link or code with students, and start playing. No lesson plans, worksheets, or material prep needed. Games work on Chromebooks, tablets, and phones."
+        "text": "Zero. Create an account, start your 7 free days, pick or upload a vocabulary list, share a link or code with students, and start playing. No lesson plans, worksheets, or material prep needed. Games work on Chromebooks, tablets, and phones."
       }
     },
     {
@@ -142,7 +142,7 @@
   "@type": "Course",
   "@id": "https://www.lexiclash.live/en/education/games-for-teachers#course",
   "name": "Free Word Games for Teachers — Zero Prep, Class Analytics | LexiClash",
-  "description": "Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. Free to start.",
+  "description": "Free browser-based word games built for real classrooms: zero prep, custom vocabulary lists, per-student progress tracking. Use as 5-min warm-up, brain break, or sub-day activity. 7 days free, then $9/mo.",
   "url": "https://www.lexiclash.live/en/education/games-for-teachers",
   "provider": {
     "@type": "Organization",
@@ -153,7 +153,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

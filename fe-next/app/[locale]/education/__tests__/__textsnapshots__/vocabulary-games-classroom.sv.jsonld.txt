@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/sv/education/vocabulary-games-classroom#page",
   "name": "Gratis ordförråd spel för klassrummet — Live multiplayer, 6 språk | LexiClash",
-  "description": "Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Gratis att börja.",
+  "description": "Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Lärare: 7 dagar gratis, sedan $9/mån.",
   "url": "https://www.lexiclash.live/sv/education/vocabulary-games-classroom",
   "inLanguage": "sv",
   "isPartOf": {
@@ -32,7 +32,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Gratis ordförråd spel för klassrummet",
+      "name": "Ordförrådsspel för klassrummet",
       "item": "https://www.lexiclash.live/sv/education/vocabulary-games-classroom"
     }
   ]
@@ -43,7 +43,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/sv/education/vocabulary-games-classroom#resource",
   "name": "Gratis ordförråd spel för klassrummet — Live multiplayer, 6 språk | LexiClash",
-  "description": "Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Gratis att börja.",
+  "description": "Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Lärare: 7 dagar gratis, sedan $9/mån.",
   "url": "https://www.lexiclash.live/sv/education/vocabulary-games-classroom",
   "inLanguage": "sv",
   "learningResourceType": "Game",
@@ -144,7 +144,7 @@
   "@type": "Course",
   "@id": "https://www.lexiclash.live/sv/education/vocabulary-games-classroom#course",
   "name": "Gratis ordförråd spel för klassrummet — Live multiplayer, 6 språk | LexiClash",
-  "description": "Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Gratis att börja.",
+  "description": "Gratis ordförråd spel för klassrummet. Live multiplayer, 1v1 ordförrådsdueller, dina ordlistor. 6 språk inkl. hebreiska och ryska. Vilken webbläsare som helst. Lärare: 7 dagar gratis, sedan $9/mån.",
   "url": "https://www.lexiclash.live/sv/education/vocabulary-games-classroom",
   "provider": {
     "@type": "Organization",
@@ -155,7 +155,7 @@
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
-    "category": "Free",
+    "category": "Partially Free",
     "price": "0",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock"

@@ -1,6 +1,6 @@
 {
   "title": "Бесплатные словарные игры для класса — Живой мультиплеер, 6 языков | LexiClash",
-  "description": "Бесплатные словарные игры для класса. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Бесплатный старт.",
+  "description": "Бесплатные словарные игры для класса. Живой мультиплеер, дуэли 1v1, ваши списки слов. Английский, испанский, иврит, шведский, японский, русский. Любой браузер. Учителю: 7 дней бесплатно, затем $9/мес.",
   "keywords": "vocabulary games for classroom, classroom vocabulary games, free vocabulary games, classroom word games, vocabulary games for students, vocabulary games online free, multiplayer vocabulary game, free vocabulary game for teachers, free word games for kids classroom",
   "robots": {
     "index": true,

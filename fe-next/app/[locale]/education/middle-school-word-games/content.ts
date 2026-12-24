@@ -16,7 +16,7 @@ const EN: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'Word Games for Middle School | Vocabulary Building',
-    description: 'Free word games for 6th–8th grade classrooms. Real competitive gameplay, custom vocabulary lists, live multiplayer—no email required.',
+    description: 'Word games for 6th–8th grade classrooms, free for students. Real competitive gameplay, custom vocabulary lists, live multiplayer—no email required.',
     keywords: [
       'word games for middle school',
       'vocabulary games for middle school',
@@ -30,7 +30,7 @@ const EN: EducationLandingContent = {
   },
   hero: {
     facts: [
-      'Free to start',
+      '7 days free, then $9/mo',
       'No student email needed',
       'Works on any device',
       'Upload your own word lists',
@@ -43,7 +43,7 @@ const EN: EducationLandingContent = {
     subtitle:
       'Competitive, real stakes, no mascots. Join live with a code—up to a whole class at once.',
     primaryCta: {
-      label: 'Create a free classroom',
+      label: 'Start 7 free days',
       href: '/education/classroom-game',
     },
     secondaryCta: {
@@ -54,7 +54,7 @@ const EN: EducationLandingContent = {
   answer: {
     question: 'What word games work for middle school classrooms?',
     answer:
-      'LexiClash is a free browser-based word game where students join live classrooms with a code to compete in word hunts, vocabulary challenges, and real-time multiplayer games. Teachers get progress tracking and can upload custom vocabulary lists for any subject. No email required.',
+      'LexiClash is a browser-based word game where students join live classrooms with a code to compete in word hunts, vocabulary challenges, and real-time multiplayer games. Teachers get progress tracking and can upload custom vocabulary lists for any subject. Students play free, no email required; teachers get 7 days free with a card, then $9 a month.',
   },
   sections: [
     {
@@ -251,7 +251,7 @@ const HE: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'משחקי מילים לחטיבת ביניים | אוצר מילים',
-    description: 'משחקי מילים חינמיים לכיתות ז׳–ט׳. תחרות אמיתיות, רשימות מילים מותאמות, משחק בהזמן הממשי—ללא דוא״ל.',
+    description: 'משחקי מילים לכיתות ז׳–ט׳, חינם לתלמידים. תחרות אמיתיות, רשימות מילים מותאמות, משחק בהזמן הממשי—ללא דוא״ל.',
     keywords: [
       'משחקי מילים לחטיבת ביניים',
       'משחקי אוצר מילים',
@@ -265,7 +265,7 @@ const HE: EducationLandingContent = {
   },
   hero: {
     facts: [
-      'חינמי להתחלה',
+      '7 ימים חינם, ואז $9 לחודש',
       'אין צורך בדוא״ל',
       'עובד בכל מכשיר',
       'העלו רשימות מילים משלכם',
@@ -278,7 +278,7 @@ const HE: EducationLandingContent = {
     subtitle:
       'תחרויות אמיתיות, הימורים שקול, ללא דמויות קטנות. הצטרפו עם קוד—כל הכיתה בו-זמנית.',
     primaryCta: {
-      label: 'צרו כיתה חינמית',
+      label: 'התחילו 7 ימים חינם',
       href: '/education/classroom-game',
     },
     secondaryCta: {
@@ -289,7 +289,7 @@ const HE: EducationLandingContent = {
   answer: {
     question: 'אילו משחקי מילים מתאימים לחטיבת ביניים?',
     answer:
-      'LexiClash היא משחק מילים חינמי בדפדפן שבו תלמידים נכנסים לכיתות חיות עם קוד כדי להתחרות בציד מילים, אתגרי אוצר מילים ומשחקים מרובי שחקנים בזמן אמת. מורים מקבלים מעקב התקדמות ויכולים להעלות רשימות מילים מותאמות לכל נושא. אין דוא״ל נדרש.',
+      'LexiClash היא משחק מילים בדפדפן שבו תלמידים נכנסים לכיתות חיות עם קוד כדי להתחרות בציד מילים, אתגרי אוצר מילים ומשחקים מרובי שחקנים בזמן אמת. מורים מקבלים מעקב התקדמות ויכולים להעלות רשימות מילים מותאמות לכל נושא. תלמידים משחקים בחינם ובלי דוא״ל; מורים מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
   },
   sections: [
     {
@@ -520,7 +520,7 @@ const ES: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'Juegos de Palabras para Secundaria | Vocabulario',
-    description: 'Juegos de palabras gratis para aulas de secundaria. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.',
+    description: 'Juegos de palabras para aulas de secundaria, gratis para los estudiantes. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.',
     keywords: [
       'juegos de palabras para secundaria',
       'juegos de vocabulario para secundaria',
@@ -534,7 +534,7 @@ const ES: EducationLandingContent = {
   },
   hero: {
     facts: [
-      'Gratis para empezar',
+      '7 días gratis, después $9/mes',
       'Sin email requerido',
       'Funciona en cualquier dispositivo',
       'Sube tus propias listas de palabras',
@@ -547,7 +547,7 @@ const ES: EducationLandingContent = {
     subtitle:
       'Competencia real, apuestas auténticas, sin personajes de dibujos. Únete con un código—toda la clase a la vez.',
     primaryCta: {
-      label: 'Crea un aula gratis',
+      label: 'Empieza 7 días gratis',
       href: '/education/classroom-game',
     },
     secondaryCta: {
@@ -558,7 +558,7 @@ const ES: EducationLandingContent = {
   answer: {
     question: '¿Qué juegos de palabras funcionan en secundaria?',
     answer:
-      'LexiClash es un juego de palabras gratis basado en navegador donde los estudiantes se unen a aulas en vivo con un código para competir en búsquedas de palabras, desafíos de vocabulario y juegos multijugador en tiempo real. Los maestros obtienen seguimiento de progreso y pueden subir listas de vocabulario personalizadas para cualquier materia. No se requiere correo electrónico.',
+      'LexiClash es un juego de palabras basado en navegador donde los estudiantes se unen a aulas en vivo con un código para competir en búsquedas de palabras, desafíos de vocabulario y juegos multijugador en tiempo real. Los maestros obtienen seguimiento de progreso y pueden subir listas de vocabulario personalizadas para cualquier materia. El alumnado juega gratis y sin correo electrónico; los docentes tienen 7 días gratis con tarjeta y después $9 al mes.',
   },
   sections: [
     {
@@ -789,7 +789,7 @@ const SV: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'Ordspel för högstadiet | Ordförråd',
-    description: 'Gratis ordspel för högstadieklassrum (åk 7–9). Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.',
+    description: 'Ordspel för högstadieklassrum (åk 7–9), gratis för eleverna. Verklig konkurrens, eget ordförråd, direktsänd multiplayer—ingen e-post.',
     keywords: [
       'ordspel för högstadiet',
       'ordförrådsövningar högstadiet',
@@ -803,7 +803,7 @@ const SV: EducationLandingContent = {
   },
   hero: {
     facts: [
-      'Gratis att börja',
+      '7 dagar gratis, sedan $9/mån',
       'Ingen e-post krävs',
       'Fungerar på alla enheter',
       'Ladda upp dina egna ordlistor',
@@ -827,7 +827,7 @@ const SV: EducationLandingContent = {
   answer: {
     question: 'Vilka ordspel fungerar i högstadieklassrum?',
     answer:
-      'LexiClash är ett gratis webbläsarbaserat ordspel där elever går med i direktsända klassrum med en kod för att tävla i ordletning, ordförrådsutmaningar och realtids multiplayer-spel. Lärare får framstegsspårning och kan ladda upp anpassade ordlistor för alla ämnen. Ingen e-post krävs.',
+      'LexiClash är ett webbläsarbaserat ordspel där elever går med i direktsända klassrum med en kod för att tävla i ordletning, ordförrådsutmaningar och realtids multiplayer-spel. Lärare får framstegsspårning och kan ladda upp anpassade ordlistor för alla ämnen. Eleverna spelar gratis och utan e-post; lärare får 7 dagar gratis med kort, sedan $9 i månaden.',
   },
   sections: [
     {
@@ -1058,7 +1058,7 @@ const JA: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: '中学生向けの言葉ゲーム | 語彙学習',
-    description: '中学校(中1-中3)の教室向け無料言葉ゲーム。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。',
+    description: '中学校(中1-中3)の教室向け言葉ゲーム。生徒は無料。本物の競争、カスタム語彙、リアルタイムマルチプレイヤー—メール不要。',
     keywords: [
       '中学生向けの言葉ゲーム',
       '語彙学習ゲーム',
@@ -1072,7 +1072,7 @@ const JA: EducationLandingContent = {
   },
   hero: {
     facts: [
-      '無料で始める',
+      '7日間無料、その後は月$9',
       'メール不要',
       'すべてのデバイスで動作',
       '独自の語彙リストをアップロード',
@@ -1085,7 +1085,7 @@ const JA: EducationLandingContent = {
     subtitle:
       '本物の競争、本物の勝負、マスコットキャラなし。コードで参加—クラス全体で同時プレイ。',
     primaryCta: {
-      label: '無料で教室を作成',
+      label: '7日間無料で始める',
       href: '/education/classroom-game',
     },
     secondaryCta: {
@@ -1096,7 +1096,7 @@ const JA: EducationLandingContent = {
   answer: {
     question: '中学校の教室に合った言葉ゲームは何ですか？',
     answer:
-      'LexiClash は、生徒がコードで教室に参加してリアルタイムで言葉探し、語彙チャレンジ、マルチプレイヤーゲームで競い合う無料のブラウザベースの言葉ゲームです。先生は進度追跡を受け取り、すべての教科のカスタム語彙リストをアップロードできます。メールは不要です。',
+      'LexiClash は、生徒がコードで教室に参加してリアルタイムで言葉探し、語彙チャレンジ、マルチプレイヤーゲームで競い合うブラウザベースの言葉ゲームです。先生は進度追跡を受け取り、すべての教科のカスタム語彙リストをアップロードできます。生徒は無料でメールも不要。先生はカード登録で7日間無料、その後は月$9です。',
   },
   sections: [
     {
@@ -1327,7 +1327,7 @@ const RU: EducationLandingContent = {
   accent: 'pink',
   meta: {
     title: 'Словесные игры для средней школы | Расширение словарного запаса',
-    description: 'Бесплатные словесные игры для классов 5–9. Реальная конкуренция, пользовательские словари, многопользовательская игра в реальном времени—без электронной почты.',
+    description: 'Словесные игры для классов 5–9, бесплатно для учеников. Реальная конкуренция, пользовательские словари, многопользовательская игра в реальном времени—без электронной почты.',
     keywords: [
       'словесные игры для средней школы',
       'игры на словарный запас',
@@ -1341,7 +1341,7 @@ const RU: EducationLandingContent = {
   },
   hero: {
     facts: [
-      'Бесплатно для начала',
+      '7 дней бесплатно, затем $9/мес.',
       'Электронная почта не требуется',
       'Работает на любом устройстве',
       'Загружайте свои списки слов',
@@ -1354,7 +1354,7 @@ const RU: EducationLandingContent = {
     subtitle:
       'Реальная конкуренция, реальные ставки, никаких мультфильмов. Присоединитесь по коду—весь класс одновременно.',
     primaryCta: {
-      label: 'Создайте бесплатный класс',
+      label: 'Начать 7 бесплатных дней',
       href: '/education/classroom-game',
     },
     secondaryCta: {
@@ -1365,7 +1365,7 @@ const RU: EducationLandingContent = {
   answer: {
     question: 'Какие словесные игры подходят для средней школы?',
     answer:
-      'LexiClash—это бесплатная браузерная игра со словами, в которой ученики присоединяются к классам в прямом эфире с кодом для конкуренции в охоте за словами, вызовах на словарный запас и многопользовательских играх в реальном времени. Учителя получают отслеживание прогресса и могут загружать пользовательские списки слов для любого предмета. Электронная почта не требуется.',
+      'LexiClash—это браузерная игра со словами, в которой ученики присоединяются к классам в прямом эфире с кодом для конкуренции в охоте за словами, вызовах на словарный запас и многопользовательских играх в реальном времени. Учителя получают отслеживание прогресса и могут загружать пользовательские списки слов для любого предмета. Ученики играют бесплатно и без почты; учителю 7 дней бесплатно с картой, затем $9 в месяц.',
   },
   sections: [
     {

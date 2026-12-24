@@ -7,7 +7,7 @@ import { trackTrialCtaTap, type TrialCtaSource } from '@/lib/education/proFunnel
 
 type T = (key: string) => string;
 
-/** The 14-day Polar trial checkout, same till and errors as the HQ trial banner. */
+/** The Polar card trial checkout, same till and errors as the HQ trial banner. */
 export function useStartTeacherProTrial(
   t: T,
   language: string,

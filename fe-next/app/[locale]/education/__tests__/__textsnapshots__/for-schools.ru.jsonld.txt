@@ -9,7 +9,7 @@
       "name": "LexiClash бесплатен для учителей?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Да. Бесплатный план — без карты и без ограничения по времени: командные игры, все 8 игровых режимов, все шесть языков, без рекламы, без входа для учеников, до 3 классов по 50 учеников в каждом и 15 живых игр с классом в месяц. Teacher Pro стоит $9 в месяц и добавляет аналитику по классу, отчёты о прогрессе в PDF/CSV и неограниченное количество классов. Он начинается с бесплатного пробного периода на 14 дней: нужна карта, затем $9/мес, если не отменить."
+        "text": "Первые 7 дней бесплатно. Для начала нужна карта, в бесплатные дни ничего не списывается, а за день до первого списания мы пришлём письмо. Затем Teacher Pro стоит $9 в месяц, пока вы его не отмените. В него входят командные игры, все 8 игровых режимов, все шесть языков, неограниченное количество классов, домашние задания, аналитика по классу и отчёты о прогрессе в PDF/CSV, без рекламы и без входа для учеников. Ученики всегда играют бесплатно, а пробную игру для класса можно сыграть ещё до привязки карты."
       }
     },
     {
@@ -41,7 +41,7 @@
       "name": "Как начать пробный период или получить школьный план?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Зарегистрируйтесь как учитель, чтобы начать собственный 14-дневный пробный период Teacher Pro. Подключаете школу или кафедру? Заполните форму на этой странице: укажите свою роль, школу и скольким учителям нужен Pro — мы пришлём расчёт цены ($49 за учителя в год, от 5 учителей, оплата по счёту или заказу на закупку)."
+        "text": "Зарегистрируйтесь как учитель и добавьте карту, чтобы начать 7 бесплатных дней Teacher Pro (затем $9/мес, отмена в любой момент). Подключаете школу или кафедру? Заполните форму на этой странице: укажите свою роль, школу и скольким учителям нужен Pro — мы пришлём расчёт цены ($49 за учителя в год, от 5 учителей, оплата по счёту или заказу на закупку)."
       }
     },
     {
@@ -49,7 +49,7 @@
       "name": "Чем это отличается от Kahoot, Gimkit или Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Это инструменты викторин/карточек, ориентированные на английский язык. LexiClash — это игра в составление слов (не множественный выбор), поддерживает шесть языков, включая иврит с RTL, бесплатно вмещает весь класс до 50 учеников и предлагает 8 живых режимов."
+        "text": "Это инструменты викторин/карточек, ориентированные на английский язык. LexiClash — это игра в составление слов (не множественный выбор), поддерживает шесть языков, включая иврит с RTL, вмещает весь класс до 50 учеников и предлагает 8 живых режимов."
       }
     },
     {
@@ -85,7 +85,7 @@
   "@id": "https://www.lexiclash.live/ru/education#org",
   "name": "LexiClash Education",
   "url": "https://www.lexiclash.live/ru/education",
-  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Free tier for teachers: 3 classes of up to 50 students. Teacher Pro $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
+  "description": "Multiplayer vocabulary games for schools — 6 languages including Hebrew RTL, no student logins, 1v1 duels and whole-class play. Students play free. Teachers get 7 days free with a card, then Teacher Pro is $9/month; Schools & departments from $49 per teacher / year (5+ teachers, invoice/PO).",
   "audience": {
     "@type": "EducationalAudience",
     "educationalRole": "teacher"
@@ -100,15 +100,6 @@
   "offers": [
     {
       "@type": "Offer",
-      "name": "Teacher Free",
-      "price": 0,
-      "priceCurrency": "USD",
-      "category": "free",
-      "description": "Free tier for individual teachers, with no expiry: 3 classrooms of up to 50 students, custom word lists, live classroom games",
-      "availability": "https://schema.org/InStock"
-    },
-    {
-      "@type": "Offer",
       "name": "Teacher Pro",
       "price": 9,
       "priceCurrency": "USD",
@@ -119,7 +110,7 @@
         "unitText": "month"
       },
       "category": "paid",
-      "description": "Unlimited classrooms plus progress analytics, miss-gap homework and reteach tools",
+      "description": "Free for the first 7 days (card required), then $9/month until cancelled. Unlimited classrooms, live class games, progress analytics, miss-gap homework and reteach tools",
       "availability": "https://schema.org/InStock"
     },
     {
@@ -165,7 +156,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Бесплатные игры на словарный запас для школ",
+      "name": "Игры на словарный запас для школ",
       "item": "https://www.lexiclash.live/ru/education/for-schools"
     }
   ]

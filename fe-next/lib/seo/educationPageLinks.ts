@@ -32,10 +32,10 @@ export type EducationPageLink = {
 };
 
 const LABELS: Record<string, Record<EducationLinkLocale, string>> = {
-  'vocabulary-games-classroom': { en: 'Free Classroom Vocabulary Games', he: 'משחקי אוצר מילים חינמיים בכיתה', es: 'Juegos de vocabulario gratis para el aula', sv: 'Gratis ordförråd spel för klassrummet', ja: '無料の教室向け語彙ゲーム', ru: 'Бесплатные словарные игры для класса' },
+  'vocabulary-games-classroom': { en: 'Classroom Vocabulary Games', he: 'משחקי אוצר מילים לכיתה', es: 'Juegos de vocabulario para el aula', sv: 'Ordförrådsspel för klassrummet', ja: '教室向け語彙ゲーム', ru: 'Словарные игры для класса' },
   'esl-word-games': { en: 'ESL Vocabulary Games Online', he: 'משחקי אנגלית חינמיים', es: 'Juegos de Vocabulario en Inglés Gratis Online', sv: 'Gratis Engelskaspel', ja: '無料英語ゲーム', ru: 'Бесплатные игры английского языка' },
-  'games-for-teachers': { en: 'Free Word Games for Teachers', he: 'משחקי מילים חינמיים למורים', es: 'Juegos gratis para maestros', sv: 'Gratis ordspel för lärare', ja: '無料単語ゲーム', ru: 'Бесплатные словесные игры для учителей' },
-  'for-schools': { en: 'Free Vocabulary & ESL Word Games for Schools', he: 'משחקי אוצר מילים ואנגלית לבתי ספר', es: 'Juegos de vocabulario y ESL gratis para escuelas', sv: 'Gratis ordförråds- och ESL-ordspel för skolor', ja: '学校向け無料語彙・ESL単語ゲーム', ru: 'Бесплатные игры на словарный запас для школ' },
+  'games-for-teachers': { en: 'Word Games for Teachers', he: 'משחקי מילים למורים', es: 'Juegos de palabras para maestros', sv: 'Ordspel för lärare', ja: '先生向け単語ゲーム', ru: 'Словесные игры для учителей' },
+  'for-schools': { en: 'Vocabulary & ESL Word Games for Schools', he: 'משחקי אוצר מילים ואנגלית לבתי ספר', es: 'Juegos de vocabulario y ESL para escuelas', sv: 'Ordförråds- och ESL-ordspel för skolor', ja: '学校向け語彙・ESL単語ゲーム', ru: 'Игры на словарный запас для школ' },
   'spelling-bee-practice': { en: 'Spelling Bee Practice Online', he: 'תרגול איות חינם', es: 'Práctica de Ortografía Online', sv: 'Stavningspraktik Online', ja: 'スペリング練習オンライン', ru: 'Практика орфографии бесплатно' },
   'sight-words-practice': { en: 'Sight Words Practice Online', he: 'תרגול מילות ראייה אונליין', es: 'Práctica de palabras de uso frecuente online', sv: 'Träna sight words online', ja: 'サイトワード練習オンライン', ru: 'Тренировка часто встречающихся слов онлайн' },
   'brain-breaks-word-games': { en: 'Brain breaks for classrooms', he: 'הפסקות קשב', es: 'Pausas de concentración', sv: 'Hjärnpauser', ja: '脳トレ休憩', ru: 'Физминутки' },

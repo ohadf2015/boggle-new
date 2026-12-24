@@ -16,6 +16,7 @@ import type { UpgradeViewer } from '@/lib/education/pro/upgradeViewer';
 import { accessTrialLive, freeWindowCopy, keepAfterTrialCopy } from '@/lib/education/pro/keepAfterTrialCopy';
 import { trialEndedCopy } from '@/lib/education/pro/trialEndedCopy';
 import type { TrialCardAskTiming } from '@/lib/education/pro/accessTrialCheckout';
+import { sampleGameCardCopy } from '@/lib/education/pro/sampleGameCardCopy';
 
 export interface UpgradePlanCardsProps {
   viewer: UpgradeViewer;
@@ -35,7 +36,7 @@ export interface UpgradePlanCardsProps {
   /**
    * End of the teacher's live free access trial. While it is open the trial button
    * asks them to keep Pro when it ends ($9/mo from that day) instead of offering a
-   * second 14-day trial; the checkout's Polar trial runs only to this date.
+   * second trial; the checkout's Polar trial runs only to this date.
    */
   accessTrialEndsAt?: string | null;
   /** The free access trial has ended: no trial wording, a straight "Continue with Teacher Pro". */
@@ -47,6 +48,11 @@ export interface UpgradePlanCardsProps {
    * window's last days.
    */
   cardAskTiming?: TrialCardAskTiming;
+  /**
+   * The teacher still has the free plan from before the card trial (planAccess 'kept_free'),
+   * so the $0 card is that plan. Everyone else sees what is open without a card: a sample game.
+   */
+  keepsFreePlan?: boolean;
 }
 
 /** Pro's strongest four outcomes stay in view; the rest fold under "N more". */
@@ -135,8 +141,10 @@ export function UpgradePlanCards({
   accessTrialEndsAt = null,
   accessTrialEnded = false,
   cardAskTiming = 'no_access_window',
+  keepsFreePlan = false,
 }: UpgradePlanCardsProps) {
   const { t, language } = useLanguage();
+  const sample = keepsFreePlan ? null : sampleGameCardCopy(language);
   const freeWindow =
     cardAskTiming === 'too_early' && viewer !== 'pro' && accessTrialLive(accessTrialEndsAt)
       ? freeWindowCopy(language, accessTrialEndsAt)
@@ -258,22 +266,23 @@ export function UpgradePlanCards({
         data-tilt
         className="edu-card flex min-w-0 flex-1 flex-col p-4 sm:p-5"
       >
-        <h2 className={cn(PLAN_TAG, 'bg-neo-pink')}>{t('teacher.subscription.freePlanName')}</h2>
+        <h2 className={cn(PLAN_TAG, 'bg-neo-pink')}>{sample ? sample.name : t('teacher.subscription.freePlanName')}</h2>
         <div className="h-3" />
-        <Price amount="$0" per={perMonth} />
+        <Price amount="$0" per={sample ? sample.per : perMonth} />
         <p data-testid="plan-free-note" className="mt-1.5 text-xs font-bold text-edu-ink/65">
-          {t('eg2Polish.plans.freeNote')}
+          {sample ? sample.note : t('eg2Polish.plans.freeNote')}
         </p>
         <div className="mt-4 min-h-12">
-          {viewer === 'anon' && (
+          {sample && (viewer === 'anon' || viewer === 'free') && (
             <Link
-              href={`/${language}/education/access?from=${encodeURIComponent(`/${language}/teacher/upgrade`)}`}
+              href={viewer === 'anon' ? `/${language}/education/access?from=${encodeURIComponent(`/${language}/teacher`)}` : `/${language}/teacher`}
+              data-testid="pricing-sample-cta"
               className={cn(BTN, 'bg-edu-paper text-neo-black')}
             >
-              {t('eg2Pro.plans.startFree')}
+              {sample.cta}
             </Link>
           )}
-          {viewer === 'free' && (
+          {!sample && viewer === 'free' && (
             <button type="button" disabled data-testid="pricing-free-current" className={cn(BTN, 'cursor-default bg-transparent text-edu-ink/70 shadow-none hover:translate-y-0 border-edu-line')}>
               {t('teacher.subscription.currentPlan')}
             </button>
@@ -285,8 +294,8 @@ export function UpgradePlanCards({
             </p>
           )}
         </div>
-        {/* Free is sold by what it includes; what Pro adds lives in the comparison table. */}
-        <FeatureList items={freeFeatures.filter((f) => f.included)} box="bg-neo-pink" />
+        {/* The $0 card is sold by what it includes; what Pro adds lives in the comparison table. */}
+        <FeatureList items={sample ? sample.features.map((label) => ({ label })) : freeFeatures.filter((f) => f.included)} box="bg-neo-pink" />
       </article>
 
       <article

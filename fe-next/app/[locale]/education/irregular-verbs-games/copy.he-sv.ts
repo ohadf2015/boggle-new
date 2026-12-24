@@ -4,15 +4,15 @@ import type { LocaleContent } from '../_englishLearner/types';
 export const he: LocaleContent = {
   metaTitle: 'משחקי פעלים חריגים — go, went, gone | LexiClash',
   metaDescription:
-    'משחקי פעלים חריגים לכיתת אנגלית: מדביקים go/went/gone, eat/ate/eaten ו־see/saw/seen, התלמידים נכנסים עם קוד בן שישה תווים, והלוח עולה למקרן. תמיכה, ליבה או אתגר לכל תלמיד, שש שפות, חינם ל־3 כיתות של 50.',
+    'משחקי פעלים חריגים לכיתת אנגלית: מדביקים go/went/gone, eat/ate/eaten ו־see/saw/seen, התלמידים נכנסים עם קוד בן שישה תווים, והלוח עולה למקרן. תמיכה, ליבה או אתגר לכל תלמיד, שש שפות, 7 ימים חינם, ואז $9 לחודש.',
   ogTitle: 'משחקי פעלים חריגים',
   ogDescription: 'תרגול פעלים חריגים בהובלת המורה. Go/went/gone על לוח משותף, שישה מילונים, בלי חשבונות תלמידים.',
-  twitterDescription: 'משחקי פעלים חריגים חינם. כיתה בזמן אמת, go/went/gone, 6 שפות, בלי חשבונות תלמידים.',
-  heroTag: '★ פעלים חריגים ★ חינם להתחלה ★',
+  twitterDescription: 'משחקי פעלים חריגים. כיתה בזמן אמת, go/went/gone, 6 שפות, בלי חשבונות תלמידים.',
+  heroTag: '★ פעלים חריגים ★ 7 ימים חינם ★',
   heroH1: { highlight: 'משחקי פעלים חריגים', rest1: 'לכיתה', rest2: 'של האנגלית.' },
   heroSubtitle:
     'תרגול פעלים חריגים בהובלת המורה. מדביקים go, went, gone ואת שאר הגזעים של השבוע, הכיתה נכנסת מהטאבלטים, והמקרן מציג את הלוח. שישה מילונים, בלי חשבונות תלמידים, ורמה לכל תלמיד כדי ששלושת הזמנים עדיין ישחקו יחד.',
-  ctaLabel: 'פתחו כיתה בחינם',
+  ctaLabel: 'התחילו 7 ימים חינם',
   heroCtas: {
     primary: '▶ הפעילו סיבוב פעלים חריגים',
     primaryNote: 'כל הכיתה · 5 דקות',
@@ -42,7 +42,7 @@ export const he: LocaleContent = {
       points: [
         'ברירת המחדל היא לוח 6x6 ומינימום של שלוש אותיות, שעדיין מנקד go, ate ו־saw.',
         'אורך הסיבוב נקבע בדקות בידי המורה, וברירת המחדל היא שלוש דקות.',
-        'המסלול החינמי כולל 3 כיתות של 50 תלמידים; Teacher Pro עולה $9 לחודש ומוסיף כיתות ללא הגבלה ודוחות.',
+        'תלמידים תמיד משחקים בחינם. מורים מקבלים 7 ימים חינם עם הכיתה, ואחר כך Teacher Pro עולה $9 לחודש. כדי להתחיל נדרש כרטיס, ואפשר לבטל בכל עת.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const he: LocaleContent = {
     { icon: 'users', text: 'משחק חי לכל הכיתה; נכנסים עם קוד בן שישה תווים' },
     { icon: 'zap', text: 'הווה, עבר ובינוני על לוח משותף אחד, לא על שלושה דפים' },
     { icon: 'monitor', text: 'עובד על טאבלטים, Chromebook והמקרן בכיתה' },
-    { icon: 'lock', text: 'בלי חשבונות תלמידים. המסלול החינמי כולל 3 כיתות של 50' },
+    { icon: 'lock', text: 'בלי חשבונות תלמידים. 7 ימים חינם עם כרטיס, ואז $9 לחודש' },
   ],
   proficiencyLevels: [
     { tag: 'תמיכה', title: 'צורת הבסיס', desc: 'גזעים קצרים יותר, טיימר ארוך ובנק מילים גלוי כדי ש־go ו־eat עדיין יצטברו בזמן ש־went חדש.' },
@@ -100,7 +100,7 @@ export const he: LocaleContent = {
     },
     {
       q: 'האם התלמידים צריכים חשבון?',
-      a: 'לא. הם נכנסים עם קוד בן שישה תווים מהטאבלט או מה־Chromebook. החשבונות נשארים אצל המורה. המסלול החינמי כולל 3 כיתות של 50.',
+      a: 'לא. הם נכנסים עם קוד בן שישה תווים מהטאבלט או מה־Chromebook. החשבונות נשארים אצל המורה. מורים מקבלים 7 ימים חינם עם כרטיס, ואז $9 לחודש.',
     },
     {
       q: 'אפשר להדביק רשימות go/went/gone?',
@@ -124,15 +124,15 @@ export const he: LocaleContent = {
 export const sv: LocaleContent = {
   metaTitle: 'Spel med oregelbundna verb — go, went, gone | LexiClash',
   metaDescription:
-    'Spel med oregelbundna verb för en engelskaklass: klistra in go/went/gone, eat/ate/eaten och see/saw/seen, eleverna ansluter med en kod på sex tecken och brädet visas på projektorn. Stöd, Bas eller Utmaning per elev, sex språk, gratis för 3 klasser med 50.',
+    'Spel med oregelbundna verb för en engelskaklass: klistra in go/went/gone, eat/ate/eaten och see/saw/seen, eleverna ansluter med en kod på sex tecken och brädet visas på projektorn. Stöd, Bas eller Utmaning per elev, sex språk, 7 dagar gratis, sedan $9/mån.',
   ogTitle: 'Spel med oregelbundna verb',
   ogDescription: 'Lärarledd träning av oregelbundna verb. Go/went/gone på ett delat bräde, sex ordlistor, inga elevkonton.',
-  twitterDescription: 'Gratis spel med oregelbundna verb. Liveklass, go/went/gone, 6 språk, inga elevkonton.',
-  heroTag: '★ Oregelbundna verb ★ Gratis att börja ★',
+  twitterDescription: 'Spel med oregelbundna verb. Liveklass, go/went/gone, 6 språk, inga elevkonton.',
+  heroTag: '★ Oregelbundna verb ★ 7 Dagar Gratis ★',
   heroH1: { highlight: 'Spel med oregelbundna verb', rest1: 'för', rest2: 'klassrummet.' },
   heroSubtitle:
     'Lärarledd träning av oregelbundna verb. Du klistrar in go, went, gone och resten av veckans stammar, klassen ansluter från surfplattor och projektorn visar brädet. Sex ordlistor, inga elevkonton och en nivå per elev så att blandade tempus fortfarande spelar tillsammans.',
-  ctaLabel: 'Skapa gratis klassrum',
+  ctaLabel: 'Starta 7 gratisdagar',
   heroCtas: {
     primary: '▶ Starta en runda med oregelbundna verb',
     primaryNote: 'Hela klassen · 5 minuter',
@@ -162,7 +162,7 @@ export const sv: LocaleContent = {
       points: [
         'En runda använder 6x6-brädet och ett minimum på tre bokstäver som standard, vilket fortfarande ger poäng för go, ate och saw.',
         'Rundans längd ställs in i minuter av läraren och är som standard tre minuter.',
-        'Gratisplanen täcker 3 klasser med 50 elever vardera; Teacher Pro kostar $9/månad och lägger till obegränsade klasser och rapporter.',
+        'Eleverna spelar alltid gratis. Lärare får 7 dagar gratis med sin klass, sedan kostar Teacher Pro $9 i månaden. Kort krävs för att börja och du kan avsluta när du vill.',
       ],
     },
   ],
@@ -198,7 +198,7 @@ export const sv: LocaleContent = {
     { icon: 'users', text: 'Live för hela klassen; eleverna ansluter med en kod på sex tecken' },
     { icon: 'zap', text: 'Presens, preteritum och particip på ett delat bräde, inte tre arbetsblad' },
     { icon: 'monitor', text: 'Fungerar på surfplattor, Chromebooks och klassrummets projektor' },
-    { icon: 'lock', text: 'Inga elevkonton. Gratisplanen täcker 3 klasser med 50' },
+    { icon: 'lock', text: 'Inga elevkonton. 7 dagar gratis med kort, sedan $9 i månaden' },
   ],
   proficiencyLevels: [
     { tag: 'Stöd', title: 'Grundformen', desc: 'Kortare stammar, längre timer och en synlig ordbank så att go och eat fortfarande ger poäng medan went är nytt.' },
@@ -220,7 +220,7 @@ export const sv: LocaleContent = {
     },
     {
       q: 'Behöver eleverna ett konto?',
-      a: 'Nej. De ansluter med en kod på sex tecken från surfplatta eller Chromebook. Kontona stannar hos läraren. Gratisplanen täcker 3 klasser med 50.',
+      a: 'Nej. De ansluter med en kod på sex tecken från surfplatta eller Chromebook. Kontona stannar hos läraren. Lärare får 7 dagar gratis med kort, sedan $9 i månaden.',
     },
     {
       q: 'Kan jag klistra in go/went/gone-listor?',

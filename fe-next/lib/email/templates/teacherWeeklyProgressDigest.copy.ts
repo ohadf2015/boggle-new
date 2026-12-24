@@ -74,7 +74,7 @@ export const DIGEST_COPY: Record<TeacherLocale, DigestCopy> = {
           ? `1 day left in your Teacher Pro trial. Keep reports and unlimited classes for $${P}/mo.`
           : `${days} days left in your Teacher Pro trial. Keep reports and unlimited classes for $${P}/mo.`,
     trialDay7Cta: `Upgrade to Teacher Pro for $${P}/mo`,
-    trialDay7Line: `Day 7 of your Teacher Pro trial. Keep reports and unlimited classes for $${P}/mo.`,
+    trialDay7Line: `Last day of your Teacher Pro trial. Keep reports and unlimited classes for $${P}/mo.`,
     games: 'Games',
     words: 'Words found',
     wow: 'vs last week',
@@ -113,7 +113,7 @@ export const DIGEST_COPY: Record<TeacherLocale, DigestCopy> = {
           ? `נשאר יום אחד בניסיון Teacher Pro. אפשר לשמור על דוחות וכיתות ללא הגבלה ב-${P}$ לחודש.`
           : `נשארו ${days} ימים בניסיון Teacher Pro. אפשר לשמור על דוחות וכיתות ללא הגבלה ב-${P}$ לחודש.`,
     trialDay7Cta: `לשדרג ל-Teacher Pro ב-${P}$ לחודש`,
-    trialDay7Line: `יום 7 בניסיון Teacher Pro. אפשר לשמור על דוחות וכיתות ללא הגבלה ב-${P}$ לחודש.`,
+    trialDay7Line: `היום האחרון של ניסיון Teacher Pro. אפשר לשמור על דוחות וכיתות ללא הגבלה ב-${P}$ לחודש.`,
     games: 'משחקים',
     words: 'מילים שנמצאו',
     wow: 'מול השבוע שעבר',
@@ -153,7 +153,7 @@ export const DIGEST_COPY: Record<TeacherLocale, DigestCopy> = {
           ? `Det är 1 dag kvar av din provperiod för Teacher Pro. ${SV_KEEP}`
           : `Det är ${days} dagar kvar av din provperiod för Teacher Pro. ${SV_KEEP}`,
     trialDay7Cta: `Uppgradera till Teacher Pro för $${P}/mån`,
-    trialDay7Line: `Du är på dag 7 av din provperiod för Teacher Pro. ${SV_KEEP}`,
+    trialDay7Line: `Sista dagen av din provperiod för Teacher Pro. ${SV_KEEP}`,
     games: 'Spel',
     words: 'Hittade ord',
     wow: 'Jämfört med förra veckan',
@@ -191,7 +191,7 @@ export const DIGEST_COPY: Record<TeacherLocale, DigestCopy> = {
         ? `Teacher Proのお試し期間は今日で終了します。${JA_KEEP}`
         : `Teacher Proのお試し期間は残り${days}日です。${JA_KEEP}`,
     trialDay7Cta: `月額$${P}でTeacher Proにアップグレード`,
-    trialDay7Line: `Teacher Proのお試し期間も7日目になりました。${JA_KEEP}`,
+    trialDay7Line: `Teacher Proのお試し期間の最終日です。${JA_KEEP}`,
     games: 'ゲーム数',
     words: '見つけた単語',
     wow: '先週との比較',
@@ -231,7 +231,7 @@ export const DIGEST_COPY: Record<TeacherLocale, DigestCopy> = {
           ? `Te queda 1 día de prueba de Teacher Pro. ${ES_KEEP}`
           : `Te quedan ${days} días de prueba de Teacher Pro. ${ES_KEEP}`,
     trialDay7Cta: `Pásate a Teacher Pro por $${P} al mes`,
-    trialDay7Line: `Vas por el día 7 de tu prueba de Teacher Pro. ${ES_KEEP}`,
+    trialDay7Line: `Es el último día de tu prueba de Teacher Pro. ${ES_KEEP}`,
     games: 'Partidas',
     words: 'Palabras encontradas',
     wow: 'Frente a la semana pasada',
@@ -269,7 +269,7 @@ export const DIGEST_COPY: Record<TeacherLocale, DigestCopy> = {
         ? `Пробный период Teacher Pro заканчивается сегодня. ${RU_KEEP}`
         : `До конца пробного периода Teacher Pro ${ru(days, 'остался', 'осталось', 'осталось')} ${days} ${ru(days, 'день', 'дня', 'дней')}. ${RU_KEEP}`,
     trialDay7Cta: `Перейти на Teacher Pro за $${P} в месяц`,
-    trialDay7Line: `Идёт 7-й день пробного периода Teacher Pro. ${RU_KEEP}`,
+    trialDay7Line: `Сегодня последний день пробного периода Teacher Pro. ${RU_KEEP}`,
     games: 'Игры',
     words: 'Найдено слов',
     wow: 'По сравнению с прошлой неделей',

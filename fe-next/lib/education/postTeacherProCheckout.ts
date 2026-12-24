@@ -1,7 +1,7 @@
 /**
  * Teacher Pro Polar checkout — the same POST the upgrade page uses.
  *
- * Empty body = $9/mo. `{ trial: true }` is the 14-day Polar trial. Trial
+ * Empty body = $9/mo. `{ trial: true }` is the Polar card trial. Trial
  * banners must not invent a second till. 503 means Polar env is unset; do
  * not code around it.
  */

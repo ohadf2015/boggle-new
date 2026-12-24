@@ -8,6 +8,9 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import ClassroomsPageClient from '../PageClient';
 
+// The role gate and the plan inside it are settled here; TeacherPlanGate.test.tsx covers the plan.
+vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => ({ planAccess: 'pro', hasPro: true, loading: false, known: true }) }));
+
 vi.mock('@/components/education/EducationHeader', () => ({
   EducationHeader: () => <div data-testid="education-header" />,
 }));

@@ -114,7 +114,7 @@ describe('teacherWeeklyProgressDigest', () => {
       polarTrialActiveLineKey: 'teacher.digest.polarTrialActiveLine',
       polarTrialDay7: true,
     });
-    expect(html).toContain('Day 7 of your Teacher Pro trial');
+    expect(html).toContain('Last day of your Teacher Pro trial');
     expect(html).toContain('Upgrade to Teacher Pro');
     expect(html).toContain('https://www.lexiclash.live/en/teacher/upgrade');
     expect(html).toContain('Games');

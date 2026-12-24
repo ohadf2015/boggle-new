@@ -11,13 +11,12 @@ vi.mock('@/contexts/LanguageContext', () => ({
 }));
 
 describe('TeacherProTrialChargeSoonBanner', () => {
-  it('names the charge date and links to manage or cancel, with no dismiss', () => {
-    const portal = 'https://polar.sh/lexiclash/portal?customer_session_token=x';
-    render(<TeacherProTrialChargeSoonBanner chargeAt="2026-11-20T12:00:00.000Z" portalUrl={portal} />);
+  it('names the charge date and links to the one-tap cancel page, with no dismiss', () => {
+    render(<TeacherProTrialChargeSoonBanner chargeAt="2026-11-20T12:00:00.000Z" />);
     expect(screen.getByText('teacher.subscription.trialChargeSoonTitle')).toBeInTheDocument();
     expect(screen.getByText('teacher.subscription.trialChargeSoonBody:November 20')).toBeInTheDocument();
     const cta = screen.getByTestId('teacher-pro-trial-charge-soon-cta');
-    expect(cta).toHaveAttribute('href', portal);
+    expect(cta).toHaveAttribute('href', '/en/teacher/trial');
     expect(cta).toHaveTextContent('teacher.subscription.trialManageCta');
     expect(cta.className).not.toContain('animate-edu-shine');
     expect(screen.queryByRole('button')).toBeNull();

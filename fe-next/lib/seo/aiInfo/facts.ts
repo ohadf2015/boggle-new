@@ -126,19 +126,20 @@ export const AI_INFO_FACTS: readonly AiInfoFact[] = [
     source: page('/education'),
   },
   {
-    id: 'free-teacher-plan',
+    id: 'always-free',
     group: 'prices',
-    label: 'Free teacher plan',
-    value: '3 classes of up to 50 students',
-    quote: 'The free plan covers 3 classes of up to 50 students.',
+    label: 'Always free',
+    value: 'Students, printable worksheets and regular multiplayer rooms',
+    quote:
+      'Students always play free, and so are the printable worksheets and regular multiplayer rooms for up to 50 players.',
     source: page('/education'),
   },
   {
     id: 'teacher-pro',
     group: 'prices',
     label: 'Teacher Pro',
-    value: '$9/month, first 14 days free',
-    quote: 'Teacher Pro is $9/month, and the first 14 days are free.',
+    value: '$9/month after 7 free days, card needed to start',
+    quote: 'Teacher Pro is $9/month after 7 free days. A card is needed to start, and you can cancel anytime.',
     source: page('/education'),
   },
   {

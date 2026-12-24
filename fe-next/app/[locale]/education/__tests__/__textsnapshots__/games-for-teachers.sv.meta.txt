@@ -1,6 +1,6 @@
 {
   "title": "Gratis ordspel för lärare — Ingen förberedelse, analys | LexiClash",
-  "description": "Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. Gratis att börja.",
+  "description": "Gratis ordspel för klassrummet. Ingen förberedelse, dina listor, spår framsteg. 5 minuter, paus eller vikariedag. 7 dagar gratis, sedan $9/mån.",
   "keywords": "word games for teachers, vocabulary games for teachers, classroom games for teachers, teacher word games, free games for teachers, classroom activities for teachers, no-prep classroom games, sub day word games, brain break word games, teacher vocabulary tools",
   "robots": {
     "index": true,
@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Gratis ordspel för lärare",
-  "twDescription": "Gratis ordspel. Välj lista, elever spelar. Panel spårar. Ingen förberedelse.",
+  "twDescription": "Ordspel för klassrummet. Välj lista, elever spelar. Panel spårar. Ingen förberedelse.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-sv.webp"
   ]

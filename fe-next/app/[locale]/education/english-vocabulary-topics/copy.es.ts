@@ -8,11 +8,11 @@ export const es: LocaleContent = {
   ogTitle: 'Vocabulario en inglés por temas',
   ogDescription: 'Listas jugables de inglés: comida, animales, viaje y escuela. Clase en vivo, seis diccionarios.',
   twitterDescription: 'Vocabulario en inglés por temas. Comida, animales, viaje, escuela — listas jugables, 6 idiomas.',
-  heroTag: '★ Listas por tema ★ Gratis para empezar ★',
+  heroTag: '★ Listas por tema ★ 7 Días Gratis ★',
   heroH1: { highlight: 'Vocabulario en inglés por temas', rest1: 'para el', rest2: 'aula.' },
   heroSubtitle:
     'Listas jugables de inglés: comida, animales, viaje y escuela. Pegas el tema, la clase entra desde el móvil y el proyector muestra el tablero. Seis diccionarios, sin cuentas de estudiante y un nivel por alumno para que el grupo mixto siga junto.',
-  ctaLabel: 'Crear aula gratis',
+  ctaLabel: 'Empezar 7 días gratis',
   heroCtas: {
     primary: '▶ Lanzarlo para la clase',
     primaryNote: 'Toda la clase · 5 minutos',
@@ -42,7 +42,7 @@ export const es: LocaleContent = {
       points: [
         'Un turno usa por defecto el tablero 6x6 y un mínimo de tres letras.',
         'Caza de palabras recorre la misma lista temática sin abrir un aula.',
-        'El plan gratis cubre 3 clases de 50; Teacher Pro cuesta 9 $/mes y añade clases ilimitadas e informes.',
+        'El alumnado siempre juega gratis. Los docentes tienen 7 días gratis con su clase y después Teacher Pro cuesta $9 al mes. Se pide tarjeta para empezar y puedes cancelar cuando quieras.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const es: LocaleContent = {
     { icon: 'timer', text: 'Rondas de tres minutos que caben en un hueco temático' },
     { icon: 'book', text: 'Pega listas de comida, animales, viaje o escuela — o la tuya' },
     { icon: 'monitor', text: 'Móviles, Chromebooks y el proyector del aula' },
-    { icon: 'lock', text: 'Sin cuentas de estudiante. El plan gratis cubre 3 clases de 50' },
+    { icon: 'lock', text: 'Sin cuentas de estudiante. 7 días gratis con tarjeta y después $9 al mes' },
   ],
   proficiencyLevels: [
     { tag: 'Apoyo', title: 'Palabras con dibujo', desc: 'Palabras cortas del tema, temporizador largo y banco visible.' },
@@ -100,7 +100,7 @@ export const es: LocaleContent = {
     },
     {
       q: '¿El alumnado necesita cuenta?',
-      a: 'No. Entran con un código de seis caracteres. Las cuentas quedan en la docente. El plan gratis cubre 3 clases de 50.',
+      a: 'No. Entran con un código de seis caracteres. Las cuentas quedan en la docente. Los docentes tienen 7 días gratis con tarjeta y después $9 al mes.',
     },
     {
       q: '¿Puedo mezclar dos temas?',

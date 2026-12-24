@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ProBanner } from './pro/ProBanner';
-import { TeacherProManageLink } from './TeacherProManageLink';
 import { TrialUsageRecap } from './pro/TrialUsageRecap';
 import { beaconBillingBanner } from '@/lib/education/capWallBeacon';
 
@@ -18,10 +18,8 @@ const DATE_LOCALE: Record<string, string> = {
  */
 export function TeacherProTrialChargeSoonBanner({
   chargeAt,
-  portalUrl,
 }: {
   chargeAt: string | null;
-  portalUrl: string | null;
 }) {
   const { t, language } = useLanguage();
   useEffect(() => {
@@ -54,13 +52,14 @@ export function TeacherProTrialChargeSoonBanner({
             beaconBillingBanner({ banner: 'chargeSoon', action: 'clicked', trialEligible: false, trialSent: false, locale: language })
           }
         >
-        <TeacherProManageLink
-          portalUrl={portalUrl}
-          testId="teacher-pro-trial-charge-soon-cta"
-          className="self-center text-xs font-bold text-edu-ink/70 underline underline-offset-2"
+        {/* Our own page, not the billing portal: the date, the amount and a one-tap cancel. */}
+        <Link
+          href={`/${language}/teacher/trial`}
+          data-testid="teacher-pro-trial-charge-soon-cta"
+          className="inline-flex min-h-11 items-center self-center text-sm font-bold text-edu-ink underline underline-offset-2"
         >
           {t('teacher.subscription.trialManageCta')}
-        </TeacherProManageLink>
+        </Link>
         </span>
       }
     />

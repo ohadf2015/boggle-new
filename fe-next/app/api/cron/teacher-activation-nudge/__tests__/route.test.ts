@@ -96,6 +96,7 @@ describe('/api/cron/teacher-activation-nudge', () => {
       classrooms: { data: [], error: null },
       profiles: { data: [profile()], error: null },
       subscriptions: { data: [], error: null },
+      teacher_free_plan_keepers: { data: [{ user_id: 'u1', ends_at: null }], error: null },
       cron_heartbeats: { data: [{ job: 'teacher-weekly-digest', last_run_at: daysAgo(2) }], error: null },
     };
   });
@@ -219,6 +220,15 @@ describe('/api/cron/teacher-activation-nudge', () => {
     expect(h.sendEmailSpy.mock.calls[0][0].subject).toBe('Your LexiClash teacher access is still open');
     await POST(authed());
     expect(h.sendEmailSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('Given a trial that ended without a payment, Then nobody is told to open a class that is closed', async () => {
+    h.tables.teacher_access_requests = { data: [access({ reviewed_at: daysAgo(6), activation_nudges_sent: ['d1', 'd3'] })], error: null };
+    h.tables.classrooms = { data: [{ id: 'c1', teacher_id: 'u1', created_at: daysAgo(2) }], error: null };
+    h.tables.classroom_memberships = { data: [{ id: 'm0', classroom_id: 'c1', student_id: 'u1' }], error: null };
+    h.tables.teacher_free_plan_keepers = { data: [], error: null };
+    await POST(authed());
+    expect(h.sendEmailSpy).not.toHaveBeenCalled();
   });
 
   it('Given a 2-day-old class nobody joined, Then the share-the-code nudge goes out once and respects the 3-day cap', async () => {

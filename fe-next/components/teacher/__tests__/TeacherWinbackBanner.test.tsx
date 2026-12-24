@@ -52,7 +52,7 @@ describe('TeacherWinbackBanner', () => {
     expect(screen.getByTestId('teacher-winback')).toHaveTextContent('Keep this class going with Teacher Pro');
     expect(screen.getByTestId('teacher-winback')).toHaveTextContent('who-struggled reports after every round');
     expect(trackGrowthEvent).toHaveBeenCalledWith('iap_viewed', { product: 'teacher_pro', source: 'dashboard_teacher_winback', event_type: 'impression' });
-    expect(screen.getByTestId('teacher-winback-cta')).toHaveTextContent('Start 14-day free trial');
+    expect(screen.getByTestId('teacher-winback-cta')).toHaveTextContent('Start 7-day free trial');
     expect(trackTeacherWinbackShown).toHaveBeenCalledTimes(1);
   });
 

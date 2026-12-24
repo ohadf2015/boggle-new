@@ -8,7 +8,7 @@ const es = {
     "b3": "Sin anuncios en los juegos de clase",
     "cta": "Ver LexiClash para el aula",
     "keepPlaying": "Seguir jugando",
-    "footer": "Gratis para docentes · ¿Estudiante? Enséñaselo a tu docente.",
+    "footer": "Docentes: 7 días gratis, luego $9/mes · ¿Estudiante? Enséñaselo a tu docente.",
     "dialogLabel": "LexiClash para el aula"
   },
   "wordTree": {
@@ -1461,16 +1461,16 @@ const es = {
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basic ofrece modos destacados con jugadores ilimitados, pero",
       "introBold": "los modos Pro exclusivos de Gimkit se limitan a 5 jugadores",
-      "introAfter": "para los miembros Basic. El vocabulario gratuito de LexiClash para el aula sirve a toda la clase (hasta 50 estudiantes) y no tiene ningún modo que se reduzca a cinco plazas.",
+      "introAfter": "para los miembros Basic. En LexiClash juega toda la clase (hasta 50 estudiantes) en cualquier modo. El uso con tu clase es gratis 7 días con tarjeta y después cuesta $9 al mes.",
       "evidence": "Fuentes:",
       "sideHeading": "Lado a lado",
       "colFeature": "Función",
       "colLexi": "LexiClash",
       "colGimkit": "Gimkit Basic",
-      "row1Feature": "Modos Pro exclusivos / premium en el plan gratis",
-      "row1Lexi": "✓ Vocabulario gratis para toda la clase (sin modo de 5 plazas)",
-      "row2Feature": "Juego principal gratuito",
-      "row2Lexi": "✓ Hasta 50 estudiantes gratis",
+      "row1Feature": "Límite de jugadores en los modos premium",
+      "row1Lexi": "✓ Toda la clase, hasta 50, en cada modo",
+      "row2Feature": "Qué puedes jugar gratis",
+      "row2Lexi": "7 días con tu clase (con tarjeta), luego $9/mes",
       "row3Feature": "Sin registro de estudiantes",
       "row3Lexi": "✓ Código de unión de 6 caracteres",
       "row4Feature": "Tipo de juego",
@@ -1483,13 +1483,13 @@ const es = {
       "faq1Q": "¿Los modos Pro exclusivos de Gimkit están limitados en Basic?",
       "faq1A": "Sí. El artículo de ayuda de Gimkit sobre el máximo de jugadores indica que los modos Pro exclusivos están limitados a 5 jugadores en Basic. Los modos destacados de Basic no tienen límite; los Pro exclusivos rotan y se mantienen en 5 hasta que actualizas.",
       "faq2Q": "¿Cómo responde LexiClash al límite de 5 jugadores de los modos Pro exclusivos?",
-      "faq2A": "El vocabulario gratuito de LexiClash para el aula funciona para toda la clase (hasta 50 estudiantes) sin ningún modo que baje a 5 plazas.",
+      "faq2A": "En LexiClash juega toda la clase (hasta 50 estudiantes) en cualquier modo, así que ninguno baja a 5 plazas. No es un plan gratis: el uso con tu clase es gratis 7 días con tarjeta y después cuesta $9 al mes.",
       "faq3Q": "¿Cuál es la diferencia entre Gimkit Basic y Gimkit Pro?",
       "faq3A": "Según las preguntas frecuentes de Gimkit Pro, Basic permite jugar los modos destacados con tantos estudiantes como quieras. Pro desbloquea todos los modos (Pro exclusivos), las asignaciones y la subida de contenido multimedia. En Basic, los modos Pro exclusivos siguen limitados a 5 jugadores.",
       "faq4Q": "¿Los estudiantes necesitan cuenta en LexiClash?",
-      "faq4A": "No. Los estudiantes entran con un código de 6 caracteres. Teacher Pro añade clases ilimitadas e informes imprimibles; el plan gratuito ya cubre una clase entera de hasta 50 estudiantes en los juegos de vocabulario.",
+      "faq4A": "No. Los estudiantes entran con un código de 6 caracteres y siempre juegan gratis. El docente necesita Teacher Pro: 7 días gratis con tarjeta y luego $9 al mes, con clases ilimitadas, informes imprimibles y hasta 50 estudiantes en una partida en vivo.",
       "faq5Q": "¿LexiClash es una plataforma de preguntas como Gimkit?",
-      "faq5A": "No. Gimkit es una plataforma de kits y preguntas con modos en vivo (destacados y Pro exclusivos). LexiClash es formación de palabras (cuadrículas tipo Boggle, anagramas, ruletas de palabras) para practicar vocabulario e idiomas, con plazas gratuitas para toda la clase.",
+      "faq5A": "No. Gimkit es una plataforma de kits y preguntas con modos en vivo (destacados y Pro exclusivos). LexiClash es formación de palabras (cuadrículas tipo Boggle, anagramas, ruletas de palabras) para practicar vocabulario e idiomas, con plazas para toda la clase.",
       "footStart": "Empieza un juego de aula",
       "footKahoot": "vs Kahoot",
       "footWayground": "vs Wayground",
@@ -1534,13 +1534,13 @@ const es = {
       "subhead": "Páginas detalladas sobre casos de uso específicos, con tablas comparativas, preguntas frecuentes y listas de palabras gratuitas.",
       "vocabBadge": "Guía",
       "vocabTitle": "Juegos de vocabulario para el aula",
-      "vocabDesc": "Sin registro, 6 idiomas, gratis para docentes — frente a Quizlet/Kahoot/Wordwall.",
+      "vocabDesc": "Sin registro de estudiantes, 6 idiomas, frente a Quizlet, Kahoot y Wordwall.",
       "eslBadge": "ESL",
       "eslTitle": "Juegos de palabras en inglés online",
       "eslDesc": "De principiante a avanzado, 6 diccionarios, sin registro de estudiantes.",
       "teachersBadge": "Para docentes",
       "teachersTitle": "Juegos de palabras para docentes",
-      "teachersDesc": "Día de sustitución, descanso mental, calentamiento — cero preparación, gratis para docentes.",
+      "teachersDesc": "Día de sustitución, descanso mental, calentamiento: cero preparación, 7 días gratis para docentes.",
       "spellingBadge": "Concurso de Ortografía",
       "spellingTitle": "Práctica de concurso de ortografía online",
       "spellingDesc": "Plan de entrenamiento de 4 semanas, listas personalizadas, duelos 1v1 — preparación para concursos.",
@@ -1549,7 +1549,7 @@ const es = {
       "sightDesc": "Tarjetas, emparejamientos y deletreo desde tu propia lista.",
       "schoolsBadge": "Para escuelas",
       "schoolsTitle": "LexiClash para escuelas",
-      "schoolsDesc": "Gratis para docentes — escuelas y departamentos desde $49 por docente / año, sin inicio de sesión de estudiantes.",
+      "schoolsDesc": "Planes para escuelas y departamentos desde $49 por docente al año, sin inicio de sesión de estudiantes.",
       "listsBadge": "Gratis",
       "listsTitle": "Listas de palabras",
       "listsDesc": "Listas de palabras por curso y materia, listas para jugar en clase."
@@ -1694,21 +1694,21 @@ const es = {
     "header": {
       "home": "Inicio de LexiClash",
       "tag": "para docentes",
-      "start": "Empieza gratis"
+      "start": "Pruébalo gratis"
     },
     "hero": {
       "eyebrow": "Para docentes de idiomas y vocabulario",
       "h1": "Convierte la lista de palabras de esta semana en un juego para toda la clase.",
       "sub": "El alumnado entra desde cualquier navegador con un código de 6 caracteres: sin cuentas de estudiante, sin anuncios y sin instalar nada. Pensado desde cero para {count} idiomas, incluido el hebreo de derecha a izquierda.",
-      "ctaPrimary": "Empieza gratis como docente",
+      "ctaPrimary": "Pruébalo gratis como docente",
       "ctaFinishSetup": "Termina tu registro docente",
       "tiles": "EÑE",
-      "note": "Plan gratuito sin límite de tiempo · Sin tarjeta"
+      "note": "7 días gratis con tu clase, luego $9/mes · Con tarjeta"
     },
     "studentNote": "¿Eres estudiante?",
     "studentLink": "Ir a tus clases",
     "proof": {
-      "label": "Lo que recibe gratis cada docente",
+      "label": "Lo que recibe cada docente",
       "noLogins": "El alumnado entra con un código: sin correo ni cuentas",
       "languages": "Diccionarios nativos en 6 idiomas, con hebreo de derecha a izquierda",
       "ownLists": "Tus propias listas: pega, importa un CSV o usa un paquete inicial",
@@ -1744,7 +1744,7 @@ const es = {
     },
     "final": {
       "title": "Lanza hoy tu primer juego de clase",
-      "body": "El plan gratuito incluye 3 clases de hasta 50 estudiantes, todos los modos en vivo y tus propias listas. Sin límite de tiempo, sin tarjeta.",
+      "body": "Primero juega una partida de muestra, sin tarjeta. Luego trae a tu clase: 7 días gratis con tarjeta, después $9 al mes, y cancelas cuando quieras. Tus estudiantes siempre juegan gratis.",
       "schoolLink": "¿Necesitas un presupuesto para tu centro?"
     },
     "checkEmail": {
@@ -1824,7 +1824,7 @@ const es = {
       "noStudents": "Los enlaces para familias necesitan alumnos. Comparte el código de la clase; cuando se unan, sus enlaces se crean aquí."
     },
     "plans": {
-      "freeNote": "Sin tarjeta y sin límite de tiempo. Gratis siempre para los alumnos.",
+      "freeNote": "Para docentes que ya tienen este plan. Gratis siempre para los alumnos.",
       "freeIncluded": "Todo esto está incluido en tu plan Pro."
     },
     "library": {
@@ -1901,7 +1901,7 @@ const es = {
       "intro": "{count} {wordsIn} para {grade}, empezando por {sample}. Proyéctalas como juego en directo para toda la clase o practica aquí mismo. Todas las palabras están en esta página, sin registrarte.",
       "introNoGrade": "{count} {wordsIn}, empezando por {sample}. Proyéctalas como juego en directo para toda la clase o practica aquí mismo. Todas las palabras están en esta página, sin registrarte.",
       "playClass": "Jugar con tu clase",
-      "playClassSub": "Cuenta docente gratis · los alumnos entran con un código",
+      "playClassSub": "7 días gratis, luego $9/mes · los alumnos entran con un código",
       "practiceSolo": "Practicar solo",
       "practiceSoloSub": "Aquí mismo, sin registro",
       "modesTitle": "Tres formas de practicar por tu cuenta",
@@ -1922,14 +1922,14 @@ const es = {
       "how3Title": "Juega la ronda",
       "how3": "Todos compiten por encontrar y escribir las palabras de la lista. Pueden repetir o cambiar antes las palabras en tu biblioteca.",
       "leadTitle": "Haz tuya esta lista",
-      "leadBody": "Con una cuenta docente gratuita la lista se guarda en tu biblioteca, donde puedes añadir tus propias palabras y jugarla en directo con tu clase cuando quieras.",
-      "leadCta": "Crear cuenta docente gratis",
+      "leadBody": "Con Teacher Pro la lista se guarda en tu biblioteca, donde puedes añadir tus propias palabras y jugarla en directo con tu clase cuando quieras. 7 días gratis con tarjeta y luego $9 al mes.",
+      "leadCta": "Crear cuenta docente",
       "leadPro": "Qué añade Teacher Pro",
       "relatedTitle": "Más listas como esta",
       "browseTitle": "Sigue explorando",
       "faqTitle": "Preguntas de docentes",
       "faq1q": "¿Cómo juego «{title}» con mi clase?",
-      "faq1a": "Pulsa «Jugar con tu clase» arriba del todo. Con una cuenta docente gratuita la lista se abre directamente en una sala de juego; escribes el código en la pizarra y la clase entra.",
+      "faq1a": "Pulsa «Jugar con tu clase» arriba del todo. Con Teacher Pro (7 días gratis con tarjeta y luego $9 al mes) la lista se abre directamente en una sala de juego; escribes el código en la pizarra y la clase entra.",
       "faq2q": "¿Mis alumnos necesitan cuenta?",
       "faq2a": "No. Escriben el código de la sala y un apodo en cualquier navegador. No hay nada que instalar ni correos que recoger.",
       "faq3q": "¿Puedo cambiar las palabras?",
@@ -2881,7 +2881,7 @@ const es = {
       "classrooms": {
         "title": "Llévalo a tu clase",
         "line": "Organiza un juego de palabras en vivo. Tus alumnos se unen con un código desde cualquier dispositivo.",
-        "cta": "Crea una clase gratis",
+        "cta": "Míralo para tu clase",
         "myTitle": "Mi clase",
         "studentsCount": "Alumnos: {count}",
         "copyCode": "Copiar código de acceso",
@@ -4625,15 +4625,15 @@ const es = {
   "seo": {
     "teacherUpgrade": {
       "title": "Ve quién entendió, antes del timbre | LexiClash",
-      "description": "Ve quién entendió, antes del timbre. Teacher Pro cuesta $9/mes tras 14 días gratis.",
+      "description": "Ve quién entendió, antes del timbre. Teacher Pro cuesta $9/mes tras 7 días gratis.",
       "ogTitle": "Ve quién entendió, antes del timbre.",
-      "ogDescription": "Ve quién entendió, antes del timbre. Teacher Pro cuesta $9/mes tras 14 días gratis."
+      "ogDescription": "Ve quién entendió, antes del timbre. Teacher Pro cuesta $9/mes tras 7 días gratis."
     },
     "teacherPricing": {
-      "title": "Precios de LexiClash: plan gratis o Teacher Pro por $9/mes",
-      "description": "¿Cuánto cuesta LexiClash? El plan gratis cubre hasta 3 clases de 50 estudiantes, sin caducidad. Teacher Pro cuesta $9/mes tras 14 días gratis.",
+      "title": "Precios de LexiClash: 7 días gratis y luego Teacher Pro por $9/mes",
+      "description": "¿Cuánto cuesta LexiClash? Juega una partida de muestra sin tarjeta y luego 7 días gratis con tu clase. Después, Teacher Pro cuesta $9/mes.",
       "ogTitle": "Precios de LexiClash para docentes",
-      "ogDescription": "Gratis para hasta 3 clases de 50 estudiantes. Teacher Pro: $9/mes, 14 días gratis."
+      "ogDescription": "7 días gratis con tu clase, con tarjeta. Después $9/mes, cancela cuando quieras. Los alumnos juegan gratis."
     },
     "title": "LexiClash — Scrabble en Español Online Gratis, 2-50 Jugadores, Sin Descarga",
     "description": "Alternativa a Scrabble online en español: 2-50 jugadores en tiempo real, 8 modos de juego, 10.000+ palabras. Sin turnos lentos, sin descarga, sin registro. ¡Juega gratis en el navegador ya!",
@@ -5653,8 +5653,8 @@ const es = {
     "teacherDeleteStopEmailsDone": "Correos detenidos — cuenta conservada",
     "teacherDeleteStopEmailsError": "No se pudo actualizar la configuración de correo. Inténtalo de nuevo.",
     "teacherDeleteStopEmailsFallbackLink": "O cancela desde la página de correo",
-    "teacherDeleteKeepFree": "El plan gratis sigue siendo gratis",
-    "teacherDeleteKeepFreeHint": "Sin tarjeta registrada, nada se renueva solo. Tus clases te esperan.",
+    "teacherDeleteKeepFree": "Conserva tu cuenta sin pagar",
+    "teacherDeleteKeepFreeHint": "Nada se renueva, así que no se cobra nada. Tus clases quedan guardadas.",
     "teacherDeleteProActiveNote": "Pro se renueva automáticamente — gestiona o cancela tu suscripción primero en el portal de facturación.",
     "teacherDeleteProActiveLink": "Abrir portal de facturación",
     "teacherDeleteOneClass": {
@@ -6043,7 +6043,7 @@ const es = {
     "stepPlay": "A jugar",
     "waiting": "Busca el código en la pantalla de tu profe",
     "teacherTitle": "Soy el profe o la profe",
-    "teacherNote": "Necesitas una cuenta gratis de docente. A tus alumnos les basta el código.",
+    "teacherNote": "Necesitas una cuenta de docente. A tus alumnos les basta el código.",
     "teacherStart": "Iniciar un juego de clase",
     "codeTitle": "Tengo un código"
   },
@@ -10481,7 +10481,7 @@ const es = {
       "educationContent": "Los juegos de palabras son una de las formas más efectivas de ampliar el vocabulario y mejorar la ortografía. Una investigación publicada en AIMS Neuroscience muestra que los puzles de palabras activan varias regiones del cerebro a la vez, incluidas las que se encargan del procesamiento del lenguaje, la memoria de trabajo y las funciones ejecutivas. LexiClash va más allá al ofrecer juego en seis idiomas, y eso lo vuelve una herramienta práctica para quienes aprenden idiomas. Docentes de tres continentes lo usan en el aula para que los ejercicios de vocabulario resulten más entretenidos. El formato multijugador crea una competencia sana que motiva a los estudiantes a ampliar su vocabulario de forma natural.",
       "faqTitle": "Preguntas frecuentes",
       "faq1Q": "¿LexiClash es realmente gratis?",
-      "faq1A": "Sí, completamente gratis. Sin muros de pago ocultos, sin suscripciones premium. Mantenemos el juego mediante publicidad discreta que respeta tu privacidad.",
+      "faq1A": "Sí, jugar es gratis, sin muros de pago en las partidas. Mantenemos el juego con publicidad discreta que respeta tu privacidad. Solo Teacher Pro, el plan opcional para las aulas, es de pago.",
       "faq2Q": "¿Necesito crear una cuenta?",
       "faq2A": "No. Puedes jugar como invitado al instante. Crear una cuenta (con Google o Discord) desbloquea clasificaciones, seguimiento de logros y progreso guardado entre dispositivos.",
       "faq3Q": "¿Qué idiomas se admiten?",
@@ -13253,7 +13253,7 @@ const es = {
         "notSent": "No enviado",
         "seenInApp": "Visto en la app",
         "revoke": "Revocar",
-        "revokeConfirm": "¿Terminar el Pro de {email} ahora? Volverá al plan gratuito.",
+        "revokeConfirm": "¿Terminar el Pro de {email} ahora? Sus clases quedan guardadas. Solo quienes entraron con el plan gratis anterior podrán seguir usándolas.",
         "revoked": "Concesión revocada"
       }
     },
@@ -16171,7 +16171,7 @@ const es = {
       "viewReportCta": "Abrir informe",
       "dismiss": "Cerrar",
       "completeTitle": "Tu clase está en vivo",
-      "completeBody": "Prueba Teacher Pro 14 días gratis: más alumnos, deberes e informes.",
+      "completeBody": "Prueba Teacher Pro 7 días gratis: clases ilimitadas, seguimiento de deberes e informes de clase.",
       "trialCta": "Empezar prueba de Teacher Pro"
     },
     "playNow": {
@@ -16334,7 +16334,7 @@ const es = {
         "reports": "Informes imprimibles de clase y de alumno",
         "unlimited": "Clases ilimitadas, sin límite de alumnos por clase"
       },
-      "noCard": "Cuando termine, vuelves al plan gratuito sin más. Nunca te cobraremos sin que tú lo elijas.",
+      "noCard": "Cuando termine, no se te cobra nada y tus clases quedan guardadas. Nunca te cobraremos sin que tú elijas suscribirte.",
       "paidBody": "Tu suscripción a Teacher Pro está activa. Puedes gestionarla o cancelarla cuando quieras desde tu perfil de docente.",
       "manage": "Gestionar suscripción",
       "cta": "Vamos"
@@ -16345,7 +16345,7 @@ const es = {
       "successTitle": "Teacher Pro está activo",
       "successBody": "El acceso ya está en tu cuenta.",
       "trialSuccessTitle": "Tu prueba de Teacher Pro ha empezado",
-      "trialSuccessBody": "Hoy no se te cobra nada. Cuando termine la prueba, se cobrarán 9 $/mes a tu tarjeta, y puedes cancelar cuando quieras antes.",
+      "trialSuccessBody": "Hoy no se te cobra nada. Cuando terminen tus días gratis, se cobrarán $9/mes a tu tarjeta. Te escribimos el día antes y, si cancelas a tiempo, no pagas nada.",
       "failureTitle": "Aún no confirmamos Pro",
       "failureBody": "Si te cobramos, el acceso suele llegar en un minuto. Vuelve a comprobarlo, o escríbenos si sigue faltando.",
       "retry": "Comprobar de nuevo",
@@ -16493,13 +16493,13 @@ const es = {
       "activeLine": "{{active}} de {{roster}} estudiantes jugaron"
     },
     "subscription": {
-      "giftedNoCard": "Sin tarjeta ni renovación: simplemente termina y vuelves al plan gratuito.",
+      "giftedNoCard": "Sin tarjeta ni renovación: simplemente termina y tus clases quedan guardadas.",
       "giftedUntil": "Pro de cortesía hasta",
       "giftedBadge": "Regalo",
       "upsellHeroAlt": "Un aula de dibujos de colores jugando a un juego de palabras con la mascota de LexiClash",
       "classLimitTitle": "Has alcanzado el límite de clases",
-      "capTrialOffer": "Empieza tu prueba gratis de 14 días: $0 hoy, cancela cuando quieras. Tus clases: {{students}} estudiantes en {{classes}} clases.",
-      "capTrialOfferShort": "Empieza tu prueba gratis de 14 días: $0 hoy, cancela cuando quieras.",
+      "capTrialOffer": "Empieza tu prueba gratis de 7 días: $0 hoy, cancela cuando quieras. Tus clases: {{students}} estudiantes en {{classes}} clases.",
+      "capTrialOfferShort": "Empieza tu prueba gratis de 7 días: $0 hoy, cancela cuando quieras.",
       "capTrialPrice": "$0 hoy, luego {{price}}/mes. Cancela cuando quieras.",
       "classLimitReached": "Límite de clases alcanzado. Pásate a Teacher Pro para tener clases ilimitadas.",
       "classLimitMessage": "Has creado {{current}} de {{limit}} clases gratuitas. Con Pro puedes tener clases ilimitadas.",
@@ -16512,7 +16512,7 @@ const es = {
       "assignmentLimitMessage": "Creaste {{current}} de {{limit}} tareas gratuitas para esta clase. Mejora a Pro para tener tareas ilimitadas.",
       "upgradeProDescription": "Pro te da clases ilimitadas, sin límite de alumnos por clase, análisis de progreso e informes imprimibles.",
       "trialExpiredTitle": "¿Quieres más que el plan gratis?",
-      "trialExpiredMessage": "El plan gratis sigue funcionando sin límite de tiempo. Pro añade clases ilimitadas e informes de progreso, y las cuentas nuevas tienen 14 días gratis.",
+      "trialExpiredMessage": "El plan gratis sigue funcionando sin límite de tiempo. Pro añade clases ilimitadas e informes de progreso por $9/mes.",
       "continueFree": "Continuar con el plan gratuito",
       "proFeatures": "Pro incluye",
       "unlimitedClasses": "Aulas ilimitadas",
@@ -16521,12 +16521,12 @@ const es = {
       "perMonth": "/mes",
       "autoRenew": "Se renueva automáticamente cada mes. Cancela cuando quieras.",
       "upgradeNow": "Mejorar a Pro",
-      "startTrial": "Empieza 14 días gratis",
-      "trialOfferTitle": "Prueba Teacher Pro 14 días gratis",
-      "trialOfferBody": "Clases e informes ilimitados. Agrega una tarjeta para empezar: gratis 14 días y luego 9 $/mes si no cancelas.",
-      "trialCtaSubtext": "Agrega una tarjeta para empezar. Gratis 14 días y luego 9 $/mes si no cancelas.",
+      "startTrial": "Empieza 7 días gratis",
+      "trialOfferTitle": "Prueba Teacher Pro 7 días gratis",
+      "trialOfferBody": "Clases e informes ilimitados. Agrega una tarjeta para empezar: gratis 7 días y luego $9/mes si no cancelas.",
+      "trialCtaSubtext": "Agrega una tarjeta para empezar. Gratis 7 días y luego $9/mes si no cancelas.",
       "trialEndedTitle": "Tu prueba de Pro terminó. Tus clases siguen a salvo.",
-      "trialEndedBody": "El plan gratis sigue funcionando en todas tus clases. Pro recupera las clases ilimitadas y los informes imprimibles por $9/mes. No es otra prueba gratis.",
+      "trialEndedBody": "Tus clases, estudiantes e informes están guardados. Pro recupera las clases ilimitadas y los informes imprimibles por $9/mes. No es otra prueba gratis.",
       "trialEndedCta": "Seguir con Pro: 9 $/mes",
       "trialReactivateCta": "Reactivar",
       "trialLifecycleTitle": "Quedan {count} días de tu prueba de Teacher Pro",
@@ -16574,8 +16574,8 @@ const es = {
       "pendingCheckoutTitle": "Completa tu configuración de Teacher Pro",
       "pendingCheckoutBody": "Iniciaste un pago de Teacher Pro que no se completó. Continúa donde lo dejaste para desbloquear aulas ilimitadas e informes imprimibles.",
       "pendingCheckoutCta": "Reanudar pago",
-      "pendingCheckoutTrialTitle": "Termina de empezar tu prueba gratis de 14 días",
-      "pendingCheckoutTrialBody": "$0 hoy, hace falta una tarjeta, cancela cuando quieras y te escribimos el día antes del cargo.",
+      "pendingCheckoutTrialTitle": "Termina de empezar tu prueba gratis de 7 días",
+      "pendingCheckoutTrialBody": "$0 hoy, hace falta una tarjeta. Después de 7 días cuesta $9/mes. Cancela cuando quieras; te escribimos el día antes del cargo.",
       "pendingCheckoutTrialCta": "Seguir con la prueba gratis",
       "pendingCheckoutClassLine": "Tu clase tiene {count} estudiantes. Gratis cubre {limit}.",
       "checkoutAbandonPrompt": "¿Qué te detuvo?",
@@ -16597,7 +16597,7 @@ const es = {
       "upgradePricingReassure": "Cancela cuando quieras: tus aulas, lecciones y datos de estudiantes siempre están seguros.",
       "pricePerDay": "Unos $0,30 al día",
       "everythingInFree": "Todo lo del plan Free, y además:",
-      "freeStartNote": "Caben clases reales: hasta 3 clases de 50 estudiantes cada una. Pro es para más secciones o para los informes.",
+      "freeStartNote": "Pruébalo con tus clases reales: 7 días gratis, con tarjeta, y después $9/mes. Tus estudiantes siempre juegan gratis.",
       "proCtaSubtext": "Listo en 30 segundos · Cancela cuando quieras",
       "trustCancel": "Cancela cuando quieras, sin permanencia",
       "trustDataSafe": "Tus datos están a salvo",
@@ -16616,7 +16616,7 @@ const es = {
       "faqAutoRenew": "¿Se me cobrará automáticamente?",
       "faqAutoRenewAnswer": "Sí, tu suscripción se renueva cada mes. Recibirás un correo de recordatorio antes de cada renovación. Cancela cuando quieras para evitar cobros futuros.",
       "faqDataLoss": "¿Perderé mis datos si cancelo?",
-      "faqDataLossAnswer": "No. Si cancelas, tus aulas, lecciones y datos de estudiantes siguen a salvo. Solo volverás a los límites del plan gratuito (3 clases, 50 estudiantes por clase).",
+      "faqDataLossAnswer": "No. Si cancelas, tus aulas, lecciones y datos de estudiantes quedan guardados. Cuando vuelvas a activar Teacher Pro, se abren tal como los dejaste.",
       "legalNote": "Al mejorar tu plan, aceptas nuestros Términos del servicio y entiendes nuestra Política de reembolsos.",
       "refundPolicy": "Política de reembolsos",
       "renewsOn": "Próxima renovación",
@@ -16717,7 +16717,7 @@ const es = {
       },
       "studentCap": "{{count}} / {{limit}} alumnos",
       "studentCapActive": "{{count}} estudiantes activos",
-      "capTrialCta": "Prueba Pro gratis 14 días",
+      "capTrialCta": "Prueba Pro gratis 7 días",
       "studentCapHeadsUpFull": "Lista llena de estudiantes activos. Los alumnos nuevos aún pueden unirse mientras haya una partida en vivo.",
       "studentCapHeadsUpOver": "{{over}} se unieron por encima del límite gratuito durante partidas en vivo. Los alumnos nuevos solo pueden unirse mientras haya una partida en vivo.",
       "studentCapHeadsUpCeiling": "Los alumnos nuevos no podrán unirse hasta que pases a Pro. Los asientos de clases anteriores que no jugaron en 14 días ya no cuentan.",
@@ -17886,7 +17886,7 @@ const es = {
       "forTeachers": "Para profesores / para aprender inglés",
       "eslBody": "¿Das clase o estás aprendiendo inglés jugando? Entra en la página de juegos ESL: rondas dirigidas por la docente, seis diccionarios, sin cuentas de estudiante.",
       "eslLink": "Juegos de palabras en inglés para el aula",
-      "teachersBody": "Profesorado y estudiantes de inglés: juegos de aula gratis, listas por temas y un tablero para toda la clase que se proyecta.",
+      "teachersBody": "Profesorado y estudiantes de inglés: juegos de palabras para el aula, listas por temas y un tablero para toda la clase que se proyecta.",
       "hubLink": "Centro educativo",
       "elementaryLink": "Juegos de inglés para primaria"
     },
@@ -18837,6 +18837,7 @@ const es = {
       "missingRequirements": "Faltan requisitos",
       "startFailed": "No pudimos empezar la partida. Inténtalo de nuevo.",
       "gameEnded": "Esa partida ya terminó. Inténtalo de nuevo: te daremos un código nuevo.",
+      "cardRequired": "Empieza tus días gratis para jugar con tu clase.",
       "tooFast": "Un momento: vuelve a intentarlo en unos segundos.",
       "more": "más",
       "multiLessonHelp": "Mezcla lecciones para más variedad",
@@ -18895,7 +18896,7 @@ const es = {
       "badge_teacher": "Profesor",
       "badge_student": "Clase",
       "badge_promo": "Modo clase",
-      "promo_title": "Enseña con LexiClash, gratis",
+      "promo_title": "Juega a LexiClash con tu clase",
       "promo_subtitle": "Juega con tu clase, crea tus listas de palabras y mira quién se atasca.",
       "promo_cta": "Ver el modo clase",
       "promo_line": "Docentes: juegos en vivo para la clase y listas de palabras. Alumnos: entra con un código.",
@@ -18910,9 +18911,9 @@ const es = {
     },
     "landing": {
       "pro": {
-        "title": "El plan gratis lleva la partida. Teacher Pro te muestra lo que aprendieron.",
+        "title": "Tu clase juega. Teacher Pro te muestra lo que aprendió.",
         "subtitle": "Tras una partida: quién tuvo dificultades, qué palabras repasar y práctica hecha con los fallos.",
-        "comparisonAlt": "Comparación entre el plan Gratis y Teacher Pro",
+        "comparisonAlt": "Dos aulas cerradas junto a cuatro aulas abiertas con Teacher Pro",
         "freeTier": "Gratis",
         "perMonth": "/mes",
         "classLimit": "Hasta {count} clases",
@@ -18920,21 +18921,21 @@ const es = {
         "noAds": "Sin anuncios para tus estudiantes",
         "customLists": "Tus propias listas de palabras",
         "duels": "Duelos de palabras en vivo",
-        "freeForever": "El plan gratis no caduca y no pide tarjeta.",
+        "freeForever": "Los docentes nuevos tienen 7 días gratis con tarjeta y luego pagan $9/mes. Los estudiantes siempre juegan gratis.",
         "proTier": "Teacher Pro",
         "everythingInFree": "Todo lo del plan Gratis",
         "classLimitPro": "Clases ilimitadas",
         "studentLimitPro": "Sin límite de alumnos por clase",
         "analytics": "Analíticas de progreso por estudiante",
         "chooseNow": "Obtener Teacher Pro",
-        "whyNow": "Empieza gratis, en serio. Pro es para cuando {count} estudiantes en una clase se te quedan cortos."
+        "whyNow": "Empieza con 7 días gratis. En una partida en vivo caben {count} estudiantes y puedes tener todas las clases que quieras."
       },
       "duelTeaser": {
         "cta": "Reta a un amigo",
         "headline": "Duelos de Palabras",
         "subtext": "Compite con amigos en tiempo real"
       },
-      "freeAccess": "Gratis para todos",
+      "freeAccess": "7 días gratis",
       "resourcesAriaLabel": "Recursos educativos",
       "goToDashboard": "Ir al panel",
       "premium": "Premium",
@@ -18961,10 +18962,10 @@ const es = {
       "hero": {
         "eyebrow": "Para docentes de inglés, hebreo, sueco, japonés, español y ruso",
         "h1": "Juegos de vocabulario para tu aula, sin cuentas de estudiantes.",
-        "sub": "Juegos de palabras multijugador para toda la clase con tus propias listas de palabras. Sin cuentas, sin anuncios, sin descargas: juega en cualquier navegador. Diseñado de forma nativa para {count} idiomas. Plan básico gratis para docentes; Teacher Pro cuesta $9/mes por clases y estudiantes ilimitados.",
+        "sub": "Juegos de palabras multijugador para toda la clase con tus propias listas de palabras. Sin cuentas, sin anuncios, sin descargas: juega en cualquier navegador. Diseñado de forma nativa para {count} idiomas. Los docentes tienen 7 días gratis con tarjeta; después, Teacher Pro cuesta $9/mes con clases y estudiantes ilimitados.",
         "cta_primary": "Solicitar acceso como docente",
         "cta_secondary": "Ver demo",
-        "cta_note": "Plan gratis para empezar • Acceso al instante",
+        "cta_note": "7 días gratis, luego $9/mes • Acceso al instante",
         "cta_schools": "¿Escuela o distrito? Ver planes →"
       },
       "mock": {
@@ -19053,7 +19054,7 @@ const es = {
           "live_multiplayer": "Multijugador en vivo + asíncronos",
           "brain_training": "Ejercicios mentales integrados",
           "game_variety": "6 modos (no solo quizzes)",
-          "free_for_teachers": "Plan básico gratis para docentes"
+          "free_for_teachers": "Los estudiantes siempre juegan gratis"
         }
       },
       "trust": {
@@ -19066,11 +19067,11 @@ const es = {
         "title": "Preguntas frecuentes",
         "q1": {
           "q": "¿Cómo solicito acceso de docente?",
-          "a": "Completa el breve formulario en /education/access: el acceso se concede al enviarlo y tu panel se abre al instante."
+          "a": "Completa el breve formulario en /education/access. Puedes jugar enseguida una partida de clase de muestra, y añades una tarjeta cuando quieras usarlo con tu clase."
         },
         "q2": {
           "q": "¿Hay un plan gratis?",
-          "a": "Sí. Un plan básico gratis para docentes verificados: hasta 3 clases de 50 estudiantes cada una, sin anuncios para estudiantes. Teacher Pro ($9/mes) te da clases ilimitadas y sin límite de alumnos por clase. Una partida en vivo admite hasta 50 jugadores en todos los planes."
+          "a": "Hay una prueba gratis, no un plan gratis. Añades una tarjeta y usas todo con tu clase durante 7 días; te escribimos el día antes del primer cobro. Después, Teacher Pro cuesta $9/mes hasta que canceles, con clases ilimitadas y hasta 50 estudiantes en una partida en vivo. Los estudiantes siempre juegan gratis y sin anuncios."
         },
         "q3": {
           "q": "¿Soporta hebreo, japonés, sueco y español?",
@@ -19104,7 +19105,7 @@ const es = {
       },
       "teacherLeadCta": {
         "title": "¿Eres profesor?",
-        "body": "LexiClash tiene un plan básico gratis para docentes. Mejora a Pro para clases ilimitadas.",
+        "body": "Usa LexiClash con tu clase 7 días gratis y luego por $9 al mes. Con tarjeta; cancela cuando quieras.",
         "button": "Obtener acceso de docente"
       },
       "districtCta": {
@@ -19193,160 +19194,160 @@ const es = {
     },
     "vsKahoot": {
       "goLimit": {
-        "eyebrow": "Plazas del plan gratis: comparación honesta",
-        "title": "Kahoot! Go Free: la tabla dice 40. El FAQ de la misma página dice 10. LexiClash: 50, sin dudas.",
-        "lede": "En kahoot.com/schools/plans la columna Go Free lista Participant limit 40, mientras el FAQ “What are the participant limits per game?” responde Go up to 10. LexiClash publica un solo tope gratis, de 50 estudiantes, para que el código de unión coincida con la página de planes.",
+        "eyebrow": "Tamaño de clase y precio: comparación honesta",
+        "title": "Kahoot! Go Free: la tabla dice 40. El FAQ de la misma página dice 10. LexiClash: 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "En kahoot.com/schools/plans la columna Go Free lista Participant limit 40, mientras el FAQ “What are the participant limits per game?” responde Go up to 10. LexiClash publica un solo número: hasta 50 estudiantes en una partida en vivo. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "kahootTitle": "Kahoot! Go Free: tabla 40 vs FAQ 10",
         "kahootBody": "Tabla de planes: Participant limit 40. FAQ de la misma página: Go up to 10 participants per game. El profesor no sabe qué techo gratis aplica antes de organizar la partida.",
-        "lexiTitle": "LexiClash: límite gratis claro",
-        "lexiBody": "Plan gratis: hasta 50 estudiantes por clase (3 clases). Un solo número publicado, sin desacuerdo entre tabla y FAQ.",
+        "lexiTitle": "LexiClash: un tamaño de clase claro",
+        "lexiBody": "Hasta 50 estudiantes en una partida en vivo. Un solo número publicado, sin desacuerdo entre tabla y FAQ. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Planes escolares de Kahoot:",
         "citeLabel": "kahoot.com/schools/plans",
         "citeSuffix": " — tabla Participant limit 40; FAQ “What are the participant limits per game?” Go up to 10.",
-        "cta": "Organiza toda la clase con un tope gratis claro de 50"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsWayground": {
       "starterLimit": {
-        "eyebrow": "Biblioteca del plan gratis: comparación honesta",
-        "title": "Wayground Basic: 20 actividades como máximo. LexiClash: vocabulario de clase gratis, sin tope de 20 recursos.",
-        "lede": "Los planes de Wayground indican “20 max” de almacenamiento; la ayuda de Starter (12 may 2026) dice “Store up to 20 resources.” LexiClash gratis no limita la biblioteca a 20 recursos.",
+        "eyebrow": "Límites de biblioteca y precio: comparación honesta",
+        "title": "Wayground Basic: 20 actividades como máximo. LexiClash: sin tope de 20 recursos, 7 días gratis y luego $9/mes.",
+        "lede": "Los planes de Wayground indican “20 max” de almacenamiento; la ayuda de Starter (12 may 2026) dice “Store up to 20 resources.” LexiClash no limita la biblioteca a 20 recursos. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "waygroundTitle": "Wayground Basic: 20 como máximo",
         "waygroundBody": "Basic / Starter: almacenamiento ilimitado de actividades → 20 como máximo. Al llegar a 20, archivas o mejoras el plan antes de crear más, aunque la clase aún necesite sets de repaso.",
-        "lexiTitle": "LexiClash: vocabulario de clase gratis",
-        "lexiBody": "Las palabras falladas se convierten en un deep-link a un reteach Live, sin tope de 20 actividades en la biblioteca del plan gratis.",
+        "lexiTitle": "LexiClash: vocabulario de clase sin tope de 20",
+        "lexiBody": "Las palabras falladas se convierten en una partida de repaso, sin tope de 20 actividades en la biblioteca. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Fuente:",
         "citePlansLabel": "wayground.com/home/plans (“20 max”)",
         "citeHelpLabel": "help.wayground.com Starter (Updated 12 May 2026)",
         "citeSuffix": " — “20 activity limit: Store up to 20 resources”.",
-        "cta": "Lanza vocabulario de aula sin tope de 20 recursos"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsGimkit": {
       "proExclusiveModes": {
-        "eyebrow": "Comparación honesta: modos Pro Exclusive en el plan gratis",
-        "title": "Gimkit Basic: los modos Pro Exclusive se limitan a 5 jugadores. LexiClash: vocabulario gratis para toda la clase.",
-        "lede": "Según la ayuda de Gimkit sobre el máximo de jugadores, los modos Pro Exclusive se limitan a 5 jugadores para los miembros de Gimkit Basic. El vocabulario gratis de LexiClash cubre toda la clase (hasta 50) sin modos limitados a 5 lugares.",
+        "eyebrow": "Límite de jugadores y precio: comparación honesta",
+        "title": "Gimkit Basic: los modos Pro Exclusive se limitan a 5 jugadores. LexiClash: toda la clase en cualquier modo, 7 días gratis y luego $9/mes.",
+        "lede": "Según la ayuda de Gimkit sobre el máximo de jugadores, los modos Pro Exclusive se limitan a 5 jugadores para los miembros de Gimkit Basic. En LexiClash juega toda la clase (hasta 50) en cualquier modo. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "gimkitTitle": "Gimkit Basic: modos Pro Exclusive, hasta 5 jugadores",
         "gimkitBody": "Modos destacados: sin límite en Basic. Modos Pro Exclusive: hasta 5 jugadores hasta que mejores tu plan, aunque toda la clase necesite ese modo.",
-        "lexiTitle": "LexiClash: vocabulario gratis para toda la clase",
-        "lexiBody": "Plan gratis: hasta 50 alumnos por clase en juegos de vocabulario. Un solo límite publicado por clase, sin modos que se reduzcan a cinco lugares.",
+        "lexiTitle": "LexiClash: toda la clase en cualquier modo",
+        "lexiBody": "Hasta 50 alumnos en una partida en vivo de formar palabras. Sin modos que se reduzcan a cinco lugares. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Gimkit help:",
         "citePlayerMaximumsLabel": "Player maximums (Pro Exclusive → 5 on Basic)",
         "citeProFaqLabel": "Gimkit Pro FAQ",
         "citeSuffix": " — Pro Exclusive modes limited to 5 players for Gimkit Basic members.",
-        "cta": "Organiza vocabulario gratis para toda la clase con un tope gratis claro de 50"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsMentimeter": {
       "free50": {
-        "eyebrow": "Límites del plan gratis: comparación honesta",
-        "title": "Mentimeter Free: 50 participantes/mes. LexiClash: clase completa gratis (50) + miss→reteach Live.",
-        "lede": "La ayuda de Mentimeter publica hasta 50 participantes por mes; la tabla de precios lista Participants per month: 50. El contador se reinicia en la fecha de creación de la cuenta, con 8 horas de gracia para una presentación que supere 50. Los bullets de marketing Free dicen Unlimited participants once per month. LexiClash gratis cubre hasta 50 estudiantes por clase con miss-gap → reteach Live.",
+        "eyebrow": "Límites y precio: comparación honesta",
+        "title": "Mentimeter Free: 50 participantes/mes. LexiClash: hasta 50 en cada partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "La ayuda de Mentimeter publica hasta 50 participantes por mes; la tabla de precios lista Participants per month: 50. El contador se reinicia en la fecha de creación de la cuenta, con 8 horas de gracia para una presentación que supere 50. Los bullets de marketing Free dicen Unlimited participants once per month. En LexiClash juegan hasta 50 estudiantes en cada partida en vivo, sin contador mensual de participantes. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "mentiTitle": "Mentimeter Free (gratis): límites publicados",
         "mentiBody": "Help: hasta 50 participantes por mes. Tabla Free: Participants per month: 50. Reinicio en la fecha de creación de la cuenta; 8 horas de gracia.",
-        "lexiTitle": "LexiClash: clase completa gratis + miss→Live",
-        "lexiBody": "Plan gratis: hasta 50 estudiantes por clase para vocabulario, más miss-gap → reteach Live. Un límite claro de asientos gratis.",
+        "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin contador mensual de participantes. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Mentimeter:",
         "citeHelpLabel": "Help — Free account (50/mes)",
         "citePlansLabel": "plans?view=standard (tabla: 50)",
         "citeSuffix": " — 50 participantes por mes; reinicio en fecha de creación; 8 horas de gracia.",
-        "cta": "Organiza vocabulario gratis para toda la clase con un límite claro de 50 asientos"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsWooclap": {
       "starter5": {
-        "eyebrow": "Límites del plan gratis: comparación honesta",
-        "title": "Wooclap Starter: 5 preguntas activas / 30d. LexiClash: clase gratis sin medidor de preguntas activas.",
-        "lede": "La ayuda de Wooclap (2 jun 2026) publica Starter gratis hasta 5 preguntas activas; más de 5 activas en 30 días pide upgrade. Activa = 3+ respuestas de participantes únicos. La página de precios lista 5 questions per month y Unlimited participants (hasta 1000). LexiClash gratis no tiene medidor de preguntas activas.",
+        "eyebrow": "Límites y precio: comparación honesta",
+        "title": "Wooclap Starter: 5 preguntas activas / 30d. LexiClash: sin medidor de preguntas activas, 7 días gratis y luego $9/mes.",
+        "lede": "La ayuda de Wooclap (2 jun 2026) publica Starter gratis hasta 5 preguntas activas; más de 5 activas en 30 días pide upgrade. Activa = 3+ respuestas de participantes únicos. La página de precios lista 5 questions per month y Unlimited participants (hasta 1000). LexiClash no tiene medidor de preguntas activas. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "wooTitle": "Wooclap Starter (gratis): límites publicados",
         "wooBody": "Help: hasta 5 preguntas activas; >5 activas en 30 días → upgrade. Activa = 3+ respuestas de participantes únicos. Pricing: 5 questions per month; Unlimited participants; hasta 1000.",
-        "lexiTitle": "LexiClash: clase gratis sin medidor de preguntas activas",
-        "lexiBody": "Vocabulario de clase gratis sin cuota de 5 preguntas activas / 30 días. Transparencia sobre la cuota de preguntas, no una pelea por el tope de participantes.",
+        "lexiTitle": "LexiClash: juegos de clase sin medidor de preguntas activas",
+        "lexiBody": "Juegos de vocabulario en clase sin cuota de 5 preguntas activas / 30 días. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Wooclap:",
         "citeHelpLabel": "Help — pricing (5 activas / 30d)",
         "citePlansLabel": "pricing-education (5 questions/month)",
         "citeSuffix": " — Starter: 5 preguntas activas / 30 días; activa = 3+ respuestas únicas; hasta 1000 participantes.",
-        "cta": "Organiza vocabulario gratis en clase sin un medidor de preguntas activas"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsSocrative": {
       "freeTier": {
-        "eyebrow": "Límites del plan gratis: comparación honesta",
-        "title": "Socrative Free: 5 Quizzes / 1 Room / 50 estudiantes. LexiClash: clase completa gratis (50) + miss→reteach Live.",
-        "lede": "Socrative publica Free: 5 Quizzes, 1 Room, 50 estudiantes por actividad. Distinto de Wayground Basic 20 max. LexiClash free cubre hasta 50 por clase con miss-gap → reteach Live.",
+        "eyebrow": "Límites y precio: comparación honesta",
+        "title": "Socrative Free: 5 Quizzes / 1 Room / 50 estudiantes. LexiClash: hasta 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "Socrative publica Free: 5 Quizzes, 1 Room, 50 estudiantes por actividad. En LexiClash juegan hasta 50 estudiantes en una partida en vivo, sin techo de 5 quizzes / 1 room. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "socTitle": "Socrative Free: límites publicados",
         "socBody": "Pricing Free: 5 Quizzes · 1 Room · 50 estudiantes por actividad · historial 30 días.",
-        "lexiTitle": "LexiClash: clase completa gratis + miss→Live",
-        "lexiBody": "Plan free: hasta 50 estudiantes por clase + miss-gap → reteach Live. Sin techo de 5 quizzes / 1 room.",
+        "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin techo de 5 quizzes / 1 room. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Socrative:",
         "citePlansLabel": "socrative.com/pricing (Free: 5 / 1 / 50)",
         "citeHelpLabel": "Help — choosing the right plan",
         "citeSuffix": " — Free: 5 Quizzes · 1 Room · 50 estudiantes por actividad.",
-        "cta": "Organiza vocabulario gratis para toda la clase con un límite claro de 50 plazas"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsClassPoint": {
       "basicFree": {
-        "eyebrow": "Límites del plan gratis: comparación honesta",
-        "title": "ClassPoint Basic Free: Max-25-class-size / 5 preguntas por PPT. LexiClash: clase completa gratis (50) + miss→reteach Live.",
-        "lede": "ClassPoint publica Basic Free: Max-25-class-size, 5 preguntas por PPT, 5 tipos, 3 objetos arrastrables, 3 clases guardadas. Distinto de Socrative Free 5/1/50. LexiClash free cubre hasta 50 por clase con miss-gap → reteach Live.",
+        "eyebrow": "Límites y precio: comparación honesta",
+        "title": "ClassPoint Basic Free: Max-25-class-size / 5 preguntas por PPT. LexiClash: hasta 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "ClassPoint publica Basic Free: Max-25-class-size, 5 preguntas por PPT, 5 tipos, 3 objetos arrastrables, 3 clases guardadas. En LexiClash juegan hasta 50 estudiantes en una partida en vivo, sin techo de 5 preguntas por PowerPoint. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "cpTitle": "ClassPoint Basic Free: límites publicados",
         "cpBody": "Pricing Basic Free: Max-25-class-size · 5 Questions/PPT · 5 tipos · 3 Draggable · 3 saved classes.",
-        "lexiTitle": "LexiClash: clase completa gratis + miss→Live",
-        "lexiBody": "Plan free: hasta 50 estudiantes por clase + miss-gap → reteach Live. Sin techo Max-25 / 5 preguntas por PPT.",
+        "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin techo Max-25 / 5 preguntas por PPT. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "ClassPoint:",
         "citePlansLabel": "classpoint.io/pricing (Basic Free: 25 / 5 Q)",
         "citeSchoolsLabel": "Schools & districts (Premium contrast)",
         "citeSuffix": " — Basic Free: Max-25-class-size · 5 Questions per PPT.",
-        "cta": "Organiza vocabulario gratis para toda la clase con un límite claro de 50 plazas"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsPearDeck": {
       "teacherFree": {
         "eyebrow": "Respuestas con nombre: Free vs Premium",
         "title": "Pear Deck Teacher Free: proyector anónimo; nombres vía exportación a hoja. LexiClash: roster de clase + feedback con nombre.",
-        "lede": "Pear Deck Teacher Free publica Sessions/participantes ilimitados y proyecta respuestas de forma anónima. Nombres en Free: exportar a spreadsheet o hover en Flashcard Factory. Premium Teacher Dashboard: nombres, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash free hasta 50 con roster / feedback con nombre.",
+        "lede": "Pear Deck Teacher Free publica Sessions/participantes ilimitados y proyecta respuestas de forma anónima. Nombres en Free: exportar a spreadsheet o hover en Flashcard Factory. Premium Teacher Dashboard: nombres, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash muestra la lista de clase y feedback con nombre para hasta 50 estudiantes en una partida en vivo. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "pdTitle": "Pear Deck Teacher Free: límites de nombres",
         "pdBody": "Sessions + participantes ilimitados · proyector anónimo · nombres solo vía spreadsheet o Flashcard Factory hover. Premium: Teacher Dashboard con nombres, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback.",
-        "lexiTitle": "LexiClash: roster de clase + feedback con nombre en free",
-        "lexiBody": "Plan free: hasta 50 estudiantes por clase + roster / feedback con nombre + miss-gap → reteach Live. Sin puerta Premium para ver nombres.",
+        "lexiTitle": "LexiClash: lista de clase + feedback con nombre",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Con lista de clase y feedback con nombre. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Pear Deck:",
         "citePlansLabel": "peardeck.com/pricing (Teacher Free vs Premium)",
         "citeHelpLabel": "Handling Inappropriate Responses (Free export / Premium Dashboard)",
         "citeSuffix": " — Teacher Free: proyector anónimo; nombres vía spreadsheet.",
-        "cta": "Organiza vocabulario gratis con roster + feedback con nombre (límite claro de 50 plazas)"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsPadlet": {
       "neonFree": {
         "eyebrow": "Neon Free: 3 padlets + 20MB",
-        "title": "Padlet Neon Free: 3 padlets activos + 20MB por archivo. LexiClash: vocabulario gratis para toda la clase (50), sin tope de 3 tableros.",
-        "lede": "Padlet Neon Free publica 3 padlets activos / personalizables y un límite de 20MB por archivo (1 usuario, vídeo 2 min / audio 5 min). Platinum: padlets ilimitados + 500MB. LexiClash free hasta 50 con miss-gap → reteach Live. Sin tope Neon Free de 3 tableros.",
+        "title": "Padlet Neon Free: 3 padlets activos + 20MB por archivo. LexiClash: sin tope de 3 tableros, 7 días gratis y luego $9/mes.",
+        "lede": "Padlet Neon Free publica 3 padlets activos / personalizables y un límite de 20MB por archivo (1 usuario, vídeo 2 min / audio 5 min). Platinum: padlets ilimitados + 500MB. En LexiClash juegan hasta 50 estudiantes en una partida de palabras en vivo, sin tope de 3 tableros. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "padletTitle": "Padlet Neon Free: tope de tableros y subidas",
         "padletBody": "3 padlets activos · 20MB por archivo · 1 usuario · vídeo 2 min / audio 5 min. Platinum: padlets ilimitados + 500MB.",
-        "lexiTitle": "LexiClash: vocabulario gratis para toda la clase sin tope de 3 tableros",
-        "lexiBody": "Plan free: hasta 50 estudiantes por clase + miss-gap → reteach Live. Sin tope Neon Free de 3 padlets activos ni 20MB para el juego en clase.",
+        "lexiTitle": "LexiClash: vocabulario para toda la clase sin tope de 3 tableros",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin tope de 3 tableros ni de 20MB para el juego en clase. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Padlet:",
         "citeHelpLabel": "padlet.help …/is-it-free (Neon Free: 3 padlets + 20MB)",
         "citeSubsLabel": "padlet.com/site/subscriptions (Free vs Platinum)",
         "citeSuffix": " — Neon Free: 3 padlets activos + 20MB por archivo.",
-        "cta": "Organiza vocabulario gratis para toda la clase sin tope de 3 tableros (límite claro de 50 plazas)"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsNearpod": {
       "silverFree": {
-        "eyebrow": "Límites del plan gratis: comparación honesta",
-        "title": "Nearpod Silver: 40 uniones de estudiantes + 300 MB. LexiClash: clase completa gratis (50) + miss→reteach Live.",
-        "lede": "La página de precios de Nearpod publica en Silver gratis 40 uniones de estudiantes por lección y 300 MB de almacenamiento (Gold 75 / Platinum 90 / School·District 250). LexiClash gratis cubre hasta 50 estudiantes por clase con miss-gap → reteach Live.",
+        "eyebrow": "Límites y precio: comparación honesta",
+        "title": "Nearpod Silver: 40 uniones de estudiantes + 300 MB. LexiClash: hasta 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "La página de precios de Nearpod publica en Silver gratis 40 uniones de estudiantes por lección y 300 MB de almacenamiento (Gold 75 / Platinum 90 / School·District 250). En LexiClash juegan hasta 50 estudiantes en una partida en vivo. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "nearpodTitle": "Nearpod Silver (gratis): límites publicados",
         "nearpodBody": "Silver $0: 40 uniones por lección + 300 MB. Gold 75 / Platinum 90 / School·District 250.",
-        "lexiTitle": "LexiClash: clase completa gratis + miss→Live",
-        "lexiBody": "Plan gratis: hasta 50 estudiantes por clase para vocabulario, más miss-gap → reteach Live. Un límite claro de asientos gratis.",
+        "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. Sin tope de almacenamiento de 300 MB. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Precios de Nearpod:",
         "citePricingLabel": "nearpod.com/pricing (Silver $0)",
         "citeSuffix": " — Silver 40 uniones + 300 MB; Gold 75; Platinum 90; School/District 250.",
-        "cta": "Organiza vocabulario gratis para toda la clase con un límite claro de 50 asientos"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "vsBlooket": {
@@ -19364,19 +19365,19 @@ const es = {
         "cta": "Probar miss-gap → Live sin reconstruir un set"
       },
       "freeTier": {
-        "eyebrow": "Límites del plan gratis: comparación honesta",
-        "title": "Blooket Starter: ≤60 jugadores en vivo + tarea 14 días. LexiClash: clase completa gratis (50) + miss→reteach Live.",
-        "lede": "La ayuda y la página de upgrade de Blooket publican en Starter gratis hasta 60 jugadores en vivo y plazos de tarea de hasta 14 días (Plus sube a 300 / 365 días). LexiClash gratis cubre hasta 50 estudiantes por clase con miss-gap → reteach Live.",
+        "eyebrow": "Límites y precio: comparación honesta",
+        "title": "Blooket Starter: ≤60 jugadores en vivo + tarea 14 días, gratis. LexiClash: hasta 50 en una partida en vivo, 7 días gratis y luego $9/mes.",
+        "lede": "La ayuda y la página de upgrade de Blooket publican en Starter gratis hasta 60 jugadores en vivo y plazos de tarea de hasta 14 días (Plus sube a 300 / 365 días). En LexiClash juegan hasta 50 estudiantes en una partida en vivo y las palabras falladas se convierten en un repaso. LexiClash no tiene plan gratis para docentes: el uso con tu clase es gratis 7 días con tarjeta y luego cuesta $9/mes.",
         "blooketTitle": "Blooket Starter (gratis): límites publicados",
         "blooketBody": "Hasta 60 personas en vivo en gratis; Plus sube a 300 (excepto Racing y modos de equipo). Tareas: hasta 14 días en Starter, hasta 365 en Plus.",
-        "lexiTitle": "LexiClash: clase completa gratis + miss→Live",
-        "lexiBody": "Plan gratis: hasta 50 estudiantes por clase para vocabulario, más miss-gap → reteach Live. Un límite claro de asientos gratis.",
+        "lexiTitle": "LexiClash: toda la clase (50) y luego una partida de repaso",
+        "lexiBody": "Hasta 50 estudiantes en una partida de palabras en vivo y, después, un repaso con las palabras falladas. 7 días gratis con tarjeta y luego $9/mes.",
         "citePrefix": "Ayuda / upgrade de Blooket:",
         "citeIsFreeLabel": "Is Blooket Free? (≤60 en gratis)",
         "citePlusLabel": "Blooket Plus Features (300 / 365d)",
         "citeUpgradeLabel": "Upgrade (tabla Starter vs Plus)",
         "citeSuffix": " — Starter ≤60 en vivo + tarea ≤14d; Plus ≤300 + tarea ≤365d.",
-        "cta": "Organiza vocabulario gratis para toda la clase con un límite claro de 50 asientos"
+        "cta": "Juega con hasta 50 estudiantes: 7 días gratis, luego $9/mes"
       }
     },
     "practice": {
@@ -19827,10 +19828,10 @@ const es = {
       "learnMore": "Saber más"
     },
     "access": {
-      "h1": "Crea tu cuenta docente gratis",
+      "h1": "Crea tu cuenta docente",
       "lede": "Regístrate con Google o con tu correo, confirma la dirección y responde dos preguntas rápidas. Entras al instante, sin esperar revisión.",
       "redirect_title": "Esa página necesita acceso de maestro",
-      "redirect_body": "Ibas a {{dest}}. Crea abajo tu cuenta docente gratis y se abrirá: los docentes entran al instante.",
+      "redirect_body": "Ibas a {{dest}}. Crea abajo tu cuenta docente y se abrirá: los docentes entran al instante.",
       "redirect_dest_fallback": "tus herramientas de clase",
       "redirect_chip": "Ibas a {{dest}}",
       "full_name": "Tu nombre completo",
@@ -19893,12 +19894,12 @@ const es = {
       "auth_required_cta": "Regístrate con email",
       "auth_signin_cta": "¿Ya tienes cuenta? Inicia sesión",
       "trust_instant": "Acceso al instante, sin cola de revisión",
-      "trust_free": "Plan docente gratuito, sin caducidad",
+      "trust_free": "7 días gratis con tu clase, luego $9/mes",
       "trust_nologins": "Sin cuentas de estudiantes, sin configuración",
-      "cta_micro": "Tarda 60 segundos · Sin tarjeta de crédito",
-      "trust_code": "En un minuto tienes el código",
+      "cta_micro": "Tarda 60 segundos · Tarjeta solo para jugar con tu clase",
+      "trust_code": "Antes, una partida de muestra sin tarjeta",
       "tile_a": "A",
-      "plans_compare": "Gratis: hasta 3 clases de 50 estudiantes, todos los modos en vivo y tus listas de palabras. Pro: clases ilimitadas, informes PDF y CSV, herramientas de tareas.",
+      "plans_compare": "Partida de muestra: sin tarjeta. Teacher Pro: 7 días gratis y luego $9/mes, con clases ilimitadas, todos los modos en vivo, tus listas de palabras, informes PDF y CSV y herramientas de tareas.",
       "nav_play": "Jugar",
       "see_how": "¿Quieres verlo antes? Prueba la vista previa del juego",
       "nav_pricing": "Precios",
@@ -19929,14 +19930,14 @@ const es = {
       "school_placeholder": "Escuela, centro de refuerzo o educación en casa",
       "next": {
         "step1_title": "Crea tu cuenta",
-        "step1_body": "Con Google o con tu correo. Sin tarjeta.",
+        "step1_body": "Con Google o con tu correo. Este paso no pide tarjeta.",
         "step2_title": "Confirma y responde 2 preguntas",
         "step2_body": "Pulsa el enlace que te enviamos y cuéntanos tu función y cómo usarás LexiClash. El acceso es inmediato.",
         "step3_title": "Crea una clase y comparte el código",
-        "step3_body": "Añade una lista de palabras, inicia un juego y el alumnado entra desde cualquier navegador."
+        "step3_body": "Empieza tus 7 días gratis, añade una lista de palabras y el alumnado entra desde cualquier navegador."
       },
       "pro_title": "¿Quieres Teacher Pro?",
-      "pro_body": "{price} al mes, {days} días de prueba gratis",
+      "pro_body": "{days} días gratis y luego {price} al mes",
       "pro_cta": "Ver Teacher Pro",
       "regular_game_title": "¿No eres maestro/a? Sin problema.",
       "regular_game_body": "LexiClash es gratis para todos. Juega primero, solicita acceso después.",
@@ -19994,7 +19995,7 @@ const es = {
         "submit_error": "Algo salió mal. Inténtalo de nuevo.",
         "rate_limited": "Demasiados envíos. Inténtalo de nuevo en 24 horas.",
         "success_title": "¡Gracias, lo recibimos!",
-        "success_body": "Confirmaremos tu acceso de prueba y compartiremos los detalles del plan escolar en 1–2 días hábiles. Mientras tanto, sigue jugando con tu clase. Es gratis.",
+        "success_body": "Te enviaremos por correo los detalles del plan escolar en 1–2 días hábiles. Mientras tanto, todos pueden seguir jugando gratis a los juegos normales de LexiClash.",
         "class_size": "Tamaño de la clase",
         "teachers": "¿Cuántos docentes necesitan Pro?",
         "privacy_note": "Solo usaremos esto para comunicarnos contigo sobre funciones escolares. Sin spam."
@@ -20007,7 +20008,7 @@ const es = {
         "name": "Teacher Pro",
         "interval": "/mes",
         "blurb": "Todos los informes, deberes de palabras falladas y herramientas de reenseñanza para un docente.",
-        "cta": "Empieza 14 días gratis"
+        "cta": "Empieza 7 días gratis"
       },
       "school": {
         "name": "Escuelas y departamentos",
@@ -21084,7 +21085,7 @@ const es = {
     "a": {
       "whatIs": "LexiClash es un juego de palabras multijugador donde compites contra amigos o rivales de IA para encontrar palabras en un tablero compartido. Juega en solitario, acepta desafíos diarios o compite en partidas multijugador en tiempo real en hebreo, inglés, sueco y japonés.",
       "createAccount": "Puedes jugar como invitado o crear una cuenta con Google. Tener una cuenta te permite guardar tu progreso, seguir estadísticas, competir en clasificaciones y jugar en varios dispositivos.",
-      "isFree": "Sí, LexiClash es totalmente gratis. Todos los modos de juego, incluyendo un jugador, multijugador y desafíos diarios, están disponibles sin costo.",
+      "isFree": "Sí. Jugar a LexiClash es gratis: un jugador, multijugador y desafíos diarios. Teacher Pro es un plan de pago opcional para las aulas.",
       "scoring": "Los puntos se otorgan según la longitud de la palabra y el valor de las letras. Las palabras más largas dan más puntos. Las letras raras como Q, Z y X tienen valores más altos. Se otorgan puntos extra por encontrar todas las palabras del tablero.",
       "gameModes": "LexiClash ofrece tres modos principales: (1) Un jugador: practica contra la IA con varios niveles de dificultad, (2) Multijugador: partidas en tiempo real contra otros jugadores, (3) Desafío Diario: compite en el mismo rompecabezas que jugadores de todo el mundo.",
       "dailyChallenge": "Cada día a medianoche UTC se genera un nuevo rompecabezas que todos los jugadores del mundo pueden intentar. Tienes una oportunidad por día para encontrar la mayor cantidad de palabras posible. Tu puntuación se registra en la clasificación diaria.",
@@ -23621,8 +23622,8 @@ const es = {
       "modes": "Modos de juego en vivo",
       "assignments": "Tareas por clase"
     },
-    "trialLine": "Los primeros {days} días de Teacher Pro son gratis, una vez por docente. Cancela cuando quieras.",
-    "modesSub": "Unos van en el proyector y otros en los móviles de tus estudiantes. Todos los modos son gratis; el modo tranquilo para alumnos con ansiedad viene con Pro.",
+    "trialLine": "Tus primeros {days} días de Teacher Pro son gratis, una vez por docente. Añade una tarjeta para empezar y cancela cuando quieras.",
+    "modesSub": "Unos van en el proyector y otros en los móviles de tus estudiantes. Teacher Pro incluye todos los modos y un modo tranquilo para alumnos con ansiedad.",
     "pill": "Pro",
     "mastery": {
       "title": "Dominio de palabras",
@@ -23765,9 +23766,9 @@ const es = {
     },
     "plans": {
       "bestFor": "Ideal para",
-      "startFree": "Empieza gratis",
+      "startFree": "Prueba una partida de muestra",
       "createTeacherAccount": "Crea tu cuenta de docente",
-      "freeBestFor": "Probarlo con tus primeras clases.",
+      "freeBestFor": "Docentes que se unieron con este plan.",
       "trialBadge": "{days} días gratis",
       "recommended": "Recomendado",
       "howItWorks": "Cómo funciona",
@@ -23776,7 +23777,7 @@ const es = {
       "trialCta": "Prueba gratis {days} días",
       "buyNowInstead": "O cómpralo ya: {price}/mes",
       "buyCta": "Contrata Teacher Pro: {price}/mes",
-      "trialNote": "Gratis durante {days} días; después, {price}/mes.",
+      "trialNote": "Gratis durante {days} días; después, {price}/mes hasta que canceles.",
       "proBestFor": "Ver quién se atasca después de cada partida y corregirlo al día siguiente.",
       "schoolName": "Centros y departamentos",
       "schoolTagline": "Para {min} docentes o más",
@@ -23817,15 +23818,15 @@ const es = {
     },
     "faq": {
       "trialQ": "¿Cómo funciona la prueba gratis?",
-      "trialA": "Las cuentas nuevas de Teacher Pro tienen gratis los primeros {days} días; después cuesta {price}/mes. Si cancelas antes del día {days}, no se te cobra. Una prueba por cuenta.",
+      "trialA": "Añades una tarjeta y los primeros {days} días son gratis; después cuesta {price}/mes hasta que canceles. Te escribimos el día antes del primer cobro. Si cancelas antes del día {days}, no pagas nada. Una prueba por cuenta.",
       "cancelQ": "¿Puedo cancelar cuando quiera?",
       "cancelA": "Sí. Abre Gestionar pagos en esta página y cancela en unos clics. Pro sigue activo hasta el final del periodo que ya pagaste.",
       "downgradeQ": "¿Qué pasa con mis clases si dejo Pro?",
-      "downgradeA": "No se borra nada. Tus clases, listas de palabras e historial del alumnado se quedan. Vuelven los límites del plan gratis ({classes} clases, {students} estudiantes por clase) y los informes Pro se bloquean hasta que vuelvas.",
+      "downgradeA": "No se borra nada. Tus clases, listas de palabras e historial del alumnado quedan guardados y se abren de nuevo cuando reactivas Teacher Pro. Quienes entraron con nuestro plan gratis anterior vuelven a sus límites ({classes} clases, {students} estudiantes por clase).",
       "playersQ": "¿Cuántos estudiantes pueden jugar a la vez?",
-      "playersA": "Hasta {players} en una partida en directo, en los dos planes. Pro elimina el límite de clases y de estudiantes en la lista de cada clase.",
+      "playersA": "Hasta {players} en una partida en directo. Con Teacher Pro no hay límite de clases ni de estudiantes en la lista de cada clase.",
       "studentsQ": "¿El alumnado paga o ve anuncios?",
-      "studentsA": "Nunca. El alumnado juega gratis en los dos planes y sin anuncios.",
+      "studentsA": "Nunca. El alumnado siempre juega gratis y sin anuncios.",
       "schoolPaysQ": "¿Puede pagar mi centro en lugar de mí?",
       "schoolPaysA": "Sí. Toca «¿Quieres que pague tu centro?» para enviar a la dirección una solicitud ya redactada, o abre la pestaña Para centros y pide un presupuesto para tu equipo.",
       "schoolPriceQ": "¿Hay precios para centros?",
@@ -23850,7 +23851,7 @@ const es = {
       "teacher": "Para docentes",
       "school": "Para centros"
     },
-    "compareAll": "Ver Free y Pro lado a lado",
+    "compareAll": "Comparar los planes lado a lado",
     "strip": {
       "title": "Lo que Pro te muestra tras una partida",
       "lead": "Datos de una clase de ejemplo; tus clases los rellenan."
@@ -23926,9 +23927,9 @@ const es = {
     },
     "checkoutCta": {
       "heading": "Teacher Pro: {price}/mes",
-      "body": "Clases ilimitadas, analíticas e informes imprimibles. El plan gratis sigue: {classes} clases × {students} estudiantes.",
+      "body": "Clases ilimitadas, analíticas e informes imprimibles. El alumnado siempre juega gratis.",
       "cta": "Empezar Teacher Pro: {price}/mes",
-      "note": "Cancela cuando quieras · El plan gratis sigue siendo gratis"
+      "note": "Cancela cuando quieras · Tus clases quedan guardadas"
     }
   },
   "eg2Rep": {
@@ -24017,8 +24018,8 @@ const es = {
       "articlesCount": "{count} guías",
       "faqTitle": "Respuestas rápidas",
       "ctaTitle": "Tu clase está a un toque",
-      "ctaBody": "Gratis para docentes, sin cuentas para el alumnado y sin tarjeta. Abre tu Inicio del profe y pulsa Empezar en vivo.",
-      "ctaPrimary": "Abrir Inicio del profe, gratis",
+      "ctaBody": "Sin cuentas para el alumnado. 7 días gratis con tu clase y luego $9 al mes, con tarjeta. Abre tu Inicio del profe y pulsa Empezar en vivo.",
+      "ctaPrimary": "Abrir Inicio del profe",
       "ctaSecondary": "Ver antes un juego en directo",
       "stuckTitle": "¿Sigues atascado?",
       "stuckBody": "Cuéntanos qué intentabas hacer. Te responde una persona real del equipo.",
@@ -24066,7 +24067,7 @@ const es = {
       "tutorial": "Tutorial",
       "guide": "Guía",
       "tip": "Consejo para docentes",
-      "pro": "Gratis y Pro",
+      "pro": "Sobre Teacher Pro",
       "helpfulQ": "¿Hemos resuelto tu duda?",
       "yes": "Sí",
       "no": "No del todo",
@@ -24078,7 +24079,7 @@ const es = {
       "eyebrow": "Tu siguiente paso",
       "startClass": {
         "title": "Pruébalo hoy con tu clase",
-        "body": "Inicio del profe es gratis. Pulsa Empezar en vivo y el código aparece en la pizarra en segundos.",
+        "body": "Abre Inicio del profe y pulsa Empezar en vivo. El código aparece en la pizarra en segundos.",
         "cta": "Abrir Inicio del profe"
       },
       "liveGame": {
@@ -24088,7 +24089,7 @@ const es = {
       },
       "upgrade": {
         "title": "Mira lo que te enseña Pro",
-        "body": "Dominio de palabras, informes imprimibles y modo calma. Prueba antes gratis todas las funciones Pro.",
+        "body": "Dominio de palabras, informes imprimibles y modo calma. Gratis 7 días con tarjeta y luego $9 al mes.",
         "cta": "Ver Teacher Pro"
       },
       "schools": {
@@ -24282,7 +24283,7 @@ const es = {
       "proPill": "Pro",
       "invitePrompt": "¿Conoces a un docente a quien le gustaría?",
       "inviteCta": "Invitar a un colega",
-      "inviteText": "Mi clase acaba de jugar a un juego de palabras en LexiClash. Es gratis para docentes, échale un vistazo:",
+      "inviteText": "Mi clase acaba de jugar a un juego de palabras en LexiClash. El alumnado juega gratis y los docentes tienen 7 días gratis para probarlo, échale un vistazo:",
       "noScoresHint": "Mismo tablero, nuevo intento. Juega otra vez y la clase lo vuelve a probar.",
       "title": "Resultados de la ronda",
       "statStudents": "Alumnos",
@@ -24566,8 +24567,8 @@ const es = {
         "classes": "Clases ilimitadas e informes imprimibles"
       },
       "cta": "Ver qué añade Pro",
-      "trialCta": "Empezar prueba gratis de 14 días",
-      "trialFine": "Agrega una tarjeta para empezar. Gratis 14 días, luego {price}/mes si no cancelas.",
+      "trialCta": "Empezar prueba gratis de 7 días",
+      "trialFine": "Agrega una tarjeta para empezar. Gratis 7 días, luego {price}/mes si no cancelas.",
       "dismiss": "Ahora no"
     },
     "onboarding": {
@@ -24834,11 +24835,11 @@ const es = {
     },
     "modes": {
       "title": "{count} formas de jugar con la misma lista",
-      "sub": "Unos van en el proyector y otros en los móviles de tus estudiantes. Todos los modos son gratis.",
+      "sub": "Unos van en el proyector y otros en los móviles de tus estudiantes. Todos los modos están incluidos.",
       "moreLabel": "Más modos"
     },
     "pro": {
-      "trialLine": "Las cuentas nuevas tienen los primeros {days} días gratis. Cancela cuando quieras."
+      "trialLine": "Tus primeros {days} días de Teacher Pro son gratis, una vez por docente. Añade una tarjeta para empezar y cancela cuando quieras."
     },
     "cards": {
       "schoolMonthly": "Desde {monthly} al mes por docente, con pago anual: hasta un {save}% menos que Teacher Pro mensual.",
@@ -24852,7 +24853,7 @@ const es = {
       "pastDue": "Tu último pago no se completó. Actualiza la tarjeta en facturación para mantener Pro.",
       "gifted": "Pro de regalo hasta el {date}",
       "giftedOpen": "Pro de regalo",
-      "giftedNote": "No hay nada que pagar ni que cancelar. Al terminar vuelve solo al plan gratis."
+      "giftedNote": "No hay nada que pagar ni que cancelar. Termina solo y tus clases quedan guardadas."
     },
     "reports": {
       "title": "Mira quién tuvo dificultades después de cada partida",

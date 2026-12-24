@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
 import { cn } from '@/lib/utils';
 import { NB_BLOCK, NB_LINK, NB_SMALL, NB_STICKER } from '@/components/teacher/nb/nbStyles';
+import { teacherTeaserCopy } from '@/lib/education/pro/teacherTeaserCopy';
 import { proPlanStatusLine } from '@/components/teacher/pro/proPlanStatus';
 
 const ROW = 'flex flex-col gap-3 border-t-2 border-edu-line/15 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6';
@@ -38,8 +39,10 @@ export function ProfilePlanRow({ usage }: { usage?: string }) {
     cancelAtPeriodEnd: pro.cancelAtPeriodEnd,
     paidYear,
   });
-  const title = !pro.hasPro ? t('teacher.subscription.freePlanName') : gifted ? status : t('teacher.subscription.proPlanName');
-  const detail = !pro.hasPro ? usage ?? t('teacher.subscription.freeForever') : gifted ? t('eduPlans.manage.giftedNote') : status;
+  // No plan yet, or the free days are over: say what starting costs, never "Free plan".
+  const offer = pro.planAccess === 'needs_card' ? teacherTeaserCopy(language, nowMs) : null;
+  const title = offer ? (pro.trialUsed ? offer.lapsedPanelTitle : offer.panelTitle) : !pro.hasPro ? t('teacher.subscription.freePlanName') : gifted ? status : t('teacher.subscription.proPlanName');
+  const detail = offer ? (pro.trialUsed ? offer.stickyPaid : offer.sticky) : !pro.hasPro ? usage ?? t('teacher.subscription.freeForever') : gifted ? t('eduPlans.manage.giftedNote') : status;
 
   const onCyan = pro.hasPro;
 
@@ -60,7 +63,7 @@ export function ProfilePlanRow({ usage }: { usage?: string }) {
           ) : null}
         </div>
         <p
-          data-testid={!pro.hasPro && usage ? 'subscription-usage' : undefined}
+          data-testid={!offer && !pro.hasPro && usage ? 'subscription-usage' : undefined}
           className={cn('mt-1 font-neo-body text-sm font-semibold leading-snug', onCyan ? 'text-neo-black/80' : 'text-edu-ink/80')}
         >
           {detail}
@@ -75,9 +78,9 @@ export function ProfilePlanRow({ usage }: { usage?: string }) {
         </Link>
       </div>
       {!pro.hasPro ? (
-        <Link href={`/${language}/teacher/upgrade`} data-testid="subscription-upgrade" className={cn(NB_SMALL, NB_BLOCK.lime, 'shrink-0 self-start sm:self-center')}>
+        <Link href={`/${language}/teacher${offer ? '' : '/upgrade'}`} data-testid="subscription-upgrade" className={cn(NB_SMALL, NB_BLOCK.lime, 'shrink-0 self-start sm:self-center')}>
           <Zap className="size-4" aria-hidden="true" />
-          {t('teacher.subscription.upgradeNow')}
+          {offer ? (pro.trialUsed ? offer.paidCta : offer.cta) : t('teacher.subscription.upgradeNow')}
         </Link>
       ) : pro.portalUrl && !gifted ? (
         <a href={pro.portalUrl} target="_blank" rel="noopener noreferrer" className={cn(NB_SMALL, NB_BLOCK.cream, 'shrink-0 self-start sm:self-center')}>

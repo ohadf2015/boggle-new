@@ -24,7 +24,7 @@ function setup(mode: 'trial' | 'paid' = 'trial', pending = false) {
 describe('PreCheckoutExplainer', () => {
   it('trial mode states the free window, the price after, and cancel-anytime', () => {
     setup('trial');
-    expect(screen.getByTestId('pre-checkout-price-line')).toHaveTextContent('eg2Pro.plans.trialNote|14|$9');
+    expect(screen.getByTestId('pre-checkout-price-line')).toHaveTextContent('eg2Pro.plans.trialNote|7|$9');
     expect(screen.getByText('teacher.subscription.trustCancel')).toBeInTheDocument();
     expect(screen.getByText('eg2Pro.preCheckout.secure')).toBeInTheDocument();
   });

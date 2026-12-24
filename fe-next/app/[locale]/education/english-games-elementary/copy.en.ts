@@ -4,15 +4,15 @@ import type { LocaleContent } from '../_englishLearner/types';
 export const en: LocaleContent = {
   metaTitle: 'English Word Games for Elementary — Teacher-Led, 6 Languages | LexiClash',
   metaDescription:
-    'English word games for an elementary ESL class: young learners join from tablets with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per child. Six languages, no student accounts, free for 3 classes of 50.',
+    'English word games for an elementary ESL class: young learners join from tablets with a six-character code, the board goes on the projector, and you set Support, Core or Challenge per child. Six languages, no student accounts, 7 days free, then $9/mo.',
   ogTitle: 'English Word Games for Elementary',
   ogDescription: 'Teacher-led English games for primary classrooms. Short words, a shared board, six dictionaries.',
-  twitterDescription: 'Free English games for elementary ESL. Live class, 6 languages, no student accounts.',
-  heroTag: '★ Elementary ESL ★ Free To Start ★',
+  twitterDescription: 'English games for elementary ESL. Live class, 6 languages, no student accounts.',
+  heroTag: '★ Elementary ESL ★ 7 Days Free ★',
   heroH1: { highlight: 'English Word Games', rest1: 'for', rest2: 'Elementary.' },
   heroSubtitle:
     'Teacher-led English games for primary classrooms. You pick a short list, the class joins from tablets, and the projector shows the board. Six dictionaries, no student accounts, and a per-child tier so a mixed Year 3 still plays together.',
-  ctaLabel: 'Create Free Classroom',
+  ctaLabel: 'Start 7 Free Days',
   heroCtas: {
     primary: '▶ Run an Elementary Game',
     primaryNote: 'Whole class · 5 minutes',
@@ -42,7 +42,7 @@ export const en: LocaleContent = {
       points: [
         'A round defaults to the 6x6 board and a three-letter minimum.',
         'Round length is set in minutes by the teacher and defaults to three minutes.',
-        'The free tier covers 3 classes of 50 students each; Teacher Pro is $9/month for unlimited classes and reports.',
+        'Students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const en: LocaleContent = {
     { icon: 'timer', text: 'Two- and three-minute rounds that fit a phonics slot' },
     { icon: 'book', text: "Paste CVC words, colours, animals, or this week's reader list" },
     { icon: 'monitor', text: 'Works on tablets, Chromebooks and the classroom projector' },
-    { icon: 'lock', text: 'No student accounts. Free tier covers 3 classes of 50' },
+    { icon: 'lock', text: 'No student accounts. 7 days free with a card, then $9 a month' },
   ],
   proficiencyLevels: [
     { tag: 'Support', title: 'Beginners', desc: '3-letter words, longer timer, a visible word bank so early readers still score.' },
@@ -100,7 +100,7 @@ export const en: LocaleContent = {
     },
     {
       q: 'Do children need an account?',
-      a: 'No. They join with a six-character code from a tablet or Chromebook. Accounts stay with the teacher. The free tier covers 3 classes of 50.',
+      a: 'No. They join with a six-character code from a tablet or Chromebook. Accounts stay with the teacher. Teachers get 7 days free with a card, then $9 a month.',
     },
     {
       q: 'Can I use my phonics list?',

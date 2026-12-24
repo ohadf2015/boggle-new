@@ -165,11 +165,11 @@ describe('Education Landing — redesign (WU-9)', () => {
       render(<EducationPageClient />);
       const pro = screen.getByTestId('teacher-pro-checkout-link');
       expect(pro).toHaveAttribute('href', expect.stringContaining('teacher/upgrade'));
-      expect(pro.textContent).toBe('Start your 14-day Teacher Pro trial');
+      expect(pro.textContent).toBe('Start your 7-day Teacher Pro trial');
       expect(screen.getByTestId('teacher-pro-checkout-cta').textContent).toMatch(/\$9/);
     });
 
-    it('never says "no trial clock" — Teacher Pro has a 14-day trial', () => {
+    it('never says "no trial clock" — Teacher Pro has a 7-day trial', () => {
       const { container } = render(<EducationPageClient />);
       expect(container.textContent ?? '').not.toMatch(/trial clock/i);
     });

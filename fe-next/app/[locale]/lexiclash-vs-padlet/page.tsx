@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: 'LexiClash vs Padlet Neon Free — 3 Padlets + 20MB Honesty (2026) | LexiClash',
     description:
-      'LexiClash vs Padlet Neon Free: 3 active padlets + 20MB upload/file (1 user, 2-min video / 5-min audio). Platinum = unlimited padlets + 500MB. LexiClash whole-class free vocab (50) — no 3-board Neon Free gate.',
+      'LexiClash vs Padlet Neon Free: 3 active padlets + 20MB upload/file (1 user, 2-min video / 5-min audio). Platinum = unlimited padlets + 500MB. LexiClash: whole-class vocab (50), students play free, 7 days free for teachers, then $9/mo.',
     keywords:
       'lexiclash vs padlet, padlet neon free 3 padlets, padlet 20MB upload limit, padlet free alternative, whole class vocabulary game',
     openGraph: {
       title: 'LexiClash vs Padlet Neon Free — 3 padlets + 20MB honesty',
       description:
-        'Padlet Neon Free: 3 active padlets + 20MB/file. LexiClash: whole-class free vocab (50).',
+        'Padlet Neon Free: 3 active padlets + 20MB/file. LexiClash: whole-class vocab (50), 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: 'LexiClash vs Padlet Neon Free — 3 padlets + 20MB honesty',
       description:
-        'Neon Free: 3 active padlets + 20MB/file. LexiClash: whole-class free (50).',
+        'Neon Free: 3 active padlets + 20MB/file. LexiClash: whole class (50), 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

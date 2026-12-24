@@ -8,7 +8,7 @@ const en = {
     "b3": "No ads in class games",
     "cta": "See LexiClash for classrooms",
     "keepPlaying": "Keep playing",
-    "footer": "Free for teachers · Student? Show this to your teacher.",
+    "footer": "Teachers: 7 days free, then $9/month · Student? Show this to your teacher.",
     "dialogLabel": "LexiClash for classrooms"
   },
   "wordTree": {
@@ -1461,16 +1461,16 @@ const en = {
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basic offers featured modes with unlimited players, but",
       "introBold": "Gimkit Pro Exclusive modes are limited to 5 players",
-      "introAfter": "for Basic members. LexiClash free classroom vocabulary runs a whole class (up to 50 students) with no mode that shrinks to five seats.",
+      "introAfter": "for Basic members. LexiClash seats a whole class (up to 50 students) in every mode. Class use is free for 7 days with a card, then $9 a month.",
       "evidence": "Evidence:",
       "sideHeading": "Side-by-side",
       "colFeature": "Feature",
       "colLexi": "LexiClash",
       "colGimkit": "Gimkit Basic",
-      "row1Feature": "Pro-Exclusive / premium modes on the free tier",
-      "row1Lexi": "✓ Whole-class free vocab (no 5-seat mode)",
-      "row2Feature": "Featured / core free play",
-      "row2Lexi": "✓ Up to 50 students free",
+      "row1Feature": "Player limit in premium modes",
+      "row1Lexi": "✓ Whole class of 50 in every mode",
+      "row2Feature": "What you can play for free",
+      "row2Lexi": "7 days with your class (card needed), then $9/month",
       "row3Feature": "No student signup",
       "row3Lexi": "✓ 6-character join code",
       "row4Feature": "Game type",
@@ -1483,13 +1483,13 @@ const en = {
       "faq1Q": "Are Gimkit Pro-Exclusive modes limited on Gimkit Basic?",
       "faq1A": "Yes. Gimkit's help article on player maximums says Pro Exclusive modes are limited to 5 players on Basic. Featured modes on Basic are unlimited; Pro Exclusive modes rotate and stay capped at 5 until you upgrade.",
       "faq2Q": "How does LexiClash compare on the 5-player Pro-Exclusive cap?",
-      "faq2A": "LexiClash free classroom vocabulary runs a whole class (up to 50 students) with no mode that drops to 5 seats.",
+      "faq2A": "LexiClash seats a whole class (up to 50 students) in every mode, so nothing drops to 5 seats. It is not a free plan: class use is free for 7 days with a card, then $9 a month.",
       "faq3Q": "What is the difference between Gimkit Basic and Gimkit Pro?",
       "faq3A": "Per Gimkit's Pro FAQ, Basic lets you play featured modes with as many students as you want. Pro unlocks all modes (Pro Exclusives), Assignments, and media uploads. On Basic, Pro Exclusive modes stay limited to 5 players.",
       "faq4Q": "Do students need accounts on LexiClash?",
-      "faq4A": "No. Students join with a 6-character code. Teacher Pro adds unlimited classes and printable reports; the free tier already covers a whole class of up to 50 for vocabulary word games.",
+      "faq4A": "No. Students join with a 6-character code and always play free. The teacher needs Teacher Pro: 7 days free with a card, then $9 a month, with unlimited classes, printable reports and up to 50 students in a live game.",
       "faq5Q": "Is LexiClash a quiz platform like Gimkit?",
-      "faq5A": "No. Gimkit is a kit and quiz platform with live modes (featured and Pro Exclusive). LexiClash is word-formation (Boggle-style grids, anagrams, word wheels) for vocabulary and language practice, with free whole-class seats.",
+      "faq5A": "No. Gimkit is a kit and quiz platform with live modes (featured and Pro Exclusive). LexiClash is word-formation (Boggle-style grids, anagrams, word wheels) for vocabulary and language practice, with seats for the whole class.",
       "footStart": "Start a classroom game",
       "footKahoot": "vs Kahoot",
       "footWayground": "vs Wayground",
@@ -1534,13 +1534,13 @@ const en = {
       "subhead": "In-depth guides for specific classroom uses, with comparison tables, FAQs and free word lists.",
       "vocabBadge": "Guide",
       "vocabTitle": "Vocabulary Games for the Classroom",
-      "vocabDesc": "No signup, 6 languages, free for teachers — vs Quizlet/Kahoot/Wordwall.",
+      "vocabDesc": "No student signup, 6 languages, compared with Quizlet, Kahoot and Wordwall.",
       "eslBadge": "ESL",
       "eslTitle": "ESL Word Games Online",
       "eslDesc": "Beginner to advanced, 6 dictionaries, no student signup.",
       "teachersBadge": "For Teachers",
       "teachersTitle": "Word Games for Teachers",
-      "teachersDesc": "Sub-day, brain-break, warm-up — zero prep, free for teachers.",
+      "teachersDesc": "Sub-day, brain-break, warm-up: zero prep, 7 days free for teachers.",
       "spellingBadge": "Spelling Bee",
       "spellingTitle": "Spelling Bee Practice Online",
       "spellingDesc": "4-week training plan, custom word lists, 1v1 duels — Scripps prep.",
@@ -1549,7 +1549,7 @@ const en = {
       "sightDesc": "Flashcards, matching & spelling drills built from your own Dolch/Fry list.",
       "schoolsBadge": "For Schools",
       "schoolsTitle": "LexiClash for Schools",
-      "schoolsDesc": "Free for teachers. School and department plans from $49 per teacher a year, no student logins.",
+      "schoolsDesc": "School and department plans from $49 per teacher a year, no student logins.",
       "listsBadge": "Free",
       "listsTitle": "Word lists",
       "listsDesc": "Curriculum word lists by grade and subject, ready to play in class."
@@ -1694,21 +1694,21 @@ const en = {
     "header": {
       "home": "LexiClash home",
       "tag": "for teachers",
-      "start": "Start free"
+      "start": "Try it free"
     },
     "hero": {
       "eyebrow": "For language and vocabulary teachers",
       "h1": "Turn this week's word list into a game your whole class plays.",
       "sub": "Students join from any browser with a 6-character code. No student accounts, no ads, nothing to install. Built natively for {count} languages, Hebrew right-to-left included.",
-      "ctaPrimary": "Start free as a teacher",
+      "ctaPrimary": "Try it free as a teacher",
       "ctaFinishSetup": "Finish teacher setup",
       "tiles": "QUO",
-      "note": "Free plan, no time limit · No credit card"
+      "note": "7 days free with your class, then $9/month · Card needed"
     },
     "studentNote": "Here as a student?",
     "studentLink": "Go to your classes",
     "proof": {
-      "label": "What every teacher gets, free",
+      "label": "What every teacher gets",
       "noLogins": "Students join with a code: no emails, no accounts",
       "languages": "Native dictionaries in 6 languages, Hebrew right-to-left included",
       "ownLists": "Your own word lists: paste, import a CSV, or use a starter pack",
@@ -1744,7 +1744,7 @@ const en = {
     },
     "final": {
       "title": "Run your first class game today",
-      "body": "The free plan covers 3 classes of up to 50 students, every live mode and your own word lists. No time limit, no credit card.",
+      "body": "Play a sample game first, no card needed. Then bring your class: 7 days free with a card, $9 a month after that, cancel anytime. Students always play free.",
       "schoolLink": "Need a quote for your school?"
     },
     "checkEmail": {
@@ -1824,7 +1824,7 @@ const en = {
       "noStudents": "Parent links need students. Share your class code, and links appear here as students join."
     },
     "plans": {
-      "freeNote": "No card, no time limit. Students always free.",
+      "freeNote": "For teachers who already have this plan. Students always free.",
       "freeIncluded": "Everything here is part of your Pro plan."
     },
     "library": {
@@ -1901,7 +1901,7 @@ const en = {
       "intro": "{count} {wordsIn} for {grade}, starting with {sample}. Put them on the big screen as a live class game, or practice solo right here. Every word is on this page, no sign-up needed to read it.",
       "introNoGrade": "{count} {wordsIn}, starting with {sample}. Put them on the big screen as a live class game, or practice solo right here. Every word is on this page, no sign-up needed to read it.",
       "playClass": "Play with your class",
-      "playClassSub": "Free teacher account · students join with a code",
+      "playClassSub": "7 days free, then $9/month · students join with a code",
       "practiceSolo": "Practice solo",
       "practiceSoloSub": "Right here, no sign-up",
       "modesTitle": "Three ways to practice it solo",
@@ -1922,14 +1922,14 @@ const en = {
       "how3Title": "Play the round",
       "how3": "Everyone races to find and spell the list words. Play again, or change the words in your library first.",
       "leadTitle": "Make this list yours",
-      "leadBody": "A free teacher account saves this list to your library, where you can add your own words and run it live with your class whenever you like.",
-      "leadCta": "Get a free teacher account",
+      "leadBody": "With Teacher Pro this list is saved to your library, where you can add your own words and run it live with your class whenever you like. 7 days free with a card, then $9 a month.",
+      "leadCta": "Create a teacher account",
       "leadPro": "See what Teacher Pro adds",
       "relatedTitle": "More lists like this",
       "browseTitle": "Keep browsing",
       "faqTitle": "Questions teachers ask",
       "faq1q": "How do I play “{title}” with my class?",
-      "faq1a": "Tap Play with your class at the top of this page. With a free teacher account the list opens straight into a game room; you put the code on the board and the class joins.",
+      "faq1a": "Tap Play with your class at the top of this page. With Teacher Pro (7 days free with a card, then $9 a month) the list opens straight into a game room; you put the code on the board and the class joins.",
       "faq2q": "Do my students need accounts?",
       "faq2a": "No. Students type the room code and a nickname in any browser. There is nothing to install and no email to collect.",
       "faq3q": "Can I change the words?",
@@ -2881,7 +2881,7 @@ const en = {
       "classrooms": {
         "title": "Bring it to your classroom",
         "line": "Run a live word game for your class. Students join with a code from any device.",
-        "cta": "Start a free class",
+        "cta": "See it for classrooms",
         "myTitle": "My classroom",
         "studentsCount": "Students: {count}",
         "copyCode": "Copy join code",
@@ -4309,15 +4309,15 @@ const en = {
     },
     "teacherUpgrade": {
       "title": "See who understood — before the bell | LexiClash",
-      "description": "See who understood — before the bell. Teacher Pro is $9/month after a 14-day free trial. Cancel anytime.",
+      "description": "See who understood — before the bell. Teacher Pro is $9/month after a 7-day free trial. Cancel anytime.",
       "ogTitle": "See who understood — before the bell.",
-      "ogDescription": "See who understood — before the bell. Teacher Pro is $9/month after a 14-day free trial. Cancel anytime."
+      "ogDescription": "See who understood — before the bell. Teacher Pro is $9/month after a 7-day free trial. Cancel anytime."
     },
     "teacherPricing": {
-      "title": "LexiClash Pricing: Free Plan and Teacher Pro at $9/month",
-      "description": "LexiClash pricing for teachers: the Free plan runs up to 3 classes of 50 students with no expiry. Teacher Pro is $9/month after a 14-day free trial.",
+      "title": "LexiClash Pricing: 7 Free Days, Then Teacher Pro at $9/month",
+      "description": "LexiClash pricing for teachers: play a sample class game without a card, then 7 free days with your class. Teacher Pro is $9/month after that.",
       "ogTitle": "LexiClash Pricing for Teachers",
-      "ogDescription": "Free for up to 3 classes of 50 students. Teacher Pro: $9/month, 14 days free."
+      "ogDescription": "7 free days with your class, card needed. Then $9/month, cancel anytime. Students play free."
     },
     "refund": {
       "title": "Refund & Cancellation Policy - LexiClash",
@@ -5273,8 +5273,8 @@ const en = {
     "teacherDeleteStopEmailsDone": "Emails stopped — account kept",
     "teacherDeleteStopEmailsError": "Couldn't update email settings. Try again.",
     "teacherDeleteStopEmailsFallbackLink": "Or unsubscribe from the email page",
-    "teacherDeleteKeepFree": "The free plan stays free",
-    "teacherDeleteKeepFreeHint": "No card on file, nothing renews automatically. Your classes wait for you.",
+    "teacherDeleteKeepFree": "Keep your account, pay nothing",
+    "teacherDeleteKeepFreeHint": "Nothing renews, so nothing is charged. Your classes stay saved.",
     "teacherDeleteProActiveNote": "Pro renews automatically — manage or cancel it in your billing portal first.",
     "teacherDeleteProActiveLink": "Open billing portal",
     "teacherDeleteOneClass": {
@@ -5585,7 +5585,7 @@ const en = {
     "stepPlay": "Play",
     "waiting": "Look for the code on your teacher's screen",
     "teacherTitle": "I'm the teacher",
-    "teacherNote": "You need a free teacher account. Your students only need the code.",
+    "teacherNote": "You need a teacher account. Your students only need the code.",
     "teacherStart": "Start a class game",
     "codeTitle": "I have a code"
   },
@@ -14407,7 +14407,7 @@ const en = {
       "viewReportCta": "Open report",
       "dismiss": "Dismiss",
       "completeTitle": "Your class is live",
-      "completeBody": "Try Teacher Pro free for 14 days: unlimited classes, homework insights, class reports.",
+      "completeBody": "Try Teacher Pro free for 7 days: unlimited classes, homework insights, class reports.",
       "trialCta": "Start Teacher Pro trial"
     },
     "playNow": {
@@ -14570,7 +14570,7 @@ const en = {
         "reports": "Printable class and student reports",
         "unlimited": "Unlimited classes, no class size limit"
       },
-      "noCard": "When it ends you simply go back to the free plan. We'll never charge you unless you choose to subscribe.",
+      "noCard": "When it ends, nothing is charged and your classes stay saved. We'll never charge you unless you choose to subscribe.",
       "paidBody": "Your Teacher Pro subscription is active. Manage or cancel it anytime from your teacher profile.",
       "manage": "Manage subscription",
       "cta": "Let's go"
@@ -14581,7 +14581,7 @@ const en = {
       "successTitle": "Teacher Pro is on",
       "successBody": "Your payment went through and Pro is active on your account.",
       "trialSuccessTitle": "Your Teacher Pro trial is on",
-      "trialSuccessBody": "Nothing is charged today. Your card is billed $9/mo when the trial ends, and you can cancel any time before that.",
+      "trialSuccessBody": "Nothing is charged today. When your free days end, your card is billed $9/mo. We email you the day before, and if you cancel by then you pay nothing.",
       "failureTitle": "Pro is not confirmed yet",
       "failureBody": "If you were charged, access usually arrives within a minute. Check again, or write to us if it is still missing.",
       "retry": "Check again",
@@ -14683,7 +14683,7 @@ const en = {
       },
       "studentCap": "{{count}} / {{limit}} students",
       "studentCapActive": "{{count}} active students",
-      "capTrialCta": "Try Pro free for 14 days",
+      "capTrialCta": "Try Pro free for 7 days",
       "studentCapHeadsUpFull": "Roster full. New students can still join while a game is live.",
       "studentCapHeadsUpOver": "{{over}} joined past the free limit during live games. New students can join only while a game is live.",
       "studentCapHeadsUpCeiling": "New students can't join until you get Pro. Seats from past lessons that haven't played in 14 days no longer count.",
@@ -15696,13 +15696,13 @@ const en = {
       "activeLine": "{{active}} of {{roster}} students played"
     },
     "subscription": {
-      "giftedNoCard": "No card on file, no renewal. It just ends, and you go back to Free.",
+      "giftedNoCard": "No card on file, no renewal. It just ends, and your classes stay saved.",
       "giftedUntil": "Complimentary Pro until",
       "giftedBadge": "Gift",
       "upsellHeroAlt": "A colorful cartoon classroom playing a word game with the LexiClash mascot",
       "classLimitTitle": "You've reached your class limit",
-      "capTrialOffer": "Start your free 14-day trial: $0 today, cancel anytime. Your classes: {{students}} students across {{classes}} classes.",
-      "capTrialOfferShort": "Start your free 14-day trial: $0 today, cancel anytime.",
+      "capTrialOffer": "Start your free 7-day trial: $0 today, cancel anytime. Your classes: {{students}} students across {{classes}} classes.",
+      "capTrialOfferShort": "Start your free 7-day trial: $0 today, cancel anytime.",
       "capTrialPrice": "$0 today, then {{price}}/mo. Cancel anytime.",
       "classLimitMessage": "You've created {{current}} of {{limit}} free classes. Upgrade to Pro for unlimited classes.",
       "studentLimitTitle": "You've reached your student limit",
@@ -15714,7 +15714,7 @@ const en = {
       "assignmentLimitMessage": "You've created {{current}} of {{limit}} free assignments for this class. Upgrade to Pro for unlimited assignments.",
       "upgradeProDescription": "Pro gives you unlimited classes, no class size limit, progress analytics and printable reports.",
       "trialExpiredTitle": "Want more than the free plan?",
-      "trialExpiredMessage": "The free plan keeps working with no time limit. Pro adds unlimited classes and progress reports, and new accounts get 14 days free.",
+      "trialExpiredMessage": "The free plan keeps working with no time limit. Pro adds unlimited classes and progress reports for $9/month.",
       "continueFree": "Stay on the free plan",
       "proFeatures": "Pro includes",
       "unlimitedClasses": "Unlimited classrooms",
@@ -15723,12 +15723,12 @@ const en = {
       "perMonth": "/month",
       "autoRenew": "Renews automatically each month. Cancel anytime.",
       "upgradeNow": "Upgrade to Pro",
-      "startTrial": "Start 14-day free trial",
-      "trialOfferTitle": "Try Teacher Pro free for 14 days",
-      "trialOfferBody": "Unlimited classes and reports. Add a card to start: free for 14 days, then $9/month unless you cancel.",
-      "trialCtaSubtext": "Add a card to start. Free for 14 days, then $9/month unless you cancel.",
+      "startTrial": "Start 7-day free trial",
+      "trialOfferTitle": "Try Teacher Pro free for 7 days",
+      "trialOfferBody": "Unlimited classes and reports. Add a card to start: free for 7 days, then $9/month unless you cancel.",
+      "trialCtaSubtext": "Add a card to start. Free for 7 days, then $9/month unless you cancel.",
       "trialEndedTitle": "Your Pro trial has ended. Your classes are safe.",
-      "trialEndedBody": "Free still runs every class. Pro brings back unlimited classes and printable reports for $9/month. This is not another free trial.",
+      "trialEndedBody": "Your classes, students and reports are saved. Pro brings back unlimited classes and printable reports for $9/month. This is not another free trial.",
       "trialEndedCta": "Keep Pro: $9/mo",
       "trialReactivateCta": "Reactivate",
       "trialLifecycleTitle": "{count} days left in your Teacher Pro trial",
@@ -15776,8 +15776,8 @@ const en = {
       "pendingCheckoutTitle": "Complete your Teacher Pro setup",
       "pendingCheckoutBody": "You started a Teacher Pro checkout that didn't finish. Pick up where you left off to get unlimited classrooms and printable reports.",
       "pendingCheckoutCta": "Resume checkout",
-      "pendingCheckoutTrialTitle": "Finish starting your free 14-day trial",
-      "pendingCheckoutTrialBody": "$0 today, card needed, cancel anytime, we email you the day before you're charged.",
+      "pendingCheckoutTrialTitle": "Finish starting your free 7-day trial",
+      "pendingCheckoutTrialBody": "$0 today, card needed. After 7 days it's $9/month. Cancel anytime, and we email you the day before you're charged.",
       "pendingCheckoutTrialCta": "Resume free trial",
       "pendingCheckoutClassLine": "Your class has {count} students. Free covers {limit}.",
       "checkoutAbandonPrompt": "What stopped you?",
@@ -15800,7 +15800,7 @@ const en = {
       "classLimitReached": "Classroom limit reached. Upgrade to Teacher Pro for unlimited classrooms.",
       "pricePerDay": "About $0.30 a day",
       "everythingInFree": "Everything in Free, plus:",
-      "freeStartNote": "Real classes fit: up to 3 classes of 50 students each. Pro is for when you run more sections or need the reports.",
+      "freeStartNote": "Try it with your real classes: 7 days free, card needed, then $9/month. Students always play free.",
       "proCtaSubtext": "Set up in 30 seconds · Cancel anytime",
       "trustCancel": "Cancel anytime, no lock-in",
       "trustDataSafe": "Your data stays safe",
@@ -15819,7 +15819,7 @@ const en = {
       "faqAutoRenew": "Will I be charged automatically?",
       "faqAutoRenewAnswer": "Yes, your subscription renews monthly. You'll receive a reminder email before each renewal. Cancel anytime to stop future charges.",
       "faqDataLoss": "Will I lose my data if I cancel?",
-      "faqDataLossAnswer": "No. If you cancel, your classrooms, lessons, and student data remain safe. You'll just revert to free-plan limits (3 classes, 50 students per class).",
+      "faqDataLossAnswer": "No. If you cancel, your classrooms, lessons, and student data stay saved. Start Teacher Pro again whenever you like and they open just as you left them.",
       "legalNote": "By upgrading, you agree to our Terms of Service and understand our Refund Policy.",
       "refundPolicy": "Refund Policy",
       "renewsOn": "Next renewal",
@@ -16121,7 +16121,7 @@ const en = {
       "forTeachers": "For teachers / learn English",
       "eslBody": "Running a class, or learning English by playing? Open the ESL word-games page: teacher-led rounds, six dictionaries, no student accounts.",
       "eslLink": "Vocabulary games for the classroom",
-      "teachersBody": "Teachers and English learners: free classroom games, topic lists, and a whole-class board you run from the projector.",
+      "teachersBody": "Teachers and English learners: classroom word games, topic lists, and a whole-class board you run from the projector.",
       "hubLink": "Education hub",
       "elementaryLink": "English games for elementary"
     },
@@ -17063,6 +17063,7 @@ const en = {
       "missingRequirements": "Missing requirements",
       "startFailed": "We couldn't start the game. Try again.",
       "gameEnded": "That game already ended. Try again — we'll give you a new code.",
+      "cardRequired": "Start your free days to run a game with your class.",
       "tooFast": "Slow down. Try again in a few seconds.",
       "more": "more",
       "multiLessonHelp": "Combine lessons for variety",
@@ -17121,7 +17122,7 @@ const en = {
       "badge_teacher": "Teacher",
       "badge_student": "Classroom",
       "badge_promo": "Classroom mode",
-      "promo_title": "Teach with LexiClash for free",
+      "promo_title": "Play LexiClash with your class",
       "promo_subtitle": "Run word games with your class, set your own word lists, see who is stuck.",
       "promo_cta": "See classroom mode",
       "promo_line": "Teachers: live class games and word lists. Students: join with a code.",
@@ -17136,9 +17137,9 @@ const en = {
     },
     "landing": {
       "pro": {
-        "title": "Free runs the game. Teacher Pro shows you what they learned.",
+        "title": "Your class plays the game. Teacher Pro shows you what they learned.",
         "subtitle": "After one game: who struggled, which words to reteach, and practice built from the misses.",
-        "comparisonAlt": "Side-by-side comparison of the Free plan and Teacher Pro",
+        "comparisonAlt": "Two locked classrooms beside four open ones, unlocked with Teacher Pro",
         "freeTier": "Free",
         "perMonth": "/month",
         "classLimit": "Up to {count} classes",
@@ -17146,21 +17147,21 @@ const en = {
         "noAds": "No advertising for your students",
         "customLists": "Your own word lists",
         "duels": "Live word duels",
-        "freeForever": "The free plan never expires and needs no card.",
+        "freeForever": "New teachers get 7 days free with a card, then $9/month. Students always play free.",
         "proTier": "Teacher Pro",
         "everythingInFree": "Everything in Free",
         "classLimitPro": "Unlimited classrooms",
         "studentLimitPro": "No class size limit",
         "analytics": "Per-student progress analytics",
         "chooseNow": "Get Teacher Pro",
-        "whyNow": "Start free. Pro is for when {count} students in one class isn't enough."
+        "whyNow": "Start with 7 free days. A live game has room for {count} students, and your classes have no limit."
       },
       "duelTeaser": {
         "cta": "Challenge a friend",
         "headline": "Word Duels",
         "subtext": "Battle friends in real time"
       },
-      "freeAccess": "Free to start",
+      "freeAccess": "7 days free",
       "resourcesAriaLabel": "Education resources",
       "goToDashboard": "Go to dashboard",
       "premium": "Teacher Pro",
@@ -17187,10 +17188,10 @@ const en = {
       "hero": {
         "eyebrow": "For teachers in English, Hebrew, Swedish, Japanese, Spanish and Russian classrooms",
         "h1": "Vocabulary games for your classroom. No student logins.",
-        "sub": "Whole-class multiplayer word games with your own word lists. No student accounts, no ads, no downloads. Play in any browser. Built natively for {count} languages. Free basic plan for teachers; Teacher Pro is $9/month for unlimited classes and students.",
+        "sub": "Whole-class multiplayer word games with your own word lists. No student accounts, no ads, no downloads. Play in any browser. Built natively for {count} languages. Teachers get 7 days free with a card, then Teacher Pro is $9/month for unlimited classes and students.",
         "cta_primary": "Request teacher access",
         "cta_secondary": "See it in action",
-        "cta_note": "Free plan to start • Instant access",
+        "cta_note": "7 days free, then $9/month • Instant access",
         "cta_schools": "School or district? See plans →"
       },
       "mock": {
@@ -17279,7 +17280,7 @@ const en = {
           "live_multiplayer": "Live multiplayer",
           "brain_training": "Brain training drills",
           "game_variety": "6+ game modes",
-          "free_for_teachers": "Free basic plan for teachers"
+          "free_for_teachers": "Students always play free"
         }
       },
       "trust": {
@@ -17292,11 +17293,11 @@ const en = {
         "title": "Frequently asked questions",
         "q1": {
           "q": "How do teachers get access?",
-          "a": "Fill in the short form at /education/access. Access is granted the moment you submit it, and your dashboard opens straight away."
+          "a": "Fill in the short form at /education/access. You can play a sample class game straight away, and you add a card when you want to use it with your class."
         },
         "q2": {
           "q": "Is there a free plan?",
-          "a": "Yes. A free basic plan for verified teachers: up to 3 classes of 50 students each, no ads on student-facing routes. Teacher Pro ($9/month) gives you unlimited classes with no class size limit. A live game seats up to 50 on every plan."
+          "a": "There is a free trial, not a free plan. Add a card and use everything with your class for 7 days; we email you the day before the first charge. After that Teacher Pro is $9/month until you cancel, with unlimited classes and up to 50 students in a live game. Students always play free, with no ads."
         },
         "q3": {
           "q": "Does it work in Hebrew, Japanese, Swedish, Spanish and Russian?",
@@ -17330,7 +17331,7 @@ const en = {
       },
       "teacherLeadCta": {
         "title": "Are you a teacher?",
-        "body": "LexiClash has a free basic plan for teachers. Upgrade to Pro for unlimited classes.",
+        "body": "Use LexiClash with your class free for 7 days, then $9 a month. Card needed, cancel anytime.",
         "button": "Get teacher access"
       },
       "districtCta": {
@@ -17419,160 +17420,160 @@ const en = {
     },
     "vsKahoot": {
       "goLimit": {
-        "eyebrow": "Free-tier seat limits compared",
-        "title": "Kahoot! Go Free: plans table says 40. Same-page FAQ says 10. LexiClash: clear 50.",
-        "lede": "On kahoot.com/schools/plans the Go Free column lists Participant limit 40, while the FAQ “What are the participant limits per game?” answers Go up to 10. LexiClash publishes one free classroom cap, 50 students, so the join code matches the plan page.",
+        "eyebrow": "Class size and price compared",
+        "title": "Kahoot! Go Free: plans table says 40. Same-page FAQ says 10. LexiClash: 50 in a live game, 7 days free, then $9/month.",
+        "lede": "On kahoot.com/schools/plans the Go Free column lists Participant limit 40, while the FAQ “What are the participant limits per game?” answers Go up to 10. LexiClash publishes one number: up to 50 students in a live game. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "kahootTitle": "Kahoot! Go Free: table 40 vs FAQ 10",
         "kahootBody": "Plans table: Participant limit 40. Same-page FAQ: Go up to 10 participants per game. Teachers cannot tell which free-tier ceiling applies before hosting.",
-        "lexiTitle": "LexiClash: clear free classroom limit",
-        "lexiBody": "Free tier: up to 50 students per class (3 classes). One published number. No table/FAQ mismatch.",
+        "lexiTitle": "LexiClash: one clear class size",
+        "lexiBody": "Up to 50 students in a live game. One published number, no table/FAQ mismatch. 7 days free with a card, then $9/month.",
         "citePrefix": "Kahoot schools plans:",
         "citeLabel": "kahoot.com/schools/plans",
         "citeSuffix": ": table Participant limit 40; FAQ “What are the participant limits per game?” Go up to 10.",
-        "cta": "Host a whole class with a clear 50-seat free limit"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsWayground": {
       "starterLimit": {
-        "eyebrow": "Free-tier library limits compared",
-        "title": "Wayground Basic: 20 max activity storage. LexiClash: free classroom vocab, no 20-resource ceiling.",
-        "lede": "Wayground plans list “20 max” activity storage; Starter help (Updated 12 May 2026) says “Store up to 20 resources.” LexiClash free classroom vocab has no 20-resource library cap.",
+        "eyebrow": "Library limits and price compared",
+        "title": "Wayground Basic: 20 max activity storage. LexiClash: no 20-resource ceiling, 7 days free, then $9/month.",
+        "lede": "Wayground plans list “20 max” activity storage; Starter help (Updated 12 May 2026) says “Store up to 20 resources.” LexiClash has no 20-resource library cap. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "waygroundTitle": "Wayground Basic: 20 max",
         "waygroundBody": "Basic / Starter: Unlimited activity storage → 20 max. Hit 20 and you archive or upgrade before creating more — even when the class still needs reteach sets.",
-        "lexiTitle": "LexiClash: free classroom vocab",
-        "lexiBody": "Miss gaps become a reteach Live deep-link. No 20-activity library ceiling on the free classroom loop.",
+        "lexiTitle": "LexiClash: classroom vocab without a 20-list ceiling",
+        "lexiBody": "The words your class missed become a reteach game. No 20-activity library ceiling. 7 days free with a card, then $9/month.",
         "citePrefix": "Evidence:",
         "citePlansLabel": "wayground.com/home/plans (“20 max”)",
         "citeHelpLabel": "help.wayground.com Starter (Updated 12 May 2026)",
         "citeSuffix": ": “20 activity limit: Store up to 20 resources”.",
-        "cta": "Launch free classroom vocab without a 20-resource cap"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsGimkit": {
       "proExclusiveModes": {
-        "eyebrow": "Free-tier Pro Exclusive modes compared",
-        "title": "Gimkit Basic: Pro-Exclusive modes limited to 5 players. LexiClash: whole-class free vocab.",
-        "lede": "Gimkit help “Player maximums” states Pro Exclusive modes are limited to 5 players for Gimkit Basic members. LexiClash free classroom vocab covers a whole class (up to 50) without a 5-seat Pro-Exclusive mode.",
+        "eyebrow": "Player limits and price compared",
+        "title": "Gimkit Basic: Pro-Exclusive modes limited to 5 players. LexiClash: the whole class in every mode, 7 days free, then $9/month.",
+        "lede": "Gimkit help “Player maximums” states Pro Exclusive modes are limited to 5 players for Gimkit Basic members. LexiClash seats a whole class (up to 50) in every mode. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "gimkitTitle": "Gimkit Basic: Pro Exclusive modes → 5 players",
         "gimkitBody": "Featured modes: unlimited on Basic. Pro Exclusive modes: limited to 5 players until you upgrade. Even when the whole class needs that mode.",
-        "lexiTitle": "LexiClash: whole-class free vocab",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games. One published classroom cap. No Pro-Exclusive mode that shrinks to five seats.",
+        "lexiTitle": "LexiClash: the whole class in every mode",
+        "lexiBody": "Up to 50 students in a live word-formation game. No mode that shrinks to five seats. 7 days free with a card, then $9/month.",
         "citePrefix": "Gimkit help:",
         "citePlayerMaximumsLabel": "Player maximums (Pro Exclusive → 5 on Basic)",
         "citeProFaqLabel": "Gimkit Pro FAQ",
         "citeSuffix": ": Pro Exclusive modes limited to 5 players for Gimkit Basic members.",
-        "cta": "Host whole-class free vocab with a clear 50-seat free limit"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsMentimeter": {
       "free50": {
-        "eyebrow": "Free-tier limits compared",
-        "title": "Mentimeter Free: 50 participants/month. LexiClash: whole-class free (50) + miss→reteach Live.",
-        "lede": "Mentimeter Help publishes up to 50 participants per month; the pricing table lists Participants per month: 50. The counter resets on the account-creation date, with an 8-hour grace for one over-50 presentation. Free marketing bullets say Unlimited participants once per month. The Help/table number is 50. LexiClash free covers up to 50 students per class with miss-gap → reteach Live.",
+        "eyebrow": "Free-plan limits and price compared",
+        "title": "Mentimeter Free: 50 participants/month. LexiClash: 50 in every live game, 7 days free, then $9/month.",
+        "lede": "Mentimeter Help publishes up to 50 participants per month; the pricing table lists Participants per month: 50. The counter resets on the account-creation date, with an 8-hour grace for one over-50 presentation. Free marketing bullets say Unlimited participants once per month. The Help/table number is 50. LexiClash seats up to 50 students in every live game, with no monthly participant counter. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "mentiTitle": "Mentimeter Free: published caps",
         "mentiBody": "Help: Up to 50 participants per month. Pricing table Free: Participants per month: 50. Reset on account-creation date; 8-hour grace for one over-50 presentation. Free bullets: Unlimited participants once per month.",
-        "lexiTitle": "LexiClash: whole-class free + miss→Live",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games, plus miss-gap → reteach Live. One published classroom free cap. No monthly participant counter.",
+        "lexiTitle": "LexiClash: a whole class of 50, then a reteach game",
+        "lexiBody": "Up to 50 students in a live word game, then a reteach game built from the words they missed. No monthly participant counter. 7 days free with a card, then $9/month.",
         "citePrefix": "Mentimeter:",
         "citeHelpLabel": "Help: Free account (50/month)",
         "citePlansLabel": "plans?view=standard (table: 50)",
         "citeSuffix": ": 50 participants per month; reset on account-creation date; 8-hour grace.",
-        "cta": "Host whole-class free vocab with a clear 50-seat free limit"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsWooclap": {
       "starter5": {
-        "eyebrow": "Free-tier limits compared",
-        "title": "Wooclap Starter: 5 active questions / 30d. LexiClash: free classroom play without an active-question meter.",
-        "lede": "Wooclap Help (June 2, 2026) publishes Starter free up to 5 active questions; more than 5 active in 30 days prompts an upgrade. Active = 3+ responses from unique participants. The education pricing page lists 5 questions per month and Unlimited participants (up to 1000 on all plans). LexiClash free classroom vocab has no active-question meter.",
+        "eyebrow": "Free-plan limits and price compared",
+        "title": "Wooclap Starter: 5 active questions / 30d. LexiClash: no active-question meter, 7 days free, then $9/month.",
+        "lede": "Wooclap Help (June 2, 2026) publishes Starter free up to 5 active questions; more than 5 active in 30 days prompts an upgrade. Active = 3+ responses from unique participants. The education pricing page lists 5 questions per month and Unlimited participants (up to 1000 on all plans). LexiClash has no active-question meter. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "wooTitle": "Wooclap Starter: published caps",
         "wooBody": "Help: up to 5 active questions; >5 active in 30 days → upgrade. Active = 3+ unique-participant responses. Pricing: 5 questions per month; Unlimited participants; up to 1000 participants all plans.",
-        "lexiTitle": "LexiClash: free classroom, no active-question meter",
-        "lexiBody": "Free classroom vocab play without a 5-active / 30-day question quota.",
+        "lexiTitle": "LexiClash: class games, no active-question meter",
+        "lexiBody": "Classroom vocab games without a 5-active / 30-day question quota. 7 days free with a card, then $9/month.",
         "citePrefix": "Wooclap:",
         "citeHelpLabel": "Help: pricing (5 active / 30d)",
         "citePlansLabel": "pricing-education (5 questions/month)",
         "citeSuffix": ": Starter: 5 active questions / 30 days; active = 3+ unique responses; up to 1000 participants.",
-        "cta": "Host free classroom vocab without an active-question meter"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsSocrative": {
       "freeTier": {
-        "eyebrow": "Free-tier limits compared",
-        "title": "Socrative Free: 5 Quizzes / 1 Room / 50 students. LexiClash: whole-class free (50) + miss→reteach Live.",
-        "lede": "Socrative pricing publishes Free: 5 Quizzes, 1 Room, 50 students per activity (plus 30-day report history). LexiClash free covers up to 50 students per class with miss-gap → reteach Live. No 5-quiz / 1-room Free library ceiling.",
+        "eyebrow": "Free-plan limits and price compared",
+        "title": "Socrative Free: 5 Quizzes / 1 Room / 50 students. LexiClash: 50 in a live game, 7 days free, then $9/month.",
+        "lede": "Socrative pricing publishes Free: 5 Quizzes, 1 Room, 50 students per activity (plus 30-day report history). LexiClash seats up to 50 students in a live game, with no 5-quiz / 1-room library ceiling. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "socTitle": "Socrative Free: published caps",
         "socBody": "Pricing Free: 5 Quizzes · 1 Room · 50 students per activity · 30-day report history. Help: Free keeps the last 5 modified quizzes and one room on downgrade.",
-        "lexiTitle": "LexiClash: whole-class free + miss→Live",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games, plus miss-gap → reteach Live. No 5-quiz / 1-room Free library ceiling.",
+        "lexiTitle": "LexiClash: a whole class of 50, then a reteach game",
+        "lexiBody": "Up to 50 students in a live word game, then a reteach game built from the words they missed. No 5-quiz / 1-room ceiling. 7 days free with a card, then $9/month.",
         "citePrefix": "Socrative:",
         "citePlansLabel": "socrative.com/pricing (Free: 5 / 1 / 50)",
         "citeHelpLabel": "Help: choosing the right plan",
         "citeSuffix": ": Free: 5 Quizzes · 1 Room · 50 students per activity.",
-        "cta": "Host whole-class free vocab with a clear 50-seat free limit"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsClassPoint": {
       "basicFree": {
-        "eyebrow": "Free-tier limits compared",
-        "title": "ClassPoint Basic Free: Max-25-class-size / 5 Questions per PPT. LexiClash: whole-class free (50) + miss→reteach Live.",
-        "lede": "ClassPoint pricing publishes Basic Free: Max-25-class-size, 5 Questions per PPT, 5 Question types, 3 Draggable objects, 3 saved classes. LexiClash free covers up to 50 students per class with miss-gap → reteach Live. No Max-25 / 5-question PowerPoint ceiling.",
+        "eyebrow": "Free-plan limits and price compared",
+        "title": "ClassPoint Basic Free: Max-25-class-size / 5 Questions per PPT. LexiClash: 50 in a live game, 7 days free, then $9/month.",
+        "lede": "ClassPoint pricing publishes Basic Free: Max-25-class-size, 5 Questions per PPT, 5 Question types, 3 Draggable objects, 3 saved classes. LexiClash seats up to 50 students in a live game, with no 5-question PowerPoint ceiling. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "cpTitle": "ClassPoint Basic Free: published caps",
         "cpBody": "Pricing Basic Free: Max-25-class-size · 5 Questions per PPT · 5 Question types · 3 Draggable objects · 3 saved classes (plus 20 free AI quiz credits).",
-        "lexiTitle": "LexiClash: whole-class free + miss→Live",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games, plus miss-gap → reteach Live. No Max-25 / 5-Questions-per-PPT Free ceiling.",
+        "lexiTitle": "LexiClash: a whole class of 50, then a reteach game",
+        "lexiBody": "Up to 50 students in a live word game, then a reteach game built from the words they missed. No Max-25 / 5-Questions-per-PPT ceiling. 7 days free with a card, then $9/month.",
         "citePrefix": "ClassPoint:",
         "citePlansLabel": "classpoint.io/pricing (Basic Free: 25 / 5 Q)",
         "citeSchoolsLabel": "Schools & districts (Premium contrast)",
         "citeSuffix": ": Basic Free: Max-25-class-size · 5 Questions per PPT.",
-        "cta": "Host whole-class free vocab with a clear 50-seat free limit"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsPearDeck": {
       "teacherFree": {
         "eyebrow": "Named responses: Free vs Premium",
         "title": "Pear Deck Teacher Free: anonymous projector; names via spreadsheet export. LexiClash: classroom roster + named feedback.",
-        "lede": "Pear Deck Teacher Free publishes unlimited Sessions/participants and projects answers anonymously. Named responses on Free: export to spreadsheet or Flashcard Factory hover. Premium Teacher Dashboard shows names, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash free covers up to 50 with classroom roster / named feedback. No Premium named-dashboard gate.",
+        "lede": "Pear Deck Teacher Free publishes unlimited Sessions/participants and projects answers anonymously. Named responses on Free: export to spreadsheet or Flashcard Factory hover. Premium Teacher Dashboard shows names, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash shows a class roster and named feedback for up to 50 students in a live game. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "pdTitle": "Pear Deck Teacher Free: named-response caps",
         "pdBody": "Unlimited Sessions + participants · anonymous projector · names only via spreadsheet export or Flashcard Factory hover. Premium: live named Teacher Dashboard, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback.",
-        "lexiTitle": "LexiClash: classroom roster + named feedback on free",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games, plus classroom roster / named feedback disclosure and miss-gap → reteach Live. No Premium Teacher Dashboard gate for names.",
+        "lexiTitle": "LexiClash: classroom roster + named feedback",
+        "lexiBody": "Up to 50 students in a live word game, then a reteach game built from the words they missed. Class roster and named feedback included. 7 days free with a card, then $9/month.",
         "citePrefix": "Pear Deck:",
         "citePlansLabel": "peardeck.com/pricing (Teacher Free vs Premium)",
         "citeHelpLabel": "Handling Inappropriate Responses (Free export / Premium Dashboard)",
         "citeSuffix": ": Teacher Free: anonymous projector; names via spreadsheet export.",
-        "cta": "Host whole-class free vocab with roster + named feedback (50-seat free limit)"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsPadlet": {
       "neonFree": {
         "eyebrow": "Neon Free limits: 3 padlets + 20MB",
-        "title": "Padlet Neon Free: 3 active padlets + 20MB upload/file. LexiClash: whole-class free vocab (50). No 3-board gate.",
-        "lede": "Padlet Neon Free publishes 3 fully customizable / active padlets and a 20MB upload limit per file (plus 1 user, 2-minute video / 5-minute audio recordings). Platinum unlocks unlimited padlets + 500MB uploads. LexiClash free covers up to 50 for word-formation vocab games with miss-gap → reteach Live. No 3-active-board Neon Free gate.",
+        "title": "Padlet Neon Free: 3 active padlets + 20MB upload/file. LexiClash: no 3-board gate, 7 days free, then $9/month.",
+        "lede": "Padlet Neon Free publishes 3 fully customizable / active padlets and a 20MB upload limit per file (plus 1 user, 2-minute video / 5-minute audio recordings). Platinum unlocks unlimited padlets + 500MB uploads. LexiClash seats up to 50 students in a live word game, with no 3-active-board gate. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "padletTitle": "Padlet Neon Free: active-board + upload caps",
         "padletBody": "3 active padlets · 20MB upload/file · 1 user · 2-min video / 5-min audio recordings. Platinum: unlimited padlets + 500MB uploads.",
-        "lexiTitle": "LexiClash: whole-class free vocab without a 3-board gate",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games, plus miss-gap → reteach Live. No Neon Free 3-active-padlet or 20MB board-upload gate for classroom play.",
+        "lexiTitle": "LexiClash: whole-class vocab without a 3-board gate",
+        "lexiBody": "Up to 50 students in a live word game, then a reteach game built from the words they missed. No 3-board or 20MB upload gate for classroom play. 7 days free with a card, then $9/month.",
         "citePrefix": "Padlet:",
         "citeHelpLabel": "padlet.help …/is-it-free (Neon Free: 3 padlets + 20MB)",
         "citeSubsLabel": "padlet.com/site/subscriptions (Free vs Platinum)",
         "citeSuffix": ": Neon Free: 3 active padlets + 20MB upload/file.",
-        "cta": "Host whole-class free vocab without a 3-board gate (50-seat free limit)"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsNearpod": {
       "silverFree": {
-        "eyebrow": "Free-tier limits compared",
-        "title": "Nearpod Silver: 40 joins/lesson + 300 MB. LexiClash: whole-class free (50) + miss→reteach Live.",
-        "lede": "Nearpod pricing publishes Silver free caps of 40 joins per lesson and 300 MB storage (Gold 75 / Platinum 90 / School·District 250). LexiClash free covers up to 50 students per class with miss-gap → reteach Live. One clear free classroom seat cap.",
+        "eyebrow": "Free-plan limits and price compared",
+        "title": "Nearpod Silver: 40 joins/lesson + 300 MB. LexiClash: 50 in a live game, 7 days free, then $9/month.",
+        "lede": "Nearpod pricing publishes Silver free caps of 40 joins per lesson and 300 MB storage (Gold 75 / Platinum 90 / School·District 250). LexiClash seats up to 50 students in a live game. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "nearpodTitle": "Nearpod Silver (free): published caps",
         "nearpodBody": "Silver $0: 40 joins per lesson + 300 MB storage. Gold raises joins to 75 (1 GB); Platinum to 90 (5 GB); School/District licenses list 250 joins and unlimited storage.",
-        "lexiTitle": "LexiClash: whole-class free + miss→Live",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games, plus miss-gap → reteach Live. One published classroom free cap. No separate 300 MB storage gate on the free reteach path.",
+        "lexiTitle": "LexiClash: a whole class of 50, then a reteach game",
+        "lexiBody": "Up to 50 students in a live word game, then a reteach game built from the words they missed. No 300 MB storage gate. 7 days free with a card, then $9/month.",
         "citePrefix": "Nearpod pricing:",
         "citePricingLabel": "nearpod.com/pricing (Silver $0)",
         "citeSuffix": ": Silver 40 joins + 300 MB; Gold 75; Platinum 90; School/District 250.",
-        "cta": "Host whole-class free vocab with a clear 50-seat free limit"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "vsBlooket": {
@@ -17590,19 +17591,19 @@ const en = {
         "cta": "Try miss-gap → Live without rebuilding a set"
       },
       "freeTier": {
-        "eyebrow": "Free-tier limits compared",
-        "title": "Blooket Starter: ≤60 live players + homework 14-day deadline. LexiClash: whole-class free (50) + miss→reteach Live.",
-        "lede": "Blooket help and upgrade pages publish Starter free caps of up to 60 live players and homework deadlines up to 14 days (Plus raises those to 300 players / 365 days). LexiClash free covers a whole class of up to 50 with miss-gap → reteach Live. One clear free classroom seat cap.",
+        "eyebrow": "Free-plan limits and price compared",
+        "title": "Blooket Starter: ≤60 live players + homework 14-day deadline, free. LexiClash: 50 in a live game, 7 days free, then $9/month.",
+        "lede": "Blooket help and upgrade pages publish Starter free caps of up to 60 live players and homework deadlines up to 14 days (Plus raises those to 300 players / 365 days). LexiClash seats up to 50 in a live game and turns the missed words into a reteach game. LexiClash has no free teacher plan: class use is free for 7 days with a card, then $9/month.",
         "blooketTitle": "Blooket Starter (free): published caps",
         "blooketBody": "Host a live game with up to 60 people on free; Plus raises the live cap to 300 (except Racing and team modes). Homework deadlines: up to 14 days on Starter, up to 365 days on Plus. Running the game modes themselves stays free. The caps sit on player count and homework length.",
-        "lexiTitle": "LexiClash: whole-class free + miss→Live",
-        "lexiBody": "Free tier: up to 50 students per class for word-formation vocab games, plus miss-gap → reteach Live deep-link. One published classroom free cap. No separate homework-deadline gate on the free reteach path.",
+        "lexiTitle": "LexiClash: a whole class of 50, then a reteach game",
+        "lexiBody": "Up to 50 students in a live word game, then a reteach game built from the words they missed. 7 days free with a card, then $9/month.",
         "citePrefix": "Blooket help / upgrade:",
         "citeIsFreeLabel": "Is Blooket Free? (≤60 on free)",
         "citePlusLabel": "Blooket Plus Features (300 / 365d)",
         "citeUpgradeLabel": "Upgrade (Starter vs Plus table)",
         "citeSuffix": ": Starter ≤60 live + homework ≤14d; Plus ≤300 live + homework ≤365d.",
-        "cta": "Host whole-class free vocab with a clear 50-seat free limit"
+        "cta": "Play with up to 50 students: 7 days free, then $9/month"
       }
     },
     "practice": {
@@ -18062,10 +18063,10 @@ const en = {
       "vocabScore": "You found {{found}} of {{total}} vocabulary words!"
     },
     "access": {
-      "h1": "Create your free teacher account",
+      "h1": "Create your teacher account",
       "lede": "Sign up with Google or email, confirm your address, and answer two quick questions. You're in instantly, with no review queue.",
       "redirect_title": "That page is for teachers",
-      "redirect_body": "You were heading to {{dest}}. Create a free teacher account below to open it. Teachers get in instantly.",
+      "redirect_body": "You were heading to {{dest}}. Create a teacher account below to open it. Teachers get in instantly.",
       "redirect_dest_fallback": "your classroom tools",
       "redirect_chip": "You were heading to {{dest}}",
       "full_name": "Your full name",
@@ -18128,12 +18129,12 @@ const en = {
       "auth_required_cta": "Sign up with email",
       "auth_signin_cta": "Already have an account? Sign in",
       "trust_instant": "Instant access, no review queue",
-      "trust_free": "Free teacher plan, no expiry",
+      "trust_free": "7 days free with your class, then $9/month",
       "trust_nologins": "No student logins, no setup",
-      "cta_micro": "Takes 60 seconds · No credit card",
-      "trust_code": "You'll have a join code in under a minute",
+      "cta_micro": "Takes 60 seconds · Add a card only to play with your class",
+      "trust_code": "A sample class game to play first, no card",
       "tile_a": "A",
-      "plans_compare": "Free: up to 3 classes of 50 students, every live mode, your own word lists. Pro: unlimited classes, PDF and CSV reports, homework tools.",
+      "plans_compare": "Sample class game: no card. Teacher Pro: 7 days free, then $9/month, with unlimited classes, every live mode, your own word lists, PDF and CSV reports, homework tools.",
       "nav_play": "Play",
       "see_how": "Want to see it first? Try the live game preview",
       "nav_pricing": "Pricing",
@@ -18164,14 +18165,14 @@ const en = {
       "school_placeholder": "School, tutoring center, or homeschool",
       "next": {
         "step1_title": "Create your account",
-        "step1_body": "Google or email. No credit card.",
+        "step1_body": "Google or email. No card for this step.",
         "step2_title": "Confirm + 2 questions",
         "step2_body": "Click the link we email you, then tell us your role and how you'll use LexiClash. Access is granted on the spot.",
         "step3_title": "Make a class, share the code",
-        "step3_body": "Add a word list, start a game, and students join from any browser."
+        "step3_body": "Start your 7 free days, add a word list, and students join from any browser."
       },
       "pro_title": "Want Teacher Pro?",
-      "pro_body": "{price}/month, {days}-day free trial",
+      "pro_body": "{days} days free, then {price}/month",
       "pro_cta": "See Teacher Pro",
       "regular_game_title": "Not a teacher? No worries.",
       "regular_game_body": "LexiClash is free to play for anyone. Try the regular game and come back if you want classroom features.",
@@ -18229,7 +18230,7 @@ const en = {
         "submit_error": "Couldn't send your form. Try again.",
         "rate_limited": "Too many submissions. Try again in 24 hours.",
         "success_title": "Thanks, we’ve got it",
-        "success_body": "We’ll confirm your trial access and share school plan details within 1–2 business days. Keep playing with your class in the meantime. It’s free.",
+        "success_body": "We’ll email you school plan details within 1–2 business days. In the meantime, everyone can keep playing the regular LexiClash games for free.",
         "class_size": "Class size",
         "teachers": "How many teachers need Pro?",
         "privacy_note": "We’ll only use this to talk to you about school features. No spam."
@@ -18242,7 +18243,7 @@ const en = {
         "name": "Teacher Pro",
         "interval": "/mo",
         "blurb": "All reports, miss-gap homework, and reteach tools for one teacher.",
-        "cta": "Start 14-day free trial"
+        "cta": "Start 7-day free trial"
       },
       "school": {
         "name": "Schools & departments",
@@ -20917,7 +20918,7 @@ const en = {
         "notSent": "Not sent",
         "seenInApp": "Seen in app",
         "revoke": "Revoke",
-        "revokeConfirm": "End Pro for {email} now? They go back to the free plan.",
+        "revokeConfirm": "End Pro for {email} now? Their classes stay saved. Only teachers who joined on the earlier free plan can keep using them.",
         "revoked": "Grant revoked"
       }
     },
@@ -22638,8 +22639,8 @@ const en = {
       "modes": "Live game modes",
       "assignments": "Assignments per class"
     },
-    "trialLine": "The first {days} days of Teacher Pro are free, once per teacher. Cancel anytime.",
-    "modesSub": "Some run on the projector, some on students' phones. Every mode is free to play; calm mode for anxious students comes with Pro.",
+    "trialLine": "Your first {days} days of Teacher Pro are free, once per teacher. Add a card to start, cancel anytime.",
+    "modesSub": "Some run on the projector, some on students' phones. Teacher Pro includes every mode, with a calm mode for anxious students.",
     "pill": "Pro",
     "mastery": {
       "title": "Word mastery",
@@ -22782,9 +22783,9 @@ const en = {
     },
     "plans": {
       "bestFor": "Best for",
-      "startFree": "Start free",
+      "startFree": "Try a sample game",
       "createTeacherAccount": "Create a teacher account",
-      "freeBestFor": "Trying it out with your first classes.",
+      "freeBestFor": "Teachers who joined on this plan.",
       "trialBadge": "{days} days free",
       "recommended": "Recommended",
       "howItWorks": "How it works",
@@ -22793,7 +22794,7 @@ const en = {
       "trialCta": "Start {days}-day free trial",
       "buyNowInstead": "Or buy now: {price}/month",
       "buyCta": "Get Teacher Pro: {price}/month",
-      "trialNote": "Free for {days} days, then {price}/month.",
+      "trialNote": "Free for {days} days, then {price}/month until you cancel.",
       "proBestFor": "Seeing who's stuck after every game, and fixing it the next day.",
       "schoolName": "Schools & departments",
       "schoolTagline": "For {min} or more teachers",
@@ -22834,15 +22835,15 @@ const en = {
     },
     "faq": {
       "trialQ": "How does the free trial work?",
-      "trialA": "New Teacher Pro accounts get the first {days} days free, then it's {price}/month. Cancel before day {days} and you aren't charged. One trial per account.",
+      "trialA": "Add a card and your first {days} days are free, then it's {price}/month until you cancel. We email you the day before the first charge. Cancel before day {days} and you pay nothing. One trial per account.",
       "cancelQ": "Can I cancel any time?",
       "cancelA": "Yes. Open Manage billing on this page and cancel in a few clicks. Pro stays on until the end of the period you've paid for.",
       "downgradeQ": "What happens to my classes if I stop Pro?",
-      "downgradeA": "Nothing is deleted. Your classes, word lists and student history stay. Free limits apply again ({classes} classes, {students} students per class) and the Pro reports lock until you come back.",
+      "downgradeA": "Nothing is deleted. Your classes, word lists and student history stay saved, and they open again when you restart Teacher Pro. Teachers who joined on our earlier free plan go back to its limits ({classes} classes, {students} students per class).",
       "playersQ": "How many students can play at once?",
-      "playersA": "Up to {players} in one live game, on both plans. Pro lifts the caps on how many classes you run and how many students each class roster holds.",
+      "playersA": "Up to {players} in one live game. Teacher Pro sets no limit on how many classes you run or how many students each class roster holds.",
       "studentsQ": "Do students pay or see ads?",
-      "studentsA": "Never. Students play free on both plans, with no ads.",
+      "studentsA": "Never. Students always play free, with no ads.",
       "schoolPaysQ": "Can my school pay instead of me?",
       "schoolPaysA": "Yes. Tap “Want your school to pay?” to send your principal a ready-made request, or open the Schools tab and ask for a quote for your team.",
       "schoolPriceQ": "Do you offer school pricing?",
@@ -22867,7 +22868,7 @@ const en = {
       "teacher": "For teachers",
       "school": "For schools"
     },
-    "compareAll": "Compare Free and Pro side by side",
+    "compareAll": "Compare plans side by side",
     "strip": {
       "title": "What Pro shows you after one game",
       "lead": "Sample class data. Your own classes fill these in."
@@ -22943,9 +22944,9 @@ const en = {
     },
     "checkoutCta": {
       "heading": "Teacher Pro: {price}/mo",
-      "body": "Unlimited classes, analytics and printable reports. Free stays free: {classes} classes × {students} students.",
+      "body": "Unlimited classes, analytics and printable reports. Students always play free.",
       "cta": "Start Teacher Pro: {price}/mo",
-      "note": "Cancel anytime. Free plan stays free"
+      "note": "Cancel anytime. Your classes stay saved"
     }
   },
   "eg2Rep": {
@@ -23034,8 +23035,8 @@ const en = {
       "articlesCount": "{count} guides",
       "faqTitle": "Quick answers",
       "ctaTitle": "Your class is one tap away",
-      "ctaBody": "Free for teachers, no student accounts, no card. Open your teacher Home and press Start live.",
-      "ctaPrimary": "Open teacher Home, free",
+      "ctaBody": "No student accounts. Use it with your class free for 7 days, then $9 a month, card needed. Open your teacher Home and press Start live.",
+      "ctaPrimary": "Open teacher Home",
       "ctaSecondary": "See a live game first",
       "stuckTitle": "Still stuck?",
       "stuckBody": "Tell us what you were trying to do. A real person from the team answers.",
@@ -23083,7 +23084,7 @@ const en = {
       "tutorial": "Tutorial",
       "guide": "Guide",
       "tip": "Teacher tip",
-      "pro": "Free and Pro",
+      "pro": "About Teacher Pro",
       "helpfulQ": "Did this answer your question?",
       "yes": "Yes",
       "no": "Not quite",
@@ -23095,7 +23096,7 @@ const en = {
       "eyebrow": "Your next step",
       "startClass": {
         "title": "Try it with your class today",
-        "body": "Teacher Home is free. Press Start live and your join code is on the board in seconds.",
+        "body": "Open teacher Home and press Start live. Your join code is on the board in seconds.",
         "cta": "Open teacher Home"
       },
       "liveGame": {
@@ -23105,7 +23106,7 @@ const en = {
       },
       "upgrade": {
         "title": "See what Pro shows you",
-        "body": "Word mastery, printable reports and calm mode. Try every Pro feature free first.",
+        "body": "Word mastery, printable reports and calm mode. Free for 7 days with a card, then $9 a month.",
         "cta": "See Teacher Pro"
       },
       "schools": {
@@ -23299,7 +23300,7 @@ const en = {
       "proPill": "Pro",
       "invitePrompt": "Know a teacher who'd like this?",
       "inviteCta": "Invite a colleague",
-      "inviteText": "My class just played a word game on LexiClash. It's free for teachers, have a look:",
+      "inviteText": "My class just played a word game on LexiClash. Students play free and teachers get 7 days free to try it, have a look:",
       "noScoresHint": "Same board, fresh start. Play again and the class gets another go.",
       "title": "Round results",
       "statStudents": "Students",
@@ -23583,8 +23584,8 @@ const en = {
         "classes": "Unlimited classes and printable reports"
       },
       "cta": "See what Teacher Pro adds",
-      "trialCta": "Start 14-day free trial",
-      "trialFine": "Add a card to start. Free for 14 days, then {price}/month unless you cancel.",
+      "trialCta": "Start 7-day free trial",
+      "trialFine": "Add a card to start. Free for 7 days, then {price}/month unless you cancel.",
       "dismiss": "Not now"
     },
     "onboarding": {
@@ -23851,11 +23852,11 @@ const en = {
     },
     "modes": {
       "title": "{count} ways to play the same word list",
-      "sub": "Some run on the projector, some on students' phones. Every mode is free.",
+      "sub": "Some run on the projector, some on students' phones. Every mode is included.",
       "moreLabel": "More modes"
     },
     "pro": {
-      "trialLine": "The first {days} days of Teacher Pro are free, once per teacher. Cancel anytime."
+      "trialLine": "Your first {days} days of Teacher Pro are free, once per teacher. Add a card to start, cancel anytime."
     },
     "cards": {
       "schoolMonthly": "From {monthly} a month per teacher, billed yearly: up to {save}% less than monthly Teacher Pro.",
@@ -23869,7 +23870,7 @@ const en = {
       "pastDue": "Your last payment didn't go through. Update your card in billing to keep Teacher Pro.",
       "gifted": "Complimentary Teacher Pro until {date}",
       "giftedOpen": "Complimentary Teacher Pro",
-      "giftedNote": "Nothing to pay and nothing to cancel. It switches back to Free on its own."
+      "giftedNote": "Nothing to pay and nothing to cancel. It ends on its own, and your classes stay saved."
     },
     "reports": {
       "title": "See who struggled, after every game",

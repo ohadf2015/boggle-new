@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: 'summary_large_image',
       title: 'LexiClash vs Gimkit Basic — 5-player Pro-Exclusive foil',
-      description: 'Pro-Exclusive modes: 5 players on Basic. LexiClash: whole-class free vocab.',
+      description: 'Pro-Exclusive modes: 5 players on Basic. LexiClash: 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

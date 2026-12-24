@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/es/education/middle-school-word-games#page",
   "name": "Juegos de Palabras para Secundaria | Vocabulario",
-  "description": "Juegos de palabras gratis para aulas de secundaria. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
+  "description": "Juegos de palabras para aulas de secundaria, gratis para los estudiantes. Competición real, listas de vocabulario personalizadas, multijugador en vivo—sin email.",
   "url": "https://www.lexiclash.live/es/education/middle-school-word-games",
   "inLanguage": "es",
   "isPartOf": {
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/es/education/middle-school-word-games#resource",
   "name": "Juegos de Palabras para Secundaria | Vocabulario",
-  "description": "LexiClash es un juego de palabras gratis basado en navegador donde los estudiantes se unen a aulas en vivo con un código para competir en búsquedas de palabras, desafíos de vocabulario y juegos multijugador en tiempo real. Los maestros obtienen seguimiento de progreso y pueden subir listas de vocabulario personalizadas para cualquier materia. No se requiere correo electrónico.",
+  "description": "LexiClash es un juego de palabras basado en navegador donde los estudiantes se unen a aulas en vivo con un código para competir en búsquedas de palabras, desafíos de vocabulario y juegos multijugador en tiempo real. Los maestros obtienen seguimiento de progreso y pueden subir listas de vocabulario personalizadas para cualquier materia. El alumnado juega gratis y sin correo electrónico; los docentes tienen 7 días gratis con tarjeta y después $9 al mes.",
   "url": "https://www.lexiclash.live/es/education/middle-school-word-games",
   "inLanguage": "es",
   "learningResourceType": "Activity",

@@ -8,11 +8,11 @@ export const es: LocaleContent = {
   ogTitle: 'Juegos de inglés para primaria',
   ogDescription: 'Juegos de inglés dirigidos por la docente para primaria. Palabras cortas, tablero compartido, seis diccionarios.',
   twitterDescription: 'Juegos de inglés para primaria. Clase en vivo, 6 idiomas, sin cuentas de estudiante.',
-  heroTag: '★ Inglés en primaria ★ Gratis para empezar ★',
+  heroTag: '★ Inglés en primaria ★ 7 Días Gratis ★',
   heroH1: { highlight: 'Juegos de inglés para primaria', rest1: 'en el', rest2: 'aula.' },
   heroSubtitle:
     'Juegos de inglés para primaria dirigidos por la docente. Eliges una lista corta, la clase entra desde la tableta y el proyector muestra el tablero. Seis diccionarios, sin cuentas de estudiante y un nivel por niño para que un tercero mixto siga jugando junto.',
-  ctaLabel: 'Crear aula gratis',
+  ctaLabel: 'Empezar 7 días gratis',
   heroCtas: {
     primary: '▶ Empezar juego de primaria',
     primaryNote: 'Toda la clase · 5 minutos',
@@ -42,7 +42,7 @@ export const es: LocaleContent = {
       points: [
         'Un turno usa por defecto el tablero 6x6 y un mínimo de tres letras.',
         'La duración la fijas tú en minutos; por defecto son tres.',
-        'El plan gratis cubre 3 clases de 50; Teacher Pro cuesta 9 $/mes y añade clases ilimitadas e informes.',
+        'El alumnado siempre juega gratis. Los docentes tienen 7 días gratis con su clase y después Teacher Pro cuesta $9 al mes. Se pide tarjeta para empezar y puedes cancelar cuando quieras.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const es: LocaleContent = {
     { icon: 'timer', text: 'Rondas de dos y tres minutos que caben en un hueco de fonética' },
     { icon: 'book', text: 'Pega CVC, colores, animales o la lista del lector de la semana' },
     { icon: 'monitor', text: 'Tabletas, Chromebooks y el proyector del aula' },
-    { icon: 'lock', text: 'Sin cuentas de estudiante. El plan gratis cubre 3 clases de 50' },
+    { icon: 'lock', text: 'Sin cuentas de estudiante. 7 días gratis con tarjeta y después $9 al mes' },
   ],
   proficiencyLevels: [
     { tag: 'Apoyo', title: 'Primeros pasos', desc: 'Palabras de 3 letras, temporizador largo y banco visible para que quien empieza a leer también sume.' },
@@ -100,7 +100,7 @@ export const es: LocaleContent = {
     },
     {
       q: '¿Los niños necesitan cuenta?',
-      a: 'No. Entran con un código de seis caracteres desde la tableta o el Chromebook. Las cuentas quedan en la docente. El plan gratis cubre 3 clases de 50.',
+      a: 'No. Entran con un código de seis caracteres desde la tableta o el Chromebook. Las cuentas quedan en la docente. Los docentes tienen 7 días gratis con tarjeta y después $9 al mes.',
     },
     {
       q: '¿Puedo usar mi lista de fonética?',

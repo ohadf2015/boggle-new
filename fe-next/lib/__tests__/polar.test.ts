@@ -238,7 +238,7 @@ describe('PolarClient.createCheckout', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).not.toHaveProperty('customer_name')
   })
 
-  it('a trial checkout asks Polar for 14 days and marks metadata.trial', async () => {
+  it('a trial checkout asks Polar for 7 days and marks metadata.trial', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ url: 'https://sandbox.polar.sh/checkout/trial' }),
@@ -249,7 +249,7 @@ describe('PolarClient.createCheckout', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
       allow_trial: true,
       trial_interval: 'day',
-      trial_interval_count: 14,
+      trial_interval_count: 7,
       metadata: { user_id: 'user-1', trial: true },
     })
   })

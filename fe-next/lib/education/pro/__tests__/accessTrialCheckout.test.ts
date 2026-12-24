@@ -11,10 +11,10 @@ const NOW = Date.parse('2026-10-25T10:00:00.000Z');
 const endsIn = (days: number) => new Date(NOW + days * DAY).toISOString();
 
 describe('polarTrialPlan', () => {
-  it('no access window: the standard 14-day trial', () => {
-    expect(polarTrialPlan(null, NOW)).toEqual({ days: 14, source: 'standard' });
-    expect(polarTrialPlan(undefined, NOW)).toEqual({ days: 14, source: 'standard' });
-    expect(polarTrialPlan('not a date', NOW)).toEqual({ days: 14, source: 'standard' });
+  it('no access window: the standard 7-day trial', () => {
+    expect(polarTrialPlan(null, NOW)).toEqual({ days: 7, source: 'standard' });
+    expect(polarTrialPlan(undefined, NOW)).toEqual({ days: 7, source: 'standard' });
+    expect(polarTrialPlan('not a date', NOW)).toEqual({ days: 7, source: 'standard' });
   });
 
   it('an access window that already ended: no second trial (days 0)', () => {
@@ -23,10 +23,10 @@ describe('polarTrialPlan', () => {
     expect(polarTrialPlan(endsIn(-60), NOW)).toEqual({ days: 0, source: 'access_trial_ended' });
   });
 
-  it('never had a window, or it is unknown: the standard 14-day trial', () => {
-    expect(polarTrialPlan(null, NOW)).toEqual({ days: 14, source: 'standard' });
-    expect(polarTrialPlan(undefined, NOW)).toEqual({ days: 14, source: 'standard' });
-    expect(polarTrialPlan('not-a-date', NOW)).toEqual({ days: 14, source: 'standard' });
+  it('never had a window, or it is unknown: the standard 7-day trial', () => {
+    expect(polarTrialPlan(null, NOW)).toEqual({ days: 7, source: 'standard' });
+    expect(polarTrialPlan(undefined, NOW)).toEqual({ days: 7, source: 'standard' });
+    expect(polarTrialPlan('not-a-date', NOW)).toEqual({ days: 7, source: 'standard' });
   });
 
   it('inside the access window: only the days left, rounded up', () => {
@@ -36,7 +36,7 @@ describe('polarTrialPlan', () => {
     expect(polarTrialPlan(endsIn(0.1), NOW)).toEqual({ days: 1, source: 'access_trial' });
   });
 
-  it('never hands out more than the standard length', () => {
+  it('never hands out more than the 14-day window that was promised', () => {
     expect(polarTrialPlan(endsIn(40), NOW)).toEqual({ days: 14, source: 'access_trial' });
   });
 });

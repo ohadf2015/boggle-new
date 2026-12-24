@@ -8,7 +8,7 @@ const ja = {
     "b3": "クラスのゲームに広告なし",
     "cta": "教室向け LexiClash を見る",
     "keepPlaying": "プレイを続ける",
-    "footer": "先生は無料 · 生徒のみなさん：先生に見せてね。",
+    "footer": "先生は7日間無料、その後は月$9 · 生徒のみなさん：先生に見せてね。",
     "dialogLabel": "教室向け LexiClash"
   },
   "wordTree": {
@@ -1461,16 +1461,16 @@ const ja = {
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basicでは人数無制限の主要モードを遊べますが、",
       "introBold": "Gimkit Proエクスクルーシブモードは5人までに制限されます",
-      "introAfter": "（Basicプランの場合）。LexiClashの無料の教室用語彙ゲームは、クラス全体（最大50人）で遊べ、5席に縮むモードはありません。",
+      "introAfter": "（Basicプランの場合）。LexiClashのライブゲームは最大50人で遊べ、5席に縮むモードはありません。先生はカード登録で7日間無料、その後は月$9です。",
       "evidence": "根拠：",
       "sideHeading": "項目別比較",
       "colFeature": "項目",
       "colLexi": "LexiClash",
       "colGimkit": "Gimkit Basic",
-      "row1Feature": "無料プランのProエクスクルーシブ／プレミアムモード",
-      "row1Lexi": "✓ クラス全員で無料の語彙ゲーム（5席モードなし）",
-      "row2Feature": "無料で遊べる主要モード",
-      "row2Lexi": "✓ 最大50人まで無料",
+      "row1Feature": "プレミアムモードの人数上限",
+      "row1Lexi": "✓ すべてのモードでクラス全員、50人まで",
+      "row2Feature": "無料で遊べる範囲",
+      "row2Lexi": "クラスで7日間（カードの登録が必要）、その後は月$9",
       "row3Feature": "生徒のサインアップ不要",
       "row3Lexi": "✓ 6文字の参加コード",
       "row4Feature": "ゲームの種類",
@@ -1483,13 +1483,13 @@ const ja = {
       "faq1Q": "Gimkit BasicではProエクスクルーシブモードに人数制限がありますか？",
       "faq1A": "はい。Gimkitのヘルプ記事「プレイヤー人数の上限」では、Basicプランの場合Proエクスクルーシブモードは5人までと説明されています。Basicの主要モードは無制限ですが、Proエクスクルーシブモードは入れ替わり、アップグレードするまで5人のままです。",
       "faq2Q": "LexiClashはProエクスクルーシブの5人制限にどう対応していますか？",
-      "faq2A": "LexiClashの無料の教室用語彙ゲームは、5席に減るモードなしでクラス全体（最大50人）が遊べます。",
+      "faq2A": "LexiClashのライブゲームは、5席に減るモードなしで最大50人が遊べます。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
       "faq3Q": "Gimkit BasicとGimkit Proの違いは何ですか？",
       "faq3A": "Gimkit ProのFAQによると、Basicでは主要モードを人数無制限で遊べます。Proではすべてのモード（Proエクスクルーシブ）、課題、メディアのアップロードが使えます。Basicでは、Proエクスクルーシブモードは5人までです。",
       "faq4Q": "LexiClashの生徒にはアカウントが必要ですか？",
-      "faq4A": "いいえ。生徒は6文字のコードで参加します。Teacher Proではクラス数無制限と印刷可能なレポートが加わります。無料プランでも、語彙ゲームで最大50人のクラス全体をカバーできます。",
+      "faq4A": "いいえ。生徒は6文字のコードで参加し、無料で遊べます。先生にはTeacher Proが必要です。カード登録で7日間無料、その後は月$9で、クラス数無制限と印刷可能なレポートが使えます。",
       "faq5Q": "LexiClashはGimkitのようなクイズプラットフォームですか？",
-      "faq5A": "いいえ。Gimkitはキットとクイズのライブモードのプラットフォームです（主要モードとProエクスクルーシブ）。LexiClashは語彙や言語練習のための単語作りゲーム（Boggle風のグリッド、アナグラム、単語ホイール）で、クラス全員が無料で参加できます。",
+      "faq5A": "いいえ。Gimkitはキットとクイズのライブモードのプラットフォームです（主要モードとProエクスクルーシブ）。LexiClashは語彙や言語練習のための単語作りゲーム（Boggle風のグリッド、アナグラム、単語ホイール）で、ライブゲームには最大50人が参加できます。",
       "footStart": "教室ゲームを始める",
       "footKahoot": "vs Kahoot",
       "footWayground": "vs Wayground",
@@ -1534,13 +1534,13 @@ const ja = {
       "subhead": "比較表、よくある質問、無料単語リスト付きの、具体的な活用法を深掘りするページ。",
       "vocabBadge": "ガイド",
       "vocabTitle": "教室向け語彙ゲーム",
-      "vocabDesc": "登録不要、6言語、教師に無料 — Quizlet/Kahoot/Wordwallと比較。",
+      "vocabDesc": "生徒の登録不要、6言語。Quizlet、Kahoot、Wordwallと比較。",
       "eslBadge": "ESL",
       "eslTitle": "オンライン英語単語ゲーム",
       "eslDesc": "初級から上級まで、6つの辞書、生徒の登録不要。",
       "teachersBadge": "教師向け",
       "teachersTitle": "教師のための単語ゲーム",
-      "teachersDesc": "代行日、頭の休憩、ウォームアップ — 準備ゼロ、教師は無料。",
+      "teachersDesc": "代行日、頭の休憩、ウォームアップ。準備ゼロ、先生は7日間無料。",
       "spellingBadge": "スペリング",
       "spellingTitle": "オンラインスペリング練習",
       "spellingDesc": "4週間のトレーニングプラン、カスタム単語リスト、1対1デュエル — 大会対策。",
@@ -1549,7 +1549,7 @@ const ja = {
       "sightDesc": "自分の単語リストでフラッシュカード・マッチング・スペリング練習。",
       "schoolsBadge": "学校向け",
       "schoolsTitle": "学校向けLexiClash",
-      "schoolsDesc": "教師は無料 — 学校・学科は教員1人あたり年$49から、生徒ログイン不要。",
+      "schoolsDesc": "学校・学科は教員1人あたり年$49から。生徒は無料、ログイン不要。",
       "listsBadge": "無料",
       "listsTitle": "単語リスト",
       "listsDesc": "学年と教科別の単語リスト。そのまま教室でプレイできます。"
@@ -1694,21 +1694,21 @@ const ja = {
     "header": {
       "home": "LexiClash ホーム",
       "tag": "先生向け",
-      "start": "無料で始める"
+      "start": "無料で試す"
     },
     "hero": {
       "eyebrow": "語学・語彙を教える先生へ",
       "h1": "今週の単語リストを、クラス全員で遊べるゲームに。",
       "sub": "生徒は6文字のコードでどのブラウザからでも参加。生徒アカウント不要、広告なし、インストール不要。ヘブライ語の右から左表示を含む{count}言語にネイティブ対応。",
-      "ctaPrimary": "先生として無料で始める",
+      "ctaPrimary": "先生として無料で試す",
       "ctaFinishSetup": "先生の登録を完了する",
       "tiles": "ことば",
-      "note": "無料プランは期間無制限 · クレジットカード不要"
+      "note": "クラスで7日間無料、その後は月$9 · カードの登録が必要"
     },
     "studentNote": "生徒の方ですか？",
     "studentLink": "自分のクラスへ",
     "proof": {
-      "label": "すべての先生に無料で",
+      "label": "すべての先生が使える機能",
       "noLogins": "生徒はコードで参加。メールもアカウントも不要",
       "languages": "6言語のネイティブ辞書、ヘブライ語の右から左表示にも対応",
       "ownLists": "自分の単語リストを使える — 貼り付け、CSV取り込み、スターターパック",
@@ -1744,7 +1744,7 @@ const ja = {
     },
     "final": {
       "title": "今日、最初のクラスゲームを",
-      "body": "無料プランで3クラス（各50人まで）、すべてのライブモード、自分の単語リストが使えます。期間無制限、クレジットカード不要。",
+      "body": "まずはカードなしでサンプルゲームを体験。次はクラスで：カード登録で7日間無料、その後は月$9、いつでも解約できます。生徒はいつでも無料です。",
       "schoolLink": "学校の見積もりが必要ですか？"
     },
     "checkEmail": {
@@ -1824,7 +1824,7 @@ const ja = {
       "noStudents": "保護者リンクには生徒が必要です。クラスコードを共有してください。生徒が参加すると、ここでリンクを作れます。"
     },
     "plans": {
-      "freeNote": "カード不要・期限なし。生徒はいつでも無料。",
+      "freeNote": "すでにこのプランをお使いの先生向けです。生徒はいつでも無料。",
       "freeIncluded": "ここにある機能はすべて Pro プランに含まれます。"
     },
     "library": {
@@ -1901,7 +1901,7 @@ const ja = {
       "intro": "{grade}向けの{wordsIn}{count}語。{sample}から始まります。大きな画面に映してクラスのライブゲームにするか、このページでひとりで練習できます。登録しなくても、すべての単語をこのページで確認できます。",
       "introNoGrade": "{wordsIn}{count}語。{sample}から始まります。大きな画面に映してクラスのライブゲームにするか、このページでひとりで練習できます。登録しなくても、すべての単語をこのページで確認できます。",
       "playClass": "クラスで遊ぶ",
-      "playClassSub": "無料の教師アカウント・生徒はコードで参加",
+      "playClassSub": "先生は7日間無料・生徒はコードで参加",
       "practiceSolo": "ひとりで練習",
       "practiceSoloSub": "このページで、登録なしで",
       "modesTitle": "ひとりで練習する3つの方法",
@@ -1922,14 +1922,14 @@ const ja = {
       "how3Title": "ラウンド開始",
       "how3": "みんなでリストの単語を見つけてつづる速さを競います。もう一度遊ぶことも、先にライブラリで単語を編集することもできます。",
       "leadTitle": "このリストを自分のものに",
-      "leadBody": "無料の教師アカウントでリストをライブラリに保存。自分の単語を加えて、好きなときにクラスのライブゲームとして遊べます。",
-      "leadCta": "無料の教師アカウントを作成",
+      "leadBody": "教師アカウントでリストをライブラリに保存。自分の単語を加えて、クラスのライブゲームとして遊べます。カード登録で7日間無料、その後は月$9です。",
+      "leadCta": "教師アカウントを作成",
       "leadPro": "Teacher Proでできること",
       "relatedTitle": "似ているリスト",
       "browseTitle": "ほかのリストを見る",
       "faqTitle": "先生からのよくある質問",
       "faq1q": "「{title}」をクラスで遊ぶには？",
-      "faq1a": "ページ上部の「クラスで遊ぶ」をタップします。無料の教師アカウントがあれば、リストがそのままゲームルームで開きます。コードを黒板に書けば、クラスが参加できます。",
+      "faq1a": "ページ上部の「クラスで遊ぶ」をタップします。教師アカウントがあれば、リストがそのままゲームルームで開きます。コードを黒板に書けば、クラスが参加できます。先生はカード登録で7日間無料、その後は月$9です。生徒は無料で遊べます。",
       "faq2q": "生徒にアカウントは必要ですか？",
       "faq2a": "いいえ。生徒はどのブラウザでもルームコードとニックネームを入力するだけです。インストールもメールアドレスの収集も不要です。",
       "faq3q": "単語を変更できますか？",
@@ -2881,7 +2881,7 @@ const ja = {
       "classrooms": {
         "title": "教室でも遊べる",
         "line": "クラスでライブの単語ゲーム。生徒はどの端末からでもコードで参加できます。",
-        "cta": "無料でクラスを作る",
+        "cta": "教室での使い方を見る",
         "myTitle": "マイクラス",
         "studentsCount": "生徒：{count}人",
         "copyCode": "参加コードをコピー",
@@ -4626,15 +4626,15 @@ const ja = {
   "seo": {
     "teacherUpgrade": {
       "title": "授業が終わる前に、誰が理解したか分かる | LexiClash",
-      "description": "授業が終わる前に、誰が理解したか分かる。Teacher Proは14日間の無料体験後、月額9ドルです。",
+      "description": "授業が終わる前に、誰が理解したか分かる。Teacher Proは7日間の無料体験後、月額9ドルです。",
       "ogTitle": "授業が終わる前に、誰が理解したか分かる。",
-      "ogDescription": "授業が終わる前に、誰が理解したか分かる。Teacher Proは14日間の無料体験後、月額9ドルです。"
+      "ogDescription": "授業が終わる前に、誰が理解したか分かる。Teacher Proは7日間の無料体験後、月額9ドルです。"
     },
     "teacherPricing": {
-      "title": "LexiClash 料金プラン：無料プランとTeacher Pro（月額9ドル）",
-      "description": "LexiClashの料金：無料プランは最大3クラス・各クラス50人まで、期限なしで使えます。Teacher Proは14日間の無料体験後、月額9ドルです。",
+      "title": "LexiClash 料金プラン：7日間無料、その後Teacher Pro（月額9ドル）",
+      "description": "LexiClashの料金：カードなしでサンプルゲームを体験でき、その後クラスで7日間無料。Teacher Proは以降月額9ドルです。生徒は無料で遊べます。",
       "ogTitle": "LexiClash 教師向け料金プラン",
-      "ogDescription": "最大3クラス・各50人まで無料。Teacher Proは月額9ドル、14日間無料。"
+      "ogDescription": "クラスで7日間無料（カード登録が必要）。その後は月額9ドル、いつでも解約できます。生徒は無料で遊べます。"
     },
     "title": "LexiClash — 無料マルチプレイヤー単語ゲーム、2-50人、8モード、ダウンロード不要",
     "description": "リアルタイム対戦の単語ゲーム。2-50人で同時プレイ、8つのゲームモード、10,000語以上、登録・ダウンロード不要。部屋を作ってリンクを共有、ブラウザで即プレイ。無料！",
@@ -5667,8 +5667,8 @@ const ja = {
     "teacherDeleteStopEmailsDone": "メールを停止しました — アカウントは保持されます",
     "teacherDeleteStopEmailsError": "メール設定を更新できませんでした。もう一度お試しください。",
     "teacherDeleteStopEmailsFallbackLink": "またはメールページから解除",
-    "teacherDeleteKeepFree": "無料プランはこのまま無料",
-    "teacherDeleteKeepFreeHint": "カードは登録されておらず、自動更新もありません。クラスはそのまま残ります。",
+    "teacherDeleteKeepFree": "アカウントを残しても料金はかかりません",
+    "teacherDeleteKeepFreeHint": "更新がないため、請求もありません。クラスは保存されたままです。",
     "teacherDeleteProActiveNote": "Proは自動更新されます — 先に請求ポータルで管理または解約してください。",
     "teacherDeleteProActiveLink": "請求ポータルを開く",
     "teacherDeleteOneClass": {
@@ -5985,7 +5985,7 @@ const ja = {
     "stepPlay": "あそぶ",
     "waiting": "コードは先生の画面に出ているよ",
     "teacherTitle": "先生の方",
-    "teacherNote": "先生は無料アカウントが必要です。生徒はコードだけで参加できます。",
+    "teacherNote": "先生アカウントが必要です。生徒はコードだけで参加できます。",
     "teacherStart": "クラスゲームを始める",
     "codeTitle": "コードを持っている"
   },
@@ -10495,7 +10495,7 @@ const ja = {
       "educationContent": "ワードゲームは語彙力を高め、スペルを改善する最も効果的な方法の一つです。AIMS Neuroscienceに掲載された研究によると、ワードパズルは言語処理、ワーキングメモリ、実行機能を担う領域を含む複数の脳領域を同時に活性化させます。LexiClashは6言語でのゲームプレイを提供することでさらに一歩進んでおり、語学学習者にとって実用的なツールとなっています。3大陸の教室で教師がLexiClashを使って語彙練習を楽しいものにしています。マルチプレイヤー形式が健全な競争を生み出し、生徒が自然に語彙知識を広げる動機付けとなります。",
       "faqTitle": "よくある質問",
       "faq1Q": "LexiClashは本当に無料ですか？",
-      "faq1A": "はい、完全に無料です。隠された課金壁もプレミアムサブスクリプションもありません。プライバシーを尊重した控えめな広告でゲームを運営しています。",
+      "faq1A": "はい、ゲームは無料で遊べ、プレイに課金の壁はありません。プライバシーを尊重した控えめな広告で運営しています。有料なのは、教室向けプランのTeacher Proだけです。",
       "faq2Q": "アカウントの作成は必要ですか？",
       "faq2A": "いいえ。ゲストとしてすぐにプレイできます。アカウント作成（GoogleまたはDiscord経由）で、リーダーボードランキング、実績トラッキング、デバイス間の進捗保存などの機能が解放されます。",
       "faq3Q": "対応言語は？",
@@ -13463,7 +13463,7 @@ const ja = {
         "notSent": "未送信",
         "seenInApp": "アプリで確認済み",
         "revoke": "取り消す",
-        "revokeConfirm": "{email} の Pro を今すぐ終了しますか？無料プランに戻ります。",
+        "revokeConfirm": "{email} の Pro を今すぐ終了しますか？クラスは保存されます。引き続き使えるのは、以前の無料プランで登録した先生だけです。",
         "revoked": "付与を取り消しました"
       }
     },
@@ -16224,7 +16224,7 @@ const ja = {
       "viewReportCta": "レポートを開く",
       "dismiss": "閉じる",
       "completeTitle": "クラスがライブです",
-      "completeBody": "Teacher Pro を14日間無料で。追加の生徒、宿題、レポート。",
+      "completeBody": "Teacher Pro を7日間無料で。クラス無制限、宿題、レポート。",
       "trialCta": "Teacher Pro の無料期間を始める"
     },
     "playNow": {
@@ -16387,7 +16387,7 @@ const ja = {
         "reports": "印刷できるクラス・生徒レポート",
         "unlimited": "クラス数無制限・クラスの人数制限なし"
       },
-      "noCard": "終了後は無料プランに戻るだけです。あなたが選ばない限り、請求することはありません。",
+      "noCard": "終了後も、クラス、生徒、レポートは保存されたままです。あなたが選ばない限り、請求することはありません。",
       "paidBody": "Teacher Pro のサブスクリプションが有効になりました。教師プロフィールからいつでも管理・解約できます。",
       "manage": "サブスクリプションを管理",
       "cta": "はじめる"
@@ -16398,7 +16398,7 @@ const ja = {
       "successTitle": "Teacher Pro が有効です",
       "successBody": "アクセスはアカウントに反映済みです。",
       "trialSuccessTitle": "Teacher Pro のトライアルが始まりました",
-      "trialSuccessBody": "本日の請求はありません。トライアル終了後、カードに月額9ドルが請求されます。それまではいつでも解約できます。",
+      "trialSuccessBody": "本日の請求はありません。トライアル終了の前日にメールでお知らせします。その後は解約するまで、カードに月額9ドルが請求されます。それまではいつでも解約できます。",
       "failureTitle": "Pro はまだ確認できていません",
       "failureBody": "請求済みの場合、アクセスは通常1分以内に届きます。もう一度確認するか、まだ無いときはご連絡ください。",
       "retry": "もう一度確認",
@@ -16545,13 +16545,13 @@ const ja = {
       "activeLine": "{{roster}}人中{{active}}人がプレイ"
     },
     "subscription": {
-      "giftedNoCard": "カード登録も自動更新もありません。期限が来たら無料プランに戻るだけです。",
+      "giftedNoCard": "カード登録も自動更新もありません。期限が来ると終わり、クラスは保存されたままです。",
       "giftedUntil": "無償 Pro の期限",
       "giftedBadge": "ギフト",
       "upsellHeroAlt": "レキシクラッシュのマスコットと一緒にワードゲームをしている明るい教室のイラスト",
       "classLimitTitle": "クラスの上限に達しました",
-      "capTrialOffer": "14日間の無料トライアルを開始: 今日は$0、いつでも解約できます。クラス: {{classes}}クラスに{{students}}人。",
-      "capTrialOfferShort": "14日間の無料トライアルを開始: 今日は$0、いつでも解約できます。",
+      "capTrialOffer": "7日間の無料トライアルを開始: 今日は$0、いつでも解約できます。クラス: {{classes}}クラスに{{students}}人。",
+      "capTrialOfferShort": "7日間の無料トライアルを開始: 今日は$0、いつでも解約できます。",
       "capTrialPrice": "今日は$0、その後{{price}}/月。いつでも解約できます。",
       "classLimitReached": "クラス数の上限に達しました。無制限にするには Teacher Pro にアップグレードしてください。",
       "classLimitMessage": "無料クラスを{{limit}}個中{{current}}個作成しました。Proにアップグレードすると、クラスを無制限に作れます。",
@@ -16564,7 +16564,7 @@ const ja = {
       "assignmentLimitMessage": "このクラスの無料課題を{{limit}}件中{{current}}件作成しました。Proにアップグレードすると課題は無制限。",
       "upgradeProDescription": "Proなら、クラス数無制限、クラスの人数制限なし、進捗分析、印刷できるレポートが使えます。",
       "trialExpiredTitle": "無料プラン以上の機能が必要ですか？",
-      "trialExpiredMessage": "無料プランは期限なしで使い続けられます。Proならクラス数無制限と進捗レポートが加わり、新しいアカウントは14日間無料です。",
+      "trialExpiredMessage": "無料プランは期限なしで使い続けられます。Pro（月額9ドル）なら、クラス数無制限と進捗レポートが加わります。",
       "continueFree": "無料プランで続ける",
       "proFeatures": "Proに含まれるもの",
       "unlimitedClasses": "無制限のクラス",
@@ -16573,12 +16573,12 @@ const ja = {
       "perMonth": "/月",
       "autoRenew": "毎月自動更新されます。いつでも解約できます。",
       "upgradeNow": "今すぐProにアップグレード",
-      "startTrial": "14日間の無料トライアルを開始",
-      "trialOfferTitle": "Teacher Proを14日間無料で試す",
-      "trialOfferBody": "クラスもレポートも無制限。開始にはカードの登録が必要です。14日間無料、解約しなければその後は月額9ドル。",
-      "trialCtaSubtext": "開始にはカードの登録が必要です。14日間無料、解約しなければその後は月額9ドル。",
+      "startTrial": "7日間の無料トライアルを開始",
+      "trialOfferTitle": "Teacher Proを7日間無料で試す",
+      "trialOfferBody": "クラスもレポートも無制限。開始にはカードの登録が必要です。7日間無料、解約しなければその後は月額9ドル。",
+      "trialCtaSubtext": "開始にはカードの登録が必要です。7日間無料、解約しなければその後は月額9ドル。",
       "trialEndedTitle": "Proの無料体験が終了しました。クラスはそのまま残ります。",
-      "trialEndedBody": "無料プランでも全クラスで遊べます。Proなら月$9でクラス数無制限と印刷用レポートが戻ります。新しい無料体験ではありません。",
+      "trialEndedBody": "クラス、生徒、レポートは保存されています。Teacher Pro（月額9ドル）で、すべてがまた使えます。新しい無料体験ではありません。",
       "trialEndedCta": "Proを続ける（月額9ドル）",
       "trialReactivateCta": "再有効化",
       "trialLifecycleTitle": "Teacher Proトライアル残り{count}日",
@@ -16626,8 +16626,8 @@ const ja = {
       "pendingCheckoutTitle": "Teacher Proの登録を完了しましょう",
       "pendingCheckoutBody": "Teacher Proのお手続きが途中で中断されています。続きから完了して、無制限のクラスと印刷用レポートを利用しましょう。",
       "pendingCheckoutCta": "手続きを再開する",
-      "pendingCheckoutTrialTitle": "14日間の無料トライアルの開始を完了しましょう",
-      "pendingCheckoutTrialBody": "今日は$0。カードが必要です。いつでも解約でき、課金の前日にメールします。",
+      "pendingCheckoutTrialTitle": "7日間の無料トライアルの開始を完了しましょう",
+      "pendingCheckoutTrialBody": "今日は$0。カードが必要です。7日後からは解約するまで月額9ドルです。課金の前日にメールします。",
       "pendingCheckoutTrialCta": "無料トライアルを再開",
       "pendingCheckoutClassLine": "クラスには{count}人の生徒がいます。無料は{limit}人までです。",
       "checkoutAbandonPrompt": "何が止まりましたか？",
@@ -16649,7 +16649,7 @@ const ja = {
       "upgradePricingReassure": "いつでも解約できます。クラス、レッスン、生徒データは常に安全です。",
       "pricePerDay": "1日あたり約$0.30",
       "everythingInFree": "無料プランのすべてに加えて：",
-      "freeStartNote": "ふつうのクラスならそのまま使えます。最大3クラス、各クラス50人まで。Proはクラス数が増えたときや、レポートが必要なときに。",
+      "freeStartNote": "実際のクラスで試せます。7日間無料、カードの登録が必要で、その後は月額9ドル。生徒はいつでも無料です。",
       "proCtaSubtext": "30秒で設定 · いつでも解約可能",
       "trustCancel": "いつでも解約、契約の縛りなし",
       "trustDataSafe": "データは安全に保たれます",
@@ -16668,7 +16668,7 @@ const ja = {
       "faqAutoRenew": "自動的に請求されますか？",
       "faqAutoRenewAnswer": "はい、サブスクリプションは毎月更新されます。更新前にリマインダーメールが届きます。いつでも解約して今後の請求を停止できます。",
       "faqDataLoss": "解約するとデータは失われますか？",
-      "faqDataLossAnswer": "いいえ。解約しても、クラス、レッスン、生徒データは安全に保たれます。無料プランの上限（3クラス、1クラスあたり50人）に戻るだけです。",
+      "faqDataLossAnswer": "いいえ。解約しても、クラス、レッスン、生徒データは保存されます。Teacher Proはいつでも再開でき、そのままの状態でまた使えます。",
       "legalNote": "アップグレードすると、利用規約に同意し、返金ポリシーを理解したものとみなされます。",
       "refundPolicy": "返金ポリシー",
       "renewsOn": "次回の更新",
@@ -16790,7 +16790,7 @@ const ja = {
       },
       "studentCap": "生徒 {{count}} / {{limit}} 人",
       "studentCapActive": "アクティブな生徒 {{count}}人",
-      "capTrialCta": "Proを14日間無料で試す",
+      "capTrialCta": "Proを7日間無料で試す",
       "studentCapHeadsUpFull": "アクティブな名簿がいっぱいです。ライブゲーム中は新しい生徒も参加できます。",
       "studentCapHeadsUpOver": "ライブゲーム中に無料枠を超えて{{over}}人が参加しました。新しい生徒はライブゲーム中のみ参加できます。",
       "studentCapHeadsUpCeiling": "Proにすると新しい生徒が参加できます。14日間プレイしていない過去の席はもう数えません。",
@@ -17938,7 +17938,7 @@ const ja = {
       "forTeachers": "先生向け / 英語を学ぶ",
       "eslBody": "授業を回す、あるいは遊びながら英語を学ぶなら、ESL単語ゲームのページへ。教師主導のラウンド、6つの辞書、生徒アカウントは不要です。",
       "eslLink": "教室向けESL単語ゲーム",
-      "teachersBody": "先生と英語学習者向け。無料の教室ゲーム、テーマ別リスト、プロジェクターで回すクラス全体の盤です。",
+      "teachersBody": "先生と英語学習者向け。教室で遊ぶ単語ゲーム、テーマ別リスト、プロジェクターで回すクラス全体の盤です。",
       "hubLink": "教育ハブ",
       "elementaryLink": "小学校向け英語ゲーム"
     },
@@ -18889,6 +18889,7 @@ const ja = {
       "missingRequirements": "必要項目が足りません",
       "startFailed": "ゲームを開始できませんでした。もう一度お試しください。",
       "gameEnded": "そのゲームはすでに終了しています。もう一度試すと、新しいコードが発行されます。",
+      "cardRequired": "クラスでゲームをするには、無料期間を始めてください。",
       "tooFast": "少し待ってから、もう一度お試しください。",
       "more": "さらに表示",
       "multiLessonHelp": "レッスンを組み合わせて出題に変化をつける",
@@ -18947,7 +18948,7 @@ const ja = {
       "badge_teacher": "先生",
       "badge_student": "クラス",
       "badge_promo": "クラスモード",
-      "promo_title": "LexiClash で授業を、無料で",
+      "promo_title": "クラスで LexiClash を遊ぼう",
       "promo_subtitle": "クラスで単語ゲーム。自分の単語リストを作り、誰がつまずいているかも分かります。",
       "promo_cta": "クラスモードを見る",
       "promo_line": "先生：クラスで遊べるライブゲームと単語リスト。生徒：コードで参加。",
@@ -18962,9 +18963,9 @@ const ja = {
     },
     "landing": {
       "pro": {
-        "title": "無料プランでゲームを。Teacher Proで学びの成果を。",
+        "title": "クラスで遊ぶ。学びの成果は Teacher Pro で見える。",
         "subtitle": "1回のゲームのあとに、つまずいた生徒、もう一度教えたい単語、間違いから作る練習がわかります。",
-        "comparisonAlt": "無料プランと Teacher Pro の比較",
+        "comparisonAlt": "鍵のかかった2つの教室と、Teacher Proで開いた4つの教室",
         "freeTier": "無料",
         "perMonth": "/月",
         "classLimit": "クラス {count} つまで",
@@ -18972,21 +18973,21 @@ const ja = {
         "noAds": "生徒には広告なし",
         "customLists": "自分だけの単語リスト",
         "duels": "リアルタイムの単語バトル",
-        "freeForever": "無料プランに期限はなく、カードも不要です。",
+        "freeForever": "新しい先生はカード登録で7日間無料、その後は月$9です。生徒はいつでも無料で遊べます。",
         "proTier": "Teacher Pro",
         "everythingInFree": "無料プランの全機能",
         "classLimitPro": "クラス数は無制限",
         "studentLimitPro": "クラスの人数制限なし",
         "analytics": "生徒ごとの学習進捗分析",
         "chooseNow": "Teacher Pro を始める",
-        "whyNow": "まずは無料で。1クラス {count} 人では足りなくなったときが Pro の出番です。"
+        "whyNow": "まずは7日間無料で。ライブゲームには{count}人の生徒が参加でき、クラス数に上限はありません。"
       },
       "duelTeaser": {
         "cta": "友達に挑戦",
         "headline": "ワードデュエル",
         "subtext": "リアルタイムで友達とバトル"
       },
-      "freeAccess": "先生も生徒も無料",
+      "freeAccess": "7日間無料",
       "resourcesAriaLabel": "教育リソース",
       "goToDashboard": "ダッシュボードへ",
       "premium": "プレミアム",
@@ -19013,10 +19014,10 @@ const ja = {
       "hero": {
         "eyebrow": "英語・ヘブライ語・スウェーデン語・日本語・スペイン語・ロシア語に対応",
         "h1": "教室向けの語彙ゲーム。生徒のログイン不要。",
-        "sub": "自分の単語リストで遊べる、クラス全体のマルチプレイ単語ゲーム。アカウント不要、広告なし、ダウンロード不要で、どのブラウザでもプレイ可能。{count}言語にネイティブ対応。先生は無料の基本プランを利用でき、Teacher Proは月$9でクラスと生徒数が無制限になります。",
+        "sub": "自分の単語リストで遊べる、クラス全体のマルチプレイ単語ゲーム。生徒のアカウント不要、広告なし、ダウンロード不要で、どのブラウザでもプレイ可能。{count}言語にネイティブ対応。先生はカード登録で7日間無料、その後のTeacher Proは解約するまで月$9です。",
         "cta_primary": "先生アクセスを申請する",
         "cta_secondary": "デモを見る",
-        "cta_note": "無料プランで開始 • すぐに使えます",
+        "cta_note": "カード登録で7日間無料、その後は月$9 • いつでも解約できます",
         "cta_schools": "学校または学区のご担当者様はこちら →"
       },
       "mock": {
@@ -19105,7 +19106,7 @@ const ja = {
           "live_multiplayer": "リアルタイム対戦ゲーム",
           "brain_training": "脳トレドリル搭載",
           "game_variety": "6つ以上のモード",
-          "free_for_teachers": "先生向け無料基本プラン"
+          "free_for_teachers": "生徒はいつでも無料"
         }
       },
       "trust": {
@@ -19118,11 +19119,11 @@ const ja = {
         "title": "よくある質問",
         "q1": {
           "q": "先生のアクセスはどう取得しますか？",
-          "a": "/education/access の短いフォームに記入するだけ。送信した瞬間にアクセスが有効になり、ダッシュボードがすぐ開きます。"
+          "a": "/education/access の短いフォームに記入するだけ。サンプルのクラスゲームはすぐに遊べます。ご自分のクラスで使うときにカードを登録します。"
         },
         "q2": {
           "q": "無料プランはありますか？",
-          "a": "はい。認定教師向けの無料基本プランがあります：最大3クラス、各クラス50人まで、生徒への広告なし。Teacher Pro（月$9）ではクラス数もクラスあたりの人数も無制限になります。ライブゲームはどのプランでも最大50人まで参加できます。"
+          "a": "無料プランはありませんが、無料体験があります。カードを登録すると、クラスで7日間すべての機能を使えます。最初の請求の前日にメールでお知らせします。その後のTeacher Proは解約するまで月$9で、クラス数は無制限、ライブゲームには最大50人の生徒が参加できます。生徒はいつでも無料で、広告もありません。"
         },
         "q3": {
           "q": "本当にヘブライ語・日本語・スウェーデン語・スペイン語に対応していますか？",
@@ -19156,7 +19157,7 @@ const ja = {
       },
       "teacherLeadCta": {
         "title": "先生ですか？",
-        "body": "LexiClash には先生向けの無料基本プランがあります。Proにアップグレードするとクラスが無制限になります。",
+        "body": "先生はクラスで7日間無料、その後は月$9です。カードの登録が必要で、いつでも解約できます。",
         "button": "先生アクセスを取得"
       },
       "districtCta": {
@@ -19245,160 +19246,160 @@ const ja = {
     },
     "vsKahoot": {
       "goLimit": {
-        "eyebrow": "無料枠の人数：正直な比較",
-        "title": "Kahoot! Go Free: 表は40。同じページのFAQは10。LexiClash: 明確な50。",
-        "lede": "kahoot.com/schools/plans の Go Free 列は Participant limit 40 と書き、同じページの FAQ “What are the participant limits per game?” は Go up to 10 と答えます。LexiClash は無料クラス上限を50人の1つだけ公開しているので、参加コードとプランページが一致します。",
+        "eyebrow": "参加人数の上限：正直な比較",
+        "title": "Kahoot! Go Free: 表は40。同じページのFAQは10。LexiClash: ライブゲームは50人まで、7日間無料、その後は月$9。",
+        "lede": "kahoot.com/schools/plans の Go Free 列は Participant limit 40 と書き、同じページの FAQ “What are the participant limits per game?” は Go up to 10 と答えます。LexiClash が公開するライブゲームの上限は50人の1つだけです。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
         "kahootTitle": "Kahoot! Go Free：表40 vs FAQ 10",
         "kahootBody": "プラン表: Participant limit 40。同じページのFAQ: Go up to 10 participants per game。ホスト前にどちらの無料上限が効くか分かりません。",
-        "lexiTitle": "LexiClash：明確な無料クラス上限",
-        "lexiBody": "無料枠: クラスあたり最大50人（3クラス）。公開数字は1つで、表とFAQの食い違いなし。",
+        "lexiTitle": "LexiClash：上限は明確に50人",
+        "lexiBody": "ライブゲームに最大50人。公開数字は1つで、表とFAQの食い違いなし。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Kahoot学校向けプラン:",
         "citeLabel": "kahoot.com/schools/plans",
         "citeSuffix": " — 表 Participant limit 40; FAQ “What are the participant limits per game?” Go up to 10.",
-        "cta": "明確な無料50席でクラス全体をホスト"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsWayground": {
       "starterLimit": {
-        "eyebrow": "無料プランのライブラリ：正直な比較",
-        "title": "Wayground Basic: 保存できるアクティビティは最大20。LexiClash: 無料の教室向け語彙ゲームに20件の上限なし。",
-        "lede": "Wayground のプラン表は “20 max” のアクティビティ保存数、Starter のヘルプ（2026年5月12日更新）は “Store up to 20 resources.” と記載。LexiClash の無料クラス語彙ゲームに、20リソースのライブラリ上限はありません。",
+        "eyebrow": "ライブラリの上限：正直な比較",
+        "title": "Wayground Basic: 保存できるアクティビティは最大20。LexiClash: 20件の上限なし、7日間無料のあと月$9。",
+        "lede": "Wayground のプラン表は “20 max” のアクティビティ保存数、Starter のヘルプ（2026年5月12日更新）は “Store up to 20 resources.” と記載。LexiClash に20リソースのライブラリ上限はありません。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
         "waygroundTitle": "Wayground Basic：最大20",
         "waygroundBody": "Basic / Starter: Unlimited activity storage → 20 max。20件に達すると、新しく作る前にアーカイブかアップグレードが必要です。再指導セットが必要なクラスでも同じです。",
-        "lexiTitle": "LexiClash：無料の教室向け語彙ゲーム",
-        "lexiBody": "取りこぼしは reteach Live へのディープリンクになります。無料のクラスループに20アクティビティのライブラリ上限はありません。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "取りこぼしは reteach Live へのディープリンクになります。20アクティビティのライブラリ上限はありません。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "根拠:",
         "citePlansLabel": "wayground.com/home/plans (“20 max”)",
         "citeHelpLabel": "help.wayground.com Starter (Updated 12 May 2026)",
         "citeSuffix": " — “20 activity limit: Store up to 20 resources”.",
-        "cta": "20リソース上限なしで教室 vocab を開始"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsGimkit": {
       "proExclusiveModes": {
-        "eyebrow": "正直な比較：無料プランのPro Exclusiveモード",
-        "title": "Gimkit Basic：Pro Exclusiveモードは5名まで。LexiClash：クラス全員で無料の語彙ゲーム。",
-        "lede": "Gimkitのヘルプ（プレイヤー上限）によると、Gimkit BasicメンバーのPro Exclusiveモードは5名まで。LexiClashの無料語彙ゲームなら、5席の枠に縛られずクラス全員（最大50人）で遊べます。",
+        "eyebrow": "人数制限と料金：正直な比較",
+        "title": "Gimkit Basic：Pro Exclusiveモードは5名まで。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "Gimkitのヘルプ（プレイヤー上限）によると、Gimkit BasicメンバーのPro Exclusiveモードは5名まで。LexiClashなら、5席の枠に縛られず最大50人でライブゲームを遊べます。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
         "gimkitTitle": "Gimkit Basic：Pro Exclusiveモードは5名まで",
         "gimkitBody": "注目モード：Basicで無制限。Pro Exclusiveモード：アップグレードするまで5名まで。クラス全員でそのモードを使いたくても同じです。",
-        "lexiTitle": "LexiClash：クラス全員で無料の語彙ゲーム",
-        "lexiBody": "無料プラン：語彙ゲームはクラスあたり最大50人。公開している上限はこれだけで、5席に縮むモードはありません。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "ライブの単語ゲームに最大50人。公開している上限はこれだけで、5席に縮むモードはありません。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Gimkit help:",
         "citePlayerMaximumsLabel": "Player maximums (Pro Exclusive → 5 on Basic)",
         "citeProFaqLabel": "Gimkit Pro FAQ",
         "citeSuffix": " — Pro Exclusive modes limited to 5 players for Gimkit Basic members.",
-        "cta": "無料で最大50人。クラス全員で語彙ゲームを始めよう"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsMentimeter": {
       "free50": {
-        "eyebrow": "無料枠の上限：正直な比較",
-        "title": "Mentimeter Free: 月50プレイヤー参加。LexiClash: クラス全体無料（50）+ miss→reteach Live。",
-        "lede": "Mentimeterのヘルプは月あたり最大50プレイヤー参加と公開し、料金表は Participants per month: 50 と記載。カウンターはアカウント作成日にリセットされ、50超の1回のプレゼンには8時間の猶予があります。無料マーケ文言は Unlimited participants once per month。LexiClash無料は最大50人のクラス全体と miss-gap → reteach Live を提供します。",
+        "eyebrow": "上限と料金：正直な比較",
+        "title": "Mentimeter Free: 月50プレイヤー参加。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "Mentimeterのヘルプは月あたり最大50プレイヤー参加と公開し、料金表は Participants per month: 50 と記載。カウンターはアカウント作成日にリセットされ、50超の1回のプレゼンには8時間の猶予があります。無料マーケ文言は Unlimited participants once per month。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "mentiTitle": "Mentimeter Free（無料）— 公開上限",
         "mentiBody": "Help: 月50プレイヤー参加。料金表 Free: Participants per month: 50。アカウント作成日にリセット。50超の1回は8時間猶予。",
-        "lexiTitle": "LexiClash：クラス全体無料 + miss→Live",
-        "lexiBody": "無料枠: クラスあたり最大50人の語彙ゲームに加え、miss-gap → reteach Live。明確な無料座席上限はひとつ。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。月ごとの参加者カウンターはありません。",
         "citePrefix": "Mentimeter:",
         "citeHelpLabel": "Help — Free account（月50）",
         "citePlansLabel": "plans?view=standard（表: 50）",
         "citeSuffix": " — 月50プレイヤー参加; アカウント作成日にリセット; 8時間猶予。",
-        "cta": "明確な50席の無料枠でクラス全体の語彙ゲームをホスト"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsWooclap": {
       "starter5": {
-        "eyebrow": "無料枠の上限：正直な比較",
-        "title": "Wooclap Starter: アクティブ設問5 / 30日。LexiClash: アクティブ設問メーターなしの無料クラスルーム。",
-        "lede": "Wooclapヘルプ（2026年6月2日）は Starter 無料で最大5のアクティブ設問、30日で5超はアップグレードと公開。アクティブ＝ユニーク参加者からの3+回答。料金ページは 5 questions per month と Unlimited participants（最大1000）。LexiClash無料にアクティブ設問メーターはありません。",
+        "eyebrow": "上限と料金：正直な比較",
+        "title": "Wooclap Starter: アクティブ設問5 / 30日。LexiClash: アクティブ設問メーターなし、7日間無料のあと月$9。",
+        "lede": "Wooclapヘルプ（2026年6月2日）は Starter 無料で最大5のアクティブ設問、30日で5超はアップグレードと公開。アクティブ＝ユニーク参加者からの3+回答。料金ページは 5 questions per month と Unlimited participants（最大1000）。LexiClashにアクティブ設問メーターはありません。クラス向け機能は有料で、カード登録で7日間無料、その後は月$9です。",
         "wooTitle": "Wooclap Starter（無料）— 公開上限",
         "wooBody": "Help: 最大5アクティブ設問; 30日で5超→アップグレード。アクティブ＝ユニーク参加者3+回答。Pricing: 5 questions per month; Unlimited participants; 最大1000。",
-        "lexiTitle": "LexiClash：アクティブ設問メーターなしの無料クラス",
-        "lexiBody": "5アクティブ/30日の設問クォータなしで無料クラス語彙プレイ。設問クォータの正直な比較であり、参加者上限の争いではありません。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "5アクティブ/30日の設問クォータなしのクラス語彙ゲーム。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Wooclap:",
         "citeHelpLabel": "Help — pricing（5アクティブ / 30d）",
         "citePlansLabel": "pricing-education（5 questions/month）",
         "citeSuffix": " — Starter: アクティブ設問5 / 30日; アクティブ＝ユニーク3+回答; 最大1000参加者。",
-        "cta": "アクティブ設問メーターなしでクラス全体の無料語彙ゲームをホスト"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsSocrative": {
       "freeTier": {
-        "eyebrow": "無料枠の上限：正直な比較",
-        "title": "Socrative Free: 5 Quizzes / 1 Room / 50人。LexiClash: クラス全体無料（50）+ miss→reteach Live。",
-        "lede": "Socrativeの料金は Free: 5 Quizzes・1 Room・50人/アクティビティ。Wayground Basic 20 max とは別。LexiClash無料はクラス最大50 + miss→Live。",
+        "eyebrow": "上限と料金：正直な比較",
+        "title": "Socrative Free: 5 Quizzes / 1 Room / 50人。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "Socrativeの料金は Free: 5 Quizzes・1 Room・50人/アクティビティ（レポート履歴は30日間）。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "socTitle": "Socrative Free：公開上限",
         "socBody": "Pricing Free: 5 Quizzes · 1 Room · 50人/アクティビティ · 30日レポート。",
-        "lexiTitle": "LexiClash：クラス全体無料 + miss→Live",
-        "lexiBody": "無料: クラス最大50人の語彙ゲーム + miss-gap → reteach Live。5クイズ/1ルーム上限なし。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。5クイズ/1ルームの上限なし。",
         "citePrefix": "Socrative:",
         "citePlansLabel": "socrative.com/pricing (Free: 5 / 1 / 50)",
         "citeHelpLabel": "Help — choosing the right plan",
         "citeSuffix": " — Free: 5 Quizzes · 1 Room · 50人/アクティビティ。",
-        "cta": "明確な50席の無料枠でクラス全体の語彙ゲームをホスト"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsClassPoint": {
       "basicFree": {
-        "eyebrow": "無料枠の上限：正直な比較",
-        "title": "ClassPoint Basic Free: Max-25-class-size / PPTあたり5問。LexiClash: クラス全体無料（50）+ miss→reteach Live。",
-        "lede": "ClassPointの料金は Basic Free: Max-25-class-size・PPTあたり5問・5種の質問・3つのDraggable・保存クラス3。Socrative Free 5/1/50とは別。LexiClash無料はクラス最大50 + miss→Live。",
+        "eyebrow": "上限と料金：正直な比較",
+        "title": "ClassPoint Basic Free: Max-25-class-size / PPTあたり5問。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "ClassPointの料金は Basic Free: Max-25-class-size・PPTあたり5問・5種の質問・3つのDraggable・保存クラス3。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "cpTitle": "ClassPoint Basic Free：公開上限",
         "cpBody": "Pricing Basic Free: Max-25-class-size · 5 Questions/PPT · 5 types · 3 Draggable · 3 saved classes。",
-        "lexiTitle": "LexiClash：クラス全体無料 + miss→Live",
-        "lexiBody": "無料: クラス最大50人の語彙ゲーム + miss-gap → reteach Live。Max-25 / 5問/PPT上限なし。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。Max-25 / 5問/PPTの上限なし。",
         "citePrefix": "ClassPoint:",
         "citePlansLabel": "classpoint.io/pricing (Basic Free: 25 / 5 Q)",
         "citeSchoolsLabel": "Schools & districts (Premium contrast)",
         "citeSuffix": " — Basic Free: Max-25-class-size · 5 Questions per PPT。",
-        "cta": "明確な50席の無料枠でクラス全体の語彙ゲームをホスト"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsPearDeck": {
       "teacherFree": {
         "eyebrow": "記名レスポンスの正直な比較：Free vs Premium",
         "title": "Pear Deck Teacher Free: 匿名プロジェクター；名前はスプレッドシート書き出し。LexiClash: クラス名簿 + 記名フィードバック。",
-        "lede": "Pear Deck Teacher Freeは無制限Sessions/参加者・匿名プロジェクター。Freeで名前を知る方法はスプレッドシート書き出しまたはFlashcard Factory hoverのみ。Premium Teacher Dashboardは名前表示・hide/block・Drawing/Draggable・Reflect & Review・Teacher Feedback。LexiClash無料は最大50 + 名簿/記名フィードバック。",
+        "lede": "Pear Deck Teacher Freeは無制限Sessions/参加者・匿名プロジェクター。Freeで名前を知る方法はスプレッドシート書き出しまたはFlashcard Factory hoverのみ。Premium Teacher Dashboardは名前表示・hide/block・Drawing/Draggable・Reflect & Review・Teacher Feedback。LexiClashにクラス向けの無料プランはありません。名簿と記名フィードバックはTeacher Proに含まれ、カード登録で7日間無料、その後は月$9です。",
         "pdTitle": "Pear Deck Teacher Free：記名の上限",
         "pdBody": "無制限Sessions + 参加者 · 匿名プロジェクター · 名前はスプレッドシート/Flashcard Factory hoverのみ。Premium: 記名Teacher Dashboard、hide/block、Drawing/Draggable、Reflect & Review、Teacher Feedback。",
-        "lexiTitle": "LexiClash：クラス名簿 + 記名フィードバック（無料）",
-        "lexiBody": "無料: クラス最大50人の語彙ゲーム + 名簿/記名フィードバック + miss-gap → reteach Live。記名のためのPremiumゲートなし。",
+        "lexiTitle": "LexiClash：クラス名簿 + 記名フィードバック",
+        "lexiBody": "ライブの単語ゲームに最大50人。名簿、記名フィードバック、miss-gap → reteach Live 付き。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Pear Deck:",
         "citePlansLabel": "peardeck.com/pricing (Teacher Free vs Premium)",
         "citeHelpLabel": "Handling Inappropriate Responses (Free export / Premium Dashboard)",
         "citeSuffix": " — Teacher Free: 匿名プロジェクター；名前はスプレッドシート。",
-        "cta": "名簿 + 記名フィードバック付きでクラス全体の語彙ゲームをホスト（明確な50席無料枠）"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsPadlet": {
       "neonFree": {
         "eyebrow": "Neon Freeの正直な比較：3 padlets + 20MB",
-        "title": "Padlet Neon Free: 有効パッドレット3つ + ファイル20MB。LexiClash: クラス全体の無料語彙（50）、3ボード上限なし。",
-        "lede": "Padlet Neon Freeは有効パッドレット3つとファイルあたり20MB上限（1ユーザー、動画2分/音声5分）。Platinumは無制限パッドレット+500MB。LexiClash無料は最大50人の語彙ゲーム + miss-gap → reteach Live。Neon Freeの3ボード上限はありません。",
+        "title": "Padlet Neon Free: 有効パッドレット3つ + ファイル20MB。LexiClash: 3ボード上限なし、7日間無料のあと月$9。",
+        "lede": "Padlet Neon Freeは有効パッドレット3つとファイルあたり20MB上限（1ユーザー、動画2分/音声5分）。Platinumは無制限パッドレット+500MB。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "padletTitle": "Padlet Neon Free：ボード数とアップロード上限",
         "padletBody": "有効パッドレット3つ · ファイル20MB · 1ユーザー · 動画2分/音声5分。Platinum: 無制限パッドレット + 500MB。",
-        "lexiTitle": "LexiClash：3ボード上限なしのクラス全体無料語彙",
-        "lexiBody": "無料: クラス最大50人の語彙ゲーム + miss-gap → reteach Live。Neon Freeの有効3パッドレット/20MBゲートなし。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。3ボード/20MBの制限なし。",
         "citePrefix": "Padlet:",
         "citeHelpLabel": "padlet.help …/is-it-free (Neon Free: 3 padlets + 20MB)",
         "citeSubsLabel": "padlet.com/site/subscriptions (Free vs Platinum)",
         "citeSuffix": " — Neon Free: 有効パッドレット3つ + ファイル20MB。",
-        "cta": "3ボード上限なしでクラス全体の語彙ゲームをホスト（明確な50席無料枠）"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsNearpod": {
       "silverFree": {
-        "eyebrow": "無料枠の上限：正直な比較",
-        "title": "Nearpod Silver: レッスンあたり40プレイヤー参加 + 300 MB。LexiClash: クラス全体無料（50）+ miss→reteach Live。",
-        "lede": "Nearpodの料金ページは、Silver無料でレッスンあたり40プレイヤー参加・300 MBストレージ（Gold 75 / Platinum 90 / School·District 250）と公開しています。LexiClash無料は最大50人のクラス全体と miss-gap → reteach Live を提供します。",
+        "eyebrow": "上限と料金：正直な比較",
+        "title": "Nearpod Silver: レッスンあたり40プレイヤー参加 + 300 MB。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "Nearpodの料金ページは、Silver無料でレッスンあたり40プレイヤー参加・300 MBストレージ（Gold 75 / Platinum 90 / School·District 250）と公開しています。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "nearpodTitle": "Nearpod Silver（無料）— 公開上限",
         "nearpodBody": "Silver $0: レッスンあたり40プレイヤー参加 + 300 MB。Gold 75 / Platinum 90 / School·District 250。",
-        "lexiTitle": "LexiClash：クラス全体無料 + miss→Live",
-        "lexiBody": "無料枠: クラスあたり最大50人の語彙ゲームに加え、miss-gap → reteach Live。明確な無料座席上限はひとつ。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。300 MBのストレージ上限はありません。",
         "citePrefix": "Nearpod pricing:",
         "citePricingLabel": "nearpod.com/pricing（Silver $0）",
         "citeSuffix": " — Silver 40参加 + 300 MB; Gold 75; Platinum 90; School/District 250。",
-        "cta": "明確な50席の無料枠でクラス全体の語彙ゲームをホスト"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "vsBlooket": {
@@ -19416,19 +19417,19 @@ const ja = {
         "cta": "セットを作り直さずに miss-gap → Live を試す"
       },
       "freeTier": {
-        "eyebrow": "無料枠の上限：正直な比較",
-        "title": "Blooket Starter: ライブ最大60プレイヤー + 宿題14日。LexiClash: クラス全体無料（50）+ miss→reteach Live。",
-        "lede": "Blooketのヘルプとアップグレードページは、Starter無料でライブ最大60プレイヤー・宿題期限最大14日（Plusは300プレイヤー / 365日）と公開しています。LexiClash無料は最大50人のクラス全体と miss-gap → reteach Live を提供します。",
+        "eyebrow": "上限と料金：正直な比較",
+        "title": "Blooket Starter: ライブ最大60プレイヤー + 宿題14日。LexiClash: ライブゲームは50人まで、7日間無料のあと月$9。",
+        "lede": "Blooketのヘルプとアップグレードページは、Starter無料でライブ最大60プレイヤー・宿題期限最大14日（Plusは300プレイヤー / 365日）と公開しています。LexiClashにクラス向けの無料プランはありません。カード登録で7日間無料、その後は月$9です。ライブゲームには最大50人が参加でき、miss-gap → reteach Live も使えます。",
         "blooketTitle": "Blooket Starter（無料）— 公開上限",
         "blooketBody": "無料ライブは最大60プレイヤー。Plusは最大300プレイヤー。宿題期限はStarter最大14日、Plus最大365日。",
-        "lexiTitle": "LexiClash：クラス全体無料 + miss→Live",
-        "lexiBody": "無料枠: クラスあたり最大50人の語彙ゲームに加え、miss-gap → reteach Live。明確な無料座席上限はひとつ。",
+        "lexiTitle": "LexiClash：7日間無料、その後は月$9",
+        "lexiBody": "ライブの単語ゲームに最大50人、さらに miss-gap → reteach Live。カード登録で7日間無料、その後は月$9。",
         "citePrefix": "Blooket help / upgrade:",
         "citeIsFreeLabel": "Is Blooket Free?（無料≤60）",
         "citePlusLabel": "Blooket Plus Features（300 / 365d）",
         "citeUpgradeLabel": "Upgrade（Starter vs Plus）",
         "citeSuffix": " — Starter ≤60ライブ + 宿題≤14d; Plus ≤300 + ≤365d。",
-        "cta": "明確な50席の無料枠でクラス全体の語彙ゲームをホスト"
+        "cta": "最大50人でクラスゲーム：7日間無料、その後は月$9"
       }
     },
     "practice": {
@@ -19905,10 +19906,10 @@ const ja = {
       }
     },
     "access": {
-      "h1": "無料の先生アカウントを作成",
+      "h1": "先生アカウントを作成",
       "lede": "Googleかメールで登録し、アドレスを確認して、2つの簡単な質問に答えるだけ。審査待ちなしで、すぐに使えます。",
       "redirect_title": "そのページには教師アクセスが必要です",
-      "redirect_body": "{{dest}}へ移動しようとしていました。下で無料の先生アカウントを作ると開けます — 先生はすぐに使えます。",
+      "redirect_body": "{{dest}}へ移動しようとしていました。下で先生アカウントを作ると開けます。先生はすぐに使えます。",
       "redirect_dest_fallback": "教室ツール",
       "redirect_chip": "{{dest}}を開こうとしていました",
       "full_name": "お名前",
@@ -19971,12 +19972,12 @@ const ja = {
       "auth_required_cta": "メールで登録",
       "auth_signin_cta": "アカウントをお持ちの方はログイン",
       "trust_instant": "すぐに使えます。審査待ちなし",
-      "trust_free": "教師向け無料プラン、期限なし",
+      "trust_free": "クラスで7日間無料、その後は月$9",
       "trust_nologins": "生徒のログインも設定も不要",
-      "cta_micro": "所要60秒 · クレジットカード不要",
-      "trust_code": "1分足らずで参加コードが手に入ります",
+      "cta_micro": "所要60秒 · カードはクラスで遊ぶときだけ",
+      "trust_code": "まずはカードなしでサンプルゲームを体験",
       "tile_a": "A",
-      "plans_compare": "無料：50人までのクラスを3つ、全ライブモード、独自の単語リスト。Pro：クラス数無制限、PDF・CSVレポート、宿題ツール。",
+      "plans_compare": "サンプルゲーム：カード不要。Teacher Pro：7日間無料、その後は月$9。クラス数無制限、全ライブモード、独自の単語リスト、PDF・CSVレポート、宿題ツール。",
       "nav_play": "プレイ",
       "see_how": "先に見てみませんか？ライブプレビューを試す",
       "nav_pricing": "料金",
@@ -20007,14 +20008,14 @@ const ja = {
       "school_placeholder": "学校、学習塾、ホームスクールなど",
       "next": {
         "step1_title": "アカウントを作成",
-        "step1_body": "Googleかメールで。クレジットカード不要。",
+        "step1_body": "Googleかメールで。この手順ではカード不要。",
         "step2_title": "確認＋2つの質問",
         "step2_body": "メールのリンクを押して、役割とLexiClashの使い方を教えてください。その場でアクセスできます。",
         "step3_title": "クラスを作ってコードを共有",
-        "step3_body": "単語リストを追加してゲームを開始。生徒はどのブラウザからでも参加できます。"
+        "step3_body": "7日間の無料期間を始めて、単語リストを追加。生徒はどのブラウザからでも参加できます。"
       },
       "pro_title": "Teacher Proをご希望ですか？",
-      "pro_body": "月額{price}、{days}日間の無料体験",
+      "pro_body": "カード登録で{days}日間無料、その後は月額{price}",
       "pro_cta": "Teacher Proを見る",
       "regular_game_title": "先生以外の方へ",
       "regular_game_body": "LexiClashは誰でも無料で遊べます。まずはゲームで遊んでみて、教室機能が必要になったときに戻ってきてください。",
@@ -20072,7 +20073,7 @@ const ja = {
         "submit_error": "エラーが発生しました。もう一度お試しください。",
         "rate_limited": "送信が多すぎます。24時間後にもう一度お試しください。",
         "success_title": "ありがとうございます。確認しました",
-        "success_body": "1〜2営業日以内にトライアルアクセスを確認し、学校プランの詳細をご連絡します。それまでもクラスでLexiClashを無料でご利用いただけます。",
+        "success_body": "1〜2営業日以内に、学校プランの詳細をメールでお送りします。それまでの間も、通常のLexiClashのゲームは誰でも無料で遊べます。",
         "class_size": "クラス人数",
         "teachers": "Proが必要な教員は何名ですか？",
         "privacy_note": "この情報は学校向け機能についてのご連絡にのみ使用します。スパムメールはお送りしません。"
@@ -20085,7 +20086,7 @@ const ja = {
         "name": "Teacher Pro",
         "interval": "/月",
         "blurb": "1人の教員向けに、すべてのレポート、取りこぼし宿題、再指導ツール。",
-        "cta": "14日間の無料トライアルを開始"
+        "cta": "7日間の無料トライアルを開始"
       },
       "school": {
         "name": "学校・学科",
@@ -21034,7 +21035,7 @@ const ja = {
     "a": {
       "whatIs": "LexiClashは、共有ボード上で友達やAI対戦相手と競い合うマルチプレイヤーワードゲームです。ソロプレイ、デイリーパズルへの挑戦、ヘブライ語・英語・スウェーデン語・日本語でのリアルタイムマルチプレイヤー対戦が楽しめます。",
       "createAccount": "ゲストとしてプレイするか、Googleログインでアカウントを作成できます。アカウントがあれば、進捗の保存、統計の追跡、リーダーボードへの参加、複数デバイスでのプレイが可能です。",
-      "isFree": "はい。LexiClashは完全無料です。シングルプレイヤー、マルチプレイヤー、デイリーチャレンジを含むすべてのゲームモードが無料で利用できます。",
+      "isFree": "はい。シングルプレイ、マルチプレイ、デイリーチャレンジを含め、LexiClashは無料で遊べます。Teacher Proは教室向けの有料プランです。",
       "scoring": "ポイントは単語の長さと文字の値に基づいて付与されます。長い単語はより多くのポイントを獲得できます。Q、Z、Xなどの珍しい文字はより高い値を持ちます。ボード上のすべての単語を見つけるとボーナスポイントが付与されます。",
       "gameModes": "LexiClashには3つのメインモードがあります：(1) シングルプレイヤー：さまざまな難易度でAIと練習、(2) マルチプレイヤー：他のプレイヤーとのリアルタイム対戦、(3) デイリーチャレンジ：世界中のプレイヤーと同じパズルで競争。",
       "dailyChallenge": "毎日UTC午前0時に、世界中のすべてのプレイヤーが挑戦できる新しいパズルが生成されます。1日1回、できるだけ多くの単語を見つけるチャンスがあります。スコアはデイリーリーダーボードに記録されます。",
@@ -23609,8 +23610,8 @@ const ja = {
       "modes": "ライブゲームのモード",
       "assignments": "クラスごとの課題数"
     },
-    "trialLine": "Teacher Pro は最初の{days}日間無料です（先生1人につき1回）。いつでも解約できます。",
-    "modesSub": "プロジェクターで遊ぶモードも、生徒のスマホで遊ぶモードもあります。どのモードも無料で遊べます。不安な生徒のための落ち着いたモードは Pro で使えます。",
+    "trialLine": "Teacher Pro は最初の{days}日間無料です（先生1人につき1回）。カードの登録が必要で、いつでも解約できます。",
+    "modesSub": "プロジェクターで遊ぶモードも、生徒のスマホで遊ぶモードもあります。Teacher Proならすべてのモードが使え、不安な生徒のための落ち着いたモードもあります。",
     "pill": "プロ",
     "mastery": {
       "title": "単語の定着度",
@@ -23753,9 +23754,9 @@ const ja = {
     },
     "plans": {
       "bestFor": "こんな方に",
-      "startFree": "無料で始める",
+      "startFree": "サンプルゲームを試す",
       "createTeacherAccount": "教師アカウントを作る",
-      "freeBestFor": "まずは最初のクラスで試してみたい方。",
+      "freeBestFor": "このプランで登録した先生。",
       "trialBadge": "{days}日間無料",
       "recommended": "おすすめ",
       "howItWorks": "ご利用の流れ",
@@ -23764,7 +23765,7 @@ const ja = {
       "trialCta": "{days}日間の無料体験を始める",
       "buyNowInstead": "今すぐ購入（月{price}）",
       "buyCta": "Teacher Proに登録（月{price}）",
-      "trialNote": "{days}日間無料、その後は月{price}です。",
+      "trialNote": "{days}日間無料、その後は解約するまで月{price}です。",
       "proBestFor": "毎回のゲーム後に誰がつまずいたかを把握し、翌日にはフォローしたい方。",
       "schoolName": "学校・教科単位",
       "schoolTagline": "教員{min}名以上向け",
@@ -23805,15 +23806,15 @@ const ja = {
     },
     "faq": {
       "trialQ": "無料体験はどのような仕組みですか？",
-      "trialA": "Teacher Proを初めて利用するアカウントは最初の{days}日間が無料で、その後は月{price}です。{days}日目までに解約すれば請求は発生しません。無料体験は1アカウントにつき1回です。",
+      "trialA": "カードを登録すると、最初の{days}日間は無料です。その後は解約するまで月{price}です。最初の請求の前日にメールでお知らせします。{days}日目より前に解約すれば、料金はかかりません。無料体験は1アカウントにつき1回です。",
       "cancelQ": "いつでも解約できますか？",
       "cancelA": "はい。このページの「お支払いの管理」から数クリックで解約できます。Proはお支払い済みの期間の終わりまでご利用いただけます。",
       "downgradeQ": "Proをやめるとクラスはどうなりますか？",
-      "downgradeA": "何も削除されません。クラス、単語リスト、生徒の履歴はそのまま残ります。無料プランの上限（{classes}クラス、1クラス{students}人）に戻り、Proのレポートは再登録までロックされます。",
+      "downgradeA": "何も削除されません。クラス、単語リスト、生徒の履歴、レポートは保存されますが、Teacher Proを再開するまで開けません。以前の無料プランから使っている先生は、その上限（{classes}クラス、1クラス{students}人）に戻ります。",
       "playersQ": "一度に何人の生徒がプレイできますか？",
-      "playersA": "どちらのプランでも、1つのライブゲームに最大{players}人まで参加できます。Proではクラス数と各クラスの名簿人数の上限がなくなります。",
+      "playersA": "1つのライブゲームに最大{players}人まで参加できます。Teacher Proなら、クラス数にも各クラスの名簿人数にも上限はありません。",
       "studentsQ": "生徒は料金を払ったり広告を見たりしますか？",
-      "studentsA": "いいえ。どちらのプランでも、生徒は無料で広告なしでプレイできます。",
+      "studentsA": "いいえ。生徒はいつでも無料で、広告も表示されません。",
       "schoolPaysQ": "学校に支払ってもらうことはできますか？",
       "schoolPaysA": "はい。「学校に費用を負担してもらいたい場合」をタップすると、校長先生に送れる依頼文ができます。または「学校向け」タブからチームの見積もりを依頼してください。",
       "schoolPriceQ": "学校向けの料金はありますか？",
@@ -23838,7 +23839,7 @@ const ja = {
       "teacher": "先生向け",
       "school": "学校向け"
     },
-    "compareAll": "無料プランと有料プランを並べて比べる",
+    "compareAll": "プランを並べて比べる",
     "strip": {
       "title": "1回のゲームのあとにProで見えること",
       "lead": "サンプルのクラスデータです。実際のクラスのデータがここに入ります。"
@@ -23914,9 +23915,9 @@ const ja = {
     },
     "checkoutCta": {
       "heading": "Teacher Pro：月{price}",
-      "body": "クラス無制限、分析、印刷できるレポート。無料プランはそのまま：{classes}クラス × {students}人。",
+      "body": "クラス無制限、分析、印刷できるレポート。生徒はいつでも無料です。",
       "cta": "Teacher Proを始める（月{price}）",
-      "note": "いつでも解約できます · 無料プランはそのまま"
+      "note": "いつでも解約できます · クラスは保存されます"
     }
   },
   "eg2Rep": {
@@ -24005,8 +24006,8 @@ const ja = {
       "articlesCount": "{count}件のガイド",
       "faqTitle": "すぐわかるQ&A",
       "ctaTitle": "クラスはワンタップで始められます",
-      "ctaBody": "先生は無料、生徒のアカウントもカードも不要。先生ホームを開いて「ライブ開始」を押すだけ。",
-      "ctaPrimary": "先生ホームを開く（無料）",
+      "ctaBody": "クラスで7日間無料、その後は月$9。カードの登録が必要、生徒のアカウントは不要。先生ホームを開いて「ライブ開始」を押すだけ。",
+      "ctaPrimary": "先生ホームを開く",
       "ctaSecondary": "まずライブゲームを見る",
       "stuckTitle": "それでも解決しない場合は",
       "stuckBody": "何をしようとしていたか教えてください。チームのスタッフが直接お返事します。",
@@ -24054,7 +24055,7 @@ const ja = {
       "tutorial": "チュートリアル",
       "guide": "ガイド",
       "tip": "先生向けのヒント",
-      "pro": "無料プランとPro",
+      "pro": "Teacher Proについて",
       "helpfulQ": "疑問は解決しましたか？",
       "yes": "はい",
       "no": "いまひとつ",
@@ -24066,7 +24067,7 @@ const ja = {
       "eyebrow": "次のステップ",
       "startClass": {
         "title": "今日のクラスで試してみましょう",
-        "body": "先生ホームは無料です。「ライブ開始」を押せば、数秒で参加コードが黒板に。",
+        "body": "先生ホームを開いて「ライブ開始」を押せば、数秒で参加コードが黒板に。",
         "cta": "先生ホームを開く"
       },
       "liveGame": {
@@ -24076,7 +24077,7 @@ const ja = {
       },
       "upgrade": {
         "title": "Proでわかること",
-        "body": "単語の定着度、印刷できるレポート、おだやかモード。すべてのPro機能をまず無料で試せます。",
+        "body": "単語の定着度、印刷できるレポート、おだやかモード。カード登録で7日間無料、その後は月$9です。",
         "cta": "Teacher Proを見る"
       },
       "schools": {
@@ -24270,7 +24271,7 @@ const ja = {
       "proPill": "Pro",
       "invitePrompt": "気に入りそうな先生はいますか？",
       "inviteCta": "同僚を招待",
-      "inviteText": "うちのクラスでLexiClashのことばゲームをやりました。先生は無料で使えます。よかったら見てみてください：",
+      "inviteText": "うちのクラスでLexiClashのことばゲームをやりました。生徒は無料で、先生も7日間無料で試せます。よかったら見てみてください：",
       "noScoresHint": "同じ盤面でもう一度。クラスにもう一回チャンスを。",
       "title": "ラウンド結果",
       "statStudents": "生徒",
@@ -24554,8 +24555,8 @@ const ja = {
         "classes": "クラス数無制限、レポートも印刷可能"
       },
       "cta": "Proでできること",
-      "trialCta": "14日間の無料体験を始める",
-      "trialFine": "開始にはカードの登録が必要です。14日間無料、解約しなければその後は月{price}。",
+      "trialCta": "7日間の無料体験を始める",
+      "trialFine": "開始にはカードの登録が必要です。7日間無料、解約しなければその後は月{price}。",
       "dismiss": "今はしない"
     },
     "onboarding": {
@@ -24822,11 +24823,11 @@ const ja = {
     },
     "modes": {
       "title": "同じ単語リストで遊べる{count}つのモード",
-      "sub": "プロジェクターで遊ぶモードも、生徒のスマホで遊ぶモードもあります。どのモードも無料です。",
+      "sub": "プロジェクターで遊ぶモードも、生徒のスマホで遊ぶモードもあります。どのモードも料金に含まれます。",
       "moreLabel": "その他のモード"
     },
     "pro": {
-      "trialLine": "新しいアカウントは最初の{days}日間無料。いつでも解約できます。"
+      "trialLine": "最初の{days}日間は無料です（先生1人につき1回）。カードの登録が必要で、いつでも解約できます。"
     },
     "cards": {
       "schoolMonthly": "年払いで教員1人あたり月{monthly}から。月払いのTeacher Proより最大{save}%お得です。",
@@ -24840,7 +24841,7 @@ const ja = {
       "pastDue": "前回のお支払いが完了していません。Proを続けるには請求ページでカードを更新してください。",
       "gifted": "{date}まで無償のPro",
       "giftedOpen": "無償のPro",
-      "giftedNote": "お支払いも解約も不要です。期間が終わると自動で無料プランに戻ります。"
+      "giftedNote": "お支払いも解約も不要です。期間が来ると自動で終わり、クラスは保存されたままです。"
     },
     "reports": {
       "title": "毎回のゲームのあとに、つまずいた生徒がわかる",

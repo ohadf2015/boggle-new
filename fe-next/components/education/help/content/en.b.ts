@@ -20,7 +20,7 @@ export const enB: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Five seconds before the bell: open the report, look at the stuck students and the hardest words, and you know exactly what tomorrow\'s warm-up should be.' },
-      { t: 'pro', text: 'Free teachers get the assignment, student and last-game sections. Word mastery and the full printable report are part of Teacher Pro, which you can try free for {trialDays} days.' },
+      { t: 'pro', text: 'Reports, word mastery and the full printable report are part of Teacher Pro, which is free for the first {trialDays} days with a card.' },
     ],
   },
   'after-the-game': {
@@ -132,24 +132,25 @@ export const enB: HelpLocaleContent = {
   },
   'teacher-pro-and-trial': {
     title: 'What Teacher Pro adds (and the free trial)',
-    summary: 'Free covers real classes. Pro is for more sections and deeper reports. {price}/month, with a {trialDays}-day free trial.',
+    summary: 'What your class gets with Teacher Pro. {trialDays} days free with a card, then {price}/month. Cancel any time.',
     keywords: 'pro, price, cost, upgrade, trial, free plan, limits, paid, subscription, how much',
     blocks: [
-      { t: 'p', text: 'Most teachers start free and stay free for weeks. You only need Pro when the free limits pinch or when you want to see exactly who is stuck on which word.' },
+      { t: 'p', text: 'You can play a sample class game without a card. When you want to play with your own class, Teacher Pro is free for {trialDays} days and then {price} a month. You add a card at the start, and we email you the day before the first charge.' },
       {
         t: 'list',
         items: [
-          '**Free, forever**: {classes} classes of up to {students} students, live games with up to {players} players, word lists, homework ({assignments} per class) and the basic class report.',
-          '**Teacher Pro**: unlimited classes and homework, word mastery reports, the full printable report, spaced review of missed words, calm mode and parent report links.',
-          '**Students**: always free, on both plans, with no ads.',
+          '**Without a card**: a sample class game, so you can see how a round feels, and all the regular word games.',
+          '**Teacher Pro**: unlimited classes and homework, live games with up to {players} players, your own word lists, word mastery reports, the full printable report, spaced review of missed words, calm mode and parent report links.',
+          '**Students**: always free, with no card and no ads.',
+          '**Already on the older free plan?** You keep it: {classes} classes of up to {students} students, {assignments} homework assignments per class and the basic class report.',
         ],
       },
       {
         t: 'steps',
         items: [
           { title: 'Open the plans page', body: 'Press the [[academy.hq.proChip]] button in Teacher HQ, or open [Teacher Pro](app:/teacher/upgrade).' },
-          { title: 'Start the trial', body: 'Press **Start {trialDays}-day free trial**. You get every Pro feature straight away.' },
-          { title: 'Decide before it ends', body: 'Keep it and it becomes {price}/month. Cancel before day {trialDays} and you are not charged. There is one free trial per account.' },
+          { title: 'Start the trial', body: 'Press **Start {trialDays}-day free trial** and add your card. You get every Pro feature straight away.' },
+          { title: 'Decide before it ends', body: 'Keep it and your card is charged {price} each month. Cancel before the {trialDays} days are over and you pay nothing. There is one free trial per account.' },
         ],
       },
       { t: 'tip', text: 'Prices are in US dollars. Depending on where you live, tax may be added at checkout.' },
@@ -169,8 +170,8 @@ export const enB: HelpLocaleContent = {
         ],
       },
       { t: 'h2', text: 'What happens to my classes?' },
-      { t: 'p', text: 'Nothing is deleted. Your classes, word lists and student history stay. The free limits apply again ({classes} classes, {students} students per class) and the Pro reports lock until you come back.' },
-      { t: 'tip', text: 'You get a reminder email before every charge, so a renewal never surprises you. The [refund and cancellation policy](app:/legal/refund) has the details.' },
+      { t: 'p', text: 'Nothing is deleted. Your classes, word lists, students and reports stay saved, but closed until you start Teacher Pro again. If you have the older free plan, you go back to its limits ({classes} classes, {students} students per class).' },
+      { t: 'tip', text: 'You get an email the day before the first charge, with the date and the amount. After that the plan renews every month until you cancel. The [refund and cancellation policy](app:/legal/refund) has the details.' },
     ],
   },
   'school-pays': {

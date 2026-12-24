@@ -1,10 +1,12 @@
 import type { TeacherLocale } from '@/lib/education/types';
 import type { CheckoutMode } from '@/lib/education/abandonedCheckout';
+import { TEACHER_PRO_TRIAL_DAYS as D } from '@/lib/education/pro/trialDays';
+import { TEACHER_PRO_PRICE_USD as P } from '@/lib/education/freeTierLimits';
 
 /**
  * `keep`: a trial checkout from a teacher still inside the free access trial. They
  * already have the trial, so the email asks them to keep Pro when it ends rather
- * than "start a free 14-day trial" a second time.
+ * than start a second free trial.
  * `ended`: the teacher's free access trial is over, so no trial is offered at all:
  * continue with Teacher Pro at $9/mo.
  */
@@ -30,7 +32,7 @@ export interface AbandonedCheckoutCopy {
   dir: 'ltr' | 'rtl';
 }
 
-// Inside-trial `keep` and after-trial `ended` never mention a 14-day trial: they already had theirs.
+// Inside-trial `keep` and after-trial `ended` never offer the card trial: they already had free time.
 export const ABANDONED_CHECKOUT_COPY: Partial<Record<TeacherLocale, AbandonedCheckoutCopy>> & { en: AbandonedCheckoutCopy } = {
   en: {
     kicker: 'Teacher Pro',
@@ -45,9 +47,9 @@ export const ABANDONED_CHECKOUT_COPY: Partial<Record<TeacherLocale, AbandonedChe
       },
       trial: {
         subject: 'Your free Teacher Pro trial is one step away',
-        preheader: 'One more step and the 14 days start.',
+        preheader: `One more step and your ${D} free days start.`,
         headline: 'One step from your free trial',
-        lead: "You started a free 14-day Teacher Pro trial but didn't finish signing up.",
+        lead: `You started a free ${D}-day Teacher Pro trial but didn't finish signing up. It needs a card, and nothing is charged before the ${D} days are over. After that it's $${P} a month until you cancel, and we email you the day before.`,
         cta: 'Start my free trial',
       },
       keep: {
@@ -85,9 +87,9 @@ export const ABANDONED_CHECKOUT_COPY: Partial<Record<TeacherLocale, AbandonedChe
       },
       trial: {
         subject: 'עוד צעד אחד לניסיון החינמי של Teacher Pro',
-        preheader: 'עוד צעד אחד, ו-14 הימים מתחילים.',
+        preheader: `עוד צעד אחד, ו-${D} הימים החינמיים מתחילים.`,
         headline: 'צעד אחד מהניסיון החינמי',
-        lead: 'התחלת תקופת ניסיון חינמית של 14 יום ל-Teacher Pro, אבל ההרשמה לא הושלמה.',
+        lead: `התחלת תקופת ניסיון חינמית של ${D} ימים ל-Teacher Pro, אבל ההרשמה לא הושלמה. צריך כרטיס, ואין חיוב לפני שעוברים ${D} הימים. אחר כך זה ${P}$ לחודש עד שמבטלים, ויום לפני החיוב נשלח מייל.`,
         cta: 'להתחיל את תקופת הניסיון',
       },
       keep: {
@@ -125,9 +127,9 @@ export const ABANDONED_CHECKOUT_COPY: Partial<Record<TeacherLocale, AbandonedChe
       },
       trial: {
         subject: 'Din gratis provperiod av Teacher Pro är nära',
-        preheader: 'Ett steg kvar, sedan börjar de 14 dagarna.',
+        preheader: `Ett steg kvar, sedan börjar dina ${D} gratisdagar.`,
         headline: 'Ett steg från provperioden',
-        lead: 'Du började en gratis 14 dagars provperiod av Teacher Pro men slutförde inte registreringen.',
+        lead: `Du började en gratis provperiod på ${D} dagar av Teacher Pro men slutförde inte registreringen. Du behöver ett kort, men inget dras innan de ${D} dagarna är slut. Därefter kostar det $${P} i månaden tills du avslutar, och vi mejlar dig dagen innan.`,
         cta: 'Starta min gratis provperiod',
       },
       keep: {
@@ -165,9 +167,9 @@ export const ABANDONED_CHECKOUT_COPY: Partial<Record<TeacherLocale, AbandonedChe
       },
       trial: {
         subject: 'Tu prueba gratis de Teacher Pro está a un paso',
-        preheader: 'Un paso más y empiezan tus 14 días.',
+        preheader: `Un paso más y empiezan tus ${D} días gratis.`,
         headline: 'A un paso de tu prueba',
-        lead: 'Empezaste una prueba gratis de 14 días de Teacher Pro, pero no terminaste el registro.',
+        lead: `Empezaste una prueba gratis de ${D} días de Teacher Pro, pero no terminaste el registro. Hace falta una tarjeta y no se cobra nada antes de que pasen los ${D} días. Después son $${P} al mes hasta que canceles, y te avisamos por correo el día antes.`,
         cta: 'Empezar mi prueba gratis',
       },
       keep: {
@@ -205,9 +207,9 @@ export const ABANDONED_CHECKOUT_COPY: Partial<Record<TeacherLocale, AbandonedChe
       },
       trial: {
         subject: 'Teacher Proの無料トライアルまであと一歩です',
-        preheader: 'あと一歩で14日間のトライアルが始まります。',
+        preheader: `あと一歩で${D}日間の無料トライアルが始まります。`,
         headline: '無料トライアルまであと一歩',
-        lead: 'Teacher Proの14日間無料トライアルを始められましたが、登録が完了していません。',
+        lead: `Teacher Proの${D}日間無料トライアルを始められましたが、登録が完了していません。カードの登録が必要ですが、${D}日間が終わるまで請求はありません。その後は解約するまで月$${P}で、請求の前日にメールでお知らせします。`,
         cta: '無料トライアルを始める',
       },
       keep: {
@@ -245,9 +247,9 @@ export const ABANDONED_CHECKOUT_COPY: Partial<Record<TeacherLocale, AbandonedChe
       },
       trial: {
         subject: 'Остался один шаг до пробного Teacher Pro',
-        preheader: 'Ещё один шаг, и начнутся ваши 14 дней.',
+        preheader: `Ещё один шаг, и начнутся ваши ${D} бесплатных дней.`,
         headline: 'Один шаг до пробного периода',
-        lead: 'Вы начали бесплатный 14-дневный пробный период Teacher Pro, но не завершили регистрацию.',
+        lead: `Вы начали бесплатный ${D}-дневный пробный период Teacher Pro, но не завершили регистрацию. Нужна карта, но до конца этих ${D} дней ничего не спишется. Дальше $${P} в месяц, пока вы не отмените, а за день до списания мы пришлём письмо.`,
         cta: 'Начать бесплатный период',
       },
       keep: {

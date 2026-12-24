@@ -12,8 +12,8 @@ import { ProFramingSectionTable } from './ProFramingSectionTable';
 import { TeacherProYearNote } from './TeacherProYearNote';
 
 /**
- * The landing's one Pro section: what Pro shows after a game (sample data), Free vs Pro
- * side by side, and the single Pro ask. Rows and numbers come from lib/education/proFeatures.
+ * The landing's one Pro section: what Pro shows after a game (sample data), what
+ * Teacher Pro includes, and the single Pro ask. Rows and numbers come from lib/education/proFeatures.
  * `cta` replaces the default upgrade link (the landing passes the SSR checkout CTA).
  */
 export function ProFramingSection({ cta }: { cta?: ReactNode } = {}) {
@@ -35,7 +35,7 @@ export function ProFramingSection({ cta }: { cta?: ReactNode } = {}) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
-          {/* Free Tier */}
+          {/* What is included */}
           <div className="rounded-neo border-2 border-edu-line bg-edu-surface p-3 text-edu-ink sm:p-4">
             <ProFramingSectionTable rows={PLAN_TABLE_ROWS} />
             <p className="mt-3 text-xs font-bold text-edu-ink">{t('education.landing.pro.freeForever')}</p>
@@ -80,7 +80,7 @@ export function ProFramingSection({ cta }: { cta?: ReactNode } = {}) {
             </div>
           </div>
 
-          {/* Why now: the one limit both plans share, said once */}
+          {/* The one limit Pro does not lift, said once */}
           <p className="text-xs font-bold text-edu-ink/70">
             {t('eg6Land.pro.liveCap', undefined, { count: String(MAX_PLAYERS_PER_ROOM) })}
           </p>

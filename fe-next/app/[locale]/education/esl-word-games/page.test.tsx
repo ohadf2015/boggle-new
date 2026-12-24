@@ -14,8 +14,9 @@ describe('esl-word-games page', () => {
       // Assert Spanish content is rendered
       expect(text).toContain('Construido para estudiantes de inglés');
       expect(text).toContain('Ajustar la dificultad para una clase de niveles mixtos');
-      // Updated to match the polished Spanish translation (removed "para")
-      expect(text).toContain('Gratis Siempre');
+      // The hero tag names the free days: new teachers have no free plan
+      expect(text).toContain('7 Días Gratis');
+      expect(text).not.toContain('Gratis Siempre');
 
       // Assert English hardcoded strings are NOT present
       expect(text).not.toContain('Built for English learners');

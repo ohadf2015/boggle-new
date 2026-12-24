@@ -2,7 +2,7 @@ import type { TeacherLocale } from '@/lib/education/types';
 import type { LifecycleStage, NudgeClassroom } from '@/lib/education/lifecycleNudges';
 import { translateKey } from '@/lib/i18n/serverTranslate';
 import { EMAIL_SITE, renderNeoEmail, type NeoBlock } from '@/lib/email/kit/neoEmail';
-import { TEACHER_EMAIL_REPLY_TO, firstName, teacherEmailUrl } from './teacherEmailLayout';
+import { TEACHER_EMAIL_REPLY_TO, firstName, newTeacherTerms, teacherEmailUrl } from './teacherEmailLayout';
 import { LIFECYCLE_COPY, LIFECYCLE_LOOK } from './teacherLifecycleNudge.copy';
 
 export type LifecycleEmailStage = LifecycleStage | 'reactivate';
@@ -13,6 +13,8 @@ interface Args {
   stage: LifecycleEmailStage;
   /** The class to open (share_code, start_live). Without it the button goes to teacher home. */
   classroom?: NudgeClassroom | null;
+  /** Known to be from before the card trial: the reactivation email leaves the card terms out. */
+  keepsFreePlan?: boolean;
 }
 
 const SITE_LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
@@ -30,7 +32,7 @@ function joinUrl(locale: TeacherLocale, classroom: NudgeClassroom): string {
   return `${EMAIL_SITE}/${lang}/join/${encodeURIComponent(classroom.joinCode)}`;
 }
 
-export function teacherLifecycleNudge({ fullName, locale, stage, classroom }: Args) {
+export function teacherLifecycleNudge({ fullName, locale, stage, classroom, keepsFreePlan = false }: Args) {
   const copy = (key: string) => translateKey(`teacherLifecycleEmail.${key}`, locale);
   const look = LIFECYCLE_COPY[locale] ?? LIFECYCLE_COPY.en;
   const showCode = stage === 'share_code' && classroom;
@@ -44,6 +46,7 @@ export function teacherLifecycleNudge({ fullName, locale, stage, classroom }: Ar
           { type: 'callout' as const, title: copy('linkLabel'), text: joinUrl(locale, classroom) },
         ]
       : []),
+    ...(stage === 'reactivate' && !keepsFreePlan ? [{ type: 'p' as const, text: newTeacherTerms(locale) }] : []),
     { type: 'p', text: copy('ask') },
   ];
 

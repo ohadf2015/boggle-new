@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/sv/education/indoor-recess-games#resource",
   "name": "Inomhusspel för rast när det regnar | LexiClash",
-  "description": "LexiClash är ett kostnadsfritt ordspel som fungerar i alla webbläsare—projektor, surfplatta eller telefon—med hela klassens multiplayer, ingen e-post krävd, och en strukturerad 20-minutersplan. Lärare styr klassrummet i realtid och kan instruera samtidigt som eleverna spelar.",
+  "description": "LexiClash är ett ordspel som fungerar i alla webbläsare—projektor, surfplatta eller telefon—med hela klassens multiplayer, ingen e-post krävd, och en strukturerad 20-minutersplan. Lärare styr klassrummet i realtid och kan instruera samtidigt som eleverna spelar. Eleverna spelar gratis; lärare får 7 dagar gratis med kort, sedan $9 i månaden.",
   "url": "https://www.lexiclash.live/sv/education/indoor-recess-games",
   "inLanguage": "sv",
   "learningResourceType": "Activity",

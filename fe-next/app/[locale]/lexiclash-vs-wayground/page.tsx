@@ -18,15 +18,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageUrl = `${BASE_URL}/en${PAGE_PATH}`;
 
   return {
-    title: 'LexiClash vs Wayground (Quizizz) — Free Classroom Vocab, No 20-Max Cap (2026) | LexiClash',
+    title: 'LexiClash vs Wayground (Quizizz) — Classroom Vocab, No 20-Max Cap (2026) | LexiClash',
     description:
-      'LexiClash vs Wayground Basic: free classroom vocab without the 20 max activity storage ceiling. Plans page “20 max” + Starter help “Store up to 20 resources” (Updated 12 May 2026). Distinct from Mentimeter / Wooclap / Nearpod / Blooket / Gimkit foils.',
+      'LexiClash vs Wayground Basic: classroom vocab without the 20 max activity storage ceiling, 7 days free, then $9/mo. Plans page “20 max” + Starter help “Store up to 20 resources” (Updated 12 May 2026). Distinct from Mentimeter / Wooclap / Nearpod / Blooket / Gimkit foils.',
     keywords:
       'lexiclash vs wayground, wayground alternative, quizizz alternative, wayground basic 20 max, wayground starter 20 activity limit, free quizizz alternative, classroom vocabulary games, reteach live',
     openGraph: {
       title: 'LexiClash vs Wayground Basic — No 20 max activity storage cap',
       description:
-        'Wayground Basic plans list “20 max” activity storage. LexiClash free classroom vocab has no 20-resource ceiling.',
+        'Wayground Basic plans list “20 max” activity storage. LexiClash has no 20-resource ceiling: 7 days free, then $9/mo.',
       locale: 'en_US',
       type: 'website',
       url: pageUrl,
@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LexiClash vs Wayground — Free classroom foil',
-      description: 'No 20 max activity storage ceiling. Free classroom vocab + reteach Live.',
+      title: 'LexiClash vs Wayground — Classroom foil',
+      description: 'No 20 max activity storage ceiling. Classroom vocab + reteach Live, 7 days free, then $9/mo.',
       images: [`${BASE_URL}/og-image-en.webp`],
     },
     alternates: {

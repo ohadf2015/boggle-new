@@ -2,7 +2,7 @@
  * Teacher Pro trial card on the classroom host's round-end screen.
  *
  * A free teacher who just ran a live class has seen the value; this is the
- * moment to offer the 14-day Teacher Pro trial ($9/mo after, Polar via
+ * moment to offer the Teacher Pro card trial ($9/mo after, Polar via
  * /teacher/upgrade, which owns the checkout POST) plus a quieter school quote
  * link ($49/teacher/year, 5+ teachers, invoice) to /education/for-schools.
  *

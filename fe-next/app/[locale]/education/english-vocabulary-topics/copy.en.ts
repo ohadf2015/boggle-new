@@ -4,15 +4,15 @@ import type { LocaleContent } from '../_englishLearner/types';
 export const en: LocaleContent = {
   metaTitle: 'English Vocabulary by Topic — Food, Animals, Travel, School | LexiClash',
   metaDescription:
-    'English vocabulary by topic: paste a food, animals, travel or school list, run it as a live classroom game or a Word Hunt, and set Support, Core or Challenge per student. Six languages, no student accounts, free for 3 classes of 50.',
+    'English vocabulary by topic: paste a food, animals, travel or school list, run it as a live classroom game or a Word Hunt, and set Support, Core or Challenge per student. Six languages, no student accounts, 7 days free, then $9/mo.',
   ogTitle: 'English Vocabulary by Topic',
   ogDescription: 'Playable English word lists for food, animals, travel and school. Live class, six dictionaries.',
   twitterDescription: 'English vocabulary by topic. Food, animals, travel, school — playable lists, 6 languages.',
-  heroTag: '★ Topic lists ★ Free To Start ★',
+  heroTag: '★ Topic lists ★ 7 Days Free ★',
   heroH1: { highlight: 'English Vocabulary', rest1: 'by', rest2: 'Topic.' },
   heroSubtitle:
     'Playable English word lists for food, animals, travel and school. You paste the topic, the class joins from phones, and the projector shows the board. Six dictionaries, no student accounts, and a per-student tier so mixed ability still plays together.',
-  ctaLabel: 'Create Free Classroom',
+  ctaLabel: 'Start 7 Free Days',
   heroCtas: {
     primary: '▶ Run it for the class',
     primaryNote: 'Whole class · 5 minutes',
@@ -42,7 +42,7 @@ export const en: LocaleContent = {
       points: [
         'A round defaults to the 6x6 board and a three-letter minimum.',
         'Word Hunt runs the same topic list without opening a classroom.',
-        'The free tier covers 3 classes of 50 students each; Teacher Pro is $9/month for unlimited classes and reports.',
+        'Students always play free. Teachers get 7 days free with their class, then Teacher Pro is $9 a month. A card is needed to start, and you can cancel anytime.',
       ],
     },
   ],
@@ -78,7 +78,7 @@ export const en: LocaleContent = {
     { icon: 'timer', text: 'Three-minute rounds that fit a topic slot' },
     { icon: 'book', text: 'Paste food, animals, travel or school lists — or your own' },
     { icon: 'monitor', text: 'Phones, Chromebooks and the classroom projector' },
-    { icon: 'lock', text: 'No student accounts. Free tier covers 3 classes of 50' },
+    { icon: 'lock', text: 'No student accounts. 7 days free with a card, then $9 a month' },
   ],
   proficiencyLevels: [
     { tag: 'Support', title: 'Picture words', desc: 'Short topic words, a longer timer, a visible word bank.' },
@@ -100,7 +100,7 @@ export const en: LocaleContent = {
     },
     {
       q: 'Do students need an account?',
-      a: 'No. They join with a six-character code. Accounts stay with the teacher. The free tier covers 3 classes of 50.',
+      a: 'No. They join with a six-character code. Accounts stay with the teacher. Teachers get 7 days free with a card, then $9 a month.',
     },
     {
       q: 'Can I mix two topics?',

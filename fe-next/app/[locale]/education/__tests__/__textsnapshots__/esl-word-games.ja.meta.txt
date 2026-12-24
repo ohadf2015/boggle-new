@@ -34,7 +34,7 @@
     "ru-RU": "https://www.lexiclash.live/ru/education/esl-word-games"
   },
   "ogTitle": "教室向け英語単語ゲーム",
-  "ogDescription": "英語学習者向けマルチプレイヤーゲーム。無料、6つの辞書、先生用ダッシュボード。",
+  "ogDescription": "英語学習者向けマルチプレイヤーゲーム。6つの辞書、先生用ダッシュボード。",
   "ogLocale": "ja_JP",
   "ogType": "website",
   "ogUrl": "https://www.lexiclash.live/ja/education/esl-word-games",
@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "教室向け英語単語ゲーム",
-  "twDescription": "教室向け無料マルチプレイヤー英語ゲーム。",
+  "twDescription": "教室向けマルチプレイヤー英語ゲーム。生徒は無料。",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-ja.webp"
   ]

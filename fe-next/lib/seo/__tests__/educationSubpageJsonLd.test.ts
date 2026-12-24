@@ -15,7 +15,7 @@ describe('educationSubpageJsonLd', () => {
       expect(resource['@type']).toBe('LearningResource');
       expect(resource.learningResourceType).toBe('Game');
       expect(resource.educationalUse).toContain('Vocabulary Building');
-      expect(resource.isAccessibleForFree).toBe(true);
+      expect(resource, 'a class needs Teacher Pro').not.toHaveProperty('isAccessibleForFree');
       expect(breadcrumb['@type']).toBe('BreadcrumbList');
       expect(breadcrumb.itemListElement).toHaveLength(3);
     });

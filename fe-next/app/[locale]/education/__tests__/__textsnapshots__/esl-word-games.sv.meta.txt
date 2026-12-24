@@ -48,7 +48,7 @@
   ],
   "twCard": "summary_large_image",
   "twTitle": "Engelska ordspel för klassrummet",
-  "twDescription": "Gratis flerspelarengelskaspel för klassrummet.",
+  "twDescription": "Flerspelarengelskaspel för klassrummet, gratis för eleverna.",
   "twImages": [
     "https://www.lexiclash.live/images/education-hero-sv.webp"
   ]

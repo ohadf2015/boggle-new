@@ -56,7 +56,7 @@ export const esT: HelpLocaleContent = {
         ],
       },
       { t: 'tip', text: 'Quien ya se unió a tu clase encuentra los deberes en la página de su clase. El alumnado nuevo puede unirse cuando quiera con el código de la clase.' },
-      { t: 'pro', text: 'Plan gratuito: {assignments} tareas por clase. ¿Necesitas más? Con Teacher Pro los deberes son ilimitados.' },
+      { t: 'pro', text: 'Los deberes forman parte de Teacher Pro y puedes poner tantos como quieras.' },
     ],
   },
   'reteach-missed-words': {
@@ -81,9 +81,9 @@ export const esT: HelpLocaleContent = {
 
 export const esQuick: HelpQuickAnswer[] = [
   { q: '¿El alumnado necesita cuenta?', a: 'No. Se unen con un código de seis caracteres, un enlace o un código QR y eligen un nombre. Sin email, sin contraseña, sin app.', slug: 'how-students-join' },
-  { q: '¿LexiClash es gratis para docentes?', a: 'Sí. El plan gratuito no caduca e incluye {classes} clases de hasta {students} alumnos, juegos en directo, listas de palabras y deberes. Teacher Pro es opcional.', slug: 'teacher-pro-and-trial' },
-  { q: '¿Cuántos alumnos pueden jugar un juego en directo?', a: 'Hasta {players} alumnos en un mismo juego en directo, con el plan gratuito y con Pro.', slug: 'start-a-live-game' },
+  { q: '¿LexiClash es gratis para docentes?', a: 'Puedes jugar una partida de clase de muestra sin tarjeta. Para tu propia clase, Teacher Pro es gratis {trialDays} días con tarjeta y después cuesta {price} al mes hasta que canceles. El alumnado siempre juega gratis.', slug: 'teacher-pro-and-trial' },
+  { q: '¿Cuántos alumnos pueden jugar un juego en directo?', a: 'Hasta {players} alumnos en un mismo juego en directo.', slug: 'start-a-live-game' },
   { q: '¿Qué dispositivos sirven?', a: 'Cualquier móvil, tableta, Chromebook o portátil con un navegador actual. El alumnado abre una página web; no hay nada que instalar.', slug: 'how-students-join' },
   { q: '¿Puedo usar mi propio vocabulario?', a: 'Sí. Pega tus palabras, añade significados si quieres modos de test y usa la lista para juegos en directo y deberes.', slug: 'make-a-word-list' },
-  { q: '¿Cuánto cuesta Teacher Pro?', a: '{price} al mes tras una prueba gratis de {trialDays} días. Si cancelas antes de que termine la prueba, no pagas nada. El alumnado siempre es gratis.', slug: 'teacher-pro-and-trial' },
+  { q: '¿Cuánto cuesta Teacher Pro?', a: '{price} al mes tras una prueba gratis de {trialDays} días. Añades una tarjeta para empezar y, si cancelas antes de que termine la prueba, no pagas nada. El alumnado siempre es gratis.', slug: 'teacher-pro-and-trial' },
 ];

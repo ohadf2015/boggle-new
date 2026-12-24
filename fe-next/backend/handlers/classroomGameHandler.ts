@@ -42,7 +42,7 @@ import type { ClassroomTwistId } from '@/shared/types/classroomBoss';
 import logger from '../utils/logger.js';
 import { createClassroomGameSchema, getActiveGamesSchema, joinClassroomGameSchema } from './classroomGameSchemas.js';
 import { refuseClassroomJoin } from './classroomJoinRefusal.js';
-import { liveGameCapBlocked } from './classroomLiveGameCap.js';
+import { liveGameRefusal } from './classroomLiveGameCap.js';
 import { resolveBossGrant } from '../services/classroomBoss/bossEntitlement.js';
 import { EDU_MAX_ROUND_SEC } from '@/shared/constants/lessonScoring';
 import { capQuizToRound } from '@/shared/types/vocabQuiz';
@@ -127,9 +127,16 @@ export function registerClassroomGameHandlers(io: Server, socket: Socket): void 
       return;
     }
 
-    // Free plan: a NEW live room past this month's class games shows the cap card. A room
-    // that already exists (resume, reconnect) and a solo rehearsal are never checked.
-    if (!existingClassroomGame && !payload.settings?.rehearsal && (await liveGameCapBlocked(payload.teacherId))) {
+    // A NEW live room needs the card trial (or the kept free plan, inside its monthly class
+    // games). A room that already exists (resume, reconnect) is never checked, so a lesson in
+    // progress is never cut. A solo rehearsal does not use up the monthly games.
+    const refusal = existingClassroomGame ? null : await liveGameRefusal(payload.teacherId);
+    if (refusal === 'needs_card') {
+      logger.info('CLASSROOM_GAME', `Card trial needed before a live game for ${payload.teacherId}`);
+      socket.emit('classroomGameError', { error: 'education.classroomGame.cardRequired', code: 'TEACHER_CARD_REQUIRED' });
+      return;
+    }
+    if (refusal === 'monthly_cap' && !payload.settings?.rehearsal) {
       logger.info('CLASSROOM_GAME', `Free live game cap reached for ${payload.teacherId}`);
       socket.emit('classroomGameError', { error: 'education.classroomGame.liveGameCap', code: 'LIVE_GAME_CAP' });
       return;

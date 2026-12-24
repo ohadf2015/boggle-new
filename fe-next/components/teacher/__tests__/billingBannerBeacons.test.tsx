@@ -106,14 +106,14 @@ describe('billing banner beacons carry the banner and its real trial flags', () 
   });
 
   it('trialExpiring: shown and clicked on the upgrade link', () => {
-    render(<TeacherProTrialExpiringBanner trialExpires={inDays(3)} onDismiss={vi.fn()} />);
+    render(<TeacherProTrialExpiringBanner trialExpires={inDays(2)} onDismiss={vi.fn()} />);
     expect(calls()).toEqual([expect.objectContaining({ banner: 'trialExpiring', action: 'shown', trialEligible: false, trialSent: false })]);
     fireEvent.click(screen.getByTestId('teacher-pro-trial-expiring-upgrade-cta'));
     expect(last()).toMatchObject({ banner: 'trialExpiring', action: 'clicked' });
   });
 
   it('chargeSoon: shown and clicked on the manage link', () => {
-    render(<TeacherProTrialChargeSoonBanner chargeAt={inDays(1)} portalUrl={null} />);
+    render(<TeacherProTrialChargeSoonBanner chargeAt={inDays(1)} />);
     expect(calls()).toEqual([expect.objectContaining({ banner: 'chargeSoon', action: 'shown', trialEligible: false, trialSent: false })]);
     fireEvent.click(screen.getByTestId('teacher-pro-trial-charge-soon-cta'));
     expect(last()).toMatchObject({ banner: 'chargeSoon', action: 'clicked' });

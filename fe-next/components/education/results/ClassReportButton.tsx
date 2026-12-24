@@ -7,7 +7,7 @@
  * (weeks of history, export, parent reports). The ask comes from resolveProOffer, so it follows the single-trial rules:
  *   inside the free access trial -> the report is open now, so the one action opens it
  *   access trial ended           -> straight $9/mo, no new trial
- *   never trialed                -> the 14-day trial
+ *   never trialed                -> the card trial
  * Links open a new tab: leaving the projector tab would drop the live room.
  *
  * Analytics (cookie-free server twins, source `class_report_button`): the preview rendering ->

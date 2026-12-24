@@ -8,7 +8,7 @@ const sv = {
     "b3": "Ingen reklam i klasspel",
     "cta": "Se LexiClash för klassrummet",
     "keepPlaying": "Fortsätt spela",
-    "footer": "Gratis för lärare · Elev? Visa det här för din lärare.",
+    "footer": "Lärare: 7 dagar gratis, sedan $9/månad · Elev? Visa det här för din lärare.",
     "dialogLabel": "LexiClash för klassrummet"
   },
   "wordTree": {
@@ -1461,16 +1461,16 @@ const sv = {
       "h1": "LexiClash vs Gimkit Basic",
       "introBefore": "Gimkit Basic erbjuder huvudlägen med obegränsat antal spelare, men",
       "introBold": "Gimkits Pro-exklusiva lägen är begränsade till 5 spelare",
-      "introAfter": "för Basic-medlemmar. LexiClashs gratis ordförrådsspel för klassrummet täcker hela klassen (upp till 50 elever) utan något läge som krymper till fem platser.",
+      "introAfter": "för Basic-medlemmar. Ett livespel i LexiClash rymmer upp till 50 elever, utan något läge som krymper till fem platser. Lärare får 7 dagar gratis med kort, sedan kostar det $9/månad.",
       "evidence": "Källor:",
       "sideHeading": "Sida vid sida",
       "colFeature": "Funktion",
       "colLexi": "LexiClash",
       "colGimkit": "Gimkit Basic",
-      "row1Feature": "Pro-exklusiva / premiumlägen i gratisnivån",
-      "row1Lexi": "✓ Gratis ordförråd för hela klassen (inget läge med fem platser)",
-      "row2Feature": "Huvudlägen i gratisnivån",
-      "row2Lexi": "✓ Upp till 50 elever gratis",
+      "row1Feature": "Spelargräns i premiumlägen",
+      "row1Lexi": "✓ Hela klassen på 50 i alla lägen",
+      "row2Feature": "Vad du kan spela gratis",
+      "row2Lexi": "7 dagar med klassen (kort behövs), sedan $9/månad",
       "row3Feature": "Ingen elevregistrering",
       "row3Lexi": "✓ 6-teckens anslutningskod",
       "row4Feature": "Spelsätt",
@@ -1483,13 +1483,13 @@ const sv = {
       "faq1Q": "Är Gimkits Pro-exklusiva lägen begränsade i Basic?",
       "faq1A": "Ja. Gimkits hjälpartikel om spelargränser säger att Pro-exklusiva lägen är begränsade till 5 spelare i Basic. Huvudlägen i Basic är obegränsade; Pro-exklusiva lägen roterar och ligger kvar på 5 tills man uppgraderar.",
       "faq2Q": "Hur står sig LexiClash mot gränsen på 5 spelare för Pro-exklusiva lägen?",
-      "faq2A": "LexiClashs gratis ordförrådsspel för klassrummet körs för hela klassen (upp till 50 elever) utan något läge som sjunker till 5 platser.",
+      "faq2A": "Ett livespel i LexiClash rymmer upp till 50 elever, utan något läge som sjunker till 5 platser. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
       "faq3Q": "Vad skiljer Gimkit Basic från Gimkit Pro?",
       "faq3A": "Enligt Gimkits Pro-FAQ kan man i Basic spela huvudlägen med hur många elever som helst. Pro låser upp alla lägen (Pro-exklusiva), uppgifter och mediauppladdning. I Basic är Pro-exklusiva lägen begränsade till 5 spelare.",
       "faq4Q": "Behöver elever konto på LexiClash?",
-      "faq4A": "Nej. Eleverna ansluter med en 6-teckens kod. Teacher Pro lägger till obegränsat antal klasser och utskrivbara rapporter; gratisnivån räcker redan för en hel klass med upp till 50 elever i ordförrådsspel.",
+      "faq4A": "Nej. Eleverna ansluter med en 6-teckens kod och spelar gratis. Läraren behöver Teacher Pro: 7 dagar gratis med kort, sedan $9/månad, med obegränsat antal klasser och utskrivbara rapporter.",
       "faq5Q": "Är LexiClash en quizplattform som Gimkit?",
-      "faq5A": "Nej. Gimkit är en plattform för kit och quiz med livelägen (huvudlägen och Pro-exklusiva). LexiClash är ordbildning (Boggle-liknande rutnät, anagram, ordhjul) för ordförråds- och språkövning, med gratis platser för hela klassen.",
+      "faq5A": "Nej. Gimkit är en plattform för kit och quiz med livelägen (huvudlägen och Pro-exklusiva). LexiClash är ordbildning (Boggle-liknande rutnät, anagram, ordhjul) för ordförråds- och språkövning, med upp till 50 elever i ett livespel.",
       "footStart": "Starta ett klassrumsspel",
       "footKahoot": "vs Kahoot",
       "footWayground": "vs Wayground",
@@ -1534,13 +1534,13 @@ const sv = {
       "subhead": "Fördjupande sidor om specifika användningsfall, med jämförelsetabeller, vanliga frågor och gratis ordlistor.",
       "vocabBadge": "Guide",
       "vocabTitle": "Ordförrådsspel för klassrummet",
-      "vocabDesc": "Ingen registrering, 6 språk, gratis för lärare — jämfört med Quizlet/Kahoot/Wordwall.",
+      "vocabDesc": "Ingen elevregistrering, 6 språk, jämfört med Quizlet, Kahoot och Wordwall.",
       "eslBadge": "ESL",
       "eslTitle": "Ordspel för engelska online",
       "eslDesc": "Nybörjare till avancerad, 6 ordböcker, ingen elevregistrering.",
       "teachersBadge": "För lärare",
       "teachersTitle": "Ordspel för lärare",
-      "teachersDesc": "Vikariedag, hjärnpaus, uppvärmning — noll förberedelse, gratis för lärare.",
+      "teachersDesc": "Vikariedag, hjärnpaus, uppvärmning. Noll förberedelse, 7 dagar gratis för lärare.",
       "spellingBadge": "Stavning",
       "spellingTitle": "Stavningstävling online",
       "spellingDesc": "4-veckors träningsplan, anpassade ordlistor, 1v1-dueller — tävlingsförberedelse.",
@@ -1549,7 +1549,7 @@ const sv = {
       "sightDesc": "Flashcards, matchning och stavning från din egen ordlista.",
       "schoolsBadge": "För skolor",
       "schoolsTitle": "LexiClash för skolor",
-      "schoolsDesc": "Gratis för lärare — skolor och avdelningar från $49 per lärare / år, ingen elevinloggning.",
+      "schoolsDesc": "Skolor och avdelningar från $49 per lärare / år. Eleverna spelar gratis, utan inloggning.",
       "listsBadge": "Gratis",
       "listsTitle": "Ordlistor",
       "listsDesc": "Ordlistor efter årskurs och ämne, redo att spelas i klassen."
@@ -1694,21 +1694,21 @@ const sv = {
     "header": {
       "home": "LexiClash startsida",
       "tag": "för lärare",
-      "start": "Kom igång gratis"
+      "start": "Prova gratis"
     },
     "hero": {
       "eyebrow": "För lärare i språk och ordförråd",
       "h1": "Gör veckans ordlista till ett spel som hela klassen spelar.",
       "sub": "Eleverna ansluter från valfri webbläsare med en kod på 6 tecken. Inga elevkonton, ingen reklam, inget att installera. Byggt från grunden för {count} språk, inklusive hebreiska från höger till vänster.",
-      "ctaPrimary": "Kom igång gratis som lärare",
+      "ctaPrimary": "Prova gratis som lärare",
       "ctaFinishSetup": "Slutför lärarkontot",
       "tiles": "ÅÄÖ",
-      "note": "Gratisplan utan tidsgräns · Inget kort behövs"
+      "note": "7 dagar gratis med klassen, sedan $9/månad · Kort behövs"
     },
     "studentNote": "Är du elev?",
     "studentLink": "Till dina klasser",
     "proof": {
-      "label": "Det här får alla lärare gratis",
+      "label": "Det här får alla lärare",
       "noLogins": "Eleverna går med via kod, utan e-post och utan konton",
       "languages": "Egna ordböcker för 6 språk, även hebreiska från höger till vänster",
       "ownLists": "Dina egna ordlistor: klistra in, importera CSV eller välj ett startpaket",
@@ -1744,7 +1744,7 @@ const sv = {
     },
     "final": {
       "title": "Kör ditt första klasspel i dag",
-      "body": "Gratisplanen räcker till 3 klasser med upp till 50 elever, alla livelägen och dina egna ordlistor. Ingen tidsgräns, inget kort.",
+      "body": "Spela ett provspel först, utan kort. Ta sedan med klassen: 7 dagar gratis med kort, därefter $9 i månaden, avsluta när du vill. Eleverna spelar alltid gratis.",
       "schoolLink": "Behöver du en offert till skolan?"
     },
     "checkEmail": {
@@ -1824,7 +1824,7 @@ const sv = {
       "noStudents": "Föräldralänkar kräver elever. Dela klasskoden; när eleverna har gått med skapas deras länkar här."
     },
     "plans": {
-      "freeNote": "Inget kort, ingen tidsgräns. Alltid gratis för elever.",
+      "freeNote": "För lärare som redan har den här planen. Alltid gratis för elever.",
       "freeIncluded": "Allt här ingår i din Pro-plan."
     },
     "library": {
@@ -1901,7 +1901,7 @@ const sv = {
       "intro": "{count} {wordsIn} för {grade}, med början på {sample}. Visa dem på storskärmen som ett live-spel för hela klassen, eller öva själv här. Alla ord står på sidan, ingen inloggning krävs för att läsa dem.",
       "introNoGrade": "{count} {wordsIn}, med början på {sample}. Visa dem på storskärmen som ett live-spel för hela klassen, eller öva själv här. Alla ord står på sidan, ingen inloggning krävs för att läsa dem.",
       "playClass": "Spela med klassen",
-      "playClassSub": "Gratis lärarkonto · eleverna går med via en kod",
+      "playClassSub": "7 dagar gratis för lärare · eleverna går med via en kod",
       "practiceSolo": "Öva själv",
       "practiceSoloSub": "Direkt här, utan konto",
       "modesTitle": "Tre sätt att öva själv",
@@ -1922,14 +1922,14 @@ const sv = {
       "how3Title": "Spela rundan",
       "how3": "Alla tävlar om att hitta och stava listans ord. Kör igen, eller ändra orden i biblioteket först.",
       "leadTitle": "Gör listan till din",
-      "leadBody": "Med ett gratis lärarkonto sparas listan i ditt bibliotek. Där lägger du till egna ord och kör den live med klassen när du vill.",
-      "leadCta": "Skapa gratis lärarkonto",
+      "leadBody": "Med ett lärarkonto sparas listan i ditt bibliotek. Där lägger du till egna ord och kör den live med klassen. 7 dagar gratis med kort, sedan $9/månad.",
+      "leadCta": "Skapa lärarkonto",
       "leadPro": "Se vad Teacher Pro tillför",
       "relatedTitle": "Fler listor som den här",
       "browseTitle": "Fortsätt bläddra",
       "faqTitle": "Frågor från lärare",
       "faq1q": "Hur spelar jag ”{title}” med klassen?",
-      "faq1a": "Tryck på Spela med klassen högst upp på sidan. Med ett gratis lärarkonto öppnas listan direkt i ett spelrum; du skriver koden på tavlan och klassen går med.",
+      "faq1a": "Tryck på Spela med klassen högst upp på sidan. Med ett lärarkonto öppnas listan direkt i ett spelrum; du skriver koden på tavlan och klassen går med. Lärare får 7 dagar gratis med kort, sedan kostar det $9/månad. Eleverna spelar gratis.",
       "faq2q": "Behöver eleverna konton?",
       "faq2a": "Nej. Eleverna skriver rummets kod och ett smeknamn i valfri webbläsare. Inget att installera och inga mejladresser att samla in.",
       "faq3q": "Kan jag ändra orden?",
@@ -2881,7 +2881,7 @@ const sv = {
       "classrooms": {
         "title": "Ta med spelet till klassrummet",
         "line": "Kör ett ordspel live med klassen. Eleverna går med via en kod från valfri enhet.",
-        "cta": "Starta en klass gratis",
+        "cta": "Se hur det funkar i klassen",
         "myTitle": "Mitt klassrum",
         "studentsCount": "Elever: {count}",
         "copyCode": "Kopiera klasskoden",
@@ -4984,15 +4984,15 @@ const sv = {
   "seo": {
     "teacherUpgrade": {
       "title": "Se vem som fattade, innan klockan ringer | LexiClash",
-      "description": "Se vem som fattade, innan klockan ringer. Teacher Pro kostar 9 $/månad efter 14 dagar gratis.",
+      "description": "Se vem som fattade, innan klockan ringer. Teacher Pro kostar 9 $/månad efter 7 dagar gratis.",
       "ogTitle": "Se vem som fattade, innan klockan ringer.",
-      "ogDescription": "Se vem som fattade, innan klockan ringer. Teacher Pro kostar 9 $/månad efter 14 dagar gratis."
+      "ogDescription": "Se vem som fattade, innan klockan ringer. Teacher Pro kostar 9 $/månad efter 7 dagar gratis."
     },
     "teacherPricing": {
-      "title": "LexiClash priser: gratisplan eller Teacher Pro för 9 $/månad",
-      "description": "Vad kostar LexiClash? Gratisplanen räcker till 3 klasser med 50 elever vardera, utan slutdatum. Teacher Pro kostar 9 $/månad efter 14 dagar gratis.",
+      "title": "LexiClash priser: 7 gratisdagar, sedan Teacher Pro för 9 $/månad",
+      "description": "Vad kostar LexiClash? Spela ett provspel utan kort och få sedan 7 gratisdagar med klassen. Därefter kostar Teacher Pro 9 $/månad. Elever spelar gratis.",
       "ogTitle": "LexiClash priser för lärare",
-      "ogDescription": "Gratis för upp till 3 klasser med 50 elever. Teacher Pro: 9 $/månad, 14 dagar gratis."
+      "ogDescription": "7 gratisdagar med klassen, kort krävs. Sedan 9 $/månad, avsluta när du vill. Elever spelar gratis."
     },
     "title": "LexiClash — Scrabble-Alternativ på Svenska, 2-50 Spelare, Gratis Online",
     "description": "Scrabble-alternativ på svenska: 2-50 spelare i realtid, 8 spellägen, 10 000+ svenska ord, ingen nedladdning. Skapa rum, dela länken med vänner, tävla direkt i webbläsaren. Gratis!",
@@ -6031,8 +6031,8 @@ const sv = {
     "teacherDeleteStopEmailsDone": "Mejlen stoppade — kontot behålls",
     "teacherDeleteStopEmailsError": "Kunde inte uppdatera mejlinställningarna. Försök igen.",
     "teacherDeleteStopEmailsFallbackLink": "Eller avsluta via mejlsidan",
-    "teacherDeleteKeepFree": "Gratisplanen förblir gratis",
-    "teacherDeleteKeepFreeHint": "Inget kort sparat, inget förnyas automatiskt. Dina klasser väntar på dig.",
+    "teacherDeleteKeepFree": "Behåll kontot utan att betala",
+    "teacherDeleteKeepFreeHint": "Inget förnyas, så inget debiteras. Dina klasser är sparade.",
     "teacherDeleteProActiveNote": "Pro förnyas automatiskt — hantera eller avsluta det först i faktureringsportalen.",
     "teacherDeleteProActiveLink": "Öppna faktureringsportalen",
     "teacherDeleteOneClass": {
@@ -6343,7 +6343,7 @@ const sv = {
     "stepPlay": "Spela",
     "waiting": "Koden står på lärarens skärm",
     "teacherTitle": "Jag är läraren",
-    "teacherNote": "Du behöver ett gratis lärarkonto. Eleverna behöver bara koden.",
+    "teacherNote": "Du behöver ett lärarkonto. Eleverna behöver bara koden.",
     "teacherStart": "Starta ett klasspel",
     "codeTitle": "Jag har en kod"
   },
@@ -10858,7 +10858,7 @@ const sv = {
       "educationContent": "Ordspel är ett av de mest effektiva sätten att bygga ordförråd och förbättra stavning. Forskning publicerad i AIMS Neuroscience visar att ordpussel aktiverar flera hjärnregioner samtidigt, bland annat områden ansvariga för språkbearbetning, arbetsminne och exekutiva funktioner. LexiClash tar detta vidare genom att erbjuda spel på sex språk, vilket gör det till ett praktiskt verktyg för språkinlärare. Lärare använder LexiClash i klassrum på tre kontinenter för att göra ordförrådsövningar engagerande. Multiplayerformatet skapar hälsosam konkurrens som motiverar elever att naturligt utöka sin ordkunskap.",
       "faqTitle": "Vanliga frågor",
       "faq1Q": "Är LexiClash verkligen gratis?",
-      "faq1A": "Ja, helt gratis. Inga dolda betalväggar, inga premiumabonnemang. Vi finansierar spelet genom diskret reklam som respekterar din integritet.",
+      "faq1A": "Ja, spelet är gratis och inga spellägen är låsta bakom en betalvägg. Vi finansierar det genom diskret reklam som respekterar din integritet. Bara Teacher Pro, planen för klassrum, kostar pengar.",
       "faq2Q": "Behöver jag skapa ett konto?",
       "faq2A": "Nej. Du kan spela som gäst direkt. Att skapa ett konto (via Google eller Discord) låser upp funktioner som topplistor, prestationsspårning och synkronisering mellan enheter.",
       "faq3Q": "Vilka språk stöds?",
@@ -13605,7 +13605,7 @@ const sv = {
         "notSent": "Inte skickat",
         "seenInApp": "Sett i appen",
         "revoke": "Återkalla",
-        "revokeConfirm": "Avsluta Pro för {email} nu? De går tillbaka till gratisplanen.",
+        "revokeConfirm": "Avsluta Pro för {email} nu? Klasserna är sparade. Bara lärare som gick med i den tidigare gratisplanen kan fortsätta använda dem.",
         "revoked": "Tilldelning återkallad"
       }
     },
@@ -16532,7 +16532,7 @@ const sv = {
       "viewReportCta": "Öppna rapport",
       "dismiss": "Stäng",
       "completeTitle": "Din klass är live",
-      "completeBody": "Prova Teacher Pro gratis i 14 dagar — fler elever, läxor och rapporter.",
+      "completeBody": "Prova Teacher Pro gratis i 7 dagar: obegränsade klasser, läxor och rapporter.",
       "trialCta": "Starta Teacher Pro-provperiod"
     },
     "playNow": {
@@ -16695,7 +16695,7 @@ const sv = {
         "reports": "Utskrivbara klass- och elevrapporter",
         "unlimited": "Obegränsat antal klasser, ingen gräns för klasstorlek"
       },
-      "noCard": "När det tar slut går du tillbaka till gratisplanen. Vi debiterar dig aldrig utan att du själv väljer det.",
+      "noCard": "När det tar slut är dina klasser, elever och rapporter sparade. Vi debiterar dig aldrig utan att du själv väljer det.",
       "paidBody": "Din Teacher Pro-prenumeration är aktiv. Hantera eller avsluta den när du vill från din lärarprofil.",
       "manage": "Hantera prenumeration",
       "cta": "Kör!"
@@ -16706,7 +16706,7 @@ const sv = {
       "successTitle": "Teacher Pro är på",
       "successBody": "Åtkomsten finns redan på kontot.",
       "trialSuccessTitle": "Din provperiod för Teacher Pro har börjat",
-      "trialSuccessBody": "Inget dras i dag. Kortet debiteras 9 $/mån när provperioden är slut, och du kan avsluta när du vill innan dess.",
+      "trialSuccessBody": "Inget dras i dag. Vi mejlar dig dagen innan provperioden är slut. Sedan dras 9 $/mån från kortet tills du avslutar, och du kan avsluta när du vill innan dess.",
       "failureTitle": "Pro är inte bekräftat ännu",
       "failureBody": "Om du blev debiterad brukar åtkomsten komma inom en minut. Kontrollera igen, eller skriv till oss om den fortfarande saknas.",
       "retry": "Kontrollera igen",
@@ -16853,13 +16853,13 @@ const sv = {
       "activeLine": "{{active}} av {{roster}} elever spelade"
     },
     "subscription": {
-      "giftedNoCard": "Inget kort registrerat, ingen förnyelse – det tar bara slut och du går tillbaka till gratis.",
+      "giftedNoCard": "Inget kort registrerat, ingen förnyelse. Det tar bara slut, och dina klasser är sparade.",
       "giftedUntil": "Kostnadsfritt Pro till",
       "giftedBadge": "Gåva",
       "upsellHeroAlt": "Ett färgglatt ritat klassrum som spelar ett ordspel med LexiClash-maskoten",
       "classLimitTitle": "Du har nått din klassgräns",
-      "capTrialOffer": "Starta din gratis 14-dagars provperiod: 0 $ idag, avsluta när du vill. Dina klasser: {{students}} elever i {{classes}} klasser.",
-      "capTrialOfferShort": "Starta din gratis 14-dagars provperiod: 0 $ idag, avsluta när du vill.",
+      "capTrialOffer": "Starta din gratis 7-dagars provperiod: 0 $ idag, avsluta när du vill. Dina klasser: {{students}} elever i {{classes}} klasser.",
+      "capTrialOfferShort": "Starta din gratis 7-dagars provperiod: 0 $ idag, avsluta när du vill.",
       "capTrialPrice": "0 $ idag, sedan {{price}}/mån. Avsluta när du vill.",
       "classLimitReached": "Gränsen för klassrum är nådd. Uppgradera till Teacher Pro för obegränsat antal klassrum.",
       "classLimitMessage": "Du har skapat {{current}} av {{limit}} gratisklasser. Uppgradera till Pro för obegränsat antal klasser.",
@@ -16872,7 +16872,7 @@ const sv = {
       "assignmentLimitMessage": "Du har skapat {{current}} av {{limit}} gratisuppgifter för den här klassen. Uppgradera till Pro för obegränsade uppgifter.",
       "upgradeProDescription": "Pro ger dig obegränsat antal klasser, ingen gräns för klasstorlek, analys av framsteg och utskrivbara rapporter.",
       "trialExpiredTitle": "Vill du ha mer än gratisplanen?",
-      "trialExpiredMessage": "Gratisplanen fortsätter att fungera utan tidsgräns. Pro lägger till obegränsat med klasser och framstegsrapporter, och nya konton får 14 dagar gratis.",
+      "trialExpiredMessage": "Gratisplanen fortsätter att fungera utan tidsgräns. Pro lägger till obegränsat med klasser och framstegsrapporter för 9 $/månad.",
       "continueFree": "Fortsätt med gratisversionen",
       "proFeatures": "Pro innehåller",
       "unlimitedClasses": "Obegränsat antal klassrum",
@@ -16881,12 +16881,12 @@ const sv = {
       "perMonth": "/månad",
       "autoRenew": "Förnyas automatiskt varje månad. Avsluta när du vill.",
       "upgradeNow": "Uppgradera till Pro nu",
-      "startTrial": "Starta gratis provperiod på 14 dagar",
-      "trialOfferTitle": "Prova Teacher Pro gratis i 14 dagar",
-      "trialOfferBody": "Obegränsade klasser och rapporter. Lägg till ett kort för att börja: gratis i 14 dagar, sedan 9 $/månad om du inte avslutar.",
-      "trialCtaSubtext": "Lägg till ett kort för att börja. Gratis i 14 dagar, sedan 9 $/månad om du inte avslutar.",
+      "startTrial": "Starta gratis provperiod på 7 dagar",
+      "trialOfferTitle": "Prova Teacher Pro gratis i 7 dagar",
+      "trialOfferBody": "Obegränsade klasser och rapporter. Lägg till ett kort för att börja: gratis i 7 dagar, sedan 9 $/månad om du inte avslutar.",
+      "trialCtaSubtext": "Lägg till ett kort för att börja. Gratis i 7 dagar, sedan 9 $/månad om du inte avslutar.",
       "trialEndedTitle": "Din Pro-provperiod är slut. Dina klasser finns kvar.",
-      "trialEndedBody": "Gratisplanen kör fortfarande alla klasser. Pro ger tillbaka obegränsat med klasser och utskrivbara rapporter för $9/mån. Det här är ingen ny provperiod.",
+      "trialEndedBody": "Dina klasser, elever och rapporter är sparade. Teacher Pro öppnar allt igen för 9 $/månad. Det här är ingen ny provperiod.",
       "trialEndedCta": "Behåll Pro – 9 $/mån",
       "trialReactivateCta": "Återaktivera",
       "trialLifecycleTitle": "{count} dagar kvar av din Teacher Pro-provperiod",
@@ -16934,8 +16934,8 @@ const sv = {
       "pendingCheckoutTitle": "Slutför din Teacher Pro-konfiguration",
       "pendingCheckoutBody": "Du påbörjade en Teacher Pro-betalning som inte slutfördes. Fortsätt där du slutade för att låsa upp obegränsade klassrum och utskrivbara rapporter.",
       "pendingCheckoutCta": "Återuppta betalning",
-      "pendingCheckoutTrialTitle": "Slutför starten av din kostnadsfria 14-dagars provperiod",
-      "pendingCheckoutTrialBody": "0 $ idag, kort behövs, avbryt när som helst. Vi mejlar dagen innan du debiteras.",
+      "pendingCheckoutTrialTitle": "Slutför starten av din kostnadsfria 7-dagars provperiod",
+      "pendingCheckoutTrialBody": "0 $ idag, kort behövs. Efter 7 dagar kostar det 9 $/månad tills du avslutar. Vi mejlar dagen innan du debiteras.",
       "pendingCheckoutTrialCta": "Fortsätt med gratis provperiod",
       "pendingCheckoutClassLine": "Din klass har {count} elever. Gratis täcker {limit}.",
       "checkoutAbandonPrompt": "Vad stoppade dig?",
@@ -16957,7 +16957,7 @@ const sv = {
       "upgradePricingReassure": "Avsluta när du vill. Dina klassrum, lektioner och elevdata är alltid säkra.",
       "pricePerDay": "Ungefär 0,30 $ per dag",
       "everythingInFree": "Allt i Free, plus:",
-      "freeStartNote": "En riktig klass får plats — upp till 3 klasser med 50 elever vardera. Pro är för fler klasser eller för rapporterna.",
+      "freeStartNote": "Testa med dina riktiga klasser: 7 dagar gratis, kort behövs, sedan 9 $/månad. Eleverna spelar alltid gratis.",
       "proCtaSubtext": "Klart på 30 sekunder · Avsluta när du vill",
       "trustCancel": "Avsluta när du vill, ingen bindningstid",
       "trustDataSafe": "Dina data är säkra",
@@ -16976,7 +16976,7 @@ const sv = {
       "faqAutoRenew": "Dras betalningen automatiskt?",
       "faqAutoRenewAnswer": "Ja, din prenumeration förnyas varje månad. Du får ett påminnelsemail före varje förnyelse. Avsluta när du vill för att stoppa framtida betalningar.",
       "faqDataLoss": "Förlorar jag mina data om jag avslutar?",
-      "faqDataLossAnswer": "Nej. Om du avslutar förblir dina klassrum, lektioner och elevdata säkra. Du återgår bara till gratisplanens gränser (3 klasser, 50 elever per klass).",
+      "faqDataLossAnswer": "Nej. Om du avslutar sparas dina klassrum, lektioner och elevdata. Starta Teacher Pro igen när du vill, så öppnas de precis som du lämnade dem.",
       "legalNote": "Genom att uppgradera godkänner du våra användarvillkor och förstår vår återbetalningspolicy.",
       "refundPolicy": "Återbetalningspolicy",
       "renewsOn": "Nästa förnyelse",
@@ -17098,7 +17098,7 @@ const sv = {
       },
       "studentCap": "{{count}} / {{limit}} elever",
       "studentCapActive": "{{count}} aktiva elever",
-      "capTrialCta": "Testa Pro gratis i 14 dagar",
+      "capTrialCta": "Testa Pro gratis i 7 dagar",
       "studentCapHeadsUpFull": "Listan är full med aktiva elever. Nya elever kan fortfarande gå med medan ett spel pågår.",
       "studentCapHeadsUpOver": "{{over}} gick med över gratisgränsen under live-spel. Nya elever kan bara gå med medan ett spel pågår.",
       "studentCapHeadsUpCeiling": "Nya elever kan inte gå med förrän du skaffar Pro. Platser från tidigare lektioner som inte spelat på 14 dagar räknas inte längre.",
@@ -18246,7 +18246,7 @@ const sv = {
       "forTeachers": "För lärare / för att lära sig engelska",
       "eslBody": "Kör du klass, eller lär du dig engelska genom lek? ESL-sidan har lärarledda rundor, sex ordböcker och inga elevkonton.",
       "eslLink": "ESL-ordlekar för klassrummet",
-      "teachersBody": "Lärare och engelskinlärare: gratis klassrumsspel, temalistor och ett helklassbräde du kör från projektorn.",
+      "teachersBody": "Lärare och engelskinlärare: klassrumsspel, temalistor och ett helklassbräde du kör från projektorn.",
       "hubLink": "Utbildningshubb",
       "elementaryLink": "Engelsklekar för lågstadiet"
     },
@@ -19197,6 +19197,7 @@ const sv = {
       "missingRequirements": "Det saknas något",
       "startFailed": "Vi kunde inte starta spelet. Försök igen.",
       "gameEnded": "Det spelet har redan avslutats. Försök igen så får du en ny kod.",
+      "cardRequired": "Starta dina gratisdagar för att spela med klassen.",
       "tooFast": "Ett ögonblick – försök igen om några sekunder.",
       "more": "fler",
       "multiLessonHelp": "Blanda lektioner för mer variation",
@@ -19255,7 +19256,7 @@ const sv = {
       "badge_teacher": "Lärare",
       "badge_student": "Klassrum",
       "badge_promo": "Klassläge",
-      "promo_title": "Undervisa med LexiClash, helt gratis",
+      "promo_title": "Spela LexiClash med klassen",
       "promo_subtitle": "Kör ordspel med klassen, gör egna ordlistor och se vem som fastnar.",
       "promo_cta": "Se klassläget",
       "promo_line": "Lärare: ordspel live med klassen och egna ordlistor. Elever: gå med via en kod.",
@@ -19270,9 +19271,9 @@ const sv = {
     },
     "landing": {
       "pro": {
-        "title": "Gratis kör spelet. Teacher Pro visar vad de lärde sig.",
+        "title": "Klassen spelar. Teacher Pro visar vad de lärde sig.",
         "subtitle": "Efter ett spel: vem som kämpade, vilka ord som behöver repeteras och övning byggd på missarna.",
-        "comparisonAlt": "Jämförelse mellan gratisplanen och Teacher Pro",
+        "comparisonAlt": "Två låsta klassrum bredvid fyra öppna, upplåsta med Teacher Pro",
         "freeTier": "Gratis",
         "perMonth": "/månad",
         "classLimit": "Upp till {count} klasser",
@@ -19280,21 +19281,21 @@ const sv = {
         "noAds": "Inga annonser för dina elever",
         "customLists": "Dina egna ordlistor",
         "duels": "Orddueller i realtid",
-        "freeForever": "Gratisplanen går aldrig ut och kräver inget kort.",
+        "freeForever": "Nya lärare får 7 dagar gratis med kort, sedan $9/månad. Eleverna spelar alltid gratis.",
         "proTier": "Teacher Pro",
         "everythingInFree": "Allt i gratisplanen",
         "classLimitPro": "Obegränsat antal klasser",
         "studentLimitPro": "Ingen gräns för klasstorlek",
         "analytics": "Framstegsstatistik per elev",
         "chooseNow": "Skaffa Teacher Pro",
-        "whyNow": "Börja gratis, på riktigt. Pro är för när {count} elever i en klass inte räcker längre."
+        "whyNow": "Börja med 7 gratisdagar. Ett livespel rymmer {count} elever, och antalet klasser är obegränsat."
       },
       "duelTeaser": {
         "cta": "Utmana en vän",
         "headline": "Orddueller",
         "subtext": "Tävla live mot vänner"
       },
-      "freeAccess": "Helt gratis",
+      "freeAccess": "7 dagar gratis",
       "resourcesAriaLabel": "Utbildningsresurser",
       "goToDashboard": "Till panelen",
       "premium": "Premium",
@@ -19321,10 +19322,10 @@ const sv = {
       "hero": {
         "eyebrow": "För ordundervisning på svenska, hebreiska, japanska, engelska, spanska och ryska",
         "h1": "Ordförrådsspel för klassrummet, utan elevkonton.",
-        "sub": "Multiplayer-ordspel för hela klassen med dina egna ordlistor. Inga konton, inga annonser, inga nedladdningar: spela i valfri webbläsare. Byggt från grunden för {count} språk. Gratis basplan för lärare, Teacher Pro kostar $9/månad för obegränsade klasser och elever.",
+        "sub": "Multiplayer-ordspel för hela klassen med dina egna ordlistor. Inga elevkonton, inga annonser, inga nedladdningar: spela i valfri webbläsare. Byggt från grunden för {count} språk. Lärare får 7 dagar gratis med kort, sedan kostar Teacher Pro $9/månad tills du avslutar.",
         "cta_primary": "Begär läraråtkomst",
         "cta_secondary": "Visa demo",
-        "cta_note": "Gratis basplan att börja med • Direkt åtkomst",
+        "cta_note": "7 dagar gratis med kort, sedan $9/månad • Avsluta när du vill",
         "cta_schools": "Skola eller distrikt? Se planer →"
       },
       "mock": {
@@ -19413,7 +19414,7 @@ const sv = {
           "live_multiplayer": "Multiplayer-ordspel",
           "brain_training": "Hjärnövningar (minne, fokus)",
           "game_variety": "6 olika spellägen",
-          "free_for_teachers": "Gratis basplan för lärare"
+          "free_for_teachers": "Eleverna spelar alltid gratis"
         }
       },
       "trust": {
@@ -19426,11 +19427,11 @@ const sv = {
         "title": "Vanliga frågor från lärare",
         "q1": {
           "q": "Hur får jag lärargång?",
-          "a": "Fyll i det korta formuläret på /education/access. Åtkomsten ges direkt när du skickar in, och panelen öppnas på en gång."
+          "a": "Fyll i det korta formuläret på /education/access. Du kan spela ett provspel för klassen på en gång, och du lägger till ett kort när du vill använda det med klassen."
         },
         "q2": {
           "q": "Finns det en gratisplan?",
-          "a": "Ja, en gratis basplan för verifierade lärare: upp till 3 klasser med 50 elever vardera, inga annonser för elever. Teacher Pro ($9/månad) ger obegränsat antal klasser och ingen gräns för klasstorlek. Ett livespel rymmer upp till 50 spelare i alla planer."
+          "a": "Det finns en gratis provperiod, men ingen gratisplan. Lägg till ett kort och använd allt med klassen i 7 dagar. Vi mejlar dig dagen före den första betalningen. Sedan kostar Teacher Pro $9/månad tills du avslutar, med obegränsat antal klasser och upp till 50 elever i ett livespel. Eleverna spelar alltid gratis, utan reklam."
         },
         "q3": {
           "q": "Stöder LexiClash hebreiska, japanska, svenska och spanska?",
@@ -19446,7 +19447,7 @@ const sv = {
         },
         "q6": {
           "q": "Vad gör LexiClash annorlunda?",
-          "a": "Sex spellägen, verkligt flerspråkigt, noll annonser och ordförråd från elevernas eget språk. Dessutom gratis för lärare."
+          "a": "Sex spellägen, verkligt flerspråkigt, noll annonser och ordförråd från elevernas eget språk. Och eleverna spelar alltid gratis."
         },
         "q7": {
           "q": "Kan jag följa elevernas framsteg?",
@@ -19464,7 +19465,7 @@ const sv = {
       },
       "teacherLeadCta": {
         "title": "Är du lärare?",
-        "body": "LexiClash har en gratis basplan för lärare. Uppgradera till Pro för obegränsade klasser.",
+        "body": "Lärare får 7 dagar gratis med klassen, sedan kostar det $9/månad. Kort behövs, avsluta när du vill.",
         "button": "Få läraråtkomst"
       },
       "districtCta": {
@@ -19553,160 +19554,160 @@ const sv = {
     },
     "vsKahoot": {
       "goLimit": {
-        "eyebrow": "Platser i gratisplanen – ärlig jämförelse",
-        "title": "Kahoot! Go Free: tabellen säger 40. FAQ på samma sida säger 10. LexiClash: tydliga 50.",
-        "lede": "På kahoot.com/schools/plans listar Go Free-kolumnen Participant limit 40, medan FAQ “What are the participant limits per game?” svarar Go up to 10. LexiClash publicerar ett enda gratistak för klassen, 50 elever, så anslutningskoden stämmer med plansidan.",
+        "eyebrow": "Antal platser: ärlig jämförelse",
+        "title": "Kahoot! Go Free: tabellen säger 40. FAQ på samma sida säger 10. LexiClash: 50 i ett livespel, 7 dagar gratis, sedan $9/månad.",
+        "lede": "På kahoot.com/schools/plans listar Go Free-kolumnen Participant limit 40, medan FAQ “What are the participant limits per game?” svarar Go up to 10. LexiClash publicerar ett enda tal för ett livespel, 50 elever. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
         "kahootTitle": "Kahoot! Go Free: tabell 40 mot FAQ 10",
         "kahootBody": "Plan-tabell: Participant limit 40. FAQ på samma sida: Go up to 10 participants per game. Läraren vet inte vilket gratistak som gäller innan spelet startas.",
-        "lexiTitle": "LexiClash: tydlig gratisgräns för klassen",
-        "lexiBody": "Gratisplan: upp till 50 elever per klass (3 klasser). Ett publicerat tal, ingen krock mellan tabell och FAQ.",
+        "lexiTitle": "LexiClash: en tydlig gräns på 50",
+        "lexiBody": "Upp till 50 elever i ett livespel. Ett publicerat tal, ingen krock mellan tabell och FAQ. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Kahoots skolplaner:",
         "citeLabel": "kahoot.com/schools/plans",
         "citeSuffix": " – tabell Participant limit 40; FAQ “What are the participant limits per game?” Go up to 10.",
-        "cta": "Kör hela klassen gratis med tydlig gräns på 50 platser"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsWayground": {
       "starterLimit": {
-        "eyebrow": "Gratisplanens bibliotek: ärlig jämförelse",
-        "title": "Wayground Basic: max 20 aktiviteter i lagring. LexiClash: gratis klassrumsordförråd, inget tak på 20 resurser.",
-        "lede": "Wayground-planerna listar “20 max” aktivitetslagring, och hjälpsidan för Starter (uppdaterad 12 maj 2026) säger “Store up to 20 resources.” Gratis klassrumsordförråd i LexiClash har inget bibliotekstak på 20 resurser.",
+        "eyebrow": "Bibliotekets gränser: ärlig jämförelse",
+        "title": "Wayground Basic: max 20 aktiviteter i lagring. LexiClash: inget tak på 20 resurser, $9/månad efter 7 gratisdagar.",
+        "lede": "Wayground-planerna listar “20 max” aktivitetslagring, och hjälpsidan för Starter (uppdaterad 12 maj 2026) säger “Store up to 20 resources.” LexiClash har inget bibliotekstak på 20 resurser. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
         "waygroundTitle": "Wayground Basic: max 20",
         "waygroundBody": "Basic / Starter: Unlimited activity storage → 20 max. När du nått 20 måste du arkivera eller uppgradera innan du kan skapa mer, även om klassen fortfarande behöver repetitionsset.",
-        "lexiTitle": "LexiClash: gratis klassrumsordförråd",
-        "lexiBody": "Missade luckor blir en djuplänk till reteach Live, utan tak på 20 aktiviteter i gratisflödet för klassrum.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Missade luckor blir en djuplänk till reteach Live, utan tak på 20 aktiviteter. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Källa:",
         "citePlansLabel": "wayground.com/home/plans (“20 max”)",
         "citeHelpLabel": "help.wayground.com Starter (Updated 12 May 2026)",
         "citeSuffix": " – “20 activity limit: Store up to 20 resources”.",
-        "cta": "Starta gratis klassrumsordförråd utan tak på 20 resurser"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsGimkit": {
       "proExclusiveModes": {
-        "eyebrow": "Ärlig jämförelse: Pro Exclusive-lägen i gratisplanen",
-        "title": "Gimkit Basic: Pro Exclusive-lägen är begränsade till 5 spelare. LexiClash: gratis ordförråd för hela klassen.",
-        "lede": "Enligt Gimkits hjälpsida om maxantal spelare är Pro Exclusive-lägen begränsade till 5 spelare för Gimkit Basic-medlemmar. LexiClash gratis ordförrådsspel räcker för en hel klass (upp till 50), utan något läge som stannar vid 5 platser.",
+        "eyebrow": "Spelargränser och pris: ärlig jämförelse",
+        "title": "Gimkit Basic: Pro Exclusive-lägen är begränsade till 5 spelare. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "Enligt Gimkits hjälpsida om maxantal spelare är Pro Exclusive-lägen begränsade till 5 spelare för Gimkit Basic-medlemmar. I LexiClash rymmer ett livespel upp till 50 elever, utan något läge som stannar vid 5 platser. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
         "gimkitTitle": "Gimkit Basic: Pro Exclusive-lägen, max 5 spelare",
         "gimkitBody": "Utvalda lägen: obegränsat på Basic. Pro Exclusive-lägen: max 5 spelare tills du uppgraderar, även när hela klassen behöver läget.",
-        "lexiTitle": "LexiClash: gratis ordförråd för hela klassen",
-        "lexiBody": "Gratisplan: upp till 50 elever per klass i ordförrådsspel. En enda publicerad klassgräns, inget läge som krymper till fem platser.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel. En enda publicerad gräns, inget läge som krymper till fem platser. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Gimkit help:",
         "citePlayerMaximumsLabel": "Player maximums (Pro Exclusive → 5 on Basic)",
         "citeProFaqLabel": "Gimkit Pro FAQ",
         "citeSuffix": " — Pro Exclusive modes limited to 5 players for Gimkit Basic members.",
-        "cta": "Kör gratis ordförrådsspel med hela klassen, med en tydlig gräns på 50"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsMentimeter": {
       "free50": {
-        "eyebrow": "Gratisnivåns tak – ärlig jämförelse",
-        "title": "Mentimeter Free: 50 deltagare/månad. LexiClash: hela klassen gratis (50) + miss→reteach Live.",
-        "lede": "Mentimeters hjälp publicerar upp till 50 deltagare per månad; pristabellen listar Participants per month: 50. Räknaren nollställs på kontots skapandedatum, med 8 timmars respit för en presentation över 50. Free-marknadsföringspunkter säger Unlimited participants once per month. LexiClash gratis täcker upp till 50 elever per klass med miss-gap → reteach Live.",
+        "eyebrow": "Gränser och pris: ärlig jämförelse",
+        "title": "Mentimeter Free: 50 deltagare/månad. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "Mentimeters hjälp publicerar upp till 50 deltagare per månad; pristabellen listar Participants per month: 50. Räknaren nollställs på kontots skapandedatum, med 8 timmars respit för en presentation över 50. Free-marknadsföringspunkter säger Unlimited participants once per month. LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "mentiTitle": "Mentimeter Free (gratis) – publicerade tak",
         "mentiBody": "Help: upp till 50 deltagare per månad. Tabell Free: Participants per month: 50. Nollställs på skapandedatum; 8 timmars respit.",
-        "lexiTitle": "LexiClash – hela klassen gratis + miss→Live",
-        "lexiBody": "Gratisnivå: upp till 50 elever per klass för ordförrådsspel plus miss-gap → reteach Live. Ett tydligt gratisplatstak.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Ingen månadsräknare för deltagare.",
         "citePrefix": "Mentimeter:",
         "citeHelpLabel": "Help – Free account (50/månad)",
         "citePlansLabel": "plans?view=standard (tabell: 50)",
         "citeSuffix": " – 50 deltagare per månad; nollställs på skapandedatum; 8 timmars respit.",
-        "cta": "Kör gratis ordförråd för hela klassen med tydlig gräns på 50 platser"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsWooclap": {
       "starter5": {
-        "eyebrow": "Gratisnivåns tak – ärlig jämförelse",
-        "title": "Wooclap Starter: 5 aktiva frågor / 30d. LexiClash: gratis klassrum utan aktivfrågemätare.",
-        "lede": "Wooclaps hjälp (2 juni 2026) publicerar Starter gratis upp till 5 aktiva frågor; fler än 5 aktiva på 30 dagar → uppgradering. Aktiv = 3+ svar från unika deltagare. Prissidan listar 5 questions per month och Unlimited participants (upp till 1000). LexiClash gratis har ingen aktivfrågemätare.",
+        "eyebrow": "Gränser och pris: ärlig jämförelse",
+        "title": "Wooclap Starter: 5 aktiva frågor / 30d. LexiClash: ingen aktivfrågemätare, $9/månad efter 7 gratisdagar.",
+        "lede": "Wooclaps hjälp (2 juni 2026) publicerar Starter gratis upp till 5 aktiva frågor; fler än 5 aktiva på 30 dagar → uppgradering. Aktiv = 3+ svar från unika deltagare. Prissidan listar 5 questions per month och Unlimited participants (upp till 1000). LexiClash har ingen aktivfrågemätare. Klassverktyget kostar: 7 dagar gratis med kort, sedan $9/månad.",
         "wooTitle": "Wooclap Starter (gratis) – publicerade tak",
         "wooBody": "Help: upp till 5 aktiva frågor; >5 aktiva på 30 dagar → uppgradering. Aktiv = 3+ svar från unika deltagare. Pricing: 5 questions per month; Unlimited participants; upp till 1000.",
-        "lexiTitle": "LexiClash – gratis klassrum utan aktivfrågemätare",
-        "lexiBody": "Gratis ordförråd för klassen utan kvot på 5 aktiva / 30 dagar. Ärlig jämförelse av frågekvoten, ingen strid om deltagartak.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Ordförrådsspel för klassen utan kvot på 5 aktiva / 30 dagar. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Wooclap:",
         "citeHelpLabel": "Help – pricing (5 aktiva / 30d)",
         "citePlansLabel": "pricing-education (5 questions/month)",
         "citeSuffix": " – Starter: 5 aktiva frågor / 30 dagar; aktiv = 3+ unika svar; upp till 1000 deltagare.",
-        "cta": "Kör gratis ordförråd för klassen utan aktivfrågemätare"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsSocrative": {
       "freeTier": {
-        "eyebrow": "Gratisgränser – ärlig jämförelse",
-        "title": "Socrative Free: 5 Quizzes / 1 Room / 50 elever. LexiClash: hela klassen gratis (50) + miss→Live.",
-        "lede": "Socrative publicerar Free: 5 Quizzes, 1 Room, 50 elever per aktivitet. Skilt från Wayground Basic 20 max. LexiClash free täcker upp till 50 per klass + miss→Live.",
+        "eyebrow": "Gränser och pris: ärlig jämförelse",
+        "title": "Socrative Free: 5 Quizzes / 1 Room / 50 elever. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "Socratives prissida publicerar Free: 5 Quizzes, 1 Room, 50 elever per aktivitet (plus 30 dagars rapporthistorik). LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "socTitle": "Socrative Free – publicerade gränser",
         "socBody": "Pricing Free: 5 Quizzes · 1 Room · 50 elever · 30-dagars historik.",
-        "lexiTitle": "LexiClash – hela klassen gratis + miss→Live",
-        "lexiBody": "Free: upp till 50 elever per klass + miss-gap → reteach Live. Inget 5-quiz / 1-rumstak.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Inget tak på 5 quiz / 1 rum.",
         "citePrefix": "Socrative:",
         "citePlansLabel": "socrative.com/pricing (Free: 5 / 1 / 50)",
         "citeHelpLabel": "Help – choosing the right plan",
         "citeSuffix": " – Free: 5 Quizzes · 1 Room · 50 elever.",
-        "cta": "Kör gratis ordförråd för hela klassen med tydlig gräns på 50 platser"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsClassPoint": {
       "basicFree": {
-        "eyebrow": "Gratisgränser – ärlig jämförelse",
-        "title": "ClassPoint Basic Free: Max-25-class-size / 5 frågor per PPT. LexiClash: hela klassen gratis (50) + miss→Live.",
-        "lede": "ClassPoint publicerar Basic Free: Max-25-class-size, 5 frågor per PPT, 5 typer, 3 Draggable, 3 sparade klasser. Skilt från Socrative Free 5/1/50. LexiClash free täcker upp till 50 per klass + miss→Live.",
+        "eyebrow": "Gränser och pris: ärlig jämförelse",
+        "title": "ClassPoint Basic Free: Max-25-class-size / 5 frågor per PPT. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "ClassPoints prissida publicerar Basic Free: Max-25-class-size, 5 frågor per PPT, 5 frågetyper, 3 Draggable, 3 sparade klasser. LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "cpTitle": "ClassPoint Basic Free – publicerade gränser",
         "cpBody": "Pricing Basic Free: Max-25-class-size · 5 Questions/PPT · 5 types · 3 Draggable · 3 saved classes.",
-        "lexiTitle": "LexiClash – hela klassen gratis + miss→Live",
-        "lexiBody": "Free: upp till 50 elever per klass + miss-gap → reteach Live. Inget Max-25 / 5 frågor per PPT-tak.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Inget tak på Max-25 / 5 frågor per PPT.",
         "citePrefix": "ClassPoint:",
         "citePlansLabel": "classpoint.io/pricing (Basic Free: 25 / 5 Q)",
         "citeSchoolsLabel": "Schools & districts (Premium contrast)",
         "citeSuffix": " – Basic Free: Max-25-class-size · 5 Questions per PPT.",
-        "cta": "Kör gratis ordförråd för hela klassen med tydlig gräns på 50 platser"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsPearDeck": {
       "teacherFree": {
         "eyebrow": "Ärlighet kring namngivna svar – Free vs Premium",
         "title": "Pear Deck Teacher Free: anonym projektor; namn via kalkylbladsexport. LexiClash: klassroster + namngiven feedback.",
-        "lede": "Pear Deck Teacher Free publicerar unlimited Sessions/deltagare och visar svar anonymt. Namn på Free: export till spreadsheet eller Flashcard Factory hover. Premium Teacher Dashboard: namn, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash free täcker upp till 50 med roster / namngiven feedback.",
+        "lede": "Pear Deck Teacher Free publicerar unlimited Sessions/participants och visar svaren anonymt. Namn på Free: export till kalkylblad eller Flashcard Factory hover. Premium Teacher Dashboard visar namn, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback. LexiClash har ingen gratisplan för klasser: klasslista och namngiven feedback ingår i Teacher Pro, 7 dagar gratis med kort, sedan $9/månad.",
         "pdTitle": "Pear Deck Teacher Free – namngräns",
         "pdBody": "Unlimited Sessions + deltagare · anonym projektor · namn endast via spreadsheet eller Flashcard Factory hover. Premium: named Teacher Dashboard, hide/block, Drawing/Draggable, Reflect & Review, Teacher Feedback.",
-        "lexiTitle": "LexiClash – klassroster + namngiven feedback på free",
-        "lexiBody": "Free: upp till 50 elever per klass + roster / namngiven feedback + miss-gap → reteach Live. Ingen Premium-spärr för namn.",
+        "lexiTitle": "LexiClash: klasslista + namngiven feedback",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, med klasslista, namngiven feedback och miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Pear Deck:",
         "citePlansLabel": "peardeck.com/pricing (Teacher Free vs Premium)",
         "citeHelpLabel": "Handling Inappropriate Responses (Free export / Premium Dashboard)",
         "citeSuffix": " – Teacher Free: anonym projektor; namn via spreadsheet.",
-        "cta": "Kör gratis ordförråd med roster + namngiven feedback (tydlig gräns på 50 platser)"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsPadlet": {
       "neonFree": {
         "eyebrow": "Ärlighet Neon Free – 3 padlets + 20MB",
-        "title": "Padlet Neon Free: 3 aktiva padlets + 20MB per fil. LexiClash: gratis ordlek för hela klassen (50) – ingen 3-brädsgräns.",
-        "lede": "Padlet Neon Free publicerar 3 aktiva padlets och 20MB uppladdningsgräns per fil (1 användare, video 2 min / ljud 5 min). Platinum: unlimited padlets + 500MB. LexiClash free täcker upp till 50 med miss-gap → reteach Live – ingen Neon Free 3-brädsgräns.",
+        "title": "Padlet Neon Free: 3 aktiva padlets + 20MB per fil. LexiClash: ingen 3-brädsgräns, $9/månad efter 7 gratisdagar.",
+        "lede": "Padlet Neon Free publicerar 3 aktiva padlets och en gräns på 20MB per fil (1 användare, video 2 min / ljud 5 min). Platinum: obegränsat antal padlets + 500MB. LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "padletTitle": "Padlet Neon Free – bräd- och uppladdningsgränser",
         "padletBody": "3 aktiva padlets · 20MB per fil · 1 användare · video 2 min / ljud 5 min. Platinum: unlimited padlets + 500MB.",
-        "lexiTitle": "LexiClash – gratis ordlek för hela klassen utan 3-brädsgräns",
-        "lexiBody": "Free: upp till 50 elever per klass + miss-gap → reteach Live. Ingen Neon Free 3-padlet / 20MB-gräns för klasspel.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Ingen gräns på 3 bräden eller 20MB i klassens spel.",
         "citePrefix": "Padlet:",
         "citeHelpLabel": "padlet.help …/is-it-free (Neon Free: 3 padlets + 20MB)",
         "citeSubsLabel": "padlet.com/site/subscriptions (Free vs Platinum)",
         "citeSuffix": " – Neon Free: 3 aktiva padlets + 20MB per fil.",
-        "cta": "Kör gratis ordförråd för hela klassen utan 3-brädsgräns (tydlig gräns på 50 platser)"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsNearpod": {
       "silverFree": {
-        "eyebrow": "Gratisnivåns tak – ärlig jämförelse",
-        "title": "Nearpod Silver: 40 elevanslutningar + 300 MB. LexiClash: hela klassen gratis (50) + miss→reteach Live.",
-        "lede": "Nearpods prissida publicerar på Silver gratis 40 elevanslutningar per lektion och 300 MB lagring (Gold 75 / Platinum 90 / School·District 250). LexiClash gratis täcker upp till 50 elever per klass med miss-gap → reteach Live.",
+        "eyebrow": "Gränser och pris: ärlig jämförelse",
+        "title": "Nearpod Silver: 40 elevanslutningar + 300 MB. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "Nearpods prissida publicerar på Silver gratis 40 elevanslutningar per lektion och 300 MB lagring (Gold 75 / Platinum 90 / School·District 250). LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "nearpodTitle": "Nearpod Silver (gratis) – publicerade tak",
         "nearpodBody": "Silver $0: 40 anslutningar per lektion + 300 MB. Gold 75 / Platinum 90 / School·District 250.",
-        "lexiTitle": "LexiClash – hela klassen gratis + miss→Live",
-        "lexiBody": "Gratisnivå: upp till 50 elever per klass för ordförrådsspel plus miss-gap → reteach Live. Ett tydligt gratisplatstak.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad. Ingen separat lagringsgräns på 300 MB.",
         "citePrefix": "Nearpod-priser:",
         "citePricingLabel": "nearpod.com/pricing (Silver $0)",
         "citeSuffix": " – Silver 40 anslutningar + 300 MB; Gold 75; Platinum 90; School/District 250.",
-        "cta": "Kör gratis ordförråd för hela klassen med tydlig gräns på 50 platser"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "vsBlooket": {
@@ -19724,19 +19725,19 @@ const sv = {
         "cta": "Testa miss-gap → Live utan att bygga om ett set"
       },
       "freeTier": {
-        "eyebrow": "Gratisnivåns tak – ärlig jämförelse",
-        "title": "Blooket Starter: ≤60 live-spelare + läxa 14 dagar. LexiClash: hela klassen gratis (50) + miss→reteach Live.",
-        "lede": "Blookets hjälp och upgrade publicerar på Starter gratis upp till 60 live-spelare och läxdeadlines upp till 14 dagar (Plus höjer till 300 / 365). LexiClash gratis täcker upp till 50 elever per klass med miss-gap → reteach Live.",
+        "eyebrow": "Gränser och pris: ärlig jämförelse",
+        "title": "Blooket Starter: ≤60 live-spelare + läxa 14 dagar. LexiClash: 50 per livespel, $9/månad efter 7 gratisdagar.",
+        "lede": "Blookets hjälp och upgrade publicerar på Starter gratis upp till 60 live-spelare och läxdeadlines upp till 14 dagar (Plus höjer till 300 / 365). LexiClash har ingen gratisplan för klasser: 7 dagar gratis med kort, sedan $9/månad. Ett livespel rymmer upp till 50 elever, med miss-gap → reteach Live.",
         "blooketTitle": "Blooket Starter (gratis) – publicerade tak",
         "blooketBody": "Upp till 60 personer live på gratis; Plus upp till 300. Läxor: upp till 14 dagar på Starter, upp till 365 på Plus.",
-        "lexiTitle": "LexiClash – hela klassen gratis + miss→Live",
-        "lexiBody": "Gratisnivå: upp till 50 elever per klass för ordförrådsspel plus miss-gap → reteach Live. Ett tydligt gratisplatstak.",
+        "lexiTitle": "LexiClash: 7 dagar gratis, sedan $9/månad",
+        "lexiBody": "Upp till 50 elever i ett live-ordspel, plus miss-gap → reteach Live. 7 dagar gratis med kort, sedan $9/månad.",
         "citePrefix": "Blooket-hjälp / upgrade:",
         "citeIsFreeLabel": "Is Blooket Free? (≤60 gratis)",
         "citePlusLabel": "Blooket Plus Features (300 / 365d)",
         "citeUpgradeLabel": "Upgrade (Starter vs Plus)",
         "citeSuffix": " – Starter ≤60 live + läxa ≤14d; Plus ≤300 + ≤365d.",
-        "cta": "Kör gratis ordförråd för hela klassen med tydlig gräns på 50 platser"
+        "cta": "Spela med upp till 50 elever: 7 dagar gratis, sedan $9/månad"
       }
     },
     "practice": {
@@ -20213,10 +20214,10 @@ const sv = {
       }
     },
     "access": {
-      "h1": "Skapa ditt gratis lärarkonto",
+      "h1": "Skapa ditt lärarkonto",
       "lede": "Registrera dig med Google eller e-post, bekräfta adressen och svara på två snabba frågor. Du kommer in direkt — ingen granskningskö.",
       "redirect_title": "Den sidan kräver lärarbehörighet",
-      "redirect_body": "Du var på väg till {{dest}}. Skapa ditt gratis lärarkonto nedan så öppnas sidan — lärare kommer in direkt.",
+      "redirect_body": "Du var på väg till {{dest}}. Skapa ditt lärarkonto nedan så öppnas sidan. Lärare kommer in direkt.",
       "redirect_dest_fallback": "dina klassrumsverktyg",
       "redirect_chip": "Du var på väg till {{dest}}",
       "full_name": "Ditt fulla namn",
@@ -20279,12 +20280,12 @@ const sv = {
       "auth_required_cta": "Registrera med e-post",
       "auth_signin_cta": "Har du redan ett konto? Logga in",
       "trust_instant": "Direkt åtkomst, ingen granskningskö",
-      "trust_free": "Gratis lärarplan, utan slutdatum",
+      "trust_free": "7 dagar gratis med klassen, sedan $9/månad",
       "trust_nologins": "Inga elevkonton, ingen installation",
-      "cta_micro": "Tar 60 sekunder · Inget kreditkort",
-      "trust_code": "Du har en kod på under en minut",
+      "cta_micro": "Tar 60 sekunder · Kort behövs bara för att spela med klassen",
+      "trust_code": "Ett provspel att testa först, utan kort",
       "tile_a": "A",
-      "plans_compare": "Gratis: upp till 3 klasser med 50 elever, alla live-lägen och egna ordlistor. Pro: obegränsat antal klasser, PDF- och CSV-rapporter, läxverktyg.",
+      "plans_compare": "Provspel: inget kort. Teacher Pro: 7 dagar gratis, sedan $9/månad, med obegränsat antal klasser, alla live-lägen, egna ordlistor, PDF- och CSV-rapporter, läxverktyg.",
       "nav_play": "Spela",
       "see_how": "Vill du se det först? Prova förhandsvisningen",
       "nav_pricing": "Priser",
@@ -20315,14 +20316,14 @@ const sv = {
       "school_placeholder": "Skola, läxhjälp eller hemundervisning",
       "next": {
         "step1_title": "Skapa konto",
-        "step1_body": "Med Google eller e-post. Inget kort behövs.",
+        "step1_body": "Med Google eller e-post. Inget kort i det här steget.",
         "step2_title": "Steg 2: Bekräfta + 2 frågor",
         "step2_body": "Klicka på länken vi mejlar och berätta vilken roll du har och hur du ska använda LexiClash. Åtkomsten ges direkt.",
         "step3_title": "Skapa en klass, dela koden",
-        "step3_body": "Lägg till en ordlista, starta ett spel, och eleverna går med från valfri webbläsare."
+        "step3_body": "Starta dina 7 gratisdagar, lägg till en ordlista, och eleverna går med från valfri webbläsare."
       },
       "pro_title": "Vill du ha Teacher Pro?",
-      "pro_body": "{price}/månad, {days} dagars gratis provperiod",
+      "pro_body": "{days} dagar gratis med kort, sedan {price}/månad",
       "pro_cta": "Se Teacher Pro",
       "regular_game_title": "Inte lärare?",
       "regular_game_body": "Spela LexiClash gratis. Börja här, ansök om lärartillgång senare.",
@@ -20380,7 +20381,7 @@ const sv = {
         "submit_error": "Något gick fel. Försök igen.",
         "rate_limited": "För många inlämningar. Försök igen om 24 timmar.",
         "success_title": "Tack, vi har tagit emot det",
-        "success_body": "Vi bekräftar din provperiod och delar information om skolplanen inom 1–2 arbetsdagar. Fortsätt spela med din klass under tiden. Det är gratis.",
+        "success_body": "Vi mejlar dig information om skolplanen inom 1–2 arbetsdagar. Under tiden kan alla fortsätta spela de vanliga LexiClash-spelen gratis.",
         "class_size": "Klassstorlek",
         "teachers": "Hur många lärare behöver Pro?",
         "privacy_note": "Vi använder detta endast för att kontakta dig om skolfunktioner. Ingen spam."
@@ -20393,7 +20394,7 @@ const sv = {
         "name": "Teacher Pro",
         "interval": "/mån",
         "blurb": "Alla rapporter, miss-gap-läxor och omlärningsverktyg för en lärare.",
-        "cta": "Starta gratis provperiod på 14 dagar"
+        "cta": "Starta gratis provperiod på 7 dagar"
       },
       "school": {
         "name": "Skolor och avdelningar",
@@ -21393,7 +21394,7 @@ const sv = {
     "a": {
       "whatIs": "LexiClash är ett ordspel för flera spelare där du tävlar mot vänner eller AI-motståndare om att hitta ord på en delad spelplan. Spela ensam, utmana dagliga pussel eller tävla i realtidsmatcher på hebreiska, engelska, svenska och japanska.",
       "createAccount": "Du kan spela som gäst eller skapa ett konto med Google-inloggning. Med ett konto kan du spara framsteg, följa statistik, tävla på topplistor och spela på olika enheter.",
-      "isFree": "Ja, LexiClash är helt gratis. Alla spellägen inklusive enspelarläge, flerspelarläge och dagliga utmaningar är tillgängliga utan kostnad.",
+      "isFree": "Ja. Det är gratis att spela LexiClash, inklusive enspelarläge, flerspelarläge och dagliga utmaningar. Teacher Pro är en betald plan för klassrum.",
       "scoring": "Poäng delas ut baserat på ordlängd och bokstavsvärden. Längre ord ger fler poäng. Ovanliga bokstäver som Q, Z och X har högre värden. Bonuspoäng delas ut för att hitta alla ord på spelplanen.",
       "gameModes": "LexiClash erbjuder tre huvudlägen: (1) Enspelarläge: öva mot AI med olika svårighetsgrader, (2) Flerspelarläge: realtidsmatcher mot andra spelare, (3) Daglig utmaning: tävla på samma pussel som spelare världen över.",
       "dailyChallenge": "Varje dag vid midnatt UTC genereras ett nytt pussel som alla spelare världen över kan försöka lösa. Du får en chans per dag att hitta så många ord som möjligt. Din poäng registreras på den dagliga topplistan.",
@@ -23609,8 +23610,8 @@ const sv = {
       "modes": "Livespellägen",
       "assignments": "Uppgifter per klass"
     },
-    "trialLine": "De första {days} dagarna med Teacher Pro är gratis, en gång per lärare. Avsluta när du vill.",
-    "modesSub": "Vissa lägen körs på projektorn, andra på elevernas mobiler. Alla lägen är gratis att spela, och lugnt läge för ängsliga elever ingår i Pro.",
+    "trialLine": "De första {days} dagarna med Teacher Pro är gratis, en gång per lärare. Kort behövs, avsluta när du vill.",
+    "modesSub": "Vissa lägen körs på projektorn, andra på elevernas mobiler. Teacher Pro har alla lägen, även ett lugnt läge för ängsliga elever.",
     "pill": "Pro",
     "mastery": {
       "title": "Ordbehärskning",
@@ -23753,9 +23754,9 @@ const sv = {
     },
     "plans": {
       "bestFor": "Passar för",
-      "startFree": "Börja gratis",
+      "startFree": "Testa ett provspel",
       "createTeacherAccount": "Skapa ett lärarkonto",
-      "freeBestFor": "Att testa med dina första klasser.",
+      "freeBestFor": "Lärare som gick med i den här planen.",
       "trialBadge": "{days} dagar gratis",
       "recommended": "Rekommenderas",
       "howItWorks": "Så funkar det",
@@ -23764,7 +23765,7 @@ const sv = {
       "trialCta": "Starta {days} dagars gratis provperiod",
       "buyNowInstead": "Eller köp direkt: {price}/månad",
       "buyCta": "Skaffa Teacher Pro: {price}/månad",
-      "trialNote": "Gratis i {days} dagar, sedan {price}/månad.",
+      "trialNote": "Gratis i {days} dagar, sedan {price}/månad tills du avslutar.",
       "proBestFor": "Att se vem som kör fast efter varje spel och fixa det dagen efter.",
       "schoolName": "Skolor och ämneslag",
       "schoolTagline": "För {min} lärare eller fler",
@@ -23805,15 +23806,15 @@ const sv = {
     },
     "faq": {
       "trialQ": "Hur fungerar den gratis provperioden?",
-      "trialA": "Nya Teacher Pro-konton får de första {days} dagarna gratis, sedan kostar det {price}/månad. Avsluta före dag {days} så debiteras du inte. En provperiod per konto.",
+      "trialA": "Lägg till ett kort så är de första {days} dagarna gratis. Sedan kostar det {price}/månad tills du avslutar. Vi mejlar dig dagen före den första betalningen. Avsluta före dag {days} så betalar du ingenting. En provperiod per konto.",
       "cancelQ": "Kan jag avsluta när som helst?",
       "cancelA": "Ja. Öppna Hantera betalning på den här sidan och avsluta med några klick. Pro gäller till slutet av perioden du har betalat för.",
       "downgradeQ": "Vad händer med mina klasser om jag slutar med Pro?",
-      "downgradeA": "Inget raderas. Dina klasser, ordlistor och elevhistorik finns kvar. Gratisgränserna gäller igen ({classes} klasser, {students} elever per klass) och Pro-rapporterna låses tills du kommer tillbaka.",
+      "downgradeA": "Inget raderas. Klasser, ordlistor, elevhistorik och rapporter sparas, men de är stängda tills du startar Teacher Pro igen. Lärare som redan hade den gamla gratisplanen går tillbaka till dess gränser ({classes} klasser, {students} elever per klass).",
       "playersQ": "Hur många elever kan spela samtidigt?",
-      "playersA": "Upp till {players} i ett livespel, i båda planerna. Pro tar bort gränserna för hur många klasser du har och hur många elever varje klasslista rymmer.",
+      "playersA": "Upp till {players} i ett livespel. Med Teacher Pro finns ingen gräns för hur många klasser du har eller hur många elever varje klasslista rymmer.",
       "studentsQ": "Betalar eleverna eller ser de reklam?",
-      "studentsA": "Aldrig. Eleverna spelar gratis i båda planerna, utan reklam.",
+      "studentsA": "Aldrig. Eleverna spelar alltid gratis, utan reklam.",
       "schoolPaysQ": "Kan skolan betala i stället för mig?",
       "schoolPaysA": "Ja. Tryck på ”Vill du att skolan betalar?” för att skicka en färdig förfrågan till rektorn, eller öppna fliken För skolor och begär en offert för ditt lag.",
       "schoolPriceQ": "Erbjuder ni skolpriser?",
@@ -23838,7 +23839,7 @@ const sv = {
       "teacher": "För lärare",
       "school": "För skolor"
     },
-    "compareAll": "Jämför Free och Pro sida vid sida",
+    "compareAll": "Jämför planerna sida vid sida",
     "strip": {
       "title": "Det här visar Pro efter ett spel",
       "lead": "Exempeldata från en klass. Dina egna klasser fyller i resten."
@@ -23914,9 +23915,9 @@ const sv = {
     },
     "checkoutCta": {
       "heading": "Teacher Pro: {price}/mån",
-      "body": "Obegränsade klasser, analys och utskrivbara rapporter. Gratisplanen finns kvar: {classes} klasser × {students} elever.",
+      "body": "Obegränsade klasser, analys och utskrivbara rapporter. Eleverna spelar alltid gratis.",
       "cta": "Starta Teacher Pro: {price}/mån",
-      "note": "Avsluta när du vill · Gratisplanen förblir gratis"
+      "note": "Avsluta när du vill · Dina klasser är sparade"
     }
   },
   "eg2Rep": {
@@ -24005,8 +24006,8 @@ const sv = {
       "articlesCount": "{count} guider",
       "faqTitle": "Snabba svar",
       "ctaTitle": "Din klass är ett tryck bort",
-      "ctaBody": "Gratis för lärare, inga elevkonton, inget kort. Öppna lärarens startsida och tryck Starta live.",
-      "ctaPrimary": "Öppna lärarens startsida, gratis",
+      "ctaBody": "7 dagar gratis med klassen, sedan $9/månad. Kort behövs, inga elevkonton. Öppna lärarens startsida och tryck Starta live.",
+      "ctaPrimary": "Öppna lärarens startsida",
       "ctaSecondary": "Se ett livespel först",
       "stuckTitle": "Fastnat ändå?",
       "stuckBody": "Berätta vad du försökte göra. En riktig person i teamet svarar.",
@@ -24054,7 +24055,7 @@ const sv = {
       "tutorial": "Genomgång",
       "guide": "Guide",
       "tip": "Lärartips",
-      "pro": "Gratis och Pro",
+      "pro": "Om Teacher Pro",
       "helpfulQ": "Fick du svar på din fråga?",
       "yes": "Ja",
       "no": "Inte riktigt",
@@ -24066,7 +24067,7 @@ const sv = {
       "eyebrow": "Nästa steg",
       "startClass": {
         "title": "Testa med klassen i dag",
-        "body": "Lärarens startsida är gratis. Tryck Starta live så står koden på tavlan på några sekunder.",
+        "body": "Öppna lärarens startsida och tryck Starta live, så står koden på tavlan på några sekunder.",
         "cta": "Öppna lärarens startsida"
       },
       "liveGame": {
@@ -24076,7 +24077,7 @@ const sv = {
       },
       "upgrade": {
         "title": "Se vad Pro visar dig",
-        "body": "Ordbehärskning, utskrivbara rapporter och lugnt läge. Testa alla Pro-funktioner gratis först.",
+        "body": "Ordbehärskning, utskrivbara rapporter och lugnt läge. 7 dagar gratis med kort, sedan $9/månad.",
         "cta": "Se Teacher Pro"
       },
       "schools": {
@@ -24270,7 +24271,7 @@ const sv = {
       "proPill": "Pro",
       "invitePrompt": "Känner du en lärare som skulle gilla det här?",
       "inviteCta": "Bjud in en kollega",
-      "inviteText": "Min klass spelade just ett ordspel på LexiClash. Det är gratis för lärare, ta en titt:",
+      "inviteText": "Min klass spelade just ett ordspel på LexiClash. Eleverna spelar gratis och lärare får testa gratis i 7 dagar, ta en titt:",
       "noScoresHint": "Samma bräde, ny start. Spela igen så får klassen ett nytt försök.",
       "title": "Rundans resultat",
       "statStudents": "Elever",
@@ -24554,8 +24555,8 @@ const sv = {
         "classes": "Obegränsat antal klasser och utskrivbara rapporter"
       },
       "cta": "Se vad Pro ger",
-      "trialCta": "Starta 14 dagars gratis provperiod",
-      "trialFine": "Lägg till ett kort för att börja. Gratis i 14 dagar, sedan {price}/månad om du inte avslutar.",
+      "trialCta": "Starta 7 dagars gratis provperiod",
+      "trialFine": "Lägg till ett kort för att börja. Gratis i 7 dagar, sedan {price}/månad om du inte avslutar.",
       "dismiss": "Inte nu"
     },
     "onboarding": {
@@ -24822,11 +24823,11 @@ const sv = {
     },
     "modes": {
       "title": "{count} sätt att spela samma ordlista",
-      "sub": "Vissa lägen körs på projektorn, andra på elevernas mobiler. Alla lägen är gratis.",
+      "sub": "Vissa lägen körs på projektorn, andra på elevernas mobiler. Alla lägen ingår.",
       "moreLabel": "Fler lägen"
     },
     "pro": {
-      "trialLine": "Nya konton får de första {days} dagarna gratis. Avsluta när du vill."
+      "trialLine": "De första {days} dagarna är gratis, en gång per lärare. Kort behövs, avsluta när du vill."
     },
     "cards": {
       "schoolMonthly": "Från {monthly} i månaden per lärare vid årsbetalning: upp till {save} % mindre än Teacher Pro per månad.",
@@ -24840,7 +24841,7 @@ const sv = {
       "pastDue": "Din senaste betalning gick inte igenom. Uppdatera kortet under fakturering för att behålla Pro.",
       "gifted": "Pro i gåva till {date}",
       "giftedOpen": "Pro i gåva",
-      "giftedNote": "Inget att betala och inget att avsluta. Kontot går tillbaka till gratisplanen av sig självt."
+      "giftedNote": "Inget att betala och inget att avsluta. Det tar slut av sig självt, och dina klasser är sparade."
     },
     "reports": {
       "title": "Se vem som kämpade, efter varje spel",

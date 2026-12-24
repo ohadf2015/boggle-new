@@ -2,10 +2,9 @@
  * Polar Teacher Pro trial-expiry conversion journey.
  *
  * Distinct from `trialReminders.ts` (access-trial t-3/t-0/t+3) and from
- * `polarTrialDay10.ts` (live trial, 4–1 days left). This clock is the Polar
- * 14-day Pro trial at/after the instant it ends: t-0 (ends today / just
- * lapsed), t+3, and the t+14 / t+30 "your classes are still here" win-back. Day-10 keeps the mid-late nudge so this module
- * never returns a bucket while days remain.
+ * `polarTrialDayBefore.ts` (live trial, the day before the charge). This clock is the Polar
+ * card trial at/after the instant it ends: t-0 (ends today / just
+ * lapsed), t+3, and the t+14 / t+30 "your classes are still here" win-back. It never returns a bucket while days remain.
  *
  * Pure so the schedule is testable without a DB or an email provider.
  */
@@ -65,7 +64,7 @@ export function pickPolarTrialExpiryJourney(args: PolarTrialExpirySignals): Pola
 
   const daysPast = (args.nowMs - exp) / DAY_MS;
   if (daysPast > MAX_DAYS_PAST_POLAR_EXPIRY) return null;
-  // Remaining days belong to the day-10 cron (4 down through 1).
+  // Remaining days belong to the day-before notice.
   if (daysPast < 0) return null;
 
   const sent = new Set(args.alreadySent ?? []);

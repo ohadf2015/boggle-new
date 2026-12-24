@@ -2,6 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 const mockUseTeacherAccess = vi.fn();
+// The role gate is the subject here; the plan inside it is settled (TeacherPlanGate.test.tsx covers it).
+vi.mock('@/hooks/useTeacherPro', () => ({ useTeacherPro: () => ({ planAccess: 'pro', loading: false, known: true }) }));
 vi.mock('@/lib/education/useTeacherAccess', () => ({
   useTeacherAccess: () => mockUseTeacherAccess(),
 }));

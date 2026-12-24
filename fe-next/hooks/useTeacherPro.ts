@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import type { SubscriptionSource } from '@/lib/education/proGrant';
+import { readTeacherPlanAccess, type TeacherPlanAccess } from '@/lib/education/teacherPlanRule';
 import { fetchStatus, type StatusBody } from '@/lib/education/teacherProStatusRead';
 
 export interface TeacherProGrant {
@@ -20,6 +21,8 @@ export type TeacherProStatus = 'active' | 'past_due' | 'canceled' | 'paused' | '
 
 export interface TeacherProState {
   hasPro: boolean;
+  /** What the teacher may do: 'needs_card' sees the teaser. Null (unknown) lets them through. */
+  planAccess: TeacherPlanAccess | null;
   loading: boolean;
   /** Where Pro comes from: the payment provider or a complimentary admin grant. */
   source: SubscriptionSource;
@@ -66,16 +69,21 @@ export interface TeacherProState {
 }
 
 const FREE: Omit<TeacherProState, 'loading' | 'refresh'> = {
-  hasPro: false, source: 'polar', status: 'active', periodEnd: null, trialExpires: null, cancelAtPeriodEnd: false, cancelReason: null, accessTrialExpires: null, accessTrialEnded: false, accessTrialWaiting: false, trialUsed: false, ranClassGame: null, liveGamesUsedMonth: null, known: false, grant: null, grantExpired: false, portalUrl: null, pendingCheckout: false, pendingCheckoutMode: null, pendingCheckoutStartedAt: null, checkoutAbandonReason: null,
+  hasPro: false, planAccess: null, source: 'polar', status: 'active', periodEnd: null, trialExpires: null, cancelAtPeriodEnd: false, cancelReason: null, accessTrialExpires: null, accessTrialEnded: false, accessTrialWaiting: false, trialUsed: false, ranClassGame: null, liveGamesUsedMonth: null, known: false, grant: null, grantExpired: false, portalUrl: null, pendingCheckout: false, pendingCheckoutMode: null, pendingCheckoutStartedAt: null, checkoutAbandonReason: null,
 };
 
 const RETRY_MS = 1500;
-let lastKnown: { userId: string; state: Omit<TeacherProState, 'loading' | 'refresh'> } | null = null;
+type ProSnapshot = Omit<TeacherProState, 'loading' | 'refresh'>;
+let lastKnown: { userId: string; state: ProSnapshot } | null = null;
+// Every mounted reader, so one fresh answer (the poll after checkout) reaches them all: the
+// plan gate opens the moment the trial is on, without a reload.
+const readers = new Set<{ userId: () => string; apply: (state: ProSnapshot) => void }>();
 
 function stateFrom(data: StatusBody): Omit<TeacherProState, 'loading' | 'refresh'> {
   const status = (data?.status as TeacherProStatus) || 'active';
   return {
     hasPro: data?.has_pro === true,
+    planAccess: readTeacherPlanAccess(data?.plan_access),
     source: (data?.source as SubscriptionSource) || 'polar',
     status,
     periodEnd: (data?.current_period_end as string | null) ?? null,
@@ -125,15 +133,25 @@ function stateFrom(data: StatusBody): Omit<TeacherProState, 'loading' | 'refresh
  *   tab saw for this same account is reused, else `loading` stays true. A paying teacher on flaky school wifi
  *   sees a neutral state, not "Upgrade". Only a signed-out answer resolves to free.
  */
-export function useTeacherPro(): TeacherProState {
+export function useTeacherPro({ peek = false }: { peek?: boolean } = {}): TeacherProState {
   const [state, setState] = useState<Omit<TeacherProState, 'loading' | 'refresh'>>(FREE);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
   const userIdRef = useRef('');
   userIdRef.current = user?.id ?? '';
+  const applyRef = useRef((next: ProSnapshot) => {
+    setState(next);
+    setLoading(false);
+  });
+
+  useEffect(() => {
+    const reader = { userId: () => userIdRef.current, apply: applyRef.current };
+    readers.add(reader);
+    return () => { readers.delete(reader); };
+  }, []);
 
   const load = useCallback(async (isCancelled: () => boolean, force = false) => {
-    let read = await fetchStatus(force);
+    let read = await fetchStatus(force, peek);
     if (read.kind === 'failed') {
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
       if (isCancelled()) return;
@@ -145,6 +163,11 @@ export function useTeacherPro(): TeacherProState {
       lastKnown = userIdRef.current ? { userId: userIdRef.current, state: next } : null;
       setState(next);
       setLoading(false);
+      if (force) {
+        for (const reader of readers) {
+          if (reader.apply !== applyRef.current && reader.userId() === userIdRef.current) reader.apply(next);
+        }
+      }
       return;
     }
     if (read.kind === 'signedOut') {
@@ -157,7 +180,7 @@ export function useTeacherPro(): TeacherProState {
       setState(lastKnown.state);
       setLoading(false);
     }
-  }, []);
+  }, [peek]);
 
   useEffect(() => {
     let cancelled = false;

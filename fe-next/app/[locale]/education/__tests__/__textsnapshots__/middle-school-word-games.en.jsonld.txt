@@ -3,7 +3,7 @@
   "@type": "WebPage",
   "@id": "https://www.lexiclash.live/en/education/middle-school-word-games#page",
   "name": "Word Games for Middle School | Vocabulary Building",
-  "description": "Free word games for 6th–8th grade classrooms. Real competitive gameplay, custom vocabulary lists, live multiplayer—no email required.",
+  "description": "Word games for 6th–8th grade classrooms, free for students. Real competitive gameplay, custom vocabulary lists, live multiplayer—no email required.",
   "url": "https://www.lexiclash.live/en/education/middle-school-word-games",
   "inLanguage": "en",
   "isPartOf": {
@@ -49,7 +49,7 @@
   "@type": "LearningResource",
   "@id": "https://www.lexiclash.live/en/education/middle-school-word-games#resource",
   "name": "Word Games for Middle School | Vocabulary Building",
-  "description": "LexiClash is a free browser-based word game where students join live classrooms with a code to compete in word hunts, vocabulary challenges, and real-time multiplayer games. Teachers get progress tracking and can upload custom vocabulary lists for any subject. No email required.",
+  "description": "LexiClash is a browser-based word game where students join live classrooms with a code to compete in word hunts, vocabulary challenges, and real-time multiplayer games. Teachers get progress tracking and can upload custom vocabulary lists for any subject. Students play free, no email required; teachers get 7 days free with a card, then $9 a month.",
   "url": "https://www.lexiclash.live/en/education/middle-school-word-games",
   "inLanguage": "en",
   "learningResourceType": "Activity",

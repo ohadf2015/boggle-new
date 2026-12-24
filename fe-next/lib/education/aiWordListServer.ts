@@ -1,5 +1,6 @@
 import { checkTeacherSubscription } from '@/lib/subscriptions';
-import { teacherHasProAccess } from '@/lib/education/accessTrialServer';
+import { teacherPlanAccess } from '@/lib/education/teacherPlanAccessServer';
+import type { TeacherPlanAccess } from '@/lib/education/teacherPlanRule';
 import { createAdminClient } from '@/utils/supabase/admin';
 import logger from '@/utils/logger';
 import { captureApiError } from '@/utils/sentry';
@@ -7,14 +8,19 @@ import { AI_LIST_DAILY_CAP, aiListAllowance, monthStartUtc, type AiListAllowance
 
 const TABLE = 'teacher_ai_list_generations';
 
-async function readHasPro(userId: string): Promise<boolean | null> {
+async function readAccess(userId: string): Promise<TeacherPlanAccess | null> {
   try {
-    return await teacherHasProAccess(userId, await checkTeacherSubscription(userId));
+    return await teacherPlanAccess(userId, await checkTeacherSubscription(userId));
   } catch (error) {
-    logger.warn('ai-list: Pro lookup failed, allowing', error);
+    logger.warn('ai-list: plan lookup failed, allowing', error);
     return null;
   }
 }
+
+const hasProFrom = (access: TeacherPlanAccess | null): boolean | null => (access === null ? null : access === 'pro');
+
+/** Each list is a paid model call, so a teacher who has not started the card trial has none. */
+const NO_LISTS_YET: AiListAllowance = { allowed: false, unlimited: false, used: 0, limit: 0 };
 
 async function countThisMonth(userId: string, now: Date): Promise<number | null> {
   try {
@@ -40,7 +46,9 @@ async function countThisMonth(userId: string, now: Date): Promise<number | null>
 }
 
 export async function readAiListAllowance(userId: string, now = new Date()): Promise<AiListAllowance> {
-  const hasPro = await readHasPro(userId);
+  const access = await readAccess(userId);
+  if (access === 'needs_card') return NO_LISTS_YET;
+  const hasPro = hasProFrom(access);
   if (hasPro !== false) return aiListAllowance({ hasPro, used: null });
   return aiListAllowance({ hasPro, used: await countThisMonth(userId, now) });
 }
@@ -57,7 +65,9 @@ function reportReserveFailure(userId: string, error: unknown): void {
 
 /** Takes one generation off the allowance atomically before the model call; id is null when the reserve itself failed (soft limit). */
 export async function reserveAiListGeneration(userId: string, language: string): Promise<AiListReservation> {
-  const hasPro = await readHasPro(userId);
+  const access = await readAccess(userId);
+  if (access === 'needs_card') return { status: 'limit', allowance: NO_LISTS_YET };
+  const hasPro = hasProFrom(access);
   const limit = hasPro === false ? aiListAllowance({ hasPro: false, used: 0 }).limit : null;
   const unknown: AiListReservation = { status: 'reserved', id: null, allowance: aiListAllowance({ hasPro: null, used: null }) };
   try {

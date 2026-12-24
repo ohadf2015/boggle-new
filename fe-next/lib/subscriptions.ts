@@ -12,6 +12,8 @@ import { getTierConfig } from './education/tierConfig'
 import { FREE_TIER_LIMITS } from './education/freeTierLimits'
 import { resolveProEntitlement, type SubscriptionSource } from './education/proGrant'
 import { teacherHasProAccess } from './education/accessTrialServer'
+import { teacherPlanAccess } from './education/teacherPlanAccessServer'
+import { NO_PLAN_CLASS_LIMIT } from './education/teacherPlanRule'
 import { seatVerdict } from '@/lib/education/liveLessonSeats'
 import { readFreeCapSeatCount } from '@/lib/education/activeSeatCount'
 
@@ -97,6 +99,9 @@ export async function checkTeacherSubscription(
 /**
  * Check if a teacher can create a new class.
  *
+ * A teacher who has neither Pro nor the kept free plan gets `needsCard`: they start the
+ * card trial first (lib/education/teacherPlanRule.ts).
+ *
  * Grandfathering rule: caps apply only to NEW classes going forward.
  * A free teacher under the class limit can create one more.
  * At or over it they are blocked from adding, but keep every class they already have
@@ -113,6 +118,7 @@ export async function canCreateClass(
   reason?: string
   currentCount: number
   limit: number | null
+  needsCard?: boolean
 }> {
   const supabase = await createClient()
   const subscription = await checkTeacherSubscription(userId)
@@ -125,8 +131,18 @@ export async function canCreateClass(
 
   const currentCount = count || 0
 
-  if (await teacherHasProAccess(userId, subscription)) {
+  const access = await teacherPlanAccess(userId, subscription)
+  if (access === 'pro') {
     return { allowed: true, currentCount, limit: null }
+  }
+  if (access === 'needs_card') {
+    return {
+      allowed: false,
+      needsCard: true,
+      reason: 'Start your free trial of Teacher Pro to create a class.',
+      currentCount,
+      limit: NO_PLAN_CLASS_LIMIT,
+    }
   }
 
   const limit = subscription.classes_limit ?? FREE_TIER_LIMITS.classes

@@ -8,6 +8,7 @@ import { useTeacherAccess } from '@/lib/education/useTeacherAccess';
 import { isCheckoutSuccessSearch } from '@/lib/education/checkoutReturn';
 import { useExperiment } from '@/hooks/useExperiment';
 import { prefetchTeacherProStatus } from '@/lib/education/teacherProStatusRead';
+import { TeacherPlanGate } from './TeacherPlanGate';
 
 /**
  * Teachers whose access has ALREADY resolved as granted, by user id.
@@ -63,10 +64,16 @@ export function __resetTeacherGrantsForTests(): void {
 export function TeacherGate({
   children,
   loadingFallback,
+  plan = 'home',
 }: {
   children: React.ReactNode;
   /** When set, used instead of the full-page spinner so the caller can reserve chrome. */
   loadingFallback?: React.ReactNode;
+  /**
+   * A teacher who has not started the card trial: 'teaser' shows it here (Teacher Home),
+   * 'home' sends them there, 'open' lets them in (their own profile).
+   */
+  plan?: 'teaser' | 'home' | 'open';
 }) {
   const { hasAccess, isLoading } = useTeacherAccess();
   const { user } = useAuth();
@@ -131,26 +138,17 @@ export function TeacherGate({
   const effectiveUserId = userId ?? (isLoading ? lastKnownUser.id : null);
   const wasGranted = !!effectiveUserId && grantedTeacherIds.has(effectiveUserId);
 
-  if (isLoading && !wasGranted) {
-    if (loadingFallback) return <>{loadingFallback}</>;
-    return (
-      <div className="flex h-dvh flex-1 items-center justify-center bg-edu-page text-edu-ink">
-        <PageLoader size="lg" text={t('common.loading')} />
-      </div>
-    );
-  }
-  if (isLoading && wasGranted) {
-    return <>{children}</>;
-  }
-  if (!hasAccess) {
-    if (redirectVariant === 'redirect-status') {
-      return (
-        <div className="flex h-dvh flex-1 items-center justify-center bg-edu-page text-edu-ink">
-          <PageLoader size="lg" text={t('common.loading')} />
-        </div>
-      );
-    }
-    return null;
-  }
-  return <>{children}</>;
+  const loader = (
+    <div className="flex h-dvh flex-1 items-center justify-center bg-edu-page text-edu-ink">
+      <PageLoader size="lg" text={t('common.loading')} />
+    </div>
+  );
+  const waiting = loadingFallback ?? loader;
+  const open = plan === 'open' ? <>{children}</> : (
+    <TeacherPlanGate userId={effectiveUserId} mode={plan} fallback={waiting}>{children}</TeacherPlanGate>
+  );
+
+  if (isLoading) return wasGranted ? open : <>{waiting}</>;
+  if (!hasAccess) return redirectVariant === 'redirect-status' ? loader : null;
+  return open;
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { FIRST_GAME_RESTART_MARK, markFirstGameRestart, planTrialClockStart } from '../trialClockStart';
+import { FIRST_GAME_RESTART_MARK, planTrialClockStart } from '../trialClockStart';
 
 const NOW = Date.parse('2026-10-25T12:00:00Z');
 const FOURTEEN_DAYS_LATER = '2026-11-08T12:00:00.000Z';
@@ -37,10 +37,5 @@ describe('planTrialClockStart: the access trial runs from the first real live ga
     // 10 days still left: the new end is 14 days from now, not 24.
     const plan = planTrialClockStart({ trial_expires_at: '2026-11-04T12:00:00Z', trial_reminders_sent: [] }, NOW)!;
     expect(plan.trial_expires_at).toBe(FOURTEEN_DAYS_LATER);
-  });
-
-  it('markFirstGameRestart only adds the marker, once', () => {
-    expect(markFirstGameRestart({ trial_expires_at: null, trial_reminders_sent: ['t-3'] })).toEqual({ trial_reminders_sent: ['t-3', FIRST_GAME_RESTART_MARK] });
-    expect(markFirstGameRestart({ trial_expires_at: null, trial_reminders_sent: [FIRST_GAME_RESTART_MARK] })).toBeNull();
   });
 });

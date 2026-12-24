@@ -3,7 +3,8 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_PRICE_USD } from '@/lib/education/freeTierLimits';
+import { TEACHER_PRO_TRIAL_DAYS } from '@/lib/education/pro/trialDays';
 import { resultsTrialCopy } from '@/lib/education/pro/trialCtaCopy';
 import { useUpsellImpression, type UpsellImpression } from '@/lib/education/useUpsellImpression';
 import { trackTeacherProUpgradeClick, type TeacherProUpgradePlacement } from '@/lib/education/proFunnelTelemetry';
@@ -52,39 +53,39 @@ export function teacherProUpgradeCtaLabel(locale: string): string {
 const COPY: Record<string, TeacherProCheckoutCopy> = {
   en: {
     heading: 'Teacher Pro — {price}/mo',
-    body: 'Unlimited classes, analytics, and printable reports. Free stays free: {classes} classes × {students} students.',
+    body: 'Unlimited classes, analytics, and printable reports. {days} days free, then {price} a month.',
     cta: 'Start Teacher Pro — {price}/mo',
-    note: 'Cancel anytime · Free plan stays free',
+    note: 'Card needed · Cancel anytime · Students always free',
   },
   he: {
     heading: `${PRO_HE} — {price} לחודש`,
-    body: 'כיתות ללא הגבלה, אנליטיקה ודוחות להדפסה. התוכנית החינמית נשארת: {classes} כיתות × {students} תלמידים.',
+    body: 'כיתות ללא הגבלה, אנליטיקה ודוחות להדפסה. {days} ימים חינם, ואחר כך {price} לחודש.',
     cta: `התחלת ${PRO_HE} — {price} לחודש`,
-    note: 'ביטול בכל עת · התוכנית החינמית נשארת חינמית',
+    note: 'נדרש כרטיס · ביטול בכל עת · לתלמידים תמיד חינם',
   },
   es: {
     heading: 'Teacher Pro — {price}/mes',
-    body: 'Clases ilimitadas, analíticas e informes imprimibles. El plan gratis sigue: {classes} clases × {students} estudiantes.',
+    body: 'Clases ilimitadas, analíticas e informes imprimibles. {days} días gratis y después {price} al mes.',
     cta: 'Empezar Teacher Pro — {price}/mes',
-    note: 'Cancela cuando quieras · El plan gratis sigue gratis',
+    note: 'Se pide tarjeta · Cancela cuando quieras · Gratis siempre para alumnos',
   },
   sv: {
     heading: 'Teacher Pro — {price}/mån',
-    body: 'Obegränsade klasser, analys och utskrivbara rapporter. Gratisplanen finns kvar: {classes} klasser × {students} elever.',
+    body: 'Obegränsade klasser, analys och utskrivbara rapporter. {days} dagar gratis, sedan {price} i månaden.',
     cta: 'Starta Teacher Pro — {price}/mån',
-    note: 'Avsluta när du vill · Gratisplanen förblir gratis',
+    note: 'Kort krävs · Avsluta när du vill · Alltid gratis för elever',
   },
   ja: {
     heading: 'Teacher Pro — 月{price}',
-    body: 'クラス無制限、分析、印刷できるレポート。無料プランはそのまま：{classes}クラス × {students}人。',
+    body: 'クラス無制限、分析、印刷できるレポート。{days}日間無料、その後は月{price}です。',
     cta: 'Teacher Proを始める — 月{price}',
-    note: 'いつでも解約できます · 無料プランはそのまま',
+    note: 'カード登録が必要 · いつでも解約できます · 生徒は無料',
   },
   ru: {
     heading: 'Teacher Pro — {price}/мес',
-    body: 'Безлимитные классы, аналитика и печатные отчёты. Бесплатный план остаётся: {classes} класса × {students} учеников.',
+    body: 'Безлимитные классы, аналитика и печатные отчёты. {days} дней бесплатно, затем {price} в месяц.',
     cta: 'Подключить Teacher Pro — {price}/мес',
-    note: 'Отмена в любой момент · Бесплатный план остаётся бесплатным',
+    note: 'Нужна карта · Отмена в любой момент · Для учеников бесплатно',
   },
 };
 
@@ -94,8 +95,7 @@ function ctaParams(locale: string): Record<string, string> {
   const price = `$${TEACHER_PRO_PRICE_USD}`;
   return {
     price: RTL.has(locale.toLowerCase().split('-')[0]) ? ltr(price) : price,
-    classes: String(FREE_TIER_LIMITS.classes),
-    students: String(FREE_TIER_LIMITS.studentsPerClass),
+    days: String(TEACHER_PRO_TRIAL_DAYS),
   };
 }
 
@@ -131,7 +131,7 @@ export function TeacherProCheckoutCta({
   copy?: TeacherProCheckoutCopy;
   /** `inline` is just the button and note, for a Pro card that already says the rest. */
   variant?: 'card' | 'inline';
-  /** Lead with the 14-day trial ("Start your 14-day Teacher Pro trial", then $9/mo). */
+  /** Lead with the card trial ("Start your 7-day Teacher Pro trial", then $9/mo). */
   trial?: boolean;
   /** When set, fires education_upsell_impression on view and teacher_pro_upgrade_click on tap. */
   impression?: UpsellImpression & { placement: TeacherProUpgradePlacement };
