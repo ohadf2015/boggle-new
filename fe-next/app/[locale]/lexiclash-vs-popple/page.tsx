@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     q: 'What about languages and accessibility?',
-    a: 'LexiClash: 6 languages (English, Hebrew with full RTL support, Swedish, Japanese, Spanish, Russian), WCAG 2.1 AA accessibility. Popple is English-only. If you play in Hebrew or other languages, LexiClash is the only choice. LexiClash also fully supports reduced-motion preferences (important for people sensitive to animations).',
+    a: 'LexiClash: 6 languages (English, Hebrew with full RTL support, Swedish, Japanese, Spanish, Russian), with high-contrast and larger-text settings. Popple is English-only. If you play in Hebrew or other languages, LexiClash is the only choice. LexiClash also fully supports reduced-motion preferences (important for people sensitive to animations).',
   },
 ];
 
@@ -134,7 +134,7 @@ export default async function LexiClashVsPopplePage({ params }: PageProps) {
             ['Platforms', 'Web + Android', 'iOS + Android + Web'],
             ['No download needed', 'Yes (browser only)', 'Yes + app available'],
             ['Free to play', 'Completely', 'Free with cosmetic/premium options'],
-            ['Accessibility (WCAG)', 'AA standard', 'Standard'],
+            ['Accessibility settings', 'Reduced motion, high contrast, larger text', 'Not checked'],
           ]}
         />
       </Section>

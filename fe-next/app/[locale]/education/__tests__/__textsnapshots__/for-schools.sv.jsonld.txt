@@ -49,7 +49,7 @@
       "name": "Hur skiljer sig detta från Kahoot, Gimkit eller Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Det är quiz-/flashcardverktyg som är engelskfokuserade. LexiClash är ett ordbyggande spel (inte flervalsfrågor), stöder sex språk inklusive hebreiska RTL, rymmer en hel klass på upp till 50 elever, med 8 livelägen."
+        "text": "Det är quiz-/flashcardverktyg som är engelskfokuserade. LexiClash är främst ett ordbyggande spel, med ett quizläge också. Det stöder sex språk inklusive hebreiska RTL, rymmer en hel klass på upp till 50 elever, med 8 livelägen."
       }
     },
     {
@@ -57,7 +57,7 @@
       "name": "Kan jag använda LexiClash för ESL eller elever med engelska som andraspråk (ELL)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja — LexiClash byggdes med språkinlärare i åtanke. Det stöder engelska, hebreiska (RTL), spanska, svenska, japanska och ryska med inbyggda ordböcker. Eleverna kan tävla på sitt eget språk eller öva det språk de lär sig, vilket gör det naturligt för ESL, tvåspråkiga och immersionsklassrum. Ordbyggande spel — där elever hittar, stavar och skickar in riktiga ord mot en levande motståndare eller hela klassen — stärker ordförråd och stavning organiskt, utan passiva flervalsfrågor."
+        "text": "Ja — LexiClash byggdes med språkinlärare i åtanke. Det stöder engelska, hebreiska (RTL), spanska, svenska, japanska och ryska med inbyggda ordböcker. Eleverna kan tävla på sitt eget språk eller öva det språk de lär sig, vilket gör det naturligt för ESL, tvåspråkiga och immersionsklassrum. Ordbyggande spel — där elever hittar, stavar och skickar in riktiga ord mot en levande motståndare eller hela klassen — stärker ordförråd och stavning."
       }
     },
     {

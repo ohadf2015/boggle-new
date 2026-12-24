@@ -138,7 +138,7 @@ export default async function Page({ params }: PageProps) {
         <TileGrid
           variant="paper"
           items={[
-            { title: 'No student accounts required', desc: 'A teacher with 30 students who don’t have email addresses (or parental consent for under-13s) can’t use Quizlet without setup friction. LexiClash uses a 6-character join code — students play instantly.' },
+            { title: 'No student accounts required', desc: 'Students don’t need an email or a password. They type a 6-character join code and a display name, and play.' },
             { title: 'Spelling + word-pattern practice', desc: 'Flashcards drill memorization. Word-formation games drill spelling, letter patterns, and recall under time pressure — different cognitive skills, both useful.' },
             { title: 'Whole-class multiplayer', desc: 'Quizlet Live full features need Quizlet Plus. A LexiClash class game supports up to 50 students: 7 days free with a card, then $9 a month.' },
             { title: '6 native-dictionary languages', desc: 'For ESL/EFL, Hebrew immersion, or Spanish bilingual programs, LexiClash has full dictionaries in EN/HE/ES/SV/JA/RU. Quizlet relies on user-generated decks for non-English content.' },

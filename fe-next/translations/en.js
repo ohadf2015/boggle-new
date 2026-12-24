@@ -4506,7 +4506,7 @@ const en = {
     },
     "accessibility": {
       "title": "Accessibility Statement | LexiClash",
-      "description": "LexiClash accessibility commitment. Learn about our WCAG 2.1 AA compliance, reduced motion support, screen reader compatibility, and inclusive design practices.",
+      "description": "LexiClash accessibility commitment. Turn down motion, mute sounds, raise contrast and enlarge text, and tell us what doesn't work with your screen reader.",
       "ogTitle": "Accessibility - LexiClash",
       "ogDescription": "Our commitment to making LexiClash accessible to all players."
     },

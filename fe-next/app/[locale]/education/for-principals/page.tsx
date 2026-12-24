@@ -114,6 +114,14 @@ export default async function Page({ params }: PageProps) {
           <Steps items={c.steps} />
         </Section>
 
+        <Section title={c.dataTitle} intro={c.dataBody} id="student-data">
+          <div>
+            <PrincipalCtaLink href={`/${locale}/education/student-data`} cta="student_data" locale={locale} className={landingButtonClass('secondary')}>
+              {c.dataCta}
+            </PrincipalCtaLink>
+          </div>
+        </Section>
+
         <Section title={c.roadmapTitle} intro={c.roadmapBody} />
 
         <PrincipalQuote locale={locale} title={c.quoteTitle} intro={c.quoteIntro} />

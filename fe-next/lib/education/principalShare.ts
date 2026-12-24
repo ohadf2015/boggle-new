@@ -88,7 +88,7 @@ const COPY: Record<string, PrincipalShareCopy> = {
     copyFailed: "Couldn't copy. Try the email button instead.",
     email: 'Email it',
     subject: `LexiClash for our school: from ${PRICE} per teacher / year`,
-    body: `Hi,\n\nI use LexiClash for vocabulary games in class. This page explains the school plan (from ${PRICE} per teacher per year for ${MIN}+ teachers, paid by invoice or PO) and has a quote form:\n\n{link}\n\nThank you`,
+    body: `Hi,\n\nI use LexiClash for vocabulary games in class, and I'd like us to look at the school plan.\n\nCost: from ${PRICE} per teacher per year for ${MIN}+ teachers, paid by invoice or PO.\nWhat I get: live class games and a report of the words my students missed.\nStudent data: students join with a code and a display name, no email or password. The page links to a list of everything that is stored, for whoever checks privacy.\n\n{link}\n\nCould we talk about it this week?\n\nThank you`,
   },
   he: {
     title: 'שלחו את זה למנהל/ת בית הספר',
@@ -98,7 +98,7 @@ const COPY: Record<string, PrincipalShareCopy> = {
     copyFailed: 'לא הצלחנו להעתיק. נסו את כפתור המייל.',
     email: 'שליחה במייל',
     subject: `LexiClash לבית הספר שלנו: החל מ-${PRICE} למורה לשנה`,
-    body: `שלום,\n\nאני משתמש/ת ב-LexiClash למשחקי אוצר מילים בכיתה. בעמוד הזה מוסבר המסלול לבתי ספר (החל מ-${PRICE} למורה לשנה, מ-${MIN} מורים ומעלה, בחשבונית או בהזמנת רכש) ויש בו טופס להצעת מחיר:\n\n{link}\n\nתודה`,
+    body: `שלום,\n\nאני משתמש/ת ב-LexiClash למשחקי אוצר מילים בכיתה, ואשמח שנבדוק את המסלול לבתי ספר.\n\nמחיר: החל מ-${PRICE} למורה לשנה, מ-${MIN} מורים ומעלה, בחשבונית או בהזמנת רכש.\nמה זה נותן לי: משחקים חיים לכל הכיתה ודוח על המילים שהתלמידים פספסו.\nנתוני תלמידים: מצטרפים עם קוד ושם תצוגה, בלי אימייל ובלי סיסמה. בעמוד יש קישור לפירוט של כל מה שנשמר, למי שבודק פרטיות.\n\n{link}\n\nאפשר לדבר על זה השבוע?\n\nתודה`,
   },
   sv: {
     title: 'Skicka till din rektor',

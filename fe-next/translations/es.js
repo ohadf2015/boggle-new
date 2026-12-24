@@ -4889,7 +4889,7 @@ const es = {
     },
     "accessibility": {
       "title": "Declaracion de Accesibilidad | LexiClash",
-      "description": "Compromiso de accesibilidad de LexiClash. WCAG 2.1 AA, movimiento reducido, lectores de pantalla y diseno inclusivo.",
+      "description": "Compromiso de accesibilidad de LexiClash. Reduce el movimiento, silencia los sonidos, sube el contraste y amplía el texto.",
       "ogTitle": "Accesibilidad - LexiClash",
       "ogDescription": "Nuestro compromiso de hacer LexiClash accesible para todos."
     },

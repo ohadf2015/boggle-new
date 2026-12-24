@@ -38,6 +38,9 @@ export interface PrincipalContent {
   what: { title: string; body: string }[];
   stepsTitle: string;
   steps: { title: string; body: string }[];
+  dataTitle: string;
+  dataBody: string;
+  dataCta: string;
   roadmapTitle: string;
   roadmapBody: string;
   quoteTitle: string;
@@ -86,6 +89,9 @@ const EN: PrincipalContent = {
     { title: '2. We send a quote', body: `We follow up with a written quote at ${P.schoolPrice} per teacher per year, to be paid by invoice or your purchase order.` },
     { title: '3. Teachers get Teacher Pro', body: 'Every teacher on the plan gets Teacher Pro: unlimited classes, analytics, progress reports and homework tools.' },
   ],
+  dataTitle: 'For whoever checks privacy',
+  dataBody: 'Students type a display name and a class code. We don’t ask them for an email or a password. One page lists what is stored, who sees it, how to delete it and which certificates we don’t have. Forward it to your IT or privacy lead before you ask for a quote.',
+  dataCta: 'See what we store about students',
   roadmapTitle: 'What is not built yet',
   roadmapBody: 'A district admin dashboard, cross-class analytics, curriculum libraries and single sign-on (Clever, ClassLink) are on our roadmap, not shipped. The plan above is Teacher Pro for every teacher. If one of these decides it for your school, say so in the form.',
   quoteTitle: 'Get a school quote',
@@ -98,7 +104,7 @@ const EN: PrincipalContent = {
     { q: 'How much does LexiClash cost for a school?', a: `Schools & departments is ${P.schoolPrice} per teacher per year for ${P.schoolMin}+ teachers, so about $${FIVE} a year for ${P.schoolMin} teachers. It is paid by invoice or purchase order after you request a quote. A single teacher can instead use Teacher Pro at ${P.price}/month.` },
     { q: 'How do we pay?', a: 'By invoice or purchase order. Request a quote with the form on this page; there is no public checkout for the school plan, so no card is taken from the school.' },
     { q: 'What do our teachers get?', a: `Teacher Pro for every teacher on the plan: unlimited classes, per-class analytics, PDF/CSV progress reports and homework tools, on top of the live classroom games, which include ${P.modes} game modes.` },
-    { q: 'Do students need accounts?', a: 'No. Students join a class game with a code. There are no student accounts to provision and no roster to import before the first game.' },
+    { q: 'Do students need accounts?', a: 'No. Students join a class game with a code and a display name. There is nothing for your IT team to set up and no roster to import before the first game.' },
     { q: 'Is there anything not available yet?', a: 'Yes. A district admin dashboard, cross-class analytics, curriculum libraries and SSO are on the roadmap and not shipped. Tell us in the quote form if one of them is a requirement.' },
     { q: 'Can a teacher try it before the school decides?', a: `Yes. Any teacher can start a ${P.days}-day Teacher Pro trial on their own (a card is needed to start, then ${P.price}/month unless cancelled). After a cancelled trial the classes and reports are saved, but closed until the teacher or the school starts Teacher Pro again.` },
     { q: 'Which languages does it support?', a: `${P.languages} languages: English, Hebrew (full right-to-left), Spanish, Swedish, Japanese and Russian.` },
@@ -140,6 +146,9 @@ const HE: PrincipalContent = {
     { title: '2. אנחנו שולחים הצעת מחיר', body: `נחזור אליכם עם הצעת מחיר בכתב, ${P.schoolPrice} למורה לשנה, לתשלום בחשבונית או בהזמנת הרכש שלכם.` },
     { title: '3. המורים מקבלים Teacher Pro', body: 'כל מורה במסלול מקבל Teacher Pro: כיתות ללא הגבלה, ניתוח נתונים, דוחות התקדמות וכלי שיעורי בית.' },
   ],
+  dataTitle: 'למי שבודק פרטיות אצלכם',
+  dataBody: 'תלמידים מקלידים שם תצוגה וקוד כיתה. אנחנו לא מבקשים מהם אימייל או סיסמה. עמוד אחד מפרט מה נשמר, מי רואה, איך מוחקים ואילו אישורים אין לנו. אפשר להעביר אותו לאחראי המחשוב או הפרטיות לפני שמבקשים הצעת מחיר.',
+  dataCta: 'מה אנחנו שומרים על תלמידים',
   roadmapTitle: 'מה עוד לא בנוי',
   roadmapBody: 'לוח ניהול לבית הספר ולרשות, ניתוח נתונים בין כיתות, ספריות תוכן וכניסה עם חשבון בית הספר (SSO) נמצאים במפת הדרכים ועדיין לא הושקו. המסלול שלמעלה הוא Teacher Pro לכל מורה. אם אחד מאלה הכרחי לבית הספר שלכם, כתבו לנו בטופס.',
   quoteTitle: 'בקשו הצעת מחיר לבית הספר',

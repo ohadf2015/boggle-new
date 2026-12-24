@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { generateMetadata } from '../page';
+import { getStudentDataContent } from '../content';
+import { contentByLocale } from '@/app/[locale]/legal/privacy/content';
+
+const meta = (locale: string) => generateMetadata({ params: Promise.resolve({ locale }) });
+
+describe('/education/student-data', () => {
+  it('is indexed in en and he only', async () => {
+    expect((await meta('he')).alternates?.canonical).toBe('https://www.lexiclash.live/he/education/student-data');
+    expect((await meta('en')).robots).toMatchObject({ index: true });
+    expect((await meta('sv')).robots).toMatchObject({ index: false });
+  });
+
+  it.each(['en', 'he'])('%s claims no certificate or conformance, and says every record type', (locale) => {
+    const c = getStudentDataContent(locale);
+    const blob = JSON.stringify(c);
+    expect(blob).not.toMatch(/FERPA|COPPA|GDPR|compliant|certified/i);
+    expect(c.stored).toHaveLength(5);
+    expect(c.stored.every((r) => r.length === c.storedColumns.length)).toBe(true);
+    for (const service of ['Supabase', 'Sentry', 'PostHog', 'Google Analytics', 'Growth Radar']) expect(blob).toContain(service);
+  });
+
+  it('does not contradict the privacy policy on guest names', () => {
+    expect(JSON.stringify(contentByLocale.en)).not.toMatch(/do(n't| not) provide a name/);
+    expect(getStudentDataContent('en').stored[0][0]).toMatch(/Display name/);
+  });
+});

@@ -49,7 +49,7 @@
       "name": "¿En qué se diferencia de Kahoot, Gimkit o Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Esas son herramientas de cuestionarios/tarjetas que priorizan el inglés. LexiClash es un juego de construcción de palabras (no opción múltiple), admite seis idiomas incluido hebreo RTL, admite una clase completa de hasta 50 estudiantes, con 8 modos en vivo."
+        "text": "Esas son herramientas de cuestionarios/tarjetas que priorizan el inglés. LexiClash es sobre todo un juego de formar palabras, con un modo de preguntas también. Admite seis idiomas incluido hebreo RTL, admite una clase completa de hasta 50 estudiantes, con 8 modos en vivo."
       }
     },
     {
@@ -57,7 +57,7 @@
       "name": "¿Puedo usar LexiClash para estudiantes de ESL o aprendices de inglés (ELL)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí — LexiClash fue diseñado pensando en los aprendices de idiomas. Admite inglés, hebreo (RTL), español, sueco, japonés y ruso con diccionarios nativos. Los estudiantes pueden competir en su propio idioma o practicar el idioma que están aprendiendo, lo que lo hace naturalmente adecuado para aulas ESL, bilingües e inmersión de idiomas. La mecánica de construcción de palabras — donde los estudiantes encuentran, deletrean y envían palabras reales contra un oponente en vivo o toda la clase — refuerza el vocabulario y la ortografía de forma orgánica, sin opción múltiple pasiva."
+        "text": "Sí — LexiClash fue diseñado pensando en los aprendices de idiomas. Admite inglés, hebreo (RTL), español, sueco, japonés y ruso con diccionarios nativos. Los estudiantes pueden competir en su propio idioma o practicar el idioma que están aprendiendo, lo que lo hace naturalmente adecuado para aulas ESL, bilingües e inmersión de idiomas. La mecánica de construcción de palabras — donde los estudiantes encuentran, deletrean y envían palabras reales contra un oponente en vivo o toda la clase — refuerza el vocabulario y la ortografía."
       }
     },
     {

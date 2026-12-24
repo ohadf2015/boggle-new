@@ -49,7 +49,7 @@
       "name": "How is this different from Kahoot, Gimkit or Quizlet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Those are quiz/flashcard tools that are English-first. LexiClash is a word-building game (not multiple-choice), supports six languages including Hebrew RTL, fits a whole class of up to 50 students, and has 8 live game modes."
+        "text": "Those are quiz/flashcard tools that are English-first. LexiClash is mostly word building, with a quiz mode as well. It supports six languages including Hebrew RTL, fits a whole class of up to 50 students, and has 8 live game modes."
       }
     },
     {
@@ -57,7 +57,7 @@
       "name": "Can I use LexiClash for ESL or English language learner (ELL) students?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — LexiClash was built with language learners in mind. It supports English, Hebrew (RTL), Spanish, Swedish, Japanese and Russian with native dictionaries. Students can compete in their own language or practice the language they are learning, making it a natural fit for ESL, bilingual and immersion classrooms. Word-building gameplay reinforces vocabulary and spelling organically, without passive multiple-choice."
+        "text": "Yes — LexiClash was built with language learners in mind. It supports English, Hebrew (RTL), Spanish, Swedish, Japanese and Russian with native dictionaries. Students can compete in their own language or practice the language they are learning, making it a natural fit for ESL, bilingual and immersion classrooms. Word-building gameplay reinforces vocabulary and spelling through play."
       }
     },
     {

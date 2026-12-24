@@ -32,7 +32,7 @@ const EDUCATION_DIR = join(__dirname, '..');
  * the page a teacher sends their principal: indexed and in the sitemap (app/sitemap.ts adds it
  * itself), but a share target, so kept out of the footer, hub and related-page rotation.
  */
-const NON_LANDING = new Set(['access', 'class-gap', 'class-win', 'classroom-addon', 'classroom-game', 'duels', 'unplugged-reteach', 'chatgpt-reteach', 'miss-gap-practice', 'miss-gap-assignment', 'miss-gap-grade-passback', 'miss-gap-whatsapp', 'for-principals', 'unplugged-grade-passback', 'team-tiles-unplugged', 'classic-unplugged', 'help', 'live']);
+const NON_LANDING = new Set(['access', 'class-gap', 'class-win', 'classroom-addon', 'classroom-game', 'duels', 'unplugged-reteach', 'chatgpt-reteach', 'miss-gap-practice', 'miss-gap-assignment', 'miss-gap-grade-passback', 'miss-gap-whatsapp', 'for-principals', 'student-data', 'unplugged-grade-passback', 'team-tiles-unplugged', 'classic-unplugged', 'help', 'live']);
 
 function landingDirs(): string[] {
   return readdirSync(EDUCATION_DIR, { withFileTypes: true })
