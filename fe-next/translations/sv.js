@@ -5242,7 +5242,7 @@ const sv = {
     },
     "accessibility": {
       "title": "Tillgänglighetsförklaring | LexiClash",
-      "description": "LexiClash tillgänglighetsåtagande. Lär dig om WCAG 2.1 AA, reducerad rörelse, skärmläsare och inkluderande design.",
+      "description": "LexiClash tillgänglighetsåtagande. Minska rörelser, stäng av ljud, höj kontrasten och förstora texten.",
       "ogTitle": "Tillgänglighet - LexiClash",
       "ogDescription": "Vårt åtagande att göra LexiClash tillgängligt för alla spelare."
     },

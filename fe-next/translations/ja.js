@@ -4884,7 +4884,7 @@ const ja = {
     },
     "accessibility": {
       "title": "アクセシビリティ宣言 | LexiClash",
-      "description": "LexiClashのアクセシビリティへの取り組み。WCAG 2.1 AA準拠、モーション軽減、スクリーンリーダー対応。",
+      "description": "LexiClashのアクセシビリティへの取り組み。動きの軽減、消音、高コントラスト、文字の拡大を設定できます。",
       "ogTitle": "アクセシビリティ - LexiClash",
       "ogDescription": "すべてのプレイヤーにLexiClashをアクセシブルにする取り組み。"
     },

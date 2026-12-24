@@ -12,6 +12,7 @@ export const BODY_LOCALES: Record<string, readonly Locale[]> = {
   '/editorial-policy': ['en'],
   '/education/for-principals': ['en', 'he'],
   '/education/sight-words-practice': ['en'],
+  '/education/student-data': ['en', 'he'],
   '/glossary': ['en', 'he'],
   '/guides': ['en', 'he', 'sv', 'ja', 'es'],
   '/guides/blast-strategy': ['en', 'he', 'sv', 'ja', 'es'],

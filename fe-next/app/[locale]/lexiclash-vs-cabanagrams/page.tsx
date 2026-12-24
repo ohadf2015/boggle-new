@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: 'What about languages and accessibility?',
-    a: 'LexiClash: 6 languages (English, Hebrew with RTL support, Swedish, Japanese, Spanish, Russian), WCAG 2.1 AA accessibility standards. Cabanagrams: 11 languages supported, including many European and Asian languages. Cabanagrams has broader language reach; LexiClash uniquely supports Hebrew RTL and combines language with 30+ game modes.',
+    a: 'LexiClash: 6 languages (English, Hebrew with RTL support, Swedish, Japanese, Spanish, Russian), with reduced-motion, high-contrast and larger-text settings. Cabanagrams: 11 languages supported, including many European and Asian languages. Cabanagrams has broader language reach; LexiClash uniquely supports Hebrew RTL and combines language with 30+ game modes.',
   },
   {
     q: 'How is progression different?',
@@ -134,7 +134,7 @@ export default async function LexiClashVsCabanagramsPage({ params }: PageProps) 
             ['Progression system', 'Ranked ladder, achievements', 'None (session-based)'],
             ['Daily challenges', 'Yes, with leaderboards', 'Word of the day (varies)'],
             ['Adventure/Story', 'Yes (100+ levels, boss fights)', 'No'],
-            ['Accessibility', 'WCAG 2.1 AA', 'Standard'],
+            ['Accessibility', 'Reduced motion, high contrast, larger text', 'Not checked'],
           ]}
         />
       </Section>

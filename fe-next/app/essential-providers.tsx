@@ -83,6 +83,7 @@ import { initConsoleOverride, initCapacitorLogFilter } from '@/utils/consoleOver
 import { initSessionTracking } from '@/utils/sessionTracking';
 import { initCrashlytics } from '@/utils/crashlytics';
 import { linkLogRocketSession } from '@/utils/sentry';
+import { isPrivateScreen } from '@/components/analytics/RecordingMask';
 import { hasConsent } from '@/utils/cookieConsent';
 import { LogRocketIdentify } from '@/components/providers/LogRocketIdentify';
 import { PostHogProvider } from '@/components/providers/PostHogProvider';
@@ -174,6 +175,7 @@ const initLogRocket = () => {
     if (!hasConsent('analytics')) return;
     // Checked at fire time: the timer, scroll and consent triggers can land after a move into a class.
     if (surfaceOf(window.location.pathname) === 'edu') return;
+    if (isPrivateScreen(window.location.pathname)) return;
 
     logRocketInitialized = true;
     void importOptional(() => import('logrocket')).then(({ default: LogRocket }) => {

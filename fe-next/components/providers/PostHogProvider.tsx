@@ -119,7 +119,8 @@ function initPostHog() {
     capture_performance: { web_vitals: true, web_vitals_attribution: true },
     before_send: posthogBeforeSend,
     // The recorder runs every address it stores through this one, the page's own included.
-    session_recording: { maskCapturedNetworkRequestFn: (r: CapturedNetworkRequest) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
+    // PostHog knows neither class; without these a class screen's names are readable in its replays.
+    session_recording: { maskTextSelector: '.rr-mask', blockSelector: '[data-gr-block]', maskCapturedNetworkRequestFn: (r: CapturedNetworkRequest) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
     persistence: 'localStorage+cookie',
     loaded: (ph: PostHog) => {
       // If the user has already granted analytics consent in a prior session,

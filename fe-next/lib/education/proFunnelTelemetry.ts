@@ -507,7 +507,7 @@ export function trackPrincipalShareClicked(args: {
 }
 
 /** A CTA on the principal page: the school quote form, or the single-teacher Teacher Pro link. */
-export function trackPrincipalPageCtaClicked(args: { cta: 'quote_form' | 'teacher_pro'; locale: string }): void {
+export function trackPrincipalPageCtaClicked(args: { cta: 'quote_form' | 'teacher_pro' | 'student_data'; locale: string }): void {
   const props = { cta: args.cta, locale: args.locale, product: 'school_plan' };
   safeCapture('principal_page_cta_clicked', props);
   mirrorToGrowth('principal_page_cta_clicked', props);

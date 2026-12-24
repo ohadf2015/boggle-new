@@ -168,6 +168,12 @@ function getAllRoutes(): MetadataRoute.Sitemap {
     priority: 0.85,
     images: [`${BASE_URL}/og-image-en.webp`],
   });
+  addForAllLocales(routes, '/education/student-data', {
+    lastModified: LAST_DEPLOYED,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+    images: [`${BASE_URL}/og-image-en.webp`],
+  });
 
   // ─── Public word lists: empty while every tier in indexPolicy is off ───
   routes.push(...wordListSitemapRoutes(WORD_LISTS_GENERATED_AT));

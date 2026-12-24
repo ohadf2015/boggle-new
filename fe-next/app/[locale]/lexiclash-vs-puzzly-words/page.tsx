@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     q: 'What about languages and accessibility?',
-    a: 'LexiClash: 6 languages (English, Hebrew with RTL support, Swedish, Japanese, Spanish, Russian), WCAG 2.1 AA accessibility standards. Puzzly Words is English-only as far as we know. If you play in Hebrew or other languages, LexiClash is the only choice.',
+    a: 'LexiClash: 6 languages (English, Hebrew with RTL support, Swedish, Japanese, Spanish, Russian), with reduced-motion, high-contrast and larger-text settings. Puzzly Words is English-only as far as we know. If you play in Hebrew or other languages, LexiClash is the only choice.',
   },
 ];
 
@@ -111,7 +111,7 @@ export default async function LexiClashVsPuzzlyWordsPage({ params }: PageProps) 
     ['Platforms', 'Web + Android', 'iOS + Android + Web'],
     ['No download needed', 'Yes (browser only)', 'Yes + app available'],
     ['Free to play', 'Completely', 'Free with cosmetic purchases'],
-    ['Accessibility (WCAG)', 'AA standard', 'Standard'],
+    ['Accessibility settings', 'Reduced motion, high contrast, larger text', 'Not checked'],
     ['Daily challenges', 'Yes + leaderboard', 'Word of the day (varies)'],
     ['Account required', 'No', 'No'],
   ];

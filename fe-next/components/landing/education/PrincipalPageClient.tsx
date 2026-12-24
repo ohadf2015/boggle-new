@@ -45,7 +45,7 @@ export function PrincipalCtaLink({
   children,
 }: {
   href: string;
-  cta: 'quote_form' | 'teacher_pro';
+  cta: 'quote_form' | 'teacher_pro' | 'student_data';
   locale: string;
   className?: string;
   children: ReactNode;
