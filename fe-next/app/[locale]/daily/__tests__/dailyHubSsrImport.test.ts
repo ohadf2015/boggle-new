@@ -40,7 +40,8 @@ describe('daily hub SSR is the quest landing, not a loader', () => {
     expect(pageFn).not.toMatch(/LoadingFallback/);
     expect(pageFn).not.toMatch(/PageLoader/);
     expect(pageFn).not.toMatch(/<Suspense/);
-    expect(pageFn).toMatch(/<DailyRedirect(\s+fromHome=\{[^}]*\})?\s*\/>/);
+    // Any props are fine (fromHome, party3d since #2656); a child or a loader is not.
+    expect(pageFn).toMatch(/<DailyRedirect(\s+\w+=\{[^}]*\})*\s*\/>/);
   });
 
   it('isolates DailyRedirect useSearchParams behind nested empty Suspense', () => {
