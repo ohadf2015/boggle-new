@@ -80,7 +80,8 @@ describe('plan comparison matrix', () => {
     expect(byKey.studentsPerClass, 'matrix has no "studentsPerClass" row').toBeTruthy();
     expect(byKey.studentsPerClass.free).toBe(FREE_TIER_LIMITS.studentsPerClass);
     expect(byKey.studentsPerClass.free).toBe(free.students_limit_per_class);
-    expect(byKey.studentsPerClass.pro).toBe(PRO_LIMITS.studentsPerLiveGame);
+    expect(byKey.studentsPerClass.pro, 'Pro class rosters have no cap (null)').toBeNull();
+    expect(byKey.studentsPerClass.pro).toBe(PRO_LIMITS.studentsPerRoster);
 
     expect(byKey.assignmentsPerClass, 'matrix has no "assignmentsPerClass" row').toBeTruthy();
     expect(byKey.assignmentsPerClass.free).toBe(FREE_TIER_LIMITS.assignmentsPerClass);

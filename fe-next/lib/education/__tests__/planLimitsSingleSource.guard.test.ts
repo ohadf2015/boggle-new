@@ -43,13 +43,14 @@ describe('plan limits have one source', () => {
     const m = Object.fromEntries(PLAN_MATRIX_ROWS.map((r) => [r.key, r]));
     expect(m.classes.pro).toBe(PRO_LIMITS.classes);
     expect(m.assignmentsPerClass.pro).toBe(PRO_LIMITS.assignmentsPerClass);
-    expect(m.studentsPerClass.pro).toBe(PRO_LIMITS.studentsPerLiveGame);
+    expect(m.studentsPerClass.pro).toBe(PRO_LIMITS.studentsPerRoster);
     const t = Object.fromEntries(PLAN_TABLE_ROWS.map((r) => [r.id, r]));
-    expect(t.students.pro).toBe(PRO_LIMITS.studentsPerLiveGame);
+    expect(t.students.pro).toBe(PRO_LIMITS.studentsPerRoster);
     expect(t.classes.pro).toBe(PRO_LIMITS.classes);
   });
 
-  it('Pro student figure is the live room cap, never unlimited', () => {
+  it('Pro class rosters are unlimited, while a live game seats at most the room cap on every plan', () => {
+    expect(PRO_LIMITS.studentsPerRoster).toBeNull();
     expect(PRO_LIMITS.studentsPerLiveGame).toBe(MAX_PLAYERS_PER_ROOM);
   });
 });

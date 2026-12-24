@@ -20288,7 +20288,7 @@ const sv = {
       "nav_play": "Spela",
       "see_how": "Vill du se det först? Prova förhandsvisningen",
       "nav_pricing": "Priser",
-      "footer_note": "Inga elevkonton och ingen personlig elevdata samlas in.",
+      "footer_note": "Inga elevkonton. Eleverna ansluter med en klasskod och ett visningsnamn.",
       "hero_alt": "LexiClash-maskoten välkomnar ett klassrum fullt av bokstavskuber",
       "verify_email_title": "Verifiera din e-post först",
       "verify_email_body": "Vi skickade en bekräftelselänk till {email}. Bekräfta den för att låsa upp ansökan om läraråtkomst.",

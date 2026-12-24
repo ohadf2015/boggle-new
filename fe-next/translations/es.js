@@ -19902,7 +19902,7 @@ const es = {
       "nav_play": "Jugar",
       "see_how": "¿Quieres verlo antes? Prueba la vista previa del juego",
       "nav_pricing": "Precios",
-      "footer_note": "Sin cuentas de estudiantes y sin recopilar datos personales de ellos.",
+      "footer_note": "Sin cuentas de estudiantes. Los estudiantes entran con un código de clase y un nombre visible.",
       "hero_alt": "La mascota de LexiClash da la bienvenida a un aula de cubos de letras",
       "verify_email_title": "Verifica tu correo primero",
       "verify_email_body": "Enviamos un enlace de confirmación a {email}. Confírmalo para desbloquear la solicitud de acceso docente.",
