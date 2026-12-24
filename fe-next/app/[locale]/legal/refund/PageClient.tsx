@@ -15,7 +15,7 @@ export default function RefundPolicyPageClient(): React.ReactElement {
   const isDarkMode = theme === 'dark';
 
   return (
-    <LegalPageLayout title={c.title}>
+    <LegalPageLayout title={c.title} lastUpdated="2026-12-24">
       {/* Introduction */}
       <p className={cn(
         'text-lg mb-6',
