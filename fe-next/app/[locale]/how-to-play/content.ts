@@ -104,7 +104,7 @@ const content: Record<string, HowToPlayContent> = {
         faq: {
             title: 'Frequently Asked Questions',
             items: [
-                { question: 'Is LexiClash free to play?', answer: `Yes. Every game mode on LexiClash is free to play, with no subscription and no in-app purchases. Teachers who want more for their classroom can choose the optional paid Teacher Pro plan (${TEACHER_PRO_PRICE_USD}/month). Just visit lexiclash.live and start playing.` },
+                { question: 'Is LexiClash free to play?', answer: `Yes. Every game mode on LexiClash is free to play, with no subscription and no in-app purchases. Teachers who want more for their classroom can choose the optional paid Teacher Pro plan ($${TEACHER_PRO_PRICE_USD}/month). Just visit lexiclash.live and start playing.` },
                 { question: 'Do I need to download an app?', answer: 'No download required. LexiClash runs in your web browser on any device - desktop, tablet, or mobile phone.' },
                 { question: 'How many players can join a game?', answer: `LexiClash supports 2 to ${MAX_PLAYERS_PER_ROOM} players in a single room. Perfect for small groups or large parties.` },
                 { question: 'What languages does LexiClash support?', answer: 'LexiClash supports English, Hebrew, Swedish, Japanese, Spanish, and Russian. Each language has its own dictionary for word validation.' },
@@ -180,7 +180,7 @@ const content: Record<string, HowToPlayContent> = {
         faq: {
             title: 'שאלות נפוצות',
             items: [
-                { question: 'האם לקסיקלאש חינמי?', answer: `כן. כל מצבי המשחק בלקסיקלאש חינמיים, ללא מנוי וללא רכישות באפליקציה. מורים שרוצים יותר לכיתה יכולים לבחור בתוכנית Teacher Pro בתשלום (${TEACHER_PRO_PRICE_USD} לחודש), והיא לא חובה. פשוט היכנסו ל-lexiclash.live והתחילו לשחק.` },
+                { question: 'האם לקסיקלאש חינמי?', answer: `כן. כל מצבי המשחק בלקסיקלאש חינמיים, ללא מנוי וללא רכישות באפליקציה. מורים שרוצים יותר לכיתה יכולים לבחור בתוכנית Teacher Pro בתשלום ($${TEACHER_PRO_PRICE_USD} לחודש), והיא לא חובה. פשוט היכנסו ל-lexiclash.live והתחילו לשחק.` },
                 { question: 'צריך להוריד אפליקציה?', answer: 'לא צריך להוריד כלום. לקסיקלאש רץ בדפדפן האינטרנט שלכם על כל מכשיר - מחשב, טאבלט או טלפון.' },
                 { question: 'כמה שחקנים יכולים להצטרף למשחק?', answer: `לקסיקלאש תומך ב-2 עד ${MAX_PLAYERS_PER_ROOM} שחקנים בחדר אחד. מושלם לקבוצות קטנות או מסיבות גדולות.` },
                 { question: 'באילו שפות לקסיקלאש תומך?', answer: 'לקסיקלאש תומך באנגלית, עברית, שוודית, יפנית, ספרדית ורוסית. לכל שפה יש מילון משלה לאימות מילים.' },
@@ -256,7 +256,7 @@ const content: Record<string, HowToPlayContent> = {
         faq: {
             title: 'Vanliga fragor',
             items: [
-                { question: 'Ar LexiClash gratis?', answer: `Ja. Alla spellagen i LexiClash ar gratis, utan abonnemang och utan kop i appen. Larare som vill ha mer for klassrummet kan valja den valfria betalplanen Teacher Pro (${TEACHER_PRO_PRICE_USD}/manad). Besok lexiclash.live och borja spela.` },
+                { question: 'Ar LexiClash gratis?', answer: `Ja. Alla spellagen i LexiClash ar gratis, utan abonnemang och utan kop i appen. Larare som vill ha mer for klassrummet kan valja den valfria betalplanen Teacher Pro ($${TEACHER_PRO_PRICE_USD}/manad). Besok lexiclash.live och borja spela.` },
                 { question: 'Behover jag ladda ner en app?', answer: 'Ingen nedladdning kravs. LexiClash kors i din webblasare pa vilken enhet som helst.' },
                 { question: 'Hur manga spelare kan ga med?', answer: `LexiClash stoder 2 till ${MAX_PLAYERS_PER_ROOM} spelare i ett rum. Perfekt for sma grupper eller stora fester.` },
                 { question: 'Vilka sprak stoder LexiClash?', answer: 'LexiClash stoder engelska, hebreiska, svenska, japanska, spanska och ryska.' },
@@ -408,7 +408,7 @@ const content: Record<string, HowToPlayContent> = {
         faq: {
             title: 'Preguntas frecuentes',
             items: [
-                { question: 'Es LexiClash gratis?', answer: `Si. Todos los modos de juego de LexiClash son gratis, sin suscripcion y sin compras dentro de la app. Los profesores que quieran mas para su clase pueden elegir el plan opcional de pago Teacher Pro (${TEACHER_PRO_PRICE_USD}/mes). Solo visita lexiclash.live y empieza a jugar.` },
+                { question: 'Es LexiClash gratis?', answer: `Si. Todos los modos de juego de LexiClash son gratis, sin suscripcion y sin compras dentro de la app. Los profesores que quieran mas para su clase pueden elegir el plan opcional de pago Teacher Pro ($${TEACHER_PRO_PRICE_USD}/mes). Solo visita lexiclash.live y empieza a jugar.` },
                 { question: 'Necesito descargar una app?', answer: 'No se necesita descarga. LexiClash funciona en tu navegador web en cualquier dispositivo.' },
                 { question: 'Cuantos jugadores pueden unirse?', answer: `LexiClash soporta de 2 a ${MAX_PLAYERS_PER_ROOM} jugadores en una sola sala. Perfecto para grupos pequenos o fiestas grandes.` },
                 { question: 'Que idiomas soporta LexiClash?', answer: 'LexiClash soporta ingles, hebreo, sueco, japones, espanol y ruso. Cada idioma tiene su propio diccionario.' },
