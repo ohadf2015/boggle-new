@@ -57,10 +57,11 @@ describe('ProFramingSection', () => {
     expect(free('assignments').textContent).toBe(String(FREE_TIER_LIMITS.assignmentsPerClass));
   });
 
-  it('never sells unlimited students: Pro keeps the same per-class number', () => {
+  it('Pro lifts the class roster cap, while the live game cap note stays on the page', () => {
     renderComponent();
-    const [, pro] = within(screen.getByTestId('plan-row-students')).getAllByRole('cell');
-    expect(pro.textContent).toBe(String(FREE_TIER_LIMITS.studentsPerClass));
+    const [freeCell, pro] = within(screen.getByTestId('plan-row-students')).getAllByRole('cell');
+    expect(freeCell.textContent).toBe(String(FREE_TIER_LIMITS.studentsPerClass));
+    expect(pro.textContent).toBe(en.teacher.subscription.matrix.unlimited);
     expect(screen.queryByText(en.eg6Land.pro.rosterPro)).toBeNull();
   });
 

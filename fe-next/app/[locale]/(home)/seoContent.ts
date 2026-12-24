@@ -48,7 +48,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'How do I play LexiClash?',
         answer:
-          'LexiClash is a free multiplayer word game where you find words on a letter grid in real time. Swipe or type to connect adjacent letters and form words before the timer runs out. The longer and rarer the word, the more points you score. You can play solo, against AI, or challenge friends in private rooms.',
+          'LexiClash is a free multiplayer word game where you find words on a letter grid in real time. Swipe or type to connect adjacent letters and form words before the timer runs out. Longer words score more points, and finding words quickly builds combos that add bonus points. You can play solo, against AI, or challenge friends in private rooms.',
       },
       {
         question: 'Is LexiClash free to play?',
@@ -107,7 +107,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'Что такое LexiClash и как играть?',
         answer:
-          'LexiClash — это бесплатная игра в слова для нескольких игроков, где вы ищете слова на буквенном поле в реальном времени. Проводите пальцем или печатайте, чтобы соединять соседние буквы и составлять слова, пока не вышло время. Чем длиннее и реже слово, тем больше очков. Можно играть в одиночку, против ИИ или бросить вызов друзьям в закрытой комнате.',
+          'LexiClash — это бесплатная игра в слова для нескольких игроков, где вы ищете слова на буквенном поле в реальном времени. Проводите пальцем или печатайте, чтобы соединять соседние буквы и составлять слова, пока не вышло время. Чем длиннее слово, тем больше очков, а быстрые находки подряд собирают комбо, которое добавляет бонусные очки. Можно играть в одиночку, против ИИ или бросить вызов друзьям в закрытой комнате.',
       },
       {
         question: 'LexiClash бесплатный?',
@@ -166,7 +166,7 @@ export const seoContent: Record<string, HomepageSeoContent> = {
       {
         question: 'מה זה LexiClash ואיך משחקים?',
         answer:
-          'LexiClash הוא משחק מילים מרובה משתתפים חינמי שבו מוצאים מילים על לוח אותיות בזמן אמת. מחליקים אצבע או מקלידים כדי לחבר אותיות סמוכות ולהרכיב מילים לפני שייגמר הזמן. ככל שהמילה ארוכה ונדירה יותר, כך מקבלים יותר נקודות. אפשר לשחק לבד, מול המחשב, או לאתגר חברים בחדר פרטי.',
+          'LexiClash הוא משחק מילים מרובה משתתפים חינמי שבו מוצאים מילים על לוח אותיות בזמן אמת. מחליקים אצבע או מקלידים כדי לחבר אותיות סמוכות ולהרכיב מילים לפני שייגמר הזמן. ככל שהמילה ארוכה יותר, כך מקבלים יותר נקודות, ומציאת מילים במהירות בונה קומבו שמוסיף נקודות בונוס. אפשר לשחק לבד, מול המחשב, או לאתגר חברים בחדר פרטי.',
       },
       {
         question: 'האם LexiClash חינמי לשחק?',

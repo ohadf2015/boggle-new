@@ -18137,7 +18137,7 @@ const en = {
       "nav_play": "Play",
       "see_how": "Want to see it first? Try the live game preview",
       "nav_pricing": "Pricing",
-      "footer_note": "No student accounts and no personal student data collected.",
+      "footer_note": "No student accounts. Students join with a class code and a display name.",
       "hero_alt": "The LexiClash mascot welcoming a classroom of letter cubes",
       "verify_email_title": "Verify your email first",
       "verify_email_body": "We sent a confirmation link to {email}. Confirm it to continue.",

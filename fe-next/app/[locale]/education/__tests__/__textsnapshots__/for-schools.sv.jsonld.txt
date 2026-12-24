@@ -25,7 +25,7 @@
       "name": "Behöver eleverna konton eller inloggning?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nej. Eleverna ansluter till ett klassrumsspel med en kod — inget att skapa, inga elevdata att hantera. Det gör en skolövergripande lansering mycket enklare än verktyg som kräver klasslistor eller SSO innan man kan spela."
+        "text": "Nej. Eleverna ansluter med en klasskod och ett visningsnamn. Det finns inga elevkonton, e-postadresser eller lösenord att skapa. Läraren kan ändå se klassens framsteg och skriva ut rapporter. Det gör en skolövergripande lansering mycket enklare än verktyg som kräver klasslistor eller SSO innan man kan spela."
       }
     },
     {

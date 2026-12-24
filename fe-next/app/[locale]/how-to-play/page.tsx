@@ -109,7 +109,7 @@ const howToPlaySeoContent: Record<string, {
       {
         question: 'How does scoring work?',
         answer:
-          'Points increase with word length: 3 letters = 1 point, 4 letters = 2 points, 5 letters = 4 points, 6 letters = 6 points, 7+ letters = 10+ points. Combo chains and bonus tiles multiply your score.',
+          'Points grow with word length: 3 letters = 10 points, 4 letters = 20 points, 5 letters = 50 points, 6 letters = 100 points, 7 letters = 200 points, 8+ letters = 500 points. Combos add bonus points on top, and Blast bonus tiles add extra points.',
       },
       {
         question: 'What is the difference between Classic and Blast mode?',
@@ -179,7 +179,7 @@ const howToPlaySeoContent: Record<string, {
       },
       {
         question: '¿Cómo funciona la puntuación?',
-        answer: 'Los puntos aumentan con la longitud: 3 letras = 1 punto, 4 letras = 2 puntos, 5 letras = 4 puntos. Los combos y fichas de bonificación multiplican tu puntuación.',
+        answer: 'Los puntos aumentan con la longitud: 3 letras = 10 puntos, 4 letras = 20 puntos, 5 letras = 50 puntos, 6 letras = 100 puntos, 7 letras = 200 puntos, 8+ letras = 500 puntos. Los combos suman puntos extra, y las fichas de bonificación de Blast añaden puntos adicionales.',
       },
     ],
   },

@@ -41,7 +41,7 @@ export interface PlanMatrixRow {
  */
 export const PLAN_MATRIX_ROWS: readonly PlanMatrixRow[] = [
   { key: 'classes', free: FREE_TIER_LIMITS.classes, pro: PRO_LIMITS.classes },
-  { key: 'studentsPerClass', free: FREE_TIER_LIMITS.studentsPerClass, pro: PRO_LIMITS.studentsPerLiveGame },
+  { key: 'studentsPerClass', free: FREE_TIER_LIMITS.studentsPerClass, pro: PRO_LIMITS.studentsPerRoster },
   { key: 'assignmentsPerClass', free: FREE_TIER_LIMITS.assignmentsPerClass, pro: PRO_LIMITS.assignmentsPerClass },
   { key: 'liveClassGamesPerMonth', free: FREE_TIER_LIMITS.liveClassGamesPerMonth, pro: PRO_LIMITS.liveClassGamesPerMonth },
   { key: 'aiListsPerMonth', free: FREE_TIER_LIMITS.aiListsPerMonth, pro: PRO_LIMITS.aiListsPerMonth },

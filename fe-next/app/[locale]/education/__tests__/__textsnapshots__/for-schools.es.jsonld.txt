@@ -25,7 +25,7 @@
       "name": "¿Los estudiantes necesitan cuentas o inicios de sesión?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Los estudiantes se unen a un juego de clase con un código — nada que crear, sin datos de estudiantes que gestionar. Eso hace que una implementación en toda la escuela sea mucho más simple que las herramientas que requieren registro o SSO antes de jugar."
+        "text": "No. Los estudiantes entran con un código de clase y un nombre visible. No hay cuentas de estudiante, correos ni contraseñas que crear. El profesor puede ver el progreso de la clase e imprimir informes. Eso hace que una implementación en toda la escuela sea mucho más simple que las herramientas que requieren registro o SSO antes de jugar."
       }
     },
     {

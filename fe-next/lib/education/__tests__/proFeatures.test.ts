@@ -6,7 +6,7 @@ import {
   fillProCopy,
 } from '../proFeatures';
 import { PRO_FEATURES } from '@/components/teacher/ProGate';
-import { FREE_TIER_LIMITS, TEACHER_PRO_PRICE_USD } from '../freeTierLimits';
+import { FREE_TIER_LIMITS, PRO_LIMITS, TEACHER_PRO_PRICE_USD } from '../freeTierLimits';
 import { TEACHER_PRO_TRIAL_DAYS } from '../pro/trialDays';
 import { SCHOOL_PRICING } from '../pro/schoolPricing';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
@@ -38,10 +38,11 @@ describe('proFeatures: the one Pro truth', () => {
     expect(ai).toMatchObject({ free: FREE_TIER_LIMITS.aiListsPerMonth, pro: null });
   });
 
-  it('never sells unlimited students: the live room cap binds on every plan', () => {
+  it('Pro lifts the class roster cap, and a live game still seats at most the room cap on every plan', () => {
     const students = PLAN_TABLE_ROWS.find((r) => r.id === 'students')!;
-    expect(students.pro).not.toBeNull();
-    expect(students.pro).toBeLessThanOrEqual(MAX_PLAYERS_PER_ROOM);
+    expect(students.pro).toBeNull();
+    expect(students.pro).toBe(PRO_LIMITS.studentsPerRoster);
+    expect(PRO_LIMITS.studentsPerLiveGame).toBe(MAX_PLAYERS_PER_ROOM);
   });
 
   it('gives every mode to Free, counted from the catalogue', () => {
@@ -88,7 +89,7 @@ describe('compare-page strip table', () => {
         expect(row.label.length, `${locale} ${row.id} has no label`).toBeGreaterThan(0);
       }
       expect(copy.pill.length).toBeGreaterThan(0);
-      expect(rows.find((r) => r.id === 'students')!.pro).toBe(FREE_TIER_LIMITS.studentsPerClass);
+      expect(rows.find((r) => r.id === 'students')!.pro).toBeNull();
     }
   });
 });

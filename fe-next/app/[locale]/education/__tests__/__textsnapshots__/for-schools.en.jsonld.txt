@@ -25,7 +25,7 @@
       "name": "Do students need accounts or logins?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Students join a class game with a code -- nothing to provision, no student data to manage. That makes a school-wide rollout far simpler than tools that require rostering or SSO before play."
+        "text": "No. Students join with a class code and a display name. There are no student accounts, emails or passwords to set up. Teachers can still see class progress and print reports. That makes a school-wide rollout far simpler than tools that require rostering or SSO before play."
       }
     },
     {
