@@ -16,9 +16,9 @@ describe('/education/student-data', () => {
     const c = getStudentDataContent(locale);
     const blob = JSON.stringify(c);
     expect(blob).not.toMatch(/FERPA|COPPA|GDPR|compliant|certified/i);
-    expect(c.stored).toHaveLength(5);
+    expect(c.stored).toHaveLength(6);
     expect(c.stored.every((r) => r.length === c.storedColumns.length)).toBe(true);
-    for (const service of ['Supabase', 'Sentry', 'PostHog', 'Google Analytics', 'Growth Radar']) expect(blob).toContain(service);
+    for (const service of ['Railway', 'Supabase', 'ip-api.com', 'LogRocket', 'Sentry', 'PostHog', 'Google Analytics', 'Growth Radar']) expect(blob).toContain(service);
   });
 
   it('does not contradict the privacy policy on guest names', () => {

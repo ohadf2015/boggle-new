@@ -97,6 +97,7 @@ describe('PostHogProvider', () => {
       surveys: false,
       disable_surveys: true,
       enable_heatmaps: false,
+      session_recording: expect.objectContaining({ maskTextSelector: '.rr-mask', blockSelector: '[data-gr-block]' }),
     }));
   });
 
