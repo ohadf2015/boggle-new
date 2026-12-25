@@ -11496,7 +11496,9 @@ const sv = {
       "reward": "Perfekt dag-låda: +{coins} mynt, +{xp} XP",
       "guestNudge": "Logga in för att öppna en perfekt dag-låda värd upp till {coins} mynt.",
       "keepPlaying": "Fortsätt spela",
-      "keepPlayingHint": "Fler spel nu. En ny daglig imorgon."
+      "keepPlayingHint": "Fler spel nu. En ny daglig imorgon.",
+      "shopliGame": "Spela Gissa priset på Shopli",
+      "shopliNote": "Se en produkt och gissa vad den kostar. Shopli är en shoppingsajt som vi driver, och den får en liten provision på köp."
     },
     "adminBeta": "Beta",
     "replay": "Spela igen",

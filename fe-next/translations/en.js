@@ -10553,7 +10553,9 @@ const en = {
       "reward": "Perfect-day box: +{coins} coins, +{xp} XP",
       "guestNudge": "Sign in to open a perfect-day box worth up to {coins} coins.",
       "keepPlaying": "Keep playing",
-      "keepPlayingHint": "More games now. A new daily tomorrow."
+      "keepPlayingHint": "More games now. A new daily tomorrow.",
+      "shopliGame": "Play today's Guess the Price on Shopli",
+      "shopliNote": "See a product, guess what it costs. Shopli is a shopping site we run, and it earns a small commission on purchases."
     },
     "adminBeta": "Beta",
     "replay": "Replay",

@@ -11166,7 +11166,9 @@ const ja = {
       "reward": "パーフェクトデーのボックス: +{coins} コイン、+{xp} XP",
       "guestNudge": "ログインすると最大 {coins} コインのパーフェクトデーボックスを開けられます。",
       "keepPlaying": "このまま遊ぶ",
-      "keepPlayingHint": "今も遊べます。新しいデイリーは明日。"
+      "keepPlayingHint": "今も遊べます。新しいデイリーは明日。",
+      "shopliGame": "Shopliの値段当てゲームで遊ぶ",
+      "shopliNote": "商品を見て値段を当てるゲームです。Shopliは私たちが運営するショッピングサイトで、購入時に少額の手数料を受け取ります。"
     },
     "adminBeta": "ベータ",
     "replay": "もう一度",
