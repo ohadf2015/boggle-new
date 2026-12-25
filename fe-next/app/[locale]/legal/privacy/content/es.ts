@@ -136,13 +136,14 @@ export const es: PrivacyContent = {
         content: `Conservamos la información solo mientras sirva al propósito para el que la recopilamos:`,
         items: [
           `Datos de cuenta, perfil y aula: hasta que tú, o el docente del aula, los elimines, o hasta que elimines tu cuenta.`,
-          `Estadísticas de partidas y entradas en las clasificaciones: se conservan para preservar la integridad de las clasificaciones, y se eliminan cuando eliminas tu cuenta y tus registros no quedan bloqueados por un conflicto de integridad de datos (ver la nota sobre eliminación más abajo).`,
+          `Cuentas de invitado, creadas cuando alguien entra en una clase sin iniciar sesión: se eliminan automáticamente tras 12 meses sin uso, junto con sus registros de juego y de clase. Las cuentas con inicio de sesión no se eliminan así.`,
+          `Estadísticas de partidas y entradas en las clasificaciones: se conservan mientras exista tu cuenta y se eliminan cuando esta se elimina.`,
           `Estado de sesión/partida en Redis: se elimina automáticamente, normalmente dentro de la hora siguiente a que termine la partida.`,
           `Datos de la lista de alumnos de Google Classroom (nombres, correos, identificadores de usuario): nunca se almacenan; se mantienen en memoria solo durante la única solicitud de sincronización de calificaciones, como se describe en "Datos de usuario de Google".`,
           `Tu token de acceso de Google Classroom: caduca automáticamente al cabo de aproximadamente una hora; nunca almacenamos un token de actualización.`,
           `Datos de analítica y de fallos: se conservan según la política propia de cada proveedor (PostHog, Google Analytics, Sentry, LogRocket).`,
           `Las grabaciones de visitas se eliminan a los 30 días.`,
-          `Eliminar tu cuenta es inmediato: eliminamos de inmediato tus tokens de notificaciones push y cualquier solicitud de acceso docente vinculada a tu correo, y a continuación eliminamos tu propio inicio de sesión, lo que arrastra la eliminación de tu perfil y de las demás tablas que nuestra base de datos vincula a él. Si algún conflicto de datos llega a bloquear parte de ese proceso, la eliminación devuelve un error en lugar de dejar datos huérfanos en silencio: escríbenos a lexiclash.game@gmail.com y lo completaremos manualmente.`,
+          `Eliminar tu cuenta es inmediato: eliminamos de inmediato tus tokens de notificaciones push y cualquier solicitud de acceso docente vinculada a tu correo, y a continuación eliminamos tu propio inicio de sesión, lo que arrastra la eliminación de tu perfil y de las demás tablas que nuestra base de datos vincula a él. Si algún conflicto de datos llega a bloquear parte de ese proceso, la eliminación devuelve un error en lugar de dejar datos huérfanos en silencio: escríbenos a lexiclash.game@gmail.com y lo completaremos manualmente. Los tableros y puzles públicos que hayas creado siguen disponibles para otros jugadores, sin tu nombre.`,
         ],
       },
       {

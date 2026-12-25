@@ -136,13 +136,14 @@ export const sv: PrivacyContent = {
         content: `Vi behåller information bara så länge den tjänar det syfte den samlades in för:`,
         items: [
           `Konto-, profil- och klassrumsdata – tills du eller klassrummets lärare raderar den, eller du raderar ditt konto.`,
-          `Spelstatistik och topplisteposter – behålls för att bevara topplistornas integritet, och tas bort när du raderar ditt konto och dina rader inte blockeras av en dataintegritetskonflikt (se raderingsnoteringen nedan).`,
+          `Gästkonton, som skapas när någon går med i en klass utan att logga in – raderas automatiskt efter 12 månader utan användning, tillsammans med spel- och klassdata. Konton med inloggning raderas inte på det sättet.`,
+          `Spelstatistik och topplisteposter – behålls så länge ditt konto finns och tas bort när det raderas.`,
           `Redis sessions-/speltillstånd – raderas automatiskt, vanligtvis inom en timme efter att spelet avslutats.`,
           `Elevlistedata från Google Classroom (namn, e-post, användar-id) – lagras aldrig; hålls endast i minnet under den enskilda betygssynkroniseringsbegäran, enligt "Google-användardata".`,
           `Din Google Classroom-åtkomsttoken – upphör automatiskt efter ungefär en timme; vi lagrar aldrig en refreshtoken.`,
           `Analys- och kraschdata – behålls enligt varje leverantörs egen policy (PostHog, Google Analytics, Sentry, LogRocket).`,
           `Besöksinspelningar raderas efter 30 dagar.`,
-          `Att radera ditt konto sker omedelbart: vi tar bort dina push-notistokens och eventuella rader kopplade till din e-post för lärarbehörighet direkt, och raderar sedan själva inloggningen, vilket leder till att din profil och andra tabeller vår databas länkar till den också tas bort. Om en dataintegritetskonflikt någon gång blockerar en del av det, returnerar raderingen ett fel istället för att tyst lämna kvar data – kontakta lexiclash.game@gmail.com så slutför vi det manuellt.`,
+          `Att radera ditt konto sker omedelbart: vi tar bort dina push-notistokens och eventuella rader kopplade till din e-post för lärarbehörighet direkt, och raderar sedan själva inloggningen, vilket leder till att din profil och andra tabeller vår databas länkar till den också tas bort. Om en dataintegritetskonflikt någon gång blockerar en del av det, returnerar raderingen ett fel istället för att tyst lämna kvar data – kontakta lexiclash.game@gmail.com så slutför vi det manuellt. Offentliga bräden och pussel som du har skapat finns kvar för andra spelare, utan ditt namn.`,
         ],
       },
       {

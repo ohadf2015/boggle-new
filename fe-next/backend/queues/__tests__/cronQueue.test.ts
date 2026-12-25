@@ -33,6 +33,7 @@ vi.mock('../../modules/dictionaryEnrichment', () => ({ runDictionaryEnrichment: 
 
 import { initCronQueue, registerAllCronJobs } from '../cronQueue';
 import { DAILY_WORD_FILL_CRON } from '../../modules/dailyWordFiller';
+import { IDLE_GUEST_CLEANUP_CRON } from '../../modules/idleGuestCleanup';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -83,5 +84,17 @@ describe('daily Word Hunt answers', () => {
       expect(registered).not.toContain(name);
       expect(removeJobScheduler).toHaveBeenCalledWith(name);
     }
+  });
+});
+
+describe('idle guest cleanup', () => {
+  it('runs once a day under both schedulers', async () => {
+    initCronQueue();
+    await registerAllCronJobs();
+    const { startAllCronJobs } = await import('../../services/cronScheduler');
+    startAllCronJobs();
+
+    expect(upsertJobScheduler.mock.calls.filter((c) => c[0] === 'idle-guest-cleanup')).toHaveLength(1);
+    expect(schedule.mock.calls.filter((c) => c[0] === IDLE_GUEST_CLEANUP_CRON)).toHaveLength(1);
   });
 });

@@ -109,6 +109,7 @@ export async function registerAllCronJobs(): Promise<void> {
   const { populateWikipediaWords } = await import('../services/wikipediaWordPopulator');
   const { runDictionaryEnrichment } = await import('../modules/dictionaryEnrichment');
   const { DAILY_WORD_FILL_CRON, DAILY_WORD_FILL_JOB, runDailyWordFill } = await import('../modules/dailyWordFiller');
+  const { IDLE_GUEST_CLEANUP_CRON, runIdleGuestCleanup } = await import('../modules/idleGuestCleanup');
 
   const LANGUAGES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
 
@@ -165,6 +166,10 @@ export async function registerAllCronJobs(): Promise<void> {
   await registerCronJob('dictionary-healing', '30 3 * * *', async () => {
     const { runDictionaryHealing } = await import('../modules/dictionaryHealing');
     await runDictionaryHealing();
+  });
+
+  await registerCronJob('idle-guest-cleanup', IDLE_GUEST_CLEANUP_CRON, async () => {
+    await runIdleGuestCleanup();
   });
 
   // pg_cron triggers these two over HTTP; a repeatable entry left in Redis would send them twice.

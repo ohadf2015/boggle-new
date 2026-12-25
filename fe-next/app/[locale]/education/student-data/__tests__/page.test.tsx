@@ -25,4 +25,10 @@ describe('/education/student-data', () => {
     expect(JSON.stringify(contentByLocale.en)).not.toMatch(/do(n't| not) provide a name/);
     expect(getStudentDataContent('en').stored[0][0]).toMatch(/Display name/);
   });
+
+  it('gives the same 12 month limit for guest accounts as the privacy policy', () => {
+    for (const policy of Object.values(contentByLocale)) expect(JSON.stringify(policy)).toMatch(/12 ?(months|meses|חודשים|か月|месяцев|månader)/);
+    expect(getStudentDataContent('en').deleteSteps.map((s) => s.body).join()).toContain('12 months');
+    expect(getStudentDataContent('he').deleteSteps.map((s) => s.body).join()).toContain('12 חודשים');
+  });
 });

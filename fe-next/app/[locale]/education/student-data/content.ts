@@ -68,6 +68,7 @@ const EN: StudentDataContent = {
   deleteSteps: [
     { title: 'One student or the whole class', body: 'Open the class, choose to remove the student or delete the class, and tick “Also delete their records”. Without the tick, the student only leaves the class list and the records stay.' },
     { title: 'What goes', body: 'Practice and game records for that class, the class seat, and the guest account with its display name, unless the student is also in another class. A student who signed in keeps their own account and can delete it in Settings.' },
+    { title: 'What we delete on our own', body: 'A guest account nobody has used for 12 months is deleted, with its display name, practice, game and class records. That includes students who already left the class list.' },
     { title: 'What to ask us for', body: `Email ${STUDENT_DATA_CONTACT} about students who already left the list, students who came back on another device, or usage events held by the services above. Those events carry the random account ID, not the display name.` },
   ],
   gapsTitle: 'What we don’t have',
@@ -75,7 +76,7 @@ const EN: StudentDataContent = {
   gaps: [
     { title: 'No outside certification', body: 'We hold no privacy or security seal, and no SOC 2 or ISO 27001 report.' },
     { title: 'No independent accessibility audit', body: 'The app has settings for less motion, no sound, higher contrast and larger text. Nobody outside has tested it against WCAG.' },
-    { title: 'No automatic deletion date', body: 'Class records stay until someone asks us to delete them.' },
+    { title: 'No automatic deletion for signed-in students', body: 'A student who signed in keeps their account and class records until they, the teacher or a parent has them deleted. Only guest accounts expire.' },
     { title: 'No single sign-on or school admin panel', body: 'Each teacher manages their own classes.' },
   ],
   faqTitle: 'Questions privacy leads ask',
@@ -128,6 +129,7 @@ const HE: StudentDataContent = {
   deleteSteps: [
     { title: 'תלמיד אחד או כל הכיתה', body: 'פותחים את הכיתה, בוחרים להסיר את התלמיד או למחוק את הכיתה, ומסמנים את האפשרות למחוק גם את הנתונים. בלי הסימון התלמיד רק יורד מהרשימה, והרשומות נשארות.' },
     { title: 'מה נמחק', body: 'רשומות התרגול והמשחק של הכיתה, המקום בכיתה, וחשבון האורח עם שם התצוגה, אלא אם התלמיד נמצא גם בכיתה אחרת. תלמיד שנכנס עם חשבון משלו שומר עליו, ויכול למחוק אותו בהגדרות.' },
+    { title: 'מה אנחנו מוחקים לבד', body: 'חשבון אורח שאף אחד לא השתמש בו 12 חודשים נמחק, יחד עם שם התצוגה ורשומות התרגול, המשחק והכיתה. זה כולל תלמידים שכבר ירדו מהרשימה.' },
     { title: 'במה פונים אלינו', body: `כותבים ל-${STUDENT_DATA_CONTACT} לגבי תלמידים שכבר ירדו מהרשימה, תלמידים שחזרו ממכשיר אחר, או נתוני שימוש ששמורים בשירותים שלמעלה. בנתונים האלה מופיע מזהה החשבון האקראי, לא שם התצוגה.` },
   ],
   gapsTitle: 'מה אין לנו',
@@ -135,7 +137,7 @@ const HE: StudentDataContent = {
   gaps: [
     { title: 'אין אישור של גוף חיצוני', body: 'אין לנו תו תקן לפרטיות או לאבטחה, ואין דוח SOC 2 או ISO 27001.' },
     { title: 'אין בדיקת נגישות חיצונית', body: 'יש הגדרות להפחתת תנועה, השתקה, ניגודיות גבוהה וטקסט גדול. אף גורם חיצוני לא בדק את האפליקציה מול תקן WCAG.' },
-    { title: 'אין מועד מחיקה אוטומטי', body: 'נתוני הכיתה נשמרים עד שמבקשים מאיתנו למחוק אותם.' },
+    { title: 'אין מחיקה אוטומטית לתלמידים שהתחברו', body: 'תלמיד שהתחבר עם חשבון שומר עליו ועל רשומות הכיתה עד שהתלמיד, המורה או ההורים מוחקים אותם. רק חשבונות אורח נמחקים מעצמם.' },
     { title: 'אין כניסה עם חשבון בית הספר ואין לוח ניהול', body: 'כל מורה מנהל את הכיתות שלו.' },
   ],
   faqTitle: 'שאלות של אחראי פרטיות',
