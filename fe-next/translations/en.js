@@ -10564,6 +10564,7 @@ const en = {
     "rivalsTomorrow": "Next shot: tomorrow's puzzle",
     "rivalsAlone": "You're the only one on today's board so far",
     "rivalsRace": "Today's race",
+    "rivalsGroup": "Points from all of today's games, among players who chose a name",
     "rivalsYou": "You",
     "rivalsToPass": "{points} to pass",
     "rivalsLeadBy": "+{points} lead",

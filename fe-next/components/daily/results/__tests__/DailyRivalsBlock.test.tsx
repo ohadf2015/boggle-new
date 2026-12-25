@@ -44,6 +44,12 @@ describe('DailyRivalsBlock', () => {
     expect(screen.getAllByTestId('avatar')).toHaveLength(2);
   });
 
+  it('says its places cover all of today\'s games, since the page above ranks one game', async () => {
+    serve({ you: { rank: 1, total: 500 }, closest: { ...p('Yoni', 2, 150), above: false, tied: false }, passedBy: [] }, 5);
+    mount();
+    expect(await screen.findByTestId('daily-rivals-group')).toHaveTextContent(/all of today's games/);
+  });
+
   it('who passed you heads the card', async () => {
     serve({ you: { rank: 3, total: 500 }, closest: { ...p('Yoni', 2, 150), above: true, tied: false }, passedBy: [p('Dana', 1, 400), p('Avi', 2, 100)] });
     mount();
@@ -116,10 +122,10 @@ describe('DailyRivalsBlock', () => {
     let answer: (v: unknown) => void = () => {};
     getWithAuth.mockReturnValue(new Promise((r) => { answer = r; }));
     mount();
-    expect(screen.getByTestId('daily-rivals-pending')).toHaveClass('min-h-[118px]');
+    expect(screen.getByTestId('daily-rivals-pending')).toHaveClass('min-h-[138px]');
     await waitFor(() => expect(getWithAuth).toHaveBeenCalled());
     await act(async () => answer({ ok: true, json: async () => ({ data: [], total: 3, rivals: { you: { rank: 2, total: 5 }, closest: { ...p('Yoni', 1, 9), above: true, tied: false }, passedBy: [] } }) }));
-    expect(await screen.findByTestId('daily-rivals', {}, { timeout: 5000 })).toHaveClass('min-h-[118px]');
+    expect(await screen.findByTestId('daily-rivals', {}, { timeout: 5000 })).toHaveClass('min-h-[138px]');
     expect(screen.getByTestId('daily-rivals')).toHaveTextContent('#2 of 3');
   });
 
