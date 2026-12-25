@@ -92,6 +92,14 @@
     },
     {
       "@type": "Question",
+      "name": "Are there math or typing games for recess here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything here is a word game. If your class wants math or typing practice at recess, use a site made for that, and keep the silent word hunt on this page for the days when the devices stay in the cart."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What happens if we run out of ideas halfway through?",
       "acceptedAnswer": {
         "@type": "Answer",
