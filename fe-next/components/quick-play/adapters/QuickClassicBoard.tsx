@@ -16,7 +16,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { goldenMultiplierFor } from '@/shared/utils/goldenTile';
-import { COACH_IDLE_HINT_SEC, COACH_ROUND_SECONDS, popFor, type RoundPop } from '@/lib/quickPlay/roundPops';
+import { COACH_IDLE_HINT_SEC, COACH_NO_WORD_FINISH_SEC, COACH_ROUND_SECONDS, popFor, type RoundPop } from '@/lib/quickPlay/roundPops';
 import { RoundHintProvider } from '@/components/game/roundHint';
 import { QuickRoundPop } from './QuickRoundPops';
 import { useSinglePlayerCore } from '@/components/singleplayer/game/hooks/useSinglePlayerCore';
@@ -213,6 +213,13 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
     hintShownTracked.current = true;
     posthog.capture('coach_hint_shown', { mode: config.mode, language: config.language });
   }, [showPlantedHint, config.mode, config.language]);
+
+  // No word still ends the round. A held clock used to make that impossible.
+  useEffect(() => {
+    if (!coach || !core.grid || validCount > 0) return;
+    const id = setTimeout(() => finishCoachRound(0, []), COACH_NO_WORD_FINISH_SEC * 1000);
+    return () => clearTimeout(id);
+  }, [coach, core.grid, validCount, finishCoachRound]);
 
   const coachHintPath = useMemo(() => {
     if (!showWordHint || !config.hintWord || !core.grid) return undefined;

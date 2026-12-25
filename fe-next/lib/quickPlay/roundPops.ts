@@ -45,3 +45,8 @@ export function popFor(input: {
 export const COACH_IDLE_HINT_SEC = 0;
 /** The coached first round is shorter than the 60s arcade round. */
 export const COACH_ROUND_SECONDS = 45;
+/**
+ * A coached round with no word still ends. The clock used to wait forever,
+ * so a player who never traced a word could not emit round_completed.
+ */
+export const COACH_NO_WORD_FINISH_SEC = 8;
