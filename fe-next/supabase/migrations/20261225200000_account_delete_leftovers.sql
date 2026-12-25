@@ -21,6 +21,9 @@ begin
       ('custom_puzzles', 'creator_id', 'update %I set creator_id = null, creator_display_name = '''', creator_guest_fingerprint = coalesce(creator_guest_fingerprint, ''deleted'') where %I = $1'),
       ('custom_puzzle_attempts', 'player_id', 'delete from %I where %I = $1'),
       ('community_board_plays', 'player_id', 'delete from %I where %I = $1'),
+      ('score_challenge_attempts', 'player_id', 'delete from %I where %I = $1'),
+      ('pending_email_gifts', 'delivered_to', 'delete from %I where %I = $1'),
+      ('score_challenges', 'creator_id', 'update %I set creator_username = ''Deleted Player'' where %I = $1'),
       ('connections_ugc_puzzles', 'creator_id', 'update %I set creator_id = null, creator_display_name = '''', creator_guest_fingerprint = coalesce(creator_guest_fingerprint, ''deleted'') where %I = $1'),
       -- The grant row records a paid or gifted year, and refunds look it up by order, so only the person goes.
       ('teacher_pro_grants', 'user_id', 'update %I set email = ''deleted'', full_name = null, note = null where %I = $1'),
@@ -136,8 +139,19 @@ begin
     and c.confrelid in ('auth.users'::regclass, 'public.profiles'::regclass)
     -- profiles: referred_by points at someone else. The delete route clears the teacher_access_ tables by email.
     and c.conrelid::regclass::text not in ('profiles', 'teacher_access_requests', 'teacher_access_allowlist', 'season_leaderboards', 'teacher_pro_grants',
-      'feedback_reports', 'community_boards', 'community_board_plays', 'custom_puzzles', 'custom_puzzle_attempts', 'connections_ugc_puzzles', 'miss_gap_homework_runs');
+      'feedback_reports', 'community_boards', 'community_board_plays', 'custom_puzzles', 'custom_puzzle_attempts',
+      'score_challenges', 'score_challenge_attempts', 'pending_email_gifts', 'connections_ugc_puzzles', 'miss_gap_homework_runs');
   v_all := v_all || coalesce(' | keeps a name after the account is deleted: ' || v_bad, '');
+
+  select string_agg(format('%s.%s %s', k.conrelid::regclass, k.conname, pg_get_constraintdef(k.oid)), ', ') into v_bad
+  from pg_constraint k
+  join pg_attribute n on n.attrelid = k.conrelid and n.attnum = any (k.conkey)
+  where k.contype in ('c', 'u') and k.connamespace = 'public'::regnamespace
+    and (k.conrelid::regclass::text, n.attname) in (('community_boards', 'creator_display_name'), ('custom_puzzles', 'creator_display_name'),
+      ('custom_puzzles', 'creator_guest_fingerprint'), ('connections_ugc_puzzles', 'creator_display_name'), ('connections_ugc_puzzles', 'creator_guest_fingerprint'),
+      ('score_challenges', 'creator_username'), ('teacher_pro_grants', 'email'), ('feedback_reports', 'email'), ('feedback_reports', 'username'))
+    and k.conname not in ('creator_identity_check', 'connections_ugc_creator', 'connections_ugc_puzzle_fp_len');
+  v_all := v_all || coalesce(' | rule on a column the trigger blanks: ' || v_bad, '');
 
   -- Guest sign-in is younger than 12 months, so a guest listed today means the idle rule is wrong.
   if now() < '2027-06-01' and exists (select 1 from public.idle_guest_accounts(1)) then
