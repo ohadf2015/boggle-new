@@ -12,7 +12,12 @@ import { useRoundHint } from '@/components/game/roundHint';
 import { QuickClassicBoard } from '../QuickClassicBoard';
 import type { QuickRoundConfig } from '../../types';
 
-const coreOptions: Array<{ onWordAccepted?: (e: unknown) => void; settings?: { coachHoldCapSec?: number } }> = [];
+type CoreOptions = {
+  onWordAccepted?: (e: unknown) => void;
+  onGameEnd?: (r: unknown) => void;
+  settings?: { coachHoldCapSec?: number };
+};
+const coreOptions: CoreOptions[] = [];
 const boardProps: Array<{ coachHintPath?: Array<{ row: number; col: number }> }> = [];
 
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -20,7 +25,7 @@ vi.mock('@/contexts/LanguageContext', () => ({
 }));
 
 vi.mock('@/components/singleplayer/game/hooks/useSinglePlayerCore', () => ({
-  useSinglePlayerCore: (opts: { onWordAccepted?: (e: unknown) => void; settings?: { coachHoldCapSec?: number } }) => {
+  useSinglePlayerCore: (opts: CoreOptions) => {
     coreOptions.push(opts);
     return {
       grid: [['C', 'A', 'T'], ['X', 'Y', 'Z'], ['P', 'Q', 'R']],
@@ -88,12 +93,13 @@ describe('QuickClassicBoard — coached first round can finish', () => {
     expect(onDone.mock.calls[0][0]).toMatchObject({ mode: 'classic', wordsFound: 1, score: 3 });
   });
 
-  it('still finishes when no word lands, so the round cannot sit forever', () => {
+  it('with no word yet, only the clock ends the round: a player still reading the board keeps it', () => {
     vi.useFakeTimers();
     const onDone = vi.fn();
     render(<QuickClassicBoard config={config} onDone={onDone} onQuit={vi.fn()} />);
+    vi.advanceTimersByTime(40000);
     expect(onDone).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(8000);
+    coreOptions[0].onGameEnd?.({ playerScore: 0, playerWords: [] });
     expect(onDone).toHaveBeenCalledTimes(1);
     expect(onDone.mock.calls[0][0]).toMatchObject({ mode: 'classic', wordsFound: 0, score: 0 });
     vi.useRealTimers();

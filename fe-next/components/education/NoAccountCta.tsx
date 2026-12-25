@@ -1,5 +1,7 @@
 import * as React from 'react';
 import Link from 'next/link';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
 
 /**
  * The zero-signup entry point, above the fold.
@@ -98,11 +100,12 @@ export function NoAccountCta({
         <Link
           data-lc-cta="play_now"
           href={`/${locale}${QUICK_PLAY_PATH}`}
-          className={`${ctaStyle === 'link'
+          className={`${LINK_PENDING} ${ctaStyle === 'link'
               ? 'inline-flex min-h-11 items-center font-neo-display text-base font-bold text-neo-lime edu-sky:text-edu-lime-ink underline decoration-2 underline-offset-4 hover:text-neo-lime-light edu-sky:hover:text-edu-lime-ink'
               : 'inline-flex min-h-11 items-center rounded-neo border-2 border-neo-black bg-neo-lime px-5 font-neo-display text-sm font-black uppercase tracking-wide text-neo-navy edu-sky:text-neo-navy shadow-hard transition-transform active:translate-y-px active:shadow-hard-pressed'} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-neo-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-neo-black`}
         >
           {c.cta}
+          <LinkPendingMark className={ctaStyle === 'link' ? 'bg-neo-navy-light edu-sky:bg-edu-surface' : undefined} />
         </Link>
         <p className="text-xs font-semibold text-neo-white/65 edu-sky:text-edu-ink/65">{c.note}</p>
       </div>

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { landingButtonClass } from '@/components/landing/kit';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
 import { cn } from '@/lib/utils';
 
 const CARD =
@@ -73,9 +75,10 @@ export function EducationTeacherCtas({
       data-lc-cta={showTeacherCta ? 'for_schools' : undefined}
       href={`/${language}/education/for-schools`}
       onClick={click('district_upsell')}
-      className={cn(landingButtonClass('secondary'), SMALL_BTN, 'self-start')}
+      className={cn(landingButtonClass('secondary'), LINK_PENDING, SMALL_BTN, 'self-start')}
     >
       {t('education.landing.districtCta.button')}
+      <LinkPendingMark />
     </Link>
   );
 
@@ -91,18 +94,20 @@ export function EducationTeacherCtas({
                 data-lc-cta="signup"
                 href={`/${language}/education/access`}
                 onClick={click('teacher_individual')}
-                className={cn(landingButtonClass('primary'), SMALL_BTN)}
+                className={cn(landingButtonClass('primary'), LINK_PENDING, SMALL_BTN)}
               >
                 {t('education.landing.cta.button')}
+                <LinkPendingMark />
               </Link>
               <Link
                 data-testid="teacher-pro-trial-landing-cta"
                 data-lc-cta="pro_trial"
                 href={`/${language}/teacher/upgrade`}
                 onClick={click('teacher_pro_trial')}
-                className={cn(landingButtonClass('dark'), SMALL_BTN)}
+                className={cn(landingButtonClass('dark'), LINK_PENDING, SMALL_BTN)}
               >
                 {t('teacher.subscription.startTrial')}
+                <LinkPendingMark />
               </Link>
             </div>
             {!showUpsell && (
@@ -123,9 +128,10 @@ export function EducationTeacherCtas({
               <Link
                 href={`/${language}/education/access`}
                 onClick={click('teacher_individual')}
-                className={cn(landingButtonClass('primary'), SMALL_BTN, 'self-start')}
+                className={cn(landingButtonClass('primary'), LINK_PENDING, SMALL_BTN, 'self-start')}
               >
                 {t('education.landing.teacherLeadCta.button')}
+                <LinkPendingMark />
               </Link>
             </aside>
           )}
