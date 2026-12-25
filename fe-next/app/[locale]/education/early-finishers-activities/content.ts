@@ -127,7 +127,7 @@ const EN: EducationLandingContent = {
     },
     {
       q: 'Is it safe? Any chat or outside links?',
-      a: 'No chat, no DMs, no external links. It\'s a word game only. Students see other players\' names and scores on the leaderboard, but that\'s all. No personal information is shared.',
+      a: 'No chat, no DMs, no external links. It\'s a word game only. Students see other players\' names and scores on the leaderboard, but that\'s all.',
     },
     {
       q: 'What about screen time?',
@@ -292,7 +292,7 @@ const HE: EducationLandingContent = {
     },
     {
       q: "זה בטוח? יש צ'ט או קישורים?",
-      a: "בלי צ'ט, בלי הודעות פרטיות, בלי קישורים חיצוניים. זה משחק מילים בלבד. תלמידים רואים שמות ותוצאות של שחקנים אחרים בלוח תוצאות, וזה הכל. בלי מידע אישי.",
+      a: "בלי צ'ט, בלי הודעות פרטיות, בלי קישורים חיצוניים. זה משחק מילים בלבד. תלמידים רואים שמות ותוצאות של שחקנים אחרים בלוח תוצאות, וזה הכל.",
     },
     {
       q: 'מה עם זמן מסך?',

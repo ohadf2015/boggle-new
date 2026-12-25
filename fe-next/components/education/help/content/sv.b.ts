@@ -89,7 +89,7 @@ export const svB: HelpLocaleContent = {
     summary: 'Eleverna går med med en kod och ett namn. Inget konto, ingen mejl, ingen reklam i klasspelet. Här är exakt vad som sparas och vem som ser det.',
     keywords: 'integritet, gdpr, coppa, data, elevdata, säkerhet, reklam, konton, radera, föräldrar, namn',
     blocks: [
-      { t: 'p', text: 'LexiClash är byggt så att en klass kan spela utan att elevers personuppgifter samlas in. Det är ett designbeslut, inte en inställning du måste leta upp.' },
+      { t: 'p', text: 'En klass kan spela utan elevernas mejl, lösenord eller riktiga namn. Det klassen behöver sparar vi, och det står i listan nedan.' },
       {
         t: 'list',
         items: [

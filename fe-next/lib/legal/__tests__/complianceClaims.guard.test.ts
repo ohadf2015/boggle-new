@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 
 /** No certificate or audit backs these. /education/student-data says what is true instead. */
-const CLAIM = 'COPPA|FERPA|SOC ?2|WCAG 2|(GDPR|CCPA).?(compliant|aware|requirements)|(by|per) (GDPR|CCPA)|требованиями GDPR|track children';
+const CLAIM = 'COPPA|FERPA|SOC ?2|WCAG 2|(GDPR|CCPA).?(compliant|aware|requirements)|(by|per) (GDPR|CCPA)|требованиями GDPR|track children|without collecting|no student data to|[Nn]o personal (data|information) is|sin recoger datos personales|לאסוף מידע אישי|個人情報を集めず|personuppgifter samlas in';
 const ALLOWED = [/^\s*(\/\/|\/?\*|\{\/\*)/, /\*\/\}$/, /keywords:/, /No outside certification|no privacy or security seal|אין לנו תו תקן/];
 
 describe('public copy claims no compliance status', () => {
