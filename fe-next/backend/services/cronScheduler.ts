@@ -2,6 +2,7 @@ import cron, { ScheduledTask } from 'node-cron';
 import { populateWikipediaWords } from './wikipediaWordPopulator';
 import { runDictionaryEnrichment } from '../modules/dictionaryEnrichment';
 import { DAILY_WORD_FILL_CRON, runDailyWordFill } from '../modules/dailyWordFiller';
+import { IDLE_GUEST_CLEANUP_CRON, runIdleGuestCleanup } from '../modules/idleGuestCleanup';
 import { withCronLock } from '../utils/cronLock';
 import type { Language } from '@/shared/types/game';
 import {
@@ -592,6 +593,18 @@ export function startDictionaryMetricsCron() {
   return task;
 }
 
+export function startIdleGuestCleanupCron() {
+  return cron.schedule(IDLE_GUEST_CLEANUP_CRON, async () => {
+    await withCronLock('cron:idle-guest-cleanup', 30 * 60 * 1000, async () => {
+      try {
+        await runIdleGuestCleanup();
+      } catch (error) {
+        logger.error('CRON', 'Idle guest cleanup failed', { error: error instanceof Error ? error.message : String(error) });
+      }
+    });
+  }, { timezone: 'UTC' });
+}
+
 export function startAllCronJobs(): ScheduledTask[] {
   const tasks: ScheduledTask[] = [];
 
@@ -624,6 +637,9 @@ export function startAllCronJobs(): ScheduledTask[] {
 
   // Dictionary quality metrics (05:00 UTC) — recall@gold + precision@sample
   tasks.push(startDictionaryMetricsCron());
+
+  // Guest accounts unused for 12 months (04:30 UTC)
+  tasks.push(startIdleGuestCleanupCron());
 
   logger.info('CRON', `All ${tasks.length} cron jobs started`);
   return tasks;

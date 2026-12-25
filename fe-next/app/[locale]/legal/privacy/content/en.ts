@@ -136,13 +136,14 @@ export const en: PrivacyContent = {
         content: `We keep information only as long as it serves the purpose we collected it for:`,
         items: [
           `Account, profile, and classroom data — until you or the classroom's teacher delete it, or you delete your account.`,
-          `Game statistics and leaderboard entries — kept to preserve leaderboard integrity, and removed when you delete your account and your account's rows are not blocked by a data-integrity conflict (see the deletion note below).`,
+          `Guest accounts, made when someone joins a class without signing in: deleted automatically after 12 months without use, with their game and class records. Signed-in accounts are not deleted this way.`,
+          `Game statistics and leaderboard entries — kept while your account exists, and removed when it is deleted.`,
           `Redis session/game state — deleted automatically, typically within an hour of the game ending.`,
           `Google Classroom roster data (names, emails, user IDs) — never stored; held in memory only for the single grade-sync request, as described in "Google User Data".`,
           `Your Google Classroom access token — expires automatically after about an hour; we never store a refresh token.`,
           `Analytics and crash data — retained according to each provider's own policy (PostHog, Google Analytics, Sentry, LogRocket).`,
           `Visit recordings are deleted after 30 days.`,
-          `Deleting your account is immediate: we remove your push-notification tokens and any teacher-access request rows tied to your email right away, then delete your login itself, which cascades to your profile and the other tables our database links to it. If a data conflict ever blocks part of that cascade, deletion returns an error instead of silently leaving data behind — contact lexiclash.game@gmail.com and we'll complete it by hand.`,
+          `Deleting your account is immediate: we remove your push-notification tokens and any teacher-access request rows tied to your email right away, then delete your login itself, which cascades to your profile and the other tables our database links to it. If a data conflict ever blocks part of that cascade, deletion returns an error instead of silently leaving data behind — contact lexiclash.game@gmail.com and we'll complete it by hand. Public boards and puzzles you made stay for other players, without your name.`,
         ],
       },
       {
