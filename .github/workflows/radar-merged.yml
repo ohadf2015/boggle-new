@@ -75,6 +75,10 @@ jobs:
           if [ -n "$id" ]; then
             mcp update_recommendation "{\"id\":$id,\"action\":\"complete\"}"
           fi
+          if printf '%s' "$meta" | jq -e '.grade == false' > /dev/null; then
+            echo "This change has nothing to measure: the row is closed and nothing is graded." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           args=$(printf '%s' "$meta" | jq -c --arg pr "$PR_URL" --arg id "$id" \
             '{app,surface,kind,metric,summary,hypothesis,evidence:$pr} | with_entries(select(.value != null)) + (if $id == "" then {} else {recommendationId:($id|tonumber)} end)')
           record "$args"
