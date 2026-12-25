@@ -109,6 +109,9 @@ export function registerLobbyHandlers(io: Server, socket: Socket): void {
     broadcastToRoom(io, getGameRoom(gameCode), 'playerListUpdate', {
       users: getGameUsers(gameCode),
     });
+    // The ready list goes by name, so a ready player who renames must be listed under the new one.
+    const ready = getPlayersReadyCount(gameCode);
+    if (ready) broadcastToRoom(io, getGameRoom(gameCode), 'playersReadyUpdate', ready);
 
     logger.info('SOCKET', `Guest ${username} changed name to ${trimmedName} in ${gameCode}`);
   });
