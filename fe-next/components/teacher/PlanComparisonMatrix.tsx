@@ -4,8 +4,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { PLAN_MATRIX_ROWS, type PlanMatrixCell } from '@/lib/education/planMatrix';
 
 /**
- * What Teacher Pro includes; beside the free plan, rows aligned, for a teacher who still has one
- * (`keepsFreePlan`, from before the card trial). Everyone else has no free plan to compare with.
+ * What Teacher Pro includes; beside the free plan, rows aligned, for a teacher who has one
+ * (`keepsFreePlan`). Everyone else has no free plan to compare with.
  *
  * The upgrade page's two cards each describe a tier in its own words and its own order, so
  * a teacher cannot read across them — the Free card's "Unlimited classes ✗" and the Pro

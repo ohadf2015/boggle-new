@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { resendEmailVerification } from '@/lib/supabase';
 import { latchSignupSource, trackGrowthEvent, trackSignupFunnel } from '@/utils/growthTracking';
+import { useIsNativeApp } from '@/hooks/useIsNativeApp';
 import { AccessRequestForm } from './AccessRequestForm';
 import { AccessRequestGoogleButton } from './AccessRequestGoogleButton';
 import { ACCESS_CTA_SHAPE } from './accessCtaShape';
@@ -31,6 +32,7 @@ const EMAIL_CTA_CLASS = `${ACCESS_CTA_SHAPE} bg-neo-cream text-neo-navy`;
 export function AccessRequestGate({ onApproved }: { onApproved?: (approval: AccessApproval) => void } = {}) {
   const { t } = useLanguage();
   const { user, profile, loading } = useAuth();
+  const inApp = useIsNativeApp();
   const [authMode, setAuthMode] = useState<'signup' | 'signin' | null>(null);
   const [resend, setResend] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
@@ -105,7 +107,7 @@ export function AccessRequestGate({ onApproved }: { onApproved?: (approval: Acce
           </span>
           <span className="text-balance">{t('education.access.auth_required_cta')}</span>
         </PressSurface>
-        <p className="text-center text-sm font-semibold text-edu-ink/90">{t('education.access.cta_micro')}</p>
+        <p className="text-center text-sm font-semibold text-edu-ink/90">{t(inApp ? 'education.access.cta_micro_app' : 'education.access.cta_micro')}</p>
         <button
           type="button"
           onClick={() => {

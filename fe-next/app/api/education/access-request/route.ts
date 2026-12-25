@@ -15,6 +15,7 @@ import type { TeacherAccessFormPayload } from '@/lib/education/types';
 import { notifyAdmins } from '@/lib/admin/adminNotifications';
 import { teacherRequestNotice } from '@/lib/admin/adminEvents';
 import { accessStanding, type HistoryRow } from '@/lib/education/accessStanding';
+import { startFreeFromApp } from '@/lib/education/appFreeStart';
 import { teacherRanClassGame } from '@/lib/education/accessTrialServer';
 import logger from '@/utils/logger';
 
@@ -196,6 +197,12 @@ export async function POST(req: Request) {
     return pendingAndTell();
   }
 
+  // The free plan comes before the approval: if it can't be saved the request stays pending, and
+  // the next press finishes it.
+  const freeStart = await startFreeFromApp(admin, user.id, req.headers.get('user-agent'));
+  if (freeStart === 'failed') return pendingAndTell();
+  const startsFree = freeStart === 'started';
+
   // No cardless Pro window on approval: the trial starts at the Polar checkout, with a card.
   const trialExpiresAt = approvalTrialExpiry(priorTrial);
   const nowIso = new Date().toISOString();
@@ -253,7 +260,7 @@ export async function POST(req: Request) {
   // don't 500. sendEmail reports provider rejections via a resolved
   // { ok:false } rather than a throw, so inspect it and log.
   try {
-    const confirmTpl = teacherAccessConfirmation({ full_name, locale, trialExpiresAt });
+    const confirmTpl = teacherAccessConfirmation({ full_name, locale, trialExpiresAt, keepsFreePlan: startsFree });
     const sent = await sendEmail({ to: email, subject: confirmTpl.subject, html: confirmTpl.html });
     if (!sent.ok) {
       logger.error('[access-request] confirmation email failed for user', user.id, '-', sent.error);
@@ -273,6 +280,7 @@ export async function POST(req: Request) {
         role,
         role_picked: rolePicked,
         destination: paidDay0 ? 'paid_class' : 'class_setup',
+        starts_free: startsFree,
         is_test_account: testEmailReason(email) !== null,
       },
     });

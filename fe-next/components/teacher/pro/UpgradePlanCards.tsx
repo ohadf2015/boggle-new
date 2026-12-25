@@ -49,7 +49,7 @@ export interface UpgradePlanCardsProps {
    */
   cardAskTiming?: TrialCardAskTiming;
   /**
-   * The teacher still has the free plan from before the card trial (planAccess 'kept_free'),
+   * The teacher has the free plan (planAccess 'kept_free', see teacherPlanRule.ts),
    * so the $0 card is that plan. Everyone else sees what is open without a card: a sample game.
    */
   keepsFreePlan?: boolean;

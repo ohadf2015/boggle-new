@@ -13,6 +13,8 @@ import { AccessApprovedCard } from './AccessApprovedCard';
 import { AccessPendingCard } from './AccessPendingCard';
 import { useTeacherAccess } from '@/lib/education/useTeacherAccess';
 import { useTeacherPro } from '@/hooks/useTeacherPro';
+import { useIsNativeApp } from '@/hooks/useIsNativeApp';
+import { FREE_TIER_LIMITS } from '@/lib/education/freeTierLimits';
 import { useGsapReveal } from '@/lib/animation/useGsapReveal';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { accessReturnPath } from '@/lib/education/accessReturnPath';
@@ -36,6 +38,8 @@ const STEPS = [
 
 export function PageClient() {
   const { t, language } = useLanguage();
+  // Signing up in the app starts the free plan (appFreeStart.ts), so the card terms are website only.
+  const inApp = useIsNativeApp();
   const { status, latestRequest, hasAccess, trial, isLoading, error: lookupError, retry } = useTeacherAccess();
   // A Pro teacher keeps the trial deadline Pro replaced — never show her the
   // trial upsell, and show nothing until the entitlement has answered.
@@ -236,7 +240,7 @@ export function PageClient() {
               </Link>
             </p>
           )}
-          {showPitch && !handingOff && <AccessTeacherProLink />}
+          {showPitch && !handingOff && !inApp && <AccessTeacherProLink />}
         </section>
 
         <section className={`mx-auto px-4 pb-14 ${showPitch ? 'max-w-lg' : 'max-w-2xl'}`}>
@@ -247,7 +251,11 @@ export function PageClient() {
                   <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-neo-black ${chip} text-neo-navy shadow-[0_3px_0_0] shadow-neo-black`}>
                     <Icon className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
                   </span>
-                  <span className="font-semibold text-edu-ink">{t(key)}</span>
+                  <span className="font-semibold text-edu-ink">
+                    {inApp && key === 'education.access.trust_free'
+                      ? t('education.access.trust_free_app', { classes: FREE_TIER_LIMITS.classes, games: FREE_TIER_LIMITS.liveClassGamesPerMonth })
+                      : t(key)}
+                  </span>
                 </li>
               ))}
             </ul>

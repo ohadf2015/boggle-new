@@ -5,13 +5,16 @@
  * first class. Until then they get the teaser: look around and play a sample game.
  *
  *   pro        paid, on the card trial, a gift, a school payment, or an old live access window
- *   kept_free  a teacher from before the change, who was promised the free plan (its caps
- *              still apply), or an admin
+ *   kept_free  a teacher with the free plan (its caps still apply): from before the change, who
+ *              was promised it, or one who signed up in the Android app; or an admin
  *   needs_card everyone else: a new teacher, or one whose trial ended without a payment
  *
  * "From before the change" is a row in `teacher_free_plan_keepers`, filled once by
  * 20261224120000_teacher_card_trial_gate.sql. To end the free plan for those teachers, set
  * `ends_at` on their rows: the app and the database triggers both read it.
+ *
+ * Teacher Pro can't be bought in the Android app, so a teacher who signs up there gets a row too
+ * (appFreeStart.ts). The backfilled rows share one `created_at`; every later row is an app sign-up.
  */
 export type TeacherPlanAccess = 'pro' | 'kept_free' | 'needs_card';
 
