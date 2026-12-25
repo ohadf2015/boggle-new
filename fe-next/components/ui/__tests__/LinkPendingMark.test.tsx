@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { LandingButton, LandingPage, LinkPills, TileGrid } from '..';
+import { LandingButton, LandingPage, LinkPills, TileGrid } from '@/components/landing/kit';
 
 let pending = false;
 vi.mock('next/link', () => ({

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { LINK_PENDING } from '@/components/landing/kit/linkPending';
-import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 
 interface ModeLandingPlayButtonProps {

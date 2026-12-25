@@ -5,8 +5,8 @@ import type { MouseEvent, ReactNode } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackLandingCtaClick } from '@/utils/growthTracking';
 import { cn } from '@/lib/utils';
-import { LINK_PENDING } from '@/components/landing/kit/linkPending';
-import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 
 interface FreshPlayLinkProps {
   /** Opens OnboardingFlow. Absent (server HTML, no JS) → the link just navigates. */

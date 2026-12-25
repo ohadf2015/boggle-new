@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
-import { LINK_PENDING } from '@/components/landing/kit/linkPending';
-import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { FreshClose } from '@/components/landing/fresh/FreshClose';
 import { FreshFaqMore } from '@/components/landing/fresh/FreshFaqMore';
 import { FINE_BODY, FINE_LINK } from '@/components/landing/fresh/FreshFinePrint';

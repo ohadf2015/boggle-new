@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { defaultOgImages } from '@/lib/seo/defaultOgImage';
 import Link from 'next/link';
-import { LINK_PENDING } from '@/components/landing/kit/linkPending';
-import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { notFound } from 'next/navigation';
 import { calculateWordScore, getComboBonus } from '@/shared/utils/scoring';
 import { InlineBannerAd } from '@/components/ads';

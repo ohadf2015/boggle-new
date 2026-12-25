@@ -3,8 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { LINK_PENDING } from './linkPending';
-import { LinkPendingMark } from './LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { isRTL, type Locale } from '@/i18n/config';
 
 export type LandingTone = 'lime' | 'pink' | 'cyan' | 'purple' | 'yellow' | 'orange' | 'paper';

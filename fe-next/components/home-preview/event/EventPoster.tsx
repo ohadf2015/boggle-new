@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { LINK_PENDING } from '@/components/landing/kit/linkPending';
-import { LinkPendingMark } from '@/components/landing/kit/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Check, ChevronsRight, Play, Users } from 'lucide-react';
