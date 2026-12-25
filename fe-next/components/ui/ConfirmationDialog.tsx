@@ -163,7 +163,7 @@ export function ConfirmationDialog({
               type="checkbox"
               checked={option.checked}
               onChange={(e) => option.onChange(e.target.checked)}
-              className="mt-0.5 size-5 shrink-0 accent-neo-red"
+              className="mt-0.5 size-5 shrink-0 accent-neo-red [color-scheme:light]"
             />
             {option.label}
           </label>
@@ -174,7 +174,7 @@ export function ConfirmationDialog({
         )}>
           <AlertDialogCancel className={cn(
             (variant === 'danger' || variant === 'warning') &&
-            'flex-1 bg-neo-cream border-2 border-neo-black rounded-neo font-bold text-neo-black hover:brightness-95'
+            'mt-0 flex-1 bg-neo-cream border-2 border-neo-black rounded-neo font-bold text-neo-black hover:brightness-95'
           )}>
             {cancelText || t('common.cancel')}
           </AlertDialogCancel>
