@@ -90,7 +90,7 @@ const en: LandingSEOContent = {
   whoCanPlayTitle: 'Who Can Play?',
   whoCanPlayCards: [
     { label: 'Any Device', detail: 'Phones, tablets, laptops, desktops — any modern browser, no app download needed.' },
-    { label: 'Ages 6+', detail: 'Child-safety features built in. COPPA compliant with non-personalized ads for younger players.' },
+    { label: 'Ages 6+', detail: 'Players who say they are under 13 see no ads, and open chat starts switched off.' },
     { label: 'Classrooms', detail: 'Teachers run multiplayer word battles as vocabulary drills. Used in schools across three continents.' },
     { label: 'Friend Groups', detail: `Host a party game with up to ${MAX_PLAYERS_PER_ROOM} players. Share a room code and compete in real-time.` },
   ],
@@ -150,7 +150,7 @@ const en: LandingSEOContent = {
     {
       question: 'Is it safe for children?',
       answer:
-        'Yes. LexiClash is designed for players ages 6 and up. We comply with COPPA regulations, serve only non-personalized ads, and do not track children\'s browsing behavior.',
+        "Yes. LexiClash is made for players aged 6 and up. We ask for a birth year, and players who say they are under 13 see no ads, and open chat starts switched off.",
     },
     {
       question: 'Can I create my own board?',
@@ -223,7 +223,7 @@ const he: LandingSEOContent = {
     },
     {
       label: 'גילאי 6+',
-      detail: 'תכונות בטיחות לילדים מובנות. תואם COPPA עם פרסומות לא-מותאמות אישית לשחקנים צעירים.',
+      detail: 'מי שמציין שהוא מתחת לגיל 13 לא רואה פרסומות, והצ׳אט החופשי כבוי אצלו כברירת מחדל.',
     },
     {
       label: 'כיתות לימוד',
@@ -290,7 +290,7 @@ const he: LandingSEOContent = {
     {
       question: 'האם זה בטוח לילדים?',
       answer:
-        'כן. LexiClash מתוכנן לשחקנים מגיל 6 ומעלה. אנו עומדים בתקנות COPPA, מציגים רק פרסומות לא-מותאמות אישית ואינו עוקב אחרי התנהגות הגלישה של ילדים.',
+        "כן. LexiClash מיועד לשחקנים מגיל 6 ומעלה. אנחנו שואלים על שנת הלידה, ומי שמציין שהוא מתחת לגיל 13 לא רואה פרסומות, והצ'אט החופשי כבוי אצלו כברירת מחדל.",
     },
     {
       question: 'האם ניתן ליצור לוח משלי?',
@@ -363,7 +363,7 @@ const sv: LandingSEOContent = {
     },
     {
       label: 'Från 6 år',
-      detail: 'Inbyggda barnfunktioner. COPPA-kompatibelt med icke-personaliserade annonser för yngre spelare.',
+      detail: 'Spelare som anger att de är under 13 ser inga annonser, och öppen chatt är avstängd från början.',
     },
     {
       label: 'Klassrum',
@@ -430,7 +430,7 @@ const sv: LandingSEOContent = {
     {
       question: 'Är det säkert för barn?',
       answer:
-        'Ja. LexiClash är designat för spelare från 6 år och uppåt. Vi följer COPPA-regler, visar bara icke-personaliserade annonser och spårar inte barns surfbeteende.',
+        "Ja. LexiClash är gjort för spelare från 6 år och uppåt. Vi frågar efter födelseår, och spelare som anger att de är under 13 ser inga annonser, och öppen chatt är avstängd från början.",
     },
     {
       question: 'Kan jag skapa mitt eget bräde?',
@@ -503,7 +503,7 @@ const ja: LandingSEOContent = {
     },
     {
       label: '6歳以上',
-      detail: '子ども向けの安全機能が充実。若いプレイヤーには非個人化広告でCOPPA準拠。',
+      detail: '13歳未満と答えたプレイヤーには広告を表示せず、自由入力のチャットは初期設定でオフになっています。',
     },
     {
       label: '教室で',
@@ -570,7 +570,7 @@ const ja: LandingSEOContent = {
     {
       question: '子どもでも安全ですか？',
       answer:
-        'はい。LexiClashは6歳以上向けに設計されています。COPPA規制に準拠し、非個人化広告のみを表示、子どもの閲覧行動を追跡しません。',
+        "はい。LexiClashは6歳以上のプレイヤー向けです。生まれた年を尋ね、13歳未満と答えたプレイヤーには広告を表示せず、自由入力のチャットは初期設定でオフになっています。",
     },
     {
       question: '自分のボードを作れますか？',
@@ -643,7 +643,7 @@ const es: LandingSEOContent = {
     },
     {
       label: 'Mayores de 6 años',
-      detail: 'Funciones de seguridad infantil incorporadas. Compatible con COPPA y con anuncios no personalizados para los jugadores más jóvenes.',
+      detail: 'Quienes indican que tienen menos de 13 años no ven anuncios y empiezan con el chat abierto desactivado.',
     },
     {
       label: 'Aulas',
@@ -710,7 +710,7 @@ const es: LandingSEOContent = {
     {
       question: '¿Es seguro para los niños?',
       answer:
-        'Sí. LexiClash está diseñado para jugadores de 6 años en adelante. Cumplimos con la normativa COPPA, mostramos solo anuncios no personalizados y no rastreamos el comportamiento de navegación de los niños.',
+        "Sí. LexiClash está pensado para jugadores de 6 años en adelante. Preguntamos el año de nacimiento, y quienes indican que tienen menos de 13 años no ven anuncios y empiezan con el chat abierto desactivado.",
     },
     {
       question: '¿Puedo crear mi propio tablero?',
@@ -783,7 +783,7 @@ const ru: LandingSEOContent = {
     },
     {
       label: 'От 6 лет',
-      detail: 'Встроенные функции безопасности для детей. Соответствует COPPA с неперсонализированной рекламой для молодых игроков.',
+      detail: 'Игроки, указавшие возраст до 13 лет, не видят рекламы, а открытый чат у них по умолчанию выключен.',
     },
     {
       label: 'В школах',
@@ -850,7 +850,7 @@ const ru: LandingSEOContent = {
     {
       question: 'Безопасна ли для детей?',
       answer:
-        'Да. LexiClash разработана для игроков от 6 лет и старше. Мы соответствуем нормам COPPA, показываем только неперсонализированную рекламу и не отслеживаем поведение детей в сети.',
+        "Да. LexiClash рассчитана на игроков от 6 лет. Мы спрашиваем год рождения: те, кто указал, что им меньше 13, не видят рекламы, а открытый чат у них по умолчанию выключен.",
     },
     {
       question: 'Могу ли я создать свою доску?',

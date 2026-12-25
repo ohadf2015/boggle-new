@@ -10193,17 +10193,6 @@ const sv = {
       "governingLaw": {
         "title": "11. Tillämplig lag",
         "content": "Denna integritetspolicy styrs av lagarna i staten Israel. Alla tvister ska lösas i domstolar i Israel."
-      },
-      "childrensPrivacy": {
-        "title": "12. Barns integritet",
-        "content": "LexiClash är utformat för spelare från 6 år och uppåt, inklusive barn. Vi är engagerade i att följa Children's Online Privacy Protection Act (COPPA) och liknande internationella bestämmelser för att skydda barns integritet.",
-        "measures": "Åtgärder vi vidtar:",
-        "noPersonalizedAds": "Inga personaliserade annonser — alla annonser visas i barnriktat innehåll-läge (TFCD), som förhindrar intressebaserad annonsriktning",
-        "noAdTracking": "Inga spårningscookies för annonsering — vi tillåter inte annonsnätverk att spåra barns surfbeteende över webbplatser",
-        "minimalData": "Minimal datainsamling — vi samlar bara in data som behövs för att tillhandahålla spelupplevelsen",
-        "parentalInvolvement": "Föräldrars medverkan — användare under 13 år kräver föräldrarnas samtycke för att skapa konton, som anges i våra användarvillkor",
-        "noDataSale": "Ingen försäljning av barns data — vi säljer, hyr eller delar aldrig personlig information om någon användare, inklusive barn, till tredje part för marknadsföringsändamål",
-        "parentContact": "Kontakt för föräldrar/vårdnadshavare — föräldrar eller vårdnadshavare kan kontakta oss på lexiclash.game@gmail.com för att granska, radera eller hantera sitt barns information"
       }
     },
     "cookies": {
@@ -10329,7 +10318,7 @@ const sv = {
         },
         "privacy": {
           "title": "Integritet först",
-          "content": "Vi skyddar spelarnas integritet — särskilt yngre spelare — med COPPA-kompatibla metoder, barnsäker annonsering och transparenta datapolicyer. Vi säljer aldrig personuppgifter."
+          "content": "Spelare som anger att de är under 13 ser inga annonser. Vi säljer aldrig personuppgifter, och vår integritetspolicy listar vad vi samlar in och vilka tjänster vi använder."
         },
         "fairPlay": {
           "title": "Fair play",
@@ -10866,7 +10855,7 @@ const sv = {
       "faq4Q": "Kan jag spela på min mobil?",
       "faq4A": "Absolut. LexiClash är helt responsivt och fungerar i alla moderna mobilwebbläsare. Svep bokstäver för att bilda ord. Pekstyrningen är gjord för mobilspel.",
       "faq5Q": "Är det säkert för barn?",
-      "faq5A": "Ja. LexiClash är designat för spelare från 6 år och uppåt. Vi följer COPPA-regler, visar enbart icke-personaliserade annonser och spårar inte barns surfbeteende.",
+      "faq5A": "Ja. LexiClash är gjort för spelare från 6 år och uppåt. Vi frågar efter födelseår, och spelare som anger att de är under 13 ser inga annonser, och öppen chatt är avstängd från början.",
       "faq6Q": "Kan jag skapa mitt eget bräde?",
       "faq6A": "Ja. Använd Communitybrädbyggaren för att designa egna bokstavsrutnät. Publicera dem så att andra kan spela, betygsätta och tävla. Topprankade brädor visas på startsidan.",
       "communityTitle": "Ordnördar är välkomna.",
@@ -19356,7 +19345,7 @@ const sv = {
         "ad_free": {
           "tag": "Reklamfritt",
           "title": "Noll annonser för eleverna",
-          "body": "Kahoot, Quizlet och Blooket visar annonser. Vi gör inte det. Anpassat efter COPPA och GDPR. Löfte: ingen spårning, ingen annonsering på utbildningsdelarna."
+          "body": "Lärar-, elev- och klassidor har inga annonser, och det har inte heller spel som hör till en klass."
         }
       },
       "modes": {
@@ -19420,7 +19409,7 @@ const sv = {
       "trust": {
         "title": "Elevernas säkerhet är vår prioritet",
         "bullet1": "Inga annonser på alla utbildningsdelar.",
-        "bullet2": "Anpassat efter GDPR och COPPA. Ingen spårning utan tillåtelse.",
+        "bullet2": "Elever går med med en kod och ett visningsnamn, utan e-post eller lösenord.",
         "bullet3": "Säker för barn från 6 år och uppåt."
       },
       "faq": {
@@ -19439,7 +19428,7 @@ const sv = {
         },
         "q4": {
           "q": "Är det säkert för barn?",
-          "a": "Ja. Anpassat efter GDPR och COPPA. Ingen annonsspårning och ingen personlig data sprids."
+          "a": "Elever går med med en kod och ett visningsnamn, utan e-post eller lösenord. Klassidor har inga annonser och vi säljer aldrig elevdata. Sidan /education/student-data (på engelska) visar vad vi sparar, vem som ser det och hur det raderas."
         },
         "q5": {
           "q": "Måste eleverna skapa ett konto?",

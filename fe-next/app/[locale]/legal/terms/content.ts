@@ -26,7 +26,7 @@ export const contentByLocale: Record<string, TermsContent> = {
       },
       {
         title: '3. User Accounts',
-        content: 'You may create an account using Google or Discord authentication. You are responsible for maintaining the confidentiality of your account and for all activities that occur under your account. You must be at least 13 years old to create your own account. Students under that age may only use LexiClash through a classroom managed by a teacher or school that has obtained any parental/guardian consent required by law. You agree to provide accurate information and to update it as necessary.',
+        content: 'You may create an account using Google or Discord authentication. You are responsible for maintaining the confidentiality of your account and for all activities that occur under your account. You must be at least 13 years old to create your own account. Students under that age may only use LexiClash through a class run by their teacher or school. You agree to provide accurate information and to update it as necessary.',
       },
       {
         title: '4. User Conduct',
@@ -78,7 +78,7 @@ export const contentByLocale: Record<string, TermsContent> = {
       },
       {
         title: '16. Teacher & Classroom Use',
-        content: 'If you use LexiClash as a teacher, school, or organization, you represent that you are authorized to do so and to invite the students you add, and you are responsible for obtaining any parental/guardian consent required by law (e.g. COPPA, GDPR/GDPR-K, or local equivalents) before students use the service. You will submit only student personal data that is necessary and permitted, and you instruct us to process it to provide the service as described in our Privacy Policy. You agree to indemnify us for claims arising from your failure to obtain required consents.',
+        content: 'If you use LexiClash as a teacher, school, or organization, you represent that you are authorized to do so and to invite the students you add, following your school’s own rules for approving classroom tools. Our student data page lists what we collect from students, why, and which services are involved. Where the law lets a school agree on behalf of parents, that agreement covers classroom use only, and we use student data only to run, secure and improve the classroom service, never for advertising. A school can ask us at any time to show, correct or delete a student’s data, or to stop collecting it. We remain responsible for our own duties under children’s privacy laws; nothing here moves them to the teacher or the school.',
       },
     ],
   },

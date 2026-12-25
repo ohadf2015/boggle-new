@@ -108,7 +108,7 @@ export const contentByLocale: Record<string, AboutContent> = {
       },
       privacy: {
         title: 'Privacy First',
-        content: 'We protect player privacy — especially for younger players — with COPPA-compliant practices, child-safe advertising, and transparent data policies. We never sell personal data.',
+        content: "Players who say they are under 13 see no ads. We never sell personal data, and our privacy policy lists what we collect and which services we use.",
       },
       fairPlay: {
         title: 'Fair Play',

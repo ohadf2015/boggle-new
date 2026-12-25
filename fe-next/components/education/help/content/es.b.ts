@@ -97,7 +97,7 @@ export const esB: HelpLocaleContent = {
           '**El nombre lo eligen ellos.** Basta con el nombre de pila o un apodo de clase. Tú lo ves en la lista; sus compañeros, en la clasificación.',
           '**Los resultados se quedan en tu clase.** Puntos y respuestas se guardan en la clase para que sigas el progreso de cada alumno.',
           '**Sin anuncios en el juego de clase.** La página para unirse, los juegos de clase, las páginas del alumnado y la Central del profe no muestran anuncios.',
-          '**Privacidad infantil.** Nuestra política de privacidad se compromete con la COPPA y normas similares, y LexiClash nunca vende datos personales.',
+          '**Privacidad infantil.** LexiClash nunca vende datos personales. La página /education/student-data (en inglés) detalla qué guardamos de los alumnos y cómo borrarlo.',
         ],
       },
       { t: 'h2', text: 'Borrar datos' },
