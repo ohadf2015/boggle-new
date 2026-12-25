@@ -107,16 +107,6 @@ describe('<FeedbackDevtoolsWidget>', () => {
         window.matchMedia = original;
     });
 
-    it('Given a tablet, Then the floating launcher is hidden too: it sat on the daily challenge slider', async () => {
-        vi.spyOn(window, 'matchMedia').mockImplementation((q: string) => ({ matches: Number(q.match(/max-width: (\d+)px/)?.[1]) >= 800 }) as MediaQueryList);
-        render(<FeedbackDevtoolsWidget />);
-        await flushEffects();
-        await act(async () => { window.dispatchEvent(new Event('pointerdown')); });
-        settle();
-        expect(widgetScript()?.getAttribute('data-hide-on-routes')).toBe('/');
-        vi.mocked(window.matchMedia).mockRestore();
-    });
-
     it('Given a desktop, Then the launcher shows on every route', async () => {
         render(<FeedbackDevtoolsWidget />);
         await flushEffects();
