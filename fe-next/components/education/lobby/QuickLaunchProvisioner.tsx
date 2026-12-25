@@ -65,7 +65,12 @@ export function QuickLaunchProvisioner({ intent, onReady, onOpenFullSetup }: Qui
     const deps: QuickLaunchProvisionDeps = {
       defaultClassName: latest.current.defaultClassName,
       uiLanguage: latest.current.language,
-      listClassrooms: async () => ((await getClassrooms(userId)).data || []) as Classroom[],
+      listClassrooms: async () => {
+        // A failed read also comes back as an empty list: taking it as "no class yet" made another one.
+        const { data, error } = await getClassrooms(userId);
+        if (error) throw new Error(error.message);
+        return (data || []) as Classroom[];
+      },
       createClassroom: async (name, lang) => {
         try {
           const res = await fetch('/api/education/classroom/create', {
