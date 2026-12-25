@@ -81,6 +81,38 @@ const EN: EducationLandingContent = {
       ],
     },
     {
+      kind: 'steps',
+      title: 'Organize recess online with a class code',
+      intro:
+        'If every student has a device, you can run classroom recess from your own screen. The class shares one round, and you hold the controls.',
+      items: [
+        {
+          step: '1. Open the room',
+          focus: 'Start the class game and pick Word Hunt or Classic.',
+          activity:
+            'Choose a short round, two or three minutes. Several short rounds suit recess better than one long one, because a student who comes back from the restroom only misses a little.',
+        },
+        {
+          step: '2. Share the code',
+          focus: 'Put the six characters on the board.',
+          activity:
+            'Students open the site, type the code and a display name, and wait on the join screen. Nobody needs an email or a password. Ask for first names only, so you can tell who is in.',
+        },
+        {
+          step: '3. Play the round',
+          focus: 'Students play on their own screens. You see the room.',
+          activity:
+            'You can pause when someone needs help, or add thirty seconds when the room is nearly there. Two students can share a tablet and play under one name.',
+        },
+        {
+          step: '4. End on time',
+          focus: 'Close the last round about two minutes before the bell.',
+          activity:
+            'You can end a round early from your screen. Put the results up, read out a word or two that most people missed, and close the room. Students have nothing to save or sign out of.',
+        },
+      ],
+    },
+    {
       kind: 'table',
       title: 'What Works at Every Scale',
       intro:
@@ -168,6 +200,10 @@ const EN: EducationLandingContent = {
     {
       q: 'Do students need to log in or set up accounts?',
       a: 'No. For whole-class play, you create the room. Students join with a code. No emails, no accounts, no passwords.',
+    },
+    {
+      q: 'Are there math or typing games for recess here?',
+      a: 'No. Everything here is a word game. If your class wants math or typing practice at recess, use a site made for that, and keep the silent word hunt on this page for the days when the devices stay in the cart.',
     },
     {
       q: 'What happens if we run out of ideas halfway through?',

@@ -131,6 +131,13 @@ describe('EXPECTED_CLIENT_NOISE', () => {
     expect(matches(msg)).toBe(true);
   });
 
+  it('drops shader compiler warnings but keeps shader errors', () => {
+    const warning = 'THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision';
+    expect(matches(warning)).toBe(true);
+    expect(matches(`${warning}\n(12,4): error X3000: syntax error`)).toBe(false);
+    expect(matches('THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false')).toBe(false);
+  });
+
   it('does not match other socket errors', () => {
     expect(matches('[SOCKET.IO] Socket error event: {"code":"INTERNAL"}')).toBe(false);
   });

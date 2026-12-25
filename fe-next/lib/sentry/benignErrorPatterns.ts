@@ -61,4 +61,6 @@ export const EXPECTED_CLIENT_NOISE: RegExp[] = [
   /\[SOCKET\.IO\] Socket error event.*(SOCIAL_RESTRICTED|GAME_ALREADY_EXISTS)/,
   // Pixi's warn-once when it falls back to Canvas2D (no WebGL) and skips a glow filter
   /^CanvasRenderer: filter ".*" is not supported in Canvas2D/,
+  // Windows shader compiler rounding notes ("warning X4122") on a program that linked. A log with an error in it still reports.
+  /^THREE\.WebGLProgram: Program Info Log:(?![\s\S]*\berror\b)[\s\S]*\bwarning X\d+/,
 ];
