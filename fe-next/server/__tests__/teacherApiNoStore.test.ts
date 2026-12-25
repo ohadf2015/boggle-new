@@ -1,5 +1,5 @@
 import http from 'node:http';
-import type { AddressInfo } from 'node:net';
+import net, { type AddressInfo } from 'node:net';
 import type { Request, Response } from 'express';
 import { afterEach, describe, expect, it } from 'vitest';
 import { applyTeacherApiNoStore } from '../teacherApiNoStore';
@@ -13,21 +13,22 @@ describe('applyTeacherApiNoStore', () => {
   let server: http.Server | null = null;
   afterEach(() => new Promise<void>((resolve) => (server ? server.close(() => resolve()) : resolve())));
 
-  async function cacheControlOf(url: string, answer: (res: http.ServerResponse) => void, method = 'GET'): Promise<string | null> {
+  async function cacheControlOf(url: string, answer: (res: http.ServerResponse) => void): Promise<string | null> {
     server = http.createServer((req, res) => {
       applyTeacherApiNoStore(req as Request, res as Response, new URL(req.url ?? '/', 'http://x').pathname);
       answer(res);
     });
     await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', resolve));
     const { port } = server.address() as AddressInfo;
+    // A plain socket: the shared test setup answers http requests to /api itself.
     return new Promise((resolve, reject) => {
-      const req = http.request({ host: '127.0.0.1', port, path: url, method }, (res) => {
-        res.resume();
-        const value = res.headers['cache-control'];
-        resolve(value ?? null);
+      const socket = net.connect(port, '127.0.0.1', () => {
+        socket.write(`GET ${url} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n`);
       });
-      req.on('error', reject);
-      req.end();
+      let raw = '';
+      socket.on('data', (chunk) => { raw += chunk; });
+      socket.on('error', reject);
+      socket.on('end', () => resolve(/^cache-control: (.*)\r$/im.exec(raw)?.[1] ?? null));
     });
   }
 
