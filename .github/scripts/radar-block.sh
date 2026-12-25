@@ -17,7 +17,8 @@ printf '%s\n' "$body" | sed -n '/^```radar/,$p' | sed 1d | grep -q '^```[[:space
 meta=$(printf '%s\n' "$body" | sed -n '/^```radar/,/^```[[:space:]]*$/p' | sed '1d;$d')
 printf '%s' "$meta" | jq -se 'length == 1 and (.[0] | type == "object")' > /dev/null 2>&1 \
   || fail "radar block is not one JSON object: $(printf '%s' "$meta" | tr '\n' ' ' | cut -c1-300)"
-missing=$(printf '%s' "$meta" | jq -r '[("app","surface","kind","metric","summary") as $k | select((.[$k] // "") | tostring | length == 0) | $k] | join(", ")')
+# "grade": false marks a change with nothing to measure (a listing, a record, a check's own fix): it closes its row and is not graded.
+missing=$(printf '%s' "$meta" | jq -r '(if .grade == false then ["app","summary"] else ["app","surface","kind","metric","summary"] end) as $need | [$need[] as $k | select((.[$k] // "") | tostring | length == 0) | $k] | join(", ")')
 [ -z "$missing" ] || fail "radar block is missing: $missing"
 
 id=$(printf '%s' "$meta" | jq -r '.recommendationId // .rec_id // empty')
