@@ -5,6 +5,9 @@ vi.mock('@/utils/supabase/admin', () => ({ createAdminClient: vi.fn() }));
 vi.mock('@/lib/education/ownedClassroomRoute', () => ({ authorizeClassroomOwner: vi.fn() }));
 vi.mock('@/utils/logger', () => ({ default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 
+vi.mock('@/lib/education/eraseStudent', () => ({ eraseClassStudents: vi.fn() }));
+
+import { eraseClassStudents } from '@/lib/education/eraseStudent';
 import { DELETE } from '../route';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { authorizeClassroomOwner } from '@/lib/education/ownedClassroomRoute';
@@ -21,8 +24,8 @@ function admin(deleted: unknown[] = [{ id: CLASS }]) {
   return { from: vi.fn(() => ({ delete: del, select })), del };
 }
 
-const call = () =>
-  DELETE(new Request(`http://t/api/education/classroom/${CLASS}`, { method: 'DELETE' }), {
+const call = (query = '') =>
+  DELETE(new Request(`http://t/api/education/classroom/${CLASS}${query}`, { method: 'DELETE' }), {
     params: Promise.resolve({ id: CLASS }),
   });
 
@@ -52,6 +55,19 @@ describe('DELETE /api/education/classroom/[id]', () => {
     await expect(res.json()).resolves.toEqual({ ok: true, alreadyDeleted: false });
     expect(db.from).toHaveBeenCalledWith('classroom_rounds');
     expect(db.from).toHaveBeenCalledWith('classrooms');
+  });
+
+  it('keeps the class when a student could not be erased, and erases nobody unless asked', async () => {
+    const db = admin();
+    vi.mocked(createAdminClient).mockReturnValue(db as never);
+    vi.mocked(authorizeClassroomOwner).mockResolvedValue({ ok: true, sb: {}, userId: 't1', classroom: { id: CLASS } } as never);
+    vi.mocked(eraseClassStudents).mockResolvedValue({ ok: false, error: 'boom' });
+    expect((await call('?records=1')).status).toBe(500);
+    expect(eraseClassStudents).toHaveBeenCalledWith(db, CLASS, 't1');
+    expect(db.del).not.toHaveBeenCalled();
+    vi.mocked(eraseClassStudents).mockClear();
+    expect((await call()).status).toBe(200);
+    expect(eraseClassStudents).not.toHaveBeenCalled();
   });
 
   it('500s when the service role client is missing', async () => {

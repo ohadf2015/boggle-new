@@ -144,6 +144,12 @@ export function useJoinClassroom() {
         if (response.status === 410 || data?.code === 'SESSION_ENDED') {
           return { success: false, code: 'SESSION_ENDED', error: data?.error || 'Game ended' };
         }
+        // A teacher deleted this guest's account. Forget it here, so the page asks for a name again.
+        if (data?.code === 'SESSION_MISMATCH' && user?.is_anonymous) {
+          const supabase = createClient();
+          const { error: gone } = await supabase.auth.getUser();
+          if (gone?.code === 'user_not_found') await supabase.auth.signOut({ scope: 'local' });
+        }
         // Every 400 this route emits is a bad code (malformed JSON, failed Zod parse, or
         // no such classroom); a missing guest name is a 401, so it does not land here.
         return {

@@ -34,6 +34,8 @@ interface ConfirmationDialogProps {
   onConfirm: () => void;
   /** Visual variant of the dialog */
   variant?: ConfirmationDialogVariant;
+  /** An extra choice the person can tick before confirming */
+  option?: { label: string; checked: boolean; onChange: (checked: boolean) => void };
   /** Additional className for the content wrapper */
   className?: string;
   /** Opt-in analytics id. When set, fires `modal_interaction` growth events
@@ -98,6 +100,7 @@ export function ConfirmationDialog({
   cancelText,
   onConfirm,
   variant = 'danger',
+  option,
   className,
   analyticsId,
   analyticsExtras,
@@ -154,13 +157,24 @@ export function ConfirmationDialog({
             {description}
           </AlertDialogDescription>
         </AlertDialogHeader>
+        {option ? (
+          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-neo border-2 border-neo-black bg-white p-3 text-start text-sm font-bold text-neo-black">
+            <input
+              type="checkbox"
+              checked={option.checked}
+              onChange={(e) => option.onChange(e.target.checked)}
+              className="mt-0.5 size-5 shrink-0 accent-neo-red [color-scheme:light]"
+            />
+            {option.label}
+          </label>
+        ) : null}
         <AlertDialogFooter className={cn(
           (variant === 'danger' || variant === 'warning') && 'flex-row gap-2',
           isRtl && 'flex-row-reverse'
         )}>
           <AlertDialogCancel className={cn(
             (variant === 'danger' || variant === 'warning') &&
-            'flex-1 bg-neo-cream border-2 border-neo-black rounded-neo font-bold text-neo-black hover:brightness-95'
+            'mt-0 flex-1 bg-neo-cream border-2 border-neo-black rounded-neo font-bold text-neo-black hover:brightness-95'
           )}>
             {cancelText || t('common.cancel')}
           </AlertDialogCancel>
