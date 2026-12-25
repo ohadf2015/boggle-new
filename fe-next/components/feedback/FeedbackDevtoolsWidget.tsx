@@ -126,8 +126,8 @@ function injectFeedbackWidget(locale?: string): void {
     s.src = FEEDBACK_WIDGET_SRC;
     s.setAttribute('data-token', FEEDBACK_WIDGET_TOKEN);
     s.setAttribute('data-side', 'left');
-    // Phones have no free corner: a floating launcher always covers content or a tab. Report a bug lives in the menu.
-    if (window.matchMedia?.(PHONE_QUERY).matches) s.setAttribute('data-hide-on-routes', '/');
+    // Phones and tablets have no free corner: a floating launcher always covers content or a tab. Report a bug lives in the menu.
+    if (window.matchMedia?.(NO_FREE_CORNER_QUERY).matches) s.setAttribute('data-hide-on-routes', '/');
     s.setAttribute('data-theme', LEXICLASH_THEME);
     s.setAttribute('data-dir', 'auto');
     if (locale) s.setAttribute('data-locale', locale);
@@ -138,6 +138,7 @@ function injectFeedbackWidget(locale?: string): void {
 }
 
 const PHONE_QUERY = '(max-width: 639px)';
+const NO_FREE_CORNER_QUERY = '(max-width: 1023px)';
 export const PHONE_LOAD_AFTER_MS = 15_000;
 export const PHONE_QUIET_MS = 5_000;
 
