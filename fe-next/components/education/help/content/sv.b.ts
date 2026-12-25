@@ -97,7 +97,7 @@ export const svB: HelpLocaleContent = {
           '**Namnet väljer de själva.** Förnamn eller ett smeknamn från klassen räcker. Du ser det på elevlistan; klasskamraterna ser det på topplistan.',
           '**Resultaten stannar i klassen.** Poäng och svar sparas i klassen så att du kan följa varje elevs utveckling.',
           '**Ingen reklam i klasspelet.** Anslutningssidan, klasspelen, elevsidorna och Lärarbasen visar ingen reklam.',
-          '**Barns integritet.** Vår integritetspolicy förbinder oss att följa COPPA och liknande regler, och LexiClash säljer aldrig personuppgifter.',
+          '**Barns integritet.** LexiClash säljer aldrig personuppgifter. Sidan /education/student-data (på engelska) visar vad vi sparar om elever och hur det raderas.',
         ],
       },
       { t: 'h2', text: 'Radera uppgifter' },

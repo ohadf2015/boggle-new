@@ -16,6 +16,7 @@ import { useTeacherStripState } from '@/components/education/controls/useTeacher
 import { useIsVocabQuizRoom, quizOwnsRoundEnd } from '@/components/education/vocabQuiz/useIsVocabQuizRoom';
 import { useQuizBossVerdict } from '@/components/education/boss/useQuizBossVerdict';
 import { resolveClassroomContext, type ClassroomContext } from '@/lib/education/classroomRoomGone';
+import { stopRecording } from '@/lib/analytics/studentScreens';
 import { classJoinPathForDeadCode } from '@/lib/education/classJoinPathForDeadCode';
 import { AD_FREE_ROUTE_CLASS } from '@/lib/admob-routes';
 import { SocketContext } from '@/utils/SocketContext';
@@ -176,6 +177,9 @@ export function useMpPageState() {
   // guessing arcade (pitfall class 1 — an optimistic default a later source
   // flips).
   const classroomContext = resolveClassroomContext({ urlClassroom: isClassroomMode, recordStatus: liveClassroomGameStatus });
+
+  // A class code typed into the arcade lobby has no URL flag. A failed lookup may hide a class, so it stops recording too.
+  useEffect(() => { if (classroomContext === 'classroom' || liveClassroomGameStatus === 'error') stopRecording(); }, [classroomContext, liveClassroomGameStatus]);
 
   // Ad gates read the URL, which misses a class code typed into the arcade lobby.
   const adFree = classroomContext !== 'arcade';

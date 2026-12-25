@@ -32,7 +32,7 @@ const contactSeoContent: Record<string, {
       'Press and media contact for interviews, reviews, screenshots, and brand assets',
       'School and classroom inquiries — ask us about a school quote or help with bulk word lists',
       'Available in English, Hebrew, Swedish, Japanese, Spanish, and Russian — write in any language we support',
-      'Privacy and data deletion requests handled within 30 days per GDPR and CCPA requirements',
+      'Privacy and data deletion requests handled within 30 days',
     ],
     faq: [
       {
@@ -63,7 +63,7 @@ const contactSeoContent: Record<string, {
       {
         question: 'How do I delete my LexiClash account and all associated data?',
         answer:
-          'You can delete your account directly from the Account Settings page (Settings → Account → Delete Account). All personal data is erased within 30 days as required by GDPR and CCPA. If you cannot access the in-app option for any reason, email us at lexiclash.game@gmail.com from the email tied to the account and we will process the deletion manually.',
+          'You can delete your account directly from the Account Settings page (Settings → Account → Delete Account). All personal data is erased within 30 days. If you cannot access the in-app option for any reason, email us at lexiclash.game@gmail.com from the email tied to the account and we will process the deletion manually.',
       },
       {
         question: 'Is there a Discord, subreddit, or community forum for LexiClash?',
@@ -110,7 +110,7 @@ const contactSeoContent: Record<string, {
       'Контакт для прессы и СМИ для интервью, рецензий, скриншотов и материалов бренда',
       'Запросы школ и классов — спросите нас о цене для школы или о помощи со списками слов',
       'Доступно на английском, иврите, шведском, японском, испанском и русском языках — напишите на любом поддерживаемом языке',
-      'Запросы на удаление данных обрабатываются в течение 30 дней в соответствии с требованиями GDPR и CCPA',
+      'Запросы на удаление данных обрабатываются в течение 30 дней',
     ],
     faq: [
       {
@@ -135,7 +135,7 @@ const contactSeoContent: Record<string, {
       },
       {
         question: 'Как удалить свою учетную запись LexiClash и все связанные данные?',
-        answer: 'Вы можете удалить свою учетную запись прямо со страницы параметров учетной записи (Параметры → Учетная запись → Удалить учетную запись). Все личные данные удаляются в течение 30 дней в соответствии с требованиями GDPR и CCPA.',
+        answer: 'Вы можете удалить свою учетную запись прямо со страницы параметров учетной записи (Параметры → Учетная запись → Удалить учетную запись). Все личные данные удаляются в течение 30 дней.',
       },
       {
         question: 'Есть ли Discord, subreddit или форум сообщества для LexiClash?',

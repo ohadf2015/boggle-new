@@ -26,7 +26,7 @@ describe('consumer-only mounts stay off the classroom product', () => {
   it('never starts session replay on a classroom page, whatever fires the init', () => {
     const init = providers.slice(providers.indexOf('const initLogRocket'), providers.indexOf('export function EssentialProviders'));
     expect(init).toMatch(/surfaceOf\(window\.location\.pathname\) === 'edu'\) return;/);
-    expect(init).toMatch(/isPrivateScreen\(window\.location\.pathname\)\) return;/);
+    expect(init).toMatch(/isPrivateScreen\(window\.location\.pathname\) \|\| recordingStopped\(\)\) return;/);
     expect(init.indexOf("surfaceOf(window.location.pathname)")).toBeLessThan(init.indexOf("import('logrocket')"));
   });
 

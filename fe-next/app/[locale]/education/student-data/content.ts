@@ -58,7 +58,7 @@ const EN: StudentDataContent = {
   shared: [
     { title: 'No ads', body: 'Teacher, student and classroom pages don’t load ads, and neither does a game linked to a class. We don’t sell student data.' },
     { title: 'Services that run the app', body: 'Railway hosts the app, and Supabase keeps the database and accounts. Sentry receives error reports, which can include the player’s username. PostHog, hosted in the EU, and Google Analytics count use of the app.' },
-    { title: 'Screen recordings', body: 'Growth Radar and PostHog record some visits so we can find bugs. On class pages the words are replaced with stars, and recordings are deleted after 30 days. PostHog records only after someone accepts analytics cookies. So does Growth Radar in the EU, UK and Switzerland; elsewhere it runs unless those cookies are turned off. LogRocket never starts on a class page, but a recording that began on another page with consent can continue there.' },
+    { title: 'No recording of student screens', body: 'We record some visits elsewhere on the site to find bugs. Growth Radar and PostHog stop when a student, join, parent report or class game screen opens. Teacher screens can be recorded, with the words replaced by stars, and recordings are deleted after 30 days. LogRocket never starts on a class page, but a recording that began on another page with consent can continue there.' },
     { title: 'Country lookup', body: 'To find the country, our server sends the IP address to ip-api.com. No name or class goes with it.' },
     { title: 'Games outside the class', body: 'The rest of LexiClash is a public game with ads and leaderboards. A student who plays there can appear on a public leaderboard under their display name.' },
     { title: 'Students who sign in', body: 'Signing in is optional. A student who uses Google or Discord also shares their name, email and profile picture with us. With a class code, none of that is needed.' },
@@ -81,6 +81,7 @@ const EN: StudentDataContent = {
   faqs: [
     { q: 'Do students need an email address or a password?', a: 'No. They type a class code and a display name.' },
     { q: 'Should students use their full name?', a: 'No. A first name or nickname works, as long as the teacher can recognise it.' },
+    { q: 'Who is responsible for parental consent?', a: 'Where the law lets a school agree for parents, that covers classroom use only. We stay responsible for our own duties under children’s privacy laws. A school or parent can ask us to show, correct or delete a student’s data, or to stop collecting it.' },
     { q: 'Will you sign our data agreement?', a: 'Send it to us before you buy. We’ll read it and tell you which parts we can meet and which we can’t.' },
     { q: 'What can a parent see?', a: 'Only what the teacher shares. A report link shows the student’s name, class, teacher, progress and words to practise. Links expire after 30 days.' },
     { q: 'Who runs LexiClash?', a: 'Ohad Fisher, a sole proprietor in Israel. Questions about student data go straight to the person who builds the app.' },
@@ -116,7 +117,7 @@ const HE: StudentDataContent = {
   shared: [
     { title: 'בלי פרסומות', body: 'בעמודי המורה, התלמיד והכיתה לא נטענות פרסומות, וגם לא במשחק ששייך לכיתה. אנחנו לא מוכרים נתוני תלמידים.' },
     { title: 'שירותים שמפעילים את האפליקציה', body: 'האפליקציה מתארחת ב-Railway, ומסד הנתונים והחשבונות נמצאים ב-Supabase. Sentry מקבל דיווחי שגיאות, שיכולים לכלול את שם המשתמש של השחקן. PostHog, שמאוחסן באיחוד האירופי, ו-Google Analytics סופרים את השימוש באפליקציה.' },
-    { title: 'הקלטות מסך', body: 'Growth Radar ו-PostHog מקליטים חלק מהביקורים כדי שנוכל למצוא תקלות. בעמודי הכיתה המילים מוחלפות בכוכביות, וההקלטות נמחקות אחרי 30 יום. PostHog מקליט רק אחרי אישור של עוגיות אנליטיקה. כך גם Growth Radar באיחוד האירופי, בבריטניה ובשווייץ. בשאר העולם, כולל ישראל, הוא מקליט כל עוד לא מכבים את העוגיות האלה. LogRocket לא מתחיל להקליט בעמוד כיתה, אבל הקלטה שהתחילה בעמוד אחר בהסכמה יכולה להימשך בו.' },
+    { title: 'מסכי תלמידים לא מוקלטים', body: 'אנחנו מקליטים חלק מהביקורים בשאר האתר כדי למצוא תקלות. Growth Radar ו-PostHog נעצרים כשנפתח מסך של תלמיד, הצטרפות, דוח להורים או משחק כיתה. מסכי מורה יכולים להיות מוקלטים, כשהמילים מוחלפות בכוכביות, וההקלטות נמחקות אחרי 30 יום. LogRocket לא מתחיל להקליט בעמוד כיתה, אבל הקלטה שהתחילה בעמוד אחר בהסכמה יכולה להימשך בו.' },
     { title: 'זיהוי המדינה', body: 'כדי לזהות את המדינה, השרת שלנו שולח את כתובת ה-IP לשירות ip-api.com. השם והכיתה לא נשלחים.' },
     { title: 'משחקים מחוץ לכיתה', body: 'שאר LexiClash הוא משחק ציבורי עם פרסומות וטבלאות שיאים. תלמיד שמשחק שם יכול להופיע בטבלה ציבורית עם שם התצוגה שלו.' },
     { title: 'תלמידים שמתחברים לחשבון', body: 'אין חובה להתחבר. תלמיד שמתחבר עם Google או Discord משתף איתנו גם שם, אימייל ותמונת פרופיל. עם קוד כיתה אין צורך בכל אלה.' },
@@ -139,6 +140,7 @@ const HE: StudentDataContent = {
   faqs: [
     { q: 'התלמידים צריכים אימייל או סיסמה?', a: 'לא. הם מקלידים קוד כיתה ושם תצוגה.' },
     { q: 'כדאי שתלמידים ירשמו שם מלא?', a: 'לא. שם פרטי או כינוי מספיקים, כל עוד המורה מזהה אותם.' },
+    { q: 'מי אחראי להסכמת ההורים?', a: 'במקום שבו החוק מאפשר לבית הספר להסכים בשם ההורים, ההסכמה תקפה רק לשימוש בכיתה. האחריות לחובות שלנו לפי חוקי הפרטיות של ילדים נשארת שלנו. בית ספר או הורה יכולים לבקש לראות את נתוני התלמיד, לתקן או למחוק אותם, או שנפסיק לאסוף אותם.' },
     { q: 'תחתמו על הסכם הגנת הפרטיות שלנו?', a: 'שלחו לנו אותו לפני הרכישה. נקרא ונגיד לכם באילו סעיפים אנחנו עומדים ובאילו לא.' },
     { q: 'מה הורה יכול לראות?', a: 'רק מה שהמורה משתף. בקישור לדוח מופיעים שם התלמיד, הכיתה, המורה, ההתקדמות והמילים לתרגול. הקישור פג אחרי 30 יום.' },
     { q: 'מי מפעיל את LexiClash?', a: 'אוהד פישר, עצמאי מישראל. שאלות על נתוני תלמידים מגיעות ישר למי שבונה את האפליקציה.' },

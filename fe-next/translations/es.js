@@ -8649,17 +8649,6 @@ const es = {
       "governingLaw": {
         "title": "Ley Aplicable",
         "content": "Esta política se rige por las leyes aplicables."
-      },
-      "childrensPrivacy": {
-        "title": "12. Privacidad de los Niños",
-        "content": "LexiClash está diseñado para jugadores de 6 años en adelante, incluidos niños. Estamos comprometidos con el cumplimiento de la Ley de Protección de la Privacidad en Línea de los Niños (COPPA) y regulaciones internacionales similares para proteger la privacidad de los niños.",
-        "measures": "Medidas que tomamos:",
-        "noPersonalizedAds": "Sin publicidad personalizada — todos los anuncios se muestran en modo de tratamiento dirigido a niños (TFCD), previniendo la orientación de anuncios basada en intereses",
-        "noAdTracking": "Sin cookies de seguimiento publicitario — no permitimos que las redes publicitarias rastreen el comportamiento de navegación de los niños entre sitios web",
-        "minimalData": "Recopilación mínima de datos — solo recopilamos los datos necesarios para proporcionar la experiencia de juego",
-        "parentalInvolvement": "Participación de los padres — los usuarios menores de 13 años requieren el consentimiento de los padres para crear cuentas, como se indica en nuestros Términos de Servicio",
-        "noDataSale": "Sin venta de datos de niños — nunca vendemos, alquilamos ni compartimos información personal de ningún usuario, incluidos los niños, a terceros con fines de marketing",
-        "parentContact": "Contacto para padres/tutores — los padres o tutores pueden contactarnos en lexiclash.game@gmail.com para revisar, eliminar o gestionar la información de su hijo"
       }
     },
     "cookies": {
@@ -8785,7 +8774,7 @@ const es = {
         },
         "privacy": {
           "title": "Privacidad Primero",
-          "content": "Protegemos la privacidad de los jugadores — especialmente de los más jóvenes — con prácticas compatibles con COPPA, publicidad segura para niños y políticas de datos transparentes. Nunca vendemos datos personales."
+          "content": "Quienes indican que tienen menos de 13 años no ven anuncios. Nunca vendemos datos personales, y nuestra política de privacidad detalla qué recopilamos y qué servicios usamos."
         },
         "fairPlay": {
           "title": "Juego Limpio",
@@ -10489,7 +10478,7 @@ const es = {
       "faq4Q": "¿Puedo jugar en mi teléfono?",
       "faq4A": "Claro. LexiClash se adapta a cualquier pantalla y funciona en cualquier navegador móvil moderno. Desliza letras para formar palabras: los controles táctiles están pensados para el celular.",
       "faq5Q": "¿Es seguro para niños?",
-      "faq5A": "Sí. LexiClash está diseñado para jugadores a partir de 6 años. Cumplimos con las regulaciones COPPA, mostramos solo anuncios no personalizados y no rastreamos el comportamiento de navegación de los niños.",
+      "faq5A": "Sí. LexiClash está pensado para jugadores de 6 años en adelante. Preguntamos el año de nacimiento, y quienes indican que tienen menos de 13 años no ven anuncios y empiezan con el chat abierto desactivado.",
       "faq6Q": "¿Puedo crear mi propio tablero?",
       "faq6A": "Sí. Usa el Constructor de Tableros Comunitarios para diseñar cuadrículas con tus propias palabras. Publícalas para que otros jueguen, valoren y compitan. Los mejores tableros aparecen en la página principal.",
       "communityTitle": "Aquí todos amamos las palabras.",
@@ -18996,7 +18985,7 @@ const es = {
         "ad_free": {
           "tag": "Sin anuncios",
           "title": "Cero anuncios. Garantizado.",
-          "body": "Kahoot, Quizlet y Blooket muestran anuncios. Nosotros no: cero anuncios en todas las rutas educativas. Atentos a COPPA y GDPR."
+          "body": "Las páginas de docentes, alumnos y aulas no tienen anuncios, y tampoco los juegos vinculados a una clase."
         }
       },
       "modes": {
@@ -19060,8 +19049,8 @@ const es = {
       "trust": {
         "title": "Privacidad y seguridad integradas",
         "bullet1": "Sin anuncios en las rutas educativas para estudiantes.",
-        "bullet2": "Datos tratados conforme a GDPR; telemetría solo opcional.",
-        "bullet3": "Cumple COPPA para estudiantes menores de 13 años."
+        "bullet2": "Los alumnos entran con un código y un nombre visible, sin correo ni contraseña.",
+        "bullet3": "No grabamos las pantallas de los alumnos y nunca vendemos sus datos."
       },
       "faq": {
         "title": "Preguntas frecuentes",
@@ -19079,7 +19068,7 @@ const es = {
         },
         "q4": {
           "q": "¿Cómo cuidan los datos de mis estudiantes?",
-          "a": "Atentos a GDPR y COPPA. Sin rastreo publicitario. Telemetría solo opcional."
+          "a": "Los alumnos entran con un código y un nombre visible, sin correo ni contraseña. Las páginas de clase no tienen anuncios y nunca vendemos datos de alumnos. La página /education/student-data (en inglés) detalla qué guardamos, quién lo ve y cómo borrarlo."
         },
         "q5": {
           "q": "¿Necesitan crear cuenta para jugar?",

@@ -8503,7 +8503,7 @@ const en = {
         "howItWorks": {
           "title": "How Advertising Works",
           "cookies": "Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites",
-          "control": "Child-directed treatment (TFCD) is enabled by default, limiting ad personalization in compliance with COPPA",
+          "control": "Child-directed treatment (TFCD) is enabled by default, limiting ad personalization",
           "noSale": "We never sell your personal data to advertisers",
           "revenue": "Ad revenue helps us keep LexiClash free to play",
           "thirdParty": "Google may collect device-specific information (such as device type, operating system, and browser) and IP-based location data for ad serving, frequency capping, and aggregated reporting"
@@ -8549,17 +8549,6 @@ const en = {
       "governingLaw": {
         "title": "11. Governing Law",
         "content": "This Privacy Policy is governed by the laws of the State of Israel. Any disputes shall be resolved in the courts located in Israel."
-      },
-      "childrensPrivacy": {
-        "title": "12. Children's Privacy",
-        "content": "LexiClash is designed for players ages 6 and up, including children. We are committed to complying with the Children's Online Privacy Protection Act (COPPA) and similar international regulations to protect children's privacy.",
-        "measures": "Measures we take:",
-        "noPersonalizedAds": "No personalized advertising — all ads are served in child-directed treatment (TFCD) mode, preventing interest-based ad targeting",
-        "noAdTracking": "No advertising tracking cookies — we do not allow ad networks to track children's browsing behavior across websites",
-        "minimalData": "Minimal data collection — we collect only the data necessary to provide the game experience",
-        "parentalInvolvement": "Parental involvement — users under 13 require parental consent to create accounts, as stated in our Terms of Service",
-        "noDataSale": "No sale of children's data — we never sell, rent, or share personal information of any user, including children, to third parties for marketing purposes",
-        "parentContact": "Parent/guardian contact — parents or guardians may contact us at lexiclash.game@gmail.com to review, delete, or manage their child's information"
       }
     },
     "cookies": {
@@ -8685,7 +8674,7 @@ const en = {
         },
         "privacy": {
           "title": "Privacy First",
-          "content": "We protect player privacy — especially for younger players — with COPPA-compliant practices, child-safe advertising, and transparent data policies. We never sell personal data."
+          "content": "Players who say they are under 13 see no ads. We never sell personal data, and our privacy policy lists what we collect and which services we use."
         },
         "fairPlay": {
           "title": "Fair Play",
@@ -10010,7 +9999,7 @@ const en = {
       "faq4Q": "Can I play on my phone?",
       "faq4A": "Yes. LexiClash works in any modern mobile browser. Swipe letters to form words. Touch controls are built for phones.",
       "faq5Q": "Is it safe for children?",
-      "faq5A": "Yes. LexiClash is designed for players ages 6 and up. We comply with COPPA regulations, serve only non-personalized ads, and do not track children's browsing behavior.",
+      "faq5A": "Yes. LexiClash is made for players aged 6 and up. We ask for a birth year, and players who say they are under 13 see no ads, and open chat starts switched off.",
       "faq6Q": "Can I create my own board?",
       "faq6A": "Yes. Use the Community Board Builder to design custom letter grids with your own seed words. Publish them for others to play, rate, and compete on. Top boards get featured on the home page.",
       "communityTitle": "Word nerds welcome.",
@@ -17222,7 +17211,7 @@ const en = {
         "ad_free": {
           "tag": "Ad-free",
           "title": "Ad-free for students. Ever.",
-          "body": "Kahoot, Quizlet and Blooket all show ads to your students. We pledge zero ads on every education route. COPPA + GDPR aware."
+          "body": "Teacher, student and class pages have no ads, and neither does a game linked to a class."
         }
       },
       "modes": {
@@ -17286,8 +17275,8 @@ const en = {
       "trust": {
         "title": "Built for trust",
         "bullet1": "No ads on student-facing education routes.",
-        "bullet2": "GDPR-aware data handling; opt-in telemetry only.",
-        "bullet3": "COPPA-compliant for under-13 student use."
+        "bullet2": "Students join with a code and a display name. No email or password.",
+        "bullet3": "Student screens are not recorded, and we never sell student data."
       },
       "faq": {
         "title": "Frequently asked questions",
@@ -17305,7 +17294,7 @@ const en = {
         },
         "q4": {
           "q": "How do you handle student privacy?",
-          "a": "COPPA + GDPR aware. No ad tracking on education routes. Opt-in telemetry only."
+          "a": "Students join with a code and a display name, with no email or password. Class pages have no ads, and we never sell student data. Our student data page at /education/student-data lists what we store, who sees it and how to delete it."
         },
         "q5": {
           "q": "Can students play without an account?",

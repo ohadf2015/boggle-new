@@ -30,6 +30,7 @@ import { posthogBeforeSend } from '@/utils/posthogBeforeSend';
 import { hideUrlSecrets, SIGN_IN_ADDRESS } from '@/lib/analytics/hideUrlSecrets';
 import { installAbandonOnPagehide } from '@/utils/abandonOnPagehide';
 import { installInpAttributionTracker } from '@/utils/inpAttribution';
+import { recordingStopped } from '@/lib/analytics/studentScreens';
 import { surfaceOf } from '@/lib/navigation/eduSections';
 
 // PostHog keeps the address it starts on. The sign-in itself gives up after 15 s.
@@ -120,6 +121,7 @@ function initPostHog() {
     before_send: posthogBeforeSend,
     // The recorder runs every address it stores through this one, the page's own included.
     // PostHog knows neither class; without these a class screen's names are readable in its replays.
+    disable_session_recording: recordingStopped(),
     session_recording: { maskTextSelector: '.rr-mask', blockSelector: '[data-gr-block]', maskCapturedNetworkRequestFn: (r: CapturedNetworkRequest) => (r.name ? { ...r, name: hideUrlSecrets(r.name) } : r) },
     persistence: 'localStorage+cookie',
     loaded: (ph: PostHog) => {

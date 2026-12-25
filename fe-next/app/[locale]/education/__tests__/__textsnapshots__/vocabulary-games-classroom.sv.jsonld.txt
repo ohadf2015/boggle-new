@@ -125,7 +125,7 @@
       "name": "Säljer ni elevdata?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nej, aldrig. Vi följer FERPA. Fullständig integritet garanterad."
+        "text": "Nej. Vi säljer aldrig elevdata och använder den inte för reklam. Sidan /education/student-data (på engelska) visar vad vi sparar och vilka tjänster vi använder."
       }
     },
     {

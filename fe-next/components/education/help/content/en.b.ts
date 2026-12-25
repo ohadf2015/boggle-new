@@ -97,7 +97,7 @@ export const enB: HelpLocaleContent = {
           '**Names are what they choose.** A first name or a classroom nickname is enough. You see it on your roster; classmates see it on the leaderboard.',
           '**Results stay in your class.** Scores and answers are saved to the class so you can follow each student\'s progress.',
           '**No ads in classroom play.** The join page, class games, student pages and Teacher HQ do not show ads.',
-          '**Children\'s privacy.** Our privacy policy commits to COPPA and similar rules, and LexiClash never sells personal data.',
+          '**Children\'s privacy.** LexiClash never sells personal data. The page at /education/student-data lists what we store about students and how to delete it.',
         ],
       },
       { t: 'h2', text: 'Removing data' },

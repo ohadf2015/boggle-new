@@ -189,7 +189,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Do you sell student data?',
-        a: 'No. We never sell or share student data. Parent/FERPA-compliant. Full privacy policy available.',
+        a: 'No. We never sell student data or use it for ads. Our student data page at /education/student-data lists what we store and which services help run the app.',
       },
       {
         q: 'What about offline schools?',
@@ -364,7 +364,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'האם אתם מוכרים את הנתונים של התלמידים?',
-        a: 'לא. לעולם לא מוכרים ולא משתפים נתוני תלמידים. תואם FERPA. מדיניות פרטיות מלאה זמינה.',
+        a: 'לא. אנחנו אף פעם לא מוכרים נתוני תלמידים ולא משתמשים בהם לפרסום. בעמוד ‎/education/student-data מפורט מה נשמר ואילו שירותים מפעילים את האפליקציה.',
       },
       {
         q: 'מה עם בתי ספר עם WiFi בעייתי?',
@@ -539,7 +539,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '¿Venden datos de estudiantes?',
-        a: 'No. Nunca. Cumplimos con FERPA. Privacidad total garantizada.',
+        a: 'No. Nunca vendemos datos de alumnos ni los usamos para publicidad. La página /education/student-data (en inglés) detalla qué guardamos y qué servicios usamos.',
       },
       {
         q: '¿Si el WiFi es lento?',
@@ -714,7 +714,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: 'Säljer ni elevdata?',
-        a: 'Nej, aldrig. Vi följer FERPA. Fullständig integritet garanterad.',
+        a: 'Nej. Vi säljer aldrig elevdata och använder den inte för reklam. Sidan /education/student-data (på engelska) visar vad vi sparar och vilka tjänster vi använder.',
       },
       {
         q: 'Fungerar det med dåligt WiFi?',
@@ -889,7 +889,7 @@ const CONTENT: Record<EducationLocale, LocaleContent> = {
       },
       {
         q: '学生のデータを売っていますか？',
-        a: 'いいえ。売ったり共有したりしません。FERPA対応。プライバシーポリシーは完全です。',
+        a: 'いいえ。生徒のデータを販売したり、広告に使ったりすることはありません。保存する内容と利用サービスは /education/student-data(英語)に記載しています。',
       },
       {
         q: 'WiFi が不安定な環境では？',
