@@ -95,7 +95,7 @@
       "name": "Is it safe? Any chat or outside links?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No chat, no DMs, no external links. It's a word game only. Students see other players' names and scores on the leaderboard, but that's all. No personal information is shared."
+        "text": "No chat, no DMs, no external links. It's a word game only. Students see other players' names and scores on the leaderboard, but that's all."
       }
     },
     {
