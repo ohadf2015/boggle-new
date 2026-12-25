@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 import { createAdminClient } from '@/utils/supabase/admin';
+import { startFreeFromApp } from '@/lib/education/appFreeStart';
 import { promoteDecision } from '@/lib/education/promoteStudentToTeacher';
 import logger from '@/utils/logger';
 
@@ -40,6 +41,9 @@ export async function POST(request: NextRequest) {
   if (decision === 'unconfirmed') return NextResponse.json({ ok: false, code: 'UNCONFIRMED' }, { status: 403 });
   if (decision === 'anonymous') return NextResponse.json({ ok: false, code: 'ANONYMOUS' }, { status: 403 });
   if (decision !== 'promote') return NextResponse.json({ ok: false, code: 'REFUSED' }, { status: 403 });
+
+  const freeStart = await startFreeFromApp(admin, authed.id, request.headers.get('user-agent'));
+  if (freeStart === 'failed') return NextResponse.json({ ok: false, code: 'UNAVAILABLE' }, { status: 503 });
 
   const promoted = await admin.from('profiles').update({ user_role: 'teacher' }).eq('id', authed.id).select('id');
   if (promoted.error || !promoted.data?.length) {

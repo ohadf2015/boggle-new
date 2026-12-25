@@ -14,9 +14,9 @@ interface Args {
   /** ISO trial deadline — when present the email mentions the trial window in one line. */
   trialExpiresAt?: string | null;
   /**
-   * A teacher from before the card trial (teacher_free_plan_keepers), who can open a class today.
+   * A teacher with the free plan (teacher_free_plan_keepers), who can open a class today.
    * Everyone else hears the terms first: sample game, card, free days, price. A row with an
-   * access window is always from before.
+   * access window is always from before the card trial.
    */
   keepsFreePlan?: boolean;
 }
