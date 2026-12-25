@@ -5,6 +5,7 @@ import { createAdminClient } from '@/utils/supabase/admin';
 import logger from '@/utils/logger';
 import { LEVEL_ORDER } from '@/lib/education/differentiation';
 import { authorizeClassroomOwner } from '@/lib/education/ownedClassroomRoute';
+import { eraseStudent } from '@/lib/education/eraseStudent';
 import { parseRosterName } from '@/lib/education/rosterName';
 
 const paramsSchema = z.object({
@@ -114,13 +115,25 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string; s
   return NextResponse.json({ ok: true, ...patch });
 }
 
-/** DELETE — free roster remove on the owner's own client; `.select()` turns an RLS no-op into a 404. */
+/**
+ * DELETE — free roster remove on the owner's own client; `.select()` turns an RLS no-op into a 404.
+ * `?records=1` also deletes the student's records for good.
+ */
 export async function DELETE(req: Request, ctx: { params: Promise<{ id: string; studentId: string }> }) {
   const { id, studentId } = await ctx.params;
   const auth = await authorizeClassroomOwner(req, id);
   if (!auth.ok) return auth.response;
   if (!z.string().uuid().safeParse(studentId).success) {
     return NextResponse.json({ ok: false, error: 'Invalid student id' }, { status: 400 });
+  }
+
+  if (new URL(req.url).searchParams.get('records') === '1') {
+    const admin = createAdminClient();
+    if (!admin) return NextResponse.json({ ok: false, error: 'service role key not configured' }, { status: 500 });
+    const erased = await eraseStudent(admin, auth.classroom.id, auth.userId, studentId);
+    if (erased.ok) return NextResponse.json({ ok: true, erased: erased.scope });
+    logger.error('[member-erase] failed', erased.error);
+    return NextResponse.json({ ok: false, error: erased.error }, { status: erased.notFound ? 404 : 500 });
   }
 
   const r = await auth.sb

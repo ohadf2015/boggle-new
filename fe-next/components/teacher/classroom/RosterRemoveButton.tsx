@@ -18,13 +18,14 @@ interface RosterRemoveButtonProps {
 export function RosterRemoveButton({ classroomId, studentId, name, onRemoved }: RosterRemoveButtonProps) {
   const { t } = useLanguage();
   const [confirming, setConfirming] = useState(false);
+  const [erase, setErase] = useState(false);
   const [removing, setRemoving] = useState(false);
 
   const remove = async () => {
     setConfirming(false);
     setRemoving(true);
     try {
-      const res = await fetchWithAuth(`/api/education/classroom/${classroomId}/members/${studentId}`, { method: 'DELETE' });
+      const res = await fetchWithAuth(`/api/education/classroom/${classroomId}/members/${studentId}${erase ? '?records=1' : ''}`, { method: 'DELETE' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       onRemoved(studentId);
     } catch {
@@ -44,7 +45,7 @@ export function RosterRemoveButton({ classroomId, studentId, name, onRemoved }: 
         title={label}
         disabled={removing}
         aria-busy={removing}
-        onClick={() => setConfirming(true)}
+        onClick={() => { setErase(false); setConfirming(true); }}
         className={cn(
           'grid size-11 shrink-0 place-items-center rounded-neo border-2 border-black bg-edu-paper text-neo-black shadow-hard-sm',
           'transition-transform hover:-translate-y-0.5 active:translate-y-0.5 disabled:opacity-60 motion-reduce:transition-none',
@@ -62,7 +63,8 @@ export function RosterRemoveButton({ classroomId, studentId, name, onRemoved }: 
         onOpenChange={setConfirming}
         title={t('eduLiveRoom.lobby.removeConfirmTitle', { name })}
         description={undefined}
-        confirmText={t('eduLiveRoom.lobby.removeConfirm')}
+        option={{ label: t('eduLiveRoom.lobby.eraseRecords'), checked: erase, onChange: setErase }}
+        confirmText={t(erase ? 'eduLiveRoom.lobby.eraseConfirm' : 'eduLiveRoom.lobby.removeConfirm')}
         cancelText={t('common.cancel')}
         variant="danger"
         analyticsId="edu_roster_remove_student"

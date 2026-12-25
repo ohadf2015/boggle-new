@@ -87,6 +87,7 @@ function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps
   const lists = useMemo(() => classWordLists(assignments, lessons, classroom.id), [assignments, lessons, classroom.id]);
   const [shareOpen, setShareOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [erase, setErase] = useState(false);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -99,7 +100,7 @@ function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps
     setWorking(true);
     setError(null);
     try {
-      const res = await fetchWithAuth(`/api/education/classroom/${classroom.id}`, { method: 'DELETE', requireSession: true });
+      const res = await fetchWithAuth(`/api/education/classroom/${classroom.id}${erase ? '?records=1' : ''}`, { method: 'DELETE', requireSession: true });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         setError(typeof body?.error === 'string' ? body.error : t('teacher.classroom.error.deleteFailed'));
@@ -130,7 +131,7 @@ function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps
         rehearse={<TryAsStudentLink classroomId={classroom.id} language={language} t={t} />}
         joinGoal={belowStudentGoal(classroom.member_count ?? undefined) ? <HomeJoinGoal classroom={classroom} track={false} /> : undefined}
         onShare={() => setShareOpen(true)}
-        onRequestDelete={() => setConfirmOpen(true)}
+        onRequestDelete={() => { setErase(false); setConfirmOpen(true); }}
         proOffer={
           <ClassroomProOffer
             usage={{
@@ -149,6 +150,7 @@ function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps
         onOpenChange={setConfirmOpen}
         title={t('teacher.classroom.delete')}
         description={t('teacher.classroom.confirmDelete')}
+        option={{ label: t('teacher.classroom.eraseRecords'), checked: erase, onChange: setErase }}
         confirmText={working ? t('common.loading') : t('teacher.classroom.delete')}
         cancelText={t('common.cancel')}
         onConfirm={handleDelete}
