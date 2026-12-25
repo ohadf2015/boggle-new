@@ -101,7 +101,7 @@ export const esB: HelpLocaleContent = {
         ],
       },
       { t: 'h2', text: 'Borrar datos' },
-      { t: 'p', text: 'Puedes borrar una clase desde el menú **⋯** de su tarjeta en [[teacher.nav.classes]]. Las familias o tutores pueden pedir revisar o borrar la información de un menor escribiendo a lexiclash.game@gmail.com.' },
+      { t: 'p', text: 'Puedes borrar una clase desde el menú **⋯** de su tarjeta en [[teacher.nav.classes]]. Marca la casilla de esa ventana para borrar también los datos de los alumnos. Las familias o tutores pueden pedir revisar o borrar la información de un menor escribiendo a lexiclash.game@gmail.com.' },
       { t: 'tip', text: 'Lee la [política de privacidad](app:/legal/privacy) completa antes de extender LexiClash a todo el centro. Tu delegado de protección de datos querrá el enlace.' },
     ],
   },

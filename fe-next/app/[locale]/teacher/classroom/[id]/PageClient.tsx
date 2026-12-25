@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TeacherGate } from '@/components/education/TeacherGate';
 import { EducationShell } from '@/components/education/shell/EducationShell';
+import { RosterRemoveButton } from '@/components/teacher/classroom/RosterRemoveButton';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { ClassPageSkeleton } from '@/components/teacher/routeLoading/TeacherSkeletons';
 import { NeoButton } from '@/components/ui/button';
@@ -87,6 +88,7 @@ function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps
   const lists = useMemo(() => classWordLists(assignments, lessons, classroom.id), [assignments, lessons, classroom.id]);
   const [shareOpen, setShareOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [removed, setRemoved] = useState<readonly string[]>([]);
   const [erase, setErase] = useState(false);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -117,13 +119,16 @@ function ClassPageLoaded({ classroom, t, language, classroomCount }: LoadedProps
   return (
     <main>
       <ClassPageView
-        classroom={classroom}
+        classroom={{ ...classroom, member_count: classroom.member_count == null ? classroom.member_count : Math.max(0, classroom.member_count - removed.length) }}
         language={language}
         classesHref={`/${language}/teacher/classroom`}
         startHref={teacherHostHref(language, { classroomId: classroom.id })}
         resultsHref={teacherResultsHref(language, classroom.id)}
         libraryHref={`/${language}/teacher/curriculum`}
-        roster={<HomeRosterFold rows={roster.rows} failed={roster.failed} filterable language={language} nowMs={nowMs} t={t} />}
+        roster={<HomeRosterFold
+          rows={roster.rows?.filter((r) => !removed.includes(r.id)) ?? null}
+          footer={(row) => <RosterRemoveButton key={row.id} wide classroomId={classroom.id} studentId={row.id} name={row.name} onRemoved={(id) => setRemoved((ids) => [...ids, id])} />}
+          failed={roster.failed} filterable language={language} nowMs={nowMs} t={t} />}
         lists={lists}
         listsLoading={assignmentsLoading || lessonsLoading}
         lastGame={loop.last}

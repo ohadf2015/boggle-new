@@ -101,7 +101,7 @@ export const jaB: HelpLocaleContent = {
         ],
       },
       { t: 'h2', text: 'データの削除' },
-      { t: 'p', text: 'クラスは[[teacher.nav.classes]]のカードにある **⋯** メニューから削除できます。保護者の方は lexiclash.game@gmail.com にご連絡いただければ、お子さまの情報の確認や削除を依頼できます。' },
+      { t: 'p', text: 'クラスは[[teacher.nav.classes]]のカードにある **⋯** メニューから削除できます。表示される画面でチェックを入れると、生徒の記録も削除されます。保護者の方は lexiclash.game@gmail.com にご連絡いただければ、お子さまの情報の確認や削除を依頼できます。' },
       { t: 'tip', text: '学校全体でLexiClashを導入する前に、[プライバシーポリシー](app:/legal/privacy)全文をお読みください。情報管理の担当者にもリンクを共有しましょう。' },
     ],
   },

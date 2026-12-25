@@ -62,12 +62,13 @@ interface DetailProps {
   isRTL?: boolean;
   onClose: () => void;
   onAssign?: (row: RosterRow) => void;
+  footer?: (row: RosterRow) => ReactNode;
   language: string;
   nowMs: number;
   t: T;
 }
 
-function DetailBody({ row, onClose, onAssign, language, nowMs, t, titleAs }: DetailProps & { titleAs: 'h3' | 'dialog' }) {
+function DetailBody({ row, onClose, onAssign, footer, language, nowMs, t, titleAs }: DetailProps & { titleAs: 'h3' | 'dialog' }) {
   const name = <span dir="auto">{row.name}</span>;
   const played = row.lastPracticeDate ? lastPlayedLabel(row.lastPracticeDate, language, nowMs) : t('eduShell.home.roster.notYet');
   return (
@@ -126,6 +127,7 @@ function DetailBody({ row, onClose, onAssign, language, nowMs, t, titleAs }: Det
           {t('eduShell.home.focus.assign')}
         </NeoButton>
       ) : null}
+      {footer?.(row)}
     </div>
   );
 }
