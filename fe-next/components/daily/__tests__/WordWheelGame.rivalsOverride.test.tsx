@@ -119,7 +119,9 @@ describe('WordWheelGame — caller-supplied rivals', () => {
     for (const l of ['C', 'A', 'B']) fireEvent.click(document.querySelector(`[data-wheel-letter="${l}"]`)!);
     await act(async () => { fireEvent.click(screen.getByTestId('inline-submit-chip')); });
     const toast = await screen.findByText(/passedPlayer|passed/i);
-    expect(toast.closest('.absolute')!.parentElement).toContainElement(screen.getByTestId('found-words-slot'));
+    const anchor = toast.closest('.absolute')!.parentElement;
+    expect(anchor).toContainElement(screen.getByTestId('found-words-slot'));
+    expect(anchor).not.toContainElement(screen.getByTestId('rival-marker'));
   });
 
   it('skips the daily fetch when rivals are supplied in competitive mode too', () => {
