@@ -89,7 +89,7 @@ export const enB: HelpLocaleContent = {
     summary: 'Students join with a code and a name. No account, no email, no ads in classroom play. Here is exactly what is stored and who sees it.',
     keywords: 'privacy, coppa, data, student data, safety, ads, accounts, delete, parents, gdpr, names',
     blocks: [
-      { t: 'p', text: 'LexiClash is built so a class can play without collecting student personal data. That is a design decision, not a setting you have to find.' },
+      { t: 'p', text: 'A class can play without student emails, passwords or real names. We still store what the class needs, listed below.' },
       {
         t: 'list',
         items: [

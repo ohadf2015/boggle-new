@@ -78,7 +78,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
     whyTitle: 'Why teachers reach for LexiClash',
     whyCards: [
       { title: 'One small price', desc: 'Every game mode, unlimited classes and reports in one teacher plan: 7 days free with a card, then $9 a month. Students always play free.' },
-      { title: 'No student logins', desc: 'Students join with a code. Nothing to provision, no student data to manage — the easiest tool to roll out school-wide.' },
+      { title: 'No student logins', desc: 'Students join with a code. There are no accounts for you to set up or passwords to reset.' },
       { title: 'Word games, not quizzes', desc: 'For vocabulary, spelling and language practice, students find and build words instead of picking A/B/C/D. A better fit for the goal.' },
       { title: '6 languages incl. Hebrew RTL', desc: 'Native dictionaries for EN/HE/SV/JA/ES/RU — built for ESL, bilingual and immersion classrooms the others don\'t serve.' },
       { title: '1v1 vocabulary duels', desc: 'Pair students for 2–3 minute head-to-head word battles — a mode none of these three offer.' },
@@ -111,7 +111,7 @@ const contentMap: Record<ComparisonLocale, LocaleContent> = {
       },
       {
         q: 'Do students need accounts or logins?',
-        a: 'No. Students join a LexiClash class game with a code — no accounts to provision and no student data to manage. That makes a school- or district-wide rollout far simpler than tools that require rostering or sign-in before play.',
+        a: 'No. Students join a LexiClash class game with a code — there are no accounts to set up and no roster to upload. That makes a school- or district-wide rollout far simpler than tools that require rostering or sign-in before play.',
       },
       {
         q: 'Which one is best for ESL or multilingual classrooms?',

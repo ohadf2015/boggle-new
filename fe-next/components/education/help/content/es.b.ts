@@ -89,7 +89,7 @@ export const esB: HelpLocaleContent = {
     summary: 'El alumnado entra con un código y un nombre. Sin cuenta, sin email y sin anuncios en el juego de clase. Esto es exactamente lo que se guarda y quién lo ve.',
     keywords: 'privacidad, rgpd, coppa, datos, datos del alumnado, seguridad, anuncios, cuentas, borrar, familias, nombres',
     blocks: [
-      { t: 'p', text: 'LexiClash está pensada para que una clase pueda jugar sin recoger datos personales del alumnado. Es una decisión de diseño, no un ajuste que tengas que buscar.' },
+      { t: 'p', text: 'Una clase puede jugar sin correos, contraseñas ni nombres reales del alumnado. Sí guardamos lo que la clase necesita, y está en la lista de abajo.' },
       {
         t: 'list',
         items: [
