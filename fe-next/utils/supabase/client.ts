@@ -1,5 +1,6 @@
 import { createBrowserClient } from '@supabase/ssr'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { freshFetch } from '@/lib/supabaseFreshFetch'
 
 let _client: SupabaseClient | null = null;
 
@@ -62,7 +63,8 @@ export function createClient(): SupabaseClient {
     if (process.env.NODE_ENV === 'test') {
       // In test environments, allow creation with placeholder values so mocks can intercept
       _client = createBrowserClient('http://localhost', 'anon-key-placeholder', {
-        auth: { detectSessionInUrl: false, flowType: 'pkce', lock: quietLock }
+        auth: { detectSessionInUrl: false, flowType: 'pkce', lock: quietLock },
+        global: { fetch: freshFetch() },
       });
       return _client;
     }
@@ -74,7 +76,10 @@ export function createClient(): SupabaseClient {
       detectSessionInUrl: false,
       flowType: 'pkce',
       lock: quietLock,
-    }
+    },
+    // @supabase/ssr keeps one client per page and the socket asks for it first, so these options
+    // also serve lib/supabase: without this every read in the Android app came from its HTTP cache.
+    global: { fetch: freshFetch() },
   });
 
   return _client;

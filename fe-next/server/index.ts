@@ -30,6 +30,7 @@ import { pinLocaleVary, shouldPinLocaleVary } from './pinLocaleVary';
 import { ROOT_SERVED_HEADER } from '../lib/seo/hreflang';
 import { handleHomeMarkdown } from './markdownHome';
 import { applyOfflineShellCacheHeader } from './offlineShellCache';
+import { applyTeacherApiNoStore } from './teacherApiNoStore';
 import { errorHandler, notFoundHandler } from './errorMiddleware';
 import { httpRateLimitMiddleware } from '../backend/middleware/rateLimiterRedis';
 import {
@@ -216,6 +217,8 @@ async function start(): Promise<void> {
       // the Android WebView — device-verified 2026-09-03). See
       // server/offlineShellCache.ts for the safety invariants.
       applyOfflineShellCacheHeader(req, res, pathname ?? '');
+      // Teacher access, plan and class answers must never come from the app's HTTP cache.
+      applyTeacherApiNoStore(req, res, pathname ?? '');
 
       // Locale-negotiated documents (bare `/`, `/multiplayer`, …) must keep
       // Accept-Language and Cookie on Vary even after Next overwrites it.

@@ -57,6 +57,20 @@ describe('<QuickLaunchProvisioner>', () => {
     vi.unstubAllGlobals();
   });
 
+  it('Given the class list cannot be read, Then no class is made and the teacher can retry', async () => {
+    getClassrooms.mockResolvedValue({ data: [], error: { message: 'network' } });
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ data: { id: 'c-new', name: 'My Class' } }) })));
+    const { onReady } = renderProvisioner();
+    expect(await screen.findByTestId('quick-launch-failure')).toHaveTextContent('teacher.playNow.failure.classroom');
+    expect(fetch).not.toHaveBeenCalled();
+
+    getClassrooms.mockResolvedValue({ data: [{ id: 'c-1', name: '5A', language: 'en' }], error: null });
+    fireEvent.click(screen.getByTestId('quick-launch-retry'));
+    await waitFor(() => expect(onReady).toHaveBeenCalledWith({ classroomId: 'c-1', lessonId: 'l-1', mode: 'blast' }));
+    expect(fetch).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
   it('Given the list is gone, Then it says so and offers retry and the full setup', async () => {
     getLesson.mockResolvedValue({ data: null });
     const { onReady, onOpenFullSetup } = renderProvisioner();
