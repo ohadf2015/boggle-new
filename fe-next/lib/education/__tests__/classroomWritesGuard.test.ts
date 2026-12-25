@@ -8,16 +8,15 @@ const latest = (re: RegExp) => {
   return file ? fs.readFileSync(path.join(MIGRATIONS_DIR, file), 'utf8').toLowerCase() : '';
 };
 
-describe('classroom_memberships inserts', () => {
+describe('classroom_memberships writes', () => {
   const statements = allStatements();
 
-  it('no surviving insert policy lets a student enrol themselves', () => {
-    const inserts = finalPolicies('classroom_memberships', statements).filter((p) => /\bfor (insert|all)\b/.test(p.sql));
-    expect(inserts.length).toBeGreaterThan(0);
-    for (const p of inserts) {
-      const check = p.sql.split('with check')[1] ?? '';
-      expect({ name: p.name, selfInsert: /=\s*student_id|student_id\s*=/.test(check) }).toEqual({ name: p.name, selfInsert: false });
-    }
+  it('only the server writes them: nobody signed in may add or change one, owners can still remove', () => {
+    const left = finalPolicies('classroom_memberships', statements).map((p) => /\bfor (select|insert|update|delete|all)\b/.exec(p.sql)?.[1] ?? 'all');
+    expect(left).toContain('delete');
+    expect(left.filter((cmd) => cmd !== 'select' && cmd !== 'delete')).toEqual([]);
+    const grants = statements.map((x) => (typeof x === 'string' ? x : (x as { sql: string }).sql).toLowerCase()).filter((x) => /^\s*(grant|revoke)\b[^;]*\bon (table )?(public\.)?classroom_memberships\b[^;]*\bauthenticated\b/.test(x));
+    expect(grants.at(-1)).toMatch(/revoke insert, update on/);
   });
 
   it('a seat-cap trigger runs before every insert', () => {
