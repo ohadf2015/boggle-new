@@ -101,7 +101,7 @@ export const svB: HelpLocaleContent = {
         ],
       },
       { t: 'h2', text: 'Radera uppgifter' },
-      { t: 'p', text: 'Du kan ta bort en klass via menyn **⋯** på dess kort under [[teacher.nav.classes]]. Föräldrar och vårdnadshavare kan be om att få se eller radera ett barns uppgifter genom att mejla lexiclash.game@gmail.com.' },
+      { t: 'p', text: 'Du kan ta bort en klass via menyn **⋯** på dess kort under [[teacher.nav.classes]]. Kryssa i rutan i fönstret för att radera elevernas uppgifter också. Föräldrar och vårdnadshavare kan be om att få se eller radera ett barns uppgifter genom att mejla lexiclash.game@gmail.com.' },
       { t: 'tip', text: 'Läs hela [integritetspolicyn](app:/legal/privacy) innan du inför LexiClash på hela skolan. Ert dataskyddsombud vill ha länken.' },
     ],
   },

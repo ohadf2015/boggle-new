@@ -167,10 +167,10 @@ export async function getClassroomLeaderboardVisibility(id: string): Promise<Lea
  * rounds are removed first — the FK is ON DELETE SET NULL, and a direct
  * classrooms delete would orphan the reports.
  */
-export async function deleteClassroom(id: string): Promise<{ error: { message: string } | null }> {
+export async function deleteClassroom(id: string, eraseRecords = false): Promise<{ error: { message: string } | null }> {
   try {
     const { fetchWithAuth } = await import('@/utils/authFetch');
-    const res = await fetchWithAuth(`/api/education/classroom/${id}`, {
+    const res = await fetchWithAuth(`/api/education/classroom/${id}${eraseRecords ? '?records=1' : ''}`, {
       method: 'DELETE',
       requireSession: true,
     });

@@ -27,7 +27,7 @@ interface UseClassroomsActions {
   refresh: () => Promise<void>;
   createClassroom: (name: string, language: Language) => Promise<{ success: boolean; data?: Classroom; error?: string; code?: string; currentCount?: number; limit?: number | null }>;
   updateClassroom: (id: string, updates: { name?: string; language?: Language; leaderboard_visibility?: LeaderboardVisibility }) => Promise<{ success: boolean; error?: string }>;
-  deleteClassroom: (id: string) => Promise<{ success: boolean; error?: string }>;
+  deleteClassroom: (id: string, eraseRecords?: boolean) => Promise<{ success: boolean; error?: string }>;
 }
 
 export type UseClassroomsReturn = UseClassroomsState & UseClassroomsActions;
@@ -241,9 +241,9 @@ export function useClassrooms(): UseClassroomsReturn {
   }, [isMounted]);
 
   // Delete classroom
-  const deleteClassroom = useCallback(async (id: string): Promise<{ success: boolean; error?: string }> => {
+  const deleteClassroom = useCallback(async (id: string, eraseRecords = false): Promise<{ success: boolean; error?: string }> => {
     try {
-      const { error } = await deleteClassroomAPI(id);
+      const { error } = await deleteClassroomAPI(id, eraseRecords);
 
       if (error) {
         return { success: false, error: error.message };

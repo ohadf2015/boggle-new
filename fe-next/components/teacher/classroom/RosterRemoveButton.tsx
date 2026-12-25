@@ -13,9 +13,11 @@ interface RosterRemoveButtonProps {
   studentId: string;
   name: string;
   onRemoved: (studentId: string) => void;
+  /** Full-width with its words showing, for the student panel. */
+  wide?: boolean;
 }
 
-export function RosterRemoveButton({ classroomId, studentId, name, onRemoved }: RosterRemoveButtonProps) {
+export function RosterRemoveButton({ classroomId, studentId, name, onRemoved, wide = false }: RosterRemoveButtonProps) {
   const { t } = useLanguage();
   const [confirming, setConfirming] = useState(false);
   const [erase, setErase] = useState(false);
@@ -47,7 +49,8 @@ export function RosterRemoveButton({ classroomId, studentId, name, onRemoved }: 
         aria-busy={removing}
         onClick={() => { setErase(false); setConfirming(true); }}
         className={cn(
-          'grid size-11 shrink-0 place-items-center rounded-neo border-2 border-black bg-edu-paper text-neo-black shadow-hard-sm',
+          wide ? 'flex min-h-11 w-full items-center justify-center gap-2 px-3 font-neo-body text-sm font-bold' : 'grid size-11 shrink-0 place-items-center',
+          'rounded-neo border-2 border-black bg-edu-paper text-neo-black shadow-hard-sm',
           'transition-transform hover:-translate-y-0.5 active:translate-y-0.5 disabled:opacity-60 motion-reduce:transition-none',
           'focus:outline-hidden focus-visible:ring-4 focus-visible:ring-neo-cyan',
         )}
@@ -57,6 +60,7 @@ export function RosterRemoveButton({ classroomId, studentId, name, onRemoved }: 
         ) : (
           <UserMinus className="size-4" strokeWidth={2.5} aria-hidden="true" />
         )}
+        {wide ? <span className="truncate">{label}</span> : null}
       </button>
       <ConfirmationDialog
         open={confirming}

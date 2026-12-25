@@ -101,7 +101,7 @@ export const enB: HelpLocaleContent = {
         ],
       },
       { t: 'h2', text: 'Removing data' },
-      { t: 'p', text: 'You can delete a class from the **⋯** menu on its card in [[teacher.nav.classes]]. Parents and guardians can ask us to review or delete a child\'s information by writing to lexiclash.game@gmail.com.' },
+      { t: 'p', text: 'You can delete a class from the **⋯** menu on its card in [[teacher.nav.classes]]. Tick the box in that window to delete the students\' records too. Parents and guardians can ask us to review or delete a child\'s information by writing to lexiclash.game@gmail.com.' },
       { t: 'tip', text: 'Read the full [privacy policy](app:/legal/privacy) before you roll LexiClash out to a whole school. Your data protection lead will want the link.' },
     ],
   },

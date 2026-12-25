@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ClipboardList, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import AvatarLite, { type AvatarLiteConfig } from '@/components/AvatarLite';
@@ -39,12 +39,14 @@ export interface HomeClassRosterProps {
   onAssign?: (row: RosterRow) => void;
   /** Opens the assign flow for everyone who still needs to play; shown once, beside the Behind count. */
   onAssignAll?: () => void;
+  /** Extra controls at the end of the open student's panel. */
+  footer?: (row: RosterRow) => ReactNode;
   /** The header counts become buttons that narrow the list to one status. */
   filterable?: boolean;
 }
 
 /** The class desk roster: who played this week, who is behind, who has not started; a row opens that student. */
-export function HomeClassRoster({ rows, failed, language, nowMs, t, className, onAssign, onAssignAll, filterable = false }: HomeClassRosterProps) {
+export function HomeClassRoster({ rows, failed, language, nowMs, t, className, onAssign, onAssignAll, footer, filterable = false }: HomeClassRosterProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [filter, setFilter] = useState<RosterStatus | null>(null);
   const wide = useMediaQuery('(min-width: 1024px)');
@@ -198,10 +200,10 @@ export function HomeClassRoster({ rows, failed, language, nowMs, t, className, o
               })}
             </ul>
           </div>
-          {open && wide ? <RosterDrawer row={open} onClose={close} onAssign={onAssign} isRTL={language === 'he'} language={language} nowMs={nowMs} t={t} /> : null}
+          {open && wide ? <RosterDrawer row={open} onClose={close} onAssign={onAssign} footer={footer} isRTL={language === 'he'} language={language} nowMs={nowMs} t={t} /> : null}
         </div>
       )}
-      {open && !wide ? <RosterSheet row={open} onClose={close} onAssign={onAssign} language={language} nowMs={nowMs} t={t} /> : null}
+      {open && !wide ? <RosterSheet row={open} onClose={close} onAssign={onAssign} footer={footer} language={language} nowMs={nowMs} t={t} /> : null}
     </section>
   );
 }

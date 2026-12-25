@@ -72,6 +72,7 @@ export default function ClassroomManager({ heading }: ClassroomManagerProps = {}
   const [limitOpen, setLimitOpen] = useState(false);
 
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [erase, setErase] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [projector, setProjector] = useState<HqClassroom | null>(null);
@@ -110,7 +111,7 @@ export default function ClassroomManager({ heading }: ClassroomManagerProps = {}
   const handleDelete = async () => {
     if (!deletingId) return;
     setIsSaving(true);
-    const result = await deleteClassroom(deletingId);
+    const result = await deleteClassroom(deletingId, erase);
     setIsSaving(false);
     if (result.success) {
       toast.success(t('teacher.classroom.success.deleted'));
@@ -235,7 +236,7 @@ export default function ClassroomManager({ heading }: ClassroomManagerProps = {}
                   onInvite={() => setSharing(classroom.id)}
                   googleHref={googleClassroomHref(classroom.name, classroom.join_code)}
                   onEdit={() => setEditingId(classroom.id)}
-                  onDelete={() => setDeletingId(classroom.id)}
+                  onDelete={() => { setErase(false); setDeletingId(classroom.id); }}
                   activity={<ClassroomCardActivity classroomId={classroom.id} rosterCount={classroom.member_count || 0} />}
                   studentPreview={<ClassAvatarStack classroomId={classroom.id} />}
                   startGameHref={teacherHostHref(language, { classroomId: classroom.id })}
@@ -299,6 +300,7 @@ export default function ClassroomManager({ heading }: ClassroomManagerProps = {}
         }}
         title={t('teacher.classroom.delete')}
         description={t('teacher.classroom.confirmDelete')}
+        option={{ label: t('teacher.classroom.eraseRecords'), checked: erase, onChange: setErase }}
         confirmText={isSaving ? t('common.loading') : t('teacher.classroom.delete')}
         cancelText={t('common.cancel')}
         onConfirm={handleDelete}
