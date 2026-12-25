@@ -16,6 +16,7 @@ const {
   mockGetUsernameBySocketId,
   mockGetGame,
   mockGetGameUsers,
+  mockReadyCount,
   mockUpdateUsernameMapping,
   mockBroadcastToRoom,
   mockGetGameRoom,
@@ -25,6 +26,7 @@ const {
   mockGetUsernameBySocketId: vi.fn(),
   mockGetGame: vi.fn(),
   mockGetGameUsers: vi.fn().mockReturnValue([]),
+  mockReadyCount: vi.fn(),
   mockUpdateUsernameMapping: vi.fn(),
   mockBroadcastToRoom: vi.fn(),
   mockGetGameRoom: vi.fn().mockReturnValue('room:TEST'),
@@ -56,7 +58,7 @@ vi.mock('../../../backend/modules/gameStateManager', () => ({
   canTransitionGameState: vi.fn().mockReturnValue(true),
   isRoomEmpty: vi.fn(),
   markPlayerReadyForNextGame: vi.fn(),
-  getPlayersReadyCount: vi.fn(),
+  getPlayersReadyCount: (...a: unknown[]) => mockReadyCount(...a),
   unmarkPlayerReady: vi.fn(),
   removeUserFromGame: vi.fn(),
   getLeaderboard: vi.fn().mockReturnValue([]),
@@ -181,6 +183,25 @@ describe('updateGuestName — host can rename in the lobby', () => {
 
     // Socket↔username mapping migrated
     expect(mockUpdateUsernameMapping).toHaveBeenCalledWith('ABC', 'OldHost', 'NewHost', 'sock-host');
+  });
+});
+
+describe('updateGuestName — a ready player renames', () => {
+  it('resends the ready list under the new name, so their button and tick stay on', () => {
+    const socket = createSocket('sock-guest');
+    mockGetUsernameBySocketId.mockReturnValue('Alice');
+    mockGetGame.mockReturnValue({
+      gameState: 'waiting', hostUsername: 'TheHost',
+      users: { TheHost: { username: 'TheHost', isHost: true }, Alice: { username: 'Alice' } },
+      playersReadyForNextGame: { Alice: true },
+    });
+    const ready = { readyCount: 1, totalPlayers: 1, readyUsernames: ['Alicia'] };
+    mockReadyCount.mockReturnValue(ready);
+
+    registerGameLifecycleHandlers(fakeIo, socket as never);
+    socket.handlers['updateGuestName']({ newName: 'Alicia' });
+
+    expect(mockBroadcastToRoom).toHaveBeenCalledWith(fakeIo, 'room:TEST', 'playersReadyUpdate', ready);
   });
 });
 

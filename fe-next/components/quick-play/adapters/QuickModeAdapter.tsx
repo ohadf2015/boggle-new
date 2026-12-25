@@ -167,7 +167,6 @@ function QuickStage({ config, onDone, onQuit }: QuickModeAdapterProps) {
             finish(fromSurvival(r, playConfig))
           }
           onQuit={onQuit}
-          quitStaysOnPage={true}
           timeLimitSec={playConfig.durationSec}
         />
       );

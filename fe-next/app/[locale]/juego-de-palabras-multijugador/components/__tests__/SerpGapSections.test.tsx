@@ -5,6 +5,7 @@ import { SerpGapSections } from '../SerpGapSections';
 import { EXAMPLE_TOTAL_POINTS, EXAMPLE_WORDS, LENGTH_SCORES, SIMILAR_GAMES, SPANISH_BAG, SPANISH_BAG_TOTAL, SPANISH_TILES, TIPS, ES_DICT_FLOOR } from '../../data';
 
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
     <a href={href} {...rest}>
       {children}

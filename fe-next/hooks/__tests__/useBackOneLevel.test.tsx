@@ -9,10 +9,11 @@ import { useBackOneLevel } from '../useBackOneLevel';
 
 const pushMock = vi.fn();
 const backMock = vi.fn();
+const replaceMock = vi.fn();
 let currentPath = '/en/daily/archive';
 
 vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push: pushMock, back: backMock }),
+  useRouter: () => ({ push: pushMock, back: backMock, replace: replaceMock }),
   usePathname: () => currentPath,
 }));
 
@@ -24,6 +25,8 @@ describe('useBackOneLevel', () => {
   beforeEach(() => {
     pushMock.mockReset();
     backMock.mockReset();
+    replaceMock.mockReset();
+    window.history.replaceState(null, '');
     setReferrer('');
     Object.defineProperty(window, 'location', {
       configurable: true,
@@ -73,4 +76,18 @@ describe('useBackOneLevel', () => {
     result.current();
     expect(pushMock).toHaveBeenCalledWith('/en/teacher');
   });
+
+  it.each(['', 'https://lexiclash.live/en/daily'])(
+    "replaces a game guard's phantom entry, so quitting neither stays on the board nor strands it (referrer %j)",
+    (referrer) => {
+      currentPath = '/en/daily/archive';
+      setReferrer(referrer);
+      window.history.replaceState({ gameGuard: true }, '');
+      const { result } = renderHook(() => useBackOneLevel());
+      result.current();
+      expect(replaceMock).toHaveBeenCalledWith('/en/daily');
+      expect(backMock).not.toHaveBeenCalled();
+      expect(pushMock).not.toHaveBeenCalled();
+    },
+  );
 });

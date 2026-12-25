@@ -10,14 +10,14 @@ const puzzle: WordWheelPuzzle = {
 };
 const spell = (w: string) => w.split('').map((letter, i) => ({ letter, wheelIndex: i }));
 
-function setup(verdict: boolean | null, { drag = false, found = [] as string[] } = {}) {
+function setup(verdict: boolean | null, { drag = false, found = [] as string[], quick = null as boolean | null } = {}) {
   const accept = vi.fn();
   const reject = vi.fn();
   const built = { current: spell('CAT') };
   const { result } = renderHook(() => useWordWheelSubmit({
     puzzle, builtLettersRef: built, setBuiltLetters: vi.fn(),
     wordsFoundRef: { current: found }, gameOverRef: { current: false }, lastSubmitWasDragRef: { current: drag },
-    onValidateWord: async () => verdict, onQuickVerdict: () => null, accept, reject,
+    onValidateWord: async () => verdict, onQuickVerdict: () => quick, accept, reject,
   }));
   return { result, accept, reject };
 }
@@ -42,6 +42,12 @@ describe('useWordWheelSubmit verdicts', () => {
     await act(async () => { result.current.handleSubmit(); });
     expect(reject.mock.calls[0][0]).toEqual({ reason: 'not-a-word' });
     expect(reject.mock.calls[0][3]).toBe('invalid');
+  });
+
+  it('a word missing from the loaded list and uncheckable offline is still "not a word"', async () => {
+    const { result, reject } = setup(null, { quick: false });
+    await act(async () => { result.current.handleSubmit(); });
+    expect(reject.mock.calls[0][0]).toEqual({ reason: 'not-a-word' });
   });
 
   it('an already-found word is its own kind', async () => {

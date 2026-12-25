@@ -9,6 +9,8 @@ interface BuiltLetter { letter: string; wheelIndex: number }
 interface UseWheelLetterInputArgs {
   builtLetters: BuiltLetter[];
   setBuiltLetters: Dispatch<SetStateAction<BuiltLetter[]>>;
+  /** The last word sent by a tap, being checked or turned down. While it is on the line, tapping one of its letters starts a new word. */
+  sent: BuiltLetter[] | null;
   gameOverRef: MutableRefObject<boolean>;
   handleSubmitRef: MutableRefObject<() => void>;
   lastSubmitWasDragRef: MutableRefObject<boolean>;
@@ -24,7 +26,7 @@ export const DOUBLE_TAP_MS = 280;
 
 /** Tap, double-tap, hold and drag spelling on the wheel, plus the builder edits. */
 export function useWheelLetterInput({
-  builtLetters, setBuiltLetters, gameOverRef, handleSubmitRef, lastSubmitWasDragRef, gameContainerRef,
+  builtLetters, setBuiltLetters, sent, gameOverRef, handleSubmitRef, lastSubmitWasDragRef, gameContainerRef,
   cancelIdleSubmit, onActivity, onEffect, playTileSelectSound, playButtonClickSound,
 }: UseWheelLetterInputArgs) {
   // Read by the disc trail and useHoldToSubmit as well as the drag hook.
@@ -40,6 +42,15 @@ export function useWheelLetterInput({
   const usedIndicesRef = useRef(usedIndices);
   useEffect(() => { builtLettersRef.current = builtLetters; }, [builtLetters]);
   useEffect(() => { usedIndicesRef.current = usedIndices; }, [usedIndices]);
+
+  const sentRef = useRef(sent);
+  sentRef.current = sent;
+  const isSent = useCallback(() => sentRef.current !== null && builtLettersRef.current === sentRef.current, []);
+  const startOver = useCallback((letters: BuiltLetter[] = []) => {
+    builtLettersRef.current = letters;
+    usedIndicesRef.current = new Set(letters.map(bl => bl.wheelIndex));
+    setBuiltLetters(letters);
+  }, [setBuiltLetters]);
 
   // Writes the ref in the same tick as the state so the drag-engage guard reads the new word.
   const addLetter = useCallback((letter: string, wheelIndex: number, el: HTMLButtonElement) => {
@@ -87,6 +98,12 @@ export function useWheelLetterInput({
     const isDoubleTap = last && last.idx === wheelIndex && now - last.time < DOUBLE_TAP_MS;
     const existingIdx = builtLettersRef.current.findIndex(bl => bl.wheelIndex === wheelIndex);
 
+    if (existingIdx !== -1 && isSent()) {
+      startOver();
+      addLetter(letter, wheelIndex, el);
+      lastTapRef.current = { idx: wheelIndex, time: now };
+      return;
+    }
     if (isDoubleTap && existingIdx !== -1) {
       lastTapRef.current = null;
       handleSubmitRef.current();
@@ -102,7 +119,7 @@ export function useWheelLetterInput({
     }
     addLetter(letter, wheelIndex, el);
     lastTapRef.current = { idx: wheelIndex, time: now };
-  }, [addLetter, holdSuppressClick, playButtonClickSound, setBuiltLetters, gameOverRef, handleSubmitRef]);
+  }, [addLetter, holdSuppressClick, isSent, startOver, playButtonClickSound, setBuiltLetters, gameOverRef, handleSubmitRef]);
 
   // Drag engages only on reaching a different letter, so single taps keep their native click.
   const { handlePointerDown, handlePointerMove, handlePointerUp } = useWheelDragSpell({
@@ -115,6 +132,12 @@ export function useWheelLetterInput({
     onEngage: (startIdx) => {
       const eagerIdx = holdGetEagerAdded();
       holdCancel();
+      // A swipe is a whole new word: drop the sent one, and the letter the press added to it.
+      const built = builtLettersRef.current;
+      if (isSent()) startOver();
+      else if (eagerIdx === startIdx && sentRef.current?.length === built.length - 1 && sentRef.current.every((bl, i) => bl === built[i])) {
+        startOver(built.slice(-1));
+      }
       return eagerIdx !== startIdx;
     },
     onBeforeDragSubmit: () => { lastSubmitWasDragRef.current = true; },
@@ -143,6 +166,6 @@ export function useWheelLetterInput({
     builtLettersRef, usedIndices, draggingRef, pointerPosRef, pendingLetter, setPendingLetter,
     holdActiveIndex, holdPointerDown, holdPointerEnd,
     handleLetterPress, handlePointerDown, handlePointerMove, handlePointerUp,
-    handleRemoveLetter, handleClear, handleBackspace,
+    handleRemoveLetter, handleClear, handleBackspace, isSent,
   };
 }

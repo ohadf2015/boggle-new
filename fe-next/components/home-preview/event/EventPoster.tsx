@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Check, ChevronsRight, Play, Users } from 'lucide-react';
@@ -57,7 +59,7 @@ export interface EventPosterProps {
 
 /** The teacher class bar's place in the top row: its own row first on a phone, mid-row on desktop. */
 const TOP_SLOT = 'order-first w-full lg:order-none lg:w-auto lg:min-w-[320px] lg:max-w-[440px] lg:flex-1';
-const PILL = 'flex h-[52px] min-w-0 items-center gap-2 rounded-2xl border-[3px] border-black bg-black pe-3 ps-1.5 font-neo-display text-base font-bold leading-tight text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40 xl:h-14 xl:text-lg';
+const PILL = `${LINK_PENDING} flex h-[52px] min-w-0 items-center gap-2 rounded-2xl border-[3px] border-black bg-black pe-3 ps-1.5 font-neo-display text-base font-bold leading-tight text-neo-cream transition-transform hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-black/40 xl:h-14 xl:text-lg`;
 const TWINKLES = [
   { x: '-14%', y: '8%', s: 22, d: 0 },
   { x: '104%', y: '22%', s: 16, d: 0.9 },
@@ -293,12 +295,14 @@ export function EventPoster({ lang, t, animate, day, streak, streakLoading, atRi
                 <Play className="h-5 w-5 fill-black text-black" strokeWidth={2.5} aria-hidden="true" />
               </span>
               <span className="line-clamp-2 min-w-0 text-[15px] leading-[1.1] lg:max-xl:text-[13px] xl:text-lg">{t('homePlay.quickRound')}</span>
+              <LinkPendingMark />
             </Link>
             <Link href={`/${lang}/multiplayer?autoCreate=true`} data-testid="hp-play-friends" onClick={() => trackLandingCtaClick('home_play_friends')} className={PILL}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neo-pink">
                 <Users className="h-5 w-5 text-black" strokeWidth={2.75} aria-hidden="true" />
               </span>
               <span className="line-clamp-2 min-w-0 text-[15px] leading-[1.1] lg:max-xl:text-[13px] xl:text-lg">{t('homePlay.chipMultiplayer')}</span>
+              <LinkPendingMark />
             </Link>
           </div>
         </div>

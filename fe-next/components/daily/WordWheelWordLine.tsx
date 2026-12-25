@@ -25,6 +25,8 @@ interface WordWheelWordLineProps {
   pendingWord?: string | null;
   shake: boolean;
   feedback: { message: string; type: 'success' | 'error' | 'warn' } | null;
+  /** The letters on the line are the ones just turned down, not a new word begun under the same message. */
+  refused?: boolean;
   acceptedWord: string | null;
   acceptedPoints?: number | null;
   /** Combo multiplier the accepted word scored at (shown when above 1). */
@@ -68,7 +70,7 @@ function PendingLetter({ letter, reducedMotion }: { letter: string; reducedMotio
 }
 
 export default function WordWheelWordLine({
-  t, letters, centerLetter, allLetters, dir, onRemove, onSubmit, isValidating, pendingWord = null, shake, feedback,
+  t, letters, centerLetter, allLetters, dir, onRemove, onSubmit, isValidating, pendingWord = null, shake, feedback, refused = false,
   acceptedWord, acceptedPoints, acceptedMultiplier = null, acceptedGold = false, acceptedId, reducedMotion = false, hint = false, roundHint = null, pending = null,
   celebrating = false, banner, live = null, className, keyboardOnlySubmit = false,
 }: WordWheelWordLineProps) {
@@ -84,6 +86,7 @@ export default function WordWheelWordLine({
   const isError = feedback?.type === 'error';
   const accepted = feedback?.type === 'success' && acceptedWord ? acceptedWord : null;
   const fullWheel = accepted ? classifyLetterCoverage(accepted, allLetters) === 'all' : false;
+  const redLetters = isError && refused && !checking;
   const rejected = isError && letters.length === 0 && lastBuilt ? lastBuilt : null;
 
   return (
@@ -216,7 +219,7 @@ export default function WordWheelWordLine({
                 className={cn(
                   'notranslate relative font-neo-display font-black uppercase leading-none text-[40px] sm:text-5xl tall:text-[52px] short:text-3xl px-[1px] touch-manipulation cursor-pointer',
                   'before:absolute before:-inset-y-2 before:inset-x-0 before:content-[""]',
-                  isError ? 'text-neo-red' : checking ? 'text-neo-cyan' : isWord ? 'text-neo-lime [text-shadow:0_0_18px_rgba(191,255,0,0.6)]' : live === 'found' ? 'text-neo-white/45' : bl.wheelIndex === -1 ? 'text-neo-lime' : 'text-neo-white',
+                  redLetters ? 'text-neo-red' : checking ? 'text-neo-cyan' : isWord ? 'text-neo-lime [text-shadow:0_0_18px_rgba(191,255,0,0.6)]' : live === 'found' ? 'text-neo-white/45' : bl.wheelIndex === -1 ? 'text-neo-lime' : 'text-neo-white',
                 )}
                 initial={reducedMotion ? false : { y: 14, scale: 0.5 }}
                 animate={checking && !reducedMotion ? { y: [0, -10, 0], scale: [1, 1.12, 1] } : { y: 0, scale: 1 }}
@@ -230,7 +233,7 @@ export default function WordWheelWordLine({
             {pending && <PendingLetter key={`pending-${pending}`} letter={pending} reducedMotion={reducedMotion} />}
             <m.span
               aria-hidden
-              className={cn('inline-block w-[3px] h-9 sm:h-11 ms-1 rounded-full', isError ? 'bg-neo-red' : 'bg-neo-lime')}
+              className={cn('inline-block w-[3px] h-9 sm:h-11 ms-1 rounded-full', redLetters ? 'bg-neo-red' : 'bg-neo-lime')}
               animate={reducedMotion ? undefined : { opacity: [1, 0, 1] }}
               transition={{ duration: 1.05, repeat: Infinity, ease: 'linear' }}
             />

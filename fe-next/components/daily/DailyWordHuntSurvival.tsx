@@ -78,8 +78,6 @@ interface DailyWordHuntSurvivalProps {
   rivals?: Array<{ username: string; score: number }>;
   /** Suppress ModeCoach and PracticeCoachTip (Quick Play arcade), independent of `practice`. */
   hideModeCoach?: boolean;
-  /** `onQuit` stays on this page (Quick Play) instead of navigating away; flips the nav guard's history handling. */
-  quitStaysOnPage?: boolean;
   /** Quick Play: round length in seconds; a clock replaces the life bar. Undefined for the daily (life drain). */
   timeLimitSec?: number;
 }
@@ -98,7 +96,6 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
   adFree = false,
   rivals,
   hideModeCoach = false,
-  quitStaysOnPage = false,
   timeLimitSec,
 }) => {
   const { t } = useLanguage();
@@ -171,7 +168,6 @@ const DailyWordHuntSurvival: React.FC<DailyWordHuntSurvivalProps> = ({
     showQuitConfirm: state.showQuitConfirm,
     setShowQuitConfirm,
     onQuit,
-    quitStaysOnPage,
   });
 
   const {

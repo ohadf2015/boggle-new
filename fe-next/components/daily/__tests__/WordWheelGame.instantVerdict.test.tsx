@@ -132,23 +132,29 @@ describe('WordWheelGame — the verdict lands at release', () => {
     await waitFor(() => expect(onEffect).toHaveBeenCalledWith(expect.objectContaining({ type: 'wordValid' })));
   });
 
-  it('a word the loaded dictionary lacks is rejected at release, not after the server', async () => {
-    mountGame({ onQuickVerdict: () => false });
-    await drag(['C', 'A', 'B']);
-
-    expect(builder().dataset.state).toBe('rejected');
-    expect(q('built-letter-tile')).toHaveLength(0);
-    expect(q('found-word')).toHaveLength(0);
-  });
-
-  it('a community word the server later confirms is still credited', async () => {
+  it('a word the loaded dictionary lacks is checked, never refused, until the server answers', async () => {
     const server = deferred();
     mountGame({ onQuickVerdict: () => false, onValidateWord: vi.fn(() => server.promise) });
     await drag(['C', 'A', 'B']);
+
+    expect(builder().dataset.state).toBe('checking');
+    expect(q('word-feedback')).toHaveLength(0);
+    expect(q('built-letter-tile')).toHaveLength(0);
+
+    await act(async () => { server.resolve(false); });
+    expect(builder().dataset.state).toBe('rejected');
     expect(q('found-word')).toHaveLength(0);
+  });
+
+  it('a community word is credited without ever being refused', async () => {
+    const server = deferred();
+    mountGame({ onQuickVerdict: () => false, onValidateWord: vi.fn(() => server.promise) });
+    await drag(['C', 'A', 'B']);
+    expect(builder().dataset.state).toBe('checking');
 
     await act(async () => { server.resolve(true); });
     expect(q('found-word')).toHaveLength(1);
+    expect(builder().dataset.state).toBe('accepted');
   });
 
   it('with a cold dictionary the wheel clears at release and the next swipe is its own word', async () => {

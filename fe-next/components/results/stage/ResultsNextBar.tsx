@@ -57,6 +57,7 @@ export function ResultsNextBar({
       ref={barRef}
       className={`${position} bg-neo-navy px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2.5`}
       data-testid={testId}
+      data-results-next-bar
     >
       <span
         aria-hidden="true"

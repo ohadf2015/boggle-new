@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { MAX_PLAYERS_PER_ROOM } from '@/shared/constants/gameConstants';
 
 
@@ -141,21 +143,24 @@ export default async function MultiplayerWordGameOnlinePage({ params }: PageProp
         <section className="mb-12 flex flex-col gap-3 sm:flex-row sm:gap-4">
           <Link
             href={`/${validLocale}/multiplayer`}
-            className="rounded-neo border-4 border-neo-yellow bg-neo-yellow px-6 py-3 font-bold text-neo-navy shadow-hard transition-[box-shadow] hover:shadow-hard-lg sm:px-8 sm:py-4"
+            className={`${LINK_PENDING} rounded-neo border-4 border-neo-yellow bg-neo-yellow px-6 py-3 font-bold text-neo-navy shadow-hard transition-[box-shadow] hover:shadow-hard-lg sm:px-8 sm:py-4`}
           >
             Start Playing Multiplayer
+            <LinkPendingMark />
           </Link>
           <Link
             href={`/${validLocale}/quick-play`}
-            className="rounded-neo border-4 border-neo-cyan bg-transparent px-6 py-3 font-bold text-neo-cyan shadow-hard transition-[background-color] hover:bg-neo-cyan/10 sm:px-8 sm:py-4"
+            className={`${LINK_PENDING} rounded-neo border-4 border-neo-cyan bg-transparent px-6 py-3 font-bold text-neo-cyan shadow-hard transition-[background-color] hover:bg-neo-cyan/10 sm:px-8 sm:py-4`}
           >
             Try Singleplayer
+            <LinkPendingMark className="bg-neo-navy" />
           </Link>
           <Link
             href={`/${validLocale}/daily`}
-            className="rounded-neo border-4 border-neo-pink bg-transparent px-6 py-3 font-bold text-neo-pink shadow-hard transition-[background-color] hover:bg-neo-pink/10 sm:px-8 sm:py-4"
+            className={`${LINK_PENDING} rounded-neo border-4 border-neo-pink bg-transparent px-6 py-3 font-bold text-neo-pink shadow-hard transition-[background-color] hover:bg-neo-pink/10 sm:px-8 sm:py-4`}
           >
             Daily Challenge
+            <LinkPendingMark className="bg-neo-navy" />
           </Link>
         </section>
 

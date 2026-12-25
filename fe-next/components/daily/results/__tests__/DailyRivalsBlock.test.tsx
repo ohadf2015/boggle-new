@@ -20,7 +20,7 @@ const p = (name: string, rank: number, gap: number) => ({
 function serve(rivals: DailyRivals | null, total = 8) {
   getWithAuth.mockResolvedValue({ ok: true, json: async () => ({ data: [], total, ...(rivals ? { rivals } : {}) }) });
 }
-const mount = (justFinished: 'word-hunt' | 'connections' = 'word-hunt') => render(
+const mount = (justFinished: 'word-hunt' | 'word-wheel' | 'connections' = 'word-hunt') => render(
   <LanguageProvider initialLanguage="en"><DailyRivalsBlock justFinished={justFinished} /></LanguageProvider>,
 );
 
@@ -42,6 +42,17 @@ describe('DailyRivalsBlock', () => {
     expect(screen.getByTestId('daily-rivals-you')).toHaveTextContent(/3.*You.*500/);
     expect(screen.getByTestId('daily-rivals-gap')).toHaveTextContent('150 to pass');
     expect(screen.getAllByTestId('avatar')).toHaveLength(2);
+  });
+
+  it('after the wheel, says its places cover all daily games: the card above ranks the wheel alone', async () => {
+    const lead = { you: { rank: 1, total: 500 }, closest: { ...p('Yoni', 2, 150), above: false, tied: false }, passedBy: [] };
+    serve(lead, 5);
+    const { unmount } = mount('word-wheel');
+    expect(await screen.findByTestId('daily-rivals-group')).toHaveTextContent(/all of today's daily games/);
+    unmount();
+    mount('word-hunt');
+    await screen.findByTestId('daily-rivals');
+    expect(screen.queryByTestId('daily-rivals-group')).toBeNull();
   });
 
   it('who passed you heads the card', async () => {

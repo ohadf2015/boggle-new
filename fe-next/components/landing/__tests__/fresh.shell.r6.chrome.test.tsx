@@ -25,6 +25,7 @@ vi.mock('@/components/seo/HomepageContentSection', () => ({
   HomepageContentSection: () => <section data-testid="home-content" />,
 }));
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
     <a href={href} {...rest}>
       {children}

@@ -1,17 +1,19 @@
 import React from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { TrendingUp } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
 
-/** "You passed X" toasts, stacked under the HUD. */
-export default function WheelPassToasts({ t, toasts, reducedMotion }: {
+/** "You passed X" toasts. The caller places them where they clear the score track. */
+export default function WheelPassToasts({ t, toasts, reducedMotion, className }: {
   t: T;
   toasts: Array<{ id: number; name: string }>;
   reducedMotion: boolean;
+  className: string;
 }) {
   return (
-    <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center gap-1.5">
+    <div className={cn('absolute left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center gap-1.5', className)}>
       <AnimatePresence>
         {toasts.map((toast, i) => (
           <m.div

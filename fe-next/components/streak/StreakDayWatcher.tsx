@@ -55,9 +55,8 @@ export function StreakDayWatcher() {
       aria-live="polite"
       data-testid="streak-day-moment"
       onClick={() => setDays(null)}
-      style={{ top: 'calc(env(safe-area-inset-top, 0px) + 72px)' }}
-      className={`fixed left-1/2 z-[60] flex w-[min(92vw,360px)] -translate-x-1/2 items-center gap-3 rounded-neo border-[3px] border-neo-black bg-neo-navy-light px-3 py-2.5 text-start shadow-hard-lg ${
-        reducedEffects ? '' : 'animate-in zoom-in-90 slide-in-from-top-4 duration-300'
+      className={`fixed bottom-[calc(max(var(--bottom-stack-height,0px),var(--cookie-consent-height,0px))+12px)] [body:has([data-results-next-bar])_&]:bottom-[calc(var(--admob-banner-height,0px)+216px)] left-1/2 z-[60] flex w-[min(92vw,360px)] -translate-x-1/2 items-center gap-3 rounded-neo border-[3px] border-neo-black bg-neo-navy-light px-3 py-2.5 text-start shadow-hard-lg [body:has([data-testid=streak-saved-moment])_&]:mb-26 ${
+        reducedEffects ? '' : 'animate-in zoom-in-90 slide-in-from-bottom-4 duration-300'
       }`}
     >
       <StreakFlame days={days} size={52} animated={!reducedEffects} className="shrink-0" />

@@ -73,7 +73,13 @@ export default function HiddenAchievementListener() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: -24 }}
           transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-          className="fixed left-1/2 top-[max(4.5rem,env(safe-area-inset-top,1rem))] z-[60] -translate-x-1/2 pointer-events-auto"
+          className={cn(
+            'fixed left-1/2 top-[max(4.5rem,env(safe-area-inset-top,1rem))] z-[60] -translate-x-1/2 pointer-events-auto',
+            // The last word can unlock one: on results the top slot is the score, so it takes the streak note's slot.
+            'w-max max-w-[92vw] [body:has([data-results-next-bar],[data-results-primary])_&]:top-auto',
+            '[body:has([data-results-primary])_&]:bottom-[calc(max(var(--bottom-stack-height,0px),var(--cookie-consent-height,0px))+12px)]',
+            '[body:has([data-results-next-bar])_&]:bottom-[calc(var(--admob-banner-height,0px)+216px)]',
+          )}
           onClick={dismiss}
           role="status"
           aria-live="polite"

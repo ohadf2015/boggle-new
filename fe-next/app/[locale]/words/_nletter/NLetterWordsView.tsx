@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { defaultOgImages } from '@/lib/seo/defaultOgImage';
 import Link from 'next/link';
+import { LINK_PENDING } from '@/components/ui/linkPending';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
 import { InlineBannerAd } from '@/components/ads';
 import {
   getWordsByLength,
@@ -149,8 +151,9 @@ export async function NLetterWordsView({ locale, n }: { locale: string; n: WordL
           </p>
 
           <div className="mt-6">
-            <Link href={`/${locale}/quick-play`} data-press data-primary-cta className={PRIMARY_CTA}>
+            <Link href={`/${locale}/quick-play`} data-press data-primary-cta className={`${PRIMARY_CTA} ${LINK_PENDING}`}>
               Play Now →
+              <LinkPendingMark />
             </Link>
             <p className="mt-3 max-w-md text-sm text-neo-white/70">
               Put your vocabulary to the test — find these words on the grid under time pressure!

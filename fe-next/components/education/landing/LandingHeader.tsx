@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { QuickLanguageSwitcher } from '@/components/QuickLanguageSwitcher';
@@ -74,9 +76,10 @@ export function LandingHeader({ showStart = true, accessFrom }: { showStart?: bo
               href={accessHref}
               data-testid="landing-header-start"
               onClick={() => trackGrowthEvent('landing_cta_clicked', { cta: 'education_header_start' })}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-neo border-2 border-neo-cream/40 edu-sky:border-edu-line bg-transparent edu-sky:bg-transparent px-2.5 font-neo-display text-sm font-bold text-neo-white edu-sky:text-edu-ink transition-colors duration-150 hover:bg-neo-white/10 edu-sky:hover:bg-edu-ink/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan motion-reduce:transition-none sm:px-4"
+              className={`${LINK_PENDING} inline-flex min-h-11 items-center whitespace-nowrap rounded-neo border-2 border-neo-cream/40 edu-sky:border-edu-line bg-transparent edu-sky:bg-transparent px-2.5 font-neo-display text-sm font-bold text-neo-white edu-sky:text-edu-ink transition-colors duration-150 hover:bg-neo-white/10 edu-sky:hover:bg-edu-ink/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neo-cyan motion-reduce:transition-none sm:px-4`}
             >
               {t('eg2Land.header.start')}
+              <LinkPendingMark className="bg-neo-navy edu-sky:bg-edu-surface" />
             </Link>
           )}
         </div>

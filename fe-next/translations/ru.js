@@ -12796,6 +12796,7 @@ const ru = {
     "rivalsTomorrow": "Следующий шанс — завтрашний пазл",
     "rivalsAlone": "Пока в сегодняшней таблице больше никого",
     "rivalsRace": "Гонка дня",
+    "rivalsGroup": "Очки за все ежедневные игры сегодня, среди игроков, выбравших имя",
     "rivalsYou": "Ты",
     "rivalsToPass": "{points} до обгона",
     "rivalsLeadBy": "+{points} отрыв",

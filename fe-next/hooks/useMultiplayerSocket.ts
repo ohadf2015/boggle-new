@@ -327,11 +327,14 @@ export function useMultiplayerSocket(
       }
     });
 
-    listen('updateUsers', (data) => {
+    const onRoster: SocketListener = (data) => {
       if (data.users) {
         optionsRef.current.onUpdateUsers(data.users);
       }
-    });
+    };
+    listen('updateUsers', onRoster);
+    // A rename in the lobby is announced under its own name.
+    listen('playerListUpdate', onRoster);
 
     listen('activeRooms', (data) => {
       optionsRef.current.onActiveRooms(data.rooms || []);

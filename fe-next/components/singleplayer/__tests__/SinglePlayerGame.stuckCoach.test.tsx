@@ -8,6 +8,7 @@ vi.mock('@/components/practice/PracticeCoachTip', () => ({
   default: () => <div data-testid="practice-coach-tip" />,
 }));
 
+const { quitAsked } = vi.hoisted(() => ({ quitAsked: { value: false } }));
 vi.mock('../game', () => ({
   SinglePlayerShell: ({ soloChrome, soloMissions }: { soloChrome?: React.ReactNode; soloMissions?: unknown }) => (
     <div data-testid="layout-portrait">
@@ -51,7 +52,9 @@ vi.mock('../game', () => ({
     handleFinishPractice: vi.fn(),
     handleQuitRequest: vi.fn(),
     onQuit: vi.fn(),
-    showQuitConfirm: false,
+    showQuitConfirm: quitAsked.value,
+    quitConfirmMessage: 'lose it',
+    confirmQuit: vi.fn(),
     setShowQuitConfirm: vi.fn(),
     isLandscape: false,
     isDesktop: false,
@@ -137,6 +140,13 @@ describe('SinglePlayerGame stuck coach', () => {
     resetSelection();
     coachArgs.length = 0;
     coachVisible.value = false;
+    quitAsked.value = false;
+  });
+
+  it('shows the quit question when Exit or Back asked for it', () => {
+    quitAsked.value = true;
+    renderGame();
+    expect(screen.getByText('lose it')).toBeInTheDocument();
   });
 
   it('stays off while the first-round lesson is teaching, but dead time still counts', () => {

@@ -6,6 +6,7 @@ import { getBoggleForKidsContent } from '@/app/[locale]/education/boggle-for-kid
 import { getEslWordGamesLanding } from '@/app/[locale]/education/esl-word-games/landing';
 
 vi.mock('next/link', () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
     <a href={href} {...rest}>{children}</a>
   ),

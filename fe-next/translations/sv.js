@@ -11509,6 +11509,7 @@ const sv = {
     "rivalsTomorrow": "Nästa chans: morgondagens pussel",
     "rivalsAlone": "Du är ensam på dagens tavla än så länge",
     "rivalsRace": "Dagens race",
+    "rivalsGroup": "Poäng från alla dagens dagliga spel, bland spelare som valt ett namn",
     "rivalsYou": "Du",
     "rivalsToPass": "{points} till omkörning",
     "rivalsLeadBy": "+{points} i ledning",

@@ -3,6 +3,8 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ArrowRight, KeyRound, Languages, Laptop } from 'lucide-react';
 import { DirectionalIcon } from '@/components/ui/DirectionalIcon';
+import { LinkPendingMark } from '@/components/ui/LinkPendingMark';
+import { LINK_PENDING } from '@/components/ui/linkPending';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackLandingCtaClick } from '@/utils/growthTracking';
 import { locales } from '@/lib/i18n';
@@ -57,7 +59,7 @@ export function EducationHero({ setupPending = false }: { setupPending?: boolean
             <PressSurface
               asChild
               lip={6}
-              className={`group inline-flex min-h-14 items-center justify-center gap-3 text-balance rounded-neo py-2 border-3 border-neo-black bg-neo-lime px-6 text-lg font-black uppercase tracking-wide text-neo-navy ${FOCUS}`}
+              className={`group ${LINK_PENDING} inline-flex min-h-14 items-center justify-center gap-3 text-balance rounded-neo py-2 border-3 border-neo-black bg-neo-lime px-6 text-lg font-black uppercase tracking-wide text-neo-navy ${FOCUS}`}
             >
               <Link
                 href={`/${language}/education/access`}
@@ -67,6 +69,7 @@ export function EducationHero({ setupPending = false }: { setupPending?: boolean
               >
                 {t(setupPending ? 'eg2Land.hero.ctaFinishSetup' : 'eg2Land.hero.ctaPrimary')}
                 <DirectionalIcon icon={ArrowRight} className="size-6 shrink-0" />
+                <LinkPendingMark />
               </Link>
             </PressSurface>
             <Link
@@ -74,13 +77,14 @@ export function EducationHero({ setupPending = false }: { setupPending?: boolean
               data-testid="education-hero-join-cta"
               data-lc-cta="student_join"
               onClick={() => trackLandingCtaClick('education_hero_student_join')}
-              className={`inline-flex min-h-11 flex-wrap items-center justify-center gap-x-2 rounded-neo-sm px-2 font-neo-display lg:-mx-2 text-base font-black text-edu-ink hover:text-edu-cyan-ink ${PRESS}`}
+              className={`${LINK_PENDING} inline-flex min-h-11 flex-wrap items-center justify-center gap-x-2 rounded-neo-sm px-2 font-neo-display lg:-mx-2 text-base font-black text-edu-ink hover:text-edu-cyan-ink ${PRESS}`}
             >
               <span className="text-edu-ink/70">{t('eduPlans.hero.studentLead')}</span>
               <span className="inline-flex items-center gap-2 whitespace-nowrap">
                 <span className="underline decoration-2 underline-offset-4">{t('eduPlans.hero.studentJoin')}</span>
                 <DirectionalIcon icon={ArrowRight} className="size-4 shrink-0" />
               </span>
+              <LinkPendingMark className="bg-edu-page" />
             </Link>
           </div>
 
@@ -91,12 +95,13 @@ export function EducationHero({ setupPending = false }: { setupPending?: boolean
               data-testid="education-hero-pro-cta"
               data-lc-cta="pro_upgrade"
               onClick={() => trackLandingCtaClick('education_hero_pro')}
-              className="inline-flex min-h-11 items-center gap-2 rounded-neo-sm px-1 text-edu-ink hover:text-edu-yellow-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-cyan"
+              className={`${LINK_PENDING} inline-flex min-h-11 items-center gap-2 rounded-neo-sm px-1 text-edu-ink hover:text-edu-yellow-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-cyan`}
             >
               <LandingProPill label={t('eduPro.pill', 'Pro')} />
               <span className="underline decoration-2 underline-offset-4">
                 {t('eduPlans.hero.proLink', { price: PRO_COPY_PARAMS.price })}
               </span>
+              <LinkPendingMark className="bg-edu-page" />
             </Link>
           </div>
 
