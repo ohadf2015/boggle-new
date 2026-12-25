@@ -137,7 +137,7 @@ export const en: PrivacyContent = {
         items: [
           `Account, profile, and classroom data — until you or the classroom's teacher delete it, or you delete your account.`,
           `Guest accounts, made when someone joins a class without signing in: deleted automatically after 12 months without use, with their game and class records. Signed-in accounts are not deleted this way.`,
-          `Game statistics and leaderboard entries — kept while your account exists, and removed when it is deleted.`,
+          `Game statistics and leaderboard entries — kept while your account exists, and removed when it is deleted. Tables from past seasons keep the score without your name.`,
           `Redis session/game state — deleted automatically, typically within an hour of the game ending.`,
           `Google Classroom roster data (names, emails, user IDs) — never stored; held in memory only for the single grade-sync request, as described in "Google User Data".`,
           `Your Google Classroom access token — expires automatically after about an hour; we never store a refresh token.`,
