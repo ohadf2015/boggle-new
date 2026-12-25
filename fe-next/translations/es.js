@@ -11293,7 +11293,9 @@ const es = {
       "reward": "Caja de día perfecto: +{coins} monedas, +{xp} XP",
       "guestNudge": "Inicia sesión para abrir una caja de día perfecto de hasta {coins} monedas.",
       "keepPlaying": "Sigue jugando",
-      "keepPlayingHint": "Más partidas ahora. El diario nuevo, mañana."
+      "keepPlayingHint": "Más partidas ahora. El diario nuevo, mañana.",
+      "shopliGame": "Juega a Adivina el precio en Shopli",
+      "shopliNote": "Ves un producto y adivinas cuánto cuesta. Shopli es una web de compras nuestra y gana una pequeña comisión por las compras."
     },
     "adminBeta": "Beta",
     "replay": "Repetir",

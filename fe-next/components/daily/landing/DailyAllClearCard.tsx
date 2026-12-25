@@ -6,6 +6,7 @@ import { fireVictoryConfetti } from '@/utils/confettiUtils';
 import { triggerHaptic } from '@/utils/hapticFeedback';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TodayChestCard } from '../prize/TodayChestCard';
+import { ShopliGameLink } from './ShopliGameLink';
 
 const ALL_DONE = { wordWheel: true, wordHunt: true, connections: true };
 import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
@@ -85,6 +86,7 @@ export function DailyAllClearCard({ streak }: DailyAllClearCardProps) {
       <div data-testid="all-clear-boxes">
         <TodayChestCard progress={ALL_DONE} />
       </div>
+      <ShopliGameLink />
     </section>
   );
 }
