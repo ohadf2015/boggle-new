@@ -56,6 +56,9 @@ function LadderRow({ who, me }: { who: RowPerson; me?: boolean }) {
 
 /** Today's race against the closest rival, and the one move that can still pass them. */
 export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }) {
+  // The wheel's own card shows a place among wheel players right above this one.
+  const saysGroup = justFinished === 'word-wheel';
+  const minHeight = saysGroup ? 'min-h-[138px]' : 'min-h-[118px]';
   const { t, language } = useLanguage();
   const { user, profile } = useAuth();
   const played = useDailyPlayedStatus();
@@ -94,7 +97,7 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
   }, []);
 
   // Holds the card's height while it loads, so the next step below never jumps down.
-  if (pending) return <div data-testid="daily-rivals-pending" aria-hidden className={cn(CARD, 'min-h-[138px] border-neo-black')} />;
+  if (pending) return <div data-testid="daily-rivals-pending" aria-hidden className={cn(CARD, minHeight, 'border-neo-black')} />;
   if (!board?.rivals.you) return null;
   const { you, closest, passedBy } = board.rivals;
 
@@ -142,7 +145,7 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
     <section
       data-testid="daily-rivals"
       aria-label={t('daily.rivalsTitle')}
-      className={cn(CARD, 'flex min-h-[138px] flex-col justify-center', passer ? 'border-neo-pink' : 'border-neo-black')}
+      className={cn(CARD, minHeight, 'flex flex-col justify-center', passer ? 'border-neo-pink' : 'border-neo-black')}
     >
       <div className="mb-2 flex items-center gap-2">
         <p className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-black text-neo-white">
@@ -151,7 +154,9 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
         </p>
         <span className="shrink-0 rounded-full bg-neo-black px-2.5 py-0.5 text-xs font-black tabular-nums text-neo-cream">{rank}</span>
       </div>
-      <p data-testid="daily-rivals-group" className="-mt-1 mb-2 text-xs font-semibold text-neo-white/60">{t('daily.rivalsGroup')}</p>
+      {saysGroup && (
+        <p data-testid="daily-rivals-group" className="-mt-1 mb-2 text-xs font-semibold text-neo-white/60">{t('daily.rivalsGroup')}</p>
+      )}
       {passedBy.length > 1 && (
         <p className="-mt-1 mb-2 text-xs font-semibold text-neo-white/60">{t('daily.rivalsMorePassed', { n: passedBy.length - 1 })}</p>
       )}

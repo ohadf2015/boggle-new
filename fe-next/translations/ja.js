@@ -11177,7 +11177,7 @@ const ja = {
     "rivalsTomorrow": "次のチャンスは明日のパズル",
     "rivalsAlone": "今日のボードにはまだあなただけ",
     "rivalsRace": "今日のレース",
-    "rivalsGroup": "今日の全ゲームの合計点。名前を決めたプレイヤー内の順位です",
+    "rivalsGroup": "今日のデイリーゲーム全部の合計点。名前を決めたプレイヤー内の順位です",
     "rivalsYou": "あなた",
     "rivalsToPass": "あと{points}で逆転",
     "rivalsLeadBy": "{points}リード",

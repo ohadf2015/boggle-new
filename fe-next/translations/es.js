@@ -11315,7 +11315,7 @@ const es = {
     "rivalsTomorrow": "Próxima oportunidad: el reto de mañana",
     "rivalsAlone": "Por ahora nadie más está en la tabla de hoy",
     "rivalsRace": "La carrera de hoy",
-    "rivalsGroup": "Puntos de todos los juegos de hoy, entre quienes eligieron un nombre",
+    "rivalsGroup": "Puntos de todos los retos diarios de hoy, entre quienes eligieron un nombre",
     "rivalsYou": "Tú",
     "rivalsToPass": "{points} para pasar",
     "rivalsLeadBy": "+{points} de ventaja",

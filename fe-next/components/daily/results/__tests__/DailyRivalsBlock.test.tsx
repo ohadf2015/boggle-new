@@ -20,7 +20,7 @@ const p = (name: string, rank: number, gap: number) => ({
 function serve(rivals: DailyRivals | null, total = 8) {
   getWithAuth.mockResolvedValue({ ok: true, json: async () => ({ data: [], total, ...(rivals ? { rivals } : {}) }) });
 }
-const mount = (justFinished: 'word-hunt' | 'connections' = 'word-hunt') => render(
+const mount = (justFinished: 'word-hunt' | 'word-wheel' | 'connections' = 'word-hunt') => render(
   <LanguageProvider initialLanguage="en"><DailyRivalsBlock justFinished={justFinished} /></LanguageProvider>,
 );
 
@@ -44,10 +44,15 @@ describe('DailyRivalsBlock', () => {
     expect(screen.getAllByTestId('avatar')).toHaveLength(2);
   });
 
-  it('says its places cover all of today\'s games, since the page above ranks one game', async () => {
-    serve({ you: { rank: 1, total: 500 }, closest: { ...p('Yoni', 2, 150), above: false, tied: false }, passedBy: [] }, 5);
-    mount();
-    expect(await screen.findByTestId('daily-rivals-group')).toHaveTextContent(/all of today's games/);
+  it('after the wheel, says its places cover all daily games: the card above ranks the wheel alone', async () => {
+    const lead = { you: { rank: 1, total: 500 }, closest: { ...p('Yoni', 2, 150), above: false, tied: false }, passedBy: [] };
+    serve(lead, 5);
+    const { unmount } = mount('word-wheel');
+    expect(await screen.findByTestId('daily-rivals-group')).toHaveTextContent(/all of today's daily games/);
+    unmount();
+    mount('word-hunt');
+    await screen.findByTestId('daily-rivals');
+    expect(screen.queryByTestId('daily-rivals-group')).toBeNull();
   });
 
   it('who passed you heads the card', async () => {
@@ -122,10 +127,10 @@ describe('DailyRivalsBlock', () => {
     let answer: (v: unknown) => void = () => {};
     getWithAuth.mockReturnValue(new Promise((r) => { answer = r; }));
     mount();
-    expect(screen.getByTestId('daily-rivals-pending')).toHaveClass('min-h-[138px]');
+    expect(screen.getByTestId('daily-rivals-pending')).toHaveClass('min-h-[118px]');
     await waitFor(() => expect(getWithAuth).toHaveBeenCalled());
     await act(async () => answer({ ok: true, json: async () => ({ data: [], total: 3, rivals: { you: { rank: 2, total: 5 }, closest: { ...p('Yoni', 1, 9), above: true, tied: false }, passedBy: [] } }) }));
-    expect(await screen.findByTestId('daily-rivals', {}, { timeout: 5000 })).toHaveClass('min-h-[138px]');
+    expect(await screen.findByTestId('daily-rivals', {}, { timeout: 5000 })).toHaveClass('min-h-[118px]');
     expect(screen.getByTestId('daily-rivals')).toHaveTextContent('#2 of 3');
   });
 

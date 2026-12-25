@@ -48,6 +48,13 @@ describe('WordWheelReadyCard', () => {
     }
   });
 
+  it('Given the how-to is open, the rules also sit after PLAY: the taller card pushed them under the pinned button', () => {
+    render(<WordWheelReadyCard {...base} />);
+    fireEvent.click(screen.getByTestId('ready-howto-link'));
+    const play = screen.getByRole('button', { name: 'daily.play' });
+    expect(play.compareDocumentPosition(screen.getByTestId('ready-rules')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('names its place in the daily trail', () => {
     render(<WordWheelReadyCard {...base} />);
     expect(screen.getByTestId('ready-step').textContent).toContain('daily.journeyStepOf');

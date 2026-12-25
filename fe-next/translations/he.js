@@ -11298,7 +11298,7 @@ const he = {
     "rivalsTomorrow": "ההזדמנות הבאה: הפאזל של מחר",
     "rivalsAlone": "בינתיים אין עוד שחקנים בלוח של היום",
     "rivalsRace": "המרוץ של היום",
-    "rivalsGroup": "הניקוד מכל משחקי היום יחד, בין שחקנים שבחרו שם",
+    "rivalsGroup": "הניקוד מכל האתגרים היומיים של היום, בין שחקנים שבחרו שם",
     "rivalsYou": "אתם",
     "rivalsToPass": "{points} נק׳ כדי לעקוף",
     "rivalsLeadBy": "יתרון של {points}",
