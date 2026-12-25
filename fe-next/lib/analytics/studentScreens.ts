@@ -1,6 +1,6 @@
 import posthog from '@/lib/analytics/lazyPosthog';
 
-const STUDENT = /^\/(student|join|report|education\/(live|classroom-game|duels|classic-unplugged|unplugged-reteach|class-gap|class-win|miss-gap[^/]*))(\/|$)/;
+const STUDENT = /^\/(student|join|report|education\/(live|classroom-game|classroom-addon|duels|classic-unplugged|unplugged-reteach|class-gap|class-win|miss-gap[^/]*))(\/|$)/;
 
 /** Screens a student or parent uses. A class game in the multiplayer room carries `classroom=true`. */
 export function isStudentScreen(pathname: string, search = ''): boolean {

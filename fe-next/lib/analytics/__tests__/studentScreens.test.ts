@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const setConfig = vi.hoisted(() => vi.fn());
@@ -8,8 +9,15 @@ import { isStudentScreen, recordingStopped, stopRecording } from '../studentScre
 describe('student screens are never recorded', () => {
   beforeEach(() => { document.documentElement.className = ''; setConfig.mockClear(); });
 
-  it.each(['/en/student', '/he/student/practice', '/join/AB12', '/ru/report/tok', '/en/education/live', '/education/duels/1'])('%s is a student screen', (p) => {
+  it.each(['/en/student', '/he/student/practice', '/join/AB12', '/ru/report/tok', '/en/education/live', '/education/duels/1', '/en/education/classroom-addon/attachment'])('%s is a student screen', (p) => {
     expect(isStudentScreen(p)).toBe(true);
+  });
+
+  it('covers every private education screen', () => {
+    const inner = /education\\\/\(([^$]+)\)\)\(/.exec(readFileSync('components/analytics/RecordingMask.tsx', 'utf8'));
+    const routes = (inner?.[1] ?? '').replace(/\[\^\/\]\*/g, '-x').split('|');
+    expect(routes.length).toBeGreaterThan(5);
+    for (const r of routes) expect(isStudentScreen(`/en/education/${r}`), r).toBe(true);
   });
 
   it('tells a class game from an arcade room', () => {

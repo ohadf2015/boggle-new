@@ -178,8 +178,8 @@ export function useMpPageState() {
   // flips).
   const classroomContext = resolveClassroomContext({ urlClassroom: isClassroomMode, recordStatus: liveClassroomGameStatus });
 
-  // A class code typed into the arcade lobby has no URL flag, so recording ends here.
-  useEffect(() => { if (classroomContext === 'classroom') stopRecording(); }, [classroomContext]);
+  // A class code typed into the arcade lobby has no URL flag. A failed lookup may hide a class, so it stops recording too.
+  useEffect(() => { if (classroomContext === 'classroom' || liveClassroomGameStatus === 'error') stopRecording(); }, [classroomContext, liveClassroomGameStatus]);
 
   // Ad gates read the URL, which misses a class code typed into the arcade lobby.
   const adFree = classroomContext !== 'arcade';

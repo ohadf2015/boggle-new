@@ -125,7 +125,7 @@
       "name": "Do you sell student data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. We never sell or share student data. Parent/FERPA-compliant. Full privacy policy available."
+        "text": "No. We never sell student data or use it for ads. Our student data page at /education/student-data lists what we store and which services help run the app."
       }
     },
     {

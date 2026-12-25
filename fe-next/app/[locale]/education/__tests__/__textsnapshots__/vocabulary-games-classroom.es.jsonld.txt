@@ -125,7 +125,7 @@
       "name": "¿Venden datos de estudiantes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Nunca. Cumplimos con FERPA. Privacidad total garantizada."
+        "text": "No. Nunca vendemos datos de alumnos ni los usamos para publicidad. La página /education/student-data (en inglés) detalla qué guardamos y qué servicios usamos."
       }
     },
     {
