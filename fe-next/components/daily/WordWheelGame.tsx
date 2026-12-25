@@ -394,10 +394,12 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
         {hud}
         {liveSlot}
         {ladder}
-        {!inShell && <div className="w-full shell:hidden">{foundWords}</div>}
+        {/* A pass covers the found words for a moment, never the score track it is about. */}
+        <div className="relative w-full shell:-mt-4">
+          {!inShell && <div className="shell:hidden">{foundWords}</div>}
+          {showRivalLayer && <WheelPassToasts t={t} toasts={passToasts} reducedMotion={prefersReducedMotion} className="top-0.5 shell:top-2" />}
+        </div>
       </div>
-
-      {showRivalLayer && <WheelPassToasts t={t} toasts={passToasts} reducedMotion={prefersReducedMotion} />}
 
       {/* Word line + wheel + actions centre together in the leftover height. */}
       <div className="@container/wheel [container-type:size] flex-1 basis-0 flex flex-col items-center justify-center w-full min-h-0 gap-2 py-1 short:gap-0.5 short:py-0" data-testid="wheel-cluster">

@@ -121,29 +121,7 @@ export default function WordWheelReadyCard({
           {t('wordWheel.timeLimit')}
         </p>
 
-        <p data-testid="ready-length-tip" className="mt-2 px-5 text-center text-sm font-black text-neo-lime">
-          {t('wordWheel.longerWordsTip', { short: scoreForLength(3), long: scoreForLength(7) })}
-        </p>
-        {bonuses && (
-          <p data-testid="ready-combo-tip" className="mt-1 px-5 text-center text-xs font-semibold text-neo-white/75">
-            {t('wordWheel.comboTip')}
-          </p>
-        )}
-        {goldLetter && (
-          <p data-testid="ready-gold-tip" className="mt-1 px-5 text-center text-xs font-semibold text-neo-yellow">
-            <FireGlyph className="me-1" />
-            {t('wordWheel.goldTip')}
-          </p>
-        )}
-
-        {streakDays >= 1 && (
-          <p data-testid="ready-streak" className="mt-3 flex items-center justify-center gap-1.5 text-neo-orange font-neo-display font-black text-sm uppercase tracking-wide">
-            <StreakFlame days={streakDays} size={16} />
-            {t('wordWheel.results.streakChip', { count: streakDays })}
-          </p>
-        )}
-
-        <div className="sticky bottom-0 z-10 rounded-b-neo bg-neo-navy-light px-5 pb-4 pt-3">
+        <div className="sticky bottom-0 z-10 bg-neo-navy-light px-5 pb-4 pt-3">
           <m.button
             type="button"
             onClick={onPlay}
@@ -170,6 +148,31 @@ export default function WordWheelReadyCard({
               </a>
             )}
           </div>
+        </div>
+
+        {/* Below Play: a short phone cut these lines in half behind it. */}
+        <div className="pb-5">
+          <p data-testid="ready-length-tip" className="px-5 text-center text-sm font-black text-neo-lime">
+            {t('wordWheel.longerWordsTip', { short: scoreForLength(3), long: scoreForLength(7) })}
+          </p>
+          {bonuses && (
+            <p data-testid="ready-combo-tip" className="mt-1 px-5 text-center text-xs font-semibold text-neo-white/75">
+              {t('wordWheel.comboTip')}
+            </p>
+          )}
+          {goldLetter && (
+            <p data-testid="ready-gold-tip" className="mt-1 px-5 text-center text-xs font-semibold text-neo-yellow">
+              <FireGlyph className="me-1" />
+              {t('wordWheel.goldTip')}
+            </p>
+          )}
+
+          {streakDays >= 1 && (
+            <p data-testid="ready-streak" className="mt-3 flex items-center justify-center gap-1.5 text-neo-orange font-neo-display font-black text-sm uppercase tracking-wide">
+              <StreakFlame days={streakDays} size={16} />
+              {t('wordWheel.results.streakChip', { count: streakDays })}
+            </p>
+          )}
         </div>
       </section>
 

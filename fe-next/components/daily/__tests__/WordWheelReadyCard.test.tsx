@@ -40,6 +40,14 @@ describe('WordWheelReadyCard', () => {
     expect(footer.closest('section')!.className).not.toContain('overflow-hidden');
   });
 
+  it('puts the scoring tips after PLAY, so the pinned button cannot cut them in half', () => {
+    render(<WordWheelReadyCard {...base} bonuses goldLetter="W" streakDays={3} />);
+    const play = screen.getByRole('button', { name: 'daily.play' });
+    for (const id of ['ready-length-tip', 'ready-combo-tip', 'ready-gold-tip', 'ready-streak']) {
+      expect(play.compareDocumentPosition(screen.getByTestId(id)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
   it('names its place in the daily trail', () => {
     render(<WordWheelReadyCard {...base} />);
     expect(screen.getByTestId('ready-step').textContent).toContain('daily.journeyStepOf');

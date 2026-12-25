@@ -8,7 +8,7 @@
  * WRONG cohort for a quick round — different puzzle, different duration.
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('@/utils/growthTracking', () => ({
@@ -112,6 +112,14 @@ describe('WordWheelGame — caller-supplied rivals', () => {
   it('still hides the rival when hideCompetitive is set and no rivals are supplied', () => {
     renderGame({ hideCompetitive: true, practice: true });
     expect(screen.queryByTestId('rival-marker')).toBeNull();
+  });
+
+  it('announces a pass over the found words, not over the score track', async () => {
+    renderGame({ rivals: [{ ...rivals[0], score: 1 }, rivals[1]] });
+    for (const l of ['C', 'A', 'B']) fireEvent.click(document.querySelector(`[data-wheel-letter="${l}"]`)!);
+    await act(async () => { fireEvent.click(screen.getByTestId('inline-submit-chip')); });
+    const toast = await screen.findByText(/passedPlayer|passed/i);
+    expect(toast.closest('.absolute')!.parentElement).toContainElement(screen.getByTestId('found-words-slot'));
   });
 
   it('skips the daily fetch when rivals are supplied in competitive mode too', () => {
