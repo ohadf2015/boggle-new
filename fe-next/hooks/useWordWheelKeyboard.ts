@@ -11,6 +11,8 @@ interface UseWordWheelKeyboardParams {
   handleSubmit: () => void;
   handleClear: () => void;
   setBuiltLetters: React.Dispatch<React.SetStateAction<BuiltLetter[]>>;
+  /** A word already sent is still on the line: typing one of its letters starts a new word. */
+  isSent?: () => boolean;
   gameOver: boolean;
   /** False while a dialog or the entrance covers the board. */
   active?: boolean;
@@ -30,10 +32,10 @@ const normalizeKey = (key: string) => key.toUpperCase();
 export function useWordWheelKeyboard({
   centerLetter, outerLetters, usedIndices,
   handleSubmit, handleClear, setBuiltLetters,
-  gameOver, active = true, playTileSelectSound, playButtonClickSound,
+  isSent, gameOver, active = true, playTileSelectSound, playButtonClickSound,
 }: UseWordWheelKeyboardParams) {
-  const refs = useRef({ handleSubmit, handleClear, usedIndices, outerLetters, gameOver, active });
-  refs.current = { handleSubmit, handleClear, usedIndices, outerLetters, gameOver, active };
+  const refs = useRef({ handleSubmit, handleClear, usedIndices, outerLetters, isSent, gameOver, active });
+  refs.current = { handleSubmit, handleClear, usedIndices, outerLetters, isSent, gameOver, active };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -62,6 +64,11 @@ export function useWordWheelKeyboard({
           return;
         }
       }
+      if (!refs.current.isSent?.()) return;
+      const again = normalizedCenter === normalized ? -1 : outer.findIndex(l => normalizeKey(l) === normalized);
+      if (again === -1 && normalizedCenter !== normalized) return;
+      setBuiltLetters([{ letter: again === -1 ? centerLetter : outer[again], wheelIndex: again }]);
+      playTileSelectSound();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);

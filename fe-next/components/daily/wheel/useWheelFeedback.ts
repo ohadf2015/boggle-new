@@ -83,6 +83,8 @@ export function useWheelFeedback({ builtLettersRef, setBuiltLetters, fireFx, can
       setBuiltLetters([]);
     } else if (clear === 'later') {
       timers.set('autoReset', () => {
+        // The answer can land after the player has moved on to the next word.
+        if (builtLettersRef.current !== letters) return;
         builtLettersRef.current = [];
         setBuiltLetters([]);
       }, holdMs);

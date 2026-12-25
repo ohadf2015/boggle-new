@@ -29,23 +29,21 @@ interface UseWordWheelSubmitArgs {
 }
 
 /**
- * Turns the word on the wheel into a verdict. A loaded dictionary answers at release, so the score,
- * the found list and the cleared trail all land in the same frame; only a cold dictionary waits on
- * the network, and a swipe never waits on it: the wheel clears and the word rides as `pendingWord`.
+ * Turns the word on the wheel into a verdict. A word the loaded dictionary knows scores at release, so
+ * the score, the found list and the cleared trail all land in the same frame. Any other word rides as
+ * `pendingWord` until the server answers: it alone knows the community words, so a miss here is not a refusal.
  */
 export function useWordWheelSubmit({
   puzzle, builtLettersRef, setBuiltLetters, wordsFoundRef, gameOverRef, lastSubmitWasDragRef,
   onValidateWord, onQuickVerdict, accept, reject, hold, drop,
 }: UseWordWheelSubmitArgs) {
   const [pendingWord, setPendingWord] = useState<string | null>(null);
-  const [isValidating, setIsValidating] = useState(false);
   const inFlightRef = useRef<Set<string>>(new Set());
-  const tapBlockRef = useRef(false);
 
   const handleSubmit = useCallback(() => {
     const spelled = builtLettersRef.current;
     const word = spelled.map(bl => bl.letter).join('').toUpperCase();
-    if (tapBlockRef.current || word.length === 0 || gameOverRef.current) return;
+    if (word.length === 0 || gameOverRef.current) return;
     if (inFlightRef.current.has(word)) return;
     const byDrag = lastSubmitWasDragRef.current;
     lastSubmitWasDragRef.current = false;
@@ -75,48 +73,36 @@ export function useWordWheelSubmit({
     if (quick === true) return accept(word, spelled);
     inFlightRef.current.add(word);
 
-    if (quick === false) {
-      reject({ reason: 'not-a-word' }, clear, spelled, 'invalid');
-      // Community-validated words live only on the server; credit them late rather than never.
-      void onValidateWord(word).then(credit, () => null).finally(settle);
-      return;
-    }
+    // Offline the loaded list is the best answer there is.
+    const check = () => onValidateWord(word).catch(() => null).then((ok) => credit(ok ?? (quick === false ? false : null)));
 
     hold?.({ indices: spelled.map(bl => bl.wheelIndex), letters: spelled.map(bl => bl.letter) });
+    setPendingWord(word);
     if (byDrag) {
       builtLettersRef.current = [];
       setBuiltLetters([]);
-      setPendingWord(word);
-      void onValidateWord(word)
-        .then(credit, () => null)
-        .then((ok) => {
-          // Put an unchecked swipe back on the line so retrying is one tap.
-          if (ok === null && builtLettersRef.current.length === 0 && !gameOverRef.current) {
-            builtLettersRef.current = spelled;
-            setBuiltLetters(spelled);
-          }
-          verdictFailed(ok, 'keep');
-        })
-        .finally(() => {
-          settle();
-          drop?.();
-          setPendingWord(cur => (cur === word ? null : cur));
-        });
-      return;
     }
-
-    tapBlockRef.current = true;
-    setIsValidating(true);
-    void onValidateWord(word)
-      .then(credit, () => null)
-      .then((ok) => verdictFailed(ok, clear))
+    void check()
+      .then((ok) => {
+        // Letters tapped on during the check belong to the next word.
+        const line = builtLettersRef.current;
+        if (ok !== null && line.length > spelled.length && spelled.every((bl, i) => bl === line[i])) {
+          builtLettersRef.current = line.slice(spelled.length);
+          setBuiltLetters(builtLettersRef.current);
+        }
+        // Put an unchecked swipe back on the line so retrying is one tap.
+        if (byDrag && ok === null && builtLettersRef.current.length === 0 && !gameOverRef.current) {
+          builtLettersRef.current = spelled;
+          setBuiltLetters(spelled);
+        }
+        verdictFailed(ok, byDrag ? 'keep' : clear);
+      })
       .finally(() => {
         settle();
         drop?.();
-        tapBlockRef.current = false;
-        setIsValidating(false);
+        setPendingWord(cur => (cur === word ? null : cur));
       });
   }, [puzzle, builtLettersRef, setBuiltLetters, wordsFoundRef, gameOverRef, lastSubmitWasDragRef, onValidateWord, onQuickVerdict, accept, reject, hold, drop]);
 
-  return { handleSubmit, pendingWord, isValidating };
+  return { handleSubmit, pendingWord };
 }

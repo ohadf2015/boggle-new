@@ -85,6 +85,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
 
   // Built word: array of { letter, wheelIndex } — wheelIndex: -1 = center
   const [builtLetters, setBuiltLetters] = useState<Array<{ letter: string; wheelIndex: number }>>([]);
+  const [sent, setSent] = useState<Array<{ letter: string; wheelIndex: number }> | null>(null);
   const [wordsFound, setWordsFound] = useState<string[]>(() => initialWords ?? []);
   const [score, setScore] = useState(initialScore);
   const outerLetters = puzzle.outerLetters;
@@ -148,9 +149,9 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
     builtLettersRef, usedIndices, draggingRef, pointerPosRef, pendingLetter, setPendingLetter,
     holdActiveIndex, holdPointerDown, holdPointerEnd,
     handleLetterPress, handlePointerDown, handlePointerMove, handlePointerUp,
-    handleRemoveLetter, handleClear, handleBackspace,
+    handleRemoveLetter, handleClear, handleBackspace, isSent,
   } = useWheelLetterInput({
-    builtLetters, setBuiltLetters, gameOverRef, handleSubmitRef, lastSubmitWasDragRef, gameContainerRef,
+    builtLetters, setBuiltLetters, sent, gameOverRef, handleSubmitRef, lastSubmitWasDragRef, gameContainerRef,
     cancelIdleSubmit, onActivity: dragHint.markActivity, onEffect, playTileSelectSound, playButtonClickSound,
   });
 
@@ -292,6 +293,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
     const cx = gameContainerRef.current ? gameContainerRef.current.getBoundingClientRect().width / 2 : 200;
     const word = spelled.map(bl => bl.letter).join('');
     const spoken = verdicts.reject(word, v.reason, v.params);
+    setSent(clear === 'later' ? spelled : null);
     showRejection(spoken.message, kind, clear, spelled, spoken.durationMs);
     emitWheelVerdict(kind, word);
     if (kind === 'invalid') breakCombo();
@@ -310,11 +312,13 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
     }
   };
 
-  const { handleSubmit, pendingWord, isValidating } = useWordWheelSubmit({
+  const { handleSubmit, pendingWord } = useWordWheelSubmit({
     puzzle, builtLettersRef, setBuiltLetters, wordsFoundRef, gameOverRef, lastSubmitWasDragRef,
     onValidateWord, onQuickVerdict, accept: acceptWord, reject: rejectWord,
-    hold: (r) => flushSync(() => holdRelease(r)), drop: dropRelease,
+    hold: (r) => flushSync(() => { holdRelease(r); setSent(builtLettersRef.current); }), drop: dropRelease,
   });
+
+  const isValidating = pendingWord !== null && builtWord.toUpperCase() === pendingWord;
 
   // Keep submit ref fresh so double-tap handler (created earlier) can reach the latest closure.
   useEffect(() => { handleSubmitRef.current = handleSubmit; }, [handleSubmit]);
@@ -322,7 +326,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
   // ── Keyboard input ──
   useWordWheelKeyboard({
     centerLetter: puzzle.centerLetter, outerLetters, usedIndices,
-    handleSubmit, handleClear, setBuiltLetters,
+    handleSubmit, handleClear, setBuiltLetters, isSent,
     gameOver: gameOverRef.current, active: !paused, playTileSelectSound, playButtonClickSound,
   });
 
@@ -409,6 +413,7 @@ const WordWheelGame: React.FC<WordWheelGameProps> = ({
         pendingWord={pendingWord}
         shake={wordBuilderShake}
         feedback={feedback}
+        refused={builtLetters === sent}
         acceptedWord={lastFoundWord}
         acceptedPoints={lastWordScore?.points ?? null}
         acceptedMultiplier={lastWordScore?.multiplier ?? null}
