@@ -137,7 +137,7 @@ export const sv: PrivacyContent = {
         items: [
           `Konto-, profil- och klassrumsdata – tills du eller klassrummets lärare raderar den, eller du raderar ditt konto.`,
           `Gästkonton, som skapas när någon går med i en klass utan att logga in – raderas automatiskt efter 12 månader utan användning, tillsammans med spel- och klassdata. Konton med inloggning raderas inte på det sättet.`,
-          `Spelstatistik och topplisteposter – behålls så länge ditt konto finns och tas bort när det raderas.`,
+          `Spelstatistik och topplisteposter – behålls så länge ditt konto finns och tas bort när det raderas. Tabeller från tidigare säsonger behåller poängen utan ditt namn.`,
           `Redis sessions-/speltillstånd – raderas automatiskt, vanligtvis inom en timme efter att spelet avslutats.`,
           `Elevlistedata från Google Classroom (namn, e-post, användar-id) – lagras aldrig; hålls endast i minnet under den enskilda betygssynkroniseringsbegäran, enligt "Google-användardata".`,
           `Din Google Classroom-åtkomsttoken – upphör automatiskt efter ungefär en timme; vi lagrar aldrig en refreshtoken.`,

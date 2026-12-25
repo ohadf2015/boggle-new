@@ -137,7 +137,7 @@ export const es: PrivacyContent = {
         items: [
           `Datos de cuenta, perfil y aula: hasta que tú, o el docente del aula, los elimines, o hasta que elimines tu cuenta.`,
           `Cuentas de invitado, creadas cuando alguien entra en una clase sin iniciar sesión: se eliminan automáticamente tras 12 meses sin uso, junto con sus registros de juego y de clase. Las cuentas con inicio de sesión no se eliminan así.`,
-          `Estadísticas de partidas y entradas en las clasificaciones: se conservan mientras exista tu cuenta y se eliminan cuando esta se elimina.`,
+          `Estadísticas de partidas y entradas en las clasificaciones: se conservan mientras exista tu cuenta y se eliminan cuando esta se elimina. Las tablas de temporadas pasadas conservan la puntuación sin tu nombre.`,
           `Estado de sesión/partida en Redis: se elimina automáticamente, normalmente dentro de la hora siguiente a que termine la partida.`,
           `Datos de la lista de alumnos de Google Classroom (nombres, correos, identificadores de usuario): nunca se almacenan; se mantienen en memoria solo durante la única solicitud de sincronización de calificaciones, como se describe en "Datos de usuario de Google".`,
           `Tu token de acceso de Google Classroom: caduca automáticamente al cabo de aproximadamente una hora; nunca almacenamos un token de actualización.`,
