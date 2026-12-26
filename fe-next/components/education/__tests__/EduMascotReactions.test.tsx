@@ -37,7 +37,7 @@ describe('EduMascotReactions', () => {
     const pop = screen.getByTestId('edu-mascot-reaction');
     expect(pop.getAttribute('data-state')).toBe('cheer');
     expect(screen.getByTestId('edu-mascot-success')).toBeTruthy();
-    expect(trackGrowthEvent).toHaveBeenCalledWith('mascot_reaction_shown', { state: 'cheer', mode: 'edu-duel' });
+    expect(trackGrowthEvent).toHaveBeenCalledWith('mascot_reaction_shown', { state: 'cheer', mode: 'edu-duel' }, { posthogGrowth: false });
     expect(trackGrowthEvent).toHaveBeenCalledTimes(1);
   });
 

@@ -38,12 +38,19 @@ describe('posthogBeforeSend — by-design rage clicks', () => {
     expect(out?.event).toBe('$rageclick');
   });
 
-  it('does not relabel a click just because the marker is on the page', () => {
-    const out = posthogBeforeSend({
-      event: '$autocapture',
-      properties: { $elements: [{ 'attr__data-feedback-ignore-rage': 'true' }] },
-    });
-    expect(out?.event).toBe('$autocapture');
+});
+
+describe('posthogBeforeSend — letter taps', () => {
+  it.each(['', 'true'])('drops an autocaptured tap on a surface marked "%s"', (value) => {
+    expect(posthogBeforeSend({ event: '$autocapture', properties: { $elements: [{ tag_name: 'span' }, { tag_name: 'button', 'attr__data-feedback-ignore-rage': value }] } })).toBeNull();
+    expect(posthogBeforeSend({ event: '$autocapture', properties: { $elements_chain: `span:text="A";button:attr__data-feedback-ignore-rage="${value}"nth-child="2"` } })).toBeNull();
+  });
+
+  it('keeps every other click', () => {
+    const click = { event: '$autocapture', properties: { $elements: [{ tag_name: 'a', attr__class: 'cta' }, null] } };
+    expect(posthogBeforeSend(click)?.event).toBe('$autocapture');
+    expect(posthogBeforeSend({ event: '$autocapture', properties: { $elements_chain: 'a.cta:nth-child="1"' } })?.event).toBe('$autocapture');
+    expect(posthogBeforeSend({ event: '$autocapture' })?.event).toBe('$autocapture');
   });
 });
 

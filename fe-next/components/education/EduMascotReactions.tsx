@@ -85,7 +85,7 @@ export function EduMascotReactions({ mode, comboLevel = 0, placement = 'phone' }
 
   const show = mascot.visible && pref.enabled && !reduced && !(calm && PRESSURE_STATES.has(mascot.state));
   useEffect(() => {
-    if (show) trackGrowthEvent('mascot_reaction_shown', { state: mascot.state, mode });
+    if (show) trackGrowthEvent('mascot_reaction_shown', { state: mascot.state, mode }, { posthogGrowth: false });
   }, [show, mascot.state, mode]);
 
   const stage = placement === 'stage';
