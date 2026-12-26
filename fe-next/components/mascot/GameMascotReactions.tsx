@@ -135,7 +135,7 @@ function MascotReactions({
   const show = reacting || (persistent && allowed && !gag);
   const pose = reacting ? mascot.state : 'idle';
   useEffect(() => {
-    if (reacting) trackGrowthEvent('mascot_reaction_shown', { state: mascot.state, mode });
+    if (reacting) trackGrowthEvent('mascot_reaction_shown', { state: mascot.state, mode }, { posthogGrowth: false });
   }, [reacting, mascot.state, mode]);
 
   const lastVoicedAt = useRef(0);

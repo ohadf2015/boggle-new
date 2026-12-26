@@ -29,7 +29,7 @@ describe('GameMascotReactions', () => {
     render(<GameMascotReactions mode="classic" comboLevel={0} />);
     act(() => emitMascotEvent({ kind: 'word-submitted', wordLength: 6, gemLetterUsed: false }));
     expect(screen.getByTestId('blast-mascot-hud').getAttribute('data-state')).toBe('wow');
-    expect(trackGrowthEvent).toHaveBeenCalledWith('mascot_reaction_shown', { state: 'wow', mode: 'classic' });
+    expect(trackGrowthEvent).toHaveBeenCalledWith('mascot_reaction_shown', { state: 'wow', mode: 'classic' }, { posthogGrowth: false });
     expect(trackGrowthEvent).toHaveBeenCalledTimes(1);
   });
 
