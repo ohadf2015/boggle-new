@@ -66,6 +66,15 @@ export function WheelLanding({ locale, hero, steps, stepsHeading, faqHeading, fa
                 .
               </p>
             )}
+            {locale === 'he' && (
+              <p className="mt-3">
+                סיימתם את הגלגל של היום? יש עוד משחקי מילים לשחק לבד, למי שמחפש{' '}
+                <Link href="/he/hebrew-multiplayer-word-game" className="font-bold underline decoration-2 underline-offset-4">
+                  שבץ נא ליחיד
+                </Link>
+                .
+              </p>
+            )}
           </>
         }
         actions={<LandingButton href={playHref}>{finalCta.button}</LandingButton>}

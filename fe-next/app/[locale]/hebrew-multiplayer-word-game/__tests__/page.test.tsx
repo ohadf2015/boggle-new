@@ -24,6 +24,13 @@ describe('/he/hebrew-multiplayer-word-game', () => {
     expect(hrefs).not.toContain('/he/lexiclash-vs-scrabble');
   });
 
+  it('answers the solo search with the games that can be played alone', async () => {
+    const { container } = await renderPage();
+    const heading = [...container.querySelectorAll('h2')].find((h) => h.textContent?.includes('שבץ נא ליחיד'));
+    const hrefs = [...(heading?.closest('section')?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/he/quick-play', '/he/daily']);
+  });
+
   it('keeps the FAQ JSON-LD in step with the visible FAQ', async () => {
     const { container } = await renderPage();
     const ld = [...container.querySelectorAll('script[type="application/ld+json"]')]

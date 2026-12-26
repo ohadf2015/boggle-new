@@ -230,6 +230,25 @@ export default async function HebrewMultiplayerWordGamePage({ params }: PageProp
         </Prose>
       </Section>
 
+      <Section title="שבץ נא ליחיד: מה משחקים כשאין יריב">
+        <Prose>
+          <p>
+            לשבץ נא רגיל צריך לפחות שני שחקנים. לוח שבץ נא אין אצלנו, אבל יש שני משחקי מילים בעברית שאפשר לשחק
+            לבד, ישר בדפדפן ובלי להירשם:
+          </p>
+          <ul className="list-disc space-y-2 ps-6">
+            <li>
+              <Link href={`/${locale}/quick-play`}>סיבוב מהיר לבד</Link>: לוח אותיות אחד ו-60 שניות. מחברים אותיות
+              סמוכות למילים, מנסים להגיע לניקוד היעד של הלוח, ומתחרים בשלושה יריבים שהמחשב מריץ.
+            </li>
+            <li>
+              <Link href={`/${locale}/daily`}>האתגר היומי</Link>: חידה חדשה כל יום, אותה חידה לכולם. משחקים לבד
+              ורואים בטבלה איך הלך לאחרים.
+            </li>
+          </ul>
+        </Prose>
+      </Section>
+
       <TileGrid
         items={[
           { href: `/${locale}/multiplayer`, title: 'התחילו לשחק ←', tone: 'yellow' },

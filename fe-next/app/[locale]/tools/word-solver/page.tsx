@@ -174,6 +174,14 @@ export default async function WordSolverPage({ params }: PageParams) {
               </p>
             </Prose>
           )}
+          {locale === 'he' && (
+            <Prose>
+              <p>
+                מצאתם את המילים ובא לכם לשחק? ריכזנו כמה אפשרויות במקום{' '}
+                <Link href="/he/hebrew-multiplayer-word-game">שבץ נא ליחיד</Link>, בחינם ובלי להירשם.
+              </p>
+            </Prose>
+          )}
           <GuidesCalloutLink locale={locale} />
         </div>
       </WordSolverPageClient>
