@@ -1,13 +1,11 @@
 /**
- * HomePageClient — new-user room-invite auto-opens FTUE.
+ * HomePageClient — a room invite goes straight to the room, for new users too.
  *
- * Regression: commit 69d360bb6 ("landing-first UX", 2026-05-08) parked new
- * users on LandingView; 1d1cb7d53 restored auto-FTUE for `?next=` but NOT for
- * room invites. Result: invited first-time players landed on the marketing page
- * with no name/avatar prompt and never reached the room (PostHog: 114 invitees,
- * 0 invite_tutorial_started for 3 weeks). A pending room invite must drop the
- * new user straight into OnboardingFlow (which runs the invite-aware flow), the
- * same way `?next=` does.
+ * LandingView replaces the route with /multiplayer?room= on mount. PageClient
+ * used to open OnboardingFlow in the same moment, so an invited friend saw the
+ * language step flash for half a second before the room, and every invite was
+ * counted as an onboarding started and never completed. The invite must stay
+ * saved, and the page must show the connecting spinner while the route changes.
  */
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -51,7 +49,7 @@ vi.mock('@/utils/growthTracking', () => ({
   trackOnboardingOpenRequested: vi.fn(),
 }));
 
-describe('HomePageClient new-user room invite', () => {
+describe('HomePageClient room invite', () => {
   beforeEach(() => {
     pushMock.mockClear();
     replaceMock.mockClear();
@@ -63,19 +61,19 @@ describe('HomePageClient new-user room invite', () => {
     });
   });
 
-  it('auto-opens FTUE for a new user who arrives via a room invite link', () => {
+  it('shows the connecting spinner, not onboarding, to a new user with a room invite', () => {
     render(<HomePageClient />);
-    expect(screen.getByTestId('onboarding-flow')).toBeInTheDocument();
-    // LandingView stays mounted beneath the opaque FTUE overlay (CLS fix).
-    expect(screen.getByTestId('landing-view')).toBeInTheDocument();
+    expect(screen.queryByTestId('onboarding-flow')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('landing-view')).not.toBeInTheDocument();
+    expect(screen.getByText(/connectingToRoom|Connecting/)).toBeInTheDocument();
   });
 
-  it('persists the pending invite so OnboardingFlow can consume it', () => {
+  it('keeps the invite saved for the pages after it', () => {
     render(<HomePageClient />);
     expect(sessionStorage.getItem('lexiclash_pending_room_invite')).toContain('ABC123');
   });
 
-  it('does NOT auto-open FTUE for a returning user (they redirect to /multiplayer)', () => {
+  it('redirects a returning user to the room', () => {
     localStorage.setItem('lexiclash_onboarding_completed', 'true');
     render(<HomePageClient />);
     expect(screen.queryByTestId('onboarding-flow')).not.toBeInTheDocument();

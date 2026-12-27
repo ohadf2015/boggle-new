@@ -65,10 +65,8 @@ export default function HomePageClient({ initialData, day }: HomePageClientProps
   // Synchronous check: determine if user is new and parse URL invite params.
   // Kept synchronous (in useState initializer) so invite is saved before any
   // child effects that might redirect to /multiplayer read it.
-  // Returning users with an invite link must skip LandingView (which surfaces
-  // the friends activity feed) and drop straight into the MP lobby. New users
-  // still flow through FTUE — `useInviteOnboardingMode` consumes the invite
-  // from sessionStorage and routes after profile completion.
+  // Everyone with an invite link goes straight to the room. Returning users are
+  // redirected here, new users by LandingView's own `?room=` redirect.
   const [initialState] = useState<{ isNewUser: boolean; inviteRedirectUrl: string | null; inviteRoomCode: string | null; qrRedirectUrl: string | null }>(() => {
     if (typeof window === 'undefined') return { isNewUser: false, inviteRedirectUrl: null, inviteRoomCode: null, qrRedirectUrl: null };
     const returning = isReturningVisitor();
@@ -135,10 +133,12 @@ export default function HomePageClient({ initialData, day }: HomePageClientProps
   // Fresh visitors land on the scrollable fresh homepage; OnboardingFlow opens
   // when they press PLAY (homepage gauntlet SPEC §8 — the auto-opened overlay
   // trapped them: scroll p50 0%). Only HIGH-INTENT arrivals still auto-open:
-  //   - ?room= invite: FTUE owns the invite hand-off (useInviteOnboardingMode)
   //   - ?next= bounce from a play surface: finish FTUE, then route back
   //   - CrazyGames portal traffic: intends to play immediately
   // Returning users (same predicate as the pre-paint tree script) never do.
+  // A ?room= invite doesn't either: LandingView already replaces the route with
+  // the room, so the overlay only flashed for half a second (median, Dec 2026)
+  // and was counted as an onboarding that was started and never completed.
   //
   // Seeded in an EFFECT, not a useState initializer: this page is statically
   // rendered (SSG), so the server has no localStorage. Reading it in the
@@ -161,7 +161,7 @@ export default function HomePageClient({ initialData, day }: HomePageClientProps
     // Any ?next= means a bounce from a play surface, even one whose value is
     // rejected as unsafe (it is then simply not followed after FTUE).
     const bounced = new URLSearchParams(window.location.search).has('next');
-    if (inviteRoomCode || bounced || isCrazyGames) setShowFTUE(true);
+    if (!inviteRoomCode && (bounced || isCrazyGames)) setShowFTUE(true);
   }, [inviteRoomCode]); // frozen initial state → runs once
 
   // Hydration gate for the render-affecting, window-derived branches below
@@ -196,13 +196,13 @@ export default function HomePageClient({ initialData, day }: HomePageClientProps
   // from Supabase, not PostHog). Fires on every landing page view for returning
   // users, so PostHog's retention/trends compute the daily active returning cohort.
   useEffect(() => {
-    if (!mounted || inviteRedirectUrl || qrRedirectUrl) return;
+    if (!mounted || inviteRoomCode || qrRedirectUrl) return;
     if (isCrawler()) return;
     trackGrowthEvent('landing_view', { is_new_user: isNewUser });
     if (!isNewUser) {
       trackGrowthEvent('return_visit', {});
     }
-  }, [mounted, inviteRedirectUrl, qrRedirectUrl, isNewUser]);
+  }, [mounted, inviteRoomCode, qrRedirectUrl, isNewUser]);
   // Defensive route allowlist: FTUE may only render on locale homepage.
   // PageClient is mounted only at /[locale]/page.tsx today, so this is dormant
   // for current users — but guards against a future hoist that would leak the
@@ -287,7 +287,7 @@ export default function HomePageClient({ initialData, day }: HomePageClientProps
   // Both clarity variants ('status-card' and control) show the SAME connecting
   // spinner: never a contentless dark screen (reads as a "black screen" bug while
   // the redirect resolves), so the invite hop always has visible, alive feedback.
-  if (mounted && inviteRedirectUrl) {
+  if (mounted && inviteRoomCode) {
     return (
       <div className="fixed inset-0 bg-neo-navy z-50 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">

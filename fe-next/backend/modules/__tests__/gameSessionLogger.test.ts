@@ -12,7 +12,10 @@ import {
   type GameSessionUpdateData,
 } from '../gameSessionLogger';
 
-const { updateSpy, insertSpy } = vi.hoisted(() => ({ updateSpy: vi.fn(), insertSpy: vi.fn() }));
+const { updateSpy, insertSpy, saved, makeGuest } = vi.hoisted(() => ({
+  updateSpy: vi.fn(), insertSpy: vi.fn(), saved: vi.fn(), makeGuest: vi.fn(),
+}));
+vi.mock('../guestTracker', () => ({ getOrCreateGuestSession: makeGuest }));
 
 // Mock Supabase
 vi.mock('@supabase/supabase-js', () => ({
@@ -22,7 +25,7 @@ vi.mock('@supabase/supabase-js', () => ({
         insertSpy(row);
         return {
         select: vi.fn(() => ({
-          single: vi.fn(() => ({ data: { id: 'mock-session-id' }, error: null })),
+          single: vi.fn(() => saved() ?? { data: { id: 'mock-session-id' }, error: null }),
         })),
         };
       }),
@@ -53,6 +56,32 @@ describe('Game Session Logger', () => {
   });
 
   describe('logGameSession', () => {
+    const noGuestRow = { data: null, error: { code: '23503', message: 'violates foreign key constraint' } };
+    const roomGame: GameSessionData = {
+      guestSessionId: 'guest-new', mode: 'multiplayer', language: 'he', score: 40, startedAt: new Date(),
+    };
+
+    it('makes the missing guest row and saves the game again', async () => {
+      saved.mockReturnValueOnce(noGuestRow);
+      expect(await logGameSession(roomGame)).toBe('mock-session-id');
+      expect(makeGuest).toHaveBeenCalledExactlyOnceWith({ sessionId: 'guest-new', language: 'he' });
+      expect(insertSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('tries only once more, and gives up quietly', async () => {
+      saved.mockReturnValueOnce(noGuestRow).mockReturnValueOnce(noGuestRow);
+      expect(await logGameSession(roomGame)).toBeNull();
+      expect(insertSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('makes no guest row for a signed-in player or another kind of error', async () => {
+      saved.mockReturnValueOnce(noGuestRow);
+      expect(await logGameSession({ ...roomGame, guestSessionId: null, userId: 'user-1' })).toBeNull();
+      saved.mockReturnValueOnce({ data: null, error: { code: '57014', message: 'timeout' } });
+      expect(await logGameSession(roomGame)).toBeNull();
+      expect(makeGuest).not.toHaveBeenCalled();
+    });
+
     it('should log guest game session with guestSessionId', async () => {
       const sessionData: GameSessionData = {
         guestSessionId: 'guest-123',

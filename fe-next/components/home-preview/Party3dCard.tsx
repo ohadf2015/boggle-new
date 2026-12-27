@@ -39,7 +39,7 @@ export function Party3dCard({ lang, t }: { lang: string; t: (key: string) => str
 
   if (!speaks) return null;
   return (
-    <div ref={slot} data-testid="hp-party3d" className={show ? undefined : '-mt-5'}>
+    <div ref={slot} data-testid="hp-party3d" className={show ? 'pt-6 lg:pt-10' : undefined}>
       {show ? (
         <PressSurface asChild lip={4}>
           <Link

@@ -99,6 +99,13 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
         </div>
       ) : null}
 
+      {/* Right under the poster: further down, too few visitors get close enough for the test to count them. */}
+      {ready && !isAdmin ? (
+        <div className="mx-auto w-full max-w-[480px] px-4 lg:max-w-[560px]">
+          <Party3dCard lang={language} t={tt} />
+        </div>
+      ) : null}
+
       {/* The holiday arcade, right under the poster while a holiday is on or announced. Held from first paint by the page class. */}
       <div data-testid="hp-holiday-arcade-slot" className="mx-auto hidden w-full max-w-[480px] px-4 pt-6 lg:max-w-[560px] lg:pt-10 [html.holiday-live_&]:block [html.holiday-preview_&]:block">
         <HolidayArcadeCard lang={language} t={tt} />
@@ -112,7 +119,6 @@ export function HomePreview({ onPlay, day: serverDay }: HomePreviewProps = {}) {
           <p className="mt-0.5 text-xs text-neo-white/60 lg:text-sm">{tt('homePlay.intro')}</p>
         </div>
         <ModeRail lang={language} t={tt} animate={animate} />
-        {ready && !isAdmin ? <Party3dCard lang={language} t={tt} /> : null}
       </div>
 
       {/* grid-cols-1, not an implicit column: an implicit `auto` track sizes itself

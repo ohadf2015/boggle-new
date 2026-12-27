@@ -6,6 +6,7 @@
 import { type SupabaseClient, createClient } from '@supabase/supabase-js';
 
 import logger from '../utils/logger';
+import { getOrCreateGuestSession } from './guestTracker';
 
 /**
  * Backend-safe error capture that doesn't require @sentry/nextjs
@@ -132,40 +133,44 @@ export async function logGameSession(sessionData: GameSessionData): Promise<stri
   }
 
   try {
-    const { data, error } = await client
-      .from('game_sessions')
-      .insert({
-        user_id: sessionData.userId || null,
-        guest_session_id: sessionData.guestSessionId || null,
-        mode: sessionData.mode,
-        language: sessionData.language,
-        difficulty: sessionData.difficulty || null,
-        score: Math.round(sessionData.score || 0),
-        words_found: sessionData.wordsFound || [],
-        duration_seconds: sessionData.durationSeconds ? Math.round(sessionData.durationSeconds) : null,
-        completed: sessionData.completed || false,
-        daily_puzzle_number: sessionData.dailyPuzzleNumber || null,
-        target_word: sessionData.targetWord || null,
-        target_found: sessionData.targetFound || false,
-        attempts_used: sessionData.attemptsUsed ? Math.round(sessionData.attemptsUsed) : null,
-        life_remaining: sessionData.lifeRemaining ? Math.round(sessionData.lifeRemaining) : null,
-        life_gained: Math.round(sessionData.lifeGained || 0),
-        tokens_earned: Math.round(sessionData.tokensEarned || 0),
-        tokens_spent: Math.round(sessionData.tokensSpent || 0),
-        clues_used: Math.round(sessionData.cluesUsed || 0),
-        room_code: sessionData.roomCode || null,
-        player_count: sessionData.playerCount || null,
-        final_rank: sessionData.finalRank ? Math.round(sessionData.finalRank) : null,
-        device_type: sessionData.deviceType || null,
-        browser: sessionData.browser || null,
-        country: sessionData.country || null,
-        referrer_source: sessionData.referrerSource || null,
-        is_first_game: sessionData.isFirstGame || false,
-        started_at: sessionData.startedAt.toISOString(),
-        completed_at: sessionData.completedAt?.toISOString() || null,
-      })
-      .select('id')
-      .single();
+    const row = {
+      user_id: sessionData.userId || null,
+      guest_session_id: sessionData.guestSessionId || null,
+      mode: sessionData.mode,
+      language: sessionData.language,
+      difficulty: sessionData.difficulty || null,
+      score: Math.round(sessionData.score || 0),
+      words_found: sessionData.wordsFound || [],
+      duration_seconds: sessionData.durationSeconds ? Math.round(sessionData.durationSeconds) : null,
+      completed: sessionData.completed || false,
+      daily_puzzle_number: sessionData.dailyPuzzleNumber || null,
+      target_word: sessionData.targetWord || null,
+      target_found: sessionData.targetFound || false,
+      attempts_used: sessionData.attemptsUsed ? Math.round(sessionData.attemptsUsed) : null,
+      life_remaining: sessionData.lifeRemaining ? Math.round(sessionData.lifeRemaining) : null,
+      life_gained: Math.round(sessionData.lifeGained || 0),
+      tokens_earned: Math.round(sessionData.tokensEarned || 0),
+      tokens_spent: Math.round(sessionData.tokensSpent || 0),
+      clues_used: Math.round(sessionData.cluesUsed || 0),
+      room_code: sessionData.roomCode || null,
+      player_count: sessionData.playerCount || null,
+      final_rank: sessionData.finalRank ? Math.round(sessionData.finalRank) : null,
+      device_type: sessionData.deviceType || null,
+      browser: sessionData.browser || null,
+      country: sessionData.country || null,
+      referrer_source: sessionData.referrerSource || null,
+      is_first_game: sessionData.isFirstGame || false,
+      started_at: sessionData.startedAt.toISOString(),
+      completed_at: sessionData.completedAt?.toISOString() || null,
+    };
+    const save = () => client.from('game_sessions').insert(row).select('id').single();
+    let saved = await save();
+    // A guest can finish a room before anything has made their guest row. Make it, then save once more.
+    if (saved.error?.code === '23503' && row.guest_session_id) {
+      await getOrCreateGuestSession({ sessionId: row.guest_session_id, language: row.language });
+      saved = await save();
+    }
+    const { data, error } = saved;
 
     if (error) {
       logger.error('GAME_SESSION_LOGGER', `Failed to log game session: ${error.message}`);
