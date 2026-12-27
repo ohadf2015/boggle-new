@@ -124,7 +124,9 @@ export class HuntGame implements Game {
     s.nextAt = t + pause();
     const { secret } = this.site;
     const known = this.glowing(s) / secret.word.length;
-    if (t > BOT_HEADSTART_MS && known >= 0.5 && rng() < (known - 0.35) * (0.2 + p.skill * 0.75)) return this.find(s, t, now);
+    // With every letter in gold even a slow one reads it.
+    const sees = known === 1 ? 0.7 : known < 0.5 ? 0 : (known - 0.35) * (0.2 + p.skill * 0.75);
+    if (t > BOT_HEADSTART_MS && rng() < sees) return this.find(s, t, now);
     const most = 3 + (rng() < 0.4 + p.skill * 0.4 ? 1 : 0) + (rng() < p.skill * 0.35 ? 1 : 0);
     const words = this.open(s).filter((w) => w.word.length <= most);
     // A clever one digs where it has not been.

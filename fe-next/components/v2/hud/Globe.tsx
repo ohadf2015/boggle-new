@@ -106,7 +106,7 @@ export function Shouts({ view, room }: { view: RoomView; room: RoomApi }) {
     const treasure = (f: Extract<Fx, { k: 'treasure' }>, me: string) => {
       const seat = now.current.seats.find((s) => s.id === f.id);
       if (f.id === me) say({ big: `+${f.gain}`, small: f.first ? t.hunt.foundFirst : t.hunt.found, color: '#ffd84d' });
-      else if (seat && f.first) say({ big: fill(t.hunt.other, { name: seat.name }), small: '', color: SKINS[seat.look.color] });
+      else if (seat && f.first) say({ big: t.hunt.hurry, small: fill(t.hunt.other, { name: seat.name }), color: SKINS[seat.look.color] });
     };
     const off = onFx((list, me) => { for (const f of list) if (f.k === 'claim') heard(f, me); else if (f.k === 'pop') popped(f, me); else if (f.k === 'bomb') bomb(f, me); else if (f.k === 'find') found(f, me); else if (f.k === 'dig' && f.id === me) dug(f); else if (f.k === 'treasure') treasure(f, me); else if (f.k === 'wave' && f.id === me) wave(f); });
     const wave = (f: Extract<Fx, { k: 'wave' }>) => {

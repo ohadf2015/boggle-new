@@ -83,9 +83,9 @@ export abstract class BoardShow<B extends LetterBoard = LetterBoard> implements 
   abstract tick(dt: number, t: number): void;
   abstract shot(view: RoomView, podium: boolean): Shot;
 
-  /** The whole board with everybody behind it. */
+  /** The whole board with everybody behind it, a little closer while fingers have to hit the letters. */
   protected framed(sky: string): Shot {
-    return { at: [0, 2.95, AT.z - 0.7], w: HALF + 0.5, h: 4.2, tilt: 25, sky, rate: 3.2 };
+    return { at: [0, 2.95, AT.z - 0.7], w: HALF + 0.5, h: this.playing ? 3.9 : 4.2, tilt: 25, sky, rate: 3.2 };
   }
   protected lineUp(view: RoomView, quick: boolean): void {
     race(this.on, this.risers, view, RACE, quick);
