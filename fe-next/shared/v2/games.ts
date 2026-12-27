@@ -1,6 +1,7 @@
 /** Every game a room can play. A new one needs a line here, a `Show` on the stage and its words in `strings`. */
 import { BlastGame } from './blast/game';
 import { RunGame } from './blast/run';
+import { ClassicGame } from './classic/game';
 import { GlobeGame, type GlobeDeps } from './globe/game';
 import { RarestFlow } from './rarest/flow';
 import type { RarestDeps } from './rarest/game';
@@ -11,6 +12,7 @@ export type GameDeps = RarestDeps & GlobeDeps;
 
 /** `seen`: clues of the last game, so a rematch asks something else. */
 export const START: Record<GameId, (deps: GameDeps, table: Table, seen: Set<string>) => Game> = {
+  classic: (deps, table) => new ClassicGame(deps, table),
   rarest: (deps, table, seen) => new RarestFlow(deps, table, seen),
   globe: (deps, table) => new GlobeGame(deps, table),
   blast: (deps, table) => new BlastGame(deps, table),
@@ -18,4 +20,4 @@ export const START: Record<GameId, (deps: GameDeps, table: Table, seen: Set<stri
 };
 
 /** While one of these runs, a newcomer to a drop-in game plays along at once. */
-export const OPEN_PHASES: ReadonlySet<PhaseName> = new Set(['countdown', 'grab', 'blast']);
+export const OPEN_PHASES: ReadonlySet<PhaseName> = new Set(['countdown', 'grab', 'blast', 'find']);

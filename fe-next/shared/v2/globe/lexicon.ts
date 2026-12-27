@@ -62,6 +62,22 @@ export class Lexicon {
     for (const i of gaps) letters[i] = this.soup[Math.floor(rng() * this.soup.length)];
   }
 
+  /** Every everyday word on a small board with one way to spell it, most common first. */
+  all(letters: readonly string[], near: Near): { word: string; path: number[] }[] {
+    const found = new Map<string, number[]>();
+    const path: number[] = [];
+    const dive = (i: number, before: string): void => {
+      const s = before + letters[i];
+      if (path.includes(i) || !this.starts.has(s)) return;
+      path.push(i);
+      if (s.length >= 3 && this.known.has(s) && !found.has(s)) found.set(s, [...path]);
+      for (const n of near[i]) dive(n, s);
+      path.pop();
+    };
+    letters.forEach((_, i) => dive(i, ''));
+    return [...new Set(this.words)].filter((w) => found.has(w)).map((word) => ({ word, path: found.get(word)! }));
+  }
+
   /** A word that starts on this tile: the longest one up to `most` letters, looked for in a random order. */
   find(from: number, letters: readonly string[], most: number, rng: () => number, ok: (word: string, path: readonly number[]) => boolean, near: Near = GLOBE): number[] | null {
     let best: number[] | null = null;
