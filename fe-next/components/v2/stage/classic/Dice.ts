@@ -184,15 +184,16 @@ export class Dice {
     return best;
   }
 
-  /** How far the tray has turned, in radians to the right. */
-  tick(dt: number, t: number, frame: THREE.Object3D): void {
+  /** Turns `frame` along with the dice. Returns 0 at rest and up to 1 in the middle of a turn. */
+  tick(dt: number, t: number, frame: THREE.Object3D): number {
     this.t = t;
     const k = clamp((t - this.turnAt) / TURN_S, 0, 1);
     const s = k * k * (3 - 2 * k);
     this.angle = this.turnFrom + (this.quarters * Math.PI * 0.5 - this.turnFrom) * s;
     frame.rotation.z = -this.angle;
     // Square dice need room to pass each other's corners.
-    const slim = 1 - Math.sin(k * Math.PI) * 0.27;
+    const turning = Math.sin(k * Math.PI);
+    const slim = 1 - turning * 0.27;
     const tail = this.path[this.path.length - 1];
     let landed = 0;
     let n = 0;
@@ -236,6 +237,7 @@ export class Dice {
     this.links.draw(this.path.map((i) => ({ ...this.spot(i), z: SIZE * 1.06 + this.dice[i].lift + 0.05 })));
     this.links.point(this.cursor < 0 ? null : { ...this.spot(this.cursor), z: SIZE + this.dice[this.cursor].lift + 0.12 }, t);
     this.shine(dt, t);
+    return turning;
   }
 
   private colorOf(d: Die, i: number, tail: number | undefined, no: boolean): THREE.ColorRepresentation {

@@ -153,7 +153,10 @@ export class ClassicShow implements Show {
   tick(dt: number, t: number): void {
     this.t = t;
     if (!this.root.visible) return;
-    this.dice.tick(dt, t, this.tray);
+    // While it turns, the tray comes up off its legs and steps back, so its corners stay in the picture.
+    const up = this.dice.tick(dt, t, this.tray);
+    this.table.scale.setScalar(1 - up * 0.27);
+    this.table.position.y = AT.y + up * 0.55;
     if (this.view?.phase.name === 'countdown' && t - this.rolled > 0.13) {
       this.rolled = t;
       sfx.tick(Math.random() < 0.4);
@@ -206,7 +209,7 @@ export class ClassicShow implements Show {
 
   shot(view: RoomView, podium: boolean): Shot {
     if (view.phase.name === 'finale') return finaleShot(podium);
-    return { at: [0, 2.95, AT.z - 0.7], w: HALF + 0.42, h: 3.75, tilt: TILT, sky: SKY.find, rate: 3.2 };
+    return { at: [0, 3.15, AT.z - 0.7], w: HALF + 0.5, h: 3.75, tilt: TILT, sky: SKY.find, rate: 3.2 };
   }
 
   private vacate(): void {
