@@ -13,6 +13,12 @@ export const FIND_MS = 90_000;
 export const ONLY_LEAD_MS = 1700;
 export const ONLY_BEAT_MS = 1900;
 export const ONLY_LAST_MS = 3000;
+/** Word Hunt: how long a secret stays buried, what is left once somebody has it, and the look at it afterwards. */
+export const HUNT_MS = 45_000;
+export const LAST_CALL_MS = 9000;
+export const DIG_MS = 5600;
+/** What the secret is worth at this moment of the round. Everybody after the first gets half. */
+export const potAt = (t: number) => Math.round(100 - 70 * Math.min(1, Math.max(0, t / HUNT_MS)));
 /** The count at the end: a breath, one beat per player, and a moment for the winner. */
 export const COUNT_LEAD_MS = 1400;
 export const COUNT_BEAT_MS = 850;

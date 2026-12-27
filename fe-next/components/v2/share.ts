@@ -150,6 +150,8 @@ export interface BoardCard {
   letters: string;
   /** Nobody else in the room had it. */
   only: boolean;
+  /** Another game's board: its own words and colours. */
+  look?: { title: string; line: string; back: string; rim: string; bed: string; lit: string };
   font: string;
   rtl: boolean;
   t: V2Strings;
@@ -157,7 +159,8 @@ export interface BoardCard {
 
 /** The board of the game with my word on it, so whoever gets the picture starts looking at once. */
 export function drawBoard(c: BoardCard): HTMLCanvasElement {
-  const { cv, x } = blank('#1f6fb0', c.rtl);
+  const look = c.look ?? { title: c.only ? c.t.classic.shareTitle : c.t.award.longest, line: c.t.classic.shareLine, back: '#1f6fb0', rim: '#ff7a45', bed: '#3b2f86', lit: '#bfff00' };
+  const { cv, x } = blank(look.back, c.rtl);
   const side = Math.round(Math.sqrt(c.letters.length));
   const step = 150;
   const mid = 775;
@@ -171,11 +174,11 @@ export function drawBoard(c: BoardCard): HTMLCanvasElement {
     x.stroke();
   };
   const at = (i: number) => ({ px: W / 2 + (Math.floor(i / side) - (side - 1) / 2) * step, py: mid - ((i % side) - (side - 1) / 2) * step });
-  box(W / 2, mid, side * step + 50, 52, '#ff7a45', 12);
-  box(W / 2, mid, side * step + 8, 34, '#3b2f86', 8);
+  box(W / 2, mid, side * step + 50, 52, look.rim, 12);
+  box(W / 2, mid, side * step + 8, 34, look.bed, 8);
   [...c.letters].forEach((ch, i) => {
     const { px, py } = at(i);
-    box(px, py, step - 18, 30, c.path.includes(i) ? '#bfff00' : '#fff3da', 7);
+    box(px, py, step - 18, 30, c.path.includes(i) ? look.lit : '#fff3da', 7);
   });
   x.lineJoin = x.lineCap = 'round';
   for (const [color, width] of [[INK, 30], ['#ffffff', 14]] as const) {
@@ -188,20 +191,19 @@ export function drawBoard(c: BoardCard): HTMLCanvasElement {
   // The letters stay on top of the line.
   [...c.letters].forEach((ch, i) => {
     const { px, py } = at(i);
-    if (c.path.includes(i)) box(px, py, step - 62, 26, '#bfff00', 0.01);
+    if (c.path.includes(i)) box(px, py, step - 62, 26, look.lit, 0.01);
     x.font = `700 92px ${c.font}`;
     x.fillStyle = INK;
     x.fillText(ch.toUpperCase(), px, py + 6);
   });
   x.font = `600 46px ${c.font}`;
   x.fillStyle = '#fff6e0';
-  const line = c.only ? c.t.classic.shareTitle : c.t.award.longest;
-  fit(x, line, c.font, 52, W - 140);
-  x.fillText(line, W / 2, 100);
+  fit(x, look.title, c.font, 52, W - 140);
+  x.fillText(look.title, W / 2, 100);
   const word = c.word.toUpperCase();
   const size = fit(x, word, c.font, 170, W - 130);
-  bold(x, word, W / 2, 245, '#bfff00', size * 0.16);
-  foot(x, c.font, c.t.classic.shareLine);
+  bold(x, word, W / 2, 245, look.lit, size * 0.16);
+  foot(x, c.font, look.line);
   return cv;
 }
 

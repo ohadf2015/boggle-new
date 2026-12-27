@@ -16,8 +16,10 @@ import { Bits, Kit, PARTY, calm, clamp, dropMaterials, ease, lerp, rand } from '
 import { GlobeShow, SKY_SPOT, type GlobeHooks } from './planet/GlobeShow';
 import { drawPortrait, groupPhoto } from './portrait';
 import { RarestShow } from './rarestShow';
+import { BoardShow } from './boardShow';
 import { ClassicShow } from './classic/ClassicShow';
 import { Ground } from './ground';
+import { HuntShow } from './hunt/HuntShow';
 import { Risers } from './risers';
 import type { Backstage, Show } from './show';
 import { Podium } from './podium';
@@ -62,6 +64,7 @@ export class Stage {
   private globe: GlobeShow | null = null;
   private blast: TowerShow | null = null;
   classic: ClassicShow | null = null;
+  private hunt: HuntShow | null = null;
   private readonly ground: Ground;
   private readonly podium: Podium;
   /** The game on the table; the lobby has none. */
@@ -165,13 +168,9 @@ export class Stage {
   }
 
   /** People run about on the cake. */
-  private get lounge(): boolean {
-    return (this.phase === 'lobby' || this.phase === 'finale') && !this.prizes;
-  }
+  private get lounge(): boolean { return (this.phase === 'lobby' || this.phase === 'finale') && !this.prizes; }
 
-  private get prizes(): boolean {
-    return this.phase === 'finale' && this.podium.on;
-  }
+  private get prizes(): boolean { return this.phase === 'finale' && this.podium.on; }
 
   private get place(): Place {
     if (this.phase === 'finale' || !this.show) return 'party';
@@ -179,9 +178,7 @@ export class Stage {
     return this.ground.world ?? 'party';
   }
 
-  private results(): { order: string[] } | null {
-    return this.view && finaleOf(this.view);
-  }
+  private results(): { order: string[] } | null { return this.view && finaleOf(this.view); }
 
   /** The show of each game. Boards are only built once somebody plays them. */
   private readonly shows: Record<GameId, () => Show> = {
@@ -190,9 +187,10 @@ export class Stage {
     blast: () => this.towers(),
     run: () => this.towers(),
     classic: () => (this.classic ??= new ClassicShow(this.back, this.risers, this.hooks)),
+    hunt: () => (this.hunt ??= new HuntShow(this.back, this.risers, this.hooks, this.sets.glow)),
   };
   private towers = (): TowerShow => (this.blast ??= new TowerShow(this.back, this.risers, this.hooks));
-  private get built(): (Show | null)[] { return [this.rarest, this.globe, this.blast, this.classic]; }
+  private get built(): (Show | null)[] { return [this.rarest, this.globe, this.blast, this.classic, this.hunt]; }
   private pickShow(): void {
     const next = this.phase === 'lobby' ? null : this.shows[this.view!.game]();
     if (next !== this.show) this.show?.leave();
@@ -208,7 +206,7 @@ export class Stage {
       c.facing = 0;
       c.mood('smile');
     }
-    if (before === 'standings' || before === 'blast' || before === 'only' || before === 'finale' || this.phase === 'standings' || this.phase === 'lobby') this.risers.clear();
+    if (before === 'standings' || before === 'finale' || this.phase === 'finale' || this.phase === 'standings' || this.phase === 'lobby') this.risers.clear();
     if (this.phase !== 'lobby') this.toy.root.visible = false;
     this.pickShow();
     if (this.phase === 'countdown') sfx.whoosh();
@@ -275,8 +273,8 @@ export class Stage {
   }
 
   /** A board to swipe on, while it is being played. */
-  get board(): TowerShow | ClassicShow | null {
-    return this.show === this.blast ? this.blast : this.show === this.classic ? this.classic : null;
+  get board(): TowerShow | BoardShow | null {
+    return this.show instanceof TowerShow || this.show instanceof BoardShow ? this.show : null;
   }
 
   /* ---------- small moments ---------- */

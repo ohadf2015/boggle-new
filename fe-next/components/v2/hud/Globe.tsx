@@ -102,14 +102,20 @@ export function Shouts({ view, room }: { view: RoomView; room: RoomApi }) {
       if (f.id === me) later(f.n * 45, () => say({ big: `+${f.gain}`, small: f.gold ? t.classic.goldHit : '', color: f.gold ? '#ffd84d' : '#bfff00' }));
       else if (seat && f.n >= BIG_FIND) say({ big: fill(t.classic.bigFind, { n: f.n }), small: seat.name, color: SKINS[seat.look.color] });
     };
-    const off = onFx((list, me) => { for (const f of list) if (f.k === 'claim') heard(f, me); else if (f.k === 'pop') popped(f, me); else if (f.k === 'bomb') bomb(f, me); else if (f.k === 'find') found(f, me); else if (f.k === 'wave' && f.id === me) wave(f); });
+    const dug = (f: Extract<Fx, { k: 'dig' }>) => later(150 + f.n * 90, () => say({ big: `+${f.gain}`, small: f.hot ? fill(t.hunt.warm, { n: f.hot }) : '', color: f.hot ? '#ffd84d' : '#fff6e0' }));
+    const treasure = (f: Extract<Fx, { k: 'treasure' }>, me: string) => {
+      const seat = now.current.seats.find((s) => s.id === f.id);
+      if (f.id === me) say({ big: `+${f.gain}`, small: f.first ? t.hunt.foundFirst : t.hunt.found, color: '#ffd84d' });
+      else if (seat && f.first) say({ big: fill(t.hunt.other, { name: seat.name }), small: '', color: SKINS[seat.look.color] });
+    };
+    const off = onFx((list, me) => { for (const f of list) if (f.k === 'claim') heard(f, me); else if (f.k === 'pop') popped(f, me); else if (f.k === 'bomb') bomb(f, me); else if (f.k === 'find') found(f, me); else if (f.k === 'dig' && f.id === me) dug(f); else if (f.k === 'treasure') treasure(f, me); else if (f.k === 'wave' && f.id === me) wave(f); });
     const wave = (f: Extract<Fx, { k: 'wave' }>) => {
       const good = f.what === 'clear' || f.what === 'won';
       later(650, () => { (good ? sfx.cheer : sfx.no)(); say({ big: t.run.news[f.what], small: '', color: good ? '#bfff00' : '#ff5cab' }); });
     };
     // The last stretch is announced on this player's own clock, whenever they came in.
     const { endsAt } = now.current.phase;
-    const wait = endsAt === null || now.current.game === 'run' ? -1 : endsAt - RUSH_MS - clock();
+    const wait = endsAt === null || now.current.game === 'run' || now.current.game === 'hunt' ? -1 : endsAt - RUSH_MS - clock();
     if (wait > 0) later(wait, () => { sfx.win(); say({ big: t.globe.rush, small: now.current.game === 'globe' ? t.globe.rushHow : t.blast.double, color: '#ffd84d' }); });
     return () => { off(); timers.forEach(clearTimeout); setShouts([]); };
   }, [onFx, clock, t]);

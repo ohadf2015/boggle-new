@@ -44,10 +44,10 @@ describe('shortcuts outside a round', () => {
     later();
     fireEvent.click(screen.getByRole('button', { name: 'Have a code?' }));
     const box = screen.getByRole('textbox');
-    fireEvent.keyDown(box, { key: '3' });
+    fireEvent.keyDown(box, { key: '4' });
     fireEvent.keyDown(box, { key: 'Enter' });
     expect(room.act).not.toHaveBeenCalled();
-    fireEvent.keyDown(window, { key: '3' });
+    fireEvent.keyDown(window, { key: '4' });
     expect(room.act).toHaveBeenCalledWith({ t: 'game', game: 'globe' });
   });
   it('leaves Enter to the button that has the focus', () => {

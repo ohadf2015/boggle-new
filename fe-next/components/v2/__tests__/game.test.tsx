@@ -110,6 +110,34 @@ describe('a game on screen', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Awards' }));
     expect(screen.getByText('Longest word')).toBeTruthy();
   }, 60_000);
+  it('plays Word Hunt to the end: digging, three secrets, and the results', async () => {
+    let act_!: ReturnType<Dial>['act'];
+    let last!: RoomView;
+    const plain = dialLocal({ clues, globe, tally: new MemoryTally(), isWord: () => false });
+    open((device, on) => {
+      const line = plain(device, { ...on, view: (v) => { last = v; on.view(v); } });
+      act_ = line.act;
+      return line;
+    });
+    await waitFor(() => screen.getByRole('button', { name: 'Word Hunt' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Word Hunt' }));
+    for (let i = 0; i < 40 && screen.queryAllByText('bot').length < 3; i++) await pass(250);
+    fireEvent.click(screen.getByRole('button', { name: "I'm ready" }));
+    await until('Secret 1 of 3');
+    expect(screen.getByRole('img', { name: /^Secret word, 5 letters\. (\? ?){5}$/ })).toBeTruthy();
+    await until(/Find it now for \d+ points/);
+    for (let i = 0; i < 20 && !last.hunt!.hint; i++) await pass(250);
+    await act(async () => { expect(await act_({ t: 'pop', ids: last.hunt!.hint! })).toEqual({ ok: true }); });
+    await until('The secret word', 60_000);
+    await until(/found it in \d+ seconds|Nobody found it/, 10_000);
+    const { word } = last.hunt!.reveal!;
+    expect(screen.getByText(word)).toBeTruthy();
+    await until('Secret 2 of 3');
+    await until('Secret 3 of 3', 60_000);
+    await until('Awards', 100_000);
+    fireEvent.click(screen.getByRole('tab', { name: 'Awards' }));
+    expect(screen.getByText('Treasure hunter')).toBeTruthy();
+  }, 60_000);
 });
 
 describe('trouble', () => {

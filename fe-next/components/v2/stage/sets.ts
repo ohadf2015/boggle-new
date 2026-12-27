@@ -4,19 +4,20 @@
  */
 import * as THREE from 'three';
 import { PARTY, backOut, clamp, ease, rand, type Kit } from './kit';
+import { beach } from './beach';
 import { Props, type Spot } from './props';
 
-export type Place = 'party' | 'arcade' | 'castle' | 'lava' | 'garden' | 'space';
+export type Place = 'party' | 'arcade' | 'castle' | 'lava' | 'garden' | 'beach' | 'space';
 type Moves = (t: number) => void;
 
-interface Built { root: THREE.Group; moves: Moves[]; up: number }
+export interface Built { root: THREE.Group; moves: Moves[]; up: number }
 
 export class Sets {
   readonly root = new THREE.Group();
   private readonly all = new Map<Place, Built>();
   private readonly solid: THREE.Material;
   private readonly lit = new THREE.MeshBasicMaterial({ vertexColors: true });
-  private readonly glow = glowMap();
+  readonly glow = glowMap();
   private place: Place | null = null;
 
   /** `heart`: the middle of the World Clash globe, which the space set is built round. */
@@ -47,20 +48,20 @@ export class Sets {
     }
   }
 
-  private solidOf(b: Built, p: Props): THREE.Mesh {
+  solidOf(b: Built, p: Props): THREE.Mesh {
     const m = p.mesh(this.solid);
     m.receiveShadow = true;
     b.root.add(m);
     return m;
   }
-  private litOf(b: Built, p: Props): THREE.Mesh {
+  litOf(b: Built, p: Props): THREE.Mesh {
     const m = p.mesh(this.lit);
     b.root.add(m);
     return m;
   }
 
   /** A soft light in the air. Costs one quad, unlike a bloom pass over the whole screen. */
-  private halo(b: Built, color: string, at: Spot, size: number, power = 0.6): THREE.Sprite {
+  halo(b: Built, color: string, at: Spot, size: number, power = 0.6): THREE.Sprite {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glow, color, opacity: power, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
     s.position.set(...at);
     s.scale.setScalar(size);
@@ -69,7 +70,7 @@ export class Sets {
   }
 
   /** Specks that rise, fall or drift for ever; the graphics chip moves them. */
-  private specks(b: Built, n: number, colors: readonly string[], box: { at: Spot; size: Spot }, speed: number, px: number): void {
+  specks(b: Built, n: number, colors: readonly string[], box: { at: Spot; size: Spot }, speed: number, px: number): void {
     const p = new Float32Array(n * 3);
     const c = new Float32Array(n * 3);
     const col = new THREE.Color();
@@ -95,7 +96,7 @@ export class Sets {
   }
 
   /** Puffy clouds that drift past. */
-  private clouds(b: Built, list: readonly [...Spot, number][], color: string): void {
+  clouds(b: Built, list: readonly [...Spot, number][], color: string): void {
     list.forEach(([x, y, z, s], i) => {
       const p = new Props();
       [[0, 0, 0, 1], [1, -0.15, 0.1, 0.75], [-1.05, -0.2, 0, 0.7], [0.45, 0.45, -0.1, 0.7], [-0.5, 0.35, 0, 0.65], [1.75, -0.35, 0, 0.45], [-1.8, -0.38, 0, 0.42]].forEach(([a, c, d, r]) => p.ball(r, color, [a, c, d], [1, 0.82, 0.8]));
@@ -281,6 +282,8 @@ export class Sets {
     });
     this.specks(b, 26, ['#ffffff', '#fff6a8'], { at: [0, 5, -3], size: [16, 10, 6] }, 0.02, 6);
   }
+
+  private beach = (b: Built): void => beach(this, b);
 
   /** Planets, rocks and a comet now and then, round the globe. */
   private space(b: Built): void {

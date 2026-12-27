@@ -10,6 +10,7 @@ import { FindPad, OnlyHead } from './hud/Classic';
 import { FinaleHead, FinalePanel } from './hud/Finale';
 import { Flash } from './hud/Prank';
 import { CountPanel, GameSign, LandBand, Shouts, SpellPad } from './hud/Globe';
+import { HuntPad, SecretHead, SecretRow } from './hud/Hunt';
 import { LobbyPanel } from './hud/Lounge';
 import { CrowdNote, RevealHud, Standings } from './hud/Results';
 import { AnswerPanel, ClueSign, TimeBar } from './hud/Round';
@@ -137,11 +138,11 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
     };
   }, []);
   const phase = view?.phase.name;
-  const racing = phase === 'grab' || phase === 'blast' || phase === 'find';
+  const racing = phase === 'grab' || phase === 'blast' || phase === 'find' || phase === 'hunt';
   const lounge = phase === 'lobby' || phase === 'finale';
   const me = view?.seats.find((s) => s.id === view.you);
   const track = view && trackFor(view);
-  const rushAt = racing && view?.phase.endsAt && !view.blast?.run ? view.phase.endsAt - RUSH_MS : null;
+  const rushAt = racing && view?.phase.endsAt && !view.blast?.run && !view.hunt ? view.phase.endsAt - RUSH_MS : null;
   useEffect(() => {
     if (track) playMusic(track, rushAt === null ? undefined : rushAt - clock());
   }, [track, rushAt, clock]);
@@ -212,6 +213,12 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
       const board = drawBoard({ word: found.word, path: found.path, letters: view.classic!.letters, only: found.only, font, rtl: view.lang === 'he', t });
       return void (await sharePicture(board, fill(found.only ? t.classic.shareOnly : t.classic.shareText, { word: found.word }), link(), 'lexiclash-classic.png'));
     }
+    const dug = view.hunt?.finale?.best[view.you];
+    if (dug?.word) {
+      const n = Math.max(1, Math.round((dug.ms ?? 0) / 1000));
+      const board = drawBoard({ ...dug, only: false, look: { title: dug.ms === null ? t.award.longest : t.hunt.shareTitle, line: t.hunt.shareLine, back: '#1c3f86', rim: '#a8683c', bed: '#c99a63', lit: '#ffc93c' }, font, rtl: view.lang === 'he', t });
+      return void (await sharePicture(board, fill(dug.ms === null ? t.classic.shareText : t.hunt.shareText, { word: dug.word, n }), link(), 'lexiclash-word-hunt.png'));
+    }
     const best = view.rarest?.finale?.best[view.you];
     const pop = view.blast?.finale && bestOf(t, view, view.you);
     if (!best && !pop) return;
@@ -248,7 +255,9 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
         {view && phase === 'lobby' && <p className={css.beta}><b>{t.beta}</b>{t.betaHint}</p>}
         {view && (phase === 'clue' || phase === 'answer') && <ClueSign view={view} />}
         {view && phase === 'countdown' && <GameSign view={view} />}
-        {view && (racing || phase === 'only') && <LandBand view={view} />}
+        {view && (racing || phase === 'only' || phase === 'dig') && <LandBand view={view} />}
+        {view && phase === 'hunt' && <SecretRow view={view} />}
+        {view && phase === 'dig' && <SecretHead view={view} clock={clock} />}
         {view && phase === 'only' && <OnlyHead view={view} clock={clock} />}
         {view && phase === 'reveal' && <RevealHud view={view} show={show} />}
         {view && phase === 'finale' && (view.daily ? <DailyHead view={view} /> : <FinaleHead view={view} room={room} />)}
@@ -268,6 +277,7 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
         {view && phase === 'grab' && <SpellPad view={view} spell={spell} onSteer={(x, y) => stage.current?.planet?.steer(x, y)} onKey={(k) => stage.current?.planet?.key(k)} onFace={(tile) => stage.current?.planet?.face(tile)} clock={clock} />}
         {view && phase === 'blast' && <BlastPad view={view} room={room} spell={spell} onKey={(k) => stage.current?.board?.key(k)} />}
         {view && phase === 'find' && <FindPad view={view} room={room} spell={spell} onKey={(k) => stage.current?.board?.key(k)} onTurn={() => stage.current?.classic?.turn()} />}
+        {view && phase === 'hunt' && <HuntPad view={view} spell={spell} onKey={(k) => stage.current?.board?.key(k)} clock={clock} />}
         {view && phase === 'count' && <CountPanel view={view} clock={clock} />}
         {view && phase === 'reveal' && <CrowdNote view={view} />}
         {view && phase === 'standings' && <Standings view={view} />}
