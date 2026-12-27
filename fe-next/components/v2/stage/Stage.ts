@@ -16,6 +16,8 @@ import { Bits, Kit, PARTY, calm, clamp, dropMaterials, ease, lerp, rand } from '
 import { GlobeShow, SKY_SPOT, type GlobeHooks } from './planet/GlobeShow';
 import { drawPortrait, groupPhoto } from './portrait';
 import { RarestShow } from './rarestShow';
+import { ClassicShow } from './classic/ClassicShow';
+import { Ground } from './ground';
 import { Risers } from './risers';
 import type { Backstage, Show } from './show';
 import { Podium } from './podium';
@@ -49,6 +51,7 @@ export class Stage {
   private readonly risers: Risers;
   private readonly sky = new Sky();
   private readonly sun = new Sun();
+  private readonly stars = stars();
   private readonly quiet = calm();
   private readonly sets: Sets;
   private readonly room: THREE.WebGLRenderTarget;
@@ -58,6 +61,8 @@ export class Stage {
   private readonly rarest: RarestShow;
   private globe: GlobeShow | null = null;
   private blast: TowerShow | null = null;
+  classic: ClassicShow | null = null;
+  private readonly ground: Ground;
   private readonly podium: Podium;
   /** The game on the table; the lobby has none. */
   private show: Show | null = null;
@@ -87,8 +92,9 @@ export class Stage {
     this.toy = new WordToy(this.kit, this.bits);
     this.risers = new Risers(this.kit);
     this.podium = new Podium(this.people, this.risers, this.bits, (p) => { this.shake = Math.max(this.shake, p); });
-    const { scene, camera, kit, bits, people } = this;
-    this.back = { scene, camera, canvas, kit, bits, people, quiet: this.quiet, shake: (p) => { this.shake = Math.max(this.shake, p); } };
+    this.ground = new Ground(this.kit, this.island.root);
+    const { scene, camera, kit, bits, people, ground } = this;
+    this.back = { scene, camera, canvas, kit, bits, people, ground, quiet: this.quiet, shake: (p) => { this.shake = Math.max(this.shake, p); } };
     this.rarest = new RarestShow(this.back, this.island, this.risers, (id, x, z, quick) => this.home(id, x, z, quick));
     this.renderer.shadowMap.enabled = true;
     this.room = surroundings(this.renderer);
@@ -96,7 +102,7 @@ export class Stage {
     this.kit.room = this.room.texture;
     mirror(this.scene, this.kit);
     this.scene.add(this.sets.root);
-    this.scene.add(this.sky.mesh, this.sun.sky, this.sun.light, this.sun.light.target, stars(), this.island.root, this.toy.root, this.risers.root, this.podium.rays.mesh, this.bits.mesh);
+    this.scene.add(this.sky.mesh, this.sun.sky, this.sun.light, this.sun.light.target, this.stars, this.island.root, this.ground.mesh, this.toy.root, this.risers.root, this.podium.rays.mesh, this.bits.mesh);
     for (const e of TOUCHES) canvas.addEventListener(e, this.onPointer);
     canvas.addEventListener('wheel', this.onWheel, { passive: false });
     this.resize();
@@ -170,23 +176,23 @@ export class Stage {
   private get place(): Place {
     if (this.phase === 'finale' || !this.show) return 'party';
     if (this.show === this.globe) return 'space';
-    return this.tower?.place ?? 'party';
+    return this.ground.world ?? 'party';
   }
 
   private results(): { order: string[] } | null {
     return this.view && finaleOf(this.view);
   }
 
-  /** The show of each game. Globe and tower are only built once somebody plays them. */
+  /** The show of each game. Boards are only built once somebody plays them. */
   private readonly shows: Record<GameId, () => Show> = {
     rarest: () => this.rarest,
     globe: () => (this.globe ??= new GlobeShow(this.back, this.hooks)),
     blast: () => this.towers(),
     run: () => this.towers(),
+    classic: () => (this.classic ??= new ClassicShow(this.back, this.risers, this.hooks)),
   };
-  private towers(): TowerShow {
-    return (this.blast ??= new TowerShow(this.back, this.risers, this.island.root, this.hooks));
-  }
+  private towers = (): TowerShow => (this.blast ??= new TowerShow(this.back, this.risers, this.hooks));
+  private get built(): (Show | null)[] { return [this.rarest, this.globe, this.blast, this.classic]; }
   private pickShow(): void {
     const next = this.phase === 'lobby' ? null : this.shows[this.view!.game]();
     if (next !== this.show) this.show?.leave();
@@ -202,7 +208,7 @@ export class Stage {
       c.facing = 0;
       c.mood('smile');
     }
-    if (before === 'standings' || before === 'blast' || before === 'finale' || this.phase === 'standings' || this.phase === 'lobby') this.risers.clear();
+    if (before === 'standings' || before === 'blast' || before === 'only' || before === 'finale' || this.phase === 'standings' || this.phase === 'lobby') this.risers.clear();
     if (this.phase !== 'lobby') this.toy.root.visible = false;
     this.pickShow();
     if (this.phase === 'countdown') sfx.whoosh();
@@ -268,9 +274,9 @@ export class Stage {
     return this.show === this.globe ? this.globe : null;
   }
 
-  /** The tower, while it is being played. */
-  get tower(): TowerShow | null {
-    return this.show === this.blast ? this.blast : null;
+  /** A board to swipe on, while it is being played. */
+  get board(): TowerShow | ClassicShow | null {
+    return this.show === this.blast ? this.blast : this.show === this.classic ? this.classic : null;
   }
 
   /* ---------- small moments ---------- */
@@ -372,13 +378,13 @@ export class Stage {
     if (this.prizes && Math.random() < dt * (this.quiet ? 1 : 6)) {
       this.bits.burst({ x: rand(-3, 3), y: rand(4, 6), z: rand(0, 2) }, PARTY, 6, 2, -3, 2);
     }
+    this.stars.visible = this.place !== 'garden';
+    this.ground.tick(dt);
     this.sets.go(this.place);
     this.sets.tick(dt, this.t);
     this.island.tick(dt, this.t);
     this.toy.tick(dt, this.t);
-    this.rarest.tick(dt, this.t);
-    this.globe?.tick(dt, this.t);
-    this.blast?.tick(dt, this.t);
+    for (const s of this.built) s?.tick(dt, this.t);
     this.bits.tick(dt);
     this.aim(dt);
     this.renderer.render(this.scene, this.camera);
@@ -440,7 +446,7 @@ export class Stage {
       }
       const half = this.wide.get(el)! / 2 + 4;
       const x = clamp(((this.probe.x + 1) / 2) * this.w, half, this.w - half);
-      const y = Math.max(((1 - this.probe.y) / 2) * this.h, this.phase === 'blast' ? this.inset.top + 26 : 0);
+      const y = Math.max(((1 - this.probe.y) / 2) * this.h, this.board ? this.inset.top + 26 : 0);
       el.style.visibility = y > this.h + 60 ? 'hidden' : 'visible';
       el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
       el.style.zIndex = String(Math.round((1 - this.probe.z) * 10000));
@@ -481,11 +487,10 @@ export class Stage {
       const m = (o as THREE.Mesh).material;
       for (const x of Array.isArray(m) ? m : m ? [m] : []) x.dispose();
     });
-    this.rarest.dispose();
+    for (const s of this.built) s?.dispose();
     this.sets.dispose();
     this.room.dispose();
-    this.globe?.dispose();
-    this.blast?.dispose();
+    this.ground.dispose();
     this.podium.rays.dispose();
     this.bits.dispose();
     this.kit.dispose();

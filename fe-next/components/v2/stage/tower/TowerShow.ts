@@ -4,6 +4,7 @@ import { COLS, ROWS } from '@/shared/v2/blast/tower';
 import type { Fx, PhaseName, RoomView } from '@/shared/v2/types';
 import { buzz, sfx } from '../../sound';
 import { PARTY, SKINS, type Paint } from '../kit';
+import { race } from '../race';
 import type { Risers } from '../risers';
 import { SKY, finaleShot, type Shot } from '../shots';
 import type { Backstage, Show } from '../show';
@@ -11,7 +12,6 @@ import { Hand } from '../hand';
 import { Blocks, STEP } from './Blocks';
 import { Boss } from './Boss';
 import { HotBombShow } from './Hot';
-import { Ground, type World } from './Ground';
 import { Stones } from './Stones';
 import { Swipe, type SwipeHooks } from './Swipe';
 
@@ -30,7 +30,6 @@ export class TowerShow implements Show {
   private readonly stones: Stones;
   private readonly boss: Boss;
   private readonly hot: HotBombShow;
-  private readonly ground: Ground;
   private readonly hand = new Hand(1.15);
   private shown = 0;
   private readonly bulbs: THREE.InstancedMesh;
@@ -43,7 +42,7 @@ export class TowerShow implements Show {
   private readonly hit = new THREE.Vector3();
   private readonly point = new THREE.Vector2();
 
-  constructor(private readonly on: Backstage, private readonly risers: Risers, private readonly cake: THREE.Object3D, private readonly hooks: SwipeHooks) {
+  constructor(private readonly on: Backstage, private readonly risers: Risers, private readonly hooks: SwipeHooks) {
     let lastLand = 0;
     this.blocks = new Blocks(on.kit, on.bits, {
       land: (stone) => {
@@ -57,8 +56,6 @@ export class TowerShow implements Show {
     this.stones = new Stones(on.kit);
     this.boss = new Boss(on, 0.95, SHELF + 0.2, RACE_Z - 0.6);
     this.hot = new HotBombShow(on);
-    this.ground = new Ground(on.kit, FRONT - 1);
-    on.scene.add(this.ground.mesh);
     this.paint = on.kit.toon(ARCADE);
     this.frame = tray(on, this.paint);
     this.bulbs = lights();
@@ -78,11 +75,6 @@ export class TowerShow implements Show {
     this.ray.setFromCamera(this.point.set(((px - r.left) / r.width) * 2 - 1, 1 - ((py - r.top) / r.height) * 2), this.on.camera);
     const p = this.ray.ray.intersectPlane(this.plane, this.hit);
     return p ? this.blocks.at(p.x, p.y - FOOT, middle) : -1;
-  }
-
-  /** Where the tower stands right now. */
-  get place(): World | null {
-    return this.ground.world;
   }
 
   enter(view: RoomView, before: PhaseName | null, _elapsed: number, quick: boolean): void {
@@ -109,7 +101,7 @@ export class TowerShow implements Show {
     this.hot.clear();
     this.boss.show(false);
     this.root.visible = false;
-    this.ground.set(null);
+    this.on.ground.set(null);
     for (const c of this.on.people.values()) c.root.visible = true;
   }
 
@@ -129,7 +121,7 @@ export class TowerShow implements Show {
     const boss = run.kind === 'boss' && run.state === 'on' && !run.offer;
     this.boss.show(boss);
     this.paint.color.set(run.kind === 'boss' ? '#ff5470' : '#35c9b5');
-    this.ground.set(run.kind === 'boss' ? 'lava' : 'castle');
+    this.on.ground.set(run.kind === 'boss' ? 'lava' : 'castle');
     for (const [id, c] of this.on.people) {
       c.root.visible = id === view.you;
       if (id !== view.you) continue;
@@ -149,20 +141,8 @@ export class TowerShow implements Show {
     if (view.blast?.run) return this.duel(view, quick);
     this.boss.show(false);
     this.paint.color.set(ARCADE);
-    this.ground.set('arcade');
-    const list = view.seats.filter((s) => !s.waiting);
-    const most = Math.max(40, ...list.map((s) => s.score));
-    const gap = Math.min(1.25, 4.9 / list.length);
-    list.forEach((s, i) => {
-      const x = (i - (list.length - 1) / 2) * gap;
-      const fresh = this.risers.raise(s.id, SKINS[s.look.color], { x, z: RACE_Z }, SHELF + 0.35 + (s.score / most) * 0.7, gap * 0.86, quick);
-      const c = this.on.people.get(s.id);
-      if (!c || !fresh) return;
-      c.dancing = false;
-      if (quick) c.place(x, SHELF + 1, RACE_Z);
-      else c.dropIn(x, RACE_Z);
-      c.goal.set(x, 0, RACE_Z);
-    });
+    this.on.ground.set('arcade');
+    race(this.on, this.risers, view, { z: RACE_Z, shelf: SHELF, wide: 4.9 }, quick);
   }
 
   fx(f: Fx, me: string): void {
@@ -219,9 +199,6 @@ export class TowerShow implements Show {
 
   tick(dt: number, t: number): void {
     this.t = t;
-    const away = this.ground.tick(dt);
-    this.cake.position.y = -9 * away;
-    this.cake.visible = away < 0.98;
     if (!this.root.visible) return;
     this.blocks.tick(dt, t);
     this.guide(t);
@@ -234,7 +211,7 @@ export class TowerShow implements Show {
     const step = Math.floor(t * (this.on.quiet ? 0 : twice ? 14 : 2));
     if (step === this.lit) return;
     this.lit = step;
-    this.ground.paint(step);
+    this.on.ground.paint(step);
     for (let i = 0; i < BULBS; i++) this.bulbs.setColorAt(i, (i + step) % 3 ? DIM : BRIGHT);
     this.bulbs.instanceColor!.needsUpdate = true;
   }
@@ -266,7 +243,6 @@ export class TowerShow implements Show {
     this.blocks.dispose();
     this.paint.dispose();
     this.bulbs.dispose();
-    this.ground.dispose();
     this.hand.dispose();
   }
 }

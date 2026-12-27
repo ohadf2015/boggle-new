@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { CELLS, COLS, ROWS } from '@/shared/v2/blast/tower';
 import type { BlastView } from '@/shared/v2/blast/types';
 import { INK, clamp, ease, growing, rand, type Bits, type Kit } from '../kit';
+import { Glyphs } from '../glyphs';
+import { Links } from '../links';
 
 /** Size of one block with its gap, in stage units. */
 export const STEP = 0.78;
@@ -52,12 +54,8 @@ export class Blocks {
   readonly bodies = new Map<number, Body>();
   private readonly solid: THREE.InstancedMesh;
   private readonly edge: THREE.InstancedMesh;
-  private readonly letters: THREE.InstancedMesh;
-  private readonly cells: THREE.InstancedBufferAttribute;
-  private readonly sheet: ReturnType<Kit['letterSheet']>;
-  private readonly links: THREE.InstancedMesh;
-  private readonly linkEdge: THREE.InstancedMesh;
-  private readonly ring: THREE.Group;
+  private readonly letters: Glyphs;
+  private readonly links: Links;
   private cursor = -1;
   private readonly fuses: THREE.Group[];
   private readonly bows: THREE.Group[];
@@ -72,21 +70,9 @@ export class Blocks {
     this.solid = new THREE.InstancedMesh(box, kit.toon('#ffffff'), MOST);
     const line = growing(INK, 0.045);
     this.edge = new THREE.InstancedMesh(box, line, MOST);
-    this.sheet = kit.letterSheet();
-    const plane = new THREE.PlaneGeometry(0.66, 0.66);
-    this.cells = new THREE.InstancedBufferAttribute(new Float32Array(MOST * 2), 2);
-    plane.setAttribute('cell', this.cells);
-    const ink = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false,
-      uniforms: { map: { value: this.sheet.map }, ink: { value: new THREE.Color(INK) }, size: { value: new THREE.Vector2(...this.sheet.size) } },
-      vertexShader: 'attribute vec2 cell; uniform vec2 size; varying vec2 u; void main() { u = cell + uv * size; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }',
-      fragmentShader: 'uniform sampler2D map; uniform vec3 ink; varying vec2 u; void main() { float a = texture2D(map, u).a; if (a < .03) discard; gl_FragColor = vec4(ink, a);\n#include <colorspace_fragment>\n}',
-    });
-    this.letters = new THREE.InstancedMesh(plane, ink, MOST);
-    this.links = new THREE.InstancedMesh(kit.box(0.22, 0.13, 0.1, 0.045), new THREE.MeshBasicMaterial({ color: '#ffffff' }), 10);
-    this.linkEdge = new THREE.InstancedMesh(kit.box(0.3, 0.21, 0.08, 0.045), new THREE.MeshBasicMaterial({ color: INK }), 10);
-    this.ring = cursorRing();
-    for (const m of [this.edge, this.solid, this.letters, this.links, this.linkEdge]) m.frustumCulled = false;
+    this.letters = new Glyphs(kit, MOST, 0.66);
+    this.links = new Links(kit);
+    for (const m of [this.edge, this.solid]) m.frustumCulled = false;
     this.solid.castShadow = this.solid.receiveShadow = true;
     this.solid.setColorAt(0, new THREE.Color());
     const pool = <T extends THREE.Object3D>(make: () => T, n = 8) => Array.from({ length: n }, () => { const m = make(); m.visible = false; this.root.add(m); return m; });
@@ -94,8 +80,8 @@ export class Blocks {
     this.bows = pool(() => ribbon(kit));
     this.gems = pool(() => gem(kit), 16);
     this.grumps = pool(() => { const m = new THREE.Mesh(kit.face('grr'), kit.faceMat); m.scale.setScalar(0.62); return m; });
-    this.root.add(this.edge, this.solid, this.letters, this.linkEdge, this.links, this.ring);
-    this.own = [plane, ink, line, this.solid, this.edge, this.letters, this.links, this.links.material as THREE.Material, this.linkEdge, this.linkEdge.material as THREE.Material, ...this.ring.children.flatMap((m) => [(m as THREE.Mesh).geometry, (m as THREE.Mesh).material as THREE.Material]), this.solid.material as THREE.Material];
+    this.root.add(this.edge, this.solid, this.letters.mesh, this.links.root);
+    this.own = [line, this.solid, this.edge, this.letters, this.links, this.solid.material as THREE.Material];
   }
 
   /** Bring the tower to what the room says. `now`: we just came in, so nothing falls. */
@@ -238,9 +224,6 @@ export class Blocks {
       if (b.kind === 's') {
         const m = this.grumps[s++];
         if (m) this.put(m, 0, 0.02, (DEPTH / 2) * near + 0.01);
-      } else {
-        const cell = this.sheet.cell(b.ch);
-        this.cells.setXY(n, cell[0], cell[1]);
       }
       if (b.kind === 'b' && this.fuses[f]) this.put(this.fuses[f++], 0.21, 0.2, (DEPTH / 2) * near + 0.03);
       if (b.kind === 'd' && this.gems[d]) this.put(this.gems[d++], 0.21, 0.21, (DEPTH / 2) * near + 0.03);
@@ -249,7 +232,7 @@ export class Blocks {
       this.o.position.z += (DEPTH / 2) * near + 0.012;
       if (b.kind === 's') this.o.scale.setScalar(0);
       this.o.updateMatrix();
-      this.letters.setMatrixAt(n, this.o.matrix);
+      this.letters.set(n, this.o.matrix, b.kind === 's' ? undefined : b.ch);
       n++;
     }
     if (popped) this.sound.burst(popped);
@@ -257,17 +240,16 @@ export class Blocks {
     this.bows.forEach((m, i) => { m.visible = i < g; });
     this.gems.forEach((m, i) => { m.visible = i < d; m.rotation.y = t * 2 + i; });
     this.grumps.forEach((m, i) => { m.visible = i < s; });
-    for (const m of [this.solid, this.edge, this.letters]) {
+    this.letters.done(n);
+    for (const m of [this.solid, this.edge]) {
       m.count = n;
       m.instanceMatrix.needsUpdate = true;
     }
     this.solid.instanceColor!.needsUpdate = true;
-    this.cells.needsUpdate = true;
     this.drawPath();
   }
 
   private readonly want = new THREE.Color();
-  private readonly want3 = new THREE.Vector3();
   private put(m: THREE.Object3D, x: number, y: number, z: number): void {
     m.position.copy(this.o.position);
     m.position.x += x;
@@ -276,35 +258,13 @@ export class Blocks {
     m.rotation.copy(this.o.rotation);
   }
 
-  /** A chain link over every seam, so the order stays readable and no letter is covered. */
   private drawPath(): void {
-    let n = 0;
-    for (let k = 1; k < this.path.length; k++) {
-      const a = this.bodies.get(this.path[k - 1]);
-      const b = this.bodies.get(this.path[k]);
-      if (!a || !b) continue;
-      const dx = colX(b.c) - colX(a.c);
-      const dy = rowY(b.y) - rowY(a.y);
-      this.o.position.set((colX(a.c) + colX(b.c)) / 2, (rowY(a.y) + rowY(b.y)) / 2, (DEPTH / 2) * 1.14 + Math.max(a.lift, b.lift) + 0.05);
-      this.o.rotation.set(0, 0, Math.atan2(dy, dx));
-      this.o.scale.setScalar(1);
-      this.o.updateMatrix();
-      this.links.setMatrixAt(n, this.o.matrix);
-      this.linkEdge.setMatrixAt(n++, this.o.matrix);
-    }
-    for (const m of [this.links, this.linkEdge]) {
-      m.count = n;
-      m.instanceMatrix.needsUpdate = true;
-    }
+    this.links.draw(this.path.flatMap((id) => {
+      const b = this.bodies.get(id);
+      return b ? [{ x: colX(b.c), y: rowY(b.y), z: (DEPTH / 2) * 1.14 + b.lift + 0.05 }] : [];
+    }));
     const on = this.bodies.get(this.cursor);
-    this.ring.visible = !!on;
-    if (on) {
-      this.want3.set(colX(on.c), rowY(on.to), DEPTH / 2 + on.lift + 0.12);
-      if (this.ring.userData.far) this.ring.position.copy(this.want3);
-      else this.ring.position.lerp(this.want3, 0.35);
-      this.ring.scale.setScalar(1 + Math.sin(this.t * 7) * 0.03);
-    }
-    this.ring.userData.far = !on;
+    this.links.point(on ? { x: colX(on.c), y: rowY(on.to), z: DEPTH / 2 + on.lift + 0.12 } : null, this.t);
   }
 
   clear(): void {
@@ -315,27 +275,6 @@ export class Blocks {
   dispose(): void {
     for (const o of this.own) o.dispose();
   }
-}
-
-/** Where the arrow keys are: a thick white frame with an ink edge. */
-function cursorRing(): THREE.Group {
-  const g = new THREE.Group();
-  const frame = (outer: number, inner: number, color: string, z: number) => {
-    const square = (r: number, into: THREE.Shape | THREE.Path) => {
-      const c = 0.14;
-      into.moveTo(-r + c, -r).lineTo(r - c, -r).quadraticCurveTo(r, -r, r, -r + c).lineTo(r, r - c).quadraticCurveTo(r, r, r - c, r).lineTo(-r + c, r).quadraticCurveTo(-r, r, -r, r - c).lineTo(-r, -r + c).quadraticCurveTo(-r, -r, -r + c, -r);
-      return into;
-    };
-    const s = square(outer, new THREE.Shape()) as THREE.Shape;
-    s.holes.push(square(inner, new THREE.Path()));
-    const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 6), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
-    m.position.z = z;
-    g.add(m);
-  };
-  frame(0.5, 0.345, INK, 0);
-  frame(0.465, 0.38, '#ffffff', 0.01);
-  g.visible = false;
-  return g;
 }
 
 /** A little round bomb in the corner of the block, where no neighbour can hide it. */

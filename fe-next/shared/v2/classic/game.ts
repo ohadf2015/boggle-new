@@ -237,8 +237,9 @@ export class ClassicGame implements Game {
     const s = this.sides.get(id);
     return {
       classic: {
-        letters: this.board.letters.join(''),
-        gold: name === 'find' || name === 'countdown' ? this.gold : null,
+        // Nobody reads ahead while the dice still roll.
+        letters: name === 'countdown' ? '' : this.board.letters.join(''),
+        gold: name === 'find' ? this.gold : null,
         found: [...(s?.finds ?? [])].reverse().map((f) => ({ word: restoreFinal(f.word), gain: f.gain, only: this.finders.get(f.word)!.size === 1 })),
         streak: s?.streak ?? 0,
         hint: name === 'find' ? s?.hint ?? null : null,

@@ -33,7 +33,7 @@ export interface ClassicBest {
 }
 
 export interface ClassicView {
-  /** One letter per place, column by column, bottom first. */
+  /** One letter per place, column by column, bottom first. Empty while the dice still roll. */
   letters: string;
   /** The place of the gold letter. */
   gold: number | null;

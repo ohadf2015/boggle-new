@@ -43,6 +43,9 @@ export function LandBand({ view }: { view: RoomView }) {
 
 type Claim = Extract<Fx, { k: 'claim' }>;
 type Pop = Extract<Fx, { k: 'pop' }>;
+type Find = Extract<Fx, { k: 'find' }>;
+/** Somebody else's word is news from this many letters on. */
+const BIG_FIND = 6;
 interface Shout { id: number; big: string; small: string; color: string }
 
 /** Big words over the game when something happens to me. */
@@ -94,7 +97,12 @@ export function Shouts({ view, room }: { view: RoomView; room: RoomApi }) {
       const small = f.prize ? t.blast.prize[f.prize] : f.bomb ? t.blast.boom : at ? fill(t.blast.threw, { n: f.stones, name: at.name }) : '';
       later(f.ids.length * 45, () => say({ big: `+${f.gain}`, small, color: '#bfff00' }));
     };
-    const off = onFx((list, me) => { for (const f of list) if (f.k === 'claim') heard(f, me); else if (f.k === 'pop') popped(f, me); else if (f.k === 'bomb') bomb(f, me); else if (f.k === 'wave' && f.id === me) wave(f); });
+    const found = (f: Find, me: string) => {
+      const seat = now.current.seats.find((s) => s.id === f.id);
+      if (f.id === me) later(f.n * 45, () => say({ big: `+${f.gain}`, small: f.gold ? t.classic.goldHit : '', color: f.gold ? '#ffd84d' : '#bfff00' }));
+      else if (seat && f.n >= BIG_FIND) say({ big: fill(t.classic.bigFind, { n: f.n }), small: seat.name, color: SKINS[seat.look.color] });
+    };
+    const off = onFx((list, me) => { for (const f of list) if (f.k === 'claim') heard(f, me); else if (f.k === 'pop') popped(f, me); else if (f.k === 'bomb') bomb(f, me); else if (f.k === 'find') found(f, me); else if (f.k === 'wave' && f.id === me) wave(f); });
     const wave = (f: Extract<Fx, { k: 'wave' }>) => {
       const good = f.what === 'clear' || f.what === 'won';
       later(650, () => { (good ? sfx.cheer : sfx.no)(); say({ big: t.run.news[f.what], small: '', color: good ? '#bfff00' : '#ff5cab' }); });
@@ -102,7 +110,7 @@ export function Shouts({ view, room }: { view: RoomView; room: RoomApi }) {
     // The last stretch is announced on this player's own clock, whenever they came in.
     const { endsAt } = now.current.phase;
     const wait = endsAt === null || now.current.game === 'run' ? -1 : endsAt - RUSH_MS - clock();
-    if (wait > 0) later(wait, () => { sfx.win(); say({ big: t.globe.rush, small: now.current.game === 'blast' ? t.blast.double : t.globe.rushHow, color: '#ffd84d' }); });
+    if (wait > 0) later(wait, () => { sfx.win(); say({ big: t.globe.rush, small: now.current.game === 'globe' ? t.globe.rushHow : t.blast.double, color: '#ffd84d' }); });
     return () => { off(); timers.forEach(clearTimeout); setShouts([]); };
   }, [onFx, clock, t]);
   // A new wave says what is different about it.
@@ -119,7 +127,7 @@ export function Shouts({ view, room }: { view: RoomView; room: RoomApi }) {
     <div className={css.shouts} aria-live="polite">
       {fresh && <p key={`w${fresh.wave}`} style={{ color: '#ffd84d' }}><b data-words="">{t.run.kinds[fresh.kind]}</b><span>{fresh.tricks.length ? fresh.tricks.map((k) => t.run.tricks[k]).join(' ') : t.run.kindHow[fresh.kind as 'gems']}</span></p>}
       {shouts.map((s) => (
-        <p key={s.id} style={{ color: s.color }}><b dir="auto">{s.big}</b>{s.small && <span>{s.small}</span>}</p>
+        <p key={s.id} style={{ color: s.color }}><b dir="auto" data-words={/^[+-]?\d/.test(s.big) ? undefined : ''}>{s.big}</b>{s.small && <span>{s.small}</span>}</p>
       ))}
     </div>
   );
