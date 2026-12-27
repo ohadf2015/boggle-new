@@ -64,7 +64,7 @@ describe('HomePageClient invite parsing', () => {
     expect(replaceMock).toHaveBeenCalledWith('/en/multiplayer?room=ABC123&host=Alice');
   });
 
-  it('does NOT redirect new users — FTUE owns the invite hand-off', () => {
+  it('leaves the redirect of new users to LandingView', () => {
     setUrl('?room=ABC123&host=Alice');
     render(<HomePageClient />);
     expect(replaceMock).not.toHaveBeenCalled();
