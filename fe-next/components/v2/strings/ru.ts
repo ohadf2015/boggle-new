@@ -114,7 +114,7 @@ export const ru: V2Strings = {
     tiles: 'клеток: {n}',
     stones: 'брошено камней: {n}',
     streak: 'подряд: {n}',
-    only: 'Слов, которых нет у других: {n}',
+    only: 'Уникальных слов: {n}',
     golds: 'Золотых букв: {n}',
   },
   pages: { mine: 'Вы', photo: 'Фото', awards: 'Награды', all: 'Все' },

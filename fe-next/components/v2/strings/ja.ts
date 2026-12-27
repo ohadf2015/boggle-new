@@ -114,7 +114,7 @@ export const ja: V2Strings = {
     tiles: '{n}マス',
     stones: '石を{n}個投げた',
     streak: '{n}回れんぞく',
-    only: 'だれも見つけていない単語が{n}個',
+    only: '自分だけの単語が{n}個',
     golds: '金の文字を{n}個',
   },
   pages: { mine: '自分', photo: '写真', awards: '賞', all: 'みんな' },

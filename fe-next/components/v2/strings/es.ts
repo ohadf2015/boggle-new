@@ -114,7 +114,7 @@ export const es: V2Strings = {
     tiles: '{n} casilla|{n} casillas',
     stones: '{n} piedra lanzada|{n} piedras lanzadas',
     streak: '{n} seguidas',
-    only: '{n} palabra que nadie más encontró|{n} palabras que nadie más encontró',
+    only: '{n} palabra única|{n} palabras únicas',
     golds: '{n} letra dorada|{n} letras doradas',
   },
   pages: { mine: 'Tú', photo: 'Foto', awards: 'Premios', all: 'Todos' },

@@ -114,7 +114,7 @@ export const sv: V2Strings = {
     tiles: '{n} ruta|{n} rutor',
     stones: '{n} sten kastad|{n} stenar kastade',
     streak: '{n} i rad',
-    only: '{n} ord som ingen annan hittade',
+    only: '{n} unika ord',
     golds: '{n} guldbokstav|{n} guldbokstäver',
   },
   pages: { mine: 'Du', photo: 'Foto', awards: 'Priser', all: 'Alla' },

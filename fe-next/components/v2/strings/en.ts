@@ -117,7 +117,7 @@ export const en = {
     tiles: '{n} tile|{n} tiles',
     stones: '{n} stone thrown|{n} stones thrown',
     streak: '{n} in a row',
-    only: '{n} word nobody else found|{n} words nobody else found',
+    only: '{n} unique word|{n} unique words',
     golds: '{n} gold letter|{n} gold letters',
   },
   pages: { mine: 'You', photo: 'Photo', awards: 'Awards', all: 'Everyone' },
