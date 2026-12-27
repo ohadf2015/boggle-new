@@ -6,7 +6,7 @@ import { fill, type V2Strings } from '../strings';
 export const percent = (land: number) => Math.round((land / TILE_COUNT) * 100);
 export const rarityLine = (t: V2Strings, n: number) => (n === 0 ? t.nobodyElse : n === 1 ? t.oneInCrowd : fill(t.inCrowd, { n }));
 
-export const finaleOf = (view: RoomView): { order: string[]; awards: Award[] } | null => view.rarest?.finale ?? view.globe?.finale ?? view.blast?.finale ?? null;
+export const finaleOf = (view: RoomView): { order: string[]; awards: Award[] } | null => view.rarest?.finale ?? view.globe?.finale ?? view.blast?.finale ?? view.classic?.finale ?? null;
 
 /** A seat's result as this game counts it. */
 export const resultLine = (t: V2Strings, view: RoomView, score: number) => (view.game === 'globe' ? fill(t.globe.ofWorld, { n: percent(score) }) : fill(t.points, { n: score }));
@@ -19,6 +19,8 @@ export function bestOf(t: V2Strings, view: RoomView, seat: string): { title: str
   if (land?.best) return { title: t.award.longest, word: land.best, line: fill(t.awardLine.busy, { n: land.words }) };
   const pop = view.blast?.finale?.best[seat];
   if (pop?.word) return { title: t.award.bigpop, word: pop.word, line: pop.wave ? fill(t.run.reached, { n: pop.wave, points: pop.points }) : fill(t.blast.bestLine, { n: pop.points, blocks: pop.blocks }) };
+  const find = view.classic?.finale?.best[seat];
+  if (find?.word) return { title: find.only ? t.classic.onlyYours : t.award.longest, word: find.word, line: fill(t.awardLine.busy, { n: find.words }) };
   return null;
 }
 

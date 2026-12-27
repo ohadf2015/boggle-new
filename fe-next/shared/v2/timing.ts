@@ -7,6 +7,12 @@ export const GRAB_MS = 120_000;
 export const BLAST_MS = 100_000;
 /** Blast Run has no clock to beat. This only closes a run somebody walked away from. */
 export const RUN_MS = 20 * 60_000;
+/** Classic: how long the board is open. */
+export const FIND_MS = 90_000;
+/** Its ending: a breath, one beat per player, and the word nobody found. */
+export const ONLY_LEAD_MS = 1700;
+export const ONLY_BEAT_MS = 1900;
+export const ONLY_LAST_MS = 3000;
 /** The count at the end: a breath, one beat per player, and a moment for the winner. */
 export const COUNT_LEAD_MS = 1400;
 export const COUNT_BEAT_MS = 850;

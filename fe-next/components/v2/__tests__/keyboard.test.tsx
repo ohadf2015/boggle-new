@@ -48,7 +48,7 @@ describe('shortcuts outside a round', () => {
     fireEvent.keyDown(box, { key: 'Enter' });
     expect(room.act).not.toHaveBeenCalled();
     fireEvent.keyDown(window, { key: '3' });
-    expect(room.act).toHaveBeenCalledWith({ t: 'game', game: 'blast' });
+    expect(room.act).toHaveBeenCalledWith({ t: 'game', game: 'globe' });
   });
   it('leaves Enter to the button that has the focus', () => {
     const room = api();

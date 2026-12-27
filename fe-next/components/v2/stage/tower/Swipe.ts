@@ -1,6 +1,5 @@
-/** My finger, or my keyboard, on the tower: which blocks it holds and what they spell. */
+/** My finger, or my keyboard, on a board of letters: which blocks it holds and what they spell. */
 import { COLS, NEAR, ROWS } from '@/shared/v2/blast/tower';
-import type { BlastView } from '@/shared/v2/blast/types';
 import { pathFor } from '@/shared/v2/globe/typed';
 import { normalizeAnswer } from '@/shared/v2/letters';
 import { buzz, sfx } from '../../sound';
@@ -11,6 +10,12 @@ const LONGEST = 9;
 const ASK_GAP_MS = 60;
 /** Tapped letters nobody follows up let go again. */
 const IDLE_MS = 8000;
+
+/** What is on the board now, column by column from the bottom. */
+export interface Board { ids: readonly number[]; letters: string; kinds: string }
+/** The shape of the board. */
+export interface Grid { cols: number; rows: number; near: readonly (readonly number[])[] }
+const TOWER: Grid = { cols: COLS, rows: ROWS, near: NEAR };
 
 export interface SwipeHooks {
   onFeel: (ids: number[]) => Promise<boolean>;
@@ -25,7 +30,7 @@ export class Swipe {
   path: number[] = [];
   good = false;
   sending = false;
-  private board: BlastView | null = null;
+  private board: Board | null = null;
   private pointer: number | null = null;
   private x = 0;
   private y = 0;
@@ -43,14 +48,14 @@ export class Swipe {
   private late: ReturnType<typeof setTimeout> | null = null;
 
   /** `at` names the block under a point of the screen, or -1. */
-  constructor(private readonly hooks: SwipeHooks, private readonly at: (px: number, py: number, middle: boolean) => number, private readonly changed: (refused?: number[]) => void) {}
+  constructor(private readonly hooks: SwipeHooks, private readonly at: (px: number, py: number, middle: boolean) => number, private readonly changed: (refused?: number[]) => void, private readonly grid: Grid = TOWER) {}
 
   /** The block under the keyboard cursor, or -1. */
   get cursor(): number {
     return this.board?.ids[this.spot] ?? -1;
   }
 
-  sync(board: BlastView): void {
+  sync(board: Board): void {
     this.board = board;
     // My blocks can only go when my own word took them.
     if (!this.sending && this.path.some((id) => !board.ids.includes(id))) this.drop();
@@ -111,7 +116,7 @@ export class Swipe {
       return false;
     }
     const b = this.board;
-    if (b && this.path.length && !NEAR[b.ids.indexOf(last)]?.includes(b.ids.indexOf(id))) this.path = [];
+    if (b && this.path.length && !this.grid.near[b.ids.indexOf(last)]?.includes(b.ids.indexOf(id))) this.path = [];
     this.touch(id);
     if (!this.path.length) this.show();
     return false;
@@ -138,7 +143,7 @@ export class Swipe {
     else {
       const i = b.ids.indexOf(id);
       if (i < 0 || b.kinds[i] === 's' || this.path.includes(id) || this.path.length >= LONGEST) return;
-      if (this.path.length && !NEAR[b.ids.indexOf(last)]?.includes(i)) return;
+      if (this.path.length && !this.grid.near[b.ids.indexOf(last)]?.includes(i)) return;
       this.path.push(id);
     }
     sfx.step(this.path.length - 1);
@@ -217,11 +222,12 @@ export class Swipe {
       return this.hooks.onSpell({ letters: '', good: false });
     }
     if (typeof k === 'object' && 'step' in k) {
+      const { cols, rows } = this.grid;
       const [x, y] = this.spot < 0 ? [0, 0] : k.step;
-      const from = this.spot < 0 ? Math.floor((COLS - 1) / 2) * ROWS + Math.floor(ROWS / 2) : this.spot;
-      const c = Math.min(COLS - 1, Math.max(0, Math.floor(from / ROWS) + x));
-      const r = Math.min(ROWS - 1, Math.max(0, (from % ROWS) + y));
-      this.spot = c * ROWS + r;
+      const from = this.spot < 0 ? Math.floor((cols - 1) / 2) * rows + Math.floor(rows / 2) : this.spot;
+      const c = Math.min(cols - 1, Math.max(0, Math.floor(from / rows) + x));
+      const r = Math.min(rows - 1, Math.max(0, (from % rows) + y));
+      this.spot = c * rows + r;
       return this.changed();
     }
     if (typeof k === 'object' && k.letter === ' ') {
@@ -247,7 +253,7 @@ export class Swipe {
     this.tapping = false;
     this.typed = k === 'del' ? this.typed.slice(0, -1) : (this.typed + k.letter.trim()).slice(0, LONGEST);
     // Bombs and gifts are worth a detour.
-    const path = pathFor(normalizeAnswer(this.typed), b.letters, (i) => (b.kinds[i] === '.' ? 0 : 1), NEAR);
+    const path = pathFor(normalizeAnswer(this.typed), b.letters, (i) => (b.kinds[i] === '.' ? 0 : 1), this.grid.near);
     this.path = (path ?? []).map((i) => b.ids[i]);
     if (k !== 'del') sfx.step(this.typed.length - 1);
     this.show(this.typed);

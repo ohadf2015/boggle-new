@@ -143,6 +143,68 @@ export function drawMap(c: MapCard): HTMLCanvasElement {
   return cv;
 }
 
+export interface BoardCard {
+  word: string;
+  /** Where the word runs on the board. */
+  path: readonly number[];
+  letters: string;
+  /** Nobody else in the room had it. */
+  only: boolean;
+  font: string;
+  rtl: boolean;
+  t: V2Strings;
+}
+
+/** The board of the game with my word on it, so whoever gets the picture starts looking at once. */
+export function drawBoard(c: BoardCard): HTMLCanvasElement {
+  const { cv, x } = blank('#1f6fb0', c.rtl);
+  const side = Math.round(Math.sqrt(c.letters.length));
+  const step = 150;
+  const mid = 775;
+  const box = (px: number, py: number, w: number, r: number, color: string, edge: number) => {
+    x.beginPath();
+    x.roundRect(px - w / 2, py - w / 2, w, w, r);
+    x.fillStyle = color;
+    x.fill();
+    x.lineWidth = edge;
+    x.strokeStyle = INK;
+    x.stroke();
+  };
+  const at = (i: number) => ({ px: W / 2 + (Math.floor(i / side) - (side - 1) / 2) * step, py: mid - ((i % side) - (side - 1) / 2) * step });
+  box(W / 2, mid, side * step + 50, 52, '#ff7a45', 12);
+  box(W / 2, mid, side * step + 8, 34, '#3b2f86', 8);
+  [...c.letters].forEach((ch, i) => {
+    const { px, py } = at(i);
+    box(px, py, step - 18, 30, c.path.includes(i) ? '#bfff00' : '#fff3da', 7);
+  });
+  x.lineJoin = x.lineCap = 'round';
+  for (const [color, width] of [[INK, 30], ['#ffffff', 14]] as const) {
+    x.beginPath();
+    c.path.forEach((i, k) => { const { px, py } = at(i); if (k) x.lineTo(px, py); else x.moveTo(px, py); });
+    x.strokeStyle = color;
+    x.lineWidth = width;
+    x.stroke();
+  }
+  // The letters stay on top of the line.
+  [...c.letters].forEach((ch, i) => {
+    const { px, py } = at(i);
+    if (c.path.includes(i)) box(px, py, step - 62, 26, '#bfff00', 0.01);
+    x.font = `700 92px ${c.font}`;
+    x.fillStyle = INK;
+    x.fillText(ch.toUpperCase(), px, py + 6);
+  });
+  x.font = `600 46px ${c.font}`;
+  x.fillStyle = '#fff6e0';
+  const line = c.only ? c.t.classic.shareTitle : c.t.award.longest;
+  fit(x, line, c.font, 52, W - 140);
+  x.fillText(line, W / 2, 100);
+  const word = c.word.toUpperCase();
+  const size = fit(x, word, c.font, 170, W - 130);
+  bold(x, word, W / 2, 245, '#bfff00', size * 0.16);
+  foot(x, c.font, c.t.classic.shareLine);
+  return cv;
+}
+
 /** The group photo, stuck on a card like one from a photo booth. */
 export function drawPhoto(photo: HTMLCanvasElement, c: { caption: string; font: string; rtl: boolean; t: V2Strings }): HTMLCanvasElement {
   const { cv, x } = blank('#ff5cab', c.rtl);

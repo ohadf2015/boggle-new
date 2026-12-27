@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { COLS, ROWS } from '@/shared/v2/blast/tower';
+import { CELLS, NEAR, SIDE } from '@/shared/v2/classic/board';
 import type { BlastView } from '@/shared/v2/blast/types';
 import { Swipe } from '../stage/tower/Swipe';
 
@@ -71,5 +72,20 @@ describe('ways to spell on the tower', () => {
     s.key('clear');
     expect(s.path).toEqual([]);
     expect(s.cursor).toBe(-1);
+  });
+});
+
+describe('the same finger on the board of Classic', () => {
+  it('knows its own shape: five by five, with the cursor inside it', () => {
+    const hooks = { onFeel: vi.fn(async () => true), onPop: vi.fn(async () => null), onSpell: vi.fn(), onAim: vi.fn() };
+    const s = new Swipe(hooks, () => -1, () => {}, { cols: SIDE, rows: SIDE, near: NEAR });
+    s.sync({ ids: Array.from({ length: CELLS }, (_, i) => i), letters: 'catxx'.padEnd(CELLS, 'x'), kinds: '.'.repeat(CELLS) });
+    for (let k = 0; k < 12; k++) s.key({ step: [1, 1] });
+    expect(s.cursor).toBe(CELLS - 1);
+    s.key('clear');
+    for (const letter of ['C', 'A', 'T']) s.key({ letter });
+    expect(s.path).toEqual([0, 1, 2]);
+    s.key('go');
+    expect(hooks.onPop).toHaveBeenCalledWith([0, 1, 2]);
   });
 });

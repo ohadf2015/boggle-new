@@ -26,6 +26,8 @@ export const SKY: Record<PhaseName, string> = {
   grab: '#123a5c',
   count: '#2a1f66',
   blast: '#1d2a63',
+  find: '#2b86cf',
+  only: '#2b86cf',
   finale: '#57235f',
 };
 

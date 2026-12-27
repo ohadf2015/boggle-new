@@ -119,7 +119,7 @@ function Mine({ view, room, onShare }: { view: RoomView; room: RoomApi; onShare:
   const [busy, setBusy] = useState(false);
   const p = placeOf(view)!;
   const best = bestOf(t, view, view.you);
-  const missed = view.blast?.finale?.best[view.you]?.missed;
+  const missed = (view.blast ?? view.classic)?.finale?.best[view.you]?.missed;
   return (
     <div className={css.mine}>
       <div className={css.place}>

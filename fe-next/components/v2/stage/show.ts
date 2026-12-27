@@ -2,6 +2,7 @@
 import type * as THREE from 'three';
 import type { Fx, PhaseName, RoomView } from '@/shared/v2/types';
 import type { Character } from './character';
+import type { Ground } from './ground';
 import type { Bits, Kit } from './kit';
 import type { Shot } from './shots';
 
@@ -11,6 +12,8 @@ export interface Backstage {
   readonly canvas: HTMLCanvasElement;
   readonly kit: Kit;
   readonly bits: Bits;
+  /** What boards stand on instead of the cake. */
+  readonly ground: Ground;
   readonly people: ReadonlyMap<string, Character>;
   /** Prefers less motion. */
   readonly quiet: boolean;

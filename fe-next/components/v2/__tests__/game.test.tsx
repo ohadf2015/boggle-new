@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryTally } from '@/shared/v2/rarest/crowd';
 import type { ClueData } from '@/shared/v2/rarest/types';
+import type { RoomView } from '@/shared/v2/types';
 import V2App from '../V2App';
 import { readKey } from '../hud/Keys';
 import { dialLocal } from '../link/localLink';
@@ -84,6 +85,30 @@ describe('a game on screen', () => {
     await until('Awards', 130_000);
     fireEvent.click(screen.getByRole('tab', { name: 'Awards' }));
     expect(screen.getByText('Biggest blast')).toBeTruthy();
+  }, 60_000);
+  it('plays Classic to the end: words, the ones only one player found, and the results', async () => {
+    let act_!: ReturnType<Dial>['act'];
+    let last!: RoomView;
+    const plain = dialLocal({ clues, globe, tally: new MemoryTally(), isWord: () => false });
+    open((device, on) => {
+      const line = plain(device, { ...on, view: (v) => { last = v; on.view(v); } });
+      act_ = line.act;
+      return line;
+    });
+    await waitFor(() => screen.getByRole('button', { name: 'Classic' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Classic' }));
+    for (let i = 0; i < 40 && screen.queryAllByText('bot').length < 3; i++) await pass(250);
+    fireEvent.click(screen.getByRole('button', { name: "I'm ready" }));
+    await until('Turn the board to see new words');
+    for (let i = 0; i < 20 && !last.classic!.hint; i++) await pass(250);
+    const { hint, letters } = last.classic!;
+    await act(async () => { expect(await act_({ t: 'pop', ids: hint! })).toEqual({ ok: true }); });
+    await until(hint!.map((i) => letters[i]).join(''));
+    expect(screen.queryByText('Turn the board to see new words')).toBeNull();
+    await until(/found count again|Nobody found/, 100_000);
+    await until('Awards', 40_000);
+    fireEvent.click(screen.getByRole('tab', { name: 'Awards' }));
+    expect(screen.getByText('Longest word')).toBeTruthy();
   }, 60_000);
 });
 

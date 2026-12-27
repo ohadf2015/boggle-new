@@ -1,6 +1,6 @@
-/** What the tower stands on: a flashing dance floor in the arcade, or the cobbles of the boss's castle. The cake sinks away while it is up. */
+/** What a board stands on: a flashing dance floor in the arcade, the cobbles of the boss's castle, or grass. The cake sinks away while it is up. */
 import * as THREE from 'three';
-import { ease, type Kit } from '../kit';
+import { ease, type Kit } from './kit';
 
 const COLS = 23;
 const ROWS = 8;
@@ -9,18 +9,22 @@ const SIZE = 1.15;
 const DANCE = ['#8d3a92', '#5136ae', '#2b6aa6', '#6d4fc0'].map((c) => new THREE.Color(c));
 const DARK = new THREE.Color('#3a2a78');
 const COBBLE = ['#2f7f86', '#276d78', '#3a939a'].map((c) => new THREE.Color(c));
+const GRASS = ['#58b84a', '#4aa843', '#66c654'].map((c) => new THREE.Color(c));
 const LAVA = ['#8a2a4a', '#74203f', '#a5385a'].map((c) => new THREE.Color(c));
 
-export type World = 'arcade' | 'castle' | 'lava';
+export type World = 'arcade' | 'castle' | 'lava' | 'garden';
+
+const ROCKS = { castle: COBBLE, lava: LAVA, garden: GRASS };
 
 export class Ground {
   readonly mesh: THREE.InstancedMesh;
   world: World | null = null;
   private up = 0;
 
-  constructor(kit: Kit, z: number) {
+  /** `cake`: what stands there otherwise. */
+  constructor(kit: Kit, private readonly cake: THREE.Object3D) {
     this.mesh = new THREE.InstancedMesh(kit.box(SIZE * 0.95, 0.6, SIZE * 0.95, 0.1, 4), kit.toon('#ffffff'), COLS * ROWS);
-    this.mesh.position.z = z;
+    this.mesh.position.z = 1.1;
     this.mesh.visible = false;
     this.mesh.frustumCulled = false;
     this.mesh.receiveShadow = true;
@@ -54,18 +58,18 @@ export class Ground {
       const c = i % COLS;
       const r = Math.floor(i / COLS);
       const lit = (c + r) % 2 === 0;
-      this.mesh.setColorAt(i, world === 'arcade' ? (lit ? DANCE[(c * 2 + r * 3 + Math.floor(beat / 3)) % 4] : DARK) : (world === 'lava' ? LAVA : COBBLE)[(i * 7) % 3]);
+      this.mesh.setColorAt(i, world === 'arcade' ? (lit ? DANCE[(c * 2 + r * 3 + Math.floor(beat / 3)) % 4] : DARK) : ROCKS[world][(i * 7) % 3]);
     }
     this.mesh.instanceColor!.needsUpdate = true;
   }
 
-  /** Returns how far the cake is out of the way, 0 to 1. */
-  tick(dt: number): number {
+  tick(dt: number): void {
     this.up += ((this.world ? 1 : 0) - this.up) * ease(6, dt);
     if (this.up < 0.004) this.up = 0;
     this.mesh.visible = this.up > 0;
     this.mesh.position.y = (this.up - 1) * 9;
-    return this.up;
+    this.cake.position.y = -9 * this.up;
+    this.cake.visible = this.up < 0.98;
   }
 
   dispose(): void {
