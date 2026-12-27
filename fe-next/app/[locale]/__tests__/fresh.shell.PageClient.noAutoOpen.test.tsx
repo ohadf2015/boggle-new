@@ -2,7 +2,7 @@
  * Homepage gauntlet SPEC §8 (lead override): a plain fresh web visitor is no
  * longer trapped in an auto-opened OnboardingFlow overlay (scroll p50 was 0%).
  * They land on the scrollable fresh page; PLAY opens OnboardingFlow.
- * High-intent arrivals still auto-open: ?room= invites, ?next= bounces and
+ * High-intent arrivals still auto-open: ?next= bounces and
  * CrazyGames portal traffic (see the invite/nextParam/cgAutoOnboard tests).
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';

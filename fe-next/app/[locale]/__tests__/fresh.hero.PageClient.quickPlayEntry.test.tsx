@@ -1,7 +1,7 @@
 /**
  * Piece B (hero): the fresh page's PLAY opens OnboardingFlow straight into quick
- * play (entry="quickPlay"). High-intent auto-opens (?next= bounce, ?room=
- * invite, CrazyGames) keep the full flow (no entry). When the quick-play flow
+ * play (entry="quickPlay"). High-intent auto-opens (?next= bounce,
+ * CrazyGames) keep the full flow (no entry). When the quick-play flow
  * completes it navigates away; the homepage must not flash back underneath
  * while the game route loads, so a cover stays up.
  */
