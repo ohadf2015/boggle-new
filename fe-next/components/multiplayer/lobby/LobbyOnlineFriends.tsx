@@ -35,7 +35,7 @@ function OnlineFriendsRow({ gameCode, onMore, className }: Props) {
       className={cn('flex items-center gap-2 rounded-neo border-2 border-neo-black bg-neo-navy-light/70 px-2 py-1.5 shadow-hard-sm', className)}
     >
       <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full border border-neo-black bg-neo-lime" />
-      <p className="shrink-0 font-neo-display text-[11px] font-bold uppercase tracking-wide text-neo-lime">
+      <p className="shrink-0 font-neo-display text-[11px] max-[719px]:text-sm font-bold uppercase tracking-wide text-neo-lime">
         {t('friendSocial.onlineNowLabel')}
       </p>
       <ul className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto scrollbar-none">
@@ -47,7 +47,7 @@ function OnlineFriendsRow({ gameCode, onMore, className }: Props) {
               <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-neo-black">
                 <Avatar customAvatar={f.customAvatar} userId={f.odUserId} size="sm" className="h-full w-full" />
               </span>
-              <span dir="auto" className="max-w-[7rem] truncate text-xs font-bold text-neo-white">
+              <span dir="auto" className="max-w-[7rem] truncate text-xs max-[719px]:text-sm font-bold text-neo-white">
                 {name}
               </span>
               <button
@@ -63,7 +63,7 @@ function OnlineFriendsRow({ gameCode, onMore, className }: Props) {
                 {state === 'busy' ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
                   : state === 'sent' ? <Check aria-hidden className="h-4 w-4" strokeWidth={3} />
                   : <Send aria-hidden className="h-4 w-4 rtl:-scale-x-100" />}
-                <span className="font-neo-display text-[11px] font-bold uppercase">
+                <span className="font-neo-display text-[11px] max-[719px]:text-sm font-bold uppercase">
                   {state === 'sent' ? t('friendSocial.invited') : t('friendSocial.invite')}
                 </span>
               </button>
@@ -76,7 +76,7 @@ function OnlineFriendsRow({ gameCode, onMore, className }: Props) {
           type="button"
           onClick={onMore}
           aria-label={t('friendSocial.moreOnline', { count: extra })}
-          className="inline-flex h-8 min-w-[44px] shrink-0 items-center justify-center rounded-full border-2 border-neo-black bg-neo-cyan px-2 font-neo-display text-xs font-bold text-neo-black"
+          className="inline-flex h-8 min-w-[44px] shrink-0 items-center justify-center rounded-full border-2 border-neo-black bg-neo-cyan px-2 font-neo-display text-xs max-[719px]:text-sm font-bold text-neo-black"
         >
           <span dir="ltr">+{extra}</span>
         </button>

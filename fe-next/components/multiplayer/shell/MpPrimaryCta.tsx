@@ -36,7 +36,7 @@ export function MpPrimaryCta({ label, sublabel, tone, badge, onPress, disabled, 
       )}
     >
       {loading ? <Loader2 aria-hidden="true" className="animate-spin" /> : <span className="leading-tight">{label}</span>}
-      {sublabel && !loading && <span className="text-xs font-neo-body normal-case opacity-80 leading-tight">{sublabel}</span>}
+      {sublabel && !loading && <span className="text-xs max-[719px]:text-sm font-neo-body normal-case opacity-80 leading-tight">{sublabel}</span>}
       {badge && (
         <span className="absolute -top-2 end-2 rounded-full border-2 border-neo-black bg-neo-yellow px-2 text-[10px] text-neo-black">
           {badge}

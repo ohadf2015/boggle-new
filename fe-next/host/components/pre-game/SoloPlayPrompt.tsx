@@ -29,7 +29,7 @@ export const SoloPlayPrompt = memo<SoloPlayPromptProps>(function SoloPlayPrompt(
       </span>
       <div className="flex-1 min-w-0">
         <p className="font-neo-display font-bold text-[length:calc(14px*var(--mp-u,1))] leading-tight text-neo-white truncate">{t('hostView.soloPrompt.title')}</p>
-        <LobbyQuip t={t} className="font-neo-body font-bold text-[length:calc(12px*var(--mp-u,1))] leading-tight text-neo-cyan truncate" />
+        <LobbyQuip t={t} className="font-neo-body font-bold text-[length:calc(12px*var(--mp-u,1))] max-[719px]:text-sm leading-tight text-neo-cyan truncate" />
       </div>
       {onPlayVsBots && (
       <button

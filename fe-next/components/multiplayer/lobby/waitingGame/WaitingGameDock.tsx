@@ -51,7 +51,7 @@ export function WaitingGameDock({ t, className, onOpenChange }: WaitingGameDockP
       </span>
       <span>{t('lobby.fun.play')}</span>
       {best > 0 && (
-        <span className="rounded-full bg-neo-black/80 px-2 py-0.5 text-[11px] text-neo-yellow tabular-nums">{t('lobby.fun.best', { score: best })}</span>
+        <span className="rounded-full bg-neo-black/80 px-2 py-0.5 text-[11px] max-[719px]:text-sm text-neo-yellow tabular-nums">{t('lobby.fun.best', { score: best })}</span>
       )}
     </button>
   );

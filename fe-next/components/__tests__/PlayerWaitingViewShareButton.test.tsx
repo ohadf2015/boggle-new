@@ -219,7 +219,7 @@ describe('PlayerWaitingView - Command Center Style', () => {
     it('should show empty slots when fewer than max players', () => {
       render(<PlayerWaitingView {...defaultProps} />, { wrapper: createWrapper() });
       // With 2 players, should show 3 empty slots (min(5, 8) - 2 = 3)
-      const joinTexts = screen.getAllByText('common.join');
+      const joinTexts = screen.getAllByText('mpUi.entry.joinRow');
       expect(joinTexts.length).toBeGreaterThan(0);
     });
   });
