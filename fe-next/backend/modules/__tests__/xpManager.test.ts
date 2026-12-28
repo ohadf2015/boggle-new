@@ -3,13 +3,19 @@
  */
 import {
   canPrestige,
+  getPrestigeMultiplier,
+  getPrestigeDisplay,
   getNextPrestigeRewards,
+  getPrestigeInfo,
+  applyPrestigeMultiplier,
   toRoman,
   getXpForLevel,
   getLevelFromXp,
   getXpProgress,
   calculateGameXp,
   hasRealOpponent,
+  getDiminishingReturnsFactor,
+  getDailyXpCap,
   PRESTIGE_CONFIG,
   XP_CONFIG,
 } from '../xpManager';
@@ -65,6 +71,59 @@ describe('canPrestige', () => {
   });
 });
 
+// ===== getPrestigeMultiplier =====
+describe('getPrestigeMultiplier', () => {
+  it('returns 1.0 for prestige 0', () => {
+    expect(getPrestigeMultiplier(0)).toBe(1.0);
+  });
+
+  it('returns 1.05 for prestige 1 (only rank 1 bonus)', () => {
+    expect(getPrestigeMultiplier(1)).toBe(1.05);
+  });
+
+  it('accumulates bonuses across ranks (prestige 2 = 1.0 + 0.05 + 0.10 = 1.15)', () => {
+    expect(getPrestigeMultiplier(2)).toBe(1.15);
+  });
+
+  it('accumulates bonuses across ranks (prestige 3 = 1.0 + 0.05 + 0.10 + 0.15 = 1.30)', () => {
+    expect(getPrestigeMultiplier(3)).toBe(1.30);
+  });
+
+  it('accumulates bonuses across ranks (prestige 5 = 1.0 + 0.05 + 0.10 + 0.15 + 0.20 + 0.25 = 1.75)', () => {
+    expect(getPrestigeMultiplier(5)).toBe(1.75);
+  });
+
+  it('caps at max prestige for out-of-range values', () => {
+    // Prestige 99 clamps to MAX_PRESTIGE (5), returns full accumulated bonus
+    expect(getPrestigeMultiplier(99)).toBe(getPrestigeMultiplier(5));
+  });
+
+  it('returns 1.0 for negative prestige', () => {
+    expect(getPrestigeMultiplier(-1)).toBe(1.0);
+  });
+});
+
+// ===== getPrestigeDisplay =====
+describe('getPrestigeDisplay', () => {
+  it('returns null for prestige 0', () => {
+    expect(getPrestigeDisplay(0)).toBeNull();
+  });
+
+  it('returns display info for prestige 1-5', () => {
+    for (let i = 1; i <= 5; i++) {
+      const display = getPrestigeDisplay(i);
+      expect(display).not.toBeNull();
+      expect(display).toHaveProperty('name');
+      expect(display).toHaveProperty('color');
+      expect(display).toHaveProperty('icon');
+    }
+  });
+
+  it('returns null for invalid prestige', () => {
+    expect(getPrestigeDisplay(6)).toBeNull();
+  });
+});
+
 // ===== getNextPrestigeRewards =====
 describe('getNextPrestigeRewards', () => {
   it('returns rewards for prestige 0 -> 1', () => {
@@ -77,6 +136,21 @@ describe('getNextPrestigeRewards', () => {
 
   it('returns empty for max prestige', () => {
     expect(getNextPrestigeRewards(5)).toEqual([]);
+  });
+});
+
+// ===== applyPrestigeMultiplier =====
+describe('applyPrestigeMultiplier', () => {
+  it('applies 1.0x correctly', () => {
+    expect(applyPrestigeMultiplier(100, 1.0)).toBe(100);
+  });
+
+  it('applies 1.05x correctly', () => {
+    expect(applyPrestigeMultiplier(100, 1.05)).toBe(105);
+  });
+
+  it('rounds to nearest integer', () => {
+    expect(applyPrestigeMultiplier(33, 1.05)).toBe(35); // 34.65 -> 35
   });
 });
 
@@ -186,3 +260,72 @@ describe('calculateGameXp', () => {
   });
 });
 
+// ===== getDiminishingReturnsFactor =====
+describe('getDiminishingReturnsFactor', () => {
+  it('returns 1.0 for levels 1-25', () => {
+    expect(getDiminishingReturnsFactor(1)).toBe(1.0);
+    expect(getDiminishingReturnsFactor(25)).toBe(1.0);
+  });
+
+  it('returns 0.85 for levels 26-50', () => {
+    expect(getDiminishingReturnsFactor(26)).toBe(0.85);
+    expect(getDiminishingReturnsFactor(50)).toBe(0.85);
+  });
+
+  it('returns 0.70 for levels 51-75', () => {
+    expect(getDiminishingReturnsFactor(51)).toBe(0.70);
+    expect(getDiminishingReturnsFactor(75)).toBe(0.70);
+  });
+
+  it('returns 0.55 for levels 76-100', () => {
+    expect(getDiminishingReturnsFactor(76)).toBe(0.55);
+    expect(getDiminishingReturnsFactor(100)).toBe(0.55);
+  });
+});
+
+// ===== getDailyXpCap =====
+describe('getDailyXpCap', () => {
+  it('returns full XP when under first threshold', () => {
+    const result = getDailyXpCap(100, 0);
+    expect(result).toBe(100);
+  });
+
+  it('returns full XP up to FULL_RATE threshold', () => {
+    const result = getDailyXpCap(100, 1400);
+    // dailyXpSoFar=1400, earning 100 more → 1500 total, all in FULL_RATE zone
+    expect(result).toBe(100);
+  });
+
+  it('halves XP in the HALF_RATE zone (1500-3000)', () => {
+    const result = getDailyXpCap(200, 1500);
+    // All 200 XP falls in the half-rate zone → 100
+    expect(result).toBe(100);
+  });
+
+  it('quarters XP above QUARTER_RATE threshold (3000+)', () => {
+    const result = getDailyXpCap(400, 3000);
+    // All 400 XP falls in the quarter-rate zone → 100
+    expect(result).toBe(100);
+  });
+
+  it('handles XP that spans multiple zones', () => {
+    // dailyXpSoFar=1400, earning 200 → 100 at full rate, 100 at half rate = 100+50 = 150
+    const result = getDailyXpCap(200, 1400);
+    expect(result).toBe(150);
+  });
+
+  it('returns at least 1 XP when earning positive amount', () => {
+    const result = getDailyXpCap(1, 99999);
+    expect(result).toBeGreaterThanOrEqual(1);
+  });
+});
+
+// ===== getPrestigeInfo =====
+describe('getPrestigeInfo', () => {
+  it('returns comprehensive info for prestige 0', () => {
+    const info = getPrestigeInfo(100, 0);
+    expect(info.canPrestige).toBe(true);
+    expect(info.prestigeMultiplier).toBe(1.0);
+    expect(info.nextPrestigeRewards.length).toBeGreaterThan(0);
+  });
+});
