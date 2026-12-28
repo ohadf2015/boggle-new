@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { pickRivalReminderCopy } from '../rivalReminderCopy';
 import { DAILY_MODES, blastIsDaily, dailyModeEvent, dailyModeHref, dailyModesFor } from '../dailyModes';
 
 const hunt = (language: string) => dailyModesFor(language).find((m) => m.id === 'word-hunt')!;
@@ -22,5 +23,13 @@ describe('Blast 3D in the place of Word Hunt', () => {
     vi.stubEnv('NEXT_PUBLIC_BLAST_DAILY_OFF', '1');
     expect(blastIsDaily('en')).toBe(false);
     expect(dailyModesFor('he')).toBe(DAILY_MODES);
+  });
+
+  it('is the game a reminder names when a rival has finished it', () => {
+    const text = (locale: 'en' | 'he' | 'sv') => Array.from({ length: 12 }, (_, i) => pickRivalReminderCopy({ userId: `u${i}`, date: '2026-12-29', hoursLeft: 8, locale, rivalUsername: 'Maya', mode: 'wordHunt' })).map((c) => `${c.title} ${c.body}`).join(' ');
+    expect(text('en')).toContain('Blast 3D');
+    expect(text('en')).not.toContain('Word Hunt');
+    expect(text('he')).toContain('פיצוץ 3D');
+    expect(text('sv')).not.toContain('3D');
   });
 });
