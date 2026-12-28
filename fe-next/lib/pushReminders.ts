@@ -94,7 +94,7 @@ export async function getDailyChallengePushRecipients(): Promise<DailyPushRecipi
       .eq('puzzle_date', today)
       .in('player_id', userIds),
     supabase
-      .from('daily_word_hunt_attempts')
+      .from('daily_main_plays')
       .select('player_id')
       .eq('puzzle_date', today)
       .in('player_id', userIds),
@@ -217,7 +217,7 @@ export async function getSmartDailyChallengePushRecipients(
       .eq('puzzle_date', today)
       .in('player_id', userIds),
     supabase
-      .from('daily_word_hunt_attempts')
+      .from('daily_main_plays')
       .select('player_id')
       .eq('puzzle_date', today)
       .in('player_id', userIds),

@@ -82,7 +82,7 @@ describe('DailyFlowChrome smart skip', () => {
   it('given the last quest and an unplayed required quest, skip wraps to it', () => {
     setPlayed({ wordWheel: true });
     render(<DailyFlowChrome modeId="connections" intro={false} />);
-    expect(screen.getByTestId('skip-optional').getAttribute('href')).toBe('/he/daily/word-hunt');
+    expect(screen.getByTestId('skip-optional').getAttribute('href')).toBe('/he/daily/blast-3d');
   });
 
   it('given play state is still loading, no skip is offered yet', () => {

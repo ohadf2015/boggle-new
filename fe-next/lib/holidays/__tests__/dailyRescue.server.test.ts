@@ -22,7 +22,7 @@ function world(extra: Record<string, Record<string, unknown>[]> = {}) {
         { user_id: 'inv', event_key: 'hanukkah-2026', day_index: 0 },
         { user_id: 'inv', event_key: 'hanukkah-2026', day_index: 3 },
       ],
-      daily_word_hunt_attempts: [{ player_id: 'fr', puzzle_date: TODAY }],
+      daily_main_plays: [{ player_id: 'fr', puzzle_date: TODAY }],
       ...extra,
     },
   });
@@ -49,7 +49,7 @@ describe('rescueInviter', () => {
   });
 
   it('Given the friend did not finish a game today, Then nothing relights', async () => {
-    const f = world({ daily_word_hunt_attempts: [] });
+    const f = world({ daily_main_plays: [] });
     expect(await rescueInviter({ supabase: f.supabase, friendId: 'fr', ref: 'NOA123', holiday: 'hanukkah', localDate: TODAY })).toEqual({ status: 'not_finished' });
   });
 

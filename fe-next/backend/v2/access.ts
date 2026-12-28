@@ -23,6 +23,12 @@ export async function adminFromToken(token: unknown, supabase: ProfilesLike | nu
   }
 }
 
+/** The account id behind a token, or null for a guest. */
+export async function userFromToken(token: unknown, supabase: ProfilesLike | null): Promise<string | null> {
+  if (typeof token !== 'string' || !token) return null;
+  return (await verifySocketToken(token, supabase))?.userId ?? null;
+}
+
 export async function mayPlay(token: unknown, admin: (token: unknown) => Promise<string | null>): Promise<boolean> {
   return isV2Open() || (await admin(token)) !== null;
 }

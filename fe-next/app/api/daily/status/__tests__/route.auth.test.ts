@@ -50,7 +50,7 @@ describe('GET /api/daily/status — authed', () => {
 
   it('given a cookie session for the requested user, returns 200 with today played per mode', async () => {
     getAuthedUser.mockResolvedValue({ id: USER });
-    tables.daily_word_hunt_attempts = [{ puzzle_date: '2026-09-21' }];
+    tables.daily_main_plays = [{ puzzle_date: '2026-09-21' }];
     tables.daily_word_wheel_attempts = [{ puzzle_date: '2026-09-20' }];
     tables.daily_word_tower_attempts = [{ puzzle_date: '2026-09-21' }];
     tables.connections_daily_scores = [];
@@ -70,7 +70,7 @@ describe('GET /api/daily/status — authed', () => {
 
   it('Given a missed day replayed inside the catch-up window, Then the current streak is restored and the repair is reported', async () => {
     getAuthedUser.mockResolvedValue({ id: USER });
-    tables.daily_word_hunt_attempts = [
+    tables.daily_main_plays = [
       { puzzle_date: '2026-09-21', is_catchup: false },
       { puzzle_date: '2026-09-20', is_catchup: true },
       { puzzle_date: '2026-09-19', is_catchup: false },
@@ -90,7 +90,7 @@ describe('GET /api/daily/status — authed', () => {
 
   it('Given only live plays, Then nothing is reported as repaired', async () => {
     getAuthedUser.mockResolvedValue({ id: USER });
-    tables.daily_word_hunt_attempts = [{ puzzle_date: '2026-09-21', is_catchup: false }];
+    tables.daily_main_plays = [{ puzzle_date: '2026-09-21', is_catchup: false }];
     tables.daily_word_wheel_attempts = [];
     tables.daily_word_tower_attempts = [];
     tables.connections_daily_scores = [];
@@ -105,7 +105,7 @@ describe('GET /api/daily/status — authed', () => {
 
   it('ignores a daily_puzzle_streaks row and counts tower dates into longest', async () => {
     getAuthedUser.mockResolvedValue({ id: USER });
-    tables.daily_word_hunt_attempts = [{ puzzle_date: '2026-09-21' }, { puzzle_date: '2026-09-19' }];
+    tables.daily_main_plays = [{ puzzle_date: '2026-09-21' }, { puzzle_date: '2026-09-19' }];
     tables.daily_word_wheel_attempts = [];
     tables.daily_word_tower_attempts = [{ puzzle_date: '2026-09-20' }];
     tables.connections_daily_scores = [];
@@ -143,7 +143,7 @@ describe('GET /api/daily/status — authed', () => {
 
   it('given a player without a profile row, still answers 200 with no freezes', async () => {
     getAuthedUser.mockResolvedValue({ id: USER });
-    tables.daily_word_hunt_attempts = [{ puzzle_date: '2026-09-21' }];
+    tables.daily_main_plays = [{ puzzle_date: '2026-09-21' }];
     const { GET } = await import('../route');
     const res = await GET(req(`userId=${USER}`));
     expect(res.status).toBe(200);
@@ -152,7 +152,7 @@ describe('GET /api/daily/status — authed', () => {
 
   it('given a freeze already spent on yesterday, keeps the streak bridged and counts both freeze pools', async () => {
     getAuthedUser.mockResolvedValue({ id: USER });
-    tables.daily_word_hunt_attempts = [{ puzzle_date: '2026-09-19' }, { puzzle_date: '2026-09-21' }];
+    tables.daily_main_plays = [{ puzzle_date: '2026-09-19' }, { puzzle_date: '2026-09-21' }];
     tables.daily_streak_freezes = [{ frozen_date: '2026-09-20' }];
     tables.player_engagement = { streak_freezes_available: 1 };
     tables.profiles = { streak_freeze_count: 0 };
@@ -165,7 +165,7 @@ describe('GET /api/daily/status — authed', () => {
 
   it('given guest days carried over at signup, counts them in the streak like the hub does', async () => {
     getAuthedUser.mockResolvedValue({ id: USER });
-    tables.daily_word_hunt_attempts = [{ puzzle_date: '2026-09-21' }];
+    tables.daily_main_plays = [{ puzzle_date: '2026-09-21' }];
     tables.daily_streak_carryover = [{ carried_date: '2026-09-19' }, { carried_date: '2026-09-20' }];
     tables.profiles = { streak_freeze_count: 0 };
 
@@ -174,11 +174,11 @@ describe('GET /api/daily/status — authed', () => {
     expect(body.streak.current).toBe(3);
   });
 
-  it.each(['daily_word_hunt_attempts', 'daily_word_wheel_attempts', 'daily_word_tower_attempts', 'connections_daily_scores', 'profiles', 'player_engagement', 'daily_streak_freezes'])(
+  it.each(['daily_main_plays', 'daily_word_wheel_attempts', 'daily_word_tower_attempts', 'connections_daily_scores', 'profiles', 'player_engagement', 'daily_streak_freezes'])(
     'given the %s read fails, answers 500 rather than a fake "nothing played, streak 0"',
     async (table) => {
       getAuthedUser.mockResolvedValue({ id: USER });
-      tables.daily_word_hunt_attempts = [{ puzzle_date: '2026-09-21' }];
+      tables.daily_main_plays = [{ puzzle_date: '2026-09-21' }];
       tables.profiles = { streak_freeze_count: 1 };
       failing.add(table);
       const { GET } = await import('../route');

@@ -1,6 +1,7 @@
 import { io } from 'socket.io-client';
 import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
 import { retryRefusedSocket } from '@/lib/multiplayer/refusedRetry';
+import { getGuestFingerprint } from '@/utils/dailyChallenge/guestPlayer';
 import { createClient } from '@/utils/supabase/client';
 import { getSocketURL } from '@/utils/SocketContext';
 import type { HelloReply, Result } from '@/shared/v2/types';
@@ -13,14 +14,17 @@ export const dialServer: Dial = (device, on) => {
   const socket = io(`${getSocketURL()}/v2`, {
     forceNew: true,
     transports: ['websocket', 'polling'],
+    // Some school and office networks block web sockets: fall back to plain requests instead of failing.
+    tryAllTransports: true,
     reconnectionDelay: 400,
     reconnectionDelayMax: 4000,
     // Asked again on every reconnect, so a renewed sign-in is used.
     auth: (cb) => {
-      createClient().auth.getSession().then(
-        ({ data }) => cb({ device, token: data.session?.access_token }),
-        () => cb({ device }),
-      );
+      // The guest id is the one the other daily games use, so a guest's streak and board name follow them here.
+      void Promise.all([
+        createClient().auth.getSession().then(({ data }) => data.session?.access_token, () => undefined),
+        getGuestFingerprint().catch(() => ''),
+      ]).then(([token, guest]) => cb({ device, token, guest }));
     },
   });
   const again = retryRefusedSocket(socket);

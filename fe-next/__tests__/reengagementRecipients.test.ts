@@ -44,7 +44,7 @@ interface QueryStub {
  * Build a Supabase mock where each `.from(table)` call returns a fresh chain
  * whose terminal `.single()` / `.maybeSingle()` resolves to the matching stub.
  * Stubs are matched in declaration order — first stub for a table wins, then
- * is consumed (so a second `from('daily_word_hunt_attempts')` hits the next
+ * is consumed (so a second `from('daily_main_plays')` hits the next
  * stub for that table).
  */
 function makeSupabase(stubs: QueryStub[], authUsers: { id: string; email: string; email_confirmed_at?: string | null }[]) {
@@ -111,7 +111,7 @@ describe('getReengagementRecipients — any-game gate', () => {
       [
         { table: 'profiles', data: [baseProfile] },
         // No recent daily attempt (both live tables)
-        { table: 'daily_word_hunt_attempts', data: null },
+        { table: 'daily_main_plays', data: null },
         { table: 'daily_word_wheel_attempts', data: null },
         // Recent activity in some other game mode → MUST cause skip
         {
@@ -135,10 +135,10 @@ describe('getReengagementRecipients — any-game gate', () => {
     const supa = makeSupabase(
       [
         { table: 'profiles', data: [baseProfile] },
-        { table: 'daily_word_hunt_attempts', data: null }, // no recent daily (hunt)
+        { table: 'daily_main_plays', data: null }, // no recent daily (hunt)
         { table: 'daily_word_wheel_attempts', data: null }, // no recent daily (wheel)
         { table: 'player_engagement', data: null }, // no recent any-mode
-        { table: 'daily_word_hunt_attempts', data: [{ player_id: 'user-1' }] }, // historical play exists (hunt)
+        { table: 'daily_main_plays', data: [{ player_id: 'user-1' }] }, // historical play exists (hunt)
       ],
       [{ id: 'user-1', email: 'test@example.com' }],
     );
@@ -154,10 +154,10 @@ describe('getReengagementRecipients — any-game gate', () => {
     const supa = makeSupabase(
       [
         { table: 'profiles', data: [baseProfile] },
-        { table: 'daily_word_hunt_attempts', data: null },
+        { table: 'daily_main_plays', data: null },
         { table: 'daily_word_wheel_attempts', data: null },
         { table: 'player_engagement', data: null },
-        { table: 'daily_word_hunt_attempts', data: [{ player_id: 'user-1' }] },
+        { table: 'daily_main_plays', data: [{ player_id: 'user-1' }] },
       ],
       [{ id: 'user-1', email: 'typo@studnets.example.edu', email_confirmed_at: null }],
     );
@@ -171,10 +171,10 @@ describe('getReengagementRecipients — any-game gate', () => {
     const supa = makeSupabase(
       [
         { table: 'profiles', data: [baseProfile] },
-        { table: 'daily_word_hunt_attempts', data: null }, // no recent daily (hunt)
+        { table: 'daily_main_plays', data: null }, // no recent daily (hunt)
         { table: 'daily_word_wheel_attempts', data: null }, // no recent daily (wheel)
         { table: 'player_engagement', data: null }, // no recent any-mode
-        { table: 'daily_word_hunt_attempts', data: null }, // no historical hunt
+        { table: 'daily_main_plays', data: null }, // no historical hunt
         { table: 'daily_word_wheel_attempts', data: [{ player_id: 'user-1' }] }, // historical wheel play
       ],
       [{ id: 'user-1', email: 'test@example.com' }],
@@ -190,10 +190,10 @@ describe('getReengagementRecipients — any-game gate', () => {
     const supa = makeSupabase(
       [
         { table: 'profiles', data: [baseProfile] },
-        { table: 'daily_word_hunt_attempts', data: null }, // no recent daily (hunt)
+        { table: 'daily_main_plays', data: null }, // no recent daily (hunt)
         { table: 'daily_word_wheel_attempts', data: null }, // no recent daily (wheel)
         { table: 'player_engagement', data: null }, // no recent any-mode
-        { table: 'daily_word_hunt_attempts', data: null }, // no historical hunt
+        { table: 'daily_main_plays', data: null }, // no historical hunt
         { table: 'daily_word_wheel_attempts', data: null }, // no historical wheel
       ],
       [{ id: 'user-1', email: 'test@example.com' }],
@@ -221,10 +221,10 @@ describe('getReengagementRecipients — any-game gate', () => {
     const supa = makeSupabase(
       [
         { table: 'profiles', data: [baseProfile] },
-        { table: 'daily_word_hunt_attempts', data: null },
+        { table: 'daily_main_plays', data: null },
         { table: 'daily_word_wheel_attempts', data: null },
         { table: 'player_engagement', data: null },
-        { table: 'daily_word_hunt_attempts', data: [{ player_id: 'user-1' }] },
+        { table: 'daily_main_plays', data: [{ player_id: 'user-1' }] },
       ],
       [{ id: 'user-1', email: 'test@example.com' }],
     );
@@ -234,6 +234,6 @@ describe('getReengagementRecipients — any-game gate', () => {
 
     const queriedTables = (supa.from as Mock).mock.calls.map((c) => c[0]);
     expect(queriedTables).not.toContain('daily_puzzle_attempts');
-    expect(queriedTables).toContain('daily_word_hunt_attempts');
+    expect(queriedTables).toContain('daily_main_plays');
   });
 });

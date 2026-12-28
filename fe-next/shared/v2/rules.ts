@@ -45,6 +45,8 @@ export interface Game {
   locked(id: string, phase: PhaseView): boolean;
   /** Seat ids, best first. */
   finish(order: string[]): void;
+  /** What a solo daily counts towards: how many words, and how long the longest was. */
+  feats?(id: string): { words: number; longest: number };
   view(id: string, phase: PhaseView): Partial<Pick<RoomView, 'rarest' | 'globe' | 'blast' | 'classic'>>;
 }
 

@@ -219,7 +219,7 @@ async function partnerFinished(supabase: SupabaseClient, userId: string, eventKe
   ids.delete(userId);
   if (!ids.size) return false;
   const { data } = await supabase
-    .from('daily_word_hunt_attempts')
+    .from('daily_main_plays')
     .select('player_id')
     .in('player_id', [...ids])
     .eq('puzzle_date', puzzleDate)

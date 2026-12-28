@@ -62,7 +62,7 @@ export const COUNTRY_TO_LANGUAGE: Record<string, string> = {
  * this one constant — that single chokepoint is what stops a future table
  * rename from silently starving the recipient pool again.
  */
-const DAILY_ATTEMPT_TABLES = ['daily_word_hunt_attempts', 'daily_word_wheel_attempts'] as const;
+const DAILY_ATTEMPT_TABLES = ['daily_main_plays', 'daily_word_wheel_attempts'] as const;
 
 type DailySupabase = NonNullable<ReturnType<typeof getSupabaseAdmin>>;
 

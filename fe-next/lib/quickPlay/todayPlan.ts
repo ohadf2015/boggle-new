@@ -7,7 +7,7 @@
  * seen by 158 people and tapped by 2, so the plan names the next game and puts
  * it one tap away instead of linking the hub.
  */
-import { DAILY_MODES, dailyModeHref, type DailyModeId } from '@/lib/dailyModes';
+import { dailyModeHref, dailyModesFor, type DailyModeId } from '@/lib/dailyModes';
 
 export type PlayedToday = Partial<Record<DailyModeId, boolean>>;
 
@@ -32,7 +32,7 @@ export interface TodayPlan {
 const MINUTES: Partial<Record<DailyModeId, number>> = { 'word-wheel': 2 };
 
 export function buildTodayPlan(played: PlayedToday, locale: string): TodayPlan {
-  const steps = DAILY_MODES.map<TodayPlanStep>((mode) => ({
+  const steps = dailyModesFor(locale).map<TodayPlanStep>((mode) => ({
     id: mode.id,
     titleKey: mode.titleKey,
     href: dailyModeHref(mode, locale),

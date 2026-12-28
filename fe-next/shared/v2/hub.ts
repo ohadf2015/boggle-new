@@ -4,7 +4,7 @@
  * server plugs sockets in; the offline test page plugs the screen in directly,
  * so both run the very same rooms.
  */
-import { dayOf, type DailyBoard, type DailySlot } from './daily';
+import { dayOf, type DailyBoard, type DailyOwner, type DailyResult, type DailySlot } from './daily';
 import { Lexicon } from './globe/lexicon';
 import type { GlobeWords } from './globe/types';
 import type { IsWord } from './letters';
@@ -26,6 +26,8 @@ export interface HubDeps {
   tally: AnswerTally;
   /** Without one there is no daily game. */
   daily?: DailyBoard;
+  /** Counts a finished daily for its player's streak, quests and chest. Asked again when it throws. */
+  credit?: (slot: DailySlot, owner: DailyOwner, result: DailyResult) => Promise<void>;
   isWord: IsWord;
   rng: () => number;
   now: () => number;
@@ -42,6 +44,8 @@ interface Session {
   room: Room | null;
   seat: string;
   mayOpen: () => boolean;
+  /** Asked late: a sign-in may be checked while they are already playing. */
+  owner: () => DailyOwner;
 }
 
 /** No O, I, 0 or 1: codes get read out loud and typed by hand. */
@@ -50,7 +54,7 @@ export const TICK_MS = 100;
 /** Changes closer together than this travel in one message. */
 const FLUSH_MS = 40;
 
-interface Unsaved { room: Room; tries: number; at: number; write: () => ReturnType<DailyBoard['record']> }
+interface Unsaved { tries: number; at: number; write: () => Promise<unknown> }
 const SAVE_AGAIN_MS = 10_000;
 const SAVE_TRIES = 60;
 
@@ -60,6 +64,7 @@ export class Hub {
   /** Whose daily run is in which room. */
   private readonly dailies = new Map<string, string>();
   private readonly slots = new Map<Room, DailySlot>();
+  private readonly owners = new Map<Room, DailyOwner>();
   private unsaved: Unsaved[] = [];
   private readonly flushed = new WeakMap<Room, number>();
   /** One per language, made when the first room needs it. */
@@ -72,19 +77,21 @@ export class Hub {
   }
 
   /** `key` is who this is, and stays the same when they come back. */
-  connect(key: string, line: Line, mayOpen: () => boolean = () => true) {
-    const me: Session = { key, line, room: null, seat: '', mayOpen };
+  connect(key: string, line: Line, mayOpen: () => boolean = () => true, owner: () => DailyOwner = () => ({})) {
+    const me: Session = { key, line, room: null, seat: '', mayOpen, owner };
     this.sessions.add(me);
     return {
       hello: (req: HelloRequest): HelloReply => this.hello(me, req),
       act: (a: Action): Result => this.act(me, a),
       leave: (): void => {
         const { room, seat } = me;
+        this.own(me);
         me.room = null;
         if (room) this.leave(room, seat);
       },
       /** The line broke; the seat waits. */
       close: (): void => {
+        this.own(me);
         this.sessions.delete(me);
         me.room?.gone(me.seat, this.deps.now());
         if (me.room) this.flush(me.room);
@@ -125,6 +132,7 @@ export class Hub {
     }
     for (const [who, code] of this.dailies) if (code === room.code) this.dailies.delete(who);
     this.slots.delete(room);
+    this.owners.delete(room);
   }
 
   /** Write a finished daily down and show where it landed. */
@@ -132,14 +140,27 @@ export class Hub {
     const slot = this.slots.get(room)!;
     const done = room.takeDaily(closing);
     if (!done) return;
-    const { key, ...entry } = done;
-    this.save({ room, tries: 0, at: 0, write: () => this.deps.daily!.record(slot, key, entry) });
+    const { key, ...result } = done;
+    const { words: _words, longest: _longest, won: _won, ...entry } = result;
+    this.save({ tries: 0, at: 0, write: () => {
+      const saved = this.deps.daily!.record(slot, key, entry);
+      this.standing(room, saved);
+      return saved;
+    } });
+    for (const s of this.sessions) if (s.room === room) this.own(s);
+    const owner = this.owners.get(room);
+    if (this.deps.credit && (owner?.user || owner?.guest)) this.save({ tries: 0, at: 0, write: () => this.deps.credit!(slot, owner, result) });
+  }
+
+  /** Remember who plays a daily: they may be gone by the time it counts. */
+  private own(s: Session): void {
+    if (!s.room || !this.slots.has(s.room)) return;
+    const now = s.owner();
+    if (now.user || !this.owners.get(s.room)?.user) this.owners.set(s.room, now);
   }
 
   private save(s: Unsaved): void {
-    const saved = s.write();
-    saved.catch(() => { if (s.tries < SAVE_TRIES) this.unsaved.push({ ...s, tries: s.tries + 1, at: this.deps.now() + SAVE_AGAIN_MS }); });
-    this.standing(s.room, saved);
+    s.write().catch(() => { if (s.tries < SAVE_TRIES) this.unsaved.push({ ...s, tries: s.tries + 1, at: this.deps.now() + SAVE_AGAIN_MS }); });
   }
 
   /** A score is somebody's only try of the day: keep trying while the board is away. */

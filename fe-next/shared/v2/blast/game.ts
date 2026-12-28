@@ -92,6 +92,11 @@ export class BlastGame implements Game {
     return after.name === 'countdown' ? { name: 'blast', ms: this.ms, round: 1 } : null;
   }
 
+  feats(id: string): { words: number; longest: number } {
+    const used = [...(this.sides.get(id)?.used ?? [])];
+    return { words: used.length, longest: used.reduce((n, w) => Math.max(n, w.length), 0) };
+  }
+
   /* ---------- time ---------- */
 
   tick(phase: PhaseView, now: number): void {
