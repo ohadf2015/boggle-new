@@ -178,10 +178,8 @@
 }
 @media (min-width: 1024px) {
   .roundFrame :global([data-rht-toaster]) {
-    /* above the rail's mode card (the column's foot) */
-    transform: none;
-    top: auto !important;
-    bottom: 10rem !important;
+    /* above the rail's mode card (the column's foot): 10rem clear of the bottom, 9rem tall */
+    transform: translateY(calc(100dvh - 10rem - 9rem - 20px));
     height: 9rem;
     inset-inline-start: 1rem !important;
     inset-inline-end: auto !important;
@@ -190,7 +188,6 @@
 }
 @media (min-width: 1800px) and (min-height: 1000px) {
   .roundFrame :global([data-rht-toaster]) {
-    top: auto !important;
-    bottom: 13rem !important;
+    transform: translateY(calc(100dvh - 13rem - 9rem - 20px));
   }
 }
