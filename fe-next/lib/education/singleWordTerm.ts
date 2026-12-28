@@ -32,11 +32,6 @@ export function isMultiWordTerm(term: string): boolean {
   return termProblem(term) === 'multi_word';
 }
 
-export function isSingleWordTerm(term: string): boolean {
-  const t = (term ?? '').trim();
-  return t.length > 0 && termProblem(t) === null;
-}
-
 /** Split terms into the playable ones and the rejected ones (original text kept). */
 export function partitionTerms(terms: readonly string[]): { valid: string[]; rejected: string[] } {
   const valid: string[] = [];

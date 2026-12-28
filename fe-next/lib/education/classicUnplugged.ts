@@ -15,8 +15,6 @@ import {
   type ClassGapSharePayload,
 } from './classGapShare';
 
-export type ClassicUnpluggedPayload = ClassGapSharePayload;
-
 export const CLASSIC_UNPLUGGED_PATH = '/education/classic-unplugged';
 
 function applyParams(url: URL, payload: ClassGapSharePayload): void {

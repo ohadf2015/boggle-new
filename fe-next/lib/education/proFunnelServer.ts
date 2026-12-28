@@ -430,8 +430,6 @@ export function buildEduAccessRequestCreatedEvent(
   };
 }
 
-export const buildAccessRequestCreatedEvent = buildEduAccessRequestCreatedEvent;
-
 /** Surface a Teacher Pro upgrade CTA at demonstrated-value moments. */
 export function buildTeacherProUpgradeShownEvent(
   teacherId: string,

@@ -76,21 +76,6 @@ export const HQ_MODES: readonly HqMode[] = [
   },
 ];
 
-export const HQ_ACCENT_BG: Record<HqModeAccent, string> = {
-  cyan: 'bg-neo-cyan',
-  lime: 'bg-neo-lime',
-  pink: 'bg-neo-pink',
-  purple: 'bg-neo-purple',
-};
-
-/** The idle chip's icon colour — the accent as ink on navy, not a filled stage. Literal strings: Tailwind only generates what it can read. */
-export const HQ_ACCENT_TEXT: Record<HqModeAccent, string> = {
-  cyan: 'text-neo-cyan edu-sky:text-edu-cyan-ink',
-  lime: 'text-neo-lime edu-sky:text-edu-lime-ink',
-  pink: 'text-neo-pink edu-sky:text-edu-pink-ink',
-  purple: 'text-neo-purple edu-sky:text-edu-purple-ink',
-};
-
 export interface HqModeFacts {
   poster: string;
   minutes: number;

@@ -26,7 +26,6 @@ import { TRIAL_COPY_RTL, trialCopyBase } from '@/lib/education/pro/trialCtaCopy'
 
 export const PRO_COPY_EXPERIMENT = 'edu_pro_copy_v1' as const;
 export type ProCopyVariant = 'a' | 'b';
-export const PRO_COPY_VARIANTS: readonly ProCopyVariant[] = ['a', 'b'];
 /**
  * Offer surfaces whose events carry the A/B bucket (access_success keeps its own button copy).
  * class_report_button is tagged too, so report-button clicks can be split by the copy the teacher saw.

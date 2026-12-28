@@ -2,7 +2,6 @@ import { describe, it, expect, afterEach } from 'vitest';
 import {
   signParentReportToken,
   verifyParentReportToken,
-  parentReportUrl,
   PARENT_REPORT_TOKEN_DAYS,
 } from '../parentReportToken';
 
@@ -130,17 +129,4 @@ describe('parentReportToken', () => {
     });
   });
 
-  describe('parentReportUrl', () => {
-    it('Given an origin, language and token, When building the url, Then it locale-prefixes /report/<token>', () => {
-      expect(parentReportUrl('https://lexiclash.live', 'he', 'abc.def')).toBe(
-        'https://lexiclash.live/he/report/abc.def',
-      );
-    });
-
-    it('strips a trailing slash from the origin', () => {
-      expect(parentReportUrl('https://lexiclash.live/', 'en', 'tok')).toBe(
-        'https://lexiclash.live/en/report/tok',
-      );
-    });
-  });
 });

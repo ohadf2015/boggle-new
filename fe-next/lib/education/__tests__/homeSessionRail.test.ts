@@ -5,7 +5,6 @@ import {
   homeSessionRail,
   railLanguages,
   railRunHref,
-  weekMascotPose,
 } from '@/lib/education/homeSessionRail';
 
 const OCT = new Date(2026, 9, 15, 10).getTime();
@@ -147,11 +146,3 @@ describe('homeCoachCue', () => {
   });
 });
 
-describe('weekMascotPose', () => {
-  it('Then a week with games cheers, a quiet week after earlier games nudges, and no data is the empty pose', () => {
-    expect(weekMascotPose({ gamesPlayed: 2, lastPlayedAt: { a: 'x' } })).toBe('success');
-    expect(weekMascotPose({ gamesPlayed: 0, lastPlayedAt: { a: 'x' } })).toBe('tip');
-    expect(weekMascotPose({ gamesPlayed: 0, lastPlayedAt: {} })).toBe('empty');
-    expect(weekMascotPose(null)).toBe('empty');
-  });
-});

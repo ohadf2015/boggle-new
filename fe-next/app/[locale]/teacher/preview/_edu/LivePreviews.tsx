@@ -25,8 +25,6 @@ type T = (key: string, params?: Record<string, string | number>) => string;
 const GAME = 'PRV123';
 const noop = () => undefined;
 
-export const LIVE_PREVIEW_STATES = ['edu-combo', 'edu-rival', 'edu-claim', 'edu-arrivals'] as const;
-
 const STUDY_DECK = {
   en: [
     { word: 'orbit', definition: 'The curved path a planet takes around a star' },

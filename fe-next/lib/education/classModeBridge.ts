@@ -172,12 +172,6 @@ export function secondSessionHref(locale: string, start: ClassModeBridgeStart): 
 
 const STORAGE_KEY = 'lc.classModeBridge';
 
-export interface RememberedClassBridge {
-  classId: string;
-  mode: ClassBridgeMode;
-  rank: number | null;
-}
-
 /** The second session reads this if a later navigation drops the query. */
 export function rememberClassModeBridge(start: ClassModeBridgeStart, storage: Pick<Storage, 'setItem'> | null): void {
   if (!storage) return;
@@ -185,19 +179,5 @@ export function rememberClassModeBridge(start: ClassModeBridgeStart, storage: Pi
     storage.setItem(STORAGE_KEY, JSON.stringify({ classId: start.classId, mode: start.mode, rank: start.rank }));
   } catch {
     /* private mode: the URL still carries the class */
-  }
-}
-
-export function readClassModeBridge(storage: Pick<Storage, 'getItem'> | null): RememberedClassBridge | null {
-  if (!storage) return null;
-  try {
-    const raw = storage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<RememberedClassBridge>;
-    if (!isClassId(parsed.classId)) return null;
-    if (parsed.mode !== 'solo_daily' && parsed.mode !== 'quick_play') return null;
-    return { classId: parsed.classId, mode: parsed.mode, rank: typeof parsed.rank === 'number' ? parsed.rank : null };
-  } catch {
-    return null;
   }
 }

@@ -63,7 +63,6 @@ function snapshot(s: TdState) {
     towers: Object.fromEntries(Object.entries(s.towers).map(([pad, t]) => [pad, t && { ...t }])) as TdState['towers'],
   };
 }
-export type TdView = ReturnType<typeof snapshot>;
 
 type Banner = { key: number; text: 'wave' | 'boss'; n: number; boss?: BossKind };
 

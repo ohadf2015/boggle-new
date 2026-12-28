@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STUDENT_REVEAL_FINAL, beatReached, revealBeatAt, studentVerdict, verdictLook } from '../studentReveal';
+import { STUDENT_REVEAL_FINAL, beatReached, studentVerdict, verdictLook } from '../studentReveal';
 
 describe('studentVerdict', () => {
   it('given a rival duel, when I scored more, then I won even far down the class', () => {
@@ -56,13 +56,6 @@ describe('verdictLook', () => {
 });
 
 describe('student reveal timeline', () => {
-  it('opens on the rank, then the verdict, then the chest, then settles', () => {
-    expect(revealBeatAt(0)).toBe('rank');
-    expect(revealBeatAt(999)).toBe('rank');
-    expect(revealBeatAt(1000)).toBe('verdict');
-    expect(revealBeatAt(1800)).toBe('chest');
-    expect(revealBeatAt(60_000)).toBe(STUDENT_REVEAL_FINAL);
-  });
 
   it('counts a later beat as having reached every earlier one', () => {
     expect(beatReached('chest', 'verdict')).toBe(true);

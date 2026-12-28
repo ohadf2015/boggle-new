@@ -21,7 +21,6 @@ import {
 import { buildClassicUnpluggedPath, buildClassicUnpluggedUrl } from './classicUnplugged';
 import { CEFR_LEVELS, cefrList, type CefrLevel } from './eslCefrDemo';
 import {
-  CLASSROOM_ADDON_ASSIGN_PATH,
   CLASSROOM_ADDON_DISCOVERY_PATH,
   CLASSROOM_ADDON_MARKETPLACE_PATH,
   buildUnpluggedStreamAssignUrl,
@@ -50,18 +49,6 @@ export type ClassroomAddonPlanMode =
   | 'team_tiles_unplugged'
   | 'unplugged_reteach'
   | 'reteach_live_3min';
-
-export interface ClassroomAddonPlanInput {
-  prompt?: string | null;
-  missedWords?: string[];
-  lesson?: string;
-  locale?: string;
-  cefr?: string | null;
-  teacherName?: string;
-  found?: number;
-  total?: number;
-  context?: ClassroomAddonContextQuery;
-}
 
 export interface ClassroomAddonPlanSuccess {
   ok: true;
@@ -236,25 +223,6 @@ function toShareInput(args: {
   };
 }
 
-/** Absolute Discovery planner URI (Marketplace iframe entry). */
-export function buildClassroomAddonPlannerUrl(opts?: {
-  locale?: string;
-  context?: ClassroomAddonContextQuery;
-  prompt?: string;
-}): string {
-  const locale = normalizeLocale(opts?.locale || 'en');
-  const url = new URL(`/${locale}${CLASSROOM_ADDON_PLANNER_PATH}`, CLASS_GAP_ORIGIN);
-  const ctx = opts?.context;
-  if (ctx?.courseId) url.searchParams.set('courseId', String(ctx.courseId));
-  if (ctx?.itemId) url.searchParams.set('itemId', String(ctx.itemId));
-  if (ctx?.itemType) url.searchParams.set('itemType', String(ctx.itemType));
-  if (ctx?.addOnToken) url.searchParams.set('addOnToken', String(ctx.addOnToken));
-  if (ctx?.attachmentId) url.searchParams.set('attachmentId', String(ctx.attachmentId));
-  if (ctx?.login_hint) url.searchParams.set('login_hint', String(ctx.login_hint));
-  if (opts?.prompt) url.searchParams.set('prompt', normalizePrompt(opts.prompt));
-  return url.toString();
-}
-
 /**
  * One-shot plan: plain-language prompt → Classic / Team Unplugged or reteach
  * Live deep-link + grade passback receipt. Class-level missed words only.
@@ -409,34 +377,5 @@ export function buildClassroomAddonPlan(body: unknown): ClassroomAddonPlanResult
     discovery_url: `${CLASS_GAP_ORIGIN}/${locale}${CLASSROOM_ADDON_DISCOVERY_PATH}`,
     instructions:
       'Open liveUrl on the teacher projector (Classic / Team Unplugged or reteach Live). After finish, open gradePassbackUrl for #1045 class-level cleared/total passback. Optional streamAssignUrl posts Unplugged homework to the Classroom Stream. Never include student names.',
-  };
-}
-
-/** Marketplace metadata slice for the conversational planner. */
-export function classroomAddonPlannerListingSlice(): Record<string, unknown> {
-  return {
-    for: 'conversational-classroom-addon-planner',
-    foil: CLASSROOM_ADDON_PLANNER_FOIL,
-    path: CLASSROOM_ADDON_PLANNER_PATH,
-    api: CLASSROOM_ADDON_PLAN_API_PATH,
-    routes_into: [
-      'classic-unplugged',
-      'team-tiles-unplugged',
-      'unplugged-reteach',
-      'unplugged-grade-passback (#1045)',
-    ],
-    example_prompts: [
-      "Unplugged reteach on yesterday's misses",
-      '3-min Live on CEFR gaps',
-      'Classic Unplugged with the class',
-      'Team Tiles for two groups',
-    ],
-    student_names: false,
-    roster_scopes: false,
-    reopens_unplugged_game_logic: false,
-    extends: ['#959', '#970', '#1045', '#1047', '#1058'],
-    notes:
-      'Plain-language teacher prompt in the Classroom add-on routes into shipped Classic/Team Unplugged or reteach Live + grade passback. No new Unplugged game logic.',
-    assign_api: CLASSROOM_ADDON_ASSIGN_PATH,
   };
 }

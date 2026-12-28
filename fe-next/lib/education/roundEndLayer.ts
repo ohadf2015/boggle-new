@@ -26,13 +26,3 @@ export const PROJECTOR_LOBBY_Z = 65;
 
 /** The classroom results screen. Must stay above the lobby — see above. */
 export const PROJECTOR_RESULTS_Z = 75;
-
-/**
- * The invariant, as a function rather than a comment, so a regression is a red
- * test instead of a wall that reads "PLAYING NOW" during the celebration.
- */
-export function projectorResultsCoverLobby(): boolean {
-  return PROJECTOR_RESULTS_Z > PROJECTOR_LOBBY_Z;
-}
-
-export default projectorResultsCoverLobby;

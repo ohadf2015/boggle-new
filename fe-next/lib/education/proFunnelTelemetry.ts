@@ -188,31 +188,6 @@ export function trackProTrialPreviewUpgradeClicked(args: { feature: string; days
   safeCapture('pro_trial_preview_upgrade_clicked', { feature: args.feature, days_left: args.days_left, product: 'teacher_pro' });
 }
 
-/** Persistent HQ trial strip — impression. Not mirrored: name is HQ-only. */
-export function trackTeacherTrialUpgradeCtaViewed(args: {
-  trial_days_remaining: number;
-}): void {
-  safeCapture('teacher_trial_upgrade_cta_viewed', {
-    trial_days_remaining: args.trial_days_remaining,
-    product: 'teacher_pro',
-  });
-}
-
-/** Persistent HQ trial strip — Polar checkout tap. */
-export function trackTeacherTrialUpgradeCtaClicked(args: {
-  trial_days_remaining: number;
-}): void {
-  safeCapture('teacher_trial_upgrade_cta_clicked', {
-    trial_days_remaining: args.trial_days_remaining,
-    product: 'teacher_pro',
-  });
-  safeCapture('checkout_open', {
-    source: 'dashboard_trial_strip',
-    trial_days_remaining: args.trial_days_remaining,
-    product: 'teacher_pro',
-  });
-}
-
 export const PRO_SUCCESS_SEEN_STORAGE_KEY = 'lexi_edu_pro_success_seen_at';
 /** Same window as the welcome event: a reload is not a second return. */
 export const RETURN_LANDED_STORAGE_KEY = 'lexi_edu_pro_return_landed_at';
@@ -376,24 +351,6 @@ export function trackEduProCheckoutReturnLanded(
   return true;
 }
 
-/**
- * Pro feature USE (not the funnel): the teacher assigned missed-words homework.
- * The answer to "what do Pro teachers actually do with it".
- */
-export function trackEduProMissedHomeworkAssigned(args: {
-  classroomId: string;
-  studentCount: number;
-  wordCount: number;
-  lessonCount: number;
-}): void {
-  safeCapture('edu_pro_missed_homework_assigned', {
-    classroom_id: args.classroomId,
-    student_count: args.studentCount,
-    word_count: args.wordCount,
-    lesson_count: args.lessonCount,
-  });
-}
-
 /** Placement for teacher_pro_upgrade_click — where the CTA lived. */
 export type TeacherProUpgradePlacement =
   | 'teacher_upgrade'
@@ -544,8 +501,6 @@ export function trackRecoveryClicked(args: { surface: 'payment_failed_banner' })
   // existing banner series does not go dark.
   safeCapture('recovery_cta_clicked', props);
 }
-
-export const trackRecoveryCtaClicked = trackRecoveryClicked;
 
 export type TeacherPlanGateShownArgs = {
   surface: 'classroom_create' | 'student_enroll';

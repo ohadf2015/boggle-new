@@ -6,11 +6,9 @@ import { CLASS_GAP_ORIGIN } from '../classGapShare';
 import {
   CLASSROOM_ADDON_ASSIGN_PATH,
   CLASSROOM_ADDON_ATTACHMENT_PATH,
-  CLASSROOM_ADDON_DISCOVERY_PATH,
   CLASSROOM_ADDON_MARKETPLACE_PATH,
   buildClassroomAddonAssign,
   buildClassroomAddonAttachmentUrl,
-  buildClassroomAddonDiscoveryUrl,
   buildUnpluggedAddOnAttachment,
   buildUnpluggedStreamAssignUrl,
   buildMissGapLiveStreamAssignUrl,
@@ -77,19 +75,6 @@ describe('buildUnpluggedAddOnAttachment', () => {
     expect(att.teacherViewUri).toContain('neutron');
     expect(att.teacherViewUri).toContain(CLASS_GAP_ORIGIN);
     expect(att.teacherViewUri).not.toContain('lexiclash.com');
-  });
-});
-
-describe('buildClassroomAddonDiscoveryUrl', () => {
-  it('registers the Marketplace discovery URI on lexiclash.live', () => {
-    const url = buildClassroomAddonDiscoveryUrl({
-      locale: 'en',
-      context: { courseId: '123', itemId: '234', itemType: 'courseWork', addOnToken: 'tok' },
-    });
-    expect(url).toContain(`${CLASS_GAP_ORIGIN}/en${CLASSROOM_ADDON_DISCOVERY_PATH}`);
-    expect(url).toContain('courseId=123');
-    expect(url).toContain('addOnToken=tok');
-    expect(url).not.toContain('lexiclash.com');
   });
 });
 

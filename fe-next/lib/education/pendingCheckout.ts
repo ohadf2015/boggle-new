@@ -152,5 +152,3 @@ export function largestRosterCount(
   }
   return max;
 }
-
-export const isPendingCheckout = hasPendingCheckout;

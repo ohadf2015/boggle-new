@@ -42,12 +42,6 @@ export function studentRevealTimeline() {
   return TIMELINE;
 }
 
-export function revealBeatAt(elapsed: number): RevealBeat {
-  let beat: RevealBeat = TIMELINE[0].beat;
-  for (const step of TIMELINE) if (elapsed >= step.at) beat = step.beat;
-  return beat;
-}
-
 const ORDER: Record<RevealBeat, number> = { rank: 0, verdict: 1, chest: 2, done: 3 };
 
 export function beatReached(current: RevealBeat, target: RevealBeat): boolean {

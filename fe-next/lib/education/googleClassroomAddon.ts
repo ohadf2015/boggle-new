@@ -149,31 +149,6 @@ function toShareInput(input: ClassroomAddonAssignInput): ClassGapShareInput {
   };
 }
 
-/** Absolute Discovery URI registered in Workspace Marketplace. */
-export function buildClassroomAddonDiscoveryUrl(opts?: {
-  locale?: string;
-  context?: ClassroomAddonContextQuery;
-  payload?: ClassGapShareInput | ClassGapSharePayload;
-}): string {
-  const locale = normalizeLocale(opts?.locale);
-  const url = new URL(`/${locale}${CLASSROOM_ADDON_DISCOVERY_PATH}`, CLASS_GAP_ORIGIN);
-  const ctx = opts?.context;
-  if (ctx?.courseId) url.searchParams.set('courseId', String(ctx.courseId));
-  if (ctx?.itemId) url.searchParams.set('itemId', String(ctx.itemId));
-  if (ctx?.itemType) url.searchParams.set('itemType', String(ctx.itemType));
-  if (ctx?.addOnToken) url.searchParams.set('addOnToken', String(ctx.addOnToken));
-  if (ctx?.attachmentId) url.searchParams.set('attachmentId', String(ctx.attachmentId));
-  if (ctx?.login_hint) url.searchParams.set('login_hint', String(ctx.login_hint));
-  if (opts?.payload) {
-    const abs = buildUnpluggedReteachUrl(toClassGapShareInput(opts.payload));
-    const parsed = new URL(abs);
-    parsed.searchParams.forEach((v, k) => {
-      if (!url.searchParams.has(k)) url.searchParams.set(k, v);
-    });
-  }
-  return url.toString();
-}
-
 function toClassGapShareInput(
   input: ClassGapShareInput | ClassGapSharePayload | ClassroomAddonAssignInput,
 ): ClassGapShareInput {

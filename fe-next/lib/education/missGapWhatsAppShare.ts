@@ -11,11 +11,7 @@
  * live Unplugged / Marketplace OAuth (#970 kept as-is).
  */
 
-import {
-  CLASS_GAP_ORIGIN,
-  normalizeLocale,
-  type ClassGapSharePayload,
-} from './classGapShare';
+import { CLASS_GAP_ORIGIN, type ClassGapSharePayload } from './classGapShare';
 import {
   toMissGapAssignmentPayload,
   type MissGapAssignmentInput,
@@ -107,10 +103,6 @@ export function buildMissGapWhatsAppDeepLink(args: {
     ? `${String(args.text || '').trim()}\n${cardUrl}`.trim()
     : String(args.text || '').trim();
   return `https://wa.me/?text=${encodeURIComponent(body)}`;
-}
-
-export function missGapWhatsAppLocalePath(locale: string): string {
-  return `/${normalizeLocale(locale)}${MISS_GAP_WHATSAPP_PATH}`;
 }
 
 /** True when there is something worth sending to a parent chat. */

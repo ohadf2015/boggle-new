@@ -91,11 +91,6 @@ export function polarTrialCountdown(
   return { key: pluralKey(HOUR_FORMS, hours, locale), count: hours };
 }
 
-/** Chip upgrade CTA only when the trial is in its last 3 days (inclusive). */
-export function polarTrialChipUpgrade(daysLeft: number | null): boolean {
-  return daysLeft !== null && daysLeft <= 3;
-}
-
 /**
  * HQ expiring banner (named after day 10 of the old 14-day trial): the last 2 days
  * of the 7-day Polar trial, down through 0 (ends today). Distinct from the

@@ -58,8 +58,3 @@ export const updateSessionSchema = z.object({
   timeSpentSeconds: z.number().min(0).optional(),
   completed: z.boolean().optional(),
 });
-
-export const getProgressSchema = z.object({
-  lessonId: z.string().uuid(),
-  studentId: z.string().uuid().optional(), // For teachers viewing student progress
-});

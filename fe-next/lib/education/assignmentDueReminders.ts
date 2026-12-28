@@ -151,8 +151,3 @@ export function reportsUrl(locale: string, classroomId: string): string {
   const loc = locale.toLowerCase().split('-')[0] || 'en';
   return `https://www.lexiclash.live/${loc}/teacher/reports?classroomId=${encodeURIComponent(classroomId)}`;
 }
-
-export function studentLessonUrl(locale: string, lessonId: string): string {
-  const loc = locale.toLowerCase().split('-')[0] || 'en';
-  return `https://www.lexiclash.live/${loc}/student/lessons/${encodeURIComponent(lessonId)}`;
-}

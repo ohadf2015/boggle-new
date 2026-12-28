@@ -11,7 +11,6 @@ import {
   buildUnpluggedGradePassbackShareUrl,
   buildUnpluggedStudentSubmissionPatch,
   scoreUnpluggedReteach,
-  unpluggedGradePassbackMarketplaceSlice,
 } from '../unpluggedReteachGradePassback';
 
 const baseInput = {
@@ -184,11 +183,3 @@ describe('buildUnpluggedGradePassbackShareUrl', () => {
   });
 });
 
-describe('unpluggedGradePassbackMarketplaceSlice', () => {
-  it('advertises Kahoot Classroom foil and deferred OAuth', () => {
-    const slice = unpluggedGradePassbackMarketplaceSlice();
-    expect(slice.student_names).toBe(false);
-    expect(slice.oauth_required_for_grade_sync).toBe(true);
-    expect(String(slice.api)).toContain('/api/classroom-addon/unplugged-grade-passback');
-  });
-});

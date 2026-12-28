@@ -5,12 +5,8 @@ import { describe, it, expect } from 'vitest';
 import { CLASS_GAP_ORIGIN, CLASS_GAP_RETEACH_TIMER_SECONDS } from '../classGapShare';
 import {
   CLASSROOM_ADDON_PLANNER_FOIL,
-  CLASSROOM_ADDON_PLANNER_PATH,
-  CLASSROOM_ADDON_PLAN_API_PATH,
   buildClassroomAddonPlan,
-  buildClassroomAddonPlannerUrl,
   detectClassroomAddonPlanMode,
-  classroomAddonPlannerListingSlice,
 } from '../classroomAddonPlanner';
 
 describe('detectClassroomAddonPlanMode', () => {
@@ -125,28 +121,3 @@ describe('buildClassroomAddonPlan', () => {
   });
 });
 
-describe('buildClassroomAddonPlannerUrl', () => {
-  it('registers the planner URI on lexiclash.live', () => {
-    const url = buildClassroomAddonPlannerUrl({
-      locale: 'en',
-      context: { courseId: '123', addOnToken: 'tok' },
-      prompt: '3-min Live on CEFR gaps',
-    });
-    expect(url).toContain(`${CLASS_GAP_ORIGIN}/en${CLASSROOM_ADDON_PLANNER_PATH}`);
-    expect(url).toContain('courseId=123');
-    expect(url).toContain('addOnToken=tok');
-    expect(url).toContain('prompt=');
-    expect(url).not.toContain('lexiclash.com');
-  });
-});
-
-describe('classroomAddonPlannerListingSlice', () => {
-  it('publishes planner metadata without roster scopes', () => {
-    const slice = classroomAddonPlannerListingSlice();
-    expect(slice.foil).toBe(CLASSROOM_ADDON_PLANNER_FOIL);
-    expect(slice.api).toBe(CLASSROOM_ADDON_PLAN_API_PATH);
-    expect(slice.reopens_unplugged_game_logic).toBe(false);
-    expect(slice.student_names).toBe(false);
-    expect(JSON.stringify(slice)).not.toContain('lexiclash.com');
-  });
-});
