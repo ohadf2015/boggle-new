@@ -11,6 +11,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 // Mock all heavy dependencies
+vi.mock('@/components/progression/GuestSaveCard', () => ({ GuestSaveCard: () => null, isGuestSaveDue: () => false }));
 vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({ t: (k: string) => k, locale: 'en' }),
