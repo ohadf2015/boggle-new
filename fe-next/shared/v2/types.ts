@@ -42,6 +42,8 @@ export interface DailyRow {
   look: Look;
   score: number;
   wave?: number;
+  waves?: number;
+  stars?: number[];
   place: number;
   me: boolean;
 }
@@ -51,7 +53,7 @@ export interface DailyView {
   /** 'off': the scores cannot be reached. Playing still works. */
   state: 'loading' | 'ok' | 'off';
   /** My one try, once it is in. */
-  mine: { score: number; wave?: number; /** Null while the scores cannot be reached. */ place: number | null } | null;
+  mine: { score: number; wave?: number; /** How many there were that day: nine at first. */ waves?: number; /** For every wave behind them. */ stars?: number[]; /** Null while the scores cannot be reached. */ place: number | null } | null;
   of: number;
   top: DailyRow[];
 }

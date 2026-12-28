@@ -25,7 +25,7 @@ export class RedisBoard implements DailyBoard {
     return {
       of,
       top: top.map(({ k, entry }) => ({ ...entry, me: k === key, place: 1 + top.filter((o) => o.entry.score > entry.score).length })),
-      mine: mine && { score: mine.score, wave: mine.wave, place: 1 + (await above(mine.score)) },
+      mine: mine && { score: mine.score, wave: mine.wave, waves: mine.waves, stars: mine.stars, place: 1 + (await above(mine.score)) },
     };
   }
 

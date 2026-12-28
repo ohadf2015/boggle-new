@@ -14,6 +14,7 @@ import { LobbyPanel } from './hud/Lounge';
 import { CrowdNote, RevealHud, Standings } from './hud/Results';
 import { AnswerPanel, ClueSign, TimeBar } from './hud/Round';
 import { RunBar } from './hud/Run';
+import { Trail, WaveSign } from './hud/Trail';
 import { Tags } from './hud/Tags';
 import { Icon } from './hud/icons';
 import { bestOf, percent, rarityLine } from './hud/summary';
@@ -138,6 +139,7 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
   }, []);
   const phase = view?.phase.name;
   const racing = phase === 'grab' || phase === 'blast' || phase === 'find';
+  const run = phase === 'blast' ? view?.blast?.run : null;
   const lounge = phase === 'lobby' || phase === 'finale';
   const me = view?.seats.find((s) => s.id === view.you);
   const track = view && trackFor(view);
@@ -240,11 +242,12 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
       <div ref={head} className={css.head}>
         <div className={css.bar}>
           <button type="button" className={css.ico} aria-label={t.exit} onClick={() => { void sfx.del(); onExit(); }}><Icon name="back" /></button>
-          {view && phase === 'blast' && view.blast?.run ? <RunBar run={view.blast.run} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
+          {run ? !run.offer && <Trail waves={run.waves} wave={run.wave} stars={run.stars} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
             view?.daily ? <span className={css.dayName}>{phase !== 'finale' && fill(t.daily.title, { game: t.games[view.daily.game] })}</span> : view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
           )}
           <button type="button" className={css.ico} aria-label={quiet ? t.soundOn : t.soundOff} aria-pressed={quiet} onClick={() => { setMuted(!quiet); setQuiet(!quiet); }}><Icon name={quiet ? 'mute' : 'sound'} /></button>
         </div>
+        {run && (run.offer ? <WaveSign run={run} /> : <RunBar run={run} />)}
         {view && phase === 'lobby' && <p className={css.beta}><b>{t.beta}</b>{t.betaHint}</p>}
         {view && (phase === 'clue' || phase === 'answer') && <ClueSign view={view} />}
         {view && phase === 'countdown' && <GameSign view={view} />}

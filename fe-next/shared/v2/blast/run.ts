@@ -33,6 +33,10 @@ export const WAVES: readonly Wave[] = [
   { kind: 'boss', target: 1800, tricks: ['stones', 'long'] },
 ];
 
+/** Every move left over is worth this much, so a clever word beats a safe one. */
+const SPARE = 10;
+export const starsFor = (left: number, hurt: boolean): number => (hurt || left < 1 ? 1 : left < 3 ? 2 : 3);
+
 interface Run {
   wave: number;
   got: number;
@@ -43,6 +47,10 @@ interface Run {
   state: RunView['state'];
   words: number;
   last: string;
+  stars: number[];
+  spare: number;
+  /** This wave already cost a heart. */
+  hurt: boolean;
   /** The last sign of life. */
   at: number;
 }
@@ -57,11 +65,14 @@ export class RunGame extends BlastGame {
     return false;
   }
   private readonly runs = new Map<string, Run>();
+  private get waves(): number {
+    return this.deps.waves ?? WAVES.length;
+  }
 
   private run(s: { id: string }): Run {
     let run = this.runs.get(s.id);
     if (!run) {
-      this.runs.set(s.id, (run = { wave: 0, got: 0, moves: MOVES, hearts: HEARTS, charms: [], offer: null, state: 'on', words: 0, last: '', at: this.startedAt }));
+      this.runs.set(s.id, (run = { wave: 0, got: 0, moves: MOVES, hearts: HEARTS, charms: [], offer: null, state: 'on', words: 0, last: '', stars: [], spare: 0, hurt: false, at: this.startedAt }));
     }
     return run;
   }
@@ -109,6 +120,7 @@ export class RunGame extends BlastGame {
     if (run.moves > 0) return;
     // Out of moves: a heart buys a new set, and the points stay.
     run.hearts--;
+    run.hurt = true;
     if (run.hearts > 0) {
       run.moves = this.movesFor(run);
       this.table.fx({ k: 'wave', id: s.id, what: 'heart', wave: run.wave + 1 });
@@ -120,7 +132,11 @@ export class RunGame extends BlastGame {
   }
 
   private cleared(s: Side, run: Run, t: number): void {
-    if (run.wave === WAVES.length - 1) return this.end(s, run, 'won', t);
+    run.stars.push(starsFor(run.moves, run.hurt));
+    run.spare = run.moves * SPARE;
+    const player = this.table.players().find((p) => p.id === s.id);
+    if (player) player.score += run.spare;
+    if (run.wave === this.waves - 1) return this.end(s, run, 'won', t);
     this.table.fx({ k: 'wave', id: s.id, what: 'clear', wave: run.wave + 1 });
     const left = CHARMS.filter((c) => !run.charms.includes(c));
     run.offer = Array.from({ length: Math.min(3, left.length) }, () => left.splice(Math.floor(this.table.rng() * left.length), 1)[0]);
@@ -164,6 +180,8 @@ export class RunGame extends BlastGame {
     run.wave++;
     run.got = 0;
     run.words = 0;
+    run.spare = 0;
+    run.hurt = false;
     run.moves = this.movesFor(run);
     s.used.clear();
     s.hint = null;
@@ -198,7 +216,7 @@ export class RunGame extends BlastGame {
       blast: {
         ...blast,
         streak: 0,
-        run: { wave: run.wave + 1, waves: WAVES.length, kind, tricks, target, got: run.got, moves: run.moves, hearts: run.hearts, charms: run.charms, offer: run.offer, state: run.state },
+        run: { wave: run.wave + 1, waves: this.waves, kind, tricks, target, got: run.got, moves: run.moves, hearts: run.hearts, charms: run.charms, offer: run.offer, state: run.state, stars: [...run.stars], spare: run.spare },
       },
     };
   }

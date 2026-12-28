@@ -9,6 +9,7 @@ import css from '../v2.module.css';
 import { HowTo } from './HowTo';
 import { Icon } from './icons';
 import { Rate } from './Rate';
+import { Trail, starSum } from './Trail';
 import { bestOf } from './summary';
 import { useKeys } from './useKeys';
 
@@ -38,7 +39,8 @@ export function DailyPanel({ view, room, locale, onDress }: Props & { room: Room
 export function DailyHead({ view }: { view: RoomView }) {
   const t = useStrings();
   const score = view.seats.find((s) => s.id === view.you)?.score ?? 0;
-  return <div className={css.sign} data-win=""><h1>{fill(t.points, { n: score })}</h1><p>{t.daily.done}</p></div>;
+  const won = view.blast?.run?.state === 'won';
+  return <div className={css.sign} data-win=""><h1>{won ? t.run.news.won : fill(t.points, { n: score })}</h1><p>{t.daily.done}</p></div>;
 }
 
 export function DailyFinale({ view, locale, onShare }: Props & { onShare: () => Promise<void> }) {
@@ -67,14 +69,19 @@ function Mine({ daily }: { daily: DailyView }) {
   const { mine, day, game } = daily;
   useEffect(() => { if (mine) markDaily(day, game); }, [mine, day, game]);
   if (!mine) return null;
+  // The first days had nine waves, and no stars.
+  const { waves = 9, stars, wave } = mine;
   return (
+    <>
+    {wave && stars && <Trail waves={waves} wave={wave} stars={stars} big />}
     <div className={css.place}>
       {mine.place !== null && <b dir="ltr" style={{ ['--c' as string]: 'var(--yellow)' }}>{mine.place}<small>/{daily.of}</small></b>}
       <div>
         <strong>{fill(t.points, { n: mine.score })}</strong>
-        <p>{mine.wave ? `${fill(t.run.wave, { n: mine.wave, total: 9 })}. ` : ''}{t.daily.tomorrow}</p>
+        <p>{stars ? `${fill(t.run.stars, { n: starSum(stars), total: waves * 3 })}. ` : wave ? `${fill(t.run.wave, { n: wave, total: waves })}. ` : ''}{t.daily.tomorrow}</p>
       </div>
     </div>
+    </>
   );
 }
 

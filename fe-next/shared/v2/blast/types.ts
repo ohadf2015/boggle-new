@@ -32,6 +32,10 @@ export interface RunView {
   /** Pick one of these before the next wave. */
   offer: Charm[] | null;
   state: 'on' | 'won' | 'lost';
+  /** One to three for every wave behind me. */
+  stars: number[];
+  /** Points for the moves left over in the wave that was just beaten. */
+  spare: number;
 }
 
 export interface BlastBest { word: string; points: number; words: number; blocks: number; /** The best word still standing on their tower. */ missed: string; /** Blast Run: how far they got. */ wave?: number }

@@ -27,6 +27,8 @@ export const pointsFor = (letters: number): number => ((letters - 1) * letters) 
 export interface BlastDeps {
   lexicon: Lexicon;
   isWord: IsWord;
+  /** Blast Run: how many waves there are, when it is not all of them. */
+  waves?: number;
 }
 
 export interface Side {
