@@ -16,6 +16,10 @@ vi.mock('../results/WordHuntResultsHero', () => ({
   },
 }));
 vi.mock('../results/NextQuestCta', () => ({ NextQuestCta: () => <button type="button" data-testid="next-quest-cta">next</button> }));
+vi.mock('../results/DailyGuestAsk', () => ({
+  useDailyGuestAskDue: () => !auth.current.isAuthenticated,
+  DailyGuestAsk: ({ counted, onIntent }: { counted: boolean; onIntent: () => void }) => <button type="button" data-testid="guest-ask" data-counted={counted} onClick={onIntent}>sign up</button>,
+}));
 vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <button type="button" data-testid="daily-results-hook">sign in</button> }));
 vi.mock('../TabbedDailyLeaderboard', () => ({ default: () => <div data-testid="leaderboard" /> }));
 vi.mock('../holiday/HolidayDailyResults', () => ({ default: () => null }));
@@ -84,27 +88,28 @@ describe('WordHuntResultsContent scoreboard', () => {
     today.value = '2026-03-14';
   });
 
-  it('Given a guest, Then the same structure renders (one tree, no extra signup line)', () => {
+  it('Given a guest, Then the one signup ask sits right under the next step', () => {
     auth.current = { ...auth.current, isAuthenticated: false };
     render(<WordHuntResultsContent {...props({ isAuthenticated: false })} />);
-    expect(groups()).toEqual(['hero', 'rivals', 'primary', 'hook', 'board']);
+    expect(groups()).toEqual(['hero', 'primary', 'guest-ask', 'rivals', 'hook', 'board']);
     expect(screen.queryByText('daily.results.signup.shortPrompt')).not.toBeInTheDocument();
     auth.current = { ...auth.current, isAuthenticated: true };
   });
 
-  it('Given a guest, When they tap signup in the shared social block, Then the result is kept for the signup to carry over', () => {
+  it('Given a guest, When they tap signup under the next step, Then the result is kept for the signup to carry over', () => {
     auth.current = { ...auth.current, isAuthenticated: false };
     pending.mockClear();
     render(<WordHuntResultsContent {...props({ isAuthenticated: false })} />);
     expect(pending).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByTestId('daily-results-hook'));
+    fireEvent.click(screen.getByTestId('guest-ask'));
     expect(pending).toHaveBeenCalledWith(expect.objectContaining({ puzzleNumber: 42, puzzleDate: '2026-03-14', language: 'en' }));
     auth.current = { ...auth.current, isAuthenticated: true };
   });
 
-  it('Given a signed-in player, Then no pending result is stored', () => {
+  it('Given a signed-in player, Then no signup ask shows and no pending result is stored', () => {
     pending.mockClear();
     render(<WordHuntResultsContent {...props()} />);
+    expect(screen.queryByTestId('guest-ask')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('daily-results-hook'));
     expect(pending).not.toHaveBeenCalled();
   });

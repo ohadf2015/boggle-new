@@ -277,8 +277,9 @@ function rankText(rank: DailyResultsRank, t: HeroT): { place: string; top: strin
 /** The shared social block (record, rival, next unlock, guest save) — below the CTA, never inside the hero. */
 export function DailyResultsSocial({ mode, score }: { mode: DailyResultsModeId; score?: number }) {
   const xp = useResultsXp(`daily:${mode}`);
+  // DailyScoreboard owns the guest sign-up ask, so the slot never adds a second one.
   // The rivals block under the hero is the daily rival; a second, differently picked one read as a contradiction.
-  return <ResultsSocialSlot mode="daily" score={score} subMode={mode} xp={xp} rival={null} worldRecord={false} holdNamePrompt quietSignIn />;
+  return <ResultsSocialSlot mode="daily" score={score} subMode={mode} xp={xp} rival={null} worldRecord={false} holdNamePrompt holdGuestSave />;
 }
 
 export default DailyResultsHero;

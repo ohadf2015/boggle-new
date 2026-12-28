@@ -11054,6 +11054,8 @@ const he = {
       "fullRecapSummary": "הדירוג, המילה הנדירה שמצאת, המטבעות ואת מי ניצחת",
       "trailCount": "{n}/{total} היום",
       "heroStreak": "רצף של {n} ימים",
+      "guestAskTitle": "הכניסו את היום לרצף שלכם",
+      "guestAskBody": "פתחו חשבון בחינם, והרצף יחכה לכם בכל טלפון או מחשב.",
       "heroScore": "ניקוד",
       "heroDaily": "יומי",
       "signup": {

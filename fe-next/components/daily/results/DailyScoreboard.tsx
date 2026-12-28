@@ -6,6 +6,7 @@ import { useDailyReveal, useMountedAfterReveal } from './reveal/DailyRevealConte
 import { REVEAL } from './reveal/revealSequence';
 import { cn } from '@/lib/utils';
 import { DailyResultsFrame } from './DailyResultsFrame';
+import { DailyGuestAsk, useDailyGuestAskDue, type DailyGuestAskOptions } from './DailyGuestAsk';
 
 export interface ScoreboardFold {
   id: string;
@@ -23,6 +24,8 @@ export interface DailyScoreboardProps {
   rivals?: ReactNode;
   /** 2. The one primary action. */
   primary: ReactNode;
+  /** Guest sign-up ask under the next step. Omit on practice, which never asks. */
+  guestAsk?: DailyGuestAskOptions;
   /** 3. Streak / tomorrow line. */
   hook?: ReactNode;
   /** 4. Today's board. */
@@ -64,13 +67,15 @@ function Fold({ fold }: { fold: ScoreboardFold }) {
  * The one layout every daily results screen uses, in priority order:
  * hero, the single next step, the streak hook, today's board — then folds.
  */
-export function DailyScoreboard({ hero, rivals, primary, hook, board, folds = [], footer, testId = 'daily-scoreboard', className, maxWidth }: DailyScoreboardProps) {
+export function DailyScoreboard({ hero, rivals, primary, guestAsk, hook, board, folds = [], footer, testId = 'daily-scoreboard', className, maxWidth }: DailyScoreboardProps) {
   const shown = folds.filter((f) => f.body != null && f.body !== false);
   const reveal = useDailyReveal();
   const late = useMountedAfterReveal();
   // The card stays still (big layer); its arrow chip lands inside NextQuestCta on this beat.
   const enter = reveal.inProvider && reveal.active && !late;
   const primaryIn = !enter || reveal.stage >= REVEAL.details;
+  const askDue = useDailyGuestAskDue() && guestAsk !== undefined;
+  const rivalsGroup = rivals && <div data-scoreboard-group="rivals" className="w-full empty:hidden">{rivals}</div>;
   const aside = board || shown.length > 0 || footer ? (
     <>
       {board && <div data-scoreboard-group="board" className="w-full">{board}</div>}
@@ -85,10 +90,13 @@ export function DailyScoreboard({ hero, rivals, primary, hook, board, folds = []
   return (
     <DailyResultsFrame testId={testId} className={className} gap="gap-3" maxWidth={maxWidth} aside={aside}>
       <div data-scoreboard-group="hero" className="w-full">{hero}</div>
-      {rivals && <div data-scoreboard-group="rivals" className="w-full empty:hidden">{rivals}</div>}
+      {!askDue && rivalsGroup}
       <div data-scoreboard-group="primary" data-results-primary data-entrance={enter ? (primaryIn ? 'in' : 'waiting') : undefined} className="w-full">
         {primary}
       </div>
+      {askDue && guestAsk && <div data-scoreboard-group="guest-ask" className="w-full empty:hidden"><DailyGuestAsk {...guestAsk} /></div>}
+      {/* The race moves under the ask, so the next game and the ask both stay on the first phone screen. */}
+      {askDue && rivalsGroup}
       {hook && <div data-scoreboard-group="hook" className="w-full">{hook}</div>}
     </DailyResultsFrame>
   );

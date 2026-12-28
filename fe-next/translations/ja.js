@@ -11114,6 +11114,8 @@ const ja = {
       "fullRecapSummary": "順位、いちばん珍しかった単語、コイン、そして誰に勝ったか",
       "trailCount": "今日 {n}/{total}",
       "heroStreak": "{n}日連続",
+      "guestAskTitle": "今日のプレイを連続記録に",
+      "guestAskBody": "無料アカウントを作れば、どの端末でも記録が続きます。",
       "heroScore": "スコア",
       "heroDaily": "デイリー",
       "signup": {
