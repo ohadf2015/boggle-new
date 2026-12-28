@@ -58,7 +58,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       {faqSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
-      <UpgradePricingPageClient hasSession={hasSession} />
+      <UpgradePricingPageClient hasSession={hasSession} yearAvailable={Boolean(process.env.POLAR_PRO_YEAR_PRODUCT_ID)} />
     </EduSkyScope>
   );
 }
