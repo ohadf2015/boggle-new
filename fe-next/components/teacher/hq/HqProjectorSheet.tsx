@@ -10,7 +10,7 @@ import { classroomJoinUrl, joinAddressForDisplay } from "@/lib/education/classro
 import { useClassRoster } from "./useClassRoster";
 import { RosterSeats } from "./RosterSeats";
 import { useHqJuice } from "./useHqJuice";
-import type { HqClassroom } from "./GetStudentsInCard";
+import type { HqClassroom } from "./hqClassroom";
 
 export interface HqProjectorSheetProps {
   classroom: HqClassroom;

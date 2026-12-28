@@ -1,7 +1,4 @@
-"use client";
-
-import { NB_BLOCK, NB_SMALL } from "../nb/nbStyles";
-
+/** The class fields the Teacher Home cards read. */
 export interface HqClassroom {
   created_at?: string;
   id: string;
