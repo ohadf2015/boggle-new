@@ -1,6 +1,7 @@
 'use client';
 
 import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
+import { SOCKET_TRANSPORTS } from '@/lib/multiplayer/socketTransports';
 import { retryRefusedSocket, type RefusedRetry } from '@/lib/multiplayer/refusedRetry';
 import { createContext, useContext, useEffect, useState, useCallback, useRef, ReactNode, useMemo } from 'react';
 import { io, Socket } from 'socket.io-client';
@@ -156,7 +157,7 @@ export function getSharedSocket(): Socket {
     logger.log('[SOCKET.IO] Creating shared socket instance:', socketUrl);
 
     sharedSocketInstance = io(socketUrl, {
-      transports: ['websocket', 'polling'],
+      ...SOCKET_TRANSPORTS,
       reconnectionAttempts: SOCKET_CONFIG.reconnectionAttempts,
       reconnectionDelay: SOCKET_CONFIG.reconnectionDelay,
       reconnectionDelayMax: SOCKET_CONFIG.reconnectionDelayMax,
