@@ -5,6 +5,7 @@ import type { BlastView } from '@/shared/v2/blast/types';
 import { INK, clamp, ease, growing, rand, type Bits, type Kit } from '../kit';
 import { Glyphs } from '../glyphs';
 import { Links } from '../links';
+import { Booms } from './Booms';
 
 /** Size of one block with its gap, in stage units. */
 export const STEP = 0.78;
@@ -12,8 +13,8 @@ const SIZE = 0.7;
 const DEPTH = 0.62;
 /** Falling and bursting blocks can outnumber the places. */
 const MOST = CELLS * 2;
-/** One calm wall: what is special about a block says its badge, not its whole face. */
-const COLORS: Record<string, string> = { '.': '#fff3da', b: '#fff3da', g: '#fff3da', d: '#fff3da', s: '#6f7690' };
+/** A calm wall, and the blocks that do something stand out of it from across the room. None is the colour of a finger or of a word. */
+const COLORS: Record<string, string> = { '.': '#fff3da', b: '#ff9a3d', g: '#ff8fd0', d: '#b79bff', s: '#6f7690' };
 const PICKED = '#2fe0f5';
 const WORD = '#bfff00';
 const WRONG = '#ff5a6e';
@@ -56,6 +57,7 @@ export class Blocks {
   private readonly edge: THREE.InstancedMesh;
   private readonly letters: Glyphs;
   private readonly links: Links;
+  readonly booms: Booms;
   private cursor = -1;
   private readonly fuses: THREE.Group[];
   private readonly bows: THREE.Group[];
@@ -72,6 +74,7 @@ export class Blocks {
     this.edge = new THREE.InstancedMesh(box, line, MOST);
     this.letters = new Glyphs(kit, MOST, 0.66);
     this.links = new Links(kit);
+    this.booms = new Booms(kit);
     for (const m of [this.edge, this.solid]) m.frustumCulled = false;
     this.solid.castShadow = this.solid.receiveShadow = true;
     this.solid.setColorAt(0, new THREE.Color());
@@ -81,7 +84,7 @@ export class Blocks {
     this.gems = pool(() => gem(kit), 16);
     this.grumps = pool(() => { const m = new THREE.Mesh(kit.face('grr'), kit.faceMat); m.scale.setScalar(0.62); return m; });
     this.root.add(this.edge, this.solid, this.letters.mesh, this.links.root);
-    this.own = [line, this.solid, this.edge, this.letters, this.links, this.solid.material as THREE.Material];
+    this.own = [line, this.solid, this.edge, this.letters, this.links, this.booms, this.solid.material as THREE.Material];
   }
 
   /** Bring the tower to what the room says. `now`: we just came in, so nothing falls. */
@@ -185,7 +188,8 @@ export class Blocks {
       if (b.popAt && t >= b.popAt) {
         this.bodies.delete(b.id);
         const p = this.root.localToWorld(this.o.position.set(colX(b.c), rowY(b.y), DEPTH / 2));
-        this.bits.burst(p, [COLORS[b.kind], '#ffffff', b.kind === '.' ? '#bfff00' : '#ff8f3f'], b.kind === '.' ? 12 : 26, b.kind === '.' ? 4 : 6.5, -9);
+        this.bits.burst(p, [COLORS[b.kind], '#ffffff', b.kind === '.' ? WORD : '#ffd84d'], b.kind === '.' ? 9 : 22, b.kind === '.' ? 4 : 7, -9);
+        this.booms.go(p, b.kind);
         this.shove(b.c, b.y);
         popped++;
         continue;
@@ -225,7 +229,7 @@ export class Blocks {
         const m = this.grumps[s++];
         if (m) this.put(m, 0, 0.02, (DEPTH / 2) * near + 0.01);
       }
-      if (b.kind === 'b' && this.fuses[f]) this.put(this.fuses[f++], 0.21, 0.2, (DEPTH / 2) * near + 0.03);
+      if (b.kind === 'b' && this.fuses[f]) this.put(this.fuses[f++], 0.19, 0.19, (DEPTH / 2) * near + 0.03);
       if (b.kind === 'd' && this.gems[d]) this.put(this.gems[d++], 0.21, 0.21, (DEPTH / 2) * near + 0.03);
       if (b.kind === 'g' && this.bows[g]) this.put(this.bows[g++], 0.17, 0.2, (DEPTH / 2) * near + 0.03);
       // A bigger block has its front further out, too.
@@ -235,6 +239,7 @@ export class Blocks {
       this.letters.set(n, this.o.matrix, b.kind === 's' ? undefined : b.ch);
       n++;
     }
+    this.booms.tick(dt);
     if (popped) this.sound.burst(popped);
     this.fuses.forEach((m, i) => { m.visible = i < f; if (m.visible) m.children[1].scale.setScalar(0.85 + Math.sin(t * 22 + i) * 0.25); });
     this.bows.forEach((m, i) => { m.visible = i < g; });
@@ -280,15 +285,15 @@ export class Blocks {
 /** A little round bomb in the corner of the block, where no neighbour can hide it. */
 function fuse(kit: Kit): THREE.Group {
   const g = new THREE.Group();
-  const ball = new THREE.Mesh(kit.geo('bombBall', () => new THREE.SphereGeometry(0.115, 22, 16)), kit.ink);
-  const spark = new THREE.Mesh(kit.geo('spark', () => new THREE.OctahedronGeometry(0.075)), new THREE.MeshBasicMaterial({ color: '#fff000' }));
-  spark.position.set(0.08, 0.13, 0.06);
+  const ball = new THREE.Mesh(kit.geo('bombBall', () => new THREE.SphereGeometry(0.155, 22, 16)), kit.ink);
+  const spark = new THREE.Mesh(kit.geo('spark', () => new THREE.OctahedronGeometry(0.1)), new THREE.MeshBasicMaterial({ color: '#fff000' }));
+  spark.position.set(0.11, 0.17, 0.06);
   g.add(ball, spark);
   return g;
 }
 function gem(kit: Kit): THREE.Group {
   const g = new THREE.Group();
-  const m = new THREE.Mesh(kit.geo('gem', () => new THREE.OctahedronGeometry(0.12)), kit.toon('#2bb8ff'));
+  const m = new THREE.Mesh(kit.geo('gem', () => new THREE.OctahedronGeometry(0.17)), kit.toon('#2bb8ff'));
   kit.outline(m, 0.025);
   g.add(m);
   return g;
@@ -296,9 +301,9 @@ function gem(kit: Kit): THREE.Group {
 function ribbon(kit: Kit): THREE.Group {
   const g = new THREE.Group();
   for (const s of [-1, 1]) {
-    const m = new THREE.Mesh(kit.geo('loop', () => new THREE.TorusGeometry(0.09, 0.035, 6, 12)), kit.toon('#ff5cab'));
+    const m = new THREE.Mesh(kit.geo('loop', () => new THREE.TorusGeometry(0.11, 0.045, 8, 16)), kit.toon('#ff5cab'));
     kit.outline(m, 0.02);
-    m.position.set(s * 0.1, 0.08, 0);
+    m.position.set(s * 0.12, 0.06, 0);
     m.rotation.z = s * 0.5;
     g.add(m);
   }

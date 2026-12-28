@@ -105,7 +105,7 @@ export function Shouts({ view, room }: { view: RoomView; room: RoomApi }) {
     const off = onFx((list, me) => { for (const f of list) if (f.k === 'claim') heard(f, me); else if (f.k === 'pop') popped(f, me); else if (f.k === 'bomb') bomb(f, me); else if (f.k === 'find') found(f, me); else if (f.k === 'wave' && f.id === me) wave(f); });
     const wave = (f: Extract<Fx, { k: 'wave' }>) => {
       const good = f.what === 'clear' || f.what === 'won';
-      later(650, () => { (good ? sfx.cheer : sfx.no)(); say({ big: t.run.news[f.what], small: '', color: good ? '#bfff00' : '#ff5cab' }); });
+      later(650, () => { (good ? sfx.cheer : sfx.no)(); if (f.what !== 'clear') say({ big: t.run.news[f.what], small: '', color: good ? '#bfff00' : '#ff5cab' }); });
     };
     // The last stretch is announced on this player's own clock, whenever they came in.
     const { endsAt } = now.current.phase;

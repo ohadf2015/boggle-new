@@ -162,6 +162,8 @@ export class RarestShow implements Show {
     }
     const stand = this.crowd.root.position;
     stand.y = lerp(stand.y, this.up ? STAND_UP : STAND_DOWN, ease(this.up ? 3.2 : 1.5, dt));
+    // A thousand people below the edge of the screen still cost half of every frame.
+    this.crowd.root.visible = this.up || stand.y > STAND_DOWN + 0.05;
     this.crowd.tick(t);
   }
 

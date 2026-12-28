@@ -4,7 +4,7 @@
  * FRIENDS — then quiet links: "Have a code?" (expands the code boxes in place),
  * "Create room" (the full create sheet) and, on phones, "Browse open games",
  * which scrolls to the open-games list below the hero. Desktop/TV keep two
- * columns: the hero left, the open games right. No hero art, no links out.
+ * columns: the hero left, the open games right. No hero art; the one link out is the featured 3D room.
  */
 import React from 'react';
 import { render, screen, fireEvent, within } from '@testing-library/react';

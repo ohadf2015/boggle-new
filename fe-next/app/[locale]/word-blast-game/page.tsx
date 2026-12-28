@@ -5,6 +5,7 @@ import {
   LandingButton,
   LandingHero,
   LandingPage,
+  LinkPills,
   Mark,
   Prose,
   Section,
@@ -205,6 +206,7 @@ export default async function WordBlastGameLandingPage({ params }: PageProps) {
 
       <Section title="Word Blast FAQ">
         <FaqList items={faqs} />
+        <LinkPills items={[{ href: `/${locale === 'he' ? 'he' : 'en'}/blast-3d`, label: 'New: Blast 3D, a daily climb on a tower of 3D blocks' }]} />
       </Section>
 
       <CtaBand

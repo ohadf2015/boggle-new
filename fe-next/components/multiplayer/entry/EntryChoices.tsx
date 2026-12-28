@@ -12,7 +12,7 @@ import { useSkipAnimations } from '@/components/motion/AdaptiveMotion';
 import { cn } from '@/lib/utils';
 import { CtaGlint } from './CtaGlint';
 
-export type EntryChoice = 'play_now' | 'friends' | 'code' | 'create' | 'browse';
+export type EntryChoice = 'play_now' | 'friends' | 'code' | 'create' | 'browse' | 'blast3d';
 
 /** One event for every entry path, so the funnel reads which door players take. */
 export function trackEntryChoice(choice: EntryChoice): void {

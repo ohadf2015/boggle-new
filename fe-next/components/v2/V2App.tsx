@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
-import type { DailyGame, V2Lang } from '@/shared/v2/types';
+import type { DailyGame, GameId, V2Lang } from '@/shared/v2/types';
 import { DailyFinale, DailyHead, DailyPanel } from './hud/Daily';
 import { Dress } from './hud/Dress';
 import { BlastPad } from './hud/Blast';
@@ -14,6 +14,7 @@ import { LobbyPanel } from './hud/Lounge';
 import { CrowdNote, RevealHud, Standings } from './hud/Results';
 import { AnswerPanel, ClueSign, TimeBar } from './hud/Round';
 import { RunBar } from './hud/Run';
+import { Trail, WaveSign } from './hud/Trail';
 import { Tags } from './hud/Tags';
 import { Icon } from './hud/icons';
 import { bestOf, percent, rarityLine } from './hud/summary';
@@ -37,6 +38,8 @@ export interface V2AppProps {
   code: string;
   /** Play today's daily game instead of opening a room. */
   daily?: DailyGame;
+  /** A room of my own opens with this game picked. */
+  game?: GameId;
   dial: Dial;
   onExit: () => void;
 }
@@ -54,9 +57,9 @@ export default function V2App(props: V2AppProps) {
   return <StringsContext.Provider value={t}><Game {...props} t={t} /></StringsContext.Provider>;
 }
 
-function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Strings }) {
+function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: V2Strings }) {
   const lang: V2Lang = locale === 'he' ? 'he' : 'en';
-  const room = useRoom(dial, useMemo(() => ({ code, daily, lang, names: t.names }), [code, daily, lang, t]));
+  const room = useRoom(dial, useMemo(() => ({ code, daily, game, lang, names: t.names }), [code, daily, game, lang, t]));
   const { view, status, clock, act, onFx } = room;
   usePlayLog(view);
   const root = useRef<HTMLDivElement>(null);
@@ -138,6 +141,7 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
   }, []);
   const phase = view?.phase.name;
   const racing = phase === 'grab' || phase === 'blast' || phase === 'find';
+  const run = phase === 'blast' ? view?.blast?.run : null;
   const lounge = phase === 'lobby' || phase === 'finale';
   const me = view?.seats.find((s) => s.id === view.you);
   const track = view && trackFor(view);
@@ -240,11 +244,12 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
       <div ref={head} className={css.head}>
         <div className={css.bar}>
           <button type="button" className={css.ico} aria-label={t.exit} onClick={() => { void sfx.del(); onExit(); }}><Icon name="back" /></button>
-          {view && phase === 'blast' && view.blast?.run ? <RunBar run={view.blast.run} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
+          {run ? !run.offer && <Trail waves={run.waves} wave={run.wave} stars={run.stars} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
             view?.daily ? <span className={css.dayName}>{phase !== 'finale' && fill(t.daily.title, { game: t.games[view.daily.game] })}</span> : view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
           )}
           <button type="button" className={css.ico} aria-label={quiet ? t.soundOn : t.soundOff} aria-pressed={quiet} onClick={() => { setMuted(!quiet); setQuiet(!quiet); }}><Icon name={quiet ? 'mute' : 'sound'} /></button>
         </div>
+        {run && (run.offer ? <WaveSign run={run} /> : <RunBar run={run} />)}
         {view && phase === 'lobby' && <p className={css.beta}><b>{t.beta}</b>{t.betaHint}</p>}
         {view && (phase === 'clue' || phase === 'answer') && <ClueSign view={view} />}
         {view && phase === 'countdown' && <GameSign view={view} />}

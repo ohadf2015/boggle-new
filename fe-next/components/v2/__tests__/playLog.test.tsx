@@ -34,6 +34,13 @@ describe('what we count', () => {
     expect(log.start).toHaveBeenCalledTimes(2);
   });
 
+  it('says how far a run got, and with how many stars', () => {
+    const run = (phase: string, wave: number, stars: number[]) => ({ ...view(phase, phase === 'blast' ? 4000 : 90_000, 80), game: 'run', blast: { run: { wave, waves: 6, stars, state: 'lost' } } }) as unknown as RoomView;
+    const h = play(run('blast', 1, []));
+    h.rerender({ v: run('finale', 3, [3, 2]) });
+    expect(log.end).toHaveBeenCalledWith('party3d', 80, 0, true, 86, expect.objectContaining({ party_game: 'run', wave: 3, waves: 6, stars: 5, won: false }));
+  });
+
   it('counts leaving in the middle as leaving, and leaving from the results as nothing', () => {
     const h = play(view('blast', 4000, 3));
     h.unmount();

@@ -5,7 +5,7 @@ import { Lexicon } from '../globe/lexicon';
 import { MemoryTally } from '../rarest/crowd';
 import { Room } from '../room';
 import { NEAR } from '../blast/tower';
-import { IDLE_MS, WAVES } from '../blast/run';
+import { IDLE_MS, WAVES, starsFor } from '../blast/run';
 import type { Fx, Result } from '../types';
 
 const words = { en: new Lexicon(en.words), he: new Lexicon(he.words) };
@@ -69,6 +69,31 @@ describe('Blast Run', () => {
     expect(r.state().run).toMatchObject({ wave: 2, got: 0, offer: null });
     expect(r.act({ t: 'charm', i: 1 }).ok).toBe(false);
     expect([...r.state().kinds].filter((k) => k === 'd').length).toBeGreaterThan(4);
+  });
+  it('gives stars and points for the moves that are left over', () => {
+    const r = setup(9);
+    for (let i = 0; i < 20 && !r.state().run!.offer; i++) r.pop(5, 30);
+    const run = r.state().run!;
+    const popped = r.fx.reduce((n, f) => n + (f.k === 'pop' ? f.gain : 0), 0);
+    expect(run.moves).toBeGreaterThan(0);
+    expect(run.spare).toBe(run.moves * 10);
+    expect(r.room.view(r.me, r.time()).seats[0].score).toBe(popped + run.spare);
+    expect(run.stars).toEqual([starsFor(run.moves, false)]);
+    r.act({ t: 'charm', i: 0 });
+    expect(r.state().run).toMatchObject({ spare: 0, stars: run.stars });
+  });
+  it('counts three stars down to one, and one after a heart was spent', () => {
+    expect([5, 3, 2, 1, 0].map((n) => starsFor(n, false))).toEqual([3, 3, 2, 2, 1]);
+    expect(starsFor(6, true)).toBe(1);
+  });
+  it('has one star count for every wave behind me, and all of them after a win', () => {
+    for (let seed = 1; seed < 60; seed++) {
+      const v = setup(seed).play(6, 14);
+      const run = v.blast!.run!;
+      expect(run.stars).toHaveLength(run.state === 'won' ? run.waves : run.wave - 1);
+      if (run.state === 'won') return;
+    }
+    throw new Error('nobody won');
   });
   it('ends without a friend who walked away, and not without one who is still thinking', () => {
     const r = setup(5);
