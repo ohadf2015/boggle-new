@@ -8,6 +8,7 @@ import { calculateWordScore, getComboBonus } from '@/shared/utils/scoring';
 import { InlineBannerAd } from '@/components/ads';
 import { TopBackLink } from '@/components/navigation/TopBackLink';
 import { parseWordLength } from '../_utils/wordListData';
+import { wordVerdict } from '../_utils/wordVerdict';
 import { nLetterWordsMetadata, NLetterWordsView } from '../_nletter/NLetterWordsView';
 import { jsonLdGraph } from '@/lib/seo/jsonLdGraph';
 import { isFamilySafeWord } from '@/lib/seo/familySafeWord';
@@ -49,24 +50,6 @@ function getLetterFrequency(word: string): Array<{ letter: string; count: number
   return Object.entries(freq)
     .map(([letter, count]) => ({ letter, count }))
     .sort((a, b) => b.count - a.count || a.letter.localeCompare(b.letter));
-}
-
-/** Check if a word is valid by calling the dictionary API */
-async function isWordValid(word: string, language: string): Promise<boolean> {
-  try {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || process.env.API_URL || 'http://localhost:3001';
-    const res = await fetch(`${apiBase}/api/dictionary/check`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ word: word.toLowerCase(), language }),
-      next: { revalidate: 86400 },
-    });
-    if (!res.ok) return false;
-    const data = await res.json();
-    return data.isValid === true;
-  } catch {
-    return true; // Fail open for SEO — page still renders
-  }
 }
 
 /**
@@ -159,9 +142,12 @@ export default async function WordExplorerPage({ params }: PageParams) {
   const word = sanitizeWord(rawWord);
 
   // No page of its own for a slur or an adult word: children and classrooms use this site.
-  if (!word || !isFamilySafeWord(word)) notFound();
+  if (!word || !isFamilySafeWord(word, locale)) notFound();
 
-  const isValid = await isWordValid(word, validLocale);
+  // Any letters can be typed into this address; only real words get a page.
+  const verdict = await wordVerdict(word, validLocale);
+  if (verdict === 'invalid') notFound();
+
   const displayWord = word.toUpperCase();
   const points = getBasePoints(word);
   const letterFreq = getLetterFrequency(word);
@@ -208,9 +194,11 @@ export default async function WordExplorerPage({ params }: PageParams) {
             {displayWord}
           </h1>
           <div className="flex items-center gap-3 mt-2">
-            <span className={`inline-block rounded-full border-2 border-neo-black px-3 py-1 text-sm font-bold shadow-hard-sm ${isValid ? 'bg-neo-lime text-neo-black' : 'bg-neo-red text-neo-white'}`}>
-              {isValid ? 'Valid' : 'Not Valid'}
-            </span>
+            {verdict === 'valid' && (
+              <span className="inline-block rounded-full border-2 border-neo-black bg-neo-lime px-3 py-1 text-sm font-bold text-neo-black shadow-hard-sm">
+                Valid
+              </span>
+            )}
             <span className="text-neo-white/75">
               {word.length} letters
             </span>
