@@ -28,6 +28,11 @@ import { fromSinglePlayer } from './normalizeResult';
 import { findWordPath } from '@/utils/wordPathFinder';
 import type { Language, LetterGrid } from '@/types';
 import { buildGhostRows } from '@/lib/quickPlay/ghostRivals';
+import { Board3dProvider } from '@/components/board/depth/board3dContext';
+import { BoardArena } from '@/components/board/depth/BoardArena';
+import { useBoard3d } from '@/components/board/depth/useBoard3d';
+import depthStyles from '@/components/board/depth/depth.module.css';
+import { cn } from '@/lib/utils';
 import { GameShell, SHELL_MEDIA } from '@/components/game/shell';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { QuickClassicLeftRail, QuickClassicRightRail } from './QuickClassicRails';
@@ -236,6 +241,10 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
   const gameActive =
     Boolean(core.grid) && !core.awaitingStart && !core.isPaused && !core.isGameOver && core.timer.remainingTime > 0;
 
+  // No room to split by: a solo board only goes 3D for someone checking it (`?board3d=1`).
+  const board3d = useBoard3d({ gameCode: '', eligible: true, live: gameActive });
+  const comboLevel = core.combo.comboLevelRef?.current ?? 0;
+
   // Hold until the board resolves — InGameScreen is built around a real grid.
   if (!core.grid) {
     return (
@@ -246,7 +255,9 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
   }
 
   return (
-    <div className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-neo-navy">
+    <Board3dProvider value={board3d}>
+    <div className={cn('relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-neo-navy', board3d.on && depthStyles.stage)}>
+      {board3d.on && <BoardArena comboLevel={comboLevel} />}
       <GameShell
         mode="quick-classic"
         accent="cyan"
@@ -278,7 +289,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
         gameActive={gameActive}
         gameLanguage={config.language as never}
         minWordLength={3}
-        comboLevel={core.combo.comboLevelRef?.current ?? 0}
+        comboLevel={comboLevel}
         comboLevelRef={core.combo.comboLevelRef}
         foundWords={core.foundWords as never}
         leaderboard={leaderboard as never}
@@ -301,6 +312,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
       <QuickRoundPop pop={pop} t={t} />
       <SoloQuitDialog core={core} />
     </div>
+    </Board3dProvider>
   );
 }
 

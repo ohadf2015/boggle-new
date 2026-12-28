@@ -38,12 +38,18 @@ export function createBoardPainter(container: HTMLElement): BoardPainter {
     origin = { x: rr.left + r.clientLeft, y: rr.top + r.clientTop };
     const w = r.clientWidth || rr.width;
     const h = r.clientHeight || rr.height;
+    const depth = container.hasAttribute('data-depth');
     const tiles: TileBox[] = [];
     r.querySelectorAll<HTMLElement>('[data-tile]').forEach((el) => {
       const letter = el.dataset.letter ?? '';
       if (!letter) return;
-      const b = el.getBoundingClientRect();
-      tiles.push({ row: Number(el.dataset.row), col: Number(el.dataset.col), letter, cx: b.left + b.width / 2, cy: b.top + b.height / 2, size: Math.min(b.width, b.height) });
+      // A block in the air (dropping in, raised, jumping) still answers at its resting place.
+      const b = depth && el.offsetWidth
+        ? { left: origin.x + el.offsetLeft, top: origin.y + el.offsetTop, width: el.offsetWidth, height: el.offsetHeight }
+        : el.getBoundingClientRect();
+      // A block's top is shorter than its cell (its side fills the rest), so its width carries the hit area.
+      const size = depth ? Math.max(b.width, b.height) : Math.min(b.width, b.height);
+      tiles.push({ row: Number(el.dataset.row), col: Number(el.dataset.col), letter, cx: b.left + b.width / 2, cy: b.top + b.height / 2, size });
     });
     geo = buildGeometry(tiles);
     const svg = q<SVGSVGElement>('[data-board-trail]');
@@ -52,7 +58,7 @@ export function createBoardPainter(container: HTMLElement): BoardPainter {
       const ghost = container.hasAttribute('data-ghost');
       const widths: Record<string, number> = ghost
         ? { ink: 0.3, core: 0.62, shine: 0.05 }
-        : { ink: 0.44, core: 0.32, shine: 0.08 };
+        : depth ? { ink: 0.31, core: 0.21, shine: 0.06 } : { ink: 0.44, core: 0.32, shine: 0.08 };
       svg.querySelectorAll<SVGElement>('[data-trail], [data-tail]').forEach((line) => {
         const kind = line.getAttribute('data-trail') ?? line.getAttribute('data-tail') ?? 'core';
         line.setAttribute('stroke-width', (geo!.cell * (widths[kind] ?? 0.3)).toFixed(1));

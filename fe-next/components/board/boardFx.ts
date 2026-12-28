@@ -1,6 +1,7 @@
 import { keyOf, type BoardGeometry, type CellRef } from './selectionPath';
 import { animate, burst, flyFrames, later, norm, peekFx, pointsFrames, reduced, resetFx, spawn, stateOf, type FxState } from './fxCore';
 import { disposeOverlay, liftRelease, liftVerdict } from './boardLift';
+import { jumpWord, markWorked, popGain, rememberTrace, traceOf } from './depth/depthFx';
 
 export type FeedbackKind = 'ok' | 'bad' | 'dupe';
 
@@ -101,6 +102,8 @@ export function releaseFx(container: HTMLElement, path: CellRef[], geo: BoardGeo
   s.keys = path.map((c) => keyOf(c.row, c.col));
   s.word = norm(path.map((c) => c.letter).join(''));
   s.at = Date.now();
+  const depth = container.hasAttribute('data-depth');
+  if (depth) rememberTrace(container, s.word, s.keys);
   if (reduced()) return;
   echoTrail(container);
   const ghost = container.hasAttribute('data-ghost');
@@ -124,6 +127,8 @@ export function releaseFx(container: HTMLElement, path: CellRef[], geo: BoardGeo
       }),
     );
   });
+  // Depth: the blocks stay up, pink, until the verdict drops them; the word already stands in the chip.
+  if (depth) return;
   const layer = container.querySelector<HTMLElement>('[data-board-fx]');
   const grid = container.querySelector<HTMLElement>('[role="grid"]');
   if (!layer || !grid) return;
@@ -206,6 +211,21 @@ function celebrate(container: HTMLElement, s: FxState, score: number | undefined
     chip.style.top = `${y}px`;
     animate(container, chip, pointsFrames(70), { duration: 1100, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)', fill: 'forwards' });
   }
+}
+
+/** Depth boards: accepted letters are marked for the round, traced or typed, even when the next word is already under way. */
+export function depthAccept(container: HTMLElement, word: string, score: number | undefined, find: () => string[]): void {
+  const keys = traceOf(container, norm(word)) ?? find();
+  markWorked(container, keys);
+  if (reduced()) return;
+  popGain(container, score);
+  if (container.hasAttribute('data-active') || !keys.length) return;
+  const s = stateOf(container);
+  s.keys = keys;
+  jumpWord(container, s);
+  const layer = container.querySelector<HTMLElement>('[data-board-fx]');
+  const tile = container.querySelector<HTMLElement>(`[data-tile][data-key="${keys[keys.length - 1]}"]`);
+  if (layer && tile) burst(container, layer, tile.offsetLeft + tile.offsetWidth / 2, tile.offsetTop + tile.offsetHeight / 2, tile.offsetWidth || 60, 14);
 }
 
 /** The verdict on the word that just left: the tiles and letters celebrate or shrug. */
