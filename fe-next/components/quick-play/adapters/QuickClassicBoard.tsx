@@ -85,10 +85,13 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
   const finishEarly = useCallback((score: number, words: string[]) => {
     if (finishedEarly.current) return;
     finishedEarly.current = true;
-    trackGameEnd('singleplayer', score, words.length, true, Math.round((Date.now() - startedAt.current) / 1000), {
-      isWinner: words.length > 0 && (winScore == null || score >= winScore),
-      subMode: SUB_MODE,
-    });
+    // The coach also ends the round by itself after a few idle seconds. That is not a game played.
+    if (words.length > 0) {
+      trackGameEnd('singleplayer', score, words.length, true, Math.round((Date.now() - startedAt.current) / 1000), {
+        isWinner: winScore == null || score >= winScore,
+        subMode: SUB_MODE,
+      });
+    }
     onDone(fromSinglePlayer({ score, wordsFound: words }, config));
   }, [winScore, onDone, config]);
 
