@@ -69,6 +69,12 @@ describe('mpExit — continue-solo', () => {
   });
 });
 
+describe('mpExit — open-blast3d', () => {
+  it('opens the 3D party room already set to Blast Arena, in locale', () => {
+    expect(mpExit('open-blast3d', { ...arcade, locale: 'he' })).toEqual({ kind: 'navigate', href: '/he/v2?game=blast' });
+  });
+});
+
 describe('mpExit — never the bare homepage from inside a room', () => {
   it('no in-room reason for any role/locale resolves to `/{locale}`', () => {
     for (const reason of MP_EXIT_REASONS) {
