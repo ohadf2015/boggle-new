@@ -58,11 +58,11 @@ describe('QuickPlayResults today plan', () => {
     expect(screen.getByTestId('results-avatar-stage').className).toContain('h-[min(22dvh,180px)]');
   });
 
-  it('marks Word Wheel done and points at Word Hunt next', () => {
+  it('marks Word Wheel done and points at Blast 3D next', () => {
     state.value = makeState({ 'word-wheel': true });
     renderResults();
     expect(screen.getByTestId('quick-today-plan-word-wheel')).toHaveAttribute('data-done');
-    expect(screen.getByTestId('quick-results-daily')).toHaveAttribute('href', '/en/daily/word-hunt');
+    expect(screen.getByTestId('quick-results-daily')).toHaveAttribute('href', '/en/daily/blast-3d');
   });
 
   it('goes back to the rank bar and the mode chips once the day is cleared', () => {
