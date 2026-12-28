@@ -6,7 +6,7 @@
  * median leave was 6.5s, before the hint. Non-coach classic completes 97%
  * of rounds because the clock ends them.
  */
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { useRoundHint } from '@/components/game/roundHint';
 import { QuickClassicBoard } from '../QuickClassicBoard';
@@ -123,5 +123,18 @@ describe('QuickClassicBoard — coached first round can finish', () => {
     coreOptions[0].onWordAccepted?.({ word: 'cat', points: 3, multiplier: 1, validCount: 1 });
     expect(trackGameEnd).toHaveBeenCalledTimes(1);
     expect(trackGameEnd.mock.calls[0].slice(0, 4)).toEqual(['singleplayer', 3, 1, true]);
+  });
+
+  it('does not count a coached round that ended by itself with no word', () => {
+    vi.useFakeTimers();
+    try {
+      const onDone = vi.fn();
+      render(<QuickClassicBoard config={config} onDone={onDone} onQuit={vi.fn()} />);
+      act(() => { vi.advanceTimersByTime(60_000); });
+      expect(onDone).toHaveBeenCalledTimes(1);
+      expect(trackGameEnd).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
