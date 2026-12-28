@@ -260,6 +260,7 @@ const EXPECTED_SOCKET_ERROR_CODES = new Set([
   "VALIDATION_INVALID_PAYLOAD",
   "CLASSROOM_SESSION_WAITING",
   "PLAYER_BLOCKED",
+  "JOIN_NEEDS_TAP",
 ]);
 
 /** Locale-independent expectedness check for a typed socket error code. */

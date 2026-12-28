@@ -16,6 +16,7 @@ import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
 import { sanitizeRoomName, sanitizeUsername } from '@/utils/consts';
 import { sanitizeGameCode } from '@/lib/multiplayer/sanitizeGameCode';
+import type { JoinOptions } from '@/lib/multiplayer/joinOptions';
 import { getGuestSessionId, hashToken } from '@/utils/guestManager';
 import { getSeatToken, setRejoinIntent } from '@/utils/socketRejoin';
 import { practiceSeatJoinFlag } from '@/utils/practiceSeatStorage';
@@ -24,7 +25,7 @@ import { getSharedSocketIfExists } from '@/utils/SocketContext';
 import { clearHostCreateRefusal, setHostCreateRefusal } from './hostCreateRefusal';
 import { clearSession } from '@/utils/session';
 import { waitForSignedInUser } from './classroomHostSignIn';
-import type { Language, Avatar, RoomVisibility } from '@/shared/types/game';
+import type { Language, Avatar } from '@/shared/types/game';
 import { isRefusedByServer, redialSocket } from '@/lib/multiplayer/redialSocket';
 import { accessToken } from '@/utils/supabase/bearerHeader';
 
@@ -73,7 +74,7 @@ export type HandleJoinFn = (
   overrideGameCode?: string,
   overrideRoomName?: string,
   overrideUsername?: string,
-  options?: { isPrivate?: boolean; isClassroom?: boolean; quickPlay?: boolean; autoRetry?: boolean; isRanked?: boolean; visibility?: RoomVisibility },
+  options?: JoinOptions,
 ) => Promise<void>;
 
 export function useMultiplayerJoin({
@@ -125,7 +126,7 @@ export function useMultiplayerJoin({
       overrideGameCode?: string,
       overrideRoomName?: string,
       overrideUsername?: string,
-      options?: { isPrivate?: boolean; isClassroom?: boolean; quickPlay?: boolean; autoRetry?: boolean; isRanked?: boolean; visibility?: RoomVisibility },
+      options?: JoinOptions,
     ) => {
       if (leavingRef?.current) return;
       if (process.env.NODE_ENV === 'development') {
@@ -471,7 +472,7 @@ export function useMultiplayerJoin({
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,
-          ...practiceSeatJoinFlag(),
+          ...practiceSeatJoinFlag(), ...(options?.tapped && { tapped: true as const }),
         });
 
         // Remember how to re-join after a socket reconnect (esp. a server
@@ -484,7 +485,7 @@ export function useMultiplayerJoin({
           guestTokenHash,
           guestSessionId,
           avatar: effectiveAvatar,
-          ...practiceSeatJoinFlag(),
+          ...practiceSeatJoinFlag(), ...(options?.tapped && { tapped: true as const }),
         });
       }
     },

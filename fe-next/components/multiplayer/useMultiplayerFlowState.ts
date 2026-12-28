@@ -30,7 +30,7 @@ import type { MultiplayerFlowProps } from './MultiplayerFlow';
 
 export function useMultiplayerFlowState({
   handleJoin, activeRooms, roomsLoading, isJoining, isAuthenticated, displayName, prefilledRoom,
-  autoCreate, quickPlay, defaultLanguage, host, isClassroomMode, joinRoomGone,
+  autoCreate, quickPlay, defaultLanguage, host, isClassroomMode, joinRoomGone, joinNeedsTap,
   setGameCode, setUsername, setRoomName, setHostUsername,
 }: MultiplayerFlowProps) {
   const { isOnCrazyGamesPlatform, cgUser } = useCrazyGames();
@@ -79,6 +79,13 @@ export function useMultiplayerFlowState({
     if (flow.selectedRoom.gameCode.trim().toUpperCase() !== joinRoomGone.code.trim().toUpperCase()) return;
     dispatchFlow({ type: 'CLOSE' });
   }, [joinRoomGone, flow]);
+
+  const handledNeedsTapSeqRef = useRef(0);
+  useEffect(() => {
+    if (!joinNeedsTap?.code || joinNeedsTap.seq === handledNeedsTapSeqRef.current) return;
+    handledNeedsTapSeqRef.current = joinNeedsTap.seq;
+    dispatchFlow({ type: 'OPEN_JOIN', room: codeTicket(joinNeedsTap.code, defaultLanguage) });
+  }, [joinNeedsTap, defaultLanguage]);
 
   // Classroom mode has no room list and no dismissible modal layer, so "this
   // student still owes us a name" is its own state rather than a flow view.
@@ -309,7 +316,7 @@ export function useMultiplayerFlowState({
       if (!selectedRoom) return;
       setGameCode(selectedRoom.gameCode);
       setUsername(username);
-      handleJoin(false, null, selectedRoom.gameCode, undefined, username);
+      handleJoin(false, null, selectedRoom.gameCode, undefined, username, { tapped: true });
     },
     [selectedRoom, handleJoin, setGameCode, setUsername]
   );

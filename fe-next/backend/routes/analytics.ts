@@ -10,6 +10,8 @@ import { getSupabase, isSupabaseConfigured } from '../modules/supabaseServer';
 import logger from '../utils/logger';
 import { isBlocked } from '../modules/blockListManager';
 import { isAutomatedUserAgent } from '../../lib/seo/botUa';
+import { clientIpFromExpress } from '../../lib/clientIp';
+import { isMetaNetworkIp } from '../utils/metaNetwork';
 
 const router: Router = express.Router();
 
@@ -149,8 +151,9 @@ router.post('/track', async (req: TrackRequest, res: Response): Promise<void> =>
       guest_name: guest_name || null,
       user_agent: userAgent,
       // Tag, never drop: headless/audit traffic was ~40% of sessions and skewed
-      // every funnel, but synthetic monitors still want their rows.
-      ...(isAutomatedUserAgent(userAgent) ? { is_automated: true } : {}),
+      // every funnel, but synthetic monitors still want their rows. Facebook's
+      // shared-link checkers use an ordinary user agent; their address gives them away.
+      ...(isAutomatedUserAgent(userAgent) || isMetaNetworkIp(clientIpFromExpress(req)) ? { is_automated: true } : {}),
     };
 
     const insertData: AnalyticsEventInsert = {
