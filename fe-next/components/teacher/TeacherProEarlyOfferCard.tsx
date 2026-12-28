@@ -6,6 +6,7 @@ import { Loader2, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { TEACHER_PRO_UPSELL_HERO } from '@/lib/education/pro/teacherProUpsellHero';
 import { NB_BLOCK, NB_DARK_EDGE, NB_SMALL } from '@/components/teacher/nb/nbStyles';
+import { EduSkyRoot } from '@/components/education/EduSkyRoot';
 
 export interface TeacherProEarlyOfferCardProps {
   /** Wrapper test id (dashboard-pro-offer / classroom-pro-offer). */
@@ -60,6 +61,7 @@ export function TeacherProEarlyOfferCard({
       dir={dir}
       className="relative overflow-hidden rounded-neo-xl border-[3px] border-edu-line bg-edu-surface text-edu-ink shadow-hard-xl"
     >
+      <EduSkyRoot />
       {onDismiss ? (
         <button
           type="button"

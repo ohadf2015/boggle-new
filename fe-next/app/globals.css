@@ -96,7 +96,7 @@ html.lexi-native [data-selectable] {
 /* The desktop game shell (components/game/shell/gameShell.module.css). */
 @custom-variant shell (@media (min-width: 1024px) and (min-height: 600px));
 /* Shared primitives (dialog, popover, select) while a classroom sky route is mounted (app/edu-sky.css). */
-@custom-variant edu-sky (html:has([data-edu-theme='sky']) &);
+@custom-variant edu-sky (html[data-edu-sky] &);
 /* Inside the shell the keys card in the rail already teaches typing. */
 @media (min-width: 1024px) and (min-height: 600px) {
   body:has([data-game-shell]) [data-keyboard-speed-tip] {
