@@ -24,6 +24,7 @@ const ALL_POSTS: Record<string, { image: string; category: string }> = {
   'why-word-games-are-addictive': { image: '/images/blog/why-addictive.jpg', category: 'Psychology' },
   'best-boggle-alternatives-2026': { image: '/images/blog/boggle-alternatives.jpg', category: 'Reviews' },
   'word-games-for-brain-training': { image: '/images/blog/brain-training-words.jpg', category: 'Brain Health' },
+  'most-popular-word-games-2026': { image: '/images/blog/most-popular-word-games-2026.jpg', category: 'Trends' },
 };
 
 // Category-based relatedness mapping
@@ -35,7 +36,7 @@ const RELATED_MAP: Record<string, string[]> = {
   'top-player-secrets': ['daily-challenge-strategies', 'improve-word-game-skills', 'best-boggle-alternatives-2026'],
   'improve-word-game-skills': ['daily-challenge-strategies', 'top-player-secrets', 'science-behind-word-games'],
   'why-word-games-are-addictive': ['science-behind-word-games', 'word-games-for-brain-training', '10-surprising-benefits-word-games'],
-  'best-boggle-alternatives-2026': ['improve-word-game-skills', 'daily-challenge-strategies', 'top-player-secrets'],
+  'best-boggle-alternatives-2026': ['most-popular-word-games-2026', 'improve-word-game-skills', 'daily-challenge-strategies'],
   'word-games-for-brain-training': ['science-behind-word-games', '10-surprising-benefits-word-games', 'why-word-games-are-addictive'],
 };
 
