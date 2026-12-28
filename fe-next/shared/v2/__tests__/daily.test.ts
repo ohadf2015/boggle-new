@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryBoard, seeded, type DailyBoard } from '../daily';
+import { WAVES } from '../blast/run';
 import en from '../globe/data/en.json';
 import { Hub, type HubDeps } from '../hub';
 import { MemoryTally } from '../rarest/crowd';
@@ -45,6 +46,29 @@ describe('the daily game', () => {
     const c = await s.join('cccc');
     c.start();
     expect(c.view.blast!.letters).not.toBe(a.view.blast!.letters);
+  });
+
+  it('is a shorter run than the one among friends, and ends with a boss', async () => {
+    const s = server();
+    const a = await s.join('aaaa');
+    a.start();
+    expect(a.view.blast!.run).toMatchObject({ wave: 1, waves: 6, stars: [] });
+    expect(WAVES[5].kind).toBe('boss');
+  });
+
+  it('remembers how far they got and with how many stars', async () => {
+    const board = new MemoryBoard();
+    const s = server(board);
+    const a = await s.join('aaaa');
+    a.start();
+    for (let i = 0; i < 40 && !a.view.blast!.run!.offer; i++) { s.wait(10_000); s.pop(a); }
+    a.act({ t: 'charm', i: 0 });
+    const { stars } = a.view.blast!.run!;
+    expect(stars).toHaveLength(1);
+    a.leave();
+    await soon();
+    const again = await s.join('aaaa');
+    expect(again.view.daily!.mine).toMatchObject({ wave: 2, waves: 6, stars });
   });
 
   it('asks everybody the same clues', async () => {

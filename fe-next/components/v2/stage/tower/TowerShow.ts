@@ -5,6 +5,7 @@ import type { Fx, PhaseName, RoomView } from '@/shared/v2/types';
 import { buzz, sfx } from '../../sound';
 import { PARTY, SKINS, type Paint } from '../kit';
 import { race } from '../race';
+import type { World } from '../ground';
 import type { Risers } from '../risers';
 import { SKY, finaleShot, type Shot } from '../shots';
 import type { Backstage, Show } from '../show';
@@ -61,7 +62,7 @@ export class TowerShow implements Show {
     this.bulbs = lights();
     this.frame.add(this.bulbs);
     this.frame.position.set(0, FOOT, FRONT);
-    this.root.add(this.blocks.root, this.frame, this.stones.root, this.hot.root, this.hand.sprite);
+    this.root.add(this.blocks.root, this.blocks.booms.root, this.frame, this.stones.root, this.hot.root, this.hand.sprite);
     this.root.visible = false;
     on.scene.add(this.root);
     this.swipe = new Swipe(hooks, (x, y, middle) => this.at(x, y, middle), (refused) => { this.shown = 0; this.blocks.hold(this.swipe.path, this.swipe.good, this.swipe.cursor); if (refused) this.blocks.refuse(refused); });
@@ -97,6 +98,7 @@ export class TowerShow implements Show {
   /** Clear the stage; everybody who was out of sight is back. */
   private vacate(): void {
     this.blocks.clear();
+    this.blocks.booms.clear();
     this.stones.clear();
     this.hot.clear();
     this.boss.show(false);
@@ -120,8 +122,10 @@ export class TowerShow implements Show {
     const run = view.blast!.run!;
     const boss = run.kind === 'boss' && run.state === 'on' && !run.offer;
     this.boss.show(boss);
-    this.paint.color.set(run.kind === 'boss' ? '#ff5470' : '#35c9b5');
-    this.on.ground.set(run.kind === 'boss' ? 'lava' : 'castle');
+    const act = ACTS[actOf(run)];
+    this.paint.color.set(act.frame);
+    this.on.ground.set(act.world);
+    if (boss) this.boss.health(1 - run.got / run.target);
     for (const [id, c] of this.on.people) {
       c.root.visible = id === view.you;
       if (id !== view.you) continue;
@@ -232,7 +236,9 @@ export class TowerShow implements Show {
   shot(view: RoomView, podium: boolean): Shot {
     const { name } = view.phase;
     if (name === 'finale') return finaleShot(podium);
-    return { at: [0, (TOP + 2.3) / 2, FRONT], w: (COLS * STEP) / 2 + 0.34, h: (TOP + 2.7) / 2, tilt: 3, sky: view.blast?.run ? (view.blast.run.kind === 'boss' ? '#4a1230' : '#0f3a4a') : SKY.blast, rate: 3.2 };
+    // While the charms wait the panel takes the lower half: come closer to the party on top.
+    if (view.blast?.run?.offer) return { at: [0, TOP + 0.25, FRONT], w: (COLS * STEP) / 2 + 0.34, h: 2.35, tilt: 3, sky: ACTS[actOf(view.blast.run)].sky, rate: 3.2 };
+    return { at: [0, (TOP + 2.3) / 2, FRONT], w: (COLS * STEP) / 2 + 0.34, h: (TOP + 2.7) / 2, tilt: 3, sky: view.blast?.run ? ACTS[actOf(view.blast.run)].sky : SKY.blast, rate: 3.2 };
   }
 
   leave(): void {
@@ -248,6 +254,14 @@ export class TowerShow implements Show {
 }
 
 const ARCADE = '#ff5cab';
+/** Every three waves of a run are somewhere else, and the boss waits in the lava. */
+const ACTS: readonly { world: World; frame: string; sky: string }[] = [
+  { world: 'garden', frame: '#ff8a3d', sky: '#2b86cf' },
+  { world: 'castle', frame: '#35c9b5', sky: '#0f3a4a' },
+  { world: 'arcade', frame: ARCADE, sky: '#1d2a63' },
+  { world: 'lava', frame: '#ff5470', sky: '#4a1230' },
+];
+const actOf = (run: { kind: string; wave: number }) => (run.kind === 'boss' ? 3 : Math.floor((run.wave - 1) / 3));
 const BULBS = 34;
 const BRIGHT = new THREE.Color('#fff6a8');
 const DIM = new THREE.Color('#b98a2e');

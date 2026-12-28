@@ -42,6 +42,16 @@ describe('the daily on screen', () => {
     expect(doneDaily(DAY)).toEqual(['run']);
   });
 
+  it('shows the climb with its stars, also for a day that was longer', () => {
+    show({ mine: { score: 80, wave: 3, waves: 6, stars: [3, 2], place: 2 }, of: 9 });
+    expect(screen.getByRole('img', { name: 'Wave 3 of 6' }).querySelectorAll('[data-state="done"]')).toHaveLength(2);
+    expect(screen.getByText(/5 of 18 stars/)).toBeTruthy();
+    cleanup();
+    show({ mine: { score: 80, wave: 8, place: 2 }, of: 9 });
+    expect(screen.getByText(/Wave 8 of 9/)).toBeTruthy();
+    expect(screen.queryByText(/stars/)).toBeNull();
+  });
+
   it('says so when the scores cannot be reached, without inventing a place', () => {
     render(<DailyFinale view={view({ state: 'off', mine: { score: 80, place: null } })} locale="en" onShare={async () => {}} />);
     expect(screen.getByText("We can't load today's scores right now. You can still play.")).toBeTruthy();
