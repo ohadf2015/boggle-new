@@ -1,0 +1,326 @@
+/* The Classic board as standing blocks: a skin over LetterBoard, same nodes, same touch areas.
+   Sides are stacked hard shadows leaning to a vanishing point under the board, painted once per tile;
+   everything that moves is transform or opacity. LetterBoard renders it only while `data-depth` is on. */
+
+.depth[data-board] {
+  --pad: clamp(5px, 2.2%, 12px);
+  --d: calc(16cqw / var(--cols, 4));
+  --rise: calc(-9cqw / var(--cols, 4));
+}
+
+.depth[data-board] [role='grid'],
+.depth[data-board] [role='grid'] > div:has(> [data-gk]) {
+  column-gap: calc(10% / var(--cols, 4));
+  row-gap: calc(20% / var(--cols, 4));
+  padding-bottom: calc(var(--pad) + 16% / var(--cols, 4));
+}
+
+/* ---------- a block: top face, side, ink line, shadow on the well ---------- */
+
+.depth[data-board] [data-tile],
+.depth[data-board] [data-jump] {
+  --d: calc(16cqw / var(--cols, 4));
+  --sx: calc(var(--bx, 0) * -4cqw / var(--cols, 4));
+  --s0: #e0a93f;
+  --s1: #7a4a14;
+  --glow: 0 0 0 0 transparent;
+  border: 2px solid #0b0b1e;
+  border-radius: 22% / 25%;
+  --stack:
+    inset 0 3px 0 rgb(255 255 255 / 0.9),
+    inset 0 -3px 0 rgb(150 120 50 / 0.16),
+    calc(var(--sx) * 0.25) calc(var(--d) * 0.25) 0 -2px var(--s0),
+    calc(var(--sx) * 0.5) calc(var(--d) * 0.5) 0 -2px color-mix(in srgb, var(--s0) 78%, var(--s1)),
+    calc(var(--sx) * 0.75) calc(var(--d) * 0.75) 0 -2px color-mix(in srgb, var(--s0) 48%, var(--s1)),
+    var(--sx) var(--d) 0 -2px color-mix(in srgb, var(--s0) 18%, var(--s1)),
+    calc(var(--sx) * 0.5) calc(var(--d) * 0.5) 0 0 #0b0b1e,
+    var(--sx) var(--d) 0 0 #0b0b1e,
+    var(--glow),
+    calc(var(--sx) * 1.4) calc(var(--d) * 1.5) 7px 0 rgb(0 0 0 / 0.5);
+  box-shadow: var(--stack);
+}
+
+.depth[data-depth='full'] [data-tile]:not([data-golden], [data-frozen], [data-charged], [data-meteor], [data-rush], [data-hint], [data-eliminated], [data-sel], [data-fx]) {
+  background: linear-gradient(180deg, #fffdf4 0%, #f1e6c6 100%);
+}
+
+.depth[data-depth='full'] [data-tile][data-worked]:not([data-golden], [data-frozen], [data-charged], [data-meteor], [data-rush], [data-hint], [data-eliminated], [data-sel], [data-fx]) {
+  background: linear-gradient(180deg, #fffdf4 0%, #eef7c8 100%);
+}
+
+.depth[data-depth='skinned'] [data-tile] { --s0: #5a5296; --s1: #221c4e; }
+/* Skins flatten the shadow with !important; their face stays, the side comes back. */
+.depth[data-board][data-depth='skinned'] [data-tile][data-letter]:not([data-sel]) { box-shadow: var(--stack) !important; }
+.depth[data-board] [data-tile][data-worked] { --s0: #bfff00; --s1: #4a7a00; }
+.depth[data-board] [data-tile][data-golden],
+.depth[data-board] [data-tile][data-charged] { --s0: #ffb21e; --s1: #8a5200; --glow: 0 0 14px rgb(255 205 60 / 0.6); }
+.depth[data-board] [data-tile][data-frozen] { --s0: #6fb6ee; --s1: #1f4f7d; }
+.depth[data-board] [data-tile][data-meteor] { --s0: #e8641a; --s1: #6b2500; --glow: 0 0 14px rgb(251 146 60 / 0.6); }
+.depth[data-board] [data-tile][data-rush] { --s0: #e0368f; --s1: #5c0036; --glow: 0 0 16px rgb(255 20 147 / 0.6); }
+.depth[data-board] [data-tile][data-hint] { --s0: #7fc400; --s1: #2f5a00; }
+.depth[data-board] [data-tile][data-eliminated] { --s0: #6d6d80; --s1: #3a3a4a; }
+
+/* ---------- spelling: the block rises, pink, and waits up there for the verdict ---------- */
+
+.depth[data-board][data-depth] [data-tile][data-sel],
+.depth[data-board][data-depth] [data-tile][data-fx='sent'] {
+  --d: calc(25cqw / var(--cols, 4));
+  --s0: #d0107a;
+  --s1: #5c0036;
+  --glow: 0 0 20px 2px color-mix(in srgb, var(--accent) 70%, transparent);
+  background: linear-gradient(180deg, #ff8fd0 0%, #ff1493 100%);
+  transform: translateY(var(--rise)) scale(1.05);
+  animation: rise 190ms cubic-bezier(0.22, 1.5, 0.4, 1) both;
+}
+
+.depth[data-board][data-depth] [data-tile][data-fx='sent'],
+.depth[data-board][data-depth] [data-gk][data-fx='sent'] { animation: none; }
+
+.depth[data-board][data-depth] [data-gk][data-sel],
+.depth[data-board][data-depth] [data-gk][data-fx='sent'] {
+  opacity: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.1em #0b0b1e;
+  paint-order: stroke fill;
+  transform: translateY(var(--rise)) scale(1.05);
+}
+
+.depth[data-board][data-depth] [data-gk][data-sel] { animation: rise 190ms cubic-bezier(0.22, 1.5, 0.4, 1) both; }
+
+.depth[data-board] [data-gk] { padding-bottom: 0; }
+.depth[data-board] [data-board-trail] { transform: translateY(var(--rise)); }
+.depth[data-board] [data-board-trail] [data-trail='core'],
+.depth[data-board] [data-board-trail] [data-tail='core'] { stroke: #a30a62; }
+.depth[data-board] [data-board-trail] [data-trail='shine'] { stroke: #ff5cb8; transform: translateY(-3px); }
+
+.depth[data-board] [data-tile][data-head]::after { display: none; }
+
+/* The coach's flat pulse repaints the whole shadow stack; its blocks bob instead. */
+.depth[data-board][data-coaching] [data-tile][data-hint]:not([data-sel]) { animation: bob 1.1s ease-in-out infinite; }
+
+/* ---------- the verdict ---------- */
+
+.depth[data-board][data-depth] [data-fx='jump'] { opacity: 0; animation: none; transition: none; }
+
+.depth[data-board][data-depth] [data-tile][data-fx='bad'] { --s0: #ff5a6e; --s1: #7a0a24; }
+.depth[data-board][data-depth] [data-tile][data-fx='dupe'] { --s0: #ffb21e; --s1: #8a5200; }
+
+.depth[data-board] [data-jump] {
+  --d: calc(26cqw / var(--cols, 4));
+  --s0: #7fc400;
+  --s1: #2f5a00;
+  --glow: 0 0 22px 4px rgb(191 255 0 / 0.55);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #eaff9a 0%, #bfff00 100%);
+  color: #14132b;
+  font-size: var(--cell-font-size);
+  font-weight: 700;
+  line-height: 1;
+  will-change: transform;
+}
+
+/* "+N" stands up in the air: an ink body under a lime face with green sides. */
+.depth[data-board] [data-gain] {
+  --e: clamp(4px, 1.4cqw, 9px);
+  position: absolute;
+  left: 50%;
+  z-index: 20;
+  isolation: isolate;
+  color: #eaff9a;
+  font-size: clamp(44px, 17cqw, 96px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    0 calc(var(--e) * 0.25) 0 #6fae00,
+    0 calc(var(--e) * 0.5) 0 #5f9a00,
+    0 calc(var(--e) * 0.75) 0 #4c7c00,
+    0 var(--e) 0 #3c6300;
+  will-change: transform, opacity;
+}
+.depth[data-board] [data-gain][data-at='over'] { top: -11cqw; }
+.depth[data-board] [data-gain][data-at='on'] { top: 9cqw; }
+.depth[data-board] [data-gain]::before {
+  content: attr(data-n);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #0b0b1e;
+  -webkit-text-stroke: clamp(8px, 2.8cqw, 16px) #0b0b1e;
+  text-shadow: 0 calc(var(--e) * 0.5) 0 #0b0b1e, 0 var(--e) 0 #0b0b1e;
+}
+
+/* ---------- GO: the blocks tumble into the tray, row by row ---------- */
+
+.depth[data-board][data-enter] [data-tile]:not([data-sel], [data-fx]),
+.depth[data-board][data-enter] [data-gk]:not([data-sel], [data-fx]) {
+  animation: drop 440ms cubic-bezier(0.2, 1.35, 0.4, 1) both;
+  animation-delay: calc(var(--enter-i, 0) * 17ms);
+}
+
+@keyframes rise {
+  0% { transform: none; }
+  60% { transform: translateY(calc(var(--rise) * 1.5)) scale(1.1); }
+  100% { transform: translateY(var(--rise)) scale(1.05); }
+}
+
+@keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(-9%); } }
+
+@keyframes drop {
+  0% { transform: translateY(-170%) scale(1.45) rotate(-22deg); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ---------- the tray (GridComponent's frame); an equipped board theme keeps its own face ---------- */
+
+.tray {
+  height: calc(100% - 14px) !important;
+  margin-bottom: 14px !important;
+  outline: none !important;
+}
+
+.tray[data-tray='own'] {
+  --rim: #7c5cff;
+  --rim-deep: #4a2fd0;
+  padding: 0 !important;
+  border: 6px solid var(--rim) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(180deg, #0e0b2c 0%, #2b2170 100%) !important;
+  box-shadow:
+    inset 0 0 0 3px #0b0b1e,
+    0 0 0 3px #0b0b1e,
+    0 4px 0 0 var(--rim-deep),
+    0 8px 0 0 color-mix(in srgb, var(--rim-deep) 60%, #120a40),
+    0 11px 0 0 #120a40,
+    0 11px 0 3px #0b0b1e,
+    0 22px 26px rgb(0 0 0 / 0.45) !important;
+  transition: border-color 400ms linear;
+}
+.tray[data-tray='theme'] { box-shadow: 0 11px 0 #0b0b1e !important; }
+.tray[data-tray='own'][data-heat='2'] { --rim: #b84fe0; --rim-deep: #7a1fb0; }
+.tray[data-tray='own'][data-heat='3'] {
+  --rim: #ff3fa4;
+  --rim-deep: #c4148a;
+  background: linear-gradient(180deg, #0e0b2c 0%, #5b1c74 100%) !important;
+}
+
+/* ---------- the arena behind the round ---------- */
+
+.arena,
+.hot,
+.beams,
+.spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.arena { z-index: 0; overflow: hidden; contain: strict; background: linear-gradient(180deg, #1b1650 0%, #2a1f78 55%, #120e33 100%); }
+.hot { opacity: 0; background: linear-gradient(180deg, #3d1160 0%, #7a1a7c 55%, #120e33 100%); transition: opacity 500ms linear; }
+.arena[data-heat='1'] .hot { opacity: 0.3; }
+.arena[data-heat='2'] .hot { opacity: 0.65; }
+.arena[data-heat='3'] .hot { opacity: 1; }
+.spot { background: radial-gradient(75% 38% at 50% 48%, rgb(111 91 255 / 0.6) 0%, rgb(111 91 255 / 0) 100%); }
+.beams {
+  inset: -4% -20% 40%;
+  transform-origin: 50% 0;
+  background: conic-gradient(from 150deg at 50% -45%,
+      transparent 0deg 7deg, rgb(255 255 255 / 0.1) 7deg 13deg, transparent 13deg 22deg, rgb(255 255 255 / 0.12) 22deg 28deg,
+      transparent 28deg 33deg, rgb(255 255 255 / 0.12) 33deg 39deg, transparent 39deg 48deg, rgb(255 255 255 / 0.1) 48deg 54deg, transparent 54deg);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 92%);
+  animation: sway 9s ease-in-out infinite alternate;
+}
+.floor {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: 0;
+  height: 26%;
+  transform: perspective(300px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  background:
+    repeating-linear-gradient(90deg, rgb(143 123 255 / 0.34) 0 2px, transparent 2px 64px),
+    repeating-linear-gradient(0deg, rgb(143 123 255 / 0.3) 0 2px, transparent 2px 46px);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+}
+.far {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--c);
+  box-shadow: 0 7px 0 color-mix(in srgb, var(--c) 55%, #000);
+  filter: blur(2.2px);
+  animation: float 5.2s ease-in-out infinite alternate;
+}
+.far:nth-of-type(odd) { animation-duration: 6.4s; }
+
+@keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes float { from { transform: translateY(-7px) rotate(-14deg); } to { transform: translateY(7px) rotate(-4deg); } }
+
+/* Everything beside the arena stays above it. */
+.stage > :not([data-arena]) { position: relative; }
+
+/* ---------- raised chips in the live round's bar and roster ---------- */
+
+.stage :global([data-testid='mp-score-chip']) {
+  border-radius: 999px;
+  background: #fff7dc;
+  box-shadow: 0 4px 0 #d9a62a, 0 4px 0 2px #0b0b1e, 0 8px 0 0 #0b0b1e;
+  transform: translateY(-3px);
+}
+
+/* ---------- the word as standing blocks ---------- */
+
+.word { display: inline-flex; gap: 3px; padding-bottom: 6px; }
+.letter {
+  --w: min(2.1rem, calc((100vw - 3rem) / var(--n, 5) - 3px));
+  --s0: #d0107a;
+  --s1: #5c0036;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--w);
+  height: calc(var(--w) * 1.04);
+  border: 2px solid #0b0b1e;
+  border-radius: 24%;
+  background: linear-gradient(180deg, #ff8fd0 0%, #ff1493 100%);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.7),
+    0 2px 0 -1px var(--s0),
+    0 4px 0 -1px color-mix(in srgb, var(--s0) 45%, var(--s1)),
+    0 6px 0 -1px var(--s1),
+    0 3px 0 0 #0b0b1e,
+    0 7px 0 0 #0b0b1e;
+  color: #fff;
+  font-size: calc(var(--w) * 0.66);
+  font-weight: 800;
+  line-height: 1;
+  animation: stand 200ms cubic-bezier(0.22, 1.6, 0.4, 1) both;
+}
+.word[data-state='ok'] .letter {
+  --s0: #7fc400;
+  --s1: #2f5a00;
+  background: linear-gradient(180deg, #eaff9a 0%, #bfff00 100%);
+  color: #14132b;
+  animation: hop 380ms cubic-bezier(0.2, 0.8, 0.4, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+@keyframes stand { from { transform: translateY(60%) scale(0.5); } to { transform: none; } }
+@keyframes hop { 0%, 100% { transform: none; } 45% { transform: translateY(-42%); } }
+
+/* The hook already keeps the flat board for reduced motion; this holds if the setting flips mid-round. */
+@media (prefers-reduced-motion: reduce) {
+  .beams,
+  .far,
+  .letter,
+  .depth[data-board][data-depth] [data-tile],
+  .depth[data-board][data-depth] [data-gk] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

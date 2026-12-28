@@ -2,6 +2,8 @@ export type PlayGrowthEvent =
   // Cross-promo CTA tracking (e.g. Word Hunt → Word Wheel, Daily → Multiplayer)
   | 'cross_promo_click'
   | 'shopli_link_click'
+  // Live Classic round while the 3D board is compared ({ gameCode, arm: 3d|flat, shown, why, slow }), once per round per player.
+  | 'classic_board_round'
   // Word Bridge first-run lesson (components/connections/tutorial): seen / solved { misses }.
   | 'connections_tutorial_viewed'
   | 'connections_tutorial_completed'
