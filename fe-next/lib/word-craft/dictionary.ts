@@ -2,11 +2,6 @@ import { hasWordCraftBag, toWordCraftLocale, type SupportedLocale } from './tile
 import { normalizeHebrewWord, normalizeSpanishWord } from '@/shared/utils/wordNormalization'
 import { decodeDictionaryPayload, dictionaryWordsUrl } from '@/lib/dictionary/sharedDictionaryFetch'
 
-export function isValidWord(word: string, dict: Set<string> | null): boolean {
-  if (!dict || !word) return false
-  return dict.has(word.toUpperCase())
-}
-
 /**
  * Build the dictionary lookup set for a given locale.
  *

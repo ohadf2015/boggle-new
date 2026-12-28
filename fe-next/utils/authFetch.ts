@@ -144,27 +144,6 @@ export async function postWithAuth(
 }
 
 /**
- * Convenience wrapper for PUT requests
- */
-export async function putWithAuth(
-  url: string,
-  body?: unknown,
-  options: FetchWithAuthOptions = {}
-): Promise<Response> {
-  const headers = new Headers(options.headers);
-  if (!headers.has('Content-Type')) {
-    headers.set('Content-Type', 'application/json');
-  }
-
-  return fetchWithAuth(url, {
-    ...options,
-    method: 'PUT',
-    headers,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-}
-
-/**
  * Convenience wrapper for DELETE requests
  */
 export async function deleteWithAuth(url: string, options: FetchWithAuthOptions = {}): Promise<Response> {

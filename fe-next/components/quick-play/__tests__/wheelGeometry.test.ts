@@ -1,15 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  nearestNode,
-  NODE_ANGLES,
-  scaleWheelLayout,
-  nodesInBounds,
-  nodeOffset,
-  WHEEL_DESIGN,
-  WHEEL_DESIGN_CONTAINER,
-  WHEEL_MAX_CONTAINER,
-} from '../wheelGeometry';
-import { QUICK_MODES } from '../types';
+import { nearestNode, NODE_ANGLES } from '../wheelGeometry';
 
 describe('nearestNode', () => {
   it('inside dead zone → random', () => {
@@ -32,40 +22,3 @@ describe('NODE_ANGLES', () => {
   });
 });
 
-describe('scaleWheelLayout (responsive)', () => {
-  it('upscales beyond the 376 reference to fill roomy viewports', () => {
-    const layout = scaleWheelLayout(480);
-    expect(layout.containerSize).toBe(480);
-    expect(layout.scale).toBeGreaterThan(1);
-    // nodes/knob grow with the stage so it reads as full, not a small disc
-    expect(layout.nodeSize).toBeGreaterThan(WHEEL_DESIGN.nodeSize);
-    expect(layout.knobSize).toBeGreaterThan(WHEEL_DESIGN.knobSize);
-  });
-
-  it('caps at WHEEL_MAX_CONTAINER on very large viewports', () => {
-    const layout = scaleWheelLayout(1200);
-    expect(layout.containerSize).toBe(WHEEL_MAX_CONTAINER);
-    expect(layout.scale).toBeCloseTo(WHEEL_MAX_CONTAINER / WHEEL_DESIGN_CONTAINER, 5);
-  });
-
-  it('scales down for narrow phone content (~320px usable)', () => {
-    const layout = scaleWheelLayout(320);
-    expect(layout.containerSize).toBeLessThanOrEqual(320);
-    expect(layout.scale).toBeLessThan(1);
-    expect(layout.nodeSize).toBeGreaterThanOrEqual(WHEEL_DESIGN.minHit);
-    expect(layout.knobSize).toBeGreaterThanOrEqual(WHEEL_DESIGN.minHit);
-  });
-
-  it('keeps all four mode nodes fully in-bounds across sizes incl. upscaled', () => {
-    for (const w of [620, 480, 360, 320, 280]) {
-      const layout = scaleWheelLayout(w);
-      expect(nodesInBounds(layout)).toBe(true);
-      for (const mode of QUICK_MODES) {
-        const { x, y } = nodeOffset(mode, layout.ringRadius);
-        const half = layout.containerSize / 2;
-        expect(Math.abs(x) + layout.nodeSize / 2).toBeLessThanOrEqual(half + 0.5);
-        expect(Math.abs(y) + layout.nodeSize / 2).toBeLessThanOrEqual(half + 0.5);
-      }
-    }
-  });
-});

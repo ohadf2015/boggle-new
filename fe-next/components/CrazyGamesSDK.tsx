@@ -554,22 +554,4 @@ export function useCrazyGames(): CrazyGamesContextType {
   return context;
 }
 
-/**
- * Utility to check if we're running on CrazyGames platform (runtime detection)
- * @deprecated Prefer using `useCrazyGames().isOnCrazyGamesPlatform` in React components
- */
-export function isCrazyGamesEnvironment(): boolean {
-  if (typeof window === 'undefined') return false;
-  return window.__crazyGamesEnvironment === 'crazygames';
-}
-
-/**
- * Check if external login should be hidden (CrazyGames requirement)
- * @deprecated Prefer using `useCrazyGames().isOnCrazyGamesPlatform` in React components
- */
-export function shouldHideExternalLogin(): boolean {
-  if (typeof window === 'undefined') return false;
-  return window.__crazyGamesEnvironment === 'crazygames';
-}
-
 export default CrazyGamesProvider;

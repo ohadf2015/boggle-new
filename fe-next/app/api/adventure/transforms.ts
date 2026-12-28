@@ -3,7 +3,7 @@
  * Used by /api/adventure/progress and /api/adventure/state.
  */
 
-import type { PlayerProgression, LevelCompletion, LevelAttempt } from '@/types/adventure';
+import type { PlayerProgression, LevelCompletion } from '@/types/adventure';
 
 export function transformProgression(
   dbRow: Record<string, unknown> | null,
@@ -64,20 +64,5 @@ export function transformCompletion(dbRow: Record<string, unknown>): LevelComple
     bestScore: dbRow.best_score as number,
     bestWords: dbRow.best_words as number,
     completedAt: dbRow.completed_at as string,
-  };
-}
-
-export function transformAttempt(dbRow: Record<string, unknown>): LevelAttempt {
-  return {
-    world: dbRow.world as number,
-    level: dbRow.level as number,
-    bestWords: dbRow.best_words as number,
-    bestScore: dbRow.best_score as number,
-    bestTimeRemaining: dbRow.best_time_remaining as number,
-    objectiveProgress: dbRow.objective_progress as Record<string, number>,
-    attemptCount: dbRow.attempt_count as number,
-    consecutiveFailures: dbRow.consecutive_failures as number,
-    firstAttemptAt: dbRow.first_attempt_at as string,
-    lastAttemptAt: dbRow.last_attempt_at as string,
   };
 }

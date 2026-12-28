@@ -21,8 +21,6 @@ export {
   calculateTokenReward,
   getScoreBreakdown,
   calculateEfficiencyScore,
-  getLettersToEliminate,
-  getLetterToReveal,
 } from './aiHintScoring';
 export type { ScoreBreakdown } from './aiHintScoring';
 
@@ -427,42 +425,4 @@ export function generateFallbackHints(
     category: 'Unknown',
     exampleSentence: generateDefaultExampleSentence(word, language),
   };
-}
-
-// ============================================
-// Hint State Management
-// ============================================
-
-/**
- * Get the next available hint based on words found count
- */
-export function getNextHint(
-  hints: HintLevel[],
-  wordsFoundCount: number
-): HintLevel | null {
-  if (!hints || hints.length === 0) return null;
-
-  const availableHints = hints.filter(h => h.unlockCost <= wordsFoundCount);
-  if (availableHints.length === 0) return null;
-
-  return availableHints.reduce((highest, current) =>
-    current.level > highest.level ? current : highest
-  );
-}
-
-/**
- * Check if a new hint level will be unlocked at a given word count
- */
-export function getNewlyUnlockedHint(
-  hints: HintLevel[],
-  currentWordsFound: number,
-  newWordsFound: number
-): HintLevel | null {
-  const currentHint = getNextHint(hints, currentWordsFound);
-  const newHint = getNextHint(hints, newWordsFound);
-
-  if (!newHint) return null;
-  if (!currentHint) return newHint;
-
-  return newHint.level > currentHint.level ? newHint : null;
 }

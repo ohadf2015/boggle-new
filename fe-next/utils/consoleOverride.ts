@@ -215,20 +215,3 @@ export function initConsoleOverride(): void {
     // This prevents the warning from appearing in the browser console
   };
 }
-
-/**
- * Restore original console methods
- * Useful for testing or debugging
- */
-export function restoreConsole(): void {
-  console.error = originalConsole.error;
-  console.warn = originalConsole.warn;
-}
-
-/**
- * Get the original console methods
- * Useful if you need to log something that shouldn't go to Sentry
- */
-export function getOriginalConsole() {
-  return originalConsole;
-}

@@ -72,11 +72,6 @@ export function shadeFor(hex: string): string {
   return luminance(hex) < 0.22 ? tint(hex, 0.14) : shade(hex, 0.2);
 }
 
-/** Line/feature color drawn ON a fill (brows on dark hair, etc.). */
-export function inkOn(hex: string): string {
-  return luminance(hex) < 0.3 ? tint(hex, 0.45) : INK;
-}
-
 /** Safe fragment id from any string (React 19 useId has non-url chars). */
 export function safeId(raw: string): string {
   return raw.replace(/[^a-zA-Z0-9_-]/g, '') || 'av';

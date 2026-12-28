@@ -16,16 +16,6 @@ export interface WikipediaWordCandidate {
   created_at: string;
 }
 
-export interface WikipediaWordsFilters {
-  language: Language;
-  status: 'all' | 'pending' | 'valid' | 'invalid';
-  dateRange: {
-    start: string;
-    end: string;
-  };
-  searchQuery: string;
-}
-
 export interface WikipediaWordsStats {
   total: number;
   pending: number;

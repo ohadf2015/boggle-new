@@ -8,7 +8,6 @@ export type {
   CommunityWordsManagerProps,
   LanguageOption,
   WordStatus,
-  FilterState,
 } from './types';
 
 // Constants
@@ -18,7 +17,6 @@ export {
   DEFAULT_STATUS_FILTER,
   DEFAULT_LANG_FILTER,
   DEFAULT_SORT_BY,
-  getLanguageInfo,
   createWordKey,
 } from './constants';
 

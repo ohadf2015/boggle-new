@@ -44,20 +44,8 @@ export interface WordBankFilters {
   offset?: number;
 }
 
-export interface DeleteWordResult {
-  success: boolean;
-  message: string;
-}
-
 export interface BulkActionResult {
   success: boolean;
   affected: number;
   errors: Array<{ id: string; error: string }>;
-}
-
-export interface BulkImportResult {
-  imported: number;
-  skipped: number;
-  errors: number;
-  errorDetails: Array<{ word: string; error: string }>;
 }

@@ -13,7 +13,7 @@
 
 import posthog from '@/lib/analytics/lazyPosthog';
 import logger from '@/utils/logger';
-import { trackGameStart, trackGameEnd } from '@/utils/growthTracking';
+import { trackGameStart } from '@/utils/growthTracking';
 import type { DrillType } from '@/shared/types/cognitive';
 
 type Capture = (event: string, props?: Record<string, unknown>) => void;
@@ -58,21 +58,5 @@ export function trackDrillAbandon(args: DrillSessionArgs): void {
     score: args.score,
     words_found: args.wordsFound,
     duration_seconds: args.durationSeconds,
-  });
-}
-
-export function trackDrillComplete(args: DrillSessionArgs): void {
-  safeCapture('drill_completed', {
-    drill_type: args.drillType,
-    level: args.level,
-    score: args.score,
-    words_found: args.wordsFound,
-    duration_seconds: args.durationSeconds,
-  });
-  // Mirror game_completed so brain-drill appears in the per-mode completion funnel
-  // alongside classic/survival/word-wheel etc. Symmetric with trackDrillStart→trackGameStart.
-  trackGameEnd('brain-drill', args.score, args.wordsFound, true, args.durationSeconds, {
-    drillType: args.drillType,
-    level: args.level,
   });
 }

@@ -25,10 +25,6 @@ const REWARDS: Record<HolidayKey, readonly HolidayDayReward[]> = {
   ],
 };
 
-export function holidayRewards(key: HolidayKey): readonly HolidayDayReward[] {
-  return REWARDS[key];
-}
-
 export function holidayReward(key: HolidayKey, index: number): HolidayDayReward | null {
   return REWARDS[key][index] ?? null;
 }

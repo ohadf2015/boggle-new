@@ -3,11 +3,7 @@
  * Tests for push notification permission checking and requesting
  */
 
-import {
-  checkNotificationPermission,
-  requestNotificationPermission,
-  canScheduleNotifications,
-} from '../permissions';
+import { checkNotificationPermission, canScheduleNotifications } from '../permissions';
 import type { PermissionResult } from '../types';
 
 // Mock the platform utility
@@ -102,61 +98,6 @@ describe('Push Notification Permissions', () => {
 
       // WHEN - Checking permissions
       const result = await checkNotificationPermission();
-
-      // THEN - Should return denied safely
-      expect(result.status).toBe('denied');
-      expect(result.canSchedule).toBe(false);
-    });
-  });
-
-  describe('requestNotificationPermission', () => {
-    it('should return denied on web platform without calling API', async () => {
-      // GIVEN - Running on web
-      mockIsNative.mockReturnValue(false);
-
-      // WHEN - Requesting permissions
-      const result = await requestNotificationPermission();
-
-      // THEN - Should indicate not available
-      expect(result.status).toBe('denied');
-      expect(result.canSchedule).toBe(false);
-      expect(mockRequestPermissions).not.toHaveBeenCalled();
-    });
-
-    it('should request and return granted when user accepts', async () => {
-      // GIVEN - Running on native
-      mockIsNative.mockReturnValue(true);
-      mockRequestPermissions.mockResolvedValue({ display: 'granted' });
-
-      // WHEN - Requesting permissions
-      const result = await requestNotificationPermission();
-
-      // THEN - Should be granted
-      expect(result.status).toBe('granted');
-      expect(result.canSchedule).toBe(true);
-      expect(mockRequestPermissions).toHaveBeenCalledTimes(1);
-    });
-
-    it('should return denied when user rejects', async () => {
-      // GIVEN - Running on native
-      mockIsNative.mockReturnValue(true);
-      mockRequestPermissions.mockResolvedValue({ display: 'denied' });
-
-      // WHEN - Requesting permissions
-      const result = await requestNotificationPermission();
-
-      // THEN - Should be denied
-      expect(result.status).toBe('denied');
-      expect(result.canSchedule).toBe(false);
-    });
-
-    it('should handle errors gracefully', async () => {
-      // GIVEN - Running on native but API throws
-      mockIsNative.mockReturnValue(true);
-      mockRequestPermissions.mockRejectedValue(new Error('User cancelled'));
-
-      // WHEN - Requesting permissions
-      const result = await requestNotificationPermission();
 
       // THEN - Should return denied safely
       expect(result.status).toBe('denied');

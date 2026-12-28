@@ -192,9 +192,3 @@ export function initH5GamesAds(client: string = getH5Client()): Promise<void> {
       .catch(() => { /* analytics is best-effort */ });
   });
 }
-
-/** Reset module state. Test-only. */
-export function __resetH5SdkForTests(): void {
-  loadPromise = null;
-  configured = false;
-}

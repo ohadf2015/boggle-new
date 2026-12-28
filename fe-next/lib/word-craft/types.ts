@@ -31,5 +31,3 @@ export interface PlayerState {
   rack: RackTile[];
   isBot: boolean;
 }
-
-export type SquareKind = PremiumKind | 'CENTER' | null;

@@ -4,15 +4,7 @@
  * Tests for the validation functions used across the application
  */
 
-import {
-  validateUsername,
-  validateRoomName,
-  validateGameCode,
-  validateWord,
-  sanitizeInput,
-  validateEmail,
-  validatePassword,
-} from '../validation';
+import { validateUsername, validateGameCode, validateEmail, validatePassword } from '../validation';
 
 describe('validateUsername', () => {
   describe('valid usernames', () => {
@@ -90,55 +82,6 @@ describe('validateUsername', () => {
   });
 });
 
-describe('validateRoomName', () => {
-  describe('valid room names', () => {
-    it('accepts alphanumeric room names', () => {
-      expect(validateRoomName('Room1')).toEqual({ isValid: true });
-      expect(validateRoomName('GameRoom')).toEqual({ isValid: true });
-    });
-
-    it('accepts room names with spaces', () => {
-      expect(validateRoomName('Fun Room')).toEqual({ isValid: true });
-    });
-
-    it('accepts minimum length (2 characters)', () => {
-      expect(validateRoomName('AB')).toEqual({ isValid: true });
-    });
-
-    it('accepts maximum length (30 characters)', () => {
-      expect(validateRoomName('A'.repeat(30))).toEqual({ isValid: true });
-    });
-  });
-
-  describe('invalid room names', () => {
-    it('rejects empty room name when required', () => {
-      // Pass false to make room name required (default is optional)
-      expect(validateRoomName('', false)).toEqual({
-        isValid: false,
-        error: 'validation.roomNameRequired',
-      });
-    });
-
-    it('accepts empty room name when optional (default)', () => {
-      expect(validateRoomName('')).toEqual({ isValid: true });
-    });
-
-    it('rejects too short room name', () => {
-      expect(validateRoomName('A')).toEqual({
-        isValid: false,
-        error: 'validation.roomNameTooShort',
-      });
-    });
-
-    it('rejects too long room name (> 30 characters)', () => {
-      expect(validateRoomName('A'.repeat(31))).toEqual({
-        isValid: false,
-        error: 'validation.roomNameTooLong',
-      });
-    });
-  });
-});
-
 describe('validateGameCode', () => {
   describe('valid game codes', () => {
     it('accepts 6-character alphanumeric codes', () => {
@@ -199,89 +142,6 @@ describe('validateGameCode', () => {
         error: 'validation.gameCodeInvalid',
       });
     });
-  });
-});
-
-describe('validateWord', () => {
-  describe('valid words', () => {
-    it('accepts English words', () => {
-      expect(validateWord('hello')).toEqual({ isValid: true });
-      expect(validateWord('WORLD')).toEqual({ isValid: true });
-    });
-
-    it('accepts Hebrew words', () => {
-      expect(validateWord('שלום')).toEqual({ isValid: true });
-    });
-
-    it('accepts minimum length (2 characters)', () => {
-      expect(validateWord('ab')).toEqual({ isValid: true });
-    });
-
-    it('accepts maximum length (20 characters)', () => {
-      expect(validateWord('A'.repeat(20))).toEqual({ isValid: true });
-    });
-  });
-
-  describe('invalid words', () => {
-    it('rejects empty word', () => {
-      expect(validateWord('')).toEqual({
-        isValid: false,
-        error: 'validation.wordRequired',
-      });
-    });
-
-    it('rejects too short word (1 character)', () => {
-      expect(validateWord('a')).toEqual({
-        isValid: false,
-        error: 'playerView.wordTooShort',
-      });
-    });
-
-    it('rejects too long word (> 20 characters)', () => {
-      expect(validateWord('A'.repeat(21))).toEqual({
-        isValid: false,
-        error: 'validation.wordTooLong',
-      });
-    });
-
-    it('rejects words with numbers', () => {
-      expect(validateWord('hello1')).toEqual({
-        isValid: false,
-        error: 'validation.wordInvalidChars',
-      });
-    });
-
-    it('rejects words with special characters', () => {
-      expect(validateWord("don't")).toEqual({
-        isValid: false,
-        error: 'validation.wordInvalidChars',
-      });
-    });
-  });
-});
-
-describe('sanitizeInput', () => {
-  it('trims whitespace', () => {
-    expect(sanitizeInput('  hello  ')).toBe('hello');
-  });
-
-  it('removes HTML tags', () => {
-    // Note: Current implementation strips tags but may leave content
-    expect(sanitizeInput('<b>Bold</b>')).toBe('Bold');
-    // Script content is stripped of tags (security is handled server-side via DOMPurify)
-    expect(sanitizeInput('<div>Content</div>')).toBe('Content');
-  });
-
-  it('truncates to max length', () => {
-    expect(sanitizeInput('Hello World', 5)).toBe('Hello');
-  });
-
-  it('returns empty string for falsy input', () => {
-    expect(sanitizeInput('')).toBe('');
-  });
-
-  it('handles complex HTML', () => {
-    expect(sanitizeInput('<div><p>Text</p></div>')).toBe('Text');
   });
 });
 

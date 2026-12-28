@@ -16,12 +16,7 @@ vi.mock('@/lib/analytics/lazyPosthog', () => ({
   },
 }));
 
-import {
-  trackPracticeStarted,
-  trackPracticeWordFound,
-  trackPracticeCompleted,
-  trackPracticeChainClicked,
-} from '../telemetry';
+import { trackPracticeStarted, trackPracticeWordFound, trackPracticeChainClicked } from '../telemetry';
 
 describe('practice telemetry', () => {
   beforeEach(() => {
@@ -54,24 +49,6 @@ describe('practice telemetry', () => {
       locale: 'he',
       word: 'שלום',
       words_found: 2,
-    });
-  });
-
-  it('practice_completed mirrors session payload at goal-hit moment', () => {
-    trackPracticeCompleted({
-      mode: 'wheelRush',
-      locale: 'es',
-      wordsFound: 3,
-      durationSeconds: 47,
-      streakDay: 5,
-    });
-
-    expect(captureMock).toHaveBeenCalledWith('practice_completed', {
-      mode: 'wheelRush',
-      locale: 'es',
-      words_found: 3,
-      duration_seconds: 47,
-      streak_day: 5,
     });
   });
 

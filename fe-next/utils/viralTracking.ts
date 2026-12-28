@@ -19,17 +19,3 @@ export function trackReferralInviteSent(): void {
     // Storage unavailable
   }
 }
-
-/**
- * Get the total number of referral invites sent by this user.
- */
-export function getReferralInviteCount(): number {
-  if (typeof window === 'undefined') return 0;
-
-  try {
-    const stored = localStorage.getItem(REFERRAL_INVITE_COUNT_KEY);
-    return stored ? parseInt(stored, 10) : 0;
-  } catch {
-    return 0;
-  }
-}

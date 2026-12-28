@@ -24,41 +24,13 @@
 
 /** Below this the three columns cannot hold a board plus two rails. */
 export const WIDE_MIN_WIDTH_PX = 900;
-/** 5/4 — a landscape phone (844×390) is wide but far too short for this. */
-export const WIDE_MIN_ASPECT = 1.25;
 export const WIDE_MEDIA = `(min-width: ${WIDE_MIN_WIDTH_PX}px) and (min-aspect-ratio: 5/4)`;
-
-/** The same threshold the stylesheet uses, for tests and JS-side decisions. */
-export function isWideRun(width: number, height: number): boolean {
-  if (!(width > 0) || !(height > 0)) return false;
-  return width >= WIDE_MIN_WIDTH_PX && width / height >= WIDE_MIN_ASPECT;
-}
 
 /** Relic slot on a wide canvas: `clamp(40px, 3.2vw, 56px)`, mirrored in JS. */
 export const WIDE_SLOT_MIN_PX = 40;
 export const WIDE_SLOT_MAX_PX = 56;
 export const WIDE_SLOT_VW = 0.032;
-export function wideRelicSlotPx(width: number): number {
-  return Math.min(WIDE_SLOT_MAX_PX, Math.max(WIDE_SLOT_MIN_PX, Math.round(width * WIDE_SLOT_VW)));
-}
 
-/** The resource cluster at the end of the strip (room · hearts · purse · four potions). */
-export const WIDE_RESOURCES_PX = 430;
-/** Shell padding + the gap before the resources. */
-export const WIDE_STRIP_PAD_PX = 80;
-/** What is left of the strip for the relic rail. */
-export function wideRailPx(width: number): number {
-  return Math.max(0, width - WIDE_RESOURCES_PX - WIDE_STRIP_PAD_PX);
-}
-
-const GAP_PX = 4;
-/** How many rows the rail takes on a wide canvas. One row at 1920 is the target. */
-export function wideRelicRows(count: number, width: number): number {
-  if (count <= 0) return 0;
-  const slot = wideRelicSlotPx(width);
-  const perRow = Math.max(1, Math.floor((wideRailPx(width) + GAP_PX) / (slot + GAP_PX)));
-  return Math.ceil(count / perRow);
-}
 
 /** The class the run shell wears; every rule below is scoped to it. */
 export const RUN_SHELL_CLASS = 'adv-run-shell';

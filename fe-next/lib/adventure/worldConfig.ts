@@ -150,10 +150,3 @@ export function getWorldConfig(world: number): WorldConfig {
   }
   return WORLD_CONFIGS[world - 1];
 }
-
-/**
- * Get a copy of all world configurations
- */
-export function getAllWorldConfigs(): WorldConfig[] {
-  return [...WORLD_CONFIGS];
-}

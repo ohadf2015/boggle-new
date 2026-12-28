@@ -28,10 +28,6 @@ export function practiceTargetUrl(mode: PracticeMode, locale: string): string {
  */
 export const PRACTICE_MODES: ReadonlyArray<PracticeMode> = ['classic', 'wordHunt', 'wheelRush'];
 
-export function isValidPracticeMode(value: string): value is PracticeMode {
-  return (PRACTICE_MODES as readonly string[]).includes(value);
-}
-
 /**
  * Returns the next mode in the practice playlist, or null when the chain is complete.
  * Order is the array order of `PRACTICE_MODES` — keep it intentional (easiest → hardest).

@@ -69,10 +69,6 @@ export const CHEST_POOL: Record<ChestDropRarity, readonly string[]> = (() => {
   return pool;
 })();
 
-export function isChestDropSource(v: unknown): v is ChestDropSource {
-  return typeof v === 'string' && (CHEST_DROP_SOURCES as readonly string[]).includes(v);
-}
-
 export function weeklyChestSource(tier: 'bronze' | 'silver' | 'gold'): ChestDropSource {
   return `weekly_${tier}`;
 }

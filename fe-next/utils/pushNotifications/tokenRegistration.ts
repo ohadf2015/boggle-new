@@ -326,21 +326,3 @@ export async function setupPushListeners(
     return () => {};
   }
 }
-
-/**
- * Check if push notifications are available and enabled
- */
-export async function isPushEnabled(): Promise<boolean> {
-  if (!isNative()) {
-    return false;
-  }
-
-  try {
-    const PushNotifications = capGlobal.Capacitor?.Plugins?.PushNotifications;
-    if (!PushNotifications) return false;
-    const permStatus = await PushNotifications.checkPermissions();
-    return permStatus.receive === 'granted';
-  } catch {
-    return false;
-  }
-}

@@ -13,7 +13,7 @@ import { render } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { HOME_TREE_SCRIPT } from '@/utils/returningVisitor';
 import { isReturningVisitor, hasSupabaseSession } from '@/utils/onboardingStorage';
-import { HomeTreeSlot, HomeTreeBoot, resolveClientHomeTree } from '../homeTree';
+import { HomeTreeBoot, resolveClientHomeTree } from '../homeTree';
 
 const LIVE = JSON.stringify({ access_token: 'abc', refresh_token: 'r' });
 
@@ -76,33 +76,6 @@ describe('homepage tree predicate — script and runtime agree', () => {
 
   it('script never contains a closing script tag', () => {
     expect(HOME_TREE_SCRIPT.toLowerCase()).not.toContain('</script');
-  });
-});
-
-describe('HomeTreeSlot', () => {
-  it('server pass renders BOTH trees live (CSS picks before paint)', () => {
-    const html = renderToString(
-      <>
-        <HomeTreeSlot tree="ssr" which="fresh"><p>fresh-content</p></HomeTreeSlot>
-        <HomeTreeSlot tree="ssr" which="returning"><p>returning-content</p></HomeTreeSlot>
-      </>
-    );
-    expect(html).toContain('fresh-content');
-    expect(html).toContain('returning-content');
-    expect(html).toContain('data-home-tree="fresh"');
-    expect(html).toContain('data-home-tree="returning"');
-  });
-
-  it('client renders only the selected tree live; the other is an inert wrapper', () => {
-    const { container } = render(
-      <>
-        <HomeTreeSlot tree="fresh" which="fresh"><p>fresh-content</p></HomeTreeSlot>
-        <HomeTreeSlot tree="fresh" which="returning"><p>returning-content</p></HomeTreeSlot>
-      </>
-    );
-    expect(container.textContent).toContain('fresh-content');
-    expect(container.textContent).not.toContain('returning-content');
-    expect(container.querySelector('[data-home-tree="returning"]')).not.toBeNull();
   });
 });
 

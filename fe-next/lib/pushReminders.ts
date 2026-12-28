@@ -324,23 +324,6 @@ export async function getSmartDailyChallengePushRecipients(
 }
 
 /**
- * Single-user mark — kept for callers outside the hourly cron. The cron
- * itself MUST use {@link markDailyPushSentBatch} to avoid an N+1 fan-out
- * that previously saturated the Supabase semaphore (Sentry 136).
- */
-export async function markDailyPushSent(userId: string): Promise<void> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) return;
-  const { error } = await supabase
-    .from('profiles')
-    .update({ last_daily_push_sent_at: new Date().toISOString() })
-    .eq('id', userId);
-  if (error) {
-    logger.error?.('PUSH_REMINDER', `mark sent failed for ${userId}: ${error.message}`);
-  }
-}
-
-/**
  * Batch mark used by the hourly daily-challenge reminder cron. One UPDATE
  * with `IN (...)` instead of N parallel UPDATEs — the previous fan-out
  * (lib/pushReminders.markDailyPushSent per recipient) drove queue depth

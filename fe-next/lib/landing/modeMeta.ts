@@ -216,16 +216,6 @@ export function modeRoute(key: string, language: string): string | null {
 }
 
 /**
- * The fast/calm PARTITION — a single pure predicate both the desktop bento and
- * the mobile Home Hub route through (they share one renderer, so the split can
- * never drift). `'calm'` = untimed, no-pressure puzzles surfaced in the quieter
- * "take your time" section. Unknown keys are not calm (never throws).
- */
-export function isCalmMode(key: string): boolean {
-  return MODE_META[key]?.category === 'calm';
-}
-
-/**
  * Home sections by what the player wants right now, not by build era:
  * a live race, a solo run, or an untimed puzzle. Anything unlisted (admin and
  * beta previews) falls into `preview`, so a new mode never lands in a real

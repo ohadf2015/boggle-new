@@ -20,16 +20,6 @@ const FIRST_WIN_CLOCK_KEY = 'lexiclash_first_win_clock_started_at';
 export const FIRST_WIN_PROMPT_PENDING_KEY = 'lexiclash_first_win_prompt_pending';
 export const FIRST_WIN_EVENT = 'lexiclash:first-win';
 
-/** True when this device has not recorded a first win yet. */
-export function isFirstWinPending(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return !window.localStorage.getItem(FIRST_WIN_WON_KEY);
-  } catch {
-    return false;
-  }
-}
-
 /** True for a brand-new player: no completed game and no win on this device. */
 export function isFirstSessionPlayer(): boolean {
   if (typeof window === 'undefined') return false;
@@ -91,27 +81,5 @@ export function markFirstWinPromptPending(): void {
     window.dispatchEvent(new Event(FIRST_WIN_EVENT));
   } catch {
     /* non-DOM environment */
-  }
-}
-
-/** Read + clear the pending first-win prompt flag. */
-export function consumeFirstWinPromptPending(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    const pending = window.localStorage.getItem(FIRST_WIN_PROMPT_PENDING_KEY) === '1';
-    if (pending) window.localStorage.removeItem(FIRST_WIN_PROMPT_PENDING_KEY);
-    return pending;
-  } catch {
-    return false;
-  }
-}
-
-/** Peek at the pending flag without clearing (the prompt decides when to consume). */
-export function hasFirstWinPromptPending(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(FIRST_WIN_PROMPT_PENDING_KEY) === '1';
-  } catch {
-    return false;
   }
 }

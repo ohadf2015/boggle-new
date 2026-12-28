@@ -44,29 +44,3 @@ export interface GlowUpResult {
 export interface GlowUpProvider {
   generate(req: GlowUpRequest): Promise<GlowUpResult>;
 }
-
-/** Error thrown until a server-side Higgsfield credential is provisioned. */
-export class GlowUpNotProvisionedError extends Error {
-  constructor() {
-    super(
-      'Avatar Glow-Up is not provisioned: a server-side Higgsfield credential and ' +
-        'a content-moderation pass are required before runtime generation can be enabled.',
-    );
-    this.name = 'GlowUpNotProvisionedError';
-  }
-}
-
-/** Inert stub — keeps the feature dark and fails loudly if accidentally invoked. */
-export const notProvisionedProvider: GlowUpProvider = {
-  async generate(): Promise<GlowUpResult> {
-    throw new GlowUpNotProvisionedError();
-  },
-};
-
-/**
- * Resolve the active provider. Returns the inert stub until the real
- * server-backed provider is wired here (gated by env + feature flag).
- */
-export function getGlowUpProvider(): GlowUpProvider {
-  return notProvisionedProvider;
-}

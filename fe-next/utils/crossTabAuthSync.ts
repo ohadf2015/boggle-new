@@ -183,13 +183,6 @@ export function subscribeToAuthSync(
 }
 
 /**
- * Get the current tab ID
- */
-export function getCurrentTabId(): string {
-  return TAB_ID;
-}
-
-/**
  * Broadcast that auth was successful
  */
 export function broadcastAuthSuccess(userId: string): void {
@@ -330,30 +323,5 @@ export function releaseCodeLock(): void {
     } catch {
       // Ignore
     }
-  }
-}
-
-/**
- * Get info about the current lock holder (if any)
- */
-export function getCodeLockInfo(code: string): { isLocked: boolean; isOwnedByUs: boolean; tabId: string | null } {
-  try {
-    const lockData = localStorage.getItem(AUTH_CODE_LOCK_KEY);
-    if (!lockData) return { isLocked: false, isOwnedByUs: false, tabId: null };
-
-    const lock: CodeLock = JSON.parse(lockData);
-    const now = Date.now();
-
-    if (lock.code !== code || now - lock.timestamp >= AUTH_CODE_LOCK_TIMEOUT) {
-      return { isLocked: false, isOwnedByUs: false, tabId: null };
-    }
-
-    return {
-      isLocked: true,
-      isOwnedByUs: lock.tabId === TAB_ID,
-      tabId: lock.tabId,
-    };
-  } catch {
-    return { isLocked: false, isOwnedByUs: false, tabId: null };
   }
 }

@@ -12,7 +12,6 @@ import { INVITE_LINK_RE } from '../navigation/inviteLinks';
  * never sees them.
  */
 export const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
-export type Locale = (typeof LOCALES)[number];
 
 const LOCALE_SET = new Set<string>(LOCALES);
 
