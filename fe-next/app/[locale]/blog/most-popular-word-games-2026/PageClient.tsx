@@ -7,6 +7,7 @@ import { contentByLocale } from './content';
 import { faqByLocale, faqHeadingByLocale } from './faq';
 import { AuthorBioCard } from '@/components/blog/AuthorBioCard';
 import { BlogPostLayout } from '@/components/blog/BlogPostLayout';
+import { BlogProse } from '@/components/blog/BlogProse';
 
 export default function MostPopularWordGamesPageClient(): React.ReactElement {
   const { language } = useLanguage();
@@ -57,7 +58,7 @@ export default function MostPopularWordGamesPageClient(): React.ReactElement {
           key={`hero-p-${pIndex}`}
           className="mb-4 leading-relaxed"
         >
-          {paragraph}
+          <BlogProse text={paragraph} />
         </p>
       ))}
 
@@ -74,7 +75,7 @@ export default function MostPopularWordGamesPageClient(): React.ReactElement {
               key={`section-${index}-p-${pIndex}`}
               className="mb-4 leading-relaxed"
             >
-              {paragraph}
+              <BlogProse text={paragraph} />
             </p>
           ))}
 

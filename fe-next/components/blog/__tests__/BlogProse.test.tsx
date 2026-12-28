@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { BlogProse } from '../BlogProse';
 import { contentByLocale } from '@/app/[locale]/blog/science-behind-word-games/content';
+import { contentByLocale as popularGames } from '@/app/[locale]/blog/most-popular-word-games-2026/content';
 
 describe('BlogProse', () => {
   it('given plain prose, then it renders the text unchanged with no links', () => {
@@ -22,6 +23,25 @@ describe('BlogProse', () => {
   it('given a link that is not https, then it stays as plain text', () => {
     const { container } = render(<BlogProse text="[bad](javascript:alert(1))" />);
     expect(container.querySelector('a')).toBeNull();
+  });
+
+  it('given a link inside the site, then it stays in the same tab', () => {
+    render(<BlogProse text="See [the wheel](/en/daily-word-wheel)." />);
+    const link = screen.getByRole('link', { name: 'the wheel' });
+    expect(link.getAttribute('href')).toBe('/en/daily-word-wheel');
+    expect(link.getAttribute('target')).toBeNull();
+  });
+
+  it('given bold and emphasis marks, then they render as elements, not asterisks', () => {
+    const { container } = render(<BlogProse text="**Quordle** (2022): why did *those* blow up?" />);
+    expect(container.textContent).toBe('Quordle (2022): why did those blow up?');
+    expect(container.querySelector('strong')?.textContent).toBe('Quordle');
+    expect(container.querySelector('em')?.textContent).toBe('those');
+  });
+
+  it.each(Object.keys(popularGames))('leaves no asterisk in the popular word games article in %s', (locale) => {
+    const { container } = render(<BlogProse text={popularGames[locale].sections.map((s) => s.content).join('\n\n')} />);
+    expect(container.textContent).not.toContain('*');
   });
 });
 
