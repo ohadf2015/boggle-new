@@ -8,8 +8,9 @@ import { CalendarDays } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 
+import { playedBlastToday } from '@/components/v2/dailyMark';
 import { getWordWheelStatusToday, hasPlayedWordWheelToday } from '@/utils/dailyChallenge/storage';
-import { getPuzzleNumber } from '@/utils/dailyChallenge/dateUtils';
+import { getDailyChallengeDate, getPuzzleNumber } from '@/utils/dailyChallenge/dateUtils';
 import { parseRivalFromParams } from '@/utils/dailyChallenge/rivalChallenge';
 import { useDailyChallengeStatus } from '@/hooks/useDailyChallengeStatus';
 import { useDailyPlayedStatus } from '@/hooks/useDailyPlayedStatus';
@@ -112,9 +113,9 @@ export function DailyChallengeLanding({
   // has them — a passive effect painted the optimistic all-unplayed hub (Word
   // Wheel hero) and flipped a frame later. `resolved` stays false through SSR,
   // where storage cannot be read, so the server HTML is the neutral skeleton.
-  const [local, setLocal] = useState<{ resolved: boolean; wheel: boolean; connections: boolean; scores: Partial<Record<DailyModeId, string>> }>({ resolved: false, wheel: false, connections: false, scores: {} });
+  const [local, setLocal] = useState<{ resolved: boolean; wheel: boolean; blast: boolean; connections: boolean; scores: Partial<Record<DailyModeId, string>> }>({ resolved: false, wheel: false, blast: false, connections: false, scores: {} });
   const readLocal = useCallback(() => {
-    const next = { resolved: true, wheel: false, connections: false, scores: {} as Partial<Record<DailyModeId, string>> };
+    const next = { resolved: true, wheel: false, blast: playedBlastToday(getDailyChallengeDate()), connections: false, scores: {} as Partial<Record<DailyModeId, string>> };
     try { next.wheel = hasPlayedWordWheelToday(currentLanguage); } catch { /* storage disabled */ }
     try {
       const wheel = getWordWheelStatusToday(currentLanguage);
@@ -169,10 +170,11 @@ export function DailyChallengeLanding({
   // the hero for the retry). NOT gated on `loading`: every refresh flips
   // loading on while keeping the last-known hasPlayed (rules/60 Class 1).
   // Played on another device but unknown to the hunt status yet → done.
-  // Blast 3D in this place has no lost run, and a Word Hunt played today fills it as well.
+  // Blast 3D in this place has no lost run, and a Word Hunt solved today fills it
+  // as well. A failed one does not: Blast is still open to keep the streak.
   const blast = modes.some((mode) => mode.game === 'blast-3d');
   const wordHuntStatus: 'new' | 'won' | 'lost' = blast
-    ? played.wordHunt || dailyStatus.hasPlayed ? 'won' : 'new'
+    ? local.blast || dailyStatus.hasSolved || (played.wordHunt && !dailyStatus.hasPlayed) ? 'won' : 'new'
     : dailyStatus.hasPlayed
     ? dailyStatus.hasSolved
       ? 'won'
