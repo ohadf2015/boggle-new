@@ -28,7 +28,7 @@ function Stat({ icon, value, unit }: { icon: React.ReactNode; value: string; uni
     <span className="inline-flex items-baseline gap-1.5 min-w-0">
       <span aria-hidden="true" className="self-center shrink-0 [&_svg]:w-[calc(18px*var(--mp-u,1))] [&_svg]:h-[calc(18px*var(--mp-u,1))]">{icon}</span>
       <b className="font-neo-display font-bold text-neo-white tabular-nums">{value}</b>
-      {unit && <span className="text-neo-white/70 text-[0.8em] font-bold truncate">{unit}</span>}
+      {unit && <span className="text-neo-white/70 text-[0.8em] max-[719px]:text-sm font-bold truncate">{unit}</span>}
     </span>
   );
 }
@@ -39,7 +39,7 @@ export function LobbySettingsSummary({ timerValue, difficulty, minWordLength, t,
     <>
       <Stat icon={<Timer className="text-neo-cyan" />} value={whole ? String(timerValue) : formatTimeMMSS(timerValue * 60)} unit={whole ? t('hostView.min') : undefined} />
       <Stat icon={<Zap className="text-neo-lime" />} value={BOARD_BY_DIFFICULTY[difficulty] ?? BOARD_BY_DIFFICULTY.MEDIUM} />
-      {minWordLength != null && <Stat icon={<span className="font-neo-display font-bold text-neo-pink text-[0.85em] leading-none">Aa</span>} value={`${minWordLength}+`} unit={t('mpUi.lobby.letters')} />}
+      {minWordLength != null && <Stat icon={<span className="font-neo-display font-bold text-neo-pink text-[0.85em] max-[719px]:text-sm leading-none">Aa</span>} value={`${minWordLength}+`} unit={t('mpUi.lobby.letters')} />}
     </>
   );
   const base = cn(
