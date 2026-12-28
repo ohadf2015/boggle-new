@@ -15,26 +15,6 @@ import { broadcastToUser } from '../utils/socialHelpers';
 import { notifyChallengeResult } from './pushNotificationTriggers';
 
 /**
- * Helper to map a challenge DB row to Challenge type
- */
-function mapChallengeRow(c: Record<string, unknown>): Challenge {
-  return {
-    challengeId: c.id as string,
-    fromUserId: c.challenger_id as string,
-    toUserId: c.challenged_id as string,
-    fromUsername: '',
-    toUsername: '',
-    fromAvatar: {},
-    challengeType: c.challenge_type as 'new_game' | 'join_room',
-    roomCode: c.challenge_id as string,
-    message: c.message as string | undefined,
-    status: 'pending',
-    createdAt: new Date(c.created_at as string).getTime(),
-    expiresAt: new Date(c.expires_at as string).getTime(),
-  };
-}
-
-/**
  * Send a challenge to a friend
  */
 export async function sendChallenge(
@@ -230,45 +210,6 @@ export async function declineChallenge(challengeId: string, userId: string): Pro
 }
 
 /**
- * Get pending challenges
- */
-export async function getPendingChallenges(
-  userId: string
-): Promise<{ sent: Challenge[]; received: Challenge[] }> {
-  try {
-    const supabase = getSupabase();
-    if (!supabase) {
-      logger.error('FRIENDS_MANAGER', 'Supabase client not available');
-      return { sent: [], received: [] };
-    }
-
-    const { data: received } = await supabase
-      .from('friend_challenges')
-      .select('*')
-      .eq('challenged_id', userId)
-      .eq('status', 'pending')
-      .order('created_at', { ascending: false })
-      .limit(50);
-
-    const { data: sent } = await supabase
-      .from('friend_challenges')
-      .select('*')
-      .eq('challenger_id', userId)
-      .eq('status', 'pending')
-      .order('created_at', { ascending: false })
-      .limit(50);
-
-    return {
-      sent: (sent || []).map(c => mapChallengeRow(c)),
-      received: (received || []).map(c => mapChallengeRow(c)),
-    };
-  } catch (error) {
-    logger.error('FRIENDS_MANAGER', `Exception getting pending challenges: ${(error as Error).message}`);
-    return { sent: [], received: [] };
-  }
-}
-
-/**
  * After a multiplayer game ends, detect whether the room was an accepted
  * friend challenge and, if so, broadcast a `friends:challengeResult` event to
  * both players plus a push notification. Without this, recipients only ever
@@ -368,31 +309,5 @@ export async function processFriendChallengeCompletion(
     logger.info('CHALLENGE', `Challenge ${row.id} completed (game ${gameCode}); winner=${winnerUserId ?? 'tie'}`);
   } catch (error) {
     logger.error('CHALLENGE', `processFriendChallengeCompletion failed for ${gameCode}: ${(error as Error).message}`);
-  }
-}
-
-/**
- * Expire old challenges (cron job)
- */
-export async function expireOldChallenges(): Promise<number> {
-  try {
-    const supabase = getSupabase();
-    if (!supabase) {
-      logger.error('FRIENDS_MANAGER', 'Supabase client not available');
-      return 0;
-    }
-
-    const { data, error } = await supabase
-      .rpc('expire_old_challenges');
-
-    if (error) {
-      logger.error('FRIENDS_MANAGER', `Error expiring challenges: ${error.message}`);
-      return 0;
-    }
-
-    return data || 0;
-  } catch (error) {
-    logger.error('FRIENDS_MANAGER', `Exception expiring challenges: ${(error as Error).message}`);
-    return 0;
   }
 }

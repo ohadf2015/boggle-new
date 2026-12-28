@@ -34,13 +34,7 @@ vi.mock('../../utils/logger', () => ({
 }));
 
 import { vi, type Mock, type MockInstance } from 'vitest';
-import {
-  getWeekStart,
-  getWeekEnd,
-  getOrCreateWeeklyRival,
-  updateRivalScore,
-  getWeeklyRivalStatus,
-} from '../ghostRivalManager';
+import { getWeekStart, getWeekEnd, getOrCreateWeeklyRival, updateRivalScore } from '../ghostRivalManager';
 
 describe('GhostRivalManager', () => {
   beforeEach(() => {
@@ -234,43 +228,4 @@ describe('GhostRivalManager', () => {
 
   // ─── getWeeklyRivalStatus ─────────────────────────────────
 
-  describe('getWeeklyRivalStatus', () => {
-    it('should return rival status when rivalry exists', async () => {
-      chain.single.mockResolvedValueOnce({
-        data: {
-          player_score: 200,
-          rival_score: 180,
-          rival: { id: 'r1', username: 'TestRival', total_score: 5000 },
-        },
-        error: null,
-      });
-
-      const result = await getWeeklyRivalStatus('player-1');
-
-      expect(result).not.toBeNull();
-      expect(result!.rival.username).toBe('TestRival');
-      expect(result!.player.score).toBe(200);
-      expect(result!.rival.score).toBe(180);
-    });
-
-    it('prefers a real display_name over a placeholder username', async () => {
-      chain.single.mockResolvedValueOnce({
-        data: {
-          player_score: 200, rival_score: 180,
-          rival: { id: 'r1', username: 'Player_9662314e', display_name: 'Anja', total_score: 5000 },
-        },
-        error: null,
-      });
-
-      const result = await getWeeklyRivalStatus('player-1');
-      expect(result!.rival.username).toBe('Anja');
-    });
-
-    it('should return null when no rivalry exists', async () => {
-      chain.single.mockResolvedValueOnce({ data: null, error: null });
-
-      const result = await getWeeklyRivalStatus('player-1');
-      expect(result).toBeNull();
-    });
-  });
 });

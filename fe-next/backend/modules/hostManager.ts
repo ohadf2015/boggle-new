@@ -106,38 +106,3 @@ export function transferHost(
 
   return { success: true, previousHost, newHost: newHostUsername };
 }
-
-/**
- * Check if a user can become host
- */
-export function canBecomeHost(game: HostGameBase | null, username: string): boolean {
-  if (!game) return false;
-
-  const user = game.users[username];
-  if (!user) return false;
-  if (user.isBot) return false;
-  if (user.disconnected) return false;
-
-  return true;
-}
-
-/**
- * Get the current host username
- */
-export function getCurrentHost(game: HostGameBase | null): string | null {
-  return game?.hostUsername ?? null;
-}
-
-/**
- * Check if the current host is valid (exists and is not disconnected)
- */
-export function isHostValid(game: HostGameBase | null): boolean {
-  if (!game || !game.hostUsername) return false;
-
-  const hostUser = game.users[game.hostUsername];
-  if (!hostUser) return false;
-  if (hostUser.disconnected) return false;
-
-  return true;
-}
-

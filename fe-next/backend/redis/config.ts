@@ -22,7 +22,6 @@ export const PIPELINE_BATCH_SIZE = 500;
 export const SCAN_COUNT = 100;
 export const MAX_SCAN_ITERATIONS = 1000;
 export const HEALTH_CHECK_INTERVAL = 30000;      // 30 seconds - frequent enough to detect issues, not too aggressive
-export const MEMORY_CHECK_INTERVAL = 60000;      // 1 minute - memory checks are more expensive
 export const MEMORY_WARNING_THRESHOLD = 80;      // percentage - triggers warning log when Redis memory exceeds this
 
 // Lock Configuration

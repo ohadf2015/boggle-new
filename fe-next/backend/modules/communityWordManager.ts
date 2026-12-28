@@ -16,25 +16,28 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 // Re-export types
 export type {
-  WordScoreRow, VoteParams, VoteResult, AIVoteParams, AIVoteResult,
-  WordValidationInfo, WordStats, NonDictionaryWord, WordForPlayer,
+  VoteParams, VoteResult,
+  NonDictionaryWord, WordForPlayer,
   PendingWordData, WordPriorityData, WordDetail, Game,
 } from './communityWordTypes';
 import type {
-  VoteParams, VoteResult, AIVoteParams, AIVoteResult,
-  WordValidationInfo, WordStats, NonDictionaryWord, WordForPlayer,
-  PendingWordData, WordPriorityData, Game, LanguageCode,
+  VoteParams,
+  VoteResult,
+  NonDictionaryWord,
+  WordForPlayer,
+  PendingWordData,
+  WordPriorityData,
+  Game,
+  LanguageCode,
 } from './communityWordTypes';
 
 // Re-export hybrid validation
-export type { ShouldValidateResult, FilteredWordsResult, SelfHealingConfig } from './communityWordHybridValidation';
+export type { SelfHealingConfig } from './communityWordHybridValidation';
 export {
-  SELF_HEALING_CONFIG, shouldUseAIValidation, recordAIValidationUsed,
-  getRemainingAIValidations, filterWordsForAIValidation,
+  SELF_HEALING_CONFIG,
   resetGameAIValidationCount, cleanupGameTracking,
 } from './communityWordHybridValidation';
 
-export const AI_VOTE_POINTS = 4;
 // Bumped 6 → 8 on 2026-05-01 for collusion defense; matches DB trigger
 // trg_word_scores_promote (migration tighten_word_promotion_threshold_to_8).
 // Now requires (1 AI yes + 4 likes) OR 8 player likes — not (1 AI + 2 likes).
@@ -153,66 +156,6 @@ export async function recordVote(params: VoteParams): Promise<VoteResult> {
   }
 }
 
-export async function recordAIVote(params: AIVoteParams): Promise<AIVoteResult> {
-  const client = getSupabase() as SupabaseClient | null;
-  if (!client) return { success: false, netScore: 0, isProminentlyValid: false, isValidForScoring: false, error: 'Supabase not configured' };
-
-  const { word, language, isValid } = params;
-  const normalizedWord = normalizeWord(word, (language || 'en') as Language);
-  const lang = (language || 'en') as LanguageCode;
-
-  try {
-    const { data: existing, error: fetchError } = await client
-      .from('word_scores').select('likes_count, dislikes_count')
-      .eq('word', normalizedWord).eq('language', lang).single();
-
-    if (fetchError && fetchError.code !== 'PGRST116') {
-      return { success: false, netScore: 0, isProminentlyValid: false, isValidForScoring: false, error: fetchError.message };
-    }
-
-    const newLikes = (existing?.likes_count || 0) + (isValid ? AI_VOTE_POINTS : 0);
-    const newDislikes = (existing?.dislikes_count || 0) + (isValid ? 0 : AI_VOTE_POINTS);
-    const newNetScore = newLikes - newDislikes;
-
-    const { error: upsertError } = await client.from('word_scores').upsert({
-      word: normalizedWord, language: lang, likes_count: newLikes,
-      dislikes_count: newDislikes, last_voted_at: new Date().toISOString()
-    }, { onConflict: 'word,language' });
-
-    if (upsertError) return { success: false, netScore: 0, isProminentlyValid: false, isValidForScoring: false, error: upsertError.message };
-
-    // Read DB-authoritative flag — the trg_word_scores_promote trigger may refuse promotion
-    // even when newNetScore >= 8 if there are <2 distinct authed like-voters. Local JS
-    // computation would lie to the cache and create a JS/DB drift.
-    const { data: postState } = await client
-      .from('word_scores').select('is_potentially_valid')
-      .eq('word', normalizedWord).eq('language', lang).single();
-    const isProminentlyValid = postState?.is_potentially_valid === true;
-    if (isProminentlyValid && !communityValidWords[lang]?.has(normalizedWord)) {
-      await addToCommunityCache(normalizedWord, lang);
-    }
-    updatePendingCache(word, lang, isValid ? 'like' : 'dislike', true);
-
-    return { success: true, netScore: newNetScore, isProminentlyValid, isValidForScoring: newNetScore > VALID_THRESHOLD, error: null };
-  } catch (err) {
-    return { success: false, netScore: 0, isProminentlyValid: false, isValidForScoring: false, error: err instanceof Error ? err.message : String(err) };
-  }
-}
-
-export async function getWordValidationInfo(word: string, language: string): Promise<WordValidationInfo> {
-  const client = getSupabase() as SupabaseClient | null;
-  if (!client) return { netScore: 0, isProminentlyValid: false, isValidForScoring: false };
-  try {
-    const { data, error } = await client.from('word_scores')
-      .select('net_score, is_potentially_valid, likes_count, dislikes_count')
-      .eq('word', normalizeWord(word, (language || 'en') as Language)).eq('language', language || 'en').single();
-    if (error) return { netScore: 0, isProminentlyValid: false, isValidForScoring: false };
-    const netScore = data?.net_score || 0;
-    return { netScore, isProminentlyValid: data?.is_potentially_valid || netScore >= PROMINENT_THRESHOLD,
-      isValidForScoring: netScore > VALID_THRESHOLD, likesCount: data?.likes_count || 0, dislikesCount: data?.dislikes_count || 0 };
-  } catch { return { netScore: 0, isProminentlyValid: false, isValidForScoring: false }; }
-}
-
 export function isWordValidForScoring(word: string, language: string): boolean {
   const lang = (language || 'en') as LanguageCode;
   const normalized = normalizeWord(word, lang);
@@ -287,11 +230,6 @@ export function getWordsForPlayer(nonDictWords: NonDictionaryWord[], excludeUser
   }));
 }
 
-export function getWordForPlayer(nonDictWords: NonDictionaryWord[], excludeUsername: string, language?: string): WordForPlayer | null {
-  const words = getWordsForPlayer(nonDictWords, excludeUsername, language || 'en', 1);
-  return words.length > 0 ? words[0] : null;
-}
-
 export function updatePendingCache(word: string, language: string, voteType: 'like' | 'dislike', aiApproved: boolean | null = null): void {
   const lang = (language || 'en') as LanguageCode;
   const cache = wordsPendingVotes[lang];
@@ -311,32 +249,3 @@ export function updatePendingCache(word: string, language: string, voteType: 'li
     cache.delete(normalized);
   }
 }
-
-export async function hasUserVoted(word: string, language: string, userId: string | null, guestId: string | null): Promise<boolean> {
-  const client = getSupabase() as SupabaseClient | null;
-  if (!client) return false;
-  try {
-    let query = client.from('word_votes').select('id')
-      .eq('word', normalizeWord(word, (language || 'en') as Language)).eq('language', language || 'en');
-    if (userId) query = query.eq('user_id', userId);
-    else if (guestId) query = query.eq('guest_id', guestId);
-    else return false;
-    const { data, error } = await query.single();
-    if (error && error.code !== 'PGRST116') return false;
-    return !!data;
-  } catch { return false; }
-}
-
-export async function getWordStats(word: string, language: string): Promise<WordStats> {
-  const client = getSupabase() as SupabaseClient | null;
-  if (!client) return { likes: 0, dislikes: 0, netScore: 0, isValid: false };
-  try {
-    const { data, error } = await client.from('word_scores')
-      .select('likes_count, dislikes_count, net_score, is_potentially_valid')
-      .eq('word', normalizeWord(word, (language || 'en') as Language)).eq('language', language || 'en').single();
-    if (error) return { likes: 0, dislikes: 0, netScore: 0, isValid: false };
-    return { likes: data.likes_count || 0, dislikes: data.dislikes_count || 0,
-      netScore: data.net_score || 0, isValid: data.is_potentially_valid === true };
-  } catch { return { likes: 0, dislikes: 0, netScore: 0, isValid: false }; }
-}
-

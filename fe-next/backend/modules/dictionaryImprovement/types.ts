@@ -17,28 +17,3 @@ export interface Candidate {
   /** Provenance: 'freq' | 'jmdict' | 'llm' | 'morph' | ... */
   source?: string;
 }
-
-/** A single LLM judge's verdict on a candidate. */
-export interface JudgeVote {
-  valid: boolean;
-  confidence: number; // 0..1
-}
-
-/** Combined signals fed to the ensemble. */
-export interface EnsembleSignals {
-  /** Deterministic authority result (Wiktionary/Jisho/milog). */
-  deterministic?: 'verified' | 'not_found' | 'rejected' | null;
-  judges?: JudgeVote[];
-  /** Did the candidate clear its language frequency floor? */
-  freqOk?: boolean;
-  /** Offensive-filter hit — a hard block. */
-  offensive?: boolean;
-}
-
-export type Decision = 'promote' | 'reject' | 'review';
-
-export interface EnsembleResult {
-  decision: Decision;
-  reason: string;
-  support: number;
-}

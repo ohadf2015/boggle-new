@@ -84,8 +84,6 @@ export const LEVEL_TITLES: Record<number, string | null> = {
   100: 'ETERNAL_CHAMPION',
 };
 
-export type LevelTier = 'COMMON' | 'UNCOMMON' | 'RARE' | 'EPIC' | 'LEGENDARY';
-
 export interface GameStats {
   score?: number;
   isWinner?: boolean;
@@ -123,12 +121,6 @@ export interface LevelUpResult {
   newLevel?: number;
 }
 
-export interface NextMilestone {
-  nextMilestoneLevel: number;
-  xpNeeded: number;
-  titleUnlock: string | null;
-}
-
 /**
  * Calculate XP earned from a game (with per-game caps)
  */
@@ -163,65 +155,6 @@ export function calculateGameXp(gameStats: GameStats): XpResult {
 /** At least one OTHER non-bot player; a bot-only game earns solo-rate XP instead (playerStats.ts). */
 export function hasRealOpponent(realPlayerCount: number | null | undefined): boolean {
   return (realPlayerCount ?? 0) >= 2;
-}
-
-/**
- * Get diminishing returns factor based on player level.
- * Higher-level players earn progressively less XP per game,
- * making progression harder over time.
- */
-export function getDiminishingReturnsFactor(level: number): number {
-  if (level <= 25) return 1.0;
-  if (level <= 50) return 0.85;
-  if (level <= 75) return 0.70;
-  return 0.55;
-}
-
-/**
- * Calculate effective XP after applying daily cap with tiered decay.
- * - First 1500 XP/day: 100% rate
- * - 1500-3000 XP/day: 50% rate
- * - 3000+ XP/day: 25% rate
- *
- * @param xpToAdd - Raw XP being awarded
- * @param dailyXpSoFar - XP already earned today
- * @returns Effective XP after daily cap
- */
-export function getDailyXpCap(xpToAdd: number, dailyXpSoFar: number): number {
-  if (xpToAdd <= 0) return 0;
-
-  const FULL = XP_CONFIG.DAILY_FULL_RATE;   // 1500
-  const HALF = XP_CONFIG.DAILY_HALF_RATE;   // 3000
-
-  let remaining = xpToAdd;
-  let effective = 0;
-  let cursor = dailyXpSoFar;
-
-  // Zone 1: Full rate (0 - FULL)
-  if (cursor < FULL && remaining > 0) {
-    const spaceInZone = FULL - cursor;
-    const inZone = Math.min(remaining, spaceInZone);
-    effective += inZone; // 100%
-    remaining -= inZone;
-    cursor += inZone;
-  }
-
-  // Zone 2: Half rate (FULL - HALF)
-  if (cursor < HALF && remaining > 0) {
-    const spaceInZone = HALF - cursor;
-    const inZone = Math.min(remaining, spaceInZone);
-    effective += Math.round(inZone * 0.5);
-    remaining -= inZone;
-    cursor += inZone;
-  }
-
-  // Zone 3: Quarter rate (HALF+)
-  if (remaining > 0) {
-    effective += Math.round(remaining * 0.25);
-  }
-
-  // Always award at least 1 XP for a positive input
-  return Math.max(1, effective);
 }
 
 export function getXpForLevel(level: number): number {
@@ -274,15 +207,6 @@ export function getTitleForLevel(level: number): string | null {
 }
 
 /**
- * Get all titles unlocked up to a specific level
- */
-export function getUnlockedTitles(level: number): string[] {
-  return Object.entries(LEVEL_TITLES)
-    .filter(([lvl, title]) => title !== null && parseInt(lvl) <= level)
-    .map(([, title]) => title as string);
-}
-
-/**
  * Check if a level up occurred and return new unlocks
  */
 export function checkLevelUp(oldLevel: number, newLevel: number): LevelUpResult {
@@ -310,43 +234,7 @@ export function checkLevelUp(oldLevel: number, newLevel: number): LevelUpResult 
   };
 }
 
-/**
- * Get level tier for color/styling purposes
- */
-export function getLevelTier(level: number): LevelTier {
-  if (level >= 75) return 'LEGENDARY';  // Purple/Pink gradient
-  if (level >= 50) return 'EPIC';       // Gold/Orange gradient
-  if (level >= 25) return 'RARE';       // Blue/Purple gradient
-  if (level >= 10) return 'UNCOMMON';   // Cyan/Blue gradient
-  return 'COMMON';                       // Default
-}
-
-/**
- * Calculate estimated XP to reach next milestone level
- */
-export function getNextMilestone(totalXp: number): NextMilestone {
-  const currentLevel = getLevelFromXp(totalXp);
-  const milestones = [5, 10, 15, 20, 25, 35, 50, 75, 90, 100];
-
-  const nextMilestone = milestones.find(m => m > currentLevel) || 100;
-  const xpNeeded = getXpForLevel(nextMilestone) - totalXp;
-
-  return {
-    nextMilestoneLevel: nextMilestone,
-    xpNeeded: Math.max(0, xpNeeded),
-    titleUnlock: LEVEL_TITLES[nextMilestone] || null,
-  };
-}
-
 // ==================== PRESTIGE SYSTEM ====================
-
-export interface PrestigeInfo {
-  prestigeLevel: number;
-  prestigeMultiplier: number;
-  canPrestige: boolean;
-  prestigeDisplay: { name: string; color: string; icon: string } | null;
-  nextPrestigeRewards: PrestigeReward[];
-}
 
 export interface PrestigeReward {
   type: 'title' | 'multiplier' | 'border' | 'icon';
@@ -356,14 +244,6 @@ export interface PrestigeReward {
   icon: string;
 }
 
-export interface PrestigeResult {
-  success: boolean;
-  newPrestigeLevel: number;
-  newMultiplier: number;
-  unlockedRewards: PrestigeReward[];
-  error?: string;
-}
-
 /**
  * Check if a player can prestige
  * Requires max level (100) and not at max prestige (5)
@@ -371,32 +251,6 @@ export interface PrestigeResult {
 export function canPrestige(currentLevel: number, currentPrestige: number): boolean {
   return currentLevel >= PRESTIGE_CONFIG.REQUIRED_LEVEL &&
          currentPrestige < PRESTIGE_CONFIG.MAX_PRESTIGE;
-}
-
-/**
- * Get the XP multiplier for a prestige level.
- * Accumulates bonuses from all ranks up to and including the given level.
- * E.g. prestige 3 = 1.0 + (1.05-1.0) + (1.10-1.0) + (1.15-1.0) = 1.30
- */
-export function getPrestigeMultiplier(prestigeLevel: number): number {
-  if (prestigeLevel <= 0) return 1.0;
-  const maxLevel = Math.min(prestigeLevel, PRESTIGE_CONFIG.MAX_PRESTIGE);
-  let accumulated = 1.0;
-  for (let rank = 1; rank <= maxLevel; rank++) {
-    const rankMultiplier = PRESTIGE_CONFIG.MULTIPLIERS[rank] ?? 1.0;
-    accumulated += rankMultiplier - 1.0;
-  }
-  return Math.round(accumulated * 100) / 100;
-}
-
-/**
- * Get prestige display info (name, color, icon)
- */
-export function getPrestigeDisplay(prestigeLevel: number): { name: string; color: string; icon: string } | null {
-  if (prestigeLevel <= 0 || prestigeLevel > PRESTIGE_CONFIG.MAX_PRESTIGE) {
-    return null;
-  }
-  return PRESTIGE_CONFIG.DISPLAY[prestigeLevel] || null;
 }
 
 /**
@@ -455,30 +309,6 @@ export function getNextPrestigeRewards(currentPrestige: number): PrestigeReward[
 }
 
 /**
- * Get comprehensive prestige info for a player
- */
-export function getPrestigeInfo(
-  currentLevel: number,
-  currentPrestige: number,
-  currentMultiplier: number = 1.0
-): PrestigeInfo {
-  return {
-    prestigeLevel: currentPrestige,
-    prestigeMultiplier: currentMultiplier || getPrestigeMultiplier(currentPrestige),
-    canPrestige: canPrestige(currentLevel, currentPrestige),
-    prestigeDisplay: getPrestigeDisplay(currentPrestige),
-    nextPrestigeRewards: getNextPrestigeRewards(currentPrestige),
-  };
-}
-
-/**
- * Apply XP with prestige multiplier
- */
-export function applyPrestigeMultiplier(baseXp: number, prestigeMultiplier: number): number {
-  return Math.round(baseXp * prestigeMultiplier);
-}
-
-/**
  * Format title name from constant to display name
  * e.g., "ASCENDED_ONE" -> "Ascended One"
  */
@@ -508,4 +338,3 @@ export function toRoman(num: number): string {
   }
   return result;
 }
-

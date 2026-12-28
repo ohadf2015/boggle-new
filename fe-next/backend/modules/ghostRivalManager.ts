@@ -284,37 +284,3 @@ export async function updateRivalScore(
   if (!row || typeof row.new_score !== 'number') return null;
   return { newScore: row.new_score };
 }
-
-/**
- * Get current weekly rivalry status for a player.
- */
-export async function getWeeklyRivalStatus(
-  playerId: string
-): Promise<GhostRivalStatus | null> {
-  const supabase = getSupabase();
-  if (!supabase) throw new Error('Supabase client not initialized');
-
-  const weekStartDate = toDateString(getWeekStart());
-  const weekEndDate = toDateString(getWeekEnd());
-
-  const { data } = await supabase
-    .from('ghost_rivals')
-    .select('*, rival:profiles!ghost_rivals_rival_id_fkey(id, username, display_name, avatar_config, total_score)')
-    .eq('player_id', playerId)
-    .eq('week_start', weekStartDate)
-    .single();
-
-  if (!data?.rival) return null;
-
-  return {
-    rival: {
-      id: data.rival.id,
-      username: rivalName(data.rival),
-      customAvatar: data.rival.avatar_config ?? null,
-      score: data.rival_score ?? 0,
-    },
-    player: { score: data.player_score ?? 0 },
-    weekStart: weekStartDate,
-    weekEnd: weekEndDate,
-  };
-}

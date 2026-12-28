@@ -110,22 +110,6 @@ describe('Wikipedia Pipeline E2E', () => {
     });
   });
 
-  describe('Success Criterion 3: Auto-sync for high-scoring words', () => {
-    it('should auto-promote words with score >= 80', async () => {
-      const { AUTO_PROMOTION_THRESHOLD } = await import('../wikipediaWordPopulator');
-
-      expect(AUTO_PROMOTION_THRESHOLD).toBe(80);
-    });
-
-    it('should NOT auto-promote words with score < 80', async () => {
-      // This is tested in unit tests; here we verify the threshold exists
-      const { AUTO_PROMOTION_THRESHOLD } = await import('../wikipediaWordPopulator');
-
-      expect(AUTO_PROMOTION_THRESHOLD).toBeGreaterThanOrEqual(75);
-      expect(AUTO_PROMOTION_THRESHOLD).toBeLessThanOrEqual(90);
-    });
-  });
-
   describe('Success Criterion 4: Admin confirmation', () => {
     it('should return success result with word count after population', async () => {
       const { populateWikipediaWords } = await import('../wikipediaWordPopulator');

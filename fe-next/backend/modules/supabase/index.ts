@@ -33,12 +33,9 @@ export { getOrCreateGuestToken, updateGuestStats } from './guestTokens';
 
 // Words
 export {
-  saveHostApprovedWord,
   savePlayerWord,
-  getPopularPlayerWords,
   incrementBotWordUsage,
   recordPlayerWrongWord,
-  type WordApprovalInput,
   type PlayerWordInput,
   type InvalidWordReason,
 } from './words';

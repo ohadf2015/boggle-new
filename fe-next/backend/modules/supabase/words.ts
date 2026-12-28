@@ -8,14 +8,6 @@ import { getSupabase } from './client';
 import logger from '../../utils/logger';
 import { canAccessFeature } from '../../utils/featureFlags';
 
-export interface WordApprovalInput {
-  word: string;
-  language: string;
-  gameCode: string;
-  hostUserId?: string | null;
-  promoted?: boolean;
-}
-
 export interface PlayerWordInput {
   word: string;
   language: string;
@@ -35,58 +27,6 @@ export type InvalidWordReason = 'not_on_board' | 'not_in_dictionary' | 'peer_rej
 // without touching the word-submit hot path for everyone else.
 const WORD_MASTERY_RPC_ENABLED = process.env.NEXT_PUBLIC_WORD_MASTERY === '1';
 const WORD_MASTERY_FLAG = 'word_mastery_v1';
-
-/**
- * Save a host-approved word that wasn't in the dictionary to Supabase
- */
-export async function saveHostApprovedWord(params: WordApprovalInput): Promise<{ data: unknown; error: { message: string } | null; isNewWord: boolean }> {
-  const { word, language, gameCode, hostUserId, promoted = false } = params;
-  const client = getSupabase();
-  if (!client) return { data: null, error: { message: 'Supabase not configured' }, isNewWord: false };
-
-  try {
-    // Atomic upsert via RPC. Replaces SELECT-then-UPDATE which lost
-    // increments under concurrent writers (last writer wins on COUNT).
-    const { data: rpcRows, error: rpcError } = await client
-      .rpc('upsert_community_word', {
-        p_word: word,
-        p_language: language,
-        p_user_id: hostUserId ?? null,
-        p_game_code: gameCode,
-        p_promoted: promoted,
-      });
-
-    if (rpcError || !rpcRows || (Array.isArray(rpcRows) && rpcRows.length === 0)) {
-      logger.error('SUPABASE', `Error upserting community word "${word}"`, rpcError?.message);
-      return { data: null, error: rpcError ?? { message: 'upsert_community_word returned no row' }, isNewWord: false };
-    }
-
-    const row = (Array.isArray(rpcRows) ? rpcRows[0] : rpcRows) as { out_id: string; out_approval_count: number; out_is_new_word: boolean };
-    const wordRecord = { id: row.out_id, approval_count: row.out_approval_count };
-    const isNewWord = row.out_is_new_word;
-
-    // Record the individual approval event (best-effort — failures are warned, not propagated)
-    const { error: approvalError } = await client
-      .from('community_word_approvals')
-      .insert({
-        word_id: row.out_id,
-        approved_by: hostUserId,
-        game_code: gameCode
-      });
-
-    if (approvalError) {
-      logger.warn('SUPABASE', `Error recording approval for "${word}"`, approvalError.message);
-    }
-
-    logger.debug('SUPABASE', `${isNewWord ? 'Saved new' : 'Updated'} community word "${word}" (${language}) - approval count: ${row.out_approval_count}${promoted ? ' - PROMOTED' : ''}`);
-    return { data: wordRecord, error: null, isNewWord };
-
-  } catch (err: unknown) {
-    const errorMessage = err instanceof Error ? err.message : 'Unexpected error';
-    logger.error('SUPABASE', `Unexpected error saving word "${word}"`, err);
-    return { data: null, error: { message: errorMessage }, isNewWord: false };
-  }
-}
 
 /**
  * Save a valid player word to the database for bot learning
@@ -151,38 +91,6 @@ export async function savePlayerWord(params: PlayerWordInput): Promise<{ data: u
     const errorMessage = err instanceof Error ? err.message : 'Unexpected error';
     logger.error('SUPABASE', `Unexpected error saving player word "${normalizedWord}"`, err);
     return { data: null, error: { message: errorMessage }, isNewWord: false };
-  }
-}
-
-/**
- * Get popular player words for a language (for bot word selection)
- */
-export async function getPopularPlayerWords(language: string, limit: number = 500): Promise<{ data: string[]; error: { message: string } | null }> {
-  const client = getSupabase();
-  if (!client) return { data: [], error: { message: 'Supabase not configured' } };
-
-  try {
-    const { data, error } = await client
-      .from('player_words')
-      .select('word, times_submitted')
-      .eq('language', language)
-      .order('times_submitted', { ascending: false })
-      .limit(limit);
-
-    if (error) {
-      logger.error('SUPABASE', `Error fetching popular player words for ${language}`, error.message);
-      return { data: [], error };
-    }
-
-    // Return just the words array
-    const words = data.map((row: { word: string }) => row.word);
-    logger.debug('SUPABASE', `Fetched ${words.length} popular player words for ${language}`);
-    return { data: words, error: null };
-
-  } catch (err: unknown) {
-    const errorMessage = err instanceof Error ? err.message : 'Unexpected error';
-    logger.error('SUPABASE', `Unexpected error fetching player words`, err);
-    return { data: [], error: { message: errorMessage } };
   }
 }
 
@@ -274,4 +182,3 @@ export async function recordPlayerWrongWord(
     }, WRONG_WORD_FLUSH_INTERVAL);
   }
 }
-

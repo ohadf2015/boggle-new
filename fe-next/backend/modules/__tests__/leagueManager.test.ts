@@ -45,16 +45,10 @@ import {
   getNextTier,
   getPreviousTier,
   getZone,
-  getLeagueRewards,
-  getLeagueTierConfig,
-  calculatePromotions,
-  getOrCreateLeague,
   addXpToLeague,
   getLeagueStandings,
-  getLeagueRivals,
   processWeeklyReset,
   type LeagueTier,
-  type LeagueMember,
 } from '../leagueManager';
 
 function setupMockChain() {
@@ -98,59 +92,6 @@ describe.skip('LeagueManager', () => {
     it('should promote top 10 and relegate bottom 5', () => {
       expect(LEAGUE_CONFIG.PROMOTION_COUNT).toBe(10);
       expect(LEAGUE_CONFIG.RELEGATION_COUNT).toBe(5);
-    });
-  });
-
-  // ─── TIER CONFIG ────────────────────────────────────────────
-
-  describe('getLeagueTierConfig', () => {
-    it('should return 0 promotion slots for ruby', () => {
-      const config = getLeagueTierConfig('ruby');
-      expect(config.promotionSlots).toBe(0);
-      expect(config.relegationSlots).toBe(5);
-      expect(config.maxMembers).toBe(30);
-    });
-
-    it('should return 0 relegation slots for bronze', () => {
-      const config = getLeagueTierConfig('bronze');
-      expect(config.promotionSlots).toBe(10);
-      expect(config.relegationSlots).toBe(0);
-      expect(config.maxMembers).toBe(30);
-    });
-
-    it('should return standard slots for middle tiers', () => {
-      const config = getLeagueTierConfig('gold');
-      expect(config.promotionSlots).toBe(10);
-      expect(config.relegationSlots).toBe(5);
-      expect(config.maxMembers).toBe(30);
-    });
-  });
-
-  describe('calculatePromotions', () => {
-    function makeMember(userId: string, xp: number): LeagueMember {
-      return { id: `m-${userId}`, league_id: 'lg-1', user_id: userId, weekly_xp: xp, final_position: null, joined_at: '2026-03-01T00:00:00Z' };
-    }
-
-    it('should promote top 10 and relegate bottom 5 from 30 players', () => {
-      const members = Array.from({ length: 30 }, (_, i) => makeMember(`u${i}`, 1000 - i * 10));
-      const result = calculatePromotions(members);
-      expect(result.promoted).toHaveLength(10);
-      expect(result.relegated).toHaveLength(5);
-      expect(result.promoted[0]).toBe('u0');
-      expect(result.relegated[4]).toBe('u29');
-    });
-
-    it('should handle fewer than 15 players', () => {
-      const members = Array.from({ length: 5 }, (_, i) => makeMember(`u${i}`, 500 - i * 100));
-      const result = calculatePromotions(members);
-      expect(result.promoted).toHaveLength(5);
-      expect(result.relegated).toHaveLength(5);
-    });
-
-    it('should handle empty standings', () => {
-      const result = calculatePromotions([]);
-      expect(result.promoted).toHaveLength(0);
-      expect(result.relegated).toHaveLength(0);
     });
   });
 
@@ -198,29 +139,6 @@ describe.skip('LeagueManager', () => {
 
     it('should handle leagues with fewer than 30 players', () => {
       expect(getZone(1, 1)).toBe('promotion');
-    });
-  });
-
-  // ─── REWARDS ───────────────────────────────────────────────
-
-  describe('getLeagueRewards', () => {
-    it('should give higher rewards for higher tiers', () => {
-      const bronzeReward = getLeagueRewards('bronze', 1);
-      const rubyReward = getLeagueRewards('ruby', 1);
-      expect(rubyReward.coins).toBeGreaterThan(bronzeReward.coins);
-    });
-
-    it('should give higher rewards for better positions', () => {
-      const first = getLeagueRewards('gold', 1);
-      const tenth = getLeagueRewards('gold', 10);
-      const twentieth = getLeagueRewards('gold', 20);
-      expect(first.coins).toBeGreaterThan(tenth.coins);
-      expect(tenth.coins).toBeGreaterThan(twentieth.coins);
-    });
-
-    it('should give minimum rewards for last place', () => {
-      const last = getLeagueRewards('bronze', 30);
-      expect(last.coins).toBeGreaterThan(0);
     });
   });
 
@@ -374,148 +292,6 @@ describe.skip('LeagueManager', () => {
     });
   });
 
-  // ─── GET LEAGUE RIVALS ──────────────────────────────────────
-
-  describe('getLeagueRivals', () => {
-    function makeStandingsMembers(count: number) {
-      return Array.from({ length: count }, (_, i) => ({
-        user_id: `u${i}`,
-        weekly_xp: 1000 - i * 30,
-        joined_at: '2026-03-01T00:00:00Z',
-        display_name: `Player${i}`,
-      }));
-    }
-
-    it('should return player above and below in standings', async () => {
-      mockSingle.mockResolvedValueOnce({
-        data: { league_id: 'league-1', user_id: 'u5' },
-        error: null,
-      });
-      mockOrder.mockResolvedValueOnce({
-        data: makeStandingsMembers(10),
-        error: null,
-      });
-
-      const result = await getLeagueRivals('u5');
-      expect(result.player.position).toBe(6);
-      expect(result.above).not.toBeNull();
-      expect(result.above!.username).toBe('Player4');
-      expect(result.above!.position).toBe(5);
-      expect(result.below).not.toBeNull();
-      expect(result.below!.username).toBe('Player6');
-      expect(result.below!.position).toBe(7);
-    });
-
-    it('should return null above when player is first', async () => {
-      mockSingle.mockResolvedValueOnce({
-        data: { league_id: 'league-1', user_id: 'u0' },
-        error: null,
-      });
-      mockOrder.mockResolvedValueOnce({
-        data: makeStandingsMembers(5),
-        error: null,
-      });
-
-      const result = await getLeagueRivals('u0');
-      expect(result.above).toBeNull();
-      expect(result.below).not.toBeNull();
-      expect(result.player.position).toBe(1);
-    });
-
-    it('should return null below when player is last', async () => {
-      mockSingle.mockResolvedValueOnce({
-        data: { league_id: 'league-1', user_id: 'u4' },
-        error: null,
-      });
-      mockOrder.mockResolvedValueOnce({
-        data: makeStandingsMembers(5),
-        error: null,
-      });
-
-      const result = await getLeagueRivals('u4');
-      expect(result.below).toBeNull();
-      expect(result.above).not.toBeNull();
-      expect(result.player.position).toBe(5);
-    });
-
-    it('should return both null for solo player', async () => {
-      mockSingle.mockResolvedValueOnce({
-        data: { league_id: 'league-1', user_id: 'u0' },
-        error: null,
-      });
-      mockOrder.mockResolvedValueOnce({
-        data: [{ user_id: 'u0', weekly_xp: 100, joined_at: '2026-03-01T00:00:00Z', display_name: 'Solo' }],
-        error: null,
-      });
-
-      const result = await getLeagueRivals('u0');
-      expect(result.above).toBeNull();
-      expect(result.below).toBeNull();
-      expect(result.player.position).toBe(1);
-      expect(result.player.score).toBe(100);
-    });
-
-    it('should throw when player not in a league', async () => {
-      mockSingle.mockResolvedValueOnce({ data: null, error: null });
-
-      await expect(getLeagueRivals('no-league-user')).rejects.toThrow(
-        'Player not in a league'
-      );
-    });
-  });
-
   // ─── GET OR CREATE LEAGUE ─────────────────────────────────
 
-  describe('getOrCreateLeague', () => {
-    it('should return existing league if player already in one', async () => {
-      mockSingle.mockResolvedValueOnce({
-        data: {
-          id: 'member-1',
-          league_id: 'league-1',
-          user_id: 'user-1',
-          league: { id: 'league-1', tier: 'bronze' },
-        },
-        error: null,
-      });
-
-      const result = await getOrCreateLeague('user-1');
-      expect(result.leagueId).toBe('league-1');
-      expect(result.tier).toBe('bronze');
-    });
-
-    it('should join open league with room', async () => {
-      // No existing membership
-      mockSingle.mockResolvedValueOnce({ data: null, error: null });
-      // Open league found
-      mockLimit.mockResolvedValueOnce({
-        data: [{ id: 'open-league', tier: 'silver', member_count: 20 }],
-        error: null,
-      });
-      // Insert member
-      mockSingle.mockResolvedValueOnce({
-        data: { id: 'member-2', league_id: 'open-league' },
-        error: null,
-      });
-
-      const result = await getOrCreateLeague('user-1', 'silver');
-      expect(result.leagueId).toBe('open-league');
-    });
-
-    it('should create new league when none available', async () => {
-      mockSingle.mockResolvedValueOnce({ data: null, error: null });
-      mockLimit.mockResolvedValueOnce({ data: [], error: null });
-      mockSingle.mockResolvedValueOnce({
-        data: { id: 'new-league', tier: 'bronze' },
-        error: null,
-      });
-      mockSingle.mockResolvedValueOnce({
-        data: { id: 'member-1', league_id: 'new-league' },
-        error: null,
-      });
-
-      const result = await getOrCreateLeague('user-1');
-      expect(result.leagueId).toBe('new-league');
-      expect(result.tier).toBe('bronze');
-    });
-  });
 });

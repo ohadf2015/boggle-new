@@ -12,23 +12,6 @@ import logger from '../utils/logger';
 export type LeagueTier = 'bronze' | 'silver' | 'gold' | 'diamond' | 'ruby';
 export type LeagueZone = 'promotion' | 'safe' | 'relegation';
 
-export interface League {
-  id: string;
-  tier: LeagueTier;
-  week_start: string;
-  week_end: string;
-  created_at: string;
-}
-
-export interface LeagueMember {
-  id: string;
-  league_id: string;
-  user_id: string;
-  weekly_xp: number;
-  final_position: number | null;
-  joined_at: string;
-}
-
 export interface LeagueStanding {
   userId: string;
   displayName: string;
@@ -36,29 +19,6 @@ export interface LeagueStanding {
   position: number;
   zone: LeagueZone;
   joinedAt: string;
-}
-
-export interface LeagueRewards {
-  coins: number;
-  xp: number;
-}
-
-export interface LeagueAssignment {
-  leagueId: string;
-  tier: LeagueTier;
-}
-
-export interface LeagueRivalPlayer {
-  username: string;
-  avatar: string;
-  score: number;
-  position: number;
-}
-
-export interface LeagueRivalsResult {
-  above: LeagueRivalPlayer | null;
-  below: LeagueRivalPlayer | null;
-  player: { position: number; score: number };
 }
 
 export interface WeeklyResetResult {
@@ -77,54 +37,6 @@ export const LEAGUE_CONFIG = {
   PROMOTION_COUNT: 10,
   RELEGATION_COUNT: 5,
 } as const;
-
-// Reward tables: coins per tier (index 0 = bronze ... 4 = ruby)
-const TIER_COIN_MULTIPLIER: Record<LeagueTier, number> = {
-  bronze: 1,
-  silver: 1.5,
-  gold: 2,
-  diamond: 3,
-  ruby: 5,
-};
-
-const BASE_REWARDS = {
-  FIRST_PLACE_COINS: 200,
-  POSITION_DECAY: 0.9, // Each position gets 90% of the previous
-  MIN_COINS: 10,
-  XP_PER_COIN: 2,
-} as const;
-
-// ─── TIER CONFIG ───────────────────────────────────────────
-
-export interface TierConfig {
-  promotionSlots: number;
-  relegationSlots: number;
-  maxMembers: number;
-}
-
-export function getLeagueTierConfig(tier: LeagueTier): TierConfig {
-  // All tiers share the same structure for now; config is per-tier
-  // so it can diverge later (e.g. ruby gets fewer relegation slots)
-  return {
-    promotionSlots: tier === 'ruby' ? 0 : LEAGUE_CONFIG.PROMOTION_COUNT,
-    relegationSlots: tier === 'bronze' ? 0 : LEAGUE_CONFIG.RELEGATION_COUNT,
-    maxMembers: LEAGUE_CONFIG.PLAYERS_PER_LEAGUE,
-  };
-}
-
-export function calculatePromotions(
-  standings: LeagueMember[]
-): { promoted: string[]; relegated: string[] } {
-  const sorted = [...standings].sort((a, b) => b.weekly_xp - a.weekly_xp);
-  const total = sorted.length;
-  const promoted = sorted
-    .slice(0, LEAGUE_CONFIG.PROMOTION_COUNT)
-    .map((m) => m.user_id);
-  const relegated = sorted
-    .slice(Math.max(0, total - LEAGUE_CONFIG.RELEGATION_COUNT))
-    .map((m) => m.user_id);
-  return { promoted, relegated };
-}
 
 // ─── TIER HELPERS ───────────────────────────────────────────
 
@@ -166,69 +78,6 @@ function getWeekEnd(): Date {
 }
 
 // ─── CORE FUNCTIONS ─────────────────────────────────────────
-
-/**
- * Get or create a league assignment for a player this week.
- * If player already has a league, returns it. Otherwise assigns to
- * an open league or creates a new one.
- */
-export async function getOrCreateLeague(
-  userId: string,
-  tier: LeagueTier = 'bronze'
-): Promise<LeagueAssignment> {
-  const supabase = getSupabase();
-  if (!supabase) throw new Error("Supabase client not initialized");
-  const weekStart = getWeekStart().toISOString();
-
-  // Check existing membership this week
-  const { data: existing } = await supabase
-    .from('league_members')
-    .select('*, league:leagues(*)')
-    .eq('user_id', userId)
-    .eq('league.week_start', weekStart)
-    .single();
-
-  if (existing) {
-    return {
-      leagueId: existing.league_id,
-      tier: existing.league?.tier ?? tier,
-    };
-  }
-
-  // Find open league with room
-  const { data: openLeagues } = await supabase
-    .from('leagues')
-    .select('id, tier, member_count')
-    .eq('tier', tier)
-    .eq('week_start', weekStart)
-    .order('member_count', { ascending: true })
-    .limit(1);
-
-  if (openLeagues && openLeagues.length > 0 && openLeagues[0].member_count < LEAGUE_CONFIG.PLAYERS_PER_LEAGUE) {
-    const league = openLeagues[0];
-    await supabase
-      .from('league_members')
-      .insert({ league_id: league.id, user_id: userId, weekly_xp: 0 });
-
-    return { leagueId: league.id, tier: league.tier ?? tier };
-  }
-
-  // Create new league
-  const weekEnd = getWeekEnd().toISOString();
-  const { data: newLeague } = await supabase
-    .from('leagues')
-    .insert({ tier, week_start: weekStart, week_end: weekEnd })
-    .select()
-    .single();
-
-  if (!newLeague) throw new Error('Failed to create league');
-
-  await supabase
-    .from('league_members')
-    .insert({ league_id: newLeague.id, user_id: userId, weekly_xp: 0 });
-
-  return { leagueId: newLeague.id, tier };
-}
 
 /**
  * Add XP to a player's current league membership
@@ -283,47 +132,6 @@ export async function getLeagueStandings(leagueId: string): Promise<LeagueStandi
     zone: getZone(i + 1, sorted.length),
     joinedAt: m.joined_at,
   }));
-}
-
-/**
- * Get the 2 players directly above and below the current player in standings.
- * Used for the "Named Rivals" feature on the landing page.
- */
-export async function getLeagueRivals(playerId: string): Promise<LeagueRivalsResult> {
-  const supabase = getSupabase();
-  if (!supabase) throw new Error("Supabase client not initialized");
-
-  // Find player's current league
-  const { data: membership } = await supabase
-    .from('league_members')
-    .select('league_id, user_id')
-    .eq('user_id', playerId)
-    .single();
-
-  if (!membership) throw new Error('Player not in a league');
-
-  // Get standings for the league
-  const standings = await getLeagueStandings(membership.league_id);
-  const playerIdx = standings.findIndex((s) => s.userId === playerId);
-
-  if (playerIdx === -1) throw new Error('Player not in a league');
-
-  const playerStanding = standings[playerIdx];
-  const aboveStanding = playerIdx > 0 ? standings[playerIdx - 1] : null;
-  const belowStanding = playerIdx < standings.length - 1 ? standings[playerIdx + 1] : null;
-
-  const toRival = (s: LeagueStanding): LeagueRivalPlayer => ({
-    username: s.displayName,
-    avatar: '',
-    score: s.weeklyXp,
-    position: s.position,
-  });
-
-  return {
-    above: aboveStanding ? toRival(aboveStanding) : null,
-    below: belowStanding ? toRival(belowStanding) : null,
-    player: { position: playerStanding.position, score: playerStanding.weeklyXp },
-  };
 }
 
 /**
@@ -382,16 +190,4 @@ export async function processWeeklyReset(): Promise<WeeklyResetResult> {
 
   logger.info('league', 'Weekly league reset completed', result);
   return result;
-}
-
-/**
- * Calculate rewards based on tier and final position
- */
-export function getLeagueRewards(tier: LeagueTier, position: number): LeagueRewards {
-  const multiplier = TIER_COIN_MULTIPLIER[tier];
-  const rawCoins = BASE_REWARDS.FIRST_PLACE_COINS * Math.pow(BASE_REWARDS.POSITION_DECAY, position - 1);
-  const coins = Math.max(BASE_REWARDS.MIN_COINS, Math.round(rawCoins * multiplier));
-  const xp = coins * BASE_REWARDS.XP_PER_COIN;
-
-  return { coins, xp };
 }

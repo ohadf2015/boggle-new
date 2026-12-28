@@ -321,24 +321,3 @@ export async function uploadBoardCoverImage(
 
   return publicUrl;
 }
-
-export async function getBoardLeaderboard(
-  boardId: string,
-  limit: number
-): Promise<BoardPlayResult[]> {
-  const supabase = requireSupabase();
-
-  const { data, error } = await supabase
-    .from('community_board_plays')
-    .select('*')
-    .eq('board_id', boardId)
-    .order('score', { ascending: false })
-    .limit(limit);
-
-  if (error) {
-    logger.error('UGC', `getBoardLeaderboard error: ${error.message}`);
-    throw new Error(`Failed to fetch leaderboard: ${error.message}`);
-  }
-
-  return (data ?? []) as BoardPlayResult[];
-}

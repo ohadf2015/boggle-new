@@ -93,14 +93,6 @@ export async function registerCronJob(
 }
 
 /**
- * Manually trigger a job (e.g., from admin dashboard).
- */
-export async function triggerJob(name: string, data?: Record<string, unknown>): Promise<Job | null> {
-  if (!cronQueue) return null;
-  return cronQueue.add(name, data ?? {});
-}
-
-/**
  * Register all cron jobs from the cron scheduler.
  * Mirrors the jobs in cronScheduler.ts but using BullMQ repeatable jobs.
  */

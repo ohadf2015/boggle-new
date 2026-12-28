@@ -23,17 +23,11 @@ interface CoalesceStats {
   actualFetches: number;
 }
 
-interface CoalesceStatsResult extends CoalesceStats {
-  pendingRequests: number;
-  coalescingRatio: string;
-}
-
 interface CoalesceOptions {
   maxWaitMs?: number;
 }
 
 type FetchFunction<T> = () => Promise<T>;
-type CoalescerFunction<T> = (keySuffix: string, fetchFn: FetchFunction<T>, options?: CoalesceOptions) => Promise<T>;
 
 // ==========================================
 // State
@@ -99,61 +93,4 @@ export async function coalesce<T>(key: string, fetchFn: FetchFunction<T>, _optio
   return fetchPromise;
 }
 
-/**
- * Coalesce with timeout - useful for requests that might hang
- */
-export async function coalesceWithTimeout<T>(key: string, fetchFn: FetchFunction<T>, timeoutMs: number = 5000): Promise<T> {
-  const timeoutPromise = new Promise<never>((_resolve, reject) => {
-    setTimeout(() => reject(new Error(`Request timeout for key: ${key}`)), timeoutMs);
-  });
-
-  return Promise.race([
-    coalesce(key, fetchFn),
-    timeoutPromise
-  ]);
-}
-
-/**
- * Get coalescing statistics
- */
-export function getStats(): CoalesceStatsResult {
-  return {
-    ...stats,
-    pendingRequests: pendingRequests.size,
-    coalescingRatio: stats.totalRequests > 0
-      ? (stats.coalescedRequests / stats.totalRequests * 100).toFixed(2) + '%'
-      : '0%'
-  };
-}
-
-/**
- * Reset statistics (for testing)
- */
-export function resetStats(): void {
-  stats.totalRequests = 0;
-  stats.coalescedRequests = 0;
-  stats.actualFetches = 0;
-}
-
-/**
- * Clear all pending requests (for shutdown)
- */
-export function clearPending(): void {
-  pendingRequests.clear();
-}
-
-/**
- * Create a coalescing wrapper for a specific key pattern
- *
- * @example
- * const leaderboardCoalesce = createCoalescer('leaderboard');
- * const result = await leaderboardCoalesce('top100', () => fetchTop100());
- */
-export function createCoalescer<T>(keyPrefix: string): CoalescerFunction<T> {
-  return (keySuffix: string, fetchFn: FetchFunction<T>, options: CoalesceOptions = {}): Promise<T> => {
-    const fullKey = `${keyPrefix}:${keySuffix}`;
-    return coalesce(fullKey, fetchFn, options);
-  };
-}
-
-export type { CoalesceStats, CoalesceStatsResult, CoalesceOptions, FetchFunction, CoalescerFunction };
+export type { CoalesceStats, CoalesceOptions, FetchFunction };
