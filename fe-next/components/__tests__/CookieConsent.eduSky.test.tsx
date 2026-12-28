@@ -22,7 +22,7 @@ vi.stubGlobal('cancelIdleCallback', () => {});
 
 import CookieConsent from '../CookieConsent';
 
-// `edu-sky:` compiles to `html:has([data-edu-theme='sky']) &`, so these classes
+// `edu-sky:` compiles to `html[data-edu-sky] &`, so these classes
 // only apply on classroom sky pages; the navy defaults stay for everything else.
 describe('CookieConsent on a classroom sky page', () => {
   it('turns the bar cream with a black outline and black ink, keeping navy as the default', () => {

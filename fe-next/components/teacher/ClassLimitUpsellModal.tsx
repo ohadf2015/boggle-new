@@ -31,6 +31,7 @@ import { BarChart3, School, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NbDialogBody, NbDialogContent, NbDialogFooter, NbDialogHeader } from '@/components/teacher/nb/NbDialog';
 import { NB_BLOCK, NB_LINK, NB_PANEL, NB_PRIMARY, NB_SECONDARY, NB_STICKER } from '@/components/teacher/nb/nbStyles';
+import { EduSkyRoot } from '@/components/education/EduSkyRoot';
 
 export { TEACHER_PRO_UPSELL_HERO };
 
@@ -209,6 +210,7 @@ export default function ClassLimitUpsellModal({
         data-testid="teacher-pro-upsell"
         className="bg-edu-surface text-edu-ink"
       >
+        <EduSkyRoot />
         <NbDialogHeader
           color="cyan"
           icon={<Zap className="size-6" strokeWidth={3} aria-hidden="true" />}
