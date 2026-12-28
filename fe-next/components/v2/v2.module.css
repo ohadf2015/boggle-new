@@ -381,6 +381,12 @@ button.gift svg { animation: wiggle 2.4s infinite; }
 .dayNext a:last-child:not(:first-child) { text-decoration: underline; }
 .dayNext .big { display: grid; place-items: center; }
 .dayNext .big small { font: 600 14px/1.2 var(--v2-text); }
+/* The site's own sign-up card: the room's button ink is unreadable on it. */
+.dayAsk { width: 100%; max-width: 420px; text-align: start; }
+.root .dayAsk button { color: var(--cyan); }
+/* With the card in, the score and the next game stay on screen and the rest of the panel scrolls under the title. */
+.panel:has(.dayAsk) { max-height: calc(100dvh - 128px - var(--combined-safe-area-top, env(safe-area-inset-top, 0px))); overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; }
+.panel:has(.dayAsk) > :is(.dayBoard, .rate) { order: 1; }
 .dayStreak { display: flex; align-items: center; gap: 7px; font: 700 19px/1.1 var(--v2-display); color: var(--yellow); }
 .place .weekBest { font-weight: 700; color: var(--ink); }
 

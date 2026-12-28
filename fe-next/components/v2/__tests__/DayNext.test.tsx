@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const h = vi.hoisted(() => ({
   user: null as { id: string } | null,
   status: {} as Record<string, unknown>,
+  askDue: false,
   track: vi.fn(),
   refresh: vi.fn(async () => {}),
 }));
@@ -11,6 +12,10 @@ vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: h.user }) }))
 vi.mock('@/contexts/LanguageContext', () => ({ useLanguage: () => ({ t: (k: string) => k, language: 'en' }) }));
 vi.mock('@/hooks/useDailyPlayedStatus', () => ({ useDailyPlayedStatus: () => ({ ...h.status, refresh: h.refresh }) }));
 vi.mock('@/utils/growthTracking', () => ({ trackGrowthEvent: h.track }));
+vi.mock('@/components/daily/results/DailyGuestAsk', () => ({
+  useDailyGuestAskDue: () => h.askDue,
+  DailyGuestAsk: ({ counted }: { counted: boolean }) => <div data-testid="guest-ask" data-counted={counted} />,
+}));
 vi.mock('@/components/streak/StreakFlame', () => ({ StreakFlame: () => <i data-testid="flame" /> }));
 
 import { DayNext } from '../hud/DayNext';
@@ -19,7 +24,7 @@ const day = (today: Record<string, boolean> = {}, streak = 5, loading = false) =
   h.status = { loading, streak: { current: streak, longest: streak }, today: { wordHunt: false, wordWheel: false, connections: false, wordTower: false, ...today } };
 };
 
-beforeEach(() => { h.user = null; h.track.mockClear(); day(); });
+beforeEach(() => { h.user = null; h.askDue = false; h.track.mockClear(); day(); });
 afterEach(cleanup);
 
 describe('after today\'s Blast 3D', () => {
@@ -50,5 +55,18 @@ describe('after today\'s Blast 3D', () => {
     render(<DayNext locale="en" />);
     expect(screen.queryByTestId('flame')).toBeNull();
     expect(screen.queryByRole('link', { name: /^Next/ })).toBeNull();
+  });
+
+  it('asks a guest to sign up once, right under the next game', () => {
+    h.askDue = true;
+    render(<DayNext locale="he" />);
+    const ask = screen.getByTestId('guest-ask');
+    expect(ask.getAttribute('data-counted')).toBe('true');
+    expect(ask.parentElement!.previousElementSibling).toBe(screen.getByRole('link', { name: /^Next/ }));
+  });
+
+  it('asks nothing when the ask is not due', () => {
+    render(<DayNext locale="en" />);
+    expect(screen.queryByTestId('guest-ask')).toBeNull();
   });
 });

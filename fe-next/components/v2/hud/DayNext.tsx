@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { markDailyHandoff } from '@/components/daily/flow/dailyHandoff';
 import { finishingClearsDay, prizeToPop } from '@/components/daily/prize/prizeEligibility';
+import { DailyGuestAsk, useDailyGuestAskDue } from '@/components/daily/results/DailyGuestAsk';
 import { StreakFlame } from '@/components/streak/StreakFlame';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -20,6 +21,7 @@ export function DayNext({ locale }: { locale: string }) {
   const { t: site } = useLanguage();
   const { user } = useAuth();
   const played = useDailyPlayedStatus();
+  const askDue = useDailyGuestAskDue();
   const { refresh } = played;
   useEffect(() => {
     void refresh();
@@ -42,6 +44,7 @@ export function DayNext({ locale }: { locale: string }) {
           {!!user && finishingClearsDay(state, next.id) && <small>{site('daily.dayPrize.oneToGo')}</small>}
         </a>
       )}
+      {askDue && <div className={css.dayAsk}><DailyGuestAsk counted /></div>}
       {chest && <a className={css.big} href={hub} onClick={() => went('daily_chest')}>{site('daily.dayPrize.hubReady')}</a>}
       {!chest && <a className={next ? css.link : css.big} href={hub}>{t.daily.back}</a>}
     </div>
