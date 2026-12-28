@@ -16,6 +16,12 @@ const facts = (v: RoomView) => ({
   gameCode: v.code,
 });
 
+/** How far a run got: this is where people give up, or not. */
+const climb = (v: RoomView) => {
+  const run = v.blast?.run;
+  return run ? { wave: run.wave, waves: run.waves, stars: run.stars.reduce((a, b) => a + b, 0), won: run.state === 'won' } : {};
+};
+
 /** Tells our statistics when a game starts, ends, or is left in the middle. */
 export function usePlayLog(view: RoomView | null): void {
   const on = useRef<{ id: string; at: number; last: RoomView } | null>(null);
@@ -35,13 +41,13 @@ export function usePlayLog(view: RoomView | null): void {
     const mine = view.seats.find((s) => s.id === view.you)?.score ?? 0;
     const place = 1 + view.seats.filter((s) => s.score > mine).length;
     const done = view.phase.name === 'finale' && view.code === game.last.code;
-    trackGameEnd(MODE, mine, 0, done, Math.round((view.phase.startedAt - game.at) / 1000), { ...facts(done ? view : game.last), roundId: game.id, place, isWinner: done && place === 1 && mine > 0 && !view.daily });
+    trackGameEnd(MODE, mine, 0, done, Math.round((view.phase.startedAt - game.at) / 1000), { ...facts(done ? view : game.last), ...climb(done ? view : game.last), roundId: game.id, place, isWinner: done && place === 1 && mine > 0 && !view.daily });
   }, [view]);
   useEffect(() => () => {
     const game = on.current;
     on.current = null;
     if (!game) return;
     const mine = game.last.seats.find((s) => s.id === game.last.you)?.score ?? 0;
-    trackGameEnd(MODE, mine, 0, false, Math.max(0, Math.round((game.last.now - game.at) / 1000)) || 0, { ...facts(game.last), roundId: game.id });
+    trackGameEnd(MODE, mine, 0, false, Math.max(0, Math.round((game.last.now - game.at) / 1000)) || 0, { ...facts(game.last), ...climb(game.last), roundId: game.id });
   }, []);
 }
