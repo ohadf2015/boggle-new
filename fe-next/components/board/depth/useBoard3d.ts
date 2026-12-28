@@ -23,6 +23,14 @@ function readOverride(): boolean | null {
   }
 }
 
+interface Device {
+  weak: boolean;
+  override: boolean | null;
+}
+
+/** Until the phone has been looked at: today's board, as the server renders it. */
+const UNREAD: Device = { weak: true, override: null };
+
 export interface UseBoard3dInput {
   /** Room code; empty for a solo board, which only the override can turn 3D. */
   gameCode: string;
@@ -37,23 +45,23 @@ export interface UseBoard3dInput {
 export function useBoard3d({ gameCode, eligible, live }: UseBoard3dInput): Board3dView {
   const share = usePostHogFlag<string>(BOARD_3D_FLAG, 'off');
   const reduced = useShouldReduceMotion();
-  const [device, setDevice] = useState<{ weak: boolean; override: boolean | null }>({ weak: true, override: null });
-  // Between rounds only: `live` in the deps re-reads the measured frame rate for the next one.
+  const [device, setDevice] = useState<Device | null>(null);
+  // Read on mount (which may be mid-round, on a rejoin), then again between rounds: by then the frame rate is known.
   useEffect(() => {
-    if (!live) setDevice({ weak: lowEndMotion() || getRuntimeDowngrade(), override: readOverride() });
+    setDevice((was) => (was && live ? was : { weak: lowEndMotion() || getRuntimeDowngrade(), override: readOverride() }));
   }, [live]);
 
-  const next = decideBoard3d({ share, gameCode, eligible, reduced, ...device });
+  const next = decideBoard3d({ share, gameCode, eligible, reduced, ...(device ?? UNREAD) });
   const held = useRef<Board3dDecision | null>(null);
-  if (!live) held.current = null;
+  if (!live || !device) held.current = null;
   else held.current ??= next;
   const decision = held.current ?? next;
 
   const { arm, shown, why } = decision;
   useEffect(() => {
-    if (!live || !arm) return;
+    if (!live || !device || !arm) return;
     trackGrowthEvent('classic_board_round', { gameCode, arm, shown, why, slow: getRuntimeDowngrade() });
-  }, [live, arm, shown, why, gameCode]);
+  }, [live, device, arm, shown, why, gameCode]);
 
   const on = shown === '3d';
   return useMemo(() => ({ on, live: on && live }), [on, live]);

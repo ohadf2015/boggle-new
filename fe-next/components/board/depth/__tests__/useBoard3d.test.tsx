@@ -42,6 +42,13 @@ describe('useBoard3d', () => {
     expect(result.current.on).toBe(true);
   });
 
+  it('gives a player who rejoins mid-round the room\'s board, recorded once', () => {
+    const { result } = run({ live: true });
+    expect(result.current).toEqual({ on: true, live: true });
+    expect(h.track).toHaveBeenCalledTimes(1);
+    expect(h.track.mock.calls[0][1]).toMatchObject({ shown: '3d', why: 'arm' });
+  });
+
   it('goes back to the flat board on a phone that turned out to be slow', () => {
     h.slow = true;
     expect(run().result.current.on).toBe(false);
