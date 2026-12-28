@@ -11471,6 +11471,9 @@ const es = {
 "newcomerTip": "¿Primera vez? Empieza con {mode}. Te lleva unos 2 minutos.",
 "dismissTip": "Entendido",
 "bonusTag": "Extra",
+"newTag": "Nuevo",
+"blast3d": { "title": "Blast 3D", "desc": "Desliza palabras, vuela la torre y vence a dos jefes" },
+"moreToday": { "title": "Más juegos para hoy", "line": "Un intento en cada uno. No los necesitas para completar el día." },
 "play": "Jugar",
 "timed": "Contrarreloj",
 "noTimer": "Sin reloj",
@@ -20849,6 +20852,7 @@ const es = {
         "title": "Potencia Mental",
         "desc": "Completa un entreno cerebral"
       },
+      "play_blast3d": { "title": "Hora de explotar", "desc": "Juega al Blast 3D de hoy" },
       "play_wordhunt": {
         "title": "¡A Cazar!",
         "desc": "Juega la Caza de Palabras diaria"

@@ -156,3 +156,12 @@ describe('people whose language has no word list yet', () => {
     await until(/se juega en inglés/);
   });
 });
+
+describe('a daily that cannot be reached', () => {
+  const dead: Dial = () => ({ hello: async () => ({ ok: false, why: 'gone' }), act: async () => ({ ok: false, why: 'gone' }), leave: () => {}, close: () => {} });
+  it.each([['run', '/en/daily/word-hunt'], ['rarest', undefined]] as const)('%s offers Word Hunt only in place of Blast 3D', async (daily, href) => {
+    render(<V2App locale="en" code="" daily={daily} dial={dead} onExit={() => {}} />);
+    await until("We can't reach the game");
+    expect(screen.queryByRole('link', { name: 'Play Word Hunt instead' })?.getAttribute('href')).toBe(href);
+  });
+});

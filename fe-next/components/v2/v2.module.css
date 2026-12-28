@@ -378,5 +378,9 @@ button.gift svg { animation: wiggle 2.4s infinite; }
 .dayBoard b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dayNext { display: grid; justify-items: center; gap: 6px; width: 100%; }
 .dayNext a { font-family: var(--v2-display); font-weight: 600; text-align: center; text-decoration: none; }
-.dayNext a:last-child { text-decoration: underline; }
+.dayNext a:last-child:not(:first-child) { text-decoration: underline; }
+.dayNext .big { display: grid; place-items: center; }
+.dayNext .big small { font: 600 14px/1.2 var(--v2-text); }
+.dayStreak { display: flex; align-items: center; gap: 7px; font: 700 19px/1.1 var(--v2-display); color: var(--yellow); }
+.place .weekBest { font-weight: 700; color: var(--ink); }
 

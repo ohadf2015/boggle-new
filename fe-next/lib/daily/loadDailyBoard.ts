@@ -19,6 +19,8 @@ const IDENTITY = 'player_id, guest_fingerprint, display_name, language';
    identity, so rows could not be attributed to a player. */
 const SOURCES: Array<{ mode: MergeInput['mode']; table: string; metric: string; columns: string; doneAt: string }> = [
   { mode: 'word-hunt', table: 'daily_word_hunt_leaderboard', metric: 'efficiency_score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, country_code, completed_at, efficiency_score` },
+  // Blast 3D fills the same place in the day: a player with both keeps the better one.
+  { mode: 'word-hunt', table: 'daily_blast_leaderboard', metric: 'points', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, country_code, completed_at, points` },
   { mode: 'word-wheel', table: 'daily_word_wheel_leaderboard', metric: 'score', doneAt: 'completed_at', columns: `${IDENTITY}, custom_avatar, country_code, completed_at, score` },
   { mode: 'connections', table: 'connections_daily_scores', metric: 'score', doneAt: 'updated_at', columns: `${IDENTITY}, updated_at, score` },
 ];

@@ -16,6 +16,17 @@ export interface DailyEntry {
   waves?: number;
   stars?: number[];
 }
+/** Whose streak and quests a finished daily counts for. An account wins over the phone's guest id. */
+export interface DailyOwner {
+  user?: string | null;
+  guest?: string | null;
+}
+/** Everything a finished daily is worth outside the game. */
+export interface DailyResult extends DailyEntry {
+  words: number;
+  longest: number;
+  won: boolean;
+}
 export type DailyStanding = Pick<DailyView, 'mine' | 'of' | 'top'>;
 
 /** Where the scores live. `key` is the player's own and never leaves the server. */

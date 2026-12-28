@@ -5,7 +5,8 @@ import { m } from 'framer-motion';
 import { Crown, Eye, CalendarDays } from 'lucide-react';
 import { getCountryFlag } from '@/shared/utils';
 import { LANGUAGE_CONFIG } from '@/lib/languageConfig';
-import { DAILY_MODES } from '@/lib/dailyModes';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { dailyModesFor } from '@/lib/dailyModes';
 import type { Language } from '@/types';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 import Avatar from '@/components/Avatar';
@@ -229,11 +230,12 @@ function RowShell({
 
 /** One dot + points per played mode (combined board). */
 function ModeBreakdown({ p, t }: { p: DailyParticipant; t: T }) {
+  const { language } = useLanguage();
   const played = p.played_modes ?? [];
   if (played.length < 2) return null;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 text-[10px] sm:text-xs text-neo-white/60 font-medium tabular-nums">
-      {DAILY_MODES.filter((mode) => played.includes(mode.id)).map((mode) => (
+      {dailyModesFor(language).filter((mode) => played.includes(mode.id)).map((mode) => (
         <span key={mode.id} className="inline-flex items-center gap-1" title={t(mode.titleKey)}>
           <span aria-hidden className={`w-1.5 h-1.5 rounded-full ${MODE_DOT[mode.id]}`} />
           {p.by_mode?.[mode.id] ?? 0}

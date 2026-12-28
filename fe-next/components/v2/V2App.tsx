@@ -1,9 +1,10 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { blastIsDaily } from '@/lib/dailyModes';
 import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
 import type { DailyGame, GameId, V2Lang } from '@/shared/v2/types';
-import { DailyFinale, DailyHead, DailyPanel } from './hud/Daily';
+import { DailyFinale, DailyHead, DailyPanel, dailyName } from './hud/Daily';
 import { Dress } from './hud/Dress';
 import { BlastPad } from './hud/Blast';
 import { FindPad, OnlyHead } from './hud/Classic';
@@ -108,6 +109,12 @@ function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: 
     if (view && stageState === 'on') stage.current?.sync(view, clock() - view.phase.startedAt);
   }, [view, stageState, clock]);
   useEffect(() => onFx((f, me) => stage.current?.fx(f, me)), [onFx]);
+
+  // Word Hunt fills the same place in the day: nobody loses the streak to a phone without 3D or a network that blocks the game.
+  const instead = daily === 'run' && blastIsDaily(locale) ? { href: `/${locale}/daily/word-hunt`, label: t.daily.hunt } : null;
+  useEffect(() => {
+    if (stageState === 'off' && daily === 'run' && view?.daily && view.daily.state !== 'loading' && !view.daily.mine && blastIsDaily(locale)) window.location.replace(`/${locale}/daily/word-hunt`);
+  }, [stageState, daily, view, locale]);
 
   const onBeat = useCallback((b: Beat, r: Reveal, late: boolean) => stage.current?.beat(b, r, late), []);
   const show = useReveal(view, clock, onBeat);
@@ -245,7 +252,7 @@ function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: 
         <div className={css.bar}>
           <button type="button" className={css.ico} aria-label={t.exit} onClick={() => { void sfx.del(); onExit(); }}><Icon name="back" /></button>
           {run ? !run.offer && <Trail waves={run.waves} wave={run.wave} stars={run.stars} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
-            view?.daily ? <span className={css.dayName}>{phase !== 'finale' && fill(t.daily.title, { game: t.games[view.daily.game] })}</span> : view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
+            view?.daily ? <span className={css.dayName}>{phase !== 'finale' && dailyName(t, view.daily.game)}</span> : view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
           )}
           <button type="button" className={css.ico} aria-label={quiet ? t.soundOn : t.soundOff} aria-pressed={quiet} onClick={() => { setMuted(!quiet); setQuiet(!quiet); }}><Icon name={quiet ? 'mute' : 'sound'} /></button>
         </div>
@@ -284,8 +291,8 @@ function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: 
       {toast && <p className={css.toast} role="status">{toast}</p>}
       {status === 'joining' && !view && <div className={css.wait} role="status">{t.loading}</div>}
       {status === 'lost' && <div className={css.wait} role="status"><b>{t.lost}</b>{t.lostHint}</div>}
-      {status === 'busy' && <Blocker title={t.busy} text={t.busyHint} action={t.retry} onAction={room.retry} />}
-      {status === 'stuck' && <Blocker title={t.stuck} text={t.stuckHint} action={t.retry} onAction={room.retry} />}
+      {status === 'busy' && <Blocker title={t.busy} text={t.busyHint} action={t.retry} onAction={room.retry} link={instead} />}
+      {status === 'stuck' && <Blocker title={t.stuck} text={t.stuckHint} action={t.retry} onAction={room.retry} link={instead} />}
       {status === 'full' && <Blocker title={t.full} text={t.fullHint} action={t.newRoom} onAction={() => void room.goTo('')} />}
       {status === 'moved' && <Blocker title={t.moved} action={t.playHere} onAction={() => void room.goTo(view?.code ?? '')} />}
     </div>
@@ -300,12 +307,13 @@ function Countdown({ endsAt, clock }: { endsAt: number | null; clock: () => numb
   return n !== null && n > 0 && n <= 3 ? <div key={n} className={css.number} role="status">{n}</div> : null;
 }
 
-function Blocker({ title, text, action, onAction }: { title: string; text?: string; action: string; onAction: () => void }) {
+function Blocker({ title, text, action, onAction, link }: { title: string; text?: string; action: string; onAction: () => void; link?: { href: string; label: string } | null }) {
   return (
     <div className={css.block} role="alertdialog" aria-label={title}>
       <h1>{title}</h1>
       {text && <p>{text}</p>}
       <button type="button" className={css.big} onClick={onAction}>{action}</button>
+      {link && <a className={css.link} href={link.href}>{link.label}</a>}
     </div>
   );
 }

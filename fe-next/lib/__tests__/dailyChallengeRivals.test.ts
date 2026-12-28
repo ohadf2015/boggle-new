@@ -51,7 +51,7 @@ beforeEach(() => {
   mockFrom.mockImplementation((table: string) => {
     if (table === 'leaderboard') return makeBuilder(leaderboardResult);
     if (table === 'daily_puzzle_attempts') return makeBuilder(puzzleAttemptsResult);
-    if (table === 'daily_word_hunt_attempts') return makeBuilder(wordHuntAttemptsResult);
+    if (table === 'daily_main_plays') return makeBuilder(wordHuntAttemptsResult);
     return makeBuilder({ data: [], error: null });
   });
 });

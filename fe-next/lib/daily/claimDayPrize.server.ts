@@ -10,7 +10,7 @@ import type { ChestDropSource } from '@/lib/avatar/chestDrops'
 import { levelBeforeGrant } from '@/shared/xp/levelCurve'
 
 /** Attempt tables per daily mode, the same ones /api/daily/status reads. */
-const HUNT = { table: 'daily_word_hunt_attempts', catchupFlag: true }
+const HUNT = { table: 'daily_main_plays', catchupFlag: true }
 const WHEEL = { table: 'daily_word_wheel_attempts', catchupFlag: true }
 const CONNECTIONS = { table: 'connections_daily_scores', catchupFlag: false }
 

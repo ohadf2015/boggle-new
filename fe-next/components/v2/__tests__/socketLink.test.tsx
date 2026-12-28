@@ -23,6 +23,11 @@ describe('the live line', () => {
     expect(fake.dialled).toMatchObject({ options: { forceNew: true } });
   });
 
+  it('still gets through where web sockets are blocked', () => {
+    dialServer('device', events()).close();
+    expect(fake.dialled).toMatchObject({ options: { transports: ['websocket', 'polling'], tryAllTransports: true } });
+  });
+
   it('tells a closed door from a bad network', () => {
     const on = events();
     const link = dialServer('device', on);

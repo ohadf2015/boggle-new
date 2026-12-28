@@ -109,6 +109,7 @@ function resetMock() {
 function stubEmptyStreakTables() {
   h.resolvers['daily_puzzle_attempts'] = () => ({ data: [], error: null });
   h.resolvers['daily_word_hunt_attempts'] = () => ({ data: [], error: null });
+  h.resolvers['daily_main_plays'] = () => ({ data: [], error: null });
   h.resolvers['daily_word_wheel_attempts'] = () => ({ data: [], error: null });
 }
 
@@ -148,32 +149,28 @@ describe('GET /check-played includes a guest streak', () => {
     resetMock();
     stubEmptyStreakTables();
 
-    // daily_word_hunt_attempts is queried twice in this flow: once for
-    // "does today's row exist" (select includes 'id'), once inside
-    // fetchDailyStreak for "every solved date ever" (select is 'puzzle_date').
-    // Branch on that to give each call its own shape.
-    h.resolvers['daily_word_hunt_attempts'] = (record) => {
-      if (record.select.includes('id')) {
-        return {
-          data: {
-            id: 'attempt-1',
-            solved: true,
-            attempts_used: 4,
-            efficiency_score: 80,
-            words_discovered: [],
-            life_remaining: 1,
-            target_word: 'WORD',
-            attempt_words: [],
-            completed_at: '2026-08-30T12:00:00.000Z',
-            clue_tokens_earned: 0,
-            clue_tokens_spent: 0,
-            hints_unlocked: 0,
-          },
-          error: null,
-        };
-      }
-      return { data: [{ puzzle_date: '2026-08-30' }, { puzzle_date: '2026-08-29' }, { puzzle_date: '2026-08-28' }], error: null };
-    };
+    h.resolvers['daily_word_hunt_attempts'] = () => ({
+      data: {
+        id: 'attempt-1',
+        solved: true,
+        attempts_used: 4,
+        efficiency_score: 80,
+        words_discovered: [],
+        life_remaining: 1,
+        target_word: 'WORD',
+        attempt_words: [],
+        completed_at: '2026-08-30T12:00:00.000Z',
+        clue_tokens_earned: 0,
+        clue_tokens_spent: 0,
+        hints_unlocked: 0,
+      },
+      error: null,
+    });
+    // The streak reads the view that holds Word Hunt and Blast 3D together.
+    h.resolvers['daily_main_plays'] = () => ({
+      data: [{ puzzle_date: '2026-08-30' }, { puzzle_date: '2026-08-29' }, { puzzle_date: '2026-08-28' }],
+      error: null,
+    });
   });
 
   it('reads the guest_fingerprint identity and returns a real cross-mode streak, not a zeroed default', async () => {
@@ -185,8 +182,7 @@ describe('GET /check-played includes a guest streak', () => {
     expect(res.body.hasPlayed).toBe(true);
     expect(res.body.streak).toEqual({ currentStreak: 3 });
 
-    const huntQueries = tableQueries('daily_word_hunt_attempts');
-    const streakQuery = huntQueries.find((q) => !q.select.includes('id'));
+    const streakQuery = tableQueries('daily_main_plays')[0];
     expect(streakQuery?.eqs).toContainEqual(['guest_fingerprint', 'guest-abc']);
   });
 });
@@ -203,7 +199,7 @@ describe('GET /streak', () => {
   });
 
   it('reads a streak for a guest without any attempt row for today', async () => {
-    h.resolvers['daily_word_hunt_attempts'] = () => ({
+    h.resolvers['daily_main_plays'] = () => ({
       data: [{ puzzle_date: '2026-08-29' }, { puzzle_date: '2026-08-28' }],
       error: null,
     });
@@ -215,14 +211,14 @@ describe('GET /streak', () => {
     // played yesterday still counts as an active (grace) streak of 2.
     expect(res.body).toEqual({ currentStreak: 2, lastPlayedDate: '2026-08-29' });
 
-    const huntQuery = tableQueries('daily_word_hunt_attempts')[0];
+    const huntQuery = tableQueries('daily_main_plays')[0];
     expect(huntQuery.eqs).toContainEqual(['guest_fingerprint', 'guest-xyz']);
   });
 
   it('counts a catch-up replay of a missed day toward the streak (streak repair)', async () => {
-    h.resolvers['daily_word_hunt_attempts'] = () => ({ data: [], error: null });
+    h.resolvers['daily_main_plays'] = () => ({ data: [], error: null });
     await request(app()).get('/streak').query({ guestFingerprint: 'guest-xyz' });
-    const huntQuery = tableQueries('daily_word_hunt_attempts')[0];
+    const huntQuery = tableQueries('daily_main_plays')[0];
     // Solved hunts count whether played live or caught up inside the window.
     expect(huntQuery.eqs).toContainEqual(['solved', true]);
     expect(huntQuery.eqs).not.toContainEqual(['is_catchup', false]);

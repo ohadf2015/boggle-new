@@ -82,7 +82,7 @@ describe('readHolidayTable', () => {
         { id: 'u1', display_name: 'Noa', username: null },
         { id: 'u2', display_name: 'Player_ab12cd', username: null },
       ],
-      daily_word_hunt_attempts: [
+      daily_main_plays: [
         { player_id: 'u1', puzzle_date: '2026-12-05', efficiency_score: 500 },
         { player_id: 'u2', puzzle_date: '2026-12-05', efficiency_score: 400 },
         { player_id: 'u2', puzzle_date: '2026-12-06', efficiency_score: 100 },

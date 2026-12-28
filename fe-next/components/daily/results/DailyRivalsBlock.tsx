@@ -13,7 +13,7 @@ import { getWithAuth } from '@/utils/authFetch';
 import { getGuestFingerprint } from '@/utils/dailyChallenge/guestPlayer';
 import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import { getOrCreateStoredCustomAvatar } from '@/utils/profileStorage';
-import { DAILY_MODES, dailyModeHref, pickUnplayedModes, playStateFromToday, type DailyModeId } from '@/lib/dailyModes';
+import { dailyModeEvent, dailyModeHref, dailyModesFor, pickUnplayedModes, playStateFromToday, type DailyModeId } from '@/lib/dailyModes';
 import { rivalAction } from '@/lib/daily/rivalAction';
 import { markDailyHandoff } from '@/components/daily/flow/dailyHandoff';
 import type { DailyRivals } from '@/lib/daily/dailyRivals';
@@ -129,7 +129,7 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
 
   const next = played.loading ? undefined : pickUnplayedModes(playStateFromToday(played.today), justFinished)[0] ?? null;
   const action = rivalAction({ chasing, gap: closest.gap, next });
-  const linkMode = action ? DAILY_MODES.find((m) => m.id === action.mode) : undefined;
+  const linkMode = action ? dailyModesFor(language).find((m) => m.id === action.mode) : undefined;
   const actionLabel = linkMode ? t('daily.rivalsPassIn', { game: t(linkMode.titleKey) }) : null;
 
   const gapChip = closest.tied
@@ -180,7 +180,7 @@ export function DailyRivalsBlock({ justFinished }: { justFinished: DailyModeId }
           onClick={() => {
             markDailyHandoff(linkMode.id);
             trackGrowthEvent('cross_promo_click', {
-              target: linkMode.id,
+              target: dailyModeEvent(linkMode),
               source: `${justFinished}_results`,
               placement: 'daily_rivals_beat',
               language,

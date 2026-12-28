@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { m } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDailyPlayedStatus } from '@/hooks/useDailyPlayedStatus';
-import { DAILY_MODES, dailyModeHref, pickNextUnplayedMode, playStateFromToday, type DailyModeId } from '@/lib/dailyModes';
+import { DAILY_MODES, dailyModeHref, dailyModesFor, pickNextUnplayedMode, playStateFromToday, type DailyModeId } from '@/lib/dailyModes';
 import { cn } from '@/lib/utils';
 import { consumeDailyHandoff, markDailyHandoff } from './dailyHandoff';
 import { DailyStepBanner } from './DailyStepBanner';
@@ -85,7 +85,7 @@ export function DailyFlowChrome({ modeId, intro = true, introDeferred = false, b
   const hubHref = `/${language}/daily`;
   // Skip = next quest still open today (never a finished one); hub once the day is clear.
   const nextId = pickNextUnplayedMode(playStateFromToday(played.today), modeId);
-  const nextMode = DAILY_MODES.find((md) => md.id === nextId);
+  const nextMode = dailyModesFor(language).find((md) => md.id === nextId);
   const skipHref = nextMode ? dailyModeHref(nextMode, language) : hubHref;
 
   return (

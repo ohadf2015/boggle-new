@@ -140,7 +140,7 @@ describe('pullHolidayCracker', () => {
         { table_id: 't1', user_id: 'u1', event_key: 'christmas-2026' },
         { table_id: 't1', user_id: 'u2', event_key: 'christmas-2026' },
       ],
-      daily_word_hunt_attempts: [{ player_id: 'u2', puzzle_date: '2026-12-15' }],
+      daily_main_plays: [{ player_id: 'u2', puzzle_date: '2026-12-15' }],
     });
     const r = await pullHolidayCracker({ supabase: db.supabase, userId: 'u1', puzzleDate: '2026-12-15', random: () => 0 });
     expect(r).toMatchObject({ status: 'pulled', joke: 1 });
@@ -161,7 +161,7 @@ describe('pullHolidayCracker', () => {
   it('Given an invited friend finished today, Then the cracker unlocks too', async () => {
     const db = christmasDb({
       holiday_rescues: [{ inviter_id: 'u1', friend_id: 'u3', event_key: 'christmas-2026', day_index: 0 }],
-      daily_word_hunt_attempts: [{ player_id: 'u3', puzzle_date: '2026-12-15' }],
+      daily_main_plays: [{ player_id: 'u3', puzzle_date: '2026-12-15' }],
     });
     expect((await pullHolidayCracker({ supabase: db.supabase, userId: 'u1', puzzleDate: '2026-12-15' })).status).toBe('pulled');
   });

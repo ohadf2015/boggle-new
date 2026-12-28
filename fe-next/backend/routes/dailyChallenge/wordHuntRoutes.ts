@@ -31,6 +31,7 @@ import {
 } from './utils';
 import { resolveDailyPlayer } from './resolveDailyPlayer';
 import { fetchDailyStreak } from './dailyStreak';
+import { settleDailyChest } from './settleDailyChest';
 import { grantDailyAchievements, wordHuntAuthRank } from './dailyAchievements';
 import { completeDailyQuestsForResult } from '../../modules/dailyMissionsManager';
 import { emptyQuestResult } from '../../../shared/dailyQuestPool';
@@ -39,20 +40,11 @@ import { wordHuntDailyBoard, wordHuntAlltimeBoard } from './wordHuntBoards';
 import { updateDailyProfileStats } from './profileStats';
 import { updateLeaderboardEntry } from '../../modules/supabase/leaderboard';
 import { leaderboardPointsForGame } from '../../modules/leaderboardScoring';
-import {
-  computeWeekProgress,
-  computeChestTierForCycle,
-  type HuntScoreRow,
-  type WheelScoreRow,
-  type PuzzleScoreRow,
-} from '../../../lib/daily/weeklyChest';
 import { updateQuestProgress } from '../../modules/weeklyQuestManager';
 import { shouldCreditDailyChallengeQuest } from '../../../lib/daily/questCredit';
 import { questLevelUpWithin, type QuestLevelUp } from '../../../lib/daily/questSeams';
 import { levelUpOf, mergeLevelUps } from '../../modules/xpGrant';
 import { isSubmittableDate } from '../../../utils/dailyChallenge/catchUp';
-import { freezeDateToBridge } from '../../../lib/daily/chestFreezeBridge';
-import { loadOwnedFreezes, spendFreezeOn } from '../../../lib/daily/streakExtras.server';
 import { holidayDailyForSubmit } from '../../../lib/holidays/dailySubmit.server';
 
 const router: Router = express.Router();
@@ -437,88 +429,7 @@ router.post('/submit', async (req: WordHuntSubmitRequest, res: Response): Promis
       Promise.all([dailyQuestLevelUp, weeklyQuestLevelUp]).then(([a, b]) => mergeLevelUps(a, b)),
     );
 
-    // Weekly chest hook — non-fatal
-    let chestReady = false
-    let chestTier: string | undefined
-    // Freeze-bridge signal — true only when a freeze was *newly consumed on
-    // this submit* (one-shot event for the "streak saved!" results moment).
-    let freezeBridged = false
-    let freezesRemaining: number | undefined
-    if (playerId) {
-      try {
-        const today = new Date().toISOString().split('T')[0]
-        // Only *completed* attempts count toward the streak — keep in sync with
-        // /api/daily/weekly-chest/status + claim.
-        // Catch-up plays are excluded (.eq is_catchup false) — they fill personal
-        // stats but must not bridge weekly-chest cycles (anti-farm).
-        const [puzzleRes, huntRes, wheelRes] = await Promise.all([
-          supabase.from('daily_puzzle_attempts').select('puzzle_date,score,time_seconds').eq('player_id', playerId).gt('word_count', 0),
-          supabase.from('daily_word_hunt_attempts').select('puzzle_date,efficiency_score').eq('player_id', playerId).eq('solved', true).eq('is_catchup', false),
-          supabase.from('daily_word_wheel_attempts').select('puzzle_date,score,time_seconds').eq('player_id', playerId).gt('word_count', 0).eq('is_catchup', false),
-        ])
-        const allDates = [
-          ...(puzzleRes.data ?? []).map((r: { puzzle_date: string }) => r.puzzle_date),
-          ...(huntRes.data ?? []).map((r: { puzzle_date: string }) => r.puzzle_date),
-          ...(wheelRes.data ?? []).map((r: { puzzle_date: string }) => r.puzzle_date),
-        ]
-
-        // Freeze bridge: a held freeze (earned, bought or gifted) can cover ONE missed daily so a nearly-complete
-        // chest cycle isn't cleared. Never on a catch-up submit. Frozen days then
-        // bridge continuity below but carry no score row, so they don't inflate
-        // the tier (computeChestTierForCycle filters scores by date).
-        let frozenDates: string[] = []
-        try {
-          const [{ data: freezeRows }, freezesAvailable] = await Promise.all([
-            supabase.from('daily_streak_freezes').select('frozen_date').eq('player_id', playerId),
-            loadOwnedFreezes(supabase, playerId),
-          ])
-          frozenDates = (freezeRows ?? []).map((r: { frozen_date: string }) => r.frozen_date)
-          if (!isCatchupRow) {
-            const bridgeDate = freezeDateToBridge(allDates, today, freezesAvailable)
-            if (bridgeDate && !frozenDates.includes(bridgeDate)) {
-              if (await spendFreezeOn(supabase, playerId, bridgeDate)) {
-                frozenDates.push(bridgeDate)
-                freezeBridged = true
-                freezesRemaining = Math.max(0, freezesAvailable - 1)
-                logger.info('API', `[WordHunt] freeze bridged missed daily ${bridgeDate} for ${playerId}`)
-              }
-            }
-          }
-        } catch (fe) {
-          logger.error('API', `[WordHunt] freeze bridge error: ${(fe as Error).message}`)
-        }
-
-        const progress = computeWeekProgress([...allDates, ...frozenDates], today)
-        if (progress.isClaimable) {
-          const { data: existing } = await supabase
-            .from('daily_weekly_chests').select('id').eq('player_id', playerId).eq('cycle_start', progress.cycleStart)
-          if (!existing?.length) {
-            const REWARDS = {
-              bronze: { coins: 150, badge_id: 'badge_weekly_bronze' },
-              silver: { coins: 300, badge_id: 'badge_weekly_silver' },
-              gold:   { coins: 600, badge_id: 'badge_weekly_gold' },
-            } as const
-            // All three modes + the consistency floor decide the tier — keep in
-            // sync with /api/daily/weekly-chest/status + claim.
-            const { weekScore, tier } = computeChestTierForCycle(
-              progress.completedDates,
-              (huntRes.data ?? []) as HuntScoreRow[],
-              (wheelRes.data ?? []) as WheelScoreRow[],
-              (puzzleRes.data ?? []) as PuzzleScoreRow[],
-            )
-            await supabase.from('daily_weekly_chests').insert({
-              player_id: playerId, cycle_start: progress.cycleStart,
-              cycle_number: progress.cycleNumber, tier,
-              contents: { ...REWARDS[tier], week_score: weekScore },
-            })
-            chestReady = true
-            chestTier = tier
-          }
-        }
-      } catch (e) {
-        logger.error('API', `[WordHunt] weekly chest hook error: ${(e as Error).message}`)
-      }
-    }
+    const { chestReady, chestTier, freezeBridged, freezesRemaining } = await settleDailyChest(supabase, playerId, { isCatchup: isCatchupRow, source: 'WordHunt' });
 
     const holiday = await holidayDailyForSubmit({
       supabase, playerId, holiday: (req.body as { holiday?: unknown }).holiday, puzzleDate, language, wordsDiscovered, attemptWords, isCatchup: isCatchupRow,

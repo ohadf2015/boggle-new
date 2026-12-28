@@ -1,11 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { DAILY_GAMES, type DailyView, type RoomView } from '@/shared/v2/types';
-import { fill, useStrings } from '../strings';
+import { blastIsDaily } from '@/lib/dailyModes';
+import { updateDailyStreak } from '@/utils/dailyChallenge/streaks';
+import { DAILY_GAMES, type DailyGame, type DailyView, type RoomView } from '@/shared/v2/types';
+import { fill, useStrings, type V2Strings } from '../strings';
 import { sfx } from '../sound';
 import type { RoomApi } from '../useRoom';
-import { markDaily } from '../dailyMark';
+import { isWeekBest, markDaily } from '../dailyMark';
 import css from '../v2.module.css';
+import { DayNext } from './DayNext';
 import { HowTo } from './HowTo';
 import { Icon } from './icons';
 import { Rate } from './Rate';
@@ -14,6 +17,9 @@ import { bestOf } from './summary';
 import { useKeys } from './useKeys';
 
 interface Props { view: RoomView; locale: string }
+
+/** Blast Run is called Blast 3D as a daily. */
+export const dailyName = (t: V2Strings, game: DailyGame): string => (game === 'run' ? t.daily.blast : fill(t.daily.title, { game: t.games[game] }));
 
 /** Before the one try that counts, and what is left of the day after it. */
 export function DailyPanel({ view, room, locale, onDress }: Props & { room: RoomApi; onDress: () => void }) {
@@ -67,7 +73,16 @@ export function DailyFinale({ view, locale, onShare }: Props & { onShare: () => 
 function Mine({ daily }: { daily: DailyView }) {
   const t = useStrings();
   const { mine, day, game } = daily;
-  useEffect(() => { if (mine) markDaily(day, game); }, [mine, day, game]);
+  const score = mine?.score;
+  const [best, setBest] = useState(false);
+  useEffect(() => {
+    if (score === undefined) return;
+    markDaily(day, game);
+    if (game !== 'run') return;
+    // The device's own streak, for guests; an account's is counted on the server.
+    updateDailyStreak(day);
+    setBest(isWeekBest(day, score));
+  }, [score, day, game]);
   if (!mine) return null;
   // The first days had nine waves, and no stars.
   const { waves = 9, stars, wave } = mine;
@@ -79,6 +94,7 @@ function Mine({ daily }: { daily: DailyView }) {
       <div>
         <strong>{fill(t.points, { n: mine.score })}</strong>
         <p>{stars ? `${fill(t.run.stars, { n: starSum(stars), total: waves * 3 })}. ` : wave ? `${fill(t.run.wave, { n: wave, total: waves })}. ` : ''}{t.daily.tomorrow}</p>
+        {best && <p className={css.weekBest}>{t.daily.best}</p>}
       </div>
     </div>
     </>
@@ -100,10 +116,11 @@ function Board({ daily }: { daily: DailyView }) {
 /** Plain links: the next page starts clean, with a room of its own. */
 function Next({ daily, locale }: { daily: DailyView; locale: string }) {
   const t = useStrings();
+  if (daily.game === 'run' && blastIsDaily(locale)) return <DayNext locale={locale} />;
   const other = DAILY_GAMES.find((g) => g !== daily.game)!;
   return (
     <div className={css.dayNext}>
-      <a className={css.big} href={`/${locale}/v2?daily=${other}`}>{fill(t.daily.title, { game: t.games[other] })}</a>
+      <a className={css.big} href={`/${locale}/v2?daily=${other}`}>{dailyName(t, other)}</a>
       <a className={css.link} href={`/${locale}/v2`}>{t.daily.friends}</a>
     </div>
   );
