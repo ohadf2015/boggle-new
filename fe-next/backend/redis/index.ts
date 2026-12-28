@@ -89,11 +89,7 @@ export {
 // User profile caching
 export {
   cacheUserProfile,
-  cacheUserProfiles,
   getCachedUserProfile,
-  getCachedUserProfiles,
-  invalidateUserProfile,
-  invalidateUserProfiles,
 } from './userProfile';
 export type { CachedUserProfile } from './userProfile';
 

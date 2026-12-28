@@ -22,7 +22,7 @@ import { isOffensiveWord } from '../../services/wiktionaryOffensiveFilter';
 import { runProactiveDiscovery, type DiscoveryDeps, type DiscoveryResult } from './proactiveDiscovery';
 import { runDictionaryMetrics, type MetricsDeps, type MetricsResult } from './metricsJob';
 import { selectAuditSample } from './audit';
-import { DICTIONARY_LANGS, type Candidate, type LangCode } from './types';
+import { type Candidate, type LangCode } from './types';
 
 const log = (msg: string) => console.log(`[dict-improve] ${msg}`);
 
@@ -262,24 +262,4 @@ export async function runDictionaryMetricsForLang(
   // Membership needs the language resident before metrics are computed.
   await dictionary.ensureLanguageLoaded(lang as never).catch(() => {});
   return runDictionaryMetrics(lang, { sampleN, deps: makeMetricsDeps(lang) });
-}
-
-/** Run discovery for the day's rotated language; metrics for ALL languages. */
-export async function runDailyDictionaryImprovement(): Promise<void> {
-  const target = rotateTargetLang();
-  log(`daily run — discovery target=${target}`);
-  try {
-    const d = await runProactiveDiscoveryForLang(target, 200);
-    log(`discovery ${target}: considered=${d.considered} novel=${d.novel} queued=${d.queued}`);
-  } catch (e) {
-    log(`discovery ${target} failed: ${String(e)}`);
-  }
-  for (const lang of DICTIONARY_LANGS) {
-    try {
-      const m = await runDictionaryMetricsForLang(lang, 100);
-      log(`metrics ${lang}: recall=${m.recall.toFixed(3)} precision=${m.precision.toFixed(3)} gate=${m.gate.ok ? 'ok' : 'FAIL'}`);
-    } catch (e) {
-      log(`metrics ${lang} failed: ${String(e)}`);
-    }
-  }
 }

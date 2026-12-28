@@ -2,15 +2,6 @@
  * Community Word Manager Types
  */
 
-export interface WordScoreRow {
-  word: string;
-  language: string;
-  likes_count?: number;
-  dislikes_count?: number;
-  net_score?: number;
-  is_potentially_valid?: boolean;
-}
-
 export interface VoteParams {
   word: string;
   language: string;
@@ -26,37 +17,6 @@ export interface VoteResult {
   success: boolean;
   isNowValid: boolean;
   error: string | null;
-}
-
-export interface AIVoteParams {
-  word: string;
-  language: string;
-  isValid: boolean;
-  reason: string;
-  confidence: number;
-}
-
-export interface AIVoteResult {
-  success: boolean;
-  netScore: number;
-  isProminentlyValid: boolean;
-  isValidForScoring: boolean;
-  error: string | null;
-}
-
-export interface WordValidationInfo {
-  netScore: number;
-  isProminentlyValid: boolean;
-  isValidForScoring: boolean;
-  likesCount?: number;
-  dislikesCount?: number;
-}
-
-export interface WordStats {
-  likes: number;
-  dislikes: number;
-  netScore: number;
-  isValid: boolean;
 }
 
 export interface NonDictionaryWord {

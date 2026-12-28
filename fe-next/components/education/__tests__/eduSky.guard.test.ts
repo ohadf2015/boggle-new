@@ -12,6 +12,12 @@ import {
 
 const REPO = path.resolve(__dirname, '../../..');
 const read = (rel: string) => fs.readFileSync(path.join(REPO, rel), 'utf8');
+const listFiles = (dirs: string[]) =>
+  dirs.flatMap((dir) =>
+    (fs.readdirSync(path.join(REPO, dir), { recursive: true }) as string[])
+      .filter((rel) => rel.endsWith('.tsx') && !rel.includes('__tests__') && !rel.endsWith('.test.tsx'))
+      .map((rel) => `${dir}/${rel}`),
+  );
 
 describe('classroom sky skin', () => {
   const files: string[] = listCodemodFiles(REPO);
@@ -103,7 +109,19 @@ describe('classroom sky skin', () => {
     ]) {
       expect(read(rel), rel).toMatch(/edu-sky:bg-edu-surface edu-sky:text-edu-ink/);
     }
-    expect(read('app/globals.css')).toMatch(/@custom-variant edu-sky \(html:has\(\[data-edu-theme='sky'\]\) &\)/);
+    expect(read('app/globals.css')).toMatch(/@custom-variant edu-sky \(html\[data-edu-sky\] &\)/);
+  });
+
+  it('never hangs the theme on :has(), which restyles every page of the site on each tap', () => {
+    for (const rel of ['app/globals.css', 'app/edu-sky.css']) {
+      expect(read(rel), rel).not.toMatch(/:has\([^)]*data-edu-(theme|sky)/);
+    }
+  });
+
+  it('holds the root theme from every element marked sky', () => {
+    const marked = listFiles(['app', 'components', 'host', 'player']).filter((rel) => /data-edu-theme=("sky"|\{eduTheme\})/.test(read(rel)));
+    expect(marked.length).toBeGreaterThanOrEqual(5);
+    expect(marked.filter((rel) => !read(rel).includes('<EduSkyRoot />'))).toEqual([]);
   });
 
   it('defaults every edu token to the dark app and flips them only under the sky scope', () => {
@@ -112,7 +130,7 @@ describe('classroom sky skin', () => {
     const rootBlock = /:root,\s*\[data-edu-theme='dark'\],\s*\.edu-rays-dark\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
     expect(rootBlock).toMatch(/--edu-page:\s*var\(--neo-navy\)/);
     expect(rootBlock).toMatch(/--edu-ink:\s*rgb\(var\(--neo-white\)\)/);
-    expect(css).toMatch(/html:has\(\[data-edu-theme='sky'\]\)\s*\{[^}]*--edu-page:\s*#9ed8ff/i);
+    expect(css).toMatch(/html\[data-edu-sky\]\s*\{[^}]*--edu-page:\s*#9ed8ff/i);
     expect(css).not.toMatch(/--neo-[a-z-]+\s*:/);
     expect(css).not.toMatch(/!important/);
 

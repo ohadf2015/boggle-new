@@ -1,3 +1,4 @@
+import { SOCKET_TRANSPORTS } from '@/lib/multiplayer/socketTransports';
 import { io } from 'socket.io-client';
 import { redialSocket, redialSocketNow } from '@/lib/multiplayer/redialSocket';
 import { retryRefusedSocket } from '@/lib/multiplayer/refusedRetry';
@@ -13,9 +14,7 @@ const REPLY_MS = 8000;
 export const dialServer: Dial = (device, on) => {
   const socket = io(`${getSocketURL()}/v2`, {
     forceNew: true,
-    transports: ['websocket', 'polling'],
-    // Some school and office networks block web sockets: fall back to plain requests instead of failing.
-    tryAllTransports: true,
+    ...SOCKET_TRANSPORTS,
     reconnectionDelay: 400,
     reconnectionDelayMax: 4000,
     // Asked again on every reconnect, so a renewed sign-in is used.

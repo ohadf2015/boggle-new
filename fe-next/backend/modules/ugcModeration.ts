@@ -5,11 +5,9 @@
 
 import { isProfane } from '../utils/profanityFilter';
 
-export type ModerationStatus = 'pending' | 'approved' | 'rejected' | 'flagged';
 export type ReportReason = 'inappropriate' | 'spam' | 'unplayable' | 'offensive';
 
 export const REPORT_REASONS: ReportReason[] = ['inappropriate', 'spam', 'unplayable', 'offensive'];
-export const AUTO_FLAG_THRESHOLD = 3;
 
 export interface ValidationResult {
   valid: boolean;
@@ -27,12 +25,4 @@ export function validateUgcText(
   if (text.length > maxLength) return { valid: false, error: 'too_long', field };
   if (isProfane(text)) return { valid: false, error: 'profanity', field };
   return { valid: true };
-}
-
-export function shouldAutoFlag(reportCount: number): boolean {
-  return reportCount >= AUTO_FLAG_THRESHOLD;
-}
-
-export function getReportReasons(): ReportReason[] {
-  return [...REPORT_REASONS];
 }

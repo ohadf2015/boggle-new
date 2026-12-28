@@ -12,6 +12,7 @@ import nextDynamic from 'next/dynamic';
 import toast from 'react-hot-toast';
 import AutoHideHeader from '@/components/AutoHideHeader';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
+import { EduSkyRoot } from '@/components/education/EduSkyRoot';
 import { hideClassroomChrome, classroomPanelExpanded } from '@/lib/education/classroomLobbyChrome';
 import { ConnectionDot, ConnectionBanner } from '@/components/ConnectionStatusIndicator';
 import { ConnectionQualityChip } from '@/components/multiplayer/ConnectionQualityChip';
@@ -99,6 +100,7 @@ function MultiplayerPageFrame(): React.JSX.Element {
       <MpExitProvider value={exitMp}>
       <ErrorBoundary>
         <div tabIndex={-1} data-edu-theme={eduTheme} className="flex-1 flex flex-col min-h-0 w-full overflow-x-clip">
+          {eduTheme ? <EduSkyRoot /> : null}
           {/* Root fills the flex-fit locked body (which reserves banner height via padding-bottom),
               so the banner never overlaps bottom CTAs / ready indicators. Lobby, results, and
               in-game states all use this single root — MP-root wraps all MP views. */}

@@ -34,16 +34,6 @@ export interface VoteResult {
   isBot?: boolean;
 }
 
-export interface PeerValidationStats {
-  aiApprovedCount: number;
-  botWordCount: number;
-  currentValidation: {
-    word: string;
-    submitter: string;
-    voteCount: number;
-  } | null;
-}
-
 // Extended game type for peer validation
 interface GameWithValidation extends PeerValidationGameBase {
   botWords?: TrackedWord[];
@@ -240,23 +230,3 @@ export function resetPeerValidation(game: PeerValidationGameBase | null): void {
   game.peerValidationWord = null;
   game.peerValidationVotes = {};
 }
-
-/**
- * Get peer validation statistics for a game
- */
-export function getPeerValidationStats(game: PeerValidationGameBase | null): PeerValidationStats {
-  if (!game) return { aiApprovedCount: 0, botWordCount: 0, currentValidation: null };
-
-  const gameWithValidation = game as GameWithValidation;
-
-  return {
-    aiApprovedCount: game.aiApprovedWords?.length || 0,
-    botWordCount: gameWithValidation.botWords?.length || 0,
-    currentValidation: game.peerValidationWord ? {
-      word: game.peerValidationWord.word,
-      submitter: game.peerValidationWord.submitter,
-      voteCount: Object.keys(game.peerValidationVotes || {}).length,
-    } : null,
-  };
-}
-

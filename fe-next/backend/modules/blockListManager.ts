@@ -164,13 +164,6 @@ export function startBlockListAutoRefresh(): void {
   if (typeof autoRefreshTimer.unref === 'function') autoRefreshTimer.unref();
 }
 
-export function stopBlockListAutoRefresh(): void {
-  if (autoRefreshTimer) {
-    clearInterval(autoRefreshTimer);
-    autoRefreshTimer = null;
-  }
-}
-
 /** Test-only: clear cache + freshness so each test starts clean. */
 export function __resetBlockListForTest(): void {
   cache.auth_user.clear();

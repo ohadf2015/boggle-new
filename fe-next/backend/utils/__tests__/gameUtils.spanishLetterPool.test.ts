@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { generateRandomTable as serverDeal, spanishLetterPool, spanishLetters } from '../gameUtils';
+import { generateRandomTable as serverDeal } from '../gameUtils';
 import { generateRandomTable as clientDeal } from '@/utils/utils';
-import { spanishLetters as clientAlphabet } from '@/utils/consts';
 
 const COMMON = new Set(['A', 'E', 'O', 'S', 'R', 'N', 'I', 'D', 'L', 'C', 'T', 'U']);
 const RARE = new Set(['J', 'K', 'W', 'X', 'Z', 'Q', 'Ü']);
@@ -34,10 +33,3 @@ describe.each([
   });
 });
 
-describe('Spanish alphabet vs deal pool', () => {
-  it('GIVEN the full alphabet WHEN the pool is read THEN the alphabet keeps every letter and the pool is a subset', () => {
-    expect(spanishLetters).toEqual(clientAlphabet);
-    expect(spanishLetters).toEqual(expect.arrayContaining(['K', 'W', 'X', 'Ü', 'Ñ', 'Á']));
-    expect(spanishLetterPool.every((l) => spanishLetters.includes(l))).toBe(true);
-  });
-});

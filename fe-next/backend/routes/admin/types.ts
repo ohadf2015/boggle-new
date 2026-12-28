@@ -72,11 +72,6 @@ export interface StatsResponse {
   };
 }
 
-export interface CountryData {
-  country: string;
-  count: number;
-}
-
 export interface NameCountData {
   name: string;
   count: number;
@@ -197,13 +192,6 @@ export interface GuestSession {
   final_rank: number | null;
   started_at: string;
   completed_at: string | null;
-}
-
-export interface DailyDataEntry {
-  games: number;
-  guestGames: number;
-  uniquePlayers: Set<string>;
-  uniqueGuests: Set<string>;
 }
 
 export interface InvalidWordStatsRow {

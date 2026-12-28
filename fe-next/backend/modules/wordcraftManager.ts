@@ -85,17 +85,6 @@ export function startWordCraftClock(roomId: string): void {
   startTurnTimer(roomId, match.state.turn, match.state.turnDeadlineMs);
 }
 
-export function getMatch(roomId: string):
-  | {
-      state: WordCraftGameState;
-      timers: { player1: TimerEntry; player2: TimerEntry };
-      onTimeout?: (roomId: string, player: WordCraftTurn) => void;
-      onGameOver?: (roomId: string, state: WordCraftGameState) => void;
-    }
-  | undefined {
-  return activeMatches.get(roomId);
-}
-
 export function getMatchState(roomId: string): WordCraftGameState | undefined {
   return activeMatches.get(roomId)?.state;
 }
@@ -254,32 +243,6 @@ function stopAllTimers(roomId: string) {
 export function endWordCraftMatch(roomId: string) {
   stopAllTimers(roomId);
   activeMatches.delete(roomId);
-}
-
-/**
- * Register a callback for timeout events.
- */
-export function setWordCraftTimeoutHandler(
-  roomId: string,
-  handler: (roomId: string, player: WordCraftTurn) => void
-) {
-  const match = activeMatches.get(roomId);
-  if (match) {
-    match.onTimeout = handler;
-  }
-}
-
-/**
- * Register a callback for game-over events.
- */
-export function setWordCraftGameOverHandler(
-  roomId: string,
-  handler: (roomId: string, state: WordCraftGameState) => void
-) {
-  const match = activeMatches.get(roomId);
-  if (match) {
-    match.onGameOver = handler;
-  }
 }
 
 /**
