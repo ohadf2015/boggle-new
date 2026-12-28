@@ -23,6 +23,7 @@ import { QuickRoundPop } from './QuickRoundPops';
 import { useSinglePlayerCore } from '@/components/singleplayer/game/hooks/useSinglePlayerCore';
 import { SoloQuitDialog } from '@/components/singleplayer/SoloQuitDialog';
 import InGameScreen from '@/components/game/InGameScreen';
+import type { WordFeedback } from '@/components/game/WordFormingArea';
 import type { HintsState } from '@/components/game/in-game/types';
 import type { SinglePlayerResultsData } from '@/components/singleplayer/SinglePlayerView';
 import { fromSinglePlayer } from './normalizeResult';
@@ -247,6 +248,9 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
 
   // No room to split by: a solo board only goes 3D for someone checking it (`?board3d=1`).
   const board3d = useBoard3d({ gameCode: '', eligible: true, live: gameActive });
+  // The core drops a verdict after a moment; the word chip times its own, so it keeps the last one. A miss is told elsewhere.
+  const accepted = useRef<WordFeedback | null>(null);
+  if (core.currentFeedback?.type === 'accepted') accepted.current = core.currentFeedback;
   const comboLevel = core.combo.comboLevelRef?.current ?? 0;
 
   // Hold until the board resolves — InGameScreen is built around a real grid.
@@ -310,6 +314,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
         onExitRoom={core.confirmQuit}
         soloGoldenLetters={golden ? [golden] : undefined}
         coachHintPath={coachHintPath}
+        clientFeedback={board3d.on ? accepted.current : null}
       />
       </RoundHintProvider>
       </GameShell>
