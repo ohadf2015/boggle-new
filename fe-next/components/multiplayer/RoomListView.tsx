@@ -15,6 +15,7 @@ import { CodeEntry } from './entry/CodeEntry';
 import { ArenaList } from './entry/ArenaList';
 import { EntryChoices, trackEntryChoice } from './entry/EntryChoices';
 import { EntryLivePulse } from './entry/EntryLivePulse';
+import { Blast3dCard } from './entry/Blast3dCard';
 
 export interface RoomListViewProps {
   activeRooms: ActiveRoom[];
@@ -56,7 +57,8 @@ const QUIET_LINK =
  *    choices — PLAY NOW and PLAY WITH FRIENDS.
  * 2. Quiet links: "Have a code?" opens the code boxes in place; CREATE ROOM
  *    opens the full sheet; on phones "Browse open games" scrolls to the list.
- * 3. Open games: below the hero on phones (the body scrolls in its region),
+ * 3. The featured game: Blast 3D, a party room of its own.
+ * 4. Open games: below the hero on phones (the body scrolls in its region),
  *    the right column on desktop/TV.
  *
  * The module path is kept because the MultiplayerFlow.* guard tests mock it.
@@ -169,6 +171,7 @@ const RoomListView: React.FC<RoomListViewProps> = ({
             <CodeEntry autoFocus onSubmit={onJoinCode} busy={isJoining && !joiningRoomCode} />
           </PopIn>
         )}
+        <Blast3dCard />
         <CrazyGamesFriendsStrip />
         {rankedSlot}
       </div>
