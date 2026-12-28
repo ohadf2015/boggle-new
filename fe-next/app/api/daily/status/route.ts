@@ -95,7 +95,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
       const [hunt, wheel, towerRows, connectionRows, giftFreezes, earnedFreezes, frozenRows, carriedRows] = await Promise.all([
         supabase
-          .from('daily_word_hunt_attempts')
+          .from('daily_main_plays')
           .select('puzzle_date, is_catchup')
           .eq('player_id', userId)
           .then(split),

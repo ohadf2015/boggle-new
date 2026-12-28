@@ -26,6 +26,7 @@ import {
 } from './rivalReminderTemplates';
 import type { PushLocale } from '@/backend/utils/pushTranslations';
 import type { RivalMode } from './dailyChallengeRivals';
+import { blastIsDaily } from './dailyModes';
 import { resolveRivalDisplayName } from './pushDisplayName';
 
 export { RIVAL_TEMPLATE_COUNT };
@@ -185,6 +186,11 @@ const MODE_LABEL: Record<PushLocale, Record<RivalMode, string>> = {
   ru: { puzzle: 'пазл', wordHunt: 'Поиск слов', both: 'ежедневный вызов' },
 };
 
+/** Blast 3D fills Word Hunt's place in the day where it is the daily. */
+const BLAST_LABEL: Partial<Record<PushLocale, string>> = { en: 'Blast 3D', he: 'פיצוץ 3D' };
+const modeLabel = (locale: PushLocale, mode: RivalMode): string =>
+  (mode === 'wordHunt' && blastIsDaily(locale) && BLAST_LABEL[locale]) || MODE_LABEL[locale][mode];
+
 export function pickRivalReminderCopy(input: RivalReminderInput): RivalReminderCopy {
   const {
     userId, date, hoursLeft, locale, rivalUsername,
@@ -218,7 +224,7 @@ export function pickRivalReminderCopy(input: RivalReminderInput): RivalReminderC
   const vars = {
     rival: bidiWrap(displayName, localeKey),
     hoursLeft: hours,
-    mode: MODE_LABEL[localeKey][mode],
+    mode: modeLabel(localeKey, mode),
   };
 
   const bodyBase = fill(t.body, vars);

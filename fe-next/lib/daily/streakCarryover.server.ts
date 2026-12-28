@@ -28,7 +28,7 @@ export function guestRunDates(dates: Iterable<string>, today: string, cap = CARR
 // Same "counts as played" filters as loadChestActivity, on rows no account owns yet.
 const GUEST_SOURCES = [
   { table: 'daily_puzzle_attempts', where: (q: any) => q.gt('word_count', 0) },
-  { table: 'daily_word_hunt_attempts', where: (q: any) => q.eq('solved', true).eq('is_catchup', false) },
+  { table: 'daily_main_plays', where: (q: any) => q.eq('solved', true).eq('is_catchup', false) },
   { table: 'daily_word_wheel_attempts', where: (q: any) => q.gt('word_count', 0).eq('is_catchup', false) },
   { table: 'daily_word_tower_attempts', where: (q: any) => q.gt('best_height_m', 0) },
   { table: 'connections_daily_scores', where: (q: any) => q.gt('puzzles_solved', 0) },
@@ -107,6 +107,14 @@ export async function carryOverGuestStreak(
     if (res.error) return
     for (const row of res.data ?? []) if (!sourceOf.has(row.puzzle_date)) sourceOf.set(row.puzzle_date, row.guest_fingerprint)
   }
+
+  // A Blast 3D day is one row per person: it moves over whole, so today's chest opens for the new account too.
+  const { error: blastError } = await db
+    .from('daily_blast_attempts')
+    .update({ player_id: playerId, guest_fingerprint: null })
+    .in('guest_fingerprint', ids)
+    .gte('puzzle_date', shift(today, -CARRYOVER_MAX_DAYS))
+  if (blastError) logger.warn(`Streak carry-over: Blast rows stayed with the guest: ${blastError.message}`)
 
   const run = guestRunDates(sourceOf.keys(), today)
   if (run.length === 0) return

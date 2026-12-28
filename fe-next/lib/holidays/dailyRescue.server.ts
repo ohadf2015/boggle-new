@@ -34,7 +34,7 @@ export async function rescueInviter(i: {
   if (!inviterId || inviterId === i.friendId) return { status: 'invalid' };
 
   const { data: played } = await i.supabase
-    .from('daily_word_hunt_attempts')
+    .from('daily_main_plays')
     .select('player_id')
     .eq('player_id', i.friendId)
     .in('puzzle_date', [...new Set([i.localDate, new Date().toISOString().slice(0, 10)])])

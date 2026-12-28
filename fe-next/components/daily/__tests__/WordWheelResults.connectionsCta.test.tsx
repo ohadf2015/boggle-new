@@ -197,7 +197,7 @@ describe('WordWheelResults — Connections daily follow-up CTA', () => {
       renderResults();
       const cta = screen.getByTestId('next-quest-cta');
       expect(cta).toHaveAttribute('data-next-mode', 'word-hunt');
-      expect(cta).toHaveAttribute('href', '/en/daily/word-hunt');
+      expect(cta).toHaveAttribute('href', '/en/daily/blast-3d');
     });
 
     /*

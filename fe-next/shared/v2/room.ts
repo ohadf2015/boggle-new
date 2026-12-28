@@ -9,7 +9,7 @@
  *
  * Pure logic: no sockets, no timers, no clock of its own. `now` always comes in.
  */
-import { DAILY_GONE_MS, DAILY_WAVES, seeded, slotKey, type DailyEntry, type DailySlot, type DailyStanding } from './daily';
+import { DAILY_GONE_MS, DAILY_WAVES, seeded, slotKey, type DailyResult, type DailySlot, type DailyStanding } from './daily';
 import { OPEN_PHASES, START, type GameDeps } from './games';
 import { cleanLook, cleanName, freeColor, freeName } from './people';
 import { PERSONAS, type Persona } from './personas';
@@ -174,7 +174,7 @@ export class Room {
   }
 
   /** The score to write down, once: at the end, or with `closing` whatever they had when they went. */
-  takeDaily(closing = false): (DailyEntry & { key: string }) | null {
+  takeDaily(closing = false): (DailyResult & { key: string }) | null {
     const over = this.phase.name === 'finale';
     const seat = this.seats[0];
     if (!this.daily || this.counted || this.daily.mine || !seat || !(over || (closing && this.midGame() && (seat.score > 0 || this.phase.round > 1)))) return null;
@@ -183,7 +183,7 @@ export class Room {
     const got = { score: seat.score, wave: run?.wave, waves: run?.waves, stars: run?.stars };
     this.daily = { ...this.daily, mine: { ...got, place: null } };
     this.touch();
-    return { key: seat.key, name: seat.name, look: seat.look, ...got };
+    return { key: seat.key, name: seat.name, look: seat.look, ...got, won: run?.state === 'won', ...(this.game?.feats?.(seat.id) ?? { words: 0, longest: 0 }) };
   }
 
   /* ---------- what people do ---------- */

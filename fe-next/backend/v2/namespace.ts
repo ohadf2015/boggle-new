@@ -25,6 +25,7 @@ import { isPlayableWord, loadWords } from './words';
 
 export const V2_NAMESPACE = '/v2';
 const DEVICE_RE = /^[a-z0-9-]{8,40}$/i;
+const GUEST_RE = /^[a-z0-9_-]{6,64}$/i;
 
 /** A burst of taps is fine, a flood is not. */
 const BURST = 40;
@@ -33,6 +34,8 @@ const PER_SECOND = 20;
 export interface V2Options {
   /** May they play at all? */
   allow: (token: unknown) => Promise<boolean>;
+  /** The account behind a token, once checked: a finished daily counts for it. */
+  whoIs?: (token: unknown) => Promise<string | null>;
   /** New rooms from one address. A class shares one. */
   roomsPerMinute?: number;
   /** For tests. */
@@ -102,6 +105,11 @@ export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () =>
     const device: unknown = socket.handshake.auth?.device;
     // The phone is the player, signed in or not, so a sign-in that starts or ends mid-game costs nobody a seat.
     const key = typeof device === 'string' && DEVICE_RE.test(device) ? device : socket.id;
+    // Not waited for: a slow sign-in check must not hold the game back.
+    let user: string | null = null;
+    void opts.whoIs?.(socket.handshake.auth?.token).then((id) => { user = id; }, () => {});
+    const guestId: unknown = socket.handshake.auth?.guest;
+    const guest = typeof guestId === 'string' && GUEST_RE.test(guestId) ? guestId : null;
     const ip = String(socket.data.clientIp);
     const mayOpen = () => {
       const n = (opened.get(ip) ?? 0) + 1;
@@ -112,7 +120,7 @@ export function registerV2(io: Server, opts: V2Options): { hub: Hub; stop: () =>
       view: (v) => socket.emit('view', v),
       fx: (f) => socket.emit('fx', f),
       moved: () => socket.emit('moved'),
-    }, mayOpen);
+    }, mayOpen, () => ({ user, guest }));
 
     let tokens = BURST;
     let last = Date.now();

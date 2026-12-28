@@ -40,7 +40,7 @@ function makeMockSupabase(opts: {
   vi.mocked(getAuthedUser).mockResolvedValue(user as any)
   const rows: Record<string, unknown[]> = {
     daily_puzzle_attempts: opts.puzzleAttempts ?? [],
-    daily_word_hunt_attempts: opts.huntAttempts ?? [],
+    daily_main_plays: opts.huntAttempts ?? [],
     daily_word_wheel_attempts: opts.wheelAttempts ?? [],
     daily_word_tower_attempts: opts.towerAttempts ?? [],
     connections_daily_scores: opts.connectionsAttempts ?? [],

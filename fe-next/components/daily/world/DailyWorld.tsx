@@ -23,6 +23,8 @@ export interface WorldMode {
   accent: 'orange' | 'yellow' | 'cyan' | 'purple';
   /** Bonus game: never needed to clear the day. */
   optional: boolean;
+  /** A game people have not met yet: tagged until it is played. */
+  isNew?: boolean;
   /** `next` is the one to play now; `lost` is a failed hunt waiting for its retry. */
   state: 'done' | 'next' | 'lost' | 'todo';
   /** Today's result as this device knows it, already formatted; null when unknown. */
@@ -274,6 +276,7 @@ export function DailyWorld({ lang, t, animate, day, ready, modes, streak, progre
                     ) : null}
                   </span>
                   {mode.optional && !done ? <span className="absolute -end-2 top-[-6%] rotate-6 rounded-full border-2 border-neo-black bg-neo-cream px-1.5 font-neo-display text-[10px] font-bold uppercase leading-tight lg:text-xs">{t('daily.hub.bonusTag')}</span> : null}
+                  {mode.isNew && !mode.optional && !done ? <span className="absolute -end-2 top-[-6%] rotate-6 rounded-full border-2 border-neo-black bg-neo-pink px-1.5 font-neo-display text-[10px] font-bold uppercase leading-tight text-neo-black lg:text-xs">{t('daily.hub.newTag')}</span> : null}
                   <span className={`${LABEL} relative ring-neo-black/50 group-focus-visible:ring-4`}>
                     {mode.title}
                     {done ? <span className="ms-1.5 text-neo-lime">{mode.score ?? t('daily.journeyDone')}</span> : null}

@@ -46,7 +46,7 @@ interface Opts {
 function setup(o: Opts = {}) {
   vi.mocked(getAuthedUser).mockResolvedValue((o.user === undefined ? { id: 'user-123' } : o.user) as never)
   const rows: Record<string, unknown[]> = {
-    daily_word_hunt_attempts: o.hunt ?? [],
+    daily_main_plays: o.hunt ?? [],
     daily_word_wheel_attempts: o.wheel ?? [],
     daily_word_tower_attempts: o.tower ?? [],
     connections_daily_scores: o.connections ?? [],

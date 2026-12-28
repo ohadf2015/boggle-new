@@ -66,7 +66,7 @@ function makeDb(stamp: string | null, opts: { updateError?: string } = {}) {
         if (patch) Object.assign(profile, patch);
         return { data: [{ ...profile }], error: null };
       }
-      if (table === 'daily_word_hunt_attempts') {
+      if (table === 'daily_main_plays') {
         const longAgo = cutoff !== '' && Date.now() - Date.parse(cutoff) > 60 * 86_400_000;
         return { data: longAgo ? [{ player_id: 'user-1' }] : [], error: null };
       }

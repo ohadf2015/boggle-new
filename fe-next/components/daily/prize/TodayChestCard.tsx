@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Gift, Lock } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { dailyModesFor } from '@/lib/dailyModes';
 import { cn } from '@/lib/utils';
 import { maxPrizeCoins, type DayPrizeClaimResponse, type DayPrizeKind } from '@/lib/daily/dayPrize';
 import { DayPrizeReveal } from './DayPrizeReveal';
@@ -49,7 +50,7 @@ function untilNextChest(): string {
  * what signing in would get them.
  */
 export function TodayChestCard({ progress, className }: TodayChestCardProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user } = useAuth();
   // Shared with the map's chest stop: device first, then the server, again on every return to the page.
   const opened: DayPrizeClaimResponse | null = useTodayChestOpened(Boolean(user));
@@ -83,7 +84,7 @@ export function TodayChestCard({ progress, className }: TodayChestCardProps) {
   const kind = todayChestKind(progress);
   const requiredLeft = [
     !progress.wordWheel && t('wordWheel.hub.wordWheelQuest'),
-    !progress.wordHunt && t('daily.wordHunt.title'),
+    !progress.wordHunt && t(dailyModesFor(language).find((mode) => mode.id === 'word-hunt')!.titleKey),
   ].filter(Boolean) as string[];
   const locked = requiredLeft.length > 0;
 

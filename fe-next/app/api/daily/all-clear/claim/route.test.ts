@@ -39,7 +39,7 @@ function setup(o: Opts = {}) {
   vi.mocked(getAuthedUser).mockResolvedValue((o.user === undefined ? { id: 'user-1' } : o.user) as never)
   const played = { hunt: true, wheel: true, tower: true, connections: true, ...o.played }
   const byTable: Record<string, boolean> = {
-    daily_word_hunt_attempts: played.hunt,
+    daily_main_plays: played.hunt,
     daily_word_wheel_attempts: played.wheel,
     daily_word_tower_attempts: played.tower,
     connections_daily_scores: played.connections,

@@ -118,7 +118,7 @@ describe('WordWheelResults — cross-promo CTA translation + gating', () => {
       );
       const ctaLink = screen.getByTestId('next-quest-cta');
       expect(ctaLink).toHaveAttribute('data-next-mode', 'word-hunt');
-      expect(ctaLink).toHaveAttribute('href', '/en/daily/word-hunt');
+      expect(ctaLink).toHaveAttribute('href', '/en/daily/blast-3d');
     });
 
     /*
