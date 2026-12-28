@@ -19,6 +19,7 @@ import {
   postGameKeepProCopy,
   showPostGameKeepPro,
 } from '@/lib/education/pro/postGameKeepProCopy';
+import { EduSkyRoot } from '@/components/education/EduSkyRoot';
 
 /**
  * One quiet line under the host results, after a real class game, for a teacher still in
@@ -96,6 +97,7 @@ export function PostGameKeepProStrip({ students, practice }: { students: number;
       dir={copy.dir}
       className="flex items-center gap-2 rounded-neo-lg border-[3px] border-edu-line bg-edu-surface p-2.5 text-edu-ink shadow-hard"
     >
+      <EduSkyRoot />
       <ProBadge label={t('eduShell.nav.pro')} className="self-start" />
       <div className="min-w-0 flex-1 text-sm leading-snug">
         <p className="font-neo-display text-base font-black">{copy.title}</p>

@@ -30,65 +30,17 @@ import { ENGLISH_LETTER_POOL } from '@/shared/constants/englishLetters';
 import { SPANISH_LETTER_POOL } from '@/shared/constants/spanishLetters';
 
 // ==========================================
-// Type Definitions
-// ==========================================
-
-// ==========================================
 // Letter Constants (language-specific)
 // ==========================================
 
-export const swedishLetters: string[] = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'.split('');
-
 export { boardLetterPool, hebrewLetters, russianLetterPool, russianLetters, swedishLetterPool, normalizeLetterForBoard };
 
-// Spanish letters - standard Latin alphabet plus Ñ and accented vowels
-const spanishBaseLetters: string[] = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
-export const spanishAccentedLetters: string[] = ['Á', 'É', 'Í', 'Ó', 'Ú', 'Ü'];
-export const spanishLetters: string[] = [...spanishBaseLetters, ...spanishAccentedLetters];
 
 export const spanishLetterPool: string[] = SPANISH_LETTER_POOL;
-
-export const kanjiCompounds: string[] = [
-  "日本", "本人", "本日", "日中", "人口", "人生", "人物",
-  "年月", "年金", "月日", "月光", "火山", "火力", "水中",
-  "水道", "木目", "金色", "土地", "一人", "一本", "一日",
-  "大人", "大国", "大小", "大学", "小人", "中国", "中心",
-  "上下", "上手", "下手", "左右", "前後", "内外", "高山",
-  "長男", "新人", "古本", "明日", "強力", "生物", "男女",
-  "父母", "兄弟", "友人", "王国", "天地", "山川", "海空"
-];
 
 // Re-exported from the shared single source of truth (see import above) so existing
 // importers of `gameUtils` keep working while frontend/API/build all share one pool.
 export { japaneseHiraganaFrequency };
-
-// Valid Hebrew letters set for filtering
-const validHebrewLettersSet = new Set<string>([
-  'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י',
-  'כ', 'ך', 'ל', 'מ', 'ם', 'נ', 'ן', 'ס', 'ע', 'פ',
-  'ף', 'צ', 'ץ', 'ק', 'ר', 'ש', 'ת'
-]);
-
-// Valid Spanish letters set for filtering (includes accented vowels)
-export const validSpanishLettersSet = new Set<string>([
-  'A', 'Á', 'B', 'C', 'D', 'E', 'É', 'F', 'G', 'H', 'I', 'Í',
-  'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'Ó', 'P', 'Q', 'R', 'S',
-  'T', 'U', 'Ú', 'Ü', 'V', 'W', 'X', 'Y', 'Z',
-  'a', 'á', 'b', 'c', 'd', 'e', 'é', 'f', 'g', 'h', 'i', 'í',
-  'j', 'k', 'l', 'm', 'n', 'ñ', 'o', 'ó', 'p', 'q', 'r', 's',
-  't', 'u', 'ú', 'ü', 'v', 'w', 'x', 'y', 'z'
-]);
-
-// ==========================================
-// Utility Functions
-// ==========================================
-
-/**
- * Filter a Hebrew word to only include valid letters
- */
-export function filterHebrewWord(word: string): string {
-  return word.split('').filter(char => validHebrewLettersSet.has(char)).join('');
-}
 
 // ==========================================
 // Grid Generation

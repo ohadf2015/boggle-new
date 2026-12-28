@@ -48,18 +48,6 @@ function toVocabularyWord(entry: unknown): VocabularyWord | null {
   };
 }
 
-/**
- * Load every lesson word for a classroom game, deduped by word.
- *
- * Returns [] on any failure and says so in the log. The caller turns an empty
- * list into a visible "this lesson has no quizzable words yet" message for the
- * teacher — a silent empty round is the Class 4 failure mode this codebase
- * keeps re-learning.
- */
-export async function loadLessonVocabularyWords(lessonIds: string[]): Promise<VocabularyWord[]> {
-  return (await loadLessonVocabulary(lessonIds)).words;
-}
-
 export interface LessonVocabularyResult {
   words: VocabularyWord[];
   /**

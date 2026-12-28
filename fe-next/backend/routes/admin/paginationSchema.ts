@@ -10,5 +10,3 @@ export const paginationSchema = z.object({
   offset: z.coerce.number().int().min(0).default(0),
   cursor: z.string().optional(),
 });
-
-export type PaginationParams = z.infer<typeof paginationSchema>;

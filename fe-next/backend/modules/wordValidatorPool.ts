@@ -454,24 +454,6 @@ export function isWordOnBoardAsync(
 }
 
 /**
- * Get the path of cells used to form a word (async)
- */
-export function getWordPathAsync(
-  word: string,
-  board: string[][],
-  positions?: PositionsMap
-): Promise<GridPosition[] | null> {
-  return pool.getWordPathAsync(word, board, positions);
-}
-
-/**
- * Build positions map (async)
- */
-export function makePositionsMapAsync(board: string[][]): Promise<PositionsMap> {
-  return pool.makePositionsMapAsync(board);
-}
-
-/**
  * Find all valid words on a Boggle grid (async, worker-offloaded when available)
  */
 export function findAllWordsAsync(
@@ -487,11 +469,4 @@ export function findAllWordsAsync(
  */
 export function getPoolStats(): PoolStats {
   return pool.getStats();
-}
-
-/**
- * Shutdown the worker pool
- */
-export function shutdownPool(): Promise<void> {
-  return pool.shutdown();
 }

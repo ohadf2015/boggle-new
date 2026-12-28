@@ -276,11 +276,3 @@ export function clearCleanupTimers(): void {
   cleanupTimers.clear();
   stopV2?.();
 }
-
-/**
- * Get the set of cleanup timers (for external management)
- * @returns Set of timer IDs
- */
-export function getCleanupTimers(): Set<NodeJS.Timeout> {
-  return cleanupTimers;
-}

@@ -208,27 +208,6 @@ export function startBotDifficultyCalculatorCron() {
 }
 
 /**
- * Manual trigger for Bot Difficulty Calculator
- * Used by admin dashboard
- */
-export async function triggerBotDifficultyCalculation(): Promise<{
-  success: boolean;
-  data?: unknown;
-  error?: string;
-  duration: number;
-}> {
-  logger.info('MANUAL', 'Starting manual bot difficulty calculation...');
-  const startTime = Date.now();
-
-  const result = await callEdgeFunction('bot-difficulty-calculator', '[BOT-MANUAL]');
-
-  const duration = Date.now() - startTime;
-  logger.info('MANUAL', `Bot difficulty calculation complete in ${duration}ms`);
-
-  return { ...result, duration };
-}
-
-/**
  * Start Hebrew Dictionary Enrichment cron
  * Runs at 04:00 UTC daily to:
  * 1. Verify pending Hebrew words against milog.co.il
@@ -259,46 +238,6 @@ export function startDictionaryEnrichmentCron() {
 
   logger.info('CRON', 'Dictionary enrichment cron started (runs daily at 04:00 UTC)');
   return task;
-}
-
-/**
- * Manual trigger for Dictionary Enrichment
- * Used by admin dashboard
- */
-export async function triggerDictionaryEnrichment(): Promise<{
-  success: boolean;
-  verification: { processed: number; verified: number };
-  promotion: { promoted: number; failed: number; words: string[] };
-  duration: number;
-  error?: string;
-}> {
-  logger.info('MANUAL', 'Starting manual dictionary enrichment...');
-  const startTime = Date.now();
-
-  try {
-    const result = await runDictionaryEnrichment();
-    const duration = Date.now() - startTime;
-
-    logger.info('MANUAL', `Dictionary enrichment complete in ${duration}ms`);
-
-    return {
-      success: true,
-      verification: result.verification,
-      promotion: result.promotion,
-      duration,
-    };
-  } catch (error) {
-    const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-    logger.error('MANUAL', 'Dictionary enrichment failed', { error: errorMsg });
-
-    return {
-      success: false,
-      verification: { processed: 0, verified: 0 },
-      promotion: { promoted: 0, failed: 0, words: [] },
-      duration: Date.now() - startTime,
-      error: errorMsg,
-    };
-  }
 }
 
 /**
@@ -368,29 +307,6 @@ export function startWordVerificationCron() {
 
   logger.info('CRON', 'Word verification cron started (runs daily at 02:00 UTC)');
   return task;
-}
-
-/**
- * Manual trigger for en/es word verification
- * Used by admin dashboard
- */
-export async function triggerWordVerification(): Promise<{
-  success: boolean;
-  totalVerified: number;
-  duration: number;
-  error?: string;
-}> {
-  logger.info('MANUAL', 'Starting manual word verification...');
-  const startTime = Date.now();
-  try {
-    const { runWordVerification } = await import('../modules/wordVerificationRunner');
-    const result = await runWordVerification();
-    return { success: true, totalVerified: result.totalVerified, duration: Date.now() - startTime };
-  } catch (error) {
-    const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-    logger.error('MANUAL', 'Word verification failed', { error: errorMsg });
-    return { success: false, totalVerified: 0, duration: Date.now() - startTime, error: errorMsg };
-  }
 }
 
 /**
@@ -493,47 +409,6 @@ export function startSeasonResetCron() {
 
   logger.info('CRON', 'Season reset cron started (runs daily at 00:05 UTC)');
   return task;
-}
-
-/**
- * Manual trigger for Season Reset
- * Used by admin dashboard / staging validation
- */
-export async function triggerSeasonReset(): Promise<{
-  success: boolean;
-  processed: number;
-  notified: number;
-  duration: number;
-  error?: string;
-}> {
-  logger.info('MANUAL', 'Starting manual season reset...');
-  const startTime = Date.now();
-
-  try {
-    const { processExpiredSeasons } = await import('../modules/seasonManager');
-    const result = await processExpiredSeasons();
-    const duration = Date.now() - startTime;
-
-    logger.info('MANUAL', `Season reset complete in ${duration}ms`, result);
-
-    return {
-      success: !result.errors?.length,
-      processed: result.processed,
-      notified: result.notified ?? 0,
-      duration,
-      error: result.errors?.join('; '),
-    };
-  } catch (error) {
-    const errorMsg = error instanceof Error ? error.message : 'Unknown error';
-    logger.error('MANUAL', 'Season reset failed', { error: errorMsg });
-    return {
-      success: false,
-      processed: 0,
-      notified: 0,
-      duration: Date.now() - startTime,
-      error: errorMsg,
-    };
-  }
 }
 
 /**

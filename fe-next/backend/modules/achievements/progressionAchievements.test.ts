@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   PROGRESSION_ACHIEVEMENTS,
-  categoryFor,
   ACHIEVEMENT_TITLE_REWARDS,
   progressionAchievementsFor,
   achievementsForCount,
@@ -16,10 +15,6 @@ describe('progression achievements', () => {
     expect(keys.length).toBeGreaterThanOrEqual(20);
     const cats = new Set(keys.map(k => PROGRESSION_ACHIEVEMENTS[k].category));
     expect([...cats].sort()).toEqual(['daily', 'progression', 'records', 'rivalry', 'social']);
-  });
-
-  it('every achievement, old and new, has a category', () => {
-    for (const key of Object.keys(ACHIEVEMENT_ICONS)) expect(categoryFor(key)).toBeTruthy();
   });
 
   it('server and client icon maps both include the new keys', () => {

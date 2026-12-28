@@ -1,8 +1,9 @@
 /*
   Classroom "sky" skin. The edu-* tokens default to the dark app, so a component
   shared with the main game or an SEO page renders as before. An in-scope route
-  root carries data-edu-theme="sky" (EduSkyScope); html:has() flips the tokens for
-  the whole document, so portals, dialogs and the toaster follow.
+  root carries data-edu-theme="sky" (EduSkyScope), which holds data-edu-sky on
+  <html>; that flips the tokens for the whole document, so portals, dialogs and
+  the toaster follow.
 
   A dark island inside a sky page (data-edu-theme="dark", or the .edu-rays-dark
   stage) resets the tokens to the dark defaults for its subtree.
@@ -30,7 +31,7 @@
     --edu-lip-sm: 2px 2px 0 rgb(var(--neo-black));
   }
 
-  html:has([data-edu-theme='sky']) {
+  html[data-edu-sky] {
     --edu-page: #9ed8ff;
     --edu-surface: #fff8ea;
     --edu-tile: #ffefd2;
@@ -62,14 +63,14 @@
     background-color: var(--edu-page);
   }
 
-  html:has([data-edu-theme='sky']) body {
+  html[data-edu-sky] body {
     background-color: var(--edu-page);
     background-image: none;
     color: var(--edu-ink);
   }
 
   /* Cyan focus rings are ~1.2:1 on white and sky; this outranks the ring utilities. */
-  html:has([data-edu-theme='sky']) :focus-visible:not([data-edu-theme='dark'] *, .edu-rays-dark *) {
+  html[data-edu-sky] :focus-visible:not([data-edu-theme='dark'] *, .edu-rays-dark *) {
     --tw-ring-color: var(--edu-pink-ink);
     outline-color: var(--edu-pink-ink);
   }

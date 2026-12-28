@@ -124,8 +124,6 @@ export const ErrorCodes = {
   WORD_PROCESSING_ERROR: 'WORD_PROCESSING_ERROR',
 } as const;
 
-export type ErrorCode = typeof ErrorCodes[keyof typeof ErrorCodes];
-
 /**
  * Error severity levels for monitoring and alerting
  */
@@ -657,4 +655,3 @@ export function createError(code: string, options: AppErrorOptions = {}): AppErr
 export function isAppError(error: unknown): error is AppError {
   return error instanceof AppError;
 }
-

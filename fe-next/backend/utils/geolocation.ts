@@ -30,10 +30,6 @@ interface GeoData {
   message?: string;
 }
 
-interface CachedGeoData extends GeoData {
-  expires?: number;
-}
-
 interface MemoryCacheEntry {
   data: GeoData;
   expires: number;

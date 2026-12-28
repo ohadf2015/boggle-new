@@ -40,7 +40,6 @@ export {
 export { syncLocalJSONToDatabase as _syncLocalJSONToDatabase } from './wikipediaWordAdmin';
 
 const AUTO_PROMOTION_SCORE_THRESHOLD = 80;
-export const AUTO_PROMOTION_THRESHOLD = AUTO_PROMOTION_SCORE_THRESHOLD;
 
 /**
  * Log Wikipedia pipeline error with structured context

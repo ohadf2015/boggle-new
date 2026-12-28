@@ -11,7 +11,6 @@ const t = initTRPC.context<TRPCContext>().create();
 
 export const router = t.router;
 export const publicProcedure = t.procedure;
-export const middleware = t.middleware;
 
 export const loggedProcedure = publicProcedure.use(async ({ path, next }) => {
   const start = Date.now();
