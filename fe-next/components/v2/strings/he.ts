@@ -174,7 +174,7 @@ export const he: V2Strings = {
     bossDown: 'הבוס נפל!',
     boss: 'בוס {n}',
     stars: '{n} מתוך {total} כוכבים',
-    spare: 'מהלכים שנשארו: {n}. +{points}',
+    spare: 'מהלכים שנשארו: {n}. \u200E+{points}',
     kinds: { warm: 'חימום', gems: 'קדחת אבני חן', bombs: 'חוליית הפצצות', stones: 'מפולת', boss: 'בוס!' },
     kindHow: { gems: 'כל אבן חן שווה עוד 5', bombs: 'פצצה מנקה את כל מה שסביבה', stones: 'מפוצצים ליד אבן כדי לשבור אותה' },
     tricks: { stones: 'הוא זורק עליך אבנים.', long: 'מילים קצרות לא משפיעות עליו.' },
