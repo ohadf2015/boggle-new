@@ -125,6 +125,7 @@ describe('join sheet room — one source for every path', () => {
     fireEvent.click(screen.getByText('card'));
     expect(props.handleJoin).not.toHaveBeenCalled();
     fireEvent.click(screen.getByText('sheet-join'));
-    expect(props.handleJoin).toHaveBeenCalledWith(false, null, 'CN2T8U', undefined, 'Sly Fox');
+    // A sheet join is always a tap, and says so: the server asks link checkers for one.
+    expect(props.handleJoin).toHaveBeenCalledWith(false, null, 'CN2T8U', undefined, 'Sly Fox', { tapped: true });
   });
 });

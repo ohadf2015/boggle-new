@@ -177,6 +177,8 @@ export const JoinGameSchema = z.object({
   practiceSeat: z.boolean().optional(),
   /** Sent only by the classroom host board, so its own rejoin is never seated as a practice seat. */
   hostSeat: z.boolean().optional(),
+  /** The player tapped join, so this is not an invite link opening by itself (see backend/utils/metaNetwork). */
+  tapped: z.boolean().optional(),
 });
 
 /**

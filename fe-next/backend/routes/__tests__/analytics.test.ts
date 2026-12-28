@@ -208,6 +208,31 @@ describe('POST /api/analytics/track — automated traffic is tagged, not dropped
     expect(insertedMeta().gameMode).toBe('classic');
   });
 
+  it('stamps metadata.is_automated for a phone user agent on a Meta address (a shared-link check)', async () => {
+    await callTrack({
+      body: { event_type: 'room_joined_via_link', session_id: 's1', metadata: { gameCode: '7RXYYB' } },
+      headers: {
+        'x-real-ip': '31.13.115.11',
+        'user-agent': 'Mozilla/5.0 (Linux; Android 12; SM-G986U1; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/591.1.0.72.94;]',
+      },
+    });
+
+    expect(insertedMeta().is_automated).toBe(true);
+    expect(insertedMeta().gameCode).toBe('7RXYYB');
+  });
+
+  it('leaves is_automated off for a player inside the Facebook app on their own network', async () => {
+    await callTrack({
+      body: { event_type: 'room_joined_via_link', session_id: 's1' },
+      headers: {
+        'x-real-ip': '99.228.120.253',
+        'user-agent': 'Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/591.1.0.72.94;]',
+      },
+    });
+
+    expect(insertedMeta().is_automated).toBeUndefined();
+  });
+
   it('leaves is_automated off for a real browser', async () => {
     await callTrack({
       body: { event_type: 'game_started', session_id: 's1' },

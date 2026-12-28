@@ -11,6 +11,10 @@ describe('classifyRoomError', () => {
       expect(classifyRoomError({ code: 'CLASSROOM_NOT_OPEN', message: 'Your teacher has not opened the game yet' })).toBe('notOpen');
     });
 
+    it('classifies JOIN_NEEDS_TAP as needsTap, never a dead room or an error', () => {
+      expect(classifyRoomError({ code: 'JOIN_NEEDS_TAP', message: 'Tap to join this room' })).toBe('needsTap');
+    });
+
     it('classifies CLASSROOM_SESSION_WAITING as sessionWaiting, never a dead-room retry', () => {
       expect(classifyRoomError({ code: 'CLASSROOM_SESSION_WAITING', message: 'Waiting for your teacher to start the next game' })).toBe('sessionWaiting');
     });

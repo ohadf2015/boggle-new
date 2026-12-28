@@ -76,6 +76,7 @@ export const ErrorCodes = {
   CLASSROOM_NOT_OPEN: 'CLASSROOM_NOT_OPEN',
   CLASSROOM_SESSION_WAITING: 'CLASSROOM_SESSION_WAITING',
   ROOM_LOCKED: 'ROOM_LOCKED',
+  JOIN_NEEDS_TAP: 'JOIN_NEEDS_TAP',
 
   // Player errors (2xxx)
   PLAYER_NOT_IN_GAME: 'PLAYER_NOT_IN_GAME',
@@ -196,6 +197,11 @@ export const ErrorRegistry: Record<string, ErrorRegistryEntry> = {
     message: 'This room is locked',
     severity: ErrorSeverity.LOW,
     httpStatus: 423
+  },
+  [ErrorCodes.JOIN_NEEDS_TAP]: {
+    message: 'Tap to join this room',
+    severity: ErrorSeverity.LOW,
+    httpStatus: 409
   },
 
   [ErrorCodes.PLAYER_NOT_IN_GAME]: {

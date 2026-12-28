@@ -245,6 +245,9 @@ export function useMpPageState() {
     joinRoomGoneSeqRef.current += 1;
     setJoinRoomGone({ code: goneCode, seq: joinRoomGoneSeqRef.current });
   }, []);
+  // The server wants a tap before it seats this visitor; the entry opens the join sheet.
+  const [joinNeedsTap, setJoinNeedsTap] = useState<{ code: string; seq: number } | null>(null);
+  const noteJoinNeedsTap = useCallback((code: string) => setJoinNeedsTap((prev) => ({ code, seq: (prev?.seq ?? 0) + 1 })), []);
   useEffect(() => {
     if (isActive) setRoomEndedOffer(null);
   }, [isActive]);
@@ -349,7 +352,7 @@ export function useMpPageState() {
     setPlayersInRoom, setPlayersInRoomThrottled, setPendingGameStart, setGameStartTime, setShowResults,
     setResultsData, setHostLeftState, onMatchStart: mpSounds.onMatchStart, roomWaitHold: roomWait.hold,
     onSessionWaiting: (href) => router.push(href),
-    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone, leavingRef, socketRef,
+    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone, onJoinNeedsTap: noteJoinNeedsTap, leavingRef, socketRef,
   });
 
   // Sync ref bridge so hooks called before the room socket get the latest socket
@@ -470,7 +473,7 @@ export function useMpPageState() {
       host: isClassroomHost,
       isClassroomMode, onStopJoining: classroomEnded === null ? stopJoining : null, waitingForTeacher: !!roomWait.waitingCode && !isClassroomHost,
       waitStalled: roomWait.stalled && !isClassroomHost, onWaitRetry: roomWait.retryNow,
-      roomEndedOffer, onRoomEndedOfferShown: clearRoomEndedOffer, joinRoomGone,
+      roomEndedOffer, onRoomEndedOfferShown: clearRoomEndedOffer, joinRoomGone, joinNeedsTap,
       setGameCode, setUsername, setRoomName, setHostUsername,
     },
     playersInRoom, handleShowResults, pendingGameStart, handleGameStartConsumed, lessonData,

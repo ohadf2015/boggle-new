@@ -37,6 +37,8 @@ export interface RejoinIntent {
   practiceSeat?: true;
   /** Classroom host board (see lib/education/classroomLivePath). */
   hostSeat?: true;
+  /** They tapped join, so a reconnect is not asked for a tap again. */
+  tapped?: true;
 }
 
 type RejoinJoin = RejoinIntent & { authToken?: string };
