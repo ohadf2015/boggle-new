@@ -35,7 +35,7 @@ export async function loadChestActivity(db: SupabaseClient, userId: string): Pro
   const [puzzleRes, huntRes, wheelRes, towerRes, connRes, freezeRes] = await Promise.all([
     db.from('daily_puzzle_attempts').select('puzzle_date,score,time_seconds')
       .eq('player_id', userId).gt('word_count', 0),
-    db.from('daily_word_hunt_attempts').select('puzzle_date,efficiency_score')
+    db.from('daily_main_plays').select('puzzle_date,efficiency_score')
       .eq('player_id', userId).eq('solved', true)
       .eq('is_catchup', false), // catch-up plays don't count toward the chest cycle
     db.from('daily_word_wheel_attempts').select('puzzle_date,score,time_seconds')

@@ -20,6 +20,8 @@ import type { PendingChest } from '@/hooks/useWeeklyChest';
 
 import {
   DAILY_MODES,
+  dailyModeEvent,
+  dailyModesFor,
   requiredDailyModes,
   dailyModeHref,
   pickPrimaryMode,
@@ -92,6 +94,8 @@ export function DailyChallengeLanding({
   party3d = false,
 }: DailyChallengeLandingProps) {
   const { t } = useLanguage();
+  // With the 3D games closed on the server, Word Hunt is back in its place.
+  const modes = party3d ? dailyModesFor(currentLanguage) : DAILY_MODES;
   const { user } = useAuth();
   const router = useRouter();
   const day = useUtcDay();
@@ -165,7 +169,11 @@ export function DailyChallengeLanding({
   // the hero for the retry). NOT gated on `loading`: every refresh flips
   // loading on while keeping the last-known hasPlayed (rules/60 Class 1).
   // Played on another device but unknown to the hunt status yet → done.
-  const wordHuntStatus: 'new' | 'won' | 'lost' = dailyStatus.hasPlayed
+  // Blast 3D in this place has no lost run, and a Word Hunt played today fills it as well.
+  const blast = modes.some((mode) => mode.game === 'blast-3d');
+  const wordHuntStatus: 'new' | 'won' | 'lost' = blast
+    ? played.wordHunt || dailyStatus.hasPlayed ? 'won' : 'new'
+    : dailyStatus.hasPlayed
     ? dailyStatus.hasSolved
       ? 'won'
       : 'lost'
@@ -186,7 +194,7 @@ export function DailyChallengeLanding({
   const anyPlayedToday = Object.values(playedById).some(Boolean);
   const isNewcomer = statusReady && !dailyPlayedStatus.failed && !dailyPlayedStatus.hasPlayedBefore && !anyPlayedToday;
 
-  const completedCount = requiredDailyModes(DAILY_MODES).filter((mode) => playedById[mode.id]).length;
+  const completedCount = requiredDailyModes(modes).filter((mode) => playedById[mode.id]).length;
 
   const playState: DailyModePlayState = {
     wordHunt: wordHuntStatus,
@@ -197,13 +205,13 @@ export function DailyChallengeLanding({
 
   const playMode = (mode: DailyModeDef) => {
     trackGrowthEvent('daily_mode_selected', {
-      mode: mode.id,
+      mode: dailyModeEvent(mode),
       primary: mode.id === primaryModeId,
       played: playedById[mode.id],
       completed: completedCount,
     });
     if (mode.id === 'word-wheel') onSelectWordWheel();
-    else if (mode.id === 'word-hunt') onSelectWordHunt();
+    else if (mode.id === 'word-hunt' && !mode.game) onSelectWordHunt();
     else router.push(dailyModeHref(mode, currentLanguage));
   };
 
@@ -214,7 +222,7 @@ export function DailyChallengeLanding({
     trackGrowthEvent('daily_hub_viewed', {
       completed: completedCount,
       newcomer: isNewcomer,
-      day_cleared: DAILY_MODES.every((mode) => playedById[mode.id]),
+      day_cleared: modes.every((mode) => playedById[mode.id]),
       streak: dailyPlayedStatus.streak.current,
       from: new URLSearchParams(window.location.search).get('from'),
     });
@@ -222,13 +230,13 @@ export function DailyChallengeLanding({
 
   // Whole day done → closure card in the hero slot. A LOST Word Hunt is not
   // "done": it stays the hero so the retry is one tap away.
-  const dayCleared = DAILY_MODES.every((mode) => playedById[mode.id]) && wordHuntStatus !== 'lost';
+  const dayCleared = modes.every((mode) => playedById[mode.id]) && wordHuntStatus !== 'lost';
   const chestProgress = {
     wordWheel: wordWheelPlayed,
     wordHunt: wordHuntStatus === 'won',
     connections: playedById.connections,
   };
-  const primaryMode = dayCleared ? undefined : DAILY_MODES.find((mode) => mode.id === primaryModeId);
+  const primaryMode = dayCleared ? undefined : modes.find((mode) => mode.id === primaryModeId);
   // The chest at the end of the map shows the same state as the chest card, and opens through it.
   const chestOpened = useTodayChestOpened(Boolean(user));
   const worldChest = {
@@ -258,15 +266,16 @@ export function DailyChallengeLanding({
         animate={!reducedMotion}
         day={day}
         ready={statusReady}
-        modes={DAILY_MODES.map((mode) => ({
+        modes={modes.map((mode) => ({
           id: mode.id,
           title: t(mode.titleKey),
           art: mode.art,
           accent: mode.accent,
           optional: Boolean(mode.optional),
+          isNew: mode.isNew,
           state: mode.id === 'word-hunt' && wordHuntStatus === 'lost' ? 'lost' : playedById[mode.id] ? 'done' : mode.id === primaryMode?.id ? 'next' : 'todo',
           score: local.scores[mode.id] ?? null,
-          busy: mode.id === 'word-hunt' ? dailyStatus.loading : false,
+          busy: mode.id === 'word-hunt' && !mode.game ? dailyStatus.loading : false,
           onPlay: () => playMode(mode),
         }))}
         streak={{ loading: streakView.loading, current: streakView.current, nextChest: streakView.milestone?.next ?? null }}
@@ -310,7 +319,7 @@ export function DailyChallengeLanding({
 
       <DailyHubIntro />
 
-      {party3d && <DailyBeta3d lang={currentLanguage} day={day} t={t} />}
+      {party3d && <DailyBeta3d lang={currentLanguage} day={day} t={t} blastIsDaily={blast} />}
 
       <LeaderboardTeaser
         key={day}

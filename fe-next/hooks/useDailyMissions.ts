@@ -15,6 +15,7 @@
  * getDailyQuests() determines which condition-based quest fills each slot per day.
  */
 
+import { blastIsDaily } from '@/lib/dailyModes';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -78,7 +79,13 @@ interface MissionRow {
   grand_slam_celebrated?: boolean | null;
 }
 
-function buildMissions(data: MissionRow | null): Mission[] {
+/** Where Blast 3D holds Word Hunt's place in the day, the quest to play that place asks for Blast 3D. */
+function questText(quest: DailyQuest, language: string): { titleKey: string; descKey: string } {
+  const key = quest.mode === 'word-hunt' && blastIsDaily(language) ? 'quests.daily.play_blast3d' : null;
+  return key ? { titleKey: `${key}.title`, descKey: `${key}.desc` } : { titleKey: quest.titleKey, descKey: quest.descKey };
+}
+
+function buildMissions(data: MissionRow | null, language: string): Mission[] {
   const quests = getDailyQuests();
   const d = data ?? {
     word_hunt_completed: false,
@@ -91,8 +98,7 @@ function buildMissions(data: MissionRow | null): Mission[] {
     type: quest.type,
     family: quest.family,
     target: quest.target,
-    titleKey: quest.titleKey,
-    descKey: quest.descKey,
+    ...questText(quest, language),
     icon: quest.icon,
     completed: d[SLOT_COLUMNS[i]],
     href: quest.href,
@@ -117,14 +123,14 @@ async function requestCelebration(key: CelebrationKey): Promise<{ ok: boolean; n
 
 export function useDailyMissions(): UseDailyMissionsReturn {
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const playQuestSound = useQuestSound();
   const playerId = user?.id ?? null;
   const pathname = usePathname();
   const isMounted = useRef(true);
   const didMountRef = useRef(false);
 
-  const [missions, setMissions] = useState<Mission[]>(buildMissions(null));
+  const [missions, setMissions] = useState<Mission[]>(buildMissions(null, language));
   const [grandSlamClaimed, setGrandSlamClaimed] = useState(false);
   const [loading, setLoading] = useState(true);
   const celebratedRef = useRef<Record<CelebrationKey, boolean>>({
@@ -158,7 +164,7 @@ export function useDailyMissions(): UseDailyMissionsReturn {
 
   const fetchMissions = useCallback(async () => {
     if (!playerId) {
-      setMissions(buildMissions(null));
+      setMissions(buildMissions(null, language));
       setLoading(false);
       return;
     }
@@ -167,7 +173,7 @@ export function useDailyMissions(): UseDailyMissionsReturn {
       '@/lib/supabase'
     );
     if (!supabase) {
-      setMissions(buildMissions(null));
+      setMissions(buildMissions(null, language));
       setLoading(false);
       return;
     }
@@ -187,7 +193,7 @@ export function useDailyMissions(): UseDailyMissionsReturn {
       if (!isMounted.current) return;
 
       if (error || !data) {
-        setMissions(buildMissions(null));
+        setMissions(buildMissions(null, language));
         setGrandSlamClaimed(false);
         celebratedRef.current = {
           word_hunt: false,
@@ -196,7 +202,7 @@ export function useDailyMissions(): UseDailyMissionsReturn {
           grand_slam: false,
         };
       } else {
-        setMissions(buildMissions(data as MissionRow));
+        setMissions(buildMissions(data as MissionRow, language));
         setGrandSlamClaimed(data.grand_slam_claimed ?? false);
         celebratedRef.current = {
           word_hunt: Boolean(data.word_hunt_celebrated),
@@ -206,11 +212,11 @@ export function useDailyMissions(): UseDailyMissionsReturn {
         };
       }
     } catch {
-      if (isMounted.current) setMissions(buildMissions(null));
+      if (isMounted.current) setMissions(buildMissions(null, language));
     } finally {
       if (isMounted.current) setLoading(false);
     }
-  }, [playerId]);
+  }, [playerId, language]);
 
   useEffect(() => {
     isMounted.current = true;

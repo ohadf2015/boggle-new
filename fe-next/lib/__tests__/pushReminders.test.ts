@@ -53,7 +53,7 @@ function setup() {
     if (table === 'user_push_tokens') return makeBuilder(tokensResult);
     if (table === 'profiles') return makeBuilder(profilesResult);
     if (table === 'daily_word_wheel_attempts') return makeBuilder(wheelAttemptsResult);
-    if (table === 'daily_word_hunt_attempts') return makeBuilder(wordHuntAttemptsResult);
+    if (table === 'daily_main_plays') return makeBuilder(wordHuntAttemptsResult);
     if (table === 'user_notification_preferences') return makeBuilder(prefsResult);
     if (table === 'v_user_daily_play_avg') return makeBuilder(avgViewResult);
     return makeBuilder({ data: [], error: null });
@@ -124,7 +124,7 @@ describe('getDailyChallengePushRecipients', () => {
     const tablesQueried = mockFrom.mock.calls.map((c) => c[0]);
     expect(tablesQueried).not.toContain('daily_challenges');
     expect(tablesQueried).not.toContain('daily_puzzle_attempts');
-    expect(tablesQueried).toContain('daily_word_hunt_attempts');
+    expect(tablesQueried).toContain('daily_main_plays');
     expect(tablesQueried).toContain('daily_word_wheel_attempts');
   });
 

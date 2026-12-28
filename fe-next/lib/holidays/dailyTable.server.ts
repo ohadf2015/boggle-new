@@ -111,7 +111,7 @@ export async function leaveHolidayTable(i: { supabase: SupabaseClient; userId: s
 
 async function memberScores(supabase: SupabaseClient, ids: string[], win: HolidayWindow) {
   const { data, error } = await supabase
-    .from('daily_word_hunt_attempts')
+    .from('daily_main_plays')
     .select('player_id, puzzle_date, efficiency_score')
     .in('player_id', ids)
     .gte('puzzle_date', win.start)

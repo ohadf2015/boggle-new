@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient()
 
     // Pick table based on mode
-    const table = mode === 'word-wheel' ? 'daily_word_wheel_attempts' : 'daily_word_hunt_attempts'
+    const table = mode === 'word-wheel' ? 'daily_word_wheel_attempts' : 'daily_main_plays'
 
     // Any attempt counts as played: a failed Word Hunt is locked by check-played just like a solved one.
     let query = supabase

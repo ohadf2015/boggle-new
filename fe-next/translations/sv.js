@@ -11817,6 +11817,9 @@ const sv = {
 "newcomerTip": "Ny här? Börja med {mode}. Det tar ungefär 2 minuter.",
 "dismissTip": "Uppfattat",
 "bonusTag": "Bonus",
+"newTag": "Ny",
+"blast3d": { "title": "Blast 3D", "desc": "Dra ord, spräng tornet, besegra två bossar" },
+"moreToday": { "title": "Fler spel idag", "line": "Ett försök per spel. Du behöver dem inte för att klara dagen." },
 "play": "Spela",
 "timed": "På tid",
 "noTimer": "Ingen tidsgräns",
@@ -20926,6 +20929,7 @@ const sv = {
         "title": "Hjärnboost",
         "desc": "Slutför en hjärnträning"
       },
+      "play_blast3d": { "title": "Dags för en smäll", "desc": "Spela dagens Blast 3D" },
       "play_wordhunt": {
         "title": "I jakt",
         "desc": "Spela dagens ordjakt"

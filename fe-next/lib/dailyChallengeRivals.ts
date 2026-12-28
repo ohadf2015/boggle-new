@@ -119,7 +119,7 @@ export async function findDailyChallengeRivals(
       .eq('puzzle_date', today)
       .gt('score', 0),
     supabase
-      .from('daily_word_hunt_attempts')
+      .from('daily_main_plays')
       .select('player_id, solved, language')
       .eq('puzzle_date', today)
       .eq('solved', true),

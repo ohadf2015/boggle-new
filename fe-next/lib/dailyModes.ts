@@ -32,6 +32,10 @@ export interface DailyModeDef<Id extends DailyResultsModeId = DailyModeId> {
    * mascot for Connections.
    */
   art: string;
+  /** The game played in this place, when it is not the one the place is named after. */
+  game?: 'blast-3d';
+  /** The hub hangs a "new" tag on it until it is played. */
+  isNew?: boolean;
   /** The game opens on its own step/title card, so shared arrival surfaces stay bare. */
   ownsIntro?: boolean;
 }
@@ -67,6 +71,42 @@ export const DAILY_MODES: readonly DailyModeDef[] = [
     art: '/daily/modes/connections.webp',
   },
 ];
+
+/**
+ * Blast 3D in Word Hunt's place (owner's call, 2026-12-28). It keeps the
+ * place's id, so streaks, chests, quests and boards count either game the same
+ * way; only what the player sees and where it leads differ. Word Hunt stays
+ * playable at /daily/word-hunt.
+ */
+export const BLAST_DAILY: DailyModeDef = {
+  id: 'word-hunt',
+  game: 'blast-3d',
+  isNew: true,
+  path: '/daily/blast-3d',
+  timed: false,
+  titleKey: 'daily.hub.blast3d.title',
+  descKey: 'daily.hub.blast3d.desc',
+  accent: 'orange',
+  art: '/daily/modes/blast-3d.webp',
+};
+
+/** Only these languages have the 3D game's words. */
+const BLAST_LANGUAGES: readonly string[] = ['en', 'he'];
+
+/** Is Blast 3D the daily here? NEXT_PUBLIC_BLAST_DAILY_OFF=1 puts Word Hunt back everywhere (needs a new build). */
+export function blastIsDaily(language: string): boolean {
+  return process.env.NEXT_PUBLIC_BLAST_DAILY_OFF !== '1' && BLAST_LANGUAGES.includes(language);
+}
+
+const WITH_BLAST = DAILY_MODES.map((mode) => (mode.id === 'word-hunt' ? BLAST_DAILY : mode));
+
+/** Today's modes as this language plays them. Anything that names or links a mode reads this. */
+export function dailyModesFor(language: string): readonly DailyModeDef[] {
+  return blastIsDaily(language) ? WITH_BLAST : DAILY_MODES;
+}
+
+/** The mode's name in analytics: the game that is really played. */
+export const dailyModeEvent = (mode: Pick<DailyModeDef, 'id' | 'game'>): string => mode.game ?? mode.id;
 
 /**
  * Word Tower's own daily climb. NOT part of the daily challenge (kept out of

@@ -11509,6 +11509,9 @@ const ja = {
 "newcomerTip": "初めての方は{mode}から始めましょう。約2分で遊べます。",
 "dismissTip": "OK",
 "bonusTag": "ボーナス",
+"newTag": "新着",
+"blast3d": { "title": "ブラスト3D", "desc": "単語をなぞってタワーを爆破、2体のボスを倒そう" },
+"moreToday": { "title": "今日のほかのゲーム", "line": "挑戦は1回ずつ。今日のクリアには必要ありません。" },
 "play": "プレイ",
 "timed": "制限時間あり",
 "noTimer": "時間制限なし",
@@ -20567,6 +20570,7 @@ const ja = {
         "title": "脳トレ",
         "desc": "ブレインドリルを完了"
       },
+      "play_blast3d": { "title": "ドカンと一発", "desc": "今日のブラスト3Dをプレイ" },
       "play_wordhunt": {
         "title": "狩猟開始",
         "desc": "今日のワードハントをプレイ"

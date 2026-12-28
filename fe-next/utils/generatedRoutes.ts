@@ -75,6 +75,7 @@ export const PUBLIC_ROUTES: string[] = [
   "/daily",
   "/daily-word-wheel",
   "/daily/archive",
+  "/daily/blast-3d",
   "/daily/word-hunt",
   "/daily/word-wheel",
   "/dev/boss",

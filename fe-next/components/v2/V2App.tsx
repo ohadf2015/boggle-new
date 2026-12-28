@@ -1,9 +1,10 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { blastIsDaily } from '@/lib/dailyModes';
 import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
 import type { DailyGame, V2Lang } from '@/shared/v2/types';
-import { DailyFinale, DailyHead, DailyPanel } from './hud/Daily';
+import { DailyFinale, DailyHead, DailyPanel, dailyName } from './hud/Daily';
 import { Dress } from './hud/Dress';
 import { BlastPad } from './hud/Blast';
 import { FindPad, OnlyHead } from './hud/Classic';
@@ -106,6 +107,11 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
     if (view && stageState === 'on') stage.current?.sync(view, clock() - view.phase.startedAt);
   }, [view, stageState, clock]);
   useEffect(() => onFx((f, me) => stage.current?.fx(f, me)), [onFx]);
+
+  // No 3D on this phone: Word Hunt fills the same place in the day, so nobody loses the streak to it.
+  useEffect(() => {
+    if (stageState === 'off' && daily === 'run' && view?.daily && view.daily.state !== 'loading' && !view.daily.mine && blastIsDaily(locale)) window.location.replace(`/${locale}/daily/word-hunt`);
+  }, [stageState, daily, view, locale]);
 
   const onBeat = useCallback((b: Beat, r: Reveal, late: boolean) => stage.current?.beat(b, r, late), []);
   const show = useReveal(view, clock, onBeat);
@@ -243,7 +249,7 @@ function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Stri
         <div className={css.bar}>
           <button type="button" className={css.ico} aria-label={t.exit} onClick={() => { void sfx.del(); onExit(); }}><Icon name="back" /></button>
           {run ? !run.offer && <Trail waves={run.waves} wave={run.wave} stars={run.stars} /> : view && (phase === 'answer' || racing) ? <TimeBar view={view} room={room} /> : (
-            view?.daily ? <span className={css.dayName}>{phase !== 'finale' && fill(t.daily.title, { game: t.games[view.daily.game] })}</span> : view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
+            view?.daily ? <span className={css.dayName}>{phase !== 'finale' && dailyName(t, view.daily.game)}</span> : view && <button type="button" className={css.invite} onClick={() => void invite()}><Icon name="share" /><span>{t.invite}</span><b dir="ltr">{view.code}</b></button>
           )}
           <button type="button" className={css.ico} aria-label={quiet ? t.soundOn : t.soundOff} aria-pressed={quiet} onClick={() => { setMuted(!quiet); setQuiet(!quiet); }}><Icon name={quiet ? 'mute' : 'sound'} /></button>
         </div>

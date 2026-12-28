@@ -22,7 +22,7 @@ function makeDb(rows: Rows) {
 describe('loadChestActivity', () => {
   it('counts Word Tower and Connections days but gives them no score rows', async () => {
     const { db } = makeDb({
-      daily_word_hunt_attempts: [{ puzzle_date: '2026-05-10', efficiency_score: 900 }],
+      daily_main_plays: [{ puzzle_date: '2026-05-10', efficiency_score: 900 }],
       daily_word_tower_attempts: [{ puzzle_date: '2026-05-11' }],
       connections_daily_scores: [{ puzzle_date: '2026-05-12' }],
       daily_streak_freezes: [{ frozen_date: '2026-05-09' }],
@@ -43,7 +43,7 @@ describe('loadChestActivity', () => {
     expect(calls.connections_daily_scores).toEqual(
       expect.arrayContaining([['eq', 'player_id', 'u1'], ['gt', 'puzzles_solved', 0]]),
     )
-    expect(calls.daily_word_hunt_attempts).toEqual(
+    expect(calls.daily_main_plays).toEqual(
       expect.arrayContaining([['eq', 'player_id', 'u1'], ['eq', 'solved', true], ['eq', 'is_catchup', false]]),
     )
   })
