@@ -24,6 +24,7 @@
 
 'use client';
 
+import { SOCKET_TRANSPORTS } from '@/lib/multiplayer/socketTransports';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -129,7 +130,7 @@ export function useDuelSocket(options?: UseDuelSocketOptions): UseDuelSocketRetu
     // Connect to /duel namespace with user credentials in handshake auth
     // so server middleware can set socket.data.userId / socket.data.displayName
     const socket = io(`${baseUrl}/duel`, {
-      transports: ['websocket', 'polling'],
+      ...SOCKET_TRANSPORTS,
       reconnection: true,
       reconnectionDelay: 1000,
       reconnectionAttempts: 5,

@@ -7,6 +7,7 @@
 
 'use client';
 
+import { SOCKET_TRANSPORTS } from '@/lib/multiplayer/socketTransports';
 import { TEACHER_CARD_REQUIRED } from '@/lib/education/teacherPlanRule';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
@@ -90,7 +91,7 @@ export function useClassroomLaunchSocket(t: Translate) {
       }
       if (disposed) return;
 
-      socketInstance = io(getSocketURL(), { transports: ['websocket', 'polling'], auth: token ? { token } : {} });
+      socketInstance = io(getSocketURL(), { ...SOCKET_TRANSPORTS, auth: token ? { token } : {} });
 
       // The server also broadcasts `{gameCode, classroomId, …}` to the class room under this
       // event name; only the teacher's own `{success:true, gameCode}` is the confirmation.
