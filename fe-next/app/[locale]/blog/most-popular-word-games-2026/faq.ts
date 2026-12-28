@@ -18,6 +18,10 @@ export const faqByLocale: Record<string, FaqItem[]> = {
       answer: 'For a one-a-day habit, Wordle is the best free option. For category puzzles, NYT Connections. For real-time multiplayer with no pay-to-win power-ups, LexiClash is free in the browser with daily challenges, boss battles, and support for English, Hebrew, Swedish, Japanese, Spanish and Russian.',
     },
     {
+      question: 'What new word games can I play online with friends for free?',
+      answer: 'NYT Crossplay, launched in January 2026, is a two-player, turn-based game in a free app for iOS and Android. LexiClash runs in the browser with no download or sign-up: one person opens a room and shares the link or room code, and everyone plays the same letter grid at the same time.',
+    },
+    {
       question: 'Why did word games become so popular?',
       answer: 'Four forces drove the boom: the daily-habit loop (one puzzle a day builds a streak), guilt-free "brain-good" screen time, the share button turning every solve into free marketing, and word games finally going multilingual.',
     },
