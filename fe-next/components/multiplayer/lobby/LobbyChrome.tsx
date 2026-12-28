@@ -89,7 +89,7 @@ export function LobbyChatLauncher({ onPress, unread, t, className }: { onPress: 
       </span>
       <span className="min-w-0 flex-1 flex flex-col">
         <span className="font-neo-display text-[length:calc(15px*var(--mp-u,1))] font-bold uppercase tracking-wider text-neo-white">{t('mpUi.lobby.chat')}</span>
-        <span className="truncate text-[length:calc(13px*var(--mp-u,1))] font-bold text-neo-white/70">
+        <span className="truncate text-[length:calc(13px*var(--mp-u,1))] max-[719px]:text-sm font-bold text-neo-white/70">
           {unread > 0 ? t('mpUi.lobby.chatUnread', { count: unread }) : t('mpUi.lobby.chatHint')}
         </span>
       </span>

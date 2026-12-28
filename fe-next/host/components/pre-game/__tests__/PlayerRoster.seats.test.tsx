@@ -61,7 +61,7 @@ describe('PlayerRoster — the 8-seat lobby grid', () => {
     render(<PlayerRoster players={room} username="Ada" gameCode="ABCD" maxPlayers={8} t={t} variant="guest" />);
     const empty = screen.getAllByTestId('lobby-seat-empty');
     expect(empty[0].tagName).not.toBe('BUTTON');
-    expect(screen.getAllByText('common.join').length).toBe(1);
+    expect(screen.getAllByText('mpUi.entry.joinRow').length).toBe(1);
     expect(screen.queryByLabelText('hostView.kickPlayer')).toBeNull();
     expect(screen.queryByLabelText('hostView.removeBot')).toBeNull();
   });
@@ -70,7 +70,7 @@ describe('PlayerRoster — the 8-seat lobby grid', () => {
     render(<PlayerRoster players={room} username="Ada" gameCode="ABCD" maxPlayers={8} t={t} variant="guest" readyUsernames={['Ada']} />);
     const ready = screen.getByText('hostView.playersReady');
     expect(ready.className).toMatch(/max-\[479px\]:sr-only/);
-    expect(screen.getByText('common.join').className).toMatch(/\btruncate\b/);
+    expect(screen.getByText('mpUi.entry.joinRow').className).toMatch(/\btruncate\b/);
   });
 
   it('a long name is clipped to its own column instead of running into the next seat (390px phone)', () => {
@@ -92,6 +92,7 @@ describe('PlayerRoster — the 8-seat lobby grid', () => {
     // Then it is clamped to two lines, never single-line truncated
     expect(name.className).not.toMatch(/\btruncate\b/);
     expect(name.className).toMatch(/\bline-clamp-2\b/);
+    expect(name.className).toMatch(/max-\[719px\]:line-clamp-3/);
     // And it wraps only at its natural seams (camel humps, letter→digit), balanced —
     // not at ANY character: overflow-wrap:anywhere orphaned "0p" under "LobJoinTp4s".
     expect(name.className).not.toMatch(/overflow-wrap:anywhere/);

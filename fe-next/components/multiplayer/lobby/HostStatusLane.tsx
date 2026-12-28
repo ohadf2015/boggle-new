@@ -41,7 +41,7 @@ export function HostStatusLane({
     <button
       type="button"
       onClick={onPress}
-      className={cn('ms-auto shrink-0 h-8 px-3 rounded-neo border-2 text-xs uppercase', tone)}
+      className={cn('ms-auto shrink-0 h-8 px-3 rounded-neo border-2 text-xs max-[719px]:text-sm uppercase', tone)}
     >
       {t('common.cancel')}
     </button>
@@ -70,7 +70,7 @@ export function HostStatusLane({
     lane = <SoloPlayPrompt onPlayVsBots={onPlayVsBots} t={t} />;
   } else if (adHold) {
     lane = (
-      <p role="status" className={cn(LANE, 'border-neo-cyan/50 bg-neo-navy-light text-neo-cyan font-neo-body font-normal text-xs')}>
+      <p role="status" className={cn(LANE, 'border-neo-cyan/50 bg-neo-navy-light text-neo-cyan font-neo-body font-normal text-xs max-[719px]:text-sm')}>
         {t('hostView.adWatchHold')}
       </p>
     );
