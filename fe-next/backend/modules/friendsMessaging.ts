@@ -84,66 +84,6 @@ export async function sendMessage(
 }
 
 /**
- * Get message history between two users
- */
-export async function getMessages(
-  userId: string,
-  friendId: string,
-  limit: number = 50,
-  before?: number
-): Promise<{ messages: Message[]; hasMore: boolean; oldestTimestamp: number }> {
-  try {
-    const supabase = getSupabase();
-    if (!supabase) {
-      logger.error('FRIENDS_MANAGER', 'Supabase client not available');
-      return { messages: [], hasMore: false, oldestTimestamp: 0 };
-    }
-
-    // Filter out messages deleted by the requesting user (F-20)
-    let query = supabase
-      .from('friend_messages')
-      .select('*')
-      .or(`and(sender_id.eq.${userId},recipient_id.eq.${friendId},deleted_for_sender.eq.false),and(sender_id.eq.${friendId},recipient_id.eq.${userId},deleted_for_recipient.eq.false)`)
-      .order('created_at', { ascending: false })
-      .limit(limit + 1);
-
-    if (before) {
-      query = query.lt('created_at', new Date(before).toISOString());
-    }
-
-    const { data, error } = await query;
-
-    if (error) {
-      logger.error('FRIENDS_MANAGER', `Error getting messages: ${error.message}`);
-      return { messages: [], hasMore: false, oldestTimestamp: 0 };
-    }
-
-    const hasMore = data.length > limit;
-    const messages = data.slice(0, limit);
-    const conversationId = [userId, friendId].sort().join('_');
-
-    return {
-      messages: messages.map(msg => ({
-        messageId: msg.id,
-        conversationId,
-        fromUserId: msg.sender_id,
-        toUserId: msg.recipient_id,
-        message: msg.message,
-        timestamp: new Date(msg.created_at).getTime(),
-        isRead: msg.read,
-        readAt: msg.read_at ? new Date(msg.read_at).getTime() : undefined,
-        isDeleted: msg.deleted_for_sender || msg.deleted_for_recipient,
-      })).reverse(),
-      hasMore,
-      oldestTimestamp: messages.length > 0 ? new Date(messages[messages.length - 1].created_at).getTime() : 0,
-    };
-  } catch (error) {
-    logger.error('FRIENDS_MANAGER', `Exception getting messages: ${(error as Error).message}`);
-    return { messages: [], hasMore: false, oldestTimestamp: 0 };
-  }
-}
-
-/**
  * Mark messages as read
  */
 export async function markMessagesRead(
@@ -237,41 +177,5 @@ export async function deleteMessage(
   } catch (error) {
     logger.error('FRIENDS_MANAGER', `Exception deleting message: ${(error as Error).message}`);
     return { success: false, errorCode: 'SERVER_ERROR' };
-  }
-}
-
-/**
- * Get unread message count
- */
-export async function getUnreadCount(userId: string, friendId?: string): Promise<number> {
-  try {
-    const supabase = getSupabase();
-    if (!supabase) {
-      logger.error('FRIENDS_MANAGER', 'Supabase client not available');
-      return 0;
-    }
-
-    let query = supabase
-      .from('friend_messages')
-      .select('id', { count: 'exact', head: true })
-      .eq('recipient_id', userId)
-      .eq('read', false)
-      .eq('deleted_for_recipient', false);
-
-    if (friendId) {
-      query = query.eq('sender_id', friendId);
-    }
-
-    const { count, error } = await query;
-
-    if (error) {
-      logger.error('FRIENDS_MANAGER', `Error getting unread count: ${error.message}`);
-      return 0;
-    }
-
-    return count || 0;
-  } catch (error) {
-    logger.error('FRIENDS_MANAGER', `Exception getting unread count: ${(error as Error).message}`);
-    return 0;
   }
 }

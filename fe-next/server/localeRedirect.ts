@@ -28,16 +28,7 @@ export interface GeoRequest extends Request {
 // Re-exported so existing imports keep working. Country is a weak fallback only.
 export { COUNTRY_TO_LOCALE };
 
-export const SUPPORTED_LOCALES: string[] = ['he', 'en', 'sv', 'ja', 'es', 'ru'];
 export const DEFAULT_LOCALE: string = 'en';
-
-// Social media crawler user agents
-const SOCIAL_CRAWLERS: string[] = [
-  'whatsapp', 'facebookexternalhit', 'facebot', 'twitterbot',
-  'linkedinbot', 'slackbot', 'telegrambot', 'discordbot',
-  'pinterest', 'redditbot', 'embedly', 'quora link preview',
-  'outbrain', 'vkshare', 'w3c_validator'
-];
 
 // SEO search engine crawler user agents
 const SEO_CRAWLERS: string[] = [
@@ -47,16 +38,6 @@ const SEO_CRAWLERS: string[] = [
   'google-inspectiontool', 'google-extended', 'bytespider',
   'gptbot', 'claudebot', 'anthropic-ai', 'ccbot'
 ];
-
-/**
- * Detect if request is from a social media crawler
- * @param userAgent - User agent string
- * @returns Whether the request is from a crawler
- */
-export function isSocialCrawler(userAgent: string): boolean {
-  const ua = (userAgent || '').toLowerCase();
-  return SOCIAL_CRAWLERS.some(bot => ua.includes(bot));
-}
 
 /**
  * Detect if request is from an SEO search engine crawler
@@ -79,13 +60,6 @@ export function isNonBrowserClient(userAgent: string): boolean {
   const ua = (userAgent || '').trim();
   if (!ua) return true;
   return !/mozilla/i.test(ua);
-}
-
-/**
- * Detect if request is from any type of bot (social or SEO)
- */
-export function isBot(userAgent: string): boolean {
-  return isSocialCrawler(userAgent) || isSeoCrawler(userAgent);
 }
 
 /**

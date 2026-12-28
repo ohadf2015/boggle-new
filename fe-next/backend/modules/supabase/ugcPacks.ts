@@ -180,26 +180,6 @@ export async function toggleUpvote(
   return { upvoted: true, newCount: (pack as { upvote_count: number } | null)?.upvote_count ?? 0 };
 }
 
-export async function recordPackPlay(
-  packId: string,
-  playerId: string | null,
-  guestFingerprint: string | null,
-  wordsFoundFromPack: number,
-  totalScore: number
-): Promise<void> {
-  const supabase = getSupabase()!;
-
-  await supabase.from('ugc_pack_plays').insert({
-    pack_id: packId,
-    player_id: playerId,
-    guest_fingerprint: guestFingerprint,
-    words_found_from_pack: wordsFoundFromPack,
-    total_score: totalScore,
-  });
-
-  await supabase.rpc('increment_pack_play', { pack_id: packId });
-}
-
 export async function submitPackReport(
   packId: string,
   reporterId: string,

@@ -18,18 +18,14 @@ import { invalidateFriendshipStatus } from '../redis';
 // Re-export messaging and challenge modules for backward compatibility
 export {
   sendMessage,
-  getMessages,
   markMessagesRead,
   deleteMessage,
-  getUnreadCount,
 } from './friendsMessaging';
 
 export {
   sendChallenge,
   acceptChallenge,
   declineChallenge,
-  getPendingChallenges,
-  expireOldChallenges,
 } from './friendsChallenges';
 
 // ==================== Friend Management ====================
@@ -241,37 +237,6 @@ export async function acceptFriendRequest(
   } catch (error) {
     logger.error('FRIENDS_MANAGER', `Exception accepting friend request: ${(error as Error).message}`);
     return { success: false, errorCode: 'SERVER_ERROR' };
-  }
-}
-
-/**
- * Decline a friend request.
- * Requires `userId` to verify the decliner is the intended recipient (friend_id).
- */
-export async function declineFriendRequest(requestId: string, userId: string): Promise<{ success: boolean }> {
-  try {
-    const supabase = getSupabase();
-    if (!supabase) {
-      logger.error('FRIENDS_MANAGER', 'Supabase client not available');
-      return { success: false };
-    }
-
-    const { error } = await supabase
-      .from('friends')
-      .delete()
-      .eq('id', requestId)
-      .eq('friend_id', userId)
-      .eq('status', 'pending');
-
-    if (error) {
-      logger.error('FRIENDS_MANAGER', `Error declining friend request: ${error.message}`);
-      return { success: false };
-    }
-
-    return { success: true };
-  } catch (error) {
-    logger.error('FRIENDS_MANAGER', `Exception declining friend request: ${(error as Error).message}`);
-    return { success: false };
   }
 }
 

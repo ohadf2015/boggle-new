@@ -12,12 +12,7 @@ import type { Socket } from 'socket.io';
 import type { Request } from 'express';
 import { clientIpFromExpress, clientIpFromHeaders } from '@/lib/clientIp';
 import logger from './logger';
-import {
-  isIpBlockedRedis,
-  blockIpRedis,
-  checkRateLimitRedis,
-  RATE_LIMIT_KEYS,
-} from '../redis/rateLimit';
+import { isIpBlockedRedis } from '../redis/rateLimit';
 
 // NOTE: Do NOT re-export from apiRateLimiter here — it creates a circular dependency
 // (apiRateLimiter imports RateLimiterCore from this file).
@@ -461,11 +456,6 @@ export function checkRateLimit(socketId: string, weight: number = 1): boolean {
   return !result.limited;
 }
 
-export function checkRateLimitDetailed(socketId: string, weight: number = 1): { allowed: boolean; reason?: string } {
-  const result = rateLimiterInstance.isRateLimited(socketId, weight);
-  return { allowed: !result.limited, reason: result.reason };
-}
-
 export function resetRateLimit(socketId: string): void {
   rateLimiterInstance.removeClient(socketId);
 }
@@ -490,35 +480,6 @@ export async function isIpBlockedAsync(ip: string): Promise<boolean> {
   }
 
   return false;
-}
-
-export async function blockIpAsync(ip: string, durationMs?: number): Promise<void> {
-  const duration = durationMs ?? rateLimiterInstance.blockDurationMs;
-  rateLimiterInstance.blockIp(ip, duration);
-  await blockIpRedis(ip, duration);
-}
-
-export async function checkRateLimitAsync(
-  key: string,
-  ip: string,
-  options: { maxRequests: number; windowMs: number; weight?: number }
-): Promise<{ allowed: boolean; reason?: string; remaining: number }> {
-  if (await isIpBlockedAsync(ip)) {
-    return { allowed: false, reason: 'ip_blocked', remaining: 0 };
-  }
-
-  const redisKey = RATE_LIMIT_KEYS.socket(key);
-  const result = await checkRateLimitRedis(redisKey, {
-    maxRequests: options.maxRequests,
-    windowMs: options.windowMs,
-    weight: options.weight ?? 1,
-  });
-
-  return {
-    allowed: !result.limited,
-    reason: result.reason,
-    remaining: result.remaining,
-  };
 }
 
 export default rateLimiterInstance;

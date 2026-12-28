@@ -54,17 +54,3 @@ export async function claimDailyPassPush(recipientUserId: string, date: string):
     return true;
   }
 }
-
-/** Test-only: drop the dedup key so suites can re-arm without waiting 60s. */
-export async function clearDirectMessagePushDedup(
-  recipientUserId: string,
-  senderUserId: string,
-): Promise<void> {
-  try {
-    const redis = getRedisClient();
-    if (!redis) return;
-    await redis.del(`push:dm:${recipientUserId}:${senderUserId}`);
-  } catch {
-    // best-effort cleanup
-  }
-}

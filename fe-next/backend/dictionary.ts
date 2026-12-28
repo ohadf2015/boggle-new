@@ -25,11 +25,6 @@ const spanishAccentMap: Record<string, string> = {
   'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u'
 };
 
-function normalizeSpanishLetter(letter: string): string {
-  const lower = letter.toLowerCase();
-  return spanishAccentMap[lower] || lower;
-}
-
 function normalizeSpanishWord(word: string): string {
   return word.split('').map(c => {
     const lower = c.toLowerCase();
@@ -446,10 +441,6 @@ function isDictionaryWord(word: string, language: Language): boolean | null {
   return dictionary.isValidWord(word, language);
 }
 
-function getAvailableDictionaries(): Language[] {
-  return ['en', 'he', 'sv', 'ja', 'es', 'ru'];
-}
-
 function normalizeWord(word: string, language: Language): string {
   switch (language) {
     case 'he': return normalizeHebrewWord(word);
@@ -500,16 +491,13 @@ async function removeApprovedWord(word: string, language: Language): Promise<boo
 export {
   dictionary,
   isDictionaryWord,
-  getAvailableDictionaries,
   normalizeHebrewWord,
-  normalizeSpanishLetter,
   normalizeSpanishWord,
   normalizeWord,
   addApprovedWord,
   removeApprovedWord,
 };
 
-export const load = (): Promise<void> => dictionary.load();
 export const loadEnglishOnly = (): Promise<void> => dictionary.loadEnglishOnly();
 export const isValidWord = (word: string, language: Language): boolean | null => dictionary.isValidWord(word, language);
 /** Loads the language first, so a cold (never loaded) language can't silently reject every word. */
@@ -535,18 +523,11 @@ export const isValidWordCached = async (word: string, language: Language): Promi
   }
   return result;
 };
-export const isValidEnglishWord = (word: string): boolean | null => dictionary.isValidEnglishWord(word);
-export const isValidHebrewWord = (word: string): boolean | null => dictionary.isValidHebrewWord(word);
-export const isValidSwedishWord = (word: string): boolean | null => dictionary.isValidSwedishWord(word);
-export const isValidJapaneseWord = (word: string): boolean | null => dictionary.isValidJapaneseWord(word);
-export const isValidSpanishWord = (word: string): boolean | null => dictionary.isValidSpanishWord(word);
-export const getRandomKanjiCompounds = (count?: number, minLength?: number, maxLength?: number): string[] => dictionary.getRandomKanjiCompounds(count, minLength, maxLength);
 export const getRandomLongWords = (language: Language, count?: number, minLength?: number, maxLength?: number): string[] => dictionary.getRandomLongWords(language, count, minLength, maxLength);
 export const getRandomLongWordsWithTheme = (language: Language, count?: number, minLength?: number, maxLength?: number): ThemedWordsResult => dictionary.getRandomLongWordsWithTheme(language, count, minLength, maxLength);
 export const ensureLanguageLoaded = (language: Language): Promise<void> => dictionary.ensureLanguageLoaded(language);
 export const getMemoryStats = (): DictionaryMemoryStats[] => dictionary.getMemoryStats();
 export const getTotalMemoryUsage = (): number => dictionary.getTotalMemoryUsage();
-export const unloadLanguage = (language: Language): boolean => dictionary.unloadLanguage(language);
 export const unloadIdleDictionaries = (maxIdleMs?: number): Language[] => dictionary.unloadIdleDictionaries(maxIdleMs);
 export { getCurrentTheme };
 export type { DictionaryMemoryStats };

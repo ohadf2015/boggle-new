@@ -140,11 +140,6 @@ export function addQuizPlayer(
   return player;
 }
 
-export function removeQuizPlayer(session: VocabQuizSession, username: string): void {
-  session.players.delete(username);
-  session.answers.delete(username);
-}
-
 // ---------------------------------------------------------------------------
 // Clock
 // ---------------------------------------------------------------------------
@@ -355,10 +350,6 @@ export function advanceQuiz(session: VocabQuizSession, now: number): VocabQuizPh
   session.pausedRevealMs = 0;
   session.revealEndsAt = 0;
   return 'question';
-}
-
-export function endQuiz(session: VocabQuizSession): void {
-  session.phase = 'ended';
 }
 
 /**

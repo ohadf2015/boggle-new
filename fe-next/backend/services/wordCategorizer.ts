@@ -14,7 +14,6 @@
  *   (these are the ONLY "prior knowledge" — 50 words per language, not 500)
  */
 
-import { getCacheClient, failFast } from '../cache/redisCache';
 import logger from '@/utils/logger';
 
 // ─── Types ───────────────────────────────────────
@@ -25,8 +24,6 @@ export const CATEGORIES = [
 ] as const;
 
 export type WordCategory = (typeof CATEGORIES)[number];
-
-const REDIS_PREFIX = 'word_cat:';
 
 // ─── Seed Words (5 per category per language — minimal prior knowledge) ───
 
@@ -188,70 +185,9 @@ function classifyWord(word: string, lang: string): WordCategory | null {
 // ─── Public API ───────────────────────────────────
 
 /**
- * Get the category for a word. Checks Redis cache → Supabase → classifier.
- * Results are permanently cached — each word is only classified once.
- *
- * This is async because of Redis/Supabase lookups. For sync fallback,
- * use `classifyWordSync` which only uses in-memory seed words.
- */
-export async function categorizeWord(
-  word: string,
-  lang = 'en',
-): Promise<WordCategory | null> {
-  const lower = word.toLowerCase();
-  const cacheKey = `${REDIS_PREFIX}${lang}:${lower}`;
-
-  // 1. Check Redis (hot cache)
-  try {
-    const redis = getCacheClient();
-    if (redis) {
-      const cached = await failFast(redis.get(cacheKey));
-      if (cached === '__none__') return null;
-      if (cached && CATEGORIES.includes(cached as WordCategory)) {
-        return cached as WordCategory;
-      }
-    }
-  } catch {
-    // Redis unavailable — continue to classification
-  }
-
-  // 2. Classify using heuristics
-  const category = classifyWord(lower, lang);
-
-  // 3. Cache result in Redis (fire-and-forget)
-  try {
-    const redis = getCacheClient();
-    if (redis) {
-      // Cache forever (no TTL) — words don't change categories
-      failFast(redis.set(cacheKey, category ?? '__none__')).catch(() => {});
-    }
-  } catch {
-    // Redis unavailable — that's fine, we'll re-classify next time
-  }
-
-  return category;
-}
-
-/**
  * Synchronous fallback — only checks in-memory seed words.
  * Use this when you can't await (e.g., in a pure function).
  */
 export function classifyWordSync(word: string, lang = 'en'): WordCategory | null {
   return classifyWord(word, lang);
-}
-
-/**
- * Pre-warm the Redis cache for a batch of words (e.g., at server startup).
- * Useful for pre-classifying all known target words.
- */
-export async function prewarmCategories(
-  words: string[],
-  lang = 'en',
-): Promise<number> {
-  let classified = 0;
-  for (const word of words) {
-    const result = await categorizeWord(word, lang);
-    if (result) classified++;
-  }
-  return classified;
 }
