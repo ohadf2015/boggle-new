@@ -1,6 +1,7 @@
 'use client';
 
 import { redialSocket } from '@/lib/multiplayer/redialSocket';
+import { SOCKET_TRANSPORTS } from '@/lib/multiplayer/socketTransports';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { getSocketURL } from '@/utils/SocketContext';
@@ -127,7 +128,7 @@ export function useActiveClassroomGame(classroomId: string) {
       // A non-optional local so the listener closures below have a socket that
       // cannot be undefined; `socketInstance` exists only for the cleanup path.
       const sock = io(socketUrl, {
-        transports: ['websocket', 'polling'],
+        ...SOCKET_TRANSPORTS,
         auth: token ? { token } : {},
       });
       socketInstance = sock;
