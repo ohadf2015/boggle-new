@@ -2182,25 +2182,26 @@ html.reduce-motion *::after {
   animation: none !important;
 }
 
+/* A 3D board ([data-tray]) moves by transform alone and is only shown on capable phones; frozen halfway it splits letters from their blocks. */
 /* Simplify grid cell rendering - use CSS transitions instead of JS animations */
-.low-end-device .game-board-frame [role="gridcell"] {
+.low-end-device .game-board-frame:not([data-tray]) [role="gridcell"] {
   transition: transform 50ms ease-out, background-color 50ms ease-out !important;
   animation: none !important;
 }
 
 /* CSS-based selection state for grid cells */
-.low-end-device .game-board-frame [role="gridcell"][aria-selected="true"] {
+.low-end-device .game-board-frame:not([data-tray]) [role="gridcell"][aria-selected="true"] {
   transform: scale(1.02) !important;
 }
 
 /* Force GPU compositing for essential elements only */
-.low-end-device .game-board-frame {
+.low-end-device .game-board-frame:not([data-tray]) {
   transform: translateZ(0);
   contain: layout paint;
 }
 
 /* Instant active feedback for touch responsiveness */
-.low-end-device .game-board-frame [role="gridcell"]:active {
+.low-end-device .game-board-frame:not([data-tray]) [role="gridcell"]:active {
   transform: scale(0.98) !important;
   transition: none !important;
 }

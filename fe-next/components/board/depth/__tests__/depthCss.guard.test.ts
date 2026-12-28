@@ -22,6 +22,13 @@ describe('3D board cost', () => {
     expect(endless.filter((sel) => sel.includes('[data-tile]') && !sel.includes('[data-coaching]'))).toEqual([]);
   });
 
+  it('is left alone by the low-end rules that freeze flat tiles', () => {
+    const app = readFileSync(resolve(__dirname, '../../../../app/animations.css'), 'utf8');
+    const rules = app.match(/\.low-end-device \.game-board-frame[^\s{,]*/g) ?? [];
+    expect(rules.length).toBeGreaterThan(0);
+    expect(rules.every((r) => r.endsWith(':not([data-tray])'))).toBe(true);
+  });
+
   it('blurs only the four small far blocks', () => {
     expect(css.match(/\bfilter:/g)).toHaveLength(1);
     expect(css).not.toContain('backdrop-filter');

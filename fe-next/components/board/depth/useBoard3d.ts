@@ -23,6 +23,9 @@ function readOverride(): boolean | null {
   }
 }
 
+/** Every sign the app already trusts: hardware hints, the grid's own low-end mark, frames that ran slow. */
+const isWeak = () => lowEndMotion() || getRuntimeDowngrade() || document.documentElement.classList.contains('low-end-device');
+
 interface Device {
   weak: boolean;
   override: boolean | null;
@@ -48,7 +51,7 @@ export function useBoard3d({ gameCode, eligible, live }: UseBoard3dInput): Board
   const [device, setDevice] = useState<Device | null>(null);
   // Read on mount (which may be mid-round, on a rejoin), then again between rounds: by then the frame rate is known.
   useEffect(() => {
-    setDevice((was) => (was && live ? was : { weak: lowEndMotion() || getRuntimeDowngrade(), override: readOverride() }));
+    setDevice((was) => (was && live ? was : { weak: isWeak(), override: readOverride() }));
   }, [live]);
 
   const next = decideBoard3d({ share, gameCode, eligible, reduced, ...(device ?? UNREAD) });
