@@ -1,4 +1,5 @@
 import { memo, type CSSProperties } from 'react';
+import { useDevicePerformance } from '@/hooks/useDevicePerformance';
 import { boardHeat } from '@/lib/board3d/decide';
 import styles from './depth.module.css';
 
@@ -11,8 +12,10 @@ const FAR = [
 
 /** The lit stage a 3D Classic round is played on. CSS only: nothing to download, nothing to fail. */
 export const BoardArena = memo(function BoardArena({ comboLevel }: { comboLevel: number }) {
+  // Watches real frames from the first round on: a phone that struggles loses the moving scenery now and the 3D board next round.
+  const still = useDevicePerformance().isLowEnd;
   return (
-    <div data-arena="" data-testid="board-arena" data-heat={boardHeat(comboLevel)} aria-hidden="true" className={styles.arena}>
+    <div data-arena="" data-testid="board-arena" data-heat={boardHeat(comboLevel)} data-still={still ? '' : undefined} aria-hidden="true" className={styles.arena}>
       <span className={styles.hot} />
       <span className={styles.beams} />
       <span className={styles.spot} />

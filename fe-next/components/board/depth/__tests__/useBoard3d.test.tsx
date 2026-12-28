@@ -61,6 +61,12 @@ describe('useBoard3d', () => {
     expect(run().result.current.on).toBe(false);
   });
 
+  it('keeps the flat board on a phone the grid already marked low-end', () => {
+    document.documentElement.classList.add('low-end-device');
+    expect(run().result.current.on).toBe(false);
+    document.documentElement.classList.remove('low-end-device');
+  });
+
   it('honours ?board3d=1 with the switch off, and records nothing for it', () => {
     h.flag = 'off';
     window.history.replaceState({}, '', '/en?board3d=1');

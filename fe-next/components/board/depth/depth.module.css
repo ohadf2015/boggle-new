@@ -261,6 +261,10 @@
 @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
 @keyframes float { from { transform: translateY(-7px) rotate(-14deg); } to { transform: translateY(7px) rotate(-4deg); } }
 
+/* A phone found slow during the round keeps the board and stops the scenery. */
+.arena[data-still] .beams,
+.arena[data-still] .far { animation: none; }
+
 /* Everything beside the arena stays above it. */
 .stage > :not([data-arena]) { position: relative; }
 
