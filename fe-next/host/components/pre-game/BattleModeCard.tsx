@@ -151,7 +151,7 @@ export function BattleModeCard({
           data-ack={ack.n}
           role="status"
           aria-live="polite"
-          className={cn(styles.modeAck, 'min-h-5 text-xs desktop-tall:text-[length:calc(14px*var(--mp-u,1))] leading-snug font-bold text-neo-lime')}
+          className={cn(styles.modeAck, 'min-h-5 text-xs max-[719px]:text-base desktop-tall:text-[length:calc(14px*var(--mp-u,1))] leading-snug font-bold text-neo-lime')}
         >
           {t('mpUi.lobby.modeOn', { mode: t(mpModeNameKey(ack.mode)) })}
         </p>
@@ -160,7 +160,7 @@ export function BattleModeCard({
       <p
         key={readOnly ? shown : 'rule'}
         aria-live={readOnly ? 'polite' : undefined}
-        className={cn('min-h-5 text-xs desktop-tall:text-[length:calc(14px*var(--mp-u,1))] leading-snug font-bold text-neo-white/80 line-clamp-2', readOnly && styles.modeAck)}
+        className={cn('min-h-5 text-xs max-[719px]:text-base desktop-tall:text-[length:calc(14px*var(--mp-u,1))] leading-snug font-bold text-neo-white/80 line-clamp-2', readOnly && styles.modeAck)}
       >
         {getModeDescription(shown, t)}
       </p>
