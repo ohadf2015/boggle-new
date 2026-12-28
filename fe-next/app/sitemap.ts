@@ -357,6 +357,8 @@ function getAllRoutes(): MetadataRoute.Sitemap {
   // hreflang to localized education equivalents. Emit EN-only.
   // Blast landing (live mode; its /blast play route is a noindexed shell)
   addForLocaleOnly(routes, '/word-blast-game', { lastModified: LAST_DEPLOYED, changeFrequency: 'monthly', priority: 0.85 });
+  // Blast 3D: written in the two languages the game has. Its play route /v2 is noindexed.
+  for (const locale of ['en', 'he'] as const) addForLocaleOnly(routes, '/blast-3d', { lastModified: LAST_DEPLOYED, changeFrequency: 'monthly', priority: 0.85 }, locale);
   addForLocaleOnly(routes, '/vocabulary-games-for-middle-school', { lastModified: LAST_DEPLOYED, changeFrequency: 'monthly', priority: 0.8 });
   addForLocaleOnly(routes, '/word-games-for-the-classroom', { lastModified: LAST_DEPLOYED, changeFrequency: 'monthly', priority: 0.8 });
   addForLocaleOnly(routes, '/bell-ringer-word-games', { lastModified: LAST_DEPLOYED, changeFrequency: 'monthly', priority: 0.8 });

@@ -36,6 +36,7 @@ export const KNOWN_APP_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'bell-ringer-word-games',
   'best-online-word-games',
   'blast',
+  'blast-3d',
   'blog',
   'boggle-word-shake-free',
   'brag',

@@ -130,6 +130,10 @@ describe('sitemap', () => {
     expect(nonEn.map((r) => r.url)).toEqual([]);
   });
 
+  it('lists the /blast-3d landing in its two languages', () => {
+    expect(routes.map((r) => r.url).filter((u) => u.endsWith('/blast-3d')).sort()).toEqual([`${BASE_URL}/en/blast-3d`, `${BASE_URL}/he/blast-3d`]);
+  });
+
   // /ru/blog/* is listed ONLY for articles with a native ru translation
   // (hasTranslation indexes them). Untranslated articles serve the English
   // body noindexed — advertising those in the sitemap is a pure negative
