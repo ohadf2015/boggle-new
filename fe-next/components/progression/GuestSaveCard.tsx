@@ -22,7 +22,7 @@ import { buildXpMoment } from './xpMomentModel';
 
 const AuthModal = dynamic(() => import('@/components/auth/AuthModal'), { ssr: false });
 
-const SOURCE = 'results_card';
+const DEFAULT_SOURCE = 'results_card';
 const ENTER_DELAY_MS = 600;
 const SPRING = { type: 'spring', stiffness: 380, damping: 24 } as const;
 export const GUEST_SAVE_SESSION_KEY = 'lexiclash_guest_save_seen_session';
@@ -40,6 +40,9 @@ function planShow(): { show: boolean; gamesSince: number } {
   }
 }
 
+/** Read-only: would a card mounting now show? Lets a screen lay itself out around it. */
+export const isGuestSaveDue = (): boolean => planShow().show;
+
 function useSignupSheetActive(): boolean {
   const [active, setActive] = useState(isSignupPromptActive);
   useEffect(() => {
@@ -50,9 +53,20 @@ function useSignupSheetActive(): boolean {
   return active;
 }
 
+export interface GuestSaveCardProps {
+  gained: number;
+  /** The screen's primary action is elsewhere, so "more ways" never takes the lime primary style. */
+  secondary?: boolean;
+  /** Placement id on the shown, tapped and completed events. */
+  source?: string;
+  /** Replaces the XP and avatar pitch with one short offer. */
+  offer?: { title: string; body: string };
+  /** Runs on the sign-in tap, before Google or the sign-up form opens. */
+  onIntent?: () => void;
+}
+
 /** Guest results card: what this game would keep and unlock, with Google sign-in inline. */
-/** `secondary`: the screen's primary action is elsewhere, so "more ways" never takes the lime primary style. */
-export function GuestSaveCard({ gained, secondary = false }: { gained: number; secondary?: boolean }) {
+export function GuestSaveCard({ gained, secondary = false, source = DEFAULT_SOURCE, offer, onIntent }: GuestSaveCardProps) {
   const { t, language } = useLanguage();
   const { isOnCrazyGamesPlatform } = useCrazyGames();
   // GSI fixes its width once at render; measured inside a results grid that is still sizing, it held the card wider than a 360px phone.
@@ -89,16 +103,17 @@ export function GuestSaveCard({ gained, secondary = false }: { gained: number; s
   useEffect(() => {
     if (!plan.show || !entered || shownRef.current) return;
     shownRef.current = true;
-    trackGrowthEvent('signup_prompt_shown', { source: SOURCE, surface: SOURCE, trigger: SOURCE });
-  }, [plan, entered]);
+    trackGrowthEvent('signup_prompt_shown', { source, surface: source, trigger: source });
+  }, [plan, entered, source]);
 
-  const model = buildNextUnlockTeaser(gained);
+  const model = offer ? null : buildNextUnlockTeaser(gained);
   const googleInline = !isNative() && !!process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID;
   const lively = entered && !reduced && !quiet;
 
   const openMoreWays = () => {
-    trackSignupPromptClicked(SOURCE);
-    latchSignupSource(SOURCE);
+    onIntent?.();
+    trackSignupPromptClicked(source);
+    latchSignupSource(source);
     setAuthOpen(true);
   };
 
@@ -109,24 +124,26 @@ export function GuestSaveCard({ gained, secondary = false }: { gained: number; s
         data-testid="next-unlock-guest"
         data-entered={entered}
         data-quiet={quiet}
-        aria-label={t('progression.unlock.signInToUnlock')}
+        aria-label={offer?.title ?? t('progression.unlock.signInToUnlock')}
         initial={false}
         animate={entered ? { y: 0, rotate: 0 } : from}
         transition={reduced ? { duration: 0 } : SPRING}
         className={cn(
           // No overflow-hidden: GSI drops clicks on a clipped iframe.
-          'flex flex-col gap-3 rounded-neo border-3 border-neo-black bg-neo-navy-light p-3 shadow-hard',
+          'flex flex-col rounded-neo border-3 border-neo-black bg-neo-navy-light p-3 shadow-hard',
+          offer ? 'gap-2' : 'gap-3',
           !entered && 'invisible',
           !reduced && 'transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-hard-md focus-within:-translate-y-0.5 focus-within:shadow-hard-md',
         )}
       >
         <h3 className="font-neo-display text-lg font-black leading-tight text-neo-white">
-          {gained > 0
+          {offer ? offer.title : gained > 0
             ? t('progression.xp.signInToKeep', { xp: gained.toLocaleString(language) })
             : t('progression.unlock.signInToUnlock')}
         </h3>
+        {offer && <p className="-mt-1.5 text-sm font-bold leading-snug text-neo-cream/80">{offer.body}</p>}
 
-        {gained > 0 && (
+        {!offer && gained > 0 && (
           <m.div
             initial={false}
             animate={lively ? { scale: [1, 1.06, 1] } : { scale: 1 }}
@@ -165,7 +182,7 @@ export function GuestSaveCard({ gained, secondary = false }: { gained: number; s
           </div>
         )}
 
-        {googleInline && <GoogleSignInButton analyticsSource={SOURCE} width={googleWidth} className="w-full" />}
+        {googleInline && <GoogleSignInButton analyticsSource={source} onIntent={onIntent} width={googleWidth} className="w-full" />}
         <button
           type="button"
           data-testid="guest-save-more-ways"

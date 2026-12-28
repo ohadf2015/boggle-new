@@ -11422,6 +11422,8 @@ const sv = {
       "fullRecapSummary": "Din placering, ditt ovanligaste ord, dina mynt och vem du slog",
       "trailCount": "{n}/{total} idag",
       "heroStreak": "{n} dagar i rad",
+      "guestAskTitle": "Låt dagens spel räknas i sviten",
+      "guestAskBody": "Skapa ett gratis konto så följer sviten med till alla enheter.",
       "heroScore": "Poäng",
       "heroDaily": "Dagens",
       "signup": {

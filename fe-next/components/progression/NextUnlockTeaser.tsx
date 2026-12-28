@@ -25,8 +25,6 @@ export interface NextUnlockTeaserProps {
   xp?: ResultsXp | null;
   /** Guests: show nothing here instead of the sign-in-to-keep card (MP holds it for early games). */
   holdGuestSave?: boolean;
-  /** The screen has its own primary action: the guest save button stays secondary. */
-  quietSignIn?: boolean;
 }
 
 const none = () => null;
@@ -55,7 +53,7 @@ function useTrustedTotal(xp: ResultsXp | null | undefined, signedIn: boolean): n
   return null;
 }
 
-export function NextUnlockTeaser({ mode, xp, holdGuestSave = false, quietSignIn = false }: NextUnlockTeaserProps = {}) {
+export function NextUnlockTeaser({ mode, xp, holdGuestSave = false }: NextUnlockTeaserProps = {}) {
   const { user, profile, loading } = useAuth();
   const { t, language } = useLanguage();
   const levelUp = useSyncExternalStore(subscribeLevelUp, getPendingLevelUp, none);
@@ -71,7 +69,7 @@ export function NextUnlockTeaser({ mode, xp, holdGuestSave = false, quietSignIn 
   const gained = Math.max(0, xp?.gained ?? 0);
   let body: ReactNode = null;
   if (!loading && (!user || anonymous)) {
-    body = holdGuestSave ? null : <GuestSaveCard gained={gained} secondary={quietSignIn} />;
+    body = holdGuestSave ? null : <GuestSaveCard gained={gained} />;
   } else if (!loading && profile) {
     const total = trustedTotal ?? profile.total_xp ?? 0;
     const moment = gained > 0 && trustedTotal != null ? buildXpMoment(gained, trustedTotal) : null;

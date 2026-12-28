@@ -10499,6 +10499,8 @@ const en = {
       "fullRecapSummary": "Your rank, your rarest word, your coins, and who you beat",
       "trailCount": "{n}/{total} today",
       "heroStreak": "{n}-day streak",
+      "guestAskTitle": "Count today toward your streak",
+      "guestAskBody": "Create a free account and your streak follows you to any device.",
       "heroScore": "Score",
       "heroDaily": "Daily",
       "signup": {

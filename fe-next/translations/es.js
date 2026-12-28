@@ -11051,6 +11051,8 @@ const es = {
       "fullRecapSummary": "Tu puesto, tu palabra más rara, tus monedas y a quién ganaste",
       "trailCount": "{n}/{total} hoy",
       "heroStreak": "Racha de {n} días",
+      "guestAskTitle": "Suma la partida de hoy a tu racha",
+      "guestAskBody": "Crea una cuenta gratis y tendrás tu racha en cualquier dispositivo.",
       "heroScore": "Puntos",
       "heroDaily": "Diario",
       "signup": {

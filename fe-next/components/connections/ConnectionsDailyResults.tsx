@@ -142,6 +142,7 @@ export default function ConnectionsDailyResults({
             onAllClearShare={() => shareRef.current?.querySelector('button')?.click()}
           />
         }
+        guestAsk={{ counted: answerKey.solvedIndices.size > 0 }}
         hook={
           <DailyResultsHook mode="connections" score={score}>
             {notice}
