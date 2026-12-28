@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { blastIsDaily } from '@/lib/dailyModes';
 import { stripEmoji } from '@/lib/share/stripEmoji';
 import type { Beat, Reveal } from '@/shared/v2/rarest/types';
-import type { DailyGame, V2Lang } from '@/shared/v2/types';
+import type { DailyGame, GameId, V2Lang } from '@/shared/v2/types';
 import { DailyFinale, DailyHead, DailyPanel, dailyName } from './hud/Daily';
 import { Dress } from './hud/Dress';
 import { BlastPad } from './hud/Blast';
@@ -39,6 +39,8 @@ export interface V2AppProps {
   code: string;
   /** Play today's daily game instead of opening a room. */
   daily?: DailyGame;
+  /** A room of my own opens with this game picked. */
+  game?: GameId;
   dial: Dial;
   onExit: () => void;
 }
@@ -56,9 +58,9 @@ export default function V2App(props: V2AppProps) {
   return <StringsContext.Provider value={t}><Game {...props} t={t} /></StringsContext.Provider>;
 }
 
-function Game({ locale, code, daily, dial, onExit, t }: V2AppProps & { t: V2Strings }) {
+function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: V2Strings }) {
   const lang: V2Lang = locale === 'he' ? 'he' : 'en';
-  const room = useRoom(dial, useMemo(() => ({ code, daily, lang, names: t.names }), [code, daily, lang, t]));
+  const room = useRoom(dial, useMemo(() => ({ code, daily, game, lang, names: t.names }), [code, daily, game, lang, t]));
   const { view, status, clock, act, onFx } = room;
   usePlayLog(view);
   const root = useRef<HTMLDivElement>(null);

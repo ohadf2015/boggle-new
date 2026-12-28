@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LOOK_COLORS, LOOK_HATS, type Action, type DailyGame, type Fx, type HelloReply, type Look, type Result, type RoomView, type V2Lang } from '@/shared/v2/types';
+import { LOOK_COLORS, LOOK_HATS, type Action, type DailyGame, type Fx, type GameId, type HelloReply, type Look, type Result, type RoomView, type V2Lang } from '@/shared/v2/types';
 import { RARE_HATS } from './hud/gifts';
 import type { Dial, Link } from './link/link';
 
@@ -52,7 +52,7 @@ export interface RoomApi {
   onFx: (fn: (f: Fx[], me: string) => void) => () => void;
 }
 
-export function useRoom(dial: Dial, start: { code: string; daily?: DailyGame; lang: V2Lang; names: readonly string[] }): RoomApi {
+export function useRoom(dial: Dial, start: { code: string; daily?: DailyGame; game?: GameId; lang: V2Lang; names: readonly string[] }): RoomApi {
   const [view, setView] = useState<RoomView | null>(null);
   const [status, setStatus] = useState<RoomStatus>('joining');
   const [reopened, setReopened] = useState(false);
@@ -63,7 +63,7 @@ export function useRoom(dial: Dial, start: { code: string; daily?: DailyGame; la
   const you = useRef('');
   const ahead = useRef<number | null>(null);
   const listeners = useRef(new Set<(f: Fx[], me: string) => void>());
-  const { lang, names, daily } = start;
+  const { lang, names, daily, game } = start;
 
   const take = useCallback((v: RoomView) => {
     // The message with the least delay gives the best idea of the server's clock.
@@ -92,9 +92,11 @@ export function useRoom(dial: Dial, start: { code: string; daily?: DailyGame; la
       take(r.view);
       setReopened(r.reopened);
       setStatus('in');
+      // Somebody else's room keeps the game they picked.
+      if (game && !to && !daily && r.view.next !== game) void l.act({ t: 'game', game });
     } else if (!seated) setStatus(r.why === 'full' || r.why === 'busy' ? r.why : 'stuck');
     return r;
-  }, [lang, take, daily]);
+  }, [lang, take, daily, game]);
 
   useEffect(() => {
     me.current ??= readMe(names);

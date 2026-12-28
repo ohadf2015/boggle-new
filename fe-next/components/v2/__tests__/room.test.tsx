@@ -22,6 +22,21 @@ it('keeps the same clock while the room changes, so nothing that listens starts 
   vi.useRealTimers();
 });
 
+it('opens my own room on the game the link asked for, and leaves a room I was invited to alone', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const mine = renderHook(() => useRoom(DIAL, { ...START, game: 'blast' }));
+  await act(() => vi.advanceTimersByTimeAsync(500));
+  expect(mine.result.current.view!.next).toBe('blast');
+  await act(() => mine.result.current.act({ t: 'game', game: 'globe' }));
+  await act(() => vi.advanceTimersByTimeAsync(500));
+  await act(() => mine.result.current.goTo(mine.result.current.view!.code));
+  await act(() => vi.advanceTimersByTimeAsync(500));
+  expect(mine.result.current.view!.next).toBe('globe');
+  mine.unmount();
+  window.history.replaceState(null, '', '/');
+  vi.useRealTimers();
+});
+
 /** A line that answers what the test says. */
 function fakeDial(answer: () => Promise<unknown>) {
   const calls = { dialled: 0, on: null as LinkEvents | null };
