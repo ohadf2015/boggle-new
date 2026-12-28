@@ -84,6 +84,20 @@ describe('planDay2ValueEmails', () => {
     expect(stale.skipped.stale).toBe(1);
   });
 
+  it('Given no student has played, Then no numbers email is due, even when students joined', () => {
+    for (const sessions of [[], [{ classroomId: 'c1', studentId: 'u1' }]]) {
+      const { due, skipped } = plan({ sessions });
+      expect(due).toHaveLength(0);
+      expect(skipped.quiet).toBe(1);
+    }
+  });
+
+  it('Given a class only wakes up after day three, Then the "2 days in" email is not sent late', () => {
+    const { due, skipped } = plan({ classrooms: [room({ createdAt: hoursAgo(80) })] });
+    expect(due).toHaveLength(0);
+    expect(skipped.stale).toBe(1);
+  });
+
   it('skips Teacher Pro, a converted trial, and a teacher already sent', () => {
     expect(plan({ proUserIds: new Set(['u1']) }).skipped.pro).toBe(1);
     expect(plan({ convertedUserIds: new Set(['u1']) }).skipped.converted).toBe(1);

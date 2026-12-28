@@ -69,7 +69,7 @@ export async function loadWeeklyDigestInputs(sb: Db, now: number): Promise<Weekl
   const since = new Date(now - 2 * WEEK_MS).toISOString();
 
   const [memberRows, sessionRows, assignmentRows, subRows, trialRows] = await Promise.all([
-    fetchInChunks<{ classroom_id: string; student_id: string }>(sb, 'classroom_memberships', 'id, classroom_id, student_id', 'classroom_id', classroomIds),
+    fetchInChunks<{ classroom_id: string; student_id: string; is_rehearsal?: boolean | null }>(sb, 'classroom_memberships', 'id, classroom_id, student_id, is_rehearsal', 'classroom_id', classroomIds),
     fetchInChunks<{ classroom_id: string | null; student_id: string; completed_at: string | null; results: { lessonWordsFound?: string[]; lessonWordsMissed?: string[] } | null }>(
       sb, 'practice_sessions', 'id, classroom_id, student_id, completed_at, results', 'classroom_id', classroomIds,
       [{ op: 'gte', column: 'completed_at', value: since }, { op: 'notNull', column: 'completed_at' }],
@@ -83,12 +83,16 @@ export async function loadWeeklyDigestInputs(sb: Db, now: number): Promise<Weekl
     ]),
   ]);
 
-  // The teacher's own preview seat is not a student.
-  const memberships = must('classroom_memberships', memberRows)
-    .filter((m) => m.student_id !== teacherOf.get(m.classroom_id))
+  // The teacher's own preview seat and a rehearsal phone are not students.
+  const memberList = must('classroom_memberships', memberRows);
+  const rehearsalSeats = new Set(memberList.filter((m) => m.is_rehearsal).map((m) => `${m.classroom_id}:${m.student_id}`));
+  const isStudent = (classroomId: string, userId: string) =>
+    userId !== teacherOf.get(classroomId) && !rehearsalSeats.has(`${classroomId}:${userId}`);
+  const memberships = memberList
+    .filter((m) => isStudent(m.classroom_id, m.student_id))
     .map((m) => ({ classroomId: m.classroom_id, studentId: m.student_id }));
   const sessions = must('practice_sessions', sessionRows)
-    .filter((s) => s.classroom_id && s.student_id && s.completed_at && s.student_id !== teacherOf.get(s.classroom_id))
+    .filter((s) => s.classroom_id && s.student_id && s.completed_at && isStudent(s.classroom_id, s.student_id))
     .map((s) => ({
       classroomId: s.classroom_id as string,
       studentId: s.student_id,
@@ -109,13 +113,16 @@ export async function loadWeeklyDigestInputs(sb: Db, now: number): Promise<Weekl
   const assignmentExpectedByClassroom = new Map<string, number>();
   for (const [roomId, n] of countByRoom) assignmentExpectedByClassroom.set(roomId, n * (rosterByRoom.get(roomId) ?? 0));
 
-  const completionRows = must('student_lesson_progress', await fetchInChunks<{ assignment_id: string | null; completed_at: string | null }>(
-    sb, 'student_lesson_progress', 'id, assignment_id, completed_at', 'assignment_id', [...assignmentToRoom.keys()],
+  const completionRows = must('student_lesson_progress', await fetchInChunks<{ assignment_id: string | null; student_id: string; completed_at: string | null }>(
+    sb, 'student_lesson_progress', 'id, assignment_id, student_id, completed_at', 'assignment_id', [...assignmentToRoom.keys()],
     [{ op: 'gte', column: 'completed_at', value: since }, { op: 'notNull', column: 'completed_at' }],
   ));
   const assignmentCompletions = completionRows
-    .filter((row) => row.assignment_id && row.completed_at && assignmentToRoom.has(row.assignment_id))
-    .map((row) => ({ classroomId: assignmentToRoom.get(row.assignment_id as string) as string, completedAt: row.completed_at as string }));
+    .flatMap((row) => {
+      const classroomId = row.assignment_id ? assignmentToRoom.get(row.assignment_id) : undefined;
+      if (!classroomId || !row.completed_at || !isStudent(classroomId, row.student_id)) return [];
+      return [{ classroomId, completedAt: row.completed_at }];
+    });
 
   const subList = must('subscriptions', subRows);
   const proUserIds = proUserIdsFrom(subList, now);

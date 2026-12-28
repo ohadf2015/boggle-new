@@ -14,9 +14,9 @@ const HOUR_MS = 60 * 60 * 1000;
 export const DAY2_KIND = 'day2_value';
 export const DAY2_PERIOD = 'once';
 
-/** Inclusive window. A daily miss still lands; a class older than a week is not a day-2 touch. */
+/** Inclusive window. A class that first plays after day three must not get a "2 days in" email. */
 export const DAY2_MIN_HOURS = 48;
-export const DAY2_MAX_HOURS = 24 * 7;
+export const DAY2_MAX_HOURS = 72;
 
 const LOCALES: TeacherLocale[] = ['en', 'he', 'sv', 'ja', 'es', 'ru'];
 
@@ -96,11 +96,13 @@ export interface Day2Plan {
     alreadySent: number;
     unverified: number;
     test: number;
+    /** No student has played yet, so there are no numbers to report. */
+    quiet: number;
   };
 }
 
 const emptySkipped = (): Day2Plan['skipped'] => ({
-  tooSoon: 0, stale: 0, noClass: 0, pro: 0, converted: 0, alreadySent: 0, unverified: 0, test: 0,
+  tooSoon: 0, stale: 0, noClass: 0, pro: 0, converted: 0, alreadySent: 0, unverified: 0, test: 0, quiet: 0,
 });
 
 function verifiedEmail(raw: string): string | null {
@@ -108,7 +110,7 @@ function verifiedEmail(raw: string): string | null {
 }
 
 /**
- * One row per teacher whose first classroom is 48h–7d old.
+ * One row per teacher whose first classroom is 48h–72h old and has had a student play.
  * Students exclude the teacher's own preview seat. A completed session with no
  * student id still counts as a game; the teacher's own seat does not.
  */
@@ -188,6 +190,10 @@ export function planDay2ValueEmails(args: {
     for (const session of args.sessions) {
       if (!roomIds.has(session.classroomId) || session.studentId === teacher.userId) continue;
       gamesPlayed++;
+    }
+    if (gamesPlayed === 0) {
+      skipped.quiet++;
+      continue;
     }
     due.push({
       userId: teacher.userId,

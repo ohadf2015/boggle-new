@@ -130,6 +130,14 @@ export function buildWeeklyTeacherDigest({
   };
 }
 
+/**
+ * A student finished a game, a practice or an assignment here in the last 7 days. Live games
+ * count too: every player gets a practice_sessions row.
+ */
+export function wasClassActive({ metrics }: WeeklyTeacherDigestClassroom): boolean {
+  return metrics.thisWeek.gamesCompleted > 0 || metrics.thisWeek.assignmentCompleted > 0;
+}
+
 /** Skip a teacher with no classrooms — nothing to report, nothing to convert. */
 export function shouldSendWeeklyDigest(digest: WeeklyTeacherDigest): boolean {
   return digest.classrooms.length > 0 && Boolean(digest.email);
@@ -166,7 +174,7 @@ export interface WeeklyAssignmentCompletionRow {
   completedAt: string;
 }
 
-/** Fold already-fetched rows into one digest per teacher. Dedupes by email. */
+/** Fold already-fetched rows into one digest per teacher, active classes only. Dedupes by email. */
 export function assembleWeeklyDigests({
   teachers,
   classrooms,
@@ -253,7 +261,8 @@ export function assembleWeeklyDigests({
         assignmentExpected: assignmentExpectedByClassroom.get(room.id) ?? 0,
       })),
     });
-    if (shouldSendWeeklyDigest(digest)) out.push(digest);
+    const active = { ...digest, classrooms: digest.classrooms.filter(wasClassActive) };
+    if (shouldSendWeeklyDigest(active)) out.push(active);
   }
   return out;
 }
