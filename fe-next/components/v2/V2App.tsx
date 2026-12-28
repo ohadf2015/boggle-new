@@ -27,6 +27,7 @@ import { RUSH_MS } from '@/shared/v2/timing';
 import { playMusic, trackFor } from './music';
 import { closeSound, isMuted, restSound, setMuted, sfx, wakeSound } from './sound';
 import type { Spelling } from './stage/planet/Finger';
+import { hasWebGL } from './stage/webgl';
 import type { Stage } from './stage/Stage';
 import { StringsContext, fill, loadStrings, type V2Strings } from './strings';
 import { usePlayLog } from './playLog';
@@ -77,6 +78,7 @@ function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: 
 
   /* ---------- the 3D island ---------- */
   useEffect(() => {
+    if (!hasWebGL()) { setStageState('off'); return; }
     let gone = false;
     const load = () => import('./stage/Stage');
     // One bad moment on a train should not cost the whole 3D world.

@@ -15,6 +15,8 @@ import { useRef, useCallback, useEffect, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import posthog from '@/lib/analytics/lazyPosthog';
 import { roundTarget, type QuickRoundConfig, type QuickRoundResult } from '../types';
+import { trackGameEnd } from '@/utils/growthTracking';
+import { useGameStartTelemetry } from '@/hooks/useGameStartTelemetry';
 import { BlastQuickRound } from './BlastQuickRound';
 import { QuickHuntLessonGate } from './QuickHuntLessonGate';
 import { fromWordWheel, fromSurvival } from './normalizeResult';
@@ -52,6 +54,8 @@ const STAGE_HUNT = `${STAGE_BASE} overflow-hidden`;
  */
 const STAGE_WHEEL =
   `${STAGE_BASE} justify-start overflow-y-auto overscroll-contain pt-3 sm:pt-4 pb-bottom-stack shell:overflow-hidden shell:p-0`;
+
+const WHEEL_SUB_MODE = 'quick-wheel';
 
 interface QuickModeAdapterProps {
   config: QuickRoundConfig;
@@ -99,6 +103,13 @@ function QuickStage({ config, onDone, onQuit }: QuickModeAdapterProps) {
     });
   }, [config.mode, config.seed, config.language, config.durationSec]);
 
+  // WordWheelGame stays silent under hideCompetitive; the other boards report their own start and end.
+  const wheelExtras = useMemo(
+    () => ({ subMode: WHEEL_SUB_MODE, sp_mode: WHEEL_SUB_MODE, language: config.language }),
+    [config.language]
+  );
+  useGameStartTelemetry({ mode: 'word-wheel', isGameActive: config.mode === 'wheel-rush', extras: wheelExtras });
+
   const finish = useCallback(
     (result: QuickRoundResult) => {
       if (doneRef.current) return;
@@ -145,9 +156,15 @@ function QuickStage({ config, onDone, onQuit }: QuickModeAdapterProps) {
             hideModeCoach
             onEffect={() => undefined}
             onValidateWord={async (word: string) => wordSet.current!.has(word.toLowerCase())}
-            onComplete={(r: { wordsFound: string[]; score: number; timeSeconds: number }) =>
-              finish(fromWordWheel(r, playConfig))
-            }
+            onComplete={(r: { wordsFound: string[]; score: number; timeSeconds: number }) => {
+              if (!doneRef.current) {
+                trackGameEnd('word-wheel', r.score, r.wordsFound.length, true, r.timeSeconds, {
+                  subMode: WHEEL_SUB_MODE,
+                  isWinner: r.wordsFound.length > 0,
+                });
+              }
+              finish(fromWordWheel(r, playConfig));
+            }}
             onExit={onQuit}
           />
         </div>
