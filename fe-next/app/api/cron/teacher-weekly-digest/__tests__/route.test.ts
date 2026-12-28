@@ -57,6 +57,17 @@ function seedTeacherWithClass() {
   h.tables.classrooms = { data: [{ id: 'c1', name: 'Year 7', teacher_id: 't1' }], error: null };
 }
 
+const sessionRow = (over = {}) => ({
+  id: 'ps1', classroom_id: 'c1', student_id: 's1', completed_at: new Date().toISOString(),
+  results: { lessonWordsFound: ['a'], lessonWordsMissed: [] }, ...over,
+});
+
+function seedTeacherWithActiveClass() {
+  seedTeacherWithClass();
+  h.tables.classroom_memberships = { data: [{ id: 'm1', classroom_id: 'c1', student_id: 's1' }], error: null };
+  h.tables.practice_sessions = { data: [sessionRow()], error: null };
+}
+
 describe('/api/cron/teacher-weekly-digest', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -133,7 +144,7 @@ describe('/api/cron/teacher-weekly-digest', () => {
   });
 
   it('carries a one-click unsubscribe link in headers and footer', async () => {
-    seedTeacherWithClass();
+    seedTeacherWithActiveClass();
     await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
     const mail = h.sendEmailSpy.mock.calls[0][0];
     const url = `https://www.lexiclash.live/api/email/unsubscribe?token=${TOKEN}`;
@@ -143,7 +154,7 @@ describe('/api/cron/teacher-weekly-digest', () => {
   });
 
   it('skips a teacher who unsubscribed', async () => {
-    seedTeacherWithClass();
+    seedTeacherWithActiveClass();
     h.tables.profiles = { data: [{ id: 't1', daily_email_subscribed: false, email_unsubscribe_token: TOKEN }], error: null };
     const body = await (await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }))).json();
     expect(body.sent).toBe(0);
@@ -152,7 +163,7 @@ describe('/api/cron/teacher-weekly-digest', () => {
   });
 
   it('sends nothing when the unsubscribe lookup fails', async () => {
-    seedTeacherWithClass();
+    seedTeacherWithActiveClass();
     h.tables.profiles = { data: null, error: { message: 'boom' } };
     const res = await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
     expect(res.status).toBe(500);
@@ -160,7 +171,7 @@ describe('/api/cron/teacher-weekly-digest', () => {
   });
 
   it('Given the same week was already sent, When the cron is re-triggered, Then nobody is emailed again', async () => {
-    seedTeacherWithClass();
+    seedTeacherWithActiveClass();
     await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
     expect(h.sendEmailSpy).toHaveBeenCalledTimes(1);
     const body = await (await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }))).json();
@@ -169,7 +180,7 @@ describe('/api/cron/teacher-weekly-digest', () => {
   });
 
   it('Given a send fails, Then its claim is released so the next run can retry', async () => {
-    seedTeacherWithClass();
+    seedTeacherWithActiveClass();
     h.sendEmailSpy.mockResolvedValueOnce({ ok: false, error: 'resend 500' });
     await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
     expect(h.tables.teacher_lifecycle_sends.data).toEqual([]);
@@ -178,7 +189,7 @@ describe('/api/cron/teacher-weekly-digest', () => {
   });
 
   it('Given a teacher whose profile is a test account, Then no digest is sent to them', async () => {
-    seedTeacherWithClass();
+    seedTeacherWithActiveClass();
     h.tables.profiles = { data: [{ id: 't1', is_test_account: true, daily_email_subscribed: null, email_unsubscribe_token: TOKEN }], error: null };
     const body = await (await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }))).json();
     expect(h.sendEmailSpy).not.toHaveBeenCalled();
@@ -186,7 +197,7 @@ describe('/api/cron/teacher-weekly-digest', () => {
   });
 
   it('Given the subscriptions read fails, Then the run fails instead of pitching Pro teachers an upgrade', async () => {
-    seedTeacherWithClass();
+    seedTeacherWithActiveClass();
     h.tables.subscriptions = { data: null, error: { message: 'timeout' } };
     const res = await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
     expect(res.status).toBe(500);
@@ -219,5 +230,44 @@ describe('/api/cron/teacher-weekly-digest', () => {
     seedTeacherWithClass();
     await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
     expect((h.tables.cron_heartbeats.data as Array<{ job: string }>).map((r) => r.job)).toEqual(['teacher-weekly-digest']);
+  });
+
+  describe('quiet classes', () => {
+    const run = async () => (await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }))).json();
+
+    it('Given no student was active this week, Then nothing is sent or claimed and the skip is reported', async () => {
+      seedTeacherWithActiveClass();
+      h.tables.practice_sessions = {
+        data: [sessionRow({ completed_at: new Date(Date.now() - 8 * 86_400_000).toISOString() })], error: null,
+      };
+      const body = await run();
+      expect(h.sendEmailSpy).not.toHaveBeenCalled();
+      expect(body).toMatchObject({ sent: 0, due: 0, quiet: 1 });
+      expect(h.tables.teacher_lifecycle_sends?.data ?? []).toEqual([]);
+      expect((h.tables.cron_heartbeats.data as Array<{ job: string }>).map((r) => r.job)).toEqual(['teacher-weekly-digest']);
+    });
+
+    it.each([
+      ['the teacher', { student_id: 't1' }, []],
+      ['a rehearsal seat', { student_id: 'phone' }, [{ id: 'm2', classroom_id: 'c1', student_id: 'phone', is_rehearsal: true }]],
+    ])('Given only %s played, Then the class still counts as quiet', async (_who, session, extraSeats) => {
+      seedTeacherWithActiveClass();
+      h.tables.classroom_memberships.data.push(...extraSeats);
+      h.tables.practice_sessions = { data: [sessionRow(session)], error: null };
+      h.tables.lesson_assignments = { data: [{ id: 'a1', classroom_id: 'c1' }], error: null };
+      h.tables.student_lesson_progress = {
+        data: [{ id: 'p1', assignment_id: 'a1', completed_at: new Date().toISOString(), ...session }], error: null,
+      };
+      expect(await run()).toMatchObject({ sent: 0, quiet: 1 });
+    });
+
+    it('Given one of two classes was active, Then the email leaves the quiet class out', async () => {
+      seedTeacherWithActiveClass();
+      h.tables.classrooms.data.push({ id: 'c2', name: 'Quiet Year 9', teacher_id: 't1' });
+      expect(await run()).toMatchObject({ sent: 1, quiet: 0 });
+      const { html } = h.sendEmailSpy.mock.calls[0][0];
+      expect(html).toContain('Year 7');
+      expect(html).not.toContain('Quiet Year 9');
+    });
   });
 });

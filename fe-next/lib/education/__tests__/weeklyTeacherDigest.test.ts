@@ -172,4 +172,43 @@ describe('assembleWeeklyDigests', () => {
     expect(digests[0].hasPro).toBe(true);
     expect(digests[0].classrooms[0].progress.activeCount).toBe(1);
   });
+
+  describe('quiet classes', () => {
+    const now = Date.parse('2026-09-23T12:00:00.000Z');
+    const daysAgo = (n: number) => new Date(now - n * 86400000).toISOString();
+    const session = (classroomId: string, completedAt: string) =>
+      ({ classroomId, studentId: 's1', completedAt, foundCount: 1, missedCount: 0 });
+    const assemble = (over: Partial<Parameters<typeof assembleWeeklyDigests>[0]> = {}) =>
+      assembleWeeklyDigests({
+        now,
+        teachers: [{ userId: 't1', email: 'ada@school.edu', fullName: 'Ada', locale: 'en' }],
+        classrooms: [
+          { id: 'c1', name: 'Year 7', teacherId: 't1' },
+          { id: 'c2', name: 'Year 8', teacherId: 't1' },
+        ],
+        memberships: [{ classroomId: 'c1', studentId: 's1' }, { classroomId: 'c2', studentId: 's1' }],
+        sessions: [],
+        proUserIds: new Set(),
+        ...over,
+      });
+
+    it('Given no student played or finished an assignment in 7 days, Then the teacher gets no digest', () => {
+      expect(assemble()).toEqual([]);
+      expect(assemble({ sessions: [session('c1', daysAgo(8))] })).toEqual([]);
+    });
+
+    it('Given a quiet class next to an active one, Then the digest shows only the active one', () => {
+      const [digest] = assemble({ sessions: [session('c2', daysAgo(6)), session('c1', daysAgo(9))] });
+      expect(digest.classrooms.map((c) => c.classroomId)).toEqual(['c2']);
+    });
+
+    it('Given only an assignment was finished this week, Then the class counts as active', () => {
+      const [digest] = assemble({ assignmentCompletions: [{ classroomId: 'c1', completedAt: daysAgo(2) }] });
+      expect(digest.classrooms.map((c) => c.classroomId)).toEqual(['c1']);
+    });
+
+    it('Given a Pro or trialing teacher with quiet classes, Then they get no digest either', () => {
+      expect(assemble({ proUserIds: new Set(['t1']), trialingDaysByUser: new Map([['t1', 1]]) })).toEqual([]);
+    });
+  });
 });
