@@ -46,7 +46,7 @@ describe('useRoundToastLane — global toasts never sit over the round HUD', () 
     view.unmount();
   });
 
-  it('the frame lane moves react-hot-toast off the HUD row (transform on phones, inline top overridden on desktop) — tuned for the frame only, so other modes keep their placement', () => {
+  it('the frame lane moves react-hot-toast off the HUD row (by transform at every size) — tuned for the frame only, so other modes keep their placement', () => {
     expect(css).not.toMatch(new RegExp(`\\.${ROUND_TOAST_LANE_CLASS}\\s+:global\\(\\[data-rht-toaster\\]\\)`));
     const rules = css.match(new RegExp(`\\.${ROUND_FRAME_LANE_CLASS}\\s+:global\\(\\[data-rht-toaster\\]\\)\\s*\\{[^}]*\\}`, 'g')) ?? [];
     // phone rule + desktop rule
@@ -54,8 +54,17 @@ describe('useRoundToastLane — global toasts never sit over the round HUD', () 
     // phone: offset by transform, so a toast already on screen when the frame mounts doesn't count as a layout shift
     expect(rules[0]).toMatch(/transform:\s*translateY/);
     expect(rules[0]).not.toMatch(/\btop:/);
-    for (const r of rules.slice(1)) expect(r).toMatch(/top:[^;]*!important/);
     // desktop: bottom of the start rail, never centred over the board
     expect(css).toMatch(/@media \(min-width: 1024px\)[\s\S]*data-rht-toaster[\s\S]*inset-inline-end:\s*auto\s*!important/);
+  });
+
+  // The box is invisible but as big as the screen: moving it by top or bottom scored 0.2-0.46 of layout shift each round.
+  it('never moves the toast box by top or bottom at any size', () => {
+    const lanes = css.match(new RegExp(`\\.${ROUND_FRAME_LANE_CLASS}\\s+:global\\(\\[data-rht-toaster\\]\\)\\s*\\{[^}]*\\}`, 'g')) ?? [];
+    expect(lanes).toHaveLength(3);
+    for (const lane of lanes) {
+      expect(lane).toMatch(/transform:\s*translateY/);
+      expect(lane).not.toMatch(/[\s;{](top|bottom)\s*:/);
+    }
   });
 });
