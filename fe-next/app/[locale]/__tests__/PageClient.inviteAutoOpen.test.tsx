@@ -64,8 +64,13 @@ describe('HomePageClient room invite', () => {
   it('shows the connecting spinner, not onboarding, to a new user with a room invite', () => {
     render(<HomePageClient />);
     expect(screen.queryByTestId('onboarding-flow')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('landing-view')).not.toBeInTheDocument();
     expect(screen.getByText(/connectingToRoom|Connecting/)).toBeInTheDocument();
+  });
+
+  it('covers the landing page instead of removing it, so the page does not jump', () => {
+    render(<HomePageClient />);
+    expect(screen.getByTestId('landing-view')).toBeInTheDocument();
+    expect(screen.getByTestId('arrival-cover')).toHaveClass('fixed', 'inset-0', 'bg-neo-navy');
   });
 
   it('keeps the invite saved for the pages after it', () => {

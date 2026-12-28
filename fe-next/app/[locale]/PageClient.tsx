@@ -284,35 +284,14 @@ export default function HomePageClient({ initialData, day }: HomePageClientProps
     }
   }, [qrRedirectUrl, router]);
 
-  // Both clarity variants ('status-card' and control) show the SAME connecting
-  // spinner: never a contentless dark screen (reads as a "black screen" bug while
-  // the redirect resolves), so the invite hop always has visible, alive feedback.
-  if (mounted && inviteRoomCode) {
-    return (
-      <div className="fixed inset-0 bg-neo-navy z-50 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <Loader size="lg" />
-          <span className="font-neo-body text-neo-cream text-sm">{t('joinView.connectingToRoom')}</span>
-        </div>
-      </div>
-    );
-  }
+  // An invite or QR arrival leaves for the room or the daily at once. The cover says so.
+  const leavingText = !mounted ? null
+    : inviteRoomCode ? t('joinView.connectingToRoom')
+    : qrRedirectUrl ? t('daily.qrWelcome.warping')
+    : null;
 
-  // QR/barcode arrival: show alive feedback while router.replace → /daily
-  // resolves (never a contentless dark screen, same discipline as the invite hop).
-  if (mounted && qrRedirectUrl) {
-    return (
-      <div className="fixed inset-0 bg-neo-navy z-50 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <Loader size="lg" />
-          <span className="font-neo-body text-neo-cream text-sm">{t('daily.qrWelcome.warping')}</span>
-        </div>
-      </div>
-    );
-  }
-
-  // FTUE renders ON TOP of LandingView (opaque z-[100] overlay), NOT instead of
-  // it: swapping LandingView out was THE landing CLS regression (field p75 0.98).
+  // FTUE and the arrival cover render ON TOP of LandingView (opaque z-[100] overlay), NOT
+  // instead of it: swapping LandingView out was THE landing CLS regression (field p75 0.98).
   return (
     <>
       <LandingView
@@ -324,6 +303,12 @@ export default function HomePageClient({ initialData, day }: HomePageClientProps
           import() after first paint keeps the avatar SVG part library out of
           the landing route's module graph (LandingView.bundleGraph.test.ts). */}
       <HeroAvatarMount />
+      {leavingText && (
+        <div data-testid="arrival-cover" role="status" className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-neo-navy">
+          <Loader size="lg" />
+          <span className="font-neo-body text-neo-cream text-sm">{leavingText}</span>
+        </div>
+      )}
       {showFTUE && routeAllowsOnboarding && (
         <OnboardingFlow onComplete={handleFTUEComplete} entry={ftueEntry} />
       )}

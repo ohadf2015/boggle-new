@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import posthog from '@/lib/analytics/lazyPosthog';
+import { trackGameEnd } from '@/utils/growthTracking';
 import { goldenMultiplierFor } from '@/shared/utils/goldenTile';
 import { COACH_IDLE_HINT_SEC, COACH_NO_WORD_FINISH_SEC, COACH_ROUND_SECONDS, popFor, type RoundPop } from '@/lib/quickPlay/roundPops';
 import { RoundHintProvider } from '@/components/game/roundHint';
@@ -55,6 +56,8 @@ const DISABLED_HINTS: HintsState = {
   clearHint: () => undefined,
 };
 
+const SUB_MODE = 'challenge';
+
 export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardProps) {
   const { t, dir } = useLanguage();
 
@@ -68,20 +71,21 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
   const [pop, setPop] = useState<RoundPop | null>(null);
   const popTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (popTimer.current) clearTimeout(popTimer.current); }, []);
-  const coachFinished = useRef(false);
-  const finishCoachRound = useCallback((score: number, words: string[]) => {
-    if (!coach || coachFinished.current) return;
-    coachFinished.current = true;
+  const winScore = coach ? undefined : Math.ceil((roundTarget(config).score * DECENT_ROUND_PCT) / 100);
+  const startedAt = useRef(0);
+  useEffect(() => { startedAt.current = Date.now(); }, []);
+  // A first round ends early: on the coach's word or its short clock, or on the word the server
+  // named. The engine's own ending never runs then, so the finished game is reported here.
+  const finishedEarly = useRef(false);
+  const finishEarly = useCallback((score: number, words: string[]) => {
+    if (finishedEarly.current) return;
+    finishedEarly.current = true;
+    trackGameEnd('singleplayer', score, words.length, true, Math.round((Date.now() - startedAt.current) / 1000), {
+      isWinner: words.length > 0 && (winScore == null || score >= winScore),
+      subMode: SUB_MODE,
+    });
     onDone(fromSinglePlayer({ score, wordsFound: words }, config));
-  }, [coach, onDone, config]);
-  // Uncoached first round: the server named a word. Finish on it so a found
-  // word is not thrown away when the short clock ends. Coach keeps its own path.
-  const assistFinished = useRef(false);
-  const finishAssistRound = useCallback((score: number, words: string[]) => {
-    if (coach || !config.hintWord || assistFinished.current) return;
-    assistFinished.current = true;
-    onDone(fromSinglePlayer({ score, wordsFound: words }, config));
-  }, [coach, config, onDone]);
+  }, [winScore, onDone, config]);
 
   // Golden tile: a word traced through it scores double. The server picked the
   // cell from the seed and prices it into the submit ceiling.
@@ -100,10 +104,10 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
         posthog.capture('coach_first_word', { mode: config.mode, word_length: e.word.length, language: config.language });
         // The teaching success is the completion. Waiting out the rest of the
         // clock is how first-timers who found a word still never finished.
-        finishCoachRound(e.points, [e.word]);
+        finishEarly(e.points, [e.word]);
       }
       if (!coach && config.hintWord && e.validCount === 1) {
-        finishAssistRound(e.points, [e.word]);
+        finishEarly(e.points, [e.word]);
       }
       if (next?.kind === 'rare') {
         posthog.capture('rare_word_pop', { mode: config.mode, tier: next.tier, word_length: e.word.length });
@@ -113,12 +117,12 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
       if (popTimer.current) clearTimeout(popTimer.current);
       popTimer.current = setTimeout(() => setPop(null), next.kind === 'first' ? 2200 : 1600);
     },
-    [coach, config.mode, config.language, config.hintWord, finishCoachRound, finishAssistRound]
+    [coach, config.mode, config.language, config.hintWord, finishEarly]
   );
 
   const core = useSinglePlayerCore({
     settings: {
-      mode: 'challenge',
+      mode: SUB_MODE,
       difficulty: 'MEDIUM',
       language: config.language as never,
       grid: config.grid as never,
@@ -136,7 +140,7 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
     onWordAccepted: handleWordAccepted,
     // Arcade rounds are "your score this round", not a high-score race.
     targetHighScore: null,
-    winScore: coach ? undefined : Math.ceil((roundTarget(config).score * DECENT_ROUND_PCT) / 100),
+    winScore,
     onGameEnd: (r: SinglePlayerResultsData) =>
       onDone(fromSinglePlayer({ score: r.playerScore, wordsFound: r.playerWords }, config)),
     onQuit,
@@ -217,9 +221,9 @@ export function QuickClassicBoard({ config, onDone, onQuit }: QuickClassicBoardP
   // No word still ends the round. A held clock used to make that impossible.
   useEffect(() => {
     if (!coach || !core.grid || validCount > 0) return;
-    const id = setTimeout(() => finishCoachRound(0, []), COACH_NO_WORD_FINISH_SEC * 1000);
+    const id = setTimeout(() => finishEarly(0, []), COACH_NO_WORD_FINISH_SEC * 1000);
     return () => clearTimeout(id);
-  }, [coach, core.grid, validCount, finishCoachRound]);
+  }, [coach, core.grid, validCount, finishEarly]);
 
   const coachHintPath = useMemo(() => {
     if (!showWordHint || !config.hintWord || !core.grid) return undefined;
