@@ -14,6 +14,8 @@ export const dialServer: Dial = (device, on) => {
   const socket = io(`${getSocketURL()}/v2`, {
     forceNew: true,
     transports: ['websocket', 'polling'],
+    // Some school and office networks block web sockets: fall back to plain requests instead of failing.
+    tryAllTransports: true,
     reconnectionDelay: 400,
     reconnectionDelayMax: 4000,
     // Asked again on every reconnect, so a renewed sign-in is used.

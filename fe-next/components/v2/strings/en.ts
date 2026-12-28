@@ -15,7 +15,7 @@ export const en = {
   daily: {
     title: 'Daily {game}', same: { run: 'Everyone starts with the same tower today.', rarest: 'Everyone gets the same five clues today.' }, once: 'One try counts.', start: 'Start', done: 'Done for today', tomorrow: 'Next one tomorrow',
     first: 'Nobody has a score yet today. Be the first', board: 'Today\'s scores', off: 'We can\'t load today\'s scores right now. You can still play.', friends: 'Play with friends',
-    blast: 'Blast 3D', streak: 'Day {n} in a row', next: 'Next: {game}', back: 'Today\'s games', best: 'Your best this week',
+    blast: 'Blast 3D', streak: 'Day {n} in a row', next: 'Next: {game}', back: 'Today\'s games', best: 'Your best this week', hunt: 'Play Word Hunt instead',
   },
   room: 'Room {code}',
   invite: 'Invite',

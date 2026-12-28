@@ -110,7 +110,8 @@ function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: 
   }, [view, stageState, clock]);
   useEffect(() => onFx((f, me) => stage.current?.fx(f, me)), [onFx]);
 
-  // No 3D on this phone: Word Hunt fills the same place in the day, so nobody loses the streak to it.
+  // Word Hunt fills the same place in the day: nobody loses the streak to a phone without 3D or a network that blocks the game.
+  const instead = daily === 'run' && blastIsDaily(locale) ? { href: `/${locale}/daily/word-hunt`, label: t.daily.hunt } : null;
   useEffect(() => {
     if (stageState === 'off' && daily === 'run' && view?.daily && view.daily.state !== 'loading' && !view.daily.mine && blastIsDaily(locale)) window.location.replace(`/${locale}/daily/word-hunt`);
   }, [stageState, daily, view, locale]);
@@ -290,8 +291,8 @@ function Game({ locale, code, daily, game, dial, onExit, t }: V2AppProps & { t: 
       {toast && <p className={css.toast} role="status">{toast}</p>}
       {status === 'joining' && !view && <div className={css.wait} role="status">{t.loading}</div>}
       {status === 'lost' && <div className={css.wait} role="status"><b>{t.lost}</b>{t.lostHint}</div>}
-      {status === 'busy' && <Blocker title={t.busy} text={t.busyHint} action={t.retry} onAction={room.retry} />}
-      {status === 'stuck' && <Blocker title={t.stuck} text={t.stuckHint} action={t.retry} onAction={room.retry} />}
+      {status === 'busy' && <Blocker title={t.busy} text={t.busyHint} action={t.retry} onAction={room.retry} link={instead} />}
+      {status === 'stuck' && <Blocker title={t.stuck} text={t.stuckHint} action={t.retry} onAction={room.retry} link={instead} />}
       {status === 'full' && <Blocker title={t.full} text={t.fullHint} action={t.newRoom} onAction={() => void room.goTo('')} />}
       {status === 'moved' && <Blocker title={t.moved} action={t.playHere} onAction={() => void room.goTo(view?.code ?? '')} />}
     </div>
@@ -306,12 +307,13 @@ function Countdown({ endsAt, clock }: { endsAt: number | null; clock: () => numb
   return n !== null && n > 0 && n <= 3 ? <div key={n} className={css.number} role="status">{n}</div> : null;
 }
 
-function Blocker({ title, text, action, onAction }: { title: string; text?: string; action: string; onAction: () => void }) {
+function Blocker({ title, text, action, onAction, link }: { title: string; text?: string; action: string; onAction: () => void; link?: { href: string; label: string } | null }) {
   return (
     <div className={css.block} role="alertdialog" aria-label={title}>
       <h1>{title}</h1>
       {text && <p>{text}</p>}
       <button type="button" className={css.big} onClick={onAction}>{action}</button>
+      {link && <a className={css.link} href={link.href}>{link.label}</a>}
     </div>
   );
 }

@@ -15,7 +15,7 @@ export const sv: V2Strings = {
   daily: {
     title: 'Dagens {game}', same: { run: 'Alla börjar med samma torn i dag.', rarest: 'Alla får samma fem ledtrådar i dag.' }, once: 'Bara ett försök räknas.', start: 'Börja', done: 'Klart för i dag', tomorrow: 'Nästa kommer i morgon',
     first: 'Ingen har poäng i dag än. Bli först', board: 'Dagens resultat', off: 'Vi kan inte hämta dagens resultat just nu. Du kan spela ändå.', friends: 'Spela med vänner',
-    blast: 'Blast 3D', streak: 'Dag 1 i rad|{n} dagar i rad', next: 'Nästa: {game}', back: 'Dagens spel', best: 'Ditt bästa den här veckan',
+    blast: 'Blast 3D', streak: 'Dag 1 i rad|{n} dagar i rad', next: 'Nästa: {game}', back: 'Dagens spel', best: 'Ditt bästa den här veckan', hunt: 'Spela Ordjakt i stället',
   },
   room: 'Rum {code}',
   invite: 'Bjud in',
