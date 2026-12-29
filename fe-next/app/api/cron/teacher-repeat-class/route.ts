@@ -140,7 +140,7 @@ export async function POST(request: NextRequest) {
         const room = roomById.get(slot.classroomId)!;
         const contact = contactById.get(slot.teacherId)!;
         const locale = asTeacherLocale(null, contact.locale);
-        let outcome: { ok: boolean; error?: unknown };
+        let outcome: { ok: boolean; error?: unknown; skipped?: boolean };
         try {
           const tpl = teacherRepeatClassReminder({
             fullName: contact.full_name,
@@ -157,6 +157,8 @@ export async function POST(request: NextRequest) {
         } catch (sendError) {
           outcome = { ok: false, error: sendError instanceof Error ? sendError.message : String(sendError) };
         }
+        // An address that can't take mail is not a failure: keep the claim, so nothing retries it.
+        if (outcome.skipped) continue;
         if (!outcome.ok) {
           failed++;
           logger.error(`[Repeat Class] send failed for ${slot.teacherId}: ${String(outcome.error)}`);

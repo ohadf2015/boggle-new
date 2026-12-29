@@ -10,6 +10,9 @@ const h = vi.hoisted(() => ({
   errors: [] as string[],
 }));
 
+vi.mock('@/lib/email/deliverability', () => ({
+  checkEmailDeliverable: vi.fn(async (email: string) => (email.startsWith('bounces') ? { ok: false, reason: 'bouncing' } : { ok: true })),
+}));
 vi.mock('@/lib/cronAuth', () => ({ isAuthorizedCronRequest: () => h.authorized }));
 vi.mock('@/backend/redis/locking', () => ({
   withCronLock: async (_job: string, _ttl: number, fn: () => Promise<unknown>) => ({ status: 'ran', result: await fn() }),
@@ -190,6 +193,14 @@ describe('cron holiday-greeting', () => {
     at('2026-12-19T10:00:00');
     expect((await run()).skipped).toBe('no-campaign');
     expect(sentTo().map((c) => c.email)).toEqual(['a@x.io', 'b@x.io']);
+  });
+
+  it('given an address that keeps bouncing, it sends nothing and claims nothing', async () => {
+    h.recipients = [person('bounces', { country_code: 'IL', timezone: 'Asia/Jerusalem', language: 'he' })];
+    at('2026-12-04T09:00:00');
+    await run();
+    expect(h.send).not.toHaveBeenCalled();
+    expect(h.ledger.size).toBe(0);
   });
 
   it('given Resend never answered, it keeps the claim so the person cannot get it twice', async () => {

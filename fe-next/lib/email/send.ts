@@ -17,7 +17,7 @@ interface SendEmailArgs {
   from?: string;
   replyTo?: string;
   headers?: Record<string, string>;
-  /** lifecycle also skips well-known typo domains; both skip addresses that cannot take mail. Default transactional. */
+  /** lifecycle also skips well-known typo domains and addresses that keep bouncing; both skip addresses that cannot take mail. Default transactional. */
   stream?: EmailStream;
 }
 

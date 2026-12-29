@@ -8,20 +8,23 @@
  * well-known typo of a big mailbox domain.
  *
  * Addresses that already hard-bounced are kept off by Resend's own account
- * suppression list, which refuses delivery to them on every send path.
+ * suppression list, which refuses delivery to them on every send path. Soft
+ * bounces are not, so lifecycle mail also skips an address that bounced twice
+ * in a row (bouncingAddresses.ts).
  *
  * Fails open: a DNS timeout or server error never blocks a send. Only a
  * definitive answer (NXDOMAIN, a null MX, or a domain with neither MX nor an
  * address record) does, and such a mail could not have arrived anyway.
  */
 import { promises as dns } from 'node:dns';
+import { isBouncingAddress } from './bouncingAddresses';
 
 /** transactional: the person is waiting for it (access approved, Pro granted). lifecycle: nudges, digests, campaigns. */
 export type EmailStream = 'transactional' | 'lifecycle';
 
 export type DeliverabilityResult =
   | { ok: true }
-  | { ok: false; reason: 'syntax' | 'typo_domain' | 'no_mail_domain' };
+  | { ok: false; reason: 'syntax' | 'typo_domain' | 'no_mail_domain' | 'bouncing' };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -117,6 +120,7 @@ export async function checkEmailDeliverable(email: string, stream: EmailStream =
   const domain = emailDomainOf(email);
   if (!domain) return { ok: false, reason: 'syntax' };
   if (stream === 'lifecycle' && isTypoDomain(domain)) return { ok: false, reason: 'typo_domain' };
+  if (stream === 'lifecycle' && isBouncingAddress(email)) return { ok: false, reason: 'bouncing' };
   if ((await domainVerdict(domain)) === 'no_mail') return { ok: false, reason: 'no_mail_domain' };
   return { ok: true };
 }

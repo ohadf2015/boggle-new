@@ -112,6 +112,8 @@ export async function runLifecycleStageNudges(
     const result = await sendLifecycleEmail({
       to: d.email, subject: tpl.subject, html: tpl.html, replyTo: tpl.replyTo, locale: d.locale, token: d.token,
     });
+    // An address that can't take mail is not a failure: keep the claim, so nothing retries it.
+    if (result.skipped) continue;
     if (!result.ok) {
       failed++;
       await releaseSend(sb, key);

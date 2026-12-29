@@ -213,6 +213,8 @@ export async function POST(request: NextRequest) {
           locale: row.locale,
           token: row.token,
         });
+        // An address that can't take mail is not a failure: keep the claim, so nothing retries it.
+        if (result.skipped) continue;
         if (!result.ok) {
           failed++;
           logger.error(`[Day2 Value] send failed for ${row.userId}: ${result.error}`);

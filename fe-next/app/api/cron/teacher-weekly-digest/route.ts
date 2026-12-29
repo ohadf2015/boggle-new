@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isAuthorizedCronRequest } from '@/lib/cronAuth';
 import logger from '@/utils/logger';
 import { getSupabaseAdmin } from '@/lib/email';
+import { refreshBouncingAddresses } from '@/lib/email/bouncingAddresses';
 import { loadLifecycleAudience, reachFor, sendLifecycleEmail } from '@/lib/email/lifecycleUnsubscribe';
 import { teacherWeeklyProgressDigest } from '@/lib/email/templates/teacherWeeklyProgressDigest';
 import type { TeacherLocale } from '@/lib/education/types';
@@ -105,6 +106,9 @@ export async function POST(request: NextRequest) {
       let sent = 0;
       let failed = 0;
       let raced = 0;
+      let undeliverable = 0;
+      // The biggest lifecycle send of the week, so it waits for a fresh reading.
+      await refreshBouncingAddresses();
       for (const digest of digests) {
         const key = { userId: digest.teacherId, kind: DIGEST_KIND, periodKey: week };
         if (!(await claimSend(supabase, key))) {
@@ -119,6 +123,11 @@ export async function POST(request: NextRequest) {
           locale: digest.locale as TeacherLocale,
           token: digest.token,
         });
+        // Skipped, not failed: the claim stays, so nothing retries it this week.
+        if (result.skipped) {
+          undeliverable += 1;
+          continue;
+        }
         if (!result.ok) {
           failed += 1;
           await releaseSend(supabase, key);
@@ -127,7 +136,7 @@ export async function POST(request: NextRequest) {
         }
         sent += 1;
       }
-      const summary = { sent, failed, raced, due: digests.length, week, quiet, unsubscribed, unreachable, alreadySent: alreadySent.size };
+      const summary = { sent, failed, raced, undeliverable, due: digests.length, week, quiet, unsubscribed, unreachable, alreadySent: alreadySent.size };
       await writeHeartbeat(supabase, DIGEST_JOB, summary);
       return summary;
     });

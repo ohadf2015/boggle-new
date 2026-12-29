@@ -188,6 +188,15 @@ describe('/api/cron/teacher-weekly-digest', () => {
     expect(h.sendEmailSpy).toHaveBeenCalledTimes(2);
   });
 
+  it('Given an address that keeps bouncing, Then the claim stays and nothing retries it this week', async () => {
+    seedTeacherWithActiveClass();
+    h.sendEmailSpy.mockResolvedValueOnce({ ok: false, error: 'undeliverable address', skipped: true });
+    const res = await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
+    expect(await res.json()).toMatchObject({ sent: 0, failed: 0, undeliverable: 1 });
+    await POST(makeRequest({ authorization: `Bearer ${CRON_SECRET}` }));
+    expect(h.sendEmailSpy).toHaveBeenCalledTimes(1);
+  });
+
   it('Given a teacher whose profile is a test account, Then no digest is sent to them', async () => {
     seedTeacherWithActiveClass();
     h.tables.profiles = { data: [{ id: 't1', is_test_account: true, daily_email_subscribed: null, email_unsubscribe_token: TOKEN }], error: null };
