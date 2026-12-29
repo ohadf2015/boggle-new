@@ -9,7 +9,7 @@
  * never again read as an empty funnel.
  *
  * Events: the growth:* twins from utils/growthTracking plus the raw
- * quick_play_bail capture (components/quick-play/QuickPlayHub.tsx).
+ * quick_play_bail capture (components/quick-play/useRoundFunnel.ts).
  */
 
 export const POSTHOG_API_BASE = 'https://eu.posthog.com';
@@ -23,7 +23,7 @@ export const QUICK_PLAY_FUNNEL_EVENT_NAMES = {
   bail: 'quick_play_bail',
 } as const;
 
-/** Funnel order of quick_play_bail.step values (QuickPlayHub QuickPlayBailStep). */
+/** Funnel order of quick_play_bail.step values (useRoundFunnel QuickPlayBailStep). */
 export const QUICK_PLAY_BAIL_STEPS = ['mode_selected', 'board_loading', 'board_loaded', 'round_started'] as const;
 
 /** 2026-12-06 baseline, 7d read: 3 growth:mode_selected vs 31 quick_play_bail. */

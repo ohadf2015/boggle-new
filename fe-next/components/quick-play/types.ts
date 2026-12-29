@@ -13,6 +13,9 @@ export type QuickMode = 'classic' | 'blast' | 'word-hunt' | 'wheel-rush';
 
 export const QUICK_MODES: QuickMode[] = ['classic', 'blast', 'word-hunt', 'wheel-rush'];
 
+/** What a player can start a round with: a mode, or a surprise. */
+export type ModeSelection = QuickMode | 'random';
+
 export interface QuickWheelPuzzle {
   centerLetter: string;
   outerLetters: string[];
