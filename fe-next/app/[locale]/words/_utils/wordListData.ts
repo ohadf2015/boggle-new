@@ -18,13 +18,13 @@ export function getWordScore(word: string): number {
 /** Get words by exact length (max 100). */
 export function getWordsByLength(n: WordLength): string[] {
   const key = String(n) as keyof typeof seedWords.byLength;
-  return ((seedWords.byLength[key] ?? []) as string[]).filter(isFamilySafeWord);
+  return ((seedWords.byLength[key] ?? []) as string[]).filter((w) => isFamilySafeWord(w));
 }
 
 /** Get words starting with a letter (max 50), grouped by length. */
 export function getWordsByLetter(letter: Letter): string[] {
   const key = letter as keyof typeof seedWords.byLetter;
-  return ((seedWords.byLetter[key] ?? []) as string[]).filter(isFamilySafeWord);
+  return ((seedWords.byLetter[key] ?? []) as string[]).filter((w) => isFamilySafeWord(w));
 }
 
 /** Group an array of words by their first letter. */
