@@ -1,179 +1,70 @@
 'use client';
 
-import type { MouseEvent, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { Check, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { EduMascot } from '@/components/education/EduMascot';
-import {
-  homeNextStep,
-  type HomeNextStep,
-  type HomeOnboarding,
-  type HomeOnboardingStepId,
-} from '@/lib/education/homeOnboarding';
-import { SECONDARY_BUTTON } from './homeStyles';
 import { NB_BLOCK, NB_PANEL, NB_PRIMARY } from '../nb/nbStyles';
 
-type T = (key: string, params?: Record<string, string | number>) => string;
+const STEPS = ['createClass', 'shareCode', 'tryDemo'] as const;
 
 export interface HomeOnboardingCardProps {
-  onboarding: HomeOnboarding;
-  hrefs: Record<HomeOnboardingStepId, string>;
-  shareCardShown?: boolean;
-  onStepStart?: (id: HomeOnboardingStepId) => void;
-  onDismiss?: () => void;
-  /** `full` replaces the hero for a teacher with no class; `compact` sits above it. */
-  variant: 'full' | 'compact';
-  t: T;
-  /** Full variant only: a quiet action under the step button. */
+  /** Where the first step, creating a class, starts. */
+  href: string;
+  onStart?: () => void;
+  t: (key: string, params?: Record<string, string | number>) => string;
+  /** A quiet action under the button. */
   secondary?: ReactNode;
 }
 
-interface CardCopy {
-  steps: { id: string; title: string; done: boolean; current: boolean }[];
-  heading: string;
-  title: string;
-  body: string | null;
-  cta: string;
-  href: string;
-  onClick?: (e: MouseEvent) => void;
-  onDismiss?: () => void;
-}
-
-function onboardingKey(step: HomeNextStep, field: 'title' | 'body' | 'cta'): string {
-  const suffix = step.id === 'tryDemo' && step.awaitingPlayers ? `${field}AwaitingPlayers` : field;
-  return `eduShell.onboarding.steps.${step.id}.${suffix}`;
-}
-
-function cardCopy(step: HomeNextStep, props: HomeOnboardingCardProps): CardCopy {
-  const { t } = props;
-  return {
-    steps: props.onboarding.steps.map((s) => ({
-      id: s.id,
-      title: t(`eduShell.onboarding.steps.${s.id}.title`),
-      done: s.status === 'done',
-      current: s.id === step.id,
-    })),
-    heading: t('eduShell.onboarding.title'),
-    title: t(onboardingKey(step, 'title')),
-    body: t(onboardingKey(step, 'body')),
-    cta: t(onboardingKey(step, 'cta')),
-    href: props.hrefs[step.id],
-    onClick: () => props.onStepStart?.(step.id),
-    onDismiss: step.dismissible ? props.onDismiss : undefined,
-  };
-}
-
-const DISMISS =
-  'grid size-11 shrink-0 place-items-center rounded-neo text-edu-ink/70 transition-colors hover:bg-edu-ink/10 hover:text-edu-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-cyan';
-
-/** Home's one next-step card: the 3-step first-run list; gone when done. */
-export function HomeOnboardingCard(props: HomeOnboardingCardProps) {
-  const { onboarding, shareCardShown, variant, t, secondary } = props;
-  const step = homeNextStep({ onboarding, shareCardShown });
-  if (!step) return null;
-  const copy = cardCopy(step, props);
-  const dismissLabel = t('eduShell.onboarding.dismiss');
-  const progress = t('eduShell.onboarding.progress', { done: step.done, total: step.total });
-
-  if (variant === 'compact') {
-    return (
-      <section
-        data-testid="home-onboarding"
-        data-source={step.source}
-        aria-labelledby="home-onboarding-title"
-        className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-neo border-2 border-edu-line bg-edu-surface py-1.5 pe-1.5 ps-3"
-      >
-        <ol aria-label={`${copy.heading} · ${progress}`} className="flex shrink-0 gap-1">
-          {copy.steps.map((s) => (
-            <li
-              key={s.id}
-              data-testid={`home-onboarding-step-${s.id}`}
-              data-status={s.done ? 'done' : s.current ? 'current' : 'todo'}
-              className={cn(
-                'h-2 w-5 rounded-full sm:w-7',
-                s.done ? 'bg-neo-cream' : s.current ? 'bg-neo-cream/50' : 'bg-edu-ink/15',
-              )}
-            >
-              <span className="sr-only">{s.title}</span>
-            </li>
-          ))}
-        </ol>
-        <h2 id="home-onboarding-title" className="min-w-0 flex-1 font-neo-body text-sm font-bold leading-snug text-edu-ink">
-          {copy.title}
-        </h2>
-        <div className="flex min-w-0 items-center justify-end gap-1 max-sm:basis-full">
-          <Link
-            href={copy.href}
-            data-testid="home-onboarding-cta"
-            onClick={copy.onClick}
-            className={cn(SECONDARY_BUTTON, 'min-h-[44px] min-w-0 flex-1 whitespace-nowrap px-3 py-1.5 text-sm sm:flex-none sm:px-4')}
-          >
-            {copy.cta}
-          </Link>
-          {copy.onDismiss ? (
-            <button type="button" data-testid="home-onboarding-dismiss" onClick={copy.onDismiss} aria-label={dismissLabel} className={DISMISS}>
-              <X className="size-5" aria-hidden="true" />
-            </button>
-          ) : null}
-        </div>
-      </section>
-    );
-  }
-
+/** Stands in for the class desk until the first class exists: the three first-run steps, with "create a class" ready to press. */
+export function HomeOnboardingCard({ href, onStart, t, secondary }: HomeOnboardingCardProps) {
   return (
     <section
       data-testid="home-onboarding"
-      data-source={step.source}
       aria-labelledby="home-onboarding-title"
       className={cn(NB_PANEL, NB_BLOCK.purple, 'relative overflow-hidden p-4 sm:grid sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-6 sm:p-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:p-8')}
     >
-      {copy.onDismiss ? (
-        <button type="button" data-testid="home-onboarding-dismiss" onClick={copy.onDismiss} aria-label={dismissLabel} className={cn(DISMISS, 'absolute end-2 top-2')}>
-          <X className="size-5" aria-hidden="true" />
-        </button>
-      ) : null}
       <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
         <div className="flex items-center gap-3">
           <EduMascot moment="firstClass" size={72} className="size-14 shrink-0 drop-shadow-[3px_3px_0_rgb(var(--neo-black))] sm:hidden" />
-          <div className={cn('min-w-0', copy.onDismiss && 'pe-10')}>
+          <div className="min-w-0">
             <h2 id="home-onboarding-title" className="font-neo-display text-2xl font-black leading-tight text-edu-ink sm:text-4xl lg:text-5xl">
-              {copy.heading}
+              {t('eduShell.onboarding.title')}
             </h2>
-            <p className="mt-1 font-neo-body text-sm font-bold text-edu-ink/85">{progress}</p>
+            <p className="mt-1 font-neo-body text-sm font-bold text-edu-ink/85">
+              {t('eduShell.onboarding.progress', { done: 0, total: STEPS.length })}
+            </p>
           </div>
         </div>
 
         <ol className="flex flex-wrap gap-1.5 sm:gap-2">
-          {copy.steps.map((s, i) => (
-            <li
-              key={s.id}
-              data-testid={`home-onboarding-step-${s.id}`}
-              data-status={s.done ? 'done' : s.current ? 'current' : 'todo'}
-              aria-current={s.current ? 'step' : undefined}
-              className={cn(
-                'flex min-h-9 items-center gap-2 rounded-neo-pill border-2 py-0.5 pe-3 ps-1 sm:min-h-[44px]',
-                s.current ? 'border-[3px] border-neo-black bg-neo-yellow text-neo-black shadow-hard-lg' : 'border-edu-line bg-edu-surface text-edu-ink',
-              )}
-            >
-              <span
-                aria-hidden="true"
+          {STEPS.map((step, i) => {
+            const current = i === 0;
+            return (
+              <li
+                key={step}
+                data-testid={`home-onboarding-step-${step}`}
+                data-status={current ? 'current' : 'todo'}
+                aria-current={current ? 'step' : undefined}
                 className={cn(
-                  'grid size-7 shrink-0 place-items-center rounded-full border-[2px] border-neo-black font-neo-display text-xs font-black',
-                  s.done ? 'bg-neo-lime text-neo-black' : 'bg-neo-cream text-neo-black',
+                  'flex min-h-9 items-center gap-2 rounded-neo-pill border-2 py-0.5 pe-3 ps-1 sm:min-h-[44px]',
+                  current ? 'border-[3px] border-neo-black bg-neo-yellow text-neo-black shadow-hard-lg' : 'border-edu-line bg-edu-surface text-edu-ink',
                 )}
               >
-                {s.done ? <Check className="size-4" strokeWidth={3} /> : i + 1}
-              </span>
-              <span className={cn('font-neo-body text-sm font-black', s.done && 'line-through opacity-60')}>{s.title}</span>
-            </li>
-          ))}
+                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border-[2px] border-neo-black font-neo-display text-xs font-black bg-neo-cream text-neo-black">
+                  {i + 1}
+                </span>
+                <span className="font-neo-body text-sm font-black">{t(`eduShell.onboarding.steps.${step}.title`)}</span>
+              </li>
+            );
+          })}
         </ol>
 
-        {copy.body ? <p className="font-neo-body text-sm font-semibold text-edu-ink/90 sm:text-base">{copy.body}</p> : null}
+        <p className="font-neo-body text-sm font-semibold text-edu-ink/90 sm:text-base">{t('eduShell.onboarding.steps.createClass.body')}</p>
 
-        <Link href={copy.href} data-testid="home-onboarding-cta" onClick={copy.onClick} className={cn(NB_PRIMARY, 'min-h-[56px] w-full px-3 text-xl sm:min-h-[60px] sm:w-auto sm:self-start sm:px-8 sm:text-2xl')}>
-          {copy.cta}
+        <Link href={href} data-testid="home-onboarding-cta" onClick={onStart} className={cn(NB_PRIMARY, 'min-h-[56px] w-full px-3 text-xl sm:min-h-[60px] sm:w-auto sm:self-start sm:px-8 sm:text-2xl')}>
+          {t('eduShell.onboarding.steps.createClass.cta')}
         </Link>
         {secondary}
       </div>
