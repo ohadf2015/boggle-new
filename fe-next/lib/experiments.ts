@@ -209,65 +209,6 @@ export const EXPERIMENTS = {
   }),
 
   /**
-   * Post-game quick-replay CTA. After SP game completion (auto-play
-   * countdown cancelled), control shows the existing NextStepPrompt
-   * only. The `quick-replay` variant adds a prominent "Run it back?"
-   * primary button above NextStepPrompt so players can restart the same
-   * mode in one tap without returning to the home screen.
-   *
-   * Hypothesis: reducing friction from results → next game start will
-   * lift same-session replay rate (game_started within 10min of
-   * game_completed per person) by ≥15%.
-   *
-   * Conversion: results_cta_clicked { cta: 'quick_replay' } → game_started
-   * within 10 min per person_id.
-   * Ship to PostHog: flag key = 'exp-results-replay-cta-v1', 50/50 rollout.
-   */
-  'exp-results-replay-cta-v1': defineExperiment({
-    variants: ['control', 'quick-replay'] as const,
-    default: 'control',
-    description:
-      'Post-game quick-replay CTA on SP results page. quick-replay = adds "Run it back?" primary button above NextStepPrompt. control = no change. Conversion = game_started within 10min of game_completed.',
-  }),
-
-  /**
-   * Word Wheel daily post-game signup CTA. Word Wheel completions bypass the
-   * generic SP/MP signup gate entirely (useSignupPrompt reads guest game/win
-   * counts the wheel never writes — see useResultsSideEffects), so a wheel-only
-   * SEO visitor is never asked to sign up. This experiment adds a value-led
-   * signup card to WordWheelResults for guests, framed by `selectWheelSignupOffer`
-   * (streak-value / board-spot / first-completion — never loss-aversion, Families
-   * policy). control = no card (status quo). streak-value = render the offer CTA.
-   *
-   * Conversion: wheel_signup_cta_clicked → signup_completed{source:'word_wheel'}.
-   * Guardrail: wheel_results_bounced must not rise (don't tank the experience).
-   * Ship to PostHog: flag key = 'wheel-signup-offer-v1', 50/50 rollout.
-   */
-  'wheel-signup-offer-v1': defineExperiment({
-    variants: ['control', 'streak-value'] as const,
-    default: 'control',
-    description:
-      'Word Wheel daily post-game signup CTA for guests. control = no card. streak-value = value-led signup card (streak/board-spot framing via selectWheelSignupOffer). Conversion = wheel_signup_cta_clicked → signup_completed. Guardrail = wheel_results_bounced.',
-  }),
-
-  /**
-   * Word Wheel "already-played" dead-end → practice-wheel CTA. A returning daily
-   * player who already solved today's wheel currently hits a terminal results
-   * screen with no next game — pure bounce. The `practice-cta` variant adds a
-   * primary "Play unlimited practice wheels" button (→ /daily/word-wheel?practice=1)
-   * so the engaged returner gets an instant second activity in the same mechanic.
-   *
-   * Conversion: wheel_practice_cta_clicked → game_started (practice). Pure-additive
-   * (no guardrail needed). Ship to PostHog: flag key = 'wheel-replay-cta-v1', 50/50.
-   */
-  'wheel-replay-cta-v1': defineExperiment({
-    variants: ['control', 'practice-cta'] as const,
-    default: 'control',
-    description:
-      'Word Wheel already-played dead-end CTA. control = no replay option. practice-cta = "Play unlimited practice wheels" button. Conversion = wheel_practice_cta_clicked → practice game_started. Anti-bounce for returning daily players.',
-  }),
-
-  /**
    * Quick Play match-seeking overlay. When ?quickPlay=true fires the
    * auto-join useEffect, control shows only the dimmed Quick Start button
    * (opacity-70, cursor-wait). Users rage-click because the minimal visual
@@ -522,44 +463,6 @@ export const EXPERIMENTS = {
     default: 'control',
     description:
       'Connections hint fallback after 3 wrong attempts. after-3-wrong = hint button surfaces after 3+ wrong attempts even without ad eligibility (free hint). Targets rage-click #1 surface connections/play. Conversion = game_completed (connections). Guardrail = connections_hint_used must rise.',
-  }),
-
-  /**
-   * MP between-round progress header. Baseline: mp_round sentiment avg 1.5/3
-   * (game_feedback, 2026-07-10). Hypothesis: players feel disoriented because
-   * round progress context (SeriesStandingsBanner) sits mid-page — below the
-   * fold on mobile. Surfacing a compact "Game X of Y" pill at the TOP of mp
-   * results before the hero section helps players orient → improves sentiment.
-   *
-   * Wire: ResultsMainContent — pill shown when variant='progress-header' +
-   *   isMultiplayer + seriesRoundNumber != null + not the final round.
-   * Primary metric: game_feedback avg rating on mp_round (surface='mp_round').
-   * Guardrail: mp_results_exit_clicked must not rise.
-   */
-  'exp-mp-round-progress-header-v1': defineExperiment({
-    variants: ['control', 'progress-header'] as const,
-    default: 'control',
-    description:
-      'MP between-round progress header. progress-header = compact series-progress pill at top of mp results (above hero). Targets mp_round sentiment (baseline 1.5/3 avg). Conversion = game_feedback avg rating on mp_round. Guardrail = mp_results_exit_clicked stable.',
-  }),
-
-  /**
-   * Homepage mode-card click feedback. Baseline: 27 rage clicks on lexiclash.live
-   * homepage in 7d (2026-07-14 PostHog), 20/27 with null el_text (icon/card clicks
-   * getting no visual response). Hypothesis: adding immediate press feedback
-   * (scale + brightness pulse on click) makes cards feel responsive → reduces
-   * rage-clicks and improves homepage→game_started conversion.
-   *
-   * Wire: LandingModesSection / mode-card component — apply `animate-neo-press`
-   *   + `active:scale-95 transition-transform` on click when variant='click-feedback'.
-   * Primary metric: homepage rage-click count (PostHog $rageclick on /en, /).
-   * Guardrail: game_started count must not fall.
-   */
-  'exp-homepage-click-feedback-v1': defineExperiment({
-    variants: ['control', 'click-feedback'] as const,
-    default: 'control',
-    description:
-      'Homepage mode-card click feedback. click-feedback = immediate press animation (scale+brightness) on card click. Targets homepage rage-clicks (27 in 7d, 20 null-el_text). Conversion = rageclick rate falls on /en + /. Guardrail = game_started stable.',
   }),
 
   /* CONCLUDED 2026-07-26 — `exp-mp-lobby-connect-feedback-v1` REVERTED.
