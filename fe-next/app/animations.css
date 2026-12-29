@@ -38,96 +38,6 @@
   }
 }
 
-/* Animated Title Styles */
-.animated-title {
-  font-size: 48px;
-  font-weight: 900;
-  text-align: center;
-  margin-bottom: 20px;
-  perspective: 1000px;
-  position: relative;
-}
-
-.animated-title .text {
-  display: inline-block;
-  transform-origin: 50% 50%;
-  background: linear-gradient(135deg, #a0b5ff 0%, #c89aff 25%, #ffb3fc 50%, #7dd9ff 75%, #a0b5ff 100%);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 0 8px rgba(160, 181, 255, 0.6);
-  animation: gradientFlow 4s ease infinite, titleBounce 2s ease-in-out infinite, textGlow 3s ease-in-out infinite;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  position: relative;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.animated-title .text:hover {
-  transform: scale(1.05);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animated-title .text {
-    animation: none;
-    transition: none;
-  }
-
-  .animated-title .text:hover {
-    transform: none;
-  }
-}
-
-.animated-title .text::before {
-  content: 'LexiClash';
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  background: linear-gradient(135deg, #a0b5ff 0%, #c89aff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: blur(4px);
-  opacity: 0.5;
-}
-
-@keyframes gradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes titleBounce {
-
-  0%,
-  100% {
-    transform: translateY(0) rotateX(0deg);
-  }
-
-  25% {
-    transform: translateY(-10px) rotateX(5deg);
-  }
-
-  50% {
-    transform: translateY(0) rotateX(0deg);
-  }
-
-  75% {
-    transform: translateY(-5px) rotateX(-5deg);
-  }
-}
-
 @keyframes textGlow {
 
   0%,
@@ -308,11 +218,6 @@
 .word-invalid,
 [data-animate="true"] {
   will-change: transform, opacity;
-}
-
-/* Remove will-change after animation completes to free GPU memory */
-.animation-complete {
-  will-change: auto;
 }
 
 /* Performance optimizations for combo animations */
@@ -511,42 +416,6 @@
     opacity: 0.6;
     transform: scale(1);
   }
-}
-
-/* Emoji bounce */
-@keyframes emoji-bounce {
-
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-
-  25% {
-    transform: scale(1.2) rotate(-10deg);
-  }
-
-  50% {
-    transform: scale(1.1) rotate(10deg);
-  }
-
-  75% {
-    transform: scale(1.15) rotate(-5deg);
-  }
-}
-
-/* Hero idle float — the one continuous "alive" loop on the results hero avatar.
-   Entrance animations (framer-motion) settle in ~2.4s then freeze; this keeps
-   the focal point breathing afterward. Applied to the avatar's INNER circle
-   (transform-free) so it never fights the framer entrance spring on the outer
-   wrapper. Reduced-motion is enforced globally (iteration-count:1 in the
-   prefers-reduced-motion block) and the class is also JS-gated on !reducedMotion. */
-@keyframes hero-idle-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-.hero-idle-bob {
-  animation: hero-idle-bob 3.2s ease-in-out infinite;
-  will-change: transform;
 }
 
 /* Champion score glow — the winner's total-points number is the eye's landing
@@ -864,11 +733,6 @@
   --safe-area-bottom-raw: max(var(--safe-area-bottom), var(--cap-safe-area-bottom));
 }
 
-/* Safe area utility classes */
-.safe-area-top {
-  padding-top: var(--combined-safe-area-top);
-}
-
 .safe-area-bottom {
   padding-bottom: var(--combined-safe-area-bottom);
 }
@@ -879,26 +743,6 @@
    inside the WebView) still respects the gesture-nav inset. */
 .safe-area-pb {
   padding-bottom: var(--safe-area-bottom-raw);
-}
-
-.safe-area-left {
-  padding-left: var(--combined-safe-area-left);
-}
-
-.safe-area-right {
-  padding-right: var(--combined-safe-area-right);
-}
-
-.safe-area-inset {
-  padding-top: var(--combined-safe-area-top);
-  padding-bottom: var(--combined-safe-area-bottom);
-  padding-left: var(--combined-safe-area-left);
-  padding-right: var(--combined-safe-area-right);
-}
-
-/* Fixed bottom elements with combined safe area */
-.fixed-bottom-safe {
-  bottom: max(var(--combined-safe-area-bottom), 16px);
 }
 
 /* Mobile Tab Bar - Fixed bottom navigation */
@@ -917,14 +761,6 @@
   min-height: 56px;
 }
 
-/* Mobile viewport container - fills screen without scrolling */
-.mobile-viewport {
-  height: 100dvh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
 /* Tab content area - fills remaining space */
 .tab-content {
   flex: 1;
@@ -932,28 +768,6 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-}
-
-/* SCREEN-FIT LAYOUT UTILITIES moved to globals.css for critical initial load */
-
-.safe-area-left {
-  padding-left: var(--safe-area-left);
-}
-
-.safe-area-right {
-  padding-right: var(--safe-area-right);
-}
-
-.safe-area-inset {
-  padding-top: var(--safe-area-top);
-  padding-bottom: var(--safe-area-bottom);
-  padding-left: var(--safe-area-left);
-  padding-right: var(--safe-area-right);
-}
-
-/* Fixed bottom elements with safe area */
-.fixed-bottom-safe {
-  bottom: max(var(--safe-area-bottom), 16px);
 }
 
 /* ============================================
@@ -978,69 +792,12 @@
   }
 }
 
-/* Flex column to row transition at md breakpoint */
-.flex-col-to-row {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.75rem, 2cqw, 1.5rem);
-}
-
-@media (min-width: 768px) {
-  .flex-col-to-row {
-    flex-direction: row;
-  }
-
-  .flex-col-to-row > * {
-    flex: 1;
-    min-width: 0;
-  }
-}
-
-/* Flex column to row at lg breakpoint */
-.flex-col-to-row-lg {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.75rem, 2cqw, 1.5rem);
-}
-
-@media (min-width: 1024px) {
-  .flex-col-to-row-lg {
-    flex-direction: row;
-  }
-
-  .flex-col-to-row-lg > * {
-    flex: 1;
-    min-width: 0;
-  }
-}
-
-/* Auto-fit grid for cards */
-.grid-auto-fit {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: clamp(0.75rem, 2cqw, 1.5rem);
-}
-
-/* Smaller auto-fit grid for compact cards */
-.grid-auto-fit-sm {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: clamp(0.5rem, 1.5cqw, 1rem);
-}
-
 /* Viewport-fit content area (no internal scroll) */
 .viewport-fit {
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-}
-
-/* Scrollable only when needed */
-.scroll-if-needed {
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
 }
 
 /* Prevent iOS zoom on input focus (requires 16px min font) */
@@ -1126,7 +883,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
   display: none !important;
 }
 
-
 /* Landscape mode optimization for desktop (CrazyGames requirement #10) */
 @media (min-width: 1024px) and (orientation: landscape) {
   .crazygames-embed {
@@ -1149,23 +905,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
   }
 }
 
-/* CrazyGames small desktop - compact sidebars */
-@media (min-width: 821px) and (min-height: 462px) and (max-width: 1199px) {
-  body.crazygames-embed .desktop-stats-panel,
-  .crazygames-embed .desktop-stats-panel {
-    /* Narrower sidebars for smaller CrazyGames viewports */
-    max-width: 200px;
-    min-width: 180px;
-  }
-
-  body.crazygames-embed .desktop-words-panel,
-  .crazygames-embed .desktop-words-panel {
-    /* Narrower sidebars for smaller CrazyGames viewports */
-    max-width: 220px;
-    min-width: 180px;
-  }
-}
-
 /* CrazyGames very small viewport - ultra compact mode */
 @media (max-height: 550px) and (min-width: 821px) {
   body.crazygames-embed .game-board-frame,
@@ -1184,83 +923,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Isolated scroll container for mobile with fixed bottom elements
- * CRITICAL: When screen-fit-content has overflow:visible, child scroll
- * containers need explicit height constraints. This class creates an
- * isolated scroll context that works independently of body scroll.
- *
- * Use when:
- * - Page has fixed bottom tab bar (position: fixed)
- * - Content needs to scroll independently
- * - Parent uses screen-fit-content pattern
- *
- * The calc accounts for PARENT elements only (not siblings):
- * - 100dvh: Full viewport (dynamic - adjusts when browser UI changes)
- * - AutoHideHeader: 60px (global header with logo/menu)
- * - GlobalBottomNav: 64px (h-16 fixed bar; reserved here so content doesn't sit under it on routes where the nav shows)
- * - Safe area: env(safe-area-inset-bottom) for notched devices
- *
- * IMPORTANT: This class does NOT subtract sibling elements like "Compact Header"
- * because in a flex layout, the flex container automatically handles sibling
- * sizing. Only parent-level elements outside the component need to be subtracted.
- *
- * NOTE: MobileTabBar (position: fixed) is NOT subtracted because it overlays
- * content rather than taking document flow space. The content uses
- * pb-[--mobile-bottom-safe] padding to scroll past the fixed bar.
- */
-.isolate-scroll {
-  /* Fixed height = viewport - AutoHideHeader(60) - GlobalBottomNav(64) - safe-area */
-  /* Note: Sibling elements (compact headers) are handled by flex layout, not subtracted here */
-  height: calc(100dvh - 60px - 64px - env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - 60px - 64px - env(safe-area-inset-bottom, 0px));
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-}
-
-/* On desktop/tablet, revert to flex-based layout (no fixed tab bar) */
-@media (min-width: 768px) {
-  .isolate-scroll {
-    height: auto;
-    max-height: none;
-    overflow-y: auto;
-  }
-}
-
-/**
- * Daily-specific scroll isolation variant
- *
- * For /daily pages where GlobalBottomNav is hidden and the component
- * has its own MobileTabBar. Only subtracts AutoHideHeader (60px), NOT
- * the main.pb-16 (64px) since daily pages don't have GlobalBottomNav.
- *
- * The component handles its own bottom padding via pb-[--mobile-bottom-safe].
- */
-.isolate-scroll-daily {
-  /* Fixed height = viewport - AutoHideHeader(60) - safe-area */
-  /* NO subtraction for main.pb-16 since daily pages hide GlobalBottomNav */
-  height: calc(100dvh - 60px - env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - 60px - env(safe-area-inset-bottom, 0px));
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-}
-
-/* On desktop/tablet, use max-height constraint instead of fixed height.
- * height: auto lets the element grow with content; max-height caps it
- * at the viewport minus header so overflow-y: auto can activate. */
-@media (min-width: 768px) {
-  .isolate-scroll-daily {
-    height: auto;
-    max-height: calc(100dvh - 60px);
-    overflow-y: auto;
-  }
-}
-
 /* ====================================
    ENHANCED FOCUS & ACCESSIBILITY
    ==================================== */
@@ -1273,11 +935,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
   outline-offset: 2px;
 }
 
-/* Focus ring for dark backgrounds */
-.focus-ring-light:focus-visible {
-  outline-color: var(--neo-yellow);
-}
-
 /* No focus ring for mouse users */
 *:focus:not(:focus-visible) {
   outline: none;
@@ -1286,18 +943,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
 /* ====================================
    CONNECTION STATUS INDICATOR
    ==================================== */
-
-.connection-indicator {
-  position: fixed;
-  top: 8px;
-  right: 8px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid rgb(var(--neo-black));
-  z-index: 9998;
-  transition: background-color 0.3s ease;
-}
 
 .connection-indicator--connected {
   background-color: var(--neo-cyan);
@@ -1545,16 +1190,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
    KEYBOARD VISIBILITY HELPERS
    ==================================== */
 
-/* Add padding when virtual keyboard is open */
-.keyboard-open {
-  padding-bottom: var(--keyboard-height, 0px);
-}
-
-/* Ensure form inputs are visible when keyboard opens */
-.keyboard-scroll-target {
-  scroll-margin-bottom: clamp(64px, calc(var(--keyboard-height, 0px) + var(--safe-area-bottom, 16px)), 96px);
-}
-
 /* ====================================
    RESPONSIVE IMPROVEMENTS
    ==================================== */
@@ -1687,67 +1322,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
 
   /* ====== Landscape Side Panel Styles ====== */
 
-  /* Landscape side panel sizing */
-  .landscape-side-panel {
-    width: clamp(120px, 18vw, 180px);
-    min-width: 120px;
-    max-width: 180px;
-  }
-
-  /* Large stats typography for landscape panels - responsive sizing */
-  .landscape-stat-primary {
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-    font-weight: 900;
-    line-height: 1.15;
-  }
-
-  .landscape-stat-secondary {
-    font-size: clamp(1.125rem, 3vw, 1.5rem);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .landscape-stat-label {
-    font-size: clamp(0.6rem, 1.2vw, 0.75rem);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.9;
-  }
-
-  /* Neo-brutalist panel background for landscape - improved outdoor visibility */
-  .landscape-panel {
-    background: rgba(255, 254, 240, 0.92);
-    border: 3px solid rgb(0, 0, 0);
-    border-radius: 8px;
-    box-shadow: 4px 4px 0px rgb(0, 0, 0);
-    padding: clamp(10px, 2vw, 16px);
-    backdrop-filter: blur(4px);
-  }
-
-  /* Dark mode panel variant */
-  .dark .landscape-panel {
-    background: rgba(26, 26, 46, 0.92);
-    border-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
-  }
-
-  .dark .landscape-stat-primary,
-  .dark .landscape-stat-secondary,
-  .dark .landscape-stat-label {
-    color: var(--neo-cream) !important;
-  }
-
-  /* Hide non-essential elements in landscape */
-  .hide-landscape {
-    display: none !important;
-  }
-
-  /* Show landscape-only elements */
-  .show-landscape {
-    display: block !important;
-  }
-
   /* Compact header in landscape */
   header {
     padding-top: 0.5rem !important;
@@ -1772,29 +1346,10 @@ body.crazygames-embed [aria-hidden="true"].h-header {
     padding: 0.5rem !important;
   }
 
-  /* Timer positioning for landscape */
-  .timer-landscape {
-    position: relative;
-    top: auto;
-    right: auto;
-  }
-
   /* Word list compact mode */
   .word-list-landscape {
     max-height: 60vh;
     overflow-y: auto;
-  }
-
-  /* Leaderboard compact in landscape */
-  .leaderboard-landscape {
-    max-height: 50vh;
-    overflow-y: auto;
-    font-size: 0.875rem;
-  }
-
-  /* Reduce padding in landscape */
-  .p-landscape-compact {
-    padding: 0.5rem;
   }
 
   /* Reduce gaps in landscape */
@@ -1811,21 +1366,9 @@ body.crazygames-embed [aria-hidden="true"].h-header {
     font-size: clamp(0.75rem, 1.1vw, 0.875rem);
   }
 
-  /* Better spacing for landscape */
-  .landscape-spacing-compact {
-    padding: 0.5rem;
-    gap: 0.5rem;
-  }
-
   /* Header auto-hide in landscape */
   header {
     transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
-  }
-
-  header.landscape-hidden {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
   }
 
   /* Better button spacing in landscape */
@@ -1939,20 +1482,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
     aspect-ratio: 1 / 1;
     padding: 4px;
   }
-
-  /* In-game container uses full viewport */
-  .landscape-full-height {
-    height: 100vh;
-    height: 100dvh;
-    max-height: 100vh;
-    max-height: 100dvh;
-  }
-
-  /* Grid container maximized */
-  .landscape-grid-container {
-    max-height: 100vh;
-    max-height: 100dvh;
-  }
 }
 
 /* Very short landscape screens (phones in landscape) */
@@ -1975,21 +1504,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
     padding: 4px;
   }
 
-  /* Very short landscape panel adjustments */
-  .landscape-panel {
-    padding: 10px;
-    border-width: 3px;
-    box-shadow: 4px 4px 0px rgb(0, 0, 0);
-  }
-
-  .landscape-stat-primary {
-    font-size: 1.75rem;
-  }
-
-  .landscape-stat-secondary {
-    font-size: 1.25rem;
-  }
-
   /* Full-height mode - even larger on short screens */
   .game-board-frame-full {
     width: min(98dvh, calc(100vw - 100px));
@@ -2005,20 +1519,9 @@ body.crazygames-embed [aria-hidden="true"].h-header {
     font-size: clamp(0.75rem, 2vw, 0.875rem);
   }
 
-  /* Even more compact for very short screens */
-  .ultra-compact-landscape {
-    padding: 0.25rem;
-    gap: 0.25rem;
-  }
-
   /* Allow wrapping to prevent overlap on ultra-short heights */
   .game-layout-landscape {
     flex-wrap: wrap;
-  }
-
-  /* Hide more elements on very short screens */
-  .hide-ultra-landscape {
-    display: none !important;
   }
 
   /* Ultra-compact text */
@@ -2047,11 +1550,6 @@ body.crazygames-embed [aria-hidden="true"].h-header {
   /* Compact header */
   header {
     padding: 0.25rem 0.5rem;
-  }
-
-  /* Hide decorative elements */
-  .decorative-landscape {
-    display: none !important;
   }
 
   /* Grid cells: removed min-width/min-height that caused overlap on tablets. */
@@ -2206,14 +1704,6 @@ html.reduce-motion *::after {
   transition: none !important;
 }
 
-/* Disable adventure tile glow/shimmer animations */
-.low-end-device .adventure-tile-gold,
-.low-end-device .adventure-tile-bomb,
-.low-end-device .adventure-tile-time {
-  animation: none !important;
-  filter: none !important;
-}
-
 /* Simplify all inset box-shadows on game tiles */
 .low-end-device [class*="blast-tile-"],
 .low-end-device [class*="adventure-tile-"] {
@@ -2247,49 +1737,10 @@ html.reduce-motion *::after {
 }
 
 /* ==================== TV Broadcast Mode Grid ==================== */
-/* Override game-board-frame sizing when inside TV broadcast container */
-.tv-grid-container {
-  /* Container that fills available space */
-  container-type: size;
-}
-
-.tv-grid-container .game-board-frame {
-  /* Override the vmin-based sizing with container-relative sizing */
-  width: 100% !important;
-  height: 100% !important;
-  max-width: min(100%, 100cqh) !important;
-  max-height: min(100%, 100cqw) !important;
-  aspect-ratio: 1 / 1 !important;
-  margin: 0 auto;
-}
 
 /* ==================== Desktop Layout Grid Container ==================== */
-/* Override game-board-frame sizing when inside desktop 3-column layout */
-.desktop-grid-container {
-  position: relative;
-  aspect-ratio: 1 / 1;
-}
-
-.desktop-grid-container .game-board-frame {
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 auto;
-}
 
 /* ==================== Adventure Grid Container ==================== */
-/* The adventure layout (GameGridArea) wraps the grid in an aspect-square
-   flex container that sizes itself to the available space. The inner
-   GridComponent's .game-board-frame element must fill that wrapper rather
-   than honoring the legacy mobile-landscape width/height rules above —
-   otherwise flex-shrink squashes width-only, leaving height at the CSS
-   value and producing rectangular cells. */
-.adventure-grid-container .game-board-frame {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  margin: 0 auto;
-}
 
 /* ==================== Word Hunt Grid Container ==================== */
 /* WordHuntGameLayout wraps the grid in a square sized by container queries
@@ -2698,10 +2149,6 @@ html.reduce-motion *::after {
   }
 }
 
-.animate-keyboard-focus {
-  animation: keyboard-focus 1s ease-in-out infinite;
-}
-
 /* ====================================
    HINT BLINK AND FADEOUT ANIMATIONS
    For revealed word path highlighting
@@ -2727,14 +2174,6 @@ html.reduce-motion *::after {
     opacity: 0.3;
     box-shadow: 0 0 0 rgba(255, 203, 61, 0);
   }
-}
-
-.animate-hint-blink {
-  animation: hint-blink 0.5s ease-in-out infinite;
-}
-
-.animate-hint-fadeout {
-  animation: hint-fadeout 1s ease-out forwards;
 }
 
 /* ====================================
@@ -2845,16 +2284,6 @@ html.reduce-motion *::after {
   }
 }
 
-/* Animated dashed path between quest nodes */
-@keyframes quest-path-dash {
-  0% {
-    stroke-dashoffset: 20;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
 /* Streak flame pulse animation */
 @keyframes flame-pulse {
   0%, 100% {
@@ -2867,60 +2296,25 @@ html.reduce-motion *::after {
   }
 }
 
-/* Calendar date flip entrance */
-@keyframes date-flip {
-  0% {
-    transform: rotateX(-90deg);
-    opacity: 0;
-  }
-  60% {
-    transform: rotateX(10deg);
-    opacity: 1;
-  }
-  100% {
-    transform: rotateX(0deg);
-    opacity: 1;
-  }
-}
-
 /* Utility classes for daily quest animations */
 .animate-hologram-shimmer {
   animation: hologram-shimmer 0.8s ease-in-out;
-}
-
-.animate-breathing {
-  animation: breathing 3s ease-in-out infinite;
-}
-
-.animate-quest-path {
-  stroke-dasharray: 8 6;
-  animation: quest-path-dash 1.5s linear infinite;
 }
 
 .animate-flame-pulse {
   animation: flame-pulse 1.5s ease-in-out infinite;
 }
 
-.animate-date-flip {
-  animation: date-flip 0.5s ease-out;
-  transform-origin: center top;
-}
-
 /* Low-end device fallback */
-.low-end-device .animate-breathing,
 .low-end-device .animate-hologram-shimmer,
-.low-end-device .animate-flame-pulse,
-.low-end-device .animate-quest-path {
+.low-end-device .animate-flame-pulse {
   animation: none !important;
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .animate-breathing,
   .animate-hologram-shimmer,
-  .animate-flame-pulse,
-  .animate-quest-path,
-  .animate-date-flip {
+  .animate-flame-pulse {
     animation: none !important;
   }
 }
@@ -2999,20 +2393,13 @@ html.reduce-motion *::after {
     scroll-behavior: auto !important;
   }
 
-  .animate-breathing,
-  .animate-date-flip,
   .animate-flame-pulse,
-  .animate-hint-blink,
-  .animate-hint-fadeout,
   .animate-hologram-shimmer,
-  .animate-keyboard-focus,
   .animate-lexi-glow,
   .animate-lightning-left,
   .animate-lightning-right,
   .animate-particle-float,
-  .animate-quest-path,
   .slot-machine-text::before,
-  .animated-title .text,
   .combo-glow-ring,
   .near-miss-pulse {
     animation: none !important;
@@ -3049,17 +2436,11 @@ html.reduce-motion *::after {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.85; transform: scale(1.03); }
 }
-.animate-pulse-code {
-  animation: pulse-code 1.6s ease-in-out infinite;
-}
 
 /* Fade-in-up — staggered entrance for lobby sections */
 @keyframes fade-in-up {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Quick-play results celebration (components/quick-play/QuickResultsFx.tsx) */
