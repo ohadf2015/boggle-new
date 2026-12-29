@@ -135,7 +135,7 @@ export default async function AnagramPage({ params }: PageParams) {
   try {
     const dictionary = await loadDictionaryWords('en');
     // Adult or crude words get no word page, so never list or link them here.
-    anagrams = findAnagramsFromLetters(letters, dictionary).filter(isFamilySafeWord);
+    anagrams = findAnagramsFromLetters(letters, dictionary).filter((w) => isFamilySafeWord(w));
   } catch (error) {
     console.error('[anagram] Dictionary load error:', error);
     // Fail gracefully — still render empty page with helpful message
