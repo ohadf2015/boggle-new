@@ -8,7 +8,7 @@ import { SV_PUZZLES } from '../puzzles/generated/sv.generated';
 
 /**
  * Children play Word Bridge at home and in class, so a clue never leans on
- * killing, terror or mass violence. Everyday idioms ("deadline") stay.
+ * killing, terror, mass violence or weapons. Everyday idioms ("deadline") stay.
  */
 const VIOLENT = [
   /\b(murder|violent death|genocide|massacre|terroris|suicide|nazi|hiroshima)/i,
@@ -16,6 +16,10 @@ const VIOLENT = [
   /(פיגוע|רצח|נאצי|התאבד)/,
   /(テロ|殺人|虐殺|原爆|自殺)/,
   /(убийств|террор|ядерн|массового поражения|нацист|самоубий)/i,
+  /(\bgun\b|gunfire|gunpowder|shotgun|\bfirearms?\b)/i,
+  /(tiroteo|fuego cruzado|tiro de gracia|cargas de profundidad|bombas antisubmarinas|antipersona|bala perdida)/i,
+  /(כלי נשק|נשק גרעיני|רובה|אקדח)/,
+  /(мина замедленного|рванёт)/i,
   /(självmord|\bmord|massaker|nazis|terror)/i,
 ];
 
