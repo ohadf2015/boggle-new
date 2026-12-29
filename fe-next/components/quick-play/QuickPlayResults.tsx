@@ -47,8 +47,7 @@ import { quickRank } from './quickRank';
 import { NODE_COLORS } from './modeColors';
 import type { QuickGhostRival } from '@/lib/quickPlay/ghostRivals';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
-import type { QuickRoundResult, QuickSubmitOutcome } from './types';
-import type { WheelSelection } from './wheelGeometry';
+import type { ModeSelection, QuickRoundResult, QuickSubmitOutcome } from './types';
 
 export interface QuickRival {
   name: string;
@@ -93,7 +92,7 @@ interface QuickPlayResultsProps {
   /** Set when this was the weekly themed board. */
   theme?: WeeklyThemeId;
   /** Start that round now: a mode, or 'random' for a spin. */
-  onNextRound: (mode?: WheelSelection) => void;
+  onNextRound: (mode?: ModeSelection) => void;
   onChallenge: () => Promise<unknown> | void;
   /** Leave the hub from the results screen; omitted = no exit button. */
   onExit?: () => void;
