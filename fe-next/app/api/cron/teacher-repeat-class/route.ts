@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isAuthorizedCronRequest } from '@/lib/cronAuth';
 import logger from '@/utils/logger';
 import { getSupabaseAdmin } from '@/lib/email';
+import { refreshBouncingAddresses } from '@/lib/email/bouncingAddresses';
 import { loadLifecycleAudience, reachFor, sendLifecycleEmail } from '@/lib/email/lifecycleUnsubscribe';
 import { teacherRepeatClassReminder } from '@/lib/email/templates/teacherRepeatClassReminder';
 import { asTeacherLocale } from '@/lib/education/day2ValueEmail';
@@ -54,6 +55,9 @@ export async function POST(request: NextRequest) {
   if (!isAuthorizedCronRequest(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+
+  // Runs every 15 minutes, so every email job finds the bounce reading ready soon after a deploy.
+  void refreshBouncingAddresses();
 
   try {
     const locked = await withCronLock(JOB, 120_000, async () => {
