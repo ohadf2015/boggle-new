@@ -1,68 +1,46 @@
-/** Teacher Home: the class desk hero, results and roster, the Teacher Pro offer, then ready-to-run sessions and the week challenge. */
+/** Teacher Home: the class desk, one ask at a time, then ready-to-run sessions. */
 'use client';
 
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { pickHomeAsk } from '@/lib/education/teacherBannerPriority';
-import { useTeacherReveal } from './motion/useTeacherReveal';
-import { TeacherHqWelcome } from './TeacherHqWelcome';
-import { greetingName } from './home/greetingName';
-import { HomeHero } from './home/HomeHero';
-import { HomeJoinGoal } from './home/HomeJoinGoal';
-import { HomeNextLesson } from './home/HomeNextLesson';
-import { EndedCodeTriesNotice } from './hq/EndedCodeTriesNotice';
-import { belowStudentGoal } from './hq/studentGoal';
-import { HomeClassMeta } from './home/HomeClassList';
-import { StudentCapMeter } from './StudentCapMeter';
+import { useClassrooms } from '@/hooks/useClassroom';
+import { useClassStudentPreview } from '@/hooks/useClassStudentPreview';
+import { useTeacherActivationProgress } from '@/hooks/useTeacherActivationProgress';
+import { useTeacherDashboardDeepLink } from '@/hooks/useTeacherDashboardDeepLink';
+import { useTeacherLiveGameRunning } from '@/hooks/useTeacherLiveGameRunning';
+import { useTeacherPro } from '@/hooks/useTeacherPro';
+import { useTeacherWeekStats } from '@/hooks/useTeacherWeekStats';
+import { useTrialFirstSession } from '@/hooks/useTrialFirstSession';
+import { isFirstRunComplete } from '@/lib/education/homeOnboarding';
+import { classLessonProfile, railLanguages, type RailLesson } from '@/lib/education/homeSessionRail';
+import { hasProAccess, isDigestOverFreeTierCaps } from '@/lib/education/teacherPlanGate';
+import { teacherResultsHref } from '@/lib/education/teacherResultsHref';
+import { trackEduTeacherDashboardViewed } from '@/lib/education/telemetry';
+import { isPackLanguage } from '@/lib/education/themedPacks';
 import { AssignmentCapMeter } from './AssignmentCapMeter';
-import { HomeWeekChallenge } from './home/HomeWeekChallenge';
-import { useHomeRoster } from './home/HomeRosterLive';
-import { HomeDeskBoard } from './home/HomeDeskBoard';
 import { DashboardProOfferCard } from './home/DashboardProOfferCard';
+import { greetingName } from './home/greetingName';
+import { HomeClassDesk } from './home/HomeClassDesk';
+import { HomeReportsDialog, HomeReviewDialog } from './home/HomeDialogs';
+import { HomeHowItWorks } from './home/HomeHowItWorks';
 import { HomeOnboardingCard } from './home/HomeOnboardingCard';
 import { HomeOnboardingPractice } from './home/HomeOnboardingPractice';
-import { HomeHowItWorks } from './home/HomeHowItWorks';
-import { HomeReportsDialog, HomeReviewDialog } from './home/HomeDialogs';
+import { useHomeRoster } from './home/HomeRosterLive';
+import { HomeSessionRail } from './home/HomeSessionRail';
+import { TeacherHomeView } from './home/TeacherHomeView';
 import { useAssignCreator } from './home/useAssignCreator';
 import { useCheckoutReturn } from './home/useCheckoutReturn';
-import { RehearseWithBotsButton } from './home/RehearseWithBotsButton';
-import { TryAsStudentLink } from './home/TryAsStudentLink';
-import { HomeSessionRail } from './home/HomeSessionRail';
-import { HERO_SECONDARY, HERO_SECONDARY_WRAP } from './home/homeStyles';
-import { WaitingStudentsNudge } from './home/WaitingStudentsNudge';
-import { RepeatClassNudge } from './home/RepeatClassNudge';
-import { ClassroomWeekPanel } from './digest/ClassroomWeekPanel';
-import { TeacherHomeView } from './home/TeacherHomeView';
+import { useFirstRunFunnel } from './home/useFirstRunFunnel';
+import { useHomeLessons } from './home/useHomeLessons';
 import { useHomeWeekLoop } from './home/useHomeWeekLoop';
-import { useClassrooms } from '@/hooks/useClassroom';
-import { useTeacherPro } from '@/hooks/useTeacherPro';
-import { useTeacherActivationProgress } from '@/hooks/useTeacherActivationProgress';
-import { useTrialFirstSession } from '@/hooks/useTrialFirstSession';
-import { useTeacherWeekStats } from '@/hooks/useTeacherWeekStats';
-import { useTeacherLiveGameRunning } from '@/hooks/useTeacherLiveGameRunning';
-import { useClassStudentPreview } from '@/hooks/useClassStudentPreview';
-import { useLessons } from '@/hooks/useVocabularyLesson';
-import { classLessonProfile, railLanguages, type RailLesson } from '@/lib/education/homeSessionRail';
-import { isPackLanguage } from '@/lib/education/themedPacks';
-import { useTeacherDashboardDeepLink } from '@/hooks/useTeacherDashboardDeepLink';
-import { trackEduTeacherDashboardViewed, trackTeacherOnboardingStep } from '@/lib/education/telemetry';
-import { FREE_TIER_LIMITS } from '@/lib/education/freeTierLimits';
-import { homeNextStep, homeOnboarding, type HomeOnboardingStepId } from '@/lib/education/homeOnboarding';
-import { teacherHostHref } from '@/lib/education/teacherHostHref';
-import { teacherResultsHref } from '@/lib/education/teacherResultsHref';
-import { hasProAccess, isDigestOverFreeTierCaps } from '@/lib/education/teacherPlanGate';
-import { trackFirstRoundGuideClicked, trackFirstRoundGuideShown } from '@/lib/education/firstRoundGuideTelemetry';
-import {
-  captureTeacherOnboardingCompletedIfOpened,
-  captureTeacherOnboardingOpened,
-} from '@/lib/education/teacherOnboardingGate';
-import { isTeacherProfile } from '@/lib/education/teacherRole';
-import { TeacherWorkspaceProCard } from '@/components/education/TeacherWorkspaceProCard';
+import { useTeacherReveal } from './motion/useTeacherReveal';
+import { StudentCapMeter } from './StudentCapMeter';
+import { TeacherHqWelcome } from './TeacherHqWelcome';
 
-// Only needed once a teacher opens "create assignment" (click or ?assign=1 deep link) — never on first paint.
+// Only needed once a teacher opens "create assignment" (click or ?assign=1 deep link), never on first paint.
 // Imports the barrel (not the file directly) so existing tests' `vi.mock('.../assignments', ...)` still intercepts it.
 const AssignmentCreator = dynamic(() => import('./assignments').then((m) => m.AssignmentCreator), { ssr: false });
 
@@ -71,10 +49,13 @@ export interface TeacherDashboardProps {
   banner?: ReactNode;
   /** Billing trouble on a paid plan (declined renewal). Sits right under the greeting, above the desk, with or without classes. */
   alert?: ReactNode;
+  /** Takes the alert's place when there is no billing trouble. */
   winback?: ReactNode;
 }
 
 type T = (key: string, params?: Record<string, string | number>) => string;
+
+const NO_CLASSES: never[] = [];
 
 function greetingKey(hour: number): string {
   if (hour < 12) return 'eduShell.home.greetMorning';
@@ -88,413 +69,204 @@ export default function TeacherDashboard({ banner, alert: accountAlert, winback 
   const { profile, user } = useAuth();
   const searchParams = useSearchParams();
   const deepLink = useTeacherDashboardDeepLink();
-  const isRTL = language === 'he';
+  const [nowMs] = useState(() => Date.now());
 
   const classroomsState = useClassrooms();
-  const classrooms = useMemo(() => classroomsState.classrooms ?? [], [classroomsState.classrooms]);
+  const classrooms = classroomsState.classrooms ?? NO_CLASSES;
   const classroomsLoading = classroomsState.isLoading === true;
-  const classroomsError = classroomsState.error ?? null;
-  const pro = useTeacherPro();
-  const { hasPro, loading: proLoading } = pro;
-  const activation = useTeacherActivationProgress();
-  const week = useTeacherWeekStats(classrooms, !classroomsLoading && !classroomsError, language);
-  const studentPreview = useClassStudentPreview(classrooms, !classroomsLoading && !classroomsError);
-  const lessons = useLessons();
-  // Fail open: a slow lessons read must not hold the rail; it then ranks without the class grade.
-  const [lessonsCapped, setLessonsCapped] = useState(false);
-  useEffect(() => {
-    if (!lessons.isLoading) return;
-    const id = setTimeout(() => setLessonsCapped(true), 2500);
-    return () => clearTimeout(id);
-  }, [lessons.isLoading]);
+  const classroomsError = Boolean(classroomsState.error);
+  const classroomsReady = !classroomsLoading && !classroomsError;
+  const hasClasses = classrooms.length > 0;
+  const studentCounts = classrooms.map((c) => c.member_count ?? 0);
+  const studentCount = studentCounts.reduce((sum, n) => sum + n, 0);
 
+  const pro = useTeacherPro();
+  const { progress: activation, ready: activationReady } = useTeacherActivationProgress();
+  const week = useTeacherWeekStats(classrooms, classroomsReady, language);
+  const gamesPlayed = Object.keys(week.summary?.lastPlayedAt ?? {}).length;
+  const studentPreview = useClassStudentPreview(classrooms, classroomsReady);
+  const lessons = useHomeLessons();
+
+  // The teacher's pick, then the link's, then the first class: resolved in one pass so the desk never swaps class after paint.
   const [selectedId, setSelectedId] = useState('');
-  const requestedClassroomId = searchParams?.get('classroomId') ?? null;
-  // Resolved together with the default, never as a second pick that lands later (pitfall class 1).
-  const effectiveId =
-    classrooms.find((c) => c.id === selectedId)?.id ??
-    classrooms.find((c) => c.id === requestedClassroomId)?.id ??
-    classrooms[0]?.id ??
-    '';
+  const requestedId = searchParams?.get('classroomId');
+  const classroom =
+    classrooms.find((c) => c.id === selectedId) ??
+    classrooms.find((c) => c.id === requestedId) ??
+    classrooms[0] ??
+    null;
+  const classroomId = classroom?.id ?? '';
+  const classIsEmpty = classroom?.member_count === 0;
+
+  const ready = !classroomsLoading && activationReady;
+  /** Home is showing real classes (or none), not a skeleton or the load error. */
+  const settled = ready && !classroomsError;
+  const deskShown = settled && hasClasses;
 
   const assign = useAssignCreator(deepLink.openAssignment, language);
+  const [reportsOpen, setReportsOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(() => deepLink.reviewWords.length > 0);
+  const welcomeKind = useCheckoutReturn(searchParams?.get('checkout') === 'success', pro);
+  const revealRef = useTeacherReveal<HTMLDivElement>(`${ready}-${hasClasses}-${classroomsError}`);
+
   const firstSession = useTrialFirstSession({
     teacherId: user?.id,
     locale: language,
     status: pro.status,
     known: pro.known,
-    loading: proLoading || classroomsLoading,
+    loading: pro.loading || classroomsLoading,
     classrooms,
-    classroomsReady: !classroomsLoading && !classroomsError,
-    liveStarted: activation.progress.liveStarted,
-    gamesPlayed: Object.keys(week.summary?.lastPlayedAt ?? {}).length,
-    classroomId: effectiveId || null,
+    classroomsReady,
+    liveStarted: activation.liveStarted,
+    gamesPlayed,
+    classroomId: classroomId || null,
     assignmentRefreshKey: assign.open ? 'open' : 'closed',
     onOpenAssignment: () => assign.openWith(),
   });
-  // The trial recall's timing (after the first real class game) is decided by the banner selector.
-  const alert = accountAlert ?? winback;
-  const [lessonsOpen, setLessonsOpen] = useState(() => deepLink.reviewWords.length > 0);
-  const welcomeKind = useCheckoutReturn(searchParams?.get('checkout') === 'success', pro);
 
-  const studentCount = classrooms.reduce((n, c) => n + (c.member_count ?? 0), 0);
   // Sent once both sources resolve: "0 classrooms" mid-load is a false zero.
   const viewTracked = useRef(false);
   useEffect(() => {
-    if (classroomsLoading || proLoading || viewTracked.current) return;
+    if (classroomsLoading || pro.loading || viewTracked.current) return;
     viewTracked.current = true;
-    trackEduTeacherDashboardViewed({ classroomCount: classrooms.length, studentCount, hasPro });
-  }, [classroomsLoading, proLoading, classrooms.length, studentCount, hasPro]);
+    trackEduTeacherDashboardViewed({ classroomCount: classrooms.length, studentCount, hasPro: pro.hasPro });
+  }, [classroomsLoading, pro.loading, pro.hasPro, classrooms.length, studentCount]);
 
-  const onboarding = homeOnboarding({
-    classroomCount: classrooms.length,
-    studentCount,
-    inviteCopied: activation.progress.inviteCopied,
-    liveStarted: activation.progress.liveStarted,
-    roomOpened: activation.progress.roomOpened,
-    gamesPlayed: Object.keys(week.summary?.lastPlayedAt ?? {}).length,
-    dismissed: activation.progress.dismissed,
+  const { onGuideStart } = useFirstRunFunnel({
+    guideShown: settled && !hasClasses,
+    complete: ready && isFirstRunComplete({
+      classroomCount: classrooms.length,
+      studentCount,
+      inviteCopied: activation.inviteCopied,
+      liveStarted: activation.liveStarted,
+      gamesPlayed,
+    }),
+    teacherId: user?.id,
+    classroomId: classroomId || null,
+    locale: language,
   });
-  const newClassHref = `/${language}/teacher/classroom/new`;
-  const resultsHref = teacherResultsHref(language, effectiveId);
-  const shareCodeHref = effectiveId ? `${newClassHref}?classroomId=${encodeURIComponent(effectiveId)}` : newClassHref;
-  const onboardingHrefs: Record<HomeOnboardingStepId, string> = {
-    createClass: newClassHref,
-    shareCode: shareCodeHref,
-    // Room already open but nobody joined: the next nudge is the invite/QR,
-    // not another empty room.
-    tryDemo: onboarding.awaitingPlayers
-      ? shareCodeHref
-      : teacherHostHref(language, { classroomId: effectiveId || undefined, minutes: 2 }),
-  };
 
-  const ready = !classroomsLoading && activation.ready;
-  const hasClasses = classrooms.length > 0;
-  const firstName = greetingName(profile?.display_name);
-  const [nowMs] = useState(() => Date.now());
-  const hour = new Date(nowMs).getHours();
-
-  const accountBanner = hasClasses ? (banner ?? null) : null;
-
-  const selectedClassroom = classrooms.find((c) => c.id === effectiveId) ?? null;
-  const shareCardShown = selectedClassroom !== null && belowStudentGoal(selectedClassroom.member_count);
-  const rosterShown = hasPro && selectedClassroom !== null && (selectedClassroom.member_count ?? 0) > 0;
-  const roster = useHomeRoster(rosterShown && selectedClassroom ? selectedClassroom.id : '', nowMs);
-  const overFreeTierCaps = isDigestOverFreeTierCaps({
-    hasPro,
-    classroomCount: classrooms.length,
-    studentCounts: classrooms.map((c) => c.member_count ?? 0),
-  });
-  // First-round guide funnel on Home: which onboarding step was on screen, and which was pressed.
-  const nextStep = homeNextStep({ onboarding, shareCardShown });
-  const nextStepShown = ready && !classroomsError && nextStep !== null && (!hasClasses || week.status !== 'loading');
-  // With classes, Home's one Start button replaces the old "next step" strip; the full guide only shows before the first class.
-  const onboardingCardShown = nextStepShown && !hasClasses;
-  // One ask per screen. Yield only to an ask that is actually on screen: a hidden
-  // next-step (teachers who already have a class) used to swallow the rail, so
-  // the Teacher Pro offer never mounted and edu_pro_offer_* went to zero.
-  const askSettled = ready && !classroomsError && (!hasClasses || week.status !== 'loading');
-  const freeTeacher = !proLoading && pro.known && !hasProAccess(pro, nowMs);
-  // No Pro ask while a class is live: the teacher is mid-lesson, and every
-  // mid-class tap in the funnel died in the room (ur-audit 2026-11-17). Unknown
-  // (null) fails open — a broken status check must never hide the offer.
-  const liveGameRunning = useTeacherLiveGameRunning(hasClasses);
-  const railAsk = pickHomeAsk({
-    account: Boolean(accountBanner) || Boolean(alert),
-    onboarding: onboardingCardShown,
-    pro: freeTeacher && hasClasses && liveGameRunning !== true,
-  });
-  // The class's own week leads the offer (title and a link to its insight page); checkout stays the button.
-  const insight =
-    selectedClassroom && week.summary?.lastPlayedAt?.[selectedClassroom.id]
-      ? {
-          classroomId: selectedClassroom.id,
-          className: selectedClassroom.name,
-          weekGames: week.summary.weekGamesByClass?.[selectedClassroom.id],
-        }
-      : undefined;
-  const proCard = askSettled && railAsk === 'pro' ? (
-    <DashboardProOfferCard
-      language={language}
-      t={t}
-      insight={insight}
-      usage={{
-        classroomCount: classrooms.length,
-        studentCount: Math.max(0, ...classrooms.map((c) => c.member_count ?? 0)),
-      }}
-    />
-  ) : null;
-  // Desk checkout CTA for the realized-value moment: a free approved teacher
-  // with at least one student joined. Defers to every other ask on Home (the
-  // pickHomeAsk order above: account surfaces, the rail Pro offer) and never
-  // shows mid-lesson — one Pro ask per screen.
-  const realizedValue = classrooms.some((c) => (c.member_count ?? 0) > 0);
-  const approvedTeacher = !!user && user.is_anonymous !== true && isTeacherProfile(profile);
-  const workspaceProCard =
-    askSettled && freeTeacher && realizedValue && liveGameRunning !== true && proCard === null && accountBanner === null && !alert ? (
-      <TeacherWorkspaceProCard
-        locale={language}
-        className="w-full"
-        isApprovedTeacher={approvedTeacher}
-        classrooms={classrooms}
-        isFreeTeacher={freeTeacher}
-      />
-    ) : null;
-  const onboardingStep = onboarding.current ?? 'tryDemo';
-  const guideShownStep = useRef<string | null>(null);
-  const checklistStep =
-    onboardingStep === 'createClass' ? 'create_classroom' : onboardingStep === 'shareCode' ? 'share_join_link' : 'start_live_class';
-  useEffect(() => {
-    const teacherId = user?.id;
-    if (!onboardingCardShown || !teacherId || guideShownStep.current === onboardingStep) return;
-    guideShownStep.current = onboardingStep;
-    trackFirstRoundGuideShown({
-      surface: 'home',
-      locale: language,
-      step: onboardingStep,
-      teacherId,
-    });
-    captureTeacherOnboardingOpened({
-      teacherId,
-      classroomId: effectiveId || null,
-      step: onboardingStep,
-      surface: 'home',
-      locale: language,
-    });
-    trackTeacherOnboardingStep({
-      step: checklistStep,
-      action: 'view',
-      teacherId,
-      classroomId: effectiveId || null,
-    });
-  }, [onboardingCardShown, onboardingStep, language, user?.id, effectiveId, checklistStep]);
-  useEffect(() => {
-    const teacherId = user?.id;
-    if (!ready || !teacherId || !onboarding.complete) return;
-    captureTeacherOnboardingCompletedIfOpened({
-      teacherId,
-      classroomId: effectiveId || null,
-      step: onboardingStep,
-      surface: 'home',
-      locale: language,
-    });
-  }, [ready, onboarding.complete, user?.id, effectiveId, onboardingStep, language]);
-  const onOnboardingStep = (step: HomeOnboardingStepId) => {
-    const teacherId = user?.id;
-    trackFirstRoundGuideClicked({
-      surface: 'home',
-      locale: language,
-      step,
-      ...(teacherId ? { teacherId } : {}),
-      ...(effectiveId ? { classroomId: effectiveId } : {}),
-    });
-    if (!teacherId) return;
-    trackTeacherOnboardingStep({
-      step: step === 'createClass' ? 'create_classroom' : step === 'shareCode' ? 'share_join_link' : 'start_live_class',
-      action: 'cta',
-      teacherId,
-      classroomId: effectiveId || null,
-    });
-  };
-  const revealRef = useTeacherReveal<HTMLDivElement>(`${ready}-${hasClasses}-${Boolean(classroomsError)}`);
-  const [reportsOpen, setReportsOpen] = useState(false);
-  const showSessions = ready && !classroomsError && hasClasses && Boolean(effectiveId);
-  const rawClassLanguage = selectedClassroom?.language;
-  const classLanguage = isPackLanguage(rawClassLanguage) ? rawClassLanguage : isPackLanguage(language) ? language : 'en';
-  const lessonProfile = classLessonProfile(lessons.lessons as unknown as RailLesson[], effectiveId);
-  const lastPlayedIso = selectedClassroom ? week.summary?.lastPlayedAt[selectedClassroom.id] : undefined;
-  const lastPlayedMs = lastPlayedIso ? Date.parse(lastPlayedIso) : null;
-  const railReady = (!lessons.isLoading || lessonsCapped) && week.status !== 'loading';
+  const rosterShown = pro.hasPro && (classroom?.member_count ?? 0) > 0;
+  const roster = useHomeRoster(rosterShown ? classroomId : '', nowMs);
+  const lastPlayedIso = week.summary?.lastPlayedAt[classroomId];
   const loop = useHomeWeekLoop({
-    classroomId: ready && hasClasses && !classroomsError ? effectiveId : '',
-    fresh: !activation.progress.liveStarted && week.status !== 'loading' && !lastPlayedIso,
+    classroomId: deskShown ? classroomId : '',
+    fresh: !activation.liveStarted && week.status !== 'loading' && !lastPlayedIso,
     lessons: lessons.lessons,
-    lessonsReady: !lessons.isLoading || lessonsCapped,
+    lessonsReady: lessons.ready,
     language,
     nowMs,
     t,
   });
-  const assignLoopList = () => assign.openWith(loop.listId);
 
-  const noStudentsYet = selectedClassroom?.member_count === 0;
+  // One ask per screen: the Pro offer yields to an account strip or alert, and never shows mid-lesson, when a tap
+  // never converts (ur-audit 2026-11-17). An unknown live status (null) fails open, so a broken check can't hide it.
+  const alert = accountAlert ?? winback ?? null;
+  const accountBanner = hasClasses ? (banner ?? null) : null;
+  const liveGameRunning = useTeacherLiveGameRunning(hasClasses);
+  const onFreePlan = !pro.loading && pro.known && !hasProAccess(pro, nowMs);
+  const proOfferShown =
+    deskShown && week.status !== 'loading' && !classIsEmpty && onFreePlan && liveGameRunning !== true && !accountBanner && !alert;
 
-  const greeting = firstName ? t(greetingKey(hour), { name: firstName }) : t('eduShell.home.greetNoName');
+  const classLanguage = [classroom?.language, language].find(isPackLanguage) ?? 'en';
+  const lessonProfile = classLessonProfile(lessons.lessons as unknown as RailLesson[], classroomId);
+  const newClassHref = `/${language}/teacher/classroom/new`;
+  const resultsHref = teacherResultsHref(language, classroomId);
+  const firstName = greetingName(profile?.display_name);
+  const greeting = firstName ? t(greetingKey(new Date(nowMs).getHours()), { name: firstName }) : t('eduShell.home.greetNoName');
 
   return (
     <TeacherHomeView
-      alert={alert ?? null}
       t={t}
-      isRTL={isRTL}
+      isRTL={language === 'he'}
       revealRef={revealRef}
       greeting={greeting}
       ready={ready}
-      error={Boolean(classroomsError)}
+      error={classroomsError}
       onRetry={() => void classroomsState.refresh?.()}
       hasClasses={hasClasses}
-      welcome={!proLoading ? <TeacherHqWelcome welcomeKind={welcomeKind} grant={pro.grant} trialExpires={pro.trialExpires ?? pro.periodEnd} session={firstSession} /> : null}
+      welcome={pro.loading ? null : <TeacherHqWelcome welcomeKind={welcomeKind} grant={pro.grant} trialExpires={pro.trialExpires ?? pro.periodEnd} session={firstSession} />}
+      alert={alert}
+      accountBanner={accountBanner}
       onboarding={
         <div className="flex min-w-0 flex-col gap-4">
-          <HomeOnboardingCard
-            onboarding={onboarding}
-            hrefs={onboardingHrefs}
-            onStepStart={onOnboardingStep}
-            variant="full"
-            t={t}
-            secondary={<HomeOnboardingPractice language={language} t={t} />}
-          />
+          <HomeOnboardingCard href={newClassHref} onStart={onGuideStart} t={t} secondary={<HomeOnboardingPractice language={language} t={t} />} />
           <HomeHowItWorks t={t} />
         </div>
       }
-      desk={
-        <>
-          {hasClasses ? (
-            <WaitingStudentsNudge
-              classroomIds={classrooms.map((c) => c.id)}
-              selectedId={effectiveId}
-              language={language}
-              t={t}
-              fallback={<RepeatClassNudge classrooms={classrooms} selectedId={effectiveId} language={language} t={t} />}
-            />
-          ) : null}
-          <div data-tm>
-            <HomeHero
-              classrooms={classrooms}
-              selectedId={effectiveId}
-              onSelect={setSelectedId}
-              language={language}
-              t={t}
-              eyebrow={greeting}
-              rehearse={effectiveId && !noStudentsYet ? <TryAsStudentLink classroomId={effectiveId} language={language} t={t} /> : <RehearseWithBotsButton classroomId={effectiveId || undefined} source="hq" language={language} t={t} withSeat label={t('eduShell.home.practice.cta')} className={HERO_SECONDARY_WRAP} buttonClassName={HERO_SECONDARY} />}
-              newClassHref={newClassHref}
-              classesHref={`/${language}/teacher/classroom`}
-              capLabel={!proLoading && !hasPro ? t('eduShell.setup.capMeter', { count: classrooms.length, limit: FREE_TIER_LIMITS.classes }) : undefined}
-              classLimit={!proLoading && !hasPro ? FREE_TIER_LIMITS.classes : null}
-              meta={selectedClassroom ? (
-                <HomeClassMeta
-                  previewIds={studentPreview?.[selectedClassroom.id] ?? []}
-                  memberCount={selectedClassroom.member_count ?? 0}
-                  createdAt={selectedClassroom.created_at}
-                  played={week.summary?.lastPlayedAt[selectedClassroom.id]}
-                  pending={week.status === 'loading'}
-                  failed={week.status === 'error'}
-                  language={language}
-                  nowMs={nowMs}
-                  t={t}
-                />
-              ) : null}
-              replay={loop.replay}
-              joinGoal={selectedClassroom && shareCardShown ? <HomeJoinGoal key={selectedClassroom.id} classroom={selectedClassroom} /> : undefined}
-            />
-          </div>
-          {selectedClassroom && noStudentsYet ? (
-            // A class nobody has joined yet: its first lesson is the next step, so the ask sits under the hero. The
-            // results link and the week challenge wait for students: with nobody in the class they have nothing to show.
-            <div data-tm className="empty:hidden">
-              <HomeNextLesson classroomId={selectedClassroom.id} memberCount={selectedClassroom.member_count} />
-            </div>
-          ) : null}
-          {selectedClassroom && !noStudentsYet ? (
-            <div data-tm>
-              <HomeDeskBoard
-                key={selectedClassroom.id}
-                roster={rosterShown ? roster : null}
-                memberCount={selectedClassroom.member_count ?? 0}
-                onOpenResults={() => setReportsOpen(true)}
-                readyLabel={loop.ready?.kind === 'counts' ? t('eduShell.home.loop.ready', { ready: loop.ready.ready, total: loop.ready.rated }) : null}
-                readyEmpty={loop.ready?.kind === 'noResults' ? t('eduShell.home.loop.readyEmpty') : null}
-                missed={loop.missed.length > 0 ? { count: loop.missed.length, onHomework: assignLoopList } : null}
-                onAssign={assignLoopList}
-                onAssignAll={assignLoopList}
-                language={language}
-                nowMs={nowMs}
-                t={t}
-              />
-            </div>
-          ) : null}
-          {selectedClassroom ? <EndedCodeTriesNotice classroomId={selectedClassroom.id} pro={pro} /> : null}
-          {selectedClassroom && !noStudentsYet ? (
-            <div data-tm>
-              <HomeWeekChallenge
-                key={selectedClassroom.id}
-                classroomId={selectedClassroom.id}
-                classLanguage={classLanguage}
-                lessons={lessons.lessons}
-                preferredLessonId={loop.listId ?? null}
-                resultsHref={resultsHref}
-                onPickList={() => assign.openWith()}
-                language={language}
-                t={t}
-              />
-            </div>
-          ) : null}
-          {selectedClassroom && !noStudentsYet ? (
-            <div data-tm className="empty:hidden">
-              <HomeNextLesson classroomId={selectedClassroom.id} memberCount={selectedClassroom.member_count} />
-            </div>
-          ) : null}
-          {selectedClassroom && !noStudentsYet ? (
-            <ClassroomWeekPanel
-              classroomIds={classrooms.map((c) => c.id)}
-              focusId={selectedClassroom.id}
-              focusName={selectedClassroom.name}
-              language={language}
-              t={t}
-            />
-          ) : null}
-          {workspaceProCard && !noStudentsYet ? (
-            <div data-tm className="empty:hidden">
-              {workspaceProCard}
-            </div>
-          ) : null}
-        </>
-      }
-      sessions={showSessions ? (
+      desk={classroom ? (
+        <HomeClassDesk
+          classrooms={classrooms}
+          classroom={classroom}
+          onSelect={setSelectedId}
+          pro={pro}
+          week={week}
+          loop={loop}
+          studentPreview={studentPreview}
+          roster={rosterShown ? roster : null}
+          lessons={lessons.lessons}
+          classLanguage={classLanguage}
+          newClassHref={newClassHref}
+          resultsHref={resultsHref}
+          onOpenResults={() => setReportsOpen(true)}
+          onAssign={assign.openWith}
+          greeting={greeting}
+          language={language}
+          nowMs={nowMs}
+          t={t}
+        />
+      ) : null}
+      proCard={proOfferShown ? (
+        <DashboardProOfferCard
+          language={language}
+          t={t}
+          // The class's own week leads the offer, with a link to its insight page; checkout stays the button.
+          insight={classroom && lastPlayedIso ? {
+            classroomId,
+            className: classroom.name,
+            weekGames: week.summary?.weekGamesByClass?.[classroomId],
+          } : undefined}
+          usage={{ classroomCount: classrooms.length, studentCount: Math.max(0, ...studentCounts) }}
+        />
+      ) : null}
+      sessions={deskShown ? (
         <HomeSessionRail
-          key={effectiveId}
+          key={classroomId}
           compact={!rosterShown}
-          classroomId={effectiveId}
+          classroomId={classroomId}
           languages={railLanguages(classLanguage, lessonProfile.languages)}
           gradeBand={lessonProfile.gradeBand}
           nowMs={nowMs}
-          lastPlayedMs={lastPlayedMs}
-          ready={railReady}
+          lastPlayedMs={lastPlayedIso ? Date.parse(lastPlayedIso) : null}
+          ready={lessons.ready && week.status !== 'loading'}
           locale={language}
           t={t}
         />
       ) : null}
-      accountBanner={accountBanner}
-      proCard={noStudentsYet ? null : proCard}
-      supplies={!noStudentsYet}
+      supplies={!classIsEmpty}
       feedback
-      footer={selectedClassroom && !hasPro && !noStudentsYet ? (
+      footer={classroom && !pro.hasPro && !classIsEmpty ? (
         <>
           <div data-testid="dashboard-student-cap-meters">
-            <StudentCapMeter key={selectedClassroom.id} classroomName={classrooms.length > 1 ? selectedClassroom.name : undefined} studentCount={selectedClassroom.member_count ?? 0} source="dashboard" />
+            <StudentCapMeter key={classroomId} classroomName={classrooms.length > 1 ? classroom.name : undefined} studentCount={classroom.member_count ?? 0} source="dashboard" />
           </div>
-          <AssignmentCapMeter key={selectedClassroom.id} classroomId={selectedClassroom.id} classroomName={classrooms.length > 1 ? selectedClassroom.name : undefined} source="dashboard" />
+          <AssignmentCapMeter key={classroomId} classroomId={classroomId} classroomName={classrooms.length > 1 ? classroom.name : undefined} source="dashboard" />
         </>
       ) : null}
     >
-      {selectedClassroom ? (
-        <HomeReportsDialog
-          classroom={selectedClassroom}
-          open={reportsOpen}
-          onOpenChange={setReportsOpen}
-          overFreeTierCaps={overFreeTierCaps}
-          resultsHref={resultsHref}
-          t={t}
-        />
-      ) : null}
-      <HomeReviewDialog open={lessonsOpen} onOpenChange={setLessonsOpen} reviewWords={deepLink.reviewWords} t={t} />
-
-      {effectiveId ? (
-        <AssignmentCreator
-          classroomId={effectiveId}
-          initialLessonId={assign.lessonId}
-          isOpen={assign.open}
-          onClose={assign.close}
-          onComplete={assign.close}
-        />
+      <HomeReviewDialog open={reviewOpen} onOpenChange={setReviewOpen} reviewWords={deepLink.reviewWords} t={t} />
+      {classroom ? (
+        <>
+          <HomeReportsDialog
+            classroom={classroom}
+            open={reportsOpen}
+            onOpenChange={setReportsOpen}
+            overFreeTierCaps={isDigestOverFreeTierCaps({ hasPro: pro.hasPro, classroomCount: classrooms.length, studentCounts })}
+            resultsHref={resultsHref}
+            t={t}
+          />
+          <AssignmentCreator classroomId={classroomId} initialLessonId={assign.lessonId} isOpen={assign.open} onClose={assign.close} onComplete={assign.close} />
+        </>
       ) : null}
     </TeacherHomeView>
   );
