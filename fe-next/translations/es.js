@@ -23796,7 +23796,6 @@ const es = {
         "wordList": { "title": "Lista de palabras", "body": "Las palabras que practica tu clase. Elegimos una para empezar y puedes cambiarla cuando quieras." }
       },
       "progress": "{done} de {total} hechos",
-      "dismiss": "Ocultar los pasos iniciales",
       "steps": {
         "createClass": {
           "title": "Crea una clase",
@@ -23804,17 +23803,10 @@ const es = {
           "cta": "Crear tu primera clase"
         },
         "shareCode": {
-          "title": "Comparte el código",
-          "body": "Los alumnos entran desde cualquier dispositivo, sin cuenta.",
-          "cta": "Mostrar el código"
+          "title": "Comparte el código"
         },
         "tryDemo": {
-          "title": "Prueba una partida de 2 minutos",
-          "body": "Una ronda corta. Si aún no ha entrado nadie, añade bots de práctica en la sala.",
-          "cta": "Empezar una partida de 2 minutos",
-          "bodyAwaitingPlayers": "Tu sala está lista: ahora haz que entren los alumnos. Muestra el código o el QR en la pizarra.",
-          "ctaAwaitingPlayers": "Mostrar el código de la clase",
-          "titleAwaitingPlayers": "Haz que entren tus alumnos"
+          "title": "Prueba una partida de 2 minutos"
         }
       }
     },
@@ -24175,9 +24167,6 @@ const es = {
     "gridTitle": "Quién falló cada palabra en esta ronda",
     "namesNote": "Muestra los nombres de tus alumnos. Ciérralo antes de proyectar esta pantalla.",
     "close": "Cerrar",
-    "proDepthTitle": "Más con Teacher Pro",
-    "proDepth": "Progreso semana a semana · Exportar todas las clases · Informes para familias",
-    "schoolQuote": "¿Compras para tu colegio? Pide un presupuesto",
     "noWords": "En esta ronda no había palabras de la lección que revisar."
   },
   // @eduProResults:end

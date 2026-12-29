@@ -22818,7 +22818,6 @@ const en = {
         "wordList": { "title": "Word list", "body": "The words your class practices. We pick one to start, and you can change it any time." }
       },
       "progress": "{done} of {total} done",
-      "dismiss": "Hide setup steps",
       "steps": {
         "createClass": {
           "title": "Create a class",
@@ -22826,17 +22825,10 @@ const en = {
           "cta": "Create your first class"
         },
         "shareCode": {
-          "title": "Share the join code",
-          "body": "Students join on any device. No accounts needed.",
-          "cta": "Show the join code"
+          "title": "Share the join code"
         },
         "tryDemo": {
-          "title": "Try a 2-minute game",
-          "body": "Run a short round. Add practice bots in the lobby if no one has joined yet.",
-          "cta": "Start a 2-minute game",
-          "bodyAwaitingPlayers": "Your room is ready. Now get students in: show the join code or QR on the board.",
-          "ctaAwaitingPlayers": "Show the class code",
-          "titleAwaitingPlayers": "Get your students in"
+          "title": "Try a 2-minute game"
         }
       }
     },
@@ -23197,9 +23189,6 @@ const en = {
     "gridTitle": "Who missed which word this round",
     "namesNote": "Shows student names. Close it before you put this screen on the board.",
     "close": "Close",
-    "proDepthTitle": "More with Teacher Pro",
-    "proDepth": "Progress across weeks · Export every class · Reports for parents",
-    "schoolQuote": "Buying for your school? Get a quote",
     "noWords": "This round had no lesson words to check."
   },
   // @eduProResults:end
