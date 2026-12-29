@@ -202,11 +202,6 @@ export function isRetiredPart(category: LegacyCategory | string, id: string): bo
   return !CANON_SETS[cat].has(id) && Object.prototype.hasOwnProperty.call(RETIRED[cat], id);
 }
 
-/** The retired ids of a category (== HIDDEN_PARTS[category]). */
-export function getRetiredParts(category: LegacyCategory): string[] {
-  return Object.keys(RETIRED[category]).filter(id => !CANON_SETS[category].has(id));
-}
-
 const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
 const hex = (v: unknown, fallback: string): string => (typeof v === 'string' && HEX_RE.test(v) ? v : fallback);
 

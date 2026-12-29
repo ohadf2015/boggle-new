@@ -75,13 +75,3 @@ export function isHapticSupported(): boolean {
   if (typeof window === 'undefined') return false;
   return !!(window.navigator?.vibrate);
 }
-
-/**
- * Stop any ongoing haptic feedback
- */
-export function stopHaptic(): void {
-  if (typeof window === 'undefined') return;
-  if (window.navigator?.vibrate) {
-    window.navigator.vibrate(0);
-  }
-}

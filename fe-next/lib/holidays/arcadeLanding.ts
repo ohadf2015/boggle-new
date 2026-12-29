@@ -98,10 +98,6 @@ export function arcadeLandingBySlug(slug: string): ArcadeLandingPage {
   return page;
 }
 
-export function arcadeLandingFor(group: ArcadeLandingPage['group'], locale: string): ArcadeLandingPage | null {
-  return ARCADE_LANDINGS.find((p) => p.group === group && p.locale === locale) ?? null;
-}
-
 /** Arcade pages a holiday word-game page should link to, same language. */
 export function arcadeLandingsLinkedFrom(holiday: HolidayKey, locale: string): ArcadeLandingPage[] {
   return ARCADE_LANDINGS.filter((p) => p.locale === locale && p.holidays.includes(holiday));

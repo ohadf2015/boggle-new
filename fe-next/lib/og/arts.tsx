@@ -1,11 +1,5 @@
 import { ART, C, WordSticker, hardBox, visual, type OgLang } from './brand';
 
-export interface WheelData {
-  center: string;
-  outer: string[];
-  word: string[];
-}
-
 export interface BoardData {
   rows: string[][];
   path: [number, number][];
@@ -59,38 +53,6 @@ const disc = {
   border: `6px solid ${C.black}`,
   boxShadow: `12px 12px 0 ${C.black}`,
 };
-
-export function WheelArt({ data, lang }: { data: WheelData; lang: OgLang }) {
-  const radius = 150;
-  const at = (letter: string) => {
-    if (letter === data.center) return { x: ART / 2, y: ART / 2 };
-    const rad = (data.outer.indexOf(letter) * 60 * Math.PI) / 180;
-    return { x: ART / 2 + Math.sin(rad) * radius, y: ART / 2 - Math.cos(rad) * radius };
-  };
-  const inWord = new Set(data.word);
-  return (
-    <div style={{ display: 'flex', position: 'absolute', left: 0, top: 0, width: ART, height: ART }}>
-      <div style={{ ...disc, borderRadius: ART / 2 }} />
-      <div
-        style={{
-          position: 'absolute',
-          left: 14,
-          top: 14,
-          width: ART - 28,
-          height: ART - 28,
-          borderRadius: ART / 2,
-          border: '4px dashed rgba(191,255,0,0.45)',
-        }}
-      />
-      <Trail points={data.word.map(at)} />
-      {data.outer.map((l) => (
-        <Tile key={l} {...at(l)} size={92} letter={l} hit={inWord.has(l)} />
-      ))}
-      <Tile {...at(data.center)} size={118} letter={data.center} hit hub />
-      <WordSticker word={data.word.join('')} lang={lang} style={{ top: -34, [lang === 'he' ? 'right' : 'left']: -40 }} />
-    </div>
-  );
-}
 
 export function BoardArt({ data, lang }: { data: BoardData; lang: OgLang }) {
   const tile = 84;

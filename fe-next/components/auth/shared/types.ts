@@ -15,10 +15,3 @@ export interface AuthBenefit {
   icon: LucideIcon;
   translationKey: string;
 }
-
-export interface AuthModalBaseProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
-
-export type AuthMode = 'signin' | 'signup';

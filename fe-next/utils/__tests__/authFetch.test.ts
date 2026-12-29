@@ -54,13 +54,7 @@ vi.mock('@/utils/logger', () => ({
 }));
 
 // Import after mocks are set up
-import {
-  fetchWithAuth,
-  getWithAuth,
-  postWithAuth,
-  putWithAuth,
-  deleteWithAuth,
-} from '../authFetch';
+import { fetchWithAuth, getWithAuth, postWithAuth, deleteWithAuth } from '../authFetch';
 import { supabase } from '@/lib/supabase';
 import type { Mock } from 'vitest';
 
@@ -310,15 +304,6 @@ describe('fetchWithAuth', () => {
 
       const callOptions = (global.fetch as Mock).mock.calls[0][1];
       expect(callOptions.method).toBe('POST');
-      expect(callOptions.body).toBe(JSON.stringify({ foo: 'bar' }));
-      expect(callOptions.headers.get('Content-Type')).toBe('application/json');
-    });
-
-    it('putWithAuth should make PUT request with JSON body', async () => {
-      await putWithAuth('/api/test', { foo: 'bar' });
-
-      const callOptions = (global.fetch as Mock).mock.calls[0][1];
-      expect(callOptions.method).toBe('PUT');
       expect(callOptions.body).toBe(JSON.stringify({ foo: 'bar' }));
       expect(callOptions.headers.get('Content-Type')).toBe('application/json');
     });

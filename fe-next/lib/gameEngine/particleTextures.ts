@@ -168,8 +168,3 @@ export function getParticleTexture(shape: ParticleShape): Texture {
   cache.set(shape, texture);
   return texture;
 }
-
-/** Test-only: clear the texture cache so cases can exercise the canvas path. */
-export function __clearParticleTextureCache(): void {
-  cache.clear();
-}

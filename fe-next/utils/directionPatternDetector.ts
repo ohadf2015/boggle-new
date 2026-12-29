@@ -103,32 +103,3 @@ export function isSimpleDirectionPath(cells: GridPosition[]): boolean {
   const direction = analyzePathDirection(cells);
   return direction !== 'mixed' && direction !== 'single';
 }
-
-/**
- * Check if a path has direction changes (mixed directions)
- *
- * @param cells - Array of grid positions representing the word path
- * @returns true if the path changes direction at least once
- */
-export function hasDirectionChange(cells: GridPosition[]): boolean {
-  return analyzePathDirection(cells) === 'mixed';
-}
-
-/**
- * Get a human-readable description of the direction type
- * Used for debugging and analytics
- */
-export function getDirectionDescription(type: DirectionType): string {
-  switch (type) {
-    case 'horizontal':
-      return 'Horizontal (left-right)';
-    case 'vertical':
-      return 'Vertical (up-down)';
-    case 'diagonal':
-      return 'Diagonal';
-    case 'mixed':
-      return 'Mixed (direction changes)';
-    case 'single':
-      return 'Single cell';
-  }
-}

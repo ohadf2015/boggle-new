@@ -10,8 +10,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/utils/supabase/admin';
 import { getAuthedUser } from '@/lib/auth/getAuthedUser';
 
-const REFERRAL_REWARD_XP = 100;
-const REFERRAL_REWARD_COINS = 50;
 
 function admin() {
   const client = createAdminClient();
@@ -81,15 +79,3 @@ export async function GET(req: NextRequest) {
     return bad('Internal server error', 500);
   }
 }
-
-// ============================================================
-// Claiming lives in POST /api/referral
-// ============================================================
-//
-// There used to be a second, thinner claim handler here. It wrote the `referrals`
-// row and `referred_by` and stopped there — no coins, no XP, no milestone
-// bonuses, no reward rows — so whichever endpoint a caller happened to pick
-// decided whether the referrer got paid. Neither had a caller, and the loop had
-// never fired once (375 codes issued, 0 referrals). Removed rather than kept in
-// sync: components/referral/ReferralCodeClaimer.tsx now claims against
-// /api/referral, which grants the full reward.

@@ -45,23 +45,5 @@ export async function getServerExperimentVariant<K extends ExperimentKey>(
   }
 }
 
-/**
- * Bulk read multiple experiments in one call. Use when an API route
- * needs to consult several flags for the same user.
- */
-export async function getServerExperimentVariants<K extends ExperimentKey>(
-  keys: readonly K[],
-  distinctId: string,
-): Promise<{ [P in K]: ExperimentVariant<P> }> {
-  const entries = await Promise.all(
-    keys.map(async (k) => [k, await getServerExperimentVariant(k, distinctId)] as const),
-  );
-  const out = {} as { [P in K]: ExperimentVariant<P> };
-  for (const [k, v] of entries) {
-    (out as Record<K, ExperimentVariant<K>>)[k] = v as ExperimentVariant<K>;
-  }
-  return out;
-}
-
 /** Re-export for convenience so callers don't need two imports. */
 export { EXPERIMENTS, type ExperimentKey, type ExperimentVariant };

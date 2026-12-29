@@ -59,18 +59,6 @@ export const DEFAULT_PAGE_SIZE = 50;
 export const AUTO_REFRESH_INTERVAL = 30000;
 
 /**
- * Format duration in seconds to human-readable string
- * @param seconds - Duration in seconds
- * @returns Formatted string (e.g., "45s" or "2:30")
- */
-export function formatDuration(seconds: number): string {
-  if (seconds < 60) return `${seconds}s`;
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
-}
-
-/**
  * Format date string to time-only display
  * @param dateString - ISO date string
  * @returns Formatted time string (e.g., "14:30")
@@ -80,13 +68,4 @@ export function formatTime(dateString: string): string {
     hour: '2-digit',
     minute: '2-digit',
   });
-}
-
-/**
- * Get today's date as ISO string (YYYY-MM-DD)
- * @returns Today's date string
- */
-export function getTodayDateString(): string {
-  const today = new Date();
-  return today.toISOString().split('T')[0];
 }

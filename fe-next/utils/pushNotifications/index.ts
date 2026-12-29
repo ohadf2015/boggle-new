@@ -20,20 +20,12 @@ export {
 // Permission handling
 export {
   checkNotificationPermission,
-  requestNotificationPermission,
   canScheduleNotifications,
-  ensureNotificationPermission,
 } from './permissions';
 
 // Scheduling
 export {
-  scheduleDailyNotification,
   cancelDailyNotification,
-  hasPendingDailyNotification,
-  rescheduleForTomorrow,
-  getNextMessageIndex,
-  getRandomLetterHint,
-  buildNotificationContent,
 } from './scheduler';
 
 // Token registration (FCM)
@@ -41,5 +33,4 @@ export {
   registerPushToken,
   unregisterPushToken,
   setupPushListeners,
-  isPushEnabled,
 } from './tokenRegistration';

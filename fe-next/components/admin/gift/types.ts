@@ -44,30 +44,6 @@ export interface BadgeOption {
   description_key?: string;
 }
 
-export interface GiftMessage {
-  id: string;
-  recipient_id: string;
-  sender_id: string;
-  title: string;
-  message: string;
-  template_type: GiftTemplateType | null;
-  image_url: string | null;
-  xp_amount: number;
-  coin_amount: number;
-  claimed: boolean;
-  claimed_at: string | null;
-  created_at: string;
-  updated_at: string;
-  recipient?: {
-    username: string;
-    display_name: string | null;
-  };
-  sender?: {
-    username: string;
-    display_name: string | null;
-  };
-}
-
 export const GIFT_TEMPLATES: GiftTemplate[] = [
   {
     id: 'top_player',
@@ -122,4 +98,3 @@ export const MAX_XP_AMOUNT = 10000;
 export const MAX_COIN_AMOUNT = 10000;
 export const MAX_MESSAGE_LENGTH = 2000;
 export const MAX_TITLE_LENGTH = 100;
-export const MAX_RECIPIENTS = 50;

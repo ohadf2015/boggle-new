@@ -53,40 +53,6 @@ export function useSafeTimeout() {
 }
 
 /**
- * Hook for running a callback after a delay
- *
- * Automatically runs the callback after the specified delay.
- * Pass null as delay to pause the timeout.
- *
- * @example
- * ```tsx
- * // Auto-hide after 2 seconds
- * useTimeout(() => {
- *   setIsVisible(false);
- * }, isVisible ? 2000 : null);
- * ```
- */
-export function useTimeout(callback: () => void, delay: number | null): void {
-  const callbackRef = useRef(callback);
-
-  // Update callback ref on each render
-  useEffect(() => {
-    callbackRef.current = callback;
-  }, [callback]);
-
-  useEffect(() => {
-    // Don't schedule if delay is null
-    if (delay === null) return;
-
-    const id = setTimeout(() => {
-      callbackRef.current();
-    }, delay);
-
-    return () => clearTimeout(id);
-  }, [delay]);
-}
-
-/**
  * Hook for managing an interval that automatically cleans up
  *
  * Returns functions to start and stop the interval.

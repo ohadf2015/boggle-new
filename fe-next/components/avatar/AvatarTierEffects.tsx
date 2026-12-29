@@ -8,11 +8,6 @@ import { getConfigTier, tierToVisual, type Tier, type VisualTier } from '@/lib/a
 // these re-exports keep existing imports working.
 export type { Tier, VisualTier };
 
-/** Map the internal economy tier to the player-facing visual tier. */
-export function getAvatarVisualTier(config: CustomAvatarConfig): VisualTier {
-  return tierToVisual(getAvatarTier(config));
-}
-
 /** Determine the highest tier across all equipped parts */
 function getAvatarTier(config: CustomAvatarConfig): Tier {
   return getConfigTier(config);

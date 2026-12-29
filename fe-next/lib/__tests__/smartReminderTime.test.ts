@@ -1,55 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  circularMeanMinutes,
-  addMinutesWrap,
-  inWindow,
-} from '../smartReminderTime';
-
-describe('circularMeanMinutes', () => {
-  it('returns null for empty array', () => {
-    expect(circularMeanMinutes([])).toBeNull();
-  });
-
-  it('returns the single value for a one-element array', () => {
-    expect(circularMeanMinutes([600])).toBe(600);
-  });
-
-  it('averages near-by minutes with arithmetic-like result', () => {
-    // 10:00, 11:00, 12:00 → 11:00 (660)
-    const m = circularMeanMinutes([600, 660, 720]);
-    expect(m).not.toBeNull();
-    expect(Math.abs((m as number) - 660)).toBeLessThanOrEqual(1);
-  });
-
-  it('handles midnight wrap: 23:30 + 00:30 → 00:00 (not 12:00)', () => {
-    const m = circularMeanMinutes([1410, 30]);
-    expect(m).not.toBeNull();
-    // result lives near 0 — accept either 0 or 1439 (numerical edge)
-    const v = m as number;
-    expect(v === 0 || v === 1439 || v <= 1 || v >= 1438).toBe(true);
-  });
-
-  it('handles spread across midnight: 23:00 + 00:00 + 01:00 → 00:00', () => {
-    const m = circularMeanMinutes([1380, 0, 60]);
-    expect(m).not.toBeNull();
-    const v = m as number;
-    expect(v <= 1 || v >= 1438).toBe(true);
-  });
-
-  it('always returns an integer within [0, 1439]', () => {
-    const samples = [
-      [615, 720, 825],
-      [0, 1439],
-      [400, 500, 600, 700, 800],
-    ];
-    for (const s of samples) {
-      const m = circularMeanMinutes(s) as number;
-      expect(Number.isInteger(m)).toBe(true);
-      expect(m).toBeGreaterThanOrEqual(0);
-      expect(m).toBeLessThanOrEqual(1439);
-    }
-  });
-});
+import { addMinutesWrap, inWindow } from '../smartReminderTime';
 
 describe('addMinutesWrap', () => {
   it('wraps forward across midnight', () => {

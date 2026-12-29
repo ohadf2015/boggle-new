@@ -163,9 +163,3 @@ export function getRotatedTodayWord(locale: Locale, dateKey: string): WordEntry 
   const idx = ((dayIndex % words.length) + words.length) % words.length;
   return { ...words[idx], dateKey };
 }
-
-export function getTodayWord(locale: Locale): WordEntry {
-  const today = new Date().toISOString().slice(0, 10);
-  return getRotatedTodayWord(locale, today);
-}
-

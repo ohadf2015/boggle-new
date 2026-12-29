@@ -48,7 +48,7 @@
  * modal is not evidence; this is.
  */
 
-import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { IN_GAME_BODY_CLASS, isInGameSurface } from './inGameSurface';
 
 /**
@@ -246,17 +246,6 @@ export function useOverlayQuietZoneClaim(active: boolean, reason: string): void 
     if (!active) return undefined;
     return claimOverlayQuietZone(reason);
   }, [active, reason]);
-}
-
-/**
- * Convenience for a prompt: `[mayOpen, quietZone]`. `mayOpen` is false while the
- * zone is up; the caller keeps its own "wants to open" state so the prompt is
- * deferred rather than dropped.
- */
-export function useOverlayQuietZoneGate(): { quietZone: boolean; mayOpen: () => boolean } {
-  const quietZone = useOverlayQuietZone();
-  const mayOpen = useCallback(() => !isOverlayQuietZoneActive(), []);
-  return { quietZone, mayOpen };
 }
 
 /** Test-only: wipe every input so cases cannot leak into each other. */

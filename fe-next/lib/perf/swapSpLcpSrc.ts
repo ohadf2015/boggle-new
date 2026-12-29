@@ -21,7 +21,6 @@
  */
 import { afterLoadIdle as defaultAfterLoadIdle } from './afterLoadIdle';
 
-export const SP_LCP_PAINT_ID = 'sp-lcp-paint';
 export const SP_LCP_ANIM_ID = 'sp-lcp-anim';
 export const SP_WINNER_STILL_SRC = '/mascot/winner-lcp.webp';
 export const SP_WINNER_ANIMATED_SRC = '/mascot/winner-swap.webp';

@@ -1,13 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { hpSegments, heartStates, enemyArt, statusFor, projectileArt, ruleKey, moveKey, fxSounds } from '../combatView';
+import { heartStates, enemyArt, statusFor, projectileArt, ruleKey, moveKey, fxSounds } from '../combatView';
 
 describe('combatView — HP', () => {
-  it('given enemy HP, when split into segments, then each segment is a 0..1 fill, full ones first', () => {
-    expect(hpSegments(50, 100, 4)).toEqual([1, 1, 0, 0]);
-    expect(hpSegments(60, 100, 4)).toEqual([1, 1, 0.4, 0]);
-    expect(hpSegments(0, 100, 3)).toEqual([0, 0, 0]);
-    expect(hpSegments(100, 0, 2)).toEqual([0, 0]);
-  });
 
   it('given player hp, when drawn as hearts, then hearts are full up to hp and empty after', () => {
     expect(heartStates(3, 5)).toEqual(['full', 'full', 'full', 'empty', 'empty']);

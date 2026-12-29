@@ -79,15 +79,6 @@ export function useAuthState(): AuthState {
 }
 
 /**
- * Clear all auth state - used during sign out or error recovery
- */
-export function clearAuthStateValues(setters: AuthStateSetters): void {
-  setters.setUser(null);
-  setters.setProfile(null);
-  setters.setRankedProgress(null);
-}
-
-/**
  * Compute derived auth values from state
  */
 export function useComputedAuthValues(

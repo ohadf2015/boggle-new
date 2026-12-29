@@ -19,16 +19,6 @@ export function traceWord(): string {
   return TRACE.map(([r, c]) => BOARD[r][c]).join('');
 }
 
-export function isAdjacentPath(path: readonly Cell[]): boolean {
-  return path.every((cell, i) => {
-    if (i === 0) return true;
-    const [pr, pc] = path[i - 1];
-    const dr = Math.abs(cell[0] - pr);
-    const dc = Math.abs(cell[1] - pc);
-    return Math.max(dr, dc) === 1;
-  });
-}
-
 export function traceIndex(row: number, col: number): number {
   return TRACE.findIndex(([r, c]) => r === row && c === col);
 }

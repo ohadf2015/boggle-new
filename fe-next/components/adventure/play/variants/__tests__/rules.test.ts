@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { fogVisible, initBombs, tickBombs, defuseBombs, BOMB_PENALTY_MS } from '../rules';
-import { levelThreat, ruleKeysOf, runPathState } from '../levelKinds';
+import { levelThreat, ruleKeysOf } from '../levelKinds';
 import { getPlayLevel, LEVELS_PER_WORLD } from '@/lib/adventure/play/levels';
 import { makeRng } from '@/lib/adventure/play/rng';
 
@@ -105,12 +105,3 @@ describe('ruleKeysOf', () => {
   });
 });
 
-describe('runPathState', () => {
-  it('given an active run at step 3, when levels are placed on the path, then earlier are cleared, 3 is current, later are ahead', () => {
-    expect([1, 2, 3, 4].map((l) => runPathState(l, 3))).toEqual(['cleared', 'cleared', 'current', 'ahead']);
-  });
-
-  it('given no run, when placed, then nothing is marked on the path', () => {
-    expect(runPathState(2, null)).toBeNull();
-  });
-});

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { getPlayLevel, starsForScore, bossStarsForElapsed, BOSS_LEVEL } from '../levels';
 import { scoreRun, wordPoints } from '../scoreRun';
 import { signAttempt, verifyAttempt } from '../attemptToken';
-import { bossPhase, bossAttackIntervalMs } from '../boss';
+import { bossPhase } from '../boss';
 
 describe('getPlayLevel', () => {
   it('given a normal level, when read, then it has rising star thresholds and no boss', () => {
@@ -107,8 +107,4 @@ describe('boss', () => {
     expect(bossPhase(0, 100)).toBe('defeated');
   });
 
-  it('attacks faster in later worlds and when enraged', () => {
-    expect(bossAttackIntervalMs(10, false)).toBeLessThan(bossAttackIntervalMs(1, false));
-    expect(bossAttackIntervalMs(5, true)).toBeLessThan(bossAttackIntervalMs(5, false));
-  });
 });

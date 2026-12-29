@@ -13,8 +13,6 @@ import {
   RealtimeChannel,
   REALTIME_SUBSCRIBE_STATES,
   type RealtimePostgresChangesPayload,
-  type RealtimePresenceState,
-  type RealtimeChannelSendResponse,
 } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import logger from '@/utils/logger';
@@ -26,41 +24,18 @@ interface LeaderboardRow {
   score?: number;
   [key: string]: unknown;
 }
-interface ProfileRow {
-  id?: string;
-  [key: string]: unknown;
-}
-interface GameResultRow {
-  player_id?: string;
-  [key: string]: unknown;
-}
 interface StudentProgressRow {
   student_id?: string;
   [key: string]: unknown;
 }
 
 type LeaderboardPayload = RealtimePostgresChangesPayload<LeaderboardRow>;
-type ProfilePayload = RealtimePostgresChangesPayload<ProfileRow>;
-type GameResultPayload = RealtimePostgresChangesPayload<GameResultRow>;
 type StudentProgressPayload = RealtimePostgresChangesPayload<StudentProgressRow>;
 
 export interface ClassroomProgressUpdate {
   studentId: string | undefined;
   eventType: string;
   data: StudentProgressRow | Record<string, never>;
-}
-
-export interface GameRoomBroadcastPayload {
-  event: string;
-  type?: string;
-  payload?: Record<string, unknown>;
-  [key: string]: unknown;
-}
-
-export interface GameRoomPresenceEvent {
-  type: 'join' | 'leave';
-  key: string;
-  presences: Array<Record<string, unknown>>;
 }
 
 // Active subscriptions tracking
@@ -108,25 +83,6 @@ function debounce(key: string, callback: () => void, delay: number): void {
     debounceTimers.delete(key);
     callback();
   }, delay));
-}
-
-interface GameRoomHandlers {
-  onPresence?: (
-    state: RealtimePresenceState | null,
-    event?: GameRoomPresenceEvent,
-  ) => void;
-  onBroadcast?: (payload: GameRoomBroadcastPayload) => void;
-}
-
-// supabase-js types send/track/untrack as RealtimeChannelSendResponse, which is
-// the three literals WIDENED with `(string & {})`. Re-declaring just the
-// literals here made every one of these assignments a type error, so mirror the
-// library's type instead of narrowing it.
-interface GameRoomChannel {
-  broadcast: (event: string, payload: Record<string, unknown>) => Promise<RealtimeChannelSendResponse> | void;
-  track: (userData: Record<string, unknown>) => Promise<RealtimeChannelSendResponse> | void;
-  untrack: () => Promise<RealtimeChannelSendResponse> | void;
-  unsubscribe: () => void;
 }
 
 /**
@@ -395,198 +351,6 @@ export function subscribeToLeaderboard(
 }
 
 /**
- * Subscribe to own profile changes
- * @param userId - User ID to watch
- * @param onUpdate - Callback when profile changes
- * @returns Unsubscribe function
- */
-export function subscribeToProfile(
-  userId: string,
-  onUpdate: (profile: ProfileRow) => void
-): () => void {
-  if (!supabase || !userId) {
-    return () => {};
-  }
-
-  const channelName = `profile-${userId}`;
-
-  // Prevent duplicate subscriptions
-  if (activeSubscriptions.has(channelName)) {
-    logger.log('[Realtime] Profile subscription already exists');
-    return () => {
-      const existing = activeSubscriptions.get(channelName);
-      if (existing) {
-        supabase?.removeChannel(existing);
-        activeSubscriptions.delete(channelName);
-      }
-    };
-  }
-
-  const channel = supabase
-    .channel(channelName)
-    .on(
-      'postgres_changes',
-      {
-        event: 'UPDATE',
-        schema: 'public',
-        table: 'profiles',
-        filter: `id=eq.${userId}`
-      },
-      (payload: ProfilePayload) => {
-        if (!payload) return;
-        logger.log('[Realtime] Profile updated:', payload.new);
-        onUpdate(payload.new as ProfileRow);
-      }
-    )
-    .subscribe((status) => {
-      logger.log('[Realtime] Profile subscription status:', status);
-    });
-
-  activeSubscriptions.set(channelName, channel);
-
-  return () => {
-    logger.log('[Realtime] Unsubscribing from profile');
-    supabase?.removeChannel(channel);
-    activeSubscriptions.delete(channelName);
-  };
-}
-
-/**
- * Subscribe to game results for a specific player
- * @param userId - User ID
- * @param onNewResult - Callback when new game result is added
- * @returns Unsubscribe function
- */
-export function subscribeToGameResults(
-  userId: string,
-  onNewResult: (result: GameResultRow) => void
-): () => void {
-  if (!supabase || !userId) {
-    return () => {};
-  }
-
-  const channelName = `game-results-${userId}`;
-
-  const channel = supabase
-    .channel(channelName)
-    .on(
-      'postgres_changes',
-      {
-        event: 'INSERT',
-        schema: 'public',
-        table: 'game_results',
-        filter: `player_id=eq.${userId}`
-      },
-      (payload: GameResultPayload) => {
-        if (!payload) return;
-        logger.log('[Realtime] New game result:', payload.new);
-        onNewResult(payload.new as GameResultRow);
-      }
-    )
-    .subscribe();
-
-  activeSubscriptions.set(channelName, channel);
-
-  return () => {
-    supabase?.removeChannel(channel);
-    activeSubscriptions.delete(channelName);
-  };
-}
-
-/**
- * Broadcast channel for live game room updates
- * @param gameCode - Game room code
- * @param handlers - Event handlers { onPresence, onBroadcast }
- * @returns Channel control object { broadcast, track, unsubscribe }
- */
-export function createGameRoomChannel(
-  gameCode: string,
-  handlers: GameRoomHandlers = {}
-): GameRoomChannel {
-  if (!supabase) {
-    return {
-      broadcast: () => {},
-      track: () => {},
-      untrack: () => {},
-      unsubscribe: () => {}
-    };
-  }
-
-  const channelName = `game-room-${gameCode}`;
-
-  const channel = supabase.channel(channelName, {
-    config: {
-      presence: { key: 'user' },
-      broadcast: { self: false }
-    }
-  });
-
-  // Presence tracking (who's in the room)
-  if (handlers.onPresence) {
-    channel
-      .on('presence', { event: 'sync' }, () => {
-        const state = channel.presenceState();
-        handlers.onPresence!(state);
-      })
-      .on('presence', { event: 'join' }, ({ key, newPresences }) => {
-        handlers.onPresence!(null, {
-          type: 'join',
-          key,
-          presences: newPresences as Array<Record<string, unknown>>,
-        });
-      })
-      .on('presence', { event: 'leave' }, ({ key, leftPresences }) => {
-        handlers.onPresence!(null, {
-          type: 'leave',
-          key,
-          presences: leftPresences as Array<Record<string, unknown>>,
-        });
-      });
-  }
-
-  // Broadcast messages
-  if (handlers.onBroadcast) {
-    channel.on('broadcast', { event: 'game_event' }, (payload) => {
-      handlers.onBroadcast!(payload as GameRoomBroadcastPayload);
-    });
-  }
-
-  channel.subscribe((status) => {
-    logger.log(`[Realtime] Game room ${gameCode} status:`, status);
-  });
-
-  activeSubscriptions.set(channelName, channel);
-
-  return {
-    broadcast: (event: string, payload: Record<string, unknown>) => {
-      return channel.send({
-        type: 'broadcast',
-        event: 'game_event',
-        payload: { event, ...payload }
-      });
-    },
-    track: (userData: Record<string, unknown>) => {
-      return channel.track(userData);
-    },
-    untrack: () => {
-      return channel.untrack();
-    },
-    unsubscribe: () => {
-      supabase?.removeChannel(channel);
-      activeSubscriptions.delete(channelName);
-    }
-  };
-}
-
-/**
- * Get all active subscriptions
- * @returns Array of channel names
- */
-export function getActiveSubscriptions(): string[] {
-  return Array.from(activeSubscriptions.keys());
-}
-
-/**
  * Cleanup all active subscriptions
  */
 export function cleanupAllSubscriptions(): void {
@@ -612,28 +376,6 @@ export function cleanupAllSubscriptions(): void {
 
   // Reset connection state
   connectionRetryCount = 0;
-}
-
-/**
- * Get subscription statistics for monitoring
- */
-export function getSubscriptionStats(): {
-  activeChannels: number;
-  leaderboardSubscribers: number;
-  classroomProgressSubscribers: number;
-  pendingDebounces: number;
-} {
-  let classroomProgressTotal = 0;
-  classroomProgressCallbacks.forEach(callbacks => {
-    classroomProgressTotal += callbacks.size;
-  });
-
-  return {
-    activeChannels: activeSubscriptions.size,
-    leaderboardSubscribers: leaderboardCallbacks.size,
-    classroomProgressSubscribers: classroomProgressTotal,
-    pendingDebounces: debounceTimers.size
-  };
 }
 
 // Cleanup on page unload

@@ -143,7 +143,3 @@ export function getCollectibleById(id: string): CollectibleItem | undefined {
 export function getCollectiblesByCategory(category: CollectibleCategory): CollectibleItem[] {
   return COLLECTIBLE_ITEMS.filter(i => i.category === category);
 }
-
-export function getCollectiblesByRarity(rarity: CollectibleRarity): CollectibleItem[] {
-  return COLLECTIBLE_ITEMS.filter(i => i.rarity === rarity);
-}

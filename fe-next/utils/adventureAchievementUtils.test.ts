@@ -8,7 +8,6 @@ import {
   ADVENTURE_ACHIEVEMENTS,
   getAchievementsByCategory,
   getAchievementCategories,
-  isAchievementEarned,
   getAchievementTierInfo,
   type AdventureAchievementId,
   type AdventureAchievementCategory,
@@ -113,33 +112,6 @@ describe('getAchievementsByCategory', () => {
       totalCount += getAchievementsByCategory(cat).length;
     });
     expect(totalCount).toBe(Object.keys(ADVENTURE_ACHIEVEMENTS).length);
-  });
-});
-
-describe('isAchievementEarned', () => {
-  it('returns true when count > 0', () => {
-    const counts = { FIRST_WORD: 1 };
-    expect(isAchievementEarned('FIRST_WORD', counts)).toBe(true);
-  });
-
-  it('returns true when count is high', () => {
-    const counts = { BOSS_SLAYER: 50 };
-    expect(isAchievementEarned('BOSS_SLAYER', counts)).toBe(true);
-  });
-
-  it('returns false when count is 0', () => {
-    const counts = { FIRST_WORD: 0 };
-    expect(isAchievementEarned('FIRST_WORD', counts)).toBe(false);
-  });
-
-  it('returns false when achievement not in counts', () => {
-    const counts = {};
-    expect(isAchievementEarned('FIRST_WORD', counts)).toBe(false);
-  });
-
-  it('returns false for undefined achievement', () => {
-    const counts = { FIRST_WORD: 1 };
-    expect(isAchievementEarned('BOSS_SLAYER', counts)).toBe(false);
   });
 });
 

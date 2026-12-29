@@ -88,8 +88,3 @@ export function clearPendingActivation(): void {
     /* ignore */
   }
 }
-
-/** @internal */
-export function __resetActivationGateForTests(): void {
-  forceArm = false;
-}

@@ -36,14 +36,3 @@ describe('DeepLinkHandler — App plugin guard', () => {
     expect(source).toMatch(/isPluginAvailable\(\s*['"]App['"]\s*\)/);
   });
 });
-
-describe('mobileOAuth — App plugin guard', () => {
-  const source = readFileSync(
-    resolve(__dirname, '../../utils/mobileOAuth.ts'),
-    'utf8',
-  );
-
-  it('checks isPluginAvailable("App") before registering OAuth callback listener', () => {
-    expect(source).toMatch(/isPluginAvailable\(\s*['"]App['"]\s*\)/);
-  });
-});

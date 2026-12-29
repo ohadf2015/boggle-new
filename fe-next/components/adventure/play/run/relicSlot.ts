@@ -46,12 +46,6 @@ export function relicSlotClass(count: number, size: RelicBarSize = 'sm'): string
   return `${floor} max-w-12 basis-11`;
 }
 
-/** Slot basis in px, for layout maths (tests + the rows estimate below). */
-export function relicSlotPx(count: number, size: RelicBarSize = 'sm'): number {
-  const cls = relicSlotClass(count, size);
-  return Number(cls.match(/basis-(\d+)/)![1]) * 4;
-}
-
 /**
  * What a slot actually RENDERS at once flex has grown it: the cap. This — not
  * the basis — is what decides how many rows the rail takes on screen.

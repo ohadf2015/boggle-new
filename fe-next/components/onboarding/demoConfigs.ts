@@ -84,11 +84,6 @@ export const demoConfigs: Record<string, DemoConfig> = {
   },
 };
 
-/** Locale fallback helper used by every consumer */
-export function getDemoConfig(language: string): DemoConfig {
-  return demoConfigs[language] || demoConfigs.en;
-}
-
 /**
  * 4×4 welcome-grid demo — used by WelcomeDemoGrid (CrazyGames welcome screen).
  * Word + path traced in a 4-cell sequence to teach: "swipe across letters".

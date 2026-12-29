@@ -6,7 +6,6 @@ import { retryRefusedSocket, type RefusedRetry } from '@/lib/multiplayer/refused
 import { createContext, useContext, useEffect, useState, useCallback, useRef, ReactNode, useMemo } from 'react';
 import { io, Socket } from 'socket.io-client';
 import logger from '@/utils/logger';
-import { sanitizeRoomName } from '@/utils/consts';
 import { computeReconnectDelay } from '@/utils/reconnectDelay';
 import { isExpectedSocketErrorCode } from '@/utils/sentry';
 import { getRejoinIntent, planReconnectRejoin, setHandshake } from '@/utils/socketRejoin';
@@ -16,7 +15,6 @@ import { isFullscreenAdActive } from '@/hooks/useRewardAdPause';
 import { readGuestBirthYear } from '@/lib/families/guestAge';
 import { resolveGrandfatheredAdult } from '@/lib/families/grandfather';
 import { watchSocketAuthUpgrade } from '@/utils/socketAuthUpgrade';
-import type { LetterGrid, Language, Avatar } from '@/types';
 
 // Socket.IO Context Value Type
 export interface SocketContextValue {
@@ -219,13 +217,6 @@ export function releaseSharedSocket(): void {
     sharedSocketRefCount = 0;
   }
   syncHMR();
-}
-
-/**
- * Check if shared socket exists and is connected
- */
-export function hasConnectedSharedSocket(): boolean {
-  return sharedSocketInstance !== null && sharedSocketInstance.connected;
 }
 
 /**
@@ -620,154 +611,3 @@ export function useSocketEmit() {
 
   return emit;
 }
-
-export interface GameSocketOperations {
-  socket: Socket | null;
-  isConnected: boolean;
-  connectionError: string | null;
-  emit: (event: string, data: unknown) => boolean;
-  createGame: (gameCode: string, roomName: string, language: Language, hostUsername: string) => boolean;
-  joinGame: (gameCode: string, username: string, playerId: string, avatar: Avatar) => boolean;
-  startGame: (letterGrid: LetterGrid, timerSeconds: number, language: Language) => boolean;
-  acknowledgeGameStart: (messageId: string) => boolean;
-  submitWord: (word: string) => boolean;
-  sendChatMessage: (gameCode: string, message: string, isHost: boolean) => boolean;
-  endGame: () => boolean;
-  resetGame: () => boolean;
-  closeRoom: () => boolean;
-  validateWords: (validatedScores: unknown) => boolean;
-  getActiveRooms: () => boolean;
-  hostKeepAlive: () => boolean;
-  hostReactivate: () => boolean;
-  createTournament: (name: string, totalRounds: number) => boolean;
-  getTournamentStandings: () => boolean;
-  cancelTournament: () => boolean;
-}
-
-/**
- * Hook for game-specific socket operations
- */
-export function useGameSocket(): GameSocketOperations {
-  const { socket, isConnected, connectionError } = useSocket();
-  const emit = useSocketEmit();
-
-  // Keep a ref to emit so all game-operation callbacks can be stable (PERF-008).
-  // Without this, every time emit changes (socket reconnect) all 15 callbacks are
-  // recreated, causing re-renders in every consumer component.
-  const emitRef = useRef(emit);
-  useEffect(() => { emitRef.current = emit; }, [emit]);
-
-  // Create game
-  const createGame = useCallback((gameCode: string, roomName: string, language: Language, hostUsername: string) => {
-    return emitRef.current('createGame', { gameCode, roomName: sanitizeRoomName(roomName), language, hostUsername });
-  }, []);
-
-  // Join game
-  const joinGame = useCallback((
-    gameCode: string,
-    username: string,
-    playerId: string,
-    avatar: Avatar,
-    authContext?: { authUserId?: string | null; guestTokenHash?: string | null; guestSessionId?: string | null }
-  ) => {
-    return emitRef.current('join', { gameCode, username, playerId, avatar, ...authContext });
-  }, []);
-
-  // Start game
-  const startGame = useCallback((letterGrid: LetterGrid, timerSeconds: number, language: Language) => {
-    return emitRef.current('startGame', { letterGrid, timerSeconds, language });
-  }, []);
-
-  // Acknowledge game start
-  const acknowledgeGameStart = useCallback((messageId: string) => {
-    return emitRef.current('startGameAck', { messageId });
-  }, []);
-
-  // Submit word
-  const submitWord = useCallback((word: string) => {
-    return emitRef.current('submitWord', { word });
-  }, []);
-
-  // Send chat message
-  const sendChatMessage = useCallback((gameCode: string, message: string, isHost: boolean) => {
-    return emitRef.current('chatMessage', { gameCode, message, isHost });
-  }, []);
-
-  // End game
-  const endGame = useCallback(() => {
-    return emitRef.current('endGame', {});
-  }, []);
-
-  // Reset game
-  const resetGame = useCallback(() => {
-    return emitRef.current('resetGame', {});
-  }, []);
-
-  // Close room
-  const closeRoom = useCallback(() => {
-    return emitRef.current('closeRoom', {});
-  }, []);
-
-  // Validate words
-  const validateWords = useCallback((validatedScores: unknown) => {
-    return emitRef.current('validateWords', { validatedScores });
-  }, []);
-
-  // Get active rooms
-  const getActiveRooms = useCallback(() => {
-    return emitRef.current('getActiveRooms', {});
-  }, []);
-
-  // Host keep alive
-  const hostKeepAlive = useCallback(() => {
-    return emitRef.current('hostKeepAlive', {});
-  }, []);
-
-  // Host reactivate
-  const hostReactivate = useCallback(() => {
-    return emitRef.current('hostReactivate', {});
-  }, []);
-
-  // Tournament operations
-  const createTournament = useCallback((name: string, totalRounds: number) => {
-    return emitRef.current('createTournament', { name, totalRounds });
-  }, []);
-
-  const getTournamentStandings = useCallback(() => {
-    return emitRef.current('getTournamentStandings', {});
-  }, []);
-
-  const cancelTournament = useCallback(() => {
-    return emitRef.current('cancelTournament', {});
-  }, []);
-
-  return {
-    socket,
-    isConnected,
-    connectionError,
-    emit,
-    // Game operations
-    createGame,
-    joinGame,
-    startGame,
-    acknowledgeGameStart,
-    submitWord,
-    sendChatMessage,
-    endGame,
-    resetGame,
-    closeRoom,
-    validateWords,
-    getActiveRooms,
-    hostKeepAlive,
-    hostReactivate,
-    // Tournament operations
-    createTournament,
-    getTournamentStandings,
-    cancelTournament,
-  };
-}
-
-// ==========================================
-// Note: Legacy exports (useWebSocket, useWebSocketOptional, WebSocketContext)
-// were removed in v2.0. Use the current exports above instead.
-// ==========================================

@@ -23,7 +23,6 @@ export type DictionaryLang = keyof typeof stats.counts;
 
 export const DICTIONARY_COUNTS: Readonly<Record<DictionaryLang, number>> = stats.counts;
 export const DICTIONARY_STATS_GENERATED_AT: string = stats.generatedAt;
-export const DICTIONARY_STATS_METHOD: string = stats.method;
 
 /**
  * Japanese prose counts in 万 (10,000), so its floor is a multiple of 10,000 or the

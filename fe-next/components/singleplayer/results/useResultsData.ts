@@ -24,14 +24,6 @@ export type WordsByPoints = Record<number, WordObject[]>;
 /** Type alias for invalid word display */
 export type InvalidWord = WordObject;
 
-/** Missed word that player could have found */
-export interface MissedWord {
-  word: string;
-  score: number;
-  foundBy: string[];
-  path?: { row: number; col: number }[];
-}
-
 export interface BotWordDetail {
   name: string;
   score: number;

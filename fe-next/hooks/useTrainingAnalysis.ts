@@ -25,11 +25,6 @@ const MAX_HINTS_PER_SESSION = 3;
 
 export type TrainingHintType = 'diagonal' | 'directionChange' | 'corners' | 'longWords';
 
-export interface TrainingHint {
-  type: TrainingHintType;
-  priority: number; // Lower = higher priority
-}
-
 export interface UseTrainingAnalysisOptions {
   /** Is this a training/practice mode game? */
   enabled: boolean;

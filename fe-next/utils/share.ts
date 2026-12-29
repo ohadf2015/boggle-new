@@ -1,5 +1,4 @@
 import toast from 'react-hot-toast';
-import posthog from '@/lib/analytics/lazyPosthog';
 import logger from '@/utils/logger';
 import { trackReferralInviteSent } from '@/utils/viralTracking';
 import { trackGrowthEvent } from '@/utils/growthTracking';
@@ -226,34 +225,6 @@ export const shareViaWhatsApp = (gameCode: string, roomName: string = '', t: Tra
 };
 
 /**
- * Share game via Facebook
- * Opens Facebook's share dialog with the game URL
- * @param url - The URL to share (with UTM params)
- */
-export const shareViaFacebook = (url: string): void => {
-  // Facebook share dialog - uses sharer.php for simple URL sharing
-  // Note: Facebook doesn't support pre-filled text in sharer, only URL
-  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-  window.open(facebookUrl, '_blank', 'width=600,height=400');
-  trackShareCompleted('facebook');
-};
-
-/**
- * Share game via Telegram
- * Opens Telegram's share dialog with message and URL
- * @param message - The message to share
- * @param url - The URL to include (optional, can be part of message)
- */
-export const shareViaTelegram = (message: string, url?: string): void => {
-  // Telegram share URL format - supports both text and url params
-  const telegramUrl = url
-    ? `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(message)}`
-    : `https://t.me/share/url?text=${encodeURIComponent(message)}`;
-  window.open(telegramUrl, '_blank', 'width=600,height=400');
-  trackShareCompleted('telegram');
-};
-
-/**
  * Share game via Twitter/X
  * Opens Twitter's intent URL with pre-filled text
  * @param message - The message to tweet
@@ -340,51 +311,6 @@ export const canShareViaSms = (): boolean => {
   const isMobile = /iphone|ipad|ipod|android|webos|blackberry|windows phone/i.test(userAgent);
 
   return isMobile;
-};
-
-/**
- * Copy the game code to clipboard
- * @param gameCode - The game code
- * @param t - Translation function (optional for backward compatibility)
- * @returns Success status
- */
-export const copyGameCode = async (gameCode: string, t: TranslationFunction | null = null): Promise<boolean> => {
-  const showSuccess = () => {
-    const successMessage = t ? t('share.codeCopied') : 'הקוד הועתק ללוח! 🎯';
-    toast.success(successMessage, { duration: 2000, icon: '✅' });
-  };
-
-  try {
-    await navigator.clipboard.writeText(gameCode);
-    showSuccess();
-    return true;
-  } catch {
-    // Fallback: execCommand for older browsers / permission-denied
-    try {
-      const textarea = document.createElement('textarea');
-      textarea.value = gameCode;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.left = '-9999px';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      const success = document.execCommand('copy');
-      document.body.removeChild(textarea);
-      if (success) {
-        showSuccess();
-        return true;
-      }
-    } catch {
-      // execCommand also failed
-    }
-
-    // All methods failed — show code in toast for manual copy
-    logger.warn('Failed to copy game code, showing manual fallback');
-    const manualMsg = t ? t('share.manualCopy') : 'Copy this code:';
-    toast(`${manualMsg} ${gameCode}`, { duration: 6000, icon: '📋' });
-    return false;
-  }
 };
 
 /**
@@ -504,221 +430,9 @@ export const generatePersonalizedShareMessage = (
 };
 
 /**
- * Share game results via WhatsApp with personalized message
- * @param gameCode - The game code
- * @param result - Game result data
- * @param language - Language code
- */
-export const shareResultsViaWhatsApp = (
-  gameCode: string,
-  result: GameResultForShare,
-  language: string = 'en'
-): void => {
-  const message = generatePersonalizedShareMessage(gameCode, result, language);
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-  window.open(whatsappUrl, '_blank');
-  trackReferralInviteSent();
-  trackShareCompleted('whatsapp', { surface: 'results' });
-};
-
-/**
  * A/B Testing Infrastructure for Share Messages
  */
 
-export interface ShareVariant {
-  id: string;
-  message: string;
-  tone: 'challenge' | 'achievement' | 'social' | 'competitive';
-}
-
-interface VariantPerformance {
-  variantId: string;
-  shown: number;
-  clicked: number;
-  converted: number; // User who received shared link joined
-}
-
-const VARIANT_STORAGE_KEY = 'lexiclash_share_variant';
-const PERFORMANCE_STORAGE_KEY = 'lexiclash_variant_performance';
-
-/**
- * Get or assign a consistent variant bucket for the user
- * Users see the same variant style for consistency
- */
-const getUserVariantBucket = (): number => {
-  if (typeof window === 'undefined') return 0;
-
-  const stored = localStorage.getItem(VARIANT_STORAGE_KEY);
-  if (stored) {
-    const parsed = parseInt(stored, 10);
-    if (!isNaN(parsed)) return parsed;
-  }
-
-  // Assign new bucket (0-3 for 4 variant types)
-  const bucket = Math.floor(Math.random() * 4);
-  localStorage.setItem(VARIANT_STORAGE_KEY, bucket.toString());
-  return bucket;
-};
-
-/**
- * Track variant performance locally
- */
-const trackVariantEvent = (variantId: string, event: 'shown' | 'clicked' | 'converted'): void => {
-  if (typeof window === 'undefined') return;
-
-  try {
-    const stored = localStorage.getItem(PERFORMANCE_STORAGE_KEY);
-    const performance: Record<string, VariantPerformance> = stored ? JSON.parse(stored) : {};
-
-    if (!performance[variantId]) {
-      performance[variantId] = { variantId, shown: 0, clicked: 0, converted: 0 };
-    }
-
-    if (event === 'shown') performance[variantId].shown++;
-    if (event === 'clicked') performance[variantId].clicked++;
-    if (event === 'converted') performance[variantId].converted++;
-
-    localStorage.setItem(PERFORMANCE_STORAGE_KEY, JSON.stringify(performance));
-  } catch {
-    // Storage full or unavailable
-  }
-
-  // Send to PostHog so A/B test data can be analyzed at scale
-  try {
-    posthog.capture('share_variant_event', { variantId, event });
-  } catch {
-    // PostHog not initialized
-  }
-};
-
-/**
- * Get variant performance data for analytics
- */
-export const getVariantPerformance = (): VariantPerformance[] => {
-  if (typeof window === 'undefined') return [];
-
-  try {
-    const stored = localStorage.getItem(PERFORMANCE_STORAGE_KEY);
-    if (!stored) return [];
-    const performance: Record<string, VariantPerformance> = JSON.parse(stored);
-    return Object.values(performance);
-  } catch {
-    return [];
-  }
-};
-
-/**
- * Generate share message variants for all languages
- */
-const generateVariants = (
-  gameCode: string,
-  result: GameResultForShare,
-  language: string,
-  utmSource: string
-): ShareVariant[] => {
-  const url = getJoinUrl(gameCode, utmSource);
-  const { score, wordCount, isWinner, longestWord, maxCombo } = result;
-
-  // Score tier for message selection
-  const isLegendary = score > 150;
-  const isAmazing = score > 100;
-
-  // Language-specific variants with different tones
-  const variants: Record<string, ShareVariant[]> = {
-    en: [
-      { id: 'en_challenge', tone: 'challenge', message: `🎮 ${wordCount} words. ${score} points. Think you can beat that?\n${url}` },
-      { id: 'en_achievement', tone: 'achievement', message: `${isLegendary ? '🔥' : '🏆'} ${score} points in LexiClash!${longestWord ? ` Found "${longestWord}" 💎` : ''}${maxCombo && maxCombo >= 10 ? ` ${maxCombo}x combo! ⚡` : ''}\n${url}` },
-      { id: 'en_social', tone: 'social', message: `Word battle happening NOW! ${isWinner ? 'Come challenge the champ' : 'Join the fight'} 🎮\n${url}` },
-      { id: 'en_competitive', tone: 'competitive', message: `${isAmazing ? 'The letters feared me today. ' : ''}${score} points${isWinner ? ' and the W' : ''}. Your turn.\n${url}` },
-    ],
-    he: [
-      { id: 'he_challenge', tone: 'challenge', message: `${wordCount} מילים. ${score} נקודות. תצליחו יותר? 🎮\n${url}` },
-      { id: 'he_achievement', tone: 'achievement', message: `${isLegendary ? '🔥' : '🏆'} ${score} נקודות ב-LexiClash!${longestWord ? ` מצאתי "${longestWord}" 💎` : ''}${maxCombo && maxCombo >= 10 ? ` קומבו ${maxCombo}x! ⚡` : ''}\n${url}` },
-      { id: 'he_social', tone: 'social', message: `קרב מילים עכשיו! ${isWinner ? 'בואו לאתגר את האלוף' : 'הצטרפו לקרב'} 🎮\n${url}` },
-      { id: 'he_competitive', tone: 'competitive', message: `${isAmazing ? 'האותיות פחדו ממני היום. ' : ''}${score} נקודות${isWinner ? ' וניצחון' : ''}. תורכם.\n${url}` },
-    ],
-    sv: [
-      { id: 'sv_challenge', tone: 'challenge', message: `${wordCount} ord. ${score} poäng. Slår du det? 🎮\n${url}` },
-      { id: 'sv_achievement', tone: 'achievement', message: `${isLegendary ? '🔥' : '🏆'} ${score} poäng i LexiClash!${longestWord ? ` Hittade "${longestWord}" 💎` : ''}\n${url}` },
-      { id: 'sv_social', tone: 'social', message: `Ordstrid pågår! ${isWinner ? 'Utmana mästaren' : 'Gå med i kampen'} 🎮\n${url}` },
-      { id: 'sv_competitive', tone: 'competitive', message: `${isAmazing ? 'Bokstäverna fruktade mig idag. ' : ''}${score} poäng${isWinner ? ' och vinst' : ''}. Din tur.\n${url}` },
-    ],
-    ja: [
-      { id: 'ja_challenge', tone: 'challenge', message: `${wordCount}語。${score}ポイント。勝てる？🎮\n${url}` },
-      { id: 'ja_achievement', tone: 'achievement', message: `${isLegendary ? '🔥' : '🏆'} LexiClashで${score}ポイント！${longestWord ? `「${longestWord}」発見 💎` : ''}\n${url}` },
-      { id: 'ja_social', tone: 'social', message: `単語バトル開催中！${isWinner ? 'チャンプに挑戦して' : '参加しよう'} 🎮\n${url}` },
-      { id: 'ja_competitive', tone: 'competitive', message: `${isAmazing ? '文字たちは怯えていた。' : ''}${score}ポイント${isWinner ? 'で勝利' : ''}。君の番だ。\n${url}` },
-    ],
-    es: [
-      { id: 'es_challenge', tone: 'challenge', message: `${wordCount} palabras. ${score} puntos. ¿Puedes superarlo? 🎮\n${url}` },
-      { id: 'es_achievement', tone: 'achievement', message: `${isLegendary ? '🔥' : '🏆'} ¡${score} puntos en LexiClash!${longestWord ? ` Encontré "${longestWord}" 💎` : ''}${maxCombo && maxCombo >= 10 ? ` ¡Combo ${maxCombo}x! ⚡` : ''}\n${url}` },
-      { id: 'es_social', tone: 'social', message: `¡Batalla de palabras EN VIVO! ${isWinner ? 'Desafía al campeón' : 'Únete a la lucha'} 🎮\n${url}` },
-      { id: 'es_competitive', tone: 'competitive', message: `${isAmazing ? 'Las letras me temían hoy. ' : ''}${score} puntos${isWinner ? ' y victoria' : ''}. Tu turno.\n${url}` },
-    ],
-  };
-
-  return variants[language] || variants.en;
-};
-
-/**
- * Get the optimal share message variant for the user
- * Uses consistent bucketing for A/B testing
- * @param gameCode - The game code
- * @param result - Game result data
- * @param language - Language code
- * @param utmSource - UTM source for tracking
- * @returns Selected variant with tracking
- */
-export const getOptimalShareVariant = (
-  gameCode: string,
-  result: GameResultForShare,
-  language: string = 'en',
-  utmSource: string = 'share'
-): ShareVariant => {
-  const variants = generateVariants(gameCode, result, language, utmSource);
-  const bucket = getUserVariantBucket();
-  const variant = variants[bucket % variants.length];
-
-  // Track that this variant was shown
-  trackVariantEvent(variant.id, 'shown');
-
-  return variant;
-};
-
-/**
- * Track when a share variant was clicked (user actually shared)
- */
-export const trackShareVariantClick = (variantId: string): void => {
-  trackVariantEvent(variantId, 'clicked');
-};
-
-/**
- * Track when a share led to a conversion (new player joined)
- * Call this when detecting a user came from a shared link
- */
-export const trackShareConversion = (variantId?: string): void => {
-  if (!variantId) return;
-  trackVariantEvent(variantId, 'converted');
-};
-
-/**
- * Generate random share message variants for A/B testing
- * @param gameCode - The game code
- * @param result - Game result data
- * @param language - Language code
- * @param utmSource - UTM source for tracking (defaults to 'share')
- * @returns Array of message variants
- * @deprecated Use getOptimalShareVariant for better A/B testing
- */
-export const getShareMessageVariants = (
-  gameCode: string,
-  result: GameResultForShare,
-  language: string = 'en',
-  utmSource: string = 'share'
-): string[] => {
-  const variants = generateVariants(gameCode, result, language, utmSource);
-  return variants.map(v => v.message);
-};
 
 // ─── UGC Share Functions ─────────────────────────────────────────
 
@@ -757,44 +471,6 @@ export const shareBoard = (
     navigator.clipboard.writeText(message).then(() => {
       toast.success(t('share.linkCopied', 'Link copied!'), { duration: 2000, icon: '✅' });
       trackShareCompleted('clipboard', { surface: 'board' });
-    }).catch(() => {});
-  }
-};
-
-/**
- * Get the URL for a word pack
- */
-export const getWordPackUrl = (packId: string, locale: string = 'en'): string => {
-  if (typeof window === 'undefined') return '';
-  const baseUrl = process.env.REACT_APP_PUBLIC_URL || window.location.origin;
-  return `${baseUrl}/${locale}/community?tab=packs&pack=${packId}&utm_source=share&utm_medium=pack`;
-};
-
-/**
- * Share a word pack
- */
-export const shareWordPack = (
-  packId: string,
-  name: string,
-  creatorName: string,
-  locale: string,
-  t: TranslationFunction
-): void => {
-  const url = getWordPackUrl(packId, locale);
-  const message = stripEmoji(`${t('ugc.pack.shareMessage')}\n"${name}" ${t('ugc.board.createdBy', { name: creatorName })}\n\n${url}`);
-
-  if (navigator.share) {
-    navigator.share({ title: stripEmoji(name), text: message, url })
-      .then(() => trackShareCompleted('web_share_api', { surface: 'word_pack' }))
-      .catch(() => {
-        navigator.clipboard.writeText(message)
-          .then(() => trackShareCompleted('clipboard', { surface: 'word_pack' }))
-          .catch(() => {});
-      });
-  } else {
-    navigator.clipboard.writeText(message).then(() => {
-      toast.success(t('share.linkCopied', 'Link copied!'), { duration: 2000, icon: '✅' });
-      trackShareCompleted('clipboard', { surface: 'word_pack' });
     }).catch(() => {});
   }
 };

@@ -724,12 +724,6 @@ export function experimentDefault<K extends ExperimentKey>(
   return EXPERIMENTS[key].default as ExperimentVariant<K>;
 }
 
-export function experimentVariants<K extends ExperimentKey>(
-  key: K,
-): readonly ExperimentVariant<K>[] {
-  return EXPERIMENTS[key].variants as readonly ExperimentVariant<K>[];
-}
-
 /**
  * Per-email forced override (case-insensitive). Returns the override
  * variant when the identified email is allowlisted in the registry,

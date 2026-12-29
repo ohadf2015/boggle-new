@@ -20,13 +20,6 @@ export const DEFAULT_LANG_FILTER = 'all';
 export const DEFAULT_SORT_BY = 'net_score';
 
 /**
- * Get language display info by code
- */
-export function getLanguageInfo(code: string): LanguageOption | undefined {
-  return LANGUAGES.find((l) => l.code === code);
-}
-
-/**
  * Create a unique key for a word
  */
 export function createWordKey(word: string, language: string): string {

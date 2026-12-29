@@ -204,8 +204,3 @@ export function getMascotBgTypeForSrc(src: string): MascotBgType {
 export function isVideoVariant(variant: MascotVariant): boolean {
   return MASCOT_IMAGES[variant].endsWith('.mp4');
 }
-
-/** @deprecated kept for backward-compat with tests; always true since animated assets bypass Next/Image optimization. */
-export function isGifVariant(_variant: MascotVariant): boolean {
-  return true;
-}

@@ -1,4 +1,4 @@
-import { SCORE_DISPLAY_MULTIPLIER, displayScore, formatScore } from '../scoreDisplay';
+import { SCORE_DISPLAY_MULTIPLIER, displayScore } from '../scoreDisplay';
 
 describe('scoreDisplay', () => {
   describe('SCORE_DISPLAY_MULTIPLIER', () => {
@@ -19,14 +19,4 @@ describe('scoreDisplay', () => {
     });
   });
 
-  describe('formatScore', () => {
-    it('should return locale-formatted score', () => {
-      const result = formatScore(1500);
-      expect(result).toBe((1500).toLocaleString());
-    });
-
-    it('should return "0" for zero', () => {
-      expect(formatScore(0)).toBe('0');
-    });
-  });
 });

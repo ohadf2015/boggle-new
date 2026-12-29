@@ -26,45 +26,6 @@ export {
 
 // Utilities for LexiClash game
 
-/**
- * Generate a random 6-character alphanumeric room code
- * Using 6 characters gives 2.17 billion combinations (36^6)
- * vs 10,000 combinations for 4-digit numeric codes
- */
-export function generateRoomCode(): string {
-  const chars = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // Excludes I, O to avoid confusion
-  let code = '';
-  for (let i = 0; i < 6; i++) {
-    code += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return code;
-}
-
-/**
- * Generate a random room name
- * Used when host doesn't provide a room name
- */
-export function generateRandomRoomName(): string {
-  const adjectives = [
-    'Swift', 'Epic', 'Mighty', 'Clever', 'Brave', 'Quick', 'Sharp', 'Bright',
-    'Lucky', 'Happy', 'Turbo', 'Super', 'Ultra', 'Mega', 'Grand', 'Noble',
-    'Wild', 'Bold', 'Pure', 'True', 'Royal', 'Prime', 'Elite', 'Wise',
-    'Swift', 'Cool', 'Rare', 'Ace', 'Pro', 'Star', 'Top', 'Best'
-  ];
-
-  const nouns = [
-    'Wizards', 'Knights', 'Dragons', 'Tigers', 'Eagles', 'Lions', 'Wolves', 'Bears',
-    'Hawks', 'Foxes', 'Panthers', 'Vipers', 'Ninjas', 'Samurai', 'Warriors', 'Champions',
-    'Legends', 'Heroes', 'Masters', 'Titans', 'Giants', 'Rangers', 'Hunters', 'Seekers',
-    'Scouts', 'Raiders', 'Pirates', 'Kings', 'Queens', 'Aces', 'Stars', 'Winners'
-  ];
-
-  const adjective = adjectives[Math.floor(Math.random() * adjectives.length)];
-  const noun = nouns[Math.floor(Math.random() * nouns.length)];
-
-  return `${adjective} ${noun}`;
-}
-
 // Hebrew normalization functions imported from @/shared/utils/wordNormalization
 
 export function generateRandomTable(

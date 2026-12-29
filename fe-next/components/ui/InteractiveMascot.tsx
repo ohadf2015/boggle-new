@@ -791,30 +791,4 @@ export const InteractiveMascot = memo(function InteractiveMascot({
   );
 });
 
-/**
- * Interactive Mascot with entrance animation
- */
-export const InteractiveMascotWithEntrance = memo(function InteractiveMascotWithEntrance({
-  delay = 0,
-  ...props
-}: InteractiveMascotProps & { delay?: number }) {
-  const { prefersReducedMotion, enableComplexAnimations } = useDevicePerformance();
-  const shouldAnimate = !prefersReducedMotion && enableComplexAnimations;
-
-  return (
-    <m.div
-      initial={shouldAnimate ? { scale: 0, opacity: 0, y: 20 } : undefined}
-      animate={{ scale: 1, opacity: 1, y: 0 }}
-      transition={{
-        type: 'spring',
-        stiffness: 260,
-        damping: 20,
-        delay,
-      }}
-    >
-      <InteractiveMascot {...props} />
-    </m.div>
-  );
-});
-
 export default InteractiveMascot;
