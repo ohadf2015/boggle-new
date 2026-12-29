@@ -15,6 +15,7 @@ export const en = {
   daily: {
     title: 'Daily {game}', same: { run: 'Everyone starts with the same tower today.', rarest: 'Everyone gets the same five clues today.' }, once: 'One try counts.', start: 'Start', done: 'Done for today', tomorrow: 'Next one tomorrow',
     first: 'Nobody has a score yet today. Be the first', board: 'Today\'s scores', off: 'We can\'t load today\'s scores right now. You can still play.', friends: 'Play with friends',
+    blast: 'Blast 3D', streak: 'Day {n} in a row', next: 'Next: {game}', back: 'Today\'s games', best: 'Your best this week', hunt: 'Play Word Hunt instead',
   },
   room: 'Room {code}',
   invite: 'Invite',
@@ -197,10 +198,14 @@ export const en = {
     mine: 'Your charms',
     longer: 'At least 4 letters here',
     reached: 'Wave {n}, best word {points} points',
+    bossDown: 'Boss down!',
+    boss: 'Boss {n}',
+    stars: '{n} of {total} stars',
+    spare: 'Moves left over: {n}. +{points}',
     kinds: { warm: 'Warm-up', gems: 'Gem rush', bombs: 'Bomb squad', stones: 'Rock fall', boss: 'Boss!' },
     kindHow: { gems: 'Gems are worth 5 extra', bombs: 'Bombs clear everything around them', stones: 'Break stones by popping next to them' },
     tricks: { stones: 'It throws stones at you.', long: 'Short words bounce off.' },
-    news: { clear: 'Wave cleared!', heart: 'One heart gone', won: 'You beat the run!', lost: 'Out of moves' },
+    news: { clear: 'Wave cleared!', heart: 'One heart gone', won: 'You finished the climb!', lost: 'Out of moves' },
     charms: {
       vowels: ['Vowel power', '+3 for every vowel'],
       long: ['Big talker', 'Words of 5 letters or more count double'],

@@ -9,8 +9,7 @@ import { ResultsNextBar } from '@/components/results/stage/ResultsNextBar';
 import { PressSurface } from '@/components/motion/PressSurface';
 import { ModeGlyph } from './ModeGlyph';
 import { NODE_COLORS } from './modeColors';
-import { QUICK_MODES, type QuickMode } from './types';
-import type { WheelSelection } from './wheelGeometry';
+import { type ModeSelection, QUICK_MODES, type QuickMode } from './types';
 
 /**
  * The one primary action, pinned under the scrolling results. "Spin next round"
@@ -33,7 +32,7 @@ export function QuickResultsCtaBar({
    * players back (3% vs 23% back within a week).
    */
   daily?: { label: string; href: string; onClick: () => void };
-  onNextRound: (mode?: WheelSelection) => void;
+  onNextRound: (mode?: ModeSelection) => void;
   /** Resolves with the share outcome so the bar can confirm a copy. */
   onChallenge: () => Promise<unknown> | void;
   shine: boolean;
@@ -111,7 +110,7 @@ export function QuickResultsModeSwitch({
   compact = false,
 }: {
   currentMode: QuickMode;
-  onNextRound: (mode?: WheelSelection) => void;
+  onNextRound: (mode?: ModeSelection) => void;
   compact?: boolean;
 }) {
   const { t } = useLanguage();

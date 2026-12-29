@@ -3,7 +3,7 @@
  */
 
 import { vi, type Mock, type MockInstance } from 'vitest';
-import { validateUgcText, shouldAutoFlag, getReportReasons, ModerationStatus } from '../ugcModeration';
+import { validateUgcText, ModerationStatus } from '../ugcModeration';
 
 vi.mock('../../utils/profanityFilter', () => ({
   isProfane: vi.fn((text: string) => text?.toLowerCase().includes('badword')),
@@ -54,28 +54,4 @@ describe('ugcModeration', () => {
     });
   });
 
-  describe('shouldAutoFlag', () => {
-    it('returns false when reportCount < 3', () => {
-      expect(shouldAutoFlag(0)).toBe(false);
-      expect(shouldAutoFlag(1)).toBe(false);
-      expect(shouldAutoFlag(2)).toBe(false);
-    });
-
-    it('returns true when reportCount >= 3', () => {
-      expect(shouldAutoFlag(3)).toBe(true);
-      expect(shouldAutoFlag(5)).toBe(true);
-    });
-  });
-
-  describe('getReportReasons', () => {
-    it('returns the 4 report reasons', () => {
-      expect(getReportReasons()).toEqual(['inappropriate', 'spam', 'unplayable', 'offensive']);
-    });
-
-    it('returns a new array each time', () => {
-      const a = getReportReasons();
-      const b = getReportReasons();
-      expect(a).not.toBe(b);
-    });
-  });
 });

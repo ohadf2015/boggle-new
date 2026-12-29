@@ -12,7 +12,6 @@
  * Zero client dependencies. Do not import posthog-js here.
  */
 
-import { ANALYTICS_TEST_USER_PREFIXES } from '@/lib/education/analyticsExclusions';
 import { teacherAssignHref } from '@/hooks/useTeacherDashboardDeepLink';
 import { teacherHostHref } from './teacherHostHref';
 
@@ -37,26 +36,6 @@ export const TRIAL_FIRST_SESSION_STEP_INDEX: Record<TrialFirstSessionStepId, 1 |
   create_assignment: 3,
   first_live_game: 4,
 };
-
-/** HogQL fragment for reads of teacher_activation_step_completed. */
-export const TEACHER_ACTIVATION_ANALYTICS_EXCLUSIONS = {
-  cookielessPrefix: 'cookieless_',
-  testUserPrefixes: ANALYTICS_TEST_USER_PREFIXES,
-} as const;
-
-/**
- * Exclude cookieless captures and the two known test users from analytics
- * reads. Prefix match: those ids are stored as UUID prefixes.
- */
-export function teacherActivationAnalyticsWhere(): string {
-  const testUsers = TEACHER_ACTIVATION_ANALYTICS_EXCLUSIONS.testUserPrefixes
-    .flatMap((id) => [
-      `NOT startsWith(person_id, '${id}')`,
-      `NOT startsWith(distinct_id, '${id}')`,
-    ])
-    .join(' AND ');
-  return `NOT startsWith(distinct_id, 'cookieless_') AND ${testUsers}`;
-}
 
 export type TrialFirstSessionStatus = 'done' | 'current' | 'todo';
 

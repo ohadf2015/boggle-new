@@ -10,12 +10,6 @@
  * here is the same list a teacher would pick in Lesson Builder.
  */
 import type { Language, VocabularyWord } from '@/lib/supabase/education/types';
-import { WORDCRAFT_FOCUS } from './wordcraftAssignment';
-import {
-  createLessonAndAssign,
-  type CreateLessonFn,
-  type CreateLessonAndAssignResult,
-} from './createLessonWithAssignment';
 
 export const FIRST_ASSIGNMENT_DUE_IN_DAYS = 1;
 
@@ -180,47 +174,4 @@ export function dueDateIso(daysFromNow: number, now = new Date()): string {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
-}
-
-/**
- * Packs for this classroom language. English is the fallback so a language
- * without packs still has a one-tap path (never an empty grid).
- */
-export function firstAssignmentTemplatesFor(language: Language): FirstAssignmentTemplate[] {
-  const match = FIRST_ASSIGNMENT_TEMPLATES.filter((t) => t.language === language);
-  if (match.length > 0) return match;
-  return FIRST_ASSIGNMENT_TEMPLATES.filter((t) => t.language === 'en');
-}
-
-export async function assignFirstAssignmentTemplate({
-  template,
-  classroomId,
-  teacherId,
-  lessonName,
-  lessonDescription,
-  createLesson,
-  now,
-}: {
-  template: FirstAssignmentTemplate;
-  classroomId: string;
-  teacherId: string;
-  lessonName: string;
-  lessonDescription?: string;
-  createLesson: CreateLessonFn;
-  now?: Date;
-}): Promise<CreateLessonAndAssignResult> {
-  return createLessonAndAssign({
-    lesson: {
-      name: lessonName,
-      description: lessonDescription,
-      language: template.language,
-      words: template.words,
-      classroomId,
-      isPublic: false,
-    },
-    teacherId,
-    createLesson,
-    dueDate: dueDateIso(FIRST_ASSIGNMENT_DUE_IN_DAYS, now),
-    practiceFocus: WORDCRAFT_FOCUS,
-  });
 }

@@ -94,7 +94,7 @@ export async function getDailyChallengePushRecipients(): Promise<DailyPushRecipi
       .eq('puzzle_date', today)
       .in('player_id', userIds),
     supabase
-      .from('daily_word_hunt_attempts')
+      .from('daily_main_plays')
       .select('player_id')
       .eq('puzzle_date', today)
       .in('player_id', userIds),
@@ -217,7 +217,7 @@ export async function getSmartDailyChallengePushRecipients(
       .eq('puzzle_date', today)
       .in('player_id', userIds),
     supabase
-      .from('daily_word_hunt_attempts')
+      .from('daily_main_plays')
       .select('player_id')
       .eq('puzzle_date', today)
       .in('player_id', userIds),
@@ -321,23 +321,6 @@ export async function getSmartDailyChallengePushRecipients(
   }
 
   return recipients;
-}
-
-/**
- * Single-user mark — kept for callers outside the hourly cron. The cron
- * itself MUST use {@link markDailyPushSentBatch} to avoid an N+1 fan-out
- * that previously saturated the Supabase semaphore (Sentry 136).
- */
-export async function markDailyPushSent(userId: string): Promise<void> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) return;
-  const { error } = await supabase
-    .from('profiles')
-    .update({ last_daily_push_sent_at: new Date().toISOString() })
-    .eq('id', userId);
-  if (error) {
-    logger.error?.('PUSH_REMINDER', `mark sent failed for ${userId}: ${error.message}`);
-  }
 }
 
 /**

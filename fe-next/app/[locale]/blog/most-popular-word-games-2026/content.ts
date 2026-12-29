@@ -75,7 +75,9 @@ Why did it hit? Because it's argument fuel. Wordle is solitary. Connections is t
 
 **Squaredle** took a different approach — a Boggle-style 4×4 grid where you trace adjacent letters to find every word hidden in the board. No single answer, no limited guesses; just you versus the grid, hunting for the long words that score big.
 
-The lesson here is subtle but important: there is real, durable demand for *depth*. Not everyone wants a 30-second puzzle. A meaningful slice of players wants a grid they can really chew on.`,
+The lesson here is subtle but important: there is real, durable demand for *depth*. Not everyone wants a 30-second puzzle. A meaningful slice of players wants a grid they can really chew on.
+
+A word wheel scratches the same itch with fewer letters. In LexiClash's [Daily Word Wheel](/en/daily-word-wheel) everyone gets the same wheel at midnight UTC, and every word has to use the letter in the middle.`,
         image: { src: '/images/blog/brain-training-words.jpg', alt: 'A dense letter grid puzzle illustration' },
       },
       {
@@ -87,6 +89,14 @@ Words With Friends — now under Take-Two Interactive — had passed 200 million
 It plays a completely different game from Wordle, literally and strategically. It's asynchronous, it's tile-based, and the whole point is *who* you're playing — your mum, your college roommate, that one friend who takes four days per turn. Wordle is a ritual. Words With Friends is a relationship.
 
 That distinction matters, because it's the gap a lot of newer games are racing to fill: the daily puzzle gives you the habit, but the multiplayer game gives you the people.`,
+      },
+      {
+        title: 'New word games to play online in 2026, alone or with friends',
+        content: `The big newcomer came from the New York Times again. [Crossplay launched on January 21](https://www.editorandpublisher.com/stories/new-york-times-games-introduces-first-2-player-word-game-crossplay,259792) as the paper's first two-player game. You take turns laying letter tiles on a shared board, Scrabble style. It lives in its own free app for iOS and Android, so it isn't one you open in a browser tab.
+
+Josh Wardle came back too. [Parseword arrived in March](https://wordfinder.yourdictionary.com/blog/parseword-the-new-logic-bender-from-the-mind-behind-wordle) and teaches you cryptic crossword clues, one puzzle at a time. It's free in the browser and you don't need an account, but you play it alone.
+
+For playing in the browser at the same moment as your friends, there's LexiClash, which is the one I build, so weigh that accordingly. In Classic, everyone in the room hunts for words on the same letter grid at the same time. A round in a new room lasts one minute unless the host changes it. There's no download and no sign-up: open a room, send the link, and wait for people to show up. More on that in [online word games with friends](/en/online-word-games-with-friends).`,
       },
       {
         title: 'Why do word games explode? The same four forces, every time.',

@@ -1,5 +1,5 @@
 import { vi, type Mock, type MockInstance } from 'vitest';
-import { classifyWordSync, categorizeWord, CATEGORIES } from '../wordCategorizer';
+import { classifyWordSync, CATEGORIES } from '../wordCategorizer';
 
 // Mock Redis to avoid connection in tests
 vi.mock('../../cache/redisCache', () => ({
@@ -75,14 +75,6 @@ describe('wordCategorizer', () => {
     it('falls back to English seeds for transliterated words', () => {
       // "fish" is English but might appear in non-EN dictionaries
       expect(classifyWordSync('fish', 'sv')).toBe('animals');
-    });
-  });
-
-  describe('categorizeWord (async)', () => {
-    it('returns same results as sync when Redis unavailable', async () => {
-      expect(await categorizeWord('cat', 'en')).toBe('animals');
-      expect(await categorizeWord('xyz', 'en')).toBeNull();
-      expect(await categorizeWord('חתול', 'he')).toBe('animals');
     });
   });
 

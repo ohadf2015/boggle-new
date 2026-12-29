@@ -14,7 +14,6 @@
  * translation modules in all six locales rather than against a mock.
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import { en } from '@/translations/en';
@@ -107,29 +106,3 @@ describe('education achievement copy', () => {
   }
 });
 
-describe('AchievementGrid', () => {
-  it('labels the Progress tab with a word, not the {{current}}/{{next}} count format', async () => {
-    const { AchievementGrid } = await import('@/components/education/achievements/AchievementGrid');
-    render(
-      <AchievementGrid
-        studentId="s1"
-        achievements={{
-          first_lesson: {
-            count: 1,
-            category: 'progress',
-            icon: '📚',
-            nameKey: 'achievements.first_lesson.name',
-            descriptionKey: 'achievements.first_lesson.description',
-            isSecret: false,
-          },
-        }}
-      />,
-    );
-
-    const tabs = screen.getAllByRole('button').map((b) => b.textContent ?? '');
-    expect(tabs.join('|')).not.toMatch(/[{}]/);
-    expect(tabs).toContain(en.education.achievements.categories.progress);
-    // …and the card itself shows the name, never the key.
-    expect(screen.getByText(en.achievements.first_lesson.name)).toBeInTheDocument();
-  });
-});

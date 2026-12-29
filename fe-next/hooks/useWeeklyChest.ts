@@ -232,6 +232,9 @@ function fetchWeeklyChestStatus(force: boolean): Promise<typeof DEFAULTS | null>
   return inflightStatus
 }
 
+/** Shares an in-flight request. For a new account, the server carries its guest days over before answering. */
+export const refreshWeeklyChestStatus = () => fetchWeeklyChestStatus(false);
+
 export function useWeeklyChest(): WeeklyChestState {
   const { isAuthenticated, loading: authLoading } = useAuth()
   const [loading, setLoading] = useState(true)

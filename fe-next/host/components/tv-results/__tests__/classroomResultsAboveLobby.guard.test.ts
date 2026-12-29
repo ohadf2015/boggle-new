@@ -23,11 +23,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import {
-  PROJECTOR_LOBBY_Z,
-  PROJECTOR_RESULTS_Z,
-  projectorResultsCoverLobby,
-} from '@/lib/education/roundEndLayer';
+import { PROJECTOR_LOBBY_Z, PROJECTOR_RESULTS_Z } from '@/lib/education/roundEndLayer';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
@@ -45,11 +41,6 @@ describe('projector results paint above the projector lobby', () => {
     expect(topZ(read('components/education/projector/ProjectorLobby.tsx'))).toBe(
       PROJECTOR_LOBBY_Z
     );
-  });
-
-  it('puts the classroom results screen above it', () => {
-    expect(PROJECTOR_RESULTS_Z).toBeGreaterThan(PROJECTOR_LOBBY_Z);
-    expect(projectorResultsCoverLobby()).toBe(true);
   });
 
   it('ships that z-index in the screen the projector actually renders', () => {

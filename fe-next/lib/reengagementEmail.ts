@@ -62,28 +62,9 @@ export const COUNTRY_TO_LANGUAGE: Record<string, string> = {
  * this one constant — that single chokepoint is what stops a future table
  * rename from silently starving the recipient pool again.
  */
-const DAILY_ATTEMPT_TABLES = ['daily_word_hunt_attempts', 'daily_word_wheel_attempts'] as const;
+const DAILY_ATTEMPT_TABLES = ['daily_main_plays', 'daily_word_wheel_attempts'] as const;
 
 type DailySupabase = NonNullable<ReturnType<typeof getSupabaseAdmin>>;
-
-/** True if the player has a daily attempt on/after `puzzleDateCutoff` (YYYY-MM-DD) in either live daily mode. */
-async function hasDailyAttemptSince(
-  supabase: DailySupabase,
-  playerId: string,
-  puzzleDateCutoff: string,
-): Promise<boolean> {
-  for (const table of DAILY_ATTEMPT_TABLES) {
-    const { data } = await supabase
-      .from(table)
-      .select('id')
-      .eq('player_id', playerId)
-      .gte('puzzle_date', puzzleDateCutoff)
-      .limit(1)
-      .maybeSingle();
-    if (data) return true;
-  }
-  return false;
-}
 
 /** Most recent daily attempt across both live modes, or null. */
 async function getMostRecentDailyAttempt(
@@ -383,10 +364,6 @@ export async function runReengagementEmailBatch(): Promise<{
 
   return { sent, failed, total: recipients.length };
 }
-
-// ==========================================
-// Send Functions
-// ==========================================
 
 // ==========================================
 // Enrichment Queries

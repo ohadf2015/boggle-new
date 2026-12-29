@@ -17,6 +17,8 @@ const view = (daily: Partial<DailyView>) => ({
 const api = () => ({ act: vi.fn(async () => ({ ok: true })), clock: () => 0, onFx: () => () => {} }) as unknown as RoomApi;
 const show = (daily: Partial<DailyView>, room = api()) => { render(<DailyPanel view={view(daily)} room={room} locale="en" onDress={() => {}} />); return room; };
 
+vi.mock('../hud/DayNext', () => ({ DayNext: () => <p>the rest of the day</p> }));
+
 afterEach(() => { cleanup(); localStorage.clear(); window.history.replaceState(null, '', '/'); });
 
 describe('the daily on screen', () => {
@@ -33,13 +35,35 @@ describe('the daily on screen', () => {
     expect((screen.getByRole('button', { name: /^Start/ }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('shows my place after my try, and offers the other game instead of another try', () => {
+  it('shows my place after my try, and leads on with the day instead of another try', () => {
     show({ mine: { score: 80, wave: 4, place: 2 }, of: 9, top: [row('Dan', 90, 1), row('Noa', 80, 2, true)] });
     expect(screen.queryByRole('button', { name: /^Start/ })).toBeNull();
     expect(screen.getByText('/9')).toBeTruthy();
     expect(screen.getAllByRole('listitem').map((li) => li.dataset.me)).toEqual([undefined, 'true']);
-    expect(screen.getByRole('link', { name: 'Daily Rarest Word' }).getAttribute('href')).toBe('/en/v2?daily=rarest');
+    expect(screen.getByText('the rest of the day')).toBeTruthy();
     expect(doneDaily(DAY)).toEqual(['run']);
+  });
+
+  it('offers the other daily game after Rarest Word, with Blast Run by its daily name', () => {
+    show({ game: 'rarest', mine: { score: 80, place: 2 }, of: 9 });
+    expect(screen.getByRole('link', { name: 'Blast 3D' }).getAttribute('href')).toBe('/en/v2?daily=run');
+    expect(screen.queryByText('the rest of the day')).toBeNull();
+  });
+
+  it('says so when today is the best of the week', () => {
+    localStorage.setItem('lexiclash-v2-week', JSON.stringify({ '2026-12-23': 60 }));
+    show({ mine: { score: 80, wave: 4, place: 2 }, of: 9 });
+    expect(screen.getByText('Your best this week')).toBeTruthy();
+  });
+
+  it('shows the climb with its stars, also for a day that was longer', () => {
+    show({ mine: { score: 80, wave: 3, waves: 6, stars: [3, 2], place: 2 }, of: 9 });
+    expect(screen.getByRole('img', { name: 'Wave 3 of 6' }).querySelectorAll('[data-state="done"]')).toHaveLength(2);
+    expect(screen.getByText(/5 of 18 stars/)).toBeTruthy();
+    cleanup();
+    show({ mine: { score: 80, wave: 8, place: 2 }, of: 9 });
+    expect(screen.getByText(/Wave 8 of 9/)).toBeTruthy();
+    expect(screen.queryByText(/stars/)).toBeNull();
   });
 
   it('says so when the scores cannot be reached, without inventing a place', () => {

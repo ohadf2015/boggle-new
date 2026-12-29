@@ -31,6 +31,13 @@ vi.mock('framer-motion', () => {
 
 const t = (key: string) => key;
 
+it('the rule line reads at 16px on a phone, for host and joiner', () => {
+  const { rerender } = render(<BattleModeCard selectedGameMode="classic" t={t} />);
+  expect(screen.getByText('gameModes.classic.description')).toHaveClass('max-[719px]:text-base');
+  rerender(<BattleModeCard readOnly selectedGameMode="classic" t={t} />);
+  expect(screen.getByText('gameModes.classic.description')).toHaveClass('max-[719px]:text-base');
+});
+
 describe('BattleModeCard — Blast visibility', () => {
   // Blast is offered to ALL players now (gate removed after MP-blast parity —
   // BattleModeCard.tsx). These assert the public contract; isAdmin no longer

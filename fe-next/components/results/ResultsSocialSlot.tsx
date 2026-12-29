@@ -34,8 +34,6 @@ export interface ResultsSocialSlotProps {
   xp?: ResultsXp | null;
   /** Hold the public-name prompt back on this screen (MP: a guest's first game). */
   holdNamePrompt?: boolean;
-  /** The screen has its own primary action: the guest save button stays secondary. */
-  quietSignIn?: boolean;
   /** Hold the guest "sign in to keep your XP" card back on this screen. */
   holdGuestSave?: boolean;
   /** False drops the world-record chip. */
@@ -43,7 +41,7 @@ export interface ResultsSocialSlotProps {
 }
 
 /** The one social block every results screen mounts: name prompt, new record, rival, next unlock. */
-export function ResultsSocialSlot({ mode, score, rivalScore, opponentUserIds, previousBest, subMode, date, rival: given, onRematch, xp, holdNamePrompt = false, holdGuestSave = false, quietSignIn = false, worldRecord = true }: ResultsSocialSlotProps) {
+export function ResultsSocialSlot({ mode, score, rivalScore, opponentUserIds, previousBest, subMode, date, rival: given, onRematch, xp, holdNamePrompt = false, holdGuestSave = false, worldRecord = true }: ResultsSocialSlotProps) {
   const { loading, isAuthenticated } = useAuth();
   const { language } = useLanguage();
   const [fetched, setFetched] = useState<RivalSummary | null>(null);
@@ -85,7 +83,7 @@ export function ResultsSocialSlot({ mode, score, rivalScore, opponentUserIds, pr
       {worldRecord && mode !== 'edu' && <WorldRecordChip mode={mode} subMode={subMode} score={score} />}
       {rival && <RivalCard rival={rival} mode={mode} onRematch={onRematch} />}
       {!holdNamePrompt && <PublicNamePrompt mode={mode} />}
-      <NextUnlockTeaser mode={mode} xp={xp} holdGuestSave={holdGuestSave} quietSignIn={quietSignIn} />
+      <NextUnlockTeaser mode={mode} xp={xp} holdGuestSave={holdGuestSave} />
     </div>
   );
 }

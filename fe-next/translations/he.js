@@ -1035,7 +1035,6 @@ const he = {
     "lesson": {
       "create": "יצירת רשימת מילים",
       "mixedWarning": "הרשימות האלה בשפות שונות. אותיות הלוח: {language}.",
-      "classMismatch": "שפת הכיתה: {classLanguage}. אותיות הלוח: {language}.",
       "switched": "השפה עכשיו: {language}. כל משחק הוא בשפה אחת, אז הרשימות האחרות בוטלו.",
       "pager": "עמודי רשימות המילים",
       "searchLabel": "חיפוש ברשימות מילים",
@@ -1817,8 +1816,7 @@ const he = {
         "notYet": "עוד לא שיחק/ה",
         "played": "שיחק/ה"
       },
-      "openReport": "פתיחת דוח הכיתה",
-      "moreInReport": "עוד {count} בדוח הכיתה"
+      "openReport": "פתיחת דוח הכיתה"
     },
     "pack": {
       "noStudents": "קישורים להורים דורשים תלמידים. שתפו את קוד הכיתה; כשתלמידים יצטרפו, הקישורים שלהם ייווצרו כאן."
@@ -2150,8 +2148,7 @@ const he = {
     "scrollNext": "עוד משחקים",
     "needsMeanings": "ברשימה הזו אין הגדרות לשאול עליהן. הוסיפו הגדרות או בחרו משחק לוח.",
     "noQuizWords": "ברשימה הזו אין מילים שאפשר להפוך לשאלות חידון. בחרו רשימה אחרת או שחקו קלאסי.",
-    "playClassicInstead": "שחקו קלאסי במקום",
-    "trySomethingNew": "נסו משהו חדש: {{mode}}"
+    "playClassicInstead": "שחקו קלאסי במקום"
   },
   // @eg2Modes:end
   // @eduLibrary:start
@@ -2368,15 +2365,13 @@ const he = {
     "teacher": {
       "classesTitle": "הכיתות שלכם",
       "hqTitle": "דף הבית של המורה",
-      "classActions": "פעולות לכיתה",
-      "orTypeCode": "או פתחו את הקישור והקלידו את הקוד"
+      "classActions": "פעולות לכיתה"
     },
     "hq": {
       "startTitle": "התחלת משחק",
       "pickGame": "בחירת משחק",
       "getStudentsIn": "הכניסו את התלמידים",
       "classCode": "קוד הכיתה",
-      "showQr": "הצגת קוד QR",
       "qr": "QR",
       "qrLabel": "קוד QR להצטרפות",
       "scanToJoin": "סרקו להצטרפות",
@@ -2401,15 +2396,12 @@ const he = {
         "wordcraftBlurb": "הרכיבו מילי שיעור ונצחו את הכיתה"
       },
       "noClassTitle": "צרו כיתה וקבלו קוד תוך 5 שניות",
-      "createClassCta": "יצירת הכיתה שלי",
       "codeReady": "פתוח להצטרפות",
       "firstAssignmentTitle": "צרו את המטלה הראשונה",
       "firstAssignmentBody": "התלמידים כבר בפנים. שלחו מטלה כדי שיתרגלו עוד לפני השיעור הבא.",
-      "firstAssignmentCta": "צרו מטלה ראשונה",
       "startLiveTitle": "הפעילו שיעור חי",
       "startLiveBody": "המטלה כבר יצאה. התחילו משחק חי כדי שהכיתה תשחק ביחד.",
       "copyJoinCode": "העתיקו קישור הצטרפות",
-      "joinCodeCopied": "קישור ההצטרפות הועתק",
       "endedCodeTries": "תלמידים שניסו להצטרף אחרי שהמשחק הסתיים: {count}.",
       "endedCodeTriesOne": "תלמיד אחד ניסה להצטרף אחרי שהמשחק הסתיים.",
       "lateJoinProLine": "עם פרו למורים אפשר לתת להם משימה שישחקו בזמן שלהם.",
@@ -2576,7 +2568,6 @@ const he = {
     },
     "classes": {
       "pagerLabel": "עמודי כיתות",
-      "prevPage": "הכיתות הקודמות",
       "pageOf": "{{page}} מתוך {{pages}}",
       "nextPage": "עוד כיתות",
       "proUnlocks": "עם Pro: ניתוח נתוני הכיתה + דוחות להדפסה",
@@ -2613,8 +2604,6 @@ const he = {
       "editAvatar": "החלפת אווטאר",
       "forTeacher": "מחכים לאות הפתיחה מהמורה",
       "inClass": "בכיתה",
-      "classmateHere": "מהכיתה כבר כאן",
-      "classmatesHere": "מהכיתה כבר כאן",
       "firstIn": "הגעתם ראשונים! החברים לכיתה יופיעו כאן."
     },
     "pages": {
@@ -2635,7 +2624,6 @@ const he = {
       "awardsEmptyTitle": "עוד אין פרסים",
       "awardsEmptyBody": "סיימו את השיעור הראשון, והפרס הראשון יחכה כאן.",
       "awardsEmptyCta": "לשחק שיעור",
-      "firstAward": "סיימו שיעור כדי לזכות בפרס הראשון",
       "awardsEarned": "הושגו: {earned}/{total}",
       "awardsWon": "הישגים שהשגת",
       "awardsOfTotal": "מתוך {total}",
@@ -2729,15 +2717,10 @@ const he = {
       "boardAll": "לכל {n} השחקנים",
       "profileAria": "הפרופיל שלכם"
     },
-    "chipDaily": "חידת היום",
-    "chipStreak": "רצף של {n} ימים",
-    "dailyNoStreak": "מתחילים רצף היום",
-    "friendsJoin": "הצטרפות עם קוד",
     "crew": {
       "title": "החבר'ה שלך",
       "eyebrow": "חברים",
       "line": "אפשר להצטרף למשחק, להזמין או לשלוח פינג.",
-      "seeMore": "עוד {count}",
       "inLobby": "בלובי",
       "playingNow": "במשחק עכשיו",
       "seen": "{when}",
@@ -2749,8 +2732,6 @@ const he = {
       "invite": "הזמנה",
       "retry": "לנסות שוב",
       "error": "לא הצלחנו לטעון את החבר'ה שלך.",
-      "wantsToBeFriends": "{name} רוצה להיות חברים",
-      "moreRequests": "עוד {count} בקשות",
       "empty": "עדיין אין חברים. שחקו משחק והוסיפו את מי שפגשתם.",
       "allFriends": "כל החברים"
     },
@@ -2888,7 +2869,6 @@ const he = {
         "copied": "הועתק",
         "startGame": "התחילו משחק כיתתי",
         "openClassroom": "לכיתה",
-        "simpleLine": "הכיתות, המשחקים והדוחות שלכם במקום אחד.",
         "studentTitle": "הכיתה שלי",
         "openMyClass": "לכיתה שלי"
       }
@@ -3112,13 +3092,11 @@ const he = {
       "newRule": "חוק חדש",
       "chapterTag": "פרק {world}",
       "chapterGo": "יוצאים לדרך",
-      "worldNewRule": "חדש בעולם הזה",
       "threat": "רמת סכנה {threat} מתוך 5",
       "goalScore": "צברו לפחות",
       "goalHunt": "מילים למצוא",
       "goalDamage": "נזק לגרום",
       "secondsShort": "{seconds} שנ׳",
-      "eliteName": "עילית {world}",
       "pathLabel": "שלב {level} מתוך {total}",
       "demoLetters": "שלמכבגדהו",
       "huntTitle": "מילים נסתרות",
@@ -3135,7 +3113,6 @@ const he = {
       "bombDefused": "נוטרל!",
       "bombDefusedCount": "{count} נוטרלו",
       "youAreHere": "אתם כאן",
-      "pathCleared": "עברתם בריצה הזאת",
       "rampTitle": "רמת קושי",
       "worldRoute": "שלבים: {kinds}"
     },
@@ -3312,7 +3289,6 @@ const he = {
       "take": "לוקחים",
       "currentRun": "ריצה פעילה",
       "runStep": "שלב {step} מתוך {total}",
-      "continueRun": "ממשיכים",
       "levelUp": "עליתם שלב!",
       "levelUpCleared": "שלב {step} מתוך {total} הושלם",
       "levelUpNext": "שלב {next} נפתח",
@@ -3322,10 +3298,6 @@ const he = {
       "showMoreRelics": "הצגת עוד {n} שרידים",
       "earnedThisRun": "הרווחתם {n} נקודות בריצה הזו",
       "thisRun": "בריצה הזאת",
-      "thisLevel": "בשלב הזה",
-      "stackAlone": "לבד",
-      "stackCombined": "עם השרידים שלך",
-      "stackPerLevel": "נק׳ לשלב, לפי המילים בריצה הזאת",
       "contribAria": "{name}: ‎+{n} נקודות בשלב הזה",
       "value": {
         "label": "בריצה הזו",
@@ -3383,9 +3355,7 @@ const he = {
     "incoming": "התקפה בדרך!",
     "deflect": "הדפו!",
     "huntGoal": "מצאו מילים נסתרות: {count} · נמצאו {found}",
-    "chainGoal": "המילה הבאה מתחילה ב־{letter}",
     "eliteLevel": "קרב עילית",
-    "eliteGoal": "הנחיתו {hp} נזק תוך {seconds} שניות. הוא מחזיר מכות!",
     "runOver": "הריצה נגמרה. העולם מתחיל מחדש.",
     "offerHeal": "ריפוי {amount} חיים",
     "offerGold": "+{amount} זהב",
@@ -3445,12 +3415,9 @@ const he = {
       "bullet1": "קרבות שהולכים ונהיים קשים יותר",
       "bullet2": "פתחו עיצובי עולם נדירים ושרידים חזקים",
       "bullet3": "קחו את מקומכם בלוח המובילים",
-      "playBattle": "שחקו קרב חינם",
       "signIn": "התחברו כדי לשחק",
       "back": "חזרה",
-      "backToGate": "חזרה לבחירת קרב",
       "demoLabel": "קרב חינם",
-      "demoResult": "הקרב הסתיים",
       "demoWon": "ניצחתם!",
       "demoLost": "הפסדתם!",
       "demoScore": "ניקוד: {score}",
@@ -3461,7 +3428,6 @@ const he = {
     "start": "מתחילים",
     "fight": "להילחם!",
     "goal": "צברו {score} נקודות ב-{seconds} שניות כדי לקבל כוכב ראשון.",
-    "bossGoal": "הורידו {hp} נקודות חיים ב-{seconds} שניות. כל מילה פוגעת. היזהרו מאריחים קפואים.",
     "worldLevel": "עולם {world} · שלב {level}",
     "bossLevel": "קרב בוס",
     "saving": "סופרים את המילים…",
@@ -3513,7 +3479,6 @@ const he = {
       "streakRun": "{count} ברצף! תמשיכו ככה",
       "timeUp": "נגמר הזמן! התשובה כבר מגיעה",
       "speedTip": "תשובה מהירה שווה יותר נקודות",
-      "keepStreak": "אל תשברו את הרצף",
       "youPicked": "בחרת {word}",
       "startStreak": "התחילו רצף"
     },
@@ -3654,8 +3619,6 @@ const he = {
     "pro_2": "כיתות ללא הגבלה",
     "pro_3": "מצבי משחק מתקדמים + מילים משלכם",
     "pro_4": "דוחות התקדמות וניתוח נתונים לתלמידים",
-    "current_plan": "התוכנית הנוכחית",
-    "sign_up_free": "הרשמה חינם",
     "subscribe": "הצטרפו עכשיו",
     "error": "משהו השתבש. נסו שוב."
   },
@@ -3874,8 +3837,6 @@ const he = {
     "badge": "אלכימיית מילים",
     "title": "אלכימיית מילים",
     "instructions": "הפכו מילה אחת לבאה אחריה לפי כל רמז.",
-    "puzzleProgress": "חידה {n} מתוך {total}",
-    "stepProgress": "שלב {n} מתוך {total}",
     "inputPlaceholder": "הקישו על האותיות למטה",
     "backspace": "מחיקת אות",
     "hintLabel": "רמז:",
@@ -3883,10 +3844,8 @@ const he = {
     "next": "חידה הבאה",
     "restart": "מהתחלה",
     "wonTitle": "החידה נפתרה!",
-    "wonSubtitle": "שרשרת יפה. עוד אחת?",
     "adminOnly": "אלכימיית מילים זמינה לאדמינים בלבד.",
     "streak": "{n} ברצף",
-    "streakNewPB": "שיא אישי: {n} ברצף! ⚗️",
     "ops": {
       "synonym": "מילה נרדפת",
       "anagram": "אנגרמה",
@@ -3901,21 +3860,13 @@ const he = {
       "p5s1": "מהיר, במילה אחת.",
       "p6s1": "קרבה משפחתית, לא בשמיים."
     },
-    "wildcardFound": "אבן הפילוסוף!",
-    "wildcardSkip": "שלב אחד עבר טרנסמוטציה. קסם קורה",
     "heat": {
       "label": "חום",
-      "rush": "פריצת חום!",
-      "rushAria": "מד החום מלא. המילה הנכונה הבאה מזכה בבונוס"
+      "rush": "פריצת חום!"
     },
     "share": {
       "copy": "העתקו תוצאה",
-      "copied": "הועתק!",
-      "emojiRowAria": "סיכום אמוג׳י של המשחק שלך",
-      "captionPerfect": "טרנסמוטציה ללא דופי! 🧪",
-      "captionWild": "הקטליזטור הציל! 🔮",
-      "captionGood": "כימיה טובה! 🌡️",
-      "captionHard": "היסודות התנגדו היום 😅"
+      "copied": "הועתק!"
     }
   },
   "gameFeedback": {"note":{"badPrompt": "מה הפריע?", "greatPrompt": "מה הכי אהבתם?", "placeholder": "לא חובה. שורה אחת מספיקה", "send": "שליחה", "skip": "דילוג", "sent": "תודה! אנחנו קוראים כל הערה.", "failed": "השליחה לא הצליחה. נסו שוב מאוחר יותר."},"clarity":{"prompt": "היה ברור איך משחקים?", "yes": "כן", "no": "לא ממש", "notePrompt": "מה היה מבלבל?"},"teacher":{"prompt": "איך עבר השיעור האחרון?", "notePrompt": "מה יהפוך את לקסי קלאש לטוב יותר בשביל הכיתה שלכם?"},
@@ -5152,7 +5103,6 @@ const he = {
     "chat": "צ'אט",
     "showAll": "הצג הכל",
     "claim": "קבלו",
-    "looksGood": "נראה טוב",
     "verified": "מאומת",
     "home": "בית",
     "playAgain": "שחקו שוב",
@@ -5171,7 +5121,6 @@ const he = {
     "connected": "מחובר/ת",
     "playerDisconnected": "מנותק/ת",
     "playerAFK": "לא פעיל/ה",
-    "playerIdle": "לא פעיל",
     "playerReconnecting": "מתחבר מחדש...",
     "left": "נותרו",
     "optional": "אופציונלי",
@@ -5192,7 +5141,6 @@ const he = {
     "preparingGame": "מכין את המשחק...",
     "joinedGame": "בפנים!",
     "newGameReady": "סיבוב מתחיל!",
-    "lightMode": "מצב בהיר",
     "darkMode": "מצב כהה",
     "goToHome": "LexiClash - חזרה לדף הבית",
     "toClose": "לסגירה",
@@ -5212,7 +5160,6 @@ const he = {
     "words": "מילים",
     "wordsFound": "מילים",
     "you": "אתם",
-    "quickRematch": "עוד סיבוב",
     "attempts": "ניסיונות",
     "share": "שיתוף",
     "bot": "בוט",
@@ -5229,14 +5176,11 @@ const he = {
     "hideAdvanced": "הסתר מתקדם",
     "advancedSettings": "עוד אפשרויות",
     "settings": "הגדרות",
-    "tapToDismiss": "הקישו לסגירה",
     "tapToClose": "הקישו להמשיך",
     "tapToContinue": "הקישו להמשיך",
     "copied": "הועתק!",
     "copy": "העתק",
     "noData": "עדיין ריק פה",
-    "rotateLandscape": "סובבו את הטלפון",
-    "dontShowAgain": "הבנתי",
     "rank": "דירוג",
     "menu": "תפריט",
     "showPreview": "הצג תצוגה מקדימה",
@@ -5259,7 +5203,6 @@ const he = {
     "and": "ו",
     "closeMenu": "סגור תפריט",
     "openMenu": "פתח תפריט",
-    "swipeToClose": "החלק לסגירה",
     "account": "חשבון",
     "valid": "תקין",
     "invalid": "לא תקין",
@@ -5273,13 +5216,11 @@ const he = {
     "clearSearch": "נקה חיפוש",
     "opensInNewTab": "נפתח בלשונית חדשה",
     "press": "לחצו",
-    "toResume": "להמשיך",
     "delete": "מחיקה",
     "gold": "זהב",
     "copiedToClipboard": "הועתק ללוח",
     "aria": {
       "levelProgress": "התקדמות ברמה",
-      "overallProgress": "התקדמות כללית",
       "navigation": "ניווט"
     }
   },
@@ -5420,10 +5361,6 @@ const he = {
     "retry": "נסו שוב",
     "retryNow": "התחברו מחדש",
     "scoreSafe": "הניקוד שלך שמור בשרת",
-    "qualityExcellent": "חיבור מצוין",
-    "qualityGood": "חיבור טוב",
-    "qualityPoor": "חיבור איטי",
-    "qualityCritical": "חיבור איטי מאוד",
     "wordQueued": "המילה נשמרה ותישלח כשהחיבור יחזור",
     "wordsReplayed": "המילים שהמתינו נשלחו"
   },
@@ -5496,8 +5433,6 @@ const he = {
     "howToPlay": "איך לשחק",
     "swipeLetters": "החליקו על אותיות צמודות כדי לבנות מילים",
     "diagonalWorks": "גם באלכסון אפשר",
-    "liftToSubmit": "שחררו כדי לשלוח",
-    "minThreeLetters": "מינימום 3 אותיות במילה",
     "scoring": "ניקוד",
     "letters": "אותיות",
     "point": "נקודה",
@@ -5505,22 +5440,13 @@ const he = {
     "combos": "קומבו",
     "comboExplanation": "שרשרו מילים תוך 5 שניות. כל רמה מוסיפה בונוס.",
     "keyboardShortcuts": "קיצורי מקלדת",
-    "arrowKeys": "מקשי חצים",
     "navigate": "ניווט",
-    "spaceKey": "רווח",
-    "selectLetter": "בחירת אות",
-    "enterKey": "Enter",
     "submitWord": "שליחת מילה",
     "backspaceKey": "Backspace",
-    "undoLetter": "ביטול אות",
-    "escKey": "Escape",
     "clearSelection": "ניקוי בחירה",
-    "swipeDownToClose": "החליקו למטה לסגירה",
     "accessibility": "נגישות",
     "disableFireRoundLights": "כיבוי אורות סיבוב האש",
-    "disableFireRoundLightsDescription": "כיבוי האורות המהבהבים על התאים בזמן סיבוב אש",
-    "largeLetters": "אותיות גדולות",
-    "largeLettersDescription": "אותיות גדולות יותר על הלוח, לקריאה קלה יותר"
+    "largeLetters": "אותיות גדולות"
   },
   "combo": {
     "shieldUsed": "המגן הציל את הרצף!",
@@ -5572,11 +5498,8 @@ const he = {
   "bots": {
     "title": "יריבים AI",
     "removeError": "לא הצלחנו להסיר את הבוט",
-    "currentBots": "היריבים שלך:",
     "emptyState": "אין יריבים עדיין. הוסיפו בוטים להתאמן.",
-    "autoFill": "מילוי חדר",
     "autoFillDesc": "הוספת יריבי AI אוטומטית",
-    "orAddManually": "או בחרו יריבים:",
     "roomFull": "החדר מלא!",
     "autoStart": "התחלה אוטומטית ב-30 שניות",
     "startingIn": "מתחיל בעוד...",
@@ -5635,8 +5558,6 @@ const he = {
     "on": "פעיל",
     "off": "כבוי",
     "system": "מערכת",
-    "languageThemeSound": "שפה, ערכת נושא וסאונד",
-    "lightMode": "עברו למצב בהיר",
     "darkMode": "עברו למצב כהה",
     "theme": "ערכת נושא",
     "dark": "כהה",
@@ -5668,7 +5589,6 @@ const he = {
     "deleteAccountDeleting": "מוחק...",
     "deleteAccountError": "מחיקת החשבון נכשלה. נסו שוב.",
     "teacherDeleteImpactTitle": "הכיתה שלך נמחקת יחד עם החשבון",
-    "teacherDeleteImpactSummary": "{students} תלמידים ב-{classes} כיתות ו-{rounds} משחקים ששוחקו יאבדו את הגישה להתקדמות הכיתה.",
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} והדוחות שלהם יימחקו לצמיתות.",
     "teacherDeleteNoun": {
       "class": { "one": "כיתה", "other": "כיתות" },
@@ -5711,8 +5631,6 @@ const he = {
     },
     "teacherDeleteContinue": "אני עדיין רוצה למחוק את החשבון",
     "changeLanguage": "החלפת שפה",
-    "firstGamePlayingIn": "אתם משחקים ב{language}",
-    "firstGameDismiss": "הבנתי",
     "moreSettings": "הגדרות נוספות",
     "mute": "השתקה",
     "unmute": "ביטול השתקה",
@@ -5745,8 +5663,6 @@ const he = {
     "invalidTitle": "הקישור אינו זמין",
     "invalidBody": "פג תוקפו של קישור הדוח או שהוא כבר אינו תקף. בקשו מהמורה קישור חדש.",
     "footerNote": "שותף על ידי המורה של ילדכם באמצעות LexiClash. לא נדרש חשבון.",
-    "joinPrompt": "יש לילדכם קוד כיתה?",
-    "joinCta": "הצטרפות לכיתה",
     "playPrompt": "שחקו משחק מילים יחד עם הילד/ה",
     "playCta": "לחידה של היום",
     "language": "הצגה בשפה",
@@ -5904,14 +5820,6 @@ const he = {
     "timeDays": "י"
   },
   "errors": {
-    "unstableConnection": "החיבור מתנדנד - מחזירים אותך...",
-    "classroomCreateFailed": "יצירת הכיתה נכשלה. נסו שוב.",
-    "slowConnection": "חיבור איטי - עובדים על זה",
-    "sessionExpired": "הסשן הסתיים. מתחילים מחדש.",
-    "gameCodeNotExist": "הקוד לא נמצא. בדקו ונסו שוב",
-    "roomNoLongerExists": "החדר נסגר - כולם עזבו",
-    "roomClosedJoinAnother": "החדר הזה הסתיים. הצטרפו לחדר אחר למטה",
-    "roomNotFoundJoinAnother": "החדר לא נמצא, אולי הוא הסתיים. הצטרפו לחדר אחר למטה",
     "roomClosed": "החדר נסגר. אפשר לפתוח חדר חדש",
     "usernameTaken": "השם כבר תפוס. נסו שם אחר",
     "tooManyAttempts": "לאט לאט. חכו שנייה ונסו שוב",
@@ -5932,7 +5840,6 @@ const he = {
     "goHome": "הביתה",
     "failedToLoadLeaderboard": "לא הצלחנו לטעון את הטבלה",
     "failedToLoadProfile": "לא הצלחנו לטעון את הפרופיל",
-    "failedToLoadWordOfTheDay": "לא הצלחנו לטעון את מילת היום",
     "signInFailedRetry": "ההתחברות נכשלה. לנסות שוב?",
     "appleSignInIosOnly": "כניסה עם Apple זמינה רק במכשירי iPhone ו-iPad",
     "microsoftSignInUnavailable": "כניסה עם Microsoft עדיין לא זמינה כאן",
@@ -5945,36 +5852,18 @@ const he = {
     "notConnected": "לא מצליחים להגיע לשרת",
     "generic": "משהו השתבש. נסו שוב",
     "gameNotFound": "המשחק לא נמצא. בדקו את הקוד",
-    "gameCodeInUse": "הקוד הזה כבר תפוס",
     "gameNotInProgress": "המשחק עוד לא התחיל",
-    "gameAlreadyStarted": "המשחק כבר בעיצומו",
     "roomFull": "החדר מלא. נסו חדר אחר",
-    "invalidGameCode": "קוד המשחק לא תקין",
-    "gameClosed": "החדר הזה נסגר",
     "notInGame": "לא במשחק הזה",
-    "hostOnly": "רק המארח יכול לעשות את זה",
-    "alreadyInGame": "כבר במשחק",
     "kicked": "הוסרת מהמשחק",
-    "invalidUsername": "שם המשתמש לא תקין",
     "invalidWord": "לא מילה תקינה",
     "wordTooShort": "המילה קצרה מדי, צריך עוד אותיות",
     "wordNotOnBoard": "אי אפשר ליצור את המילה הזו בלוח הזה",
     "wordAlreadyFound": "כבר מצאת את זה",
     "submissionFailed": "שליחת המילה נכשלה. נסו שוב",
-    "validationFailed": "משהו לא עבד. בדקו ונסו שוב",
-    "invalidRequest": "משהו השתבש, נסו שוב",
-    "missingField": "חסר משהו, מלאו את כל השדות",
-    "ipBlocked": "יותר מדי בקשות. קחו הפסקה קצרה",
-    "authRequired": "התחברו כדי להמשיך",
-    "invalidToken": "ההתחברות לא תקינה. התחברו מחדש",
     "forbidden": "אין לך הרשאה לזה",
-    "tournamentNotFound": "טורניר לא נמצא",
-    "tournamentStarted": "הטורניר כבר התחיל",
-    "tournamentInvalidState": "אי אפשר לעשות את זה עכשיו",
     "internal": "תקלה בשרת, אנחנו על זה",
-    "serviceUnavailable": "השירות לא זמין זמנית",
     "networkError": "שגיאת רשת. ההתקדמות שלך נשמרה מקומית.",
-    "leaderboardFailed": "לא הצלחנו לטעון את לוח התוצאות. נסו לרענן",
     "resultSubmissionFailed": "לא הצלחנו לשמור את התוצאה. ההתקדמות שלך נשמרה מקומית.",
     "resetFailed": "האיפוס נכשל. נסו שוב.",
     "loadFailed": "הטעינה נכשלה. נסו שוב"
@@ -6003,7 +5892,6 @@ const he = {
   "validation": {
     "gameCodeRequired": "הזינו קוד משחק כדי להצטרף.",
     "gameCodeInvalid": "הקוד צריך להיות 6 עד 10 אותיות או ספרות.",
-    "enterGameCode": "יש קוד? הכניסו כאן",
     "usernameRequired": "צריך לבחור שם",
     "usernameTooShort": "צריך לפחות 2 תווים",
     "usernameTooLong": "עד 20 תווים",
@@ -6060,7 +5948,6 @@ const he = {
       "randomize": "הפתיעו אותי",
       "save": "שמירה",
       "cancel": "לא",
-      "buildCustom": "בנו דמות משלכם",
       "undo": "ביטול",
       "none": "דלג",
       "gender": "סוג גוף",
@@ -6103,12 +5990,8 @@ const he = {
       "locked": "חלק VIP",
       "unlock": "פתחו חלק זה",
       "watchAd": "צפו בפרסומת לניסיון 24 שעות",
-      "buyWithGold": "פתחו תמורת {price} זהב",
       "unlocked": "נפתח!",
-      "tempUnlock": "פתוח ל-24 שעות",
-      "vipBadge": "VIP",
-      "filterAll": "הכל",
-      "filterVip": "VIP בלבד"
+      "filterAll": "הכל"
     },
     "expression": {
       "happy": "שמח",
@@ -6133,9 +6016,7 @@ const he = {
     "expert": "מומחה",
     "master": "אמן",
     "hint": {
-      "length": "{length} אותיות. אתם יכולים",
-      "lengthAndStart": "{length} אותיות, מתחילה ב-{letter}",
-      "fullReveal": "הנה: {word}"
+      "length": "{length} אותיות. אתם יכולים"
     }
   },
   "joinView": {
@@ -6643,7 +6524,6 @@ const he = {
       "nowRank": "עכשיו מקום ",
       "toRank": "למקום ",
       "ptsApart": "נקודות הפרש",
-      "bothFound": "שניהם מצאו",
       "secondsLeft": "שניות נותרו!",
       "gridShuffle": "הלוח מתערבב!",
       "nLetters": "{count} אותיות!",
@@ -6656,7 +6536,6 @@ const he = {
     "modeClassic": "קלאסי",
     "modeBlast": "בלאסט",
     "modeWordHunt": "ציד מילים",
-    "moreNotifications": "+{count} עוד",
     "gap": "פער",
     "closingFast": "מתקרב מהר",
     "ptsGap": "פער של {gap} נק'",
@@ -6679,9 +6558,7 @@ const he = {
     "activityPanel": "פעילות",
     "livesRemaining": "חיים",
     "eliminated": "הודח",
-    "eliminatedBadge": "הודח",
     "playersAlive": "בחיים",
-    "playersEliminated": "הודחו",
     "targetLength": "יעד",
     "letters": "אותיות",
     "wave": "גל",
@@ -7029,11 +6906,7 @@ const he = {
     "mobileNavigation": "ניווט במובייל"
   },
   "waiting": {
-    "milestoneFirst": "ראשון בפנים!",
-    "milestoneParty": "הצוות מתאסף!",
-    "milestoneFull": "צוות מלא!",
     "waitingForPlayers": "אוספים מתמודדים...",
-    "oneMoreNeeded": "גייסו את החבר'ה!",
     "readyToStart": "מוכנים לקרב! ככל שיותר, יותר כיף",
     "fullHouse": "הזירה מלאה! יאללה קלאש!"
   },
@@ -7073,7 +6946,6 @@ const he = {
     "header": "מדריך מהיר",
     "loading": "טוען...",
     "skip": "דלגו",
-    "skipTutorial": "דלגו על המדריך",
     "letsPlay": "בואו נשחק!",
     "timingHint": "10 השניות הראשונות קובעות",
     "step1Title": "החליקו אותיות",
@@ -7091,7 +6963,6 @@ const he = {
       "autoStart": "מתחיל אוטומטית בעוד {{n}} שנ׳. הקישו על מצב כדי לבחור",
       "demoCaption": "איך משחקים",
       "freeBadge": "חינם תמיד",
-      "demoAlt": "לוח אותיות שמראה איך לחבר מילה",
       "tutorial": {
         "tag": "שלב 1 · איך משחקים",
         "heading": "החליקו",
@@ -7170,7 +7041,6 @@ const he = {
       "demoWord": "שמש",
       "demoHint": "חברו אותיות סמוכות",
       "demoSuccess": "מצוין!",
-      "demoComplete": "הבנתם! עכשיו אתם יודעים לשחק.",
       "startHere": "התחילו כאן",
       "watchMe": "תראו!",
       "demoAriaLabel": "הדגמה: {{word}}",
@@ -7188,15 +7058,12 @@ const he = {
       "label": "השם שלך",
       "placeholder": "הכניסו שם",
       "errorInvalid": "רק אותיות, מספרים ורווחים",
-      "errorTooShort": "קצר מדי, לפחות 2 תווים",
-      "errorTooLong": "ארוך מדי, עד 20 תווים",
       "characterCount": "תווים"
     },
     "profile": {
       "title": "צרו את הפרופיל שלכם",
       "subtitle": "אווטאר + שם = מוכנים לקרב",
       "deferredTitle": "לשמור את ההתקדמות?",
-      "deferredSubtitle": "הגדירו פרופיל כדי לשמור את הסטטיסטיקות.",
       "tapToCustomize": "לחצו להתאמה אישית"
     },
     "quickTips": {
@@ -7233,9 +7100,7 @@ const he = {
       "adventure": "הרפתקה"
     },
     "ftue": {
-      "swipeToConnect": "החליקו כדי לחבר אותיות",
       "playNow": "דלגו ושחקו עכשיו",
-      "findMultipleWords": "מצאו 3 מילים. החליקו לאיות.",
       "wordsFound": "{{count}}/3 מילים נמצאו",
       "amazing": "מדהים!",
       "keepGoing": "קומבו!",
@@ -7258,15 +7123,11 @@ const he = {
       "joinFriendsGame": "הצטרפו למשחק של חבר",
       "joinFriendsGameDesc": "קפצו למשחק חי עם חברים.",
       "friendIsWaiting": "החבר שלכם מחכה!",
-      "pickNameAndJoin": "בחרו שם והצטרפו למשחק",
-      "homePage": "גלו את כל המצבים",
       "homePageDesc": "הרפתקה, מרובה משתתפים ועוד.",
-      "moreModesUnlock": "עוד מצבים ייפתחו ככל שתשחקו",
       "skip": "דלג",
       "letsGo": "יאללה, מתחילים!",
       "chooseLanguage": "בחרו שפה",
       "letsPlay": "בואו נשחק",
-      "whereToStart": "מאיפה מתחילים?",
       "google": {
         "headline": "שמרו את הדמות שלכם לתמיד",
         "subtext": "הירשמו כדי לשמור את האווטאר, השם והרצף שלכם בכל מכשיר.",
@@ -7274,16 +7135,10 @@ const he = {
         "reassure": "לוקח שתי שניות, בלי ספאם."
       },
       "v2": {
-        "rewardsEarned": "פרסים שצברת",
         "goldReward": "+{{gold}} זהב",
         "goldEarned": "זהב שהרווחת",
         "streak": "רצף",
-        "streakStarted": "יום 1 ברצף",
         "achievementUnlocked": "מילים ראשונות",
-        "tomorrowBonus": "חזרו מחר לבונוס +50",
-        "scoreFooter": "{{score}} נק׳",
-        "claimAndPlay": "קחו ושחקו",
-        "skipForNow": "אולי אחר כך",
         "titles": {
           "wordling": "מילונאי",
           "wordHunter": "צייד מילים!",
@@ -7319,8 +7174,7 @@ const he = {
       "celebrate": "יופי! מצטרפים ל-{hostName}…"
     },
     "practice": {
-      "banner": "{hostName} מחכה ב-{code}",
-      "dismissAria": "סגירת ההזמנה"
+      "banner": "{hostName} מחכה ב-{code}"
     },
     "toast": {
       "expired": "ההזמנה פגה",
@@ -7345,9 +7199,7 @@ const he = {
   },
   "lateJoiner": {
     "welcomeTitle": "המשחק כבר בעיצומו!",
-    "welcomeMessage": "קפצתם לאמצע הפעולה. בקצרה:",
     "timeRemaining": "נשאר",
-    "currentLeaders": "מי מוביל",
     "quickTip1": "החליקו אותיות לבניית מילים",
     "quickTip2": "שחררו לשליחה",
     "quickTip3": "מילים ארוכות = יותר נקודות",
@@ -7760,7 +7612,6 @@ const he = {
     "letsGo": "יאללה!",
     "challengeBots": "אתגרו בוטים",
     "challengeBotsDesc": "חושבים שתנצחו את המכונות?",
-    "challengeBotsAgain": "שחקו שוב!",
     "challengeBotsAgainDesc": "התחילו משחק חדש עם בוטים",
     "tryDailyChallenge": "נסו אתגר יומי",
     "tryDailyChallengeDesc": "אותו פאזל לכולם. איפה אתם בדירוג?",
@@ -7803,7 +7654,6 @@ const he = {
   "practiceResults": {
     "playAgain": "שחקו שוב",
     "goHome": "חזרה לדף הבית",
-    "orTrySomethingNew": "או נסו משהו חדש",
     "wordsFound": "מצאתם {count} מילים",
     "tryDaily": "אתגר יומי",
     "tryDailyDesc": "אותו פאזל, כולם מתחרים",
@@ -7839,18 +7689,11 @@ const he = {
     "skip": "לראות תוצאות"
   },
   "almostFound": {
-    "title": "כמעט מצאתם...",
-    "matchPercent": "{percent}% התאמה",
-    "wouldHaveScored": "+{score} נק'"
+    "title": "כמעט מצאתם..."
   },
   "closeLoss": {
     "soClose": "כמעט!",
-    "justPoints": "רק {points} נקודות הפרידו!",
-    "rematch": "עוד סיבוב!",
-    "rematchQuestion": "עוד סיבוב?",
-    "almostHadIt": "כמעט הצלחת!",
-    "nailBiter": "איזה משחק צמוד!",
-    "challengeBot": "אתגרו בוט"
+    "rematch": "עוד סיבוב!"
   },
   "player": {
     "new": "חדש"
@@ -8025,23 +7868,15 @@ const he = {
     "combo": {
       "currentCombo": "קומבו נוכחי",
       "multiplier": "מכפיל",
-      "noBonus": "ללא בונוס",
       "tryIt": "הדמיית קומבו",
       "building": "בונה קומבו...",
       "tip": "שלחו מילים תוך 5 שניות אחת מהשנייה כדי לשמור על הקומבו!"
     },
-    "xp": {
-      "howToEarn": "איך צוברים XP",
-      "unlockTitles": "פתחו תארים ככל שתעלו רמה"
-    },
     "quickTip": {
-      "findWords": "מצאו מילים בלוח",
-      "chainWords": "שרשרו מילים לקומבו",
-      "beatOpponents": "נצחו את היריבים"
+      "findWords": "מצאו מילים בלוח"
     },
     "newPlayer": {
       "welcomeTitle": "ברוכים הבאים ללקסיקלאש!",
-      "dontShowAgain": "לא להציג שוב",
       "letsPlay": "בואו נשחק!"
     }
   },
@@ -8059,7 +7894,6 @@ const he = {
     "step3Title": "נצחו במשחק",
     "step3Desc": "השיגו יותר נקודות מהיריבים לפני שהזמן נגמר. טפסו בטבלה.",
     "uiLanguage": "שפת תצוגה",
-    "multiDirection": "החליקו לכל כיוון. מילים יכולות לזגזג על הלוח.",
     "skip": "דלג",
     "prev": "חזרה",
     "next": "הבא",
@@ -8079,7 +7913,6 @@ const he = {
       "lifeSystem": {
         "title": "מערכת חיים",
         "description": "מצאו מילות בונוס בלוח וקבלו חיים נוספים.",
-        "swipeToGain": "החליקו להרוויח",
         "tryIt": "הבנתי",
         "lifeBarLabel": "מד חיים",
         "clueTokensLabel": "אסימוני רמז",
@@ -8088,25 +7921,16 @@ const he = {
       "triesRule": {
         "title": "מה נחשב לניסיון?",
         "description": "רק מילים באורך הנכון משתמשות ב-10 הניסיונות.",
-        "exampleTarget": "דוגמה: מילת היעד בת 4 אותיות",
-        "usesAttempt": "4 אותיות = משתמש בניסיון",
-        "noAttempt": "2 אותיות = בלי ניסיון, רק חיים!",
-        "keyInsight": "💡 מצאו מילים קצרות כדי להרוויח חיים בלי לבזבז ניסיונות",
         "gotIt": "הבנתי",
-        "bonusTitle": "בונוס!",
-        "revealsClue": "מילים קצרות גם חושפות רמזים!"
+        "bonusTitle": "בונוס!"
       },
       "letterFeedback": {
         "title": "קריאת הרמזים",
         "example": "דוגמה",
-        "gotIt": "הבנתי",
-        "legendGreen": "מקום נכון",
-        "legendYellow": "מקום לא נכון",
-        "legendGray": "לא במילה"
+        "gotIt": "הבנתי"
       },
       "complete": {
         "title": "יוצאים לציד!",
-        "sameChallenge": "אותו פאזל לכולם בעולם. השוו ניקוד 🌍",
         "start": "יאללה!"
       },
 "howto": { "boardTitle": "מצאו מילה",
@@ -8117,7 +7941,6 @@ const he = {
 "feedbackBody": "כל אות נצבעת ומראה איך היא מתאימה למילה הנסתרת.",
 "next": "הבא",
 "goalTitle": "פצחו את המילה הנסתרת",
-"goalLife": "נחשו אותה לפני שנגמרים החיים.",
 "goalClues": "מילים שתמצאו על הלוח חושפות אותיות רמז.",
 "play": "יאללה, משחקים"
 },
@@ -8723,7 +8546,6 @@ const he = {
     "invalidCredentials": "הממ, משהו לא מסתדר. ננסה שוב?",
     "continueAsGuest": "המשיכו כאורחים",
     "continueWithGoogle": "המשיכו עם Google",
-    "continueWithDiscord": "המשיכו עם Discord",
     "guestStatsTitle": "הסטטיסטיקה שלך כאורח:",
     "termsPrefix": "בהמשך אתם מסכימים ל",
     "termsLink": "תנאי השימוש",
@@ -8778,24 +8600,12 @@ const he = {
         "subtitle": "צרו חשבון כדי לעקוב אחרי ההתקדמות היומית"
       },
       "dayStreak": "ימי רצף",
-      "streak_flame_icon": "להבת הרצף",
-      "atRiskWarning": "בלי חשבון, הרצף שלכם בסיכון.",
       "benefitsTitle": "הירשמו כדי:",
-      "benefits": {
-        "protectStreak": "להגן על הרצף שלך",
-        "syncDevices": "לסנכרן בין מכשירים",
-        "trackStats": "לעקוב אחר הסטטיסטיקות שלך",
-        "allTimeLeaderboard": "להצטרף לטבלת המובילים לכל הזמנים"
-      },
-      "autoSaveNote": "התוצאה שלך תישמר אוטומטית לאחר ההרשמה",
       "maybeLater": "אולי אחר כך"
     },
     "wordHunt": {
       "loginTitle": "רגע קטן, ואז משחקים!",
-      "loginSubtitle": "10 שניות והרצף שלך שמור לנצח",
-      "skipCta": "אולי אחר כך",
-      "gateTitle": "צעד קטן לפני החידה של היום",
-      "gateSubtitle": "ככה נדע מי פה האלוף"
+      "gateTitle": "צעד קטן לפני החידה של היום"
     },
     "winnerOnboarding": {
       "topPercentile": {
@@ -8823,7 +8633,6 @@ const he = {
     "inlineSignup": {
       "title": "הצטרפו ללוחמי המילים!",
       "subtitle": "הניקוד שלכם טוב מדי מכדי ללכת לאיבוד!",
-      "orContinueWith": "או המשיכו עם אימייל",
       "emailPlaceholder": "כתובת אימייל",
       "passwordPlaceholder": "סיסמה (8+ תווים)",
       "signUpButton": "יצירת חשבון",
@@ -8838,16 +8647,7 @@ const he = {
       "weakPassword": "הסיסמה צריכה לכלול אותיות גדולות, קטנות ומספר",
       "passwordHint": "לפחות 8 תווים. סיסמאות שדלפו ברשת לא יתקבלו, אז כמה מילים אקראיות הן בחירה טובה.",
       "leakedPassword": "הסיסמה הזו הופיעה בדליפת מידע ברשת, ולכן קל לנחש אותה. נסו סיסמה ארוכה יותר, כמו שלוש מילים אקראיות, או היכנסו עם קישור במקום.",
-      "skipForNow": "אולי אחר כך",
-      "skipHover": "(לקסי יהיה עצוב, אבל בסדר...)",
-      "mascotTooltip": "לחצו עליי!",
-      "funnyMessages": {
-        "dontLeaveHanging": "היי, אל תשאירו אותי ככה. הירשמו ונטפס יחד בטבלת המובילים!",
-        "joinWordNerds": "הצטרפו לחבורת משוגעי המילים. יותר כיף כשההתקדמות נשמרת!",
-        "scoresTooGood": "הניקוד שלכם טוב מדי כדי להיעלם. שמרו אותו לנצח!",
-        "streakProtector": "הגנו על הרצף. הירשמו לפני שהוא נעלם!",
-        "makeMomProud": "תעשו לאמא נחת: תראו לכולם מי פה גאון המילים!"
-      }
+      "mascotTooltip": "לחצו עליי!"
     },
     "magicLink": {
       "sendLink": "שלחו לי קישור להתחברות",
@@ -8893,7 +8693,6 @@ const he = {
     "privacyPolicy": "מדיניות פרטיות",
     "backToGame": "חזרה למשחק",
     "lastUpdated": "עודכן לאחרונה",
-    "lastUpdatedDate": "26 בינואר, 2026",
     "copyright": "© {{year}} LexiClash. כל הזכויות שמורות.",
     "index": {
       "title": "מידע משפטי",
@@ -9000,16 +8799,13 @@ const he = {
         "supabase": "Supabase - לאימות, אחסון מסד נתונים ואחסון תמונות פרופיל",
         "logrocket": "LogRocket - לאנליטיקה, הקלטת פעילות ומעקב אחר שגיאות",
         "google": "Google - לאימות OAuth",
-        "discord": "Discord - לאימות OAuth",
-        "noSale": "איננו מוכרים את המידע האישי שלך לצדדים שלישיים."
+        "discord": "Discord - לאימות OAuth"
       },
       "advertising": {
         "title": "4. פרסום צד שלישי",
         "intro": "אנו מציגים מודעות לא מותאמות אישית באמצעות Google AdMob. מכיוון ש-LexiClash מיועד לשחקנים מכל הגילאים, כולל ילדים, הצגת המודעות שלנו פועלת במצב טיפול בתוכן מכוון לילדים (TFCD) של Google.",
-        "googleAdmob": "Google AdMob: כל המודעות המוצגות ב-LexiClash אינן מותאמות אישית. הפעלנו את תגית הטיפול בתוכן מכוון לילדים (TFCD), אשר מונעת התאמה אישית של מודעות, פרסום מבוסס תחומי עניין ושיווק מחדש.",
         "cookies": "עוגיות פרסום: במצב TFCD, Google אינה מגדירה עוגיות פרסום מותאמות אישית. עוגיות מוגבלות עשויות לשמש להגבלת תדירות מודעות ולדיווח מצטבר בלבד.",
         "personalization": "ללא התאמה אישית של מודעות: מודעות אינן מותאמות אישית על בסיס היסטוריית גלישה, תחומי עניין או פרופילים דמוגרפיים. כל המשתמשים רואים את אותן מודעות הקשריות לא ממוקדות.",
-        "thirdPartyAccess": "גישה מוגבלת לנתונים: תחת טיפול בתוכן מכוון לילדים, שותפי פרסום מקבלים רק נתונים מצטברים ולא מזהים לדיווח על ביצועי מודעות.",
         "optOut": "ניתן לבטל הסכמה לפרסום מותאם אישית על ידי ביקור בהגדרות המודעות של Google בכתובת https://www.google.com/settings/ads. ניתן גם לבטל הסכמה לעוגיות פרסום של ספקי צד שלישי בכתובת https://www.aboutads.info/choices.",
         "learnMore": "למידע נוסף על אופן הטיפול של Google בתוכן מכוון לילדים, בקר בכתובת https://policies.google.com/technologies/partner-sites"
       },
@@ -9020,18 +8816,12 @@ const he = {
           "title": "איך הפרסום עובד",
           "cookies": "ספקי צד שלישי, כולל Google, משתמשים בעוגיות להצגת מודעות בהתבסס על ביקוריך הקודמים באתר זה ובאתרים אחרים",
           "control": "טיפול בתוכן מכוון לילדים (TFCD) מופעל כברירת מחדל, מבטיח שאין התאמה אישית של מודעות",
-          "noSale": "אנחנו לעולם לא מוכרים את המידע האישי שלך למפרסמים",
-          "revenue": "הכנסות מפרסום עוזרות לנו לשמור על LexiClash חינמי לשחק",
-          "thirdParty": "Google עשויה לאסוף מידע ספציפי למכשיר (כגון סוג מכשיר, מערכת הפעלה ודפדפן) ונתוני מיקום מבוססי IP להצגת מודעות, הגבלת תדירות ודיווח מצטבר"
+          "revenue": "הכנסות מפרסום עוזרות לנו לשמור על LexiClash חינמי לשחק"
         },
         "yourChoices": {
           "title": "הבחירות שלך",
           "intro": "יש לך מספר אפשרויות לשליטה בפרסום ב-LexiClash:",
-          "optOut": "ניתן לבטל הסכמה לפרסום מותאם אישית על ידי ביקור בהגדרות המודעות של Google",
-          "googlePrivacy": "סקור את נהלי הפרטיות של Google",
-          "partnerPolicy": "למד על מדיניות שותפי AdMob",
-          "browserCookies": "ניתן לנהל או למחוק עוגיות דרך הגדרות הדפדפן שלך. שים לב שהשבתת עוגיות עשויה להשפיע על פונקציונליות האתר.",
-          "aboutAds": "ניתן גם לבטל הסכמה לעוגיות פרסום של ספקי צד שלישי על ידי ביקור ב"
+          "optOut": "ניתן לבטל הסכמה לפרסום מותאם אישית על ידי ביקור בהגדרות המודעות של Google"
         },
         "important": {
           "title": "חשוב:",
@@ -9090,8 +8880,7 @@ const he = {
         },
         "advertising": {
           "title": "עוגיות פרסום",
-          "admob": "Google AdMob — מציג פרסומות כדי לעזור לתמוך במשחק. במצב תוכן מכוון לילדים (TFCD), לא מוגדרות עוגיות פרסום מותאמות אישית",
-          "tfcd": "ניתן להשתמש בעוגיות מוגבלות להגבלת תדירות פרסומות ודיווח מצטבר בלבד — ללא מעקב חוצה אתרים"
+          "admob": "Google AdMob — מציג פרסומות כדי לעזור לתמוך במשחק. במצב תוכן מכוון לילדים (TFCD), לא מוגדרות עוגיות פרסום מותאמות אישית"
         }
       },
       "thirdPartyCookies": {
@@ -9105,8 +8894,7 @@ const he = {
         "intro": "יש לך מספר אפשרויות לשליטה בעוגיות:",
         "browser": "הגדרות דפדפן — רוב הדפדפנים מאפשרים לחסום או למחוק עוגיות דרך תפריט ההגדרות שלהם",
         "banner": "באנר ההסכמה שלנו — כשאתה מבקר לראשונה, באנר הסכמת העוגיות שלנו מאפשר לך לקבל או לדחות עוגיות שאינן חיוניות",
-        "optOut": "ניתן לבטל הסכמה לפרסום מותאם אישית על ידי ביקור בהגדרות המודעות של Google",
-        "googlePrivacy": "למידע נוסף על שיטות הנתונים של Google"
+        "optOut": "ניתן לבטל הסכמה לפרסום מותאם אישית על ידי ביקור בהגדרות המודעות של Google"
       },
       "consent": {
         "title": "5. הסכמה לעוגיות",
@@ -9262,15 +9050,12 @@ const he = {
     "description": "המשחק החינוכי אוסף נתוני התקדמות כדי לעזור למורים ולהורים לעקוב אחרי הלמידה. לפי חוקי הפרטיות, משתמשים מתחת לגיל 14 צריכים הסכמת הורים.",
     "parentEmail": "דוא\"ל הורה/אפוטרופוס",
     "parentEmailHint": "נשלח אישור לכתובת זו",
-    "childAge": "גיל הילד/ה",
     "childAgeHint": "בחרו את הגיל",
-    "agreeTerms": "אני מסכים/ה לאיסוף נתונים למטרות חינוכיות",
     "agreeTermsHint": "נדרש לשימוש בתכונות החינוכיות",
     "submit": "שליחת הסכמה",
     "submitting": "שולח...",
     "privacyLink": "קראו את מדיניות הפרטיות",
     "termsLink": "קראו את תנאי השימוש",
-    "minorNotice": "משתמשים מתחת לגיל 14 צריכים הסכמת הורים לשימוש בתכונות החינוכיות",
     "banner": {
       "title": "נדרשת הסכמה",
       "message": "כדי להשתמש בתכונות החינוכיות, אנחנו צריכים הסכמת הורים למשתמשים מתחת לגיל 14.",
@@ -9317,16 +9102,13 @@ const he = {
       },
       "error": {
         "invalidEmail": "הזינו כתובת דוא\"ל תקינה",
-        "selectAge": "בחרו את גיל הילד/ה",
-        "acceptTerms": "יש לאשר את התנאים כדי להמשיך",
         "submitFailed": "שליחת ההסכמה נכשלה. נסו שוב."
       }
     },
     "status": {
       "active": "הסכמה פעילה",
       "pending": "הסכמה ממתינה",
-      "revoked": "הסכמה בוטלה",
-      "notRequired": "לא נדרשת הסכמה"
+      "revoked": "הסכמה בוטלה"
     },
     "revoke": {
       "title": "ביטול הסכמה",
@@ -9398,7 +9180,6 @@ const he = {
     },
     "coins": "מטבעות",
     "viewProfile": "צפו בפרופיל",
-    "viewCoins": "צפו במטבעות שלכם",
     "sections": {
       "overview": "סקירה",
       "stats": "סטטיסטיקה",
@@ -9418,23 +9199,16 @@ const he = {
     "chooseAvatar": "בחרו אווטאר",
     "selectAvatar": "בחרו",
     "you": "אתה",
-    "uploadPhoto": "העלו תמונה",
-    "removePhoto": "הסירו תמונה",
-    "imageTooLarge": "התמונה חייבת להיות פחות מ-2MB",
-    "invalidImageType": "העלו תמונת JPG, PNG, WebP או GIF",
     "uploadSuccess": "תמונת הפרופיל עודכנה",
     "uploadError": "העלאת התמונה נכשלה",
-    "photoRemoved": "תמונת הפרופיל הוסרה",
     "removeError": "הסרת התמונה נכשלה",
     "saved": "הפרופיל נשמר",
     "saveError": "השמירה נכשלה",
     "editName": "ערכו שם",
-    "chooseEmoji": "בחרו אימוג'י",
     "backToGame": "חזרה למשחק",
     "backToRoom": "חזרה לחדר",
     "locked": "נעול",
     "earnThisAchievement": "שחקו כדי לפתוח את ההישג הזה",
-    "connectedAccount": "מחובר עם החשבון שלך",
     "referralReward": "הזמינו חברים",
     "referralDescription": "קבלו פרסים כשחברים מצטרפים",
     "referralsCount": "חברים",
@@ -9454,10 +9228,7 @@ const he = {
       "title": "שיאים אישיים",
       "longestWord": "המילה הארוכה ביותר",
       "highestCombo": "קומבו הכי גבוה",
-      "fastestWord": "המילה המהירה ביותר",
       "uniqueWords": "מילים ייחודיות",
-      "bestRanked": "ניקוד מדורג הכי טוב",
-      "bestCasual": "ניקוד רגיל הכי טוב",
       "share": "שתפו"
     },
     "level": "רמה",
@@ -9470,7 +9241,6 @@ const he = {
     "addFriend": "הוסיפו חבר",
     "friends": "חברים",
     "requestSent": "בקשה נשלחה",
-    "viewPublicProfile": "צפו בפרופיל הציבורי",
     "games": "משחקים"
   },
   "wordMastery": {
@@ -9578,8 +9348,7 @@ const he = {
     "streak": "רצף",
     "guestTeasing": "התחברו וקבלו {amount} מטבעות",
     "signInShort": "התחברות",
-    "notEnough": "אין מספיק מטבעות",
-    "signInToEarn": "התחברו כדי לצבור"
+    "notEnough": "אין מספיק מטבעות"
   },
   "streak": {
     "protection": "הגנת רצף",
@@ -9640,7 +9409,6 @@ const he = {
     "unlocked": "פתוח",
     "equipped": "מצויד",
     "equip": "הצייד",
-    "unequip": "הסר",
     "category": {
       "avatar": "אווטרים",
       "badge": "תגים",
@@ -9724,10 +9492,8 @@ const he = {
     "equipped": "בשימוש",
     "locked": "נעול",
     "equip": "הפעלה",
-    "unequip": "הסרה",
     "purchase": "קנו ({{cost}} זהב)",
     "close": "סגור",
-    "unlockedToast": "✨ עיצוב חדש נפתח: {{name}}",
     "unlockedLabel": "עיצוב חדש נפתח",
     "equipCta": "הקישו כדי להפעיל",
     "progress": {
@@ -9885,7 +9651,6 @@ const he = {
   },
   "ugc": {
     "createBoard": "יצירת לוח",
-    "myPacks": "החבילות שלי",
     "nav": {
       "community": "קהילה",
       "create": "יצירה"
@@ -9940,7 +9705,6 @@ const he = {
       "play": "שחקו",
       "improve": "שפרו",
       "staffPick": "בחירת הצוות",
-      "noRating": "אין דירוגים עדיין",
       "personalBest": "שיא אישי",
       "createPack": "יצירת חבילת מילים",
       "sortLabel": "מיון לפי",
@@ -9973,7 +9737,6 @@ const he = {
       "totalRatings": "סה״כ דירוגים",
       "avgRating": "דירוג ממוצע",
       "myBoards": "הלוחות שלי",
-      "makeYourOwn": "רוצים ליצור משלכם?",
       "tier": {
         "apprentice": "חניך",
         "puzzleMaker": "יוצר חידות",
@@ -10027,20 +9790,16 @@ const he = {
     "rewards": {
       "boardPlayed": "מישהו שיחק בלוח שלך!",
       "boardRated": "מישהו דירג את הלוח שלך!",
-      "highScoreBeat": "מישהו שבר את השיא בלוח שלך!",
       "milestone": "הגעת לאבן דרך של יוצר!"
     },
     "community": {
       "hero": "סדנת הקהילה",
-      "heroSub": "שחקו. בנו. שתפו. ושוב.",
       "title": "סדנת הקהילה",
       "subtitle": "שחקו, צרו ושתפו חידות מילים מותאמות",
       "tabBoards": "לוחות",
       "tabPacks": "חבילות מילים",
       "tabCreators": "יוצרים",
       "searchPlaceholder": "חיפוש לוחות וחבילות...",
-      "createNew": "יצירה",
-      "featuredCreator": "יוצר מומלץ",
       "statBoards": "לוחות",
       "statCreators": "יוצרים",
       "statPlays": "משחקים"
@@ -10060,12 +9819,10 @@ const he = {
     "unlockProgress": "{current}/{required} משחקים לפתיחה",
     "toGo": "נשאר",
     "leaderboard": "טבלת דירוג",
-    "yourRating": "הדירוג שלך",
     "ratingChange": "שינוי דירוג",
     "gamesPlayed": "משחקים ששוחקו",
     "winRate": "אחוז ניצחון",
     "peakRating": "דירוג שיא",
-    "noRatingYet": "שחקו משחקים מדורגים כדי לקבל דירוג",
     "tiers": {
       "unranked": "לא מדורג",
       "bronze": "ארד",
@@ -10212,11 +9969,9 @@ const he = {
   "growth": {
     "dayStreak": "ימי רצף",
     "daysAway": "ימים נותרו",
-    "winsAway": "ניצחונות עד",
     "nextTier": "הרמה הבאה",
     "newBest": "שיא חדש!",
-    "newPersonalBest": "שיא אישי חדש!",
-    "streakUnlocked": "הרצף יצא לדרך!"
+    "newPersonalBest": "שיא אישי חדש!"
   },
   "wordFeedback": {
     "invalid": "מילה לא תקינה",
@@ -10245,12 +10000,9 @@ const he = {
     "witty6": "האם \"{word}\" היא גאונות או שיגעון?",
     "witty7": "{player} נשבע שזו מילה אמיתית!",
     "witty8": "ועדת המילון מחכה להכרעתכם על \"{word}\"",
-    "helpBuildDictionary": "עזרו לנו לבנות את המילון",
-    "validateWordsDescription": "הצביעו על מילים כדי לשפר את מילון המשחק.",
     "startVoting": "הצביעו עכשיו"
   },
   "footer": {
-    "aboutGame": "על המשחק",
     "leaderboard": "טבלת מובילים",
     "contact": "צור קשר",
     "interactiveTutorial": "מדריך אינטראקטיבי",
@@ -10270,9 +10022,6 @@ const he = {
     "aiInfo": "מידע ל-AI",
     "forTeachers": "למורים",
     "educationHub": "מרכז החינוך",
-    "vocabularyGames": "משחקי אוצר מילים",
-    "gamesForTeachers": "משחקי מילים למורים",
-    "eslWordGames": "משחקי מילים באנגלית",
     "forSchools": "לבתי ספר",
     "androidApp": "אפליקציית אנדרואיד"
   },
@@ -10352,7 +10101,6 @@ const he = {
         "vsBot": "נגד בוט",
         "untimed": "בלי טיימר"
       },
-      "todaysPuzzle": "החידה היומית",
       "groupTogether": "משחקים ביחד",
       "groupSolo": "משחק יחיד",
       "groupThink": "בלי לחץ",
@@ -10362,9 +10110,6 @@ const he = {
       "adventureContinueTitle": "המשיכו את הריצה",
       "adventureContinueCta": "להמשיך",
       "adventureRunProgress": "עולם {world} · צומת {step}/{total}",
-      "wheelWord": "חידות",
-      "puzzleNo": "חידה #{n}",
-      "resetsIn": "מתאפס בעוד {time}",
       "dayStreak": "רצף {n} ימים",
       "modes": "מצבים",
       "languages": "שפות",
@@ -10379,20 +10124,12 @@ const he = {
     "teaser": {
       "signInToUnlock": "התחברו כדי לפתוח",
       "rivalTitle": "היריב השבועי שלך",
-      "rivalSubtitle": "נצחו יריבים לתהילה השבועית",
       "streakTitle": "רצף יומי",
-      "streakSubtitle": "שמרו על הלהבה דולקת מדי יום",
-      "vaultTitle": "כספת המטבעות",
-      "vaultSubtitle": "אספו מטבעות, פתחו פרסים"
+      "vaultTitle": "כספת המטבעות"
     },
     "playingNow": "משחקים",
-    "moreGameModes": "עוד מצבי משחק",
     "singlePlayer": "משחק מהיר",
     "singlePlayerDesc": "קפצו פנימה ושחקו מיד",
-    "badgeBots": "בוטים",
-    "badgeChallenges": "אתגרים",
-    "badgeRooms": "חדרים",
-    "badgeHost": "מארח",
     "badge": {
       "new": "חדש",
       "beta": "בטא",
@@ -10402,9 +10139,7 @@ const he = {
     "multiplayer": "רב משתתפים",
     "multiplayerDesc": "התחרו עם חברים בזמן אמת",
     "sectionMultiplayerTitle": "נגד אחרים",
-    "sectionMultiplayerSubtitle": "חי, מהיר, מול שחקנים אמיתיים",
     "sectionSoloTitle": "לבד",
-    "sectionSoloSubtitle": "אימון, התקדמות, שיא אישי",
     "arena": "מולטיפלייר",
     "arenaDesc": "שחקו לבד או אתגרו חברים",
     "offlineLocked": "דורש אינטרנט",
@@ -10412,8 +10147,6 @@ const he = {
     "quickPlayDesc": "קפצו פנימה: מצב אקראי נגד בוטים",
     "practice": "תרגול",
     "practiceDesc": "בלי לחץ, רק מילים",
-    "practiceFirstToUnlock": "סיימו תרגול כדי לפתוח",
-    "playGamesToUnlock": "שחקו {count} משחקים לפתיחה",
     "brainTraining": "אימון קוגניטיבי",
     "brainTrainingDesc": "עקבו אחרי ההתפתחות הקוגניטיבית",
     "adventureMode": "הרפתקה",
@@ -10430,7 +10163,6 @@ const he = {
     "wordForgeModeBadge": "חדש",
     "wordVaultMode": "כספת המילים",
     "wordVaultModeDesc": "קמפיין סולו מבוסס סיפור",
-    "partyMode": "משחקי מסיבה",
     "partyModeDesc": "Caption / Pixel / Shadow Clash על מסך גדול",
     "wordAlchemyMode": "אלכימיית מילים",
     "wordAlchemyModeDesc": "הפכו מילה אחת למילה הבאה",
@@ -10439,42 +10171,19 @@ const he = {
     "dailyChallenge": "אתגר יומי",
     "education": "חינוך",
     "educationDesc": "למורים ותלמידים",
-    "educationBadge": "למורים",
     "signInToUnlock": "התחברו כדי לפתוח",
     "openRooms": "חדרים פתוחים",
-    "playersLive": "משחקים עכשיו",
     "tutorial": "מדריך",
     "personalBest": "שיא אישי",
     "shareModalTitle": "הזמינו חברים וצברו XP",
-    "shareGuestNudge": "התחברו כדי לקבל קישור אישי ולהרוויח XP",
-    "shareXpReward": "תקבלו +100 XP כשהם מצטרפים",
     "shareTitle": "הזמינו חברים, צברו XP",
-    "shareSubtitle": "100 XP לכל חבר שמצטרף",
-    "shareSubtitleGuest": "שחקו עם חברים",
     "shareButton": "שתפו",
-    "shareTextAuth": "בואו לשחק איתי ב-LexiClash! קוד ההפניה שלי: {code}",
-    "shareTextGuest": "בואו לשחק איתי LexiClash ונראה מי יותר טוב.",
     "shareNativeTitle": "הצטרפו ל-LexiClash",
     "letsPlay": "בואו נשחק!",
     "duration": "{time} דק׳",
     "difficultyEasy": "קל",
     "difficultyMedium": "בינוני",
     "difficultyHard": "קשה",
-    "solvedPercent": "רק {percent}% פתרו היום",
-    "liveActivity": "פעילות משחק בזמן אמת",
-    "tickerLive": "שידור חי",
-    "tickerWon": "ניצחון",
-    "tickerDaily": "יומי",
-    "tickerHunt": "ציד",
-    "tickerBlast": "בלאסט",
-    "tickerWord": "מילה",
-    "tickerStreak": "רצף",
-    "tickerScored": "השיג {score} נק׳ עם {count} מילים",
-    "tickerFoundWord": "מצא \"{word}\" ({score} נק׳)",
-    "tickerScoredPts": "השיג {score} נק׳",
-    "tickerCracked": "פיצח את המילה ב-{tries} ניסיונות",
-    "tickerCleared": "פינה {tiles} אריחים עם קומבו x{combo}",
-    "tickerFoundLong": "מצא \"{word}\" ({length} אותיות!)",
     "tickerFun1": "מחמם את שרירי המילים",
     "tickerFun2": "גילה פנינה נסתרת",
     "tickerFun3": "בתנופה עכשיו",
@@ -10492,9 +10201,6 @@ const he = {
     "careerPoints": "נקודות קריירה",
     "wordHuntMode": "ציד מילים",
     "wordHuntModeDesc": "מצאו את מילת היעד כמה שיותר מהר. פאזל חדש כל יום",
-    "communityBoards": "לוחות הקהילה",
-    "viewAllBoards": "לכל הלוחות ←",
-    "createYourBoard": "צרו לוח משלכם",
     "createBoardDesc": "עצבו פאזל ושתפו אותו עם העולם",
     "seo": {
       "stepLabel": "שלב",
@@ -10512,29 +10218,15 @@ const he = {
       "feature4Desc": "שחקו בעברית, אנגלית, שוודית, יפנית, ספרדית או רוסית. החליפו שפה בכל רגע ואתגרו חברים בין שפות.",
       "feature4TitleShort": "מצב פיצוץ",
       "modeTagMultiplayer": "2-50 שחקנים",
-      "modeTagDaily": "פאזל חדש כל יום",
-      "modeTagAdventure": "70 שלבים",
-      "modeTagBlast": "תגובות שרשרת",
       "feature5Title": "לוחות קהילה",
-      "modeTagCommunity": "פאזלים של שחקנים",
-      "highlightMobile": "כל מכשיר, כל דפדפן",
-      "highlightAges": "מגיל 6+",
-      "highlightEdu": "משחקים בו בכיתות",
-      "highlightNoSignup": "ללא הרשמה",
       "howToPlayTitle": "איך משחקים",
       "step1": "צרו או הצטרפו לחדר משחק",
       "step2": "החליקו על אותיות סמוכות כדי ליצור מילים",
       "step3": "בנו קומבו לנקודות בונוס",
       "step4": "צברו הכי הרבה נקודות כדי לנצח",
       "blogTitle": "מהבלוג שלנו",
-      "viewAllPosts": "← כל הפוסטים",
       "whoCanPlayTitle": "מי יכול לשחק?",
-      "whoCanPlayContent": "לקסיקלאש מיועד לכולם: מי שמחפש הפסקה כיפית וגם חובבי משחקי מילים תחרותיים שרודפים אחרי מקום בטבלת המובילים. המשחק עובד על כל מכשיר עם דפדפן: טלפונים, טאבלטים, מחשבים ניידים ושולחניים. בלי הורדות ובלי הרשמה כדי להתחיל. גם ילדים מגיל 6 יכולים לשחק, ויש בו תכונות בטיחות לילדים. תלמידים שרוצים לשפר אוצר מילים, מורים שמפעילים קרבות מילים בכיתה, חבורת חברים שמחפשת משחק למסיבה: לקסיקלאש מתאים את עצמו לקצב שלכם.",
       "gameModesTitle": "מצבי משחק",
-      "gameModesMultiplayer": "חדרים מרובי משתתפים: צרו חדר פרטי ושתפו את הקוד עם עד 50 חברים. כולם רואים את אותו לוח אותיות ומתחרים למצוא מילים לפני שהזמן נגמר. מי שצובר הכי הרבה נקודות מנצח. מתאים למסיבות, לכיתות ולגיבוש צוות מרחוק.",
-      "gameModesSingle": "שחקן יחיד נגד בוטים: תרגלו מציאת מילים מול יריבים מבוססי בינה מלאכותית ברמות קושי שונות. שברו שיאים אישיים, צברו הישגים וחדדו אסטרטגיה בלי הלחץ של תחרות חיה.",
-      "gameModesDaily": "אתגר יומי: פאזל חדש כל יום, זהה לכל השחקנים בעולם. השלימו אותו כדי לשמור על הרצף והשוו ניקוד עם הקהילה הגלובלית. שתפו את התוצאות באימוג'ים, בדיוק כמו ב-Wordle.",
-      "gameModesAdventure": "מצב הרפתקה: 10 עולמות נושאיים ו-70 שלבים בקושי עולה. כל עולם מוסיף חוק חדש, כמו ערפל שמסתיר את הלוח או פצצות שצריך לנטרל. הביסו בוסים בעזרת מילים ופתחו עולמות חדשים תוך כדי התקדמות.",
       "educationTitle": "בנוי ללמידה",
       "educationContent": "משחקי מילים הם אחת הדרכים היעילות ביותר להרחיב אוצר מילים ולשפר כתיב. מחקר שפורסם ב-AIMS Neuroscience הראה שחידות מילים מפעילות כמה אזורי מוח בו-זמנית, בהם אזורים שאחראים על עיבוד שפה, זיכרון עבודה ותפקודים ניהוליים. לקסיקלאש זמין בשש שפות, ולכן הוא מתאים גם ללומדי שפה. מורים בשלוש יבשות משתמשים בו בכיתה כדי להפוך תרגול אוצר מילים למשהו שתלמידים מבקשים לעשות שוב. הפורמט הרב-משתתפי יוצר תחרות בריאה שמעודדת תלמידים להרחיב את אוצר המילים שלהם באופן טבעי.",
       "faqTitle": "שאלות נפוצות",
@@ -10558,8 +10250,6 @@ const he = {
       }
     },
     "firstTimer": {
-      "exploreModes": "גלו מצבים",
-      "playFirst": "שחקו את המשחק הראשון",
       "playFirstDesc": "קפצו פנימה ומצאו כמה שיותר מילים."
     }
   },
@@ -10881,36 +10571,22 @@ const he = {
   "practiceSwipe": {
     "back": "→ תרגול",
     "instruction": "החליקו כדי לאיית {goal} מילים.",
-    "instructionWordHunt": "מצאו {goal} מילים נסתרות.",
     "done": "יפה, מצאתם את כולן!",
     "continue": "חזרה לתרגול",
     "newBoard": "לוח חדש",
     "progress": "{found} מתוך {goal} מילים",
     "greet": "החליקו על האותיות!",
-    "greetWordHunt": "צדו את המילים!",
     "celebrate1": "יפה!",
     "celebrate2": "מעולה!",
     "celebrate3": "בום!",
     "celebrate4": "אש!",
-    "huntSlot": "{length} אותיות",
-    "wheelGreet": "השתמשו באות הירוקה!",
-    "wheelShuffle": "ערבבו",
-    "wheelClear": "נקו",
     "playAgain": "שחקו שוב במצב הזה",
-    "tryAnother": "נסו מצב אחר",
     "complete": {
       "title": "הצלחת!",
-      "subtitleClassic": "אשף מילים אמיתי.",
-      "subtitleWordHunt": "עיניים חדות! מצאת כל מילה נסתרת.",
-      "subtitleWheelRush": "תנועות חלקות על הגלגל.",
       "praise1": "מדהים!",
       "praise2": "אגדת מילים!",
       "praise3": "מבריק!",
-      "praise4": "אתם גורמים לזה להיראות קל.",
-      "statsWords": "מילים",
-      "statsLongest": "הארוכה",
-      "statsLetters": "אותיות",
-      "noLongest": "—"
+      "praise4": "אתם גורמים לזה להיראות קל."
     }
   },
   "practiceWelcome": {
@@ -10919,27 +10595,16 @@ const he = {
     "cta": "קדימה!"
   },
   "wizard": {
-    "selectMode": "בחירת מצב משחק",
-    "chooseDifficulty": "בחירת רמת קושי",
-    "reviewSettings": "סקירה והתחלה",
-    "stepMode": "מצב",
-    "stepDifficulty": "קושי",
-    "stepSettings": "הגדרות",
-    "stepStart": "התחלה",
     "stepOf": "שלב {current} מתוך {total}",
     "gameSettings": "הגדרות משחק"
   },
   "challenge": {
-    "yourRecord": "השיא שלך",
     "noRecord": "עדיין אין שיא",
     "newRecord": "שיא חדש!",
     "tied": "שוויון!",
-    "recordToBeat": "שיא",
     "toGo": "נק׳ לשבירת השיא",
-    "settingFirst": "קובע את השיא הראשון שלך!",
     "allTimeRecord": "שיא כל הזמנים!",
     "firstRecord": "נקבע שיא ראשון!",
-    "shortOf": "{diff} נקודות מהשיא שלך",
     "settingRecord": "קובע את השיא הראשון שלך!",
     "aheadOfRecord": "+{diff} מעל השיא!",
     "behindRecord": "{diff} לשבירת השיא שלך",
@@ -10974,9 +10639,6 @@ const he = {
     "acceptShort": "אישור",
     "sendNewChallenge": "שלחו להם אתגר חדש",
     "addFriendToChallengeBack": "הוסיפו אותם כחברים כדי לאתגר בחזרה",
-    "challengeBack": "אתגר נגדי",
-    "addFriendToChallenge": "הוספה כחבר כדי לאתגר בחזרה",
-    "acceptFriendToChallenge": "אישור בקשת החברות",
     "friendRequestSent": "בקשת החברות נשלחה",
     "challengeBackAfterFriends": "כשאתם ו{{name}} תהיו חברים, תוכלו לאתגר בחזרה.",
     "challengeBackFailed": "לא הצלחנו. נסו שוב.",
@@ -11016,7 +10678,6 @@ const he = {
   },
   "social": {
     "playersOnline": "שחקנים מחוברים",
-    "gamesNow": "משחקים מתקיימים עכשיו",
     "games": "משחקים",
     "newRecord": "שיא חדש!",
     "online": "מחוברים"
@@ -11054,6 +10715,8 @@ const he = {
       "fullRecapSummary": "הדירוג, המילה הנדירה שמצאת, המטבעות ואת מי ניצחת",
       "trailCount": "{n}/{total} היום",
       "heroStreak": "רצף של {n} ימים",
+      "guestAskTitle": "הכניסו את היום לרצף שלכם",
+      "guestAskBody": "פתחו חשבון בחינם, והרצף יחכה לכם בכל טלפון או מחשב.",
       "heroScore": "ניקוד",
       "heroDaily": "יומי",
       "signup": {
@@ -11449,6 +11112,9 @@ const he = {
 "newcomerTip": "חדשים כאן? התחילו עם {mode}. זה לוקח בערך 2 דקות.",
 "dismissTip": "הבנתי",
 "bonusTag": "בונוס",
+"newTag": "חדש",
+"blast3d": { "title": "פיצוץ 3D", "desc": "מחליקים מילים, מפוצצים את המגדל ומנצחים שני בוסים" },
+"moreToday": { "title": "עוד משחקים להיום", "line": "ניסיון אחד לכל משחק. לא חייבים אותם כדי להשלים את היום." },
 "play": "לשחק",
 "timed": "על זמן",
 "noTimer": "בלי טיימר",
@@ -12160,14 +11826,11 @@ const he = {
     "succeeded": {
       "title": "אחלה!",
       "message": "מוכנים למשחק אמיתי?",
-      "ctaSinglePlayer": "עוד סיבוב",
-      "ctaMultiplayer": "למולטי",
       "subtext": "בואו נראה אתכם מול חברים 🔥"
     },
     "struggled": {
       "title": "לא נורא!",
-      "message": "עוד קצת אימון ותהיו מכונה",
-      "ctaSinglePlayer": "עוד פעם"
+      "message": "עוד קצת אימון ותהיו מכונה"
     },
     "dismiss": "אח״כ"
   },
@@ -12360,12 +12023,8 @@ const he = {
   },
   "reveal": {
     "revealWord": "חשיפה",
-    "revealFree": "חשיפה בחינם!",
     "revealCost": "חשיפה ({cost} מטבעות)",
     "finding": "מחפשים...",
-    "noWordsLeft": "לא נשארו מילים של 5+ אותיות לחשוף",
-    "notEnoughCoins": "צריך {cost} מטבעות (יש לך {balance})",
-    "gameNotActive": "התחילו משחק קודם",
     "coins": "מטבעות",
     "base": "בסיס",
     "usedForReveals": "השתמשו במטבעות כדי לחשוף מילים במשחקי יחיד"
@@ -12400,9 +12059,7 @@ const he = {
       "description": "בלי רעידות מסך ובלי אפקטים אינטנסיביים. יותר נעים."
     },
     "skipLinks": {
-      "skipToMain": "דלגו לתוכן הראשי",
-      "skipToNav": "דלגו לניווט",
-      "skipToSearch": "דלגו לחיפוש"
+      "skipToMain": "דלגו לתוכן הראשי"
     }
   },
   "peerValidation": {
@@ -12411,11 +12068,7 @@ const he = {
     "valid": "כן!",
     "invalid": "לא...",
     "voteRecorded": "הצבעת! 🗳️",
-    "yourWordRejected": "המילה שלך לא עברה!",
     "wordRejected": "נפסלה",
-    "communityRejected": "השחקנים החליטו שזו לא מילה.",
-    "pointsLost": "נקודות שהלכו",
-    "wasRejected": "נפסלה",
     "invalidVotes": "לא",
     "validVotes": "כן"
   },
@@ -12507,8 +12160,7 @@ const he = {
     "ariaLabel": "הקלידו מילה לשליחה",
     "submit": "שליחת מילה",
     "hint": "הקלידו אותיות כדי למצוא מילים · Enter לשליחה · Esc לניקוי",
-    "doubleClick": "לחיצה כפולה",
-    "releaseToSubmit": "שחררו לשליחה"
+    "doubleClick": "לחיצה כפולה"
   },
   "keyboardLanguageMismatch": "החליפו למקלדת {language} כדי להתאים לשפת הלוח",
   "enterKeyHint": {
@@ -12535,11 +12187,8 @@ const he = {
       "enabledDesc": "השכמה קטנה לפאזלים היומיים",
       "time": "מתי?",
       "timeDesc": "בחרו את הזמן המושלם שלכם",
-      "permissionRequired": "צריך אישור",
-      "permissionDenied": "תפעילו בהגדרות הטלפון",
       "permissionDeniedDesc": "לכו להגדרות ותפעילו התראות",
       "openSettings": "להגדרות",
-      "enableButton": "תזכירו לי",
       "saved": "סגור"
     },
     "daily": {
@@ -12605,7 +12254,6 @@ const he = {
     "browserInfo": "דפדפן",
     "currentPage": "עמוד",
     "userId": "מזהה שחקן",
-    "sessionRecorded": "הקלטת הפעלה מצורפת",
     "minLengthHint": "עוד קצת פרטים יעזרו, לפחות 10 תווים.",
     "rewardEarned": "תודה! קיבלתם +{xp} XP",
     "fabLabel": "שליחת משוב",
@@ -12661,12 +12309,9 @@ const he = {
     "loading": "מחמם את המוח...",
     "insights": {
       "title": "הזיכרון שלך השבוע",
-      "memoryUp": "הזיכרון שלך חד ב-{pct}% יותר מהשבוע שעבר 🧠",
       "wordsUp": "אתם זוכרים {n} מילים יותר בכל סבב מהשבוע שעבר",
-      "firstWeek": "השבוע הראשון נרשם! חזרו לשחק בשבוע הבא כדי לראות התקדמות.",
       "comeback": "קצת מתחת לשבוע שעבר. סבב מהיר יחזיר אתכם.",
-      "steady": "שומרים על יציבות. המשיכו את הרצף!",
-      "memoryScore": "ציון זיכרון: {score}"
+      "steady": "שומרים על יציבות. המשיכו את הרצף!"
     },
     "nav": {
       "profile": "פרופיל",
@@ -12702,15 +12347,9 @@ const he = {
     },
     "welcomeBack": {
       "title": "חזרתם!",
-      "longTime": "לא התראינו הרבה זמן! המוח התגעגע.",
-      "twoWeeks": "כיף שחזרתם! נמשיך מאיפה שהפסקנו.",
-      "fewDays": "מוכנים להמשיך לטפס?",
       "currentScore": "עכשיו",
       "personalBest": "שיא",
       "bestStreak": "רצף שיא",
-      "rebuildStreak": "זמן לבנות מחדש את הרצף! 🔥",
-      "keepGrowing": "בואו נמשיך לחזק את המוח! 💪",
-      "reachTier": "תצליחו להגיע לדרגת {tier} שוב?",
       "beatBest": "השיא שלך הוא {score}. תצליחו לשבור?",
       "daysAway": "{days} ימים מהמשחק האחרון"
     },
@@ -12720,26 +12359,11 @@ const he = {
       "continue": "להמשיך להתאמן",
       "message": "הגעתם לדרגת {tier}!"
     },
-    "playMoreForTrends": "שחקו עוד {count} משחקים לצפייה במגמות",
-    "unlock": {
-      "newDrillUnlocked": "תרגיל חדש נפתח! 🔓",
-      "nowAvailable": "זמין עכשיו!",
-      "gameLeft": "משחק נשאר",
-      "gamesLeft": "משחקים נשארו"
-    },
     "quickDrills": "תרגילים מהירים",
-    "cognitiveProfile": "פרופיל קוגניטיבי",
-    "scientificTips": "הידעתם?",
     "learnMore": "למדו עוד",
-    "radarChart": "רדאר קוגניטיבי",
     "currentScores": "ציונים נוכחיים",
-    "activitiesAnalyzed": "פעילויות",
     "toNextTier": "ל",
-    "pointsToGo": "נק' נשארו",
-    "maxTierReached": "דרגה מקסימלית!",
     "newBadge": "חדש!",
-    "firstGameComplete": "קו הבסיס הקוגניטיבי הוקם!",
-    "baselineEstablished": "הפרופיל הקוגניטיבי שלך מוכן. שחקו עוד משחקים כדי לעקוב אחרי השיפור שלך.",
     "overallScore": "ציון כולל",
     "playAgain": "שחקו שוב",
     "briefing": {
@@ -12920,9 +12544,7 @@ const he = {
       "brainScore": "ציון קוגניטיבי",
       "tier": "דרגה",
       "gamesPlayed": "משחקים ששוחקו",
-      "games": "משחקים",
-      "trainYourBrain": "אמנו את המוח ב",
-      "shareYourScore": "שתפו את הציון שלך 🧠"
+      "games": "משחקים"
     },
     "empty": {
       "title": "מתחילים להתאמן!",
@@ -12937,12 +12559,9 @@ const he = {
       "title": "עקבו אחרי ההתקדמות שלכם",
       "description": "התחברו כדי לעקוב אחרי הביצועים הקוגניטיביים שלכם לאורך זמן ולראות תובנות מפורטות על כישורי מציאת המילים."
     },
-    "progressHistory": "היסטוריית התקדמות",
     "startTracking": "התחילו לעקוב",
     "historyEmptyDesc": "שחקו או השלימו תרגילים כדי לעקוב אחרי הציון הקוגניטיבי שלכם לאורך זמן",
-    "daysTracked": "ימים",
     "currentScore": "נוכחי",
-    "peakScore": "שיא",
     "gamesPlayed": "משחקים",
     "drillsCompleted": "תרגילים",
     "tiers": {
@@ -12965,7 +12584,6 @@ const he = {
       "source4": "מטא-אנליזה NIH",
       "source5": "National Geographic"
     },
-    "researchBacked": "מבוסס מחקר",
     "sourceLabel": "מקור"
   },
   "levelUp": {
@@ -13414,17 +13032,7 @@ const he = {
       "title": "תובנות",
       "allTime": "1 שנה",
       "gamesToday": "משחקים היום",
-      "vsYesterday": "מול אתמול",
-      "vsYesterdayNew": "מול 0 אתמול",
-      "bestDayEver": "היום הטוב ביותר",
-      "fastestGrowing": "מצב בקצב גדילה מהיר",
       "thisWeek": "השבוע",
-      "byDayOfWeek": "יום הכי עסוק",
-      "isPeakDay": "הוא יום השיא שלך",
-      "byHour": "שעה כי עסוקה (UTC)",
-      "isPeakHour": "היא שעת השיא שלך",
-      "crossPlay": "שחקנים ששחקים X גם משחקים Y",
-      "noShowRate": "הצטרפו אך לא השיגו ניקוד",
       "noShowHint": "חלק ממשחקים שהוקלטו עם 0 ניקוד ו-0 מילים — שחקנים שהצטרפו אך לא שיחקו.",
       "wordQuality": "איכות המילים לפי שפה",
       "wordQualityHint": "מילים שנדחו מול מילים שקובלו (30 יום אחרונים). שיעור דחייה גבוה מעיד על פערים במילון לאותה שפה.",
@@ -13434,13 +13042,11 @@ const he = {
         "mon": "שני",
         "tue": "שלישי",
         "wed": "רביעי",
-        "thu": "חמישי",
         "fri": "שישי",
         "sat": "שבת"
       }
     },
     "totalGames": "סה״כ",
-    "landingCardOrder": "סדר כרטיסים בדף נחיתה",
     "noData": "אין נתונים זמינים",
     "dashboard": "לוח בקרה",
     "accessRequired": "נדרשת הרשאת מנהל",
@@ -13600,7 +13206,6 @@ const he = {
     "kpi": {
       "registered": "משתמשים רשומים",
       "guests": "אורחים",
-      "testExcluded": "חשבונות בדיקה לא נספרו",
       "totalGames": "סה״כ משחקים",
       "growthTitle": "משתמשים רשומים לאורך זמן",
       "growthNote": "רק הרשמות אמיתיות: אורחים וחשבונות בדיקה לא נספרים.",
@@ -13675,9 +13280,7 @@ const he = {
     },
     "content": {
       "pendingWords": "ממתינים לבדיקה",
-      "approvedWords": "אושרו",
-      "topReported": "מילים מדווחות (פערים במילון)",
-      "noReports": "אין מילים מדווחות"
+      "approvedWords": "אושרו"
     },
     "invalidWords": {
       "title": "בדיקת מילים לא תקינות",
@@ -14142,9 +13745,6 @@ const he = {
       "subtitle": "מילים בעברית שאומתו מול milog.co.il"
       },
     "sendTitle": "שלח הודעה",
-    "selectPlayers": "בחר מקבלים",
-    "chooseType": "בחר סוג",
-    "writeMessage": "כתוב הודעה",
     "preview": "תצוגה מקדימה",
     "send": "שלח",
     "sending": "משלח...",
@@ -14343,36 +13943,23 @@ const he = {
     "customLine": "הודעה רק בשבילך.",
     "claimError": "לא הצלחנו לאסוף את המתנה. נסו שוב.",
     "badge": "תג",
-    "newTotal": "סה״כ חדש",
-    "currentBalance": "נוכחי"
+    "newTotal": "סה״כ חדש"
   },
   "adminGifts": {
     "title": "מתנות לשחקנים",
     "sendGift": "שלח מתנה",
-    "selectPlayers": "בחר שחקנים",
-    "chooseTemplate": "בחר תבנית",
-    "writeMessage": "כתוב הודעה",
-    "setRewards": "קבע פרסים",
     "preview": "תצוגה מקדימה ושליחה",
     "send": "שלח מתנה",
     "sending": "שולח...",
     "sent": "המתנה נשלחה",
     "history": "היסטוריית מתנות",
     "searchPlayers": "חפש שחקנים...",
-    "noPlayersSelected": "לא נבחרו שחקנים",
-    "selectAtLeast": "בחר לפחות שחקן אחד",
-    "playerSelected": "שחקן נבחר",
-    "playersSelected": "שחקנים נבחרו",
     "messageTitle": "כותרת ההודעה",
     "messageTitlePlaceholder": "הכנס כותרת להודעה",
     "messageBody": "הודעה",
     "messageBodyPlaceholder": "כתוב את ההודעה האישית שלך...",
     "xpAmount": "כמות XP",
     "coinAmount": "כמות מטבעות",
-    "rewardPresets": "הגדרות מהירות",
-    "presetSmall": "קטן",
-    "presetMedium": "בינוני",
-    "presetLarge": "גדול",
     "template": {
       "topPlayer": "הכרה בשחקן מוביל",
       "topPlayerDesc": "הכר בביצועים יוצאי דופן של שחקן",
@@ -14384,9 +13971,6 @@ const he = {
       "customDesc": "כתוב הודעה אישית משלך"
     },
     "previewTitle": "תצוגה מקדימה של המתנה",
-    "previewRecipients": "נמענים",
-    "previewRewards": "פרסים",
-    "confirmSend": "אשר ושלח",
     "sendSuccess": "המתנה נשלחה",
     "sendError": "שליחת המתנה נכשלה. נסה שוב.",
     "step": "שלב",
@@ -14476,7 +14060,6 @@ const he = {
       }
     },
     "loading": "טוען הרפתקה...",
-    "levelLocked": "שלב {level}, נעול",
     "bossLevel": "שלב בוס {level}",
     "playLevel": "שלב {level}: {stars} מתוך {maxStars} כוכבים",
     "unlockRequirement": "השלימו שלב {level}",
@@ -14562,9 +14145,7 @@ const he = {
         "star1": "השלב הושלם!",
         "star2": "עבודה מצוינת!",
         "star3": "ניקוד מושלם!"
-      },
-      "tapToDismiss": "הקישו לסגירה",
-      "tapToSpeedUp": "הקישו להאצה"
+      }
     },
     "bosses": {
       "fightBoss": "הילחמו בבוס",
@@ -15008,7 +14589,6 @@ const he = {
         "w10": "מפה שמראה נתיבים בין הכוכבים"
       }
     },
-    "chapterComplete": "פרק {{chapter}} הושלם!",
     "lvl": "שלב",
     "leaveGame": "עזיבת המשחק"
   },
@@ -15838,10 +15418,6 @@ const he = {
       "tryAgain": "נסו שוב",
       "myLessons": "השיעורים שלי"
     },
-    "hub": {
-      "playZone": "שחקו",
-      "learnZone": "למדו"
-    },
     "assignments": {
       "dueInHours": "עוד {hours} שע׳",
       "dueInMinutes": "עוד {minutes} דק׳",
@@ -15884,7 +15460,6 @@ const he = {
     "playWithClass": {
       "title": "שחקו עם הכיתה",
       "joinNow": "הצטרפו עכשיו",
-      "noActiveGame": "התחילו משחק עם חברים לכיתה",
       "playerCount": "{{count}} שחקנים במשחק",
       "teacherStarted": "{{teacher}} התחיל משחק"
     },
@@ -15897,19 +15472,11 @@ const he = {
       "leaderboard": "טבלת הדירוג",
       "viewAll": "הצג הכל",
       "achievements": "הישגים",
-      "classroomActivity": "פעילות בכיתה",
-      "quickPractice": "תרגול מהיר",
-      "randomLesson": "שיעור אקראי",
-      "quickDuel": "דו-קרב מהיר",
       "challengeClassmate": "אתגרו חבר לכיתה",
       "soloPractice": "תרגול עצמאי",
       "soloPracticeDesc": "תרגול בכל עת",
-      "streakCalendar": "הרצף שלך",
       "activity": {
-        "wonDuel": "ניצח בדו-קרב",
-        "unlockedAchievement": "פתח הישג",
-        "noActivity": "אין פעילות עדיין",
-        "errorLoading": "שגיאה בטעינת הפעילות"
+        "noActivity": "אין פעילות עדיין"
       },
       "leaderboardOff": "טבלת הדירוג של הכיתה כבויה כרגע. ה-XP, הרמה והתגים שלך ממשיכים לגדול בכל משחק."
     },
@@ -15922,7 +15489,6 @@ const he = {
       "continue": "המשך",
       "practice": "תרגול",
       "review": "חזרה",
-      "playGame": "שחקו במשחק",
       "playGameHint": "תרגלו במשחק מרובה משתתפים עם אוצר המילים הזה",
       "wordsAtYourLevel": "{{mine}} ברמה שלכם · {{total}} בשיעור",
       "assignment": {
@@ -15944,7 +15510,6 @@ const he = {
     "practice": {
       "title": "מצב תרגול",
       "definition": "הגדרה",
-      "yourAnswer": "התשובה שלך",
       "submit": "שלחו",
       "next": "מילה הבאה",
       "correct": "נכון!",
@@ -15952,21 +15517,15 @@ const he = {
       "hint": "רמז",
       "skip": "דלגו",
       "settings": "הגדרות תרגול",
-      "settingsDescription": "התאימו את התרגול אליכם",
       "autoAdvance": "התקדמות אוטומטית למילה הבאה",
-      "correctTiming": "השהיה לאחר תשובה נכונה",
-      "incorrectTiming": "השהיה לאחר תשובה שגויה",
-      "requireTypeCorrect": "הקלידו את התשובה הנכונה כדי להמשיך",
       "correctAnswer": "התשובה הנכונה",
-      "typeCorrectAnswer": "הקלידו את התשובה הנכונה כדי להמשיך",
       "tryAgain": "לא בדיוק, נסו שוב",
       "nextIn": "הבא בעוד {{seconds}} שניות",
       "continue": "המשך",
       "streakMilestone": "אתם בוערים, {{count}} ברצף!",
       "complete": {
         "title": "סיימת!",
-        "subtitle": "שלטתם בכל המילים",
-        "backToLessons": "חזרה לשיעורים"
+        "subtitle": "שלטתם בכל המילים"
       },
       "progress": {
         "wordsLeft": "נותרו {{count}} מילים",
@@ -15977,15 +15536,11 @@ const he = {
       "sessions": "מפגשי תרגול"
     },
     "profile": {
-      "duelRecord": "תוצאות דו-קרב",
       "noDuelsYet": "עדיין אין דו-קרבות",
-      "challengePrompt": "אתגרו חבר לכיתה לדו-קרב הראשון שלכם.",
       "recentDuels": "דו-קרבות אחרונים",
-      "viewDuelHistory": "צפו בהיסטוריה המלאה",
       "winRate": "אחוז ניצחונות"
     },
     "joinClassroom": "הצטרפו לכיתה",
-    "joinClassroomDescription": "הזינו קוד מהמורה כדי להצטרף לכיתה ולהתחיל לתרגל",
     "profileStalled": {
       "title": "לא הצלחנו לטעון את הפרופיל שלכם",
       "body": "משהו השתבש אצלנו. נסו שוב. הכיתה וההתקדמות שלכם שמורות.",
@@ -16034,8 +15589,7 @@ const he = {
     },
     "emptyClassroom": {
       "title": "עדיין אין כיתה, ולא צריך",
-      "body": "לחצו על יוצאים לדרך, ואנחנו נפתח את הכיתה בזמן שקוד ההצטרפות עולה ללוח.",
-      "getCode": "קבלו קוד הצטרפות"
+      "body": "לחצו על יוצאים לדרך, ואנחנו נפתח את הכיתה בזמן שקוד ההצטרפות עולה ללוח."
     },
     "shell": {
       "profileLabel": "פרופיל המורה שלי",
@@ -16065,9 +15619,6 @@ const he = {
       },
       "enrolled": "רשומים",
       "participation": "{{played}} מתוך {{total}} שיחקו · {{absent}} פספסו",
-      "lastPlayedToday": "שיחקו היום · ממוצע {{accuracy}}%",
-      "lastPlayedDays": "שיחקו לפני {{days}} ימים · ממוצע {{accuracy}}%",
-      "lastPlayedOneDay": "שיחקו אתמול · ממוצע {{accuracy}}%",
       "lastPlayedNoScoreToday": "שיחקו היום",
       "lastPlayedNoScoreDays": "שיחקו לפני {{days}} ימים",
       "lastPlayedNoScoreOneDay": "שיחקו אתמול",
@@ -16083,8 +15634,7 @@ const he = {
       "copyLink": "העתיקו קישור הצטרפות",
       "share": "שיתוף",
       "firstAssignmentTitle": "צרו את המטלה הראשונה",
-      "firstAssignmentBody": "יש תלמידים ברשימה. שייכו תרגול כדי שיהיה להם מה לעשות כשאתם לא בשידור חי.",
-      "firstAssignmentCta": "צרו מטלה ראשונה"
+      "firstAssignmentBody": "יש תלמידים ברשימה. שייכו תרגול כדי שיהיה להם מה לעשות כשאתם לא בשידור חי."
     },
     "onboardingChecklist": {
       "title": "הפעילו את הכיתה",
@@ -16092,13 +15642,8 @@ const he = {
       "createClassroom": "צרו כיתה",
       "createClassroomCta": "יצירת כיתה",
       "createAssignment": "צרו מטלה ראשונה",
-      "createAssignmentCta": "יצירת מטלה",
-      "shareJoin": "שתפו את קישור ההצטרפות",
-      "shareJoinCta": "העתיקו קישור הצטרפות",
       "startLive": "התחילו שיעור חי",
       "startLiveCta": "מתחילים משחק חי",
-      "viewReport": "צפו בדוח ההתקדמות הראשון",
-      "viewReportCta": "פתיחת דוח",
       "dismiss": "סגירה",
       "completeTitle": "הכיתה שלכם חיה",
       "completeBody": "נסו את פרו למורים 7 ימים בחינם: כיתות ללא הגבלה, מעקב שיעורי בית ודוחות כיתה.",
@@ -16108,28 +15653,14 @@ const he = {
       "recommended": "מומלץ",
       "title": "משחקים עכשיו",
       "subtitle": "לחיצה אחת והקוד על המסך.",
-      "sourceGroup": "בחרו את המילים",
-      "sourceRecent": "הרשימות שלכם",
       "sourcePacks": "חבילות מוכנות",
       "sourcePaste": "הדביקו מילים",
       "pasteLabel": "הדביקו כאן את המילים",
       "pastePlaceholder": "פוטוסינתזה, מיטוזה, אוסמוזה…",
-      "pasteTooFew": "הוסיפו לפחות {{min}} מילים",
-      "pasteReady": "{{count}} מילים, מוכנות לשחק",
-      "pastedRoundName": "המילים של היום",
       "goLive": "מתחילים משחק חי",
-      "armedWith": "{{title}} · {{count}} מילים",
-      "pickSomething": "בחרו רשימת מילים ויוצאים",
-      "noSetupNeeded": "בלי ליצור כיתה ובלי להקליד שמות. התלמידים נכנסים עם הקוד.",
       "changeWords": "רוצים מילים אחרות?",
       "shortcutsLabel": "קיצורי דרך למורה",
       "shortcutLastGame": "המשחק האחרון",
-      "shortcutSetup": "הגדרה מלאה",
-      "shortcutReports": "דוחות",
-      "goingLive": "עולים לאוויר",
-      "stageClassroom": "מכינים את הכיתה",
-      "stageLesson": "טוענים את המילים",
-      "stageRoom": "פותחים את החדר",
       "defaultClassName": "הכיתה שלי",
       "failureHint": "נסו שוב, או פתחו את ההגדרה המלאה ובחרו בעצמכם.",
       "retry": "נסו שוב",
@@ -16288,9 +15819,6 @@ const he = {
       "pro": "פרו",
       "free": "תוכנית חינמית",
       "upgrade": "שדרוג",
-      "giftedUntil": "במתנה · עד {date}",
-      "renewsOn": "מתחדש ב-{date}",
-      "giftEnded": "מתנת הפרו הסתיימה",
       "trialActive": "ניסיון פרו",
       "trialDayLeft": "נותר יום אחד",
       "trialDaysLeft": "נותרו {count} ימים",
@@ -16342,12 +15870,8 @@ const he = {
       "moodGreat": "{{count}} תלמידים דירגו את הסיבוב האחרון כמצוין.",
       "moodMixed": "{{count}} תלמידים דירגו את הסיבוב האחרון כמעורב.",
       "moodRough": "{{count}} תלמידים דירגו את הסיבוב האחרון כקשה.",
-      "weeklySubject": "השבוע בכיתה שלכם",
       "weeklyTitle": "השבוע",
       "weeklySubtitle": "תלמידים, משחקים, מילים ומטלות מול השבוע שעבר.",
-      "weeklyStudentsActive": "תלמידים פעילים",
-      "weeklyGames": "משחקים שהושלמו",
-      "weeklyWords": "מילים שנמצאו",
       "weeklyAssignments": "השלמת מטלות",
       "weeklyWow": "מול השבוע שעבר",
       "weeklyDay7Cta": "להמשיך בפרו למורים — {{price}} לחודש",
@@ -16422,15 +15946,12 @@ const he = {
       "activeLine": "{{active}} מתוך {{roster}} תלמידים שיחקו"
     },
     "subscription": {
-      "giftedNoCard": "אין כרטיס במערכת ואין חידוש. זה פשוט מסתיים, והכיתות שלכם נשארות שמורות.",
-      "giftedUntil": "פרו במתנה עד",
       "giftedBadge": "מתנה",
       "upsellHeroAlt": "כיתה צבעונית מצוירת משחקת משחק מילים עם קמע לקסיקלאש",
       "classLimitTitle": "הגעתם למגבלת הכיתות",
       "capTrialOffer": "התחילו 7 ימי ניסיון חינם: 0$ היום, ביטול בכל עת. הכיתות שלכם: {{students}} תלמידים ב-{{classes}} כיתות.",
       "capTrialOfferShort": "התחילו 7 ימי ניסיון חינם: 0$ היום, ביטול בכל עת.",
       "capTrialPrice": "0$ היום, ואז {{price}} לחודש. ביטול בכל עת.",
-      "classLimitReached": "הגעת למגבלת הכיתות. שדרגו לפרו למורים לכיתות ללא הגבלה.",
       "classLimitMessage": "יצרתם {{current}} מתוך {{limit}} כיתות בחינם. בפרו אפשר ליצור כיתות ללא הגבלה.",
       "studentLimitTitle": "הגעתם למגבלת התלמידים",
       "studentLimitMessage": "בכיתה הזו {{current}} מתוך {{limit}} תלמידים, המגבלה של התוכנית החינמית. בפרו למורים אין תקרה לגודל הכיתה. גודל משחק חי זהה בכל התוכניות.",
@@ -16453,7 +15974,6 @@ const he = {
       "startTrial": "התחילו 7 ימים בחינם",
       "trialOfferTitle": "נסו את פרו למורים 7 ימים בחינם",
       "trialOfferBody": "כיתות ודוחות בלי הגבלה. מוסיפים כרטיס כדי להתחיל: 7 ימים בחינם, אחר כך $9 לחודש אם לא מבטלים.",
-      "trialCtaSubtext": "מוסיפים כרטיס כדי להתחיל. 7 ימים בחינם, אחר כך $9 לחודש אם לא מבטלים.",
       "trialEndedTitle": "תקופת הניסיון של פרו הסתיימה. הכיתות שלכם נשמרות.",
       "trialEndedBody": "הכיתות, התלמידים והדוחות שלכם שמורים. פרו מחזיר כיתות ללא הגבלה ודוחות להדפסה ב-$9 לחודש. זו לא תקופת ניסיון נוספת.",
       "trialEndedCta": "להמשיך בפרו: 9$ לחודש",
@@ -16465,16 +15985,10 @@ const he = {
       "canceledTrialTitle": "פרו למורים נשאר פעיל עד {date}",
       "canceledTrialBody": "ביטלתם, אז הכרטיס לא יחויב. התחרטתם? השאירו את פרו למורים והוא ימשיך אחרי התאריך הזה ב-$9 לחודש.",
       "canceledTrialPlanLesson": "פרו נשאר עד אז: תכננו את השיעור של השבוע",
-      "cancelReason_too_expensive": "יקר מדי",
-      "cancelReason_school_pays": "בית הספר משלם",
-      "cancelReason_just_testing": "רק בודקים",
-      "cancelReason_missing_feature": "חסר פיצ'ר",
       "cancelReasonThanks": "תודה, זה עוזר.",
       "resumeCta": "השאירו את פרו",
       "resumeDone": "בוצע. פרו למורים ממשיך.",
       "resumeError": "לא הצלחנו להפעיל את פרו מחדש. נסו שוב, או פתחו את עמוד המסלולים.",
-      "trialExpiringLoss": "ללא פרו, תאבדו כיתות ללא הגבלה ודוחות תלמידים להדפסה.",
-      "trialLifecycleCta": "להמשיך בפרו: 9$ לחודש",
       "trialAutoRenewBody": "כשהניסיון נגמר, הכרטיס ששמרת יחויב ב-9$ לחודש. אפשר לבטל בכל רגע לפני כן ולא לשלם.",
       "trialChargeSoonTitle": "הניסיון החינמי נגמר מחר",
       "trialChargeSoonBody": "ב-{date} הכרטיס ששמרת יחויב ב-9$, ואחר כך 9$ בכל חודש. מבטלים לפני כן ולא משלמים כלום.",
@@ -16522,37 +16036,25 @@ const he = {
       "signInRequired": "אנא התחברו כדי לשדרג לפרו למורים.",
       "currentPlan": "אתם במסלול הזה",
       "upgradePricingTitle": "תראו מי הבין לפני הצלצול.",
-      "upgradePricingSubtitle": "ניהול כיתות ותלמידים ללא הגבלה",
-      "upgradePricingReassure": "אפשר לבטל בכל עת. הכיתות, השיעורים ונתוני התלמידים שלכם תמיד נשמרים.",
-      "pricePerDay": "בערך ‎$0.30‎ ליום",
-      "everythingInFree": "כל מה שבמסלול החינמי, ובנוסף:",
-      "freeStartNote": "מנסים עם הכיתות האמיתיות שלכם: 7 ימים בחינם, צריך כרטיס, ואחר כך $9 לחודש. התלמידים תמיד משחקים בחינם.",
       "proCtaSubtext": "מוכן תוך 30 שניות · אפשר לבטל בכל עת",
       "trustCancel": "ביטול בכל עת, בלי התחייבות",
       "trustDataSafe": "הנתונים שלכם נשמרים",
-      "trustReminder": "מייל תזכורת לפני כל חיוב",
       "freePlanName": "חינם",
       "freeForever": "תוכנית חינמית, ללא תפוגה",
       "freeClasses": "עד {count} כיתות",
       "freeStudents": "עד {count} תלמידים ברשימת כל כיתה",
       "freeLiveGames": "עד {count} משחקי כיתה חיים בחודש",
       "proPlanName": "פרו למורים",
-      "unlimitedAccess": "כל מה שצריך כדי לצמוח",
       "popular": "הכי פופולרי",
       "faqTitle": "שאלות נפוצות",
       "faqCancel": "אפשר לבטל בכל עת?",
-      "faqCancelAnswer": "כן. אפשר לבטל את המנוי בכל עת דרך פורטל החיובים. הגישה לפרו נמשכת עד סוף החודש הנוכחי.",
       "faqAutoRenew": "האם אחויב אוטומטית?",
       "faqAutoRenewAnswer": "כן, המנוי מתחדש מדי חודש. תקבלו מייל תזכורת לפני כל חידוש. בטלו בכל עת כדי לעצור חיובים עתידיים.",
-      "faqDataLoss": "אאבד את הנתונים שלי אם אבטל?",
-      "faqDataLossAnswer": "לא. אם תבטלו, הכיתות, השיעורים ונתוני התלמידים נשארים שמורים. כשתפעילו שוב את פרו למורים, הכול נפתח בדיוק כמו שהשארתם.",
       "legalNote": "בשדרוג אתם מסכימים לתנאי השימוש ומבינים את מדיניות ההחזרים שלנו.",
       "refundPolicy": "מדיניות החזרים",
-      "renewsOn": "החידוש הבא",
       "canceledAt": "ביטול ממתין בסוף התקופה הנוכחית",
       "manageSubscription": "ניהול מנוי",
       "districtTitle": "בית ספר או רשות?",
-      "districtSubtitle": "מנהלים כמה מורים או כיתות? אנחנו מציעים תמחור גמיש לבתי ספר ורשויות חינוך.",
       "districtCta": "צרו קשר לתמחור לבתי ספר",
       "checkoutUnavailable": "התשלום סגור כרגע ולא חויבתם. נסו שוב עוד מעט.",
       "teacherOnly": "פרו למורים מיועד לחשבונות מורים, והחשבון הזה מוגדר כתלמיד או שחקן. כדי להירשם, התחברו עם חשבון המורה שלכם.",
@@ -16588,8 +16090,7 @@ const he = {
       }
     },
     "teacher": {
-      "activeGames": "משחקים פעילים",
-      "noActiveGames": "אין משחקים פעילים"
+      "activeGames": "משחקים פעילים"
     },
     "accessRequired": "נדרשת גישת מורה",
     "accessDenied": "הדף הזה דורש הרשאות מורה.",
@@ -16620,24 +16121,16 @@ const he = {
       "manage": "ניהול",
       "build": "בנייה",
       "createLesson": "יצירת שיעור חדש",
-      "createLessonDescription": "בנו שיעורי אוצר מילים והקצו אותם לכיתות שלכם",
-      "quickTip": "טיפ מהיר",
-      "quickTipDescription": "התחילו משחק כיתתי לתרגול אוצר מילים עם כל התלמידים יחד. הם מצטרפים עם קוד משחק פשוט.",
       "quickStart": "התחלה מהירה",
-      "repeatLastGame": "חזרו על המשחק האחרון",
       "repeatLastGameDesc": "אותה כיתה, אותה רשימה, לחיצה אחת",
       "lastPlayed": "שוחק לאחרונה",
-      "noRecentGames": "אין משחקים אחרונים",
       "assignments": "משימות",
       "track": "מעקב",
-      "duelActivity": "פעילות דו-קרבות",
       "live": "חי",
       "selectClassroom": "בחרו כיתה",
-      "createClassroomFirst": "צרו כיתה כדי לעקוב אחרי משימות ופעילות דו-קרבות",
       "reviewEmptyHint": "צרו את הכיתה הראשונה כדי לפתוח אנליטיקה, משימות ודוחות.",
       "analytics": "אנליטיקה",
       "insights": "תובנות",
-      "viewReports": "צפו בדוחות",
       "viewReportsDesc": "צפו בדוחות מפורטים ואנליטיקה על הכיתות שלכם",
       "tools": "כלי כיתה",
       "studentsPresentTitle": "{count} תלמידים נמצאים עכשיו ב-{classroom}",
@@ -16653,9 +16146,6 @@ const he = {
     },
     "game": {
       "qrCode": "הצגת קוד QR",
-      "hideQrCode": "הסתרת קוד QR",
-      "projectMode": "הקרנה על המסך",
-      "exitProject": "יציאה מהקרנה",
       "copyLink": "העתקת קישור",
       "linkCopied": "קישור המשחק הועתק",
       "scanToJoin": "סרקו להצטרפות"
@@ -16665,7 +16155,6 @@ const he = {
         "toggle": "דו־קרבות יריבים",
         "hint": "לכל תלמיד ותלמידה יריב אחד ברמה דומה לסיבוב."
       },
-      "studentCap": "{{count}} מתוך {{limit}} תלמידים",
       "studentCapActive": "{{count}} תלמידים פעילים",
       "capTrialCta": "נסו את Pro חינם ל-7 ימים",
       "studentCapHeadsUpFull": "הרשימה מלאה בתלמידים פעילים. תלמידים חדשים עדיין יכולים להצטרף כשמשחק פעיל.",
@@ -16767,7 +16256,6 @@ const he = {
         "large": "גדול (7×7)"
       },
       "create": "צרו כיתה",
-      "createAnother": "צרו כיתה נוספת",
       "newClassHint": "לכל כיתה קוד הצטרפות משלה.",
       "creating": "יוצרים...",
       "defaultName": "הכיתה שלי",
@@ -16784,7 +16272,6 @@ const he = {
       "linkCopied": "קישור ההזמנה הועתק",
       "members": "{{count}} תלמידים",
       "member": "תלמיד אחד",
-      "noMembers": "אין תלמידים עדיין",
       "settingUp": "מכינים את הכיתה...",
       "language": "שפה",
       "created": "{{classroomName}} נוצרה. שתפו את הקוד כדי להתחיל.",
@@ -16799,7 +16286,6 @@ const he = {
       "googleClassroomTitle": "הצטרפו ל{{name}} ב-LexiClash",
       "googleClassroomBody": "הקישו על הקישור כדי להצטרף לכיתה. בלי חשבון, פשוט בוחרים שם.",
       "createdBannerBody": "שתפו את הקוד עם התלמידים.",
-      "dismissBanner": "הבנתי",
       "card": {
         "assign": "להקצות",
         "report": "דוח"
@@ -16840,11 +16326,8 @@ const he = {
       },
       "presenter": {
         "present": "הציגו על המסך",
-        "visitUrl": "היכנסו ל:",
         "orEnterCode": "או הזינו קוד:",
         "scanQr": "סרקו קוד QR:",
-        "shareTip": "שתפו את הקוד עם התלמידים דרך Google Classroom, דוא״ל או SMS",
-        "pressEscape": "לחצו ESC כדי לצאת",
         "exit": "יציאה מההצגה"
       },
       "defaultLanguage": "שפת ברירת מחדל",
@@ -16895,10 +16378,7 @@ const he = {
     },
     "lesson": {
       "sectionTitle": "השיעורים שלכם",
-      "pasteWords": "הדביקו את רשימת המילים",
       "pasteWordsPlaceholder": "מילה בכל שורה, או מופרדות בפסיקים",
-      "pasteWordsParsed": "{count} מילים מוכנות",
-      "pasteWordsAdd": "הוסיפו {count} מילים",
       "create": "צרו שיעור",
       "edit": "ערכו שיעור",
       "delete": "מחקו שיעור",
@@ -16918,10 +16398,7 @@ const he = {
       "singleWordsOnly": "על הלוח אפשר לשחק רק מילים בודדות. הסירו או פצלו: {{terms}}",
       "notSingleWord": "לא מילה אחת",
       "cannotIntegrate": "מעקב בלבד",
-      "assignToClassroom": "שייך לכיתה (אופציונלי)",
-      "noClassroomSelected": "ללא כיתה (שיעור אישי)",
       "isPublic": "הפכו לציבורי",
-      "publicDescription": "מורים אחרים יוכלו להשתמש בשיעור",
       "save": "שמרו שיעור",
       "saved": "השיעור נשמר",
       "noLessons": "אין שיעורים עדיין",
@@ -16946,7 +16423,6 @@ const he = {
       },
       "definitionPlaceholder": "הוסיפו הגדרה (אופציונלי)...",
       "definitionCoverage": "{{count}}/{{total}} הגדרות",
-      "saveChanges": "שמרו שינויים",
       "editLesson": "ערכו מילים והגדרות",
       "moreWords": "+{{count}} מילים נוספות",
       "bulkImport": "ייבוא מרוכז",
@@ -16967,7 +16443,6 @@ const he = {
       "resumeDraftButton": "המשיכו",
       "discardDraftButton": "מחקו",
       "startFromTemplate": "התחילו מתבנית",
-      "templateLoaded": "התבנית נטענה: {{count}} מילים",
       "words_one": "מילה אחת",
       "words_other": "{{count}} מילים"
     },
@@ -17017,7 +16492,6 @@ const he = {
       "words": "מילים",
       "dueDate": "תאריך יעד",
       "selectDate": "בחרו תאריך יעד",
-      "quickSelect": "בחירה מהירה",
       "today": "היום",
       "tomorrow": "מחר",
       "goals": {
@@ -17105,13 +16579,9 @@ const he = {
       "findNWords_other": "מצאו {{count}} מילים"
     },
     "completion": {
-      "overallProgress": "התקדמות כללית",
       "studentsCompleted": "תלמידים השלימו",
       "student": "תלמיד",
-      "notCompleted": "לא הושלם",
-      "strugglingAreas": "תחומי קושי",
       "studentsMissed": "תלמידים החטיאו",
-      "noStrugglingAreas": "לא זוהו תחומי קושי",
       "playedCount": "{played}/{total} שיחקו",
       "nobodyYet": "עוד אף אחד לא שיחק. התוצאות יופיעו כאן כשהתלמידים יסיימו.",
       "needHelp": "צריכים עזרה",
@@ -17119,11 +16589,8 @@ const he = {
       "mostMissed": "המילים שהכי טעו בהן",
       "missedBy": "{count}/{played} טעו",
       "notPlayedTitle": "עוד לא שיחקו ({count})",
-      "allPlayed": "כולם שיחקו.",
       "noMisses": "בלי טעויות",
-      "loadFailed": "לא הצלחנו לטעון מי שיחק.",
-      "eachStudent": "כל תלמיד ({count})",
-      "noScores": "אין עדיין ציונים: המשחקים האלה לא שמרו תוצאות למילים."
+      "loadFailed": "לא הצלחנו לטעון מי שיחק."
     },
     "tracking": {
       "all": "הכל",
@@ -17132,19 +16599,15 @@ const he = {
       "completed": "הושלם",
       "practice": "תרגול",
       "duel": "דו-קרב",
-      "statusActive": "פעיל",
       "statusOverdue": "באיחור",
       "statusCompleted": "הושלם",
       "untitledLesson": "שיעור ללא כותרת",
       "dueDate": "יעד",
       "studentsCompleted": "תלמידים",
       "createAssignment": "צרו משימה",
-      "noAssignments": "אין משימות עדיין",
-      "noAssignmentsFilter": "אין משימות בקטגוריה זו",
       "createFirst": "צרו משימה ראשונה"
     },
     "duels": {
-      "noDuels": "אין פעילות דו-קרבות לאחרונה",
       "points": "נק׳",
       "async": "אסינכרוני",
       "realtime": "חי"
@@ -17157,23 +16620,10 @@ const he = {
       "accuracy": "דיוק",
       "lastActive": "פעילות אחרונה",
       "noData": "אין נתונים עדיין",
-      "noProgressYet": "אין עדיין התקדמות תלמידים לשיעור זה",
-      "selectFilters": "בחרו כיתה ושיעור לצפייה בהתקדמות",
-      "assignLessons": "שייכו שיעורים כדי לעקוב אחר התקדמות",
       "chartTitle": "התקדמות הכיתה",
       "wordsLearned": "מילים שנלמדו",
-      "expandDetails": "הצגת פירוט",
-      "exportCSV": "ייצוא CSV",
       "exportSuccess": "הייצוא הושלם",
-      "noDataToExport": "אין נתונים לייצוא",
-      "allClassrooms": "כל הכיתות",
-      "allLessons": "כל השיעורים",
       "anonymousStudent": "תלמיד {{id}}",
-      "breakdownWord": "מילה",
-      "breakdownAttempts": "ניסיונות",
-      "breakdownCorrect": "נכון",
-      "statusMastered": "נרכש",
-      "statusLearning": "בלמידה",
       "noWordsYet": "עדיין לא נוסו מילים"
     },
     "stats": {
@@ -17514,10 +16964,6 @@ const he = {
       "preview": "תצוגה מקדימה",
       "wordCount": "{{count}} מילים",
       "noResults": "לא נמצאו רשימות שמתאימות לסינון שלכם",
-      "selectGrade": "בחרו שכבת גיל",
-      "selectSubject": "בחרו מקצוע",
-      "allGrades": "כל השכבות",
-      "allSubjects": "כל המקצועות",
       "filters": {
         "title": "סינון רשימות",
         "grade": "שכבת גיל",
@@ -17682,9 +17128,6 @@ const he = {
       "title": "מה חדש למורים",
       "button": "מה חדש"
     },
-    "subscription": {
-      "classLimitReached": "הגעתם למגבלת הכיתות בחינם. שדרגו לפרו לכיתות ללא הגבלה."
-    },
     "lobby": {
       "joinTitle": "הצטרפו למשחק"
     },
@@ -17752,12 +17195,9 @@ const he = {
       "sheetHint": "נגעו בפוסטר אחר ונפתח את החדר איתו במקום.",
       "close": "נשארים עם זה",
       "settings": "כוונון עדין",
-      "settingsHide": "סגירת הכוונון",
       "needsLesson": "קודם בוחרים רשימת מילים",
       "launch": "מתחילים משחק: {{mode}}",
       "tapAgain": "הקישו שוב כדי להתחיל",
-      "moreModes": "עוד משחקים ({{count}})",
-      "fewerModes": "פחות משחקים",
       "sameCode": "אותו קוד, אף אחד לא צריך להיכנס מחדש.",
       "switched": "עכשיו משחקים {{mode}}, אותו קוד.",
       "switchFailed": "ההחלפה לא נתפסה. נסו שוב.",
@@ -17778,7 +17218,6 @@ const he = {
       "joinAt": "היכנסו לכתובת",
       "gameCode": "קוד הכיתה",
       "scanToJoin": "או סרקו",
-      "inTheRoom": "בחדר",
       "readyCount": "{{ready}} מתוך {{total}} מוכנים",
       "nobodyYet": "עוד אף אחד לא נכנס",
       "nobodyYetHint": "הקלידו את הקוד למעלה. הראשון שנכנס תופס את הכתר.",
@@ -17832,9 +17271,7 @@ const he = {
     "wordcraftLive": {
       "rival": "הברון",
       "you": "אתם",
-      "vsRival": "אתם מול הברון",
       "tapLetters": "מקישים על אותיות כדי לבנות מילה",
-      "tapStart": "מקישים על המשבצת שבה המילה מתחילה",
       "place": "להניח",
       "recall": "ביטול",
       "switchDirection": "החלפת כיוון",
@@ -17865,7 +17302,6 @@ const he = {
       "readyCount": "{{ready}} מתוך {{total}} מוכנים למשחק",
       "questions": "{{count}} שאלות",
       "words": "{{count}} מילים",
-      "lockedBadge": "נעול",
       "played": "שיחקתם {{count}} פעמים",
       "nothingReady": "אין עדיין מילים בשיעור הזה. בקשו מהמורה להוסיף וחזרו לכאן.",
       "nextMode": "הבא: {{mode}}",
@@ -18082,11 +17518,9 @@ const he = {
         "boardLabel": "לוח אותיות לדוגמה",
         "samplePath": "מודגש: {word}",
         "minLength": "מילים חייבות להכיל לפחות {count} אותיות.",
-        "hiddenWords": "מילים שמוסתרות בלוח הזה",
-        "noneHidden": "אף אחת מהמילים שנבחרו לא נכנסת בלוח בגודל הזה."
+        "hiddenWords": "מילים שמוסתרות בלוח הזה"
       },
       "shuffle": "ערבוב הלוח לדוגמה",
-      "freshBoardNote": "זו רק דוגמה. הלוח האמיתי נוצר מחדש כשמתחילים את המשחק, עם שילוב אחר של המילים שלכם.",
       "skipped": {
         "title": "מילים שלא יופיעו בלוח",
         "subtitle": "התלמידים עדיין מתרגלים אותן בשיעורים; פשוט אי אפשר לסמן אותן על רשת אותיות.",
@@ -18181,9 +17615,6 @@ const he = {
       "coverageMeterLabel": "{{percent}}% ממילות השיעור נמצאו",
       "moreWaysToReteach": "עוד דרכים ללמד מחדש את המילים",
       "fullReport": "דוח מלא",
-      "unlockReport": "פתחו דוח מלא: {{price}} לחודש",
-      "unlockReportMissed": "ראו מי פספס את {{count}} המילים האלה: {{price}} לחודש",
-      "unlockReportTrial": "נסו פרו בחינם {{days}} ימים: ראו מי פספס מה",
       "neverPlaced": "לא הופיעו על הלוח",
       "neverPlacedHint": "הלוח לא הצליח להכיל אותן, הכיתה מעולם לא ראתה אותן. התחילו סיבוב חוזר כדי לתת להן הזדמנות.",
       "needsHelp": {
@@ -18264,9 +17695,6 @@ const he = {
       "launchMissGapQuestionPackLive": "משחק חי עם שאלות על המילים שפספסו",
       "missGapQuestionPackTitle": "שאלות על המילים שפספסו: {{lesson}}",
       "unpluggedReteachHint": "התלמידים עונים על דף התרגול המודפס, בלי מכשירים",
-      "unpluggedReteachReveal": "חשפו",
-      "unpluggedReteachNext": "הבא",
-      "unpluggedReteachPrev": "הקודם",
       "unpluggedReteachProgress": "מילה {{current}} מתוך {{total}}",
       "unpluggedGameScore": "ניקוד הכיתה",
       "unpluggedGameStreak": "רצף",
@@ -18299,13 +17727,11 @@ const he = {
       "shareMissGapPracticeText": "{{lesson}}: תרגול לבית על המילים שפספסו (להדפסה או לשמירה כ-PDF): {{missed}}",
       "missGapPracticeEyebrow": "תרגול לבית",
       "missGapPracticeSubtitle": "דף תרגול להדפסה עם המילים שהכיתה פספסה. פותחים, מדפיסים או שומרים כ-PDF. בלי מכשירים.",
-      "missGapPracticeFoil": "ל-Kahoot Unplugged אין שיעורי בית. ל-LexiClash יש",
       "missGapPracticePrintPdf": "הדפסה / שמירת PDF לתרגול",
       "assignMissGapAsyncHomework": "שיעורי בית על המילים שפספסו",
       "assignMissGapAsyncEyebrow": "שיעורי בית אסינכרוניים",
       "assignMissGapAsyncHeading": "תרגול miss-gap עם תאריך יעד",
       "assignMissGapAsyncSubtitle": "התלמידים משחקים משחק של שתי דקות על המילים שהכיתה פספסה. אתם רואים מי סיים, וסיום בזמן שומר על רצף הכיתה.",
-      "assignMissGapAsyncFoil": "Kahootopia Assignments הם שיעורי בית של משחק חי. LexiClash משבצת תרגול miss-gap אסינכרוני שמזין את רצף הכיתה",
       "assignMissGapAsyncDueLabel": "תאריך יעד",
       "assignMissGapAsyncDueBanner": "יעד {{due}}: סיימו את תרגול ה-miss-gap כדי לשמור על רצף הכיתה",
       "assignMissGapAsyncGoogleClassroom": "שיבוץ miss-gap אסינכרוני ב-Google Classroom",
@@ -18315,15 +17741,10 @@ const he = {
       "assignMissGapAsyncShareCopied": "הקישור הועתק. הדביקו להורים או ל-Classroom",
       "assignMissGapAsyncUntracked": "התחברו כמורה של הכיתה כדי שהקישור יתעד מי סיים.",
       "assignMissGapAsyncShareText": "{{lesson}}, שיעורי בית miss-gap אסינכרוניים עד {{due}}: {{missed}}",
-      "assignMissGapAsyncComplete": "סמנו תרגול כהושלם (מזין את רצף הכיתה)",
-      "assignMissGapAsyncCompleted": "התרגול הושלם. רצף הכיתה עודכן",
-      "assignMissGapAsyncStreak": "רצף כיתה: {{streak}} יום/ימים",
       "missGapGradePassbackEyebrow": "העברת ציון ל-Google Classroom",
       "missGapGradePassbackHeading": "הגשת ציון miss-gap",
       "missGapGradePassbackSubtitle": "התרגול הושלם. הציון מוכן להגשה ליומן הציונים של הכיתה.",
-      "missGapGradePassbackFoil": "Kahoot Marketplace מסנכרן ציונים ל-Classroom. LexiClash עושה זאת לשיעורי miss-gap אסינכרוניים, בלי OAuth לרשימת תלמידים",
       "missGapGradePassbackScore": "ציון: {{points}} / {{max}}",
-      "missGapGradePassbackOnTime": "בזמן: ציון מלא + רצף כיתה",
       "missGapGradePassbackLate": "הגשה באיחור: ציון טיוטה מופחת (הרצף לא משתנה)",
       "missGapGradePassbackDue": "תאריך יעד {{due}}",
       "missGapGradePassbackPrivacy": "לא משתפים שמות ולא מייבאים רשימת כיתה. מוגש רק הציון של התרגול הזה.",
@@ -18336,7 +17757,6 @@ const he = {
       "unpluggedGradePassbackEyebrow": "העברת ציון ל־Google Classroom",
       "unpluggedGradePassbackHeading": "הגשת ציון Unplugged reteach",
       "unpluggedGradePassbackSubtitle": "השיעור החי הסתיים. cleared/total של הכיתה מוכן לספר הציונים של Classroom.",
-      "unpluggedGradePassbackFoil": "תוסף Kahoot Classroom מסנכרן ציונים חיים לספר הציונים. LexiClash עושה את אותו דבר ל־Unplugged reteach בלי OAuth של רשימת תלמידים",
       "unpluggedGradePassbackScore": "ציון: {{points}} / {{max}}",
       "unpluggedGradePassbackCleared": "הכיתה הצליחה {{cleared}} / {{total}} ({{accuracy}}%)",
       "unpluggedGradePassbackOnTime": "בזמן: מלוא נקודות הדיוק",
@@ -18353,7 +17773,6 @@ const he = {
       "missGapWhatsAppHeading": "שליחת כרטיס תרגול miss-gap להורים בוואטסאפ",
       "missGapWhatsAppSubtitle": "שולחים את כרטיס התרגול ישירות לצ'אט ההורים בלחיצה אחת. מילים של הכיתה בלבד, בלי שמות תלמידים.",
       "missGapWhatsAppParentSubtitle": "תרגלו עם הילד/ה את המילים שפספסו מ־{{lesson}}. הדפיסו או פתחו את הכרטיס.",
-      "missGapWhatsAppFoil": "סנכרון ציונים של Classroom נעצר ביומן הציונים. LexiClash שולח את כרטיס miss-gap הביתה בוואטסאפ",
       "missGapWhatsAppDue": "מועד הגשה {{due}}",
       "missGapWhatsAppWordsLabel": "מילות כיתה לתרגול",
       "missGapWhatsAppPrivacy": "בלי שמות תלמידים. רק מילות כיתה, בטוח להדבקה בקבוצת הורים בוואטסאפ.",
@@ -18415,7 +17834,6 @@ const he = {
       "forTeachers": "למורים",
       "myClassroom": "הכיתה שלי"
     },
-    "reviewDue": "{{count}} מילים לחזרה",
     "postGame": {
       "wordsYouLearned": "מילים שלמדתם",
       "found": "נמצאו",
@@ -18605,18 +18023,7 @@ const he = {
       "pinInvite": "נעצו עד {{max}} מועדפים"
     },
     "mastery": {
-      "flashcardPerfect": "מושלם, שלטתם בכל {{count}} המילים!",
-      "flashcardProgress": "למדתם {{count}} מילים!",
-      "newWordsDiscovered": "גיליתם {{count}} מילים חדשות!",
       "keepPracticing": "תרגול מעולה, המשיכו לאתר מילים!",
-      "matchingPerfect": "התאמה מושלמת!",
-      "matchingProgress": "התאמתם {{count}} זוגות!",
-      "spellingPerfect": "איות מושלם!",
-      "spellingProgress": "כתבתם נכון {{count}} מילים!",
-      "blitzResult": "מצאתם {{count}} מילים ב-60 שניות!",
-      "dailyChallengeComplete": "האתגר היומי הושלם!",
-      "lessonMastered": "השיעור הושלם בשליטה מלאה, המילים בכיס.",
-      "lessonProgress": "כל הכבוד! המשיכו לתרגל.",
       "duel": {
         "win": "ניצחון, משחק מעולה!",
         "loss": "ניסיון יפה, בסיבוב הבא תנצחו!",
@@ -18740,7 +18147,6 @@ const he = {
       },
       "pressureFailed": "לא הצלחנו לשמור את ההגדרות. נסו שוב.",
       "pressureNeedsPro": "בקרות הלחץ הן חלק מפרו למורים.",
-      "defaultClassroomName": "הכיתה שלי",
       "questions": "שאלות",
       "perQuestion": "לכל שאלה",
       "namePrompt": {
@@ -18761,7 +18167,6 @@ const he = {
       "deselectAll": "ביטול בחירה",
       "gameCreated": "המשחק נוצר!",
       "gameSettings": "הגדרות משחק",
-      "joinedStudents": "תלמידים שהצטרפו",
       "lessonsSelected": "{{count}} שיעורים נבחרו",
       "lessonSelected": "שיעור אחד נבחר",
       "missingRequirements": "חסרים פרטים",
@@ -18774,23 +18179,18 @@ const he = {
       "noClassrooms": "עדיין אין כיתות",
       "noLessonsAvailable": "אין שיעורים זמינים",
       "noStudentsYet": "עדיין אף תלמיד לא הצטרף",
-      "reviewAndStart": "סקירה והתחלה",
       "scanToJoin": "סרקו להצטרפות",
       "selectAllLessons": "בחרו הכול",
       "selectClassroom": "בחירת כיתה",
-      "selectClassroomAndLessons": "הגדרת משחק",
       "selectClassroomAndLessonsDesc": "בחרו כיתה ושיעורים",
       "selectLessons": "בחירת שיעורים",
       "shareCode": "שתפו קוד",
-      "shareCodeWithStudents": "שתפו את הקוד עם התלמידים",
       "startGame": "התחילו משחק",
       "createRoom": "צרו חדר",
       "startGameDescription": "הפעלת משחק כיתתי",
       "studentCount": "{{count}} תלמידים הצטרפו",
-      "studentsCanScan": "התלמידים יכולים לסרוק את קוד ה-QR להצטרפות",
       "title": "משחק כיתתי",
       "waitingForPlayers": "מכינים את משחק הכיתה שלך...",
-      "waitingForStudents": "ממתין לתלמידים",
       "words": "{{count}} מילים",
       "words_one": "מילה אחת",
       "words_other": "{{count}} מילים"
@@ -18853,8 +18253,6 @@ const he = {
         "duels": "קרבות מילים בזמן אמת",
         "freeForever": "מורים חדשים מקבלים 7 ימים בחינם עם כרטיס, ואז $9 לחודש. התלמידים תמיד משחקים בחינם.",
         "proTier": "פרו למורים",
-        "everythingInFree": "כל מה שיש בתוכנית החינמית",
-        "classLimitPro": "כיתות ללא הגבלה",
         "studentLimitPro": "בלי תקרה לגודל הכיתה",
         "analytics": "מעקב התקדמות לכל תלמיד",
         "chooseNow": "לשדרג לפרו למורים",
@@ -18865,17 +18263,11 @@ const he = {
         "headline": "דו-קרב מילים",
         "subtext": "התחרו מול חברים בזמן אמת"
       },
-      "freeAccess": "7 ימים בחינם",
       "resourcesAriaLabel": "משאבי לימוד",
-      "goToDashboard": "מעבר ללוח הבקרה",
       "premium": "פרימיום",
-      "roleGuest": "אורח",
-      "roleStudent": "תלמיד",
-      "roleTeacher": "מורה",
       "socialProof": "לא רק אתם לומדים פה.",
       "student": "תלמיד",
       "studentCta": "התחילו ללמוד",
-      "studentJoinCta": "הצטרפות עם קוד כיתה",
       "studentDesc": "בנו אוצר מילים דרך משחק",
       "studentFeature1": "עקבו אחר ההתקדמות",
       "studentFeature2": "צברו XP ותגים",
@@ -18892,16 +18284,11 @@ const he = {
       "hero": {
         "eyebrow": "למורים בכיתות בעברית, אנגלית, שוודית, יפנית, ספרדית ורוסית",
         "h1": "משחקי אוצר מילים לכיתה שלכם. בלי חשבונות לתלמידים.",
-        "sub": "משחקי מילים רב-משתתפים לכל הכיתה עם רשימות המילים שלכם. בלי חשבונות, בלי פרסומות, בלי הורדות. משחקים בכל דפדפן. נבנה במקור ל-{count} שפות. למורים 7 ימים בחינם עם כרטיס, ואחר כך פרו למורים עולה $9 לחודש לכיתות ותלמידים ללא הגבלה.",
-        "cta_primary": "בקשו גישת מורה",
-        "cta_secondary": "צפו בהדגמה",
-        "cta_note": "7 ימים בחינם, ואז $9 לחודש • גישה מיידית",
-        "cta_schools": "בית ספר או מחוז? ראו תוכניות ←"
+        "sub": "משחקי מילים רב-משתתפים לכל הכיתה עם רשימות המילים שלכם. בלי חשבונות, בלי פרסומות, בלי הורדות. משחקים בכל דפדפן. נבנה במקור ל-{count} שפות. למורים 7 ימים בחינם עם כרטיס, ואחר כך פרו למורים עולה $9 לחודש לכיתות ותלמידים ללא הגבלה."
       },
       "mock": {
         "tab": "משחק כיתתי",
         "live": "חי",
-        "join_label": "קוד הצטרפות",
         "players": "28 משחקים",
         "board_caption": "הקישו על אותיות כדי לאיית מילים",
         "leaderboard_title": "טבלת מובילים חיה",
@@ -18980,11 +18367,7 @@ const he = {
         },
         "row": {
           "native_multilingual": "תמיכה מלאה בכל שפה (עברית RTL, IME יפני)",
-          "ad_free_students": "אפס פרסומות לתלמידים",
-          "live_multiplayer": "משחק רב-משתתפים חי",
-          "brain_training": "אימוני מוח",
-          "game_variety": "6 מצבי משחק ומעלה",
-          "free_for_teachers": "התלמידים תמיד משחקים בחינם"
+          "ad_free_students": "אפס פרסומות לתלמידים"
         }
       },
       "trust": {
@@ -19044,11 +18427,9 @@ const he = {
         "button": "צרו קשר לגבי מחיר מוסדי"
       },
       "esl-word-games": {
-        "course_name": "משחקי מילים ESL של LexiClash",
         "course_desc": "משחקי אוצר מילים, איות, וריבוי משתתפים חיים לכיתות ESL ב-6 שפות."
       },
       "vocabulary-games-classroom": {
-        "course_name": "משחקי אוצר מילים לכיתה",
         "course_desc": "משחקי אוצר מילים חיים ואסינכרוניים עם ניתוח מורה, ללא מודעות לתלמידים."
       },
       "welcomeBack": "ברוכים השבים",
@@ -19088,11 +18469,9 @@ const he = {
       "level": "רמה {{level}}",
       "reached": "אבן דרך הושגה!",
       "titleUnlocked": "תואר נפתח!",
-      "xpBonus": "+{{xp}} XP",
-      "xpRemaining": "{{xp}} XP לרמה הבאה"
+      "xpBonus": "+{{xp}} XP"
     },
     "onboarding": {
-      "getStarted": "יאללה!",
       "of": "מתוך",
       "step": "שלב {{current}}",
       "title": "איך LexiClash עובד בכיתה שלך",
@@ -19616,13 +18995,11 @@ const he = {
       },
       "gameEnded": {
         "joinClassLine": "המשחק של המורה בדיוק הסתיים. הצטרפו לכיתה עכשיו ותהיו בפנים במשחק הבא.",
-        "nextGameToast": "המשחק הזה בדיוק הסתיים. אתם כבר בכיתה, אז תצטרפו למשחק הבא.",
         "title": "המשחק הזה נגמר",
         "restart": "התחילו משחק מחדש",
         "retry": "נסו שוב",
         "toClass": "חזרה לכיתה שלי",
         "newCode": "הזינו קוד חדש",
-        "practiceLine": "המשחק של המורה הסתיים. אפשר לשחק במקום זה בסבב התרגול של היום.",
         "practiceCta": "לשחק בסבב התרגול של היום"
       },
       "lessonsAssigned": "שיעורים שהוקצו",
@@ -19658,7 +19035,6 @@ const he = {
       "save": "שמירה",
       "saved": "נשמר",
       "saving": "שומר...",
-      "setDefault": "קבעו כברירת מחדל",
       "setDefaultDesc": "להשתמש בהגדרות האלה כברירת מחדל",
       "settings": "הגדרות",
       "timer": "טיימר"
@@ -19680,25 +19056,13 @@ const he = {
     "teacher": {
       "activeGames": "משחקים פעילים",
       "noActiveGames": "אין משחקים כרגע",
-      "welcome_banner_title": "ברוכים הבאים! 🎉",
-      "welcome_banner_body": "אושרתם! עכשיו אפשר לפתוח כיתות, להפעיל משחקים ולעקוב אחר ההתקדמות של התלמידים.",
-      "welcome_banner_dismiss": "הבנתי"
+      "welcome_banner_title": "ברוכים הבאים! 🎉"
     },
     "tour": {
-      "watchButton": "ראו איך זה עובד",
-      "goToStep": "מעבר לשלב {n}",
       "title": "איך זה עובד",
       "classroomNameLabel": "שם הכיתה",
       "languageFocusLabel": "התמקדות בשפה",
-      "englishLearnersOption": "לומדי אנגלית",
-      "createClassroomButton": "יצירת כיתה",
-      "shareCodeText": "שתפו את הקוד עם התלמידים",
-      "codeFormatLabel": "קוד בן 6 תווים",
-      "enterCodeOnPhonesText": "התלמידים מזינים את הקוד בטלפונים שלהם",
-      "studentsJoinOneByOneText": "התלמידים מצטרפים אחד אחרי השני",
-      "studentJoinedBadge": "הצטרף",
-      "nStudentsJoinedText": "{count} מתוך 3 תלמידים הצטרפו",
-      "roundResultsHeading": "תוצאות הסיבוב הראשון"
+      "codeFormatLabel": "קוד בן 6 תווים"
     },
     "wordOfTheDay": {
       "title": "המילה היומית",
@@ -19710,14 +19074,10 @@ const he = {
       "found": "נמצאו",
       "total": "סה״כ",
       "completion": "ניקוד",
-      "foundList": "מילים שמצאתם",
-      "missedList": "מילים שפספסתם",
       "perfectScore": "מושלם! מצאתם את כל המילים 🎉"
     },
     "badges": {
       "wordExplorer": "חוקר מילים",
-      "vocabMaster": "אלוף אוצר המילים",
-      "speedScholar": "תלמיד מהיר",
       "locked": "נעול"
     },
     "reports": {
@@ -19725,22 +19085,14 @@ const he = {
       "subtitle": "הפיקו דוחות מפורטים לתלמידים ולהורים",
       "classReport": "דוח התקדמות כיתתי",
       "studentReport": "דוח התקדמות תלמיד",
-      "exportPDF": "ייצוא PDF",
-      "exportCSV": "ייצוא CSV",
       "generateReport": "צרו דוח",
       "generating": "מייצר...",
       "dateRange": "טווח תאריכים",
       "allTime": "כל הזמנים",
       "lastWeek": "7 ימים אחרונים",
-      "lastMonth": "30 ימים אחרונים",
       "custom": "טווח מותאם",
       "from": "מתאריך",
       "to": "עד תאריך",
-      "selectStudent": "בחרו תלמיד",
-      "allStudents": "כל התלמידים",
-      "noDataAvailable": "אין נתונים לתקופה הזו",
-      "reportGenerated": "הדוח נוצר",
-      "downloadReady": "הדוח מוכן להורדה",
       "metrics": {
         "wordsLearned": "מילים שנלמדו",
         "totalWords": "סה\"כ מילים",
@@ -19767,16 +19119,11 @@ const he = {
         "practiceHistory": "היסטוריית תרגול",
         "recommendations": "המלצות"
       },
-      "studentRanking": "דירוג תלמידים",
       "rank": "דירוג",
       "student": "תלמיד",
       "score": "ציון",
       "noStudents": "לא נמצאו תלמידים",
-      "printReport": "הדפסת דוח",
-      "emailReport": "שלחו דוח במייל",
       "error": {
-        "generateFailed": "יצירת הדוח נכשלה",
-        "exportFailed": "ייצוא הדוח נכשל",
         "noData": "אין נתונים לדוח"
       }
     },
@@ -19805,13 +19152,11 @@ const he = {
       "rate_limited": "נסו שוב בעוד 24 שעות.",
       "success_title": "אתם בפנים! 🎉",
       "success_body": "גישת המורה אושרה מיד.",
-      "success_next": "מעבירים אתכם ללוח הבקרה למורה…",
       "approval_pending_title": "קיבלנו! ⏳",
       "approval_pending_body": "הבקשה אצלנו, והאישור עוד מסתיים מצדנו.",
       "approval_pending_retry": "שלחו שוב כדי לנסות מיד, או המתינו. נשלח מייל ברגע שהכול מוכן.",
       "approval_pending_back": "חזרה לטופס",
       "pending_title": "הבקשה ממתינה לבדיקה",
-      "pending_body": "קיבלנו את הבקשה. נחזור אליכם במייל.",
       "load_error_title": "לא הצלחנו לבדוק את חשבון המורה שלכם",
       "load_error_body": "התקלה אצלנו, לא אצלכם. נסו שוב, ואם זה חוזר, טענו מחדש את הדף.",
       "load_error_retry": "לנסות שוב",
@@ -19830,13 +19175,7 @@ const he = {
       "submitted_on": "תאריך הגשה",
       "already_approved_title": "אתם כבר מאושרים! 🎉",
       "go_to_teacher": "ללוח המורה",
-      "class_ready_cta": "הכיתה מוכנה",
       "class_ready_title": "הכיתה שלכם מוכנה",
-      "class_ready_body": "שתפו את הקוד. התלמידים נכנסים מהטלפון — בלי חשבון.",
-      "class_ready_code": "קוד הצטרפות",
-      "class_ready_qr": "סרקו כדי להצטרף",
-      "class_ready_test": "הצטרפו מהטלפון כתלמיד לניסיון",
-      "class_ready_test_hint": "הצטרפות ניסיון לא מפעילה את תקופת הניסיון של הכיתה.",
       "class_ready_hq": "ללוח המורה",
       "class_ready_creating": "מכינים את הכיתה…",
       "class_ready_error": "לא הצלחנו לפתוח כיתה. נסו שוב, או עברו ללוח.",
@@ -19859,18 +19198,14 @@ const he = {
       "see_how": "רוצים לראות איך זה עובד? לתצוגה חיה של המשחק",
       "nav_pricing": "מחירים",
       "footer_note": "בלי חשבונות לתלמידים. התלמידים מצטרפים עם קוד כיתה ושם תצוגה.",
-      "hero_alt": "הקמע של LexiClash מקבל את פני כיתה מלאה בקוביות אותיות",
       "verify_email_title": "קודם אמתו את האימייל",
       "verify_email_body": "שלחנו קישור אימות אל {email}. אשרו אותו כדי לפתוח את בקשת גישת המורה.",
       "verify_email_resend": "שליחת אימייל אימות מחדש",
       "verify_email_sending": "שולח…",
       "verify_email_resent": "נשלח. בדקו בתיבת הדואר",
       "verify_email_refresh": "אימתתי, רענון",
-      "email_locked_hint": "הבקשות מקושרות לכתובת האימייל המאומתת של החשבון.",
       "greeting": "היי {name}! 👋",
       "greeting_noname": "עוד רגע וסיימנו! 👋",
-      "greeting_sub": "כבר יש לנו את השם והאימייל שלכם מהחשבון. נשארו רק שני דברים קטנים.",
-      "applying_as": "מגישים בתור",
       "role_q": "נתחיל: מה הכי מתאים לכם?",
       "use_case_q": "עכשיו החלק הכיפי 🎯",
       "use_case_hint": "איך תשתמשו בלקסיקלאש עם התלמידים? משפט־שניים זה מושלם.",
@@ -19881,8 +19216,6 @@ const he = {
       "use_case_ex3": "משחקים קבוצתיים חיים לתרגול איות",
       "use_case_remaining": "עוד {count} תווים",
       "use_case_ready": "מושלם, זה בדיוק מספיק ✨",
-      "school_q": "איפה הכיתה שלכם? (לא חובה)",
-      "school_placeholder": "בית ספר, מרכז לימודי או לימוד ביתי",
       "next": {
         "step1_title": "פותחים חשבון",
         "step1_body": "עם Google או מייל. בשלב הזה לא צריך כרטיס.",
@@ -19894,11 +19227,7 @@ const he = {
       "pro_title": "צריכים דוחות וניתוח התקדמות?",
       "pro_body": "{days} ימים בחינם, ואז {price} לחודש (דולר אמריקאי)",
       "pro_cta": "לפרטי מסלול Pro",
-      "regular_game_title": "לא מורה?",
-      "regular_game_body": "לקסיקלאש חינם לכולם. בואו לשחק, ותחזרו אם בא לכם כלים למורים.",
-      "try_mp": "משחק עם חברים",
-      "try_blast": "נסו Blast",
-      "try_daily": "המילה היומית"
+      "regular_game_title": "לא מורה?"
     },
     "trial": {
       "title": "תקופת הניסיון שלך כמורה פעילה 🎉",
@@ -19914,9 +19243,7 @@ const he = {
       "expired_title": "תקופת הניסיון שלך כמורה הסתיימה",
       "expired_kept": "הכיתות ורשימות המילים שלכם נשארות חינם. דוחות, שליטה במילים ומצב רגוע דורשים פרו.",
       "recap": "בתקופת הניסיון — משחקים שהרצתם: {{games}}, תלמידים ברשימה: {{students}}",
-      "recapGamesOnly": "בתקופת הניסיון — משחקים שהרצתם: {{games}}",
-      "expired_body": "תקופת הניסיון החינמית הסתיימה. הגישו בקשה מחדש או פנו אלינו כדי להמשיך עם מצב הכיתה.",
-      "renew_cta": "חידוש גישת מורה"
+      "recapGamesOnly": "בתקופת הניסיון — משחקים שהרצתם: {{games}}"
     },
     "forSchools": {
       "form": {
@@ -19989,21 +19316,15 @@ const he = {
   },
   "crazygames": {
     "ads": {
-      "watchForReward": "צפו בפרסומת וקבלו {{reward}}",
-      "adPlaying": "הפרסומת מתנגנת...",
-      "adError": "הפרסומת לא זמינה",
-      "adblockDetected": "זוהה חוסם פרסומות, חלק מהתכונות עשויות לא לעבוד",
-      "thanksForWatching": "תודה שצפיתם!"
+      "adError": "הפרסומת לא זמינה"
     },
     "cloudSave": {
       "syncing": "מסנכרנים התקדמות...",
       "syncSuccess": "ההתקדמות סונכרנה",
-      "syncError": "הסנכרון נכשל, ננסה שוב",
-      "conflictResolved": "ההתקדמות עודכנה מהענן"
+      "syncError": "הסנכרון נכשל, ננסה שוב"
     },
     "retention": {
       "streakDay": "יום {{n}} ברצף!",
-      "keepStreak": "חזרו מחר כדי לשמור על הרצף!",
       "firstDay": "משחק יפה! חזרו מחר כדי להתחיל רצף."
     }
   },
@@ -20069,7 +19390,6 @@ const he = {
   "notifications": {
     "title": "התראות",
     "bell": "התראות",
-    "bellUnread": "{count} התראות שלא נקראו",
     "empty": "אין התראות עדיין",
     "emptyDesc": "כשתקבלו התראות, הן יופיעו כאן",
     "markAllRead": "סמן הכל כנקרא",
@@ -20194,7 +19514,6 @@ const he = {
       "playClassic": "קלאסי",
       "playWordCraft": "וורדקראפט",
       "playCrossword": "תשבץ",
-      "playWordfall": "Wordfall",
       "playParty": "מסיבה",
       "playWordTower": "מגדל מילים"
     }
@@ -20261,7 +19580,6 @@ const he = {
   "availableOpponents": "יריבים זמינים",
   "backToLobby": "חזרה ללובי",
   "cancel": "ביטול",
-  "challengeAction": "אתגרו",
   "challengeFrom": "אתגר מ{{name}}",
   "challengePlayer": "אתגרו את {{name}}",
   "challengeReceived": "התקבל אתגר! ⚔️",
@@ -20287,7 +19605,6 @@ const he = {
   "realTime": "בזמן אמת",
   "turnBasedDesc": "שחקו בקצב שלכם",
   "realTimeDesc": "התחרו בשידור חי",
-  "waitingForStart": "ממתינים ליריב...",
   "timeRemaining": "זמן שנותר",
   "yourScore": "הניקוד שלך",
   "opponentScore": "ניקוד היריב",
@@ -20300,18 +19617,12 @@ const he = {
   "opponentDisconnected": "היריב התנתק",
   "autoForfeitMessage": "תנצחו אוטומטית אם לא יתחברו מחדש",
   "reconnecting": "מתחברים מחדש...",
-  "opponentReconnected": "היריב חזר!",
-  "waitingReconnect": "ממתינים לחיבור מחדש",
   "secondsLeft": "שניות נותרו",
   "forfeit": "פרישה",
   "forfeitTitle": "לפרוש מהדו-קרב?",
   "forfeitDescription": "תפסידו בדו-קרב הזה והיריב ינצח. אי אפשר לבטל.",
   "forfeitConfirm": "כן, לפרוש",
   "forfeitCancel": "ביטול",
-  "wonByForfeit": "ניצחון בפרישת יריב",
-  "lostByForfeit": "הפסד בפרישה",
-  "realtimeDuel": "דו-קרב בזמן אמת",
-  "duelComplete": "הדו-קרב הסתיים!",
   "duels": {
     "addWord": "הוסיפו מילה",
     "backToLobby": "חזרה ללובי",
@@ -20500,6 +19811,7 @@ const he = {
         "title": "חידוד המוח",
         "desc": "סיימו סבב אימון מוחי"
       },
+      "play_blast3d": { "title": "זמן פיצוץ", "desc": "שחקו בפיצוץ 3D של היום" },
       "play_wordhunt": {
         "title": "יוצאים לציד",
         "desc": "שחקו את ציד המילים של היום"
@@ -20533,9 +19845,7 @@ const he = {
       "xp": "XP {{xp}}+",
       "gold": "זהב {{gold}}+"
     },
-    "weeklyWordMastery": "שליטה שבועית במילים",
     "weeklyWordMasteryDesc": "שלטו ב-{target} מילים השבוע",
-    "questOptions": "אפשרויות משימות",
     "completion": {
       "title": "משימה הושלמה!",
       "grandSlam": "גרנד סלאם!",
@@ -20598,9 +19908,6 @@ const he = {
     "doubleGold": {
       "cta": "תגמולים כפולים +{amount}",
       "earning": "מכפיל..."
-    },
-    "reveal": {
-      "freeViaAd": "חשיפה חינם (פרסומת)"
     },
     "timeLow": {
       "cta": "הוסיפו +{seconds} שנ׳",
@@ -20685,10 +19992,7 @@ const he = {
     "badge": "טיפ מהיר",
     "title": "אפשר בכל כיוון",
     "subtitle": "אותיות מתחברות אם הן נוגעות, גם באלכסון.",
-    "tryPrompt": "תורכם: חברו את המילה באלכסון",
-    "donePrompt": "יופי! גם אלכסונים נחשבים 🎉",
-    "cta": "מתחילים לשחק",
-    "ctaWait": "{{seconds}} שנ׳"
+    "cta": "מתחילים לשחק"
   },
   "firstLesson": {
     "skipLabel": "דילוג על השיעור",
@@ -20890,14 +20194,10 @@ const he = {
     "title": "תרגול",
     "subtitle": "מקום שקט ללמוד כל מצב",
     "greet": "בחרו מצב ושחקו",
-    "quickStartCta": "התחילו אימון",
-    "skipAllCta": "דלגו על האימון ועברו למשחק האמיתי",
     "progress": "{done} מתוך {total} מצבים הושלמו",
     "progressLabel": "ההתקדמות שלך",
     "stepCount": "{done}/{total}",
-    "completedBadge": "הושלם",
     "completedDesc": "הקישו כדי לשחק שוב",
-    "navAria": "מצבי תרגול",
     "backToHub": "→ תפריט",
     "playLabel": "שחקו",
     "playAgainLabel": "שחקו שוב",
@@ -20975,8 +20275,7 @@ const he = {
     "position": "מיקום",
     "score": "ניקוד",
     "rewards": "פרסים",
-    "you": "אתם",
-    "noParticipants": "אין משתתפים עדיין"
+    "you": "אתם"
   },
   "league": {
     "resetsIn": "מתאפס בעוד {time}",
@@ -21063,11 +20362,7 @@ const he = {
       "multipleLanguages": "אפשר לשחק בכמה שפות?",
       "devices": "אילו מכשירים נתמכים?",
       "internet": "האם צריך חיבור לאינטרנט כדי לשחק?",
-      "reportBug": "איך מדווחים על באג או בעיה טכנית?",
-      "changeProfile": "איך משנים שם משתמש או פרופיל?",
-      "multipleDevices": "אפשר לשחק במספר מכשירים?",
       "deleteAccount": "איך מוחקים את החשבון?",
-      "dataSafe": "האם המידע שלי מוגן?",
       "ads": "האם LexiClash מציג פרסומות?",
       "optOut": "אפשר לבטל איסוף נתונים?"
     },
@@ -21081,11 +20376,7 @@ const he = {
       "multipleLanguages": "כן, LexiClash תומך בעברית, אנגלית, שוודית, יפנית, ספרדית ורוסית. אפשר להחליף שפות בהגדרות. לכל שפה מילון מילים וטבלאות מובילים משלה.",
       "devices": "LexiClash עובד על כל המכשירים המודרניים כולל מחשבים, טאבלטים וסמארטפונים. אנו תומכים בגרסאות האחרונות של Chrome, Firefox, Safari ו-Edge.",
       "internet": "כן, חיבור לאינטרנט נדרש למשחק מרובה משתתפים ואתגרים יומיים. עם זאת, אפשר לשחק במצב שחקן יחיד ללא חיבור אם המשחק נטען בעבר.",
-      "reportBug": "אם נתקלתם בבאג, פנו אלינו בכתובת lexiclash.game@gmail.com או באינסטגרם @lexi.clash. כתבו מה קרה ובאיזה מכשיר או דפדפן השתמשתם.",
-      "changeProfile": "עברו להגדרות (סמל גלגל השיניים בכותרת) ופתחו את הפרופיל. שם אפשר לעדכן שם משתמש, אווטאר ופרטים נוספים.",
-      "multipleDevices": "כן, אם תיצרו חשבון באמצעות Google, ההתקדמות, הסטטיסטיקות וההגדרות שלכם מסתנכרנים אוטומטית בין כל המכשירים.",
       "deleteAccount": "למחיקת החשבון, עברו להגדרות > חשבון > מחיקת חשבון. פעולה זו בלתי הפיכה ותמחק את כל הנתונים שלכם כולל סטטיסטיקות, הישגים והיסטוריית משחקים.",
-      "dataSafe": "כן. אנחנו אוספים רק את הנתונים שהמשחק צריך כדי לעבוד, משתמשים בהצפנה תקנית ולעולם לא מוכרים מידע אישי. כל הפרטים במדיניות הפרטיות.",
       "ads": "אנו משתפים פעולה עם Google AdMob להצגת פרסומות רלוונטיות. פרסומות עוזרות לנו לשמור על המשחק חינמי לכולם. למידע נוסף על התאמה אישית של פרסומות ואפשרויות ביטול, ראו את מדיניות הפרטיות.",
       "optOut": "חלק מהנתונים נחוצים כדי שהמשחק יעבוד (כמו שם משתמש וציונים), אבל אפשר לבטל ניתוח נתונים ופרסומות מותאמות בהגדרות > פרטיות."
     }
@@ -21296,7 +20587,6 @@ const he = {
   "toast": {
     "found": "נמצא!",
     "nah": "לא.",
-    "seenIt": "כבר הייתה.",
     "jackpot": "ג'קפוט!",
     "rejection": {
       "notInDictionary": "לא במילון",
@@ -21324,16 +20614,12 @@ const he = {
     "level": "רמה {{level}}"
   },
   "autoPlay": {
-    "nextGameIn": "המשחק הבא בעוד {{seconds}}...",
     "playAgain": "שחקו שוב",
     "exit": "יציאה",
     "shuffling": "מערבבים..."
   },
   "urgency": {
-    "streakAtRisk": "הרצף של {{count}} ימים מסתיים בעוד {{hoursLeft}} שעות!",
-    "streakAction": "שחקו עכשיו כדי לשמור אותו",
-    "dailyUnsolved": "אתגר יומי #{{puzzleNumber}}: רק {{solveRate}}% פתרו. תצליחו?",
-    "dailyAction": "קבלו את האתגר"
+    "streakAtRisk": "הרצף של {{count}} ימים מסתיים בעוד {{hoursLeft}} שעות!"
   },
   "dailyMissions": {
     "title": "משימות היום",
@@ -21359,14 +20645,9 @@ const he = {
   },
   "vocabulary": {
     "title": "אוסף מילים",
-    "dueForReview": "{{count}} מילים לחזרה",
     "totalCollected": "{{count}} מילים נאספו",
     "mastered": "שלטתם ב-{{count}}",
-    "reviewNow": "לחזרה עכשיו",
-    "iKnowIt": "ידעתי",
-    "somewhat": "קצת",
     "forgot": "שכחתי",
-    "reviewComplete": "החזרה הושלמה!",
     "empty": "שחקו כדי לגלות מילים נדירות"
   },
   "powerHour": {
@@ -21378,9 +20659,6 @@ const he = {
   "vault": {
     "title": "הכספת",
     "open": "הכספת פתוחה!",
-    "closesIn": "נסגרת בעוד {{time}}",
-    "enterVault": "היכנסו לכספת",
-    "nextVault": "הכספת הבאה בעוד {{time}}",
     "leaderboard": "תוצאות מובילות",
     "yourRank": "הדירוג שלך: #{{rank}}",
     "completed": "נכנס לכספת!",
@@ -21811,10 +21089,8 @@ const he = {
       "notWord": "לא במילון"
     },
     "dictLoading": "טוען מילון…",
-    "ironStreak": "רצף ברזל",
     "heat": {
       "label": "חום הפיתוח",
-      "masterForge": "פיתוח מושלם!",
       "aria": "{{heat}} מתוך 3 מלאכות מושלמות"
     },
     "scoreTier": {
@@ -21830,9 +21106,6 @@ const he = {
     "roundOf": "סיבוב {{round}} מתוך {{max}}",
     "bestRound": "סיבוב הכי טוב",
     "runs": "ריצות",
-    "chooseRune": "בחרו רונה",
-    "yourRunes": "הרונות שלכם",
-    "replaceWhich": "איזו רונה להחליף?",
     "cancel": "ביטול",
     "skip": "דילוג",
     "bonusPoints": "נק׳ בונוס בסיבוב הבא",
@@ -21846,45 +21119,24 @@ const he = {
     "totalScore": "ניקוד כולל",
     "tryAgain": "נסו שוב",
     "exit": "יציאה",
-    "roundCleared": "הושלם",
     "tapToContinue": "הקישו להמשיך",
-    "forgeXp": "נסיון מסדה",
     "rune": {
-      "vowelMiner": "+3 נקודות לכל תנועה במילה",
-      "rareFinder": "+5 נקודות לכל אות נדירה (J,K,Q,X,Z)",
       "doubleDown": "+8 נקודות אם המילה מכילה אותיות כפולות",
       "firstBlood": "+15 נקודות על המילה הראשונה בכל סיבוב",
-      "longHaul": "+2 נקודות לכל אות מעבר לרביעית",
       "wordSmith": "×1.5 למילים עם 5+ אותיות",
       "speedDemon": "×2 אם המילה נמצאה תוך 3 שניות",
-      "comboFire": "×1.2 לכל מילה רצופה (נצבר!)",
-      "criticalHit": "20% סיכוי ל-×3 על כל מילה",
-      "palindromePower": "×4 לפלינדרומים",
-      "alliteration": "×2 אם אותה אות פותחת כמו המילה הקודמת",
-      "echo": "האות האחרונה בכל מילה נספרת פעמיים",
-      "chainLink": "×2 אם המילה מתחילה באות האחרונה של הקודמת",
-      "timeWarp": "+10 שניות לכל סיבוב",
-      "hintWhisper": "מילה אחת מודגשת בתחילת הסיבוב",
-      "berserker": "מכפיל ×3, אבל הטיימר רק 40 שניות",
-      "tunnelVision": "×4 למילים עם 7+ אותיות, מילים של 3-4 אותיות = 0",
-      "gambler": "50% סיכוי ל-×5 או ×0 על כל מילה",
-      "glassCannon": "×2 על הכל, פספוס יעד אחד = מוות מיידי"
+      "echo": "האות האחרונה בכל מילה נספרת פעמיים"
     },
     "boss": {
       "censor": "כל התנועות שוות 0 נקודות",
-      "abbreviator": "רק מילים של 3-4 אותיות נחשבות",
       "purist": "רק מילים עם 6+ אותיות נחשבות",
-      "banisher": "אות נפוצה אחת הוסרה מהלוח",
       "fog": "חצי מהאריחים הפוכים",
       "rot": "3 אריחים הופכים לאבן כל 15 שניות",
       "shuffle": "הלוח מתערבב כל 20 שניות",
       "shrink": "הלוח 4×4 במקום 5×5",
       "wall": "ניקוד היעד מוכפל",
       "clock": "הטיימר רק 30 שניות",
-      "thief": "כל מילה עולה 5 נקודות",
-      "escalator": "היעד עולה ב-5% לכל מילה",
-      "nullifier": "2 חריצי הרונות הראשונים מושבתים",
-      "inverter": "רונות צ׳יפ מושבתות, רק מכפילים עובדים"
+      "thief": "כל מילה עולה 5 נקודות"
     }
   },
   "connections": {
@@ -22225,16 +21477,13 @@ const he = {
   "globalRank": {
     "top": "{{percentile}}% המובילים בעולם",
     "behind": "{{count}} שחקנים מאחוריכם",
-    "socialProof": "{{count}} שחקנים שיחקו היום",
-    "aboveYourNorm": "+{{delta}}% מעל הממוצע שלך",
-    "belowYourNorm": "{{delta}}% מתחת לממוצע שלך"
+    "socialProof": "{{count}} שחקנים שיחקו היום"
   },
   "wordcraft": {
     "botPassed": "WordBot דילג על התור שלו",
     "domination": "שליטה מוחלטת!",
     "combo": "קומבו",
     "title": "WordCraft",
-    "adminBadge": "ארגז חול למנהלים · לוח מילים תחרותי",
     "you": "אתם",
     "bot": "WordBot",
     "rival": "יריב",
@@ -22258,7 +21507,6 @@ const he = {
     "closeGame": "כמעט!",
     "playAgain": "שחקו שוב",
     "home": "בית",
-    "finalTiles": "אריחים אחרונים!",
     "difficulty": {
       "label": "רמת קושי",
       "easy": "קל",
@@ -22367,16 +21615,11 @@ const he = {
     "cardsModeDesc": "שחקו סבבים מתוזמנים, בחרו קלף כוח בין סבב לסבב, ורדפו אחרי ניקוד ריצה ענק!",
     "passPlayModeTitle": "WordCraft: תורות לסירוגין",
     "passPlayModeDesc": "שני שחקנים, מכשיר אחד. שחקו בתורות, הסתירו את האותיות בהעברה, והניקוד הגבוה מנצח!",
-    "betaLocked": "דרושה גישת בטא",
     "heatLabel": "חום",
     "overdrive": "אוברדרייב!",
     "burnout": "נשרפת. מדלגים על התור…",
     "heatStamp": {
-      "exitOverdrive": "נפרע!",
       "recover": "התאוששת"
-    },
-    "scorePreview": {
-      "bingoReady": "בינגו!"
     },
     "encouragement": {
       "0": "מילה יפה!",
@@ -22444,13 +21687,11 @@ const he = {
     "legend": {
       "title": "בונוסים",
       "tw": "TW · מילה ×3",
-      "dw": "DW · מילה ×2",
       "tl": "TL · אות ×3",
       "dl": "DL · אות ×2"
     },
     "premiumLabel": {
       "tw": "3מ",
-      "dw": "2מ",
       "tl": "3א",
       "dl": "2א"
     },
@@ -22809,7 +22050,6 @@ const he = {
     "pcTitle": "בקרת הורים",
     "pcIntro": "בחרו אילו תכונות חברתיות יהיו זמינות בחשבון הזה. אשרו שאתם מבוגרים כדי לבצע שינויים.",
     "pcAdultGateLabel": "שנת לידה של מבוגר",
-    "pcUnlock": "פתחו את ההגדרות",
     "pcAdultError": "הזינו שנת לידה של מבוגר כדי להמשיך.",
     "pcChatLabel": "צ'אט במשחק עם שחקנים אחרים",
     "pcFriendMsgLabel": "הודעות פרטיות עם חברים",
@@ -23105,6 +22345,10 @@ const he = {
       "findingMatch": "מחפשים שחקנים…",
       "playFriends": "שחקו עם חברים",
       "playFriendsSub": "חדר פרטי · שלחו קישור",
+      "featured": "מומלץ",
+      "blast3d": "זירת הפיצוצים 3D",
+      "blast3dSub": "זורקים אבנים ומעבירים פצצה, 100 שניות",
+      "blast3dPlay": "שחקו",
       "settingUp": "מכינים לכם חדר…",
       "haveCode": "יש לכם קוד?",
       "browseRooms": "למשחקים הפתוחים",
@@ -23344,7 +22588,6 @@ const he = {
       "next": "הבא",
       "practiceAgain": "לתרגל שוב",
       "readyLocked": "קודם לומדים {count} מילים, ואז אפשר ללחוץ 'מוכן'",
-      "quickRecall": "חזרה מהירה",
       "finished": "זכרתם את כולן. כל הכבוד!",
       "wrongComeback": "המילה הזאת תחזור עוד מעט, ותהיה לכם עוד הזדמנות.",
       "peeked": "הצצתם ב-{count} מתוך {total}",
@@ -23385,9 +22628,7 @@ const he = {
       "hintMore": "עוד אות אחת. מילה צריכה לפחות 2 אותיות.",
       "hintAnchor": "עכשיו לחצו על משבצת ליד אות שכבר על הלוח.",
       "hintReady": "נראה מעולה. לחצו \"להניח\"!",
-      "targetsProgress": "{found}/{total} מילים מהשיעור",
-      "showTargets": "הצגת מילות השיעור",
-      "hideTargets": "הסתרת מילות השיעור"
+      "targetsProgress": "{found}/{total} מילים מהשיעור"
     },
     "practice": {
       "answerIs": "ככה כותבים",
@@ -23438,23 +22679,16 @@ const he = {
     },
     "checklist": {
       "firstStudent": "התלמיד הראשון הצטרף",
-      "firstGame": "המשחק החי הראשון שלכם",
-      "firstGameCta": "לדוחות שלכם"
+      "firstGame": "המשחק החי הראשון שלכם"
     },
     "tools": {
       "students": "תלמידים",
-      "studentsStat": "בכיתה הזו",
       "progress": "התקדמות",
-      "progressStat": "7 ו־30 הימים האחרונים",
       "lastGame": "המשחק האחרון",
       "assignments": "שיעורי בית",
-      "assignmentsStat": "משימות",
-      "assignmentsUnknown": "מה צריך להגיש",
       "analytics": "ניתוח נתונים",
-      "analyticsStat": "מגמות לכל תלמיד",
       "proBadge": "Pro",
       "classes": "כיתות",
-      "classesStat": "ניהול ושינוי שם",
       "back": "כל כלי הכיתה"
     },
     "auth": {
@@ -23466,9 +22700,6 @@ const he = {
     },
     "access": {
       "haveAccount": "כבר יש לכם חשבון? התחברו"
-    },
-    "hq": {
-      "assignNudge": "לתת שיעורי בית"
     },
     "modeTags": {
       "vocabQuiz": "בוחרים פירוש",
@@ -23550,7 +22781,6 @@ const he = {
       "googleClassroom": "פרסום ב-Google Classroom"
     },
     "lobby": {
-      "waitingForStudents": "מחכים לתלמידים",
       "lateJoins": "{{count}} תלמידים ניסו להצטרף אחרי שהמשחק נגמר. התחילו משחק חדש.",
       "lateJoinsOne": "תלמיד אחד ניסה להצטרף אחרי שהמשחק נגמר. התחילו משחק חדש."
     },
@@ -23928,11 +23158,8 @@ const he = {
     "hq": {
       "accuracy": "דיוק",
       "needHelp": "צריכים עזרה: {count}",
-      "allOnTrack": "כולם בדרך הנכונה",
-      "whoNeedsHelp": "מי צריך עזרה?",
       "hardest": "הכי קשה:",
-      "openReport": "פתיחת דוח הכיתה",
-      "liveShort": "שיעור חי"
+      "openReport": "פתיחת דוח הכיתה"
     },
     "assign": {
       "who": "למי זה הולך",
@@ -23959,7 +23186,6 @@ const he = {
       "tutorialsTitle": "השיעור הראשון שלכם ב-5 דקות",
       "tutorialsLead": "ארבעה מדריכים קצרים עם שעון ליד כל שלב. בחרו אחד ונסו אותו עם הכיתה עוד היום.",
       "categoriesTitle": "לפי נושא",
-      "articlesCount": "{count} מדריכים",
       "faqTitle": "תשובות מהירות",
       "ctaTitle": "הכיתה שלכם במרחק הקשה אחת",
       "ctaBody": "בלי חשבונות לתלמידים. 7 ימים בחינם עם הכיתה, ואז $9 לחודש, צריך כרטיס. פתחו את דף הבית של המורה ולחצו ״מתחילים משחק חי״.",
@@ -24087,9 +23313,7 @@ const he = {
   // @gameShell:end
   // @hqCalm:start
   "hqCalm": {
-    "playWithoutClass": "או לשחק משחק בלי כיתה",
     "startAnyway": "להתחיל משחק בכל זאת",
-    "pulseUpsell": "לראות מי צריך עזרה · Pro",
     "change": "שינוי",
     "done": "סיום",
     "pulseTitle": "דופק הכיתה",
@@ -24154,7 +23378,6 @@ const he = {
       "joined": "{name} בפנים!",
       "youreIn": "אתם בפנים!",
       "watchBoard": "תסתכלו על הלוח. המשחק יתחיל עוד רגע.",
-      "waitPractice": "מתרגלים עכשיו, ואות הפתיחה יגיע מהמורה.",
       "waitReady": "כשמוכנים לוחצים על הכפתור, ואז מחכים לאות הפתיחה מהמורה.",
       "skipPractice": "דילוג על התרגול",
       "inClass": "{count} בכיתה",
@@ -24238,11 +23461,8 @@ const he = {
       "statLesson": "מילים מהשיעור",
       "playAgain": "עוד סיבוב",
       "nextMode": "למשחק הבא",
-      "viewReport": "לדוח",
       "endGame": "סיום המשחק",
-      "noScores": "אף אחד לא צבר נקודות בסיבוב הזה",
       "mostMissed": "המילים שהכי פספסו",
-      "replayMissed": "סיבוב על המילים שפוספסו ({count})",
       "replayFailed": "לא הצלחנו להכין את הסיבוב. נסו שוב.",
       "replayUnconfirmed": "החדר עוד לא ענה. ייתכן שהסיבוב הבא יכלול רק את המילים שפוספסו.",
       "playAgainOffline": "אין חיבור לחדר. בדקו את החיבור ונסו שוב.",
@@ -24264,7 +23484,6 @@ const he = {
       "leave": "יציאה",
       "calculating": "סופרים את המילים…",
       "classGoal": "השלל של הכיתה: {found}/{total} מילים",
-      "waitNext": "מה הלאה? זה אצל המורה. בינתיים, חימום!",
       "moreFromRound": "עוד מהסבב הזה",
       "backToResults": "חזרה לתוצאות",
       "saveTitle": "שמרו את המקום לשיעור הבא",
@@ -24407,9 +23626,6 @@ const he = {
       "startLive": "מתחילים משחק",
       "yourClasses": "הכיתות שלך",
       "newClass": "כיתה חדשה",
-      "colClass": "כיתה",
-      "colStudents": "תלמידים",
-      "colLastPlayed": "משחק אחרון",
       "students": "{count} תלמידים",
       "studentsOne": "תלמיד אחד",
       "classPage": "עמוד הכיתה",
@@ -24519,7 +23735,6 @@ const he = {
     },
     "onboarding": {
       "title": "משחק כיתתי ראשון ב‑3 צעדים",
-      "titleCompact": "עוד רגע מסיימים להתארגן",
       "howItWorks": {
         "title": "איך עובד משחק כיתתי",
         "hint": "ארבעה מושגים שתראו בכל מקום",
@@ -24529,7 +23744,6 @@ const he = {
         "wordList": { "title": "רשימת מילים", "body": "המילים שהכיתה מתרגלת. בחרנו אחת להתחלה, ואפשר להחליף בכל רגע." }
       },
       "progress": "{done} מתוך {total} הושלמו",
-      "dismiss": "הסתרת צעדי ההתחלה",
       "steps": {
         "createClass": {
           "title": "יוצרים כיתה",
@@ -24537,17 +23751,10 @@ const he = {
           "cta": "יצירת הכיתה הראשונה"
         },
         "shareCode": {
-          "title": "משתפים את קוד ההצטרפות",
-          "body": "התלמידים מצטרפים מכל מכשיר, בלי חשבון.",
-          "cta": "הצגת קוד ההצטרפות"
+          "title": "משתפים את קוד ההצטרפות"
         },
         "tryDemo": {
-          "title": "מנסים משחק של 2 דקות",
-          "body": "סבב קצר. אם עוד אף אחד לא הצטרף, אפשר להוסיף בוטים לתרגול בלובי.",
-          "cta": "התחלת משחק של 2 דקות",
-          "bodyAwaitingPlayers": "החדר מוכן — עכשיו מכניסים תלמידים. מציגים את הקוד או ה-QR על הלוח.",
-          "ctaAwaitingPlayers": "הצגת קוד הכיתה",
-          "titleAwaitingPlayers": "מכניסים את התלמידים"
+          "title": "מנסים משחק של 2 דקות"
         }
       }
     },
@@ -24736,7 +23943,6 @@ const he = {
       "lateJoin": "הצטרפות מאוחרת",
       "lateJoinHint": "תלמידים יכולים להצטרף גם אחרי שהסבב התחיל.",
       "options": "אפשרויות",
-      "optionsHide": "הסתרת אפשרויות",
       "retry": "לנסות שוב",
       "gameOptions": "הגדרות משחק",
       "gameOptionsChange": "שינוי",
@@ -24909,9 +24115,6 @@ const he = {
     "gridTitle": "מי פספס איזו מילה בסבב הזה",
     "namesNote": "מוצגים כאן שמות התלמידים. כדאי לסגור לפני שמקרינים את המסך לכיתה.",
     "close": "סגירה",
-    "proDepthTitle": "עוד בפרו למורים",
-    "proDepth": "התקדמות לאורך שבועות · ייצוא של כל הכיתות · דוחות להורים",
-    "schoolQuote": "קונים לכל בית הספר? קבלו הצעת מחיר",
     "noWords": "בסבב הזה לא היו מילים מהשיעור לבדוק."
   },
   // @eduProResults:end

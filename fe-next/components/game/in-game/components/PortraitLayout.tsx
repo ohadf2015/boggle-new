@@ -38,6 +38,7 @@ import { isBoardInteractive } from '../boardInteractive';
 import { GameWordList } from './GameWordList';
 import { MobileChatFab } from './MobileChatFab';
 import { ScoreDisplay } from './ScoreDisplay';
+import { useBoard3dView } from '@/components/board/depth/board3dContext';
 import FloatingScoreAnimation from '../../FloatingScoreAnimation';
 import type { LetterGrid, Language, GameModeSelection, BlastTileOverlay, LetterFeedback } from '@/shared/types/game';
 import type { ExtendedLeaderboardPlayer as LeaderboardPlayer, FoundWord } from '@/shared/types/view';
@@ -327,6 +328,8 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
     [foundWords],
   );
   // Track floating score animation
+  // The 3D board pops its own standing "+N".
+  const board3d = useBoard3dView().on;
   const [floatingScore, setFloatingScore] = useState<number | null>(null);
   const [isFireRoundScore, setIsFireRoundScore] = useState(false);
   const [floatingPopKey, setFloatingPopKey] = useState(0);
@@ -464,7 +467,7 @@ export const PortraitLayout = memo<PortraitLayoutProps>(function PortraitLayout(
       {isPlaying && <GameMascotReactions mode={gameMode ?? 'classic'} comboLevel={comboLevel} personality="quiet" />}
 
       {/* Floating Score Animation - renders above everything */}
-      {isPlaying && !mpChrome && (
+      {isPlaying && !mpChrome && !board3d && (
         <FloatingScoreAnimation
           score={floatingScore}
           popKey={floatingPopKey}

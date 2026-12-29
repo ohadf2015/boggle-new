@@ -29,25 +29,6 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
 );
 Card.displayName = "Card";
 
-// Dark variant for cards that need dark backgrounds
-const CardDark = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, tilt, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        "rounded-neo-lg border-4 border-neo-black bg-neo-gray text-neo-white",
-        "shadow-hard-lg h-full",
-        // Container query setup for responsive children
-        "cq-container",
-        tilt === "left" && "rotate-[-2deg]",
-        tilt === "right" && "rotate-[2deg]",
-        className
-      )}
-      {...props}
-    />
-  )
-);
-CardDark.displayName = "CardDark";
 
 // CVA-based Card Variants (for flexible card system)
 const cardVariants = cva(
@@ -169,7 +150,6 @@ CardFooter.displayName = "CardFooter";
 
 export {
   Card,
-  CardDark,
   CardVariant,
   cardVariants,
   CardHeader,

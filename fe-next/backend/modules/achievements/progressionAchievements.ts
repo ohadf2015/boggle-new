@@ -64,19 +64,6 @@ const LEVEL_MILESTONES: ReadonlyArray<[number, string]> = [
   [100, 'LEVEL_100'],
 ];
 
-const CAREER_KEYS = [
-  'VETERAN', 'CENTURION', 'WORD_COLLECTOR', 'WORD_HOARDER', 'CHAMPION', 'LEGEND',
-  'POINT_MASTER', 'POINT_KING', 'DEDICATION', 'LOYAL_PLAYER', 'FIRST_GAME_WIN',
-];
-const WORD_FEAT_KEYS = ['CONSONANT_CULT', 'VOWEL_HOARDER', 'ROGUE_Q', 'LEVIATHAN', 'NO_REPEATS', 'PALINDROME_HUNTER'];
-
-export function categoryFor(key: string): AchievementCategory {
-  const def = PROGRESSION_ACHIEVEMENTS[key];
-  if (def) return def.category;
-  if (CAREER_KEYS.includes(key)) return 'career';
-  if (WORD_FEAT_KEYS.includes(key)) return 'wordFeat';
-  return 'gameplay';
-}
 
 export interface ProgressionStats {
   currentLevel?: number;

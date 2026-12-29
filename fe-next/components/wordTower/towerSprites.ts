@@ -43,8 +43,6 @@ export function getFontStackForLocale(locale: string): string {
   }
 }
 
-const FONT = DEFAULT_FONT;
-
 /** Material feel mapped from surface decoration kind. */
 export type TileMaterial = 'concrete' | 'glass' | 'metal' | 'sciFi' | 'crystal' | 'energy';
 
@@ -83,11 +81,6 @@ export type TileSprite = Container & {
 };
 
 const easeOutCubic = (k: number) => 1 - Math.pow(1 - k, 3);
-const easeOutBack = (k: number) => {
-  const c1 = 1.70158;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2);
-};
 
 const lerpHex = (a: number, b: number, t: number): number => {
   const ar = (a >> 16) & 0xff, ag = (a >> 8) & 0xff, ab = a & 0xff;
@@ -446,13 +439,6 @@ export function dropIn(tile: TileSprite, toY: number, delay: number, onLand?: ()
 }
 
 
-/** Ease a settled tile to a new slot (the stack sliding down/up by a row). */
-export function moveTo(tile: TileSprite, toY: number): void {
-  if (Math.abs(tile.y - toY) < 0.5) { tile.y = toY; return; }
-  const fromY = tile.y;
-  run(tile, 300, 0, (k) => { tile.y = fromY + (toY - fromY) * easeOutCubic(k); }, () => { tile.y = toY; });
-}
-
 /** Pop a tile out (backspace): floats up, shrinks, fades, then `onDone`. */
 export function popOut(tile: TileSprite, onDone: () => void): void {
   const fromY = tile.y;
@@ -474,15 +460,6 @@ export function recolor(tile: TileSprite, toColor: number, toPending: boolean, t
 /** Quick scale pop — landing/lock-in juice. */
 export function bumpScale(tile: TileSprite, amount = 0.16): void {
   run(tile, 260, 0, (k) => tile.scale.set(1 + amount * Math.sin(k * Math.PI)), () => tile.scale.set(1));
-}
-
-/** Squash-and-recover on impact — gives a landing tile real weight (wide+short
- *  then a soft tall rebound). Heavier feel than {@link bumpScale}. */
-export function squashLand(tile: TileSprite): void {
-  run(tile, 240, 0, (k) => {
-    const e = easeOutBack(k); // overshoots >1 mid-way → brief stretch on the rebound
-    tile.scale.set(1 + 0.22 * (1 - e), 1 - 0.22 * (1 - e));
-  }, () => tile.scale.set(1));
 }
 
 /** Launch a retired block on a tumbling physics arc off the tower (spin +

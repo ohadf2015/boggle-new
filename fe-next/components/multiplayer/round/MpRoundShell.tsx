@@ -12,7 +12,7 @@ export function isRoundFrameMode(mode: string | null | undefined): boolean {
   return !mode || (ROUND_FRAME_MODES as readonly string[]).includes(mode);
 }
 
-export interface MpRoundShellProps extends Omit<MpRoundLayoutProps, 'canvas'> {
+export interface MpRoundShellProps extends Omit<MpRoundLayoutProps, 'canvas' | 'roomId'> {
   canvas: ReactNode;
   /** `useDesktopShellEnabled()` — the kill-switched desktop gate. */
   desktopShell: boolean;
@@ -38,9 +38,9 @@ export function MpRoundShell({ desktopShell, roomId, canvas, ...round }: MpRound
         roomId={roomId}
         remainingTime={round.remainingTime}
         totalTime={round.totalTime}
-        round={round}
+        round={{ ...round, roomId }}
       />
     );
   }
-  return <MpRoundLayout {...round} canvas={canvas} />;
+  return <MpRoundLayout {...round} roomId={roomId} canvas={canvas} />;
 }

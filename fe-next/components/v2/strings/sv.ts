@@ -15,6 +15,7 @@ export const sv: V2Strings = {
   daily: {
     title: 'Dagens {game}', same: { run: 'Alla börjar med samma torn i dag.', rarest: 'Alla får samma fem ledtrådar i dag.' }, once: 'Bara ett försök räknas.', start: 'Börja', done: 'Klart för i dag', tomorrow: 'Nästa kommer i morgon',
     first: 'Ingen har poäng i dag än. Bli först', board: 'Dagens resultat', off: 'Vi kan inte hämta dagens resultat just nu. Du kan spela ändå.', friends: 'Spela med vänner',
+    blast: 'Blast 3D', streak: 'Dag 1 i rad|{n} dagar i rad', next: 'Nästa: {game}', back: 'Dagens spel', best: 'Ditt bästa den här veckan', hunt: 'Spela Ordjakt i stället',
   },
   room: 'Rum {code}',
   invite: 'Bjud in',
@@ -194,6 +195,10 @@ export const sv: V2Strings = {
     mine: 'Dina amuletter',
     longer: 'Minst 4 bokstäver här',
     reached: 'Våg {n}, bästa ordet {points} poäng',
+    bossDown: 'Bossen är slagen!',
+    boss: 'Boss {n}',
+    stars: '{n} av {total} stjärnor',
+    spare: 'Drag kvar: {n}. +{points}',
     kinds: { warm: 'Uppvärmning', gems: 'Ädelstensrus', bombs: 'Bombpatrullen', stones: 'Stenras', boss: 'Boss!' },
     kindHow: { gems: 'Ädelstenar ger 5 extra', bombs: 'Bomber rensar allt runt omkring', stones: 'Smäll bredvid stenar så går de sönder' },
     tricks: { stones: 'Den kastar sten på dig.', long: 'Korta ord studsar.' },

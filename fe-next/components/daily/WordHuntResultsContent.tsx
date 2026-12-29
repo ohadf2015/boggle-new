@@ -317,12 +317,12 @@ export const WordHuntResultsContent: React.FC<WordHuntResultsContentProps> = ({
       hero={hero}
       rivals={puzzleDate === getDailyChallengeDate() ? <DailyRivalsBlock justFinished="word-hunt" /> : undefined}
       primary={primary}
-      hook={
-        // Signup lives in the shared social block: keep this result for it to carry over (as the old signup modal did).
-        <div onClickCapture={isGuest ? () => setPendingDailyResult({ result, puzzleNumber, puzzleDate, language }) : undefined}>
-          <DailyResultsHook mode="word-hunt" score={result.efficiencyScore ?? 0} />
-        </div>
-      }
+      guestAsk={{
+        counted: result.solved && !result.isCatchup && puzzleDate === getDailyChallengeDate(),
+        // Kept so the new account carries this result over.
+        onIntent: () => setPendingDailyResult({ result, puzzleNumber, puzzleDate, language }),
+      }}
+      hook={<DailyResultsHook mode="word-hunt" score={result.efficiencyScore ?? 0} />}
       board={board}
       folds={folds}
     />

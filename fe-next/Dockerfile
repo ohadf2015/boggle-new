@@ -66,6 +66,8 @@ ARG NEXT_PUBLIC_POSTHOG_HOST
 # NEXT_PUBLIC_FDT_ENABLED at build time, so without this ARG the widget fails closed
 # on www.lexiclash.live even with the service var set to "true".
 ARG NEXT_PUBLIC_FDT_ENABLED
+# Set to 1 to put Word Hunt back as the daily in place of Blast 3D (lib/dailyModes.ts).
+ARG NEXT_PUBLIC_BLAST_DAILY_OFF
 # Railway injects this at build; next.config.mjs copies it into
 # NEXT_PUBLIC_SENTRY_RELEASE so the client SDK tags releases.
 ARG RAILWAY_GIT_COMMIT_SHA

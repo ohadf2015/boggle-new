@@ -60,8 +60,6 @@ const COPY: Record<string, Omit<SampleGameCardCopy, 'dir'>> = {
   },
 };
 
-export const SAMPLE_GAME_CARD_LOCALES = Object.keys(COPY);
-
 export function sampleGameCardCopy(locale: string): SampleGameCardCopy {
   const l = trialCopyBase(locale);
   return { ...(COPY[l] ?? COPY.en), ...(TRIAL_COPY_RTL.has(l) ? { dir: 'rtl' as const } : {}) };

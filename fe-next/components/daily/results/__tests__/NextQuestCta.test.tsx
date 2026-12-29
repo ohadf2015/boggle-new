@@ -59,7 +59,7 @@ describe('NextQuestCta', () => {
 
   it('links to that mode, locale-prefixed', () => {
     renderCta('word-wheel');
-    expect(screen.getByTestId('next-quest-cta')).toHaveAttribute('href', '/en/daily/word-hunt');
+    expect(screen.getByTestId('next-quest-cta')).toHaveAttribute('href', '/en/daily/blast-3d');
   });
 
   it('reports the handoff so the cross-promo stays measurable', async () => {
@@ -67,7 +67,7 @@ describe('NextQuestCta', () => {
     await userEvent.click(screen.getByTestId('next-quest-cta'));
     expect(trackGrowthEvent).toHaveBeenCalledWith(
       'cross_promo_click',
-      expect.objectContaining({ target: 'word-hunt', source: 'word_hunt_results' }),
+      expect.objectContaining({ target: 'blast-3d', source: 'word_hunt_results' }),
     );
   });
 

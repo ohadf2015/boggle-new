@@ -108,28 +108,6 @@ export function captureError(
 }
 
 /**
- * Set game context for better error grouping
- */
-export function setGameContext(
-  gameCode: string | null,
-  language?: string
-): void {
-  if (gameCode) {
-    void loadSentry().then((Sentry) => {
-      Sentry.setTag("game_code", gameCode);
-      if (language) {
-        Sentry.setTag("game_language", language);
-      }
-    });
-  } else {
-    void loadSentry().then((Sentry) => {
-      Sentry.setTag("game_code", undefined);
-      Sentry.setTag("game_language", undefined);
-    });
-  }
-}
-
-/**
  * Link LogRocket session URL to current Sentry scope
  * Call this after LogRocket initializes
  */
@@ -260,6 +238,7 @@ const EXPECTED_SOCKET_ERROR_CODES = new Set([
   "VALIDATION_INVALID_PAYLOAD",
   "CLASSROOM_SESSION_WAITING",
   "PLAYER_BLOCKED",
+  "JOIN_NEEDS_TAP",
 ]);
 
 /** Locale-independent expectedness check for a typed socket error code. */
@@ -626,41 +605,6 @@ export function addGameBreadcrumb(
       category: "game",
       message: action,
       data,
-      level: "info",
-    })
-  );
-}
-
-/**
- * Add an API call breadcrumb for debugging context
- */
-export function addApiCallBreadcrumb(
-  url: string,
-  method: string,
-  status?: number
-): void {
-  void loadSentry().then((Sentry) =>
-    Sentry.addBreadcrumb({
-      category: "api",
-      message: `${method} ${url}`,
-      data: { url, method, status },
-      level: status && status >= 400 ? "warning" : "info",
-    })
-  );
-}
-
-/**
- * Add a Socket.IO event breadcrumb for debugging context
- */
-export function addSocketEventBreadcrumb(
-  event: string,
-  direction: "sent" | "received"
-): void {
-  void loadSentry().then((Sentry) =>
-    Sentry.addBreadcrumb({
-      category: "socket",
-      message: `${direction}: ${event}`,
-      data: { event, direction },
       level: "info",
     })
   );

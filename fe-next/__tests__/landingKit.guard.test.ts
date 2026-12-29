@@ -30,7 +30,7 @@ function reachesKit(file: string, depth = 4, seen = new Set<string>()): boolean 
 }
 
 const LANDING_ROUTES = [
-  'about', 'balda-onlayn', 'bell-ringer-word-games', 'best-online-word-games', 'blog',
+  'about', 'balda-onlayn', 'bell-ringer-word-games', 'best-online-word-games', 'blast-3d', 'blog',
   'brain-training-word-games', 'competitive-word-games', 'contact', 'daily-word-wheel', 'download-word-game-android',
   'education/boggle-for-kids', 'education/boggle-for-the-classroom', 'education/brain-breaks-word-games',
   'education/early-finishers-activities', 'education/end-of-year-classroom-activities', 'education/english-games-adults',

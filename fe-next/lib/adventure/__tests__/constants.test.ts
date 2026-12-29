@@ -6,26 +6,19 @@
  */
 
 import {
-  // Core constants
   WORLDS_COUNT,
   LEVELS_PER_WORLD,
   MAX_PLAYER_LEVEL,
   TOTAL_LEVELS,
-  // XP constants
   BASE_COMPLETION_XP,
   XP_PER_STAR,
-  // Progression constants
   STARS_TO_UNLOCK_NEXT_WORLD,
-  // Tile and objective constants
   TILE_TYPES,
   OBJECTIVE_TYPES,
-  // Grid and timer configuration
   GRID_SIZES,
   TIMER_DURATIONS,
-  // Utility functions
   getWorldUnlockRequirement,
   isWorldUnlocked,
-  isLevelUnlocked,
 } from '../constants';
 
 describe('Adventure Constants', () => {
@@ -188,40 +181,4 @@ describe('World Unlock Functions', () => {
     });
   });
 
-  describe('isLevelUnlocked', () => {
-    it('should always unlock level 1 of any world', () => {
-      const completions: Array<{ world: number; level: number; stars: number }> = [];
-      expect(isLevelUnlocked(1, 1, completions)).toBe(true);
-      expect(isLevelUnlocked(5, 1, completions)).toBe(true);
-      expect(isLevelUnlocked(10, 1, completions)).toBe(true);
-    });
-
-    it('should require previous level completion with at least 1 star', () => {
-      // No completions - level 2 locked
-      expect(isLevelUnlocked(1, 2, [])).toBe(false);
-
-      // Level 1 completed with 1 star - level 2 unlocked
-      const completions = [{ world: 1, level: 1, stars: 1 }];
-      expect(isLevelUnlocked(1, 2, completions)).toBe(true);
-    });
-
-    it('should require completing previous level in same world', () => {
-      // Completed level 5 in world 1 - level 6 in world 1 unlocked
-      const completions = [{ world: 1, level: 5, stars: 2 }];
-      expect(isLevelUnlocked(1, 6, completions)).toBe(true);
-
-      // But level 2 in world 2 is NOT unlocked (different world)
-      expect(isLevelUnlocked(2, 2, completions)).toBe(false);
-    });
-
-    it('should check stars >= 1', () => {
-      // 0 stars doesn't count as completion
-      const zeroStars = [{ world: 1, level: 1, stars: 0 }];
-      expect(isLevelUnlocked(1, 2, zeroStars)).toBe(false);
-
-      // 1+ stars unlocks next level
-      const oneStars = [{ world: 1, level: 1, stars: 1 }];
-      expect(isLevelUnlocked(1, 2, oneStars)).toBe(true);
-    });
-  });
 });

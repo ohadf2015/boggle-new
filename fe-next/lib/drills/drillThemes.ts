@@ -84,8 +84,3 @@ export const ACCENT_CLASSES: Record<DrillAccent, { text: string; bg: string; bor
   'neo-cyan': { text: 'text-neo-cyan', bg: 'bg-neo-cyan', border: 'border-neo-cyan' },
   'neo-pink': { text: 'text-neo-pink', bg: 'bg-neo-pink', border: 'border-neo-pink' },
 };
-
-/** Convenience: static Tailwind class helpers for an accent token. */
-export const accentText = (t: DrillTheme): string => ACCENT_CLASSES[t.accent].text;
-export const accentBg = (t: DrillTheme): string => ACCENT_CLASSES[t.accent].bg;
-export const accentBorder = (t: DrillTheme): string => ACCENT_CLASSES[t.accent].border;

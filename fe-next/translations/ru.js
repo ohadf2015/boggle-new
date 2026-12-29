@@ -1042,7 +1042,6 @@ const ru = {
     "lesson": {
       "create": "Создать список слов",
       "mixedWarning": "Эти списки на разных языках. На поле будут буквы языка: {language}.",
-      "classMismatch": "Язык класса: {classLanguage}. На поле будут буквы языка: {language}.",
       "switched": "Переключено на {language}. В одной игре один язык, поэтому другие списки сняты.",
       "pager": "Страницы списков слов",
       "searchLabel": "Поиск по спискам слов",
@@ -1824,8 +1823,7 @@ const ru = {
         "notYet": "Ещё не играл(а)",
         "played": "Играл(а)"
       },
-      "openReport": "Открыть отчёт класса",
-      "moreInReport": "Ещё {count} в отчёте класса"
+      "openReport": "Открыть отчёт класса"
     },
     "pack": {
       "noStudents": "Для ссылок родителям нужны ученики. Поделитесь кодом класса: когда ученики присоединятся, их ссылки появятся здесь."
@@ -2157,8 +2155,7 @@ const ru = {
     "scrollNext": "Ещё игры",
     "needsMeanings": "В этом списке нет значений для вопросов — добавьте определения или выберите игру на поле.",
     "noQuizWords": "В этом списке нет слов, из которых получатся вопросы викторины — выберите другой список или классический режим.",
-    "playClassicInstead": "Сыграть в классический режим",
-    "trySomethingNew": "Попробуйте новое: {{mode}}"
+    "playClassicInstead": "Сыграть в классический режим"
   },
   // @eg2Modes:end
   // @eduLibrary:start
@@ -2381,15 +2378,13 @@ const ru = {
     "teacher": {
       "classesTitle": "Ваши классы",
       "hqTitle": "Главная учителя",
-      "classActions": "Действия с классом",
-      "orTypeCode": "или открой ссылку и введи код"
+      "classActions": "Действия с классом"
     },
     "hq": {
       "startTitle": "Запустить игру",
       "pickGame": "Выберите игру",
       "getStudentsIn": "Позовите учеников",
       "classCode": "Код класса",
-      "showQr": "Показать QR-код",
       "qr": "QR",
       "qrLabel": "QR-код для входа",
       "scanToJoin": "Сканируй и заходи",
@@ -2414,15 +2409,12 @@ const ru = {
         "wordcraftBlurb": "Составляйте слова урока и обыгрывайте класс"
       },
       "noClassTitle": "Создайте класс и получите код за 5 секунд",
-      "createClassCta": "Создать класс",
       "codeReady": "Вход открыт",
       "firstAssignmentTitle": "Создайте первое задание",
       "firstAssignmentBody": "Ученики уже в классе. Назначьте задание, и они потренируются до следующего урока.",
-      "firstAssignmentCta": "Создать первое задание",
       "startLiveTitle": "Начать живой урок",
       "startLiveBody": "Задание уже выдано. Запустите живую игру, чтобы класс играл вместе.",
       "copyJoinCode": "Скопировать ссылку",
-      "joinCodeCopied": "Ссылка скопирована",
       "endedCodeTries": "Пытались войти после окончания игры: {count}.",
       "endedCodeTriesOne": "Пытались войти после окончания игры: {count}.",
       "lateJoinProLine": "С Teacher Pro можно дать им задание, которое они пройдут в удобное время.",
@@ -2589,7 +2581,6 @@ const ru = {
     },
     "classes": {
       "pagerLabel": "Страницы классов",
-      "prevPage": "Предыдущие классы",
       "pageOf": "{{page}} из {{pages}}",
       "nextPage": "Ещё классы",
       "proUnlocks": "В Pro: аналитика класса + отчёты для печати",
@@ -2626,8 +2617,6 @@ const ru = {
       "editAvatar": "Сменить аватар",
       "forTeacher": "Ждём, когда учитель начнёт",
       "inClass": "в классе",
-      "classmateHere": "из класса уже здесь",
-      "classmatesHere": "из класса уже здесь",
       "firstIn": "Ты здесь раньше всех! Одноклассники появятся тут."
     },
     "pages": {
@@ -2648,7 +2637,6 @@ const ru = {
       "awardsEmptyTitle": "Наград пока нет",
       "awardsEmptyBody": "Пройди первый урок, и первая награда появится здесь.",
       "awardsEmptyCta": "Играть урок",
-      "firstAward": "Пройди урок — и получи первую награду!",
       "awardsEarned": "Получено: {earned}/{total}",
       "awardsWon": "Получено наград",
       "awardsOfTotal": "из {total}",
@@ -2742,15 +2730,10 @@ const ru = {
       "boardAll": "Все игроки: {n}",
       "profileAria": "Ваш профиль"
     },
-    "chipDaily": "Пазл дня",
-    "chipStreak": "{n} дн. подряд",
-    "dailyNoStreak": "Начни серию сегодня",
-    "friendsJoin": "Войти по коду",
     "crew": {
       "title": "Твоя команда",
       "eyebrow": "Друзья",
       "line": "Присоединяйся к их игре, зови или шли пинг.",
-      "seeMore": "Ещё {count}",
       "inLobby": "В лобби",
       "playingNow": "Играет сейчас",
       "seen": "{when}",
@@ -2762,8 +2745,6 @@ const ru = {
       "invite": "Позвать",
       "retry": "Ещё раз",
       "error": "Не удалось загрузить команду.",
-      "wantsToBeFriends": "{name} хочет дружить",
-      "moreRequests": "Ещё заявок: {count}",
       "empty": "Пока нет друзей. Сыграй матч и добавь соперников.",
       "allFriends": "Все друзья"
     },
@@ -2901,7 +2882,6 @@ const ru = {
         "copied": "Скопировано",
         "startGame": "Начать игру с классом",
         "openClassroom": "Открыть класс",
-        "simpleLine": "Ваши классы, игры и отчёты в одном месте.",
         "studentTitle": "Мой класс",
         "openMyClass": "Открыть мой класс"
       }
@@ -3125,13 +3105,11 @@ const ru = {
       "newRule": "Новое правило",
       "chapterTag": "Глава {world}",
       "chapterGo": "Вперёд",
-      "worldNewRule": "Новое в этом мире",
       "threat": "Опасность {threat} из 5",
       "goalScore": "Набери хотя бы",
       "goalHunt": "Слов найти",
       "goalDamage": "Нанеси урон",
       "secondsShort": "{seconds} с",
-      "eliteName": "Элита: {world}",
       "pathLabel": "Уровень {level} из {total}",
       "demoLetters": "КОТСНЕГДОМ",
       "huntTitle": "Спрятанные слова",
@@ -3148,7 +3126,6 @@ const ru = {
       "bombDefused": "Обезврежена!",
       "bombDefusedCount": "Обезврежено: {count}",
       "youAreHere": "Ты здесь",
-      "pathCleared": "Пройден в этом забеге",
       "rampTitle": "Сложность",
       "worldRoute": "Уровни: {kinds}"
     },
@@ -3325,7 +3302,6 @@ const ru = {
       "take": "Беру",
       "currentRun": "Текущий забег",
       "runStep": "Уровень {step} из {total}",
-      "continueRun": "Продолжить",
       "levelUp": "Новый уровень!",
       "levelUpCleared": "Уровень {step} из {total} пройден",
       "levelUpNext": "Уровень {next} открыт",
@@ -3335,10 +3311,6 @@ const ru = {
       "showMoreRelics": "Ещё {n} реликвий",
       "earnedThisRun": "За этот забег: +{n} очков",
       "thisRun": "За забег",
-      "thisLevel": "На этом уровне",
-      "stackAlone": "Отдельно",
-      "stackCombined": "С твоими реликвиями",
-      "stackPerLevel": "очков за уровень по числу слов в этом забеге",
       "contribAria": "{name}: +{n} очков на этом уровне",
       "value": {
         "label": "В этом забеге",
@@ -3396,9 +3368,7 @@ const ru = {
     "incoming": "Атака!",
     "deflect": "Отбей!",
     "huntGoal": "Найди скрытые слова: {count} · найдено {found}",
-    "chainGoal": "Следующее слово начинается на {letter}",
     "eliteLevel": "Бой с элитой",
-    "eliteGoal": "Нанеси {hp} урона за {seconds} с. Враг бьёт в ответ!",
     "runOver": "Забег окончен: мир начинается заново.",
     "offerHeal": "Лечение: {amount} ОЗ",
     "offerGold": "+{amount} золота",
@@ -3458,12 +3428,9 @@ const ru = {
       "bullet1": "Сражайся со всё более сложными противниками",
       "bullet2": "Открывай редкие облики миров и мощные реликвии",
       "bullet3": "Займи своё место в таблице лидеров",
-      "playBattle": "Сыграй в бесплатный бой",
       "signIn": "Войти, чтобы играть",
       "back": "Назад",
-      "backToGate": "Вернуться к выбору боя",
       "demoLabel": "Бесплатный бой",
-      "demoResult": "Бой завершён",
       "demoWon": "Ты победил!",
       "demoLost": "Ты проиграл",
       "demoScore": "Очки: {score}",
@@ -3474,7 +3441,6 @@ const ru = {
     "start": "Старт",
     "fight": "В бой!",
     "goal": "Набери {score} очков за {seconds} с, чтобы получить первую звезду.",
-    "bossGoal": "Нанеси {hp} урона за {seconds} с. Каждое слово — удар. Берегись замороженных плиток!",
     "worldLevel": "Мир {world} · Уровень {level}",
     "bossLevel": "Битва с боссом",
     "saving": "Считаем слова…",
@@ -3526,7 +3492,6 @@ const ru = {
       "streakRun": "{count} подряд! Так держать",
       "timeUp": "Время вышло! Сейчас будет ответ",
       "speedTip": "Чем быстрее ответ, тем больше очков",
-      "keepStreak": "Не прерывай серию",
       "youPicked": "Твой ответ: {word}",
       "startStreak": "Начни серию"
     },
@@ -3667,8 +3632,6 @@ const ru = {
     "pro_2": "Любое число классов",
     "pro_3": "Продвинутые режимы + свои слова",
     "pro_4": "Отчёты об успеваемости и аналитика",
-    "current_plan": "Текущий тариф",
-    "sign_up_free": "Зарегистрироваться бесплатно",
     "subscribe": "Оформить подписку",
     "error": "Что-то пошло не так. Попробуйте ещё раз."
   },
@@ -4435,10 +4398,6 @@ const ru = {
       "tryAgain": "Ещё раз",
       "myLessons": "Мои уроки"
     },
-    "hub": {
-      "playZone": "Играть",
-      "learnZone": "Учиться"
-    },
     "assignments": {
       "dueInHours": "Через {hours} ч",
       "dueInMinutes": "Через {minutes} мин",
@@ -4463,7 +4422,6 @@ const ru = {
       "achievements": "Достижения"
     },
     "joinClassroom": "Присоединиться к классу",
-    "joinClassroomDescription": "Введи код учителя",
     "profileStalled": {
       "title": "Не удалось загрузить твой профиль",
       "body": "Сбой на нашей стороне. Попробуй ещё раз, класс и прогресс на месте.",
@@ -4489,7 +4447,6 @@ const ru = {
     "playWithClass": {
       "title": "Играй с классом",
       "joinNow": "Войти в игру",
-      "noActiveGame": "Начни игру с одноклассниками",
       "playerCount": "{{count}} игроков в игре",
       "teacherStarted": "{{teacher}} начал игру"
     },
@@ -4507,19 +4464,11 @@ const ru = {
       "leaderboard": "Рейтинг класса",
       "viewAll": "Смотреть всё",
       "achievements": "Достижения",
-      "classroomActivity": "Активность класса",
-      "quickPractice": "Быстрая практика",
-      "randomLesson": "Случайный урок",
-      "quickDuel": "Быстрый поединок",
       "challengeClassmate": "Вызвать одноклассника",
       "soloPractice": "Сольная практика",
       "soloPracticeDesc": "Практикуйся в любое время",
-      "streakCalendar": "Твоя серия",
       "activity": {
-        "wonDuel": "выиграл поединок",
-        "unlockedAchievement": "открыл достижение",
-        "noActivity": "Активности пока нет",
-        "errorLoading": "Не удалось загрузить активность"
+        "noActivity": "Активности пока нет"
       },
       "leaderboardOff": "Учитель выключил рейтинг класса. Твои XP, уровень и значки растут с каждой игрой."
     },
@@ -4532,7 +4481,6 @@ const ru = {
       "continue": "Продолжить",
       "practice": "Практика",
       "review": "Повторение",
-      "playGame": "Играть в игру",
       "playGameHint": "Играй в мультиплеер с этим словарём",
       "wordsAtYourLevel": "{{mine}} на твоём уровне · {{total}} в уроке",
       "assignment": {
@@ -4554,7 +4502,6 @@ const ru = {
     "practice": {
       "title": "Режим практики",
       "definition": "Определение",
-      "yourAnswer": "Твой ответ",
       "submit": "Отправить",
       "next": "Следующее слово",
       "correct": "Верно!",
@@ -4562,21 +4509,15 @@ const ru = {
       "hint": "Подсказка",
       "skip": "Пропустить",
       "settings": "Настройки практики",
-      "settingsDescription": "Подстрой практику под себя",
       "autoAdvance": "Автопереход к следующему слову",
-      "correctTiming": "Задержка верного ответа",
-      "incorrectTiming": "Задержка неверного ответа",
-      "requireTypeCorrect": "Напечатай верный ответ, чтобы продолжить",
       "correctAnswer": "Верный ответ",
-      "typeCorrectAnswer": "Напечатай верный ответ, чтобы продолжить",
       "tryAgain": "Не совсем, попробуй снова",
       "nextIn": "Дальше через {{seconds}} с",
       "continue": "Продолжить",
       "streakMilestone": "Ты на огне! {{count}} подряд!",
       "complete": {
         "title": "Урок завершен!",
-        "subtitle": "Ты освоил все слова",
-        "backToLessons": "Вернуться к урокам"
+        "subtitle": "Ты освоил все слова"
       },
       "progress": {
         "wordsLeft": "Осталось слов: {{count}}",
@@ -4587,11 +4528,8 @@ const ru = {
       "sessions": "Сессии практики"
     },
     "profile": {
-      "duelRecord": "Счёт поединков",
       "noDuelsYet": "Поединков ещё нет",
-      "challengePrompt": "Вызови одноклассника на поединок.",
       "recentDuels": "Недавние поединки",
-      "viewDuelHistory": "Вся история",
       "winRate": "Процент побед"
     },
     "today": {
@@ -4618,9 +4556,6 @@ const ru = {
     "roundOf": "Раунд {{round}} из {{max}}",
     "bestRound": "Лучший раунд",
     "runs": "Раунды",
-    "chooseRune": "Выбери свою руну",
-    "yourRunes": "Твои руны",
-    "replaceWhich": "Какую руну заменить?",
     "cancel": "Отмена",
     "skip": "Пропустить",
     "bonusPoints": "бонус очков в следующем раунде",
@@ -4633,45 +4568,24 @@ const ru = {
     "wordsFound": "Найденные слова",
     "totalScore": "Итоговый результат",
     "exit": "Выход",
-    "roundCleared": "Пройдено",
     "tapToContinue": "Нажми, чтобы продолжить",
-    "forgeXp": "Кузнечный опыт",
     "rune": {
-      "vowelMiner": "+3 очка за каждую гласную в слове",
-      "rareFinder": "+5 очков за каждую редкую букву (J,K,Q,X,Z)",
       "doubleDown": "+8 очков, если в слове есть двойные буквы",
       "firstBlood": "+15 очков за первое слово в каждом раунде",
-      "longHaul": "+2 очка за каждую букву после 4-й",
       "wordSmith": "×1.5 за слова от 5 букв",
       "speedDemon": "×2, если слово найдено за 3 секунды",
-      "comboFire": "×1.2 за каждое следующее слово (копится)",
-      "criticalHit": "20% шанс на ×3 для любого слова",
-      "palindromePower": "×4 за палиндромы",
-      "alliteration": "×2, если слово начинается на ту же букву, что и предыдущее",
-      "echo": "Последняя буква каждого слова считается дважды",
-      "chainLink": "×2, если слово начинается с последней буквы предыдущего",
-      "timeWarp": "+10 секунд за раунд",
-      "hintWhisper": "Одно слово выделено в начале раунда",
-      "berserker": "×3 к очкам, но таймер всего 40 секунд",
-      "tunnelVision": "×4 за слова от 7 букв, слова из 3-4 букв дают 0",
-      "gambler": "50% шанс на ×5 или ×0 для каждого слова",
-      "glassCannon": "×2 ко всему, одна пропущенная цель = мгновенная смерть"
+      "echo": "Последняя буква каждого слова считается дважды"
     },
     "boss": {
       "censor": "Все гласные стоят 0 очков",
-      "abbreviator": "Считаются только слова из 3-4 букв",
       "purist": "Считаются только слова от 6 букв",
-      "banisher": "Одна частая буква удалена с доски",
       "fog": "Половина плиток перевёрнута",
       "rot": "3 плитки превращаются в камень каждые 15 секунд",
       "shuffle": "Доска переставляется каждые 20 секунд",
       "shrink": "Доска 4×4 вместо 5×5",
       "wall": "Целевой счёт удвоен",
       "clock": "Таймер только 30 секунд",
-      "thief": "Каждое слово стоит 5 очков",
-      "escalator": "Цель растёт на 5% за слово",
-      "nullifier": "Твои первые 2 слота рун отключены",
-      "inverter": "Руны-чипы отключены, работают только множители"
+      "thief": "Каждое слово стоит 5 очков"
     },
     "howTo": [
       "🔤 Пиши слова на доске Богл",
@@ -4697,10 +4611,8 @@ const ru = {
     "dictLoading": "Загружаю словарь…",
     "heat": {
       "label": "Жар кузни",
-      "masterForge": "КУЗНИЦА МАСТЕРА!",
       "aria": "{{heat}} из 3 идеальных ремёсел"
     },
-    "ironStreak": "Железная серия",
     "scoreTier": {
       "good": "НЕПЛОХО!",
       "great": "ОТЛИЧНО!",
@@ -4813,6 +4725,7 @@ const ru = {
         "title": "Мозговой прилив",
         "desc": "Заверши сессию мозговой тренировки"
       },
+      "play_blast3d": { "title": "Время взрывать", "desc": "Сыграйте в сегодняшний Бласт 3D" },
       "play_wordhunt": {
         "title": "На охоту",
         "desc": "Сыграй в сегодняшнюю Охоту за словами"
@@ -4846,9 +4759,7 @@ const ru = {
       "xp": "+{{xp}} опыта",
       "gold": "+{{gold}} золота"
     },
-    "weeklyWordMastery": "Еженедельное мастерство слов",
     "weeklyWordMasteryDesc": "Освой {target} слов на этой неделе",
-    "questOptions": "Параметры квеста",
     "completion": {
       "title": "Квест завершен!",
       "grandSlam": "БОЛЬШОЙ ШЛЕМ!",
@@ -4894,8 +4805,6 @@ const ru = {
     "badge": "Словесная алхимия",
     "title": "Словесная алхимия",
     "instructions": "Преврати одно слово в другое, следуя каждой подсказке.",
-    "puzzleProgress": "Головоломка {n} из {total}",
-    "stepProgress": "Шаг {n} из {total}",
     "inputPlaceholder": "Нажми на буквы ниже",
     "backspace": "Удалить букву",
     "hintLabel": "Подсказка:",
@@ -4903,10 +4812,8 @@ const ru = {
     "next": "Следующая головоломка",
     "restart": "Начать заново",
     "wonTitle": "Головоломка решена!",
-    "wonSubtitle": "Классная цепочка! Дальше?",
     "adminOnly": "Словесная алхимия — предпросмотр только для администраторов.",
     "streak": "{n} подряд",
-    "streakNewPB": "Новый рекорд цепи: {n} подряд! ⚗️",
     "ops": {
       "synonym": "Синоним",
       "anagram": "Анаграмма",
@@ -4930,21 +4837,13 @@ const ru = {
         "🏆 Заверши всю цепь, чтобы решить головоломку"
       ]
     },
-    "wildcardFound": "Философский камень!",
-    "wildcardSkip": "Шаг превратился сам. Магия.",
     "heat": {
       "label": "Жар",
-      "rush": "Экзотермический прилив!",
-      "rushAria": "Шкала жара полна: следующее верное слово даёт бонус"
+      "rush": "Экзотермический прилив!"
     },
     "share": {
       "copy": "Копировать результат",
-      "copied": "Скопировано!",
-      "emojiRowAria": "Итог раунда в эмодзи",
-      "captionPerfect": "Безупречная трансмутация! 🧪",
-      "captionWild": "Катализатор выручил! 🔮",
-      "captionGood": "Солидная алхимия! 🌡️",
-      "captionHard": "Элементы сопротивлялись сегодня 😅"
+      "copied": "Скопировано!"
     }
   },
   "xp": {
@@ -5048,9 +4947,7 @@ const ru = {
       "description": "Без тряски экрана и обломков, всё плавно"
     },
     "skipLinks": {
-      "skipToMain": "Перейти к основному контенту",
-      "skipToNav": "Перейти к навигации",
-      "skipToSearch": "Перейти к поиску"
+      "skipToMain": "Перейти к основному контенту"
     }
   },
   "puzzleBrowse": {
@@ -5077,7 +4974,6 @@ const ru = {
     "letsGo": "Поехали!",
     "challengeBots": "Бей ботов",
     "challengeBotsDesc": "Думаешь, обыграешь машины?",
-    "challengeBotsAgain": "Ещё раз!",
     "challengeBotsAgainDesc": "Те же боты, новая доска, жажда реванша",
     "tryDailyChallenge": "Дневной вызов",
     "tryDailyChallengeDesc": "У всех одна головоломка. Какое у тебя место?",
@@ -5163,9 +5059,6 @@ const ru = {
     "acceptShort": "Принять",
     "sendNewChallenge": "Отправить новый вызов",
     "addFriendToChallengeBack": "Добавьте в друзья, чтобы бросить ответный вызов",
-    "challengeBack": "Бросить ответный вызов",
-    "addFriendToChallenge": "Добавить в друзья, чтобы ответить",
-    "acceptFriendToChallenge": "Принять заявку в друзья",
     "friendRequestSent": "Заявка в друзья отправлена",
     "challengeBackAfterFriends": "Когда вы с {{name}} станете друзьями, можно будет бросить ответный вызов.",
     "challengeBackFailed": "Не получилось. Попробуйте ещё раз.",
@@ -5227,7 +5120,6 @@ const ru = {
   "selectDuelType": "Выбери тип поединка",
   "yourScore": "Твой результат",
   "forfeitTitle": "Сдаться в поединке?",
-  "duelComplete": "Поединок завершён!",
   "education": {
     "race": {
       "claimedCount": "{claimed}/{total} занято",
@@ -5276,9 +5168,6 @@ const ru = {
       "subtitle": "Все улучшения ваших классных игр — сразу после выхода.",
       "title": "Что нового для учителей",
       "button": "Что нового"
-    },
-    "subscription": {
-      "classLimitReached": "Вы достигли лимита бесплатных классов. Перейдите на Pro, чтобы создавать классы без ограничений."
     },
     "lobby": {
       "joinTitle": "Присоединяйтесь к игре"
@@ -5350,12 +5239,9 @@ const ru = {
       "sheetHint": "Нажмите другой постер — откроем комнату с ним.",
       "close": "Оставить эту",
       "settings": "Тонкая настройка",
-      "settingsHide": "Свернуть настройку",
       "needsLesson": "Сначала выберите список слов",
       "launch": "Начать игру: {{mode}}",
       "tapAgain": "Нажмите ещё раз, чтобы начать",
-      "moreModes": "Другие игры ({{count}})",
-      "fewerModes": "Свернуть",
       "sameCode": "Код тот же — заходить заново не нужно.",
       "switched": "Теперь играем в {{mode}} — код тот же.",
       "switchFailed": "Сменить не вышло. Нажмите ещё раз.",
@@ -5376,7 +5262,6 @@ const ru = {
       "joinAt": "Зайдите на",
       "gameCode": "Код класса",
       "scanToJoin": "Или отсканируйте",
-      "inTheRoom": "в комнате",
       "readyCount": "{{ready}} из {{total}} готовы",
       "nobodyYet": "Пока никто не зашёл",
       "nobodyYetHint": "Введите код сверху. Кто первый — тот и герой.",
@@ -5430,9 +5315,7 @@ const ru = {
     "wordcraftLive": {
       "rival": "Барон",
       "you": "Ты",
-      "vsRival": "Ты против Барона",
       "tapLetters": "Нажимай на буквы, чтобы собрать слово",
-      "tapStart": "Нажми на клетку, где слово начинается",
       "place": "СТАВЬ",
       "recall": "Убрать",
       "switchDirection": "Сменить направление",
@@ -5464,7 +5347,6 @@ const ru = {
       "readyCount": "Готово к игре: {{ready}} из {{total}}",
       "questions": "вопросов: {{count}}",
       "words": "слов: {{count}}",
-      "lockedBadge": "Закрыто",
       "played": "сыграно {{count}} раз",
       "nothingReady": "В этом уроке пока нет слов. Попроси учителя добавить их и возвращайся.",
       "nextMode": "Дальше: {{mode}}",
@@ -5683,11 +5565,9 @@ const ru = {
         "boardLabel": "Пример поля с буквами",
         "samplePath": "Подсвечено: {word}",
         "minLength": "В слове должно быть не меньше {count} букв.",
-        "hiddenWords": "Слова, спрятанные на этом поле",
-        "noneHidden": "Ни одно из выбранных слов не помещается на поле такого размера."
+        "hiddenWords": "Слова, спрятанные на этом поле"
       },
       "shuffle": "Перемешать пример поля",
-      "freshBoardNote": "Это только пример. Настоящее поле создаётся заново при старте игры, с другим набором ваших слов.",
       "skipped": {
         "title": "Слова, которых не будет на поле",
         "subtitle": "Ученики по-прежнему отрабатывают их на уроках, просто их нельзя провести по сетке букв.",
@@ -5782,9 +5662,6 @@ const ru = {
       "coverageMeterLabel": "Найдено {{percent}} % слов урока",
       "moreWaysToReteach": "Другие способы повторить эти слова",
       "fullReport": "Полный отчёт",
-      "unlockReport": "Открыть полный отчёт — {{price}}/мес",
-      "unlockReportMissed": "Узнать, кто ошибся в этих {{count}} словах — {{price}}/мес",
-      "unlockReportTrial": "Попробуйте Pro бесплатно {{days}} дней: узнайте, кто в чём ошибся",
       "neverPlaced": "Не попали на поле",
       "neverPlacedHint": "Они не поместились на поле, и класс их не видел. Сыграйте реванш, чтобы дать им шанс.",
       "needsHelp": {
@@ -5865,9 +5742,6 @@ const ru = {
       "launchMissGapQuestionPackLive": "Запустить игру с вопросами по пропущенным словам",
       "missGapQuestionPackTitle": "Вопросы по пропущенным словам: {{lesson}}",
       "unpluggedReteachHint": "Ученики отвечают на распечатанном листе — без устройств",
-      "unpluggedReteachReveal": "Показать",
-      "unpluggedReteachNext": "Далее",
-      "unpluggedReteachPrev": "Назад",
       "unpluggedReteachProgress": "Слово {{current}} из {{total}}",
       "unpluggedGameScore": "Счёт класса",
       "unpluggedGameStreak": "Серия",
@@ -5900,13 +5774,11 @@ const ru = {
       "shareMissGapPracticeText": "{{lesson}}: домашняя практика по пропущенным словам (печать или PDF): {{missed}}",
       "missGapPracticeEyebrow": "Домашняя практика",
       "missGapPracticeSubtitle": "Лист для печати со словами, которые класс пропустил: откройте, распечатайте или сохраните в PDF. Устройства не нужны.",
-      "missGapPracticeFoil": "У Kahoot Unplugged нет домашки — у LexiClash есть",
       "missGapPracticePrintPdf": "Печать / сохранить PDF для практики",
       "assignMissGapAsyncHomework": "Задать домашку по пропущенным словам",
       "assignMissGapAsyncEyebrow": "Асинхронное ДЗ",
       "assignMissGapAsyncHeading": "Практика miss-gap со сроком",
       "assignMissGapAsyncSubtitle": "Ученики играют две минуты со словами, которые класс пропустил. Вы видите, кто закончил, а выполнение в срок сохраняет серию класса.",
-      "assignMissGapAsyncFoil": "Kahootopia Assignments — это ДЗ в живой игре; LexiClash назначает асинхронную miss-gap практику, которая питает классную серию",
       "assignMissGapAsyncDueLabel": "Срок сдачи",
       "assignMissGapAsyncDueBanner": "Срок {{due}}: завершите miss-gap практику, чтобы сохранить классную серию",
       "assignMissGapAsyncGoogleClassroom": "Назначить асинхронный miss-gap в Google Classroom",
@@ -5916,15 +5788,10 @@ const ru = {
       "assignMissGapAsyncShareCopied": "Ссылка скопирована. Вставьте родителям или в Classroom",
       "assignMissGapAsyncUntracked": "Войдите как учитель этого класса, чтобы ссылка отмечала, кто закончил.",
       "assignMissGapAsyncShareText": "{{lesson}} — асинхронное miss-gap ДЗ до {{due}}: {{missed}}",
-      "assignMissGapAsyncComplete": "Отметить практику выполненной (в серию класса)",
-      "assignMissGapAsyncCompleted": "Практика выполнена, серия класса обновлена",
-      "assignMissGapAsyncStreak": "Серия класса: {{streak}} дн.",
       "missGapGradePassbackEyebrow": "Передача оценок в Google Classroom",
       "missGapGradePassbackHeading": "Сдать оценку miss-gap",
       "missGapGradePassbackSubtitle": "Практика завершена, оценка готова к отправке в классный журнал.",
-      "missGapGradePassbackFoil": "Kahoot Marketplace синхронизирует баллы с Classroom — LexiClash делает то же для асинхронного miss-gap ДЗ без OAuth списка учеников",
       "missGapGradePassbackScore": "Оценка: {{points}} / {{max}}",
-      "missGapGradePassbackOnTime": "Вовремя — полный балл + серия класса",
       "missGapGradePassbackLate": "С опозданием — сниженный черновик (серия без изменений)",
       "missGapGradePassbackDue": "Срок {{due}}",
       "missGapGradePassbackPrivacy": "Имена не передаются и список класса не импортируется. Отправляется только оценка за эту практику.",
@@ -5937,7 +5804,6 @@ const ru = {
       "unpluggedGradePassbackEyebrow": "Передача оценки в Google Classroom",
       "unpluggedGradePassbackHeading": "Сдать оценку Unplugged reteach",
       "unpluggedGradePassbackSubtitle": "Живая сессия завершена, результат класса готов для журнала Classroom.",
-      "unpluggedGradePassbackFoil": "Аддон Kahoot Classroom синхронизирует живые баллы — LexiClash делает то же для Unplugged reteach без OAuth списка учеников",
       "unpluggedGradePassbackScore": "Оценка: {{points}} / {{max}}",
       "unpluggedGradePassbackCleared": "Класс закрыл {{cleared}} / {{total}} ({{accuracy}}%)",
       "unpluggedGradePassbackOnTime": "Вовремя — полные баллы за точность",
@@ -5954,7 +5820,6 @@ const ru = {
       "missGapWhatsAppHeading": "Отправить miss-gap практику домой в WhatsApp",
       "missGapWhatsAppSubtitle": "Отправьте карточку практики в родительский чат одним касанием: только слова класса, без имён учеников.",
       "missGapWhatsAppParentSubtitle": "Потренируйте с ребёнком пропущенные слова из {{lesson}}. Распечатайте или откройте карточку.",
-      "missGapWhatsAppFoil": "Синхронизация оценок Classroom останавливается на журнале — LexiClash шлёт miss-gap карточку домой в WhatsApp",
       "missGapWhatsAppDue": "Срок сдачи {{due}}",
       "missGapWhatsAppWordsLabel": "Слова класса для практики",
       "missGapWhatsAppPrivacy": "Без имён учеников. Только слова класса — безопасно для родительского WhatsApp.",
@@ -6197,18 +6062,7 @@ const ru = {
       "pinInvite": "Закрепи до {{max}} любимых значков"
     },
     "mastery": {
-      "flashcardPerfect": "Отлично! Все {{count}} слов освоены!",
-      "flashcardProgress": "Выучено слов: {{count}}!",
-      "newWordsDiscovered": "Новых слов открыто: {{count}}!",
       "keepPracticing": "Хорошая тренировка. Ищи дальше!",
-      "matchingPerfect": "Идеальное совпадение!",
-      "matchingProgress": "Сопоставлено пар: {{count}}!",
-      "spellingPerfect": "Идеальное правописание!",
-      "spellingProgress": "Правильно написано слов: {{count}}!",
-      "blitzResult": "Найдено слов за 60 секунд: {{count}}!",
-      "dailyChallengeComplete": "Ежедневный вызов выполнен!",
-      "lessonMastered": "Урок освоен! Эти слова ты знаешь.",
-      "lessonProgress": "Хорошая работа. Потренируйся ещё, и урок будет освоен.",
       "duel": {
         "win": "Победа! Отлично сыграно.",
         "loss": "Неплохо! В следующий раз получится.",
@@ -6333,7 +6187,6 @@ const ru = {
       },
       "pressureFailed": "Не удалось сохранить настройки. Попробуйте ещё раз.",
       "pressureNeedsPro": "Настройки давления доступны в Teacher Pro.",
-      "defaultClassroomName": "Мой класс",
       "questions": "Вопросы",
       "perQuestion": "На вопрос",
       "namePrompt": {
@@ -6354,7 +6207,6 @@ const ru = {
       "deselectAll": "Снять выделение со всех",
       "gameCreated": "Игра создана",
       "gameSettings": "Настройки игры",
-      "joinedStudents": "Присоединившиеся ученики",
       "lessonsSelected": "Выбрано уроков: {{count}}",
       "lessonSelected": "Выбран 1 урок",
       "missingRequirements": "Не выполнены требования",
@@ -6367,23 +6219,18 @@ const ru = {
       "noClassrooms": "Нет классов",
       "noLessonsAvailable": "Нет доступных уроков",
       "noStudentsYet": "Ученики ещё не присоединились",
-      "reviewAndStart": "Проверить и начать",
       "scanToJoin": "Отсканируй, чтобы присоединиться",
       "selectAllLessons": "Выбрать все",
       "selectClassroom": "Выбрать класс",
-      "selectClassroomAndLessons": "Настроить игру",
       "selectClassroomAndLessonsDesc": "Выберите класс и уроки",
       "selectLessons": "Выбрать уроки",
       "shareCode": "Код доступа",
-      "shareCodeWithStudents": "Поделитесь кодом с учениками",
       "startGame": "Начать игру",
       "createRoom": "Создать комнату",
       "startGameDescription": "Запустить игру класса",
       "studentCount": "Присоединились: {{count}}",
-      "studentsCanScan": "Ученики могут войти, отсканировав QR-код",
       "title": "Игра класса",
       "waitingForPlayers": "Подготовка к игре класса...",
-      "waitingForStudents": "Ожидание учеников",
       "words": "{{count}} слов",
       "words_one": "{{count}} слово",
       "words_other": "{{count}} слов",
@@ -6447,8 +6294,6 @@ const ru = {
         "duels": "Словесные дуэли в реальном времени",
         "freeForever": "Новым учителям 7 дней бесплатно с картой, затем $9 в месяц. Ученики всегда играют бесплатно.",
         "proTier": "Teacher Pro",
-        "everythingInFree": "Всё из бесплатного тарифа",
-        "classLimitPro": "Классов без ограничений",
         "studentLimitPro": "Без ограничения размера класса",
         "analytics": "Аналитика прогресса по каждому ученику",
         "chooseNow": "Подключить Teacher Pro",
@@ -6459,17 +6304,11 @@ const ru = {
         "headline": "Словесные поединки",
         "subtext": "Сражайся с друзьями в реальном времени"
       },
-      "freeAccess": "7 дней бесплатно",
       "resourcesAriaLabel": "Образовательные ресурсы",
-      "goToDashboard": "Перейти на панель",
       "premium": "Премиум",
-      "roleGuest": "Гость",
-      "roleStudent": "Ученик",
-      "roleTeacher": "Учитель",
       "socialProof": "Учишься не только ты.",
       "student": "Ученик",
       "studentCta": "Начать учёбу",
-      "studentJoinCta": "Войти по коду класса",
       "studentDesc": "Развивай словарный запас через игру",
       "studentFeature1": "Отслеживай прогресс",
       "studentFeature2": "Зарабатывай XP и значки",
@@ -6486,16 +6325,11 @@ const ru = {
       "hero": {
         "eyebrow": "Для учителей английского, иврита, шведского, японского, испанского и русского",
         "h1": "Словарные игры для вашего класса, без регистрации учеников.",
-        "sub": "Многопользовательские словесные игры для всего класса со своими словарями. Без аккаунтов для учеников, без рекламы, без загрузок. Играйте в любом браузере. Встроенная поддержка {count} языков. Учителям 7 дней бесплатно при добавлении карты, затем Teacher Pro за $9 в месяц, пока не отмените.",
-        "cta_primary": "Запросить доступ учителя",
-        "cta_secondary": "Посмотрите, как это работает",
-        "cta_note": "7 дней бесплатно с картой, затем $9 в месяц • Отмена в любой момент",
-        "cta_schools": "Школа или округ? Смотреть планы →"
+        "sub": "Многопользовательские словесные игры для всего класса со своими словарями. Без аккаунтов для учеников, без рекламы, без загрузок. Играйте в любом браузере. Встроенная поддержка {count} языков. Учителям 7 дней бесплатно при добавлении карты, затем Teacher Pro за $9 в месяц, пока не отмените."
       },
       "mock": {
         "tab": "Игра класса",
         "live": "В эфире",
-        "join_label": "Код входа",
         "players": "28 играют",
         "board_caption": "Нажимай на буквы, чтобы составить слова",
         "leaderboard_title": "Живая таблица лидеров",
@@ -6574,11 +6408,7 @@ const ru = {
         },
         "row": {
           "native_multilingual": "Родная многоязычность (RTL, IME)",
-          "ad_free_students": "Без рекламы для учеников",
-          "live_multiplayer": "Мультиплеер в реальном времени",
-          "brain_training": "Тренировки мозга",
-          "game_variety": "6+ режимов игры",
-          "free_for_teachers": "Ученики всегда играют бесплатно"
+          "ad_free_students": "Без рекламы для учеников"
         }
       },
       "trust": {
@@ -6638,11 +6468,9 @@ const ru = {
         "button": "Узнать цены для округа"
       },
       "esl-word-games": {
-        "course_name": "LexiClash ESL Word Games",
         "course_desc": "Лексика, правописание и мультиплеер в реальном времени для ESL-классов на 6 языках."
       },
       "vocabulary-games-classroom": {
-        "course_name": "Игры на лексику для класса",
         "course_desc": "Игры на лексику вживую и в своём темпе, с аналитикой для учителя и без рекламы для учеников."
       },
       "welcomeBack": "С возвращением",
@@ -6682,11 +6510,9 @@ const ru = {
       "level": "Уровень {{level}}",
       "reached": "Веха достигнута!",
       "titleUnlocked": "Звание разблокировано!",
-      "xpBonus": "+{{xp}} XP",
-      "xpRemaining": "{{xp}} XP до следующего уровня"
+      "xpBonus": "+{{xp}} XP"
     },
     "onboarding": {
-      "getStarted": "Начать",
       "of": "из",
       "step": "Шаг {{current}}",
       "title": "Как LexiClash работает в классе",
@@ -6973,7 +6799,6 @@ const ru = {
       "wordList": "Список слов",
       "wordsFound": "Найденные слова"
     },
-    "reviewDue": "{{count}} слов в очереди на повтор",
     "starterPacks": {
       "title": "Пакеты для начинающих",
       "subtitle": "Готовые наборы лексики",
@@ -7214,13 +7039,11 @@ const ru = {
       },
       "gameEnded": {
         "joinClassLine": "Игра учителя только что закончилась. Вступите в класс сейчас, и вы попадёте в следующую.",
-        "nextGameToast": "Эта игра только что закончилась. Вы уже в классе, так что попадёте в следующую.",
         "title": "Эта игра закончилась",
         "restart": "Начать игру заново",
         "retry": "Попробовать снова",
         "toClass": "В мой класс",
         "newCode": "Ввести новый код",
-        "practiceLine": "Игра учителя закончилась. Сыграй вместо неё сегодняшний тренировочный раунд.",
         "practiceCta": "Сыграть тренировку дня"
       },
       "lessonsAssigned": "Назначенные уроки",
@@ -7256,7 +7079,6 @@ const ru = {
       "save": "Сохранить",
       "saved": "Сохранено",
       "saving": "Сохраняю...",
-      "setDefault": "Установить по умолчанию",
       "setDefaultDesc": "Использовать эти параметры по умолчанию",
       "settings": "Параметры",
       "timer": "Таймер"
@@ -7277,8 +7099,6 @@ const ru = {
     },
     "badges": {
       "wordExplorer": "Исследователь слов",
-      "vocabMaster": "Мастер лексики",
-      "speedScholar": "Быстрый учёный",
       "locked": "Закрыто"
     },
     "lessonWords": {
@@ -7287,8 +7107,6 @@ const ru = {
       "found": "Найдено",
       "total": "Всего",
       "completion": "Результат",
-      "foundList": "Слова, которые ты нашёл",
-      "missedList": "Слова, которые ты пропустил",
       "perfectScore": "Отлично! Ты нашёл все слова урока!"
     },
     "reports": {
@@ -7296,22 +7114,14 @@ const ru = {
       "subtitle": "Создавай подробные отчёты для учеников и родителей",
       "classReport": "Отчёт о прогрессе класса",
       "studentReport": "Отчёт о прогрессе ученика",
-      "exportPDF": "Экспортировать PDF",
-      "exportCSV": "Экспортировать CSV",
       "generateReport": "Создать отчёт",
       "generating": "Создаю...",
       "dateRange": "Диапазон дат",
       "allTime": "Всё время",
       "lastWeek": "Последние 7 дней",
-      "lastMonth": "Последние 30 дней",
       "custom": "Свой диапазон",
       "from": "От",
       "to": "До",
-      "selectStudent": "Выбрать ученика",
-      "allStudents": "Все ученики",
-      "noDataAvailable": "Нет данных для этого периода",
-      "reportGenerated": "Отчёт готов",
-      "downloadReady": "Твой отчёт готов к загрузке",
       "metrics": {
         "wordsLearned": "Выученные слова",
         "totalWords": "Всего слов",
@@ -7338,16 +7148,11 @@ const ru = {
         "practiceHistory": "История практики",
         "recommendations": "Рекомендации"
       },
-      "studentRanking": "Рейтинг учеников",
       "rank": "Место",
       "student": "Ученик",
       "score": "Результат",
       "noStudents": "Ученики не найдены",
-      "printReport": "Распечатать отчёт",
-      "emailReport": "Отправить отчёт по почте",
       "error": {
-        "generateFailed": "Не удалось создать отчёт",
-        "exportFailed": "Не удалось экспортировать отчёт",
         "noData": "Нет данных для отчёта"
       }
     },
@@ -7388,13 +7193,11 @@ const ru = {
       "rate_limited": "Слишком много запросов. Попробуй снова через 24 часа.",
       "success_title": "Готово! 🎉",
       "success_body": "Доступ учителя выдан мгновенно.",
-      "success_next": "Перенаправляем тебя в панель учителя…",
       "approval_pending_title": "Приняли! ⏳",
       "approval_pending_body": "Заявка у нас — одобрение ещё завершается на нашей стороне.",
       "approval_pending_retry": "Отправь форму ещё раз, чтобы повторить мгновенно, или подожди — напишем, как только всё будет готово.",
       "approval_pending_back": "Назад к форме",
       "pending_title": "Твой запрос на рассмотрении",
-      "pending_body": "Мы получили твою заявку и скоро отправим письмо.",
       "load_error_title": "Не удалось проверить твой учительский аккаунт",
       "load_error_body": "Сбой на нашей стороне, а не у тебя. Попробуй ещё раз, а если не поможет, перезагрузи страницу.",
       "load_error_retry": "Попробовать ещё раз",
@@ -7413,13 +7216,7 @@ const ru = {
       "submitted_on": "Отправлено",
       "already_approved_title": "У тебя уже есть доступ учителя.",
       "go_to_teacher": "Открыть панель учителя",
-      "class_ready_cta": "Класс готов",
       "class_ready_title": "Ваш класс готов",
-      "class_ready_body": "Поделитесь кодом. Ученики входят с телефона — без аккаунта.",
-      "class_ready_code": "Код класса",
-      "class_ready_qr": "Сканируйте, чтобы войти",
-      "class_ready_test": "Войти с телефона как пробный ученик",
-      "class_ready_test_hint": "Пробный вход не запускает пробный период класса.",
       "class_ready_hq": "Кабинет учителя",
       "class_ready_creating": "Готовим класс…",
       "class_ready_error": "Не удалось открыть класс. Попробуйте снова или перейдите в кабинет.",
@@ -7442,18 +7239,14 @@ const ru = {
       "see_how": "Хотите сначала посмотреть? Откройте живую демонстрацию",
       "nav_pricing": "Цены",
       "footer_note": "Без аккаунтов учеников. Ученики входят по коду класса и указывают отображаемое имя.",
-      "hero_alt": "Маскот LexiClash встречает класс из буквенных кубиков",
       "verify_email_title": "Сначала подтвердите email",
       "verify_email_body": "Мы отправили ссылку для подтверждения на {email}. Подтвердите её, чтобы открыть запрос доступа учителя.",
       "verify_email_resend": "Отправить письмо повторно",
       "verify_email_sending": "Отправка…",
       "verify_email_resent": "Отправлено — проверьте почту",
       "verify_email_refresh": "Я подтвердил — обновить",
-      "email_locked_hint": "Запросы привязаны к подтверждённому email вашего аккаунта.",
       "greeting": "Привет, {name}! 👋",
       "greeting_noname": "Почти готово! 👋",
-      "greeting_sub": "Имя и email мы уже взяли из вашего аккаунта — осталось всего два пункта.",
-      "applying_as": "Заявка от",
       "role_q": "Для начала — кто вы?",
       "use_case_q": "А теперь самое интересное 🎯",
       "use_case_hint": "Как вы будете использовать LexiClash с учениками? Хватит одного-двух предложений.",
@@ -7464,8 +7257,6 @@ const ru = {
       "use_case_ex3": "Живые командные игры для повторения орфографии",
       "use_case_remaining": "осталось символов: {count}",
       "use_case_ready": "Отлично, этого достаточно ✨",
-      "school_q": "Где ваш класс? (необязательно)",
-      "school_placeholder": "Школа, учебный центр или домашнее обучение",
       "next": {
         "step1_title": "Создай аккаунт",
         "step1_body": "Через Google или почту. На этом шаге карта не нужна.",
@@ -7477,11 +7268,7 @@ const ru = {
       "pro_title": "Нужен Teacher Pro?",
       "pro_body": "{days} дней бесплатно с картой, затем {price} в месяц",
       "pro_cta": "Смотреть Teacher Pro",
-      "regular_game_title": "Ты не учитель? Без проблем.",
-      "regular_game_body": "В LexiClash может играть любой, бесплатно. Попробуй обычную игру и возвращайся, если понадобятся функции класса.",
-      "try_mp": "Играть в мультиплеер",
-      "try_blast": "Попробуй Молнию",
-      "try_daily": "Ежедневный вызов"
+      "regular_game_title": "Ты не учитель? Без проблем."
     },
     "trial": {
       "title": "Твой пробный период учителя активен 🎉",
@@ -7497,9 +7284,7 @@ const ru = {
       "expired_title": "Твой пробный период учителя закончился",
       "expired_kept": "Классы и списки слов остаются бесплатными. Отчёты, освоение слов и спокойный режим доступны в Pro.",
       "recap": "За пробный период — проведено игр: {{games}}, учеников в списке: {{students}}",
-      "recapGamesOnly": "За пробный период — проведено игр: {{games}}",
-      "expired_body": "Бесплатный пробный период закончился. Подай заявку снова или напиши нам, чтобы сохранить режим класса.",
-      "renew_cta": "Возобновить доступ учителя"
+      "recapGamesOnly": "За пробный период — проведено игр: {{games}}"
     },
     "forSchools": {
       "form": {
@@ -7570,25 +7355,13 @@ const ru = {
       }
     },
     "teacher": {
-      "welcome_banner_title": "Заявка одобрена! Добро пожаловать! 🎉",
-      "welcome_banner_body": "Твой аккаунт учителя готов. Ты можешь создавать классы, назначать игры и отслеживать прогресс учеников.",
-      "welcome_banner_dismiss": "Понял"
+      "welcome_banner_title": "Заявка одобрена! Добро пожаловать! 🎉"
     },
     "tour": {
-      "watchButton": "Посмотрите, как это работает",
-      "goToStep": "Перейти к шагу {n}",
       "title": "Как это работает",
       "classroomNameLabel": "Имя класса",
       "languageFocusLabel": "Языковой фокус",
-      "englishLearnersOption": "Изучающие английский",
-      "createClassroomButton": "Создать класс",
-      "shareCodeText": "Поделитесь этим кодом с учениками",
-      "codeFormatLabel": "6-значный код",
-      "enterCodeOnPhonesText": "Ученики вводят код на телефонах",
-      "studentsJoinOneByOneText": "Ученики заходят по одному",
-      "studentJoinedBadge": "присоединился",
-      "nStudentsJoinedText": "Присоединились {count} из 3 учеников",
-      "roundResultsHeading": "Результаты раунда 1"
+      "codeFormatLabel": "6-значный код"
     }
   },
   "leaderboard": {
@@ -7739,23 +7512,15 @@ const ru = {
     "combo": {
       "currentCombo": "Текущее комбо",
       "multiplier": "множитель",
-      "noBonus": "Нет бонуса",
       "tryIt": "Смоделируй комбо",
       "building": "Строю комбо...",
       "tip": "Отправляй слова с паузой не больше 5 секунд, чтобы не потерять комбо!"
     },
-    "xp": {
-      "howToEarn": "Как заработать XP",
-      "unlockTitles": "Открывай титулы с ростом уровня"
-    },
     "quickTip": {
-      "findWords": "Найди слова на доске",
-      "chainWords": "Собирай слова цепочкой ради комбо",
-      "beatOpponents": "Обыграй соперников!"
+      "findWords": "Найди слова на доске"
     },
     "newPlayer": {
       "welcomeTitle": "Добро пожаловать в LexiClash!",
-      "dontShowAgain": "Не показывать снова",
       "letsPlay": "Играем!"
     }
   },
@@ -7792,7 +7557,6 @@ const ru = {
   "practiceResults": {
     "playAgain": "Играть снова",
     "goHome": "На главную",
-    "orTrySomethingNew": "или попробуй что-нибудь новое",
     "wordsFound": "Найдено слов: {count}",
     "tryDaily": "Ежедневный вызов",
     "tryDailyDesc": "Одна головоломка на всех",
@@ -7837,7 +7601,6 @@ const ru = {
     "browserInfo": "Браузер",
     "currentPage": "Страница",
     "userId": "Твой ID",
-    "sessionRecorded": "Сеанс прикреплён",
     "minLengthHint": "Добавь деталей: минимум 10 символов.",
     "rewardEarned": "Спасибо! Тебе +{xp} XP 🎉",
     "fabLabel": "Отправить отзыв",
@@ -7929,9 +7692,6 @@ const ru = {
   "vault": {
     "title": "ХРАНИЛИЩЕ",
     "open": "Хранилище открыто!",
-    "closesIn": "Закроется через {{time}}",
-    "enterVault": "Войти в хранилище",
-    "nextVault": "Следующее хранилище через {{time}}",
     "leaderboard": "Лучшие результаты",
     "yourRank": "Твоё место: #{{rank}}",
     "completed": "В хранилище!",
@@ -7976,14 +7736,10 @@ const ru = {
   "globalRank": {
     "top": "Топ {{percentile}}% в мире",
     "behind": "{{count}} игроков позади тебя",
-    "socialProof": "Сегодня присоединились: {{count}}",
-    "aboveYourNorm": "+{{delta}}% выше твоего среднего",
-    "belowYourNorm": "{{delta}}% ниже твоего среднего"
+    "socialProof": "Сегодня присоединились: {{count}}"
   },
   "almostFound": {
-    "title": "Ты почти нашёл...",
-    "matchPercent": "совпадение {percent}%",
-    "wouldHaveScored": "+{score} пт"
+    "title": "Ты почти нашёл..."
   },
   "inputMode": {
     "drag": "тащи",
@@ -8678,7 +8434,6 @@ const ru = {
     "privacyPolicy": "Политика приватности",
     "backToGame": "Вернуться в игру",
     "lastUpdated": "Обновлено",
-    "lastUpdatedDate": "26 января 2026",
     "copyright": "© {{year}} LexiClash. Все права защищены.",
     "index": {
       "title": "Правовая информация",
@@ -8785,16 +8540,13 @@ const ru = {
         "supabase": "Supabase — для аутентификации, хранения базы данных и хранения фотографий профиля",
         "logrocket": "LogRocket — для аналитики, записи сеансов и отслеживания ошибок",
         "google": "Google — для OAuth аутентификации",
-        "discord": "Discord — для OAuth аутентификации",
-        "noSale": "Мы не продаём твою личную информацию третьим сторонам."
+        "discord": "Discord — для OAuth аутентификации"
       },
       "advertising": {
         "title": "4. Реклама третьих сторон",
         "intro": "Мы показываем неперсонализированную рекламу через Google AdMob. Поскольку LexiClash разработана для игроков всех возрастов, включая детей, наша служба объявлений работает в режиме содержания, ориентированного на детей (TFCD).",
-        "googleAdmob": "Google AdMob: все объявления на LexiClash неперсонализированы. Мы включили TFCD (тег для содержания, ориентированного на детей), который предотвращает персонализацию объявлений, целевую рекламу на основе интересов и ремаркетинг.",
         "cookies": "Куки для объявлений: в режиме TFCD Google не устанавливает персонализированные куки для объявлений. Могут использоваться ограниченные куки только для частоты показа объявлений и агрегированного отчёта объявлений.",
         "personalization": "Без персонализации объявлений: объявления не персонализируются на основе истории просмотров, интересов или демографических профилей. Все пользователи видят одинаковую контекстную нецелевую рекламу.",
-        "thirdPartyAccess": "Ограниченный доступ к данным: в режиме содержания, ориентированного на детей, партнеры по рекламе получают только агрегированные неидентифицируемые данные для отчётности о производительности объявлений.",
         "optOut": "Ты можешь отказаться от персонализированной рекламы, посетив параметры объявлений Google на сайте https://www.google.com/settings/ads. Ты также можешь отказаться от куки сторонних поставщиков объявлений, посетив https://www.aboutads.info/choices.",
         "learnMore": "Для получения дополнительной информации о том, как Google обрабатывает содержание, ориентированное на детей, посетите https://policies.google.com/technologies/partner-sites"
       },
@@ -8805,18 +8557,12 @@ const ru = {
           "title": "Как работает реклама",
           "cookies": "Сторонние поставщики, включая Google, используют куки для показа объявлений на основе твоих предыдущих посещений этого и других веб-сайтов",
           "control": "Содержание, ориентированное на детей (TFCD), включено по умолчанию, ограничивая персонализацию объявлений",
-          "noSale": "Мы никогда не продаём твою личную информацию рекламодателям",
-          "revenue": "Доход от объявлений помогает нам сохранить LexiClash бесплатной для игры",
-          "thirdParty": "Google может собирать информацию, специфичную для устройства (такую как тип устройства, операционная система и браузер) и данные о местоположении на основе IP для показа объявлений, частоты показов и агрегированного отчёта"
+          "revenue": "Доход от объявлений помогает нам сохранить LexiClash бесплатной для игры"
         },
         "yourChoices": {
           "title": "Твои выборы",
           "intro": "У тебя есть несколько вариантов для управления рекламой на LexiClash:",
-          "optOut": "Ты можешь отказаться от персонализированной рекламы, посетив параметры объявлений Google",
-          "googlePrivacy": "Просмотри практику приватности Google",
-          "partnerPolicy": "Узнай о политике партнёров AdMob",
-          "browserCookies": "Ты можешь управлять или удалять куки через настройки браузера. Помните, что отключение куки может повлиять на функциональность сайта.",
-          "aboutAds": "Ты также можешь отказаться от куки сторонних поставщиков объявлений, посетив"
+          "optOut": "Ты можешь отказаться от персонализированной рекламы, посетив параметры объявлений Google"
         },
         "important": {
           "title": "Важно:",
@@ -8875,8 +8621,7 @@ const ru = {
         },
         "advertising": {
           "title": "Куки для объявлений",
-          "admob": "Google AdMob — показывает объявления для поддержки игры. В режиме содержания, ориентированного на детей (TFCD), персонализированные куки для объявлений не устанавливаются",
-          "tfcd": "Могут использоваться ограниченные куки только для контроля частоты показа объявлений и агрегированного отчёта — без отслеживания между сайтами"
+          "admob": "Google AdMob — показывает объявления для поддержки игры. В режиме содержания, ориентированного на детей (TFCD), персонализированные куки для объявлений не устанавливаются"
         }
       },
       "thirdPartyCookies": {
@@ -8890,8 +8635,7 @@ const ru = {
         "intro": "У тебя есть несколько вариантов управления куки:",
         "browser": "Параметры браузера — большинство браузеров позволяют блокировать или удалять куки через меню параметров",
         "banner": "Наш баннер согласия — когда ты первый раз посещаешь, наш баннер согласия куки позволяет принять или отклонить некритические куки",
-        "optOut": "Отказаться от персонализации объявлений Google",
-        "googlePrivacy": "Узнай больше о практике данных Google"
+        "optOut": "Отказаться от персонализации объявлений Google"
       },
       "consent": {
         "title": "5. Согласие на куки",
@@ -9262,7 +9006,6 @@ const ru = {
       "randomize": "Удиви меня",
       "save": "Сохранить",
       "cancel": "Не надо",
-      "buildCustom": "Создай свой",
       "undo": "Отменить",
       "none": "Пропустить",
       "gender": "Тип тела",
@@ -9308,12 +9051,8 @@ const ru = {
       "locked": "VIP-часть",
       "unlock": "Разблокируй эту часть",
       "watchAd": "Смотреть видео и примерить на 24 ч",
-      "buyWithGold": "Разблокировать за {price} золота",
       "unlocked": "Разблокирована!",
-      "tempUnlock": "Разблокирована на 24ч",
-      "vipBadge": "VIP",
-      "filterAll": "Все",
-      "filterVip": "Только VIP"
+      "filterAll": "Все"
     },
     "expression": {
       "happy": "Счастливая",
@@ -9655,8 +9394,7 @@ const ru = {
       "celebrate": "Отлично! Заходим к {hostName}…"
     },
     "practice": {
-      "banner": "{hostName} ждёт тебя в {code}",
-      "dismissAria": "Закрыть приглашение"
+      "banner": "{hostName} ждёт тебя в {code}"
     },
     "toast": {
       "expired": "Это приглашение истекло",
@@ -9678,13 +9416,9 @@ const ru = {
   "reveal": {
     "revealWord": "Открыть",
     "finding": "Охотимся…",
-    "noWordsLeft": "Больших слов для показа не осталось",
-    "notEnoughCoins": "Нужно {cost} монет (у тебя есть {balance})",
-    "gameNotActive": "Сначала начни игру",
     "coins": "Монеты",
     "base": "Базовая",
     "usedForReveals": "Трать монеты, чтобы открывать скрытые слова",
-    "revealFree": "Один раз бесплатно!",
     "revealCost": "Открыть ({cost})"
   },
   "wotd": {
@@ -10153,7 +9887,6 @@ const ru = {
     "header": "Быстрый старт",
     "loading": "Загрузка...",
     "skip": "Пропустить",
-    "skipTutorial": "Пропустить обучение",
     "letsPlay": "Поехали в бой!",
     "timingHint": "Первые 10 секунд решают всё.",
     "step1Title": "Свайп",
@@ -10171,7 +9904,6 @@ const ru = {
       "autoStart": "Автозапуск через {{n}}с. Нажми на режим, чтобы выбрать",
       "demoCaption": "Как играть",
       "freeBadge": "Бесплатно навсегда",
-      "demoAlt": "Сетка букв с показом пути слова",
       "tutorial": {
         "tag": "Шаг 1 · Как играть",
         "heading": "Свайп",
@@ -10192,7 +9924,6 @@ const ru = {
       "demoWord": "КОТ",
       "demoHint": "Соединяй соседние буквы",
       "demoSuccess": "Класс!",
-      "demoComplete": "Получилось. Поехали в бой!",
       "startHere": "Начни отсюда",
       "watchMe": "Смотри",
       "demoAriaLabel": "Анимация: как провести пальцем по плиткам, чтобы собрать слово {{word}}",
@@ -10210,15 +9941,12 @@ const ru = {
       "label": "Твоё имя",
       "placeholder": "Твоё имя",
       "errorInvalid": "Только буквы и цифры",
-      "errorTooShort": "Нужно 2+ символа",
-      "errorTooLong": "Максимум 20 символов",
       "characterCount": "символов"
     },
     "profile": {
       "title": "Готовься!",
       "subtitle": "Выбери внешний вид и имя",
       "deferredTitle": "Сохранить прогресс?",
-      "deferredSubtitle": "Создай профиль, чтобы не потерять статистику.",
       "tapToCustomize": "Нажми, чтобы изменить"
     },
     "quickTips": {
@@ -10255,9 +9983,7 @@ const ru = {
       "adventure": "Приключение"
     },
     "ftue": {
-      "swipeToConnect": "Соединяй буквы свайпом",
       "playNow": "Пропустить → Играть",
-      "findMultipleWords": "Найди 3 слова. Проведи пальцем по буквам.",
       "wordsFound": "Найдено слов: {{count}}/3",
       "amazing": "ПОТРЯСАЮЩЕ!",
       "keepGoing": "КОМБО!",
@@ -10280,15 +10006,11 @@ const ru = {
       "joinFriendsGame": "Присоединиться к игре друга",
       "joinFriendsGameDesc": "Заходи в живую игру с друзьями",
       "friendIsWaiting": "Твой друг ждёт!",
-      "pickNameAndJoin": "Выбери имя и присоединись",
-      "homePage": "Все режимы",
       "homePageDesc": "Приключение, мультиплеер и многое другое.",
-      "moreModesUnlock": "Новые режимы открываются по мере игры.",
       "skip": "Пропустить",
       "letsGo": "Начнём!",
       "chooseLanguage": "Выбери язык",
       "letsPlay": "Поехали",
-      "whereToStart": "Где начать?",
       "google": {
         "headline": "Сохрани навсегда",
         "subtext": "Зарегистрируйся, чтобы сохранить аватар, имя и серию на всех устройствах.",
@@ -10296,16 +10018,10 @@ const ru = {
         "reassure": "2 секунды, без спама."
       },
       "v2": {
-        "rewardsEarned": "НАГРАДЫ ПОЛУЧЕНЫ",
         "goldReward": "+{{gold}} ЗОЛОТО",
         "goldEarned": "золото получено",
         "streak": "серия",
-        "streakStarted": "СЕРИЯ 1 ДЕНЬ",
         "achievementUnlocked": "ПЕРВЫЕ СЛОВА",
-        "tomorrowBonus": "Заходи завтра за бонусом +50",
-        "scoreFooter": "{{score}} очков",
-        "claimAndPlay": "ЗАБРАТЬ И ИГРАТЬ",
-        "skipForNow": "Пока что нет",
         "titles": {
           "wordling": "СЛОВАРНИК",
           "wordHunter": "ОХОТНИК!",
@@ -10337,7 +10053,6 @@ const ru = {
     "invalidCredentials": "Неверная почта или пароль. Попробуй ещё раз",
     "continueAsGuest": "Играть как гость",
     "continueWithGoogle": "Войти через Google",
-    "continueWithDiscord": "Войти через Discord",
     "guestStatsTitle": "Твоя статистика:",
     "termsPrefix": "Продолжая, ты соглашаешься с нашими",
     "termsLink": "Условиями",
@@ -10392,24 +10107,12 @@ const ru = {
         "subtitle": "Зарегистрируйся, чтобы отслеживать ежедневный прогресс"
       },
       "dayStreak": "Серия дней",
-      "streak_flame_icon": "Огонь серии",
-      "atRiskWarning": "Без аккаунта серия может пропасть",
       "benefitsTitle": "Зарегистрируйся, чтобы:",
-      "benefits": {
-        "protectStreak": "Защитить серию",
-        "syncDevices": "Синхронизировать устройства",
-        "trackStats": "Отслеживать статистику",
-        "allTimeLeaderboard": "Попасть в рейтинг за всё время"
-      },
-      "autoSaveNote": "Сохранится автоматически после регистрации",
       "maybeLater": "Потом"
     },
     "wordHunt": {
       "loginTitle": "Быстрый вход, и играем",
-      "loginSubtitle": "10 секунд, и твои серии будут целы",
-      "skipCta": "Пропустить",
-      "gateTitle": "Ещё один шаг к сегодняшней головоломке",
-      "gateSubtitle": "Нам нужно знать, кто тут всех разносит"
+      "gateTitle": "Ещё один шаг к сегодняшней головоломке"
     },
     "winnerOnboarding": {
       "topPercentile": {
@@ -10437,7 +10140,6 @@ const ru = {
     "inlineSignup": {
       "title": "Присоединись к словесным воинам!",
       "subtitle": "Твой счёт слишком хорош, чтобы потеряться!",
-      "orContinueWith": "или продолжи по почте",
       "emailPlaceholder": "Адрес почты",
       "passwordPlaceholder": "Пароль (8+ символов)",
       "signUpButton": "Создать аккаунт",
@@ -10452,16 +10154,7 @@ const ru = {
       "weakPassword": "В пароле нужны заглавная и строчная буквы и цифра",
       "passwordHint": "Не меньше 8 символов. Пароли, которые утекли в сеть, не подойдут, поэтому лучше взять несколько случайных слов.",
       "leakedPassword": "Этот пароль уже встречался в утечке данных, поэтому его легко угадать. Попробуйте пароль длиннее, например три случайных слова, или войдите по ссылке.",
-      "skipForNow": "Пропустить",
-      "skipHover": "(Лекси будет грустить, но ладно...)",
-      "mascotTooltip": "Нажми на меня!",
-      "funnyMessages": {
-        "dontLeaveHanging": "Эй, не бросай меня! Зарегистрируйся, и вместе заберёмся на вершину рейтинга!",
-        "joinWordNerds": "Вступай к словесным ботаникам. Так веселее: прогресс сохраняется!",
-        "scoresTooGood": "Твои результаты слишком хороши, чтобы пропасть. Сохрани их навсегда!",
-        "streakProtector": "Защити серию! Зарегистрируйся, пока она не испарилась!",
-        "makeMomProud": "Порадуй маму — покажи свои словесные навыки в рейтинге!"
-      }
+      "mascotTooltip": "Нажми на меня!"
     },
     "magicLink": {
       "sendLink": "Отправить ссылку для входа",
@@ -10501,15 +10194,7 @@ const ru = {
     }
   },
   "errors": {
-    "unstableConnection": "Соединение нестабильно, возвращаем тебя в игру...",
-    "classroomCreateFailed": "Не удалось создать класс. Попробуйте ещё раз.",
-    "slowConnection": "Медленное соединение. Мы уже разбираемся",
-    "sessionExpired": "Сеанс закончился. Начни заново",
-    "gameCodeNotExist": "Код не найден. Проверь и попробуй ещё раз",
-    "roomNoLongerExists": "Комната закрыта: все вышли",
     "roomClosed": "Комната закрыта. Создай новую",
-    "roomClosedJoinAnother": "Эта комната завершена. Присоединись к другой ниже",
-    "roomNotFoundJoinAnother": "Комната не найдена, возможно, она уже закончилась. Другие комнаты ниже",
     "usernameTaken": "Это имя уже занято. Попробуй другое",
     "tooManyAttempts": "Слишком часто. Подожди секунду и попробуй снова",
     "roomCreateTooSoon": "Комната только что создана. Попробуй снова через пару секунд",
@@ -10529,7 +10214,6 @@ const ru = {
     "goHome": "На главную",
     "failedToLoadLeaderboard": "Не удалось загрузить рейтинг. Обновить?",
     "failedToLoadProfile": "Не удалось загрузить профиль. Повторить?",
-    "failedToLoadWordOfTheDay": "Не удалось загрузить слово дня. Повторить?",
     "signInFailedRetry": "Не удалось войти. Попробуй ещё раз",
     "appleSignInIosOnly": "Для входа через Apple нужен iPhone или iPad",
     "microsoftSignInUnavailable": "Вход через Microsoft здесь пока недоступен",
@@ -10542,36 +10226,18 @@ const ru = {
     "notConnected": "Не удаётся связаться с сервером",
     "generic": "Что-то пошло не так. Попробуй ещё раз",
     "gameNotFound": "Игра не найдена. Проверь код",
-    "gameCodeInUse": "Этот код уже занят",
     "gameNotInProgress": "Игра ещё не началась",
-    "gameAlreadyStarted": "Игра уже в процессе",
     "roomFull": "Комната заполнена. Попробуй другую",
-    "invalidGameCode": "Неверный формат кода",
-    "gameClosed": "Эта комната закрыта",
     "notInGame": "Ты не в этой игре",
-    "hostOnly": "Это может только хост",
-    "alreadyInGame": "Ты уже в игре",
     "kicked": "Тебя исключили из игры",
-    "invalidUsername": "Неверный формат имени",
     "invalidWord": "Недопустимое слово",
     "wordTooShort": "Слово слишком короткое. Нужно больше букв",
     "wordNotOnBoard": "Это слово не составить на этой доске",
     "wordAlreadyFound": "Это слово уже найдено",
     "submissionFailed": "Не удалось отправить слово. Попробуй ещё раз",
-    "validationFailed": "Хм, что-то тут не так",
-    "invalidRequest": "Неверный запрос",
-    "missingField": "Отсутствует нужная информация",
-    "ipBlocked": "Слишком много запросов. Передохни",
-    "authRequired": "Войди, чтобы продолжить",
-    "invalidToken": "Сеанс недействителен. Войди заново",
     "forbidden": "У тебя нет доступа",
-    "tournamentNotFound": "Турнир не найден",
-    "tournamentStarted": "Турнир уже начался",
-    "tournamentInvalidState": "Сейчас это нельзя делать",
     "internal": "Сбой сервера. Мы уже разбираемся",
-    "serviceUnavailable": "Серверы временно недоступны",
     "networkError": "Нет сети, но твой прогресс в безопасности",
-    "leaderboardFailed": "Не удалось загрузить рейтинг. Попробуй обновить",
     "resultSubmissionFailed": "Не удалось сохранить счёт онлайн, но он в безопасности на твоём устройстве.",
     "resetFailed": "Не удалось сбросить. Попробуй ещё раз",
     "loadFailed": "Не удалось загрузить. Нажми, чтобы повторить"
@@ -10581,15 +10247,12 @@ const ru = {
     "description": "Эта образовательная игра собирает данные о прогрессе, чтобы помочь учителям и родителям отслеживать обучение. По законам конфиденциальности дети до 14 лет нуждаются в согласии родителей.",
     "parentEmail": "Почта родителя/опекуна",
     "parentEmailHint": "Мы отправим подтверждение на эту почту",
-    "childAge": "Возраст ребёнка",
     "childAgeHint": "Выбери возраст",
-    "agreeTerms": "Я согласен на сбор данных в образовательных целях",
     "agreeTermsHint": "Требуется для использования образовательных функций",
     "submit": "Отправить согласие",
     "submitting": "Отправляю...",
     "privacyLink": "Политика конфиденциальности",
     "termsLink": "Условия использования",
-    "minorNotice": "Для образовательных функций детям до 14 лет нужно согласие родителей",
     "banner": {
       "title": "Требуется согласие",
       "message": "Для детей до 14 лет доступ к образовательным функциям открывается с согласия родителей.",
@@ -10636,16 +10299,13 @@ const ru = {
       },
       "error": {
         "invalidEmail": "Введи корректный адрес почты",
-        "selectAge": "Выбери возраст ребёнка",
-        "acceptTerms": "Чтобы продолжить, нужно принять условия",
         "submitFailed": "Не получилось отправить согласие. Попробуй ещё раз."
       }
     },
     "status": {
       "active": "Согласие активно",
       "pending": "Согласие в ожидании",
-      "revoked": "Согласие отозвано",
-      "notRequired": "Согласие не требуется"
+      "revoked": "Согласие отозвано"
     },
     "revoke": {
       "title": "Отозвать согласие",
@@ -10679,11 +10339,7 @@ const ru = {
       "multipleLanguages": "Можно играть на разных языках?",
       "devices": "Какие устройства поддерживаются?",
       "internet": "Нужен ли интернет для игры?",
-      "reportBug": "Как сообщить об ошибке?",
-      "changeProfile": "Как изменить имя или профиль?",
-      "multipleDevices": "Можно играть на разных устройствах?",
       "deleteAccount": "Как удалить аккаунт?",
-      "dataSafe": "Мои данные в безопасности?",
       "ads": "Есть ли в LexiClash реклама?",
       "optOut": "Можно отказаться от сбора данных?"
     },
@@ -10697,11 +10353,7 @@ const ru = {
       "multipleLanguages": "Да, LexiClash поддерживает иврит, английский, шведский и японский. Язык можно сменить в Настройках. У каждого языка свой словарь и свои рейтинги.",
       "devices": "LexiClash работает на всех современных устройствах, включая компьютеры, планшеты и смартфоны. Мы поддерживаем последние версии Chrome, Firefox, Safari и Edge.",
       "internet": "Да, интернет требуется для мультиплеера и ежедневных вызовов. Однако ты можешь играть в одиночном режиме офлайн, если загрузил игру раньше.",
-      "reportBug": "Если найдёшь баг, напиши на lexiclash.game@gmail.com или в Instagram @lexi.clash. Опиши, что произошло, и укажи устройство и браузер.",
-      "changeProfile": "Зайди в Настройки (иконка шестерёнки в заголовке) и открой раздел Профиль. Там можешь обновить имя, аватар и другие данные.",
-      "multipleDevices": "Да! Если создашь аккаунт через Google, твой прогресс, статистика и настройки синхронизируются на всех устройствах.",
       "deleteAccount": "Чтобы удалить аккаунт, зайди в Настройки > Аккаунт > Удалить аккаунт. Это необратимо и удалит всю информацию, включая статистику и историю игр.",
-      "dataSafe": "Да. Мы серьёзно относимся к приватности и собираем только нужные данные. Используем стандартное шифрование и никогда не продаём информацию. Подробности в Политике конфиденциальности.",
       "ads": "Мы работаем с Google AdMob, чтобы показывать подходящую рекламу. Реклама помогает нам держать игру бесплатной для всех. Подробнее о персонализации рекламы и отказе от неё читай в Политике конфиденциальности.",
       "optOut": "Некоторый сбор данных нужен для работы игры (например, имя и результаты), но ты можешь отказаться от аналитики и персональной рекламы в Настройках > Приватность."
     }
@@ -10780,14 +10432,10 @@ const ru = {
     "title": "Практика",
     "subtitle": "Спокойное место для изучения каждого режима",
     "greet": "Выбери режим и играй!",
-    "quickStartCta": "Начать практику",
-    "skipAllCta": "Пропустить практику и играть по-настоящему",
     "progress": "{done} из {total} режимов завершено",
     "progressLabel": "Твой прогресс",
     "stepCount": "{done}/{total}",
-    "completedBadge": "Завершено",
     "completedDesc": "Нажми, чтобы играть снова",
-    "navAria": "Режимы практики",
     "backToHub": "← Центр",
     "playLabel": "Играть",
     "playAgainLabel": "Играть ещё",
@@ -10829,16 +10477,12 @@ const ru = {
     "connecting": "Подключаюсь..."
   },
   "challenge": {
-    "yourRecord": "Твой рекорд",
     "noRecord": "Рекорда пока нет",
     "newRecord": "Новый рекорд!",
     "tied": "Ничья!",
-    "recordToBeat": "Нужно побить",
     "toGo": "очков осталось",
-    "settingFirst": "Первый рекорд уже близко!",
     "allTimeRecord": "Вечный рекорд!",
     "firstRecord": "Первый рекорд!",
-    "shortOf": "{diff} очков не хватает",
     "settingRecord": "Ставишь первый рекорд!",
     "aheadOfRecord": "+{diff} впереди!",
     "behindRecord": "{diff} до рекорда",
@@ -10891,14 +10535,9 @@ const ru = {
   },
   "vocabulary": {
     "title": "Коллекция слов",
-    "dueForReview": "{{count}} слов нужно повторить!",
     "totalCollected": "{{count}} слов собрано",
     "mastered": "{{count}} освоено",
-    "reviewNow": "Повторить сейчас",
-    "iKnowIt": "Я это знаю",
-    "somewhat": "Не совсем",
     "forgot": "Забыл",
-    "reviewComplete": "Повторение завершено!",
     "empty": "Играй и открывай редкие слова"
   },
   "dailyMissions": {
@@ -10937,7 +10576,6 @@ const ru = {
   },
   "social": {
     "playersOnline": "игроков онлайн",
-    "gamesNow": "игр сейчас",
     "games": "игры",
     "newRecord": "Новый рекорд!",
     "online": "онлайн"
@@ -10970,7 +10608,6 @@ const ru = {
   "duelNotFound": "Дуэль не найдена",
   "quickMatch": "Быстрый матч",
   "wordAccepted": "Слово принято!",
-  "waitingReconnect": "Жду переподключения",
   "admin": {
     "playerReports": {
       "title": "Жалобы игроков",
@@ -11398,9 +11035,7 @@ const ru = {
     },
     "content": {
       "approvedWords": "Одобренные слова",
-      "noReports": "Нет жалоб",
-      "pendingWords": "На проверке",
-      "topReported": "Самые жалуемые"
+      "pendingWords": "На проверке"
     },
     "dashboard": "Панель управления",
     "deployment": {
@@ -11440,17 +11075,7 @@ const ru = {
       "title": "Инсайты",
       "allTime": "1г",
       "gamesToday": "Игр сегодня",
-      "vsYesterday": "vs вчера",
-      "vsYesterdayNew": "vs 0 вчера",
-      "bestDayEver": "Лучший день",
-      "fastestGrowing": "Растущий режим",
       "thisWeek": "на этой неделе",
-      "byDayOfWeek": "Загруженный день",
-      "isPeakDay": "ваш пиковый день",
-      "byHour": "Загруженный час (UTC)",
-      "isPeakHour": "ваш пиковый час",
-      "crossPlay": "Игроки X также играют в Y",
-      "noShowRate": "Присоединился, но не играл",
       "noShowHint": "Доля игр с 0 очков и 0 слов — игроки, которые присоединились, но не играли.",
       "wordQuality": "Качество слов по языкам",
       "wordQualityHint": "Отклонено vs принято (30d). Высокий процент отклонений указывает на пробелы в словаре.",
@@ -11460,7 +11085,6 @@ const ru = {
         "mon": "Понедельник",
         "tue": "Вторник",
         "wed": "Среда",
-        "thu": "Четверг",
         "fri": "Пятница",
         "sat": "Суббота"
       }
@@ -11494,7 +11118,6 @@ const ru = {
     "kpi": {
       "registered": "Зарегистрированные пользователи",
       "guests": "гостей",
-      "testExcluded": "тестовых аккаунтов исключено",
       "totalGames": "Всего игр",
       "growthTitle": "Рост числа зарегистрированных",
       "growthNote": "Только реальные регистрации: гости и тестовые аккаунты не считаются.",
@@ -11532,7 +11155,6 @@ const ru = {
       "totalWords": "Всего слов",
       "thisWeek": "На этой неделе"
     },
-    "landingCardOrder": "Порядок карточек",
     "live": {
       "activeGames": "Активные игры",
       "anonymousVisitors": "анонимный(е) посетитель(и)",
@@ -11988,9 +11610,6 @@ const ru = {
       "wordList": "Список слов"
     },
     "sendTitle": "Отправить уведомление",
-    "selectPlayers": "Выбрать получателей",
-    "chooseType": "Выбрать тип",
-    "writeMessage": "Написать сообщение",
     "preview": "Превью",
     "send": "Отправить",
     "sending": "Отправляю...",
@@ -12283,30 +11902,18 @@ const ru = {
   "adminGifts": {
     "title": "Подарки игрокам",
     "sendGift": "Отправить подарок",
-    "selectPlayers": "Выбрать игроков",
-    "chooseTemplate": "Выбрать шаблон",
-    "writeMessage": "Написать сообщение",
-    "setRewards": "Установить награды",
     "preview": "Просмотр и отправка",
     "send": "Отправить подарок",
     "sending": "Отправляю...",
     "sent": "Подарок отправлен!",
     "history": "История подарков",
     "searchPlayers": "Поиск игроков...",
-    "noPlayersSelected": "Игроки не выбраны",
-    "selectAtLeast": "Выбери хотя бы одного игрока",
-    "playerSelected": "игрок выбран",
-    "playersSelected": "игроков выбрано",
     "messageTitle": "Название сообщения",
     "messageTitlePlaceholder": "Введи название сообщения",
     "messageBody": "Сообщение",
     "messageBodyPlaceholder": "Напиши персональное сообщение...",
     "xpAmount": "Количество опыта",
     "coinAmount": "Количество монет",
-    "rewardPresets": "Быстрый выбор",
-    "presetSmall": "Малый",
-    "presetMedium": "Средний",
-    "presetLarge": "Большой",
     "template": {
       "topPlayer": "Признание топ-игрока",
       "topPlayerDesc": "Отметь выдающиеся успехи игрока",
@@ -12318,9 +11925,6 @@ const ru = {
       "customDesc": "Напиши своё персональное сообщение"
     },
     "previewTitle": "Превью подарка",
-    "previewRecipients": "Получатели",
-    "previewRewards": "Награды",
-    "confirmSend": "Подтвердить и отправить",
     "sendSuccess": "Подарок отправлен",
     "sendError": "Не удалось отправить подарок. Попробуй ещё раз.",
     "step": "Шаг",
@@ -12447,11 +12051,8 @@ const ru = {
   "bots": {
     "title": "ИИ-соперники",
     "removeError": "Не удалось удалить бота",
-    "currentBots": "Твои противники:",
     "emptyState": "Соперников пока нет. Добавь ботов",
-    "autoFill": "Автозаполнение",
     "autoFillDesc": "Заполнить ИИ-соперниками",
-    "orAddManually": "Или выбери вручную:",
     "roomFull": "Комната заполнена",
     "autoStart": "Автозапуск через 30 с",
     "startingIn": "Запускаю...",
@@ -12464,7 +12065,6 @@ const ru = {
   "toast": {
     "found": "НАЙДЕНО!",
     "nah": "НЕА.",
-    "seenIt": "УЖЕ БЫЛО.",
     "jackpot": "ДЖЕКПОТ!",
     "rejection": {
       "notInDictionary": "Нет в словаре",
@@ -12647,11 +12247,9 @@ const ru = {
   "growth": {
     "dayStreak": "дневная серия",
     "daysAway": "дней осталось",
-    "winsAway": "побед осталось",
     "nextTier": "Следующий уровень",
     "newBest": "НОВЫЙ РЕКОРД!",
-    "newPersonalBest": "Новый рекорд!",
-    "streakUnlocked": "Серия начата!"
+    "newPersonalBest": "Новый рекорд!"
   },
   "guidance": {
     "directionPattern": {
@@ -12697,7 +12295,6 @@ const ru = {
   "duelsTitle": "Дуэли",
   "pendingChallenges": "Входящие вызовы",
   "wordRejected": "Слово не принято",
-  "opponentReconnected": "Соперник снова в игре",
   "daily": {
     "world": {
       "aria": "Ваш путь серии",
@@ -12731,6 +12328,8 @@ const ru = {
       "fullRecapSummary": "Твоё место, самое редкое слово, монеты и те, кого ты обошёл",
       "trailCount": "{n}/{total} сегодня",
       "heroStreak": "Серия {n} дн.",
+      "guestAskTitle": "Засчитай сегодняшнюю игру в серию",
+      "guestAskBody": "Создай бесплатный аккаунт, и серия будет с тобой на любом устройстве.",
       "heroScore": "Очки",
       "heroDaily": "Ежедневно",
       "signup": {
@@ -13149,6 +12748,9 @@ const ru = {
 "newcomerTip": "Впервые здесь? Начните отсюда: {mode}. Это около 2 минут.",
 "dismissTip": "Понятно",
 "bonusTag": "Бонус",
+"newTag": "Новое",
+"blast3d": { "title": "Бласт 3D", "desc": "Составляйте слова, взрывайте башню, победите двух боссов" },
+"moreToday": { "title": "Ещё игры на сегодня", "line": "По одной попытке. Чтобы пройти день, они не нужны." },
 "play": "Играть",
 "timed": "На время",
 "noTimer": "Без таймера",
@@ -13664,8 +13266,6 @@ const ru = {
     "invalidTitle": "Ссылка недоступна",
     "invalidBody": "Срок действия этой ссылки на отчёт истёк или она больше не действительна. Попросите учителя прислать новую ссылку.",
     "footerNote": "Отчёт прислал учитель вашего ребёнка через LexiClash. Аккаунт не нужен.",
-    "joinPrompt": "У вашего ребёнка есть код класса?",
-    "joinCta": "Присоединиться к классу",
     "playPrompt": "Сыграйте в игру со словами вместе с ребёнком",
     "playCta": "Играть в задание дня",
     "language": "Язык",
@@ -13820,10 +13420,7 @@ const ru = {
     "badge": "Подсказка",
     "title": "Веди в ЛЮБОМ направлении",
     "subtitle": "Буквы соединяются, если соседствуют — даже по диагонали.",
-    "tryPrompt": "Теперь ты: проведи слово по диагонали",
-    "donePrompt": "Отлично! Диагонали тоже считаются 🎉",
-    "cta": "Играть",
-    "ctaWait": "{{seconds}} с"
+    "cta": "Играть"
   },
   "firstLesson": {
     "skipLabel": "Пропустить урок",
@@ -14056,10 +13653,6 @@ const ru = {
     "retry": "Попробуй снова",
     "retryNow": "Переподключиться",
     "scoreSafe": "Твой счёт сохранён на сервере",
-    "qualityExcellent": "Отличное соединение",
-    "qualityGood": "Хорошее соединение",
-    "qualityPoor": "Медленное соединение",
-    "qualityCritical": "Очень медленное соединение",
     "wordQueued": "Слово сохранено, отправится при подключении",
     "wordsReplayed": "Слова из очереди отправлены"
   },
@@ -14080,21 +13673,15 @@ const ru = {
   },
   "crazygames": {
     "ads": {
-      "watchForReward": "Смотри рекламу за {{reward}}",
-      "adPlaying": "Идёт реклама...",
-      "adError": "Реклама недоступна",
-      "adblockDetected": "Обнаружен блокировщик рекламы: часть функций может не работать",
-      "thanksForWatching": "Спасибо за просмотр!"
+      "adError": "Реклама недоступна"
     },
     "cloudSave": {
       "syncing": "Синхронизирую прогресс...",
       "syncSuccess": "Прогресс синхронизирован",
-      "syncError": "Не удалось синхронизировать, повторю попытку",
-      "conflictResolved": "Прогресс обновлён из облака"
+      "syncError": "Не удалось синхронизировать, повторю попытку"
     },
     "retention": {
       "streakDay": "Серия: {{n}}-й день!",
-      "keepStreak": "Загляни завтра, чтобы не прервать серию",
       "firstDay": "Отличная игра! Загляни завтра, и серия начнётся."
     }
   },
@@ -14156,8 +13743,7 @@ const ru = {
     "ariaLabel": "Введи слово, чтобы отправить",
     "submit": "Отправить слово",
     "hint": "Печатай буквы · Enter отправляет · Esc очищает",
-    "doubleClick": "2×клик",
-    "releaseToSubmit": "Отпусти, чтобы отправить"
+    "doubleClick": "2×клик"
   },
   "notFound": {
     "heading": "404: слово не найдено",
@@ -14166,10 +13752,7 @@ const ru = {
     "mascotTooltip": "Это не слово!"
   },
   "urgency": {
-    "streakAtRisk": "{{count}}-дневная серия закончится через {{hoursLeft}} ч!",
-    "streakAction": "Сыграй сейчас, чтобы сохранить серию",
-    "dailyUnsolved": "Ежедневный вызов #{{puzzleNumber}}: решили {{solveRate}}%. А ты?",
-    "dailyAction": "Прими вызов"
+    "streakAtRisk": "{{count}}-дневная серия закончится через {{hoursLeft}} ч!"
   },
   "wordHuntNudge": {
     "lifeDrop": "Проводи слова по доске, чтобы лечиться. Каждое слово восстанавливает жизнь.",
@@ -14666,7 +14249,6 @@ const ru = {
     "chat": "Чат",
     "showAll": "Показать все",
     "claim": "Получить",
-    "looksGood": "Всё верно",
     "verified": "Проверено",
     "home": "Главная",
     "playAgain": "Играть снова",
@@ -14685,7 +14267,6 @@ const ru = {
     "connected": "Подключено",
     "playerDisconnected": "Отключено",
     "playerAFK": "Отсутствует",
-    "playerIdle": "Неактивно",
     "playerReconnecting": "Переподключение...",
     "left": "ушел",
     "optional": "дополнительно",
@@ -14703,7 +14284,6 @@ const ru = {
     "preparingGame": "Подготовка игры...",
     "joinedGame": "Вы в игре",
     "newGameReady": "Раунд начинается",
-    "lightMode": "Светлый режим",
     "darkMode": "Темный режим",
     "goToHome": "LexiClash - На главную",
     "pending": "Проверка...",
@@ -14718,7 +14298,6 @@ const ru = {
     "words": "слова",
     "wordsFound": "Слова",
     "you": "Вы",
-    "quickRematch": "Переигровка",
     "attempts": "Попытки",
     "share": "Поделиться",
     "bot": "Бот",
@@ -14735,14 +14314,11 @@ const ru = {
     "hideAdvanced": "Скрыть дополнительно",
     "advancedSettings": "Больше опций",
     "settings": "Настройки",
-    "tapToDismiss": "Нажмите, чтобы закрыть",
     "tapToClose": "Нажмите, чтобы продолжить",
     "tapToContinue": "Нажмите, чтобы продолжить",
     "copied": "Скопировано",
     "copy": "Скопировать",
     "noData": "Пока пусто",
-    "rotateLandscape": "Поверните телефон",
-    "dontShowAgain": "Понял",
     "rank": "Ранг",
     "menu": "Меню",
     "showPreview": "Показать предпросмотр",
@@ -14762,7 +14338,6 @@ const ru = {
     "showMore": "Больше",
     "closeMenu": "Закрыть",
     "openMenu": "Меню",
-    "swipeToClose": "Проведите, чтобы закрыть",
     "account": "Аккаунт",
     "later": "Позже",
     "skip": "Пропустить",
@@ -14776,7 +14351,6 @@ const ru = {
     "clearSearch": "Очистить поиск",
     "opensInNewTab": "открывает в новой вкладке",
     "press": "Нажмите",
-    "toResume": "чтобы продолжить",
     "delete": "Удалить",
     "gold": "Золото",
     "copiedToClipboard": "Скопировано в буфер обмена",
@@ -14787,7 +14361,6 @@ const ru = {
     "toClose": "чтобы закрыть",
     "aria": {
       "levelProgress": "Прогресс уровня",
-      "overallProgress": "Общий прогресс",
       "navigation": "Навигация"
     }
   },
@@ -15231,7 +14804,6 @@ const ru = {
     },
     "coins": "Монеты",
     "viewProfile": "Открыть профиль",
-    "viewCoins": "Загляните в свой запас",
     "sections": {
       "overview": "Обзор",
       "stats": "Статистика",
@@ -15251,25 +14823,18 @@ const ru = {
     "chooseAvatar": "Выберите внешность",
     "selectAvatar": "Выбрать",
     "you": "ВЫ",
-    "uploadPhoto": "Загрузить фото",
-    "removePhoto": "Удалить",
-    "imageTooLarge": "Максимум 2MB. Выберите файл поменьше",
-    "invalidImageType": "Используйте JPG, PNG, WebP или GIF",
     "uploadSuccess": "Отлично выглядит",
     "uploadError": "Не удалось загрузить. Попробуйте снова",
-    "photoRemoved": "Фото удалено",
     "removeError": "Не удалось удалить. Попробуйте снова",
     "friends": "Друзья",
     "requestSent": "Запрос отправлен",
     "saved": "Сохранено",
     "saveError": "Не удалось сохранить. Попробуйте снова",
     "editName": "Изменить имя",
-    "chooseEmoji": "Сменить эмодзи",
     "backToGame": "Вернуться к битве",
     "backToRoom": "Вернуться в комнату",
     "locked": "Заблокировано",
     "earnThisAchievement": "Продолжайте играть, чтобы открыть",
-    "connectedAccount": "Учетная запись связана",
     "referralReward": "Зови друзей",
     "referralDescription": "Получайте награды, когда друзья присоединяются",
     "referralsCount": "Приглашённые",
@@ -15289,10 +14854,7 @@ const ru = {
       "title": "Личные рекорды",
       "longestWord": "Самое длинное слово",
       "highestCombo": "Самое высокое комбо",
-      "fastestWord": "Самое быстрое слово",
       "uniqueWords": "Уникальные слова",
-      "bestRanked": "Лучший в рейтинге",
-      "bestCasual": "Лучший в обычных играх",
       "share": "Поделиться"
     },
     "level": "Уровень",
@@ -15303,7 +14865,6 @@ const ru = {
     "topPercent": "Топ {{percent}}%",
     "challenge": "Вызов",
     "addFriend": "Добавить друга",
-    "viewPublicProfile": "Открыть публичный профиль",
     "games": "Игры"
   },
   "wordMastery": {
@@ -15394,7 +14955,6 @@ const ru = {
     "unlocked": "Разблокировано",
     "equipped": "Выбрано",
     "equip": "Выбрать",
-    "unequip": "Снять",
     "category": {
       "avatar": "Аватары",
       "badge": "Значки",
@@ -15489,7 +15049,6 @@ const ru = {
     "pcTitle": "Родительский контроль",
     "pcIntro": "Выберите, какие социальные функции доступны в этом аккаунте. Чтобы менять настройки, подтвердите, что вы взрослый.",
     "pcAdultGateLabel": "Год рождения взрослого",
-    "pcUnlock": "Разблокировать настройки",
     "pcAdultError": "Введите год рождения взрослого, чтобы продолжить.",
     "pcChatLabel": "Чат в игре с другими игроками",
     "pcFriendMsgLabel": "Прямые сообщения с друзьями",
@@ -15596,7 +15155,6 @@ const ru = {
       "playClassic": "Классический",
       "playWordCraft": "WordCraft",
       "playCrossword": "Кроссворд",
-      "playWordfall": "Wordfall",
       "playParty": "Вечеринка",
       "playWordTower": "Башня слов"
     }
@@ -15694,9 +15252,6 @@ const ru = {
       "cta": "Удвой награду +{amount}",
       "earning": "Удвоение..."
     },
-    "reveal": {
-      "freeViaAd": "Бесплатно за рекламу"
-    },
     "timeLow": {
       "cta": "Добавить +{seconds} с",
       "earning": "Добавление времени..."
@@ -15746,7 +15301,6 @@ const ru = {
   "validation": {
     "gameCodeRequired": "Введите код игры, чтобы войти.",
     "gameCodeInvalid": "Код должен содержать от 6 до 10 букв или цифр.",
-    "enterGameCode": "Есть код? Вводи сюда",
     "usernameRequired": "Введи имя",
     "usernameTooShort": "Слишком коротко: минимум 2 символа",
     "usernameTooLong": "Максимум 20 символов",
@@ -15756,12 +15310,7 @@ const ru = {
   },
   "closeLoss": {
     "soClose": "Так близко!",
-    "justPoints": "Не хватило всего {points} очков!",
-    "rematch": "Реванш!",
-    "rematchQuestion": "Реванш?",
-    "almostHadIt": "Ты был так близко!",
-    "nailBiter": "Нервы на пределе!",
-    "challengeBot": "Вызвать бота"
+    "rematch": "Реванш!"
   },
   "newYear": {
     "comingSoon": "Скоро будет кое-что особенное...",
@@ -15796,7 +15345,6 @@ const ru = {
     }
   },
   "autoPlay": {
-    "nextGameIn": "Следующая игра через {{seconds}}...",
     "playAgain": "ЕЩЁ РАЗ",
     "exit": "Выход",
     "shuffling": "ПЕРЕТАСОВКА..."
@@ -15848,8 +15396,7 @@ const ru = {
     },
     "emptyClassroom": {
       "title": "Класса ещё нет — и он не нужен",
-      "body": "Нажмите «В ЭФИР» — мы создадим класс, пока код появляется на доске.",
-      "getCode": "Получить код входа"
+      "body": "Нажмите «В ЭФИР» — мы создадим класс, пока код появляется на доске."
     },
     "shell": {
       "profileLabel": "Мой профиль учителя",
@@ -15879,9 +15426,6 @@ const ru = {
       },
       "enrolled": "в классе",
       "participation": "{{played}} из {{total}} играли · {{absent}} пропустили",
-      "lastPlayedToday": "Играли сегодня · в среднем {{accuracy}}%",
-      "lastPlayedDays": "Играли {{days}} дн. назад · в среднем {{accuracy}}%",
-      "lastPlayedOneDay": "Играли вчера · в среднем {{accuracy}}%",
       "lastPlayedNoScoreToday": "Играли сегодня",
       "lastPlayedNoScoreDays": "Играли {{days}} дн. назад",
       "lastPlayedNoScoreOneDay": "Играли вчера",
@@ -15897,8 +15441,7 @@ const ru = {
       "copyLink": "Скопировать ссылку",
       "share": "Поделиться",
       "firstAssignmentTitle": "Создайте первое задание",
-      "firstAssignmentBody": "Ученики уже в списке. Назначьте практику, чтобы классу было чем заняться, когда вы не в эфире.",
-      "firstAssignmentCta": "Создать первое задание"
+      "firstAssignmentBody": "Ученики уже в списке. Назначьте практику, чтобы классу было чем заняться, когда вы не в эфире."
     },
     "onboardingChecklist": {
       "title": "Запустите класс",
@@ -15906,13 +15449,8 @@ const ru = {
       "createClassroom": "Создайте класс",
       "createClassroomCta": "Создать класс",
       "createAssignment": "Создайте первое задание",
-      "createAssignmentCta": "Создать задание",
-      "shareJoin": "Поделитесь ссылкой для входа",
-      "shareJoinCta": "Скопировать ссылку",
       "startLive": "Начать живой урок",
       "startLiveCta": "Начать игру",
-      "viewReport": "Первый отчёт о прогрессе",
-      "viewReportCta": "Открыть отчёт",
       "dismiss": "Скрыть",
       "completeTitle": "Класс уже играет",
       "completeBody": "Попробуйте Teacher Pro 7 дней бесплатно: безлимитные классы, задания и отчёты.",
@@ -15922,28 +15460,14 @@ const ru = {
       "recommended": "Рекомендуем",
       "title": "Играть сейчас",
       "subtitle": "Одно нажатие — и код уже на экране.",
-      "sourceGroup": "Выберите слова",
-      "sourceRecent": "Ваши списки",
       "sourcePacks": "Готовые наборы",
       "sourcePaste": "Вставить слова",
       "pasteLabel": "Вставьте свои слова сюда",
       "pastePlaceholder": "фотосинтез, митоз, осмос…",
-      "pasteTooFew": "Добавьте хотя бы {{min}} слова",
-      "pasteReady": "{{count}} слов — можно начинать",
-      "pastedRoundName": "Слова на сегодня",
       "goLive": "Начать игру",
-      "armedWith": "{{title}} · {{count}} слов",
-      "pickSomething": "Выберите список слов — и поехали",
-      "noSetupNeeded": "Не нужно создавать класс и вводить список — ученики входят по коду.",
       "changeWords": "Нужны другие слова?",
       "shortcutsLabel": "Быстрые ссылки для учителя",
       "shortcutLastGame": "Последняя игра",
-      "shortcutSetup": "Полная настройка",
-      "shortcutReports": "Отчёты",
-      "goingLive": "Выходим в эфир",
-      "stageClassroom": "Готовим ваш класс",
-      "stageLesson": "Загружаем слова",
-      "stageRoom": "Открываем комнату",
       "defaultClassName": "Мой класс",
       "failureHint": "Попробуйте ещё раз или откройте полную настройку и выберите сами.",
       "retry": "Ещё раз",
@@ -16103,9 +15627,6 @@ const ru = {
       "pro": "Pro",
       "free": "Бесплатный план",
       "upgrade": "Улучшить",
-      "giftedUntil": "Подарок · до {date}",
-      "renewsOn": "Продление {date}",
-      "giftEnded": "Подарочный Pro закончился",
       "trialActive": "Пробный Pro",
       "trialDayLeft": "Остался 1 день",
       "trialDaysLeft": "Осталось {count} дн.",
@@ -16157,12 +15678,8 @@ const ru = {
       "moodGreat": "{{count}} учеников оценили последний раунд как отличный.",
       "moodMixed": "{{count}} учеников оценили последний раунд как смешанный.",
       "moodRough": "{{count}} учеников оценили последний раунд как тяжёлый.",
-      "weeklySubject": "Эта неделя в вашем классе",
       "weeklyTitle": "Эта неделя",
       "weeklySubtitle": "Ученики, игры, слова и задания по сравнению с прошлой неделей.",
-      "weeklyStudentsActive": "Активные ученики",
-      "weeklyGames": "Игры завершены",
-      "weeklyWords": "Найденные слова",
       "weeklyAssignments": "Выполнение заданий",
       "weeklyWow": "Неделя к неделе",
       "weeklyDay7Cta": "Оставить Teacher Pro — {{price}}/мес",
@@ -16241,15 +15758,12 @@ const ru = {
       "activeLine": "{{active}} из {{roster}} учеников играли"
     },
     "subscription": {
-      "giftedNoCard": "Карта не привязана, продления нет. Срок просто закончится, а классы останутся сохранены.",
-      "giftedUntil": "Бесплатный Pro до",
       "giftedBadge": "Подарок",
       "upsellHeroAlt": "Яркий рисованный класс играет в словесную игру с талисманом LexiClash",
       "classLimitTitle": "Вы достигли лимита классов",
       "capTrialOffer": "Начните бесплатные 7 дней: $0 сегодня, отмена в любой момент. Ваши классы: {{students}} учеников в {{classes}} классах.",
       "capTrialOfferShort": "Начните бесплатные 7 дней: $0 сегодня, отмена в любой момент.",
       "capTrialPrice": "$0 сегодня, затем {{price}}/мес. Отмена в любой момент.",
-      "classLimitReached": "Достигнут лимит классов. Перейдите на Teacher Pro, чтобы создавать классы без ограничений.",
       "classLimitMessage": "Вы создали {{current}} из {{limit}} бесплатных классов. С Pro можно создавать сколько угодно классов.",
       "studentLimitTitle": "Вы достигли лимита учеников",
       "studentLimitMessage": "В этом классе {{current}} из {{limit}} учеников — это предел бесплатного тарифа. Teacher Pro снимает ограничение на размер класса. Размер живой игры одинаков на всех тарифах.",
@@ -16272,7 +15786,6 @@ const ru = {
       "startTrial": "Начать 7 дней бесплатно",
       "trialOfferTitle": "Попробуйте Teacher Pro 7 дней бесплатно",
       "trialOfferBody": "Классы и отчёты без лимита. Чтобы начать, добавьте карту: 7 дней бесплатно, затем 9 $ в месяц, если не отмените.",
-      "trialCtaSubtext": "Чтобы начать, добавьте карту. 7 дней бесплатно, затем 9 $ в месяц, если не отмените.",
       "trialEndedTitle": "Пробный период Pro закончился. Ваши классы сохранены.",
       "trialEndedBody": "Ваши классы, ученики и отчёты сохранены. Teacher Pro снова откроет всё за 9 $ в месяц. Это не новый пробный период.",
       "trialEndedCta": "Оставить Pro — 9 $/мес",
@@ -16284,16 +15797,10 @@ const ru = {
       "canceledTrialTitle": "Teacher Pro работает до {date}",
       "canceledTrialBody": "Вы отменили подписку, поэтому с карты ничего не спишется. Передумали? Оставьте Pro, и он продолжит работать после этой даты за $9/мес.",
       "canceledTrialPlanLesson": "Pro остаётся до этой даты: подготовьте урок на неделю",
-      "cancelReason_too_expensive": "Слишком дорого",
-      "cancelReason_school_pays": "Платит школа",
-      "cancelReason_just_testing": "Просто проверял",
-      "cancelReason_missing_feature": "Не хватает функции",
       "cancelReasonThanks": "Спасибо, это помогает.",
       "resumeCta": "Оставить Pro",
       "resumeDone": "Готово. Teacher Pro продолжит работать.",
       "resumeError": "Не удалось вернуть Pro. Попробуйте ещё раз или откройте «Тарифы».",
-      "trialExpiringLoss": "Без Pro вы потеряете безлимитные классы и печатные отчёты об учениках.",
-      "trialLifecycleCta": "Оставить Pro — 9 $/мес",
       "trialAutoRenewBody": "Когда пробный период закончится, с добавленной карты будет списываться 9 $/мес. Отмените до этого — и ничего не заплатите.",
       "trialChargeSoonTitle": "Бесплатный пробный период закончится завтра",
       "trialChargeSoonBody": "{date} с добавленной карты спишется 9 $, а затем по 9 $ каждый месяц. Отмените до этого — и ничего не заплатите.",
@@ -16341,37 +15848,25 @@ const ru = {
       "signInRequired": "Войдите в аккаунт, чтобы перейти на Teacher Pro.",
       "currentPlan": "Ваш текущий план",
       "upgradePricingTitle": "Узнайте, кто понял, ещё до звонка.",
-      "upgradePricingSubtitle": "Управляйте неограниченным числом классов и учеников",
-      "upgradePricingReassure": "Отмена в любой момент — ваши классы, уроки и данные учеников всегда в безопасности.",
-      "pricePerDay": "Примерно $0,30 в день",
-      "everythingInFree": "Всё из бесплатного плана, плюс:",
-      "freeStartNote": "Попробуйте со своими классами: 7 дней бесплатно, нужна карта, затем 9 $ в месяц. Ученики всегда играют бесплатно.",
       "proCtaSubtext": "Настройка за 30 секунд · Отмена в любой момент",
       "trustCancel": "Отмена в любой момент, без обязательств",
       "trustDataSafe": "Ваши данные в безопасности",
-      "trustReminder": "Письмо-напоминание перед каждым списанием",
       "freePlanName": "Бесплатно",
       "freeForever": "Бесплатный тариф, без срока",
       "freeClasses": "Классов: до {count}",
       "freeStudents": "До {count} учеников в списке каждого класса",
       "freeLiveGames": "До {count} живых игр с классом в месяц",
       "proPlanName": "Teacher Pro",
-      "unlimitedAccess": "Всё необходимое для роста",
       "popular": "Самый популярный",
       "faqTitle": "Частые вопросы",
       "faqCancel": "Можно отменить в любой момент?",
-      "faqCancelAnswer": "Да. Отмените подписку в любой момент в платёжном портале. Доступ к Pro сохранится до конца текущего месяца.",
       "faqAutoRenew": "Будут ли списывать автоматически?",
       "faqAutoRenewAnswer": "Да, подписка продлевается ежемесячно. Перед каждым продлением вы получите письмо-напоминание. Отмените в любой момент, чтобы остановить будущие списания.",
-      "faqDataLoss": "Потеряю ли я данные при отмене?",
-      "faqDataLossAnswer": "Нет. При отмене ваши классы, уроки и данные учеников сохраняются. Подключите Teacher Pro снова в любой момент, и всё откроется таким, каким вы его оставили.",
       "legalNote": "Переходя на платный план, вы принимаете наши Условия использования и понимаете нашу Политику возврата.",
       "refundPolicy": "Политика возврата",
-      "renewsOn": "Следующее продление",
       "canceledAt": "Отмена ожидается в конце текущего периода",
       "manageSubscription": "Управление подпиской",
       "districtTitle": "Школа или округ?",
-      "districtSubtitle": "Управляете несколькими учителями или классами? У нас есть гибкие тарифы для школ и округов.",
       "districtCta": "Узнать цены для школ",
       "checkoutUnavailable": "Оплата сейчас недоступна, деньги не списаны. Попробуйте чуть позже.",
       "teacherOnly": "Teacher Pro предназначен для учительских аккаунтов, а этот аккаунт зарегистрирован как ученик или игрок. Чтобы оформить подписку, войдите в учительский аккаунт.",
@@ -16407,8 +15902,7 @@ const ru = {
       }
     },
     "teacher": {
-      "activeGames": "Активные игры",
-      "noActiveGames": "Нет активных игр"
+      "activeGames": "Активные игры"
     },
     "accessRequired": "Требуется доступ учителя",
     "accessDenied": "Для этой страницы нужны права учителя.",
@@ -16440,24 +15934,16 @@ const ru = {
       "manage": "УПРАВЛЕНИЕ",
       "build": "СОЗДАНИЕ",
       "createLesson": "Создать новый урок",
-      "createLessonDescription": "Создавайте словарные уроки и назначайте их классам",
-      "quickTip": "Быстрая подсказка",
-      "quickTipDescription": "Запустите игру в классе: ученики подключатся по простому коду и потренируют слова вместе.",
       "quickStart": "Быстрый старт",
-      "repeatLastGame": "Повторить последнюю игру",
       "repeatLastGameDesc": "Тот же класс, тот же список, одно нажатие",
       "lastPlayed": "Последний раз сыграли",
-      "noRecentGames": "Нет недавних игр",
       "assignments": "Задания",
       "track": "ОТСЛЕЖИВАНИЕ",
-      "duelActivity": "Активность поединков",
       "live": "ПРЯМОЙ ЭФИР",
       "selectClassroom": "Выберите класс",
-      "createClassroomFirst": "Сначала создайте класс для отслеживания заданий и активности поединков",
       "reviewEmptyHint": "Создайте первый класс, чтобы открыть аналитику, задания и отчёты.",
       "analytics": "Аналитика",
       "insights": "АНАЛИТИКА",
-      "viewReports": "Просмотр отчётов",
       "viewReportsDesc": "Просмотрите подробные отчёты и аналитику классов",
       "studentsPresentTitle": "Сейчас в {classroom} — {count} учеников",
       "studentsPresentDescription": "Запустите игру, и они сразу присоединятся.",
@@ -16472,9 +15958,6 @@ const ru = {
     },
     "game": {
       "qrCode": "Показать QR-код",
-      "hideQrCode": "Скрыть QR-код",
-      "projectMode": "Проецировать на экран",
-      "exitProject": "Выйти из проекции",
       "copyLink": "Копировать ссылку",
       "linkCopied": "Ссылка на игру скопирована",
       "scanToJoin": "Сканируйте, чтобы войти"
@@ -16484,7 +15967,6 @@ const ru = {
         "toggle": "Дуэли соперников",
         "hint": "Каждый ученик получает на раунд одного соперника примерно своего уровня."
       },
-      "studentCap": "Учеников: {{count}} из {{limit}}",
       "studentCapActive": "{{count}} активных учеников",
       "capTrialCta": "Попробовать Pro бесплатно 7 дней",
       "studentCapHeadsUpFull": "Список активных учеников заполнен. Новые ученики всё ещё могут войти во время живой игры.",
@@ -16586,7 +16068,6 @@ const ru = {
         "large": "Большая (7×7)"
       },
       "create": "Создать класс",
-      "createAnother": "Создать ещё один класс",
       "newClassHint": "У каждого класса свой код для входа.",
       "creating": "Создание...",
       "defaultName": "Мой класс",
@@ -16604,7 +16085,6 @@ const ru = {
       "shareCode": "Поделитесь этим кодом с учениками",
       "members": "{{count}} учеников",
       "member": "1 ученик",
-      "noMembers": "Нет учеников",
       "settingUp": "Настройка класса...",
       "language": "Язык",
       "created": "Класс «{{classroomName}}» создан. Поделитесь кодом, чтобы начать.",
@@ -16618,7 +16098,6 @@ const ru = {
       "googleClassroomTitle": "Присоединяйтесь к «{{name}}» в LexiClash",
       "googleClassroomBody": "Нажмите на ссылку, чтобы войти в класс. Аккаунт не нужен, просто выберите имя.",
       "createdBannerBody": "Поделитесь этим кодом с учениками.",
-      "dismissBanner": "Понятно",
       "card": {
         "assign": "Назначить",
         "report": "Отчёт"
@@ -16659,11 +16138,8 @@ const ru = {
       },
       "presenter": {
         "present": "Показать на экране",
-        "visitUrl": "Зайдите на:",
         "orEnterCode": "Или введите код:",
         "scanQr": "Отсканируйте QR-код:",
-        "shareTip": "Поделитесь этим кодом с учениками через Google Classroom, почту или сообщением",
-        "pressEscape": "Нажмите ESC для выхода",
         "exit": "Выход из презентации"
       },
       "defaultLanguage": "Язык по умолчанию",
@@ -16717,10 +16193,7 @@ const ru = {
     },
     "lesson": {
       "sectionTitle": "Ваши уроки",
-      "pasteWords": "Вставьте список слов",
       "pasteWordsPlaceholder": "По одному слову в строке или через запятую",
-      "pasteWordsParsed": "Готово слов: {count}",
-      "pasteWordsAdd": "Добавить слова: {count}",
       "create": "Создать урок",
       "edit": "Редактировать урок",
       "delete": "Удалить урок",
@@ -16740,10 +16213,7 @@ const ru = {
       "singleWordsOnly": "На поле можно играть только отдельными словами. Удалите или разделите: {{terms}}",
       "notSingleWord": "Не одно слово",
       "cannotIntegrate": "Только отслеживание",
-      "assignToClassroom": "Назначить классу (необязательно)",
-      "noClassroomSelected": "Класс не выбран (личный урок)",
       "isPublic": "Сделать общедоступным",
-      "publicDescription": "Другие учителя могут найти и использовать этот урок",
       "save": "Сохранить урок",
       "saved": "Урок сохранён",
       "noLessons": "Нет уроков",
@@ -16768,7 +16238,6 @@ const ru = {
       },
       "definitionPlaceholder": "Добавьте определение (необязательно)...",
       "definitionCoverage": "{{count}}/{{total}} определений",
-      "saveChanges": "Сохранить изменения",
       "editLesson": "Редактировать слова и определения",
       "moreWords": "+{{count}} ещё слов",
       "bulkImport": "Массовый импорт",
@@ -16789,7 +16258,6 @@ const ru = {
       "resumeDraftButton": "Возобновить",
       "discardDraftButton": "Удалить",
       "startFromTemplate": "Начать с шаблона",
-      "templateLoaded": "Шаблон загружен: {{count}} слов",
       "words_one": "{{count}} слово",
       "words_other": "{{count}} слов",
       "words_few": "{{count}} слова"
@@ -16841,7 +16309,6 @@ const ru = {
       "words": "слов",
       "dueDate": "Срок выполнения",
       "selectDate": "Выберите дату",
-      "quickSelect": "Быстрый выбор",
       "today": "Сегодня",
       "tomorrow": "Завтра",
       "goals": {
@@ -16930,13 +16397,9 @@ const ru = {
       "findNWords_few": "Найди {{count}} слова"
     },
     "completion": {
-      "overallProgress": "Общий прогресс",
       "studentsCompleted": "учеников выполнили",
       "student": "Ученик",
-      "notCompleted": "Не выполнено",
-      "strugglingAreas": "Проблемные области",
       "studentsMissed": "учеников пропустили",
-      "noStrugglingAreas": "Проблемные области не выявлены",
       "playedCount": "Сыграли {played}/{total}",
       "nobodyYet": "Пока никто не сыграл. Результаты появятся здесь, когда ученики закончат.",
       "needHelp": "Нужна помощь",
@@ -16944,11 +16407,8 @@ const ru = {
       "mostMissed": "Чаще всего ошибались",
       "missedBy": "ошиблись {count}/{played}",
       "notPlayedTitle": "Ещё не сыграли ({count})",
-      "allPlayed": "Все сыграли.",
       "noMisses": "Без ошибок",
-      "loadFailed": "Не удалось загрузить, кто сыграл.",
-      "eachStudent": "По ученикам ({count})",
-      "noScores": "Пока нет оценок: в этих играх не сохранились результаты по словам."
+      "loadFailed": "Не удалось загрузить, кто сыграл."
     },
     "tracking": {
       "all": "Все",
@@ -16957,19 +16417,15 @@ const ru = {
       "completed": "Выполненные",
       "practice": "Практика",
       "duel": "Поединок",
-      "statusActive": "Активное",
       "statusOverdue": "Просроченное",
       "statusCompleted": "Выполненное",
       "untitledLesson": "Урок без названия",
       "dueDate": "Срок",
       "studentsCompleted": "учеников",
       "createAssignment": "Создать задание",
-      "noAssignments": "Нет заданий",
-      "noAssignmentsFilter": "Нет заданий в этой категории",
       "createFirst": "Создайте первое задание"
     },
     "duels": {
-      "noDuels": "Нет активности поединков",
       "points": "очки",
       "async": "Асинхронно",
       "realtime": "Прямой эфир"
@@ -16982,23 +16438,10 @@ const ru = {
       "accuracy": "Точность %",
       "lastActive": "Последняя активность",
       "noData": "Нет данных о прогрессе",
-      "noProgressYet": "Нет прогресса ученика для этого урока",
-      "selectFilters": "Выберите класс и урок, чтобы увидеть прогресс",
-      "assignLessons": "Назначьте уроки, чтобы отслеживать прогресс учеников",
       "chartTitle": "Прогресс класса со временем",
       "wordsLearned": "Изученные слова",
-      "expandDetails": "Просмотр разбора по словам",
-      "exportCSV": "Экспортировать CSV",
       "exportSuccess": "Прогресс экспортирован",
-      "noDataToExport": "Нет данных для экспорта",
-      "allClassrooms": "Все классы",
-      "allLessons": "Все уроки",
       "anonymousStudent": "Ученик {{id}}",
-      "breakdownWord": "Слово",
-      "breakdownAttempts": "Попытки",
-      "breakdownCorrect": "Правильно",
-      "statusMastered": "Освоено",
-      "statusLearning": "Изучается",
       "noWordsYet": "Пока нет попыток"
     },
     "stats": {
@@ -17342,10 +16785,6 @@ const ru = {
       "preview": "Просмотр слов",
       "wordCount": "{{count}} слов",
       "noResults": "По этим фильтрам ничего не найдено",
-      "selectGrade": "Выберите уровень класса",
-      "selectSubject": "Выберите предмет",
-      "allGrades": "Все классы",
-      "allSubjects": "Все предметы",
       "filters": {
         "title": "Фильтр списков",
         "grade": "Уровень класса",
@@ -17463,7 +16902,6 @@ const ru = {
   },
   "ugc": {
     "createBoard": "Создать доску",
-    "myPacks": "Мои пакеты",
     "nav": {
       "community": "Сообщество",
       "create": "Создание"
@@ -17518,7 +16956,6 @@ const ru = {
       "play": "Играть",
       "improve": "Улучшить",
       "staffPick": "Выбор команды",
-      "noRating": "Нет оценок",
       "personalBest": "Личный рекорд",
       "createPack": "Создать пакет слов",
       "sortLabel": "Сортировать по",
@@ -17551,7 +16988,6 @@ const ru = {
       "totalRatings": "Всего оценок",
       "avgRating": "Средняя оценка",
       "myBoards": "Мои доски",
-      "makeYourOwn": "Хочешь создать свои?",
       "tier": {
         "apprentice": "Ученик",
         "puzzleMaker": "Создатель головоломок",
@@ -17605,20 +17041,16 @@ const ru = {
     "rewards": {
       "boardPlayed": "В твою доску сыграли!",
       "boardRated": "Твою доску оценили!",
-      "highScoreBeat": "Кто-то побил рекорд на твоей доске!",
       "milestone": "Новый рубеж создателя!"
     },
     "community": {
       "hero": "Мастерская сообщества",
-      "heroSub": "Играй. Создавай. Делись. Повторяй.",
       "title": "Мастерская сообщества",
       "subtitle": "Играй, создавай и делись своими словесными головоломками",
       "tabBoards": "Доски",
       "tabPacks": "Пакеты слов",
       "tabCreators": "Создатели",
       "searchPlaceholder": "Искать доски и пакеты...",
-      "createNew": "Создание",
-      "featuredCreator": "Избранный создатель",
       "statBoards": "досок",
       "statCreators": "создателей",
       "statPlays": "игр"
@@ -17686,7 +17118,6 @@ const ru = {
       "nowRank": "Сейчас #",
       "toRank": "к #",
       "ptsApart": "оч. разницы",
-      "bothFound": "Оба нашли",
       "secondsLeft": "сек. до конца!",
       "gridShuffle": "Сетка скоро перемешается!",
       "nLetters": "{count} букв!",
@@ -17699,7 +17130,6 @@ const ru = {
     "modeClassic": "КЛАССИЧЕСКИЙ",
     "modeBlast": "ВЗРЫВ",
     "modeWordHunt": "ОХОТА НА СЛОВА",
-    "moreNotifications": "+{count} ещё",
     "gap": "РАЗНИЦА",
     "closingFast": "РАЗРЫВ СОКРАЩАЕТСЯ",
     "ptsGap": "разница {gap} очков",
@@ -17722,9 +17152,7 @@ const ru = {
     "activityPanel": "Активность",
     "livesRemaining": "Жизни",
     "eliminated": "ВЫБЫЛ",
-    "eliminatedBadge": "Выбыл",
     "playersAlive": "В живых",
-    "playersEliminated": "Выбыли",
     "targetLength": "Цель",
     "letters": "букв",
     "wave": "Волна",
@@ -17883,8 +17311,6 @@ const ru = {
     "on": "Вкл",
     "off": "Выкл",
     "system": "Система",
-    "languageThemeSound": "Язык, тема и звук",
-    "lightMode": "Перейти в светлый режим",
     "darkMode": "Перейти в тёмный режим",
     "theme": "Тема",
     "dark": "Тёмный",
@@ -17916,7 +17342,6 @@ const ru = {
     "deleteAccountDeleting": "Удаление...",
     "deleteAccountError": "Не удалось удалить аккаунт. Попробуйте ещё раз.",
     "teacherDeleteImpactTitle": "Ваш класс удалится вместе с аккаунтом",
-    "teacherDeleteImpactSummary": "{students} учеников в {classes} классах и {rounds} сыгранных игр потеряют доступ к прогрессу класса.",
     // TODO(native-review): teacher-delete v2 strings below are machine-translated.
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} и их отчёты будут удалены навсегда.",
     "teacherDeleteNoun": {
@@ -17960,8 +17385,6 @@ const ru = {
     },
     "teacherDeleteContinue": "Я всё равно хочу удалить аккаунт",
     "changeLanguage": "Изменить язык",
-    "firstGamePlayingIn": "Вы играете на {language}",
-    "firstGameDismiss": "Понял",
     "moreSettings": "Другие параметры",
     "mute": "Отключить",
     "unmute": "Включить",
@@ -17971,36 +17394,22 @@ const ru = {
   "practiceSwipe": {
     "back": "← Практика",
     "instruction": "Составь {goal} слов, проводя по буквам.",
-    "instructionWordHunt": "Найди {goal} скрытых слов.",
     "done": "Отлично, все слова твои!",
     "continue": "Вернуться к практике",
     "playAgain": "Сыграть в этот режим ещё раз",
-    "tryAnother": "Попробовать другой режим",
     "newBoard": "Новая доска",
     "progress": "{found} из {goal} слов",
     "greet": "Веди по буквам!",
-    "greetWordHunt": "Ищи скрытые слова!",
     "celebrate1": "Отлично!",
     "celebrate2": "Круто!",
     "celebrate3": "Бум!",
     "celebrate4": "Горишь!",
-    "huntSlot": "{length} букв",
-    "wheelGreet": "Используй лаймовую букву!",
-    "wheelShuffle": "Перемешать",
-    "wheelClear": "Очистить",
     "complete": {
       "title": "Получилось!",
-      "subtitleClassic": "Ты настоящий волшебник слов.",
-      "subtitleWordHunt": "Зоркий глаз! Нашлись все скрытые слова.",
-      "subtitleWheelRush": "Рулетка покорена.",
       "praise1": "Вот это да!",
       "praise2": "Легенда слов!",
       "praise3": "Мозг на максималках!",
-      "praise4": "У тебя выходит легко.",
-      "statsWords": "Слова",
-      "statsLongest": "Самое длинное",
-      "statsLetters": "Буквы",
-      "noLongest": "—"
+      "praise4": "У тебя выходит легко."
     }
   },
   "pushNotifications": {
@@ -18011,11 +17420,8 @@ const ru = {
       "enabledDesc": "Короткая побудка для ежедневных головоломок",
       "time": "Когда?",
       "timeDesc": "Выбери удобное время для головоломок",
-      "permissionRequired": "Требуется разрешение",
-      "permissionDenied": "Включи в настройках телефона",
       "permissionDeniedDesc": "Включи в настройках, чтобы получать напоминания",
       "openSettings": "Открыть настройки",
-      "enableButton": "Напомнить мне",
       "saved": "Готово!"
     },
     "daily": {
@@ -18097,8 +17503,7 @@ const ru = {
     "streak": "Серия",
     "guestTeasing": "Войди, чтобы заработать {amount} монет",
     "signInShort": "Войти",
-    "notEnough": "Недостаточно монет",
-    "signInToEarn": "Войди, чтобы заработать"
+    "notEnough": "Недостаточно монет"
   },
   "socialGift": {
     "errors": {
@@ -18277,12 +17682,9 @@ const ru = {
     "loading": "Разминаем мозг...",
     "insights": {
       "title": "Ваша память на неделе",
-      "memoryUp": "Ваша память на {pct}% острее, чем неделю назад 🧠",
       "wordsUp": "Вы запоминаете на {n} слов больше за раунд, чем неделю назад",
-      "firstWeek": "Первая неделя учтена! Сыграйте на следующей неделе, чтобы увидеть прогресс.",
       "comeback": "Чуть ниже, чем неделю назад. Быстрый раунд вернёт вас в форму.",
-      "steady": "Без изменений. Держите серию!",
-      "memoryScore": "Оценка памяти: {score}"
+      "steady": "Без изменений. Держите серию!"
     },
     "nav": {
       "profile": "Профиль",
@@ -18318,15 +17720,9 @@ const ru = {
     },
     "welcomeBack": {
       "title": "Вы вернулись!",
-      "longTime": "Давно не виделись! Ваш мозг скучал по вам.",
-      "twoWeeks": "Рады вас видеть! Продолжайте с того же места.",
-      "fewDays": "Продолжим подъём?",
       "currentScore": "Сейчас",
       "personalBest": "Рекорд",
       "bestStreak": "Лучшая серия",
-      "rebuildStreak": "Восстановим вашу серию!",
-      "keepGrowing": "Развивайте мозг дальше!",
-      "reachTier": "Можете снова достичь {tier}?",
       "beatBest": "Рекорд: {score}. Побейте его!",
       "daysAway": "{days} д без игры"
     },
@@ -18335,9 +17731,7 @@ const ru = {
       "brainScore": "Оценка мозга",
       "tier": "Уровень",
       "gamesPlayed": "Игр сыграно",
-      "games": "игр",
-      "trainYourBrain": "Тренируйте мозг на",
-      "shareYourScore": "Поделитесь вашей оценкой"
+      "games": "игр"
     },
     "tierUp": {
       "title": "Новый уровень!",
@@ -18345,25 +17739,11 @@ const ru = {
       "continue": "Продолжить тренировку",
       "message": "Вы достигли {tier} уровня!"
     },
-    "unlock": {
-      "newDrillUnlocked": "Новая тренировка открыта!",
-      "nowAvailable": "теперь доступна!",
-      "gameLeft": "игра осталась",
-      "gamesLeft": "игр осталось"
-    },
     "quickDrills": "Быстрые тренировки",
-    "cognitiveProfile": "Когнитивный профиль",
-    "scientificTips": "А вы знали?",
     "learnMore": "Узнать больше",
-    "radarChart": "Когнитивный радар",
     "currentScores": "Текущие оценки",
-    "activitiesAnalyzed": "Активность",
     "toNextTier": "до",
-    "pointsToGo": "баллов осталось",
-    "maxTierReached": "Максимальный уровень!",
     "newBadge": "НОВОЕ!",
-    "firstGameComplete": "Когнитивная базовая линия установлена!",
-    "baselineEstablished": "Ваш когнитивный профиль готов. Играйте дальше, чтобы следить за прогрессом!",
     "overallScore": "Общая оценка",
     "playAgain": "Играть снова",
     "briefing": {
@@ -18544,7 +17924,6 @@ const ru = {
       "description": "Играйте, чтобы поднять оценку мозга и следить за прогрессом",
       "playNow": "Начать сейчас"
     },
-    "playMoreForTrends": "Ещё {count} игр до разблокировки трендов",
     "errors": {
       "loadFailed": "Не удалось загрузить данные мозга",
       "retry": "Повторить"
@@ -18553,12 +17932,9 @@ const ru = {
       "title": "Отслеживайте свой прогресс",
       "description": "Войдите, чтобы видеть, как растут ваши навыки со словами"
     },
-    "progressHistory": "Ваша история",
     "startTracking": "Начать отслеживание",
     "historyEmptyDesc": "Играйте, чтобы начать отслеживать оценку мозга",
-    "daysTracked": "Дни",
     "currentScore": "Текущая",
-    "peakScore": "Пик",
     "gamesPlayed": "игр",
     "drillsCompleted": "тренировок",
     "tiers": {
@@ -18581,7 +17957,6 @@ const ru = {
       "source4": "Мета-анализ NIH",
       "source5": "National Geographic"
     },
-    "researchBacked": "На основе исследований",
     "sourceLabel": "Источник"
   },
   "tvResults": {
@@ -19111,7 +18486,6 @@ const ru = {
     "step3Title": "Выиграй матч",
     "step3Desc": "Набери больше баллов, чем соперники, пока не вышло время. Поднимайся в таблице лидеров",
     "uiLanguage": "Язык интерфейса",
-    "multiDirection": "Проводи в любом направлении. Слова могут идти зигзагом по сетке.",
     "skip": "Пропустить",
     "prev": "Назад",
     "next": "Дальше",
@@ -19130,7 +18504,6 @@ const ru = {
       "lifeSystem": {
         "title": "Система жизней",
         "description": "Находи бонусные слова на доске и получай дополнительную жизнь",
-        "swipeToGain": "Проведи, чтобы получить",
         "tryIt": "Понятно",
         "lifeBarLabel": "Шкала жизней",
         "clueTokensLabel": "Жетоны подсказок",
@@ -19139,25 +18512,16 @@ const ru = {
       "triesRule": {
         "title": "Что считается попыткой?",
         "description": "Из твоих 10 попыток тратятся только на слова той же длины, что и загаданное",
-        "exampleTarget": "Пример: в загаданном слове 5 букв",
-        "usesAttempt": "5 букв = тратится попытка",
-        "noAttempt": "3 буквы = попытка НЕ тратится, просто получаешь жизнь",
-        "keyInsight": "💡 Короткие слова можно искать сколько влезет: жизни растут, попытки целы",
         "gotIt": "Понятно",
-        "bonusTitle": "БОНУС!",
-        "revealsClue": "Слова от 3 букв ещё и раскрывают буквы-подсказки"
+        "bonusTitle": "БОНУС!"
       },
       "letterFeedback": {
         "title": "Как читать подсказки",
         "example": "Пример",
-        "gotIt": "Понятно",
-        "legendGreen": "Буква на месте",
-        "legendYellow": "Буква не на месте",
-        "legendGray": "Нет в слове"
+        "gotIt": "Понятно"
       },
       "complete": {
         "title": "Готов к охоте",
-        "sameChallenge": "Одна головоломка для всех в мире. Сравни свой результат",
         "start": "Начать охоту"
       },
 "howto": { "boardTitle": "Найди слово",
@@ -19168,7 +18532,6 @@ const ru = {
 "feedbackBody": "Цвет буквы показывает, как она связана с загаданным словом.",
 "next": "Дальше",
 "goalTitle": "Разгадай загаданное слово",
-"goalLife": "Угадай его, пока не кончилась жизнь.",
 "goalClues": "Слова, найденные на поле, открывают буквы-подсказки.",
 "play": "Играем!"
 },
@@ -19341,12 +18704,10 @@ const ru = {
     "unlockProgress": "{current}/{required} игр для разблокировки",
     "toGo": "осталось",
     "leaderboard": "Рейтинговая таблица лидеров",
-    "yourRating": "Твой рейтинг",
     "ratingChange": "Изменение рейтинга",
     "gamesPlayed": "Игр сыграно",
     "winRate": "Процент побед",
     "peakRating": "Пиковый рейтинг",
-    "noRatingYet": "Играй в рейтинговые игры, чтобы получить рейтинг",
     "tiers": {
       "unranked": "Без рейтинга",
       "bronze": "Бронза",
@@ -19363,7 +18724,6 @@ const ru = {
     "season": "Сезон"
   },
   "footer": {
-    "aboutGame": "Об игре",
     "leaderboard": "Таблица лидеров",
     "contact": "Контакты",
     "interactiveTutorial": "Интерактивный туториал",
@@ -19383,9 +18743,6 @@ const ru = {
     "aiInfo": "Информация для ИИ",
     "forTeachers": "Для учителей",
     "educationHub": "Образовательный хаб",
-    "vocabularyGames": "Игры на словарный запас",
-    "gamesForTeachers": "Игры для учителей",
-    "eslWordGames": "Игры со словами ESL",
     "forSchools": "Для школ",
     "androidApp": "Приложение для Android"
   },
@@ -19464,9 +18821,7 @@ const ru = {
   },
   "lateJoiner": {
     "welcomeTitle": "Игра уже в разгаре!",
-    "welcomeMessage": "Ты заходишь посреди игры. Коротко о главном:",
     "timeRemaining": "Осталось времени",
-    "currentLeaders": "Кто ведёт",
     "quickTip1": "Проводи по буквам, чтобы составить слова",
     "quickTip2": "Отпусти, чтобы отправить",
     "quickTip3": "Длинные слова = большие баллы!",
@@ -19474,13 +18829,6 @@ const ru = {
     "badge": "Опоздал стильно"
   },
   "wizard": {
-    "selectMode": "Выбери режим игры",
-    "chooseDifficulty": "Выбери сложность",
-    "reviewSettings": "Проверь и начни",
-    "stepMode": "Режим",
-    "stepDifficulty": "Сложность",
-    "stepSettings": "Настройки",
-    "stepStart": "Начало",
     "stepOf": "Шаг {current} из {total}",
     "gameSettings": "Настройки игры"
   },
@@ -19496,11 +18844,7 @@ const ru = {
     }
   },
   "waiting": {
-    "milestoneFirst": "Первый в деле!",
-    "milestoneParty": "Команда собирается!",
-    "milestoneFull": "Полная команда!",
     "waitingForPlayers": "Собираем соперников...",
-    "oneMoreNeeded": "Зови друзей!",
     "readyToStart": "Можно начинать. Чем больше, тем веселее!",
     "fullHouse": "Арена полна! Начинаем!"
   },
@@ -19552,18 +18896,15 @@ const ru = {
       "liveFindFirst": "{name}: новое слово — раньше всех!"
     }
   },
-  "challengeAction": "Вызвать",
   "challengedYou": "{{name}} вызвал тебя!",
   "turnBased": "По очереди",
   "timeRemaining": "Осталось времени",
   "forfeitDescription": "Ты проиграешь эту дуэль, а соперник победит. Отменить это нельзя.",
-  "realtimeDuel": "Дуэль в реальном времени",
   "wordcraft": {
     "botPassed": "WordBot пропустил ход",
     "domination": "Доминирование!",
     "combo": "КОМБО",
     "title": "WordCraft",
-    "adminBadge": "Админ-сэндбокс · Турнирная сетка",
     "you": "Ты",
     "bot": "WordBot",
     "rival": "Соперник",
@@ -19587,7 +18928,6 @@ const ru = {
     "opponentWon": "{name} победил",
     "playAgain": "Играть снова",
     "home": "Главная",
-    "finalTiles": "Финальные плитки!",
     "difficulty": {
       "label": "Сложность бота",
       "easy": "Лёгкая",
@@ -19696,16 +19036,11 @@ const ru = {
     "cardsModeDesc": "Раунды на время, между ними выбор карты силы. Набери огромный счёт за рывок.",
     "passPlayModeTitle": "WordCraft: По очереди",
     "passPlayModeDesc": "Двое игроков, одно устройство: ходите по очереди, прячьте буквы при передаче, побеждает тот, у кого больше очков.",
-    "betaLocked": "Требуется бета-доступ",
     "heatLabel": "Жар",
     "overdrive": "ОВЕРДРАЙВ!",
     "burnout": "ВЫГОРАНИЕ — ход пропущен…",
     "heatStamp": {
-      "exitOverdrive": "КАССА!",
       "recover": "ВОЗРОЖДЁН"
-    },
-    "scorePreview": {
-      "bingoReady": "БИНГО!"
     },
     "encouragement": {
       "0": "Хорошее слово!",
@@ -19773,13 +19108,11 @@ const ru = {
     "legend": {
       "title": "Бонусы",
       "tw": "TW · ×3 слово",
-      "dw": "DW · ×2 слово",
       "tl": "TL · ×3 буква",
       "dl": "DL · ×2 буква"
     },
     "premiumLabel": {
       "tw": "3W",
-      "dw": "2W",
       "tl": "3L",
       "dl": "2L"
     },
@@ -20004,7 +19337,6 @@ const ru = {
         "vsBot": "Против бота",
         "untimed": "Без таймера"
       },
-      "todaysPuzzle": "Сегодняшний пазл",
       "groupTogether": "Играть вместе",
       "groupSolo": "Играть одному",
       "groupThink": "Без спешки",
@@ -20014,9 +19346,6 @@ const ru = {
       "adventureContinueTitle": "Продолжи забег",
       "adventureContinueCta": "Продолжить",
       "adventureRunProgress": "Мир {world} · Узел {step}/{total}",
-      "wheelWord": "ЗАГАДКА",
-      "puzzleNo": "Пазл #{n}",
-      "resetsIn": "сбросится через {time}",
       "dayStreak": "серия {n} дней",
       "modes": "Режимы",
       "languages": "Языки",
@@ -20031,20 +19360,12 @@ const ru = {
     "teaser": {
       "signInToUnlock": "Войди, чтобы разблокировать",
       "rivalTitle": "Твой еженедельный соперник",
-      "rivalSubtitle": "Побеждай соперников ради еженедельной славы",
       "streakTitle": "Ежедневная серия",
-      "streakSubtitle": "Не дай пламени погаснуть",
-      "vaultTitle": "Хранилище монет",
-      "vaultSubtitle": "Копи монеты, открывай награды"
+      "vaultTitle": "Хранилище монет"
     },
     "playingNow": "играют",
-    "moreGameModes": "Больше режимов",
     "singlePlayer": "Быстрая игра",
     "singlePlayerDesc": "Заходи и играй сразу",
-    "badgeBots": "Боты",
-    "badgeChallenges": "Вызовы",
-    "badgeRooms": "Комнаты",
-    "badgeHost": "Хост",
     "badge": {
       "new": "Новое",
       "beta": "Бета",
@@ -20054,9 +19375,7 @@ const ru = {
     "multiplayer": "Мультиплеер",
     "multiplayerDesc": "Живые словесные битвы",
     "sectionMultiplayerTitle": "Против",
-    "sectionMultiplayerSubtitle": "Настоящие игроки, живой хаос",
     "sectionSoloTitle": "Соло",
-    "sectionSoloSubtitle": "Тренируйся. Поднимайся. Бей свой рекорд.",
     "arena": "Мультиплеер",
     "arenaDesc": "Играй соло или вызови друзей",
     "offlineLocked": "Требуется интернет",
@@ -20064,8 +19383,6 @@ const ru = {
     "quickPlayDesc": "Случайный живой режим",
     "practice": "Тренировка",
     "practiceDesc": "Без давления, только слова",
-    "practiceFirstToUnlock": "Пройди тренировку, чтобы открыть",
-    "playGamesToUnlock": "Сыграй {count} игр, чтобы открыть",
     "brainTraining": "Тренировка мозга",
     "brainTrainingDesc": "Отслеживай рост когнитивных способностей",
     "adventureMode": "Приключение",
@@ -20082,7 +19399,6 @@ const ru = {
     "wordForgeModeBadge": "НОВИНКА",
     "wordVaultMode": "Хранилище слов",
     "wordVaultModeDesc": "Сюжетная соло-кампания",
-    "partyMode": "Вечеринка",
     "partyModeDesc": "Большой экран Подпись / Пиксель / Тень-столкновение",
     "wordAlchemyMode": "Алхимия слов",
     "wordAlchemyModeDesc": "Превращай одно слово в другое",
@@ -20091,42 +19407,19 @@ const ru = {
     "dailyChallenge": "Ежедневный вызов",
     "education": "Образование",
     "educationDesc": "Для учителей и студентов",
-    "educationBadge": "ДЛЯ УЧИТЕЛЕЙ",
     "signInToUnlock": "Войди, чтобы разблокировать",
     "openRooms": "комнат",
-    "playersLive": "живой",
     "tutorial": "Обучение",
     "personalBest": "личный рекорд",
     "shareModalTitle": "Пригласи друзей и заработай XP",
-    "shareGuestNudge": "Войди, чтобы получить личную ссылку и заработать XP",
-    "shareXpReward": "Получишь +100 XP, когда они присоединятся",
     "shareTitle": "Пригласи друзей, заработай XP",
-    "shareSubtitle": "100 XP за каждого друга, который присоединится",
-    "shareSubtitleGuest": "Играй с друзьями",
     "shareButton": "Поделиться",
-    "shareTextAuth": "Присоединись ко мне в LexiClash! Используй мой код реферала: {code}",
-    "shareTextGuest": "Давай сыграем в LexiClash и посмотрим, кто лучше.",
     "shareNativeTitle": "Присоединиться к LexiClash",
     "letsPlay": "Играем!",
     "duration": "{time} мин",
     "difficultyEasy": "Лёгкая",
     "difficultyMedium": "Средняя",
     "difficultyHard": "Сложная",
-    "solvedPercent": "Сегодня решили только {percent}%",
-    "liveActivity": "Живая активность игры",
-    "tickerLive": "ЖИВО",
-    "tickerWon": "ПОБЕДИЛ",
-    "tickerDaily": "ЕЖЕДНЕВНО",
-    "tickerHunt": "ОХОТА",
-    "tickerBlast": "ВЗРЫВ",
-    "tickerWord": "СЛОВО",
-    "tickerStreak": "СЕРИЯ",
-    "tickerScored": "набирает {score} очков ({count} слов)",
-    "tickerFoundWord": "находит \"{word}\" ({score} очков)",
-    "tickerScoredPts": "набирает {score} очков",
-    "tickerCracked": "разгадывает слово за {tries} попыток",
-    "tickerCleared": "очищает {tiles} плиток, комбо {combo}x",
-    "tickerFoundLong": "находит \"{word}\" ({length} букв!)",
     "tickerFun1": "разминает словесные мышцы",
     "tickerFun2": "находит скрытую жемчужину",
     "tickerFun3": "сейчас в отличной форме",
@@ -20144,9 +19437,6 @@ const ru = {
     "careerPoints": "Очки карьеры",
     "wordHuntMode": "Охота за словом",
     "wordHuntModeDesc": "Найди загаданное слово как можно быстрее. Новая головоломка каждый день.",
-    "communityBoards": "Доски сообщества",
-    "viewAllBoards": "Смотри всё →",
-    "createYourBoard": "Создай свою доску",
     "createBoardDesc": "Придумай головоломку и поделись ею",
     "seo": {
       "showcase3d": {
@@ -20168,29 +19458,15 @@ const ru = {
       "feature4TitleShort": "Режим взрыва",
       "feature4Desc": "Английский, иврит, шведский, японский, испанский или русский: переключайся когда хочешь и играй с друзьями на разных языках.",
       "modeTagMultiplayer": "2-50 игроков",
-      "modeTagDaily": "Новый пазл каждый день",
-      "modeTagAdventure": "70 уровней",
-      "modeTagBlast": "Цепные реакции",
       "feature5Title": "Доски сообщества",
-      "modeTagCommunity": "Пазлы, сделанные игроками",
-      "highlightMobile": "Любое устройство, любой браузер",
-      "highlightAges": "От 6 лет",
-      "highlightEdu": "Используется в классах",
-      "highlightNoSignup": "Регистрация не требуется",
       "howToPlayTitle": "Как играть",
       "step1": "Создай или присоединись к комнате игры",
       "step2": "Соединяй соседние буквы в слова",
       "step3": "Строй комбо для бонусных очков",
       "step4": "Набери больше всех очков и победи",
       "blogTitle": "Из нашего блога",
-      "viewAllPosts": "Смотри все посты →",
       "whoCanPlayTitle": "Кто может играть?",
-      "whoCanPlayContent": "LexiClash сделан для всех: и для тех, кто играет ради весёлой передышки, и для азартных любителей слов, которые охотятся за местом в таблице лидеров. Работает в любом браузере: на телефонах, планшетах, ноутбуках и компьютерах. Скачивать ничего не нужно, регистрироваться тоже. Играть можно с 6 лет, есть встроенные функции защиты детей. Ты студент, который прокачивает словарный запас, учитель с классом или компания друзей, которым нужна вечеринка: LexiClash подстроится под твой темп.",
       "gameModesTitle": "О режимах",
-      "gameModesMultiplayer": "Комнаты мультиплеера: создай приватную комнату и поделись кодом, до 50 друзей. У всех одна сетка букв, и все наперегонки ищут слова, пока не вышло время. Побеждает тот, у кого больше очков. Подходит для вечеринок, классов и удалённого тимбилдинга.",
-      "gameModesSingle": "Соло против ботов: тренируй поиск слов против соперников с ИИ разной сложности. Ставь личные рекорды, получай достижения и оттачивай стратегию без давления живой конкуренции.",
-      "gameModesDaily": "Ежедневный вызов: новая головоломка каждый день, одна для всех игроков в мире. Пройди её, чтобы сохранить серию, и сравни счёт с остальными. Делись результатом с друзьями.",
-      "gameModesAdventure": "Режим приключений: 10 тематических миров, 70 уровней, сложность растёт. В каждом мире появляется новое правило, например туман, который скрывает поле, или бомбы, которые нужно обезвредить. Побеждай боссов силой слов и открывай новые миры.",
       "educationTitle": "Разработано для обучения",
       "educationContent": "Игры в слова — один из самых эффективных способов расширить словарный запас и подтянуть орфографию. Исследование в AIMS Neuroscience показывает, что словесные головоломки задействуют сразу несколько областей мозга, в том числе отвечающие за обработку речи, рабочую память и исполнительные функции. LexiClash идёт дальше: игра доступна на шести языках, так что это удобный инструмент для изучающих язык. Учителя на трёх континентах используют LexiClash на уроках, чтобы работа со словарём была интереснее. Многопользовательский формат даёт здоровое соперничество, и ученики сами тянутся расширять запас слов.",
       "faqTitle": "Часто задаваемые вопросы",
@@ -20210,8 +19486,6 @@ const ru = {
       "communityContent": "LexiClash играют более чем в 40 странах на шести языках. Присоединяйся: соревнуйся в глобальных таблицах лидеров, делись результатами ежедневных вызовов и находи новые приёмы. В Instagram @lexi.clash мы публикуем советы, новости и лучшие моменты сообщества."
     },
     "firstTimer": {
-      "exploreModes": "Все режимы",
-      "playFirst": "Сыграй первую игру",
       "playFirstDesc": "Заходи и найди как можно больше слов"
     }
   },
@@ -20278,7 +19552,6 @@ const ru = {
     "title": "Уведомления",
     "empty": "Уведомлений нет",
     "bell": "Уведомления",
-    "bellUnread": "{count} непрочитанных уведомлений",
     "emptyDesc": "Здесь появятся твои уведомления",
     "markAllRead": "Отметить все как прочитанные",
     "clearAll": "Очистить всё",
@@ -20762,8 +20035,6 @@ const ru = {
     "howToPlay": "Как играть",
     "swipeLetters": "Проводи по соседним буквам, чтобы собирать слова",
     "diagonalWorks": "Диагонали тоже работают!",
-    "liftToSubmit": "Отпусти, чтобы отправить",
-    "minThreeLetters": "Минимум 3 буквы в слове",
     "scoring": "Подсчёт очков",
     "letters": "букв",
     "point": "очко",
@@ -20771,22 +20042,13 @@ const ru = {
     "combos": "Комбо",
     "comboExplanation": "Собирай слова цепочкой с паузой до 5 сек. Каждый уровень даёт бонусные очки.",
     "keyboardShortcuts": "Сочетания клавиш",
-    "arrowKeys": "Стрелки",
     "navigate": "Навигация",
-    "spaceKey": "Пробел",
-    "selectLetter": "Выбрать букву",
-    "enterKey": "Enter",
     "submitWord": "Отправить слово",
     "backspaceKey": "Backspace",
-    "undoLetter": "Отменить букву",
-    "escKey": "Esc",
     "clearSelection": "Очистить выбор",
-    "swipeDownToClose": "Проведи вниз, чтобы закрыть",
     "accessibility": "Доступность",
     "disableFireRoundLights": "Отключить мигающие огни",
-    "disableFireRoundLightsDescription": "Отключить мигающие огни на ячейках сетки во время раунда огня",
-    "largeLetters": "Большие буквы",
-    "largeLettersDescription": "Крупные буквы на сетке, чтобы лучше видеть"
+    "largeLetters": "Большие буквы"
   },
   "playerStyle": {
     "styles": {
@@ -20915,11 +20177,7 @@ const ru = {
     "valid": "Настоящее!",
     "invalid": "Нет",
     "voteRecorded": "Голос принят!",
-    "yourWordRejected": "Ой! Слово отклонено",
     "wordRejected": "Отклонено",
-    "communityRejected": "Толпа против этого слова",
-    "pointsLost": "Очки потеряны",
-    "wasRejected": "забраковали голосованием",
     "invalidVotes": "Нет",
     "validVotes": "Годится"
   },
@@ -20938,14 +20196,11 @@ const ru = {
     "succeeded": {
       "title": "Здорово!",
       "message": "Мозг размялся? Пора играть всерьёз.",
-      "ctaSinglePlayer": "Продолжить игру",
-      "ctaMultiplayer": "Дерись с друзьями",
       "subtext": "Принеси эту энергию в мультиплеер 🔥"
     },
     "struggled": {
       "title": "Продолжай!",
-      "message": "Каждая головоломка прокачивает навыки. Практика ведёт к совершенству.",
-      "ctaSinglePlayer": "Потренироваться ещё"
+      "message": "Каждая головоломка прокачивает навыки. Практика ведёт к совершенству."
     },
     "dismiss": "Не сейчас"
   },
@@ -21004,9 +20259,7 @@ const ru = {
   "challengeFrom": "Вызов от {{name}}",
   "challengeSent": "Вызов отправлен!",
   "realTime": "Реальное время",
-  "waitingForStart": "Жду, пока соперник присоединится…",
   "forfeitConfirm": "Да, сдаться",
-  "lostByForfeit": "Поражение из-за сдачи",
   "blast": {
     "stamp": {
       "coin": "МОНЕТА",
@@ -21768,10 +21021,8 @@ const ru = {
     "equipped": "Экипирована",
     "locked": "Заблокирована",
     "equip": "Экипировать",
-    "unequip": "Снять",
     "purchase": "Купить ({{cost}} золота)",
     "close": "Закрыть",
-    "unlockedToast": "✨ Новая косметика: {{name}}",
     "unlockedLabel": "Новая косметика разблокирована",
     "equipCta": "Нажми, чтобы экипировать",
     "progress": {
@@ -21912,8 +21163,6 @@ const ru = {
     "witty6": "«{word}» — гениально или безумно?",
     "witty7": "{player} клянётся, что это настоящее слово!",
     "witty8": "Комитет словаря ждёт твоего вердикта по \"{word}\"",
-    "helpBuildDictionary": "Помоги пополнить наш словарь!",
-    "validateWordsDescription": "Голосуй за слова и улучшай словарь игры.",
     "startVoting": "Голосовать"
   },
   "rules": {
@@ -21959,8 +21208,7 @@ const ru = {
     "customLine": "Сообщение лично для тебя!",
     "claimError": "Не получилось забрать подарок. Попробуй ещё раз.",
     "badge": "Значок",
-    "newTotal": "Новый итог",
-    "currentBalance": "Сейчас"
+    "newTotal": "Новый итог"
   },
   "challengeView": {
     "oops": "Ой!",
@@ -22019,8 +21267,7 @@ const ru = {
     "position": "Позиция",
     "score": "Счёт",
     "rewards": "Награды",
-    "you": "Ты",
-    "noParticipants": "Участников пока нет"
+    "you": "Ты"
   },
   "difficulty": {
     "easy": "Легко",
@@ -22029,9 +21276,7 @@ const ru = {
     "expert": "Эксперт",
     "master": "Мастер",
     "hint": {
-      "length": "{length} букв. Справишься!",
-      "lengthAndStart": "{length} букв, начинается с '{letter}'",
-      "fullReveal": "Это {word}!"
+      "length": "{length} букв. Справишься!"
     }
   },
   "lobby": {
@@ -22127,7 +21372,6 @@ const ru = {
   "turnBasedDesc": "Играй в своём темпе",
   "realTimeDesc": "Живой поединок один на один",
   "forfeitCancel": "Отмена",
-  "wonByForfeit": "Победа по отказу",
   "adventure": {
     "bossLabel": "Босс",
     "level": "Уровень",
@@ -22213,7 +21457,6 @@ const ru = {
       }
     },
     "loading": "Загрузка приключения...",
-    "levelLocked": "Уровень {level}: заблокирован",
     "bossLevel": "Уровень босса {level}",
     "playLevel": "Уровень {level}: {stars} из {maxStars} звёзд",
     "unlockRequirement": "Заверши уровень {level}",
@@ -22298,9 +21541,7 @@ const ru = {
         "star1": "Уровень пройден!",
         "star2": "Отличная работа!",
         "star3": "Идеальный результат!"
-      },
-      "tapToDismiss": "Нажми, чтобы закрыть",
-      "tapToSpeedUp": "Нажми, чтобы ускорить"
+      }
     },
     "bosses": {
       "fightBoss": "Сразиться с боссом",
@@ -22744,7 +21985,6 @@ const ru = {
         "w10": "Карта, показывающая пути между звёздами"
       }
     },
-    "chapterComplete": "Глава {{chapter}} завершена!",
     "lvl": "УР",
     "leaveGame": "Покинуть игру"
   },
@@ -22876,6 +22116,10 @@ const ru = {
       "findingMatch": "Ищем игроков…",
       "playFriends": "Играть с друзьями",
       "playFriendsSub": "Приватная комната · отправь ссылку",
+      "featured": "Рекомендуем",
+      "blast3d": "Взрывная арена 3D",
+      "blast3dSub": "Бросайте камни и передавайте бомбу, 100 секунд",
+      "blast3dPlay": "Играть",
       "settingUp": "Готовим комнату…",
       "haveCode": "Есть код?",
       "browseRooms": "Открытые игры",
@@ -23116,7 +22360,6 @@ const ru = {
       "next": "Дальше",
       "practiceAgain": "Повторить ещё раз",
       "readyLocked": "Выучи слова ({count}), чтобы нажать «Готов»",
-      "quickRecall": "Быстрое повторение",
       "finished": "Готово, все слова на месте. Отлично!",
       "wrongComeback": "Это слово скоро вернётся, и ты попробуешь ещё раз.",
       "peeked": "Открыто: {count} из {total}",
@@ -23158,9 +22401,7 @@ const ru = {
       "hintMore": "Ещё одна буква. В слове минимум 2.",
       "hintAnchor": "Теперь нажми на клетку рядом с фишкой на поле.",
       "hintReady": "Отлично. Жми СТАВЬ.",
-      "targetsProgress": "{found}/{total} слов урока",
-      "showTargets": "Показать слова урока",
-      "hideTargets": "Скрыть слова урока"
+      "targetsProgress": "{found}/{total} слов урока"
     },
     "practice": {
       "answerIs": "Пишется так",
@@ -23211,23 +22452,16 @@ const ru = {
     },
     "checklist": {
       "firstStudent": "Первый ученик присоединился",
-      "firstGame": "Проведите первую живую игру",
-      "firstGameCta": "Открыть отчёты"
+      "firstGame": "Проведите первую живую игру"
     },
     "tools": {
       "students": "Ученики",
-      "studentsStat": "в этом классе",
       "progress": "Прогресс",
-      "progressStat": "За 7 и 30 дней",
       "lastGame": "Последняя игра",
       "assignments": "Домашние задания",
-      "assignmentsStat": "выдано",
-      "assignmentsUnknown": "Что нужно сдать",
       "analytics": "Аналитика",
-      "analyticsStat": "Динамика по ученикам",
       "proBadge": "Pro",
       "classes": "Классы",
-      "classesStat": "Управление и названия",
       "back": "Все инструменты класса"
     },
     "auth": {
@@ -23239,9 +22473,6 @@ const ru = {
     },
     "access": {
       "haveAccount": "Уже есть аккаунт? Войти"
-    },
-    "hq": {
-      "assignNudge": "Дать задание"
     },
     "modeTags": {
       "vocabQuiz": "Выбери значение",
@@ -23323,7 +22554,6 @@ const ru = {
       "googleClassroom": "Опубликовать в Google Classroom"
     },
     "lobby": {
-      "waitingForStudents": "Ждём учеников",
       "lateJoins": "{{count}} учеников пытались войти после конца игры. Начните новую.",
       "lateJoinsOne": "1 ученик пытался войти после конца игры. Начните новую."
     },
@@ -23704,11 +22934,8 @@ const ru = {
     "hq": {
       "accuracy": "точность",
       "needHelp": "Нужна помощь: {count}",
-      "allOnTrack": "Все в норме",
-      "whoNeedsHelp": "Кому нужна помощь?",
       "hardest": "Сложнее всего:",
-      "openReport": "Открыть отчёт по классу",
-      "liveShort": "Живой урок"
+      "openReport": "Открыть отчёт по классу"
     },
     "assign": {
       "who": "Кому",
@@ -23735,7 +22962,6 @@ const ru = {
       "tutorialsTitle": "Первый урок за 5 минут",
       "tutorialsLead": "Четыре коротких сценария со временем на каждом шаге. Выберите один и попробуйте с классом уже сегодня.",
       "categoriesTitle": "Разделы",
-      "articlesCount": "Инструкций: {count}",
       "faqTitle": "Быстрые ответы",
       "ctaTitle": "Ваш класс в одном касании",
       "ctaBody": "7 дней бесплатно со своим классом, затем $9 в месяц. Нужна карта, аккаунты для учеников не нужны. Откройте главную учителя и нажмите «Начать игру».",
@@ -23863,9 +23089,7 @@ const ru = {
   // @gameShell:end
   // @hqCalm:start
   "hqCalm": {
-    "playWithoutClass": "Или сыграть без класса",
     "startAnyway": "Всё равно начать игру",
-    "pulseUpsell": "Кому нужна помощь · Pro",
     "change": "Изменить",
     "done": "Готово",
     "pulseTitle": "Пульс класса",
@@ -23930,7 +23154,6 @@ const ru = {
       "joined": "{name} в игре!",
       "youreIn": "Ты в игре!",
       "watchBoard": "Смотри на экран. Учитель запустит игру.",
-      "waitPractice": "Потренируйся, пока учитель готовит игру.",
       "waitReady": "Нажми кнопку, и учитель увидит, что можно начинать.",
       "skipPractice": "Пропустить тренировку",
       "inClass": "В классе: {count}",
@@ -24014,11 +23237,8 @@ const ru = {
       "statLesson": "Слова урока",
       "playAgain": "Сыграть ещё",
       "nextMode": "Следующий режим",
-      "viewReport": "Открыть отчёт",
       "endGame": "Завершить игру",
-      "noScores": "В этом раунде никто не набрал очков",
       "mostMissed": "Чаще всего пропускали",
-      "replayMissed": "Ещё раунд на пропущенные слова ({count})",
       "replayFailed": "Не удалось подготовить раунд. Попробуйте ещё раз.",
       "replayUnconfirmed": "Комната пока не ответила. Следующий раунд может быть только по пропущенным словам.",
       "playAgainOffline": "Нет связи с комнатой. Проверьте подключение и попробуйте ещё раз.",
@@ -24040,7 +23260,6 @@ const ru = {
       "leave": "Выйти",
       "calculating": "Считаем слова…",
       "classGoal": "Улов класса: {found}/{total} слов",
-      "waitNext": "Что дальше, решает учитель. А пока разомнись.",
       "moreFromRound": "Ещё об этом раунде",
       "backToResults": "Назад к результатам",
       "saveTitle": "Сохрани место к следующему уроку",
@@ -24183,9 +23402,6 @@ const ru = {
       "startLive": "Начать игру",
       "yourClasses": "Ваши классы",
       "newClass": "Новый класс",
-      "colClass": "Класс",
-      "colStudents": "Ученики",
-      "colLastPlayed": "Последняя игра",
       "students": "Учеников: {count}",
       "studentsOne": "1 ученик",
       "classPage": "Страница класса",
@@ -24295,7 +23511,6 @@ const ru = {
     },
     "onboarding": {
       "title": "Первая игра с классом за 3 шага",
-      "titleCompact": "Осталось немного",
       "howItWorks": {
         "title": "Как устроена игра в классе",
         "hint": "Четыре слова, которые вы будете видеть везде",
@@ -24305,7 +23520,6 @@ const ru = {
         "wordList": { "title": "Список слов", "body": "Слова, которые тренирует класс. Мы выбрали список для начала, его можно сменить в любой момент." }
       },
       "progress": "Готово: {done} из {total}",
-      "dismiss": "Скрыть шаги настройки",
       "steps": {
         "createClass": {
           "title": "Создайте класс",
@@ -24313,17 +23527,10 @@ const ru = {
           "cta": "Создать первый класс"
         },
         "shareCode": {
-          "title": "Поделитесь кодом",
-          "body": "Ученики подключаются с любого устройства, без аккаунта.",
-          "cta": "Показать код"
+          "title": "Поделитесь кодом"
         },
         "tryDemo": {
-          "title": "Попробуйте игру на 2 минуты",
-          "body": "Короткий раунд. Если пока никто не подключился, добавьте тренировочных ботов в лобби.",
-          "cta": "Начать игру на 2 минуты",
-          "bodyAwaitingPlayers": "Комната готова — теперь пусть зайдут ученики. Покажите код или QR на доске.",
-          "ctaAwaitingPlayers": "Показать код класса",
-          "titleAwaitingPlayers": "Пусть зайдут ученики"
+          "title": "Попробуйте игру на 2 минуты"
         }
       }
     },
@@ -24512,7 +23719,6 @@ const ru = {
       "lateJoin": "Поздний вход",
       "lateJoinHint": "Ученики могут подключиться и после начала раунда.",
       "options": "Настройки",
-      "optionsHide": "Скрыть настройки",
       "retry": "Повторить",
       "gameOptions": "Настройки игры",
       "gameOptionsChange": "Изменить",
@@ -24685,9 +23891,6 @@ const ru = {
     "gridTitle": "Кто какое слово пропустил в этом раунде",
     "namesNote": "Здесь видны имена учеников. Закройте окно, прежде чем выводить экран на доску.",
     "close": "Закрыть",
-    "proDepthTitle": "Больше с Teacher Pro",
-    "proDepth": "Прогресс по неделям · Экспорт всех классов · Отчёты для родителей",
-    "schoolQuote": "Покупаете для всей школы? Запросите цену",
     "noWords": "В этом раунде не было слов из урока для проверки."
   },
   // @eduProResults:end

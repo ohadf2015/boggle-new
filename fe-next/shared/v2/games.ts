@@ -1,5 +1,5 @@
 /** Every game a room can play. A new one needs a line here, a `Show` on the stage and its words in `strings`. */
-import { BlastGame } from './blast/game';
+import { BlastGame, type BlastDeps } from './blast/game';
 import { RunGame } from './blast/run';
 import { ClassicGame } from './classic/game';
 import { GlobeGame, type GlobeDeps } from './globe/game';
@@ -9,7 +9,7 @@ import type { RarestDeps } from './rarest/game';
 import type { Game, Table } from './rules';
 import type { GameId, PhaseName } from './types';
 
-export type GameDeps = RarestDeps & GlobeDeps;
+export type GameDeps = RarestDeps & GlobeDeps & BlastDeps;
 
 /** `seen`: clues of the last game, so a rematch asks something else. */
 export const START: Record<GameId, (deps: GameDeps, table: Table, seen: Set<string>) => Game> = {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getProgressPercent, meterZone, wordFeedbackTier, nextStreak } from '../feedbackTiers';
+import { getProgressPercent, meterZone, wordFeedbackTier } from '../feedbackTiers';
 
 describe('getProgressPercent — round score toward target', () => {
   it('is score/target, clamped to [0,1]', () => {
@@ -39,14 +39,3 @@ describe('wordFeedbackTier — escalating per-word praise', () => {
   });
 });
 
-describe('nextStreak — chain counter for variable-reward escalation', () => {
-  it('grows the chain on a great/huge word', () => {
-    expect(nextStreak(0, 'great')).toBe(1);
-    expect(nextStreak(1, 'huge')).toBe(2);
-    expect(nextStreak(4, 'great')).toBe(5);
-  });
-  it('resets to 0 on a plain "nice" word — the chain is earned, not free', () => {
-    expect(nextStreak(3, 'nice')).toBe(0);
-    expect(nextStreak(0, 'nice')).toBe(0);
-  });
-});

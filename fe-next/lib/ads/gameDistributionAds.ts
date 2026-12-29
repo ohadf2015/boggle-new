@@ -23,8 +23,6 @@
  * our own domain, not only its portal.
  */
 
-export type GdRewardedType = 'rewarded';
-
 export interface GdSdk {
   showAd: (type?: string) => Promise<void>;
 }

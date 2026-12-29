@@ -216,17 +216,6 @@ export interface LeaderboardEntryWithDelta extends LeaderboardEntry {
   currentStreak: number;
 }
 
-export interface LeaderboardSnapshotRow {
-  id: string;
-  classroom_id: string;
-  student_id: string;
-  snapshot_date: string;
-  time_scope: 'weekly' | 'monthly';
-  total_xp: number;
-  rank_position: number;
-  created_at: string;
-}
-
 export interface MilestoneLevel {
   level: number;
   title: string | null;

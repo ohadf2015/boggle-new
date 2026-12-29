@@ -11,7 +11,7 @@ import toast from 'react-hot-toast';
 import type { Socket } from 'socket.io-client';
 import { useMultiplayerSocket } from '@/hooks/useMultiplayerSocket';
 import { saveSession, clearSession, clearSessionPreservingUsername, forgetStoredRoom } from '@/utils/session';
-import { getRejoinIntent } from '@/utils/socketRejoin';
+import { clearRejoinIntent, getRejoinIntent } from '@/utils/socketRejoin';
 import { setStoredUsername } from '@/utils/profileStorage';
 import { useGameStore } from '@/hooks/gameState';
 import { stripMultiplayerExitParams } from '@/lib/multiplayer/stripExitParams';
@@ -110,6 +110,8 @@ export interface MpRoomSocketContext {
    * the id-collapsed roomGone toast makes the button feel dead (GR #14164).
    */
   onRoomGone?: (goneCode: string) => void;
+  /** The server seats this visitor only on a tap: the entry opens the join sheet for the code. */
+  onJoinNeedsTap?: (code: string) => void;
 }
 
 /**
@@ -252,6 +254,12 @@ export function useMpRoomSocket(ctx: MpRoomSocketContext) {
         return;
       }
       if (kind === 'notOpen') { setError(''); roomWait.hold(waitingCode); return; }
+      if (kind === 'needsTap') {
+        setError(''); setAttemptingReconnect(false); setShouldAutoJoin(false); setPrefilledRoomCode('');
+        clearRejoinIntent();
+        ctx.onJoinNeedsTap?.(waitingCode);
+        return;
+      }
       if (kind === 'locked') {
         setError(t('education.student.join.roomLocked.title'));
         toast.error(`${t('education.student.join.roomLocked.title')}\n${t('education.student.join.roomLocked.hint')}`, { duration: 5000, icon: '🔒', id: MP_TOAST_IDS.joinError });

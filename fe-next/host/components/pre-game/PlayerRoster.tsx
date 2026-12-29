@@ -70,7 +70,7 @@ const seatBox = { width: 'var(--seat)', height: 'var(--seat)' } as const;
  * letter→digit, `_-.`) — never at any character, which orphaned "0p" under
  * "LobJoinTp4s". break-word is only the fallback for a seamless over-long token.
  */
-const SEAT_NAME = 'max-w-full min-w-0 text-center line-clamp-2 text-balance [overflow-wrap:break-word]';
+const SEAT_NAME = 'max-w-full min-w-0 text-center line-clamp-2 max-[719px]:line-clamp-3 max-[719px]:tracking-tight text-balance [overflow-wrap:break-word]';
 
 /**
  * The lobby seat grid: every player (at least 8 chairs) from `lobbySeats` → `toMpRoster`, the one
@@ -164,7 +164,7 @@ export const PlayerRoster = memo(function PlayerRoster({
   };
 
   const nameSize = cn(
-    isTv ? 'text-[clamp(16px,2.2vh,24px)]' : 'text-xs desktop-tall:text-[length:calc(14px*var(--mp-u,1))]',
+    isTv ? 'text-[clamp(16px,2.2vh,24px)]' : 'text-xs max-[719px]:text-sm desktop-tall:text-[length:calc(14px*var(--mp-u,1))]',
     dense && 'line-clamp-1 text-[clamp(13px,1.8vh,20px)]',
   );
 
@@ -282,7 +282,7 @@ export const PlayerRoster = memo(function PlayerRoster({
                 if (e.key === 'Enter') commitSelfNameEdit();
                 if (e.key === 'Escape') { setIsEditingSelfName(false); setSelfNameDraft(username); }
               }}
-              className="min-w-0 w-20 bg-neo-navy text-neo-white border-2 border-neo-lime rounded-neo px-1 py-0.5 text-center text-xs font-bold focus:outline-hidden"
+              className="min-w-0 w-20 bg-neo-navy text-neo-white border-2 border-neo-lime rounded-neo px-1 py-0.5 text-center text-xs max-[719px]:text-base font-bold focus:outline-hidden"
             />
             <button
               type="button"
@@ -302,7 +302,7 @@ export const PlayerRoster = memo(function PlayerRoster({
             onClick={() => { setSelfNameDraft(username); setIsEditingSelfName(true); }}
             aria-label={t('playerView.editName')}
             className={cn(
-              'max-w-full min-w-0 flex items-center justify-center font-neo-body font-bold leading-tight text-neo-lime rounded-neo border-[2px] border-transparent hover:border-neo-cream px-0.5',
+              'max-w-full min-w-0 flex items-center justify-center font-neo-body font-bold leading-tight text-neo-lime rounded-neo border-[2px] border-transparent hover:border-neo-cream px-0.5 max-[719px]:border-x-0 max-[719px]:px-0',
               nameSize,
             )}
           >
@@ -338,10 +338,10 @@ export const PlayerRoster = memo(function PlayerRoster({
         <Plus aria-hidden="true" className={cn('w-1/3 h-1/3', styles.plus)} />
       </span>
     );
-    const label = i < botSlots ? t('hostView.bot') : isHostView ? null : t('common.join');
+    const label = i < botSlots ? t('hostView.bot') : isHostView ? null : t('mpUi.entry.joinRow');
     const labelClass = cn(
       'block max-w-full truncate font-neo-display font-bold uppercase tracking-wide leading-tight',
-      variant === 'tv' ? 'text-lg' : 'text-[11px] desktop-tall:text-[length:calc(12px*var(--mp-u,1))]',
+      variant === 'tv' ? 'text-lg' : 'text-[11px] max-[719px]:text-sm max-[719px]:tracking-normal desktop-tall:text-[length:calc(12px*var(--mp-u,1))]',
       i < botSlots ? 'text-neo-cyan' : 'text-neo-white/40',
       i > 0 && 'opacity-40',
     );
@@ -388,8 +388,8 @@ export const PlayerRoster = memo(function PlayerRoster({
               data-testid="roster-ready-count"
               className={cn(
                 'inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 border-neo-black leading-none shadow-hard-sm normal-case tracking-normal',
-                // The TV chip is read from the couch: projector clamp, not the phone's 11px.
-                variant === 'tv' ? 'px-3 py-1.5 gap-2 text-[clamp(16px,2.2vh,24px)]' : 'px-2 py-0.5 text-[11px]',
+                // The TV chip is read from the couch: projector clamp, not the phone size.
+                variant === 'tv' ? 'px-3 py-1.5 gap-2 text-[clamp(16px,2.2vh,24px)]' : 'px-2 py-0.5 text-[11px] max-[719px]:text-sm max-[719px]:leading-none',
                 tally.allReady ? 'bg-neo-lime text-neo-black' : 'bg-neo-navy-light text-neo-white',
               )}
             >
@@ -402,7 +402,7 @@ export const PlayerRoster = memo(function PlayerRoster({
           <div className="flex items-center gap-2 shrink-0">
             {selfActions && !isTv && (
               <span data-testid="self-header-actions" className="flex items-center gap-1.5">
-                <span className="font-neo-display text-[11px] font-bold uppercase tracking-wide text-neo-pink">{t('lobby.emote.title')}</span>
+                <span className="font-neo-display text-[11px] max-[719px]:text-sm font-bold uppercase tracking-wide text-neo-pink">{t('lobby.emote.title')}</span>
                 {selfActions}
               </span>
             )}
@@ -420,7 +420,7 @@ export const PlayerRoster = memo(function PlayerRoster({
         ref={gridRef}
         data-testid="roster-grid"
         className={cn(
-          'grid max-[719px]:grid-cols-4 items-start gap-x-2 gap-y-3 pt-3',
+          'grid max-[719px]:grid-cols-4 items-start gap-x-2 max-[719px]:gap-x-1 gap-y-3 pt-3',
           isTv ? wall.cols : desk.grid,
           dense && 'max-h-[42vh] overflow-hidden min-[720px]:gap-y-2',
           hiddenBelow > 0 && 'min-[720px]:[mask-image:linear-gradient(to_bottom,black_70%,transparent)]',

@@ -58,8 +58,6 @@ const FALLS: Record<MapLayout, { x: number; y: number; h: number; w: number }[]>
  * Keyframes live in app/globals.css (single definition, no per-mount injection).
  */
 
-const pulse = (from: number, to: number) => [{ transform: `scale(${from})` }, { transform: `scale(${to})` }, { transform: `scale(${from})` }];
-
 function Cloud({ cloud, still }: { cloud: (typeof CLOUDS)[MapLayout][number]; still: boolean }) {
   const drift = (cloud.depth + 1) * 14;
   // `translate`, not `transform`: the flip lives on transform.

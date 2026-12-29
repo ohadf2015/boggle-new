@@ -31,33 +31,6 @@ function buildFaqSchema(faqs: FaqItem[]): object {
 }
 
 /**
- * FAQ schema for "Words starting with X" pages.
- */
-export function getStartingWithFaqs(letter: string, totalWords: number, locale: string): object {
-  const upper = letter.toUpperCase();
-  const url = `${BASE_URL}/${locale}/quick-play`;
-
-  return buildFaqSchema([
-    {
-      q: `How many words start with ${upper} in LexiClash?`,
-      a: `There are ${totalWords} valid words starting with ${upper} in the LexiClash dictionary. These range from 3-letter to 8-letter words, each with different point values.`,
-    },
-    {
-      q: `What are the highest-scoring ${upper} words in LexiClash?`,
-      a: `Longer words score more points. A ${upper}-word with 8 letters scores significantly more than a 3-letter word. Combo bonuses multiply your score further — chaining consecutive words can double or triple your points.`,
-    },
-    {
-      q: `How do I practice finding ${upper} words?`,
-      a: `Start a single-player game at ${url} and focus on spotting ${upper}-words on the grid. With practice, you'll recognize common letter patterns faster and improve your reaction time.`,
-    },
-    {
-      q: `Can I use ${upper} words in multiplayer?`,
-      a: `Yes! All words listed here are valid in both single-player and multiplayer modes. In multiplayer, finding unique words that other players miss is key to winning.`,
-    },
-  ]);
-}
-
-/**
  * FAQ schema for "N-letter words" pages.
  */
 export function getNLetterWordsFaqs(n: number, totalWords: number, locale: string): object {

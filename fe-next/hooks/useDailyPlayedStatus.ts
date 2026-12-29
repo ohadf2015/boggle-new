@@ -29,6 +29,7 @@ import { utcDateKey } from '@/lib/wordTower/dailySeed';
 import { hasPlayedConnectionsToday } from '@/lib/connections/dailyClient';
 import { getWordHuntResultKey, getWordWheelResultKey } from '@/utils/dailyChallenge/constants';
 import { hasSupabaseSession } from '@/utils/onboardingStorage';
+import { playedBlastToday } from '@/components/v2/dailyMark';
 import { ALL_LANGUAGES } from '@/lib/languageConfig';
 import { getWithAuth } from '@/utils/authFetch';
 
@@ -55,7 +56,8 @@ function getLocalPlayedToday(): PlayedToday {
   const anyLanguage = (key: (lang: (typeof ALL_LANGUAGES)[number], date: string) => string) =>
     ALL_LANGUAGES.some((lang) => localStorage.getItem(key(lang, today)) !== null);
   return {
-    wordHunt: anyLanguage(getWordHuntResultKey),
+    // Blast 3D counts here too: it takes Word Hunt's place in the day.
+    wordHunt: anyLanguage(getWordHuntResultKey) || playedBlastToday(today),
     wordWheel: anyLanguage(getWordWheelResultKey),
     // Tower keeps a per-UTC-day best climb; >0 means the daily was played.
     wordTower: isDailyTowerPlayed(localStorage.getItem(dailyBestKey(utcDateKey()))),

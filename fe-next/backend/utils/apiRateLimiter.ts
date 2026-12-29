@@ -156,68 +156,9 @@ export function createEndpointLimiter(options: ApiRateLimiterConfig = {}): (req:
 }
 
 /**
- * Strict rate limiter for sensitive operations
- */
-export function strictRateLimiter(options: ApiRateLimiterConfig = {}): (req: Request, res: Response, next: NextFunction) => void {
-  return apiRateLimiter({
-    maxRequests: 10,
-    windowMs: 60000,
-    blockDurationMs: 600000,
-    ...options,
-  });
-}
-
-/**
- * Auth rate limiter
- */
-export function authRateLimiter(options: ApiRateLimiterConfig = {}): (req: Request, res: Response, next: NextFunction) => void {
-  return apiRateLimiter({
-    maxRequests: 5,
-    windowMs: 60000,
-    blockDurationMs: 900000,
-    keyGenerator: (req: Request) => {
-      const ip = getIpFromRequest(req);
-      const body = req.body as { email?: string; username?: string } | undefined;
-      const identifier = body?.email || body?.username || '';
-      return `auth:${ip}:${identifier}`;
-    },
-    ...options,
-  });
-}
-
-/**
- * Get API rate limit stats
- */
-export function getApiRateLimitStats(): { trackedClients: number; blockedIps: number; endpointConfigs: typeof ENDPOINT_CONFIGS } {
-  const stats = apiStore.getStats();
-  return {
-    trackedClients: stats.trackedKeys,
-    blockedIps: stats.blockedIps,
-    endpointConfigs: ENDPOINT_CONFIGS,
-  };
-}
-
-/**
- * Check if API IP is blocked
- */
-export function isApiIpBlocked(ip: string): boolean {
-  return apiStore.isIpBlocked(ip);
-}
-
-/**
- * Block API IP
- */
-export function blockApiIp(ip: string, durationMs: number = API_DEFAULT_CONFIG.blockDurationMs): void {
-  apiStore.blockIp(ip, durationMs);
-}
-
-/**
  * Shutdown API rate limiter
  */
 export function shutdownApiRateLimiter(): void {
   apiStore.shutdown();
   for (const store of dedicatedStores) store.shutdown();
 }
-
-// Export API store for testing
-export const _apiStore = apiStore;

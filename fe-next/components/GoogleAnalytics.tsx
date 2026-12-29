@@ -48,22 +48,6 @@ export function trackEvent(
   }
 }
 
-/** Track page views manually (useful for SPA navigation) */
-export function trackPageView(url: string, title?: string): void {
-  if (
-    typeof window !== 'undefined' &&
-    'gtag' in window &&
-    GA_MEASUREMENT_ID &&
-    window.location.hostname !== 'localhost' &&
-    hasConsent('analytics')
-  ) {
-    (window as typeof window & { gtag: (...args: unknown[]) => void }).gtag('config', GA_MEASUREMENT_ID, {
-      page_path: url,
-      page_title: title,
-    });
-  }
-}
-
 // Common game events helper functions
 export const gameEvents = {
   gameStart: (mode: 'solo' | 'multiplayer', roomId?: string) => {

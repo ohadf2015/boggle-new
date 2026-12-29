@@ -17,7 +17,6 @@ import {
   CLASS_GAP_ORIGIN,
   MAX_MISSED_WORDS,
   MAX_WORD_LENGTH,
-  normalizeLocale,
   toClassGapPayload,
   type ClassGapShareInput,
   type ClassGapSharePayload,
@@ -27,7 +26,6 @@ import {
   encodeMissGapDefinitions,
   parseMissGapDefinitions,
 } from './missGapDefinitions';
-import { buildMissGapPracticeShareUrl } from './missGapPracticeShare';
 import { MAX_CLASS_TOKEN } from './missGapClassKey';
 
 export const MISS_GAP_ASSIGNMENT_PATH = '/education/miss-gap-assignment';
@@ -232,18 +230,6 @@ export function buildMissGapAssignmentGoogleClassroomUrl(args: {
     body: args.body,
     itemType: 'assignment',
   });
-}
-
-/** Practice-card URL students open from the assignment (reuse #972 surface). */
-export function buildMissGapAssignmentPracticeUrl(
-  input: MissGapAssignmentInput | MissGapAssignmentPayload | ClassGapSharePayload,
-): string {
-  const payload = toMissGapAssignmentPayload(input);
-  return buildMissGapPracticeShareUrl(payload);
-}
-
-export function missGapAssignmentLocalePath(locale: string): string {
-  return `/${normalizeLocale(locale)}${MISS_GAP_ASSIGNMENT_PATH}`;
 }
 
 /** Stable class key for streak storage — lesson+teacher, no student PII. */

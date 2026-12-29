@@ -36,16 +36,6 @@ export interface LibraryItem {
   remixedFrom: { title: string; author: string | null } | null;
 }
 
-export const LIBRARY_EXTRA_COLUMNS = [
-  'source_lesson_id',
-  'remixed_from_title',
-  'remixed_from_author',
-  'author_name',
-  'grade_band',
-  'topic',
-  'published_at',
-] as const;
-
 /** PostgREST / Postgres "that column is not there" — the migration has not run. */
 export function isMissingColumnError(error: { message?: string; code?: string } | null | undefined): boolean {
   if (!error) return false;

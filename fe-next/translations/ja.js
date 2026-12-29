@@ -1035,7 +1035,6 @@ const ja = {
     "lesson": {
       "create": "単語リストを作る",
       "mixedWarning": "選んだリストの言語がそろっていません。盤面は{language}の文字になります。",
-      "classMismatch": "このクラスは{classLanguage}に設定されていますが、盤面は{language}の文字になります。",
       "switched": "{language}に切り替えました。1つのゲームは1つの言語なので、ほかのリストは外しました。",
       "pager": "単語リストのページ",
       "searchLabel": "単語リストを検索",
@@ -1817,8 +1816,7 @@ const ja = {
         "notYet": "まだプレイしていない",
         "played": "プレイ済み"
       },
-      "openReport": "クラスのレポートを開く",
-      "moreInReport": "ほか{count}人はクラスのレポートで"
+      "openReport": "クラスのレポートを開く"
     },
     "pack": {
       "noStudents": "保護者リンクには生徒が必要です。クラスコードを共有してください。生徒が参加すると、ここでリンクを作れます。"
@@ -2150,8 +2148,7 @@ const ja = {
     "scrollNext": "ほかのゲーム",
     "needsMeanings": "このリストには出題できる意味がありません。定義を追加するか、盤面のゲームを選んでください。",
     "noQuizWords": "このリストにはクイズの問題にできる単語がありません。別のリストを選ぶか、クラシックで遊びましょう。",
-    "playClassicInstead": "クラシックで遊ぶ",
-    "trySomethingNew": "新しいゲームを試そう：{{mode}}"
+    "playClassicInstead": "クラシックで遊ぶ"
   },
   // @eg2Modes:end
   // @eduLibrary:start
@@ -2368,15 +2365,13 @@ const ja = {
     "teacher": {
       "classesTitle": "クラス一覧",
       "hqTitle": "先生ホーム",
-      "classActions": "クラスの操作",
-      "orTypeCode": "またはリンクを開いてコードを入力"
+      "classActions": "クラスの操作"
     },
     "hq": {
       "startTitle": "ゲームを始める",
       "pickGame": "ゲームを選ぶ",
       "getStudentsIn": "生徒を招待",
       "classCode": "クラスコード",
-      "showQr": "QRコードを表示",
       "qr": "QR",
       "qrLabel": "参加用QRコード",
       "scanToJoin": "スキャンして参加",
@@ -2401,15 +2396,12 @@ const ja = {
         "wordcraftBlurb": "リストの単語を作ってクラスに勝とう"
       },
       "noClassTitle": "クラスを作れば、5秒でコード発行",
-      "createClassCta": "クラスを作成",
       "codeReady": "参加受付中",
       "firstAssignmentTitle": "最初の課題を作る",
       "firstAssignmentBody": "名簿に生徒がいます。ライブ中でないときも取り組める練習課題を出しましょう。",
-      "firstAssignmentCta": "最初の課題を作成",
       "startLiveTitle": "ライブ授業を始める",
       "startLiveBody": "課題は出しています。ライブゲームを始めてクラスで一緒に遊びましょう。",
       "copyJoinCode": "参加リンクをコピー",
-      "joinCodeCopied": "参加リンクをコピーしました",
       "endedCodeTries": "ゲーム終了後に参加しようとした生徒：{count}人。",
       "endedCodeTriesOne": "ゲーム終了後に参加しようとした生徒：{count}人。",
       "lateJoinProLine": "Teacher Proなら、生徒が自分のペースで取り組める課題を出せます。",
@@ -2576,7 +2568,6 @@ const ja = {
     },
     "classes": {
       "pagerLabel": "クラスのページ",
-      "prevPage": "前のクラス",
       "pageOf": "{{page}} / {{pages}}",
       "nextPage": "ほかのクラス",
       "proUnlocks": "Proならクラス分析＋印刷用レポート付き",
@@ -2613,8 +2604,6 @@ const ja = {
       "editAvatar": "アバターを変更",
       "forTeacher": "先生のスタートを待っています",
       "inClass": "人参加中",
-      "classmateHere": "人のクラスメイトが来てるよ",
-      "classmatesHere": "人のクラスメイトが来てるよ",
       "firstIn": "一番乗り！クラスメイトはここに現れるよ。"
     },
     "pages": {
@@ -2635,7 +2624,6 @@ const ja = {
       "awardsEmptyTitle": "まだアワードはありません",
       "awardsEmptyBody": "最初のレッスンを終えると、最初のアワードがここに届きます。",
       "awardsEmptyCta": "レッスンで遊ぶ",
-      "firstAward": "レッスンをクリアして、最初のアワードをゲットしよう。",
       "awardsEarned": "{earned}/{total} 獲得",
       "awardsWon": "獲得したトロフィー",
       "awardsOfTotal": "/ {total}",
@@ -2729,15 +2717,10 @@ const ja = {
       "boardAll": "全{n}人を見る",
       "profileAria": "あなたのプロフィール"
     },
-    "chipDaily": "今日のパズル",
-    "chipStreak": "{n}日連続",
-    "dailyNoStreak": "今日から連続記録をスタート",
-    "friendsJoin": "コードで参加",
     "crew": {
       "title": "あなたの仲間",
       "eyebrow": "フレンド",
       "line": "ゲームに参加したり、招待したり、ピンを送ったりできるよ。",
-      "seeMore": "あと{count}人を見る",
       "inLobby": "ロビーにいます",
       "playingNow": "プレイ中",
       "seen": "{when}",
@@ -2749,8 +2732,6 @@ const ja = {
       "invite": "招待",
       "retry": "再試行",
       "error": "仲間を読み込めませんでした。",
-      "wantsToBeFriends": "{name}さんがフレンド申請しています",
-      "moreRequests": "ほか{count}件の申請",
       "empty": "まだフレンドがいません。対戦して出会った人を追加しよう。",
       "allFriends": "すべてのフレンド"
     },
@@ -2888,7 +2869,6 @@ const ja = {
         "copied": "コピーしました",
         "startGame": "クラスでゲームを始める",
         "openClassroom": "クラスを開く",
-        "simpleLine": "クラス、ゲーム、レポートをまとめて管理できます。",
         "studentTitle": "自分のクラス",
         "openMyClass": "クラスを開く"
       }
@@ -3112,13 +3092,11 @@ const ja = {
       "newRule": "新ルール",
       "chapterTag": "第{world}章",
       "chapterGo": "出発！",
-      "worldNewRule": "この世界の新ルール",
       "threat": "危険度 {threat}/5",
       "goalScore": "目標スコア",
       "goalHunt": "さがす言葉",
       "goalDamage": "あたえるダメージ",
       "secondsShort": "{seconds}秒",
-      "eliteName": "{world}のエリート",
       "pathLabel": "レベル {level}/{total}",
       "demoLetters": "さくらねこいぬたま",
       "huntTitle": "かくれた言葉",
@@ -3135,7 +3113,6 @@ const ja = {
       "bombDefused": "解除！",
       "bombDefusedCount": "{count}個解除",
       "youAreHere": "いまここ",
-      "pathCleared": "このランでクリア",
       "rampTitle": "難易度",
       "worldRoute": "ステージ: {kinds}"
     },
@@ -3312,7 +3289,6 @@ const ja = {
       "take": "これにする",
       "currentRun": "進行中のラン",
       "runStep": "レベル {step}/{total}",
-      "continueRun": "つづける",
       "levelUp": "レベルアップ！",
       "levelUpCleared": "レベル {step}/{total} クリア",
       "levelUpNext": "レベル {next} 解放",
@@ -3322,10 +3298,6 @@ const ja = {
       "showMoreRelics": "ほか {n} 個の遺物を表示",
       "earnedThisRun": "このランで {n} ポイント稼いだ",
       "thisRun": "この冒険で",
-      "thisLevel": "このレベル",
-      "stackAlone": "単体",
-      "stackCombined": "手持ちのレリックと合わせて",
-      "stackPerLevel": "1レベルあたりの点数(このランの単語から計算)",
       "contribAria": "{name}:このレベルで+{n}点",
       "value": {
         "label": "このラン",
@@ -3383,9 +3355,7 @@ const ja = {
     "incoming": "攻撃がくる！",
     "deflect": "はじけ！",
     "huntGoal": "かくれた言葉をさがそう：{count}個・{found}個発見",
-    "chainGoal": "次の言葉は「{letter}」から",
     "eliteLevel": "エリート戦",
-    "eliteGoal": "{seconds}秒で{hp}ダメージ！反撃してくるぞ！",
     "runOver": "冒険終了。ワールドは最初から。",
     "offerHeal": "HPを{amount}回復",
     "offerGold": "+{amount} ゴールド",
@@ -3445,12 +3415,9 @@ const ja = {
       "bullet1": "難度が上がる敵との戦い",
       "bullet2": "レアなワールドスキンと強力な遺物を獲得",
       "bullet3": "ランキングで順位を競おう",
-      "playBattle": "無料バトルで遊ぶ",
       "signIn": "ログインして遊ぶ",
       "back": "戻る",
-      "backToGate": "バトル選択に戻る",
       "demoLabel": "無料バトル",
-      "demoResult": "バトル完了",
       "demoWon": "勝利！",
       "demoLost": "敗北…",
       "demoScore": "スコア: {score}",
@@ -3461,7 +3428,6 @@ const ja = {
     "start": "スタート",
     "fight": "バトル開始！",
     "goal": "{seconds}秒で{score}点取って最初の星をゲット。",
-    "bossGoal": "{seconds}秒で{hp}ダメージを与えよう。単語ひとつひとつが攻撃になる。凍ったタイルに注意。",
     "worldLevel": "ワールド{world}・レベル{level}",
     "bossLevel": "ボス戦",
     "saving": "単語を集計中…",
@@ -3513,7 +3479,6 @@ const ja = {
       "streakRun": "{count}問連続正解！この調子",
       "timeUp": "時間切れ！答えはこのあと",
       "speedTip": "早く答えるほど高得点",
-      "keepStreak": "連続正解をキープしよう",
       "youPicked": "あなたの答え：{word}",
       "startStreak": "連続正解をはじめよう"
     },
@@ -3654,8 +3619,6 @@ const ja = {
     "pro_2": "クラス数は無制限",
     "pro_3": "上級ゲームモード＋オリジナル単語",
     "pro_4": "生徒の学習レポートと分析",
-    "current_plan": "現在のプラン",
-    "sign_up_free": "無料で登録",
     "subscribe": "今すぐ登録",
     "error": "問題が発生しました。もう一度お試しください。"
   },
@@ -3874,8 +3837,6 @@ const ja = {
     "badge": "ワードアルケミー",
     "title": "ワードアルケミー",
     "instructions": "ヒントに従って、言葉を次の言葉に変えよう（内容は英語）。",
-    "puzzleProgress": "パズル {n} / {total}",
-    "stepProgress": "ステップ {n} / {total}",
     "inputPlaceholder": "下の文字をタップ",
     "backspace": "1文字削除",
     "hintLabel": "ヒント：",
@@ -3883,10 +3844,8 @@ const ja = {
     "next": "次のパズル",
     "restart": "やり直す",
     "wonTitle": "パズルクリア！",
-    "wonSubtitle": "お見事！次のパズルへ進みますか？",
     "adminOnly": "ワードアルケミーは管理者専用のプレビューです。",
     "streak": "{n} 連続",
-    "streakNewPB": "自己ベスト更新：{n}連続！⚗️",
     "ops": {
       "synonym": "同義語",
       "anagram": "アナグラム",
@@ -3901,21 +3860,13 @@ const ja = {
       "p5s1": "速い、ひと言で。",
       "p6s1": "家族の繋がりで、空ではない。"
     },
-    "wildcardFound": "賢者の石発見！",
-    "wildcardSkip": "一段階スキップ。錬金術の奇跡",
     "heat": {
       "label": "熱量",
-      "rush": "発熱ラッシュ！",
-      "rushAria": "熱量満タン。次の正解でボーナス"
+      "rush": "発熱ラッシュ！"
     },
     "share": {
       "copy": "結果をコピー",
-      "copied": "コピーしました",
-      "emojiRowAria": "プレイ結果の絵文字サマリー",
-      "captionPerfect": "完璧な錬成！🧪",
-      "captionWild": "触媒が大活躍！🔮",
-      "captionGood": "見事な錬金術！🌡️",
-      "captionHard": "今日は元素が手強かった 😅"
+      "copied": "コピーしました"
     }
   },
   "gameFeedback": {"note":{"badPrompt": "何が気になりましたか？", "greatPrompt": "一番よかったところは？", "placeholder": "任意です。一行で十分です", "send": "送信", "skip": "スキップ", "sent": "ありがとうございます！すべて読んでいます。", "failed": "送信できませんでした。後でもう一度お試しください。"},"clarity":{"prompt": "遊び方はわかりやすかったですか？", "yes": "はい", "no": "あまり", "notePrompt": "どこがわかりにくかったですか？"},"teacher":{"prompt": "最近の授業はいかがでしたか？", "notePrompt": "クラスにとってLexiClashをもっと良くするには？"},
@@ -5140,7 +5091,6 @@ const ja = {
     "chat": "チャット",
     "showAll": "すべて表示",
     "claim": "受け取る",
-    "looksGood": "良さそう",
     "verified": "確認済み",
     "home": "ホーム",
     "playAgain": "もう一度",
@@ -5164,7 +5114,6 @@ const ja = {
     "connected": "接続済み",
     "playerDisconnected": "切断中",
     "playerAFK": "離席中",
-    "playerIdle": "待機中",
     "playerReconnecting": "再接続中...",
     "left": "残り",
     "optional": "任意",
@@ -5185,7 +5134,6 @@ const ja = {
     "preparingGame": "ゲームを準備中...",
     "joinedGame": "参加完了！",
     "newGameReady": "ラウンド開始！",
-    "lightMode": "ライトモード",
     "darkMode": "ダークモード",
     "goToHome": "LexiClash - ホームへ",
     "pending": "確認中...",
@@ -5199,7 +5147,6 @@ const ja = {
     "words": "単語",
     "wordsFound": "単語",
     "you": "あなた",
-    "quickRematch": "リマッチ",
     "attempts": "試行",
     "share": "共有",
     "bot": "ボット",
@@ -5216,15 +5163,12 @@ const ja = {
     "hideAdvanced": "詳細設定を非表示",
     "advancedSettings": "その他",
     "settings": "設定",
-    "tapToDismiss": "タップで閉じる",
     "tapToClose": "タップで続行",
     "tapToContinue": "タップで次へ",
     "copied": "コピーしました",
     "copy": "コピー",
     "copiedToClipboard": "コピーしました",
     "noData": "まだ何もないよ",
-    "rotateLandscape": "横向きにしてね",
-    "dontShowAgain": "了解",
     "rank": "ランク",
     "menu": "メニュー",
     "showPreview": "プレビューを表示",
@@ -5247,7 +5191,6 @@ const ja = {
     "and": "と",
     "closeMenu": "閉じる",
     "openMenu": "メニュー",
-    "swipeToClose": "スワイプして閉じる",
     "account": "アカウント",
     "valid": "有効",
     "invalid": "無効",
@@ -5262,12 +5205,10 @@ const ja = {
     "clearSearch": "検索をクリア",
     "opensInNewTab": "新しいタブで開きます",
     "press": "押す",
-    "toResume": "再開する",
     "delete": "削除",
     "gold": "ゴールド",
     "aria": {
       "levelProgress": "レベル進捗",
-      "overallProgress": "全体の進捗",
       "navigation": "ナビゲーション"
     }
   },
@@ -5408,10 +5349,6 @@ const ja = {
     "retry": "再接続",
     "retryNow": "再接続",
     "scoreSafe": "スコアはちゃんと保存されてるよ",
-    "qualityExcellent": "接続状態：優良",
-    "qualityGood": "接続状態：良好",
-    "qualityPoor": "接続状態：遅い",
-    "qualityCritical": "接続状態：非常に遅い",
     "wordQueued": "単語を保存しました。再接続したら送信されます",
     "wordsReplayed": "保留中の単語を送信しました"
   },
@@ -5484,8 +5421,6 @@ const ja = {
     "howToPlay": "遊び方",
     "swipeLetters": "つながる文字をスワイプして単語を作る",
     "diagonalWorks": "斜めもOK",
-    "liftToSubmit": "離して送信",
-    "minThreeLetters": "単語は3文字以上必要です",
     "scoring": "スコアリング",
     "letters": "文字",
     "point": "ポイント",
@@ -5493,22 +5428,13 @@ const ja = {
     "combos": "コンボ",
     "comboExplanation": "5秒以内に単語をつなげてコンボ。各レベルでボーナスがもらえるよ。",
     "keyboardShortcuts": "キーボードショートカット",
-    "arrowKeys": "矢印キー",
     "navigate": "ナビゲート",
-    "spaceKey": "スペース",
-    "selectLetter": "文字を選択",
-    "enterKey": "Enter",
     "submitWord": "単語を送信",
     "backspaceKey": "Backspace",
-    "undoLetter": "文字を元に戻す",
-    "escKey": "Escape",
     "clearSelection": "選択をクリア",
-    "swipeDownToClose": "下にスワイプして閉じる",
     "accessibility": "アクセシビリティ",
     "disableFireRoundLights": "ファイアラウンドのライトを無効化",
-    "disableFireRoundLightsDescription": "ファイアラウンド中のグリッドセルの点滅ライトをオフにする",
-    "largeLetters": "大きな文字",
-    "largeLettersDescription": "グリッドの文字を大きくして見やすくする"
+    "largeLetters": "大きな文字"
   },
   "combo": {
     "shieldUsed": "シールドがストリークを守った！",
@@ -5560,11 +5486,8 @@ const ja = {
   "bots": {
     "title": "AI対戦相手",
     "removeError": "ボットを削除できません",
-    "currentBots": "対戦相手:",
     "emptyState": "対戦相手はまだいません。ボットを追加しよう",
-    "autoFill": "ルーム補充",
     "autoFillDesc": "AIを自動追加",
-    "orAddManually": "対戦相手を選択:",
     "roomFull": "満員！",
     "autoStart": "30秒で自動開始",
     "startingIn": "開始まで...",
@@ -5623,8 +5546,6 @@ const ja = {
     "on": "オン",
     "off": "オフ",
     "system": "システム",
-    "languageThemeSound": "言語・テーマ・サウンド",
-    "lightMode": "ライトモードに切り替え",
     "darkMode": "ダークモードに切り替え",
     "theme": "テーマ",
     "dark": "ダーク",
@@ -5650,7 +5571,6 @@ const ja = {
     "deleteAccountDeleting": "削除中...",
     "deleteAccountError": "アカウントの削除に失敗しました。もう一度お試しください。",
     "teacherDeleteImpactTitle": "このアカウントを削除するとクラスも失われます",
-    "teacherDeleteImpactSummary": "{classes}クラスの{students}人の生徒と{rounds}回のゲーム記録が、クラスの進捗へのアクセスを失います。",
     // TODO(native-review): teacher-delete v2 strings below are machine-translated.
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}、{students} {studentNoun}、{rounds} {roundNoun}とそのレポートは完全に削除されます。",
     "teacherDeleteNoun": {
@@ -5694,8 +5614,6 @@ const ja = {
     },
     "teacherDeleteContinue": "それでもアカウントを削除する",
     "changeLanguage": "言語を変更",
-    "firstGamePlayingIn": "{language}でプレイ中",
-    "firstGameDismiss": "OK",
     "moreSettings": "その他の設定",
     "mute": "ミュート",
     "unmute": "ミュート解除",
@@ -5734,8 +5652,6 @@ const ja = {
     "invalidTitle": "リンクが無効です",
     "invalidBody": "このレポートのリンクは期限切れか、無効になっています。先生に新しいリンクをお願いしてください。",
     "footerNote": "お子様の先生がLexiClashで共有しました。アカウントは不要です。",
-    "joinPrompt": "お子様はクラスコードをお持ちですか?",
-    "joinCta": "クラスに参加",
     "playPrompt": "お子さまと一緒にことばゲームで遊びましょう",
     "playCta": "今日のパズルで遊ぶ",
     "language": "表示言語",
@@ -5893,15 +5809,7 @@ const ja = {
     "timeDays": "日"
   },
   "errors": {
-    "unstableConnection": "接続が不安定。つなぎ直してるよ...",
-    "classroomCreateFailed": "クラスルームを作成できませんでした。もう一度お試しください。",
-    "slowConnection": "接続が遅いよ。対応中",
-    "sessionExpired": "セッションが終了したよ。最初からやり直そう",
-    "roomNoLongerExists": "ルーム閉鎖。みんな退室したよ",
-    "roomClosedJoinAnother": "このルームは終了しました。下の別のルームに参加しよう",
-    "roomNotFoundJoinAnother": "ルームが見つからないよ。終了したのかも。下から別のルームを探そう",
     "roomClosed": "ルーム閉鎖。新しく作ろう",
-    "gameCodeNotExist": "コードが見つからないよ。確認してね",
     "usernameTaken": "先に使われてたよ。別の名前にしてね",
     "tooManyAttempts": "連打しすぎ。少し待ってからもう一度どうぞ",
     "roomCreateTooSoon": "ルームを作ったばかりです。数秒後にもう一度どうぞ",
@@ -5921,7 +5829,6 @@ const ja = {
     "goHome": "ホームへ",
     "failedToLoadLeaderboard": "ランキングの読み込みに失敗",
     "failedToLoadProfile": "プロフィールの読み込みに失敗",
-    "failedToLoadWordOfTheDay": "今日の単語の読み込みに失敗",
     "signInFailedRetry": "サインインに失敗。もう一度試してね",
     "appleSignInIosOnly": "Appleでのサインインは iPhone / iPad のみ対応",
     "microsoftSignInUnavailable": "Microsoftでのサインインはここではまだ使えません",
@@ -5934,36 +5841,18 @@ const ja = {
     "notConnected": "サーバーに届かない",
     "generic": "問題が発生しました。もう一度お試しください",
     "gameNotFound": "ゲームが見つからないよ。コードを確認してね",
-    "gameCodeInUse": "そのコードは使われてるよ",
     "gameNotInProgress": "ゲームはまだ始まってないよ",
-    "gameAlreadyStarted": "ゲームはもう始まってる",
     "roomFull": "満員だよ。別の部屋を試してね",
-    "invalidGameCode": "無効なコード形式",
-    "gameClosed": "このルームは閉鎖されました",
     "notInGame": "このゲームに参加してないよ",
-    "hostOnly": "ホストだけができるよ",
-    "alreadyInGame": "すでにゲームに参加中",
     "kicked": "ゲームから退出させられました",
-    "invalidUsername": "無効なユーザー名形式",
     "invalidWord": "有効な単語じゃないよ",
     "wordTooShort": "短すぎ。もっと文字が必要だよ",
     "wordNotOnBoard": "このボードでは作れない単語",
     "wordAlreadyFound": "もう見つけてるよ",
     "submissionFailed": "単語を送信できなかった。もう一度試してね",
-    "validationFailed": "何かおかしい。入力を確認して",
-    "invalidRequest": "無効なリクエスト",
-    "missingField": "必要な情報がありません",
-    "ipBlocked": "リクエストが多すぎるよ。少し休んでね",
-    "authRequired": "続けるにはログインしてね",
-    "invalidToken": "セッションが無効。もう一度ログインして",
     "forbidden": "その権限がないよ",
-    "tournamentNotFound": "トーナメントが見つからない",
-    "tournamentStarted": "トーナメントはすでに開始",
-    "tournamentInvalidState": "今はできないよ",
     "internal": "サーバーエラー。対応中だよ",
-    "serviceUnavailable": "サービスは一時的に利用不可",
     "networkError": "ネットワークエラー。進捗はローカルに保存されました。",
-    "leaderboardFailed": "リーダーボードを読み込めませんでした。更新してね",
     "resultSubmissionFailed": "結果を保存できませんでした。進捗はローカルに保存されました。",
     "resetFailed": "サーバーリセットに失敗しました。もう一度お試しください。",
     "loadFailed": "読み込めなかった。もう一度試してね"
@@ -5992,7 +5881,6 @@ const ja = {
   "validation": {
     "gameCodeRequired": "ゲームコードを入力してください。",
     "gameCodeInvalid": "コードは英数字6〜10文字です。",
-    "enterGameCode": "コードある？ここに入力",
     "usernameRequired": "名前を入力してね",
     "usernameTooShort": "2文字以上必要だよ",
     "usernameTooLong": "20文字以内にしてね",
@@ -6046,7 +5934,6 @@ const ja = {
       "randomize": "おまかせ",
       "save": "決定",
       "cancel": "やめる",
-      "buildCustom": "オリジナルを作ろう",
       "undo": "元に戻す",
       "none": "なし",
       "gender": "体型",
@@ -6092,12 +5979,8 @@ const ja = {
       "locked": "VIPパーツ",
       "unlock": "このパーツを解除",
       "watchAd": "広告を見て24時間お試し",
-      "buyWithGold": "{price}ゴールドで解除",
       "unlocked": "解除済み",
-      "tempUnlock": "24時間解除中",
-      "vipBadge": "VIP",
-      "filterAll": "すべて",
-      "filterVip": "VIPのみ"
+      "filterAll": "すべて"
     },
     "expression": {
       "happy": "嬉しい",
@@ -6122,9 +6005,7 @@ const ja = {
     "expert": "エキスパート",
     "master": "マスター",
     "hint": {
-      "length": "{length}文字だよ。ガンバ！",
-      "lengthAndStart": "{length}文字、{letter}で始まる",
-      "fullReveal": "答え：{word}"
+      "length": "{length}文字だよ。ガンバ！"
     }
   },
   "joinView": {
@@ -6589,7 +6470,6 @@ const ja = {
       "nowRank": "現在 #",
       "toRank": "から #",
       "ptsApart": "ポイント差",
-      "bothFound": "両者発見",
       "secondsLeft": "秒残り!",
       "gridShuffle": "グリッドシャッフル!",
       "nLetters": "{count}文字!",
@@ -6602,7 +6482,6 @@ const ja = {
     "modeClassic": "クラシック",
     "modeBlast": "ブラスト",
     "modeWordHunt": "ワードハント",
-    "moreNotifications": "+{count}件",
     "gap": "差",
     "closingFast": "急接近中",
     "ptsGap": "{gap}ポイント差",
@@ -6625,9 +6504,7 @@ const ja = {
     "activityPanel": "アクティビティ",
     "livesRemaining": "ライフ",
     "eliminated": "脱落",
-    "eliminatedBadge": "脱落",
     "playersAlive": "生存",
-    "playersEliminated": "脱落者",
     "targetLength": "ターゲット",
     "letters": "文字",
     "wave": "ウェーブ",
@@ -6975,11 +6852,7 @@ const ja = {
     "mobileNavigation": "モバイルナビゲーション"
   },
   "waiting": {
-    "milestoneFirst": "最初のプレイヤー！",
-    "milestoneParty": "仲間が集まってきた！",
-    "milestoneFull": "満員御礼！",
     "waitingForPlayers": "挑戦者を集めてるよ...",
-    "oneMoreNeeded": "仲間を呼び集めろ！",
     "readyToStart": "準備OK。多いほど盛り上がる！",
     "fullHouse": "満員御礼！バトル開始！"
   },
@@ -7019,7 +6892,6 @@ const ja = {
     "header": "クイックスタートガイド",
     "loading": "読み込み中...",
     "skip": "スキップ",
-    "skipTutorial": "チュートリアルをスキップ",
     "letsPlay": "レッツクラッシュ！",
     "step1Title": "文字をスワイプ",
     "step1Text": "つながった文字をドラッグして単語を作ろう。",
@@ -7036,7 +6908,6 @@ const ja = {
       "playMultiplayer": "対戦",
       "demoCaption": "遊び方",
       "freeBadge": "ずっと無料",
-      "demoAlt": "単語の作り方を示す文字盤",
       "tutorial": {
         "tag": "ステップ 1 · 遊び方",
         "heading": "なぞって",
@@ -7115,7 +6986,6 @@ const ja = {
       "demoWord": "CAT",
       "demoHint": "隣接する文字をつなげよう",
       "demoSuccess": "完璧！",
-      "demoComplete": "できた！遊び方がわかったね。",
       "startHere": "ここから",
       "watchMe": "見て！",
       "demoAriaLabel": "デモ：{{word}}",
@@ -7133,15 +7003,12 @@ const ja = {
       "label": "あなたの名前",
       "placeholder": "名前を入力",
       "errorInvalid": "文字、数字、スペースのみ",
-      "errorTooShort": "2文字以上入れてね",
-      "errorTooLong": "20文字までだよ",
       "characterCount": "文字"
     },
     "profile": {
       "title": "装備せよ！",
       "subtitle": "アバターと名前を決めたら出撃準備OK！",
       "deferredTitle": "進捗を保存しますか？",
-      "deferredSubtitle": "プロフィールを設定して統計を保存しよう",
       "tapToCustomize": "タップしてカスタマイズ"
     },
     "quickTips": {
@@ -7179,9 +7046,7 @@ const ja = {
       "adventure": "アドベンチャー"
     },
     "ftue": {
-      "swipeToConnect": "スワイプで文字をつなげよう",
       "playNow": "スキップ → 今すぐプレイ",
-      "findMultipleWords": "3つ見つけよう。スワイプで綴ろう。",
       "wordsFound": "{{count}}/3語見つけた",
       "amazing": "すごい！",
       "keepGoing": "コンボ！",
@@ -7204,15 +7069,11 @@ const ja = {
       "joinFriendsGame": "フレンドのゲームに参加",
       "joinFriendsGameDesc": "フレンドとライブマッチに飛び込もう",
       "friendIsWaiting": "フレンドが待ってるよ！",
-      "pickNameAndJoin": "名前を決めてすぐ参加しよう",
-      "homePage": "すべてのモードを見る",
       "homePageDesc": "アドベンチャー、マルチプレイヤーなど。",
-      "moreModesUnlock": "プレイするほど新しいモードが解放されるよ",
       "skip": "スキップ",
       "letsGo": "はじめよう！",
       "chooseLanguage": "言語を選択",
       "letsPlay": "プレイ開始",
-      "whereToStart": "どこから始める？",
       "google": {
         "headline": "あなたのキャラを永久に保存",
         "subtext": "登録すれば、アバター・名前・連続記録をすべての端末で安全に保存できます。",
@@ -7220,16 +7081,10 @@ const ja = {
         "reassure": "2秒で完了。スパムは送りません。"
       },
       "v2": {
-        "rewardsEarned": "獲得した報酬",
         "goldReward": "+{{gold}} ゴールド",
         "goldEarned": "獲得ゴールド",
         "streak": "連続",
-        "streakStarted": "連続1日目",
         "achievementUnlocked": "初めての言葉",
-        "tomorrowBonus": "明日も来て+50ボーナスをゲット",
-        "scoreFooter": "{{score}}点",
-        "claimAndPlay": "受け取ってプレイ",
-        "skipForNow": "あとで",
         "titles": {
           "wordling": "ワードリング",
           "wordHunter": "ワードハンター！",
@@ -7265,8 +7120,7 @@ const ja = {
       "celebrate": "やった！{hostName}さんに参加中…"
     },
     "practice": {
-      "banner": "{hostName}さんが {code} で待っています",
-      "dismissAria": "招待を閉じる"
+      "banner": "{hostName}さんが {code} で待っています"
     },
     "toast": {
       "expired": "この招待は期限切れです",
@@ -7291,9 +7145,7 @@ const ja = {
   },
   "lateJoiner": {
     "welcomeTitle": "もう始まってるよ！",
-    "welcomeMessage": "途中参加だね。サクッと説明：",
     "timeRemaining": "残り",
-    "currentLeaders": "今のリーダー",
     "quickTip1": "文字をスワイプして単語を作ろう",
     "quickTip2": "離して送信",
     "quickTip3": "長い単語ほど高得点",
@@ -7706,7 +7558,6 @@ const ja = {
     "letsGo": "レッツゴー!",
     "challengeBots": "ボットに挑戦",
     "challengeBotsDesc": "マシンに勝てると思う？",
-    "challengeBotsAgain": "もう一度！",
     "challengeBotsAgainDesc": "同じボット、新ボード、リベンジだ！",
     "tryDailyChallenge": "デイリーチャレンジに挑戦",
     "tryDailyChallengeDesc": "みんな同じパズル。あなたは何位？",
@@ -7749,7 +7600,6 @@ const ja = {
   "practiceResults": {
     "playAgain": "もう一回",
     "goHome": "ホームに戻る",
-    "orTrySomethingNew": "他のモードも試してみよう",
     "wordsFound": "{count}個の単語を発見",
     "tryDaily": "デイリーチャレンジ",
     "tryDailyDesc": "同じパズルでみんなと競争",
@@ -7785,18 +7635,11 @@ const ja = {
     "skip": "結果を見る"
   },
   "almostFound": {
-    "title": "もう少しで見つけられた...",
-    "matchPercent": "{percent}%一致",
-    "wouldHaveScored": "+{score}ポイント"
+    "title": "もう少しで見つけられた..."
   },
   "closeLoss": {
     "soClose": "惜しい！",
-    "justPoints": "あと{points}ポイントだった！",
-    "rematch": "リマッチ！",
-    "rematchQuestion": "もう一回？",
-    "almostHadIt": "もう少しだった！",
-    "nailBiter": "接戦でした！",
-    "challengeBot": "ボットに挑戦"
+    "rematch": "リマッチ！"
   },
   "player": {
     "new": "NEW"
@@ -7971,23 +7814,15 @@ const ja = {
     "combo": {
       "currentCombo": "現在のコンボ",
       "multiplier": "倍率",
-      "noBonus": "ボーナスなし",
       "tryIt": "コンボをシミュレート",
       "building": "コンボを構築中...",
       "tip": "5秒以内に次の単語を送るとコンボが続くよ"
     },
-    "xp": {
-      "howToEarn": "XPの獲得方法",
-      "unlockTitles": "レベルアップで称号をアンロック"
-    },
     "quickTip": {
-      "findWords": "グリッドで単語を見つけよう",
-      "chainWords": "連鎖でコンボを決めよう",
-      "beatOpponents": "対戦相手に勝とう！"
+      "findWords": "グリッドで単語を見つけよう"
     },
     "newPlayer": {
       "welcomeTitle": "LexiClashへようこそ！",
-      "dontShowAgain": "再表示しない",
       "letsPlay": "さあ、プレイしよう！"
     }
   },
@@ -8005,7 +7840,6 @@ const ja = {
     "step3Title": "勝利をつかめ",
     "step3Desc": "制限時間内に相手を上回ろう。リーダーボードを駆け上がろう。",
     "uiLanguage": "表示言語",
-    "multiDirection": "どの方向にもスワイプできる。単語はジグザグに進んでOK。",
     "skip": "スキップ",
     "prev": "戻る",
     "next": "次へ",
@@ -8025,7 +7859,6 @@ const ja = {
       "lifeSystem": {
         "title": "ライフシステム",
         "description": "ボーナス単語を見つけて追加ライフをゲット。",
-        "swipeToGain": "スワイプで獲得",
         "tryIt": "わかった",
         "lifeBarLabel": "ライフバー",
         "clueTokensLabel": "ヒントトークン",
@@ -8034,25 +7867,16 @@ const ja = {
       "triesRule": {
         "title": "何が試行にカウント？",
         "description": "目標と同じ長さの単語だけが10回の試行を消費。",
-        "exampleTarget": "例：目標単語が5文字の場合",
-        "usesAttempt": "5文字 = 試行を消費",
-        "noAttempt": "3文字 = 試行は消費せず、ライフだけ増える",
-        "keyInsight": "💡 短い単語なら、試行を使わずにライフを稼げる",
         "gotIt": "わかった",
-        "bonusTitle": "ボーナス！",
-        "revealsClue": "3文字以上の単語もヒントを表示"
+        "bonusTitle": "ボーナス！"
       },
       "letterFeedback": {
         "title": "ヒントを読む",
         "example": "例",
-        "gotIt": "わかった",
-        "legendGreen": "正解位置",
-        "legendYellow": "位置違い",
-        "legendGray": "単語にない"
+        "gotIt": "わかった"
       },
       "complete": {
         "title": "準備OK",
-        "sameChallenge": "世界中みんな同じパズル。スコアを比べよう。",
         "start": "スタート"
       },
 "howto": { "boardTitle": "単語を見つけよう",
@@ -8063,7 +7887,6 @@ const ja = {
 "feedbackBody": "文字の色で、隠された単語との関係がわかります。",
 "next": "次へ",
 "goalTitle": "隠された単語を当てよう",
-"goalLife": "ライフがなくなる前に当てよう。",
 "goalClues": "盤面で見つけた単語が、ヒントの文字を明かします。",
 "play": "プレイしよう"
 },
@@ -8669,7 +8492,6 @@ const ja = {
     "invalidCredentials": "入力内容が違うようです。もう一度お試しください。",
     "continueAsGuest": "ゲストとして続ける",
     "continueWithGoogle": "Googleで続ける",
-    "continueWithDiscord": "Discordで続ける",
     "guestStatsTitle": "ゲストとしての統計:",
     "termsPrefix": "続けることで",
     "termsLink": "利用規約",
@@ -8724,24 +8546,12 @@ const ja = {
         "subtitle": "アカウントを作成して毎日の進捗を追跡"
       },
       "dayStreak": "日連続",
-      "streak_flame_icon": "連続記録の炎",
-      "atRiskWarning": "アカウントがないと連続記録を失う可能性があります。",
       "benefitsTitle": "登録すると：",
-      "benefits": {
-        "protectStreak": "連続記録を保護",
-        "syncDevices": "デバイス間で同期",
-        "trackStats": "統計を追跡",
-        "allTimeLeaderboard": "全期間リーダーボードに参加"
-      },
-      "autoSaveNote": "登録後、結果は自動的に保存されます",
       "maybeLater": "また今度"
     },
     "wordHunt": {
       "loginTitle": "サクッとログインして始めよう",
-      "loginSubtitle": "10秒で完了。ストリークも守れる",
-      "skipCta": "今はスキップ",
-      "gateTitle": "あと一歩で今日のパズル",
-      "gateSubtitle": "誰が最強か見せてもらおう"
+      "gateTitle": "あと一歩で今日のパズル"
     },
     "winnerOnboarding": {
       "topPercentile": {
@@ -8769,7 +8579,6 @@ const ja = {
     "inlineSignup": {
       "title": "言葉のバトルに参加しよう",
       "subtitle": "このスコアを失うのはもったいない",
-      "orContinueWith": "またはメールで続ける",
       "emailPlaceholder": "メールアドレス",
       "passwordPlaceholder": "パスワード（8文字以上）",
       "signUpButton": "アカウント作成",
@@ -8784,16 +8593,7 @@ const ja = {
       "weakPassword": "大文字、小文字、数字を含むパスワードが必要です",
       "passwordHint": "8文字以上にしてください。ネット上で流出したパスワードは使えないので、ランダムな単語をいくつか並べるのがおすすめです。",
       "leakedPassword": "このパスワードはネット上の流出データに含まれているため、推測されやすくなっています。ランダムな単語を3つ並べるなど長めのものにするか、ログインリンクを使ってください。",
-      "skipForNow": "今はスキップ",
-      "skipHover": "（レクシーは悲しむけど、いいよ...）",
-      "mascotTooltip": "クリックして！",
-      "funnyMessages": {
-        "dontLeaveHanging": "ねえ、置いていかないで。登録して一緒にリーダーボードを登ろう！",
-        "joinWordNerds": "ワードナードの仲間入り。進捗を保存するともっと楽しいよ！",
-        "scoresTooGood": "消えるにはもったいないスコア。永遠に保存しよう！",
-        "streakProtector": "連続記録を守ろう。消える前に登録して！",
-        "makeMomProud": "お母さんを喜ばせよう。リーダーボードで言葉の才能を見せつけて！"
-      }
+      "mascotTooltip": "クリックして！"
     },
     "magicLink": {
       "sendLink": "サインインリンクを送信",
@@ -8837,15 +8637,12 @@ const ja = {
     "description": "この教育ゲームは、先生と保護者が学習を追跡できるように進捗データを収集します。プライバシー法により、14歳未満のユーザーには保護者の同意が必要です。",
     "parentEmail": "保護者のメールアドレス",
     "parentEmailHint": "このメールアドレスに確認を送信します",
-    "childAge": "お子様の年齢",
     "childAgeHint": "年齢を選択してください",
-    "agreeTerms": "教育目的のデータ収集に同意します",
     "agreeTermsHint": "教育機能を使用するために必要です",
     "submit": "同意を送信",
     "submitting": "送信中...",
     "privacyLink": "プライバシーポリシーを読む",
     "termsLink": "利用規約を読む",
-    "minorNotice": "14歳未満のユーザーが教育機能を使用するには保護者の同意が必要です",
     "banner": {
       "title": "同意が必要です",
       "message": "14歳未満のユーザーが教育機能にアクセスするには、保護者の同意が必要です。",
@@ -8891,16 +8688,13 @@ const ja = {
       },
       "error": {
         "invalidEmail": "有効なメールアドレスを入力してください",
-        "selectAge": "お子様の年齢を選択してください",
-        "acceptTerms": "続行するには規約に同意する必要があります",
         "submitFailed": "同意の送信に失敗しました。もう一度お試しください。"
       }
     },
     "status": {
       "active": "同意済み",
       "pending": "同意待ち",
-      "revoked": "同意取り消し",
-      "notRequired": "同意不要"
+      "revoked": "同意取り消し"
     },
     "revoke": {
       "title": "同意を取り消す",
@@ -8972,7 +8766,6 @@ const ja = {
     },
     "coins": "コイン",
     "viewProfile": "プロフィールを見る",
-    "viewCoins": "コインを確認",
     "sections": {
       "overview": "概要",
       "stats": "統計",
@@ -8992,23 +8785,16 @@ const ja = {
     "chooseAvatar": "アバターを選ぼう",
     "selectAvatar": "選択",
     "you": "あなた",
-    "uploadPhoto": "写真をアップロード",
-    "removePhoto": "写真を削除",
-    "imageTooLarge": "画像は2MB以下にしてください",
-    "invalidImageType": "JPG、PNG、WebP、またはGIF画像をアップロードしてください",
     "uploadSuccess": "プロフィール写真を更新しました",
     "uploadError": "画像のアップロードに失敗しました",
-    "photoRemoved": "プロフィール写真を削除しました",
     "removeError": "写真の削除に失敗しました",
     "saved": "プロフィールを保存しました",
     "saveError": "保存に失敗しました",
     "editName": "名前を編集",
-    "chooseEmoji": "絵文字を選択",
     "backToGame": "ゲームに戻る",
     "backToRoom": "ルームに戻る",
     "locked": "ロック中",
     "earnThisAchievement": "プレイを続けてこの実績を解除しましょう",
-    "connectedAccount": "アカウントに接続中",
     "referralReward": "友達を招待",
     "referralDescription": "友達が参加すると報酬がもらえます",
     "referralsCount": "友達",
@@ -9028,10 +8814,7 @@ const ja = {
       "title": "個人記録",
       "longestWord": "最長の単語",
       "highestCombo": "最高コンボ",
-      "fastestWord": "最速の単語",
       "uniqueWords": "ユニークな単語",
-      "bestRanked": "ランク最高得点",
-      "bestCasual": "カジュアル最高得点",
       "share": "共有"
     },
     "level": "レベル",
@@ -9044,7 +8827,6 @@ const ja = {
     "addFriend": "フレンド追加",
     "friends": "フレンド",
     "requestSent": "リクエスト送信済み",
-    "viewPublicProfile": "公開プロフィールを見る",
     "games": "ゲーム"
   },
   "wordMastery": {
@@ -9152,8 +8934,7 @@ const ja = {
     "streak": "連続",
     "guestTeasing": "ログインして{amount}コインを獲得！",
     "signInShort": "ログイン",
-    "notEnough": "コインが足りません",
-    "signInToEarn": "ログインして獲得"
+    "notEnough": "コインが足りません"
   },
   "streak": {
     "protection": "連続記録保護",
@@ -9214,7 +8995,6 @@ const ja = {
     "unlocked": "アンロック済",
     "equipped": "装備中",
     "equip": "装備",
-    "unequip": "外す",
     "category": {
       "avatar": "アバター",
       "badge": "バッジ",
@@ -9298,10 +9078,8 @@ const ja = {
     "equipped": "装備中",
     "locked": "ロック中",
     "equip": "装備",
-    "unequip": "外す",
     "purchase": "購入（{{cost}}ゴールド）",
     "close": "閉じる",
-    "unlockedToast": "✨ 新しいコスメティック解放: {{name}}",
     "unlockedLabel": "新しいコスメティック解放",
     "equipCta": "タップして装備",
     "progress": {
@@ -9459,7 +9237,6 @@ const ja = {
   },
   "ugc": {
     "createBoard": "ボードを作成",
-    "myPacks": "マイパック",
     "nav": {
       "community": "コミュニティ",
       "create": "作成"
@@ -9514,7 +9291,6 @@ const ja = {
       "play": "プレイ",
       "improve": "改善",
       "staffPick": "スタッフおすすめ",
-      "noRating": "まだ評価がありません",
       "personalBest": "自己ベスト",
       "createPack": "ワードパック作成",
       "sortLabel": "並び替え",
@@ -9547,7 +9323,6 @@ const ja = {
       "totalRatings": "総評価数",
       "avgRating": "平均評価",
       "myBoards": "マイボード",
-      "makeYourOwn": "自分のボードを作ってみよう。",
       "tier": {
         "apprentice": "見習い",
         "puzzleMaker": "パズルメイカー",
@@ -9601,20 +9376,16 @@ const ja = {
     "rewards": {
       "boardPlayed": "ボードが遊ばれたよ！",
       "boardRated": "ボードが評価されたよ！",
-      "highScoreBeat": "ボードのハイスコアが更新されたよ！",
       "milestone": "クリエイターのマイルストーン達成！"
     },
     "community": {
       "hero": "コミュニティ工房",
-      "heroSub": "遊ぶ。作る。シェアする。繰り返す。",
       "title": "コミュニティ工房",
       "subtitle": "カスタムワードパズルを遊んで、作って、共有しよう",
       "tabBoards": "ボード",
       "tabPacks": "ワードパック",
       "tabCreators": "クリエイター",
       "searchPlaceholder": "ボードやパックを検索...",
-      "createNew": "作成",
-      "featuredCreator": "注目のクリエイター",
       "statBoards": "ボード",
       "statCreators": "クリエイター",
       "statPlays": "プレイ数"
@@ -9634,12 +9405,10 @@ const ja = {
     "unlockProgress": "解放まで {current}/{required}ゲーム",
     "toGo": "あと",
     "leaderboard": "ランキング",
-    "yourRating": "あなたのレーティング",
     "ratingChange": "レーティング変動",
     "gamesPlayed": "プレイ回数",
     "winRate": "勝率",
     "peakRating": "最高レーティング",
-    "noRatingYet": "ランクマッチで遊ぶとレーティングがつくよ",
     "tiers": {
       "unranked": "未ランク",
       "bronze": "ブロンズ",
@@ -9662,7 +9431,6 @@ const ja = {
     "privacyPolicy": "プライバシーポリシー",
     "backToGame": "ゲームに戻る",
     "lastUpdated": "最終更新日",
-    "lastUpdatedDate": "2026年1月26日",
     "copyright": "© {{year}} LexiClash. All rights reserved.",
     "index": {
       "title": "法的情報",
@@ -9769,16 +9537,13 @@ const ja = {
         "supabase": "Supabase - 認証、データベースストレージ、プロフィール写真ストレージ",
         "logrocket": "LogRocket - 分析、セッション録画、エラー追跡",
         "google": "Google - OAuth認証",
-        "discord": "Discord - OAuth認証",
-        "noSale": "お客様の個人情報を第三者に販売することはありません。"
+        "discord": "Discord - OAuth認証"
       },
       "advertising": {
         "title": "4. サードパーティ広告",
         "intro": "Google AdMobを通じて非パーソナライズ広告を表示しています。LexiClashは子供を含むすべての年齢のプレイヤー向けに設計されているため、広告配信はGoogleの子供向けコンテンツ処理（TFCD）モードで動作しています。",
-        "googleAdmob": "Google AdMob：LexiClashに表示されるすべての広告は非パーソナライズです。子供向けコンテンツ処理タグ（TFCD）を有効にしており、広告のパーソナライゼーション、興味ベースの広告、リマーケティングを防止しています。",
         "cookies": "広告Cookie：TFCDモードでは、Googleはパーソナライズされた広告Cookieを設定しません。広告の頻度制限と集約された広告レポートのみに限定されたCookieが使用される場合があります。",
         "personalization": "広告のパーソナライゼーションなし：閲覧履歴、興味、人口統計プロファイルに基づいて広告がパーソナライズされることはありません。すべてのユーザーに同じコンテキスト型の非ターゲット広告が表示されます。",
-        "thirdPartyAccess": "限定的なデータアクセス：子供向けコンテンツ処理の下、広告パートナーは広告パフォーマンスレポートのための集約された非識別データのみを受け取ります。",
         "optOut": "Google広告設定（https://www.google.com/settings/ads）にアクセスして、パーソナライズド広告をオプトアウトできます。また、https://www.aboutads.info/choices にアクセスして、サードパーティベンダーの広告Cookieをオプトアウトすることもできます。",
         "learnMore": "Googleが子供向けコンテンツをどのように扱うかについての詳細は、https://policies.google.com/technologies/partner-sitesをご覧ください"
       },
@@ -9789,18 +9554,12 @@ const ja = {
           "title": "広告の仕組み",
           "cookies": "Googleを含むサードパーティベンダーは、このサイトおよび他のウェブサイトへの過去の訪問に基づいてCookieを使用して広告を配信します",
           "control": "子供向けコンテンツ処理（TFCD）がデフォルトで有効になっており、広告のパーソナライゼーションがないことを保証します",
-          "noSale": "お客様の個人データを広告主に販売することは絶対にありません",
-          "revenue": "広告収入は、LexiClashを無料で提供し続けるのに役立っています",
-          "thirdParty": "Googleは、広告配信、フリークエンシーキャップ、集約レポートのために、デバイス固有の情報（デバイスの種類、オペレーティングシステム、ブラウザなど）およびIPベースの位置データを収集する場合があります"
+          "revenue": "広告収入は、LexiClashを無料で提供し続けるのに役立っています"
         },
         "yourChoices": {
           "title": "お客様の選択",
           "intro": "LexiClashの広告を制御するためのいくつかのオプションがあります：",
-          "optOut": "Google広告設定にアクセスして、パーソナライズド広告をオプトアウトできます",
-          "googlePrivacy": "Googleのプライバシー慣行を確認",
-          "partnerPolicy": "AdMobパートナーポリシーについて学ぶ",
-          "browserCookies": "ブラウザの設定からCookieを管理または削除できます。Cookieを無効にすると、サイトの機能に影響する場合があります。",
-          "aboutAds": "以下にアクセスして、サードパーティベンダーの広告Cookieをオプトアウトすることもできます"
+          "optOut": "Google広告設定にアクセスして、パーソナライズド広告をオプトアウトできます"
         },
         "important": {
           "title": "重要：",
@@ -9859,8 +9618,7 @@ const ja = {
         },
         "advertising": {
           "title": "広告Cookie",
-          "admob": "Google AdMob — ゲームを支援するための広告を配信します。子供向けコンテンツ（TFCD）モードでは、パーソナライズされた広告Cookieは設定されません",
-          "tfcd": "広告頻度の制限と集計レポートのみに限定されたCookieが使用される場合があります — クロスサイトトラッキングはありません"
+          "admob": "Google AdMob — ゲームを支援するための広告を配信します。子供向けコンテンツ（TFCD）モードでは、パーソナライズされた広告Cookieは設定されません"
         }
       },
       "thirdPartyCookies": {
@@ -9874,8 +9632,7 @@ const ja = {
         "intro": "Cookieを制御するためのいくつかのオプションがあります：",
         "browser": "ブラウザ設定 — ほとんどのブラウザでは、設定メニューからCookieをブロックまたは削除できます",
         "banner": "同意バナー — 初回訪問時に、Cookie同意バナーで必須でないCookieを承認または拒否できます",
-        "optOut": "Google広告設定にアクセスして、パーソナライズド広告をオプトアウトできます",
-        "googlePrivacy": "Googleのデータ慣行の詳細"
+        "optOut": "Google広告設定にアクセスして、パーソナライズド広告をオプトアウトできます"
       },
       "consent": {
         "title": "5. Cookieの同意",
@@ -10157,11 +9914,9 @@ const ja = {
   "growth": {
     "dayStreak": "日連続",
     "daysAway": "日後",
-    "winsAway": "勝利まで",
     "nextTier": "次のティア",
     "newBest": "新記録！",
-    "newPersonalBest": "新しい自己ベスト！",
-    "streakUnlocked": "連勝スタート！"
+    "newPersonalBest": "新しい自己ベスト！"
   },
   "wordFeedback": {
     "invalid": "無効な単語です",
@@ -10190,12 +9945,9 @@ const ja = {
     "witty6": "「{word}」は天才か狂気か？",
     "witty7": "{player}が本当の言葉だと断言！",
     "witty8": "辞書委員会が「{word}」へのあなたの判定を待っています",
-    "helpBuildDictionary": "辞書作りを手伝って！",
-    "validateWordsDescription": "単語に投票してゲーム辞書を改善しよう。",
     "startVoting": "今すぐ投票"
   },
   "footer": {
-    "aboutGame": "ゲームについて",
     "leaderboard": "ランキング",
     "contact": "お問い合わせ",
     "interactiveTutorial": "遊んで学ぶチュートリアル",
@@ -10215,9 +9967,6 @@ const ja = {
     "aiInfo": "AI向け情報",
     "forTeachers": "先生向け",
     "educationHub": "教育ハブ",
-    "vocabularyGames": "語彙ゲーム",
-    "gamesForTeachers": "先生のための単語ゲーム",
-    "eslWordGames": "英語単語ゲーム",
     "forSchools": "学校向け",
     "androidApp": "Androidアプリ"
   },
@@ -10297,7 +10046,6 @@ const ja = {
         "vsBot": "ボット対戦",
         "untimed": "時間制限なし"
       },
-      "todaysPuzzle": "今日のパズル",
       "groupTogether": "みんなで遊ぶ",
       "groupSolo": "ひとりで遊ぶ",
       "groupThink": "のんびり考える",
@@ -10307,9 +10055,6 @@ const ja = {
       "adventureContinueTitle": "冒険の続きから",
       "adventureContinueCta": "つづける",
       "adventureRunProgress": "ワールド{world}・ノード{step}/{total}",
-      "wheelWord": "ことばあそび",
-      "puzzleNo": "パズル #{n}",
-      "resetsIn": "{time}でリセット",
       "dayStreak": "{n}日連続",
       "modes": "モード",
       "languages": "言語",
@@ -10324,20 +10069,12 @@ const ja = {
     "teaser": {
       "signInToUnlock": "サインインして解除",
       "rivalTitle": "今週のライバル",
-      "rivalSubtitle": "ライバルに勝って週間1位を狙おう",
       "streakTitle": "デイリーストリーク",
-      "streakSubtitle": "毎日炎を絶やさずに",
-      "vaultTitle": "コインの金庫",
-      "vaultSubtitle": "コインを貯めて報酬を解除"
+      "vaultTitle": "コインの金庫"
     },
     "playingNow": "プレイ中",
-    "moreGameModes": "他のゲームモード",
     "singlePlayer": "クイックプレイ",
     "singlePlayerDesc": "すぐにプレイ開始",
-    "badgeBots": "ボット",
-    "badgeChallenges": "チャレンジ",
-    "badgeRooms": "ルーム",
-    "badgeHost": "ホスト",
     "badge": {
       "new": "新作",
       "beta": "ベータ版",
@@ -10347,9 +10084,7 @@ const ja = {
     "multiplayer": "マルチプレイヤー",
     "multiplayerDesc": "リアルタイムで友達と対戦",
     "sectionMultiplayerTitle": "対戦",
-    "sectionMultiplayerSubtitle": "リアルプレイヤーと即バトル",
     "sectionSoloTitle": "ひとり",
-    "sectionSoloSubtitle": "鍛えて、伸ばして、自己ベスト更新",
     "arena": "マルチプレイヤー",
     "arenaDesc": "ソロでもフレンドとでも",
     "offlineLocked": "インターネットが必要",
@@ -10357,8 +10092,6 @@ const ja = {
     "quickPlayDesc": "すぐ開始。ランダムモード",
     "practice": "練習",
     "practiceDesc": "プレッシャーなし、言葉だけ",
-    "practiceFirstToUnlock": "練習を完了して解除",
-    "playGamesToUnlock": "{count}ゲームをプレイして解除",
     "brainTraining": "脳トレーニング",
     "brainTrainingDesc": "脳の成長を記録",
     "adventureMode": "アドベンチャー",
@@ -10375,7 +10108,6 @@ const ja = {
     "wordForgeModeBadge": "NEW",
     "wordVaultMode": "ワードヴォルト",
     "wordVaultModeDesc": "ストーリー仕立てのソロキャンペーン",
-    "partyMode": "パーティーゲーム",
     "partyModeDesc": "大画面で Caption / Pixel / Shadow Clash",
     "wordAlchemyMode": "ワードアルケミー",
     "wordAlchemyModeDesc": "1つの単語を次の単語へ変えよう",
@@ -10384,42 +10116,19 @@ const ja = {
     "dailyChallenge": "デイリーチャレンジ",
     "education": "教育",
     "educationDesc": "教師と生徒向け",
-    "educationBadge": "教師向け",
     "signInToUnlock": "ログインして解除",
     "openRooms": "部屋が開放中",
-    "playersLive": "プレイ中",
     "tutorial": "チュートリアル",
     "personalBest": "自己ベスト",
     "shareModalTitle": "友達を招待してXPを獲得",
-    "shareGuestNudge": "サインインして個人リンクを取得しXPを獲得しよう",
-    "shareXpReward": "参加したら+100 XP獲得！",
     "shareTitle": "友達を招待してXPを獲得",
-    "shareSubtitle": "参加1人につき100 XP",
-    "shareSubtitleGuest": "友達と遊ぼう",
     "shareButton": "シェア",
-    "shareTextAuth": "LexiClashで一緒に遊ぼう！私の招待コードを使ってね: {code}",
-    "shareTextGuest": "LexiClashで対戦しよう。どっちが強いか勝負だ。",
     "shareNativeTitle": "LexiClashに参加",
     "letsPlay": "さあ、遊ぼう！",
     "duration": "{time}分",
     "difficultyEasy": "かんたん",
     "difficultyMedium": "ふつう",
     "difficultyHard": "むずかしい",
-    "solvedPercent": "今日クリアできたのは{percent}%だけ",
-    "liveActivity": "ライブゲームアクティビティ",
-    "tickerLive": "ライブ",
-    "tickerWon": "勝利",
-    "tickerDaily": "デイリー",
-    "tickerHunt": "ハント",
-    "tickerBlast": "ブラスト",
-    "tickerWord": "ワード",
-    "tickerStreak": "連勝",
-    "tickerScored": "{count}語で{score}ポイント獲得",
-    "tickerFoundWord": "「{word}」を発見 ({score}ポイント)",
-    "tickerScoredPts": "{score}ポイント獲得",
-    "tickerCracked": "{tries}回で単語を解読",
-    "tickerCleared": "{combo}xコンボで{tiles}タイルをクリア",
-    "tickerFoundLong": "「{word}」を発見 ({length}文字!)",
     "tickerFun1": "ワード筋をウォームアップ中",
     "tickerFun2": "隠れた宝石を発見",
     "tickerFun3": "絶好調",
@@ -10437,9 +10146,6 @@ const ja = {
     "careerPoints": "キャリアポイント",
     "wordHuntMode": "ワードハント",
     "wordHuntModeDesc": "ターゲットワードをできるだけ早く見つけよう。毎日新しいパズル",
-    "communityBoards": "コミュニティボード",
-    "viewAllBoards": "すべて表示 →",
-    "createYourBoard": "自分だけのボードを作ろう",
     "createBoardDesc": "パズルをデザインして世界中にシェア",
     "seo": {
       "stepLabel": "ステップ",
@@ -10457,29 +10163,15 @@ const ja = {
       "feature4Desc": "英語、ヘブライ語、スウェーデン語、日本語、スペイン語、ロシア語でプレイ。いつでも切り替えて、言語を超えて友達に挑戦。",
       "feature4TitleShort": "ブラストモード",
       "modeTagMultiplayer": "2〜50人対戦",
-      "modeTagDaily": "毎日新しいパズル",
-      "modeTagAdventure": "70レベル",
-      "modeTagBlast": "連鎖反応",
       "feature5Title": "コミュニティボード",
-      "modeTagCommunity": "プレイヤー作成パズル",
-      "highlightMobile": "あらゆるデバイス・ブラウザ対応",
-      "highlightAges": "6歳以上",
-      "highlightEdu": "教室でも活用",
-      "highlightNoSignup": "登録不要",
       "howToPlayTitle": "遊び方",
       "step1": "ゲームルームを作成または参加",
       "step2": "隣接する文字をスワイプして単語を作成",
       "step3": "コンボを構築してボーナスポイント獲得",
       "step4": "最高得点を取って勝とう！",
       "blogTitle": "ブログから",
-      "viewAllPosts": "すべての記事を見る →",
       "whoCanPlayTitle": "誰でも遊べる？",
-      "whoCanPlayContent": "LexiClashは誰でも楽しめます。気軽に息抜きしたいカジュアルプレイヤーから、リーダーボードの上位を目指す競技志向のワードゲーム愛好家まで。ブラウザがあればどんなデバイスでもプレイ可能：スマートフォン、タブレット、ノートPC、デスクトップ。ダウンロード不要、登録なしですぐに始められます。6歳以上のお子様も安心して楽しめる子供向け安全機能を搭載。語彙力を伸ばしたい学生、教室でワードバトルを開催する先生、パーティーゲームを探している友達グループなど、LexiClashはあなたのペースに合わせます。",
       "gameModesTitle": "ゲームモード紹介",
-      "gameModesMultiplayer": "マルチプレイヤールーム：プライベートルームを作成してコードを最大50人の友達とシェア。全員が同じ文字グリッドを見て、制限時間内に単語を見つける競争をします。最高得点のプレイヤーが勝利。パーティー、教室、リモートチームビルディングに最適。",
-      "gameModesSingle": "ソロプレイ vs ボット：様々な難易度のAI対戦相手と単語探しスキルを練習。自己ベストを更新し、実績を獲得し、ライブ対戦のプレッシャーなしで戦略を磨きましょう。",
-      "gameModesDaily": "デイリーチャレンジ：毎日新しいパズル、世界中の全プレイヤーに同じ問題。クリアしてストリークを維持し、グローバルコミュニティとスコアを比較。結果を友達にシェアできます。",
-      "gameModesAdventure": "アドベンチャーモード：10のテーマワールドを70ステージで冒険。ワールドごとに、盤面を隠す霧や解除が必要な爆弾などの新ルールが加わります。ワードパワーでボスを倒し、進むにつれて新しいワールドを解放しましょう。",
       "educationTitle": "学習のために設計",
       "educationContent": "ワードゲームは語彙力を高め、スペルを改善する最も効果的な方法の一つです。AIMS Neuroscienceに掲載された研究によると、ワードパズルは言語処理、ワーキングメモリ、実行機能を担う領域を含む複数の脳領域を同時に活性化させます。LexiClashは6言語でのゲームプレイを提供することでさらに一歩進んでおり、語学学習者にとって実用的なツールとなっています。3大陸の教室で教師がLexiClashを使って語彙練習を楽しいものにしています。マルチプレイヤー形式が健全な競争を生み出し、生徒が自然に語彙知識を広げる動機付けとなります。",
       "faqTitle": "よくある質問",
@@ -10503,8 +10195,6 @@ const ja = {
       }
     },
     "firstTimer": {
-      "exploreModes": "モードを見てみる",
-      "playFirst": "最初のゲームをプレイ",
       "playFirstDesc": "できるだけ多くの単語を見つけよう"
     }
   },
@@ -10890,36 +10580,22 @@ const ja = {
   "practiceSwipe": {
     "back": "← 練習",
     "instruction": "なぞって{goal}個の単語を作ろう。",
-    "instructionWordHunt": "隠された{goal}個の単語を見つけよう。",
     "done": "やった、全部見つけた！",
     "continue": "練習に戻る",
     "newBoard": "新しい盤",
     "progress": "{found}/{goal}語",
     "greet": "文字をなぞって！",
-    "greetWordHunt": "隠れた単語を狩ろう！",
     "celebrate1": "いいね！",
     "celebrate2": "やるじゃん！",
     "celebrate3": "ドーン！",
     "celebrate4": "燃えてる！",
-    "huntSlot": "{length}文字",
-    "wheelGreet": "ライムの文字を使って！",
-    "wheelShuffle": "シャッフル",
-    "wheelClear": "クリア",
     "playAgain": "もう一度プレイ",
-    "tryAnother": "他のモードを試す",
     "complete": {
       "title": "やったね！",
-      "subtitleClassic": "本物の言葉の魔法使いだ。",
-      "subtitleWordHunt": "鋭い目！隠れた言葉をすべて見つけた。",
-      "subtitleWheelRush": "ホイールさばきが滑らか。",
       "praise1": "信じられない！",
       "praise2": "言葉の伝説！",
       "praise3": "天才的！",
-      "praise4": "簡単そうに見せるね。",
-      "statsWords": "言葉",
-      "statsLongest": "最長",
-      "statsLetters": "文字",
-      "noLongest": "—"
+      "praise4": "簡単そうに見せるね。"
     }
   },
   "practiceWelcome": {
@@ -10928,27 +10604,16 @@ const ja = {
     "cta": "始めよう！"
   },
   "wizard": {
-    "selectMode": "ゲームモードを選択",
-    "chooseDifficulty": "難易度を選択",
-    "reviewSettings": "確認してスタート",
-    "stepMode": "モード",
-    "stepDifficulty": "難易度",
-    "stepSettings": "設定",
-    "stepStart": "スタート",
     "stepOf": "ステップ {current} / {total}",
     "gameSettings": "ゲーム設定"
   },
   "challenge": {
-    "yourRecord": "あなたの記録",
     "noRecord": "まだ記録なし",
     "newRecord": "新記録！",
     "tied": "同点！",
-    "recordToBeat": "目標記録",
     "toGo": "あと",
-    "settingFirst": "初記録を樹立中！",
     "allTimeRecord": "歴代最高記録",
     "firstRecord": "初記録！",
-    "shortOf": "記録まであと",
     "settingRecord": "新記録樹立中！",
     "aheadOfRecord": "記録を上回り",
     "behindRecord": "記録を下回り",
@@ -10983,9 +10648,6 @@ const ja = {
     "acceptShort": "承認",
     "sendNewChallenge": "新しい挑戦を送る",
     "addFriendToChallengeBack": "友達に追加すると挑戦し返せます",
-    "challengeBack": "挑戦し返す",
-    "addFriendToChallenge": "友達に追加して挑戦し返す",
-    "acceptFriendToChallenge": "友達リクエストを承認",
     "friendRequestSent": "友達リクエストを送信しました",
     "challengeBackAfterFriends": "{{name}}と友達になると、挑戦し返せます。",
     "challengeBackFailed": "できませんでした。もう一度お試しください。",
@@ -11001,7 +10663,6 @@ const ja = {
   "accept": "承諾",
   "availableOpponents": "対戦可能な相手",
   "cancel": "キャンセル",
-  "challengeAction": "挑戦する",
   "challengedYou": "{{name}}が挑戦してきた！",
   "challengeFrom": "{{name}}からの挑戦",
   "challengePlayer": "{{name}}に挑戦",
@@ -11024,7 +10685,6 @@ const ja = {
   "realTime": "リアルタイム",
   "turnBasedDesc": "自分のペースでプレイ",
   "realTimeDesc": "ライブで対戦",
-  "waitingForStart": "対戦相手を待っています...",
   "timeRemaining": "残り時間",
   "yourScore": "あなたのスコア",
   "opponentScore": "相手のスコア",
@@ -11037,18 +10697,12 @@ const ja = {
   "opponentDisconnected": "相手が切断されました",
   "autoForfeitMessage": "相手が再接続しなければ自動的に勝利します",
   "reconnecting": "再接続中...",
-  "opponentReconnected": "相手が再接続しました",
-  "waitingReconnect": "再接続を待っています",
   "secondsLeft": "秒残り",
   "forfeit": "棄権",
   "forfeitTitle": "デュエルを棄権しますか？",
   "forfeitDescription": "このデュエルに負けとなり、相手が勝利します。この操作は取り消せません。",
   "forfeitConfirm": "はい、棄権します",
   "forfeitCancel": "キャンセル",
-  "wonByForfeit": "棄権勝ち",
-  "lostByForfeit": "棄権負け",
-  "realtimeDuel": "リアルタイムデュエル",
-  "duelComplete": "デュエル完了！",
   "rules": {
     "pageTitle": "LexiClash: リアルタイム単語バトル",
     "gameModes": "ゲームモード",
@@ -11076,7 +10730,6 @@ const ja = {
   },
   "social": {
     "playersOnline": "オンラインプレイヤー",
-    "gamesNow": "進行中のゲーム",
     "games": "ゲーム",
     "newRecord": "新記録！",
     "online": "オンライン"
@@ -11114,6 +10767,8 @@ const ja = {
       "fullRecapSummary": "順位、いちばん珍しかった単語、コイン、そして誰に勝ったか",
       "trailCount": "今日 {n}/{total}",
       "heroStreak": "{n}日連続",
+      "guestAskTitle": "今日のプレイを連続記録に",
+      "guestAskBody": "無料アカウントを作れば、どの端末でも記録が続きます。",
       "heroScore": "スコア",
       "heroDaily": "デイリー",
       "signup": {
@@ -11509,6 +11164,9 @@ const ja = {
 "newcomerTip": "初めての方は{mode}から始めましょう。約2分で遊べます。",
 "dismissTip": "OK",
 "bonusTag": "ボーナス",
+"newTag": "新着",
+"blast3d": { "title": "ブラスト3D", "desc": "単語をなぞってタワーを爆破、2体のボスを倒そう" },
+"moreToday": { "title": "今日のほかのゲーム", "line": "挑戦は1回ずつ。今日のクリアには必要ありません。" },
 "play": "プレイ",
 "timed": "制限時間あり",
 "noTimer": "時間制限なし",
@@ -12224,14 +11882,11 @@ const ja = {
     "succeeded": {
       "title": "いいね！",
       "message": "ウォームアップ完了？本番いこう。",
-      "ctaSinglePlayer": "もっと遊ぶ",
-      "ctaMultiplayer": "友達とバトル",
       "subtext": "その調子でマルチへ 🔥"
     },
     "struggled": {
       "title": "ファイト！",
-      "message": "毎回のプレイで上達するよ。練習あるのみ！",
-      "ctaSinglePlayer": "もう少し練習"
+      "message": "毎回のプレイで上達するよ。練習あるのみ！"
     },
     "dismiss": "また今度"
   },
@@ -12468,13 +12123,9 @@ const ja = {
   "reveal": {
     "revealWord": "表示",
     "finding": "検索中...",
-    "noWordsLeft": "表示する5文字以上の単語がありません",
-    "notEnoughCoins": "{cost}コインが必要です（現在{balance}）",
-    "gameNotActive": "まずゲームを始めよう。",
     "coins": "コイン",
     "base": "基本",
     "usedForReveals": "コインを使って、シングルプレイヤーゲームで単語を表示できます。",
-    "revealFree": "無料で見る",
     "revealCost": "見る（{cost}コイン）"
   },
   "accessibility": {
@@ -12507,9 +12158,7 @@ const ja = {
       "description": "画面の揺れや激しいエフェクトをオフにして穏やかに"
     },
     "skipLinks": {
-      "skipToMain": "メインコンテンツへスキップ",
-      "skipToNav": "ナビゲーションへスキップ",
-      "skipToSearch": "検索へスキップ"
+      "skipToMain": "メインコンテンツへスキップ"
     }
   },
   "peerValidation": {
@@ -12518,11 +12167,7 @@ const ja = {
     "valid": "有効",
     "invalid": "無効",
     "voteRecorded": "投票完了！",
-    "yourWordRejected": "あなたの単語は却下されました",
     "wordRejected": "単語却下",
-    "communityRejected": "コミュニティがこの単語を無効と判断しました。",
-    "pointsLost": "失ったポイント",
-    "wasRejected": "が却下されました",
     "invalidVotes": "無効",
     "validVotes": "有効"
   },
@@ -12614,8 +12259,7 @@ const ja = {
     "ariaLabel": "送信する単語を入力",
     "submit": "単語を送信",
     "hint": "文字を入力して単語を探す · Enterで送信 · Escでクリア",
-    "doubleClick": "2×クリック",
-    "releaseToSubmit": "離して送信"
+    "doubleClick": "2×クリック"
   },
   "keyboardLanguageMismatch": "ボードの言語に合わせて{language}キーボードに切り替えてください",
   "enterKeyHint": {
@@ -12642,11 +12286,8 @@ const ja = {
       "enabledDesc": "毎朝チャレンジを思い出させてくれる",
       "time": "リマインド時間",
       "timeDesc": "新鮮なパズルで起こす時間",
-      "permissionRequired": "許可が必要です",
-      "permissionDenied": "通知がブロックされています",
       "permissionDeniedDesc": "リマインダーを受け取るには、端末設定で通知を有効にしてください",
       "openSettings": "設定を開く",
-      "enableButton": "リマインダーをオンにする",
       "saved": "リマインダー設定完了！"
     },
     "daily": {
@@ -12712,7 +12353,6 @@ const ja = {
     "browserInfo": "ブラウザ",
     "currentPage": "ページ",
     "userId": "プレイヤーID",
-    "sessionRecorded": "セッション録画添付済み",
     "minLengthHint": "もう少し詳しく書いてね。最低10文字でお願い。",
     "rewardEarned": "ありがとう！+{xp} XPを獲得しました 🎉",
     "fabLabel": "フィードバックを送る",
@@ -12768,12 +12408,9 @@ const ja = {
     "loading": "脳をウォームアップ中...",
     "insights": {
       "title": "今週の記憶力",
-      "memoryUp": "記憶力が先週より{pct}%アップ",
       "wordsUp": "1ラウンドあたり先週より{n}単語多く思い出せています",
-      "firstWeek": "最初の週を記録！来週またプレイして成長を確認しましょう。",
       "comeback": "先週より少し下がりました。1ラウンドで取り戻せます。",
-      "steady": "安定しています。連続記録を続けましょう。",
-      "memoryScore": "記憶スコア：{score}"
+      "steady": "安定しています。連続記録を続けましょう。"
     },
     "nav": {
       "profile": "プロフィール",
@@ -12809,15 +12446,9 @@ const ja = {
     },
     "welcomeBack": {
       "title": "おかえり！",
-      "longTime": "久しぶり！脳が待ってたよ。",
-      "twoWeeks": "会えてうれしい！続きからいこう。",
-      "fewDays": "また来てくれた！上を目指そう？",
       "currentScore": "今",
       "personalBest": "ベスト",
       "bestStreak": "最高連続",
-      "rebuildStreak": "連続記録を取り戻そう！",
-      "keepGrowing": "脳を鍛え続けよう！",
-      "reachTier": "また{tier}ティアに到達できる？",
       "beatBest": "ベストは{score}。超えられる？",
       "daysAway": "最後のゲームから{days}日"
     },
@@ -12827,25 +12458,11 @@ const ja = {
       "continue": "トレーニングを続ける",
       "message": "{tier}ティアに到達！"
     },
-    "unlock": {
-      "newDrillUnlocked": "新しいドリル解放!",
-      "nowAvailable": "が使えるようになりました。",
-      "gameLeft": "ゲーム残り",
-      "gamesLeft": "ゲーム残り"
-    },
     "quickDrills": "クイックドリル",
-    "cognitiveProfile": "認知プロフィール",
-    "scientificTips": "知ってた？",
     "learnMore": "詳細",
-    "radarChart": "認知レーダー",
     "currentScores": "現在のスコア",
-    "activitiesAnalyzed": "アクティビティ",
     "toNextTier": "まで",
-    "pointsToGo": "pt差",
-    "maxTierReached": "最高ランク!",
     "newBadge": "新着!",
-    "firstGameComplete": "認知ベースライン確立！",
-    "baselineEstablished": "認知プロフィールの準備ができました。もっとゲームをプレイして改善を追跡しましょう。",
     "overallScore": "総合スコア",
     "playAgain": "もう一度",
     "briefing": {
@@ -13026,9 +12643,7 @@ const ja = {
       "brainScore": "ブレインスコア",
       "tier": "ティア",
       "gamesPlayed": "プレイ回数",
-      "games": "ゲーム",
-      "trainYourBrain": "脳をトレーニング",
-      "shareYourScore": "スコアをシェア"
+      "games": "ゲーム"
     },
     "empty": {
       "title": "トレーニング開始！",
@@ -13043,15 +12658,11 @@ const ja = {
       "title": "進捗を追跡",
       "description": "サインインすると、言葉探しの実力がどう変わったか記録できるよ。"
     },
-    "progressHistory": "進捗履歴",
     "startTracking": "記録開始",
     "historyEmptyDesc": "ゲームやドリルをプレイして、ブレインスコアの推移を追跡しよう",
-    "daysTracked": "日数",
     "currentScore": "現在",
-    "peakScore": "最高",
     "gamesPlayed": "ゲーム",
     "drillsCompleted": "ドリル",
-    "playMoreForTrends": "トレンドを見るにはあと{count}ゲーム",
     "tiers": {
       "novice": "初心者",
       "apprentice": "見習い",
@@ -13072,7 +12683,6 @@ const ja = {
       "source4": "NIHメタ分析",
       "source5": "National Geographic"
     },
-    "researchBacked": "研究に基づく",
     "sourceLabel": "出典"
   },
   "levelUp": {
@@ -13687,17 +13297,7 @@ const ja = {
       "title": "インサイト",
       "allTime": "1年",
       "gamesToday": "今日のゲーム",
-      "vsYesterday": "昨日と比較",
-      "vsYesterdayNew": "昨日 0 と比較",
-      "bestDayEver": "最高の日",
-      "fastestGrowing": "最も成長しているモード",
       "thisWeek": "今週",
-      "byDayOfWeek": "最も忙しい日",
-      "isPeakDay": "がピークの日です",
-      "byHour": "最も忙しい時間（UTC）",
-      "isPeakHour": "がピークの時間です",
-      "crossPlay": "Xをプレイするプレイヤーも、Yをプレイします",
-      "noShowRate": "参加したがスコアなし",
       "noShowHint": "0ポイント＆0単語で記録されたゲームの割合 — 参加したがプレイしなかったプレイヤー。",
       "wordQuality": "言語別の単語品質",
       "wordQualityHint": "却下 vs 承認された単語提案（30日間）。却下率が高いと、その言語の辞書ギャップを示しています。",
@@ -13707,13 +13307,11 @@ const ja = {
         "mon": "月曜日",
         "tue": "火曜日",
         "wed": "水曜日",
-        "thu": "木曜日",
         "fri": "金曜日",
         "sat": "土曜日"
       }
     },
     "totalGames": "合計",
-    "landingCardOrder": "ランディングカード順",
     "noData": "データなし",
     "dashboard": "管理ダッシュボード",
     "accessRequired": "管理者アクセスが必要です",
@@ -14227,7 +13825,6 @@ const ja = {
     "kpi": {
       "registered": "登録ユーザー",
       "guests": "ゲスト",
-      "testExcluded": "テストアカウント除外",
       "totalGames": "総ゲーム数",
       "growthTitle": "登録ユーザー数の推移",
       "growthNote": "実際の登録のみ。ゲストとテストアカウントは含みません。",
@@ -14405,18 +14002,13 @@ const ja = {
     },
     "content": {
       "pendingWords": "レビュー待ち",
-      "approvedWords": "承認済み",
-      "topReported": "報告の多い単語（辞書のギャップ）",
-      "noReports": "報告された単語はありません"
+      "approvedWords": "承認済み"
     },
     "milogWords": {
       "title": "Milog辞書エンリッチメント",
       "subtitle": "milog.co.ilで検証されたヘブライ語単語"
     },
     "sendTitle": "通知を送信",
-    "selectPlayers": "受信者を選択",
-    "chooseType": "タイプを選択",
-    "writeMessage": "メッセージを入力",
     "preview": "プレビュー",
     "send": "送信",
     "sending": "送信中...",
@@ -14450,36 +14042,23 @@ const ja = {
     "customLine": "あなたへの特別なメッセージです",
     "claimError": "ギフトの受け取りに失敗しました。もう一度お試しください。",
     "badge": "バッジ",
-    "newTotal": "新しい合計",
-    "currentBalance": "現在"
+    "newTotal": "新しい合計"
   },
   "adminGifts": {
     "title": "プレイヤーギフト",
     "sendGift": "ギフトを送る",
-    "selectPlayers": "プレイヤーを選択",
-    "chooseTemplate": "テンプレートを選択",
-    "writeMessage": "メッセージを書く",
-    "setRewards": "報酬を設定",
     "preview": "プレビュー＆送信",
     "send": "ギフトを送る",
     "sending": "送信中...",
     "sent": "ギフトを送信しました！",
     "history": "ギフト履歴",
     "searchPlayers": "プレイヤーを検索...",
-    "noPlayersSelected": "プレイヤーが選択されていません",
-    "selectAtLeast": "少なくとも1人のプレイヤーを選択してください",
-    "playerSelected": "人のプレイヤーを選択",
-    "playersSelected": "人のプレイヤーを選択",
     "messageTitle": "メッセージタイトル",
     "messageTitlePlaceholder": "タイトルを入力してください",
     "messageBody": "メッセージ",
     "messageBodyPlaceholder": "メッセージを書く...",
     "xpAmount": "XP量",
     "coinAmount": "コイン量",
-    "rewardPresets": "クイックプリセット",
-    "presetSmall": "小",
-    "presetMedium": "中",
-    "presetLarge": "大",
     "template": {
       "topPlayer": "トッププレイヤー認定",
       "topPlayerDesc": "プレイヤーの優れたパフォーマンスを称える",
@@ -14491,9 +14070,6 @@ const ja = {
       "customDesc": "自由にメッセージを書く"
     },
     "previewTitle": "ギフトのプレビュー",
-    "previewRecipients": "受信者",
-    "previewRewards": "報酬",
-    "confirmSend": "確認して送信",
     "sendSuccess": "ギフトを送信しました",
     "sendError": "ギフトの送信に失敗しました。もう一度お試しください。",
     "step": "ステップ",
@@ -14588,7 +14164,6 @@ const ja = {
     },
     "bossLabel": "ボス",
     "loading": "アドベンチャーを読み込み中...",
-    "levelLocked": "レベル{level}：ロック中",
     "bossLevel": "ボスレベル{level}",
     "playLevel": "レベル{level}：{stars}/{maxStars}スター",
     "unlockRequirement": "レベル{level}をクリア",
@@ -14669,9 +14244,7 @@ const ja = {
         "star1": "レベルクリア!",
         "star2": "素晴らしい!",
         "star3": "完璧!"
-      },
-      "tapToDismiss": "タップして閉じる",
-      "tapToSpeedUp": "タップして早送り"
+      }
     },
     "bosses": {
       "fightBoss": "ボスと戦う",
@@ -15115,7 +14688,6 @@ const ja = {
         "w10": "星々の間の道を示す地図"
       }
     },
-    "chapterComplete": "第{{chapter}}章クリア！",
     "lvl": "LV",
     "leaveGame": "ゲームを抜ける"
   },
@@ -15948,10 +15520,6 @@ const ja = {
       "tryAgain": "もう一度",
       "myLessons": "マイレッスン"
     },
-    "hub": {
-      "playZone": "プレイ",
-      "learnZone": "学ぶ"
-    },
     "assignments": {
       "dueInHours": "残り{hours}時間",
       "dueInMinutes": "残り{minutes}分",
@@ -15994,7 +15562,6 @@ const ja = {
     "playWithClass": {
       "title": "クラスと遊ぶ",
       "joinNow": "今すぐ参加",
-      "noActiveGame": "クラスメートとゲームを始めよう",
       "playerCount": "{{count}}人がプレイ中",
       "teacherStarted": "{{teacher}}がゲームを開始しました"
     },
@@ -16012,19 +15579,11 @@ const ja = {
       "leaderboard": "クラスリーダーボード",
       "viewAll": "すべて表示",
       "achievements": "実績",
-      "classroomActivity": "クラス活動",
-      "quickPractice": "クイック練習",
-      "randomLesson": "ランダムレッスン",
-      "quickDuel": "クイック決闘",
       "challengeClassmate": "クラスメイトに挑戦",
       "soloPractice": "ソロ練習",
       "soloPracticeDesc": "いつでも練習できます",
-      "streakCalendar": "連続記録",
       "activity": {
-        "wonDuel": "決闘に勝利",
-        "unlockedAchievement": "実績解除",
-        "noActivity": "アクティビティなし",
-        "errorLoading": "読み込みエラー"
+        "noActivity": "アクティビティなし"
       },
       "leaderboardOff": "先生がクラスのランキングをオフにしました。XP・レベル・バッジは毎回のゲームでちゃんと増えます。"
     },
@@ -16037,7 +15596,6 @@ const ja = {
       "continue": "続ける",
       "practice": "練習",
       "review": "復習",
-      "playGame": "ゲームで遊ぶ",
       "playGameHint": "この語彙でマルチプレイヤーゲームを練習",
       "wordsAtYourLevel": "あなたのレベルは{{mine}}語 · レッスン全体は{{total}}語",
       "assignment": {
@@ -16059,7 +15617,6 @@ const ja = {
     "practice": {
       "title": "練習モード",
       "definition": "意味",
-      "yourAnswer": "あなたの回答",
       "submit": "送信",
       "next": "次の単語",
       "correct": "正解！",
@@ -16067,21 +15624,15 @@ const ja = {
       "hint": "ヒント",
       "skip": "スキップ",
       "settings": "練習設定",
-      "settingsDescription": "練習体験をカスタマイズ",
       "autoAdvance": "次の単語へ自動移動",
-      "correctTiming": "正解時の遅延",
-      "incorrectTiming": "不正解時の遅延",
-      "requireTypeCorrect": "正解を入力して続行",
       "correctAnswer": "正解",
-      "typeCorrectAnswer": "続けるには正解を入力してください",
       "tryAgain": "もう一度やってみて",
       "nextIn": "{{seconds}}秒後に次へ",
       "continue": "続ける",
       "streakMilestone": "絶好調！{{count}}連続正解！",
       "complete": {
         "title": "レッスン完了！",
-        "subtitle": "全単語を習得しました",
-        "backToLessons": "レッスンに戻る"
+        "subtitle": "全単語を習得しました"
       },
       "progress": {
         "wordsLeft": "残り{{count}}単語",
@@ -16092,15 +15643,11 @@ const ja = {
       "sessions": "練習セッション"
     },
     "profile": {
-      "duelRecord": "対戦記録",
       "noDuelsYet": "まだ対戦がありません",
-      "challengePrompt": "クラスメートに最初の対戦を挑もう",
       "recentDuels": "最近の対戦",
-      "viewDuelHistory": "全履歴を見る",
       "winRate": "勝率"
     },
     "joinClassroom": "クラスに参加する",
-    "joinClassroomDescription": "先生からもらったクラスコードを入力して参加しよう",
     "profileStalled": {
       "title": "プロフィールを読み込めませんでした",
       "body": "こちらで問題が起きました。もう一度お試しください。クラスと学習の記録は残っています。",
@@ -16149,8 +15696,7 @@ const ja = {
     },
     "emptyClassroom": {
       "title": "クラスはまだなくて大丈夫",
-      "body": "「ライブ開始」を押すだけ。参加コードを黒板に映している間にクラスを用意します。",
-      "getCode": "参加コードをもらう"
+      "body": "「ライブ開始」を押すだけ。参加コードを黒板に映している間にクラスを用意します。"
     },
     "shell": {
       "profileLabel": "先生プロフィール",
@@ -16180,9 +15726,6 @@ const ja = {
       },
       "enrolled": "人が登録済み",
       "participation": "{{total}}人中{{played}}人がプレイ · {{absent}}人が不参加",
-      "lastPlayedToday": "今日プレイ · 平均{{accuracy}}%",
-      "lastPlayedDays": "{{days}}日前にプレイ · 平均{{accuracy}}%",
-      "lastPlayedOneDay": "昨日プレイ · 平均{{accuracy}}%",
       "lastPlayedNoScoreToday": "今日プレイ",
       "lastPlayedNoScoreDays": "{{days}}日前にプレイ",
       "lastPlayedNoScoreOneDay": "昨日プレイ",
@@ -16198,8 +15741,7 @@ const ja = {
       "copyLink": "参加リンクをコピー",
       "share": "共有",
       "firstAssignmentTitle": "最初の課題を作る",
-      "firstAssignmentBody": "名簿に生徒がいます。ライブ中でないときも取り組める練習課題を出しましょう。",
-      "firstAssignmentCta": "最初の課題を作成"
+      "firstAssignmentBody": "名簿に生徒がいます。ライブ中でないときも取り組める練習課題を出しましょう。"
     },
     "onboardingChecklist": {
       "title": "クラスを始めましょう",
@@ -16207,13 +15749,8 @@ const ja = {
       "createClassroom": "クラスを作成",
       "createClassroomCta": "クラスを作る",
       "createAssignment": "最初の課題を作成",
-      "createAssignmentCta": "課題を作成",
-      "shareJoin": "参加リンクを共有",
-      "shareJoinCta": "参加リンクをコピー",
       "startLive": "ライブ授業を始める",
       "startLiveCta": "ライブ開始",
-      "viewReport": "最初の進捗レポートを見る",
-      "viewReportCta": "レポートを開く",
       "dismiss": "閉じる",
       "completeTitle": "クラスがライブです",
       "completeBody": "Teacher Pro を7日間無料で。クラス無制限、宿題、レポート。",
@@ -16223,28 +15760,14 @@ const ja = {
       "recommended": "おすすめ",
       "title": "いますぐプレイ",
       "subtitle": "ワンタップで画面にコードが出ます。",
-      "sourceGroup": "単語を選ぶ",
-      "sourceRecent": "自分のリスト",
       "sourcePacks": "おすすめパック",
       "sourcePaste": "単語を貼り付け",
       "pasteLabel": "ここに単語を貼り付けてください",
       "pastePlaceholder": "光合成, 有糸分裂, 浸透…",
-      "pasteTooFew": "単語を{{min}}個以上入れてください",
-      "pasteReady": "{{count}}語、準備完了",
-      "pastedRoundName": "きょうの単語",
       "goLive": "ライブ開始",
-      "armedWith": "{{title}} · {{count}}語",
-      "pickSomething": "単語リストを選べばすぐ始まります",
-      "noSetupNeeded": "クラス作成も名簿入力も不要。生徒はコードで参加します。",
       "changeWords": "別の単語にしますか？",
       "shortcutsLabel": "先生用ショートカット",
       "shortcutLastGame": "直前のゲーム",
-      "shortcutSetup": "詳細設定",
-      "shortcutReports": "レポート",
-      "goingLive": "開始します",
-      "stageClassroom": "クラスを準備中",
-      "stageLesson": "単語を読み込み中",
-      "stageRoom": "ルームを開いています",
       "defaultClassName": "わたしのクラス",
       "failureHint": "もう一度お試しいただくか、詳細設定から選んでください。",
       "retry": "もう一度",
@@ -16403,9 +15926,6 @@ const ja = {
       "pro": "Pro",
       "free": "無料プラン",
       "upgrade": "アップグレード",
-      "giftedUntil": "ギフト · {date} まで",
-      "renewsOn": "{date} に更新",
-      "giftEnded": "Pro ギフトは終了しました",
       "trialActive": "Proトライアル",
       "trialDayLeft": "残り1日",
       "trialDaysLeft": "残り{count}日",
@@ -16457,12 +15977,8 @@ const ja = {
       "moodGreat": "{{count}}人の生徒が、最後のラウンドは最高だったと答えました。",
       "moodMixed": "{{count}}人の生徒が、最後のラウンドはまちまちだったと答えました。",
       "moodRough": "{{count}}人の生徒が、最後のラウンドはいまいちだったと答えました。",
-      "weeklySubject": "今週のクラス",
       "weeklyTitle": "今週",
       "weeklySubtitle": "生徒・ゲーム・単語・課題を先週と比べます。",
-      "weeklyStudentsActive": "活動した生徒",
-      "weeklyGames": "完了したゲーム",
-      "weeklyWords": "見つけた単語",
       "weeklyAssignments": "課題の完了",
       "weeklyWow": "前週比",
       "weeklyDay7Cta": "Teacher Proを続ける — {{price}}/月",
@@ -16537,15 +16053,12 @@ const ja = {
       "activeLine": "{{roster}}人中{{active}}人がプレイ"
     },
     "subscription": {
-      "giftedNoCard": "カード登録も自動更新もありません。期限が来ると終わり、クラスは保存されたままです。",
-      "giftedUntil": "無償 Pro の期限",
       "giftedBadge": "ギフト",
       "upsellHeroAlt": "レキシクラッシュのマスコットと一緒にワードゲームをしている明るい教室のイラスト",
       "classLimitTitle": "クラスの上限に達しました",
       "capTrialOffer": "7日間の無料トライアルを開始: 今日は$0、いつでも解約できます。クラス: {{classes}}クラスに{{students}}人。",
       "capTrialOfferShort": "7日間の無料トライアルを開始: 今日は$0、いつでも解約できます。",
       "capTrialPrice": "今日は$0、その後{{price}}/月。いつでも解約できます。",
-      "classLimitReached": "クラス数の上限に達しました。無制限にするには Teacher Pro にアップグレードしてください。",
       "classLimitMessage": "無料クラスを{{limit}}個中{{current}}個作成しました。Proにアップグレードすると、クラスを無制限に作れます。",
       "studentLimitTitle": "生徒数の上限に達しました",
       "studentLimitMessage": "このクラスの生徒は{{limit}}人中{{current}}人で、無料プランの上限です。Teacher Proならクラスの人数制限がなくなります。ライブゲームの参加人数はどのプランでも同じです。",
@@ -16568,7 +16081,6 @@ const ja = {
       "startTrial": "7日間の無料トライアルを開始",
       "trialOfferTitle": "Teacher Proを7日間無料で試す",
       "trialOfferBody": "クラスもレポートも無制限。開始にはカードの登録が必要です。7日間無料、解約しなければその後は月額9ドル。",
-      "trialCtaSubtext": "開始にはカードの登録が必要です。7日間無料、解約しなければその後は月額9ドル。",
       "trialEndedTitle": "Proの無料体験が終了しました。クラスはそのまま残ります。",
       "trialEndedBody": "クラス、生徒、レポートは保存されています。Teacher Pro（月額9ドル）で、すべてがまた使えます。新しい無料体験ではありません。",
       "trialEndedCta": "Proを続ける（月額9ドル）",
@@ -16580,16 +16092,10 @@ const ja = {
       "canceledTrialTitle": "Teacher Proは{date}までご利用いただけます",
       "canceledTrialBody": "解約済みのため、カードへの請求はありません。気が変わったら「Proを続ける」を押すと、その日以降も月$9で続きます。",
       "canceledTrialPlanLesson": "その日までProは使えます。今週の授業を用意する",
-      "cancelReason_too_expensive": "高すぎる",
-      "cancelReason_school_pays": "学校が払う",
-      "cancelReason_just_testing": "試しだけ",
-      "cancelReason_missing_feature": "欲しい機能がない",
       "cancelReasonThanks": "ありがとう。助かります。",
       "resumeCta": "Proを続ける",
       "resumeDone": "完了しました。Teacher Proは引き続きご利用いただけます。",
       "resumeError": "Proを再開できませんでした。もう一度お試しいただくか、「プラン」を開いてください。",
-      "trialExpiringLoss": "Proがない場合、無制限のクラスと印刷可能な生徒レポートが利用できなくなります。",
-      "trialLifecycleCta": "Proを続ける（月額9ドル）",
       "trialAutoRenewBody": "トライアル終了後、登録したカードに月額9ドルが請求されます。それまでに解約すれば料金はかかりません。",
       "trialChargeSoonTitle": "無料トライアルは明日で終了します",
       "trialChargeSoonBody": "{date}に登録したカードへ9ドルが請求され、以降は毎月9ドルです。それまでに解約すれば一切請求されません。",
@@ -16637,37 +16143,25 @@ const ja = {
       "signInRequired": "Teacher Proにアップグレードするにはサインインしてください。",
       "currentPlan": "現在のプランです",
       "upgradePricingTitle": "授業が終わる前に、誰が理解したか分かる。",
-      "upgradePricingSubtitle": "無制限のクラスと生徒を管理",
-      "upgradePricingReassure": "いつでも解約できます。クラス、レッスン、生徒データは常に安全です。",
-      "pricePerDay": "1日あたり約$0.30",
-      "everythingInFree": "無料プランのすべてに加えて：",
-      "freeStartNote": "実際のクラスで試せます。7日間無料、カードの登録が必要で、その後は月額9ドル。生徒はいつでも無料です。",
       "proCtaSubtext": "30秒で設定 · いつでも解約可能",
       "trustCancel": "いつでも解約、契約の縛りなし",
       "trustDataSafe": "データは安全に保たれます",
-      "trustReminder": "各請求の前にリマインダーメール",
       "freePlanName": "無料",
       "freeForever": "無料プラン、期限なし",
       "freeClasses": "最大{count}クラス",
       "freeStudents": "各クラスの名簿に最大{count}人",
       "freeLiveGames": "クラスのライブゲームは月{count}回まで",
       "proPlanName": "Teacher Pro",
-      "unlimitedAccess": "拡大に必要なすべて",
       "popular": "一番人気",
       "faqTitle": "よくある質問",
       "faqCancel": "いつでも解約できますか？",
-      "faqCancelAnswer": "はい。請求ポータルからいつでも解約できます。Proへのアクセスは当月末まで継続します。",
       "faqAutoRenew": "自動的に請求されますか？",
       "faqAutoRenewAnswer": "はい、サブスクリプションは毎月更新されます。更新前にリマインダーメールが届きます。いつでも解約して今後の請求を停止できます。",
-      "faqDataLoss": "解約するとデータは失われますか？",
-      "faqDataLossAnswer": "いいえ。解約しても、クラス、レッスン、生徒データは保存されます。Teacher Proはいつでも再開でき、そのままの状態でまた使えます。",
       "legalNote": "アップグレードすると、利用規約に同意し、返金ポリシーを理解したものとみなされます。",
       "refundPolicy": "返金ポリシー",
-      "renewsOn": "次回の更新",
       "canceledAt": "現在の期間終了時に解約予定",
       "manageSubscription": "サブスクリプションを管理",
       "districtTitle": "学校または学区ですか？",
-      "districtSubtitle": "複数の教師や教室を管理していますか？学校や学区向けに柔軟な料金プランをご用意しています。",
       "districtCta": "学校向け料金についてお問い合わせ",
       "checkoutUnavailable": "現在お支払いを受け付けていません。請求は発生していません。しばらくしてからお試しください。",
       "teacherOnly": "Teacher Pro は教師アカウント向けです。このアカウントは生徒またはプレイヤーとして登録されています。登録するには教師アカウントでログインしてください。",
@@ -16703,8 +16197,7 @@ const ja = {
       }
     },
     "teacher": {
-      "activeGames": "進行中のゲーム",
-      "noActiveGames": "進行中のゲームはありません"
+      "activeGames": "進行中のゲーム"
     },
     "accessRequired": "教師権限が必要です",
     "accessDenied": "このページには教師権限が必要です",
@@ -16735,24 +16228,16 @@ const ja = {
       "manage": "管理",
       "build": "作成",
       "createLesson": "新しいレッスンを作成",
-      "createLessonDescription": "語彙レッスンを作成してクラスに割り当てる",
-      "quickTip": "クイックヒント",
-      "quickTipDescription": "クラスゲームを始めて、マルチプレイの語彙練習で生徒を引き込みましょう。生徒はゲームコードだけで参加できます。",
       "quickStart": "クイックスタート",
-      "repeatLastGame": "前回のゲームを繰り返す",
       "repeatLastGameDesc": "同じクラス、同じリスト、ワンタップ",
       "lastPlayed": "最後にプレイ",
-      "noRecentGames": "最近のゲームはありません",
       "assignments": "課題",
       "track": "追跡",
-      "duelActivity": "デュエルアクティビティ",
       "live": "ライブ",
       "selectClassroom": "クラスを選択",
-      "createClassroomFirst": "課題とデュエルアクティビティを追跡するには、まずクラスを作成してください",
       "reviewEmptyHint": "最初のクラスを作成すると、分析・課題・レポートが使えます。",
       "analytics": "アナリティクス",
       "insights": "インサイト",
-      "viewReports": "レポートを見る",
       "viewReportsDesc": "クラスの詳細なレポートと分析を表示",
       "tools": "クラスツール",
       "studentsPresentTitle": "いま {classroom} に {count} 人の生徒がいます",
@@ -16768,9 +16253,6 @@ const ja = {
     },
     "game": {
       "qrCode": "QRコードを表示",
-      "hideQrCode": "QRコードを非表示",
-      "projectMode": "画面に投影",
-      "exitProject": "投影を終了",
       "copyLink": "リンクをコピー",
       "linkCopied": "ゲームリンクをコピーしました",
       "scanToJoin": "スキャンして参加"
@@ -16780,7 +16262,6 @@ const ja = {
         "toggle": "ライバル対決",
         "hint": "生徒一人ひとりに、そのラウンドの間、実力の近いライバルが一人つきます。"
       },
-      "studentCap": "生徒 {{count}} / {{limit}} 人",
       "studentCapActive": "アクティブな生徒 {{count}}人",
       "capTrialCta": "Proを7日間無料で試す",
       "studentCapHeadsUpFull": "アクティブな名簿がいっぱいです。ライブゲーム中は新しい生徒も参加できます。",
@@ -16882,7 +16363,6 @@ const ja = {
         "large": "大 (7×7)"
       },
       "create": "クラス作成",
-      "createAnother": "別のクラスを作成",
       "newClassHint": "クラスごとに専用の参加コードがあります。",
       "creating": "作成中...",
       "defaultName": "私のクラス",
@@ -16900,7 +16380,6 @@ const ja = {
       "shareCode": "生徒にこのコードを共有してください",
       "members": "{{count}}人の生徒",
       "member": "1人の生徒",
-      "noMembers": "まだ生徒がいません",
       "settingUp": "教室を準備しています...",
       "language": "言語",
       "created": "{{classroomName}}を作成しました。コードを共有して開始してください。",
@@ -16914,7 +16393,6 @@ const ja = {
       "googleClassroomTitle": "LexiClash の「{{name}}」に参加しよう",
       "googleClassroomBody": "リンクをタップしてクラスに参加。アカウントは不要、名前を決めるだけです。",
       "createdBannerBody": "このコードを生徒に共有してください。",
-      "dismissBanner": "OK",
       "card": {
         "assign": "課題に出す",
         "report": "レポート"
@@ -16955,11 +16433,8 @@ const ja = {
       },
       "presenter": {
         "present": "画面に表示",
-        "visitUrl": "アクセス:",
         "orEnterCode": "またはコードを入力:",
         "scanQr": "QRコードをスキャン:",
-        "shareTip": "このコードをGoogle Classroom、メール、またはテキストメッセージで生徒と共有してください",
-        "pressEscape": "ESCを押して終了",
         "exit": "プレゼンテーションを終了"
       },
       "defaultLanguage": "基本の言語",
@@ -17010,10 +16485,7 @@ const ja = {
     },
     "lesson": {
       "sectionTitle": "あなたのレッスン",
-      "pasteWords": "単語リストを貼り付け",
       "pasteWordsPlaceholder": "1行に1単語、またはカンマ区切り",
-      "pasteWordsParsed": "{count}語を読み込みました",
-      "pasteWordsAdd": "{count}語を追加",
       "create": "レッスン作成",
       "edit": "レッスン編集",
       "delete": "レッスン削除",
@@ -17033,10 +16505,7 @@ const ja = {
       "singleWordsOnly": "ボードで遊べるのは1語だけです。削除するか分けてください: {{terms}}",
       "notSingleWord": "1語ではありません",
       "cannotIntegrate": "進捗のみ記録",
-      "assignToClassroom": "クラスに割り当て（任意）",
-      "noClassroomSelected": "クラスなし（個人レッスン）",
       "isPublic": "公開する",
-      "publicDescription": "他の教師がこのレッスンを使用できます",
       "save": "保存",
       "saved": "保存しました",
       "noLessons": "まだレッスンがありません",
@@ -17061,7 +16530,6 @@ const ja = {
       },
       "definitionPlaceholder": "定義を追加（任意）...",
       "definitionCoverage": "{{count}}/{{total}}の定義",
-      "saveChanges": "変更を保存",
       "editLesson": "単語と定義を編集",
       "moreWords": "+{{count}}個の単語",
       "bulkImport": "一括インポート",
@@ -17082,7 +16550,6 @@ const ja = {
       "resumeDraftButton": "再開",
       "discardDraftButton": "破棄",
       "startFromTemplate": "テンプレートから開始",
-      "templateLoaded": "テンプレート読み込み完了：{{count}}語",
       "words_one": "{{count}}単語",
       "words_other": "{{count}}単語"
     },
@@ -17132,7 +16599,6 @@ const ja = {
       "words": "単語",
       "dueDate": "期日",
       "selectDate": "期日を選択",
-      "quickSelect": "クイック選択",
       "today": "今日",
       "tomorrow": "明日",
       "goals": {
@@ -17220,13 +16686,9 @@ const ja = {
       "findNWords_other": "{{count}}語見つけよう"
     },
     "completion": {
-      "overallProgress": "全体的な進捗",
       "studentsCompleted": "生徒が完了",
       "student": "生徒",
-      "notCompleted": "未完了",
-      "strugglingAreas": "苦手分野",
       "studentsMissed": "生徒が間違えた",
-      "noStrugglingAreas": "苦手分野は特定されていません",
       "playedCount": "{played}/{total}人がプレイ",
       "nobodyYet": "まだ誰もプレイしていません。生徒が終えると結果がここに表示されます。",
       "needHelp": "サポートが必要",
@@ -17234,11 +16696,8 @@ const ja = {
       "mostMissed": "よく間違えた単語",
       "missedBy": "{count}/{played}人が間違えた",
       "notPlayedTitle": "未プレイ（{count}人）",
-      "allPlayed": "全員がプレイしました。",
       "noMisses": "ミスなし",
-      "loadFailed": "プレイした生徒を読み込めませんでした。",
-      "eachStudent": "生徒ごと（{count}人）",
-      "noScores": "まだスコアがありません。このプレイでは単語の結果が保存されていません。"
+      "loadFailed": "プレイした生徒を読み込めませんでした。"
     },
     "tracking": {
       "all": "すべて",
@@ -17247,19 +16706,15 @@ const ja = {
       "completed": "完了",
       "practice": "練習",
       "duel": "デュエル",
-      "statusActive": "アクティブ",
       "statusOverdue": "期限切れ",
       "statusCompleted": "完了",
       "untitledLesson": "無題のレッスン",
       "dueDate": "期日",
       "studentsCompleted": "生徒",
       "createAssignment": "課題を作成",
-      "noAssignments": "まだ課題がありません",
-      "noAssignmentsFilter": "このカテゴリには課題がありません",
       "createFirst": "最初の課題を作成"
     },
     "duels": {
-      "noDuels": "最近のデュエルアクティビティはありません",
       "points": "pt",
       "async": "非同期",
       "realtime": "ライブ"
@@ -17272,23 +16727,10 @@ const ja = {
       "accuracy": "正答率",
       "lastActive": "最終活動",
       "noData": "まだ進捗データがありません",
-      "assignLessons": "レッスンを割り当てて進捗を追跡しましょう",
       "chartTitle": "クラスの進捗推移",
       "wordsLearned": "習得単語数",
-      "expandDetails": "詳細を見る",
-      "exportCSV": "CSVエクスポート",
       "exportSuccess": "エクスポートしました",
-      "noDataToExport": "エクスポートするデータがありません",
-      "noProgressYet": "このレッスンの生徒の進捗はまだありません",
-      "selectFilters": "クラスとレッスンを選択して進捗を表示",
-      "allClassrooms": "全クラス",
-      "allLessons": "全レッスン",
       "anonymousStudent": "生徒 {{id}}",
-      "breakdownWord": "単語",
-      "breakdownAttempts": "回数",
-      "breakdownCorrect": "正解",
-      "statusMastered": "習得済み",
-      "statusLearning": "学習中",
       "noWordsYet": "まだ単語を試していません"
     },
     "stats": {
@@ -17629,10 +17071,6 @@ const ja = {
       "preview": "プレビュー",
       "wordCount": "{{count}}語",
       "noResults": "結果なし",
-      "selectGrade": "学年を選択",
-      "selectSubject": "科目を選択",
-      "allGrades": "すべての学年",
-      "allSubjects": "すべての科目",
       "filters": {
         "title": "フィルター",
         "grade": "学年",
@@ -17797,9 +17235,6 @@ const ja = {
       "title": "先生向けの新機能",
       "button": "新機能"
     },
-    "subscription": {
-      "classLimitReached": "無料プランのクラス上限に達しました。Proにアップグレードすると、クラスを無制限に作成できます。"
-    },
     "lobby": {
       "joinTitle": "ゲームに参加しよう"
     },
@@ -17867,12 +17302,9 @@ const ja = {
       "sheetHint": "別のポスターをタップすれば、そちらで部屋を開きます。",
       "close": "このままでいい",
       "settings": "こまかい設定",
-      "settingsHide": "設定を閉じる",
       "needsLesson": "先に単語リストを選んでください",
       "launch": "ゲームを始める：{{mode}}",
       "tapAgain": "もう一度タップで開始",
-      "moreModes": "ほかのゲーム（{{count}}）",
-      "fewerModes": "とじる",
       "sameCode": "コードはそのまま。入り直さなくて大丈夫です。",
       "switched": "{{mode}}に切り替えました。コードはそのままです。",
       "switchFailed": "切り替えできませんでした。もう一度タップしてください。",
@@ -17893,7 +17325,6 @@ const ja = {
       "joinAt": "アクセス先",
       "gameCode": "クラスコード",
       "scanToJoin": "スキャンでもOK",
-      "inTheRoom": "人が参加中",
       "readyCount": "{{total}}人中{{ready}}人が準備完了",
       "nobodyYet": "まだ誰も入っていません",
       "nobodyYetHint": "上のコードを入力しよう。一番乗りは誰だ？",
@@ -17947,9 +17378,7 @@ const ja = {
     "wordcraftLive": {
       "rival": "バロン",
       "you": "あなた",
-      "vsRival": "あなた vs バロン",
       "tapLetters": "タイルをタップして単語を作ろう",
-      "tapStart": "始めたいマスをタップ",
       "place": "置く",
       "recall": "戻す",
       "switchDirection": "向きを変える",
@@ -17980,7 +17409,6 @@ const ja = {
       "readyCount": "{{total}}件中 {{ready}}件がすぐ遊べます",
       "questions": "{{count}}問",
       "words": "{{count}}語",
-      "lockedBadge": "ロック中",
       "played": "{{count}}回プレイ",
       "nothingReady": "このレッスンにはまだ単語がありません。先生に追加をお願いしてから戻ってきてね。",
       "nextMode": "次は{{mode}}",
@@ -18197,11 +17625,9 @@ const ja = {
         "boardLabel": "サンプルの文字ボード",
         "samplePath": "ハイライト：{word}",
         "minLength": "単語は{count}文字以上必要です。",
-        "hiddenWords": "このボードに隠れている単語",
-        "noneHidden": "選んだ単語はどれも、このサイズのボードには入りません。"
+        "hiddenWords": "このボードに隠れている単語"
       },
       "shuffle": "サンプルボードをシャッフル",
-      "freshBoardNote": "これはサンプルです。実際のボードはゲーム開始時に新しく生成され、単語の組み合わせも変わります。",
       "skipped": {
         "title": "ボードに入らない単語",
         "subtitle": "レッスンでは引き続き練習できますが、文字グリッド上でなぞることはできません。",
@@ -18296,9 +17722,6 @@ const ja = {
       "coverageMeterLabel": "レッスン単語の{{percent}}%を発見",
       "moreWaysToReteach": "この単語を復習する他の方法",
       "fullReport": "詳細レポート",
-      "unlockReport": "詳細レポートを解除（月{{price}}）",
-      "unlockReportMissed": "この{{count}}語を誰が間違えたか確認（月{{price}}）",
-      "unlockReportTrial": "Proを{{days}}日間無料で試す：誰が何を間違えたか確認",
       "neverPlaced": "盤面に出なかった単語",
       "neverPlacedHint": "盤面に入りきらず、クラスは一度も見ていません。もう一度対戦すればチャンスがあります。",
       "needsHelp": {
@@ -18379,9 +17802,6 @@ const ja = {
       "launchMissGapQuestionPackLive": "取りこぼした単語の問題でライブを始める",
       "missGapQuestionPackTitle": "取りこぼした単語の問題集：{{lesson}}",
       "unpluggedReteachHint": "生徒は印刷した練習シートで答えます。端末は不要です",
-      "unpluggedReteachReveal": "表示",
-      "unpluggedReteachNext": "次へ",
-      "unpluggedReteachPrev": "前へ",
       "unpluggedReteachProgress": "単語 {{current}} / {{total}}",
       "unpluggedGameScore": "クラスのスコア",
       "unpluggedGameStreak": "連続正解",
@@ -18414,13 +17834,11 @@ const ja = {
       "shareMissGapPracticeText": "{{lesson}}：取りこぼした単語の家庭学習（印刷またはPDF保存）：{{missed}}",
       "missGapPracticeEyebrow": "家庭学習カード",
       "missGapPracticeSubtitle": "クラスが取りこぼした単語の練習プリントです。開いて印刷するか、PDFとして保存できます。端末は不要です。",
-      "missGapPracticeFoil": "Kahoot Unplugged には持ち帰り練習がありません。LexiClash にはあります",
       "missGapPracticePrintPdf": "練習PDFを印刷 / 保存",
       "assignMissGapAsyncHomework": "取りこぼした単語の宿題を出す",
       "assignMissGapAsyncEyebrow": "非同期宿題",
       "assignMissGapAsyncHeading": "期限付き miss-gap 練習",
       "assignMissGapAsyncSubtitle": "クラスが取りこぼした単語で、生徒は2分間のゲームをプレイします。だれが終えたかが一目でわかり、期限内に終えるとクラスの連続記録が続きます。",
-      "assignMissGapAsyncFoil": "Kahootopia Assignments はライブゲーム宿題ですが、LexiClash はクラス連続記録につながる非同期 miss-gap 練習を割り当てます",
       "assignMissGapAsyncDueLabel": "提出期限",
       "assignMissGapAsyncDueBanner": "期限 {{due}}：miss-gap 練習を終えてクラス連続を守ろう",
       "assignMissGapAsyncGoogleClassroom": "非同期 miss-gap を Google Classroom に割り当て",
@@ -18430,15 +17848,10 @@ const ja = {
       "assignMissGapAsyncShareCopied": "リンクをコピーしました。保護者や Classroom に貼り付けてください",
       "assignMissGapAsyncUntracked": "このクラスの先生としてログインすると、だれが終えたかをリンクで記録できます。",
       "assignMissGapAsyncShareText": "{{lesson}}の非同期 miss-gap 宿題（期限 {{due}}）: {{missed}}",
-      "assignMissGapAsyncComplete": "練習完了にする（クラス連続に加算）",
-      "assignMissGapAsyncCompleted": "練習完了。クラス連続を更新しました",
-      "assignMissGapAsyncStreak": "クラス連続: {{streak}} 日",
       "missGapGradePassbackEyebrow": "Google Classroom への成績連携",
       "missGapGradePassbackHeading": "ミスギャップ成績を提出",
       "missGapGradePassbackSubtitle": "練習が完了しました。点数をクラスの成績表に提出できます。",
-      "missGapGradePassbackFoil": "Kahoot Marketplace はクイズ点数を Classroom に同期しますが、LexiClash は非同期ミスギャップ宿題でも、名簿 OAuth なしで同じことができます",
       "missGapGradePassbackScore": "スコア: {{points}} / {{max}}",
-      "missGapGradePassbackOnTime": "期限内：満点 + クラス連続記録",
       "missGapGradePassbackLate": "期限後提出：下書き点数が減点（連続記録は変わりません）",
       "missGapGradePassbackDue": "提出期限 {{due}}",
       "missGapGradePassbackPrivacy": "名前は共有されず、クラス名簿の取り込みもありません。提出されるのはこの練習の点数だけです。",
@@ -18451,7 +17864,6 @@ const ja = {
       "unpluggedGradePassbackEyebrow": "Google Classroom 成績パスバック",
       "unpluggedGradePassbackHeading": "Unplugged 再指導の成績を提出",
       "unpluggedGradePassbackSubtitle": "ライブ終了。クラスの cleared/total を Classroom の成績表へ渡せます。",
-      "unpluggedGradePassbackFoil": "Kahoot Classroom アドオンはライブ得点を成績表へ同期しますが、LexiClash は Unplugged 再指導でも名簿 OAuth なしで同じことができます",
       "unpluggedGradePassbackScore": "得点: {{points}} / {{max}}",
       "unpluggedGradePassbackCleared": "クラス正解 {{cleared}} / {{total}}（{{accuracy}}%）",
       "unpluggedGradePassbackOnTime": "期限内：正答率どおりの満点スケール",
@@ -18468,7 +17880,6 @@ const ja = {
       "missGapWhatsAppHeading": "miss-gap練習カードをWhatsAppで家庭へ",
       "missGapWhatsAppSubtitle": "練習カードをワンタップで保護者のチャットに送れます。共有されるのはクラスの単語だけで、生徒の名前は含みません。",
       "missGapWhatsAppParentSubtitle": "{{lesson}} の取りこぼし語を親子で練習。印刷するか練習カードを開いてください。",
-      "missGapWhatsAppFoil": "Classroomの成績同期は成績表で止まりますが、LexiClashはmiss-gap練習カードをWhatsAppで家庭へ送ります",
       "missGapWhatsAppDue": "提出期限 {{due}}",
       "missGapWhatsAppWordsLabel": "クラスで取りこぼした語",
       "missGapWhatsAppPrivacy": "生徒名なし。クラス語のみ。保護者WhatsAppグループに貼っても安全です。",
@@ -18530,7 +17941,6 @@ const ja = {
       "forTeachers": "教師の方へ",
       "myClassroom": "マイクラス"
     },
-    "reviewDue": "復習する単語が{{count}}個あります",
     "postGame": {
       "wordsYouLearned": "学んだ単語",
       "found": "見つけた",
@@ -18720,18 +18130,7 @@ const ja = {
       "pinInvite": "お気に入りを最大{{max}}個までピン留めできます"
     },
     "mastery": {
-      "flashcardPerfect": "完璧！{{count}}個の単語をマスター",
-      "flashcardProgress": "{{count}}個の単語を学びました。",
-      "newWordsDiscovered": "{{count}}個の新しい単語を発見！",
       "keepPracticing": "いい練習。単語を見つけ続けよう！",
-      "matchingPerfect": "完璧なマッチング！",
-      "matchingProgress": "{{count}}ペアをそろえた！",
-      "spellingPerfect": "完璧なスペリング！",
-      "spellingProgress": "{{count}}個の単語を正しくつづれた！",
-      "blitzResult": "60秒で{{count}}個の単語を発見！",
-      "dailyChallengeComplete": "デイリーチャレンジ完了！",
-      "lessonMastered": "レッスンマスター！単語はばっちり。",
-      "lessonProgress": "よくできました！練習を続けよう。",
       "duel": {
         "win": "勝利！ナイスプレー。",
         "loss": "惜しい！次は勝てるよ。",
@@ -18855,7 +18254,6 @@ const ja = {
       },
       "pressureFailed": "設定を保存できませんでした。もう一度お試しください。",
       "pressureNeedsPro": "プレッシャー設定は Teacher Pro の機能です。",
-      "defaultClassroomName": "マイクラス",
       "questions": "問題数",
       "perQuestion": "1問あたり",
       "namePrompt": {
@@ -18876,7 +18274,6 @@ const ja = {
       "deselectAll": "選択解除",
       "gameCreated": "ゲームを作成しました",
       "gameSettings": "ゲーム設定",
-      "joinedStudents": "参加した生徒",
       "lessonsSelected": "{{count}}個選択中",
       "lessonSelected": "1個選択中",
       "missingRequirements": "必要項目が足りません",
@@ -18889,23 +18286,18 @@ const ja = {
       "noClassrooms": "まだ教室がありません",
       "noLessonsAvailable": "レッスンがありません",
       "noStudentsYet": "まだ生徒が参加していません",
-      "reviewAndStart": "確認して開始",
       "scanToJoin": "スキャンして参加",
       "selectAllLessons": "すべて選択",
       "selectClassroom": "クラスを選択",
-      "selectClassroomAndLessons": "ゲームを準備",
       "selectClassroomAndLessonsDesc": "クラスとレッスンを選んでください",
       "selectLessons": "レッスンを選択",
       "shareCode": "コードをシェア",
-      "shareCodeWithStudents": "生徒にコードを共有",
       "startGame": "ゲーム開始",
       "createRoom": "ルームを作成",
       "startGameDescription": "クラスゲームをスタート",
       "studentCount": "{{count}}人の生徒が参加",
-      "studentsCanScan": "生徒はQRコードをスキャンして参加できます",
       "title": "クラスゲーム",
       "waitingForPlayers": "クラスゲームの準備中...",
-      "waitingForStudents": "生徒を待機中",
       "words": "{{count}}語",
       "words_one": "{{count}}語",
       "words_other": "{{count}}語"
@@ -18968,8 +18360,6 @@ const ja = {
         "duels": "リアルタイムの単語バトル",
         "freeForever": "新しい先生はカード登録で7日間無料、その後は月$9です。生徒はいつでも無料で遊べます。",
         "proTier": "Teacher Pro",
-        "everythingInFree": "無料プランの全機能",
-        "classLimitPro": "クラス数は無制限",
         "studentLimitPro": "クラスの人数制限なし",
         "analytics": "生徒ごとの学習進捗分析",
         "chooseNow": "Teacher Pro を始める",
@@ -18980,17 +18370,11 @@ const ja = {
         "headline": "ワードデュエル",
         "subtext": "リアルタイムで友達とバトル"
       },
-      "freeAccess": "7日間無料",
       "resourcesAriaLabel": "教育リソース",
-      "goToDashboard": "ダッシュボードへ",
       "premium": "プレミアム",
-      "roleGuest": "ゲスト",
-      "roleStudent": "生徒",
-      "roleTeacher": "先生",
       "socialProof": "世界中の先生と生徒が、毎日学んでいます。",
       "student": "生徒向け",
       "studentCta": "遊んで学ぼう",
-      "studentJoinCta": "クラスコードで参加",
       "studentDesc": "ゲームで語彙力を磨く",
       "studentFeature1": "成長を可視化",
       "studentFeature2": "XPとバッジを獲得",
@@ -19007,16 +18391,11 @@ const ja = {
       "hero": {
         "eyebrow": "英語・ヘブライ語・スウェーデン語・日本語・スペイン語・ロシア語に対応",
         "h1": "教室向けの語彙ゲーム。生徒のログイン不要。",
-        "sub": "自分の単語リストで遊べる、クラス全体のマルチプレイ単語ゲーム。生徒のアカウント不要、広告なし、ダウンロード不要で、どのブラウザでもプレイ可能。{count}言語にネイティブ対応。先生はカード登録で7日間無料、その後のTeacher Proは解約するまで月$9です。",
-        "cta_primary": "先生アクセスを申請する",
-        "cta_secondary": "デモを見る",
-        "cta_note": "カード登録で7日間無料、その後は月$9 • いつでも解約できます",
-        "cta_schools": "学校または学区のご担当者様はこちら →"
+        "sub": "自分の単語リストで遊べる、クラス全体のマルチプレイ単語ゲーム。生徒のアカウント不要、広告なし、ダウンロード不要で、どのブラウザでもプレイ可能。{count}言語にネイティブ対応。先生はカード登録で7日間無料、その後のTeacher Proは解約するまで月$9です。"
       },
       "mock": {
         "tab": "クラスゲーム",
         "live": "ライブ",
-        "join_label": "参加コード",
         "players": "28人プレイ中",
         "board_caption": "文字をタップして単語を作ろう",
         "leaderboard_title": "ライブランキング",
@@ -19095,11 +18474,7 @@ const ja = {
         },
         "row": {
           "native_multilingual": "ネイティブ多言語（RTL・IME完全対応）",
-          "ad_free_students": "教育ページに広告ゼロ",
-          "live_multiplayer": "リアルタイム対戦ゲーム",
-          "brain_training": "脳トレドリル搭載",
-          "game_variety": "6つ以上のモード",
-          "free_for_teachers": "生徒はいつでも無料"
+          "ad_free_students": "教育ページに広告ゼロ"
         }
       },
       "trust": {
@@ -19159,11 +18534,9 @@ const ja = {
         "button": "学区向け料金をお問い合わせ"
       },
       "esl-word-games": {
-        "course_name": "ESL 英語クラス用ワードゲーム",
         "course_desc": "ESL・EFL教室向け。語彙・綴り・リアルタイム対戦。6言語に対応。"
       },
       "vocabulary-games-classroom": {
-        "course_name": "語彙ゲームで教室を活性化",
         "course_desc": "リアルタイム対戦ゲーム × 自習ドリル。先生は詳細分析付き。生徒は広告ゼロ。"
       },
       "welcomeBack": "おかえりなさい、先生！",
@@ -19203,11 +18576,9 @@ const ja = {
       "level": "レベル{{level}}",
       "reached": "マイルストーン達成！",
       "titleUnlocked": "称号ゲット！",
-      "xpBonus": "+{{xp}} XP",
-      "xpRemaining": "次のレベルまで{{xp}} XP"
+      "xpBonus": "+{{xp}} XP"
     },
     "onboarding": {
-      "getStarted": "はじめよう",
       "of": "/",
       "step": "ステップ{{current}}",
       "title": "LexiClash の授業での使い方",
@@ -19624,13 +18995,11 @@ const ja = {
       },
       "gameEnded": {
         "joinClassLine": "先生のゲームはちょうど終わりました。今クラスに参加すれば、次のゲームに入れます。",
-        "nextGameToast": "そのゲームはちょうど終わりました。クラスには参加済みなので、次のゲームに入れます。",
         "title": "このゲームは終了しました",
         "restart": "ゲームを再開",
         "retry": "もう一度試す",
         "toClass": "自分のクラスへ",
         "newCode": "新しいコードを入力",
-        "practiceLine": "先生のゲームは終了しました。代わりに今日の練習ラウンドをプレイしよう。",
         "practiceCta": "今日の練習ラウンドをプレイ"
       },
       "lessonsAssigned": "割り当てられたレッスン",
@@ -19665,7 +19034,6 @@ const ja = {
       "save": "保存",
       "saved": "保存しました",
       "saving": "保存中...",
-      "setDefault": "デフォルトに設定",
       "setDefaultDesc": "このレッスンのデフォルトとして使用",
       "settings": "設定",
       "timer": "制限時間"
@@ -19798,25 +19166,13 @@ const ja = {
     "teacher": {
       "activeGames": "今プレイ中のゲーム",
       "noActiveGames": "実行中のゲームはありません",
-      "welcome_banner_title": "承認されました！🎉",
-      "welcome_banner_body": "これであなたのクラス用のレッスンを作ったり、ゲームを出題したり、生徒の成長をリアルタイムで見守ることができます。",
-      "welcome_banner_dismiss": "わかりました"
+      "welcome_banner_title": "承認されました！🎉"
     },
     "tour": {
-      "watchButton": "使い方を見る",
-      "goToStep": "ステップ{n}へ",
       "title": "使い方",
       "classroomNameLabel": "クラス名",
       "languageFocusLabel": "言語フォーカス",
-      "englishLearnersOption": "英語学習者",
-      "createClassroomButton": "クラスを作成",
-      "shareCodeText": "このコードを生徒と共有します",
-      "codeFormatLabel": "6文字コード",
-      "enterCodeOnPhonesText": "生徒はスマホでコードを入力します",
-      "studentsJoinOneByOneText": "生徒が次々と参加します",
-      "studentJoinedBadge": "参加しました",
-      "nStudentsJoinedText": "3人中{count}人の生徒が参加しました",
-      "roundResultsHeading": "ラウンド1の結果"
+      "codeFormatLabel": "6文字コード"
     },
     "wordOfTheDay": {
       "title": "今日の単語",
@@ -19828,14 +19184,10 @@ const ja = {
       "found": "見つけた",
       "total": "合計",
       "completion": "スコア",
-      "foundList": "見つけた単語",
-      "missedList": "見逃した単語",
       "perfectScore": "完璧！レッスンの単語を全部見つけました"
     },
     "badges": {
       "wordExplorer": "ワードエクスプローラー",
-      "vocabMaster": "語彙マスター",
-      "speedScholar": "スピードスカラー",
       "locked": "ロック中"
     },
     "reports": {
@@ -19843,22 +19195,14 @@ const ja = {
       "subtitle": "生徒と保護者向けの詳細レポートを生成",
       "classReport": "クラス進捗レポート",
       "studentReport": "生徒進捗レポート",
-      "exportPDF": "PDF出力",
-      "exportCSV": "CSV出力",
       "generateReport": "レポートを生成",
       "generating": "生成中...",
       "dateRange": "期間",
       "allTime": "全期間",
       "lastWeek": "過去7日間",
-      "lastMonth": "過去30日間",
       "custom": "カスタム期間",
       "from": "開始日",
       "to": "終了日",
-      "selectStudent": "生徒を選択",
-      "allStudents": "全生徒",
-      "noDataAvailable": "この期間のデータはありません",
-      "reportGenerated": "レポートが生成されました",
-      "downloadReady": "レポートのダウンロード準備ができました",
       "metrics": {
         "wordsLearned": "学習した単語",
         "totalWords": "合計単語数",
@@ -19885,16 +19229,11 @@ const ja = {
         "practiceHistory": "練習履歴",
         "recommendations": "おすすめ"
       },
-      "studentRanking": "生徒ランキング",
       "rank": "順位",
       "student": "生徒",
       "score": "スコア",
       "noStudents": "生徒が見つかりません",
-      "printReport": "レポートを印刷",
-      "emailReport": "レポートをメール送信",
       "error": {
-        "generateFailed": "レポートの生成に失敗しました",
-        "exportFailed": "レポートの出力に失敗しました",
         "noData": "レポートに使用できるデータがありません"
       }
     },
@@ -19923,13 +19262,11 @@ const ja = {
       "rate_limited": "しばらく待ってから試してください（24時間以内に次の申請ができます）。",
       "success_title": "アクセス完了！🎉",
       "success_body": "教師アクセスが即時に付与されました。",
-      "success_next": "教師ダッシュボードへ移動します…",
       "approval_pending_title": "受け取りました ⏳",
       "approval_pending_body": "リクエストは届いています。承認処理がまだ完了していません。",
       "approval_pending_retry": "もう一度送信するとすぐに再試行できます。または、そのままお待ちください。完了次第メールでお知らせします。",
       "approval_pending_back": "フォームに戻る",
       "pending_title": "申請を確認中です",
-      "pending_body": "申請をお受け取りしました。もう少しお待ちください。",
       "load_error_title": "教師アカウントを確認できませんでした",
       "load_error_body": "原因はこちら側にあります。もう一度お試しください。続く場合はページを再読み込みしてください。",
       "load_error_retry": "もう一度試す",
@@ -19948,13 +19285,7 @@ const ja = {
       "submitted_on": "申請日時",
       "already_approved_title": "教師アクセスはすでに有効です",
       "go_to_teacher": "ダッシュボードへ",
-      "class_ready_cta": "クラスの準備ができました",
       "class_ready_title": "クラスの準備ができました",
-      "class_ready_body": "このコードを共有してください。生徒はスマホから入れます。アカウントは不要です。",
-      "class_ready_code": "参加コード",
-      "class_ready_qr": "スキャンして参加",
-      "class_ready_test": "スマホからテスト生徒として参加",
-      "class_ready_test_hint": "テスト参加はクラスの体験期間を開始しません。",
       "class_ready_hq": "教師ホーム",
       "class_ready_creating": "クラスを準備しています…",
       "class_ready_error": "クラスを開けませんでした。もう一度試すか、ホームへ戻ってください。",
@@ -19977,18 +19308,14 @@ const ja = {
       "see_how": "先に見てみませんか？ライブプレビューを試す",
       "nav_pricing": "料金",
       "footer_note": "生徒アカウント不要。生徒はクラスコードと表示名で参加します。",
-      "hero_alt": "文字キューブの教室を迎えるLexiClashのマスコット",
       "verify_email_title": "まずメールアドレスを認証してください",
       "verify_email_body": "{email} に確認リンクを送信しました。認証すると教師アクセスの申請が可能になります。",
       "verify_email_resend": "確認メールを再送信",
       "verify_email_sending": "送信中…",
       "verify_email_resent": "送信しました。受信箱をご確認ください",
       "verify_email_refresh": "認証したので再読み込み",
-      "email_locked_hint": "申請は認証済みアカウントのメールアドレスに紐づきます。",
       "greeting": "こんにちは、{name}さん！👋",
       "greeting_noname": "あと少しで完了です！👋",
-      "greeting_sub": "お名前とメールはアカウントから取得済みです。あと2つだけ教えてください。",
-      "applying_as": "申請者",
       "role_q": "まずは、あなたに一番近いのは？",
       "use_case_q": "ここからが楽しいところ 🎯",
       "use_case_hint": "LexiClashを生徒とどう使いますか？一言二言でOKです。",
@@ -19999,8 +19326,6 @@ const ja = {
       "use_case_ex3": "スペル復習のライブチーム対戦",
       "use_case_remaining": "あと{count}文字",
       "use_case_ready": "十分です！✨",
-      "school_q": "教室はどちらですか？（任意）",
-      "school_placeholder": "学校、学習塾、ホームスクールなど",
       "next": {
         "step1_title": "アカウントを作成",
         "step1_body": "Googleかメールで。この手順ではカード不要。",
@@ -20012,11 +19337,7 @@ const ja = {
       "pro_title": "Teacher Proをご希望ですか？",
       "pro_body": "カード登録で{days}日間無料、その後は月額{price}",
       "pro_cta": "Teacher Proを見る",
-      "regular_game_title": "先生以外の方へ",
-      "regular_game_body": "LexiClashは誰でも無料で遊べます。まずはゲームで遊んでみて、教室機能が必要になったときに戻ってきてください。",
-      "try_mp": "マルチプレイヤーを試す",
-      "try_blast": "Blastモードで遊ぶ",
-      "try_daily": "毎日のチャレンジ"
+      "regular_game_title": "先生以外の方へ"
     },
     "trial": {
       "title": "教師トライアルが有効です 🎉",
@@ -20032,9 +19353,7 @@ const ja = {
       "expired_title": "教師トライアルが終了しました",
       "expired_kept": "クラスと単語リストは引き続き無料です。レポート、単語の習熟度、落ち着きモードはProが必要です。",
       "recap": "トライアル中 — 実施したゲーム：{{games}}、名簿の生徒：{{students}}",
-      "recapGamesOnly": "トライアル中 — 実施したゲーム：{{games}}",
-      "expired_body": "無料トライアル期間が終了しました。教室モードを続けるには、再申請またはお問い合わせください。",
-      "renew_cta": "教師アクセスを更新"
+      "recapGamesOnly": "トライアル中 — 実施したゲーム：{{games}}"
     },
     "forSchools": {
       "form": {
@@ -20107,21 +19426,15 @@ const ja = {
   },
   "crazygames": {
     "ads": {
-      "watchForReward": "広告を見て{{reward}}をゲット",
-      "adPlaying": "広告を再生中...",
-      "adError": "広告を表示できません",
-      "adblockDetected": "広告ブロッカーを検出しました。一部の機能が制限される場合があります",
-      "thanksForWatching": "見てくれてありがとう！"
+      "adError": "広告を表示できません"
     },
     "cloudSave": {
       "syncing": "進行状況を同期中...",
       "syncSuccess": "進行状況を同期しました",
-      "syncError": "同期に失敗しました。再試行します",
-      "conflictResolved": "クラウドの進行状況に更新しました"
+      "syncError": "同期に失敗しました。再試行します"
     },
     "retention": {
       "streakDay": "{{n}}日連続プレイ中！",
-      "keepStreak": "明日も遊んで、ストリークをつなごう",
       "firstDay": "ナイスゲーム！明日も来てストリークを始めよう。"
     }
   },
@@ -20187,7 +19500,6 @@ const ja = {
   "notifications": {
     "title": "通知",
     "bell": "通知",
-    "bellUnread": "未読の通知が{count}件あります",
     "empty": "通知はまだありません",
     "emptyDesc": "通知を受け取ると、ここに表示されます",
     "markAllRead": "すべて既読にする",
@@ -20312,7 +19624,6 @@ const ja = {
       "playClassic": "クラシック",
       "playWordCraft": "ワードクラフト",
       "playCrossword": "クロスワード",
-      "playWordfall": "Wordfall",
       "playParty": "パーティー",
       "playWordTower": "ワードタワー"
     }
@@ -20567,6 +19878,7 @@ const ja = {
         "title": "脳トレ",
         "desc": "ブレインドリルを完了"
       },
+      "play_blast3d": { "title": "ドカンと一発", "desc": "今日のブラスト3Dをプレイ" },
       "play_wordhunt": {
         "title": "狩猟開始",
         "desc": "今日のワードハントをプレイ"
@@ -20600,9 +19912,7 @@ const ja = {
       "xp": "+{{xp}} XP",
       "gold": "+{{gold}} ゴールド"
     },
-    "weeklyWordMastery": "週間単語習得",
     "weeklyWordMasteryDesc": "今週{target}語を習得する",
-    "questOptions": "クエスト選択肢",
     "completion": {
       "title": "クエスト完了！",
       "grandSlam": "グランドスラム！",
@@ -20665,9 +19975,6 @@ const ja = {
     "doubleGold": {
       "cta": "報酬2倍 +{amount}",
       "earning": "倍増中..."
-    },
-    "reveal": {
-      "freeViaAd": "無料公開（広告）"
     },
     "timeLow": {
       "cta": "+{seconds}秒追加",
@@ -20846,14 +20153,10 @@ const ja = {
     "title": "練習",
     "subtitle": "それぞれのモードを学ぶ静かな場所",
     "greet": "モードを選んでプレイ",
-    "quickStartCta": "練習を始める",
-    "skipAllCta": "練習をスキップして本番へ",
     "progress": "{total}つ中{done}つ完了",
     "progressLabel": "あなたの進捗",
     "stepCount": "{done}/{total}",
-    "completedBadge": "完了",
     "completedDesc": "もう一度プレイ",
-    "navAria": "練習モード",
     "backToHub": "← ハブ",
     "playLabel": "プレイ",
     "playAgainLabel": "もう一度",
@@ -20931,8 +20234,7 @@ const ja = {
     "position": "順位",
     "score": "スコア",
     "rewards": "報酬",
-    "you": "あなた",
-    "noParticipants": "まだ参加者がいません"
+    "you": "あなた"
   },
   "league": {
     "resetsIn": "{time}でリセット",
@@ -21019,11 +20321,7 @@ const ja = {
       "multipleLanguages": "複数の言語でプレイできますか？",
       "devices": "対応デバイスは？",
       "internet": "プレイにインターネット接続は必要ですか？",
-      "reportBug": "バグや技術的な問題の報告方法は？",
-      "changeProfile": "ユーザー名やプロフィールの変更方法は？",
-      "multipleDevices": "複数のデバイスでプレイできますか？",
       "deleteAccount": "アカウントの削除方法は？",
-      "dataSafe": "データは安全ですか？",
       "ads": "LexiClashには広告がありますか？",
       "optOut": "データ収集をオプトアウトできますか？"
     },
@@ -21037,11 +20335,7 @@ const ja = {
       "multipleLanguages": "はい。LexiClashはヘブライ語、英語、スウェーデン語、日本語に対応しています。設定で言語を切り替えることができます。各言語には独自の辞書とリーダーボードがあります。",
       "devices": "LexiClashは、デスクトップパソコン、タブレット、スマートフォンを含むすべての最新デバイスで動作します。Chrome、Firefox、Safari、Edgeの最新バージョンに対応しています。",
       "internet": "はい、マルチプレイヤーとデイリーチャレンジにはインターネット接続が必要です。ただし、以前にゲームを読み込んでいれば、シングルプレイヤーモードはオフラインでプレイできます。",
-      "reportBug": "バグを発見した場合は、lexiclash.game@gmail.comまたはInstagram @lexi.clashまでご連絡ください。発生した状況と使用していたデバイス/ブラウザの詳細をお知らせください。",
-      "changeProfile": "設定（ヘッダーの歯車アイコン）に移動し、プロフィールセクションに進んでください。ユーザー名、アバター、その他のプロフィール詳細を更新できます。",
-      "multipleDevices": "はい。Googleログインでアカウントを作成すれば、進捗、統計、設定がすべてのデバイス間で自動的に同期されます。",
       "deleteAccount": "アカウントを削除するには、設定 > アカウント > アカウント削除に進んでください。この操作は取り消せず、統計、実績、ゲーム履歴を含むすべてのデータが消去されます。",
-      "dataSafe": "はい。プライバシーを重視し、ゲームの運営に必要なデータのみを収集しています。業界標準の暗号化を使用し、個人情報を販売することはありません。詳細はプライバシーポリシーをご覧ください。",
       "ads": "Google AdMobと提携して関連性のある広告を表示しています。広告はゲームを無料で提供し続けるために役立っています。広告のパーソナライズやオプトアウトについてはプライバシーポリシーをご覧ください。",
       "optOut": "一部のデータ収集はゲームの機能に必要です（ユーザー名やスコアなど）が、設定 > プライバシーで分析とパーソナライズ広告をオプトアウトできます。"
     }
@@ -21252,7 +20546,6 @@ const ja = {
   "toast": {
     "found": "見つけた！",
     "nah": "ダメ。",
-    "seenIt": "もう見た。",
     "jackpot": "大当たり！",
     "rejection": {
       "notInDictionary": "辞書にありません",
@@ -21280,16 +20573,12 @@ const ja = {
     "level": "Lv {{level}}"
   },
   "autoPlay": {
-    "nextGameIn": "次のゲームまで {{seconds}}秒...",
     "playAgain": "もう一度プレイ",
     "exit": "終了",
     "shuffling": "シャッフル中..."
   },
   "urgency": {
-    "streakAtRisk": "{{count}}日連続記録があと{{hoursLeft}}時間で終了！",
-    "streakAction": "今すぐプレイして守ろう",
-    "dailyUnsolved": "デイリーチャレンジ #{{puzzleNumber}}：{{solveRate}}%がクリア。あなたは？",
-    "dailyAction": "チャレンジする"
+    "streakAtRisk": "{{count}}日連続記録があと{{hoursLeft}}時間で終了！"
   },
   "dailyMissions": {
     "title": "今日のミッション",
@@ -21315,14 +20604,9 @@ const ja = {
   },
   "vocabulary": {
     "title": "単語コレクション",
-    "dueForReview": "復習待ちが{{count}}語",
     "totalCollected": "{{count}}語収集済み",
     "mastered": "{{count}}語マスター",
-    "reviewNow": "今すぐ復習",
-    "iKnowIt": "知ってる",
-    "somewhat": "まあまあ",
     "forgot": "忘れた",
-    "reviewComplete": "復習完了！",
     "empty": "ゲームをプレイしてレアな単語を発見しよう"
   },
   "powerHour": {
@@ -21334,9 +20618,6 @@ const ja = {
   "vault": {
     "title": "ヴォールト",
     "open": "ヴォールト開放中！",
-    "closesIn": "あと{{time}}で閉鎖",
-    "enterVault": "ヴォールトに入る",
-    "nextVault": "次のヴォールトまで{{time}}",
     "leaderboard": "トップスコア",
     "yourRank": "あなたの順位: #{{rank}}",
     "completed": "完了！",
@@ -21767,10 +21048,8 @@ const ja = {
       "notWord": "辞書にありません"
     },
     "dictLoading": "辞書を読み込み中…",
-    "ironStreak": "鉄のストリーク",
     "heat": {
       "label": "鍛造の熱",
-      "masterForge": "マスターフォージ！",
       "aria": "{{heat}} / 3 の完璧な鍛造"
     },
     "scoreTier": {
@@ -21787,9 +21066,6 @@ const ja = {
     "roundOf": "ラウンド {{round}} / {{max}}",
     "bestRound": "ベストラウンド",
     "runs": "ラン数",
-    "chooseRune": "ルーンを選べ",
-    "yourRunes": "所持ルーン",
-    "replaceWhich": "どのルーンを入れ替える？",
     "cancel": "キャンセル",
     "skip": "スキップ",
     "bonusPoints": "次ラウンドのボーナスポイント",
@@ -21802,45 +21078,24 @@ const ja = {
     "wordsFound": "発見した単語",
     "totalScore": "合計スコア",
     "exit": "終了",
-    "roundCleared": "クリア",
     "tapToContinue": "タップして続ける",
-    "forgeXp": "フォージXP",
     "rune": {
-      "vowelMiner": "母音1つにつき+3ポイント",
-      "rareFinder": "レア文字(J,K,Q,X,Z)1つにつき+5ポイント",
       "doubleDown": "同じ文字が含まれていれば+8ポイント",
       "firstBlood": "各ラウンドの最初の単語に+15ポイント",
-      "longHaul": "4文字目以降の文字1つにつき+2ポイント",
       "wordSmith": "5文字以上の単語は×1.5",
       "speedDemon": "3秒以内に見つけたら×2",
-      "comboFire": "連続する単語ごとに×1.2（累積）",
-      "criticalHit": "20%の確率で×3",
-      "palindromePower": "回文は×4",
-      "alliteration": "前の単語と同じ頭文字なら×2",
-      "echo": "各単語の最後の文字が2倍スコア",
-      "chainLink": "前の単語の最後の文字で始まれば×2",
-      "timeWarp": "各ラウンド+10秒",
-      "hintWhisper": "ラウンド開始時に1単語がハイライト",
-      "berserker": "×3倍率。ただしタイマーは40秒のみ",
-      "tunnelVision": "7文字以上は×4、3〜4文字の単語は0点",
-      "gambler": "各単語50%の確率で×5または×0",
-      "glassCannon": "全て×2、目標を1つ外すと即死"
+      "echo": "各単語の最後の文字が2倍スコア"
     },
     "boss": {
       "censor": "母音はすべて0ポイント",
-      "abbreviator": "3〜4文字の単語のみ有効",
       "purist": "6文字以上の単語のみ有効",
-      "banisher": "よく使う文字が1つグリッドから除去",
       "fog": "タイルの半分が裏向き",
       "rot": "15秒ごとに3つのタイルが石化",
       "shuffle": "20秒ごとにグリッドが再配置",
       "shrink": "グリッドが5×5ではなく4×4",
       "wall": "目標スコアが2倍",
       "clock": "タイマーが30秒のみ",
-      "thief": "単語ごとに5ポイント消費",
-      "escalator": "単語ごとに目標が5%増加",
-      "nullifier": "最初の2つのルーンスロットが無効",
-      "inverter": "チップルーン無効、倍率のみ有効"
+      "thief": "単語ごとに5ポイント消費"
     }
   },
   "wheel": {
@@ -21934,15 +21189,12 @@ const ja = {
   "globalRank": {
     "top": "世界トップ{{percentile}}%",
     "behind": "あなたの後ろに{{count}}人",
-    "socialProof": "今日{{count}}人が参加",
-    "aboveYourNorm": "平均より+{{delta}}%",
-    "belowYourNorm": "平均より{{delta}}%"
+    "socialProof": "今日{{count}}人が参加"
   },
   "wordcraft": {
     "botPassed": "WordBotはこのターンをパスしました",
     "combo": "コンボ",
     "title": "WordCraft",
-    "adminBadge": "管理者サンドボックス · 単語グリッド",
     "you": "あなた",
     "bot": "WordBot",
     "rival": "ライバル",
@@ -21967,7 +21219,6 @@ const ja = {
     "domination": "圧勝！👑",
     "playAgain": "もう一度",
     "home": "ホーム",
-    "finalTiles": "最後のタイル!",
     "difficulty": {
       "label": "難易度",
       "easy": "やさしい",
@@ -22076,16 +21327,11 @@ const ja = {
     "cardsModeDesc": "制限時間つきのラウンドを重ね、合間にパワーカードを選んで、ランの最高スコアを狙おう。",
     "passPlayModeTitle": "WordCraft: 交代プレイ",
     "passPlayModeDesc": "2人で1台。交代でプレイして、渡すときはラックを隠そう。高得点が勝ち。",
-    "betaLocked": "ベータアクセスが必要です",
     "heatLabel": "ヒート",
     "overdrive": "オーバードライブ！",
     "burnout": "バーンアウト。ターンをスキップ…",
     "heatStamp": {
-      "exitOverdrive": "回収！",
       "recover": "復活"
-    },
-    "scorePreview": {
-      "bingoReady": "ビンゴ！"
     },
     "encouragement": {
       "0": "いい言葉！",
@@ -22153,13 +21399,11 @@ const ja = {
     "legend": {
       "title": "ボーナス",
       "tw": "TW · ×3 ワード",
-      "dw": "DW · ×2 ワード",
       "tl": "TL · ×3 レター",
       "dl": "DL · ×2 レター"
     },
     "premiumLabel": {
       "tw": "語3",
-      "dw": "語2",
       "tl": "字3",
       "dl": "字2"
     },
@@ -22765,7 +22009,6 @@ const ja = {
     "pcTitle": "保護者による管理",
     "pcIntro": "このアカウントで利用できるソーシャル機能を選びます。変更するには大人であることを確認してください。",
     "pcAdultGateLabel": "保護者の生まれた年",
-    "pcUnlock": "設定のロックを解除",
     "pcAdultError": "続けるには保護者の生まれた年を入力してください。",
     "pcChatLabel": "ゲーム内での他のプレイヤーとのチャット",
     "pcFriendMsgLabel": "フレンドとのダイレクトメッセージ",
@@ -22937,10 +22180,7 @@ const ja = {
     "badge": "ヒント",
     "title": "どの向きでもOK",
     "subtitle": "となり合う文字はつなげられます。ななめもOK。",
-    "tryPrompt": "やってみよう。ななめの単語をなぞって",
-    "donePrompt": "いいね！ななめもアリ 🎉",
-    "cta": "プレイ開始",
-    "ctaWait": "{{seconds}}秒"
+    "cta": "プレイ開始"
   },
   "firstLesson": {
     "skipLabel": "レッスンをスキップ",
@@ -23144,6 +22384,10 @@ const ja = {
       "findingMatch": "プレイヤーを探しています…",
       "playFriends": "友だちとプレイ",
       "playFriendsSub": "プライベートルーム・リンクを送ろう",
+      "featured": "おすすめ",
+      "blast3d": "ブラストアリーナ3D",
+      "blast3dSub": "石を投げてボムを回す100秒",
+      "blast3dPlay": "プレイ",
       "settingUp": "ルームを準備中…",
       "haveCode": "コードをお持ちですか？",
       "browseRooms": "公開中のゲームを見る",
@@ -23383,7 +22627,6 @@ const ja = {
       "next": "次へ",
       "practiceAgain": "もう一度練習する",
       "readyLocked": "{count}語おぼえたら「準備OK」を押せるよ",
-      "quickRecall": "クイック復習",
       "finished": "全部思い出せた。すごい！",
       "wrongComeback": "この単語はもうすぐまた出てくるから、もう一回チャレンジできるよ。",
       "peeked": "{total}語中{count}語チェック",
@@ -23424,9 +22667,7 @@ const ja = {
       "hintMore": "あと1文字。単語は2文字以上だよ。",
       "hintAnchor": "ボードのタイルのとなりのマスをタップしてね。",
       "hintReady": "いいね。「置く」をタップ",
-      "targetsProgress": "授業の単語 {found}/{total}",
-      "showTargets": "授業の単語を見る",
-      "hideTargets": "授業の単語をかくす"
+      "targetsProgress": "授業の単語 {found}/{total}"
     },
     "practice": {
       "answerIs": "正しいつづりは",
@@ -23477,23 +22718,16 @@ const ja = {
     },
     "checklist": {
       "firstStudent": "最初の生徒が参加",
-      "firstGame": "初めてのライブゲームを開催",
-      "firstGameCta": "レポートを見る"
+      "firstGame": "初めてのライブゲームを開催"
     },
     "tools": {
       "students": "生徒",
-      "studentsStat": "人が在籍",
       "progress": "進み具合",
-      "progressStat": "直近7日と30日",
       "lastGame": "前回のゲーム",
       "assignments": "宿題",
-      "assignmentsStat": "件を配布中",
-      "assignmentsUnknown": "提出状況を見る",
       "analytics": "分析",
-      "analyticsStat": "生徒ごとの傾向",
       "proBadge": "Pro",
       "classes": "クラス",
-      "classesStat": "管理・名前の変更",
       "back": "クラスツール一覧"
     },
     "auth": {
@@ -23505,9 +22739,6 @@ const ja = {
     },
     "access": {
       "haveAccount": "アカウントをお持ちですか？ログイン"
-    },
-    "hq": {
-      "assignNudge": "宿題を出す"
     },
     "modeTags": {
       "vocabQuiz": "意味をえらぶ",
@@ -23589,7 +22820,6 @@ const ja = {
       "googleClassroom": "Google Classroom に投稿"
     },
     "lobby": {
-      "waitingForStudents": "生徒の参加を待っています",
       "lateJoins": "ゲーム終了後に {{count}} 人が参加しようとしました。新しいゲームを始めてください。",
       "lateJoinsOne": "ゲーム終了後に 1 人が参加しようとしました。新しいゲームを始めてください。"
     },
@@ -23967,11 +23197,8 @@ const ja = {
     "hq": {
       "accuracy": "正答率",
       "needHelp": "要サポート {count}人",
-      "allOnTrack": "全員順調",
-      "whoNeedsHelp": "つまずいているのは誰？",
       "hardest": "最難関:",
-      "openReport": "クラスレポートを開く",
-      "liveShort": "ライブ授業"
+      "openReport": "クラスレポートを開く"
     },
     "assign": {
       "who": "配布先",
@@ -23998,7 +23225,6 @@ const ja = {
       "tutorialsTitle": "5分でできる最初の授業",
       "tutorialsLead": "各ステップに時間の目安がついた4つの短いチュートリアル。ひとつ選んで、今日の授業で試してみましょう。",
       "categoriesTitle": "トピックから探す",
-      "articlesCount": "{count}件のガイド",
       "faqTitle": "すぐわかるQ&A",
       "ctaTitle": "クラスはワンタップで始められます",
       "ctaBody": "クラスで7日間無料、その後は月$9。カードの登録が必要、生徒のアカウントは不要。先生ホームを開いて「ライブ開始」を押すだけ。",
@@ -24126,9 +23352,7 @@ const ja = {
   // @gameShell:end
   // @hqCalm:start
   "hqCalm": {
-    "playWithoutClass": "クラスなしでゲームをする",
     "startAnyway": "このままゲームを始める",
-    "pulseUpsell": "助けが必要な生徒を見る · Pro",
     "change": "変更",
     "done": "完了",
     "pulseTitle": "クラスの様子",
@@ -24193,7 +23417,6 @@ const ja = {
       "joined": "{name}が参加！",
       "youreIn": "参加できました！",
       "watchBoard": "大きな画面を見てね。先生がゲームを始めます。",
-      "waitPractice": "先生の準備ができるまで練習しよう。",
       "waitReady": "準備ができたらボタンを押してね。先生がゲームを始めます。",
       "skipPractice": "練習をスキップ",
       "inClass": "クラス{count}人",
@@ -24277,11 +23500,8 @@ const ja = {
       "statLesson": "授業の単語",
       "playAgain": "もう一度",
       "nextMode": "次のモード",
-      "viewReport": "レポートを見る",
       "endGame": "ゲームを終了",
-      "noScores": "このラウンドは誰も得点できませんでした",
       "mostMissed": "見逃しが多かった単語",
-      "replayMissed": "見逃した単語でもう一回（{count}）",
       "replayFailed": "もう一回の準備ができませんでした。もう一度お試しください。",
       "replayUnconfirmed": "まだルームから応答がありません。次のラウンドは見つからなかった単語だけになるかもしれません。",
       "playAgainOffline": "ルームにつながりません。接続を確認して、もう一度お試しください。",
@@ -24303,7 +23523,6 @@ const ja = {
       "leave": "退出",
       "calculating": "単語を集計中…",
       "classGoal": "クラスの合計：{found}/{total}語",
-      "waitNext": "次は先生が決めるよ。待つ間にウォームアップ！",
       "moreFromRound": "このラウンドの詳細",
       "backToResults": "結果に戻る",
       "saveTitle": "次の授業のために順位を保存",
@@ -24446,9 +23665,6 @@ const ja = {
       "startLive": "ゲームを始める",
       "yourClasses": "あなたのクラス",
       "newClass": "新しいクラス",
-      "colClass": "クラス",
-      "colStudents": "生徒",
-      "colLastPlayed": "最後のプレイ",
       "students": "生徒 {count}人",
       "studentsOne": "生徒 1人",
       "classPage": "クラスページ",
@@ -24558,7 +23774,6 @@ const ja = {
     },
     "onboarding": {
       "title": "3ステップで最初のクラスゲーム",
-      "titleCompact": "準備をあと少しで完了",
       "howItWorks": {
         "title": "クラスゲームのしくみ",
         "hint": "よく出てくる4つの言葉",
@@ -24568,7 +23783,6 @@ const ja = {
         "wordList": { "title": "単語リスト", "body": "クラスで練習する単語。最初の1つは選んであり、いつでも変えられます。" }
       },
       "progress": "{total}つ中{done}つ完了",
-      "dismiss": "準備ステップを隠す",
       "steps": {
         "createClass": {
           "title": "クラスを作る",
@@ -24576,17 +23790,10 @@ const ja = {
           "cta": "最初のクラスを作る"
         },
         "shareCode": {
-          "title": "参加コードを共有する",
-          "body": "生徒はどの端末からでも参加できます。アカウントは不要です。",
-          "cta": "参加コードを表示する"
+          "title": "参加コードを共有する"
         },
         "tryDemo": {
-          "title": "2分のゲームを試す",
-          "body": "短いラウンドを1回。まだ誰も参加していなければ、ロビーで練習用ボットを追加できます。",
-          "cta": "2分のゲームを始める",
-          "bodyAwaitingPlayers": "ルームの準備ができました。あとは生徒を入れるだけです。参加コードかQRコードを黒板に映しましょう。",
-          "ctaAwaitingPlayers": "クラスコードを表示",
-          "titleAwaitingPlayers": "生徒をルームに入れよう"
+          "title": "2分のゲームを試す"
         }
       }
     },
@@ -24775,7 +23982,6 @@ const ja = {
       "lateJoin": "途中参加",
       "lateJoinHint": "ラウンド開始後も生徒が参加できます。",
       "options": "オプション",
-      "optionsHide": "オプションを隠す",
       "retry": "もう一度試す",
       "gameOptions": "ゲーム設定",
       "gameOptionsChange": "変更",
@@ -24948,9 +24154,6 @@ const ja = {
     "gridTitle": "このラウンドで誰がどの単語を逃したか",
     "namesNote": "生徒の名前が表示されます。画面を投影する前に閉じてください。",
     "close": "閉じる",
-    "proDepthTitle": "Teacher Pro でできること",
-    "proDepth": "週ごとの伸び · 全クラスの書き出し · 保護者向けレポート",
-    "schoolQuote": "学校でまとめて導入しますか？見積もりを依頼",
     "noWords": "このラウンドには確認するレッスンの単語がありませんでした。"
   },
   // @eduProResults:end

@@ -8,15 +8,6 @@ export type TrainingSkillId = 'firstWord' | 'diagonal' | 'directionChange' | 'ta
 const TARGET_SCORE = 15;
 const TARGET_WORDS = 5;
 
-interface TrainingProgressState {
-  /** Set of completed skill IDs */
-  completedSkills: Set<TrainingSkillId>;
-  /** Skill that was just unlocked (for celebration animation) */
-  justUnlocked: TrainingSkillId | null;
-  /** Whether all skills are complete */
-  isComplete: boolean;
-}
-
 interface UseTrainingProgressOptions {
   /** Is training mode enabled? */
   enabled: boolean;

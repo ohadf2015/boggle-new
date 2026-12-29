@@ -18,8 +18,9 @@ const LOCK_TTL_MS = 15 * 60_000;
 /**
  * POST /api/cron/teacher-weekly-digest
  *
- * Monday morning: one 7-day completion/accuracy email per teacher who has a
- * classroom, with a Polar CTA at /{locale}/teacher/upgrade for free teachers.
+ * Monday morning: one 7-day completion/accuracy email per teacher with a class where a
+ * student played or finished an assignment that week; quiet classes are left out, and a
+ * teacher with only quiet classes gets no email. Carries a Polar CTA at /{locale}/teacher/upgrade for free teachers.
  * Test accounts are skipped; each teacher-week is claimed in `teacher_lifecycle_sends`
  * before sending, so a retry or manual trigger never emails a teacher twice.
  *
@@ -62,6 +63,8 @@ export async function POST(request: NextRequest) {
         list.push(t.userId);
         userIdsByEmail.set(emailKey(t.email), list);
       }
+      const hasClass = new Set(inputs.classrooms.map((c) => c.teacherId));
+      const quiet = new Set(teachers.filter((t) => hasClass.has(t.userId)).map((t) => emailKey(t.email))).size - assembled.length;
       const audience = await loadLifecycleAudience(
         supabase,
         assembled.flatMap((d) => userIdsByEmail.get(emailKey(d.email)) ?? [d.teacherId]),
@@ -83,7 +86,7 @@ export async function POST(request: NextRequest) {
 
       logger.log(
         `[Weekly Digest] ${digests.length} teachers due week ${week}${dry ? ' (dry run)' : ''}; ` +
-          `skipped ${unsubscribed} unsubscribed, ${unreachable} with no unsubscribe link, ` +
+          `skipped ${quiet} with only quiet classes, ${unsubscribed} unsubscribed, ${unreachable} with no unsubscribe link, ` +
           `${alreadySent.size} already sent, ${inputs.excludedTestAccounts} test accounts`,
       );
 
@@ -92,6 +95,7 @@ export async function POST(request: NextRequest) {
           dry: true,
           due: digests.length,
           week,
+          quiet,
           unsubscribed,
           unreachable,
           plan: digests.map((d) => ({ email: d.email, locale: d.locale, classrooms: d.classrooms.length, hasPro: d.hasPro })),
@@ -123,7 +127,7 @@ export async function POST(request: NextRequest) {
         }
         sent += 1;
       }
-      const summary = { sent, failed, raced, due: digests.length, week, unsubscribed, unreachable, alreadySent: alreadySent.size };
+      const summary = { sent, failed, raced, due: digests.length, week, quiet, unsubscribed, unreachable, alreadySent: alreadySent.size };
       await writeHeartbeat(supabase, DIGEST_JOB, summary);
       return summary;
     });

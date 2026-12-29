@@ -13,6 +13,19 @@ export interface DailyEntry {
   score: number;
   /** Blast Run: how far they got. */
   wave?: number;
+  waves?: number;
+  stars?: number[];
+}
+/** Whose streak and quests a finished daily counts for. An account wins over the phone's guest id. */
+export interface DailyOwner {
+  user?: string | null;
+  guest?: string | null;
+}
+/** Everything a finished daily is worth outside the game. */
+export interface DailyResult extends DailyEntry {
+  words: number;
+  longest: number;
+  won: boolean;
 }
 export type DailyStanding = Pick<DailyView, 'mine' | 'of' | 'top'>;
 
@@ -24,6 +37,8 @@ export interface DailyBoard {
 }
 
 export const TOP = 10;
+/** Blast Run is shorter as a daily: two bosses instead of three. */
+export const DAILY_WAVES = 6;
 /** Somebody whose phone rang gets this long to come back to the run. */
 export const DAILY_GONE_MS = 15 * 60_000;
 export const slotKey = (s: DailySlot): string => `${s.day}:${s.lang}:${s.game}`;
@@ -54,7 +69,7 @@ export class MemoryBoard implements DailyBoard {
     const rows = [...(this.days.get(slotKey(slot)) ?? [])].map(([k, entry]) => ({ key: k, entry })).sort((a, b) => b.entry.score - a.entry.score);
     const all = places(rows, key);
     const mine = all.find((r) => r.me);
-    return { of: all.length, top: all.slice(0, TOP), mine: mine ? { score: mine.score, wave: mine.wave, place: mine.place } : null };
+    return { of: all.length, top: all.slice(0, TOP), mine: mine ? { score: mine.score, wave: mine.wave, waves: mine.waves, stars: mine.stars, place: mine.place } : null };
   }
 
   async record(slot: DailySlot, key: string, entry: DailyEntry): Promise<DailyStanding> {

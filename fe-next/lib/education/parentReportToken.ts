@@ -95,14 +95,3 @@ export function verifyParentReportToken(
 
   return payload;
 }
-
-/**
- * Build the shareable parent-report URL, same idiom as `classroomJoinUrl`.
- * The link embeds the teacher's CURRENT UI language as the default — the
- * report page itself offers the other 5 locales so the parent can switch to
- * their own without the teacher having to guess it up front.
- */
-export function parentReportUrl(origin: string, language: string, token: string): string {
-  const base = origin.replace(/\/$/, '');
-  return `${base}/${language}/report/${token}`;
-}

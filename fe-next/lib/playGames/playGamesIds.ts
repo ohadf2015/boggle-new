@@ -30,12 +30,3 @@ export const PLAY_GAMES_ACHIEVEMENTS = {
   wordSmith: env('NEXT_PUBLIC_PGS_ACH_WORD_SMITH', 'CgkIruzLyugaEAIQCA'),
   dailyDevotee: env('NEXT_PUBLIC_PGS_ACH_DAILY_DEVOTEE', 'CgkIruzLyugaEAIQCQ'),
 } as const;
-
-/** Incremental achievements: total steps needed to unlock (mirrors Console config). */
-export const PLAY_GAMES_INCREMENTAL_STEPS = {
-  wordSmith: 500,
-  dailyDevotee: 30,
-} as const;
-
-export type PlayGamesLeaderboardKey = keyof typeof PLAY_GAMES_LEADERBOARDS;
-export type PlayGamesAchievementKey = keyof typeof PLAY_GAMES_ACHIEVEMENTS;

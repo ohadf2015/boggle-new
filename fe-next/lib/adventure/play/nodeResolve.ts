@@ -8,7 +8,7 @@
  * of granting it twice.
  */
 import { makeRng } from './rng';
-import { RELIC_IDS, POTION_HEAL, isPotionId, type RelicId } from './relics';
+import { RELIC_IDS, isPotionId, type RelicId } from './relics';
 import {
   maxHpOf, hintBonusOf, restUpgrade, spendGold, grantGold, type RunPayload,
 } from './runToken';
@@ -21,8 +21,6 @@ export const REST_HEAL_FRACTION = 0.5;
 export const TREASURE_GOLD = 45;
 /** How many unowned relics a chest puts on the lid beside its gold pile. */
 export const TREASURE_OFFER_RELICS = 2;
-
-export type RestChoice = 0 | 1 | 2;
 
 /** One prize on an open chest's lid. The player takes exactly one, or none. */
 export type TreasureOffer = { kind: 'relic'; id: RelicId } | { kind: 'gold'; amount: number };
@@ -196,6 +194,3 @@ export function applyNodeChoice(run: RunPayload, node: MapNode, choice: number, 
   const next = mark(applyOutcome(run, out, seed, node.id), index);
   return { ok: true, run: next, state: { kind: 'event', id: ev.id, choices: ev.choices.length, taken: index, outcome: out } };
 }
-
-/** Potion strength the shop sells, exported so the UI can label the heal item. */
-export const SHOP_HEAL_AMOUNT = POTION_HEAL;

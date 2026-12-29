@@ -7,7 +7,7 @@ import { sanitizeGuestDisplayName } from './utils';
 import { GUEST_COOKIE, verifyGuestToken } from '@/lib/auth/guestCookie';
 
 // ponytail: classic daily_puzzle_attempts left out — its leaderboard is Redis-cached and would need invalidation
-const GUEST_NAME_TABLES = ['daily_word_hunt_attempts', 'daily_word_wheel_attempts'] as const;
+const GUEST_NAME_TABLES = ['daily_word_hunt_attempts', 'daily_word_wheel_attempts', 'daily_blast_attempts'] as const;
 // Each of these keys its guest rows on a different id, so each gets its own lookup.
 const TOWER_TABLE = 'daily_word_tower_attempts';
 const BRIDGE_TABLE = 'connections_daily_scores';

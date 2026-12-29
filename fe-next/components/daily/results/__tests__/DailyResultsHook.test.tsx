@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock('@/components/results/ResultsSocialSlot', () => ({
-  ResultsSocialSlot: (p: { holdNamePrompt?: boolean; quietSignIn?: boolean; rival?: unknown }) => <div data-testid="results-social-slot" data-hold-name={String(!!p.holdNamePrompt)} data-quiet={String(!!p.quietSignIn)} data-rival={String(p.rival)} />,
+  ResultsSocialSlot: (p: { holdNamePrompt?: boolean; holdGuestSave?: boolean; rival?: unknown }) => <div data-testid="results-social-slot" data-hold-name={String(!!p.holdNamePrompt)} data-hold-ask={String(!!p.holdGuestSave)} data-rival={String(p.rival)} />,
 }));
 
 const playedStatus = {
@@ -70,6 +70,6 @@ describe('DailyResultsHook', () => {
   it('Given the daily screens carry their own guest name editor, Then the social slot holds its name prompt back', () => {
     renderHook();
     expect(screen.getByTestId('results-social-slot')).toHaveAttribute('data-hold-name', 'true');
-    expect(screen.getByTestId('results-social-slot')).toHaveAttribute('data-quiet', 'true');
+    expect(screen.getByTestId('results-social-slot')).toHaveAttribute('data-hold-ask', 'true');
   });
 });

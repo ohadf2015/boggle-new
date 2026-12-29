@@ -43,12 +43,3 @@ export const TV_STAGE_ZOOM_TIERS: readonly TvStageZoomTier[] = [
 ] as const;
 
 export const TV_STAGE_ZOOM_CLASS = TV_STAGE_ZOOM_TIERS.map((tier) => tier.className).join(' ');
-
-/** The zoom a `width`x`height` viewport gets. 1 = unscaled. */
-export function tvStageZoom(width: number, height: number): number {
-  let zoom = 1;
-  for (const tier of TV_STAGE_ZOOM_TIERS) {
-    if (width >= tier.minWidth && height >= tier.minHeight) zoom = tier.zoom;
-  }
-  return zoom;
-}

@@ -236,6 +236,7 @@ export function DailyTowerResults(p: Props) {
             maxWidth="lg:max-w-4xl"
             hero={hero}
             primary={p.nextSlot}
+            guestAsk={{ counted: daily.growthM > 0 }}
             hook={hook}
             board={board}
             folds={[{ id: 'rivals', title: t('wordTowerV2.rivals.title'), body: rivalsAndEstate }]}

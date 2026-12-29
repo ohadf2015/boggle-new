@@ -17,39 +17,11 @@ export interface PermissionResult {
 }
 
 /**
- * User preferences for push notifications
- */
-export interface PushNotificationPreferences {
-  /** Whether push notifications are enabled */
-  enabled: boolean;
-  /** Hour to send notification (0-23), default 9 */
-  hour: number;
-  /** Minute to send notification (0-59), default 0 */
-  minute: number;
-}
-
-/**
- * Default preferences
- */
-export const DEFAULT_PUSH_PREFERENCES: PushNotificationPreferences = {
-  enabled: true,
-  hour: 9,
-  minute: 0,
-};
-
-/**
  * Notification IDs for different notification types
  * Using fixed IDs allows us to update/cancel specific notifications
  */
 export const NOTIFICATION_IDS = {
   DAILY_CHALLENGE: 1001,
-} as const;
-
-/**
- * Action type IDs for notification interactions
- */
-export const ACTION_TYPE_IDS = {
-  DAILY_CHALLENGE: 'DAILY_CHALLENGE_ACTION',
 } as const;
 
 /**
@@ -108,42 +80,6 @@ export const NOTIFICATION_MESSAGES: NotificationMessage[] = [
     hasLetterHint: false,
   },
 ];
-
-/**
- * Deep link routes for notification actions
- */
-export const NOTIFICATION_ROUTES = {
-  DAILY_CHALLENGE: '/daily',
-} as const;
-
-/**
- * Storage keys for notification-related data
- */
-export const STORAGE_KEYS = {
-  PUSH_PREFERENCES: 'lexiclash_push_preferences',
-  LAST_NOTIFICATION_INDEX: 'lexiclash_last_notification_index',
-} as const;
-
-/**
- * Result of scheduling a notification
- */
-export interface ScheduleResult {
-  success: boolean;
-  notificationId?: number;
-  error?: string;
-}
-
-/**
- * Options for scheduling a daily notification
- */
-export interface DailyScheduleOptions {
-  /** Hour to schedule (0-23) */
-  hour: number;
-  /** Minute to schedule (0-59) */
-  minute: number;
-  /** Optional letter hint to include in message */
-  letterHint?: string;
-}
 
 /**
  * Category-level notification preferences

@@ -15,6 +15,7 @@ export const ja: V2Strings = {
   daily: {
     title: '今日の{game}', same: { run: '今日は全員が同じタワーから始めます。', rarest: '今日は全員に同じ5つのヒントが出ます。' }, once: '記録されるのは1回だけです。', start: '始める', done: '今日はここまで', tomorrow: '次は明日です',
     first: '今日の記録はまだありません。最初の1人になろう', board: '今日の記録', off: '今日の記録を読み込めません。ゲームは遊べます。', friends: '友だちと遊ぶ',
+    blast: 'ブラスト3D', streak: '{n}日連続', next: '次は{game}', back: '今日のゲームへ', best: '今週の自己ベスト', hunt: 'ワードハントで遊ぶ',
   },
   room: 'ルーム {code}',
   invite: '招待',
@@ -194,6 +195,10 @@ export const ja: V2Strings = {
     mine: '持っているお守り',
     longer: 'ここでは4文字以上です',
     reached: 'ウェーブ{n}、最高の単語は{points}点',
+    bossDown: 'ボス撃破！',
+    boss: 'ボス {n}',
+    stars: '星 {n} / {total}',
+    spare: '残り手数 {n}。+{points}',
     kinds: { warm: 'ウォームアップ', gems: '宝石ラッシュ', bombs: 'ボム部隊', stones: '落石', boss: 'ボス！' },
     kindHow: { gems: '宝石は1個につき5点プラス', bombs: 'ボムはまわりをまとめて消します', stones: '石はとなりで爆発させるとこわれます' },
     tricks: { stones: '石を投げてきます。', long: '短い単語は効きません。' },

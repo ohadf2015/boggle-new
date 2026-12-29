@@ -41,7 +41,6 @@ import {
   trackTeacherProUpgradeClick,
   trackTeacherProCheckoutStarted,
   trackEduProCheckoutFailed,
-  trackTeacherTrialUpgradeCtaClicked,
   trackProGateViewed,
   trackProUpgradeClicked,
   trackTeacherPlanGateShown,
@@ -198,15 +197,6 @@ describe('other Teacher Pro checkout touchpoints', () => {
     expect(captureMock.mock.calls.map((c) => c[0])).not.toContain('checkout_open');
   });
 
-  it('Given the HQ trial-strip upgrade tap, When tracked, Then checkout_open fires', () => {
-    trackTeacherTrialUpgradeCtaClicked({ trial_days_remaining: 4 });
-    expect(captureMock).toHaveBeenCalledWith('checkout_open', {
-      source: 'dashboard_trial_strip',
-      trial_days_remaining: 4,
-      product: 'teacher_pro',
-    });
-  });
-
   it('Given PostHog throws, When tracked, Then the click handler is never broken', () => {
     captureMock.mockImplementationOnce(() => {
       throw new Error('posthog down');
@@ -310,21 +300,6 @@ describe('trackEduProCheckoutReturnLanded', () => {
     } finally {
       fetchSpy.mockRestore();
     }
-  });
-});
-
-describe('trackEduProMissedHomeworkAssigned', () => {
-  beforeEach(() => captureMock.mockReset());
-
-  it('Given a homework assignment, When tracked, Then it fires with snake_case counts', async () => {
-    const { trackEduProMissedHomeworkAssigned } = await import('../proFunnelTelemetry');
-    trackEduProMissedHomeworkAssigned({ classroomId: 'c1', studentCount: 2, wordCount: 3, lessonCount: 1 });
-    expect(captureMock).toHaveBeenCalledWith('edu_pro_missed_homework_assigned', {
-      classroom_id: 'c1',
-      student_count: 2,
-      word_count: 3,
-      lesson_count: 1,
-    });
   });
 });
 

@@ -1,11 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  practiceTargetUrl,
-  isValidPracticeMode,
-  PRACTICE_MODES,
-  getNextPracticeMode,
-  nextPracticeUrl,
-} from '../practiceRoute';
+import { practiceTargetUrl, PRACTICE_MODES, getNextPracticeMode, nextPracticeUrl } from '../practiceRoute';
 
 describe('practiceTargetUrl', () => {
   it('maps wordHunt to /daily/word-hunt with practice flag', () => {
@@ -40,24 +34,6 @@ describe('PRACTICE_MODES catalog', () => {
 
   it('includes the three teachable modes', () => {
     expect(PRACTICE_MODES).toEqual(['classic', 'wordHunt', 'wheelRush']);
-  });
-});
-
-describe('isValidPracticeMode', () => {
-  it('accepts modes in the practice catalog', () => {
-    expect(isValidPracticeMode('classic')).toBe(true);
-    expect(isValidPracticeMode('wordHunt')).toBe(true);
-    expect(isValidPracticeMode('wheelRush')).toBe(true);
-  });
-
-  it('rejects blast at the route layer (no practice tutorial yet)', () => {
-    expect(isValidPracticeMode('blast')).toBe(false);
-  });
-
-  it('rejects unknown strings', () => {
-    expect(isValidPracticeMode('blastoff')).toBe(false);
-    expect(isValidPracticeMode('')).toBe(false);
-    expect(isValidPracticeMode('word-hunt')).toBe(false);
   });
 });
 

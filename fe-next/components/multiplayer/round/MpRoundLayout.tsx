@@ -21,6 +21,10 @@ import { useRoundJuice, type RoundSocket } from './useRoundJuice';
 import { mergeServerWords, useServerAcceptedWords } from './useServerAcceptedWords';
 import { useRoundFrameToastLane } from './useRoundToastLane';
 import { MpRoundRailContext, MpRoundTrayContext, type MpRoundTrayValue } from './MpRoundTray';
+import { Board3dProvider } from '@/components/board/depth/board3dContext';
+import { BoardArena } from '@/components/board/depth/BoardArena';
+import { useBoard3d } from '@/components/board/depth/useBoard3d';
+import depthStyles from '@/components/board/depth/depth.module.css';
 import styles from './round.module.css';
 
 interface FoundWordLike {
@@ -72,6 +76,8 @@ export interface MpRoundLayoutProps {
   hudBadge?: ReactNode;
   /** Classroom duel owns the voice: overall-rank callouts and lead banners stay quiet. */
   quietRank?: boolean;
+  /** Room code: everyone in the room lands on the same side of the 3D board comparison. */
+  roomId?: string;
 }
 
 /**
@@ -97,12 +103,14 @@ function MpRoundLayoutImpl({
   dock,
   hudBadge,
   quietRank,
+  roomId = '',
 }: MpRoundLayoutProps) {
   const wide = useMediaQuery('(min-width: 1024px)');
   const { t } = useLanguage();
   const classroom = useClassroomBoard();
   const reduceMotion = useShouldReduceMotion();
   const mode = roundModeMeta(gameMode);
+  const board3d = useBoard3d({ gameCode: roomId, eligible: mode.slug === 'classic' && !classroom, live: revealed });
   const ModeIcon = MODE_ICONS[mode.icon] ?? FALLBACK_MODE_ICON;
 
   // One roster source for host and joiner (lib/multiplayer/roster).
@@ -165,7 +173,9 @@ function MpRoundLayoutImpl({
   return (
     <MpRoundTrayContext.Provider value={trayValue}>
     <MpRoundRailContext.Provider value={wide ? railNode : null}>
-    <div data-testid="mp-round-layout" data-mode={mode.slug} className={cn(styles.layout, (classroom ? 'relative flex-1 min-h-0 w-full h-full bg-edu-page' : 'relative flex-1 min-h-0 w-full h-full bg-neo-navy'))}>
+    <Board3dProvider value={board3d}>
+    <div data-testid="mp-round-layout" data-mode={mode.slug} className={cn(styles.layout, (classroom ? 'relative flex-1 min-h-0 w-full h-full bg-edu-page' : 'relative flex-1 min-h-0 w-full h-full bg-neo-navy'), board3d.on && depthStyles.stage)}>
+      {board3d.on && <BoardArena comboLevel={comboLevel} />}
       <div className={cn(styles.areaHud, 'relative z-20 min-w-0')}>
         <MpRoundHud
           remainingTime={Math.max(0, remainingTime ?? 0)}
@@ -249,7 +259,7 @@ function MpRoundLayoutImpl({
           'relative min-h-0 min-w-0 flex flex-col',
           !revealed && 'invisible',
           // The drop runs once, when the class lands (the GO render).
-          revealed && !reduceMotion && styles.boardDrop,
+          revealed && !reduceMotion && !board3d.on && styles.boardDrop,
         )}
       >
         {canvas}
@@ -305,7 +315,7 @@ function MpRoundLayoutImpl({
           </div>
         )}
         <span data-testid="mp-reject-sr" aria-live="polite" className="sr-only">{juice.rejectText ?? ''}</span>
-        <MpScoreFloaters floaters={juice.floaters} />
+        {!board3d.on && <MpScoreFloaters floaters={juice.floaters} />}
       </div>
       {juice.timeUp && (
         <div className={cn(styles.areaBoard, 'pointer-events-none relative z-40 flex items-center justify-center')}>
@@ -338,6 +348,7 @@ function MpRoundLayoutImpl({
         slotNode,
       )}
     </div>
+    </Board3dProvider>
     </MpRoundRailContext.Provider>
     </MpRoundTrayContext.Provider>
   );

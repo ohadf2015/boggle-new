@@ -11,6 +11,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 // ── ResultsBannerSlot mock (added in 2026-05-05; pulls in useAdMob) ──────────
+vi.mock('@/components/progression/GuestSaveCard', () => ({ GuestSaveCard: () => null, isGuestSaveDue: () => false }));
 vi.mock('../results/DailyResultsHook', () => ({ DailyResultsHook: () => <div data-testid="daily-results-hook" /> }));
 vi.mock('@/components/ads/ResultsBannerSlot', () => ({ default: () => null }));
 

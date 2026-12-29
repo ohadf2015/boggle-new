@@ -16,8 +16,6 @@ import posthog from '@/lib/analytics/lazyPosthog';
 
 const MIN_ENGAGED_MS = 2000;
 
-export type AbandonReason = 'pagehide' | 'hidden' | 'spa_navigate' | 'exit';
-
 export interface AbandonExtras {
   words_found?: number;
   /** Running score, so the admin log can tell a scored leave from an empty one. */

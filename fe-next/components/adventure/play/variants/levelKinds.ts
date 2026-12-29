@@ -48,11 +48,3 @@ export function ruleKeysOf(lvl: Pick<PlayLevel, 'kind' | 'twist'>): RuleKeys {
   if (twist) out.modifier = `adventurePlay.variety.twist.${twist}`;
   return out;
 }
-
-export type PathState = 'cleared' | 'current' | 'ahead';
-
-/** Where a level sits on the active run's path (null = no run in progress). */
-export function runPathState(level: number, runStep: number | null): PathState | null {
-  if (runStep == null) return null;
-  return level < runStep ? 'cleared' : level === runStep ? 'current' : 'ahead';
-}

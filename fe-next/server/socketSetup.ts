@@ -14,7 +14,9 @@ import { cleanupStaleGames, cleanupEmptyRooms, getActiveRooms } from '../backend
 import { broadcastActiveRooms } from '../backend/utils/socketHelpers';
 import { purgeStaleSocketEntries, getSocketMapSizes } from '../backend/modules/userManager';
 import { registerDuelHandlers } from '../backend/handlers/duel';
-import { adminFromToken, mayPlay } from '../backend/v2/access';
+import { getSupabase } from '../backend/modules/supabaseServer';
+import { adminFromToken, mayPlay, userFromToken } from '../backend/v2/access';
+import { creditDailyBlast } from '../backend/v2/dailyCredit';
 import { registerV2 } from '../backend/v2/namespace';
 import { limitConnectionsPerIp, limitTotalConnections } from './connectionLimits';
 import { pruneSolverCaches } from '../backend/modules/boggleSolver';
@@ -165,6 +167,8 @@ export function createSocketServer(httpServer: HttpServer, corsOrigin: string): 
 
   stopV2 = registerV2(io, {
     allow: (token) => mayPlay(token, (t) => adminFromToken(t, supabase)),
+    whoIs: (token) => userFromToken(token, supabase),
+    hub: { credit: (slot, owner, result) => creditDailyBlast(getSupabase(), slot, owner, result) },
     log: (message, extra) => socketLogger.error(extra ?? {}, message),
   }).stop;
 
@@ -271,12 +275,4 @@ export function clearCleanupTimers(): void {
   }
   cleanupTimers.clear();
   stopV2?.();
-}
-
-/**
- * Get the set of cleanup timers (for external management)
- * @returns Set of timer IDs
- */
-export function getCleanupTimers(): Set<NodeJS.Timeout> {
-  return cleanupTimers;
 }

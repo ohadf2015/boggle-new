@@ -17,11 +17,7 @@ import {
   type MissedWordsPracticeSheetLabels,
 } from './missedWordsPracticeSheet';
 import { buildUnpluggedReteachUrl } from './unpluggedReteachLive';
-import {
-  toClassGapPayload,
-  type ClassGapShareInput,
-  type ClassGapSharePayload,
-} from './classGapShare';
+import { type ClassGapShareInput, type ClassGapSharePayload } from './classGapShare';
 
 export const UNPLUGGED_PACK_QR_UTM = {
   utm_source: 'unplugged_pack',
@@ -67,19 +63,6 @@ function sanitizeText(value: string, max: number): string {
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, max);
-}
-
-function isPayload(
-  value: ClassGapShareInput | ClassGapSharePayload,
-): value is ClassGapSharePayload {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'lesson' in value &&
-    typeof (value as ClassGapSharePayload).lesson === 'string' &&
-    Array.isArray((value as ClassGapSharePayload).missedWords) &&
-    !('lessonNames' in value)
-  );
 }
 
 /** Absolute Unplugged Live URL with pack QR UTMs (analytics + deep-link). */
@@ -318,19 +301,4 @@ export function openUnpluggedReteachPrintablePack(
     return false;
   }
   return true;
-}
-
-/** Helper: build pack input payload fields from a class-gap shape. */
-export function packFieldsFromClassGap(
-  input: ClassGapShareInput | ClassGapSharePayload,
-): Pick<UnpluggedReteachPrintablePackInput, 'lesson' | 'teacher' | 'missedWords' | 'found' | 'total' | 'locale'> {
-  const payload = isPayload(input) ? input : toClassGapPayload(input);
-  return {
-    lesson: payload.lesson,
-    teacher: payload.teacher,
-    missedWords: payload.missedWords,
-    found: payload.found,
-    total: payload.total,
-    locale: payload.locale,
-  };
 }

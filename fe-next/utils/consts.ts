@@ -39,8 +39,6 @@ export type {
 
 export { hebrewLetters, russianLetters, russianLetterPool };
 
-export const englishLetters: string[] = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-
 export const swedishLetters: string[] = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'.split('');
 
 // Spanish letters - standard Latin alphabet plus Ñ and accented vowels
@@ -87,9 +85,6 @@ export const getDeadzoneThreshold = (): number => {
 
 // ==================== Combo System ====================
 
-// Time in ms to maintain combo between words (8 seconds)
-export const COMBO_TIMEOUT_MS = 8000;
-
 // Number of valid words needed to earn a combo shield
 export const COMBO_SHIELD_INTERVAL = 10;
 
@@ -99,17 +94,11 @@ export const COMBO_SHIELD_INTERVAL = 10;
 export const USERNAME_MIN_LENGTH = 2;
 export const USERNAME_MAX_LENGTH = 20;
 
-// Room name constraints
-export const ROOM_NAME_MIN_LENGTH = 2;
-export const ROOM_NAME_MAX_LENGTH = 30;
 
 // Game code constraints
 export const GAME_CODE_MIN_LENGTH = 6;
 export const GAME_CODE_MAX_LENGTH = 10;
 
-// Word constraints
-export const WORD_MIN_LENGTH = 2;
-export const WORD_MAX_LENGTH = 20;
 
 // Password constraints
 export const PASSWORD_MIN_LENGTH = 8;

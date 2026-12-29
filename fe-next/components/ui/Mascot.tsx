@@ -18,7 +18,6 @@ export {
   getMascotBgType,
   getMascotBgTypeForSrc,
   isVideoVariant,
-  isGifVariant,
 } from './mascotData';
 
 /**

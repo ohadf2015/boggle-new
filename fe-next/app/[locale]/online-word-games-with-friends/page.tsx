@@ -218,6 +218,7 @@ export default async function OnlineWordGamesWithFriendsPage({ params }: PagePro
             { href: `/${locale}/competitive-word-games`, title: 'Competitive Word Games', body: 'How the daily, monthly and all-time leaderboards work' },
             { href: `/${locale}/free-multiplayer-word-game`, title: 'Multiplayer Word Game Online', body: 'Real-time Scrabble alternative — play live' },
             { href: `/${locale}/scrabble-alternative-online`, title: 'Online Multiplayer Scrabble Alternative', body: 'One live grid for the whole group, in the browser' },
+            { href: '/en/blog/most-popular-word-games-2026', title: 'New Word Games in 2026', body: 'What launched this year and which older games people still play' },
             { href: `/${locale}/word-games-online-free`, title: 'Word Games Online Free', body: '7+ free modes — no download, no signup' },
           ]}
         />

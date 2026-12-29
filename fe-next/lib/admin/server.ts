@@ -23,18 +23,3 @@ export function getSupabaseAdmin(): SupabaseClient | null {
   }
   return client;
 }
-
-/**
- * Get Supabase admin client or throw error
- * Use when database access is required (fails fast)
- *
- * @throws Error if Supabase is not configured
- * @returns Supabase client
- */
-export function requireSupabaseAdmin(): SupabaseClient {
-  const client = getSupabaseAdmin();
-  if (!client) {
-    throw new Error('Database not configured');
-  }
-  return client;
-}

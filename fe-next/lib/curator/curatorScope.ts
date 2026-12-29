@@ -118,15 +118,6 @@ export function canProposeKind(tier: number, kind: CuratorProposalKind): boolean
   return tier >= 1 && tier >= minTierForProposalKind(kind);
 }
 
-/** Cumulative list of proposal kinds a tier can perform — for UI display. */
-export function proposalKindsForTier(tier: number): CuratorProposalKind[] {
-  const kinds: CuratorProposalKind[] = [];
-  for (const cap of CURATOR_TIER_CAPABILITIES) {
-    if (tier >= cap.tier) kinds.push(...cap.unlocks);
-  }
-  return kinds;
-}
-
 // ---------------------------------------------------------------------------
 // Gamification — points are awarded ONLY when a proposal is ratified, so spam
 // (un-ratified proposals) earns nothing. Positive contributions weigh highest.

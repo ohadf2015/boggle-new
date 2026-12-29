@@ -164,6 +164,14 @@ describe('/api/cron/teacher-day2-value', () => {
     expect(h.heartbeats).toEqual(['teacher-day2-value']);
   });
 
+  it('Given only a rehearsal seat played, Then nothing is sent or claimed', async () => {
+    h.tables.classroom_memberships.data[0].is_rehearsal = true;
+    const body = await (await POST(makeRequest())).json();
+    expect(body).toMatchObject({ sent: 0, due: 0, quiet: 1 });
+    expect(h.sendEmailSpy).not.toHaveBeenCalled();
+    expect(h.claimed.size).toBe(0);
+  });
+
   it('does not send or claim on a dry run', async () => {
     const res = await POST(makeRequest({ dry: true }));
     const body = await res.json();

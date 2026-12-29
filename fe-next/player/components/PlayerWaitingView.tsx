@@ -268,7 +268,7 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
         <span className="shrink-0 inline-block neo-mascot-idle">
           <DJMascot size="xs" className="!w-[min(calc(88px*var(--mp-u,1)),10vh)] !h-[min(calc(88px*var(--mp-u,1)),10vh)] min-h-12 min-w-12 shrink-0 -rotate-3 rounded-neo-lg border-3 border-neo-black shadow-hard overflow-hidden" alt="" />
         </span>
-        <LobbyQuip t={t} className="min-w-0 rounded-neo border-2 border-neo-black bg-neo-cream px-3 py-1.5 text-start font-neo-body text-[length:calc(13px*var(--mp-u,1))] font-bold leading-snug text-neo-black shadow-hard-sm rotate-1" />
+        <LobbyQuip t={t} className="min-w-0 rounded-neo border-2 border-neo-black bg-neo-cream px-3 py-1.5 text-start font-neo-body text-[length:calc(13px*var(--mp-u,1))] max-[719px]:text-sm font-bold leading-snug text-neo-black shadow-hard-sm rotate-1" />
       </div>
       {/* The shared status line truncates to one line; here it has room to wrap. */}
       <div className="min-w-0 max-w-md flex flex-col items-center gap-2 [&_p]:whitespace-normal [&_p]:line-clamp-3 [&_p]:text-neo-white/85 edu-sky:[&_p]:text-edu-ink/85 [&_p]:font-bold [&_p]:text-[length:calc(15px*var(--mp-u,1))]">
@@ -292,7 +292,7 @@ const PlayerWaitingView: React.FC<PlayerWaitingViewProps> = (props): React.React
             gameLanguage ? (
               <span className="inline-flex items-center gap-1.5 h-10 px-3 rounded-neo border-2 border-neo-black bg-neo-navy-light edu-sky:bg-edu-surface shadow-hard-sm min-w-0">
                 <span aria-hidden="true" className="text-base leading-none">{languageFlag(gameLanguage)}</span>
-                <span data-testid="lobby-language-name" className="truncate text-xs font-bold uppercase tracking-wider text-neo-lime edu-sky:text-edu-lime-ink max-[419px]:sr-only">{t(languageLabelKey(gameLanguage))}</span>
+                <span data-testid="lobby-language-name" className="truncate text-xs max-[719px]:text-sm font-bold uppercase tracking-wider text-neo-lime edu-sky:text-edu-lime-ink max-[419px]:sr-only">{t(languageLabelKey(gameLanguage))}</span>
               </span>
             ) : null
           }

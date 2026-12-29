@@ -9,7 +9,8 @@ import { dialLocal } from '../link/localLink';
 import type { Dial, LinkEvents } from '../link/link';
 
 // The 3D stage needs a graphics chip. Without one the game must still be playable, which is what this checks.
-vi.mock('../stage/Stage', () => ({ Stage: class { constructor() { throw new Error('no WebGL'); } } }));
+const made = vi.hoisted(() => vi.fn());
+vi.mock('../stage/Stage', () => ({ Stage: class { constructor() { made(); throw new Error('no WebGL'); } } }));
 
 const clue = (id: string, kind: 'list' | 'rule' = 'list'): ClueData => ({ id, text: `Clue ${id}`, kind, rule: { contains: 'a' }, show: {}, crowd: { cat: 300, bat: 40, yak: 1 } });
 const words = { source: '', words: 'cat dog sun tea ten net rat tar art ear eat ate sea toe one nose rose tone note tear rate near earn seat east tire rite aeon' };
@@ -36,6 +37,14 @@ const open = (dial: Dial = dialLocal({ clues, globe, tally: new MemoryTally(), i
   render(<V2App locale="en" code="" dial={dial} onExit={() => {}} />);
 
 describe('a game on screen', () => {
+  // three.js logs an error for every renderer it cannot build, and each one became a Sentry issue.
+  it('never builds the 3D stage in a browser without WebGL', async () => {
+    made.mockClear();
+    open();
+    await until(/cannot show the 3D island/);
+    expect(made).not.toHaveBeenCalled();
+  });
+
   it('goes from the lobby through a round to the standings, with bots', async () => {
     open();
     await waitFor(() => screen.getByRole('button', { name: "I'm ready" }));
@@ -182,5 +191,14 @@ describe('people whose language has no word list yet', () => {
     await import('../strings/es');
     render(<V2App locale="es" code="" dial={dialLocal({ clues, globe, tally: new MemoryTally(), isWord: () => false })} onExit={() => {}} />);
     await until(/se juega en inglés/);
+  });
+});
+
+describe('a daily that cannot be reached', () => {
+  const dead: Dial = () => ({ hello: async () => ({ ok: false, why: 'gone' }), act: async () => ({ ok: false, why: 'gone' }), leave: () => {}, close: () => {} });
+  it.each([['run', '/en/daily/word-hunt'], ['rarest', undefined]] as const)('%s offers Word Hunt only in place of Blast 3D', async (daily, href) => {
+    render(<V2App locale="en" code="" daily={daily} dial={dead} onExit={() => {}} />);
+    await until("We can't reach the game");
+    expect(screen.queryByRole('link', { name: 'Play Word Hunt instead' })?.getAttribute('href')).toBe(href);
   });
 });

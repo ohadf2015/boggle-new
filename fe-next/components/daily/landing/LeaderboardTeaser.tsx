@@ -5,7 +5,7 @@ import { Crown, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cn } from '@/lib/utils';
 import Avatar from '@/components/Avatar';
-import { DAILY_MODES } from '@/lib/dailyModes';
+import { dailyModesFor } from '@/lib/dailyModes';
 import { MODE_DOT } from '../leaderboardRows';
 import type { MergedLeaderboardEntry } from '@/lib/daily/mergeDailyLeaderboard';
 import type { Language } from '@/types';
@@ -56,7 +56,8 @@ const RANK_STYLES = [
  * Tapping a player's avatar or name opens their summary card instead.
  */
 export function LeaderboardTeaser({ onViewFull }: LeaderboardTeaserProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const modes = dailyModesFor(language);
   const [entries, setEntries] = useState<MergedLeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -182,7 +183,7 @@ export function LeaderboardTeaser({ onViewFull }: LeaderboardTeaserProps) {
                     </PlayerSummaryTrigger>
                     {/* Each game's REAL score, beside the combined total. */}
                     <div className="flex flex-wrap items-center gap-x-2 text-[10px] text-neo-white/60 tabular-nums">
-                      {DAILY_MODES.filter((m) => entry.playedModes?.includes(m.id)).map((m) => (
+                      {modes.filter((m) => entry.playedModes?.includes(m.id)).map((m) => (
                         <span key={m.id} className="inline-flex items-center gap-1" title={t(m.titleKey)}>
                           <span className={cn('w-1.5 h-1.5 rounded-full', MODE_DOT[m.id])} aria-hidden="true" />
                           {(entry.byMode?.[m.id] ?? 0).toLocaleString()}
@@ -216,7 +217,7 @@ export function LeaderboardTeaser({ onViewFull }: LeaderboardTeaserProps) {
                     data-testid={`leaderboard-breakdown-${entry.rank}`}
                     className="px-3 pb-3 pt-1 flex flex-col gap-1.5 bg-neo-black/30"
                   >
-                    {DAILY_MODES.map((mode) => {
+                    {modes.map((mode) => {
                       const points = entry.byMode?.[mode.id] ?? 0;
                       const played = entry.playedModes?.includes(mode.id);
                       return (

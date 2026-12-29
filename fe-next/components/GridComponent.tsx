@@ -8,6 +8,9 @@ import { DEFAULT_DESKTOP_AUTOSUBMIT_MS } from './grid/submitHintVisibility';
 import { GRID_GAP_CLASS } from './grid/gridLayoutConstants';
 import LetterBoard, { type BoardFeedback, type CellRef, type SubmitMethod } from './board/LetterBoard';
 import { usePrefersReducedMotion } from './board/usePrefersReducedMotion';
+import { useBoard3dView } from './board/depth/board3dContext';
+import depthStyles from './board/depth/depth.module.css';
+import { boardHeat } from '@/lib/board3d/decide';
 import BoardHandCoach from './tutorial/BoardHandCoach';
 import { useDisableEarthquakeEffects, useLargeLetters } from '@/contexts/AccessibilityContext';
 import { useSoundEffects } from '@/contexts/SoundEffectsContext';
@@ -78,6 +81,8 @@ interface GridComponentProps {
 
 const HINT_BLINK_MS = 1500;
 const HINT_FADE_MS = 1000;
+/** The 3D blocks' tumble into the tray, last one included. */
+const DROP_IN_MS = 1150;
 
 const toSelected = (path: CellRef[]): SelectedCell[] => path.map((c) => ({ row: c.row, col: c.col, letter: c.letter }));
 
@@ -129,6 +134,18 @@ const GridComponent = memo<GridComponentProps>(({
 
   const equippedBoardTheme = useEquippedCosmetic('boardTheme');
   const classroom = useClassroomBoard();
+  const view = useBoard3dView();
+  const depth = view.on && !classroom && !ghostCells;
+  const [droppingIn, setDroppingIn] = useState(false);
+  useLayoutEffect(() => {
+    if (!depth || !view.live) return undefined;
+    setDroppingIn(true);
+    const id = setTimeout(() => setDroppingIn(false), DROP_IN_MS);
+    return () => {
+      clearTimeout(id);
+      setDroppingIn(false);
+    };
+  }, [depth, view.live]);
   const playerTileSkin = useEquippedCosmetic('tileSkin');
   const tileSkin = tileSkinOverride ?? playerTileSkin;
   const a11yLargeLetters = useLargeLetters();
@@ -245,7 +262,8 @@ const GridComponent = memo<GridComponentProps>(({
     <div className="relative w-full h-full flex items-center justify-center">
       {!hideComboIndicator && <ComboIndicator comboLevel={comboLevel} reduceMotion={reduceMotion} />}
       <div
-        className={cn('game-board-frame relative', equippedBoardTheme && `cosmetic-board-${equippedBoardTheme.replace('board-', '')}`, classroom && CLASSROOM_BOARD_FRAME)}
+        className={cn('game-board-frame relative', equippedBoardTheme && `cosmetic-board-${equippedBoardTheme.replace('board-', '')}`, classroom && CLASSROOM_BOARD_FRAME, depth && depthStyles.tray)}
+        {...(depth && { 'data-tray': equippedBoardTheme ? 'theme' : 'own', 'data-heat': boardHeat(comboLevel) })}
         {...(tileSkin && { 'data-tile-skin': tileSkin.replace('tile-', '') })}
       >
         <LetterBoard
@@ -263,9 +281,10 @@ const GridComponent = memo<GridComponentProps>(({
           language={language}
           disableLetterKeyInput={disableLetterKeyInput}
           ghost={ghostCells}
+          depth={depth ? (tileSkin ? 'skinned' : 'full') : undefined}
           showPreview={!hideWordPreview}
           largeText={effectiveLargeText}
-          animateOnMount={animateOnMount && !reduceMotion}
+          animateOnMount={depth ? droppingIn : animateOnMount && !reduceMotion}
           shaking={shaking}
           marks={marks}
           eliminatedLetters={eliminatedLetters}

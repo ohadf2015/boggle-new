@@ -8,6 +8,8 @@ import Avatar from '@/components/Avatar';
 import { useLanguageSafe } from '@/contexts/LanguageContext';
 import { useCosyMode } from '@/contexts/AccessibilityContext';
 import { useClassroomBoard } from '@/components/education/live/classroomBoard';
+import { useBoard3dView } from '@/components/board/depth/board3dContext';
+import { WordBlocks } from '@/components/board/depth/WordBlocks';
 import { useRoundHint } from './roundHint';
 import type { CustomAvatarConfig } from '@/shared/types/customAvatar';
 
@@ -116,6 +118,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
   const { t } = useLanguageSafe();
   const classroom = useClassroomBoard();
   const roundHint = useRoundHint();
+  const board3d = useBoard3dView().on;
   // Cozy / Calm Mode swaps the energetic accept burst for one soft warm settle.
   const cosyMode = useCosyMode();
   const [visibleFeedback, setVisibleFeedback] = useState<WordFeedback | null>(null);
@@ -215,6 +218,8 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
   // letters; while tracing you're still entering input, not a final word).
   const rawDisplayWord = showForming ? word : (showFeedback ? visibleFeedback?.word : lastWord);
   const displayWord = (!showForming && rawDisplayWord) ? applyHebrewFinalLetter(rawDisplayWord) : rawDisplayWord;
+  // 3D board: the word itself stands as blocks; a miss still gets the pill with its reason.
+  const blocks = board3d && !!displayWord && (!showFeedback || visibleFeedback?.type === 'accepted');
   const displayLetterCount = showForming ? letterCount : lastLetterCount;
 
   // Container size classes - responsive min-width for small screens
@@ -294,9 +299,8 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
               x: { duration: 0.28, ease: 'easeInOut' }
             }}
             className={cn(
-              'relative border-3 border-neo-black rounded-neo shadow-hard flex items-center gap-1.5 sm:gap-2 whitespace-nowrap overflow-visible',
-              compact ? 'px-2 sm:px-3 py-1.5' : 'px-4 py-2',
-              bgColor
+              'relative flex items-center gap-1.5 sm:gap-2 whitespace-nowrap overflow-visible',
+              !blocks && ['border-3 border-neo-black rounded-neo shadow-hard', compact ? 'px-2 sm:px-3 py-1.5' : 'px-4 py-2', bgColor]
             )}
           >
             {/* Status icon - only for feedback states */}
@@ -314,7 +318,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
                     default: { type: 'tween' },
                     scale: SPRING_PRESETS.snappy,
                   }}
-                  className={cn(
+                  className={blocks ? 'sr-only' : cn(
                     'font-black',
                     compact ? 'text-base' : 'text-lg',
                     textColor
@@ -335,7 +339,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
             </AnimatePresence>
 
             {/* Word display - no layout animation to prevent letter wrap during changes */}
-            <span
+            {blocks ? <WordBlocks word={displayWord} accepted={showFeedback} /> : <span
               className={cn(
                 'font-black uppercase tracking-wide',
                 compact ? 'text-base' : 'text-xl',
@@ -349,13 +353,13 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
                   : showFeedback && visibleFeedback?.type === 'foundByOther'
                     ? (visibleFeedback.message || t('game.foundByOther', { player: visibleFeedback.foundBy || '' }))
                     : displayWord}
-            </span>
+            </span>}
 
             {/* Letter count - only once the word is long enough to be submittable.
                 Below MIN_WORD_LENGTH (e.g. a lone "A") the badge reads as a
                 Scrabble point value ("A 1"), so suppress it. */}
             <AnimatePresence mode="popLayout">
-              {showForming && displayLetterCount >= MIN_WORD_LENGTH && (
+              {showForming && !blocks && displayLetterCount >= MIN_WORD_LENGTH && (
                 <m.span
                   key="letter-count"
                   initial={{ scale: 0, opacity: 0 }}
@@ -375,7 +379,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
 
             {/* Score badge - for accepted and foundByOther (partial credit) */}
             <AnimatePresence mode="popLayout">
-              {showFeedback && (visibleFeedback?.type === 'accepted' || visibleFeedback?.type === 'foundByOther') && visibleFeedback.score !== undefined && visibleFeedback.score > 0 && (
+              {showFeedback && !blocks && (visibleFeedback?.type === 'accepted' || visibleFeedback?.type === 'foundByOther') && visibleFeedback.score !== undefined && visibleFeedback.score > 0 && (
                 <m.span
                   key="score"
                   initial={{ scale: 0, y: 8 }}
@@ -508,7 +512,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
             </AnimatePresence>
 
             {/* Sparkle particles - for accepted (loud mode only) */}
-            {!cosyMode && showFeedback && visibleFeedback?.type === 'accepted' && sparklePositions.map((pos, i) => (
+            {!cosyMode && !blocks && showFeedback && visibleFeedback?.type === 'accepted' && sparklePositions.map((pos, i) => (
               <m.div
                 key={`sparkle-${i}`}
                 className="absolute w-2 h-2 bg-neo-lime rounded-full left-1/2 top-1/2"
@@ -524,7 +528,7 @@ const WordFormingArea = React.memo<WordFormingAreaProps>(({
             ))}
 
             {/* Burst ring - for accepted (loud mode only) */}
-            {!cosyMode && showFeedback && visibleFeedback?.type === 'accepted' && (
+            {!cosyMode && !blocks && showFeedback && visibleFeedback?.type === 'accepted' && (
               <m.div
                 className="absolute inset-0 rounded-neo pointer-events-none"
                 initial={{ scale: 0.8, opacity: 1 }}

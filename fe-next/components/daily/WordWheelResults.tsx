@@ -24,6 +24,7 @@ import TabbedDailyLeaderboard from './TabbedDailyLeaderboard';
 import { useIsGuest } from '@/hooks/useIsGuest';
 import { NextQuestCta } from './results/NextQuestCta';
 import { GuestNameEditor } from './results/GuestNameEditor';
+import { getDailyChallengeDate } from '@/utils/dailyChallenge/dateUtils';
 import { getGuestDailyPlayer } from '@/utils/dailyChallenge/guestPlayer';
 import type { Language } from '@/types';
 import type { WordWheelGameResult } from './WordWheelGame';
@@ -325,7 +326,7 @@ const WordWheelResults: React.FC<WordWheelResultsProps> = ({
      scrollport for `position: sticky` and would silently pin the CTA to nothing. */
   return (
     <DailyRevealProvider celebrate={celebrate}>
-      <DailyScoreboard className="relative flex-[1_0_auto] py-4" hero={hero} rivals={isPractice ? undefined : <DailyRivalsBlock justFinished="word-wheel" />} primary={primary} hook={hook} board={board} folds={folds} />
+      <DailyScoreboard className="relative flex-[1_0_auto] py-4" hero={hero} rivals={isPractice ? undefined : <DailyRivalsBlock justFinished="word-wheel" />} primary={primary} guestAsk={isPractice ? undefined : { counted: result.wordsFound.length > 0 && puzzleDate === getDailyChallengeDate() }} hook={hook} board={board} folds={folds} />
     </DailyRevealProvider>
   );
 };

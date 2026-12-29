@@ -5,7 +5,8 @@ import RoomListView from './RoomListView';
 import JoinRoomModal from './entry/JoinSheet';
 import CreateRoomModal from './entry/CreateSheet';
 import CgLobbyHero from './CgLobbyHero';
-import type { Language, ActiveRoom, RoomVisibility } from '@/shared/types/game';
+import type { Language, ActiveRoom } from '@/shared/types/game';
+import type { JoinOptions } from '@/lib/multiplayer/joinOptions';
 import { getStoredUsername } from '@/utils/profileStorage';
 import ClassroomJoinNamePrompt from './ClassroomJoinNamePrompt';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -32,7 +33,7 @@ export interface MultiplayerFlowProps {
     gameCode?: string,
     roomName?: string,
     overrideUsername?: string,
-    options?: { isPrivate?: boolean; isClassroom?: boolean; quickPlay?: boolean; isRanked?: boolean; visibility?: RoomVisibility },
+    options?: JoinOptions,
   ) => void;
   refreshRooms: () => void;
 
@@ -94,6 +95,8 @@ export interface MultiplayerFlowProps {
    * its CTA into a dead room is what GR #14164 recorded rage clicks on.
    */
   joinRoomGone?: { code: string; seq: number } | null;
+  /** The server seats this visitor only on a tap (seq-bumped per answer): open the join sheet for the code. */
+  joinNeedsTap?: { code: string; seq: number } | null;
 }
 
 const TEST_ID = 'mp-entry';

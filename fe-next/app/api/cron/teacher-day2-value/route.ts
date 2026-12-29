@@ -25,10 +25,10 @@ import { withCronLock } from '@/backend/redis/locking';
 /**
  * POST /api/cron/teacher-day2-value
  *
- * Hourly: one email, 48h to 7d after a teacher creates their first classroom,
+ * Hourly: one email, 48h to 72h after a teacher creates their first classroom,
  * to an approved teacher with a verified email. Body is "N students joined,
  * M games played" plus the progress report and the Teacher Pro CTA.
- * Skips Teacher Pro, a trial that already converted, test accounts, and anyone
+ * Skips a class no student has played in, Teacher Pro, a trial that already converted, test accounts, and anyone
  * already sent. `?dry=1` plans and sends nothing.
  *
  * Idempotency: teacher_lifecycle_sends (kind day2_value, period once), claimed
@@ -120,8 +120,8 @@ export async function POST(request: NextRequest) {
       }));
       const classroomIds = classrooms.map((room) => room.id);
       const [members, sessions] = await Promise.all([
-        fetchInChunks<{ classroom_id: string; student_id: string }>(
-          supabase, 'classroom_memberships', 'id, classroom_id, student_id', 'classroom_id', classroomIds,
+        fetchInChunks<{ classroom_id: string; student_id: string; is_rehearsal?: boolean | null }>(
+          supabase, 'classroom_memberships', 'id, classroom_id, student_id, is_rehearsal', 'classroom_id', classroomIds,
         ),
         fetchInChunks<{ classroom_id: string | null; student_id: string | null; completed_at: string | null }>(
           supabase, 'practice_sessions', 'id, classroom_id, student_id, completed_at', 'classroom_id', classroomIds,
@@ -131,12 +131,15 @@ export async function POST(request: NextRequest) {
       if (members.error) throw new Error(`classroom_memberships select failed: ${members.error.message}`);
       if (sessions.error) throw new Error(`practice_sessions select failed: ${sessions.error.message}`);
 
+      const seat = (classroomId: string, studentId: string | null) => `${classroomId}:${studentId}`;
+      const rehearsalSeats = new Set(members.data.filter((m) => m.is_rehearsal).map((m) => seat(m.classroom_id, m.student_id)));
+
       const plan = planDay2ValueEmails({
         teachers,
         classrooms,
-        memberships: members.data.map((row): Day2Membership => ({ classroomId: row.classroom_id, studentId: row.student_id })),
+        memberships: members.data.filter((row) => !row.is_rehearsal).map((row): Day2Membership => ({ classroomId: row.classroom_id, studentId: row.student_id })),
         sessions: sessions.data
-          .filter((row) => row.classroom_id && row.completed_at)
+          .filter((row) => row.classroom_id && row.completed_at && !rehearsalSeats.has(seat(row.classroom_id, row.student_id)))
           .map((row): Day2Session => ({ classroomId: row.classroom_id as string, studentId: row.student_id })),
         proUserIds: proUserIdsFrom(subs.data, nowMs),
         convertedUserIds: new Set(events.data.filter((row) => isTrialConvertedEvent(row.event_type)).map((row) => row.user_id)),

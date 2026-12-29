@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { contrastRatio } from '../colorContrast';
 
 const CSS_PATH = resolve(__dirname, '../../../app/globals.css');
 
@@ -48,17 +47,6 @@ describe('cosy paper-palette contract (globals.css)', () => {
     block = cosyBlock(readFileSync(CSS_PATH, 'utf8'));
   });
 
-  it('paints a LIGHT warm "paper" backdrop (sand, not the dark default)', () => {
-    const navyRaw = tokenValue(block, '--neo-navy');
-    const navy = parseHsl(navyRaw ?? '');
-    expect(navy, '--neo-navy must be an hsl() value').toBeTruthy();
-    expect(navy!.l, 'cosy bg must be LIGHT (paper), not dark').toBeGreaterThanOrEqual(70);
-    expect(isWarmHue(navy!.h), `bg hue ${navy!.h} must be warm sand`).toBe(true);
-    // charcoal ink is the page text colour now — it must clear AA on the sand bg
-    const ink = tokenValue(block, '--neo-black');
-    expect(contrastRatio(ink!, navyRaw!), 'charcoal text on sand bg').toBeGreaterThanOrEqual(AA);
-  });
-
   it('floats cream pills lighter than the sand backdrop (so they pop)', () => {
     const cream = parseHsl(tokenValue(block, '--neo-cream') ?? '');
     const navy = parseHsl(tokenValue(block, '--neo-navy') ?? '');
@@ -76,57 +64,6 @@ describe('cosy paper-palette contract (globals.css)', () => {
     const fg = tokenValue(block, '--foreground');
     expect(fg, 'cosy must override --foreground to ink (default points at white)').toBeTruthy();
     expect(fg!, '--foreground must resolve to the charcoal ink').toMatch(/neo-black/);
-  });
-
-  it('warms the structural ink to charcoal-brown (R≥B, not bluish)', () => {
-    const ink = tokenValue(block, '--neo-black');
-    const [r, , b] = ink!.split(/\s+/).map(Number);
-    expect(r, `ink "${ink}" must be warm: red >= blue`).toBeGreaterThanOrEqual(b);
-    // legible on the cream pill surface
-    expect(contrastRatio(ink!, tokenValue(block, '--neo-cream')!)).toBeGreaterThanOrEqual(AA);
-  });
-
-  it('makes all four accents LIGHT warm tints, legible with CHARCOAL text', () => {
-    const ink = tokenValue(block, '--neo-black')!;
-    for (const name of [
-      '--neo-lime',
-      '--neo-cyan',
-      '--neo-pink',
-      '--neo-purple',
-      '--neo-yellow',
-      '--neo-orange',
-    ]) {
-      const v = tokenValue(block, name);
-      expect(v, `cosy must define ${name}`).toBeTruthy();
-      expect(contrastRatio(ink, v!), `${name} vs charcoal`).toBeGreaterThanOrEqual(AA);
-      const hsl = parseHsl(v!);
-      if (hsl) expect(isWarmHue(hsl.h), `${name} hue ${hsl.h} must be warm/earthy`).toBe(true);
-    }
-  });
-
-  it('warms muted secondary text (not the default bluish gray) AND clears WCAG AA on sand', () => {
-    const muted = tokenValue(block, '--muted-foreground');
-    expect(muted, 'cosy must override --muted-foreground (hardcoded bluish in :root)').toBeTruthy();
-    const hsl = parseHsl(muted!);
-    if (hsl) expect(isWarmHue(hsl.h), `muted-foreground hue ${hsl.h} must be warm`).toBe(true);
-    // Secondary text legibility is critical for this mode's elder audience: it
-    // must pass AA on the sand backdrop, not just look warm. (Regression guard
-    // for the L44 = 3.17:1 fail.)
-    const sand = tokenValue(block, '--neo-navy')!;
-    expect(contrastRatio(muted!, sand), 'muted text on sand backdrop').toBeGreaterThanOrEqual(AA);
-  });
-
-  it('defines a functional edge strong enough for control borders + focus (>=3:1)', () => {
-    const AA_UI = 3; // WCAG 1.4.11 non-text contrast
-    const edge = tokenValue(block, '--cosy-edge-strong');
-    expect(edge, 'cosy must define --cosy-edge-strong for input borders / focus rings').toBeTruthy();
-    const sand = tokenValue(block, '--neo-navy')!;
-    const cream = tokenValue(block, '--neo-cream')!;
-    expect(contrastRatio(edge!, sand), 'functional edge on sand').toBeGreaterThanOrEqual(AA_UI);
-    expect(contrastRatio(edge!, cream), 'functional edge on cream').toBeGreaterThanOrEqual(AA_UI);
-    // The keyboard-focus indicator must use it (default sage ring is too light).
-    const ring = tokenValue(block, '--ring');
-    expect(ring, 'cosy must point --ring at the strong edge').toMatch(/cosy-edge-strong/);
   });
 
   it('re-enables a subtle paper grain, but no neon retro grid (calm, not noisy)', () => {
@@ -201,19 +138,6 @@ describe('cosy contrast circuit-breakers — accent text, ink, dark:, panels (au
     return m ? m[1].trim() : null;
   }
 
-  it('darkens every accent-family TEXT utility to clear AA on the cream backdrop', () => {
-    // The fill use of these tokens stays a light tint; only the .text-neo-* CLASS
-    // colour is overridden, so accent text (wordmark, scores, headings) is legible.
-    for (const family of ['lime', 'cyan', 'pink', 'purple', 'yellow', 'orange']) {
-      const color = ruleColor(new RegExp(`\\[class\\*=['"]text-neo-${family}['"]\\]`));
-      expect(color, `cosy must override text-neo-${family} colour`).toBeTruthy();
-      expect(
-        contrastRatio(color!, sand),
-        `text-neo-${family} (${color}) on cream must clear AA`,
-      ).toBeGreaterThanOrEqual(AA);
-    }
-  });
-
   it('flips neo-navy INK (dark text on colored fills) to charcoal', () => {
     const color = ruleColor(/\[class\*=['"]text-neo-navy['"]\]/);
     expect(color, 'cosy must override text-neo-navy (the navy var became light sand)').toBeTruthy();
@@ -247,17 +171,4 @@ describe('cosy contrast circuit-breakers — accent text, ink, dark:, panels (au
     expect(rule!).toMatch(/neo-black/);
   });
 
-  it('flips PLAIN (non-dark:) light-gray muted text to readable muted ink', () => {
-    // text-slate-300 / text-gray-400 (no dark: prefix) are secondary text on
-    // bg-neo-navy result panels (ConsolidatedPlayerCard); the
-    // panel flips to cream but the light gray stays unreadable without this.
-    const rule = cosyRules(css).find(
-      (r) => /\.text-slate-300/.test(r) && !/dark\\?:/.test(r) && /color\s*:/.test(r),
-    );
-    expect(rule, 'cosy must override plain .text-slate-300 (not just dark:variant)').toBeTruthy();
-    expect(rule!).toMatch(/muted-foreground/);
-    // and the muted ink it points at must itself clear AA on the cream backdrop
-    const muted = tokenValue(block, '--muted-foreground')!;
-    expect(contrastRatio(muted, sand), 'muted ink on cream').toBeGreaterThanOrEqual(AA);
-  });
 });

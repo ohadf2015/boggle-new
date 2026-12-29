@@ -27,6 +27,8 @@ export const pointsFor = (letters: number): number => ((letters - 1) * letters) 
 export interface BlastDeps {
   lexicon: Lexicon;
   isWord: IsWord;
+  /** Blast Run: how many waves there are, when it is not all of them. */
+  waves?: number;
 }
 
 export interface Side {
@@ -88,6 +90,11 @@ export class BlastGame implements Game {
 
   next(after: PhaseView): Step | null {
     return after.name === 'countdown' ? { name: 'blast', ms: this.ms, round: 1 } : null;
+  }
+
+  feats(id: string): { words: number; longest: number } {
+    const used = [...(this.sides.get(id)?.used ?? [])];
+    return { words: used.length, longest: used.reduce((n, w) => Math.max(n, w.length), 0) };
   }
 
   /* ---------- time ---------- */

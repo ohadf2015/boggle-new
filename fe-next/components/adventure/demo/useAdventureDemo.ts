@@ -18,7 +18,14 @@ import {
   type CombatFx,
   type CombatState,
 } from '@/lib/adventure/play/combat';
-import { BASE_HP, POTION_HEAL, POTION_HINTS, POTION_TIME_MS, hintCharges, revealsFullHint, type PotionId } from '@/lib/adventure/play/relics';
+import {
+  BASE_HP,
+  POTION_HEAL,
+  POTION_HINTS,
+  POTION_TIME_MS,
+  hintCharges,
+  revealsFullHint,
+} from '@/lib/adventure/play/relics';
 import { isWordOnBoard } from '@/utils/clientWordValidator';
 import { trackGrowthEvent } from '@/utils/growthTracking';
 import { tickClock } from '@/lib/adventure/play/runClock';
@@ -34,9 +41,6 @@ interface Options {
   isWord: (word: string) => Promise<boolean | null>;
 }
 
-const NO_POTIONS: Record<PotionId, number> = { heal: 0, time: 0, cleanse: 0, insight: 0 };
-const ATTACK_FX = new Set(['hit', 'drain', 'freeze', 'curse', 'projectile', 'shuffle']);
-const FX_FEED = 8;
 
 export function useAdventureDemo({ language, isWord }: Options) {
   const [phase, setPhase] = useState<RunPhase>('loading');

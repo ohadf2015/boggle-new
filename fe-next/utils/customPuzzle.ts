@@ -36,15 +36,6 @@ export function buildPuzzleShareUrl(puzzleCode: string, locale: string = 'en'): 
 }
 
 /**
- * Extract puzzle code from a URL or path
- */
-export function extractPuzzleCode(urlOrPath: string): string | null {
-  // Match /custom/{code} pattern
-  const match = urlOrPath.match(/\/custom\/([a-z0-9]{8})/i);
-  return match ? match[1].toLowerCase() : null;
-}
-
-/**
  * Calculate efficiency score for custom puzzle attempts
  * Same formula as daily challenge for consistency
  */
@@ -75,16 +66,6 @@ export function calculateCustomPuzzleScore(
 }
 
 /**
- * Check if a player beat the creator's score
- */
-export function didBeatCreator(
-  playerScore: number,
-  creatorScore: number
-): boolean {
-  return playerScore > creatorScore;
-}
-
-/**
  * Format leaderboard entry for display
  */
 export interface LeaderboardEntry {
@@ -96,23 +77,4 @@ export interface LeaderboardEntry {
   beatCreator: boolean;
   isCreator: boolean;
   completedAt: string;
-}
-
-/**
- * Sort and rank leaderboard entries
- */
-export function rankLeaderboard(
-  entries: Omit<LeaderboardEntry, 'rank'>[]
-): LeaderboardEntry[] {
-  // Sort by: solved first, then by efficiency score descending, then by attempts ascending
-  const sorted = [...entries].sort((a, b) => {
-    if (a.solved !== b.solved) return a.solved ? -1 : 1;
-    if (a.efficiencyScore !== b.efficiencyScore) return b.efficiencyScore - a.efficiencyScore;
-    return a.attemptsUsed - b.attemptsUsed;
-  });
-
-  return sorted.map((entry, index) => ({
-    ...entry,
-    rank: index + 1,
-  }));
 }

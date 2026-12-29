@@ -43,13 +43,4 @@ export function useReducedMotion(): boolean {
   return prefersReducedMotion;
 }
 
-/**
- * Helper to create motion-safe animation props
- * Returns empty object if user prefers reduced motion
- */
-export function useMotionSafeAnimation<T extends object>(animation: T): T | Record<string, never> {
-  const prefersReducedMotion = useReducedMotion();
-  return prefersReducedMotion ? {} : animation;
-}
-
 export default useReducedMotion;

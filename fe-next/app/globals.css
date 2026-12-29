@@ -96,7 +96,7 @@ html.lexi-native [data-selectable] {
 /* The desktop game shell (components/game/shell/gameShell.module.css). */
 @custom-variant shell (@media (min-width: 1024px) and (min-height: 600px));
 /* Shared primitives (dialog, popover, select) while a classroom sky route is mounted (app/edu-sky.css). */
-@custom-variant edu-sky (html:has([data-edu-theme='sky']) &);
+@custom-variant edu-sky (html[data-edu-sky] &);
 /* Inside the shell the keys card in the rail already teaches typing. */
 @media (min-width: 1024px) and (min-height: 600px) {
   body:has([data-game-shell]) [data-keyboard-speed-tip] {
@@ -211,24 +211,8 @@ html.lexi-native [data-selectable] {
 html[data-player-style-active] .player-accent-ink {
   color: var(--accent);
 }
-/* Keyboard / TV focus ring adopts the player's accent on dark surfaces. */
-html[data-player-style-active] .focus-visible-ring:focus-visible,
-html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
-  outline-color: var(--accent);
-  box-shadow:
-    0 0 0 2px var(--neo-navy),
-    0 0 0 5px var(--accent);
-}
 
 @utility dark {
-  /* Alternative focus style for dark backgrounds */
-  & .focus-visible-ring:focus-visible {
-    outline: 3px solid var(--neo-cyan);
-    outline-offset: 2px;
-    box-shadow:
-      0 0 0 2px var(--neo-navy),
-      0 0 0 5px var(--neo-cyan);
-  }
 
   /* Dark mode scrollbar */
   & .custom-scrollbar {
@@ -1098,34 +1082,6 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
     box-shadow: none !important;
   }
 
-  /* Practice sandbox: live game's desktop sizing (`100vw - 500px`) assumes
-     side-chrome that practice doesn't have, causing the frame to overflow
-     the tight `max-w-xs` parent and clip outer columns. Constrain to parent. */
-  /* grid-fill: let the board grow to fill available space (classic single-player).
-     The frame's default desktop math switches to the sidebar-reserving
-     `100vw - 500px` at 769px, but the React desktop layout (with sidebars) only
-     appears at 1024px — so 769-1023px portrait reserves space for phantom
-     sidebars and shrinks the grid. Align the CSS to the JS breakpoint:
-     no sidebar reservation below 1024px, real reservation at/above it.
-     Keeps the space-aware terms (chrome + sidebar) so the grid never overlaps
-     chrome; only the arbitrary vmin/px throttles are dropped.
-     Declared BEFORE practice-board so practice (equal specificity) still wins
-     its 100%-of-parent constraint. */
-  .grid-fill & {
-    --board-size: min(
-      calc(100vw - 32px),
-      calc(100dvh - var(--game-chrome-height, 280px))
-    );
-  }
-  @media (min-width: 1024px) {
-    .grid-fill & {
-      --board-size: min(
-        calc(100vw - 500px),
-        calc(100dvh - var(--game-chrome-desktop, 240px))
-      );
-    }
-  }
-
   [data-testid='practice-board'] & {
     /* Keep the board SQUARE inside whatever rectangle the flex column leaves.
        The old `width:100%;height:100%` set both dims explicitly, which makes the
@@ -1729,15 +1685,6 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
 }
 
 @layer utilities {
-  /* Live activity ticker — stable keyframe (not in JSX to avoid re-render flicker) */
-  @keyframes activity-ticker-scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
 
   /* ====================================
    NEO-BRUTALIST "JACKBOX PARTY PACK" THEME
@@ -2196,10 +2143,6 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
      Relies on the app-wide viewport-fit=cover meta (set in [locale]/layout). */
   .pt-safe { padding-top: max(1rem, env(safe-area-inset-top, 0px)); }
   .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px)); }
-  .px-safe {
-    padding-left: max(1rem, env(safe-area-inset-left, 0px));
-    padding-right: max(1rem, env(safe-area-inset-right, 0px));
-  }
 
   @keyframes golden-sparkle-twinkle {
     0%, 100% { opacity: 0.2; transform: scale(0.6); }
@@ -2421,12 +2364,10 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
   }
 }
 
-
 /* ====================================
    ANIMATIONS - Loaded asynchronously
    See app/animations.css
    ==================================== */
-
 
 .animate-sparkle-left {
   animation: sparkle-twinkle 2.5s ease-in-out infinite;
@@ -2664,7 +2605,6 @@ html[data-player-style-active] .dark .focus-visible-ring:focus-visible {
 
 }
 
-
 /* ====================================
    HEADER & FOOTER SAFE AREA UTILITIES
    Prevents content from being hidden
@@ -2709,29 +2649,6 @@ html {
   }
 }
 
-/* Content area with header awareness 
-   Use this when you need explicit spacing from header */
-.content-with-header-spacing {
-  padding-top: calc(var(--header-height-mobile) + 8px);
-}
-
-@media (min-width: 640px) {
-  .content-with-header-spacing {
-    padding-top: calc(var(--header-height-tablet) + 12px);
-  }
-}
-
-@media (min-width: 1024px) {
-  .content-with-header-spacing {
-    padding-top: calc(var(--header-height-desktop) + 16px);
-  }
-}
-
-/* Safe area padding for footer (desktop) */
-.content-with-footer-spacing {
-  padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom, 0px));
-}
-
 /* Page content with bottom nav awareness.
    LAYOUT-CRITICAL: lives in globals.css (initial CSS bundle), NOT the
    post-mount animations.css — when it was deferred there, the padding snapped
@@ -2750,42 +2667,6 @@ html {
    the reservation lives in exactly one place (body.screen-fit). */
 html.has-global-bottom-nav .page-content-safe {
   padding-bottom: 0;
-}
-
-/* Combined safe area for both header and footer */
-.content-safe-full {
-  padding-top: calc(var(--header-height-mobile) + 8px);
-  padding-bottom: var(--mobile-bottom-safe);
-}
-
-@media (min-width: 640px) {
-  .content-safe-full {
-    padding-top: calc(var(--header-height-tablet) + 12px);
-  }
-}
-
-@media (min-width: 1024px) {
-  .content-safe-full {
-    padding-top: calc(var(--header-height-desktop) + 16px);
-    padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom, 0px));
-  }
-}
-
-/* Min-height utilities that account for header/footer */
-.min-height-screen-safe {
-  min-height: calc(100dvh - var(--header-height-mobile) - var(--mobile-bottom-safe));
-}
-
-@media (min-width: 640px) {
-  .min-height-screen-safe {
-    min-height: calc(100dvh - var(--header-height-tablet) - var(--mobile-bottom-safe));
-  }
-}
-
-@media (min-width: 1024px) {
-  .min-height-screen-safe {
-    min-height: calc(100dvh - var(--header-height-desktop) - var(--footer-height));
-  }
 }
 
 /* When GlobalBottomNav is visible on mobile, reserve space so fixed nav
@@ -2979,15 +2860,6 @@ html.has-cookie-consent {
   padding-bottom: var(--bottom-stack-height);
 }
 
-/* Fixed positioning utilities with safe areas */
-.fixed-safe-top {
-  top: max(env(safe-area-inset-top, 0px), 0px);
-}
-
-.fixed-safe-bottom {
-  bottom: max(env(safe-area-inset-bottom, 0px), 0px);
-}
-
 /* Header height responsive utilities */
 .h-header {
   height: var(--header-height-mobile);
@@ -3002,40 +2874,6 @@ html.has-cookie-consent {
 @media (min-width: 1024px) {
   .h-header {
     height: var(--header-height-desktop);
-  }
-}
-
-/* Margin top for fixed/sticky header spacing */
-.mt-header {
-  margin-top: var(--header-height-mobile);
-}
-
-@media (min-width: 640px) {
-  .mt-header {
-    margin-top: var(--header-height-tablet);
-  }
-}
-
-@media (min-width: 1024px) {
-  .mt-header {
-    margin-top: var(--header-height-desktop);
-  }
-}
-
-/* Padding top for fixed/sticky header spacing */
-.pt-header {
-  padding-top: var(--header-height-mobile);
-}
-
-@media (min-width: 640px) {
-  .pt-header {
-    padding-top: var(--header-height-tablet);
-  }
-}
-
-@media (min-width: 1024px) {
-  .pt-header {
-    padding-top: var(--header-height-desktop);
   }
 }
 
@@ -3183,23 +3021,6 @@ html.has-cookie-consent .edu-shell-scroll {
   padding-top: var(--combined-safe-area-top, env(safe-area-inset-top, 0px));
 }
 
-/* Scrollable content area - fills remaining space */
-.screen-fit-content {
-  flex: 1;
-  min-height: 0;
-  overflow: visible !important;
-}
-
-/* Screen-fit with header offset */
-.screen-fit-with-header {
-  height: calc(100vh - var(--header-height, 60px));
-  height: calc(100svh - var(--header-height, 60px));
-  height: calc(100dvh - var(--header-height, 60px));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
 /* Game view container - scroll-free, fills available space */
 .game-view-container {
   flex: 1;
@@ -3219,77 +3040,22 @@ body.crazygames-embed .game-view-container,
   max-height: 100%;
 }
 
-/* Alternative: max-height constraint with scroll */
-.max-screen {
-  max-height: 100vh;
-  max-height: 100svh;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Hide secondary game UI elements on very short screens (e.g. iPhone SE, small Android) */
-@media (max-height: 580px) and (orientation: portrait) {
-  .hide-on-short-screen {
-    display: none !important;
-  }
-}
-
-/* For pages that need to fill screen but allow scroll */
-.fill-screen-scroll {
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-}
-
 /* Scrollbar styling for screen-fit containers */
-.screen-fit::-webkit-scrollbar,
-.screen-fit-content::-webkit-scrollbar,
-.max-screen::-webkit-scrollbar,
-.fill-screen-scroll::-webkit-scrollbar {
+.screen-fit::-webkit-scrollbar {
   width: 6px;
 }
 
-.screen-fit::-webkit-scrollbar-track,
-.screen-fit-content::-webkit-scrollbar-track,
-.max-screen::-webkit-scrollbar-track,
-.fill-screen-scroll::-webkit-scrollbar-track {
+.screen-fit::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.screen-fit::-webkit-scrollbar-thumb,
-.screen-fit-content::-webkit-scrollbar-thumb,
-.max-screen::-webkit-scrollbar-thumb,
-.fill-screen-scroll::-webkit-scrollbar-thumb {
+.screen-fit::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.2);
   border-radius: 3px;
 }
 
-.screen-fit::-webkit-scrollbar-thumb:hover,
-.screen-fit-content::-webkit-scrollbar-thumb:hover,
-.max-screen::-webkit-scrollbar-thumb:hover,
-.fill-screen-scroll::-webkit-scrollbar-thumb:hover {
+.screen-fit::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.3);
-}
-
-/* Light mode scrollbar styling */
-.light .screen-fit-content::-webkit-scrollbar-thumb,
-.light .max-screen::-webkit-scrollbar-thumb,
-.light .fill-screen-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.15);
-}
-
-.light .screen-fit-content::-webkit-scrollbar-thumb:hover,
-.light .max-screen::-webkit-scrollbar-thumb:hover,
-.light .fill-screen-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.25);
-}
-
-/* Prevent overscroll/pull-to-refresh */
-.no-overscroll {
-  overscroll-behavior: none;
 }
 
 /* ====================================
@@ -3360,12 +3126,6 @@ body.crazygames-embed .game-view-container,
     animation: none;
     opacity: 0.6;
   }
-}
-
-/* Barber-pole stripe animation for AttackTelegraph progress bar */
-@keyframes barberpole {
-  from { background-position: 0 0; }
-  to { background-position: 14px 0; }
 }
 
 @keyframes pulse-ring {
@@ -3498,19 +3258,11 @@ body.crazygames-embed .game-view-container,
 }
 .animate-opponent-flash { animation: opponent-word-flash 600ms ease-out; }
 
-/* === MP desktop polish — mascot ambient breath === */
-@keyframes mascot-breath {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.03); }
-}
-.animate-mascot-breath { animation: mascot-breath 4200ms ease-in-out infinite; }
-
 @media (prefers-reduced-motion: reduce) {
   .animate-score-tick-float,
   .animate-combo-pulse,
   .animate-mp-shell-fade,
-  .animate-opponent-flash,
-  .animate-mascot-breath {
+  .animate-opponent-flash {
     animation: none;
   }
 }
@@ -4092,7 +3844,6 @@ html[data-cosy='true'] .rounded-neo-xl {
 }
 
 /* Airy cream cards — generous breathing room + soft chrome (cleaner/spacier). */
-html[data-cosy='true'] .card-neo,
 html[data-cosy='true'] .neo-card,
 html[data-cosy='true'] .neo-panel {
   border-radius: 26px;
@@ -4102,8 +3853,7 @@ html[data-cosy='true'] .neo-panel {
 /* Pill-shaped status chips / small control clusters, like the reference's
    coin / level / settings row. */
 html[data-cosy='true'] [class*='chip'],
-html[data-cosy='true'] .pill,
-html[data-cosy='true'] .badge-neo {
+html[data-cosy='true'] .pill {
   border-radius: 9999px;
 }
 
@@ -4652,27 +4402,6 @@ html[data-cosy='true'] .animate-neo-press {
    FUN/FEEL POLISH PASS (LexiClash core game)
    ==================================== */
 
-/* ── 2. Snappier touch tile press ── */
-@keyframes grid-tile-touch-pop {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(0.92);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@media (hover: none) {
-  .grid-cell-touch-pop:active {
-    animation: grid-tile-touch-pop 160ms ease-out;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 203, 61, 0.35) 100%) !important;
-    box-shadow: inset 0 0 12px rgba(255, 203, 61, 0.35), 0 0 0 2px rgba(255, 203, 61, 0.6) !important;
-  }
-}
-
 /* ── 3. Streak fire effect ── */
 @keyframes streak-flame-flicker {
   0%, 100% {
@@ -4720,7 +4449,6 @@ html[data-cosy='true'] .animate-neo-press {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid-cell-touch-pop:active,
   .streak-flame,
   .streak-ember {
     animation: none !important;
@@ -5202,16 +4930,6 @@ html.feedback-capturing [data-dialog-overlay] {
 @keyframes academy-beam {
   0%, 100% { opacity: .65; }
   50% { opacity: 1; }
-}
-
-/* Teacher HQ class-tool cards: a transform-only pop (no opacity — Class 5). */
-@keyframes hq-card-pop {
-  0% { transform: translateY(6px) scale(0.94); }
-  100% { transform: translateY(0) scale(1); }
-}
-@keyframes hq-sheet-up {
-  0% { transform: translateY(28px); }
-  100% { transform: translateY(0); }
 }
 
 /* ── Blast candy keys ── hard-edged gloss band on every tile face. */

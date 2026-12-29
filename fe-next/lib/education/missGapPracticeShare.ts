@@ -14,7 +14,6 @@ import {
   CLASS_GAP_ORIGIN,
   MAX_MISSED_WORDS,
   MAX_WORD_LENGTH,
-  normalizeLocale,
   toClassGapPayload,
   type ClassGapShareInput,
   type ClassGapSharePayload,
@@ -108,8 +107,4 @@ export function buildMissGapPracticeOgImageUrl(
   const url = new URL('/api/og/miss-gap-practice', CLASS_GAP_ORIGIN);
   applyParams(url, payload);
   return url.toString();
-}
-
-export function missGapPracticeLocalePath(locale: string): string {
-  return `/${normalizeLocale(locale)}${MISS_GAP_PRACTICE_PATH}`;
 }

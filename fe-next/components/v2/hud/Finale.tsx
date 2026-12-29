@@ -10,6 +10,7 @@ import { foundHats, keepHat, openGift } from './gifts';
 import { Icon } from './icons';
 import { EmoteBar, GamePick, ReadyButton } from './Lounge';
 import { Rate } from './Rate';
+import { Trail } from './Trail';
 import { PhotoPage, PrankLine, PrankPick } from './Prank';
 import { bestOf, finaleOf, placeOf, resultLine } from './summary';
 
@@ -120,8 +121,10 @@ function Mine({ view, room, onShare }: { view: RoomView; room: RoomApi; onShare:
   const p = placeOf(view)!;
   const best = bestOf(t, view, view.you);
   const missed = (view.blast ?? view.classic ?? view.hunt)?.finale?.best[view.you]?.missed;
+  const run = view.blast?.run;
   return (
     <div className={css.mine}>
+      {run && <Trail waves={run.waves} wave={run.wave} stars={run.stars} big />}
       <div className={css.place}>
         <b dir="ltr" style={{ ['--c' as string]: SKINS[p.me.look.color] }}>{p.place}<small>/{p.of}</small></b>
         <div>

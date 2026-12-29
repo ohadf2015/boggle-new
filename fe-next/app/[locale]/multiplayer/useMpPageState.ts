@@ -245,6 +245,9 @@ export function useMpPageState() {
     joinRoomGoneSeqRef.current += 1;
     setJoinRoomGone({ code: goneCode, seq: joinRoomGoneSeqRef.current });
   }, []);
+  // The server wants a tap before it seats this visitor; the entry opens the join sheet.
+  const [joinNeedsTap, setJoinNeedsTap] = useState<{ code: string; seq: number } | null>(null);
+  const noteJoinNeedsTap = useCallback((code: string) => setJoinNeedsTap((prev) => ({ code, seq: (prev?.seq ?? 0) + 1 })), []);
   useEffect(() => {
     if (isActive) setRoomEndedOffer(null);
   }, [isActive]);
@@ -298,16 +301,17 @@ export function useMpPageState() {
 
   // The page's `useMpExit()` target: every MP screen exits through here.
   // In-room reasons take the one in-place reset above (leaveRoom emit, session
-  // clear, exit-param strip, classroom hub); only back-from-entry and
-  // continue-solo leave the multiplayer route.
+  // clear, exit-param strip, classroom hub); only the entry's own
+  // exits and continue-solo leave the multiplayer route.
   const exitNow = useCallback((reason: MpExitReason) => {
     const ctx = { isClassroomMode: classroomContext === 'classroom', isHost: isHost || isClassroomHost, locale: language, pathname };
     const action = mpExit(reason, { ...ctx, previousPath: readPreviousInAppPath() });
-    if (reason !== 'back-from-entry') handleExitToLobby();
+    const fromEntry = reason === 'back-from-entry' || reason === 'open-blast3d';
+    if (!fromEntry) handleExitToLobby();
     // handleExitToLobby already pushed the classroom hub. The arcade solo
     // handoff still needs its own push after the leave.
     const arcadeHandoff = reason === 'continue-solo' && !multiplayerExitDestination(ctx);
-    if (action.kind === 'navigate' && (reason === 'back-from-entry' || arcadeHandoff)) router.push(action.href);
+    if (action.kind === 'navigate' && (fromEntry || arcadeHandoff)) router.push(action.href);
   }, [classroomContext, isHost, isClassroomHost, language, handleExitToLobby, router, pathname]);
   const exitMp = useHeldMpExit(classroomContext, pathname, exitNow);
 
@@ -349,7 +353,7 @@ export function useMpPageState() {
     setPlayersInRoom, setPlayersInRoomThrottled, setPendingGameStart, setGameStartTime, setShowResults,
     setResultsData, setHostLeftState, onMatchStart: mpSounds.onMatchStart, roomWaitHold: roomWait.hold,
     onSessionWaiting: (href) => router.push(href),
-    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone, leavingRef, socketRef,
+    classroomContext, classroomDecisionRef, exitClassroomStudentToHub, offerQuickPlayRecovery, onRoomGone: noteRoomGone, onJoinNeedsTap: noteJoinNeedsTap, leavingRef, socketRef,
   });
 
   // Sync ref bridge so hooks called before the room socket get the latest socket
@@ -470,7 +474,7 @@ export function useMpPageState() {
       host: isClassroomHost,
       isClassroomMode, onStopJoining: classroomEnded === null ? stopJoining : null, waitingForTeacher: !!roomWait.waitingCode && !isClassroomHost,
       waitStalled: roomWait.stalled && !isClassroomHost, onWaitRetry: roomWait.retryNow,
-      roomEndedOffer, onRoomEndedOfferShown: clearRoomEndedOffer, joinRoomGone,
+      roomEndedOffer, onRoomEndedOfferShown: clearRoomEndedOffer, joinRoomGone, joinNeedsTap,
       setGameCode, setUsername, setRoomName, setHostUsername,
     },
     playersInRoom, handleShowResults, pendingGameStart, handleGameStartConsumed, lessonData,

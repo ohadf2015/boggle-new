@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { MemoryBoard, seeded, type DailyBoard } from '../daily';
+import { describe, expect, it, vi } from 'vitest';
+import { MemoryBoard, seeded, type DailyBoard, type DailyOwner } from '../daily';
+import { WAVES } from '../blast/run';
 import en from '../globe/data/en.json';
 import { Hub, type HubDeps } from '../hub';
 import { MemoryTally } from '../rarest/crowd';
@@ -45,6 +46,29 @@ describe('the daily game', () => {
     const c = await s.join('cccc');
     c.start();
     expect(c.view.blast!.letters).not.toBe(a.view.blast!.letters);
+  });
+
+  it('is a shorter run than the one among friends, and ends with a boss', async () => {
+    const s = server();
+    const a = await s.join('aaaa');
+    a.start();
+    expect(a.view.blast!.run).toMatchObject({ wave: 1, waves: 6, stars: [] });
+    expect(WAVES[5].kind).toBe('boss');
+  });
+
+  it('remembers how far they got and with how many stars', async () => {
+    const board = new MemoryBoard();
+    const s = server(board);
+    const a = await s.join('aaaa');
+    a.start();
+    for (let i = 0; i < 40 && !a.view.blast!.run!.offer; i++) { s.wait(10_000); s.pop(a); }
+    a.act({ t: 'charm', i: 0 });
+    const { stars } = a.view.blast!.run!;
+    expect(stars).toHaveLength(1);
+    a.leave();
+    await soon();
+    const again = await s.join('aaaa');
+    expect(again.view.daily!.mine).toMatchObject({ wave: 2, waves: 6, stars });
   });
 
   it('asks everybody the same clues', async () => {
@@ -226,5 +250,52 @@ describe('the board', () => {
     const first = three(a);
     expect(three(b)).toEqual(first);
     expect(three(c)).not.toEqual(first);
+  });
+});
+
+describe('what a finished daily counts for', () => {
+  const play = async (credit: HubDeps['credit'], owner: () => DailyOwner, end: 'leave' | 'close' = 'leave') => {
+    let now = DAY;
+    const hub = new Hub({ clues: { en: clues, he: [] }, globe: { en: words, he: words }, tally: new MemoryTally(), isWord: () => true, rng: Math.random, now: () => now, daily: new MemoryBoard(), credit });
+    const wait = async (ms: number) => { for (let t = 0; t < ms; t += 1000) { now += 1000; hub.tick(); await soon(); } };
+    let view = null as RoomView | null;
+    const line = hub.connect('aaaa', { view: (v) => { view = v; }, fx: () => {}, moved: () => {} }, () => true, owner);
+    line.hello({ daily: 'run', name: 'Noa', look: { color: 0, hat: 0 }, lang: 'en' });
+    await wait(1000);
+    line.act({ t: 'ready', on: true });
+    await wait(8000);
+    line.act({ t: 'pop', ids: view!.blast!.hint! });
+    line[end]();
+    // A closed page keeps its seat for a while, and counts once that is over.
+    await wait(1_000_000);
+  };
+
+  it('tells the server once, with who played and what they did', async () => {
+    const credit = vi.fn(async () => {});
+    await play(credit, () => ({ user: 'u1', guest: 'g1' }));
+    expect(credit).toHaveBeenCalledTimes(1);
+    expect(credit).toHaveBeenCalledWith(
+      expect.objectContaining({ day: '2026-12-24', lang: 'en', game: 'run' }),
+      { user: 'u1', guest: 'g1' },
+      expect.objectContaining({ name: 'Noa', words: 1, won: false, wave: 1, waves: 6 }),
+    );
+  });
+
+  it('still knows the player after their page has closed', async () => {
+    const credit = vi.fn(async () => {});
+    await play(credit, () => ({ user: 'u1' }), 'close');
+    expect(credit).toHaveBeenCalledWith(expect.anything(), { user: 'u1' }, expect.anything());
+  });
+
+  it('asks again until it is counted', async () => {
+    const credit = vi.fn(async () => {}).mockRejectedValueOnce(new Error('away')).mockRejectedValueOnce(new Error('away'));
+    await play(credit, () => ({ guest: 'g1' }));
+    expect(credit).toHaveBeenCalledTimes(3);
+  });
+
+  it('counts for nobody when nobody is known', async () => {
+    const credit = vi.fn(async () => {});
+    await play(credit, () => ({}));
+    expect(credit).not.toHaveBeenCalled();
   });
 });

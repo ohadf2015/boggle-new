@@ -1,27 +1,3 @@
-/**
- * Teacher practice run: the teacher opens the student page beside their own
- * board (same-origin iframe, or another tab or phone via ?practiceSeat=1).
- * That page runs with the teacher's account, like a second tab, but it must
- * never disturb the host page next to it:
- *
- * - App data (game session, username, rejoin tokens, prefs) lives in memory,
- *   so the student page can't overwrite the host's saved room or name.
- * - Supabase auth cookies (`sb-*`) are shared, so the student page stays
- *   signed in as the teacher, but it can never delete them, so nothing it does
- *   signs the teacher out.
- * - Cross-tab messages are muted, so its SIGNED_OUT or session broadcasts never
- *   reach the host tab.
- * - Framed beside the board, it starts with music and sound effects off, so the
- *   room hears the board's sound once.
- *
- * The server gives this page its own practice seat (never the host seat, never
- * counted as a student); see backend/handlers/practiceSeat.ts.
- *
- * Static literal inlined right after STORAGE_SHIM_SCRIPT in the root layout:
- * no user input, dependency-free, a no-op unless the URL has practiceSeat=1.
- */
-export const PRACTICE_SEAT_PARAM = 'practiceSeat';
-
 export const PRACTICE_SEAT_SCRIPT = `(function(){try{
 var q=String((window.location&&window.location.search)||'');
 if(!/[?&]practiceSeat=1(&|$)/.test(q))return;

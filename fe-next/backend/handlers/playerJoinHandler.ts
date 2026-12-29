@@ -31,6 +31,7 @@ import { dropOtherSeat, ownsSeat } from './droppedSeats.js';
 import { cancelAutoStartCountdown } from '../modules/lobbyAutoStart.js';
 import { emitError, ErrorCodes } from '../utils/errorHandler.js';
 import { checkRateLimit, getIpFromSocket } from '../utils/rateLimiter.js';
+import { isMetaNetworkIp } from '../utils/metaNetwork';
 import { isBlocked } from '../modules/blockListManager.js';
 import { resumeGameTimerIfMissing } from '../services/gameLifecycle/gameTimer.js';
 import { resolveAvatarConfig } from '@/shared/utils/resolveAvatarConfig';
@@ -73,6 +74,7 @@ interface JoinGamePayload {
   guestSessionId?: string;
   practiceSeat?: boolean;
   hostSeat?: boolean;
+  tapped?: boolean;
 }
 
 /**
@@ -155,6 +157,16 @@ function registerPlayerJoinHandlers(io: Server, socket: Socket): void {
     // `emitClassroomContext` below reads Redis once, not twice.
     const seat = await checkClassroomSeat(socket, gameCode, 'multiplayer', typeof username === 'string' ? username : null);
     if (seat.refused) return;
+
+    // Facebook opens every link shared on it in a real browser, and an invite link
+    // joins on open, so its checkers sat in rooms as guests who never play. From
+    // its network a guest is seated on a tap, never on the page load alone.
+    const tapped = (validation.data as JoinGamePayload).tapped === true;
+    if (!tapped && !verifiedUserId && !seat.game && !seat.unread && !game.isClassroom && isMetaNetworkIp(getIpFromSocket(socket))) {
+      logger.info('SOCKET', `Shared-link check on ${gameCode} left unseated`);
+      emitError(socket, ErrorCodes.JOIN_NEEDS_TAP);
+      return;
+    }
 
     const identity = await resolveJoinIdentity(io, socket, game, gameCode, seat, {
       username, authUserId, guestTokenHash, verifiedUserId, wantsPracticeSeat,

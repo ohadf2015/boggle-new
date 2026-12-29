@@ -28,21 +28,3 @@ export function classPageSize(bp: { sm: boolean; lg: boolean; short?: boolean })
 export function classesPerView(bp: { sm: boolean; lg: boolean; short?: boolean }, count: number): number {
   return Math.min(classPageSize(bp), Math.max(2, count));
 }
-
-/** How many snap stops the carousel has: one per screenful of cards. */
-export function carouselPages(count: number, perView: number): number {
-  return Math.max(1, Math.ceil(count / Math.max(1, perView)));
-}
-
-/**
- * The page the scroller is on. `firstIndex` is the card nearest the start
- * edge. A scroller clamped at its end can leave that card mid-page (5 cards,
- * 2 per view: card 3 is the furthest it gets), so the end always means the
- * last page.
- */
-export function carouselPage(o: { firstIndex: number; atEnd: boolean; perView: number; count: number }): number {
-  const pages = carouselPages(o.count, o.perView);
-  if (o.atEnd) return pages - 1;
-  const page = Math.round(o.firstIndex / Math.max(1, o.perView));
-  return Math.min(Math.max(0, page), pages - 1);
-}

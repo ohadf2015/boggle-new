@@ -58,11 +58,6 @@ vi.mock('../../services/gameLifecycle/engagementTimeouts', () => ({
 import { vi } from 'vitest';
 import gsm from '../gameStateManager';
 import { addBot, getGameBots } from '../botManager';
-import {
-  recordAIValidationUsed,
-  getRemainingAIValidations,
-  SELF_HEALING_CONFIG,
-} from '../communityWordHybridValidation';
 
 function creationData(overrides: Record<string, unknown> = {}) {
   return {
@@ -105,15 +100,4 @@ describe('deleteGame releases per-game bot state', () => {
     expect(getGameBots('LEAK2')).toEqual([]);
   });
 
-  it('drops the AI-validation counter when a game is deleted', () => {
-    const MAX = SELF_HEALING_CONFIG.MAX_AI_VALIDATIONS_PER_GAME;
-    gsm.createGame('LEAK3', creationData());
-    // Seed a counter the way an in-game community-word validation would.
-    recordAIValidationUsed('LEAK3');
-    expect(getRemainingAIValidations('LEAK3')).toBe(MAX - 1);
-
-    gsm.deleteGame('LEAK3');
-
-    expect(getRemainingAIValidations('LEAK3')).toBe(MAX);
-  });
 });

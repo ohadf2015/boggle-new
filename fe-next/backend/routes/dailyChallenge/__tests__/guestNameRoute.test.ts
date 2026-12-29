@@ -55,7 +55,7 @@ describe('POST /guest-name', () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ displayName: 'Zigzag' });
-    expect(h.updates.map((u) => u.table).sort()).toEqual(['daily_word_hunt_attempts', 'daily_word_wheel_attempts']);
+    expect(h.updates.map((u) => u.table).sort()).toEqual(['daily_blast_attempts', 'daily_word_hunt_attempts', 'daily_word_wheel_attempts']);
     for (const u of h.updates) {
       expect(u.values).toEqual({ display_name: 'Zigzag' });
       expect(u.eqs).toEqual([['guest_fingerprint', 'fp-1']]);

@@ -6,8 +6,8 @@
  */
 
 import React from 'react';
-import { render, renderHook, act } from '@testing-library/react';
-import { EnterKeyHint, useEnterKeyHint } from '../EnterKeyHint';
+import { render } from '@testing-library/react';
+import { EnterKeyHint } from '../EnterKeyHint';
 
 // Mock framer-motion
 vi.mock('framer-motion', () => ({
@@ -80,109 +80,3 @@ describe('EnterKeyHint Component', () => {
   });
 });
 
-describe('useEnterKeyHint hook', () => {
-  const STORAGE_KEY = 'lexiclash_enter_hint_shown_count';
-  const MAX_SHOW_COUNT = 5;
-
-  beforeEach(() => {
-    localStorage.clear();
-  });
-
-  it('returns shouldShowEnterHint true when count is 0', () => {
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    expect(result.current.shouldShowEnterHint).toBe(true);
-  });
-
-  it('returns shouldShowEnterHint false when count reaches max', () => {
-    localStorage.setItem(STORAGE_KEY, String(MAX_SHOW_COUNT));
-
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    expect(result.current.shouldShowEnterHint).toBe(false);
-  });
-
-  it('increments show count', () => {
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    act(() => {
-      result.current.incrementShowCount();
-    });
-
-    expect(parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10)).toBe(1);
-  });
-
-  it('dismisses permanently', () => {
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    act(() => {
-      result.current.dismissPermanently();
-    });
-
-    expect(result.current.shouldShowEnterHint).toBe(false);
-    expect(localStorage.getItem(STORAGE_KEY)).toBe(String(MAX_SHOW_COUNT));
-  });
-
-  it('tracks remaining shows correctly', () => {
-    localStorage.setItem(STORAGE_KEY, '2');
-
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    expect(result.current.remainingShows).toBe(3);
-  });
-
-  it('returns 0 remaining shows when at max', () => {
-    localStorage.setItem(STORAGE_KEY, String(MAX_SHOW_COUNT));
-
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    expect(result.current.remainingShows).toBe(0);
-  });
-
-  it('stops incrementing when max reached', () => {
-    localStorage.setItem(STORAGE_KEY, String(MAX_SHOW_COUNT - 1));
-
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    act(() => {
-      result.current.incrementShowCount();
-    });
-
-    // Should be at max now
-    expect(localStorage.getItem(STORAGE_KEY)).toBe(String(MAX_SHOW_COUNT));
-
-    act(() => {
-      result.current.incrementShowCount();
-    });
-
-    // Should not exceed max
-    expect(localStorage.getItem(STORAGE_KEY)).toBe(String(MAX_SHOW_COUNT));
-  });
-
-  it('returns all expected properties', () => {
-    const { result } = renderHook(() => useEnterKeyHint());
-
-    expect(result.current).toHaveProperty('shouldShowEnterHint');
-    expect(result.current).toHaveProperty('incrementShowCount');
-    expect(result.current).toHaveProperty('dismissPermanently');
-    expect(result.current).toHaveProperty('remainingShows');
-
-    expect(typeof result.current.shouldShowEnterHint).toBe('boolean');
-    expect(typeof result.current.incrementShowCount).toBe('function');
-    expect(typeof result.current.dismissPermanently).toBe('function');
-    expect(typeof result.current.remainingShows).toBe('number');
-  });
-
-  it('has stable function references', () => {
-    const { result, rerender } = renderHook(() => useEnterKeyHint());
-
-    const firstIncrement = result.current.incrementShowCount;
-    const firstDismiss = result.current.dismissPermanently;
-
-    rerender();
-
-    // Functions should maintain identity (useCallback)
-    // Note: incrementShowCount has showCount as a dependency so may change
-    expect(result.current.dismissPermanently).toBe(firstDismiss);
-  });
-});

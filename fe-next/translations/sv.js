@@ -1035,7 +1035,6 @@ const sv = {
     "lesson": {
       "create": "Skapa en ordlista",
       "mixedWarning": "De här listorna är på olika språk. Brädet får bokstäver på {language}.",
-      "classMismatch": "Klassen är inställd på {classLanguage}. Brädet får bokstäver på {language}.",
       "switched": "Bytte till {language}. Ett spel använder ett språk, så de andra listorna togs bort.",
       "pager": "Sidor med ordlistor",
       "searchLabel": "Sök bland ordlistor",
@@ -1817,8 +1816,7 @@ const sv = {
         "notYet": "Har inte spelat än",
         "played": "Har spelat"
       },
-      "openReport": "Öppna klassrapporten",
-      "moreInReport": "+{count} till i klassrapporten"
+      "openReport": "Öppna klassrapporten"
     },
     "pack": {
       "noStudents": "Föräldralänkar kräver elever. Dela klasskoden; när eleverna har gått med skapas deras länkar här."
@@ -2150,8 +2148,7 @@ const sv = {
     "scrollNext": "Fler spel",
     "needsMeanings": "Listan har inga betydelser att fråga om. Lägg till definitioner eller välj ett brädspel.",
     "noQuizWords": "Den här listan har inga ord som går att göra frågor av. Välj en annan lista eller spela Klassiskt.",
-    "playClassicInstead": "Spela Klassiskt i stället",
-    "trySomethingNew": "Testa något nytt: {{mode}}"
+    "playClassicInstead": "Spela Klassiskt i stället"
   },
   // @eg2Modes:end
   // @eduLibrary:start
@@ -2368,15 +2365,13 @@ const sv = {
     "teacher": {
       "classesTitle": "Dina klasser",
       "hqTitle": "Lärarens startsida",
-      "classActions": "Klassåtgärder",
-      "orTypeCode": "eller öppna länken och skriv koden"
+      "classActions": "Klassåtgärder"
     },
     "hq": {
       "startTitle": "Starta ett spel",
       "pickGame": "Välj spel",
       "getStudentsIn": "Få in eleverna",
       "classCode": "Klasskod",
-      "showQr": "Visa QR-kod",
       "qr": "QR",
       "qrLabel": "QR-kod för att gå med",
       "scanToJoin": "Skanna & gå med",
@@ -2401,15 +2396,12 @@ const sv = {
         "wordcraftBlurb": "Bygg listans ord och slå klassen"
       },
       "noClassTitle": "Skapa din klass – få en kod på 5 sekunder",
-      "createClassCta": "Skapa min klass",
       "codeReady": "Öppet att gå med",
       "firstAssignmentTitle": "Skapa deras första uppgift",
       "firstAssignmentBody": "Eleverna är inne. Skicka en uppgift så de kan spela innan nästa lektion.",
-      "firstAssignmentCta": "Skapa första uppgiften",
       "startLiveTitle": "Spela en livelektion",
       "startLiveBody": "Uppgiften är ute. Starta ett livespel så klassen spelar tillsammans.",
       "copyJoinCode": "Kopiera länk",
-      "joinCodeCopied": "Länken kopierades",
       "endedCodeTries": "Elever som försökte gå med efter att ditt spel tog slut: {count}.",
       "endedCodeTriesOne": "En elev försökte gå med efter att ditt spel tog slut.",
       "lateJoinProLine": "Med Teacher Pro kan du ge dem en uppgift som de spelar när det passar dem.",
@@ -2576,7 +2568,6 @@ const sv = {
     },
     "classes": {
       "pagerLabel": "Klassidor",
-      "prevPage": "Föregående klasser",
       "pageOf": "{{page}} av {{pages}}",
       "nextPage": "Fler klasser",
       "proUnlocks": "Pro ger klassanalys och utskrivbara rapporter",
@@ -2613,8 +2604,6 @@ const sv = {
       "editAvatar": "Byt avatar",
       "forTeacher": "Väntar på att läraren ska starta",
       "inClass": "i klassen",
-      "classmateHere": "klasskompis är här",
-      "classmatesHere": "klasskompisar är här",
       "firstIn": "Du är först här! Klasskompisarna dyker upp här."
     },
     "pages": {
@@ -2635,7 +2624,6 @@ const sv = {
       "awardsEmptyTitle": "Inga utmärkelser än",
       "awardsEmptyBody": "Klara din första lektion så hamnar din första utmärkelse här.",
       "awardsEmptyCta": "Spela en lektion",
-      "firstAward": "Klara en lektion för att vinna din första utmärkelse.",
       "awardsEarned": "Vunna: {earned}/{total}",
       "awardsWon": "Vunna utmärkelser",
       "awardsOfTotal": "av {total}",
@@ -2729,15 +2717,10 @@ const sv = {
       "boardAll": "Se alla {n} spelare",
       "profileAria": "Din profil"
     },
-    "chipDaily": "Dagspussel",
-    "chipStreak": "{n} dagar i rad",
-    "dailyNoStreak": "Börja en svit i dag",
-    "friendsJoin": "Gå med med en kod",
     "crew": {
       "title": "Ditt gäng",
       "eyebrow": "Vänner",
       "line": "Gå med i deras spel, bjud in dem eller skicka en ping.",
-      "seeMore": "Visa {count} till",
       "inLobby": "I en lobby",
       "playingNow": "Spelar nu",
       "seen": "{when}",
@@ -2749,8 +2732,6 @@ const sv = {
       "invite": "Bjud in",
       "retry": "Försök igen",
       "error": "Kunde inte ladda ditt gäng.",
-      "wantsToBeFriends": "{name} vill bli vänner",
-      "moreRequests": "+{count} fler förfrågningar",
       "empty": "Inga vänner än. Spela en match och lägg till dem du möter.",
       "allFriends": "Alla vänner"
     },
@@ -2888,7 +2869,6 @@ const sv = {
         "copied": "Kopierad",
         "startGame": "Starta ett klasspel",
         "openClassroom": "Öppna klassrummet",
-        "simpleLine": "Dina klasser, spel och rapporter på ett ställe.",
         "studentTitle": "Min klass",
         "openMyClass": "Öppna min klass"
       }
@@ -3112,13 +3092,11 @@ const sv = {
       "newRule": "Ny regel",
       "chapterTag": "Kapitel {world}",
       "chapterGo": "Framåt",
-      "worldNewRule": "Nytt i den här världen",
       "threat": "Hot {threat} av 5",
       "goalScore": "Få minst",
       "goalHunt": "Ord att hitta",
       "goalDamage": "Skada att göra",
       "secondsShort": "{seconds} s",
-      "eliteName": "Elit: {world}",
       "pathLabel": "Nivå {level} av {total}",
       "demoLetters": "KATTSNÖRA",
       "huntTitle": "Gömda ord",
@@ -3135,7 +3113,6 @@ const sv = {
       "bombDefused": "Desarmerad!",
       "bombDefusedCount": "{count} desarmerade",
       "youAreHere": "Du är här",
-      "pathCleared": "Klarad i den här rundan",
       "rampTitle": "Svårighet",
       "worldRoute": "Nivåer: {kinds}"
     },
@@ -3312,7 +3289,6 @@ const sv = {
       "take": "Ta den",
       "currentRun": "Pågående runda",
       "runStep": "Våning {step} av {total}",
-      "continueRun": "Fortsätt",
       "levelUp": "Nivå upp!",
       "levelUpCleared": "Våning {step} av {total} klar",
       "levelUpNext": "Våning {next} upplåst",
@@ -3322,10 +3298,6 @@ const sv = {
       "showMoreRelics": "Visa {n} reliker till",
       "earnedThisRun": "Gav dig {n} poäng den här rundan",
       "thisRun": "Denna runda",
-      "thisLevel": "Den här nivån",
-      "stackAlone": "Ensam",
-      "stackCombined": "Med dina reliker",
-      "stackPerLevel": "poäng per nivå, från orden i den här rundan",
       "contribAria": "{name}: +{n} poäng den här nivån",
       "value": {
         "label": "Den här rundan",
@@ -3383,9 +3355,7 @@ const sv = {
     "incoming": "Attack på väg!",
     "deflect": "Parera!",
     "huntGoal": "Hitta gömda ord: {count} · {found} hittade",
-    "chainGoal": "Nästa ord börjar på {letter}",
     "eliteLevel": "Elitstrid",
-    "eliteGoal": "Gör {hp} skada på {seconds} s – den slår tillbaka!",
     "runOver": "Rundan är slut – världen börjar om.",
     "offerHeal": "Läk {amount} HP",
     "offerGold": "+{amount} guld",
@@ -3445,12 +3415,9 @@ const sv = {
       "bullet1": "Strida mot allt svårare motståndare",
       "bullet2": "Lås upp sällsynta världsutseenden och kraftfulla reliker",
       "bullet3": "Säkra din plats på topplistorna",
-      "playBattle": "Spela en gratis strid",
       "signIn": "Logga in för att spela",
       "back": "Tillbaka",
-      "backToGate": "Tillbaka till stridsvalet",
       "demoLabel": "Gratis strid",
-      "demoResult": "Striden avklarad",
       "demoWon": "Du vann!",
       "demoLost": "Du förlorade!",
       "demoScore": "Poäng: {score}",
@@ -3461,7 +3428,6 @@ const sv = {
     "start": "Starta",
     "fight": "Slåss!",
     "goal": "Få {score} poäng på {seconds} s för din första stjärna.",
-    "bossGoal": "Gör {hp} i skada på {seconds} s. Varje ord träffar. Se upp för frysta brickor.",
     "worldLevel": "Värld {world} · Nivå {level}",
     "bossLevel": "Bosstrid",
     "saving": "Räknar dina ord…",
@@ -3513,7 +3479,6 @@ const sv = {
       "streakRun": "{count} i rad! Fortsätt så",
       "timeUp": "Tiden är ute! Svaret kommer",
       "speedTip": "Snabbare svar ger fler poäng",
-      "keepStreak": "Håll sviten vid liv",
       "youPicked": "Du valde {word}",
       "startStreak": "Starta en svit"
     },
@@ -3654,8 +3619,6 @@ const sv = {
     "pro_2": "Obegränsat antal klassrum",
     "pro_3": "Avancerade spellägen + egna ord",
     "pro_4": "Elevrapporter och statistik",
-    "current_plan": "Nuvarande plan",
-    "sign_up_free": "Registrera dig gratis",
     "subscribe": "Prenumerera nu",
     "error": "Något gick fel. Försök igen."
   },
@@ -3728,10 +3691,7 @@ const sv = {
     "badge": "Snabbtips",
     "title": "Dra åt valfritt håll",
     "subtitle": "Bokstäver kopplas ihop om de nuddar varandra, även diagonalt.",
-    "tryPrompt": "Din tur: dra det diagonala ordet",
-    "donePrompt": "Snyggt! Diagonaler räknas också 🎉",
-    "cta": "Nu kör vi",
-    "ctaWait": "{{seconds}} s"
+    "cta": "Nu kör vi"
   },
   "firstLesson": {
     "skipLabel": "Hoppa över lektionen",
@@ -4232,8 +4192,6 @@ const sv = {
     "badge": "Ordalkemi",
     "title": "Ordalkemi",
     "instructions": "Förvandla ett ord till nästa genom att följa varje ledtråd (innehåll på engelska).",
-    "puzzleProgress": "Pussel {n} av {total}",
-    "stepProgress": "Steg {n} av {total}",
     "inputPlaceholder": "Tryck på bokstäverna nedan",
     "backspace": "Radera bokstav",
     "hintLabel": "Ledtråd:",
@@ -4241,10 +4199,8 @@ const sv = {
     "next": "Nästa pussel",
     "restart": "Börja om",
     "wonTitle": "Pusslet löst!",
-    "wonSubtitle": "Snygg kedja! Redo för nästa?",
     "adminOnly": "Ordalkemi är endast en admin-förhandsvisning.",
     "streak": "{n} i rad",
-    "streakNewPB": "Nytt rekord: {n} i rad! ⚗️",
     "ops": {
       "synonym": "Synonym",
       "anagram": "Anagram",
@@ -4259,21 +4215,13 @@ const sv = {
       "p5s1": "Snabbt, i ett ord.",
       "p6s1": "En släkting, inte himlen."
     },
-    "wildcardFound": "Filosofens sten!",
-    "wildcardSkip": "Ett steg förvandlades av ren magi",
     "heat": {
       "label": "Värme",
-      "rush": "Exoterm Rusning!",
-      "rushAria": "Värme full — nästa rätta ord ger bonus!"
+      "rush": "Exoterm Rusning!"
     },
     "share": {
       "copy": "Kopiera resultat",
-      "copied": "Kopierat!",
-      "emojiRowAria": "Emoji-sammanfattning av din runda",
-      "captionPerfect": "Felfri transmutation! 🧪",
-      "captionWild": "Katalysatorn räddade dagen! 🔮",
-      "captionGood": "Solid alkemi! 🌡️",
-      "captionHard": "Elementen kämpade emot idag 😅"
+      "copied": "Kopierat!"
     }
   },
   "gameFeedback": {"note":{"badPrompt": "Vad var i vägen?", "greatPrompt": "Vad gillade du mest?", "placeholder": "Valfritt. En rad räcker", "send": "Skicka", "skip": "Hoppa över", "sent": "Tack! Vi läser varje kommentar.", "failed": "Det gick inte att skicka. Försök igen senare."},"clarity":{"prompt": "Var det tydligt hur man spelar?", "yes": "Ja", "no": "Inte riktigt", "notePrompt": "Vad var förvirrande?"},"teacher":{"prompt": "Hur gick din senaste lektion?", "notePrompt": "Vad skulle göra LexiClash bättre för din klass?"},
@@ -5498,7 +5446,6 @@ const sv = {
     "chat": "Chatt",
     "showAll": "Visa alla",
     "claim": "Hämta",
-    "looksGood": "Ser bra ut",
     "verified": "Verifierad",
     "home": "Hem",
     "playAgain": "Spela igen",
@@ -5517,7 +5464,6 @@ const sv = {
     "connected": "Ansluten",
     "playerDisconnected": "Frånkopplad",
     "playerAFK": "Borta",
-    "playerIdle": "Inaktiv",
     "playerReconnecting": "Återansluter...",
     "left": "kvar",
     "optional": "valfritt",
@@ -5535,7 +5481,6 @@ const sv = {
     "preparingGame": "Förbereder spelet...",
     "joinedGame": "Du är med!",
     "newGameReady": "Runda startar!",
-    "lightMode": "Ljust läge",
     "darkMode": "Mörkt läge",
     "goToHome": "LexiClash - Gå till startsidan",
     "pending": "Kollar...",
@@ -5550,7 +5495,6 @@ const sv = {
     "words": "ord",
     "wordsFound": "Ord",
     "you": "Du",
-    "quickRematch": "Returmatch",
     "attempts": "Försök",
     "share": "Dela",
     "bot": "Bot",
@@ -5567,14 +5511,11 @@ const sv = {
     "hideAdvanced": "Dölj avancerat",
     "advancedSettings": "Fler alternativ",
     "settings": "Inställningar",
-    "tapToDismiss": "Tryck för att stänga",
     "tapToClose": "Tryck för att fortsätta",
     "tapToContinue": "Tryck för att fortsätta",
     "copied": "Kopierad!",
     "copy": "Kopiera",
     "noData": "Inget här än",
-    "rotateLandscape": "Vänd telefonen!",
-    "dontShowAgain": "Förstått",
     "rank": "Rank",
     "menu": "Meny",
     "showPreview": "Visa förhandsgranskning",
@@ -5597,7 +5538,6 @@ const sv = {
     "and": "och",
     "closeMenu": "Stäng",
     "openMenu": "Meny",
-    "swipeToClose": "Svep för att stänga",
     "account": "Konto",
     "valid": "Giltig",
     "invalid": "Ogiltig",
@@ -5614,7 +5554,6 @@ const sv = {
     "clearSearch": "Rensa sökning",
     "opensInNewTab": "öppnas i ny flik",
     "press": "Tryck",
-    "toResume": "för att fortsätta",
     "delete": "Radera",
     "gold": "Guld",
     "copiedToClipboard": "Kopierat till urklipp!",
@@ -5625,7 +5564,6 @@ const sv = {
     "toClose": "att stänga",
     "aria": {
       "levelProgress": "Nivåprogression",
-      "overallProgress": "Övergripande progression",
       "navigation": "Navigation"
     }
   },
@@ -5766,10 +5704,6 @@ const sv = {
     "retry": "Försök igen",
     "retryNow": "Koppla upp igen",
     "scoreSafe": "Din poäng är sparad på servern",
-    "qualityExcellent": "Utmärkt anslutning",
-    "qualityGood": "Bra anslutning",
-    "qualityPoor": "Långsam anslutning",
-    "qualityCritical": "Mycket långsam anslutning",
     "wordQueued": "Ordet sparades och skickas när du är online igen",
     "wordsReplayed": "Köade ord skickade"
   },
@@ -5842,8 +5776,6 @@ const sv = {
     "howToPlay": "Så spelar du",
     "swipeLetters": "Svep över kopplade bokstäver för att bygga ord",
     "diagonalWorks": "Diagonaler funkar också",
-    "liftToSubmit": "Släpp för att skicka",
-    "minThreeLetters": "Ord måste vara minst 3 bokstäver",
     "scoring": "Poängsättning",
     "letters": "bokstäver",
     "point": "poäng",
@@ -5851,22 +5783,13 @@ const sv = {
     "combos": "Kombos",
     "comboExplanation": "Kedja ord inom 5 sekunder. Varje nivå ger bonus.",
     "keyboardShortcuts": "Tangentbordsgenvägar",
-    "arrowKeys": "Piltangenter",
     "navigate": "Navigera",
-    "spaceKey": "Mellanslag",
-    "selectLetter": "Välj bokstav",
-    "enterKey": "Enter",
     "submitWord": "Skicka ord",
     "backspaceKey": "Backsteg",
-    "undoLetter": "Ångra bokstav",
-    "escKey": "Escape",
     "clearSelection": "Rensa urval",
-    "swipeDownToClose": "Svep nedåt för att stänga",
     "accessibility": "Tillgänglighet",
     "disableFireRoundLights": "Stäng av eldrundans ljus",
-    "disableFireRoundLightsDescription": "Stäng av blinkande ljus på rutorna under eldrunda",
-    "largeLetters": "Stora bokstäver",
-    "largeLettersDescription": "Större bokstäver på spelplanen, lättare att läsa"
+    "largeLetters": "Stora bokstäver"
   },
   "combo": {
     "shieldUsed": "Skölden räddade din svit!",
@@ -5918,11 +5841,8 @@ const sv = {
   "bots": {
     "title": "AI-motståndare",
     "removeError": "Kunde inte ta bort",
-    "currentBots": "Dina motståndare:",
     "emptyState": "Inga motståndare än. Lägg till bottar för att öva.",
-    "autoFill": "Fyll rummet",
     "autoFillDesc": "Lägg till AI-motståndare automatiskt",
-    "orAddManually": "Eller välj dina motståndare:",
     "roomFull": "Rummet fullt!",
     "autoStart": "Auto-start om 30s",
     "startingIn": "Startar om...",
@@ -5981,8 +5901,6 @@ const sv = {
     "on": "På",
     "off": "Av",
     "system": "System",
-    "languageThemeSound": "Språk, tema och ljud",
-    "lightMode": "Byt till ljust läge",
     "darkMode": "Byt till mörkt läge",
     "theme": "Tema",
     "dark": "Mörkt",
@@ -6014,7 +5932,6 @@ const sv = {
     "deleteAccountDeleting": "Raderar...",
     "deleteAccountError": "Kunde inte radera kontot. Försök igen.",
     "teacherDeleteImpactTitle": "Ditt klassrum försvinner med kontot",
-    "teacherDeleteImpactSummary": "{students} elever i {classes} klasser och {rounds} spelade omgångar förlorar åtkomsten till klassens framsteg.",
     // TODO(native-review): teacher-delete v2 strings below are machine-translated.
     "teacherDeleteImpactSummaryV2": "{classes} {classNoun}, {students} {studentNoun}, {rounds} {roundNoun} och deras rapporter raderas permanent.",
     "teacherDeleteNoun": {
@@ -6058,8 +5975,6 @@ const sv = {
     },
     "teacherDeleteContinue": "Jag vill ändå radera mitt konto",
     "changeLanguage": "Byt språk",
-    "firstGamePlayingIn": "Du spelar på {language}",
-    "firstGameDismiss": "Okej",
     "moreSettings": "Fler inställningar",
     "mute": "Tysta",
     "unmute": "Slå på ljud",
@@ -6092,8 +6007,6 @@ const sv = {
     "invalidTitle": "Länken är inte tillgänglig",
     "invalidBody": "Den här rapportlänken har gått ut eller är inte längre giltig. Be läraren om en ny länk.",
     "footerNote": "Delad av ditt barns lärare via LexiClash. Inget konto behövs.",
-    "joinPrompt": "Har ditt barn en klasskod?",
-    "joinCta": "Gå med i klassen",
     "playPrompt": "Spela ett ordspel tillsammans med ditt barn",
     "playCta": "Spela dagens utmaning",
     "language": "Visa på",
@@ -6251,16 +6164,8 @@ const sv = {
     "timeDays": "d"
   },
   "errors": {
-    "unstableConnection": "Anslutningen vinglar - kopplar upp dig...",
-    "classroomCreateFailed": "Det gick inte att skapa klassrummet. Försök igen.",
-    "slowConnection": "Långsam anslutning - vi jobbar på det",
-    "sessionExpired": "Sessionen har gått ut. Börja om.",
-    "roomNoLongerExists": "Rummet stängdes - alla gick",
-    "roomClosedJoinAnother": "Rummet har avslutats. Gå med i ett annat nedan.",
-    "roomNotFoundJoinAnother": "Rummet hittades inte. Det kan ha avslutats. Bläddra bland rum nedan.",
     "roomClosed": "Rummet stängdes - dags för ett nytt",
     "loadFailed": "Det gick inte att ladda. Försök igen.",
-    "gameCodeNotExist": "Koden hittades inte. Kontrollera och försök igen.",
     "usernameTaken": "Namnet är upptaget. Prova ett annat",
     "tooManyAttempts": "För snabbt. Vänta en sekund och försök igen",
     "roomCreateTooSoon": "Du öppnade precis ett rum. Försök igen om några sekunder",
@@ -6280,7 +6185,6 @@ const sv = {
     "goHome": "Hem",
     "failedToLoadLeaderboard": "Kunde inte ladda topplistan",
     "failedToLoadProfile": "Kunde inte ladda profilen",
-    "failedToLoadWordOfTheDay": "Kunde inte ladda Dagens ord",
     "signInFailedRetry": "Inloggningen misslyckades. Försök igen.",
     "appleSignInIosOnly": "Apple-inloggning kräver iPhone eller iPad",
     "microsoftSignInUnavailable": "Microsoft-inloggning finns inte här än",
@@ -6293,36 +6197,18 @@ const sv = {
     "notConnected": "Kan inte nå servern",
     "generic": "Något gick fel. Försök igen.",
     "gameNotFound": "Spelet hittades inte. Kontrollera koden.",
-    "gameCodeInUse": "Den koden är redan upptagen",
     "gameNotInProgress": "Spelet har inte startat än",
-    "gameAlreadyStarted": "Spelet pågår redan",
     "roomFull": "Rummet är fullt. Prova ett annat",
-    "invalidGameCode": "Ogiltigt kodformat",
-    "gameClosed": "Det här rummet har stängts",
     "notInGame": "Du är inte med i det här spelet",
-    "hostOnly": "Bara värden kan göra det",
-    "alreadyInGame": "Du är redan med i ett spel",
     "kicked": "Du blev utkastad från spelet",
-    "invalidUsername": "Ogiltigt namnformat",
     "invalidWord": "Inte ett giltigt ord",
     "wordTooShort": "Ordet är för kort. Fler bokstäver krävs",
     "wordNotOnBoard": "Kan inte skapa det ordet på brädet",
     "wordAlreadyFound": "Du har redan hittat det ordet",
     "submissionFailed": "Kunde inte skicka ordet. Försök igen.",
-    "validationFailed": "Något stämmer inte. Kontrollera inmatningen",
-    "invalidRequest": "Ogiltig förfrågan",
-    "missingField": "Information saknas",
-    "ipBlocked": "För många förfrågningar. Vänta en stund.",
-    "authRequired": "Logga in för att fortsätta",
-    "invalidToken": "Sessionen ogiltig. Logga in igen",
     "forbidden": "Du har inte behörighet för det",
-    "tournamentNotFound": "Turneringen hittades inte",
-    "tournamentStarted": "Turneringen har redan startat",
-    "tournamentInvalidState": "Kan inte göra det just nu",
     "internal": "Serverfel. Vi jobbar på det",
-    "serviceUnavailable": "Tjänsten är tillfälligt otillgänglig",
     "networkError": "Nätverksfel. Dina framsteg sparas lokalt.",
-    "leaderboardFailed": "Kunde inte ladda resultattavlan. Försök uppdatera.",
     "resultSubmissionFailed": "Kunde inte spara ditt resultat. Dina framsteg sparas lokalt.",
     "resetFailed": "Serveråterställning misslyckades. Försök igen."
   },
@@ -6350,7 +6236,6 @@ const sv = {
   "validation": {
     "gameCodeRequired": "Ange en spelkod för att gå med.",
     "gameCodeInvalid": "Koden ska vara 6–10 bokstäver eller siffror.",
-    "enterGameCode": "Har du en kod? Ange den här",
     "usernameRequired": "Namn krävs",
     "usernameTooShort": "Behöver minst 2 tecken",
     "usernameTooLong": "Max 20 tecken",
@@ -6404,7 +6289,6 @@ const sv = {
       "randomize": "Överraska mig",
       "save": "Spara",
       "cancel": "Avbryt",
-      "buildCustom": "Skapa din egen",
       "undo": "Ångra",
       "none": "Hoppa över",
       "gender": "Kroppstyp",
@@ -6450,12 +6334,8 @@ const sv = {
       "locked": "VIP-del",
       "unlock": "Lås upp denna del",
       "watchAd": "Se reklam för att prova i 24h",
-      "buyWithGold": "Lås upp för {price} guld",
       "unlocked": "Upplåst!",
-      "tempUnlock": "Upplåst i 24h",
-      "vipBadge": "VIP",
-      "filterAll": "Alla",
-      "filterVip": "Bara VIP"
+      "filterAll": "Alla"
     },
     "expression": {
       "happy": "Glad",
@@ -6480,9 +6360,7 @@ const sv = {
     "expert": "Expert",
     "master": "Mästare",
     "hint": {
-      "length": "{length} bokstäver. Du klarar det!",
-      "lengthAndStart": "{length} bokstäver, börjar med {letter}",
-      "fullReveal": "Svaret: {word}"
+      "length": "{length} bokstäver. Du klarar det!"
     }
   },
   "joinView": {
@@ -6945,7 +6823,6 @@ const sv = {
       "nowRank": "Nu #",
       "toRank": "till #",
       "ptsApart": "poäng isär",
-      "bothFound": "Båda hittade",
       "secondsLeft": "sekunder kvar!",
       "gridShuffle": "Rutnätet blandas!",
       "nLetters": "{count} bokstäver!",
@@ -6958,7 +6835,6 @@ const sv = {
     "modeClassic": "KLASSISK",
     "modeBlast": "BLAST",
     "modeWordHunt": "ORDJAKT",
-    "moreNotifications": "+{count} till",
     "gap": "GAP",
     "closingFast": "NÄRMAR SIG SNABBT",
     "ptsGap": "{gap} poängs gap",
@@ -6981,9 +6857,7 @@ const sv = {
     "activityPanel": "Aktivitet",
     "livesRemaining": "Liv",
     "eliminated": "UTE",
-    "eliminatedBadge": "Eliminerad",
     "playersAlive": "Kvar",
-    "playersEliminated": "Eliminerade",
     "targetLength": "Mål",
     "letters": "bokstäver",
     "wave": "Våg",
@@ -7333,11 +7207,7 @@ const sv = {
     "mobileNavigation": "Mobilnavigering"
   },
   "waiting": {
-    "milestoneFirst": "Första spelaren!",
-    "milestoneParty": "Festen börjar!",
-    "milestoneFull": "Fullsatt!",
     "waitingForPlayers": "Samlar utmanare...",
-    "oneMoreNeeded": "Trumma ihop gänget!",
     "readyToStart": "Redo att köra. Ju fler, desto roligare!",
     "fullHouse": "Alla är här. Nu kör vi!"
   },
@@ -7377,7 +7247,6 @@ const sv = {
     "header": "Snabbguide",
     "loading": "Laddar...",
     "skip": "Hoppa över",
-    "skipTutorial": "Hoppa över guiden",
     "letsPlay": "Nu kör vi!",
     "timingHint": "De första 10 sekunderna räknas.",
     "step1Title": "Svep bokstäver",
@@ -7395,7 +7264,6 @@ const sv = {
       "playMultiplayer": "Flerspelare",
       "demoCaption": "Så spelar du",
       "freeBadge": "Alltid gratis",
-      "demoAlt": "Bokstavsruta som visar hur man kopplar ihop ett ord",
       "tutorial": {
         "tag": "Steg 1 · Så spelar du",
         "heading": "Svep",
@@ -7474,7 +7342,6 @@ const sv = {
       "demoWord": "SOL",
       "demoHint": "Koppla ihop angränsande bokstäver",
       "demoSuccess": "Perfekt!",
-      "demoComplete": "Du fattar! Nu kör vi.",
       "startHere": "Börja här",
       "watchMe": "Titta!",
       "demoAriaLabel": "Demo: spårar ordet {{word}}",
@@ -7492,15 +7359,12 @@ const sv = {
       "label": "Ditt namn",
       "placeholder": "Ange ditt namn",
       "errorInvalid": "Endast bokstäver, siffror och mellanslag",
-      "errorTooShort": "Minst 2 tecken",
-      "errorTooLong": "Max 20 tecken",
       "characterCount": "tecken"
     },
     "profile": {
       "title": "Skapa din profil",
       "subtitle": "Avatar + namn = redo för strid",
       "deferredTitle": "Spara dina framsteg?",
-      "deferredSubtitle": "Skapa en profil för att behålla din statistik.",
       "tapToCustomize": "Tryck för att anpassa"
     },
     "quickTips": {
@@ -7537,9 +7401,7 @@ const sv = {
       "adventure": "Äventyr"
     },
     "ftue": {
-      "swipeToConnect": "Svep för att koppla bokstäver",
       "playNow": "Hoppa över → Spela nu",
-      "findMultipleWords": "Hitta 3 ord. Svep för att stava.",
       "wordsFound": "{{count}}/3 ord hittade",
       "amazing": "FANTASTISKT!",
       "keepGoing": "KOMBO!",
@@ -7562,15 +7424,11 @@ const sv = {
       "joinFriendsGame": "Gå med i en väns spel",
       "joinFriendsGameDesc": "Hoppa in i en livematch med vänner",
       "friendIsWaiting": "Din vän väntar!",
-      "pickNameAndJoin": "Välj ett namn och hoppa in direkt",
-      "homePage": "Utforska alla lägen",
       "homePageDesc": "Äventyr, multiplayer och mer.",
-      "moreModesUnlock": "Fler lägen låses upp när du spelar.",
       "skip": "Hoppa över",
       "letsGo": "Nu kör vi!",
       "chooseLanguage": "Välj språk",
       "letsPlay": "Kör igång",
-      "whereToStart": "Var vill du börja?",
       "google": {
         "headline": "Gör den till din för alltid",
         "subtext": "Registrera dig för att spara din avatar, ditt namn och din svit på alla enheter.",
@@ -7578,16 +7436,10 @@ const sv = {
         "reassure": "Tar två sekunder. Aldrig någon spam."
       },
       "v2": {
-        "rewardsEarned": "BELÖNINGAR INTJÄNADE",
         "goldReward": "+{{gold}} GULD",
         "goldEarned": "guld intjänat",
         "streak": "svit",
-        "streakStarted": "DAG 1 SVIT",
         "achievementUnlocked": "FÖRSTA ORDEN",
-        "tomorrowBonus": "Kom tillbaka imorgon för +50 bonus",
-        "scoreFooter": "{{score}} p",
-        "claimAndPlay": "HÄMTA & SPELA",
-        "skipForNow": "Hoppa över nu",
         "titles": {
           "wordling": "ORDLING",
           "wordHunter": "ORDJÄGARE!",
@@ -7623,8 +7475,7 @@ const sv = {
       "celebrate": "Snyggt! Går med {hostName}…"
     },
     "practice": {
-      "banner": "{hostName} väntar i {code}",
-      "dismissAria": "Avvisa inbjudan"
+      "banner": "{hostName} väntar i {code}"
     },
     "toast": {
       "expired": "Inbjudan har gått ut",
@@ -7649,9 +7500,7 @@ const sv = {
   },
   "lateJoiner": {
     "welcomeTitle": "Spelet är redan igång!",
-    "welcomeMessage": "Du kom mitt i. Snabb briefing:",
     "timeRemaining": "Tid kvar",
-    "currentLeaders": "Ledare just nu",
     "quickTip1": "Svep bokstäver för att bygga ord",
     "quickTip2": "Släpp för att skicka",
     "quickTip3": "Längre ord ger fler poäng",
@@ -8064,7 +7913,6 @@ const sv = {
     "letsGo": "Kör!",
     "challengeBots": "Utmana bottar",
     "challengeBotsDesc": "Testa dina färdigheter mot AI-motståndare",
-    "challengeBotsAgain": "Spela igen!",
     "challengeBotsAgainDesc": "Starta en ny match med bottar",
     "tryDailyChallenge": "Daglig utmaning",
     "tryDailyChallengeDesc": "Samma pussel för alla. Hur högt rankas du?",
@@ -8107,7 +7955,6 @@ const sv = {
   "practiceResults": {
     "playAgain": "Spela igen",
     "goHome": "Tillbaka till start",
-    "orTrySomethingNew": "eller prova något nytt",
     "wordsFound": "{count} ord hittade",
     "tryDaily": "Daglig utmaning",
     "tryDailyDesc": "Samma pussel, alla tävlar",
@@ -8143,18 +7990,11 @@ const sv = {
     "skip": "Visa resultat"
   },
   "almostFound": {
-    "title": "Du hittade nästan...",
-    "matchPercent": "{percent}% matchning",
-    "wouldHaveScored": "+{score} poäng"
+    "title": "Du hittade nästan..."
   },
   "closeLoss": {
     "soClose": "Så nära!",
-    "justPoints": "Bara {points} poäng bort!",
-    "rematch": "Returmatch!",
-    "rematchQuestion": "Returmatch?",
-    "almostHadIt": "Du var nära!",
-    "nailBiter": "Vilken nagelbitare!",
-    "challengeBot": "Utmana en bot"
+    "rematch": "Returmatch!"
   },
   "player": {
     "new": "NY"
@@ -8329,23 +8169,15 @@ const sv = {
     "combo": {
       "currentCombo": "Nuvarande kombo",
       "multiplier": "multiplikator",
-      "noBonus": "Ingen bonus",
       "tryIt": "Simulera kombo",
       "building": "Bygger kombo...",
       "tip": "Skicka orden med max 5 sekunders mellanrum för att behålla kombon!"
     },
-    "xp": {
-      "howToEarn": "Så tjänar du XP",
-      "unlockTitles": "Lås upp titlar när du stiger i nivå"
-    },
     "quickTip": {
-      "findWords": "Hitta ord i rutnätet",
-      "chainWords": "Kedja ord för kombos",
-      "beatOpponents": "Besegra dina motståndare!"
+      "findWords": "Hitta ord i rutnätet"
     },
     "newPlayer": {
       "welcomeTitle": "Välkommen till LexiClash!",
-      "dontShowAgain": "Visa inte detta igen",
       "letsPlay": "Nu kör vi!"
     }
   },
@@ -8363,7 +8195,6 @@ const sv = {
     "step3Title": "Vinn matchen",
     "step3Desc": "Slå dina motståndare innan tiden tar slut. Klättra på topplistan.",
     "uiLanguage": "Visningsspråk",
-    "multiDirection": "Svep i valfri riktning. Ord kan sicksacka över rutnätet.",
     "skip": "Hoppa över",
     "prev": "Tillbaka",
     "next": "Nästa",
@@ -8382,7 +8213,6 @@ const sv = {
       "lifeSystem": {
         "title": "Livsystem",
         "description": "Hitta bonusord på brädet för extra liv.",
-        "swipeToGain": "Svep för att tjäna",
         "tryIt": "Fattar!",
         "lifeBarLabel": "Livstake",
         "clueTokensLabel": "Ledtrådspoletter",
@@ -8391,25 +8221,16 @@ const sv = {
       "triesRule": {
         "title": "Vad räknas som försök?",
         "description": "Bara ord med rätt längd kostar ett av dina 10 försök.",
-        "exampleTarget": "Exempel: Målordet har 5 bokstäver",
-        "usesAttempt": "5 bokstäver = kostar ett försök",
-        "noAttempt": "3 bokstäver = INGET försök, bara liv!",
-        "keyInsight": "💡 Korta ord ger liv utan att kosta försök.",
         "gotIt": "Fattar!",
-        "bonusTitle": "BONUS!",
-        "revealsClue": "Ord med 3+ bokstäver avslöjar också ledtrådar."
+        "bonusTitle": "BONUS!"
       },
       "letterFeedback": {
         "title": "Läs ledtrådarna",
         "example": "Exempel",
-        "gotIt": "Fattar!",
-        "legendGreen": "Rätt plats",
-        "legendYellow": "Fel plats",
-        "legendGray": "Inte i ordet"
+        "gotIt": "Fattar!"
       },
       "complete": {
         "title": "Dags att jaga!",
-        "sameChallenge": "Samma pussel för alla i världen – jämför din poäng!",
         "start": "Kör!"
       },
 "howto": { "boardTitle": "Hitta ett ord",
@@ -8420,7 +8241,6 @@ const sv = {
 "feedbackBody": "Varje bokstav lyser upp och visar hur den passar i det dolda ordet.",
 "next": "Nästa",
 "goalTitle": "Knäck det dolda ordet",
-"goalLife": "Gissa det innan livet tar slut.",
 "goalClues": "Ord du hittar på brädet avslöjar ledtrådsbokstäver.",
 "play": "Nu kör vi"
 },
@@ -9027,7 +8847,6 @@ const sv = {
     "invalidCredentials": "Det stämmer inte. Försök igen.",
     "continueAsGuest": "Spela som gäst",
     "continueWithGoogle": "Fortsätt med Google",
-    "continueWithDiscord": "Fortsätt med Discord",
     "guestStatsTitle": "Din statistik som gäst:",
     "termsPrefix": "Genom att fortsätta godkänner du våra",
     "termsLink": "Användarvillkor",
@@ -9082,24 +8901,12 @@ const sv = {
         "subtitle": "Skapa ett konto för att följa dina framsteg"
       },
       "dayStreak": "Dagars svit",
-      "streak_flame_icon": "Svitlåga",
-      "atRiskWarning": "Utan ett konto kan du förlora din svit.",
       "benefitsTitle": "Registrera dig för att:",
-      "benefits": {
-        "protectStreak": "Skydda din svit",
-        "syncDevices": "Synkronisera mellan enheter",
-        "trackStats": "Följa din statistik",
-        "allTimeLeaderboard": "Gå med i topplistan för alla tider"
-      },
-      "autoSaveNote": "Ditt resultat sparas automatiskt efter registrering",
       "maybeLater": "Kanske senare"
     },
     "wordHunt": {
       "loginTitle": "Snabb inloggning, sen kör vi",
-      "loginSubtitle": "Tar 10 sekunder – din svit tackar dig",
-      "skipCta": "Hoppa över för nu",
-      "gateTitle": "Ett litet steg till dagens pussel",
-      "gateSubtitle": "Vi vill veta vem som briljerar"
+      "gateTitle": "Ett litet steg till dagens pussel"
     },
     "winnerOnboarding": {
       "topPercentile": {
@@ -9127,7 +8934,6 @@ const sv = {
     "inlineSignup": {
       "title": "Gå med i ordkrigarna",
       "subtitle": "Din poäng är för bra för att förlora",
-      "orContinueWith": "eller fortsätt med e-post",
       "emailPlaceholder": "E-postadress",
       "passwordPlaceholder": "Lösenord (minst 8 tecken)",
       "signUpButton": "Skapa konto",
@@ -9142,16 +8948,7 @@ const sv = {
       "weakPassword": "Lösenordet behöver versaler, gemener och en siffra",
       "passwordHint": "Minst 8 tecken. Lösenord som har läckt på nätet fungerar inte, så några slumpmässiga ord är ett bra val.",
       "leakedPassword": "Det lösenordet har förekommit i en läcka på nätet, så det är lätt att gissa. Prova ett längre, till exempel tre slumpmässiga ord, eller logga in med en länk i stället.",
-      "skipForNow": "Hoppa över för nu",
-      "skipHover": "(Lexi blir ledsen, men okej...)",
-      "mascotTooltip": "Klicka på mig!",
-      "funnyMessages": {
-        "dontLeaveHanging": "Hej! Lämna mig inte hängande. Registrera dig så klättrar vi på topplistan ihop.",
-        "joinWordNerds": "Gå med i ordnördarna! Det är roligare när framstegen sparas.",
-        "scoresTooGood": "Dina poäng är för bra för att försvinna. Spara dem för alltid!",
-        "streakProtector": "Skydda sviten. Registrera dig innan den försvinner!",
-        "makeMomProud": "Säkra din plats på topplistan!"
-      }
+      "mascotTooltip": "Klicka på mig!"
     },
     "magicLink": {
       "sendLink": "Skicka en inloggningslänk",
@@ -9253,7 +9050,6 @@ const sv = {
     },
     "coins": "Mynt",
     "viewProfile": "Visa profil",
-    "viewCoins": "Se dina mynt",
     "sections": {
       "overview": "Översikt",
       "stats": "Statistik",
@@ -9273,23 +9069,16 @@ const sv = {
     "chooseAvatar": "Välj din avatar",
     "selectAvatar": "Välj",
     "you": "DU",
-    "uploadPhoto": "Ladda upp foto",
-    "removePhoto": "Ta bort foto",
-    "imageTooLarge": "Bilden måste vara mindre än 2MB",
-    "invalidImageType": "Ladda upp en JPG, PNG, WebP eller GIF-bild",
     "uploadSuccess": "Profilbild uppdaterad",
     "uploadError": "Kunde inte ladda upp bild",
-    "photoRemoved": "Profilbild borttagen",
     "removeError": "Kunde inte ta bort bild",
     "saved": "Profil sparad",
     "saveError": "Kunde inte spara",
     "editName": "Redigera namn",
-    "chooseEmoji": "Välj emoji",
     "backToGame": "Tillbaka till spelet",
     "backToRoom": "Tillbaka till rummet",
     "locked": "Låst",
     "earnThisAchievement": "Fortsätt spela för att låsa upp den här prestationen",
-    "connectedAccount": "Ansluten med ditt konto",
     "referralReward": "Bjud in vänner",
     "referralDescription": "Få belöningar när vänner går med",
     "referralsCount": "Vänner",
@@ -9309,10 +9098,7 @@ const sv = {
       "title": "Personliga rekord",
       "longestWord": "Längsta ordet",
       "highestCombo": "Högsta kombo",
-      "fastestWord": "Snabbaste ordet",
       "uniqueWords": "Unika ord",
-      "bestRanked": "Bästa rankade",
-      "bestCasual": "Bästa casual",
       "share": "Dela"
     },
     "level": "Nivå",
@@ -9325,7 +9111,6 @@ const sv = {
     "addFriend": "Lägg till vän",
     "friends": "Vänner",
     "requestSent": "Förfrågan skickad",
-    "viewPublicProfile": "Visa offentlig profil",
     "games": "Spel"
   },
   "wordMastery": {
@@ -9353,15 +9138,12 @@ const sv = {
     "description": "Detta utbildningsspel samlar in framstegsdata för att hjälpa lärare och föräldrar. Enligt integritetslagar krävs målsmans samtycke för barn under 14.",
     "parentEmail": "Målsmans e-post",
     "parentEmailHint": "Vi skickar bekräftelse hit",
-    "childAge": "Barnets ålder",
     "childAgeHint": "Välj ålder",
-    "agreeTerms": "Jag godkänner datainsamling för utbildning",
     "agreeTermsHint": "Krävs för utbildningsfunktioner",
     "submit": "Skicka samtycke",
     "submitting": "Skickar...",
     "privacyLink": "Läs vår integritetspolicy",
     "termsLink": "Läs våra användarvillkor",
-    "minorNotice": "Barn under 14 behöver målsmans samtycke för utbildningsfunktioner",
     "banner": {
       "title": "Samtycke krävs",
       "message": "För utbildningsfunktioner behöver vi målsmans samtycke för barn under 14.",
@@ -9408,16 +9190,13 @@ const sv = {
       },
       "error": {
         "invalidEmail": "Ange en giltig e-postadress",
-        "selectAge": "Välj barnets ålder",
-        "acceptTerms": "Du måste godkänna villkoren",
         "submitFailed": "Kunde inte skicka samtycke. Försök igen."
       }
     },
     "status": {
       "active": "Samtycke aktivt",
       "pending": "Väntar på samtycke",
-      "revoked": "Samtycke återkallat",
-      "notRequired": "Samtycke krävs ej"
+      "revoked": "Samtycke återkallat"
     },
     "revoke": {
       "title": "Återkalla samtycke",
@@ -9511,8 +9290,7 @@ const sv = {
     "streak": "Svit",
     "guestTeasing": "Logga in för att tjäna {amount} mynt!",
     "signInShort": "Logga in",
-    "notEnough": "Inte tillräckligt med mynt",
-    "signInToEarn": "Logga in för att tjäna"
+    "notEnough": "Inte tillräckligt med mynt"
   },
   "streak": {
     "protection": "Svitskydd",
@@ -9573,7 +9351,6 @@ const sv = {
     "unlocked": "Upplåst",
     "equipped": "Utrustad",
     "equip": "Utrusta",
-    "unequip": "Ta av",
     "category": {
       "avatar": "Avatarer",
       "badge": "Märken",
@@ -9657,10 +9434,8 @@ const sv = {
     "equipped": "Utrustad",
     "locked": "Låst",
     "equip": "Utrusta",
-    "unequip": "Ta av",
     "purchase": "Köp ({{cost}} guld)",
     "close": "Stäng",
-    "unlockedToast": "✨ Ny kosmetik upplåst: {{name}}",
     "unlockedLabel": "Ny kosmetik upplåst",
     "equipCta": "Tryck för att utrusta",
     "progress": {
@@ -9818,7 +9593,6 @@ const sv = {
   },
   "ugc": {
     "createBoard": "Skapa bräda",
-    "myPacks": "Mina paket",
     "nav": {
       "community": "Gemenskap",
       "create": "Skapa"
@@ -9873,7 +9647,6 @@ const sv = {
       "play": "Spela",
       "improve": "Förbättra",
       "staffPick": "Redaktionens val",
-      "noRating": "Inga betyg ännu",
       "personalBest": "Personligt bästa",
       "createPack": "Skapa ordpaket",
       "sortLabel": "Sortera efter",
@@ -9906,7 +9679,6 @@ const sv = {
       "totalRatings": "Betyg totalt",
       "avgRating": "Snittbetyg",
       "myBoards": "Mina brädor",
-      "makeYourOwn": "Vill du skapa en egen?",
       "tier": {
         "apprentice": "Lärling",
         "puzzleMaker": "Pusselbyggare",
@@ -9960,20 +9732,16 @@ const sv = {
     "rewards": {
       "boardPlayed": "Ditt bräde spelades!",
       "boardRated": "Ditt bräde betygsattes!",
-      "highScoreBeat": "Någon slog rekordet på ditt bräde!",
       "milestone": "Du nådde en skaparmilstolpe!"
     },
     "community": {
       "hero": "Gemenskapens verkstad",
-      "heroSub": "Spela. Bygg. Dela. Igen.",
       "title": "Gemenskapens verkstad",
       "subtitle": "Spela, skapa och dela anpassade ordpussel",
       "tabBoards": "Bräden",
       "tabPacks": "Ordpaket",
       "tabCreators": "Skapare",
       "searchPlaceholder": "Sök bräden och paket...",
-      "createNew": "Skapa",
-      "featuredCreator": "Utvald skapare",
       "statBoards": "bräden",
       "statCreators": "skapare",
       "statPlays": "spelningar"
@@ -9993,12 +9761,10 @@ const sv = {
     "unlockProgress": "{current}/{required} spel för att låsa upp",
     "toGo": "kvar",
     "leaderboard": "Rankad topplista",
-    "yourRating": "Din ranking",
     "ratingChange": "Rankingändring",
     "gamesPlayed": "Spelade spel",
     "winRate": "Vinstprocent",
     "peakRating": "Toppranking",
-    "noRatingYet": "Spela rankade spel för att få en ranking",
     "season": "Säsong",
     "daysLeft": "dagar kvar",
     "nextTier": "Nästa nivå",
@@ -10021,7 +9787,6 @@ const sv = {
     "privacyPolicy": "Integritetspolicy",
     "backToGame": "Tillbaka till spelet",
     "lastUpdated": "Senast uppdaterad",
-    "lastUpdatedDate": "26 januari, 2026",
     "copyright": "© {{year}} LexiClash. Alla rättigheter förbehållna.",
     "index": {
       "title": "Juridisk information",
@@ -10128,16 +9893,13 @@ const sv = {
         "supabase": "Supabase - För autentisering, databaslagring och lagring av profilbilder",
         "logrocket": "LogRocket - För analys, sessionsinspelning och felspårning",
         "google": "Google - För OAuth-autentisering",
-        "discord": "Discord - För OAuth-autentisering",
-        "noSale": "Vi säljer inte din personliga information till tredje part."
+        "discord": "Discord - För OAuth-autentisering"
       },
       "advertising": {
         "title": "4. Tredjepartsannonsering",
         "intro": "Vi visar icke-personaliserade annonser via Google AdMob. Eftersom LexiClash är utformat för spelare i alla åldrar, inklusive barn, fungerar vår annonsvisning under Googles barnriktat innehåll-läge (TFCD).",
-        "googleAdmob": "Google AdMob: Alla annonser som visas på LexiClash är icke-personaliserade. Vi har aktiverat Tag For Child-Directed Treatment (TFCD), som förhindrar annonspersonalisering, intressebaserad annonsering och remarketing.",
         "cookies": "Annonskookies: Under TFCD-läget sätter Google inte personaliserade annonskookies. Begränsade cookies kan användas för annonsfrekvenstak och aggregerad annonsrapportering.",
         "personalization": "Ingen annonspersonalisering: Annonser personaliseras inte baserat på surfhistorik, intressen eller demografiska profiler. Alla användare ser samma kontextuella, icke-riktade annonser.",
-        "thirdPartyAccess": "Begränsad dataåtkomst: Under barnriktat behandling får annonspartners endast aggregerad, icke-identifierbar data för annonsprestandarapportering.",
         "optOut": "Du kan välja bort personaliserad annonsering genom att besöka Googles annonsinställningar på https://www.google.com/settings/ads. Du kan också välja bort tredjepartsannons-cookies genom att besöka https://www.aboutads.info/choices.",
         "learnMore": "För mer information om hur Google hanterar barnriktat innehåll, besök https://policies.google.com/technologies/partner-sites"
       },
@@ -10148,18 +9910,12 @@ const sv = {
           "title": "Hur annonsering fungerar",
           "cookies": "Tredjepartsleverantörer, inklusive Google, använder cookies för att visa annonser baserat på dina tidigare besök på denna och andra webbplatser",
           "control": "Barnriktat behandling (TFCD) är aktiverat som standard, vilket säkerställer ingen annonspersonalisering",
-          "noSale": "Vi säljer aldrig din personliga data till annonsörer",
-          "revenue": "Annonsintäkter hjälper oss att hålla LexiClash gratis att spela",
-          "thirdParty": "Google kan samla in enhetsspecifik information (såsom enhetstyp, operativsystem och webbläsare) och IP-baserad platsdata för annonsvisning, frekvensbegränsning och aggregerad rapportering"
+          "revenue": "Annonsintäkter hjälper oss att hålla LexiClash gratis att spela"
         },
         "yourChoices": {
           "title": "Dina val",
           "intro": "Du har flera alternativ för att kontrollera annonsering på LexiClash:",
-          "optOut": "Du kan välja bort personaliserad annonsering genom att besöka Googles annonsinställningar",
-          "googlePrivacy": "Granska Googles integritetspraxis",
-          "partnerPolicy": "Läs om AdMob partnerregler",
-          "browserCookies": "Du kan hantera eller ta bort cookies via dina webbläsarinställningar. Observera att inaktivering av cookies kan påverka webbplatsens funktionalitet.",
-          "aboutAds": "Du kan också välja bort tredjepartsleverantörers annonscookies genom att besöka"
+          "optOut": "Du kan välja bort personaliserad annonsering genom att besöka Googles annonsinställningar"
         },
         "important": {
           "title": "Viktigt:",
@@ -10218,8 +9974,7 @@ const sv = {
         },
         "advertising": {
           "title": "Annonscookies",
-          "admob": "Google AdMob — visar annonser för att stödja spelet. Under barnriktat behandlingsläge (TFCD) sätts inga personaliserade annonscookies",
-          "tfcd": "Begränsade cookies kan användas för annonsfrekvenstak och aggregerad annonsrapportering — ingen spårning över webbplatser"
+          "admob": "Google AdMob — visar annonser för att stödja spelet. Under barnriktat behandlingsläge (TFCD) sätts inga personaliserade annonscookies"
         }
       },
       "thirdPartyCookies": {
@@ -10233,8 +9988,7 @@ const sv = {
         "intro": "Du har flera alternativ för att kontrollera cookies:",
         "browser": "Webbläsarinställningar — de flesta webbläsare låter dig blockera eller ta bort cookies via inställningsmenyn",
         "banner": "Vår samtycksbanner — när du besöker oss första gången låter vår cookiesamtycksbanner dig acceptera eller avvisa icke-nödvändiga cookies",
-        "optOut": "Du kan välja bort personaliserad annonsering genom att besöka Googles annonsinställningar",
-        "googlePrivacy": "Läs mer om Googles datapraxis"
+        "optOut": "Du kan välja bort personaliserad annonsering genom att besöka Googles annonsinställningar"
       },
       "consent": {
         "title": "5. Cookiesamtycke",
@@ -10516,11 +10270,9 @@ const sv = {
   "growth": {
     "dayStreak": "dagars svit",
     "daysAway": "dagar kvar",
-    "winsAway": "vinster kvar",
     "nextTier": "Nästa nivå",
     "newBest": "Nytt rekord!",
-    "newPersonalBest": "Nytt personligt rekord!",
-    "streakUnlocked": "Svit startad!"
+    "newPersonalBest": "Nytt personligt rekord!"
   },
   "wordFeedback": {
     "invalid": "Ogiltigt ord",
@@ -10549,12 +10301,9 @@ const sv = {
     "witty6": "Är \"{word}\" genialiskt eller galet?",
     "witty7": "{player} svär på att det här är ett riktigt ord!",
     "witty8": "Ordlistan väntar på din dom över \"{word}\"",
-    "helpBuildDictionary": "Hjälp oss bygga ordboken",
-    "validateWordsDescription": "Rösta på ord för att förbättra spelordboken.",
     "startVoting": "Rösta nu"
   },
   "footer": {
-    "aboutGame": "Om spelet",
     "leaderboard": "Topplista",
     "contact": "Kontakt",
     "interactiveTutorial": "Interaktiv handledning",
@@ -10574,9 +10323,6 @@ const sv = {
     "aiInfo": "AI-info",
     "forTeachers": "För lärare",
     "educationHub": "Utbildningshub",
-    "vocabularyGames": "Ordförrådsspel",
-    "gamesForTeachers": "Ordspel för lärare",
-    "eslWordGames": "Ordspel för engelska",
     "forSchools": "För skolor",
     "androidApp": "Android-appen"
   },
@@ -10656,7 +10402,6 @@ const sv = {
         "vsBot": "Mot bot",
         "untimed": "Ingen timer"
       },
-      "todaysPuzzle": "Dagens pussel",
       "groupTogether": "Spela tillsammans",
       "groupSolo": "Spela själv",
       "groupThink": "Ta det lugnt",
@@ -10666,9 +10411,6 @@ const sv = {
       "adventureContinueTitle": "Fortsätt ditt äventyr",
       "adventureContinueCta": "Fortsätt",
       "adventureRunProgress": "Värld {world} · Nod {step}/{total}",
-      "wheelWord": "ORDHJUL",
-      "puzzleNo": "Pussel #{n}",
-      "resetsIn": "återställs om {time}",
       "dayStreak": "{n} dagar i rad",
       "modes": "Lägen",
       "languages": "Språk",
@@ -10683,20 +10425,12 @@ const sv = {
     "teaser": {
       "signInToUnlock": "Logga in för att låsa upp",
       "rivalTitle": "Din veckorival",
-      "rivalSubtitle": "Besegra rivaler för veckans ära",
       "streakTitle": "Daglig svit",
-      "streakSubtitle": "Håll lågan levande varje dag",
-      "vaultTitle": "Myntvalv",
-      "vaultSubtitle": "Samla mynt, lås upp belöningar"
+      "vaultTitle": "Myntvalv"
     },
     "playingNow": "spelar",
-    "moreGameModes": "Fler spellägen",
     "singlePlayer": "Snabbspel",
     "singlePlayerDesc": "Hoppa in och spela direkt",
-    "badgeBots": "Bottar",
-    "badgeChallenges": "Utmaningar",
-    "badgeRooms": "Rum",
-    "badgeHost": "Värd",
     "badge": {
       "new": "Nytt",
       "beta": "Beta",
@@ -10706,9 +10440,7 @@ const sv = {
     "multiplayer": "Flerspelarläge",
     "multiplayerDesc": "Tävla med vänner i realtid",
     "sectionMultiplayerTitle": "Mot andra",
-    "sectionMultiplayerSubtitle": "Live, snabbt, riktiga spelare",
     "sectionSoloTitle": "Ensam",
-    "sectionSoloSubtitle": "Träna. Klättra. Slå ditt rekord.",
     "arena": "Multiplayer",
     "arenaDesc": "Spela ensam eller utmana vänner",
     "offlineLocked": "Kräver internet",
@@ -10716,8 +10448,6 @@ const sv = {
     "quickPlayDesc": "Hoppa in, slumpläge mot bottar",
     "practice": "Träning",
     "practiceDesc": "Ingen press, bara ord",
-    "practiceFirstToUnlock": "Avsluta övningen för att låsa upp",
-    "playGamesToUnlock": "Spela {count} spel för att låsa upp",
     "brainTraining": "Hjärnträning",
     "brainTrainingDesc": "Spåra kognitiv tillväxt",
     "adventureMode": "Äventyr",
@@ -10734,7 +10464,6 @@ const sv = {
     "wordForgeModeBadge": "NYTT",
     "wordVaultMode": "Ordvalvet",
     "wordVaultModeDesc": "Berättelsedriven solokampanj",
-    "partyMode": "Festspel",
     "partyModeDesc": "Caption / Pixel / Shadow Clash på stor skärm",
     "wordAlchemyMode": "Ordalkemi",
     "wordAlchemyModeDesc": "Förvandla ett ord till nästa",
@@ -10743,42 +10472,19 @@ const sv = {
     "dailyChallenge": "Daglig utmaning",
     "education": "Utbildning",
     "educationDesc": "För lärare och elever",
-    "educationBadge": "FÖR LÄRARE",
     "signInToUnlock": "Logga in för att låsa upp",
     "openRooms": "öppna rum",
-    "playersLive": "spelar nu",
     "tutorial": "Handledning",
     "personalBest": "personligt bästa",
     "shareModalTitle": "Bjud in vänner & tjäna XP",
-    "shareGuestNudge": "Logga in för att få din personliga länk & tjäna XP",
-    "shareXpReward": "Du tjänar +100 XP när de går med!",
     "shareTitle": "Bjud in vänner, tjäna XP",
-    "shareSubtitle": "100 XP per vän som går med",
-    "shareSubtitleGuest": "Spela med vänner",
     "shareButton": "Dela",
-    "shareTextAuth": "Gå med mig i LexiClash! Använd min referenskod: {code}",
-    "shareTextGuest": "Spela LexiClash med mig. Vi får se vem som är bäst.",
     "shareNativeTitle": "Gå med i LexiClash",
     "letsPlay": "Nu kör vi!",
     "duration": "{time} min",
     "difficultyEasy": "Lätt",
     "difficultyMedium": "Medel",
     "difficultyHard": "Svårt",
-    "solvedPercent": "Bara {percent}% löste idag",
-    "liveActivity": "Spelaktivitet i realtid",
-    "tickerLive": "LIVE",
-    "tickerWon": "VANN",
-    "tickerDaily": "DAGLIG",
-    "tickerHunt": "JAKT",
-    "tickerBlast": "BLAST",
-    "tickerWord": "ORD",
-    "tickerStreak": "SVIT",
-    "tickerScored": "fick {score} poäng med {count} ord",
-    "tickerFoundWord": "hittade \"{word}\" ({score} poäng)",
-    "tickerScoredPts": "fick {score} poäng",
-    "tickerCracked": "knäckte ordet på {tries} försök",
-    "tickerCleared": "rensade {tiles} brickor med {combo}x kombo",
-    "tickerFoundLong": "hittade \"{word}\" ({length} bokstäver!)",
     "tickerFun1": "värmer upp ordmusklerna",
     "tickerFun2": "upptäckte en dold pärla",
     "tickerFun3": "är på rulle just nu",
@@ -10796,9 +10502,6 @@ const sv = {
     "careerPoints": "Karriärpoäng",
     "wordHuntMode": "Ordjakt",
     "wordHuntModeDesc": "Hitta målordet så snabbt du kan. Ett nytt pussel varje dag!",
-    "communityBoards": "Communitybrädena",
-    "viewAllBoards": "Visa alla →",
-    "createYourBoard": "Skapa ditt eget bräde",
     "createBoardDesc": "Designa ett pussel och dela det med världen",
     "seo": {
       "showcase3d": {
@@ -10820,29 +10523,15 @@ const sv = {
       "feature4Desc": "Spela på engelska, hebreiska, svenska, japanska, spanska eller ryska. Byt när som helst och utmana vänner på olika språk.",
       "feature4TitleShort": "Blast-läge",
       "modeTagMultiplayer": "2-50 spelare",
-      "modeTagDaily": "Nytt pussel varje dag",
-      "modeTagAdventure": "70 nivåer",
-      "modeTagBlast": "Kedjereaktioner",
       "feature5Title": "Communitybrädor",
-      "modeTagCommunity": "Spelargjorda pussel",
-      "highlightMobile": "Alla enheter, alla webbläsare",
-      "highlightAges": "Från 6 år",
-      "highlightEdu": "Används i klassrum",
-      "highlightNoSignup": "Ingen registrering krävs",
       "howToPlayTitle": "Hur man spelar",
       "step1": "Skapa eller gå med i ett spelrum",
       "step2": "Svep över intilliggande bokstäver för att bilda ord",
       "step3": "Bygg kombos för bonuspoäng",
       "step4": "Få flest poäng för att vinna!",
       "blogTitle": "Från vår blogg",
-      "viewAllPosts": "Visa alla inlägg →",
       "whoCanPlayTitle": "Vem kan spela?",
-      "whoCanPlayContent": "LexiClash är gjort för alla, från vardagsspelare som söker en rolig paus till tävlingsinriktade ordspelsentusiaster som jagar topplaceringar. Spelet fungerar på alla enheter med webbläsare: mobiler, surfplattor, laptops och stationära datorer. Inga nedladdningar, ingen registrering krävs för att börja spela. Spelare från 6 år kan njuta av spelet, med inbyggda barnsäkerhetsfunktioner. Oavsett om du är en elev som förbättrar ordförrådet, en lärare som kör ordstrider i klassrummet, eller en grupp vänner som söker ett partyspel, anpassar sig LexiClash efter din takt.",
       "gameModesTitle": "Spellägen förklarade",
-      "gameModesMultiplayer": "Multiplayerrum: skapa ett privat rum och dela koden med upp till 50 vänner. Alla ser samma bokstavsrutnät och tävlar om att hitta ord innan tiden tar slut. Spelaren med högst poäng vinner. Perfekt för fester, klassrum och teambuilding på distans.",
-      "gameModesSingle": "Enspelare mot bottar: öva på att hitta ord mot AI-motståndare med varierande svårighetsgrad. Slå personliga rekord, samla prestationer och skärp din strategi utan pressen av live-tävling.",
-      "gameModesDaily": "Daglig utmaning: ett nytt pussel varje dag, identiskt för alla spelare världen över. Slutför det för att hålla din svit igång och jämför ditt resultat med det globala communityt. Dela ditt resultat med kompisarna och utmana dem att slå det.",
-      "gameModesAdventure": "Äventyrsläge: res genom 10 temavärldar med 70 nivåer som blir allt svårare. Varje värld lägger till en ny regel, som dimma som döljer brädet eller bomber som måste desarmeras. Besegra bossar med ordkraft och lås upp nya världar allt eftersom du avancerar.",
       "educationTitle": "Byggt för lärande",
       "educationContent": "Ordspel är ett av de mest effektiva sätten att bygga ordförråd och förbättra stavning. Forskning publicerad i AIMS Neuroscience visar att ordpussel aktiverar flera hjärnregioner samtidigt, bland annat områden ansvariga för språkbearbetning, arbetsminne och exekutiva funktioner. LexiClash tar detta vidare genom att erbjuda spel på sex språk, vilket gör det till ett praktiskt verktyg för språkinlärare. Lärare använder LexiClash i klassrum på tre kontinenter för att göra ordförrådsövningar engagerande. Multiplayerformatet skapar hälsosam konkurrens som motiverar elever att naturligt utöka sin ordkunskap.",
       "faqTitle": "Vanliga frågor",
@@ -10862,8 +10551,6 @@ const sv = {
       "communityContent": "LexiClash-spelare finns i över 40 länder och sex språk. Gå med i communityt för att tävla på globala topplistor, dela dagliga utmaningsresultat och upptäcka nya ordstrategier. Följ oss på Instagram @lexi.clash för tips, uppdateringar och community-höjdpunkter."
     },
     "firstTimer": {
-      "exploreModes": "Utforska lägen",
-      "playFirst": "Spela ditt första spel",
       "playFirstDesc": "Hoppa in och hitta så många ord du kan."
     }
   },
@@ -11249,36 +10936,22 @@ const sv = {
   "practiceSwipe": {
     "back": "← Övning",
     "instruction": "Svep för att stava {goal} ord.",
-    "instructionWordHunt": "Hitta {goal} dolda ord.",
     "done": "Bra, du hittade alla!",
     "continue": "Tillbaka till övning",
     "newBoard": "Ny tavla",
     "progress": "{found} av {goal} ord",
     "greet": "Svep över bokstäverna!",
-    "greetWordHunt": "Jaga de dolda orden!",
     "celebrate1": "Snyggt!",
     "celebrate2": "Galant!",
     "celebrate3": "Boom!",
     "celebrate4": "Du brinner!",
-    "huntSlot": "{length} bokstäver",
-    "wheelGreet": "Använd lime-bokstaven!",
-    "wheelShuffle": "Blanda",
-    "wheelClear": "Rensa",
     "playAgain": "Spela detta läge igen",
-    "tryAnother": "Prova ett annat läge",
     "complete": {
       "title": "Du klarade det!",
-      "subtitleClassic": "Du är en riktig ordtrollkarl.",
-      "subtitleWordHunt": "Skarpa ögon! Du hittade alla gömda ord.",
-      "subtitleWheelRush": "Smidiga drag på hjulet.",
       "praise1": "Otroligt!",
       "praise2": "Ordlegend!",
       "praise3": "Ren genialitet!",
-      "praise4": "Du får det att se lätt ut.",
-      "statsWords": "Ord",
-      "statsLongest": "Längsta",
-      "statsLetters": "Bokstäver",
-      "noLongest": "—"
+      "praise4": "Du får det att se lätt ut."
     }
   },
   "practiceWelcome": {
@@ -11287,27 +10960,16 @@ const sv = {
     "cta": "Kör!"
   },
   "wizard": {
-    "selectMode": "Välj spelläge",
-    "chooseDifficulty": "Välj svårighetsgrad",
-    "reviewSettings": "Granska och starta",
-    "stepMode": "Läge",
-    "stepDifficulty": "Svårighetsgrad",
-    "stepSettings": "Inställningar",
-    "stepStart": "Starta",
     "stepOf": "Steg {current} av {total}",
     "gameSettings": "Spelinställningar"
   },
   "challenge": {
-    "yourRecord": "Ditt rekord",
     "noRecord": "Inget rekord än",
     "newRecord": "Nytt rekord!",
     "tied": "Oavgjort!",
-    "recordToBeat": "Rekord",
     "toGo": "poäng kvar till rekord",
-    "settingFirst": "Sätter ditt första rekord!",
     "allTimeRecord": "Bästa någonsin!",
     "firstRecord": "Första rekord satt!",
-    "shortOf": "{diff} poäng från ditt rekord",
     "settingRecord": "Sätter ditt första rekord!",
     "aheadOfRecord": "+{diff} före rekordet!",
     "behindRecord": "{diff} för att slå ditt rekord",
@@ -11342,9 +11004,6 @@ const sv = {
     "acceptShort": "Acceptera",
     "sendNewChallenge": "Skicka en ny utmaning",
     "addFriendToChallengeBack": "Lägg till som vän för att utmana tillbaka",
-    "challengeBack": "Utmana tillbaka",
-    "addFriendToChallenge": "Lägg till vän för att utmana tillbaka",
-    "acceptFriendToChallenge": "Acceptera vänförfrågan",
     "friendRequestSent": "Vänförfrågan skickad",
     "challengeBackAfterFriends": "När du och {{name}} är vänner kan du utmana tillbaka.",
     "challengeBackFailed": "Det gick inte. Försök igen.",
@@ -11384,7 +11043,6 @@ const sv = {
   },
   "social": {
     "playersOnline": "spelare online",
-    "gamesNow": "spel pågår nu",
     "games": "spel",
     "newRecord": "Nytt rekord!",
     "online": "online"
@@ -11422,6 +11080,8 @@ const sv = {
       "fullRecapSummary": "Din placering, ditt ovanligaste ord, dina mynt och vem du slog",
       "trailCount": "{n}/{total} idag",
       "heroStreak": "{n} dagar i rad",
+      "guestAskTitle": "Låt dagens spel räknas i sviten",
+      "guestAskBody": "Skapa ett gratis konto så följer sviten med till alla enheter.",
       "heroScore": "Poäng",
       "heroDaily": "Dagens",
       "signup": {
@@ -11817,6 +11477,9 @@ const sv = {
 "newcomerTip": "Ny här? Börja med {mode}. Det tar ungefär 2 minuter.",
 "dismissTip": "Uppfattat",
 "bonusTag": "Bonus",
+"newTag": "Ny",
+"blast3d": { "title": "Blast 3D", "desc": "Dra ord, spräng tornet, besegra två bossar" },
+"moreToday": { "title": "Fler spel idag", "line": "Ett försök per spel. Du behöver dem inte för att klara dagen." },
 "play": "Spela",
 "timed": "På tid",
 "noTimer": "Ingen tidsgräns",
@@ -12532,14 +12195,11 @@ const sv = {
     "succeeded": {
       "title": "Snyggt!",
       "message": "Uppvärmd? Dags för riktig tävling.",
-      "ctaSinglePlayer": "Spela mer",
-      "ctaMultiplayer": "Utmana vänner",
       "subtext": "Ta den energin till multiplayer 🔥"
     },
     "struggled": {
       "title": "Fortsätt!",
-      "message": "Varje match gör dig bättre. Fortsätt öva!",
-      "ctaSinglePlayer": "Öva mer"
+      "message": "Varje match gör dig bättre. Fortsätt öva!"
     },
     "dismiss": "Inte nu"
   },
@@ -12776,13 +12436,9 @@ const sv = {
   "reveal": {
     "revealWord": "Avslöja",
     "finding": "Söker...",
-    "noWordsLeft": "Inga 5+ bokstavsord kvar att avslöja",
-    "notEnoughCoins": "Behöver {cost} mynt (har {balance})",
-    "gameNotActive": "Spelet är inte aktivt",
     "coins": "Mynt",
     "base": "Bas",
     "usedForReveals": "Använd mynt för att avslöja ord i enspelarspel",
-    "revealFree": "Gratis avslöjande!",
     "revealCost": "Avslöja ({cost} mynt)"
   },
   "accessibility": {
@@ -12815,9 +12471,7 @@ const sv = {
       "description": "Stänger av skakningar och intensiva effekter för en mjukare upplevelse"
     },
     "skipLinks": {
-      "skipToMain": "Hoppa till huvudinnehåll",
-      "skipToNav": "Hoppa till navigering",
-      "skipToSearch": "Hoppa till sök"
+      "skipToMain": "Hoppa till huvudinnehåll"
     }
   },
   "peerValidation": {
@@ -12826,11 +12480,7 @@ const sv = {
     "valid": "Giltig",
     "invalid": "Ogiltig",
     "voteRecorded": "Röst registrerad!",
-    "yourWordRejected": "Ditt ord nekades!",
     "wordRejected": "Ord nekat",
-    "communityRejected": "Gemenskapen röstade detta ord som ogiltigt.",
-    "pointsLost": "Förlorade poäng",
-    "wasRejected": "nekades",
     "invalidVotes": "Ogiltig",
     "validVotes": "Giltig"
   },
@@ -12922,8 +12572,7 @@ const sv = {
     "ariaLabel": "Skriv ett ord att skicka",
     "submit": "Skicka ord",
     "hint": "Skriv bokstäver för att hitta ord · Enter för att skicka · Esc för att rensa",
-    "doubleClick": "2×klick",
-    "releaseToSubmit": "Släpp för att skicka"
+    "doubleClick": "2×klick"
   },
   "keyboardLanguageMismatch": "Byt till {language}-tangentbord för att matcha brädspråket",
   "enterKeyHint": {
@@ -12950,11 +12599,8 @@ const sv = {
       "enabledDesc": "En liten knuff på morgonen för dina dagliga utmaningar",
       "time": "Påminnelsetid",
       "timeDesc": "När ska vi väcka dig med ett färskt pussel",
-      "permissionRequired": "Behörighet krävs",
-      "permissionDenied": "Aviseringar blockerade",
       "permissionDeniedDesc": "Aktivera aviseringar i enhetsinställningarna för att få påminnelser",
       "openSettings": "Öppna inställningar",
-      "enableButton": "Aktivera påminnelser",
       "saved": "Påminnelse inställd"
     },
     "daily": {
@@ -13020,7 +12666,6 @@ const sv = {
     "browserInfo": "Webbläsare",
     "currentPage": "Sida",
     "userId": "Spelar-ID",
-    "sessionRecorded": "Sessionsinspelning bifogad",
     "minLengthHint": "Mer detaljer hjälper. Minst 10 tecken.",
     "rewardEarned": "Tack! Du tjänade +{xp} XP 🎉",
     "fabLabel": "Skicka feedback",
@@ -13076,12 +12721,9 @@ const sv = {
     "loading": "Värmer upp hjärnan...",
     "insights": {
       "title": "Ditt minne den här veckan",
-      "memoryUp": "Ditt minne är {pct}% skarpare än förra veckan 🧠",
       "wordsUp": "Du minns {n} fler ord per omgång än förra veckan",
-      "firstWeek": "Första veckan loggad! Spela igen nästa vecka för att se dina framsteg.",
       "comeback": "Lite under förra veckan. En snabb omgång tar dig tillbaka.",
-      "steady": "Stadigt. Håll din svit vid liv!",
-      "memoryScore": "Minnespoäng: {score}"
+      "steady": "Stadigt. Håll din svit vid liv!"
     },
     "nav": {
       "profile": "Profil",
@@ -13117,15 +12759,9 @@ const sv = {
     },
     "welcomeBack": {
       "title": "Du är tillbaka!",
-      "longTime": "Längesedan! Hjärnan har saknat dig.",
-      "twoWeeks": "Kul! Vi fortsätter där vi slutade.",
-      "fewDays": "Dags att fortsätta klättra?",
       "currentScore": "Nu",
       "personalBest": "Bäst",
       "bestStreak": "Bästa svit",
-      "rebuildStreak": "Dags att bygga sviten igen! 🔥",
-      "keepGrowing": "Vi stärker hjärnan! 💪",
-      "reachTier": "Kan du nå {tier}-nivå igen?",
       "beatBest": "Ditt bästa är {score}. Kan du slå det?",
       "daysAway": "{days} dagar sedan senaste spelet"
     },
@@ -13135,26 +12771,11 @@ const sv = {
       "continue": "Fortsätt träna",
       "message": "Du har nått {tier}-nivån!"
     },
-    "playMoreForTrends": "Spela {count} spel till för att se trender",
-    "unlock": {
-      "newDrillUnlocked": "Ny övning upplåst!",
-      "nowAvailable": "är nu tillgänglig!",
-      "gameLeft": "spel kvar",
-      "gamesLeft": "spel kvar"
-    },
     "quickDrills": "Snabba övningar",
-    "cognitiveProfile": "Kognitiv profil",
-    "scientificTips": "Visste du?",
     "learnMore": "Läs mer",
-    "radarChart": "Kognitiv radar",
     "currentScores": "Nuvarande poäng",
-    "activitiesAnalyzed": "Aktiviteter",
     "toNextTier": "till",
-    "pointsToGo": "p kvar",
-    "maxTierReached": "Max nivå!",
     "newBadge": "NYT!",
-    "firstGameComplete": "Din kognitiva baslinje är satt!",
-    "baselineEstablished": "Din kognitiva profil är klar. Spela fler spel och följ hur du utvecklas.",
     "overallScore": "Totalpoäng",
     "playAgain": "Spela igen",
     "briefing": {
@@ -13335,9 +12956,7 @@ const sv = {
       "brainScore": "Hjärnpoäng",
       "tier": "Nivå",
       "gamesPlayed": "Spelade spel",
-      "games": "spel",
-      "trainYourBrain": "Träna din hjärna på",
-      "shareYourScore": "Dela din poäng"
+      "games": "spel"
     },
     "empty": {
       "title": "Börja träna!",
@@ -13352,12 +12971,9 @@ const sv = {
       "title": "Följ dina framsteg",
       "description": "Logga in för att se hur dina ordfärdigheter utvecklas över tid!"
     },
-    "progressHistory": "Framstegshistorik",
     "startTracking": "Börja följa",
     "historyEmptyDesc": "Spela för att börja följa din hjärnpoäng",
-    "daysTracked": "Dagar",
     "currentScore": "Nuvarande",
-    "peakScore": "Toppnotering",
     "gamesPlayed": "spel",
     "drillsCompleted": "övningar",
     "tiers": {
@@ -13380,7 +12996,6 @@ const sv = {
       "source4": "NIH-metaanalys",
       "source5": "National Geographic"
     },
-    "researchBacked": "Forskningsbaserat",
     "sourceLabel": "Källa"
   },
   "levelUp": {
@@ -13829,17 +13444,7 @@ const sv = {
       "title": "Insikter",
       "allTime": "1 år",
       "gamesToday": "Spel idag",
-      "vsYesterday": "vs igår",
-      "vsYesterdayNew": "vs 0 igår",
-      "bestDayEver": "Bästa dagen någonsin",
-      "fastestGrowing": "Snabbast växande läge",
       "thisWeek": "denna vecka",
-      "byDayOfWeek": "Strax dag",
-      "isPeakDay": "är din toppdag",
-      "byHour": "Topptime (UTC)",
-      "isPeakHour": "är din topptime",
-      "crossPlay": "Spelare som spelar X spelar också Y",
-      "noShowRate": "Anslutna men aldrig poäng",
       "noShowHint": "Andel spel som spelades med 0 poäng & 0 ord — spelare som anslöt men inte spelade.",
       "wordQuality": "Ordkvalitet efter språk",
       "wordQualityHint": "Avvisade vs godkända ordförslag (30 dagar). En högt avvisningsfrekvens indikerar ordlistluckor för det språket.",
@@ -13849,13 +13454,11 @@ const sv = {
         "mon": "Måndag",
         "tue": "Tisdag",
         "wed": "Onsdag",
-        "thu": "Torsdag",
         "fri": "Fredag",
         "sat": "Lördag"
       }
     },
     "totalGames": "Totalt",
-    "landingCardOrder": "Ordning på landningskort",
     "noData": "Ingen data tillgänglig",
     "dashboard": "Adminpanel",
     "accessRequired": "Adminbehörighet krävs",
@@ -14369,7 +13972,6 @@ const sv = {
     "kpi": {
       "registered": "Registrerade användare",
       "guests": "gäster",
-      "testExcluded": "testkonton exkluderade",
       "totalGames": "Totalt antal spel",
       "growthTitle": "Registrerade användare över tid",
       "growthNote": "Bara riktiga registreringar: gäster och testkonton räknas inte.",
@@ -14547,18 +14149,13 @@ const sv = {
     },
     "content": {
       "pendingWords": "Väntar på granskning",
-      "approvedWords": "Godkända",
-      "topReported": "Mest rapporterade ord (ordlistluckor)",
-      "noReports": "Inga rapporterade ord"
+      "approvedWords": "Godkända"
     },
     "milogWords": {
       "title": "Milog-ordboksanrikning",
       "subtitle": "Hebreiska ord verifierade mot milog.co.il"
     },
     "sendTitle": "Skicka meddelande",
-    "selectPlayers": "Välj mottagare",
-    "chooseType": "Välj typ",
-    "writeMessage": "Skriv meddelande",
     "preview": "Förhandsgranskning",
     "send": "Skicka",
     "sending": "Skickar...",
@@ -14758,36 +14355,23 @@ const sv = {
     "customLine": "Ett meddelande bara till dig",
     "claimError": "Kunde inte hämta gåvan. Försök igen.",
     "badge": "Märke",
-    "newTotal": "Ny total",
-    "currentBalance": "Nuvarande"
+    "newTotal": "Ny total"
   },
   "adminGifts": {
     "title": "Spelargåvor",
     "sendGift": "Skicka gåva",
-    "selectPlayers": "Välj spelare",
-    "chooseTemplate": "Välj mall",
-    "writeMessage": "Skriv meddelande",
-    "setRewards": "Ange belöningar",
     "preview": "Förhandsgranska & skicka",
     "send": "Skicka gåva",
     "sending": "Skickar...",
     "sent": "Gåva skickad!",
     "history": "Gåvohistorik",
     "searchPlayers": "Sök spelare...",
-    "noPlayersSelected": "Inga spelare valda",
-    "selectAtLeast": "Välj minst en spelare",
-    "playerSelected": "spelare vald",
-    "playersSelected": "spelare valda",
     "messageTitle": "Meddelanderubrik",
     "messageTitlePlaceholder": "Ange en rubrik för ditt meddelande",
     "messageBody": "Meddelande",
     "messageBodyPlaceholder": "Skriv ditt personliga meddelande...",
     "xpAmount": "XP-mängd",
     "coinAmount": "Myntmängd",
-    "rewardPresets": "Snabbval",
-    "presetSmall": "Liten",
-    "presetMedium": "Mellan",
-    "presetLarge": "Stor",
     "template": {
       "topPlayer": "Erkännande av toppspelare",
       "topPlayerDesc": "Hylla en spelares starka insats",
@@ -14799,9 +14383,6 @@ const sv = {
       "customDesc": "Skriv ditt eget personliga meddelande"
     },
     "previewTitle": "Förhandsgranska din gåva",
-    "previewRecipients": "Mottagare",
-    "previewRewards": "Belöningar",
-    "confirmSend": "Bekräfta & skicka",
     "sendSuccess": "Gåvan skickades",
     "sendError": "Kunde inte skicka gåvan. Försök igen.",
     "step": "Steg",
@@ -14895,7 +14476,6 @@ const sv = {
       "continue": "Fortsätt"
     },
     "loading": "Laddar äventyr…",
-    "levelLocked": "Nivå {level}: låst",
     "bossLevel": "Bossnivå {level}",
     "playLevel": "Nivå {level}: {stars} av {maxStars} stjärnor",
     "unlockRequirement": "Klara nivå {level}",
@@ -14977,9 +14557,7 @@ const sv = {
         "star1": "Nivån avklarad!",
         "star2": "Utmärkt arbete!",
         "star3": "Perfekt poäng!"
-      },
-      "tapToDismiss": "Tryck för att stänga",
-      "tapToSpeedUp": "Tryck för att snabba på"
+      }
     },
     "bosses": {
       "newMechanic": "Ny mekanik upplåst!",
@@ -15423,7 +15001,6 @@ const sv = {
         "w10": "En karta som visar vägar mellan stjärnorna"
       }
     },
-    "chapterComplete": "Kapitel {{chapter}} klart!",
     "lvl": "NIV",
     "leaveGame": "Lämna spelet"
   },
@@ -16256,10 +15833,6 @@ const sv = {
       "tryAgain": "Försök igen",
       "myLessons": "Mina lektioner"
     },
-    "hub": {
-      "playZone": "Spela",
-      "learnZone": "Lär dig"
-    },
     "assignments": {
       "dueInHours": "Förfaller om {hours}t",
       "dueInMinutes": "Förfaller om {minutes}m",
@@ -16302,7 +15875,6 @@ const sv = {
     "playWithClass": {
       "title": "Spela med klassen",
       "joinNow": "Gå med nu",
-      "noActiveGame": "Starta ett spel med dina klasskompisar",
       "playerCount": "{{count}} spelare i spelet",
       "teacherStarted": "{{teacher}} startade ett spel"
     },
@@ -16320,19 +15892,11 @@ const sv = {
       "leaderboard": "Klassrumstavla",
       "viewAll": "Visa alla",
       "achievements": "Prestationer",
-      "classroomActivity": "Klassrumsaktivitet",
-      "quickPractice": "Snabb övning",
-      "randomLesson": "Slumpmässig lektion",
-      "quickDuel": "Snabb duell",
       "challengeClassmate": "Utmana klasskamrat",
       "soloPractice": "Solöva",
       "soloPracticeDesc": "Öva när som helst",
-      "streakCalendar": "Din serie",
       "activity": {
-        "wonDuel": "vann en duell",
-        "unlockedAchievement": "låste upp en prestation",
-        "noActivity": "Ingen aktivitet än",
-        "errorLoading": "Kunde inte ladda aktivitet"
+        "noActivity": "Ingen aktivitet än"
       },
       "leaderboardOff": "Din lärare har stängt av klassens topplista. Din XP, nivå och dina märken växer ändå varje spel."
     },
@@ -16345,7 +15909,6 @@ const sv = {
       "continue": "Fortsätt",
       "practice": "Öva",
       "review": "Repetera",
-      "playGame": "Spela spel",
       "playGameHint": "Öva med ett flerspelarspel med de här orden",
       "wordsAtYourLevel": "{{mine}} på din nivå · {{total}} i lektionen",
       "assignment": {
@@ -16367,7 +15930,6 @@ const sv = {
     "practice": {
       "title": "Övningsläge",
       "definition": "Definition",
-      "yourAnswer": "Ditt svar",
       "submit": "Skicka",
       "next": "Nästa ord",
       "correct": "Rätt!",
@@ -16375,21 +15937,15 @@ const sv = {
       "hint": "Ledtråd",
       "skip": "Hoppa över",
       "settings": "Övningsinställningar",
-      "settingsDescription": "Anpassa din övning",
       "autoAdvance": "Gå automatiskt vidare till nästa ord",
-      "correctTiming": "Fördröjning vid rätt svar",
-      "incorrectTiming": "Fördröjning vid fel svar",
-      "requireTypeCorrect": "Skriv rätt svar för att fortsätta",
       "correctAnswer": "Rätt svar",
-      "typeCorrectAnswer": "Skriv rätt svar för att fortsätta",
       "tryAgain": "Inte riktigt, försök igen",
       "nextIn": "Nästa om {{seconds}}s",
       "continue": "Fortsätt",
       "streakMilestone": "Du är på eld! {{count}} i rad!",
       "complete": {
         "title": "Lektion klar!",
-        "subtitle": "Du har klarat alla ord",
-        "backToLessons": "Tillbaka till lektioner"
+        "subtitle": "Du har klarat alla ord"
       },
       "progress": {
         "wordsLeft": "{{count}} ord kvar",
@@ -16400,15 +15956,11 @@ const sv = {
       "sessions": "Övningssessioner"
     },
     "profile": {
-      "duelRecord": "Duellstatistik",
       "noDuelsYet": "Inga dueller än",
-      "challengePrompt": "Utmana en klasskamrat till din första duell!",
       "recentDuels": "Senaste duellerna",
-      "viewDuelHistory": "Visa fullständig historik",
       "winRate": "Vinstprocent"
     },
     "joinClassroom": "Gå med i klassrum",
-    "joinClassroomDescription": "Ange koden från din lärare för att komma igång",
     "profileStalled": {
       "title": "Vi kunde inte ladda din profil",
       "body": "Något gick fel hos oss. Försök igen – din klass och dina framsteg finns kvar.",
@@ -16457,8 +16009,7 @@ const sv = {
     },
     "emptyClassroom": {
       "title": "Ingen klass än – och det behövs inte",
-      "body": "Tryck på KÖR IGÅNG så bygger vi klassen medan koden går upp på tavlan.",
-      "getCode": "Hämta min klasskod"
+      "body": "Tryck på KÖR IGÅNG så bygger vi klassen medan koden går upp på tavlan."
     },
     "shell": {
       "profileLabel": "Min lärarprofil",
@@ -16488,9 +16039,6 @@ const sv = {
       },
       "enrolled": "registrerade",
       "participation": "{{played}} av {{total}} spelade · {{absent}} missade",
-      "lastPlayedToday": "Spelade i dag · {{accuracy}}% i snitt",
-      "lastPlayedDays": "Spelade för {{days}} dagar sedan · {{accuracy}}% i snitt",
-      "lastPlayedOneDay": "Spelade i går · {{accuracy}}% i snitt",
       "lastPlayedNoScoreToday": "Spelade i dag",
       "lastPlayedNoScoreDays": "Spelade för {{days}} dagar sedan",
       "lastPlayedNoScoreOneDay": "Spelade i går",
@@ -16506,8 +16054,7 @@ const sv = {
       "copyLink": "Kopiera inbjudningslänk",
       "share": "Dela",
       "firstAssignmentTitle": "Skapa deras första uppgift",
-      "firstAssignmentBody": "Eleverna är på listan. Ge dem en övning så klassen har något att göra när du inte sänder live.",
-      "firstAssignmentCta": "Skapa första uppgiften"
+      "firstAssignmentBody": "Eleverna är på listan. Ge dem en övning så klassen har något att göra när du inte sänder live."
     },
     "onboardingChecklist": {
       "title": "Aktivera din klass",
@@ -16515,13 +16062,8 @@ const sv = {
       "createClassroom": "Skapa ett klassrum",
       "createClassroomCta": "Skapa klassrum",
       "createAssignment": "Skapa första uppgiften",
-      "createAssignmentCta": "Skapa uppgift",
-      "shareJoin": "Dela inbjudningslänken",
-      "shareJoinCta": "Kopiera inbjudningslänk",
       "startLive": "Starta en livelektion",
       "startLiveCta": "Starta live",
-      "viewReport": "Visa första progressrapporten",
-      "viewReportCta": "Öppna rapport",
       "dismiss": "Stäng",
       "completeTitle": "Din klass är live",
       "completeBody": "Prova Teacher Pro gratis i 7 dagar: obegränsade klasser, läxor och rapporter.",
@@ -16531,28 +16073,14 @@ const sv = {
       "recommended": "Rekommenderas",
       "title": "Spela nu",
       "subtitle": "Ett tryck och koden står på skärmen.",
-      "sourceGroup": "Välj orden",
-      "sourceRecent": "Dina listor",
       "sourcePacks": "Färdiga paket",
       "sourcePaste": "Klistra in ord",
       "pasteLabel": "Klistra in dina ord här",
       "pastePlaceholder": "fotosyntes, mitos, osmos…",
-      "pasteTooFew": "Lägg till minst {{min}} ord",
-      "pasteReady": "{{count}} ord, klara att köra",
-      "pastedRoundName": "Dagens ord",
       "goLive": "Starta live",
-      "armedWith": "{{title}} · {{count}} ord",
-      "pickSomething": "Välj en ordlista så är du igång",
-      "noSetupNeeded": "Ingen klass att skapa, ingen lista att skriva. Eleverna går in med koden.",
       "changeWords": "Vill du ha andra ord?",
       "shortcutsLabel": "Genvägar för läraren",
       "shortcutLastGame": "Senaste spelet",
-      "shortcutSetup": "Alla inställningar",
-      "shortcutReports": "Rapporter",
-      "goingLive": "Kör igång",
-      "stageClassroom": "Förbereder din klass",
-      "stageLesson": "Hämtar orden",
-      "stageRoom": "Öppnar rummet",
       "defaultClassName": "Min klass",
       "failureHint": "Försök igen, eller öppna alla inställningar och välj själv.",
       "retry": "Försök igen",
@@ -16711,9 +16239,6 @@ const sv = {
       "pro": "Pro",
       "free": "Gratisplan",
       "upgrade": "Uppgradera",
-      "giftedUntil": "Gåva · till {date}",
-      "renewsOn": "Förnyas {date}",
-      "giftEnded": "Pro-gåvan har tagit slut",
       "trialActive": "Pro-provperiod",
       "trialDayLeft": "1 dag kvar",
       "trialDaysLeft": "{count} dagar kvar",
@@ -16765,12 +16290,8 @@ const sv = {
       "moodGreat": "{{count}} elever betygsatte senaste omgången som toppen.",
       "moodMixed": "{{count}} elever betygsatte senaste omgången som blandad.",
       "moodRough": "{{count}} elever betygsatte senaste omgången som tuff.",
-      "weeklySubject": "Den här veckan i din klass",
       "weeklyTitle": "Den här veckan",
       "weeklySubtitle": "Elever, matcher, ord och uppgifter jämfört med förra veckan.",
-      "weeklyStudentsActive": "Aktiva elever",
-      "weeklyGames": "Avslutade matcher",
-      "weeklyWords": "Hittade ord",
       "weeklyAssignments": "Uppgiftskomplettering",
       "weeklyWow": "Vecka mot vecka",
       "weeklyDay7Cta": "Fortsätt med Teacher Pro — {{price}}/mån",
@@ -16845,15 +16366,12 @@ const sv = {
       "activeLine": "{{active}} av {{roster}} elever spelade"
     },
     "subscription": {
-      "giftedNoCard": "Inget kort registrerat, ingen förnyelse. Det tar bara slut, och dina klasser är sparade.",
-      "giftedUntil": "Kostnadsfritt Pro till",
       "giftedBadge": "Gåva",
       "upsellHeroAlt": "Ett färgglatt ritat klassrum som spelar ett ordspel med LexiClash-maskoten",
       "classLimitTitle": "Du har nått din klassgräns",
       "capTrialOffer": "Starta din gratis 7-dagars provperiod: 0 $ idag, avsluta när du vill. Dina klasser: {{students}} elever i {{classes}} klasser.",
       "capTrialOfferShort": "Starta din gratis 7-dagars provperiod: 0 $ idag, avsluta när du vill.",
       "capTrialPrice": "0 $ idag, sedan {{price}}/mån. Avsluta när du vill.",
-      "classLimitReached": "Gränsen för klassrum är nådd. Uppgradera till Teacher Pro för obegränsat antal klassrum.",
       "classLimitMessage": "Du har skapat {{current}} av {{limit}} gratisklasser. Uppgradera till Pro för obegränsat antal klasser.",
       "studentLimitTitle": "Du har nått din elevgräns",
       "studentLimitMessage": "Den här klassen har {{current}} av {{limit}} elever, gratisgränsen. Teacher Pro tar bort gränsen för klasstorlek. Ett livespel är lika stort i alla planer.",
@@ -16876,7 +16394,6 @@ const sv = {
       "startTrial": "Starta gratis provperiod på 7 dagar",
       "trialOfferTitle": "Prova Teacher Pro gratis i 7 dagar",
       "trialOfferBody": "Obegränsade klasser och rapporter. Lägg till ett kort för att börja: gratis i 7 dagar, sedan 9 $/månad om du inte avslutar.",
-      "trialCtaSubtext": "Lägg till ett kort för att börja. Gratis i 7 dagar, sedan 9 $/månad om du inte avslutar.",
       "trialEndedTitle": "Din Pro-provperiod är slut. Dina klasser finns kvar.",
       "trialEndedBody": "Dina klasser, elever och rapporter är sparade. Teacher Pro öppnar allt igen för 9 $/månad. Det här är ingen ny provperiod.",
       "trialEndedCta": "Behåll Pro – 9 $/mån",
@@ -16888,16 +16405,10 @@ const sv = {
       "canceledTrialTitle": "Teacher Pro är kvar till {date}",
       "canceledTrialBody": "Du har avslutat, så ditt kort debiteras inte. Ångrat dig? Behåll Pro så fortsätter det efter det datumet för $9/mån.",
       "canceledTrialPlanLesson": "Pro ligger kvar tills dess: planera veckans lektion",
-      "cancelReason_too_expensive": "För dyrt",
-      "cancelReason_school_pays": "Skolan betalar",
-      "cancelReason_just_testing": "Testar bara",
-      "cancelReason_missing_feature": "Saknar en funktion",
       "cancelReasonThanks": "Tack — det hjälper.",
       "resumeCta": "Behåll Pro",
       "resumeDone": "Klart. Teacher Pro fortsätter.",
       "resumeError": "Det gick inte att slå på Pro igen. Försök igen, eller öppna Abonnemang.",
-      "trialExpiringLoss": "Utan Pro förlorar du obegränsade klasser och utskrivbara elevrapporter.",
-      "trialLifecycleCta": "Behåll Pro – 9 $/mån",
       "trialAutoRenewBody": "När provperioden är slut dras 9 $/mån från kortet du lade till. Avsluta när du vill innan dess så betalar du inget.",
       "trialChargeSoonTitle": "Din gratis provperiod tar slut i morgon",
       "trialChargeSoonBody": "Den {date} dras 9 $ från kortet du lade till, och sedan 9 $ varje månad. Avsluta innan dess så betalar du ingenting.",
@@ -16945,37 +16456,25 @@ const sv = {
       "signInRequired": "Logga in för att uppgradera till Teacher Pro.",
       "currentPlan": "Du har den här planen",
       "upgradePricingTitle": "Se vem som fattade, innan klockan ringer.",
-      "upgradePricingSubtitle": "Hantera obegränsat antal klassrum och elever",
-      "upgradePricingReassure": "Avsluta när du vill. Dina klassrum, lektioner och elevdata är alltid säkra.",
-      "pricePerDay": "Ungefär 0,30 $ per dag",
-      "everythingInFree": "Allt i Free, plus:",
-      "freeStartNote": "Testa med dina riktiga klasser: 7 dagar gratis, kort behövs, sedan 9 $/månad. Eleverna spelar alltid gratis.",
       "proCtaSubtext": "Klart på 30 sekunder · Avsluta när du vill",
       "trustCancel": "Avsluta när du vill, ingen bindningstid",
       "trustDataSafe": "Dina data är säkra",
-      "trustReminder": "Påminnelse via e-post före varje betalning",
       "freePlanName": "Gratis",
       "freeForever": "Gratisplan, utan slutdatum",
       "freeClasses": "Upp till {count} klasser",
       "freeStudents": "Upp till {count} elever i varje klasslista",
       "freeLiveGames": "Upp till {count} liveklasspel i månaden",
       "proPlanName": "Teacher Pro",
-      "unlimitedAccess": "Allt du behöver för att växa",
       "popular": "Populärast",
       "faqTitle": "Vanliga frågor",
       "faqCancel": "Kan jag avsluta när som helst?",
-      "faqCancelAnswer": "Ja. Avsluta din prenumeration när du vill via din betalningsportal. Din Pro-åtkomst fortsätter till slutet av innevarande månad.",
       "faqAutoRenew": "Dras betalningen automatiskt?",
       "faqAutoRenewAnswer": "Ja, din prenumeration förnyas varje månad. Du får ett påminnelsemail före varje förnyelse. Avsluta när du vill för att stoppa framtida betalningar.",
-      "faqDataLoss": "Förlorar jag mina data om jag avslutar?",
-      "faqDataLossAnswer": "Nej. Om du avslutar sparas dina klassrum, lektioner och elevdata. Starta Teacher Pro igen när du vill, så öppnas de precis som du lämnade dem.",
       "legalNote": "Genom att uppgradera godkänner du våra användarvillkor och förstår vår återbetalningspolicy.",
       "refundPolicy": "Återbetalningspolicy",
-      "renewsOn": "Nästa förnyelse",
       "canceledAt": "Avslutas när perioden går ut",
       "manageSubscription": "Hantera prenumeration",
       "districtTitle": "Skola eller kommun?",
-      "districtSubtitle": "Hanterar du flera lärare eller klassrum? Vi erbjuder flexibel prissättning för skolor och kommuner.",
       "districtCta": "Kontakta oss för skolpriser",
       "checkoutUnavailable": "Kassan är stängd just nu. Inget har debiterats. Försök igen om en stund.",
       "teacherOnly": "Teacher Pro är för lärarkonton, och det här kontot är ett elev- eller spelarkonto. Logga in med ditt lärarkonto för att prenumerera.",
@@ -17011,8 +16510,7 @@ const sv = {
       }
     },
     "teacher": {
-      "activeGames": "Aktiva spel",
-      "noActiveGames": "Inga aktiva spel"
+      "activeGames": "Aktiva spel"
     },
     "accessRequired": "Lärarbehörighet krävs",
     "accessDenied": "Du behöver lärarbehörighet för denna sida.",
@@ -17043,24 +16541,16 @@ const sv = {
       "manage": "HANTERA",
       "build": "BYGG",
       "createLesson": "Skapa ny lektion",
-      "createLessonDescription": "Bygg gloslektioner och tilldela dem till dina klassrum",
-      "quickTip": "Snabbtips",
-      "quickTipDescription": "Starta ett klassrumsspel så övar eleverna glosor tillsammans. De går med via en enkel spelkod.",
       "quickStart": "Snabbstart",
-      "repeatLastGame": "Upprepa senaste spel",
       "repeatLastGameDesc": "Samma klass, samma lista, ett tryck",
       "lastPlayed": "Senast spelat",
-      "noRecentGames": "Inga senaste spel",
       "assignments": "Uppgifter",
       "track": "SPÅRA",
-      "duelActivity": "Duellaktivitet",
       "live": "LIVE",
       "selectClassroom": "Välj klassrum",
-      "createClassroomFirst": "Skapa ett klassrum först för att spåra uppgifter och duellaktivitet",
       "reviewEmptyHint": "Skapa ditt första klassrum för att låsa upp analys, uppgifter och rapporter.",
       "analytics": "Analys",
       "insights": "INSIKTER",
-      "viewReports": "Visa rapporter",
       "viewReportsDesc": "Visa detaljerade rapporter och analys för dina klassrum",
       "tools": "Klassverktyg",
       "studentsPresentTitle": "{count} elever är i {classroom} just nu",
@@ -17076,9 +16566,6 @@ const sv = {
     },
     "game": {
       "qrCode": "Visa QR-kod",
-      "hideQrCode": "Dölj QR-kod",
-      "projectMode": "Visa på skärm",
-      "exitProject": "Avsluta projektion",
       "copyLink": "Kopiera länk",
       "linkCopied": "Spellänk kopierad",
       "scanToJoin": "Skanna för att gå med"
@@ -17088,7 +16575,6 @@ const sv = {
         "toggle": "Rivaldueller",
         "hint": "Varje elev får en rival på ungefär samma nivå under rundan."
       },
-      "studentCap": "{{count}} / {{limit}} elever",
       "studentCapActive": "{{count}} aktiva elever",
       "capTrialCta": "Testa Pro gratis i 7 dagar",
       "studentCapHeadsUpFull": "Listan är full med aktiva elever. Nya elever kan fortfarande gå med medan ett spel pågår.",
@@ -17190,7 +16676,6 @@ const sv = {
         "large": "Stor (7×7)"
       },
       "create": "Skapa klassrum",
-      "createAnother": "Skapa ett annat klassrum",
       "newClassHint": "Varje klass får en egen anslutningskod.",
       "creating": "Skapar...",
       "defaultName": "Min klass",
@@ -17208,7 +16693,6 @@ const sv = {
       "shareCode": "Dela den här koden med dina elever",
       "members": "{{count}} elever",
       "member": "1 elev",
-      "noMembers": "Inga elever än",
       "settingUp": "Förbereder ditt klassrum...",
       "language": "Språk",
       "created": "Klassrummet {{classroomName}} är skapat. Dela koden för att börja.",
@@ -17222,7 +16706,6 @@ const sv = {
       "googleClassroomTitle": "Gå med i {{name}} på LexiClash",
       "googleClassroomBody": "Tryck på länken för att gå med i klassen. Inget konto behövs, välj bara ett namn.",
       "createdBannerBody": "Dela koden med dina elever.",
-      "dismissBanner": "Okej",
       "card": {
         "assign": "Tilldela",
         "report": "Rapport"
@@ -17263,11 +16746,8 @@ const sv = {
       },
       "presenter": {
         "present": "Presentera",
-        "visitUrl": "Besök:",
         "orEnterCode": "Eller ange kod:",
         "scanQr": "Skanna QR-kod:",
-        "shareTip": "Dela den här koden med dina elever via Google Classroom, e-post eller textmeddelande",
-        "pressEscape": "Tryck ESC för att avsluta",
         "exit": "Avsluta presentation"
       },
       "defaultLanguage": "Standardspråk",
@@ -17318,10 +16798,7 @@ const sv = {
     },
     "lesson": {
       "sectionTitle": "Dina lektioner",
-      "pasteWords": "Klistra in din ordlista",
       "pasteWordsPlaceholder": "Ett ord per rad – eller separerade med kommatecken",
-      "pasteWordsParsed": "{count} ord klara",
-      "pasteWordsAdd": "Lägg till {count} ord",
       "create": "Skapa lektion",
       "edit": "Redigera lektion",
       "delete": "Ta bort lektion",
@@ -17341,10 +16818,7 @@ const sv = {
       "singleWordsOnly": "Bara enstaka ord kan spelas på brädet. Ta bort eller dela upp: {{terms}}",
       "notSingleWord": "Inte ett ord",
       "cannotIntegrate": "Endast spårning",
-      "assignToClassroom": "Tilldela klass (valfritt)",
-      "noClassroomSelected": "Inget klassrum (privat lektion)",
       "isPublic": "Gör offentlig",
-      "publicDescription": "Andra lärare kan hitta och använda lektionen",
       "save": "Spara lektion",
       "saved": "Lektion sparad",
       "noLessons": "Inga lektioner än",
@@ -17369,7 +16843,6 @@ const sv = {
       },
       "definitionPlaceholder": "Lägg till definition (valfritt)...",
       "definitionCoverage": "{{count}}/{{total}} definitioner",
-      "saveChanges": "Spara ändringar",
       "editLesson": "Redigera ord & definitioner",
       "moreWords": "+{{count}} fler ord",
       "bulkImport": "Massimport",
@@ -17390,7 +16863,6 @@ const sv = {
       "resumeDraftButton": "Återuppta",
       "discardDraftButton": "Släng",
       "startFromTemplate": "Börja från mall",
-      "templateLoaded": "Mall laddad: {{count}} ord",
       "words_one": "{{count}} ord",
       "words_other": "{{count}} ord"
     },
@@ -17440,7 +16912,6 @@ const sv = {
       "words": "ord",
       "dueDate": "Slutdatum",
       "selectDate": "Välj slutdatum",
-      "quickSelect": "Snabbval",
       "today": "Idag",
       "tomorrow": "Imorgon",
       "goals": {
@@ -17528,13 +16999,9 @@ const sv = {
       "findNWords_other": "Hitta {{count}} ord"
     },
     "completion": {
-      "overallProgress": "Övergripande framsteg",
       "studentsCompleted": "elever klara",
       "student": "Elev",
-      "notCompleted": "Ej slutförd",
-      "strugglingAreas": "Svåra områden",
       "studentsMissed": "elever missade",
-      "noStrugglingAreas": "Inga svåra områden hittade än",
       "playedCount": "{played}/{total} har spelat",
       "nobodyYet": "Ingen har spelat än. Resultaten visas här när eleverna blir klara.",
       "needHelp": "Behöver hjälp",
@@ -17542,11 +17009,8 @@ const sv = {
       "mostMissed": "Mest missade ord",
       "missedBy": "{count}/{played} missade",
       "notPlayedTitle": "Har inte spelat än ({count})",
-      "allPlayed": "Alla har spelat.",
       "noMisses": "Inga missar",
-      "loadFailed": "Kunde inte ladda vem som spelat.",
-      "eachStudent": "Varje elev ({count})",
-      "noScores": "Inga resultat än: de här spelen sparade inga ordresultat."
+      "loadFailed": "Kunde inte ladda vem som spelat."
     },
     "tracking": {
       "all": "Alla",
@@ -17555,19 +17019,15 @@ const sv = {
       "completed": "Slutförda",
       "practice": "Övning",
       "duel": "Duell",
-      "statusActive": "Aktiv",
       "statusOverdue": "Försenad",
       "statusCompleted": "Slutförd",
       "untitledLesson": "Namnlös lektion",
       "dueDate": "Slutdatum",
       "studentsCompleted": "elever",
       "createAssignment": "Skapa uppgift",
-      "noAssignments": "Inga uppgifter än",
-      "noAssignmentsFilter": "Inga uppgifter i denna kategori",
       "createFirst": "Skapa första uppgiften"
     },
     "duels": {
-      "noDuels": "Ingen duellaktivitet på sistone",
       "points": "p",
       "async": "Asynk",
       "realtime": "Live"
@@ -17580,23 +17040,10 @@ const sv = {
       "accuracy": "Träffsäkerhet",
       "lastActive": "Senast aktiv",
       "noData": "Inga framsteg än",
-      "assignLessons": "Tilldela lektioner för att börja följa framsteg",
       "chartTitle": "Klassframsteg över tid",
       "wordsLearned": "Inlärda ord",
-      "expandDetails": "Visa orddetaljer",
-      "exportCSV": "Exportera CSV",
       "exportSuccess": "Framstegen exporterades",
-      "noDataToExport": "Ingen data att exportera",
-      "noProgressYet": "Inga framsteg för den här lektionen än",
-      "selectFilters": "Välj ett klassrum och en lektion för att se framsteg",
-      "allClassrooms": "Alla klassrum",
-      "allLessons": "Alla lektioner",
       "anonymousStudent": "Elev {{id}}",
-      "breakdownWord": "Ord",
-      "breakdownAttempts": "Försök",
-      "breakdownCorrect": "Rätt",
-      "statusMastered": "Behärskar",
-      "statusLearning": "Lär sig",
       "noWordsYet": "Inga ord har provats ännu"
     },
     "stats": {
@@ -17937,10 +17384,6 @@ const sv = {
       "preview": "Förhandsgranska",
       "wordCount": "{{count}} ord",
       "noResults": "Inga resultat",
-      "selectGrade": "Välj årskurs",
-      "selectSubject": "Välj ämne",
-      "allGrades": "Alla årskurser",
-      "allSubjects": "Alla ämnen",
       "filters": {
         "title": "Filter",
         "grade": "Årskurs",
@@ -18105,9 +17548,6 @@ const sv = {
       "title": "Nyheter för lärare",
       "button": "Nyheter"
     },
-    "subscription": {
-      "classLimitReached": "Du har nått gränsen för gratisklasser. Uppgradera till Pro för obegränsat antal klasser."
-    },
     "lobby": {
       "joinTitle": "Gå med i spelet"
     },
@@ -18175,12 +17615,9 @@ const sv = {
       "sheetHint": "Tryck på en annan affisch så öppnar vi rummet med den i stället.",
       "close": "Behåll det här",
       "settings": "Finjustera",
-      "settingsHide": "Dölj finjustering",
       "needsLesson": "Välj en ordlista först",
       "launch": "Starta ett spel: {{mode}}",
       "tapAgain": "Tryck igen för att starta",
-      "moreModes": "Fler spel ({{count}})",
-      "fewerModes": "Färre spel",
       "sameCode": "Samma kod. Ingen behöver gå in igen.",
       "switched": "Nu spelas {{mode}}. Samma kod.",
       "switchFailed": "Bytet gick inte igenom. Tryck igen.",
@@ -18201,7 +17638,6 @@ const sv = {
       "joinAt": "Gå till",
       "gameCode": "Klasskod",
       "scanToJoin": "Eller skanna",
-      "inTheRoom": "i rummet",
       "readyCount": "{{ready}} av {{total}} redo",
       "nobodyYet": "Ingen är inne än",
       "nobodyYetHint": "Skriv in koden ovan. Först in tar tronen.",
@@ -18255,9 +17691,7 @@ const sv = {
     "wordcraftLive": {
       "rival": "Baronen",
       "you": "Du",
-      "vsRival": "Du mot Baronen",
       "tapLetters": "Tryck på bokstäver för att bygga ett ord",
-      "tapStart": "Tryck på rutan där ordet börjar",
       "place": "LÄGG",
       "recall": "Ångra",
       "switchDirection": "Byt riktning",
@@ -18288,7 +17722,6 @@ const sv = {
       "readyCount": "{{ready}} av {{total}} klara att spela",
       "questions": "{{count}} frågor",
       "words": "{{count}} ord",
-      "lockedBadge": "Låst",
       "played": "spelad {{count}} ggr",
       "nothingReady": "Lektionen har inga ord än. Be din lärare lägga till och kom tillbaka.",
       "nextMode": "Nästa: {{mode}}",
@@ -18505,11 +17938,9 @@ const sv = {
         "boardLabel": "Exempel på bokstavsbräde",
         "samplePath": "Markerat: {word}",
         "minLength": "Ord måste ha minst {count} bokstäver.",
-        "hiddenWords": "Ord gömda i det här brädet",
-        "noneHidden": "Inget av de valda orden får plats på ett bräde i den här storleken."
+        "hiddenWords": "Ord gömda i det här brädet"
       },
       "shuffle": "Blanda exempelbrädet",
-      "freshBoardNote": "Det här är ett exempel. Det riktiga brädet skapas på nytt när du startar spelet, med en annan blandning av dina ord.",
       "skipped": {
         "title": "Ord som inte hamnar på brädet",
         "subtitle": "Eleverna övar fortfarande på dem i lektionerna; de går bara inte att dra på ett bokstavsrutnät.",
@@ -18604,9 +18035,6 @@ const sv = {
       "coverageMeterLabel": "{{percent}} % av lektionens ord hittade",
       "moreWaysToReteach": "Fler sätt att repetera orden",
       "fullReport": "Fullständig rapport",
-      "unlockReport": "Lås upp fullständig rapport – {{price}}/mån",
-      "unlockReportMissed": "Se vem som missade de här {{count}} orden – {{price}}/mån",
-      "unlockReportTrial": "Prova Pro gratis i {{days}} dagar: se vem som missade vad",
       "neverPlaced": "Kom aldrig med på spelplanen",
       "neverPlacedHint": "Spelplanen fick inte plats med dem, så klassen såg dem aldrig. Kör en revansch så får de en ny chans.",
       "needsHelp": {
@@ -18687,9 +18115,6 @@ const sv = {
       "launchMissGapQuestionPackLive": "Starta ett livespel med frågor om de missade orden",
       "missGapQuestionPackTitle": "Frågor om de missade orden: {{lesson}}",
       "unpluggedReteachHint": "Eleverna svarar på det utskrivna övningsbladet. Inga enheter behövs",
-      "unpluggedReteachReveal": "Visa",
-      "unpluggedReteachNext": "Nästa",
-      "unpluggedReteachPrev": "Föregående",
       "unpluggedReteachProgress": "Ord {{current}} av {{total}}",
       "unpluggedGameScore": "Klassens poäng",
       "unpluggedGameStreak": "Svit",
@@ -18722,13 +18147,11 @@ const sv = {
       "shareMissGapPracticeText": "{{lesson}}: övning hemma på de missade orden (skriv ut eller spara som PDF): {{missed}}",
       "missGapPracticeEyebrow": "Hemläxa att öva",
       "missGapPracticeSubtitle": "Ett utskrivbart övningsblad med orden klassen missade. Öppna, skriv ut eller spara som PDF. Inga enheter behövs.",
-      "missGapPracticeFoil": "Kahoot Unplugged har ingen hemläxa. LexiClash har",
       "missGapPracticePrintPdf": "Skriv ut / spara övnings-PDF",
       "assignMissGapAsyncHomework": "Ge läxa på de missade orden",
       "assignMissGapAsyncEyebrow": "Asynkron läxa",
       "assignMissGapAsyncHeading": "Miss-gap-övning med deadline",
       "assignMissGapAsyncSubtitle": "Eleverna spelar ett tvåminutersspel på orden klassen missade. Du ser vilka som blev klara, och en omgång klar i tid håller klassens svit vid liv.",
-      "assignMissGapAsyncFoil": "Kahootopia Assignments är live-spelläxor. LexiClash tilldelar asynkron miss-gap-övning som matar klassens streak",
       "assignMissGapAsyncDueLabel": "Deadline",
       "assignMissGapAsyncDueBanner": "Deadline {{due}}: slutför miss-gap-övningen för att behålla klassens streak",
       "assignMissGapAsyncGoogleClassroom": "Tilldela asynkron miss-gap i Google Classroom",
@@ -18738,15 +18161,10 @@ const sv = {
       "assignMissGapAsyncShareCopied": "Länk kopierad. Klistra in till föräldrar eller Classroom",
       "assignMissGapAsyncUntracked": "Logga in som klassens lärare så att länken registrerar vem som blev klar.",
       "assignMissGapAsyncShareText": "{{lesson}}: asynkron miss-gap-läxa till {{due}}: {{missed}}",
-      "assignMissGapAsyncComplete": "Markera övningen som klar (matar klassens streak)",
-      "assignMissGapAsyncCompleted": "Övning klar. Klassens streak uppdaterad",
-      "assignMissGapAsyncStreak": "Klassens streak: {{streak}} dag(ar)",
       "missGapGradePassbackEyebrow": "Betygsåterkoppling till Google Classroom",
       "missGapGradePassbackHeading": "Lämna in ditt miss-gap-betyg",
       "missGapGradePassbackSubtitle": "Övningen är klar. Poängen är redo att lämnas in i klassens betygsbok.",
-      "missGapGradePassbackFoil": "Kahoot Marketplace synkar quizpoäng till Classroom. LexiClash gör samma sak för asynkron miss-gap-läxa, utan roster-OAuth",
       "missGapGradePassbackScore": "Poäng: {{points}} / {{max}}",
-      "missGapGradePassbackOnTime": "I tid: full poäng + klassens streak",
       "missGapGradePassbackLate": "Sen inlämning: sänkt utkastbetyg (streak oförändrad)",
       "missGapGradePassbackDue": "Deadline {{due}}",
       "missGapGradePassbackPrivacy": "Inga namn delas och ingen klasslista importeras. Bara poängen för den här övningen lämnas in.",
@@ -18759,7 +18177,6 @@ const sv = {
       "unpluggedGradePassbackEyebrow": "Betygsåterkoppling till Google Classroom",
       "unpluggedGradePassbackHeading": "Skicka in Unplugged reteach-betyg",
       "unpluggedGradePassbackSubtitle": "Livesessionen är klar. Klassens resultat är redo för Classroom-betygsboken.",
-      "unpluggedGradePassbackFoil": "Kahoots Classroom-tillägg synkar livepoäng. LexiClash gör samma sak för Unplugged reteach, utan roster-OAuth",
       "unpluggedGradePassbackScore": "Betyg: {{points}} / {{max}}",
       "unpluggedGradePassbackCleared": "Klassen klarade {{cleared}} / {{total}} ({{accuracy}}%)",
       "unpluggedGradePassbackOnTime": "I tid: fulla poäng för träffsäkerhet",
@@ -18776,7 +18193,6 @@ const sv = {
       "missGapWhatsAppHeading": "Skicka miss-gap-övningen hem via WhatsApp",
       "missGapWhatsAppSubtitle": "Skicka övningskortet rakt in i en föräldrachatt med ett tryck. Bara klassens ord, inga elevnamn.",
       "missGapWhatsAppParentSubtitle": "Öva de missade orden från {{lesson}} med ditt barn. Skriv ut eller öppna övningskortet.",
-      "missGapWhatsAppFoil": "Classrooms betygssync stannar i betygsboken. LexiClash skickar miss-gap-övningskortet hem via WhatsApp",
       "missGapWhatsAppDue": "Inlämning {{due}}",
       "missGapWhatsAppWordsLabel": "Klassens missade ord att öva",
       "missGapWhatsAppPrivacy": "Inga elevnamn. Bara klassord, så det är säkert att klistra in i en föräldragrupp på WhatsApp.",
@@ -18838,7 +18254,6 @@ const sv = {
       "forTeachers": "För lärare",
       "myClassroom": "Min klass"
     },
-    "reviewDue": "{{count}} ord att repetera",
     "postGame": {
       "wordsYouLearned": "Ord du lärt dig",
       "found": "Hittade",
@@ -19028,18 +18443,7 @@ const sv = {
       "pinInvite": "Fäst upp till {{max}} favoriter"
     },
     "mastery": {
-      "flashcardPerfect": "Perfekt, du behärskar alla {{count}} ord!",
-      "flashcardProgress": "Du lärde dig {{count}} ord!",
-      "newWordsDiscovered": "{{count}} nya ord upptäckta!",
       "keepPracticing": "Bra träning. Fortsätt hitta ord!",
-      "matchingPerfect": "Perfekt matchning!",
-      "matchingProgress": "Du matchade {{count}} par!",
-      "spellingPerfect": "Perfekt stavning!",
-      "spellingProgress": "Du stavade {{count}} ord rätt!",
-      "blitzResult": "{{count}} ord på 60 sekunder. Bra jobbat!",
-      "dailyChallengeComplete": "Daglig utmaning slutförd!",
-      "lessonMastered": "Lektionen är klar. Du behärskar orden!",
-      "lessonProgress": "Bra jobbat! Fortsätt träna.",
       "duel": {
         "win": "Seger! Bra spelat.",
         "loss": "Bra kämpat. Nästa gång klarar du det!",
@@ -19163,7 +18567,6 @@ const sv = {
       },
       "pressureFailed": "Kunde inte spara inställningarna. Försök igen.",
       "pressureNeedsPro": "Tryckreglagen är en funktion i Teacher Pro.",
-      "defaultClassroomName": "Mitt klassrum",
       "questions": "Frågor",
       "perQuestion": "Per fråga",
       "namePrompt": {
@@ -19184,7 +18587,6 @@ const sv = {
       "deselectAll": "Avmarkera alla",
       "gameCreated": "Spelet är skapat",
       "gameSettings": "Spelinställningar",
-      "joinedStudents": "Elever som gick med",
       "lessonsSelected": "{{count}} lektioner valda",
       "lessonSelected": "1 lektion vald",
       "missingRequirements": "Det saknas något",
@@ -19197,23 +18599,18 @@ const sv = {
       "noClassrooms": "Inga klassrum ännu",
       "noLessonsAvailable": "Inga lektioner tillgängliga",
       "noStudentsYet": "Ingen elev har gått med ännu",
-      "reviewAndStart": "Granska och starta",
       "scanToJoin": "Skanna för att gå med",
       "selectAllLessons": "Markera alla",
       "selectClassroom": "Välj klassrum",
-      "selectClassroomAndLessons": "Sätt upp spelet",
       "selectClassroomAndLessonsDesc": "Välj klassrum och lektioner",
       "selectLessons": "Välj lektioner",
       "shareCode": "Dela koden",
-      "shareCodeWithStudents": "Dela med eleverna",
       "startGame": "Starta spelet",
       "createRoom": "Starta spel",
       "startGameDescription": "Starta klassrumsspelet",
       "studentCount": "{{count}} elever gick med",
-      "studentsCanScan": "Elever kan skanna QR-koden för att gå med",
       "title": "Klassrumsspel",
       "waitingForPlayers": "Förbereder klassrumsspelet...",
-      "waitingForStudents": "Väntar på elever",
       "words": "{{count}} ord",
       "words_one": "{{count}} ord",
       "words_other": "{{count}} ord"
@@ -19276,8 +18673,6 @@ const sv = {
         "duels": "Orddueller i realtid",
         "freeForever": "Nya lärare får 7 dagar gratis med kort, sedan $9/månad. Eleverna spelar alltid gratis.",
         "proTier": "Teacher Pro",
-        "everythingInFree": "Allt i gratisplanen",
-        "classLimitPro": "Obegränsat antal klasser",
         "studentLimitPro": "Ingen gräns för klasstorlek",
         "analytics": "Framstegsstatistik per elev",
         "chooseNow": "Skaffa Teacher Pro",
@@ -19288,17 +18683,11 @@ const sv = {
         "headline": "Orddueller",
         "subtext": "Tävla live mot vänner"
       },
-      "freeAccess": "7 dagar gratis",
       "resourcesAriaLabel": "Utbildningsresurser",
-      "goToDashboard": "Till panelen",
       "premium": "Premium",
-      "roleGuest": "Gäst",
-      "roleStudent": "Elev",
-      "roleTeacher": "Lärare",
       "socialProof": "Du är inte ensam – tusentals spelar redan.",
       "student": "Elev",
       "studentCta": "Börja nu",
-      "studentJoinCta": "Gå med via klasskod",
       "studentDesc": "Lär dig ord genom spel",
       "studentFeature1": "Se dina framsteg",
       "studentFeature2": "Tjäna märken och XP",
@@ -19315,16 +18704,11 @@ const sv = {
       "hero": {
         "eyebrow": "För ordundervisning på svenska, hebreiska, japanska, engelska, spanska och ryska",
         "h1": "Ordförrådsspel för klassrummet, utan elevkonton.",
-        "sub": "Multiplayer-ordspel för hela klassen med dina egna ordlistor. Inga elevkonton, inga annonser, inga nedladdningar: spela i valfri webbläsare. Byggt från grunden för {count} språk. Lärare får 7 dagar gratis med kort, sedan kostar Teacher Pro $9/månad tills du avslutar.",
-        "cta_primary": "Begär läraråtkomst",
-        "cta_secondary": "Visa demo",
-        "cta_note": "7 dagar gratis med kort, sedan $9/månad • Avsluta när du vill",
-        "cta_schools": "Skola eller distrikt? Se planer →"
+        "sub": "Multiplayer-ordspel för hela klassen med dina egna ordlistor. Inga elevkonton, inga annonser, inga nedladdningar: spela i valfri webbläsare. Byggt från grunden för {count} språk. Lärare får 7 dagar gratis med kort, sedan kostar Teacher Pro $9/månad tills du avslutar."
       },
       "mock": {
         "tab": "Klassrumsspel",
         "live": "Live",
-        "join_label": "Anslutningskod",
         "players": "28 spelar",
         "board_caption": "Tryck på bokstäver för att stava ord",
         "leaderboard_title": "Live-topplista",
@@ -19403,11 +18787,7 @@ const sv = {
         },
         "row": {
           "native_multilingual": "RTL, IME, regionala ordböcker",
-          "ad_free_students": "Noll annonser för elever",
-          "live_multiplayer": "Multiplayer-ordspel",
-          "brain_training": "Hjärnövningar (minne, fokus)",
-          "game_variety": "6 olika spellägen",
-          "free_for_teachers": "Eleverna spelar alltid gratis"
+          "ad_free_students": "Noll annonser för elever"
         }
       },
       "trust": {
@@ -19467,11 +18847,9 @@ const sv = {
         "button": "Kontakta oss för distriktspris"
       },
       "esl-word-games": {
-        "course_name": "Ordspel för ESL och språkundervisning",
         "course_desc": "Ordförråd, stavning och live-multiplayer på 6 språk för ESL-klassrum."
       },
       "vocabulary-games-classroom": {
-        "course_name": "Ordförrådsspel för klassrummet",
         "course_desc": "Live och asynkrona ordspel med läraranalys, helt utan annonser för eleverna."
       },
       "welcomeBack": "Välkommen tillbaka",
@@ -19511,11 +18889,9 @@ const sv = {
       "level": "Nivå {{level}}",
       "reached": "Milstolpe nådd!",
       "titleUnlocked": "Ny titel!",
-      "xpBonus": "+{{xp}} XP",
-      "xpRemaining": "{{xp}} XP kvar till nästa nivå"
+      "xpBonus": "+{{xp}} XP"
     },
     "onboarding": {
-      "getStarted": "Börja",
       "of": "av",
       "step": "Steg {{current}}",
       "title": "Så funkar LexiClash i ditt klassrum",
@@ -20042,13 +19418,11 @@ const sv = {
       },
       "gameEnded": {
         "joinClassLine": "Lärarens spel tog precis slut. Gå med i klassen nu så är du med i nästa.",
-        "nextGameToast": "Det spelet tog precis slut. Nu är du med i klassen, så du kommer med i nästa.",
         "title": "Det här spelet är slut",
         "restart": "Starta om spelet",
         "retry": "Försök igen",
         "toClass": "Till min klass",
         "newCode": "Skriv en ny kod",
-        "practiceLine": "Din lärares spel är slut. Spela dagens övningsrunda i stället.",
         "practiceCta": "Spela dagens övningsrunda"
       },
       "lessonsAssigned": "Tilldelade lektioner",
@@ -20084,7 +19458,6 @@ const sv = {
       "save": "Spara",
       "saved": "Sparat!",
       "saving": "Sparar...",
-      "setDefault": "Använd som standard",
       "setDefaultDesc": "Dessa inställningar används nästa gång",
       "settings": "Inställningar",
       "timer": "Tid"
@@ -20106,25 +19479,13 @@ const sv = {
     "teacher": {
       "activeGames": "aktiva spel",
       "noActiveGames": "Inga aktiva spel just nu",
-      "welcome_banner_title": "Välkommen, lärare!",
-      "welcome_banner_body": "Du är nu godkänd. Skapa ditt första klassrum, lägg till elever och starta ett spel.",
-      "welcome_banner_dismiss": "Stäng"
+      "welcome_banner_title": "Välkommen, lärare!"
     },
     "tour": {
-      "watchButton": "Se hur det fungerar",
-      "goToStep": "Gå till steg {n}",
       "title": "Så här fungerar det",
       "classroomNameLabel": "Klassrummets namn",
       "languageFocusLabel": "Språkfokus",
-      "englishLearnersOption": "Elever som lär sig engelska",
-      "createClassroomButton": "Skapa klassrum",
-      "shareCodeText": "Dela den här koden med dina elever",
-      "codeFormatLabel": "Kod på 6 tecken",
-      "enterCodeOnPhonesText": "Eleverna anger koden på sina telefoner",
-      "studentsJoinOneByOneText": "Eleverna ansluter en efter en",
-      "studentJoinedBadge": "anslöt",
-      "nStudentsJoinedText": "{count} av 3 elever anslöt",
-      "roundResultsHeading": "Resultat från omgång 1"
+      "codeFormatLabel": "Kod på 6 tecken"
     },
     "wordOfTheDay": {
       "title": "Dagens ord",
@@ -20136,14 +19497,10 @@ const sv = {
       "found": "Hittade",
       "total": "Totalt",
       "completion": "Procent",
-      "foundList": "Ord du hittat",
-      "missedList": "Ord du missade",
       "perfectScore": "Perfekt! Du hittade alla lektionens ord."
     },
     "badges": {
       "wordExplorer": "Ordutforskare",
-      "vocabMaster": "Ordmästare",
-      "speedScholar": "Snabbspelare",
       "locked": "Låst"
     },
     "reports": {
@@ -20151,22 +19508,14 @@ const sv = {
       "subtitle": "Skapa utförliga rapporter för elever och föräldrar",
       "classReport": "Klassens framsteg",
       "studentReport": "Elevens rapport",
-      "exportPDF": "Hämta PDF",
-      "exportCSV": "Hämta CSV",
       "generateReport": "Skapa rapport",
       "generating": "Genererar...",
       "dateRange": "Tidsperiod",
       "allTime": "Hela tiden",
       "lastWeek": "Senaste veckan",
-      "lastMonth": "Senaste månaden",
       "custom": "Eget intervall",
       "from": "Från",
       "to": "Till",
-      "selectStudent": "Välj elev",
-      "allStudents": "Alla elever",
-      "noDataAvailable": "Ingen data för denna period",
-      "reportGenerated": "Rapport framtagen",
-      "downloadReady": "Rapporten är redo att hämta",
       "metrics": {
         "wordsLearned": "Lärda ord",
         "totalWords": "Ordförråd totalt",
@@ -20193,16 +19542,11 @@ const sv = {
         "practiceHistory": "Träningshistorik",
         "recommendations": "Rekommendationer"
       },
-      "studentRanking": "Elevernas placering",
       "rank": "Placering",
       "student": "Elev",
       "score": "Poäng",
       "noStudents": "Inga elever hittades",
-      "printReport": "Skriv ut",
-      "emailReport": "Mejla",
       "error": {
-        "generateFailed": "Rapporten kunde inte skapas",
-        "exportFailed": "Exporten misslyckades",
         "noData": "Ingen data tillgänglig"
       }
     },
@@ -20231,13 +19575,11 @@ const sv = {
       "rate_limited": "För många försök. Vänta 24 timmar.",
       "success_title": "Du är inne",
       "success_body": "Lärarbehörighet beviljad direkt.",
-      "success_next": "Tar dig till din lärarpanel…",
       "approval_pending_title": "Vi har din ansökan",
       "approval_pending_body": "Din ansökan är inne. Godkännandet slutförs fortfarande hos oss.",
       "approval_pending_retry": "Skicka igen för att försöka direkt, eller vänta. Vi mailar dig så fort det är klart.",
       "approval_pending_back": "Tillbaka till formuläret",
       "pending_title": "Din ansökan granskas",
-      "pending_body": "Vi har tagit emot din ansökan och mejlar dig snart.",
       "load_error_title": "Vi kunde inte kolla ditt lärarkonto",
       "load_error_body": "Felet ligger hos oss, inte hos dig. Försök igen, och ladda om sidan om det fortsätter.",
       "load_error_retry": "Försök igen",
@@ -20256,13 +19598,7 @@ const sv = {
       "submitted_on": "Skickad",
       "already_approved_title": "Du har redan lärarbehörighet.",
       "go_to_teacher": "Till lärarpanelen",
-      "class_ready_cta": "Din klass är redo",
       "class_ready_title": "Din klass är redo",
-      "class_ready_body": "Dela koden. Eleverna går med från mobilen — inget konto.",
-      "class_ready_code": "Klasskod",
-      "class_ready_qr": "Skanna för att gå med",
-      "class_ready_test": "Gå med från mobilen som testelev",
-      "class_ready_test_hint": "Ett testmedlemskap startar inte klassens provperiod.",
       "class_ready_hq": "Lärarpanelen",
       "class_ready_creating": "Förbereder din klass…",
       "class_ready_error": "Kunde inte öppna en klass. Försök igen, eller gå till panelen.",
@@ -20285,18 +19621,14 @@ const sv = {
       "see_how": "Vill du se det först? Prova förhandsvisningen",
       "nav_pricing": "Priser",
       "footer_note": "Inga elevkonton. Eleverna ansluter med en klasskod och ett visningsnamn.",
-      "hero_alt": "LexiClash-maskoten välkomnar ett klassrum fullt av bokstavskuber",
       "verify_email_title": "Verifiera din e-post först",
       "verify_email_body": "Vi skickade en bekräftelselänk till {email}. Bekräfta den för att låsa upp ansökan om läraråtkomst.",
       "verify_email_resend": "Skicka bekräftelsemejl igen",
       "verify_email_sending": "Skickar…",
       "verify_email_resent": "Skickat. Kolla din inkorg",
       "verify_email_refresh": "Jag har verifierat, uppdatera",
-      "email_locked_hint": "Ansökningar är kopplade till ditt kontos verifierade e-postadress.",
       "greeting": "Hej {name} 👋",
       "greeting_noname": "Du är nästan klar 👋",
-      "greeting_sub": "Vi har redan ditt namn och din e-post från kontot. Bara två snabba saker kvar.",
-      "applying_as": "Ansöker som",
       "role_q": "Först: vilken är du?",
       "use_case_q": "Nu till det roliga 🎯",
       "use_case_hint": "Hur ska du använda LexiClash med dina elever? En mening eller två räcker fint.",
@@ -20307,8 +19639,6 @@ const sv = {
       "use_case_ex3": "Live-lagspel för att öva stavning",
       "use_case_remaining": "{count} tecken kvar",
       "use_case_ready": "Perfekt, det räcker gott",
-      "school_q": "Var finns ditt klassrum? (valfritt)",
-      "school_placeholder": "Skola, läxhjälp eller hemundervisning",
       "next": {
         "step1_title": "Skapa konto",
         "step1_body": "Med Google eller e-post. Inget kort i det här steget.",
@@ -20320,11 +19650,7 @@ const sv = {
       "pro_title": "Vill du ha Teacher Pro?",
       "pro_body": "{days} dagar gratis med kort, sedan {price}/månad",
       "pro_cta": "Se Teacher Pro",
-      "regular_game_title": "Inte lärare?",
-      "regular_game_body": "Spela LexiClash gratis. Börja här, ansök om lärartillgång senare.",
-      "try_mp": "Spela multiplayer",
-      "try_blast": "Prova Blast",
-      "try_daily": "Daglig utmaning"
+      "regular_game_title": "Inte lärare?"
     },
     "trial": {
       "title": "Din lärarprovperiod är igång",
@@ -20340,9 +19666,7 @@ const sv = {
       "expired_title": "Din lärarprovperiod har tagit slut",
       "expired_kept": "Dina klasser och ordlistor förblir gratis. Rapporter, ordbehärskning och lugnt läge kräver Pro.",
       "recap": "Under din provperiod — spel du kört: {{games}}, elever i din lista: {{students}}",
-      "recapGamesOnly": "Under din provperiod — spel du kört: {{games}}",
-      "expired_body": "Din gratis provperiod är slut. Ansök igen eller kontakta oss för att behålla klassrumsläget.",
-      "renew_cta": "Förnya lärarbehörighet"
+      "recapGamesOnly": "Under din provperiod — spel du kört: {{games}}"
     },
     "forSchools": {
       "form": {
@@ -20415,21 +19739,15 @@ const sv = {
   },
   "crazygames": {
     "ads": {
-      "watchForReward": "Se reklam för {{reward}}",
-      "adPlaying": "Reklam spelas...",
-      "adError": "Reklam ej tillgänglig",
-      "adblockDetected": "Annonsblockerare upptäckt. Vissa funktioner kan vara begränsade",
-      "thanksForWatching": "Tack för att du tittade"
+      "adError": "Reklam ej tillgänglig"
     },
     "cloudSave": {
       "syncing": "Synkroniserar...",
       "syncSuccess": "Framstegen är synkade",
-      "syncError": "Synkningen misslyckades. Försöker igen",
-      "conflictResolved": "Framsteg uppdaterade från molnet"
+      "syncError": "Synkningen misslyckades. Försöker igen"
     },
     "retention": {
       "streakDay": "Dag {{n}} i rad!",
-      "keepStreak": "Kom tillbaka i morgon för att hålla sviten igång!",
       "firstDay": "Bra spel! Kom tillbaka i morgon och starta en svit."
     }
   },
@@ -20495,7 +19813,6 @@ const sv = {
   "notifications": {
     "title": "Aviseringar",
     "bell": "Aviseringar",
-    "bellUnread": "{count} olästa aviseringar",
     "empty": "Inga aviseringar än",
     "emptyDesc": "När du får aviseringar visas de här",
     "markAllRead": "Markera alla som lästa",
@@ -20620,7 +19937,6 @@ const sv = {
       "playClassic": "Klassisk",
       "playWordCraft": "WordCraft",
       "playCrossword": "Korsord",
-      "playWordfall": "Wordfall",
       "playParty": "Party",
       "playWordTower": "Ordtornet"
     }
@@ -20722,7 +20038,6 @@ const sv = {
   "availableOpponents": "Tillgängliga motståndare",
   "backToLobby": "Tillbaka till lobbyn",
   "cancel": "Avbryt",
-  "challengeAction": "Utmana",
   "challengeFrom": "Utmaning från {{name}}",
   "challengePlayer": "Utmana {{name}}",
   "challengeReceived": "Utmaning mottagen!",
@@ -20748,7 +20063,6 @@ const sv = {
   "realTime": "Realtid",
   "turnBasedDesc": "Spela i din egen takt",
   "realTimeDesc": "Tävla live mot varandra",
-  "waitingForStart": "Väntar på motståndare...",
   "timeRemaining": "Tid kvar",
   "yourScore": "Din poäng",
   "opponentScore": "Motståndarens poäng",
@@ -20761,18 +20075,12 @@ const sv = {
   "opponentDisconnected": "Motståndaren kopplades från",
   "autoForfeitMessage": "Du vinner automatiskt om de inte ansluter igen",
   "reconnecting": "Återansluter...",
-  "opponentReconnected": "Motståndaren är tillbaka",
-  "waitingReconnect": "Väntar på återanslutning",
   "secondsLeft": "sekunder kvar",
   "forfeit": "Ge upp",
   "forfeitTitle": "Ge upp duellen?",
   "forfeitDescription": "Du förlorar duellen och motståndaren vinner. Kan inte ångras.",
   "forfeitConfirm": "Ja, ge upp",
   "forfeitCancel": "Avbryt",
-  "wonByForfeit": "Vann, motståndaren gav upp",
-  "lostByForfeit": "Du gav upp",
-  "realtimeDuel": "Realtidsduell",
-  "duelComplete": "Duellen avslutad!",
   "challenges": {
     "daily": {
       "title": "Dagliga utmaningar",
@@ -20926,6 +20234,7 @@ const sv = {
         "title": "Hjärnboost",
         "desc": "Slutför en hjärnträning"
       },
+      "play_blast3d": { "title": "Dags för en smäll", "desc": "Spela dagens Blast 3D" },
       "play_wordhunt": {
         "title": "I jakt",
         "desc": "Spela dagens ordjakt"
@@ -20959,9 +20268,7 @@ const sv = {
       "xp": "+{{xp}} XP",
       "gold": "+{{gold}} Guld"
     },
-    "weeklyWordMastery": "Veckans ordmästerskap",
     "weeklyWordMasteryDesc": "Bemästra {target} ord den här veckan",
-    "questOptions": "Uppdragsalternativ",
     "completion": {
       "title": "Uppdrag klart!",
       "grandSlam": "Grand Slam!",
@@ -21024,9 +20331,6 @@ const sv = {
     "doubleGold": {
       "cta": "Dubbla belöningar +{amount}",
       "earning": "Dubblar..."
-    },
-    "reveal": {
-      "freeViaAd": "Gratis ledtråd (annons)"
     },
     "timeLow": {
       "cta": "Lägg till +{seconds}s",
@@ -21205,14 +20509,10 @@ const sv = {
     "title": "Övning",
     "subtitle": "En lugn plats att lära sig varje läge",
     "greet": "Välj ett läge och spela",
-    "quickStartCta": "Starta övning",
-    "skipAllCta": "Hoppa över övning och spela på riktigt",
     "progress": "{done} av {total} lägen klara",
     "progressLabel": "Dina framsteg",
     "stepCount": "{done}/{total}",
-    "completedBadge": "Klart",
     "completedDesc": "Tryck för att spela igen",
-    "navAria": "Övningslägen",
     "backToHub": "← Hubb",
     "playLabel": "Spela",
     "playAgainLabel": "Spela igen",
@@ -21290,8 +20590,7 @@ const sv = {
     "position": "Position",
     "score": "Poäng",
     "rewards": "Belöningar",
-    "you": "Du",
-    "noParticipants": "Inga deltagare ännu"
+    "you": "Du"
   },
   "league": {
     "resetsIn": "Återställs om {time}",
@@ -21378,11 +20677,7 @@ const sv = {
       "multipleLanguages": "Kan jag spela på flera språk?",
       "devices": "Vilka enheter stöds?",
       "internet": "Behöver jag internetanslutning för att spela?",
-      "reportBug": "Hur rapporterar jag en bugg eller ett tekniskt problem?",
-      "changeProfile": "Hur ändrar jag mitt användarnamn eller min profil?",
-      "multipleDevices": "Kan jag spela på flera enheter?",
       "deleteAccount": "Hur raderar jag mitt konto?",
-      "dataSafe": "Är mina uppgifter säkra?",
       "ads": "Visar LexiClash annonser?",
       "optOut": "Kan jag välja bort datainsamling?"
     },
@@ -21396,11 +20691,7 @@ const sv = {
       "multipleLanguages": "Ja, LexiClash stöder hebreiska, engelska, svenska och japanska. Du kan byta språk i Inställningar. Varje språk har sin egen ordbok och topplistor.",
       "devices": "LexiClash fungerar på alla moderna enheter inklusive datorer, surfplattor och smartphones. Vi stöder de senaste versionerna av Chrome, Firefox, Safari och Edge.",
       "internet": "Ja, internetanslutning krävs för flerspelarläge och dagliga utmaningar. Du kan dock spela enspelarläge offline om du tidigare har laddat spelet.",
-      "reportBug": "Om du stöter på en bugg, kontakta oss på lexiclash.game@gmail.com eller via Instagram @lexi.clash. Beskriv vad som hände och vilken enhet/webbläsare du använde.",
-      "changeProfile": "Gå till Inställningar (kugghjulsikonen i sidhuvudet) och navigera till profilsektionen. Där kan du uppdatera användarnamn, avatar och andra profiluppgifter.",
-      "multipleDevices": "Ja. Om du skapar ett konto med Google-inloggning synkroniseras dina framsteg, statistik och inställningar automatiskt mellan alla dina enheter.",
       "deleteAccount": "Gå till Inställningar > Konto > Radera konto. Det går inte att ångra och raderar alla dina uppgifter, inklusive statistik, prestationer och spelhistorik.",
-      "dataSafe": "Ja. Vi tar integritet på allvar och samlar bara in de uppgifter som krävs för att driva spelet. Vi använder kryptering enligt branschstandard och säljer aldrig dina personuppgifter. Mer i vår integritetspolicy.",
       "ads": "Vi samarbetar med Google AdMob för att visa relevanta annonser. Annonser hjälper oss att hålla spelet gratis för alla. Du kan läsa mer om annonspersonalisering och hur du väljer bort den i vår integritetspolicy.",
       "optOut": "Viss datainsamling är nödvändig för att spelet ska fungera (som ditt användarnamn och poäng), men du kan välja bort analys och personaliserade annonser i Inställningar > Integritet."
     }
@@ -21611,7 +20902,6 @@ const sv = {
   "toast": {
     "found": "HITTAD!",
     "nah": "NEJ.",
-    "seenIt": "SETT DEN.",
     "jackpot": "JACKPOTT!",
     "rejection": {
       "notInDictionary": "Inte i ordlistan",
@@ -21639,16 +20929,12 @@ const sv = {
     "level": "Nivå {{level}}"
   },
   "autoPlay": {
-    "nextGameIn": "Nästa spel om {{seconds}}...",
     "playAgain": "SPELA IGEN",
     "exit": "Avsluta",
     "shuffling": "BLANDAR..."
   },
   "urgency": {
-    "streakAtRisk": "Din {{count}}-dagarssvit slutar om {{hoursLeft}} timmar!",
-    "streakAction": "Spela nu för att rädda den",
-    "dailyUnsolved": "Daglig utmaning #{{puzzleNumber}}: {{solveRate}}% löste den. Klarar du?",
-    "dailyAction": "Anta utmaningen"
+    "streakAtRisk": "Din {{count}}-dagarssvit slutar om {{hoursLeft}} timmar!"
   },
   "dailyMissions": {
     "title": "Dagens uppdrag",
@@ -21674,14 +20960,9 @@ const sv = {
   },
   "vocabulary": {
     "title": "Ordsamling",
-    "dueForReview": "{{count}} ord att repetera",
     "totalCollected": "{{count}} ord samlade",
     "mastered": "{{count}} behärskade",
-    "reviewNow": "Repetera nu",
-    "iKnowIt": "Jag kan det",
-    "somewhat": "Delvis",
     "forgot": "Glömt",
-    "reviewComplete": "Repetition klar!",
     "empty": "Spela för att hitta sällsynta ord"
   },
   "powerHour": {
@@ -21693,9 +20974,6 @@ const sv = {
   "vault": {
     "title": "VALVET",
     "open": "Valvet är öppet!",
-    "closesIn": "Stänger om {{time}}",
-    "enterVault": "Gå in i Valvet",
-    "nextVault": "Nästa valv om {{time}}",
     "leaderboard": "Toppoäng",
     "yourRank": "Din placering: #{{rank}}",
     "completed": "Valvat!",
@@ -22127,10 +21405,8 @@ const sv = {
       "notWord": "Inte i ordlistan"
     },
     "dictLoading": "Laddar ordlista…",
-    "ironStreak": "Järnsvit",
     "heat": {
       "label": "Smidesvärme",
-      "masterForge": "MÄSTERSMIDE!",
       "aria": "{{heat}} av 3 perfekta smiden"
     },
     "scoreTier": {
@@ -22145,9 +21421,6 @@ const sv = {
     "roundOf": "Runda {{round}} av {{max}}",
     "bestRound": "Bästa runda",
     "runs": "Körningar",
-    "chooseRune": "Välj din runa",
-    "yourRunes": "Dina runor",
-    "replaceWhich": "Vilken runa vill du byta?",
     "cancel": "Avbryt",
     "skip": "Hoppa över",
     "bonusPoints": "bonuspoäng nästa runda",
@@ -22160,45 +21433,24 @@ const sv = {
     "wordsFound": "Ord hittade",
     "totalScore": "Totalpoäng",
     "exit": "Avsluta",
-    "roundCleared": "Klarat",
     "tapToContinue": "Tryck för att fortsätta",
-    "forgeXp": "Smedja-XP",
     "rune": {
-      "vowelMiner": "+3 poäng per vokal i ordet",
-      "rareFinder": "+5 poäng per sällsynt bokstav (J,K,Q,X,Z)",
       "doubleDown": "+8 poäng om ordet har dubbla bokstäver",
       "firstBlood": "+15 poäng på första ordet varje runda",
-      "longHaul": "+2 poäng per bokstav efter den 4:e",
       "wordSmith": "×1,5 för ord med 5+ bokstäver",
       "speedDemon": "×2 om ordet hittas inom 3 sekunder",
-      "comboFire": "×1,2 per ord i rad (stackar)",
-      "criticalHit": "20% chans till ×3 på valfritt ord",
-      "palindromePower": "×4 för palindromer",
-      "alliteration": "×2 om samma startbokstav som föregående ord",
-      "echo": "Sista bokstaven i varje ord ger dubbla poäng",
-      "chainLink": "×2 om ordet börjar med sista bokstaven i föregående",
-      "timeWarp": "+10 sekunder per runda",
-      "hintWhisper": "Ett ord markeras vid rundans start",
-      "berserker": "×3 multiplikator, men timern är bara 40 sekunder",
-      "tunnelVision": "×4 för 7+ bokstäver, 3-4 bokstäver ger 0",
-      "gambler": "50% chans till ×5 eller ×0 på varje ord",
-      "glassCannon": "×2 på allt, missa ett mål = omedelbar död"
+      "echo": "Sista bokstaven i varje ord ger dubbla poäng"
     },
     "boss": {
       "censor": "Alla vokaler är värda 0 poäng",
-      "abbreviator": "Bara ord med 3-4 bokstäver räknas",
       "purist": "Bara ord med 6+ bokstäver räknas",
-      "banisher": "En vanlig bokstav tas bort från rutnätet",
       "fog": "Halva brickorna ligger nedåt",
       "rot": "3 brickor förvandlas till sten var 15:e sekund",
       "shuffle": "Rutnätet blandas om var 20:e sekund",
       "shrink": "Rutnätet är 4×4 i stället för 5×5",
       "wall": "Målpoängen fördubblas",
       "clock": "Timern är bara 30 sekunder",
-      "thief": "Varje ord kostar 5 poäng",
-      "escalator": "Målet ökar med 5% per ord",
-      "nullifier": "Dina 2 första runplatser är avaktiverade",
-      "inverter": "Chiprunor avaktiverade, bara multiplikatorer fungerar"
+      "thief": "Varje ord kostar 5 poäng"
     }
   },
   "wheel": {
@@ -22292,15 +21544,12 @@ const sv = {
   "globalRank": {
     "top": "Topp {{percentile}}% globalt",
     "behind": "{{count}} spelare bakom dig",
-    "socialProof": "{{count}} nya spelare idag",
-    "aboveYourNorm": "+{{delta}}% över ditt snitt",
-    "belowYourNorm": "{{delta}}% under ditt snitt"
+    "socialProof": "{{count}} nya spelare idag"
   },
   "wordcraft": {
     "botPassed": "WordBot hoppade över sin tur",
     "combo": "COMBO",
     "title": "WordCraft",
-    "adminBadge": "Admin-sandlåda · Tävlings-ordbräde",
     "you": "Du",
     "bot": "WordBot",
     "rival": "Rival",
@@ -22325,7 +21574,6 @@ const sv = {
     "domination": "Total dominans! 👑",
     "playAgain": "Spela igen",
     "home": "Hem",
-    "finalTiles": "Sista brickorna!",
     "difficulty": {
       "label": "Svårighetsgrad",
       "easy": "Lätt",
@@ -22434,16 +21682,11 @@ const sv = {
     "cardsModeDesc": "Spela rundor mot klockan, välj ett kraftkort emellan och jaga en rekordstor totalpoäng.",
     "passPlayModeTitle": "WordCraft: Turas om",
     "passPlayModeDesc": "Två spelare, en enhet. Turas om, dölj ditt ställ vid överlämning, högst poäng vinner.",
-    "betaLocked": "Kräver betatillgång",
     "heatLabel": "Värme",
     "overdrive": "ÖVERDRIFT!",
     "burnout": "UTBRÄND: hoppar över turen…",
     "heatStamp": {
-      "exitOverdrive": "INKASSERAT!",
       "recover": "ÅTERHÄMTAD"
-    },
-    "scorePreview": {
-      "bingoReady": "BINGO!"
     },
     "encouragement": {
       "0": "Snyggt ord!",
@@ -22511,13 +21754,11 @@ const sv = {
     "legend": {
       "title": "Bonusar",
       "tw": "TW · ×3 ord",
-      "dw": "DW · ×2 ord",
       "tl": "TL · ×3 bokstav",
       "dl": "DL · ×2 bokstav"
     },
     "premiumLabel": {
       "tw": "3O",
-      "dw": "2O",
       "tl": "3B",
       "dl": "2B"
     },
@@ -22876,7 +22117,6 @@ const sv = {
     "pcTitle": "Föräldrakontroller",
     "pcIntro": "Välj vilka sociala funktioner som är tillgängliga på det här kontot. Bekräfta att du är vuxen för att göra ändringar.",
     "pcAdultGateLabel": "En vuxens födelseår",
-    "pcUnlock": "Lås upp inställningar",
     "pcAdultError": "Ange en vuxens födelseår för att fortsätta.",
     "pcChatLabel": "Chatt i spelet med andra spelare",
     "pcFriendMsgLabel": "Direktmeddelanden med vänner",
@@ -23144,6 +22384,10 @@ const sv = {
       "findingMatch": "Letar efter spelare…",
       "playFriends": "Spela med vänner",
       "playFriendsSub": "Privat rum · skicka länken",
+      "featured": "Utvalt",
+      "blast3d": "Blastarenan 3D",
+      "blast3dSub": "Kasta sten och skicka bomben, 100 sekunder",
+      "blast3dPlay": "Spela",
       "settingUp": "Gör i ordning ditt rum…",
       "haveCode": "Har du en kod?",
       "browseRooms": "Se öppna spel",
@@ -23383,7 +22627,6 @@ const sv = {
       "next": "Nästa",
       "practiceAgain": "Öva igen",
       "readyLocked": "Lär dig {count} ord för att bli redo",
-      "quickRecall": "Snabbrepetition",
       "finished": "Alla rätt. Snyggt!",
       "wrongComeback": "Ordet kommer tillbaka snart, så du får försöka igen.",
       "peeked": "{count} av {total} kollade",
@@ -23424,9 +22667,7 @@ const sv = {
       "hintMore": "En bokstav till. Ord behöver minst 2.",
       "hintAnchor": "Tryck nu på en ruta bredvid en bricka på brädet.",
       "hintReady": "Snyggt. Tryck på LÄGG.",
-      "targetsProgress": "{found}/{total} lektionsord",
-      "showTargets": "Visa lektionsorden",
-      "hideTargets": "Dölj lektionsorden"
+      "targetsProgress": "{found}/{total} lektionsord"
     },
     "practice": {
       "answerIs": "Det stavas",
@@ -23477,23 +22718,16 @@ const sv = {
     },
     "checklist": {
       "firstStudent": "Första eleven är med",
-      "firstGame": "Kör ert första livespel",
-      "firstGameCta": "Se dina rapporter"
+      "firstGame": "Kör ert första livespel"
     },
     "tools": {
       "students": "Elever",
-      "studentsStat": "i klassen",
       "progress": "Framsteg",
-      "progressStat": "Senaste 7 och 30 dagarna",
       "lastGame": "Senaste spelet",
       "assignments": "Läxor",
-      "assignmentsStat": "tilldelade",
-      "assignmentsUnknown": "Se vad som ska lämnas in",
       "analytics": "Analys",
-      "analyticsStat": "Trender per elev",
       "proBadge": "Pro",
       "classes": "Klasser",
-      "classesStat": "Hantera och byt namn",
       "back": "Alla klassverktyg"
     },
     "auth": {
@@ -23505,9 +22739,6 @@ const sv = {
     },
     "access": {
       "haveAccount": "Har du redan ett konto? Logga in"
-    },
-    "hq": {
-      "assignNudge": "Ge läxa"
     },
     "modeTags": {
       "vocabQuiz": "Välj betydelse",
@@ -23589,7 +22820,6 @@ const sv = {
       "googleClassroom": "Lägg upp i Google Classroom"
     },
     "lobby": {
-      "waitingForStudents": "Väntar på elever",
       "lateJoins": "{{count}} elever försökte gå med efter att spelet tog slut. Starta ett nytt.",
       "lateJoinsOne": "1 elev försökte gå med efter att spelet tog slut. Starta ett nytt."
     },
@@ -23967,11 +23197,8 @@ const sv = {
     "hq": {
       "accuracy": "träffsäkerhet",
       "needHelp": "Behöver hjälp: {count}",
-      "allOnTrack": "Alla på rätt spår",
-      "whoNeedsHelp": "Vem behöver hjälp?",
       "hardest": "Svårast:",
-      "openReport": "Öppna klassrapporten",
-      "liveShort": "Livelektion"
+      "openReport": "Öppna klassrapporten"
     },
     "assign": {
       "who": "Vem får den",
@@ -23998,7 +23225,6 @@ const sv = {
       "tutorialsTitle": "Din första lektion på 5 minuter",
       "tutorialsLead": "Fyra korta genomgångar med en klocka vid varje steg. Välj en och gör den med klassen i dag.",
       "categoriesTitle": "Bläddra efter ämne",
-      "articlesCount": "{count} guider",
       "faqTitle": "Snabba svar",
       "ctaTitle": "Din klass är ett tryck bort",
       "ctaBody": "7 dagar gratis med klassen, sedan $9/månad. Kort behövs, inga elevkonton. Öppna lärarens startsida och tryck Starta live.",
@@ -24126,9 +23352,7 @@ const sv = {
   // @gameShell:end
   // @hqCalm:start
   "hqCalm": {
-    "playWithoutClass": "Eller spela utan klass",
     "startAnyway": "Starta ett spel ändå",
-    "pulseUpsell": "Se vem som behöver hjälp · Pro",
     "change": "Ändra",
     "done": "Klar",
     "pulseTitle": "Klasspuls",
@@ -24193,7 +23417,6 @@ const sv = {
       "joined": "{name} är med!",
       "youreIn": "Du är med!",
       "watchBoard": "Titta på tavlan. Läraren startar spelet.",
-      "waitPractice": "Öva medan läraren gör spelet klart.",
       "waitReady": "Tryck på knappen när du är redo. Läraren startar spelet.",
       "skipPractice": "Hoppa över övningen",
       "inClass": "{count} i klassen",
@@ -24277,11 +23500,8 @@ const sv = {
       "statLesson": "Lektionsord",
       "playAgain": "Spela igen",
       "nextMode": "Nästa läge",
-      "viewReport": "Visa rapport",
       "endGame": "Avsluta spelet",
-      "noScores": "Ingen fick poäng den här rundan",
       "mostMissed": "Mest missade ord",
-      "replayMissed": "Spela de missade orden igen ({count})",
       "replayFailed": "Det gick inte att förbereda omgången. Försök igen.",
       "replayUnconfirmed": "Rummet har inte svarat än. Nästa omgång kan bara använda de missade orden.",
       "playAgainOffline": "Kan inte nå rummet. Kolla anslutningen och försök igen.",
@@ -24303,7 +23523,6 @@ const sv = {
       "leave": "Lämna",
       "calculating": "Räknar orden…",
       "classGoal": "Klassens fångst: {found}/{total} ord",
-      "waitNext": "Läraren väljer vad som händer sen. Värm upp medan du väntar.",
       "moreFromRound": "Mer från den här rundan",
       "backToResults": "Tillbaka till resultaten",
       "saveTitle": "Spara din plats till nästa lektion",
@@ -24446,9 +23665,6 @@ const sv = {
       "startLive": "Starta ett spel",
       "yourClasses": "Dina klasser",
       "newClass": "Ny klass",
-      "colClass": "Klass",
-      "colStudents": "Elever",
-      "colLastPlayed": "Senast spelat",
       "students": "{count} elever",
       "studentsOne": "1 elev",
       "classPage": "Klassens sida",
@@ -24558,7 +23774,6 @@ const sv = {
     },
     "onboarding": {
       "title": "Ditt första klasspel i 3 steg",
-      "titleCompact": "Gör klart starten",
       "howItWorks": {
         "title": "Så fungerar ett klasspel",
         "hint": "Fyra ord du ser överallt",
@@ -24568,7 +23783,6 @@ const sv = {
         "wordList": { "title": "Ordlista", "body": "Orden klassen övar på. Vi väljer en att börja med, och du kan byta när du vill." }
       },
       "progress": "{done} av {total} klara",
-      "dismiss": "Dölj startstegen",
       "steps": {
         "createClass": {
           "title": "Skapa en klass",
@@ -24576,17 +23790,10 @@ const sv = {
           "cta": "Skapa din första klass"
         },
         "shareCode": {
-          "title": "Dela anslutningskoden",
-          "body": "Eleverna ansluter från vilken enhet som helst, utan konto.",
-          "cta": "Visa anslutningskoden"
+          "title": "Dela anslutningskoden"
         },
         "tryDemo": {
-          "title": "Testa ett 2-minutersspel",
-          "body": "Kör en kort runda. Lägg till övningsbottar i lobbyn om ingen har anslutit än.",
-          "cta": "Starta ett 2-minutersspel",
-          "bodyAwaitingPlayers": "Ditt rum är klart — nu ska eleverna in. Visa anslutningskoden eller QR-koden på tavlan.",
-          "ctaAwaitingPlayers": "Visa klasskoden",
-          "titleAwaitingPlayers": "Få in dina elever"
+          "title": "Testa ett 2-minutersspel"
         }
       }
     },
@@ -24775,7 +23982,6 @@ const sv = {
       "lateJoin": "Sen anslutning",
       "lateJoinHint": "Elever kan ansluta även efter att rundan har börjat.",
       "options": "Alternativ",
-      "optionsHide": "Dölj alternativ",
       "retry": "Försök igen",
       "gameOptions": "Spelinställningar",
       "gameOptionsChange": "Ändra",
@@ -24948,9 +24154,6 @@ const sv = {
     "gridTitle": "Vem missade vilket ord den här rundan",
     "namesNote": "Visar elevernas namn. Stäng innan du visar skärmen på tavlan.",
     "close": "Stäng",
-    "proDepthTitle": "Mer med Teacher Pro",
-    "proDepth": "Utveckling vecka för vecka · Exportera alla klasser · Rapporter till vårdnadshavare",
-    "schoolQuote": "Köper du till hela skolan? Begär en offert",
     "noWords": "Den här rundan hade inga lektionsord att kontrollera."
   },
   // @eduProResults:end

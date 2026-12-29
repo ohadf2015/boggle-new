@@ -395,24 +395,6 @@ export function buildUnpluggedGradePassback(body: unknown): UnpluggedGradePassba
   };
 }
 
-export function unpluggedGradePassbackMarketplaceSlice(): Record<string, unknown> {
-  return {
-    name: 'LexiClash Unplugged reteach grade passback',
-    foils: ['Kahoot Classroom add-on grade passback', 'Kahoot Marketplace grade passback'],
-    extends: ['#970', '#977', '#980', '#981'],
-    maxPoints: UNPLUGGED_MAX_POINTS,
-    lateFactor: UNPLUGGED_LATE_POINTS_FACTOR,
-    student_names: false,
-    roster_scopes: false,
-    oauth_required_for_grade_sync: true,
-    api: `${CLASS_GAP_ORIGIN}${UNPLUGGED_GRADE_PASSBACK_API_PATH}`,
-    studentViewUriTemplate: `${CLASS_GAP_ORIGIN}/{locale}${UNPLUGGED_GRADE_PASSBACK_PATH}`,
-    frame_ancestors: [...GRADE_PASSBACK_FRAME_ANCESTORS],
-    notes:
-      'Class completion grade for Unplugged reteach Live (cleared/total). Patch path deferred until classroom.addons.teacher; receipt + attachment shape ship today. Miss-gap homework passback remains at /api/classroom-addon/grade-passback.',
-  };
-}
-
 export function unpluggedGradePassbackCorsHeaders(): Record<string, string> {
   return {
     'Access-Control-Allow-Origin': '*',

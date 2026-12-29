@@ -12,7 +12,6 @@ import { INVITE_LINK_RE } from '../navigation/inviteLinks';
  * never sees them.
  */
 export const LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
-export type Locale = (typeof LOCALES)[number];
 
 const LOCALE_SET = new Set<string>(LOCALES);
 
@@ -36,6 +35,7 @@ export const KNOWN_APP_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'bell-ringer-word-games',
   'best-online-word-games',
   'blast',
+  'blast-3d',
   'blog',
   'boggle-word-shake-free',
   'brag',

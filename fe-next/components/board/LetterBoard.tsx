@@ -5,7 +5,10 @@ import type { Language, LetterGrid } from '@/types';
 import { cn } from '@/lib/utils';
 import { useBoardSelection, type SubmitMethod } from './useBoardSelection';
 import { useBoardKeyboard } from './useBoardKeyboard';
-import { clearFx, disposeFx, feedbackFx, type FeedbackKind } from './boardFx';
+import { clearFx, depthAccept, disposeFx, feedbackFx, type FeedbackKind } from './boardFx';
+import { clearWorked } from './depth/depthFx';
+import depthStyles from './depth/depth.module.css';
+import { findWordPath } from '@/utils/wordPathFinder';
 import { keyOf, type CellRef } from './selectionPath';
 import styles from './LetterBoard.module.css';
 import fx from './BoardEffects.module.css';
@@ -44,6 +47,8 @@ export interface LetterBoardProps {
   disableLetterKeyInput?: boolean;
   /** Blast draws its own tiles over the board; the board then only owns input and the trail. */
   ghost?: boolean;
+  /** Stand the letters up as 3D blocks; 'skinned' keeps an equipped skin's own faces. Same letters, same touch areas. */
+  depth?: 'full' | 'skinned';
   showPreview?: boolean;
   largeText?: boolean;
   animateOnMount?: boolean;
@@ -110,6 +115,7 @@ function LetterBoard({
   language = 'en',
   disableLetterKeyInput = false,
   ghost = false,
+  depth: wantedDepth,
   showPreview = true,
   largeText = false,
   animateOnMount = false,
@@ -134,6 +140,7 @@ function LetterBoard({
   gridRef,
 }: LetterBoardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const depth = ghost ? undefined : wantedDepth;
   const api = useBoardSelection(containerRef, {
     interactive,
     onSubmit,
@@ -154,7 +161,10 @@ function LetterBoard({
   const seed = grid.map((r) => r.join('')).join('|');
   useEffect(() => {
     const el = containerRef.current;
-    if (el) clearFx(el);
+    if (el) {
+      clearFx(el);
+      clearWorked(el);
+    }
     if (api.current?.getPath().length) api.current.setPath([]);
   }, [seed, api]);
 
@@ -174,8 +184,12 @@ function LetterBoard({
     const el = containerRef.current;
     if (!feedback || !el || feedback.id === lastFeedbackId.current) return;
     lastFeedbackId.current = feedback.id;
+    if (depth && feedback.kind === 'ok') {
+      depthAccept(el, feedback.word, feedback.score, () => findWordPath(feedback.word, grid, language)?.map((c) => keyOf(c.row, c.col)) ?? []);
+      return;
+    }
     feedbackFx(el, feedback.kind, feedback.score, feedback.word);
-  }, [feedback]);
+  }, [feedback, depth, grid, language]);
 
   const rows = grid.length;
   const cols = grid[0]?.length ?? 0;
@@ -210,7 +224,7 @@ function LetterBoard({
               {...markAttrs(key, marks)}
               aria-label={cellLabel?.(r, c, letter)}
               className={cn(styles.tile, !ghost && !order && !eliminated && !isMarked(key, marks) && 'letter-tile-gradient')}
-              style={{ ['--enter-i' as string]: r * cols + c }}
+              style={{ ['--enter-i' as string]: r * cols + c, ...(depth && { ['--bx' as string]: cols > 1 ? (2 * c) / (cols - 1) - 1 : 0 }) }}
             >
               {order && <span className={styles.badge}>{order}</span>}
               {marks?.golden?.has(key) && <span className={styles.mark}>★</span>}
@@ -237,7 +251,7 @@ function LetterBoard({
         }),
       ),
     ];
-  }, [grid, cols, litPhase, litPath, marks, eliminatedLetters, cellLabel, ghost]);
+  }, [grid, cols, litPhase, litPath, marks, eliminatedLetters, cellLabel, ghost, depth]);
 
   return (
     <div
@@ -246,6 +260,7 @@ function LetterBoard({
       // FDT: tile taps / path drags / double-click submit are the game, not rage.
       data-feedback-ignore-rage={interactive ? '' : undefined}
       data-ghost={ghost ? '' : undefined}
+      data-depth={depth}
       data-enter={animateOnMount ? '' : undefined}
       data-shaking={shaking ? '' : undefined}
       data-hint-phase={litPhase ?? undefined}
@@ -255,7 +270,7 @@ function LetterBoard({
       data-heat="0"
       data-word-dir={language === 'he' ? 'rtl' : 'ltr'}
       data-locked={interactive ? undefined : ''}
-      className={cn(styles.board, className)}
+      className={cn(styles.board, depth && depthStyles.depth, className)}
       // Intentional multi-tap / double-click-submit surface; skip GR rage
       // (same class as canvas / imposketch opt-out). Ghost boards stay measurable.
       data-gr-no-rage={interactive && !ghost ? '' : undefined}
@@ -303,6 +318,7 @@ function LetterBoard({
         className={cn(styles.grid, gridClassName)}
         style={{
           ...template,
+          ...(depth && { ['--cols' as string]: cols || 4 }),
           ['--cell-font-size' as string]: `calc((100cqw / ${cols || 4}) * ${largeText ? 0.66 : 0.52})`,
           ...gridStyle,
         }}

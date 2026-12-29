@@ -6,8 +6,6 @@
 export const REPORT_STATUSES = ['pending', 'reviewed', 'actioned', 'dismissed'] as const;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 
-export const REPORT_REASONS = ['harassment', 'spam', 'inappropriate', 'other'] as const;
-export type ReportReason = (typeof REPORT_REASONS)[number];
 
 export function isReportStatus(v: unknown): v is ReportStatus {
   return typeof v === 'string' && (REPORT_STATUSES as readonly string[]).includes(v);
@@ -33,9 +31,6 @@ export function personName(p: { username?: string | null; display_name?: string 
   if (!p) return null;
   return p.display_name?.trim() || p.username?.trim() || null;
 }
-
-/** Statuses an admin can set from the list. */
-export const SETTABLE_STATUSES: readonly ReportStatus[] = ['pending', 'reviewed', 'actioned', 'dismissed'];
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (v: unknown): v is string => typeof v === 'string' && UUID.test(v);

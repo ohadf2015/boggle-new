@@ -26,7 +26,6 @@ import {
   MAX_CURATOR_TIER,
   minTierForProposalKind,
   canProposeKind,
-  proposalKindsForTier,
   type CuratorAssignment,
 } from '../curatorScope';
 
@@ -198,13 +197,6 @@ describe('curator capability tiers — what each trust_tier unlocks', () => {
     expect(canProposeKind(0, 'word_flag_invalid')).toBe(false);
   });
 
-  it('proposalKindsForTier returns the cumulative kind list for a tier', () => {
-    expect(proposalKindsForTier(1).sort()).toEqual(['word_flag_invalid', 'word_reject'].sort());
-    expect(proposalKindsForTier(2)).toContain('word_approve');
-    expect(proposalKindsForTier(3)).toContain('puzzle_verdict');
-    expect(proposalKindsForTier(3).length).toBe(4); // all kinds
-    expect(proposalKindsForTier(0)).toEqual([]);
-  });
 });
 
 describe('curator gamification — coin bonus milestones', () => {

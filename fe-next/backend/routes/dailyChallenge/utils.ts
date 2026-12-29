@@ -80,13 +80,6 @@ export function withLanguageScope<T extends { eq(column: string, value: string):
 }
 
 /**
- * Get today's date in YYYY-MM-DD format (UTC)
- */
-export function getTodayDateString(): string {
-  return new Date().toISOString().split('T')[0];
-}
-
-/**
  * Decide whether a Word Hunt submit should incur the retry leaderboard penalty
  * and compute the resulting stored efficiency score.
  *

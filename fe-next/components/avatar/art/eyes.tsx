@@ -4,7 +4,7 @@
  * in eyesPremium.tsx.
  */
 import type { ReactNode } from 'react';
-import { DETAIL, INK, L, O, WHITE, shade, type ArtCtx } from './kit';
+import { DETAIL, INK, L, O, WHITE, type ArtCtx } from './kit';
 
 export interface EyeDef {
   render: (ctx: ArtCtx) => ReactNode;
@@ -196,9 +196,3 @@ export const EYES_FREE: Record<string, EyeDef> = {
     ),
   },
 };
-
-
-/** Shared dark-lash stroke for tinted eye parts. */
-export function lashColor(ctx: ArtCtx): string {
-  return shade(ctx.eye, 0.5);
-}

@@ -25,7 +25,7 @@ vi.mock('@/components/CrazyGamesSDK', () => ({ useCrazyGames: () => ({ isOnCrazy
 vi.mock('@/utils/platform', () => ({ isNative: () => native.value }));
 vi.mock('@/components/avatar/art/PartThumb', () => ({ PartThumb: () => <svg data-testid="part-thumb" /> }));
 vi.mock('@/components/auth/GoogleSignInButton', () => ({
-  default: ({ analyticsSource }: { analyticsSource?: string }) => <div data-testid="google-btn" data-source={analyticsSource} />,
+  default: ({ analyticsSource, onIntent }: { analyticsSource?: string; onIntent?: () => void }) => <button type="button" data-testid="google-btn" data-source={analyticsSource} onClick={onIntent} />,
 }));
 vi.mock('@/components/auth/AuthModal', () => ({
   default: ({ isOpen, initialMode }: { isOpen: boolean; initialMode?: string }) =>
@@ -138,6 +138,26 @@ describe('GuestSaveCard', () => {
     expect(btn.className).not.toContain('bg-neo-lime');
     expect(btn.className).toContain('w-full');
     native.value = false;
+  });
+
+  it('Given a short offer and its own placement, Then only the offer shows and every event carries that placement', () => {
+    reduced.value = true;
+    const onIntent = vi.fn();
+    render(<GuestSaveCard gained={35} source="daily_results" offer={{ title: 'Keep it', body: 'Anywhere' }} onIntent={onIntent} />);
+    const card = screen.getByTestId('next-unlock-guest');
+    expect(card).toHaveTextContent('Keep it');
+    expect(card).toHaveTextContent('Anywhere');
+    expect(card).not.toHaveTextContent('signInToKeep');
+    expect(screen.queryByTestId('guest-save-thumb')).toBeNull();
+    expect(screen.queryByTestId('xp-moment-not-saved')).toBeNull();
+    expect(tracking.trackGrowthEvent).toHaveBeenCalledWith('signup_prompt_shown', { source: 'daily_results', surface: 'daily_results', trigger: 'daily_results' });
+    fireEvent.click(screen.getByTestId('google-btn'));
+    expect(screen.getByTestId('google-btn')).toHaveAttribute('data-source', 'daily_results');
+    expect(onIntent).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByTestId('guest-save-more-ways'));
+    expect(onIntent).toHaveBeenCalledTimes(2);
+    expect(tracking.trackSignupPromptClicked).toHaveBeenCalledWith('daily_results');
+    expect(tracking.latchSignupSource).toHaveBeenCalledWith('daily_results');
   });
 
   describe('frequency cap', () => {

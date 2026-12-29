@@ -302,11 +302,6 @@ export async function sendOpsAlert(text: string): Promise<void> {
   }
 }
 
-/** Test-only: reset the storm-guard clock so cases don't bleed into each other. */
-export function __resetOpsAlertThrottle(): void {
-  lastOpsAlertAt = 0;
-}
-
 /**
  * Send notification to all configured channels
  */
@@ -369,4 +364,3 @@ export async function notifyPlayerJoined(roomData: RoomEventData, playerData: Pl
 export async function notifyGameStarted(data: RoomEventData): Promise<void> {
   return sendNotification('game_started', data);
 }
-

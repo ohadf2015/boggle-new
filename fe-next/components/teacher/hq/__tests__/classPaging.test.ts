@@ -3,7 +3,7 @@
  * on a phone, two on a tablet, three on a desktop row.
  */
 import { describe, it, expect } from 'vitest';
-import { CLASS_GRID_QUERIES, carouselPage, carouselPages, classPageSize, classesPerView } from '../classPaging';
+import { CLASS_GRID_QUERIES, classPageSize, classesPerView } from '../classPaging';
 
 describe('classPageSize', () => {
   it('Given a phone, Then one class per page', () => {
@@ -34,31 +34,6 @@ describe('CLASS_GRID_QUERIES', () => {
   });
   it('Given a short landscape screen, Then the query matches the grid\'s landscape variant', () => {
     expect(CLASS_GRID_QUERIES.short).toBe('(orientation: landscape) and (max-height: 500px)');
-  });
-});
-
-describe('carouselPages', () => {
-  it('Given 5 classes, 2 per view, Then 3 pages', () => {
-    expect(carouselPages(5, 2)).toBe(3);
-  });
-  it('Given everything fits, Then one page', () => {
-    expect(carouselPages(3, 3)).toBe(1);
-    expect(carouselPages(0, 3)).toBe(1);
-  });
-});
-
-describe('carouselPage', () => {
-  it('Given the first card at the start edge, Then that card\'s page', () => {
-    expect(carouselPage({ firstIndex: 0, atEnd: false, perView: 2, count: 5 })).toBe(0);
-    expect(carouselPage({ firstIndex: 2, atEnd: false, perView: 2, count: 5 })).toBe(1);
-  });
-  // The browser clamps the last scroll so card 4 of 5 never reaches the start edge.
-  it('Given the scroller is clamped at its end, Then the last page even if the first card is mid-page', () => {
-    expect(carouselPage({ firstIndex: 3, atEnd: true, perView: 2, count: 5 })).toBe(2);
-  });
-  it('Given a mid-swipe position between cards, Then the nearest page', () => {
-    expect(carouselPage({ firstIndex: 1, atEnd: false, perView: 3, count: 9 })).toBe(0);
-    expect(carouselPage({ firstIndex: 2, atEnd: false, perView: 3, count: 9 })).toBe(1);
   });
 });
 

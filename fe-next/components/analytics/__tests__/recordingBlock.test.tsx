@@ -41,7 +41,6 @@ describe('parts left out of session recordings', () => {
     'education/ClassSetupInviteCode',
     'education/projector/ProjectorJoinPanel',
     'teacher/hq/HqProjectorSheet',
-    'teacher/hq/GetStudentsInCard',
     'teacher/joinSheet/JoinSheet',
     'modals/UnifiedShareModal',
     'teacher/pro/ParentReportPack',

@@ -9,7 +9,7 @@
  *
  * Pure logic: no sockets, no timers, no clock of its own. `now` always comes in.
  */
-import { DAILY_GONE_MS, seeded, slotKey, type DailyEntry, type DailySlot, type DailyStanding } from './daily';
+import { DAILY_GONE_MS, DAILY_WAVES, seeded, slotKey, type DailyResult, type DailySlot, type DailyStanding } from './daily';
 import { OPEN_PHASES, START, type GameDeps } from './games';
 import { cleanLook, cleanName, freeColor, freeName } from './people';
 import { PERSONAS, type Persona } from './personas';
@@ -89,7 +89,7 @@ export class Room {
       const { day, game } = deps.daily;
       // The numbers behind the rarity stay put for the day, so early and late players are scored alike.
       const tally = { get: () => new Map<string, number>(), add: (k: string, w: string) => deps.tally.add(k, w) };
-      this.play = { ...deps, rng: seeded(slotKey(deps.daily)), tally };
+      this.play = { ...deps, rng: seeded(slotKey(deps.daily)), tally, waves: DAILY_WAVES };
       this.daily = { day, game, state: 'loading', mine: null, of: 0, top: [] };
       this.chosen = game;
       this.bots = 0;
@@ -174,15 +174,16 @@ export class Room {
   }
 
   /** The score to write down, once: at the end, or with `closing` whatever they had when they went. */
-  takeDaily(closing = false): (DailyEntry & { key: string }) | null {
+  takeDaily(closing = false): (DailyResult & { key: string }) | null {
     const over = this.phase.name === 'finale';
     const seat = this.seats[0];
     if (!this.daily || this.counted || this.daily.mine || !seat || !(over || (closing && this.midGame() && (seat.score > 0 || this.phase.round > 1)))) return null;
     this.counted = true;
-    const wave = this.game?.view(seat.id, this.phase).blast?.run?.wave;
-    this.daily = { ...this.daily, mine: { score: seat.score, wave, place: null } };
+    const run = this.game?.view(seat.id, this.phase).blast?.run;
+    const got = { score: seat.score, wave: run?.wave, waves: run?.waves, stars: run?.stars };
+    this.daily = { ...this.daily, mine: { ...got, place: null } };
     this.touch();
-    return { key: seat.key, name: seat.name, look: seat.look, score: seat.score, wave };
+    return { key: seat.key, name: seat.name, look: seat.look, ...got, won: run?.state === 'won', ...(this.game?.feats?.(seat.id) ?? { words: 0, longest: 0 }) };
   }
 
   /* ---------- what people do ---------- */

@@ -41,7 +41,7 @@ export function LobbyMoreRow({
       )}
       <span className="min-w-0 flex-1 flex flex-col">
         <span className="font-neo-display text-sm font-bold uppercase tracking-wide text-neo-white">{label}</span>
-        {detail && <span className="text-xs font-bold text-neo-white/70">{detail}</span>}
+        {detail && <span className="text-xs max-[719px]:text-sm font-bold text-neo-white/70">{detail}</span>}
       </span>
       {trailing ?? <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-neo-white/60 rtl:-scale-x-100" />}
     </button>

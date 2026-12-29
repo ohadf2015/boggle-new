@@ -48,14 +48,6 @@ export const getLanguageFlag = (lang: Language): string => {
 };
 
 /**
- * Get the native name for a language
- */
-export const getLanguageName = (lang: Language, native = true): string => {
-  const config = LANGUAGE_CONFIG[lang];
-  return native ? config.nativeName : config.name;
-};
-
-/**
  * Languages currently available for gameplay
  * (subset of all defined languages)
  */

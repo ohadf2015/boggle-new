@@ -66,6 +66,8 @@ interface MpRoundOptIns {
    * a sibling subtree; this renders only the play surface (word pill + board).
    */
   mpChrome?: boolean;
+  /** Verdicts from a board that scores itself (no socket to bring them): the letters react to these. */
+  clientFeedback?: WordFeedback | null;
 }
 
 const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScreen({
@@ -137,6 +139,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
 
   // Live MP round chrome (opt-in)
   mpChrome = false,
+  clientFeedback,
 }) {
   // Mode-overlay state read directly from store — keeps parents from
   // re-rendering on irrelevant store updates (was previously prop-passed
@@ -668,7 +671,7 @@ const InGameScreen = memo<InGameScreenProps & MpRoundOptIns>(function InGameScre
     earthquakeState,
     playerScore: playerData.score,
     playerRank: playerData.rank,
-    currentFeedback,
+    currentFeedback: clientFeedback ?? currentFeedback,
     isTypingMode: keyboardInput.isTypingMode,
     typedWord: keyboardInput.typedWord,
     highlightedCells: keyboardInput.highlightedCells,

@@ -26,7 +26,7 @@ export function ReadyMeter({ seats, meId, className }: { seats: readonly LobbySe
             s.id === meId && !s.isReady && 'border-neo-lime text-neo-lime',
           )}
         >
-          {s.isReady ? <Check className="w-4 h-4" strokeWidth={3} /> : <span className="text-[11px] font-bold uppercase">{s.name.slice(0, 1)}</span>}
+          {s.isReady ? <Check className="w-4 h-4" strokeWidth={3} /> : <span className="text-[11px] max-[719px]:text-sm font-bold uppercase">{s.name.slice(0, 1)}</span>}
         </span>
       ))}
     </div>

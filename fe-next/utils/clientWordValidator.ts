@@ -9,7 +9,6 @@ import { verdictKey, type VerdictParams, type WordVerdictReason } from '@/lib/wo
 // Import normalization functions from shared module
 import {
   normalizeHebrewWord as _normalizeHebrewWord,
-  normalizeSpanishLetter as _normalizeSpanishLetter,
   normalizeSpanishWord as _normalizeSpanishWord,
   normalizeWord as _normalizeWord,
   getLanguageRegex as _getLanguageRegex,
@@ -19,10 +18,6 @@ import type { Language } from '@/shared/types/game';
 // Re-export for backwards compatibility with string language type
 export function normalizeHebrewWord(word: string): string {
   return _normalizeHebrewWord(word);
-}
-
-export function normalizeSpanishLetter(letter: string): string {
-  return _normalizeSpanishLetter(letter);
 }
 
 export function normalizeSpanishWord(word: string): string {

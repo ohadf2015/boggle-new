@@ -132,8 +132,8 @@ describe('teacher onboarding funnel — call sites stay wired', () => {
     expect(src).toContain('TEACHER_ONBOARDING_FUNNEL_EVENTS.assignmentCreated');
   });
 
-  it('the HQ join card fires student_joined on the first arrival', () => {
-    const src = readSrc('components/teacher/hq/GetStudentsInCard.tsx');
+  it('the Teacher Home join goal fires student_joined on the first arrival', () => {
+    const src = readSrc('components/teacher/home/HomeJoinGoal.tsx');
     expect(src).toContain('TEACHER_ONBOARDING_FUNNEL_EVENTS.studentJoined');
   });
 
@@ -156,7 +156,7 @@ describe('teacher onboarding funnel — plan slice cannot regress to a hasPro te
   const clientSteps = [
     'components/teacher/setup/ClassSetupCreate.tsx',
     'components/teacher/assignments/AssignmentCreator.tsx',
-    'components/teacher/hq/GetStudentsInCard.tsx',
+    'components/teacher/home/HomeJoinGoal.tsx',
   ];
 
   it('the three client steps the re-invite hits call teacherFunnelPlan with loading', () => {

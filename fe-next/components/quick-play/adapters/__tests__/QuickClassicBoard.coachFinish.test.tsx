@@ -6,11 +6,17 @@
  * median leave was 6.5s, before the hint. Non-coach classic completes 97%
  * of rounds because the clock ends them.
  */
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { useRoundHint } from '@/components/game/roundHint';
 import { QuickClassicBoard } from '../QuickClassicBoard';
 import type { QuickRoundConfig } from '../../types';
+
+const trackGameEnd = vi.fn();
+vi.mock('@/utils/growthTracking', async (orig) => ({
+  ...(await orig<typeof import('@/utils/growthTracking')>()),
+  trackGameEnd: (...a: unknown[]) => trackGameEnd(...a),
+}));
 
 const coreOptions: Array<{ onWordAccepted?: (e: unknown) => void; settings?: { coachHoldCapSec?: number } }> = [];
 const boardProps: Array<{ coachHintPath?: Array<{ row: number; col: number }> }> = [];
@@ -64,6 +70,7 @@ describe('QuickClassicBoard — coached first round can finish', () => {
   beforeEach(() => {
     coreOptions.length = 0;
     boardProps.length = 0;
+    trackGameEnd.mockClear();
   });
 
   it('names the planted word on the first paint, not after the player has left', () => {
@@ -102,5 +109,32 @@ describe('QuickClassicBoard — coached first round can finish', () => {
   it('does not hold the coach clock (a frozen 0:45 is why first-timers leave)', () => {
     render(<QuickClassicBoard config={config} onDone={vi.fn()} onQuit={vi.fn()} />);
     expect(coreOptions[0].settings?.coachHoldCapSec).toBe(0);
+  });
+
+  it('reports the coached round as a finished game, so the first game is counted', () => {
+    render(<QuickClassicBoard config={config} onDone={vi.fn()} onQuit={vi.fn()} />);
+    coreOptions[0].onWordAccepted?.({ word: 'cat', points: 3, multiplier: 1, validCount: 1 });
+    expect(trackGameEnd).toHaveBeenCalledTimes(1);
+    expect(trackGameEnd).toHaveBeenCalledWith('singleplayer', 3, 1, true, expect.any(Number), expect.objectContaining({ subMode: 'challenge', isWinner: true }));
+  });
+
+  it('reports an uncoached first round that ends on the named word', () => {
+    render(<QuickClassicBoard config={{ ...config, coach: false }} onDone={vi.fn()} onQuit={vi.fn()} />);
+    coreOptions[0].onWordAccepted?.({ word: 'cat', points: 3, multiplier: 1, validCount: 1 });
+    expect(trackGameEnd).toHaveBeenCalledTimes(1);
+    expect(trackGameEnd.mock.calls[0].slice(0, 4)).toEqual(['singleplayer', 3, 1, true]);
+  });
+
+  it('does not count a coached round that ended by itself with no word', () => {
+    vi.useFakeTimers();
+    try {
+      const onDone = vi.fn();
+      render(<QuickClassicBoard config={config} onDone={onDone} onQuit={vi.fn()} />);
+      act(() => { vi.advanceTimersByTime(60_000); });
+      expect(onDone).toHaveBeenCalledTimes(1);
+      expect(trackGameEnd).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -20,7 +20,7 @@
 
 'use client';
 
-import React, { createContext, useContext, useEffect, useRef, ReactNode, useCallback, useMemo } from 'react';
+import React, { createContext, useRef, ReactNode, useCallback, useMemo } from 'react';
 import logger from '@/utils/logger';
 
 // ==========================================
@@ -166,81 +166,6 @@ export function SocketEventBusProvider({ children }: SocketEventBusProviderProps
       {children}
     </SocketEventBusContext.Provider>
   );
-}
-
-// ==========================================
-// Custom Hook to Consume Context
-// ==========================================
-
-/**
- * Access the socket event bus
- *
- * @throws Error if used outside of SocketEventBusProvider
- * @returns Event bus methods
- *
- * @example
- * ```tsx
- * function MyComponent() {
- *   const { emit } = useSocketEventBus();
- *
- *   // Emit an event
- *   emit('gameStarted', { gameCode: 'ABC123' });
- * }
- * ```
- */
-export function useSocketEventBus(): SocketEventBusContextValue {
-  const context = useContext(SocketEventBusContext);
-
-  if (!context) {
-    throw new Error(
-      'useSocketEventBus must be used within a SocketEventBusProvider. ' +
-      'Make sure your component is wrapped in <SocketEventBusProvider>.'
-    );
-  }
-
-  return context;
-}
-
-// ==========================================
-// Custom Hook for Event Subscriptions
-// ==========================================
-
-/**
- * Subscribe to a socket event with automatic cleanup
- *
- * This hook automatically unsubscribes when the component unmounts
- * or when dependencies change.
- *
- * @param eventName - Name of the event to listen for
- * @param handler - Function to call when event is emitted
- * @param deps - Dependency array (like useEffect)
- *
- * @example
- * ```tsx
- * function MyComponent() {
- *   const username = useUsername(); // from @/hooks/gameState/store
- *
- *   useSocketEvent('wordAccepted', (data) => {
- *     console.log('Word accepted:', data.word);
- *     // Handle word accepted event
- *   }, [username]);
- *
- *   return <div>Game Component</div>;
- * }
- * ```
- */
-export function useSocketEvent<T = any>(
-  eventName: string,
-  handler: EventHandler<T>,
-  deps: React.DependencyList = []
-): void {
-  const { on } = useSocketEventBus();
-
-  useEffect(() => {
-    const unsubscribe = on<T>(eventName, handler);
-    return unsubscribe;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventName, on, ...deps]);
 }
 
 // ==========================================

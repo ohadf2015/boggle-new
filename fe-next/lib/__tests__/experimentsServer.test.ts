@@ -16,10 +16,7 @@ vi.mock('../posthog', () => ({
   getPostHogServer: () => mockGetPostHogServer(),
 }));
 
-import {
-  getServerExperimentVariant,
-  getServerExperimentVariants,
-} from '../experimentsServer';
+import { getServerExperimentVariant } from '../experimentsServer';
 import { EXPERIMENTS } from '../experiments';
 
 describe('getServerExperimentVariant', () => {
@@ -75,40 +72,3 @@ describe('getServerExperimentVariant', () => {
   });
 });
 
-describe('getServerExperimentVariants', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it('returns a record of variant assignments for the requested keys', async () => {
-    mockGetFeatureFlag
-      .mockResolvedValueOnce('value-prop')
-      .mockResolvedValueOnce('score-first');
-
-    const result = await getServerExperimentVariants(
-      ['signup-prompt-cta-copy', 'boost-picker-order'] as const,
-      'user-7',
-    );
-
-    expect(result).toEqual({
-      'signup-prompt-cta-copy': 'value-prop',
-      'boost-picker-order': 'score-first',
-    });
-  });
-
-  it('falls back per-key — one bad flag does not poison others', async () => {
-    mockGetFeatureFlag
-      .mockResolvedValueOnce('urgency')
-      .mockRejectedValueOnce(new Error('boom'));
-
-    const result = await getServerExperimentVariants(
-      ['signup-prompt-cta-copy', 'boost-picker-order'] as const,
-      'user-7',
-    );
-
-    expect(result['signup-prompt-cta-copy']).toBe('urgency');
-    expect(result['boost-picker-order']).toBe(
-      EXPERIMENTS['boost-picker-order'].default,
-    );
-  });
-});

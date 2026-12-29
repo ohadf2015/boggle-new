@@ -29,12 +29,6 @@ export function inviteStartTarget({ locale, classroomId, packKey }: { locale: st
   };
 }
 
-export function safeReturnTo(raw: string | null | undefined, locale: string): string | null {
-  if (!raw || !raw.startsWith(`/${locale}/`)) return null;
-  if (raw.includes('\\') || raw.includes('..') || raw.includes('//')) return null;
-  return raw;
-}
-
 export function libraryHref(locale: string, classroomId: string | null | undefined): string {
   const lobby = teacherHostHref(locale, classroomId ? { classroomId } : {});
   const params = new URLSearchParams();

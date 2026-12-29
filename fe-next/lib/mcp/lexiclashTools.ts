@@ -3,7 +3,7 @@
  * personal data — everything here is already public on the site.
  */
 
-import { DAILY_MODES, dailyModeHref, type DailyModeId } from '@/lib/dailyModes';
+import { dailyModesFor, dailyModeHref, type DailyModeId } from '@/lib/dailyModes';
 import { getPuzzleNumber } from '@/utils/dailyChallenge/dateUtils';
 import { getRotatedTodayWord, type Locale as WordLocale } from '@/app/[locale]/word-of-the-day/content';
 import { getHowToPlayContent } from '@/app/[locale]/how-to-play/content';
@@ -49,9 +49,9 @@ export function dailyChallengeInfo(localeInput: unknown, now: Date = new Date())
     resetsInSeconds: secondsUntilUtcMidnight(now),
     locale,
     url: abs(`/${locale}/daily`),
-    modes: DAILY_MODES.map((mode) => ({
+    modes: dailyModesFor(locale).map((mode) => ({
       id: mode.id,
-      name: DAILY_MODE_NAMES[mode.id],
+      name: mode.game ? 'Blast 3D' : DAILY_MODE_NAMES[mode.id],
       url: abs(dailyModeHref(mode, locale)),
       timed: mode.timed,
       optional: Boolean(mode.optional),

@@ -28,5 +28,3 @@ export const EDU_EVENTS = {
   classWaitShown: 'edu_class_wait_shown',
   classWaitGameFound: 'edu_class_wait_game_found',
 } as const;
-
-export type EduEventName = (typeof EDU_EVENTS)[keyof typeof EDU_EVENTS];

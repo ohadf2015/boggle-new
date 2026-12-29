@@ -8,11 +8,7 @@
  * 4. Track long-term improvement across sessions
  */
 
-import {
-  getJsonFromLocalStorage,
-  saveJsonToLocalStorage,
-  removeFromLocalStorage,
-} from '@/utils/storageHelpers';
+import { getJsonFromLocalStorage, saveJsonToLocalStorage } from '@/utils/storageHelpers';
 
 const STORAGE_KEY = 'lexiclash_training_progress';
 
@@ -324,24 +320,6 @@ export function getSkillSummary(): {
       cornersExplored: skills.cornersVisited.length,
     },
   };
-}
-
-/**
- * Reset training progress (for testing or "restart tutorial")
- */
-export function resetTrainingProgress(): void {
-  removeFromLocalStorage(STORAGE_KEY);
-}
-
-/**
- * Reset session skills (start fresh for a new training game)
- * Preserves overall progress but resets per-game tracking
- */
-export function resetSessionSkills(): void {
-  const progress = getTrainingProgress();
-  // Keep aggregated stats but could reset per-session counters if needed
-  // For now, we accumulate across sessions for long-term tracking
-  saveTrainingProgress(progress);
 }
 
 // ============================================

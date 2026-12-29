@@ -10,7 +10,9 @@ import { trackGrowthEvent } from '@/utils/growthTracking';
 import { cn } from '@/lib/utils';
 import {
   DAILY_MODES,
+  dailyModeEvent,
   dailyModeHref,
+  dailyModesFor,
   dailyResultsModeDef,
   pickUnplayedModes,
   playStateFromToday,
@@ -305,7 +307,7 @@ export function NextQuestCta({
     );
   }
 
-  const mode = DAILY_MODES.find((candidate) => candidate.id === nextId);
+  const mode = dailyModesFor(currentLanguage).find((candidate) => candidate.id === nextId);
   if (!mode) return null;
 
   const accent = ACCENTS[mode.accent];
@@ -328,7 +330,7 @@ export function NextQuestCta({
       onClick={() => {
         markDailyHandoff(mode.id);
         trackGrowthEvent('cross_promo_click', {
-          target: mode.id,
+          target: dailyModeEvent(mode),
           source,
           placement: 'next_quest_cta',
           language: currentLanguage,

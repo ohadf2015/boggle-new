@@ -160,26 +160,6 @@ export function calculateTrend(): PerformanceTrend {
 }
 
 /**
- * Get a fun milestone label based on performance
- */
-export function getMilestoneLabel(score: number, previousBest: number, gameNumber: number): string | null {
-  // First game
-  if (gameNumber === 1) return '🐣 First Steps!';
-
-  // Personal best
-  if (score > previousBest && previousBest > 0) return '🏆 New Personal Best!';
-
-  // Score milestones
-  if (score >= 200) return '🌟 Superstar!';
-  if (score >= 150) return '🚀 On Fire!';
-  if (score >= 100) return '💪 Word Warrior';
-  if (score >= 75) return '🧠 Big Brain Time';
-  if (score >= 50) return '👍 Getting Better!';
-
-  return null;
-}
-
-/**
  * Get a funny trend message
  */
 export function getTrendMessage(trend: PerformanceTrend): string {

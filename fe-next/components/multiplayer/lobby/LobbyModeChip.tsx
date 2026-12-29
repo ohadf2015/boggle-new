@@ -20,7 +20,7 @@ export function LobbyModeChip({ mode, t, className }: { mode: GameModeOption; t:
       data-testid="lobby-mode-chip"
       className={cn(
         'inline-flex items-center gap-1.5 max-w-full rounded-full border-2 bg-neo-navy px-3 py-1 shadow-hard-sm',
-        'font-neo-display text-xs font-bold uppercase tracking-wider truncate',
+        'font-neo-display text-xs max-[719px]:text-sm font-bold uppercase tracking-wider truncate',
         TEXT[color] ?? TEXT.cyan,
         className,
       )}
