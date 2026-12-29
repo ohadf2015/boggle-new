@@ -3,11 +3,11 @@
 import React, { useEffect, useMemo, useRef, ReactNode } from 'react';
 import { setSentryUser, clearSentryUser } from '@/utils/sentry';
 import { syncAuthAnalyticsTransition } from '@/utils/authAnalytics';
-import { consumePendingSignupCompletion, consumeSignupSource, isRecentAccount, maybeTrackSignupCompleted, setAnalyticsIdentity } from '@/utils/growthTracking';
+import { consumePendingSignupCompletion, consumeSignupSource, isRecentAccount, isSignupCounted, maybeTrackSignupCompleted, setAnalyticsIdentity } from '@/utils/growthTracking';
 import { consumeShownSurface, resolveSignupSource } from '@/lib/auth/signupSurface';
 import { markAuthProviderMounted } from '@/lib/auth/authProviderMounted';
 import { persistProfileAttribution } from '@/utils/profileAttribution';
-import { emailSignupNeedsCatchup, metaString } from '@/lib/auth/signupAttributionApply';
+import { emailSignupNeedsCatchup, metaString, signupMethod } from '@/lib/auth/signupAttributionApply';
 import { markFreshSignup } from '@/lib/retention/accountFirstGame';
 import { shouldCountSignupTransition } from './auth/signupCountability';
 import type { AuthContextValue } from './auth/authTypes';
@@ -169,21 +169,22 @@ export function AuthProvider({ children }: AuthProviderProps): React.ReactElemen
         // not recent and/or already counted, so no spurious signup is emitted.
         // An anonymous classroom account is hours or days old when the student
         // links Google. That link is the signup; the dedupe still fires once.
-        if (recent || fromAnonymous) {
+        const newSignup =
+          (recent || fromAnonymous) &&
           maybeTrackSignupCompleted({
             userId: user.id,
             createdAt: user.created_at,
             source,
             recentWindowMs: fromAnonymous ? Number.MAX_SAFE_INTEGER : undefined,
-          });
-        }
+          }) &&
+          isSignupCounted(user.id);
         consumePendingSignupCompletion();
         // t_a80f937b / t_9eb9ad5f: persist first-touch + surface. Email confirms
         // older than the 1h client window still POST when this signup stashed
         // signup_surface in user_metadata — the server emits growth:signup_completed
         // once and ignores old accounts that never stashed it.
         if (recent || fromAnonymous || emailSignupNeedsCatchup(user)) {
-          void persistProfileAttribution(source, { metadata: meta });
+          void persistProfileAttribution(source, { metadata: meta, newSignup: newSignup ? { method: signupMethod(user) } : null });
         }
         if (recent || fromAnonymous) {
           // Arm the once-per-account first-game goal. Never blocks auth.

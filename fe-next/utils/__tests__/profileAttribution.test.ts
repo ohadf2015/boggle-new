@@ -120,4 +120,43 @@ describe('persistProfileAttribution', () => {
     expect(capture).toHaveBeenCalledTimes(1);
     delete (window as unknown as { gr?: unknown }).gr;
   });
+
+  describe('a signup this browser has just counted', () => {
+    const capture = vi.fn();
+    const newSignup = { method: 'google' } as const;
+    beforeEach(() => {
+      capture.mockReset();
+      vi.stubGlobal('location', { pathname: '/es/friends', hostname: 'www.lexiclash.live', search: '' });
+      (window as unknown as { gr?: unknown }).gr = { capture };
+    });
+    afterEach(() => { delete (window as unknown as { gr?: unknown }).gr; });
+
+    it('is sent before the page can reload, also with no stored visitor id, and never names the account', async () => {
+      fetchMock.mockReturnValue(new Promise(() => {}));
+      void persistProfileAttribution('header_or_menu', { newSignup, metadata: { email: 'a@b.co', sub: 'user-1' } });
+      expect(capture).toHaveBeenCalledTimes(1);
+      expect(capture).toHaveBeenCalledWith('growth:signup_completed', { source: 'header_or_menu', surface: 'header_or_menu', method: 'google', page: '/es/friends' });
+    });
+
+    it('tells our server no visitor id when none is stored', async () => {
+      fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true }) });
+      await persistProfileAttribution('header_or_menu', { newSignup });
+      expect(JSON.parse(fetchMock.mock.calls[0][1].body).gr_distinct_id).toBeNull();
+    });
+
+    it('is sent once when the server also answers', async () => {
+      const id = 'mi7x2k3a-8f3k2l9q0zp1';
+      localStorage.setItem('gr_did', id);
+      fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true, signup: { source: 'x', surface: 'x', method: 'google', gr_distinct_id: id } }) });
+      await persistProfileAttribution('header_or_menu', { newSignup });
+      expect(capture).toHaveBeenCalledTimes(1);
+    });
+
+    it('is left to the browser that signed up when the confirm link opens in another one', async () => {
+      localStorage.setItem('gr_did', 'mi7x2k3a-otherbrowser');
+      fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true }) });
+      await persistProfileAttribution('header_or_menu', { newSignup, metadata: { gr_distinct_id: 'mi7x2k3a-8f3k2l9q0zp1' } });
+      expect(capture).not.toHaveBeenCalled();
+    });
+  });
 });
