@@ -1,6 +1,5 @@
 import type { Language } from '@/lib/supabase/education/types';
 import { isGradeBand, type GradeBand } from '@/lib/education/library';
-import type { EduMascotPose } from '@/lib/education/mascotArt';
 import { isPackLanguage, seasonThemeFor, themedPackCode, type PackTheme } from '@/lib/education/themedPacks';
 import {
   sessionHostHref,
@@ -81,10 +80,4 @@ export function homeCoachCue({ nowMs, lastPlayedMs, everPlayed = false, rail }: 
   if (lastPlayedMs === null && !everPlayed) return { key: 'eduShell.home.cue.first', session };
   if (lastPlayedMs !== null && sameDay(lastPlayedMs, nowMs)) return { key: 'eduShell.home.cue.closeOut', session };
   return { key: `eduShell.home.cue.season.${seasonThemeFor(new Date(nowMs))}`, session };
-}
-
-export function weekMascotPose(summary: { gamesPlayed: number; lastPlayedAt: Record<string, string> } | null): EduMascotPose {
-  if (!summary) return 'empty';
-  if (summary.gamesPlayed > 0) return 'success';
-  return Object.keys(summary.lastPlayedAt).length > 0 ? 'tip' : 'empty';
 }

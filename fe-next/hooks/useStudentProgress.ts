@@ -6,14 +6,11 @@ import { useMounted } from '@/hooks/useMounted';
 import {
   getStudentProgress,
   getStudentAssignedLessons,
-  getClassProgress,
   type StudentLessonProgress,
   type LessonAssignment,
   type VocabularyLesson,
 } from '@/lib/supabase/education';
 import logger from '@/utils/logger';
-
-export { useLessonStats, type UseLessonStatsReturn } from './useLessonStats';
 
 // Student lesson with status
 export interface StudentLesson {
@@ -189,91 +186,6 @@ export function useStudentProgress(lessonId?: string): UseStudentProgressReturn 
       });
     }
   }, [isAuthenticated, fetchProgress]);
-
-  return {
-    ...state,
-    refresh,
-  };
-}
-
-// =============================================
-// CLASS PROGRESS HOOK (FOR TEACHERS)
-// =============================================
-
-interface UseClassProgressState {
-  progress: StudentLessonProgress[];
-  isLoading: boolean;
-  error: string | null;
-}
-
-interface UseClassProgressActions {
-  refresh: () => Promise<void>;
-}
-
-export type UseClassProgressReturn = UseClassProgressState & UseClassProgressActions;
-
-/**
- * Hook for viewing progress of all students in a classroom for a specific lesson
- *
- * Provides:
- * - List of progress records for all students in classroom
- * - Automatic refresh on mount
- */
-export function useClassProgress(
-  classroomId: string | undefined,
-  lessonId: string
-): UseClassProgressReturn {
-  const isMounted = useMounted();
-
-  const [state, setState] = useState<UseClassProgressState>({
-    progress: [],
-    isLoading: true,
-    error: null,
-  });
-
-  // Fetch class progress
-  const fetchProgress = useCallback(async () => {
-    if (!classroomId) {
-      setState({
-        progress: [],
-        isLoading: false,
-        error: null,
-      });
-      return;
-    }
-
-    try {
-      const { data, error } = await getClassProgress(classroomId, lessonId);
-
-      if (isMounted.current) {
-        setState({
-          progress: data,
-          isLoading: false,
-          error: error ? error.message : null,
-        });
-      }
-    } catch (err) {
-      logger.error('Error fetching class progress:', err);
-      if (isMounted.current) {
-        setState(prev => ({
-          ...prev,
-          isLoading: false,
-          error: 'Failed to load class progress',
-        }));
-      }
-    }
-  }, [classroomId, lessonId, isMounted]);
-
-  // Refresh progress
-  const refresh = useCallback(async () => {
-    setState(prev => ({ ...prev, isLoading: true }));
-    await fetchProgress();
-  }, [fetchProgress]);
-
-  // Initial fetch
-  useEffect(() => {
-    fetchProgress();
-  }, [fetchProgress]);
 
   return {
     ...state,

@@ -13,18 +13,6 @@ import type { TeacherProSubSnapshot } from '@/lib/education/teacherProChurnWatch
 import { DUNNING_SENT_EVENT_TYPES, dunningDayFromEventType } from '@/lib/education/dunningEscalation';
 import logger from '@/utils/logger';
 
-/**
- * Dunning for Teacher Pro, day-1 only.
- *
- * The initial payment-failed note fires from the Polar webhook
- * (`subscription.past_due`, or `subscription.updated` whose status is past_due)
- * and from the churn-watch sweep when that webhook was missed.
- *
- * Day-5 escalation is NOT sent here. That template always says access pauses
- * in 2 days, which is false on a catch-up day, and it would double-email the
- * one-click card-update note owned by /api/cron/teacher-pro-dunning.
- */
-export const DEDUPE_WINDOW_MS = 72 * 60 * 60 * 1000;
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const EVENT_DAY1 = 'teacher_payment_failed_email';

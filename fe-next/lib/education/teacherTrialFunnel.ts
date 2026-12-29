@@ -48,10 +48,6 @@ export const TEACHER_TRIAL_FUNNEL_STEPS = [
   TEACHER_SUBSCRIPTION_ACTIVE_EVENT,
 ] as const;
 
-export type TeacherTrialFunnelStep =
-  | (typeof TEACHER_TRIAL_FUNNEL_STEPS)[number]
-  | typeof CHECKOUT_STARTED_EVENT;
-
 export interface TeacherTrialFunnelWrite {
   userId: string;
   eventType: string;

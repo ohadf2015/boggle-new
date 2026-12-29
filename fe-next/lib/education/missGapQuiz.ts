@@ -24,7 +24,6 @@ export const MISS_GAP_MAX_ROUNDS = 8;
 const SECONDS_BY_KIND = { meaning: 20, spelling: 15, spell: 25 } as const;
 
 const DECOY_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const VOWELS = 'aeiou';
 const VOWEL_SWAP: Record<string, string> = {
   a: 'e', e: 'a', i: 'e', o: 'u', u: 'o',
 };

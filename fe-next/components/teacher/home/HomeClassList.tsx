@@ -9,7 +9,7 @@ import AvatarLite from '@/components/AvatarLite';
 import { teacherHostHref } from '@/lib/education/teacherHostHref';
 import { ClassStreakLine } from '@/components/teacher/hq/ClassStreakLine';
 import { HqProjectorSheet } from '@/components/teacher/hq/HqProjectorSheet';
-import type { HqClassroom } from '@/components/teacher/hq/GetStudentsInCard';
+import type { HqClassroom } from '@/components/teacher/hq/hqClassroom';
 import { OUTLINE_BUTTON, PANEL, QUIET_LINK, SKELETON } from './homeStyles';
 import { teacherResultsHref } from '@/lib/education/teacherResultsHref';
 

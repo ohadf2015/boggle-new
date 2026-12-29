@@ -41,7 +41,7 @@ import { NB_SECONDARY, type NbColor } from './nb/nbStyles';
 const CARD_COLORS = ['pink', 'cyan', 'yellow', 'purple', 'orange'] as const satisfies readonly NbColor[];
 import { ClassroomCardActivity } from './hq/ClassroomCardActivity';
 import { HqProjectorSheet } from './hq/HqProjectorSheet';
-import type { HqClassroom } from './hq/GetStudentsInCard';
+import type { HqClassroom } from './hq/hqClassroom';
 import { CLASS_GRID_QUERIES, classesPerView } from './hq/classPaging';
 import { ClassroomFormDialog } from './ClassroomFormDialog';
 import { stagger } from './teacherDashboardTabs';

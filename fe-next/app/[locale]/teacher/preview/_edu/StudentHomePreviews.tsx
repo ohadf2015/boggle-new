@@ -53,8 +53,6 @@ const VARIANTS = {
   noclass: { lessons: [], review: 0, done: false, live: false, classroom: false },
 } as const;
 
-export const STUDENT_HOME_VARIANTS = Object.keys(VARIANTS);
-
 /** `?state=edu-student-home&v=live|practice|done|noclass`. */
 export function StudentHomePreview({ v }: { v?: string }) {
   const f = VARIANTS[(v as keyof typeof VARIANTS) ?? 'practice'] ?? VARIANTS.practice;

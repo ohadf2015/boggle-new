@@ -55,8 +55,6 @@ export type LocaleContent = {
   seeEducationHubLabel: string;
 };
 
-export const EDUCATION_LOCALES = ['en', 'he', 'sv', 'ja', 'es', 'ru'] as const;
-export type EducationLocale = (typeof EDUCATION_LOCALES)[number];
 
 // EN-only landing (2026-08-21): demand evidence is a US teacher who wrote
 // "site word builder" on the education-access application — a misspelling of

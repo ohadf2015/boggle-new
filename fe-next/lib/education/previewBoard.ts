@@ -14,7 +14,6 @@
 
 import { normalizeWord } from '@/shared/utils/wordNormalization';
 import { JAPANESE_HIRAGANA_POOL } from '@/shared/constants/japaneseLetters';
-import type { VocabularyWord } from '@/lib/supabase/education/types';
 
 export type PreviewBoardSize = 'small' | 'medium' | 'large';
 
@@ -62,9 +61,6 @@ export interface PreviewBoardResult {
   seed: number;
 }
 
-// Same bounds as hooks/wordIntegrationLogic.ts (the canIntegrate source).
-const INTEGRATION_MIN_LENGTH = 3;
-const INTEGRATION_MAX_LENGTH = 12;
 
 const DIRECTIONS: readonly [number, number][] = [
   [-1, -1], [-1, 0], [-1, 1],
@@ -329,48 +325,4 @@ export function generatePreviewBoard({
     skipped,
     seed,
   };
-}
-
-// ---------------------------------------------------------------------------
-// Lesson-word triage (canIntegrate is stored, its reason is not)
-// ---------------------------------------------------------------------------
-
-export interface LessonWordTriage {
-  /** Words the teacher marked integrable, de-duplicated (first spelling wins). */
-  integrable: string[];
-  /** Non-integrable words with the most likely reason, in lesson order. */
-  skipped: PreviewSkippedWord[];
-}
-
-/**
- * Re-derives, from the same bounds the integration check uses, why a stored
- * `canIntegrate: false` word was rejected — the lesson only stores the flag.
- */
-export function classifyLessonWords(
-  words: Pick<VocabularyWord, 'word' | 'canIntegrate'>[]
-): LessonWordTriage {
-  const integrable: string[] = [];
-  const skipped: PreviewSkippedWord[] = [];
-  const seen = new Set<string>();
-
-  for (const { word, canIntegrate } of words) {
-    const trimmed = (word ?? '').trim();
-    if (canIntegrate) {
-      const key = trimmed.toLowerCase();
-      if (trimmed && !seen.has(key)) {
-        seen.add(key);
-        integrable.push(trimmed);
-      }
-      continue;
-    }
-    let reason: PreviewSkipReason;
-    if (!trimmed) reason = 'empty';
-    else if (/[\s\-–—]/.test(trimmed)) reason = 'multiWord';
-    else if (trimmed.length < INTEGRATION_MIN_LENGTH) reason = 'tooShort';
-    else if (trimmed.length > INTEGRATION_MAX_LENGTH) reason = 'tooLong';
-    else reason = 'notInDictionary';
-    skipped.push({ word: trimmed || word, reason });
-  }
-
-  return { integrable, skipped };
 }

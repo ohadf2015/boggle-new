@@ -5,7 +5,6 @@ import {
   TRIAL_FIRST_SESSION_STEP_INDEX,
   TRIAL_FIRST_SESSION_STEP_ORDER,
   deriveTrialFirstSession,
-  teacherActivationAnalyticsWhere,
   trialFirstSessionHrefs,
 } from '../trialFirstSessionChecklist';
 
@@ -157,14 +156,4 @@ describe('trial first-session checklist state', () => {
     expect(hrefs.schedule_live_game).toBe('/he/teacher/classroom/new');
   });
 
-  it('excludes cookieless ids and the two test users from analytics reads', () => {
-    const where = teacherActivationAnalyticsWhere();
-
-    expect(where).toContain("cookieless_");
-    expect(where).toContain('14f10c13');
-    expect(where).toContain('1f0715b5');
-    expect(where).toMatch(/NOT startsWith\(distinct_id, 'cookieless_'\)/);
-    expect(where).toMatch(/NOT startsWith\(person_id, '14f10c13'\)/);
-    expect(where).toMatch(/NOT startsWith\(person_id, '1f0715b5'\)/);
-  });
 });

@@ -35,7 +35,6 @@ import {
 } from './missGapAsyncAssignment';
 
 export const MISS_GAP_GRADE_PASSBACK_PATH = '/education/miss-gap-grade-passback';
-export const MISS_GAP_GRADE_PASSBACK_API_PATH = '/api/classroom-addon/grade-passback';
 
 /** Fixed denominator for miss-gap homework (completion grade, not quiz accuracy). */
 export const MISS_GAP_MAX_POINTS = 100;
@@ -383,24 +382,6 @@ export function buildMissGapGradePassback(body: unknown): MissGapGradePassbackRe
     foils: ['Kahoot Marketplace grade passback'],
     instructions:
       'On homework complete, show gradeReceiptUrl to the student. attachment.maxPoints enables Classroom Grade sync; studentSubmission is the body+updateMask for studentSubmissions.patch when classroom.addons.teacher is enabled. Never include student names. Stream assign stays Phase-1 share dialog.',
-  };
-}
-
-export function missGapGradePassbackMarketplaceSlice(): Record<string, unknown> {
-  return {
-    name: 'LexiClash miss-gap grade passback',
-    foils: ['Kahoot Marketplace grade passback'],
-    extends: ['#970', '#975'],
-    maxPoints: MISS_GAP_MAX_POINTS,
-    latePoints: MISS_GAP_LATE_POINTS,
-    student_names: false,
-    roster_scopes: false,
-    oauth_required_for_grade_sync: true,
-    api: `${CLASS_GAP_ORIGIN}${MISS_GAP_GRADE_PASSBACK_API_PATH}`,
-    studentViewUriTemplate: `${CLASS_GAP_ORIGIN}/{locale}${MISS_GAP_GRADE_PASSBACK_PATH}`,
-    frame_ancestors: [...GRADE_PASSBACK_FRAME_ANCESTORS],
-    notes:
-      'Completion grade for #975 async miss-gap homework. Patch path deferred until classroom.addons.teacher; receipt + attachment shape ship today.',
   };
 }
 

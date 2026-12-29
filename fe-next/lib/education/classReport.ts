@@ -84,21 +84,6 @@ export interface ClassReportGrid {
   symbolFor: (state: CellState) => string;
 }
 
-export interface TrendPoint {
-  gameCode: string;
-  playedAt: string;
-  missPct: number;
-}
-
-export interface WordTrend {
-  word: string;
-  key: string;
-  /** Oldest game first, so a sparkline reads left to right. */
-  points: TrendPoint[];
-  /** Last miss % minus first. Negative means the class improved. */
-  delta: number;
-}
-
 /** What to drill with a student, or why not to drill at all. */
 export type PracticeKey = 'flashcard' | 'spelling' | 'none' | 'absent';
 
@@ -226,61 +211,6 @@ export function buildClassReportGrid(game: RecentClassroomGame): ClassReportGrid
     mayIncludeUnaskedWords: isQuiz,
     symbolFor: (state: CellState) => CELL_SYMBOL[state],
   };
-}
-
-// ============================================
-// TRENDS
-// ============================================
-
-/**
- * Miss % per word across the classroom's recent games.
- *
- * Games arrive newest-first and may cover different lessons, so points are
- * re-sorted oldest-first and a word is only charted where at least two games
- * contain it. Series are keyed on the normalized word: a lesson edited between
- * games can change a word's display form without changing the word.
- */
-export function buildWordTrends(games: RecentClassroomGame[]): WordTrend[] {
-  if (games.length < 2) return [];
-
-  const chronological = [...games].sort((a, b) => a.playedAt.localeCompare(b.playedAt));
-  const series = new Map<string, { word: string; points: TrendPoint[] }>();
-
-  for (const game of chronological) {
-    for (const entry of game.missedWords) {
-      const key = normalizeForStorage(entry.word);
-      const existing = series.get(key);
-      const point: TrendPoint = {
-        gameCode: game.gameCode,
-        playedAt: game.playedAt,
-        missPct: entry.pct,
-      };
-      if (existing) {
-        existing.points.push(point);
-        // Keep the newest game's spelling — that is the lesson as it stands.
-        existing.word = entry.word;
-      } else {
-        series.set(key, { word: entry.word, points: [point] });
-      }
-    }
-  }
-
-  const trends: WordTrend[] = [];
-  for (const [key, { word, points }] of series) {
-    if (points.length < 2) continue;
-    trends.push({
-      word,
-      key,
-      points,
-      delta: points[points.length - 1].missPct - points[0].missPct,
-    });
-  }
-
-  trends.sort((a, b) => {
-    const latest = b.points[b.points.length - 1].missPct - a.points[a.points.length - 1].missPct;
-    return latest || a.word.localeCompare(b.word);
-  });
-  return trends;
 }
 
 // ============================================

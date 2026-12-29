@@ -27,35 +27,6 @@ export function shouldLoadLessonData(search: string, pathname?: string | null): 
 
 
 /**
- * The `lessonGameData` sessionStorage payload, as written by ClassroomGameLobby
- * and read back by useMultiplayerSession.
- */
-export interface LessonGameData {
-  lessonId: string;
-  lessonName: string;
-  vocabularyWords: string[];
-  language?: string;
-  gameMode?: string;
-  targetWord?: string;
-  /** Team battle: free-for-all or teams, with the teacher's team count. */
-  playStyle?: 'ffa' | 'teams';
-  teamCount?: number;
-  /** SPED-friendly accommodations (ride the startGame payload server-side). */
-  accessibility?: {
-    largeText?: boolean;
-    audioCues?: boolean;
-    participationPoints?: boolean;
-  };
-  templateSettings?: {
-    timerSeconds: number;
-    difficulty: string;
-    minWordLength: number;
-    allowLateJoin: boolean;
-  } | null;
-}
-
-
-/**
  * teacherName on createClassroomGame is UsernameSchema (no `@`, max 30).
  * Magic-link teachers fall back to email; OAuth names can be longer than 30.
  * Either one is `Invalid payload` server-side and looks like a dead CREATE ROOM.

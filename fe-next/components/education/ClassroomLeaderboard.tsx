@@ -178,10 +178,6 @@ const LeaderboardEntryRow = memo<LeaderboardEntryRowProps>(
 LeaderboardEntryRow.displayName = 'LeaderboardEntryRow';
 
 // ============================================
-// MAIN COMPONENT
-// ============================================
-
-// ============================================
 // SEPARATOR ROW (for top3 mode gap)
 // ============================================
 

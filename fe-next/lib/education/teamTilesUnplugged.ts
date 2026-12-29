@@ -14,8 +14,6 @@ import {
   type ClassGapSharePayload,
 } from './classGapShare';
 
-export type TeamTilesUnpluggedPayload = ClassGapSharePayload;
-
 export const TEAM_TILES_UNPLUGGED_PATH = '/education/team-tiles-unplugged';
 
 function applyParams(url: URL, payload: ClassGapSharePayload): void {

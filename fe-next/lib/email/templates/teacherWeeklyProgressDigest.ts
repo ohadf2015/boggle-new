@@ -118,5 +118,3 @@ export function teacherWeeklyProgressDigest(digest: WeeklyTeacherDigest): { subj
 
   return { subject: c.subject(classes.length), html };
 }
-
-export const TEACHER_WEEKLY_DIGEST_UPGRADE_PATH = '/teacher/upgrade';
