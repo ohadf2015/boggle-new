@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { gameModeLabel, playersSummary, deviceLabel } from '../gameDisplay';
+import { gameModeLabel, deviceLabel } from '../gameDisplay';
 import type { UnifiedGame } from '@/components/admin/today-games/types';
 
 const base: UnifiedGame = {
@@ -36,27 +36,6 @@ describe('gameModeLabel', () => {
   it('handles empty/nullish', () => {
     expect(gameModeLabel('', t)).toBe('—');
     expect(gameModeLabel(null, t)).toBe('—');
-  });
-});
-
-describe('playersSummary', () => {
-  it('reports human players and bots when both known', () => {
-    expect(playersSummary({ ...base, is_multiplayer: true, player_count: 4, bot_count: 2 })).toEqual({
-      humans: 4,
-      bots: 2,
-      botsKnown: true,
-      text: '4 players · 2 bots',
-    });
-  });
-  it('omits bots when bot_count is not recorded (older games)', () => {
-    const r = playersSummary({ ...base, is_multiplayer: true, player_count: 3, bot_count: null });
-    expect(r.botsKnown).toBe(false);
-    expect(r.text).toBe('3 players');
-  });
-  it('labels single-player when not multiplayer', () => {
-    const r = playersSummary({ ...base, is_multiplayer: false, player_count: null });
-    expect(r.text).toBe('Single player');
-    expect(r.humans).toBe(1);
   });
 });
 

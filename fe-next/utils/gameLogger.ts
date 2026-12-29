@@ -197,68 +197,6 @@ export async function logGameEnd(
 }
 
 /**
- * Update game session mid-game (for incremental updates)
- */
-export async function updateGameSession(
-  sessionId: string,
-  updates: Partial<GameEndParams>
-): Promise<boolean> {
-  try {
-    const response = await fetchWithTimeout(
-      '/api/analytics/log-session',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          action: 'update',
-          sessionId,
-          ...updates,
-        }),
-      },
-      ANALYTICS_TIMEOUT_MS
-    );
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      console.debug('[Analytics] Failed to update game session:', response.status, errorData?.error || 'Unknown error');
-      return false;
-    }
-
-    return true;
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      // Use debug level - timeouts are expected in high-latency situations
-      console.debug('[Analytics] Game session update timed out (non-blocking)');
-    } else {
-      console.debug('[Analytics] Error updating game session:', error);
-    }
-    return false;
-  }
-}
-
-/**
- * Get current player session info
- */
-export function getCurrentPlayerSession(userId?: string | null): {
-  userId: string | null;
-  guestSessionId: string | null;
-} {
-  if (userId) {
-    return {
-      userId,
-      guestSessionId: null,
-    };
-  }
-
-  return {
-    userId: null,
-    guestSessionId: getGuestSessionId(),
-  };
-}
-
-/**
  * Format words found for logging
  */
 export function formatWordsForLogging(
@@ -281,11 +219,4 @@ export function formatWordsForLogging(
     points: 0,
     length: word.length,
   }));
-}
-
-/**
- * Calculate game duration
- */
-export function calculateGameDuration(startTime: number): number {
-  return Math.floor((Date.now() - startTime) / 1000);
 }

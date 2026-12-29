@@ -55,12 +55,3 @@ export async function recordNativeError(
     // Swallow — never let monitoring crash the app.
   }
 }
-
-export async function logBreadcrumb(message: string): Promise<void> {
-  if (!isNative()) return;
-  try {
-    await FirebaseCrashlytics.log({ message });
-  } catch {
-    /* swallow */
-  }
-}

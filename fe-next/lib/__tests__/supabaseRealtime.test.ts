@@ -40,12 +40,4 @@ describe('subscribeToClassroomProgress', () => {
     });
   });
 
-  it('should expose getActiveSubscriptions', () => {
-    return import('../supabaseRealtime').then(module => {
-      expect(module.getActiveSubscriptions).toBeDefined();
-      expect(typeof module.getActiveSubscriptions).toBe('function');
-      const subscriptions = module.getActiveSubscriptions();
-      expect(Array.isArray(subscriptions)).toBe(true);
-    });
-  });
 });

@@ -40,11 +40,6 @@ export function shouldRedirectBareSingleplayer(
   });
 }
 
-/** @deprecated Prefer client-side bare→bots handling; kept for URL builders/tests. */
-export function bareSingleplayerRedirectTarget(locale: string): string {
-  return `/${locale}/singleplayer?autoStart=bots`;
-}
-
 /**
  * Convert Next.js useSearchParams() (or a get-only test mock) into the shape
  * shouldRedirectBareSingleplayer expects.

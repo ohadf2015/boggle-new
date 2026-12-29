@@ -62,19 +62,3 @@ export function useMobileKeyboard(): MobileKeyboardState {
 
   return state;
 }
-
-/**
- * Utility function to scroll an element into view when keyboard opens
- * Call this on input focus for better mobile UX
- */
-export function scrollInputIntoView(element: HTMLElement | null): void {
-  if (!element) return;
-
-  // Small delay to allow keyboard to open first
-  setTimeout(() => {
-    element.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    });
-  }, 100);
-}

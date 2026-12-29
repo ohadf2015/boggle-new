@@ -209,16 +209,6 @@ export function getAchievementCategories(): AdventureAchievementCategory[] {
 }
 
 /**
- * Check if an achievement is earned (count > 0)
- */
-export function isAchievementEarned(
-  id: AdventureAchievementId,
-  counts: Record<string, number>
-): boolean {
-  return (counts[id] || 0) > 0;
-}
-
-/**
  * Get achievement tier info using existing tier system
  */
 export function getAchievementTierInfo(

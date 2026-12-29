@@ -283,32 +283,4 @@ export function useDevicePerformance(): DevicePerformanceConfig {
   }, [capabilities, prefersReducedMotion, runtimeDowngrade]);
 }
 
-/**
- * Create a performance-aware throttle function
- * Uses requestAnimationFrame for smooth 60fps or setTimeout for 30fps targets
- */
-export function createAdaptiveThrottle(config: Pick<DevicePerformanceConfig, 'targetFPS' | 'throttleMs'>) {
-  let lastCall = 0;
-  let frameId: number | null = null;
-
-  return function throttle<T extends (...args: unknown[]) => void>(fn: T): T {
-    return ((...args: unknown[]) => {
-      const now = performance.now();
-      const elapsed = now - lastCall;
-
-      if (elapsed >= config.throttleMs) {
-        lastCall = now;
-        fn(...args);
-      } else if (config.targetFPS === 60 && !frameId) {
-        // For 60fps targets, use RAF for smoother timing
-        frameId = requestAnimationFrame(() => {
-          frameId = null;
-          lastCall = performance.now();
-          fn(...args);
-        });
-      }
-    }) as T;
-  };
-}
-
 export default useDevicePerformance;

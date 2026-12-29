@@ -201,43 +201,6 @@ export async function markMessagesRead(
 }
 
 /**
- * Get unread message count (optionally for specific friend)
- */
-export async function getUnreadCount(friendId?: string, userId?: string): Promise<number> {
-  try {
-    const supabase = await loadSupabaseClient();
-    const uid = userId ?? (await supabase.auth.getUser()).data.user?.id;
-
-    if (!uid) {
-      return 0;
-    }
-
-    let query = supabase
-      .from('friend_messages')
-      .select('id', { count: 'exact', head: true })
-      .eq('recipient_id', uid)
-      .eq('read', false)
-      .eq('deleted_for_recipient', false);
-
-    if (friendId) {
-      query = query.eq('sender_id', friendId);
-    }
-
-    const { count, error } = await query;
-
-    if (error) {
-      logger.error('FRIEND_MESSAGES', `Error getting unread count: ${error.message}`);
-      return 0;
-    }
-
-    return count || 0;
-  } catch (error) {
-    logger.error('FRIEND_MESSAGES', `Exception getting unread count: ${(error as Error).message}`);
-    return 0;
-  }
-}
-
-/**
  * Detect Supabase JWT expiration errors so callers can refresh and retry.
  */
 function isJwtExpiredError(message?: string): boolean {

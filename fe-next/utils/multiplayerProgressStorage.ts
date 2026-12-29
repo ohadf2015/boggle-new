@@ -38,19 +38,6 @@ const saveMultiplayerProgress = (progress: MultiplayerProgress): void => {
 };
 
 /**
- * Record that player joined a multiplayer game
- */
-export const recordGameJoined = (): void => {
-  const progress = getMultiplayerProgress();
-  progress.gamesJoined += 1;
-  if (!progress.firstJoinedAt) {
-    progress.firstJoinedAt = new Date().toISOString();
-  }
-  progress.lastPlayedAt = new Date().toISOString();
-  saveMultiplayerProgress(progress);
-};
-
-/**
  * Record that player completed a multiplayer game
  */
 export const recordGameCompleted = (): void => {
@@ -69,13 +56,6 @@ export const isNewPlayer = (): boolean => {
   // Only show new-player UX if they've started at least one game but haven't completed the threshold.
   // Brand-new visitors (gamesJoined === 0) see the default order.
   return progress.gamesJoined > 0 && progress.gamesCompleted < NEW_PLAYER_THRESHOLD;
-};
-
-/**
- * Get the number of multiplayer games completed
- */
-export const getGamesCompleted = (): number => {
-  return getMultiplayerProgress().gamesCompleted;
 };
 
 // ==================== First-Time Achievement Tracking ====================
@@ -108,14 +88,6 @@ const DEFAULT_ACHIEVEMENTS: FirstTimeAchievements = {
 export const getFirstTimeAchievements = (): FirstTimeAchievements => {
   const stored = getJsonFromLocalStorage<Partial<FirstTimeAchievements>>(ACHIEVEMENTS_KEY, {});
   return { ...DEFAULT_ACHIEVEMENTS, ...stored };
-};
-
-/**
- * Check if a first-time achievement has been earned
- */
-export const hasEarnedAchievement = (type: FirstTimeAchievementType): boolean => {
-  const achievements = getFirstTimeAchievements();
-  return achievements[type];
 };
 
 /**

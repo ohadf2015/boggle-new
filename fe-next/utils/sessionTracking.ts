@@ -239,16 +239,3 @@ export function isFirstVisit(): boolean {
 
   return now - createdTime < fiveMinutes;
 }
-
-/**
- * Get session creation time
- */
-export function getSessionCreatedAt(): Date | null {
-  if (typeof window === 'undefined') return null;
-
-  const sessionCreated = localStorage.getItem(SESSION_CREATED_KEY);
-
-  if (!sessionCreated) return null;
-
-  return new Date(sessionCreated);
-}

@@ -15,7 +15,6 @@
 import posthog from '@/lib/analytics/lazyPosthog';
 import logger from '@/utils/logger';
 import { stampFirstWinClockStart } from '@/lib/retention/firstWin';
-import { trackRetentionPlay } from '@/lib/retention/tracking';
 import type { PracticeMode } from './practiceTutorialSteps';
 
 type Capture = (event: string, props?: Record<string, unknown>) => void;
@@ -59,40 +58,6 @@ export function trackPracticeWordFound(args: PracticeWordFoundArgs): void {
   });
 }
 
-export interface PracticeCompletedArgs extends ModeLocale {
-  wordsFound: number;
-  durationSeconds: number;
-  /** Day-count of the practice streak after this completion (1+). */
-  streakDay: number;
-}
-
-export function trackPracticeCompleted(args: PracticeCompletedArgs): void {
-  safeCapture('practice_completed', {
-    mode: args.mode,
-    locale: args.locale,
-    words_found: args.wordsFound,
-    duration_seconds: args.durationSeconds,
-    streak_day: args.streakDay,
-  });
-
-  // Practice completions ARE the FTUE win moment (riddle solved / goal hit,
-  // confetti + popup). Record the activation + the daily streak here because
-  // practice sandboxes don't route through trackGameEnd. Both are idempotent
-  // per device / per day. Dynamic import avoids a module cycle with
-  // utils/growthTracking (which imports the retention tracker).
-  void import('@/utils/growthTracking')
-    .then(({ markFirstGameActivation }) => {
-      markFirstGameActivation({
-        won: true,
-        score: args.wordsFound,
-        wordCount: args.wordsFound,
-        mode: `practice_${args.mode}`,
-      });
-    })
-    .catch(() => { /* activation best-effort */ });
-  trackRetentionPlay({ mode: `practice_${args.mode}` });
-}
-
 export interface PracticeChainClickedArgs {
   fromMode: PracticeMode;
   /** null when the player has finished the chain (no next mode). */
@@ -103,28 +68,5 @@ export function trackPracticeChainClicked(args: PracticeChainClickedArgs): void 
   safeCapture('practice_chain_clicked', {
     from_mode: args.fromMode,
     to_mode: args.toMode,
-  });
-}
-
-export interface PracticeAbandonedArgs extends ModeLocale {
-  /** Which surface the user was on when they left. */
-  step: 'tutorial' | 'play';
-  /** Seconds from mount to navigation-away — helps distinguish bounce vs engaged-drop. */
-  secondsOnPage: number;
-}
-
-export function trackPracticeAbandoned(args: PracticeAbandonedArgs): void {
-  safeCapture('practice_abandoned', {
-    mode: args.mode,
-    locale: args.locale,
-    step: args.step,
-    seconds_on_page: args.secondsOnPage,
-  });
-}
-
-export function trackPracticeRetryClicked(args: ModeLocale): void {
-  safeCapture('practice_retry_clicked', {
-    mode: args.mode,
-    locale: args.locale,
   });
 }

@@ -41,14 +41,6 @@ export const hasCompletedOnboarding = (): boolean => {
 };
 
 /**
- * Check if user only skipped onboarding (dismissed without completing)
- * Useful for showing re-engagement prompts
- */
-export const wasOnboardingSkipped = (): boolean => {
-  return getFromLocalStorage(STORAGE_KEYS.ONBOARDING_COMPLETED) === 'skipped';
-};
-
-/**
  * Mark onboarding as completed and save user data
  */
 export const markOnboardingComplete = (data: Omit<OnboardingData, 'completedAt'>): void => {
@@ -89,14 +81,6 @@ export const savePendingOnboardingProfile = (
  */
 export const getOnboardingData = (): OnboardingData | null => {
   return getJsonFromLocalStorage<OnboardingData | null>(STORAGE_KEYS.ONBOARDING_DATA, null);
-};
-
-/**
- * Clear onboarding data (for testing/debugging)
- */
-export const clearOnboardingData = (): void => {
-  removeFromLocalStorage(STORAGE_KEYS.ONBOARDING_COMPLETED);
-  removeFromLocalStorage(STORAGE_KEYS.ONBOARDING_DATA);
 };
 
 /**

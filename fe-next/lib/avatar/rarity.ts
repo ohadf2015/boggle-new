@@ -21,7 +21,6 @@ import {
 export type Tier = 'free' | 'vip' | 'epic' | 'legendary';
 /** Player-facing rarity. */
 export type VisualTier = 'common' | 'rare' | 'epic' | 'legendary';
-export type PartRarity = VisualTier;
 
 export const RARITY_ORDER: readonly VisualTier[] = ['common', 'rare', 'epic', 'legendary'];
 

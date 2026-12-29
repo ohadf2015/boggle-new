@@ -13,7 +13,7 @@
  *   server markup (hidden by CSS) without hydrating it: its hooks, fetches,
  *   ads and music never mount.
  */
-import { useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { hasCompletedOnboarding, hasSupabaseSession } from '@/utils/onboardingStorage';
 import { HOME_TREE_SCRIPT, isNativeShell } from '@/utils/returningVisitor';
 import { TEACHER_BAR_HINT_SCRIPT } from '@/components/home-preview/teacherBarHint';
@@ -42,9 +42,6 @@ const TREE_CSS =
   'html[data-home="returning"] [data-home-only="returning"]{display:block}' +
   'html[data-home="returning"] [data-home-tail="tail"]{display:none}' +
   'html[data-home="returning"] footer{display:none}';
-
-/** Stable identity: a new object each render would make React rewrite innerHTML. */
-const INERT_HTML = { __html: '' };
 
 /**
  * Client-side decision: the native app, or `isReturningVisitor()` (spelled out
@@ -102,17 +99,4 @@ export function HomeTreeBoot() {
       )}
     </>
   );
-}
-
-interface HomeTreeSlotProps {
-  tree: HomeTree;
-  which: HomeTreeName;
-  children: ReactNode;
-}
-
-export function HomeTreeSlot({ tree, which, children }: HomeTreeSlotProps) {
-  if (tree === 'ssr' || tree === which) {
-    return <div data-home-tree={which}>{children}</div>;
-  }
-  return <div data-home-tree={which} suppressHydrationWarning dangerouslySetInnerHTML={INERT_HTML} />;
 }

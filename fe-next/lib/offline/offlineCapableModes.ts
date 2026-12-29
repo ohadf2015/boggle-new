@@ -81,8 +81,6 @@ export const LAUNCHER_MODES: readonly OfflineMode[] = OFFLINE_MODES.filter((m) =
 /** Segment list — preserved for backward compatibility with existing callers. */
 export const OFFLINE_CAPABLE_MODES = OFFLINE_MODES.map((m) => m.segment);
 
-export type OfflineCapableMode = (typeof OFFLINE_CAPABLE_MODES)[number];
-
 const CAPABLE_SET: ReadonlySet<string> = new Set(OFFLINE_CAPABLE_MODES);
 const LOCALE_SET: ReadonlySet<string> = new Set(locales);
 

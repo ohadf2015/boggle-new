@@ -8,7 +8,6 @@ import { Container, Graphics, Sprite, Text, TextStyle, type Texture } from 'pixi
 import type { ArenaLayout } from './arenaLayout';
 import { arcAt, floatRise, type ArcPoint } from './arenaBeats';
 
-export const NAVY = 0x0f1b3d;
 export const LIME = 0xbfff00;
 export const PINK = 0xff3366;
 export const CYAN = 0x22d3ee;

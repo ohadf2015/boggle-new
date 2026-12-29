@@ -27,12 +27,6 @@ interface Props {
   run?: PublicRun | null;
 }
 
-/** Kept for callers that only need the label. */
-export function useOfferLabel() {
-  const text = useOfferText();
-  return (o: OfferItem) => { const { name, desc } = text(o); return { name, desc }; };
-}
-
 interface Flight { item: OfferItem; from: DOMRect; to: DOMRect | null }
 
 export default function DraftOverlay({ offer, onPick, run }: Props) {

@@ -1,11 +1,10 @@
 import { freshRng, type RngBox } from './rngBox';
 import { DASH as SIZES, TURBO_S, type DashGift, type DashKind, type DashObstacle } from '../dash';
-import { DASH_FIELD, FIELD } from './field';
+import { DASH_FIELD } from './field';
 
 const DASH = { ...SIZES, ceiling: DASH_FIELD.ceiling, floor: DASH_FIELD.floor };
 import { comboMult, newPace, stepPace, type Pace } from '../kit/pace';
 
-export const PARTY_W = FIELD.w;
 const SPAWN_X = DASH_FIELD.spawnX;
 const HURT_S = 1.4;
 const GRAVITY = 1400;

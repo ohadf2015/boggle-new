@@ -29,17 +29,6 @@ export const TOTAL_LEVELS = WORLDS_COUNT * LEVELS_PER_WORLD;
 // ==============================================
 
 /**
- * Number of chapters per world (Zone 1, Zone 2, Boss Zone)
- */
-export const CHAPTERS_PER_WORLD = 3;
-
-/**
- * Chapter structure: levels per chapter
- * Chapter 1: 2 levels, Chapter 2: 2 levels, Chapter 3: 3 levels (boss)
- */
-export const CHAPTER_STRUCTURE: [number, number, number] = [2, 2, 3];
-
-/**
  * Maximum player level achievable
  */
 export const MAX_PLAYER_LEVEL = 50;
@@ -58,20 +47,9 @@ export const BASE_COMPLETION_XP = 50;
  */
 export const XP_PER_STAR = 25;
 
-/**
- * Maximum XP for any single level completion
- * (BASE_COMPLETION_XP + 3 stars * XP_PER_STAR = 125)
- */
-export const MAX_LEVEL_XP = BASE_COMPLETION_XP + 3 * XP_PER_STAR;
-
 // ==============================================
 // STAR & UNLOCK PROGRESSION
 // ==============================================
-
-/**
- * Minimum stars needed to unlock next level (must earn at least 1 star)
- */
-export const STARS_TO_UNLOCK_NEXT_LEVEL = 1;
 
 /**
  * Stars needed from previous world to unlock next world
@@ -80,19 +58,9 @@ export const STARS_TO_UNLOCK_NEXT_LEVEL = 1;
 export const STARS_TO_UNLOCK_NEXT_WORLD = 11;
 
 /**
- * Legacy constant — World 10 uses the standard formula (11 * 9 = 99 stars).
- */
-export const TOTAL_STARS_FOR_FINAL_WORLD = 99;
-
-/**
  * Maximum stars per level
  */
 export const MAX_STARS_PER_LEVEL = 3;
-
-/**
- * Maximum stars per world (LEVELS_PER_WORLD * MAX_STARS_PER_LEVEL)
- */
-export const MAX_STARS_PER_WORLD = LEVELS_PER_WORLD * MAX_STARS_PER_LEVEL;
 
 // ==============================================
 // TILE TYPE CONSTANTS
@@ -148,29 +116,6 @@ export const OBJECTIVE_TYPES = {
 } as const;
 
 // ==============================================
-// OBJECTIVE TRANSLATION KEYS
-// ==============================================
-
-/**
- * Maps ObjectiveType to translation keys for UI display.
- * Shared across components that render objective labels.
- */
-export const OBJECTIVE_TRANSLATION_KEYS: Record<string, string> = {
-  // Regular level objectives
-  wordCount: 'adventure.objectives.wordCount',
-  scoreTarget: 'adventure.objectives.scoreTarget',
-  longWords: 'adventure.objectives.longWords',
-  clearIce: 'adventure.objectives.clearIce',
-  timeBonus: 'adventure.objectives.timeBonus',
-  collectGems: 'adventure.objectives.collectGems',
-  // Boss level objectives
-  defeatBoss: 'adventure.objectives.defeatBoss',
-  surviveBattle: 'adventure.objectives.surviveBattle',
-  mechanicTrigger: 'adventure.objectives.mechanicTrigger',
-  noDamage: 'adventure.objectives.noDamage',
-};
-
-// ==============================================
 // GRID SIZE CONFIGURATION
 // ==============================================
 
@@ -190,15 +135,6 @@ export const GRID_SIZES: Record<number, 4 | 5 | 6 | 7> = {
   9: 7, // Expert difficulty
   10: 7, // Final world - largest grid
 };
-
-/**
- * Get grid size for a world (with fallback)
- */
-export function getGridSize(world: number): 4 | 5 | 6 | 7 {
-  if (world < 1) return GRID_SIZES[1];
-  if (world > 10) return GRID_SIZES[10];
-  return GRID_SIZES[world];
-}
 
 // ==============================================
 // TIMER CONFIGURATION
@@ -232,15 +168,6 @@ export const TIMER_DURATIONS: Record<number, number> = {
   10: 160, // 7x7 (49 tiles) — 3.3s/tile — final world, still challenging
 };
 
-/**
- * Get timer duration for a world (with fallback)
- */
-export function getTimerDuration(world: number): number {
-  if (world < 1) return TIMER_DURATIONS[1];
-  if (world > 10) return TIMER_DURATIONS[10];
-  return TIMER_DURATIONS[world];
-}
-
 // ==============================================
 // WORLD UNLOCK FUNCTIONS
 // ==============================================
@@ -270,80 +197,4 @@ export function getWorldUnlockRequirement(world: number): number {
  */
 export function isWorldUnlocked(world: number, totalStars: number): boolean {
   return totalStars >= getWorldUnlockRequirement(world);
-}
-
-/**
- * Check if a level is unlocked within a world
- *
- * @param world - World number (1-10)
- * @param level - Level number within world (1-10)
- * @param completions - Array of completed levels with stars
- * @returns true if level is unlocked
- */
-export function isLevelUnlocked(
-  world: number,
-  level: number,
-  completions: Array<{ world: number; level: number; stars: number }>
-): boolean {
-  // Dev-only playtest escape hatch (?devUnlockAll=1). Dead in production builds.
-  if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') {
-    try {
-      if (new URLSearchParams(window.location.search).get('devUnlockAll') === '1') return true;
-    } catch { /* ignore */ }
-  }
-
-  // Level 1 of any world is always available (if world is unlocked)
-  if (level <= 1) return true;
-
-  // Need at least 1 star on previous level in same world
-  const previousCompletion = completions.find(
-    (c) => c.world === world && c.level === level - 1
-  );
-
-  return (
-    previousCompletion !== undefined &&
-    previousCompletion.stars >= STARS_TO_UNLOCK_NEXT_LEVEL
-  );
-}
-
-// ==============================================
-// DIFFICULTY HELPERS
-// ==============================================
-
-/**
- * Get difficulty level for a world
- *
- * @param world - World number (1-10)
- * @returns Difficulty string
- */
-export function getDifficultyForWorld(world: number): 'EASY' | 'MEDIUM' | 'HARD' {
-  if (world <= 3) return 'EASY';
-  if (world <= 6) return 'MEDIUM';
-  return 'HARD';
-}
-
-/**
- * Get the global level number (1-100) from world and level
- *
- * @param world - World number (1-10)
- * @param level - Level within world (1-10)
- * @returns Global level number (1-100)
- */
-export function getGlobalLevel(world: number, level: number): number {
-  return (world - 1) * LEVELS_PER_WORLD + level;
-}
-
-/**
- * Get world and level from global level number
- *
- * @param globalLevel - Global level number (1-100)
- * @returns { world, level }
- */
-export function getWorldAndLevel(globalLevel: number): {
-  world: number;
-  level: number;
-} {
-  const world = Math.ceil(globalLevel / LEVELS_PER_WORLD);
-  const level = ((globalLevel - 1) % LEVELS_PER_WORLD) + 1;
-  return { world: Math.min(world, WORLDS_COUNT), level };
 }

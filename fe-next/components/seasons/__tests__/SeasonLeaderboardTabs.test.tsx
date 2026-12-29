@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { SeasonLeaderboardTabs, seasonScopeLabelKey, type SeasonTabKey } from '../SeasonLeaderboardTabs';
+import { SeasonLeaderboardTabs, type SeasonTabKey } from '../SeasonLeaderboardTabs';
 
 vi.mock('@/contexts/LanguageContext', () => ({
   useLanguage: () => ({
@@ -41,10 +41,3 @@ describe('SeasonLeaderboardTabs', () => {
   });
 });
 
-describe('seasonScopeLabelKey', () => {
-  it('names the scope actually on screen', () => {
-    expect(seasonScopeLabelKey('season')).toBe('season.thisSeason');
-    expect(seasonScopeLabelKey('allTime')).toBe('season.allTime');
-    expect(seasonScopeLabelKey('pastSeasons')).toBe('season.pastSeasons');
-  });
-});

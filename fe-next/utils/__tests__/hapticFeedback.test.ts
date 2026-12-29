@@ -10,12 +10,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import {
-  triggerHaptic,
-  triggerCustomHaptic,
-  isHapticSupported,
-  stopHaptic,
-} from '../hapticFeedback';
+import { triggerHaptic, triggerCustomHaptic, isHapticSupported } from '../hapticFeedback';
 
 describe('hapticFeedback — SSR safety (no window)', () => {
   const realWindow = globalThis.window;
@@ -44,9 +39,6 @@ describe('hapticFeedback — SSR safety (no window)', () => {
     expect(triggerCustomHaptic(50)).toBe(false);
   });
 
-  it('stopHaptic is a no-op instead of throwing', () => {
-    expect(() => stopHaptic()).not.toThrow();
-  });
 });
 
 describe('hapticFeedback — browser behavior', () => {
@@ -75,8 +67,4 @@ describe('hapticFeedback — browser behavior', () => {
     expect(vibrate).toHaveBeenCalledWith([100, 50, 100]);
   });
 
-  it('stopHaptic vibrates 0 to cancel', () => {
-    stopHaptic();
-    expect(vibrate).toHaveBeenCalledWith(0);
-  });
 });

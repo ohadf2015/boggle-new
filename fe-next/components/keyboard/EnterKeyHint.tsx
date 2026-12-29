@@ -138,45 +138,4 @@ export function EnterKeyHint({
   );
 }
 
-/**
- * Hook to manage Enter key hint state
- * Returns whether hint should show and a function to dismiss it
- */
-export function useEnterKeyHint() {
-  const [showCount, setShowCount] = useState<number>(0);
-  const [shouldShow, setShouldShow] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const stored = localStorage.getItem(STORAGE_KEY);
-    const count = stored ? parseInt(stored, 10) : 0;
-    setShowCount(count);
-    setShouldShow(count < MAX_SHOW_COUNT);
-  }, []);
-
-  const incrementShowCount = useCallback(() => {
-    if (showCount < MAX_SHOW_COUNT) {
-      const newCount = showCount + 1;
-      setShowCount(newCount);
-      localStorage.setItem(STORAGE_KEY, String(newCount));
-      if (newCount >= MAX_SHOW_COUNT) {
-        setShouldShow(false);
-      }
-    }
-  }, [showCount]);
-
-  const dismissPermanently = useCallback(() => {
-    setShowCount(MAX_SHOW_COUNT);
-    setShouldShow(false);
-    localStorage.setItem(STORAGE_KEY, String(MAX_SHOW_COUNT));
-  }, []);
-
-  return {
-    shouldShowEnterHint: shouldShow,
-    incrementShowCount,
-    dismissPermanently,
-    remainingShows: Math.max(0, MAX_SHOW_COUNT - showCount),
-  };
-}
-
 export default EnterKeyHint;

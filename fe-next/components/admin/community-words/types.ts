@@ -35,11 +35,3 @@ export interface LanguageOption {
 export interface CommunityWordsManagerProps {
   authToken: string;
 }
-
-// Filter state
-export interface FilterState {
-  statusFilter: string;
-  langFilter: string;
-  searchQuery: string;
-  sortBy: string;
-}

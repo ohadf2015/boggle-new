@@ -8,13 +8,6 @@ import { SIGNATURES, signatureOf } from '@/lib/adventure/play/enemyScripts';
 
 export type ArtState = 'idle' | 'hurt' | 'attack' | 'enraged' | 'defeated';
 
-/** Enemy HP as `n` chunky segments (Bookworm-style), each a 0..1 fill. */
-export function hpSegments(hp: number, max: number, n: number): number[] {
-  if (max <= 0) return Array(n).fill(0);
-  const per = max / n;
-  return Array.from({ length: n }, (_, i) => Math.round(Math.min(1, Math.max(0, (hp - i * per) / per)) * 100) / 100);
-}
-
 export function heartStates(hp: number, maxHp: number): Array<'full' | 'empty'> {
   return Array.from({ length: maxHp }, (_, i) => (i < hp ? 'full' : 'empty'));
 }

@@ -14,15 +14,3 @@ export const SPRING_PRESETS = {
   /** Entrance — popping in elements with energy */
   entrance: { type: 'spring' as const, stiffness: 600, damping: 25 },
 } as const;
-
-export const DURATION_PRESETS = {
-  /** Fast micro-interaction */
-  fast: { duration: 0.15 },
-  /** Standard transition */
-  normal: { duration: 0.2 },
-  /** Deliberate, noticeable transition */
-  slow: { duration: 0.3 },
-} as const;
-
-export type SpringPreset = keyof typeof SPRING_PRESETS;
-export type DurationPreset = keyof typeof DURATION_PRESETS;
